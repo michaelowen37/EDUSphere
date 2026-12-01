@@ -117,7 +117,11 @@ const FLOORS = {
   screens: { 'light 320 by 568': 830, 'light 375 by 667': 829, 'dark 320 by 568': 832, 'dark 375 by 667': 833 },
   // The cue after a first wrong tap at 320 by 568 in the light theme was on 477 questions in one whole run of pass NF's copy and 479 in
   // three, so its floor is the lower.
-  cueScreens: { wrong: { 'light 320 by 568': 625, 'light 375 by 667': 140, 'dark 320 by 568': 645, 'dark 375 by 667': 176 }, right: { 'light 320 by 568': 752, 'light 375 by 667': 378, 'dark 320 by 568': 757, 'dark 375 by 667': 389 } },
+  // Since pass OA two are pass NZ's counts, read in check.sh's whole run on pass NZ's delivered tree and again alone: its reworded pre-K
+  // rows deal other questions at these seeds, so the cue shows after a first wrong tap at light 375 by 667 on 139 (pass NY's 140) and
+  // after the right tap at dark 320 by 568 on 756 (757), with no word under the cue on any; they follow the code down, with this reason,
+  // named in DECISIONS' Loosened bullet for pass OA.
+  cueScreens: { wrong: { 'light 320 by 568': 625, 'light 375 by 667': 139, 'dark 320 by 568': 645, 'dark 375 by 667': 176 }, right: { 'light 320 by 568': 752, 'light 375 by 667': 378, 'dark 320 by 568': 756, 'dark 375 by 667': 389 } },
   // Since pass NF: the cue before a pick, the strips that keep room for the cue, the story pages read and those where the cue shows.
   pick: { 'light 320 by 568': 9, 'light 375 by 667': 0, 'dark 320 by 568': 23, 'dark 375 by 667': 0 },
   strips: { 'light 320 by 568': 9, 'light 375 by 667': 0, 'dark 320 by 568': 11, 'dark 375 by 667': 0 },
@@ -655,7 +659,10 @@ for (const theme of ['light', 'dark']) {
   for (const combo of COMBOS.filter((c) => c.theme === theme)) {
     const at = COMBOS.indexOf(combo); const r = report[combo.key];
     await page.setViewportSize({ width: combo.w, height: combo.h }); await page.waitForTimeout(500);
-    let firstCue = null; let firstPick = null;
+    // The first question with the cue after each tap, each kept on its own (pass OA, check.sh's run on pass NZ's tree): one question
+    // read for both taps lost its re-read and the practice near miss whenever its cue showed after only one of them, as pass NZ's
+    // red-and-blue rows (the cue after a wrong tap alone at 320 by 568) and same-as rows (after the right tap alone at 375 by 667) made.
+    const firstCue = { wrong: null, right: null }; let firstPick = null;
     for (let b = 0; b < banks.length; b++) {
       const g = banks[b]; const home = homeOf(g);
       for (let seed = 1; seed <= SEEDS; seed++) {
@@ -669,7 +676,7 @@ for (const theme of ['light', 'dark']) {
         for (const tap of ['wrong', 'right']) {
           const s = x[tap]; if (!s || s.lost) { r.lost.push(`${g} seed ${seed} ${tap}`); continue; }
           r.screens[tap] += 1; if (!s.cue) continue;
-          r.cue[tap] += 1; if (!firstCue) firstCue = { g, mid: home.id, seed };
+          r.cue[tap] += 1; if (!firstCue[tap]) firstCue[tap] = { g, mid: home.id, seed };
           const key = `${g} seed ${seed}`;
           if (s.words.length) r.words[tap].push(`${key}: ${s.words.join(' ')}`);
           for (const o of s.over || []) overRooms.push(`${combo.key} ${key} ${tap}: ${o}`);
@@ -683,11 +690,15 @@ for (const theme of ['light', 'dark']) {
       }
     }
     // The first question with the cue, read again 1.3 seconds after each Check answer, must read the same; and the near misses once.
-    if (firstCue) { const fast = await page.evaluate(([gen, mid, s, sel]) => window.__cw.bank(gen, mid, s, 0, sel), [firstCue.g, firstCue.mid, firstCue.seed, FEEDBACK]);
-      const slow = await page.evaluate(([gen, mid, s, sel]) => window.__cw.bank(gen, mid, s, 1300, sel), [firstCue.g, firstCue.mid, firstCue.seed, FEEDBACK]);
-      for (const tap of ['wrong', 'right']) { const a = fast[tap]; const b = slow[tap]; if (a && a.cue) stable.push({ where: `${combo.key} ${firstCue.g} seed ${firstCue.seed} ${tap}`, same: !!b && b.cue && a.rooms === b.rooms && a.words.length === 0 && b.words.length === 0 }); }
-      if (nearPractice === null && combo.w === 320) nearPractice = await page.evaluate((sel) => window.__cw.nearMiss(sel), FEEDBACK);
-      if (nearReach === null && combo.w === 320) nearReach = await page.evaluate(() => window.__cw.reachNear()); }
+    // Each is read again for its own tap; the right tap's goes last, since a read ends on its right tap, so the near miss reads a
+    // feedback box with the cue showing.
+    for (const tap of ['wrong', 'right']) { const f = firstCue[tap]; if (!f) continue;
+      const fast = await page.evaluate(([gen, mid, s, sel]) => window.__cw.bank(gen, mid, s, 0, sel), [f.g, f.mid, f.seed, FEEDBACK]);
+      const slow = await page.evaluate(([gen, mid, s, sel]) => window.__cw.bank(gen, mid, s, 1300, sel), [f.g, f.mid, f.seed, FEEDBACK]);
+      const a = fast[tap]; const b = slow[tap];
+      stable.push({ where: `${combo.key} ${f.g} seed ${f.seed} ${tap}`, same: !!a && !!b && a.cue && b.cue && a.rooms === b.rooms && a.words.length === 0 && b.words.length === 0 }); }
+    if (firstCue.right && nearPractice === null && combo.w === 320) nearPractice = await page.evaluate((sel) => window.__cw.nearMiss(sel), FEEDBACK);
+    if ((firstCue.wrong || firstCue.right) && nearReach === null && combo.w === 320) nearReach = await page.evaluate(() => window.__cw.reachNear());
     // Since pass NF the near misses on a printed question before a pick, once in each theme at 320 by 568, on the first such question.
     if (firstPick && combo.w === 320) nearPick = { ...(nearPick || {}), [theme]: await page.evaluate(([gen, mid, s]) => window.__cw.pickNear(gen, mid, s), [firstPick.g, firstPick.mid, firstPick.seed]) };
     console.log(`${combo.key}: ${r.screens.wrong} questions read after a wrong tap and ${r.screens.right} after the right one, the cue on ${r.cue.wrong} and ${r.cue.right}; the cue before a pick on ${r.pick}, ${secs()} s`);
@@ -894,7 +905,9 @@ const nearOk = (n) => !!n && n.leftClear && n.leftIn && n.topClear && n.topIn;
 ok(`a word just clear of the cue passes and one pixel inside it is caught, at its left edge and at its top, on a lesson line in each theme and on a feedback box, and since pass NF on a story's paragraph and on a question before a pick in each theme (${JSON.stringify({ ...near, practice: nearPractice, story: nearStory, pick: nearPick })})`,
   ['light', 'dark'].every((t) => (!pin && !(near && near[t])) || (near && near[t] && near[t].leftClear && near[t].leftIn && near[t].topClear && near[t].topIn)) && ((!pin && !nearPractice) || (!!nearPractice && nearPractice.leftClear && nearPractice.leftIn && nearPractice.topClear && nearPractice.topIn))
     && ['light', 'dark'].every((t) => (!pin && !(nearStory && nearStory[t])) || (!!nearStory && nearOk(nearStory[t]))) && ['light', 'dark'].every((t) => (!pin && !(nearPick && nearPick[t])) || (!!nearPick && nearOk(nearPick[t]))), { near, nearPractice, nearStory, nearPick });
-ok(`the cue decides as a state is drawn: the first line and the first question with the cue in each part read the same 1.3 seconds later, the same room and no word under the cue (${stable.length} read again)`, (!pin || stable.length >= 8) && stable.every((s) => s.same), stable.filter((s) => !s.same));
+// Ten read again since pass OA, the code's count: a lesson line at each 320 by 568 and, at each of the four sizes, the first question with
+// the cue after each tap (eight until pass OA, one question read for both taps).
+ok(`the cue decides as a state is drawn: the first line and the first question with the cue in each part read the same 1.3 seconds later, the same room and no word under the cue (${stable.length} read again)`, (!pin || stable.length >= 10) && stable.every((s) => s.same), stable.filter((s) => !s.same));
 ok(`with motion on, the room chosen as a lesson line, a story page (since pass NF, ${moving.filter((x) => / story$/.test(x.where)).length} with no voice) or a feedback box is first drawn is the room it keeps once it rests, and no word lies under the cue then (${moving.length} read at 320 by 568 in the light theme; since round one's screen read each tap's feedback read every frame to 1.3 seconds, no room changing after the first frame and no word under the cue once the box rests)`, (!pin || (moving.length >= 13 && moving.filter((x) => / story$/.test(x.where)).length === 3)) && moving.every((x) => x.cue && x.first === x.rest && x.words.length === 0 && !(x.changes > 0) && (x.restFrames === undefined || x.restFrames > 0)), moving.filter((x) => !(x.cue && x.first === x.rest && x.words.length === 0 && !(x.changes > 0) && (x.restFrames === undefined || x.restFrames > 0))).slice(0, 6));
 ok(`Say it again keeps the say-along strip's room for the cue: the row brought into view, the tap and a wheel back to the top, and no word of the strip under the cue (round one's screen read; ${sayAgain ? sayAgain.where + ', room ' + sayAgain.before + ' and then ' + sayAgain.after.room : 'no strip with room found'}; the strip's room set to none, planted, caught: ${sayAgain && sayAgain.planted ? sayAgain.planted.join(' ') : 'none'})`, (!pin && !sayAgain) || (!!sayAgain && sayAgain.after.cue && sayAgain.after.top < 4 && sayAgain.after.room === sayAgain.before && sayAgain.after.words.length === 0 && !!sayAgain.planted && sayAgain.planted.length > 0), sayAgain);
 ok(`a page that changes while a feedback box moves leaves its lines still once the box rests: the phone turned 200 ms after a first wrong tap on ${turned.map((x) => x.gen).join(', ')}, every frame read to 1.5 seconds, no room changing after the box rests and no word under the cue then (the third read; edu-cue-check stopped, planted, caught: ${turnedPlant && turnedPlant.changes ? turnedPlant.changes.join('; ') : 'not read'})`,

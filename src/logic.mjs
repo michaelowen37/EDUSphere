@@ -5211,7 +5211,9 @@ function PREK3_MODULES() { return [
         { say: 'Here is another fox, with the same ears, eyes and color. The two foxes are the same.', show: { kind: 'pair', a: { kind: 'pic', name: 'fox' }, b: { kind: 'pic', name: 'fox' } } },
         { say: 'This is an owl. It is not the same as the fox, so it is different.', show: { kind: 'pair', a: { kind: 'pic', name: 'fox' }, b: { kind: 'pic', name: 'owl' } } },
         { say: 'Same means just alike. Different means not alike, like a fox and an owl.', show: { kind: 'pair', a: { kind: 'pic', name: 'fox' }, b: { kind: 'pic', name: 'owl' } } },
-        { say: 'Here are two owls and a fox. The owls go together, so the fox is the odd one out.', show: { kind: 'row', items: [{ kind: 'pic', name: 'owl' }, { kind: 'pic', name: 'owl' }, { kind: 'pic', name: 'fox' }] } },
+        // Since pass NZ's round one (its lesson read L2) this line asks the practice's find-the-different question in its own words first,
+        // as Match the vehicles' line does, and then works it on its row, as it did.
+        { say: 'When you practice, find the two that are the same, then tap the one that is different. Here are two owls and a fox. The owls go together, so the fox is the odd one out.', show: { kind: 'row', items: [{ kind: 'pic', name: 'owl' }, { kind: 'pic', name: 'owl' }, { kind: 'pic', name: 'fox' }] } },
         { say: 'At the zoo you might see two zebras and one lion. The zebras both have stripes and the lion has none, so the lion is the odd one out.', show: null },
       ],
     },
@@ -5432,10 +5434,20 @@ function PREK3_MODULES() { return [
     title: 'Please and thank you',
     tagline: 'Two kind words',
     lesson: {
-      paragraphs: ['Say please when you ask for something, like a glass of water. It tells the other person you are asking kindly, not grabbing.', 'Say thank you when someone gives you something or helps you, like reading you a book. It shows you are glad, and it makes them glad too.', 'When two friends want one ball, they can take turns or share it. That is kind, too.', 'Practice please and thank you at snack time, and take turns on the slide and the swing.'],
+      // Since pass NZ (EARMARKS A181's reads, the lead's task): the last paragraph says every thing the turns question asks about, as
+      // the lines below do, so an educator reads what the child hears.
+      paragraphs: ['Say please when you ask for something, like a glass of water. It tells the other person you are asking kindly, not grabbing.', 'Say thank you when someone gives you something or helps you, like reading you a book. It shows you are glad, and it makes them glad too.', 'When two friends want one ball, they can take turns or share it. That is kind, too. When you and a friend both want the slide, the kind thing to do is take turns.', 'Practice please and thank you at snack time. Taking turns works with lots of things, like the slide, the swing, a new book and the red crayon. Friends can share a box of blocks and a box of crayons, too.'],
       keyIdea: 'Say please when you ask. Say thank you when you get something.',
       example: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' }, caption: 'Please. Thank you.' },
       pictures: [{ serial: 'P97', alt: 'Two children taking turns on a playground slide while a grown-up watches', step: 6 }],
+      // Since pass NZ (the lead's task, from EARMARKS A181's reads) the turns question this lesson shares with pre-K 4's Taking turns
+      // (pk-turn-choice) asks only about things these lines say: line 7 names the red crayon beside the slide, the swing and a new book,
+      // and line 8 is new, the box of blocks and the box of crayons two friends can share, which no line had said.
+      // Since round one's lesson read of pass NZ (its MUST FIX 2), in plain terms: painting P97 takes line 7's drawing's place once it is
+      // painted, and it paints two children taking turns on a slide, so line 7 says what it paints, the slide, and asks the turns question
+      // in its bank's own words ("What is the kind thing to do when ...?", a kind no line had asked); the swing, the new book and the red
+      // crayon move to line 8, the book and the crayon drawn (the app has no swing to draw), where the painting would have dropped them.
+      // Line 9's box of crayons is drawn as the crayon box, where one red crayon had stood for it, the crayon of the red crayon line.
       script: [
         { say: 'Please is the word for asking. May I have a glass of water, please?', show: { kind: 'icon', name: 'glass' } },
         { say: 'Please tells the other person you are asking kindly, not grabbing.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' } } },
@@ -5443,11 +5455,91 @@ function PREK3_MODULES() { return [
         { say: 'Thank you shows we are glad, and it makes the other person glad too.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' } } },
         { say: 'When two friends want one ball, they can take turns or share it. That is kind, too.', show: { kind: 'icon', name: 'ball' } },
         { say: 'Practice with a grown-up. Hold out your plate and say please. When you get your snack, say thank you.', show: { kind: 'icon', name: 'plate' } },
-        { say: 'Taking turns works with lots of things, like the slide, the swing and a new book.', show: { kind: 'icon', name: 'slide' } },
+        { say: 'What is the kind thing to do when you and a friend both want the slide? You take turns on the slide, so you both get to play.', show: { kind: 'icon', name: 'slide' } },
+        { say: 'Taking turns works with the swing, a new book and the red crayon, too.', show: { kind: 'pair', a: { kind: 'icon', name: 'book' }, b: { kind: 'icon', name: 'crayon' } } },
+        { say: 'Friends can share a box of blocks and a box of crayons, too.', show: { kind: 'pair', a: { kind: 'icon', name: 'block' }, b: { kind: 'icon', name: 'box~crayons' } } },
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) I.C.1 (begins to use effective verbal and nonverbal communication skills, home language, assistive communication, or other preferred methods to develop positive relationships with adults and peers), in part, since the lesson teaches the kind words that build them, please when asking and thank you when someone gives or helps, with grown-ups and friends alike, and taking turns or sharing with a friend, while nonverbal skills, turning toward a friend, a nod and a smile, are taught in Talking with a friend, and II.B.2 (begins to use appropriate language, style, and nonverbal cues during communication with familiar adults and peers), in part, since the lesson teaches the appropriate language of asking and thanking, please and thank you, with grown-ups and friends, while the rest of a talk\'s language, style and nonverbal cues are taught in Talking with a friend and Talk about it, and Head Start ELOF Goals P-SE 2 (engages in prosocial and cooperative behavior with adults), one of whose indicators reads "Engages in prosocial behaviors with adults, such as using respectful language or greetings.", in part, since the lesson teaches saying please and thank you, prosocial behavior of the kind the first sentence of its 36 to 48 month progression names, "Sometimes engages in prosocial behavior with adults, such as greeting the teacher or saying goodbye, and responds to adult requests and directions that may include assistance or prompting.", while responding to adult requests and directions is taught in Two steps every day, and its second sentence, "Sometimes demonstrates uncooperative behavior with familiar adults, such as saying "No" to requests, but these moments are typically resolved with support from adults.", is a grown-up\'s to resolve (EARMARKS E12), P-SE 3 (engages in and maintains positive interactions and relationships with other children), in part, since the lesson teaches sharing and taking turns with materials from the second sentence of its 36 to 48 month progression, "May spontaneously engage in prosocial behaviors with other children, such as sharing and taking turns with materials and in conversations, or may engage in these with prompting from adults.", while the skills of its first sentence, "Sometimes engages in and maintains interactions with other children without support from an adult, or demonstrates skills in doing this when prompted by an adult.", are taught in Can I play too?, doing them without a grown-up, or spontaneously, is the child\'s own, and taking turns in conversations is taught in Talking with a friend, and P-SE 5 (uses basic problem-solving skills to resolve conflicts with other children), one of whose indicators reads "Uses basic strategies for dealing with common conflicts, such as sharing, taking turns, and compromising.", in part, since the lesson teaches the second sentence of its 36 to 48 month progression, "Suggests solutions to conflicts with adult guidance and support.", taking turns or sharing when two friends want one thing, while its first, "Begins to recognize and describe social problems.", is taught in Helping a friend.'],
     generators: ['pk3-magic-word', 'pk-turn-choice', 'pk3-magic-word', 'pk3-magic-word', 'pk-turn-choice'],
+  },
+  // Pass OA (engineer A), pre-K 3's Self-Concept outcomes of the 2027 recommendations (docs/standards/tea-pk3-2027-recommended.txt):
+  // I.A.1, where your own body is in space and personal boundaries, taught whole here (Talking with a friend keeps its friend's room,
+  // in part), and I.A.2's physical attributes, in part. In plain terms: a three-year-old first moves, with the voice and a grown-up near
+  // (stand or sit on one spot, arms out wide, reach up high and down low), so the space bubble is felt before it is named; then walks
+  // slowly in it, hears that people look different (Gemma and Wesley, whose looks the lesson states, so every question about a look has an
+  // answer the lesson gives) and tells a grown-up their own hair and eye color with a mirror, a turn the app never hears or keeps; then
+  // meets a friend's bubble, asking before a hug, a no thank you that is okay to say and to hear, and stop meaning stop, as kindergarten's
+  // My space and my no teaches it a year later ("People ask before a hug"). Nothing frightening, and nothing about a child's own body is
+  // asked: the questions ask about Gemma and Wesley and about what to do.
+  // Since pass OA's fix round (fix engineer FA, from round one's lesson reads LF and LO): consent is taught both ways, a yes, please
+  // that lets a friend hug and a no thank you that does not, for the friend's answer and the child's own; the look line and the
+  // heights line are one line with P197, which paints both children side by side, where the heights had shown two block towers (bars,
+  // the course's picture of towers); "Every body" (heard as everybody) is "Every person", as pre-K 4 says it; "can I give you a hug?" is
+  // said as the asker's words ("You can ask, ..."); and a child who says stop and is not heard tells a grown-up.
+  {
+    id: 'my-body-my-space',
+    skill: 'Getting along',
+    order: 13,
+    requiresWhy: 'My body and my space says every word it asks in its own lines, so it needs no lesson first.',
+    title: 'My body and my space',
+    tagline: 'My space bubble, and asking first',
+    lesson: {
+      paragraphs: ['Your space bubble is the room all around your body, as far as your arms reach. Stand or sit on one spot, stretch your arms out wide, and reach up high and down low to feel it. Your bubble comes with you when you walk, so walk slowly, look where you are going, and do not run and bump into a friend.', 'Every person has their own look. Gemma has curly hair and brown eyes, and Wesley has straight hair and blue eyes. Side by side, Wesley is taller and Gemma is shorter. People look different, and that is okay. With a mirror, a child can tell a grown-up the color of their own hair and eyes.', 'Friends have space bubbles too. On the rug, sit in your own space, not in a friend\'s bubble, and keep your hands and feet to yourself. Before you hug a friend or hold a friend\'s hand, ask first, can I give you a hug? or can I hold your hand?, and do not hug or grab without asking. A friend can say yes, please, and then you can give your friend a hug, or no thank you, and both are okay. If a friend says no thank you, say okay, and do not hug anyway. If someone asks you for a hug, you can say yes, please, when you want one, or no thank you, when you do not. When a friend says stop, stop right away, and if you say stop and a friend does not stop, tell your grown-up. Your body and your bubble are yours, too.'],
+      keyIdea: 'Your space bubble is all around your body. Ask before a hug, and keep your hands to yourself.',
+      example: { kind: 'pair', a: { kind: 'icon', name: 'bubble' }, b: { kind: 'icon', name: 'stop' }, caption: 'Your space bubble, and stop means stop.' },
+      pictures: [{ serial: 'P197', alt: 'Two small children standing side by side on a classroom rug and smiling, a girl with curly blond hair, brown eyes and light tan skin in a cherry-red dress, and a taller boy with straight black hair, blue eyes and fair skin in a royal-blue t-shirt', step: 3 }],
+      script: [
+        // A real soap bubble beside the idea of a space bubble (bubble~soap beside bubble), since pass OA's fix round (LF SC6; CLAUDE.md's
+        // line on a comparison shown beside the real thing).
+        { say: 'Here is a bubble. It is round, with space inside. You have a space bubble too, all around your body.', show: { kind: 'pair', a: { kind: 'icon', name: 'bubble~soap' }, b: { kind: 'icon', name: 'bubble' } } },
+        { say: 'Now you try, with your grown-up near. Stand or sit on one spot, and stretch your arms out wide. Reach up high, and down low. That is your space bubble.', show: null },
+        { say: 'Your bubble comes with you when you walk. How do you walk? Slowly, looking where you are going. Do not run and bump into a friend.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' } } },
+        { say: 'Every person has their own look. Gemma has curly hair and brown eyes, and Wesley has straight hair and blue eyes. Side by side, who is taller? Wesley is taller, and Gemma is shorter.', show: null },
+        { say: 'People look different, and that is okay. Now you try. Look in a mirror with your grown-up. Tell your grown-up what color your hair is, and what color your eyes are.', show: null },
+        { say: 'Your friends have space bubbles too. On the rug, sit in your own space, not in a friend\'s bubble. Keep your hands and feet to yourself.', show: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'pic', name: 'bear' } } },
+        { say: 'Before you hug a friend or hold a friend\'s hand, ask first. You can ask, can I give you a hug? Or, can I hold your hand? Do not hug or grab without asking.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' } } },
+        { say: 'If your friend says yes, please, you can give your friend a hug.', show: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'pic', name: 'bear' } } },
+        { say: 'If your friend says no thank you, that is okay. Say okay. Do not hug anyway, but you can give a wave, or a happy smile.', show: { kind: 'face', feeling: 'happy' } },
+        { say: 'Your body and your bubble are yours, too. If someone asks you for a hug and you want one, you can say yes, please. If you do not want one, you can say no thank you.', show: { kind: 'icon', name: 'bubble' } },
+        { say: 'When you are playing and a friend says stop, do you keep playing? No! You stop right away. If you say stop, and a friend does not stop, tell your grown-up.', show: { kind: 'icon', name: 'stop' } },
+        { say: 'Your space bubble is all around your body. Ask before a hug, and keep your hands to yourself.', show: { kind: 'icon', name: 'bubble' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) I.A.1 (is building awareness of where own body is in space and an understanding of personal boundaries), since the lesson builds awareness of where your own body is in space by movement the child does with the voice, on one spot with arms stretched out wide, reaching up high and down low, and walking slowly while looking where you are going, as the space bubble all around your body that comes with you when you walk, and an understanding of personal boundaries, a friend\'s bubble on the rug, hands and feet kept to yourself, asking before a hug or holding a friend\'s hand, a no thank you that is okay to say and to hear, and stopping right away when a friend says stop, I.A.2 (can identify some of their own physical attributes and indicate some personal preferences when prompted), in part, since the lesson teaches what physical attributes are and words that name some of them, curly and straight hair, the color of eyes and being taller or shorter beside a friend, and prompts the child to tell a grown-up the color of their own hair and eyes with a mirror, while personal preferences are taught in What I like and what I can do, and identifying one\'s own attributes is the child\'s own talk with a grown-up, which the app never hears or keeps, and Head Start ELOF Goal P-SE 9 (recognizes self as a unique individual having own abilities, characteristics, emotions, and interests), in part, since the lesson teaches the physical characteristics of the first part of its 36 to 48 month progression, "Describes own physical characteristics and behaviors and indicates likes and dislikes when asked.", by two children whose looks the lesson states, while describing one\'s own is the child\'s own talk with a grown-up, likes and abilities are taught in What I like and what I can do, and behaviors, dislikes and emotions wait.'],
+    generators: ['p3-body-ask', 'p3-body-no', 'p3-body-yesno', 'p3-body-looks', 'p3-body-move'],
+  },
+  // Pass OA (engineer A), pre-K 3's I.A.2 personal preferences and I.A.3 strengths, each in part. In plain terms: two children's
+  // favorites (Gemma likes red best and the banana; Wesley likes blue best and the apple) teach the word favorite, the one you like best, and
+  // that friends can like different things; then what each can do (Gemma can draw a big round sun, Wesley can build a tall tower), concrete
+  // things a child or a character can do, never "are you good at it" or how sure a child feels (the lead's design input from the week's
+  // research sweep: Hembacher and Ghetti, 2014, found no such sense in three-year-olds). The child's own favorites and the things they
+  // can do are told or shown to a grown-up in two turns, and never asked, stored or scored.
+  {
+    id: 'like-and-can-do',
+    skill: 'Feelings',
+    order: 14,
+    requiresWhy: 'What I like and what I can do says every word it asks in its own lines, so it needs no lesson first.',
+    title: 'What I like and what I can do',
+    tagline: 'My favorites, and things I can do',
+    lesson: {
+      paragraphs: ['Gemma likes red best, so red is her favorite color, and Wesley likes blue best, so blue is his. Favorite means the one you like best. Not all friends like the same color best. Friends can like different things best, and that is okay.', 'Gemma\'s favorite fruit is the banana, and Wesley\'s favorite fruit is the apple. A child can tell a grown-up their own favorite color and fruit.', 'Gemma can draw a big round sun, and Wesley can build a tall tower. Friends can do different things, and everyone can do something. A child can tell or show a grown-up something they can do.'],
+      keyIdea: 'Your favorite is the one you like best. And everyone can do something!',
+      example: { kind: 'pair', a: { kind: 'swatch', colour: 'red' }, b: { kind: 'icon', name: 'tower' }, caption: 'Gemma likes red best, and Wesley can build a tall tower.' },
+      script: [
+        { say: 'Gemma likes red best, so red is her favorite color. Favorite means the one you like best.', show: { kind: 'swatch', colour: 'red' } },
+        { say: 'Wesley likes blue best. What is Wesley\'s favorite color? Blue! Wesley likes blue best of all, and blue is his favorite color.', show: { kind: 'swatch', colour: 'blue' } },
+        { say: 'Gemma likes red, and Wesley likes blue. Not all friends like the same color best. Friends can like different things best, and that is okay.', show: { kind: 'pair', a: { kind: 'swatch', colour: 'red' }, b: { kind: 'swatch', colour: 'blue' } } },
+        { say: 'Gemma\'s favorite fruit is the banana, and Wesley\'s favorite fruit is the apple. Which fruit does Wesley like best? The apple!', show: { kind: 'pair', a: { kind: 'icon', name: 'banana' }, b: { kind: 'icon', name: 'apple' } } },
+        { say: 'Now you try, and tell your grown-up your favorite color and your favorite fruit.', show: null },
+        { say: 'Gemma can draw a big round sun, and Wesley can build a tall tower. What can Wesley make? A tall tower!', show: { kind: 'pair', a: { kind: 'icon', name: 'sun' }, b: { kind: 'icon', name: 'tower' } } },
+        { say: 'Who can draw a big round sun? Gemma can! Friends can do different things, and everyone can do something.', show: { kind: 'icon', name: 'sun' } },
+        { say: 'Now you try. Tell your grown-up something you can do, or show it. You can clap, or sing a song!', show: null },
+        { say: 'Your favorite is the one you like best, like Gemma\'s red. And everyone can do something, like Wesley\'s tall tower!', show: { kind: 'pair', a: { kind: 'swatch', colour: 'red' }, b: { kind: 'icon', name: 'tower' } } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) I.A.2 (can identify some of their own physical attributes and indicate some personal preferences when prompted), in part, since the lesson teaches what a personal preference is, the color and the fruit two children like best, and the word favorite, the one you like best, and prompts the child to tell a grown-up their own favorite color and fruit, while physical attributes are taught in My body and my space, and indicating one\'s own preferences is the child\'s own talk with a grown-up, which the app never hears or keeps, I.A.3 (begins to identify own strengths), in part, since the lesson teaches noticing things a child can do, a big round sun drawn and a tall tower built, and that friends can do different things and everyone can do something, and prompts the child to tell or show a grown-up something they can do, while identifying one\'s own strengths is the child\'s own, with a grown-up, and Head Start ELOF Goal P-SE 9 (recognizes self as a unique individual having own abilities, characteristics, emotions, and interests), in part, since the lesson teaches the likes of the first part of its 36 to 48 month progression, "Describes own physical characteristics and behaviors and indicates likes and dislikes when asked.", and abilities, things a child can do, by two children whose likes and abilities the lesson states, while indicating one\'s own is the child\'s own talk with a grown-up, physical characteristics are taught in My body and my space, and dislikes, behaviors and emotions wait.'],
+    generators: ['p3-like-color', 'p3-like-fruit', 'p3-like-can', 'p3-like-who', 'p3-like-yesno'],
   },
   // Pass MD, earmark E12 part one (the feelings outcomes of the 2022 Texas Prekindergarten Guidelines, PK3 Domain I, read in
   // full on TEA's PK3 Streamlined Version, and the Head Start ELOF goals P-SE 5 to P-SE 8 with their 36 to 48 month progressions,
@@ -5455,7 +5547,7 @@ function PREK3_MODULES() { return [
   {
     id: 'four-feelings',
     skill: 'Feelings',
-    order: 13,
+    order: 15,
     title: 'Happy, sad, mad and scared',
     tagline: 'Four feelings',
     lesson: {
@@ -5479,22 +5571,120 @@ function PREK3_MODULES() { return [
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) I.B.2.a (recognizes and expresses some emotions), I.B.2.b (begins to use verbal and nonverbal communication to express emotions and feelings) and I.B.2.c (begins to use calming strategies to regulate emotions with adult assistance), and Head Start ELOF Goals P-SE 6 (expresses a broad range of emotions and recognizes these emotions in self and others), whose 36 to 48 month progression reads "Expresses a broad range of emotions across contexts, such as during play and in interactions with adults. Notices when strong emotions are exhibited by others and begins to use words to describe some of these emotions, such as happy, sad, or mad.", in part, since the lesson teaches the four feelings\' names, how each shows on a face, and mad and scared in the body too, in yourself and in others, and saying your feeling\'s name, while expressing them across contexts, such as during play and in interactions with adults, is the child\'s own (EARMARKS E12), and P-SE 8 (manages emotions with increasing independence), whose 36 to 48 month progression reads "Manages less intense emotions, such as mild frustration, independently. May require adult support to manage more intense emotions.", in part, since the lesson teaches a grown-up\'s help for a big feeling and, for a smaller one, saying its name and using your words, while managing a less intense feeling independently is the child\'s own (EARMARKS E12).'],
     generators: ['p3-feel-tap-face', 'p3-feel-name-face', 'p3-feel-moment', 'p3-feel-okay', 'p3-feel-calm'],
   },
+  // Try again (pass OA, engineer B; EARMARKS E12 and the 2027 map's row I, whose planned topic is "trying again"): PK3 I.A.4 ("shows
+  // initiative in trying new activities but may not persist when obstacles or challenges arise.", the 2027 recommendation) and Head
+  // Start's P-ATL 7 and P-ATL 9 for three-year-olds, whose own examples are a tall block tower whose pieces fall and a new way tried when
+  // the first does not work. In plain terms: a three-year-old hears what something new is, and two short stories. Bear's tower falls
+  // twice; he feels mad, takes a slow breath (Happy, sad, mad and scared's flower and candle), tries again, then tries another way, the
+  // big blocks at the bottom, and it stands. Rabbit's zipper will not zip; she feels sad, asks her teacher, who gives a hint (try
+  // another way, hold the bottom still) and does not zip it for her, and Rabbit zips it. Each story ends in success after real effort,
+  // and a line says plainly that a try does not always work. No line claims anything about brains or mindsets (Sisk and others, 2018,
+  // found small average effects of mindset interventions), and every question asks about Bear or Rabbit, whose choices the lines state.
+  {
+    id: 'try-again',
+    skill: 'Feelings',
+    order: 16,
+    requires: ['four-feelings'],
+    requiresWhy: 'Try again starts with the mad and sad feelings a hard moment can bring, and a slow breath to calm a big one, which Happy, sad, mad and scared teaches first.',
+    title: 'Try again',
+    tagline: 'A slow breath, a new way or a helper',
+    lesson: {
+      paragraphs: ['Something new is something you have never done before. Bear has never built a tall tower with blocks, so he is trying something new. He puts one block on top of another, and on his very first try the tower falls down. Bear feels mad, and his eyebrows squeeze down. It is okay to feel mad when something is hard.', 'So Bear takes a slow breath. He pretends to smell a flower, and he pretends to blow out a candle. Then he tries again. Trying again means you try one more time. When the tower falls down again, the child thinks of what else Bear could try, and tells a grown-up. This time Bear puts the big blocks at the bottom of the tower and the little blocks on top, and that is trying another way. The tower stands up tall, and Bear feels happy, with a big smile.', 'Rabbit is zipping up her coat, but the zipper is hard, and a tear rolls out. That is okay. She asks her teacher, can you help me, please? Can you show me how? Asking for help is a smart thing to do. Her teacher says, try another way, hold the bottom of the zipper still, and pull up slowly. Rabbit tries again, and she zips up her coat.', 'Sometimes a try still does not work, and that is okay. You can try again later, or on another day. When something is hard, you can take a slow breath, try again, try another way, or ask for help.'],
+      keyIdea: 'When something is hard, take a slow breath. Then try again, try another way, or ask for help.',
+      example: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'icon', name: 'tower' }, caption: 'Bear tried again, and he tried another way.' },
+      // P199 paints line 6's tower, the big blocks at the bottom and the little ones on top, with no one in it, since the line is Bear's.
+      pictures: [{ serial: 'P199', alt: 'A tall tower of wooden blocks on a rug, the biggest blocks at the bottom and the smallest blocks on top', step: 5 }],
+      // Since pass OA's fix round (round one's lesson reads, LF MF6 and LO MF6, lesson brief item 31): each of the five kinds is asked in a
+      // line in its bank's own words, its answer after it (How does Bear feel? on line 2, What is that called? on line 5, Who asked a
+      // teacher for help? on line 9, What did Rabbit zip up? on line 10, Does every try work? on line 11); line 4 ends on the child's turn
+      // (LF SC8), and its definition of trying again is a sentence of its own, apart from the fall (LO SC9).
+      script: [
+        { say: 'Something new is something you have never done before. Bear has never built a tall tower with blocks, so he is trying something new!', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'icon', name: 'tower' } } },
+        { say: 'Bear puts one block on top of another, and another. On his very first try, the tower falls down! The blocks tumble down onto the rug.', show: { kind: 'row', items: [{ kind: 'icon', name: 'block' }, { kind: 'icon', name: 'block' }, { kind: 'icon', name: 'block' }] } },
+        { say: 'Bear\'s eyebrows squeeze down. How does Bear feel? Mad! It is okay to feel mad when something is hard.', show: { kind: 'face', feeling: 'mad' } },
+        { say: 'So Bear takes a slow breath. He pretends to smell a flower, and he pretends to blow out a candle.', show: { kind: 'pair', a: { kind: 'icon', name: 'flower' }, b: { kind: 'icon', name: 'candle' } } },
+        // The child's turn (the lead's research note, Ishikawa and Kanakogi, 2025: a child finding a way of their own): asked of Bear, with
+        // the grown-up beside the child, at the end of the line, so the child has until Next; the next line tells Bear's way. Nothing is stored.
+        { say: 'Then Bear tries again. Trying again means you try one more time. But oh no, the tower falls down again! What else could Bear try? Tell your grown-up.', show: { kind: 'pic', name: 'bear' } },
+        // The tower with its big blocks at the bottom and its little ones on top (tower~sizes) until P199 is painted (LF SC6, LO MF7).
+        { say: 'This time, Bear puts big blocks at the bottom of the tower, and little blocks on top. What is that called? Trying another way!', show: { kind: 'icon', name: 'tower~sizes' } },
+        { say: 'Now the tower stands up tall, and Bear feels happy, with a big smile. He kept trying, and when one way did not work, he tried a new way.', show: { kind: 'face', feeling: 'happy' } },
+        { say: 'Rabbit is zipping up her coat. But the zipper is hard! She tries and tries, and it will not zip.', show: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'icon', name: 'zipper' } } },
+        { say: 'Rabbit feels sad, and a tear rolls out. That is okay. So she asks her teacher, can you help me, please, and show me how?', show: { kind: 'pair', a: { kind: 'face', feeling: 'sad' }, b: { kind: 'icon', name: 'teacher' } } },
+        // The teacher gives a hint and waits, and never zips the coat for Rabbit (the lead's note: an adult taking over cut persistence).
+        { say: 'Who asked a teacher for help? Rabbit did! Asking for help is a smart thing to do. Her teacher says, try another way. Hold the bottom of the zipper still, and pull up slowly.', show: { kind: 'pair', a: { kind: 'icon', name: 'teacher' }, b: { kind: 'icon', name: 'zipper' } } },
+        // The coat drawn zipped (coat~zipped), where the coat with buttons had stood for it (LF MF5).
+        { say: 'Rabbit tries again, and zip! What did Rabbit zip up? Her coat, and now she smiles a big smile.', show: { kind: 'icon', name: 'coat~zipped' } },
+        { say: 'Does every try work? No. Sometimes a try still does not work, and that is okay. You can try again later, or on another day.', show: null },
+        { say: 'When something is hard, you can be like Bear and Rabbit. Take a slow breath, try again, try another way, or ask for help.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' } } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) I.A.4 (shows initiative in trying new activities but may not persist when obstacles or challenges arise), in part, since the lesson teaches what something new is and trying it, a tall tower Bear has never built, and what a child can do when an obstacle comes, the tower falls and a zipper will not zip, a slow breath, trying again, trying another way and asking for help, while showing initiative, trying new activities on one\'s own without being asked, is the child\'s own, and may not persist describes the age rather than a part to teach, and Head Start ELOF Goals P-ATL 7 (persists in tasks), whose 36 to 48 month progression reads "Persists on preferred tasks when presented with small challenges with or without adult support, such as continuing to try to build a tall tower with blocks, even when some pieces fall.", since the lesson teaches that example, Bear trying again on his own when his tower falls, and Rabbit trying again with her teacher\'s support, so with and without adult support, and P-ATL 9 (demonstrates flexibility in thinking and behavior), whose 36 to 48 month progression reads "Demonstrates flexibility, or the ability to switch gears, in thinking and behavior when prompted by an adult, such as trying a new way to climb a structure when the first attempt does not work.", since the lesson teaches trying a new way when the first does not work, the big blocks at the bottom of the tower, and Rabbit\'s new way with the zipper when her teacher says, try another way.'],
+    generators: ['p3-try-feel', 'p3-try-name', 'p3-try-who', 'p3-try-pic', 'p3-try-yesno'],
+  },
+  // One thing at a time (pass OA, engineer B; EARMARKS E12 and the 2027 map's row I, whose attention outcomes had no lesson planned):
+  // PK3 I.B.3.a ("focuses attention on one task at a time but may not stay with it to completion.") and I.B.3.b ("remains focused on
+  // engaging, teacher-led group activities for short periods of time (up to 10 minutes)", both the 2027 recommendation's, the second as
+  // printed with no closing period), and Head Start's P-ATL 6 for three-year-olds. In plain terms: Owl tries to color and play with a
+  // ball at once, and her picture does not get done; she says first I color, then I play, puts the ball in the box for now, looks back
+  // at her picture when she thinks of the ball, and finishes. At story time Duck sits in her spot, turns toward her teacher (never eyes
+  // on the speaker, RULES-AUDIT's row on a listener's body), keeps a quiet mouth and her hands to herself, waits for her turn to talk and
+  // listens until the story is done, and children listen in different ways. The group itself is the classroom's, since an app holds no
+  // group, and the ten minutes describe the age: no line times a child.
+  {
+    id: 'one-thing-at-a-time',
+    skill: 'Listening',
+    order: 17,
+    requiresWhy: 'One thing at a time is the first lesson about keeping your mind on one job until it is done, so it needs no lesson first.',
+    title: 'One thing at a time',
+    tagline: 'First this, then that',
+    lesson: {
+      paragraphs: ['Owl is coloring a picture with her crayons. Then a ball rolls by, and she wants to color and play with the ball, both at the same time. She colors a little, then rolls the ball, then colors a little more. Owl tried two things at once, and her picture did not get done.', 'So Owl does one thing at a time. She says, first I color with my crayons, then I play with the ball. First means before, and then means after. She puts the ball in the box for now, so it will not pull her away from her picture, and she keeps her crayons, because she needs them. When she thinks about the ball, she looks back at her picture and keeps coloring. She colors the last part, and her picture is done, so she finished her picture. You can say first and then with lots of things, like first the book, then the slide, or first your coat, then the ball.', 'At story time, a teacher reads a book to a group of children on the rug. Duck sits in her spot, and she turns toward her teacher, so her teacher knows she is listening. Children listen in different ways, and that is okay. Duck keeps a quiet mouth and her hands to herself, and when she wants to talk, she waits for her turn. Story time is a short time, and Duck listens to the story, and only the story, until it is done. Then the child tells a grown-up one thing they will do first, and one thing they will do then.'],
+      keyIdea: 'Do one thing at a time, and stay with it until it is done. First this, then that.',
+      example: { kind: 'pair', a: { kind: 'icon', name: 'crayon~many' }, b: { kind: 'icon', name: 'ball' }, caption: 'First the crayons, then the ball.' },
+      // P200 paints line 9's story time, a teacher and a group of children, with no one named, since the line names no one.
+      pictures: [{ serial: 'P200', alt: 'A teacher on a low chair reading a picture book aloud to a small group of children sitting on a classroom rug, the children turned toward her', step: 8 }],
+      // Since pass OA's fix round (round one's lesson reads, LF MF6 and LO MF6): each kind is asked in a line in its bank's words, its
+      // answer after it (What is Owl doing? on line 2, What comes first? on line 3 and What comes after? on line 7, What did Owl color
+      // with? on line 5, Did Owl finish her picture? on line 6, Who listened until the story was done? on line 12); the last line ends
+      // on the child's turn (LF SC8), a first and then of the child's own told to a grown-up, nothing stored. Owl's crayons are drawn as
+      // crayons (crayon~many, LF SC6).
+      script: [
+        { say: 'Owl is coloring a picture with her crayons. That is her one job right now.', show: { kind: 'pair', a: { kind: 'pic', name: 'owl' }, b: { kind: 'icon', name: 'crayon~many' } } },
+        { say: 'Then a ball rolls by! Owl wants to color and play with the ball, both at the same time.', show: { kind: 'icon', name: 'ball' } },
+        { say: 'She colors a little with her crayons, then rolls the ball, then colors a little more. What is Owl doing? Two things at once, and her picture does not get done.', show: { kind: 'pair', a: { kind: 'icon', name: 'crayon~many' }, b: { kind: 'icon', name: 'ball' } } },
+        { say: 'So Owl does one thing at a time. She says, first I color with my crayons, then I play with the ball. What comes first? The crayons! First means before, and then means after.', show: { kind: 'pair', a: { kind: 'icon', name: 'crayon~many' }, b: { kind: 'icon', name: 'ball' } } },
+        { say: 'Owl puts the ball in the box for now, so it will not pull her away. She keeps her crayons, because she needs them.', show: { kind: 'pair', a: { kind: 'icon', name: 'box' }, b: { kind: 'icon', name: 'crayon~many' } } },
+        { say: 'When Owl thinks about the ball, she looks back at her picture and keeps coloring. What did Owl color with? Her crayons!', show: { kind: 'icon', name: 'crayon~many' } },
+        { say: 'Owl colors the last part, and her picture is done! Did Owl finish her picture? Yes! She feels happy, with a big smile. Now it is time for the ball.', show: { kind: 'face', feeling: 'happy' } },
+        { say: 'You can say first and then with lots of things, like first the book, then the slide. What comes after? The slide! First your coat, then the ball, at home and at school.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'book' }, { kind: 'icon', name: 'slide' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'coat' }, { kind: 'icon', name: 'ball' }] } } },
+        { say: 'At story time, a teacher reads a book to a group of children on the rug.', show: { kind: 'pair', a: { kind: 'icon', name: 'teacher' }, b: { kind: 'icon', name: 'book' } } },
+        { say: 'Duck sits in her spot, and she turns toward her teacher, so her teacher knows she is listening. Children listen in different ways, and that is okay.', show: { kind: 'pair', a: { kind: 'pic', name: 'duck' }, b: { kind: 'icon', name: 'teacher' } } },
+        { say: 'Duck keeps a quiet mouth and her hands to herself. When she wants to talk, she waits for her turn.', show: { kind: 'pic', name: 'duck' } },
+        { say: 'Story time is a short time. Duck listens to the story in the book, and only the story, until it is done.', show: { kind: 'icon', name: 'book' } },
+        { say: 'Who listened until the story was done? Duck did! Like Owl and Duck, do one thing at a time. Your turn. Tell your grown-up one thing you will do first, and one thing you will do then.', show: { kind: 'pair', a: { kind: 'pic', name: 'owl' }, b: { kind: 'pic', name: 'duck' } } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) I.B.3.a (focuses attention on one task at a time but may not stay with it to completion), since the lesson teaches doing one task at a time, Owl\'s picture, putting away what pulls her from it, looking back at her picture when she thinks of the ball, and staying with it until it is done, while may not stay with it to completion describes the age rather than a part to teach, and I.B.3.b (remains focused on engaging, teacher-led group activities for short periods of time (up to 10 minutes)), in part, since the lesson teaches what staying with a story a teacher reads to the group looks like, sitting in your spot, turning toward the teacher, a quiet mouth, hands to yourself, waiting for your turn to talk and listening until the story is done, and that story time is a short time, while the group activity itself is the classroom\'s, since an app cannot hold a group, and the ten minutes describe the age and are no time to hold a child to, and Head Start ELOF Goal P-ATL 6 (maintains focus and sustains attention with minimal adult support), whose 36 to 48 month progression reads "With adult support, focuses attention on tasks and experiences for short periods of time, despite interruptions or distractions.", in part, since the lesson teaches keeping your mind on a task despite a distraction, a ball that rolls by, and on a story a teacher reads to the group, while focusing for short periods of time, with adult support, is the child\'s own, day to day.'],
+    generators: ['p3-focus-one', 'p3-focus-first', 'p3-focus-who', 'p3-focus-pic', 'p3-focus-yesno'],
+  },
   {
     id: 'help-a-friend',
     skill: 'Getting along',
-    order: 14,
+    order: 18,
     requires: ['four-feelings'],
     requiresWhy: 'Helping a friend starts by seeing from a face that a friend is sad or scared, feelings first named in Happy, sad, mad and scared.',
     title: 'Helping a friend',
     tagline: 'Kind words and a grown-up',
     lesson: {
-      paragraphs: ['Faces can show feelings. A sad face can have a tear rolling out, a scared face has wide-open eyes, and a happy face has a big smile. When a friend\'s face looks sad or scared, be kind. Ask, are you okay? Sit beside your friend, or bring a teddy to hug. Grown-ups have feelings too. When your grown-up looks sad, ask, are you okay? You can also ask, can I give you a hug?', 'When a friend falls and gets hurt, or is very sad, get a grown-up. Grown-ups know how to help. Laughing at a hurt or scared friend is not kind. It can make your friend feel sad.', 'Sometimes two friends both want one ball, and a fight starts. That is a problem. You can say what the problem is, we both want the ball. Grabbing and pushing are not okay. Keep your hands to yourself, and say, stop, please. Then get a grown-up to help you both. A grown-up can help you take turns, so you both get to play.'],
+      paragraphs: ['Faces can show feelings. A sad face can have a tear rolling out, a scared face has wide-open eyes, and a happy face has a big smile. When a friend\'s face looks sad or scared, be kind. Ask, are you okay? Sit beside your friend, or bring a teddy to hug. Grown-ups have feelings too. When your grown-up looks sad, ask, are you okay? You can also ask, can I give you a hug?', 'When a friend falls and gets hurt, or is very sad, get a grown-up. Grown-ups know how to help. Laughing at a hurt or scared friend is not kind. It can make your friend feel sad. Go away is not a kind thing to say. Walking away from a sad friend is not kind either, because it leaves your friend alone.', 'Sometimes two friends both want one ball, and a fight starts. That is a problem. You can say what the problem is, we both want the ball. Grabbing and pushing are not okay. Keep your hands to yourself, and say, stop, please. Then get a grown-up to help you both. A grown-up can help you take turns, so you both get to play.'],
       keyIdea: 'When a friend looks sad or scared, be kind and ask, are you okay? When a friend is hurt, or you start to fight, get a grown-up.',
       example: { kind: 'face', feeling: 'sad', caption: 'Are you okay?' },
       // Pass MN (earmark E12: I.C.6's distressed grown-up): line 4 is new, so the two paintings move down one line with their lines,
       // and P154 paints the new line (the lesson check: three sad faces had come in a row). Since pass NY line 2 is new too (the faces'
       // signs, below), so all three paintings move down one more line with their lines: each step is the index of the line it paints.
-      pictures: [{ serial: 'P154', alt: 'A small child hugging a grown-up who looks a little sad and hugs the child back', step: 4 }, { serial: 'P130', alt: 'A small child leading a grown-up by the hand to a friend who fell on the grass', step: 5 }, { serial: 'P131', alt: 'A grown-up kneeling beside two small children who take turns rolling one red ball', step: 9 }],
+      // Since pass NZ line 8 is new (below), so the last painting moves down one line with its line.
+      pictures: [{ serial: 'P154', alt: 'A small child hugging a grown-up who looks a little sad and hugs the child back', step: 4 }, { serial: 'P130', alt: 'A small child leading a grown-up by the hand to a friend who fell on the grass', step: 5 }, { serial: 'P131', alt: 'A grown-up kneeling beside two small children who take turns rolling one red ball', step: 10 }],
       script: [
         { say: 'Faces can show feelings. When your friend\'s face looks like this, your friend may be sad.', show: { kind: 'face', feeling: 'sad' } },
         // Pass NY (EARMARKS A181, pass NX's measured lesson reads): the three faces this lesson draws, each with the one sign its
@@ -5509,6 +5699,11 @@ function PREK3_MODULES() { return [
         { say: 'When a friend falls and gets hurt, or is very sad, get a grown-up. Grown-ups know how to help.', show: { kind: 'face', feeling: 'sad' } },
         // Pass MJ (the lesson check, then the alignment read: one idea a line for a three-year-old): taught before its yes or no question.
         { say: 'Laughing at a hurt or scared friend is not kind. It can make your friend feel sad.', show: { kind: 'face', feeling: 'sad' } },
+        // Since pass NZ (the lead's task, from EARMARKS A195's reads): the kind question's wrong choices, go away and walking away, said
+        // here as what is not kind before practice offers them (no line had said either). Walking away from a sad friend, never from a
+        // game, which a shy child may do (the lesson brief's item 2). The two friends are drawn, since a third sad face in a row would
+        // follow lines 6 and 7's.
+        { say: 'Go away is not a kind thing to say. Walking away from a sad friend is not kind either, because it leaves your friend alone.', show: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'pic', name: 'bear' } } },
         // Pass NY (pass NX's measured reads): P-SE 5, cited whole, begins "Begins to recognize and describe social problems.", and Please
         // and thank you's citation says that sentence is taught here, so the line says the problem in words, not only that it is one.
         { say: 'Sometimes two friends both want one ball, and a fight starts. That is a problem. You can say what the problem is, we both want the ball.', show: { kind: 'icon', name: 'ball' } },
@@ -5526,7 +5721,7 @@ function PREK3_MODULES() { return [
   {
     id: 'one-more-one-fewer',
     skill: 'Counting',
-    order: 15,
+    order: 19,
     requires: ['more-or-fewer'],
     requiresWhy: 'One more and one fewer changes a group by one and asks which has more or fewer, the words More and fewer teaches.',
     title: 'One more and one fewer',
@@ -5562,7 +5757,7 @@ function PREK3_MODULES() { return [
   {
     id: 'join-in-play',
     skill: 'Getting along',
-    order: 16,
+    order: 20,
     requires: ['four-feelings'],
     requiresWhy: 'Can I play too? asks how grabbing or being left out makes a friend feel, sad or mad, feelings first named in Happy, sad, mad and scared.',
     title: 'Can I play too?',
@@ -5609,7 +5804,7 @@ function PREK3_MODULES() { return [
   {
     id: 'talk-with-a-friend',
     skill: 'Getting along',
-    order: 17,
+    order: 21,
     requires: ['join-in-play'],
     requiresWhy: 'Talking with a friend takes turns talking back and forth, the way Can I play too? takes turns adding blocks and rolling a ball.',
     title: 'Talking with a friend',
@@ -5634,7 +5829,7 @@ function PREK3_MODULES() { return [
         { say: 'When you talk with a friend, take turns. Listen while your friend talks, and then it is your turn.', show: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'pic', name: 'bear' } } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) I.A.1 (is building awareness of where own body is in space and an understanding of personal boundaries), in part, since the lesson teaches a friend\'s personal space, a bubble of room around each of you, never right in a friend\'s face, while awareness of where one\'s own body is in space as it moves waits (EARMARKS E12), I.C.1 (begins to use effective verbal and nonverbal communication skills, home language, assistive communication, or other preferred methods to develop positive relationships with adults and peers), in part, since the lesson teaches turning toward a friend, a nod and a smile, and hi and bye, while the kind words of asking and thanking are taught in Please and thank you, II.B.2 (begins to use appropriate language, style, and nonverbal cues during communication with familiar adults and peers), in part, since the lesson teaches saying hi to start and bye when you are done, taking turns talking, waiting until a friend stops, turning toward a friend, a nod and a smile, giving a friend some room and not shouting while a friend talks, with friends and with grown-ups you know, while saying something about what a friend said is taught in Talk about it and the language of asking and thanking, please and thank you, in Please and thank you, and Head Start ELOF Goals P-SE 3 (engages in and maintains positive interactions and relationships with other children), in part, since the lesson teaches taking turns in conversations, from the second sentence of its 36 to 48 month progression, "May spontaneously engage in prosocial behaviors with other children, such as sharing and taking turns with materials and in conversations, or may engage in these with prompting from adults.", while the skills of its first sentence are taught in Can I play too?, sharing in Please and thank you, taking turns with materials in Please and thank you and Can I play too?, and doing them without a grown-up, or spontaneously, is the child\'s own (EARMARKS E12), and P-LC 4 (understands, follows, and uses appropriate social and conversational rules), whose 36 to 48 month progression reads "Engages in conversations with adults, other children, or within the group setting lasting two or three conversational turns, and, with support, will sometimes use appropriate tone and volume for different situations.", in part, since the lesson teaches the turns of a conversation with friends and with grown-ups, a hi, a turn each and a bye, and one rule of volume, no shouting while a friend talks, while saying something about what the other one said, which keeps a conversation going for another turn, is taught in Talk about it, and using an appropriate tone and volume for different situations is taught in A voice to fit the place, as pre-K 4\'s Say it to fit teaches it.'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) I.A.1 (is building awareness of where own body is in space and an understanding of personal boundaries), in part, since the lesson teaches a friend\'s personal space, a bubble of room around each of you, never right in a friend\'s face, while awareness of where one\'s own body is in space, on one spot and as it moves, and the rest of personal boundaries, asking before a hug and stopping when a friend says stop, are taught in My body and my space, I.C.1 (begins to use effective verbal and nonverbal communication skills, home language, assistive communication, or other preferred methods to develop positive relationships with adults and peers), in part, since the lesson teaches turning toward a friend, a nod and a smile, and hi and bye, while the kind words of asking and thanking are taught in Please and thank you, II.B.2 (begins to use appropriate language, style, and nonverbal cues during communication with familiar adults and peers), in part, since the lesson teaches saying hi to start and bye when you are done, taking turns talking, waiting until a friend stops, turning toward a friend, a nod and a smile, giving a friend some room and not shouting while a friend talks, with friends and with grown-ups you know, while saying something about what a friend said is taught in Talk about it and the language of asking and thanking, please and thank you, in Please and thank you, and Head Start ELOF Goals P-SE 3 (engages in and maintains positive interactions and relationships with other children), in part, since the lesson teaches taking turns in conversations, from the second sentence of its 36 to 48 month progression, "May spontaneously engage in prosocial behaviors with other children, such as sharing and taking turns with materials and in conversations, or may engage in these with prompting from adults.", while the skills of its first sentence are taught in Can I play too?, sharing in Please and thank you, taking turns with materials in Please and thank you and Can I play too?, and doing them without a grown-up, or spontaneously, is the child\'s own (EARMARKS E12), and P-LC 4 (understands, follows, and uses appropriate social and conversational rules), whose 36 to 48 month progression reads "Engages in conversations with adults, other children, or within the group setting lasting two or three conversational turns, and, with support, will sometimes use appropriate tone and volume for different situations.", in part, since the lesson teaches the turns of a conversation with friends and with grown-ups, a hi, a turn each and a bye, and one rule of volume, no shouting while a friend talks, while saying something about what the other one said, which keeps a conversation going for another turn, is taught in Talk about it, and using an appropriate tone and volume for different situations is taught in A voice to fit the place, as pre-K 4\'s Say it to fit teaches it.'],
     generators: ['p3-talk-listen', 'p3-talk-turn', 'p3-talk-hi-bye', 'p3-talk-yesno', 'p3-talk-room'],
   },
   // Talk about it (pass MR, Mikey's answer to Q70, "Q70 - C"): the second half of Talking with a friend, saying something about what
@@ -5652,7 +5847,7 @@ function PREK3_MODULES() { return [
   {
     id: 'talk-about-it',
     skill: 'Getting along',
-    order: 18,
+    order: 22,
     requires: ['talk-with-a-friend'],
     requiresWhy: 'Talk about it says something about what a friend said, on its own turn, so it builds on the turns of talking and listening in Talking with a friend.',
     title: 'Talk about it',
@@ -5688,7 +5883,7 @@ function PREK3_MODULES() { return [
   {
     id: 'say-what-you-need',
     skill: 'Getting along',
-    order: 19,
+    order: 23,
     requires: ['please-and-thank-you'],
     requiresWhy: 'Say what you need asks a grown-up for water, a coat or a turn with may I and please, the kind words Please and thank you teaches.',
     title: 'Say what you need',
@@ -5727,7 +5922,7 @@ function PREK3_MODULES() { return [
   {
     id: 'voice-to-fit',
     skill: 'Getting along',
-    order: 20,
+    order: 24,
     requiresWhy: 'A voice to fit the place is the first lesson about how loud or soft to speak, so it needs no lesson first. Say what you need, which it named until pass MZ, lends its examples their words but not this idea.',
     title: 'A voice to fit the place',
     tagline: 'A whisper, an inside voice and a big outside voice',
@@ -5762,7 +5957,7 @@ function PREK3_MODULES() { return [
   {
     id: 'rectangles-too',
     skill: 'Shapes',
-    order: 21,
+    order: 25,
     requires: ['triangles-too'],
     requiresWhy: 'Rectangles tells a rectangle from the circle, the square and the triangle at any size and turn, so it builds on Triangles, which sets the triangle beside the circle and the square, big and little, and turned upside down.',
     title: 'Rectangles',
@@ -5979,6 +6174,9 @@ function PREK3_READING_MODULES() { return [
         { say: 'Hearing helps you know what is near. When you hear hoot, an owl may be near, even when you cannot see it.', show: { kind: 'pic', name: 'owl' } },
         { say: 'Listen. Meow, then quack. You heard the cat first, because the cat says meow. You heard the duck second, because the duck says quack.', show: { kind: 'pair', a: { kind: 'pic', name: 'cat' }, b: { kind: 'pic', name: 'duck' } } },
         { say: 'On a farm you might hear a duck quack and a dog woof at the same time. Real animals make lots of sounds, so listen closely to tell them apart.', show: { kind: 'pair', a: { kind: 'pic', name: 'duck' }, b: { kind: 'icon', name: 'dog' } } },
+        // Pass NZ (EARMARKS A181): the voice says two sounds one after another, never together, so the practice says so, and asks which
+        // animal the child heard beside one it did not; this line asks that in the practice's words and works it.
+        { say: 'Listen. Hoot, then buzz, one after another. Which animal did you hear? You heard the owl and the bee. You did not hear the frog, because the frog says ribbit.', show: { kind: 'row', items: [{ kind: 'pic', name: 'owl' }, { kind: 'pic', name: 'bee' }, { kind: 'pic', name: 'frog' }] } },
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) II.D.1 (understands (receptive) and uses (expressive) words to label and describe common objects, people, places, actions, and events), in part, its receptive half for the names of six animals and the words for their sounds, while using them, its expressive half, is the child\'s own talk (EARMARKS E12), and VI.C.1 (explores the characteristics of living organisms), in part, since the lesson explores one characteristic of six animals, the sound each one makes, and that hearing it tells which animal is near, while their other characteristics wait (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes by hearing, a sound telling which animal is near, while the other senses, the descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
@@ -6294,7 +6492,11 @@ function PREK3_READING_MODULES() { return [
       script: [
         { say: 'Your voice can go up high, like a little bird. Listen. Up high!', show: { kind: 'icon', name: 'bird' }, voices: [['Up high!', 'high']] },
         { say: 'Your voice can go down low, the way a big bear growls. Listen. Down low.', show: { kind: 'pic', name: 'bear' }, voices: [['Down low.', 'low']] },
-        { say: 'Now say it like me, up high for the bird, and down low for the bear. Up high! Down low.', show: { kind: 'pair', a: { kind: 'icon', name: 'bird' }, b: { kind: 'pic', name: 'bear' } }, voices: [['Up high!', 'high', 'turn'], ['Down low.', 'low', 'turn']] },
+        // One turn a line, and the turn is the line's last sentence (pass NZ, EARMARKS A195): until then one line asked for both, "Up
+        // high! Down low.", so the child had only the short say-back wait to say up high before the voice went on. Now the bird's turn
+        // and the bear's turn are each the end of a line of their own, and the child has until Next for each.
+        { say: 'Now say it like me, up high for the bird. Up high!', show: { kind: 'icon', name: 'bird' }, voices: [['Up high!', 'high', 'turn']] },
+        { say: 'Now say it down low for the bear, like me. Down low.', show: { kind: 'pic', name: 'bear' }, voices: [['Down low.', 'low', 'turn']] },
         { say: 'When we ask a question, our voice often goes up at the end. Is it a ball?', show: { kind: 'icon', name: 'ball' }, voices: [['Is it a ball?', 'ask']] },
         { say: 'When we tell, our voice often goes down at the end. It is a ball.', show: { kind: 'icon', name: 'ball' }, voices: [['It is a ball.', 'tell']] },
         { say: 'Your turn. Ask it like me, with your voice going up at the end. Is it a ball?', show: { kind: 'icon', name: 'ball' }, voices: [['Is it a ball?', 'ask', 'turn']] },
@@ -6302,7 +6504,10 @@ function PREK3_READING_MODULES() { return [
         { say: 'We can say one word strong, to show it matters most. I want the RED circle, not the blue one.', show: { kind: 'pair', a: { kind: 'item', shape: 'circle', colour: 'red' }, b: { kind: 'item', shape: 'circle', colour: 'blue' } }, voices: [['I want the RED circle, not the blue one.', 'strong']] },
         { say: 'Now I\'ll say the other word strong. I want the red CIRCLE, not the red square.', show: { kind: 'pair', a: { kind: 'item', shape: 'circle', colour: 'red' }, b: { kind: 'item', shape: 'square', colour: 'red' } }, voices: [['I want the red CIRCLE, not the red square.', 'strong']] },
         { say: 'Your turn. Say it like me, with one word strong. I want the RED circle.', show: { kind: 'item', shape: 'circle', colour: 'red' }, voices: [['I want the RED circle.', 'strong', 'turn']] },
-        { say: 'Your voice can go up high for the bird and down low for the bear. It often goes up to ask, and down to tell.', show: { kind: 'pair', a: { kind: 'icon', name: 'bird' }, b: { kind: 'pic', name: 'bear' } } },
+        // The closing line says what its banks ask in their own words (pass NZ, round one's lesson read L3): the yes or no asks whether a
+        // little bird sounds like a voice up high, and Which one sounds like a voice up high? asks it too, and no line had said sounds like.
+        // It says "like your voice", since a line that says "like a" names a real thing to show beside it (tools/picture-candidates.mjs).
+        { say: 'A little bird sounds like your voice up high, and a big bear sounds like your voice down low. Your voice often goes up to ask, and down to tell.', show: { kind: 'pair', a: { kind: 'icon', name: 'bird' }, b: { kind: 'pic', name: 'bear' } } },
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) II.C.2 (mimics and begins to use intonation (changes in pitch or stress) in spoken language), since the lesson models changes in pitch, a voice going up high and down low, up at the end of a question and down at the end of telling, and changes in stress, one word said strong, gives the child a turn after each to say it like the voice, mimicking it, and shows what each is for, to ask, to tell and to say which word matters most, so a child beginning to use them, with the grown-ups and friends around them, is the lesson at work.'],
@@ -7533,7 +7738,7 @@ function PREK_MODULES() { return [
       // Pass ML (the lesson check): the four further things each have a line and a picture of their own, the sky is the sky on a
       // sunny day as the question says it, the sorting line shows two groups of two, and the clothes line shows a coat.
       pictures: [{ serial: 'P102', alt: 'A ripe red strawberry on a white plate', step: 0 }, { serial: 'P103', alt: 'A clear blue sky with one small white cloud', step: 1 }, { serial: 'P104', alt: 'A yellow banana on a kitchen table', step: 2 }, { serial: 'P105', alt: 'Green grass in a sunny yard', step: 3 }, { serial: 'P135', alt: 'A plain red stop sign beside a bowl of blueberries', step: 4 }, { serial: 'P136', alt: 'A yellow lemon beside a green pickle on a plate', step: 5 }],
-      paragraphs: ['Every color has a name. Red is like a strawberry, blue is like the sky on a sunny day, yellow is like a banana, and green is like the grass.', 'Lots of other things have these colors too. A stop sign is red, and a blueberry is blue. A lemon is yellow, and a pickle is green.', 'Two things can be the same color even when their shapes are different, like a red circle and a red square. Naming colors helps us sort, so all the red blocks can go together, and it helps us tell things apart. Look at your clothes and name the colors you are wearing.'],
+      paragraphs: ['Every color has a name. Red is like a strawberry, blue is like the sky on a sunny day, yellow is like a banana, and green is like the grass.', 'Lots of other things have these colors too. A stop sign is red, and a blueberry is blue. A lemon is yellow, and a pickle is green. The ocean is often blue too.', 'Two things can be the same color even when their shapes are different, like a red circle and a red square. Naming colors helps us sort, so all the red blocks can go together, and it helps us tell things apart. Look at your clothes and name the colors you are wearing.'],
       keyIdea: 'Every color has a name, and two things can match by color alone.',
       example: { kind: 'swatch', colour: 'red', caption: 'Red.' },
       script: [
@@ -7543,6 +7748,10 @@ function PREK_MODULES() { return [
         { say: 'This color is green, like the grass. Our word is green. ' + sayAlong('green', ['giant', 'mouse', 'silly', 'fast', 'stretch']), show: { kind: 'swatch', colour: 'green' } },
         { say: 'Lots of other things have these colors too. A stop sign is red, and a blueberry is blue.', show: { kind: 'pair', a: { kind: 'swatch', colour: 'red' }, b: { kind: 'swatch', colour: 'blue' } } },
         { say: 'A lemon is yellow, and a pickle is green.', show: { kind: 'pair', a: { kind: 'swatch', colour: 'yellow' }, b: { kind: 'swatch', colour: 'green' } } },
+        // Pass NZ (EARMARKS A181): "What color is a blueberry?" said its own answer, so the bank no longer asks it, and asks about the
+        // ocean said here instead, drawn by the app beside the blue it often is (a blueberry stays a blue thing to learn). Often, since an
+        // ocean can look green or gray, as Red and blue says of the sea.
+        { say: 'The ocean is often blue too.', show: { kind: 'pair', a: { kind: 'swatch', colour: 'blue' }, b: { kind: 'icon', name: 'ocean' } } },
         { say: 'A red circle and a red square are the same color, even though their shapes are different.', show: { kind: 'pair', a: { kind: 'item', shape: 'circle', colour: 'red' }, b: { kind: 'item', shape: 'square', colour: 'red' } } },
         { say: 'Colors help us sort. All the red blocks can go together, and all the blue blocks can go together.', show: { kind: 'pair', stack: true, a: { kind: 'pattern', items: ['square', 'square'], colour: 'red' }, b: { kind: 'pattern', items: ['square', 'square'], colour: 'blue' } } },
         { say: 'Look at your clothes. Can you name a color you are wearing today?', show: { kind: 'icon', name: 'coat' } },
@@ -7588,7 +7797,7 @@ function PREK_MODULES() { return [
     lesson: {
       // Pass ML (the lesson check): where each vehicle goes is two lines, each showing the two it names, and the cars outside are
       // seen with a grown-up.
-      pictures: [{ serial: 'P107', alt: 'A boat on the water and a rocket rising into the sky', step: 5 }],
+      pictures: [{ serial: 'P107', alt: 'A boat on the water and a rocket rising into the sky', step: 6 }],
       paragraphs: ['Two things match when they look just alike, with the same shape, the same color and the same parts. When one looks different, it is the odd one out.', 'Vehicles carry people and things. A car drives on the road, and a train runs on a track. A boat goes on the water, and a rocket goes up into space. To match them, look at their parts, like wheels.', 'When you are out with a grown-up, two cars match when they have the same color and the same shape.'],
       keyIdea: 'The same means just alike. Look at the shape, the color and the parts.',
       example: { kind: 'pair', a: { kind: 'art', name: 'car' }, b: { kind: 'art', name: 'car' }, caption: 'Two cars. They are the same.' },
@@ -7596,13 +7805,17 @@ function PREK_MODULES() { return [
         { say: 'Look at this car. See its shape and its wheels.', show: { kind: 'art', name: 'car' } },
         { say: 'Here is another car, just the same. The two cars match.', show: { kind: 'pair', a: { kind: 'art', name: 'car' }, b: { kind: 'art', name: 'car' } } },
         { say: 'This is a train. It is not the same as the car, so it is different.', show: { kind: 'pair', a: { kind: 'art', name: 'car' }, b: { kind: 'art', name: 'train' } } },
+        // Pass NZ (EARMARKS A181): the practice asks for the two alike and the one that is different in these words, so a line asks
+        // it in them first and works it on three vehicles the app draws in a row, two boats and a bus (a row draws icons; the cars and the
+        // train are coloring outlines, drawn at a size a row's cell cannot hold); the painting P107 moved to step 6 with it.
+        { say: 'When you practice, find the two that are the same, then tap the one that is different. Here, the two boats are the same, and the bus is different.', show: { kind: 'row', items: [{ kind: 'icon', name: 'boat' }, { kind: 'icon', name: 'boat' }, { kind: 'icon', name: 'bus' }] } },
         { say: 'To match, look at the parts. A car has wheels, and a boat has none.', show: { kind: 'pair', a: { kind: 'art', name: 'car' }, b: { kind: 'art', name: 'boat' } } },
         { say: 'A car drives on the road, and a train runs on a track.', show: { kind: 'pair', a: { kind: 'art', name: 'car' }, b: { kind: 'art', name: 'train' } } },
         { say: 'A boat goes on the water, and a rocket goes up into space.', show: { kind: 'pair', a: { kind: 'art', name: 'boat' }, b: { kind: 'art', name: 'rocket' } } },
         { say: 'When you are out with a grown-up and see two cars, look at their color and their shape. Do they match?', show: { kind: 'pair', a: { kind: 'art', name: 'car' }, b: { kind: 'art', name: 'car' } } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.D.1 (sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different), in part, since the lesson finds the vehicle that is the same and the one that is different, by its shape and its parts, while describing how the groups are similar and different is the child\'s own talk, for a grown-up to hear (EARMARKS E13), and Head Start ELOF Goal P-SCI 3 (compares and categorizes observable phenomena), whose 48 to 60 month progression reads "With increasing independence, sorts objects into groups based on more complex attributes, such as weight, sound, or texture. Uses measurement tools to assess the properties of and compare observable phenomena.", in part, since the lesson sorts vehicles by their parts and by where they go, while using measurement tools waits (EARMARKS E13).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.D.1 (sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different), in part, since the lesson finds the vehicle that is the same and the one that is different, by its shape and its parts, while describing how the groups are similar and different is the child\'s own talk, for a grown-up to hear (EARMARKS E13), and Head Start ELOF Goal P-SCI 3 (compares and categorizes observable phenomena), whose 48 to 60 month progression reads "With increasing independence, sorts objects into groups based on more complex attributes, such as weight, sound, or texture. Uses measurement tools to assess the properties of and compare observable phenomena.", in part, since the lesson sorts vehicles by their parts and by where they go, while sorting them with increasing independence is the child\'s own, and using measurement tools waits (EARMARKS E13).'],
     generators: ['pm-same-vehicles', 'pm-different-vehicles', 'pm-vehicle-where', 'pm-tap-vehicle', 'pm-same-vehicles'],
   },
   {
@@ -7616,7 +7829,7 @@ function PREK_MODULES() { return [
     lesson: {
       // Pass ML (the lesson check): a balloon is light, not heavy, the way a lamp's light is not meant, and the robot is this robot,
       // since not every robot has arms and legs.
-      pictures: [{ serial: 'P108', alt: 'A real butterfly with open wings beside a small toy robot with two arms and two legs', step: 4 }],
+      pictures: [{ serial: 'P108', alt: 'A real butterfly with open wings beside a small toy robot with two arms and two legs', step: 5 }],
       paragraphs: ['Two things match when they look just alike, with the same shape, the same color and the same parts. When one looks different, it is the odd one out.', 'Some things are almost alike. A ball and a balloon are both round, but a balloon is light, not heavy, and has a string. A star has points, a butterfly has wings, a flower has petals, and this robot has arms and legs.', 'You have two arms and two legs, and so does this robot.'],
       keyIdea: 'The same means just alike. Look closely, because some things are almost alike.',
       example: { kind: 'pair', a: { kind: 'art', name: 'ball' }, b: { kind: 'art', name: 'ball' }, caption: 'Two balls. They are the same.' },
@@ -7625,11 +7838,15 @@ function PREK_MODULES() { return [
         { say: 'Here is another ball, just the same. The two balls match.', show: { kind: 'pair', a: { kind: 'art', name: 'ball' }, b: { kind: 'art', name: 'ball' } } },
         { say: 'This is a balloon. It is light, not heavy, and it has a string, so it is different from the ball.', show: { kind: 'pair', a: { kind: 'art', name: 'ball' }, b: { kind: 'art', name: 'balloon' } } },
         { say: 'Look closely, because some things are almost alike. A star has points, and a flower has petals.', show: { kind: 'pair', a: { kind: 'art', name: 'star' }, b: { kind: 'art', name: 'flower' } } },
+        // Since pass NZ's round one (its lesson read L2) the practice's find-the-different question is asked in a line in its own words, as
+        // Match the vehicles' is, and worked on a row the app draws: two balls and a star, as icons, since a row cannot hold the outlines
+        // the practice draws (so P108 moved to step 5).
+        { say: 'When you practice, find the two that are the same, then tap the one that is different. Here, the two balls are the same, and the star is different.', show: { kind: 'row', items: [{ kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'star' }] } },
         { say: 'A butterfly has wings, and this robot has arms and legs.', show: { kind: 'pair', a: { kind: 'art', name: 'butterfly' }, b: { kind: 'art', name: 'robot' } } },
         { say: 'You have two arms and two legs, and so does this robot. Can you wiggle yours?', show: { kind: 'art', name: 'robot' } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.D.1 (sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different), in part, since the lesson finds the thing that is the same and the one that is different, by its parts, while describing how the groups are similar and different is the child\'s own talk, for a grown-up to hear (EARMARKS E13), and VI.B.1 (identifies and compares observable properties of objects such as color, shape, texture, and size), since the lesson identifies and compares what common things have, a ball\'s round shape, a balloon\'s string, a star\'s points and a flower\'s petals, and Head Start ELOF Goal P-SCI 3 (compares and categorizes observable phenomena), whose 48 to 60 month progression reads "With increasing independence, sorts objects into groups based on more complex attributes, such as weight, sound, or texture. Uses measurement tools to assess the properties of and compare observable phenomena.", in part, since the lesson sorts things by their parts, points, petals, wings, arms and legs and a string, and tells a light balloon from a ball, while using measurement tools waits (EARMARKS E13).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.D.1 (sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different), in part, since the lesson finds the thing that is the same and the one that is different, by its parts, while describing how the groups are similar and different is the child\'s own talk, for a grown-up to hear (EARMARKS E13), and VI.B.1 (identifies and compares observable properties of objects such as color, shape, texture, and size), since the lesson identifies and compares what common things have, a ball\'s round shape, a balloon\'s string, a star\'s points and a flower\'s petals, and Head Start ELOF Goal P-SCI 3 (compares and categorizes observable phenomena), whose 48 to 60 month progression reads "With increasing independence, sorts objects into groups based on more complex attributes, such as weight, sound, or texture. Uses measurement tools to assess the properties of and compare observable phenomena.", in part, since the lesson sorts things by their parts, points, petals, wings, arms and legs and a string, and tells a light balloon from a ball, while sorting them with increasing independence is the child\'s own, and using measurement tools waits (EARMARKS E13).'],
     generators: ['pm-same-things', 'pm-different-things', 'pm-thing-part', 'pm-same-things', 'pm-thing-part'],
   },
   {
@@ -7644,7 +7861,7 @@ function PREK_MODULES() { return [
       // Pass ML (the lesson check): how a whale breathes is said where the question asks it, the painting of a huge whale beside a
       // tiny fish has a line of its own, after the line that says the pictures can be the same size, and many turtles live in and
       // near the water, not all (Texas has box turtles that live on dry land).
-      pictures: [{ serial: 'P109', alt: 'A huge whale swimming beside a tiny fish in the ocean', step: 5 }],
+      pictures: [{ serial: 'P109', alt: 'A huge whale swimming beside a tiny fish in the ocean', step: 6 }],
       paragraphs: ['Two things match when they look just alike, with the same shape, the same color and the same parts. When one looks different, it is the odd one out.', 'Water animals live in or near water. A whale and a fish both swim, but they are different. A whale comes up to the top of the water to breathe air, and a fish breathes under the water. In real life a whale is much, much bigger than most fish, even when their pictures are the same size. Many turtles and frogs live in and near the water too, and a duck swims on top of it.'],
       keyIdea: 'The same means just alike. Animals that look a little alike can still be different.',
       example: { kind: 'pair', a: { kind: 'pic', name: 'whale' }, b: { kind: 'pic', name: 'whale' }, caption: 'Two whales. They are the same.' },
@@ -7652,6 +7869,9 @@ function PREK_MODULES() { return [
         { say: 'Look at this whale. See its shape and its color.', show: { kind: 'pic', name: 'whale' } },
         { say: 'Here is another whale, just the same. The two whales match.', show: { kind: 'pair', a: { kind: 'pic', name: 'whale' }, b: { kind: 'pic', name: 'whale' } } },
         { say: 'This is a fish. It is not the same as the whale, so it is different.', show: { kind: 'pair', a: { kind: 'pic', name: 'whale' }, b: { kind: 'pic', name: 'fish' } } },
+        // Since pass NZ's round one (its lesson read L2) the practice's find-the-different question is asked in a line in its own words, as
+        // Match the vehicles' is, and worked on a row the app draws: two whales and a fish (so P109 moved to step 6).
+        { say: 'When you practice, find the two that are the same, then tap the one that is different. Here, the two whales are the same, and the fish is different.', show: { kind: 'row', items: [{ kind: 'pic', name: 'whale' }, { kind: 'pic', name: 'whale' }, { kind: 'pic', name: 'fish' }] } },
         { say: 'A whale and a fish both swim. A whale comes up to the top of the water to breathe air, and a fish breathes under the water.', show: { kind: 'pair', a: { kind: 'pic', name: 'whale' }, b: { kind: 'pic', name: 'fish' } } },
         { say: 'In real life, a whale is much, much bigger than most fish, even when their pictures are the same size.', show: { kind: 'pair', a: { kind: 'pic', name: 'whale' }, b: { kind: 'pic', name: 'fish' } } },
         { say: 'Side by side in the ocean, a whale is huge, and a fish is tiny.', show: { kind: 'pair', a: { kind: 'pic', name: 'whale', size: 120 }, b: { kind: 'pic', name: 'fish', size: 34 } } },
@@ -7671,7 +7891,7 @@ function PREK_MODULES() { return [
     requires: ['same-and-different'],
     requiresWhy: 'Matching two land animals that are just the same builds on Same and different.',
     lesson: {
-      pictures: [{ serial: 'P110', alt: 'A brown bear with round ears beside a white rabbit with long ears', step: 3 }],
+      pictures: [{ serial: 'P110', alt: 'A brown bear with round ears beside a white rabbit with long ears', step: 4 }],
       paragraphs: ['Two things match when they look just alike, with the same shape, the same color and the same parts. When one looks different, it is the odd one out.', 'Land animals live on land. A bear has round ears, a rabbit has long ears, and a fox has pointy ears, so ears help tell them apart. A cat has pointy ears too, so look at the face and the color as well.', 'A snail has no ears and no legs, and it slides along on one flat foot. An owl has big round eyes, and most owls hunt at night.'],
       keyIdea: 'The same means just alike. Look at the ears, the face and the color.',
       example: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'bear' }, caption: 'Two bears. They are the same.' },
@@ -7679,13 +7899,16 @@ function PREK_MODULES() { return [
         { say: 'Look at this bear. See its round ears and its color.', show: { kind: 'pic', name: 'bear' } },
         { say: 'Here is another bear, just the same. The two bears match.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'bear' } } },
         { say: 'This is a fox. It is not the same as the bear, so it is different.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'fox' } } },
+        // Since pass NZ's round one (its lesson read L2) the practice's find-the-different question is asked in a line in its own words, as
+        // Match the vehicles' is, and worked on a row the app draws: two bears and a fox (so P110 moved to step 4).
+        { say: 'When you practice, find the two that are the same, then tap the one that is different. Here, the two bears are the same, and the fox is different.', show: { kind: 'row', items: [{ kind: 'pic', name: 'bear' }, { kind: 'pic', name: 'bear' }, { kind: 'pic', name: 'fox' }] } },
         { say: 'Ears help tell animals apart. A bear has round ears, and a rabbit has long ears.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' } } },
         { say: 'A fox has pointy ears, and so does a cat, so look at the face and the color too.', show: { kind: 'pair', a: { kind: 'pic', name: 'fox' }, b: { kind: 'pic', name: 'cat' } } },
         { say: 'A snail has no ears and no legs at all. It slides along slowly on one flat foot.', show: { kind: 'pic', name: 'snail' } },
         { say: 'An owl has big round eyes, and most owls hunt at night. The tufts on top of its head are feathers, not ears.', show: { kind: 'pic', name: 'owl' } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.D.1 (sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different), in part, since the lesson finds the animal that is the same and the one that is different, by its ears, its face and its color, while describing how the groups are similar and different is the child\'s own talk, for a grown-up to hear (EARMARKS E13), and VI.C.1 (describes the characteristics of living organisms), in part, since the lesson teaches characteristics of animals, a bear\'s round ears, a rabbit\'s long ears, the pointy ears of a fox and a cat, a snail\'s one flat foot and an owl\'s big round eyes, while describing them is the child\'s own talk (EARMARKS E13), and Head Start ELOF Goal P-SCI 3 (compares and categorizes observable phenomena), whose 48 to 60 month progression reads "With increasing independence, sorts objects into groups based on more complex attributes, such as weight, sound, or texture. Uses measurement tools to assess the properties of and compare observable phenomena.", in part, since the lesson sorts animals by their ears, faces and color, while using measurement tools waits (EARMARKS E13).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.D.1 (sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different), in part, since the lesson finds the animal that is the same and the one that is different, by its ears, its face and its color, while describing how the groups are similar and different is the child\'s own talk, for a grown-up to hear (EARMARKS E13), and VI.C.1 (describes the characteristics of living organisms), in part, since the lesson teaches characteristics of animals, a bear\'s round ears, a rabbit\'s long ears, the pointy ears of a fox and a cat, a snail\'s one flat foot and an owl\'s big round eyes, while describing them is the child\'s own talk (EARMARKS E13), and Head Start ELOF Goal P-SCI 3 (compares and categorizes observable phenomena), whose 48 to 60 month progression reads "With increasing independence, sorts objects into groups based on more complex attributes, such as weight, sound, or texture. Uses measurement tools to assess the properties of and compare observable phenomena.", in part, since the lesson sorts animals by their ears, faces and color, while sorting them with increasing independence is the child\'s own, and using measurement tools waits (EARMARKS E13).'],
     generators: ['pm-same-land', 'pm-different-land', 'pm-land-ears', 'pm-same-land', 'pm-land-ears'],
   },
   {
@@ -7699,7 +7922,7 @@ function PREK_MODULES() { return [
     lesson: {
       // Pass ML (the lesson check): a square is a rectangle too (pass JW), so the lesson's rectangle is a long one, with two long
       // sides and two short ones, and the circle's no corners is said aloud.
-      pictures: [{ serial: 'P111', alt: 'A wooden door, a square window and a round clock on the wall of a house', step: 4 }],
+      pictures: [{ serial: 'P111', alt: 'A wooden door, a square window and a round clock on the wall of a house', step: 5 }],
       paragraphs: ['Two things match when they look just alike, with the same shape, the same color and the same parts. When one looks different, it is the odd one out.', 'Count the corners to tell shapes apart. A triangle has three, a square and a rectangle have four, and a circle has none. A square has four sides that are all the same length, and a long rectangle has two long sides and two short ones.', 'Shapes are all around the house. Most doors are rectangles, a window can be a square, and a clock can be a circle.'],
       keyIdea: 'The same means just alike. Count the corners and look at the sides.',
       example: { kind: 'pair', a: { kind: 'shape', name: 'triangle' }, b: { kind: 'shape', name: 'triangle' }, caption: 'Two triangles. They are the same.' },
@@ -7707,6 +7930,9 @@ function PREK_MODULES() { return [
         { say: 'Look at this triangle. It has three corners.', show: { kind: 'shape', name: 'triangle' } },
         { say: 'Here is another triangle, just the same. The two triangles match.', show: { kind: 'pair', a: { kind: 'shape', name: 'triangle' }, b: { kind: 'shape', name: 'triangle' } } },
         { say: 'This is a circle. It has no corners, so it is not the same as the triangle. It is different.', show: { kind: 'pair', a: { kind: 'shape', name: 'triangle' }, b: { kind: 'shape', name: 'circle' } } },
+        // Since pass NZ's round one (its lesson read L2) the practice's find-the-different question is asked in a line in its own words, as
+        // Match the vehicles' is, and worked on a row the app draws: two triangles and a circle (so P111 moved to step 5).
+        { say: 'When you practice, find the two that are the same, then tap the one that is different. Here, the two triangles are just the same, and the circle is different.', show: { kind: 'row', items: [{ kind: 'shape', name: 'triangle' }, { kind: 'shape', name: 'triangle' }, { kind: 'shape', name: 'circle' }] } },
         { say: 'A square and a rectangle both have four corners. A square\'s four sides are all the same length. This rectangle is long, with two long sides and two short ones.', show: { kind: 'pair', a: { kind: 'shape', name: 'square' }, b: { kind: 'shape', name: 'rectangle' } } },
         { say: 'Look for shapes at home. Most doors are rectangles, a window can be a square, and a clock can be a circle.', show: { kind: 'row', items: [{ kind: 'shape', name: 'rectangle' }, { kind: 'shape', name: 'square' }, { kind: 'shape', name: 'circle' }] } },
         { say: 'Draw a triangle in the air with your finger. One, two, three corners!', show: { kind: 'shape', name: 'triangle' } },
@@ -7960,15 +8186,27 @@ function PREK_MODULES() { return [
     lesson: {
       // Pass ML (the lesson check): the kind thing to do, each good choice's reason and each way to wait's reason are said on the
       // lines, as the questions say them, and every line has a picture.
-      pictures: [{ serial: 'P120', alt: 'Two children at a swing, one swinging while the other waits for a turn on a bench well away from it, beside their teacher, who watches the swing', step: 1 }, { serial: 'P142', alt: 'A small child listening while a friend is talking', step: 4 }, { serial: 'P143', alt: 'A small child dropping a snack wrapper into a trash can', step: 5 }, { serial: 'P144', alt: 'A small child helping a friend pick up dropped crayons', step: 6 }, { serial: 'P145', alt: 'A small child on a bench taking a slow, calm breath while waiting for a turn', step: 7 }],
-      paragraphs: ['When two people want the same thing, they can take turns. That is the kind thing to do. One goes first while the other waits, and then they swap, so both get a turn.', 'Sharing is different. When friends share, they both use the thing at the same time. Good choices like these help everyone get along. When someone is talking, listen, because it shows you care what they say. When you finish a snack, throw away the wrapper, so the room stays clean for everyone. When a friend drops their crayons, help pick them up.', 'Waiting for a turn can feel hard, and that is okay. A slow breath helps you feel calm, counting to ten helps the wait go by, and cheering for your friend is kind. Soon it is your turn.'],
+      // Since pass NZ (the lead's task, from EARMARKS A181's reads) lines 4 and 6 are new: the things the turns, the turns or sharing
+      // and the waiting questions name (the slide, a new book, the red crayon, a box of blocks, a box of crayons and crackers in one
+      // bowl), which no line of this lesson had said. The four paintings below them move down two lines with their lines (each step is
+      // the index of the line it paints).
+      // Since round one's lesson read of pass NZ (its item 8, and engineer A's note), in plain terms: each kind of question this lesson's
+      // banks ask is asked on a line in the bank's own words, the kind thing to do (line 4, the swing the first lines told of) and taking
+      // turns or sharing (line 8, after the sharing lines), each asked and then answered; the four paintings move down two more lines with
+      // their lines. Line 7's box of crayons is drawn as the crayon box, where the red crayon of line 5 had stood for it too.
+      pictures: [{ serial: 'P120', alt: 'Two children at a swing, one swinging while the other waits for a turn on a bench well away from it, beside their teacher, who watches the swing', step: 1 }, { serial: 'P142', alt: 'A small child listening while a friend is talking', step: 8 }, { serial: 'P143', alt: 'A small child dropping a snack wrapper into a trash can', step: 9 }, { serial: 'P144', alt: 'A small child helping a friend pick up dropped crayons', step: 10 }, { serial: 'P145', alt: 'A small child on a bench taking a slow, calm breath while waiting for a turn', step: 11 }],
+      paragraphs: ['When two people want the same thing, they can take turns. That is the kind thing to do. One goes first while the other waits, and then they swap, so both get a turn. Taking turns works with lots of things, like the slide, a new book and the red crayon.', 'Sharing is different. When friends share, they both use the thing at the same time, like a box of blocks, a box of crayons or crackers in one bowl. Is it taking turns or sharing? When one friend goes first and the other waits, it is taking turns. Good choices like these help everyone get along. When someone is talking, listen, because it shows you care what they say. When you finish a snack, throw away the wrapper, so the room stays clean for everyone. When a friend drops their crayons, help pick them up.', 'Waiting for a turn can feel hard, and that is okay. A slow breath helps you feel calm, counting to ten helps the wait go by, and cheering for your friend is kind. Soon it is your turn.'],
       keyIdea: 'Wait, and then it is your turn. Taking turns and sharing are kind to everyone.',
       example: { kind: 'pair', a: { kind: 'pic', name: 'frog' }, b: { kind: 'pic', name: 'turtle' }, caption: 'Two friends, one swing. Take turns.' },
       script: [
         { say: 'Two friends both want one swing. If they both pull, nobody gets to swing.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' } } },
         { say: 'So they take turns. That is the kind thing to do. First one friend swings while the other waits.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' } } },
         { say: 'Then they swap, and it is the other friend\'s turn. Sam has a turn, and then it is Ana\'s turn.', show: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'pic', name: 'bear' } } },
+        { say: 'What is the kind thing to do when you and a friend both want the swing? You take turns on the swing, so you both get to play.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' } } },
+        { say: 'Taking turns works with the slide, a new book and the red crayon, too.', show: { kind: 'row', items: [{ kind: 'icon', name: 'slide' }, { kind: 'icon', name: 'book' }, { kind: 'icon', name: 'crayon' }] } },
         { say: 'Sharing is different. Two friends can share one ball and both play at the same time. Share it!', show: { kind: 'art', name: 'ball' } },
+        { say: 'Friends can share a box of blocks, a box of crayons and crackers in one bowl, too.', show: { kind: 'pair', a: { kind: 'icon', name: 'block' }, b: { kind: 'icon', name: 'box~crayons' } } },
+        { say: 'Sam swings while Ana waits, and then Ana swings. Is this taking turns or sharing? It is taking turns, because one friend goes first.', show: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'pic', name: 'bear' } } },
         { say: 'Good choices help everyone. When someone is talking, listen, because it shows you care what they say.', show: null },
         { say: 'When you finish a snack, throw away the wrapper, so the room stays clean for everyone.', show: null },
         { say: 'When a friend drops their crayons, help pick them up, because it helps your friend.', show: null },
@@ -8042,6 +8280,83 @@ function PREK_MODULES() { return [
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.B.3 (identifies and discusses the roles and responsibilities of family, school, and community helpers as people who work together to make the community a safer place for everyone), in part, since the lesson teaches the jobs, tools and workplaces of a teacher, a firefighter, a doctor, a mail carrier and a police officer, that firefighters and police officers keep people safe and that every helper\'s job helps us all, and a child\'s own jobs at home and at school, while family members\' roles, the discussing, which only a grown-up can hear, and how helpers work together to make the community safer for everyone wait (EARMARKS E13), and II.D.1 (understands (receptive) and uses (expressive) a growing variety of words to label, describe and make connections among objects, people, places, actions, and events), in part, its receptive half for words that label people and places and make connections among them and the actions and tools of each job, a teacher, a firefighter, a doctor, a mail carrier and a police officer, a school, a fire station, a doctor\'s office, a hospital, a post office and a police station, and what each helper does and uses, puts out fires by spraying water from a hose, listens to your heart with a stethoscope, reads stories and writes on a whiteboard, and brings letters in a mail truck, while using them, its expressive half, is the child\'s own talk (EARMARKS E13), and its words for events, and for actions beyond the helpers\' jobs, are taught in Things we do. The Head Start ELOF names no preschool goal for community helpers\' roles.'],
     generators: ['ck-which-helper', 'ck-job-tool', 'pk-helper-where', 'pk-helper-scene', 'ck-which-helper'],
   },
+  // Pass OA (engineer A), pre-K 4's Self-Concept outcomes of the 2027 recommendations (docs/standards/tea-pk4-2027-recommended.txt):
+  // I.A.1 whole, where your own body is in space and respecting personal boundaries, and I.A.2's attributes, described and set side by
+  // side, in part. In plain terms: a four-year-old moves first, with the voice and a grown-up near (one spot, arms out wide, a slow turn,
+  // then a slow walk that stops before a bump), leaves a little space in a line, hears two pairs of children described (what is the same
+  // about them and what is different, hair or eyes) and describes their own hair and eyes to a grown-up with a mirror; then learns what
+  // respecting a friend's space is: ask first and wait for the answer, a no thank you that is okay to say and to hear, never a hug anyway,
+  // and stop meaning stop, as kindergarten's My space and my no teaches it ("People ask before a hug"). Anjali, Jonah, Bianca and Vincent are new
+  // to the course, since Taking turns draws Ana and Sam as the rabbit and the bear.
+  {
+    id: 'my-space-your-space',
+    skill: 'Getting along',
+    order: 19,
+    requiresWhy: 'My space and your space says every word it asks in its own lines, so it needs no lesson first.',
+    title: 'My space and your space',
+    tagline: 'My bubble, your bubble, and asking first',
+    lesson: {
+      paragraphs: ['Your body takes up space. The space all around your body is your personal space. We call it your space bubble, and it goes where you go. Stand or sit on one spot, stretch your arms out wide and turn slowly to feel it. Walk slowly to a grown-up, look where you are going, do not run, and stop before you bump into anything. In a line, leave a little space in front of you, not right up against a friend, and when the friend in front of you stops, stop too.', 'Every person has their own look. Anjali has wavy black hair and brown eyes, and Jonah has straight red hair and brown eyes, so their eyes are the same and their hair is different. Bianca and Vincent both have curly hair, and Bianca has brown eyes while Vincent has blue eyes, so their hair is the same and their eyes are different. People look different, and that is okay. With a mirror, a child can describe their own hair and eyes to a grown-up.', 'Respecting a friend\'s space means asking first. Ask before you hug a friend or hold a friend\'s hand, wait for the answer, and do not grab without asking. A friend can say yes, or no thank you, and both are okay. Yes means you can hug, or hold hands. If a friend says no, say okay and do not hug anyway, and when you are playing and a friend says stop, stop right away. Your body is yours too. You can say no thank you, or say stop, and if a friend does not stop, tell your grown-up.'],
+      keyIdea: 'Your personal space is your space bubble, all around your body. Ask first, wait for the answer, and stop when a friend says stop.',
+      example: { kind: 'pair', a: { kind: 'icon', name: 'stop' }, b: { kind: 'icon', name: 'bubble' }, caption: 'Stop means stop, and your bubble goes where you go.' },
+      pictures: [{ serial: 'P198', alt: 'Two small children standing side by side in a sunny classroom and smiling, a girl with wavy black hair, brown eyes and medium brown skin in a lavender sweater, and a boy with straight red hair, brown eyes and light olive skin in a mint-green hoodie', step: 4 }, { serial: 'P203', alt: 'Two small children standing side by side in a classroom and smiling, a girl with brown hair in a round afro, brown eyes and warm brown skin in a sky-blue dress, and a boy with brown hair in a round afro, blue eyes and warm brown skin in a mustard-yellow sweater', step: 5 }],
+      script: [
+        { say: 'Your body takes up space. The space all around your body is your personal space. We call it your space bubble, and it goes where you go.', show: { kind: 'icon', name: 'bubble' } },
+        { say: 'Now you try, with your grown-up near. Stand or sit on one spot. Stretch your arms out wide, and turn slowly. That is your bubble.', show: null },
+        { say: 'Now walk slowly to your grown-up, and look where you are going. Do not run, and stop before you bump into anything.', show: null },
+        { say: 'In a line, leave a little space in front of you, not right up against a friend. When the friend in front of you stops, you stop too.', show: { kind: 'row', items: [{ kind: 'pic', name: 'bear' }, { kind: 'pic', name: 'rabbit' }, { kind: 'pic', name: 'owl' }] } },
+        { say: 'Anjali has wavy black hair and brown eyes, and Jonah has straight red hair and brown eyes. What is the same about Anjali and Jonah? Their eyes are both brown. Their hair is different!', show: null },
+        { say: 'Bianca and Vincent both have curly hair. Bianca has brown eyes, and Vincent has blue eyes. What is different about Bianca and Vincent? Their eyes! People look different, and that is okay.', show: null },
+        { say: 'Every person has their own look. Now you try. Look in a mirror with your grown-up. Tell your grown-up about your hair and your eyes, like, I have curly hair and brown eyes.', show: null },
+        { say: 'Respecting a friend\'s space means asking first. Ask before you hug a friend or hold a friend\'s hand, and wait for the answer. Do not grab without asking.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' } } },
+        { say: 'Your friend can say yes, or no thank you, and both are okay. Yes means you can hug, or hold hands. If your friend says no, say okay, and do not hug anyway.', show: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'pic', name: 'bear' } } },
+        { say: 'Anjali asks, can I hold your hand? Her friend says no thank you, so Anjali says okay. Who respected a friend\'s space? Anjali did!', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' } } },
+        { say: 'When you are playing and a friend says stop, stop right away. Do not keep playing. Your body is yours too, and you can say no thank you, or say stop. If a friend does not stop, tell your grown-up.', show: { kind: 'icon', name: 'stop' } },
+        { say: 'Your personal space is your space bubble, all around your body. Ask first, wait for the answer, and stop when a friend says stop.', show: { kind: 'icon', name: 'bubble' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) I.A.1 (is aware of where own body is in space and respects personal boundaries), since the lesson builds awareness of where your own body is in space by movement the child does with the voice, on one spot with arms stretched out wide and a slow turn, and a slow walk to a grown-up that stops before a bump, personal space as a bubble all around your body that goes where you go, and a little space in a line, and teaches what respecting a personal boundary is, asking before a hug or holding a friend\'s hand and waiting for the answer, a no thank you that is okay to say and to hear, never a hug anyway, stopping right away when a friend says stop, and saying no thank you or stop yourself, I.A.2 (describes their own attributes, and expresses personal preferences), in part, since the lesson teaches describing attributes, wavy, curly or straight hair, its color and the color of eyes, and what is the same and what is different about two children\'s looks, and prompts the child to describe their own hair and eyes to a grown-up with a mirror, while expressing preferences is taught in I can, and I am learning, and describing one\'s own attributes is the child\'s own talk with a grown-up, which the app never hears or keeps, VII.A.1 (identifies and describes similarities and differences between self, classmates, families, and others, including personal characteristics), in part, since the lesson teaches what is the same and what is different about the personal characteristics of two pairs of children, their hair and their eyes, and prompts the child to describe their own hair and eyes to a grown-up with a mirror, while telling how their own look is the same as a classmate\'s or different is the child\'s own talk with a grown-up, and the similarities and differences of families wait, and Head Start ELOF Goal P-SE 9 (recognizes self as a unique individual having own abilities, characteristics, emotions, and interests), in part, since the lesson teaches the characteristics of its 48 to 60 month progression, "Describes a larger range of individual characteristics and interests and communicates how these are similar or different from those of other people.", how one child\'s hair and eyes can be the same as another\'s or different, while describing and communicating one\'s own is the child\'s own talk with a grown-up, interests and abilities are taught in I can, and I am learning, and emotions wait.'],
+    generators: ['p4-bubble-ask', 'p4-bubble-yesno', 'p4-bubble-same', 'p4-bubble-move', 'p4-bubble-who'],
+  },
+  // Pass OA (engineer A), pre-K 4's I.A.2 personal preferences and I.A.3 strengths and limitations, each in part. In plain terms: two
+  // children's favorite toys and why (Anjali's kite flies high, Jonah's ball bounces), so a preference is told with its reason; what each
+  // can make (a strength named as what a child did, never a fixed trait: the lead's design input from the week's research sweep); and
+  // not yet, said without shame: Jonah's laces come undone and Anjali's zipper will not go up, so each says not yet, I am still learning,
+  // keeps trying and asks for help, and grown-ups have things they cannot do yet too. The child's own favorites, strengths and what they
+  // are still learning are told to a grown-up in two turns, and never asked, stored or scored.
+  {
+    id: 'i-can-not-yet',
+    skill: 'Feelings',
+    order: 20,
+    requiresWhy: 'I can, and I am learning says every word it asks in its own lines, so it needs no lesson first.',
+    title: 'I can, and I am learning',
+    tagline: 'What I like, what I can do, and not yet',
+    lesson: {
+      paragraphs: ['Anjali\'s favorite toy is the kite, because it flies high. Jonah\'s favorite toy is the ball, because it bounces. When you tell what you like, you can tell why, too. Friends can like different things, and friends can like the same things, and both are okay.', 'Jonah can build a tall tower, and Anjali can draw a big round sun. Something you can do well is a strength, and you can say, I can do it!', 'There are things we cannot do yet, too. Jonah tries to tie his shoes, but the laces come undone, so he says, not yet, I am still learning. Anjali tries to zip her coat, but the zipper will not go up, so she keeps trying and asks her grown-up for help. If Jonah\'s laces do not come undone, he can say, I can tie my shoes, and if Anjali\'s zipper goes up, she can say, I can zip my coat. When something is hard, you can ask your teacher or your grown-up for help, and you do not have to do it all by yourself. Everyone has things they can do and things they cannot do yet, grown-ups too.'],
+      keyIdea: 'A strength is something you can do well. Not yet means you are still learning, and you can ask for help.',
+      example: { kind: 'pair', a: { kind: 'icon', name: 'kite' }, b: { kind: 'icon', name: 'shoe' }, caption: 'Anjali\'s favorite kite, and Jonah\'s shoes, which he is still learning to tie.' },
+      script: [
+        { say: 'Anjali\'s favorite toy is the kite, because it flies high. Jonah\'s favorite toy is the ball, because it bounces.', show: { kind: 'pair', a: { kind: 'icon', name: 'kite' }, b: { kind: 'icon', name: 'ball' } } },
+        { say: 'Why does Anjali like the kite best? Because it flies high. When you tell what you like, you can tell why, too.', show: { kind: 'icon', name: 'kite' } },
+        { say: 'Now you try. Tell your grown-up what you like best, and tell why.', show: null },
+        { say: 'Friends can like different things, and friends can like the same things. Both are okay.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' } } },
+        { say: 'Jonah can build a tall tower. Anjali can draw a big round sun. Something you can do well is a strength.', show: { kind: 'pair', a: { kind: 'icon', name: 'tower' }, b: { kind: 'icon', name: 'sun' } } },
+        { say: 'What can Jonah make? A tall tower! He can say, I can do it!', show: { kind: 'icon', name: 'tower' } },
+        // The shoe drawn with its laces, loose and untied (shoe~laces), and the coat with its zipper open at the bottom (coat~open), since
+        // pass OA's fix round: the sneaker with no lace and the coat with buttons had stood for them (LO SC10, LF MF5).
+        { say: 'There are things we cannot do yet, too. Jonah tries to tie his shoes, but the laces come undone. He can say, not yet. I am still learning.', show: { kind: 'icon', name: 'shoe~laces' } },
+        { say: 'Anjali tries to zip her coat, but the zipper will not go up. She keeps trying, and she asks her grown-up for help.', show: { kind: 'icon', name: 'coat~open' } },
+        // Line 8 (fix engineer FA): the done forms, a shoe whose laces stay tied (the plain shoe) and the coat zipped up (coat~zipped).
+        { say: 'If Jonah\'s laces do not come undone, he can say, I can tie my shoes! And if Anjali\'s zipper goes up, she can say, I can zip my coat!', show: { kind: 'pair', a: { kind: 'icon', name: 'shoe' }, b: { kind: 'icon', name: 'coat~zipped' } } },
+        { say: 'When something is hard, you can ask your teacher or your grown-up for help. You do not have to do it all by yourself.', show: { kind: 'icon', name: 'teacher' } },
+        { say: 'Everyone has things they can do, and things they cannot do yet. Grown-ups do too, like your teacher and Grandma.', show: { kind: 'pair', a: { kind: 'icon', name: 'teacher' }, b: { kind: 'icon', name: 'grandma' } } },
+        { say: 'Now you try. Tell your grown-up one thing you can do, and one thing you are still learning.', show: null },
+        { say: 'A strength is something you can do well, like Jonah\'s tall tower. Not yet means you are still learning, and you can ask for help.', show: { kind: 'icon', name: 'tower' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) I.A.2 (describes their own attributes, and expresses personal preferences), in part, since the lesson teaches expressing a preference with its reason, what two children like best and why, because it flies high and because it bounces, and that friends can like the same things or different things, and prompts the child to tell a grown-up what they like best and why, while describing attributes is taught in My space and your space, and expressing one\'s own preferences is the child\'s own talk with a grown-up, which the app never hears or keeps, I.A.3 (demonstrates confidence in own strengths and awareness of limitations), in part, since the lesson teaches what a strength is, something you can do well, named by what a child did, the words of confidence, I can do it!, and what a limitation is, something you cannot do yet, said without shame as not yet, I am still learning, with trying again and asking for help when something is hard, and that everyone, grown-ups too, has things they cannot do yet, and prompts the child to tell a grown-up one thing they can do and one they are still learning, while demonstrating confidence in one\'s own strengths, day to day, is the child\'s own, and Head Start ELOF Goals P-SE 9 (recognizes self as a unique individual having own abilities, characteristics, emotions, and interests), in part, since the lesson teaches the interests of its 48 to 60 month progression, "Describes a larger range of individual characteristics and interests and communicates how these are similar or different from those of other people.", what two children like best and that friends\' likes can be the same or different, and abilities, things a child can do and is still learning, while describing and communicating one\'s own is the child\'s own talk with a grown-up, characteristics are taught in My space and your space, and emotions wait, and P-SE 10 (expresses confidence in own skills and positive feelings about self), in part, since the lesson teaches the words that express confidence in a skill, I can do it!, and its turn asks the child to share one thing they can do with a grown-up, as the first sentence of its 48 to 60 month progression names, "Enjoys accomplishing a greater number of tasks and sharing these accomplishments with other children and adults.", while enjoying their own accomplishments, positive feelings about self and contributions to group discussion, its second sentence, "Makes increasing number of contributions to group discussion and may share ideas with or without adult prompting.", are the child\'s own.'],
+    generators: ['p4-can-like', 'p4-can-why', 'p4-can-do', 'p4-can-yet', 'p4-can-yesno'],
+  },
   // Pass MN, earmarks E12 and E13 built together, side by side by domain (Mikey's answer to Q48), Domain I first: pre-K 4's
   // feelings, from the 2022 Texas Prekindergarten Guidelines' PK4 I.B.2, I.C.5, I.C.6 and I.D.1 and the Head Start ELOF goals P-SE 5
   // to P-SE 8 with their 48 to 60 month progressions (docs/standards), in three short lessons a four-year-old can hold, one idea a
@@ -8050,19 +8365,22 @@ function PREK_MODULES() { return [
   {
     id: 'feelings-show',
     skill: 'Feelings',
-    order: 19,
+    order: 21,
     title: 'Feelings and what we do',
     tagline: 'Feelings show, and we choose',
     lesson: {
-      paragraphs: ['Feelings show in what we do. When you feel happy, you might smile a big smile, jump and clap. When you feel sad, a tear may roll out. You might cry or want a hug, and that is okay. When you feel mad, your eyebrows may squeeze down. You might stomp your feet, make tight fists or want to shout. When you feel scared, your eyes may open wide. You might hide or hold on tight to your grown-up.', 'So what someone does can tell you how they may feel. A friend who stomps may feel mad, and a friend who hides may feel scared. Use your words to say how you feel. You can say, I feel happy, I feel sad, I feel mad or I feel scared.', 'Every feeling is okay to have, even mad, but hitting, pushing and throwing things are not okay, because they can hurt someone. You can choose a kind way to show a feeling. When you feel mad, say, I feel mad, and tell what is wrong.', 'A slow breath helps a big feeling get smaller. Pretend to smell a flower as you breathe in slowly. Then pretend to blow out a candle as you breathe out slowly. You can also count to five, or hug your soft teddy, until you feel calm. When a feeling is very big, get your grown-up, because grown-ups can help with the biggest feelings. Happy feelings show too, in a big smile or a high five.'],
+      paragraphs: ['Feelings show in what we do. When you feel happy, you might smile a big smile, jump and clap. When you feel sad, a tear may roll out. You might cry or want a hug, and that is okay. When you feel mad, your eyebrows may squeeze down. You might stomp your feet, make tight fists or want to shout. When you feel scared, your eyes may open wide. You might hide or hold on tight to your grown-up. You might feel happy when Grandma comes to visit or when you see your best friend, sad when your tower falls down or when you lose your teddy, mad when someone grabs your toy or when your friend takes your crayon, and scared when a big dog barks loudly or when thunder booms.', 'So what someone does can tell you how they may feel. A friend who stomps may feel mad, and a friend who hides may feel scared. Use your words to say how you feel. You can say, I feel happy, I feel sad, I feel mad or I feel scared.', 'Every feeling is okay to have, even mad, but hitting, pushing and throwing things are not okay, because they can hurt someone. You can choose a kind way to show a feeling. When you feel mad, say, I feel mad, and tell what is wrong.', 'A slow breath helps a big feeling get smaller. Pretend to smell a flower as you breathe in slowly. Then pretend to blow out a candle as you breathe out slowly. You can also count to five, or hug your soft teddy, until you feel calm. When a feeling is very big, get your grown-up, because grown-ups can help with the biggest feelings. Happy feelings show too, in a big smile or a high five.'],
       keyIdea: 'Feelings show in what we do. Every feeling is okay, and we can choose kind ways to show them, like using our words and taking a slow breath.',
       example: { kind: 'pair', a: { kind: 'face', feeling: 'happy' }, b: { kind: 'face', feeling: 'mad' }, caption: 'Happy can make you jump and clap, and mad can make you stomp your feet.' },
       pictures: [{ serial: 'P148', alt: 'A small child jumping with a big smile and clapping her hands', step: 0 }, { serial: 'P149', alt: 'A grown-up kneeling to hug a small child who is upset, the two of them breathing slowly together', step: 10 }],
       script: [
-        { say: 'Feelings show in what we do. When you feel happy, you might smile a big smile, jump and clap.', show: { kind: 'face', feeling: 'happy' } },
-        { say: 'When you feel sad, a tear may roll out. You might cry or want a hug, and that is okay.', show: { kind: 'face', feeling: 'sad' } },
-        { say: 'When you feel mad, your eyebrows may squeeze down. You might stomp your feet, make tight fists or want to shout.', show: { kind: 'face', feeling: 'mad' } },
-        { say: 'When you feel scared, your eyes may open wide. You might hide or hold on tight to your grown-up.', show: { kind: 'face', feeling: 'scared' } },
+        // Since pass NZ (the lead's task, from EARMARKS A195's reads) each feeling's line says the two moments the what can you say question
+        // shows that feeling's face in, in the question's own words, where no line had said a moment; might, since a moment can bring
+        // another feeling too. The lesson keeps its thirteen lines (Q70's fourteen).
+        { say: 'Feelings show in what we do. When you feel happy, you might smile a big smile, jump and clap. You might feel happy when Grandma comes to visit, or when you see your best friend.', show: { kind: 'face', feeling: 'happy' } },
+        { say: 'When you feel sad, a tear may roll out. You might cry or want a hug, and that is okay. You might feel sad when your tower falls down, or when you lose your teddy.', show: { kind: 'face', feeling: 'sad' } },
+        { say: 'When you feel mad, your eyebrows may squeeze down. You might stomp your feet, make tight fists or want to shout. You might feel mad when someone grabs your toy, or when your friend takes your crayon.', show: { kind: 'face', feeling: 'mad' } },
+        { say: 'When you feel scared, your eyes may open wide. You might hide or hold on tight to your grown-up. You might feel scared when a big dog barks loudly, or when thunder booms.', show: { kind: 'face', feeling: 'scared' } },
         { say: 'So what someone does can tell you how they may feel. A friend who stomps may feel mad, and a friend who hides may feel scared.', show: { kind: 'pair', a: { kind: 'face', feeling: 'mad' }, b: { kind: 'face', feeling: 'scared' } } },
         { say: 'Use your words to say how you feel. You can say, I feel happy, I feel sad, I feel mad or I feel scared.', show: { kind: 'faces', feelings: ['happy', 'sad', 'mad', 'scared'] } },
         { say: 'Every feeling is okay to have, even mad. But hitting, pushing and throwing things are not okay, because they can hurt someone.', show: { kind: 'face', feeling: 'mad' } },
@@ -8080,7 +8398,7 @@ function PREK_MODULES() { return [
   {
     id: 'how-friends-feel',
     skill: 'Feelings',
-    order: 20,
+    order: 22,
     requires: ['feelings-show'],
     requiresWhy: 'How do friends feel? reads a friend\'s feelings from a face, so it builds on Feelings and what we do, where a child learns how each feeling shows.',
     title: 'How do friends feel?',
@@ -8113,19 +8431,115 @@ function PREK_MODULES() { return [
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) I.D.1 (demonstrates respect for others\' perspectives and feelings that are similar and/or different from their own), since the lesson teaches respect for a friend\'s own feelings and likes, that a friend can feel the same as you or feel differently about the same thing (at the big slide, you feel happy and your friend feels scared), and can like different things, and that is okay, and to think about what a friend likes, choosing what will make that friend happy, and ask how a friend feels, and Head Start ELOF Goal P-SE 6 (expresses a broad range of emotions and recognizes these emotions in self and others), in part, since the lesson teaches what the first sentence of its 48 to 60 month progression names, "Expresses a broad range of emotions and begins to notice more subtle or complex emotions in self and others, such as embarrassed or worried.", noticing worried and embarrassed on a face and in a moment, in yourself and in a friend, and expressing them, saying I feel worried or I feel embarrassed, while using words for one\'s own feelings when prompted is also taught in Feelings and what we do, and using them without prompting is the child\'s own (EARMARKS E13).'],
     generators: ['p4-same-or-different', 'p4-friend-feels', 'p4-new-feeling-moment', 'p4-new-feeling-face', 'p4-friends-yesno'],
   },
+  // When it is hard (pass OA, engineer B; EARMARKS E13 and the 2027 map's row I, whose planned topic is "trying again"): PK4 I.A.4
+  // ("shows initiative in trying new activities and demonstrates persistence when attempting to overcome obstacles or challenges.", the
+  // 2027 recommendation) and Head Start's P-ATL 7 and P-ATL 9 for four-year-olds, each in part. In plain terms: Fox tries something new,
+  // a ball into a bucket, and feels a little worried (How do friends feel?'s wiggly mouth); it misses twice the same way, and he feels
+  // frustrated, a kind of mad; he counts to five (Feelings and what we do's way to calm), asks himself what else he could try, and steps
+  // closer, and in it goes. Cat's jar lid only gets tighter; she asks her grandpa, who gives a hint, turn it the other way, and Cat opens
+  // it herself. Then practice over days, a short break and coming back, and a plain line that a try does not always work. Each story ends
+  // in success after real effort; no line claims anything about brains or mindsets; every question asks about Fox or Cat.
+  {
+    id: 'when-it-is-hard',
+    skill: 'Feelings',
+    order: 23,
+    requires: ['how-friends-feel'],
+    requiresWhy: 'When it is hard names the worried feeling something new can bring, by its wiggly mouth, which How do friends feel? teaches, and counting to five to calm a big feeling, which Feelings and what we do teaches before it.',
+    title: 'When it is hard',
+    tagline: 'Another way, a helper or a break',
+    lesson: {
+      paragraphs: ['Fox wants to try something new. He has never thrown a ball into a bucket before, and this is his very first time. He feels a little worried, with a wiggly mouth. Trying something new can feel that way, and that is okay. Fox throws the ball. It misses! He tries again from the same spot, and it misses again, so he feels frustrated, and his eyebrows squeeze down.', 'Frustrated is a kind of mad feeling, when something will not work. Fox counts to five, slowly, until he feels calm again, and the child thinks of what else Fox could try and tells a grown-up. Then Fox takes a big step closer to the bucket, so he throws from a different spot, and that is trying another way. In it goes, and Fox feels happy, with a big smile. He kept trying again, and he tried another way.', 'Cat wants to open a jar, but the lid will not come off. She turns it again and again, the same way, and it only gets tighter. So she asks her grandpa, can you help me, please? Can you show me how? Her grandpa says, try turning the lid the other way. Pop! The jar opens. Asking for help is a smart thing to do.', 'Some things take lots of practice, like the zipper on a coat, and with practice many hard things can get easier. When you are tired of trying, you can take a short break. A short break means you rest a little while, and then you come back. Sometimes a try still does not work, and that is okay. When something is hard, you can try counting to five, try again, try another way, ask for help, or take a short break.'],
+      keyIdea: 'When something is hard, you can count to five, try again, try another way, ask for help, or take a short break and come back.',
+      example: { kind: 'pair', a: { kind: 'pic', name: 'fox' }, b: { kind: 'icon', name: 'bucket' }, caption: 'Fox stepped closer, and in it went.' },
+      // P201 paints line 11's practice, a child zipping a coat while a grown-up watches and does not take over, with no one named.
+      pictures: [{ serial: 'P201', alt: 'A small child pulling up the zipper of a coat while a grown-up kneels beside the child and watches with a smile', step: 10 }],
+      // Since pass OA's fix round (round one's lesson reads, LF MF6 and LO MF6): each kind is asked in a line in its bank's words, its
+      // answer after it (How does Fox feel? on line 1, What is that called? on line 5, Is that the same way, or another way? on line 7, Who
+      // asked a grandpa for help? on line 9, Does every try work? on line 11); line 4 ends on the child's turn (LF SC8), nothing stored;
+      // and no sentence runs past eighteen words (LO SC11: lines 7 and 12 had run to 25 and 27).
+      script: [
+        { say: 'Fox wants to try something new. He has never thrown a ball into a bucket before, and this is his very first time!', show: { kind: 'pair', a: { kind: 'pic', name: 'fox' }, b: { kind: 'icon', name: 'bucket' } } },
+        { say: 'Fox has the ball, and his mouth is a little wiggly. How does Fox feel? A little worried! Trying something new can feel that way, and that is okay.', show: { kind: 'face', feeling: 'worried' } },
+        { say: 'Fox throws the ball. It misses the bucket! He tries one more time from the same spot, and it misses again.', show: { kind: 'pair', a: { kind: 'icon', name: 'ball' }, b: { kind: 'icon', name: 'bucket' } } },
+        { say: 'Fox feels frustrated, and his eyebrows squeeze down. Frustrated is a kind of mad feeling, when something will not work.', show: { kind: 'face', feeling: 'mad' } },
+        // The child's turn (the lead's research note, Ishikawa and Kanakogi, 2025): asked of Fox, with the grown-up beside the child, at the end
+        // of the line, so the child has until Next; the next line tells Fox's way. Nothing is stored.
+        { say: 'Fox counts to five, slowly. He says the numbers, one, two, three, four, five, and now he feels calm again. What else could Fox try? Tell your grown-up your idea.', show: { kind: 'pic', name: 'fox' } },
+        { say: 'Then Fox takes a big step closer to the bucket, so he throws from a different spot. What is that called? Trying another way!', show: { kind: 'pair', a: { kind: 'pic', name: 'fox' }, b: { kind: 'icon', name: 'bucket' } } },
+        { say: 'He throws again, and in it goes! Fox feels happy, with a big smile, because he kept trying again, and he tried another way.', show: { kind: 'face', feeling: 'happy' } },
+        { say: 'Cat wants to open a jar, but the lid will not come off. She turns it again and again, just like before. Is that the same way, or another way? The same way! And the lid only gets tighter.', show: { kind: 'pair', a: { kind: 'pic', name: 'cat' }, b: { kind: 'icon', name: 'jar' } } },
+        // The grandpa gives a hint and does not open the jar for Cat (the lead's note: an adult taking over cut persistence).
+        { say: 'Cat asks her grandpa, can you help me, please? Can you show me how? Her grandpa says, try turning the lid the other way.', show: { kind: 'pair', a: { kind: 'pic', name: 'cat' }, b: { kind: 'icon', name: 'grandpa' } } },
+        // The jar drawn open, its lid off beside it (jar~open), where the closed jar had stood for "Pop, the jar opens!" (LF SC6).
+        { say: 'Cat turns the lid the other way, and pop, the jar opens! Who asked a grandpa for help? Cat did! Asking for help is a smart thing to do.', show: { kind: 'icon', name: 'jar~open' } },
+        { say: 'Some things take lots of practice, like the zipper on a coat. With practice, many hard things can get easier.', show: { kind: 'icon', name: 'zipper' } },
+        { say: 'When you are tired of trying, you can take a short break. A short break means you rest a little while, and then you come back. Does every try work? No. Sometimes a try still does not work, and that is okay.', show: null },
+        { say: 'When something is hard, you can be like Fox and Cat. You can count to five, try again, try another way, ask for help, or take a short break.', show: { kind: 'pair', a: { kind: 'pic', name: 'fox' }, b: { kind: 'pic', name: 'cat' } } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) I.A.4 (shows initiative in trying new activities and demonstrates persistence when attempting to overcome obstacles or challenges), in part, since the lesson teaches trying something new, a ball thrown into a bucket for the first time, even when it brings a worried feeling, and the ways to keep going when an obstacle comes, counting to five, trying again, trying another way, asking for help and taking a short break and coming back, and that a try does not always work, while showing initiative, trying new activities on one\'s own without being asked, is the child\'s own, and Head Start ELOF Goals P-ATL 7 (persists in tasks), in part, since the lesson teaches persisting on tasks Fox and Cat want to do when they are hard, from the first sentence of its 48 to 60 month progression, "Frequently persists on preferred tasks.", while its second, "Sometimes persists on less preferred activities with or without adult support, such as working to clean up an activity area.", is taught in Stay with it, and P-ATL 9 (demonstrates flexibility in thinking and behavior), in part, since the lesson teaches responding to a grown-up\'s suggestion with another way to approach a task, Cat\'s grandpa\'s try turning the lid the other way, from the second sentence of its 48 to 60 month progression, "Also responds consistently to adult suggestions to show flexibility in approaching tasks or solving problems, such as taking turns to share toys when many children want to use them.", and thinking of another way, Fox\'s big step closer, while doing so without prompting, from its first sentence, "Demonstrates flexibility in thinking and behavior without prompting at times.", is the child\'s own, since the lesson shows Fox thinking of another way himself and does not teach when no grown-up is needed.'],
+    generators: ['p4-hard-feel', 'p4-hard-name', 'p4-hard-way', 'p4-hard-who', 'p4-hard-yesno'],
+  },
+  // Stay with it (pass OA, engineer B; EARMARKS E13 and the 2027 map's row I, whose attention outcomes had no lesson planned): PK4
+  // I.B.3.a ("sustains attention on one task at a time working toward completion.") and I.B.3.b ("remains focused on engaging,
+  // teacher-led group activities for increasing periods of time (up to 20 minutes).", both the 2027 recommendation's), and Head Start's
+  // P-ATL 6 and, in part, P-ATL 7 for four-year-olds, whose own example of a less preferred task is cleaning up. In plain terms: Frog
+  // cleans up the blocks, one at a time and in steps, looks at what is left, finishes before he plays when Bear calls, comes back after a
+  // loud noise and stays until the end. At circle time Owl sits in her spot, turns toward her teacher (never eyes on the speaker),
+  // keeps a quiet mouth and her hands to herself, keeps her question in her mind until her turn and brings her mind back, and children
+  // listen in different ways. The group itself is the classroom's, and the twenty minutes describe the age: no line times a child.
+  {
+    id: 'stay-with-it',
+    skill: 'Listening',
+    order: 24,
+    requiresWhy: 'Stay with it is the first lesson about keeping your mind on a job or a circle time until it is done, so it needs no lesson first.',
+    title: 'Stay with it',
+    tagline: 'All the way to the end',
+    lesson: {
+      paragraphs: ['Frog played with the blocks, and now it is time to clean up. Cleaning up all the blocks can be a big job, so Frog does it one at a time. He picks up one block and puts it in the box, and then the next block. Frog cleans up in steps, first the blocks, next the books, and last the crayons. First comes before next, and last comes at the end. He checks the rug and looks at what is left.', 'His friend Bear calls, come play with me! Frog says, first I finish cleaning up, and then I can play. A loud noise pulls Frog away for a moment, and after the noise he comes back to his job and keeps going. He puts the last crayon in the box, so his job is done, and he feels happy, with a big smile, because he stayed with his job until the end.', 'At circle time, the whole group sits together, and a teacher may read a book, sing a song and play a game. Owl sits in her spot and turns toward her teacher. Children listen in different ways, and that is okay. Owl keeps a quiet mouth and her hands to herself. She has a question about the book, and she keeps it in her mind and waits for her turn. When her teacher says, your turn, Owl asks her question. When she thinks about something else, she brings her mind back and listens to the story again, all the way to the last page. Then the child tells a grown-up a job they can stay with.'],
+      keyIdea: 'Stay with one thing until it is done, a job, a book or a song. Go one step at a time, and come back when something pulls you away.',
+      example: { kind: 'pair', a: { kind: 'icon', name: 'block' }, b: { kind: 'icon', name: 'box' }, caption: 'One block at a time, all the way to the end.' },
+      // P202 paints line 8's circle time, a teacher and a group of children, with no one named, since the line names no one.
+      pictures: [{ serial: 'P202', alt: 'A teacher reading a picture book to a group of children sitting in a circle on a classroom rug, the children turned toward her', step: 7 }],
+      // Since pass OA's fix round (round one's lesson reads, LF MF6 and LO MF6): each kind is asked in a line in its bank's words, its
+      // answer after it (What is that called? on line 1, What comes first? on line 2, Is Frog's job done? on line 6, Did Owl wait for her
+      // turn to ask her question? on line 10, Who had a question at circle time? on line 12); the last line ends on the child's turn (LF
+      // SC8), nothing stored; the words the banks ask with are said (wait, before, after, page, story and again: LF MF1, LO MF5); and no
+      // sentence runs past eighteen words (LO SC11). Line 0 says "can be a big job", where "can feel like a big job" was a comparison to
+      // picture-candidates (LO SC12) and is no comparison: a job is not like itself.
+      script: [
+        { say: 'Frog played with the blocks, and now it is time to clean up. Cleaning up all the blocks can be a big job.', show: { kind: 'pair', a: { kind: 'pic', name: 'frog' }, b: { kind: 'icon', name: 'block' } } },
+        { say: 'So Frog does it one at a time. He picks up one block and puts it in the box, and then the next block. What is that called? One at a time!', show: { kind: 'pair', a: { kind: 'icon', name: 'block' }, b: { kind: 'icon', name: 'box' } } },
+        { say: 'Frog cleans up the rug in steps. First the blocks, next the books, and last the crayons. What comes first? The blocks! First comes before next, and last comes at the end.', show: { kind: 'row', items: [{ kind: 'icon', name: 'block' }, { kind: 'icon', name: 'book' }, { kind: 'icon', name: 'crayon~many' }] } },
+        { say: 'Frog checks the rug, and he looks at what is left. He sees a few more blocks to put away, and after them, the books.', show: { kind: 'icon', name: 'block' } },
+        { say: 'His friend Bear calls, come play with me! Frog says, first I finish cleaning up, and then I can play.', show: { kind: 'pair', a: { kind: 'pic', name: 'frog' }, b: { kind: 'pic', name: 'bear' } } },
+        { say: 'A loud noise pulls Frog away for a moment. After the noise, he comes back to his job, and he keeps going.', show: { kind: 'pic', name: 'frog' } },
+        { say: 'Frog puts the last crayon in the box. Is Frog\'s job done? Yes! He feels happy, with a big smile, because he stayed with his job until the end.', show: { kind: 'face', feeling: 'happy' } },
+        { say: 'At circle time, the whole group sits together. A teacher may read a book, sing a song and play a game.', show: { kind: 'pair', a: { kind: 'icon', name: 'teacher' }, b: { kind: 'icon', name: 'book' } } },
+        { say: 'Owl sits in her spot and turns toward her teacher. Children listen in different ways, and that is okay.', show: { kind: 'pair', a: { kind: 'pic', name: 'owl' }, b: { kind: 'icon', name: 'teacher' } } },
+        { say: 'Owl keeps a quiet mouth and her hands to herself. She has a question about the book, and she keeps it in her mind. She waits for her turn.', show: { kind: 'pic', name: 'owl' } },
+        { say: 'When her teacher says, your turn, Owl asks her question. Did Owl wait for her turn to ask her question? Yes!', show: { kind: 'pair', a: { kind: 'pic', name: 'owl' }, b: { kind: 'icon', name: 'teacher' } } },
+        { say: 'When Owl thinks about something else, she brings her mind back, and she listens to the book again. She listens to the story all the way to the last page.', show: { kind: 'icon', name: 'book' } },
+        { say: 'Who had a question at circle time? Owl did! Like Frog and Owl, stay with one thing until it is done. What job can you stay with? Tell your grown-up.', show: { kind: 'pair', a: { kind: 'pic', name: 'frog' }, b: { kind: 'pic', name: 'owl' } } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) I.B.3.a (sustains attention on one task at a time working toward completion), since the lesson teaches working on one job toward its end, cleaning up one block at a time and in steps, looking at what is left, finishing before playing, coming back after something pulls you away, and staying until the end, and I.B.3.b (remains focused on engaging, teacher-led group activities for increasing periods of time (up to 20 minutes)), in part, since the lesson teaches what staying with a circle time a teacher leads looks like, a book, a song and a game with the whole group, sitting in your spot, turning toward the teacher, a quiet mouth, hands to yourself, keeping a question in your mind until your turn and bringing your mind back, while the group activity itself is the classroom\'s, since an app cannot hold a group, and the twenty minutes describe the age and are no time to hold a child to, and Head Start ELOF Goals P-ATL 6 (maintains focus and sustains attention with minimal adult support), whose 48 to 60 month progression reads "With increasing independence, focuses attention on tasks and experiences for longer periods of time, despite interruptions or distractions.", in part, since the lesson teaches keeping your mind on a job and on a circle time despite interruptions, a friend who calls and a loud noise, and coming back to it, while doing so with increasing independence, and for longer periods of time, is the child\'s own growth, and P-ATL 7 (persists in tasks), in part, since the lesson teaches the second sentence of its 48 to 60 month progression, "Sometimes persists on less preferred activities with or without adult support, such as working to clean up an activity area.", Frog cleaning up the blocks, the books and the crayons, a big job, while his friend calls him to play, while its first, "Frequently persists on preferred tasks.", is taught in When it is hard.'],
+    generators: ['p4-stay-name', 'p4-stay-first', 'p4-stay-who', 'p4-stay-done', 'p4-stay-yesno'],
+  },
   {
     id: 'good-friend',
     skill: 'Getting along',
-    order: 21,
+    order: 25,
     requires: ['how-friends-feel'],
     requiresWhy: 'Being a good friend starts by noticing how a friend feels, sad, worried or embarrassed, which How do friends feel? teaches.',
     title: 'Being a good friend',
     tagline: 'Help, and fix it together',
     lesson: {
-      paragraphs: ['Good friends notice how others feel. When a friend feels sad, worried or embarrassed, you can help. You can sit beside your friend, or say kind words. Ask, are you okay? Or say, I will play with you. Go away is not a kind thing to say. Stop crying is not kind, either.', 'When a friend spills a little milk and feels embarrassed, say, it is okay, I spill too, and help wipe it up together. Laughing at a friend who feels embarrassed is not kind, because it can make your friend feel worse. When a friend feels worried on the first day at school, ask, can I hold your hand? And say, I will play with you. When a friend falls and gets hurt, or is very sad and cannot stop crying, get a grown-up, because grown-ups know how to help.', 'Sometimes friends want different things. You want to play blocks, and your friend wants to play ball, and that is a problem. Say what the problem is, like, we want different games, and find a fair way to fix it. You can take turns choosing, first blocks and then ball, or find a game you both like. Only you choosing every time is not fair, because your friend wants a turn to choose too. When you and your friend can fix a problem together, you do not need to get a grown-up. When you cannot fix a problem together, get a grown-up. When a fight starts and you cannot stop it, get a grown-up too.'],
+      paragraphs: ['Good friends notice how others feel. When a friend feels sad, worried or embarrassed, you can help. You can sit beside your friend, or say kind words. Ask, are you okay? Or say, I will play with you. Go away is not a kind thing to say. Stop crying is not kind, either.', 'When a friend spills a little milk and feels embarrassed, say, it is okay, I spill too, and help wipe it up together. Laughing at a friend who feels embarrassed is not kind, because it can make your friend feel worse. When a friend feels worried on the first day at school, ask, can I hold your hand? And say, I will play with you. When a friend falls and gets hurt, or is very sad and cannot stop crying, get a grown-up, because grown-ups know how to help.', 'Sometimes friends want different things. You want to play blocks, and your friend wants to play ball, and that is a problem. Say what the problem is, like, we want different games, and find a fair way to fix it. Saying, you are mean, does not say what the problem is, and saying, you are not my friend, is not kind. You can take turns choosing, first blocks and then ball, or find a game you both like. Only you choosing every time is not fair, because your friend wants a turn to choose too. When you and your friend can fix a problem together, you do not need to get a grown-up. When you cannot fix a problem together, get a grown-up. When a fight starts and you cannot stop it, get a grown-up too.'],
       keyIdea: 'Notice how your friend feels, and help. Say what a problem is and find a fair way to fix it, and when you cannot fix it together, get a grown-up.',
       example: { kind: 'pair', a: { kind: 'icon', name: 'block' }, b: { kind: 'icon', name: 'ball' }, caption: 'Blocks first, then ball. Take turns choosing.' },
-      pictures: [{ serial: 'P152', alt: 'A small child helping a friend with pink cheeks and eyes that look down wipe up spilled milk at a lunch table', step: 2 }, { serial: 'P153', alt: 'Two small children rolling a ball to each other, the block tower they built first standing well off to one side', step: 8 }],
+      // Since pass NZ line 9 is new (below), so the second painting moves down one line with its line.
+      pictures: [{ serial: 'P152', alt: 'A small child helping a friend with pink cheeks and eyes that look down wipe up spilled milk at a lunch table', step: 2 }, { serial: 'P153', alt: 'Two small children rolling a ball to each other, the block tower they built first standing well off to one side', step: 9 }],
       script: [
         { say: 'Good friends notice how others feel. When a friend feels sad, worried or embarrassed, you can help.', show: { kind: 'faces', feelings: ['sad', 'worried', 'embarrassed'] } },
         // Since pass NY (pass NX's measured reads) the line says the unkind words its questions offer as wrong choices, go away and stop
@@ -8139,6 +8553,10 @@ function PREK_MODULES() { return [
         { say: 'When a friend falls and gets hurt, or is very sad and cannot stop crying, get a grown-up. Grown-ups know how to help.', show: { kind: 'face', feeling: 'sad' } },
         { say: 'Sometimes friends want different things. You want to play blocks, and your friend wants to play ball. That is a problem.', show: { kind: 'pair', a: { kind: 'icon', name: 'block' }, b: { kind: 'icon', name: 'ball' } } },
         { say: 'Say what the problem is, like, we want different games. Then find a fair way to fix it.', show: { kind: 'pair', a: { kind: 'icon', name: 'block' }, b: { kind: 'icon', name: 'ball' } } },
+        // Since pass NZ (the lead's task, from EARMARKS A195's reads): the fix-the-problem question's two wrong sayings, said here as what
+        // not to say, each in its own sentence and in the words of its reason after a tap, where no line had said either. The lesson's
+        // fourteenth line, Q70's fourteen.
+        { say: 'Saying, you are mean, does not say what the problem is, so it does not help you fix it. Saying, you are not my friend, is not kind.', show: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'pic', name: 'bear' } } },
         { say: 'You can take turns choosing, first blocks and then ball, or find a game you both like.', show: { kind: 'pair', a: { kind: 'icon', name: 'block' }, b: { kind: 'icon', name: 'ball' } } },
         { say: 'Only you choosing every time is not fair, because your friend wants a turn to choose too.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' } } },
         // Pass MN round two (the second read): P4_WHEN_GROWNUP's No rows ask this (two then; since pass NV its rows about two friends'
@@ -8162,13 +8580,13 @@ function PREK_MODULES() { return [
   {
     id: 'play-together',
     skill: 'Getting along',
-    order: 22,
+    order: 26,
     requires: ['good-friend'],
     requiresWhy: 'Let\'s play together starts play with kind words and a friendly face, and Being a good friend is where kind words and a friend\'s feelings come first.',
     title: 'Let\'s play together',
     tagline: 'Smile, wave and say hi',
     lesson: {
-      paragraphs: ['You can start playing with a new friend. First, smile and wave, and then say hi. Tell your name, and ask your friend\'s name, like, hi, I am Ana. What is your name? When your new friend is building with blocks, ask about the game, what are you making? Or say something kind about it, like, I like your tower! Kind words help friends feel happy.', 'You can ask, do you want to play with me? Asking is a friendly way to start. Grabbing a friend\'s toy is not kind, and it can make your friend feel mad. If a friend says no thanks, that is okay. You can play on the slide, or ask another friend.', 'Your face and your body talk too. A smile, a wave or a high five can say, I am happy to play with you. When your friend talks, turn toward your friend and listen, and nod your head to show you are listening. Take turns talking, because shouting while your friend talks is not kind. You can talk with grown-ups you know, like your teacher. Say good morning, and tell about a picture you drew with crayons.'],
+      paragraphs: ['You can start playing with a new friend. First, smile and wave, and then say hi. Tell your name, and ask your friend\'s name, like, hi, I am Ana. What is your name? When your new friend is building with blocks, ask about the game, what are you making? Or say something kind about it, like, I like your tower! Kind words help friends feel happy.', 'You can ask, do you want to play with me? Asking is a friendly way to start. Grabbing a friend\'s toy is not kind, and it can make your friend feel mad. If a friend says no thanks, that is okay. You can play on the slide near your teacher, play something else, or ask another friend.', 'Your face and your body talk too. A smile, a wave or a high five can say, I am happy to play with you. When your friend talks, turn toward your friend and listen, and nod your head to show you are listening. Take turns talking, because shouting while your friend talks is not kind. You can talk with grown-ups you know, like your teacher. Say good morning, and tell about a picture you drew with crayons.'],
       keyIdea: 'Smile and say hi to start playing, and ask about your friend\'s game.',
       example: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'pic', name: 'bear' }, caption: 'Smile and wave, and then say hi.' },
       pictures: [{ serial: 'P155', alt: 'A small child smiling and waving hi to a new friend on a classroom rug', step: 0 }],
@@ -8178,7 +8596,10 @@ function PREK_MODULES() { return [
         { say: 'When your new friend is building with blocks, ask about the game. What are you making?', show: { kind: 'row', items: [{ kind: 'icon', name: 'block' }, { kind: 'icon', name: 'block' }, { kind: 'icon', name: 'block' }] } },
         { say: 'Or say something kind about it, like, I like your tower! Kind words help friends feel happy.', show: { kind: 'icon', name: 'tower' } },
         { say: 'You can ask, do you want to play with me? Asking is a friendly way to start. Grabbing a friend\'s toy is not kind, and it can make your friend feel mad.', show: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'pic', name: 'bear' } } },
-        { say: 'If a friend says no thanks, that is okay. You can play on the slide, or ask another friend.', show: { kind: 'icon', name: 'slide' } },
+        // Since pass NZ (the lead's task, from EARMARKS A195's reads) this line sends a child off to play with a grown-up near, in its words
+        // and its picture, as pre-K 3's Can I play too? does since pass NY (its line 10, the slide near your teacher, the teacher drawn): the
+        // slide had stood alone, with no grown-up named.
+        { say: 'If a friend says no thanks, that is okay. You can play on the slide near your teacher, play something else, or ask another friend.', show: { kind: 'pair', a: { kind: 'icon', name: 'slide' }, b: { kind: 'icon', name: 'teacher' } } },
         { say: 'Your face and your body talk too. A smile, a wave or a high five can say, I am happy to play with you.', show: { kind: 'face', feeling: 'happy' } },
         { say: 'A sad, mad or scared face does not say, I am happy to play with you. A happy face with a smile does.', show: { kind: 'faces', feelings: ['happy', 'sad', 'mad', 'scared'] } },
         { say: 'When your friend talks, turn toward your friend and listen. You can nod your head to show you are listening.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' } } },
@@ -8198,13 +8619,13 @@ function PREK_MODULES() { return [
   {
     id: 'play-with-a-plan',
     skill: 'Getting along',
-    order: 23,
+    order: 27,
     requires: ['play-together'],
     requiresWhy: 'Play with a plan begins where Let\'s play together ends, playing with a friend, and adds a plan.',
     title: 'Play with a plan',
     tagline: 'Each friend does a part',
     lesson: {
-      paragraphs: ['When you start playing with a friend, you smile and say hi. Then you can play together. Playing together can be more fun with a plan. A plan says what you will make, and who does each part, like, let\'s build a house with blocks. You build the walls, and I build the roof. Each friend does a part. You do your part, and your friend does theirs, and together you make the whole house. Talk while you play. You might ask, can you pass me a block? Your friend might say, here you go! Pretend play can have a plan too, like a pizza shop where you make the pizza and your friend brings the plates. When you have a new idea, say it, and ask, is that okay? When the house is done, you can feel happy, because you made it together. Say, we did it, and give a high five.'],
+      paragraphs: ['When you start playing with a friend, you smile and say hi. Then you can play together. Playing together can be more fun with a plan. A plan says what you will make, and who does each part, like, let\'s build a house with blocks. You build the walls, and I build the roof. Each friend does a part. You do your part, and your friend does theirs, and together you make the whole house. Talk while you play. You might ask, can you pass me a block? Your friend might say, here you go! Pretend play can have a plan too, like a pizza shop where you make the pizza and your friend brings the plates. At a pretend tea party, one friend pours the tea, and the other passes the cups. When you play bus, one friend drives the bus, and the other rings the bell. Friends can make one big picture together, too, where one draws the sun and the other draws the tree, or play store, where one sells the apples and the other buys them. When you have a new idea, say it, and ask, is that okay? When the house is done, you can feel happy, because you made it together. Say, we did it, and give a high five.'],
       keyIdea: 'Playing together can be more fun with a plan. Make a plan together, and each friend does a part.',
       example: { kind: 'pair', a: { kind: 'icon', name: 'house' }, b: { kind: 'icon', name: 'block' }, caption: 'You build the walls, and I build the roof.' },
       pictures: [{ serial: 'P156', alt: 'Two small children building a house of big plain blocks together on a rug, one building the walls while the other puts on the roof', step: 2 }],
@@ -8214,7 +8635,17 @@ function PREK_MODULES() { return [
         { say: 'Let\'s build a house with blocks. You build the walls, and I build the roof. That is our plan.', show: { kind: 'pair', a: { kind: 'icon', name: 'house' }, b: { kind: 'icon', name: 'block' } } },
         { say: 'Each friend does a part. You do your part, and your friend does theirs, and together you make the whole house.', show: { kind: 'icon', name: 'house' } },
         { say: 'Talk while you play. You might ask, can you pass me a block? Your friend might say, here you go!', show: { kind: 'icon', name: 'block' } },
-        { say: 'Pretend play can have a plan too. Let\'s play pizza shop! You make the pizza, and I bring the plates.', show: { kind: 'icon', name: 'pizza' } },
+        // Since pass NZ (the lead's task, from EARMARKS A181's reads) the pizza line draws the plates beside the pizza, since the what
+        // will you make question offers the plate as what your friend brings, and lines 7 and 8 are new: the four other plans the who does
+        // which part question tells (a pretend tea party, bus, one big picture and store), which no line had said. Each says one friend
+        // and the other, never you and I, since the question gives either part to you.
+        // Since round one's lesson read of pass NZ (its item 9) each of the four plans has a line of its own, as the question asks each
+        // plan alone: two plans on one line ran to 30 and 31 words, and the sun, the tree and the apple in one row read as one picture.
+        { say: 'Pretend play can have a plan too. Let\'s play pizza shop! You make the pizza, and I bring the plates.', show: { kind: 'pair', a: { kind: 'icon', name: 'pizza' }, b: { kind: 'icon', name: 'plate' } } },
+        { say: 'At a pretend tea party, one friend pours the tea, and the other passes the cups.', show: { kind: 'icon', name: 'cup' } },
+        { say: 'When you play bus, one friend drives the bus, and the other rings the bell.', show: { kind: 'icon', name: 'bus' } },
+        { say: 'Friends can make one big picture together, too. One draws the sun, and the other draws the tree.', show: { kind: 'pair', a: { kind: 'icon', name: 'sun' }, b: { kind: 'icon', name: 'tree' } } },
+        { say: 'You can play store, where one friend sells the apples and the other buys them.', show: { kind: 'icon', name: 'apple' } },
         { say: 'When you have a new idea, say it, and ask, is that okay? Then you and your friend agree on the new plan. We do not change the plan without asking.', show: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'pic', name: 'bear' } } },
         { say: 'When the house is done, you can feel happy, because you made it together. Say, we did it, and give a high five.', show: { kind: 'face', feeling: 'happy' } },
         { say: 'Playing together can be more fun with a plan. Make a plan together, and each friend does a part.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' } } },
@@ -8233,7 +8664,7 @@ function PREK_MODULES() { return [
   {
     id: 'say-it-to-fit',
     skill: 'Getting along',
-    order: 24,
+    order: 28,
     requiresWhy: 'Say it to fit is pre-K 4\'s first lesson about why we use words and a voice to fit the place, so it needs no lesson first. Play with a plan, which it named until pass MZ, is about playing together.',
     title: 'Say it to fit',
     tagline: 'Ask, tell, and a voice for each place',
@@ -8272,7 +8703,7 @@ function PREK_MODULES() { return [
   {
     id: 'any-size-any-turn',
     skill: 'Shapes',
-    order: 25,
+    order: 29,
     requires: ['match-the-shapes'],
     requiresWhy: 'Any size, any turn names the circle, the square, the rectangle and the triangle again at new sizes and turns and adds the oval and the rhombus, so it builds on Match the shapes, which tells the four apart by their corners and sides.',
     title: 'Any size, any turn',
@@ -8376,13 +8807,15 @@ function PREK_READING_MODULES() { return [
         { say: 'The cat says meow. The duck says quack.', show: { kind: 'pair', a: { kind: 'pic', name: 'cat' }, b: { kind: 'pic', name: 'duck' } } },
         { say: 'The bee says buzz, and the frog says ribbit.', show: { kind: 'pair', a: { kind: 'pic', name: 'bee' }, b: { kind: 'pic', name: 'frog' } } },
         { say: 'The owl says hoot, and the bear says growl.', show: { kind: 'pair', a: { kind: 'pic', name: 'owl' }, b: { kind: 'pic', name: 'bear' } } },
-        { say: 'Listen. Meow, then quack. The cat came first, because meow came first. Our word is first. ' + sayAlong('first', ['slow', 'whisper', 'chant', 'fast', 'stretch']), show: { kind: 'pair', a: { kind: 'pic', name: 'cat' }, b: { kind: 'pic', name: 'duck' } } },
-        { say: 'The duck came second, because quack came after meow. Our word is second. ' + sayAlong('second', ['giant', 'mouse', 'bounce', 'fast', 'dough']), show: { kind: 'pair', a: { kind: 'pic', name: 'cat' }, b: { kind: 'pic', name: 'duck' } } },
+        // Pass NZ (EARMARKS A181): the practice asks which animal came first and which came second, so each line asks its question in
+        // those words before it works it (until then the bank asked only first, and no line asked either).
+        { say: 'Listen. Meow, then quack. Which animal came first? The cat came first, because meow came first. Our word is first. ' + sayAlong('first', ['slow', 'whisper', 'chant', 'fast', 'stretch']), show: { kind: 'pair', a: { kind: 'pic', name: 'cat' }, b: { kind: 'pic', name: 'duck' } } },
+        { say: 'Which animal came second? The duck came second, because quack came after meow. Our word is second. ' + sayAlong('second', ['giant', 'mouse', 'bounce', 'fast', 'dough']), show: { kind: 'pair', a: { kind: 'pic', name: 'cat' }, b: { kind: 'pic', name: 'duck' } } },
         { say: 'Listen again. Quack, then meow. Now the duck came first.', show: { kind: 'pic', name: 'duck' } },
         { say: 'Hold the first sound in your head while you hear the second. Then you can tell which came first.', show: { kind: 'pair', a: { kind: 'pic', name: 'cat' }, b: { kind: 'pic', name: 'duck' } } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) II.A.1 (demonstrates understanding of spoken communication by responding appropriately to adults and peers through verbal or nonverbal behaviors), in part, since the child shows understanding of a spoken question about two sounds by tapping the animal that made the first, while responding to peers is the child\'s own, with other children (EARMARKS E13), and II.D.1 (understands (receptive) and uses (expressive) a growing variety of words to label, describe and make connections among objects, people, places, actions, and events), in part, its receptive half for the order words first, then and second, while their expressive half is the child\'s own talk, its connections are taught in Words that go together and Same and opposite, its words for people and places and the actions and tools of each helper\'s job in Helpers all around, and its words for actions and events in Things we do, and Head Start ELOF Goals P-ATL 8 (holds information in mind and manipulates it to perform tasks), whose 48 to 60 month progression reads "Holds an increasing amount of information in mind in order to successfully complete tasks.", in part, since the lesson holds two sounds in mind, while three are held in Second and last, P-MATH 4 (compares numbers), whose 48 to 60 month progression reads "Counts to determine and compare number amounts even when the larger group\'s objects are smaller in size, such as buttons, compared with the smaller group\'s objects that are larger in size, such as markers. Uses numbers related to order or position.", in part, for its second sentence, first and second for two sounds in a row, while its first sentence is taught in More and fewer (First Steps), the places in a row of three in Second and last, and order words past second, such as third, wait (EARMARKS E13), and P-LC 1 (attends to communication and language from others), whose 48 to 60 month progression reads "Shows acknowledgment of complex comments or questions. Is able to attend to longer, multi-turn conversations, either spoken or signed.", in part, since the lesson teaches acknowledging a question of two parts, two sounds and then which came first, by tapping its answer, while attending to longer, multi-turn conversations needs a partner to talk with, which the app cannot be (EARMARKS E13).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) II.A.1 (demonstrates understanding of spoken communication by responding appropriately to adults and peers through verbal or nonverbal behaviors), in part, since the child shows understanding of a spoken question about two sounds by tapping the animal that made the first or the second, while responding to peers is the child\'s own, with other children (EARMARKS E13), and II.D.1 (understands (receptive) and uses (expressive) a growing variety of words to label, describe and make connections among objects, people, places, actions, and events), in part, its receptive half for the order words first, then and second, while their expressive half is the child\'s own talk (EARMARKS E13), its connections are taught in Words that go together and Same and opposite, its words for people and places and the actions and tools of each helper\'s job in Helpers all around, and its words for actions and events in Things we do, and Head Start ELOF Goals P-ATL 8 (holds information in mind and manipulates it to perform tasks), whose 48 to 60 month progression reads "Holds an increasing amount of information in mind in order to successfully complete tasks.", in part, since the lesson holds two sounds in mind, as many as pre-K 3\'s Two steps holds, while an increasing amount, more than two, is held in Second and last, three sounds, and Three steps, three steps of a direction, P-MATH 4 (compares numbers), whose 48 to 60 month progression reads "Counts to determine and compare number amounts even when the larger group\'s objects are smaller in size, such as buttons, compared with the smaller group\'s objects that are larger in size, such as markers. Uses numbers related to order or position.", in part, for its second sentence, first and second for two sounds in a row, while its first sentence is taught in More and fewer (First Steps), the places in a row of three in Second and last, and order words past second, such as third, wait (EARMARKS E13), and P-LC 1 (attends to communication and language from others), whose 48 to 60 month progression reads "Shows acknowledgment of complex comments or questions. Is able to attend to longer, multi-turn conversations, either spoken or signed.", in part, since the lesson teaches acknowledging a question of two parts, two sounds and then which came first or which came second, by tapping its answer, while attending to longer, multi-turn conversations needs a partner to talk with, which the app cannot be (EARMARKS E13).'],
     generators: ['p4-which-came-first', 'p4-which-came-first', 'p4-which-came-first', 'p4-which-came-first', 'p4-which-came-first'],
   },
   {
@@ -8405,7 +8838,7 @@ function PREK_READING_MODULES() { return [
         { say: 'The second sound is the middle one, not the first and not the last. Our word is middle. ' + sayAlong('middle', ['slow', 'mouse', 'slide', 'fast', 'dough']), show: { kind: 'row', items: [{ kind: 'pic', name: 'owl' }, { kind: 'pic', name: 'bee' }, { kind: 'pic', name: 'frog' }] } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) II.A.1 (demonstrates understanding of spoken communication by responding appropriately to adults and peers through verbal or nonverbal behaviors), in part, since the child shows understanding of a spoken question about three sounds by tapping the animal in the place it asks for, while responding to peers is the child\'s own, with other children (EARMARKS E13), and II.D.1 (understands (receptive) and uses (expressive) a growing variety of words to label, describe and make connections among objects, people, places, actions, and events), in part, its receptive half for the order words first, second, middle and last, while their expressive half is the child\'s own talk, its connections are taught in Words that go together and Same and opposite, its words for people and places and the actions and tools of each helper\'s job in Helpers all around, and its words for actions and events in Things we do, and Head Start ELOF Goals P-ATL 8 (holds information in mind and manipulates it to perform tasks), whose 48 to 60 month progression reads "Holds an increasing amount of information in mind in order to successfully complete tasks.", since the lesson holds three sounds in mind, one more than Which came first?, P-MATH 4 (compares numbers), whose 48 to 60 month progression reads "Counts to determine and compare number amounts even when the larger group\'s objects are smaller in size, such as buttons, compared with the smaller group\'s objects that are larger in size, such as markers. Uses numbers related to order or position.", in part, for its second sentence, first, second and last in a row of three sounds, while order words past second, such as third, wait (EARMARKS E13), and its first sentence is taught in More and fewer (First Steps), and P-LC 1 (attends to communication and language from others), whose 48 to 60 month progression reads "Shows acknowledgment of complex comments or questions. Is able to attend to longer, multi-turn conversations, either spoken or signed.", in part, since the lesson teaches acknowledging a question of three sounds and then which came second or last, by tapping its answer, while attending to longer, multi-turn conversations needs a partner to talk with, which the app cannot be (EARMARKS E13).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) II.A.1 (demonstrates understanding of spoken communication by responding appropriately to adults and peers through verbal or nonverbal behaviors), in part, since the child shows understanding of a spoken question about three sounds by tapping the animal in the place it asks for, while responding to peers is the child\'s own, with other children (EARMARKS E13), and II.D.1 (understands (receptive) and uses (expressive) a growing variety of words to label, describe and make connections among objects, people, places, actions, and events), in part, its receptive half for the order words first, second, middle and last, while their expressive half is the child\'s own talk (EARMARKS E13), its connections are taught in Words that go together and Same and opposite, its words for people and places and the actions and tools of each helper\'s job in Helpers all around, and its words for actions and events in Things we do, and Head Start ELOF Goals P-ATL 8 (holds information in mind and manipulates it to perform tasks), whose 48 to 60 month progression reads "Holds an increasing amount of information in mind in order to successfully complete tasks.", since the lesson holds three sounds in mind, one more than Which came first?, P-MATH 4 (compares numbers), whose 48 to 60 month progression reads "Counts to determine and compare number amounts even when the larger group\'s objects are smaller in size, such as buttons, compared with the smaller group\'s objects that are larger in size, such as markers. Uses numbers related to order or position.", in part, for its second sentence, first, second and last in a row of three sounds, while order words past second, such as third, wait (EARMARKS E13), and its first sentence is taught in More and fewer (First Steps), and P-LC 1 (attends to communication and language from others), whose 48 to 60 month progression reads "Shows acknowledgment of complex comments or questions. Is able to attend to longer, multi-turn conversations, either spoken or signed.", in part, since the lesson teaches acknowledging a question of three sounds and then which came second or last, by tapping its answer, while attending to longer, multi-turn conversations needs a partner to talk with, which the app cannot be (EARMARKS E13).'],
     generators: ['p4-which-came-second', 'p4-which-came-second', 'p4-which-came-second', 'p4-which-came-second', 'p4-which-came-second'],
   },
   {
@@ -15224,7 +15657,7 @@ function KINDER_CIVICS_MODULES() { return [
     lesson: {
       // Full standard (pass JZ): rules keep us safe and make things fair (TEKS K.7A, K.7B), grown-ups help us follow them (K.8A),
       // the five helpers its questions ask about, and the good choices its questions ask, each said aloud before it is asked.
-      paragraphs: ['A rule tells us what to do. Rules keep us safe, like stopping at a red light to let the other cars go and walking in the hall so nobody bumps or falls. Rules also make things fair, like waiting our turn.', 'Grown-ups help us follow rules, like a parent at home, a teacher at school and a police officer in town. When a rule is broken, the grown-up in charge enforces it, which means making sure the rule is followed. A teacher reminds you of the rule, stops the unsafe thing, and may give a consequence, like sitting out of the game for a minute.', 'Helpers do jobs for everyone. A firefighter puts out fires, a doctor helps when you are sick, a teacher helps you learn, a mail carrier brings letters and packages, and a police officer keeps people safe on the street. We help too, with good choices like listening, throwing away our trash and helping a friend.'],
+      paragraphs: ['A rule tells us what to do. Rules keep us safe, like stopping at a red light to let the other cars go and walking in the hall so nobody bumps or falls. Rules also make things fair, like waiting our turn.', 'Grown-ups help us follow rules, like a parent at home, a teacher at school and a police officer in town. When a rule is broken, the grown-up in charge enforces it, which means making sure the rule is followed. A teacher reminds you of the rule, stops the unsafe thing, and may give a consequence, like sitting out of the game for a minute.', 'Helpers do jobs for everyone. A firefighter puts out fires, a doctor helps when you are sick, a teacher helps you learn, a mail carrier brings letters and packages, and a police officer keeps people safe on the street. We help too, with good choices like listening when someone talks, throwing away the wrapper when we finish a snack and helping a friend pick up dropped crayons.'],
       keyIdea: 'Rules keep us safe and make things fair. Helpers do jobs for everyone.',
       example: { kind: 'sign', text: 'STOP', color: '#D9534F', caption: 'A red sign means stop. Rules keep everyone safe.', formula: 'STOP' },
       script: [
@@ -15236,7 +15669,10 @@ function KINDER_CIVICS_MODULES() { return [
         { say: 'When a rule is broken, the grown-up in charge enforces it, which means making sure the rule is followed. A teacher reminds you of the rule, stops the unsafe thing, and may give a consequence, like sitting out of the game for a minute.', show: null },
         { say: 'Helpers do jobs for everyone. A firefighter puts out the fire.', show: { kind: 'icon', name: 'fire' } },
         { say: 'A doctor helps when you are sick, a teacher helps you learn, a mail carrier brings letters and packages, and a police officer keeps people safe on the street.', show: null },
-        { say: 'We help too, with good choices. We listen when someone talks, throw away our trash, and help a friend who drops something.', show: null },
+        // Since round one's lesson read of pass NZ (its item 10) this line says what the good choice question it shares with pre-K 4's
+        // Taking turns asks (ck-good-choice): the wrapper when you finish a snack and a friend's dropped crayons, where it said trash and
+        // something.
+        { say: 'We help too, with good choices. We listen when someone talks, throw away the wrapper when we finish a snack, and help a friend pick up dropped crayons.', show: null },
       ],
     },
     sources: ['Aligned with Texas TEKS K.7A (identify purposes for having rules), K.7B (identify rules that provide order, security, and safety in the home and school), K.8A (identify authority figures in the home, school, and community) and K.8B (explain how authority figures enforce rules), and NCSS Theme VI (Power, Authority, and Governance).'],
@@ -15300,14 +15736,19 @@ function KINDER_CIVICS_MODULES() { return [
     lesson: {
       // Full standard (pass JZ): why people work (TEKS K.6B), jobs at home, at school and in town (K.6A), and every tool its
       // questions ask about, the mail truck included, which the old lesson never said.
-      paragraphs: ['Grown-ups go to work to earn money, and that money pays for needs, like food, clothes and a home. Many jobs help other people too.', 'Every job has its tools. A firefighter sprays water from a hose, a doctor listens to your heart with a stethoscope, a teacher writes on a whiteboard, and a mail carrier often drives a mail truck and brings letters and packages.', 'Jobs happen in town, at school and at home. A police officer keeps people safe in town, a teacher teaches at school, and at home a family cooks, cleans and cares for one another.'],
+      paragraphs: ['Grown-ups go to work to earn money, and that money pays for needs, like food, clothes and a home. Many jobs help other people too.', 'Every job has its tools. A firefighter puts out fires with water from a hose, a doctor helps when you are sick and listens to your heart with a stethoscope, a teacher writes on a whiteboard, and a mail carrier often drives a mail truck and brings letters and packages.', 'Jobs happen in town, at school and at home. A police officer keeps people safe on the street in town, a teacher helps you learn at school, and at home a family cooks, cleans and cares for one another.'],
       keyIdea: 'People work to earn money for needs, and many jobs help others too. Every job has its tools.',
-      example: { kind: 'icon', name: 'fire', caption: 'A firefighter fights the fire with a hose.' },
+      example: { kind: 'icon', name: 'fire', caption: 'A firefighter puts out fires with water from a hose.' },
       script: [
         { say: 'Grown-ups go to work to earn money. That money pays for needs, like food and a home.', show: null },
-        { say: 'Many jobs help other people too. A firefighter fights the fire with a hose.', show: { kind: 'icon', name: 'fire' } },
-        { say: 'A doctor listens to your heart with a stethoscope. A teacher writes on a whiteboard.', show: null },
-        { say: 'A mail carrier often drives a mail truck and brings letters and packages. A police officer keeps people safe.', show: null },
+        // Since round one's lesson read of pass NZ (its item 10) lines 2 to 4 say what the which helper question asks of each helper (it is
+        // shared with pre-K 4's Helpers all around and Rules and helpers): a firefighter puts out fires, a doctor helps when you are sick and
+        // a police officer keeps people safe on the street, where they had said fights the fire, only the stethoscope, and keeps people safe.
+        { say: 'Many jobs help other people too. A firefighter puts out fires with water from a hose.', show: { kind: 'icon', name: 'fire' } },
+        // Since pass NZ a teacher helps you learn here too, the words the which helper question asks the teacher by (pre-K 4's and Rules and
+        // helpers' own), where this lesson's lines had only said what a teacher writes on.
+        { say: 'A doctor helps when you are sick, and listens to your heart with a stethoscope. A teacher helps you learn, and writes on a whiteboard.', show: null },
+        { say: 'A mail carrier often drives a mail truck and brings letters and packages. A police officer keeps people safe on the street.', show: null },
         { say: 'There are jobs at home too, like cooking and cleaning, and jobs at school, like teaching. Every job has its tools.', show: null },
       ],
     },
@@ -21809,14 +22250,21 @@ const themeApart = (theme, a, b) => (theme.apart || []).some((p) => p.includes(a
 // animal, in Match the Animals' own words.
 const themeSameWhy = (theme, x, a) => (theme === MATCH_THEMES.vehicles ? `${FS_VEH_DOES[x]}, so it is not the same as the ${a}.` : theme === MATCH_THEMES.things ? `${FS_THING_HAS[x]}, so it is not the same as the ${a}.`
   : theme === MATCH_THEMES.shapes ? fsShapeWhy(x, a) : theme === MATCH_THEMES.solids ? `${FS_SOLID_LIKE[x]}, and a ${a} ${FS_SOLID_LIKE[a]}.` : `is a different animal, and it does not look just like the ${a}.`);
-const themeOddWhy = (theme, x) => (theme === MATCH_THEMES.shapes ? `${FS_CORNERS[x]}, just like the other ${x}, so those two match.` : theme === MATCH_THEMES.solids ? `${FS_SOLID_LIKE[x]}, just like the other ${x}, so those two match.` : `looks just like the other ${x}, so those two go together.`);
+// Since pass NZ (EARMARKS A181) the two alike are said in each lesson's own words: Match the animals says the owls go together, and the
+// vehicles', things', water animals' and land animals' lessons say another one is just the same, so the two match (every one of them had
+// heard go together, which only Match the animals says).
+const themeOddWhy = (theme, x) => (theme === MATCH_THEMES.shapes ? `${FS_CORNERS[x]}, just like the other ${x}, so those two match.` : theme === MATCH_THEMES.solids ? `${FS_SOLID_LIKE[x]}, just like the other ${x}, so those two match.`
+  : theme === MATCH_THEMES.animals ? `looks just like the other ${x}, so those two go together.` : `is just the same as the other ${x}, so the two ${pluralOf(x)} match.`);
 const themeName = (theme, t) => (theme.kind === 'shape' ? `The ${p3ShapeOf(t)}` : theme.kind === 'solid' ? FS_SOLID_NAME(t) : p3PicName(t));
 const themedSame = (theme) => (rng) => {
   const a = pick(rng, theme.items); const b = pick(rng, theme.items.filter((x) => x !== a && !themeApart(theme, a, x))); const sameWhy = theme.same ? ', ' + theme.same : ', just the same, so they match';
   const choices = shuffle(rng, [`${theme.kind}:${a}`, `${theme.kind}:${b}`]); const answer = `${theme.kind}:${a}`;
   // Every theme asks in one sentence since pass ML (pass MJ's lesson check for the animals: Tap the one that is the same as this
-  // bear.; EARMARKS L11), and gives the lesson's reason: the same means just alike, so they match.
-  return { type: 'choice', story: null, prompt: 'Tap the one that is the same as this ' + a + '.', choices, answer,
+  // bear.; EARMARKS L11), and gives the lesson's reason: the same means just alike, so they match. Since pass NZ (EARMARKS A181) the
+  // sentence says "this one" and never the picture's name, which only the answer's picture shares, so a child who knew the word could
+  // tap it without looking for the match (RULES-AUDIT's row on a question's own words); every theme alike, as Colors and Circle and
+  // square ask theirs, and since round one's code read Find the match and Same and different too.
+  return { type: 'choice', story: null, prompt: 'Tap the one that is the same as this one.', choices, answer,
     explain: `Both are ${pluralOf(a)}${sameWhy}.`, visual: { kind: theme.kind, name: a }, explainVisual: { kind: 'pair', a: { kind: theme.kind, name: a }, b: { kind: theme.kind, name: a } },
     ...(theme.notes ? { whyNot: p3WhyNot(choices, answer, (t) => ({ name: themeName(theme, t), why: themeSameWhy(theme, String(t).split(':')[1].split('#')[0], a) })), alsoRight: theme.more ? [theme.more[0]] : ['Two socks from one pair look just alike, so they are the same too.'] } : {}) };
 };
@@ -22114,17 +22562,24 @@ Object.assign(GENERATORS, {
       explain: `It is ${c}${EARLY_COLOR_LIKE[c] ? ', ' + EARLY_COLOR_LIKE[c] : ''}.`, visual: { kind: 'swatch', colour: c }, explainVisual: null,
       whyNot: p3WhyNot(choices, c, (w) => ({ name: capFirst(w), why: `is ${P3_COLOR_OF[w]}, and this one is ${c} ${EARLY_COLOR_LIKE[c]}.` })), alsoRight: [FS_COLOR_MORE[c]] };
   },
-  // One sentence each (EARMARKS L11, pass ML), the picture named in it as pre-K 3's matching questions name theirs, and the other
-  // color never green against red or red against green (A11).
+  // One sentence each (EARMARKS L11, pass ML), and the other color never green against red or red against green (A11). Until pass NZ
+  // the sentence named its picture's color, as pre-K 3's matching questions named theirs; since pass NZ it says "this one" (below).
+  // Since pass NZ (EARMARKS A181) the sentence says "this one" (the color's name, said of the answer alone, let a child tap it without
+  // matching), and a reason names a picture by its color alone, "The blue one", since the lesson names circles and squares and never
+  // the triangles this bank also draws.
   'pc-same-colour': (rng) => {
     const c = pickColor(rng); const other = clearOtherColor(rng, c);
     const shapeA = pick(rng, PATTERN_SHAPES); const shapeB = pick(rng, PATTERN_SHAPES); const choices = shuffle(rng, [`item:${shapeA}-${c}`, `item:${shapeB}-${other}`]);
-    return { type: 'choice', story: null, prompt: `Tap the one that is the same color as this ${c} one.`, choices, answer: `item:${shapeA}-${c}`,
+    return { type: 'choice', story: null, prompt: 'Tap the one that is the same color as this one.', choices, answer: `item:${shapeA}-${c}`,
       explain: `Both are ${c}. To be the same color, only the color has to match, not the shape.`, visual: { kind: 'swatch', colour: c }, explainVisual: null,
-      whyNot: p3WhyNot(choices, `item:${shapeA}-${c}`, (x) => ({ name: p3ItemName(x), why: `is ${p3ColorNot(p3Item(x).colour, c)}.` })), alsoRight: ['A red circle and a red square are the same color.'] };
+      whyNot: p3WhyNot(choices, `item:${shapeA}-${c}`, (x) => ({ name: `The ${p3Item(x).colour} one`, why: `is ${p3ColorNot(p3Item(x).colour, c)}.` })), alsoRight: ['A red circle and a red square are the same color.'] };
   },
+  // The two circles' color and the odd one's (pass NZ, EARMARKS A181): one is red or green and the other blue or yellow, either way
+  // round, the eight pairs dealt evenly, so each color is the odd one a quarter of the time and the two circles' color a quarter. Until
+  // pass NZ the odd one was blue or yellow on 1,351 of 2,000 seeds, since red and green, never set against each other, always took blue
+  // or yellow; blue is never set against yellow now, which keeps every color even.
   'pc-different-colour': (rng) => {
-    const c = pickColor(rng); const other = clearOtherColor(rng, c);
+    const [c, other] = pick(rng, ['red', 'green'].flatMap((x) => ['blue', 'yellow'].flatMap((y) => [[x, y], [y, x]])));
     const choices = shuffle(rng, [`item:circle-${c}#0`, `item:circle-${c}#1`, `item:circle-${other}#2`]);
     const answer = choices.find((x) => x.includes(`-${other}#`));
     return { type: 'choice', story: null, prompt: 'Find the two that are the same color, then tap the one that is different.', choices, answer,
@@ -22134,7 +22589,9 @@ Object.assign(GENERATORS, {
   'ps-find-match': (rng) => {
     const sh = pick(rng, PATTERN_SHAPES); const c = pickColor(rng);
     const other = pick(rng, PATTERN_SHAPES.filter((x) => x !== sh)); const oc = clearOtherColor(rng, c); const choices = shuffle(rng, [`item:${sh}-${c}`, `item:${other}-${c}`, `item:${sh}-${oc}`]);
-    return { type: 'choice', story: null, prompt: `Tap the one that matches this ${c} ${sh}.`, choices, answer: `item:${sh}-${c}`,
+    // Since pass NZ's round one (its code read and lesson read L2) "this one" and never the picture's color and shape, as every same-as
+    // question says it since pass NZ, since the name was the answer's alone and told a child which to tap without matching.
+    return { type: 'choice', story: null, prompt: 'Tap the one that matches this one.', choices, answer: `item:${sh}-${c}`,
       explain: 'It is the same shape, the same color and the same size, so it matches.', visual: { kind: 'item', shape: sh, colour: c }, explainVisual: null,
       whyNot: p3WhyNot(choices, `item:${sh}-${c}`, (x) => { const w = p3Item(x); return { name: p3ItemName(x), why: w.shape === sh ? `is the same shape, but it is ${w.colour}, not ${c}.` : `is the same color, but it is a ${w.shape}, not a ${sh}.` }; }),
       alsoRight: ['Two socks match when they are the same color and the same size, with the same stripes.'] };
@@ -22151,7 +22608,8 @@ Object.assign(GENERATORS, {
   },
   'ps-same-colour-shape': (rng) => {
     const sh = pick(rng, PATTERN_SHAPES); const c = pickColor(rng); const oc = clearOtherColor(rng, c); const choices = shuffle(rng, [`item:${sh}-${c}`, `item:${sh}-${oc}`]);
-    return { type: 'choice', story: null, prompt: `Which one is exactly the same as this ${c} ${sh}?`, choices, answer: `item:${sh}-${c}`,
+    // Since pass NZ's round one (its code read and lesson read L2) "this one", as every same-as question says it since pass NZ.
+    return { type: 'choice', story: null, prompt: 'Which one is exactly the same as this one?', choices, answer: `item:${sh}-${c}`,
       explain: `It is a ${c} ${sh} too, the same shape, the same color and the same size, so it is exactly the same.`, visual: { kind: 'item', shape: sh, colour: c }, explainVisual: null,
       whyNot: p3WhyNot(choices, `item:${sh}-${c}`, () => ({ name: p3ItemName(`item:${sh}-${oc}`), why: `is the same shape, but it is ${oc}, not ${c}.` })),
       alsoRight: ['Two red crayons from the same box match, the same color, shape and size.'] };
@@ -22781,6 +23239,10 @@ const P3_FEEL_WHEN = { happy: 'You might feel happy when you play with a friend.
 // The four colors, each tied to the thing its lesson names, and each color lesson's further examples, word for word.
 const P3_COLOR_OF = { red: 'the color of a strawberry', blue: 'the color of the sky', yellow: 'the color of a banana', green: 'the color of the grass' };
 const P3_COLOR_MORE = { red: 'Many fire trucks are red, and so are many apples.', blue: 'The sea is often blue, and so are a bluebird\'s wings.', yellow: 'A lemon is yellow too, and so are a sunflower\'s petals.', green: 'Many frogs are green, and so are most leaves.' };
+// Yellow and green's further examples (pass NZ, round one's lesson read L2): its own two colors' things, word for word from its lines,
+// and none for red and blue, which its lines name only as colors ("Red and blue are colors too."), so a question there about red or
+// blue carries an empty list where Red and blue's fire trucks, apples, sea and bluebird had stood, things no line of it says.
+const ygColorMore = (c) => (c === 'yellow' || c === 'green' ? [P3_COLOR_MORE[c]] : []);
 // A color told from the asked one by the thing each is like: blue like the sky, not red like a strawberry.
 const p3ColorNot = (shown, asked) => `${shown} ${EARLY_COLOR_LIKE[shown]}, not ${asked} ${EARLY_COLOR_LIKE[asked]}`;
 // What each shape has, as the shape lessons say it, and a further true example for each shape.
@@ -22844,9 +23306,11 @@ function p3SortByColour(rng, pair) {
   const choices = shuffle(rng, [`item:${shape}-${colour}`, `item:${shape}-${other}`]); const answer = `item:${shape}-${colour}`;
   return { type: 'choice', story: null, prompt: 'Tap the one that goes with these.', choices, answer,
     explain: `It is ${colour}, like these, so it goes with the ${colour} things.`, visual: { kind: 'pattern', items: row, colour }, explainVisual: null,
-    // The one in the other color belongs in a group of its own (pass MH).
-    whyNot: p3WhyNot(choices, answer, (c) => ({ name: p3ItemName(c), why: `is ${other}, and these are all ${colour}, so it does not go with them.` })),
-    alsoRight: [`A ${colour} crayon would go with these too, because it is ${colour}.`] };
+    // The one in the other color belongs in a group of its own (pass MH). Since pass NZ (EARMARKS A181) it is "This one", its color said
+    // in its why, since Red and blue and Yellow and green name circles and never the squares and triangles drawn here, and the further
+    // examples are each color lesson's own things of that color (P3_COLOR_MORE), where a crayon no line of either lesson says had stood.
+    whyNot: p3WhyNot(choices, answer, () => ({ name: 'This one', why: `is ${other}, and these are all ${colour}, so it does not go with them.` })),
+    alsoRight: [P3_COLOR_MORE[colour]] };
 }
 // Circle and square (pass MB, the lesson brief). In plain terms: the two shapes in every look the lesson teaches (a little one,
 // and a square turned on its corner), drawn without color so a color never points at the answer and the bank counts tasks a
@@ -22856,14 +23320,22 @@ const CS_LOOKS = { circle: ['plain', 'small'], square: ['plain', 'small', 'turne
 const csToken = (shape, look) => (look === 'plain' ? 'shape:' + shape : 'shape:' + shape + '~' + look);
 const CS_WHY = { circle: 'A circle is round, with no corners.', square: 'A square has four corners, and its four sides are all the same length.' };
 const csSeen = (shape, look) => (look === 'small' ? ['This is a little ', shape, ', and it is still a ', shape, '.'].join('') : look === 'turned' ? 'This is a square turned on its corner, and it is still a square.' : ['This is a ', shape, '.'].join(''));
-const CS_CLUES = [['has four corners', 'square'], ['has no corners', 'circle'], ['is round', 'circle']];
+// Two clues for each shape since pass NZ (EARMARKS A181): with two round clues and one for corners the circle was the answer two
+// times in three, so a child who always tapped the little circle was right 58.9 percent of the time; the square's four sides, in the
+// lesson's own words, make the fourth clue, and each shape is now the answer half the time.
+const CS_CLUES = [['has four corners', 'square'], ['has four sides', 'square'], ['has no corners', 'circle'], ['is round', 'circle']];
 // The real things the lesson names: a wrong choice never shares the asked property (a plate can roll on its edge, so it is
-// never the wrong one for "rolls", and never a right one either).
-const CS_THINGS = [['is round like a circle', ['ball', 'plate'], ['block', 'window']], ['has corners like a square', ['block', 'window'], ['ball', 'plate']], ['rolls', ['ball'], ['block', 'window']]];
-// A wrong real thing by what it is, the clue it misses, and a further true thing for each clue and answer (pass MH).
+// never the wrong one for "rolls", and never a right one either). Since pass NZ (EARMARKS A181) the ball, right on every rolls question
+// and on half the round ones, read 66.3 percent for a child who always tapped it: the lesson's own words that a block does not roll make
+// a fourth clue, the ball its wrong choice, and the rolls clue sets the ball beside the block alone, the one thing the lesson says does
+// not roll, so each of the four pictures is right as often as it is wrong.
+const CS_THINGS = [['is round like a circle', ['ball', 'plate'], ['block', 'window']], ['has corners like a square', ['block', 'window'], ['ball', 'plate']], ['rolls', ['ball'], ['block']], ['does not roll', ['block'], ['ball']]];
+// A wrong real thing by what it is, the clue it misses, and a further true thing for each clue and answer (pass MH). No line of the
+// lesson names another thing that rolls, or another that does not, so those two lists are empty, as RULES-AUDIT's More right answers
+// row asks of a question with none (pass NZ: a wheel, which no line says or draws, had stood under the rolls question).
 const CS_THING_IS = { block: 'has flat sides and corners', window: 'is square, with four corners', ball: 'is round like a circle', plate: 'is round like a circle' };
-const CS_THING_NOT = { 'is round like a circle': 'so it is not round', 'has corners like a square': 'with no corners', rolls: 'so it does not roll' };
-const CS_THING_MORE = { 'is round like a circle': { ball: ['Many plates are round like a circle too.'], plate: ['A ball is round like a circle too, so it rolls.'] }, 'has corners like a square': { block: ['Some windows are square, with four corners too.'], window: ['A block has corners like a square too.'] }, rolls: { ball: ['A wheel is round too, so it rolls.'] } };
+const CS_THING_NOT = { 'is round like a circle': 'so it is not round', 'has corners like a square': 'with no corners', rolls: 'so it does not roll', 'does not roll': 'so it rolls' };
+const CS_THING_MORE = { 'is round like a circle': { ball: ['Many plates are round like a circle too.'], plate: ['A ball is round like a circle too, so it rolls.'] }, 'has corners like a square': { block: ['Some windows are square, with four corners too.'], window: ['A block has corners like a square too.'] }, rolls: { ball: [] }, 'does not roll': { block: [] } };
 const CS_THING_WHY = { ball: 'A ball is round like a circle, so it rolls.', plate: 'This plate is round like a circle.', block: 'A block has flat sides and corners like a square, so it does not roll.', window: 'This window is square, with four corners.' };
 // Which one is different? (pass MB): two are the same and one differs in just one way, its color, its shape or its size, the
 // three ways the lesson names, so a child has to look at each one. Shapes and colors are shown, never named, and a color
@@ -22907,10 +23379,12 @@ Object.assign(GENERATORS, {
   'p3-tap-red-blue': (rng) => {
     // More examples (pass HT, Mikey): tap a color on swatches or on two shapes that differ only in color.
     const c = pick(rng, ['red', 'blue']); const other = c === 'red' ? 'blue' : 'red';
-    // Each wrong choice is told by its own color and the thing that color is like (pass MH).
+    // Each wrong choice is told by its own color and the thing that color is like (pass MH). Since pass NZ (EARMARKS A181) two shapes are
+    // asked for and named by their color alone ("Tap the red one."), since the lesson names a circle and never the squares and triangles
+    // these two can be ("Tap the blue square." had asked for a shape no line says).
     if (rng() < 0.5) { const shape = pick(rng, PATTERN_SHAPES); const choices = shuffle(rng, [`item:${shape}-${c}`, `item:${shape}-${other}`]); const answer = `item:${shape}-${c}`;
-      return { type: 'choice', story: null, prompt: `Tap the ${c} ${shape}.`, choices, answer, explain: `This ${shape} is ${c}, ${EARLY_COLOR_LIKE[c]}.`, visual: null, explainVisual: null,
-        whyNot: p3WhyNot(choices, answer, (x) => ({ name: p3ItemName(x), why: `is the same shape, but it is ${p3Item(x).colour}, not ${c} ${EARLY_COLOR_LIKE[c]}.` })), alsoRight: [P3_COLOR_MORE[c]] }; }
+      return { type: 'choice', story: null, prompt: `Tap the ${c} one.`, choices, answer, explain: `This one is ${c}, ${EARLY_COLOR_LIKE[c]}.`, visual: null, explainVisual: null,
+        whyNot: p3WhyNot(choices, answer, (x) => ({ name: `The ${p3Item(x).colour} one`, why: `is the same shape, but it is ${p3Item(x).colour}, not ${c} ${EARLY_COLOR_LIKE[c]}.` })), alsoRight: [P3_COLOR_MORE[c]] }; }
     const choices = shuffle(rng, [`swatch:${c}`, `swatch:${other}`]); const answer = `swatch:${c}`;
     return { type: 'choice', story: null, prompt: `Tap the ${c} one.`, choices, answer,
       explain: `This one is ${c}, ${EARLY_COLOR_LIKE[c]}.`, visual: null, explainVisual: null,
@@ -22920,10 +23394,11 @@ Object.assign(GENERATORS, {
   'p3-which-colour': (rng) => {
     // More examples (pass HT, Mikey): the color on a swatch or on a shape, so a round of five never repeats.
     const c = pick(rng, ['red', 'blue']); const other = c === 'red' ? 'blue' : 'red';
-    // A wrong color word is told by the thing it is the color of (pass MH).
+    // A wrong color word is told by the thing it is the color of (pass MH). Since pass NZ (EARMARKS A181) the shape shown is "this" and
+    // "this one", never its name, since the lesson names a circle and never the squares and triangles shown ("What color is this triangle?").
     if (rng() < 0.5) { const shape = pick(rng, PATTERN_SHAPES); const choices = shuffle(rng, [c, other]);
-      return { type: 'choice', story: null, prompt: `What color is this ${shape}?`, choices, answer: c, explain: `This ${shape} is ${c}, ${EARLY_COLOR_LIKE[c]}.`, visual: { kind: 'item', shape, colour: c }, explainVisual: null,
-        whyNot: p3WhyNot(choices, c, (w) => ({ name: capFirst(w), why: `is ${P3_COLOR_OF[w]}, and this ${shape} is ${c} ${EARLY_COLOR_LIKE[c]}.` })), alsoRight: [P3_COLOR_MORE[c]] }; }
+      return { type: 'choice', story: null, prompt: 'What color is this?', choices, answer: c, explain: `This one is ${c}, ${EARLY_COLOR_LIKE[c]}.`, visual: { kind: 'item', shape, colour: c }, explainVisual: null,
+        whyNot: p3WhyNot(choices, c, (w) => ({ name: capFirst(w), why: `is ${P3_COLOR_OF[w]}, and this one is ${c} ${EARLY_COLOR_LIKE[c]}.` })), alsoRight: [P3_COLOR_MORE[c]] }; }
     const choices = shuffle(rng, [c, other]);
     return { type: 'choice', story: null, prompt: 'What color is this?', choices, answer: c,
       explain: `It is ${c}, ${EARLY_COLOR_LIKE[c]}.`, visual: { kind: 'swatch', colour: c }, explainVisual: null,
@@ -22939,8 +23414,10 @@ Object.assign(GENERATORS, {
     const redGreen = (x) => x === 'red' || x === 'green';
     const wrong = rng() < 0.5 ? `item:${pick(rng, PATTERN_SHAPES.filter((x) => x !== shape))}-${c}` : `item:${shape}-${pick(rng, COLOURS.filter((x) => x !== c && !(redGreen(x) && redGreen(c))))}`;
     const choices = shuffle(rng, [`item:${shape}-${c}`, wrong]); const answer = `item:${shape}-${c}`;
-    // One sentence, the picture named in it (pass MJ, the lesson check; EARMARKS L11).
-    return { type: 'choice', story: null, prompt: 'Tap the one that is the same as this ' + c + ' ' + shape + '.', choices, answer,
+    // One sentence (pass MJ, the lesson check; EARMARKS L11). Since pass NZ's round one (its code read and lesson read L2) the sentence
+    // says "this one" and never the picture's color and shape, as every same-as question does since pass NZ: the name was the answer's
+    // alone, so a child who knew "red square" could tap it without matching, and matching is what the question asks.
+    return { type: 'choice', story: null, prompt: 'Tap the one that is the same as this one.', choices, answer,
       explain: `Both are ${c} ${shape}s, the same shape and the same color.`, visual: { kind: 'item', shape, colour: c, size: 64 }, explainVisual: null,
       // The wrong one shares one thing and differs in the other, as the lesson's red square and red triangle do (pass MH).
       whyNot: p3WhyNot(choices, answer, (x) => { const w = p3Item(x); return { name: p3ItemName(x), why: w.shape === shape ? `is the same shape, but it is ${w.colour}, not ${c}.` : `is the same color, but it is a ${w.shape}, not a ${shape}.` }; }),
@@ -22972,11 +23449,17 @@ Object.assign(GENERATORS, {
   },
 
   // Which came first?, with More Info (L10): the other animal by its sound and when it came, and one more order with two others.
+  // Since pass NZ (EARMARKS A181) it asks which animal came second as often as which came first, both words its lesson teaches and its
+  // citations name; until then it asked only first, so the first sound heard was always the answer. The other animal's reason says its
+  // own place in the lesson's words, first or second, after the other sound.
   'p4-which-came-first': (rng) => { const [a, sa] = pick(rng, P3_ANIMAL_SOUNDS); const [b, sb] = pick(rng, P3_ANIMAL_SOUNDS.filter((x) => x[0] !== a)); const choices = shuffle(rng, [`pic:${a}`, `pic:${b}`]);
     const [[c, sc], [d, sd]] = shuffle(rng, P3_ANIMAL_SOUNDS.filter((x) => ![a, b].includes(x[0]))).slice(0, 2);
-    return { type: 'choice', story: null, prompt: `Listen. ${capFirst(sa)}, then ${sb}. Which animal came first?`, choices, answer: `pic:${a}`,
-      explain: `${capFirst(sa)} came first. That is the ${a}.`, visual: null, explainVisual: { kind: 'pic', name: a },
-      whyNot: p3WhyNot(choices, `pic:${a}`, () => ({ name: `The ${b}`, why: `says ${sb}, and ${sb} came second, after ${sa}.` })),
+    const second = rng() < 0.5; const [want, ws, word] = second ? [b, sb, 'second'] : [a, sa, 'first'];
+    // Keyed by its clip, the two sounds in their order (pass NZ, round one's lesson read L2): since second is asked too, 16.7 percent of
+    // first rounds asked one clip twice, once for first and once for second, the first explanation telling the second's answer.
+    return { type: 'choice', story: null, prompt: `Listen. ${capFirst(sa)}, then ${sb}. Which animal came ${word}?`, choices, answer: `pic:${want}`, aboutWords: [`${sa} ${sb}`],
+      explain: `${capFirst(ws)} came ${word}. That is the ${want}.`, visual: null, explainVisual: { kind: 'pic', name: want },
+      whyNot: p3WhyNot(choices, `pic:${want}`, () => (second ? { name: `The ${a}`, why: `says ${sa}, and ${sa} came first, not second.` } : { name: `The ${b}`, why: `says ${sb}, and ${sb} came second, after ${sa}.` })),
       alsoRight: [`If you hear ${sc}, then ${sd}, the ${c} came first and the ${d} came second.`] }; },
   // Second and last, with More Info: each wrong animal by its sound and its own place, never the answer's.
   'p4-which-came-second': (rng) => { const three = shuffle(rng, P3_ANIMAL_SOUNDS).slice(0, 3); const [a, b, c] = three; const askLast = rng() < 0.5;
@@ -23107,10 +23590,12 @@ Object.assign(GENERATORS, {
   'p3-tap-yellow-green': (rng) => {
     // Swatches, or two shapes that differ only in color (pass MA, as Red and Blue does), so the bank holds more than two.
     const color = pick(rng, ['yellow', 'green']); const other = color === 'yellow' ? 'green' : 'yellow';
-    // Each wrong choice is told by its own color and the thing that color is like (pass MH), as in Red and Blue.
+    // Each wrong choice is told by its own color and the thing that color is like (pass MH), as in Red and Blue. Since pass NZ's round
+    // one (its lesson read L2) two shapes are asked for and named by their color alone ("Tap the yellow one."), as Red and blue's are,
+    // since the lesson names a circle and never the squares and triangles these two can be ("Tap the green triangle." had asked for one).
     if (rng() < 0.5) { const shape = pick(rng, PATTERN_SHAPES); const choices = shuffle(rng, [`item:${shape}-${color}`, `item:${shape}-${other}`]); const answer = `item:${shape}-${color}`;
-      return { type: 'choice', story: null, prompt: `Tap the ${color} ${shape}.`, choices, answer, explain: `This ${shape} is ${color}, ${EARLY_COLOR_LIKE[color]}.`, visual: null, explainVisual: null,
-        whyNot: p3WhyNot(choices, answer, (x) => ({ name: p3ItemName(x), why: `is the same shape, but it is ${p3Item(x).colour}, not ${color} ${EARLY_COLOR_LIKE[color]}.` })), alsoRight: [P3_COLOR_MORE[color]] }; }
+      return { type: 'choice', story: null, prompt: `Tap the ${color} one.`, choices, answer, explain: `This one is ${color}, ${EARLY_COLOR_LIKE[color]}.`, visual: null, explainVisual: null,
+        whyNot: p3WhyNot(choices, answer, (x) => ({ name: `The ${p3Item(x).colour} one`, why: `is the same shape, but it is ${p3Item(x).colour}, not ${color} ${EARLY_COLOR_LIKE[color]}.` })), alsoRight: [P3_COLOR_MORE[color]] }; }
     const choices = shuffle(rng, [`swatch:${color}`, `swatch:${other}`]); const answer = `swatch:${color}`;
     return { type: 'choice', story: null, prompt: `Tap the ${color} one.`, choices, answer,
       explain: `This is ${color}, ${EARLY_COLOR_LIKE[color]}.`, visual: null, explainVisual: null,
@@ -23118,6 +23603,8 @@ Object.assign(GENERATORS, {
   },
   'p3-sort-red-blue': (rng) => p3SortByColour(rng, ['red', 'blue']),
   'p3-sort-yellow-green': (rng) => p3SortByColour(rng, ['yellow', 'green']),
+  // Yellow and green's color names, all four on a swatch; its further examples are its own two colors' (ygColorMore, since pass NZ's
+  // round one).
   'p3-which-colour-four': (rng) => {
     const color = pick(rng, ['red', 'blue', 'yellow', 'green']);
     const choices = shuffle(rng, ['red', 'blue', 'yellow', 'green']);
@@ -23125,14 +23612,15 @@ Object.assign(GENERATORS, {
       explain: `This is ${color}, ${EARLY_COLOR_LIKE[color]}.`, visual: { kind: 'swatch', colour: color }, explainVisual: null,
       // Each wrong color word by the thing it is the color of (pass MH). The question asks for a color by its name, so the
       // red-against-green rule does not apply, and the things each color is like tell the two apart without seeing the hue.
-      whyNot: p3WhyNot(choices, color, (w) => ({ name: capFirst(w), why: `is ${P3_COLOR_OF[w]}, and this one is ${color} ${EARLY_COLOR_LIKE[color]}.` })), alsoRight: [P3_COLOR_MORE[color]] };
+      whyNot: p3WhyNot(choices, color, (w) => ({ name: capFirst(w), why: `is ${P3_COLOR_OF[w]}, and this one is ${color} ${EARLY_COLOR_LIKE[color]}.` })), alsoRight: ygColorMore(color) };
   },
+  // Yellow and green's four colors on swatches; its further examples are its own two colors' (ygColorMore, since pass NZ's round one).
   'p3-tap-any-colour': (rng) => {
     const color = pick(rng, ['red', 'blue', 'yellow', 'green']); const others = shuffle(rng, ['red', 'blue', 'yellow', 'green'].filter((c) => c !== color)).slice(0, 2);
     const choices = shuffle(rng, [`swatch:${color}`, ...others.map((c) => `swatch:${c}`)]); const answer = `swatch:${color}`;
     return { type: 'choice', story: null, prompt: `Tap the ${color} one.`, choices, answer,
       explain: `This is ${color}, ${EARLY_COLOR_LIKE[color]}.`, visual: null, explainVisual: null,
-      whyNot: p3WhyNot(choices, answer, (x) => ({ name: `The ${p3SwatchColour(x)} one`, why: `is ${p3ColorNot(p3SwatchColour(x), color)}.` })), alsoRight: [P3_COLOR_MORE[color]] };
+      whyNot: p3WhyNot(choices, answer, (x) => ({ name: `The ${p3SwatchColour(x)} one`, why: `is ${p3ColorNot(p3SwatchColour(x), color)}.` })), alsoRight: ygColorMore(color) };
   },
   'p3-tap-three-shapes': (rng) => {
     // A shape in different looks (pass LN): a tall thin or upside-down triangle is still a triangle, a small square still a square.
@@ -23181,7 +23669,8 @@ Object.assign(GENERATORS, {
     const [clue, shape] = pick(rng, CS_CLUES); const other = shape === 'circle' ? 'square' : 'circle'; const look = pick(rng, CS_LOOKS[shape]); const right = csToken(shape, look);
     const choices = shuffle(rng, [right, csToken(other, pick(rng, CS_LOOKS[other]))]);
     // The wrong shape by what it has, against the clue (pass MH).
-    const why = { 'has four corners': 'is round, with no corners, and the shape you want has four.', 'has no corners': 'has four corners, and the shape you want has none.', 'is round': 'has four corners, so it is not round.' }[clue];
+    // The square's four sides since pass NZ, said against the circle in the lesson's words (round, with no corners).
+    const why = { 'has four corners': 'is round, with no corners, and the shape you want has four.', 'has four sides': 'is round, with no corners, and the shape you want has four sides.', 'has no corners': 'has four corners, and the shape you want has none.', 'is round': 'has four corners, so it is not round.' }[clue];
     return { type: 'choice', story: null, prompt: `Tap the shape that ${clue}.`, choices, answer: right,
       explain: ['This is a ', shape, '. ', CS_WHY[shape]].join(''), visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, right, (t) => ({ name: p3ShapeName(t), why })), alsoRight: shape === 'square' ? ['A block has corners like a square, and some windows are square too.'] : CS_MORE.circle };
@@ -23197,9 +23686,14 @@ Object.assign(GENERATORS, {
   'p3-same-shape-any-size': (rng) => {
     const shape = pick(rng, ['circle', 'square']); const other = shape === 'circle' ? 'square' : 'circle'; const shown = pick(rng, ['plain', 'small']);
     const look = pick(rng, CS_LOOKS[shape].filter((l) => l !== shown)); const right = csToken(shape, look);
-    const choices = shuffle(rng, [right, csToken(other, pick(rng, CS_LOOKS[other]))]);
-    // One sentence, the picture named in it (pass MK, the lesson check; EARMARKS L11).
-    return { type: 'choice', story: null, prompt: 'Tap the one that is the same shape as this ' + shape + '.', choices, answer: right,
+    // The wrong square is turned half the time (pass NZ, round one's lesson read L2): the square shown is never turned, so the turned
+    // square was the answer more often than a wrong choice, and a child who always tapped it was right 56.4 percent of the time in
+    // triple doses; now every look is right as often as it is wrong.
+    const choices = shuffle(rng, [right, csToken(other, pick(rng, other === 'square' ? ['plain', 'small', 'turned', 'turned'] : CS_LOOKS[other]))]);
+    // One sentence (pass MK, the lesson check; EARMARKS L11). Since pass NZ (EARMARKS A181) it no longer names the picture: "the same
+    // shape as this square" was said of the square alone, so a child who knew the word tapped it without matching, the matching across
+    // sizes and turns being the question; it says "this one", as Colors and the matching lessons do.
+    return { type: 'choice', story: null, prompt: 'Tap the one that is the same shape as this one.', choices, answer: right,
       explain: ['It is a ', shape, ' too. ', look === 'turned' ? 'Turning a square does not change its shape.' : 'Size does not change the shape.'].join(''), visual: { kind: 'shape', name: shape, variant: shown === 'plain' ? null : shown }, explainVisual: null,
       whyNot: p3WhyNot(choices, right, (t) => ({ name: p3ShapeName(t), why: `${P3_SHAPE_HAS[p3ShapeOf(t)]}, and this ${shape} ${P3_SHAPE_HAS[shape]}.` })),
       alsoRight: [shape === 'circle' ? 'A big circle and a little circle are the same shape.' : 'A little square is still a square, and so is a square turned on its corner.'] };
@@ -23314,10 +23808,34 @@ Object.assign(GENERATORS, {
 // pictures, so a child who comes back meets new questions. Every fact asked here is said aloud in its lesson's script first,
 // and the rules test re-derives each answer from the words with tables of its own. A wrong choice never shares the asked
 // property (a cat is never the wrong answer for pointy ears, a square never the wrong answer for a rectangle).
-const LU_THING_COLOURS = [['a strawberry', 'red'], ['a stop sign', 'red'], ['the sky on a sunny day', 'blue'], ['a blueberry', 'blue'], ['a banana', 'yellow'], ['a lemon', 'yellow'], ['the grass', 'green'], ['a pickle', 'green']];
-const LU_THING_UNRIPE = { 'a strawberry': ['green'], 'a blueberry': ['green'], 'a banana': ['green'], 'a lemon': ['green'], 'the grass': ['yellow'], 'a pickle': ['yellow'] };
+// The Colors lesson's things and their colors, each said in its lines (since pass NZ the ocean too, in a line of its own), and the color
+// each can fairly be besides (an unripe or dry one, and the ocean's green), never offered as a wrong choice for it.
+const LU_THING_COLOURS = [['a strawberry', 'red'], ['a stop sign', 'red'], ['the sky on a sunny day', 'blue'], ['a blueberry', 'blue'], ['the ocean', 'blue'], ['a banana', 'yellow'], ['a lemon', 'yellow'], ['the grass', 'green'], ['a pickle', 'green']];
+const LU_THING_UNRIPE = { 'a strawberry': ['green'], 'a blueberry': ['green'], 'the ocean': ['green'], 'a banana': ['green'], 'a lemon': ['green'], 'the grass': ['yellow'], 'a pickle': ['yellow'] };
+// What color is it? as pass NZ deals it (EARMARKS A181). In plain terms: "What color is a blueberry?" said blue in its own question, so
+// the blueberry is never asked (it stays a More right answer for blue), and the ocean is asked in its place. And a color a thing can
+// fairly be is never offered against it (green for the fruit, yellow for the grass and a pickle), so green had been a wrong choice too
+// seldom: a child who always tapped green was right 43.4 percent of the time (45.1 in later rounds), where one in three is chance. Each
+// question now offers three colors, leaving out yellow or green, the two such a color can be, and the six cells below are dealt evenly:
+// the color left out, the answer, and the things asked with it. So every color is the answer one time in three that it is offered, and
+// each set of three colors is answered by each of its colors as often, whichever a child keys on; two things for blue, the sky and the
+// ocean, keep it so in rounds that never ask one question twice (a school bus for yellow, tried first, left the sky alone for blue, and a
+// child who always tapped yellow read 45.1 percent in a triple dose).
+const LU_THING_CELLS = [['yellow', 'red', ['a stop sign']], ['yellow', 'blue', ['the sky on a sunny day']], ['yellow', 'green', ['the grass', 'a pickle']],
+  ['green', 'red', ['a strawberry']], ['green', 'blue', ['the ocean']], ['green', 'yellow', ['a banana', 'a lemon']]];
+// A thing whose color is said with often in its lesson keeps the often wherever a question's words say its color (pass NZ).
+const luColourOf = (thing, c) => (thing === 'the ocean' ? `often ${c}` : c);
 const LU_VEHICLE_WHERE = [['goes on the water', 'boat'], ['goes up into space', 'rocket'], ['runs on a track', 'train'], ['drives on the road', 'car']];
 const LU_VEHICLE_NOT = { train: ['car'], car: ['train'] };   // a toy car can run on a track, and the drawn train stands on a line like the car's road (pass ML)
+// Which one goes where, dealt so no habit answers it (pass NZ, round one's lesson read L2). The car and the train are never wrong for
+// each other's clue (above), so the track and road questions always offer the boat and the rocket; dealt evenly, a child who tapped
+// the car or the train whenever one showed was right 50.0 percent of the time (chance 33.3), and one who knew which picture each set
+// of three most often answered 66.6, since a car beside a train meant both were wrong. Now the water and space clues are dealt three
+// times in ten each and the track and road two (LU_VEHICLE_DEAL, the rows' places), and the water and space questions offer the other
+// of the boat and the rocket beside the car or the train, never the car beside the train (LU_VEHICLE_ALSO): the car-or-train habit
+// and the set habit each read 39.9 percent at seeds 1 to 4,000, and one picture always 36.6 at most.
+const LU_VEHICLE_DEAL = [0, 0, 0, 1, 1, 1, 2, 2, 3, 3];
+const LU_VEHICLE_ALSO = { boat: 'rocket', rocket: 'boat' };
 const LU_THING_PARTS = [['has wings', 'butterfly', ['ball', 'balloon', 'star', 'robot']], ['has petals', 'flower', ['ball', 'balloon', 'star', 'butterfly', 'robot']], ['has points', 'star', ['ball', 'balloon', 'butterfly', 'robot']], ['has arms and legs', 'robot', ['ball', 'balloon', 'star', 'flower']], ['has a string', 'balloon', ['ball', 'star', 'flower']]];
 const LU_EARS = [['has long ears', 'rabbit', ['bear', 'fox', 'cat'], 'A rabbit has long ears.'], ['has round ears', 'bear', ['fox', 'cat', 'snail'], 'A bear has round ears.'], ['has pointy ears', 'fox', ['bear', 'snail'], 'A fox has pointy ears.'], ['has no legs and slides along on one foot', 'snail', ['bear', 'fox', 'rabbit', 'cat'], 'A snail has no legs. It slides along on one flat foot.']];
 const LU_CORNERS = [['has three corners', 'triangle', ['circle', 'square', 'rectangle']], ['has no corners', 'circle', ['triangle', 'square', 'rectangle']], ['has four sides that are all the same length', 'square', ['triangle', 'circle', 'rectangle']], ['has two long sides and two short sides', 'rectangle', ['triangle', 'circle', 'square']]];
@@ -23336,23 +23854,34 @@ const luFindBy = (rng, rows, kind, ask) => {
 };
 Object.assign(GENERATORS, {
   'pc-colour-of-thing': (rng) => {
-    const [thing, c] = pick(rng, LU_THING_COLOURS); const unripe = LU_THING_UNRIPE[thing] || [];
+    // A cell (LU_THING_CELLS, pass NZ), then one of its things; the three colors offered are every color but the one the cell leaves out.
+    const [left, c, things] = pick(rng, LU_THING_CELLS); const thing = pick(rng, things);
     const anchor = { red: 'a strawberry', blue: 'the sky on a sunny day', yellow: 'a banana', green: 'the grass' }[c] === thing;
-    const choices = shuffle(rng, [c, ...shuffle(rng, COLOURS.filter((x) => x !== c && !unripe.includes(x))).slice(0, 2)]);
+    const choices = shuffle(rng, COLOURS.filter((x) => x !== left));
     return { type: 'choice', story: null, prompt: `What color is ${thing}?`, choices, answer: c,
-      explain: anchor ? `${luCap(thing)} is ${c}.` : `${luCap(thing)} is ${c}, ${EARLY_COLOR_LIKE[c]}.`, visual: null, explainVisual: null,
-      whyNot: p3WhyNot(choices, c, (w) => ({ name: capFirst(w), why: `is ${P3_COLOR_OF[w]}, and ${thing} is ${c}.` })),
-      alsoRight: LU_THING_COLOURS.filter(([t, col]) => col === c && t !== thing).map(([t]) => `${luCap(t)} is ${c} too.`) };
+      explain: anchor ? `${luCap(thing)} is ${c}.` : `${luCap(thing)} is ${luColourOf(thing, c)}, ${EARLY_COLOR_LIKE[c]}.`, visual: null, explainVisual: null,
+      // A wrong color by the thing it is the color of, and not the color of the thing asked (pass NZ, round one's lesson read L2): "and
+      // the ocean is often blue" named the answer while two choices were open, so the rule that holds such a reason back silenced every
+      // first wrong tap, and the child heard only "Not that one."
+      whyNot: p3WhyNot(choices, c, (w) => ({ name: capFirst(w), why: `is ${P3_COLOR_OF[w]}, not the color of ${thing}.` })),
+      alsoRight: LU_THING_COLOURS.filter(([t, col]) => col === c && t !== thing).map(([t]) => `${luCap(t)} is ${luColourOf(t, c)} too.`) };
   },
+  // Which one goes where (LU_VEHICLE_DEAL and LU_VEHICLE_ALSO above say how it is dealt). Since pass NZ's round one (its lesson read
+  // L2) a wrong tap hears where the tapped vehicle goes and that it is not the one the question asks for, never where the answer goes:
+  // "and a train runs on a track" named the answer while two choices were open, so the rule that holds such a reason back silenced
+  // every first wrong tap and the child heard no reason at all.
   'pm-vehicle-where': (rng) => {
-    const [where, v] = pick(rng, LU_VEHICLE_WHERE); const others = shuffle(rng, LU_VEHICLE_WHERE.filter((x) => x[1] !== v && !(LU_VEHICLE_NOT[v] || []).includes(x[1]))).slice(0, 2).map((x) => x[1]);
+    const [where, v] = LU_VEHICLE_WHERE[pick(rng, LU_VEHICLE_DEAL)]; const also = LU_VEHICLE_ALSO[v];
+    const others = also ? [also, pick(rng, ['train', 'car'])] : shuffle(rng, LU_VEHICLE_WHERE.filter((x) => x[1] !== v && !(LU_VEHICLE_NOT[v] || []).includes(x[1]))).slice(0, 2).map((x) => x[1]);
     const choices = shuffle(rng, [v, ...others].map((x) => `art:${x}`));
     return { type: 'choice', story: null, prompt: `Which one ${where}?`, choices, answer: `art:${v}`,
       explain: `A ${v} ${where}.`, visual: null, explainVisual: null,
-      whyNot: p3WhyNot(choices, `art:${v}`, (t) => ({ name: p3PicName(t), why: `${FS_VEH_DOES[p3PicWord(t)]}, and a ${v} ${where}.` })), alsoRight: [] };
+      whyNot: p3WhyNot(choices, `art:${v}`, (t) => ({ name: p3PicName(t), why: `${FS_VEH_DOES[p3PicWord(t)]}, so it is not the one that ${where}.` })), alsoRight: [] };
   },
+  // Since pass NZ (EARMARKS A181) a wrong tap hears where the tapped vehicle goes and that it is not the one asked, never where the
+  // answer goes: with two choices still open, "and a boat goes on the water" pointed at the boat by the water drawn under it.
   'pm-tap-vehicle': (rng) => { const q = luTapThemed(rng, MATCH_THEMES.vehicles); const a = p3PicWord(q.answer);
-    return { ...q, whyNot: p3WhyNot(q.choices, q.answer, (t) => ({ name: p3PicName(t), why: `${FS_VEH_DOES[p3PicWord(t)]}, and a ${a} ${FS_VEH_DOES[a]}.` })), alsoRight: [] }; },
+    return { ...q, whyNot: p3WhyNot(q.choices, q.answer, (t) => ({ name: p3PicName(t), why: `${FS_VEH_DOES[p3PicWord(t)]}, so it is not ${aOrAn(a)} ${a}.` })), alsoRight: [] }; },
   'pm-thing-part': (rng) => {
     const f = luFindBy(rng, LU_THING_PARTS, 'art', 'Which one');
     return { type: 'choice', story: null, prompt: f.prompt, choices: f.choices, answer: f.answer, explain: `The ${f.a} ${f.has}.`, visual: null, explainVisual: null,
@@ -23469,16 +23998,34 @@ const lvList = (names) => names.length === 2 ? `${luCap(aOrAn(names[0]))} ${name
 const lvOr = (names) => names.length === 2 ? `${aOrAn(names[0])} ${names[0]} or ${aOrAn(names[1])} ${names[1]}` : `${aOrAn(names[0])} ${names[0]}, ${aOrAn(names[1])} ${names[1]} or ${aOrAn(names[2])} ${names[2]}`;
 // Each moment with what its friends do, said in the reason (pass ML, the lesson check; crackers, not grapes, which the AAP keeps
 // whole from children under four, and the bowl shared at the same time, as sharing is taught).
-const LV_TURN_OR_SHARE = [['Ana goes down the slide, and then Sam goes down.', 'Taking turns', 'Ana goes first and then Sam'], ['Sam swings while Ana waits, and then Ana swings.', 'Taking turns', 'Sam swings first and then Ana'], ['Sam reads the book first, and then Ana reads it.', 'Taking turns', 'Sam reads first and then Ana'], ['Ana plays the drum, and then she hands it to Sam to play.', 'Taking turns', 'Ana plays first and then Sam'], ['Ana and Sam build one tower together at the same time.', 'Sharing', 'They both build the tower at the same time'], ['Ana and Sam color with one box of crayons at the same time.', 'Sharing', 'They both use the crayons at the same time'], ['Two friends eat crackers from one bowl at the same time.', 'Sharing', 'They both eat from the bowl at the same time']];
+// Since pass NZ (the lead's task, from EARMARKS A181's reads), in plain terms: four moments of taking turns and four of sharing, where
+// four of seven had been taking turns, so a child who always tapped Taking turns, the first button every time, was right 57.8 percent
+// of the time; the fourth sharing moment is the lesson's own ball, and the drum and the one tower, which no line of the lesson says,
+// are the red crayon and a box of blocks, which its lines 4 and 6 now say. Each row ends with one more right example of the same
+// answer, never its own moment again (the swing row had been told the swing works too).
+// Taking turns or sharing: each moment, its answer, what the friends do, and one more example. Since round one's lesson read of pass NZ
+// (its item 7) the red crayon's moment says Sam waits and then draws with it, as the swing's does, where "she hands it to Sam" is what a
+// parent calls sharing a crayon, and the app scored Sharing wrong for it.
+const LV_TURN_OR_SHARE = [['Ana goes down the slide, and then Sam goes down.', 'Taking turns', 'Ana goes first and then Sam', 'Taking turns works with the swing and a new book too.'], ['Sam swings while Ana waits, and then Ana swings.', 'Taking turns', 'Sam swings first and then Ana', 'Taking turns works with the slide and a new book too.'], ['Sam reads the book first, and then Ana reads it.', 'Taking turns', 'Sam reads first and then Ana', 'Taking turns works with the slide and the swing too.'], ['Ana draws with the red crayon while Sam waits, and then Sam draws with it.', 'Taking turns', 'Ana draws first and then Sam', 'Taking turns works with the slide and a new book too.'], ['Ana and Sam build with one box of blocks at the same time.', 'Sharing', 'They both build with the blocks at the same time', 'Two friends can share one ball and both play at the same time.'], ['Ana and Sam color with one box of crayons at the same time.', 'Sharing', 'They both use the crayons at the same time', 'Two friends can share one ball and both play at the same time.'], ['Two friends eat crackers from one bowl at the same time.', 'Sharing', 'They both eat from the bowl at the same time', 'Two friends can share one ball and both play at the same time.'], ['Ana and Sam play with one ball at the same time.', 'Sharing', 'They both play with the ball at the same time', 'Friends can share a box of blocks and a box of crayons too.']];
 const LV_WAIT_RIGHT = [['Take a slow breath', 'A slow breath in and out helps you feel calm while you wait.'], ['Count to ten', 'Counting to ten helps the wait go by, and then it is your turn.'], ['Cheer for your friend', 'Cheering for your friend is kind, and your turn comes next.']];
 const LV_WAIT_WRONG = ['Push your friend', 'Grab it away', 'Yell and stomp'];
 const LV_WAIT_WRONG_WHY = { 'Push your friend': ['Pushing your friend', 'can hurt your friend, so it is not kind.'], 'Grab it away': ['Grabbing it away', 'takes your friend\'s turn away, so it is not kind.'], 'Yell and stomp': ['Yelling and stomping', 'is not a calm way to wait, and your turn still comes next.'] };
 const LV_WAIT_MORE = { 'Take a slow breath': 'Counting to ten helps the wait go by too.', 'Count to ten': 'A slow breath helps you feel calm too.', 'Cheer for your friend': 'A slow breath helps you feel calm too.' };
 const LV_WAIT_PLACES = ['the swing', 'the slide', 'the red crayon'];
 const LV_HELPER_PLACES = [['Who works at a fire station?', 'Firefighter', 'Firefighters work at a fire station, where the fire trucks wait until someone needs help.'], ["Who works at a doctor's office or a hospital?", 'Doctor', "Doctors work at a doctor's office or a hospital, where sick or hurt people go to get well."], ['Who works at a school?', 'Teacher', 'Teachers work at a school, where children learn.'], ['Who works at the post office?', 'Mail carrier', 'Mail carriers work at the post office, where they pick up the mail to bring to every home.'], ['Who works at a police station?', 'Police officer', 'Police officers work at a police station, and they go out to keep people safe on the street.']];
-const LV_HELPER_SCENES = [['Who comes to put out the fire when smoke and flames are coming from a house?', 'Firefighter', 'Firefighters put out fires with water from a hose.'], ['Who rides on a fire truck that rushes down the street with its siren on?', 'Firefighter', 'Firefighters ride the fire truck to get to a fire fast.'], ['Who helps you get well when you are sick with a fever?', 'Doctor', 'A doctor helps sick people get well.'], ['Who checks your arm and helps it heal when you hurt it?', 'Doctor', 'A doctor checks a hurt arm and helps it heal.'], ['Who helps you learn your letters at school?', 'Teacher', 'A teacher helps you learn at school.'], ['Who reads a story to your class?', 'Teacher', 'A teacher reads stories to the class and helps everyone learn.'], ['Who brings the birthday card Grandma sent you to your home?', 'Mail carrier', 'A mail carrier brings letters and cards to every home.'], ['Who brings a package to your house?', 'Mail carrier', 'A mail carrier brings packages as well as letters.'], ['Who helps keep people and cars safe on a busy street?', 'Police officer', 'A police officer keeps people and cars safe on the street.']];
+// Helper scenes: the question, the helper and the explanation, and since pass NZ (round one's reads, engineer A's note 5) the job a row
+// asks when the which helper question (ck-which-helper) asks that job too, by the same name, or null for a job only this bank asks (the
+// fire truck, a hurt arm, a story, following the rules), so a round of Helpers all around asks each such job once while it can. The
+// police officer's second scene, following the rules (the lesson's line 4: "and helps everyone follow the rules"), is new since then:
+// with the keys alone a round passed over the police officer's one scene whenever the which helper question had asked it, and a child
+// who always tapped Firefighter, whose truck scene is never passed over, was right 46.0 percent of the time in triple doses; with it each
+// helper has a scene a round can always ask, and the bank reads 39.7 at most.
+const LV_HELPER_SCENES = [['Who comes to put out the fire when smoke and flames are coming from a house?', 'Firefighter', 'Firefighters put out fires with water from a hose.', 'puts out fires'], ['Who rides on a fire truck that rushes down the street with its siren on?', 'Firefighter', 'Firefighters ride the fire truck to get to a fire fast.', null], ['Who helps you get well when you are sick with a fever?', 'Doctor', 'A doctor helps sick people get well.', 'helps when sick'], ['Who checks your arm and helps it heal when you hurt it?', 'Doctor', 'A doctor checks a hurt arm and helps it heal.', null], ['Who helps the whole class learn at school?', 'Teacher', 'A teacher helps you learn at school.', 'helps you learn'], ['Who reads a story to your class?', 'Teacher', 'A teacher reads stories to the class and helps everyone learn.', null], ['Who brings the birthday card Grandma sent you to your home?', 'Mail carrier', 'A mail carrier brings letters and cards to every home.', 'brings the mail'], ['Who brings a package to your house?', 'Mail carrier', 'A mail carrier brings packages as well as letters.', 'brings the mail'], ['Who helps keep people and cars safe on a busy street?', 'Police officer', 'A police officer keeps people and cars safe on the street.', 'keeps the street safe'], ['Who helps everyone follow the rules?', 'Police officer', 'A police officer helps everyone follow the rules.', null]];
 // A helper never offered as the wrong one where the lessons say that helper does it too (pass ML, the lesson check).
-const helperChoices = (rng, answer, ask) => shuffle(rng, [answer, ...shuffle(rng, CIV_HELPER_NAMES.filter((x) => x !== answer && !(x === 'Firefighter' && /safe|sick|hurt|well|heal|stethoscope/.test(ask)))).slice(0, 2)]);
+// The helpers offered beside the answer: never a firefighter where the lessons say firefighters help too (keeping people safe, the sick and
+// the hurt), and since pass NZ never a teacher where the question asks who helps everyone follow the rules, which a teacher does in every
+// classroom (kindergarten's Rules and helpers: "a teacher at school"), so the police officer is the one fair answer.
+const helperChoices = (rng, answer, ask) => shuffle(rng, [answer, ...shuffle(rng, CIV_HELPER_NAMES.filter((x) => x !== answer && !(x === 'Firefighter' && /safe|sick|hurt|well|heal|stethoscope/.test(ask)) && !(x === 'Teacher' && /\brules\b/.test(ask)))).slice(0, 2)]);
 Object.assign(GENERATORS, {
   'p4-real-bigger': (rng) => {
     const [ga, gb] = pick(rng, [[LV_TINY, LV_MIDDLE], [LV_TINY, LV_HUGE], [LV_MIDDLE, LV_HUGE]]);
@@ -23516,11 +24063,13 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story: null, prompt: 'How many dots?', choices: ['1', '2', '3'], answer: String(n), explain: n === 1 ? 'There is one dot, just one.' : `Count them, ${countUp(n)}. There are ${NUMBER_NAMES[n]} dots.`, visual: { kind: 'dots', count: n }, explainVisual: null,
       whyNot: p3WhyNot(['1', '2', '3'], String(n), notes('dot')), alsoRight: more };
   },
-  'pk-turn-or-share': (rng) => { const [story, answer, act] = pick(rng, LV_TURN_OR_SHARE);
-    return { type: 'choice', story, prompt: 'Is this taking turns or sharing?', choices: ['Taking turns', 'Sharing'], answer,
+  // Since pass NZ the two buttons come in either order, where Taking turns had always been first, and the question stays in its one
+  // wording, so one moment is one question however its buttons fall (as the size lessons' animals are, lvList above).
+  'pk-turn-or-share': (rng) => { const [story, answer, act, more] = pick(rng, LV_TURN_OR_SHARE); const choices = shuffle(rng, ['Taking turns', 'Sharing']);
+    return { type: 'choice', story, prompt: 'Is this taking turns or sharing?', choices, answer,
       explain: `${act}, so this is ${answer === 'Taking turns' ? 'taking turns' : 'sharing'}.`, visual: null, explainVisual: null,
-      whyNot: p3WhyNot(['Taking turns', 'Sharing'], answer, (w) => ({ name: w, why: w === 'Sharing' ? 'would mean both use it at the same time, but here one goes first.' : 'would mean one goes first, but here both use it at the same time.' })),
-      alsoRight: [answer === 'Taking turns' ? 'Taking turns works with the swing and a new book too.' : 'Two friends can share one ball and both play at the same time.'] }; },
+      whyNot: p3WhyNot(choices, answer, (w) => ({ name: w, why: w === 'Sharing' ? 'would mean both use it at the same time, but here one goes first.' : 'would mean one goes first, but here both use it at the same time.' })),
+      alsoRight: [more] }; },
   // One sentence (EARMARKS L11, pass ML): the moment is said inside the question.
   'pk-while-waiting': (rng) => { const place = pick(rng, LV_WAIT_PLACES); const [answer, why] = pick(rng, LV_WAIT_RIGHT); const wrong = pick(rng, LV_WAIT_WRONG);
     const choices = shuffle(rng, [answer, wrong]);
@@ -23529,8 +24078,9 @@ Object.assign(GENERATORS, {
   'pk-helper-where': (rng) => { const [prompt, answer, explain] = pick(rng, LV_HELPER_PLACES); const choices = helperChoices(rng, answer, prompt);
     return { type: 'choice', story: null, prompt, choices, answer, explain, visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, answer, (h) => ({ name: fsHelperName(h), why: `${FS_WORKS_AT[h]}.` })), alsoRight: [CIV_HELPER_WHY[answer]] }; },
-  'pk-helper-scene': (rng) => { const [prompt, answer, explain] = pick(rng, LV_HELPER_SCENES); const choices = helperChoices(rng, answer, prompt);
-    return { type: 'choice', story: null, prompt, choices, answer, explain, visual: null, explainVisual: null,
+  // A scene that asks a job the which helper question asks too carries that job both ways (asksFirstOf, saysFirstOf; pass NZ).
+  'pk-helper-scene': (rng) => { const [prompt, answer, explain, job] = pick(rng, LV_HELPER_SCENES); const choices = helperChoices(rng, answer, prompt);
+    return { type: 'choice', story: null, prompt, choices, answer, explain, visual: null, explainVisual: null, ...(job ? { asksFirstOf: [job], saysFirstOf: [job] } : {}),
       whyNot: p3WhyNot(choices, answer, (h) => ({ name: fsHelperName(h), why: fsHelperWhy(h) })), alsoRight: CIV_TOOL_WHY[answer] ? [CIV_TOOL_WHY[answer]] : [] }; },
 });
 Object.assign(GENERATORS, {
@@ -31264,10 +31814,23 @@ const STEPS_YESNO_P3 = [['Do you listen to both steps before you start?', 'Yes',
   ['Tap the fish, and then tap the ball. Do you tap the fish first?', 'Yes', 'Yes. First you tap the fish, and then you tap the ball.', 'would mean you do not tap the fish first, but you do.'], ['First tap the moon, then tap the sun. Do you tap the sun first?', 'No', 'No. First you tap the moon, and then you tap the sun.', 'would mean you tap the sun first, but first you tap the moon.'], ['Do you start before you listen to both steps?', 'No', 'No. Listen to both steps before you start, and then do them in order.', 'would mean you start before you listen to both steps, but you listen to both first.'], ['Tap the one that says meow, and then the one that says quack. Do you tap the duck first?', 'No', 'No. First you tap the cat, which says meow, and then the duck, which says quack.', 'would mean you tap the duck first, but first you tap the cat, which says meow.']];
 const STEPS_HOME_YESNO_P3 = [['Do grown-ups give two-step directions every day?', 'Yes', 'Yes. Grown-ups give two-step directions every day, like, get your hat, and then go to the door.', 'would mean grown-ups do not give two-step directions, but they do, every day.'], ['Get your teddy, and then get into bed. Do you get into bed first?', 'No', 'No. First you get your teddy, and then you get into bed.', 'would mean you get into bed first, but first you get your teddy.'], ['Get a book, and then sit in your chair. Do you get the book first?', 'Yes', 'Yes. First you get a book, and then you sit in your chair.', 'would mean you do not get the book first, but you do.'], ['Get your hat, and then go to the door. Do you go to the door first?', 'No', 'No. First you get your hat, and then you go to the door.', 'would mean you go to the door first, but first you get your hat.'], ['Tap the red one, and then tap the blue one. Do you tap the red one first?', 'Yes', 'Yes. First the red one, and then the blue one.', 'would mean you do not tap the red one first, but you do.'], ['Tap the big circle, and then tap the little square. Do you tap the little square first?', 'No', 'No. First the big circle, and then the little square.', 'would mean you tap the little square first, but first you tap the big circle.']];
 // Three steps (pass MR, Q70): tips for a three-step direction, in socialRow's order of fields, and yes or no about the steps' order.
+// Since pass NZ (EARMARKS A179: the yes or no asks each direction and each tip both ways, so 43.9 percent of triple doses asked one twice,
+// the later answer the other one after the first question's explanation had told it) every question of Three steps names what it is
+// about (aboutWords), a direction by its three things in order ('sun moon star'), a tip by its topic ('listen', 'again' or 'say them'),
+// the key each row's last field, so a round asks about a direction or a tip once while it can, the yes or no's and the other banks'
+// alike (a direction tapped, said or asked first, next or last tells the yes or no's order, and a tip the yes or no's tip).
+// The key's price, in triple doses only (round one's code read of pass NZ): the tips' keys listen and again are the yes or no's too, so
+// once the yes or no has asked a tip, a third tip has no new topic and hands its turn to Tap the steps in order, the first bank that
+// names something, so a triple dose deals the tips about 2.56 times and Tap the steps in order about 3.45, where each bank had 3.
+// Kept, since tips keyed apart from the yes or no let 761 of 1,000 triple doses ask one tip in both banks, the first explanation
+// telling the second; the rules test holds the price (one topic asked twice, its fifth check). Rounds of one dose and Quick Reviews pay
+// nothing.
 // Since pass NV (EARMARKS A158) the yes or no asks first and last each way (second in one Yes row), so no one word tells its answer: until then both
 // No rows asked about the first step, and a child who answered No whenever a question said first was right every time.
-const STEPS_TIPS_P4 = [['You forgot a step of a direction. What can you say?', 'Can you say it again, please?', 'I will skip that step!', 'Can you say it again, please? If you forget a step, just ask.', 'Saying I will skip that step', 'leaves a step undone, so just ask to hear it again.'], ['What can you do before you start a three-step direction?', 'Listen to all three steps', 'Start right away', 'Listen to all three steps before you start, and then say them to yourself.', 'Starting right away', 'can miss a step, so listen to all three first.'], ['What can help you remember all three steps?', 'Say them to yourself', 'Think about something else', 'Say them to yourself, like cup, spoon, chair. Saying them can help you remember them all.', 'Thinking about something else', 'does not help you remember them, but saying them can.']];
-const STEPS_YESNO_P4 = [['Get a cup, get a spoon, and then sit in your chair. Is the spoon the second step?', 'Yes', 'Yes. First the cup, next the spoon, and last the chair. The spoon is the second step.', 'would mean the spoon is not the second step, but it is.'], ['Get a cup, get a spoon, and then sit in your chair. Is the chair the first step?', 'No', 'No. The chair is the last step, and the cup is the first.', 'would mean the chair is the first step, but it is the last.'], ['Can you ask for a direction again when you forget a step?', 'Yes', 'Yes. If you forget a step, just ask, can you say it again, please?', 'would mean you cannot ask for the direction again, but you can.'], ['Do you listen to all three steps before you start?', 'Yes', 'Yes. Listen to all three steps before you start, and say them to yourself.', 'would mean you start before you hear all three steps, but you listen first.'], ['Tap the sun, then the moon, and then the star. Is the star the last step?', 'Yes', 'Yes. First the sun, next the moon, and last the star.', 'would mean the star is not the last step, but it is.'], ['Tap the hat, then the book, and then the ball. Is the ball the first step?', 'No', 'No. The hat is first, the book is next, and the ball is last.', 'would mean the ball is the first step, but it is the last.'], ['Tap the hat, then the book, and then the ball. Is the hat the first step?', 'Yes', 'Yes. The hat is first, the book is next, and the ball is last.', 'would mean the hat is not the first step, but it is.'], ['Get a cup, get a spoon, and then sit in your chair. Is the cup the first step?', 'Yes', 'Yes. First the cup, next the spoon, and last the chair.', 'would mean the cup is not the first step, but it is.'], ['Tap the sun, then the moon, and then the star. Is the moon the last step?', 'No', 'No. First the sun, next the moon, and last the star.', 'would mean the moon is the last step, but it is the second.'], ['Get a cup, get a spoon, and then sit in your chair. Is the spoon the last step?', 'No', 'No. First the cup, next the spoon, and last the chair.', 'would mean the spoon is the last step, but it is the second.'], ['Do you start before you listen to all three steps?', 'No', 'No. Listen to all three steps before you start, and say them to yourself.', 'would mean you start before you hear all three steps, but you listen first.'], ['Tap the sun, then the moon, and then the star. Is the sun the last step?', 'No', 'No. First the sun, next the moon, and last the star.', 'would mean the sun is the last step, but it is the first.']];
+// Since round one's lesson read of pass NZ (its item 12, L3's S6) the forgotten step's row asks what you do, as the lesson's line says
+// it ("If you forget a step, just ask"), where "Can you ask for a direction again" asked about ability, which a shy child answers No.
+const STEPS_TIPS_P4 = [['You forgot a step of a direction. What can you say?', 'Can you say it again, please?', 'I will skip that step!', 'Can you say it again, please? If you forget a step, just ask.', 'Saying I will skip that step', 'leaves a step undone, so just ask to hear it again.', 'again'], ['What can you do before you start a three-step direction?', 'Listen to all three steps', 'Start right away', 'Listen to all three steps before you start, and then say them to yourself.', 'Starting right away', 'can miss a step, so listen to all three first.', 'listen'], ['What can help you remember all three steps?', 'Say them to yourself', 'Think about something else', 'Say them to yourself, like cup, spoon, chair. Saying them can help you remember them all.', 'Thinking about something else', 'does not help you remember them, but saying them can.', 'say them']];
+const STEPS_YESNO_P4 = [['Get a cup, get a spoon, and then sit in your chair. Is the spoon the second step?', 'Yes', 'Yes. First the cup, next the spoon, and last the chair. The spoon is the second step.', 'would mean the spoon is not the second step, but it is.', 'cup spoon chair'], ['Get a cup, get a spoon, and then sit in your chair. Is the chair the first step?', 'No', 'No. The chair is the last step, and the cup is the first.', 'would mean the chair is the first step, but it is the last.', 'cup spoon chair'], ['When you forget a step, do you ask for the direction again?', 'Yes', 'Yes. If you forget a step, just ask, can you say it again, please?', 'would mean you do not ask again, but if you forget a step, just ask.', 'again'], ['Do you listen to all three steps before you start?', 'Yes', 'Yes. Listen to all three steps before you start, and say them to yourself.', 'would mean you start before you hear all three steps, but you listen first.', 'listen'], ['Tap the sun, then the moon, and then the star. Is the star the last step?', 'Yes', 'Yes. First the sun, next the moon, and last the star.', 'would mean the star is not the last step, but it is.', 'sun moon star'], ['Tap the hat, then the book, and then the ball. Is the ball the first step?', 'No', 'No. The hat is first, the book is next, and the ball is last.', 'would mean the ball is the first step, but it is the last.', 'hat book ball'], ['Tap the hat, then the book, and then the ball. Is the hat the first step?', 'Yes', 'Yes. The hat is first, the book is next, and the ball is last.', 'would mean the hat is not the first step, but it is.', 'hat book ball'], ['Get a cup, get a spoon, and then sit in your chair. Is the cup the first step?', 'Yes', 'Yes. First the cup, next the spoon, and last the chair.', 'would mean the cup is not the first step, but it is.', 'cup spoon chair'], ['Tap the sun, then the moon, and then the star. Is the moon the last step?', 'No', 'No. First the sun, next the moon, and last the star.', 'would mean the moon is the last step, but it is the second.', 'sun moon star'], ['Get a cup, get a spoon, and then sit in your chair. Is the spoon the last step?', 'No', 'No. First the cup, next the spoon, and last the chair.', 'would mean the spoon is the last step, but it is the second.', 'cup spoon chair'], ['Do you start before you listen to all three steps?', 'No', 'No. Listen to all three steps before you start, and say them to yourself.', 'would mean you start before you hear all three steps, but you listen first.', 'listen'], ['Tap the sun, then the moon, and then the star. Is the sun the last step?', 'No', 'No. First the sun, next the moon, and last the star.', 'would mean the sun is the last step, but it is the first.', 'sun moon star']];
 function stepsRoutine(rng, [said, steps], places) {
   const k = Math.floor(rng() * steps.length); const answer = `icon:${steps[k][0]}`;
   const whyNot = Object.fromEntries(steps.map((s, j) => [j, s]).filter(([j]) => j !== k).map(([j, s]) => [`icon:${s[0]}`, { name: s[1], why: `is the ${places[j]} step, not the ${places[k]}.` }]));
@@ -31334,8 +31897,9 @@ Object.assign(GENERATORS, {
   // Two steps every day (pass MR): yes or no about a grown-up's directions, colors and sizes.
   'p3-steps-home-yesno': (rng) => { const [ask, answer, explain, why] = pick(rng, STEPS_HOME_YESNO_P3); const wrong = answer === 'Yes' ? 'No' : 'Yes';
     return { type: 'choice', story: null, prompt: ask, choices: yesNo(rng), answer, explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] }; },
+  // Keyed since pass NZ (EARMARKS A179) by its direction's three things in order, as Three steps' other banks are (see STEPS_YESNO_P4).
   'p4-steps-things': (rng) => { const [a, b, c, ...rest] = shuffle(rng, STEPS_THINGS_P4);
-    return stepsQuestion(rng, { prompt: `Tap the ${a}, then the ${b}, and then the ${c}.`, steps: [a, b, c].map((x) => `icon:${x}`), others: rest.slice(0, 3).map((x) => `icon:${x}`), explain: `First the ${a}, next the ${b}, and last the ${c}, just as the words said.` }); },
+    return { ...stepsQuestion(rng, { prompt: `Tap the ${a}, then the ${b}, and then the ${c}.`, steps: [a, b, c].map((x) => `icon:${x}`), others: rest.slice(0, 3).map((x) => `icon:${x}`), explain: `First the ${a}, next the ${b}, and last the ${c}, just as the words said.` }), aboutWords: [`${a} ${b} ${c}`] }; },
   // Feelings, the four faces First Steps teaches first, none two a child could fairly take for each other (P4_NEAR_FACES); colors
   // would always put red beside green, since three colors and one more are all four.
   'p4-steps-faces': (rng) => { const [a, b, c, d] = shuffle(rng, STEPS_FEELINGS);
@@ -31352,20 +31916,20 @@ Object.assign(GENERATORS, {
   // two other orders.
   'p4-steps-say-them': (rng) => { const [a, b, c] = shuffle(rng, STEPS_THINGS_P4); const say = (x, y, z) => `First ${x}, next ${y}, last ${z}`;
     const right = say(a, b, c); const wrongs = shuffle(rng, [say(b, a, c), say(a, c, b), say(c, b, a)]).slice(0, 2);
-    return { type: 'choice', story: `Listen. Tap the ${a}, then the ${b}, and then the ${c}.`, prompt: 'What can you say to yourself, to help you remember?', choices: shuffle(rng, [right, ...wrongs]), answer: right,
+    return { type: 'choice', story: `Listen. Tap the ${a}, then the ${b}, and then the ${c}.`, prompt: 'What can you say to yourself, to help you remember?', choices: shuffle(rng, [right, ...wrongs]), answer: right, aboutWords: [`${a} ${b} ${c}`],
       explain: `${right}. The ${a} is first, the ${b} is next, and the ${c} is last.`, visual: null, explainVisual: null,
       whyNot: Object.fromEntries(wrongs.map((w) => [w, { name: `Saying, ${w.toLowerCase()}`, why: 'puts the steps in another order.' }])), alsoRight: [] }; },
   // Three steps (pass MR): which picture a direction taps first, second or last; the three steps' pictures are the choices.
   'p4-steps-which': (rng) => { const steps = shuffle(rng, STEPS_THINGS_P4).slice(0, 3); const [a, b, c] = steps; const k = Math.floor(rng() * 3); const PL = ['first', 'second', 'last']; const place = PL[k];
-    return { type: 'choice', story: `Listen. Tap the ${a}, then the ${b}, and then the ${c}.`, prompt: `Which one do you tap ${place}?`, choices: shuffle(rng, steps.map((x) => `icon:${x}`)), answer: `icon:${steps[k]}`,
+    return { type: 'choice', story: `Listen. Tap the ${a}, then the ${b}, and then the ${c}.`, prompt: `Which one do you tap ${place}?`, choices: shuffle(rng, steps.map((x) => `icon:${x}`)), answer: `icon:${steps[k]}`, aboutWords: [`${a} ${b} ${c}`],
       explain: `The ${steps[k]}. First the ${a}, next the ${b}, and last the ${c}.`, visual: null, explainVisual: null,
       whyNot: Object.fromEntries(steps.map((x, j) => [x, j]).filter(([, j]) => j !== k).map(([x, j]) => [`icon:${x}`, { name: `The ${x}`, why: `is the ${PL[j]} step, not the ${place}.` }])), alsoRight: [] }; },
   // Three steps (pass MR): listening to all three, saying them to yourself and asking again.
-  'p4-steps-tips': (rng) => { const [ask, right, wrong, explain, wName, wWhy] = pick(rng, STEPS_TIPS_P4);
-    return { type: 'choice', story: null, prompt: ask, choices: shuffle(rng, [right, wrong]), answer: right, explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wName, why: wWhy } }, alsoRight: [] }; },
+  'p4-steps-tips': (rng) => { const [ask, right, wrong, explain, wName, wWhy, key] = pick(rng, STEPS_TIPS_P4);
+    return { type: 'choice', story: null, prompt: ask, choices: shuffle(rng, [right, wrong]), answer: right, aboutWords: [key], explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wName, why: wWhy } }, alsoRight: [] }; },
   // Three steps (pass MR): yes or no about the steps' order and asking again.
-  'p4-steps-yesno': (rng) => { const [ask, answer, explain, why] = pick(rng, STEPS_YESNO_P4); const wrong = answer === 'Yes' ? 'No' : 'Yes';
-    return { type: 'choice', story: null, prompt: ask, choices: yesNo(rng), answer, explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] }; },
+  'p4-steps-yesno': (rng) => { const [ask, answer, explain, why, key] = pick(rng, STEPS_YESNO_P4); const wrong = answer === 'Yes' ? 'No' : 'Yes';
+    return { type: 'choice', story: null, prompt: ask, choices: yesNo(rng), answer, aboutWords: [key], explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] }; },
   // Three steps every day (pass MR): a grown-up's three-step direction at school, at the park or at home, tapped in order by its
   // pictures, among two pictures of the other directions' steps.
   'p4-steps-places': (rng) => { const places = STEPS_ROUTINES_P4.slice(1); const [said, steps] = pick(rng, places); const pics = steps.map(([n]) => `icon:${n}`);
@@ -31559,8 +32123,12 @@ const talkOwnNews = (said) => TK_SAY_BACK.filter(([s]) => s !== said).map(([s]) 
 // the close row asks what the lesson says, too close, never unkind, and the last two rows, from the lesson's lines on waiting and on hi
 // and bye, keep the bank even, four Yes rows to four No; the reasons say the lesson's own words, never "at once" or "finish", which no line says.
 // Since round one's lesson reads (pass NR) the first row asks what line 5 says, do you talk at the same time, as the close row asks too
-// close, never whether it is kind.
-const TK_YESNO = [['When your friend is talking, do you talk at the same time?', 'No', 'No. Wait until your friend stops, and then it is your turn.', 'would mean you talk at the same time, but you wait and listen while your friend talks.'], ['Is it kind to wait until your friend stops talking?', 'Yes', 'Yes. When your friend stops, it is your turn to talk.', 'would mean it is not kind to wait, but it is.'], ['Is it kind to listen while your friend talks?', 'Yes', 'Yes. Your friend talks, and you listen. Then it is your turn.', 'would mean it is not kind to listen, but it is.'], ['Can you take turns talking with your teacher too?', 'Yes', 'Yes. You can take turns talking with grown-ups you know, like your teacher and your family.', 'would mean you cannot take turns with your teacher, but you can.'], ["Is right in your friend's face too close?", 'Yes', "Yes. Right in your friend's face is too close. Stand close enough to hear, and give your friend some room.", "would mean it is not too close, but right in your friend's face is too close."], ['Is it kind to shout while your friend is talking?', 'No', 'No. Listen while your friend talks, and then it is your turn.', 'would mean it is kind to shout, but shouting while your friend talks is not kind.'], ['When your friend is talking, is it your turn to talk?', 'No', 'No. When your friend is talking, wait and listen. When your friend stops, it is your turn.', 'would mean it is your turn, but your friend is still talking.'], ['Do you say bye to start talking with a friend?', 'No', 'No. Say hi to start talking, and say bye when you are done.', 'would mean bye starts talking, but hi starts it, and bye is for when you are done.']];
+// close, never whether it is kind. Since pass NZ the teacher's row asks whose turn it is, as line 10 says it ("Your teacher talks, and
+// then it is your turn."), where it asked "Can you take turns talking with your teacher too?", which asks what a child can do.
+// Since pass NZ's round one (its lesson read L3) the listen row asks in its line's words, "When your friend is talking, is it kind to
+// listen?": three No rows said friend is and no Yes row did, so a child who answered No whenever a question said those two words was right
+// 87.5 percent of the time (EARMARKS A178's two-word reads); now 75.9, as its best one word.
+const TK_YESNO = [['When your friend is talking, do you talk at the same time?', 'No', 'No. Wait until your friend stops, and then it is your turn.', 'would mean you talk at the same time, but you wait and listen while your friend talks.'], ['Is it kind to wait until your friend stops talking?', 'Yes', 'Yes. When your friend stops, it is your turn to talk.', 'would mean it is not kind to wait, but it is.'], ['When your friend is talking, is it kind to listen?', 'Yes', 'Yes. Your friend talks, and you listen. Then it is your turn.', 'would mean it is not kind to listen, but it is.'], ['When your teacher stops talking, is it your turn to talk?', 'Yes', 'Yes. You take turns talking with grown-ups you know too, like your teacher. Your teacher talks, and then it is your turn.', 'would mean it is not your turn, but your teacher talks, and then it is your turn.'], ["Is right in your friend's face too close?", 'Yes', "Yes. Right in your friend's face is too close. Stand close enough to hear, and give your friend some room.", "would mean it is not too close, but right in your friend's face is too close."], ['Is it kind to shout while your friend is talking?', 'No', 'No. Listen while your friend talks, and then it is your turn.', 'would mean it is kind to shout, but shouting while your friend talks is not kind.'], ['When your friend is talking, is it your turn to talk?', 'No', 'No. When your friend is talking, wait and listen. When your friend stops, it is your turn.', 'would mean it is your turn, but your friend is still talking.'], ['Do you say bye to start talking with a friend?', 'No', 'No. Say hi to start talking, and say bye when you are done.', 'would mean bye starts talking, but hi starts it, and bye is for when you are done.']];
 // Talking with a friend (pass MR, Q70): how close to stand, from the lesson's bubble of space. Two questions with two answers, so
 // the answer is never the same one every time.
 const TK_ROOM = [['How close can you stand when you talk with a friend?', 'Close enough to hear', "Right in your friend's face", "Close enough to hear. Give your friend some room, like a bubble of space around each of you."], ['Your friend is talking with you. Where is too close?', "Right in your friend's face", 'Close enough to hear', "Right in your friend's face is too close. Stand close enough to hear, and give your friend some room."]];
@@ -31577,8 +32145,12 @@ const TK_ABOUT = { 'I have a new puppy dog!': 'the puppy', 'I made a tower!': 't
 // NY (EARMARKS A181) the lesson's second reason too, from its last line, "Then your friend knows you listened, and feels happy.": the
 // one answer had been right every time it was shown, and never a wrong choice, so a child who always tapped it was right without
 // listening. The two reasons are never offered together, since both are right.
-const TK_WHY = [['Why do you say something about what your friend said?', 'So your friend knows you listened', 'So you can talk about something else', 'When you say something about what your friend said, your friend knows you listened.'],
-  ['Why do you say something about what your friend said?', 'So your friend feels happy', 'So you can talk about something else', 'When you say something about what your friend said, your friend knows you listened, and feels happy.']];
+// Since pass NZ (the lead's task, from EARMARKS A195's reads) each row carries its own wrong reason and how it is named after a tap: the
+// second row's, so your friend feels sad, the lesson's own sad (line 5: your friend may feel sad, and think you did not listen), is one
+// line tall like its answer, where so you can talk about something else was the only tile two lines tall at 320 and 375 wide (70
+// pixels against the answer's 49), so a child could skip it and be right; the first row's answer and wrong reason are each two lines.
+const TK_WHY = [['Why do you say something about what your friend said?', 'So your friend knows you listened', 'So you can talk about something else', 'When you say something about what your friend said, your friend knows you listened.', 'Talking about something else', 'is not about what your friend said.'],
+  ['Why do you say something about what your friend said?', 'So your friend feels happy', 'So your friend feels sad', 'When you say something about what your friend said, your friend knows you listened, and feels happy.', 'Your friend feeling sad', 'may come when you talk about something else, not about what your friend said.']];
 // The reasons that are not why, for a friend's own news (pass NY, EARMARKS A181): the reason another friend's good reply gives, which
 // is about that friend's news, as it is named after a wrong tap. Since round one's code read of pass NY (its S5) only the other
 // friend's reason that does the same act is dealt, an ask beside an ask and a kind word beside a kind word: the question says the reply
@@ -31588,6 +32160,251 @@ const TK_WHY = [['Why do you say something about what your friend said?', 'So yo
 // name the topic: a child who taps the choice sharing a word with the question is right 88.6 percent of the time (seeds 1 to 2,000,
 // round two's code read of pass NY), the lesson's own idea, held at two in ECHO_WAITS (four until round two's ripple read) and listed in EARMARKS A195.
 const talkReasonsElsewhere = (said) => TK_SAY_BACK.filter(([s]) => s !== said).map(([s, back]) => (back.endsWith('?') ? [`To ask about ${TK_ABOUT[s]}`, `Asking about ${TK_ABOUT[s]}`] : [`To say something kind about ${TK_ABOUT[s]}`, `Saying something kind about ${TK_ABOUT[s]}`]));
+// ---- Pass OA (engineer A): the Self-Concept banks of pre-K 3's My body and my space and What I like and what I can do, and pre-K 4's
+// My space and your space and I can, and I am learning. In plain terms: every answer is worked out from the lesson's own table (the
+// children's stated looks, likes and what each can do, and the rules the lines say), never from the child: no question asks a child's
+// own body, likes or strengths, which have no right answer and are never stored (the lines' turns send those to a grown-up instead).
+// Each two-choice bank names its wrong choice's reason in the lesson's words, and its More right answers is empty, since each question
+// has one right answer here (RULES-AUDIT section 6: More right answers holds right answers and true examples, never advice).
+// Each row: the setup line, the question, the right choice, the wrong choice, the explanation, the wrong choice's name and reason, and
+// the row's round key.
+// Since pass OA's fix round (fix engineer FA, from round one's lesson reads LF and LO and the code read's SC9), four things:
+// - Every question names the one rule or stated fact it asks about (aboutWords, a key a child never hears), so a round asks each once
+//   while it can (buildAttempt's echo rule): until then "a friend says stop" came two or more times in 629 of 3,000 first rounds of My
+//   space and your space and 189 of My body and my space, and the likes lessons asked one child's stated fact twice in 2,166 and 2,224 of
+//   3,000. A fact is one child's (Gemma's favorite color), not the pair: keyed by the pair, the who bank had nothing left in a first round
+//   and a kind was dropped from it, so a round may still ask both children's colors, each question stating both in its own setup.
+// - The three rule banks whose right answer was the longer button on every seed (p3-body-ask, p3-body-no and p4-bubble-ask) are
+//   mirrored, consent both ways (a yes, please lets a friend hug; you say yes, please when you want one), with lengths evened so the
+//   right answer is the longer button on about half their questions, alone and in rounds: in rounds the keys deal a row alone on its key
+//   (the stop row) more often than a row whose key it shares, so the stop row's right answer is the shorter one, and the no thank you
+//   row's the longer, which round one's rows had made 58.1 percent longer in p3-body-no's rounds as first evened.
+// - The yes or no rows that ask a made-up fact say it first, in a setup, as every other bank of these lessons does.
+// - Words no line said are gone from what the banks ask and say: behind, smart, and the same (said now in pre-K 3's line 3).
+const BODY3_ASK = [
+  ['You want to give your friend a hug.', 'What do you do first?', 'Ask, can I give you a hug?', 'Hug your friend without asking', 'Ask first, can I give you a hug? Your friend can say yes, please, or no thank you.', 'Hugging your friend without asking', 'is not asking first. Ask before a hug.', ['body ask first']],
+  ["You want to hold your friend's hand.", 'What do you do first?', 'Ask, can I hold your hand?', "Grab your friend's hand", "Ask first, can I hold your hand? Do not grab without asking.", "Grabbing your friend's hand", "is not asking first. Ask before you hold a friend's hand.", ['body ask first']],
+  ['Your friend asks, can I give you a hug? You do not want a hug.', 'What can you say?', 'No thank you', 'Yes, please', 'No thank you. Your body is yours, and you can say no thank you to a hug.', 'Yes, please', 'is what you say when you do want a hug.', ['body your answer']],
+  ['Your friend asks, can I give you a hug? You do want a hug.', 'What can you say?', 'Yes, please', 'No thank you', 'Yes, please. You want a hug, so you can say yes, please.', 'No thank you', 'is what you say when you do not want a hug.', ['body your answer']]];
+const BODY3_NO = [
+  ['You asked, can I give you a hug? Your friend said no thank you.', 'What do you do?', 'Say okay, and do not hug', 'Hug your friend anyway', 'Say okay, and do not hug. No thank you is okay to say.', 'Hugging your friend anyway', 'is not okay, since your friend said no thank you.', ['body friend answer']],
+  ['Your friend said no thank you to a hug.', 'What can you give your friend?', 'A wave or a happy smile', 'A hug anyway', 'A wave or a happy smile. Do not hug anyway.', 'A hug anyway', 'is not okay, since your friend said no thank you.', ['body friend answer']],
+  ['You are playing, and your friend says, stop!', 'What do you do?', 'Stop right away', 'Keep playing with your friend', 'Stop right away. When a friend says stop, you stop.', 'Still playing with your friend', 'is not okay when a friend says stop. You stop right away.', ['body stop']],
+  ['You asked, can I give you a hug? Your friend said yes, please.', 'What can you do?', 'Give your friend a hug', 'Run and bump into your friend', 'Give your friend a hug. Your friend said yes, please, so you can hug.', 'Running and bumping into your friend', 'is not okay. Do not run and bump into a friend.', ['body friend answer', 'body walk']]];
+// Yes or no about each rule, five Yes rows and five No, each said in a line; the reason is what the wrong answer would mean.
+const BODY3_YESNO = [
+  ['Is your space bubble all around your body?', 'Yes', 'Yes. Your space bubble is all around your body.', 'would mean your bubble is not around your body, but it is all around you.', ['body rug']],
+  ['Do you ask before you hug a friend?', 'Yes', 'Yes. Ask first, can I give you a hug?', 'would mean you hug a friend without asking, but you ask first.', ['body ask first']],
+  ['Is it okay for your friend to say no thank you to a hug?', 'Yes', 'Yes. Your friend can say yes, please, or no thank you, and that is okay.', 'would mean no thank you is not okay, but it is okay.', ['body friend answer']],
+  ['When a friend says stop, do you stop right away?', 'Yes', 'Yes. When a friend says stop, you stop right away.', 'would mean you keep playing, but you stop right away.', ['body stop']],
+  ['Does your space bubble come with you when you walk?', 'Yes', 'Yes. Your bubble comes with you when you walk.', 'would mean your bubble does not come with you, but it does.', ['body walk']],
+  ['Do you hug a friend without asking?', 'No', 'No. Ask first, can I give you a hug?', 'would mean you hug without asking, but you ask first.', ['body ask first']],
+  ['When a friend says stop, do you keep playing?', 'No', 'No. You stop right away.', 'would mean you keep playing, but you stop right away.', ['body stop']],
+  ["On the rug, is it okay to sit in a friend's space bubble?", 'No', "No. Sit in your own space, not in a friend's bubble.", "would mean you sit in a friend's bubble, but you sit in your own space.", ['body rug']],
+  ['If your friend says no thank you, do you hug anyway?', 'No', 'No. Say okay, and do not hug anyway.', 'would mean you hug anyway, but you say okay.', ['body friend answer']],
+  ['Is it okay to run and bump into a friend?', 'No', 'No. Walk slowly, and look where you are going.', 'would mean it is okay to run and bump into a friend, but you walk slowly.', ['body walk']]];
+// Gemma's and Wesley's looks, as line 4 states them: each question's setup says both children's look, and the question asks who has one
+// of them, or, for height, the other of the two the setup says (Wesley is taller, so who is shorter?). Each row's last item is its key.
+const BODY3_LOOKS = [
+  ['Gemma has curly hair, and Wesley has straight hair.', 'Who has curly hair?', 'Gemma', 'Gemma. Gemma has curly hair, and Wesley has straight hair.', 'has straight hair.', ['body hair']],
+  ['Wesley has straight hair, and Gemma has curly hair.', 'Who has curly hair?', 'Gemma', 'Gemma. Gemma has curly hair, and Wesley has straight hair.', 'has straight hair.', ['body hair']],
+  ['Gemma has curly hair, and Wesley has straight hair.', 'Who has straight hair?', 'Wesley', 'Wesley. Wesley has straight hair, and Gemma has curly hair.', 'has curly hair.', ['body hair']],
+  ['Wesley has straight hair, and Gemma has curly hair.', 'Who has straight hair?', 'Wesley', 'Wesley. Wesley has straight hair, and Gemma has curly hair.', 'has curly hair.', ['body hair']],
+  ['Gemma has brown eyes, and Wesley has blue eyes.', 'Who has brown eyes?', 'Gemma', 'Gemma. Gemma has brown eyes, and Wesley has blue eyes.', 'has blue eyes.', ['body eyes']],
+  ['Wesley has blue eyes, and Gemma has brown eyes.', 'Who has brown eyes?', 'Gemma', 'Gemma. Gemma has brown eyes, and Wesley has blue eyes.', 'has blue eyes.', ['body eyes']],
+  ['Gemma has brown eyes, and Wesley has blue eyes.', 'Who has blue eyes?', 'Wesley', 'Wesley. Wesley has blue eyes, and Gemma has brown eyes.', 'has brown eyes.', ['body eyes']],
+  ['Wesley has blue eyes, and Gemma has brown eyes.', 'Who has blue eyes?', 'Wesley', 'Wesley. Wesley has blue eyes, and Gemma has brown eyes.', 'has brown eyes.', ['body eyes']],
+  ['Gemma and Wesley stand side by side, and Wesley is taller.', 'Who is shorter?', 'Gemma', 'Gemma. Wesley is taller, so Gemma is shorter.', 'is taller.', ['body height']],
+  ['Wesley and Gemma stand side by side, and Gemma is shorter.', 'Who is taller?', 'Wesley', 'Wesley. Gemma is shorter, so Wesley is taller.', 'is shorter.', ['body height']]];
+const BODY3_MOVE = [
+  ['You are walking with friends.', 'How do you walk?', 'Slowly, looking where I am going', 'Running and bumping into friends', 'Slowly, looking where you are going, so you do not bump into a friend.', 'Running into friends', 'means a bump. Walk slowly, and look where you are going.', ['body walk']],
+  ['You sit on the rug with your friends.', 'Where do you sit?', 'In my own space', "In a friend's bubble", "In your own space, not in a friend's bubble.", "Sitting in a friend's bubble", 'is too close. Sit in your own space.', ['body rug']],
+  ['You sit on the rug with your friends.', 'Where do your hands go?', 'I keep them to myself', 'On my friend', 'You keep them to yourself. Keep your hands and feet to yourself.', 'Putting your hands on your friend', 'is not keeping your hands to yourself.', ['body hands']]];
+// What I like and what I can do: Gemma's and Wesley's favorites and what each can do, as the lines state them, each setup saying both.
+const LIKE3_COLOR = [['Gemma likes red best, and Wesley likes blue best.', 'Gemma'], ['Wesley likes blue best, and Gemma likes red best.', 'Gemma'], ['Gemma likes red best, and Wesley likes blue best.', 'Wesley'], ['Wesley likes blue best, and Gemma likes red best.', 'Wesley']];
+const LIKE3_FAV = { Gemma: { colour: 'red', fruit: 'banana', makes: 'sun', can: 'draw a big round sun' }, Wesley: { colour: 'blue', fruit: 'apple', makes: 'tower', can: 'build a tall tower' } };
+const LIKE3_FRUIT_SAY = ["Gemma's favorite fruit is the banana, and Wesley's favorite fruit is the apple.", "Wesley's favorite fruit is the apple, and Gemma's favorite fruit is the banana."];
+const LIKE3_CAN_SAY = ['Gemma can draw a big round sun, and Wesley can build a tall tower.', 'Wesley can build a tall tower, and Gemma can draw a big round sun.'];
+const like3Other = (who) => (who === 'Gemma' ? 'Wesley' : 'Gemma');
+// Who, by what the setup says each child likes best or can do: the answer is either child, by what is asked. Each row's key is the
+// fact it asks, the child's own (the child who likes blue best is Wesley, so its key is Wesley's color).
+const LIKE3_WHO = [
+  ['Gemma likes red best, and Wesley likes blue best.', 'Who likes blue best?', 'Wesley', 'Wesley. Wesley likes blue best.', 'likes red best.', ['like color Wesley']],
+  ['Gemma likes red best, and Wesley likes blue best.', 'Who likes red best?', 'Gemma', 'Gemma. Gemma likes red best.', 'likes blue best.', ['like color Gemma']],
+  ["Gemma's favorite fruit is the banana, and Wesley's favorite fruit is the apple.", 'Who likes the apple best?', 'Wesley', "Wesley. Wesley's favorite fruit is the apple.", 'likes the banana best.', ['like fruit Wesley']],
+  ["Gemma's favorite fruit is the banana, and Wesley's favorite fruit is the apple.", 'Who likes the banana best?', 'Gemma', "Gemma. Gemma's favorite fruit is the banana.", 'likes the apple best.', ['like fruit Gemma']],
+  ['Gemma can draw a big round sun, and Wesley can build a tall tower.', 'Who can build a tall tower?', 'Wesley', 'Wesley. Wesley can build a tall tower.', 'can draw a big round sun.', ['like make Wesley']],
+  ['Gemma can draw a big round sun, and Wesley can build a tall tower.', 'Who can draw a big round sun?', 'Gemma', 'Gemma. Gemma can draw a big round sun.', 'can build a tall tower.', ['like make Gemma']]];
+// Four Yes rows and four No; a row about one child's favorite says both children's in its setup first (the row's last item), and its
+// explanation names only the fact it asks, as its key does. Each key of a lesson idea is a Yes row and a No row, so a key the round has
+// used holds back one of each, and its two rows about a child's color are one child each (Gemma's a Yes, Wesley's a No), so neither
+// child's color is held back more: a key on a Yes row alone, never used by another bank, was left free in a triple dose more often than
+// the No rows' keys, and the bank answered Yes in 63.0 percent of triple doses (the fix round's first keys, measured before they were
+// kept), and two rows on Gemma's color left the color bank asking Wesley's in 55.9 percent of first rounds.
+const LIKE3_YESNO = [
+  ['Does favorite mean the one you like best?', 'Yes', 'Yes. Favorite means the one you like best.', 'would mean favorite is not the one you like best, but it is.', ['like favorite']],
+  ['Is your favorite the one you do not like?', 'No', 'No. Your favorite is the one you like best.', 'would mean your favorite is one you do not like, but you like it best.', ['like favorite']],
+  ['Is it okay for friends to like different things best?', 'Yes', 'Yes. Friends can like different things best, and that is okay.', 'would mean different is not okay, but friends can like different things best.', ['like different']],
+  ['Does everyone like the same color best?', 'No', 'No. Not all friends like the same color best. Friends can like different things best.', 'would mean everyone likes the same color best, but friends can like different colors best.', ['like different']],
+  ['Does Gemma like red best?', 'Yes', 'Yes. Gemma likes red best. Red is her favorite color.', 'would mean Gemma does not like red best, but red is her favorite color.', ['like color Gemma'], 'Wesley likes blue best, and Gemma likes red best.'],
+  ['Does Wesley like red best?', 'No', 'No. Wesley likes blue best. Blue is his favorite color.', 'would mean Wesley likes red best, but he likes blue best.', ['like color Wesley'], 'Gemma likes red best, and Wesley likes blue best.'],
+  ['Is it okay for friends to do different things?', 'Yes', 'Yes. Friends can do different things, and everyone can do something.', 'would mean doing different things is not okay, but it is okay.', ['like everyone']],
+  ['Do all friends do the same things?', 'No', 'No. Friends can do different things, and everyone can do something.', 'would mean all friends do the same things, but friends can do different things.', ['like everyone']]];
+// My space and your space (pre-K 4): the same row shape as pre-K 3's, in the lesson's words, respecting a friend's space.
+const BUB4_ASK = [
+  ["You want to hold your friend's hand.", 'What do you do first?', 'Ask, can I hold your hand?', "Grab your friend's hand", 'Ask first, can I hold your hand? Then wait for the answer.', "Grabbing your friend's hand", "is not asking first, so it does not respect your friend's space.", ['space ask first']],
+  ['You asked, can I give you a hug? Your friend said no thank you.', 'What do you do?', 'Say okay, and do not hug', 'Hug your friend anyway', 'Say okay, and do not hug. No thank you is okay to say, and okay to hear.', 'Hugging your friend anyway', "does not respect your friend's no thank you.", ['space friend answer']],
+  ['You and your friend are playing, and your friend says, stop!', 'What do you do?', 'Stop right away', 'Keep playing with your friend', 'Stop right away. When a friend says stop, you stop.', 'Still playing with your friend', 'is not stopping, and your friend said stop.', ['space stop']],
+  ['You asked, can I hold your hand? Your friend said yes.', 'What can you do?', 'Hold hands', 'Run and bump into your friend', 'Hold hands. Your friend said yes, so you can.', 'Running and bumping into your friend', 'is not okay. Stop before you bump into anything.', ['space friend answer', 'space walk']]];
+const BUB4_YESNO = [
+  ['Is your personal space all around your body?', 'Yes', 'Yes. Your personal space, your space bubble, is all around your body.', 'would mean your personal space is not around your body, but it is all around you.', ['space bubble']],
+  ["Do you ask before you hold a friend's hand?", 'Yes', 'Yes. Ask first, and wait for the answer.', 'would mean you hold a hand without asking, but you ask first.', ['space ask first']],
+  ['Is it okay for a friend to say no thank you to a hug?', 'Yes', 'Yes. A friend can say yes, or no thank you. Both are okay.', 'would mean no thank you is not okay, but both answers are okay.', ['space friend answer']],
+  ['In a line, when the friend in front of you stops, do you stop too?', 'Yes', 'Yes. When the friend in front of you stops, you stop too, so you do not bump.', 'would mean you keep walking, but you stop too.', ['space line stop']],
+  ['When a friend says stop, do you stop right away?', 'Yes', 'Yes. Stop right away, and do not keep playing.', 'would mean you keep playing, but you stop right away.', ['space stop']],
+  ["Do you grab a friend's hand without asking?", 'No', 'No. Ask first, and wait for the answer.', 'would mean you grab without asking, but you ask first.', ['space ask first']],
+  ['If your friend says no thank you, do you hug anyway?', 'No', 'No. Say okay, and do not hug anyway.', 'would mean you hug anyway, but you say okay and do not hug.', ['space friend answer']],
+  ['When a friend says stop, do you keep playing?', 'No', 'No. When a friend says stop, stop right away.', 'would mean you keep playing, but you stop right away.', ['space stop']],
+  ['In a line, do you stand right up against a friend?', 'No', 'No. Leave a little space in front of you.', 'would mean you stand right up against a friend, but you leave a little space.', ['space line room']],
+  ['When you walk, do you leave your bubble on one spot?', 'No', 'No. Your bubble goes where you go.', 'would mean you leave your bubble on one spot, but it goes where you go.', ['space bubble']]];
+// Two pairs of children, as lines 5 and 6 state them: what is the same about the two and what is different, hair or eyes, each pair the
+// other way about, so a child listens for which is which. Each pair is one key: a round asks about it once while it can.
+const BUB4_PAIRS = [
+  { names: ['Anjali', 'Jonah'], says: ['Anjali has wavy black hair and brown eyes. Jonah has straight red hair and brown eyes.', 'Jonah has straight red hair and brown eyes. Anjali has wavy black hair and brown eyes.'], same: 'Their eyes', sameWhy: 'Anjali and Jonah both have brown eyes.', diffWhy: "Anjali's hair is wavy and black, and Jonah's hair is straight and red.", about: ['space look Anjali Jonah'] },
+  { names: ['Bianca', 'Vincent'], says: ['Bianca and Vincent both have curly hair. Bianca has brown eyes, and Vincent has blue eyes.', 'Vincent and Bianca both have curly hair. Vincent has blue eyes, and Bianca has brown eyes.'], same: 'Their hair', sameWhy: 'Bianca and Vincent both have curly hair.', diffWhy: 'Bianca has brown eyes, and Vincent has blue eyes.', about: ['space look Bianca Vincent'] }];
+// Where to stand in a line is said as line 4 says it, a little space in front of you (it had said behind, which no line says).
+const BUB4_MOVE = [
+  ['You are walking in a line, and the friend in front of you stops.', 'What do you do?', 'Stop too', 'Keep walking', 'Stop too, so you do not bump into your friend.', 'Walking on', 'would bump into the friend in front of you.', ['space line stop']],
+  ['You are standing in a line.', 'Where do you stand?', 'With a little space in front of me', 'Right up against my friend', 'With a little space in front of you, not right up against a friend.', 'Right up against your friend', 'is too close. Leave a little space in front of you.', ['space line room']],
+  ['You walk over to your grown-up.', 'How do you walk?', 'Slowly, looking where I am going', 'Running, and bumping into things', 'Slowly, looking where you are going, so you stop before you bump into anything.', 'Running into things', 'means a bump. Walk slowly, and look where you are going.', ['space walk']]];
+// Who respected a friend's space: one child does what the lesson says, the other what it says not to do, either child either way and
+// either told first; the names are said again in place of he or she, so no pronoun tells which child it is. Each row's key is its rule.
+const BUB4_WHO = [
+  ['{A} asked, can I hold your hand? Then {A} waited for the answer.', "{B} grabbed a friend's hand without asking.", '{A} asked first, and waited for the answer.', "grabbed a friend's hand without asking.", ['space ask first']],
+  ["{A}'s friend said stop, and {A} stopped right away.", "{B}'s friend said stop, and {B} kept playing.", '{A} stopped right away.', 'kept playing when a friend said stop.', ['space stop']],
+  ["{A}'s friend said no thank you to a hug, and {A} said okay.", "{B}'s friend said no thank you to a hug, and {B} hugged anyway.", '{A} said okay, and did not hug.', 'hugged anyway, after a friend said no thank you.', ['space friend answer']]];
+// I can, and I am learning (pre-K 4): Anjali's and Jonah's favorite toys and why, what each can make, and what each is still learning.
+const CAN4_LIKE = { Anjali: { toy: 'kite', why: 'Because it flies high' }, Jonah: { toy: 'ball', why: 'Because it bounces' } };
+const CAN4_LIKE_SAY = ["Anjali's favorite toy is the kite, because it flies high. Jonah's favorite toy is the ball, because it bounces.", "Jonah's favorite toy is the ball, because it bounces. Anjali's favorite toy is the kite, because it flies high."];
+const CAN4_MAKE = { Jonah: 'tower', Anjali: 'sun' };
+const CAN4_MAKE_SAY = ['Jonah can build a tall tower, and Anjali can draw a big round sun.', 'Anjali can draw a big round sun, and Jonah can build a tall tower.'];
+const CAN4_MAKE_IS = { tower: 'is what Jonah can build.', sun: 'is what Anjali can draw.' };
+const can4Other = (who) => (who === 'Anjali' ? 'Jonah' : 'Anjali');
+// What a child can say about a moment (since the fix round, round one's LF MF3 and SC10 and LO MF2): a try that did not work yet is
+// Not yet. I am still learning., and a thing done is the skill said as a fact, I can tie my shoes! or I can zip my coat!, as line 9 says
+// them (If Jonah's laces do not come undone, he can say, I can tie my shoes!); never I can do it!, which a child still trying may fairly say to keep going. Each child meets each skill both ways (Jonah's laces
+// and Anjali's zipper not yet, as lines 7 and 8 say; each done, as line 9 says it can be; and each child's other skill both ways, new
+// moments in the lesson's words), so every choice is right on some rows and wrong on as many, and the question alone, What can Jonah
+// say?, never tells. One child's two moments of one skill share a key, so a round never tells both.
+// Each row: who, what happened (the setup), the right words, the wrong words, why, the wrong words' name and reason, and the key.
+const CAN4_YET = [
+  ['Jonah', 'Jonah tries to tie his shoes, but the laces come undone.', 'Not yet. I am still learning.', 'I can tie my shoes!', "Jonah's laces came undone, so he is still learning to tie his shoes.", 'I can tie my shoes', 'is for when Jonah can tie them, and his laces came undone.', ['can shoes Jonah']],
+  ['Anjali', 'Anjali tries to zip her coat, but the zipper will not go up.', 'Not yet. I am still learning.', 'I can zip my coat!', "Anjali's zipper will not go up, so she is still learning to zip her coat.", 'I can zip my coat', 'is for when it zips up, and her zipper will not go up.', ['can zip Anjali']],
+  ['Anjali', 'Anjali tries to tie her shoes, but the laces come undone.', 'Not yet. I am still learning.', 'I can tie my shoes!', "Anjali's laces came undone, so she is still learning to tie her shoes.", 'I can tie my shoes', 'is for when Anjali can tie them, and her laces came undone.', ['can shoes Anjali']],
+  ['Jonah', 'Jonah tries to zip his coat, but the zipper will not go up.', 'Not yet. I am still learning.', 'I can zip my coat!', "Jonah's zipper will not go up, so he is still learning to zip his coat.", 'I can zip my coat', 'is for when it zips up, and his zipper will not go up.', ['can zip Jonah']],
+  ['Jonah', 'Jonah ties his shoes, and the laces do not come undone.', 'I can tie my shoes!', 'Not yet. I am still learning.', 'Jonah tied his shoes, and the laces did not come undone.', 'Not yet', 'is for something still being learned, and Jonah tied his shoes.', ['can shoes Jonah']],
+  ['Anjali', 'Anjali zips her coat, and the zipper goes up.', 'I can zip my coat!', 'Not yet. I am still learning.', 'Anjali zipped her coat, and the zipper went up.', 'Not yet', 'is for something still being learned, and Anjali zipped her coat.', ['can zip Anjali']],
+  ['Anjali', 'Anjali ties her shoes, and the laces do not come undone.', 'I can tie my shoes!', 'Not yet. I am still learning.', 'Anjali tied her shoes, and the laces did not come undone.', 'Not yet', 'is for something still being learned, and Anjali tied her shoes.', ['can shoes Anjali']],
+  ['Jonah', 'Jonah zips his coat, and the zipper goes up.', 'I can zip my coat!', 'Not yet. I am still learning.', 'Jonah zipped his coat, and the zipper went up.', 'Not yet', 'is for something still being learned, and Jonah zipped his coat.', ['can zip Jonah']]];
+// Five Yes rows and five No; a row about a moment says it in its setup first (the row's last item). Since the fix round the three rows
+// that asked whose favorite toy was which with no setup are three rows on the lesson's idea, still learning or not, in the moments of
+// What can Jonah say? (each with its setup): keyed by the toy, a fact the toy and why banks ask too, they had left one of those two kinds
+// out of 494 of 3,000 first rounds.
+const CAN4_YESNO = [
+  ['Does not yet mean you are still learning?', 'Yes', 'Yes. Not yet means you are still learning.', 'would mean not yet is not still learning, but it is.', ['can not yet']],
+  ['Is it okay to ask for help when something is hard?', 'Yes', 'Yes. When something is hard, you can ask for help. You do not have to do it all by yourself.', 'would mean asking for help is not okay, but you can ask for help.', ['can help']],
+  ['Is a strength something you can do well?', 'Yes', "Yes. A strength is something you can do well, like Jonah's tall tower.", 'would mean a strength is not something you can do well, but it is.', ['can strength', 'can make Jonah']],
+  ['Do grown-ups have things they cannot do yet, too?', 'Yes', 'Yes. Everyone has things they cannot do yet. Grown-ups do too.', 'would mean grown-ups can do everything, but they keep learning too.', ['can grown-ups']],
+  ['Is Jonah still learning to tie his shoes?', 'Yes', "Yes. Jonah's laces came undone, so he is still learning.", 'would mean Jonah is not still learning, but his laces came undone.', ['can shoes Jonah'], 'Jonah tries to tie his shoes, but the laces come undone.'],
+  ['Is Anjali still learning to tie her shoes?', 'No', 'No. Anjali tied her shoes, and the laces did not come undone.', 'would mean Anjali is still learning, but she tied her shoes.', ['can shoes Anjali'], 'Anjali ties her shoes, and the laces do not come undone.'],
+  ['Is a strength something you cannot do yet?', 'No', 'No. A strength is something you can do well. Not yet means you are still learning.', 'would mean you cannot do a strength, but a strength is something you can do well.', ['can strength']],
+  ['Do all friends like the same things?', 'No', 'No. Friends can like different things, and friends can like the same things.', 'would mean all friends like the same things, but friends can like different things.', ['can different']],
+  ['Is Jonah still learning to zip his coat?', 'No', 'No. Jonah zipped his coat, and the zipper went up.', 'would mean Jonah is still learning, but he zipped his coat.', ['can zip Jonah'], 'Jonah zips his coat, and the zipper goes up.'],
+  ['When something is hard, do you have to do it all by yourself?', 'No', 'No. You can ask for help. You do not have to do it all by yourself.', 'would mean you must do it all by yourself, but you can ask for help.', ['can help']]];
+// The two-choice row maker every heard-words bank above shares: the setup, the question, the two choices shuffled, the wrong
+// choice's name and reason, and the row's round key (aboutWords).
+const twoWordsQuestion = (rng, [story, prompt, right, wrong, explain, wrongName, wrongWhy, about]) => ({ type: 'choice', story, prompt, choices: shuffle(rng, [right, wrong]), answer: right, explain, visual: null, explainVisual: null,
+  whyNot: { [wrong]: { name: wrongName, why: wrongWhy } }, alsoRight: [], aboutWords: about });
+// The yes or no row maker: the question, its answer, the explanation, the wrong answer's reason, the row's key, and, for a row about a
+// made-up fact, the setup that says it first (a rule's row has none, since its lesson's lines say the rule).
+const yesNoRowQuestion = (rng, [ask, answer, explain, why, about, setup = null]) => { const wrong = answer === 'Yes' ? 'No' : 'Yes';
+  return { type: 'choice', story: setup, prompt: ask, choices: yesNo(rng), answer, explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [], aboutWords: about }; };
+Object.assign(GENERATORS, {
+  // My body and my space (pre-K 3): what to do first, before a hug or holding a hand, and what to say when you do or do not want a hug.
+  'p3-body-ask': (rng) => twoWordsQuestion(rng, pick(rng, BODY3_ASK)),
+  // My body and my space (pre-K 3): what to do when a friend says yes, please or no thank you, or stop.
+  'p3-body-no': (rng) => twoWordsQuestion(rng, pick(rng, BODY3_NO)),
+  // My body and my space (pre-K 3): yes or no about each rule.
+  'p3-body-yesno': (rng) => yesNoRowQuestion(rng, pick(rng, BODY3_YESNO)),
+  // My body and my space (pre-K 3): who has which look, Gemma or Wesley, by what the setup says of both.
+  'p3-body-looks': (rng) => { const [story, prompt, answer, explain, why, about] = pick(rng, BODY3_LOOKS); const other = answer === 'Gemma' ? 'Wesley' : 'Gemma';
+    return { type: 'choice', story, prompt, choices: shuffle(rng, ['Gemma', 'Wesley']), answer, explain, visual: null, explainVisual: null, whyNot: { [other]: { name: other, why } }, alsoRight: [], aboutWords: about }; },
+  // My body and my space (pre-K 3): how to walk, where to sit and where your hands go, in your own space.
+  'p3-body-move': (rng) => twoWordsQuestion(rng, pick(rng, BODY3_MOVE)),
+  // What I like and what I can do (pre-K 3): a child's favorite color, tapped by its swatch.
+  'p3-like-color': (rng) => { const [story, who] = pick(rng, LIKE3_COLOR); const c = LIKE3_FAV[who].colour; const o = like3Other(who); const oc = LIKE3_FAV[o].colour;
+    return { type: 'choice', story, prompt: `What is ${who}'s favorite color?`, choices: shuffle(rng, [`swatch:${c}`, `swatch:${oc}`]), answer: `swatch:${c}`,
+      explain: `${capFirst(c)}. ${who} likes ${c} best, so ${c} is ${who === 'Gemma' ? 'her' : 'his'} favorite color.`, visual: null, explainVisual: null,
+      whyNot: { [`swatch:${oc}`]: { name: capFirst(oc), why: `is ${o}'s favorite color.` } }, alsoRight: [], aboutWords: [`like color ${who}`] }; },
+  // What I like and what I can do (pre-K 3): the fruit a child likes best, tapped by its picture.
+  'p3-like-fruit': (rng) => { const story = pick(rng, LIKE3_FRUIT_SAY); const who = pick(rng, ['Gemma', 'Wesley']); const f = LIKE3_FAV[who].fruit; const o = like3Other(who); const of = LIKE3_FAV[o].fruit;
+    return { type: 'choice', story, prompt: `Which fruit does ${who} like best?`, choices: shuffle(rng, [`icon:${f}`, `icon:${of}`]), answer: `icon:${f}`,
+      explain: `The ${f}. ${who}'s favorite fruit is the ${f}, the one ${who === 'Gemma' ? 'she' : 'he'} likes best.`, visual: null, explainVisual: null,
+      whyNot: { [`icon:${of}`]: { name: `The ${of}`, why: `is ${o}'s favorite fruit.` } }, alsoRight: [], aboutWords: [`like fruit ${who}`] }; },
+  // What I like and what I can do (pre-K 3): what a child can make, tapped by the picture of it, the sun Gemma draws or the tower Wesley
+  // builds (asked What can Gemma make? since the fix round, LO's SC16: a picture of the sun answers what she makes, not what she does).
+  'p3-like-can': (rng) => { const story = pick(rng, LIKE3_CAN_SAY); const who = pick(rng, ['Gemma', 'Wesley']); const t = LIKE3_FAV[who].makes; const o = like3Other(who); const ot = LIKE3_FAV[o].makes;
+    return { type: 'choice', story, prompt: `What can ${who} make?`, choices: shuffle(rng, [`icon:${t}`, `icon:${ot}`]), answer: `icon:${t}`,
+      explain: `The ${t}. ${who} can ${LIKE3_FAV[who].can}.`, visual: null, explainVisual: null,
+      whyNot: { [`icon:${ot}`]: { name: `The ${ot}`, why: `is what ${o} can ${ot === 'sun' ? 'draw' : 'build'}.` } }, alsoRight: [], aboutWords: [`like make ${who}`] }; },
+  // What I like and what I can do (pre-K 3): who likes a thing best or can do a thing, Gemma or Wesley.
+  'p3-like-who': (rng) => { const [story, prompt, answer, explain, why, about] = pick(rng, LIKE3_WHO); const other = like3Other(answer);
+    return { type: 'choice', story, prompt, choices: shuffle(rng, ['Gemma', 'Wesley']), answer, explain, visual: null, explainVisual: null, whyNot: { [other]: { name: other, why } }, alsoRight: [], aboutWords: about }; },
+  // What I like and what I can do (pre-K 3): yes or no about favorites, four Yes rows and four No.
+  'p3-like-yesno': (rng) => yesNoRowQuestion(rng, pick(rng, LIKE3_YESNO)),
+  // My space and your space (pre-K 4): what to do first, and when a friend says yes, no thank you or stop.
+  'p4-bubble-ask': (rng) => twoWordsQuestion(rng, pick(rng, BUB4_ASK)),
+  // My space and your space (pre-K 4): yes or no about each rule, five Yes rows and five No.
+  'p4-bubble-yesno': (rng) => yesNoRowQuestion(rng, pick(rng, BUB4_YESNO)),
+  // My space and your space (pre-K 4): what is the same about two children, or different, their hair or their eyes.
+  'p4-bubble-same': (rng) => { const p = pick(rng, BUB4_PAIRS); const story = pick(rng, p.says); const askSame = rng() < 0.5; const other = p.same === 'Their eyes' ? 'Their hair' : 'Their eyes';
+    const answer = askSame ? p.same : other; const wrong = askSame ? other : p.same; const [a, b] = p.names;
+    return { type: 'choice', story, prompt: `What is ${askSame ? 'the same' : 'different'} about ${a} and ${b}?`, choices: shuffle(rng, ['Their hair', 'Their eyes']), answer,
+      explain: `${answer}. ${askSame ? p.sameWhy : p.diffWhy}`, visual: null, explainVisual: null,
+      whyNot: { [wrong]: { name: wrong, why: `${wrong === 'Their hair' ? 'is' : 'are'} ${askSame ? 'different' : 'the same'}. ${askSame ? p.diffWhy : p.sameWhy}` } }, alsoRight: [], aboutWords: p.about }; },
+  // My space and your space (pre-K 4): moving in a line and walking to a grown-up, in your own space.
+  'p4-bubble-move': (rng) => twoWordsQuestion(rng, pick(rng, BUB4_MOVE)),
+  // My space and your space (pre-K 4): who respected a friend's space, Bianca or Vincent, by what each did.
+  // The two children are Bianca and Vincent, whom line 5 names, never Anjali and Jonah, whose lines and stories show each respecting a
+  // friend's space, so a made-up moment never has either do what the lesson shows them not doing (round two's screen read, its MF4).
+  'p4-bubble-who': (rng) => { const [good, bad, why, badWhy, about] = pick(rng, BUB4_WHO); const A = pick(rng, ['Bianca', 'Vincent']); const B = A === 'Bianca' ? 'Vincent' : 'Bianca';
+    const fill = (s) => s.replace(/\{A\}/g, A).replace(/\{B\}/g, B);
+    const story = rng() < 0.5 ? `${fill(good)} ${fill(bad)}` : `${fill(bad)} ${fill(good)}`;
+    return { type: 'choice', story, prompt: "Who respected a friend's space?", choices: shuffle(rng, [A, B]), answer: A,
+      explain: `${A}. ${fill(why)}`, visual: null, explainVisual: null, whyNot: { [B]: { name: B, why: badWhy } }, alsoRight: [], aboutWords: about }; },
+  // I can, and I am learning (pre-K 4): the toy a child likes best, tapped by its picture.
+  'p4-can-like': (rng) => { const story = pick(rng, CAN4_LIKE_SAY); const who = pick(rng, ['Anjali', 'Jonah']); const t = CAN4_LIKE[who].toy; const o = can4Other(who); const ot = CAN4_LIKE[o].toy;
+    return { type: 'choice', story, prompt: `Which toy does ${who} like best?`, choices: shuffle(rng, [`icon:${t}`, `icon:${ot}`]), answer: `icon:${t}`,
+      explain: `The ${t}. ${who}'s favorite toy is the ${t}, ${CAN4_LIKE[who].why.toLowerCase()}.`, visual: null, explainVisual: null,
+      whyNot: { [`icon:${ot}`]: { name: `The ${ot}`, why: `is ${o}'s favorite toy.` } }, alsoRight: [], aboutWords: [`can toy ${who}`] }; },
+  // I can, and I am learning (pre-K 4): why a child likes a toy best, the reason the setup gives. Its question names the child's toy, so
+  // it is keyed to that child's favorite as the toy bank is.
+  'p4-can-why': (rng) => { const story = pick(rng, CAN4_LIKE_SAY); const who = pick(rng, ['Anjali', 'Jonah']); const o = can4Other(who); const right = CAN4_LIKE[who].why; const wrong = CAN4_LIKE[o].why;
+    return { type: 'choice', story, prompt: `Why does ${who} like the ${CAN4_LIKE[who].toy} best?`, choices: shuffle(rng, [right, wrong]), answer: right,
+      explain: `${right}. ${who} likes the ${CAN4_LIKE[who].toy} best, ${right.toLowerCase()}.`, visual: null, explainVisual: null,
+      whyNot: { [wrong]: { name: wrong, why: `is why ${o} likes the ${CAN4_LIKE[o].toy} best.` } }, alsoRight: [], aboutWords: [`can toy ${who}`] }; },
+  // I can, and I am learning (pre-K 4): what a child can make, the tower Jonah builds or the sun Anjali draws.
+  'p4-can-do': (rng) => { const story = pick(rng, CAN4_MAKE_SAY); const who = pick(rng, ['Anjali', 'Jonah']); const t = CAN4_MAKE[who]; const ot = CAN4_MAKE[can4Other(who)];
+    return { type: 'choice', story, prompt: `What can ${who} make?`, choices: shuffle(rng, [`icon:${t}`, `icon:${ot}`]), answer: `icon:${t}`,
+      explain: `The ${t}. ${who} ${t === 'sun' ? 'can draw a big round sun' : 'can build a tall tower'}.`, visual: null, explainVisual: null,
+      whyNot: { [`icon:${ot}`]: { name: `The ${ot}`, why: CAN4_MAKE_IS[ot] } }, alsoRight: [], aboutWords: [`can make ${who}`] }; },
+  // I can, and I am learning (pre-K 4): what a child can say, not yet or the skill said as a fact, by what happened in the setup.
+  'p4-can-yet': (rng) => { const [who, story, right, wrong, because, wrongName, wrongWhy, about] = pick(rng, CAN4_YET);
+    return { type: 'choice', story, prompt: `What can ${who} say?`, choices: shuffle(rng, [right, wrong]), answer: right, explain: `${right} ${because}`, visual: null, explainVisual: null,
+      whyNot: { [wrong]: { name: wrongName, why: wrongWhy } }, alsoRight: [], aboutWords: about }; },
+  // I can, and I am learning (pre-K 4): yes or no about strengths, not yet, asking for help and favorites, five Yes rows and five No.
+  'p4-can-yesno': (rng) => yesNoRowQuestion(rng, pick(rng, CAN4_YESNO)),
+});
 // More learning words (pre-K 4): three describing words in one direction, a size, a color and a shape, never red beside green.
 const LW4_COLOR_PAIRS = [['red', 'blue'], ['blue', 'yellow'], ['red', 'yellow']];
 const LW4_SHAPE_PAIRS = [['square', 'circle'], ['triangle', 'circle'], ['square', 'triangle']];
@@ -31608,7 +32425,20 @@ const lw4ShapeName = (s) => (s === 'rectangle' ? 'The long rectangle' : `The ${s
 // how many corners or sides, each answered by a line of its own lesson.
 const LW4_WHICH_WORD = [['Which learning word means say one number for each one?', 'Count'], ['Which learning word means put the ones that go together into groups?', 'Sort'], ['Which learning word means find one just like it?', 'Match'], ['Which learning word means go over the lines with your finger?', 'Trace']];
 const LW4_WORD_MEANS = { Count: 'means say one number for each one', Sort: 'means put the ones that go together into groups', Match: 'means find one just like it', Trace: 'means go over the lines with your finger' };
-const LW4_SHAPE_YESNO = [['Does a circle have corners?', 'No', 'No. A circle is round, with no corners.', 'would mean a circle has corners, but a circle is round.'], ['Does a triangle have three corners?', 'Yes', 'Yes. A triangle has three sides and three corners.', 'would mean a triangle does not have three corners, but it does.'], ['Does a long rectangle have two long sides?', 'Yes', 'Yes. A long rectangle has two long sides and two short sides.', 'would mean a long rectangle does not have two long sides, but it does.'], ['Are the four sides of a square all the same length?', 'Yes', 'Yes. A square has four sides that are all the same length.', 'would mean the sides of a square are not the same length, but they are.'], ['Does a triangle have four corners?', 'No', 'No. A triangle has three corners.', 'would mean a triangle has four corners, but it has three.'], ['Is a corner where two sides meet?', 'Yes', 'Yes. A corner is where two sides meet.', 'would mean a corner is not where two sides meet, but it is.']];
+const LW4_SHAPE_YESNO = [['Does a circle have corners?', 'No', 'No. A circle is round, with no corners.', 'would mean a circle has corners, but a circle is round.', 'circle'], ['Does a triangle have three corners?', 'Yes', 'Yes. A triangle has three sides and three corners.', 'would mean a triangle does not have three corners, but it does.', 'triangle'], ['Does a long rectangle have two long sides?', 'Yes', 'Yes. A long rectangle has two long sides and two short sides.', 'would mean a long rectangle does not have two long sides, but it does.', 'rectangle'], ['Are the four sides of a square all the same length?', 'Yes', 'Yes. A square has four sides that are all the same length.', 'would mean the sides of a square are not the same length, but they are.', 'square'], ['Does a triangle have four corners?', 'No', 'No. A triangle has three corners.', 'would mean a triangle has four corners, but it has three.', 'triangle'], ['Is a corner where two sides meet?', 'Yes', 'Yes. A corner is where two sides meet.', 'would mean a corner is not where two sides meet, but it is.', 'corner'],
+  // Since pass NZ (EARMARKS A178: four of its six rows answered Yes, and a child who answered No whenever a question said circle was
+  // right 84.4 percent of the time) the bank grew from lines 9 and 10, every old row kept: round, with no corners, asked of the circle,
+  // the square and the triangle, and the long rectangle's sides and the square's asked both ways, each new row telling no count the
+  // corners bank asks, so it answers Yes on six rows of twelve, and its best one word is right about 67 percent of the time.
+  ['Is a circle round, with no corners?', 'Yes', 'Yes. A circle is round, with no corners.', 'would mean a circle is not round, but a circle is round, with no corners.', 'circle'],
+  ['Does a long rectangle have two short sides?', 'Yes', 'Yes. A long rectangle has two long sides and two short sides.', 'would mean a long rectangle does not have two short sides, but it does.', 'rectangle'],
+  // Since pass NZ's round one (fix engineer FB, reading the keys on the round's other rules, as pass NC's rule asks) the square's and
+  // the triangle's round rows say their own corners alone: with each key asked once a dose, their "corners, where two sides meet" and
+  // "A circle is round, with no corners" told a later corner or circle row its answer in 162 of 1,000 triple doses (106 before).
+  ['Is a square round, with no corners?', 'No', 'No. A square has corners, so it is not round.', 'would mean a square is round, but a square has corners.', 'square'],
+  ['Is a triangle round, with no corners?', 'No', 'No. A triangle has corners, so it is not round.', 'would mean a triangle is round, but a triangle has corners.', 'triangle'],
+  ['Are all four sides of a long rectangle the same length?', 'No', 'No. A long rectangle has two long sides and two short sides.', 'would mean all four sides are the same length, but a long rectangle has two short sides.', 'rectangle'],
+  ['Does a square have two long sides and two short sides?', 'No', 'No. A square has four sides that are all the same length.', 'would mean a square has long and short sides, but its sides are all the same length.', 'square']];
 const LW4_HOW_MANY = [['How many corners does a triangle have?', 3, 'triangle'], ['How many sides does a triangle have?', 3, 'triangle'], ['How many corners does a square have?', 4, 'square'], ['How many sides does a square have?', 4, 'square'], ['How many corners does a long rectangle have?', 4, 'rectangle']];
 // Words that go together (pre-K 4): five groups the lesson names, each with the pictures in it, and the pictures never offered
 // against a group because a child could fairly put them in it (a teddy bear for animals; a toy car, a toy train, a rubber duck or a
@@ -31632,7 +32462,18 @@ const WG_SAME = [['glad', 'happy', 'face:happy', ['face:mad', 'face:scared']], [
 const WG_YESNO = [['Do a hat and a sock go in the same group?', 'Yes', 'Yes. A hat and a sock are both clothes, things you wear.', 'would mean they do not go together, but a hat and a sock are both clothes.'], ['Do a cat and a ball go in the same group?', 'No', 'No. A cat is an animal, and a ball is a toy.', 'would mean they go together, but a cat is an animal, and a ball is a toy.'], ['Do a tree and a flower go in the same group?', 'Yes', 'Yes. A tree and a flower are both plants.', 'would mean they do not go together, but a tree and a flower are both plants.'], ['Do a bus and a coat go in the same group?', 'No', 'No. A bus is a vehicle, and a coat is clothes.', 'would mean they go together, but a bus is a vehicle, and a coat is clothes.']];
 // Same and opposite (pass MR, Q70): yes or no about opposites and words that mean the same (the first four rows were Words that go
 // together's), the opposite of each word asked by its word, and the word that means the same.
-const WG_OPP_YESNO = [['Are hot and cold opposites?', 'Yes', 'Yes. Hot and cold are opposites, as different as can be.', 'would mean they are not opposites, but hot and cold are.'], ['Are glad and happy opposites?', 'No', 'No. Glad and happy mean the same.', 'would mean they are opposites, but glad and happy mean the same.'], ['Are fast and slow opposites?', 'Yes', 'Yes. Fast and slow are opposites. A rocket is fast, and a snail is slow.', 'would mean they are not opposites, but fast and slow are.'], ['Do large and big mean the same?', 'Yes', 'Yes. Large means big.', 'would mean they do not mean the same, but large means big.'], ['Are day and night opposites?', 'Yes', 'Yes. Day and night are opposites. We see the sun in the day, and we often see the moon at night.', 'would mean day and night are not opposites, but they are.'], ['Do afraid and scared mean the same?', 'Yes', 'Yes. Afraid means scared, with wide-open eyes.', 'would mean afraid and scared do not mean the same, but they do.'], ['Is a snail fast?', 'No', 'No. A snail is slow. A rocket is fast.', 'would mean a snail is fast, but a snail is slow.']];
+const WG_OPP_YESNO = [['Are hot and cold opposites?', 'Yes', 'Yes. Hot and cold are opposites, as different as can be.', 'would mean they are not opposites, but hot and cold are.', 'hot'], ['Are glad and happy opposites?', 'No', 'No. Glad and happy mean the same.', 'would mean they are opposites, but glad and happy mean the same.', 'glad'], ['Are fast and slow opposites?', 'Yes', 'Yes. Fast and slow are opposites. A rocket is fast, and a snail is slow.', 'would mean they are not opposites, but fast and slow are.', 'fast'], ['Do large and big mean the same?', 'Yes', 'Yes. Large means big.', 'would mean they do not mean the same, but large means big.', 'large'], ['Are day and night opposites?', 'Yes', 'Yes. Day and night are opposites. We see the sun in the day, and we often see the moon at night.', 'would mean day and night are not opposites, but they are.', 'day'], ['Do afraid and scared mean the same?', 'Yes', 'Yes. Afraid means scared, with wide-open eyes.', 'would mean afraid and scared do not mean the same, but they do.', 'afraid'], ['Is a snail fast?', 'No', 'No. A snail is slow. A rocket is fast.', 'would mean a snail is fast, but a snail is slow.', 'fast'],
+  // Since pass NZ (EARMARKS A178: five of its seven rows answered Yes, and a child who answered No whenever a question said glad was
+  // right 85.7 percent of the time) each old row's pair is asked the other way too, as the lesson's own lines say it (lines 1 and 3 to
+  // 9: opposites or the same), and the snail both ways, so it answers Yes on seven rows of fourteen, and its best one word is right
+  // about 57 percent of the time. Each new row's reason names a word of its own question.
+  ['Do glad and happy mean the same?', 'Yes', 'Yes. Glad means happy, with a big smile.', 'would mean glad and happy do not mean the same, but glad means happy.', 'glad'],
+  ['Is a snail slow?', 'Yes', 'Yes. A snail is slow, and a turtle is slow.', 'would mean a snail is not slow, but a snail is slow.', 'fast'],
+  ['Do hot and cold mean the same?', 'No', 'No. Hot and cold are opposites, as different as can be.', 'would mean hot and cold mean the same, but they are opposites.', 'hot'],
+  ['Do fast and slow mean the same?', 'No', 'No. Fast and slow are opposites. A rocket is fast, and a snail is slow.', 'would mean fast and slow mean the same, but they are opposites.', 'fast'],
+  ['Are large and big opposites?', 'No', 'No. Large means big.', 'would mean large and big are opposites, but large means big.', 'large'],
+  ['Do day and night mean the same?', 'No', 'No. Day and night are opposites. We see the sun in the day, and we often see the moon at night.', 'would mean day and night mean the same, but they are opposites.', 'day'],
+  ['Are afraid and scared opposites?', 'No', 'No. Afraid means scared, with wide-open eyes.', 'would mean afraid and scared are opposites, but afraid means scared.', 'afraid']];
 const WG_OPPOSITE_WORD = { hot: 'cold', cold: 'hot', fast: 'slow', slow: 'fast', day: 'night', night: 'day', big: 'small', small: 'big' };
 const WG_SAME_WORD = [['glad', 'Happy', ['Mad', 'Scared']], ['angry', 'Mad', ['Happy', 'Scared']], ['afraid', 'Scared', ['Happy', 'Mad']], ['large', 'Big', ['Small', 'Cold']]];
 // What each wrong word of p4-same-word does mean, from the lesson's own lines, so a wrong tap hears a meaning, never the answer
@@ -31886,9 +32727,9 @@ Object.assign(GENERATORS, {
   // does: at 20 (and at 15), a child who always tapped one was right 56.5 (56.3) percent of the time in triple doses, past the blind
   // read's 56, and at 10 it is 55.9 at most. Four friends' prompts are few (EARMARKS A180 names this bank to grow).
   'p3-talk-why': (rng) => {
-    if (rng() < 0.1) { const [ask, right, wrong, explain] = pick(rng, TK_WHY); const choices = shuffle(rng, [right, wrong]);
+    if (rng() < 0.1) { const [ask, right, wrong, explain, wrongName, notWhy] = pick(rng, TK_WHY); const choices = shuffle(rng, [right, wrong]);
       return { type: 'choice', story: null, prompt: ask, choices, answer: right, explain, visual: null, explainVisual: null,
-        whyNot: { [wrong]: { name: 'Talking about something else', why: 'is not about what your friend said.' } }, alsoRight: [] }; }
+        whyNot: { [wrong]: { name: wrongName, why: notWhy } }, alsoRight: [] }; }
     const [said, back] = pick(rng, TK_SAY_BACK); const topic = TK_ABOUT[said]; const asks = back.endsWith('?');
     const words = asks ? back.charAt(0).toLowerCase() + back.slice(1, -1) : back.slice(0, -1);
     const right = asks ? `To ask about ${topic}` : `To say something kind about ${topic}`; const [wrong, wrongName] = pick(rng, talkReasonsElsewhere(said).filter(([r]) => r.startsWith(asks ? 'To ask ' : 'To say ')));
@@ -31906,11 +32747,19 @@ Object.assign(GENERATORS, {
   // every time) half the replies about something else are another friend's asking reply (talkElsewhere, the ones that ask), what is your
   // puppy's name or did you play on the slide said after another friend's news, so each ask is happy after its own friend's news and sad
   // after another's. Another friend's kind reply stays out, since a friend told they have a nice hat could fairly feel happy, so the
-  // reply alone still reads about 75 percent (content-c's block in the rules test holds it): the two kind replies are always happy, and
-  // the bus, the pizza and a friend's news said as your own always sad.
+  // reply alone still read about 75 percent until pass NZ: the two kind replies are always happy, and the bus, the pizza and a friend's
+  // news said as your own always sad.
+  // Since pass NZ (the lead's task, from EARMARKS A195's reads), in plain terms: the replies that can go either way, a question about a
+  // friend's news (what is your puppy's name, did you play on the slide), make up four questions in five, happy after their own
+  // friend's news and sad after another's, so a child must hear the friend; the replies that go one way only by the lesson's design, a
+  // kind reply (always happy) and the bus, the pizza or another friend's news said as your own (always sad), make up the fifth, each
+  // still asked. Your reply alone, which read 75.6 percent, reads 61.1 percent alone and 61.1 to 64.4 in rounds now, held under 65 by
+  // Talk about it's block in the rules test (FEEL_REPLY_BOUND). Nothing is taught that the lesson does not say: every reply and every
+  // face is one its lines say. Happy is the answer half the time, as before.
   'p3-talk-feel': (rng) => {
-    const [said, back] = pick(rng, TK_SAY_BACK); const about = rng() < 0.5;
-    const reply = about ? back : rng() < 0.5 ? pick(rng, talkElsewhere(said).filter((r) => r.endsWith('?'))) : pick(rng, [...TK_OFF_TOPIC, ...talkOwnNews(said)]);
+    const about = rng() < 0.5; const asking = TK_SAY_BACK.filter(([, b]) => b.endsWith('?')); const kind = TK_SAY_BACK.filter(([, b]) => !b.endsWith('?'));
+    const [said, back] = about ? pick(rng, rng() < 0.8 ? asking : kind) : pick(rng, TK_SAY_BACK);
+    const reply = about ? back : rng() < 0.8 ? pick(rng, talkElsewhere(said).filter((r) => r.endsWith('?'))) : pick(rng, [...TK_OFF_TOPIC, ...talkOwnNews(said)]);
     const answer = about ? 'face:happy' : 'face:sad'; const choices = shuffle(rng, ['face:happy', 'face:sad']);
     return { type: 'choice', story: `Your friend says, ${said} You say, ${msSaid(reply)}${reply.slice(-1)}`, prompt: 'How may your friend feel?', choices, answer,
       explain: about ? 'Happy. You said something about what your friend said, so your friend knows you listened.' : 'Sad. That is not about what your friend said, so your friend may think you did not listen.', visual: null, explainVisual: null,
@@ -31988,9 +32837,13 @@ Object.assign(GENERATORS, {
       whyNot: p3WhyNot(choices, out, (t) => ({ name: p3PicName(t), why: `rhymes with ${w}, so it goes in the rhyme group.` })), alsoRight: [] };
   },
   // Rhymes and shapes (pass MR, Q70): yes or no about a shape's corners and sides.
+  // Keyed since pass NZ's round one (EARMARKS A179, its lesson read L3): each row's last field names its topic, the one its mirror row
+  // asks too, and the question carries it (aboutWords), so a triple dose asks a topic once while it can, where 26.6 to 43.9 percent of
+  // the six banks' triple doses had asked one twice, the later answer told by the first explanation. The lesson's other banks name
+  // nothing (keyed in its yes or no alone).
   'p4-learn-shape-yesno': (rng) => {
-    const [ask, answer, explain, why] = pick(rng, LW4_SHAPE_YESNO); const wrong = answer === 'Yes' ? 'No' : 'Yes';
-    return { type: 'choice', story: null, prompt: ask, choices: yesNo(rng), answer, explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
+    const [ask, answer, explain, why, key] = pick(rng, LW4_SHAPE_YESNO); const wrong = answer === 'Yes' ? 'No' : 'Yes';
+    return { type: 'choice', story: null, prompt: ask, choices: yesNo(rng), answer, aboutWords: [key], explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
   },
   // Rhymes and shapes (pass MR, Q70): how many corners or sides, counted on the shape shown.
   'p4-learn-corners': (rng) => {
@@ -32060,9 +32913,13 @@ Object.assign(GENERATORS, {
       whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
   },
   // Same and opposite (pass MR, Q70): yes or no about opposites and words that mean the same.
+  // Keyed since pass NZ's round one (EARMARKS A179, its lesson read L3): each row's last field names its topic, the one its mirror row
+  // asks too, and the question carries it (aboutWords), so a triple dose asks a topic once while it can, where 26.6 to 43.9 percent of
+  // the six banks' triple doses had asked one twice, the later answer told by the first explanation. The lesson's other banks name
+  // nothing (keyed in its yes or no alone).
   'p4-opposite-yesno': (rng) => {
-    const [ask, answer, explain, why] = pick(rng, WG_OPP_YESNO); const wrong = answer === 'Yes' ? 'No' : 'Yes';
-    return { type: 'choice', story: null, prompt: ask, choices: yesNo(rng), answer, explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
+    const [ask, answer, explain, why, key] = pick(rng, WG_OPP_YESNO); const wrong = answer === 'Yes' ? 'No' : 'Yes';
+    return { type: 'choice', story: null, prompt: ask, choices: yesNo(rng), answer, aboutWords: [key], explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
   },
   // Same and opposite (pass MR, Q70): the opposite of a word, as a word, among two words of other opposites.
   'p4-opposite-of': (rng) => {
@@ -32145,8 +33002,10 @@ const NW_VAGUE = [['Uh oh!', 'does not tell what is wrong, so your teacher does 
 // needs asked here are the lesson's own, never the teddy bear's, so the teddy bear is never the thing lost.
 const NW_GROWNUPS = ['teacher', 'grandma', 'grandpa'];
 const NW_HELP_STORIES = ['You are thirsty.', 'You are cold.', 'You cannot reach your book.', 'Your cup spilled.'];
-// Yes or no about what to say and who can help, with what the wrong answer would mean for that one question.
-const NW_YESNO = [['Can you use words to tell a grown-up you are thirsty?', 'Yes', 'Yes. You can say, I am thirsty. May I have a glass of water, please?', 'would mean you cannot use words to tell a grown-up, but you can.'], ['If you just say uh oh, does your teacher know just what is wrong?', 'No', 'No. Say just what is wrong, like, I cannot find my teddy bear.', 'would mean your teacher knows what is wrong, but just saying uh oh does not tell.'], ['Can a baby help you find your teddy bear?', 'No', 'No. A baby is very little, so a baby cannot help. A grown-up you know can.', 'would mean a baby can help, but a baby is very little.'], ['Can you ask, may I have a turn on the slide, please?', 'Yes', 'Yes. When you want a turn, you can ask, may I have a turn on the slide, please?', 'would mean you cannot ask for a turn, but you can.'], ['Your cup spilled. Can you tell a grown-up what happened?', 'Yes', 'Yes. You can tell what happened, like, my cup spilled.', 'would mean you cannot tell what happened, but you can.'], ['When you are cold, do you ask for a glass of water?', 'No', 'No. When you are cold, you can say, may I have my coat, please? Water is for when you are thirsty.', 'would mean you ask for water when you are cold, but you ask for your coat.'], ['Can a teddy bear help you reach your book?', 'No', 'No. A teddy bear is a toy, so it cannot help. A grown-up you know can.', 'would mean a teddy bear can help, but it is a toy.'], ['Can your teacher help when you need something?', 'Yes', 'Yes. A grown-up you know can help, like your teacher, your grandma or your grandpa.', 'would mean your teacher cannot help, but your teacher can.']];
+// Yes or no about what to say and who can help, with what the wrong answer would mean for that one question. Since round one's lesson
+// read of pass NZ (its item 12) the three rows that asked "can you" ask what you do, each opening with its lesson line's own moment, so no
+// row asks what a child can do (a child who cannot yet speak answers No truthfully); who can help still asks who can.
+const NW_YESNO = [['When you are thirsty, do you use words to tell a grown-up?', 'Yes', 'Yes. You can say, I am thirsty. May I have a glass of water, please?', 'would mean you do not use words to tell a grown-up, but you do.'], ['If you just say uh oh, does your teacher know just what is wrong?', 'No', 'No. Say just what is wrong, like, I cannot find my teddy bear.', 'would mean your teacher knows what is wrong, but just saying uh oh does not tell.'], ['Can a baby help you find your teddy bear?', 'No', 'No. A baby is very little, so a baby cannot help. A grown-up you know can.', 'would mean a baby can help, but a baby is very little.'], ['When you want a turn, do you ask, may I have a turn on the slide, please?', 'Yes', 'Yes. When you want a turn, you can ask, may I have a turn on the slide, please?', 'would mean you do not ask for a turn, but you ask and say please.'], ['Your cup spilled. Do you tell a grown-up what happened?', 'Yes', 'Yes. You can tell what happened, like, my cup spilled.', 'would mean you do not tell what happened, but you can say, my cup spilled.'], ['When you are cold, do you ask for a glass of water?', 'No', 'No. When you are cold, you can say, may I have my coat, please? Water is for when you are thirsty.', 'would mean you ask for water when you are cold, but you ask for your coat.'], ['Can a teddy bear help you reach your book?', 'No', 'No. A teddy bear is a toy, so it cannot help. A grown-up you know can.', 'would mean a teddy bear can help, but it is a toy.'], ['Can your teacher help when you need something?', 'Yes', 'Yes. A grown-up you know can help, like your teacher, your grandma or your grandpa.', 'would mean your teacher cannot help, but your teacher can.']];
 // A sentence said back inside a reason ("Saying, may I have my coat, please"), lowered at its first letter unless it opens with I.
 const msSaid = (s) => { const t = String(s).replace(/[.!?]+$/, ''); return /^I\b/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); };
 // Say it to fit (pre-K 4): each place or moment the lesson names, the voice that fits it, every voice that does not with why it does not
@@ -32185,6 +33044,12 @@ const FV_LOUD = [
 const FV_PURPOSES = ['To ask for something', 'To tell what happened', 'To ask a question', 'To say how you feel'];
 const FV_SAID = [['Please pass the red crayon.', 'To ask for something', 'You ask for the red crayon.'], ['Please pass the cup.', 'To ask for something', 'You ask for the cup.'], ['I made a tall tower!', 'To tell what happened', 'You tell about the tower you made.'], ['I fell on the slide.', 'To tell what happened', 'You tell what happened on the slide.'], ['Where does rain come from?', 'To ask a question', 'You ask where rain comes from.'], ['What is your name?', 'To ask a question', "You ask your friend's name."], ['I feel happy!', 'To say how you feel', 'You feel happy, and you say so.'], ['I feel sad.', 'To say how you feel', 'You feel sad, and you say so.']];
 const FV_APART = { 'To ask for something': ['To ask a question'], 'To ask a question': ['To ask for something'] };
+// Why you say it (p4-fit-why) keeps them apart one way only, since pass NZ's round one (EARMARKS A195's clause on this bank, its lesson
+// read L3): a question is never offered to ask for something, since a question can ask for a thing (a name, a turn), but the lesson's
+// own two sentences that ask for something, please pass the red crayon and please pass the cup, are no question, so to ask a question is
+// a fair wrong reason for them. Kept apart both ways, a choice that opened "To ask" was the answer whenever it was offered beside telling
+// and feeling and wrong otherwise, so a child who always tapped one was right 52.4 percent of the time (chance 35.4).
+const FV_WHY_APART = { 'To ask a question': ['To ask for something'] };
 const FV_PURPOSE_EX = { 'To ask for something': 'is for asking for a thing, like the red crayon.', 'To tell what happened': 'is for telling what happened, like the tall tower you made.', 'To ask a question': 'is for questions, like where rain comes from.', 'To say how you feel': 'is for telling how you feel, like happy or sad.' };
 const FV_WANT = { 'To ask for something': 'You want to ask for something. What can you say?', 'To tell what happened': 'You want to tell what happened. What can you say?', 'To ask a question': 'You want to ask a question. What can you say?', 'To say how you feel': 'You want to say how you feel. What can you say?' };
 const FV_DOES = { 'To ask for something': 'asks for something.', 'To tell what happened': 'tells what happened.', 'To ask a question': 'asks a question.', 'To say how you feel': 'says how you feel.' };
@@ -32318,10 +33183,18 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story, prompt: 'Which voice fits?', choices: shuffle(rng, [right, wrong]), answer: right, explain, visual: null, explainVisual: null,
       whyNot: { [wrong]: { name: named || wrong, why } }, alsoRight: [] };
   },
-  // Say it to fit: why you say something, one of the lesson's four reasons.
+  // Say it to fit: why you say something, one of the lesson's four reasons. A question is never offered to ask for something
+  // (FV_WHY_APART), so its two questions are always offered the other two of the four, to tell what happened and to say how you feel,
+  // and the rules test keeps them by name (FIXED_KEPT, since pass NZ, EARMARKS A195), each wrong reason the answer to other sentences of
+  // this bank, so a child cannot pass by never tapping it. Since pass NZ's round one its two sentences that ask for something are offered
+  // two of the other three, to ask a question among them, and a sentence that tells or says how you feel, but I fell on the slide (kept
+  // apart from asking for something and from saying how you feel, FV_SAID_APART), is always offered to ask for something beside one other
+  // reason, so no reason is offered most where it is right: the habits a blind child could use read 43.5 percent at most (a choice that
+  // opens "To ask"), where they read 52.4, against a chance of 35.4 (the rules test holds them).
   'p4-fit-why': (rng) => {
-    const [said, right, says] = pick(rng, FV_SAID); const apart = [...(FV_APART[right] || []), ...(FV_SAID_APART[said] || [])];
-    const others = shuffle(rng, FV_PURPOSES.filter((p) => p !== right && !apart.includes(p))).slice(0, 2);
+    const [said, right, says] = pick(rng, FV_SAID); const apart = [...(FV_WHY_APART[right] || []), ...(FV_SAID_APART[said] || [])];
+    const pool = FV_PURPOSES.filter((p) => p !== right && !apart.includes(p)); const ask = FV_PURPOSES[0];
+    const others = pool.length === 3 && pool.includes(ask) ? [ask, pick(rng, pool.filter((p) => p !== ask))] : shuffle(rng, pool).slice(0, 2);
     return { type: 'choice', story: `You say, ${msSaid(said)}${/[?!]$/.test(said) ? said.slice(-1) : '.'}`, prompt: 'Why do you say it?', choices: shuffle(rng, [right, ...others]), answer: right, explain: `${right}. ${says}`, visual: null, explainVisual: null,
       whyNot: Object.fromEntries(others.map((p) => [p, { name: p, why: FV_PURPOSE_EX[p] }])), alsoRight: [] };
   },
@@ -32358,22 +33231,30 @@ Object.assign(GENERATORS, {
 // Every fact a question asks is said first on a line of its lesson's spoken script, every answer is re-derived by the rules test from
 // tables of its own (PREK_DERIVE), and each wrong choice's reason talks about the choice tapped.
 // -----------------------------------------------------------------------------------------------------------------
-// A voice to fit the place (pre-K 3): each place or moment the lesson names, the voice that fits it, a voice that does not, why not,
-// and what the lesson says of the right one. The classroom's wrong voice is the big outside voice alone, since a whisper with a teacher
-// can fit a quiet moment, and the far-away friend's is an inside voice, which the lesson names too soft for a friend far away, since
-// beside a whisper only the answer would say voice, as the question does (an echo; the yes or no kind asks about the whisper); the hurt
-// child's is a kind, soft voice for the same reason (round two: a whisper there was the echo the rules test caught).
-const VF3_VOICE = [
-  ['A baby is sleeping.', 'A whisper', 'A big outside voice', 'is too loud while the baby is sleeping.', 'A whisper, so the baby keeps sleeping.'],
-  ['You are in the library, where others read their books.', 'A whisper', 'A big outside voice', 'is for the playground, and too loud for the library.', 'A whisper, so others can read their books.'],
-  ['You are talking with your teacher in the classroom.', 'An inside voice', 'A big outside voice', 'is for the playground, and too loud for the classroom.', 'An inside voice, not too loud and not too soft.'],
-  ['Your friend is far away on the playground, by the slide.', 'A big outside voice', 'An inside voice', 'is too soft for a friend far away to hear.', 'A big outside voice, so your friend far away can hear you.'],
-  // A second row whose answer is the big voice (round one's lesson check: the big outside voice was the wrong choice in five of the seven
-  // voice rows): since round two's second read, a child hurt and needing help, the lesson's other place for it, in place of a second friend
-  // far away, which was the first row in other words and was asked beside it in a triple dose.
-  // Its wrong voice is named in its reason as kind and soft, since whyNotSentence closes a name's comma ("A kind, soft voice, is too
-  // soft ...", round one's lesson read of pass NY, its SC3), in a sixth column that names the voice for its reason alone.
-  ['You are hurt and need help.', 'A big outside voice', 'A kind, soft voice', 'is too soft to call a grown-up for help.', 'A big outside voice. When you are hurt and need help, a big voice is okay anywhere, to call a grown-up.', 'A kind and soft voice'],
+// A voice to fit the place (pre-K 3): each place or moment the lesson names, the voice that fits it, the voices that do not, why not,
+// and what the lesson says of the right one. The quiet moments: the big outside voice is the one voice the lesson's words make wrong
+// beside a sleeping baby, in the library and in the classroom (a whisper with a teacher can fit a quiet moment, so the classroom's wrong
+// voice is the big outside voice alone). Since pass NZ (EARMARKS A195: the whisper was the answer on two rows of five and never a wrong
+// choice, so a child who always tapped it was right 69.8 percent of the time, and the library's setup said "where others read their
+// books", which carried the whisper's reason) the library's setup says only the place, as pass NY made pre-K 4's, and a loud moment is
+// dealt as often as a quiet one, each loud moment offering in turn the softer voices the lesson names too soft there (line 5: a whisper
+// or an inside voice is too soft for a friend far away by the slide; line 9: when you are hurt and need help, a big voice calls a
+// grown-up), so the whisper is a wrong choice too. Beside the whisper only the answer, a big outside voice, says voice, as the question
+// does: the echo the lesson's own words make, kept by name in the rules test (ECHO_KEPT) with pre-K 4's, the far-away friend's voice.
+// The hurt child's wrong voice is the whisper alone (a kind, soft voice until pass NZ): with both, a triple dose, which runs out of
+// the two loud moments first, read 56.4 percent for a child who always tapped the whisper; with the whisper alone every habit reads
+// under 54 alone and in rounds. A row's third column, when it has one, names a wrong voice for its reason alone.
+const VF3_QUIET = [
+  ['A baby is sleeping.', 'A whisper', [['A big outside voice', 'is too loud while the baby is sleeping.']], 'A whisper, so the baby keeps sleeping.'],
+  ['You are in the library.', 'A whisper', [['A big outside voice', 'is for the playground, and too loud for the library.']], 'A whisper, so others can read their books.'],
+  ['You are talking with your teacher in the classroom.', 'An inside voice', [['A big outside voice', 'is for the playground, and too loud for the classroom.']], 'An inside voice, not too loud and not too soft.'],
+];
+// The loud moments: a friend far away by the slide (lines 4 and 5), and, since round two's second read of pass MV, a child hurt and
+// needing help (line 9), the lesson's other place for a big voice, in place of a second friend far away, which was the first row in
+// other words and was asked beside it in a triple dose.
+const VF3_LOUD = [
+  ['Your friend is far away on the playground, by the slide.', 'A big outside voice', [['A whisper', 'is too soft for a friend far away to hear.'], ['An inside voice', 'is too soft for a friend far away to hear.']], 'A big outside voice, so your friend far away can hear you.'],
+  ['You are hurt and need help.', 'A big outside voice', [['A whisper', 'is too soft to call a grown-up for help.']], 'A big outside voice. When you are hurt and need help, a big voice is okay anywhere, to call a grown-up.'],
 ];
 // Where each voice goes, by the lesson's pictures: the book for the library, the sleeping baby, the slide on the playground and the
 // teacher in the classroom, each asked by the voice alone, never by the picture's own name or a reason that names it (round one's
@@ -32397,10 +33278,12 @@ const VF3_KIND = [
 const VF3_YESNO = [
   ['When a baby is sleeping, do you use a big outside voice?', 'No', 'No. When a baby is sleeping, use a whisper, so the baby keeps sleeping.', 'would mean a big outside voice fits a sleeping baby, but it is too loud.'],
   ['In the library, do you use a whisper?', 'Yes', 'Yes. In the library, use a whisper, so others can read their books.', 'would mean you do not whisper in the library, but you do.'],
-  ['On the playground, can you use a big outside voice?', 'Yes', 'Yes. On the playground, you can use a big outside voice, so a friend far away can hear you.', 'would mean you cannot use a big outside voice on the playground, but you can.'],
+  // Since round one's lesson read of pass NZ (its item 12) the playground and the call for help ask what fits and what is okay, the
+  // lesson's own words ("Make your voice fit the place."; "a big voice is okay anywhere"), where each asked "can you use".
+  ['On the playground, does a big outside voice fit?', 'Yes', 'Yes. On the playground, you can use a big outside voice, so a friend far away can hear you.', 'would mean a big outside voice does not fit the playground, but it fits there.'],
   ['Is a whisper too soft for a friend far away?', 'Yes', 'Yes. A whisper is too soft for a friend far away, so your friend cannot hear it.', 'would mean a friend far away can hear a whisper, but a whisper is too soft.'],
   ['When a friend is sad, do you use a big outside voice?', 'No', 'No. When a friend is sad, use a kind, soft voice.', 'would mean a big outside voice fits a sad friend, but a kind, soft voice fits.'],
-  ['If you are hurt and need help, can you use a big voice?', 'Yes', 'Yes. If you are hurt or scared and need help, a big voice is okay anywhere. Call a grown-up.', 'would mean you cannot use a big voice to get help, but you can.'],
+  ['If you are hurt and need help, is a big voice okay?', 'Yes', 'Yes. If you are hurt or scared and need help, a big voice is okay anywhere. Call a grown-up.', 'would mean a big voice is not okay when you need help, but it is okay anywhere.'],
   ['In the classroom, do you use an inside voice with your teacher?', 'Yes', 'Yes. In the classroom, use an inside voice, not too loud and not too soft.', 'would mean you do not use an inside voice in the classroom, but you do.'],
   // Since pass NV (EARMARKS A158): both No rows began with when and no Yes row did, so when told the answer every time. Each place
   // and voice is now asked both ways, every row a line of the lesson's own. Since round two's records read no row asks whether a friend
@@ -32434,13 +33317,30 @@ const TN_STRONG = [['I want the RED circle.', 'Red', 'Circle'], ['I want the red
 // The strong sentence as the screen prints it while the device can speak: its word in capitals in small letters, so the screen never
 // shows which word is said strong (the voice is handed the capitals, and with no voice the capitals print).
 const tnPrinted = (s) => s.replace(/\b[A-Z]{2,}\b/g, (w) => w.toLowerCase());
+// Since pass NZ (EARMARKS A178: four of its six rows answered Yes, and a child who answered No whenever a question said sound was right
+// 84.1 percent of the time; and three rows asked what a child's voice can do, "Can your voice go up high, like a little bird?", "Can
+// your voice go down low, like a big bear?" and "Can you say one word strong, to show it matters most?", which a child answers for
+// themselves) those three ask what a voice is like and what a strong word shows, and the bank grew from lines 0, 1, 3 and 4: asking and
+// telling each asked both ways, the bird and the bear each asked both ways, and the bear set against the bird, so it answers Yes on
+// five rows of ten, and its best one word is right 60 percent of the time. Each new row's reason names a word of its own question.
+// Since round one's lesson read of pass NZ (its MUST FIX 1, an accuracy fault) the row that asks asking the other way names the lesson's
+// own asked sentence, "When I ask, is it a ball, does my voice go down at the end?" (No): it had asked "When we ask a question, does our
+// voice often go down at the end?" and marked Yes wrong, while questions that start with what, where or who often go down at the end in
+// English (the course says such questions itself, "what is your name?"), so its No taught something untrue. The voice's own Is it a
+// ball? goes up at the end, as the lesson's fifth and seventh lines say and play it.
 const TN3_YESNO = [
-  ['When we ask a question, does our voice often go up at the end?', 'Yes', 'Yes. When we ask a question, our voice often goes up at the end.', 'would mean a question does not often go up at the end, but it often does.'],
-  ['When we tell, does our voice often go up at the end?', 'No', 'No. When we tell, our voice often goes down at the end.', 'would mean telling often goes up at the end, but it often goes down.'],
-  ['Can your voice go up high, like a little bird?', 'Yes', 'Yes. Your voice can go up high, like a little bird.', 'would mean your voice cannot go up high, but it can.'],
-  ['Can your voice go down low, like a big bear?', 'Yes', 'Yes. Your voice can go down low, like a big bear.', 'would mean your voice cannot go down low, but it can.'],
-  ['Can you say one word strong, to show it matters most?', 'Yes', 'Yes. We can say one word strong, to show it matters most.', 'would mean you cannot say one word strong, but you can.'],
-  ['Does a little bird sound like a voice down low?', 'No', 'No. A little bird sounds like a voice up high.', 'would mean a little bird sounds down low, but it sounds up high.'],
+  ['When we ask a question, does our voice often go up at the end?', 'Yes', 'Yes. When we ask a question, our voice often goes up at the end.', 'would mean a question does not often go up at the end, but it often does.', 'ask'],
+  ['When we tell, does our voice often go up at the end?', 'No', 'No. When we tell, our voice often goes down at the end.', 'would mean telling often goes up at the end, but it often goes down.', 'tell'],
+  ['Does a little bird sound like a voice up high?', 'Yes', 'Yes. Your voice can go up high, like a little bird.', 'would mean a little bird does not sound up high, but it does.', 'bird'],
+  ['Does a big bear sound like a voice down low?', 'Yes', 'Yes. Your voice can go down low, the way a big bear growls.', 'would mean a big bear does not sound down low, but it does.', 'bear'],
+  ['Does saying one word strong show it matters most?', 'Yes', 'Yes. We can say one word strong, to show it matters most.', 'would mean a strong word does not show it matters most, but it does.', 'strong'],
+  ['Does a little bird sound like a voice down low?', 'No', 'No. A little bird sounds like a voice up high.', 'would mean a little bird sounds down low, but it sounds up high.', 'bird'],
+  ['When we tell, does our voice often go down at the end?', 'Yes', 'Yes. When we tell, our voice often goes down at the end.', 'would mean telling does not often go down at the end, but it often does.', 'tell'],
+  ['When I ask, is it a ball, does my voice go down at the end?', 'No', 'No. When I ask, is it a ball, my voice goes up at the end.', 'would mean my voice goes down to ask it, but it goes up at the end.', 'ask'],
+  ['Does a big bear sound like a voice up high?', 'No', 'No. A big bear sounds like a voice down low.', 'would mean a big bear sounds up high, but it sounds down low.', 'bear'],
+  // Since pass NZ's round one (fix engineer FB, reading the keys on the round's other rules) this row says the bear's voice alone: its
+  // "A little bird sounds like a voice up high" told a later bird row its answer in 74 of 1,000 triple doses (69 before the keys).
+  ['Does a big bear sound like a little bird?', 'No', 'No. A big bear sounds like a voice down low.', 'would mean a big bear sounds like a little bird, but a big bear sounds down low.', 'bear'],
 ];
 // Pre-K 4: a question and its telling, each said its way (Which one asks? and Does it ask, or tell?); words that say nothing of how
 // someone feels, said happy (the happy manner, up high, ending with an exclamation mark) or sad (slow, soft and low); and yes or no about
@@ -32462,6 +33362,11 @@ const TN4_FEEL = ['The bus is here', 'We are going home', 'We are going to the s
 // dog. With the voice going down, it tells.") and the same words said slow and low ("We are going home. In a slow, low voice, that
 // sounds sad."). Until then 5 of its 7 rows answered Yes, and a child who answered No whenever a question said sad was right 85.4
 // percent of the time.
+// Since round one's lesson read of pass NZ (its MUST FIX 1, an accuracy fault, the same row as pre-K 3's) the row that asks asking the
+// other way names the lesson's own asked sentence, "When I ask, is it raining, does my voice go down at the end?" (No): pass NY's "When
+// we ask a question, does our voice often go down at the end?" marked Yes wrong, while questions that start with what, where or who often
+// go down at the end in English, so its No taught something untrue. The voice's own Is it raining? goes up at the end, as the lesson's
+// second line says and plays it.
 const TN4_YESNO = [
   ['When we ask a question, does our voice often go up at the end?', 'Yes', 'Yes. When we ask a question, our voice often goes up at the end.', 'would mean a question does not often go up at the end, but it often does.'],
   ['When we tell, does our voice often go up at the end?', 'No', 'No. When we tell, our voice often goes down at the end.', 'would mean telling often goes up at the end, but it often goes down.'],
@@ -32471,7 +33376,7 @@ const TN4_YESNO = [
   ['Can how something is said tell you how someone feels?', 'Yes', 'Yes. Listen to how something is said, and you can tell if someone feels happy or sad.', 'would mean how something is said tells you nothing, but it can tell you how someone feels.'],
   ['When you talk with a doctor you have just met, do you say your words slowly and clearly?', 'Yes', 'Yes. Say your words slowly and clearly, and turn toward them, so they can understand you.', 'would mean you do not say your words slowly and clearly, but you do.'],
   ['When we tell, does our voice often go down at the end?', 'Yes', 'Yes. When we tell, our voice often goes down at the end.', 'would mean telling does not often go down at the end, but it often does.'],
-  ['When we ask a question, does our voice often go down at the end?', 'No', 'No. When we ask a question, our voice often goes up at the end.', 'would mean a question often goes down at the end, but it often goes up.'],
+  ['When I ask, is it raining, does my voice go down at the end?', 'No', 'No. When I ask, is it raining, my voice goes up at the end.', 'would mean my voice goes down to ask it, but it goes up at the end.'],
   ['Does a sad voice often sound slow, soft and low?', 'Yes', 'Yes. A sad voice is often slow, soft and low.', 'would mean a sad voice does not often sound slow, soft and low, but it often does.'],
   ['Does a happy voice often go down low?', 'No', 'No. A happy voice often goes up high.', 'would mean a happy voice often goes down low, but it often goes up high.'],
   ['Does a big bear growl up high?', 'No', 'No. A big bear growls down low, and a little bird sings up high.', 'would mean a big bear growls up high, but it growls down low.'],
@@ -32479,9 +33384,10 @@ const TN4_YESNO = [
   ['Does a slow, low voice sound happy when it says, we are going home?', 'No', 'No. In a slow, low voice, it sounds sad. In a voice going up high, it sounds happy.', 'would mean a slow, low voice sounds happy, but it sounds sad.'],
 ];
 Object.assign(GENERATORS, {
-  // A voice to fit the place: the voice that fits a place or a moment.
+  // A voice to fit the place: the voice that fits a place or a moment. A loud moment half the time and a quiet one otherwise (pass NZ),
+  // and the wrong voice dealt from every voice the moment's row says does not fit, so the whisper is not right every time it is shown.
   'p3-vfit-voice': (rng) => {
-    const [story, right, wrong, why, explain, named] = pick(rng, VF3_VOICE);
+    const [story, right, wrongs, explain] = pick(rng, rng() < 0.5 ? VF3_LOUD : VF3_QUIET); const [wrong, why, named] = pick(rng, wrongs);
     return { type: 'choice', story, prompt: 'Which voice fits?', choices: shuffle(rng, [right, wrong]), answer: right, explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name: named || wrong, why } }, alsoRight: [] };
   },
   // A voice to fit the place: the picture each voice goes with.
@@ -32529,9 +33435,13 @@ Object.assign(GENERATORS, {
       whyNot: { [wrong]: { name: wrong, why: 'was said the usual way, not strong.' } }, alsoRight: [] };
   },
   // My voice goes up and down: yes or no about a voice up high and down low, asking and telling.
+  // Keyed since pass NZ's round one (EARMARKS A179, its lesson read L3): each row's last field names its topic, the one its mirror row
+  // asks too, and the question carries it (aboutWords), so a triple dose asks a topic once while it can, where 26.6 to 43.9 percent of
+  // the six banks' triple doses had asked one twice, the later answer told by the first explanation. The lesson's other banks name
+  // nothing (keyed in its yes or no alone).
   'p3-tone-yesno': (rng) => {
-    const [ask, answer, explain, why] = pick(rng, TN3_YESNO); const wrong = answer === 'Yes' ? 'No' : 'Yes';
-    return { type: 'choice', story: null, prompt: ask, choices: yesNo(rng), answer, explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
+    const [ask, answer, explain, why, key] = pick(rng, TN3_YESNO); const wrong = answer === 'Yes' ? 'No' : 'Yes';
+    return { type: 'choice', story: null, prompt: ask, choices: yesNo(rng), answer, aboutWords: [key], explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
   },
   // My voice goes up and down: the bird or the bear, by a voice up high or down low, asked in words or heard.
   'p3-tone-who': (rng) => {
@@ -32605,14 +33515,37 @@ const SS3_WORD = [
   ['I see a big dog.', 'Big', 'Dog', 'dog', 'icon'], ['I have a red ball.', 'Red', 'Ball', 'ball', 'icon'], ['The little cat sleeps.', 'Little', 'Cat', 'cat', 'pic', 'cat~asleep'],
   ['The bus is yellow.', 'Yellow', 'Bus', 'bus', 'icon'], ['My dog is brown.', 'Brown', 'Dog', 'dog', 'icon'], ['I see a little bird.', 'Little', 'Bird', 'bird', 'icon'], ['I have a big ball.', 'Big', 'Ball', 'ball', 'icon'],
 ];
+// Since pass NZ (EARMARKS A178: both questions that asked are they answered No, so a child who answered No whenever a question said
+// are was right 86.5 percent of the time, and "Can you tell two or three things about one thing?" asked what a child can do) the bank
+// grew from its lesson's lines, every old row kept and that one reworded to ask whether it is okay: the words in order asked both
+// ways (lines 1 and 2), which thing a sentence tells more about asked both ways for my dog and the bus (lines 8 and 9) and for the big
+// dog and the red ball (lines 5 and 6), so it answers Yes on seven rows of fourteen, and its best one word, the, is right about 71
+// percent of the time. Each new row's reason names a word of its own question.
 const SS3_YESNO = [
-  ['Do we say our words in order, to make a sentence?', 'Yes', 'Yes. We put words together in order to make a sentence.', 'would mean the words can go in any order, but we say them in order.'],
-  ['When the words get mixed up, are they easy to understand?', 'No', 'No. When the words get mixed up, they are hard to understand.', 'would mean mixed-up words are easy to understand, but they are hard to understand.'],
-  ['When I say, I see a big dog, does the word big tell more about the dog?', 'Yes', 'Yes. The word big tells more about the dog.', 'would mean big tells nothing about the dog, but it tells more about it.'],
-  ['When I say, I have a red ball, does the word red tell more about the ball?', 'Yes', 'Yes. The word red tells more about the ball.', 'would mean red tells nothing about the ball, but it tells more about it.'],
-  ['Can you tell two or three things about one thing?', 'Yes', 'Yes. You can tell two or three things about one thing, like my dog.', 'would mean you can tell only one thing, but you can tell two or three.'],
-  ['If I say, the bus is yellow, does that tell more about my dog?', 'No', 'No. The bus is yellow tells about the bus, not about my dog.', 'would mean it tells about my dog, but it tells about the bus.'],
-  ['If the words come out runs dog the, are they in order?', 'No', 'No. The dog runs is in order.', 'would mean runs dog the is in order, but those words are mixed up.'],
+  ['Do we say our words in order, to make a sentence?', 'Yes', 'Yes. We put words together in order to make a sentence.', 'would mean the words can go in any order, but we say them in order.', 'order'],
+  ['When the words get mixed up, are they easy to understand?', 'No', 'No. When the words get mixed up, they are hard to understand.', 'would mean mixed-up words are easy to understand, but they are hard to understand.', 'order'],
+  ['When I say, I see a big dog, does the word big tell more about the dog?', 'Yes', 'Yes. The word big tells more about the dog.', 'would mean big tells nothing about the dog, but it tells more about it.', 'big'],
+  ['When I say, I have a red ball, does the word red tell more about the ball?', 'Yes', 'Yes. The word red tells more about the ball.', 'would mean red tells nothing about the ball, but it tells more about it.', 'red'],
+  // Since pass NZ's round one (its lesson read L3) in lines 8 and 9's words ("All of that tells about my dog"), where "okay" was no word
+  // of the lesson.
+  // Since round two's code and lesson read of pass NZ (its MUST FIX 1): this row asked "does all of that tell about my dog?" after
+  // "two or three things about my dog", so it said its own answer; it says the two things in line 9's words and asks if they tell
+  // about one thing.
+  ['When I say, my dog is brown, and he likes to run, does all of that tell about one thing?', 'Yes', 'Yes. All of that tells about my dog. You can tell two or three things about one thing.', 'would mean it tells about two things, but all of that tells about my dog.', 'two or three'],
+  ['If I say, the bus is yellow, does that tell more about my dog?', 'No', 'No. The bus is yellow tells about the bus, not about my dog.', 'would mean it tells about my dog, but it tells about the bus.', 'bus is yellow'],
+  ['If the words come out runs dog the, are they in order?', 'No', 'No. The dog runs is in order.', 'would mean runs dog the is in order, but those words are mixed up.', 'order'],
+  ['When the words go in order, like the dog runs, are they easy to understand?', 'Yes', 'Yes. In a sentence, the words go in order, so they are easy to understand.', 'would mean words in order are hard to understand, but they are easy to understand.', 'order'],
+  ['Do we say our words mixed up, like runs dog the, when we talk?', 'No', 'No. Mixed-up words are hard to understand, so we say them in order.', 'would mean we say our words mixed up, but we say them in order.', 'order'],
+  // Since pass NZ's round one (fix engineer FB, reading the keys on the round's other rules) my dog is big is keyed with the big dog,
+  // since the big dog's explanation, the word big tells more about the dog, answers whether my dog is big tells more about my dog:
+  // keyed apart, a triple dose heard that before this row in 39 of 1,000 (22 before the keys).
+  ['If I say, my dog is big, does that tell more about my dog?', 'Yes', 'Yes. My dog is big tells more about my dog.', 'would mean it does not tell about my dog, but it tells that my dog is big.', 'big'],
+  ['If I say, my dog is big, does that tell more about the bus?', 'No', 'No. My dog is big tells about my dog, not about the bus.', 'would mean it tells about the bus, but it tells about my dog.', 'big'],
+  ['If I say, the bus is yellow, does that tell more about the bus?', 'Yes', 'Yes. The bus is yellow tells about the bus.', 'would mean it does not tell about the bus, but it does.', 'bus is yellow'],
+  // Since pass NZ's round one (its lesson read L3) the cat, which the lesson only calls little: the ball had met Which word tells more's
+  // "I have a big ball" and Tell more's big ball, whose explanation says the word big tells more about the ball.
+  ['When I say, I see a big dog, does the word big tell more about the cat?', 'No', 'No. The word big tells more about the dog.', 'would mean big tells about the cat, but it tells more about the dog.', 'big'],
+  ['When I say, I have a red ball, does the word red tell more about the dog?', 'No', 'No. The word red tells more about the ball.', 'would mean red tells about the dog, but it tells more about the ball.', 'red'],
 ];
 // One cat, two cats (pre-K 3): the things the lesson counts, the word for one and for more than one; what I did yesterday, said right
 // and with the word unchanged, the word and the word it changes from; and yes or no.
@@ -32657,17 +33590,31 @@ const LS4_TOPIC = [
   ['lunchtime', 'At lunchtime, I ate a sandwich.', ['I drank my milk.', 'I had an apple too.'], ['I went down the slide.', 'I have a new hat.'], null],
 ];
 const LS4_ANSWER = [['Where did you go?', 'I went to the park.', 'I like the color red.'], ['What did you eat?', 'I ate an apple.', 'I went to the park.'], ['Who did you play with?', 'My friend and I played tag.', 'I played in the sand.'], ['What did you see at the park?', 'I saw a duck.', 'I ate an apple.']];
+// Since pass NZ (EARMARKS A178: six of its ten rows answered Yes, and a child who answered No whenever a question said is was right
+// 81.4 percent of the time; and two rows asked what a child can do, "Can you join two ideas with the word and?" and "When someone asks
+// you a question, can you answer it with a sentence?") those two ask what the word and does and what you should do, and the bank grew
+// from its lesson's lines: the baby sleeps a whole sentence and the big dog alone not one (lines 0, 1 and 4), who chases whom asked
+// both ways (lines 2 and 3), and asks why (lines 6 and 7) and the duck on the park's topic (lines 9 and 10), so it answers Yes on
+// eight rows of sixteen, and its best one word, is, is right about 69 percent of the time. Each new row's reason names a word of its
+// own question.
 const LS4_YESNO = [
-  ['Does a whole sentence tell who, and what they do?', 'Yes', 'Yes. A whole sentence tells who, and what they do, like the baby sleeps.', 'would mean a whole sentence does not tell who and what they do, but it does.'],
-  ['Is the baby, all by itself, a whole sentence?', 'No', 'No. The baby does not tell what the baby does, so it is not a whole sentence.', 'would mean the baby is a whole sentence, but it does not tell what the baby does.'],
-  ['Can the order of the words change who does what?', 'Yes', 'Yes. The dog chases the cat, and the cat chases the dog, mean different things.', 'would mean the order does not matter, but it changes who does what.'],
-  ['If I say, the dog chases the cat, does the cat run after the dog?', 'No', 'No. The dog comes first, so the dog runs after the cat.', 'would mean the cat runs after the dog, but the dog comes first.'],
-  ['Can you join two ideas with the word and?', 'Yes', 'Yes. I have a hat, and I have a coat.', 'would mean and cannot join two ideas, but it can.'],
-  ['Does the word because tell why?', 'Yes', 'Yes. I need a new crayon because this one broke.', 'would mean because does not tell why, but it does.'],
-  ['When you tell about the park, and you say, my cat likes fish, is that on the same topic?', 'No', 'No. My cat likes fish is a new topic, so save it for later.', 'would mean it tells about the park, but it tells about a cat.'],
-  ['When someone asks you a question, can you answer it with a sentence?', 'Yes', 'Yes. Where did you go? I went to the park.', 'would mean you cannot answer with a sentence, but you can.'],
-  ['When you say your sentences clearly, can a new friend understand you better?', 'Yes', 'Yes. Say your sentences clearly, so a new friend can understand your ideas.', 'would mean clear words do not help, but they help a new friend understand.'],
-  ['Does a sentence get shorter when you tell more?', 'No', 'No. When you tell more, a sentence gets longer.', 'would mean it gets shorter, but it gets longer.'],
+  ['Does a whole sentence tell who, and what they do?', 'Yes', 'Yes. A whole sentence tells who, and what they do, like the baby sleeps.', 'would mean a whole sentence does not tell who and what they do, but it does.', 'whole'],
+  ['Is the baby, all by itself, a whole sentence?', 'No', 'No. The baby does not tell what the baby does, so it is not a whole sentence.', 'would mean the baby is a whole sentence, but it does not tell what the baby does.', 'whole'],
+  ['Can the order of the words change who does what?', 'Yes', 'Yes. The dog chases the cat, and the cat chases the dog, mean different things.', 'would mean the order does not matter, but it changes who does what.', 'order'],
+  ['If I say, the dog chases the cat, does the cat run after the dog?', 'No', 'No. The dog comes first, so the dog runs after the cat.', 'would mean the cat runs after the dog, but the dog comes first.', 'order'],
+  ['Does the word and join two ideas?', 'Yes', 'Yes. You can join two ideas with the word and. I have a hat, and I have a coat.', 'would mean and cannot join two ideas, but it can.', 'and or because'],
+  ['Does the word because tell why?', 'Yes', 'Yes. I need a new crayon because this one broke.', 'would mean because does not tell why, but it does.', 'and or because'],
+  ['When you tell about the park, and you say, my cat likes fish, is that on the same topic?', 'No', 'No. My cat likes fish is a new topic, so save it for later.', 'would mean it tells about the park, but it tells about a cat.', 'topic'],
+  // Since pass NZ's round one (its lesson read L3) in line 11's words: "should" is no word of the lesson, and it made a tip a rule.
+  ['When someone asks you a question, does a sentence answer it?', 'Yes', 'Yes. Where did you go? I went down the slide at the park.', 'would mean a sentence does not answer it, but it does.', 'answer'],
+  ['When you say your sentences clearly, can a new friend understand you better?', 'Yes', 'Yes. Say your sentences clearly, so a new friend can understand your ideas.', 'would mean clear words do not help, but they help a new friend understand.', 'clearly'],
+  ['Does a sentence get shorter when you tell more?', 'No', 'No. When you tell more, a sentence gets longer.', 'would mean it gets shorter, but it gets longer.', 'longer'],
+  ['When I say, the baby sleeps, is that a whole sentence?', 'Yes', 'Yes. The baby sleeps tells who, the baby, and what the baby does, sleeps.', 'would mean the baby sleeps is not a whole sentence, but it is one.', 'whole'],
+  ['If I say, the cat chases the dog, does the cat run after the dog?', 'Yes', 'Yes. The cat comes first, so the cat runs after the dog.', 'would mean the dog runs after the cat, but the cat comes first.', 'order'],
+  ['Does the word and tell why?', 'No', 'No. The word and joins two ideas, and the word because tells why.', 'would mean the word and tells why, but the word because tells why.', 'and or because'],
+  ['If I say, the dog chases the cat, does the cat come first?', 'No', 'No. The dog comes first, so the dog runs after the cat.', 'would mean the cat comes first, but the dog comes first.', 'order'],
+  ['Is the big dog, all by itself, a whole sentence?', 'No', 'No. The big dog does not tell what the dog does, so it is not a whole sentence.', 'would mean the big dog is a whole sentence, but it does not tell what it does.', 'whole'],
+  ['When you tell about the park, and you say, I saw a duck, is that a new topic?', 'No', 'No. I saw a duck tells about the park too, so it stays on the topic.', 'would mean it is a new topic, but I saw a duck tells about the park.', 'topic'],
 ];
 // Words that change (pre-K 4): the things the lesson counts, for one and more than one; what already happened, right and wrong, with the
 // word and why the wrong one is wrong; she, he, they and I in place of a name; the word that fits who does it; and yes or no. Since pass
@@ -32676,7 +33623,8 @@ const WC4_PLURAL = [['dog', 'dogs', 'icon'], ['bus', 'buses', 'icon'], ['ball', 
 const WC4_PAST = [
   ['Yesterday I kicked the ball.', 'Yesterday I kick the ball.', 'kicked', 'says kick, but for yesterday the word changes, to kicked.', 'ball'],
   ['Yesterday I rolled the ball.', 'Yesterday I roll the ball.', 'rolled', 'says roll, but for yesterday the word changes, to rolled.', 'ball'],
-  ['Yesterday I went to the park.', 'Yesterday I goed to the park.', 'went', 'says goed, but go changes even more, to went.', 'slide'],
+  // The slide, as line 10 says it ("and not, I goed down the slide"), since pass NZ's round one: no line says the park.
+  ['Yesterday I went down the slide.', 'Yesterday I goed down the slide.', 'went', 'says goed, but go changes even more, to went.', 'slide'],
   ['Yesterday I ran to the slide.', 'Yesterday I runned to the slide.', 'ran', 'says runned, but run changes even more, to ran.', 'slide'],
   ['Yesterday we played a game.', 'Yesterday we play a game.', 'played', 'says play, but for yesterday the word changes, to played.', null],
   ['Yesterday the dog ran to me.', 'Yesterday the dog runned to me.', 'ran', 'says runned, but run changes even more, to ran.', 'dog'],
@@ -32700,27 +33648,44 @@ const WC4_SEE = [['dog', 'dogs', 'icon'], ['bus', 'buses', 'icon'], ['ball', 'ba
 const WC4_FIT_SEE = [['The dog runs.', 'The dogs run.', 'dog'], ['The ball rolls.', 'The balls roll.', 'ball']];
 // Words that change: what already happened against what happens today, with the word that tells it and the word that does not.
 const WC4_WHEN = [
-  ['I kicked the ball.', 'I kick the ball.', 'kicked', 'kick'], ['I rolled the ball.', 'I roll the ball.', 'rolled', 'roll'], ['I went to the park.', 'I go to the park.', 'went', 'go'],
+  // The slide, as line 9 says it ("Today I go down the slide, but yesterday I went down the slide."), since pass NZ's round one: no
+  // line says the park.
+  ['I kicked the ball.', 'I kick the ball.', 'kicked', 'kick'], ['I rolled the ball.', 'I roll the ball.', 'rolled', 'roll'], ['I went down the slide.', 'I go down the slide.', 'went', 'go'],
   ['I ran to the slide.', 'I run to the slide.', 'ran', 'run'], ['We played a game.', 'We play a game.', 'played', 'play'], ['We walked the dog.', 'We walk the dog.', 'walked', 'walk'],
   ['The dog ran to me.', 'The dog runs to me.', 'ran', 'runs'], ['We went on the bus.', 'We go on the bus.', 'went', 'go'],
 ];
 // Words that change's yes or no (plurals and the past tense since pass MX), and She, he and they's (pronouns and agreement).
+// Since pass NZ (EARMARKS A178: five of its eight rows answered No, and a child who answered No whenever a question said the was right
+// 86.9 percent of the time) Words that change's grew from its lesson's lines, every old row kept: went down the slide (line 9), one hat
+// when there is only one (line 4), two balls said both ways (line 0, its two ball the same change as line 4's two hat), kicked the ball
+// for yesterday (line 8) and whether the word fish changes for two (line 6), so it answers Yes on seven rows of fourteen, and its best
+// one word, the, is right about 71 percent of the time. Each new row's reason names a word of its own question.
 const WC4_YESNO = [
-  ['Do we say, there are two buses?', 'Yes', 'Yes. Bus already ends with a hiss, so we say buses.', 'would mean we say bus for two, but we say buses.'],
-  ['Do we say, one fish, two fish?', 'Yes', 'Yes. Fish stays fish, so one fish, two fish.', 'would mean fish changes for two, but fish stays fish.'],
-  ['Do we say, yesterday I goed to the park?', 'No', 'No. We say, yesterday I went to the park.', 'would mean goed is right, but go changes to went.'],
-  ['Do we say, yesterday I ran?', 'Yes', 'Yes. Today I run, and yesterday I ran.', 'would mean ran is not right, but for yesterday we say ran.'],
-  ['Do we say, the two bus stopped?', 'No', 'No. We say, the two buses stopped.', 'would mean two bus stopped is right, but we say two buses stopped.'],
-  ['Do we say, there is one hats?', 'No', 'No. For one hat, we say hat.', 'would mean hats is for one, but hats is for more than one.'],
-  ['Do we say, yesterday I runned to the slide?', 'No', 'No. We say, yesterday I ran to the slide.', 'would mean runned is right, but run changes to ran.'],
-  ['When you tell about yesterday, do you say, I kick the ball?', 'No', 'No. For yesterday, we say, I kicked the ball.', 'would mean we say kick for yesterday, but we say kicked.'],
+  ['Do we say, there are two buses?', 'Yes', 'Yes. Bus already ends with a hiss, so we say buses.', 'would mean we say bus for two, but we say buses.', 'bus'],
+  ['Do we say, one fish, two fish?', 'Yes', 'Yes. Fish stays fish, so one fish, two fish.', 'would mean fish changes for two, but fish stays fish.', 'fish'],
+  // Since pass NZ's round one (its lesson read L3) the slide, as line 10 says it ("and not, I goed down the slide"), where the park was no
+  // place of the lesson's.
+  ['Do we say, yesterday I goed down the slide?', 'No', 'No. We say, yesterday I went down the slide.', 'would mean goed is right, but go changes to went.', 'go'],
+  ['Do we say, yesterday I ran?', 'Yes', 'Yes. Today I run, and yesterday I ran.', 'would mean ran is not right, but for yesterday we say ran.', 'run'],
+  ['Do we say, the two bus stopped?', 'No', 'No. We say, the two buses stopped.', 'would mean two bus stopped is right, but we say two buses stopped.', 'bus'],
+  ['Do we say, there is one hats?', 'No', 'No. For one hat, we say hat.', 'would mean hats is for one, but hats is for more than one.', 'hat'],
+  ['Do we say, yesterday I runned to the slide?', 'No', 'No. We say, yesterday I ran to the slide.', 'would mean runned is right, but run changes to ran.', 'run'],
+  ['When you tell about yesterday, do you say, I kick the ball?', 'No', 'No. For yesterday, we say, I kicked the ball.', 'would mean we say kick for yesterday, but we say kicked.', 'kick'],
+  ['Do we say, yesterday I went down the slide?', 'Yes', 'Yes. Today I go down the slide, but yesterday I went down the slide.', 'would mean went is not right, but go changes even more, to went.', 'go'],
+  ['When there is only one, do we say, one hat?', 'Yes', 'Yes. When there is only one, we say one hat.', 'would mean one hat is not right for only one, but it is.', 'hat'],
+  ['Do we say, there are two balls?', 'Yes', 'Yes. One ball, two balls. For two, we say balls.', 'would mean balls is not for two, but we say two balls.', 'ball'],
+  ['Do we say, there are two ball?', 'No', 'No. We say, there are two balls.', 'would mean ball is for two, but ball is for one.', 'ball'],
+  ['When you tell about yesterday, do you say, I kicked the ball?', 'Yes', 'Yes. We say, yesterday I kicked the ball.', 'would mean we do not say kicked for yesterday, but we do.', 'kick'],
+  ['Does the word fish change when there are two?', 'No', 'No. Some words do not change at all, like one fish, two fish.', 'would mean fish changes for two, but fish stays fish.', 'fish'],
 ];
+// Since round one's lesson read of pass NZ (its item 12) the two rows that asked "Can we say" ask "Do we say", as the lesson's last line says
+// it ("We say she, he and they in place of a name.") and as the bank's other rows ask, so no row reads as what a child can do.
 const WC4_FIT_YESNO = [
-  ['Can we say she in place of Mia?', 'Yes', 'Yes. Mia has a hat, and she likes her hat.', 'would mean she cannot take the place of Mia, but she can.'],
+  ['Do we say she in place of Mia?', 'Yes', 'Yes. Mia has a hat, and she likes her hat.', 'would mean we do not say she in place of Mia, but we do.'],
   ['When you tell what you want, do you say, me want a turn?', 'No', 'No. We say, I want a turn.', 'would mean me want a turn is right, but we say I want a turn.'],
   ['Do we say, two dogs runs?', 'No', 'No. We say, two dogs run.', 'would mean runs fits two dogs, but with two dogs we say run.'],
   ['Do we say, I am happy?', 'Yes', 'Yes. I am happy, she is happy, and they are happy.', 'would mean we do not say I am happy, but we do.'],
-  ['Can we say they in place of Mia and Sam?', 'Yes', 'Yes. Mia and Sam play together, and they have fun.', 'would mean they cannot take the place of Mia and Sam, but they can.'],
+  ['Do we say they in place of Mia and Sam?', 'Yes', 'Yes. Mia and Sam play together, and they have fun.', 'would mean we do not say they in place of Mia and Sam, but we do.'],
   ['Do we say, them have fun?', 'No', 'No. We say, they have fun.', 'would mean them fits there, but we say they.'],
   ['Do we say, she are happy?', 'No', 'No. We say, she is happy.', 'would mean she are happy is right, but with she we say is, so she is happy.'],
   ['Do we say, one dog runs?', 'Yes', 'Yes. One dog runs, and two dogs run.', 'would mean runs does not fit one dog, but with one dog we say runs.'],
@@ -32757,9 +33722,13 @@ Object.assign(GENERATORS, {
       whyNot: { [wrong]: { name: wrong, why: 'is the word for the ' + thing + ', and does not tell more about it.' } }, alsoRight: [] };
   },
   // Say it in a sentence: yes or no about order, telling more and one thing.
+  // Keyed since pass NZ's round one (EARMARKS A179, its lesson read L3): each row's last field names its topic, the one its mirror row
+  // asks too, and the question carries it (aboutWords), so a triple dose asks a topic once while it can, where 26.6 to 43.9 percent of
+  // the six banks' triple doses had asked one twice, the later answer told by the first explanation. The lesson's other banks name
+  // nothing (keyed in its yes or no alone).
   'p3-sent-yesno': (rng) => {
-    const [ask, answer, explain, why] = pick(rng, SS3_YESNO); const wrong = answer === 'Yes' ? 'No' : 'Yes';
-    return { type: 'choice', story: null, prompt: ask, choices: yesNo(rng), answer, explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
+    const [ask, answer, explain, why, key] = pick(rng, SS3_YESNO); const wrong = answer === 'Yes' ? 'No' : 'Yes';
+    return { type: 'choice', story: null, prompt: ask, choices: yesNo(rng), answer, aboutWords: [key], explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
   },
   // One cat, two cats: two or three things, and the sentence that names them as more than one.
   'p3-more-say': (rng) => {
@@ -32834,9 +33803,13 @@ Object.assign(GENERATORS, {
       whyNot: { [wrong]: { name: ssSaid(wrong), why: 'does not answer the question.' } }, alsoRight: [] };
   },
   // Longer sentences: yes or no about whole sentences, order, and, because, a topic, answering and saying it clearly.
+  // Keyed since pass NZ's round one (EARMARKS A179, its lesson read L3): each row's last field names its topic, the one its mirror row
+  // asks too, and the question carries it (aboutWords), so a triple dose asks a topic once while it can, where 26.6 to 43.9 percent of
+  // the six banks' triple doses had asked one twice, the later answer told by the first explanation. The lesson's other banks name
+  // nothing (keyed in its yes or no alone).
   'p4-sent-yesno': (rng) => {
-    const [ask, answer, explain, why] = pick(rng, LS4_YESNO); const wrong = answer === 'Yes' ? 'No' : 'Yes';
-    return { type: 'choice', story: null, prompt: ask, choices: yesNo(rng), answer, explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
+    const [ask, answer, explain, why, key] = pick(rng, LS4_YESNO); const wrong = answer === 'Yes' ? 'No' : 'Yes';
+    return { type: 'choice', story: null, prompt: ask, choices: yesNo(rng), answer, aboutWords: [key], explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
   },
   // Words that change: one or more than one, said right.
   'p4-form-plural': (rng) => {
@@ -32872,9 +33845,13 @@ Object.assign(GENERATORS, {
   },
   // Words that change: yes or no about more than one and what already happened (since pass MX; pronouns and agreement are She, he
   // and they's).
+  // Keyed since pass NZ's round one (EARMARKS A179, its lesson read L3): each row's last field names its topic, the one its mirror row
+  // asks too, and the question carries it (aboutWords), so a triple dose asks a topic once while it can, where 26.6 to 43.9 percent of
+  // the six banks' triple doses had asked one twice, the later answer told by the first explanation. The lesson's other banks name
+  // nothing (keyed in its yes or no alone).
   'p4-form-yesno': (rng) => {
-    const [ask, answer, explain, why] = pick(rng, WC4_YESNO); const wrong = answer === 'Yes' ? 'No' : 'Yes';
-    return { type: 'choice', story: null, prompt: ask, choices: yesNo(rng), answer, explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
+    const [ask, answer, explain, why, key] = pick(rng, WC4_YESNO); const wrong = answer === 'Yes' ? 'No' : 'Yes';
+    return { type: 'choice', story: null, prompt: ask, choices: yesNo(rng), answer, aboutWords: [key], explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
   },
   // Words that change (pass MX): a picture of one thing or more, and the sentence we say for it, a dog or dogs, so the little sound at
   // the end is what tells them apart (fish, which stays fish, is never asked); one thing or more half the time each (round one's
@@ -33998,7 +34975,9 @@ const WRITE_NOT = { sock: 'is for your foot, not for drawing or writing.', ball:
 const DAT3_JOBS = [['list', 'Mom wants to remember to buy milk.', 'Which one could she write?'], ['card', 'Grandpa wants to tell his friend something kind.', 'Which one could he make?'], ['stop', 'A car is coming to the corner.', 'Which one tells it what to do?'], ['book', 'Leo wants a story, with pictures and words.', 'Which one could tell him a story?']];
 const WTT4_JOBS = [['list', 'Mom does not want to forget the milk.', 'Which one could help her?'], ['card', 'Ana wants to thank Dad.', 'Which one could she make?'], ['envelope', 'Grandpa lives far away, and Leo wants to tell him about his day.', 'Which one could he mail?'], ['stop', 'A car is coming to the corner.', 'Which one tells it what to do?']];
 // Yes or no about what a thing is for, its picture shown: five Yes and five No for each lesson.
-const DAT3_YESNO = [['list', 'Does a list help Dad remember what to buy?', 'Yes'], ['list', 'Does a list tell a story?', 'No'], ['card', 'Does a card tell a friend something kind, like Happy birthday?', 'Yes'], ['card', 'Does a card tell a car to stop?', 'No'], ['stop', 'Does a stop sign tell a car to stop at the corner?', 'Yes'], ['stop', 'Does a stop sign help Dad remember what to buy?', 'No'],
+// Since pass NZ (the lead, from fix engineer FA's report) the card row asks without its example: "like Happy birthday" named a kind
+// thing a card tells, the Yes it asked for (the pizza shop's shape, round one's lesson read); the lesson's line keeps the example.
+const DAT3_YESNO = [['list', 'Does a list help Dad remember what to buy?', 'Yes'], ['list', 'Does a list tell a story?', 'No'], ['card', 'Does a card tell a friend something kind?', 'Yes'], ['card', 'Does a card tell a car to stop?', 'No'], ['stop', 'Does a stop sign tell a car to stop at the corner?', 'Yes'], ['stop', 'Does a stop sign help Dad remember what to buy?', 'No'],
   ['book', 'Does a book tell a story?', 'Yes'], ['book', 'Does a book tell a car to stop?', 'No'], ['crayon', 'Is a crayon a tool for drawing?', 'Yes'], ['sock', 'Is a sock a tool for drawing?', 'No']];
 const WTT4_YESNO = [['list', 'Does a list help Dad remember what to buy?', 'Yes'], ['envelope', 'Does a letter tell someone far away about our day?', 'Yes'], ['arrow', 'Does an arrow tell which way to go?', 'Yes'], ['heart', 'Does a heart mean love?', 'Yes'], ['pencil', 'Is a pencil a tool for writing?', 'Yes'],
   ['arrow', 'Does an arrow mean love?', 'No'], ['heart', 'Does a heart tell which way to go?', 'No'], ['stop', 'Does a stop sign help Dad remember what to buy?', 'No'], ['card', 'Does a card tell a car to stop?', 'No'], ['cup', 'Is a cup a tool for writing?', 'No']];
@@ -35114,12 +36093,22 @@ export const CLUE4_STORIES = {
   freeze: { told: 'Mia put a cup of water in the freezer.', good: 'icon:ice', bad: 'icon:drop', why: 'It will turn to ice, because a freezer is very cold.', badName: 'The drop of water', badWhy: 'does not fit, because a freezer is very cold.' },
 };
 // Was our guess right, as pre-K 3's is: every prediction story the lines tell, mirrors and all, and the cat and the ball among them.
+// Since pass NZ (EARMARKS A178: a surprise ending said "and" in every No row and one Yes row, so a child who answered No whenever a
+// story said and was right 90.0 percent of the time) the stories of lines 3 and 4 are checked too, each with a guess its line says,
+// Ben going to bed and Kai building a snowman, each told in its line's words and keyed by its story alone (night, snow): keyed as the
+// which bank keys its story and guess, a triple dose left the which bank its other guesses, whose clue is the dog, and a child who always
+// tapped the dog there was right 60.6 percent of the time (pass NC's rule on a key); and the rain story's surprise is its mirror's
+// ending, "Then the sun came out.", the same ending right
+// after one story and wrong after the other, where it had said "the clouds rolled away, and the sun came out" (its explanation, but the
+// sun came out, is the same). Half the rows answer Yes, and the best one word, and, is right about 71 percent of the time.
 export const CLUE4_CHECKS = {
-  rain: { told: 'Big gray clouds rolled in.', guessed: 'it would rain', right: 'Then rain began to fall.', wrong: 'Then the clouds rolled away, and the sun came out.', rightSaid: 'rain began to fall', wrongSaid: 'the sun came out' },
+  rain: { told: 'Big gray clouds rolled in.', guessed: 'it would rain', right: 'Then rain began to fall.', wrong: 'Then the sun came out.', rightSaid: 'rain began to fall', wrongSaid: 'the sun came out' },
   sunny: { told: 'The clouds rolled away, and the sky turned blue.', guessed: 'the sun would come out', right: 'Then the sun came out.', wrong: 'Then big gray clouds rolled back in.', rightSaid: 'the sun came out', wrongSaid: 'big gray clouds rolled back in' },
   melt: { told: 'Mia left an ice cube out in the hot sun.', guessed: 'it would melt into water', right: 'Then the ice cube melted into water.', wrong: 'Then Mia put the ice cube back in the freezer, and it did not melt.', rightSaid: 'the ice cube melted into water', wrongSaid: 'it did not melt' },
   freeze: { told: 'Mia put a cup of water in the freezer.', guessed: 'it would turn to ice', right: 'Then the water turned to ice.', wrong: 'Then Mia took the cup out right away, and it was still water.', rightSaid: 'the water turned to ice', wrongSaid: 'it was still water' },
   cat: { told: 'The cat saw a ball roll by.', guessed: 'it would chase the ball', right: 'Then the cat ran after the ball!', wrong: 'Then the cat curled up and went to sleep.', rightSaid: 'the cat ran after the ball', wrongSaid: 'the cat curled up and went to sleep' },
+  night: { told: 'It was night, and the moon was up. Ben\'s dog sat by the door.', guessed: 'Ben would go to bed', right: 'Then Ben went to bed.', wrong: 'Then Ben stayed up to play with his dog.', rightSaid: 'Ben went to bed', wrongSaid: 'Ben stayed up to play with his dog' },
+  snow: { told: 'Snow was falling, and Kai\'s dog brought him its leash.', guessed: 'Kai would build a snowman', right: 'Then Kai built a big snowman.', wrong: 'Then Kai read a book inside.', rightSaid: 'Kai built a big snowman', wrongSaid: 'Kai read a book inside' },
 };
 // Which one was a clue: two stories the lines tell, each with two guesses, the clue for each, and the thing the story told that is the
 // clue for the other guess and not for this one.
@@ -36410,7 +37399,13 @@ Object.assign(GENERATORS, {
 });
 
 // ---- Kindergarten to grade 3 community and civics generators.
-const CIV_HELPERS = [['Who puts out fires?', 'Firefighter'], ['Who helps you when you are sick?', 'Doctor'], ['Who teaches you at school?', 'Teacher'], ['Who brings letters and packages to your home?', 'Mail carrier'], ['Who keeps people safe on the street?', 'Police officer']];
+// Since pass NZ (the lead's task, from EARMARKS A181's reads) the teacher is asked for as all three lessons that deal this bank say it,
+// a teacher helps you learn (pre-K 4's Helpers all around, kindergarten's Rules and helpers and, since pass NZ, its Jobs people do), where
+// "Who teaches you at school?" asked in words pre-K 4's lesson never says.
+// Since round one's reads of pass NZ (engineer A's note 5), in plain terms: each row's last field names the job it asks (HELPER_JOBS),
+// the job pre-K 4's helper scene question (pk-helper-scene) asks in other words too ("Who helps the whole class learn at school?", which
+// said "learn your letters" until round two's read, letters being the lesson's mail word, beside "Who helps you learn at school?"), so Helpers all around's rounds, which deal both, never ask one job twice while they can.
+const CIV_HELPERS = [['Who puts out fires?', 'Firefighter', 'puts out fires'], ['Who helps you when you are sick?', 'Doctor', 'helps when sick'], ['Who helps you learn at school?', 'Teacher', 'helps you learn'], ['Who brings letters and packages to your home?', 'Mail carrier', 'brings the mail'], ['Who keeps people safe on the street?', 'Police officer', 'keeps the street safe']];
 const CIV_HELPER_NAMES = CIV_HELPERS.map((h) => h[1]);
 const CIV_RULE_WHYS = [['Why do we stop at a red light?', 'To let the other cars go'], ['Why do we wait our turn?', 'So it is fair for everyone'], ['Why do we walk in the hall?', 'So nobody bumps or falls']];
 // Each good choice carries its own reason (pass JS), so the explanation says why it helps.
@@ -36424,7 +37419,11 @@ const CIV_FLAG_COUNTS = [['How many stars are on our flag?', 50], ['How many str
 const CIV_HOLIDAYS = [['Which holiday do we celebrate on July 4?', 'Independence Day', "July 4 is Independence Day, our country's birthday, when many people watch parades and fireworks."], ['Which November holiday is for giving thanks?', 'Thanksgiving', 'Thanksgiving comes in November. It is a day for giving thanks and sharing a meal.'], ['Which holiday comes on the third Monday of January?', 'Martin Luther King Jr. Day', 'Martin Luther King Jr. Day is the third Monday of January. It honors Dr. King, who worked so that people of every color would be treated fairly.']];
 // Why each answer is right, in the kindergarten lessons' own words (pass JZ): an explanation says what a helper does or why a
 // thing is a need, never the question back (Who teaches you at school? A teacher teaches you at school).
-const CIV_HELPER_WHY = { Firefighter: 'A firefighter puts out fires and helps keep people safe.', Doctor: 'A doctor helps sick people get well.', Teacher: 'A teacher helps you learn at school.', 'Mail carrier': 'A mail carrier brings letters and packages to every home.', 'Police officer': 'A police officer keeps people safe on the street and helps everyone follow the rules.' };
+// Since pass NZ (the lead, from fix engineer FA's report) the police officer's says the street alone: Helpers all around now asks who
+// helps everyone follow the rules, and this sentence, heard as the which helper question's explanation and as the place question's more
+// right answers, said "and helps everyone follow the rules" before that question came in 40, 26 and 26 of 1,500 first rounds, later
+// rounds and Quick Reviews.
+const CIV_HELPER_WHY = { Firefighter: 'A firefighter puts out fires and helps keep people safe.', Doctor: 'A doctor helps sick people get well.', Teacher: 'A teacher helps you learn at school.', 'Mail carrier': 'A mail carrier brings letters and packages to every home.', 'Police officer': 'A police officer keeps people safe on the street.' };
 const CIV_TOOL_WHY = { Firefighter: 'A firefighter sprays water from a hose to put out fires.', Doctor: 'A doctor uses a stethoscope to listen to your heart and lungs.', Teacher: 'A teacher writes on a whiteboard so the whole class can see.', 'Mail carrier': 'A mail carrier often drives a mail truck full of letters and packages.' };
 const CIV_NEED_WHY = { Water: 'Water is a need. Your body must have water to live.', 'A home': 'A home is a need. It keeps you safe, dry and warm.', 'A warm coat': 'A warm coat is a need. Clothes keep you warm when it is cold.', 'An apple': 'An apple is food, and food is a need. Your body must have food to live and grow.', 'A toy car': 'A toy car is a want. It is fun, but you can live without it.', Candy: 'Candy is a want. It tastes good, but your body does not need it.', 'A video game': 'A video game is a want. It is fun, but you can live without it.', 'A balloon': 'A balloon is a want. It is fun, but you can live without it.' }; // whole questions, each with its own explanation (pass ID)
 const CIV_LEADERS = [['Who leads a city?', 'Mayor'], ['Who leads a state?', 'Governor'], ['Who leads the whole country?', 'President']];
@@ -36793,11 +37792,13 @@ const P4_WHEN_GROWNUP = [
   // whose Yes is the problem friends fix and whose No was the fight they cannot stop, so cannot was said with No too, until pass NY
   // took that row out (above); each a line of the lesson's own.
   ['Do you need a grown-up when you and your friend cannot fix a problem together?', 'Yes', 'Yes. When you cannot fix a problem together, get a grown-up.', 'would mean you do not need a grown-up, but you cannot fix the problem together.', 'A grown-up can help when a fight starts and you cannot stop it, too.'],
-  ['Can you and your friend fix the problem together when you want different games?', 'Yes', 'Yes. You can take turns choosing, or find a game you both like.', 'would mean you need a grown-up, but you can take turns choosing the game.', 'When your friend spills a little milk, you can help wipe it up together, too.'],
-  ['Can you and your friend fix it together when your friend spills a little milk?', 'Yes', 'Yes. Say, it is okay, I spill too, and help wipe it up together.', 'would mean you need a grown-up for spilled milk, but you can wipe it up together.', 'When you want different games, you can take turns choosing, too.'],
+  ['When you want different games, do you and your friend fix the problem together?', 'Yes', 'Yes. You can take turns choosing, or find a game you both like.', 'would mean you need a grown-up, but you can take turns choosing the game.', 'When your friend spills a little milk, you can help wipe it up together, too.'],
+  ['When your friend spills a little milk, do you and your friend fix it together?', 'Yes', 'Yes. Say, it is okay, I spill too, and help wipe it up together.', 'would mean you need a grown-up for spilled milk, but you can wipe it up together.', 'When you want different games, you can take turns choosing, too.'],
   // Since round one's lesson read of pass NY (its SC2) the Can frame asks a No too, line 6's hurt friend, so its opening words no longer
   // answer it Yes every time.
-  ['Can you and your friend fix it together when your friend falls and gets hurt?', 'No', 'No. Get a grown-up, because grown-ups know how to help when someone is hurt.', 'would mean you can fix a hurt by yourselves, but grown-ups know how to help.', 'A grown-up can help when your friend is very sad and cannot stop crying, too.'],
+  // Since round one's lesson read of pass NZ (its item 12) the three rows of that frame ask what you and your friend do, opening with the
+  // moment, where "Can you and your friend fix it together" asked about ability; the frame still answers Yes twice and No once.
+  ['When your friend falls and gets hurt, do you and your friend fix it together?', 'No', 'No. Get a grown-up, because grown-ups know how to help when someone is hurt.', 'would mean you fix a hurt by yourselves, but grown-ups know how to help.', 'A grown-up can help when your friend is very sad and cannot stop crying, too.'],
   ['Do you need a grown-up to say kind words to a sad friend?', 'No', 'No. You can say kind words too, like, are you okay?', 'would mean only a grown-up can say kind words, but you can say them too.', 'You do not need a grown-up to sit beside your friend, either.'],
   ['Do you need a grown-up when you want to play blocks and your friend wants to play ball?', 'No', 'No. You can take turns choosing, first blocks and then ball.', 'would mean you need a grown-up, but you can take turns choosing.', 'When you and your friend can fix a problem together, you do not need to get a grown-up.'],
   ['Do you need a grown-up when you and your friend fix a problem together?', 'No', 'No. When you and your friend can fix a problem together, you do not need to get a grown-up.', 'would mean you need a grown-up, but you can fix the problem together.', 'You do not need a grown-up to take turns choosing, either.'],
@@ -36842,7 +37843,7 @@ const P4_PLAY_START = [
   ['What kind thing can you say about your friend\'s tower?', 'I like your tower!', 'My tower is better!', 'Saying, I like your tower, is kind. Kind words help friends feel happy.', 'Saying my tower is better', 'is not kind, because it can make your friend feel sad.', null],
   ['What can you say to ask a new friend to play?', 'Do you want to play with me?', 'Play with me now!', 'Asking, do you want to play with me, is a friendly way to start, and your friend can say yes or no.', 'Saying play with me now', 'tells your friend what to do, and asking lets your friend choose.', null],
   ['Ana wants to tell a new friend her name. What can she say?', 'Hi, I am Ana.', 'Go away.', 'Saying, hi, I am Ana, tells her new friend her name. Then she can ask, what is your name?', 'Saying go away', 'is not kind, and it does not start a friendship.', null],
-  ['Your new friend says, no thanks. What can you do?', 'Ask another friend', 'Grab the toy', 'No thanks is okay. You can ask another friend, or play something else.', 'Grabbing the toy', 'is not kind, and no thanks is okay.', 'You can play on the slide, too.'],
+  ['Your new friend says, no thanks. What can you do?', 'Ask another friend', 'Grab the toy', 'No thanks is okay. You can ask another friend, or play something else.', 'Grabbing the toy', 'is not kind, and no thanks is okay.', 'You can play on the slide near your teacher, too.'],
   ['You get to school and see your teacher. What can you say?', 'Good morning!', 'Give me the crayons!', 'Saying good morning is a friendly way to start talking with your teacher.', 'Saying give me the crayons', 'tells your teacher what to do, and good morning is a friendly hello.', 'You can tell your teacher about a picture you drew, too.'],
 ];
 const P4_PLAY_BODY = [
@@ -36874,7 +37875,9 @@ const P4_PLAY_YESNO = [
   ['Is it kind to grab a new friend\'s toy?', 'No', 'No, it is not kind, because your friend is using it. You can ask to play instead.', 'would mean grabbing is kind, but your friend is using that toy.', 'Shouting while your friend talks is not kind, either.'],
   ['Is it okay when a new friend says, no thanks?', 'Yes', 'Yes, it is okay. You can play something else, or ask another friend.', 'would mean friends must always say yes, but no thanks is okay too.', null],
   ['Is it kind to shout while your friend is talking?', 'No', 'No. Listen while your friend talks, and then it is your turn to talk.', 'would mean shouting is kind, but your friend cannot finish talking.', 'Grabbing a friend\'s toy is not kind, either.'],
-  ['Can you say good morning to your teacher?', 'Yes', 'Yes. You can talk with grown-ups too, like saying good morning to your teacher.', 'would mean you cannot talk with your teacher, but you can.', 'You can tell your teacher about a picture you drew.'],
+  // Since round one's lesson read of pass NZ (its item 12) this row asks what fits, where "Can you say good morning to your teacher?"
+  // asked about ability, which a child who cannot speak answers No truthfully (RULES-AUDIT's fair-bank row).
+  ['Is good morning a friendly thing to say to your teacher?', 'Yes', 'Yes. Good morning is a friendly thing to say. You can talk with grown-ups you know, like your teacher.', 'would mean good morning is not friendly, but it is a friendly thing to say.', 'You can tell your teacher about a picture you drew.'],
   ['Can a wave say hi without any words?', 'Yes', 'Yes. Your body talks too, and a wave can say hi.', 'would mean a wave says nothing, but a wave can say hi.', 'A smile can say hi, too.'],
   // Since pass NV (EARMARKS A158): both No rows asked "Is it kind to" and no Yes row did, so kind told the answer every time. Kind,
   // can, okay and grabbing are now each said with Yes and with No, every row a line of the lesson's own.
@@ -36884,7 +37887,7 @@ const P4_PLAY_YESNO = [
   ['Is grabbing a friend\'s toy a friendly way to start?', 'No', 'No. Grabbing a friend\'s toy is not kind. Asking is a friendly way to start.', 'would mean grabbing is a friendly way to start, but it is not kind.', 'Shouting while your friend talks is not kind, either.'],
   ['Can a mad face say, I am happy to play with you?', 'No', 'No. A mad face does not say, I am happy to play with you. A happy face with a smile does.', 'would mean a mad face says, I am happy to play, but a smile does.', 'A sad or scared face does not say it, either.'],
   ['When your friend talks, is it your turn?', 'No', 'No. When your friend talks, listen. Then it is your turn to talk.', 'would mean you talk while your friend talks, but you listen first.', null],
-  ['If a new friend says, no thanks, is it okay to grab the toy?', 'No', 'No. Grabbing is not kind. You can play on the slide, or ask another friend.', 'would mean grabbing the toy is okay, but grabbing is not kind.', 'Shouting while your friend talks is not kind, either.'],
+  ['If a new friend says, no thanks, is it okay to grab the toy?', 'No', 'No. Grabbing is not kind. You can play on the slide near your teacher, play something else, or ask another friend.', 'would mean grabbing the toy is okay, but grabbing is not kind.', 'Shouting while your friend talks is not kind, either.'],
 ];
 // Let's play together (pass MR, Q70): the face that says, I am happy to play with you, the face a kind word brings and the face for
 // saying hi, each a smile against a sad, mad or scared face, all four drawn on the lesson's own line, and the mad face a grab can
@@ -36894,7 +37897,9 @@ const P4_PLAY_FACE = [['Which face can say, I am happy to play with you?', 'happ
 const P4_PLAY_NEXT = [
   ['You smiled and waved at a new friend. What can you do next?', 'Say hi', 'Grab their toy', 'Say hi. First smile and wave, and then say hi.', 'Grabbing their toy', 'is not kind, and it does not start a game together.', null],
   ['You said hi to a new friend. What can you do next?', 'Tell your name', 'Say, go away!', 'Tell your name, and ask your friend\'s name, like, hi, I am Ana. What is your name?', 'Saying go away', 'is not kind, and it does not start a friendship.', null],
-  ['Your new friend said no thanks. What can you do next?', 'Play on the slide', 'Grab the toy', 'No thanks is okay. You can play on the slide, or ask another friend.', 'Grabbing the toy', 'is not kind, and no thanks is okay.', 'You can ask another friend, too.'],
+  // Since pass NZ the answer is the line's own, play something else, and the explanation names the teacher near the slide, where the answer
+  // had sent a child to the slide with no grown-up named (EARMARKS A195).
+  ['Your new friend said no thanks. What can you do next?', 'Play something else', 'Grab the toy', 'No thanks is okay. You can play on the slide near your teacher, play something else, or ask another friend.', 'Grabbing the toy', 'is not kind, and no thanks is okay.', 'You can ask another friend, too.'],
 ];
 // Play with a plan (pass MR, Q70): playing together and finishing together, in socialRow's shape (the first row was Let's play
 // together's body table's), and yes or no about plans (the first two rows were Let's play together's).
@@ -36910,18 +37915,38 @@ const P4_PLAN_TOGETHER = [
 // test's bound of 80. Since round two's read the roof row names the plan, since without it a child who would help build the roof was
 // told no, and line 7 says we do not change the plan without asking, the words of the new idea's No row. Each explanation is as short
 // as the lesson's lines, and each reason eighteen words or fewer.
+// Since pass NZ (the lead's task, from EARMARKS A181's reads) no row asks what a child can do: "Can pretend play have a plan too?"
+// asked about ability and its too said its answer, so it asks whether friends make plans for pretend play, as line 6 shows them doing,
+// and the new idea's two rows, "can you ask" and "can you change", ask what you do, as line 9 says it; can had been in two Yes rows and
+// one No row, and now no row says it, every word still said with both answers or right at most 75 percent of the time on its own.
+// Since round one's lesson read of pass NZ (its MUST FIX 1) the pretend play row gives no example of its own answer: "like a pizza shop"
+// told a child that a pizza shop is pretend play with a plan, which is the Yes it asked for, as "like fish" had told its own answer in
+// the counting lessons. The question now asks only whether friends make plans for pretend play, and its explanation gives the pizza shop.
 const P4_PLAN_YESNO = [
   ['Does a plan say who does each part?', 'Yes', 'Yes. A plan says what you will make, and who does each part.', 'would mean a plan does not say who does each part, but it does.', 'A plan can say, you build the walls, and I build the roof.'],
   ['Is it playing together if one friend does every part?', 'No', 'No. When you play together, each friend does a part of the plan.', 'would mean one friend can do it all, but each friend does a part.', null],
-  ['Can pretend play have a plan too?', 'Yes', 'Yes. Pretend play can have a plan too, like a pizza shop. You make the pizza, and your friend brings the plates.', 'would mean pretend play cannot have a plan, but it can.', null],
+  ['Do friends make plans for pretend play?', 'Yes', 'Yes. Pretend play can have a plan too, like a pizza shop. You make the pizza, and your friend brings the plates.', 'would mean pretend play has no plan, but a pizza shop can have one.', null],
   ['Is it okay to talk while you play together?', 'Yes', 'Yes. Talk while you play, like, can you pass me a block?', 'would mean you should not talk while you play, but you can talk while you play.', null],
-  ['When you have a new idea, can you ask, is that okay?', 'Yes', 'Yes. Say your idea, and ask, is that okay? Then you both agree on the new plan.', 'would mean you cannot ask about a new idea, but you can.', null],
+  ['When you have a new idea, do you ask your friend, is that okay?', 'Yes', 'Yes. Say your idea, and ask, is that okay? Then you both agree on the new plan.', 'would mean you do not ask, but you say your idea and ask your friend first.', null],
   ['When the plan says your friend builds the roof, do you build the roof too?', 'No', 'No. Each friend does a part. Your friend builds the roof, and you build the walls.', 'would mean you both build the roof, but each friend does a part.', null],
-  ['When you have a new idea, can you change the plan without asking?', 'No', 'No. Say your idea, and ask, is that okay? Then you both agree on the new plan.', 'would mean you change the plan alone, but you and your friend agree on the new plan.', null],
+  ['When you have a new idea, do you change the plan without asking?', 'No', 'No. Say your idea, and ask, is that okay? Then you both agree on the new plan.', 'would mean you change the plan alone, but you and your friend agree on the new plan.', null],
   ['Is a plan only for building with blocks?', 'No', 'No. Pretend play can have a plan too. You make the pizza, and your friend brings the plates.', 'would mean only blocks can have a plan, but pretend play can have one too.', null],
 ];
 // Play with a plan (pass MR, Q70): what a plan says you will make, or what talking while you play asks for, by its picture.
-const P4_PLAN_WHAT = [['You and your friend say, let\'s build a house with blocks. What will you make?', 'house', 'A house. A plan says what you will make, and this plan says a house.'], ['You and your friend say, let\'s play pizza shop! What will you make?', 'pizza', 'A pizza. In the pizza shop, you make the pizza, and your friend brings the plates.'], ['You ask your friend, can you pass me a block? What will your friend pass you?', 'block', 'A block. You asked for a block, so your friend passes you a block.']];
+// Since pass NZ (the lead's task, from EARMARKS A195's reads), in plain terms: each question's words name two of its pictures, the one
+// it asks for and one the plan or the talk gives another part, so a child chooses by what the question asks (what you make, what you
+// build with, what your friend brings, what you ask for), never by tapping the only picture the words name, as the pizza shop and the
+// block had been; the third picture is one the words never name. Each row: the question, the answer, the named wrong picture with why
+// it is not the answer, the pictures one of which stands third, and the explanation. A plate, not plates, since the rules test's echo
+// read matches a picture's name by its stem. The pizza stands third beside the house and the block, and the house or the block beside the
+// pizza, so each of the three is the answer to one row and a wrong picture in the other two, and no picture always tapped leans.
+// Since round one's lesson read of pass NZ (its item 14) the pizza row's explanation says a plate, as its question does, where it said the
+// plates (the lesson's own plural, which the question cannot say while the plate drawn is one and the echo read matches it by its stem).
+const P4_PLAN_WHAT = [
+  ['You and your friend say, let\'s build a house with blocks. What will you make?', 'house', 'block', 'is what you build with, not what you will make.', ['pizza'], 'A house. A plan says what you will make, and this plan says a house.'],
+  ['You and your friend play pizza shop. You make the pizza, and your friend brings a plate. What will you make?', 'pizza', 'plate', 'is what your friend brings, and you make the pizza.', ['house', 'block'], 'A pizza. In the pizza shop, you make the pizza, and your friend brings a plate.'],
+  ['You and your friend build a house with blocks. You ask, can you pass me a block? What will your friend pass you?', 'block', 'house', 'is what you build together, and you asked for a block.', ['pizza'], 'A block. You asked for a block, so your friend passes you a block.'],
+];
 // Two faces a young child can fairly take for each other, never set against each other in pre-K 4's face questions (p4-new-feeling-face).
 export const P4_NEAR_FACES = [['scared', 'embarrassed'], ['sad', 'embarrassed'], ['sad', 'worried'], ['scared', 'worried']];
 // One more moment for each of the six feelings, each a moment pre-K 4's feelings lessons or their questions name.
@@ -37170,9 +38195,10 @@ Object.assign(GENERATORS, {
   'p4-plan-together': (rng) => socialRow(pick(rng, P4_PLAN_TOGETHER), rng),
   // Play with a plan (pass MR, Q70): what the plan says you will make, by its picture, among two others. The block in the house
   // plan is what you build with (round two's lesson read: "The block is not what the words say." followed "with blocks").
+  // Since pass NZ (P4_PLAN_WHAT's note above): the answer, the picture the words also name, and one picture they never name.
   'p4-plan-what': (rng) => {
-    const [ask, a, explain] = pick(rng, P4_PLAN_WHAT); const others = shuffle(rng, ['house', 'pizza', 'block'].filter((x) => x !== a)).slice(0, 2); const choices = shuffle(rng, [a, ...others].map((x) => `icon:${x}`));
-    return { type: 'choice', story: null, prompt: ask, choices, answer: `icon:${a}`, explain, visual: null, explainVisual: null, whyNot: p3WhyNot(choices, `icon:${a}`, (t) => ({ name: p3PicName(t), why: a === 'house' && t === 'icon:block' ? 'is what you build with, not what you will make.' : 'is not what the words say.' })), alsoRight: [] };
+    const [ask, a, named, namedWhy, thirds, explain] = pick(rng, P4_PLAN_WHAT); const third = pick(rng, thirds); const choices = shuffle(rng, [a, named, third].map((x) => `icon:${x}`));
+    return { type: 'choice', story: null, prompt: ask, choices, answer: `icon:${a}`, explain, visual: null, explainVisual: null, whyNot: p3WhyNot(choices, `icon:${a}`, (t) => ({ name: p3PicName(t), why: t === `icon:${named}` ? namedWhy : 'is not what the words say.' })), alsoRight: [] };
   },
   'p4-friend-feels': (rng) => socialFace(pick(rng, P4_FRIEND_FEELS), rng),
   // A moment's feeling as a face, its wrong face dealt from the faces its row says the moment could not fairly bring (pass NY).
@@ -37216,18 +38242,23 @@ Object.assign(GENERATORS, {
   'p4-play-yesno': (rng) => socialYesNo(pick(rng, P4_PLAY_YESNO), rng),
   // Please and thank you in four everyday moments (pass JP), each explained with its reason. Each moment is said inside its
   // question (pass MH, Mikey: one conversational sentence), and each wrong word is told by what it does not do.
+  // Since pass NZ (the lead's task, from EARMARKS A181's reads), in plain terms: every question sets please against thank you, the
+  // lesson's own two words, so a child chooses by the moment, asking or being given something, which is when the lesson says each is
+  // said (lines 1 and 3). Until then the wrong word was a demand or nothing (Water now, Mine, Nothing), which no line of the lesson
+  // says, and please and thank you were never wrong, so a child who always tapped Please was right 75.5 percent of the time. Each
+  // wrong word's reason says what it is for, in the lesson's words, against the moment.
   'pk3-magic-word': (rng) => { const c = pick(rng, [
       // More moments to practice (pass LN), so a child who comes back meets new ones.
-      ['you would like some water', 'Please', 'Water now', 'We say please when we ask for something. It is the kind way to ask for water.', 'does not ask kindly, and please is the kind way to ask for water.'],
-      ['you want to hold the bunny', 'Please', 'Give it', 'We say please when we ask to hold something. It tells the other person we are asking kindly.', 'does not ask kindly, and please tells the other person you are asking kindly.'],
-      ['you want a turn with the ball', 'Please', 'Mine', 'We say please when we ask for a turn. It is the kind way to ask.', 'does not ask kindly, and please is the kind way to ask for a turn.'],
-      ['a friend helps you find your shoe', 'Thank you', 'Nothing', 'We say thank you when someone helps us. It shows we are glad.', 'does not show your friend you are glad, and thank you does.'],
-      ['Grandma reads you a story', 'Thank you', 'Nothing', 'We say thank you when someone does something nice for us. It shows we are glad.', 'does not show Grandma you are glad, and thank you does.'],
-      ['your teacher gives you a sticker', 'Thank you', 'Mine', 'We say thank you when someone gives us something. It shows we are glad.', 'does not thank your teacher, and thank you shows you are glad.'],
-      ['you want a cracker', 'Please', 'Give me', 'We say please when we ask. It is the kind way to ask for a cracker.', 'does not ask kindly, and please is the kind way to ask for a cracker.'],
-      ['you need help with your coat', 'Please', 'Do it now', 'We say please when we ask for help. It tells the other person we are asking kindly.', 'does not ask kindly, and please is the kind way to ask for help.'],
-      ['someone hands you a cracker', 'Thank you', 'Nothing', 'We say thank you when someone gives us something. It shows we are glad.', 'does not show you are glad, and thank you does.'],
-      ['a friend shares a toy with you', 'Thank you', 'Mine', 'We say thank you when someone shares with us. It shows we are glad.', 'does not thank your friend for sharing, and thank you shows you are glad.']]);
+      ['you would like some water', 'Please', 'Thank you', 'We say please when we ask for something. It is the kind way to ask for water.', 'is for when someone gives you something, and you are asking for water.'],
+      ['you want to hold the bunny', 'Please', 'Thank you', 'We say please when we ask to hold something. It tells the other person we are asking kindly.', 'is for when someone gives you something, and you are asking to hold the bunny.'],
+      ['you want a turn with the ball', 'Please', 'Thank you', 'We say please when we ask for a turn. It is the kind way to ask.', 'is for when someone gives you something, and you are asking for a turn.'],
+      ['a friend helps you find your shoe', 'Thank you', 'Please', 'We say thank you when someone helps us. It shows we are glad.', 'is the word for asking, and your friend helped you find your shoe.'],
+      ['Grandma reads you a story', 'Thank you', 'Please', 'We say thank you when someone does something nice for us. It shows we are glad.', 'is the word for asking, and Grandma read you a story.'],
+      ['your teacher gives you a sticker', 'Thank you', 'Please', 'We say thank you when someone gives us something. It shows we are glad.', 'is the word for asking, and your teacher gave you a sticker.'],
+      ['you want a cracker', 'Please', 'Thank you', 'We say please when we ask. It is the kind way to ask for a cracker.', 'is for when someone gives you something, and you are asking for a cracker.'],
+      ['you need help with your coat', 'Please', 'Thank you', 'We say please when we ask for help. It tells the other person we are asking kindly.', 'is for when someone helps you, and you are asking for help with your coat.'],
+      ['someone hands you a cracker', 'Thank you', 'Please', 'We say thank you when someone gives us something. It shows we are glad.', 'is the word for asking, and someone gave you a cracker.'],
+      ['a friend shares a toy with you', 'Thank you', 'Please', 'We say thank you when someone shares with us. It shows we are glad.', 'is the word for asking, and your friend shared a toy with you.']]);
     const choices = shuffle(rng, [c[1], c[2]]);
     return { type: 'choice', story: null, prompt: `What do you say when ${c[0]}?`, choices, answer: c[1], explain: c[3], visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, c[1], (w) => ({ name: `Saying ${w.toLowerCase()}`, why: c[4] })),
@@ -37503,8 +38534,10 @@ Object.assign(GENERATORS, {
   },
   'ck-why-rule': (rng) => { const c = pick(rng, CIV_RULE_WHYS); const others = CIV_RULE_WHYS.filter((x) => x !== c).map((x) => x[1]);
     return { type: 'choice', story: null, prompt: c[0], choices: shuffle(rng, [c[1], ...others]), answer: c[1], explain: `We ${c[0].replace(/^Why do we /, '').replace(/\?$/, '')} ${c[1].charAt(0).toLowerCase() + c[1].slice(1)}.`, visual: null, explainVisual: null }; },
+  // The job a question asks is also the job its explanation tells (saysFirstOf and asksFirstOf, the round's one-way key, read both ways
+  // here since the helper scene question carries the same job), so a later question that asks it again is drawn again (pass NZ).
   'ck-which-helper': (rng) => { const c = pick(rng, CIV_HELPERS); const choices = helperChoices(rng, c[1], c[0]);
-    return { type: 'choice', story: null, prompt: c[0], choices, answer: c[1], explain: CIV_HELPER_WHY[c[1]], visual: null, explainVisual: null,
+    return { type: 'choice', story: null, prompt: c[0], choices, answer: c[1], explain: CIV_HELPER_WHY[c[1]], visual: null, explainVisual: null, asksFirstOf: [c[2]], saysFirstOf: [c[2]],
       whyNot: p3WhyNot(choices, c[1], (h) => ({ name: fsHelperName(h), why: fsHelperWhy(h) })), alsoRight: CIV_TOOL_WHY[c[1]] ? [CIV_TOOL_WHY[c[1]]] : [] }; },
   // One sentence (EARMARKS L11, pass ML): What is the good choice when someone is talking?
   'ck-good-choice': (rng) => { const c = pick(rng, CIV_GOOD_CHOICES); const choices = shuffle(rng, [c[1], c[2]]);
@@ -39241,37 +40274,49 @@ Object.assign(GENERATORS, {
   'pk3-tap-littlest': (rng) => { const sh = pick(rng, ['circle', 'square', 'triangle']); const choices = shuffle(rng, ['big', 'medium', 'small'].map((s) => `shape:${sh}:${s}`)); const answer = `shape:${sh}:small`;
     return { type: 'choice', story: null, prompt: 'Tap the littlest one.', choices, answer, explain: `That is the littlest ${sh}. It takes up the least room.`, visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, answer, (t) => ({ name: p3SizeName(t), why: t.endsWith(':medium') ? 'is bigger than the little one, which takes up the least room.' : 'takes up the most room, so it is the biggest, not the littlest.' })), alsoRight: [P3_BEARS] }; },
+  // Yellow and green: one of three shapes alike but for color. Since pass NZ's round one (its lesson read L2) the explanation and each
+  // wrong one's name say its color alone ("This one is green, like the grass.", "The blue one"), since the lesson names a circle and
+  // never the squares and triangles drawn here, and its further examples are its own two colors' (ygColorMore).
   'p3-tap-colour-item': (rng) => { const color = pick(rng, ['red', 'blue', 'yellow', 'green']); const sh = pick(rng, ['circle', 'square', 'triangle']);
     const others = shuffle(rng, ['red', 'blue', 'yellow', 'green'].filter((c) => c !== color)).slice(0, 2);
     const choices = shuffle(rng, [color, ...others].map((c) => `item:${sh}-${c}`)); const answer = `item:${sh}-${color}`;
-    return { type: 'choice', story: null, prompt: `Tap the ${color} one.`, choices, answer, explain: `This is the ${color} ${sh}, ${color} ${EARLY_COLOR_LIKE[color]}.`, visual: null, explainVisual: null,
-      whyNot: p3WhyNot(choices, answer, (t) => ({ name: p3ItemName(t), why: `is ${p3ColorNot(p3Item(t).colour, color)}.` })), alsoRight: [P3_COLOR_MORE[color]] }; },
+    return { type: 'choice', story: null, prompt: `Tap the ${color} one.`, choices, answer, explain: `This one is ${color}, ${EARLY_COLOR_LIKE[color]}.`, visual: null, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (t) => ({ name: `The ${p3Item(t).colour} one`, why: `is ${p3ColorNot(p3Item(t).colour, color)}.` })), alsoRight: ygColorMore(color) }; },
 });
 
 // Listen and Point (pass LS): the sound an animal makes, asked the other way round, so the bank holds twice as much.
 // Pass MB (the lesson brief): two sounds one after another, which came first and which second (the Head Start progression for
-// three-year-olds, P-MATH 4), and two heard at once, told apart by listening closely. Answers come from the one sound table.
+// three-year-olds, P-MATH 4), and, since pass NZ, which animal of two was heard among the two sounds (until then two said to come at
+// once, which the voice never plays). Answers come from the one sound table.
 Object.assign(GENERATORS, {
   'p3-animal-order': (rng) => {
     const [a, sa] = pick(rng, P3_ANIMAL_SOUNDS); const [b, sb] = pick(rng, P3_ANIMAL_SOUNDS.filter((x) => x[0] !== a)); const second = rng() < 0.5; const [want, ws] = second ? [b, sb] : [a, sa]; const word = second ? 'second' : 'first';
     const choices = shuffle(rng, ['pic:' + a, 'pic:' + b]);
-    // The other animal by its sound and when that sound came (pass MH); one more order with two other animals, never the bear.
+    // The other animal by its sound and when that sound came (pass MH); one more order with two other animals, never the bear. Since
+    // pass NZ's round one (its lesson read L2) in the lesson's own words, "You heard the cat first, because the cat says meow." (its
+    // ninth line), where "came" and "before" were words no line says.
     const [[c, sc], [d, sd]] = P3_ANIMAL_SOUNDS.filter((x) => ![a, b, 'bear'].includes(x[0]));
     return { type: 'choice', story: ['Listen. ', capFirst(sa), ', then ', sb, '.'].join(''), prompt: `Which animal did you hear ${word}?`, choices, answer: 'pic:' + want,
-      explain: [capFirst(ws), ' came ', word, ', and the ', want, ' says ', ws, '.'].join(''), visual: null, explainVisual: { kind: 'pic', name: want },
-      whyNot: p3WhyNot(choices, 'pic:' + want, (t) => { const s2 = P3_SAYS[p3PicWord(t)]; return { name: p3PicName(t), why: second ? `says ${s2}, and ${s2} came first, before ${sb}.` : `says ${s2}, and ${s2} came second, after ${sa}.` }; }),
-      alsoRight: [`If you hear ${sc}, then ${sd}, the ${c} came first and the ${d} came second.`] };
+      explain: `You heard the ${want} ${word}, because the ${want} says ${ws}.`, visual: null, explainVisual: { kind: 'pic', name: want },
+      whyNot: p3WhyNot(choices, 'pic:' + want, (t) => { const s2 = P3_SAYS[p3PicWord(t)]; return { name: p3PicName(t), why: second ? `says ${s2}, and you heard ${s2} first, not second.` : `says ${s2}, and you heard ${s2} second, not first.` }; }),
+      alsoRight: [`If you hear ${sc}, then ${sd}, you hear the ${c} first and the ${d} second.`] };
   },
+  // Since pass NZ (EARMARKS A181) the child must listen. The device's voice says one thing at a time, so the two sounds come one after
+  // another, and the story says so where it had said "at the same time"; and the question asks which animal the child heard, beside one
+  // it did not hear, where "Tap the one that says quack." had answered itself by the sound it named (100 percent for a child who heard
+  // only the question). Each of the five animals is heard, and shown, as often as it is not; the other animal heard is a More right answer.
   'p3-two-at-once': (rng) => {
-    // "Two animals are near": never a bear beside a three-year-old (the second read), so the bear's growl is asked the other ways.
+    // "Two animals are near": never a bear beside a three-year-old (the second read), so the bear's growl is asked the other ways; nor is
+    // the bear the animal not heard, which would make it the wrong choice every time it showed.
     const near = P3_ANIMAL_SOUNDS.filter((x) => x[0] !== 'bear');
-    const [a, sa] = pick(rng, near); const [b, sb] = pick(rng, near.filter((x) => x[0] !== a)); const [want, ws] = rng() < 0.5 ? [a, sa] : [b, sb];
-    const choices = shuffle(rng, ['pic:' + a, 'pic:' + b]);
-    return { type: 'choice', story: ['Two animals are near. You hear ', sa, ' and ', sb, ' at the same time.'].join(''), prompt: `Tap the one that says ${ws}.`, choices, answer: 'pic:' + want,
-      explain: ['The ', want, ' says ', ws, '. Listening closely tells the two sounds apart.'].join(''), visual: null, explainVisual: { kind: 'pic', name: want },
-      // The other animal by the other sound heard (pass MH), and the lesson's farm, where two sounds come at once.
-      whyNot: p3WhyNot(choices, 'pic:' + want, (t) => ({ name: p3PicName(t), why: `says ${P3_SAYS[p3PicWord(t)]}, the other sound you heard, not ${ws}.` })),
-      alsoRight: ['On a farm you might hear a duck quack and a dog woof at the same time.'] };
+    const [a, sa] = pick(rng, near); const [b, sb] = pick(rng, near.filter((x) => x[0] !== a)); const [want, ws, other, os] = rng() < 0.5 ? [a, sa, b, sb] : [b, sb, a, sa];
+    const [x, xs] = pick(rng, near.filter((y) => y[0] !== a && y[0] !== b));
+    const choices = shuffle(rng, ['pic:' + want, 'pic:' + x]);
+    return { type: 'choice', story: ['Two animals are near. You hear ', sa, ' and ', sb, ', one after another.'].join(''), prompt: 'Which animal did you hear?', choices, answer: 'pic:' + want,
+      explain: ['The ', want, ' says ', ws, ', and you heard ', ws, ', so the ', want, ' is near.'].join(''), visual: null, explainVisual: { kind: 'pic', name: want },
+      // The animal not heard by its own sound, which the child did not hear (pass MH, in the lesson's last line's words).
+      whyNot: p3WhyNot(choices, 'pic:' + want, () => ({ name: p3PicName('pic:' + x), why: `says ${xs}, and you did not hear ${xs}.` })),
+      alsoRight: [`You heard the ${other} too, because the ${other} says ${os}.`] };
   },
   'p3-animal-says': (rng) => { const [animal, sound] = pick(rng, P3_ANIMAL_SOUNDS); const [, other] = pick(rng, P3_ANIMAL_SOUNDS.filter((x) => x[0] !== animal)); const choices = shuffle(rng, [sound, other]);
     // The other sound by the animal that makes it (pass MH), and the lesson's hearing line, never with a bear near.
@@ -40615,6 +41660,483 @@ Object.assign(GENERATORS, {
   },
 });
 
+// ---------- Pass OA, engineer B: trying again and staying with it, at both ages (PK3 and PK4 I.A.4, I.B.3.a and I.B.3.b) ----------
+// In plain terms: the question banks of four read-aloud lessons, Try again and One thing at a time for pre-K 3 and When it is hard and
+// Stay with it for pre-K 4. Every question asks about a story character whose choice the lesson's own lines state (Bear, Rabbit, Owl,
+// Duck, Fox, Cat and Frog), never about the child, so nothing a child feels or chooses is ever scored or stored. Each bank is balanced
+// by its rows: every right answer is the wrong choice of another question, and each yes or no bank answers Yes about half the time, so
+// a child who taps one choice by habit is right about as often as chance. Each row says only what the lesson's lines say, so every
+// answer is said before it is asked, and a grown-up who helps gives a hint and never does the job (the lead's note on persistence).
+// Since pass OA's fix round (round one's lesson reads, LO MF1 and LF SC4): no row gives a character a moment another bank of its lesson
+// says that character did not have (Duck colored a picture in one bank and was marked wrong for coloring in another; Cat's mouth was
+// wiggly in one and Fox was the only worried one in another), so a bank keeps to the story its lines tell.
+// Since the fix round too (LF SC1 and the code read's SC9): each row ends with its keys, k: and the moments of the stories it names
+// (in its setup, its question and its explanation), which every question carries as saysFirstOf, and a question whose answer is a
+// picture (who did it, which thing, what comes first) as asksFirstOf too: buildAttempt's one-way echo rule (pass NB) draws such a
+// question again when an earlier question of the round has said its moment, so a round never asks one moment twice, and a who question
+// never comes after a question that names its moment (Who asked a teacher for help? after Who did Rabbit ask for help?). One way, since
+// keys read both ways (aboutWords) crowded out of a round the rows of one answer whose moments other banks name, so a bank's answers
+// leaned in rounds (the first build of this fix: Bear's and Rabbit's mad and sad rows crowded out, and the happy face right 64.7
+// percent of the time in triple doses); a bank that only says a moment is never drawn again for it. A key is a word of this block
+// alone, read by the echo rule, and never shown or said. A yes or no about what a word means carries its word's key (def-first,
+// def-break), which no picture question asks, so the rule never draws a question again for it; it names the question's topic, since
+// every question carries a key.
+const oaRow = (row) => { const last = row[row.length - 1]; return typeof last === 'string' && last.startsWith('k:') ? { body: row.slice(0, -1), keys: last.slice(2).split(' ') } : { body: row, keys: [] }; };
+
+// A face question about a character: the row's setup says the face's sign in the lesson's words, and the face with that sign is the
+// answer. A row may name its one wrong face (pre-K 3 never sets mad beside sad, since a fallen tower can fairly bring either); a row
+// with none is asked with every face of the bank (pre-K 4's mad, happy and worried, whose signs a child can tell apart).
+function oaFeel(rng, rows, faces) {
+  const { body: [story, who, f, says, wrong], keys } = oaRow(pick(rng, rows));
+  const choices = shuffle(rng, [f, ...(wrong ? [wrong] : faces.filter((x) => x !== f))].map((x) => `face:${x}`));
+  return { type: 'choice', story, prompt: `How does ${who} feel?`, choices, answer: `face:${f}`, explain: `${capFirst(f)}. ${capFirst(says)}, so ${who} feels ${f}.`, visual: null, explainVisual: null,
+    whyNot: p3WhyNot(choices, `face:${f}`, (t) => ({ name: p3FaceName(t), why: `has ${P3_FACE_SIGN[t.slice(5)]}, but ${says}.` })), alsoRight: [], saysFirstOf: keys };
+}
+// Which character did it: the lesson's two characters are always the two choices, and each row names the one its lines say did it.
+// The reason after a tap on the other character answers the question asked, in the lesson's words (Cat did not throw a ball.), and
+// names no other moment of the stories, since a reason is heard as a later question's setup too (round one's lesson reads, LO MF1).
+function oaWho(rng, rows, pair) {
+  const { body: [prompt, who, explain, whyOther], keys } = oaRow(pick(rng, rows)); const other = pair.find((p) => p !== who);
+  const choices = shuffle(rng, pair.map((p) => `pic:${p}`));
+  return { type: 'choice', story: null, prompt, choices, answer: `pic:${who}`, explain, visual: null, explainVisual: null,
+    whyNot: { [`pic:${other}`]: { name: capFirst(other), why: whyOther } }, alsoRight: [], saysFirstOf: keys, asksFirstOf: keys };
+}
+// Which thing in the stories: two of the lesson's own drawings, each the answer of one row and the wrong choice of another. A row's
+// wrong choice that is a character is drawn as that character (pic), every other as a thing (icon). Since the fix round a thing the
+// lines say in the plural is drawn so and named so (OA_MANY: Owl's crayons, three crayons, "The crayons are what Owl colored with."),
+// where the one red crayon and "The crayon is" had stood for her crayons (LF SC6, the code read's SC1).
+const OA_ANIMALS = new Set(['bear', 'rabbit', 'owl', 'duck', 'fox', 'cat', 'frog']);
+const OA_MANY = { 'crayon~many': 'crayons' };
+const oaTok = (x) => (OA_ANIMALS.has(x) ? `pic:${x}` : `icon:${x}`);
+const oaThing = (x) => (OA_ANIMALS.has(x) ? capFirst(x) : OA_MANY[x] ? `The ${OA_MANY[x]}` : p3PicName(`icon:${x}`));
+// A reason's verb agrees with its thing: "The crayons are", "The ball is" (a row writes is, and are takes its place for a thing in OA_MANY).
+const oaAgree = (x, why) => (OA_MANY[x] ? why.replace(/^is\b/, 'are').replace(/^comes\b/, 'come').replace(/^was\b/, 'were') : why);
+function oaPic(rng, rows) {
+  const { body: [prompt, right, wrong, explain, whyWrong], keys } = oaRow(pick(rng, rows));
+  const choices = shuffle(rng, [oaTok(right), oaTok(wrong)]);
+  return { type: 'choice', story: null, prompt, choices, answer: oaTok(right), explain, visual: null, explainVisual: null,
+    whyNot: { [oaTok(wrong)]: { name: oaThing(wrong), why: oaAgree(wrong, whyWrong) } }, alsoRight: [], saysFirstOf: keys, asksFirstOf: keys };
+}
+// What a character is doing, by the lesson's own names for each way (trying again, trying another way, asking for help and the rest):
+// a row's setup says what the character does, the question is always What is that called? (a prompt that named the character split
+// each bank into lopsided halves a child who heard only the question could use, the blind read's finding), and its wrong choices are only names that do not fit that moment (never trying again
+// beside trying another way, which a child could fairly call both), each explained by what that name means.
+function oaName(rng, rows, meaning, many) {
+  const { body: [story, , answer, why, wrongs], keys } = oaRow(pick(rng, rows)); const wrong = shuffle(rng, wrongs).slice(0, many - 1);
+  const choices = shuffle(rng, [answer, ...wrong]);
+  return { type: 'choice', story, prompt: 'What is that called?', choices, answer, explain: `${answer}. ${why}`, visual: null, explainVisual: null,
+    whyNot: Object.fromEntries(wrong.map((w) => [w, { name: w, why: meaning[w] }])), alsoRight: [], saysFirstOf: keys };
+}
+// A yes or no about the lesson's lines; a row may carry a setup line of its own before its question.
+function oaYesNo(rng, rows) {
+  const { body, keys } = oaRow(pick(rng, rows)); const [story, prompt, answer, explain, why] = body.length === 5 ? body : [null, ...body]; const choices = yesNo(rng); const wrong = answer === 'Yes' ? 'No' : 'Yes';
+  return { type: 'choice', story, prompt, choices, answer, explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [], saysFirstOf: keys };
+}
+
+// Try again (pre-K 3): the face for each moment of Bear's and Rabbit's stories, by the sign each line says. Six happy rows beside three
+// mad and three sad, since happy is the wrong face of every mad and sad row: so each face is right as often as it is wrong.
+const TA3_FEEL = [
+  ['Bear\'s tower falls down, and his eyebrows squeeze down.', 'Bear', 'mad', 'Bear\'s eyebrows squeeze down', 'happy', 'k:bear-mad bear-fall'],
+  ['The tower falls down again, and Bear\'s eyebrows squeeze down.', 'Bear', 'mad', 'Bear\'s eyebrows squeeze down', 'happy', 'k:bear-mad bear-fall'],
+  ['The blocks tumble onto the rug, and Bear\'s eyebrows squeeze down.', 'Bear', 'mad', 'Bear\'s eyebrows squeeze down', 'happy', 'k:bear-mad bear-fall'],
+  ['Rabbit\'s zipper will not zip, and a tear rolls out.', 'Rabbit', 'sad', 'a tear rolls out', 'happy', 'k:rabbit-sad rabbit-hard'],
+  ['Rabbit tries and tries, and a tear rolls out.', 'Rabbit', 'sad', 'a tear rolls out', 'happy', 'k:rabbit-sad'],
+  ['Rabbit\'s coat is still not zipped, and a tear rolls out.', 'Rabbit', 'sad', 'a tear rolls out', 'happy', 'k:rabbit-sad rabbit-hard rabbit-zipped'],
+  ['Bear\'s tower stands up tall, and he smiles a big smile.', 'Bear', 'happy', 'Bear smiles a big smile', 'mad', 'k:bear-happy'],
+  ['Bear put the big blocks at the bottom, and now he smiles a big smile.', 'Bear', 'happy', 'Bear smiles a big smile', 'mad', 'k:bear-happy bear-another'],
+  ['Bear kept trying, and now he smiles a big smile.', 'Bear', 'happy', 'Bear smiles a big smile', 'mad', 'k:bear-happy'],
+  ['Rabbit zipped up her coat, and she smiles a big smile.', 'Rabbit', 'happy', 'Rabbit smiles a big smile', 'sad', 'k:rabbit-happy rabbit-zipped'],
+  ['Zip! Rabbit\'s coat is zipped, and she smiles a big smile.', 'Rabbit', 'happy', 'Rabbit smiles a big smile', 'sad', 'k:rabbit-happy rabbit-zipped'],
+  ['Rabbit tried again, and now she smiles a big smile.', 'Rabbit', 'happy', 'Rabbit smiles a big smile', 'sad', 'k:rabbit-happy'],
+];
+// Try again: the lesson's names for its ways, and what each means, said as the lines say them.
+const TA3_MEANS = {
+  'Trying again': 'means trying one more time.',
+  'Trying another way': 'means trying a new way, when one way does not work.',
+  'Asking for help': 'means asking someone to help you.',
+  'Taking a slow breath': 'means pretending to smell a flower, and to blow out a candle.',
+  'Trying something new': 'means trying something you have never done before.',
+};
+// Try again: what Bear or Rabbit is doing, ten moments of the stories in five mirrored pairs: each row that sets one name against another
+// has a twin that sets them the other way round, so no name can be right more often than it is the wrong choice beside the same name
+// (the blind read's question-only child, who compares the two names shown, read 60.8 percent before the pairs were mirrored). A row
+// never sets trying another way beside trying again or asking for help, which a child could fairly call by either name.
+const TA3_NAME = [
+  ['Bear has never built a tall tower, and now he tries it.', 'Bear', 'Trying something new', 'Bear has never built a tall tower before, so it is new for him.', ['Trying again'], 'k:bear-build'],
+  ['Bear puts the blocks up one more time.', 'Bear', 'Trying again', 'Bear tries one more time, and that is trying again.', ['Trying something new'], 'k:bear-again'],
+  ['Bear has never built a tall tower before, and this is his very first time.', 'Bear', 'Trying something new', 'This is Bear\'s first time, so it is something new for him.', ['Asking for help'], 'k:bear-build'],
+  ['Rabbit\'s zipper is hard, so she says to her teacher, will you show me?', 'Rabbit', 'Asking for help', 'Rabbit goes to her teacher, and that is asking for help.', ['Trying something new'], 'k:rabbit-help rabbit-hard'],
+  ['Rabbit zips her coat one more time.', 'Rabbit', 'Trying again', 'Rabbit tries one more time, and that is trying again.', ['Asking for help'], 'k:rabbit-again rabbit-zipped'],
+  ['Rabbit says to her teacher, can you show me how, please?', 'Rabbit', 'Asking for help', 'Rabbit asks her teacher to help her with the zipper.', ['Trying again'], 'k:rabbit-help'],
+  ['This time, Bear puts the big blocks at the bottom.', 'Bear', 'Trying another way', 'Bear puts the big blocks at the bottom, a new way, and that is trying another way.', ['Taking a slow breath'], 'k:bear-another'],
+  ['Bear pretends to smell a flower, and to blow out a candle.', 'Bear', 'Taking a slow breath', 'Bear breathes in slowly and out slowly, and that is a slow breath.', ['Trying another way'], 'k:bear-breath'],
+  ['This time, Rabbit holds the bottom of the zipper still, and pulls up slowly.', 'Rabbit', 'Trying another way', 'Her teacher said, try another way, and Rabbit zips it a new way.', ['Taking a slow breath'], 'k:rabbit-another'],
+  ['Bear smells a pretend flower, and then he blows out a pretend candle.', 'Bear', 'Taking a slow breath', 'Bear breathes in and out slowly, and that is a slow breath.', ['Trying another way'], 'k:bear-breath'],
+];
+// Try again: who did it, Bear or Rabbit, five rows each, as the stories' lines tell it. Each explanation names only its own moment,
+// and each reason answers its own question (Bear did not zip a coat.).
+const TA3_WHO = [
+  ['Whose tower fell down on the very first try?', 'bear', 'Bear. On his very first try, his tower fell down.', 'did not build a tower.', 'k:bear-fall'],
+  ['Who had never built a tall tower before?', 'bear', 'Bear. It was something new for him.', 'did not build a tower.', 'k:bear-build'],
+  ['Who took a slow breath, smelling a flower and blowing out a candle?', 'bear', 'Bear. He pretended to smell a flower and to blow out a candle.', 'did not take the slow breath.', 'k:bear-breath'],
+  ['Who put the big blocks at the bottom?', 'bear', 'Bear. He tried another way, and his tower stood up tall.', 'did not build a tower.', 'k:bear-another'],
+  ['Who felt mad, with eyebrows that squeeze down?', 'bear', 'Bear. His eyebrows squeezed down, and he felt mad.', 'did not feel mad.', 'k:bear-mad'],
+  ['Whose zipper was hard to zip?', 'rabbit', 'Rabbit. Her zipper was hard, and it would not zip.', 'did not zip a coat.', 'k:rabbit-hard'],
+  ['Who asked a teacher for help?', 'rabbit', 'Rabbit. She asked her teacher, can you help me, please?', 'did not ask a teacher for help.', 'k:rabbit-help'],
+  ['Who held the bottom of the zipper still?', 'rabbit', 'Rabbit. Her teacher said how, and Rabbit held the bottom of the zipper still.', 'did not zip a coat.', 'k:rabbit-another'],
+  ['Who felt sad, with a tear rolling out?', 'rabbit', 'Rabbit. A tear rolled out, and she felt sad.', 'did not feel sad.', 'k:rabbit-sad'],
+  ['Who zipped up a coat?', 'rabbit', 'Rabbit. She tried again, and she zipped up her coat.', 'did not zip a coat.', 'k:rabbit-zipped'],
+];
+// Try again: the things of the stories, each drawing the answer of one row and the wrong choice of another. The coat is drawn zipped
+// (coat~zipped, the fix round: the coat with buttons stood for a coat Rabbit zipped, LF MF5). Each mirrored pair carries both its
+// moments, since each row's reason names the other's.
+const TA3_PIC = [
+  ['What stood up tall, with the big blocks at the bottom?', 'tower~sizes', 'coat~zipped', 'The tower. With the big blocks at the bottom, it stood up tall.', 'is what Rabbit zipped up.', 'k:bear-another rabbit-zipped'],
+  ['What did Rabbit zip up?', 'coat~zipped', 'tower~sizes', 'The coat. Rabbit zipped up her coat.', 'is what stood up tall.', 'k:rabbit-zipped bear-another'],
+  ['As Bear breathed in slowly, what did he pretend to smell?', 'flower', 'candle', 'The flower. Bear pretended to smell a flower as he breathed in.', 'is what Bear pretended to blow out.', 'k:bear-breath'],
+  ['As Bear breathed out slowly, what did he pretend to blow out?', 'candle', 'flower', 'The candle. Bear pretended to blow out a candle as he breathed out.', 'is what Bear pretended to smell.', 'k:bear-breath'],
+  ['What was hard for Rabbit to zip?', 'zipper', 'block', 'The zipper. It was hard to zip.', 'is what Bear built his tower with.', 'k:rabbit-hard bear-fall'],
+  ['What tumbled onto the rug when the tower fell?', 'block', 'zipper', 'The blocks. The tower fell down, and the blocks tumbled onto the rug.', 'was on Rabbit\'s coat, not in the tower.', 'k:bear-fall rabbit-hard'],
+  ['Who did Rabbit ask for help?', 'teacher', 'bear', 'The teacher. Rabbit asked her teacher, can you help me, please?', 'did not help Rabbit.', 'k:rabbit-help'],
+  ['Who tried another way with the blocks?', 'bear', 'teacher', 'Bear. He put the big blocks at the bottom.', 'did not build a tower.', 'k:bear-another'],
+];
+// Try again: yes or no about the lines, seven Yes and six No, each answered from what the lesson says and asked without can you.
+const TA3_YESNO = [
+  ['Bear\'s tower fell down. Is it okay for Bear to feel mad?', 'Yes', 'Yes. It is okay to feel mad when something is hard.', 'would mean Bear should not feel mad, but feeling mad is okay.', 'k:bear-mad bear-fall'],
+  ['Rabbit\'s zipper would not zip. Is it okay for Rabbit to feel sad?', 'Yes', 'Yes. Rabbit felt sad, and a tear rolled out, and that is okay.', 'would mean Rabbit should not feel sad, but feeling sad is okay.', 'k:rabbit-sad rabbit-hard'],
+  ['Does trying again mean you try one more time?', 'Yes', 'Yes. Trying again means you try one more time.', 'would mean trying again is not one more try, but it is.', 'k:def-again'],
+  ['Is asking for help a smart thing to do?', 'Yes', 'Yes. Asking for help is a smart thing to do.', 'would mean asking for help is not smart, but it is.', 'k:smart'],
+  ['Did the tower stand up tall when Bear put the big blocks at the bottom?', 'Yes', 'Yes. With the big blocks at the bottom, the tower stood up tall.', 'would mean the tower fell, but it stood up tall.', 'k:bear-another'],
+  ['When her teacher said how, did Rabbit zip up her coat?', 'Yes', 'Yes. Rabbit tried again, and she zipped up her coat.', 'would mean Rabbit did not zip it, but she did.', 'k:rabbit-zipped rabbit-another'],
+  ['When a try does not work, is that okay?', 'Yes', 'Yes. Sometimes a try does not work, and that is okay.', 'would mean a try that does not work is not okay, but it is okay.', 'k:try-works'],
+  ['Does every try work?', 'No', 'No. Sometimes a try does not work, and that is okay.', 'would mean every try works, but sometimes a try does not work.', 'k:try-works'],
+  ['Did Rabbit\'s teacher zip up the coat for her?', 'No', 'No. Her teacher said how, and then Rabbit zipped it herself.', 'would mean her teacher zipped it, but Rabbit zipped her own coat.', 'k:rabbit-zipped'],
+  ['Did Bear\'s tower stand up tall the very first time?', 'No', 'No. It fell down, so Bear tried again.', 'would mean the tower stood up the first time, but it fell down.', 'k:bear-fall'],
+  ['Did Bear put the little blocks at the bottom?', 'No', 'No. Bear put the big blocks at the bottom, and the little blocks on top.', 'would mean the little blocks went at the bottom, but the big ones did.', 'k:bear-another'],
+  // Asked plainly since the fix round (LO SC9: "Is something you have done before something new?" was a hard sentence for a three-year-old).
+  ['Does new mean you have done it before?', 'No', 'No. Something new is something you have never done before.', 'would mean new is something you have done before, but new means never done before.', 'k:def-new'],
+  ['Did Rabbit\'s zipper zip on the very first try?', 'No', 'No. It was hard, and it would not zip.', 'would mean the zipper zipped right away, but it was hard.', 'k:rabbit-hard'],
+];
+
+// One thing at a time (pre-K 3): one thing at a time, or two things at once, four rows of each, all Owl's, from her lines (since the fix
+// round: Duck's two things at once, a picture colored or a ball rolled while her teacher read, set a way some children listen against
+// "Children listen in different ways", and gave Duck a moment the who bank called wrong, LO MF1 and MF3, LF SC4; and "Duck sits in her
+// spot, and she listens to her teacher." was two acts by the bank's own words). Two things at once is Owl's trying to do her picture
+// and the ball together, at the same time or back and forth, as the lines show both and call both two things at once.
+const OT3_MEANS = { 'One thing at a time': 'means doing just one thing, until it is done.', 'Two things at once': 'means trying to do two things together.' };
+const OT3_ONE = [
+  ['Owl colors her picture, and only her picture.', 'Owl', 'One thing at a time', 'Owl does just her picture, one thing at a time.', 'k:owl-color'],
+  ['Owl puts the ball in the box, and then she colors.', 'Owl', 'One thing at a time', 'Owl puts the ball away first, and then she colors.', 'k:one-box owl-ball'],
+  ['Owl looks back at her picture, and she keeps coloring.', 'Owl', 'One thing at a time', 'Owl keeps coloring her picture, one thing at a time.', 'k:one-back'],
+  ['Owl colors the last part, and her picture is done.', 'Owl', 'One thing at a time', 'Owl stays with her picture until it is done.', 'k:one-done'],
+  ['Owl colors and plays with the ball, both at the same time.', 'Owl', 'Two things at once', 'Owl tries to color and play at the same time.', 'k:owl-both owl-ball'],
+  ['Owl colors a little, then rolls the ball, then colors a little more.', 'Owl', 'Two things at once', 'Owl colors, then rolls the ball, then colors, so her picture does not get done.', 'k:owl-switch owl-ball'],
+  ['Owl wants to color her picture and roll the ball, both at the same time.', 'Owl', 'Two things at once', 'Owl tries to do her picture and the ball together.', 'k:owl-both owl-ball'],
+  ['Owl rolls the ball, then colors a little, then rolls the ball a little more.', 'Owl', 'Two things at once', 'Owl rolls the ball, then colors, then rolls the ball, so her picture does not get done.', 'k:owl-switch owl-ball'],
+];
+// One thing at a time: what comes first and what comes after, for Owl's words and the lesson's first and then pairs, each pair both
+// ways round (Owl's crayons and ball by First the ball, then the crayons), so each thing is first as often as it comes after. A pair and
+// its twin share their key.
+const OT3_FIRST = [
+  ['Owl says, first I color with my crayons, then I play with the ball.', 'crayon~many', 'ball', 'The crayons. First means before, so Owl colors first.', 'The ball. Then means after, so Owl plays with the ball after she colors.', 'k:owl-first'],
+  ['First the book, then the slide.', 'book', 'slide', 'The book. First means before, so the book comes first.', 'The slide. Then means after, so the slide comes after the book.', 'k:pair-book-slide'],
+  ['First the slide, then the book.', 'slide', 'book', 'The slide. First means before, so the slide comes first.', 'The book. Then means after, so the book comes after the slide.', 'k:pair-book-slide'],
+  ['First your coat, then the ball.', 'coat', 'ball', 'The coat. First means before, so the coat comes first.', 'The ball. Then means after, so the ball comes after the coat.', 'k:pair-coat-ball'],
+  ['First the ball, then your coat.', 'ball', 'coat', 'The ball. First means before, so the ball comes first.', 'The coat. Then means after, so the coat comes after the ball.', 'k:pair-coat-ball'],
+  ['First the crayons, then the book.', 'crayon~many', 'book', 'The crayons. First means before, so the crayons come first.', 'The book. Then means after, so the book comes after the crayons.', 'k:pair-crayons-book'],
+  ['First the book, then the crayons.', 'book', 'crayon~many', 'The book. First means before, so the book comes first.', 'The crayons. Then means after, so the crayons come after the book.', 'k:pair-crayons-book'],
+  ['First the ball, then the crayons.', 'ball', 'crayon~many', 'The ball. First means before, so the ball comes first.', 'The crayons. Then means after, so the crayons come after the ball.', 'k:pair-crayons-ball'],
+];
+// One thing at a time: who did it, Owl or Duck, five rows each. Each reason answers its own question (Duck did not color a picture.,
+// Owl was not at story time.), where every one had said "was at story time, not coloring" (LO MF1).
+const OT3_WHO = [
+  ['Who kept her crayons, because she needed them?', 'owl', 'Owl. She needed her crayons for her picture.', 'did not color a picture.', 'k:owl-keep'],
+  ['Who put the ball in the box for now?', 'owl', 'Owl. She put the ball away, so it would not pull her away.', 'did not put a ball in the box.', 'k:owl-box'],
+  ['Who said, first I color, then I play with the ball?', 'owl', 'Owl. First she colored, and then she played with the ball.', 'did not color a picture.', 'k:owl-first'],
+  ['Who looked back at her picture and kept coloring?', 'owl', 'Owl. When she thought about the ball, she looked back at her picture.', 'did not color a picture.', 'k:owl-back'],
+  ['Who smiled a big smile when her picture was done?', 'owl', 'Owl. Her picture was done, and she smiled a big smile.', 'did not color a picture.', 'k:owl-done'],
+  ['Who sat in her spot at story time?', 'duck', 'Duck. She sat in her spot and listened.', 'was not at story time.', 'k:duck-spot'],
+  ['Who turned toward the teacher at story time?', 'duck', 'Duck. She turned toward her teacher, so her teacher knew she was listening.', 'was not at story time.', 'k:duck-toward'],
+  ['Who kept a quiet mouth and waited for a turn to talk?', 'duck', 'Duck. She waited for her turn to talk.', 'was not at story time.', 'k:duck-quiet'],
+  ['Who listened until the story was done?', 'duck', 'Duck. She listened until the story was done.', 'was not at story time.', 'k:duck-until'],
+  ['Who kept her hands to herself at story time?', 'duck', 'Duck. She kept her hands to herself at story time.', 'was not at story time.', 'k:duck-hands'],
+];
+// One thing at a time: the things of the two stories, each drawing the answer of one row and the wrong choice of another. Owl's crayons
+// are drawn as crayons (crayon~many); "What did Owl keep, because she needed it?" had told the ball from the crayons by its it, so the
+// question now asks what she kept so she could color.
+const OT3_PIC = [
+  ['What did Owl color with?', 'crayon~many', 'ball', 'The crayons. Owl colored her picture with her crayons.', 'is what rolled by.', 'k:owl-color owl-ball'],
+  ['What rolled by while Owl was coloring?', 'ball', 'crayon~many', 'The ball. A ball rolled by, and Owl wanted to play with it.', 'is what Owl colored with.', 'k:owl-ball owl-color'],
+  ['Where did Owl put the ball for now?', 'box', 'book', 'The box. Owl put the ball in the box for now.', 'is what the teacher read at story time.', 'k:owl-box teacher-reads'],
+  ['What did the teacher read at story time?', 'book', 'box', 'The book. The teacher read a book to the group.', 'is where Owl put the ball.', 'k:teacher-reads owl-box'],
+  ['What did Owl keep, so she could color?', 'crayon~many', 'ball', 'The crayons. Owl kept her crayons, because she needed them.', 'is what Owl put away for now.', 'k:owl-keep owl-box'],
+  ['What did Owl put away for now?', 'ball', 'crayon~many', 'The ball. Owl put the ball in the box, so it would not pull her away.', 'is what Owl kept, so she could color.', 'k:owl-box owl-keep'],
+  ['Who read a book to the group at story time?', 'teacher', 'duck', 'The teacher. A teacher read a book to the group on the rug.', 'sat in her spot and listened.', 'k:teacher-reads duck-spot'],
+  ['Who turned toward the teacher at story time?', 'duck', 'teacher', 'Duck. She turned toward her teacher, so her teacher knew she was listening.', 'read the book to the group.', 'k:duck-toward teacher-reads'],
+];
+// One thing at a time: yes or no about the lines, six of each.
+const OT3_YESNO = [
+  ['Did Owl put the ball in the box for now?', 'Yes', 'Yes. Owl put the ball in the box, so it would not pull her away.', 'would mean the ball stayed out, but Owl put it in the box.', 'k:owl-box'],
+  ['Does first mean before?', 'Yes', 'Yes. First means before, and then means after.', 'would mean first is not before, but first means before.', 'k:def-first'],
+  ['Does then mean after?', 'Yes', 'Yes. Then means after, and first means before.', 'would mean then is not after, but then means after.', 'k:def-then'],
+  ['Did Owl finish her picture?', 'Yes', 'Yes. Owl colored the last part, and her picture was done.', 'would mean Owl did not finish her picture, but she did.', 'k:owl-done'],
+  ['At story time, did Duck turn toward her teacher?', 'Yes', 'Yes. Duck turned toward her teacher, so her teacher knew she was listening.', 'would mean Duck did not turn toward her teacher, but she did.', 'k:duck-toward'],
+  ['Do children listen in different ways?', 'Yes', 'Yes. Children listen in different ways, and that is okay.', 'would mean children all listen one way, but they listen in different ways.', 'k:listen-ways'],
+  ['When Owl did two things at once, did her picture get done?', 'No', 'No. Owl tried two things at once, and her picture did not get done.', 'would mean her picture got done, but it did not.', 'k:owl-both'],
+  ['Does first mean after?', 'No', 'No. First means before, and then means after.', 'would mean first is after, but first means before.', 'k:def-first'],
+  ['Does then mean before?', 'No', 'No. Then means after, and first means before.', 'would mean then is before, but then means after.', 'k:def-then'],
+  ['At story time, did Duck talk while her teacher read?', 'No', 'No. Duck kept a quiet mouth, and she waited for her turn to talk.', 'would mean Duck talked while her teacher read, but she waited for her turn.', 'k:duck-quiet'],
+  ['Did Owl keep the ball out while she colored?', 'No', 'No. Owl put the ball in the box for now.', 'would mean the ball stayed out, but Owl put the ball in the box.', 'k:owl-box'],
+  ['Did Duck listen to just a little of the story?', 'No', 'No. Duck listened until the story was done.', 'would mean Duck listened to just a little, but she listened until the story was done.', 'k:duck-until'],
+];
+
+// When it is hard (pre-K 4): the face for each moment of Fox's story, four rows each of mad, happy and worried, every question showing
+// all three faces, whose signs the lessons keep apart (worried's wiggly mouth, never beside sad or scared). Since the fix round every row
+// is Fox's, as the lines tell each of his feelings and none of Cat's: Cat's wiggly mouth, in a moment no line tells, set her worried
+// where the who bank marked her wrong for it (LO MF1). Most rows name only their sign and the ball, so a feel question rarely says a
+// moment a who question asks, which drew Fox's who questions again and left Cat right 56.8 percent of the time in triple doses.
+const WH4_FACES = ['mad', 'happy', 'worried'];
+const WH4_FEEL = [
+  ['Fox has never thrown a ball into a bucket, and his mouth is a little wiggly.', 'Fox', 'worried', 'Fox has a wiggly mouth', 'k:fox-worried fox-new'],
+  ['Fox has the ball, and his mouth is a little wiggly.', 'Fox', 'worried', 'Fox has a wiggly mouth', 'k:fox-worried'],
+  ['Fox wants to throw the ball, and his mouth is wiggly.', 'Fox', 'worried', 'Fox has a wiggly mouth', 'k:fox-worried'],
+  ['Fox is by the bucket, and his mouth is a little wiggly.', 'Fox', 'worried', 'Fox has a wiggly mouth', 'k:fox-worried'],
+  ['The ball misses the bucket, and Fox\'s eyebrows squeeze down.', 'Fox', 'mad', 'Fox\'s eyebrows squeeze down', 'k:fox-mad fox-miss'],
+  ['It misses again, and Fox\'s eyebrows squeeze down.', 'Fox', 'mad', 'Fox\'s eyebrows squeeze down', 'k:fox-mad fox-miss'],
+  ['Fox throws from the same spot, it misses, and his eyebrows squeeze down.', 'Fox', 'mad', 'Fox\'s eyebrows squeeze down', 'k:fox-mad fox-miss fox-again'],
+  ['The ball will not go in, and Fox\'s eyebrows squeeze down.', 'Fox', 'mad', 'Fox\'s eyebrows squeeze down', 'k:fox-mad fox-miss'],
+  ['The ball goes in the bucket, and Fox smiles a big smile.', 'Fox', 'happy', 'Fox smiles a big smile', 'k:fox-happy fox-in'],
+  ['The ball goes in, and now Fox smiles a big smile.', 'Fox', 'happy', 'Fox smiles a big smile', 'k:fox-happy fox-in'],
+  ['In it goes! Fox smiles a big smile.', 'Fox', 'happy', 'Fox smiles a big smile', 'k:fox-happy fox-in'],
+  ['Fox kept trying, and now he smiles a big smile.', 'Fox', 'happy', 'Fox smiles a big smile', 'k:fox-happy'],
+];
+// When it is hard: the lesson's six names for what Fox and Cat do, and what each means. Trying another way is a different way, never a
+// new one, since Trying something new is a name of its own here (round one's lesson reads, LF MF4, LO MF4, and the screen read: "a new
+// way" was held back as naming the answer on 27 of 800 first wrong taps).
+const WH4_MEANS = {
+  'Trying something new': 'means trying something you have never done before.',
+  'Trying again': 'means trying one more time, the same way.',
+  'Trying another way': 'means trying it a different way, when one way does not work.',
+  'Counting to five': 'means saying one, two, three, four, five, slowly.',
+  'Asking for help': 'means asking someone to help you.',
+  'Taking a short break': 'means resting a little while, and then coming back.',
+};
+// When it is hard: what Fox or Cat is doing, two rows for each name, each question's two wrong choices drawn from its row's few, only names
+// that do not fit it:
+// trying again never beside trying another way, either way round; trying another way never beside trying again, trying something new or
+// asking for help, since the fix round (LF MF4, LO MF4: Cat turned the lid "as her grandpa said", her grandpa's help the whole moment,
+// and its explanation called the way new); counting never beside a break, either way round; asking for help never beside another way.
+// Each row's few are chosen so each name is shown, on average, beside four of the twelve rows as well as on its own two, so each is
+// right a third of the times it is shown (the fix round's first build drew them from every name that does not fit, so Counting to five
+// and Taking a short break, the only names left beside trying another way, were shown most and right least, and a child who heard only
+// the question read 43.1 percent in triple doses; its second gave each row two fixed ones, and a child who always taps one name before
+// another when both are shown read 43.7). Since the fix round both rows of trying something new are Fox's, as the lines tell it, where Cat's
+// had said she had never opened this jar, which no line says (LO MF1).
+const WH4_NAME = [
+  ['Fox has never thrown a ball into a bucket, and now he tries it.', 'Fox', 'Trying something new', 'Fox has never done it before, so it is new for him.', ['Trying again', 'Trying another way', 'Counting to five'], 'k:fox-new'],
+  ['This is Fox\'s very first time throwing a ball into a bucket.', 'Fox', 'Trying something new', 'It is Fox\'s first time, so it is new for him.', ['Trying again', 'Trying another way', 'Asking for help'], 'k:fox-new'],
+  ['The ball misses, so Fox throws it one more time, from the same spot.', 'Fox', 'Trying again', 'Fox tries one more time, the same way, and that is trying again.', ['Trying something new', 'Asking for help', 'Counting to five'], 'k:fox-again'],
+  ['Cat turns the lid one more time, the same way.', 'Cat', 'Trying again', 'Cat tries one more time, the same way, and that is trying again.', ['Trying something new', 'Asking for help', 'Taking a short break'], 'k:cat-tighter'],
+  ['Fox takes a big step closer to the bucket this time.', 'Fox', 'Trying another way', 'Fox throws from a different spot, closer to the bucket, and that is trying another way.', ['Counting to five', 'Taking a short break'], 'k:fox-another'],
+  ['This time, Cat turns the lid as her grandpa said.', 'Cat', 'Trying another way', 'Cat turns the lid the other way, not the same way, and that is trying another way.', ['Counting to five', 'Taking a short break'], 'k:cat-other cat-help'],
+  ['Fox says one, two, three, four, and then one more number, slowly.', 'Fox', 'Counting to five', 'Fox counts slowly to five, until he feels calm again.', ['Trying again', 'Trying another way', 'Asking for help'], 'k:fox-count'],
+  ['Fox says the numbers slowly, until he feels calm.', 'Fox', 'Counting to five', 'Fox counts to five, slowly, until he feels calm.', ['Trying again', 'Trying another way', 'Trying something new'], 'k:fox-count'],
+  ['Cat says to her grandpa, can you show me how, please?', 'Cat', 'Asking for help', 'Cat asks her grandpa to help her, and that is asking for help.', ['Trying again', 'Counting to five', 'Taking a short break'], 'k:cat-help'],
+  ['Cat\'s jar will not open, so she goes to her grandpa and says, will you show me?', 'Cat', 'Asking for help', 'Cat goes to her grandpa, and that is asking for help.', ['Trying again', 'Trying something new', 'Taking a short break'], 'k:cat-help cat-jar'],
+  ['Fox is tired of trying, so he rests a little while, and then he comes back.', 'Fox', 'Taking a short break', 'Fox rests a little while and comes back, and that is a short break.', ['Trying something new', 'Trying another way', 'Asking for help'], 'k:fox-break'],
+  ['Cat is tired of trying, so she rests a little while, and then she comes back to the jar.', 'Cat', 'Taking a short break', 'Cat rests a little while and comes back, and that is a short break.', ['Trying something new', 'Trying another way', 'Asking for help'], 'k:cat-break'],
+];
+// When it is hard: the same way, or another way, four rows of each from Fox's and Cat's stories. Another way means a different way (Fox
+// with two hands, a way no line tells, gave way to his different spot, which line 5 tells).
+const WH4_WAY_MEANS = { 'The same way': 'means doing it just like before.', 'Another way': 'means doing it a different way.' };
+const WH4_WAY = [
+  ['Fox throws the ball again, from the same spot as before.', 'The same way', 'Fox throws from the same spot, just like before.', 'k:fox-again'],
+  ['Fox throws again, just like the first time.', 'The same way', 'Fox throws just like he did the first time.', 'k:fox-again'],
+  ['Cat turns the lid again, just as she did before.', 'The same way', 'Cat turns the lid just like before.', 'k:cat-tighter'],
+  ['Cat turns and turns the lid, just like before.', 'The same way', 'Cat keeps turning the lid the very same way.', 'k:cat-tighter'],
+  ['Fox takes a big step closer, and then he throws.', 'Another way', 'Fox throws from a different spot, closer to the bucket.', 'k:fox-another'],
+  ['Fox throws from a different spot, closer to the bucket.', 'Another way', 'Fox does not throw from the same spot, so it is a different way.', 'k:fox-another'],
+  ['Cat turns the lid the other way.', 'Another way', 'Cat turns the lid the other way, not the same way.', 'k:cat-other'],
+  ['Cat turns the lid the other way, as her grandpa said.', 'Another way', 'Cat tries her grandpa\'s way, turning the lid the other way.', 'k:cat-other cat-help'],
+];
+// When it is hard: who did it, Fox or Cat, five rows each. Each reason answers its own question (Cat did not throw a ball.), where a tap
+// on Cat had heard "Cat wanted to open a jar, not throw a ball." beside Who felt a little worried? (LO MF1).
+const WH4_WHO = [
+  ['Who tried something new?', 'fox', 'Fox. He had never thrown a ball into a bucket before.', 'did not throw a ball.', 'k:fox-new'],
+  ['Who felt a little worried, with a wiggly mouth?', 'fox', 'Fox. Trying something new can feel that way, and that is okay.', 'did not feel worried.', 'k:fox-worried'],
+  ['Who counted to five, slowly?', 'fox', 'Fox. He said the numbers slowly, and he felt calm again.', 'did not count to five.', 'k:fox-count'],
+  ['Who took a big step closer?', 'fox', 'Fox. He tried another way, and the ball went in.', 'did not throw a ball.', 'k:fox-another'],
+  ['Who felt frustrated when the ball missed the bucket?', 'fox', 'Fox. The ball missed, and his eyebrows squeezed down.', 'did not throw a ball.', 'k:fox-mad fox-miss'],
+  ['Whose jar lid would not come off?', 'cat', 'Cat. She wanted to open a jar, but the lid would not come off.', 'did not open a jar.', 'k:cat-jar'],
+  ['Who asked a grandpa for help?', 'cat', 'Cat. She asked, can you help me, please?', 'did not ask a grandpa for help.', 'k:cat-help'],
+  ['Whose jar lid only got tighter?', 'cat', 'Cat. She turned the lid the same way, and it got tighter.', 'did not open a jar.', 'k:cat-tighter'],
+  ['Who turned a lid the other way?', 'cat', 'Cat. She turned the lid the other way.', 'did not open a jar.', 'k:cat-other'],
+  ['Who opened the jar?', 'cat', 'Cat. Pop, the jar opened, and Cat opened it herself.', 'did not open a jar.', 'k:cat-opens'],
+];
+// When it is hard: yes or no about the lines, six of each.
+const WH4_YESNO = [
+  ['Fox felt worried to try something new. Is that okay?', 'Yes', 'Yes. Trying something new can feel that way, and that is okay.', 'would mean feeling worried is not okay, but it is okay.', 'k:fox-worried'],
+  ['Is frustrated a kind of mad feeling?', 'Yes', 'Yes. Frustrated is a kind of mad feeling, when something will not work.', 'would mean frustrated is not a mad feeling, but it is a kind of mad.', 'k:def-frustrated'],
+  ['Did Fox take a big step closer to the bucket?', 'Yes', 'Yes. Fox tried another way, and he took a big step closer.', 'would mean Fox did not step closer, but he did.', 'k:fox-another'],
+  ['When Cat turned the lid the same way, did it get tighter?', 'Yes', 'Yes. Cat turned it and turned it, and it only got tighter.', 'would mean the lid did not get tighter, but it did.', 'k:cat-tighter'],
+  ['Is asking for help a smart thing to do?', 'Yes', 'Yes. Asking for help is a smart thing to do.', 'would mean asking for help is not smart, but it is.', 'k:smart'],
+  ['Does practice help many hard things get easier?', 'Yes', 'Yes. With practice, many hard things can get easier.', 'would mean practice does not help, but it can help hard things get easier.', 'k:practice'],
+  ['Does every try work?', 'No', 'No. Sometimes a try still does not work, and that is okay.', 'would mean every try works, but sometimes a try does not work.', 'k:try-works'],
+  ['Did Cat\'s grandpa open the jar for her?', 'No', 'No. Her grandpa said how, and Cat opened the jar herself.', 'would mean her grandpa opened the jar, but Cat opened it.', 'k:cat-opens'],
+  ['Did the ball go in the bucket the very first time?', 'No', 'No. It missed, and it missed again, and then Fox tried another way.', 'would mean the ball went in the first time, but it missed.', 'k:fox-miss'],
+  ['When the ball went in, did Fox throw from the same spot as before?', 'No', 'No. Fox took a big step closer, and then the ball went in.', 'would mean Fox threw from the same spot, but he stepped closer.', 'k:fox-another'],
+  ['Did Cat open the jar by turning the lid the same way?', 'No', 'No. Cat opened it by turning the lid the other way.', 'would mean the same way opened the jar, but the other way did.', 'k:cat-other'],
+  ['Does a short break mean you never come back?', 'No', 'No. You take a short break, and then you come back.', 'would mean you never come back, but after a short break you come back.', 'k:def-break'],
+];
+
+// Stay with it (pre-K 4): the lesson's five names for staying with a job or a circle time, and what each means. Waiting for a turn is
+// said with no until (the screen read: "until it is your turn" was held back as naming Staying until the end on 71 of 800 first taps).
+const SW4_MEANS = {
+  'One at a time': 'means one thing, and then the next thing.',
+  'Looking at what is left': 'means checking how much of the job is still to do.',
+  'Coming back to it': 'means going back to your job after something pulls you away.',
+  'Waiting for a turn': 'means keeping your words in your mind, and saying them on your turn.',
+  'Staying until the end': 'means keeping on until the job or the story is done.',
+};
+// Stay with it: what Frog or Owl is doing, two rows for each name, each row's wrong choices only names that do not fit it (staying until
+// the end never beside one at a time or coming back to it, which keep a child on the job too). Every word a setup says is one the
+// lesson's lines say (the fix round, LF MF1 and LO MF5).
+const SW4_ALL = Object.keys(SW4_MEANS);
+const sw4Not = (answer, ...also) => SW4_ALL.filter((w) => w !== answer && !also.includes(w));
+const SW4_NAME = [
+  ['Frog picks up one block, and then the next block.', 'Frog', 'One at a time', 'Frog picks up one block and then the next, one at a time.', sw4Not('One at a time', 'Staying until the end'), 'k:frog-one'],
+  ['Frog puts the books away, one book and then the next.', 'Frog', 'One at a time', 'Frog puts away one book and then the next, one at a time.', sw4Not('One at a time', 'Staying until the end'), 'k:frog-one'],
+  ['Frog checks the rug for blocks to put away.', 'Frog', 'Looking at what is left', 'Frog checks how much of the job is still to do.', sw4Not('Looking at what is left'), 'k:frog-left'],
+  ['Frog checks the rug, and he sees a few more blocks.', 'Frog', 'Looking at what is left', 'Frog looks at what is left, a few more blocks.', sw4Not('Looking at what is left'), 'k:frog-left'],
+  ['A loud noise pulls Frog away, and then he picks up the blocks again.', 'Frog', 'Coming back to it', 'Frog comes back to his job after the noise pulls him away.', sw4Not('Coming back to it', 'Staying until the end'), 'k:frog-noise'],
+  ['Owl thinks about something else, and then she listens to the book again.', 'Owl', 'Coming back to it', 'Owl brings her mind back to the book, and that is coming back to it.', sw4Not('Coming back to it', 'Staying until the end'), 'k:owl-back'],
+  ['Owl has a question, and she keeps it in her mind while her teacher reads.', 'Owl', 'Waiting for a turn', 'Owl keeps her question in her mind until it is her turn.', sw4Not('Waiting for a turn'), 'k:owl-question'],
+  ['Owl has a question. She keeps it in her mind, and then her teacher calls on her.', 'Owl', 'Waiting for a turn', 'Owl waits until her teacher calls on her, and that is waiting for a turn.', sw4Not('Waiting for a turn'), 'k:owl-question owl-turn'],
+  ['Frog keeps cleaning up, and he puts the last crayon in the box.', 'Frog', 'Staying until the end', 'Frog stays with his job until the last crayon is in the box.', sw4Not('Staying until the end', 'One at a time', 'Coming back to it'), 'k:frog-last'],
+  ['Owl listens to the very last page of the book.', 'Owl', 'Staying until the end', 'Owl stays with the story all the way to the last page.', sw4Not('Staying until the end', 'One at a time', 'Coming back to it'), 'k:owl-page'],
+];
+// Stay with it: what comes first, next and last, for any order of the lesson's three steps, blocks, books and crayons, so each step
+// is asked first, next and last as often as the others. Each step is said and drawn as the setup says it, in the plural (the crayons
+// drawn as crayons, crayon~many), and a reason names only the step tapped (the screen read: "The book comes next, after the blocks."
+// named the first step, the answer to What comes first?, so it was held back on 119 of 800 first taps; the code read's SC1: "The crayon
+// comes first" beside the setup's crayons).
+const SW4_STEPS = { block: 'blocks', book: 'books', 'crayon~many': 'crayons' };
+// Stay with it: who did it, Frog or Owl, five rows each. Each reason answers its own question.
+const SW4_WHO = [
+  ['Who checked the rug to see what was left?', 'frog', 'Frog. He looked at what was left, a few more blocks.', 'did not clean up the blocks.', 'k:frog-left'],
+  ['Who picked up one block, and then the next block?', 'frog', 'Frog. He went one at a time.', 'did not clean up the blocks.', 'k:frog-one'],
+  ['Who said, first I finish cleaning up, and then I can play?', 'frog', 'Frog. He finished cleaning up first, and then he could play.', 'did not clean up the blocks.', 'k:frog-bear'],
+  ['Who came back to the job after a loud noise?', 'frog', 'Frog. The noise pulled him away, and then he came back to his job.', 'did not clean up the blocks.', 'k:frog-noise'],
+  ['Who put the last crayon in the box?', 'frog', 'Frog. He stayed with his job until the end.', 'did not clean up the blocks.', 'k:frog-last'],
+  ['Who sat in a spot and turned toward the teacher?', 'owl', 'Owl. She sat in her spot and turned toward her teacher.', 'was not at circle time.', 'k:owl-spot'],
+  ['Who had a question at circle time?', 'owl', 'Owl. She kept her question in her mind until it was her turn.', 'was not at circle time.', 'k:owl-question'],
+  ['Who kept a question in mind until it was time to ask?', 'owl', 'Owl. She waited for her turn, and then she asked.', 'was not at circle time.', 'k:owl-question owl-turn'],
+  ['Who kept a quiet mouth at circle time?', 'owl', 'Owl. She kept a quiet mouth and her hands to herself.', 'was not at circle time.', 'k:owl-quiet'],
+  // Since the fix round (LO SC9): "Who brought a mind back to the teacher and the book?", which no one says, gave way to the end of
+  // Owl's story, in the words of line 11.
+  ['Who listened to the story all the way to the last page?', 'owl', 'Owl. She brought her mind back to the book, and she listened to the end.', 'was not at circle time.', 'k:owl-page owl-back'],
+];
+// Stay with it: is the job, the story or the song done, each asked Yes as often as No, each told by what the setup says is still to do,
+// in the words the lesson's lines say (the fix round: a floor, an empty box, a lid, a middle page and a part of a song had been said by
+// no line).
+const SW4_DONE = [
+  ['Frog put the last crayon in the box.', 'Is Frog\'s job done?', 'Yes', 'Yes. The last crayon is in the box, so Frog\'s job is done.', 'would mean Frog\'s job is not done, but the last crayon is in the box.', 'k:frog-last'],
+  ['The blocks, the books and the crayons are all in the box.', 'Is Frog\'s job done?', 'Yes', 'Yes. They are all put away, so the job is done.', 'would mean the job is not done, but they are all put away.', 'k:done-all'],
+  ['Frog put away the books, and then the last crayon.', 'Is Frog\'s job done?', 'Yes', 'Yes. The last crayon is put away, so the job is done.', 'would mean the job is not done, but the last crayon is put away.', 'k:done-books'],
+  ['Frog has a few more blocks to put away, and then the last crayon.', 'Is Frog\'s job done?', 'No', 'No. A few more blocks are on the rug, so Frog keeps going.', 'would mean the job is done, but there are a few more blocks.', 'k:done-few'],
+  ['Frog put the blocks away, and next come the books.', 'Is Frog\'s job done?', 'No', 'No. The books come next, so the job is not done.', 'would mean the job is done, but the books come next.', 'k:done-next'],
+  ['A loud noise pulled Frog away, and the crayons are on the rug.', 'Is Frog\'s job done?', 'No', 'No. The crayons are on the rug, so Frog comes back to his job.', 'would mean the job is done, but the crayons are on the rug.', 'k:frog-noise'],
+  ['The teacher read the last page of the book.', 'Is the story done?', 'Yes', 'Yes. The teacher read the last page, so the story is done.', 'would mean the story is not done, but the last page was read.', 'k:done-page'],
+  ['The teacher reads the very last page, and she says, the end.', 'Is the story done?', 'Yes', 'Yes. The teacher says, the end, so the story is done.', 'would mean the story is not done, but the teacher says, the end.', 'k:done-end'],
+  ['The teacher is reading the book, and there are more pages to read.', 'Is the story done?', 'No', 'No. There are more pages to read, so the story is not done.', 'would mean the story is done, but there are more pages to read.', 'k:done-pages'],
+  ['The teacher just read the first page.', 'Is the story done?', 'No', 'No. The teacher read only the first page, so the story is not done.', 'would mean the story is done, but only the first page was read.', 'k:done-first'],
+  ['The group sang the whole song, and the teacher says, all done.', 'Is the song done?', 'Yes', 'Yes. The teacher says, all done, so the song is done.', 'would mean the song is not done, but the teacher says, all done.', 'k:done-song'],
+  ['The group sang the song all the way to the end.', 'Is the song done?', 'Yes', 'Yes. The group sang to the end, so the song is done.', 'would mean the song is not done, but the group sang to the end.', 'k:done-sang'],
+  ['The group is singing the song, and there is more to sing.', 'Is the song done?', 'No', 'No. There is more to sing, so the song is not done.', 'would mean the song is done, but there is more to sing.', 'k:done-more'],
+  ['The group is singing, and the song keeps going.', 'Is the song done?', 'No', 'No. The song keeps going, so it is not done.', 'would mean the song is done, but it keeps going.', 'k:done-going'],
+];
+// Stay with it: yes or no about the lines, six of each, each in the lines' words (the fix round: stop, once, only, leave and talking
+// were said by no line).
+const SW4_YESNO = [
+  ['Did Frog pick up one block at a time?', 'Yes', 'Yes. Frog picked up one block, and then the next block.', 'would mean Frog did not go one at a time, but he did.', 'k:frog-one'],
+  ['Does first come before next?', 'Yes', 'Yes. First comes before next, and last comes at the end.', 'would mean first does not come before next, but it does.', 'k:def-order'],
+  ['Did Frog come back to his job after the loud noise?', 'Yes', 'Yes. The noise pulled him away, and then he came back to his job.', 'would mean Frog did not come back, but he did.', 'k:frog-noise'],
+  ['Do children listen in different ways?', 'Yes', 'Yes. Children listen in different ways, and that is okay.', 'would mean children all listen one way, but they listen in different ways.', 'k:listen-ways'],
+  ['Did Owl wait for her turn to ask her question?', 'Yes', 'Yes. Owl kept her question in her mind until it was her turn.', 'would mean Owl did not wait, but she waited for her turn.', 'k:owl-turn'],
+  ['Did Frog finish cleaning up before he played?', 'Yes', 'Yes. Frog said, first I finish cleaning up, and then I can play.', 'would mean Frog played first, but he finished cleaning up first.', 'k:frog-bear'],
+  ['When Bear called, did Frog play first?', 'No', 'No. Frog said, first I finish cleaning up, and then I can play.', 'would mean Frog played first, but he finished cleaning up first.', 'k:frog-bear'],
+  ['Does last come before first?', 'No', 'No. First comes first, next comes next, and last comes at the end.', 'would mean last comes before first, but last comes at the end.', 'k:def-order'],
+  ['Did Owl ask her question before her turn?', 'No', 'No. Owl waited until it was her turn, and then she asked.', 'would mean Owl asked before her turn, but she waited for her turn.', 'k:owl-turn'],
+  ['Did Frog pick up all the blocks together?', 'No', 'No. Frog put the blocks away one at a time.', 'would mean the blocks went away all together, but Frog went one at a time.', 'k:frog-one'],
+  ['Do all children listen in one way?', 'No', 'No. Children listen in different ways, and that is okay.', 'would mean there is one way to listen, but children listen in different ways.', 'k:listen-ways'],
+  ['When Frog was done, were the crayons on the rug?', 'No', 'No. Frog put the last crayon in the box.', 'would mean the crayons stayed on the rug, but Frog put them in the box.', 'k:frog-last'],
+];
+Object.assign(GENERATORS, {
+  // Try again (pre-K 3): how Bear or Rabbit feels, by the face's sign the setup says.
+  'p3-try-feel': (rng) => oaFeel(rng, TA3_FEEL, null),
+  // Try again: what Bear or Rabbit is doing, by the lesson's names for its ways (two choices).
+  'p3-try-name': (rng) => oaName(rng, TA3_NAME, TA3_MEANS, 2),
+  // Try again: who did it, Bear or Rabbit.
+  'p3-try-who': (rng) => oaWho(rng, TA3_WHO, ['bear', 'rabbit']),
+  // Try again: which thing in the stories, by its drawing.
+  'p3-try-pic': (rng) => oaPic(rng, TA3_PIC),
+  // Try again: yes or no about the lines.
+  'p3-try-yesno': (rng) => oaYesNo(rng, TA3_YESNO),
+  // One thing at a time (pre-K 3): one thing at a time, or two things at once, for what Owl does.
+  'p3-focus-one': (rng) => {
+    const { body: [story, who, answer, why], keys } = oaRow(pick(rng, OT3_ONE)); const choices = shuffle(rng, Object.keys(OT3_MEANS)); const wrong = choices.find((c) => c !== answer);
+    return { type: 'choice', story, prompt: `What is ${who} doing?`, choices, answer, explain: `${answer}. ${why}`, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why: OT3_MEANS[wrong] } }, alsoRight: [], saysFirstOf: keys };
+  },
+  // One thing at a time: what comes first, and what comes after, for a first and then the setup says; a thing said in the plural is
+  // named so in its reason (The crayons come after, so they are not first.).
+  'p3-focus-first': (rng) => {
+    const { body: [story, a, b, sayFirst, sayAfter], keys } = oaRow(pick(rng, OT3_FIRST)); const first = rng() < 0.5; const right = first ? a : b; const wrong = first ? b : a;
+    const choices = shuffle(rng, [oaTok(a), oaTok(b)]); const many = !!OA_MANY[wrong];
+    const why = first ? (many ? 'come after, so they are not first.' : 'comes after, so it is not first.') : (many ? 'come first, before the other one.' : 'comes first, before the other one.');
+    return { type: 'choice', story, prompt: first ? 'What comes first?' : 'What comes after?', choices, answer: oaTok(right), explain: first ? sayFirst : sayAfter, visual: null, explainVisual: null,
+      whyNot: { [oaTok(wrong)]: { name: oaThing(wrong), why } }, alsoRight: [], saysFirstOf: keys, asksFirstOf: keys };
+  },
+  // One thing at a time: who did it, Owl or Duck.
+  'p3-focus-who': (rng) => oaWho(rng, OT3_WHO, ['owl', 'duck']),
+  // One thing at a time: which thing in the stories, by its drawing.
+  'p3-focus-pic': (rng) => oaPic(rng, OT3_PIC),
+  // One thing at a time: yes or no about the lines.
+  'p3-focus-yesno': (rng) => oaYesNo(rng, OT3_YESNO),
+  // When it is hard (pre-K 4): how Fox feels, by the face's sign the setup says, the three faces shown.
+  'p4-hard-feel': (rng) => oaFeel(rng, WH4_FEEL, WH4_FACES),
+  // When it is hard: what Fox or Cat is doing, by the lesson's names for its ways (three choices).
+  'p4-hard-name': (rng) => oaName(rng, WH4_NAME, WH4_MEANS, 3),
+  // When it is hard: the same way, or another way.
+  'p4-hard-way': (rng) => {
+    const { body: [story, answer, why], keys } = oaRow(pick(rng, WH4_WAY)); const choices = shuffle(rng, Object.keys(WH4_WAY_MEANS)); const wrong = choices.find((c) => c !== answer);
+    return { type: 'choice', story, prompt: 'Is that the same way, or another way?', choices, answer, explain: `${answer}. ${why}`, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why: WH4_WAY_MEANS[wrong] } }, alsoRight: [], saysFirstOf: keys };
+  },
+  // When it is hard: who did it, Fox or Cat.
+  'p4-hard-who': (rng) => oaWho(rng, WH4_WHO, ['fox', 'cat']),
+  // When it is hard: yes or no about the lines.
+  'p4-hard-yesno': (rng) => oaYesNo(rng, WH4_YESNO),
+  // Stay with it (pre-K 4): what Frog or Owl is doing, by the lesson's names for staying with it (three choices).
+  'p4-stay-name': (rng) => oaName(rng, SW4_NAME, SW4_MEANS, 3),
+  // Stay with it: what comes first, next or last, in steps the setup says, the three steps shown. A reason says only where the tapped
+  // step comes (The books come next, after the first step.), never the name of another step, which could be the answer still open. Its
+  // key is the order of the steps, since one question's explanation places every step of its order and so answers another of that order.
+  'p4-stay-first': (rng) => {
+    const order = shuffle(rng, Object.keys(SW4_STEPS)); const at = randInt(rng, 0, 2); const [a, b, c] = order.map((x) => SW4_STEPS[x]);
+    const story = `Listen to the steps. First the ${a}, next the ${b}, and last the ${c}.`;
+    const explain = [`The ${a}. The ${a} come first, before the ${b} and the ${c}.`, `The ${b}. The ${b} come next, after the ${a}.`, `The ${c}. The ${c} come last, after the ${a} and the ${b}.`][at];
+    const choices = shuffle(rng, order.map((x) => `icon:${x}`)); const answer = `icon:${order[at]}`;
+    const whyAt = (j) => ['come first, before the others.', 'come next, after the first step.', 'come last, after the others.'][j];
+    return { type: 'choice', story, prompt: ['What comes first?', 'What comes next?', 'What comes last?'][at], choices, answer, explain, visual: null, explainVisual: null,
+      whyNot: Object.fromEntries(order.map((x, j) => [`icon:${x}`, [x, j]]).filter(([t]) => t !== answer).map(([t, [x, j]]) => [t, { name: `The ${SW4_STEPS[x]}`, why: whyAt(j) }])), alsoRight: [], saysFirstOf: [`steps-${order.join('-')}`], asksFirstOf: [`steps-${order.join('-')}`] };
+  },
+  // Stay with it: who did it, Frog or Owl.
+  'p4-stay-who': (rng) => oaWho(rng, SW4_WHO, ['frog', 'owl']),
+  // Stay with it: is the job, the story or the song done, by what the setup says is still to do.
+  'p4-stay-done': (rng) => oaYesNo(rng, SW4_DONE),
+  // Stay with it: yes or no about the lines.
+  'p4-stay-yesno': (rng) => oaYesNo(rng, SW4_YESNO),
+});
+
 // Two fractions with different bottom numbers and different amounts.
 function pickDifferentPair(rng) {
   const denoms = [2, 3, 4, 5, 6, 8, 10];
@@ -40658,7 +42180,11 @@ export const DRAWING_NAMES = { outside: 'drawing of the sun and a ball', rain: '
 export const LOOK_NAMES = { 'sign~stop': 'stop sign', 'book~cover': 'book with a name and a sun at the top', 'book~back': 'book with no name and no picture', 'book~down': 'book with its sun at the bottom', 'page~start': 'page with a dot at the top', 'page~end': 'page with a dot at the bottom', 'arrow~down': 'arrow pointing down',
   'milk~carton': 'milk carton', 'cubby~name': 'cubby with Sam\'s name', 'door~open': 'shop\'s door', 'box~crayons': 'crayon box', 'note~love': 'note', 'note~dogs': 'note that says I like dogs',
   // Since round three's screen read (pass NR): That reminds me!'s line 2 draws three clouds in a day sky, and a screen reader says so.
-  'cloud~three': 'three clouds in the sky' };
+  'cloud~three': 'three clouds in the sky',
+  // Since pass OA's fix round: Owl's crayons are three crayons, the jar Cat opens is open, and the bubble beside the space bubble is a
+  // soap bubble, each said so. The zipped and the open coat, the shoe with its laces and the tower of three sizes keep their thing's own
+  // name, since a question asks what Rabbit zipped up and what stood up tall, and a name that says zipped or big blocks would answer it.
+  'crayon~many': 'crayons', 'jar~open': 'open jar', 'bubble~soap': 'soap bubble' };
 // The words a drawing prints (pass NR, round one's screen read), line by line as the drawing sets them: the one table the drawings
 // (ICON_LOOKS in src/ui.jsx, and the word card) read their words from, and the one the rules test reads to hold that no question prints a
 // word a drawing on its screen prints (the note's I love you was on the note and on the answer's button, a third of p4-print-tells, and on
@@ -41399,7 +42925,9 @@ function voiceManners() {
     low: { device: { rate: 0.75, pitch: 0.4 }, tag: '[in a low, deep voice, way down low]', cue: 'Say it down low.' },
     ask: { device: { rate: 0.86, pitch: 1.3 }, tag: '[asking, the voice rising at the end]' },
     tell: { device: { rate: 0.82, pitch: 1.0 }, tag: '[telling, the voice falling at the end]' },
-    happy: { device: { rate: 1.1, pitch: 1.7 }, tag: '[happily, bright, quick and bouncy]', cue: 'Say it happily, quick and up high.' },
+    // The recordings' tag and the grown-up's cue say a happy voice by its pitch (pass NZ, round one's lesson read L3), as the lessons do
+    // since pass NY, where "quick" had stood in both; the device's rate stays a little quicker, as the note above gives its reason.
+    happy: { device: { rate: 1.1, pitch: 1.7 }, tag: '[happily, bright and up high]', cue: 'Say it happily, up high.' },
     sad: { device: { rate: 0.58, pitch: 0.7, volume: 0.7 }, tag: '[sadly, slow, soft and low]', cue: 'Say it sadly, slow, soft and low.' },
     strong: { device: { rate: 0.55, pitch: 1.5, volume: 1 }, tag: '[saying the word in capitals strong, the rest as usual]' },
   };
@@ -48889,6 +50417,221 @@ export const WONDER = [
     ],
     closing: 'What would you carry in a basket?',
   },
+  // Pass OA's early Wonder batch: eight questions that grow from the pass's eight pre-K lessons of Domain I, four on failure and four
+  // on feelings, written by Fable to the Wonder brief. In plain terms: each is a question with no right answer that a pre-reader
+  // hears with its three choices, then four short voices and a closing line, and that a reader meets with the four longer voices.
+  // Each names both pre-K courses in courseIds, so in those two courses it is dealt before the stage's older questions of its theme
+  // (nextWonder's last key, the course's own; EARMARKS A151), and a child who has just had a hard round meets these first. Everywhere
+  // else in the early stage they are dealt in file order, after the older ones. Which lesson each grows from: stopped for today,
+  // Try again's "Sometimes a try still does not work, and that is okay. You can try again later, or on another day." (When it is hard
+  // says its first sentence too); mad at my shoe, Try again's "It is okay to feel mad when something is hard" and its slow breath, and
+  // When it is hard's frustrated, "a kind of mad feeling, when something will not work"; could do it yesterday, When it is hard's
+  // "Some things take lots of practice"; a friend who can already, What I like and what I can do's "everyone can do
+  // something" and I can, and I am learning's "not yet, I am still learning"; needed a little help, the hint a grown-up gives in Try
+  // again and When it is hard (the teacher's hold the bottom of the zipper still, the grandpa's turn the lid the other way), where the
+  // child then does the job; a job that feels too big, Stay with it's clean-up, one at a time and in steps, and One thing at a time;
+  // looked easy, the same lessons' something new; and a friend's no thank you, My body and my space's and My space and your space's ask
+  // first, wait for the answer, a no thank you is okay to say and to hear, and never a hug anyway.
+  // What the voices may and may not say (the pass's research read, in the engineers' reports): no voice says that trying always works
+  // (the knitting is not finished, the singing was never learned, the yo-yo was given up, a try at an egg still has shell in it), none
+  // teaches a belief about the brain or a mindset, none asks a child to rate himself or herself or to say how sure he or she is
+  // (Hembacher and Ghetti, 2014: three-year-olds showed no answer-by-answer sense of it), none vents a feeling out (a slow breath, a
+  // wave, a looking game), and a grown-up who helps gives a hint or holds the weight and leaves the job to the child (Leonard and
+  // others, 2021), but for the grandmother's knot, which is traded for a needle the child threads. No voice tells a study: every line
+  // is the voice's own memory or noticing, told as such. The things a voice states of the world are plain ones: a five-pointed star
+  // drawn in one line starts like a big letter A; an egg is tapped on the bowl's rim and pulled apart with the thumbs; a jar lid that
+  // only gets tighter opens turned the other way (When it is hard's own line); first teeth come out at about six, near the age a child
+  // learns to tie a bow, so the scientist's two things belong to one winter. No voice turns to its grown years (no "years later",
+  // "when I was grown" or "when I was older"), so the stage keeps twelve such voices, and no voice states its age. People: the
+  // scientist's dad keeps a notebook for his tomato plants, and his mom cracks the eggs; the artist's mom, aunt and big cousin; the
+  // grandparent's mother, grandmother, grandfather (cold coat's and the kite's), her sister, who sings (the sister of the giggles in
+  // church), her grandmother's four sisters, and her father's hardware store, which docs/CHARACTERS.md gives him; the skeptic's dad,
+  // mom, big brother, little sister and grandpa, each as docs/CHARACTERS.md gives them.
+  // The fix round (round one's Wonder read): the eight are dealt back to back, so the grandparent closes only two short voices on
+  // "I believe" (a friend who can already, and looked easy), and three voices that retold an older voice's point took one of their
+  // own. Needed a little help's grandparent ends on her grandmother's "God bless your new eyes" for the needle she threaded, where
+  // w-early-stuck-zipper's already says asking is not giving up. A job that feels too big's grandparent starts with the toy that
+  // needs her most, as her grandmother's prayers start with whoever had the hardest day, where w-early-carried-too-much already
+  // tells a table job done in small trips as prayer. The skeptic's short voices carry his own tests from his long voices: the
+  // yo-yo he never went back to, so a child who answered Yes hears a stop that was giving up, and his dad's red cup or blue.
+  // The scientist's short voices say what he found (the shoe's tongue folded under, the catches as counts with a tired day allowed,
+  // practice kept beside growing hands) and never the prompt's answer.
+  {
+    id: 'w-early-stopped-for-today',
+    theme: 'failure',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3', 'first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'You tried and tried, and it still did not work. So you stopped for today. Is that giving up?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I tried to snap my fingers all day. No sound! I stopped at supper and tried again each morning. Days later, snap!' },
+      { voice: 'An artist says', says: 'My clay bird\'s head kept falling off. I stopped, and I set the bird on the windowsill. It waited there for me!' },
+      { voice: 'A grandparent of faith says', says: 'I cried over my knitting. Mother laid it in her basket to wait. That night, she thanked God for it, finished or not.' },
+      { voice: 'A skeptic says', says: 'I stopped my somersaults, and tried again next day with Dad. I stopped my yo-yo and never went back. Both stops felt the same!' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One summer when I was small, I wanted to snap my fingers the way my dad could. I pressed my thumb and my middle finger together and slid them apart, again and again, all afternoon. No sound came out, only a soft little rub. By supper my fingers were sore, and I told my dad I was done for the day. He was writing in the notebook he kept for his tomato plants. Every evening he wrote down how tall they were. He showed me that some pages had the same number as the page before. Nothing happened today, he said, and the notebook is not finished. I thought about that for a while. The next morning I tried again, and I stopped again when my fingers got sore. More than a week went by like that before I heard a real snap. I do not know which day did it. I think it took all of them, the days with nothing in them too.' },
+      { voice: 'An artist', says: 'I was making a bird out of clay, and its head would not stay on. I pressed it on four times, and four times it rolled off across the table. I felt mad, and my hands began to squeeze too hard. So I stopped for the day. I did not squash my bird, and I did not put it back in the clay box. I stood it on the windowsill, with its head beside it, where the morning sun came in. All that evening I could see it whenever I walked by. By morning I was not mad at it anymore, and I wanted to try again. It took me two more mornings to make that head stay. I think there is a way to tell stopping from giving up, just by looking. A thing I have given up on goes to the bottom of a drawer, where I never have to see it. A thing I have only stopped stays out in the light, where it can wait for me.' },
+      { voice: 'A grandparent of faith', says: 'My mother was teaching me to knit, and my stitches came out so tight that the needle would not go through them. I pulled and I poked, and then I cried. She did not take my knitting over and finish the row for me. She slid the stitches back from the tips of the needles, so that none could slip off, and she laid my knitting in her basket beside her own. It will keep, she said. That night she said her evening prayer, as she did every night, and I listened. She gave thanks for the work of the day, for what was finished and for what was not finished yet. I had never thought of saying thank you for something that was not done. I believe a day does not have to finish a thing to be a good day. The next afternoon my knitting was in the basket, just where she had put it, and so was hers.' },
+      { voice: 'A skeptic', says: 'My big brother told me that stopping is the same as giving up. I was learning to do a somersault on the living room rug, with my dad kneeling beside me. Every time, I flopped over sideways like a fish. After a great many flops I said I was done for today, and my brother said that I had quit. I did not know whether he was right. So I waited to find out. The next day I came back to the rug and flopped again, and the day after that too. Later that week, one roll went straight over, and I sat up dizzy and grinning. So that stop had not been giving up. That same summer I stopped trying to spin a yo-yo, and I never picked it up again. That one was giving up, I suppose, and I was all right anyway. On the days I stopped, the two had looked just the same to me. I could only tell them apart by what I did afterward.' },
+    ],
+    closing: 'Where could you keep something safe until tomorrow?',
+  },
+  {
+    id: 'w-early-mad-at-my-shoe',
+    theme: 'feelings',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3', 'first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'Your shoe will not go on, and you feel mad at it. Is your shoe being mean to you?',
+    options: ['Yes', 'No', 'It feels like it'],
+    simple: [
+      { voice: 'A scientist says', says: 'I asked my shoe why it was being mean. It said nothing! Later I looked inside. A flap was folded under, blocking my foot!' },
+      { voice: 'An artist says', says: 'My shoe looked mean. I felt mad! Then I pretended it was only sleepy. I loosened its laces gently, and my foot slid in.' },
+      { voice: 'A grandparent of faith says', says: 'Father\'s lock stuck some mornings. He never yelled at it. It kept his store safe every night, he said. He forgave its bad mornings!' },
+      { voice: 'A skeptic says', says: 'I thought my drawer stuck only when I hurried. Grandpa and I counted. It stuck the same on slow days! Only I was different.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My shoe would not go on one morning, and I got so mad that I asked it out loud why it was doing this to me. My dad heard me from the hall. He asked, very seriously, what the shoe had said. I waited, and of course the shoe said nothing, and then we both laughed. He told me that he had talked to the toaster in just that voice the day before, when it burned his bread. The toaster had not answered him either. I thought about that all morning. My mad feeling had been real. It was all right to have it, and I could feel it in my arms. But the feeling had brought a guess along with it, that somebody was doing this to me on purpose. A shoe cannot do anything on purpose. Technically, it cannot want anything at all. That evening I looked inside my shoe, and I found the soft flap inside, its tongue, folded under. It had been stuck, and no one had been mean.' },
+      { voice: 'An artist', says: 'I knew my shoe was only a shoe. It still felt mean to me, and to my eyes it even looked mean, with its tongue sticking out. I wanted to throw it across the room, and I did not. I had a different idea about it. What if my shoe was not mean at all? What if it was only sleepy, and did not want to go to school yet? I had felt that way myself. So I talked to it softly, the way my mom woke me in the morning. I pulled its laces loose, so that it could have a big yawn. My hands had been hard and fast when I thought the shoe was mean. Now they were slow and gentle, and my foot slid in. I do not think my shoe was really sleepy. I think the story I told about it changed my hands. A mean shoe gets shoved, and a sleepy shoe gets helped.' },
+      { voice: 'A grandparent of faith', says: 'The front door of my father\'s hardware store had an old brass lock that stuck on damp mornings. I once heard him scold our cat, but I never heard him scold that lock. He would stand still, take one slow breath, and try the key again. I asked him why he never got mad at it. He said that he did get mad, on the inside, nearly every time. Then he remembered all the nights that lock had kept his store safe, more nights than I had been alive. It had done its job a great many times, he said, and it was allowed a bad morning. He told me that we are all forgiven our bad mornings, and that he would not ask more of a lock than God asks of him. I believe it is good to remember what a thing has done on the day it fails. I thought about my shoes after that. They had carried me everywhere, and I had only ever spoken to them on the one morning they stuck.' },
+      { voice: 'A skeptic', says: 'The bottom drawer of my dresser stuck, and I was sure that it stuck only when I was in a hurry. It seemed to know my plans. I told my grandpa that the drawer was doing it on purpose. He did not laugh at me. He said that was an idea we could check. So one slow Saturday, with nowhere to go, I pulled that drawer open ten times, and he kept count. It stuck on three of them. The next week, on school mornings when I was late, we counted again. It stuck about three times in ten then too. The drawer was doing the same thing on slow days and on fast ones. I was the one who was different. On a slow day, a stuck drawer was nothing, and I hardly saw it. On a late day, the same stuck drawer felt as if it were aimed at me. I still get mad at that drawer. I just do not think it knows what day it is.' },
+    ],
+    closing: 'If your shoes could talk, what would they say?',
+  },
+  {
+    id: 'w-early-could-do-it-yesterday',
+    theme: 'failure',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3', 'first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'Yesterday you could do it. Today it will not work. What do you think happened?',
+    options: ['I forgot a little', 'I am tired today', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I played catch. I caught three, then six, then four! Maybe I was tired, or forgot a little. Next day, seven!' },
+      { voice: 'An artist says', says: 'I could hop on the rug in bare feet. In heavy rain boots, with Mom, I could not! The boots hid my hop.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother\'s bread came out flat one day. She laughed. We said the same blessing over it as always, and ate it with butter.' },
+      { voice: 'A skeptic says', says: 'I buttoned my coat once and said, I can button! Next morning, I could not. Once was not every time. I tried each morning.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad and I played catch in the yard each evening before supper, ten throws every time. On Monday I caught three. On Tuesday I caught six, and I was sure I had learned it. Then on Wednesday I caught only four! I thought my hands had forgotten everything. My dad did not think so. He got a sheet of paper and made a dot for each day, high on the page for a good day and low for a hard one. We kept playing, and he kept adding dots, for seven and then five and then eight. When he joined the dots with his pencil, the line went up and down like the teeth of a saw. It was a bumpy line, and it was climbing. My low days were inside it, and they were climbing too. Maybe I was tired on Wednesday, or maybe I had forgotten a little. One low dot could not tell me which. I was partway up a bumpy line, and one day alone could not show me its shape.' },
+      { voice: 'An artist', says: 'I learned to hop on one foot on the rug in our front room, in my bare feet. I hopped six times in a row, and my mom clapped. The next day I wanted to show my aunt, out in the wet grass, in my rain boots. I could not do even one hop! My boots felt as heavy as buckets, and the grass was slippery under them, and I tipped right over. I thought the hopping had gone out of me in the night. Then my mom said, come in and take your boots off. On the rug, with my toes holding on, there it was again, hop after hop. The hopping had been in my feet the whole time. It was the day around it that had changed, the boots and the ground and the cold. Now, if something will not work today, I look around me first. I ask what is different about today, before I decide that I forgot.' },
+      { voice: 'A grandparent of faith', says: 'Saturday was bread day at my grandmother\'s house, and it had been since she was a girl. One Saturday, her loaves came out of the oven flat and heavy, like two brown stones. I was very small, and I was shocked. I asked her if she had forgotten how to make bread. She laughed until she had to sit down. She told me she had not forgotten a thing. Some days the bread does not rise, she said, and she could not always say why. Then she sliced a flat loaf, and we said our blessing over it, the same blessing as on any other day. It was chewy, and we ate it with a great deal of butter. The next Saturday, her bread stood up tall again. I believe a hard day belongs at the table as much as a good one. A flat loaf did not mean that her hands had lost what they knew.' },
+      { voice: 'A skeptic', says: 'The first time I pushed my coat button through its hole, I ran through the house telling everyone that I could button. The very next morning, the button would not go in. I pushed until my thumb hurt. I got mad, and I told my mom that I had forgotten how. She asked me how many times I had buttoned it before. I had to think about that. I had done it one time. One time had felt like enough to say, I can. So I started keeping watch. Some mornings the button went in, and some mornings it did not. After a few weeks it went in on most mornings, and later on I stopped noticing it at all. I used to think that I can was like a light switch, either off or on. For me it was more like the morning coming, a little lighter each time I looked. Now when I do a thing once, I say that I did it once, and I wait to see.' },
+    ],
+    closing: 'What is one thing your hands did today?',
+  },
+  {
+    id: 'w-early-friend-can-already',
+    theme: 'feelings',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3', 'first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'Your friend can already do something that you are still learning. How does that feel?',
+    options: ['A little sad', 'Glad for my friend', 'I want to learn too'],
+    simple: [
+      { voice: 'A scientist says', says: 'My friend tied his shoes first. I lost a tooth first! Nobody is better at teeth. I kept practicing while my hands grew.' },
+      { voice: 'An artist says', says: 'My friend drew stars. Mine looked like spiders! I felt a little sad. She showed me stars. I showed her cats. We traded!' },
+      { voice: 'A grandparent of faith says', says: 'My sister could sing, and I could not. I felt sad. She sang me to sleep. I believe her song was for me too.' },
+      { voice: 'A skeptic says', says: 'My friend rode a bike first. Did being first matter? I asked Dad if he learned before his friends. He could not remember!' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'In the fall, my friend could tie his shoes, and I could not tie mine until spring. All that winter, I watched him do it, and I felt small. On the wall at school there was a chart for lost teeth. That same winter, I lost my first tooth, and my friend had not lost any. He stood under the chart looking glum. Nobody thought I was better at teeth than he was! Teeth come out when they are ready, and everyone knew that. I looked from the chart down to my shoes, and I began to wonder. My fingers were growing too, and so were his, and they were not on the same calendar. Practice mattered, and I kept practicing my bows. But I think some of the waiting belonged to my hands, which were still growing into the job. I felt better after that. So did my friend, when I told him the same thing about his teeth.' },
+      { voice: 'An artist', says: 'I drew all day long, and I still could not draw a star. My friend could, five sharp points in one go, without lifting her crayon. My stars came out like squashed spiders. Watching her gave me a small, pinching feeling, like a pebble in my shoe, and I could not stop noticing it. One day I asked her to show me. Her whole face lit up! She said the secret was to start as if I were making a big letter A, and then keep going across. Then she told me something that surprised me. She could not draw a cat, and she had been watching me draw mine with a pebble feeling of her own. So the two of us traded. I showed her that a cat begins with two circles. My stars stayed wobbly for a good while, and her cats looked like potatoes with ears. The pebble feeling went away anyway. It had not needed me to catch up. It had only needed the two of us to be on the same side.' },
+      { voice: 'A grandparent of faith', says: 'My sister could sing before she could talk, or so our mother said. In church she sang out, and people turned around and smiled. I could not hold a tune at all. I sang very quietly, so that nobody would turn around for me. For a long time I was sad about it, and I did not tell anyone. Then came a winter when I was sick in bed for a week. Every evening my sister sat on the end of my bed and sang to me until I slept. Lying there, I understood something. Her singing had never been taken away from me. It had been coming to me all along, every time she opened her mouth. I believe a gift is given to one person for the good of everyone near. I never did learn to sing well. I got to live in a house with a singer, which was the next best thing, and on some days the better one.' },
+      { voice: 'A skeptic', says: 'I felt as if I had lost a race on the day my friend rode off on a bike with no training wheels. Nobody had told me it was a race. I had decided that by myself. So I checked whether being first really mattered. I asked my dad if he had learned to ride before his friends or after them. He rubbed his chin, and he could not remember! I asked my mom the same thing about swimming, and my grandpa about whistling. That made three grown-ups, and not one of them could say whether they had been first or last. All three could do the thing just fine. It seemed that once people can do a thing, the order goes away. I still wanted to learn. But I stopped watching my friend\'s bike so much, and I began watching my own. Being first is real for a little while, and then nobody can find it anymore.' },
+    ],
+    closing: 'What is something a friend of yours can do that you like to watch?',
+  },
+  {
+    id: 'w-early-needed-a-little-help',
+    theme: 'failure',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3', 'first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'You wanted to do it all by yourself, but you needed a little help. Did you still do it?',
+    options: ['Yes', 'No', 'We did it together'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad held my heavy juice pitcher with his whole hand. Later two fingers, then one, then none! The help got smaller and smaller!' },
+      { voice: 'An artist says', says: 'My crown points came out lumpy. Mom drew a zigzag line, and I cut along it. Her line, my cutting! I kept both.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother tied my sewing knot. Her old eyes could not thread her needle, so I did. God bless your new eyes, she said!' },
+      { voice: 'A skeptic says', says: 'Grandpa said, turn the lid the other way. It opened! Did I do it myself? Next day I opened it with no help.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I wanted to pour my own juice, and the pitcher was too heavy for me. The first morning, my dad put his hand under the pitcher and held nearly all of its weight. I only tipped it a little. I did not think that counted, and I told him so. The next morning he held it with two fingers. A few days after that, he used one finger, set against the side to keep it steady. I watched his hand the whole time, since I wanted to know how much of the pouring was mine. Each morning, a little more of it was. Then one day I looked down, and his hand was in his pocket. I had poured the whole glass, and I could not say which morning I had begun doing it alone. So I stopped thinking of help as one thing that is either there or not there. I think help comes in sizes. The size I needed kept getting smaller, and that was something I could watch.' },
+      { voice: 'An artist', says: 'My paper crown was going to have tall points all the way around, and I was going to make it all by myself. I cut and cut, and my points came out as lumps. The gold paper was nearly used up, and I felt sad and a little mad. I asked my mom to cut it for me. She did not cut it. She took a pencil and drew a thin zigzag line across my last piece of paper, up and down like mountains. Then she gave me back my scissors. I followed her line slowly, with my tongue between my teeth, and the points came out tall. I painted a jewel on each one. When I put my crown on and looked in the mirror, I could still see bits of her pencil line beside my cuts. I did not rub them out. The line was hers and the cutting was mine, and to my eyes the crown was prettier with both of us in it.' },
+      { voice: 'A grandparent of faith', says: 'A button had come off my doll\'s coat, and I meant to sew it back on all by myself. I could push the needle in and out, but I could not tie the knot at the end of the thread. I tried until the thread was gray from my fingers. I had to ask my grandmother, and I was sorry to. She tied my knot for me. Then she held out her own needle and thread, and she asked me for help. Her eyes were too old to find the needle\'s little hole, she said, and mine were new. I threaded it on my second try! I looked at her, and she was not sorry at all to have asked. God bless your new eyes, she said, and she went on sewing. Nobody had ever called a part of me a blessing before, and it happened on the very afternoon that I could not tie a knot. I believe the one who needs help and the one who is a blessing can be the same small person. That button stayed on for years, and I still say that I sewed it.' },
+      { voice: 'A skeptic', says: 'I could not get the lid off the peanut butter jar. I twisted it as hard as I could, and it only got tighter. My grandpa did not take the jar from me. He said, try turning it the other way. I did, and the lid came off in my hand. I held it up and shouted that I had done it by myself! My big brother said that I had not, since Grandpa had told me how. We argued about it all through lunch, and I could not prove that I was right. So the next day I asked for the jar again, and I asked everybody to say nothing. I turned the lid the other way, and it opened. Nobody had said a word. Grandpa\'s help had moved out of his mouth and into my head, and now it was mine. I am still not sure who was right about the first day. But I know how I check now. I wait for the next time, and I see what I can do with no one talking.' },
+    ],
+    closing: 'What do you like to make with someone else?',
+  },
+  {
+    id: 'w-early-job-feels-too-big',
+    theme: 'feelings',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3', 'first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'Toys are all over the floor, and cleaning up feels too big. Where could you start?',
+    options: ['The biggest things', 'The ones near me', 'One color first'],
+    simple: [
+      { voice: 'A scientist says', says: 'Cleaning my room felt too big. I said it would take all night! Dad played music. It took two songs!' },
+      { voice: 'An artist says', says: 'The messy floor looked like every color shouting. So I picked up only the red things. Then yellow. It became a looking game!' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother asked which toy needed me most. My doll, with no blanket! I started there. Grandmother\'s prayers started with whoever had the hardest day.' },
+      { voice: 'A skeptic says', says: 'Which start was best? I tried big toys first, then near ones, then cars first. Each way worked! Only standing still did not.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'Every toy I owned was on the floor of my room one evening, and my dad said it was time to clean up. I looked at it all, and my chest felt tight. I told him it would take until morning. He asked me whether that was something I knew or something I guessed. I had to say it was a guess. So we tested my guess. He put on some music, and I began with the blocks, since they were nearest my feet. I was dropping the last crayon into its tin as the second song ended. My job had been two songs long! My guess had been a whole night long. The too-big feeling had felt just like a fact. It had been a guess, and not a good one. I guessed again on other nights, and I checked with the songs. Most nights, my guess was bigger than the job. I still get that tight feeling before a big job. I treat it as a guess now, and I go and find out.' },
+      { voice: 'An artist', says: 'When the floor of my room was covered with toys, it looked to me like a painting gone wrong, with every color shouting at once. I did not know where to begin, so I began with red. I picked up the red things only. There was a red truck, a red sock, a red crayon and the red hat from my dress-up box. When the red was gone, the whole floor looked different. It was calmer, like a picture with one loud color taken out. Then I did the yellow things. My mom came to the door to see why I was so quiet. By then I was hunting for the last of the blue, and I found it under my pillow, one blue mitten. I had not once thought about how big the job was. My eyes had been too busy looking. I think a big mess is too much to see all at once. One color is just the right amount to see.' },
+      { voice: 'A grandparent of faith', says: 'I was staying at my grandmother\'s house, and one evening every toy I had brought with me was on her floor. She said it was time to clean up. I looked at it all, and I did not know where to put my hands first. My grandmother did not point at anything, and she asked me which one of them needed me the most. I looked again, and this time I saw my rag doll, lying face down by the door with no blanket on her. I picked her up first, wrapped her in her blanket and set her on my bed. After that I found the bear who had lost his hat, and then the book with a bent page. Each one showed me the next. Later, in the dark, I heard my grandmother saying her prayers. She did not pray for the whole world at once. She began with the one who had had the hardest day. That night it was our neighbor, whose roof had leaked. I believe that is a good place for me to begin. I start with the one who needs me most, and the rest take their turns.' },
+      { voice: 'A skeptic', says: 'I used to stand in the middle of my messy room, trying to work out the best place to start. I thought there had to be one right way. So I ran a test that took three nights. The first night, I started with the biggest things, my toy garage and my stuffed bear. The floor looked better quickly, and then the little things took a long time. The second night, I started with whatever was nearest my feet and worked out toward the walls. The third night, I did the cars first, then the books, then everything else. I wanted to find the winner. There was no winner at all! Each way got the floor clean before bed, and each one had a slow part. One thing did lose, though. It was standing in the middle and choosing, which cleaned up nothing. Now I pick any start, and I begin. If it turns out to be a poor one, I can switch.' },
+    ],
+    closing: 'What is the first thing you like to put away?',
+  },
+  {
+    id: 'w-early-looked-easy',
+    theme: 'failure',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3', 'first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'You watched someone do it, and it looked easy. Then you tried, and it was hard. Why do you think that is?',
+    options: ['They practiced a lot', 'It is new for me', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Mom cracked eggs with one tap. Mine went everywhere! I asked her to go slowly. I counted four small moves, hiding in one!' },
+      { voice: 'An artist says', says: 'My cousin skipped, and it looked like floating! My eyes knew how. My feet did not yet. Feet need their own practice.' },
+      { voice: 'A grandparent of faith says', says: 'Grandfather shelled peas so fast! My peas shot across the porch. He slowed his hands down to mine. I believe love slows down.' },
+      { voice: 'A skeptic says', says: 'My brother\'s top looked easy. Mine fell over! Then my little sister watched me drink from a cup. To her, that looked easy!' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My mom could crack an egg with one tap and no mess at all. It looked like the easiest job in the kitchen. One Saturday she let me try, and my egg went everywhere, with bits of shell in the bowl and yolk on my sleeve. I could not understand it. I had watched her do it a hundred times! So I asked her to crack the next egg as slowly as she could, and I watched her hands and nothing else. First there was a firm tap on the rim of the bowl. Then she turned the crack to face up, set both thumbs against it, and pulled the two halves apart. That made four small moves, and I had never seen one of them. Her hands were so quick that the moves had run together into one. My next egg still had some shell in it. But now I knew what I was practicing. When something looks easy, I ask to see it done slowly, so that the hidden parts come out.' },
+      { voice: 'An artist', says: 'At my aunt\'s house, my big cousin skipped down the long hall, and it looked like floating. I watched her go up and back, up and back, until I could see it with my eyes shut. It went step and hop, step and hop. Then I tried it myself. My feet would not do what the picture in my head did. They galloped, and then they tangled, and I sat down hard on the rug. I was mad at my feet. Then I thought about how I had spent that afternoon. My eyes had been practicing the whole time, just by watching. My feet had only begun! So of course my eyes were far ahead of them. I got up and followed my cousin slowly, whispering step and hop, so that my feet could have their own turn to learn. I think watching teaches the eyes, and only doing teaches the feet.' },
+      { voice: 'A grandparent of faith', says: 'On summer evenings, my grandfather shelled peas on the back porch, with a bowl in his lap. He ran his thumb down a pod, and the peas rattled into the bowl, all in one breath. I sat down beside him to help. My pods would not open. When I squeezed them, the peas shot across the porch, and the dog ate them. I said it was too hard, and I began to cry. My grandfather did not tell me it was easy. He said his own first peas had gone to the chickens. Then he did a thing I have never forgotten. He slowed his hands down until they were as slow as mine. We opened one pod each, together, and then one more. He could have filled the bowl three times while we did that. I believe that is one of the things love does. It slows down, and it keeps you company. I have tried to be slow like that ever since.' },
+      { voice: 'A skeptic', says: 'My big brother could spin a wooden top with one flick of his fingers. It looked like nothing at all. When I tried it, my top fell over and rolled under the couch, again and again. I decided there was a trick, and that he was keeping it from me. Then one morning at breakfast, I saw my little sister watching me. I was drinking milk from a cup with no lid. She stared at my cup as if I were doing magic. Then she tried with her own cup, and the milk went down her front. I almost laughed, and then I remembered something. I had no trick at all. I had spilled milk down my own front for most of a year, and I had forgotten all about it. So to my sister, I was the one who made it look easy! I went back to my top with a different idea. Easy was not something the top had. It was something my brother\'s fingers had, after all his spins, and I never found out how many spins that was.' },
+    ],
+    closing: 'What can you do now that a baby cannot do yet?',
+  },
+  {
+    id: 'w-early-friend-said-no-thank-you',
+    theme: 'feelings',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3', 'first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'You asked your friend for a hug, and your friend said, no thank you. How does that feel?',
+    options: ['A little sad', 'Okay', 'Both'],
+    simple: [
+      { voice: 'A scientist says', says: 'A friend said no thank you to my hug. I felt sad. But I say no to Mom\'s hugs sometimes, and I love Mom!' },
+      { voice: 'An artist says', says: 'My friend said no thank you, and my open arms felt empty. So I wiggled my fingers hello. She wiggled hers back!' },
+      { voice: 'A grandparent of faith says', says: 'After church, I hid from kisses behind Grandmother. She did not pull me out. I felt safe! My friend\'s no was hers, like mine.' },
+      { voice: 'A skeptic says', says: 'I got mad at my friend\'s no. Dad asked, red cup or blue? He was ready for both. I was only ready for yes!' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My friend at school said no thank you to my hug one morning, and I felt sad. I wondered what I had done wrong. I had no way to see what was inside his no. So I decided to look inside my own. For a few days, I noticed every time I did not want a hug from my mom. Once I was hot from running. Once I was in the middle of building a block tower, and I did not want to let go of it. Once I just felt like being in my own space, and I could not say why. I counted them up, and not one of my no thank yous had been about the person. I loved my mom all three times! So it seemed likely that my friend\'s no was the same kind as mine. It was about the hug and the moment, and it was not about me. I still felt a little sad. I only stopped adding a second sad feeling on top of the first.' },
+      { voice: 'An artist', says: 'I ran up to my friend with my arms wide open, and I remembered just in time to ask first. She said, no thank you. My arms were still up in the air, and I did not know where to put them. They felt as empty as two coat sleeves. I did not hug her anyway. I wiggled my fingers at her instead, like two butterflies. She looked at them, and she laughed, and she wiggled hers back. After that, it turned into our own hello. Some mornings she bumped her elbow against mine. Some mornings she only smiled from across the room, and I learned to see that smile as a whole hello. Once in a long while she asked me for a hug, and those were very good days. I think caring has more shapes than one. A hug is a big, round one. A wave is a small, bright one, and my friend got to pick the shape that fit her that day.' },
+      { voice: 'A grandparent of faith', says: 'When I was small, I did not like to be kissed by my great-aunts after church. There were four of them, and they all wore the same powder. One Sunday I hid behind my grandmother\'s skirt. She did not pull me out. She told her sisters that I was not for kissing that day, and they laughed kindly and let me be. I have never forgotten how safe that felt. So when a girl in my class said no thank you to my hug, I knew just where she was standing. I had stood there myself, behind a skirt. It still made me a little sad, and I told my grandmother so that evening. She said that a sad feeling and a right thing can sit in the same chair. I believe each of us is given our own body to look after. My friend was looking after hers, as I had looked after mine, and I could be a little sad and glad for her too.' },
+      { voice: 'A skeptic', says: 'When my friend said no thank you to my hug, I got mad, and I told him that it was not fair. I had asked him nicely! My dad heard me, and he asked me a question of his own. Did I want the red cup or the blue cup at supper? I said that I wanted blue. He asked what would have happened if I had said red. Nothing, I said, I would have had the red cup. Then I saw what he was showing me. His question had two good answers, and he was ready for either one. Mine had only one answer that I would take. So I had not really been asking my friend. I had been telling him, in an asking voice. That was a hard thing to find out about myself. I practiced after that day. Before I ask for a hug, I check that I am ready for a yes and ready for a no. If I am only ready for a yes, I wait.' },
+    ],
+    closing: 'How do you like to say hello to a friend?',
+  },
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',
@@ -50289,6 +52032,70 @@ export function daysSinceBackup(lastAt, now) {
   if (!lastAt) return null;
   return Math.floor((new Date(now) - new Date(lastAt)) / 86400000);
 }
+
+// A backup file's text (pass OA, Mikey's answer to Q135 (a)). In plain terms: until pass OA each file was written with two-space
+// indents, which made it 78 percent larger than the same data written compact (three students through college, engineer S's
+// measure: 16,107,366 bytes against 9,053,697). Now each of the file's top-level parts is written compact on a line of its own, with no indent: the app's name, then the
+// recovery code, then its note, each still first in the file, so a person who opens it sees the code at once and its note's
+// "type the code above" stays true, while the records, the bulk of the file, take the compact form. A part with no value (one
+// JSON leaves out) is left out, as JSON.stringify leaves it out. The text reads back as the very same data as the indented form,
+// and restoring reads either (safeJson); tests/backup-forever.test.mjs restores a file of each form.
+export function backupText(backup) {
+  const lines = Object.keys(backup).map((k) => [k, JSON.stringify(backup[k])]).filter(([, v]) => v !== undefined).map(([k, v]) => `${JSON.stringify(k)}:${v}`);
+  return `{${lines.join(',\n')}}\n`;
+}
+
+// The note about the Home Screen (pass OA, Mikey's answer to Q135 (a)). In plain terms: Safari deletes everything a website saved
+// after seven days of Safari use without the site being used (WebKit, "Full Third-Party Cookie Blocking and More", March 24, 2020),
+// and a web app added to the Home Screen is "not part of Safari" and keeps its own count of days, which its use resets, so WebKit does
+// not expect its data to be deleted (the same post). A Home Screen app also keeps storage of its own, apart from Safari's (WebKit bug
+// 181849, "by design"), so a classroom is carried over by a backup file. An educator who opens the app in Safari on an iPhone or iPad
+// sees this note once, on My Classroom, and never a child (src/ui.jsx, HomeScreenNote). homeScreenNoteDue decides from what the
+// browser says of itself: an iPhone, iPod or iPad (an iPad's Safari names itself a Macintosh, and a Mac has no touch screen, so a
+// Macintosh with more than one touch point is an iPad); Safari itself, whose name carries Version/ and Safari/ and none of the other
+// iPhone browsers' marks (CriOS/ Chrome, FxiOS/ Firefox, EdgiOS/ Edge, OPiOS/, OPT/ and OPX/ Opera, Ddg/ DuckDuckGo, GSA/ the Google
+// app); not opened from the Home Screen (navigator.standalone, or a display mode of standalone or fullscreen); and only where the
+// page keeps the records in the browser itself (ownStorage: the standalone page, whose own storage script is running), since in the
+// claude.ai preview the host keeps them, Safari's rule does not reach them, and the note would not be true there. The words name
+// Safari's Share menu, which Apple's guide for iOS 26 reaches by the More button, or directly when the tabs sit at the top or bottom.
+// The two names a teacher looks for on the screen, Add to Home Screen and Backup classroom, are kept whole by no-break spaces, as the
+// too-old note keeps its names (tools/too-old.mjs).
+export const HOME_SCREEN_NOTE = {
+  title: 'Add this app to the Home Screen',
+  lines: [
+    'Safari can erase the work saved here once seven days of Safari use go by without this app being used. Opened from the Home Screen, the app is not part of Safari. It keeps its own count of days, which starts again each time the app is used, so Apple does not expect that rule to erase its work.',
+    "The Home Screen app keeps its own work, apart from Safari's. Back up this classroom here first, then create an account there and restore the file from Backup\u00A0classroom.",
+    "In Safari's Share menu, choose Add\u00A0to\u00A0Home\u00A0Screen.",
+  ],
+  button: 'Got it',
+};
+export function homeScreenNoteDue({ userAgent, maxTouchPoints, standalone, ownStorage } = {}) {
+  const ua = String(userAgent || '');
+  const apple = /\b(?:iPhone|iPad|iPod)\b/.test(ua) || (/\bMacintosh\b/.test(ua) && Number(maxTouchPoints) > 1);
+  const safari = /\bVersion\/\d/.test(ua) && /\bSafari\//.test(ua) && !/\b(?:CriOS|FxiOS|EdgiOS|OPiOS|OPT|OPX|Ddg|GSA)\//.test(ua);
+  return ownStorage === true && apple && safari && standalone !== true;
+}
+
+// What the screens say when this device cannot read or write its saved work (pass OA, round one's code read: MF1, MF2 and SC7). In
+// plain terms: since pass OA the standalone page keeps every record in the browser's database (tools/store-shim.mjs), where a read can
+// fail while the record is there, so a read that failed is never taken for a missing one (src/ui.jsx, storageGet). The step that asked
+// stops, nothing is written, and the screen says so in these words. opened is the welcome screen's, when the app cannot read its saved
+// work as it opens or when a student's name is tapped; unchanged is an educator's, after a step that reads a student's saved work before
+// it would write (Open report, Move forward, Add, Merge here, Who Needs Help, the Story Log and Restore from backup); noBackup is Manual
+// backup's. stepNotSaved and changeNotSaved follow a save that failed, a student's step and an educator's change, and end with the same
+// two sentences (SAVE_WHY): the save note said "This happens only during incognito browsing or when browser storage is full." until pass
+// OA, where a save can also fail when the database cannot be reached. A write past the browser's room fails with a QuotaExceededError
+// (MDN, Storage quotas and eviction criteria, January 5, 2026), and Safari's own message for a lost database is "Connection to Indexed
+// Database server lost. Refresh the page to try again" (WebKit bug 201483), which is why each line says to close the app and open it
+// again. Incognito is no longer named: no source showed a save failing in a private window of a browser the page supports.
+const SAVE_WHY = 'A save can fail when browser storage is full or when this device cannot reach its saved work. Close the app and open it again.';
+export const SAVED_WORK_WORDS = Object.freeze({
+  opened: 'This device could not open its saved work. Nothing was erased. Close the app and open it again.',
+  unchanged: 'This device could not open its saved work, so nothing was changed. Close the app and open it again.',
+  noBackup: 'This device could not open its saved work, so no backup was made. Close the app and open it again.',
+  stepNotSaved: `This step could not be saved on this device. It still counts for this session. ${SAVE_WHY}`,
+  changeNotSaved: `That change could not be saved on this device. ${SAVE_WHY}`,
+});
 
 // ---------------------------------------------------------------------
 // 3. CORE RULES

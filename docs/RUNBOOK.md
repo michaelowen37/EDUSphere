@@ -54,7 +54,16 @@ student's record lives on that device. That means:
 - Nothing can go down at 2 a.m., because nothing is running.
 - A bug reaches a school only when they load a new copy of the file.
 - "I lost my data" means the browser's storage was cleared or the device changed.
-  Phase 0 keeps no copy anywhere else. Say so plainly when you sell it.
+  Phase 0 keeps no copy anywhere else. Say so plainly when you sell it. Safari erases
+  a site's saved work after seven days of Safari use without a visit (WebKit, March
+  2020), so on an iPhone or iPad the app is best opened from the Home Screen, which
+  keeps its own storage and its own count of days; the restore from the last backup
+  file brings a classroom back.
+- Since pass OA each record lives in the browser's IndexedDB, moved there once from
+  localStorage (tools/store-shim.mjs). A build from before pass OA opened at the same
+  address afterwards finds nothing in localStorage and shows an empty classroom, so
+  never publish or roll back to a build from before pass OA at an address that has
+  run a later one; restore from a backup file instead.
 
 The only maintenance in phase 0 is fixing bugs in the file and sending a new one.
 
@@ -119,7 +128,7 @@ will need them quickly. Agree a response time in writing.
 - `./check.sh` must end with ALL CHECKS PASSED.
 - Try the change yourself on a phone and a laptop.
 - Never ship on a Friday afternoon or the day before a school's first day.
-- Keep the previous version ready to roll back to.
+- Keep the previous version ready to roll back to (never one from before pass OA, at an address that has run pass OA or later; see phase 0 above).
 
 ## Backups and data requests
 

@@ -166,8 +166,12 @@ ok('every start arrow in the tracing lessons sits on its stroke, curves included
     await page.evaluate(() => window.__eduTest.goTo('overview')); await page.waitForTimeout(150);
     await page.evaluate((m) => window.__eduTest.openModule(m), id); await page.waitForFunction(() => window.__eduTest.screen === 'lesson'); await page.waitForTimeout(400);
     let at = 0;
+    // Each Next pressed again until the next line's dot lights (since pass NZ, the lead: Feelings and what we do's first four lines grew
+    // a sentence each, so at 320 by 568 their Next sits under the fold with the scroll cue showing, a first tap can go to the cue's glide,
+    // and the walk read the line before the faces, no faces in it; tools/lesson-look.mjs presses again the same way).
+    const litAt = () => page.evaluate(() => [...document.querySelectorAll('[data-lesson-dots] span')].findIndex((d) => d.hasAttribute('data-lit')));
     for (const [, line, n] of grids.filter(([g]) => g === id)) {
-      for (; at < line; at++) { await page.getByRole('button', { name: 'Next', exact: true }).first().click({ force: true }); await page.waitForTimeout(150); }
+      for (; at < line; at++) { for (let t = 0; t < 5 && (await litAt()) !== at + 1; t++) { await page.getByRole('button', { name: 'Next', exact: true }).first().click({ force: true }); await page.waitForTimeout(t ? 500 : 300); } }
       await page.waitForFunction((k) => { const dots = [...document.querySelectorAll('[data-lesson-dots] span')]; return dots.findIndex((d) => d.hasAttribute('data-lit')) === k; }, line, { timeout: 5000 }).catch(() => {});
       await page.waitForTimeout(250);
       const w = await widths(); read.push({ id, line, n, w });
@@ -190,6 +194,18 @@ ok('every start arrow in the tracing lessons sits on its stroke, curves included
 // cue shows wherever more than a third of Next is hidden, and at least one tap left the page below its top with Next so hidden, so the
 // case is met. Its plant is the re-check's second read taken out of ScrollCue in a copy of the screens, which tools/undo-alone.mjs runs
 // with this test.
+// Where each tap lands (pass OA, round one's code read, its MF3, and the fix round's measure). The glide carries Next up fast, about 47
+// pixels in the 20 ms between this test reading Next's place and its tap arriving, so a tap aimed at Next's middle landed on the page
+// behind Next, 14 to 27 pixels below it, in two of three 10 ms tries: every press, touch and click arrived, on what lay under the point,
+// and line 6 stayed open. Until the fix such a try was set aside by how the page looked after it (line 6 open, Next whole, no cue), which
+// is how a Next that swallows a tap looks too. Now a listener on the window, in the capture phase, before the app hears anything, keeps
+// each try's first press and click, what each landed on and Next's box at that instant; the tap aims 10 pixels below Next's top, read in
+// the round trip that arms the listener (12 of 12 such taps landed, against 10 of 12 aimed at the middle); a try is taken again, up to
+// three tries a wait, only when neither its press nor its click landed on Next and the press fell outside Next's box as the page stood
+// when it arrived, since such a tap tests nothing of Next. Every other try counts, each wait needs one, and a counted try opens line 7
+// with the cue's rule held or fails: a press on Next that opens nothing, a press inside Next's box on something drawn over it, and a try
+// with no press at all. Two plants run last, judged by the same rule, and each must fail it: a click on Next stopped before the app
+// hears it (a Next that swallows a tap that landed on it) and a clear layer laid over Next.
 { const ctx = await browser.newContext({ viewport: { width: 320, height: 568 }, screen: { width: 320, height: 568 }, hasTouch: true, isMobile: true });
   await ctx.addInitScript(() => { try { localStorage.setItem('edusphere_v1_theme', 'light'); } catch (e) { /* none */ } });
   const pg = await ctx.newPage(); await pg.goto(new URL('../../index.html', import.meta.url).href); await pg.waitForTimeout(900);
@@ -201,29 +217,74 @@ ok('every start arrow in the tracing lessons sits on its stroke, curves included
   for (const n of ['Skip tour', 'Later', 'Got it', 'Later', 'Got it']) await tapIf(n);
   await pg.getByRole('button', { name: 'Walk through early years' }).first().click({ force: true }); await screenIs('overview'); await pg.waitForTimeout(500); await tapIf('Later');
   const lit = () => pg.evaluate(() => [...document.querySelectorAll('[data-lesson-dots] span')].findIndex((s) => s.hasAttribute('data-lit')));
-  const nextAt = () => pg.evaluate(() => { const e = document.querySelector('[data-lesson-nav] button[aria-label="Next"]').getBoundingClientRect(); return { x: e.left + e.width / 2, y: e.top + e.height / 2, shows: e.top + e.height / 2 < innerHeight }; });
+  const NEXT = '[data-lesson-nav] button[aria-label="Next"]';
+  const nextAt = () => pg.evaluate((sel) => { const e = document.querySelector(sel).getBoundingClientRect(); return { shows: e.top + e.height / 2 < innerHeight }; }, NEXT);
   const read = () => pg.evaluate(() => { const r = document.querySelector('[data-lesson-next]').getBoundingClientRect(); return { y: Math.round(scrollY), hidden: Math.round(Math.max(0, Math.min(1, (r.bottom - innerHeight) / r.height)) * 100) / 100, cue: !!document.querySelector('[data-scroll-cue]') }; });
-  const tries = [];
-  for (const wait of [0, 10, 20, 40]) {
+  // The listener (pass OA): once a try arms it, it keeps the first press and the first click the window hears, each with what it landed
+  // on, its point and Next's box at that instant.
+  await pg.evaluate((sel) => { window.__quickTap = null;
+    const keep = (e) => { const t = window.__quickTap; if (!t || t[e.type]) return; const nx = document.querySelector(sel); const r = nx ? nx.getBoundingClientRect() : null; const el = e.target;
+      t[e.type] = { onNext: !!(el && el.closest && el.closest(sel)), on: el && el.tagName ? el.tagName.toLowerCase() + Object.keys(el.dataset || {}).map((k) => `[data-${k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase())}]`).join('') : String(el),
+        x: e.clientX, y: e.clientY, next: r ? { top: r.top, bottom: r.bottom, left: r.left, right: r.right } : null }; };
+    window.addEventListener('pointerdown', keep, true); window.addEventListener('click', keep, true); }, NEXT);
+  // One try: line 6 open with the page at its top, its cue tapped, then Next as soon as its middle shows and the wait has passed (the
+  // listener armed and Next's place read in one round trip, the tap at once), and 1.6 seconds later the line and Next read. A plant, when
+  // given, is laid in the page once line 6 is open and lifted when the try ends.
+  const once = async (wait, plant) => {
     await pg.evaluate(() => window.__eduTest.goTo('overview')); await screenIs('overview'); await pg.waitForTimeout(300);
     await pg.evaluate(() => window.__eduTest.openModule('how-friends-feel')); await screenIs('lesson'); await pg.waitForTimeout(1200);
-    for (let i = 0; i < 5; i++) { await pg.evaluate(() => document.querySelector('[data-lesson-nav] button[aria-label="Next"]').click()); await pg.waitForTimeout(150); }
+    for (let i = 0; i < 5; i++) { await pg.evaluate((sel) => document.querySelector(sel).click(), NEXT); await pg.waitForTimeout(150); }
     for (let k = 0; k < 30 && (await lit()) !== 5; k++) await pg.waitForTimeout(100);
-    await pg.evaluate(() => window.scrollTo(0, 0)); await pg.waitForTimeout(1700);
-    const c = await pg.evaluate(() => { const e = document.querySelector('[data-scroll-cue]'); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
-    if (!c) { tries.push({ wait, note: 'no cue on line 6' }); continue; }
-    await pg.touchscreen.tap(c.x, c.y);
-    for (let k = 0; k < 80 && !(await nextAt()).shows; k++) await pg.waitForTimeout(5);
-    if (wait) await pg.waitForTimeout(wait);
-    const n = await nextAt(); const yTap = await pg.evaluate(() => Math.round(scrollY));
-    await pg.touchscreen.tap(n.x, n.y); await pg.waitForTimeout(1600);
-    tries.push({ wait, yTap, line: (await lit()) + 1, ...(await read()) });
-  }
+    if (plant) await plant.lay();
+    try {
+      await pg.evaluate(() => window.scrollTo(0, 0)); await pg.waitForTimeout(1700);
+      const c = await pg.evaluate(() => { const e = document.querySelector('[data-scroll-cue]'); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+      if (!c) return { wait, note: 'no cue on line 6' };
+      await pg.touchscreen.tap(c.x, c.y);
+      for (let k = 0; k < 80 && !(await nextAt()).shows; k++) await pg.waitForTimeout(5);
+      if (wait) await pg.waitForTimeout(wait);
+      const n = await pg.evaluate((sel) => { const e = document.querySelector(sel).getBoundingClientRect(); window.__quickTap = {}; return { x: e.left + e.width / 2, y: e.top + 10, yTap: Math.round(scrollY) }; }, NEXT);
+      await pg.touchscreen.tap(n.x, n.y); await pg.waitForTimeout(1600);
+      const hit = await pg.evaluate(() => { const t = window.__quickTap || {}; window.__quickTap = null; return t; });
+      return { wait, yTap: n.yTap, press: hit.pointerdown || null, click: hit.click || null, line: (await lit()) + 1, ...(await read()) };
+    } finally { if (plant) await plant.lift(); }
+  };
+  // One judge for every try and both plants (pass OA): what the press and the click landed on, then what opened. A try whose press and
+  // click both missed Next, the press outside Next's box as the page stood when it arrived, tested nothing of Next and is taken again;
+  // any other try counts, and holds only when line 7 opened with the cue's rule held.
+  const inside = (p) => !!p.next && p.x >= p.next.left && p.x <= p.next.right && p.y >= p.next.top && p.y <= p.next.bottom;
+  const judge = (x) => {
+    if (x.note) return { counts: true, held: false, why: x.note };
+    const p = x.press; const k = x.click; if (!p) return { counts: true, held: false, why: 'no press reached the page' };
+    const onNext = p.onNext || !!(k && k.onNext);
+    if (!onNext && !inside(p)) return { counts: false, held: false, why: `its press at ${Math.round(p.y)} fell on ${p.on}, outside Next${p.next ? `, then at ${Math.round(p.next.top)} to ${Math.round(p.next.bottom)}` : ''}` };
+    if (!onNext) return { counts: true, held: false, why: `its press fell inside Next's box, on ${p.on} over it` };
+    if (x.line !== 7) return { counts: true, held: false, why: `its press ${p.onNext ? 'landed on Next' : `fell on ${p.on}`}, its click ${k ? (k.onNext ? 'on Next' : `on ${k.on}`) : 'never came'}, and line ${x.line} stayed open` };
+    if (x.hidden > 1 / 3 && !x.cue) return { counts: true, held: false, why: 'line 7 opened with more than a third of Next hidden and no cue' };
+    return { counts: true, held: true, why: "line 7 opened with the cue's rule held" };
+  };
+  const tries = []; const again = [];
+  for (const wait of [0, 10, 20, 40]) for (let k = 0; k < 3; k++) { const x = { ...(await once(wait)) }; Object.assign(x, judge(x)); if (x.counts) { tries.push(x); break; } again.push(x); }
+  // The plants, last, each at 10 ms, the wait whose try had been set aside: a click on Next stopped in the window before the app hears it,
+  // and a clear layer laid over Next inside its own box, so it moves with Next as the page glides.
+  const PLANTS = [
+    { name: 'a click on Next stopped before the app hears it',
+      lay: () => pg.evaluate((sel) => { window.__swallow = (e) => { if (e.target && e.target.closest && e.target.closest(sel)) { e.stopImmediatePropagation(); e.preventDefault(); } }; window.addEventListener('click', window.__swallow, true); }, NEXT),
+      lift: () => pg.evaluate(() => window.removeEventListener('click', window.__swallow, true)) },
+    { name: 'a clear layer laid over Next',
+      lay: () => pg.evaluate((sel) => { const d = document.createElement('div'); d.setAttribute('data-plant-cover', ''); Object.assign(d.style, { position: 'absolute', top: '0', left: '0', right: '0', bottom: '0', zIndex: '5' }); document.querySelector(sel).parentElement.appendChild(d); }, NEXT),
+      lift: () => pg.evaluate(() => { for (const d of document.querySelectorAll('[data-plant-cover]')) d.remove(); }) },
+  ];
+  const plants = [];
+  for (const plant of PLANTS) for (let k = 0; k < 3; k++) { const x = { plant: plant.name, ...(await once(10, plant)) }; Object.assign(x, judge(x)); if (x.counts) { plants.push(x); break; } again.push(x); }
   await ctx.close();
-  const lost = tries.filter((x) => x.line !== 7 || (x.hidden > 1 / 3 && !x.cue)); const met = tries.filter((x) => x.y > 0 && x.hidden > 1 / 3);
-  console.log(`  (quick Next during the cue's glide, How do friends feel? line 6 at 320 by 568: ${tries.map((x) => x.note || `after ${x.wait} ms tapped at ${x.yTap}, line ${x.line} ${x.y} down, Next ${Math.round(x.hidden * 100)} percent hidden, cue ${x.cue ? 'shown' : 'none'}`).join('; ')})`);
-  ok('a quick Next during the scroll cue\'s glide opens the next line with the cue showing while more than a third of Next is hidden, How do friends feel?\'s line 7 at 320 by 568 with motion on, on the built page as a phone (pass NY, round two\'s screen read, M2)',
-    tries.length === 4 && lost.length === 0 && met.length >= 1, { tries }); }
+  const lost = tries.filter((x) => !x.held); const met = tries.filter((x) => x.y > 0 && x.hidden > 1 / 3);
+  const say = (x) => `${x.plant ? x.plant + ', ' : ''}after ${x.wait} ms${x.note ? ': ' + x.note : ` tapped at ${x.yTap}, ${x.why}${x.counts ? `; line ${x.line} ${x.y} down, Next ${Math.round(x.hidden * 100)} percent hidden, cue ${x.cue ? 'shown' : 'none'}` : ''}`}`;
+  console.log(`  (quick Next during the cue's glide, How do friends feel? line 6 at 320 by 568: ${tries.map(say).join('; ')}; taken again: ${again.map(say).join('; ') || 'none'}; plants: ${plants.map(say).join('; ')})`);
+  ok('a quick Next during the scroll cue\'s glide opens the next line with the cue showing while more than a third of Next is hidden, How do friends feel?\'s line 7 at 320 by 568 with motion on, on the built page as a phone (pass NY, round two\'s screen read, M2); a try taken again only when its tap missed Next as the page stood when the press arrived, at most three tries a wait (pass OA)',
+    tries.length === 4 && lost.length === 0 && met.length >= 1, { tries, again });
+  ok('the quick Next\'s rule fails a tap that landed on Next and opened nothing, as two plants judged by it show: a click on Next stopped before the app hears it, and a clear layer laid over Next (pass OA, round one\'s code read, MF3)',
+    plants.length === 2 && plants.every((x) => x.counts && !x.held), { plants, again }); }
 // Next and Go back in the claude.ai preview's page-tall frame (pass NY, round two's screen read, its M1): the app in a frame 5,000 pixels
 // tall under a 120-pixel header, served from another origin as the preview's is, the window a short laptop's; the window never scrolls
 // inside the frame, so what shows is the band the page around it shows. Next and Go back had asked only the window to scroll, so once
@@ -268,6 +329,64 @@ ok('every start arrow in the tracing lessons sits on its stroke, curves included
   console.log(`  (in the page-tall frame at ${W} by ${H}: ${opened.map((x) => `${x.label} to line ${x.line}${x.moved ? ' after the page around moved' : ''}, card top at ${x.top}`).join('; ')})`);
   ok('in the claude.ai preview\'s page-tall frame at 1280 by 480, Next and Go back open a line with its card\'s top on the screen after the page around the frame has moved to reach them (pass NY, round two\'s screen read, M1)',
     opened.length === 5 && above.length === 0 && opened.filter((x) => x.moved).length >= 2, { opened }); }
+// A pre-reader's Try again and next question in the same page-tall frame (pass NZ, round one, EARMARKS A198): they had asked only the
+// frame's window to go to its top (scrollToTop(false)), which never scrolls in such a frame, so once the page around had moved to reach
+// Try again or Next question, the question opened with its card's top above the screen, as a lesson's Next did until pass NY. A practice
+// round of Colors (pre-K 4, read aloud) at 1280 by 480: each of its first three questions is answered wrong, then Try again, then right,
+// then Next question, the page around scrolled to bring each button and each choice into view whenever it is not, as a reader scrolls;
+// after each Try again and each Next question the question's card top is on the screen, at 0 or below, and at least two of them needed
+// the page around moved, so the case is met. Its plant is scrollToTop(false) put back in tryAgain and nextQuestion in a copy of the
+// screens, which tools/undo-alone.mjs runs with this test.
+{ const http = await import('node:http'); const { readFileSync } = await import('node:fs');
+  const html = readFileSync(new URL('./page.html', import.meta.url));
+  const server = http.createServer((req, res) => { res.writeHead(200, { 'content-type': 'text/html' }); if (req.url.startsWith('/tall')) res.end(`<!doctype html><meta charset="utf-8"><body style="margin:0"><div style="height:120px"></div><iframe id="app" sandbox="allow-scripts allow-same-origin allow-forms" style="border:0;width:100%;height:5000px;display:block" src="http://127.0.0.1:${server.address().port}/page.html"></iframe><div style="height:600px"></div></body>`); else res.end(html); });
+  await new Promise((r) => server.listen(0, r)); const port = server.address().port;
+  const W = 1280, H = 480;
+  const ctx = await browser.newContext({ viewport: { width: W, height: 1000 } }); const op = await ctx.newPage();
+  await op.goto(`http://localhost:${port}/tall`);
+  const fr = op.frames().find((x) => x.url().includes('127.0.0.1'));
+  await fr.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'welcome', null, { timeout: 20000 });
+  await fr.getByRole('button', { name: 'Educator Login' }).click(); await op.waitForTimeout(300);
+  await fr.fill('input[placeholder="PIN"]', '2468'); await fr.fill('input[placeholder="PIN again"]', '2468');
+  await fr.fill('input[placeholder="This device\'s name"]', 'Tall'); await fr.selectOption('select[aria-label="Your state"]', 'TX');
+  await fr.getByRole('button', { name: 'Create account', exact: true }).click();
+  await fr.waitForFunction(() => window.__eduTest.screen === 'educator-pick', null, { timeout: 20000 }); await op.waitForTimeout(700);
+  for (const name of ['Skip tour', 'Later', 'Got it', 'Close']) { const b = fr.getByRole('button', { name, exact: true }); if (await b.count()) { await b.first().click({ force: true }); await op.waitForTimeout(200); } }
+  await fr.getByRole('button', { name: 'Walk through early years' }).first().click({ force: true });
+  await fr.waitForFunction(() => window.__eduTest.screen === 'overview', null, { timeout: 20000 }); await op.waitForTimeout(500);
+  await op.setViewportSize({ width: W, height: H }); await op.evaluate(() => window.scrollTo(0, 0)); await op.waitForTimeout(500);
+  await fr.evaluate(() => window.__eduTest.openModule('colours')); await fr.waitForFunction(() => window.__eduTest.screen === 'lesson', null, { timeout: 20000 }); await op.waitForTimeout(800);
+  // Where an element of the frame stands on the screen, the page around's own scroll taken in, and a tap at its middle once it is on the
+  // screen (the page around scrolled to it first, when it is not, and that move counted).
+  const onScreen = async (sel) => { const b = await fr.evaluate((s) => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, sel); if (!b) return null;
+    const y = await op.evaluate(() => window.scrollY); return { x: b.x, y: 120 + b.y - y, top: 120 + b.top - y, bottom: 120 + b.bottom - y }; };
+  const tapAt = async (sel) => { let b = await onScreen(sel); let moved = false; if (!b) return null;
+    if (b.bottom > H - 4 || b.top < 0) { await op.evaluate((dy) => window.scrollBy(0, dy), Math.round(b.bottom > H - 4 ? b.bottom - H + 12 : b.top - 12)); await op.waitForTimeout(400); moved = true; b = await onScreen(sel); }
+    await op.mouse.click(b.x, b.y); return { moved }; };
+  // The lesson to its last line, then its star, Start practice.
+  for (let i = 0; i < 20; i++) { const star = await fr.evaluate(() => !!document.querySelector('button[aria-label="Start practice"]')); if (star) break; await fr.evaluate(() => document.querySelector('[data-lesson-nav] button[aria-label="Next"]').click()); await op.waitForTimeout(150); }
+  await tapAt('button[aria-label="Start practice"]'); await fr.waitForFunction(() => window.__eduTest.screen === 'practice', null, { timeout: 20000 }); await op.waitForTimeout(900);
+  const qNow = () => fr.evaluate(() => { const q = window.__eduTest.question; return q ? { choices: q.choices, answer: q.answer, prompt: q.prompt, type: q.type } : null; });
+  // The row under the question holds one button at a time (Check answer, Try again or Next question): it is tapped only when its words
+  // are the ones named, else the case is noted as lost.
+  const ROW = '[data-practice-next] button'; const lost = [];
+  const tapRow = async (name) => { const said = await fr.evaluate((s) => { const b = document.querySelector(s); return b ? b.textContent.trim() : null; }, ROW); if (said !== name) { lost.push(`${name}: the row said ${said}`); return null; } return tapAt(ROW); };
+  const cardTop = async () => { const c = await onScreen('[data-question-card]'); return c ? Math.round(c.top) : null; };
+  const opened = [];
+  for (let k = 0; k < 3; k++) {
+    const q = await qNow(); if (!q || q.type !== 'choice') { opened.push({ k, note: 'no choice question' }); break; }
+    const wrong = q.choices.find((c) => c !== q.answer); const sel = (c) => `button[data-choice="${String(c).replace(/"/g, '\\"')}"]`;
+    await tapAt(sel(wrong)); await op.waitForTimeout(250); await tapRow('Check answer'); await op.waitForTimeout(900);
+    const t = await tapRow('Try again'); await op.waitForTimeout(900); opened.push({ k, after: 'Try again', moved: !!(t && t.moved), top: await cardTop() });
+    await tapAt(sel(q.answer)); await op.waitForTimeout(250); await tapRow('Check answer'); await op.waitForTimeout(900);
+    const prompt = q.prompt; const n = await tapRow('Next question');
+    for (let w = 0; w < 30; w++) { const x = await qNow(); if (x && (x.prompt !== prompt || x.answer !== q.answer)) break; await op.waitForTimeout(100); } await op.waitForTimeout(700);
+    opened.push({ k, after: 'Next question', moved: !!(n && n.moved), top: await cardTop() }); }
+  await ctx.close(); server.close();
+  const above = opened.filter((x) => x.note || x.top === null || x.top < 0); if (lost.length) console.log(`  (lost: ${lost.join('; ')})`);
+  console.log(`  (a pre-reader's practice in the page-tall frame at ${W} by ${H}: ${opened.map((x) => x.note || `question ${x.k + 1}, ${x.after}${x.moved ? ' after the page around moved' : ''}, card top at ${x.top}`).join('; ')})`);
+  ok('in the claude.ai preview\'s page-tall frame at 1280 by 480, a pre-reader\'s Try again and next question open with the question\'s card top on the screen after the page around the frame has moved to reach them (pass NZ, round one, EARMARKS A198)',
+    opened.length === 6 && above.length === 0 && lost.length === 0 && opened.filter((x) => x.moved).length >= 2, { opened, lost }); }
 await browser.close();
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exitCode = failed ? 1 : 0;

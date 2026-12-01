@@ -139,6 +139,63 @@ for (const [, cs, id] of LONG_ENTRIES) {
     if (spots.size < more.length || !more.some((m) => m.after < half) || !more.some((m) => m.after >= half)) bad.push(`${id}: after ${more.map((m) => m.after).join(',')}`); }
   ok('a story with six pictures spreads them through its paragraphs', bad.length === 0, bad.slice(0, 5).join(' | '));
 }
+// A picture stands after the paragraph it shows (pass NZ, EARMARKS A189). In plain terms: a child hears a paragraph and then sees its
+// picture, so a picture two paragraphs late shows something the story has already left. S1504, a sister biting a cookie with four
+// left on the plate, stood after the paragraph where the boy eats one and three are left. A machine cannot read every scene against
+// its paragraph (a reader does, by the picture brief), so this holds each picture a read has moved, by a word only the paragraph
+// it shows says. Near miss: S1504 where it stood, after paragraph 5, which fails.
+// Since round one's code read of pass NZ (its item 5) the table holds the other two pictures this pass moved: S1563, the teacher saying
+// a name slowly, after the paragraph where the teacher speaks (it stood one later, after the clapping), and S1699, the girl singing to
+// her doll, after the paragraph with the doll (it stood one earlier, after dynamics). Near misses: each where it stood, which fails.
+{
+  const MOVED = { S1504: ['one-more-one-less', 'sister'], S1563: ['syllables', 'teacher'], S1699: ['loud-and-soft', 'doll'] };
+  const placed = (id, serial, word, at) => { const st = STORIES[id]; const m = st && (st.more || []).find((x) => x.serial === serial); const after = at === undefined ? m && m.after : at;
+    return !!m && new RegExp('\\b' + word + '\\b').test(st.words[after] || '') && st.words.filter((w) => new RegExp('\\b' + word + '\\b').test(w)).length === 1; };
+  const bad = Object.entries(MOVED).filter(([serial, [id, word]]) => !placed(id, serial, word)).map(([serial]) => serial);
+  const WAS = [['one-more-one-less', 'S1504', 'sister', 5], ['syllables', 'S1563', 'teacher', 3], ['loud-and-soft', 'S1699', 'doll', 4]];
+  ok(`a picture a read has moved stays after the paragraph it shows (${Object.keys(MOVED).length} held; S1504 after paragraph 5, S1563 after 3 and S1699 after 4, as they stood, each caught)`, Object.keys(MOVED).length === 3 && bad.length === 0 && WAS.every(([id, serial, word, at]) => !placed(id, serial, word, at)), bad.join(', '));
+}
+// A paragraph that opens with he or she never follows one that ends on another person's sentence (round one's lesson read of pass NZ, its
+// item 1). In plain terms: count-to-10's first paragraph now ends "His dad stood at the bottom to watch.", and its second opened "He climbed
+// and counted.", so a listener heard the dad climb; it opens "Sam climbed and counted." now, in its words and in its recording's line (the
+// tagged stories' check above holds the two alike). Since the lead's fix of pass NZ (fix engineer FA's report) every pre-K and kindergarten
+// story is read, where a child hears the story and cannot read back: draw-the-shapes had the same shape ("Her teacher made a little dot
+// ..." before "She put her crayon on the dot", now "Ada put her crayon"). A pronoun is read as unclear where it is the one the child's own
+// his or her gives (He after His, She after Her) and the other person could be called it too (a dad is he, a mom she, a teacher or a
+// cousin either); He after "Her dad ..." is the dad, and She after "Her brother ..." the child, each clear. Read only where a child
+// listens: three high school stories open She or He after a teacher's sentence, which their readers place by what follows. Plants: the
+// two paragraphs as they stood, each caught; near misses, He after a girl's dad and She after a girl's brother, each passed.
+{
+  const MALE = /^(?:dad|grandpa|brother|uncle)$/; const FEMALE = /^(?:mom|grandma|sister|aunt)$/;
+  const afterOther = (words) => words.slice(1).filter((w, i) => { const last = words[i].split(/(?<=[.!?])\s+/).pop();
+    const m = /^(His|Her|Their) (dad|mom|grandma|grandpa|teacher|sister|brother|aunt|uncle|cousin)\b/.exec(last);
+    if (!m || /\b(?:and|but|so) [A-Z][a-z]+\b/.test(last)) return false;
+    const pro = (/^(He|She)\b/.exec(w) || [])[1]; if (!pro) return false;
+    const own = m[1] === 'His' ? 'He' : m[1] === 'Her' ? 'She' : null; const may = MALE.test(m[2]) ? 'He' : FEMALE.test(m[2]) ? 'She' : pro;
+    return pro === own && pro === may; }).length;
+  const gradeOf = new Map([...L.COURSES.flatMap((c) => c.modules.map((m) => [m.id, c.grade])), ...L.COURSES.map((c) => [c.id, c.grade])]);
+  const EARLY = ['PK3', 'PK4', 'K'];
+  const early = [...Object.entries(STORIES), ...Object.entries(COURSE_STORIES), ...Object.entries(MASTERY_STORIES)].filter(([id, s]) => EARLY.includes(gradeOf.get(id)) && Array.isArray(s.words));
+  const unclear = early.filter(([, s]) => afterOther(s.words) > 0).map(([id]) => id);
+  const ten = STORIES['count-to-10'].words; const tenStood = ten.map((w, i) => (i === 1 ? w.replace(/^Sam climbed/, 'He climbed') : w));
+  const dot = STORIES['draw-the-shapes'].words; const dotStood = dot.map((w, i) => (i === 1 ? w.replace(/^Ada put her crayon/, 'She put her crayon') : w));
+  const nearMisses = [['Mia ran home. Her dad waited at the door.', 'He waved to her.'], ['Mia ran home. Her brother waited at the door.', 'She waved to him.']].map(afterOther);
+  ok(`no paragraph of a pre-K or kindergarten story opens with he or she where the child's own his or her and another person's sentence before it both fit, after a sentence that opens His, Her or Their and a family word or teacher (${early.length} stories read); planted, count-to-10's and draw-the-shapes' second paragraphs as they stood, each caught, and He after a girl's dad and She after a girl's brother, each passed`,
+    early.length >= 250 && unclear.length === 0 && /^Sam climbed and counted\./.test(ten[1]) && /^Ada put her crayon/.test(dot[1]) && afterOther(tenStood) === 1 && afterOther(dotStood) === 1 && nearMisses.every((n) => n === 0), JSON.stringify({ unclear, early: early.length }));
+}
+// A story's pictures are listed in the order of the paragraphs they follow (round one's code read of pass NZ, its item 6). In plain
+// terms: on paper the screen sets each picture's side by its place in the list (StoryArt's edu-pic-left and edu-pic-right, src/ui.jsx),
+// alternating, so a picture listed out of order lands on the wrong side, and comparing-fractions listed S1753 (after paragraph 4) before
+// S1754 (after paragraph 3). Every story, long story and mastery story is read: its more list's after values never fall. Near miss:
+// comparing-fractions' list as it stood, which fails.
+{
+  const falls = (more) => (more || []).some((m, i, all) => i > 0 && m.after < all[i - 1].after);
+  const sets = [STORIES, COURSE_STORIES, MASTERY_STORIES].flatMap((set) => Object.entries(set));
+  const fallen = sets.filter(([, st]) => falls(st.more)).map(([id]) => id);
+  const listed = sets.filter(([, st]) => (st.more || []).length > 1).length;
+  const cf = STORIES['comparing-fractions'].more; const asStood = cf.map((m) => (m.serial === 'S1753' ? cf.find((x) => x.serial === 'S1754') : m.serial === 'S1754' ? cf.find((x) => x.serial === 'S1753') : m));
+  ok(`every story lists its pictures in the order of the paragraphs they follow (${listed} lists of two or more read; comparing-fractions' S1753 before S1754, as it stood, caught)`, fallen.length === 0 && listed >= 854 && falls(asStood) && !falls(cf), fallen.join(', '));
+}
 // Coloring pages from lessons (2026-09-24, Mikey): exactly one page for every pre-K to grade 2 lesson and none for older
 // ones, serials D28 upward with no gaps or repeats, a plain scene with no numbers in it, and the listing rule: a page shows
 // only when its lesson is passed and its art exists.
@@ -487,9 +544,11 @@ for (const [, cs, id] of LONG_ENTRIES) {
     CS652: 'a river seen far below through a train window, the girl inside the train',
     P145: 'sitting on a bench well away from the swing, at no height (pass MV)',
   };
-  const WAITING_K2 = ['S222', 'S239', 'S263', 'S275', 'S314', 'S338', 'S380', 'S401', 'S407', 'S434', 'S1593', 'S1644', 'S1681', 'S1718', 'S2784', 'S2891', 'S3245', 'S3659', 'S3699', 'S3701', 'S3702', 'S3765', 'S3774', 'D78', 'D99', 'D114', 'D168', 'D176', 'D212', 'D235', 'P69',
-    // Since round three's alignment read, the rows whose background holds the street, the creek or the beach.
-    'S374', 'S375', 'S408', 'S1520', 'S1522', 'S1534', 'S1576', 'S1602', 'S1680', 'S1686', 'S1687', 'S1699', 'S1719', 'S1256', 'CS391', 'CS392', 'CS394', 'CS395', 'CS396', 'CS563', 'CS564',
+  const WAITING_K2 = ['S222', 'S263', 'S275', 'S314', 'S338', 'S380', 'S401', 'S407', 'S434', 'S1593', 'S1644', 'S1681', 'S1718', 'S2784', 'S2891', 'S3245', 'S3659', 'S3699', 'S3701', 'S3702', 'S3765', 'S3774', 'D78', 'D99', 'D114', 'D168', 'D176', 'D212', 'D235', 'P69',
+    // Since round three's alignment read, the rows whose background holds the street, the creek or the beach. Since pass NZ without
+    // S1256, the girl at the parade, whose mom stands behind her on the sidewalk in its prompt (EARMARKS A189), and since round one's
+    // picture read without S239, whose dad watches from the foot of the ladder, and S1699, singing to her doll at home, 55 in all.
+    'S374', 'S375', 'S408', 'S1520', 'S1522', 'S1534', 'S1576', 'S1602', 'S1680', 'S1686', 'S1687', 'S1719', 'CS391', 'CS392', 'CS394', 'CS395', 'CS396', 'CS563', 'CS564',
     // Since pass MV, the rows with a swing (round one's story and picture check).
     'S3071', 'S3694', 'D129', 'D182', 'D205', 'D224'];
   const courseOf = (id) => L.COURSES.find((c) => c.id === id || c.modules.some((m) => m.id === id));
@@ -519,7 +578,8 @@ for (const [, cs, id] of LONG_ENTRIES) {
   const NOT_ONE = /\bbaby (doll|bottle|chick|duck|goat|animal|bird|turtle|elephant|bear|deer|seal|owl|fox|teeth|tooth|carrots?|spinach|shower)s?\b/gi;
   const ADULT = /\b(grown-ups?|woman|man|teacher|mom|mother|dad|father|grandpa|grandma|grandmother|grandfather|parent|lifeguard|adult|aunt|uncle|coach|librarian|crossing guard|police officer)\b/i;
   const BABY_READ = {};
-  const WAITING_K2 = ['S3158', 'S1256'];
+  // Since pass NZ only S3158 waits: S1256 painted a baby asleep in a stroller that its story never had, and shows none (EARMARKS A189).
+  const WAITING_K2 = ['S3158'];
   const courseOf = (id) => L.COURSES.find((c) => c.id === id || c.modules.some((m) => m.id === id));
   const flagged = (scene, prompt) => YOUNG.test(`${scene} ${prompt}`.replace(NOT_ONE, '')) && !ADULT.test(prompt);
   const hits = []; let rows = 0;
@@ -659,5 +719,66 @@ for (const [, cs, id] of LONG_ENTRIES) {
   const now = onceEach(src); const firstPage = src.split('\n').find((l) => /^  '[a-z0-9-]+': \['D/.test(l));
   const planted = onceEach(src + "\nSTORIES['count-to-3'] = {\n").ok || onceEach(src.replace(firstPage, firstPage + '\n' + firstPage)).ok;
   ok(`each story is written once (${now.ids} story ids, ${Object.keys(STORIES).length} stories) and each coloring page once (${now.pages}), a story and a coloring page written twice, planted, each caught`, now.ok && now.ids === Object.keys(STORIES).length && now.pages === Object.keys(COLOR_PAGES).length && !planted, JSON.stringify(now)); }
+// Pass OA's fix round (round one's read of the eight pre-K stories of Domain I, and the lead's two additions). In plain terms: each
+// fault a reader found in what a child hears or sees is held here by the order of the story's own words, so it cannot come back.
+// A child who spins holding a friend's hands asks first and stands still before letting go (letting go mid-spin drops both
+// children); a thing a child holds is in the words before it is held (Jonah's ball, in both his stories); a phrase sits beside
+// the word it belongs to (the turtle is the picture, not Grandma); a grown-up asked for help says yes before the hint; a door is
+// opened before a child runs out of it; a whistle is tried with the lips in a tiny hole, in the words and in the picture row; and
+// no narration of these calm stories is tagged excited or faster. The plants are the lines as round one read them, each caught,
+// and the near miss is the story as it stands with one more sentence between its ask and its spin, which passes.
+{ const { readFileSync } = await import('node:fs'); const rowOf = new Map();
+  for (const line of readFileSync(new URL('../docs/ART-REQUESTS.md', import.meta.url), 'utf8').split('\n')) { const c = line.split('|').map((x) => x.trim()); if (/^S\d+$/.test(c[1] || '')) rowOf.set(c[1], c.slice(3, 5).join(' | ')); }
+  const before = (text, first, then) => { const a = text.search(first); const b = text.search(then); return a >= 0 && b >= 0 && a < b; };
+  const fixOff = (stories, rows) => { const off = []; const all = (id) => stories[id].words.join(' ');
+    const spin = all('my-space-your-space'); const laces = all('i-can-not-yet'); const coat = all('try-again'); const turtle = all('one-thing-at-a-time'); const plunk = all('when-it-is-hard'); const crayon = all('stay-with-it');
+    if (!before(spin, /can we hold hands and spin\?/i, /\bspun\b/) || !before(spin, /Yes! said Anjali/, /\bspun\b/)) off.push('spin: no ask and yes before the spin');
+    if (!before(spin, /stood still/, /let go/)) off.push('spin: let go before standing still');
+    if (!before(spin, /beside his ball/, /for my ball/)) off.push('spin: the ball held before it is given');
+    if (!before(laces, /got his ball/, /bounce/)) off.push('laces: the ball bounced before it is got');
+    if (/puffed out her cheeks/.test(laces) || !/tiny hole with her lips/.test(laces)) off.push('laces: the whistle');
+    if (/Grandma, a big green turtle/.test(turtle) || !/turtle for Grandma/.test(turtle)) off.push('turtle: a phrase with two homes');
+    if (!/Can you help me, please\? she asked\. Yes, said Dad/.test(coat)) off.push('coat: no yes before the hint');
+    if (!before(coat, /opened the door/, /out they went\. Heidi jumped/)) off.push('coat: out before the door opens, or Dad left inside');
+    if (!/The cross stayed tight!/.test(laces) || /laces stayed tight/.test(laces)) off.push('laces: the bank\'s I can moment beside Not yet');
+    if (/leaning back/.test(rows.get('S4245') || '') || !/standing upright/.test(rows.get('S4245') || '') || !/out of their path/.test(rows.get('S4245') || '')) off.push('S4245');
+    if (/smell a flower/.test(coat)) off.push('coat: the breath in the words p3-try-who keeps as Bear\'s');
+    if (!/a little too far away/.test(plunk)) off.push('plunk: one step cannot close far away');
+    if (!/go one step at a time/.test(crayon) || /^It was cleanup time/.test(crayon)) off.push('crayon: the key idea\'s words, and an opening of its own');
+    for (const id of ['my-body-my-space', 'like-and-can-do', 'try-again', 'one-thing-at-a-time', 'my-space-your-space', 'i-can-not-yet', 'when-it-is-hard', 'stay-with-it']) if (stories[id].audio.some((a) => /\[(excited|rushed|a little faster)\]/.test(a))) off.push(id + ': a tag that hurries');
+    if (!/after they stopped spinning/.test(rows.get('S4246') || '') || !/standing still and upright/.test(rows.get('S4246') || '')) off.push('S4246');
+    if (/cheeks puffed|lips pushed together/.test(rows.get('S4251') || '') || !/tiny round hole/.test(rows.get('S4251') || '')) off.push('S4251');
+    for (const sn of ['S4243', 'S4244']) if (/cardboard/.test(rows.get(sn) || '') || !/toy box/.test(rows.get(sn) || '')) off.push(sn);
+    if (/well back/.test(rows.get('S4254') || '')) off.push('S4254');
+    // The last crayon's grown-up is an uncle, in the words, both rows and both alts (the course's other cleanup stories have a dad, a
+    // dad, a mom and a grandpa), and each of the eight stories' alts is its row's own scene, so a row and its alt change together.
+    if (!/said his uncle/.test(crayon) || /\bDad\b/.test(crayon)) off.push('crayon: the grown-up');
+    for (const sn of ['S4257', 'S4260']) if (/\bdad\b/.test(rows.get(sn) || '') || !/his uncle, a man with/.test(rows.get(sn) || '')) off.push(sn);
+    for (const id of ['my-body-my-space', 'like-and-can-do', 'try-again', 'one-thing-at-a-time', 'my-space-your-space', 'i-can-not-yet', 'when-it-is-hard', 'stay-with-it']) for (const pic of [{ serial: stories[id].art, alt: stories[id].alt }, ...stories[id].more]) if (!(rows.get(pic.serial) || '').startsWith(pic.alt + ' (check:')) off.push(pic.serial + ': its alt is not its row\'s scene');
+    return off; };
+  const swap = (id, at, from, to) => ({ ...STORIES, [id]: { ...STORIES[id], words: STORIES[id].words.map((p, i) => (i === at ? p.replace(from, to) : p)) } });
+  const has = (id, at, text) => STORIES[id].words[at].includes(text);
+  const plants = [
+    has('my-space-your-space', 0, 'Can we hold hands and spin? Jonah asked at playtime. Yes! said Anjali, and they spun') && fixOff(swap('my-space-your-space', 0, 'Can we hold hands and spin? Jonah asked at playtime. Yes! said Anjali, and they spun', 'At playtime, Anjali and Jonah held hands on the grass and spun'), rowOf).some((x) => /no ask/.test(x)),
+    has('my-space-your-space', 2, 'So Anjali slowed down until they stood still. Then she let go of his hands.') && fixOff(swap('my-space-your-space', 2, 'So Anjali slowed down until they stood still. Then she let go of his hands.', 'So Anjali let go of his hands.'), rowOf).some((x) => /let go before/.test(x)),
+    has('my-space-your-space', 3, 'beside his ball ') && fixOff(swap('my-space-your-space', 3, 'beside his ball ', ''), rowOf).some((x) => /ball held/.test(x)),
+    has('i-can-not-yet', 8, 'He got his ball and ran outside to bounce it') && fixOff(swap('i-can-not-yet', 8, 'He got his ball and ran outside to bounce it', 'He ran outside to bounce his ball'), rowOf).some((x) => /ball bounced/.test(x)),
+    fixOff(swap('i-can-not-yet', 5, 'She made a tiny hole with her lips', 'She puffed out her cheeks'), rowOf).some((x) => /whistle/.test(x)),
+    fixOff(swap('one-thing-at-a-time', 0, 'a picture of a big green turtle for Grandma', 'a picture for Grandma, a big green turtle'), rowOf).some((x) => /two homes/.test(x)),
+    fixOff(swap('try-again', 5, 'Yes, said Dad, and he kept', 'Dad kept'), rowOf).some((x) => /no yes/.test(x)),
+    fixOff(swap('try-again', 7, 'He opened the door, and out they went. Heidi jumped', 'He opened the door, and Heidi ran out and jumped'), rowOf).some((x) => /door opens/.test(x)),
+    fixOff(swap('when-it-is-hard', 5, 'a little too far away', 'far away across the grass'), rowOf).some((x) => /plunk/.test(x)),
+    fixOff(swap('stay-with-it', 1, 'go one step at a time', 'go one at a time'), rowOf).some((x) => /crayon/.test(x)),
+    fixOff(STORIES, new Map([...rowOf, ['S4251', 'her cheeks puffed out and her lips pushed together']])).includes('S4251'),
+    fixOff(STORIES, new Map([...rowOf, ['S4243', 'one open plain cardboard box']])).includes('S4243'),
+    fixOff(swap('i-can-not-yet', 7, 'The cross stayed tight!', 'The laces stayed tight!'), rowOf).some((x) => /I can moment/.test(x)),
+    fixOff(STORIES, new Map([...rowOf, ['S4245', 'leaning back a little as they spin']])).includes('S4245'),
+    fixOff(STORIES, new Map([...rowOf, ['S4246', 'The girl letting go of the boy\'s hands']])).includes('S4246'),
+    fixOff(STORIES, new Map([...rowOf, ['S4257', (rowOf.get('S4257') || '').replace(/uncle/g, 'dad')]])).includes('S4257'),
+    fixOff({ ...STORIES, 'stay-with-it': { ...STORIES['stay-with-it'], alt: STORIES['stay-with-it'].alt.replace('his uncle', 'his dad') } }, rowOf).some((x) => /S4257: its alt/.test(x)),
+    fixOff(swap('my-space-your-space', 0, 'Yes! said Anjali, and they spun', 'Yes! said Anjali. She took his hands, and they spun'), rowOf).length === 0];
+  const now = fixOff(STORIES, rowOf);
+  ok(`pass OA's eight pre-K stories keep round one's fixes: an ask and a yes before the spin, standing still before letting go, Jonah's ball given before it is held in both his stories, the turtle beside the picture, a yes before Dad's hint, the door opened before the run, a whistle tried with the lips in a tiny hole in the words and in S4251, a toy box in S4243 and S4244, and no hurried tag (${plants.length - 1} of round one's lines planted, each caught; one more sentence between the ask and the spin passes)`,
+    now.length === 0 && plants.every(Boolean), `${now.join(' | ')}; plants ${plants}`); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

@@ -451,9 +451,16 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK3.V.C.1', text: 'Child explores the heights or lengths of people or objects and uses language including bigger, smaller, longer, shorter, or taller with support.', moduleIds: ['big-and-small'] },
       // Pass MR (round one's standards check): I.C.1's list is joined by "or", any of its ways, so its kind words (Please and thank you)
       // and its nonverbal skills (Talking with a friend) teach it between them, each in part; I.A.1's personal boundaries, a friend's
-      // personal space, are Talking with a friend's, while where one's own body is in space as it moves waits (EARMARKS E12).
+      // personal space, are Talking with a friend's, while where one's own body is in space as it moves waited (EARMARKS E12) until pass
+      // OA, when My body and my space taught I.A.1 whole: where your own body is in space, on one spot and as it moves, and personal boundaries.
       { framework: 'TEKS', code: 'PK3.I.C.1', text: 'Child begins to use effective verbal and nonverbal communication skills, home language, assistive communication, or other preferred methods to develop positive relationships with adults and peers.', moduleIds: ['please-and-thank-you', 'talk-with-a-friend'] },
-      { framework: 'TEKS', code: 'PK3.I.A.1', text: 'Child is building awareness of where own body is in space and an understanding of personal boundaries.', moduleIds: ['talk-with-a-friend'] },
+      { framework: 'TEKS', code: 'PK3.I.A.1', text: 'Child is building awareness of where own body is in space and an understanding of personal boundaries.', moduleIds: ['talk-with-a-friend', 'my-body-my-space'] },
+      // Pass OA (engineer A): pre-K 3's Self-Concept lessons, each code read in docs/standards/tea-pk3-2027-recommended.txt and on
+      // headstart.gov (docs/standards), held word for word: I.A.2 and P-SE 9 in part in both lessons (attributes in My body and my space,
+      // preferences in What I like and what I can do), I.A.3 in part (the lessons' sources say how).
+      { framework: 'TEKS', code: 'PK3.I.A.2', text: 'Child can identify some of their own physical attributes and indicate some personal preferences when prompted.', moduleIds: ['my-body-my-space', 'like-and-can-do'] },
+      { framework: 'TEKS', code: 'PK3.I.A.3', text: 'Child begins to identify own strengths.', moduleIds: ['like-and-can-do'] },
+      { framework: 'CCSS', code: 'ELOF.P-SE.9', text: 'Recognizes self as a unique individual having own abilities, characteristics, emotions, and interests.', moduleIds: ['my-body-my-space', 'like-and-can-do'] },
       { framework: 'CCSS', code: 'ELOF.P-SE.2', text: 'Engages in prosocial and cooperative behavior with adults.', moduleIds: ['please-and-thank-you'] },
       { framework: 'CCSS', code: 'ELOF.P-SE.5', text: 'Uses basic problem-solving skills to resolve conflicts with other children.', moduleIds: ['please-and-thank-you', 'help-a-friend'] },
       // Pass ML, earmark E12's unplaced goals read on headstart.gov and placed: P-SE 3's sharing and taking turns with materials
@@ -491,6 +498,14 @@ const PREK_TAUGHT = [
       // Pass MR (Mikey: "I think we should go ahead and implement the new recommendations from the 2027 Pre-K Guidelines Review
       // Committee."): 2027 outcomes the lessons already teach, cited since the requote (docs/standards/tea-pk3-2027-recommended.txt).
       { framework: 'TEKS', code: 'PK3.VI.B.1', text: 'Child explores observable properties of objects and materials using senses.', moduleIds: ['red-and-blue', 'yellow-and-green', 'big-and-little'] },
+      // Pass OA (engineer B): Try again and One thing at a time, PK3 I.A.4, I.B.3.a and I.B.3.b, and Head Start's P-ATL 6, P-ATL 7 and
+      // P-ATL 9 with their 36 to 48 month progressions (EARMARKS E12 and the 2027 map's row I), each held word for word to docs/standards.
+      { framework: 'TEKS', code: 'PK3.I.A.4', text: 'Child shows initiative in trying new activities but may not persist when obstacles or challenges arise.', moduleIds: ['try-again'] },
+      { framework: 'TEKS', code: 'PK3.I.B.3.a', text: 'Child focuses attention on one task at a time but may not stay with it to completion.', moduleIds: ['one-thing-at-a-time'] },
+      { framework: 'TEKS', code: 'PK3.I.B.3.b', text: 'Child remains focused on engaging, teacher-led group activities for short periods of time (up to 10 minutes)', moduleIds: ['one-thing-at-a-time'] },
+      { framework: 'CCSS', code: 'ELOF.P-ATL.6', text: 'Maintains focus and sustains attention with minimal adult support.', moduleIds: ['one-thing-at-a-time'] },
+      { framework: 'CCSS', code: 'ELOF.P-ATL.7', text: 'Persists in tasks.', moduleIds: ['try-again'] },
+      { framework: 'CCSS', code: 'ELOF.P-ATL.9', text: 'Demonstrates flexibility in thinking and behavior.', moduleIds: ['try-again'] },
     ],
   },
   {
@@ -664,6 +679,25 @@ const PREK_TAUGHT = [
       { framework: 'CCSS', code: 'ELOF.P-LC.4', text: 'Understands, follows, and uses appropriate social and conversational rules.', moduleIds: ['play-together', 'say-it-to-fit'] },
       { framework: 'CCSS', code: 'ELOF.P-SE.2', text: 'Engages in prosocial and cooperative behavior with adults.', moduleIds: ['play-together'] },
       { framework: 'TEKS', code: 'PK4.VII.B.3', text: 'Child identifies and discusses the roles and responsibilities of family, school, and community helpers as people who work together to make the community a safer place for everyone.', moduleIds: ['helpers-all-around'] },
+      // Pass OA (engineer A): pre-K 4's Self-Concept lessons, each code read in docs/standards/tea-pk4-2027-recommended.txt and on
+      // headstart.gov (docs/standards), held word for word: I.A.1 whole in My space and your space; I.A.2 and P-SE 9 in part in both
+      // lessons (attributes there, preferences in I can, and I am learning); I.A.3 and P-SE 10 in part (the lessons' sources say how).
+      { framework: 'TEKS', code: 'PK4.I.A.1', text: 'Child is aware of where own body is in space and respects personal boundaries.', moduleIds: ['my-space-your-space'] },
+      { framework: 'TEKS', code: 'PK4.I.A.2', text: 'Child describes their own attributes, and expresses personal preferences.', moduleIds: ['my-space-your-space', 'i-can-not-yet'] },
+      { framework: 'TEKS', code: 'PK4.I.A.3', text: 'Child demonstrates confidence in own strengths and awareness of limitations.', moduleIds: ['i-can-not-yet'] },
+      { framework: 'CCSS', code: 'ELOF.P-SE.9', text: 'Recognizes self as a unique individual having own abilities, characteristics, emotions, and interests.', moduleIds: ['my-space-your-space', 'i-can-not-yet'] },
+      { framework: 'CCSS', code: 'ELOF.P-SE.10', text: 'Expresses confidence in own skills and positive feelings about self.', moduleIds: ['i-can-not-yet'] },
+      // Pass OA's fix round (fix engineer FA, round one's LO SC6): My space and your space teaches what is the same and what is different
+      // about two pairs of children's personal characteristics, so it cites pre-K 4's VII.A.1 in part (its sources say what waits).
+      { framework: 'TEKS', code: 'PK4.VII.A.1', text: 'Child identifies and describes similarities and differences between self, classmates, families, and others, including personal characteristics.', moduleIds: ['my-space-your-space'] },
+      // Pass OA (engineer B): When it is hard and Stay with it, PK4 I.A.4, I.B.3.a and I.B.3.b, and Head Start's P-ATL 6, P-ATL 7 and P-ATL 9
+      // with their 48 to 60 month progressions (EARMARKS E13 and the 2027 map's row I), each held word for word to docs/standards.
+      { framework: 'TEKS', code: 'PK4.I.A.4', text: 'Child shows initiative in trying new activities and demonstrates persistence when attempting to overcome obstacles or challenges.', moduleIds: ['when-it-is-hard'] },
+      { framework: 'TEKS', code: 'PK4.I.B.3.a', text: 'Child sustains attention on one task at a time working toward completion.', moduleIds: ['stay-with-it'] },
+      { framework: 'TEKS', code: 'PK4.I.B.3.b', text: 'Child remains focused on engaging, teacher-led group activities for increasing periods of time (up to 20 minutes).', moduleIds: ['stay-with-it'] },
+      { framework: 'CCSS', code: 'ELOF.P-ATL.6', text: 'Maintains focus and sustains attention with minimal adult support.', moduleIds: ['stay-with-it'] },
+      { framework: 'CCSS', code: 'ELOF.P-ATL.7', text: 'Persists in tasks.', moduleIds: ['when-it-is-hard', 'stay-with-it'] },
+      { framework: 'CCSS', code: 'ELOF.P-ATL.9', text: 'Demonstrates flexibility in thinking and behavior.', moduleIds: ['when-it-is-hard'] },
     ],
   },
   {

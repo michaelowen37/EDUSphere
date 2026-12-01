@@ -105,8 +105,12 @@ const banks = [...new Set(early.flatMap((c) => c.modules.flatMap((m) => m.genera
 // The cue's rule, read from what the page shows (pass MZ): wrong when it shows while a third of Next or less is below the screen, or
 // is missing while more is; 1.5 pixels either way of the third is left to rounding.
 const cueWrong = (c) => !!c && ((c.cue && c.bottom - c.H <= c.height / 3 - 1.5) || (!c.cue && c.bottom - c.H > c.height / 3 + 1.5));
+// FOLD_ONLY=<parts, comma-separated: wonder, titles, voices> runs only those parts of the early Wonder questions and the practice titles
+// (pass OA, below), for a focused look and for undo-alone's proofs; each part reads its whole set and holds its own floors either way.
+// A whole run (no FOLD_ONLY) reads everything, as check.sh runs it.
+const ONLY = (process.env.FOLD_ONLY || '').split(',').map((x) => x.trim()).filter(Boolean);
 const browser = await chromium.launch();
-for (const theme of ['light', 'dark']) {
+if (!ONLY.length) for (const theme of ['light', 'dark']) {
   const ctx = await browser.newContext({ viewport: { width: 375, height: VH }, hasTouch: true, reducedMotion: 'reduce' });
   await ctx.addInitScript((t) => { try { localStorage.setItem('edusphere_v1_theme', t); } catch (e) { /* no storage */ } }, theme);
   const page = await ctx.newPage();
@@ -331,7 +335,7 @@ for (const theme of ['light', 'dark']) {
 // such line must end its Next above the fold and draw its painting no taller than 180 pixels, in a box of the painting's own shape with
 // rounded corners, so the corners are the painting's. A painting let grow to 300 pixels, and one stretched to the card's width, are
 // planted on the first line and caught.
-{ const { mkdirSync, writeFileSync, readFileSync, rmSync } = await import('node:fs');
+if (!ONLY.length) { const { mkdirSync, writeFileSync, readFileSync, rmSync } = await import('node:fs');
   const out = new URL('./out/painted/', import.meta.url); rmSync(out, { recursive: true, force: true }); mkdirSync(new URL('./art/stories/', out), { recursive: true });
   writeFileSync(new URL('./page.html', out), readFileSync(new URL('./page.html', import.meta.url)));
   const painted = lessons.flatMap((m) => ((m.lesson && m.lesson.pictures) || []).filter((p) => typeof p.step === 'number' && p.serial).map((p) => ({ m, step: p.step, serial: p.serial })));
@@ -391,7 +395,188 @@ for (const theme of ['light', 'dark']) {
 const unknownOf = (waits) => Object.keys(waits).filter((k) => !seen.has(k));
 const stale = Object.keys(FOLD_WAITS).filter((k) => seen.has(k) && Object.values(seen.get(k)).every((b) => b === null || b <= VH));
 const plantedWait = unknownOf({ ...FOLD_WAITS, 'no-such-lesson line 1': 700 }).length === unknownOf(FOLD_WAITS).length + 1;
-ok(`every wait names a line or bank this check reads that is still under the fold in a theme (${Object.keys(FOLD_WAITS).length} waits; a wait for a lesson that is not there caught)`, unknownOf(FOLD_WAITS).length === 0 && stale.length === 0 && plantedWait, { unknown: unknownOf(FOLD_WAITS), stale });
+if (!ONLY.length) ok(`every wait names a line or bank this check reads that is still under the fold in a theme (${Object.keys(FOLD_WAITS).length} waits; a wait for a lesson that is not there caught)`, unknownOf(FOLD_WAITS).length === 0 && stale.length === 0 && plantedWait, { unknown: unknownOf(FOLD_WAITS), stale });
+// The early Wonder questions and the pre-K practice titles (pass OA, round one's screen read: MF2, SC5 and SC6). In plain terms, three
+// parts, each in both themes and each read as a child sees it (a learner the educator adds at Early years, so no walk-through note shows):
+// - wonder (MF2): every early Wonder question's pre-reader cards at 320 by 568, each card from the top of the page as it opens. Next (Finish
+//   on the closing card, data-wonder-next) had sat more than a third below the fold on 256 of the 624 voice cards with nothing pointing
+//   down, so the cards follow a lesson line's rule: the scroll cue shows exactly when more than a third of Next is below the screen
+//   (cueWrong, as for a lesson line), no word of the card lies under the cue or within its 6-pixel margin (the card's words keep room for
+//   it, data-cue-room), the cue's tap brings Next into view and goes, and the card after a Next (and after the cue's tap) opens at the top
+//   of the page, where the cards had kept the page's scroll (6 to 88 pixels down). Its plants, each caught: the cue taken out while a
+//   third of Next is hidden (the near miss), a cue put over a Next wholly shown, and the card's room undone by a style that outranks it on
+//   a card that keeps room, which puts a word under the cue.
+// - titles (SC5, EARMARKS A117): every pre-K practice title at 320 and 360 pixels wide, and every title that takes two lines at either
+//   swept at every width from 320 to 440 in steps of 2, for a last word alone on its line (five titles had, "What I Like and What I Can
+//   / Do" at 27 widths). A title on one line at both never wraps in the sweep: under 360 pixels FitText fits it in a room that only grows
+//   with the width, and from 360 its 18 pixels sit in a room that only grows too. Its plant: the title's balance taken off, caught.
+// - voices (SC6, EARMARKS A142's waiting part): a reader's voices page, every early question opened from a grade 2 lesson that is not
+//   read aloud (a reader meets the early questions there), at 320, 340, 360, 375, 390 and 412 pixels wide, for a voice that ends on one
+//   word alone (753 of 3,744 had), a closing quote mark counted with its word and a no-break space as white space. Its plant: the voice's
+//   hold undone (its balance off, its no-break space a space, its held box let run), caught.
+const PARTS = ONLY.length ? ONLY : ['wonder', 'titles', 'voices'];
+// What these parts read, as floors at the counts the code has (pass OA's run): 156 early questions, 780 pre-reader cards a theme, the cue
+// on 256 of them in each theme, room kept on at least one; 137 pre-K practice titles, 5 swept; 3,744 reader voices on 936 screens a theme.
+// room: 0 since the read of pass OA's last words: fix writer FW's second round shortened w-early-job-feels-too-big's third voice, the one
+// card whose words reached the cue's room, so no card keeps room today and the room's plant runs only once one does (the lesson lines' own
+// room, the same keepCueRoom, is planted and caught in tests/e2e/cue-words.mjs).
+const WONDER_FLOORS = { questions: 156, cards: 780, cue: { light: 256, dark: 256 }, room: 0, titles: 137, swept: 5, voices: 3744, voiceScreens: 936 };
+// FOLD_WONDER_IDS=<question ids> reads only those questions in the wonder part, for undo-alone's quick proofs; the part's floors hold
+// only when every early question is read.
+const WONDER_IDS = (process.env.FOLD_WONDER_IDS || '').split(',').map((x) => x.trim()).filter(Boolean);
+const earlyWonder = L.WONDER.filter((w) => w.stage === 'early' && (!WONDER_IDS.length || WONDER_IDS.includes(w.id)));
+const wonderWhole = WONDER_IDS.length === 0;
+const childAt = async (theme, width, height) => {
+  const ctx = await browser.newContext({ viewport: { width, height }, hasTouch: true, reducedMotion: 'reduce' });
+  await ctx.addInitScript((t) => { try { localStorage.setItem('edusphere_v1_theme', t); } catch (e) { /* no storage */ } }, theme);
+  const page = await ctx.newPage(); const errors = []; page.on('pageerror', (e) => errors.push(String(e).slice(0, 200)));
+  await page.goto(new URL('./page.html', import.meta.url).href); await page.addStyleTag({ content: 'body { margin: 0 !important; }' });
+  const screenIs = (n) => page.waitForFunction((x) => window.__eduTest && window.__eduTest.screen === x, n, { timeout: 15000 });
+  const tapIf = async (name) => { const b = page.getByRole('button', { name, exact: true }); if (await b.count()) { await b.first().click({ force: true }); await page.waitForTimeout(250); return true; } return false; };
+  await screenIs('welcome');
+  await page.getByRole('button', { name: 'Create account', exact: true }).first().click(); await screenIs('educator-setup');
+  await page.fill('input[placeholder="PIN"]', '2468'); await page.fill('input[placeholder="PIN again"]', '2468'); await page.fill('input[placeholder="This device\'s name"]', 'Wonder'); await page.selectOption('select[aria-label="Your state"]', 'TX');
+  await page.getByRole('button', { name: 'Create account', exact: true }).click(); await screenIs('educator-pick'); await page.waitForTimeout(500);
+  for (const n of ['Skip tour', 'Later', 'Got it']) await tapIf(n);
+  await page.getByRole('button', { name: 'Add someone new' }).first().click(); await page.waitForTimeout(300);
+  await page.fill('input[placeholder="School-issued ID"]', 'W-1'); await page.getByRole('button', { name: /^Early years/ }).first().click(); await page.waitForTimeout(200);
+  await page.getByRole('button', { name: 'Add', exact: true }).click(); await page.waitForTimeout(500); await tapIf('Later');
+  await page.getByRole('button', { name: 'Home' }).first().click(); await page.waitForTimeout(500);
+  await page.getByRole('button', { name: /W-1$/ }).first().click(); await page.waitForTimeout(900); await tapIf('Later');
+  await screenIs('overview');
+  const drawnHere = () => page.evaluate(() => new Promise((res) => { const f = () => new Promise((r) => requestAnimationFrame(() => r())); f().then(f).then(f).then(() => setTimeout(res, 30)); }));
+  return { ctx, page, errors, screenIs, drawn: drawnHere };
+};
+// A last word alone, read in the page: the words of each paragraph the selector names, counted across its whole text (a no-break space is
+// white space, so a held pair is two words on one line, and a closing quote mark belongs to the word before it), each word's line read by
+// its first letter's top.
+const LONE_READ = (sel) => `[...document.querySelectorAll(${JSON.stringify(sel)})].filter((p) => p.textContent.trim()).map((p) => { const rg = document.createRange(); const tops = []; const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); const nodes = []; let n; while ((n = w.nextNode())) nodes.push(n);
+  let open = false; for (const nd of nodes) for (let i = 0; i < nd.data.length; i++) { if (/\\s/.test(nd.data[i])) { open = false; continue; } if (!open) { rg.setStart(nd, i); rg.setEnd(nd, i + 1); const rc = rg.getClientRects()[0]; if (rc) { tops.push(Math.round(rc.top)); open = true; } } }
+  const last = tops[tops.length - 1]; return { lines: new Set(tops).size, lone: new Set(tops).size > 1 && tops.filter((t) => t === last).length === 1, quote: p.textContent.trim().startsWith('\\u201C'), tail: p.textContent.replace(/\\s+/g, ' ').slice(-30) }; })`;
+// A reader's voice paragraph: its card's p that opens with a quote mark (the voice's name and its label are p's of their own).
+const READER_SAYS = '[data-wonder-voice-card] p';
+if (PARTS.includes('wonder')) {
+  // A read-aloud pre-K lesson to open the questions from, so the cards are a pre-reader's.
+  const WONDER_MID = lessons[0].id;
+  for (const theme of ['light', 'dark']) {
+    const { ctx, page, errors, screenIs, drawn: drawnHere } = await childAt(theme, SMALL.width, SMALL.height);
+    // Next's (or Finish's) share below the screen, the cue, and the words of the card, its question and the closing card under the cue's
+    // own box or within its 6-pixel margin (CUE_GAP), read in one go.
+    const wonderCue = () => page.evaluate(() => {
+      const nx = document.querySelector('[data-wonder-nav] [data-wonder-next], [data-wonder-next]') || [...document.querySelectorAll('button')].find((b) => ['Next', 'Finish'].includes(b.getAttribute('aria-label')));
+      if (!nx) return null; const b = nx.getBoundingClientRect(); const cue = document.querySelector('[data-scroll-cue]'); const under = [];
+      if (cue) { const c = cue.getBoundingClientRect(); const box = { left: c.left - 6, right: c.right + 6, top: c.top - 6, bottom: c.bottom + 6 };
+        for (const el of document.querySelectorAll('[data-wonder-voice-card], [data-wonder-closing], [data-wonder-asked]')) { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let t; while ((t = w.nextNode())) for (const m of t.textContent.matchAll(/\S+/g)) { const rg = document.createRange(); rg.setStart(t, m.index); rg.setEnd(t, m.index + m[0].length); for (const q of rg.getClientRects()) if (q.width > 0 && q.right > box.left && q.left < box.right && q.bottom > box.top && q.top < box.bottom) under.push(m[0]); } } }
+      const room = [...document.querySelectorAll('[data-wonder-voice-card] [data-cue-room], [data-wonder-closing] [data-cue-room]')].some((x) => (parseFloat(x.style.getPropertyValue('--cue-room')) || 0) > 0);
+      return { bottom: Math.round(b.bottom), height: Math.round(b.height), H: window.innerHeight, cue: !!cue, under, room, y: Math.round(window.scrollY) };
+    });
+    const shownText = () => page.evaluate(() => { const c = document.querySelector('[data-wonder-voice-card], [data-wonder-closing]'); return c ? c.textContent.replace(/\s+/g, ' ') : ''; });
+    const cueOff = []; const wordOff = []; const moveOff = []; let cards = 0; let cueShown = 0; let roomKept = 0; let openedTop = 0; let afterCue = 0; let plantGone = null; let plantFake = null; let plantRoom = null; let asked = 0; let backTop = 0; const backSeen = new Set();
+    for (const w of earlyWonder) {
+      await page.evaluate(([id, mid]) => window.__eduTest.openWonderVoices(id, mid), [w.id, WONDER_MID]); await screenIs('wonder-voices');
+      await page.evaluate(() => window.scrollTo(0, 0)); await drawnHere(); asked += 1;
+      const deck = L.wonderPreReaderCards(w, 0);
+      for (let k = 0; k < deck.length; k++) {
+        const key = `${w.id} card ${k + 1}`; const words = String(deck[k].says || deck[k].closing).replace(/\s+/g, ' ');
+        if (!(await shownText()).replace(/ /g, ' ').includes(words)) { moveOff.push(`${key}: not the card expected`); break; }
+        const c = await wonderCue(); if (!c) { cueOff.push(`${key}: no Next`); break; }
+        cards += 1; if (c.y !== 0) moveOff.push(`${key}: opened ${c.y} pixels down the page`); else if (k > 0) openedTop += 1;
+        if (cueWrong(c)) cueOff.push(`${key}: ${c.bottom - c.H} of ${c.height} pixels below the screen, the cue ${c.cue ? 'shown' : 'missing'}`);
+        if (c.cue) { cueShown += 1; if (c.under.length) wordOff.push(`${key}: ${c.under.join(' ')}`); }
+        if (c.room) roomKept += 1;
+        // The plants, once each: the cue taken out while a third of Next is hidden; a cue put over a Next wholly shown; the card's room
+        // undone on a card that keeps it, by a style that outranks it, which must put a word under the cue.
+        if (plantGone === null && c.cue && !cueWrong(c)) {
+          await page.evaluate(() => { const b = document.querySelector('[data-scroll-cue]'); b.removeAttribute('data-scroll-cue'); b.setAttribute('data-plant-cue', ''); });
+          plantGone = cueWrong(await wonderCue()); await page.evaluate(() => { const b = document.querySelector('[data-plant-cue]'); if (b) { b.removeAttribute('data-plant-cue'); b.setAttribute('data-scroll-cue', ''); } });
+        }
+        if (plantFake === null && !c.cue && c.bottom <= c.H) {
+          await page.evaluate(() => { const b = document.createElement('button'); b.setAttribute('data-scroll-cue', ''); b.setAttribute('data-plant', ''); b.style.cssText = 'position: fixed; right: 14px; bottom: 14px; width: 58px; height: 70px;'; document.body.appendChild(b); });
+          plantFake = cueWrong(await wonderCue()); await page.evaluate(() => { const b = document.querySelector('[data-plant]'); if (b) b.remove(); });
+        }
+        if (plantRoom === null && c.cue && c.room) {
+          await page.evaluate(() => { const st = document.createElement('style'); st.setAttribute('data-plant-room', ''); st.textContent = '[data-wonder-voice-card] [data-cue-room], [data-wonder-closing] [data-cue-room] { padding-right: 0 !important; }'; document.head.appendChild(st); });
+          await drawnHere(); plantRoom = ((await wonderCue()) || { under: [] }).under.length > 0; await page.evaluate(() => { const st = document.querySelector('[data-plant-room]'); if (st) st.remove(); }); await drawnHere();
+        }
+        if (k === deck.length - 1) break;
+        // Once a question, on a card after the first whose Next needs the cue: the cue's tap, then Back, which must open the card before it
+        // at the top of the page too; then forward again to this card, as a child would.
+        if (k > 0 && c.cue && !backSeen.has(w.id)) { backSeen.add(w.id);
+          await page.locator('[data-scroll-cue]').first().click(); await drawnHere();
+          await page.locator('button[aria-label="Go back"]').first().click(); await drawnHere();
+          const y = await page.evaluate(() => Math.round(window.scrollY)); const was = String(deck[k - 1].says || deck[k - 1].closing).replace(/\s+/g, ' ');
+          if (y !== 0 || !(await shownText()).replace(/\u00a0/g, ' ').includes(was)) moveOff.push(`${key}: Back after the cue's tap opened card ${k} ${y} pixels down`); else backTop += 1;
+          if (await page.locator('[data-scroll-cue]').count()) { await page.locator('[data-scroll-cue]').first().click(); await drawnHere(); }
+          await page.locator('[data-wonder-next] button, button[aria-label="Next"]').first().click(); await drawnHere();
+          if (!(await shownText()).replace(/\u00a0/g, ' ').includes(words)) { moveOff.push(`${key}: Next after Back did not bring the card back`); break; } }
+        // On to the next card as a child goes: the cue's tap first where it shows (it stands in Next's corner until the row is in view),
+        // which must bring Next into view and take the cue away; then Next, at its middle.
+        if (c.cue) { await page.locator('[data-scroll-cue]').first().click(); await drawnHere(); const after = await wonderCue(); afterCue += 1;
+          if (!after || after.bottom > after.H + 1 || after.cue) moveOff.push(`${key}: after the cue's tap Next ends ${after ? after.bottom - after.H : '?'} pixels below the screen, the cue ${after && after.cue ? 'still shown' : 'gone'}`); }
+        await page.locator('[data-wonder-next] button, button[aria-label="Next"]').first().click(); await drawnHere();
+      }
+    }
+    ok(`at 320 by 568 the scroll cue shows on a pre-reader's Wonder card exactly when more than a third of Next, or Finish, is below the screen in the ${theme} theme, as on a lesson line (pass OA, round one's screen read, MF2; ${asked} early questions, ${cards} cards read, the cue on ${cueShown}; the cue taken out from a Next a third hidden, and a cue put over a Next wholly shown, caught)`, cueOff.length === 0 && (!wonderWhole || (asked >= WONDER_FLOORS.questions && cards >= WONDER_FLOORS.cards && cueShown >= WONDER_FLOORS.cue[theme])) && asked > 0 && plantGone === true && plantFake === true, { cueOff: cueOff.slice(0, 8), asked, cards, cueShown, plantGone, plantFake });
+    ok(`no word of a pre-reader's Wonder card lies under the scroll cue or within 6 pixels of it at 320 by 568 in the ${theme} theme, the card's words keeping room as a lesson line's do (${cueShown} cards with the cue, room kept on ${roomKept}; ${roomKept ? 'the room undone, planted, caught' : 'no card keeps room today, so the room\'s plant waits for one; cue-words plants the lesson lines\' room'})`, wordOff.length === 0 && roomKept >= WONDER_FLOORS.room && (roomKept === 0 ? plantRoom === null : plantRoom === true), { wordOff: wordOff.slice(0, 6), roomKept, plantRoom });
+    ok(`a pre-reader's Wonder card opens at the top of the page after Next and after Back, and the cue's tap brings Next into view and goes, at 320 by 568 in the ${theme} theme (${openedTop} cards opened at the top after a Next, ${afterCue} of them after the cue's tap, and ${backTop} after Back following the cue's tap)`, moveOff.length === 0 && (!wonderWhole || openedTop >= WONDER_FLOORS.cards - WONDER_FLOORS.questions) && afterCue > 0 && backTop > 0 && errors.length === 0, { moveOff: moveOff.slice(0, 8), openedTop, afterCue, backTop, errors: errors.slice(0, 2) });
+    await ctx.close();
+  }
+}
+if (PARTS.includes('titles')) {
+  // Every pre-K module with a bank, its practice screen at seed 1 of its first bank, as its own lesson asks it.
+  const titled = L.COURSES.filter((c) => c.grade === 'PK3' || c.grade === 'PK4').flatMap((c) => c.modules).filter((m) => (m.generators || []).length);
+  const SWEEP = Array.from({ length: 61 }, (_, i) => 320 + 2 * i);
+  const TITLE = '[data-title-row] > p';
+  for (const theme of ['light', 'dark']) {
+    const { ctx, page, errors, screenIs } = await childAt(theme, 375, 667);
+    const titleRead = async (width) => { await page.setViewportSize({ width, height: 568 }); await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); return (await page.evaluate(LONE_READ(TITLE)))[0] || null; };
+    const titleOff = []; let read = 0; let swept = 0; let plantTitle = null;
+    for (const m of titled) {
+      await page.setViewportSize({ width: 375, height: 667 });
+      await page.evaluate(([g, mid]) => window.__eduTest.showQuestion(g, 1, mid), [m.generators[0], m.id]); await screenIs('practice'); await page.waitForTimeout(80);
+      const at = [await titleRead(320), await titleRead(360)]; if (at.some((x) => !x)) { titleOff.push(`${m.id}: no title`); continue; } read += 1;
+      if (at.every((x) => x.lines === 1)) continue;
+      swept += 1;
+      for (const width of SWEEP) { const t = await titleRead(width); if (t && t.lone) titleOff.push(`${m.id} at ${width}: "…${t.tail}"`);
+        // The plant, once: on a title that wraps, its balance taken off, which leaves the last word alone at some width of the sweep.
+        if (plantTitle !== true && t && t.lines > 1) { await page.evaluate((s) => { const p = document.querySelector(s); window.__titleWas = p.style.textWrap; p.style.textWrap = 'wrap'; }, TITLE); const off = (await page.evaluate(LONE_READ(TITLE)))[0];
+          if (off && off.lone) plantTitle = true; await page.evaluate((s) => { const p = document.querySelector(s); p.style.textWrap = window.__titleWas; delete window.__titleWas; }, TITLE); } }
+    }
+    ok(`no pre-K practice title ends on one word alone at any width from 320 to 440 pixels (every 2) in the ${theme} theme (pass OA, round one's screen read, SC5, EARMARKS A117; ${read} titles read at 320 and 360, the ${swept} that wrap at either swept at 61 widths; a title's balance taken off, planted, caught)`, titleOff.length === 0 && read >= WONDER_FLOORS.titles && swept >= WONDER_FLOORS.swept && plantTitle === true && errors.length === 0, { titleOff: titleOff.slice(0, 8), read, swept, plantTitle, errors: errors.slice(0, 2) });
+    await ctx.close();
+  }
+}
+if (PARTS.includes('voices')) {
+  // A grade 2 lesson whose course is not read aloud: the early questions reach a reader there.
+  const readerHome = L.COURSES.find((c) => c.grade === '2' && !c.readAloud && c.modules.some((m) => m.lesson));
+  const READER_MID = readerHome.modules.find((m) => m.lesson).id;
+  for (const theme of ['light', 'dark']) {
+    const { ctx, page, errors, screenIs } = await childAt(theme, 375, 800);
+    const voiceOff = []; let paragraphs = 0; let screens = 0; let plantVoice = null; let notReader = 0;
+    for (const w of earlyWonder) {
+      await page.setViewportSize({ width: 375, height: 800 });
+      await page.evaluate(([id, mid]) => window.__eduTest.openWonderVoices(id, mid), [w.id, READER_MID]); await screenIs('wonder-voices'); await page.waitForTimeout(80);
+      // A reader's page shows every voice at once; a pre-reader's shows one card.
+      const isReader = await page.evaluate(() => document.querySelectorAll('[data-wonder-voice-card]').length > 1); if (!isReader) { notReader += 1; continue; }
+      for (const width of [320, 340, 360, 375, 390, 412]) {
+        await page.setViewportSize({ width, height: 800 }); await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+        const said = (await page.evaluate(LONE_READ(READER_SAYS))).filter((x) => x.quote); screens += 1; paragraphs += said.length;
+        for (const x of said) if (x.lone) voiceOff.push(`${w.id} at ${width}: "…${x.tail}"`);
+        // The plant, once, at 320: each voice's hold undone (balance off, its no-break space a space, its held box let run), which leaves a
+        // voice's last word alone on some screen.
+        if (plantVoice !== true && width === 320) {
+          const off = await page.evaluate(`(() => { const ps = [...document.querySelectorAll(${JSON.stringify(READER_SAYS)})].filter((p) => p.textContent.trim().startsWith('\\u201C')); window.__voiceWas = [];
+            for (const p of ps) { window.__voiceWas.push([p, p.style.textWrap, null]); p.style.textWrap = 'wrap'; const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (n.data.includes('\\u00a0')) { window.__voiceWas.push([n, null, n.data]); n.data = n.data.replace(/\\u00a0/g, ' '); }
+              for (const b of p.querySelectorAll('[data-last-two]')) { window.__voiceWas.push([b, b.style.display, 'box']); b.style.display = 'inline'; } }
+            const got = (${LONE_READ(READER_SAYS)}).some((x) => x.quote && x.lone);
+            for (const [el, style, data] of window.__voiceWas.reverse()) { if (data === 'box') el.style.display = style; else if (data !== null) el.data = data; else el.style.textWrap = style; } delete window.__voiceWas; return got; })()`);
+          if (off) plantVoice = true; }
+      }
+    }
+    ok(`no voice on a reader's Wonder voices page ends on one word alone at 320, 340, 360, 375, 390 and 412 pixels wide in the ${theme} theme (pass OA, round one's screen read, SC6, EARMARKS A142; ${earlyWonder.length - notReader} early questions from a grade 2 lesson, ${paragraphs} voices on ${screens} screens; each voice's hold undone, planted, caught)`, voiceOff.length === 0 && notReader === 0 && paragraphs >= WONDER_FLOORS.voices && screens >= WONDER_FLOORS.voiceScreens && plantVoice === true && errors.length === 0, { voiceOff: voiceOff.slice(0, 8), notReader, paragraphs, screens, plantVoice, errors: errors.slice(0, 2) });
+    await ctx.close();
+  }
+}
 // FOLD_REPORT=<file> writes every line and bank under the fold in either theme, with its bottom in each, for a reader filling FOLD_WAITS.
 if (process.env.FOLD_REPORT) { const { writeFileSync } = await import('node:fs'); writeFileSync(process.env.FOLD_REPORT, JSON.stringify(Object.fromEntries([...seen].filter(([, b]) => Object.values(b).some((x) => x !== null && x > VH))), null, 1)); }
 await browser.close();

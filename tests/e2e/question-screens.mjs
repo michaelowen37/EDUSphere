@@ -1233,14 +1233,24 @@ const ponder = () => page.evaluate(() => {
   const flatten = (recs) => recs.map((u) => ({ ...u, pitch: 1.15 }));   // the doctored record: every piece at the plain pitch
   const litAt = (lits, t) => (lits.filter((x) => x.t <= t).slice(-1)[0] || { lit: '' }).lit;
   await install();
-  // My voice goes up and down, line 2: up high and down low, each with the child's turn after it.
+  // My voice goes up and down, lines 2 and 3: up high for the bird, then down low for the bear, each the last sentence of its own line
+  // since pass NZ (EARMARKS A195: one turn a line, the child having until Next), where line 2 had held both turns.
   const lineA = lineOf('voice-up-and-down', 2); const pa = piecesOfLine(lineA); await toStep('voice-up-and-down', 2); const A = await playOut(lineA);
-  const up = A.recs[pa.findIndex((p) => p.text === 'Up high!')]; const down = A.recs[pa.findIndex((p) => p.text === 'Down low.')]; const turnA = L.mannerTurnMs('Up high!', 'high');
+  const lineA3 = lineOf('voice-up-and-down', 3); const pa3 = piecesOfLine(lineA3); await toStep('voice-up-and-down', 3); const A3 = await playOut(lineA3);
+  // A turn inside a line still waits the say-back wait, the turn sentence lit through it: read on the first read-aloud lesson line, in
+  // course order, whose turn sentence has more words after it, which must exist: Say it in a sentence's line 8 as this test counts its
+  // lines, from 0 ("My dog is big, and he is brown." before "He likes to run."), since pass NZ put each of My voice goes up and down's
+  // two turns at the end of a line of its own (round one's code read: this comment had named Words that change's "One bus. Two buses.").
+  const midTurn = (() => { for (const c of L.COURSES.filter((x) => x.readAloud)) for (const m of c.modules) { const sc = L.readAloudScript(m); for (let k = 0; k < sc.length; k += 1) { const ln = sc[k]; const ps = piecesOfLine(ln).map((p) => p.text.trim()); const t = (ln.voices || []).find((e) => Array.isArray(e) && e[2] === 'turn' && ps.indexOf(String(e[0]).trim()) >= 0 && ps.indexOf(String(e[0]).trim()) < ps.length - 1); if (t) return { mod: m.id, k, ln, said: String(t[0]).trim(), manner: t[1], next: ps[ps.indexOf(String(t[0]).trim()) + 1] }; } } return null; })();
+  let T = null; let pt = []; if (midTurn) { pt = piecesOfLine(midTurn.ln); await toStep(midTurn.mod, midTurn.k); T = await playOut(midTurn.ln); }
+  const up = T && T.recs[pt.findIndex((p) => p.text.trim() === midTurn.said)]; const down = T && T.recs[pt.findIndex((p) => p.text.trim() === midTurn.next)]; const turnA = midTurn ? L.mannerTurnMs(midTurn.said, midTurn.manner) : 0;
   const turned = (u, d, ms) => !!u && !!d && !!u.end && d.at - u.end >= ms - 60;
-  const litThrough = !!up && !!down && !!up.began && litAt(A.lits, up.began + 5) === 'Up high!' && A.lits.filter((x) => x.t > up.began + 5 && x.t < down.at - 30).every((x) => x.lit === 'Up high!') && litAt(A.lits, down.at - 30) === 'Up high!';
-  ok("a lesson line that teaches a voice says each manner sentence in its manner in the real page, slowed with the young voice's words around it, waits for the child's turn after one and keeps it lit through the turn (pass MV, round one's screen check; a doctored record at the plain pitch and a short turn caught)",
-    A.done && pa.map((p) => p.shape).join(',') === 'plain,said-high,said-low' && heardAs(A.recs, pa) && turned(up, down, turnA) && litThrough && !heardAs(flatten(A.recs), pa) && !turned(up, down && up && { ...down, at: up.end + turnA - 300 }, turnA),
-    { done: A.done, heard: heardAs(A.recs, pa), turn: up && down && up.end ? down.at - up.end : null, want: turnA, litThrough, recs: A.recs.map((u) => [u.text, u.rate, u.pitch, u.volume]), lits: A.lits.slice(-6) });
+  // A lit sentence read with any no-break space as a space (a line's last two words are held by one, pass NE).
+  const sp = (t) => String(t || '').replace(/\u00a0/g, ' ');
+  const litThrough = !!up && !!down && !!up.began && sp(litAt(T.lits, up.began + 5)) === midTurn.said && T.lits.filter((x) => x.t > up.began + 5 && x.t < down.at - 30).every((x) => sp(x.lit) === midTurn.said) && sp(litAt(T.lits, down.at - 30)) === midTurn.said;
+  ok("a lesson line that teaches a voice says each manner sentence in its manner in the real page, slowed with the young voice's words around it (My voice goes up and down's bird and bear lines, each turn its line's last sentence since pass NZ), and a turn inside a line waits for the child's turn and keeps it lit through the turn (pass MV, round one's screen check; a doctored record at the plain pitch and a short turn caught)",
+    A.done && A3.done && pa.map((p) => p.shape).join(',') === 'plain,said-high' && pa3.map((p) => p.shape).join(',') === 'plain,said-low' && heardAs(A.recs, pa) && heardAs(A3.recs, pa3) && !!midTurn && T.done && heardAs(T.recs, pt) && turned(up, down, turnA) && litThrough && !heardAs(flatten(A.recs), pa) && !turned(up, down && up && { ...down, at: up.end + turnA - 300 }, turnA),
+    { done: [A.done, A3.done, T && T.done], heard: [heardAs(A.recs, pa), heardAs(A3.recs, pa3), T && heardAs(T.recs, pt)], midTurn: midTurn && `${midTurn.mod} line ${midTurn.k}`, turn: up && down && up.end ? down.at - up.end : null, want: turnA, litThrough, recs: A.recs.concat(A3.recs).map((u) => [u.text, u.rate, u.pitch, u.volume]), lits: T ? T.lits.slice(-6) : [] });
   // My voice tells more, line 5: circle said strong, a piece of its own in small letters, the words around it plain, the sentence lit.
   const lineB = lineOf('voice-tells-more', 5); const pb = piecesOfLine(lineB); await toStep('voice-tells-more', 5); const B = await playOut(lineB);
   const strongAt = pb.findIndex((p) => p.shape === 'said-strong'); const sw = B.recs[strongAt]; const whole = (lineB.voices[0] || [])[0];
@@ -2180,7 +2190,11 @@ const ponder = () => page.evaluate(() => {
     // h. A pre-reader's voice card: Mike's (the fourth), four sentences, its last two words held across a sentence's end; then the closing card.
     await step('the voice cards', async () => {
       await pg.evaluate(() => window.__eduTest.openWonderVoices('w-big-or-small', 'big-and-little')); await isScreen('wonder-voices'); await pg.waitForTimeout(300);
-      for (let k = 0; k < 3; k++) { await pg.getByRole('button', { name: 'Next', exact: true }).first().click({ force: true }); await pg.waitForTimeout(150); }
+      // Since pass OA a card whose Next is more than a third below a short phone's screen shows the scroll cue in Next's corner (fix engineer
+      // FC), so a child taps the cue first and then Next, and so does this walk: a forced tap at Next's middle landed on the cue at 320.
+      const nextCard = async () => { const cue = pg.locator('[data-scroll-cue]'); if (await cue.count()) { await cue.first().click(); await pg.waitForTimeout(150); }
+        await pg.getByRole('button', { name: 'Next', exact: true }).first().click({ force: true }); };
+      for (let k = 0; k < 3; k++) { await nextCard(); await pg.waitForTimeout(150); }
       if (!(await waitLit(pg, '[data-wonder-voice-says]', '“Grown-ups call you big'))) fault('Mike\'s card never marked its first sentence');
       else await look('voice card', '[data-wonder-voice-says]', lookRight);
       // Two words on one row: the top of each, found in the card's own text.
@@ -2190,7 +2204,7 @@ const ponder = () => page.evaluate(() => {
       if (!(await waitRest(pg, '[data-wonder-voice-says]'))) fault('the voice card left a word faint after its end', await marksIn(pg, '[data-wonder-voice-says]'));
       const vRest = await linesOf(pg, '[data-wonder-voice-says]'); const heldRest = await oneRow();
       if (JSON.stringify(vRest) !== JSON.stringify(vLines) || !heldMid || !heldRest) fault('the look moved the card\'s words, or "plate? Yes!" parted', { vLines, vRest, heldMid, heldRest });
-      await pg.getByRole('button', { name: 'Next', exact: true }).first().click({ force: true });
+      await nextCard();
       if (!(await waitLit(pg, '[data-wonder-closing]'))) fault('the closing card never marked its title');
       else await look('closing card, on its gold', '[data-wonder-closing]', lookOn);
       await pg.evaluate(() => window.__eduTest.goTo('overview')); await pg.waitForTimeout(100);

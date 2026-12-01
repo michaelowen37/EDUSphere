@@ -1202,7 +1202,9 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
       && bad(['Up high!'], ['Up high!']).length === 1 && bad(['Up high!'], [['Up high!', 'high', 'again']]).length === 1 && bad(['It is a ball.'], [['It is a ball.', 'ask']]).length === 1
       && heardIn({ ...hl, voices: [...hl.voices, [hl.prompt, 'high']] }).length === 1 && heardIn({ ...hl, story: `${hl.story} ${hl.voices[0][0]}` }).length === 1 && heardIn(hl).length === 0
       && ((st) => keyedWrong({ ...st, answer: st.choices.find((c) => c !== st.answer) }) && !keyedWrong(st))(L.generateQuestion('p3-tone-strong', 1))
-      && ((l9) => !!l9 && !asksTurn(l9) && asksTurn({ ...l9, voices: l9.voices.map((e) => e.slice(0, 2)) }))(L.MODULES.find((m) => m.id === 'voice-up-and-down').lesson.script[9])
+      // My voice goes up and down's strong-word turn line ("Your turn. Say it like me, with one word strong."), its tenth line since pass
+      // NZ split the bird's and the bear's turns onto two lines (it was the ninth).
+      && ((l9) => !!l9 && !asksTurn(l9) && asksTurn({ ...l9, voices: l9.voices.map((e) => e.slice(0, 2)) }))(L.MODULES.find((m) => m.id === 'voice-up-and-down').lesson.script[10])
       && ((l0) => !!l0 && !asksTurn(l0) && asksTurn({ ...l0, voices: l0.voices.map((e) => [e[0], e[1], 'turn']) }))(L.MODULES.find((m) => m.id === 'voice-to-fit').lesson.script[0])
       && loudOnly({ ...hl, voices: [[hl.voices[0][0], 'whisper']] }) && !loudOnly(hl);
     ok(`every line's and every pre-K question's voices name a sentence of their own once, a question's its setup's last sentence or a choice, a manner the table has with its end mark, a strong sentence one word in capitals that the screen prints small and its question keyed to it, a turn exactly where a line asks for one, and nothing asked by loudness alone (pass MV; ${used.length} lessons show voices; twelve near misses)`, lines.length === 0 && asks.length === 0 && used.length >= 3 && nearMiss, [...lines, ...asks].slice(0, 6).join(' | ')); }
@@ -1218,7 +1220,11 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
     const qs = EAR.flatMap((g) => Array.from({ length: 400 }, (_, i) => ({ ...L.generateQuestion(g, i + 1), __g: g }))).filter((q) => Array.isArray(q.voices) && q.voices.length === 1);
     const now = alike(qs); const plant = alike(qs.filter((q) => q.__g === 'p4-tone-feel').map((q) => { const { printedStory, ...rest } = q; return rest; }));
     ok(`a question asked by ear prints the same setup whatever its answer while the device can speak, so the screen holds no sign of it (pass MV, round two's alignment read; ${EAR.length} banks with voices, ${now.both} heard sentences with both answers; near miss caught)`, EAR.length >= 8 && now.both >= 18 && now.apart === 0 && plant.apart > 0, JSON.stringify({ banks: EAR.length, now, plant })); }
-  const LESSON_FLOW_WAITS = { 'red-and-blue': 1, 'find-the-match': 1, 'big-and-small': 1, 'one-and-two': 1, 'more-or-fewer': 5, 'first-marks': 1, 'yellow-and-green': 1, 'triangles-too': 2, 'big-and-little': 1, 'one-more-one-fewer': 27, 'join-in-play': 1, 'talk-with-a-friend': 4, 'talk-about-it': 4, 'rhymes-with-pictures': 7, 'circle-and-square': 2, 'a-and-b': 4, 'not-the-same': 1, 'listen-and-tap-pictures': 4, 'animal-sounds': 1, 'two-steps': 2, 'two-steps-more': 3, 'two-ideas': 2, 'two-ideas-more': 6, 'learning-words': 1, 'count-and-sort-words': 2, 'people-and-events': 1, 'colours': 1, 'same-and-different': 1, 'match-the-vehicles': 2, 'match-the-things': 1, 'match-the-water-animals': 1, 'match-the-land-animals': 3, 'match-the-shapes': 1, 'match-the-solids': 2, 'more-and-fewer-5': 2, 'bigger-and-smaller': 2, 'patterns': 12, 'count-to-3': 5, 'connect-the-dots': 1, 'taking-turns': 3, 'big-bigger-biggest': 2, 'helpers-all-around': 1, 'feelings-show': 3, 'good-friend': 3, 'play-together': 1, 'listen-for-rhymes': 2, 'first-sounds': 1, 'which-came-first': 3, 'which-came-second': 5, 'big-letters': 1, 'first-letter-tracing': 1, 'more-big-letters': 2, 'trace-straight-letters': 3, 'three-steps': 1, 'three-steps-more': 3, 'more-learning-words': 2, 'sort-and-shape-words': 3, 'words-go-together': 1 };
+  // Since pass NZ Colors waits at none: its new line on the ocean broke the run of three sentences that opened with A, its one flag.
+  // Since pass NZ Feelings and what we do waits at 1, where it waited at 3: the moments its lines now say (engineer A) broke two of its
+  // even runs, and a count that falls is written down; and Being a good friend at 2, where it waited at 3, its third paragraph's even
+  // run broken by the sentence that says you are mean and you are not my friend are not what to say.
+  const LESSON_FLOW_WAITS = { 'red-and-blue': 1, 'find-the-match': 1, 'big-and-small': 1, 'one-and-two': 1, 'more-or-fewer': 5, 'first-marks': 1, 'yellow-and-green': 1, 'triangles-too': 2, 'big-and-little': 1, 'one-more-one-fewer': 27, 'join-in-play': 1, 'talk-with-a-friend': 4, 'talk-about-it': 4, 'rhymes-with-pictures': 7, 'circle-and-square': 2, 'a-and-b': 4, 'not-the-same': 1, 'listen-and-tap-pictures': 4, 'animal-sounds': 1, 'two-steps': 2, 'two-steps-more': 3, 'two-ideas': 2, 'two-ideas-more': 6, 'learning-words': 1, 'count-and-sort-words': 2, 'people-and-events': 1, 'same-and-different': 1, 'match-the-vehicles': 2, 'match-the-things': 1, 'match-the-water-animals': 1, 'match-the-land-animals': 3, 'match-the-shapes': 1, 'match-the-solids': 2, 'more-and-fewer-5': 2, 'bigger-and-smaller': 2, 'patterns': 12, 'count-to-3': 5, 'connect-the-dots': 1, 'taking-turns': 3, 'big-bigger-biggest': 2, 'helpers-all-around': 1, 'feelings-show': 1, 'good-friend': 2, 'play-together': 1, 'listen-for-rhymes': 2, 'first-sounds': 1, 'which-came-first': 3, 'which-came-second': 5, 'big-letters': 1, 'first-letter-tracing': 1, 'more-big-letters': 2, 'trace-straight-letters': 3, 'three-steps': 1, 'three-steps-more': 3, 'more-learning-words': 2, 'sort-and-shape-words': 3, 'words-go-together': 1 };
   const all = youngLessons(); const over = all.map((x) => [x.mod.id, lessonFlowFlags(x.mod)]).filter(([id, f]) => f.length > (LESSON_FLOW_WAITS[id] || 0)).map(([id, f]) => `${id}: ${f.join('; ')}`);
   // A count that fell is written down at once, so it can never rise again unseen (round three's code read: a wait above a lesson's
   // count let it grow back), and a wait names a lesson that is still read.
@@ -1414,7 +1420,9 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   { const lettersOf = (s, keepS) => [...new Set([...s.matchAll(/[A-Za-z][A-Za-z'-]*/g)].map((m) => [m, keepS ? m[0] : m[0].replace(/'s$/, '')]).filter(([m, t]) => t.length === 1 && isLetterNamed(s, m.index, m.index + 1, t)).map(([, t]) => t.toUpperCase()))];
     const s4119 = strip(byKey.get('S4119-6').text); const now = lettersOf(s4119); const kept = lettersOf(s4119, true);
     ok(`the audio ledger reads a letter with 's as a letter named, so a clip that says "At the end of N's name" asks for N's name (round two's content read, pass NE: S4119-6 asks for ${now.join(' and ')}; the 's kept, planted, caught: ${kept.join(' and ')})`, now.join() === 'D,N' && /Say the letters D and N by their names\./.test(byKey.get('S4119-6').description) && kept.join() === 'D', JSON.stringify({ now, kept, description: byKey.get('S4119-6').description.slice(0, 200) })); }
-  const quickHeld = ['S4007-7', 'S3659-1', 'S305-4', 'S335-4'].every((k) => /quick on purpose/.test(byKey.get(k).description)) && !QUICK.test('[quick footsteps]') && (byKey.get('S200-1').description.match(/\bbuh, /gi) || []).length === 1;
+  // Since pass NZ (EARMARKS A195) three of the four: Willa says okay's happy okay (S4007-7) goes up high with no quick tag, since the
+  // lessons teach a happy voice by its pitch alone, so its row carries no note (and the notes check above still reads every row).
+  const quickHeld = ['S3659-1', 'S305-4', 'S335-4'].every((k) => /quick on purpose/.test(byKey.get(k).description)) && !/quick on purpose/.test(byKey.get('S4007-7').description) && !QUICK.test('[quick footsteps]') && (byKey.get('S200-1').description.match(/\bbuh, /gi) || []).length === 1;
   const notesBad = notesMissing(rows); const quickRow = rows.find((r) => STORY_KINDS.includes(r.kind) && QUICK.test(r.text));
   const plantNotes = notesMissing([{ ...quickRow, description: quickRow.description.replace('quick on purpose', 'calm') }, { ...byKey.get('S2942-2'), description: '' }]).length === 2;
   const heldBad = [lettersHeld || 'letter A', blendHeld || 'blend', stitchHeld || 'eleven_v3 neighbors', sfxHeld || '--sfx-model'].filter((x) => x !== true);
@@ -1801,7 +1809,8 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const onlySignOuts = (src) => { const calls = [...src.matchAll(/\bautoBackup\(([^)]*)\)/g)].map((m) => m[1]).filter((a) => !/^reason\b/.test(a)); return calls.length >= 3 && calls.every((a) => a === "'sign-out'"); };
   const BACKUP_PLANTS = {
     'the round\'s course-finish lines': ["    setScreen('result');\n  }\n", "    setScreen('result');\n    // A backup goes to the downloads folder when this round finished a whole course. Per round was too many files.\n    const before = new Set(courseProgressFinished(record.events));\n    const after = courseProgressFinished([...record.events, event]);\n  }\n"],
-    "the sign-in's backup comment": ["      setScreen('overview');\n    } catch (e) { setErrorMsg('Could not load this learner.", "      setScreen('overview');\n      // The first sign-in of the day backs up yesterday's work, in case nobody tapped Exit.\n    } catch (e) { setErrorMsg('Could not load this learner."],
+    // Its anchor is the sign-in's catch, whose words since pass OA are SAVED_WORK_WORDS.opened (round one's code read, MF1).
+    "the sign-in's backup comment": ["      setScreen('overview');\n    } catch (e) { setErrorMsg(SAVED_WORK_WORDS.opened);", "      setScreen('overview');\n      // The first sign-in of the day backs up yesterday's work, in case nobody tapped Exit.\n    } catch (e) { setErrorMsg(SAVED_WORK_WORDS.opened);"],
     "the old comment's triggers": ["// The automatic backup's file, straight to the device's downloads folder without asking (autoBackup): when a student taps Exit and\n", "// Automatic backups go to the device's downloads folder without asking: when a student signs out, on\n// the first sign-in of each day, and when a course is finished. Only the newest file is ever needed;\n"],
   };
   const backupPlanted = Object.entries(BACKUP_PLANTS).map(([what, [from, to]]) => [what, ui.split(from).length === 2 ? ui.replace(from, () => to) : null]);
@@ -1934,5 +1943,170 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
     now.length >= 8 && bare.length === 0 && ui.includes(STOP) && oldStop !== ui && voiceCancels(oldStop).filter((c) => !c.guarded).length === 1 && missed.length === 0
       && voiceCancels('function d() { const ss = window.speechSynthesis; try { ss.cancel(); } catch (e) { /* fine */ } }').every((c) => c.guarded),
     JSON.stringify({ bare, missed, found: now.length })); }
+// Storage part one (pass OA, Mikey's answer to Q135 (a); tools/store-shim.mjs), held in the screens' own code:
+//   - every backup the screens write goes through backupText, compact, never JSON.stringify with indents (one call put back, caught);
+//   - the move takes every key whose name starts with the records' prefix but the device settings named in DEVICE_KEYS, so DEVICE_KEYS is
+//     exactly the keys the screens keep in localStorage directly that share that prefix, every other direct key is named outside it, and
+//     every key the screens save through window.storage carries it (a new device setting named with the prefix, the theme left off the
+//     list, and a record key named outside the prefix, each planted, caught: the first would be moved away from where its screen reads
+//     it, the last never moved);
+//   - the Home Screen note is drawn in one place, My Classroom's branch, behind the educator's PIN (a second drawing on a student's
+//     overview, planted, caught), and the request to keep storage is made from one place, an effect that runs on My Classroom with an
+//     educator signed in (the screen's condition taken out, planted, caught).
+{ const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8');
+  const shim = await import('../tools/store-shim.mjs');
+  const allCompact = (src) => [...src.matchAll(/backupText\(buildBackup\(/g)].length >= 3 && !/JSON\.stringify\(buildBackup\(/.test(src);
+  const indentedOne = ui.replace('const text = backupText(buildBackup({ ...everything, deviceName, recovery: educator ? educator.recovery : null }, at));', 'const text = JSON.stringify(buildBackup({ ...everything, deviceName, recovery: educator ? educator.recovery : null }, at), null, 2);');
+  ok('every backup the screens write is compact, through backupText (pass OA; one call written with indents again, planted, caught)', allCompact(ui) && indentedOne !== ui && !allCompact(indentedOne));
+  // A key's words: a constant's quoted value, or the words a template starts with before its first ${ (the remembrance card's key).
+  const valueOf = (src, id) => { const m = new RegExp(`const ${id} = (?:[^'\`\\n]*?)(['\`])([^'\`$]*)`).exec(src); return m ? m[2] : null; };
+  // Every way the screens can name a key they keep in localStorage directly (pass OA, round one's code read, SC8: the check read only a
+  // named constant, so window.localStorage.setItem('edusphere_v1_planted_setting', '1') and window.localStorage['edusphere_v1_other'],
+  // planted, passed, and such a key would be moved into the database where its screen reads nothing): a constant handed to getItem,
+  // setItem or removeItem, or read in brackets, its words from its declaration; a key written in quotes there; and a key read as a
+  // property (localStorage.edusphere_v1_x), the property's own name. The reader's two plants and two more forms are near misses below.
+  const directKeys = (src) => {
+    const named = [...src.matchAll(/localStorage(?:\.(?:getItem|setItem|removeItem)\(|\[)\s*([A-Za-z_$][\w$]*)/g)].map((m) => m[1]);
+    const quoted = [...src.matchAll(/localStorage(?:\.(?:getItem|setItem|removeItem)\(|\[)\s*(['"`])((?:(?!\1).)*)\1/g)].map((m) => m[2]);
+    const dotted = [...src.matchAll(/localStorage\.(?!(?:getItem|setItem|removeItem|key|clear|length)\b)([A-Za-z_$][\w$]*)/g)].map((m) => m[1]);
+    return [...[...new Set(named)].map((id) => ({ id, key: valueOf(src, id) })), ...[...new Set([...quoted, ...dotted])].map((key) => ({ id: null, key }))]; };
+  const contractKeys = (src) => [...new Set([...src.matchAll(/storage(?:Get|Set|Delete)\((\w+)/g)].map((m) => m[1]).filter((id) => id !== 'key'))].map((id) => ({ id, key: valueOf(src, id) }));
+  const keysRight = (src, device) => { const direct = directKeys(src); const kept = direct.filter((d) => d.key && d.key.startsWith(shim.RECORD_PREFIX)).map((d) => d.key).sort();
+    const contract = contractKeys(src);
+    return direct.length >= 5 && direct.every((d) => d.key) && JSON.stringify(kept) === JSON.stringify([...device].sort())
+      && contract.length >= 10 && contract.every((c) => c.key && c.key.startsWith(shim.RECORD_PREFIX) && !device.includes(c.key)); };
+  const newSetting = ui.replace("const HOME_NOTE_KEY = 'edusphere-home-screen-note';", "const HOME_NOTE_KEY = 'edusphere_v1_home_screen_note';");
+  const recordOutside = ui.replace("const ROSTER_KEY = 'edusphere_v1_roster';", "const ROSTER_KEY = 'edusphere-roster';");
+  // A key written in the call or read in brackets or as a property, each added alone to the screens' code (SC8): the code reader's two
+  // plants, a double-quoted key and a property read, each caught; and a key outside the prefix written the same way, which the move
+  // leaves alone, is not a near miss and passes.
+  const KEY_FORMS = {
+    "a key written in quotes in setItem (the code reader's plant)": "\ntry { window.localStorage.setItem('edusphere_v1_planted_setting', '1'); } catch (e) { /* planted */ }\n",
+    "a key read in brackets (the code reader's plant)": "\ntry { const planted = window.localStorage['edusphere_v1_other']; } catch (e) { /* planted */ }\n",
+    'a key in double quotes in getItem': '\ntry { const planted = window.localStorage.getItem("edusphere_v1_quoted"); } catch (e) { /* planted */ }\n',
+    'a key read as a property': '\ntry { const planted = window.localStorage.edusphere_v1_property; } catch (e) { /* planted */ }\n',
+  };
+  const formsMissed = Object.entries(KEY_FORMS).filter(([, line]) => keysRight(ui + line, shim.DEVICE_KEYS)).map(([what]) => what);
+  const outsidePasses = keysRight(ui + "\ntry { window.localStorage.setItem('edusphere-planted-elsewhere', '1'); } catch (e) { /* planted */ }\n", shim.DEVICE_KEYS);
+  ok(`the move leaves every device setting where its screen reads it and takes every record: DEVICE_KEYS (${shim.DEVICE_KEYS.join(', ')}) is exactly the screens' direct keys that share the records' prefix, a key named by a constant, written in quotes, read in brackets or read as a property (${directKeys(ui).length} direct keys, ${contractKeys(ui).length} saved through window.storage; pass OA, three near misses planted, caught; since round one's code read (SC8) four more, each form of key, caught, and a key outside the prefix passing)`,
+    keysRight(ui, shim.DEVICE_KEYS) && newSetting !== ui && !keysRight(newSetting, shim.DEVICE_KEYS) && !keysRight(ui, shim.DEVICE_KEYS.filter((k) => !/theme/.test(k))) && recordOutside !== ui && !keysRight(recordOutside, shim.DEVICE_KEYS) && formsMissed.length === 0 && outsidePasses,
+    JSON.stringify({ direct: directKeys(ui), contract: contractKeys(ui), formsMissed, outsidePasses }));
+  const branch = (src, name) => { const at = src.indexOf(`  if (screen === '${name}') {`); const next = src.indexOf("  if (screen === '", at + 10); return at < 0 ? '' : src.slice(at, next < 0 ? undefined : next); };
+  const noteOnlyThere = (src) => [...src.matchAll(/<HomeScreenNote\b/g)].length === 1 && /<HomeScreenNote\b/.test(branch(src, 'educator-pick')) && /const homeNoteShown = !!\(educator && !homeNoteSeen && tourStep < 0 && !tourPending/.test(branch(src, 'educator-pick'));
+  const onOverview = ui.replace("  if (screen === 'overview') {", "  if (screen === 'overview') { const planted = <HomeScreenNote onDone={() => {}} />;");
+  ok('the Home Screen note is drawn in one place, My Classroom, behind the educator\'s PIN, once the tour is done (pass OA; a drawing on a student\'s overview planted, caught)', noteOnlyThere(ui) && onOverview !== ui && !noteOnlyThere(onOverview));
+  const KEEP = "if (screen === 'educator-pick' && educator && typeof window !== 'undefined' && typeof window.__eduKeepStorage === 'function') window.__eduKeepStorage();";
+  const keepOnlyThere = (src) => [...src.matchAll(/__eduKeepStorage\(\)/g)].length === 1 && src.includes(KEEP);
+  const anyScreen = ui.replace(KEEP, "if (typeof window !== 'undefined' && typeof window.__eduKeepStorage === 'function') window.__eduKeepStorage();");
+  ok('the request to keep storage is made from My Classroom alone, with an educator signed in (pass OA; the screen\'s condition taken out, planted, caught)', keepOnlyThere(ui) && anyScreen !== ui && !keepOnlyThere(anyScreen));
+  // The note sends the educator to Backup classroom, so those must be the very words of My Classroom's link, and its page must restore.
+  const linkRight = (src) => L.HOME_SCREEN_NOTE.lines.join(' ').includes('Backup\u00A0classroom') && /setScreen\('backup'\)[^>]*>Backup classroom<\/button>/.test(src) && src.includes('>Restore from backup');
+  const renamed = ui.replace('>Backup classroom</button>', '>Back up the classroom</button>');
+  ok('the note\'s "Backup classroom" is the very name of My Classroom\'s link to the page that restores (pass OA; the link renamed, planted, caught)', linkRight(ui) && renamed !== ui && !linkRight(renamed)); }
+// A read of the saved work that fails stops the step that asked, and nothing is written after it (pass OA, round one's code read, MF1:
+// storageGet answered null for any throw, so one failed read and the next save wrote a fresh record over a child's whole log). Since then
+// storageGet lets a failure through on the page's own storage, which marks its missing key (tools/store-shim.mjs; the browser test's
+// section 9 holds that on the real page), so every caller must meet it. Read with TypeScript's own parser (from npm root -g, as the
+// checks above load it): every call of a reader of the saved work (the load helpers, loadColorState, gatherEverything, makeFile and
+// storageGet) sits in the try block of a try statement in its own function whose catch saves nothing, or hands its failure to a .catch
+// or to .then's second argument that saves nothing, or sits in a function whose failure its callers meet, each named with its reason
+// (READ_PASSERS). The old forms put back (Move forward, Add, Who Needs Help, the roster's refresh and Manual backup) are each caught, and
+// so are five near misses on small sources: a read with no try, a catch that saves a fresh record, a read in a timer under an outer try,
+// a then with one argument and a catch that saves; a read whose catch only says so passes.
+// Then the save note's words (SC7): the five places a failed save is told use SAVED_WORK_WORDS (logic.mjs), a student's step once and an
+// educator's change four times, with no "only" and no words of their own, each ending as the test's own words say (the old step note and
+// one old change note put back, caught). And a child's colors (MF1): every page's colors live under one key, read when the student
+// opens and saved after, so every save goes through saveColors, which saves only for the student whose colors were read whole (one
+// writer put back to saveColorState and saveColors without its guard, each planted, caught).
+{ const { execSync } = await import('node:child_process'); const { createRequire } = await import('node:module');
+  const ts = createRequire(import.meta.url)(`${execSync('npm root -g').toString().trim()}/typescript`);
+  const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8');
+  const READERS = new Set(['loadRecord', 'loadRoster', 'loadCovered', 'loadWonderReview', 'loadBackupAt', 'loadEducator', 'loadEducatorRaw', 'loadQuickChecks', 'loadStateCode', 'loadDeviceName', 'loadColorState', 'gatherEverything', 'makeFile', 'storageGet']);
+  const WRITERS = /^(?:saveRecord|saveRoster|applyRoster|storageSet|storageDelete|saveColorState|saveColors|saveEducator|saveWonderReview|saveCovered|saveBackupAt|saveDeviceName|saveStateCode|saveQuickChecks|withStarterCourses)$/;
+  // Functions whose failure their callers meet, each with its reason; every caller of each is read like any other.
+  const READ_PASSERS = {
+    loadRecord: 'a load helper: it hands storageGet\'s failure on', loadRoster: 'a load helper', loadCovered: 'a load helper', loadWonderReview: 'a load helper', loadBackupAt: 'a load helper',
+    loadEducator: 'a load helper', loadEducatorRaw: 'a load helper', loadQuickChecks: 'a load helper', loadStateCode: 'a load helper', loadDeviceName: 'a load helper', loadColorState: 'a load helper',
+    gatherEverything: 'a backup\'s gathering, stopped whole by any student it cannot read', makeFile: 'Manual backup\'s file, handed to a catch by its one caller',
+    seedHistoryForTest: 'a browser test\'s hook, whose failure the test that called it meets',
+  };
+  const reads = (src) => {
+    const sf = ts.createSourceFile('ui.jsx', src, ts.ScriptTarget.Latest, true, ts.ScriptKind.JSX);
+    const writes = (node) => { let found = false; const look = (n) => { if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && WRITERS.test(n.expression.text)) found = true; if (!found) ts.forEachChild(n, look); }; if (node) look(node); return found; };
+    const nameOf = (fn) => (fn.name && ts.isIdentifier(fn.name) ? fn.name.text : fn.parent && (ts.isVariableDeclaration(fn.parent) || ts.isPropertyAssignment(fn.parent)) && ts.isIdentifier(fn.parent.name) ? fn.parent.name.text : '');
+    const verdict = (call) => {
+      for (let n = call; n.parent; n = n.parent) {
+        const p = n.parent;
+        if (ts.isTryStatement(p) && p.tryBlock === n) return writes(p.catchClause) ? 'its catch saves' : 'try';
+        if (ts.isPropertyAccessExpression(p) && p.expression === n && ts.isCallExpression(p.parent) && p.parent.expression === p) {
+          if (p.name.text === 'catch') return writes(p.parent.arguments[0]) ? 'its catch saves' : 'catch';
+          if (p.name.text === 'then') return p.parent.arguments.length < 2 ? 'a then with no failure handler' : writes(p.parent.arguments[1]) ? 'its failure handler saves' : 'then';
+        }
+        if (ts.isFunctionLike(p)) return READ_PASSERS[nameOf(p)] ? 'passes it on' : 'unguarded';
+      }
+      return 'unguarded'; };
+    const out = [];
+    const walk = (n) => { if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && READERS.has(n.expression.text)) out.push({ line: sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1, call: n.expression.text, verdict: verdict(n) }); ts.forEachChild(n, walk); };
+    walk(sf);
+    return out; };
+  const bad = (src) => reads(src).filter((r) => !['try', 'catch', 'then', 'passes it on'].includes(r.verdict));
+  const now = reads(ui);
+  // Each plant: one exact swap, which must find its words once, or the plant is named as found nowhere.
+  const swapOnce = (src, from, to) => (src.split(from).length === 2 ? src.replace(from, () => to) : null);
+  const OLD_FORMS = {
+    'Move forward': ["let rec; try { rec = await loadRecord(st.id); } catch (e) { setActionFor(null); setSavedWorkNote(SAVED_WORK_WORDS.unchanged); return; }", 'const rec = await loadRecord(st.id);'],
+    'Add': ['if (!r.error) { try { rec = await loadRecord(normalizeStudentId(rosterInput)); } catch (e) { setRosterError(SAVED_WORK_WORDS.unchanged); return; } }', 'if (!r.error) rec = await loadRecord(normalizeStudentId(rosterInput));'],
+    'Who Needs Help': ['try { for (const st of visible) { const r = await loadRecord(st.id); students.push({ id: st.id, label: st.label, events: r.events }); } } catch (e) { setSavedWorkNote(SAVED_WORK_WORDS.unchanged); return; }', 'for (const st of visible) { const r = await loadRecord(st.id); students.push({ id: st.id, label: st.label, events: r.events }); }'],
+    "the roster's refresh": ['loadRoster().then(setRoster, () => {})', 'loadRoster().then(setRoster)'],
+    'Manual backup': ['const f = await makeFile().catch(() => null);', 'const f = await makeFile();'],
+  };
+  const oldCaught = Object.entries(OLD_FORMS).map(([what, [from, to]]) => { const src = swapOnce(ui, from, to); return { what, found: !!src, caught: !!src && bad(src).length === 1 }; });
+  const NEAR = {
+    'a read with no try': "async function a() { const rec = await loadRecord('x'); await saveRecord(rec); }",
+    'a catch that saves a fresh record': "async function b() { let rec; try { rec = await loadRecord('x'); } catch (e) { rec = { events: [] }; await saveRecord(rec); } }",
+    'a read in a timer under an outer try': "async function c() { try { setTimeout(async () => { await loadRecord('x'); }, 0); } catch (e) { /* too early */ } }",
+    'a then with one argument': 'function d() { loadRoster().then(setRoster); }',
+    'a catch that saves': 'function e() { gatherEverything(r).catch(() => saveRoster(emptyRoster())); }',
+  };
+  const nearMissed = Object.entries(NEAR).filter(([, src]) => bad(src).length !== 1).map(([what]) => what);
+  const quietPasses = bad("async function f() { try { await loadRecord('x'); } catch (e) { setSavedWorkNote('said'); return; } }").length === 0;
+  ok(`every read of the saved work in src/ui.jsx stops the step that asked when it fails, and nothing saves after it: each sits in a try whose catch saves nothing, hands its failure to a catch that saves nothing, or sits in a function whose callers meet it (${now.length} reads, ${now.filter((r) => r.verdict === 'passes it on').length} of them inside ${Object.keys(READ_PASSERS).length} named functions; pass OA, round one's code read, MF1; ${Object.keys(OLD_FORMS).length} old forms put back and ${Object.keys(NEAR).length} near misses, each caught, and a read whose catch only says so passing)`,
+    now.length >= 42 && bad(ui).length === 0 && oldCaught.every((o) => o.caught) && nearMissed.length === 0 && quietPasses,
+    JSON.stringify({ bad: bad(ui), old: oldCaught.filter((o) => !o.caught), nearMissed, quietPasses }));
+  // The pop-up is drawn on every page whose steps can set it (MF1): a page's branch that calls setSavedWorkNote or recordForEducator
+  // (which sets it) draws <SavedWorkNote, and no other branch needs it. Read by screen branch, as the Home Screen note's check reads its
+  // branch; each of the three drawings taken out, planted, is caught, since no browser walk opens Who Needs Help or the Story Log with
+  // a read that fails.
+  // A branch runs from its own opener, at a line's start two spaces in, to the next opener at that same depth (an if on the screen
+  // deeper inside a branch is part of it, so a search for the bare words would cut My Classroom's branch short).
+  const branchOf = (src, name) => { const at = src.indexOf(`\n  if (screen === '${name}'`); if (at < 0) return ''; const re = /\n {2}if \(screen === '/g; re.lastIndex = at + 10; const m = re.exec(src); return src.slice(at, m ? m.index : undefined); };
+  const branchNames = (src) => [...new Set([...src.matchAll(/^ {2}if \(screen === '([\w-]+)'/gm)].map((m) => m[1]))];
+  const noteUndrawn = (src) => branchNames(src).filter((b) => /\b(?:setSavedWorkNote|recordForEducator)\(/.test(branchOf(src, b)) && !/<SavedWorkNote\b/.test(branchOf(src, b)));
+  const DRAW = "{savedWorkNote && <SavedWorkNote text={savedWorkNote} onDone={() => setSavedWorkNote('')} />}";
+  const drawnIn = (src) => ['educator-pick', 'class-view', 'story-log'].filter((b) => branchOf(src, b).includes(DRAW));
+  const undrawnPlants = ['educator-pick', 'class-view', 'story-log'].map((b) => { const part = branchOf(ui, b); const cut = part.includes(DRAW) ? ui.replace(part, () => part.replace(DRAW, '')) : null; return { b, caught: !!cut && noteUndrawn(cut).includes(b) }; });
+  ok(`the saved-work pop-up is drawn on every page whose steps can set it, My Classroom, Who Needs Help and the Story Log (${drawnIn(ui).length} pages; pass OA, round one's code read, MF1; each drawing taken out, planted, caught)`,
+    noteUndrawn(ui).length === 0 && drawnIn(ui).length === 3 && undrawnPlants.every((x) => x.caught), JSON.stringify({ undrawn: noteUndrawn(ui), drawn: drawnIn(ui), plants: undrawnPlants }));
+  // SC7: the save note's words.
+  // A word missing from SAVED_WORK_WORDS (or the whole table) reads as '' here, so the check below fails by name rather than by a crash.
+  const W0 = L.SAVED_WORK_WORDS || {}; const W = Object.fromEntries(['opened', 'unchanged', 'noBackup', 'stepNotSaved', 'changeNotSaved'].map((k) => [k, typeof W0[k] === 'string' ? W0[k] : '']));
+  const WHY = 'A save can fail when browser storage is full or when this device cannot reach its saved work. Close the app and open it again.';
+  const noteSites = (src) => ({ step: [...src.matchAll(/setSaveNote\(outcome\.saved \? '' : SAVED_WORK_WORDS\.stepNotSaved\)/g)].length, change: [...src.matchAll(/setSaveNote\(SAVED_WORK_WORDS\.changeNotSaved\)/g)].length,
+    ownWords: [...src.matchAll(/setSaveNote\((?:[^)]*\? '' : )?['"`][^'"`]/g)].length, only: /This happens only/.test(src) });
+  const notesRight = (src) => { const n = noteSites(src); return n.step === 1 && n.change === 4 && n.ownWords === 0 && !n.only; };
+  const wordsRight = W.stepNotSaved.startsWith('This step could not be saved on this device. It still counts for this session. ') && W.stepNotSaved.endsWith(WHY) && W.changeNotSaved === `That change could not be saved on this device. ${WHY}`
+    && !/\bonly\b/.test(W.stepNotSaved + W.changeNotSaved) && [W.opened, W.unchanged, W.noBackup].every((t) => t.endsWith(' Close the app and open it again.')) && Object.isFrozen(W0) && Object.keys(W0).length === 5;
+  const oldStep = swapOnce(ui, "setSaveNote(outcome.saved ? '' : SAVED_WORK_WORDS.stepNotSaved)", "setSaveNote(outcome.saved ? '' : 'This step could not be saved on this device. This happens only during incognito browsing or when browser storage is full. It still counts for this session.')");
+  const oldChange = ui.replace('setSaveNote(SAVED_WORK_WORDS.changeNotSaved)', () => "setSaveNote('That change could not be saved on this device. This happens only during incognito browsing or when browser storage is full.')");
+  ok(`the five places a failed save is told say the same true words, SAVED_WORK_WORDS' stepNotSaved once and changeNotSaved four times, with no "only" and no words of their own (pass OA, round one's code read, SC7; the old step note and one old change note put back, each caught)`,
+    notesRight(ui) && wordsRight && !!oldStep && !notesRight(oldStep) && oldChange !== ui && !notesRight(oldChange), JSON.stringify({ sites: noteSites(ui), wordsRight }));
+  // A child's colors (MF1).
+  const GUARD = 'const saveColors = (state) => { if (record && colorsReadFor.current === record.name) saveColorState(record.name, state); };';
+  const READ_MARK = 'loadColorState(name).then((state) => { colorsReadFor.current = name; setColorState(state); }, () => setColorState({}));';
+  const colorsRight = (src) => [...src.matchAll(/\bsaveColorState\(/g)].length === 2 && src.includes(GUARD) && src.includes(READ_MARK) && [...src.matchAll(/\bsaveColors\(state\)/g)].length >= 5;
+  const oneDirect = ui.replace('setColorState(state); saveColors(state);', () => 'setColorState(state); saveColorState(record.name, state);');
+  const unguarded = swapOnce(ui, GUARD, 'const saveColors = (state) => { if (record) saveColorState(record.name, state); };');
+  ok(`a child's colors are saved only for the student whose colors were read whole, every writer through saveColors (${[...ui.matchAll(/\bsaveColors\(state\)/g)].length} writers; pass OA, round one's code read, MF1; one writer put back to saveColorState and saveColors without its guard, each planted, caught)`,
+    colorsRight(ui) && oneDirect !== ui && !colorsRight(oneDirect) && !!unguarded && !colorsRight(unguarded)); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

@@ -530,6 +530,10 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     // Since pass NR its line on running the rules test alone (a heap of 4 GB, after the final run of 1:48 PM stopped out of memory) counts as kept too.
     const nrOpen = "<!-- CLAUDE.md's line on the rules test as pass NQ left it, before pass NR changed it, word for word: begin -->\n"; const nrA = hist.indexOf(nrOpen); const nrB = hist.indexOf("<!-- CLAUDE.md's line on the rules test as pass NQ left it, before pass NR changed it, word for word: end -->");
     for (const l of (nrA >= 0 && nrB > nrA ? hist.slice(nrA + nrOpen.length, nrB).split('\n') : [])) ngKept.add(l);
+    // Since pass OA its line on index.html (records in IndexedDB since pass OA, at Mikey's answer to Q135 (a)) and its gotcha on the artifact host's
+    // storage (storageGet's missing key, the same answer), each changed at his word and read by Fable before it stood, count as kept too.
+    const oaOpen = "<!-- CLAUDE.md lines as pass NZ left them, before pass OA changed them, word for word: begin -->\n"; const oaA = hist.indexOf(oaOpen); const oaB = hist.indexOf("<!-- CLAUDE.md lines as pass NZ left them, before pass OA changed them, word for word: end -->");
+    for (const l of (oaA >= 0 && oaB > oaA ? hist.slice(oaA + oaOpen.length, oaB).split('\n') : [])) ngKept.add(l);
     const lost = (a, b) => { const have = new Set([...a.split('\n'), ...b.split('\n')]); return mr.split('\n').filter((l) => l.trim() && !have.has(l) && !ngKept.has(l)).filter((l) => { if (!l.startsWith('- ')) return true; const m = /^- ([^:]+):/.exec(l); const label = m ? m[1] : null; return !label || !new RegExp(`${esc(label)}(?=,|;| and )`).test(row); }); };
     const real = lost(manual, part2 + '\n' + part3); const someLine = keptLines[3] || ''; const rule5 = manual.split('\n').find((l) => l.startsWith('5. Every answer and explanation is computed by arithmetic')) || '';
     const plants = [!imports(manual.replace('@CLAUDE-PART-2.md', '`@CLAUDE-PART-2.md`')), lost(manual, part2.replace(`${someLine}\n`, '') + '\n' + part3).length > 0, rule5 !== '' && lost(manual.replace(`${rule5}\n`, ''), part2 + '\n' + part3).length > 0, !imports(manual.replace('@CLAUDE-PART-3.md', ''))];
@@ -610,7 +614,8 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   // (its words before its first colon outside parentheses) and the code names and files it mentions, both ways, so a line moved without an
   // entry, or an entry with no line, fails; and four CLAUDE.md lines corrected in place (three on check.sh's time and when to run it, one on
   // CLAUDE.md's parts), their words as pass NK left them in a block of their own, RULES-AUDIT section 9's row naming the change. The three
-  // files together stay under 64,000 bytes, so the manual every session loads does not grow back into a history unnoticed: when a new line
+  // files together stay under 65,000 bytes (64,000 until pass OA, raised for build mode's two lines and the storage move's two, its reason in
+  // RULES-AUDIT section 9's row on CLAUDE.md lines), so the manual every session loads does not grow back into a history unnoticed: when a new line
   // would pass it, move a feature's design record word for word to the history, as pass NL did, or raise the bound with its reason in
   // RULES-AUDIT section 9. Near misses: a word changed in the moved block, an entry left out of the index, a line put back in part three,
   // and a word changed in the corrections block. Since pass NX part three's line of pass NM, moved word for word to a block of its own
@@ -647,11 +652,11 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     const plants = [digest(moved.replace('one breath', 'one-breath')) !== MOVED_DIGEST && moved.includes('one breath'), !indexed(p3.replace(indexOf(p3)[4] + '\n', ''), everyMoved) && indexed(p3, everyMoved), !parts(p2, p3 + '\n' + movedLines[7] + '\n'), digest(fixed.replace('about ten', 'about twelve')) !== FIXED_DIGEST && fixed.includes('about ten'),
       (() => { const l = movedLines[2]; const h = ('- ' + headingOf(l)).length; const edited = l.slice(0, h) + l.slice(h).replace(' the ', ' a '); return edited !== l && !parts(p2 + '\n' + edited + '\n', p3); })(),   // a word changed after its heading
       !indexed(p3.replace((indexOf(p3)[23] || 'no pass NX entry') + '\n', ''), everyMoved) && indexed(p3, everyMoved), !parts(p2, p3 + '\n' + (allMovedLines[23] || 'no pass NX line') + '\n') && parts(p2, p3)];   // since pass NX: its entry left out, its line put back, each read unplanted too
-    ok(`CLAUDE-PART-2.md's and CLAUDE-PART-3.md's 23 lines added from pass MS to NK are kept word for word in docs/CLAUDE-HISTORY.md, part three's index names each both ways, and since pass NX the line of pass NM, kept in a block of its own, last, four CLAUDE.md lines corrected keep their old words, RULES-AUDIT section 9 names the change, and the three files stay under 64,000 bytes (pass NL; ${size} bytes; seven near misses caught)`,
+    ok(`CLAUDE-PART-2.md's and CLAUDE-PART-3.md's 23 lines added from pass MS to NK are kept word for word in docs/CLAUDE-HISTORY.md, part three's index names each both ways, and since pass NX the line of pass NM, kept in a block of its own, last, four CLAUDE.md lines corrected keep their old words, RULES-AUDIT section 9 names the change, and the three files stay under 65,000 bytes (pass NL; 64,000 until pass OA; ${size} bytes; seven near misses caught)`,
       digest(moved) === MOVED_DIGEST && movedLines.length === 23 && moved.includes('## Lines added since pass NB\n') && moved.includes('## Lines added since pass MS\n') && moved.includes('## Lines added since pass NG\n')
       && indexed(p3, everyMoved) && parts(p2, p3) && digest(fixed) === FIXED_DIGEST && fixed.split('\n').filter((l) => l.trim()).length === 4
       && !/check\.sh takes about ten/.test(manual) && !/the whole of check\.sh takes about ten/.test(manual) && manual.includes('which holds an index of the lines added from pass MS to NK and the lines added since pass NL')
-      && row.includes("Corrected in pass NL, at Mikey's word") && size < 64000 && plants.every(Boolean), JSON.stringify({ moved: digest(moved).slice(0, 12), nx: digest(movedNX).slice(0, 12), fixed: digest(fixed).slice(0, 12), index: indexOf(p3).length, size, plants })); }
+      && row.includes("Corrected in pass NL, at Mikey's word") && size < 65000 && plants.every(Boolean), JSON.stringify({ moved: digest(moved).slice(0, 12), nx: digest(movedNX).slice(0, 12), fixed: digest(fixed).slice(0, 12), index: indexOf(p3).length, size, plants })); }
   // The line pass ND added to CLAUDE-PART-2.md, corrected in place in pass NE at Mikey's word (Q89): its words as pass ND wrote them kept the same way.
   { const o = '<!-- CLAUDE.md lines as pass ND wrote them, before pass NE corrected them, word for word: begin -->\n'; const ia = hist.indexOf(o); const ib = hist.indexOf('<!-- CLAUDE.md lines as pass ND wrote them, before pass NE corrected them, word for word: end -->');
     const kept = ia >= 0 && ib > ia ? hist.slice(ia + o.length, ib) : '';
@@ -855,9 +860,10 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   // Twenty-three since pass NJ's step for the student signed out after fifteen quiet minutes (13p).
   // Twenty-four since pass NQ's lesson look (13q), and twenty-five since pass NV's step for a question's hyphenated words (13r).
   // Twenty-six since pass NX's step for a print question's drawings read in the page (13s, EARMARKS L35).
+  // Twenty-seven since pass OA's step for each record kept in IndexedDB, moved once from localStorage, and the Home Screen note (13t, Q135 (a)).
   ok(`check.sh names a browser step stopped at its time limit and notes one past two thirds of it, so a limit is raised before it stops a passing run (pass MT; ${steps.length} browser steps, each through run; the click-through's 695 seconds of 720 noted, a hung step named with its code kept, three near misses passed, a bare timeout caught)`,
     slowFn !== '' && runFn !== '' && notes.length === want.length && want.every((w, i) => notes[i].startsWith(w)) && last.startsWith(hung) && codes === 'code 124\ncode 0\ncode 1'
-    && steps.length === 26 && steps.every((l) => / run "[^"]+" \d+ /.test(l)) && bare(check).length === 0 && bare(planted).length === 1,
+    && steps.length === 27 && steps.every((l) => / run "[^"]+" \d+ /.test(l)) && bare(check).length === 0 && bare(planted).length === 1,
     JSON.stringify({ notes, codes, last: last.slice(0, 60), steps: steps.length, bare: bare(check).length, planted: bare(planted).length }));
 }
 // Every step that runs a tool's self-test runs under a limit through run, and every step run under a limit has a comment naming the pass
@@ -2071,6 +2077,78 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   ];
   const plants = PLANTS.map(([want, a, h]) => { const f = judge(a, h); return f.some((x) => x.startsWith(want)) ? '' : `${want}: ${f.join(' | ') || 'no fault'}`; });
   ok('docs/RULES-AUDIT-HISTORY.md keeps pass NY\'s three blocks: Q125 to Q133 answered, each in full as it stood (digest 974f1a20) and in one line in section 11; the seven rows changed at Mikey\'s word as pass NX left them (digest 3f3aa4e2); and the eight rows corrected under Q85 (digest ee9e52ed), each changed in place and saying so once, the Q85 row naming them (pass NY; a letter edited in each block, a row put back, its note taken out, the naming taken out, an answer changed and Q133 gone, each caught)',
+    live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live, plants: plants.filter(Boolean) })); }
+// Pass NZ's block in docs/RULES-AUDIT-HISTORY.md: the rows pass NZ corrected under Mikey's answer to Q85, as pass NY left them, word for
+// word, held by their digest; each row today is found by its first 60 characters, carries pass NZ's note once and differs from its old
+// words, and the Q85 row names them. Plants: a letter changed in the block, a row put back as it stood, its note taken out and the Q85
+// row's naming taken out, each caught.
+{ const { createHash } = await import('node:crypto');
+  const hist = readFileSync(new URL('../docs/RULES-AUDIT-HISTORY.md', import.meta.url), 'utf8');
+  const raNow = readFileSync(new URL('../docs/RULES-AUDIT.md', import.meta.url), 'utf8');
+  const kName = "RULES-AUDIT rows as pass NY left them, before pass NZ corrected them under Q85, word for word";
+  const kAt = hist.indexOf(`<!-- ${kName}: begin -->\n`), kEnd = hist.indexOf(`\n<!-- ${kName}: end -->`);
+  const kept = kAt >= 0 && kEnd > kAt ? hist.slice(kAt + `<!-- ${kName}: begin -->\n`.length, kEnd) : '';
+  const DIGEST = 'bb7454c87484603b587322d5058dd858394e0c637ccc1c1a4e416f51bacd9009';
+  const NOTE = "Corrected in place in pass NZ, under Mikey's answer to Q85, its pass NY words in docs/RULES-AUDIT-HISTORY.md's pass NZ block for Q85.";
+  const NAMED = "Corrected in pass NZ, under Mikey's answer to Q85, each saying so, their pass NY words in docs/RULES-AUDIT-HISTORY.md's pass NZ block for Q85:";
+  const judge = (blk, raText) => { const rows = raText.split('\n'); const faults = [];
+    if (createHash('sha256').update(blk, 'utf8').digest('hex') !== DIGEST) faults.push('digest');
+    for (const old of blk.split('\n')) { const now = rows.filter((r) => r.startsWith(old.slice(0, 60)));
+      if (now.length !== 1) { faults.push(`found ${now.length}`); continue; }
+      if (now[0].split(NOTE).length !== 2) faults.push('note');
+      if (now[0] === old) faults.push('unchanged'); }
+    if (!raText.includes(NAMED)) faults.push('named');
+    return faults; };
+  const first = kept.split('\n')[0] || ''; const firstNow = raNow.split('\n').find((r) => first && r.startsWith(first.slice(0, 60))) || '';
+  const PLANTS = [['digest', kept.replace(/a/, 'e'), raNow], ['unchanged', kept, raNow.replace(firstNow, first)], ['note', kept, raNow.replace(firstNow, firstNow.replace(' ' + NOTE, ''))], ['named', kept, raNow.replace(NAMED, '')]];
+  const live = judge(kept, raNow);
+  const plants = PLANTS.map(([want, a, r]) => (judge(a, r).some((x) => x.startsWith(want)) ? '' : want));
+  ok(`docs/RULES-AUDIT-HISTORY.md keeps pass NZ's block: the ${kept.split('\n').length} rows corrected under Q85, as pass NY left them (digest ${DIGEST.slice(0, 8)}), each found today by its first 60 characters with pass NZ's note once and its words changed, and the Q85 row naming them; planted, a letter changed in the block, a row put back, its note taken out and the naming taken out, each caught`,
+    kept.length > 0 && live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live, plants: plants.filter(Boolean) })); }
+// Pass OA's records (the lead, at the pass's end): Mikey's answers Q134 (build mode until build 1 is painted) and Q135 (storage before
+// young testers start), each in one line in section 11 and in full, as it was asked in the chat after pass NZ, in
+// docs/RULES-AUDIT-HISTORY.md's pass OA block for answered questions; and the file's opening paragraph and five rows of section 9 changed at his answer to Q134 (the
+// checks in layers, a pass of six lessons in two waves, the planted-defect set, the long records' whole reads and the ripple read, and
+// the ripple read's manifest), their pass NZ words in the pass OA block for his word. Each block is held by its digest; each row is
+// found today by its first 60 characters, carries its note once and differs from its old words, in RULES-AUDIT's order. One judge reads
+// the live files and the plants: a letter edited in each block, a changed row put back, its note taken out, Q134's answer changed, and
+// Q135's line gone.
+{ const { createHash } = await import('node:crypto');
+  const hist = readFileSync(new URL('../docs/RULES-AUDIT-HISTORY.md', import.meta.url), 'utf8'); const audit = readFileSync(new URL('../docs/RULES-AUDIT.md', import.meta.url), 'utf8');
+  const qName = "RULES-AUDIT section 11's answered questions in pass OA, word for word";
+  const wName = "RULES-AUDIT rows as pass NZ left them, before pass OA changed them at Mikey's word, word for word";
+  const WORD = "its pass NZ words in docs/RULES-AUDIT-HISTORY.md's pass OA block.";
+  const ANSWERS = { 134: '"Q134 - I\'m leaning toward "A" but I worry because all of our checks are there for a reason and they are good at catching mistakes each time.  I want to move faster but don\'t want tp sacrifice quality."', 135: '"Q135 - A"' };
+  const inside = (h, name) => { const a = h.indexOf(`<!-- ${name}: begin -->\n`); const b = h.indexOf(`<!-- ${name}: end -->`); return a < 0 || b < a ? '' : h.slice(a + `<!-- ${name}: begin -->\n`.length, b); };
+  const dig = (x) => createHash('sha256').update(x, 'utf8').digest('hex').slice(0, 8);
+  const judge = (a, h) => { const faults = []; const lines = a.split('\n');
+    if (dig(inside(h, qName)) !== '97c3f8b3') faults.push("the answered block is not pass OA's");
+    if (dig(inside(h, wName)) !== '464e71e2') faults.push("the block for his word is not pass OA's");
+    const rows = inside(h, wName).split('\n').filter(Boolean); if (rows.length !== 6) faults.push(`${rows.length} rows in the block`); let last = -1;
+    for (const r of rows) { const at = lines.map((l, i) => (l.startsWith(r.slice(0, 60)) ? i : -1)).filter((i) => i >= 0);
+      if (at.length !== 1) { faults.push(`a row found ${at.length} times: ${r.slice(0, 40)}`); continue; }
+      const now = lines[at[0]]; if (at[0] < last) faults.push(`out of order: ${r.slice(0, 40)}`); last = at[0];
+      if (now === r) faults.push(`not changed: ${r.slice(0, 40)}`);
+      if (now.split(WORD).length !== 2) faults.push(`its note not once: ${r.slice(0, 40)}`); }
+    const qb = inside(h, qName).split('\n').filter(Boolean);
+    for (const n of [134, 135]) {
+      if (!qb.some((l) => l.startsWith(`- Q${n}. Answered in pass OA (Mikey: ${ANSWERS[n]}`))) faults.push(`the history has no full Q${n}`);
+      if (!lines.some((l) => l.startsWith(`- Q${n}. Answered in pass OA (Mikey: ${ANSWERS[n]}`) && / Its rule lives in /.test(l))) faults.push(`section 11 has no Q${n} line in the form`); }
+    return faults; };
+  const live = judge(audit, hist);
+  const first = inside(hist, wName).split('\n')[0] || '';
+  const back = audit.split('\n').map((l) => (l.startsWith(first.slice(0, 60)) ? first : l)).join('\n');
+  const flip = (t, name) => { const b = inside(t, name); const at = Math.min(80, b.length - 1); return t.replace(b, b.slice(0, at) + (b[at] === 'x' ? 'y' : 'x') + b.slice(at + 1)); };
+  const PLANTS = [
+    ["the answered block is not pass OA's", audit, flip(hist, qName)],
+    ["the block for his word is not pass OA's", audit, flip(hist, wName)],
+    ['not changed', back, hist],
+    ['its note not once', audit.replace(' Changed in place in pass OA, at Mikey\'s word (his answer to Q134), ' + WORD, ''), hist],
+    ['section 11 has no Q134 line in the form', audit.replace('- Q134. Answered in pass OA (Mikey: "Q134 - I\'m leaning toward "A"', '- Q134. Answered in pass OA (Mikey: "Q134 - I\'m leaning toward "B"'), hist],
+    ['section 11 has no Q135 line in the form', audit.replace('- Q135. Answered in pass OA (Mikey: "Q135 - A")', '- Q135. Answered in pass OA (Mikey: "Q135 - B")'), hist],
+  ];
+  const plants = PLANTS.map(([want, a, h]) => { const f = judge(a, h); return f.some((x) => x.startsWith(want)) ? '' : `${want}: ${f.join(' | ') || 'no fault'}`; });
+  ok("docs/RULES-AUDIT-HISTORY.md keeps pass OA's two blocks: Q134 and Q135 answered, each in full as it was asked (digest 97c3f8b3) and in one line in section 11; and the file's opening paragraph and five rows of section 9 changed at Mikey's answer to Q134 as pass NZ left them (digest 464e71e2), each changed in place and saying so once (pass OA; a letter edited in each block, a row put back, its note taken out, an answer changed and Q135's line changed, each caught)",
     live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live, plants: plants.filter(Boolean) })); }
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exitCode = failed ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (CLAUDE.md, 2026-09-23)

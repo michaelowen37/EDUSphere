@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-11-23 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 14302 clips, 2,112,605 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,492 in all, each line a request of its own). 281 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-11-30 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 14715 clips, 2,155,713 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,492 in all, each line a request of its own). 289 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 9743 | 1,096,864 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 10156 | 1,139,972 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 9996 | 1,128,517 |
+| Pre-K to grade 2 | 10409 | 1,171,625 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -102,9 +102,9 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 | Kind | Clips |
 |---|---|
-| story title | 744 |
-| story | 4927 |
-| lesson line | 7247 |
+| story title | 752 |
+| story | 4997 |
+| lesson line | 7582 |
 | long story title | 106 |
 | long story | 858 |
 | next long story title | 4 |
@@ -924,7 +924,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4007-4: [pause] [thoughtful] But then he remembered. Her okay had been slow, soft and low, like a sad voice.
 - S4007-5: [in a bright, small boy voice, gently] Are you sad? [softly] Tobi asked, and Willa gave a little nod. [in a small, light girl voice, sadly] I wanted to swing some more, [softly] she said.
 - S4007-6: [hopeful] Tobi had an idea. [in a bright, small boy voice, kindly] We can swing side by side next time too, [softly] he said.
-- S4007-7: [delighted] Willa smiled, and this time her okay was quick and went up high. [in a small, light girl voice, happily, quick and rising high] Okay!
+- S4007-7: [delighted] Willa smiled, and this time her okay was happy and went up high. [in a small, light girl voice, happily, bright and up high] Okay!
 - S4007-8: [slowly, warmly] Listen to how words are said, and you can tell how someone feels.
 
 ### Dog! Ball! (S4011, say-a-sentence)
@@ -1796,7 +1796,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 ### Back to the dot (S191, draw-the-shapes)
 
 - S191-1: [cheerful] Ada was making a birthday card for Grandma, and she wanted a big heart on the front. [warmly] Her teacher made a little dot where the point of the heart would go.
-- S191-2: [eagerly] She put her crayon on the dot and started. [quickly] One round bump, then the second round bump, then down toward the point.
+- S191-2: [eagerly] Ada put her crayon on the dot and started. [quickly] One round bump, then the second round bump, then down toward the point.
 - S191-3: [rushed] But she was in a hurry, and she stopped too soon. [disappointed] There was a gap, like a door left open. It was not a heart yet.
 - S191-4: [gently, encouraging] Almost, said her teacher. Go all the way around, back to the dot.
 - S191-5: [slowly] So Ada went around again, slowly this time. Bump, bump, and all the way down to the dot. [delighted] The gap closed. A heart!
@@ -1959,8 +1959,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### Ten steps (S239, count-to-10)
 
-- S239-1: [cheerful, playground sounds] Sam wanted to know how many steps went up the big slide. It was tall, and it was the best slide in the park.
-- S239-2: He climbed and counted. [slowly, counting] One, two, three, four. [a bird chirping] Then a blue bird flew by, and he stopped to watch it.
+- S239-1: [cheerful, playground sounds] Sam wanted to know how many steps went up the big slide. It was tall, and it was the best slide in the park. His dad stood at the bottom to watch.
+- S239-2: Sam climbed and counted. [slowly, counting] One, two, three, four. [a bird chirping] Then a blue bird flew by, and he stopped to watch it.
 - S239-3: When he looked back down, he had lost his place. [puzzled] Was he on five, or six? He did not know.
 - S239-4: [frustrated] He tried to start again from the middle, but that did not work. The numbers came out wrong.
 - S239-5: So he went back to the bottom and put his finger on the first step. [slowly, counting] One, then two, slowly, one step at a time.
@@ -2593,6 +2593,100 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S1172-6: Sam said every word in the kitchen slowly. Pan ended in nnn, spoon ended in nnn, and fork ended in kuh. [proud] He found every ending.
 - S1172-7: [slowly, warmly] Say the word slowly. The last sound is the ending sound.
 
+### Wesley and the hug (S4229, my-body-my-space)
+
+- S4229-1: [cheerful] Wesley was so happy to see Gemma at school. [eagerly] He ran across the rug with his arms out wide for a big hug.
+- S4229-2: [surprised] Gemma saw him coming fast, and she took a step back. [relieved] Wesley stopped just in time, with no bump.
+- S4229-3: [calmly] Their teacher knelt beside them. [pause] [in a warm, gentle teacher's voice] Gemma has a space bubble all around her body, she said, just like you. Stretch your arms out wide, Wesley, and feel your own bubble.
+- S4229-4: [curious] Wesley stretched out his arms, and Gemma stretched out hers, and their fingers did not even touch. [in a warm, gentle teacher's voice] Before you hug a friend, ask first, said their teacher.
+- S4229-5: [gently] So Wesley asked, [in a small, eager voice, hopeful] can I give you a hug? [softly] Gemma shook her head. [in a small, clear voice] No thank you, she said.
+- S4229-6: [quietly] Wesley let his arms drop down to his sides. [in a small, eager voice, softly] Okay, he said, [gently] and he did not hug her anyway. [brightening] He gave her a wave and a happy smile instead, and Gemma waved right back.
+- S4229-7: [cheerful] At playtime, Gemma came over to Wesley. [in a small, clear voice, hopeful] Can I hold your hand? she asked. [in a small, eager voice, delighted] Yes, please! said Wesley, [warmly] and they walked slowly to the blocks, hand in hand.
+- S4229-8: [slowly, warmly] Your space bubble is all around your body. Ask before a hug, and a no thank you is okay.
+
+### The best color (S4233, like-and-can-do)
+
+- S4233-1: [warmly] Gemma was drawing a big round sun with her red crayon, the color she liked best.
+- S4233-2: [calmly] Beside her, Wesley was building with blocks. [eagerly] Gemma picked a red block from his pile and held it out. [in a small, clear voice, proudly] Here, Wesley, use red, she said, because red is the best color!
+- S4233-3: [gently] But Wesley shook his head. [in a small, eager voice] I like blue best, he said, [calmly] and he put a blue block on top.
+- S4233-4: [puzzled] Gemma looked down at the red block in her hand. [pause] How could red not be the best?
+- S4233-5: [calmly] Their teacher sat down beside them. [in a warm, gentle teacher's voice] Your favorite is the one you like best, she said. Red is Gemma's favorite color, and blue is Wesley's. Friends can like different things best, and that is okay.
+- S4233-6: [thoughtful] Gemma thought about that, and she put the red block back on the pile. [in a small, eager voice, proudly] Look, said Wesley, I can build a tall tower! [in a small, clear voice, proudly] Look, said Gemma, I can draw a big round sun!
+- S4233-7: [cheerful] So Wesley built his tower tall and blue. [delighted] Gemma held her big red sun up behind it, and now the sun shone over the tower.
+- S4233-8: [slowly, warmly] Your favorite is the one you like best. Friends can like different things, and friends can do different things.
+
+### The yellow coat (S4237, try-again)
+
+- S4237-1: [eagerly] Dad had raked red and yellow leaves into a big pile, and Heidi wanted to jump in.
+- S4237-2: [calmly] First she needed her coat. [a zipper clicking together] Dad clicked the zipper together at the bottom. [in a small, bright voice, proudly] I do the rest! said Heidi.
+- S4237-3: [straining] She pulled the zipper up, and the whole coat came up with it. [frustrated] She pulled harder, and still it would not zip.
+- S4237-4: [sadly] A tear rolled out, and Heidi felt sad. [softly] Dad knelt down beside her and waited. [pause] [in a low, kind voice] That is okay, he said. Zippers are hard.
+- S4237-5: [slowly] So Heidi took a slow breath, in and out. [sighs] She tried again, and up came the coat again.
+- S4237-6: [in a small, bright voice, quietly] Can you help me, please? she asked. [in a low, kind voice] Yes, said Dad, [calmly] and he kept his hands on his knees. [in a low, kind voice] Try another way, he said. Hold the bottom of the zipper still, and pull up slowly.
+- S4237-7: [carefully] Heidi held the bottom still with one hand. [slowly] With the other she pulled up slowly, [a zipper zipping up] and zip, up it went to the top!
+- S4237-8: [in a low, kind voice, proudly] You asked, and you tried a new way, said Dad. [joyful] He opened the door, and out they went. Heidi jumped, [dry leaves crunching] and leaves crunched around her.
+- S4237-9: [slowly, warmly] When something is hard, take a slow breath. Then try again, try another way, or ask for help.
+
+### First the turtle (S4241, one-thing-at-a-time)
+
+- S4241-1: [calmly] Enzo was coloring a picture of a big green turtle for Grandma. [warmly] The shell was done, and the legs were still white.
+- S4241-2: [a ball thumping on the floor] Thump! [playful] His dog dropped a ball beside his chair and wagged her tail.
+- S4241-3: [cheerful] So Enzo rolled the ball. [playful] Then he colored one leg, rolled the ball again, and colored a little bit more. [sighs] The turtle did not get done.
+- S4241-4: [calmly] Grandma looked up from her book. [in a soft, slow voice] You are doing two things at once, she said. [pause] What could you do first?
+- S4241-5: [thoughtful] Enzo looked at the ball, and then at his turtle. [in a small, quick voice, sure] First I color, he said, then I play with the ball!
+- S4241-6: [gently] He put the ball in the toy box for now. [softly] His dog lay down beside the box, with her chin on her paws, to wait.
+- S4241-7: [quietly] Enzo thought about the ball once, and he looked back at his picture. [delighted] He colored the last leg, and his turtle was done!
+- S4241-8: [in a soft, slow voice, proudly] You stayed with your picture until it was done, said Grandma. [joyful] Then Enzo took the ball out of the box, and he and his dog played and played.
+- S4241-9: [slowly, warmly] Do one thing at a time, and stay with it until it is done. First this, then that.
+
+### Spin, spin, stop (S4245, my-space-your-space)
+
+- S4245-1: [in a small, husky voice, eager] Can we hold hands and spin? Jonah asked at playtime. [in a small, lively voice, happy] Yes! said Anjali, [cheerful] and they spun around and around, laughing. [playful] The trees went by, and their teacher on her bench went by.
+- S4245-2: [uneasy] Then Jonah's tummy felt funny. [in a small, husky voice, firmly] Stop! he said, [softly] but he was still laughing a little.
+- S4245-3: [wistful] Anjali wanted one more spin. [steady] But when a friend says stop, you stop right away, her teacher always said. [gently] So Anjali slowed down until they stood still. Then she let go of his hands.
+- S4245-4: [calmly] Jonah sat down on the grass beside his ball until his tummy felt better. [thoughtful] Anjali reached out to pull him up, and then she pulled her hand back.
+- S4245-5: [in a small, lively voice, quietly] Ask first, she told herself. [in a small, lively voice, hopeful] Can I hold your hand? she asked. [pause] [slowly] Then she did the hard part, and waited for the answer.
+- S4245-6: [thoughtful] Jonah thought about it. [in a small, husky voice, kindly] No thank you, he said, I want both hands for my ball.
+- S4245-7: [in a small, lively voice, warmly] Okay, said Anjali. [gently] She did not grab his hand anyway. She sat down beside him instead, with a little space in between.
+- S4245-8: [playful] Jonah rolled his ball to her, and Anjali rolled it back. [happy] Soon they were laughing again.
+- S4245-9: [slowly, warmly] Ask first, wait for the answer, and stop when a friend says stop.
+
+### Jonah and the laces (S4249, i-can-not-yet)
+
+- S4249-1: [proud] Jonah set the last block on top of his tall tower. [in a small, husky voice, proudly] I can do it! he said.
+- S4249-2: [cheerful] Then it was time to go outside, and Anjali already had her kite. [calmly] Jonah sat down to tie his shoes.
+- S4249-3: [carefully] He made a loop, and the laces came undone. [sighs] He made another loop, and they came undone again.
+- S4249-4: [sadly] Jonah's shoulders dropped. [in a small, husky voice, glum] I can not do it, he said.
+- S4249-5: [calmly] His teacher sat down on the floor beside him. [pause] [in a warm, calm teacher's voice] You can not do it yet, she said, and I am still learning too, like whistling.
+- S4249-6: [playful] She made a tiny hole with her lips, [a soft puff of air] and only air came out. [giggles] Jonah giggled. [in a small, husky voice, hopeful] Can you help me, please? he asked.
+- S4249-7: [in a warm, calm teacher's voice] You do not have to do it all by yourself, said his teacher. Cross the laces, tuck one under, and pull them tight.
+- S4249-8: [carefully] Jonah crossed, tucked and pulled. [delighted] The cross stayed tight! [warmly] Then his teacher tied the bow slowly, so he could watch.
+- S4249-9: [in a small, husky voice, cheerful] Not yet, Jonah told his shoes, I am still learning! [joyful] He got his ball and ran outside to bounce it under Anjali's kite.
+- S4249-10: [slowly, warmly] A strength is something you can do well. Not yet means you are still learning, and you can ask for help.
+
+### Plunk! (S4253, when-it-is-hard)
+
+- S4253-1: [cheerful] Mom set a red bucket on the grass and handed Simone a ball. [in a warm, easy voice] Can you toss it in? she asked.
+- S4253-2: [uneasy] Simone had never tried that before. [nervously] She felt a little worried, and her mouth went wiggly. [in a warm, easy voice, gently] Trying something new can feel that way, said Mom, and that is okay.
+- S4253-3: [hopeful] Simone threw the ball, and it dropped in the grass in front of the bucket. [sighs] She got the ball and threw again the same way, and it dropped short again.
+- S4253-4: [frustrated] Her eyebrows squeezed down. [in a small, careful voice, loudly] I feel frustrated! she said. [in a small, careful voice, slowly] One, two, three, four, five, she counted slowly, [calm] until she felt calm again.
+- S4253-5: [calmly] Mom waited. [pause] [in a warm, easy voice, curious] What else could you try? she asked.
+- S4253-6: [thoughtful] Simone picked up the ball and looked at the bucket, a little too far away. [slowly] Then she took one big step closer.
+- S4253-7: [hopeful] She threw the ball, [a ball plunking into a bucket] and plunk! [delighted] In it went.
+- S4253-8: [in a warm, easy voice, proudly] You kept trying, and you tried another way, said Mom. [joyful] Simone ran to get the ball, because she wanted to do it again.
+- S4253-9: [slowly, warmly] When something is hard, you can count to five, try again, or try another way.
+
+### The last crayon (S4257, stay-with-it)
+
+- S4257-1: [calmly] Before supper, it was time to clean up a rug covered with blocks, books and crayons. [sighs] Curtis looked at it all and flopped down.
+- S4257-2: [in a small, sturdy voice, glum] It is too much! he said. [in a deep, gentle voice] It is a big job, said his uncle, so go one step at a time. [pause] What comes first?
+- S4257-3: [in a small, sturdy voice, thoughtful] First the blocks, said Curtis. [steady] He dropped one block in the toy box, [a wooden block clunking into a box] clunk, and then the next, until the blocks were done.
+- S4257-4: [calmly] Next came the books. [playful] He was stacking them when his sister called, [in a tiny, sing-song voice] come play with me! [in a small, sturdy voice, firmly] First I finish cleaning up, he called back, and then I can play.
+- S4257-5: [a truck horn honking] Honk! [eagerly] A big truck went by, and Curtis ran to the window to look. [calmly] Then he came back to his job.
+- S4257-6: [steady] Last came the crayons. [calmly] He picked them up one at a time, and then he looked to see what was left. [curious] Just one, under the chair!
+- S4257-7: [satisfied] He put the last crayon in the box. [in a deep, gentle voice, proudly] You stayed with your job until the end, said his uncle. [joyful] Curtis ran off to play with his sister.
+- S4257-8: [slowly, warmly] Stay with one thing until it is done. Go one step at a time, and come back when something pulls you away.
+
 ### The glitter (S1226, washing-hands)
 
 - S1226-1: [water running] Mia had gold glitter on both hands from art class. She rinsed them with water, and some of the glitter stayed.
@@ -2655,7 +2749,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### The drum and the lullaby (S1256, loud-and-soft)
 
-- S1256-1: The parade drum was so loud that Ana covered her ears. [a loud parade drum] Boom! Boom! [very softly] That night her mom sang a lullaby so soft that Ana could barely hear it.
+- S1256-1: Ana stood on the sidewalk with her mom. The parade drum was so loud that Ana covered her ears. [a loud parade drum] Boom! Boom! [very softly] That night her mom sang a lullaby so soft that Ana could barely hear it.
 - S1256-2: [curious] Why not sing loud too? Ana asked. Mom smiled and said that loud and soft are for different jobs.
 - S1256-3: [bold] The drum had to reach the whole street, everyone at once, so it was loud.
 - S1256-4: [softly] The lullaby had to reach one sleepy girl, just Ana, so it was soft.

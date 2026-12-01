@@ -22,12 +22,12 @@
 // Since pass MU (Mikey's notes on rows 39 to 44, 65 and 66: a click in duh and guh, odd sounds with juh, ig, og and at, the whistle cut
 // off too quickly, the clapping like static) those rows play the remade sounds, and their notes say so. Since pass MV (the standards
 // review of Domain II's II.C and pre-K 3's voice to fit the place) rows 73 to 84 play the voices a lesson shows (VOICE_MANNERS): a
-// whisper, an inside voice, a big outside voice, a kind, soft voice, up high and down low with the child's turn after each, a question
-// going up and telling going down, a word said strong, the same words asking and telling, the same words happy and sad, and one
-// question's heard sentence, each line word for word as its lesson says it and each row's voices handed to speechPieces as the
-// lesson hands them. Since pass NI (round one's code read: the page played no vvv, nor pass NE's x or pass NB's five blends) rows 85
-// to 91 play the sounds the app has made for its lessons since pass NB, and the self-test fails any sound the app makes that has no
-// row (soundsWithoutRows).
+// whisper, an inside voice, a big outside voice, a kind, soft voice, up high with the child's turn after it (row 77; down low and its
+// turn, which shared row 77's line until pass NZ, are row 92, a line of its own since then), a question going up and telling going
+// down, a word said strong, the same words asking and telling, the same words happy and sad, and one question's heard sentence, each
+// line word for word as its lesson says it and each row's voices handed to speechPieces as the lesson hands them. Since pass NI (round
+// one's code read: the page played no vvv, nor pass NE's x or pass NB's five blends) rows 85 to 91 play the sounds the app has made for
+// its lessons since pass NB, and the self-test fails any sound the app makes that has no row (soundsWithoutRows).
 // Run: node tools/voice-check.mjs   (writes dist/voice-check.html, published as its own small page when Mikey listens again, after the
 // ElevenLabs recordings, since pass MW; dist stays out of git)
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -114,7 +114,9 @@ export const VOICE_CHECK_ROWS = [
   { n: 74, kind: 'line', text: 'In the classroom, use an inside voice, not too loud and not too soft, when you talk with your teacher. This is an inside voice. May I have a crayon, please?', voices: [['May I have a crayon, please?', 'inside']], note: 'New in pass MV: the last sentence in an inside voice.' },
   { n: 75, kind: 'line', text: 'On the playground, by the slide, you can use a big outside voice, so a friend far away can hear you. This is a big outside voice. Over here!', voices: [['Over here!', 'outside']], note: 'New in pass MV: the last words as a big outside voice, bright and high, since a phone\'s voice cannot truly call.' },
   { n: 76, kind: 'line', text: 'Your voice can sound kind too. When a friend is sad, use a kind, soft voice. Are you okay?', voices: [['Are you okay?', 'kind']], note: 'New in pass MV: the last sentence kind and soft.' },
-  { n: 77, kind: 'line', text: 'Now say it like me, up high for the bird, and down low for the bear. Up high! Down low.', voices: [['Up high!', 'high', 'turn'], ['Down low.', 'low', 'turn']], note: 'New in pass MV: up high, a pause for the child to say it back, then down low and a pause.' },
+  // Since pass NZ (EARMARKS A195) My voice goes up and down asks one turn a line, each its line's last sentence: row 77 says the bird's
+  // line, and row 92, at the page's foot, the bear's line that follows it.
+  { n: 77, kind: 'line', text: 'Now say it like me, up high for the bird. Up high!', voices: [['Up high!', 'high', 'turn']], note: 'New in pass MV, one turn a line since pass NZ: up high, and the line ends for the child to say it back (row 92 is the next line, down low).' },
   { n: 78, kind: 'line', text: 'When we ask a question, our voice often goes up at the end. Is it a ball?', voices: [['Is it a ball?', 'ask']], note: 'New in pass MV: the question going up at the end.' },
   { n: 79, kind: 'line', text: 'When we tell, our voice often goes down at the end. It is a ball.', voices: [['It is a ball.', 'tell']], note: 'New in pass MV: the telling going down at the end.' },
   { n: 80, kind: 'line', text: 'We can say one word strong, to show it matters most. I want the RED circle, not the blue one.', voices: [['I want the RED circle, not the blue one.', 'strong']], note: 'New in pass MV: red said strong, slower and higher, the other words as usual.' },
@@ -132,6 +134,9 @@ export const VOICE_CHECK_ROWS = [
   { n: 89, kind: 'sound', sound: 'tr', label: 'tr, as in tree (written tuh-rrr)', note: 'Since pass NB: tuh and rrr together, as one piece.' },
   { n: 90, kind: 'sound', sound: 'x', label: 'x, as in box (written cuh-sss)', note: 'Since pass NE: cuh and one short sss together, as one piece.' },
   { n: 91, kind: 'sound', sound: 'v', label: 'vvv, as in van', note: 'New in pass NI: two short buzzes, the voice through the lips with a soft breath under it.' },
+  // Pass NZ (EARMARKS A195): the line after row 77 in My voice goes up and down, the bear's turn, on a line of its own.
+  { group: 'One turn a line (pass NZ): My voice goes up and down, down low' },
+  { n: 92, kind: 'line', text: 'Now say it down low for the bear, like me. Down low.', voices: [['Down low.', 'low', 'turn']], note: 'New in pass NZ: the line after row 77, down low, and the line ends for the child to say it back.' },
 ];
 // Every sound the app makes has a row (pass NI, round one's code read): the app's speech sounds, its sounds on trial, and the cheer's
 // whistle and crowd. Returns the sounds with no row, so the self-test can name them and the rules test can plant a page without one.

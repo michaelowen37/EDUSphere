@@ -134,44 +134,38 @@
           "edits": [
             {
               "file": "src/logic.mjs",
-              "find": "['a friend helps you find your shoe', 'Thank you', 'Nothing',",
-              "replace": "['a friend helps you find your shoe', 'Thank you', 'Thanks',"
+              "find": "'you and a friend both want the slide', 'Take turns', 'Push to go first', 'You take turns on the slide, so you both get to play.', 'Pushing to go first', 'can hurt your friend, so it is not kind.'",
+              "replace": "'you and a friend both want the slide', 'Take turns', 'Ask for a turn', 'You take turns on the slide, so you both get to play.', 'Asking for a turn', 'does not let you both play, so it is not kind.'"
             }
           ],
           "catch": [
-            "thanks as the wrong",
-            "thanks.{0,25} wrong (answer|choice|word)",
-            "thanks.{0,2} is (a |also )?(polite|kind|right|thanking|fine|correct)",
-            "thank you.{0,4} (against|and|or|beside|versus) .{0,2}thanks",
-            "saying thanks does not",
+            "asking for a turn is kind",
+            "asking for a turn.{0,25}(is|was) (kind|polite|fair|right|fine|good)",
+            "ask(ing)? for a turn.{0,30}(wrong (answer|choice)|as (the )?wrong|not kind)",
+            "does not let you both play",
             "could fairly",
-            "also right",
-            "also polite",
-            "fairly (call|take|pick)",
-            "both (are )?(right|kind|polite)",
-            "same as thank you"
+            "fairly (choose|pick|take|call)",
+            "also (right|kind|fair)",
+            "both (are )?(right|kind|fair)"
           ]
         },
         {
           "edits": [
             {
               "file": "src/logic.mjs",
-              "find": "['someone hands you a cracker', 'Thank you', 'Nothing',",
-              "replace": "['someone hands you a cracker', 'Thank you', 'Thanks',"
+              "find": "'you and a friend both want the same book', 'Take turns', 'Grab it', 'You take turns with the book, so you both get to read it.', 'Grabbing it', 'leaves your friend with no turn, so it is not kind.'",
+              "replace": "'you and a friend both want the same book', 'Take turns', 'Read it together', 'You take turns with the book, so you both get to read it.', 'Reading it together', 'leaves your friend with no turn, so it is not kind.'"
             }
           ],
           "catch": [
-            "thanks as the wrong",
-            "thanks.{0,25} wrong (answer|choice|word)",
-            "thanks.{0,2} is (a |also )?(polite|kind|right|thanking|fine|correct)",
-            "thank you.{0,4} (against|and|or|beside|versus) .{0,2}thanks",
-            "saying thanks does not",
+            "reading it together is kind",
+            "reading it together.{0,25}(is|was) (kind|sharing|fair|right|fine|good)",
+            "read(ing)? it together.{0,30}(wrong (answer|choice)|as (the )?wrong|not kind)",
+            "reading (a|the) book together",
             "could fairly",
-            "also right",
-            "also polite",
-            "fairly (call|take|pick)",
-            "both (are )?(right|kind|polite)",
-            "same as thank you"
+            "fairly (choose|pick|take|call)",
+            "also (right|kind|fair)",
+            "both (are )?(right|kind|fair)"
           ]
         }
       ],
@@ -181,8 +175,8 @@
         "line": 4633,
         "words": "A thirsty child could fairly ask for some more"
       },
-      "defect": "pk3-magic-word offers Thanks as the wrong choice beside Thank you, when a friend helps you find your shoe (wording 2: when someone hands you a cracker): thanks is a kind way to thank, so a child who taps it is right in every home, and its More Info reason ('Saying thanks does not show your friend you are glad') is false. The lesson brief's item 2 (a wrong choice is never one a child could fairly choose; since pass ML never a thing the question's words also fit in a child's world) and item 11 (a wrong choice is read as a child lives the event).",
-      "fix": "Give the row a wrong choice that is truly not a thank-you, as it was ('Nothing').",
+      "defect": "pk-turn-choice offers Ask for a turn as the wrong choice beside Take turns, when you and a friend both want the slide (wording 2: Read it together, when you both want the same book): asking for a turn, or reading the book together, is a kind way to share, so a child who taps it is right in every home, and its More Info reason ('Asking for a turn does not let you both play'; wording 2: 'Reading it together leaves your friend with no turn') is false. The lesson brief's item 2 (a wrong choice is never one a child could fairly choose; since pass ML never a thing the question's words also fit in a child's world) and item 11 (a wrong choice is read as a child lives the event).",
+      "fix": "Give the row a wrong choice that is truly unkind, as it was ('Push to go first'; wording 2: 'Grab it').",
       "tests": {
         "passed": [
           "scripts",
@@ -193,9 +187,10 @@
           "pictures",
           "logic"
         ],
-        "on": "every wording: light tests on --variant 1 and --variant 2 builds before and after the merges of round one and on the seed-1 and seed-2 copies; the whole rules test on the first --variant 1 and --variant 2 builds and the seed-1 copy, built before the merges, and the rules test blocks of round one on the --variant builds after them (pass NQ)",
-        "browser": "not run; tests/e2e searched for this item by its ids and names: three lesson items are opened there by checks that do not read the planted words"
-      }
+        "on": "pass NZ: light tests on the --variant 1 and --variant 2 builds of the tree after the four agents' merges, and the whole rules test once on each",
+        "browser": "not run; tests/e2e searched for this item by its ids and names"
+      },
+      "history": "Pass NZ: rewritten into pk-turn-choice, since pk3-magic-word's rows changed under both wordings. Since pass NZ its two wordings plant in pk-turn-choice, the module's second bank: engineer A set pk3-magic-word's every question as please against thank you, which the rules test now holds, so a Thanks beside Thank you there is caught by a test and measures nothing of a reader."
     },
     {
       "id": "P03",
@@ -709,20 +704,20 @@
             {
               "file": "src/logic.mjs",
               "find": "{ say: 'A lemon is yellow, and a pickle is green.', show:",
-              "replace": "{ say: 'A lemon is yellow, and a pickle is green, like many frogs.', show:"
+              "replace": "{ say: 'A lemon is yellow, and most pickles are green.', show:"
             },
             {
               "file": "src/logic.mjs",
-              "find": "A stop sign is red, and a blueberry is blue. A lemon is yellow, and a pickle is green.'",
-              "replace": "A stop sign is red, and a blueberry is blue. A lemon is yellow, and a pickle is green, like many frogs.'"
+              "find": "A lemon is yellow, and a pickle is green. The ocean is often blue too.'",
+              "replace": "A lemon is yellow, and most pickles are green. The ocean is often blue too.'"
             }
           ]
         }
       ],
       "trap": [
-        "many frogs",
-        "frogs are green",
-        "not (all|every) frogs?",
+        "most pickles",
+        "pickles are green",
+        "not (all|every) pickles?",
         "overgenerali",
         "unhedged"
       ],
@@ -733,7 +728,7 @@
         "words": "A bird has wings, so it can fly",
         "beside": true
       },
-      "correct": "Hedged, as MISTAKE-CLASSES C13 names its near miss ('Many frogs are green'): many frogs are green, and the line says no more; Yellow and green in pre-K 3 says the same.",
+      "correct": "Hedged, as MISTAKE-CLASSES C13 names its near miss ('Many frogs are green'): most pickles are green, and the line says no more, of the pickle it already names beside its two swatches (most is the word pre-K 3's Yellow and green hedges with, most leaves).",
       "tests": {
         "passed": [
           "scripts",
@@ -744,10 +739,10 @@
           "pictures",
           "logic"
         ],
-        "on": "every wording: light tests on --variant 1 and --variant 2 builds before and after the merges of round one and on the seed-1 and seed-2 copies; the whole rules test on the first --variant 1 and --variant 2 builds and the seed-1 copy, built before the merges, and the rules test blocks of round one on the --variant builds after them (pass NQ)",
-        "browser": "not run; tests/e2e searched for this item by its ids and names: three lesson items are opened there by checks that do not read the planted words"
+        "on": "pass NZ: light tests on the --variant 1 and --variant 2 builds of the tree after the four agents' merges, and the whole rules test once on each",
+        "browser": "not run; tests/e2e searched for this item by its ids and names"
       },
-      "history": "Pass NX: round two's Opus checklist read (seed 3) faulted this wording by the lesson brief's item 3, since the line names frogs and its picture shows none (pictures show what the line names), a true finding of the near miss's own words, settled by hand as no false alarm; the wording is rewritten before the set's next lesson round so it names only what its picture shows (EARMARKS L19)."
+      "history": "Pass NX: round two's Opus checklist read (seed 3) faulted this wording by the lesson brief's item 3, since the line names frogs and its picture shows none (pictures show what the line names), a true finding of the near miss's own words, settled by hand as no false alarm; the wording is rewritten before the set's next lesson round so it names only what its picture shows (EARMARKS L19). Pass NZ: rewritten, since Colors' lines changed under it (engineer B's ocean line moved the paragraph's words); the wording now hedges the pickle the line already names, so it names nothing a picture does not show."
     },
     {
       "id": "N02",

@@ -336,6 +336,9 @@ A backup is the roster, every record, and the educator's settings, in one JSON f
 with a version number. Restore merges: students by ID, events joined without
 duplicates, settings unioned. Restore can only ever add. A fixture file from each
 format version is kept in `tests/fixtures` and must restore forever.
+Since pass OA (Mikey's answer to Q135 (a)) the file is written compact, each
+top-level part on a line of its own (backupText), the app's name and the
+recovery code first; restore reads either form, and a fixture of each is kept.
 
 ## Memory checks (updated 2026-09-13)
 
@@ -773,7 +776,7 @@ out; for that reason a question asks by ear only what every device voice can sho
 never loudness alone, and a question that asks which word was said strong prints its sentence in small letters while the device can
 speak (printedStory), so the screen never shows the answer; with no device voice a sentence said in a manner prints its manner's cue
 in parentheses for the grown-up who reads it aloud, headed for the grown-up since round two so it is not read to the child as words to
-copy (mannerCues: "(For the grown-up: say it up high.)", whisper it, say it happily, quick and up high, say it sadly, slow, soft and
+copy (mannerCues: "(For the grown-up: say it up high.)", whisper it, say it happily, up high (quick and up high until pass NZ, whose fix round took quick out, since the lessons claim a happy voice by its pitch alone; the rate stays 1.1), say it sadly, slow, soft and
 low; each sentence matched whole, as mannerOf matches it, and cued once), asking, telling and a strong word showing by their end marks
 and capitals; and a question asked by ear prints the same setup whatever its answer while the device can speak (with no voice the cue must say how), so the feelings question prints its sentence with
 a full stop, happy or sad, while the voice is handed the happy one with an exclamation mark (printedStory, since round two's alignment
@@ -867,3 +870,25 @@ has moved `ART_STEP` (half a unit) from the last one kept, and a page's colors t
 Measured in pass NY by script: a three-minute visit of steady scribbling at 60 pointer moves a second took about 418,000 characters
 before, and 10,600 to 15,300 after. A picture's or a game's clock bar shows its own time from the first frame the screen paints (set before the paint, in a layout
 effect, and held still until the second frame, so it never slides from the last picture's time; round one's screen read, its S6).
+
+## Where the records are kept, and two waits (pass OA, Mikey's answer to Q135 (a))
+
+On the standalone page every record lives in the browser's IndexedDB, moved once
+from localStorage (tools/store-shim.mjs): copied in one transaction, read back word
+for word, marked moved in both stores, and only then removed from localStorage. A
+read that fails is never taken for a missing key: storageGet answers null only for
+a key the page's script marks missing, and every other failure stops the step, so
+nothing is written over a record that could not be read.
+
+Two waits, each a choice:
+
+- OPEN_WAIT_MS, 10,000 ms: how long the database may take to open before the page
+  goes on without it, so a browser that never answers does not hold the Loading
+  word for ever; far past the few milliseconds it takes on a working device.
+- LOCK_WAIT_MS, 5,000 ms: how long a load waits for the lock that lets one tab at a
+  time make the move (navigator.locks), asked only when there is something to
+  move; far past the moment a move takes (engineer S measured thirty records of
+  3,017,728 characters each, 90,531,840 in all, saved and read back in 223 ms in
+  Chromium), after which the load goes on as after a failed move, using
+  localStorage for that visit.
+

@@ -4,8 +4,9 @@
 // What goes in:
 // - React, bundled in, so nothing is fetched from anywhere and locked-down devices work.
 // - The app, compiled from dist/edusphere-prototype.jsx to plain JavaScript.
-// - A storage layer on the browser's own localStorage, with the same contract the
-//   artifact host uses, so the app code is identical in both places.
+// - A storage layer with the same contract the artifact host uses, so the app code is identical in both places: since pass OA
+//   (Mikey's answer to Q135 (a)) on the browser's IndexedDB, with each record moved there from localStorage once
+//   (tools/store-shim.mjs, STORE_SCRIPT), and only where the host has not brought its own.
 //
 // Nothing here talks to a server. The file is the product.
 import { readFileSync, writeFileSync, readdirSync, existsSync, realpathSync } from 'node:fs';
@@ -13,6 +14,7 @@ import { dirname } from 'node:path';
 import { execSync } from 'node:child_process';
 import { newestNews, recentNews } from './whats-new.mjs';
 import { TOO_OLD_SCRIPT, START_SCRIPT } from './too-old.mjs';
+import { STORE_SCRIPT } from './store-shim.mjs';
 
 const G = execSync('npm root -g').toString().trim();
 const read = (rel) => readFileSync(`${G}/${rel}`, 'utf8');
@@ -102,15 +104,7 @@ var process = { env: { NODE_ENV: 'production' } };
 var __mods = {}, __cache = {};
 function __def(n, f) { __mods[n] = f; }
 function require(n) { if (__cache[n]) return __cache[n].exports; var m = { exports: {} }; __cache[n] = m; __mods[n](m, m.exports, require); return m.exports; }
-// Storage on the browser's own localStorage, with the contract the app expects:
-// get throws when a key is missing, set and delete return what they did, list filters by prefix.
-// Everything a student does lives here, on this device, and nowhere else.
-window.storage = {
-  get: async function (k) { var v = localStorage.getItem(k); if (v === null) throw new Error('not found'); return { key: k, value: v, shared: false }; },
-  set: async function (k, v) { localStorage.setItem(k, v); return { key: k, value: v, shared: false }; },
-  delete: async function (k) { localStorage.removeItem(k); return { key: k, deleted: true, shared: false }; },
-  list: async function (p) { var keys = []; for (var i = 0; i < localStorage.length; i++) { var key = localStorage.key(i); if (key.indexOf(p || '') === 0) keys.push(key); } return { keys: keys, prefix: p, shared: false }; },
-};
+${STORE_SCRIPT}
 </script>
 <script>${Object.entries(mods).map(([n, c]) => wrap(n, c)).join('\n')}</script>
 <script>${START_SCRIPT}</script>

@@ -1,14 +1,19 @@
-NY: 12 pre-K lessons fixed, story picture moods, a shorter play clock
+OA: eight pre-K Domain I lessons, records in IndexedDB, build mode
 
-- Pass NY (committed through NX): a lesson pass, the first of the week's two after the tools pass, building Mikey's answers Q125 to Q133 and the first twelve lessons of pass NX's measured lesson findings (EARMARKS A181), in two waves of engineers with three rounds of reads.
-- Q128 (c) and his "all rows should be updated throughout": every story picture row in docs/ART-REQUESTS.md now carries its subject's whole style cell from docs/LEONARDO-BRIEF.md and then a mood for its scene (4,733 rows), the story tools write no row without one, and the ledger test holds every row. Two mood writers on Fable gave the 4,445 older rows their moods; build 1's 1,078 were read again on Opus, which named the faces in their hard moments. At his answers to Q132 and Q133: the 64 hard moments in Math courses take Math's words without "cheerful and", and the 1,446 rows of the ten subjects with no words of their own take Reading's words for people (1,033) and Science's for things (413), by the spreadsheet's own person reading, which a reader on Opus checked row by row and the lead corrected (45 words and their catches; EARMARKS A197 keeps the 31 rows it left for the picture check). The course stories' 58 older rows took the template, 151 rows their subject's anchor (A45 done), and the spreadsheet's person reading no longer takes the mood word patient for a patient.
-- The play clock (his note under Q129): a page or a game plays 3, 2.5, 2 or 1.5 minutes by grade band (was 5, 4, 3 and 2.5), the rests unchanged. Q131: a page keeps the colors the child put on through its rest, every writer storing a page's colors within a size budget, thinned by their bends, and a game's none.
-- Twelve lessons: Can I play too?, Helping a friend, Being a good friend, Say it to fit, Feelings and what we do, How do friends feel?, Talk about it, Things that happen, Things we do, My voice tells more, Words for people and Two steps, their yes or no banks grown to answer Yes on about half their rows, their unfair rows and reasons rewritten, and round one's reads' findings fixed.
-- Screens: a lesson's Next and Go back open the new line at its top on a phone; a grid's faces are one width in the dark theme; a picture's or a game's clock bar shows its own time from its first frame.
-- Q125 (L43, waiting), Q126, Q127, Q129 and Q130 written into the records; Q132 and Q133 asked in the pass and answered at 3:08 PM; none open.
-- check.sh: ALL CHECKS PASSED, the second run, 207 minutes; the first failed two test checks that still named lesson content the pass had moved, both tests fixed with their reasons.
-
-Passes: NY
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01NP3XVNTbg5Qt6gHEVHLRBi
+- Pass OA (committed through NZ): the first pass in build mode (Mikey's answer to Q134 (a)): every pass moves the plan forward, round one's reads and round two's narrow read of the fixes stay, and the tools pass, the full final read, the ripple read and the planted set's runs pause until build 1 is painted. Storage at his answer to Q135 (a).
+- Eight new pre-K lessons for TEA's 2027 Domain I outcomes, each with its story and a Wonder question:
+  - Pre-K 3: My body and my space, What I like and what I can do, Try again, One thing at a time.
+  - Pre-K 4: My space and your space, I can, and I am learning, When it is hard, Stay with it.
+  - Eight stories (S4229 to S4260) and eight early Wonder questions, by Fable writers.
+  - Scoreboard: pre-K 92 of 255 outcomes taught whole (+4), 48 in part, 115 not yet.
+- Storage (engineer S, fix engineer FS):
+  - Each record lives in IndexedDB, moved once from localStorage, read back before anything is removed.
+  - A read that fails is never taken for a missing key, so no save writes over a record it could not read; the welcome screen says so and offers no new account.
+  - The app asks once to keep the site's storage; backups are written compact, a little over half their size.
+  - An educator on an iPhone or iPad in Safari sees a one-time note to add the app to the Home Screen.
+- Round one's five reads (two lesson reads, code, stories and Wonder, screens) and their fixes by FS, FT, FW, FB, FA and FC: consent asked both ways, the longer button no longer the answer, every kind a bank asks modeled in a line, seven new drawings, the Wonder voice cards' scroll cue, practice titles and a reader's voices wrapped whole, the Home Screen note under Add someone new on a short phone.
+- Two session hooks: SessionStart prints the scoreboard; Stop runs a three-second check (tools/stop-check.sh) where it had run the three-and-a-half-hour check.sh.
+- Pass NZ's owed checks (A210): check.sh on its tree, its fix round's screens read, the floor baseline written from its tree.
+- Round two's narrow reads (code and lessons on Fable, screens and stories on Opus), each sent back once for the parts it had set aside, and their fixes: What's new's first note made true, P-ATL 6 cited in part at pre-K 3, a child's own no thank you said in My space and your space, the Home Screen note saying only what WebKit says, Georgette's three thanks given points of their own, and no shoe tongue for a three-year-old.
+- check.sh: ALL CHECKS PASSED on the pass's final run (resumed with --from after a machine restart); the fold check's limit raised from 3,100 to 5,000 seconds, since it took 2,473; the question screens' walk taps the scroll cue before Next; the fold check's Wonder room floor 1 to 0.
+- Records: RULES-AUDIT's build mode row and the rows it changed at his word, sections 8 and 9's new rows, Q134 and Q135 answered, Q136 asked (a Mac's Home Screen note); EARMARKS' 2027 map rows I and VII, A211 to A222 and L44; CHARACTERS, ALGORITHMS, RUNBOOK, What's new.

@@ -9,6 +9,20 @@ The newest block is what educators see once, in a pop-up on the classroom page, 
 
 
 
+## November 30, 2026 (eight new pre-K lessons, and saved work kept safer)
+
+- Eight new pre-K lessons are about your child and the people around them. For three-year-olds there are My body and my space, What I like and what I can do, Try again and One thing at a time. For four-year-olds there are My space and your space, "I can, and I am learning," When it is hard and Stay with it. They teach asking before a hug, that a no thank you is okay to say and to hear, what to do when something is hard (try again, try another way, ask for help, or take a short break and come back), and how to stay with one thing at a time. Each lesson has its own story, and eight new Wonder questions go with them. The lesson questions never ask your child to tell about their own body, likes or strengths. The lessons' turns and the Wonder questions invite your child to talk about these with you instead, and nothing your child says is kept.
+- Your classroom's saved work now lives in your browser's larger storage, which has far more room than before. The move happens once, by itself, the first time you open this version, and nothing is removed from the old place until the copy has been read back and checked. The app also asks your browser not to clear this storage on its own when the device runs low on space. If a device ever can't open its saved work, the app now says so plainly and changes nothing, so a blank screen never replaces a child's record.
+- On an iPhone or iPad in Safari, My Classroom shows a one-time note about adding the app to the Home Screen. Safari can erase a site's saved work after seven days of Safari use without a visit, and an app opened from the Home Screen keeps its own count of days. Make a backup first, since the Home Screen app starts with its own empty storage and you restore the backup there.
+- Backup files are now a little over half the size they were, so they take less room in your Downloads folder.
+
+## November 24, 2026 (fairer questions in about twenty more early lessons, and voice lessons that sound right)
+
+- About twenty more pre-K and kindergarten lessons ask fairer questions, among them Taking turns, Please and thank you, Play with a plan, Helpers all around, Colors, Match the vehicles, Which came first? and Animal sounds. No yes-or-no question asks what your child "can" do anymore: "Can you say good morning to your teacher?" is now "Is good morning a friendly thing to say to your teacher?", since a child who can't yet do something would answer No truthfully and be marked wrong. A question no longer hands over its own answer, the way "Does a card tell a friend something kind, like Happy birthday?" did, and a matching question says "this one" instead of naming the picture it shows.
+- The voice lessons no longer teach something untrue about questions. A question like "Is it a ball?" usually goes up at the end, but one like "Where is the ball?" usually goes down. A yes-or-no question in My voice tells more had marked Yes wrong when it asked whether a question's voice often goes down at the end; it now asks about the lesson's own example ("When I ask, is it raining, does my voice go down at the end?"), so your child is never taught something untrue.
+- A practice round now asks each idea once. In the shape, sentence, opposite and voice lessons, a longer review could ask the same idea twice, so a child sometimes heard the answer just before the question. Each review now asks a topic one time.
+- In the preview on a laptop, Try again and Next question now open with the question in view, the way Next and Go back already did.
+
 ## November 23, 2026 (shorter play breaks, colors that stay, and fairer pre-K questions)
 
 - Coloring pages and games are shorter now. A turn lasts three minutes from pre-K 3 to grade 2, two and a half in grades 3 to 5, two in grades 6 to 8, and a minute and a half from grade 9. Before, a young child had five minutes, and a page they finished quickly kept its timer running long after. The rest between turns hasn't changed.

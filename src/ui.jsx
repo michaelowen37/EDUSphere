@@ -767,6 +767,34 @@ function RemembranceCard({ educator = false }) {
   );
 }
 
+// The Home Screen note (pass OA, Mikey's answer to Q135 (a)): HOME_SCREEN_NOTE's words (logic.mjs, with their sources) on a card in My
+// Classroom, the first-backup reminder's look, and its Got it. My Classroom alone draws it, when homeScreenNoteDue says so, so it never
+// reaches a child's screen. Each line keeps its last two words together, as What's new does.
+function HomeScreenNote({ onDone }) {
+  return (
+    <div className="edu-no-print" data-home-screen-note="" style={{ ...card, textAlign: 'center' }}>
+      <p style={{ margin: '0 0 8px', fontSize: 18, fontWeight: 600, textWrap: 'balance' }}>{HOME_SCREEN_NOTE.title}</p>
+      {HOME_SCREEN_NOTE.lines.map((t) => <p key={t} style={{ margin: '0 0 10px', fontSize: 15, color: C.muted, textWrap: 'pretty' }}>{lastTwoTogether(t, t)}</p>)}
+      <div style={{ marginTop: 14 }}><Btn onClick={onDone}>{HOME_SCREEN_NOTE.button}</Btn></div>
+    </div>
+  );
+}
+
+// The pop-up an educator sees when a step read a student's saved work and could not (pass OA, round one's code read, MF1): Open report,
+// Move forward, Merge here, Who Needs Help, the Story Log and a story marked read each read the record before they would write, and a
+// read that failed stops the step, so nothing is written over the real record. The words come from SAVED_WORK_WORDS in logic.mjs.
+// Drawn on the three educator pages whose steps read before they write (My Classroom, Who Needs Help and the Story Log); Got it closes it.
+function SavedWorkNote({ text, onDone }) {
+  return (
+    <Overlay role="alertdialog" modal="true" label="Saved work" z={140} onClick={onDone}>
+      <div data-saved-work-note="" onClick={(e) => e.stopPropagation()} style={{ ...card, maxWidth: 420, width: '100%', textAlign: 'center' }}>
+        <p style={{ margin: '0 0 14px', fontSize: 16, textWrap: 'pretty' }}>{text}</p>
+        <Btn onClick={onDone}>Got it</Btn>
+      </div>
+    </Overlay>
+  );
+}
+
 function IconPic({ name, size = 90, tile = false, grow = null }) {
   const [base, look] = String(name).split('#')[0].split('~');
   // A unique id for this drawing's clip paths (the people's coats and faces, pass MR), so two of one person on a page never share one.
@@ -1797,6 +1825,30 @@ const ICON_LOOKS = {
   // crayon~broken (pass MW, round one's lesson and picture checks: "I need a new crayon because this one broke." showed it whole):
   // the red crayon in two pieces with a jagged break, its wrapper on both, the tip end turned a little away from the rest.
   'crayon~broken': <g transform="rotate(-45 50 50)"><path d="M14 45 Q14 42 17 42 L41 42 L38.6 46 L42 50 L38.6 54 L41 58 L17 58 Q14 58 14 55 Z" fill="#D9473B" stroke="#7A2620" strokeWidth="2.5" strokeLinejoin="round" /><path d="M24 42 L41 42 L38.6 46 L42 50 L38.6 54 L41 58 L24 58 Z" fill="#B5352B" stroke="#7A2620" strokeWidth="2" strokeLinejoin="round" /><path d="M27 46.5 L38 46.5 M27 53.5 L38 53.5" stroke="#F2C9C2" strokeWidth="1.8" /><g transform="translate(7 2) rotate(9 58 50)"><path d="M47 42 L72 42 L72 58 L47 58 L44.6 54 L48 50 L44.6 46 Z" fill="#D9473B" stroke="#7A2620" strokeWidth="2.5" strokeLinejoin="round" /><path d="M47 42 L62 42 L62 58 L47 58 L44.6 54 L48 50 L44.6 46 Z" fill="#B5352B" stroke="#7A2620" strokeWidth="2" strokeLinejoin="round" /><path d="M50 46.5 L59 46.5 M50 53.5 L59 53.5" stroke="#F2C9C2" strokeWidth="1.8" /><path d="M72 43.5 L85 48.5 Q87.5 50 85 51.5 L72 56.5 Z" fill="#D9473B" stroke="#7A2620" strokeWidth="2.5" strokeLinejoin="round" /></g></g>,
+  // Pass OA's fix round (round one's lesson reads, LF MF5 and SC6, LO MF7 and SC10, and the code read's SC1): seven drawings for lines and
+  // questions whose words the plain icon did not show. Each keeps its thing's name (a look after ~), each outline reads 3 to 1 or better
+  // on the light theme's tiles and the dark theme's paper and, on a dark tile, on the dark theme's four (the rules test reads them).
+  // A coat zipped up (coat~zipped): the coat's own long sleeves, no buttons, its silver zipper down the front and the slider at the top,
+  // for Try again's "She zipped up her coat" and its question about what Rabbit zipped up.
+  'coat~zipped': ({ dk }) => <g><path d="M34 20 L50 14 L66 20 L80 28 L88 80 L76 82 L68 46 L68 92 L32 92 L32 46 L24 82 L12 80 L20 28 Z" fill={dk ? '#728BA1' : '#4A6A86'} stroke={dk ? '#B9D3EE' : '#2E4A62'} strokeWidth="3" strokeLinejoin="round" /><path d="M40 18 L50 30 L60 18" fill="none" stroke="#F4F6F7" strokeWidth="4" strokeLinejoin="round" /><path d="M50 30 L50 92" stroke="#C9CED2" strokeWidth="4" />{[40, 46, 52, 58, 64, 70, 76, 82, 88].map((y) => <path key={y} d={`M47 ${y} L53 ${y}`} stroke="#5C6770" strokeWidth="1.6" />)}<rect x="46" y="28" width="8" height="10" rx="2" fill="#A9B2B8" stroke={dk ? '#E3E8EB' : '#46525A'} strokeWidth="2" /><rect x="48" y="37" width="4" height="9" rx="2" fill="#C9CED2" stroke={dk ? '#E3E8EB' : '#46525A'} strokeWidth="1.5" /></g>,
+  // The same coat with its zipper open (coat~open): its two fronts apart, a tan shirt showing between them, the zipper's two silver edges
+  // and the slider still at the bottom, for I can, and I am learning's "the zipper will not go up".
+  'coat~open': ({ dk }) => <g><path d="M34 20 L50 14 L66 20 L80 28 L88 80 L76 82 L68 46 L68 92 L32 92 L32 46 L24 82 L12 80 L20 28 Z" fill={dk ? '#728BA1' : '#4A6A86'} stroke={dk ? '#B9D3EE' : '#2E4A62'} strokeWidth="3" strokeLinejoin="round" /><path d="M40 16 L49 86 L51 86 L60 16 Z" fill="#E9D8B0" stroke={dk ? '#B9D3EE' : '#2E4A62'} strokeWidth="2" strokeLinejoin="round" /><path d="M41.5 22 L48.6 84 M58.5 22 L51.4 84" stroke="#C9CED2" strokeWidth="2.4" strokeDasharray="2 2" /><rect x="45" y="82" width="10" height="9" rx="2" fill="#A9B2B8" stroke={dk ? '#E3E8EB' : '#46525A'} strokeWidth="2" /></g>,
+  // The blue sneaker with real laces (shoe~laces): laces crossed through its top, and the two loose ends hanging down past the sole,
+  // untied, each white with a dark edge so it reads on the blue and on any tile, for "Jonah tries to tie his shoes, but the laces come undone".
+  'shoe~laces': ({ dk }) => <g><path d="M14 70 L14 50 Q14 40 24 40 L36 40 Q42 46 52 44 L60 42 Q70 56 82 60 Q90 62 90 70 Z" fill="#4A86C5" stroke={dk ? '#8FB8E3' : '#2F5F91'} strokeWidth="3" strokeLinejoin="round" /><path d="M10 70 L92 70 Q92 80 84 80 L18 80 Q10 80 10 74 Z" fill="#FFFFFF" stroke={dk ? '#8FB8E3' : '#2F5F91'} strokeWidth="3" strokeLinejoin="round" /><path d="M44 47 L58 58 M46 57 L57 45 M52 50 L62 61 M46 45 Q36 58 30 66 Q26 72 30 88 M48 45 Q50 62 46 72 Q42 80 46 92" fill="none" stroke={dk ? '#DCE3E7' : '#1F3B5C'} strokeWidth="4.6" strokeLinecap="round" /><path d="M44 47 L58 58 M46 57 L57 45 M52 50 L62 61 M46 45 Q36 58 30 66 Q26 72 30 88 M48 45 Q50 62 46 72 Q42 80 46 92" fill="none" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" /></g>,
+  // A tower with its big blocks at the bottom and its little ones on top (tower~sizes): three flat blocks on a floor line, the widest
+  // under the middle one and the smallest on top, for Try again's line 5 until P199 is painted, and for its question about what stood up.
+  'tower~sizes': ({ dk }) => <g><rect x="20" y="62" width="60" height="26" rx="2" fill="#E46B57" stroke={dk ? '#F0D3A8' : '#5A3A1C'} strokeWidth="3" strokeLinejoin="round" /><rect x="30" y="40" width="40" height="22" rx="2" fill="#F2C14E" stroke={dk ? '#F0D3A8' : '#5A3A1C'} strokeWidth="3" strokeLinejoin="round" /><rect x="38" y="22" width="24" height="18" rx="2" fill="#4A86C5" stroke={dk ? '#F0D3A8' : '#5A3A1C'} strokeWidth="3" strokeLinejoin="round" /><path d="M24 67 L76 67 M34 45 L66 45 M42 27 L58 27" stroke="#FFFFFF" strokeWidth="2" opacity="0.55" strokeLinecap="round" /><path d="M12 90 L88 90" stroke={dk ? '#F0D3A8' : '#5A3A1C'} strokeWidth="3" strokeLinecap="round" /></g>,
+  // The jar of jam open (jar~open): the jar's own glass and jam, a little smaller, its open mouth showing the jam, and its gold lid off
+  // and tipped at its side, for When it is hard's "Pop, the jar opens!" (the closed jar had stood for it).
+  'jar~open': ({ dk }) => <g><g transform="translate(4 14) scale(0.82)"><path d="M34 26 L66 26 L66 31 Q78 35 78 48 L78 80 Q78 90 68 90 L32 90 Q22 90 22 80 L22 48 Q22 35 34 31 Z" fill="#EAF2F6" /><path d="M24 52 L76 52 L76 80 Q76 88 68 88 L32 88 Q24 88 24 80 Z" fill="#C9573E" /><path d="M34 26 L66 26 L66 31 Q78 35 78 48 L78 80 Q78 90 68 90 L32 90 Q22 90 22 80 L22 48 Q22 35 34 31 Z" fill="none" stroke={dk ? '#DCE3E7' : '#5C6770'} strokeWidth="3" strokeLinejoin="round" /><path d="M31 44 L31 80" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" opacity="0.85" /><ellipse cx="50" cy="26" rx="16" ry="3.5" fill="#B5352B" stroke={dk ? '#DCE3E7' : '#5C6770'} strokeWidth="2" /></g><g transform="rotate(24 79 28)"><rect x="62" y="21" width="34" height="13" rx="4" fill="#E2A857" stroke={dk ? '#F2CF94' : '#8A5A22'} strokeWidth="3" /><path d="M68 25 L68 30 M74 25 L74 30 M80 25 L80 30 M86 25 L86 30 M91 25 L91 30" stroke={dk ? '#F2CF94' : '#8A5A22'} strokeWidth="2" strokeLinecap="round" /></g></g>,
+  // A real soap bubble (bubble~soap): a clear round bubble, a white shine at its top and a little one below, and a pink and a green
+  // shimmer on its edge, with nothing inside, drawn beside the space bubble (bubble) on My body and my space's line 0.
+  'bubble~soap': ({ dk }) => <g><circle cx="50" cy="50" r="36" fill="#DDF0FA" fillOpacity="0.55" stroke={dk ? '#B9D3EE' : '#3F78B4'} strokeWidth="3" /><path d="M28 36 Q34 24 46 20" fill="none" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" /><circle cx="64" cy="66" r="4" fill="#FFFFFF" opacity="0.9" /><path d="M70 30 Q80 40 82 52" fill="none" stroke="#E9A3D3" strokeWidth="3" strokeLinecap="round" opacity="0.8" /><path d="M24 62 Q30 76 44 82" fill="none" stroke="#9FDDB5" strokeWidth="3" strokeLinecap="round" opacity="0.8" /></g>,
+  // Crayons (crayon~many): three crayons standing side by side, red, blue and yellow, each with its pointed tip and its paper wrapper,
+  // for Owl's crayons and Stay with it's crayons, where one red crayon had stood for them.
+  'crayon~many': ({ dk }) => <g><path d="M22 34 L30 14 L38 34 Z" fill="#D9473B" stroke={dk ? '#F0A99A' : '#7A2620'} strokeWidth="2.5" strokeLinejoin="round" /><rect x="22" y="34" width="16" height="54" rx="2.5" fill="#D9473B" stroke={dk ? '#F0A99A' : '#7A2620'} strokeWidth="2.5" /><rect x="22" y="44" width="16" height="32" fill="#B5352B" stroke={dk ? '#F0A99A' : '#7A2620'} strokeWidth="2" /><path d="M42 34 L50 14 L58 34 Z" fill="#4A86C5" stroke={dk ? '#B9D3EE' : '#1F3B5C'} strokeWidth="2.5" strokeLinejoin="round" /><rect x="42" y="34" width="16" height="54" rx="2.5" fill="#4A86C5" stroke={dk ? '#B9D3EE' : '#1F3B5C'} strokeWidth="2.5" /><rect x="42" y="44" width="16" height="32" fill="#2F66A8" stroke={dk ? '#B9D3EE' : '#1F3B5C'} strokeWidth="2" /><path d="M62 34 L70 14 L78 34 Z" fill="#F2C14E" stroke={dk ? '#F2CF94' : '#7A5A12'} strokeWidth="2.5" strokeLinejoin="round" /><rect x="62" y="34" width="16" height="54" rx="2.5" fill="#F2C14E" stroke={dk ? '#F2CF94' : '#7A5A12'} strokeWidth="2.5" /><rect x="62" y="44" width="16" height="32" fill="#D99A2B" stroke={dk ? '#F2CF94' : '#7A5A12'} strokeWidth="2" /><path d="M25 50 L35 50 M25 70 L35 70 M45 50 L55 50 M45 70 L55 70 M65 50 L75 50 M65 70 L75 70" stroke="#FFFFFF" strokeWidth="1.6" opacity="0.7" /></g>,
   // Its edge on a dark tile is its own top's light wood (pass ND, EARMARKS A89): the brown edge read 1.91 to 1 on a right answer's tile and
   // its darker side 2.96; the light wood reads 6.08 there.
   'block~wood': ({ dk }) => <g><path d="M24 36 L54 24 L80 32 L50 44 Z" fill="#E2B97A" stroke={dk ? '#E2B97A' : '#8B5A2B'} strokeWidth="3" strokeLinejoin="round" /><path d="M24 36 L50 44 L50 84 L24 76 Z" fill="#C9955A" stroke={dk ? '#E2B97A' : '#8B5A2B'} strokeWidth="3" strokeLinejoin="round" /><path d="M50 44 L80 32 L80 72 L50 84 Z" fill="#B07838" stroke={dk ? '#E2B97A' : '#8B5A2B'} strokeWidth="3" strokeLinejoin="round" /><path d="M30 52 Q38 50 46 54 M30 64 Q38 62 46 66" fill="none" stroke="#8B5A2B" strokeWidth="1.8" opacity="0.6" /><path d="M55 52 Q63 47 75 45 M55 64 Q64 59 75 57" fill="none" stroke="#7A4A20" strokeWidth="1.8" opacity="0.6" /><path d="M36 34 Q46 31 55 28 M44 37 Q54 34 64 31" fill="none" stroke="#B07838" strokeWidth="1.6" opacity="0.7" /><ellipse cx="38" cy="71" rx="2.6" ry="1.8" fill="none" stroke="#8B5A2B" strokeWidth="1.4" opacity="0.6" /></g>,
@@ -12469,7 +12521,15 @@ async function storageGet(key) {
   try {
     const r = await window.storage.get(key, false);
     return r && typeof r.value === 'string' ? r.value : null;
-  } catch (e) { return null; } // a missing key throws; that just means "new learner"
+  } catch (e) {
+    // A missing key throws, and that just means "nothing saved yet" (a new learner). The page's own storage script (tools/store-shim.mjs,
+    // which sets marksMissing) marks that answer (e.missing), so there any other throw is a read that did not happen, a lost connection
+    // or a database that will not open, and it goes on to the caller, which stops instead of saving a fresh record over the real one
+    // (pass OA, round one's code read, MF1: two failed reads and one tap on a student's name had left a one-event record in place of 17).
+    // A host's own storage (the claude.ai preview) marks nothing, so there every throw stays a missing key, as it always was.
+    if (!window.storage.marksMissing || (e && e.missing === true)) return null;
+    throw e;
+  }
 }
 async function storageDelete(key) {
   sessionCopy.delete(key);
@@ -12501,6 +12561,14 @@ const WHERE_KEY = 'edusphere_v1_where';
 const WHERE_SCREENS = new Set(['overview', 'lesson', 'story', 'map', 'practice']); // 'practice' since pass HR: a set in progress resumes after a refresh
 function loadWhere() { try { const w = safeJson(window.localStorage.getItem(WHERE_KEY)); return w && typeof w.name === 'string' && w.name && WHERE_SCREENS.has(w.screen) ? w : null; } catch (e) { return null; } }
 function saveWhere(w) { try { if (w) window.localStorage.setItem(WHERE_KEY, JSON.stringify(w)); else window.localStorage.removeItem(WHERE_KEY); } catch (e) { /* storage may be off */ } }
+// The Home Screen note's Got it (pass OA, Mikey's answer to Q135 (a)): a device setting, kept in localStorage on purpose like the theme,
+// so the note shows once on a device, and again where Safari has erased the site's storage, since there its advice is needed again. It is
+// named outside the records' prefix, so the move into IndexedDB (tools/store-shim.mjs) leaves it where it is. openedFromHomeScreen says
+// whether this page was opened from the Home Screen (navigator.standalone on an iPhone or iPad) or as an installed app (its display mode).
+const HOME_NOTE_KEY = 'edusphere-home-screen-note';
+function homeNoteSeenHere() { try { return window.localStorage.getItem(HOME_NOTE_KEY) === 'seen'; } catch (e) { return false; } }
+function rememberHomeNote() { try { window.localStorage.setItem(HOME_NOTE_KEY, 'seen'); } catch (e) { /* storage may be off: the note shows again next time */ } }
+function openedFromHomeScreen() { try { return window.navigator.standalone === true || !!(window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches)); } catch (e) { return false; } }
 async function loadRecord(name) {
   const raw = await storageGet(STORE_PREFIX + slug(name));
   if (raw) { const r = safeJson(raw); if (r) return r; }   // unreadable: fall through to a fresh record
@@ -12589,7 +12657,9 @@ async function saveStateCode(c) { return storageSet(STATE_KEY, c); }
 async function loadDeviceName() { return (await storageGet(DEVICE_KEY)) || ''; }
 async function saveDeviceName(n) { return storageSet(DEVICE_KEY, n); }
 
-// Everything on this device, gathered for a backup file.
+// Everything on this device, gathered for a backup file. A student with no saved events is left out, as a student who never started.
+// A student whose saved work cannot be read (storageGet throws) stops the whole gathering instead (pass OA, round one's code read, MF1:
+// such a student was left out in silence, and the backup then marked done), so each caller says no backup was made, or nothing restored.
 async function gatherEverything(roster) {
   const records = [];
   for (const st of roster.students) { const r = await loadRecord(st.id); if (r.events.length) records.push(r); }
@@ -12807,6 +12877,7 @@ function EduSphereScreens() {
   const [showRecommendTip, setShowRecommendTip] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(null);           // the hidden student whose deletion is being confirmed
   const [backupNudgeSeen, setBackupNudgeSeen] = useState(false);       // the first-backup popup shows once per session
+  const [homeNoteSeen, setHomeNoteSeen] = useState(() => homeNoteSeenHere()); // the Home Screen note's Got it, a device setting (pass OA)
   const [openResourceGrades, setOpenResourceGrades] = useState([]); // which grade folds are open on the resource pages
   const [bookDetail, setBookDetail] = useState(null); // the reading-list entry whose Details pop-up is open (pass MR)
   const [placementWalk, setPlacementWalk] = useState(null);           // { subject, grades, cleared } while a placement check runs
@@ -12896,9 +12967,10 @@ function EduSphereScreens() {
     if (screen !== 'backup') return;
     let alive = true;
     (async () => {
-      const everything = await gatherEverything(roster);
+      const everything = await gatherEverything(roster).catch(() => null);
+      if (!everything) return;   // a student's saved work could not be read, so no file is prepared (pass OA, MF1: gatherEverything)
       const at = new Date().toISOString();
-      const text = JSON.stringify(buildBackup({ ...everything, deviceName, recovery: educator ? educator.recovery : null }, at), null, 2);
+      const text = backupText(buildBackup({ ...everything, deviceName, recovery: educator ? educator.recovery : null }, at));
       if (alive) setPreparedBackup({ at, name: backupFileName(deviceName, activeStudents(roster).length, at), text });
     })();
     return () => { alive = false; };
@@ -12948,7 +13020,13 @@ function EduSphereScreens() {
   // "Q63 - A"): the played event records it (begun), so the report's game breaks and the weekly note count only the visits that
   // played, never one that watched the welcome and left.
   const gameBegun = useRef(false);
-  useEffect(() => { if (!record || !record.name) return; loadColorState(record.name).then(setColorState); }, [record && record.name]);
+  // The student whose saved colors were read whole (pass OA, round one's code read, MF1): colors are saved only for that student, so a
+  // read that failed (storageGet throws) never leads to a save of this visit's colors over every page the child colored before, which
+  // live under one key. The pages then open blank for the visit, and the stored colors come back on the next visit that reads them.
+  const colorsReadFor = useRef(null);
+  useEffect(() => { if (!record || !record.name) return; const name = record.name; colorsReadFor.current = null;
+    loadColorState(name).then((state) => { colorsReadFor.current = name; setColorState(state); }, () => setColorState({})); }, [record && record.name]);
+  const saveColors = (state) => { if (record && colorsReadFor.current === record.name) saveColorState(record.name, state); };
   useEffect(() => { if (screen !== 'overview') return undefined; const id = setInterval(() => setColorNow(Date.now()), 5000); return () => clearInterval(id); }, [screen]);
   // The clock's first value for the picture or game opening now, set before its first paint (pass NY, round one's screen read, its S6):
   // set in the clock's effect below, which runs after the pad has drawn, the bar showed the last picture's time for its first frames.
@@ -12972,13 +13050,13 @@ function EduSphereScreens() {
         // resets."); until then it came back blank. A game keeps no colors. Since round one's code read of pass NY every writer stores
         // through keptArt (logic.mjs): a game's colors none, a page's its own, thinned to ART_BUDGET.
         const latest = colorStateNow.current; const state = { ...latest, [coloring]: { ...(latest[coloring] || {}), left: playSecs, restUntil: Date.now() + restMins * 60000, art: keptArt(coloring, colorArt.current) } };
-        setColorState(state); saveColorState(record.name, state);
+        setColorState(state); saveColors(state);
         if (!record.preview) addEvent(coloring.startsWith('play:') ? makePlayedEvent(coloring.slice(5), new Date().toISOString(), gameBegun.current) : makeColoredEvent(coloring, new Date().toISOString()));
         setColoring(null); setScreen('overview'); return playSecs;
       }
       // Every five seconds the time left and the colors so far are saved (keptArt: a game's none, though colorArt still holds the last
       // page colored, since a game's pad hands up no art; a page's own, thinned).
-      if (next % 5 === 0) { const latest = colorStateNow.current; const state = { ...latest, [coloring]: { ...(latest[coloring] || {}), left: next, art: keptArt(coloring, colorArt.current) } }; setColorState(state); colorStateNow.current = state; saveColorState(record.name, state); }
+      if (next % 5 === 0) { const latest = colorStateNow.current; const state = { ...latest, [coloring]: { ...(latest[coloring] || {}), left: next, art: keptArt(coloring, colorArt.current) } }; setColorState(state); colorStateNow.current = state; saveColors(state); }
       return next;
     }), 1000);
     return () => clearInterval(id);
@@ -12992,7 +13070,7 @@ function EduSphereScreens() {
   const leaveColoring = () => {
     if (record && coloring) {
       const state = { ...colorState, [coloring]: { ...(colorState[coloring] || {}), left: colorLeft, art: keptArt(coloring, colorArt.current) } };
-      setColorState(state); saveColorState(record.name, state);
+      setColorState(state); saveColors(state);
       // A game session is a game break and a picture a coloring break (pass MB): both are play, never marked.
       if (!record.preview) addEvent(coloring.startsWith('play:') ? makePlayedEvent(coloring.slice(5), new Date().toISOString(), gameBegun.current) : makeColoredEvent(coloring, new Date().toISOString()));
     }
@@ -13060,6 +13138,10 @@ function EduSphereScreens() {
   useEffect(() => { recordRef.current = record; }, [record]);
   const [busy, setBusy] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  // The device could not read its saved work as the app opened (pass OA, MF2): the welcome screen says so and offers nothing that saves.
+  const [savedWorkTrouble, setSavedWorkTrouble] = useState(false);
+  // An educator's step that read a student's saved work and could not (pass OA, MF1): its words, in a pop-up, and nothing was written.
+  const [savedWorkNote, setSavedWorkNote] = useState('');
   // A lesson that needs a touch screen, tapped on a device without one (pass MI, Mikey: the warning sat "isolated by itself under
   // the gold stars" and "doesn't appear to be associated with any particular module"): its id, for a pop-up that names it.
   const [touchOnly, setTouchOnly] = useState(null);
@@ -13090,7 +13172,8 @@ function EduSphereScreens() {
   // Wrong educator PIN tries on this device (security pass, 2026-09-25): every fifth wrong try in a row rests the PIN box,
   // 30 seconds and doubling up to 15 minutes; kept in storage so reloading the page does not reset it.
   const [pinLock, setPinLock] = useState({ failures: 0, lockUntil: 0 }); const [pinClock, setPinClock] = useState(Date.now());
-  useEffect(() => { storageGet(PINLOCK_KEY).then((raw) => { const s = raw ? safeJson(raw) : null; if (s && typeof s.failures === 'number') setPinLock(s); }); }, []);
+  // The wrong-PIN count is a lock's tally, not a record: a read that fails leaves it at none for the visit (pass OA, MF1).
+  useEffect(() => { storageGet(PINLOCK_KEY).then((raw) => { const s = raw ? safeJson(raw) : null; if (s && typeof s.failures === 'number') setPinLock(s); }, () => {}); }, []);
   useEffect(() => { if (!pinLockLeft(pinLock, Date.now())) return undefined; const t = setInterval(() => setPinClock(Date.now()), 1000); return () => clearInterval(t); }, [pinLock]);
   const savePinLock = (next) => { setPinLock(next); setPinClock(Date.now()); storageSet(PINLOCK_KEY, JSON.stringify(next)); };
   const failPin = () => { const next = pinLockAfterFailure(pinLock, Date.now()); savePinLock(next); if (next.lockUntil > Date.now()) setPinInput(''); };
@@ -13145,15 +13228,21 @@ function EduSphereScreens() {
     // refresh landed on the welcome screen (the browser test caught it twice). Taking the note first closes the gap.
     const whereAtStart = loadWhere();
     (async () => {
-      setRoster(await loadRoster());
-      setCovered(await loadCovered());
-      setWonderReview(await loadWonderReview());
-      setBackupAt(await loadBackupAt());
-      setDeviceName(await loadDeviceName());
-      setStateCode(await loadStateCode());
-      setQuickChecks(await loadQuickChecks());
-      setEducator(await loadEducator());
-      { const rawProfile = await loadEducatorRaw(); if (rawProfile && !rawProfile.pin) setPendingProfile(rawProfile); }
+      // A read that fails here (the device could not open its saved work, which storageGet tells from a missing key) stops the start:
+      // the welcome screen says so in plain words and offers nothing that would save, no Create account and no Educator Login, since an
+      // empty roster or a new account saved now would land over the real ones (pass OA, round one's code read, MF2). Nothing was erased,
+      // and the next visit reads again.
+      try {
+        setRoster(await loadRoster());
+        setCovered(await loadCovered());
+        setWonderReview(await loadWonderReview());
+        setBackupAt(await loadBackupAt());
+        setDeviceName(await loadDeviceName());
+        setStateCode(await loadStateCode());
+        setQuickChecks(await loadQuickChecks());
+        setEducator(await loadEducator());
+        { const rawProfile = await loadEducatorRaw(); if (rawProfile && !rawProfile.pin) setPendingProfile(rawProfile); }
+      } catch (e) { setSavedWorkTrouble(true); setScreen('welcome'); return; }
       // A refresh brings a student back to where they were (pass GV): the remembered student is loaded and their screen restored.
       // Since pass NJ only within fifteen minutes of their last activity (whereNoteFresh, Mikey: "I returned what seems like an hour
       // later and the student was still logged into to the device."): an older note, or one from before pass NJ with no time, is
@@ -13216,7 +13305,7 @@ function EduSphereScreens() {
     changedSinceBackup.current = true;
     setBusy(true);
     const outcome = await saveRecord(next);
-    setSaveNote(outcome.saved ? '' : 'This step could not be saved on this device. This happens only during incognito browsing or when browser storage is full. It still counts for this session.');
+    setSaveNote(outcome.saved ? '' : SAVED_WORK_WORDS.stepNotSaved);   // since pass OA (SC7) no "only": a lost database is a cause too
     setBusy(false);
     return next;
   }
@@ -13233,6 +13322,12 @@ function EduSphereScreens() {
     await saveRecord(next);
     return next;
   }
+  // A student's record for an educator's page (Open report, an Action Item's review, the Story Log): read, given its starter courses
+  // once, or null with the plain line in a pop-up when the read fails (pass OA, round one's code read, MF1), so no fresh record is saved
+  // over the real one and no page opens on a student with no work.
+  async function recordForEducator(id) {
+    try { return await withStarterCourses(await loadRecord(id)); } catch (e) { setSavedWorkNote(SAVED_WORK_WORDS.unchanged); return null; }
+  }
 
   async function startWithName(name) {
     if (!name.trim()) return;
@@ -13244,7 +13339,7 @@ function EduSphereScreens() {
       const rec = await withStarterCourses(await loadRecord(name));
       setRecord(rec);
       setScreen('overview');
-    } catch (e) { setErrorMsg('Could not load this learner. Please try again.'); }
+    } catch (e) { setErrorMsg(SAVED_WORK_WORDS.opened); }   // a read that failed (pass OA, MF1): nothing saved, the welcome's words
     setBusy(false);
   }
 
@@ -13309,7 +13404,7 @@ function EduSphereScreens() {
     try {
       const everything = await gatherEverything(roster);
       const at = new Date().toISOString();
-      const text = JSON.stringify(buildBackup({ ...everything, deviceName, recovery: educator ? educator.recovery : null }, at), null, 2);
+      const text = backupText(buildBackup({ ...everything, deviceName, recovery: educator ? educator.recovery : null }, at));
       const name = backupFileName(deviceName, (everything.students || []).length, at);
       if (!plainDownload(name, text)) return;
       changedSinceBackup.current = false;
@@ -13431,14 +13526,19 @@ function EduSphereScreens() {
     setOrderPicked([]); setMoreInfo(false);
     setGiven(''); setChecked(false); setTracePaths([]); setTraceNote(''); setQShownAt(Date.now());
     // A pre-reader tries again from the top of the question, its picture and speaker in view, even after the scroll cue took the
-    // page down to the button (the code check's second read of the late fixes).
-    if (readAloud) scrollToTop(false);
+    // page down to the button (the code check's second read of the late fixes). Since pass NZ's round one (EARMARKS A198) the page around
+    // a page-tall frame is asked too (scrollToTop(true), as a lesson's Next and Go back ask it since pass NY): in the claude.ai preview the
+    // frame's own window never scrolls, so once the page around had moved to reach Try again, the question opened with its top above
+    // the screen.
+    if (readAloud) scrollToTop(true);
   }
 
   async function nextQuestion() {
     if (qIndex + 1 < questions.length) {
       setQIndex(qIndex + 1); setGiven(''); setChecked(false); setMisses(0); setQShownAt(Date.now()); setOrderPicked([]);
-      if (readAloud) scrollToTop(false);   // a pre-reader's next question opens at its top, as a new screen does
+      // A pre-reader's next question opens at its top, as a new screen does, and since pass NZ's round one (EARMARKS A198) the page
+      // around a page-tall frame is asked too, as Next and Go back ask it, so the next question's top is on the screen in the preview.
+      if (readAloud) scrollToTop(true);
       return;
     }
     if (attempt.placement && placementWalk) {
@@ -13879,6 +13979,12 @@ function EduSphereScreens() {
   // a phone-only educator waited for a tour that never came and saw no news at all. Until pass MB the tour's end also marked
   // the news as seen, so on a laptop it never opened at all (Mikey: it showed on his phone and not in Chrome on his Mac); now
   // it opens when the tour ends, after the first-backup reminder if that is waiting, the same order a phone has.
+  // The request to keep this site's storage (pass OA, Mikey's answer to Q135 (a); tools/store-shim.mjs): made when an educator opens My
+  // Classroom, never on a child's screen, since Firefox answers it with a pop-up of its own. The page's script asks once for each way the
+  // app is opened and shows nothing, and only the standalone page defines it, so the claude.ai preview never asks.
+  useEffect(() => {
+    if (screen === 'educator-pick' && educator && typeof window !== 'undefined' && typeof window.__eduKeepStorage === 'function') window.__eduKeepStorage();
+  }, [screen, !!educator]);
   useEffect(() => {
     if (screen !== 'educator-pick' || !educator) return;
     if (!educator.tourSeen && !phoneScreen) { if (!tourBegun.current) { tourBegun.current = true; setTourStep(0); } return; }
@@ -14063,7 +14169,7 @@ function EduSphereScreens() {
     traceWell: () => { const def = q && q.type === 'trace' ? TRACE_LETTERS[q.answer] : null; if (!def) return false; const paths = def.strokes.map((s) => s.flatMap((p, i) => (i === 0 ? [p] : Array.from({ length: 8 }, (_, k) => [s[i - 1][0] + ((p[0] - s[i - 1][0]) * (k + 1)) / 8, s[i - 1][1] + ((p[1] - s[i - 1][1]) * (k + 1)) / 8])))); setTracePaths(paths); setGiven(JSON.stringify(paths)); return true; }, openColoring: (pic, opts = null) => { gameIntroNext.current = !!(opts && opts.intro); setColoring(pic); setScreen('coloring'); }, setColoringLeft: (n) => setColorLeft(n), openCertificate: (id, grade) => { setCertFor({ id, grade }); setCertTemplate('classic'); setCertName(''); setCertPhotos([]); setScreen('certificate'); }, visibleModuleIds: () => visibleModules.map((m) => m.id), openStory: (id) => { noteStoryOpen(id, 'shelf'); setModuleId(id); setStoryVoiceOn(canSpeak()); setScreen('story'); }, openCourseStory: (id, part = 'course') => { noteStoryOpen(`${part}:${id}`, 'shelf'); setCourseStoryId(id); setCourseStoryPart(part); setStoryVoiceOn(canSpeak()); setScreen('course-story'); }, openWonderVoices: (id, mid) => { if (mid) setModuleId(mid); setWonder(WONDER.find((w) => w.id === id) || null); setWonderVoiceStep(0); setScreen('wonder-voices'); }, openWonder: (id, mid) => { if (mid) setModuleId(mid); setWonder(WONDER.find((w) => w.id === id) || null); setWonderText(''); setWonderPick(''); setWonderStartedAt(Date.now()); setScreen('wonder'); },
     // Test-only (pass NY, round one's code read, its S6): sets a picture's saved play state as the screens save it (the time left, its
     // rest), so a browser walk can run a page's clock out in seconds and open the page again after its rest.
-    seedColoring: (pic, entry) => { const latest = colorStateNow.current; const state = { ...latest, [pic]: { ...(latest[pic] || {}), ...entry } }; setColorState(state); colorStateNow.current = state; if (record && !record.preview) saveColorState(record.name, state); return state[pic]; },
+    seedColoring: (pic, entry) => { const latest = colorStateNow.current; const state = { ...latest, [pic]: { ...(latest[pic] || {}), ...entry } }; setColorState(state); colorStateNow.current = state; if (record && !record.preview) saveColors(state); return state[pic]; },
     // Test-only (pass MH): one round of a single named question, so a browser check can look at any kind of question on screen.
     showQuestion: (genId, seed = 1, fromModule = null) => { const home = (fromModule && getModule(fromModule)) || COURSES.flatMap((c) => c.modules).find((m) => (m.generators || []).includes(genId)); if (!home) return false; setModuleId(home.id); setAttempt({ moduleId: home.id, seed, core: [moduleQuestion(genId, seed, home.id)], review: null, review2: null }); setQIndex(0); setGiven(''); setChecked(false); setMisses(0); setWrongPicks([]); setTracePaths([]); setTraceNote(''); setMoreInfo(false); setCoreResults([]); setOrderPicked([]); setReviewResult(null); setReview2Result(null); setStartedAt(new Date().toISOString()); setQShownAt(Date.now()); setScreen('practice'); return true; }, reviewWonder: (id) => { setReviewing(id); setOpenVoices([]); setScreen('wonder-review'); }, crash: () => setBoom(true), quietFor: (ms) => { studentQuietSince.current = Date.now() - Number(ms || 0); return onStudentScreen; }, educatorQuietFor: (ms) => { setLastActive(Date.now() - Number(ms || 0)); return true; }, goTo: (name, arg) => {
     // Test-only: land on a screen with enough state for it to render, so the back-button sweep can press back from every screen.
@@ -14193,7 +14299,8 @@ function EduSphereScreens() {
   // A picture opens at the top of the page, so the palette and the buttons are where they were left.
   useEffect(() => { if (screen === 'coloring' && typeof window !== 'undefined') window.scrollTo(0, 0); }, [screen, coloring]);
   // The learner list can change during a session (a new learner just started), so refresh it whenever a picker screen opens.
-  useEffect(() => { if (screen === 'welcome' || screen === 'educator-pick') loadRoster().then(setRoster); }, [screen]);
+  // A refresh that cannot read keeps the roster already shown, which was read whole (pass OA, MF1: it had shown an empty one).
+  useEffect(() => { if (screen === 'welcome' || screen === 'educator-pick') loadRoster().then(setRoster, () => {}); }, [screen]);
   // Leaving a round stops its words and sounds (round one's code check, pass MO: the X left a question's line, and its sounds,
   // playing over the overview), whichever way the round is left; the next screen's own words start after. Since round three's code
   // check the result and a finished course's page are hushed as they are left too, since they speak as they open and their words
@@ -14258,7 +14365,11 @@ function EduSphereScreens() {
         </div>
         <div className="edu-welcome-card" style={{ ...card, background: C.glass, borderColor: C.mode === 'dark' ? C.cardEdge : '#E3EBE2' }}>
           <h2 style={{ fontSize: 20, margin: '0 0 14px', textAlign: 'center' }}>Who's learning today?</h2>
-          {activeStudents(roster).length === 0 ? (
+          {/* The device could not read its saved work as the app opened (pass OA, MF2): this line, in place of the names or the empty
+              classroom, and below it no Educator Login and no Create account, which would save a new account over the real one. */}
+          {savedWorkTrouble ? (
+            <p data-saved-work-trouble="" style={{ margin: 0, color: C.clayInk, fontSize: 15, textAlign: 'center' }}>{SAVED_WORK_WORDS.opened}</p>
+          ) : activeStudents(roster).length === 0 ? (
             <p style={{ margin: 0, color: C.muted, fontSize: 15, textAlign: 'center' }}>No students have been added. An educator can add students by logging in below.</p>
           ) : (
             <>
@@ -14296,8 +14407,8 @@ function EduSphereScreens() {
           {errorMsg && <p style={{ color: C.clayInk }}>{errorMsg}</p>}
         </div>
         <div className="edu-welcome-links" style={{ marginTop: 4, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
-          <div className="edu-login-btn" style={{ width: '100%', maxWidth: 320, marginBottom: 18 }}><Btn full onClick={() => { if (!educator) { startAccountSetup(); return; } if (lastActive && Date.now() - lastActive < EDUCATOR_IDLE_MS) { setScreen('educator-pick'); return; } setPinInput(''); bioAuto.current = true; setScreen('educator-pin'); }}>Educator Login</Btn></div>
-          {!educator && (
+          {!savedWorkTrouble && <div className="edu-login-btn" style={{ width: '100%', maxWidth: 320, marginBottom: 18 }}><Btn full onClick={() => { if (!educator) { startAccountSetup(); return; } if (lastActive && Date.now() - lastActive < EDUCATOR_IDLE_MS) { setScreen('educator-pick'); return; } setPinInput(''); bioAuto.current = true; setScreen('educator-pin'); }}>Educator Login</Btn></div>}
+          {!educator && !savedWorkTrouble && (
             <button type="button" onClick={() => { setNewPin(''); setNewPin2(''); setDeviceDraft(''); setStateDraft(''); setSetupError(''); setScreen('educator-setup'); }} style={{ background: 'none', border: 'none', color: C.muted, fontFamily: FONT, fontSize: 14, cursor: 'pointer', padding: '4px 12px', textDecoration: 'underline' }}>Create account</button>
           )}
           <ContactLine onOpen={() => setShowContact(true)} inline />
@@ -14334,7 +14445,7 @@ function EduSphereScreens() {
           const latest = colorStateNow.current; const cur = latest[coloring] || {}; const isBest = cur.best === undefined || (better === 'high' ? value > cur.best : value < cur.best);
           const next = { ...cur, ...(isBest ? { best: value } : {}) };
           if (extra) for (const key of ['right', 'streak']) if (extra[key] !== undefined && (cur[key] === undefined || extra[key] > cur[key])) next[key] = extra[key];
-          if (isBest || next.right !== cur.right || next.streak !== cur.streak) { const state = { ...latest, [coloring]: next }; setColorState(state); colorStateNow.current = state; if (!record.preview) saveColorState(record.name, state); }
+          if (isBest || next.right !== cur.right || next.streak !== cur.streak) { const state = { ...latest, [coloring]: next }; setColorState(state); colorStateNow.current = state; if (!record.preview) saveColors(state); }
         }} name={displayName} secondsLeft={colorLeft} total={playSecondsFor(visibleCourses.reduce((best, c) => (GRADES.indexOf(c.grade) > GRADES.indexOf(best) ? c.grade : best), 'PK3'))} onClose={leaveColoring} /> : (
           <ColoringPad key={`${coloring}-${displayName}`} picture={coloring} name={displayName} secondsLeft={colorLeft} total={playSecondsFor(visibleCourses.reduce((best, c) => (GRADES.indexOf(c.grade) > GRADES.indexOf(best) ? c.grade : best), 'PK3'))} saved={(colorState[coloring] || {}).art} onArt={(art) => { colorArt.current = art; }} onClose={leaveColoring} />
         )}
@@ -15276,7 +15387,11 @@ function EduSphereScreens() {
               EARMARKS A72: it took two lines in 142 banks at 320, 27 pixels each, and in round one's measure one line lifted Check answer
               above the fold on 110 of the 489 screens it was under; as fitted, 198 of the 712 lessons' titles wrap at 320, and Check
               answer is under the fold on 437 of the 2,412 pre-K question screens there in the light theme). */}
-          {!isReviewQ && <p style={{ margin: 0, fontSize: 18, fontWeight: 600, textAlign: 'center', ...(narrowScreen() ? { minWidth: 0 } : null) }}>{narrowScreen() ? <FitText size={18} min={15} within="[data-title-row]" less={2 * (44 + 8)}>{titleCase(mod.title)}</FitText> : titleCase(mod.title)}</p>}
+          {/* Balanced (pass OA, round one's screen read, SC5, EARMARKS A117): "What I Like and What I Can / Do" at 27 widths from 320 to 440
+              and four more pre-K titles had ended on one word alone. Set on the paragraph, so the fitted title under 360 pixels inherits it
+              (text-wrap-style), while FitText's own white-space still decides whether it wraps at all; measured on every pre-K title at
+              every 2 pixels from 320 to 440, it leaves none alone and changes no title's line count and no row's height. */}
+          {!isReviewQ && <p data-practice-title="" style={{ margin: 0, fontSize: 18, fontWeight: 600, textAlign: 'center', textWrap: 'balance', ...(narrowScreen() ? { minWidth: 0 } : null) }}>{narrowScreen() ? <FitText size={18} min={15} within="[data-title-row]" less={2 * (44 + 8)}>{titleCase(mod.title)}</FitText> : titleCase(mod.title)}</p>}
           <SpeakButton mini text={questionText} voices={q && q.voices ? q.voices : null} label={readAloud ? 'Hear it again' : 'Read it to me'} follow={followReading('question', questionText)} />
         </div>
         {/* On a short phone the card sits a little tighter, and a question whose answers are each one picture draws them, and its own
@@ -15899,7 +16014,9 @@ function EduSphereScreens() {
                 screens on one word, and the held pair alone 1, a closing quote mark on a line of its own after the box that holds a pair of 20.
                 Its mark, data-wonder-voice-says, is for the browser check that reads it. Since pass NP its words read along while the
                 voice says them, laid over the words as drawn (readAlongOver), so the held pair and the balance stay as they are. */}
-            {readAlongOver(<p data-wonder-voice-says="" style={{ fontSize: 20, lineHeight: 1.5, margin: '2px 0 0', textWrap: 'balance' }}>{'\u201C'}{lastTwoTogether(wholeHyphens(v.says), v.says)}{'\u201D'}</p>, lookFor(cardAt[1], C.surface))}
+            {/* Since pass OA (round one's screen read, MF2) the words keep room for the scroll cue as a lesson line's do (data-cue-room,
+                keepCueRoom beside ScrollCue): at 320 by 568 the cue to Next can show beside the card's last line. */}
+            {readAlongOver(<p data-wonder-voice-says="" data-cue-room="" style={{ fontSize: 20, lineHeight: 1.5, margin: '2px 0 0', textWrap: 'balance', paddingRight: 'var(--cue-room, 0px)' }}>{'\u201C'}{lastTwoTogether(wholeHyphens(v.says), v.says)}{'\u201D'}</p>, lookFor(cardAt[1], C.surface))}
           </div>}
         <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 14 }}>
           {canSpeak() && (
@@ -15912,15 +16029,24 @@ function EduSphereScreens() {
             </button>
           )}
         </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <BigTap dir="back" label="Go back" disabled={step === 0} onClick={() => setWonderVoiceStep(step - 1)} />
+        {/* The row of Back, the dots and Next (Finish on the closing card). Since pass OA (round one's screen read, MF2: at 320 by 568 Next sat
+            more than a third below the fold on 256 of the 624 voice cards of the early questions, up to 96 of its 66 pixels, with nothing
+            pointing down) the cards follow a lesson line's rule: the scroll cue measures Next itself (data-wonder-next) and shows while more
+            than a third of it is below the screen, its tap brings the whole row into view (data-wonder-nav), and Back and Next open their
+            card at its top, as a lesson's do (scrollToTop(true)), so a card after the cue's tap never opens with its question above the
+            screen (the cards had kept the page's scroll: 6 to 88 pixels down once a child scrolled to Next). */}
+        <div data-wonder-nav="" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <BigTap dir="back" label="Go back" disabled={step === 0} onClick={() => { setWonderVoiceStep(step - 1); scrollToTop(true); }} />
           <div style={{ display: 'flex', gap: 6 }}>
             {cards.map((_, i) => <span key={i} style={{ width: 9, height: 9, borderRadius: 999, background: i === step ? C.green : C.line }} />)}
           </div>
-          {last
-            ? <BigTap dir="next" label="Finish" onClick={() => setScreen('result')} />
-            : <BigTap dir="next" label="Next" onClick={() => setWonderVoiceStep(step + 1)} />}
+          <span data-wonder-next="" style={{ display: 'inline-flex' }}>
+            {last
+              ? <BigTap dir="next" label="Finish" onClick={() => setScreen('result')} />
+              : <BigTap dir="next" label="Next" onClick={() => { setWonderVoiceStep(step + 1); scrollToTop(true); }} />}
+          </span>
         </div>
+        <ScrollCue target="[data-wonder-next]" scrollTo="[data-wonder-nav]" watch={`${wonder.id}-${step}`} hidden={1 / 3} />
         <VoiceNote />
       </div></div>
     );
@@ -15992,7 +16118,12 @@ function EduSphereScreens() {
           <div key={p.voice} data-wonder-voice-card={wonderVoice(p.voice) ? wonderVoice(p.voice).name : ''} style={{ ...card, textAlign: 'center' }}>
             <VoiceName label={p.voice} size={16} color={C.green} />
             <WonderPortrait name={wonderVoice(p.voice) ? wonderVoice(p.voice).name : ''} size={64} note={!!(record && record.preview)} />
-            {readAlongOver(<p style={{ margin: 0, fontSize: 16, textAlign: 'left' }}>{'\u201C'}{wholeHyphens(p.says)}{'\u201D'}</p>, lookFor(voicesAt[2 * k + 1], C.surface))}
+            {/* Its last two words held together and its lines balanced, as a child's voice card's are (lastTwoTogether; pass OA, round one's
+                screen read, SC6, EARMARKS A142's waiting part): 753 of the 3,744 voices of the early questions ended on one word alone at
+                320 to 412 pixels wide, 554 of 936 screens; with this, none, and no voice's line count changed. A browser balances six lines
+                at most, so a longer voice keeps its wrap and the held pair alone keeps its last word company. Its mark,
+                data-wonder-reader-says, is for the browser check that reads it. */}
+            {readAlongOver(<p data-wonder-reader-says="" style={{ margin: 0, fontSize: 16, textAlign: 'left', textWrap: 'balance' }}>{'\u201C'}{lastTwoTogether(wholeHyphens(p.says), p.says)}{'\u201D'}</p>, lookFor(voicesAt[2 * k + 1], C.surface))}
           </div>
         ))}
         <PonderCard wonder={wonder} title={ponderTitle(wonder, wonderAnswered)} text={wonder.closing} attrs={{ 'data-wonder-closing': '' }} reading={{ title: null, line: voicesAt[voicesAt.length - 1] }} />
@@ -16267,7 +16398,7 @@ function EduSphereScreens() {
       changedSinceBackup.current = true;
       setWonderReview(next);
       const outcome = await saveWonderReview(next);
-      if (!outcome.saved) setSaveNote('That change could not be saved on this device. This happens only during incognito browsing or when browser storage is full.');
+      if (!outcome.saved) setSaveNote(SAVED_WORK_WORDS.changeNotSaved);
     };
     // A gentle gradient down the page, palest at kindergarten and deepest at the oldest.
     const inOrder = wonderInOrder();
@@ -16469,7 +16600,7 @@ function EduSphereScreens() {
       const next = toggleCovered(covered, id);
       setCovered(next);
       const outcome = await saveCovered(next);
-      if (!outcome.saved) setSaveNote('That change could not be saved on this device. This happens only during incognito browsing or when browser storage is full.');
+      if (!outcome.saved) setSaveNote(SAVED_WORK_WORDS.changeNotSaved);
     };
 
     return (
@@ -16823,7 +16954,7 @@ function EduSphereScreens() {
       changedSinceBackup.current = true;
       setRoster(next);
       const outcome = await saveRoster(next);
-      if (!outcome.saved) setSaveNote('That change could not be saved on this device. This happens only during incognito browsing or when browser storage is full.');
+      if (!outcome.saved) setSaveNote(SAVED_WORK_WORDS.changeNotSaved);
     };
     const visible = classroomOrder(roster.students.filter((st) => st.active));
     const tourSample = tourStep === TOUR.length - 1;                                    // card 11 shows made-up students (pass LK)
@@ -16860,6 +16991,20 @@ function EduSphereScreens() {
     // tour has not started yet, because it starts a moment later, so a tour that is about to start counts as running.
     const tourPending = !!(educator && !educator.tourSeen && !phoneScreen && !tourBegun.current);
     const backupNudgeOpen = !!(educator && backupAt === null && !backupNudgeSeen && tourStep < 0 && !tourPending);
+    // The Home Screen note (pass OA, Mikey's answer to Q135 (a)): on an iPhone or iPad in Safari, not opened from the Home Screen
+    // (homeScreenNoteDue in logic.mjs decides), a card on My Classroom says why the app belongs on the Home Screen, until its Got it,
+    // kept on the device. It is drawn here alone, behind the educator's PIN, so no child meets it, and it waits for the first week tour,
+    // whose cards point at this page, as the first-backup reminder waits. It is a card in the page, not a pop-up, so it never covers
+    // the reminder or What's new, which take their turns as before.
+    // ownStorage: the page's own storage script defines window.__eduKeepStorage only where it keeps the records in this browser (the
+    // standalone page), so in the claude.ai preview, whose host keeps them, the note is not due.
+    const homeNoteShown = !!(educator && !homeNoteSeen && tourStep < 0 && !tourPending && typeof navigator !== 'undefined'
+      && homeScreenNoteDue({ userAgent: navigator.userAgent, maxTouchPoints: navigator.maxTouchPoints, standalone: openedFromHomeScreen(), ownStorage: typeof window.__eduKeepStorage === 'function' }));
+    // The note is drawn once, in one of two places (pass OA, round one's screen read, SC4): under Add someone new on a short phone, where
+    // above it, 497 pixels tall at 320 by 568, it had pushed Add someone new, an educator's first task on a new account, to 798, and at 375
+    // by 667 to 704, both below the fold; above Add someone new on a taller screen, which keeps Add someone new in view.
+    const homeNote = homeNoteShown ? <HomeScreenNote onDone={() => { rememberHomeNote(); setHomeNoteSeen(true); }} /> : null;
+    const noteBelowAdd = shortPhone();
     // The box counts its padding in its 85 percent of the screen's height (round one's screen read, pass NU, SC1: its padding had added 48
     // pixels, so at 320 by 568 it ran to 549, under the countdown chip's last ten seconds at 524), its width grown by the padding so a wide
     // screen draws it as before in the light theme (in the dark, whose 1-pixel border it counts too, 2 pixels narrower, as round two's
@@ -16889,6 +17034,7 @@ function EduSphereScreens() {
     return (
       <div style={{ ...page }}><PageChrome idleWarning={idleWarning} logoutIn={logoutIn} walkthrough={!!(record && record.preview)} /><div className="edu-wrap" style={{ ...wrap }}>
         {tourPopup}
+        {savedWorkNote && <SavedWorkNote text={savedWorkNote} onDone={() => setSavedWorkNote('')} />}
         {newsPopup}
         {(() => {
           const days = daysSinceBackup(backupAt, new Date().toISOString());
@@ -16927,16 +17073,19 @@ function EduSphereScreens() {
 
           </TipText>
         )}
+        {!noteBelowAdd && homeNote}
         <div style={{ height: 10 }} />
 
         <div className="edu-narrow" data-tour="add"><Btn full onClick={() => { setAdding(true); setRosterError(''); setRosterInput(''); setNewLevel(''); setNewPicture(''); setNewTint(''); setWizardPin(''); }}>Add someone new</Btn></div>
         <div style={{ height: 14 }} />
+        {noteBelowAdd && homeNote}
         {visible.length > 1 && (
           <div className="edu-narrow" style={{ marginTop: 10, marginBottom: 28 }}>
             <div style={{ position: 'relative' }}>
               <div data-tour="help"><Btn full kind="secondary" onClick={async () => {
                 const students = [];
-                for (const st of visible) { const r = await loadRecord(st.id); students.push({ id: st.id, label: st.label, events: r.events }); }
+                // A record that cannot be read stops the list, which would have shown that student with no work (pass OA, MF1).
+                try { for (const st of visible) { const r = await loadRecord(st.id); students.push({ id: st.id, label: st.label, events: r.events }); } } catch (e) { setSavedWorkNote(SAVED_WORK_WORDS.unchanged); return; }
                 setClassRows(classView(students, new Date().toISOString()));
                 setScreen('class-view');
               }}>Who Needs Help</Btn></div>
@@ -17020,11 +17169,13 @@ function EduSphereScreens() {
           </div>
           <Btn full onClick={async () => {
             const r = addStudent(roster, rosterInput, new Date().toISOString(), { level: newLevel, picture: newPicture, tint: newTint, startGrade: newStartGrade || null, pin: wizardPin });
+            // The student's saved record is read before anything is saved (pass OA, round one's code read, MF1): a read that fails stops
+            // the add with a plain line, so neither the roster nor a fresh record is written, and the educator can tap Add again.
+            let rec = null;
+            if (!r.error) { try { rec = await loadRecord(normalizeStudentId(rosterInput)); } catch (e) { setRosterError(SAVED_WORK_WORDS.unchanged); return; } }
             await applyRoster(r.roster, r.error);
             if (!r.error) {
               // A new student starts with the recommended courses for their level, not every course there is.
-              const id = normalizeStudentId(rosterInput);
-              const rec = await loadRecord(id);
               if (!rec.events.some((e) => e.type === 'courses_enabled')) {
                 const starter = makeCoursesEnabledEvent(recommendedCourseIds([makeCoursesEnabledEvent([], new Date().toISOString())], newLevel, newStartGrade || null), new Date().toISOString());
                 await saveRecord({ ...rec, events: [...rec.events, starter] });
@@ -17088,7 +17239,10 @@ function EduSphereScreens() {
                     <button type="button" onClick={async () => {
                       const r = mergeStudents(roster, st.id, mergeFrom);
                       if (!r.error) {
-                        const keep = await loadRecord(st.id); const gone = await loadRecord(mergeFrom);
+                        // Both records are read before the joined one is saved (pass OA, MF1): a read that fails stops the merge whole, the
+                        // roster untouched, since a fresh record in place of either would join to nothing and lose that student's work.
+                        let keep, gone;
+                        try { keep = await loadRecord(st.id); gone = await loadRecord(mergeFrom); } catch (e) { setMergeFrom(''); setSavedWorkNote(SAVED_WORK_WORDS.unchanged); return; }
                         await saveRecord({ ...keep, events: mergeEventLogs(keep.events, gone.events) });
                       }
                       await applyRoster(r.roster, r.error);
@@ -17119,7 +17273,8 @@ function EduSphereScreens() {
                 {/* Open report sits centered at the foot of the card at every width (2026-09-23, Mikey). */}
                 <div className="edu-student-open" data-tour={i === 0 ? 'report' : undefined}><Btn kind="secondary" disabled={busy} onClick={async () => {
                     setBusy(true);
-                    const rec = await withStarterCourses(await loadRecord(st.id));
+                    const rec = await recordForEducator(st.id);
+                    if (!rec) { setBusy(false); return; }
                     setEducatorRecord(rec);
                     setRecommendedIds(recommendedCourseIds(rec.events, st.level)); setSavedCourseIds(enabledCourseIds(rec.events).filter((id) => !recommendedCourseIds(rec.events, st.level).includes(id)));
                     setOpenSubjects([]); setShowAllCourses(false); setConfirmReset(false); setBusy(false); setScreen('educator-report');
@@ -17128,7 +17283,8 @@ function EduSphereScreens() {
                 {actionFor === st.id && itemsFor(st.id) && !itemsFor(st.id).stuck.length && itemsFor(st.id).writings > 0 && (
                   <ActionWritingPopup name={st.label} count={itemsFor(st.id).writings} busy={busy} step={actionTotal > 1 ? { at: Math.max(1, actionTotal - actionCount(itemsFor(st.id)) + 1), of: actionTotal } : null} onClose={() => setActionFor(null)} onReview={async () => {
                     setActionFor(null); setBusy(true);
-                    const rec = await withStarterCourses(await loadRecord(st.id));
+                    const rec = await recordForEducator(st.id);
+                    if (!rec) { setBusy(false); return; }
                     setEducatorRecord(rec);
                     setRecommendedIds(recommendedCourseIds(rec.events, st.level)); setSavedCourseIds(enabledCourseIds(rec.events).filter((id) => !recommendedCourseIds(rec.events, st.level).includes(id)));
                     setOpenSubjects([]); setShowAllCourses(false); setConfirmReset(false); setBusy(false); setScreen('educator-report');
@@ -17136,8 +17292,11 @@ function EduSphereScreens() {
                 )}
                 {actionFor === st.id && itemsFor(st.id) && itemsFor(st.id).stuck.length > 0 && (
                   <ActionItemPopup stuck={itemsFor(st.id).stuck} busy={busy} step={actionTotal > 1 ? { at: Math.max(1, actionTotal - actionCount(itemsFor(st.id)) + 1), of: actionTotal } : null} onClose={() => setActionFor(null)} onPush={async (moduleId) => {
-                    // One appended event: the review closes, the star and the memory checks stay (logic: makeMovedForwardEvent).
-                    const rec = await loadRecord(st.id); const next = { ...rec, events: [...rec.events, makeMovedForwardEvent(moduleId, new Date().toISOString())] }; await saveRecord(next);
+                    // One appended event: the review closes, the star and the memory checks stay (logic: makeMovedForwardEvent). The record
+                    // is read first, and a read that fails closes the pop-up with the plain line and saves nothing (pass OA, MF1: it had
+                    // saved a record of that one event over the student's whole log).
+                    let rec; try { rec = await loadRecord(st.id); } catch (e) { setActionFor(null); setSavedWorkNote(SAVED_WORK_WORDS.unchanged); return; }
+                    const next = { ...rec, events: [...rec.events, makeMovedForwardEvent(moduleId, new Date().toISOString())] }; await saveRecord(next);
                     const items = { stuck: actionStuckItems(next.events, st.label), writings: pendingWritings(next.events).length };
                     setActionItems((prev) => ({ ...prev, [st.id]: items })); if (!items.stuck.length && !items.writings) setActionFor(null);
                   }} />
@@ -17319,7 +17478,7 @@ function EduSphereScreens() {
             <button type="button" onClick={async () => {
               setBusy(true);
               const rows = [];
-              for (const st of roster.students.filter((x) => x.active)) { const rec = await withStarterCourses(await loadRecord(st.id)); rows.push({ id: st.id, label: st.label, events: rec.events || [] }); }
+              for (const st of roster.students.filter((x) => x.active)) { const rec = await recordForEducator(st.id); if (!rec) { setBusy(false); return; } rows.push({ id: st.id, label: st.label, events: rec.events || [] }); }
               setStoryRows(rows); setStoryView({}); setStoryExpanded({}); setOpenStoryId(null); setStoryLogFrom('classroom'); setBusy(false); setScreen('story-log');
             }} disabled={busy} style={{ ...linkBtn, fontSize: 15 }}>Story Log</button>
           </p>
@@ -17357,13 +17516,16 @@ function EduSphereScreens() {
     const courseRows = (row) => storyLogAvailable(row.events, storyFor, courseStoryFor, masteryStoryFor).longs.map((l) => ({ id: l.moduleId, title: longStoryFor(l.moduleId).title, course: getCourse(l.courseId).title, unlocked: l.unlocked, left: l.left, unit: l.unit, read: !!l.at, art: longStoryFor(l.moduleId).art }));
     const SHOW = 3;   // a long list shows three rows, then offers the rest
     const markRead = async (studentId, moduleId) => {
-      const rec = await loadRecord(studentId); const next = { ...rec, events: [...(rec.events || []), makeStoryReadEvent(moduleId, new Date().toISOString())] };
+      // Read first: a read that fails saves nothing and says so (pass OA, MF1), where a fresh record with this one event had been saved.
+      let rec; try { rec = await loadRecord(studentId); } catch (e) { setSavedWorkNote(SAVED_WORK_WORDS.unchanged); return; }
+      const next = { ...rec, events: [...(rec.events || []), makeStoryReadEvent(moduleId, new Date().toISOString())] };
       await saveRecord(next); changedSinceBackup.current = true;
       setStoryRows(storyRows.map((r) => (r.id === studentId ? { ...r, events: next.events } : r)));
     };
     return (
       <div style={{ ...page }}><PageChrome idleWarning={idleWarning} logoutIn={logoutIn} /><div className="edu-wrap" style={{ ...wrap }}>
         {tourPopup}
+        {savedWorkNote && <SavedWorkNote text={savedWorkNote} onDone={() => setSavedWorkNote('')} />}
         <div className="edu-no-print" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: '4px 0 12px' }}>
           <button type="button" onClick={() => { setOpenStoryId(null); setScreen(storyLogFrom === 'report' ? 'educator-report' : 'educator-pick'); }} style={{ ...linkBtn }}>{storyLogFrom === 'report' ? 'Back to report' : 'Back to Classroom'}</button>
           <button type="button" onClick={() => { if (typeof window !== 'undefined' && window.print) window.print(); }} style={{ ...linkBtn, fontSize: 13, color: C.muted }}>Print</button>
@@ -17607,7 +17769,8 @@ function EduSphereScreens() {
               <div style={{ marginTop: 8, textAlign: 'right' }}>
                 <button type="button" style={{ ...linkBtn }} onClick={async () => {
                   setBusy(true);
-                  const rec = await withStarterCourses(await loadRecord(r.id));
+                  const rec = await recordForEducator(r.id);
+                  if (!rec) { setBusy(false); return; }
                   setEducatorRecord(rec); setRecommendedIds(recommendedCourseIds(rec.events, st ? st.level : null)); setSavedCourseIds(enabledCourseIds(rec.events).filter((id) => !recommendedCourseIds(rec.events, st ? st.level : null).includes(id)));
                   setOpenSubjects([]); setShowAllCourses(false); setConfirmReset(false); setBusy(false); setScreen('educator-report');
                 }}>Open report</button>
@@ -17629,6 +17792,7 @@ function EduSphereScreens() {
           }} style={{ ...linkBtn, fontSize: 13, color: C.muted }}>Print weekly notes</button></p>
         </div>
         {tourPopup}
+        {savedWorkNote && <SavedWorkNote text={savedWorkNote} onDone={() => setSavedWorkNote('')} />}
       </div></div>
     );
   }
@@ -17717,7 +17881,7 @@ function EduSphereScreens() {
     const makeFile = async () => {
       const everything = await gatherEverything(roster);
       const at = new Date().toISOString();
-      const text = JSON.stringify(buildBackup({ ...everything, deviceName, recovery: educator ? educator.recovery : null }, at), null, 2);
+      const text = backupText(buildBackup({ ...everything, deviceName, recovery: educator ? educator.recovery : null }, at));
       return { at, name: backupFileName(deviceName, activeCount, at), text };
     };
     const markDone = async (at, note) => { setBackupAt(at); await saveBackupAt(at); setBackupNote(note); };
@@ -17779,7 +17943,10 @@ function EduSphereScreens() {
                   return;
                 }
               }
-              const f = await makeFile();
+              // A student whose saved work cannot be read stops the file (gatherEverything), and the note says no backup was made, where a
+              // file without that student had been saved and the backup marked done (pass OA, round one's code read, MF1).
+              const f = await makeFile().catch(() => null);
+              if (!f) { setBackupNote(SAVED_WORK_WORDS.noBackup); return; }
               const outcome = await downloadFile(f.name, f.text);
               if (outcome === 'canceled') setBackupNote('No file was saved.');
               else if (outcome) await markDone(f.at, 'Backup saved. Keep it somewhere safe, such as a shared folder or your email.');
@@ -17822,7 +17989,11 @@ function EduSphereScreens() {
                 const data = safeJson(await f.text());
                 const problem = checkBackup(data);
                 if (problem) { setRestoreNote(problem); return; }
-                const merged = mergeBackup(await gatherEverything(roster), data);
+                // What this device holds is read whole before anything is joined to it (pass OA, MF1): a student whose record cannot be
+                // read stops the restore with its own line, since the file's copy alone, saved over the real record, would lose newer work.
+                const here = await gatherEverything(roster).catch(() => null);
+                if (!here) { setRestoreNote(SAVED_WORK_WORDS.unchanged); e.target.value = ''; return; }
+                const merged = mergeBackup(here, data);
                 for (const r of merged.records) await saveRecord(r);
                 await saveRoster(merged.roster); await saveWonderReview(merged.wonderReview); await saveCovered(merged.covered);
                 setRoster(merged.roster); setWonderReview(merged.wonderReview); setCovered(merged.covered);
@@ -17917,7 +18088,7 @@ function EduSphereScreens() {
       setEducatorRecord(next);
       if (record && record.name === next.name) setRecord(next);
       const outcome = await saveRecord(next);
-      if (!outcome.saved) setSaveNote('That change could not be saved on this device. This happens only during incognito browsing or when browser storage is full.');
+      if (!outcome.saved) setSaveNote(SAVED_WORK_WORDS.changeNotSaved);
     };
     const setEnabled = (ids) => addToStudent(makeCoursesEnabledEvent(ids, new Date().toISOString()));
 

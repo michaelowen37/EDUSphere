@@ -22,7 +22,14 @@ for (const c of L.COURSES.filter((x) => EARLY.includes(x.grade))) {
       // skipped by its words). Since pass NM an example of what a question word asks about, "like the place the rabbit went", names
       // no real thing to see beside an idea (Questions about a story's line 11, a false hit round three's whole read of RULES-AUDIT found).
       const own = L.sayAlongParts(text).filter((x) => x.role === 'say').map((x) => x.sentence).join(' ');
-      const hits = [...own.matchAll(COMPARE)].map((x) => x[0]).filter((h) => !/^almost the same\b/i.test(h) && !/^like the (?:place|thing|time|animal) the\b/i.test(h));
+      // Since pass OA's fix round (fix engineer FA, round one's LO SC12): like after the one who likes is the verb, never a comparison
+      // ("Why does Anjali like the kite best?", "friends can like the same things"), as "I like it" is not: a bare like whose word
+      // before it is a person or a word that leads a verb (does, can, to, you, friends) is passed over, and so is one after a name in
+      // a sentence's middle. The comparisons keep their own words (just like, looks like, shaped like) and are read as before.
+      const VERB_BEFORE = /^(?:do|does|did|can|could|would|will|to|you|i|we|they|he|she|friends|people|children)$/i;
+      const liked = (m) => { if (!/^like\s/i.test(m[0])) return false; const before = own.slice(0, m.index).trimEnd(); const w = (/([A-Za-z']+)$/.exec(before) || [])[1] || '';
+        return VERB_BEFORE.test(w) || (/^[A-Z][a-z]+$/.test(w) && /[A-Za-z,]\s+[A-Za-z']+$/.test(before)); };
+      const hits = [...own.matchAll(COMPARE)].filter((m) => !liked(m)).map((x) => x[0]).filter((h) => !/^almost the same\b/i.test(h) && !/^like the (?:place|thing|time|animal) the\b/i.test(h));
       if (!hits.length) return;
       const pictured = c.readAloud ? steps.has(i) : steps.size > 0;
       rows.push({ grade: c.grade, course: c.title, module: m.title, id: m.id, line: i, hits, text, pictured });

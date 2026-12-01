@@ -109,6 +109,15 @@ step "3g/13 the planted-defect set builds, leaks nothing and scores as it must" 
 step "3h/13 the undo-alone tool proves itself" /tmp/edu_ua.txt && { run "the undo-alone tool's self-test" 60 node tools/undo-alone.mjs --selftest 2>&1 | tail -1 | tee /tmp/edu_ua.txt; grep -q " 0 failed" /tmp/edu_ua.txt || failed; }
 step "3i/13 the ripple read's manifest proves itself" /tmp/edu_rm.txt && { run "the ripple manifest's self-test" 60 node tools/ripple-manifest.mjs --selftest 2>&1 | tail -1 | tee /tmp/edu_rm.txt; grep -q " 0 failed" /tmp/edu_rm.txt || failed; }
 step "3j/13 the usage count by model proves itself" /tmp/edu_um.txt && { run "the usage count's self-test" 60 node tools/usage-by-model.mjs --selftest 2>&1 | tail -1 | tee /tmp/edu_um.txt; grep -q " 0 failed" /tmp/edu_um.txt || failed; }
+# The session's two hooks (.claude/settings.json, new in pass OA) prove themselves on made cases, since round one's code read of pass OA
+# (its MF5 and SC11): tools/scoreboard.mjs, the numbers a session is shown when it starts, held against counts worked out another way
+# and read on a made map, made standards files and made review marks; and tools/stop-check.sh, the Stop hook, run on made trees that
+# pass, do not parse, print FAIL or end on no summary, two trees side by side and a terminal with no input. Each runs under a limit
+# through run: 0.5 to 1.0 seconds and 4.3 to 7.2 seconds on the pass's two-CPU machine beside other agents' work, at loads of 2 to 4
+# (the fix round's measure), so each limit is 60 seconds, many times its time, as for 3e and 3f, since a limit is there to catch a hang
+# (pass KU's rule).
+step "3k/13 the scoreboard proves itself" /tmp/edu_sb.txt && { run "the scoreboard's self-test" 60 node tools/scoreboard.mjs --selftest 2>&1 | tail -1 | tee /tmp/edu_sb.txt; grep -q " 0 failed" /tmp/edu_sb.txt || failed; }
+step "3l/13 the Stop hook's check proves itself" /tmp/edu_sh.txt && { run "the Stop hook's self-test" 60 bash tools/stop-check.sh --selftest 2>&1 | tail -1 | tee /tmp/edu_sh.txt; grep -q " 0 failed" /tmp/edu_sh.txt || failed; }
 step "4/13 lesson lines and pictures" /tmp/edu_sc.txt && { node tests/scripts.test.mjs | tail -1 | tee /tmp/edu_sc.txt; grep -q " 0 failed" /tmp/edu_sc.txt || failed; }
 step "5/13 stories" /tmp/edu_st.txt && { node tests/stories.test.mjs | tail -1 | tee /tmp/edu_st.txt; grep -q " 0 failed" /tmp/edu_st.txt || failed; }
 step "5b/11 art ledger" /tmp/edu_le.txt && { node tests/ledger.test.mjs | tail -1 | tee /tmp/edu_le.txt; grep -q " 0 failed" /tmp/edu_le.txt || failed; }
@@ -155,8 +164,11 @@ step "13/13 standalone page keeps its data" /tmp/edu_site.txt && { run "the stan
 # 120-second limit was set from (the same search); its times are in docs/CHECK-TIMES.md from pass NQ on. Since pass NY its limit is 240:
 # round one's screen read's two checks and round two's (a quick Next during the cue's glide on the built page as a phone, and Next and
 # Go back in the claude.ai preview's page-tall frame, each with a browser of its own) took it to 129 seconds alone on the pass's
-# two-CPU machine, where it had taken 40, past the 120; 240 is about twice that time (run, above).
-step "13b/13 the scroll cue on a phone lesson" /tmp/edu_cue.txt && { run "the scroll cue" 240 node tests/e2e/scroll-cue.mjs 2>&1 | tail -1 | tee /tmp/edu_cue.txt; grep -q " 0 failed" /tmp/edu_cue.txt || failed; }
+# two-CPU machine, where it had taken 40, past the 120; 240 is about twice that time (run, above). Since pass OA (round one's code read,
+# its MF3) the quick Next's two plants, each a try of its own, took it to 174 and 175 seconds through the browser lock beside other
+# agents' work on the pass's two-CPU machine, where the test before them took 163 and 159 under the same load, past two thirds of 240,
+# so its limit is 350, about twice its time (run, above).
+step "13b/13 the scroll cue on a phone lesson" /tmp/edu_cue.txt && { run "the scroll cue" 350 node tests/e2e/scroll-cue.mjs 2>&1 | tail -1 | tee /tmp/edu_cue.txt; grep -q " 0 failed" /tmp/edu_cue.txt || failed; }
 # The quick look back and Action Items (tests/e2e/review-walk.mjs, a new check in pass LM): no record pass NQ found gives the time its
 # 240-second limit was set from (the same search); its times are in docs/CHECK-TIMES.md from pass NQ on.
 step "13c/13 the quick look back and Action Items, walked as a student and an educator" /tmp/edu_review.txt && { run "the quick look back" 240 node tests/e2e/review-walk.mjs 2>&1 | tail -1 | tee /tmp/edu_review.txt; grep -q " 0 failed" /tmp/edu_review.txt || failed; }
@@ -211,8 +223,10 @@ step "13i/13 the reading lists' Details, in both themes" /tmp/edu_books.txt && {
 # every bank at six seeds as a child sees it, each line's row at two sizes and the scroll cue at 320 by 568, and since its round two
 # every line with a painting again, with a stand-in painting in place: about 22 minutes beside another step (eighteen before the
 # paintings, eleven before pass MZ), so its limit is about twice that. Since pass NE (its two lessons and ten banks, the scroll cue's
-# room and the lone-word reads) about 26 minutes (1,539 seconds beside four readers, round two's code read), so 3,100 seconds.
-step "13j/13 every pre-K line and question on a short phone, in both themes" /tmp/edu_fold.txt && { run "the fold check" 3100 node tests/e2e/fold-check.mjs 2>&1 | tail -1 | tee /tmp/edu_fold.txt; grep -q " 0 failed" /tmp/edu_fold.txt || failed; }
+# room and the lone-word reads) about 26 minutes (1,539 seconds beside four readers, round two's code read), so 3,100 seconds. Since pass
+# OA (its eight lessons, and the Wonder cards' titles, voices and room since fix engineer FC) 2,473 seconds in the pass's last run, past
+# two thirds of 3,100, so 5,000 seconds, about twice its time (pass MT).
+step "13j/13 every pre-K line and question on a short phone, in both themes" /tmp/edu_fold.txt && { run "the fold check" 5000 node tests/e2e/fold-check.mjs 2>&1 | tail -1 | tee /tmp/edu_fold.txt; grep -q " 0 failed" /tmp/edu_fold.txt || failed; }
 # Every drawing a bank puts on an answer tile reads at its edge on the resting, right and wrong tiles of both themes (pass ND, EARMARKS
 # A89, the screen read), none waiting, every kind of drawing read since round one's code check: about three minutes alone, so its limit of
 # eight minutes is about twice its time beside another step. Since round three's screen read of pass NR its ink check (every tile's painted
@@ -274,6 +288,14 @@ step "13r/13 a question's printed words keep a hyphenated word whole" /tmp/edu_h
 # phone, by its drawn box, on every tile. It took 137 to 148 seconds run alone in pass NX, so its limit is 300, about twice its time (run,
 # above).
 step "13s/13 a print question's drawings: each word inside its outline and each picture at its size, in both themes" /tmp/edu_printdraw.txt && { run "the print drawings" 300 node tests/e2e/print-drawings.mjs 2>&1 | tail -1 | tee /tmp/edu_printdraw.txt; grep -q " 0 failed" /tmp/edu_printdraw.txt || failed; }
+# Each record kept in IndexedDB, moved once from localStorage, and the Home Screen note (pass OA, Mikey's answer to Q135 (a); engineer
+# S): the page's own storage script (tools/store-shim.mjs) keeps every record behind window.storage in IndexedDB, copies each old
+# localStorage record once, reads it back and only then removes it, leaves a host's own storage alone, and the Home Screen note shows
+# on an iPhone or iPad in Safari alone, to an educator, once. It took 71 seconds run alone in pass OA, so its limit was 180, about twice
+# its time beside another step (run, above); since pass OA's fix round (round one's code read, its MF1 and MF2: a failed read never
+# written over a record, the welcome screen when the saved work cannot be opened, the lock's wait) it holds 85 checks and took 129 to 141
+# seconds beside other agents' work (fix engineer FS), past two thirds of 180, so its limit is 300, about twice its time.
+step "13t/13 each record kept in IndexedDB, moved once from localStorage, and the Home Screen note" /tmp/edu_store.txt && { run "the storage move" 300 node tests/e2e/storage-move.mjs 2>&1 | tail -1 | tee /tmp/edu_store.txt; grep -q " 0 failed" /tmp/edu_store.txt || failed; }
 # The run's end (finish, above): a step stopped at its limit, or one past two thirds of it, is named again, then the verdict, and after it
 # the run's step times when CHECK_TIMES_FILE is set; the exit code is the verdict's, as before.
 finish || exit 1

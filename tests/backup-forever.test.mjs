@@ -33,5 +33,25 @@ for (const f of files) {
   ok(`${f}: restoring into today's classroom keeps the newer student fields`, !!kept && kept.pin === '1234' && kept.wonder === false && kept.order === 0 && both.roster.students.length === data.roster.students.length + 1);
   ok(`${f}: the certificate helpers accept a restored student with no certificate field`, Array.isArray(L.certificatesPending(both.roster.students.find((s) => s.id !== 'S-new'), ['K'])));
 }
+// Compact backups (pass OA, Mikey's answer to Q135 (a)): the screens write every backup with backupText, each top-level part compact on a
+// line of its own with no indent, where it was written with two-space indents. The fixture of November 30, 2026 is a file as the app
+// writes it now (buildBackup and backupText, from the November 12 fixture's classroom, with a recovery code), and it restores above with
+// every other fixture. Here: it is in that form, the app's name, then the code, then the code's note, each first in the file, so the
+// note's "type the code above" stays true (near misses: the same data indented, or all on one line, are caught); each fixture written
+// either way reads back as the very same data through safeJson, the reader the screens restore with; and the compact file and the
+// indented file of one classroom restore to the same students, records and settings.
+{ const compactFile = files.find((f) => /compact/.test(f)); const text = compactFile ? readFileSync(`tests/fixtures/${compactFile}`, 'utf8') : '';
+  const data = L.safeJson(text) || {};
+  const compactForm = (t) => { const ls = t.split('\n').filter(Boolean); const d = L.safeJson(t) || {};
+    return ls.length === Object.keys(d).length && ls.every((l) => !/^\s/.test(l)) && /^\{"app":/.test(ls[0]) && /^"recovery":"[\d-]+",$/.test(ls[1] || '') && /^"recoveryNote":"RECOVERY CODE\./.test(ls[2] || ''); };
+  ok(`${compactFile}: written as the app writes a backup now, no indent and one part a line, the app's name, then the recovery code, then its note`, !!compactFile && compactForm(text) && text === L.backupText(data));
+  ok('near misses: the same file indented, or written all on one line where the code no longer sits above its note, is caught', !compactForm(JSON.stringify(data, null, 2)) && !compactForm(JSON.stringify(data)));
+  for (const f of files) { const d = JSON.parse(readFileSync(`tests/fixtures/${f}`, 'utf8'));
+    ok(`${f}: written compact or indented, it reads back as the very same data through the screens' reader (safeJson)`, JSON.stringify(L.safeJson(L.backupText(d))) === JSON.stringify(L.safeJson(JSON.stringify(d, null, 2))) && JSON.stringify(L.safeJson(L.backupText(d))) === JSON.stringify(d)); }
+  const fresh = () => ({ roster: L.emptyRoster(), records: [], wonderReview: L.emptyWonderReview(), covered: L.emptyCoveredSkills() });
+  const indented = L.safeJson(readFileSync('tests/fixtures/backup-v1-2026-11-12.json', 'utf8'));
+  ok('the compact file and the indented file of one classroom restore to the same students, records and settings', JSON.stringify(L.mergeBackup(fresh(), indented)) === JSON.stringify(L.mergeBackup(fresh(), data)));
+  const sizes = files.map((f) => { const d = JSON.parse(readFileSync(`tests/fixtures/${f}`, 'utf8')); return [JSON.stringify(d, null, 2).length, L.backupText(d).length]; });
+  ok(`every fixture written compact is smaller than written indented (${sizes.map(([a, b]) => `${a} to ${b} bytes`).join(', ')})`, sizes.every(([a, b]) => b < a)); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

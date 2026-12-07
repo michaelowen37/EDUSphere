@@ -78,7 +78,10 @@ const seedsOf = (g) => (/^p[34]-(?:turn|rect)-/.test(g) ? [...new Set([...Array.
 // Since pass NR every floor is the count its run of 6:08 AM on November 17 read alone, after round three's fixes (its four lessons, 52 lines
 // and 20 banks: 1,429 lines and 562 banks; the cue on 43 lines in the light theme and 44 in the dark; 6,990 sentences lit; the kept spans
 // still 234 and 112 paintings), raised when round three's ripple read found them still pass NP's.
-const FLOORS = { lines: 1429, banks: 562, cue: { light: 43, dark: 44 }, paintings: 112, whole: 234, lit: 6990 };
+// Since pass OB every floor is the count its run of 3:24 PM on December 1 read alone on the final content (two passes of lessons since
+// pass NR, eight in pass OA and nine in pass OB: 1,692 lines and 647 banks; the cue on 60 lines in the light theme and 62 in the dark;
+// 8,538 sentences lit; 137 paintings; the kept spans still 234), raised by the lead, since they had stood at pass NR's counts.
+const FLOORS = { lines: 1692, banks: 647, cue: { light: 60, dark: 62 }, paintings: 137, whole: 234, lit: 8538 };
 // EARMARKS A82 decided (pass NC, round one's screen check): at 320 by 568 no pre-K lesson line ends on one lone word (25 of the 69 lines
 // past six lines did, where a browser balances nothing), a line past six lines wrapping pretty (LessonWords in ui.jsx). A line that
 // must end alone is named here by lesson and line with the reason; a wait for a line that no longer ends alone fails.
@@ -420,7 +423,11 @@ const PARTS = ONLY.length ? ONLY : ['wonder', 'titles', 'voices'];
 // room: 0 since the read of pass OA's last words: fix writer FW's second round shortened w-early-job-feels-too-big's third voice, the one
 // card whose words reached the cue's room, so no card keeps room today and the room's plant runs only once one does (the lesson lines' own
 // room, the same keepCueRoom, is planted and caught in tests/e2e/cue-words.mjs).
-const WONDER_FLOORS = { questions: 156, cards: 780, cue: { light: 256, dark: 256 }, room: 0, titles: 137, swept: 5, voices: 3744, voiceScreens: 936 };
+// Since pass OB, the counts of its run of 3:24 PM on December 1 on the final content: 165 early questions, 825 pre-reader cards a theme,
+// the cue on 292 of them in each theme and room kept on 1 (round two's read of the stories, Wonder questions, pictures and screens found
+// one card keeping room again with the floor still 0, so its plant ran and was caught; the floor now holds it); 146 pre-K practice
+// titles, 5 swept; 3,960 reader voices on 990 screens a theme.
+const WONDER_FLOORS = { questions: 165, cards: 825, cue: { light: 292, dark: 292 }, room: 1, titles: 146, swept: 5, voices: 3960, voiceScreens: 990 };
 // FOLD_WONDER_IDS=<question ids> reads only those questions in the wonder part, for undo-alone's quick proofs; the part's floors hold
 // only when every early question is read.
 const WONDER_IDS = (process.env.FOLD_WONDER_IDS || '').split(',').map((x) => x.trim()).filter(Boolean);

@@ -21,8 +21,11 @@ import { COURSES, generateQuestion, describeChoice } from '../src/logic.mjs';
 // Words that make a short closing sentence a real question rather than a fragment. A closing sentence of four words or
 // fewer with none of these ("The model?", "Purpose?", "Chance of shaded?") is flagged.
 const VERBS = /\b(is|are|was|were|be|been|am|do|does|did|can|could|will|would|should|shall|may|might|must|has|have|had|go|goes|come|comes|mean|means|make|makes|take|takes|show|shows|happen|happens|need|needs|say|says|get|gets|see|sees|know|knows|live|lives|grow|grows|fit|fits|win|wins|left|cost|costs|weigh|weighs|feel|feels|look|looks|work|works|tell|tells|belong|belongs|start|starts|end|ends|matter|matters)\b/i;
-// A closing word that leaves the question hanging ("The cone holds?", "Famished means?", "Change one, and?").
-const TRAILING = /(\b(and|or|holds|becomes|means|equals)\?$)|(\b(the|a|an)\?$)/;
+// A closing word that leaves the question hanging ("The cone holds?", "Famished means?", "Change one, and?"). Since pass OD's merge (the
+// lead) a question that asks what a thing means, "Which words tell what it means?", is whole: means closes a clause that begins with
+// what, as pass OD's pre-K 3 and pre-K 4 lessons on sharing what we wrote ask it (IV.B.3), and only a means with no what two words
+// before it hangs.
+const TRAILING = /(\b(and|or|holds|becomes|equals)\?$)|((?<!\bwhat \w+ )\bmeans\?$)|(\b(the|a|an)\?$)/;
 // Prompts that begin by asking the student to do something need no question mark.
 const IMPERATIVE = /^(tap|draw|put|find|choose|pick|trace|say|count|listen|look|drag|match|sort|write|type|order|show|make|color|circle|move|fill|point|name|give|tell|read|spell|clap|hear|copy|connect|join|build|place|use|follow|help|ask|explain|describe|compare|solve|round|add|subtract|multiply|divide|estimate|measure|plot|graph|label|mark|select|press|hold|turn|start|finish|complete|check|think|guess|find|keep|set|try|play|sing|step|walk|jump|stomp|factor|simplify|evaluate|expand)\b/i;
 // Plural words after a lone 1 that are not plural nouns ("1 is", "1 plus", "1 times").

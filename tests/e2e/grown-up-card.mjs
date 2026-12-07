@@ -230,7 +230,9 @@ for (const theme of ['light', 'dark']) {
     { const want2 = ellsIn(s.feedback); const got = s.ells.map((e) => e.t); if (want2.length) ellReasons += 1; if (JSON.stringify(got) !== JSON.stringify(want2) || s.ells.some((e) => !e.serif)) faults.ells.push({ where, step: 'reason', want: want2, got: s.ells }); }
     if (s.card) faults.together.push({ where, step: 'after a wrong tap' });
   }
-  ok(`${theme}: before Ready each of the ${banks.length} banks shows the grown-up's card with its words and no answers or Check answer, at seeds 1 and 2 (Q91 (a); Q96 (a); Q98 (a); since pass NS, Q122 (a), Print tells us something's what this print tells us)`, faults.before.length === 0 && banks.length === 67, faults.before.slice(0, 3));
+  // 68 banks since pass OD, Draw and write about a story's p4-daws-letter added (its pin after Ready below was raised then and this one
+  // missed, so the browser run on the pass's frozen copy failed here, in both themes, with no fault in the banks).
+  ok(`${theme}: before Ready each of the ${banks.length} banks shows the grown-up's card with its words and no answers or Check answer, at seeds 1 and 2 (Q91 (a); Q96 (a); Q98 (a); since pass NS, Q122 (a), Print tells us something's what this print tells us)`, faults.before.length === 0 && banks.length === 68, faults.before.slice(0, 3));
   ok(`${theme}: in the kinds whose picture or letter hides (${hidden} questions), the card stands alone before Ready and with the words again, and after Ready the picture and the question show with no setup line but the two kinds' own (Q97 (a); Q98 (a))`, faults.alone.length === 0 && hidden === 2 * L.GROWN_UP_CARD_HIDES.size && hidden === 2 * 31, faults.alone.slice(0, 3));
   ok(`${theme}: Ready shows the answers under the same print, with Show the words again, and no word the card added prints beside them`, faults.after.length === 0, faults.after.slice(0, 3));
   ok(`${theme}: a which-sound card lists its sounds in the buttons' order, and since pass NS the print card its answers, and their buttons show their numbers, never a sound or an answer`, faults.numbers.length === 0, faults.numbers.slice(0, 3));
@@ -280,7 +282,7 @@ for (const theme of ['light', 'dark']) {
   await page.close();
 }
 // Check answer above the fold after Ready (pass NI's round one screen read): on a 375 by 667 phone, in both themes, as a child the educator
-// added sees the question (no Walkthrough Mode tab), every one of the banks on the list (44 in pass NI, 58 in pass NK, 66 in pass NL, 67 since pass NS) at seeds 1 to 6 is shown with no voice, Ready is tapped, and
+// added sees the question (no Walkthrough Mode tab), every one of the banks on the list (44 in pass NI, 58 in pass NK, 66 in pass NL, 67 in pass NS, 68 since pass OD, with Draw and write about a story's letter) at seeds 1 to 6 is shown with no voice, Ready is tapped, and
 // Check answer must end above the fold, its bottom read with the test page's own margin taken off (the fold check reads the same with a
 // voice). Near miss: Show the words again put back between the answers and Check answer, where round one had it, on Write it by its
 // sounds' word kind at seed 2, caught.
@@ -319,7 +321,7 @@ for (const theme of ['light', 'dark']) {
     }
   }
   ok(`${theme}: after Ready, Check answer ends above a 375 by 667 phone's fold on all ${banks.length} banks at seeds 1 to 6, read as a child sees them (${read} questions, the lowest ending at ${highest}; Show the words again at the foot of the question's card, where round one had it, planted on the word kind, caught at ${planted})`,
-    child && read === 6 * banks.length && banks.length === 67 && under.length === 0 && planted !== null && planted > 667, { child, under: under.slice(0, 4), planted });
+    child && read === 6 * banks.length && banks.length === 68 && under.length === 0 && planted !== null && planted > 667, { child, under: under.slice(0, 4), planted });
   await page.close();
 }
 // A 320 by 568 phone (since round one's reads, pass NG): wherever Ready sits below the fold the scroll cue shows and a tap on it brings

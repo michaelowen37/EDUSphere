@@ -274,13 +274,17 @@ step "13o/13 a browser too old for the app sees a note, and the page uses nothin
 step "13p/13 a student signed out after fifteen quiet minutes" /tmp/edu_idle.txt && { run "the idle sign-out" 240 node tests/e2e/idle-signout.mjs 2>&1 | tail -1 | tee /tmp/edu_idle.txt; grep -q " 0 failed" /tmp/edu_idle.txt || failed; }
 # A lesson's look, screen by screen (tools/lesson-look.mjs, pass NQ, EARMARKS L26): its self-test pictures one pre-K lesson's lines and
 # two seeds of its banks at one size and theme from the page step 10 built, none blank and every one in its index. It took about
-# 30 seconds run alone in pass NQ, so its limit is 60, about twice its time (run, above).
-step "13q/13 a lesson's look proves itself, screen by screen" /tmp/edu_look.txt && { run "a lesson's look" 60 node tools/lesson-look.mjs --selftest 2>&1 | tail -1 | tee /tmp/edu_look.txt; grep -q " 0 failed" /tmp/edu_look.txt || failed; }
+# 30 seconds run alone in pass NQ, so its limit was 60, about twice its time (run, above); since pass OB its planted walk, the open door
+# with a color it is not handed, through two lessons with their lines and questions, took it to about 40 seconds, two thirds of 60,
+# so its limit is 90 (pass OB's Loosened bullet).
+step "13q/13 a lesson's look proves itself, screen by screen" /tmp/edu_look.txt && { run "a lesson's look" 90 node tools/lesson-look.mjs --selftest 2>&1 | tail -1 | tee /tmp/edu_look.txt; grep -q " 0 failed" /tmp/edu_look.txt || failed; }
 # A question's printed words keep a hyphenated word whole (pass NV, round one's screen read: "Do you need a grown- / up to say kind
 # words to a sad friend?" at 320 to 364 pixels, and 33 pre-K prompts somewhere from 320 to 440): every pre-K prompt with a hyphenated
 # word, shown through the app's own screen at every 8 pixels from 320 to 440 in both themes, with its plain text planted. It took about
-# 150 seconds run alone in pass NV, so its limit is 300, about twice its time (run, above).
-step "13r/13 a question's printed words keep a hyphenated word whole" /tmp/edu_hyph.txt && { run "the question's hyphenated words" 300 node tests/e2e/prompt-hyphens.mjs 2>&1 | tail -1 | tee /tmp/edu_hyph.txt; grep -q " 0 failed" /tmp/edu_hyph.txt || failed; }
+# 150 seconds run alone in pass NV, so its limit was 300, about twice its time (run, above); it grew with the pre-K prompts it reads
+# (151 to 204 seconds over the eight runs docs/CHECK-TIMES.md records), and pass OD's run took 204, past two thirds of 300, so since then
+# its limit is 420, about twice that (pass OD's Loosened bullet).
+step "13r/13 a question's printed words keep a hyphenated word whole" /tmp/edu_hyph.txt && { run "the question's hyphenated words" 420 node tests/e2e/prompt-hyphens.mjs 2>&1 | tail -1 | tee /tmp/edu_hyph.txt; grep -q " 0 failed" /tmp/edu_hyph.txt || failed; }
 # A print question's drawings, read in the page (pass NX, EARMARKS L35), where the rules test's part 55 holds copies (its table of each
 # word's room, and choiceFace's source text): each word a drawing prints inside the room its outline closes around it, on the first tile
 # that shows each drawing with words at each size (84 and 69 pixels) and in each theme, on every lesson line and every question's and
@@ -294,8 +298,11 @@ step "13s/13 a print question's drawings: each word inside its outline and each 
 # on an iPhone or iPad in Safari alone, to an educator, once. It took 71 seconds run alone in pass OA, so its limit was 180, about twice
 # its time beside another step (run, above); since pass OA's fix round (round one's code read, its MF1 and MF2: a failed read never
 # written over a record, the welcome screen when the saved work cannot be opened, the lock's wait) it holds 85 checks and took 129 to 141
-# seconds beside other agents' work (fix engineer FS), past two thirds of 180, so its limit is 300, about twice its time.
-step "13t/13 each record kept in IndexedDB, moved once from localStorage, and the Home Screen note" /tmp/edu_store.txt && { run "the storage move" 300 node tests/e2e/storage-move.mjs 2>&1 | tail -1 | tee /tmp/edu_store.txt; grep -q " 0 failed" /tmp/edu_store.txt || failed; }
+# seconds beside other agents' work (fix engineer FS), past two thirds of 180, so its limit is 300, about twice its time. Since pass OB
+# (Mikey's answer to Q136 (a); engineer S) it holds the Mac's Dock note too, shown on a Mac in Safari alone, with its near misses and its
+# measures at 320 by 568 and 1280 by 800 in both themes: 99 checks, 245 and 271 seconds in two runs alone beside other agents' work, past
+# two thirds of 300, so its limit is 480, near twice its time.
+step "13t/13 each record kept in IndexedDB, moved once from localStorage, and the Home Screen note" /tmp/edu_store.txt && { run "the storage move" 480 node tests/e2e/storage-move.mjs 2>&1 | tail -1 | tee /tmp/edu_store.txt; grep -q " 0 failed" /tmp/edu_store.txt || failed; }
 # The run's end (finish, above): a step stopped at its limit, or one past two thirds of it, is named again, then the verdict, and after it
 # the run's step times when CHECK_TIMES_FILE is set; the exit code is the verdict's, as before.
 finish || exit 1

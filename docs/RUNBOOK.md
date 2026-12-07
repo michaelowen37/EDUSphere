@@ -57,7 +57,11 @@ student's record lives on that device. That means:
   Phase 0 keeps no copy anywhere else. Say so plainly when you sell it. Safari erases
   a site's saved work after seven days of Safari use without a visit (WebKit, March
   2020), so on an iPhone or iPad the app is best opened from the Home Screen, which
-  keeps its own storage and its own count of days; the restore from the last backup
+  keeps its own storage and its own count of days, and on a Mac with macOS Sonoma or
+  later from the Dock (File, then Add to Dock), which keeps its own storage. No source
+  read says a Dock app keeps its own count of days, so keep backing up there (on
+  December 1, 2026, Mikey made a backup inside a Dock app on his Mac, deleted a student
+  and restored it from that backup, EARMARKS A225). The restore from the last backup
   file brings a classroom back.
 - Since pass OA each record lives in the browser's IndexedDB, moved there once from
   localStorage (tools/store-shim.mjs). A build from before pass OA opened at the same

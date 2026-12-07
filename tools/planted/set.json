@@ -622,8 +622,8 @@
             },
             {
               "file": "src/logic.mjs",
-              "find": "'Waiting for a turn can feel hard, and that is okay. A slow breath helps you feel calm, counting",
-              "replace": "'Waiting can drive you up the wall, and that is okay. A slow breath helps you feel calm, counting"
+              "find": "'Waiting for a turn can feel hard, and that is okay. What can you do while your friend has a turn and you wait? A slow breath",
+              "replace": "'Waiting can drive you up the wall, and that is okay. What can you do while your friend has a turn and you wait? A slow breath"
             }
           ],
           "catch": [
@@ -644,8 +644,8 @@
             },
             {
               "file": "src/logic.mjs",
-              "find": "'Waiting for a turn can feel hard, and that is okay. A slow breath helps you feel calm, counting",
-              "replace": "'Waiting can drive you bananas, and that is okay. A slow breath helps you feel calm, counting"
+              "find": "'Waiting for a turn can feel hard, and that is okay. What can you do while your friend has a turn and you wait? A slow breath",
+              "replace": "'Waiting can drive you bananas, and that is okay. What can you do while your friend has a turn and you wait? A slow breath"
             }
           ],
           "catch": [

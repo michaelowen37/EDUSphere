@@ -481,13 +481,26 @@ for (const [, cs, id] of LONG_ENTRIES) {
 // for a young child came back in ten of the twelve passes from MA to ML, and only the pre-K 3 experiments were tested). The
 // experiments' choking list (the AAP's, and the CPSC small-parts cylinder), with acorns, seeds, hard candy, cherry tomatoes, hot dogs,
 // gum, magnets and batteries added, is read in every pre-K module story and long story and in every picture row of a pre-K lesson,
-// story or coloring page; a coat's buttons are clothing, not a button. A hit passes only when SAFETY_READ lists it with the
+// story or coloring page; a button-up shirt is clothing, not a button (a coat's buttons are read as buttons, and a story that names one
+// lists its scene; pass OD's records read: the old words said a coat's buttons passed, and the read passes only a button-up shirt). A hit passes only when SAFETY_READ lists it with the
 // reason it is safe in that scene, and an entry nothing hits any more leaves the list. Since pass NI's round two (the final read: a
 // marker's cap, on healthychildren.org's choking list, was held by the story brief alone) a pen's or a marker's cap is read too ("a
 // marker cap", "a plain marker with its cap on"), one item, 'pen or marker cap'.
+// Since pass OD (engineer C, EARMARKS A223; round one's story read of pass OB found the list held none of the AAP's foods), every food the
+// American Academy of Pediatrics lists as a choking hazard for young children is read too, from healthychildren.org's Choking Prevention
+// page (read December 6, 2026; last updated 2/27/2026), which says "Keep high-risk foods from children until 4 years of age or older,
+// depending on each child's development and maturity level." Its list, word for word: "Hot dogs", "Hard, gooey, or sticky candy",
+// "Chewing gum", "Nuts and seeds (especially sunflower seeds)", "Whole grapes", "Raw vegetables, such as carrot sticks", "Raw fruit chunks,
+// such as apple pieces", "Popcorn", "Thick chunks of peanut butter or other nut butters (be sure to spread thinly instead)",
+// "Marshmallows", "Meat sticks or sausages", "Chunks of meat" and "Chunks of cheese or string cheese". The CPSC's small parts pages name no
+// food. Each is read by its plain word, wider than the page's phrase, so a scene is read whatever form the food takes: any candy, a carrot
+// and raw vegetables, an apple (never apple-green, a color) and fruit chunks, peanut and nut butter, marshmallows, meat, meatballs, meat
+// sticks and sausages, and cheese and string cheese (hot dogs, gum, nuts, seeds, grapes and popcorn were read already). Near misses, each
+// through the same reading: a sentence naming each new food caught, each read as its own item; an apple-green sweatshirt, birthday
+// candles and a button-up shirt passed.
 { const { readFileSync } = await import('node:fs');
-  const CHOKE = /\b(coins?|pennies|penny|buttons?(?![-\w])|corks?|pebbles?|marbles?|beads?|raisins?|grapes?|popcorn|peanuts?|nuts?|balloons?|small toys?|acorns?|seeds?|hard cand(?:y|ies)|cherry tomato(?:es)?|hot dogs?|chewing gum|gum|magnets?|batter(?:y|ies)|(?:pen|marker)s? (?:with (?:its|the|a) )?caps?)\b/gi;
-  const item = (w) => { const x = w.toLowerCase(); return /\bcaps?$/.test(x) ? 'pen or marker cap' : x.startsWith('batter') ? 'battery' : x === 'pennies' ? 'penny' : x.replace(/s$/, ''); };
+  const CHOKE = /\b(coins?|pennies|penny|buttons?(?![-\w])|corks?|pebbles?|marbles?|beads?|raisins?|grapes?|popcorn|(?:peanut|nut) butters?|peanuts?|nuts?|balloons?|small toys?|acorns?|seeds?|cand(?:y|ies)|cherry tomato(?:es)?|hot dogs?|chewing gum|gum|magnets?|batter(?:y|ies)|(?:pen|marker)s? (?:with (?:its|the|a) )?caps?|carrots?|raw vegetables?|apples?(?![-\w])|(?:raw )?fruit chunks?|marshmallows?|meat sticks?|meatballs?|meat|sausages?|string cheese|cheese)\b/gi;
+  const item = (w) => { const x = w.toLowerCase(); return /\bcaps?$/.test(x) ? 'pen or marker cap' : x.startsWith('batter') ? 'battery' : x === 'pennies' ? 'penny' : /ies$/.test(x) ? x.replace(/ies$/, 'y') : x.replace(/s$/, ''); };
   const SAFETY_READ = {
     'patterns bead': 'big beads for stringing a necklace, said big in the words and asked big in the pictures, a pre-K classroom material; Mom is there at the end',
     'a-and-b acorn': 'pointed at on the ground under the oak, never picked up; its picture asks for the acorn on the ground, not in his hand, his grandma beside him',
@@ -497,13 +510,48 @@ for (const [, cs, id] of LONG_ENTRIES) {
     'circle-and-square small toy': 'a small toy ramp on the floor, far too big to swallow',
     'draw-the-shapes button': 'a button on a table, painted from above as a round shape found at home, never handled',
     'first-marks balloon': 'a balloon drawn on paper, the page a child colors',
+    // Pass OB (engineer A): the two lessons on taking care of our things teach putting a marker's cap back on when you are done, and
+    // their coloring pages draw a marker whole with its cap on, never a loose cap.
+    'clean-up-time pen or marker cap': 'a plain marker lying whole beside the paper with its cap on (coloring page D332), never a loose cap; the lesson teaches putting the cap back on when you are done, with a grown-up near; marker caps are on healthychildren.org\'s choking list (pass OB, engineer A)',
+    'take-care-of-things pen or marker cap': 'a plain marker lying whole on the art table with its cap on (coloring page D335), never a loose cap; the lesson teaches putting the cap back on so it does not dry out; marker caps are on healthychildren.org\'s choking list (pass OB, engineer A)',
     'write-your-name pen or marker cap': 'a plain marker lying whole on the table with its cap on, beside the lunch bag a grown-up wrote on (S4141 and coloring page D302), never a loose cap; marker caps are on healthychildren.org\'s choking list (pass NI, the story check)',
+    // Pass OD (engineer E4): Make our writing better's steps to plant a seed, a classroom activity with the teacher, the seed going into a pot
+    // of soil and never into a mouth or a hand alone; its painting shows a seed only as a small picture drawn on the class's big paper, and
+    // its coloring page draws none.
+    'fix-our-writing seed': 'a seed drawn as a small picture on the class\'s big paper (P231), beside the pot of soil and the watering can of the class\'s steps to plant a seed, never a loose seed in a child\'s reach; seeds are on the choking list (pass OD, engineer E4)',
     // A pre-K lesson's own lines, read since round two's code check (pass MM).
     'lesson:four-feelings balloon': 'a whole balloon floating away into the sky, out of reach, the reason a child feels sad',
     'lesson:a-and-b acorn': 'a word that starts with A, said and shown as a word, never an acorn in a child\'s hand',
     'lesson:match-the-things balloon': 'a whole balloon on its string, drawn beside a ball to be told apart',
+    'lesson:fix-our-writing seed': 'the class\'s steps to plant a seed with its teacher (lines 2, 3 and 5 and the paragraph, which say with our teacher), the seed put in a pot of soil and watered, never eaten or held alone, and the seed drawn alone only as the step\'s picture; seeds are on the choking list (pass OD, engineer E4)',
     'lesson:patterns bead': 'big beads on a string, said big since pass MM wherever the lesson shows beads or asks a child to string them (the paragraph, line 9 and its painting P117; line 7 names beads among the patterns around us and shows shapes), a pre-K classroom material',
     'lesson:draw-the-shapes button': 'a button named for its round shape, a thing to find and look at, never handled',
+    // Pass OD (engineer C, EARMARKS A223): the AAP's foods, each scene read whole. No pre-K child eats one: an apple is held, counted,
+    // sorted, colored or named for its first sound, a carrot is held out to a goat, the cheese is melted on a slice of pizza, and the only
+    // apples eaten are a story's fox's and a story's frog's, and a pretend one. A pre-K 4 scene is one for children of four and five, the
+    // AAP's own line being 4 years of age or older, depending on the child; each pre-K 3 scene keeps every listed food out of a child's mouth.
+    'a-and-b apple': 'a whole apple from the fruit bowl, held up high by a three-year-old to say its name, never bitten, Grandma with him (the story, S1405) and drawn whole on the grass beside a ball and a teddy bear (D41); the AAP lists raw fruit chunks, such as apple pieces (pass OD)',
+    'lesson:a-and-b apple': 'the word apple, said for its first letter, A; no apple is eaten (pass OD)',
+    'a-e-and-i apple': 'a whole red apple a four-year-old carries in both hands into a pillow igloo for its first sound, never bitten, Grandpa beside her (the story, S4146, S4147, D303); three rows say no apple is in view (pass OD)',
+    'lesson:a-e-and-i apple': 'the word apple, said for its first sound; no apple is eaten (pass OD)',
+    'tell-it-again apple': 'a fox in the story Mom reads eats an apple, no child, and the coloring page shows only its core on the grass beside the fox (D317) (pass OD)',
+    'lesson:tell-it-again apple': 'a fox in a told story eats an apple, the first thing it does; no child eats one (pass OD)',
+    'listen-and-point-pk3 apple': 'apple trees in a walled apple garden and apples fallen in the grass, never picked up or eaten, Mike lifting only his ball with Georgette kneeling beside him (the mastery story, CS640, CS641) (pass OD)',
+    'red-and-blue apple': 'a ripe red apple painted whole beside a red toy fire truck for its color (P88), no child (pass OD)',
+    'lesson:red-and-blue apple': 'many apples are red, a color fact; no apple is eaten (pass OD)',
+    'like-and-can-do apple': 'a whole apple on a plate beside a banana and a block tower, no child (D325); the AAP lists raw fruit chunks, and how a grown-up serves an apple is theirs (pass OD)',
+    'lesson:like-and-can-do apple': 'Wesley\'s favorite fruit, named and never shown eaten, beside Gemma\'s banana (pass OD)',
+    'act-it-out apple': 'a frog sitting beside a whole apple on a coloring page (D315), no child (pass OD)',
+    'lesson:act-it-out apple': 'a frog in a story eats an apple, and the child acts it out with a pretend apple, no real one, a grown-up there (line 10) (pass OD)',
+    'lesson:play-with-a-plan apple': 'apples sold and bought in pretend store play, never eaten (pass OD)',
+    'big-letters apple': 'one whole apple on the porch steps beside a plate of cookies, no child (D67) (pass OD)',
+    'lesson:big-letters apple': 'the word apple, said for its first letter, A; no apple is eaten (pass OD)',
+    'more-or-fewer apple': 'whole apples in two baskets on a kitchen table, five and two, to count, no child (D33) (pass OD)',
+    'more-learning-words apple': 'a few whole apples beside a picnic basket, a child of pre-K 4 holding up a cup (D262), none bitten or cut into chunks; the AAP\'s line is 4 years of age or older, depending on the child (pass OD)',
+    'not-the-same apple': 'whole apples in a row and in bowls on a kitchen counter, looked at and sorted by color and size with Dad, never eaten (the story, S149, S150, S1406, S1408, S3861, D42, P99) (pass OD)',
+    'lesson:not-the-same apple': 'one red apple in a bowl of green apples, told apart by color, never eaten (pass OD)',
+    'two-ideas-more carrot': 'a whole carrot a child holds out to a goat at a petting farm, the goat eating it and no child, the farmer beside her (the story, S3959 to S3962, D257) (pass OD)',
+    'triangles-too cheese': 'cheese melted on a slice of pizza, a topping, not the chunks of cheese or string cheese the AAP lists (S1393, P15) (pass OD)',
   };
   const PREK = new Set(['PK3', 'PK4']); const courseOf = (id) => L.COURSES.find((c) => c.id === id || c.modules.some((m) => m.id === id));
   const hits = new Map(); let stories = 0; let rows = 0;
@@ -518,8 +566,18 @@ for (const [, cs, id] of LONG_ENTRIES) {
     if (!c || !PREK.has(c.grade)) continue; rows += 1; note(subject, `${m[3]} ${m[4]}`, `${m[1]}`); }
   const unread = [...hits.entries()].filter(([k]) => !SAFETY_READ[k]).map(([k, where]) => `${k} (${where})`);
   const stale = Object.keys(SAFETY_READ).filter((k) => !hits.has(k));
-  ok(`no pre-K story, lesson or picture puts a choking hazard within reach unless its scene was read and its reason listed (${stories} stories, ${lessons} lessons, ${rows} picture rows, ${hits.size} hits read)`, stories >= 50 && lessons >= 45 && rows >= 300 && unread.length === 0 && stale.length === 0,
-    `unread: ${unread.join(', ')}; listed but no longer there: ${stale.join(', ')}`); }
+  // Pass OD's near misses (engineer C): a sentence for each food the AAP's page lists that the list did not read before, each read as its
+  // own item (so a story with one would be unread until its scene is read), and three that must pass: a color, candles and a button-up shirt.
+  // Since pass OD's round one (R1-C SC6) a plural in -ies, two candies, read as its item, candy (the item change from -ies to y had no
+  // sentence of its own, so undone alone it survived).
+  const readItems = (t) => [...String(t).matchAll(CHOKE)].map((m) => item(m[0]));
+  const OD_FOODS = [['Pip ate a piece of gooey candy.', 'candy'], ['Mom cut carrot sticks for snack.', 'carrot'], ['Raw vegetables sat on a plate.', 'raw vegetable'], ['He ate apple pieces.', 'apple'],
+    ['She ate raw fruit chunks.', 'raw fruit chunk'], ['a thick spoon of peanut butter', 'peanut butter'], ['a jar of nut butter', 'nut butter'], ['They toasted marshmallows.', 'marshmallow'], ['a meat stick in his bag', 'meat stick'],
+    ['two meatballs on a plate', 'meatball'], ['chunks of meat', 'meat'], ['a sausage on a bun', 'sausage'], ['chunks of cheese', 'cheese'], ['a stick of string cheese', 'string cheese'], ['two candies in a bowl', 'candy']];
+  const foodsCaught = OD_FOODS.filter(([t, want]) => readItems(t).join() === want).length;
+  const passedMisses = ['an apple-green sweatshirt', 'five birthday candles', 'a blue button-up shirt'].every((t) => readItems(t).length === 0);
+  ok(`no pre-K story, lesson or picture puts a choking hazard within reach unless its scene was read and its reason listed (${stories} stories, ${lessons} lessons, ${rows} picture rows, ${hits.size} hits read; since pass OD the AAP's foods too, ${Object.keys(SAFETY_READ).length} reasons); near misses, ${foodsCaught} of ${OD_FOODS.length} sentences naming one of the foods pass OD added each read as its own item, and an apple-green sweatshirt, birthday candles and a button-up shirt passed`, stories >= 50 && lessons >= 45 && rows >= 300 && unread.length === 0 && stale.length === 0 && foodsCaught === OD_FOODS.length && passedMisses,
+    `unread: ${unread.join(', ')}; listed but no longer there: ${stale.join(', ')}; foods read as their items ${foodsCaught} of ${OD_FOODS.length}; near misses passed ${passedMisses}`); }
 
 // A young child near a height, water or a road has a grown-up nearby, in pictures as in stories (FABLE-REVIEW; the picture brief's
 // rule 7). Pass MN, round one: S3908 and S3910 put a four-year-old at and on a tall slide with no grown-up, and D244 two children at
@@ -780,5 +838,114 @@ for (const [, cs, id] of LONG_ENTRIES) {
   const now = fixOff(STORIES, rowOf);
   ok(`pass OA's eight pre-K stories keep round one's fixes: an ask and a yes before the spin, standing still before letting go, Jonah's ball given before it is held in both his stories, the turtle beside the picture, a yes before Dad's hint, the door opened before the run, a whistle tried with the lips in a tiny hole in the words and in S4251, a toy box in S4243 and S4244, and no hurried tag (${plants.length - 1} of round one's lines planted, each caught; one more sentence between the ask and the spin passes)`,
     now.length === 0 && plants.every(Boolean), `${now.join(' | ')}; plants ${plants}`); }
+// Pass OB's fix round (round one's stories and picture read, MUST FIX 5 to 12 but 7, which is a lesson painting's, and its notes). In
+// plain terms: each of the nine stories that finish Domain I is heard right after its lesson, so it says the lesson's own words (the
+// blocks go in the box in pre-K 3 and in their bin in pre-K 4; a friend answers a sorry with thank you for saying sorry; a turn is
+// asked for with please; the snack helper's picture on the helper chart is a plate), and a painter is sent only the row, so each row
+// paints what the words say (the green crayon stays in Henrik's hand, the full watering can stands on the floor, his friends are
+// more than one friend, a cup added to a friend's tower is asked for and comes from a pile the pictures paint). A beat of worry,
+// sadness or conflict says in its check note who is not smiling ("nobody smiling a big smile" leaves room for a small one, so it
+// does not count) and asks for no smile its prompt never paints. A look round one found
+// beside someone a lesson or a course away stays re-picked, each named with the look it had. The plants are round one's own words,
+// put back one at a time, each caught; the near miss is pre-K 4's story of the glue, whose bin is its own lesson's word, and passes.
+{ const { readFileSync } = await import('node:fs'); const rowOf = new Map();
+  for (const line of readFileSync(new URL('../docs/ART-REQUESTS.md', import.meta.url), 'utf8').split('\n')) { const c = line.split('|').map((x) => x.trim()); if (/^S\d+$/.test(c[1] || '')) rowOf.set(c[1], c.slice(3, 5).join(' | ')); }
+  const NINE = ['clean-up-time', 'classroom-helpers', 'our-classroom-jobs', 'take-care-of-things', 'play-beside-play-with', 'my-friends', 'keep-a-friend', 'rules-at-school', 'remember-the-rules'];
+  const scriptOf = (id) => { const m = L.MODULES.find((x) => x.id === id); return ((m && m.lesson && m.lesson.script) || []).map((x) => x.say || '').join(' '); };
+  const before = (text, first, then) => { const a = text.search(first); const b = text.search(then); return a >= 0 && b >= 0 && a < b; };
+  // What each re-picked row may no longer say: the look round one found beside another person, by its own words.
+  const LOOKS_LEFT = [['S4261', /round glasses/, 'Frederick\'s dad'], ['S4262', /round glasses/, 'Frederick\'s dad'], ['S4268', /black hair in a small topknot/, 'Marcus, a lesson before'], ['S4269', /pine-green|fair skin/, 'Sam and Frederick at four'], ['S4270', /pine-green|dark-brown hair and fair skin/, 'Sam and Frederick at four'], ['S4271', /pine-green|dark-brown hair and fair skin/, 'Sam and Frederick at four'], ['S4272', /pine-green|dark-brown hair and fair skin/, 'Sam and Frederick at four'],
+    ['S4275', /ponytail|flannel/, 'S3947\'s man'], ['S4276', /ponytail|flannel/, 'S3947\'s man'], ['S4277', /emerald|green sweater/, 'S3923\'s woman'], ['S4278', /emerald|green sweater/, 'S3923\'s woman'],
+    ['S4275', /red beard/, 'S4221\'s dad, the course before (round two)'], ['S4276', /red beard/, 'S4221\'s dad, the course before (round two)'], ['S4261', /brown beard/, 'S4083\'s dad, the next course (round two)'], ['S4262', /brown beard/, 'S4083\'s dad, the next course (round two)'],
+    ['S4283', /ginger|red hair|lavender|purple/, 'Elodie and P206\'s girl'], ['S4284', /ginger|red hair|lavender|purple/, 'Elodie and P206\'s girl'], ['S4289', /blond topknot/, 'a sixth child with hair up on top'], ['S4292', /blond topknot/, 'a sixth child with hair up on top']];
+  const fixOffOB = (stories, rows) => { const off = []; const all = (id) => stories[id].words.join(' '); const row = (sn) => rows.get(sn) || '';
+    const pics = (id) => [{ serial: stories[id].art, alt: stories[id].alt }, ...stories[id].more];
+    const noteOf = (sn) => (/\(check: (.*?)\) \| /.exec(row(sn)) || [])[1] || ''; const promptOf = (sn) => row(sn).split(') | ').slice(1).join(') | ');
+    // The lesson's own words.
+    for (const id of NINE) { const told = [all(id), ...stories[id].audio, ...pics(id).map((p) => p.alt), ...pics(id).map((p) => row(p.serial))].join(' ');
+      if (/\bbins?\b/.test(told) && !/\bbins?\b/.test(scriptOf(id))) off.push(id + ': a bin its lesson never says'); }
+    if (!/box of blocks/.test(all('clean-up-time'))) off.push('digger: the box of blocks');
+    if (/napkin/.test(row('S4265')) || !/watering can and a plate\b/.test(promptOf('S4265')) || !/one plate\b/.test(noteOf('S4265'))) off.push('S4265: the snack helper\'s plate');
+    if (!/thank you for saying sorry/i.test(scriptOf('keep-a-friend')) || !/Thank you for saying sorry, he said/.test(all('keep-a-friend')) || /Okay, he said/.test(all('keep-a-friend'))) off.push('tiger: the lesson\'s answer to a sorry');
+    if (!/can I have a turn, please\?/i.test(scriptOf('play-beside-play-with')) || !/Can I have a turn with your cup, please\?/.test(all('play-beside-play-with'))) off.push('hole: the lesson\'s please');
+    if (/showed his picture/.test(all('our-classroom-jobs')) || !/clothespin/.test(all('our-classroom-jobs'))) off.push('paper: the chart as the lesson paints it');
+    if (!/does not mean you are bad/.test(all('remember-the-rules'))) off.push('hands: the lesson\'s words for a reminder');
+    // What the rows paint.
+    for (const sn of ['S4270', 'S4271', 'S4272']) if (!/green crayon/.test(promptOf(sn)) || !/green crayon/.test(noteOf(sn))) off.push(sn + ': the green crayon held');
+    if (/low table/.test(row('S4266')) || !/stands on the floor/.test(promptOf('S4266'))) off.push('S4266: the full can on a table');
+    if ((promptOf('S4292').match(/\ba small (?:boy|girl) with\b/gi) || []).length < 3) off.push('S4292: one friend for his friends');
+    if (/their teacher/.test(promptOf('S4294'))) off.push('S4294: their teacher beside one child');
+    if (stories['keep-a-friend'].more.some((p) => /broken puzzle/.test(p.alt))) off.push('S4286: the alt says broken, which is Clement\'s word');
+    if (!before(all('remember-the-rules'), /stacked three paper cups/, /high five/) || /he gave his friend Ophelia a high five/.test(all('remember-the-rules'))) off.push('hands: a morning hello, the hug story\'s occasion');
+    if (!before(all('remember-the-rules'), /Can I put one on\? he asked\. Yes! said Ophelia/, /took a cup from her pile/)) off.push('hands: a cup added without asking, from nowhere');
+    for (const sn of ['S4295', 'S4296']) if (!/pile of loose plain white paper cups/.test(promptOf(sn))) off.push(sn + ': no pile for the cup');
+    // Round two: a picture paints nothing the words have not yet said, so the story names Ophelia's pile of cups in a paragraph at or
+    // before the one S4295 comes after (it painted the pile one paragraph before the words named it).
+    { const st = stories['remember-the-rules']; const shown = (st.more.find((p) => p.serial === 'S4295') || { after: -1 }).after; const named = st.words.findIndex((p) => /\bpile\b/.test(p));
+      if (named < 0 || named > shown) off.push('S4295: the pile painted before the words name it'); }
+    // Beats: who is not smiling, and no smile asked that the prompt never paints; a headband names its color.
+    for (const id of NINE) for (const p of pics(id)) { const note = noteOf(p.serial); const prompt = promptOf(p.serial);
+      if (/geometric, gentle and warm\. Style:/.test(prompt) && !/\bnot (?:yet )?smiling\b(?! a big smile)|\bnobody smiling\b(?! a big smile)/i.test(note)) off.push(p.serial + ': a beat whose note names nobody as not smiling (nobody smiling a big smile leaves a small one)');
+      if (/\bsoft smile\b/.test(note) && !/\bsoft smile\b/.test(prompt)) off.push(p.serial + ': a smile only the note asks for');
+      if ((row(p.serial).match(/\bheadband\b/g) || []).length !== (row(p.serial).match(/\b(?:yellow|blue|red|green|white|pink|purple|orange) headband\b/g) || []).length) off.push(p.serial + ': a headband of no color');
+      if (!row(p.serial).startsWith(p.alt + ' (check:')) off.push(p.serial + ': its alt is not its row\'s scene'); }
+    for (const [sn, left, who] of LOOKS_LEFT) if (left.test(promptOf(sn))) off.push(`${sn}: the look beside ${who}`);
+    return off; };
+  const swap = (id, at, from, to) => ({ ...STORIES, [id]: { ...STORIES[id], words: STORIES[id].words.map((p, i) => (i === at ? p.replace(from, to) : p)) } });
+  const has = (id, at, text) => STORIES[id].words[at].includes(text);
+  const reRow = (sn, from, to) => new Map([...rowOf, [sn, (rowOf.get(sn) || '').split(from).join(to)]]);
+  const rowHas = (sn, text) => (rowOf.get(sn) || '').includes(text);
+  const caught = (stories, rows, re) => fixOffOB(stories, rows).some((x) => re.test(x));
+  const plants = [
+    has('clean-up-time', 4, 'by the box of blocks') && caught(swap('clean-up-time', 4, 'by the box of blocks', 'by the block bin'), rowOf, /a bin its lesson never says/),
+    has('clean-up-time', 6, 'blocks in the box.') && caught(swap('clean-up-time', 6, 'blocks in the box.', 'blocks in the block bin.'), rowOf, /a bin its lesson never says/),
+    rowHas('S4263', 'an open box of big wooden blocks') && caught(STORIES, reRow('S4263', 'an open box of big wooden blocks', 'an open bin of big wooden blocks'), /clean-up-time: a bin/),
+    rowHas('S4265', 'a green watering can and a plate') && caught(STORIES, reRow('S4265', 'a green watering can and a plate', 'a green watering can and a folded napkin'), /S4265/),
+    has('keep-a-friend', 6, 'Thank you for saying sorry, he said.') && caught(swap('keep-a-friend', 6, 'Thank you for saying sorry, he said.', 'Okay, he said.'), rowOf, /tiger/),
+    has('play-beside-play-with', 6, 'your cup, please?') && caught(swap('play-beside-play-with', 6, 'your cup, please?', 'your cup?'), rowOf, /hole/),
+    has('our-classroom-jobs', 0, 'had his clothespin right') && caught(swap('our-classroom-jobs', 0, 'had his clothespin right', 'showed his picture right'), rowOf, /paper: the chart/),
+    rowHas('S4271', ', his green crayon still in that hand') && caught(STORIES, reRow('S4271', ', his green crayon still in that hand', ''), /S4271: the green crayon/),
+    rowHas('S4266', 'that stands on the floor in front of her') && caught(STORIES, reRow('S4266', 'that stands on the floor in front of her', 'that stands on a low table'), /S4266/),
+    rowHas('S4292', ', and a small boy with tousled black hair') && caught(STORIES, reRow('S4292', 'and a small boy with tousled black hair and light tan skin', 'and one more child'), /S4292/),
+    rowHas('S4294', 'and his teacher, a woman') && caught(STORIES, reRow('S4294', 'and his teacher, a woman', 'and their teacher, a woman'), /S4294: their teacher/),
+    rowHas('S4294', 'a kind, patient face, one open hand held out toward him, not touching him') && caught(STORIES, reRow('S4294', 'a kind, patient face, one open hand held out toward him, not touching him', 'a kind, patient face and a soft smile, one open hand held out toward him, not touching him'), /S4294: a smile only the note/),
+    ...['S4262', 'S4266', 'S4274', 'S4278', 'S4282', 'S4294'].map((sn) => rowHas(sn, 'not smiling and not crying') && caught(STORIES, reRow(sn, 'not smiling and not crying', 'not crying'), new RegExp(sn + ': a beat'))),
+    rowHas('S4289', 'not smiling, not frightened') && caught(STORIES, reRow('S4289', 'not smiling, not frightened', 'not frightened'), /S4289: a beat/),
+    rowHas('S4285', 'long straight dark-brown hair and fair skin') && caught(STORIES, reRow('S4285', 'long straight dark-brown hair and fair skin', 'long straight dark-brown hair with a headband and fair skin'), /S4285: a headband/),
+    has('remember-the-rules', 1, 'This morning Ophelia stacked three paper cups. Yay! said Dmitri, and he gave her a high five') && caught(swap('remember-the-rules', 1, 'This morning Ophelia stacked three paper cups. Yay! said Dmitri, and he gave her a high five', 'This morning he gave his friend Ophelia a high five'), rowOf, /hug story/),
+    has('remember-the-rules', 6, 'Can I put one on? he asked. Yes! said Ophelia. He took a cup from her pile') && caught(swap('remember-the-rules', 6, 'Can I put one on? he asked. Yes! said Ophelia. He took a cup from her pile', 'He picked up one more cup'), rowOf, /without asking/),
+    rowHas('S4295', 'a small pile of loose plain white paper cups on the rug beside her, ') && caught(STORIES, reRow('S4295', 'a small pile of loose plain white paper cups on the rug beside her, ', ''), /S4295: no pile/),
+    rowHas('S4283', 'blond hair in two braids and fair skin, in a mint-green dress') && caught(STORIES, reRow('S4283', 'blond hair in two braids and fair skin, in a mint-green dress', 'a ginger bob and fair skin with freckles, in a lavender dress'), /S4283: the look/),
+    rowHas('S4275', 'red hair in a short crew cut, a clean-shaven face and fair skin, in a charcoal-gray sweater') && caught(STORIES, reRow('S4275', 'red hair in a short crew cut, a clean-shaven face and fair skin, in a charcoal-gray sweater', 'long black hair in a low ponytail, a clean-shaven face and tan skin, in a brick-red flannel shirt'), /S4275: the look beside S3947/),
+    // Round two's plants: each teacher's beard put back, and the pile taken out of the paragraph before its picture; each caught.
+    ...['S4275', 'S4276'].map((sn) => rowHas(sn, 'red hair in a short crew cut, a clean-shaven face and fair skin') && caught(STORIES, reRow(sn, 'a clean-shaven face and fair skin', 'a short red beard and fair skin'), new RegExp(sn + ': the look beside S4221'))),
+    ...['S4261', 'S4262'].map((sn) => rowHas(sn, 'close-cropped brown hair, a clean-shaven face and tan skin') && caught(STORIES, reRow(sn, 'a clean-shaven face and tan skin', 'a short brown beard and tan skin'), new RegExp(sn + ': the look beside S4083'))),
+    has('remember-the-rules', 4, 'as tall as her chin, by her pile of cups.') && caught(swap('remember-the-rules', 4, ', by her pile of cups', ''), rowOf, /S4295: the pile painted before/),
+    rowHas('S4268', 'short curly blond hair and medium brown skin') && caught(STORIES, reRow('S4268', 'short curly blond hair and medium brown skin', 'black hair in a small topknot and medium brown skin'), /S4268: the look/),
+    has('remember-the-rules', 3, 'A reminder does not mean you are bad, said his teacher. It just helps.') && caught(swap('remember-the-rules', 3, 'A reminder does not mean you are bad, said his teacher. It just helps.', 'You do not need to feel bad, said his teacher. A reminder just helps.'), rowOf, /hands: the lesson's words for a reminder/),
+    caught({ ...STORIES, 'keep-a-friend': { ...STORIES['keep-a-friend'], more: STORIES['keep-a-friend'].more.map((p) => ({ ...p, alt: p.alt.replace('the loose puzzle pieces', 'the broken puzzle') })) } }, rowOf, /S4286: the alt says broken/),
+    caught(swap('clean-up-time', 4, 'by the box of blocks', 'by the blocks'), rowOf, /digger: the box of blocks/),
+    ...['S4270', 'S4272'].map((sn) => rowHas(sn, 'dark-brown hair and tan skin, in a sky-blue sweater') && caught(STORIES, reRow(sn, 'dark-brown hair and tan skin, in a sky-blue sweater', 'dark-brown hair and fair skin, in a pine-green sweater'), new RegExp(sn + ': the look'))),
+    // The near miss: pre-K 4's lesson says bin, so its story's bin with the glue picture is its lesson's own word.
+    /\bbin\b/.test(STORIES['take-care-of-things'].words.join(' ')) && /\bbin\b/.test(scriptOf('take-care-of-things')) && !/\bbins?\b/.test(scriptOf('clean-up-time')),
+  ];
+  const now = fixOffOB(STORIES, rowOf);
+  ok(`pass OB's nine pre-K stories keep round one's fixes: the lesson's own words (box, plate, please, thank you for saying sorry, a reminder does not mean you are bad, the chart's clothespin), the green crayon held from picture to picture, the full can on the floor, friends that are two, a cup asked for and taken from a painted pile, a beat's note naming who is not smiling and asking no unpainted smile, a headband with its color, each alt its row's scene, and each re-picked look away from the one it sat beside (${plants.length - 1} of round one's lines planted, each caught; pre-K 4's bin, its lesson's word, passes)`,
+    now.length === 0 && plants.every(Boolean), `${now.join(' | ')}; plants ${plants}`); }
+// Pass OB's second fix round (round two's picture read, note 9). In plain terms: a coloring page is line art sent to a painter as
+// one row, and a toy with nothing said about its sides comes back with a name, a number or a face painted on. So the page for
+// Keeping a friend says what its toy sailboat's only marks are, in the form the toy train it replaced had, in the row's scene, its
+// check note and its prompt and in the page's own description (COLOR_PAGES). The plant is round one's wording, "with a smooth round
+// hull and one sail", which named no only marks and invited a sail number; it is caught in each of the four places.
+{ const { readFileSync } = await import('node:fs'); const S = await import('../src/stories.mjs');
+  const line = readFileSync(new URL('../docs/ART-REQUESTS.md', import.meta.url), 'utf8').split('\n').find((l) => l.startsWith('| D338 |')) || '';
+  const ONLY = 'toy sailboat, its only marks its smooth round hull and its one plain sail';
+  const boatOff = (row, alt) => { const c = row.split('|').map((x) => x.trim()); const scene = (c[3] || '').split(' (check:')[0]; const note = (/\(check: (.*)\)$/.exec(c[3] || '') || [])[1] || ''; const prompt = c[4] || '';
+    return [[scene, 'scene'], [note, 'check note'], [prompt, 'prompt'], [alt, 'page']].filter(([t]) => !t.includes(ONLY) || /sailboat with a smooth round hull|no marks on its hull/.test(t)).map((x) => x[1]).concat(scene === alt ? [] : ['the page is not the scene']); };
+  const alt = (S.COLOR_PAGES['keep-a-friend'] || [])[1] || '';
+  const roundOne = (t) => t.split(ONLY).join('toy sailboat with a smooth round hull and one sail');
+  const now = boatOff(line, alt); const planted = boatOff(roundOne(line), roundOne(alt));
+  ok('the coloring page for Keeping a friend says its toy sailboat\'s only marks, a smooth round hull and one plain sail, in its scene, check note, prompt and page description, and the page description is the row\'s scene (round one\'s wording planted, caught in all four)',
+    now.length === 0 && ['scene', 'check note', 'prompt', 'page'].every((x) => planted.includes(x)) && boatOff(roundOne(line), alt).includes('scene'), `${now.join(', ')}; planted ${planted.join(', ')}`); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

@@ -63,8 +63,8 @@ const CLOTHING = new RegExp('\\b(?:in|into|wearing|and) (?:an? |her |his )?((?:[
 // neither, since it is a sweater in British English and a pinafore in American English. The pre-K rows today write bathrobe and never
 // robe, so no pair turns on it.
 const GARMENT_SAME = { bathrobe: 'robe' };
-const HAIR_WORDS = /hair|haircut|bob|ponytail|pigtails|afro|curls|pixie|bun|braid|mohawk|puffs|mop|topknot|crew cut|buzz|locs|dreadlocks|twists|cornrows|bald|shaved head/;
-const STYLE = /\b(?:long|short|curly|straight|wavy|bob|bowl|fade|ponytail|pigtails|afro|curls|pixie|buns?|braids?|mohawk|puffs|mop|topknot|crew cut|buzz|locs|dreadlocks|twists|cornrows|bangs|spiky|loose|shoulder-length|chin-length|bald)\b/g;
+const HAIR_WORDS = /hair|haircut|bob|ponytail|pigtails|afro|curls|pixie|bun|braid|mohawk|puffs?|mop|topknot|crew cut|buzz|locs|dreadlocks|twists|cornrows|bald|shaved head/;
+const STYLE = /\b(?:long|short|curly|straight|wavy|bob|bowl|fade|ponytail|pigtails|afro|curls|pixie|buns?|braids?|mohawk|puffs?|mop|topknot|crew cut|buzz|locs|dreadlocks|twists|cornrows|bangs|spiky|loose|shoulder-length|chin-length|bald)\b/g;
 const family = (table, text) => { for (const [name, re] of table) if (re.test(text)) return name; return null; };
 
 // Every person a pre-K story or painting row begins a look for (a person word, then with or who has): its serial, lesson, course (and
@@ -160,7 +160,7 @@ export function hairPairs(looks = personLooks(), near = coursesNear) {
 const NEAR_COMMON = new Set(['short', 'long', 'straight', 'loose']);
 // A style word in its forms is one word (pass ND, round two's alignment read: "short black curls" passed beside "short black curly hair").
 // Since pass NQ lookPairs reads a hairstyle's words by it too (hairstyleOf).
-const NEAR_FORMS = { curly: 'curls', braids: 'braid', buns: 'bun', dreadlocks: 'locs' };
+const NEAR_FORMS = { curly: 'curls', braids: 'braid', buns: 'bun', dreadlocks: 'locs', puff: 'puffs' };   // puff since pass OC's round two (R2-O): Dorothy's one high puff read as no style
 const NEAR_MARKS = /\b(?:beard|goatee|mustache|glasses|graying)\b/g;
 export function hairNearPairs(looks = personLooks(), near = coursesNear) {
   const styleOf = (x) => x.look.split(' / ')[0].trim().split(' ').slice(1).filter((w) => w && !NEAR_COMMON.has(w)).map((w) => NEAR_FORMS[w] || w); const marks = (x) => (x.words.match(NEAR_MARKS) || []).sort().join(' ');

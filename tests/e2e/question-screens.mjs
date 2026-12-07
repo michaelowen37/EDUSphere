@@ -1462,6 +1462,13 @@ const ponder = () => page.evaluate(() => {
   }
   ok(`the Wonder answer tiles fit at 320, 340, 360, 375, 390 and 412 pixels wide in both themes: no tile past its row or the screen, no words past a tile's edge, none under 13 pixels, and no hyphenated word such as grown-up split across two lines (pass NC, EARMARKS A76; ${WIDE.length} early questions with a hyphenated or long answer, ${screens} screens; a tile pushed past its row, a grown-up let break, words set past a tile's edge, a word at 12 pixels and the row pushed past the screen, planted, caught)`, faults.length === 0 && WIDE.length >= 54 && screens === WIDE.length * 12 && plantPast === true && plantSplit === true && plantEdge === true && plantSmall === true && plantScreen === true, [...faults.slice(0, 6), `plants ${plantPast} ${plantSplit} ${plantEdge} ${plantSmall} ${plantScreen}`]);
 }
+// 10b. More Info's lines (pass OB, round one's screen read, its MUST FIX 4): at 320 by 568, in both themes, no paragraph of More Info's
+//     words ends on one word alone, each past six lines wraps pretty and each up to six is balanced, at rest and while the voice reads,
+//     on p4-feel-tells seed 20 (whose reason ended on "scared." alone), the same seed's six-line reason and r10-bias-move seed 2 (on
+//     "mentioned."), with the old wrap, pretty alone, the held words alone and a six-line reason set to pretty planted, each caught.
+//     tests/e2e/more-info-lines.mjs holds the check and runs alone too; here it runs in this test's browser, its page errors counted below.
+{ const { checkMoreInfoLines } = await import('./more-info-lines.mjs');
+  for (const r of await checkMoreInfoLines(browser, { errors })) ok(r.name, r.pass, r.info); }
 // 11. EARMARKS A77's browser check (pass NC, the screen read): on a laptop a column of picture answers is a phone's width, centered
 //    (PICTURE_COLUMN, 420 pixels), where each 69-pixel drawing had sat in a tile 737 pixels wide; read on three banks of pictures at 1280
 //    and 1024 pixels wide in the theme the sections above left on; its plant, the column's width limit taken off, caught. Since round
@@ -1774,7 +1781,7 @@ const ponder = () => page.evaluate(() => {
     letters.length === 6 && letters.every((x) => x.alone > 0 && x.letter > 0 && x.drawn > 0 && x.drawing > 0) && big.every((x) => phoneDrawn[x.theme] > 0 && x.drawn >= 1.4 * phoneDrawn[x.theme] && x.drawing >= 0.8 * x.alone) && small.every((x) => x.letter === 44 && x.drawing <= 0.8 * x.alone) && plantLetter === true && plantScale === true, { letters, phoneDrawn, plantLetter, plantScale });
   // A Wonder prompt's hyphenated words, whole, wherever the prompt prints.
   const HYPHENS = L.WONDER.filter((w) => w.stage === 'early' && /\S+-\S+/.test(w.prompt));
-  const promptFaults = (pg, prompt) => pg.evaluate((pr) => { const out = []; const els = [...document.querySelectorAll('#root p')].filter((p) => p.textContent.trim() === pr.trim()); if (!els.length) return ['no prompt'];
+  const promptFaults = (pg, prompt) => pg.evaluate((pr) => { const out = []; const els = [...document.querySelectorAll('#root p')].filter((p) => p.textContent.replace(/\u00a0/g, ' ').trim() === pr.trim()); if (!els.length) return ['no prompt'];   // the prompt's last two words held by a no-break space since pass OD
     for (const el of els) { const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = walker.nextNode())) for (const m of n.textContent.matchAll(/[A-Za-z]+-[A-Za-z]+/g)) { const rg = document.createRange(); rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length); const tops = new Set([...rg.getClientRects()].map((x) => Math.round(x.top))); if (tops.size > 1) out.push(`"${m[0]}" split across two lines`); } } return out; }, prompt);
   const wonderFaults = []; let prompts = 0; let plantSplit = null;
   for (const theme of ['light', 'dark']) { const { ctx, pg, isScreen } = await openAs(theme, 375, 800);
@@ -1838,6 +1845,13 @@ const ponder = () => page.evaluate(() => {
     CARDED.length >= 25 && cardFaultList.length === 0 && cardsRead === 2 * EXPECTED && cardScreens === cardsRead * 6 && plantCard === true, { cardFaultList: cardFaultList.slice(0, 6), expected: EXPECTED, cardsRead, cardScreens, plantCard });
   ok(`a pre-reader's Wonder voice card never ends on one word alone, its last two words held together and its lines balanced, at 320, 340, 360, 375, 390 and 412 pixels wide in both themes (EARMARKS A142, pass NM's round one screen read; ${voiceLoneRead} voice card screens of the walk and ${voiceNewRead} of the pass's two new questions read, round two's read; the card's own wrap and plain spaces put back, planted, caught)`,
     VOICE_CARDS >= 30 && voiceLoneRead === VOICE_CARDS * 12 && voiceNewRead === 96 && voiceLoneFaults.length === 0 && plantVoiceLone === true, { voiceLoneFaults: voiceLoneFaults.slice(0, 6), voices: VOICE_CARDS, voiceLoneRead, voiceNewRead, plantVoiceLone });
+  // 17b. A pre-reader's voice cards with no line of one word at 320 by 568, where a card keeps room for the scroll cue (pass OB's fix round,
+  //      fix engineer FX; round one's screen read, its SHOULD CONSIDER 3: w-early-now-we-are-three's scientist card ran seven lines there,
+  //      past what a browser balances, and left "jumped." alone on its sixth): the question's four cards in both themes, the scientist's
+  //      words as fix writer FW left them planted with the cue's room, caught. tests/e2e/voice-card-lines.mjs holds the check and runs alone
+  //      too; here it runs in this test's browser, its page errors counted at the end.
+  { const { checkVoiceCardLines } = await import('./voice-card-lines.mjs');
+    for (const r of await checkVoiceCardLines(browser, { errors })) ok(r.name, r.pass, r.info); }
   // A reader's screens (the third read): grade 2's reading, numbers and writing courses are not read aloud and are dealt early Wonder
   // questions, so a reader meets the question with its options printed as buttons, and every voice with the closing card on one page.
   // Each is opened from a grade 2 lesson (vowel-teams), checked to be the question expected, and read at the six widths in both themes.

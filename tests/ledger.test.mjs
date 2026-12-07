@@ -364,7 +364,11 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   const s1562 = pics.find((p) => p.serial === 'S1562'); const near = (alt) => sceneOf.S1562 === alt;
   // The floor's own plant: the mastery stories' pictures taken out of the read fall under it, so the floor holds them (it did not at 4,700).
   // 4,765 since pass OA's eight pre-K short stories brought 32 pictures (S4229 to S4260); the floor moves with the count the code reads.
-  const ALT_FLOOR = 4765;
+  // 4,801 since pass OB's nine pre-K short stories brought 36 more (S4261 to S4296): with them the old floor no longer caught the
+  // mastery stories' pictures dropping out of the read, which is the plant this floor is for.
+  // 4,851 since pass OD's eight pre-K short stories brought 40 more (S4307 to S4346), after pass OC's ten (S4297 to S4306): with
+  // them the floor of 4,801 no longer caught the mastery stories' pictures dropping out of the read.
+  const ALT_FLOOR = 4851;
   const withoutMastery = [...Object.values(STORIES), ...Object.values(COURSE_STORIES)].flatMap((s) => [{ serial: s.art, alt: s.alt }, ...(s.more || [])]).length;
   ok(`a story picture's alt is its ledger scene word for word (${pics.length} read; ${STORY_ALT_WAITING.length} older ones wait by name and only fall)`, pics.length >= ALT_FLOOR && withoutMastery < ALT_FLOOR && unlisted.length === 0 && stale.length === 0 && !near('Elijah saying his name fast, one blur, his hands still and unsure') && !!s1562 && near(s1562.alt), `differ: ${unlisted.join(', ')}; listed but matching: ${stale.join(', ')}`);
 }
@@ -390,7 +394,13 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   const named = (names, prompt) => names.filter((w) => new RegExp('\\b' + w + '\\b').test(prompt));
   // The floor is the count the code reads (round one's code read of pass NZ), and its plant: the mastery stories' pictures taken out of
   // the read fall under it.
-  const NAME_FLOOR = 1366; const hits = []; let read = 0; let readMastery = 0;
+  // 1,434 since pass OB (the story writer): pass OA's 32 pictures and pass OB's 36 are read too, and with them the floor of 1,366 no
+  // longer caught the mastery stories' pictures dropping out of the read. The nine new stories are read only once their lessons exist,
+  // since a story's grade comes from its lesson's course.
+  // 1,484 since pass OD (the story writer): pass OC's 10 pictures and pass OD's 40 are read too, and with them the floor of 1,434
+  // no longer caught the mastery stories' pictures dropping out of the read. The eight new stories are read only once their lessons
+  // exist, so in a tree without those lessons 1,444 pictures are read and this floor fails, as it should.
+  const NAME_FLOOR = 1484; const hits = []; let read = 0; let readMastery = 0;
   for (const [id, st] of [...Object.entries(STORIES), ...Object.entries(COURSE_STORIES), ...Object.entries(MASTERY_STORIES)]) {
     if (!['PK3', 'PK4', 'K', '1'].includes(gradeOf(id))) continue; const names = namesIn(st.words || []);
     for (const serial of [st.art, ...(st.more || []).map((m) => m.serial)]) { read++; if (Object.hasOwn(MASTERY_STORIES, id)) readMastery++; const found = named(names, promptOf[serial] || ''); if (found.length) hits.push(`${serial} (${found.join(', ')})`); } }
@@ -524,6 +534,11 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   const now = judge(ledger);
   // The near misses, on S3923 (Listen and Point, Reading) as the rows carry it since pass NY, on S3886 (held), and on rows added
   // after the day's last serials.
+  // The next free story serial, worked out from the ledger itself (pass OB, the story writer: the story tools' check below named S4261,
+  // the next free serial through pass OA, which pass OB's own stories then took, so it failed on a serial written in). freeS(0) is the
+  // first serial no row has yet, freeS(1) the one after it, and so on. The planted rows just below keep the serial S4261 on purpose:
+  // they are judged by their words, and pass or fail the same beside the real row of that number.
+  const lastS = Math.max(...[...ledger.matchAll(/^\| S(\d+) \|/gm)].map((m) => Number(m[1]))); const freeS = (k) => 'S' + (lastS + 1 + k);
   const rowS3923 = ledger.split('\n').find((l) => l.startsWith('| S3923 |')) || ''; const MINE = ', imaginative and expressive, storybook style, gentle and warm. Style:';
   const asS3923 = (words) => (rowS3923.includes(MINE) ? ledger.split(rowS3923).join(rowS3923.split(MINE).join(words + '. Style:')) : '');
   const added = (serial, module, modifier) => ledger + '\n| ' + serial + ' | ' + module + ' | A planted row | A small girl reading on a rug, ' + modifier + '. Style: Clean 3D vector illustration, balanced lighting, uncluttered layout, character-focused, dreamy lighting. | text, words | Needed |';
@@ -562,7 +577,7 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // The two tools write the rule, each run with python3 on a copy of the files it reads and writes, beside the tree's src/logic.mjs
   // (which imports nothing). batch.py is given tools/stories/batch-example.py itself, its main picture's alt and its last picture's
   // changed and one picture added, so the example's own moods are read: it rewrites the main picture's older template row (an older
-  // row read as the template's; planted in that form, since no row carries it after pass NY) and the last picture's (its own mood), and adds S4261 at the end of the story scenes with one blank
+  // row read as the template's; planted in that form, since no row carries it after pass NY) and the last picture's (its own mood), and adds the next free S serial at the end of the story scenes with one blank
   // line before the Course stories heading (pass NY: the driver had stopped on any new row since S4228's row came to touch the
   // heading), each with Science's whole cell and a mood, keeping the rows whose alts it kept, a hand-written one among them; with
   // them, an Art story's main row (Elements of art, a subject with no words of its own in the table, its scene a girl at an art
@@ -631,7 +646,7 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
     writeFileSync(join(A, 'docs/ART-REQUESTS.md'), fileOf(A, 'docs/ART-REQUESTS.md').split(S441).join(S441hand));
     const plantedHand = !!S441hand && S441hand !== S441 && S441hand.includes(', curious, a red ball. Style:');
     const ledgerA = fileOf(A, 'docs/ART-REQUESTS.md'); const storiesA = fileOf(A, 'src/stories.mjs'); const kept = ['S441', 'S442', 'S1740'].map((s) => rowOf(A, s));
-    const reasons = ['S440 (not words of MOOD_WORDS: a red ball)', 'S1740 (begins or ends on a joining word)', 'S1741 (not two to four words)', 'S4261 (no mood)', 'S4262 (two joining words together)', 'S4263 (one word said twice)', 'S4264 (no joining word)'];
+    const reasons = ['S440 (not words of MOOD_WORDS: a red ball)', 'S1740 (begins or ends on a joining word)', 'S1741 (not two to four words)', freeS(0) + ' (no mood)', freeS(1) + ' (two joining words together)', freeS(2) + ' (one word said twice)', freeS(3) + ' (no joining word)'];
     const untouched = () => fileOf(A, 'docs/ART-REQUESTS.md') === ledgerA && fileOf(A, 'src/stories.mjs') === storiesA;
     const refused = runTool(A, 'batch.py', changed('in the sun', 'moods'));
     const refusedWell = refused.code === 1 && reasons.every((x) => refused.said.includes(x)) && !/hand-written/.test(refused.said) && untouched();
@@ -639,7 +654,7 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
     const refusedBothWell = plantedHand && refusedBoth.code === 1 && rowOf(A, 'S442').includes('(check: one hand)') && /hand-written ledger rows and new alts[^\n]*S441, S442/.test(refusedBoth.said)
       && reasons.every((x) => refusedBoth.said.includes(x)) && untouched();
     const wrote = runTool(A, 'batch.py', changed('in the sun'));
-    const main = rowOf(A, 'S440'); const last = rowOf(A, 'S1741'); const fresh = rowOf(A, 'S4261'); const sci = MOD.Science;
+    const main = rowOf(A, 'S440'); const last = rowOf(A, 'S1741'); const fresh = rowOf(A, freeS(0)); const sci = MOD.Science;
     const wroteWell = plantedOld && wrote.code === 0 && main.includes(' in the sun |') && moodOk(moodAfter(main, sci)) && moodOk(moodAfter(last, sci)) && moodAfter(last, sci) !== moodAfter(main, sci)
       && last.includes('minimalist bathroom background') && moodAfter(fresh, sci) === moodAfter(main, sci) && fileOf(A, 'docs/ART-REQUESTS.md').includes(fresh + '\n\n## Course stories (CS serials)')
       && kept.every((r, i) => !!r && rowOf(A, ['S441', 'S442', 'S1740'][i]) === r) && hasPerson(art.alt) && moodAfter(rowOf(A, art.art), MOD.Reading) === 'curious and bright' && rowOf(A, art.art).includes('uncluttered layout, character-focused, dreamy lighting.')
@@ -691,7 +706,7 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
       && hasPerson(art3.alt) && !hasPerson(ART3_THINGS) && (rowOf(F, art3.art).split(' | ')[3] || '').startsWith(ART3_THINGS + ', ') && moodAfter(rowOf(F, art3.art), sci) === 'curious and warm' && rowOf(F, art3.art).includes('uncluttered layout, dynamic close-up, soft shadows.') && rowOf(F, story.art) === readingMain && moodAfter(readingMain, MOD.Reading) === 'proud and lively';
     ran = { refusedWell, refusedBothWell, wroteWell, againWell, mathWell, longRefusedWell, longNewWell, longWroteWell, mathLongWell, said: [refused, refusedBoth, wrote, again, mathRan, longRefused, longNewRefused, longWrote, mathLong].map((r) => r.code + ' ' + r.said.trim().slice(-240)) };
   } finally { for (const d of dirs) rmSync(d, { recursive: true, force: true }); }
-  ok('the story tools write a story row\'s subject words and then its mood, and stop without one, each run on a copy (Q128 (c)): batch.py, given tools/stories/batch-example.py with alts changed and a picture added, rewrites an older template row and the picture with its own mood and adds S4261 before the Course stories heading, each with Science\'s whole cell and a mood, as an Art story\'s row of a girl takes Reading\'s words and anchor and its row of cups alone Science\'s (Q133), keeps the rows whose alts it kept, stops with nothing written on a mood of each wrong kind, alone and beside a hand-written row\'s new alt, naming each, and rewrites a row it wrote when its alt changes again; given a Math story\'s beat, writes Math\'s words without "cheerful and" (Q132); long-batch.py writes reading-3\'s rows with Reading\'s whole cell and art-3\'s with Reading\'s for its people and Science\'s for its painting alone, its main row\'s new scene of a painting alone taking Science\'s words and anchor (Q133), and math-4\'s beat with Math\'s words without "cheerful and" (Q132), with their moods, and stops with nothing written on a mood of each wrong kind',
+  ok('the story tools write a story row\'s subject words and then its mood, and stop without one, each run on a copy (Q128 (c)): batch.py, given tools/stories/batch-example.py with alts changed and a picture added, rewrites an older template row and the picture with its own mood and adds the next free S serial before the Course stories heading, each with Science\'s whole cell and a mood, as an Art story\'s row of a girl takes Reading\'s words and anchor and its row of cups alone Science\'s (Q133), keeps the rows whose alts it kept, stops with nothing written on a mood of each wrong kind, alone and beside a hand-written row\'s new alt, naming each, and rewrites a row it wrote when its alt changes again; given a Math story\'s beat, writes Math\'s words without "cheerful and" (Q132); long-batch.py writes reading-3\'s rows with Reading\'s whole cell and art-3\'s with Reading\'s for its people and Science\'s for its painting alone, its main row\'s new scene of a painting alone taking Science\'s words and anchor (Q133), and math-4\'s beat with Math\'s words without "cheerful and" (Q132), with their moods, and stops with nothing written on a mood of each wrong kind',
     ran.refusedWell && ran.refusedBothWell && ran.wroteWell && ran.againWell && ran.mathWell && ran.longRefusedWell && ran.longNewWell && ran.longWroteWell && ran.mathLongWell, JSON.stringify(ran));
 }
 // Two people who look alike (pass MX, round two's content read: Gran's tangerine coat a lesson after a white-haired grandma's
@@ -723,7 +738,11 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   const MET_AGAIN = { 'P175|girl': ['S176', 'S200'], 'P175|boy': ['S113', 'S200'],
     'S4229|girl': ['P197'], 'S4229|boy': ['S4233'], 'S4233|girl': ['P197', 'S4229'], 'S4233|boy': ['S4229'],
     'S4245|girl': ['P198'], 'S4245|boy': ['P198'], 'S4250|girl': ['P198', 'S4245'], 'S4249|boy': ['P198', 'S4245'],
-    'S4245|woman': ['S4251'], 'S4251|woman': ['S4245'] };   // Anjali and Jonah's teacher, on her bench in one story and on the floor beside Jonah in the other
+    'P230|man': ['P228'], 'P228|man': ['P230'],   // pass OD: the teacher of We write together and Make it better, one class's teacher (round one's picture read)
+    'S4245|woman': ['S4251'], 'S4251|woman': ['S4245'],   // Anjali and Jonah's teacher, on her bench in one story and on the floor beside Jonah in the other
+    // Since pass OB (engineer B): Basil and Indira, whom Play beside, play with and My friends both name, are painted alike in both lessons
+    // (P212 and P213, P214 and P215), so each lesson's first painting names the other's.
+    'P212|boy': ['P214'], 'P212|girl': ['P214'], 'P214|boy': ['P212'], 'P214|girl': ['P212'] };
   const isNew = (serial) => { const m = /^([SP])(\d+)$/.exec(serial); return !!m && +m[2] >= NEW_FROM[m[1]]; };
   const judge = (text, metTable = MET_AGAIN) => { const all = personReads(text); const looks = all.filter((x) => x.read); const lookOf = new Map(looks.map((x) => [x.serial + '|' + x.group, x.look]));
     const metAgain = (x) => { const older = metTable[x.serial + '|' + x.group]; return !!older && older.every((s) => lookOf.get(s + '|' + x.group) === x.look); };
@@ -771,8 +790,10 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   const plants = [has(swap('a chin-length auburn bob and freckles', 'a chin-length brown bob and freckles'), 'S4107', 'S3997'),
     has(swap('a brown side braid tied with a yellow ribbon', 'short brown pigtails tied with yellow ribbons'), 'S4075', 'S107'),
     // Round two's alignment read: round one's look for the play-together boy, curls beside how-friends-feel's curly hair, put back.
-    has(swap('small boy with two short black braids in a green shirt', 'small boy with short black curls in a green shirt'), 'S3915', 'S3907')];
-  ok(`no person a pre-K row writes from pass ND on has hair sharing a style word and a color with another of their kind in the same course or course before (${waiting.length} older pairs wait as a count that only falls, at most ${HAIR_NEAR_WAITING}; three plants caught)`,
+    has(swap('small boy with two short black braids in a green shirt', 'small boy with short black curls in a green shirt'), 'S3915', 'S3907'),
+    // Pass OC's round two (R2-O): Dorothy's first look, one high puff, beside S4152's two round puffs in First Steps, put back.
+    swap('A small girl with short dark-brown twists and deep brown skin,', 'A small girl with dark-brown hair in one high puff and deep brown skin,').some(([a, b]) => [a.serial, b.serial].includes('S4152') && [a.serial, b.serial].some((s) => /^S430[2-6]$/.test(s)))];
+  ok(`no person a pre-K row writes from pass ND on has hair sharing a style word and a color with another of their kind in the same course or course before (${waiting.length} older pairs wait as a count that only falls, at most ${HAIR_NEAR_WAITING}; four plants caught)`,
     newer.length === 0 && waiting.length <= HAIR_NEAR_WAITING && plants.every(Boolean), `new pairs: ${newer.map(([a, b, s]) => a.serial + ' and ' + b.serial + ' (' + s.join(', ') + ')').join('; ')}; waiting ${waiting.length}; plants ${plants}`); }
 // The rows pass ND re-picked (the third read): A90's 52 older rows keep their serials, so the hair checks above held them only by their
 // ceilings, never to none, and round one's look for S1468 made a new near pair under that ceiling, found only by round two's
@@ -820,7 +841,8 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // WIDE_WAITING.look: 53 until pass NQ, 1 since (S209's man, short black hair and a short black beard in a gray sweater, beside S1406's,
   // short black hair in a gray sweater: a beard is not among what (a) counts): Q114 (a) sets the other 52 apart by hairstyle or garment.
   // The hair readings read hair alone, and their 17 and 35 stay.
-  const FROM = { S: 4127, P: 197 }; const WIDE_WAITING = { look: 1, hair: 17, near: 35 }; const MET_AGAIN_WIDE = { 'S4233|girl': ['S4229'], 'S4233|boy': ['S4229'], 'S4250|girl': ['S4245'], 'S4249|boy': ['S4245'], 'S4251|woman': ['S4245'] };   // pass OA: Gemma and Wesley, Anjali and Jonah and their teacher, each met again in their second lesson
+  // Since pass OB (engineer B): Basil and Indira, painted alike in Play beside, play with (P212) and My friends (P214), each named.
+  const FROM = { S: 4127, P: 197 }; const WIDE_WAITING = { look: 1, hair: 17, near: 35 }; const MET_AGAIN_WIDE = { 'P230|man': ['P228'], 'P228|man': ['P230'], 'S4233|girl': ['S4229'], 'S4233|boy': ['S4229'], 'S4250|girl': ['S4245'], 'S4249|boy': ['S4245'], 'S4251|woman': ['S4245'], 'P214|boy': ['P212'], 'P214|girl': ['P212'] };   // pass OA: Gemma and Wesley, Anjali and Jonah and their teacher, each met again in their second lesson
   const isNew = (serial) => { const m = /^([SP])(\d+)$/.exec(serial); return !!m && +m[2] >= FROM[m[1]]; };
   const key = (p) => [p[0].serial, p[1].serial].sort().join(' ') + '|' + p[0].group + '|' + [p[0].look, p[1].look].sort().join(' || ');
   const metAgain = (p) => p.same && [[p[0], p[1]], [p[1], p[0]]].some(([x, y]) => isNew(x.serial) && (MET_AGAIN_WIDE[x.serial + '|' + x.group] || []).includes(y.serial));
@@ -839,6 +861,22 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   ok(`no person a pre-K row writes from pass NF on looks like another of their kind in the course of the same subject in the other pre-K grade either, by hair and clothing color (with hairstyle, garment and skin since pass NQ, Q114 (a)), hair written alike or one shared hair word (EARMARKS A97; older pairs only that reading finds wait as counts that only fall, ${counts}, at most ${WIDE_WAITING.look}, ${WIDE_WAITING.hair} and ${WIDE_WAITING.near}; three plants caught beside the rows they echo, which the narrow reading misses)`,
     Object.keys(READINGS).every((k) => now[k].newer.length === 0 && now[k].waiting.length <= WIDE_WAITING[k]) && plants.every(Boolean),
     `new: ${Object.keys(READINGS).flatMap((k) => now[k].newer.map((p) => k + ' ' + p[0].serial + ' and ' + p[1].serial)).join('; ')}; waiting ${counts}; plants ${plants}`); }
+// Two looks set apart by eye (pass OB, round one's story and picture read, its looks read by eye; fix engineer FB): Keeping a friend's
+// Wyatt wore the colors of S3911's boy, a blond boy in navy seven lessons before him in First Steps, and of S200's in First Sounds and
+// Letters, and Basil, of Play beside, play with and My friends, those of Play with a plan's S3971, a brown-haired boy in red in the course
+// of the same subject a year on; the look tool set each pair apart by a hairstyle or a garment's word alone, which a child does not see.
+// Each now wears a clothing color that sets him apart (Wyatt a teal sweater, Basil a bright pink t-shirt, in every row and alt), and this
+// check holds the judgment: each row named here differs by hair or clothing color from every boy of the rows it was read beside. Plant:
+// each look as round one read it, in its own rows, caught.
+{ const { personReads } = await import('../tools/look-echoes.mjs');
+  const APART = { P216: ['S3911', 'S200'], P217: ['S3911', 'S200'], P212: ['S3971'], P213: ['S3971'], P214: ['S3971'], P215: ['S3971'] };
+  const beside = (text) => { const boys = personReads(text).filter((x) => x.read && x.group === 'boy');
+    return Object.entries(APART).flatMap(([serial, olds]) => { const me = boys.filter((x) => x.serial === serial); if (me.length !== 1) return [`${serial} reads ${me.length} boys`];
+      return olds.filter((o) => boys.some((b) => b.serial === o && b.hair === me[0].hair && b.clothing === me[0].clothing)).map((o) => `${serial} beside ${o}`); }); };
+  const asRoundOne = ledger.split('\n').map((line) => (/^\| P21[2-7] \|/.test(line) ? line.split('in a teal sweater').join('in a navy-blue sweater').split('in a bright pink t-shirt').join('in a tomato-red t-shirt') : line)).join('\n');
+  const now = beside(ledger); const was = beside(asRoundOne);
+  ok(`Keeping a friend's Wyatt (P216, P217) and Basil of Play beside, play with and My friends (P212 to P215) each differ by hair or clothing color from the boys round one's read set them beside by eye (S3911 and S200; S3971), in every row they stand in (each look as round one read it, planted, ${was.length} pairs caught)`,
+    now.length === 0 && was.length === 8, `now: ${now.join('; ')}; was: ${was.join('; ')}`); }
 // Skin in a person's look (Mikey's answer to Q99, pass NJ: "Q99 - A"; EARMARKS A123): every row from pass NI's new serials on that paints a
 // person writes skin in plain words (pass NI's writer began it; S4135 "warm brown skin"), and every character sheet and Wonder portrait
 // writes its person's skin as docs/CHARACTERS.md's Skin table gives it (Mikey's words for five, Claude's choice for Frederick and Chloe at his
@@ -950,5 +988,32 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
     missed.length === 0 && loose.length === 0, `near misses not held: ${missed.join('; ')}; guards whose removal no near miss caught: ${loose.join('; ')}`);
   ok(`what Q114 (a) set apart is held, never silent: the founding case as it was (Gran's tangerine coat beside the grandma's marigold sweater), Noemi's cranberry dress, Dex's teal t-shirt and In it goes' boy's gray hoodie are each no pair, and each a pair again with garment and hairstyle taken out of a copy, as before pass NQ`,
     pastHeld.length === 0 && pastBack, `paired still: ${pastHeld.join('; ')}; pairs again without garment and hairstyle: ${pastBack}`); }
+// Since pass OD's round one (R1-L MUST FIX 3): a row's check clause names the hair its prompt gives. The merge gave three children of pass
+// OD's lesson paintings new looks in the prompt and the alt and left the old look in the check (P229's "in short locs", P230's "blond hair
+// in one high topknot", P231's "hair short and red, with bangs, and freckles"), so each row asked the painter for one child and the
+// checker for another, and no test read it. Here each clause of a check that says a person's hair (the girl's, the boy's, the teacher's,
+// cut at a comma that turns to his or her clothes) is read for its hair's color words (the look tool's HAIR_FAMILIES) and style words, and
+// each must stand in what the prompt says of that person (from the person's word to the next person's, a teacher's look running on through
+// "a man with" or "a woman with"), hyphens read as spaces. Read for pass OD's rows, P224 to P231 and S4307 to S4346; the three rows as the
+// merge left them, planted, each caught.
+{ const { HAIR_FAMILIES } = await import('../tools/look-echoes.mjs');
+  const OD_SERIALS = new Set([...Array.from({ length: 8 }, (_, i) => `P${224 + i}`), ...Array.from({ length: 40 }, (_, i) => `S${4307 + i}`)]);
+  const HAIRY = /\b(?:hair|haircut|bob|ponytail|pigtails|afro|curls|pixie|buns?|braids?|mohawk|puffs?|mop|topknot|crew cut|buzz|locs|dreadlocks|twists|cornrows|bangs|fade|beard)\b/;
+  const STYLE = /\b(?:long|short|curly|straight|wavy|bob|bowl|fade|high top|ponytail|pigtails|afro|curls|pixie|buns?|braids?|mohawk|puffs?|mop|topknot|crew cut|buzz|locs|dreadlocks|twists|cornrows|bangs|spiky|loose|shoulder length|chin length|bald|beard|freckles)\b/g;
+  const flat = (t) => String(t).toLowerCase().replace(/-/g, ' ');
+  const COLORS = HAIR_FAMILIES.map(([, re]) => new RegExp(re.source.replace(/-/g, ' '), 'g'));
+  const hairWords = (t) => [...new Set([...COLORS.flatMap((re) => [...flat(t).matchAll(re)].map((m) => m[0])), ...(flat(t).match(STYLE) || [])])];
+  const segmentOf = (prompt, who) => { const p = flat(prompt); const hits = [...p.matchAll(/\b(girl|boy|teacher|mom|dad|grandma|grandpa|baby)\b/g)];
+    return hits.map((h, i) => [h[1], p.slice(h.index, i + 1 < hits.length ? hits[i + 1].index : h.index + 240)]).filter(([w]) => w === who).map(([, s]) => s).join(' | '); };
+  const clausesOf = (check) => String(check).split(';').map((c) => c.trim().replace(/, (?:his|her|their) .*$/, '')).map((c) => [/^the (girl|boy|teacher|mom|dad|grandma|grandpa)'s\b/.exec(c), c]).filter(([m, c]) => m && HAIRY.test(c)).map(([m, c]) => [m[1], c.slice(m[0].length)]);
+  const offIn = (serial, prompt, check) => clausesOf(check).flatMap(([who, c]) => { const seg = segmentOf(prompt, who); return hairWords(c).filter((w) => !new RegExp(`\\b${w}\\b`).test(seg)).map((w) => `${serial} ${who}: ${w}`); });
+  const rowsOf = (text) => text.split('\n').map((l) => /^\| ([SP]\d+) \| [^|]+ \| ([^|]*) \|/.exec(l)).filter((m) => m && OD_SERIALS.has(m[1])).map((m) => { const i = m[2].indexOf('(check:'); return [m[1], i < 0 ? m[2] : m[2].slice(0, i), i < 0 ? '' : m[2].slice(i + 7)]; });
+  const odRows = rowsOf(ledger); const clauses = odRows.reduce((n, [, , c]) => n + clausesOf(c).length, 0); const offNow = odRows.flatMap(([s, p, c]) => offIn(s, p, c));
+  // The three rows as the merge left them: each hair clause put back as round one read it.
+  const MERGED = { P229: ['boy', ' hair dark brown, in short locs'], P230: ['girl', ' blond hair in one high topknot'], P231: ['boy', ' hair short and red, with bangs, and freckles'] };
+  const caught = Object.entries(MERGED).filter(([serial, [who, was]]) => { const row = odRows.find(([s]) => s === serial); if (!row) return false;
+    const check = row[2].split(';').map((c) => (new RegExp(`^\\s*the ${who}'s\\b`).test(c) && HAIRY.test(c) ? ` the ${who}'s${was}` : c)).join(';'); return offIn(serial, row[1], check).length > 0; }).map(([s]) => s);
+  ok(`every check clause of pass OD's picture rows that says a person's hair names the hair its prompt gives that person, by color and style words (${odRows.length} rows, ${clauses} hair clauses read; ${offNow.length} not); the three rows as the merge left them (P229 in short locs, P230 in one high topknot, P231 short and red with bangs), planted, ${caught.length} of 3 caught`,
+    odRows.length === 48 && clauses >= 15 && offNow.length === 0 && caught.length === 3, `off: ${offNow.join('; ')}; caught: ${caught.join(', ')}`); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

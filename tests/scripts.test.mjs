@@ -31,7 +31,9 @@ const pairPictureWaited = new Set();
 const SIGN_IN_PICTURE_WAITS = ['please-and-thank-you:bear', 'please-and-thank-you:rabbit', 'join-in-play:bear', 'join-in-play:rabbit',
   'two-ideas-more:cat', 'two-ideas-more:duck', 'listen-to-the-story:duck', 'listen-to-the-story:bear', 'listen-to-the-story:cat',
   'play-with-a-plan:rabbit', 'play-with-a-plan:bear',
-  'which-came-first:duck', 'which-came-first:cat', 'which-came-second:owl', 'which-came-second:bee', 'which-came-second:frog', 'three-steps:bear', 'three-steps:rabbit',
+  // Since pass OD (engineer C, EARMARKS A223) Second and last's owl waits no more: its third line asks which animal came second, between
+  // the owl and the frog, so the owl it draws is named there.
+  'which-came-first:duck', 'which-came-first:cat', 'which-came-second:bee', 'which-came-second:frog', 'three-steps:bear', 'three-steps:rabbit',
   'story-questions:fox', 'story-questions:owl', 'story-questions:rabbit', 'tell-it-again:fox', 'tell-it-again:owl'];
 const signInPictureWaited = new Set();
 // What names each kind of picture a lesson line can show (EARMARKS A159, pass NX). Until pass NX the check of drawn pictures read icons
@@ -1224,7 +1226,13 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   // Since pass NZ Feelings and what we do waits at 1, where it waited at 3: the moments its lines now say (engineer A) broke two of its
   // even runs, and a count that falls is written down; and Being a good friend at 2, where it waited at 3, its third paragraph's even
   // run broken by the sentence that says you are mean and you are not my friend are not what to say.
-  const LESSON_FLOW_WAITS = { 'red-and-blue': 1, 'find-the-match': 1, 'big-and-small': 1, 'one-and-two': 1, 'more-or-fewer': 5, 'first-marks': 1, 'yellow-and-green': 1, 'triangles-too': 2, 'big-and-little': 1, 'one-more-one-fewer': 27, 'join-in-play': 1, 'talk-with-a-friend': 4, 'talk-about-it': 4, 'rhymes-with-pictures': 7, 'circle-and-square': 2, 'a-and-b': 4, 'not-the-same': 1, 'listen-and-tap-pictures': 4, 'animal-sounds': 1, 'two-steps': 2, 'two-steps-more': 3, 'two-ideas': 2, 'two-ideas-more': 6, 'learning-words': 1, 'count-and-sort-words': 2, 'people-and-events': 1, 'same-and-different': 1, 'match-the-vehicles': 2, 'match-the-things': 1, 'match-the-water-animals': 1, 'match-the-land-animals': 3, 'match-the-shapes': 1, 'match-the-solids': 2, 'more-and-fewer-5': 2, 'bigger-and-smaller': 2, 'patterns': 12, 'count-to-3': 5, 'connect-the-dots': 1, 'taking-turns': 3, 'big-bigger-biggest': 2, 'helpers-all-around': 1, 'feelings-show': 1, 'good-friend': 2, 'play-together': 1, 'listen-for-rhymes': 2, 'first-sounds': 1, 'which-came-first': 3, 'which-came-second': 5, 'big-letters': 1, 'first-letter-tracing': 1, 'more-big-letters': 2, 'trace-straight-letters': 3, 'three-steps': 1, 'three-steps-more': 3, 'more-learning-words': 2, 'sort-and-shape-words': 3, 'words-go-together': 1 };
+  // Since pass OD (engineer C, EARMARKS A223) three counts fell and are written down: Listen and tap waits at 3, where it waited at 4 (its
+  // flower line says the strawberry in one longer sentence, which broke a choppy run), Second and last at 4, where it waited at 5 (its two
+  // lines that ask which animal came second and last each say the place, between the owl and the frog and at the very end, which
+  // broke a choppy run), and Let's play together at 0, where it waited at 1 (its eighth line's high five, now one when your friend
+  // holds up a hand, puts a sentence opening When among the three that opened with A); its 0 is kept, so the floor guard reads the
+  // wait fall, where a wait taken off reads as gone.
+  const LESSON_FLOW_WAITS = { 'red-and-blue': 1, 'find-the-match': 1, 'big-and-small': 1, 'one-and-two': 1, 'more-or-fewer': 5, 'first-marks': 1, 'yellow-and-green': 1, 'triangles-too': 2, 'big-and-little': 1, 'one-more-one-fewer': 27, 'join-in-play': 1, 'talk-with-a-friend': 4, 'talk-about-it': 4, 'rhymes-with-pictures': 7, 'circle-and-square': 2, 'a-and-b': 4, 'not-the-same': 1, 'listen-and-tap-pictures': 3, 'animal-sounds': 1, 'two-steps': 2, 'two-steps-more': 3, 'two-ideas': 2, 'two-ideas-more': 6, 'learning-words': 1, 'count-and-sort-words': 2, 'people-and-events': 1, 'same-and-different': 1, 'match-the-vehicles': 2, 'match-the-things': 1, 'match-the-water-animals': 1, 'match-the-land-animals': 3, 'match-the-shapes': 1, 'match-the-solids': 2, 'more-and-fewer-5': 2, 'bigger-and-smaller': 2, 'patterns': 12, 'count-to-3': 5, 'connect-the-dots': 1, 'taking-turns': 1, 'big-bigger-biggest': 2, 'helpers-all-around': 1, 'feelings-show': 1, 'good-friend': 2, 'play-together': 0, 'listen-for-rhymes': 2, 'first-sounds': 1, 'which-came-first': 3, 'which-came-second': 4, 'big-letters': 1, 'first-letter-tracing': 1, 'more-big-letters': 2, 'trace-straight-letters': 3, 'three-steps': 1, 'three-steps-more': 3, 'more-learning-words': 2, 'sort-and-shape-words': 3, 'words-go-together': 1 };
   const all = youngLessons(); const over = all.map((x) => [x.mod.id, lessonFlowFlags(x.mod)]).filter(([id, f]) => f.length > (LESSON_FLOW_WAITS[id] || 0)).map(([id, f]) => `${id}: ${f.join('; ')}`);
   // A count that fell is written down at once, so it can never rise again unseen (round three's code read: a wait above a lesson's
   // count let it grow back), and a wait names a lesson that is still read.
@@ -1992,17 +2000,26 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
     keysRight(ui, shim.DEVICE_KEYS) && newSetting !== ui && !keysRight(newSetting, shim.DEVICE_KEYS) && !keysRight(ui, shim.DEVICE_KEYS.filter((k) => !/theme/.test(k))) && recordOutside !== ui && !keysRight(recordOutside, shim.DEVICE_KEYS) && formsMissed.length === 0 && outsidePasses,
     JSON.stringify({ direct: directKeys(ui), contract: contractKeys(ui), formsMissed, outsidePasses }));
   const branch = (src, name) => { const at = src.indexOf(`  if (screen === '${name}') {`); const next = src.indexOf("  if (screen === '", at + 10); return at < 0 ? '' : src.slice(at, next < 0 ? undefined : next); };
-  const noteOnlyThere = (src) => [...src.matchAll(/<HomeScreenNote\b/g)].length === 1 && /<HomeScreenNote\b/.test(branch(src, 'educator-pick')) && /const homeNoteShown = !!\(educator && !homeNoteSeen && tourStep < 0 && !tourPending/.test(branch(src, 'educator-pick'));
-  const onOverview = ui.replace("  if (screen === 'overview') {", "  if (screen === 'overview') { const planted = <HomeScreenNote onDone={() => {}} />;");
-  ok('the Home Screen note is drawn in one place, My Classroom, behind the educator\'s PIN, once the tour is done (pass OA; a drawing on a student\'s overview planted, caught)', noteOnlyThere(ui) && onOverview !== ui && !noteOnlyThere(onOverview));
+  // The note to add the app (pass OA's Home Screen note and, since pass OB, a Mac's Dock note) is drawn in one place, My Classroom, behind the
+  // educator's PIN, once the tour is done, as the note addAppNoteFor names (tests/e2e/storage-move.mjs reads its words on an iPhone and a Mac).
+  const noteOnlyThere = (src) => [...src.matchAll(/<AddAppNote\b/g)].length === 1 && /<AddAppNote kind=\{appNoteKind\}/.test(branch(src, 'educator-pick'))
+    && /const appNoteKind = educator && !homeNoteSeen && tourStep < 0 && !tourPending && typeof navigator !== 'undefined'\s+\? addAppNoteFor\(/.test(branch(src, 'educator-pick'));
+  const onOverview = ui.replace("  if (screen === 'overview') {", "  if (screen === 'overview') { const planted = <AddAppNote kind=\"dock\" onDone={() => {}} />;");
+  const ungated = ui.replace('const appNoteKind = educator && !homeNoteSeen && tourStep < 0 && !tourPending', 'const appNoteKind = educator && !homeNoteSeen');
+  ok('the note to add the app (the Home Screen note, and since pass OB a Mac\'s Dock note) is drawn in one place, My Classroom, behind the educator\'s PIN, once the tour is done, as addAppNoteFor names it (pass OA; a drawing on a student\'s overview planted, caught; since pass OB the tour\'s wait taken out, planted, caught)',
+    noteOnlyThere(ui) && onOverview !== ui && !noteOnlyThere(onOverview) && ungated !== ui && !noteOnlyThere(ungated));
   const KEEP = "if (screen === 'educator-pick' && educator && typeof window !== 'undefined' && typeof window.__eduKeepStorage === 'function') window.__eduKeepStorage();";
   const keepOnlyThere = (src) => [...src.matchAll(/__eduKeepStorage\(\)/g)].length === 1 && src.includes(KEEP);
   const anyScreen = ui.replace(KEEP, "if (typeof window !== 'undefined' && typeof window.__eduKeepStorage === 'function') window.__eduKeepStorage();");
   ok('the request to keep storage is made from My Classroom alone, with an educator signed in (pass OA; the screen\'s condition taken out, planted, caught)', keepOnlyThere(ui) && anyScreen !== ui && !keepOnlyThere(anyScreen));
-  // The note sends the educator to Backup classroom, so those must be the very words of My Classroom's link, and its page must restore.
-  const linkRight = (src) => L.HOME_SCREEN_NOTE.lines.join(' ').includes('Backup\u00A0classroom') && /setScreen\('backup'\)[^>]*>Backup classroom<\/button>/.test(src) && src.includes('>Restore from backup');
+  // The note sends the educator to Backup classroom, so those must be the very words of My Classroom's link, and its page must restore; since
+  // pass OB each of the two notes says so (ADD_APP_NOTES), the Dock note as well as the Home Screen note.
+  const linkRight = (src, notes = L.ADD_APP_NOTES) => Object.values(notes).length === 2 && Object.values(notes).every((n) => n.lines.join(' ').includes('Backup\u00A0classroom'))
+    && /setScreen\('backup'\)[^>]*>Backup classroom<\/button>/.test(src) && src.includes('>Restore from backup');
   const renamed = ui.replace('>Backup classroom</button>', '>Back up the classroom</button>');
-  ok('the note\'s "Backup classroom" is the very name of My Classroom\'s link to the page that restores (pass OA; the link renamed, planted, caught)', linkRight(ui) && renamed !== ui && !linkRight(renamed)); }
+  const dockUnlinked = { ...L.ADD_APP_NOTES, dock: { ...L.DOCK_NOTE, lines: L.DOCK_NOTE.lines.map((t) => t.replace('Backup\u00A0classroom', 'the backup page')) } };
+  ok('each note\'s "Backup classroom" is the very name of My Classroom\'s link to the page that restores (pass OA; the link renamed, planted, caught; since pass OB the Dock note\'s words without it, planted, caught)',
+    linkRight(ui) && renamed !== ui && !linkRight(renamed) && !linkRight(ui, dockUnlinked)); }
 // A read of the saved work that fails stops the step that asked, and nothing is written after it (pass OA, round one's code read, MF1:
 // storageGet answered null for any throw, so one failed read and the next save wrote a fresh record over a child's whole log). Since then
 // storageGet lets a failure through on the page's own storage, which marks its missing key (tools/store-shim.mjs; the browser test's
@@ -2108,5 +2125,30 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const unguarded = swapOnce(ui, GUARD, 'const saveColors = (state) => { if (record) saveColorState(record.name, state); };');
   ok(`a child's colors are saved only for the student whose colors were read whole, every writer through saveColors (${[...ui.matchAll(/\bsaveColors\(state\)/g)].length} writers; pass OA, round one's code read, MF1; one writer put back to saveColorState and saveColors without its guard, each planted, caught)`,
     colorsRight(ui) && oneDirect !== ui && !colorsRight(oneDirect) && !!unguarded && !colorsRight(unguarded)); }
+// Every drawing's look draws with only the colors it is handed (pass OB, round two's lesson and code read, its MUST FIX 1): drawThing
+// hands a look that is a function the live palette, lookArt({ grey, gold, dk, dkPaper, uid }), and a look reads only the names it takes
+// from that object, since the palette is a const inside the drawing function and is no name where ICON_LOOKS is written. Fix engineer
+// FA's door~ajar took ({ dk }) and filled its knob with gold, so Classroom helpers' line 5 and Our classroom jobs' line 3 stopped the
+// page ("ReferenceError: gold is not defined") and neither lesson could be finished, while every check passed: part 100 reads the look's
+// text and never draws it. Read here from the screen code: each entry of ICON_LOOKS, its comments taken out, uses no name of the palette
+// it does not take, and a look that is not a function uses none; the call still hands the five names. Planted, the door's ({ dk }) put
+// back, caught by name; a near miss, a palette name inside a look's comment, passed.
+{ const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8');
+  const PALETTE = ['grey', 'gold', 'dk', 'dkPaper', 'uid'];
+  const handsAll = ui.includes('lookArt({ grey, gold, dk, dkPaper, uid })');
+  const unhanded = (text) => { const a = text.indexOf('const ICON_LOOKS = {'); const b = text.indexOf('\n};', a); if (a < 0 || b < 0) return ['no ICON_LOOKS'];
+    const lines = text.slice(a, b).split('\n').slice(1); const entries = []; let cur = null;
+    for (const l of lines) { const m = /^  '([^']+)': (.*)$/.exec(l); if (m) { cur = { name: m[1], text: m[2] }; entries.push(cur); } else if (cur) cur.text += '\n' + l; }
+    const bare = (s) => s.replace(/\{\/\*[\s\S]*?\*\/\}/g, '').replace(/^\s*\/\/.*$/gm, '');
+    const out = [];
+    for (const e of entries) { const fn = /^\(\{([^}]*)\}\) =>/.exec(e.text); const takes = new Set(fn ? fn[1].split(',').map((x) => x.trim()).filter(Boolean) : []);
+      const body = bare(fn ? e.text.slice(fn[0].length) : e.text);
+      for (const n of PALETTE) if (new RegExp(`\\b${n}\\b`).test(body) && !takes.has(n)) out.push(`${e.name} uses ${n}`); }
+    return entries.length < 30 ? ['only ' + entries.length + ' entries read'] : out; };
+  const live = unhanded(ui);
+  const planted = unhanded(ui.replace("'door~ajar': ({ dk, gold }) =>", "'door~ajar': ({ dk }) =>"));
+  const nearMiss = unhanded(ui.replace("'door~ajar': ({ dk, gold }) =>", "'door~ajar': ({ dk, gold }) => {/* the knob is gold, and grey is not used */}"));
+  ok(`every drawing's look uses only the colors it is handed: each entry of ICON_LOOKS, its comments taken out, names no part of the palette (grey, gold, dk, dkPaper, uid) it does not take, and the drawing hands it all five (pass OB, round two's lesson and code read; the open door's ({ dk }) put back, planted, caught by name; a palette name in a comment passed)`,
+    handsAll && live.length === 0 && planted.join() === 'door~ajar uses gold' && nearMiss.length === 0, JSON.stringify({ handsAll, live, planted, nearMiss })); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

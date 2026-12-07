@@ -44,7 +44,7 @@ import { execSync, spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, readdirSync, readFileSync, existsSync, rmSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const PAGE = new URL('../tests/e2e/page.html', import.meta.url).href;
 
@@ -82,7 +82,7 @@ export function scrollPlaces(pageHeight, viewHeight) {
 export async function isBlank(sharp, buffer) { const { channels } = await sharp(buffer).stats(); return channels.every((c) => c.min === c.max); }
 
 // Opens the page for each size and theme, steps through the modules, and writes the pictures and the index.
-export async function lessonLook({ ids, out, sizes = ['390x844'], themes = ['light', 'dark'], seeds = [1, 2, 3], cover = false, coverCap = 40, lines = true, questions = true, log = console.log }) {
+export async function lessonLook({ ids, out, sizes = ['390x844'], themes = ['light', 'dark'], seeds = [1, 2, 3], cover = false, coverCap = 40, lines = true, questions = true, log = console.log, page: pageUrl = PAGE }) {
   const L = await import(new URL('../src/logic.mjs', import.meta.url).href);
   // A module id the app does not know stops the run before any browser opens, naming each (exit code 2 at the command line), so a
   // misspelled id never reads as "0 pictures of 0 screens" and a pass. Since pass NQ's F4 (round three's code read) it stops first,
@@ -112,7 +112,18 @@ export async function lessonLook({ ids, out, sizes = ['390x844'], themes = ['lig
       const ctx = await browser.newContext({ viewport: { width, height }, hasTouch: true, reducedMotion: 'reduce' });
       await ctx.addInitScript((t) => { try { localStorage.setItem('edusphere_v1_theme', t); } catch (e) { /* no storage */ } }, theme);
       const page = await ctx.newPage(); page.on('pageerror', (e) => pageErrors.push(`${size} ${theme}: ${String(e).slice(0, 200)}`));
-      await page.goto(PAGE); await page.addStyleTag({ content: 'body { margin: 0 !important; }' });
+      // A drawing that throws is caught by the app's own error screen, so no pageerror comes (pass OB, round two's lesson read, its
+      // SHOULD CONSIDER 9: an open door's look used a color it was not handed, two lessons stopped on their first door, and this tool
+      // counted no page error while its walk waited at the stopped line). So the console's errors are kept, and after each picture a
+      // screen that shows the error screen's words is a page error by name, and the lesson's walk stops there.
+      const consoleErrors = []; page.on('console', (msg) => { if (msg.type() === 'error') consoleErrors.push(msg.text().replace(/\s+/g, ' ').slice(0, 200)); });
+      const crashed = () => page.evaluate(() => (document.body.innerText || '').includes('Something went wrong on this page.')).catch(() => false);
+      // Once the error screen is up the app stays on it, so the walk at this size and theme stops there by name (the read of the last
+      // words of pass OB: after a crash on a line, the questions and the next lesson waited for a screen that never came, and the run
+      // ended on a timeout that named nothing). Each lesson not read after it is named, and the index and the summary are still written.
+      let dead = false;
+      const crashNote = (where) => { dead = true; pageErrors.push(`${size} ${theme}: ${where} shows the page's error screen (${consoleErrors.filter((e) => /Error/.test(e)).slice(-1)[0] || consoleErrors.slice(-1)[0] || 'no console error read'})`); };
+      await page.goto(pageUrl); await page.addStyleTag({ content: 'body { margin: 0 !important; }' });
       const screenIs = (n) => page.waitForFunction((x) => window.__eduTest && window.__eduTest.screen === x, n, { timeout: 15000 });
       const settle = () => page.waitForFunction(() => !window.__eduSettleUntil || Date.now() >= window.__eduSettleUntil, null, { timeout: 5000 }).catch(() => {});
       const tapIf = async (name) => { const b = page.getByRole('button', { name, exact: true }); if (await b.count()) { await b.first().click({ force: true }); await page.waitForTimeout(250); return true; } return false; };
@@ -138,10 +149,12 @@ export async function lessonLook({ ids, out, sizes = ['390x844'], themes = ['lig
       // The modules of one level are read in one walk-through.
       const byLevel = new Map(); for (const m of mods) { const lv = levelOf(m); if (!byLevel.has(lv.id)) byLevel.set(lv.id, { lv, list: [] }); byLevel.get(lv.id).list.push(m); }
       for (const { lv, list } of byLevel.values()) {
+        if (dead) { for (const m of list) problems.push(`${m.id} at ${size} ${theme}: not read, the page stopped on its error screen before it`); continue; }
         await page.evaluate(() => window.__eduTest.goTo('educator-pick')); await page.waitForTimeout(300); for (const n of ['Skip tour', 'Later', 'Got it']) await tapIf(n);
         await settle(); await page.getByRole('button', { name: `Walk through ${lv.title.toLowerCase()}` }).first().click({ force: true }); await screenIs('overview'); await page.waitForTimeout(400);
         for (const m of list) {
           const stemBase = m.id;
+          if (dead) { problems.push(`${m.id} at ${size} ${theme}: not read, the page stopped on its error screen before it`); continue; }
           if (lines) {
             await page.evaluate(() => window.__eduTest.goTo('overview')); await screenIs('overview'); await page.waitForTimeout(200);
             await page.evaluate((id) => window.__eduTest.openModule(id), m.id); await screenIs('lesson'); await page.waitForTimeout(700);
@@ -150,11 +163,12 @@ export async function lessonLook({ ids, out, sizes = ['390x844'], themes = ['lig
             if (dots > 0) {
               // A stepped lesson: each line, with its words from the screen, then Next.
               for (let i = 0; i < dots; i++) {
-                for (let t = 0; t < 40 && (await stepOf()) !== i; t++) { if (t % 10 === 9) await page.locator('[data-lesson-nav] button[aria-label="Next"]').first().click({ force: true }).catch(() => {}); await page.waitForTimeout(100); }
+                for (let t = 0; t < 40 && (await stepOf()) !== i && !(t % 10 === 5 && (await crashed())); t++) { if (t % 10 === 9) await page.locator('[data-lesson-nav] button[aria-label="Next"]').first().click({ force: true }).catch(() => {}); await page.waitForTimeout(100); }
                 await page.waitForTimeout(250);
-                if ((await stepOf()) !== i) { problems.push(`${m.id} line ${i + 1}: the page shows line ${(await stepOf()) + 1}`); continue; }
+                if ((await stepOf()) !== i) { if (await crashed()) { crashNote(`${m.id} line ${i + 1}`); break; } problems.push(`${m.id} line ${i + 1}: the page shows line ${(await stepOf()) + 1}`); continue; }
                 const words = await page.evaluate(() => { const p = document.querySelector('[data-lesson-words]'); return p ? p.textContent.replace(/\s+/g, ' ').trim() : ''; });
                 const it = item(m.id, `line-${String(i + 1).padStart(2, '0')}`, { order: i, title: `Lesson line ${i + 1} of ${dots}`, words }); it.pictures.push({ size, theme, names: await shoot(`${stemBase}__${it.key}`) });
+                if (await crashed()) { crashNote(`${m.id} line ${i + 1}`); break; }
                 if (i < dots - 1) await page.locator('[data-lesson-nav] button[aria-label="Next"]').first().click({ force: true });
               }
             } else {
@@ -163,19 +177,22 @@ export async function lessonLook({ ids, out, sizes = ['390x844'], themes = ['lig
               const it = item(m.id, 'line-01', { order: 0, title: 'Lesson page', words }); it.pictures.push({ size, theme, names: await shoot(`${stemBase}__${it.key}`) });
             }
           }
-          if (questions) {
+          if (questions && !dead) {
             for (const bank of m.generators || []) for (const seed of bankSeeds.get(m.id + '/' + bank)) {
-              const shown = await page.evaluate(([g, s, id]) => window.__eduTest.showQuestion(g, s, id), [bank, seed, m.id]);
-              if (!shown) { problems.push(`${m.id} ${bank} seed ${seed}: the page would not deal it`); continue; }
-              await screenIs('practice'); await page.waitForTimeout(600);
+              if (dead) break;
+              const shown = await page.evaluate(([g, s, id]) => window.__eduTest.showQuestion(g, s, id), [bank, seed, m.id]).catch(() => false);
+              if (!shown) { if (await crashed()) { crashNote(`${m.id} ${bank} seed ${seed}`); break; } problems.push(`${m.id} ${bank} seed ${seed}: the page would not deal it`); continue; }
+              try { await screenIs('practice'); } catch (e) { if (await crashed()) { crashNote(`${m.id} ${bank} seed ${seed}`); break; } throw e; }
+              await page.waitForTimeout(600);
               const q = await page.evaluate(() => { const x = window.__eduTest.question; return x ? JSON.parse(JSON.stringify(x)) : null; });
               const it = item(m.id, `q-${bank}-s${String(seed).padStart(4, '0')}`, { order: 1000 + (m.generators || []).indexOf(bank) * 100000 + seed, title: `Question ${bank}, seed ${seed}`, q: q ? { prompt: q.prompt, story: q.story || null, choices: q.choices || null, answer: q.answer } : null });
               it.pictures.push({ size, theme, names: await shoot(`${stemBase}__${it.key}`) });
+              if (await crashed()) { crashNote(`${m.id} ${bank} seed ${seed}`); break; }
             }
           }
-          log(`read ${m.id} at ${size} ${theme}`);
+          log(`read ${m.id} at ${size} ${theme}${dead ? ' (stopped on the error screen)' : ''}`);
         }
-        await page.evaluate(() => window.__eduTest.goTo('overview')).catch(() => {}); await tapIf('Exit');
+        if (!dead) { await page.evaluate(() => window.__eduTest.goTo('overview')).catch(() => {}); await tapIf('Exit'); }
       }
       await ctx.close();
     }
@@ -238,6 +255,20 @@ async function selfTest() {
     ok('each picture is the screen at its own size (390 by 844), not a whole page', sizes.every((s) => s === '390x844'), sizes);
     console.log(`  ${files.length} pictures in ${Math.round((Date.now() - t0) / 1000)} s`);
   } finally { rmSync(out, { recursive: true, force: true }); }
+  // A drawing that throws, planted (the read of the last words of pass OB): the page with pass OB's first open door, whose look used a
+  // color it was not handed, walked through two lessons with their lines and questions, as the lead's first look ran it. The run ends by
+  // itself, names the line and the console's error, names the lesson after it as not read, and still writes its index.
+  const html = readFileSync(fileURLToPath(PAGE), 'utf8'); const DOOR = "'door~ajar': ({ dk, gold })";
+  const plantDir = mkdtempSync(join(tmpdir(), 'lesson-look-plant-')); const plantOut = join(plantDir, 'out');
+  try {
+    const once = html.split(DOOR).length === 2; writeFileSync(join(plantDir, 'page.html'), html.replace(DOOR, "'door~ajar': ({ dk })"));
+    let threw = ''; let r = null;
+    try { r = await lessonLook({ ids: ['classroom-helpers', 'our-classroom-jobs'], out: plantOut, sizes: ['390x844'], themes: ['light'], seeds: [1], page: pathToFileURL(join(plantDir, 'page.html')).href, log: () => {} }); } catch (e) { threw = String(e).slice(0, 200); }
+    const named = !!r && r.problems.some((x) => /classroom-helpers line \d+ shows the page's error screen \(.*gold is not defined/.test(x));
+    const after = !!r && r.problems.some((x) => /^our-classroom-jobs at 390x844 light: not read, the page stopped on its error screen/.test(x));
+    ok('a drawing that throws, planted (the open door with a color it is not handed), ends the walk by name: the line and the console\'s error named, the lesson after it named as not read, no timeout, and the index written',
+      once && !threw && named && after && existsSync(join(plantOut, 'index.md')), { once, threw, problems: r ? r.problems.slice(0, 4) : null });
+  } finally { rmSync(plantDir, { recursive: true, force: true }); }
   console.log(`\n${passed} passed, ${failed} failed`);
   return failed ? 1 : 0;
 }

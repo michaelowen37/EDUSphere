@@ -1208,7 +1208,7 @@ STORIES['feelings-show'] = {
     'They breathed in slowly, like smelling a flower, and out slowly, like blowing out a candle. The hot feeling got smaller.',
     'Yara turned to Remy and used her words. I feel mad, she said, because your juice spilled on my dragon.',
     'Remy\'s lip shook. I\'m sorry, he said, and he helped her wipe up the juice.',
-    'After that they drew a new dragon side by side, and Yara gave Remy a high five.',
+    'After that they drew a new dragon side by side. Remy held up a hand, and Yara gave him a soft high five.',
     'Feelings show in what we do, and we can choose kind ways to show them.',
   ],
 };
@@ -1265,7 +1265,7 @@ STORIES['play-together'] = {
     'So Kian put the block back, smiled and waved. Hi, I\'m Kian, he said. What are you making?',
     'A house, said Lola, and she smiled. Do you want to help me build it?',
     'Yes, please! said Kian, and Lola made room on the rug. They built together, block by block, and Kian said, I like your house.',
-    'When the little house was done, they gave each other a high five.',
+    'When the little house was done, Lola held up a hand, and Kian gave her a soft high five.',
     'Smile and say hi to start playing, and ask about your friend\'s game.',
   ],
 };
@@ -1281,7 +1281,7 @@ STORIES['play-with-a-plan'] = {
     'Then Rowan had an idea. Let\'s make a plan, he said. You make the pizza, and I bring the plates.',
     'Freya nodded and pressed the toy pepperoni back on, one, two, three. Rowan set out the plates in a neat row.',
     'Can I bring cups too? asked Rowan. Is that okay? Okay! said Freya, and she grinned.',
-    'When their teacher came by, they served her a hot slice, with a cup beside the plate. We did it! they cheered, and gave each other a high five.',
+    'When their teacher came by, they served her a hot slice, with a cup beside the plate. We did it! they cheered. Freya held up a hand, and Rowan gave her a soft high five.',
     'Playing together can be more fun with a plan. Make a plan together, and each friend does a part.',
   ],
 };
@@ -8147,6 +8147,588 @@ STORIES['stay-with-it'] = {
     '[slowly, warmly] Stay with one thing until it is done. Go one step at a time, and come back when something pulls you away.',
   ],
 };
+// Pass OB (story writer): the short stories of the nine pre-K lessons that finish Domain I's 2027 outcomes (jobs and materials,
+// playing beside and with friends, friends, and rules with their reminders). In plain terms: each is a small picture-book story a child
+// hears after the lesson's first passed round, with one child, a small problem that trying harder does not fix, a grown-up who waits and
+// gives a hint, and a closing line that is the lesson's key idea, word for word. Every child here is a one-off of this story alone
+// (never the two children the lesson names, whose looks belong to the lessons' own paintings), and no core cast appears.
+STORIES['clean-up-time'] = {
+  about: 'a digger book that was not on the shelf where books go, and the place where Hamish had left it',
+  more: [{ serial: 'S4262', after: 2, alt: 'The boy standing at the shelf with a wobbly lip, his teacher kneeling down beside him' }, { serial: 'S4263', after: 4, alt: 'The boy pointing down at the digger book, lying flat on the floor beside the box of blocks' }, { serial: 'S4264', after: 7, alt: 'A small girl taking the digger book from the shelf, the boy smiling beside her' }],
+  title: 'The digger book', art: 'S4261', cast: [],
+  alt: 'A small boy reaching toward a low shelf of picture books in a classroom, his teacher standing nearby',
+  words: [
+    'Hamish loved the book with the big yellow digger on the front. At school, he went straight to the shelf to get it.',
+    'The digger book was not there. He looked along the whole shelf, and then he looked again.',
+    'His lip began to wobble, and his teacher knelt down beside him. Where did you read it last? his teacher asked.',
+    'Hamish thought hard. By the blocks! he said, and he hurried over to look.',
+    'There lay the digger book, flat on the floor by the box of blocks. I left it here! said Hamish.',
+    'Books go back on the shelf when we are done, said his teacher. Then everyone can find them.',
+    'So Hamish read his book, turning each page gently. Clean-up time! called his teacher. Hamish slid the book back into its place on the shelf, thump. His friends put the blocks in the box.',
+    'After snack, a girl went to the shelf. She found the digger book right away, and Hamish smiled.',
+    'When we are done, we put our things back where they go, so everyone can use them.',
+  ],
+  audio: [
+    '[warmly] Hamish loved the book with the big yellow digger on the front. [eagerly] At school, he went straight to the shelf to get it.',
+    '[puzzled] The digger book was not there. [slowly] He looked along the whole shelf, and then he looked again.',
+    '[softly] His lip began to wobble, and his teacher knelt down beside him. [pause] [in a calm, friendly voice] Where did you read it last? his teacher asked.',
+    '[thoughtful] Hamish thought hard. [in a small, husky voice, brightening] By the blocks! he said, [eagerly] and he hurried over to look.',
+    '[delighted] There lay the digger book, flat on the floor by the box of blocks. [in a small, husky voice, surprised] I left it here! said Hamish.',
+    '[in a calm, friendly voice] Books go back on the shelf when we are done, said his teacher. Then everyone can find them.',
+    '[calmly] So Hamish read his book, turning each page gently. [in a calm, friendly voice, calling] Clean-up time! called his teacher. [steady] Hamish slid the book back into its place on the shelf, [a book thumping softly onto a wooden shelf] thump. His friends put the blocks in the box.',
+    '[cheerful] After snack, a girl went to the shelf. [warmly] She found the digger book right away, and Hamish smiled.',
+    '[slowly, warmly] When we are done, we put our things back where they go, so everyone can use them.',
+  ],
+};
+STORIES['classroom-helpers'] = {
+  about: 'a girl who wanted to be the line leader, a watering can too heavy to tip alone, and a turn that came the next day',
+  more: [{ serial: 'S4266', after: 3, alt: 'The girl pulling a heavy green watering can with both hands, water sloshing onto her shoe, her teacher close by' }, { serial: 'S4267', after: 5, alt: 'The girl and her teacher tipping the watering can together, water pouring down onto the plant' }, { serial: 'S4268', after: 7, alt: 'The girl walking first in the line toward the classroom door with a big smile, a boy behind her, her teacher at the door' }],
+  title: 'The heavy watering can', art: 'S4265', cast: [],
+  alt: 'A small girl looking up at the helper chart on a classroom wall, her teacher beside her',
+  words: [
+    'Every morning, Tallulah looked at the helper chart. She wanted to be the line leader and walk first in the line.',
+    'But today her picture was beside the watering can. You are our plant helper, said her teacher.',
+    'Tallulah\'s shoulders dropped. I want to be the line leader, she said. The jobs change, so everyone gets a turn, said her teacher. Today the plant needs you.',
+    'So Tallulah went to get the watering can. It was full, and it was heavy. She pulled with both hands, and water sloshed onto her shoe.',
+    'Her teacher waited close by. Can you help me, please? asked Tallulah. Yes, said her teacher, and she held the bottom of the can.',
+    'Together they tipped it. Glug, glug, glug went the water, down to the thirsty plant.',
+    'You did a job for our whole class, said her teacher, and Tallulah stood up tall.',
+    'The next morning, the jobs had changed, and a boy was the plant helper. Tallulah was the line leader! She walked first in the line, all the way to the door.',
+    'A helper job is something you do for our class. Everyone gets a turn, and a grown-up helps.',
+  ],
+  audio: [
+    '[warmly] Every morning, Tallulah looked at the helper chart. [hopeful] She wanted to be the line leader and walk first in the line.',
+    '[calmly] But today her picture was beside the watering can. [in a bright, kind voice] You are our plant helper, said her teacher.',
+    '[softly] Tallulah\'s shoulders dropped. [in a small, clear voice, glum] I want to be the line leader, she said. [in a bright, kind voice, gently] The jobs change, so everyone gets a turn, said her teacher. Today the plant needs you.',
+    '[calmly] So Tallulah went to get the watering can. It was full, and it was heavy. [straining] She pulled with both hands, [water sloshing in a can] and water sloshed onto her shoe.',
+    '[calmly] Her teacher waited close by. [pause] [in a small, clear voice] Can you help me, please? asked Tallulah. [in a bright, kind voice] Yes, said her teacher, and she held the bottom of the can.',
+    '[steady] Together they tipped it. [water glugging out of a watering can] Glug, glug, glug went the water, down to the thirsty plant.',
+    '[in a bright, kind voice, proudly] You did a job for our whole class, said her teacher, and Tallulah stood up tall.',
+    '[cheerful] The next morning, the jobs had changed, and a boy was the plant helper. [delighted] Tallulah was the line leader! [proudly] She walked first in the line, all the way to the door.',
+    '[slowly, warmly] A helper job is something you do for our class. Everyone gets a turn, and a grown-up helps.',
+  ],
+};
+STORIES['our-classroom-jobs'] = {
+  about: 'a boy ready to draw a crocodile, a whole class with no paper, and the job chart that showed him why',
+  more: [{ serial: 'S4270', after: 2, alt: 'The boy looking down at the bare table in front of him with no paper, a friend beside him holding her crayon and waiting' }, { serial: 'S4271', after: 5, alt: 'The boy setting one sheet of paper on the table in front of a friend, a stack of paper on his arm' }, { serial: 'S4272', after: 7, alt: 'A girl setting a sheet of paper in front of the boy, who smiles up at her with a crayon in his hand' }],
+  title: 'The paper passer', art: 'S4269', cast: [],
+  alt: 'A small boy at a classroom table picking a green crayon out of a box of crayons',
+  words: [
+    'This week, Henrik was the paper passer. The job chart had his clothespin right beside that job.',
+    'At drawing time, he hurried to his table and picked a green crayon for a crocodile.',
+    'Then he looked down, and he had no paper. Nobody had paper! His friends all sat holding their crayons and waiting.',
+    'Why is nobody drawing? asked Henrik. His teacher did not say a word. She just looked at the job chart, and then at him.',
+    'Henrik looked up at the job chart too. Oops! he said. I am the paper passer!',
+    'He jumped up and got the stack of paper. A friend helped him carry it, and swish, swish, he set one sheet at every place.',
+    'Thank you, Henrik! called his friends, and crayons began to scratch all over the room. Your friends count on you, said his teacher. You forgot, you said oops, and you did your job.',
+    'The next week, the jobs changed. Henrik was the light helper, and a new paper passer set a sheet in front of him.',
+    'A classroom job is a way to help our class. Friends count on you, so do your job, and everyone gets a turn.',
+  ],
+  audio: [
+    '[warmly] This week, Henrik was the paper passer. The job chart had his clothespin right beside that job.',
+    '[eagerly] At drawing time, he hurried to his table and picked a green crayon for a crocodile.',
+    '[puzzled] Then he looked down, and he had no paper. [surprised] Nobody had paper! [slowly] His friends all sat holding their crayons and waiting.',
+    '[in a small, bright voice, puzzled] Why is nobody drawing? asked Henrik. [quietly] His teacher did not say a word. [pause] She just looked at the job chart, and then at him.',
+    '[slowly] Henrik looked up at the job chart too. [in a small, bright voice, gasping] Oops! he said. I am the paper passer!',
+    '[lively] He jumped up and got the stack of paper. [steady] A friend helped him carry it, [sheets of paper swishing onto a table] and swish, swish, he set one sheet at every place.',
+    '[in happy children\'s voices, calling] Thank you, Henrik! called his friends, [cheerful] and crayons began to scratch all over the room. [in a soft, smiling voice] Your friends count on you, said his teacher. You forgot, you said oops, and you did your job.',
+    '[calmly] The next week, the jobs changed. [warmly] Henrik was the light helper, and a new paper passer set a sheet in front of him.',
+    '[slowly, warmly] A classroom job is a way to help our class. Friends count on you, so do your job, and everyone gets a turn.',
+  ],
+};
+STORIES['take-care-of-things'] = {
+  about: 'a paper tree, a big puddle of glue that let every leaf slide, and the small dot that held one still',
+  more: [{ serial: 'S4274', after: 2, alt: 'The girl pressing a green paper leaf into a big white puddle of glue on her page, the leaf sliding' }, { serial: 'S4275', after: 4, alt: 'The girl pressing a new green leaf onto one small dot of glue, her teacher smiling beside her' }, { serial: 'S4276', after: 7, alt: 'The girl setting the glue bottle into the bin with a picture of a glue bottle on its front, her green paper tree on the table behind her' }],
+  title: 'The slippery leaf', art: 'S4273', cast: [],
+  alt: 'A small girl at a classroom table with a page showing a brown paper tree trunk, a pile of green paper leaves and a bottle of glue',
+  words: [
+    'Octavia was making a paper tree. She had a brown trunk on her page and a pile of green paper leaves.',
+    'She squeezed the glue bottle hard, and out came a big white puddle. Lots of glue will hold it tight, she said.',
+    'She pressed a leaf on top. It slid one way and then the other, and it would not stay put.',
+    'Her teacher sat down beside her and watched. Glue works best with just a dot, he said. A dot, not a lot.',
+    'So Octavia squeezed out one small dot and pressed a new leaf on it. This leaf did not slide at all!',
+    'Dot, leaf, dot, leaf, she went, until her tree was green all over.',
+    'Nobody had to tell her what came next. She checked the floor and found one last leaf by her shoe, and she gave it a dot too.',
+    'Then she snapped the lid back on the glue, click. She set the bottle in the bin with the glue picture on it. You did that all by yourself, said her teacher.',
+    'Use each thing the right way, take care of it, and put it back where it goes, all by yourself.',
+  ],
+  audio: [
+    '[warmly] Octavia was making a paper tree. [calmly] She had a brown trunk on her page and a pile of green paper leaves.',
+    '[playful] She squeezed the glue bottle hard, and out came a big white puddle. [in a small, sure voice] Lots of glue will hold it tight, she said.',
+    '[calmly] She pressed a leaf on top. [puzzled] It slid one way and then the other, and it would not stay put.',
+    '[calmly] Her teacher sat down beside her and watched. [pause] [in a slow, kind voice] Glue works best with just a dot, he said. A dot, not a lot.',
+    '[carefully] So Octavia squeezed out one small dot and pressed a new leaf on it. [delighted] This leaf did not slide at all!',
+    '[playful] Dot, leaf, dot, leaf, she went, until her tree was green all over.',
+    '[proudly] Nobody had to tell her what came next. [steady] She checked the floor and found one last leaf by her shoe, and she gave it a dot too.',
+    '[steady] Then she snapped the lid back on the glue, [a plastic lid clicking shut] click. [calmly] She set the bottle in the bin with the glue picture on it. [in a slow, kind voice, proudly] You did that all by yourself, said her teacher.',
+    '[slowly, warmly] Use each thing the right way, take care of it, and put it back where it goes, all by yourself.',
+  ],
+};
+STORIES['play-beside-play-with'] = {
+  about: 'a deep hole at the sand table, a friend busy with sand cakes of her own, and two good ways to play',
+  more: [{ serial: 'S4278', after: 3, alt: 'The boy frowning down at his hole in the sand, the girl tipping her cup of sand beside him, their teacher kneeling by the sand table' }, { serial: 'S4279', after: 4, alt: 'The boy pointing at a row of little sand cakes beside the girl\'s yellow cup, the girl smiling' }, { serial: 'S4280', after: 6, alt: 'The girl giving the boy her yellow cup as he gives her his blue shovel, over the sand table' }],
+  title: 'The deep hole', art: 'S4277', cast: [],
+  alt: 'A small boy digging a deep hole with a blue shovel at a sand table, a small girl coming over with a yellow cup',
+  words: [
+    'Vikram was digging a deep hole at the sand table. His friend Saskia came over with a yellow cup.',
+    'Dig with me! said Vikram. But Saskia shook her head. She packed her cup full of sand and tipped it over, pat, pat.',
+    'Vikram frowned down at his hole. Saskia does not want to play with me, he told his teacher.',
+    'His teacher knelt down by the sand table. Look, she said. Saskia is playing right beside you, and that is a good way to play.',
+    'Vikram looked. A row of little sand cakes sat by Saskia\'s cup. I like your cakes, he said, and Saskia smiled.',
+    'Look at mine, said Vikram. I made a deep hole! Saskia poked a finger all the way down into it. So deep! she said.',
+    'Can I have a turn with your cup, please? asked Vikram. Saskia gave him the cup, and he gave her his blue shovel.',
+    'Now you are playing with each other, said his teacher. Vikram made a cake and Saskia dug, and the cool sand ran through their fingers.',
+    'You can play beside a friend, or play with a friend. Both are good ways to play!',
+  ],
+  audio: [
+    '[warmly] Vikram was digging a deep hole at the sand table. [calmly] His friend Saskia came over with a yellow cup.',
+    '[in a small, eager voice] Dig with me! said Vikram. [gently] But Saskia shook her head. [playful] She packed her cup full of sand and tipped it over, pat, pat.',
+    '[softly] Vikram frowned down at his hole. [in a small, eager voice, glum] Saskia does not want to play with me, he told his teacher.',
+    '[calmly] His teacher knelt down by the sand table. [pause] [in a warm, easy voice] Look, she said. Saskia is playing right beside you, and that is a good way to play.',
+    '[curious] Vikram looked. A row of little sand cakes sat by Saskia\'s cup. [in a small, eager voice, kindly] I like your cakes, he said, [warmly] and Saskia smiled.',
+    '[in a small, eager voice, proudly] Look at mine, said Vikram. I made a deep hole! [playful] Saskia poked a finger all the way down into it. [in a tiny, light voice, amazed] So deep! she said.',
+    '[in a small, eager voice, hopeful] Can I have a turn with your cup, please? asked Vikram. [cheerful] Saskia gave him the cup, and he gave her his blue shovel.',
+    '[in a warm, easy voice] Now you are playing with each other, said his teacher. [happily] Vikram made a cake and Saskia dug, and the cool sand ran through their fingers.',
+    '[slowly, warmly] You can play beside a friend, or play with a friend. Both are good ways to play!',
+  ],
+};
+STORIES['my-friends'] = {
+  about: 'a best friend who was at home for the day, a red engine with nobody to share it, and the hi that found another friend',
+  more: [{ serial: 'S4282', after: 3, alt: 'The girl standing by the train track with the red engine in her hand and a sad face, her teacher bending down beside her' }, { serial: 'S4283', after: 5, alt: 'The girl waving a little and holding out the red engine to show another small girl' }, { serial: 'S4284', after: 7, alt: 'All three friends playing trains together on the rug, two small girls and a small boy, each smiling' }],
+  title: 'A day without Ferris', art: 'S4281', cast: [],
+  alt: 'A small girl and a small boy playing trains on a classroom rug, pushing two toy engines along a wooden track',
+  words: [
+    'Every morning, Delphine played trains with Ferris. He was the friend she liked to play with most.',
+    'But today Ferris was not at school. Delphine stood by the train track with the red engine in her hand, and she waited.',
+    'She waited some more, and still no Ferris came. Her chin began to shake.',
+    'Her teacher bent down beside her. Ferris is at home today, said her teacher. You can play with another friend, and it starts with hi.',
+    'Delphine looked around the room. A girl named Zinnia was watching the trains.',
+    'Delphine gave a little wave. Hi, she said, and she held out the red engine to show her. Do you want to play?',
+    'Yes! said Zinnia, with a great big smile. Choo, choo! went the red engine, around and around the track.',
+    'At going-home time, Delphine waved again. Bye, Zinnia! she called, and Zinnia waved back. The next morning Ferris came back, and all three friends played trains.',
+    'A friend is someone you like to play with. Say hi, and be kind to every friend.',
+  ],
+  audio: [
+    '[warmly] Every morning, Delphine played trains with Ferris. He was the friend she liked to play with most.',
+    '[softly] But today Ferris was not at school. [slowly] Delphine stood by the train track with the red engine in her hand, and she waited.',
+    '[sadly] She waited some more, and still no Ferris came. Her chin began to shake.',
+    '[gently] Her teacher bent down beside her. [pause] [in a deep, soft voice] Ferris is at home today, said her teacher. You can play with another friend, and it starts with hi.',
+    '[curious] Delphine looked around the room. A girl named Zinnia was watching the trains.',
+    '[shyly] Delphine gave a little wave. [in a small, soft voice] Hi, she said, [gently] and she held out the red engine to show her. [in a small, soft voice, hopeful] Do you want to play?',
+    '[in a tiny, chirpy voice, delighted] Yes! said Zinnia, [warmly] with a great big smile. [a toy train chugging along a wooden track] Choo, choo! went the red engine, around and around the track.',
+    '[calmly] At going-home time, Delphine waved again. [in a small, soft voice, calling] Bye, Zinnia! she called, [warmly] and Zinnia waved back. [joyful] The next morning Ferris came back, and all three friends played trains.',
+    '[slowly, warmly] A friend is someone you like to play with. Say hi, and be kind to every friend.',
+  ],
+};
+STORIES['keep-a-friend'] = {
+  about: 'two friends who play every day, a tiger puzzle knocked apart by accident, and the last piece that mended more than the puzzle',
+  more: [{ serial: 'S4286', after: 3, alt: 'The boy sitting with his back turned and his arms crossed, the girl standing beside the loose puzzle pieces' }, { serial: 'S4287', after: 5, alt: 'The girl sitting down beside the boy and saying sorry, the boy starting to turn around, their teacher on the floor nearby' }, { serial: 'S4288', after: 7, alt: 'The girl holding out the last piece, the tip of the tiger\'s tail, to the grinning boy' }],
+  title: 'The tiger puzzle', art: 'S4285', cast: [],
+  alt: 'A small girl and a small boy kneeling on the floor over a big tiger puzzle, most of its pieces in place',
+  words: [
+    'Juniper and Clement played together again and again. Today they were making the big tiger puzzle on the floor.',
+    'Clement always liked to put in the last piece.',
+    'Juniper stood up to get her water bottle, and her foot bumped the puzzle. Clatter! Half of the tiger came apart.',
+    'You broke it! said Clement, and he turned his back. I did not mean to! said Juniper. But Clement did not turn around.',
+    'Their teacher sat down on the floor and waited a little while. It was an accident, she said. What can a friend say after a mistake?',
+    'Juniper sat down beside Clement. I am sorry I broke the puzzle, she said. Can I help you fix it?',
+    'Clement turned around. Thank you for saying sorry, he said. Let\'s fix it! They put the tiger back together, piece by piece, taking turns.',
+    'Soon only the tip of the tail was left. Juniper held it out to Clement, because he liked the last piece best. He grinned and pressed it in, click. Want to play again tomorrow? he asked.',
+    'A friend is someone you play with again and again. Be kind, say sorry, and make up, so you stay friends.',
+  ],
+  audio: [
+    '[warmly] Juniper and Clement played together again and again. [cheerful] Today they were making the big tiger puzzle on the floor.',
+    '[playful] Clement always liked to put in the last piece.',
+    '[calmly] Juniper stood up to get her water bottle, and her foot bumped the puzzle. [puzzle pieces clattering across a floor] Clatter! [dismayed] Half of the tiger came apart.',
+    '[in a small, gruff voice, upset] You broke it! said Clement, and he turned his back. [in a small, quick voice, hurt] I did not mean to! said Juniper. [quietly] But Clement did not turn around.',
+    '[calmly] Their teacher sat down on the floor and waited a little while. [pause] [in a gentle, steady voice] It was an accident, she said. What can a friend say after a mistake?',
+    '[softly] Juniper sat down beside Clement. [in a small, quick voice, gently] I am sorry I broke the puzzle, she said. Can I help you fix it?',
+    '[slowly] Clement turned around. [in a small, gruff voice, softly] Thank you for saying sorry, he said. Let\'s fix it! [steady] They put the tiger back together, piece by piece, taking turns.',
+    '[calmly] Soon only the tip of the tail was left. Juniper held it out to Clement, because he liked the last piece best. [delighted] He grinned and pressed it in, [a puzzle piece clicking into place] click. [in a small, gruff voice, hopeful] Want to play again tomorrow? he asked.',
+    '[slowly, warmly] A friend is someone you play with again and again. Be kind, say sorry, and make up, so you stay friends.',
+  ],
+};
+STORIES['rules-at-school'] = {
+  about: 'a boy who ran in for snack, legs that still wanted to run after he stopped, and a slow breath before he fixed it',
+  more: [{ serial: 'S4290', after: 3, alt: 'The teacher kneeling down beside the boy, the two of them taking a slow breath together' }, { serial: 'S4291', after: 6, alt: 'The boy walking in from the door with slow, careful steps, his coat still on' }, { serial: 'S4292', after: 7, alt: 'The boy sitting down at the snack table with his friends, his teacher smiling beside them' }],
+  title: 'Step, step, step', art: 'S4289', cast: [],
+  alt: 'A small boy in an open coat running in through a classroom door, a small girl with a stack of cups stepping out of his way, his teacher calling to him',
+  words: [
+    'It was nearly snack time, and Xavier\'s tummy was rumbling. In through the door he ran.',
+    'Slap, slap, slap went his shoes across the floor. A girl with a stack of cups stepped out of his way.',
+    'Walking feet, Xavier! called his teacher. Xavier stopped. But his legs still wanted to run, and his knees went bounce, bounce.',
+    'His teacher knelt down beside him. Everyone forgets sometimes, she said. Now breathe in slowly with me, all the way in, and breathe out.',
+    'In went the air, and out it went. Xavier\'s knees grew still.',
+    'Walking feet keep us safe, said his teacher. Can you fix it? Xavier nodded and went back to the door.',
+    'This time he walked, step, step, step, all the way in. He hung his coat on its hook. Then he washed his hands with water and soap, and he rubbed, rinsed and dried them.',
+    'At last it was snack time. You stopped, and you fixed it, said his teacher, and Xavier sat down with his friends.',
+    'Rules help us stay safe at school. When you forget, a grown-up reminds you, and you can stop and fix it.',
+  ],
+  audio: [
+    '[warmly] It was nearly snack time, and Xavier\'s tummy was rumbling. [lively] In through the door he ran.',
+    '[shoes slapping quickly across a floor] Slap, slap, slap went his shoes across the floor. [surprised] A girl with a stack of cups stepped out of his way.',
+    '[in a clear, kind voice, calling] Walking feet, Xavier! called his teacher. [calmly] Xavier stopped. [playful] But his legs still wanted to run, and his knees went bounce, bounce.',
+    '[calmly] His teacher knelt down beside him. [pause] [in a clear, kind voice, gently] Everyone forgets sometimes, she said. Now breathe in slowly with me, all the way in, and breathe out.',
+    '[slowly] In went the air, and out it went. [exhales] Xavier\'s knees grew still.',
+    '[in a clear, kind voice] Walking feet keep us safe, said his teacher. Can you fix it? [calmly] Xavier nodded and went back to the door.',
+    '[steady] This time he walked, step, step, step, all the way in. [calmly] He hung his coat on its hook. Then he washed his hands with water and soap, and he rubbed, rinsed and dried them.',
+    '[cheerful] At last it was snack time. [in a clear, kind voice, proudly] You stopped, and you fixed it, said his teacher, [warmly] and Xavier sat down with his friends.',
+    '[slowly, warmly] Rules help us stay safe at school. When you forget, a grown-up reminds you, and you can stop and fix it.',
+  ],
+};
+STORIES['remember-the-rules'] = {
+  about: 'a boy whose glad hands moved faster than he could think, a high five that stung, and a cup tower he remembered to touch gently',
+  more: [{ serial: 'S4294', after: 3, alt: 'The boy looking down at his shoes with a hot face, his teacher kneeling beside him' }, { serial: 'S4295', after: 5, alt: 'The boy pulling his hand back from a tall tower of paper cups, the girl beside her tower' }, { serial: 'S4296', after: 7, alt: 'The boy and the girl giving each other a soft high five beside the tower of cups, their teacher smiling' }],
+  title: 'Happy hands', art: 'S4293', cast: [],
+  alt: 'A small boy with both hands up high and a big happy smile in a classroom, a small girl smiling beside him',
+  words: [
+    'Dmitri had big, happy hands. When he was glad, his hands were glad too, and they moved fast.',
+    'This morning Ophelia stacked three paper cups. Yay! said Dmitri, and he gave her a high five, smack! Ow, said Ophelia, shaking her fingers.',
+    'Gentle hands, Dmitri, said his teacher, pointing to the rules picture. Gentle hands keep our friends safe.',
+    'Dmitri\'s face felt hot, and he looked at his shoes. A reminder does not mean you are bad, said his teacher. It just helps. Next time, stop and think.',
+    'After lunch, Ophelia built a cup tower as tall as her chin, by her pile of cups. Look! she called.',
+    'Dmitri\'s hand shot out to grab the top cup. Then he pulled it back. Stop and think, he whispered, gentle hands.',
+    'Can I put one on? he asked. Yes! said Ophelia. He took a cup from her pile and set it on top, softly. The tower wobbled, and it stood.',
+    'You remembered the rule yourself, said his teacher. Dmitri held up his hand, and Ophelia gave him a high five as soft as a feather.',
+    'Stop and think, and remember the rule yourself. A reminder from a grown-up helps too.',
+  ],
+  audio: [
+    '[warmly] Dmitri had big, happy hands. [playful] When he was glad, his hands were glad too, and they moved fast.',
+    '[cheerful] This morning Ophelia stacked three paper cups. [in a small, breathy voice, gleeful] Yay! said Dmitri, and he gave her a high five, [two hands smacking together] smack! [in a light, clear voice, wincing] Ow, said Ophelia, shaking her fingers.',
+    '[in a low, warm voice] Gentle hands, Dmitri, said his teacher, pointing to the rules picture. Gentle hands keep our friends safe.',
+    '[softly] Dmitri\'s face felt hot, and he looked at his shoes. [pause] [in a low, warm voice, kindly] A reminder does not mean you are bad, said his teacher. It just helps. Next time, stop and think.',
+    '[calmly] After lunch, Ophelia built a cup tower as tall as her chin, by her pile of cups. [in a light, clear voice, calling] Look! she called.',
+    '[eagerly] Dmitri\'s hand shot out to grab the top cup. [slowly] Then he pulled it back. [in a small, breathy voice, whispering] Stop and think, he whispered, gentle hands.',
+    '[in a small, breathy voice, softly] Can I put one on? he asked. [in a light, clear voice, brightly] Yes! said Ophelia. [carefully] He took a cup from her pile and set it on top, softly. [hushed] The tower wobbled, and it stood.',
+    '[in a low, warm voice, proudly] You remembered the rule yourself, said his teacher. [warmly] Dmitri held up his hand, and Ophelia gave him a high five as soft as a feather.',
+    '[slowly, warmly] Stop and think, and remember the rule yourself. A reminder from a grown-up helps too.',
+  ],
+};
+// End of pass OB (story writer).
+// Pass OC (story writer): the short stories of the two pre-K lessons on liking books and picking one (TEA 2027 III.A.1 at each
+// age). In plain terms: each is a small picture-book story a child hears after the lesson's first passed round, with one child, a
+// grown-up who gives a hint and waits, and a closing line of the lesson's own script. In Someone small a boy is done with his barn
+// book in three flips, looks closely, points so that his dad sees, points to the words, listens, and asks to hear it again. In You
+// pick a girl takes the top book of the pile without a look, a truck book, when it is dogs she loves, picks again by the picture on
+// the cover, and stays with her dog book by telling it in her own words. Both children are one-offs of their story alone, no core
+// cast appears, and the mouse is named and painted nowhere before the boy finds it. Rewritten in round one's fixes (fix writer FW),
+// since the first two told one plot a year apart and walked the stories of the lessons they build on (A fish in the mail, The
+// pointing job).
+STORIES['i-like-books'] = {
+  about: 'a barn book a boy finished in three flips, someone small hiding in its pictures, and a story he asked to hear again',
+  more: [{ serial: 'S4298', after: 3, alt: 'The boy looking closely at a little gray mouse peeking out from behind the hay in his book, his dad beside him' }, { serial: 'S4299', after: 4, alt: 'The boy pointing to the mouse in the hen\'s nest so that his dad can see it' }, { serial: 'S4300', after: 6, alt: 'The boy pointing to the words and listening while his dad reads about the little mouse' }, { serial: 'S4301', after: 7, alt: 'The boy holding the book wide open and asking his dad to read it again' }],
+  title: 'Someone small', art: 'S4297', cast: [],
+  alt: 'A small boy on a rug flipping fast through the pages of a picture book about a big red barn',
+  words: [
+    'Ambrose had a new book about a big red barn. He turned the pages fast, flip, flip, flip.',
+    'The end! he said.',
+    'He shut it, and Dad sat down beside him. When we like a book, we look closely at its pictures, said Dad. Someone small is hiding in this one.',
+    'Ambrose opened the book again and looked closely. Something with two round ears peeked out from behind the hay. A mouse! said Ambrose.',
+    'Dad turned the page. Now I cannot find the mouse, he said. Ambrose found it in the hen\'s nest, and he pointed to it so Dad could see.',
+    'Now Dad saw it too. The words tell the story, he said, and we can point to them.',
+    'So Ambrose pointed to the words, and he listened. The little mouse is looking for a soft, warm bed, read Dad.',
+    'Dad read all the way to the last page. The end, he read. Ambrose held the book wide open. Can you read it again? he asked.',
+    'So Dad read it again, and Ambrose found the mouse on every page.',
+    'Books are fun! Look closely at the pictures, point to the words, listen to the story, and ask about it.',
+  ],
+  audio: [
+    '[warmly] Ambrose had a new book about a big red barn. [lively] He turned the pages fast, [pages flipping quickly] flip, flip, flip.',
+    '[in a little, piping voice, proudly] The end! he said.',
+    '[calmly] He shut it, and Dad sat down beside him. [pause] [in a deep, gentle voice] When we like a book, we look closely at its pictures, said Dad. [in a deep, gentle voice, playful] Someone small is hiding in this one.',
+    '[curious] Ambrose opened the book again and looked closely. [slowly] Something with two round ears peeked out from behind the hay. [in a little, piping voice, delighted] A mouse! said Ambrose.',
+    '[calmly] Dad turned the page. [in a deep, gentle voice, puzzled] Now I cannot find the mouse, he said. [brightly] Ambrose found it in the hen\'s nest, and he pointed to it so Dad could see.',
+    '[warmly] Now Dad saw it too. [in a deep, gentle voice] The words tell the story, he said, and we can point to them.',
+    '[softly] So Ambrose pointed to the words, and he listened. [in a deep, gentle voice, reading aloud] The little mouse is looking for a soft, warm bed, read Dad.',
+    '[calmly] Dad read all the way to the last page. [in a deep, gentle voice, reading aloud] The end, he read. [warmly] Ambrose held the book wide open. [in a little, piping voice, hopeful] Can you read it again? he asked.',
+    '[cheerful] So Dad read it again, and Ambrose found the mouse on every page.',
+    '[slowly, warmly] Books are fun! Look closely at the pictures, point to the words, listen to the story, and ask about it.',
+  ],
+};
+STORIES['pick-a-book'] = {
+  about: 'a grandpa busy with his shopping list, a book taken off the top of the pile without a look, and the dog book a girl picked for herself and told in her own words',
+  more: [{ serial: 'S4303', after: 2, alt: 'The girl with the book open on her lap, trucks on both of its pages, her chin in her hands' }, { serial: 'S4304', after: 4, alt: 'The girl with the three books spread out on the rug, reaching for the one with a brown dog on its cover' }, { serial: 'S4305', after: 7, alt: 'The girl with her dog book open at the first page, telling her grandpa the whole story in her own words' }, { serial: 'S4306', after: 8, alt: 'The shopping list lying flat on the table between the girl and her grandpa, his finger on its top line as he reads it to her, her dog book under her arm' }],
+  title: 'You pick', art: 'S4302', cast: [],
+  alt: 'A grandpa at a table writing his shopping list, and a small girl beside a pile of three picture books on a rug',
+  words: [
+    'Grandpa sat at the table writing his shopping list, scritch, scratch. You pick a book, Dorothy, he said.',
+    'Three books lay in a pile on the rug, and Dorothy took the top one without a look.',
+    'She opened it and saw trucks, trucks and more trucks. Dorothy did not love trucks. This book is not for me, she said.',
+    'Grandpa looked up. Look at the picture on each cover, he said, and pick a book about something you love.',
+    'Dorothy spread the books out. One cover showed the sea, and one showed a brown dog. Dorothy loved dogs!',
+    'The dog book! she said. Grandpa read her its title, and she talked about every dog on every page.',
+    'Soon Grandpa\'s list was done. Dorothy was not done with her dogs.',
+    'Back at the first page, she told him the whole story in her own words, woof and all.',
+    'What will you pick next? asked Grandpa. Dorothy picked his shopping list! A list has words to read too, said Grandpa, and he read it to her.',
+    'Pick a book you love, and stay with it a little longer. You can tell it in your own words.',
+  ],
+  audio: [
+    '[warmly] Grandpa sat at the table writing his shopping list, [a pencil scratching on paper] scritch, scratch. [in a slow, rumbly voice] You pick a book, Dorothy, he said.',
+    '[playful] Three books lay in a pile on the rug, and Dorothy took the top one without a look.',
+    '[calmly] She opened it and saw trucks, trucks and more trucks. [flatly] Dorothy did not love trucks. [in a light, lively voice, glum] This book is not for me, she said.',
+    '[calmly] Grandpa looked up. [pause] [in a slow, rumbly voice, kindly] Look at the picture on each cover, he said, and pick a book about something you love.',
+    '[curious] Dorothy spread the books out. [slowly] One cover showed the sea, and one showed a brown dog. [delighted] Dorothy loved dogs!',
+    '[in a light, lively voice, happily] The dog book! she said. [warmly] Grandpa read her its title, and she talked about every dog on every page.',
+    '[calmly] Soon Grandpa\'s list was done. [playful] Dorothy was not done with her dogs.',
+    '[cheerful] Back at the first page, she told him the whole story in her own words, woof and all.',
+    '[in a slow, rumbly voice, curious] What will you pick next? asked Grandpa. [playful] Dorothy picked his shopping list! [in a slow, rumbly voice, warmly] A list has words to read too, said Grandpa, [calmly] and he read it to her.',
+    '[slowly, warmly] Pick a book you love, and stay with it a little longer. You can tell it in your own words.',
+  ],
+};
+// End of pass OC (story writer).
+// Pass OD (story writer): the short stories of the eight pre-K lessons on learning from a book read aloud, drawing and writing
+// about a story, writing together and making that writing better (TEA 2027 III.D.3, IV.A.3, IV.B.1 and IV.B.3, and IV.B.2, at each
+// age). In plain terms: each is a small picture-book story a child hears after the lesson's first passed round, with one child, a
+// grown-up who asks and waits, and a closing line of the lesson's idea. In Which pillow? a girl sorts her soft toy animals by what
+// her book told her, since looking at them cannot tell her. In Flap, flap a girl plays the bat from her book as if it were a bird,
+// until what the book told her about a bat sets her play right. In Was there a rocket? a boy who always draws rockets draws the part
+// of the story he liked best. In Two orange circles a girl's letters tell her two circles apart. In What should we say? a boy's news
+// does not fit his class's thank-you note, and his next idea does. In The rainy day book a girl tells the families what her page
+// means. In Even better a boy who wants nobody to touch his class's picture helps to add to it, take out of it and change it. In Not
+// one drop a boy follows his class's written steps, and what goes wrong shows what to change. Every child is a one-off of their
+// story alone, and no core cast appears.
+STORIES['book-told-us'] = {
+  about: 'four soft toy animal babies, two pillows to sort them onto, and a girl who finds that looking cannot tell her what her book did',
+  more: [{ serial: 'S4308', after: 2, alt: 'The girl turning her yellow, fuzzy toy duckling all around, the two pillows on the rug in front of her' }, { serial: 'S4309', after: 4, alt: 'The girl setting the toy duckling and the toy chick on the first pillow' }, { serial: 'S4310', after: 6, alt: 'The mom reading the page again while the girl holds her spotted toy calf and listens' }, { serial: 'S4311', after: 7, alt: 'The girl setting the toy calf and the toy puppy on the other pillow, nose to nose' }],
+  title: 'Which pillow?', art: 'S4307', cast: [],
+  alt: 'A mom reading a little book about animal babies to a small girl who holds four soft toys',
+  words: [
+    'Mom read Olga a little book about animal babies. Olga hugged her four soft toys.',
+    'After the book, Mom laid two pillows on the rug. This one is for babies that hatched from an egg, she said. That one is for babies that drink their mother\'s milk.',
+    'Olga turned her toy duckling all around. It was yellow and fuzzy, and no egg showed anywhere.',
+    'Looking cannot tell you, said Mom. What did the book tell us about a duckling?',
+    'Olga thought back. The book told us it hatched from an egg, she said, and so did the chick! Both toys went on the first pillow.',
+    'Next came her spotted calf, and Olga did not remember. What did the book say about a calf? she asked. Please read that part again!',
+    'Mom found the page. A calf drinks its mother\'s milk, she read, and a puppy does too.',
+    'Milk! said Olga. She set the calf and the puppy on the other pillow, nose to nose.',
+    'Now every baby had its place, and Olga told Mom about each one.',
+    'A book can teach us. When we listen to its words, we can tell about an animal and sort it into a group.',
+  ],
+  audio: [
+    '[warmly] Mom read Olga a little book about animal babies. [calmly] Olga hugged her four soft toys.',
+    '[calmly] After the book, Mom laid two pillows on the rug. [in a soft, clear voice, playful] This one is for babies that hatched from an egg, she said. That one is for babies that drink their mother\'s milk.',
+    '[curious] Olga turned her toy duckling all around. [slowly] It was yellow and fuzzy, and no egg showed anywhere.',
+    '[in a soft, clear voice, kindly] Looking cannot tell you, said Mom. [pause] [in a soft, clear voice] What did the book tell us about a duckling?',
+    '[thoughtful] Olga thought back. [in a small, chirpy voice, delighted] The book told us it hatched from an egg, she said, and so did the chick! [brightly] Both toys went on the first pillow.',
+    '[calmly] Next came her spotted calf, and Olga did not remember. [in a small, chirpy voice, hopeful] What did the book say about a calf? she asked. Please read that part again!',
+    '[calmly] Mom found the page. [in a soft, clear voice, reading aloud] A calf drinks its mother\'s milk, she read, and a puppy does too.',
+    '[in a small, chirpy voice, happily] Milk! said Olga. [warmly] She set the calf and the puppy on the other pillow, nose to nose.',
+    '[cheerful] Now every baby had its place, and Olga told Mom about each one.',
+    '[slowly, warmly] A book can teach us. When we listen to its words, we can tell about an animal and sort it into a group.',
+  ],
+};
+STORIES['learn-from-a-book'] = {
+  about: 'a girl who plays the bat from her book with a blanket for wings and a nest for her eggs, and what the book told her about a bat that is not like a bird',
+  more: [{ serial: 'S4313', after: 1, alt: 'The girl holding her blanket out wide for wings beside a nest she piled up from pillows' }, { serial: 'S4314', after: 3, alt: 'The girl letting her blanket wings drop and thinking, her aunt holding the book open' }, { serial: 'S4315', after: 5, alt: 'The girl pointing to the robin and the bat in the book and telling her aunt about feathers and fur' }, { serial: 'S4316', after: 7, alt: 'The girl curled up under her blanket with her eyes shut in the middle of the day, her aunt smiling beside her' }],
+  title: 'Flap, flap', art: 'S4312', cast: [],
+  alt: 'An aunt reading a book about a robin and a bat to a small girl on a rug',
+  words: [
+    'At rest time, Valentina was not sleepy. Her aunt read her a book about a robin and a little brown bat. Then Valentina wanted to be the bat.',
+    'She held her blanket out wide for wings, flap, flap. Next she piled up pillows. This is my nest for my eggs, she said.',
+    'Her aunt opened the book. It told us a robin lays eggs in a nest, she said. Are you a robin?',
+    'I am the bat! said Valentina. Then her wings dropped, and she thought. A bat\'s baby is born and drinks its mother\'s milk, she said, so no eggs!',
+    'Birds hatch from eggs, said her aunt, so a bat is not a bird. What else is different?',
+    'A robin has feathers and a bat has fur, said Valentina, soft fur like a dog\'s.',
+    'And a robin looks for worms in the day, said her aunt. My bat sleeps in the day, said Valentina, and flies at night to catch bugs!',
+    'It was the middle of the day, so Valentina curled up under her blanket. Shh, this bat is sleeping, she whispered.',
+    'A book can tell us about real animals, and how they are the same and different.',
+  ],
+  audio: [
+    '[warmly] At rest time, Valentina was not sleepy. [calmly] Her aunt read her a book about a robin and a little brown bat. [playful] Then Valentina wanted to be the bat.',
+    '[lively] She held her blanket out wide for wings, [a blanket flapping] flap, flap. [calmly] Next she piled up pillows. [in a bright, bouncy voice, proudly] This is my nest for my eggs, she said.',
+    '[calmly] Her aunt opened the book. [pause] [in a smooth, low voice] It told us a robin lays eggs in a nest, she said. [in a smooth, low voice, playful] Are you a robin?',
+    '[in a bright, bouncy voice, firmly] I am the bat! said Valentina. [slowly] Then her wings dropped, and she thought. [in a bright, bouncy voice, surprised] A bat\'s baby is born and drinks its mother\'s milk, she said, so no eggs!',
+    '[in a smooth, low voice, warmly] Birds hatch from eggs, said her aunt, so a bat is not a bird. What else is different?',
+    '[in a bright, bouncy voice] A robin has feathers and a bat has fur, said Valentina, soft fur like a dog\'s.',
+    '[in a smooth, low voice] And a robin looks for worms in the day, said her aunt. [in a bright, bouncy voice, excited] My bat sleeps in the day, said Valentina, and flies at night to catch bugs!',
+    '[playful] It was the middle of the day, so Valentina curled up under her blanket. [in a bright, bouncy voice, whispering] Shh, this bat is sleeping, she whispered.',
+    '[slowly, warmly] A book can tell us about real animals, and how they are the same and different.',
+  ],
+};
+STORIES['draw-about-the-story'] = {
+  about: 'a frog that hops up a hill and sees the moon, a boy who always draws rockets, and his drawing of the part he liked best',
+  more: [{ serial: 'S4318', after: 2, alt: 'The boy drawing a big red rocket with fire shooting out, his grandma beside him' }, { serial: 'S4319', after: 5, alt: 'The grandma asking the boy what he will draw about the story, the story book open between them' }, { serial: 'S4320', after: 6, alt: 'The boy drawing a green frog, a brown hill and a round yellow moon on new paper' }, { serial: 'S4321', after: 9, alt: 'The grandma holding the boy\'s drawing beside the last page of the book' }],
+  title: 'Was there a rocket?', art: 'S4317', cast: [],
+  alt: 'A grandma reading a story about a frog to a small boy at a table',
+  words: [
+    'Grandma read Kazuo a story about a frog. The frog hopped up a hill, she read, and at the top it saw the moon.',
+    'Now let\'s draw about the story, said Grandma. She set out paper and fat crayons.',
+    'Kazuo drew a big red rocket with fire shooting out, whoosh. He always drew rockets.',
+    'Grandma smiled at it. That is a fine rocket, she said, but was a rocket in our story?',
+    'Kazuo laughed and shook his head. No rocket! he said.',
+    'What will you draw about the story? asked Grandma. You can draw who was in it, or the part you liked best.',
+    'Kazuo liked the end best. So he took new paper and drew a green frog, a brown hill and a round yellow moon.',
+    'His frog came out wobbly, with a big smile. Tell me about it, said Grandma.',
+    'The frog got to the top, said Kazuo, and it saw the moon!',
+    'Grandma held his drawing beside the last page of the book. That is just how our story ended, she said.',
+    'After a story, we can draw about it. We can draw who was in it, what happened, or the part we liked best.',
+  ],
+  audio: [
+    '[warmly] Grandma read Kazuo a story about a frog. [in a soft, crinkly voice, reading aloud] The frog hopped up a hill, she read, and at the top it saw the moon.',
+    '[in a soft, crinkly voice, cheerful] Now let\'s draw about the story, said Grandma. [calmly] She set out paper and fat crayons.',
+    '[lively] Kazuo drew a big red rocket with fire shooting out, [a rocket whooshing] whoosh. [playful] He always drew rockets.',
+    '[calmly] Grandma smiled at it. [pause] [in a soft, crinkly voice, kindly] That is a fine rocket, she said, but was a rocket in our story?',
+    '[playful] Kazuo laughed and shook his head. [in a small, husky voice, giggling] No rocket! he said.',
+    '[in a soft, crinkly voice, curious] What will you draw about the story? asked Grandma. [in a soft, crinkly voice] You can draw who was in it, or the part you liked best.',
+    '[thoughtful] Kazuo liked the end best. [brightly] So he took new paper and drew a green frog, a brown hill and a round yellow moon.',
+    '[warmly] His frog came out wobbly, with a big smile. [in a soft, crinkly voice] Tell me about it, said Grandma.',
+    '[in a small, husky voice, proudly] The frog got to the top, said Kazuo, and it saw the moon!',
+    '[calmly] Grandma held his drawing beside the last page of the book. [in a soft, crinkly voice, warmly] That is just how our story ended, she said.',
+    '[slowly, warmly] After a story, we can draw about it. We can draw who was in it, what happened, or the part we liked best.',
+  ],
+};
+STORIES['draw-and-write-story'] = {
+  about: 'a pig who lost her ball, a drawing with two orange circles that look just the same, and the letters that tell which one is which',
+  more: [{ serial: 'S4323', after: 1, alt: 'The girl drawing the part she liked best with her orange crayon, her dad beside her' }, { serial: 'S4324', after: 3, alt: 'The girl and her dad looking at the two big orange circles on her drawing, the girl stopping to think' }, { serial: 'S4325', after: 5, alt: 'The girl writing a letter beside the ball in her drawing, her dad watching' }, { serial: 'S4326', after: 8, alt: 'The girl pointing along her page of drawing and writing, her dad smiling beside her' }],
+  title: 'Two orange circles', art: 'S4322', cast: [],
+  alt: 'A dad reading a story about a pig to a small girl on a sofa',
+  words: [
+    'Whitney and Dad read a story about a pig. The pig lost her ball in the dark and found it when the sun came up.',
+    'Then Whitney drew the part she liked best. With her orange crayon she drew the pig, the ball and the sun.',
+    'Dad looked at her two big circles. Which one is the ball, he asked, and which is the sun?',
+    'Whitney looked too. Both circles were round and orange, and even she had to think.',
+    'We can write about a story too, said Dad. Say ball slowly, and listen for the sound that comes first.',
+    'Ball. Buh! said Whitney. B says buh! She wrote the letter B beside the ball.',
+    'Next came the sun. Sss comes first, and S says sss! she said, and she wrote the letter S beside it.',
+    'I want a word for the pig too, said Whitney. So Dad wrote pig on a card, and she copied it letter by letter.',
+    'Now her page had a drawing and writing. Whitney pointed along it. Ball, sun, pig! she said.',
+    'After a story, we can draw a part of it, and we can write about it too. A grown-up can help.',
+  ],
+  audio: [
+    '[warmly] Whitney and Dad read a story about a pig. [calmly] The pig lost her ball in the dark and found it when the sun came up.',
+    '[cheerful] Then Whitney drew the part she liked best. [lively] With her orange crayon she drew the pig, the ball and the sun.',
+    '[calmly] Dad looked at her two big circles. [in a deep, easy voice, curious] Which one is the ball, he asked, and which is the sun?',
+    '[slowly] Whitney looked too. [puzzled] Both circles were round and orange, and even she had to think.',
+    '[pause] [in a deep, easy voice, kindly] We can write about a story too, said Dad. Say ball slowly, and listen for the sound that comes first.',
+    '[in a high, sunny voice, slowly] Ball. Buh! said Whitney. [in a high, sunny voice, delighted] B says buh! [brightly] She wrote the letter B beside the ball.',
+    '[calmly] Next came the sun. [in a high, sunny voice, happily] Sss comes first, and S says sss! she said, [calmly] and she wrote the letter S beside it.',
+    '[in a high, sunny voice, eager] I want a word for the pig too, said Whitney. [warmly] So Dad wrote pig on a card, and she copied it letter by letter.',
+    '[proudly] Now her page had a drawing and writing. [calmly] Whitney pointed along it. [in a high, sunny voice, proudly] Ball, sun, pig! she said.',
+    '[slowly, warmly] After a story, we can draw a part of it, and we can write about it too. A grown-up can help.',
+  ],
+};
+STORIES['write-together'] = {
+  about: 'a thank-you note a class writes together for a firefighter, a boy whose big news about his puppy does not fit it, and the idea of his that does',
+  more: [{ serial: 'S4328', after: 2, alt: 'The teacher writing on the big sheet of paper with her marker while the boy watches from the rug' }, { serial: 'S4329', after: 3, alt: 'The boy on the rug with his hand shot up, telling about his new puppy' }, { serial: 'S4330', after: 6, alt: 'The teacher writing the boy\'s words on the note, the boy smiling up at it' }, { serial: 'S4331', after: 8, alt: 'The boy showing his dad the note and telling him what it says' }],
+  title: 'What should we say?', art: 'S4327', cast: [],
+  alt: 'A teacher beside a big sheet of paper on an easel, and a small boy sitting on the classroom rug in front of it',
+  words: [
+    'After a firefighter showed Wolfgang\'s class her big red truck, they all sat on the rug.',
+    'Let\'s write her a thank-you note, said his teacher. You say the words, and I will write them. What should we say?',
+    'Thank you for coming! said one girl, and the teacher wrote it down. Her marker went squeak, squeak.',
+    'Wolfgang shot his hand up. I have a new puppy! he said.',
+    'His teacher smiled. That is happy news, she said, and I want to hear it at snack time. But what can we thank the firefighter for?',
+    'Wolfgang thought about the long hose, and the shiny hat she had let him try on.',
+    'Thank you for letting me try your hat! he said. That idea fits our note, said his teacher, and she wrote his words down.',
+    'At going-home time, Wolfgang pulled Dad over to the note.',
+    'This is our note, said Wolfgang. It says thank you for coming, and thank you for the hat. That part was my idea!',
+    'We can write together. A grown-up writes the words we say, and each of us gives an idea that fits. Then we tell what it means.',
+  ],
+  audio: [
+    '[warmly] After a firefighter showed Wolfgang\'s class her big red truck, they all sat on the rug.',
+    '[in a warm, steady voice, cheerful] Let\'s write her a thank-you note, said his teacher. You say the words, and I will write them. [in a warm, steady voice, curious] What should we say?',
+    '[in a small, sweet voice] Thank you for coming! said one girl, [calmly] and the teacher wrote it down. [playful] Her marker went [a marker squeaking on paper] squeak, squeak.',
+    '[lively] Wolfgang shot his hand up. [in a little, eager voice, excited] I have a new puppy! he said.',
+    '[calmly] His teacher smiled. [pause] [in a warm, steady voice, kindly] That is happy news, she said, and I want to hear it at snack time. But what can we thank the firefighter for?',
+    '[thoughtful] Wolfgang thought about the long hose, and the shiny hat she had let him try on.',
+    '[in a little, eager voice, brightly] Thank you for letting me try your hat! he said. [in a warm, steady voice, pleased] That idea fits our note, said his teacher, [calmly] and she wrote his words down.',
+    '[cheerful] At going-home time, Wolfgang pulled Dad over to the note.',
+    '[in a little, eager voice, proudly] This is our note, said Wolfgang. It says thank you for coming, and thank you for the hat. That part was my idea!',
+    '[slowly, warmly] We can write together. A grown-up writes the words we say, and each of us gives an idea that fits. Then we tell what it means.',
+  ],
+};
+STORIES['our-class-book'] = {
+  about: 'a class book about rainy days, a girl who is afraid nobody will know what her page of blue loops shows, and the day she tells the families what it means',
+  more: [{ serial: 'S4333', after: 2, alt: 'The girl peeking at her page with its big blue loops, one hand on her fluttery tummy, her teacher holding the book' }, { serial: 'S4334', after: 4, alt: 'The teacher kneeling beside the girl and telling her that she can tell them what her page means' }, { serial: 'S4335', after: 5, alt: 'The girl standing up and telling what her page means, her teacher holding the book open' }, { serial: 'S4336', after: 7, alt: 'The teacher and the girl putting the book on a shelf in the class library' }],
+  title: 'The rainy day book', art: 'S4332', cast: [],
+  alt: 'A teacher writing the words on a page at a classroom table, and a small girl beside her with a crayon, ready to draw the picture',
+  words: [
+    'Paloma\'s class was making a book about rainy days, and every child got one page.',
+    'What do you do on a rainy day? asked her teacher. I jump in puddles! said Paloma. Her teacher wrote those words on her page, and Paloma drew the picture.',
+    'On Friday, the families came to hear the book. Paloma peeked at her page, with its big blue loops, and her tummy felt fluttery.',
+    'My puddles look like scribbles, she whispered. What if nobody knows what they are?',
+    'Then you can tell them what it means, said her teacher. It is your page.',
+    'When her page came, Paloma stood up. This is me in my yellow boots, she said. These are the puddles, and the words say, I jump in puddles!',
+    'Splash! said a grandpa. I like your big puddles, said the boy beside her, and Paloma smiled.',
+    'After the last page, the class clapped. Then they put the book on a shelf in the class library.',
+    'That weekend, Paloma borrowed the book from the class library and showed Mom her page again.',
+    'We can make a book together. Then we share it and celebrate it, and we tell what our pages mean.',
+  ],
+  audio: [
+    '[warmly] Paloma\'s class was making a book about rainy days, and every child got one page.',
+    '[in a gentle, sure voice, curious] What do you do on a rainy day? asked her teacher. [in a light, quiet voice, happily] I jump in puddles! said Paloma. [calmly] Her teacher wrote those words on her page, and Paloma drew the picture.',
+    '[calmly] On Friday, the families came to hear the book. [softly] Paloma peeked at her page, with its big blue loops, and her tummy felt fluttery.',
+    '[in a light, quiet voice, worried] My puddles look like scribbles, she whispered. What if nobody knows what they are?',
+    '[pause] [in a gentle, sure voice, kindly] Then you can tell them what it means, said her teacher. It is your page.',
+    '[slowly] When her page came, Paloma stood up. [in a light, quiet voice, bravely] This is me in my yellow boots, she said. These are the puddles, and the words say, I jump in puddles!',
+    '[in a big, jolly voice] Splash! said a grandpa. [in a small, friendly voice] I like your big puddles, said the boy beside her, [warmly] and Paloma smiled.',
+    '[cheerful] After the last page, the class clapped. [calmly] Then they put the book on a shelf in the class library.',
+    '[warmly] That weekend, Paloma borrowed the book from the class library and showed Mom her page again.',
+    '[slowly, warmly] We can make a book together. Then we share it and celebrate it, and we tell what our pages mean.',
+  ],
+};
+STORIES['make-it-better'] = {
+  about: 'a class picture of a big pumpkin, a boy who does not want anyone to touch it, and the three small changes that make it even better',
+  more: [{ serial: 'S4338', after: 2, alt: 'The boy frowning and standing in front of the picture with his arms out, his teacher kneeling beside him' }, { serial: 'S4339', after: 5, alt: 'The boy adding a stem to the pumpkin in the picture with the green crayon' }, { serial: 'S4340', after: 8, alt: 'The teacher crossing out a word under the picture while the boy points at the orange pumpkin' }, { serial: 'S4341', after: 9, alt: 'The boy looking from the pumpkin to the picture, smiling' }],
+  title: 'Even better', art: 'S4337', cast: [],
+  alt: 'A teacher and a small boy beside a big class drawing of a pumpkin on an easel, the real pumpkin sitting by the window',
+  words: [
+    'Yoshi\'s class drew a picture of the big, round pumpkin from their garden. Under the picture, their teacher wrote the words they said.',
+    'The next morning, she hung it up. Let\'s look again, she said, and make it better.',
+    'Yoshi frowned and stood in front of it with his arms out. But it is good! he said.',
+    'It is good, said his teacher, and a good thing can get even better. What can we add?',
+    'Yoshi looked at the real pumpkin by the window. A stem! he said. Ours needs a stem!',
+    'His teacher gave him the green crayon, and he added one. What can we take out? she asked.',
+    'A girl pointed to a boat beside the pumpkin. No boats in a garden! she said, and the teacher taped paper over it.',
+    'Last, the teacher read out the words. Our pumpkin is red, she read. What can we change?',
+    'It is not red, said Yoshi, it is orange! So she crossed out red, and above it she wrote orange.',
+    'Yoshi looked from the pumpkin to the picture. Now it is even better, he said.',
+    'We look again to make it better. We can add, take out, or change.',
+  ],
+  audio: [
+    '[warmly] Yoshi\'s class drew a picture of the big, round pumpkin from their garden. [calmly] Under the picture, their teacher wrote the words they said.',
+    '[calmly] The next morning, she hung it up. [in a calm, kind voice, cheerful] Let\'s look again, she said, and make it better.',
+    '[slowly] Yoshi frowned and stood in front of it with his arms out. [in a small, firm voice, upset] But it is good! he said.',
+    '[pause] [in a calm, kind voice, gently] It is good, said his teacher, and a good thing can get even better. [in a calm, kind voice, curious] What can we add?',
+    '[thoughtful] Yoshi looked at the real pumpkin by the window. [in a small, firm voice, surprised] A stem! he said. Ours needs a stem!',
+    '[warmly] His teacher gave him the green crayon, and he added one. [in a calm, kind voice] What can we take out? she asked.',
+    '[calmly] A girl pointed to a boat beside the pumpkin. [in a tiny, clear voice] No boats in a garden! she said, [calmly] and the teacher taped paper over it.',
+    '[calmly] Last, the teacher read out the words. [in a calm, kind voice, reading aloud] Our pumpkin is red, she read. [in a calm, kind voice, curious] What can we change?',
+    '[in a small, firm voice, eager] It is not red, said Yoshi, it is orange! [calmly] So she crossed out red, and above it she wrote orange.',
+    '[slowly] Yoshi looked from the pumpkin to the picture. [in a small, firm voice, proudly] Now it is even better, he said.',
+    '[slowly, warmly] We look again to make it better. We can add, take out, or change.',
+  ],
+};
+STORIES['fix-our-writing'] = {
+  about: 'the steps a class wrote for watering their plant, a watering can that pours nothing when a boy follows them, and the changes that put the steps right',
+  more: [{ serial: 'S4343', after: 1, alt: 'The boy tipping the watering can over the pot, and not one drop coming out of it' }, { serial: 'S4344', after: 3, alt: 'The teacher writing the steps again on a new sheet while the boy points to the top of it' }, { serial: 'S4345', after: 7, alt: 'The boy making one little dot on the big sheet with the marker, his teacher beside him' }, { serial: 'S4346', after: 8, alt: 'The boy tipping the watering can over the pot as water comes out, and the plant getting its drink' }],
+  title: 'Not one drop', art: 'S4342', cast: [],
+  alt: 'A teacher reading from a big sheet of paper on an easel, and a small boy holding a watering can beside a plant in a pot',
+  words: [
+    'Zachary\'s class wrote the steps for watering their plant. Their teacher read each step out loud, and Zachary did it with the watering can.',
+    'Pour water on the dirt, she read. Zachary tipped it, and not one drop came out.',
+    'It is empty! said Zachary. Filling the can has to come first!',
+    'So we change the order, said his teacher. She wrote the steps again with that one on top.',
+    'I like pizza, she read next. That is not about our plant, said a boy, so take it out! The teacher crossed it out.',
+    'What can we add? asked the teacher. Put the can back, said Zachary, and she wrote that last.',
+    'Now let\'s check each sentence, she said. Does it start with a big letter and end with an end mark?',
+    'No dot at the end! said Zachary, pointing to the last one. So she gave him the marker, and he made a period, one little dot.',
+    'Then Zachary did every step in order. This time water came out, and the plant got its drink.',
+    'We can make our writing better. We can add, take out, change the order, and check each big letter and end mark.',
+  ],
+  audio: [
+    '[warmly] Zachary\'s class wrote the steps for watering their plant. [calmly] Their teacher read each step out loud, and Zachary did it with the watering can.',
+    '[in a bright, even voice, reading aloud] Pour water on the dirt, she read. [slowly] Zachary tipped it, and not one drop came out.',
+    '[in a clear, peppy voice, surprised] It is empty! said Zachary. Filling the can has to come first!',
+    '[pause] [in a bright, even voice, pleased] So we change the order, said his teacher. [calmly] She wrote the steps again with that one on top.',
+    '[in a bright, even voice, reading aloud] I like pizza, she read next. [in a small, giggly voice] That is not about our plant, said a boy, so take it out! [calmly] The teacher crossed it out.',
+    '[in a bright, even voice, curious] What can we add? asked the teacher. [in a clear, peppy voice] Put the can back, said Zachary, [calmly] and she wrote that last.',
+    '[in a bright, even voice] Now let\'s check each sentence, she said. Does it start with a big letter and end with an end mark?',
+    '[in a clear, peppy voice, eager] No dot at the end! said Zachary, [calmly] pointing to the last one. [warmly] So she gave him the marker, and he made a period, one little dot.',
+    '[cheerful] Then Zachary did every step in order. [brightly] This time water came out, and the plant got its drink.',
+    '[slowly, warmly] We can make our writing better. We can add, take out, change the order, and check each big letter and end mark.',
+  ],
+};
+// End of pass OD (story writer).
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.
@@ -11846,6 +12428,46 @@ export const COLOR_PAGES = {
   'one-thing-at-a-time': ['D329', 'A sheet of paper on a little table with a big flower drawn on it, a few crayons beside the paper, and a ball resting in an open toy box nearby'],
   'when-it-is-hard': ['D330', 'A ball dropping into a bucket on the grass, a jar beside the bucket with its lid lying next to it, and a small tree behind them'],
   'stay-with-it': ['D331', 'An open toy box on a rug with wooden blocks inside it, a short stack of picture books beside it and a cup of crayons'],
+  // Pass OB (engineer A): the four lessons on classroom materials and classroom jobs, each page a scene of its lesson's own things.
+  'clean-up-time': ['D332', 'A little table with a sheet of paper on it, the paper\'s only marks a big sun and a ball, a marker with its cap on lying beside the paper, and a tall tower of plain blocks standing beside the table'],
+  'classroom-helpers': ['D333', 'A potted plant on a low windowsill with a small watering can beside it, and an open classroom door beside the window'],
+  'our-classroom-jobs': ['D334', 'A low classroom table with a folded cloth resting on it, a lamp on a shelf beside it, and a stack of blank paper on a chair'],
+  'take-care-of-things': ['D335', 'A little art table with a glue bottle with its lid on, a paintbrush resting in a jar of water and a marker with its cap on, and a bin of plain blocks on the floor beside the table, the bin\'s only mark a picture of a block on its front'],
+  // Pass OB (engineer B): Play beside, play with (two towers side by side, each with its own blocks), My friends (a wave says hi) and
+  // Keeping a friend (a tower, and what each friend likes, a sailboat and a dog).
+  'play-beside-play-with': ['D336', 'Two towers of plain blocks standing side by side on a rug, each with its own little pile of blocks beside it, and an open box of crayons nearby'],
+  'my-friends': ['D337', 'Two puppies sitting side by side on the grass beside a doghouse, one holding up a paw to wave, with a ball between them and the sun above'],
+  'keep-a-friend': ['D338', 'A tower of plain blocks on a rug, with a toy sailboat, its only marks its smooth round hull and its one plain sail, and a toy dog beside it and a sheet of paper, its only mark a drawing of a dog'],
+  // Pass OB (engineer R), the rules and reminders lessons' pages: pre-K 3's routine, a coat on its hook, soap by a little sink and a banana
+  // for snack (an apple until pass OB's fix round: the American Academy of Pediatrics lists raw apple pieces among the foods to keep from
+  // children until age four, and its list names no banana), and pre-K 4's after-lunch routine and lining up, a plate and a cup on a
+  // shelf, chairs pushed in and the classroom door.
+  'rules-at-school': ['D339', 'A coat hanging on a hook on a wall, a little sink below it with a bar of soap on its edge, and a banana on a plate on a small table beside the sink'],
+  'remember-the-rules': ['D340', 'A closed classroom door with a round knob, a little table in front of it with two small chairs pushed in under it, and a plate and a cup on a low shelf beside the door'],
+  // Pass OC (engineer E), the two lessons on liking books: pre-K 3's open picture book, its pages showing only pictures, a sailboat on the
+  // waves and the sun, beside a teddy bear and a ball, and pre-K 4's low shelf of three picture books whose fronts show a dump truck, a
+  // dog and a fish, the books of Pick a book, with a beanbag chair to stay a while in. No page or book carries a letter.
+  'i-like-books': ['D341', 'A big open picture book standing on a small table, its two pages showing only a sailboat on the waves and a big round sun, with a teddy bear sitting beside the table and a big ball on the floor'],
+  'pick-a-book': ['D342', 'A low bookshelf with three picture books standing on it, their fronts showing a dump truck, a dog\'s face and a fish over the waves, with a beanbag chair beside the shelf and a small plant in a pot on top of the shelf'],
+  // Pass OD (engineer E1), the two lessons on learning from a book: pre-K 3's mothers and babies of its little book, a hen with her chick
+  // and a cow with her calf, with no egg and no milk drawn, and pre-K 4's robin and little brown bat, the robin with a worm and its nest
+  // of eggs, the bat asleep upside down under a barn's eave in the day.
+  'book-told-us': ['D343', 'A hen standing on the grass with a little chick beside her, and a cow standing beside her little calf, with the sun above them'],
+  'learn-from-a-book': ['D344', 'A robin standing on the grass with a worm in its beak, a nest with three eggs in a small tree beside it, and a friendly little bat asleep, hanging upside down under the eave of a barn roof'],
+  // Pass OD (engineer E2), the two lessons on drawing about a story read together: pre-K 3's open picture book with a kite in a tree,
+  // a box of crayons and a child's drawing of that kite in its tree, and pre-K 4's child's drawing of a dog in a bathtub with a pencil
+  // and crayons beside it, the book with that dog in its bathtub behind it (round one's picture read: each page paints a drawing of the
+  // story read, not the lessons' No case). No page or drawing carries a letter.
+  'draw-about-the-story': ['D345', 'A picture book lying open on a small table, its pages showing only a kite caught in a tree, with a box of crayons beside it and a sheet of paper whose only marks are a child\'s drawing of a kite caught in a tree'],
+  'draw-and-write-story': ['D346', 'A sheet of paper on a small table, its only marks a child\'s drawing of a dog in a bathtub full of bubbles, with a pencil and three crayons lying beside it and a picture book standing open behind it, its pages showing only a dog in a bathtub full of bubbles'],
+  // Pass OD (engineer E3): the class's big sheet of writing paper on its easel, and the class book open on a table.
+  'write-together': ['D347', 'A big sheet of paper on an easel, its only marks a simple drawing of a bus and a big heart, with a marker resting on the easel\'s tray and a small chair beside the easel'],
+  'our-class-book': ['D348', 'An open picture book standing on a small table, its two pages showing a cat curled up asleep and a dog running, with a basket of books beside the table and a small chair'],
+  // Pass OD (engineer E4): pre-K 3's big paper on its easel, a class's drawing of a cat on it, beside a box of crayons, the paper Make it
+  // better looks at again, and pre-K 4's pot of soil and watering can beside an envelope and a mailbox, the steps Make our writing better
+  // puts in order. No paper, envelope or box carries a letter, and no seed lies loose (a seed is on the choking list).
+  'make-it-better': ['D349', 'An easel holding a big sheet of paper, its only marks a simple drawing of a cat and a few plain lines, with a plain box of crayons on a little table beside it and a small chair'],
+  'fix-our-writing': ['D350', 'A flower pot full of soil and a watering can on a little table, with an envelope leaning against the pot and a mailbox standing beside the table'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review
@@ -11895,11 +12517,11 @@ STORIES["first-strokes"].audio = ["[softly] It was raining hard, and the window 
 STORIES["connect-the-dots"].audio = ["[curious] Ravi had a page of dots, and each dot had a number beside it. [whispers] Something was hiding in there, and he wanted to find it.", "[excited] He started at dot one and went fast. [rushed] One, two, three, and then his crayon jumped right to five.", "[slowly] He finished the lines and looked. [puzzled] It was a lopsided shape, with one long line slanting across the page.", "[disappointed] It does not look like anything, said Ravi. [gently] Dad pointed at the numbers. [warmly] They show the order, he said, so say each one out loud.", "[slowly, counting] Ravi said the numbers along his lines, one, two, three, five. [gasps] He had skipped four!", "[determined] So Ravi began on a new page. [slowly, counting] One, two, three, four, five, he said, and back to one.", "[delighted] There it was, a house with a pointy roof! [amazed] The dots had been a house all along.", "[softly] That night Dad showed him the stars. Long ago, he said, people joined stars with pretend lines to make pictures in the sky.", "[curious] Ravi pointed his finger and joined three stars with pretend lines. [proud] A triangle, he said, a picture in the sky.", "[slowly, warmly] Start at one and go in order. Say each number, and the picture comes out right."];   // pass LX: rebuilt with the new words, tags at the turns, reactions and the sounds the story names
 STORIES["draw-the-shapes"].audio = ["[cheerful] Ada was making a birthday card for Grandma, and she wanted a big heart on the front. [warmly] Her teacher made a little dot where the point of the heart would go.", "[eagerly] Ada put her crayon on the dot and started. [quickly] One round bump, then the second round bump, then down toward the point.", "[rushed] But she was in a hurry, and she stopped too soon. [disappointed] There was a gap, like a door left open. It was not a heart yet.", "[gently, encouraging] Almost, said her teacher. Go all the way around, back to the dot.", "[slowly] So Ada went around again, slowly this time. Bump, bump, and all the way down to the dot. [delighted] The gap closed. A heart!", "[proud] Then she made a new dot and drew a star beside the heart, with five points. [pleased] Its line came back to the dot too, so the star had no gap.", "[warmly] On her birthday, Grandma held the card up and traced the heart with her finger. [softly] All the way around, she said. Just right.", "[slowly, warmly] Start at the dot and go all the way around, back to the dot."];   // pass LX: rebuilt with the new words, tags at the turns, reactions and the sounds the story names
 STORIES["taking-turns"].audio = ["[playful] At playtime there was one swing, and Sam and Ana both wanted it. [rushed] They both grabbed the ropes at once. [shouting] Mine! Mine!", "[straining] Sam pulled one way, and Ana pulled the other. [frustrated] The swing just twisted, and nobody could swing at all.", "[calmly] Let's take turns, said Ana. You go first, and I will wait. [gently] She let go, and Sam sat down.", "[excited] Sam swung up high, and Ana waited on the bench by their teacher. [sighs] Waiting felt hard. [restless] Her hands wanted the ropes, and her feet wanted to kick.", "[slowly] So Ana took a slow breath in and let it out. [cheering] Then she cheered for her friend, go, Sam, go, [counting] and counted to ten.", "[excited] Ten! [carefully] Sam let the swing slow to a stop and climbed off. [warmly] Your turn, he said, and held it still for her.", "[delighted] Now Ana swung, and Sam counted for her. [playful] Later they found a big red ball and played with it together, both at once. [warmly] That is sharing, said their teacher.", "[slowly, warmly] Wait, and then it is your turn. When friends share, they both play at the same time."];   // pass LX: rebuilt with the new words, tags at the turns, reactions and the sounds the story names
-STORIES["feelings-show"].audio = ["[cheerful] Yara drew a big purple dragon for Grandpa, with green spikes all the way down its back.", "[rushed] Then her brother Remy ran past the table, and his cup of juice tipped over. [a cup splashing] Splash! [dismayed] Juice ran all over the dragon.", "[angry] Yara's face felt hot. [frustrated] She stomped her feet, made tight fists and wanted to shout at Remy.", "[gently] Grandpa saw her stomping. You are stomping your feet and making fists, he said gently. How do you feel, Yara? [loudly] I feel mad, she said.", "[calmly] Every feeling is okay, said Grandpa, but we can choose what we do with it. [softly] Let's take a slow breath together.", "[slowly] They breathed in slowly, like smelling a flower, [exhales] and out slowly, like blowing out a candle. [relieved] The hot feeling got smaller.", "[steady] Yara turned to Remy and used her words. [firmly] I feel mad, she said, because your juice spilled on my dragon.", "[sniffles] Remy's lip shook. [quietly] I'm sorry, he said, and he helped her wipe up the juice.", "[happy] After that they drew a new dragon side by side, and Yara gave Remy a high five.", "[slowly, warmly] Feelings show in what we do, and we can choose kind ways to show them."];
+STORIES["feelings-show"].audio = ["[cheerful] Yara drew a big purple dragon for Grandpa, with green spikes all the way down its back.", "[rushed] Then her brother Remy ran past the table, and his cup of juice tipped over. [a cup splashing] Splash! [dismayed] Juice ran all over the dragon.", "[angry] Yara's face felt hot. [frustrated] She stomped her feet, made tight fists and wanted to shout at Remy.", "[gently] Grandpa saw her stomping. You are stomping your feet and making fists, he said gently. How do you feel, Yara? [loudly] I feel mad, she said.", "[calmly] Every feeling is okay, said Grandpa, but we can choose what we do with it. [softly] Let's take a slow breath together.", "[slowly] They breathed in slowly, like smelling a flower, [exhales] and out slowly, like blowing out a candle. [relieved] The hot feeling got smaller.", "[steady] Yara turned to Remy and used her words. [firmly] I feel mad, she said, because your juice spilled on my dragon.", "[sniffles] Remy's lip shook. [quietly] I'm sorry, he said, and he helped her wipe up the juice.", "[happy] After that they drew a new dragon side by side. [warmly] Remy held up a hand, and Yara gave him a soft high five.", "[slowly, warmly] Feelings show in what we do, and we can choose kind ways to show them."];
 STORIES["how-friends-feel"].audio = ["[cheerful] At the park, Rafi's mom sat down on a bench nearby. [excited] Rafi raced to the big slide with his friend Talia. [proudly] It was the tallest slide in the whole park, and his favorite.", "[eagerly] Come on, Talia, it's so fun! he called, and he pulled her by the hand toward the ladder.", "[nervously] But Talia's feet stopped. Her eyebrows went up in the middle, and her mouth went wiggly.", "[insistent] Rafi pulled harder. It's fun, I promise! he said. [quietly] But Talia shook her head and would not climb.", "[calmly] Rafi's mom was watching from her bench, and she called to him, ask Talia how she feels. [thoughtful] So Rafi let go of Talia's hand and turned toward her.", "[kindly] How do you feel? he asked. [worried] I feel worried, said Talia, because it's so tall and I might fall.", "[surprised] Rafi felt happy at the big slide, and Talia felt worried. [warmly] That's okay, said Rafi. We can feel different.", "[cheerful] So they found a little slide and went down it, one after the other, laughing. [excited] Then Talia cheered while Rafi zoomed down the big one.", "[slowly, warmly] Ask your friend how they feel. Their feelings can be the same as yours, or different."];
 STORIES["good-friend"].audio = ["[cheerful] At lunch, Gabe sat beside his friend Maren. [surprised] She reached for her cup of milk, and bump, it tipped over.", "[dismayed] Milk ran across the table. [uneasy] Everyone looked, and a few kids giggled.", "[softly] Maren's cheeks turned pink. She looked down at her lap, and she wanted to hide her face.", "[amused] Gabe wanted to giggle too, because the milk made a funny puddle. [thoughtful] But then he looked at Maren's face.", "[gently] Her cheeks were pink. Her eyes looked down. [kindly] Gabe could tell she felt embarrassed, so he did not laugh.", "[warmly] He grabbed a stack of napkins and said, it's okay, I spill too, all the time. [cheerful] Let's wipe it up together.", "[relieved] They wiped the table, and Maren peeked up and smiled a little. [calmly] Soon the other kids went back to their lunches.", "[happy] At playtime, Maren ran straight to Gabe. [grateful] Thanks for helping me, she said, and she asked him to play tag. [uncertain] But Gabe wanted to play ball.", "[thoughtful] We want different games, said Gabe, so let's take turns choosing. [cheerful] They played tag on the grass first, and then ball.", "[slowly, warmly] Notice how your friend feels, and help. Say what the problem is, and find a fair way to fix it."];
-STORIES["play-together"].audio = ["[softly] It was Kian's first day at a new school, and he knew nobody yet.", "[in a warm, clear teacher's voice] Good morning, Kian, said his teacher with a smile. [shyly] Kian smiled back and said, [in a small, quiet voice] good morning.", "[cheerful] On the rug, a girl named Lola was building with blocks. [rushed] Kian wanted to play, so he just grabbed one.", "[in a small, bright voice, upset] Hey, that's mine! said Lola, and she pulled her blocks close. [embarrassed] Kian's cheeks felt hot.", "[gently] His teacher knelt beside him. [pause] [in a warm, clear teacher's voice, whispering] Try a smile and a hi, she whispered, and ask about her game.", "[carefully] So Kian put the block back, smiled and waved. [in a small, quiet voice, friendly] Hi, I'm Kian, he said. [in a small, quiet voice, curious] What are you making?", "[in a small, bright voice, cheerful] A house, said Lola, and she smiled. Do you want to help me build it?", "[in a small, quiet voice, happily] Yes, please! said Kian, and Lola made room on the rug. [warmly] They built together, block by block, and Kian said, [in a small, quiet voice, warmly] I like your house.", "[delighted] When the little house was done, they gave each other a high five.", "[slowly, warmly] Smile and say hi to start playing, and ask about your friend's game."];
-STORIES["play-with-a-plan"].audio = ["[cheerful] Rowan and Freya opened a pretend pizza shop in the play corner.", "[frustrated] Both of them wanted to make the pizza. They pulled the toy pizza back and forth, and the pepperoni slid off, plop!", "[sighs] Nobody was having fun anymore. Freya crossed her arms, and Rowan frowned at the floor.", "[thoughtful] Then Rowan had an idea. [pause] [in a small, eager voice] Let's make a plan, he said. You make the pizza, and I bring the plates.", "[pleased] Freya nodded and pressed the toy pepperoni back on, one, two, three. Rowan set out the plates in a neat row.", "[in a small, eager voice, curious] Can I bring cups too? asked Rowan. Is that okay? [in a bright, happy voice] Okay! said Freya, and she grinned.", "[delighted] When their teacher came by, they served her a hot slice, with a cup beside the plate. [excited] We did it! they cheered, and gave each other a high five.", "[slowly, warmly] Playing together can be more fun with a plan. Make a plan together, and each friend does a part."];
+STORIES["play-together"].audio = ["[softly] It was Kian's first day at a new school, and he knew nobody yet.", "[in a warm, clear teacher's voice] Good morning, Kian, said his teacher with a smile. [shyly] Kian smiled back and said, [in a small, quiet voice] good morning.", "[cheerful] On the rug, a girl named Lola was building with blocks. [rushed] Kian wanted to play, so he just grabbed one.", "[in a small, bright voice, upset] Hey, that's mine! said Lola, and she pulled her blocks close. [embarrassed] Kian's cheeks felt hot.", "[gently] His teacher knelt beside him. [pause] [in a warm, clear teacher's voice, whispering] Try a smile and a hi, she whispered, and ask about her game.", "[carefully] So Kian put the block back, smiled and waved. [in a small, quiet voice, friendly] Hi, I'm Kian, he said. [in a small, quiet voice, curious] What are you making?", "[in a small, bright voice, cheerful] A house, said Lola, and she smiled. Do you want to help me build it?", "[in a small, quiet voice, happily] Yes, please! said Kian, and Lola made room on the rug. [warmly] They built together, block by block, and Kian said, [in a small, quiet voice, warmly] I like your house.", "[delighted] When the little house was done, Lola held up a hand, and Kian gave her a soft high five.", "[slowly, warmly] Smile and say hi to start playing, and ask about your friend's game."];
+STORIES["play-with-a-plan"].audio = ["[cheerful] Rowan and Freya opened a pretend pizza shop in the play corner.", "[frustrated] Both of them wanted to make the pizza. They pulled the toy pizza back and forth, and the pepperoni slid off, plop!", "[sighs] Nobody was having fun anymore. Freya crossed her arms, and Rowan frowned at the floor.", "[thoughtful] Then Rowan had an idea. [pause] [in a small, eager voice] Let's make a plan, he said. You make the pizza, and I bring the plates.", "[pleased] Freya nodded and pressed the toy pepperoni back on, one, two, three. Rowan set out the plates in a neat row.", "[in a small, eager voice, curious] Can I bring cups too? asked Rowan. Is that okay? [in a bright, happy voice] Okay! said Freya, and she grinned.", "[delighted] When their teacher came by, they served her a hot slice, with a cup beside the plate. [excited] We did it! they cheered. [warmly] Freya held up a hand, and Rowan gave her a soft high five.", "[slowly, warmly] Playing together can be more fun with a plan. Make a plan together, and each friend does a part."];
 STORIES["two-steps"].audio = ["[cheerful] It was a cold morning, and Grandma was coming soon. [in a calm, friendly dad voice, clearly] Get your coat, and then go to the door, said Dad.", "[eagerly] Arun ran and got his coat. [curious] But on the way to the door, he saw his toy train and sat down to play.", "[playful] Choo, choo, went the train, around and around the rug, and Arun forgot all about the door.", "[in a calm, friendly dad voice, calling] Arun, called Dad, what was the second step? [puzzled] Arun looked at the coat in his hands. He did not know.", "[pause] [in a calm, friendly dad voice, gently] Listen to both steps before you start, said Dad, and say them to yourself. [in a calm, friendly dad voice, slowly] Coat, door.", "[proudly] So Arun said them out loud, [in a small, bright voice, proudly] coat, door! [quickly] He put on his coat, and then he ran to the door.", "[a doorbell ringing] Ding-dong! [relieved] Grandma was at the door, just in time. [happily] Arun waved goodbye to Dad and took Grandma's hand.", "[softly] That night, Dad said, [in a calm, friendly dad voice, softly] put away your train, and then get into bed. [in a small, bright voice, proudly] Train, bed! said Arun, and he did both.", "[slowly, warmly] Listen to both steps, and then do them in order, first one and then the other."];
 STORIES["two-steps-more"].audio = ["[cheerful] Bodhi was helping Grandpa set the table for dinner. [in a warm, deep grandpa voice] Get the big plate, and then get the little cup, said Grandpa.", "[eagerly] Bodhi ran to the shelf. [quickly] He grabbed the first plate he saw, a little plate with blue stars on it.", "[gently] Grandpa smiled and shook his head. [in a warm, deep grandpa voice] That plate is little, he said, and I asked for the big plate first.", "[thoughtful] Bodhi put the little plate back on the shelf. A big plate and a little plate sat side by side.", "[pause] [in a warm, deep grandpa voice, slowly] Listen to both steps, said Grandpa, and he said them again, slowly. The big plate, and then the little cup.", "[slowly] This time Bodhi listened to both. [pleased] He got the big plate and set it on the table with a happy clink. Then he got the little cup and put it right next to the plate.", "[in a warm, deep grandpa voice, delighted] Just right, said Grandpa, and he pulled out a chair. Now we can eat!", "[slowly, warmly] When a grown-up gives you two steps, listen to both, and do them in order."];
 STORIES["two-ideas"].audio = ["[worried] After outside time, Suri could not find her hat. [in a small, sweet voice, worried] My hat is blue, and it has a yellow star, she told her teacher.", "[eagerly] Her friend Keoni dug through the lost and found box. [excited] He held up a hat and said, [in a small, eager voice, excited] this one is blue!", "[disappointed] But it had no star. [in a small, sweet voice, gently] That hat is blue, said Suri, but it is not mine.", "[hopeful] Keoni held up another one. [puzzled] It had a big yellow star, but the hat was red.", "[in a small, sweet voice, sighing] Not that one either, said Suri. [pause] [in a warm, clear teacher's voice, calmly] Listen for both ideas, said their teacher. [in a warm, clear teacher's voice, slowly] Blue, and a yellow star.", "[in a small, eager voice, whispering] So Keoni said them to himself, blue and a star, blue and a star, and looked again, slowly.", "[curious] Under a pile of mittens, Keoni found a blue hat with a yellow star. [in a small, sweet voice, delighted] That's mine! cried Suri, and she put it on.", "[slowly, warmly] Listen to both ideas, and then find the one that fits them both."];

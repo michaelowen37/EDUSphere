@@ -465,12 +465,17 @@ const PREK_TAUGHT = [
       { framework: 'CCSS', code: 'ELOF.P-SE.5', text: 'Uses basic problem-solving skills to resolve conflicts with other children.', moduleIds: ['please-and-thank-you', 'help-a-friend'] },
       // Pass ML, earmark E12's unplaced goals read on headstart.gov and placed: P-SE 3's sharing and taking turns with materials
       // (Please and thank you) and P-SE 1's "Uses adults as a resource to solve problems." (Helping a friend), each in part.
-      { framework: 'CCSS', code: 'ELOF.P-SE.3', text: 'Engages in and maintains positive interactions and relationships with other children.', moduleIds: ['please-and-thank-you', 'join-in-play', 'talk-with-a-friend'] },
+      { framework: 'CCSS', code: 'ELOF.P-SE.3', text: 'Engages in and maintains positive interactions and relationships with other children.', moduleIds: ['please-and-thank-you', 'join-in-play', 'talk-with-a-friend', 'play-beside-play-with', 'my-friends'] },
       { framework: 'CCSS', code: 'ELOF.P-SE.1', text: 'Engages in and maintains positive relationships and interactions with adults.', moduleIds: ['help-a-friend'] },
       // Pass MN, earmarks E12 and E13 side by side, Domain I: joining other children's play, each read in TEA's PK3 Streamlined
       // Version and on headstart.gov and held word for word to docs/standards; both taught whole since pass MN's third read (the lesson's
       // sources say how), and P-SE 3, above, in part, whose first sentence's skills and taking turns with materials Can I play too? teaches.
       { framework: 'TEKS', code: 'PK3.I.C.3', text: 'Child observes and/or engages in peer play but may be less skilled in initiating and joining a group.', moduleIds: ['join-in-play'] },
+      // Pass OB (engineer B): pre-K 3's play and friends, each code read in docs/standards/tea-pk3-2027-recommended.txt and held word for
+      // word: I.C.4 whole in Play beside, play with (playing beside, each with your own things, and playing with, sharing and talking),
+      // I.C.7 whole in My friends (simple interactions and preferred friends), and P-SE 3, above, in part in both (the lessons' sources say how).
+      { framework: 'TEKS', code: 'PK3.I.C.4', text: 'Child engages in parallel and associative play with peers.', moduleIds: ['play-beside-play-with'] },
+      { framework: 'TEKS', code: 'PK3.I.C.7', text: 'Child engages in simple interactions with peers and may have preferred friends.', moduleIds: ['my-friends'] },
       // Pass MQ, earmark E12: pre-K 3's turns of a conversation (Talking with a friend), read one way with pre-K 4's Let's play
       // together; II.B.2 whole, P-SE 3 above and P-LC 4 in part (the lesson's sources say how), each held word for word to docs/standards.
       // Pass MS: Say what you need, II.B.1 and Head Start's P-LC 3 (EARMARKS E12, the standards review of Domain II).
@@ -506,6 +511,25 @@ const PREK_TAUGHT = [
       { framework: 'CCSS', code: 'ELOF.P-ATL.6', text: 'Maintains focus and sustains attention with minimal adult support.', moduleIds: ['one-thing-at-a-time'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.7', text: 'Persists in tasks.', moduleIds: ['try-again'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.9', text: 'Demonstrates flexibility in thinking and behavior.', moduleIds: ['try-again'] },
+      // Pass OB (engineer A): Clean-up time and Classroom helpers, PK3 I.B.1.b, I.B.1.a in part and I.C.2 in part, and Head Start's P-ATL 3,
+      // P-ATL 2 in part and P-SE 11 in part with their 36 to 48 month progressions (EARMARKS E12 and the 2027 map's row I, whose planned
+      // topics were classroom jobs and materials), each code read in docs/standards and held word for word (the lessons' sources say how).
+      { framework: 'TEKS', code: 'PK3.I.B.1.b', text: 'Child uses, cares for and returns classroom materials with assistance.', moduleIds: ['clean-up-time'] },
+      { framework: 'TEKS', code: 'PK3.I.B.1.a', text: 'Child follows classroom expectations (rules, routines and procedures) with frequent reminders.', moduleIds: ['clean-up-time', 'rules-at-school'] },
+      { framework: 'TEKS', code: 'PK3.I.C.2', text: 'Child participates in roles and responsibilities as a member of the classroom community with adult assistance.', moduleIds: ['classroom-helpers'] },
+      { framework: 'CCSS', code: 'ELOF.P-ATL.3', text: 'Appropriately handles and takes care of classroom materials.', moduleIds: ['clean-up-time'] },
+      { framework: 'CCSS', code: 'ELOF.P-ATL.2', text: 'Follows classroom rules and routines with increasing independence.', moduleIds: ['clean-up-time', 'rules-at-school'] },
+      { framework: 'CCSS', code: 'ELOF.P-SE.11', text: 'Has sense of belonging to family, community, and other groups.', moduleIds: ['classroom-helpers'] },
+      // Pass OB (engineer R): Rules at school, PK3 I.B.1.a in part and I.B.1.c whole (the rows of I.B.1.a and P-ATL 2 above, beside Clean-up time), IX.C.1 and IX.C.2 in part (its routine's hand
+      // washing and its rules that keep us safe), and Head Start's P-ATL 2 and P-PMP 4 in part and P-ATL 4 and P-ATL 5 whole, by their
+      // 36 to 48 month progressions (EARMARKS E12 and the 2027 map's rows I and IX), each held word for word to docs/standards; the
+      // lesson's sources say what waits.
+      { framework: 'TEKS', code: 'PK3.I.B.1.c', text: 'Child begins to regulate own behavior with adult guidance and assistance.', moduleIds: ['rules-at-school'] },
+      { framework: 'TEKS', code: 'PK3.IX.C.1', text: 'Child demonstrates safe behaviors by following classroom and playground rules with adult guidance.', moduleIds: ['rules-at-school'] },
+      { framework: 'TEKS', code: 'PK3.IX.C.2', text: 'Child follows personal health and hygiene routines with adult support.', moduleIds: ['rules-at-school'] },
+      { framework: 'CCSS', code: 'ELOF.P-ATL.4', text: 'Manages actions, words, and behavior with increasing independence.', moduleIds: ['rules-at-school'] },
+      { framework: 'CCSS', code: 'ELOF.P-ATL.5', text: 'Demonstrates an increasing ability to control impulses.', moduleIds: ['rules-at-school'] },
+      { framework: 'CCSS', code: 'ELOF.P-PMP.4', text: 'Demonstrates personal hygiene and self-care skills.', moduleIds: ['rules-at-school'] },
     ],
   },
   {
@@ -581,7 +605,7 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK3.IV.A.1', text: 'Child engages in free-choice playful drawing and writing activities and verbally shares meaning with peers and/or adults.', moduleIds: ['draw-and-tell'] },
       { framework: 'TEKS', code: 'PK3.IV.A.2', text: 'Child draws and writes for different purposes to communicate ideas, using a variety of writing tools with adult modeling.', moduleIds: ['draw-and-tell'] },
       { framework: 'TEKS', code: 'PK3.IV.C.2', text: 'Child uses drawings, scribbles, and mock letters to communicate ideas.', moduleIds: ['draw-and-tell'] },
-      { framework: 'CCSS', code: 'ELOF.P-LIT.6', text: 'Writes for a variety of purposes using increasingly sophisticated marks.', moduleIds: ['draw-and-tell', 'look-and-write'] },
+      { framework: 'CCSS', code: 'ELOF.P-LIT.6', text: 'Writes for a variety of purposes using increasingly sophisticated marks.', moduleIds: ['draw-and-tell', 'look-and-write', 'draw-about-the-story'] },
       // Pass ND: Letters and sounds, PK3 III.C.2 and III.C.3 (EARMARKS E12, the standards review of Domain III's letters and their sounds),
       // and Space between words, PK3 IV.C.5 and III.E.4 in part and Head Start's P-LIT 2 in part, its 36 to 48 month progression (EARMARKS
       // E12, Domain IV's spaces between words); Letters and sounds joins A and B in the P-LIT 3 row of the Reading plan.
@@ -589,7 +613,7 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK3.III.C.3', text: 'Child produces some distinct letter-sound correspondences with adult assistance.', moduleIds: ['letters-and-sounds'] },
       { framework: 'TEKS', code: 'PK3.IV.C.5', text: 'Child demonstrates emerging use of spacing in their writing attempts with adult support.', moduleIds: ['space-between-words'] },
       { framework: 'TEKS', code: 'PK3.III.E.4', text: 'Child begins to notice the basic features of print.', moduleIds: ['space-between-words'] },
-      { framework: 'CCSS', code: 'ELOF.P-LIT.2', text: 'Demonstrates an understanding of how print is used (functions of print) and the rules that govern how print works (conventions of print).', moduleIds: ['space-between-words', 'pictures-and-words', 'words-all-around'] },
+      { framework: 'CCSS', code: 'ELOF.P-LIT.2', text: 'Demonstrates an understanding of how print is used (functions of print) and the rules that govern how print works (conventions of print).', moduleIds: ['space-between-words', 'pictures-and-words', 'words-all-around', 'i-like-books', 'write-together'] },
       // Pass NM: Listen to the story, PK3 III.D.4 whole and Head Start's P-LIT 5 in part, its 36 to 48 month progression (EARMARKS E12, the
       // standards review of Domain III's questions about a story), and Pictures and words, PK3 III.E.2 whole, joining the P-LIT 2 row with its
       // 36 to 48 month progression whole (print told from pictures, and print something meaningful).
@@ -615,10 +639,38 @@ const PREK_TAUGHT = [
       // connections, told to a grown-up, are the turn's; in part since round one's lesson reads), joining the P-LIT 5 row for the likes of
       // its 36 to 48 month progression's first sentence (which part a friend liked best, and the child's own in the turn; dislikes not taught).
       { framework: 'TEKS', code: 'PK3.III.D.2', text: 'Child makes personal connections to books read aloud with adult assistance.', moduleIds: ['that-is-like-me'] },
+      // Pass OC: I like books!, PK3 III.A.1 whole (EARMARKS E12, the standards review of Domain III's motivation to read: what is fun in a
+      // book and how a child shows an interest in it, looking closely at its pictures, pointing to its words, listening to a story read aloud
+      // and asking to hear it again, and asking what words all around us say, with a turn of the child's own), joining the P-LIT 2 row for
+      // its 36 to 48 month progression's print as something meaningful, asking an adult "What does this say?" or "Read this.".
+      { framework: 'TEKS', code: 'PK3.III.A.1', text: 'Child demonstrates an interest in pictures, text, environmental print, and stories read aloud.', moduleIds: ['i-like-books'] },
+      // Pass OD (engineer E2): Draw about the story, PK3 IV.A.3 in part (EARMARKS E12, Domain IV's drawing in response to shared reading:
+      // what it is, what a child can draw about a story and a grown-up's prompting are taught and asked, while the child's own drawing, on
+      // paper with a grown-up, is the child's own, which the turn asks for), joining the P-LIT 6 row for its 36 to 48 month progression's
+      // conveying meaning.
+      { framework: 'TEKS', code: 'PK3.IV.A.3', text: 'Child draws in response to shared reading with adult prompting.', moduleIds: ['draw-about-the-story'] },
+      // Pass OD (engineer E4): Make it better, PK3 IV.B.2 in part (EARMARKS E12, Domain IV's writing as a process: looking again at a class's
+      // drawings and words, the teacher holding the marker, to add what is missing, take out what does not belong and change what is there but
+      // not right, with a grown-up's three guiding questions, taught and asked, while the child's own suggestions during the class's own shared
+      // writing are the classroom's); it joins no Head Start row, since no preschool goal names revising a drawing or a writing.
+      { framework: 'TEKS', code: 'PK3.IV.B.2', text: 'Child suggests simple revisions (add, take out, change) to drawings and/or written words during shared writing with adult guidance.', moduleIds: ['make-it-better'] },
+      // Pass OD (engineer E1): What the book told us, PK3 III.D.3 whole (EARMARKS E12, the standards review of Domain III's comprehension of
+      // text: what a little book about animal babies told, read aloud, used to describe a baby and to sort the babies into the book's two
+      // groups, the voice and a grown-up who reads the words, and a page again, the adult assistance); it joins no Head Start row, since no
+      // preschool goal's 36 to 48 month progression names using what a text told to describe or to sort.
+      { framework: 'TEKS', code: 'PK3.III.D.3', text: 'Child uses information learned from text to describe and categorize with adult assistance.', moduleIds: ['book-told-us'] },
       // Pass NF: Look and write, PK3 IV.C.3 and IV.C.1 in part and Head Start's P-LIT 6 in part, its 36 to 48 month progression (EARMARKS E12,
       // Domain IV beside the letters: letter-like forms and real letters made with a model, and a name's first letter).
       { framework: 'TEKS', code: 'PK3.IV.C.3', text: 'Child uses letter like forms when writing and begins to include recognizable letters with a model and adult guidance.', moduleIds: ['look-and-write'] },
       { framework: 'TEKS', code: 'PK3.IV.C.1', text: 'Child attempts to write letters of own name (usually beginning with the first letter) using a model when needed.', moduleIds: ['look-and-write'] },
+      // Pass OD (engineer E3): We write together, PK3 IV.B.1 in part (EARMARKS E12, Domain IV's writing as a process: what writing together is,
+      // the teacher holding the marker and writing the words the class says, a grown-up at home writing a child's words, an idea that fits
+      // what is being written and a grown-up's prompt, What should we say?, are taught and asked, with a turn of the child's own, while giving
+      // ideas in a real whole or small group is the classroom's) and IV.B.3 whole (a class's note and a child's drawings shared by telling what
+      // each means, with a grown-up's prompt, What does it show?, and a turn of the child's own), joining the P-LIT 2 row for its 36 to 48 month
+      // progression's print as something meaningful.
+      { framework: 'TEKS', code: 'PK3.IV.B.1', text: 'Child contributes ideas for shared writing/dictation in whole/small group settings with adult prompting.', moduleIds: ['write-together'] },
+      { framework: 'TEKS', code: 'PK3.IV.B.3', text: 'Child shares written products and drawings by explaining meaning to others with adult prompting.', moduleIds: ['write-together'] },
     ],
   },
   {
@@ -648,11 +700,12 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK4.VI.C.1', text: 'Child describes the characteristics of living organisms.', moduleIds: ['match-the-water-animals', 'match-the-land-animals'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['colours'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['match-the-vehicles', 'match-the-things', 'match-the-land-animals'] },
-      { framework: 'TEKS', code: 'PK4.I.B.1.a', text: 'Child follows classroom expectations (rules, routines and procedures) with occasional reminders.', moduleIds: ['taking-turns'] },
+      // Since pass OB (engineer R) Remember the rules teaches PK4 I.B.1.a too, in part, beyond Taking turns' two routines (its sources say how).
+      { framework: 'TEKS', code: 'PK4.I.B.1.a', text: 'Child follows classroom expectations (rules, routines and procedures) with occasional reminders.', moduleIds: ['taking-turns', 'remember-the-rules'] },
       { framework: 'TEKS', code: 'PK4.I.B.2.c', text: 'Child uses calming strategies to regulate emotions with decreasing adult assistance', moduleIds: ['taking-turns', 'feelings-show'] },
       { framework: 'TEKS', code: 'PK4.I.C.5', text: 'Child uses simple problem-solving strategies when experiencing conflicts with others and seeks adult support when necessary.', moduleIds: ['taking-turns', 'good-friend'] },
       { framework: 'TEKS', code: 'PK4.I.C.6', text: 'Child responds with empathy and care for others.', moduleIds: ['taking-turns', 'good-friend'] },
-      { framework: 'CCSS', code: 'ELOF.P-SE.3', text: 'Engages in and maintains positive interactions and relationships with other children.', moduleIds: ['taking-turns'] },
+      { framework: 'CCSS', code: 'ELOF.P-SE.3', text: 'Engages in and maintains positive interactions and relationships with other children.', moduleIds: ['taking-turns', 'keep-a-friend'] },
       { framework: 'CCSS', code: 'ELOF.P-SE.5', text: 'Uses basic problem-solving skills to resolve conflicts with other children.', moduleIds: ['taking-turns', 'good-friend'] },
       { framework: 'CCSS', code: 'ELOF.P-SE.7', text: 'Expresses care and concern toward others.', moduleIds: ['taking-turns', 'good-friend'] },
       { framework: 'CCSS', code: 'ELOF.P-SE.8', text: 'Manages emotions with increasing independence.', moduleIds: ['taking-turns', 'feelings-show'] },
@@ -670,6 +723,9 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK4.I.C.1', text: 'Child uses effective verbal and nonverbal communication skills, home language, assistive communication, or other preferred methods to develop positive relationships with adults and peers.', moduleIds: ['play-together'] },
       { framework: 'TEKS', code: 'PK4.I.C.3', text: 'Child initiates and/or responds to social interactions using verbal and non-verbal communication skills.', moduleIds: ['play-together'] },
       { framework: 'TEKS', code: 'PK4.I.C.4', text: 'Child engages in cooperative play with peers by contributing to a shared plan or goal.', moduleIds: ['play-with-a-plan'] },
+      // Pass OB (engineer B): Keeping a friend, PK4 I.C.7 whole (read in docs/standards/tea-pk4-2027-recommended.txt and held word for
+      // word), with Head Start's P-SE 3, above, in part by its 48 to 60 month progression (the lesson's sources say how).
+      { framework: 'TEKS', code: 'PK4.I.C.7', text: 'Child develops and maintains positive relationships with peers and has preferred friends.', moduleIds: ['keep-a-friend'] },
       { framework: 'CCSS', code: 'ELOF.P-SE.1', text: 'Engages in and maintains positive relationships and interactions with adults.', moduleIds: ['play-together'] },
       // Round one's lesson check (pass MO): the lesson teaches a talk's rules (II.B.2 and P-LC 4) and a good morning to a teacher (P-SE 2).
       // Pass MS: Say it to fit, II.B.1, Head Start's P-LC 3 and P-LC 4's second sentence (EARMARKS E13, the standards review of Domain II).
@@ -698,6 +754,23 @@ const PREK_TAUGHT = [
       { framework: 'CCSS', code: 'ELOF.P-ATL.6', text: 'Maintains focus and sustains attention with minimal adult support.', moduleIds: ['stay-with-it'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.7', text: 'Persists in tasks.', moduleIds: ['when-it-is-hard', 'stay-with-it'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.9', text: 'Demonstrates flexibility in thinking and behavior.', moduleIds: ['when-it-is-hard'] },
+      // Pass OB (engineer A): Our classroom jobs and Take care of our things, PK4 I.C.2 in part and I.B.1.b, and Head Start's P-SE 11 in part
+      // and P-ATL 3 with their 48 to 60 month progressions (EARMARKS E13 and the 2027 map's row I), each held word for word to docs/standards.
+      { framework: 'TEKS', code: 'PK4.I.C.2', text: 'Child participates in roles and responsibilities as a member of the classroom community.', moduleIds: ['our-classroom-jobs'] },
+      { framework: 'TEKS', code: 'PK4.I.B.1.b', text: 'Child uses, cares for and returns classroom materials with increasing independence.', moduleIds: ['take-care-of-things'] },
+      { framework: 'CCSS', code: 'ELOF.P-SE.11', text: 'Has sense of belonging to family, community, and other groups.', moduleIds: ['our-classroom-jobs'] },
+      { framework: 'CCSS', code: 'ELOF.P-ATL.3', text: 'Appropriately handles and takes care of classroom materials.', moduleIds: ['take-care-of-things'] },
+      // Pass OB (engineer R): Remember the rules, PK4 I.B.1.c whole (and I.B.1.a in part, above), IX.C.1 and IX.C.2 in part (its rules that
+      // keep everyone safe and its routine's hand washing), and Head Start's P-ATL 2 and P-PMP 4 in part and P-ATL 4 and P-ATL 5 whole, by
+      // their 48 to 60 month progressions (EARMARKS E13 and the 2027 map's rows I and IX), each held word for word to docs/standards; the
+      // lesson's sources say what waits.
+      { framework: 'TEKS', code: 'PK4.I.B.1.c', text: 'Child regulates own behavior with occasional reminders or assistance from adults.', moduleIds: ['remember-the-rules'] },
+      { framework: 'TEKS', code: 'PK4.IX.C.1', text: 'Child demonstrates safe behaviors by following school-wide and classroom rules.', moduleIds: ['remember-the-rules'] },
+      { framework: 'TEKS', code: 'PK4.IX.C.2', text: 'Child independently follows personal health and hygiene routines with occasional reminders.', moduleIds: ['remember-the-rules'] },
+      { framework: 'CCSS', code: 'ELOF.P-ATL.2', text: 'Follows classroom rules and routines with increasing independence.', moduleIds: ['remember-the-rules'] },
+      { framework: 'CCSS', code: 'ELOF.P-ATL.4', text: 'Manages actions, words, and behavior with increasing independence.', moduleIds: ['remember-the-rules'] },
+      { framework: 'CCSS', code: 'ELOF.P-ATL.5', text: 'Demonstrates an increasing ability to control impulses.', moduleIds: ['remember-the-rules'] },
+      { framework: 'CCSS', code: 'ELOF.P-PMP.4', text: 'Demonstrates personal hygiene and self-care skills.', moduleIds: ['remember-the-rules'] },
     ],
   },
   {
@@ -755,7 +828,7 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK4.III.B.13', text: 'Child segments 2-3 phonemes with adult assistance.', moduleIds: ['sound-by-sound'] },
       { framework: 'TEKS', code: 'PK4.IV.A.1', text: 'Child intentionally uses drawings and marks, letters, or symbols to represent ideas and verbally shares intended meaning with an adult or peer.', moduleIds: ['write-to-tell'] },
       { framework: 'TEKS', code: 'PK4.IV.A.2', text: 'Child independently draws and writes for many purposes to communicate ideas, using a variety of writing tools with support as needed.', moduleIds: ['write-to-tell'] },
-      { framework: 'CCSS', code: 'ELOF.P-LIT.6', text: 'Writes for a variety of purposes using increasingly sophisticated marks.', moduleIds: ['write-to-tell', 'write-by-sounds'] },
+      { framework: 'CCSS', code: 'ELOF.P-LIT.6', text: 'Writes for a variety of purposes using increasingly sophisticated marks.', moduleIds: ['write-to-tell', 'write-by-sounds', 'draw-and-write-story'] },
       // Pass ND: Hear it in the name and At the end of the name, PK4 III.C.2 and III.C.3 in part (EARMARKS E13, the standards review of
       // Domain III's letters and their sounds: ten letters of the twenty and fifteen, the rest in the next pass's lessons), each joining the
       // P-LIT 3 row; and Spaces between words, PK4 IV.C.5 in part, III.E.2 whole and Head Start's P-LIT 2 in part, its 48 to 60 month
@@ -769,7 +842,7 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK4.IV.C.3', text: 'Child writes familiar words using letter-sound correspondences, often using letters associated with beginning, medial and/or ending sounds to write words with adult support as needed.', moduleIds: ['write-by-sounds'] },
       { framework: 'TEKS', code: 'PK4.IV.C.5', text: 'Child demonstrates use of spacing in their writing with adult support as needed.', moduleIds: ['spaces-between-words'] },
       { framework: 'TEKS', code: 'PK4.III.E.2', text: 'Child can distinguish between elements of print including letters, words, and pictures.', moduleIds: ['spaces-between-words'] },
-      { framework: 'CCSS', code: 'ELOF.P-LIT.2', text: 'Demonstrates an understanding of how print is used (functions of print) and the rules that govern how print works (conventions of print).', moduleIds: ['spaces-between-words', 'end-marks', 'which-way-we-read-pk', 'print-tells-us'] },
+      { framework: 'CCSS', code: 'ELOF.P-LIT.2', text: 'Demonstrates an understanding of how print is used (functions of print) and the rules that govern how print works (conventions of print).', moduleIds: ['spaces-between-words', 'end-marks', 'which-way-we-read-pk', 'print-tells-us', 'our-class-book', 'fix-our-writing'] },
       // Pass NK's second wave: End marks, PK4 III.E.4 whole (end punctuation and case) and IV.C.6 in part (a mark put at the end when
       // writing, chosen for a sentence heard; the child's own writing with punctuation waits), joining the P-LIT 2 row; and Small letters,
       // III.C.1 in part (eighteen big letters by name and seven small ones), joining the III.C.1 and P-LIT 3 rows.
@@ -798,6 +871,35 @@ const PREK_TAUGHT = [
       // lesson reads); it joins no Head Start row, since P-LIT 5's 48 to 60 month progression asks about a story's details and inferences,
       // which Questions about a story and Story clues teach, and not connections.
       { framework: 'TEKS', code: 'PK4.III.D.2', text: 'Child makes connections between books read aloud and personal experiences or ideas from other texts with adult assistance.', moduleIds: ['that-reminds-me'] },
+      // Pass OC: Pick a book, PK4 III.A.1 in part (EARMARKS E13, the standards review of Domain III's motivation to read: picking a book
+      // oneself and the ways to pick one, other things with words to read, what we do with a book and how to stay with it a little longer
+      // are taught and asked, while the child's own choosing day to day, and staying with books for increasing periods of time, are the
+      // child's own, which the turn asks for); it joins no Head Start row, since no preschool goal names choosing or staying with books.
+      { framework: 'TEKS', code: 'PK4.III.A.1', text: 'Child self-selects and interacts with books and other written materials for increasing periods of time.', moduleIds: ['pick-a-book'] },
+      // Pass OD (engineer E2): Draw and write about a story, PK4 IV.A.3 in part (EARMARKS E13, Domain IV's drawing and writing in response
+      // to shared reading: a part of a story drawn, its beginning or its end, a word or a word's first letter written beside it, and a
+      // grown-up's help as needed are taught and asked, while the child's own drawing and writing, on paper with a grown-up, are the
+      // child's own, which the turn asks for), joining the P-LIT 6 row for its 48 to 60 month progression's invented spelling.
+      { framework: 'TEKS', code: 'PK4.IV.A.3', text: 'Child draws and/or writes in response to shared reading with support as needed.', moduleIds: ['draw-and-write-story'] },
+      // Pass OD (engineer E3): Our class book, PK4 IV.B.1 and IV.B.3 in part (EARMARKS E13, Domain IV's writing as a process: a class making a
+      // book together, each child giving an idea that fits it and the teacher writing the words each child says, and sharing and celebrating
+      // the book and each child's page by telling what it means, are taught and asked, with a turn of the child's own, while giving ideas in a
+      // real whole or small group, and sharing and celebrating a book the child's own class made, are the classroom's), joining the P-LIT 2
+      // row (its 48 to 60 month progression's first sentence, the connection between speech and print).
+      { framework: 'TEKS', code: 'PK4.IV.B.1', text: 'Child contributes ideas for shared writing/dictation in whole/small group settings with support as needed.', moduleIds: ['our-class-book'] },
+      { framework: 'TEKS', code: 'PK4.IV.B.3', text: 'Child shares and celebrates class-made and individual written/or drawn products by explaining meaning to others.', moduleIds: ['our-class-book'] },
+      // Pass OD (engineer E4): Make our writing better, PK4 IV.B.2 in part (EARMARKS E13, Domain IV's writing as a process: reading a class's
+      // writing again, the teacher holding the marker, to add a missing part, take out a part that does not belong and change the order of mixed-up
+      // parts, and editing a sentence for its big first letter, its end mark and its spaces, taught and asked, while the child's own suggestions
+      // during the class's own shared writing are the classroom's), joining the P-LIT 2 row for its 48 to 60 month progression's rules and
+      // conventions of print.
+      { framework: 'TEKS', code: 'PK4.IV.B.2', text: 'Child provides suggestions for revisions (add, take out, change order) and edits (conventions) during shared writing with support as needed.', moduleIds: ['fix-our-writing'] },
+      // Pass OD (engineer E1): Learn it from a book, PK4 III.D.3 whole (EARMARKS E13, the standards review of Domain III's comprehension of
+      // text: what a little book about an American robin and a little brown bat told, read aloud, used each of the outcome's four ways, to
+      // describe, relate, categorize and compare and contrast, the voice and a grown-up who reads a page again the adult assistance); it joins
+      // no Head Start row, since P-LIT 5's 48 to 60 month progression asks about a story's details and inferences, which Questions about a
+      // story and Story clues teach, and not using what a text told.
+      { framework: 'TEKS', code: 'PK4.III.D.3', text: 'Child uses information learned from text to describe, relate, categorize, or compare and contrast with adult assistance.', moduleIds: ['learn-from-a-book'] },
       // Pass NL: Almost the same and More small letters, III.C.1 in part (with Small letters, fifteen small letters by name, as many as it asks,
       // and with the lessons before them twenty-two big letters, while naming them aloud is the child's own talk), each joining the III.C.1
       // and P-LIT 3 rows.

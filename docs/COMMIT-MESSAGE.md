@@ -1,19 +1,20 @@
-OA: eight pre-K Domain I lessons, records in IndexedDB, build mode
+OD: eight pre-K lessons on books and shared writing, stories, Wonder
 
-- Pass OA (committed through NZ): the first pass in build mode (Mikey's answer to Q134 (a)): every pass moves the plan forward, round one's reads and round two's narrow read of the fixes stay, and the tools pass, the full final read, the ripple read and the planted set's runs pause until build 1 is painted. Storage at his answer to Q135 (a).
-- Eight new pre-K lessons for TEA's 2027 Domain I outcomes, each with its story and a Wonder question:
-  - Pre-K 3: My body and my space, What I like and what I can do, Try again, One thing at a time.
-  - Pre-K 4: My space and your space, I can, and I am learning, When it is hard, Stay with it.
-  - Eight stories (S4229 to S4260) and eight early Wonder questions, by Fable writers.
-  - Scoreboard: pre-K 92 of 255 outcomes taught whole (+4), 48 in part, 115 not yet.
-- Storage (engineer S, fix engineer FS):
-  - Each record lives in IndexedDB, moved once from localStorage, read back before anything is removed.
-  - A read that fails is never taken for a missing key, so no save writes over a record it could not read; the welcome screen says so and offers no new account.
-  - The app asks once to keep the site's storage; backups are written compact, a little over half their size.
-  - An educator on an iPhone or iPad in Safari sees a one-time note to add the app to the Home Screen.
-- Round one's five reads (two lesson reads, code, stories and Wonder, screens) and their fixes by FS, FT, FW, FB, FA and FC: consent asked both ways, the longer button no longer the answer, every kind a bank asks modeled in a line, seven new drawings, the Wonder voice cards' scroll cue, practice titles and a reader's voices wrapped whole, the Home Screen note under Add someone new on a short phone.
-- Two session hooks: SessionStart prints the scoreboard; Stop runs a three-second check (tools/stop-check.sh) where it had run the three-and-a-half-hour check.sh.
-- Pass NZ's owed checks (A210): check.sh on its tree, its fix round's screens read, the floor baseline written from its tree.
-- Round two's narrow reads (code and lessons on Fable, screens and stories on Opus), each sent back once for the parts it had set aside, and their fixes: What's new's first note made true, P-ATL 6 cited in part at pre-K 3, a child's own no thank you said in My space and your space, the Home Screen note saying only what WebKit says, Georgette's three thanks given points of their own, and no shoe tongue for a three-year-old.
-- check.sh: ALL CHECKS PASSED on the pass's final run (resumed with --from after a machine restart); the fold check's limit raised from 3,100 to 5,000 seconds, since it took 2,473; the question screens' walk taps the scroll cue before Next; the fold check's Wonder room floor 1 to 0.
-- Records: RULES-AUDIT's build mode row and the rows it changed at his word, sections 8 and 9's new rows, Q134 and Q135 answered, Q136 asked (a Mac's Home Screen note); EARMARKS' 2027 map rows I and VII, A211 to A222 and L44; CHARACTERS, ALGORITHMS, RUNBOOK, What's new.
+- Pass OD (committed through OC): a lesson pass in build mode, the fourth (Mikey's answer to Q134 (a)), so it ran the full records read and the cold sample read; this week at extra effort, his word at its start.
+- Eight new pre-K lessons on TEA's 2027 III.D.3 at both ages and IV.A.3 and IV.B.1 to IV.B.3, each with its story and an early Wonder question:
+  - Pre-K 3: What the book told us (a little book about animal babies, used to describe them and sort them into an egg group and a milk group), Draw about the story, We write together and Make it better.
+  - Pre-K 4: Learn it from a book (a robin and a little brown bat: describe, relate, sort, compare and contrast), Draw and write about a story, Our class book and Make our writing better.
+  - Eight stories (S4307 to S4346) and eight early Wonder questions, by Fable writers; paintings P224 to P231 and coloring pages D343 to D350 logged.
+  - Scoreboard: pre-K 101 of 255 outcomes taught whole, 71 in part, 83 not yet, Domains III and IV with none untaught (98, 64 and 93 before the lessons, once the full records read had the scoreboard read five map cells rightly; pass OC's delivery gave 100, 52 and 103).
+- New drawings: animal mothers and babies, a robin and a bat asleep, a child's story drawings, a thank-you note, a class book's pages and a class's drawings with a part missing or out of place.
+- EARMARKS A223's learner items (engineer C and the lead): Let's play together's older wrong choices said on its lines, words no line said said or reworded, the stories test's choking list widened to the AAP's foods, and every high five in a pre-K lesson, bank or story one a friend asks for.
+- The full records read (six Fable readers) applied by two records engineers: 63 RULES-AUDIT rows corrected under Q85 and read rows for passes OA to OC, the scoreboard's map cells, three earmarks reopened, the lesson brief's checklist form written down, and the briefs given what passes OA to OC learned.
+- The cold sample read of eight lessons of passes OA and OB: a duck turned toward her teacher, and three setups that gave their answer away reworded, with a check.
+- Round one's five reads and their fixes by fix engineer FA, fix writer FW and the lead: two banks a child could pass without listening (an odd one out and an odd first word), a car's door offered as a wrong choice, a round moon said beside a crescent, mothers drawn bigger than their babies, a bat we never touch, the stems of eight yes or no banks asked both ways, Wonder voices and stories mended, picture rows and looks, and a course's lessons listed in the path's order.
+- Round two: the yes or no stems asked both ways in every round, a row that names a story tells it, Make our writing better's line 7 back above a short phone's fold, The rainy day book's borrowed book, S4330's class on the rug, and the Wonder mug scene's cup.
+- The browser run on the frozen copy: three new lines a row shorter so Next shows on a 375 by 667 phone, Make it better's three questions asked alike (What can we add?, What can we take out?, What can we change?), each one line on a 320-pixel phone, an answer button of words keeping room for the scroll cue, and two test pins mended (a Wonder prompt's held pair, the grown-up's card's 68 banks).
+- check.sh: ALL CHECKS PASSED (December 7, 12:05 PM, one run of 258 minutes on a frozen copy; 3,645 rule tests, stories 7,224; the question's hyphenated words' limit raised from 300 to 420 seconds after it took 204).
+- Records: DECISIONS' pass OD entry; RULES-AUDIT's section 2 lines (the Wonder questions among them), its choking, sign-in, by-design and yes or no rows, a read row and a learned row, with the full records read's 63 corrections; EARMARKS' 2027 map rows III and IV, E12, E13, A185, A223, A226, A227, L17 and L45; INDEPENDENT-CHECKS' pointers; NEW-CHAT, HANDOFF, CHARACTERS and What's new.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01NP3XVMwrH2dNTGMiceDUr8

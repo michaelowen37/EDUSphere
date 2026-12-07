@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-11-30 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 14715 clips, 2,155,713 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,492 in all, each line a request of its own). 289 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-07 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 15842 clips, 2,271,989 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 308 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 10156 | 1,139,972 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 11283 | 1,256,248 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -30,8 +30,8 @@ Mikey, opening pass MW: "I'm not reviewing any more audio for now since it's kin
 
 - **Descriptions.** Every row's description column says in plain words what the clip should sound like: the voice for its age, the way a say-it-together saying is said, the voice a lesson shows, the sounds in it, the words to stress. It is for whoever makes the clip and for the listening in the app; Eleven is sent the text column of every row, and a sound effect's text is the prompt that describes the sound, while its description says what to listen for and is never sent.
 - **Emphasis.** Eleven v4 reads capitals as emphasis (ElevenLabs' best practices: "Capitalization increases emphasis"). A lesson line asks for it where the app's own voice draws a word out inside a longer sentence (each word of a list that starts or ends alike: "DOG, LOG and FOG all end with "/ɑɡ/"."), on the say-it-together game's word in the sentence that names it ("Our word is RED."), and on a word a lesson says strong ("I want the RED circle, not the blue one."); a letter named as a letter is its capital, which Eleven is expected to say by its name (undocumented, so each such clip is heard before use), and the letter A, which a voice can read as the word a, is its name in the phonetic alphabet, "/eɪ/", wherever it is not the article; a story names its letters in its description. 174 lesson clips ask for a stressed word, a line's stress list among them (since round one, the words that change in the pass's four lessons: two DOGS, KICKED). The screen never shows the capitals of a list word, the say-along's word, a stressed word or a letter; a word said strong is in capitals on the screen too, as the lesson writes it.
-- **Speech sounds.** Eleven v4 reads the phonetic alphabet "Enclosed in forward slashes" and "Wrapped in double quotes when passed as a string parameter" (its best practices, IPA with Eleven v4), so every speech sound a lesson line writes as letters (sss, tuh, buh, the ending ig) is sent as its symbols in quotes ("/sː/", "/tʰ/", "/bə̆/", "/ɪɡ/"), and a vowel letter set off beside sounds in a run that blends into a word is sent as its short sound ("Cuh, a, nnn." is "/kʰ/", "/æ/", "/nː/"), never as the letter's name; 278 lesson clips hold one. The guide documents IPA "for names, technical terms, and other words" and says "results can still vary by voice and phrase"; a sound said alone is not documented, so each clip's description names its sounds, every take is heard before it is used, and where a sentence's sound comes out wrong, the sentence is cut at the sound and the sound's own take (sound-<name>) is played between its parts, as the app does today, or the sound is recorded and turned into the lesson voice with the Voice Changer (EARMARKS A41). The stories' sounds stay as their words write them, named in each paragraph's description.
-- **A goal before every sound (pass MX).** Mikey: "Since Eleven doesn't document a sound said alone like "/sː/", those rows in the ledger can include a short descriptor which can also be pasted into Eleven which describes what we are trying to achieve.  Since it is an AI, it allows for some explanatory text and might be able to provide a better output knowing the goal." So each speech sound's symbols follow a short direction in square brackets that says what the sound should be ("[saying just the first sound of moon, a steady hum with the lips closed] "/mː/""), in the sound's own row and in every lesson line that says it, 278 lesson clips in all; pasting the text column, or the generator sending it, gives Eleven the goal with the symbols. ElevenLabs' guide for Eleven v4 says "Because Eleven v4 is trained to generate both vocal delivery styles and sound effects, a tag can occasionally be interpreted as a request for a sound effect rather than a delivery instruction (or vice versa)." and "Writing tags that clearly describe the voice quality you want (e.g. [low, gravelly voice] rather than something that could be read as a sound cue) helps the model deliver what you intended.", so every goal opens with saying, what the voice does, and names its sound by the word it starts or ends ("the first sound of moon"), never by a letter, and none is written as a sound effect of its own ([a snake hissing]), though some name the noise the voice makes (a hum, a hiss, a buzz); ElevenLabs' launch page for Eleven v4 gives the idea in its own words, saying users "can also add specific instructions on how to say certain phrases". A tag carries forward across the line (its tags list: "When you add a tag, its emotion carries forward across the line, meaning you only need to introduce another tag when you want the delivery to shift."), so where two or more words follow a sound, the line's own direction comes again before them. The guide documents no tag for a sound alone, so every take is heard before use; a take that reads a bracket aloud or sounds like a sound effect is deleted and made again as it is (the generator makes only what is missing), and if the new take fails too, it is deleted as well and made with tools/audio-generate.mjs, the voices used before and --only <its key> --no-goals, which sends the same text without the goals (the generator skips every clip already on disk, so the failed take goes first, and --only keeps every other row's goals). The letter A named as a letter ("/eɪ/") takes none, since it is a name, a word the guide documents.
+- **Speech sounds.** Eleven v4 reads the phonetic alphabet "Enclosed in forward slashes" and "Wrapped in double quotes when passed as a string parameter" (its best practices, IPA with Eleven v4), so every speech sound a lesson line writes as letters (sss, tuh, buh, the ending ig) is sent as its symbols in quotes ("/sː/", "/tʰ/", "/bə̆/", "/ɪɡ/"), and a vowel letter set off beside sounds in a run that blends into a word is sent as its short sound ("Cuh, a, nnn." is "/kʰ/", "/æ/", "/nː/"), never as the letter's name; 282 lesson clips hold one. The guide documents IPA "for names, technical terms, and other words" and says "results can still vary by voice and phrase"; a sound said alone is not documented, so each clip's description names its sounds, every take is heard before it is used, and where a sentence's sound comes out wrong, the sentence is cut at the sound and the sound's own take (sound-<name>) is played between its parts, as the app does today, or the sound is recorded and turned into the lesson voice with the Voice Changer (EARMARKS A41). The stories' sounds stay as their words write them, named in each paragraph's description.
+- **A goal before every sound (pass MX).** Mikey: "Since Eleven doesn't document a sound said alone like "/sː/", those rows in the ledger can include a short descriptor which can also be pasted into Eleven which describes what we are trying to achieve.  Since it is an AI, it allows for some explanatory text and might be able to provide a better output knowing the goal." So each speech sound's symbols follow a short direction in square brackets that says what the sound should be ("[saying just the first sound of moon, a steady hum with the lips closed] "/mː/""), in the sound's own row and in every lesson line that says it, 282 lesson clips in all; pasting the text column, or the generator sending it, gives Eleven the goal with the symbols. ElevenLabs' guide for Eleven v4 says "Because Eleven v4 is trained to generate both vocal delivery styles and sound effects, a tag can occasionally be interpreted as a request for a sound effect rather than a delivery instruction (or vice versa)." and "Writing tags that clearly describe the voice quality you want (e.g. [low, gravelly voice] rather than something that could be read as a sound cue) helps the model deliver what you intended.", so every goal opens with saying, what the voice does, and names its sound by the word it starts or ends ("the first sound of moon"), never by a letter, and none is written as a sound effect of its own ([a snake hissing]), though some name the noise the voice makes (a hum, a hiss, a buzz); ElevenLabs' launch page for Eleven v4 gives the idea in its own words, saying users "can also add specific instructions on how to say certain phrases". A tag carries forward across the line (its tags list: "When you add a tag, its emotion carries forward across the line, meaning you only need to introduce another tag when you want the delivery to shift."), so where two or more words follow a sound, the line's own direction comes again before them. The guide documents no tag for a sound alone, so every take is heard before use; a take that reads a bracket aloud or sounds like a sound effect is deleted and made again as it is (the generator makes only what is missing), and if the new take fails too, it is deleted as well and made with tools/audio-generate.mjs, the voices used before and --only <its key> --no-goals, which sends the same text without the goals (the generator skips every clip already on disk, so the failed take goes first, and --only keeps every other row's goals). The letter A named as a letter ("/eɪ/") takes none, since it is a name, a word the guide documents.
 - **The app's own sounds.** Each sound the app makes itself today has a row of its own, below: what Eleven is asked for, and what to listen for when picking a take.
 
 ## The app's own sounds
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 10409 | 1,171,625 |
+| Pre-K to grade 2 | 11536 | 1,287,901 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -102,9 +102,9 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 | Kind | Clips |
 |---|---|
-| story title | 752 |
-| story | 4997 |
-| lesson line | 7582 |
+| story title | 771 |
+| story | 5179 |
+| lesson line | 8508 |
 | long story title | 106 |
 | long story | 858 |
 | next long story title | 4 |
@@ -674,7 +674,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3903-6: [slowly] They breathed in slowly, like smelling a flower, [exhales] and out slowly, like blowing out a candle. [relieved] The hot feeling got smaller.
 - S3903-7: [steady] Yara turned to Remy and used her words. [firmly] I feel mad, she said, because your juice spilled on my dragon.
 - S3903-8: [sniffles] Remy's lip shook. [quietly] I'm sorry, he said, and he helped her wipe up the juice.
-- S3903-9: [happy] After that they drew a new dragon side by side, and Yara gave Remy a high five.
+- S3903-9: [happy] After that they drew a new dragon side by side. [warmly] Remy held up a hand, and Yara gave him a soft high five.
 - S3903-10: [slowly, warmly] Feelings show in what we do, and we can choose kind ways to show them.
 
 ### The big slide (S3907, how-friends-feel)
@@ -712,7 +712,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3915-6: [carefully] So Kian put the block back, smiled and waved. [in a small, quiet voice, friendly] Hi, I'm Kian, he said. [in a small, quiet voice, curious] What are you making?
 - S3915-7: [in a small, bright voice, cheerful] A house, said Lola, and she smiled. Do you want to help me build it?
 - S3915-8: [in a small, quiet voice, happily] Yes, please! said Kian, and Lola made room on the rug. [warmly] They built together, block by block, and Kian said, [in a small, quiet voice, warmly] I like your house.
-- S3915-9: [delighted] When the little house was done, they gave each other a high five.
+- S3915-9: [delighted] When the little house was done, Lola held up a hand, and Kian gave her a soft high five.
 - S3915-10: [slowly, warmly] Smile and say hi to start playing, and ask about your friend's game.
 
 ### The pizza shop (S3971, play-with-a-plan)
@@ -723,7 +723,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3971-4: [thoughtful] Then Rowan had an idea. [pause] [in a small, eager voice] Let's make a plan, he said. You make the pizza, and I bring the plates.
 - S3971-5: [pleased] Freya nodded and pressed the toy pepperoni back on, one, two, three. Rowan set out the plates in a neat row.
 - S3971-6: [in a small, eager voice, curious] Can I bring cups too? asked Rowan. Is that okay? [in a bright, happy voice] Okay! said Freya, and she grinned.
-- S3971-7: [delighted] When their teacher came by, they served her a hot slice, with a cup beside the plate. [excited] We did it! they cheered, and gave each other a high five.
+- S3971-7: [delighted] When their teacher came by, they served her a hot slice, with a cup beside the plate. [excited] We did it! they cheered. [warmly] Freya held up a hand, and Rowan gave her a soft high five.
 - S3971-8: [slowly, warmly] Playing together can be more fun with a plan. Make a plan together, and each friend does a part.
 
 ### Cup, napkin, table (S3927, three-steps)
@@ -2686,6 +2686,245 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4257-6: [steady] Last came the crayons. [calmly] He picked them up one at a time, and then he looked to see what was left. [curious] Just one, under the chair!
 - S4257-7: [satisfied] He put the last crayon in the box. [in a deep, gentle voice, proudly] You stayed with your job until the end, said his uncle. [joyful] Curtis ran off to play with his sister.
 - S4257-8: [slowly, warmly] Stay with one thing until it is done. Go one step at a time, and come back when something pulls you away.
+
+### The digger book (S4261, clean-up-time)
+
+- S4261-1: [warmly] Hamish loved the book with the big yellow digger on the front. [eagerly] At school, he went straight to the shelf to get it.
+- S4261-2: [puzzled] The digger book was not there. [slowly] He looked along the whole shelf, and then he looked again.
+- S4261-3: [softly] His lip began to wobble, and his teacher knelt down beside him. [pause] [in a calm, friendly voice] Where did you read it last? his teacher asked.
+- S4261-4: [thoughtful] Hamish thought hard. [in a small, husky voice, brightening] By the blocks! he said, [eagerly] and he hurried over to look.
+- S4261-5: [delighted] There lay the digger book, flat on the floor by the box of blocks. [in a small, husky voice, surprised] I left it here! said Hamish.
+- S4261-6: [in a calm, friendly voice] Books go back on the shelf when we are done, said his teacher. Then everyone can find them.
+- S4261-7: [calmly] So Hamish read his book, turning each page gently. [in a calm, friendly voice, calling] Clean-up time! called his teacher. [steady] Hamish slid the book back into its place on the shelf, [a book thumping softly onto a wooden shelf] thump. His friends put the blocks in the box.
+- S4261-8: [cheerful] After snack, a girl went to the shelf. [warmly] She found the digger book right away, and Hamish smiled.
+- S4261-9: [slowly, warmly] When we are done, we put our things back where they go, so everyone can use them.
+
+### The heavy watering can (S4265, classroom-helpers)
+
+- S4265-1: [warmly] Every morning, Tallulah looked at the helper chart. [hopeful] She wanted to be the line leader and walk first in the line.
+- S4265-2: [calmly] But today her picture was beside the watering can. [in a bright, kind voice] You are our plant helper, said her teacher.
+- S4265-3: [softly] Tallulah's shoulders dropped. [in a small, clear voice, glum] I want to be the line leader, she said. [in a bright, kind voice, gently] The jobs change, so everyone gets a turn, said her teacher. Today the plant needs you.
+- S4265-4: [calmly] So Tallulah went to get the watering can. It was full, and it was heavy. [straining] She pulled with both hands, [water sloshing in a can] and water sloshed onto her shoe.
+- S4265-5: [calmly] Her teacher waited close by. [pause] [in a small, clear voice] Can you help me, please? asked Tallulah. [in a bright, kind voice] Yes, said her teacher, and she held the bottom of the can.
+- S4265-6: [steady] Together they tipped it. [water glugging out of a watering can] Glug, glug, glug went the water, down to the thirsty plant.
+- S4265-7: [in a bright, kind voice, proudly] You did a job for our whole class, said her teacher, and Tallulah stood up tall.
+- S4265-8: [cheerful] The next morning, the jobs had changed, and a boy was the plant helper. [delighted] Tallulah was the line leader! [proudly] She walked first in the line, all the way to the door.
+- S4265-9: [slowly, warmly] A helper job is something you do for our class. Everyone gets a turn, and a grown-up helps.
+
+### The paper passer (S4269, our-classroom-jobs)
+
+- S4269-1: [warmly] This week, Henrik was the paper passer. The job chart had his clothespin right beside that job.
+- S4269-2: [eagerly] At drawing time, he hurried to his table and picked a green crayon for a crocodile.
+- S4269-3: [puzzled] Then he looked down, and he had no paper. [surprised] Nobody had paper! [slowly] His friends all sat holding their crayons and waiting.
+- S4269-4: [in a small, bright voice, puzzled] Why is nobody drawing? asked Henrik. [quietly] His teacher did not say a word. [pause] She just looked at the job chart, and then at him.
+- S4269-5: [slowly] Henrik looked up at the job chart too. [in a small, bright voice, gasping] Oops! he said. I am the paper passer!
+- S4269-6: [lively] He jumped up and got the stack of paper. [steady] A friend helped him carry it, [sheets of paper swishing onto a table] and swish, swish, he set one sheet at every place.
+- S4269-7: [in happy children's voices, calling] Thank you, Henrik! called his friends, [cheerful] and crayons began to scratch all over the room. [in a soft, smiling voice] Your friends count on you, said his teacher. You forgot, you said oops, and you did your job.
+- S4269-8: [calmly] The next week, the jobs changed. [warmly] Henrik was the light helper, and a new paper passer set a sheet in front of him.
+- S4269-9: [slowly, warmly] A classroom job is a way to help our class. Friends count on you, so do your job, and everyone gets a turn.
+
+### The slippery leaf (S4273, take-care-of-things)
+
+- S4273-1: [warmly] Octavia was making a paper tree. [calmly] She had a brown trunk on her page and a pile of green paper leaves.
+- S4273-2: [playful] She squeezed the glue bottle hard, and out came a big white puddle. [in a small, sure voice] Lots of glue will hold it tight, she said.
+- S4273-3: [calmly] She pressed a leaf on top. [puzzled] It slid one way and then the other, and it would not stay put.
+- S4273-4: [calmly] Her teacher sat down beside her and watched. [pause] [in a slow, kind voice] Glue works best with just a dot, he said. A dot, not a lot.
+- S4273-5: [carefully] So Octavia squeezed out one small dot and pressed a new leaf on it. [delighted] This leaf did not slide at all!
+- S4273-6: [playful] Dot, leaf, dot, leaf, she went, until her tree was green all over.
+- S4273-7: [proudly] Nobody had to tell her what came next. [steady] She checked the floor and found one last leaf by her shoe, and she gave it a dot too.
+- S4273-8: [steady] Then she snapped the lid back on the glue, [a plastic lid clicking shut] click. [calmly] She set the bottle in the bin with the glue picture on it. [in a slow, kind voice, proudly] You did that all by yourself, said her teacher.
+- S4273-9: [slowly, warmly] Use each thing the right way, take care of it, and put it back where it goes, all by yourself.
+
+### The deep hole (S4277, play-beside-play-with)
+
+- S4277-1: [warmly] Vikram was digging a deep hole at the sand table. [calmly] His friend Saskia came over with a yellow cup.
+- S4277-2: [in a small, eager voice] Dig with me! said Vikram. [gently] But Saskia shook her head. [playful] She packed her cup full of sand and tipped it over, pat, pat.
+- S4277-3: [softly] Vikram frowned down at his hole. [in a small, eager voice, glum] Saskia does not want to play with me, he told his teacher.
+- S4277-4: [calmly] His teacher knelt down by the sand table. [pause] [in a warm, easy voice] Look, she said. Saskia is playing right beside you, and that is a good way to play.
+- S4277-5: [curious] Vikram looked. A row of little sand cakes sat by Saskia's cup. [in a small, eager voice, kindly] I like your cakes, he said, [warmly] and Saskia smiled.
+- S4277-6: [in a small, eager voice, proudly] Look at mine, said Vikram. I made a deep hole! [playful] Saskia poked a finger all the way down into it. [in a tiny, light voice, amazed] So deep! she said.
+- S4277-7: [in a small, eager voice, hopeful] Can I have a turn with your cup, please? asked Vikram. [cheerful] Saskia gave him the cup, and he gave her his blue shovel.
+- S4277-8: [in a warm, easy voice] Now you are playing with each other, said his teacher. [happily] Vikram made a cake and Saskia dug, and the cool sand ran through their fingers.
+- S4277-9: [slowly, warmly] You can play beside a friend, or play with a friend. Both are good ways to play!
+
+### A day without Ferris (S4281, my-friends)
+
+- S4281-1: [warmly] Every morning, Delphine played trains with Ferris. He was the friend she liked to play with most.
+- S4281-2: [softly] But today Ferris was not at school. [slowly] Delphine stood by the train track with the red engine in her hand, and she waited.
+- S4281-3: [sadly] She waited some more, and still no Ferris came. Her chin began to shake.
+- S4281-4: [gently] Her teacher bent down beside her. [pause] [in a deep, soft voice] Ferris is at home today, said her teacher. You can play with another friend, and it starts with hi.
+- S4281-5: [curious] Delphine looked around the room. A girl named Zinnia was watching the trains.
+- S4281-6: [shyly] Delphine gave a little wave. [in a small, soft voice] Hi, she said, [gently] and she held out the red engine to show her. [in a small, soft voice, hopeful] Do you want to play?
+- S4281-7: [in a tiny, chirpy voice, delighted] Yes! said Zinnia, [warmly] with a great big smile. [a toy train chugging along a wooden track] Choo, choo! went the red engine, around and around the track.
+- S4281-8: [calmly] At going-home time, Delphine waved again. [in a small, soft voice, calling] Bye, Zinnia! she called, [warmly] and Zinnia waved back. [joyful] The next morning Ferris came back, and all three friends played trains.
+- S4281-9: [slowly, warmly] A friend is someone you like to play with. Say hi, and be kind to every friend.
+
+### The tiger puzzle (S4285, keep-a-friend)
+
+- S4285-1: [warmly] Juniper and Clement played together again and again. [cheerful] Today they were making the big tiger puzzle on the floor.
+- S4285-2: [playful] Clement always liked to put in the last piece.
+- S4285-3: [calmly] Juniper stood up to get her water bottle, and her foot bumped the puzzle. [puzzle pieces clattering across a floor] Clatter! [dismayed] Half of the tiger came apart.
+- S4285-4: [in a small, gruff voice, upset] You broke it! said Clement, and he turned his back. [in a small, quick voice, hurt] I did not mean to! said Juniper. [quietly] But Clement did not turn around.
+- S4285-5: [calmly] Their teacher sat down on the floor and waited a little while. [pause] [in a gentle, steady voice] It was an accident, she said. What can a friend say after a mistake?
+- S4285-6: [softly] Juniper sat down beside Clement. [in a small, quick voice, gently] I am sorry I broke the puzzle, she said. Can I help you fix it?
+- S4285-7: [slowly] Clement turned around. [in a small, gruff voice, softly] Thank you for saying sorry, he said. Let's fix it! [steady] They put the tiger back together, piece by piece, taking turns.
+- S4285-8: [calmly] Soon only the tip of the tail was left. Juniper held it out to Clement, because he liked the last piece best. [delighted] He grinned and pressed it in, [a puzzle piece clicking into place] click. [in a small, gruff voice, hopeful] Want to play again tomorrow? he asked.
+- S4285-9: [slowly, warmly] A friend is someone you play with again and again. Be kind, say sorry, and make up, so you stay friends.
+
+### Step, step, step (S4289, rules-at-school)
+
+- S4289-1: [warmly] It was nearly snack time, and Xavier's tummy was rumbling. [lively] In through the door he ran.
+- S4289-2: [shoes slapping quickly across a floor] Slap, slap, slap went his shoes across the floor. [surprised] A girl with a stack of cups stepped out of his way.
+- S4289-3: [in a clear, kind voice, calling] Walking feet, Xavier! called his teacher. [calmly] Xavier stopped. [playful] But his legs still wanted to run, and his knees went bounce, bounce.
+- S4289-4: [calmly] His teacher knelt down beside him. [pause] [in a clear, kind voice, gently] Everyone forgets sometimes, she said. Now breathe in slowly with me, all the way in, and breathe out.
+- S4289-5: [slowly] In went the air, and out it went. [exhales] Xavier's knees grew still.
+- S4289-6: [in a clear, kind voice] Walking feet keep us safe, said his teacher. Can you fix it? [calmly] Xavier nodded and went back to the door.
+- S4289-7: [steady] This time he walked, step, step, step, all the way in. [calmly] He hung his coat on its hook. Then he washed his hands with water and soap, and he rubbed, rinsed and dried them.
+- S4289-8: [cheerful] At last it was snack time. [in a clear, kind voice, proudly] You stopped, and you fixed it, said his teacher, [warmly] and Xavier sat down with his friends.
+- S4289-9: [slowly, warmly] Rules help us stay safe at school. When you forget, a grown-up reminds you, and you can stop and fix it.
+
+### Happy hands (S4293, remember-the-rules)
+
+- S4293-1: [warmly] Dmitri had big, happy hands. [playful] When he was glad, his hands were glad too, and they moved fast.
+- S4293-2: [cheerful] This morning Ophelia stacked three paper cups. [in a small, breathy voice, gleeful] Yay! said Dmitri, and he gave her a high five, [two hands smacking together] smack! [in a light, clear voice, wincing] Ow, said Ophelia, shaking her fingers.
+- S4293-3: [in a low, warm voice] Gentle hands, Dmitri, said his teacher, pointing to the rules picture. Gentle hands keep our friends safe.
+- S4293-4: [softly] Dmitri's face felt hot, and he looked at his shoes. [pause] [in a low, warm voice, kindly] A reminder does not mean you are bad, said his teacher. It just helps. Next time, stop and think.
+- S4293-5: [calmly] After lunch, Ophelia built a cup tower as tall as her chin, by her pile of cups. [in a light, clear voice, calling] Look! she called.
+- S4293-6: [eagerly] Dmitri's hand shot out to grab the top cup. [slowly] Then he pulled it back. [in a small, breathy voice, whispering] Stop and think, he whispered, gentle hands.
+- S4293-7: [in a small, breathy voice, softly] Can I put one on? he asked. [in a light, clear voice, brightly] Yes! said Ophelia. [carefully] He took a cup from her pile and set it on top, softly. [hushed] The tower wobbled, and it stood.
+- S4293-8: [in a low, warm voice, proudly] You remembered the rule yourself, said his teacher. [warmly] Dmitri held up his hand, and Ophelia gave him a high five as soft as a feather.
+- S4293-9: [slowly, warmly] Stop and think, and remember the rule yourself. A reminder from a grown-up helps too.
+
+### Someone small (S4297, i-like-books)
+
+- S4297-1: [warmly] Ambrose had a new book about a big red barn. [lively] He turned the pages fast, [pages flipping quickly] flip, flip, flip.
+- S4297-2: [in a little, piping voice, proudly] The end! he said.
+- S4297-3: [calmly] He shut it, and Dad sat down beside him. [pause] [in a deep, gentle voice] When we like a book, we look closely at its pictures, said Dad. [in a deep, gentle voice, playful] Someone small is hiding in this one.
+- S4297-4: [curious] Ambrose opened the book again and looked closely. [slowly] Something with two round ears peeked out from behind the hay. [in a little, piping voice, delighted] A mouse! said Ambrose.
+- S4297-5: [calmly] Dad turned the page. [in a deep, gentle voice, puzzled] Now I cannot find the mouse, he said. [brightly] Ambrose found it in the hen's nest, and he pointed to it so Dad could see.
+- S4297-6: [warmly] Now Dad saw it too. [in a deep, gentle voice] The words tell the story, he said, and we can point to them.
+- S4297-7: [softly] So Ambrose pointed to the words, and he listened. [in a deep, gentle voice, reading aloud] The little mouse is looking for a soft, warm bed, read Dad.
+- S4297-8: [calmly] Dad read all the way to the last page. [in a deep, gentle voice, reading aloud] The end, he read. [warmly] Ambrose held the book wide open. [in a little, piping voice, hopeful] Can you read it again? he asked.
+- S4297-9: [cheerful] So Dad read it again, and Ambrose found the mouse on every page.
+- S4297-10: [slowly, warmly] Books are fun! Look closely at the pictures, point to the words, listen to the story, and ask about it.
+
+### You pick (S4302, pick-a-book)
+
+- S4302-1: [warmly] Grandpa sat at the table writing his shopping list, [a pencil scratching on paper] scritch, scratch. [in a slow, rumbly voice] You pick a book, Dorothy, he said.
+- S4302-2: [playful] Three books lay in a pile on the rug, and Dorothy took the top one without a look.
+- S4302-3: [calmly] She opened it and saw trucks, trucks and more trucks. [flatly] Dorothy did not love trucks. [in a light, lively voice, glum] This book is not for me, she said.
+- S4302-4: [calmly] Grandpa looked up. [pause] [in a slow, rumbly voice, kindly] Look at the picture on each cover, he said, and pick a book about something you love.
+- S4302-5: [curious] Dorothy spread the books out. [slowly] One cover showed the sea, and one showed a brown dog. [delighted] Dorothy loved dogs!
+- S4302-6: [in a light, lively voice, happily] The dog book! she said. [warmly] Grandpa read her its title, and she talked about every dog on every page.
+- S4302-7: [calmly] Soon Grandpa's list was done. [playful] Dorothy was not done with her dogs.
+- S4302-8: [cheerful] Back at the first page, she told him the whole story in her own words, woof and all.
+- S4302-9: [in a slow, rumbly voice, curious] What will you pick next? asked Grandpa. [playful] Dorothy picked his shopping list! [in a slow, rumbly voice, warmly] A list has words to read too, said Grandpa, [calmly] and he read it to her.
+- S4302-10: [slowly, warmly] Pick a book you love, and stay with it a little longer. You can tell it in your own words.
+
+### Which pillow? (S4307, book-told-us)
+
+- S4307-1: [warmly] Mom read Olga a little book about animal babies. [calmly] Olga hugged her four soft toys.
+- S4307-2: [calmly] After the book, Mom laid two pillows on the rug. [in a soft, clear voice, playful] This one is for babies that hatched from an egg, she said. That one is for babies that drink their mother's milk.
+- S4307-3: [curious] Olga turned her toy duckling all around. [slowly] It was yellow and fuzzy, and no egg showed anywhere.
+- S4307-4: [in a soft, clear voice, kindly] Looking cannot tell you, said Mom. [pause] [in a soft, clear voice] What did the book tell us about a duckling?
+- S4307-5: [thoughtful] Olga thought back. [in a small, chirpy voice, delighted] The book told us it hatched from an egg, she said, and so did the chick! [brightly] Both toys went on the first pillow.
+- S4307-6: [calmly] Next came her spotted calf, and Olga did not remember. [in a small, chirpy voice, hopeful] What did the book say about a calf? she asked. Please read that part again!
+- S4307-7: [calmly] Mom found the page. [in a soft, clear voice, reading aloud] A calf drinks its mother's milk, she read, and a puppy does too.
+- S4307-8: [in a small, chirpy voice, happily] Milk! said Olga. [warmly] She set the calf and the puppy on the other pillow, nose to nose.
+- S4307-9: [cheerful] Now every baby had its place, and Olga told Mom about each one.
+- S4307-10: [slowly, warmly] A book can teach us. When we listen to its words, we can tell about an animal and sort it into a group.
+
+### Flap, flap (S4312, learn-from-a-book)
+
+- S4312-1: [warmly] At rest time, Valentina was not sleepy. [calmly] Her aunt read her a book about a robin and a little brown bat. [playful] Then Valentina wanted to be the bat.
+- S4312-2: [lively] She held her blanket out wide for wings, [a blanket flapping] flap, flap. [calmly] Next she piled up pillows. [in a bright, bouncy voice, proudly] This is my nest for my eggs, she said.
+- S4312-3: [calmly] Her aunt opened the book. [pause] [in a smooth, low voice] It told us a robin lays eggs in a nest, she said. [in a smooth, low voice, playful] Are you a robin?
+- S4312-4: [in a bright, bouncy voice, firmly] I am the bat! said Valentina. [slowly] Then her wings dropped, and she thought. [in a bright, bouncy voice, surprised] A bat's baby is born and drinks its mother's milk, she said, so no eggs!
+- S4312-5: [in a smooth, low voice, warmly] Birds hatch from eggs, said her aunt, so a bat is not a bird. What else is different?
+- S4312-6: [in a bright, bouncy voice] A robin has feathers and a bat has fur, said Valentina, soft fur like a dog's.
+- S4312-7: [in a smooth, low voice] And a robin looks for worms in the day, said her aunt. [in a bright, bouncy voice, excited] My bat sleeps in the day, said Valentina, and flies at night to catch bugs!
+- S4312-8: [playful] It was the middle of the day, so Valentina curled up under her blanket. [in a bright, bouncy voice, whispering] Shh, this bat is sleeping, she whispered.
+- S4312-9: [slowly, warmly] A book can tell us about real animals, and how they are the same and different.
+
+### Was there a rocket? (S4317, draw-about-the-story)
+
+- S4317-1: [warmly] Grandma read Kazuo a story about a frog. [in a soft, crinkly voice, reading aloud] The frog hopped up a hill, she read, and at the top it saw the moon.
+- S4317-2: [in a soft, crinkly voice, cheerful] Now let's draw about the story, said Grandma. [calmly] She set out paper and fat crayons.
+- S4317-3: [lively] Kazuo drew a big red rocket with fire shooting out, [a rocket whooshing] whoosh. [playful] He always drew rockets.
+- S4317-4: [calmly] Grandma smiled at it. [pause] [in a soft, crinkly voice, kindly] That is a fine rocket, she said, but was a rocket in our story?
+- S4317-5: [playful] Kazuo laughed and shook his head. [in a small, husky voice, giggling] No rocket! he said.
+- S4317-6: [in a soft, crinkly voice, curious] What will you draw about the story? asked Grandma. [in a soft, crinkly voice] You can draw who was in it, or the part you liked best.
+- S4317-7: [thoughtful] Kazuo liked the end best. [brightly] So he took new paper and drew a green frog, a brown hill and a round yellow moon.
+- S4317-8: [warmly] His frog came out wobbly, with a big smile. [in a soft, crinkly voice] Tell me about it, said Grandma.
+- S4317-9: [in a small, husky voice, proudly] The frog got to the top, said Kazuo, and it saw the moon!
+- S4317-10: [calmly] Grandma held his drawing beside the last page of the book. [in a soft, crinkly voice, warmly] That is just how our story ended, she said.
+- S4317-11: [slowly, warmly] After a story, we can draw about it. We can draw who was in it, what happened, or the part we liked best.
+
+### Two orange circles (S4322, draw-and-write-story)
+
+- S4322-1: [warmly] Whitney and Dad read a story about a pig. [calmly] The pig lost her ball in the dark and found it when the sun came up.
+- S4322-2: [cheerful] Then Whitney drew the part she liked best. [lively] With her orange crayon she drew the pig, the ball and the sun.
+- S4322-3: [calmly] Dad looked at her two big circles. [in a deep, easy voice, curious] Which one is the ball, he asked, and which is the sun?
+- S4322-4: [slowly] Whitney looked too. [puzzled] Both circles were round and orange, and even she had to think.
+- S4322-5: [pause] [in a deep, easy voice, kindly] We can write about a story too, said Dad. Say ball slowly, and listen for the sound that comes first.
+- S4322-6: [in a high, sunny voice, slowly] Ball. Buh! said Whitney. [in a high, sunny voice, delighted] B says buh! [brightly] She wrote the letter B beside the ball.
+- S4322-7: [calmly] Next came the sun. [in a high, sunny voice, happily] Sss comes first, and S says sss! she said, [calmly] and she wrote the letter S beside it.
+- S4322-8: [in a high, sunny voice, eager] I want a word for the pig too, said Whitney. [warmly] So Dad wrote pig on a card, and she copied it letter by letter.
+- S4322-9: [proudly] Now her page had a drawing and writing. [calmly] Whitney pointed along it. [in a high, sunny voice, proudly] Ball, sun, pig! she said.
+- S4322-10: [slowly, warmly] After a story, we can draw a part of it, and we can write about it too. A grown-up can help.
+
+### What should we say? (S4327, write-together)
+
+- S4327-1: [warmly] After a firefighter showed Wolfgang's class her big red truck, they all sat on the rug.
+- S4327-2: [in a warm, steady voice, cheerful] Let's write her a thank-you note, said his teacher. You say the words, and I will write them. [in a warm, steady voice, curious] What should we say?
+- S4327-3: [in a small, sweet voice] Thank you for coming! said one girl, [calmly] and the teacher wrote it down. [playful] Her marker went [a marker squeaking on paper] squeak, squeak.
+- S4327-4: [lively] Wolfgang shot his hand up. [in a little, eager voice, excited] I have a new puppy! he said.
+- S4327-5: [calmly] His teacher smiled. [pause] [in a warm, steady voice, kindly] That is happy news, she said, and I want to hear it at snack time. But what can we thank the firefighter for?
+- S4327-6: [thoughtful] Wolfgang thought about the long hose, and the shiny hat she had let him try on.
+- S4327-7: [in a little, eager voice, brightly] Thank you for letting me try your hat! he said. [in a warm, steady voice, pleased] That idea fits our note, said his teacher, [calmly] and she wrote his words down.
+- S4327-8: [cheerful] At going-home time, Wolfgang pulled Dad over to the note.
+- S4327-9: [in a little, eager voice, proudly] This is our note, said Wolfgang. It says thank you for coming, and thank you for the hat. That part was my idea!
+- S4327-10: [slowly, warmly] We can write together. A grown-up writes the words we say, and each of us gives an idea that fits. Then we tell what it means.
+
+### The rainy day book (S4332, our-class-book)
+
+- S4332-1: [warmly] Paloma's class was making a book about rainy days, and every child got one page.
+- S4332-2: [in a gentle, sure voice, curious] What do you do on a rainy day? asked her teacher. [in a light, quiet voice, happily] I jump in puddles! said Paloma. [calmly] Her teacher wrote those words on her page, and Paloma drew the picture.
+- S4332-3: [calmly] On Friday, the families came to hear the book. [softly] Paloma peeked at her page, with its big blue loops, and her tummy felt fluttery.
+- S4332-4: [in a light, quiet voice, worried] My puddles look like scribbles, she whispered. What if nobody knows what they are?
+- S4332-5: [pause] [in a gentle, sure voice, kindly] Then you can tell them what it means, said her teacher. It is your page.
+- S4332-6: [slowly] When her page came, Paloma stood up. [in a light, quiet voice, bravely] This is me in my yellow boots, she said. These are the puddles, and the words say, I jump in puddles!
+- S4332-7: [in a big, jolly voice] Splash! said a grandpa. [in a small, friendly voice] I like your big puddles, said the boy beside her, [warmly] and Paloma smiled.
+- S4332-8: [cheerful] After the last page, the class clapped. [calmly] Then they put the book on a shelf in the class library.
+- S4332-9: [warmly] That weekend, Paloma borrowed the book from the class library and showed Mom her page again.
+- S4332-10: [slowly, warmly] We can make a book together. Then we share it and celebrate it, and we tell what our pages mean.
+
+### Even better (S4337, make-it-better)
+
+- S4337-1: [warmly] Yoshi's class drew a picture of the big, round pumpkin from their garden. [calmly] Under the picture, their teacher wrote the words they said.
+- S4337-2: [calmly] The next morning, she hung it up. [in a calm, kind voice, cheerful] Let's look again, she said, and make it better.
+- S4337-3: [slowly] Yoshi frowned and stood in front of it with his arms out. [in a small, firm voice, upset] But it is good! he said.
+- S4337-4: [pause] [in a calm, kind voice, gently] It is good, said his teacher, and a good thing can get even better. [in a calm, kind voice, curious] What can we add?
+- S4337-5: [thoughtful] Yoshi looked at the real pumpkin by the window. [in a small, firm voice, surprised] A stem! he said. Ours needs a stem!
+- S4337-6: [warmly] His teacher gave him the green crayon, and he added one. [in a calm, kind voice] What can we take out? she asked.
+- S4337-7: [calmly] A girl pointed to a boat beside the pumpkin. [in a tiny, clear voice] No boats in a garden! she said, [calmly] and the teacher taped paper over it.
+- S4337-8: [calmly] Last, the teacher read out the words. [in a calm, kind voice, reading aloud] Our pumpkin is red, she read. [in a calm, kind voice, curious] What can we change?
+- S4337-9: [in a small, firm voice, eager] It is not red, said Yoshi, it is orange! [calmly] So she crossed out red, and above it she wrote orange.
+- S4337-10: [slowly] Yoshi looked from the pumpkin to the picture. [in a small, firm voice, proudly] Now it is even better, he said.
+- S4337-11: [slowly, warmly] We look again to make it better. We can add, take out, or change.
+
+### Not one drop (S4342, fix-our-writing)
+
+- S4342-1: [warmly] Zachary's class wrote the steps for watering their plant. [calmly] Their teacher read each step out loud, and Zachary did it with the watering can.
+- S4342-2: [in a bright, even voice, reading aloud] Pour water on the dirt, she read. [slowly] Zachary tipped it, and not one drop came out.
+- S4342-3: [in a clear, peppy voice, surprised] It is empty! said Zachary. Filling the can has to come first!
+- S4342-4: [pause] [in a bright, even voice, pleased] So we change the order, said his teacher. [calmly] She wrote the steps again with that one on top.
+- S4342-5: [in a bright, even voice, reading aloud] I like pizza, she read next. [in a small, giggly voice] That is not about our plant, said a boy, so take it out! [calmly] The teacher crossed it out.
+- S4342-6: [in a bright, even voice, curious] What can we add? asked the teacher. [in a clear, peppy voice] Put the can back, said Zachary, [calmly] and she wrote that last.
+- S4342-7: [in a bright, even voice] Now let's check each sentence, she said. Does it start with a big letter and end with an end mark?
+- S4342-8: [in a clear, peppy voice, eager] No dot at the end! said Zachary, [calmly] pointing to the last one. [warmly] So she gave him the marker, and he made a period, one little dot.
+- S4342-9: [cheerful] Then Zachary did every step in order. [brightly] This time water came out, and the plant got its drink.
+- S4342-10: [slowly, warmly] We can make our writing better. We can add, take out, change the order, and check each big letter and end mark.
 
 ### The glitter (S1226, washing-hands)
 

@@ -64,14 +64,17 @@ const L = await import('../../src/logic.mjs');
 let passed = 0, failed = 0; const ok = (name, cond, info) => { if (cond) { passed++; console.log('PASS - ' + name); } else { failed++; console.log('FAIL - ' + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 900) : '')); } };
 // Every kind the paper draws as a drawing: the kinds an answer tile draws too (tile-edges' KINDS, its print aside), and the paper's own
 // drawings of the same sort: a group of faces, a row of shapes, a ten-frame, a domino and a letter, a line or dots drawing themselves.
-const KINDS = ['icon', 'pic', 'face', 'faces', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'domino', 'shares', 'dots', 'tens', 'array', 'tenframe', 'bars', 'clock', 'digital', 'pattern', 'trace'];
+const KINDS = ['icon', 'pic', 'face', 'faces', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'domino', 'shares', 'dots', 'tens', 'array', 'tenframe', 'bars', 'clock', 'digital', 'pattern', 'trace',
+  'parts', 'spots', 'things', 'fingers', 'ways'];   // since pass OE: Put together's parts, Quick look's placed spots, Show how many's blocks, hands and three ways
 // The diagrams, charts, maps and number lines (pass NF, EARMARKS A98; until then left out by name): read as a group of their own, as a
 // drawing is read, except that a diagram's guides are hidden for the shot (GUIDED, below).
 const DIAGRAM_KINDS = ['numberline', 'openline', 'sets', 'pans', 'joined', 'measure', 'tally', 'bargraph', 'picto', 'daynight', 'flow', 'sign', 'flag', 'map', 'compass', 'growthbars', 'loop', 'twoway', 'stack', 'bar', 'plot', 'groups', 'tri', 'para', 'percentgrid', 'angles', 'cell', 'alleles', 'periodic', 'beaker', 'lightray'];
 // Left out, each by name (above): writing and the holders.
 const WRITING = ['letters', 'print']; const HOLDERS = ['pair', 'row'];
+// Since pass OE, the quick look's cover (kind glance), left out by name: tests/e2e/quick-look.mjs reads its size, its words and its eye.
+const COVERS = ['glance'];
 const READ = [...KINDS, ...DIAGRAM_KINDS];
-const placed = (k) => READ.includes(k) || WRITING.includes(k) || HOLDERS.includes(k);
+const placed = (k) => READ.includes(k) || WRITING.includes(k) || HOLDERS.includes(k) || COVERS.includes(k);
 const BAR = 0.95;
 // A diagram's guides (pass NF): the faint lines a bar graph and a point's grid draw to lead the eye, marked data-guide in src/ui.jsx and
 // hidden for the shot, since they are drawn faint on purpose and are no edge a child must find. A guide must look like one (a bare line,
@@ -146,7 +149,7 @@ for (const c of L.COURSES) for (const m of c.modules) for (const g of [...new Se
 // More Info's boxes (pass NF, EARMARKS A98): every drawing a choice draws there (the kinds a tile draws, writing aside), at the first choice
 // question at seeds 1 to 80 whose sheet draws it in a box, a wrong choice with a reason of its own or the answer under why it fits
 // (choiceInsight, as the sheet reads it after the right answer is checked). A choice of a kind no list names fails here until it is placed.
-const BOX_KINDS = ['icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'shares', 'dots', 'look', 'bar', 'tower', 'tens', 'array', 'clock', 'digital'];
+const BOX_KINDS = ['icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'shares', 'dots', 'look', 'bar', 'tower', 'tens', 'array', 'clock', 'digital', 'parts', 'fingers', 'things'];
 const BOX_WRITING = ['print'];
 const boxPlanned = new Map(); const boxAsks = new Map(); const boxUnplaced = new Set();
 for (const c of L.COURSES) for (const m of c.modules) for (const g of [...new Set(m.generators || [])]) for (let s = 1; s <= 80; s++) {

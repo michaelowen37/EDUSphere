@@ -98,6 +98,11 @@ const LONE_WAITS = {};
 // this file; a line that must wait again is named here with its bottom and the reason in a comment beside it, and a question by its
 // bank and seed ('p3-near-tap seed 4').
 export const FOLD_WAITS = {};
+// Near limits (pass OE's fix round, fix engineer FA, at round one's screen read, R1-V S3): banks whose Check answer ends above the fold by four
+// pixels or fewer in a theme, each with the lowest bottom round one measured (the dark theme, over every item of its table). They pass;
+// they are named so a change that moves one lower is read here before it crosses the fold (no margin was shrunk for them). The check
+// fails when a bank named here reads lower than its number at the seeds it reads, or is a bank no lesson deals.
+export const FOLD_NEAR = { 'p4-ways-other': 666 };   // p4-show-same (663) out since round two's Fable read: it reads 605 since the fix round
 let passed = 0, failed = 0; const ok = (name, cond, info) => { if (cond) { passed++; console.log('PASS - ' + name); } else { failed++; console.log('FAIL - ' + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 900) : '')); } };
 const over = (key, bottom) => bottom !== null && bottom > VH && !(FOLD_WAITS[key] !== undefined && bottom <= FOLD_WAITS[key] + 2);
 // Every line and bank this check reads, with its bottom in each theme, so a wait is held to what is still under the fold.
@@ -399,6 +404,12 @@ const unknownOf = (waits) => Object.keys(waits).filter((k) => !seen.has(k));
 const stale = Object.keys(FOLD_WAITS).filter((k) => seen.has(k) && Object.values(seen.get(k)).every((b) => b === null || b <= VH));
 const plantedWait = unknownOf({ ...FOLD_WAITS, 'no-such-lesson line 1': 700 }).length === unknownOf(FOLD_WAITS).length + 1;
 if (!ONLY.length) ok(`every wait names a line or bank this check reads that is still under the fold in a theme (${Object.keys(FOLD_WAITS).length} waits; a wait for a lesson that is not there caught)`, unknownOf(FOLD_WAITS).length === 0 && stale.length === 0 && plantedWait, { unknown: unknownOf(FOLD_WAITS), stale });
+// The near limits (FOLD_NEAR): each bank's lowest Check answer at the seeds read, in either theme, no lower than its number; a near limit
+// set ten pixels above what is read, planted, caught.
+const nearLow = (g) => Math.max(0, ...[...seen.entries()].filter(([k]) => k.startsWith(`${g} seed `)).flatMap(([, v]) => Object.values(v).filter((b) => b !== null)));
+const nearOff = (near) => Object.entries(near).filter(([g, limit]) => !seen.size || nearLow(g) === 0 || nearLow(g) > limit).map(([g, limit]) => `${g} ${nearLow(g)} (named ${limit})`);
+if (!ONLY.length) ok(`each near limit named in FOLD_NEAR reads no lower than its number at the seeds read (pass OE's fix round, R1-V S3: ${Object.keys(FOLD_NEAR).map((g) => `${g} ${nearLow(g)} of ${FOLD_NEAR[g]}`).join(', ')}); a limit set ten pixels above what is read, planted, caught`,
+  nearOff(FOLD_NEAR).length === 0 && nearOff(Object.fromEntries(Object.keys(FOLD_NEAR).map((g) => [g, nearLow(g) - 10]))).length === Object.keys(FOLD_NEAR).length, nearOff(FOLD_NEAR));
 // The early Wonder questions and the pre-K practice titles (pass OA, round one's screen read: MF2, SC5 and SC6). In plain terms, three
 // parts, each in both themes and each read as a child sees it (a learner the educator adds at Early years, so no walk-through note shows):
 // - wonder (MF2): every early Wonder question's pre-reader cards at 320 by 568, each card from the top of the page as it opens. Next (Finish

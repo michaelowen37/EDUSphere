@@ -368,7 +368,9 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // mastery stories' pictures dropping out of the read, which is the plant this floor is for.
   // 4,851 since pass OD's eight pre-K short stories brought 40 more (S4307 to S4346), after pass OC's ten (S4297 to S4306): with
   // them the floor of 4,801 no longer caught the mastery stories' pictures dropping out of the read.
-  const ALT_FLOOR = 4851;
+  // 4,891 since pass OE's eight pre-K short stories brought 40 more (S4347 to S4386): with them the floor of 4,851 no longer
+  // caught the mastery stories' pictures dropping out of the read.
+  const ALT_FLOOR = 4891;
   const withoutMastery = [...Object.values(STORIES), ...Object.values(COURSE_STORIES)].flatMap((s) => [{ serial: s.art, alt: s.alt }, ...(s.more || [])]).length;
   ok(`a story picture's alt is its ledger scene word for word (${pics.length} read; ${STORY_ALT_WAITING.length} older ones wait by name and only fall)`, pics.length >= ALT_FLOOR && withoutMastery < ALT_FLOOR && unlisted.length === 0 && stale.length === 0 && !near('Elijah saying his name fast, one blur, his hands still and unsure') && !!s1562 && near(s1562.alt), `differ: ${unlisted.join(', ')}; listed but matching: ${stale.join(', ')}`);
 }

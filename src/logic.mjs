@@ -5275,7 +5275,7 @@ function PREK3_MODULES() { return [
         { say: 'We can count circles, squares and triangles the same way we count dots.', show: { kind: 'row', items: [{ kind: 'shape', name: 'circle' }, { kind: 'shape', name: 'square' }, { kind: 'shape', name: 'triangle' }] } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.3 (counts up to 5 objects with one-to-one correspondence), V.A.4 (counts up to 5 items and demonstrates cardinality by communicating that the last number indicates how many items are in the set) and V.A.5 (recognizes numerals 0-5), each in part, since this lesson counts one and two and shows 1 and 2, and Head Start ELOF Goals P-MATH 1 (knows number names and the count sequence), in part, since the first sentence of its 36 to 48 month progression, "Says or signs some number words in sequence (up to 10), starting with one.", goes past the lesson\'s one and two (More and fewer and One more and one fewer count to five, and six to ten wait, EARMARKS E12), while its second, "Understands that counting words are separate words, such as "one," "two," "three" versus "onetwothree".", is shown by touching one dot for each counting word, and P-MATH 3 (understands the relationship between numbers and quantities), whose 36 to 48 month progression reads "Begins to coordinate verbal counting with objects by pointing to or moving objects for small groups of objects laid in a line (referred to as one-to-one correspondence). Begins to understand that the last number represents how many objects are in a group (referred to as "cardinality")."'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.3 (counts up to 5 objects with one-to-one correspondence), V.A.4 (counts up to 5 items and demonstrates cardinality by communicating that the last number indicates how many items are in the set) and V.A.5 (recognizes numerals 0-5), each in part, since this lesson counts one and two and shows 1 and 2, and Head Start ELOF Goals P-MATH 1 (knows number names and the count sequence), in part, since the first sentence of its 36 to 48 month progression, "Says or signs some number words in sequence (up to 10), starting with one.", goes past the lesson\'s one and two (More and fewer and One more and one fewer count to five, and Count to ten says the numbers in order up to ten), while its second, "Understands that counting words are separate words, such as "one," "two," "three" versus "onetwothree".", is shown by touching one dot for each counting word, while saying or signing the number words is the child\'s own (EARMARKS E12), and P-MATH 3 (understands the relationship between numbers and quantities), whose 36 to 48 month progression reads "Begins to coordinate verbal counting with objects by pointing to or moving objects for small groups of objects laid in a line (referred to as one-to-one correspondence). Begins to understand that the last number represents how many objects are in a group (referred to as "cardinality")."'],
     generators: ['p3-tap-count', 'p3-how-many', 'p3-tap-count', 'p3-how-many', 'p3-tap-count'],
   },
   {
@@ -5313,7 +5313,7 @@ function PREK3_MODULES() { return [
         { say: 'At snack time, count the crackers on two plates. The plate with more crackers has more crackers to share.', show: null },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.8 (compares two sets of up to 5 objects in each set using comparative language (e.g., more than, less than, same number of)), V.A.3 (counts up to 5 objects with one-to-one correspondence) and V.A.4 (counts up to 5 items and demonstrates cardinality by communicating that the last number indicates how many items are in the set), and Head Start ELOF Goals P-MATH 4 (compares numbers), in part, since the lesson teaches the first sentence of its 36 to 48 month progression, "Begins to accurately count and compare objects that are about the same size and are in small groups with adult assistance, such as counts a pile of two blocks and a pile of four, and determines whether the piles have the same or different numbers of blocks.", and, with its three big circles and five little ones, the first sentence of its 48 to 60 month progression, "Counts to determine and compare number amounts even when the larger group\'s objects are smaller in size, such as buttons, compared with the smaller group\'s objects that are larger in size, such as markers.", while the second sentence of its 36 to 48 month progression, "Identifies the first and second objects in a sequence.", is taught in Animal sounds (EARMARKS E12), P-MATH 1 (knows number names and the count sequence), in part, since the first sentence of its 36 to 48 month progression, "Says or signs some number words in sequence (up to 10), starting with one.", goes past the lesson\'s count to five (six to ten wait, EARMARKS E12), while its second, "Understands that counting words are separate words, such as "one," "two," "three" versus "onetwothree".", is shown by touching each thing once as it is counted, and P-MATH 3 (understands the relationship between numbers and quantities), whose 36 to 48 month progression reads "Begins to coordinate verbal counting with objects by pointing to or moving objects for small groups of objects laid in a line (referred to as one-to-one correspondence). Begins to understand that the last number represents how many objects are in a group (referred to as "cardinality")."'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.8 (compares two sets of up to 5 objects in each set using comparative language (e.g., more than, less than, same number of)), V.A.3 (counts up to 5 objects with one-to-one correspondence) and V.A.4 (counts up to 5 items and demonstrates cardinality by communicating that the last number indicates how many items are in the set), and Head Start ELOF Goals P-MATH 4 (compares numbers), in part, since the lesson teaches the first sentence of its 36 to 48 month progression, "Begins to accurately count and compare objects that are about the same size and are in small groups with adult assistance, such as counts a pile of two blocks and a pile of four, and determines whether the piles have the same or different numbers of blocks.", and, with its three big circles and five little ones, the first sentence of its 48 to 60 month progression, "Counts to determine and compare number amounts even when the larger group\'s objects are smaller in size, such as buttons, compared with the smaller group\'s objects that are larger in size, such as markers.", while the second sentence of its 36 to 48 month progression, "Identifies the first and second objects in a sequence.", is taught in Animal sounds (EARMARKS E12), P-MATH 1 (knows number names and the count sequence), in part, since the first sentence of its 36 to 48 month progression, "Says or signs some number words in sequence (up to 10), starting with one.", goes past the lesson\'s count to five (Count to ten says the numbers in order up to ten), while its second, "Understands that counting words are separate words, such as "one," "two," "three" versus "onetwothree".", is shown by touching each thing once as it is counted, while saying or signing the number words is the child\'s own (EARMARKS E12), and P-MATH 3 (understands the relationship between numbers and quantities), whose 36 to 48 month progression reads "Begins to coordinate verbal counting with objects by pointing to or moving objects for small groups of objects laid in a line (referred to as one-to-one correspondence). Begins to understand that the last number represents how many objects are in a group (referred to as "cardinality")."'],
     generators: ['p3-tap-more', 'p3-same-number', 'p3-tap-fewer', 'p3-tap-more', 'p3-tap-fewer'],
   },
   {
@@ -5887,7 +5887,7 @@ function PREK3_MODULES() { return [
         { say: 'You eat one cracker. Crunch! Now there are fewer crackers on your plate.', show: null },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.9 (uses objects or pictorial models to represent real world addition problems up to 5 with support) and V.A.10 (uses objects or pictorial models to represent real world subtraction problems up to 5 with support), since the lesson represents addition and subtraction problems up to five with pictorial models, the dots on the screen (one more and one away, then two more and two away, and one more each time up to five), and a real-world problem with objects, the crackers at snack time the child is asked to try with a grown-up, and V.A.3 (counts up to 5 objects with one-to-one correspondence) and V.A.4 (counts up to 5 items and demonstrates cardinality by communicating that the last number indicates how many items are in the set), since the groups are counted to find how many now, touching each dot once, with the last number telling how many, and Head Start ELOF Goal P-MATH 6 (understands addition as adding to and understands subtraction as taking away from), whose 36 to 48 month progression reads "Begins to add and subtract very small collections of objects with adult support. For example, the teacher says, "You have three grapes and get one more. How many in all?" Child counts out three, then counts out one more, then counts all four: "One, two, three, four. I have four!"" (the lesson\'s snack uses crackers, since the AAP keeps whole grapes from children under four), with P-MATH 1 (knows number names and the count sequence), in part, since the first sentence of its 36 to 48 month progression, "Says or signs some number words in sequence (up to 10), starting with one.", goes past the lesson\'s count to five (six to ten wait, EARMARKS E12), while its second, "Understands that counting words are separate words, such as "one," "two," "three" versus "onetwothree".", is shown by touching each dot once as it is counted, and P-MATH 3 (understands the relationship between numbers and quantities) for the counting, whose 36 to 48 month progression reads "Begins to coordinate verbal counting with objects by pointing to or moving objects for small groups of objects laid in a line (referred to as one-to-one correspondence). Begins to understand that the last number represents how many objects are in a group (referred to as "cardinality")."'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.9 (uses objects or pictorial models to represent real world addition problems up to 5 with support) and V.A.10 (uses objects or pictorial models to represent real world subtraction problems up to 5 with support), since the lesson represents addition and subtraction problems up to five with pictorial models, the dots on the screen (one more and one away, then two more and two away, and one more each time up to five), and a real-world problem with objects, the crackers at snack time the child is asked to try with a grown-up, and V.A.3 (counts up to 5 objects with one-to-one correspondence) and V.A.4 (counts up to 5 items and demonstrates cardinality by communicating that the last number indicates how many items are in the set), since the groups are counted to find how many now, touching each dot once, with the last number telling how many, and Head Start ELOF Goal P-MATH 6 (understands addition as adding to and understands subtraction as taking away from), whose 36 to 48 month progression reads "Begins to add and subtract very small collections of objects with adult support. For example, the teacher says, "You have three grapes and get one more. How many in all?" Child counts out three, then counts out one more, then counts all four: "One, two, three, four. I have four!"" (the lesson\'s snack uses crackers, since the AAP keeps whole grapes from children under four), with P-MATH 1 (knows number names and the count sequence), in part, since the first sentence of its 36 to 48 month progression, "Says or signs some number words in sequence (up to 10), starting with one.", goes past the lesson\'s count to five (Count to ten says the numbers in order up to ten), while its second, "Understands that counting words are separate words, such as "one," "two," "three" versus "onetwothree".", is shown by touching each dot once as it is counted, while saying or signing the number words is the child\'s own (EARMARKS E12), and P-MATH 3 (understands the relationship between numbers and quantities) for the counting, whose 36 to 48 month progression reads "Begins to coordinate verbal counting with objects by pointing to or moving objects for small groups of objects laid in a line (referred to as one-to-one correspondence). Begins to understand that the last number represents how many objects are in a group (referred to as "cardinality")."'],
     generators: ['p3-add-one', 'p3-take-one', 'p3-more-or-fewer-now', 'p3-one-more-group', 'p3-one-fewer-group'],
   },
   // Pass MN, earmarks E12 and E13 built together, side by side by domain (Mikey's answer to Q48), Domain I first: joining other
@@ -6266,6 +6266,211 @@ function PREK3_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) I.C.7 (engages in simple interactions with peers and may have preferred friends.), since the lesson teaches simple interactions with peers, a wave and a happy smile, hi in the morning, showing a toy, asking do you want to play? and bye at home time, and preferred friends, a friend you like to play with most of all, which is okay, with more than one friend, kindness to every friend and playing with another friend when yours is not at school, and Head Start ELOF Goal P-SE 3 (engages in and maintains positive interactions and relationships with other children), in part, since the lesson teaches skills of engaging in interactions with other children, from the first sentence of its 36 to 48 month progression, "Sometimes engages in and maintains interactions with other children without support from an adult, or demonstrates skills in doing this when prompted by an adult.", a hi, a wave and a smile, showing a toy, asking a friend to play and saying bye, while doing them without support from an adult is the child\'s own (EARMARKS E12), maintaining an interaction is taught in Play beside, play with, and the prosocial behaviors of its second sentence, sharing and taking turns with materials and in conversations, are taught in Please and thank you, Can I play too?, Talking with a friend and Play beside, play with.'],
     generators: ['p3-friends-who', 'p3-friends-say', 'p3-friends-kind', 'p3-friends-show', 'p3-friends-yesno'],
+  },
+  // Put together, take apart (pass OE, engineer E4, PK3 V.A.7 whole; the lead's outline, engineer E4's words): a set is made of parts.
+  // Two small groups put together make one bigger group, counted all the way (two and one make three), and a group taken apart makes two
+  // small groups (three is two and one); four is three and one, or two and two, and five is four and one, or three and two. The parts
+  // are drawn green and yellow (PartsGroup), apart with a space between them or put together, every count said in words and every dot
+  // there to count, which is the support the outcome names, with the grown-up who puts big blocks together with the child in the turn.
+  // A part of none is not taught: every part has at least one dot, and no line says a number has only the ways it shows. Nothing is a
+  // written sum or a word problem (One more and one fewer teaches adding to and taking away). Head Start's P-MATH 6 is not cited: its
+  // goal, addition as adding to and subtraction as taking away from, is One more and one fewer's, and its 36 to 48 month progression's
+  // example gets one more grape and counts them all, where this lesson's groups keep the same dots, put together and taken apart.
+  // Chester and Sakura, new names read against every early-years name by their letters and their sound, play with big blocks in its
+  // painting and its first line (big blocks, since 16 CFR part 1501, the CPSC's small parts rule, keeps any piece small enough to fit
+  // its test cylinder out of "all toys and other articles intended for use by children under 3 years (36 months) of age", section
+  // 1501.2(a), read in the Government Publishing Office's own eCFR at ecfr.gov in pass OE's fix round; engineer E4 had read a mirror). It builds on More and fewer,
+  // which counts each group up to five, touching each dot once, the last number telling how many (Mikey's answer to Q84). Line 9, the
+  // turn, shows no picture; every other line shows one, and every group of dots a line shows is a count it says.
+  {
+    id: 'put-together',
+    skill: 'Counting',
+    order: 34,
+    requires: ['more-or-fewer'],
+    requiresWhy: 'Put together, take apart counts two small groups and the bigger group they make, up to five, so it builds on More and fewer, which counts each group up to five, touching each dot once, the last number telling how many.',
+    title: 'Put together, take apart',
+    tagline: 'Two small groups, one bigger group',
+    lesson: {
+      paragraphs: ['Here are two green dots and one yellow dot, two small groups. Put them together, and they make one bigger group. Count them all, one, two, three. Two dots and one dot make three dots.',
+        'Take the group apart, and there are two small groups again, two dots and one dot. A group can come apart into two small groups.',
+        'The same group can come apart in more than one way. Four dots can be three dots and one dot, or two dots and two dots. Five dots can be four dots and one dot, or three dots and two dots.',
+        'Try it with big blocks and a grown-up. Put two big blocks and one big block together and count them all, then take them apart again.'],
+      keyIdea: 'Three dots can come apart into two dots and one dot. Two small groups can make one bigger group.',
+      example: { kind: 'parts', a: 2, b: 1, caption: 'Two dots and one dot make three dots.' },
+      // P238 paints Chester and Sakura on a classroom rug with big wooden blocks, a boy pushing two small piles of blocks together into one
+      // pile and a girl pulling one pile apart into two small piles, on the line that names them and the blocks, which states no count
+      // (docs/ART-REQUESTS.md). Until it is painted, the line's tower of blocks shows.
+      pictures: [{ serial: 'P238', alt: 'Two small children kneeling on a classroom rug beside big wooden blocks, a boy with a sandy-blond topknot and light tan skin in a teal hoodie putting two small piles of blocks together into one tower, and a girl with black hair in two space buns and light beige skin in a lilac jumper dress pulling one pile of blocks apart into two small piles, both smiling', step: 0 }],
+      script: [
+        { say: 'Chester and Sakura play with big blocks. They put the blocks together in a tower, and they take them apart!', show: { kind: 'icon', name: 'tower' } },
+        { say: 'Here are two green dots, and here is one yellow dot. Two small groups!', show: { kind: 'parts', a: 2, b: 1, apart: true } },
+        // The count kind, asked in its bank's own words with its answer after it.
+        { say: 'We put them together. Tap the group that shows how many dots there are now. Three dots! One, two, three.', show: { kind: 'parts', a: 2, b: 1 } },
+        { say: 'Two dots and one dot make three dots. Two small groups can make one bigger group.', show: { kind: 'parts', a: 2, b: 1 } },
+        // Taking apart, and the kind that asks what was done, before over after.
+        { say: 'There were three dots in one group. Now there are two small groups, two dots and one dot. Did we put them together, or take them apart? We took them apart!', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 2, b: 1 }, b: { kind: 'parts', a: 2, b: 1, apart: true } } },
+        // The kind that asks which two small groups make a group.
+        { say: 'Here are four dots. Which two small groups make four dots? Three dots and one dot make four dots! One, two, three, four.', show: { kind: 'pair', stack: true, a: { kind: 'dots', count: 4 }, b: { kind: 'parts', a: 3, b: 1, apart: true } } },
+        // The kind that asks for another way, four's two ways, and five's.
+        { say: 'Three dots and one dot make four dots. Which two small groups make four dots too? Two dots and two dots!', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 3, b: 1 }, b: { kind: 'parts', a: 2, b: 2, apart: true } } },
+        { say: 'Five dots can be four dots and one dot, or three dots and two dots.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 4, b: 1 }, b: { kind: 'parts', a: 3, b: 2 } } },
+        // The yes or no kind, asked both ways.
+        { say: 'Do three dots and two dots make five dots? Yes! One, two, three, four, five. Do three dots and two dots make four dots? No, they make five dots, not four dots.', show: { kind: 'parts', a: 3, b: 2, apart: true } },
+        { say: 'Now you try. With a grown-up, put two big blocks and one big block together, and count them all. Then take them apart again!', show: null },
+        { say: 'Three dots can come apart into two dots and one dot. Two small groups can make one bigger group.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 2, b: 1 }, b: { kind: 'parts', a: 2, b: 1, apart: true } } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.7 (explores composing and decomposing sets of objects up to 5 with support.), since the lesson puts two small groups of dots together into one bigger group and counts them all (two dots and one dot make three dots), takes a group apart into two small groups (three dots into two dots and one dot), and shows four as three and one or two and two, and five as four and one or three and two, each part drawn in its own color, and asks the child which group shows how many there are now, which two small groups make a group, which two make it too, whether two small groups were put together or a group taken apart, and yes or no whether two small groups make a number, every set up to five, with the voice that says every count and the dots there to count, the support, and a turn of the child\'s own to put big blocks together and take them apart with a grown-up, so it is taught whole, since composing and decomposing are each shown and asked, and the outcome names no independence, routine or frequency that would be the child\'s own.'],
+    generators: ['p3-put-count', 'p3-put-apart', 'p3-put-did', 'p3-put-another', 'p3-put-yesno'],
+  },
+  // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
+  // terms: counting by rote is saying the numbers in order from memory, starting with one, each number its own word (P-MATH 1's 36 to 48
+  // month progression), the same order every time (the stable-order principle, Ian Thompson's The principal counting principles). The
+  // lesson counts to ten in a game of hide and seek, has the child count along, down low for the bear and up high for the bird (the
+  // voices a lesson shows, VOICE_MANNERS), and models each kind its banks ask in the bank's own words with the answer in the next
+  // sentence: what comes next after a run heard from one, and which number is missing from a run heard from one (a three-year-old is a
+  // reciter, who says the numbers from one, Clements and Sarama's counting trajectory, where finding the number just after another by
+  // counting up from one is the Counter (10) level, about four to five, so at three every run starts at one and the child says what comes
+  // next, since pass OE's fix round, fix engineer FA, R1-L2 SCa; until then the after bank asked a number after a number alone), which
+  // counting is right, who counts right and whether we counted right. Its mistakes are a skip, two numbers turned round and a number said
+  // again, each said as what it is on a line of its own (the bear skips five, the bird turns three and four round, and Aziz says two
+  // again, since the fix round, R1-L M5 and R1-L2 MF3), and a child who makes one counts again. Rote counting is not counting things (V.A.3 and V.A.4 are other lessons'), so no bank asks how many: each dot group a line
+  // shows is one dot for each number the line says, the count the line says last. Aziz and Faye, new one-off names read against every
+  // early-years name by their letters and their sound, play hide and seek with a grown-up near. It builds on no lesson (Mikey's answer to
+  // Q84), since it says every number and word its questions use in its own lines. Line 11, the turn, shows no picture; every other line
+  // shows one its words name or one dot for each number it says.
+  {
+    id: 'count-to-ten',
+    skill: 'Counting',
+    order: 31,
+    requiresWhy: 'Count to ten is the first lesson about saying the numbers in order from memory, and it says every number and every word its questions use in its own lines, so it needs no lesson first.',
+    title: 'Count to ten',
+    tagline: 'One to ten, in order',
+    lesson: {
+      paragraphs: ['Counting starts with one. We say the numbers in the same order every time, one, two, three, four, five, six, seven, eight, nine, ten, and each number is its own word.',
+        'To find what comes next, count from one and listen for it. A counting that skips a number, says two numbers the wrong way round, or says a number two times is not right, and we can count again.',
+        'Count to ten often, in a game of hide and seek, down low or up high, with a grown-up listening.'],
+      keyIdea: 'Start with one. We say the numbers in the same order every time.',
+      example: { kind: 'dots', count: 10, caption: 'One, two, three, four, five, six, seven, eight, nine, ten.' },
+      // P232 paints the game of hide and seek on the line that begins it: Faye at the tree with her hands over her eyes, Aziz hiding behind
+      // a bush, and their grown-up near (docs/ART-REQUESTS.md). Until it is painted, the line's tree shows.
+      pictures: [{ serial: 'P232', alt: 'A girl with long ginger hair held back by a white headband and light tan skin in a periwinkle overall dress, standing at a big tree with her hands over her eyes, a boy with black hair brushed up in a little quiff and warm brown skin in a mustard-yellow hoodie peeking out from behind a round green bush, and a grandmother with a short silver pixie cut and medium brown skin in a plum cardigan smiling on a garden bench nearby', step: 0 }],
+      script: [
+        { say: 'Faye and Aziz play hide and seek, and a grown-up is near. Faye covers her eyes by the tree and counts to ten.', show: { kind: 'icon', name: 'tree' } },
+        { say: 'One, two, three, four, five, six, seven, eight, nine, ten! Ready or not, here I come!', show: { kind: 'dots', count: 10 } },
+        { say: 'When we count, we start with one. Each number is its own word, so we say them one at a time. One. Two. Three.', show: { kind: 'dots', count: 3 } },
+        { say: 'Let\'s count to ten together. One, two, three, four, five, six, seven, eight, nine, ten.', show: { kind: 'dots', count: 10 } },
+        { say: 'Now count down low for the bear. One, two, three, four, five, six, seven, eight, nine, ten.', show: { kind: 'pic', name: 'bear' }, voices: [['One, two, three, four, five, six, seven, eight, nine, ten.', 'low']] },
+        { say: 'Now count up high, as high as a little bird can sing. One, two, three, four, five, six, seven, eight, nine, ten.', show: { kind: 'icon', name: 'bird' }, voices: [['One, two, three, four, five, six, seven, eight, nine, ten.', 'high']] },
+        // The next kind, in its bank's words with its answer next, the way a reciter finds it: a run heard from one, and what comes next.
+        { say: 'Now listen to the counting, and when it stops, think of the number that comes next. One, two, three, four, five, six. What comes next? Seven! We count from one, and after six comes seven.', show: { kind: 'dots', count: 7 } },
+        // The missing kind: a run from one with one number missing, as the bank says it, the skip said as what it is.
+        { say: 'The bear counts too, and he says one, two, three, four, six. Oops! Which number is missing? Five! The bear skipped five, so he counts again, one, two, three, four, five, six.', show: { kind: 'pic', name: 'bear' } },
+        // The which one kind: a run said with two numbers turned round beside the run said right, the right one the answer.
+        { say: 'The bird says one, two, four, three, and Aziz says one, two, three, four. Which one counts right? One, two, three, four! Three comes before four, so Aziz counts right.', show: { kind: 'icon', name: 'bird' } },
+        // The who kind, with a number said again said as what it is, and a child who makes a mistake counts again.
+        { say: 'Next, Aziz says one, two, two, three, and Faye says one, two, three. Who counts right? Faye! Aziz said two again, and that is okay, because we can count again.', show: { kind: 'dots', count: 3 } },
+        { say: 'Listen to us count, one, two, three, four, five. Did we count right? Yes! Every number came once, in the order we always say them.', show: { kind: 'dots', count: 5 } },
+        { say: 'Now you try. Count to ten for your grown-up, and start with one.', show: null, voices: [['Count to ten for your grown-up, and start with one.', 'tell', 'turn']] },
+        { say: 'Start with one. We say the numbers in the same order every time.', show: { kind: 'dots', count: 1 } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.1 (rote counts from 1 to 10.), in part, since the lesson says the numbers from one to ten in order, starting with one, each number its own word and in the same order every time, has the child count along with the voice, down low and up high, and asks by ear what comes next after a run counted from one, which number is missing from a run counted from one, which counting is right, who counts right and whether a counting was right, while counting aloud from one to ten from memory, for a grown-up to hear, is the child\'s own talk (EARMARKS E12), and Head Start ELOF Goal P-MATH 1 (knows number names and the count sequence), whose 36 to 48 month progression reads "Says or signs some number words in sequence (up to 10), starting with one. Understands that counting words are separate words, such as "one," "two," "three" versus "onetwothree".", in part, since the lesson teaches the number words in sequence up to ten, starting with one, and that each counting word is its own word, said one at a time, while saying or signing them is the child\'s own (EARMARKS E12).'],
+    generators: ['p3-ten-after', 'p3-ten-missing', 'p3-ten-right', 'p3-ten-who', 'p3-ten-yesno'],
+  },
+  // Pass OE (engineer E2): pre-K 3's V.A.2 of the 2027 recommendations, a quick look. In plain terms: one, two or three things are seen at a
+  // glance, without counting one by one, whether they sit in a row, side by side, on a slant, one on top of the other, two on the bottom and
+  // one on top, or mixed up here and there, and whether they are dots, balls, stars or three different shapes; in practice the group hides
+  // under a cover with an eye, the child taps the eye, sees the group for a moment and says how many (OE2_GlanceCover in the screens). Greer and
+  // Hollis are its two friends. Each group of dots a line shows is the count the line says.
+  {
+    id: 'quick-look',
+    skill: 'Counting',
+    order: 32,
+    requiresWhy: 'Quick look needs no lesson first: seeing one, two or three at a glance needs no counting, and its own lines say each number, so One and two, the counting it is set beside, would lock it for a child who has it open.',
+    title: 'Quick look',
+    tagline: 'See how many without counting',
+    lesson: {
+      paragraphs: ['We can count three dots, one, two, three, and the last number tells how many. We can also take one quick look and just see three, without counting one by one. Some groups we can see without counting.',
+        'One, two or three things can sit in a row, side by side, on a slant, one on top of the other, or two on the bottom and one on top. They can be mixed up here and there, too. A quick look still shows how many, and it works for balls, stars and shapes as well as dots.',
+        'In practice, the dots hide under a cover. Tap the eye, and the dots show for a moment, then hide again, so look quickly! Then tap the dots that show how many, one dot for each thing you saw. You can play it at home: a grown-up holds up one, two or three fingers for a moment, and you say how many.'],
+      keyIdea: 'One, two or three, a quick look shows how many. Some groups we can see without counting.',
+      example: { kind: 'dots', count: 3, at: [[0, 0], [1, 0.5], [2, 1]], box: [3, 2], caption: 'A quick look shows three dots on a slant.' },
+      // P234 paints Greer and Hollis's quick look game on the rug, on the line that tells it (docs/ART-REQUESTS.md): the card's plain back is
+      // toward us, so the painting shows no count of its own. Until it is painted, the line's two friends, the bear and the rabbit, show.
+      pictures: [{ serial: 'P234', alt: 'Two small children kneeling face to face on a classroom rug, a girl holding up a small white card toward a boy for a moment, the card\'s plain back toward us, the boy looking at it with bright eyes, a girl with auburn hair in two short pigtails and light skin with freckles in a coral-pink sweater, and a boy with black hair in a little ponytail and light brown skin in a heather-gray sweater', step: 9 }],
+      script: [
+        { say: 'Here are three dots in a row. We can count them, one, two, three, and the last number tells how many.', show: { kind: 'dots', count: 3, at: [[0, 0.5], [1, 0.5], [2, 0.5]], box: [3, 2] } },
+        { say: 'We can also take one quick look and just see three, without counting them one by one.', show: { kind: 'dots', count: 3, at: [[0, 0.5], [1, 0.5], [2, 0.5]], box: [3, 2] } },
+        { say: 'Two dots can sit side by side, or on a slant. A quick look shows two.', show: { kind: 'pair', a: { kind: 'dots', count: 2, at: [[0.5, 0.5], [1.5, 0.5]], box: [3, 2] }, b: { kind: 'dots', count: 2, at: [[0, 0], [2, 1]], box: [3, 2] } } },
+        { say: 'Three balls can sit two on the bottom and one on top. A quick look shows three.', show: { kind: 'spots', thing: 'ball', at: [[1, 0], [0.5, 1], [1.5, 1]], box: [3, 2] } },
+        // The cover the banks put over every group, shown working: the line's own two dots hide under it until the eye is tapped.
+        { say: 'Here, the dots hide under a cover. Tap the eye, and take a quick look. The dots show for a moment, and then they hide again.', show: { kind: 'glance', show: { kind: 'dots', count: 2, at: [[1, 0], [1, 1]], box: [3, 2] } } },
+        // The how-many kind of the patterns, asked in its bank's own words with its answer after it, the group under the cover a line before.
+        { say: 'How many dots did you see? Two! A quick look shows two dots, one on top of the other.', show: { kind: 'dots', count: 2, at: [[1, 0], [1, 1]], box: [3, 2] } },
+        // The kind of here and there.
+        { say: 'Dots can be mixed up, here and there. How many dots did you see? Three! A quick look shows three dots, here and there.', show: { kind: 'dots', count: 3, at: [[0.1, 0.2], [1.3, 1], [2, 0.1]], box: [3, 2] } },
+        // The kind of things, with the dots it is answered by, one dot for each thing.
+        { say: 'Stars work the same way as dots. How many stars did you see? Two! So tap two dots, one dot for each star.', show: { kind: 'pair', stack: true, a: { kind: 'spots', thing: 'star', at: [[0.5, 0.5], [1.5, 0.5]], box: [3, 2] }, b: { kind: 'dots', count: 2 } } },
+        // The kind of shapes: three different shapes are still three.
+        { say: 'A circle, a square and a triangle are different shapes. How many shapes did you see? Three! A quick look shows three shapes, whatever shapes they are.', show: { kind: 'pattern', items: ['circle', 'square', 'triangle'], colour: 'blue', counting: true } },
+        { say: 'Greer and Hollis are friends, and they play a quick look game. Greer holds up a card for a moment, and Hollis says how many dots he saw.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' } } },
+        // The yes or no kind, a friend's quick look checked both ways, each answered in its next sentence, with the reason a wrong tap hears.
+        { say: 'Hollis takes a quick look and says the group has one dot. Is Hollis right? Yes! Then Greer says the group has two dots. Is Greer right? No! Yes would mean Greer is right, but the group does not have two dots. A quick look shows just one dot.', show: { kind: 'dots', count: 1, at: [[1, 0.5]], box: [3, 2] } },
+        { say: 'Now you try! Ask a grown-up to hold up one, two or three fingers for a moment, and say how many you saw.', show: null, voices: [['Ask a grown-up to hold up one, two or three fingers for a moment, and say how many you saw.', 'tell', 'turn']] },
+        { say: 'One, two or three, a quick look shows how many. Some groups we can see without counting.', show: { kind: 'dots', count: 3, at: [[0, 0], [1, 0.5], [2, 1]], box: [3, 2] } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.2 (instantly recognizes the quantity of up to 3 objects without counting (subitizes) in organized and random arrangements.), since the lesson shows one, two and three dots, balls, stars and shapes in patterns, in a row, side by side, on a slant, one on top of the other, and two on the bottom and one on top, and mixed up here and there, and asks how many after a quick look of two seconds under a cover the child lifts, so each group is seen at a glance, shown for two seconds at a time, the child answering by tapping the dots with that many, or by yes or no, so it is taught whole, since the outcome names no independence, routine or frequency that would be the child\'s own, and Head Start ELOF Goal P-MATH 2 (recognizes the number of objects in a small set), whose 36 to 48 month progression reads "Develops an understanding of what whole numbers mean. Begins to recognize the number of small objects in groups without counting (referred to as "subitizing").", taught whole, its first sentence as one, two and three each naming how many things a group has, whatever the things are and wherever they sit, and its second in every quick look.'],
+    generators: ['p3-quick-dots', 'p3-quick-mixed', 'p3-quick-things', 'p3-quick-shapes', 'p3-quick-yesno'],
+  },
+  // Pass OE (engineer E3): pre-K 3's V.A.6 of the 2027 recommendations (docs/standards/tea-pk3-2027-recommended.txt), a quantity up to
+  // five shown with fingers, things or drawings. In plain terms: three is shown three ways, three blocks, three fingers held up and three
+  // dots drawn, each counted one at a time; a group is made the way Clements and Sarama's Producer makes one, one block at a time,
+  // counting, and stopping at the number said; and each kind its banks ask is asked and answered on a line, in the bank's own words,
+  // the answer first and the counting after it. The fingers go up as a child counts on them, the pointer finger first and the thumb
+  // last (OE3Hand in src/ui.jsx), and no numeral is printed, since no question asks about one. Janelle and Musa are new one-off names.
+  {
+    id: 'show-how-many',
+    skill: 'Counting',
+    order: 33,
+    requires: ['more-or-fewer'],
+    requiresWhy: 'Show how many counts out a group up to five one thing at a time and stops at the last number said, which tells how many, so it builds on More and fewer, which counts each group up to five, touching each thing once, the last number telling how many.',
+    title: 'Show how many',
+    tagline: 'Fingers, things or drawings',
+    lesson: {
+      paragraphs: ['A number can be shown three ways: with fingers held up, with things such as blocks, or with a drawing such as dots. Three blocks, three fingers and three dots all show three.',
+        'To make a group of a number, put out one thing at a time and count. When you say the number, stop. The last number you say tells how many.',
+        'Show a child a number up to five, and ask the child to show it with fingers, with big blocks, or with dots drawn on paper, then count to check.'],
+      keyIdea: 'We can show a number with fingers, things or drawings.',
+      example: { kind: 'ways', count: 3, caption: 'Three fingers, three blocks and three dots all show three.' },
+      // P236 paints Janelle lining up blocks and Musa drawing dots, on a line of its own that states no count (a painted count can disagree
+      // with the words); until it is painted, the line's block and crayon show.
+      pictures: [{ serial: 'P236', alt: 'Two small children at a low classroom table, a girl with black hair in locs and dark brown skin in a teal dungaree dress lining up big wooden blocks in a row, and a boy with dark-brown hair in cornrows and medium brown skin in a pumpkin-orange hoodie drawing big dots on a sheet of paper with a crayon', step: 12 }],
+      script: [
+        { say: 'Let\'s show three, and let\'s start with blocks! Which blocks show three? These blocks! Count them with me, one at a time, one, two, three. The last number we say tells how many.', show: { kind: 'things', name: 'block', count: 3 } },
+        { say: 'Janelle shows three with her fingers. She holds up one, two, three.', show: { kind: 'fingers', count: 3 } },
+        { say: 'Musa shows three with a drawing, so he draws a dot for each, one, two, three.', show: { kind: 'dots', count: 3 } },
+        // Making a group, as the yes or no's stop question asks: one block at a time, counting, and stopping at the number said.
+        { say: 'To make a group of four, put out one block at a time and count. One, two, three, and that is not four yet, so put out one more. Four! We said four, so we stop.', show: { kind: 'things', name: 'block', count: 4 } },
+        { say: 'Musa is making a group of two blocks, and he counts, one, two. Should he stop now? Yes! He said two, so the blocks show two.', show: { kind: 'things', name: 'block', count: 2 } },
+        // The kinds that ask which group shows a number, each in its bank's own words, the answer first and the counting after it (the
+        // blocks on the first line, the hand and the dots here, and the hand that shows the same number as the child's own on the turn's line).
+        { say: 'Which hand shows five? This hand! Count the fingers up, one, two, three, four, five.', show: { kind: 'fingers', count: 5 } },
+        { say: 'Which dots show four? These dots! Let\'s count them, one, two, three, four, and that is four dots.', show: { kind: 'dots', count: 4 } },
+        // The same number shown another way, the one of three that does not show a number, and the yes or no that asks whether a group
+        // shows a number.
+        { say: 'Count them, one, two blocks. Which hand shows the same number? The hand with two fingers up shows the same number, two!', show: { kind: 'pair', stack: true, a: { kind: 'things', name: 'block', count: 2 }, b: { kind: 'fingers', count: 2 } } },
+        { say: 'Here are three blocks, and here are two dots. Which one does not show three? The dots, since they show two, not three.', show: { kind: 'pair', stack: true, a: { kind: 'things', name: 'block', count: 3 }, b: { kind: 'dots', count: 2 } } },
+        { say: 'Janelle wants to show four. Does this show four? No! Count the fingers up, one, two, three, so it shows three, not four.', show: { kind: 'fingers', count: 3 } },
+        { say: 'Now you try. Hold up two fingers.', show: { kind: 'fingers', count: 2 }, voices: [['Hold up two fingers.', 'tell', 'turn']] },
+        { say: 'Which hand shows the same number as yours? This hand, with two fingers up!', show: { kind: 'fingers', count: 2 } },
+        { say: 'At school, Janelle lines up blocks, and Musa draws dots with a crayon.', show: { kind: 'pair', a: { kind: 'icon', name: 'block' }, b: { kind: 'icon', name: 'crayon' } } },
+        { say: 'Three fingers, three blocks, three dots. We can show a number with fingers, things or drawings.', show: { kind: 'ways', count: 3 } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.6 (represents quantities up to 5 by creating or showing sets using objects, fingers, or drawings.), in part, since the lesson shows sets of one to five three ways, blocks, fingers held up and dots drawn, each counted one at a time, and creates a set by putting out one block at a time and counting, stopping at the number said, and asks the child which hand, which blocks and which dots show a number heard, which hand shows the same number as the child\'s own fingers held up, in a turn of the child\'s own, which hand, blocks or dots show the same number as a group shown, which of two groups does not show a number, whether a group shows a number, and whether a child making a group of blocks should stop now, showing and creating each asked and answered in all three ways, while the child\'s own showing with fingers and making of a set with things or a drawing, for a grown-up to see, are the child\'s own (EARMARKS E12), V.A.3 (counts up to 5 objects with one-to-one correspondence) and V.A.4 (counts up to 5 items and demonstrates cardinality by communicating that the last number indicates how many items are in the set), since every group is counted one thing at a time and the last number said tells how many, and Head Start ELOF Goals P-MATH 3 (understands the relationship between numbers and quantities), whose 36 to 48 month progression reads "Begins to coordinate verbal counting with objects by pointing to or moving objects for small groups of objects laid in a line (referred to as one-to-one correspondence). Begins to understand that the last number represents how many objects are in a group (referred to as "cardinality").", and P-MATH 5 (associates a quantity with written numerals up to 5 and begins to write numbers), whose 36 to 48 month progression reads "Begins to understand that a written numeral represents a quantity and may draw objects or use informal symbols to represent numbers.", in part, since the lesson teaches drawing dots, informal symbols, to represent numbers, while a written numeral representing a quantity waits (EARMARKS E12).'],
+    generators: ['p3-show-hand', 'p3-show-things', 'p3-show-same', 'p3-show-not', 'p3-show-yesno'],
   },
 ]; }
 
@@ -8559,11 +8764,13 @@ function PREK_MODULES() { return [
         { say: 'Count each group. One, two, three, and one, two, three, four. Four dots are more than three dots, so the long row only looked like more.', show: { kind: 'pair', stack: true, a: { kind: 'dots', count: 3, gap: 74 }, b: { kind: 'dots', count: 4, gap: 3 } } },
         { say: 'Three circles, when drawn big, take up lots of room. Five circles, when drawn little, take up only a little room. The big circles look like more. Are they more?', show: { kind: 'pair', stack: true, a: { kind: 'pattern', items: ['circle', 'circle', 'circle'], colour: 'blue', counting: true, size: 80, frame: 3 }, b: { kind: 'pattern', items: ['circle', 'circle', 'circle', 'circle', 'circle'], colour: 'blue', counting: true, size: 30, gap: 27 } } },
         { say: 'Count each group. One, two, three, and one, two, three, four, five. Five little circles are more than three big circles. Big is not the same as more.', show: { kind: 'pair', stack: true, a: { kind: 'pattern', items: ['circle', 'circle', 'circle'], colour: 'blue', counting: true, size: 80, frame: 3 }, b: { kind: 'pattern', items: ['circle', 'circle', 'circle', 'circle', 'circle'], colour: 'blue', counting: true, size: 30, gap: 27 } } },
-        { say: 'Use your hands. Hold up five fingers on one hand and two on the other. Count them. Five fingers are more than two fingers.', show: { kind: 'pair', stack: true, a: { kind: 'dots', count: 5 }, b: { kind: 'dots', count: 2 } } },
+        // Fingers, drawn (since pass OE's fix round, fix engineer FA, as Ways to make a number's line 5: the line asked the child to hold up
+        // fingers inside a line, a turn with no time of its own, and showed dots where it named fingers).
+        { say: 'Your fingers can show it too, and five fingers on one hand are more than two fingers on the other.', show: { kind: 'pair', stack: true, a: { kind: 'fingers', count: 5 }, b: { kind: 'fingers', count: 2 } } },
         { say: 'At snack time, count the strawberries on two plates. Five little strawberries are more strawberries than three big ones, even though the big ones take up more room.', show: null },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.8 (compares two sets of up to 10 objects in each set using comparative language (e.g., greater/more than, less/fewer than, equal to/same number of)), in part, since the lesson compares sets up to five with more than and fewer than, while six to ten and equal to, the same number of, wait (EARMARKS E13), and V.A.3 (counts up to 10 objects with one-to-one correspondence) and V.A.4 (counts up to 10 items and demonstrates cardinality by communicating that the last number indicates how many items are in the set), each in part, since the groups are counted up to five, touching each dot once, the last number telling how many, while groups of six to ten wait (EARMARKS E13), and Head Start ELOF Goals P-MATH 4 (compares numbers), whose 48 to 60 month progression reads "Counts to determine and compare number amounts even when the larger group\'s objects are smaller in size, such as buttons, compared with the smaller group\'s objects that are larger in size, such as markers. Uses numbers related to order or position.", in part, since the lesson teaches its first sentence, counting five little circles as more than three big ones, while its second, numbers for order or position, is taught in part in Which came first? and Second and last (First Sounds and Letters), where order words past second, such as third, wait (EARMARKS E13), and P-MATH 3 (understands the relationship between numbers and quantities), whose 48 to 60 month progression reads "Understands that number words refer to quantity. May point to or move objects while counting objects to 10 and beyond (one-to-one correspondence). Understands that the last number represents how many objects are in a group (cardinality).", in part, since the lesson counts to five, while counting objects to 10 and beyond waits (EARMARKS E13).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.8 (compares two sets of up to 10 objects in each set using comparative language (e.g., greater/more than, less/fewer than, equal to/same number of)), in part, since the lesson compares sets up to five with more than and fewer than, while six to ten and equal to, the same number of, wait (EARMARKS E13), and V.A.3 (counts up to 10 objects with one-to-one correspondence) and V.A.4 (counts up to 10 items and demonstrates cardinality by communicating that the last number indicates how many items are in the set), each in part, since the groups are counted up to five, touching each dot once, the last number telling how many, while groups of six to ten are counted in Show it to ten, and Head Start ELOF Goals P-MATH 4 (compares numbers), whose 48 to 60 month progression reads "Counts to determine and compare number amounts even when the larger group\'s objects are smaller in size, such as buttons, compared with the smaller group\'s objects that are larger in size, such as markers. Uses numbers related to order or position.", in part, since the lesson teaches its first sentence, counting five little circles as more than three big ones, while its second, numbers for order or position, is taught in part in Which came first? and Second and last (First Sounds and Letters), where order words past second, such as third, wait (EARMARKS E13), and P-MATH 3 (understands the relationship between numbers and quantities), whose 48 to 60 month progression reads "Understands that number words refer to quantity. May point to or move objects while counting objects to 10 and beyond (one-to-one correspondence). Understands that the last number represents how many objects are in a group (cardinality).", in part, since the lesson counts to five, while counting objects to 10 is taught in Show it to ten and counting beyond 10 waits (EARMARKS E13).'],
     generators: ['p4-tap-more-5', 'p4-tap-fewer-5', 'p4-more-close', 'p4-fewer-close', 'p4-looks-like-more'],
   },
   {
@@ -8661,7 +8868,7 @@ function PREK_MODULES() { return [
         { say: 'You can count circles, squares and triangles the same way you count dots.', show: { kind: 'row', items: [{ kind: 'shape', name: 'circle' }, { kind: 'shape', name: 'square' }, { kind: 'shape', name: 'triangle' }] } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.3 (counts up to 10 objects with one-to-one correspondence) and V.A.4 (counts up to 10 items and demonstrates cardinality by communicating that the last number indicates how many items are in the set), each in part, since this lesson counts groups of one, two and three, while groups up to ten wait (EARMARKS E13), V.A.8 (compares two sets of up to 10 objects in each set using comparative language (e.g., greater/more than, less/fewer than, equal to/same number of)), in part, since the lesson compares groups up to three with more than, while fewer than is taught in More and fewer, and six to ten and equal to, the same number of, wait (EARMARKS E13), and V.A.5 (names numerals 0-10), in part, since the lesson shows and names 1, 2 and 3, while naming a numeral aloud is the child\'s own talk, and 0, and a numeral named on its own, wait (EARMARKS E13), and Head Start ELOF Goals P-MATH 1 (knows number names and the count sequence), whose 48 to 60 month progression reads "Says or signs more number words in sequence.", in part, since the lesson says one, two and three, while more number words are said in Connect the dots and those past ten wait (EARMARKS E13), P-MATH 3 (understands the relationship between numbers and quantities), whose 48 to 60 month progression reads "Understands that number words refer to quantity. May point to or move objects while counting objects to 10 and beyond (one-to-one correspondence). Understands that the last number represents how many objects are in a group (cardinality).", in part, since counting objects to 10 and beyond waits (EARMARKS E13), and P-MATH 5 (associates a quantity with written numerals up to 5 and begins to write numbers), whose 48 to 60 month progression reads "Understands that written numbers represent quantities of objects, and uses information symbols, such as a tally, to represent numerals. With adult support, writes some numerals up to 10.", in part, since the lesson shows 1, 2 and 3 for groups of one, two and three and asks for them as counts, while tallies and writing numerals wait (EARMARKS E13).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.3 (counts up to 10 objects with one-to-one correspondence) and V.A.4 (counts up to 10 items and demonstrates cardinality by communicating that the last number indicates how many items are in the set), each in part, since this lesson counts groups of one, two and three, while groups up to ten are counted in Show it to ten, V.A.8 (compares two sets of up to 10 objects in each set using comparative language (e.g., greater/more than, less/fewer than, equal to/same number of)), in part, since the lesson compares groups up to three with more than, while fewer than is taught in More and fewer, and six to ten and equal to, the same number of, wait (EARMARKS E13), and V.A.5 (names numerals 0-10), in part, since the lesson shows and names 1, 2 and 3, while naming a numeral aloud is the child\'s own talk, and 0, and a numeral named on its own, wait (EARMARKS E13), and Head Start ELOF Goals P-MATH 1 (knows number names and the count sequence), whose 48 to 60 month progression reads "Says or signs more number words in sequence.", in part, since the lesson says one, two and three, while more number words are said in Connect the dots, up to ten, and in Count to thirty, up to thirty, and saying or signing them is the child\'s own (EARMARKS E13), P-MATH 3 (understands the relationship between numbers and quantities), whose 48 to 60 month progression reads "Understands that number words refer to quantity. May point to or move objects while counting objects to 10 and beyond (one-to-one correspondence). Understands that the last number represents how many objects are in a group (cardinality).", in part, since the lesson counts objects to three, while counting objects to 10 is taught in Show it to ten and counting beyond 10 waits (EARMARKS E13), and P-MATH 5 (associates a quantity with written numerals up to 5 and begins to write numbers), whose 48 to 60 month progression reads "Understands that written numbers represent quantities of objects, and uses information symbols, such as a tally, to represent numerals. With adult support, writes some numerals up to 10.", in part, since the lesson shows 1, 2 and 3 for groups of one, two and three and asks for them as counts, while tallies and writing numerals wait (EARMARKS E13).'],
     generators: ['p3-how-many', 'p3-tap-group', 'p3-tap-one', 'p3-more', 'p4-how-many-3'],
   },
   {
@@ -8718,7 +8925,7 @@ function PREK_MODULES() { return [
         { say: 'Long ago, people joined the stars at night with lines they imagined, to make pictures in the sky.', show: null },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) IX.B.2 (demonstrates control, coordination and increasing precision when completing tasks that require eye-hand coordination) and V.A.5 (names numerals 0-10), in part, since the dots carry the numerals 1 to 10, said in order as each is reached, while naming a numeral aloud is the child\'s own talk, and 0, and a numeral named on its own, wait (EARMARKS E13), and Head Start ELOF Goals P-PMP 3 (demonstrates increasing control, strength, and coordination of small muscles), whose 48 to 60 month progression reads "Performs tasks that require more complex hand-eye coordination, such as cutting out shapes and drawing letter-like forms, with moderate levels of precision and control.", in part, since the lesson draws straight lines from dot to dot in order, while cutting out shapes is a grown-up\'s to guide (EARMARKS E13) and letter-like forms are traced in First Sounds and Letters, and P-MATH 1 (knows number names and the count sequence), whose 48 to 60 month progression reads "Says or signs more number words in sequence.", in part, since the lesson says one to ten in order as each dot is reached, while number words past ten wait (EARMARKS E13).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) IX.B.2 (demonstrates control, coordination and increasing precision when completing tasks that require eye-hand coordination) and V.A.5 (names numerals 0-10), in part, since the dots carry the numerals 1 to 10, said in order as each is reached, while naming a numeral aloud is the child\'s own talk, and 0, and a numeral named on its own, wait (EARMARKS E13), and Head Start ELOF Goals P-PMP 3 (demonstrates increasing control, strength, and coordination of small muscles), whose 48 to 60 month progression reads "Performs tasks that require more complex hand-eye coordination, such as cutting out shapes and drawing letter-like forms, with moderate levels of precision and control.", in part, since the lesson draws straight lines from dot to dot in order, while cutting out shapes is a grown-up\'s to guide (EARMARKS E13) and letter-like forms are traced in First Sounds and Letters, and P-MATH 1 (knows number names and the count sequence), whose 48 to 60 month progression reads "Says or signs more number words in sequence.", in part, since the lesson says one to ten in order as each dot is reached, while number words past ten, up to thirty, are said in Count to thirty, and saying or signing them is the child\'s own (EARMARKS E13).'],
     generators: ['pd-connect-dots', 'pd-connect-dots', 'pd-connect-dots', 'pd-connect-dots', 'pd-connect-dots'],
   },
   {
@@ -9566,6 +9773,222 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) I.C.7 (develops and maintains positive relationships with peers and has preferred friends.), since the lesson teaches how a friendship develops, a friend you play with again and again, and how it is maintained, with kind words, sharing, taking turns, remembering what a friend likes, and saying sorry, a thank you for saying sorry and making up after an accident, and preferred friends, a best friend and other friends too, with asking a friend who is playing alone to play, while starting to play with a new friend is taught in Let\'s play together, noticing how a friend feels and fixing a problem together in Being a good friend, and playing with a plan in Play with a plan, and Head Start ELOF Goal P-SE 3 (engages in and maintains positive interactions and relationships with other children), whose 48 to 60 month progression reads "Sustains interactions with other children more often and for increasing periods of time. Demonstrates prosocial behaviors with other children with and without prompting from adults. Likely to show at least some preference for playing with particular children.", in part, since the lesson teaches the prosocial behaviors of its second sentence, kind words, sharing, taking turns, saying sorry, making up and asking a friend who plays alone to play, and the preference its third sentence names, a best friend, the friend you like to play with most, while sustaining interactions more often and for increasing periods of time, these behaviors without prompting from adults, and showing a preference of one\'s own are the child\'s own (EARMARKS E13).'],
     generators: ['p4-keep-sorry', 'p4-keep-likes', 'p4-keep-help', 'p4-keep-invite', 'p4-keep-yesno'],
+  },
+  // Ways to make a number (pass OE, engineer E4, PK4 V.A.7 whole; the lead's outline, engineer E4's words): the same number can be made
+  // in different ways. Six is five and one, four and two, or three and three; seven is five and two, or four and three; eight is five
+  // and three, four and four, or six and two; nine is five and four; ten is five and five, nine and one, or seven and three. Each way is
+  // drawn in green and yellow dots in rows of five, as a ten frame shows it (PartsGroup), apart or put together, and on the child's
+  // fingers, five on one hand and two on the other, every count said in words and every dot there to count. A part of none is not taught,
+  // and no line says a number has only the ways it shows. Nothing is a written sum or a word problem (V.A.9 and V.A.10, joining and
+  // taking away, wait for a later lesson, EARMARKS E13). Head Start's P-MATH 6 is not cited: its goal is addition as adding to and
+  // subtraction as taking away from, and its 48 to 60 month progression solves addition and subtraction problems, which that later lesson
+  // teaches, where this one shows parts and wholes. Chioma and Spencer, new names read against every early-years name by their letters and
+  // their sound, build with blocks of two colors in its painting and its first line. It builds on Show it to ten, which counts out a group
+  // up to ten one thing at a time, the last number telling how many (since pass OE's merge, the lead, at engineer E4's suggestion; Mikey's
+  // answer to Q84), and V.A.3 and V.A.4's six to ten are taught there now (Show it to ten cites them whole). Since pass OE's fix round (fix
+  // engineer FA, R1-L S1 and R1-L2 SCd) it composes four and five too, on line 2 and in its count, which and yes or no banks, as the
+  // composing row asks of pre-K 4, since a child who never had pre-K 3's course would otherwise never put a number to five together.
+  // Line 12, the turn, shows no picture; every other line shows one, and every group of dots a line shows is a count it says.
+  {
+    id: 'ways-to-make',
+    skill: 'Counting',
+    order: 37,
+    requires: ['show-ten'],
+    requiresWhy: 'Ways to make a number counts two groups and the number they make together, up to ten, so it builds on Show it to ten, which counts out a group up to ten one thing at a time, the last number said telling how many.',
+    title: 'Ways to make a number',
+    tagline: 'Six is five and one, or three and three',
+    lesson: {
+      paragraphs: ['A number can be made of two parts. Five green dots and one yellow dot make six dots, and so do four green dots and two yellow dots, and three and three. The same number can be made in different ways.',
+        'Your fingers can show it. Five fingers on one hand and two on the other make seven. Four and three make seven too.',
+        'Eight is five and three, four and four, or six and two. Nine is five and four. Ten is five and five, nine and one, or seven and three. Count all the dots to see how many, and you can find more ways too.',
+        'Try it with blocks of two colors and a grown-up. Make seven one way, then make seven another way, and count all the blocks each time.'],
+      keyIdea: 'Three and three make six, and so do five and one. The same number can be made in different ways.',
+      example: { kind: 'parts', a: 5, b: 1, caption: 'Five and one make six.' },
+      // P239 paints Chioma and Spencer at a low classroom table, each with a tower of big blocks in two colors, the same height and the same
+      // number of blocks, made in different ways, on the line that names them and the blocks, which states no count (docs/ART-REQUESTS.md).
+      // Until it is painted, the line's tower of blocks shows.
+      pictures: [{ serial: 'P239', alt: 'Two small children sitting at a low classroom table, each with a tower of big blocks in red and blue, the two towers the same height, one with more red blocks and the other with more blue blocks, a girl with black hair in bantu knots and dark brown skin in an orange t-shirt, and a boy with light-brown hair in a short side part and fair skin with freckles in a sky-blue zip-up sweater, both smiling', step: 0 }],
+      script: [
+        { say: 'Chioma and Spencer build towers with blocks of two colors. They each make the same number in a different way!', show: { kind: 'icon', name: 'tower' } },
+        // Four and five first (since pass OE's fix round, R1-L S1 and R1-L2 SCd), each a way the count, which and yes or no banks ask.
+        { say: 'Let\'s start small. Three green dots and one yellow dot make four dots, and three and two make five.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 3, b: 1 }, b: { kind: 'parts', a: 3, b: 2 } } },
+        { say: 'Here are five green dots and one yellow dot. Five and one make six. One, two, three, four, five, six.', show: { kind: 'parts', a: 5, b: 1 } },
+        { say: 'Here is another way to make six. Four green dots and two yellow dots make six dots too.', show: { kind: 'parts', a: 4, b: 2 } },
+        { say: 'Three and three make six as well. The same number can be made in different ways.', show: { kind: 'parts', a: 3, b: 3 } },
+        // Fingers, and the same way in dots (since pass OE's fix round, R1-L2 MF6, R1-L S7 and R1-V M2: the line was a turn to hold up fingers
+        // inside a line, with dots where it named fingers). The two hands stand above the dots, at their full size: side by side, at 320
+        // pixels wide, the two hands drew 93 pixels wide in all, too small to count seven fingers (the fix engineer's measure).
+        { say: 'Your fingers can show it too. Five fingers on one hand and two on the other make seven.', show: { kind: 'pair', stack: true, a: { kind: 'fingers', count: 7 }, b: { kind: 'parts', a: 5, b: 2 } } },
+        // The count kind, asked in its bank's own words with its answer after it.
+        { say: 'Here are four green dots, and here are three yellow dots. Tap the group that shows how many dots they make together. Seven dots, since four and three make seven!', show: { kind: 'parts', a: 4, b: 3 } },
+        // The kind that asks which group shows a way to make a number, and the kind that asks for another way.
+        { say: 'Here are eight dots. Which one shows a way to make eight? Five green and three yellow! When we count them all, five and three make eight.', show: { kind: 'pair', stack: true, a: { kind: 'dots', count: 8 }, b: { kind: 'parts', a: 5, b: 3 } } },
+        { say: 'Four and four make eight. Which one shows another way to make eight? Six and two! Count them, and six and two make eight too.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 4, b: 4 }, b: { kind: 'parts', a: 6, b: 2 } } },
+        // The kind that asks for the other group, the whole over the part.
+        // Its answer's parts drawn, five and four (since pass OE's fix round, R1-L S1: the four was never drawn).
+        { say: 'There are nine dots in all, and five of them are in one group. Tap the other group. Four dots, since five and four make nine!', show: { kind: 'pair', stack: true, a: { kind: 'dots', count: 9 }, b: { kind: 'parts', a: 5, b: 4, apart: true } } },
+        { say: 'Ten can be five and five, or nine and one.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 5, b: 5 }, b: { kind: 'parts', a: 9, b: 1 } } },
+        // The yes or no kind, asked both ways.
+        { say: 'Do seven dots and three dots make ten dots? Yes! Do seven dots and three dots make nine dots? No, they make ten dots, not nine dots.', show: { kind: 'parts', a: 7, b: 3, apart: true } },
+        { say: 'Now you try. With a grown-up, make seven with blocks of two colors, then make seven another way. Count all the blocks each time!', show: null },
+        { say: 'Three and three make six, and so do five and one. The same number can be made in different ways.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 3, b: 3 }, b: { kind: 'parts', a: 5, b: 1 } } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.7 (uses objects to represent how sets up to 10 can be composed and decomposed in at least two different compositions.), in part, since the lesson shows four as three and one, five as three and two, six as five and one, four and two, and three and three, seven as five and two and as four and three, eight as five and three, four and four, and six and two, nine as five and four, and ten as five and five, nine and one, and seven and three, in green and yellow dots in rows of five and on the child\'s fingers, puts two groups together and takes a group apart, and asks the child how many dots two groups make together, which group shows a way to make a number, which shows another way, how many dots are in the other group, and yes or no whether two groups make a number, every set up to ten, with a turn of the child\'s own to make seven with blocks of two colors in two different ways with a grown-up, composing and decomposing each shown and asked in at least two different compositions, while the child\'s own use of objects, blocks of two colors with a grown-up, is the child\'s own (EARMARKS E13).'],
+    generators: ['p4-ways-count', 'p4-ways-which', 'p4-ways-another', 'p4-ways-other', 'p4-ways-yesno'],
+  },
+  // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
+  // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
+  // follow, many of them a small number and then teen (the four comes before the ten in fourteen), and the number after fourteen is
+  // fifteen, not fiveteen; after nineteen comes a new word, twenty, and the small numbers come again, twenty-one to twenty-nine; after
+  // twenty-nine comes thirty, not twenty-ten (each from Peter Gould, Hurdles in Acquiring the Number Word Sequence, MERGA 2016, whose
+  // kindergarten counts stopped most often at 12, 29 and 39, the turns this lesson says). The lesson counts to thirty while a friend has
+  // a turn on the slide, has the child count along, down low for the whale and up high for the bee, and models each kind its banks ask in
+  // the bank's own words with the answer in the next sentence: which number comes just after a number, what comes next, which number is
+  // missing, which counting is right and whether we counted right (each mistake its banks deal, a skip, two numbers turned round and the
+  // two forms we do not say, said as what it is on a line, since pass OE's fix round, fix engineer FA, R1-L M5; a number said again is
+  // pre-K 3's, and no pre-K 4 bank deals it). Each dot group a line shows is one dot for each number the line says,
+  // the count it says last, in rows of ten, so twenty and thirty each end a row. Aditi and Fausto, new one-off names read against every
+  // early-years name by their letters and their sound, are at the playground with their teacher near. It builds on no lesson (Mikey's
+  // answer to Q84): it counts one to ten again in its own lines before the teens and the twenties. Line 12, the turn, shows no picture.
+  {
+    id: 'count-to-thirty',
+    skill: 'Counting',
+    order: 34,
+    requiresWhy: 'Count to thirty says the numbers from one to thirty in order from memory, and it counts one to ten again in its own lines before the teens and the twenties, so it needs no lesson first.',
+    title: 'Count to thirty',
+    tagline: 'The teens, the twenties and thirty',
+    lesson: {
+      paragraphs: ['We count from one to ten, and the numbers keep going. Eleven and twelve have names of their own. Thirteen to nineteen are the teen numbers, and many of them say a small number, then teen, like four, teen, fourteen. After fourteen comes fifteen. We do not say fiveteen.',
+        'After nineteen comes a new word, twenty, and then the small numbers come again, twenty-one, twenty-two, up to twenty-nine. After twenty-nine comes thirty. We do not say twenty-ten.',
+        'To find what comes next, listen to the counting and keep going. A counting that skips a number or says two numbers the wrong way round is not right. Count to thirty often, with a grown-up listening.'],
+      keyIdea: 'Start with one, and count to thirty. The numbers keep going, in the same order every time.',
+      example: { kind: 'dots', count: 30, frame: 10, caption: 'Twenty-eight, twenty-nine, thirty.' },
+      // P233 paints the playground on the line that begins the lesson: Fausto sliding down the slide, Aditi at the foot of its ladder counting while she
+      // waits, and their teacher near (docs/ART-REQUESTS.md). Until it is painted, the line's slide shows.
+      pictures: [{ serial: 'P233', alt: 'A boy with shaggy blond hair over his ears and light brown skin in a forest-green t-shirt sliding down a playground slide, a girl with long red-brown hair in a topknot and deep brown skin in a tangerine-orange tunic standing at the foot of the slide\'s ladder, well to one side of the slide\'s end, counting aloud while she waits her turn, and their teacher, a man with short curly gray hair and dark brown skin in a navy sweater vest, standing near', step: 0 }],
+      script: [
+        { say: 'At the playground, Aditi waits for her turn on the slide. She counts to thirty while Fausto slides, and their teacher is near.', show: { kind: 'icon', name: 'slide' } },
+        { say: 'Let\'s count with Aditi, and start with one. One, two, three, four, five, six, seven, eight, nine, ten.', show: { kind: 'dots', count: 10, frame: 10 } },
+        { say: 'After ten come eleven and twelve, two numbers with names of their own.', show: { kind: 'dots', count: 12, frame: 10 } },
+        { say: 'Then come the teen numbers, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen.', show: { kind: 'dots', count: 19, frame: 10 } },
+        // The after kind in its bank's words, with fiveteen said as the form we do not say before a question offers it.
+        { say: 'Listen to fourteen. It says four, then teen, and many teen numbers say a small number, then teen. Which number comes just after fourteen? Fifteen! We say fifteen, and we do not say fiveteen.', show: { kind: 'dots', count: 15, frame: 10 } },
+        { say: 'After nineteen comes a new word, twenty. Then the small numbers come again as we keep counting, twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five. Great counting!', show: { kind: 'dots', count: 25, frame: 10 } },
+        // The next kind, a run heard and then what comes next, with twenty-ten said as the form we do not say.
+        { say: 'Now listen as we keep going, twenty-six, twenty-seven, twenty-eight, twenty-nine. What comes next? Thirty! After twenty-nine we say thirty, and we do not say twenty-ten.', show: { kind: 'dots', count: 30, frame: 10 } },
+        // The whale counts the teens, so each of eleven to nineteen is said on two lines, as every other number is (R1-L S3).
+        { say: 'Count with me in a deep, low voice for the whale. Eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen. What a big voice!', show: { kind: 'pic', name: 'whale' }, voices: [['Eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen.', 'low']] },
+        // The bee counts twenty to thirty, so the twenties are counted on two lines once the whale counts the teens (R1-L S3).
+        { say: 'Now count up high for the little bee. Twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty.', show: { kind: 'pic', name: 'bee' }, voices: [['Twenty, twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, thirty.', 'high']] },
+        // The missing kind: a run of three with one number missing, as the bank says it.
+        { say: 'The fox counts sixteen, seventeen, nineteen, and then he stops. Oops! Which number is missing? Eighteen! The fox skipped it, and that is okay, because we can count again, sixteen, seventeen, eighteen, nineteen.', show: { kind: 'pic', name: 'fox' } },
+        // The which one kind: twenty-ten in place of thirty beside the run said right.
+        { say: 'The owl says twenty-eight, twenty-nine, twenty-ten, and Fausto says twenty-eight, twenty-nine, thirty. Which one counts right? Twenty-eight, twenty-nine, thirty! Twenty-nine comes just before thirty, so Fausto counts right.', show: { kind: 'pic', name: 'owl' } },
+        // The yes or no kind asked both ways, the No two numbers turned round, said as what it is (R1-L M5).
+        { say: 'Listen to us count, ten, eleven, twelve, thirteen. Did we count right? Yes! Each number came in its place, the way we always say them. Then listen to this counting, ten, twelve, eleven, thirteen. Did we count right? No! That counting says twelve before eleven, and eleven comes first.', show: { kind: 'dots', count: 13, frame: 10 } },
+        { say: 'Now you try. Count to thirty for your grown-up, and start with one.', show: null, voices: [['Count to thirty for your grown-up, and start with one.', 'tell', 'turn']] },
+        { say: 'Start with one, and count to thirty. The numbers keep going, in the same order every time.', show: { kind: 'dots', count: 30, frame: 10 } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.1 (rote counts from 1 to 30.), in part, since the lesson says the numbers from one to thirty in order, starting with one, eleven and twelve with names of their own, the teen numbers, twenty and the twenties and thirty, where the counting turns from nineteen to twenty and from twenty-nine to thirty, and fiveteen and twenty-ten as words we do not say, has the child count along with the voice, down low and up high, and asks by ear what comes next after a run, which number comes just after a number, which number is missing from a run, which counting is right and whether a counting was right, while counting aloud from one to thirty from memory, for a grown-up to hear, is the child\'s own talk (EARMARKS E13), and Head Start ELOF Goal P-MATH 1 (knows number names and the count sequence), whose 48 to 60 month progression reads "Says or signs more number words in sequence.", in part, since the lesson teaches the number words in sequence past ten, up to thirty, while saying or signing them is the child\'s own (EARMARKS E13).'],
+    generators: ['p4-thirty-next', 'p4-thirty-after', 'p4-thirty-missing', 'p4-thirty-right', 'p4-thirty-yesno'],
+  },
+  // Pass OE (engineer E2): pre-K 4's V.A.2 of the 2027 recommendations, a quick look up to six. In plain terms: a small group is seen at a
+  // glance, without counting one by one, in a pattern (on a slant, four at the corners and one in the middle, two on top and two on the bottom, three on top and
+  // three on the bottom) or mixed up here and there, and a bigger group is seen as two parts put together, three and three, four and two,
+  // three and two; dots, hearts and kites alike. In practice the group hides under a cover with an eye, as in pre-K 3's Quick look (OE2_GlanceCover
+  // in the screens), and the answers are dots in rows of three, so four, five and six are three and one, three and two, and three and three.
+  // Griffin and Hoku are its two friends. Each group of dots a line shows is the count the line says.
+  {
+    id: 'quick-look-six',
+    skill: 'Counting',
+    order: 35,
+    requires: ['more-and-fewer-5'],
+    requiresWhy: 'Quick look to six sees a group of four, five or six as two parts and puts them together, three and three make six, so it builds on More and fewer, which counts each group up to five, touching each dot once, the last number telling how many.',
+    title: 'Quick look to six',
+    tagline: 'See the parts, see how many',
+    lesson: {
+      paragraphs: ['A quick look shows how many in a small group, without counting one by one, such as two dots on a slant, or three dots on a slant.',
+        'Bigger groups have parts. Three dots and three dots make six, and four hearts and two hearts make six too. Five dots can sit with one at each corner and one in the middle, four at the corners and one in the middle. When dots are mixed up here and there, look for the parts: two here and three there make five. We can see small groups without counting them.',
+        'In practice, the dots hide under a cover. Tap the eye, and the dots show for a moment, then hide again. Then tap the dots that show how many, drawn in rows of three, one dot for each thing you saw. You can play it at home: a grown-up holds up some fingers for a moment, and you say how many.'],
+      keyIdea: 'See the parts, and put them together. Four and two make six. We can see small groups without counting them.',
+      example: { kind: 'dots', count: 5, at: [[0, 0], [2, 0], [1, 1], [0, 2], [2, 2]], box: [3, 3], caption: 'Four at the corners and one in the middle make five.' },
+      // P235 paints Griffin and Hoku's quick look with their teacher, on the line that tells it (docs/ART-REQUESTS.md): the card's plain back
+      // is toward us, so the painting shows no count of its own. Until it is painted, the line's two friends and their teacher show.
+      pictures: [{ serial: 'P235', alt: 'Two small children sitting on a classroom rug in front of their teacher, who holds up a big white card for a moment, the card\'s plain back toward us, a boy with copper hair in a little topknot and fair skin in a cobalt-blue t-shirt and a girl with dark-brown hair in neat cornrows and medium brown skin in a plum-purple dress, both looking at the card with bright, eager faces, their teacher a woman with red hair in a neat bun and light skin in a raspberry cardigan', step: 9 }],
+      script: [
+        { say: 'A quick look shows how many in a small group. Here are two dots on a slant, and three dots on a slant.', show: { kind: 'pair', a: { kind: 'dots', count: 2, at: [[0, 0], [2, 2]], box: [3, 3] }, b: { kind: 'dots', count: 3, at: [[0, 0], [1, 1], [2, 2]], box: [3, 3] } } },
+        { say: 'Bigger groups have parts. Three dots and three dots make six, and four hearts and two hearts make six too!', show: { kind: 'pair', stack: true, a: { kind: 'dots', count: 6, at: [[0.5, 0], [0, 1], [1, 1], [3.5, 0], [3, 1], [4, 1]], box: [5, 2] }, b: { kind: 'spots', thing: 'heart', at: [[0, 0], [1, 0], [0, 1], [1, 1], [4, 0], [4, 1]], box: [5, 2] } } },
+        // The five a die shows, said by its places alone: a line that likened it to a die would be a picture candidate, which may not grow.
+        { say: 'Five dots can sit with one at each corner and one in the middle. Four at the corners and one in the middle make five.', show: { kind: 'dots', count: 5, at: [[0, 0], [2, 0], [1, 1], [0, 2], [2, 2]], box: [3, 3] } },
+        { say: 'Dots can be mixed up, here and there. Look for the parts. Two here and three there make five.', show: { kind: 'dots', count: 5, at: [[0.2, 0.5], [0.9, 1.6], [3, 0.2], [3.9, 0.9], [3.2, 1.8]], box: [5, 3] } },
+        // The cover the banks put over every group, shown working: the line's own four dots hide under it until the eye is tapped.
+        { say: 'Here, the dots hide under a cover. Tap the eye, and take a quick look. The dots show for a moment, and then they hide again.', show: { kind: 'glance', show: { kind: 'dots', count: 4, at: [[0, 0], [2, 0], [0, 2], [2, 2]], box: [3, 3] } } },
+        // The how-many kind of the patterns, in its bank's own words with its answer after it, the group under the cover a line before.
+        { say: 'How many dots did you see? Four! Two on top and two on the bottom make four.', show: { kind: 'dots', count: 4, at: [[0, 0], [2, 0], [0, 2], [2, 2]], box: [3, 3] } },
+        // The kind of here and there.
+        { say: 'Take a quick look at dots here and there. How many dots did you see? Six! Three here and three there make six.', show: { kind: 'dots', count: 6, at: [[0, 0.5], [0.7, 1.4], [1, 0.2], [3.2, 0.4], [4, 1.1], [3.3, 1.9]], box: [5, 3] } },
+        // The kind of two parts with a space between them.
+        { say: 'How many dots did you see in all? Five! Three and two make five.', show: { kind: 'dots', count: 5, at: [[0.5, 0], [0, 1], [1, 1], [4, 0], [4, 1]], box: [5, 2] } },
+        // The kind of things, with the dots it is answered by, drawn in rows of three as the answers are.
+        { say: 'Kites work the same way as dots. How many kites did you see? Four! So tap four dots, one dot for each kite.', show: { kind: 'pair', stack: true, a: { kind: 'spots', thing: 'kite', at: [[0.5, 0], [2.5, 0], [0.5, 2], [2.5, 2]], box: [4, 3] }, b: { kind: 'dots', count: 4, frame: 3 } } },
+        { say: 'Griffin and Hoku are friends. Their teacher holds up a card for a moment, and they take a quick look and say how many dots they saw.', show: { kind: 'row', items: [{ kind: 'pic', name: 'bear' }, { kind: 'icon', name: 'teacher' }, { kind: 'pic', name: 'rabbit' }] } },
+        // The yes or no kind, a friend's quick look checked both ways, each answered in its next sentence, with the reason a wrong tap hears.
+        { say: 'Hoku takes a quick look and says the group has six dots. Is Hoku right? Yes! Then Griffin says the group has five dots. Is Griffin right? No! Yes would mean Griffin is right, but the group does not have five dots. Three on top and three on the bottom make six.', show: { kind: 'dots', count: 6, at: [[0, 0.5], [1, 0.5], [2, 0.5], [0, 1.5], [1, 1.5], [2, 1.5]], box: [3, 3] } },
+        { say: 'Now you try! Ask a grown-up to hold up some fingers for a moment, and say how many you saw.', show: null, voices: [['Ask a grown-up to hold up some fingers for a moment, and say how many you saw.', 'tell', 'turn']] },
+        { say: 'See the parts, and put them together. Four and two make six. We can see small groups without counting them.', show: { kind: 'dots', count: 6, at: [[0, 0], [1, 0], [0, 1], [1, 1], [4, 0], [4, 1]], box: [5, 2] } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.2 (instantly recognizes the quantity of up to 6 objects without counting (subitizes) in organized and random arrangements.), since the lesson shows two to six dots, hearts and kites in patterns, on a slant, one at each corner and one in the middle, two on top and two on the bottom, and three on top and three on the bottom, and mixed up here and there, teaches seeing a bigger group as two parts put together, three and three, four and two, three and two, and asks how many after a quick look of two seconds under a cover the child lifts, so each group is seen at a glance, shown for two seconds at a time, the child answering by tapping the dots with that many, drawn in rows of three, or by yes or no, so it is taught whole, since the outcome names no independence, routine or frequency that would be the child\'s own, and Head Start ELOF Goal P-MATH 2 (recognizes the number of objects in a small set), whose 48 to 60 month progression reads "Quickly recognizes the number of objects in a small set (referred to as "subitizing").", taught whole.'],
+    generators: ['p4-quick-dots', 'p4-quick-mixed', 'p4-quick-parts', 'p4-quick-things', 'p4-quick-yesno'],
+  },
+  // Pass OE (engineer E3): pre-K 4's V.A.6 of the 2027 recommendations (docs/standards/tea-pk4-2027-recommended.txt), a quantity up to
+  // ten shown with fingers, things or drawings. In plain terms: seven is shown three ways, seven blocks, seven fingers on two hands and
+  // seven dots, each five and some more; a group is made one block at a time, counting, and stopping at the number said; and a group of
+  // more can be drawn smaller (Head Start's P-MATH 4 at 48 to 60 months), so the lesson counts four big blocks against five little ones.
+  // One hand holds up one to five; six to ten take two hands, the first all five. Every kind its banks ask is asked and answered on a
+  // line, in the bank's own words, the answer first and the counting after it. Jiro and Marla are new one-off names.
+  {
+    id: 'show-ten',
+    skill: 'Counting',
+    order: 36,
+    requires: ['count-to-3'],
+    requiresWhy: 'Show it to ten counts out a group one thing at a time and stops at the last number said, which tells how many, the counting One, two, three teaches.',
+    title: 'Show it to ten',
+    tagline: 'Fingers, things or drawings',
+    lesson: {
+      paragraphs: ['A number can be shown three ways: with fingers held up, with things such as blocks, or with a drawing such as dots. One hand shows up to five, so six to ten take two hands, five and some more. Seven blocks, seven fingers and seven dots all show seven.',
+        'To make a group of a number, put out one thing at a time and count. When you say the number, stop. The last number you say tells how many.',
+        'Big things take up more room, but a group of little things can have more. Count every group, whatever its size. Ask a child to show a number up to ten with fingers, with blocks, or with dots drawn on paper, then count to check.'],
+      keyIdea: 'We can show a number with fingers, things or drawings.',
+      example: { kind: 'ways', count: 5, caption: 'Five fingers, five blocks and five dots all show five.' },
+      // P237 paints Marla counting blocks into a basket and Jiro drawing dots, on a line of its own that states no count; until it is
+      // painted, the line's block shows.
+      pictures: [{ serial: 'P237', alt: 'A small girl kneeling on a classroom rug and putting big wooden blocks into a basket one at a time, and a small boy beside her drawing dots on a sheet of paper with a crayon, the girl with light-brown hair in a bowl cut and fair skin in a cherry-red cardigan, and the boy with black hair in a side part and light tan skin in a cobalt-blue raglan t-shirt', step: 12 }],
+      script: [
+        { say: 'Let\'s show seven! Which blocks show seven? These blocks, five in a row and two more! Count them with me, one, two, three, four, five, six, seven. The last number we say tells how many.', show: { kind: 'things', name: 'block', count: 7 } },
+        { say: 'Jiro shows seven with his fingers. One hand shows five, so he holds up five and two more on his other hand.', show: { kind: 'fingers', count: 7 } },
+        { say: 'Marla shows seven with a drawing. Which dots show seven? Her dots, five in a row and two more!', show: { kind: 'dots', count: 7 } },
+        // Making a group, as the yes or no's stop question asks: one block at a time, counting, and stopping at the number said.
+        { say: 'To make a group of eight, put out one block at a time and count. One, two, three, four, five, six, seven, eight. We said eight, so we stop.', show: { kind: 'things', name: 'block', count: 8 } },
+        { say: 'Marla is making a group of nine blocks. She counts, one, two, three, four, five, six, seven, eight. Should she stop now? No! She said eight, so she puts out one more block and counts it, nine.', show: { kind: 'things', name: 'block', count: 8 } },
+        // A group of more drawn smaller (P-MATH 4 at 48 to 60 months): four big blocks above five little ones, so only counting tells.
+        { say: 'Which blocks show five? The little blocks! Count them, one, two, three, four, five. The big blocks take up more room, but there are only four.', show: { kind: 'pair', stack: true, a: { kind: 'things', name: 'block', count: 4, look: 'big' }, b: { kind: 'things', name: 'block', count: 5, look: 'little' } } },
+        { say: 'Which hands show nine? These hands! Count the fingers up, one, two, three, four, five, six, seven, eight, nine.', show: { kind: 'fingers', count: 9 } },
+        // The same number shown another way, the one of three that does not show a number, and the yes or no that asks whether a group
+        // shows a number.
+        { say: 'Count them, one, two, three, four fingers. Which blocks show the same number? These four blocks show four too, one, two, three, four!', show: { kind: 'pair', stack: true, a: { kind: 'fingers', count: 4 }, b: { kind: 'things', name: 'block', count: 4 } } },
+        { say: 'Here are six fingers, and here are seven blocks. Which one does not show six? The blocks, since they show seven, not six.', show: { kind: 'pair', stack: true, a: { kind: 'fingers', count: 6 }, b: { kind: 'things', name: 'block', count: 7 } } },
+        { say: 'Jiro wants to show six. Does this show six? Yes! Count the fingers up, one, two, three, four, five, six.', show: { kind: 'fingers', count: 6 } },
+        { say: 'Now you try. Hold up ten fingers, five on each hand.', show: { kind: 'fingers', count: 10 }, voices: [['Hold up ten fingers, five on each hand.', 'tell', 'turn']] },
+        { say: 'Which hands show the same number as yours? These hands! Count the fingers up, one, two, three, four, five, six, seven, eight, nine, ten.', show: { kind: 'fingers', count: 10 } },
+        { say: 'At school, Marla counts blocks into a basket, one at a time, while Jiro draws dots on paper.', show: { kind: 'icon', name: 'block' } },
+        { say: 'Five fingers, five blocks, five dots. We can show a number with fingers, things or drawings.', show: { kind: 'ways', count: 5 } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.6 (represents quantities up to 10 by creating or showing sets using objects, fingers, or drawings.), in part, since the lesson shows sets of one to ten three ways, blocks, big or little, fingers held up, six to ten on two hands, five and some more, and dots drawn, five in a row and some more, each counted one at a time, and creates a set by putting out one block at a time and counting, stopping at the number said, and asks the child which hands, which blocks and which dots show a number heard, which hands show the same number as the child\'s own fingers held up, in a turn of the child\'s own, which group of another kind shows the same number as a group shown, which of two groups does not show a number, whether a group shows a number, and whether a child making a group of blocks should stop now, showing and creating each asked and answered in all three ways, while the child\'s own showing with fingers and making of a set with things or a drawing, for a grown-up to see, are the child\'s own (EARMARKS E13), V.A.3 (counts up to 10 objects with one-to-one correspondence) and V.A.4 (counts up to 10 items and demonstrates cardinality by communicating that the last number indicates how many items are in the set), since every group up to ten is counted one thing at a time and the last number said tells how many, and Head Start ELOF Goal P-MATH 3 (understands the relationship between numbers and quantities), whose 48 to 60 month progression reads "Understands that number words refer to quantity. May point to or move objects while counting objects to 10 and beyond (one-to-one correspondence). Understands that the last number represents how many objects are in a group (cardinality).", in part, since the lesson counts objects to ten, a number word for each group, one block moved at a time, the last number telling how many, while counting objects beyond ten waits (EARMARKS E13).'],
+    generators: ['p4-show-hand', 'p4-show-things', 'p4-show-same', 'p4-show-not', 'p4-show-yesno'],
   },
 ]; }
 
@@ -39829,6 +40252,170 @@ Object.assign(GENERATORS, {
   'c3-free-enterprise': (rng) => ({ type: 'choice', story: 'A girl starts a lemonade stand and keeps what she earns.', prompt: 'What is that freedom called?', choices: shuffle(rng, ['Free enterprise', 'Majority rule', 'A law']), answer: 'Free enterprise', explain: 'Free enterprise means anyone may start a business and keep what they earn.', visual: null, explainVisual: null }),
 });
 
+// ---- Pass OE (engineer E4): parts and wholes, Put together, take apart (pre-K 3) and Ways to make a number (pre-K 4), PK3 and PK4 V.A.7.
+// In plain terms: a group of dots is made of parts. Put two small groups together and they make one bigger group (composing); take a
+// group apart and it makes two small groups (decomposing); and the same number can be made in different ways (six is five and one, four
+// and two, or three and three). Every part has at least one dot: a part of none is not taught (the lessons' choice, said in their
+// comments), so no question offers one, and no line says a number has only the ways it shows. Nothing here is a written sum: no plus or
+// minus sign, no numeral and no word problem (joining and taking away, V.A.9 and V.A.10, are One more and one fewer's at pre-K 3 and a
+// later lesson's at pre-K 4). Every count is said in words and drawn in dots, the first part green and the second yellow (PartsGroup in
+// ui.jsx), so a child can count the parts and the whole. The design follows Clements and Sarama's learning trajectory for composing
+// number (LearningTrajectories.org, 2021): at three to four a child knows a whole is bigger than its parts but may not count it exactly
+// (Inexact Part-Whole Recognizer), so pre-K 3 puts groups up to five together and takes them apart with every dot shown to count; at four
+// to five a child names the parts of a whole or the whole from its parts (Composer to 4, then 5), and number combinations to ten come at
+// five to six (Composer to 10), so pre-K 4 shows six to ten in rows of five, as a ten frame does, and keeps every part on the screen to be
+// counted rather than recalled. The Erikson Institute's Early Math Collaborative (Big Ideas of Early Mathematics, 2014) calls seeing
+// that larger numbers are made of smaller ones a yearlong preschool focus that children will typically not master in it, so both lessons
+// show, count and ask, and leave mastery of the combinations to kindergarten.
+// The number words, zero to ten, by value (OE4_NUM[3] is three); a group is named by its count, never printed as a numeral.
+const OE4_NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const oe4Dots = (n) => `${OE4_NUM[n]} ${n === 1 ? 'dot' : 'dots'}`;
+const oe4Here = (n, colour = '') => `${n === 1 ? 'here is' : 'here are'} ${OE4_NUM[n]} ${colour ? colour + ' ' : ''}${n === 1 ? 'dot' : 'dots'}`;
+const oe4Up = (n) => capFirst(OE4_NUM.slice(1, n + 1).join(', '));
+// Every way to make two to five from two parts of at least one (pre-K 3), and six to ten (pre-K 4), each order its own way to draw.
+const OE4_PAIRS3 = [[1, 1], [2, 1], [1, 2], [3, 1], [1, 3], [2, 2], [4, 1], [1, 4], [3, 2], [2, 3]];
+const OE4_PAIRS4 = [4, 5, 6, 7, 8, 9, 10].flatMap((n) => Array.from({ length: n - 1 }, (_, i) => [i + 1, n - 1 - i]));   // four and five since pass OE's fix round
+const oe4Of = (pairs, n) => pairs.filter(([a, b]) => a + b === n);
+// How often each whole is asked where a group of dots answers how many (the engineer's blind read): a child who taps one group whenever it
+// is shown must not beat chance, and the smallest and the biggest whole can only be wrong from one side, so they are asked less often, and
+// pre-K 4's wrong group is one fewer as often as OE4_FEWER4 says; worked out so every such habit reads about 50 percent and the right
+// group is the bigger one half the time (pre-K 3: two and five once in six each, three and four twice; pre-K 4: four to ten 1, 2, 2, 4,
+// 5, 5, 3, since pass OE's fix round, which added four and five, and six to ten 1, 4, 5, 5, 3 until then): each group of dots is the
+// answer about as often as it is the wrong group, worked out whole by whole (four's wrong group is always five, so three is never shown).
+const OE4_WHOLES3 = [2, 3, 3, 4, 4, 5];
+const OE4_WHOLES4 = [4, 5, 5, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 10, 10, 10];
+const OE4_FEWER4 = { 4: 0, 5: 0.5, 6: 0.5, 7: 0.25, 8: 0.6, 9: 0.4 };
+const oe4Same = ([a, b], [c, d]) => (a === c && b === d) || (a === d && b === c);   // the same two parts, in either order
+// A wrong group of two parts: one dot more (more) or one dot fewer than the right one in one of its parts, never a part of none.
+const oe4OneOff = (rng, [a, b], more) => pick(rng, more ? [[a + 1, b], [a, b + 1]] : [[a - 1, b], [a, b - 1]].filter(([x, y]) => x >= 1 && y >= 1));
+// The other ways each lesson says, for More right answers: pre-K 3's lines 7 and 8 (four and five), pre-K 4's lines 1 to 10.
+const OE4_WAYS3 = { 4: [[3, 1], [2, 2]], 5: [[4, 1], [3, 2]] };
+const OE4_WAYS4 = { 4: [[3, 1]], 5: [[3, 2]], 6: [[5, 1], [4, 2], [3, 3]], 7: [[5, 2], [4, 3]], 8: [[5, 3], [4, 4], [6, 2]], 9: [[5, 4]], 10: [[5, 5], [9, 1], [7, 3]] };   // line 2's four and five since pass OE's fix round
+const oe4Also3 = (n, pair) => (OE4_WAYS3[n] || []).filter((w) => !oe4Same(w, pair)).map(([x, y]) => `${capFirst(oe4Dots(x))} and ${oe4Dots(y)} make ${oe4Dots(n)} too.`);
+const oe4Also4 = (n, pair, also = []) => OE4_WAYS4[n].filter((w) => !oe4Same(w, pair) && !also.some((p) => oe4Same(p, w))).slice(0, 2).map(([x, y]) => `${capFirst(OE4_NUM[x])} and ${OE4_NUM[y]} make ${OE4_NUM[n]} too.`);
+// A two-part picture as a choice (parts:3-1) and its parts back again.
+const oe4Token = ([a, b]) => `parts:${a}-${b}`;
+const oe4PairOf = (t) => String(t).slice(6).split('-').map(Number);
+// The yes or no rows, each way to make a number asked both ways, weighted (since pass OE's fix round, fix engineer FA, R1-C 3): a child who
+// heard only the number asked ("make two dots?") had been right 65 to 69 percent of the time at pre-K 3, since two was always Yes, and 60
+// to 62 at pre-K 4. So each row is dealt a number of times (OE4_YN3 and OE4_YN4, by whole: Yes, then No asked as one more, then No asked
+// as one fewer, each a count of rows for each way to make that whole), worked out so every way is Yes as often as No and every number
+// asked is Yes as often as No; among the many such weightings, the one that read nearest chance in every kind of round as built was kept
+// (the fix engineer's search, each weighting read through the module's own rounds as built, the other banks' too, since the rows share
+// their keys with them: pre-K 3 40.5 alone and 53.0 to 53.8 in rounds, its count, apart and another banks' bigger group 45.2 to 54.8;
+// pre-K 4, now with four and five, 48.6 alone and 37.8 to 49.5 in rounds). The rules test's E4 block holds the habit, with the old rows planted.
+const OE4_YN3 = { 2: [6, 6, 0], 3: [6, 3, 3], 4: [10, 8, 2], 5: [6, 0, 6] };
+const OE4_YN4 = { 4: [4, 4, 0], 5: [8, 5, 3], 6: [4, 0, 4], 7: [7, 7, 0], 8: [14, 8, 6], 9: [16, 9, 7], 10: [8, 0, 8] };
+const oe4YesNoRows = (pairs, table) => pairs.flatMap(([a, b]) => { const n = a + b; const [y, up, down] = table[n] || [0, 0, 0];
+  return [...Array(y).fill([a, b, n, 'Yes']), ...Array(up).fill([a, b, n + 1, 'No']), ...Array(down).fill([a, b, n - 1, 'No'])]; });
+const OE4_YESNO3 = oe4YesNoRows(OE4_PAIRS3, OE4_YN3);
+const OE4_YESNO4 = oe4YesNoRows(OE4_PAIRS4, OE4_YN4);
+Object.assign(GENERATORS, {
+  // Put together, take apart (pre-K 3): two small groups shown apart, put together, and the group that shows how many there are now. The
+  // wrong group has one dot more or one fewer, chosen so the right group is the bigger one half the time (five's wrong group is four, two's
+  // is three, and three's and four's go either way), so its look never answers it.
+  'p3-put-count': (rng) => { const n = pick(rng, OE4_WHOLES3); const [a, b] = pick(rng, oe4Of(OE4_PAIRS3, n)); const k = n === 5 ? 4 : n === 2 ? 3 : rng() < 0.5 ? n - 1 : n + 1;
+    const answer = `dots:${n}`; const choices = shuffle(rng, [answer, `dots:${k}`]);
+    return { type: 'choice', story: `${capFirst(oe4Here(a))}, and ${oe4Here(b)}. We put them together.`, prompt: 'Tap the group that shows how many dots there are now.', choices, answer,
+      explain: `${capFirst(oe4Dots(a))} and ${oe4Dots(b)} make ${oe4Dots(n)}. ${oe4Up(n)}.`, visual: { kind: 'parts', a, b, apart: true }, explainVisual: { kind: 'parts', a, b },
+      whyNot: { [`dots:${k}`]: { name: capFirst(oe4Dots(k)), why: `${k === 1 ? 'is' : 'are'} not how many there are now, and ${oe4Dots(a)} and ${oe4Dots(b)} make ${oe4Dots(n)}.` } },
+      alsoRight: oe4Also3(n, [a, b]), aboutWords: [`parts ${a} ${b}`] }; },
+  // Put together, take apart (pre-K 3): a group of two to five dots, and which two small groups make it; the wrong two groups make one dot
+  // more or one fewer, a dot added to or taken from one of the right groups, the right ones the bigger half the time.
+  'p3-put-apart': (rng) => { const n = pick(rng, OE4_WHOLES3); const pair = pick(rng, oe4Of(OE4_PAIRS3, n)); const more = n === 5 ? false : n === 2 ? true : rng() < 0.5;
+    const off = oe4OneOff(rng, pair, more); const answer = oe4Token(pair); const choices = shuffle(rng, [answer, oe4Token(off)]); const [a, b] = pair;
+    return { type: 'choice', story: `Here are ${oe4Dots(n)}.`, prompt: `Which two small groups make ${oe4Dots(n)}?`, choices, answer,
+      explain: `${capFirst(oe4Dots(a))} and ${oe4Dots(b)} make ${oe4Dots(n)}. ${oe4Up(n)}.`, visual: { kind: 'dots', count: n }, explainVisual: { kind: 'parts', a, b },
+      whyNot: { [oe4Token(off)]: { name: `${capFirst(oe4Dots(off[0]))} and ${oe4Dots(off[1])}`, why: `make ${oe4Dots(off[0] + off[1])}, not ${oe4Dots(n)}.` } },
+      alsoRight: oe4Also3(n, pair), aboutWords: [`parts ${a} ${b}`] }; },
+  // Put together, take apart (pre-K 3): one way to make four or five said, and which two small groups make it too, the other way the
+  // lesson says (four is three and one, or two and two; five is four and one, or three and two). The wrong two groups make five's one
+  // fewer and four's nearly always one more (one fewer once in fifty), and five's three and two stand beside two and two, so two and two,
+  // four's other way, is a wrong choice as often as a child who taps it every time needs to stay at chance. Four has fewer ways than five
+  // to be keyed, so a round that has asked about some ways finds five's more often: four is asked eleven times in twenty, its named way
+  // two and two half the time, worked out so the right groups are the bigger ones 45 to 55 percent of the time alone, in first and later
+  // rounds, triple doses and Quick Reviews (the engineer's blind read).
+  'p3-put-another': (rng) => { const n = rng() < 0.55 ? 4 : 5; const named = n === 4 ? (rng() < 0.5 ? [2, 2] : pick(rng, [[3, 1], [1, 3]])) : pick(rng, oe4Of(OE4_PAIRS3, n)); const pair = pick(rng, oe4Of(OE4_PAIRS3, n).filter((p) => !oe4Same(p, named)));
+    const off = n === 5 && pair.includes(2) ? [2, 2] : oe4OneOff(rng, pair, n === 4 && rng() >= 0.02); const answer = oe4Token(pair); const choices = shuffle(rng, [answer, oe4Token(off)]); const [a, b] = named; const [c, d] = pair;
+    return { type: 'choice', story: `${capFirst(oe4Dots(a))} and ${oe4Dots(b)} make ${oe4Dots(n)}.`, prompt: `Which two small groups make ${oe4Dots(n)} too?`, choices, answer,
+      explain: `${capFirst(oe4Dots(c))} and ${oe4Dots(d)} make ${oe4Dots(n)} too. ${oe4Up(n)}.`, visual: { kind: 'parts', a, b }, explainVisual: { kind: 'parts', a: c, b: d },
+      whyNot: { [oe4Token(off)]: { name: `${capFirst(oe4Dots(off[0]))} and ${oe4Dots(off[1])}`, why: `make ${oe4Dots(off[0] + off[1])}, not ${oe4Dots(n)}.` } },
+      alsoRight: [], aboutWords: [`parts ${c} ${d}`] }; },
+  // Put together, take apart (pre-K 3): what was done, said and shown before over after, two small groups that became one bigger group, or
+  // one group that became two small groups.
+  'p3-put-did': (rng) => { const [a, b] = pick(rng, OE4_PAIRS3); const n = a + b; const together = rng() < 0.5; const put = 'We put them together'; const apart = 'We took them apart';
+    const joined = { kind: 'parts', a, b }; const split = { kind: 'parts', a, b, apart: true }; const answer = together ? put : apart; const wrong = together ? apart : put;
+    return { type: 'choice', story: together ? `There were two small groups, ${oe4Dots(a)} and ${oe4Dots(b)}. Now there are ${oe4Dots(n)} in one group.` : `There were ${oe4Dots(n)} in one group. Now there are two small groups, ${oe4Dots(a)} and ${oe4Dots(b)}.`,
+      prompt: 'Did we put them together, or take them apart?', choices: shuffle(rng, [put, apart]), answer,
+      explain: together ? `We put them together. ${capFirst(oe4Dots(a))} and ${oe4Dots(b)} make ${oe4Dots(n)} in one bigger group.` : `We took them apart, so now there are two small groups, ${oe4Dots(a)} and ${oe4Dots(b)}.`,
+      visual: { kind: 'pair', stack: true, a: together ? split : joined, b: together ? joined : split }, explainVisual: null,
+      whyNot: { [wrong]: { name: together ? 'Taking them apart' : 'Putting them together', why: together ? 'would make two small groups, and now there is one bigger group.' : 'would make one bigger group, and now there are two small groups.' } },   // named so the reason is a sentence, since pass OE's fix round (R1-L M4: "We took them apart would make ...")
+      alsoRight: [], aboutWords: [`parts ${a} ${b}`] }; },
+  // Put together, take apart (pre-K 3): yes or no, do these two small groups make this many, each way asked both ways (OE4_YESNO3).
+  'p3-put-yesno': (rng) => { const [a, b, k, answer] = pick(rng, OE4_YESNO3); const n = a + b; const wrong = answer === 'Yes' ? 'No' : 'Yes';
+    return { type: 'choice', story: null, prompt: `Do ${oe4Dots(a)} and ${oe4Dots(b)} make ${oe4Dots(k)}?`, choices: yesNo(rng), answer,
+      explain: answer === 'Yes' ? `Yes. ${capFirst(oe4Dots(a))} and ${oe4Dots(b)} make ${oe4Dots(n)}. ${oe4Up(n)}.` : `No. ${capFirst(oe4Dots(a))} and ${oe4Dots(b)} make ${oe4Dots(n)}, not ${oe4Dots(k)}.`,
+      visual: { kind: 'parts', a, b, apart: true }, explainVisual: null,
+      whyNot: { [wrong]: { name: wrong, why: answer === 'Yes' ? `would mean they do not make ${oe4Dots(n)}, but they do.` : `would mean they make ${oe4Dots(k)}, but they make ${oe4Dots(n)}.` } },
+      alsoRight: [], aboutWords: [`parts ${a} ${b}`] }; },
+  // Ways to make a number (pre-K 4): green dots and yellow dots shown in one group in rows of five, each part in its own color, and the group
+  // that shows how many they make together (shown put together, not apart, so Check answer stays above a 375 by 667 phone's fold for a
+  // child: apart, nine and one took three rows of dots and Check answer ended at 707 and 715, the engineer's fold read). The wrong
+  // group has one dot more or one fewer: ten's is nine, and six to nine's one fewer three times in eight, so the right group is the bigger
+  // one half the time and its look never answers it.
+  'p4-ways-count': (rng) => { const n = pick(rng, OE4_WHOLES4); const [a, b] = pick(rng, oe4Of(OE4_PAIRS4, n)); const k = n === 10 ? 9 : rng() < OE4_FEWER4[n] ? n - 1 : n + 1;
+    const answer = `dots:${n}`; const choices = shuffle(rng, [answer, `dots:${k}`]);
+    return { type: 'choice', story: `${capFirst(oe4Here(a, 'green'))}, and ${oe4Here(b, 'yellow')}.`, prompt: 'Tap the group that shows how many dots they make together.', choices, answer,
+      explain: `${capFirst(OE4_NUM[a])} and ${OE4_NUM[b]} make ${OE4_NUM[n]}. ${oe4Up(n)}.`, visual: { kind: 'parts', a, b }, explainVisual: { kind: 'parts', a, b },
+      whyNot: { [`dots:${k}`]: { name: capFirst(oe4Dots(k)), why: `are not how many they make together, and ${OE4_NUM[a]} and ${OE4_NUM[b]} make ${OE4_NUM[n]}.` } },
+      alsoRight: oe4Also4(n, [a, b]), aboutWords: [`ways ${a} ${b}`] }; },
+  // Ways to make a number (pre-K 4): a group of four to ten dots (four and five since pass OE's fix round), and which two-part group shows a
+  // way to make it; the wrong one is one dot off in one part, the right one the bigger half the time (the wrong one is one fewer five times
+  // in twelve, and always for ten). Its tiles draw their parts apart (partsApart, since pass OE's fix round, R1-L2 SCi and R1-C 4): put
+  // together in rows of five, the right tile had the outline of the group shown, and a child who matched where its bottom row ends was
+  // right every time without seeing the parts.
+  'p4-ways-which': (rng) => { const n = pick(rng, [4, 5, 6, 7, 8, 9, 10]); const pair = pick(rng, oe4Of(OE4_PAIRS4, n)); const off = oe4OneOff(rng, pair, n === 10 ? false : rng() >= 5 / 12);
+    const answer = oe4Token(pair); const choices = shuffle(rng, [answer, oe4Token(off)]); const [a, b] = pair;
+    return { type: 'choice', story: `Here are ${oe4Dots(n)}.`, prompt: `Which one shows a way to make ${OE4_NUM[n]}?`, choices, answer, partsApart: true,
+      explain: `${capFirst(OE4_NUM[a])} green and ${OE4_NUM[b]} yellow. ${capFirst(OE4_NUM[a])} and ${OE4_NUM[b]} make ${OE4_NUM[n]}.`, visual: { kind: 'dots', count: n }, explainVisual: { kind: 'parts', a, b },
+      whyNot: { [oe4Token(off)]: { name: `${capFirst(OE4_NUM[off[0]])} and ${OE4_NUM[off[1]]}`, why: `make ${OE4_NUM[off[0] + off[1]]}, not ${OE4_NUM[n]}.` } },
+      alsoRight: oe4Also4(n, pair), aboutWords: [`ways ${a} ${b}`] }; },
+  // Ways to make a number (pre-K 4): one way to make six to ten said and shown, and which group shows another way; the wrong one is one dot
+  // off in one part of another way, the right one the bigger half the time. Since pass OE's fix round (fix engineer FA, R1-L S2) the wrong
+  // one repeats no part of the way shown, as the right one never does (another way to make a number shares no part with it): a child who
+  // tapped the choice repeating no part had been right 68.5 percent of the time. So the right way is one that has such a wrong choice one
+  // dot off (five and three's four and four has none: five, four and three all touch it), and its tiles draw their parts apart, as the
+  // which bank's do (R1-L2 SCi).
+  'p4-ways-another': (rng) => { const n = pick(rng, [6, 7, 8, 9, 10]); const named = pick(rng, oe4Of(OE4_PAIRS4, n)); const fresh = (p) => p[0] >= 1 && p[1] >= 1 && p[0] + p[1] <= 10 && !p.some((x) => named.includes(x));
+    const offsOf = (p, more) => (more ? [[p[0] + 1, p[1]], [p[0], p[1] + 1]] : [[p[0] - 1, p[1]], [p[0], p[1] - 1]]).filter(fresh);
+    // Six said as two and four has no way one dot fewer that repeats neither part (one and five, three and three, five and one each touch it),
+    // so there the wrong one is one dot more; every other way said has one each way.
+    const ways = oe4Of(OE4_PAIRS4, n).filter((p) => !oe4Same(p, named)); let more = n === 10 ? false : rng() >= 0.375; if (!ways.some((p) => offsOf(p, more).length)) more = !more;
+    const pair = pick(rng, ways.filter((p) => offsOf(p, more).length)); const off = pick(rng, offsOf(pair, more)); const answer = oe4Token(pair); const choices = shuffle(rng, [answer, oe4Token(off)]); const [a, b] = named; const [c, d] = pair;
+    return { type: 'choice', story: `${capFirst(OE4_NUM[a])} and ${OE4_NUM[b]} make ${OE4_NUM[n]}.`, prompt: `Which one shows another way to make ${OE4_NUM[n]}?`, choices, answer, partsApart: true,
+      explain: `${capFirst(OE4_NUM[c])} and ${OE4_NUM[d]} make ${OE4_NUM[n]} too. The same number can be made in different ways.`, visual: { kind: 'parts', a, b }, explainVisual: { kind: 'parts', a: c, b: d },
+      whyNot: { [oe4Token(off)]: { name: `${capFirst(OE4_NUM[off[0]])} and ${OE4_NUM[off[1]]}`, why: `make ${OE4_NUM[off[0] + off[1]]}, not ${OE4_NUM[n]}.` } },
+      alsoRight: oe4Also4(n, pair, [named]), aboutWords: [`ways ${a} ${b}`, `ways ${c} ${d}`] }; },
+  // Ways to make a number (pre-K 4): how many dots in all, and how many in one group, the whole over the part, and the other group; the
+  // wrong group has one dot more or one fewer than the right one, the right one the bigger about half the time (one is never bigger). Ten's
+  // wrong group is always one fewer, so its reason never says a number past ten, and ten's other group is never one. The two groups shown
+  // draw their dots at the answers' size (28), so Check answer stays above a 375 by 667 phone's fold for a child (at the counting size,
+  // 34, it ended at 676 and 684, the engineer's fold read).
+  'p4-ways-other': (rng) => { const n = pick(rng, [6, 7, 8, 9, 10]); const [a, b] = pick(rng, oe4Of(OE4_PAIRS4, n).filter(([, y]) => n < 10 || y >= 2)); const k = n === 10 ? b - 1 : b === 1 ? 2 : rng() < 0.5 ? b - 1 : b + 1;
+    const answer = `dots:${b}`; const choices = shuffle(rng, [answer, `dots:${k}`]);
+    return { type: 'choice', story: `There are ${oe4Dots(n)} in all, and ${OE4_NUM[a]} of them ${a === 1 ? 'is' : 'are'} in one group.`, prompt: 'Tap the other group.', choices, answer,
+      explain: `${capFirst(oe4Dots(b))}. ${capFirst(OE4_NUM[a])} and ${OE4_NUM[b]} make ${OE4_NUM[n]}. ${oe4Up(n)}.`, visual: { kind: 'pair', stack: true, a: { kind: 'dots', count: n, size: 28 }, b: { kind: 'dots', count: a, size: 28 } }, explainVisual: { kind: 'parts', a, b },   // counted all the way, as the count bank's is, since pass OE's fix round (R1-L2 MF5)
+      whyNot: { [`dots:${k}`]: { name: capFirst(oe4Dots(k)), why: `and ${OE4_NUM[a]} make ${OE4_NUM[a + k]}, not ${OE4_NUM[n]}.` } },
+      alsoRight: [], aboutWords: [`ways ${a} ${b}`] }; },
+  // Ways to make a number (pre-K 4): yes or no, do these two groups make this many, each way asked both ways (OE4_YESNO4).
+  'p4-ways-yesno': (rng) => { const [a, b, k, answer] = pick(rng, OE4_YESNO4); const n = a + b; const wrong = answer === 'Yes' ? 'No' : 'Yes';
+    return { type: 'choice', story: null, prompt: `Do ${oe4Dots(a)} and ${oe4Dots(b)} make ${oe4Dots(k)}?`, choices: yesNo(rng), answer,
+      explain: answer === 'Yes' ? `Yes. ${capFirst(oe4Dots(a))} and ${oe4Dots(b)} make ${oe4Dots(n)}.` : `No. ${capFirst(oe4Dots(a))} and ${oe4Dots(b)} make ${oe4Dots(n)}, not ${oe4Dots(k)}.`,
+      visual: { kind: 'parts', a, b, apart: true }, explainVisual: null,
+      whyNot: { [wrong]: { name: wrong, why: answer === 'Yes' ? `would mean they do not make ${oe4Dots(n)}, but they do.` : `would mean they make ${oe4Dots(k)}, but they make ${oe4Dots(n)}.` } },
+      alsoRight: [], aboutWords: [`ways ${a} ${b}`] }; },
+});
+
 // ---- Grade 6 world cultures, grade 7 Texas history and grade 9 world geography generators.
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
 const CONTINENTS7 = ['Africa', 'Antarctica', 'Asia', 'Australia', 'Europe', 'North America', 'South America'];
@@ -45072,6 +45659,480 @@ Object.assign(GENERATORS, {
   'p4-learn-yesno': (rng) => yesNoRowQuestion(rng, pick(rng, LEARN4_YESNO)),
 });
 
+// ---- Pass OE (engineer E1): the banks of pre-K 3's Count to ten and pre-K 4's Count to thirty (PK3 V.A.1, rote counts from 1 to 10,
+// and PK4 V.A.1, rote counts from 1 to 30, with Head Start's P-MATH 1). In plain terms: counting by rote is saying the number words in
+// order from memory, each its own word, starting with one, so every question here is heard, never a set of things to count: the voice
+// says a number or a run of numbers and the child taps the number or the counting it asks for. Each number answer is a heard choice
+// (heardChoices: the button prints Tap to hear beside a speaker and says its number when tapped), and each run prints Listen to the
+// counting while the voice can speak, so nothing printed can be matched to an answer (RULES-AUDIT section 5's row on a counting
+// question). Every wrong number a question offers is one the question did not say, never one the run said, since a child who tapped the
+// number not heard would otherwise be right every time (the engineer's design; the rules test's Pass OE, engineer E1 block reads the
+// habit). At pre-K 4 the wrong number is the one before the number asked about or the one two after it, about equally, so neither the
+// smaller nor the bigger number answers a bank. At pre-K 3, since pass OE's fix round (fix engineer FA, R1-L2 SCa), every run is heard
+// from one, as a reciter says it, so every number before the answer is heard and the wrong number is always after it: the smaller of the
+// two numbers is always right there, a bound the lesson's shape sets, since telling which of two number words comes first is the
+// counting order the lesson teaches (the rules test's block names the bound and its reason). Each question's key (aboutWords) is the number its explanation
+// says, so a round asks about one number once while it can. The facts the lines and reasons say rest on the sources the pass OE report
+// names: P-MATH 1 itself (each counting word its own word, starting with one); Clements and Sarama's counting trajectory (the reciter,
+// who counts with separate words, at about two and three, and to ten at about three); the stable-order principle (Ian Thompson, The
+// principal counting principles: the list of words is said in a repeatable order); and for pre-K 4's teens and twenties Peter Gould,
+// Hurdles in Acquiring the Number Word Sequence (MERGA, 2016): the four comes before the ten in fourteen, the number between fourteen
+// and sixteen is not fiveteen, twenty follows nineteen, the twenties say one to nine again, and twenty-ten is an incorrect construct.
+const OE1_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen',
+  'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one', 'twenty-two', 'twenty-three', 'twenty-four', 'twenty-five', 'twenty-six', 'twenty-seven',
+  'twenty-eight', 'twenty-nine', 'thirty'];
+// The two forms we do not say, each a real slip Gould (2016) names, each said in Count to thirty's lines as the form we do not say before
+// a question offers it (section 5's grammar row: a wrong form a question offers is said in the lesson first): fiveteen where fifteen
+// comes, after fourteen, and twenty-ten where thirty comes, after twenty-nine.
+const OE1_NOT_SAID = { 15: 'fiveteen', 30: 'twenty-ten' };
+const oe1Word = (n) => OE1_WORDS[n];
+const oe1Cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+const oe1Num = (n) => oe1Cap(OE1_WORDS[n]);
+// A run as the voice says it, its words in order: "Three, four, six." A word in a run is a number or a form we do not say.
+const oe1Run = (words) => `${oe1Cap(words.join(', '))}.`;
+const oe1Range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const OE1_TAP = 'Tap to hear each number.';
+// A wrong number that would leave the answer the one choice sounding like the question: the answer's words (twenty-one is twenty and one)
+// share a word with the numbers the question says while the wrong number's share none, so a child who tapped the choice that repeats a
+// word heard would be right (section 6's row on a question's own words: Which number comes after twenty? with twenty-one beside nineteen,
+// and Eighteen, nineteen, twenty-one with twenty beside seventeen, which the rules test's echo check found in the engineer's first draw).
+// One is left out, as the check leaves it out.
+const oe1Parts = (n) => OE1_WORDS[n].split('-').filter((p) => p.length >= 3 && p !== 'one');
+const oe1Echoes = (a, w, heard) => { const said = new Set(heard.flatMap(oe1Parts)); return oe1Parts(a).some((p) => said.has(p)) && !oe1Parts(w).some((p) => said.has(p)); };
+// The number just after n, asked alone (Which number comes just after twenty-two?, pre-K 4; "just after", since pass OE's fix round, fix
+// engineer FA, R1-L S4, as eight comes after six too): the answer, and one wrong number the question never says, the one before n or the
+// one two after it (an after that skips one), each about half the time where both are in the lesson's numbers (1 to top). At pre-K 4's two
+// turns the wrong choice is the form we do not say half the time, fiveteen after fourteen and twenty-ten after twenty-nine. Its explanation
+// counts its way there from two before n (R1-L2 MF7: "After twenty-two comes twenty-three." had restated the answer).
+const oe1After = (rng, n, top) => { const a = n + 1; const opts = [n - 1, n + 2].filter((x) => x >= 1 && x <= top && !oe1Echoes(a, x, [n])); const odd = OE1_NOT_SAID[a];
+  const w = odd && rng() < 0.5 ? odd : pick(rng, opts); const W = typeof w === 'string' ? oe1Cap(w) : oe1Num(w); const A = oe1Num(a);
+  const why = typeof w === 'string' ? `is not a number we say. After ${oe1Word(n)} comes ${oe1Word(a)}.` : w < n ? `comes before ${oe1Word(n)}, not after it.` : `comes after ${oe1Word(a)}, so it skips ${oe1Word(a)}.`;
+  const explain = `${A}. ${oe1Run(oe1Range(n - 2, a).map(oe1Word))} After ${oe1Word(n)} comes ${oe1Word(a)}.`;
+  return { type: 'choice', story: null, prompt: `Which number comes just after ${oe1Word(n)}?`, printed: `${OE1_TAP} Which number comes just after the number you hear?`, choices: shuffle(rng, [A, W]), answer: A, heardChoices: true,
+    explain, visual: null, explainVisual: null, whyNot: { [W]: { name: W, why } }, alsoRight: [], aboutWords: [`thirty ${a}`] }; };
+// What comes next after a run heard from one (pre-K 3, since pass OE's fix round, fix engineer FA, R1-L2 SCa: a three-year-old reciter says
+// the numbers from one, and finding the number just after another by counting up from one is the Counter (10) level, about four to five):
+// "Listen. One, two, three, four, five, six. What comes next?" The wrong number skips the answer (the one two after the run's last), since
+// every number before the answer is heard. How often each run is heard (OE1_NEXT3_WEIGHTS, the last number heard, two to eight) is
+// tapered at its ends and longer runs come more often, so every number is the answer about as often as it is the wrong choice: a child who
+// always taps one number is right 52 to 56 percent of the time, and one who taps the number most often right less than half (the fix
+// engineer's search, read in rounds as built).
+const OE1_NEXT3_WEIGHTS = { 2: 1, 3: 2, 4: 3, 5: 4, 6: 4, 7: 5, 8: 6 };
+const oe1Next3 = (rng) => { const n = pick(rng, Object.entries(OE1_NEXT3_WEIGHTS).flatMap(([k, w]) => Array(w).fill(Number(k)))); const a = n + 1; const w = n + 2; const heard = oe1Range(1, n); const W = oe1Num(w); const A = oe1Num(a);
+  return { type: 'choice', story: `Listen. ${oe1Run(heard.map(oe1Word))}`, printedStory: 'Listen to the counting.', prompt: 'What comes next?', printed: `${OE1_TAP} What comes next?`, choices: shuffle(rng, [A, W]), answer: A, heardChoices: true,
+    explain: `${A}. ${oe1Run([...heard, a].map(oe1Word))} After ${oe1Word(n)} comes ${oe1Word(a)}.`, visual: null, explainVisual: null, whyNot: { [W]: { name: W, why: `skips ${oe1Word(a)}, so it is not next.` } }, alsoRight: [], aboutWords: [`ten ${a}`] }; };
+// A number missing from a run of three the voice says (Three, four, six.): the gap is after the run's first number or before its last, and
+// the wrong number is the one just before the run or just after it, which the run never says either. Only a question whose mirror the
+// bank also asks is kept (the wrong number of one the answer of another, whose wrong number is the first's answer: five missing beside
+// two, and two missing beside five), so every number is the answer as often as it is the wrong choice, and the smaller number is the
+// answer half the time: a child who learned which numbers are most often right, or who always tapped the smaller or the bigger, would
+// be right half the time (the engineer's first draw, every window and either wrong number, read 62.5 percent for a child who heard only
+// the question in later rounds, since one and ten were never missing).
+const oe1MissingRows = (lo, top) => { const rows = []; for (let g = lo + 1; g <= top - 1; g++) { const shapes = []; if (g - 2 >= lo) shapes.push([g - 2, g - 1, g + 1]); if (g + 2 <= top) shapes.push([g - 1, g + 1, g + 2]);
+  for (const h of shapes) for (const w of [h[0] - 1, h[2] + 1]) if (w >= lo && w <= top && !oe1Echoes(g, w, h)) rows.push([g, h, w]); }
+  // A wrong number whose ten-word the run never says (nineteen beside twenty, twenty-one and twenty-three) would sound out of place
+  // beside the answer, which always shares a ten-word with the run, so it is not offered (the engineer's second draw: a child who tapped
+  // the number that sounds like the run read 56.3 percent).
+  const tenWord = (v) => (v >= 30 ? 3 : v >= 20 ? 2 : v >= 13 ? 1 : 0); const fits = rows.filter(([, h, w]) => h.some((x) => tenWord(x) === tenWord(w)));
+  return fits.filter(([g, , w]) => fits.some(([g2, , w2]) => g2 === w && w2 === g)); };
+// Pre-K 3's rows, since pass OE's fix round (fix engineer FA, R1-L2 SCa): a run heard from one, as a reciter says it, to its last number m,
+// with one number g missing inside it, and the wrong number the one just after the run, which the run never says (no number before one
+// can be offered): [g, the run's last number, how often]. The answer is always smaller than the wrong number, so a number near two is only
+// ever an answer and one near ten only ever wrong; how often each row is asked was worked out (the fix engineer's search over every run
+// of four to nine numbers from one, read in rounds as built) so a child who always taps one number, or the number most often right, is
+// right 55 to 57 percent of the time, the least this shape allows: the answer is two places or more below the wrong number, so two and
+// three can only be answers and nine and ten only wrong (the rules test's block names the bound and its reason); the smaller number is
+// always the answer, the bound the after bank's comment above gives.
+const OE1_MISSING3_ROWS = [[3, 4, 7], [2, 5, 1], [3, 5, 1], [4, 5, 4], [2, 6, 5], [3, 6, 1], [5, 6, 2], [5, 7, 12], [6, 7, 9], [2, 8, 3], [5, 8, 1], [6, 8, 2], [7, 8, 10], [4, 9, 5], [5, 9, 1], [6, 9, 3], [7, 9, 8], [8, 9, 21]]
+  .flatMap(([g, m, k]) => Array(k).fill([g, oe1Range(1, m).filter((x) => x !== g), m + 1]));
+const OE1_MISSING_ROWS = { 3: OE1_MISSING3_ROWS, 4: oe1MissingRows(8, 30) };
+const oe1Missing = (rng, age) => { const [g, heard, w] = pick(rng, OE1_MISSING_ROWS[age]); const G = oe1Num(g); const W = oe1Num(w);
+  const why = w < g ? `comes before ${oe1Word(heard[0])}, so it is not the one missing.` : `comes after ${oe1Word(heard[heard.length - 1])}, so it is not the one missing.`;
+  return { type: 'choice', story: `Listen. ${oe1Run(heard.map(oe1Word))}`, printedStory: 'Listen to the counting.', prompt: 'Which number is missing?', printed: `${OE1_TAP} Which number is missing?`,
+    choices: shuffle(rng, [G, W]), answer: G, heardChoices: true, explain: `${G}. ${oe1Run(oe1Range(heard[0], heard[heard.length - 1]).map(oe1Word))} ${G} was missing.`, visual: null, explainVisual: null,
+    whyNot: { [W]: { name: W, why } }, alsoRight: [], aboutWords: [`${age === 3 ? 'ten' : 'thirty'} ${g}`] }; };
+// A run said wrong, what is wrong with it, and the run said right that it should have been: a number skipped, two numbers said in the
+// wrong order, a number said again, or, where the run reaches fifteen or thirty at pre-K 4, the form we do not say in its place. Never its
+// first number, so a run still starts where the right one does. Each mistake a bank deals at an age is said on a line of that age's lesson
+// (since pass OE's fix round, fix engineer FA, R1-L M5 and R1-L2 MF3; the rules test's block reads it): pre-K 3's lines skip a number, turn
+// two round and say one again; pre-K 4's lines skip a number, turn two round and say the two forms we do not say, so no pre-K 4 bank deals
+// a number said again. A pre-K 4 skip keeps counting one number past the run's end (ten, eleven, thirteen, fourteen, for ten to
+// thirteen), so the counting said wrong is as long as the one said right: with a number said again gone from pre-K 4, a skip alone made
+// the wrong counting the shorter, and a child who tapped the longer one would have been right three times in four. So that a run ending
+// on the smaller number is not right either (round two's Fable read: 60 percent, every skip ending one past the right run's end and only
+// a swap of the last two ending lower), pre-K 4 deals the swap of the last two numbers as often as all its skips together.
+const oe1Wrong = (rng, run, age = 3) => { const top = age === 3 ? 10 : 30; const last = run[run.length - 1]; const ways = [];
+  for (let i = 1; i < run.length - 1; i++) { if (age === 3 || last < top) ways.push(['skip', i]); ways.push(['swap', i]); if (age === 3) ways.push(['twice', i]); }
+  if (age !== 3) { const skips = ways.filter(([how]) => how === 'skip').length; for (let n = 1; n < skips; n++) ways.push(['swap', run.length - 2]); }
+  for (let i = 1; i < run.length; i++) if (OE1_NOT_SAID[run[i]] && run[i - 1] === run[i] - 1) ways.push(['odd', i], ['odd', i], ['odd', i]);
+  const [how, i] = pick(rng, ways); const k = run[i]; const words = run.map(oe1Word);
+  if (how === 'skip' && age === 3) return [words.filter((_, j) => j !== i), `skips ${oe1Word(k)}.`, run];
+  if (how === 'skip') return [[...words.filter((_, j) => j !== i), oe1Word(last + 1)], `skips ${oe1Word(k)}.`, [...run, last + 1]];
+  if (how === 'swap') { const out = [...words]; [out[i], out[i + 1]] = [out[i + 1], out[i]]; return [out, `says ${oe1Word(run[i + 1])} before ${oe1Word(k)}.`, run]; }
+  if (how === 'twice') return [[...words.slice(0, i + 1), words[i], ...words.slice(i + 1)], `says ${oe1Word(k)} again.`, run];
+  return [words.map((w, j) => (j === i ? OE1_NOT_SAID[k] : w)), `says ${OE1_NOT_SAID[k]}, and we do not say ${OE1_NOT_SAID[k]}.`, run]; };
+// Which of two runs is counted right, each heard when its button is tapped: the run and the same run said wrong. The wrong run's reason
+// names it "That counting", the yes or no's own words, since pass OE's fix round (fix engineer FA, R1-L M3 and R1-L2 MF4): named by the
+// run itself, with its own period, the reason after a tap read "One, two, four, three, five., says four before three."
+const oe1Right = (rng, run, age) => { const right = oe1Run(run.map(oe1Word)); const [wrongWords, why] = oe1Wrong(rng, run, age); const wrong = oe1Run(wrongWords);
+  return { type: 'choice', story: null, prompt: 'Which one counts right?', printed: 'Tap to hear each one. Which one counts right?', choices: shuffle(rng, [right, wrong]), answer: right, heardChoices: true,
+    explain: `${right} ${age === 3 ? 'Each number comes once, in the same order every time.' : 'Each number comes in its place, and the numbers keep going.'}`, visual: null, explainVisual: null,
+    whyNot: { [wrong]: { name: 'That counting', why } }, alsoRight: [], aboutWords: [`${age === 3 ? 'ten' : 'thirty'} right ${run[0]} ${run.length}`] }; };
+// Yes or no: was a run counted right? Half the questions say the run right and half say it wrong, the one stem asked both ways, and each
+// key only this bank holds (the run's first number and length), so no other bank's question can take a yes or no row's turn in a round.
+const oe1YesNo = (rng, run, age) => { const yes = rng() < 0.5; const right = oe1Run(run.map(oe1Word)); const [wrongWords, how, fixed] = yes ? [null, null, run] : oe1Wrong(rng, run, age); const said = yes ? right : oe1Run(wrongWords);
+  const wrong = yes ? 'No' : 'Yes';
+  return { type: 'choice', story: `Listen. ${said}`, printedStory: 'Listen to the counting.', prompt: 'Did we count right?', choices: yesNo(rng), answer: yes ? 'Yes' : 'No',
+    explain: yes ? `Yes. ${age === 3 ? 'Every number came once, in order.' : 'Each number came in its place.'}` : `No. That counting ${how} We say ${oe1Run(fixed.map(oe1Word)).toLowerCase()}`, visual: null, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why: yes ? `would mean we did not count right, but ${age === 3 ? 'every number came once, in order.' : 'each number came in its place.'}` : `would mean we counted right, but that counting ${how}` } }, alsoRight: [], aboutWords: [`${age === 3 ? 'ten' : 'thirty'} yes or no ${run[0]} ${run.length}`] }; };
+// What comes next (pre-K 4): each row an answer and its wrong number, never a number the run says: a number four or five later, which
+// skips the answer, or four or five before, which comes before the run. Every row's mirror is a row too (twenty-three with twenty-seven
+// beside it, and twenty-seven with twenty-three beside it), so every number is the wrong choice as often as it is the answer, in every
+// kind of round, and the smaller number is the answer half the time. The engineer's first draws failed by habit: either of the number two
+// after and the number just before the run, at random, read 57.0 percent for a child who heard only the question in first rounds (five
+// to eight were never right), and rings of numbers each the next one's wrong choice read 62.8 in later rounds, since a number often
+// right in a round was offered beside a different number each time. A wrong number whose ten-word the run never says (fifteen beside
+// seventeen, eighteen, nineteen) is not offered, since it would sound out of place and the number that sounds like the run would be right
+// (the engineer's third draw: 70 percent), so the turns to twenty and thirty are asked by the after bank, not here. The forms we do not
+// say are offered by the after, which-one and yes or no banks, never here, since a row with one would make fifteen or thirty the answer
+// more often than the wrong choice.
+const oe1TenWord = (v) => (v >= 30 ? 3 : v >= 20 ? 2 : v >= 13 ? 1 : 0);
+const OE1_NEXT_FITS = oe1Range(9, 30).flatMap((a) => [a - 5, a - 4, a + 4, a + 5].filter((w) => w >= 9 && w <= 30 && [a - 3, a - 2, a - 1].some((x) => oe1TenWord(x) === oe1TenWord(w)) && !oe1Echoes(a, w, [a - 3, a - 2, a - 1])).map((w) => [a, w]));
+const OE1_NEXT_ROWS = OE1_NEXT_FITS.filter(([a, w]) => OE1_NEXT_FITS.some(([a2, w2]) => a2 === w && w2 === a));
+// Pre-K 3's two counters, Aziz and Faye, new one-off names read against every early-years name by their letters and their sound.
+const OE1_KIDS3 = ['Aziz', 'Faye'];
+Object.assign(GENERATORS, {
+  // Count to ten (pre-K 3): what comes next after a run heard from one, two to eight numbers (since pass OE's fix round; it asked the number
+  // after one of one to nine, alone, until then).
+  'p3-ten-after': (rng) => oe1Next3(rng),
+  // Count to ten (pre-K 3): the number missing from a run heard from one, within one to ten (OE1_MISSING3_ROWS).
+  'p3-ten-missing': (rng) => oe1Missing(rng, 3),
+  // Count to ten (pre-K 3): which of two runs, four or five numbers within one to ten, counts right (four at least, so a run that skips one
+  // still says three).
+  'p3-ten-right': (rng) => { const len = randInt(rng, 4, 5); const a = randInt(rng, 1, 11 - len); return oe1Right(rng, oe1Range(a, a + len - 1), 3); },
+  // Count to ten (pre-K 3): yes or no, was a run from one, four to six numbers, counted right?
+  'p3-ten-yesno': (rng) => oe1YesNo(rng, oe1Range(1, randInt(rng, 4, 6)), 3),
+  // Count to ten (pre-K 3): who counts right, Aziz or Faye? Each counts from one, four to six numbers, one right and one wrong, in either
+  // order.
+  'p3-ten-who': (rng) => { const run = oe1Range(1, randInt(rng, 4, 6)); const good = pick(rng, OE1_KIDS3); const bad = OE1_KIDS3.find((k) => k !== good); const [wrongWords, how] = oe1Wrong(rng, run);
+    const says = (who, words) => `${who} counts, ${words.join(', ')}.`; const lines = [says(good, run.map(oe1Word)), says(bad, wrongWords)]; const both = rng() < 0.5 ? lines : [lines[1], lines[0]];   // oe1Wrong at pre-K 3, its default
+    return { type: 'choice', story: `Listen. ${both.join(' ')}`, printedStory: 'Listen to Aziz and Faye count.', prompt: 'Who counts right?', choices: shuffle(rng, OE1_KIDS3), answer: good,
+      explain: `${good}. ${good} says ${run.map(oe1Word).join(', ')}, in the order we always say them.`, visual: null, explainVisual: null,   // since pass OE's fix round (R1-L S10)
+      whyNot: { [bad]: { name: bad, why: how } }, alsoRight: [], aboutWords: [`ten who ${run.length}`] }; },
+  // Count to thirty (pre-K 4): what comes next after a run of three the voice says, from eleven, twelve, thirteen up to twenty-six,
+  // twenty-seven, twenty-eight (OE1_NEXT_ROWS, above: thirteen answers, fourteen, fifteen, eighteen, nineteen and twenty-one to twenty-nine).
+  'p4-thirty-next': (rng) => { const [a, w] = pick(rng, OE1_NEXT_ROWS); const n = a - 1; const heard = [n - 2, n - 1, n]; const W = oe1Num(w); const A = oe1Num(a);
+    const why = w > a ? `skips ${oe1Word(a)}, so it is not next.` : `comes before ${oe1Word(heard[0])}, not next.`;
+    return { type: 'choice', story: `Listen. ${oe1Run(heard.map(oe1Word))}`, printedStory: 'Listen to the counting.', prompt: 'What comes next?', printed: `${OE1_TAP} What comes next?`, choices: shuffle(rng, [A, W]), answer: A, heardChoices: true,
+      explain: `${A}. ${oe1Run([...heard, a].map(oe1Word))} After ${oe1Word(n)} comes ${oe1Word(a)}.`, visual: null, explainVisual: null, whyNot: { [W]: { name: W, why } }, alsoRight: [], aboutWords: [`thirty ${a}`] }; },
+  // Count to thirty (pre-K 4): the number just after one of nine to twenty-nine, asked alone.
+  'p4-thirty-after': (rng) => oe1After(rng, randInt(rng, 9, 29), 30),
+  // Count to thirty (pre-K 4): the number missing from a run of three, within eight to thirty.
+  'p4-thirty-missing': (rng) => oe1Missing(rng, 4),
+  // Count to thirty (pre-K 4): which of two runs of four, within eight to thirty, counts right.
+  'p4-thirty-right': (rng) => { const a = randInt(rng, 8, 27); return oe1Right(rng, oe1Range(a, a + 3), 4); },
+  // Count to thirty (pre-K 4): yes or no, was a run of four, within eight to thirty, counted right?
+  'p4-thirty-yesno': (rng) => { const a = randInt(rng, 8, 27); return oe1YesNo(rng, oe1Range(a, a + 3), 4); },
+});
+
+// ---- Pass OE (engineer E2): the banks of pre-K 3's Quick look and pre-K 4's Quick look to six (PK3 and PK4 V.A.2, "instantly recognizes
+// the quantity of up to 3 [up to 6] objects without counting (subitizes) in organized and random arrangements"). In plain terms: every
+// quick-look question puts a small group under a cover with an eye on it (kind glance, drawn by OE2_GlanceCover in the screens); the child taps
+// the eye, sees the group for two seconds, and says how many by tapping the group of dots with that many, or answers yes or no. The group
+// is dots in a pattern (in a row, on a slant, two on the bottom and one on top, a die's corners), dots here and there, things (balls,
+// stars, hearts or kites) or, at pre-K 3, three kinds of shapes; at pre-K 4 it is also two parts with a space between them (four and two).
+// What a group shows is the count of its places, so every answer is the number of dots drawn, and the rules test counts them again.
+// The answers are dots in rows of three (dotFrame 3), so four, five and six read as three and one, three and two, and three and three, the
+// parts the pre-K 4 lines say; at pre-K 3 they are one, two and three in a row, each seen at a glance (Clements, "Subitizing: What is it?
+// Why teach it?", Teaching Children Mathematics, March 1999, pages 400 to 405: two- to four-year-olds "show no differences among any
+// arrangements of four or fewer items"). Each place is a key (aboutWords), so a round never shows one group in one place twice, and the
+// banks that show dots share their keys, so a group seen in one question is never the next question's group.
+// Every place sits at least one cell from every other (a cell is a dot and its gap), so no two dots touch.
+// Pre-K 3's places, in a box three cells wide and two tall: the patterns first, then here and there. Each says what it shows, as the
+// lines say it, and the key is its name.
+const OE2_QUICK3_BOX = [3, 2];
+const OE2_QUICK3_PLACES = {
+  one: { at: [[1, 0.5]], shows: 'just one dot' },
+  'two-row': { at: [[0.5, 0.5], [1.5, 0.5]], shows: 'two dots side by side' },
+  'two-slant': { at: [[0, 0], [2, 1]], shows: 'two dots on a slant' },
+  'two-stack': { at: [[1, 0], [1, 1]], shows: 'two dots, one on top of the other' },
+  'two-slant-up': { at: [[0, 1], [2, 0]], shows: 'two dots on a slant' },
+  'three-row': { at: [[0, 0.5], [1, 0.5], [2, 0.5]], shows: 'three dots in a row' },
+  'three-slant': { at: [[0, 0], [1, 0.5], [2, 1]], shows: 'three dots on a slant' },
+  'three-top': { at: [[1, 0], [0.5, 1], [1.5, 1]], shows: 'three dots, two on the bottom, one on top' },
+  'three-bottom': { at: [[0.5, 0], [1.5, 0], [1, 1]], shows: 'three dots, two on top, one on the bottom' } };
+const OE2_QUICK3_MIXED = {
+  'one-a': [[0.3, 0.9]], 'one-b': [[1.8, 0.2]], 'one-c': [[2, 0.8]],
+  'two-a': [[0.2, 0.9], [1.4, 0.1]], 'two-b': [[0.6, 0.1], [2, 0.7]], 'two-c': [[0, 0.3], [1.1, 1]],
+  'three-a': [[0.1, 0.2], [1.3, 1], [2, 0.1]], 'three-b': [[0, 0.7], [1, 0], [2, 0.5]], 'three-c': [[0.3, 0], [0.6, 1], [1.9, 0.6]] };
+// The things a quick look shows, each drawn by the app alone (IconPic), with the word a question says for more than one: at pre-K 3 the
+// balls and stars its lines draw, and at pre-K 4 the hearts and kites its lines draw (each a drawing that fills its cell; the first draft's
+// blocks and fish drew a third of their cell, too small to see at a glance).
+const OE2_QUICK3_THINGS = { ball: 'balls', star: 'stars' }; const OE2_QUICK4_THINGS = { heart: 'hearts', kite: 'kites' };
+const OE2_QUICK3_SHAPES = ['circle', 'square', 'triangle'];
+// The places of one count, and a count's places for a bank of patterns or of here and there.
+const oe2QuickCount = (at) => at.length;
+const oe2Quick3Pattern = (n) => Object.keys(OE2_QUICK3_PLACES).filter((k) => OE2_QUICK3_PLACES[k].at.length === n);
+const oe2Quick3Mixed = (n) => Object.keys(OE2_QUICK3_MIXED).filter((k) => OE2_QUICK3_MIXED[k].length === n);
+// A group under the cover: dots in their places, or things in theirs, in the bank's box.
+const oe2QuickDots = (at, box) => ({ kind: 'glance', show: { kind: 'dots', count: at.length, at, box } });
+const oe2QuickThings = (thing, at, box) => ({ kind: 'glance', show: { kind: 'spots', thing, at, box } });
+// The setup every quick look says before its question, the words the lessons' lines say.
+const OE2_QUICK_SETUP = 'Tap the eye, and take a quick look.';
+// Why a group of dots that is not the answer is not: its own count, against what the quick look showed ("Two dots are two, but a quick
+// look shows three dots on a slant."), said in More Info and after a second wrong tap, since it says the answer's count, which
+// whyNotNamesAnswer holds back while two choices are open.
+const oe2QuickWhyNot = (choices, answer, showed) => Object.fromEntries(choices.filter((c) => c !== answer).map((c) => { const k = Number(String(c).split(':')[1]);
+  return [c, { name: p3DotsName(k), why: `${k === 1 ? 'is' : 'are'} ${NUMBER_NAMES[k]}, but ${showed.charAt(0).toLowerCase()}${showed.slice(1)}` }]; }));
+// Why a group of dots is not the answer at pre-K 3, since pass OE's fix round (fix engineer FA, R1-L M1): its own count, and the way back,
+// "One dot is one. Tap the eye, and look again.", every word the lesson's lines say. Among three answers a reason that said the answer's
+// count ("but a quick look shows two dots") was held back on every first wrong tap, which then heard only "Not that one. Have another
+// try."; this one names no other answer, so a child hears it, and More Info shows it too.
+const oe2Quick3WhyNot = (choices, answer) => Object.fromEntries(choices.filter((c) => c !== answer).map((c) => { const k = Number(String(c).split(':')[1]);
+  return [c, { name: p3DotsName(k), why: `${k === 1 ? 'is' : 'are'} ${NUMBER_NAMES[k]}. Tap the eye, and look again.` }]; }));
+// A pre-K 3 how-many question: the setup, the question, the group under the cover, the answers one, two and three in a row, the
+// explanation and its key.
+const oe2Quick3HowMany = (rng, prompt, visual, n, explain, key) => { const choices = shuffle(rng, ['dots:1', 'dots:2', 'dots:3']); const answer = `dots:${n}`;
+  return { type: 'choice', story: OE2_QUICK_SETUP, prompt, choices, answer, explain, visual, explainVisual: null, whyNot: oe2Quick3WhyNot(choices, answer), alsoRight: [], aboutWords: [key] }; };
+// Pre-K 3's yes or no: Greer or Hollis says the group has one, two or three dots, and the child says whether the friend is right, asked of a
+// group that has that many (Yes) as often as of a group that has another count (No), the group a pattern or here and there alike, so
+// neither the words asked nor the kind of group tells (the first draft asked "Did you see one dot?", which no bank asks since).
+const oe2Quick3Showed = (key) => (OE2_QUICK3_PLACES[key] ? `A quick look shows ${OE2_QUICK3_PLACES[key].shows}.` : OE2_QUICK3_MIXED[key].length === 1 ? 'A quick look shows just one dot.' : `A quick look shows ${NUMBER_NAMES[OE2_QUICK3_MIXED[key].length]} dots, here and there.`);
+const oe2Quick3At = (key) => (OE2_QUICK3_PLACES[key] ? OE2_QUICK3_PLACES[key].at : OE2_QUICK3_MIXED[key]);
+
+// Pre-K 4's places. The patterns sit in a box three cells square (a die's places among them), here and there in a box five cells wide and
+// three tall (four wide until pass OE's fix round, below), and two parts with a space between in a box five cells wide and two tall. Each
+// says, in the lines' words, the parts that make it, which the explanation and every wrong answer's reason say.
+const OE2_QUICK4_BOX = [3, 3]; const OE2_QUICK4_MIXED_BOX = [5, 3]; const OE2_QUICK4_PARTS_BOX = [5, 2];
+const OE2_QUICK4_PLACES = {
+  'two-slant': { at: [[0, 0], [2, 2]], parts: 'A quick look shows two dots on a slant.' },
+  'three-slant': { at: [[0, 0], [1, 1], [2, 2]], parts: 'A quick look shows three dots on a slant.' },
+  'three-top': { at: [[1, 0.5], [0.5, 1.5], [1.5, 1.5]], parts: 'Two on the bottom and one on top make three.' },
+  'four-corners': { at: [[0, 0], [2, 0], [0, 2], [2, 2]], parts: 'Two on top and two on the bottom make four.' },
+  'four-square': { at: [[0.5, 0.5], [1.5, 0.5], [0.5, 1.5], [1.5, 1.5]], parts: 'Two on top and two on the bottom make four.' },
+  'five-die': { at: [[0, 0], [2, 0], [1, 1], [0, 2], [2, 2]], parts: 'Four at the corners and one in the middle make five.' },
+  'six-rows': { at: [[0, 0.5], [1, 0.5], [2, 0.5], [0, 1.5], [1, 1.5], [2, 1.5]], parts: 'Three on top and three on the bottom make six.' },
+  'six-columns': { at: [[0.5, 0], [0.5, 1], [0.5, 2], [1.5, 0], [1.5, 1], [1.5, 2]], parts: 'Three here and three there make six.' } };
+// Here and there, each group in two loose parts, one at the left and one at the right, which its words say, the left one first. Since pass
+// OE's fix round (fix engineer FA, R1-L2 SCe) the two parts of a five or a six sit two cells apart or more, and every gap between the parts
+// is wider than any dot's gap to its nearest neighbor inside its own part (the rules test's block reads both), so the parts its words name
+// are the groups a child sees: the first places had the parts only 1.26 to 1.43 times as far apart as the dots inside one.
+const OE2_QUICK4_MIXED = {
+  'two-a': { at: [[0.3, 0.4], [2.7, 1.7]], parts: 'One here and one there make two.' },
+  'two-b': { at: [[0.6, 1.8], [2.1, 0.5]], parts: 'One here and one there make two.' },
+  'three-a': { at: [[0.1, 0.3], [0.9, 1], [2.8, 1.6]], parts: 'Two here and one there make three.' },
+  'three-b': { at: [[0.2, 1.8], [2.2, 0.2], [3, 0.9]], parts: 'One here and two there make three.' },
+  'four-a': { at: [[0, 0.2], [0.8, 0.9], [2.3, 1.2], [3, 2]], parts: 'Two here and two there make four.' },
+  'four-b': { at: [[0.2, 1.9], [0.6, 0.8], [1.4, 1.6], [3, 0.3]], parts: 'Three here and one there make four.' },
+  'five-a': { at: [[0.2, 0.5], [0.9, 1.6], [3, 0.2], [3.9, 0.9], [3.2, 1.8]], parts: 'Two here and three there make five.' },
+  'five-b': { at: [[0.1, 1.2], [0.8, 0.3], [1, 1.9], [3.4, 0.4], [4, 1.5]], parts: 'Three here and two there make five.' },
+  'six-a': { at: [[0, 0.5], [0.7, 1.4], [1, 0.2], [3.2, 0.4], [4, 1.1], [3.3, 1.9]], parts: 'Three here and three there make six.' },
+  'six-b': { at: [[0.1, 0.1], [0.2, 1.3], [1.2, 0.6], [1.1, 2], [3.6, 0.5], [4, 1.6]], parts: 'Four here and two there make six.' } };
+// Two parts with a space between them: the left part's places and the right part's, at the left of the box and past its middle.
+const OE2_QUICK4_PART = { 1: [[0, 0.5]], 2: [[0, 0], [0, 1]], 3: [[0.5, 0], [0, 1], [1, 1]], 4: [[0, 0], [1, 0], [0, 1], [1, 1]], 5: [[0, 0], [1, 0], [2, 0], [0.5, 1], [1.5, 1]] };
+// The two parts' counts. Since pass OE's fix round (fix engineer FA, R1-L S6) a six is never one and five or five and one, splits no line
+// shows (the lines' six is three and three, or four and two).
+const OE2_QUICK4_SPLITS = [[1, 1], [2, 1], [1, 2], [3, 1], [1, 3], [2, 2], [4, 1], [1, 4], [3, 2], [2, 3], [4, 2], [2, 4], [3, 3]];
+const oe2Quick4Parts = ([a, b]) => { const left = OE2_QUICK4_PART[a]; const w = Math.max(...left.map((p) => p[0])) + 1; const right = OE2_QUICK4_PART[b];
+  const rw = Math.max(...right.map((p) => p[0])) + 1; const shift = OE2_QUICK4_PARTS_BOX[0] - rw; return [...left, ...right.map(([x, y]) => [x + Math.max(shift, w + 1), y])]; };
+// The two answers, in rows of three: a pair of counts that holds the answer, one more, one fewer or two apart, picked first, then the
+// answer one of the two, so the larger group and the smaller are the answer equally often. Pairs among four, five and six come more often,
+// since they are pre-K 4's own (one to three are pre-K 3's); a group of one, pre-K 3's alone, is never shown or offered here. Two answers,
+// not three, so Check answer stays above a 375 by 667 phone's fold: three answers of two rows each, under a group three cells tall, ended
+// it at 755 pixels (the engineer's look at seed 1 of the things' bank).
+const OE2_QUICK4_PAIRS = [[2, 3], [3, 4], [4, 5], [5, 6], [2, 4], [3, 5], [4, 6], [4, 5], [5, 6], [4, 6]];
+const oe2Quick4Run = (rng) => { const run = pick(rng, OE2_QUICK4_PAIRS); return [pick(rng, run), run]; };
+const oe2Quick4HowMany = (rng, prompt, visual, n, run, parts, key, showed = parts) => { const choices = shuffle(rng, run.map((k) => `dots:${k}`)); const answer = `dots:${n}`;
+  return { type: 'choice', story: OE2_QUICK_SETUP, prompt, choices, answer, dotFrame: 3, explain: `${capFirst(NUMBER_NAMES[n])}. ${parts}`, visual, explainVisual: null, whyNot: oe2QuickWhyNot(choices, answer, showed), alsoRight: [], aboutWords: [key] }; };
+const oe2Quick4Pattern = (n) => Object.keys(OE2_QUICK4_PLACES).filter((k) => OE2_QUICK4_PLACES[k].at.length === n);
+const oe2Quick4Mixed = (n) => Object.keys(OE2_QUICK4_MIXED).filter((k) => OE2_QUICK4_MIXED[k].at.length === n);
+// Things at pre-K 4, and the yes or no's groups, sit in the here-and-there box, a pattern moved a cell in so it sits in the middle (half a
+// cell while the box was four cells wide), so a bank that shows both keeps one box, and its cover one size.
+const oe2Quick4ThingAt = (key) => (OE2_QUICK4_PLACES[key] ? OE2_QUICK4_PLACES[key].at.map(([x, y]) => [x + 1, y]) : OE2_QUICK4_MIXED[key].at);
+// A quick look's place at pre-K 4 by its key, a pattern or here and there, in that box, and the parts its words say.
+const oe2Quick4Place = (key) => ({ at: oe2Quick4ThingAt(key), parts: (OE2_QUICK4_PLACES[key] || OE2_QUICK4_MIXED[key]).parts, box: OE2_QUICK4_MIXED_BOX });
+// The yes or no rows, each [the count asked, the count shown]: the count shown (Yes), or one more or one fewer (No), weighted so every count
+// is asked Yes as often as No and shown under Yes as often as under No (a count asked or shown beside two neighbors is a Yes twice), so a
+// child who hears only the number asked, or sees only the group, is right half the time; and Yes and No come equally often. (The first
+// draft asked a count at random and showed one more or one fewer for No, so the group of two was always a No at pre-K 4, and a child who
+// saw only the group read 62.8 percent at seeds 1 to 2,000.)
+const oe2QuickYesNoRows = (lo, hi) => { const out = [];
+  for (let c = lo; c <= hi; c++) { const sides = (c > lo ? 1 : 0) + (c < hi ? 1 : 0); for (let k = 0; k < sides; k++) out.push([c, c]); }
+  for (let c = lo; c < hi; c++) out.push([c, c + 1], [c + 1, c]); return out; };
+const OE2_QUICK3_YESNO = oe2QuickYesNoRows(1, 3); const OE2_QUICK4_YESNO = oe2QuickYesNoRows(2, 6);
+// A yes or no question: a friend of the lesson says how many after a quick look, and the child looks too and says whether the friend is right.
+// The number is in the setup and the question is the same for every row of one friend (Is Greer right?), since a round as the screen builds
+// it avoids the last two rounds' questions: with the number in the question ("Did you see two dots in the group?", the first draft), a later
+// round avoided the numbers just asked, and a child who saw only the group read 66.1 percent at pre-K 3 in triple doses and later rounds.
+const oe2QuickYesNo = (rng, who, many, yes, showed, visual, key) => ({ type: 'choice', story: `${OE2_QUICK_SETUP} ${who} says the group has ${many}.`, prompt: `Is ${who} right?`, choices: yesNo(rng), answer: yes ? 'Yes' : 'No',
+  explain: `${yes ? 'Yes' : 'No'}. ${showed}`, visual, explainVisual: null, alsoRight: [], aboutWords: [key],
+  whyNot: { [yes ? 'No' : 'Yes']: { name: yes ? 'No' : 'Yes', why: yes ? `would mean ${who} is not right, but the group has ${many}.` : `would mean ${who} is right, but the group does not have ${many}.` } } });
+Object.assign(GENERATORS, {
+  // Quick look (pre-K 3): a quick look at one, two or three dots in a pattern, and how many.
+  'p3-quick-dots': (rng) => { const n = randInt(rng, 1, 3); const key = pick(rng, oe2Quick3Pattern(n)); const p = OE2_QUICK3_PLACES[key];
+    return oe2Quick3HowMany(rng, 'How many dots did you see?', oe2QuickDots(p.at, OE2_QUICK3_BOX), n, `${capFirst(NUMBER_NAMES[n])}. A quick look shows ${p.shows}.`, `quick ${key}`); },
+  // Quick look (pre-K 3): a quick look at one, two or three dots here and there, and how many.
+  'p3-quick-mixed': (rng) => { const n = randInt(rng, 1, 3); const key = pick(rng, oe2Quick3Mixed(n)); const at = OE2_QUICK3_MIXED[key];
+    return oe2Quick3HowMany(rng, 'How many dots did you see?', oe2QuickDots(at, OE2_QUICK3_BOX), n, `${capFirst(NUMBER_NAMES[n])}. ${oe2Quick3Showed(key)}`, `quick ${key}`); },
+  // Quick look (pre-K 3): a quick look at balls or stars, in a pattern or here and there, and the dots for how many, one dot for each
+  // thing, as line 8 shows the two stars over their two dots. (No food is shown: an apple drew the choking list's check.)
+  'p3-quick-things': (rng) => { const n = randInt(rng, 1, 3); const thing = pick(rng, Object.keys(OE2_QUICK3_THINGS)); const key = pick(rng, [...oe2Quick3Pattern(n), ...oe2Quick3Mixed(n)]);
+    const many = OE2_QUICK3_THINGS[thing]; const word = n === 1 ? thing : many;
+    const tap = n === 1 ? 'one dot' : `${NUMBER_NAMES[n]} dots, one dot for each ${thing}`;
+    return oe2Quick3HowMany(rng, `How many ${many} did you see?`, oe2QuickThings(thing, oe2Quick3At(key), OE2_QUICK3_BOX), n, `${capFirst(NUMBER_NAMES[n])}. A quick look shows ${NUMBER_NAMES[n]} ${word}, so tap ${tap}.`, `quick things ${thing} ${key}`); },
+  // Quick look (pre-K 3): a quick look at one, two or three shapes in a row, each a different shape when there are two or three, so the
+  // count is the same whatever the shapes are. Since pass OE's fix round (fix engineer FA, R1-L2 MF1) every row is three cells wide (a
+  // counted row with cells of a set size, CountRow, its shapes in the middle), so the cover is one size whatever the count: drawn as wide
+  // as its shapes, the cover was about 150, 150 and 194 pixels wide for one, two and three on a phone (382 for three on a laptop), and a
+  // child could tell three by the cover alone (the browser test, tests/e2e/quick-look.mjs, measures every bank's covers).
+  'p3-quick-shapes': (rng) => { const n = randInt(rng, 1, 3); const items = shuffle(rng, OE2_QUICK3_SHAPES).slice(0, n); const colour = pick(rng, ['red', 'blue', 'green']);
+    const named = items.length === 1 ? `a ${items[0]}` : `${items.slice(0, -1).map((s) => `a ${s}`).join(', ')} and a ${items[items.length - 1]}`;
+    const showed = n === 1 ? `A quick look shows ${named}, just one shape.` : `A quick look shows ${named}, ${NUMBER_NAMES[n]} shapes.`;
+    return oe2Quick3HowMany(rng, 'How many shapes did you see?', { kind: 'glance', show: { kind: 'pattern', items, colour, counting: true, size: 56, frame: 3 } }, n, `${capFirst(NUMBER_NAMES[n])}. ${showed}`, `quick shapes ${items.join(' ')}`); },
+  // Quick look (pre-K 3): yes or no, is Greer or Hollis right, who says one dot, two dots or three dots, after a quick look at a group of that
+  // many or of one more or one fewer (OE2_QUICK3_YESNO).
+  'p3-quick-yesno': (rng) => { const [asked, n] = pick(rng, OE2_QUICK3_YESNO); const yes = asked === n; const who = pick(rng, ['Greer', 'Hollis']);
+    const key = pick(rng, [...oe2Quick3Pattern(n), ...oe2Quick3Mixed(n)]); const many = `${NUMBER_NAMES[asked]} ${asked === 1 ? 'dot' : 'dots'}`; const showed = oe2Quick3Showed(key);
+    return oe2QuickYesNo(rng, who, many, yes, showed, oe2QuickDots(oe2Quick3At(key), OE2_QUICK3_BOX), `quick ${key}`); },
+  // Quick look to six (pre-K 4): a quick look at dots in a pattern, two to six, and how many, its parts said.
+  'p4-quick-dots': (rng) => { const [n, run] = oe2Quick4Run(rng); const key = pick(rng, oe2Quick4Pattern(n)); const p = OE2_QUICK4_PLACES[key];
+    return oe2Quick4HowMany(rng, 'How many dots did you see?', oe2QuickDots(p.at, OE2_QUICK4_BOX), n, run, p.parts, `quick4 ${key}`); },
+  // Quick look to six (pre-K 4): a quick look at two to six dots here and there, seen as two parts.
+  'p4-quick-mixed': (rng) => { const [n, run] = oe2Quick4Run(rng); const key = pick(rng, oe2Quick4Mixed(n)); const p = OE2_QUICK4_MIXED[key];
+    return oe2Quick4HowMany(rng, 'How many dots did you see?', oe2QuickDots(p.at, OE2_QUICK4_MIXED_BOX), n, run, p.parts, `quick4 ${key}`); },
+  // Quick look to six (pre-K 4): a quick look at two parts with a space between them, and how many in all.
+  'p4-quick-parts': (rng) => { const [n, run] = oe2Quick4Run(rng); const [a, b] = pick(rng, OE2_QUICK4_SPLITS.filter(([x, y]) => x + y === n));
+    return oe2Quick4HowMany(rng, 'How many dots did you see in all?', oe2QuickDots(oe2Quick4Parts([a, b]), OE2_QUICK4_PARTS_BOX), n, run, `${capFirst(NUMBER_NAMES[a])} and ${NUMBER_NAMES[b]} make ${NUMBER_NAMES[n]}.`, `quick4 parts ${a} ${b}`); },
+  // Quick look to six (pre-K 4): a quick look at two to six things, in a pattern or here and there, and the dots for how many. Five and six
+  // are told by their parts, as the dots' banks tell them (since pass OE's fix round, fix engineer FA, R1-L M2: "Six. Three here and three
+  // there make six hearts, so tap six dots, one dot for each heart."), since a group past four is seen as parts, which the lesson teaches.
+  'p4-quick-things': (rng) => { const [n, run] = oe2Quick4Run(rng); const thing = pick(rng, Object.keys(OE2_QUICK4_THINGS)); const key = pick(rng, [...oe2Quick4Pattern(n), ...oe2Quick4Mixed(n)]);
+    const many = OE2_QUICK4_THINGS[thing]; const parts = n >= 5 ? oe2Quick4Place(key).parts.replace(/ make (\w+)\.$/, ` make $1 ${many}`) : null;
+    return oe2Quick4HowMany(rng, `How many ${many} did you see?`, oe2QuickThings(thing, oe2Quick4ThingAt(key), OE2_QUICK4_MIXED_BOX), n, run, `${parts || `A quick look shows ${NUMBER_NAMES[n]} ${many}`}, so tap ${NUMBER_NAMES[n]} dots, one dot for each ${thing}.`, `quick4 things ${thing} ${key}`, `${parts || `A quick look shows ${NUMBER_NAMES[n]} ${many}`}.`); },
+  // Quick look to six (pre-K 4): yes or no, is Griffin or Hoku right, who says two to six dots, after a quick look at that many or one more or
+  // one fewer (OE2_QUICK4_YESNO).
+  'p4-quick-yesno': (rng) => { const [asked, n] = pick(rng, OE2_QUICK4_YESNO); const yes = asked === n; const who = pick(rng, ['Griffin', 'Hoku']);
+    const key = pick(rng, [...oe2Quick4Pattern(n), ...oe2Quick4Mixed(n)]); const p = oe2Quick4Place(key);
+    return oe2QuickYesNo(rng, who, `${NUMBER_NAMES[asked]} dots`, yes, p.parts, oe2QuickDots(p.at, p.box), `quick4 ${key}`); },
+});
+
+// ---- Pass OE (engineer E3): the banks of pre-K 3's Show how many and pre-K 4's Show it to ten (PK3 and PK4 V.A.6, a quantity shown
+// with fingers, things or drawings). In plain terms: a number is heard and a child picks the hand, the blocks or the dots that show it,
+// or holds up that many fingers and picks the hand that shows the same number; counts a group shown and picks the one of another kind
+// that shows the same number; picks which of two groups of two kinds does not show a number heard; says whether a group shows a number;
+// and says
+// whether a child making a group of blocks should stop, the way the lessons make one, one block at a time, stopping at the number said
+// (Clements and Sarama's counting trajectory: a Producer counts out a group of a number asked for, to five and then to ten). Every
+// answer is the count the picture draws (fingers:4, things:block-4, dots:4, read back by the rules test), so a question is never
+// answered by a word. Pre-K 3 counts one to five, pre-K 4 one to ten: six to ten on two hands, five and some more, and blocks and dots in
+// rows of five, so a question's three groups are all one hand or all two (all one row or all two), and nothing but the count tells them
+// apart. A question's groups are drawn first and its answer chosen among them after, so the answer is the fewest, the middle or the most
+// a third of the time each, and at pre-K 4 a group of blocks is drawn big or little with no regard to its answer, so a group of more is
+// sometimes drawn smaller (Head Start's P-MATH 4 at 48 to 60 months, the little buttons beside the big markers) and only counting tells
+// it. Janelle and Musa (pre-K 3) and Jiro and Marla (pre-K 4) are new one-off names.
+const OE3_AGE = {
+  3: { hi: 5, show: 'Janelle', make: 'Musa', he: 'he', looks: false, same: 2 },
+  4: { hi: 10, show: 'Jiro', make: 'Marla', he: 'she', looks: true, same: 2 } };
+const OE3_WAYS = ['fingers', 'blocks', 'dots'];
+// The numbers a question draws from: one to five at pre-K 3, and at pre-K 4 one to five or six to ten, each half the time.
+const oe3Span = (rng, age) => (age === 3 || rng() < 0.5 ? [1, 5] : [6, 10]);
+const oe3Range = ([lo, hi]) => Array.from({ length: hi - lo + 1 }, (_, i) => lo + i);
+// What a group is called, one or more: a finger, a block, a dot.
+const oe3Unit = (way, k) => ({ fingers: k === 1 ? 'finger' : 'fingers', blocks: k === 1 ? 'block' : 'blocks', dots: k === 1 ? 'dot' : 'dots' })[way];
+const oe3Shows = (k) => (k === 1 ? 'shows' : 'show');
+// A group as a choice and as a picture: fingers:4, things:block-4 (and its look at pre-K 4, things:block-4-little) and dots:4.
+const oe3Token = (way, k, look = null) => (way === 'fingers' ? `fingers:${k}` : way === 'blocks' ? 'things:block-' + k + (look ? '-' + look : '') : `dots:${k}`);
+const oe3Visual = (way, k, look = null) => (way === 'fingers' ? { kind: 'fingers', count: k } : way === 'blocks' ? { kind: 'things', name: 'block', count: k, ...(look ? { look } : {}) } : { kind: 'dots', count: k });
+const oe3Count = (token) => Number((/^(?:fingers|dots):(\d+)$|^things:[a-z]+-(\d+)/.exec(String(token)) || []).slice(1).find(Boolean));
+const oe3LookOf = (token) => (/^things:[a-z]+-\d+-(big|little)$/.exec(String(token)) || [])[1] || null;
+// A group in words, as the lines say it: three fingers, one block, four big blocks.
+const oe3Words = (way, k, look = null) => [NUMBER_NAMES[k], look, oe3Unit(way, k)].filter(Boolean).join(' ');
+// The other two ways, each showing the number too, for More right answers.
+const oe3Also = (way, n) => OE3_WAYS.filter((x) => x !== way).map((x) => `${capFirst(oe3Words(x, n))} ${oe3Shows(n)} ${NUMBER_NAMES[n]} too.`);
+// Which hand, which blocks or which dots show a number heard: three groups of one kind, the answer chosen among them. A hand question asks
+// it two ways, the number heard, or the child's own fingers held up first and the hand that shows the same number as theirs.
+function oe3Which(rng, age, way, held = false) {
+  const A = OE3_AGE[age]; const counts = shuffle(rng, oe3Range(oe3Span(rng, age))).slice(0, 3);
+  const looks = counts.map(() => (A.looks && way === 'blocks' ? pick(rng, ['big', 'little']) : null));
+  const at = randInt(rng, 0, 2); const n = counts[at]; const w = NUMBER_NAMES[n]; const answer = oe3Token(way, n, looks[at]);
+  const hands = n > 5 ? 'Which hands show' : 'Which hand shows';
+  const prompt = way === 'fingers' ? (held ? `${hands} the same number as yours?` : `${hands} ${w}?`) : `Which ${way} show ${w}?`;
+  const explain = way === 'fingers' ? (n === 1 ? 'This hand shows one, just one finger up.' : `${n > 5 ? 'These hands show' : 'This hand shows'} ${w}. Count the fingers up, ${countUp(n)}.`)
+    : n === 1 ? `Just one ${oe3Unit(way, 1)} shows one.` : `These ${way} show ${w}. Count them, ${countUp(n)}.`;
+  const whyNot = Object.fromEntries(counts.map((k, i) => [k, i]).filter(([, i]) => i !== at).map(([k, i]) => [oe3Token(way, k, looks[i]), { name: capFirst(oe3Words(way, k, looks[i])), why: `${oe3Shows(k)} ${NUMBER_NAMES[k]}, not ${w}.` }]));
+  return { type: 'choice', story: held ? `Hold up ${w} ${oe3Unit('fingers', n)}.` : null, prompt, choices: shuffle(rng, counts.map((k, i) => oe3Token(way, k, looks[i]))), answer, explain, visual: null, explainVisual: null, whyNot, alsoRight: oe3Also(way, n) };
+}
+// Which one does not show a number heard: two groups of two kinds, one showing the number and one the number next to it (one more or one
+// fewer, in the same five, so both are one hand or both two, one row or two), which kind is which chosen evenly. Two, never three: since
+// the engineer's count of the odd one out, three groups with two of them the number were answered by the one whose count is unlike the
+// others' without the number heard (blocks and dots set side by side show which two match, 66.7 percent by arithmetic).
+function oe3Not(rng, age) {
+  const A = OE3_AGE[age]; const [lo, hi] = oe3Span(rng, age); const n = randInt(rng, lo, hi); const w = NUMBER_NAMES[n];
+  const o = n === hi ? n - 1 : n === lo ? n + 1 : n + pick(rng, [-1, 1]); const [odd, same] = shuffle(rng, OE3_WAYS).slice(0, 2);
+  const look = A.looks ? pick(rng, ['big', 'little']) : null; const lookOf = (way) => (way === 'blocks' ? look : null);
+  // "The block shows one." for one, since pass OE's fix round (R1-C 2), and "The dots show four." for more.
+  const sameShows = n === 1 ? `${oe3Unit(same, 1)} shows` : `${same} show`;
+  return { type: 'choice', story: null, prompt: `Which one does not show ${w}?`, choices: shuffle(rng, [oe3Token(odd, o, lookOf(odd)), oe3Token(same, n, lookOf(same))]), answer: oe3Token(odd, o, lookOf(odd)),
+    explain: `${capFirst(oe3Words(odd, o, lookOf(odd)))} ${oe3Shows(o)} ${NUMBER_NAMES[o]}, not ${w}. The ${sameShows} ${w}.`, visual: null, explainVisual: null,
+    whyNot: { [oe3Token(same, n, lookOf(same))]: { name: capFirst(oe3Words(same, n, lookOf(same))), why: `${oe3Shows(n)} ${w}, the number we want.` } }, alsoRight: [] };
+}
+// Which group of another kind shows the same number as the group shown: count it, then find the match, one of two (since the engineer's
+// look in a child's view at 375 by 667: with three groups of two rows under two hands, Check answer ended at 778, under the fold). "Count
+// them." names no number and no kind, so neither the setup's grammar nor its words tell how many; over one thing, since pass OE's fix round
+// (fix engineer FA, R1-L2 SCh), it says "Count it, one.", as the yes or no bank does, since "Count them." over one dot is not a sentence a
+// grown-up says.
+const OE3_SAME_ASK = { fingers: 'Which hand shows the same number?', blocks: 'Which blocks show the same number?', dots: 'Which dots show the same number?' };
+function oe3Same(rng, age) {
+  const A = OE3_AGE[age]; const [from, to] = shuffle(rng, OE3_WAYS).slice(0, 2);
+  const counts = shuffle(rng, oe3Range(oe3Span(rng, age))).slice(0, A.same);
+  const looks = counts.map(() => (A.looks && to === 'blocks' ? pick(rng, ['big', 'little']) : null));
+  const at = randInt(rng, 0, A.same - 1); const n = counts[at]; const w = NUMBER_NAMES[n];
+  const shownLook = A.looks && from === 'blocks' ? pick(rng, ['big', 'little']) : null;
+  const prompt = to === 'fingers' && n > 5 ? 'Which hands show the same number?' : OE3_SAME_ASK[to];
+  const whyNot = Object.fromEntries(counts.map((k, i) => [k, i]).filter(([, i]) => i !== at).map(([k, i]) => [oe3Token(to, k, looks[i]), { name: capFirst(oe3Words(to, k, looks[i])), why: `${oe3Shows(k)} ${NUMBER_NAMES[k]}, and that is not the same number.` }]));
+  const third = OE3_WAYS.find((x) => x !== from && x !== to);
+  return { type: 'choice', story: n === 1 ? 'Count it, one.' : 'Count them.', prompt, choices: shuffle(rng, counts.map((k, i) => oe3Token(to, k, looks[i]))), answer: oe3Token(to, n, looks[at]),
+    explain: `${capFirst(oe3Words(from, n, shownLook))} and ${oe3Words(to, n, looks[at])} show the same number, ${w}.`, visual: oe3Visual(from, n, shownLook), explainVisual: null,
+    whyNot, alsoRight: [`${capFirst(oe3Words(third, n))} ${oe3Shows(n)} ${w} too.`] };
+}
+// Yes or no. Two stems, each asked both ways: does this show a number (the group drawn first, then Yes half the time, or for a No the
+// number one more or one fewer, round the ring so one and the top number are each other's other, so every picture and every number heard
+// is Yes half the time); and should a child who is making a group of blocks stop now (the count said and drawn first, and the group
+// wanted that count or one more, half the time each, so the picture is Yes half the time).
+const oe3Ring = (k, hi) => [k === 1 ? hi : k - 1, k === hi ? 1 : k + 1];
+function oe3YesNo(rng, age) {
+  const A = OE3_AGE[age];
+  if (rng() < 2 / 3) {
+    const k = randInt(rng, 1, A.hi); const yes = rng() < 0.5; const n = yes ? k : pick(rng, oe3Ring(k, A.hi)); const w = NUMBER_NAMES[n]; const kw = NUMBER_NAMES[k];
+    const way = pick(rng, OE3_WAYS); const answer = yes ? 'Yes' : 'No';
+    const explain = yes ? (k === 1 ? 'Yes. Count it, one. It shows one.' : `Yes. Count them, ${countUp(k)}. It shows ${w}.`) : (k === 1 ? `No. Count it, one. It shows one, not ${w}.` : `No. Count them, ${countUp(k)}. It shows ${kw}, not ${w}.`);
+    return { type: 'choice', story: `${A.show} wants to show ${w}.`, prompt: `Does this show ${w}?`, choices: yesNo(rng), answer, explain, visual: oe3Visual(way, k), explainVisual: null,
+      whyNot: yes ? { No: { name: 'No', why: `would mean this does not show ${w}, but it does.` } } : { Yes: { name: 'Yes', why: `would mean this shows ${w}, but it shows ${kw}.` } }, alsoRight: [] };
+  }
+  const k = randInt(rng, 1, A.hi - 1); const yes = rng() < 0.5; const n = yes ? k : k + 1; const w = NUMBER_NAMES[n]; const kw = NUMBER_NAMES[k]; const he = A.he; const He = capFirst(he);
+  return { type: 'choice', story: `${A.make} is making a group of ${w} ${oe3Unit('blocks', n)}. ${He} counts, ${countUp(k)}.`, prompt: `Should ${he} stop now?`, choices: yesNo(rng), answer: yes ? 'Yes' : 'No',
+    explain: yes ? `Yes. ${He} said ${w}, so ${he} stops.` : `No. ${He} said ${kw}, not ${w} yet, so ${he} puts out one more block.`, visual: oe3Visual('blocks', k), explainVisual: null,
+    whyNot: yes ? { No: { name: 'No', why: `would mean ${he} should not stop, but ${he} said ${w}.` } } : { Yes: { name: 'Yes', why: `would mean ${he} should stop, but ${he} said ${kw}, not ${w}.` } }, alsoRight: [] };
+}
+Object.assign(GENERATORS, {
+  // Show how many (pre-K 3): which hand shows a number heard, or the same number as the child's own fingers held up, one to five.
+  'p3-show-hand': (rng) => oe3Which(rng, 3, 'fingers', rng() < 0.5),
+  // Show how many (pre-K 3): which blocks or which dots show a number heard.
+  'p3-show-things': (rng) => oe3Which(rng, 3, pick(rng, ['blocks', 'dots'])),
+  // Show how many (pre-K 3): which of two groups of another kind shows the same number as the group shown.
+  'p3-show-same': (rng) => oe3Same(rng, 3),
+  // Show how many (pre-K 3): which of two groups, of two kinds, does not show a number heard.
+  'p3-show-not': (rng) => oe3Not(rng, 3),
+  // Show how many (pre-K 3): yes or no, does this show a number, and should Musa stop now.
+  'p3-show-yesno': (rng) => oe3YesNo(rng, 3),
+  // Show it to ten (pre-K 4): the same five kinds, one to ten, six to ten on two hands and in rows of five, blocks big or little.
+  'p4-show-hand': (rng) => oe3Which(rng, 4, 'fingers', rng() < 0.5),
+  'p4-show-things': (rng) => oe3Which(rng, 4, pick(rng, ['blocks', 'dots'])),
+  'p4-show-same': (rng) => oe3Same(rng, 4),
+  'p4-show-not': (rng) => oe3Not(rng, 4),
+  'p4-show-yesno': (rng) => oe3YesNo(rng, 4),
+});
+
 // Two fractions with different bottom numbers and different amounts.
 function pickDifferentPair(rng) {
   const denoms = [2, 3, 4, 5, 6, 8, 10];
@@ -45098,7 +46159,7 @@ function explainCommonDenominator(x, y, bigger) {
 // a group alone keeps, three dots drew at about two thirds that size (pass MY: the lead's look at Clap the beats, and round one's code
 // check at Count and sort and Rhymes and shapes). A half that names its own frame keeps it, and dots beside
 // a ten frame or tens keep the frame of five, so they draw at the ten frame's dot size. Picture (ui.jsx) draws what this returns.
-export const PAIR_DRAWINGS = ['pic', 'icon', 'shape'];
+export const PAIR_DRAWINGS = ['pic', 'icon', 'shape', 'spots'];   // spots: pass OE (engineer E2), things in their places, a drawing too
 export function dotsBesideDrawing(v, other) {
   return v && v.kind === 'dots' && !v.frame && other && PAIR_DRAWINGS.includes(other.kind) ? { ...v, frame: Math.min(5, Math.max(1, v.count)) } : v;
 }
@@ -45169,6 +46230,15 @@ export function describeChoice(choice, q = null) {
   }
   const m = /^dots:(\d+)$/.exec(raw);
   if (m) return `the group with ${m[1]}`;
+  // A group of two parts (pass OE, engineer E4), named by both parts' counts and colors, as its picture draws them.
+  const pts = /^parts:(\d+)-(\d+)$/.exec(raw);
+  if (pts) return `the group with ${pts[1]} green and ${pts[2]} yellow`;
+  // Fingers held up and a group of blocks (pass OE, engineer E3: Show how many and Show it to ten), named by what is drawn, as a group of
+  // dots is: the hand with 4 fingers up, the two hands with 7 fingers up, the group of 4 little blocks.
+  const fg = /^fingers:(\d+)$/.exec(raw);
+  if (fg) return `${Number(fg[1]) > 5 ? 'the two hands' : 'the hand'} with ${fg[1]} ${fg[1] === '1' ? 'finger' : 'fingers'} up`;
+  const tg = /^things:([a-z]+)-(\d+)(?:-(big|little))?$/.exec(raw);
+  if (tg) return `the group of ${tg[2]} ${tg[3] ? tg[3] + ' ' : ''}${tg[2] === '1' ? tg[1] : tg[1] + 's'}`;
   const fc = /^face:([a-z]+)$/.exec(raw);   // a feeling face (pass MD)
   if (fc) return `the ${fc[1]} face`;
   const sh = /^shape:([a-z]+):(big|medium|small)$/.exec(raw);
@@ -54100,6 +55170,212 @@ export const WONDER = [
       { voice: 'A skeptic', says: 'My class made a book, and each of us had a page. But I could not write yet, and neither could my friends. We said our words, and our teacher wrote them down under our pictures. She wrote every word in that book, every single one! So I began to wonder if the book was really hers. She was the one who had held the pen. So I asked her about it. She said no, it was not hers. She said that the words were ours, and that she had only held the pen. I was not sure about that, so I tested it. I asked her to read me my page. It said, my truck can carry ten rocks. Those were my very own words! She would never have thought of my truck. Then I asked her to write down something of her own, and she wrote, please wash your hands. Anybody could tell those were hers. So the pen did not decide it. I think a word belongs to the one who thought it up. Her hand did the writing. My head did the making.' },
     ],
     closing: 'What page would you make for a class book?',
+  },
+  // Pass OE (Mikey, pass MB: "You don't really need me to approve wonder questions, just add them and I'll check them all later."):
+  // eight early Wonder questions, one beside each of the pass's eight pre-K math lessons (the 2027 recommendations' V.A.1, V.A.2,
+  // V.A.6 and V.A.7 at each age: counting to ten and to thirty, seeing a small group at a glance, showing a number with fingers,
+  // things or drawings, and putting groups together and taking them apart).
+  // In plain terms: a Wonder question has no right answer. A child hears the question and its three choices, picks one, and then
+  // hears four grown people each tell one small memory from their own childhood: Frederick the scientist, Chloe the artist,
+  // Georgette the grandparent of faith and Mike the skeptic. The short voices (simple) are what a child who cannot read yet hears;
+  // the long voices (perspectives) tell the same memory whole for a reader; the closing line turns the child to their own day.
+  // Each names its lesson's course: Very first steps (pre-K 3) for losing my place in my counting (Count to ten), three blocks
+  // pushed far apart (Quick look), a finger that pops up with the three (Show how many) and a long train with two cars given away
+  // (Put together, take apart); First steps (pre-K 4) for two friends whose counts differ (Count to thirty), knowing three with no
+  // counting (Quick look to six), five fingers and five dots (Show it to ten) and two and two beside three and one (Ways to make a
+  // number). Their kinds: failure, world, failure, feelings, and then failure, world, world, world; in each course the new failure
+  // and feelings questions keep a failure question and a feelings question coming by turns after a hard round (EARMARKS A151).
+  // What the voices may and may not say, as pass OD's: no voice tells a study, every line is the voice's own memory or noticing;
+  // none tells a child what to feel or says whose answer is right; no voice turns to its grown years or states its age. Every
+  // number a voice gives is counted against its story (five cars are three and two; a chair's four legs leave one of five fingers
+  // over; the clothespins are nine where the quick look said eight). The skeptic's doubts end in something he can see for himself (a
+  // count tried mad and tried calm, three blocks counted through the house, his grandpa's finger on each of three fingers, five
+  // cars that would not come out even, a ring counted from a friend's thumb, clothespins counted, a finger folded down for each dot crossed out, rocks swapped
+  // between two pockets), and his last question is left open. The grandparent's faith is her own and her family's (her
+  // grandmother's thanks at night, her blessing on the day before breakfast, grace at the table, a church bench and a church bell), and no voice answers it. A child outdoors
+  // has a grown-up named beside them (a grandmother holding her hand on the path home, in her garden and on her porch, a grandpa sweeping the walk).
+  // The one fact, read on its source's page through the fetch tool (whose quoting cannot be checked from the shell, so it is not
+  // quoted) and told as what the child saw in his dad's book: thin bands of tissue join the tendons that straighten the fingers,
+  // and can make it hard to straighten one finger alone (Wikipedia, Juncturae tendinum; a PubMed abstract, record 11210972, says
+  // independent extension of each finger is not possible because of anatomic constraints). Everything else is a child's own test.
+  // People, each as docs/CHARACTERS.md gives them: the scientist's dad and a girl and a boy he played with; the artist's mom and her
+  // friends; the grandparent's grandmother, grandfather and sister, her father and his hardware store, and their church;
+  // the skeptic's grandpa, his big brother, his dad and a friend.
+  {
+    id: 'w-early-lost-my-place-counting',
+    theme: 'failure',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'You are counting, and you forget which number comes next. So you start again at one, and you feel mad. What could help?',
+    options: ['Count with someone', 'Go slowly this time', 'Try again later'],
+    simple: [
+      { voice: 'A scientist says', says: 'I never got lost at two or three. Why? Each time I started over, I said them again! Seven just needed more turns.' },
+      { voice: 'An artist says', says: 'Mom and I sang our counting, like a song. At seven, I got stuck! Starting again was not sad. It was more singing.' },
+      { voice: 'A grandparent of faith says', says: 'Each night, my grandmother counted the good things God gave her that day. She lost count every time, and laughed! Too many, she said.' },
+      { voice: 'A skeptic says', says: 'Did mad help me count? I tried it mad. I only got to four! After a slow breath, I got to nine.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I counted my wooden animals each evening when I lined them up on the shelf, and my dad listened from the doorway. Most evenings I got lost somewhere after six. The next number would not come, and I had to go back to one. That made me mad, and one night I said that going back to one was a waste. My dad asked me a question. Where do you never get lost? I thought about it for a while. I never got lost at two, and I never got lost at three. I wanted to know why those two were so easy. So I counted how many times I said them. Every evening I started at one, and when I lost my place, I started over at one. Some evenings I started at one four times, and each time I said two and three again! But I said seven only once or twice, on the evenings when I got that far. As far as I could tell, two and three were not easier numbers. They were the numbers I had said the most, and every time I started over, they got another turn. So starting over was not a waste. It had been giving turns to the numbers at the front, again and again. After that I said six, seven, six, seven to my animals, to give seven its turns too.' },
+      { voice: 'An artist', says: 'My mom and I counted in the car, and we made it into a song. We sang one, two, three, up and up, and I tapped my knees. One day I got to seven, and then I was lost. I felt a little mad, since I had been doing so well. My mom did not say the next number for me. She just went back to one and sang it again, louder and sillier. So I sang along with her. And I noticed something as we went. I was not sad to be back at one. One was the start of the song, and I liked the song! When I draw a line and it goes wrong, starting again can feel like losing something. But nobody minds singing a good song twice. That may be why we sing our numbers. A song is a thing I am glad to begin again. We got past seven that day, and I do not remember how far. I remember that the starting over was the fun part.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother had a habit at the end of the day. She sat on the edge of my bed, and she counted the good things God had given her since morning. She counted them on her fingers. She counted the sun on the wash, and a letter from a friend, and the first beans from the garden, and me. Somewhere after her fingers ran out, she lost count, every single night. I thought that she would be mad, as I was when I lost my place. She only laughed about it! Too many to count, she said, and she seemed glad about it. Then she began again at one, and she did not get to the end that way either. I asked her once why she kept counting, if she could not finish. She said that the counting was her thank-you. I did not understand that all at once. But I knew how it felt to lose my place and feel mad. Now I had seen someone lose her place and feel rich. I believe a count that gets away from me can mean that there is plenty.' },
+      { voice: 'A skeptic', says: 'When I lost my place in my counting, I got mad, and I counted again right away, still mad. I thought that being mad would make me try harder. My grandpa was peeling potatoes at the table, and he listened. He said, let us find out if the mad helps. So I counted while I was mad, fast and loud, with my fists tight. I got lost at four that time. That was sooner than before! Then he had me take one slow breath, all the way out, and count again. I went slowly this time. I got to nine before I had to stop and think. My grandpa and I ran the same test on another morning, and it came out the same. So now I knew about it. The mad had felt like a helper, as if it could push the numbers out of me. But it had not helped me count at all. It had made me lose my place faster. Now when I get lost, I breathe first and count second. I still get lost some days. I just do not get lost as soon.' },
+    ],
+    closing: 'What do you like to count out loud?',
+  },
+  {
+    id: 'w-early-blocks-far-apart',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'Three blocks sit close together. You push them far apart. Are there more blocks now?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I pushed my three blocks far apart, then back together, again and again. The same three came back! Technically, moving is not adding.' },
+      { voice: 'An artist says', says: 'Mom and I moved my three cups far apart. It looked like more! I think my eyes were counting the table too.' },
+      { voice: 'A grandparent of faith says', says: 'We three sat close in church. Walking home, my sister skipped ahead. Holding my hand, Grandmother called, still us three! I believe love stretches.' },
+      { voice: 'A skeptic says', says: 'One block in the kitchen, one by the door, one on my bed. Still three? I walked and counted. Three! Just harder to find.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I had three blocks, a red one, a blue one and a green one, and I kept them in a little bunch by my knee. One day I pushed them far apart, each toward its own edge of the rug. My dad asked me if I had more blocks now. They did look like a lot, spread over the whole rug. I did not want to guess, so I made a test. If pushing blocks apart made more of them, then pushing them back together ought to leave some over. So I pushed them back into their bunch. There was the red one, the blue one and the green one, and nothing was left over. I pushed them apart and back again, five times in all, and I looked hard at the bunch each time. The same three came back every time, down to the chipped corner on the blue one. Technically, I had only moved my blocks, and moving is not adding. To get more, another block would have had to come from somewhere. I asked my dad where a new block could even come from. He said that was a very good question, and he had no block to answer it with.' },
+      { voice: 'An artist', says: 'I had three plastic cups, a yellow one and two blue ones, and they lived side by side on a tray. On the tray they made one small bunch, and I could put both my arms around them. One morning my mom and I set them out on the table, one at each end and one in the middle. I stepped back and looked. Something on the table had grown! The table looked so full that I wanted to say there were more cups. So I looked again, slowly, the way I look before I draw. The yellow cup was no bigger. The blue cups were no bigger. What had grown was the table I had to look across to see all three. On the tray there had been no table between them at all. I think my eyes had been counting the table along with the cups, as if a stretch of table were a cup too. When I draw three birds on a big page, I put a lot of sky between them. The page looks full, and it is still three birds. I like knowing that some of what I see is sky.' },
+      { voice: 'A grandparent of faith', says: 'On Sundays my grandmother, my sister and I sat close together on our bench in church, the three of us in a row, with my grandmother in the middle. I liked how that felt. Then church was over, and we walked home along the path through the meadow, and we did not stay close at all. My sister was older, and she skipped on ahead toward our gate. I was slow, since I wanted to look at every puddle, so my grandmother kept my hand in hers and walked at my pace. Once I looked up, and my sister was a long way in front of us, as small as my thumb. I did not like that. On the bench we had been three, and now it seemed to me that we were two and one. I said so to my grandmother. She held up three fingers on her free hand, high, where my sister could see them. Still us three, she called, and my sister waved from the gate. My grandmother did not mean that anyone should hurry. She meant that the path between us had not taken anything away. I believe love is like that. It does not get thinner when it is stretched.' },
+      { voice: 'A skeptic', says: 'I wanted to know if far apart was still three, and I mean very far apart. Blocks on a rug were easy. I could see all of them at once. So I took my three blocks, and I put one on the kitchen floor, one by the front door, and one on my bed. Now I could not see three of anything. From the kitchen I could see one block. Was it still three blocks? I did not want to just say so. I walked through the house and counted. There was one in the kitchen, and that was one. There was one by the door, and that made two. There was one on my bed, and that made three. So the number had not changed, even when my eyes could not hold it all. But something else had changed. It had taken me a long walk to find out, and my grandpa nearly stepped on the one by the door. So here is what I found. Far apart is still three, and it is a three that is harder to keep track of. I put them back in their box, where I could count them in one look.' },
+    ],
+    closing: 'What would you like to spread out and count?',
+  },
+  {
+    id: 'w-early-one-more-finger',
+    theme: 'failure',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'You want to show three fingers. One more finger pops up! What could you do?',
+    options: ['Hold it down', 'Use two hands', 'Try again slowly'],
+    simple: [
+      { voice: 'A scientist says', says: 'One finger kept popping up with its neighbor. Dad\'s book showed why. Thin bands inside my hand tie my finger cords together!' },
+      { voice: 'An artist says', says: 'I could not make three on one hand. I held up two fingers here, and one on my other hand. Mom counted. Three!' },
+      { voice: 'A grandparent of faith says', says: 'My finger would not stay down. Grandmother prayed with folded hands, one holding the other. So my other hand held my finger. Three!' },
+      { voice: 'A skeptic says', says: 'I held up my thumb and two fingers. My brother said, wrong fingers! Were they? Grandpa counted them. Three! Any three fingers make three.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I wanted to hold up three fingers, and one of my fingers would not stay down. Every time its neighbor went up, it came up too. I held it down with my thumb, and it pushed against my thumb. I asked my dad if my hand was broken. He got down his big book about the body, and we found the page with a hand on it. The drawing showed long cords running along the back of the hand, one to each finger. Those cords pull the fingers up straight. And between the cords there were thin bands, tying one cord to the next. My dad read that those bands can make it hard to lift one finger all by itself. When one goes up, its neighbor gets a little tug. So my hand was not broken, and I was not doing it wrong. As my dad\'s book had it, my fingers were tied to each other on the inside. I tried it on my dad\'s hand, and one of his fingers gave a little jump too! He just had more practice at holding it down.' },
+      { voice: 'An artist', says: 'One morning I drew three cats, and I wanted my mom to know that all three were done. She was running the vacuum, and it was much too loud for talking. So I put up my hand to show her three. Two fingers went up nicely, and then the others all came up in a bunch. I tried again, and it happened again. I felt a little mad at my hand. Then I looked at my other hand, which was just sitting in my lap, doing nothing. I held up two fingers on the first hand. I held up one finger on the other hand. Then I put my two hands side by side, and I looked at them. It was two and one, and that was three! It did not look like the three my mom made with one hand. Hers looked like a little fork. Mine looked like rabbit ears with a candle beside them. But my mom turned off the vacuum and counted my fingers, and she got three, and she came to see my three cats. It turned out that there is more than one way to make a three. When one way would not come, my hands found another, and I liked how mine looked.' },
+      { voice: 'A grandparent of faith', says: 'One morning I practiced my three at my grandmother\'s table, while we waited for breakfast. My thumb and my smallest finger were meant to stay down, and the smallest one would not. Every time I got my three, that finger crept back up. I pushed it down, and it came up again. I began to feel mad at it. Then my grandmother sat down and folded her hands on the table. She prayed for a blessing on the day, as she did every morning. I was meant to shut my eyes, and I peeked at her hands. One hand was wrapped around the other. I had seen her hands that way every morning. That morning I saw something new in them. One hand was holding the other one still. So I tried it with my own hands. I made my three, and I let my other hand come over and hold the stubborn finger down. This time my finger stayed down! My three sat on the table as neat as could be, and I kept it there until she said amen. I believe I am not asked to do every hard thing with one hand. I was given two, and one of them could help the other. After the amen I showed my grandmother my three, helping hand and all. She said that it was a fine three.' },
+      { voice: 'A skeptic', says: 'I held up three fingers for my big brother, my thumb and the two fingers next to it. He said that I was doing it wrong. He said three was the three middle fingers, with the thumb tucked in, and that everybody knew that. I looked at my hand. Was my hand really wrong? It had not felt wrong. I took my hand to my grandpa, still holding it up, and I asked him. He did not tell me who was right. He touched my thumb and said one, and my next finger and said two, and the next and said three. Then he asked my brother to hold up his kind, and he counted those the same way, and he got three again. So both hands said three. My brother\'s way and my way looked different, and they counted the same. I think the question was not which fingers. The question was how many. If four had been up, that would have been wrong, and my grandpa\'s counting would have shown it. Any three fingers will do. I still use my thumb.' },
+    ],
+    closing: 'What number do you like to show with your fingers?',
+  },
+  {
+    id: 'w-early-gave-two-train-cars',
+    theme: 'feelings',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'You made a long train of five cars. Then you gave two cars to a friend. Now your train is shorter. How does that feel?',
+    options: ['A little sad', 'Glad', 'Both'],
+    simple: [
+      { voice: 'A scientist says', says: 'My train went from five cars to three. A little shorter! My friend went from no cars to two. He had a whole train!' },
+      { voice: 'An artist says', says: 'Our two trains bumped, and the hooks clicked. Five again! I had felt sad about my short train. Apart was not forever.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother cut tulips from her long row for church. The gaps looked wrong to me! She grew them to give, she said.' },
+      { voice: 'A skeptic says', says: 'I kept three cars and gave two. Was that fair? We could not make five the same for two! Next day, he had three.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I had five wooden train cars, and I hooked them into one long train that went around the leg of the table. A boy came to play, and he had no train. So I unhooked two cars and gave them to him, and I kept three. My train looked short, and I was not sure that I liked it. So I counted what had changed. On my side of the rug, five cars had become three. That had been a train before, and it was still a train now, only a little shorter. Then I counted on his side. He had started with no cars at all. With no cars, he had nothing to hook together and nothing to send around a table leg. Now he had two cars, and two cars hook together. He had a whole train! So the same two cars had done two different jobs. Leaving me, they had made a long train a little shorter. Reaching him, they had turned a boy with no train into a boy with one. By my count, those two cars made a bigger change on his side of the rug than on mine. I still missed my long train a little. I also liked looking across the rug at the bigger change.' },
+      { voice: 'An artist', says: 'My train was five cars long, with the red car in front, and it was the longest thing I had ever made. Then my mom said that my friend needed some cars too. I took off the last two, the green one and the yellow one, and I pushed them across the rug to her. I looked at my train, and it had only three cars now. It looked so short to me. I felt sad about it, the way I feel when a long drawing gets folded in half. We played for a while, her two cars and my three. Then her little train came around the rug and bumped into the back of mine. The hooks clicked, and there it was again! There was the red car, and two more, and the green, and the yellow. All five were back in one long line, and this time there were two of us pulling it. It seems to me that I had felt sad since apart looked like the end of my long train. It was not the end. The cars had only gone visiting. A thing I take apart with care can go back together.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother grew tulips in one long row beside her front walk, and in spring I walked along that row with her every morning. One Sunday she came out early with her scissors, and she began to cut. She cut one tulip, and then another, until she held a whole armful. I looked at the row. It had gaps in it now, and it was not nearly so long. The gaps looked wrong to me, and I asked her to stop. I told her that she was spoiling it. My grandmother did not laugh at me. She said that she loved the long row too. Then she said that she had not grown it to keep. She had grown it to give. We carried the tulips to church, and she set them in the tall jar at the front, where everyone who came in could see them. I sat on our bench and looked at them all morning. The row by the walk was shorter. But more people had tulips that day than my grandmother and I. I believe some things are grown so that they can be given away. I think of that when I am asked to part with something I love. The giving may be what it was for.' },
+      { voice: 'A skeptic', says: 'I gave my friend two of my five train cars, and I kept three. Then I looked at his two and my three, and I wondered if that was fair. He had fewer than I did. So I gave him one more. Now he had three, and I had two, and that did not seem fair either! We put all five cars in a row between us and tried again. We said, one for him, one for me, until we ran out. And there was one car left over, sitting in the middle. We tried it three times, and that last car was there every time. Five would not come out the same for two friends. It was not that we were sharing badly. The number would not do it. My dad was fixing the door, and he said that some numbers are like that. So we made a plan. I had three cars that day, and the next day my friend had three. It turned out that fair does not always fit into one day. Some days it takes two.' },
+    ],
+    closing: 'Where would your train go?',
+  },
+  {
+    id: 'w-early-we-counted-different',
+    theme: 'failure',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'You and a friend count the same blocks. You say six. Your friend says seven. How could you find out who is right?',
+    options: ['Count again slowly', 'Count together', 'Ask a grown-up'],
+    simple: [
+      { voice: 'A scientist says', says: 'We slid each block away as we counted it. No block got two numbers. No block got skipped. Seven! My friend was right.' },
+      { voice: 'An artist says', says: 'Our blocks sat in a heap. I put them in one long row. There! A little block had hidden under a big one.' },
+      { voice: 'A grandparent of faith says', says: 'In his store, Father counted candles out loud into a shopper\'s basket. They both watched! He said a count we share keeps us friends.' },
+      { voice: 'A skeptic says', says: 'I counted two times. Seven, and seven! I was sure. But our blocks made a ring. I had counted the first one again.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'A girl in my class and I counted the blocks in our tower box. I said that there were six. She said that there were seven. We said it back and forth a few times, six and seven, and saying it did not change anything. I felt sure, and I could see that she felt sure too. So I thought about how a count can go wrong. I could think of two ways. A block might get counted two times, or a block might get no number at all. We needed a way to stop both. We tipped the blocks out on one side of the rug. Then we picked up one block at a time, said its number together, and set it down on the other side. A block that had crossed over could not be counted again. A block that had not crossed was still waiting. The last block went over, and we both said seven. So she had been right, and I had missed one. As far as I could tell, the blocks had been seven the whole time, whatever we said. We only had to count in a way that we could both watch.' },
+      { voice: 'An artist', says: 'My friend and I had a heap of blocks between us, all piled up like a little hill. I counted six, and she counted seven. I looked at the heap, and I could see why counting it was hard. Some blocks were on top, and some were half under, and my eyes kept jumping around. I did not know which ones I had counted already. So I took the heap apart. I laid the blocks out in one long row, like beads on a string, with a little space between each one. And there it was, a small flat block that had been lying under a big one! In the heap, nobody could see it. In the row, nobody could miss it. We counted along the row with one finger each, and we both got seven. The way I see it, some mistakes are hiding in the way a thing is piled. Before I say who is wrong, I like to lay everything out where we both can see it. A row has no place to hide.' },
+      { voice: 'A grandparent of faith', says: 'My father sold candles at his hardware store, plain white ones, and he kept them in a deep drawer. When a woman asked for ten, he did not scoop them up and hand them over all at once. He counted them out loud, one candle at a time, into her basket. The woman watched every candle, and my father watched every candle. I asked him once why he did it so slowly, when he could count in his head much faster. He said that a count in his head was his alone. If he was wrong, nobody could catch it, and if he was right, the woman still had to take his word. A count said out loud belonged to both of them. Once a woman said, wait, that is one too many. My father counted again, and she was right, and he thanked her for it. He said that a count we share keeps us friends. I believe honest dealing is one of the ways we love our neighbors. When my sister and I did not agree about the eggs in the basket, we counted them out loud, into a bowl.' },
+      { voice: 'A skeptic', says: 'My friend and I counted the blocks we had set out in a ring on the floor. He said that there were six, and I said seven. So I counted again to check, and I got seven again. That settled it for me. I had counted two times and got the same number both times, so I was sure that I was right. My friend did not think so. He put his thumb on one block and said, start here. I counted around the ring from his thumb. When I came back around to his thumb, I had said six. Then I saw what I had done. A ring has no end, and I had not marked where I began. Both times I had gone all the way around and counted my first block once more. I had made the same mistake two times, and it had given me the same wrong number two times. I used to think that getting an answer twice meant it was right. Now I think it can mean that I went wrong the same way twice. My friend\'s thumb found what my second count could not.' },
+    ],
+    closing: 'What could you and a friend count together?',
+  },
+  {
+    id: 'w-early-knew-without-counting',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'You look at three apples. Right away, you know there are three. You did not count. How did you know?',
+    options: ['My eyes just know', 'I counted very fast', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad showed me three spoons and hid them fast. Too fast to count! I still said three. So my eyes had not counted.' },
+      { voice: 'An artist says', says: 'I think three has a look. Three round crackers make a little pointy hat! Two make a pair of eyes. I know the look.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother did not count us at supper. She looked at one empty chair and said, where is your sister? She knew each of us.' },
+      { voice: 'A skeptic says', says: 'My quick look knew three cookies. Then Grandpa tipped out some clothespins. Eight, I said! We counted nine. For a big bunch, I count.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I could look at three spoons on the table and know that there were three, and I did not feel myself count them. I wondered if I was counting anyway, only very fast, too fast to notice. My dad and I made a test for that. He put some spoons under a dish towel. Then he lifted the towel and dropped it back, as fast as a blink. There was no time to count, not even quickly. I had only one look. He showed me two, and I said two. He showed me three, and I said three, and I was right each time. So I had not been counting fast. I could not have been. There had been no time to say one, two, three. As near as I could tell, something in my eyes and my head was taking in the whole group at once, without going one by one. I asked my dad how it works. He said that he did not know. I liked that there was a thing my own eyes could do that neither of us could explain yet.' },
+      { voice: 'An artist', says: 'I think three has a look of its own. I found that out with crackers. My mom put three round crackers on my plate, and they sat in a little pointy shape, like a hat. I knew they were three before I thought about it at all. The next day she gave me two, and two looked like a pair of eyes looking up at me. Four crackers sat like the corners of a box. I did not have to count any of them. I knew each look, the way I know my mom\'s coat on its hook without reading a name on it. Then one day three round crackers came in a row, all in a line, and I had to stop for a moment. It was still three, but it was wearing a different look! So I learned that one too. To me, small numbers are like faces. I do not count a face. I just know who it is, and I know a few more of them every week.' },
+      { voice: 'A grandparent of faith', says: 'There were four chairs at my grandmother\'s supper table, one for my grandfather, one for my sister, one for me and one for her. One evening my grandmother came in from the kitchen with the soup pot in her hands. She looked at the table once, at the one chair with nobody in it, and she said, where is your sister? She had not counted us. I watched her, and her lips did not move, and her finger did not point. She had only looked at us. I asked her how she knew so fast that one of us was missing. She said that she was not looking for a number. She was looking for us. She knew my grandfather\'s big shoulders, and my elbows on the table, and the way my sister swung her feet under her chair. An empty place among the people she loved showed up to her like a missing tooth. Then she sent my grandfather to fetch my sister from the porch, and we said grace when all of us were there. I believe that is how love looks at a table. It does not count heads. It knows each one, and it knows when one is not there.' },
+      { voice: 'A skeptic', says: 'My quick look was good, and I was proud of it. There were three cookies on a plate, and I knew without counting. There were two birds on the fence, and I knew. I began to think that I did not need counting at all. Then one afternoon my grandpa tipped his bag of clothespins out on the table, and he asked me how many. I took one look, and I said eight. I said it fast, the way I said three. He asked if I wanted to check. I did not think that I needed to. But we counted them, one at a time, and there were nine. My quick look had felt just as good with the clothespins as it did with the cookies. That was the part I did not like. So now I know where my quick look works. It works for a few. For a big bunch it only gives me a guess that feels like knowing. The trick is to tell which one I have. When it is a big bunch, I count.' },
+    ],
+    closing: 'Look around you. What can you see two or three of?',
+  },
+  {
+    id: 'w-early-fingers-and-dots',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'You hold up five fingers. Your friend draws five dots. Fingers are not dots! Are they both five?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I put one fingertip on each dot. Every finger had a dot. Every dot had a finger. None left over! So both were five.' },
+      { voice: 'An artist says', says: 'I tried to paint just five, all by itself. It would not come! I painted five fish. I think five has to wear something.' },
+      { voice: 'A grandparent of faith says', says: 'The church bell rang five times. Eyes shut, I counted. Five, with nothing to see! I believe some real things cannot be seen.' },
+      { voice: 'A skeptic says', says: 'Were fingers and dots both five? I folded one finger down. My friend crossed out one dot. Both four! Again. Both three!' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My friend drew five dots on a paper, and I held up five fingers, and we both said that we had five. That puzzled me a great deal. A finger is long and warm, and it bends. A dot is a little round mark. They are not alike in any way that I could see. So how could they both be five? I made a test for it. I put my hand down on his paper, and I set one fingertip on each dot. My thumb took the first dot, and my next finger took the second. I went on until my smallest finger had a dot of its own. Then I looked for leftovers. There was no dot without a finger, and there was no finger without a dot. They matched, one to one, all the way across. Technically, that matching is what both five means. It does not matter what the things are. If they can pair up with nothing left over, they are the same number. After that I matched my fingers to the legs of a chair, and I had one finger with nowhere to go.' },
+      { voice: 'An artist', says: 'I had my paints out one afternoon, and I decided to paint a five. I did not mean five apples or five boats. I meant five, all by itself, with nothing else in the picture. I dipped my brush, and then I stopped. What does five look like? I did not know where to put the paint. I could paint the curly mark that we write for five. But that is only its name, the way the letters of my name are not me. So I painted five fish. Then I painted five stars, and five fat raindrops. Every one of those pictures had five in it, and not one of them was just five. I think five does not come out by itself. It has to wear something, fish or stars or fingers or dots. So my friend\'s dots and my fingers were both five, wearing different clothes. I tried once more with kites, and five came out wearing kites.' },
+      { voice: 'A grandparent of faith', says: 'The bell in our church tower told the hours, and from my grandmother\'s porch I could hear it plainly. One evening it began to ring while I was shelling peas beside her. I shut my eyes, and I counted the rings. There were five of them, and then the air was quiet again. I opened my eyes and looked around. There was nothing to see. The rings had not left five of anything on the porch. I could not pick them up or line them up in a row. And still there had been five, as surely as there were five peas in the pod in my hand. I asked my grandmother where the five had gone. She said that it had not gone anywhere, since it was not a thing I could hold. It was five o\'clock, she said, and time to set the table. I believe some of the realest things are like that. I cannot see them or keep them in a box. I only know that they were there, and that I counted them myself.' },
+      { voice: 'A skeptic', says: 'Five was where my count of my fingers stopped, and five was where my friend\'s count of his dots stopped. He said that this made them the same. I wanted to try them a little harder than that. Maybe they only agreed at five, and nowhere else. So I made a guess that I could check. If the two were truly the same number, then the same change ought to leave them the same. I folded one finger down, and my friend crossed out one of his dots. We counted again, and I had four, and so did he. We did it once more, and we both had three! Then we both had two, and after that we both had one. Each time I watched to see if one of us would come out with more. Neither of us ever did. Then I folded my last finger down, and he crossed out his last dot. I had a fist, and he had a paper of crossed-out dots. I asked my grandpa if a fist and that paper were the same number too. He said that he would have to think about what number a fist is. I am still thinking about it myself.' },
+    ],
+    closing: 'What could you show five of right now?',
+  },
+  {
+    id: 'w-early-two-and-two',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'Two and two make four. Three and one make four too. Are they the same?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I made two and two with blocks, then three and one. Pushed together, each made four. I could not tell which four was which!' },
+      { voice: 'An artist says', says: 'Two and two looked like friends in pairs. Three and one looked like one friend left out! Same four. To me, a different picture.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother had four plums for my sister and me. Three and one make four. She gave us two and two. That four was fair!' },
+      { voice: 'A skeptic says', says: 'Three rocks in one pocket, one in the other. I swapped them. One and three! Was that new? The heavy side just moved.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I had four blocks, and I liked to find out things about them. One day I made two little towers, with two blocks in each. I pushed the towers together and counted, and there were four. Then I took them apart and built them another way. This time one tower had three blocks, and one block sat by itself. I pushed those together and counted, and there were four again. Then I did something else. I made two and two, and I shut my eyes, and my dad pushed them together. I made three and one, and he pushed those together too. When I looked, there were two piles of four, and I could not tell which was which. The blocks kept no mark of how they had been put together. From what I could count, the four did not care how it had been made. Two and two had gone in, and three and one had gone in, and the same thing had come out. I had my dad mix them up again, and I guessed wrong.' },
+      { voice: 'An artist', says: 'I laid four shells on my blanket, two here and two there. They looked like two pairs of friends, walking side by side. Every shell had somebody beside it. Then I moved one shell over, so that there were three in a bunch and one off by itself. It was the same four shells. I had not taken any away, and I counted to be sure. But the picture had changed, and so had the feeling. Now the three looked like they were having a party, and the one looked left out. I felt a little sad for that one shell. I moved it back, and the sad feeling went away, and it was two and two again. To me, a number can tell how many, and it cannot tell how things are sitting together. Four is still four each time. But two and two is a calm picture, and three and one is a picture with a story in it. When I draw four of anything, I think about which four I mean.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother came in from the garden with four plums in her apron, the first ripe ones of the summer. There were two of us waiting for them, my sister and I. My sister was older, and she said that she ought to have three, and I could have one. She said that three and one make four, so all four plums would be given out, and nothing would be wasted. It was true about the four. I could not say what was wrong with it, and I felt mad anyway. My grandmother put two plums in my sister\'s hand and two in mine. She said that three and one make four, and two and two make four, and that the plums would not know the difference. But the two of us would know. I believe a number can come out right and still not be right between people. My grandmother counted the plums, and then she looked at our faces. That was the count she went by. We ate our plums on the back step, and mine were as sweet as my sister\'s.' },
+      { voice: 'A skeptic', says: 'I had four rocks, each as big as an egg, from the path by the back step, where my grandpa was sweeping, and two pockets in my pants. I put three rocks in one pocket and one rock in the other. That side hung down heavy, and I had to hold my pants up as I walked. Three and one made four, and I could feel which side had the three. Then I wondered about one and three. Was that another way to make four, or the same way over again? I took the rocks out and swapped them. Now the other pocket had the three. The heavy side had moved across, and nothing else had changed. I still had a heavy side and a light side, and I still had four rocks. I said that it was the same way, only turned around. My big brother said that it was a new way, since a different pocket was full. We went back and forth about it until supper, and neither of us could show the other. I liked that four rocks could hold a question that big. We did not settle it. I put the rocks back by the step.' },
+    ],
+    closing: 'What could you make with four blocks?',
   },
   {
     id: 'w-growing-left-it-at-home',

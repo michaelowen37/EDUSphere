@@ -32,7 +32,8 @@ let passed = 0, failed = 0; const ok = (name, cond, info) => { if (cond) { passe
 // Every kind of answer a tile draws as a drawing (choiceFace in ui.jsx): until round one's code check the counted groups, the clocks, the
 // writing and the looks of dots were left out as "read by their own checks", and none was; with them read, dots on a dark tile, bars on a
 // light one and digital clocks on a dark one fell short.
-const KINDS = ['icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'shares', 'dots', 'look', 'bar', 'tower', 'tens', 'array', 'clock', 'digital', 'print'];
+const KINDS = ['icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'shares', 'dots', 'look', 'bar', 'tower', 'tens', 'array', 'clock', 'digital', 'print',
+  'parts', 'fingers', 'things'];   // since pass OE: the two parts, the hands and the blocks on an answer tile
 const BAR = 0.95;
 // Each theme's resting, right and wrong tiles, read from the page itself (round one's screen read: typed into the test, a changed greenSoft
 // or claySoft would have been measured against the old color and passed): a resting tile's background, then a wrong tap and Check answer,

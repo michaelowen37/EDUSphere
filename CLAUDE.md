@@ -19,7 +19,7 @@ docs/DECISIONS.md. What to do when something breaks lives in docs/RUNBOOK.md. St
 
 ## Commands
 - `./check.sh` — runs everything (rules tests, curriculum coverage, build, render smoke, syntax, the browser tests). Must end with `ALL CHECKS PASSED`. It takes about three hours (187 minutes in pass NP's final run and 191 in pass NQ's mid-pass run), so start it detached, as part two's Running check.sh line says, once a pass's first build is in and again at its end, run the fast tests a change touches after each change, and paste its last line.
-- `node --max-old-space-size=4096 tests/logic.test.mjs` — rules only; fastest loop while changing logic (since pass NR its whole run needs more than Node's default heap).
+- `node --max-old-space-size=4096 tests/logic.test.mjs` — rules only; fastest loop while changing logic (since pass NR its whole run was given more than Node's default heap; since pass OE each top-level block runs in a function of its own, and a run holds about 1.1 GB of heap). Write a new block `{ await (async () => { ... })(); }` (tools/rules-block.mjs's self-test holds it).
 - `tsc` prints one line `Cannot find module 'react'` — ignore that line only.
 - `./check.sh` step 10 is a real-browser click-through (`tests/e2e/click-through.mjs`, headless Chromium, about nine minutes run alone, 525 seconds in pass NL on a passing run, not counting ./build.sh and node tests/e2e/make-page.mjs, which come first, since the page is made from the build). If step 10 fails, read its FAIL line in /tmp/edu_click_through.log: it names the screen and the tap.
 

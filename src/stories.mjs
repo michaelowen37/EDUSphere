@@ -8729,6 +8729,252 @@ STORIES['fix-our-writing'] = {
   ],
 };
 // End of pass OD (story writer).
+// Pass OE (story writer): the short stories of the eight pre-K lessons that open Domain V, mathematics, at its first skill, numbers
+// and operations (TEA 2027 V.A.1, V.A.2, V.A.6 and V.A.7, at each age). In plain terms: each is a small picture-book story a child
+// hears after the lesson's first passed round, with one child, a problem the easy way cannot solve, a grown-up near, and a closing
+// line that says the lesson's own sentence word for word. In The basket car a boy says his numbers his own way, and he and Dad cannot
+// reach ten together until they say them in the same order. In The wobbly flamingo a girl gets stuck after nineteen and after
+// twenty-nine while her mom stands on one leg. In Before they melt a girl's snowflakes melt before she can count them, so she learns
+// to look. In Into the tunnel a toy train is gone before a boy can count its cars, and too long for one look, until he sees three and
+// three. In What his hand said a boy asks for three pancakes with a whole hand of fingers, and then shows three with fingers, things
+// and a drawing. In A bucket of leaves a girl's seven fingers come undone at a gate, and leaves in a bucket carry her number back.
+// In A seat for the bear a bus of two chairs has no seat for a bear until a stool joins it, and comes apart again at cleanup time. In
+// Caterpillars on the table a girl is sure six is five and one, until she counts her brother's three and three. Every child is a
+// one-off of their story alone, and no core cast appears.
+STORIES['count-to-ten'] = {
+  about: 'a laundry basket race car that goes on ten, a boy who says his numbers his own way, and the order that lets him and Dad count together',
+  more: [{ serial: 'S4348', after: 1, alt: 'The boy in the laundry basket shouting his numbers with both arms up, his dad still counting behind him' }, { serial: 'S4349', after: 5, alt: 'The boy and his dad saying each number together, the boy holding on to the sides of the basket' }, { serial: 'S4350', after: 6, alt: 'The dad pushing the basket fast across the rug, the boy laughing inside it' }, { serial: 'S4351', after: 7, alt: 'The boy pushing the basket with his teddy bear riding in it, his dad cheering' }],
+  title: 'The basket car', art: 'S4347', cast: [],
+  alt: 'A small boy sitting in a laundry basket on a rug, his dad kneeling behind it with both hands on its rim',
+  words: [
+    'The laundry basket was Tariq\'s race car, and Dad was its engine. Count with me, said Dad, and on ten, off we go!',
+    'Tariq knew lots of numbers, and he liked to say them his own way. One, two, five, three, ten! he shouted.',
+    'But Dad had only counted to four. Their numbers bumped into each other, and the race car stayed put.',
+    'Go, Dad, go! said Tariq. Not yet, said Dad, because we did not reach ten together.',
+    'We say the numbers in the same order every time, said Dad. That way, we can say them together.',
+    'So they began again, slowly, and each number was a word of its own. One, two, three, four, five, six, seven, eight, nine, ten! they said together.',
+    'Vroom! Dad pushed the basket across the rug so fast that Tariq\'s tummy tickled.',
+    'Next, it was his teddy bear\'s turn. Tariq was the engine now, and he counted all by himself. One, two, three, four, five, six, seven, eight, nine, ten! said Tariq, and off went the bear.',
+    'We say the numbers in the same order every time. We start with one, and each number is a word of its own.',
+  ],
+  audio: [
+    '[warmly] The laundry basket was Tariq\'s race car, and Dad was its engine. [in a deep, jolly voice, playful] Count with me, said Dad, and on ten, off we go!',
+    '[playful] Tariq knew lots of numbers, and he liked to say them his own way. [in a small, bouncy voice, loudly] One, two, five, three, ten! he shouted.',
+    '[slowly] But Dad had only counted to four. [puzzled] Their numbers bumped into each other, and the race car stayed put.',
+    '[in a small, bouncy voice, eager] Go, Dad, go! said Tariq. [in a deep, jolly voice, kindly] Not yet, said Dad, because we did not reach ten together.',
+    '[pause] [in a deep, jolly voice, warmly] We say the numbers in the same order every time, said Dad. That way, we can say them together.',
+    '[calmly] So they began again, slowly, and each number was a word of its own. [slowly, two voices together] One, two, three, four, five, six, seven, eight, nine, ten! they said together.',
+    '[a toy car engine revving] Vroom! [lively] Dad pushed the basket across the rug so fast that Tariq\'s tummy tickled.',
+    '[cheerful] Next, it was his teddy bear\'s turn. [calmly] Tariq was the engine now, and he counted all by himself. [in a small, bouncy voice, proudly] One, two, three, four, five, six, seven, eight, nine, ten! said Tariq, [warmly] and off went the bear.',
+    '[slowly, warmly] We say the numbers in the same order every time. We start with one, and each number is a word of its own.',
+  ],
+};
+STORIES['count-to-thirty'] = {
+  about: 'a mom standing on one leg like a flamingo, a girl who gets stuck after nineteen and again after twenty-nine, and the numbers that keep going',
+  more: [{ serial: 'S4353', after: 2, alt: 'The girl stopping with one finger on her chin while her mom\'s leg begins to wobble' }, { serial: 'S4354', after: 5, alt: 'The mom hopping and flapping her arms, the girl watching with wide eyes' }, { serial: 'S4355', after: 6, alt: 'The mom with both feet down in the cool grass, the girl cheering' }, { serial: 'S4356', after: 7, alt: 'The girl standing on one leg like a flamingo, her arms out, her mom clapping beside her' }],
+  title: 'The wobbly flamingo', art: 'S4352', cast: [],
+  alt: 'A mom standing on one leg like a flamingo in a backyard, her arms out, and a small girl in front of her, counting',
+  words: [
+    'Out in the backyard, Mom stood on one leg like a flamingo. Count as high as you can, she said, and I will stand like this!',
+    'Odalys counted fast and loud. She zipped past ten, past eleven and twelve, and on through thirteen, fourteen and fifteen.',
+    'Sixteen, seventeen, eighteen, nineteen, she sang, and then she stopped. What comes after nineteen? Is it ten-teen? she asked, and Mom\'s leg began to wobble.',
+    'The numbers keep going, said Mom, in the same order every time. After nineteen comes twenty, and then the numbers you know come back, twenty-one, twenty-two, twenty-three!',
+    'Odalys took it from there. Twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, she counted, and she stopped again. Twenty-ten? she asked.',
+    'Mom hopped and flapped her arms. After twenty-nine comes a brand-new word, thirty! she puffed.',
+    'Thirty! shouted Odalys. Down came Mom\'s foot with a thump in the cool grass.',
+    'Then Odalys was the flamingo, and she only wobbled a little. She did her own counting. Eighteen, nineteen, twenty! she said, and on she went. Twenty-eight, twenty-nine, thirty! said Odalys.',
+    'The numbers keep going, in the same order every time. After nineteen comes twenty, and after twenty-nine comes thirty.',
+  ],
+  audio: [
+    '[warmly] Out in the backyard, Mom stood on one leg like a flamingo. [in a warm, laughing voice, playful] Count as high as you can, she said, and I will stand like this!',
+    '[lively] Odalys counted fast and loud. She zipped past ten, past eleven and twelve, and on through thirteen, fourteen and fifteen.',
+    '[in a quick, clear voice, singing] Sixteen, seventeen, eighteen, nineteen, she sang, [slowly] and then she stopped. [in a quick, clear voice, puzzled] What comes after nineteen? Is it ten-teen? she asked, [playful] and Mom\'s leg began to wobble.',
+    '[pause] [in a warm, laughing voice, kindly] The numbers keep going, said Mom, in the same order every time. After nineteen comes twenty, and then the numbers you know come back, twenty-one, twenty-two, twenty-three!',
+    '[calmly] Odalys took it from there. [in a quick, clear voice, steadily] Twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, she counted, [slowly] and she stopped again. [in a quick, clear voice, puzzled] Twenty-ten? she asked.',
+    '[playful] Mom hopped and flapped her arms. [in a warm, laughing voice, out of breath] After twenty-nine comes a brand-new word, thirty! she puffed.',
+    '[in a quick, clear voice, delighted] Thirty! shouted Odalys. [cheerful] Down came Mom\'s foot with a thump in the cool grass.',
+    '[warmly] Then Odalys was the flamingo, and she only wobbled a little. She did her own counting. [in a quick, clear voice, proudly] Eighteen, nineteen, twenty! she said, [calmly] and on she went. [in a quick, clear voice, proudly] Twenty-eight, twenty-nine, thirty! said Odalys.',
+    '[slowly, warmly] The numbers keep going, in the same order every time. After nineteen comes twenty, and after twenty-nine comes thirty.',
+  ],
+};
+// Why the flakes melt before the count (pass OE's fix round, round one's story read, S7): a snowflake lasts long enough to look at on
+// a cold sleeve, so the story's mitten is warm from her pocket, and Mom says so. That warmth melts a flake is UCAR's, in its Catching
+// Snowflakes activity: "Keep your hands at the paper's edges so avoid melting or crushing the snowflakes."
+STORIES['quick-look'] = {
+  about: 'snowflakes that melt on a red mitten before a girl can count them, and the quick look that tells her how many',
+  more: [{ serial: 'S4358', after: 3, alt: 'The girl pointing at her red mitten, where her snowflakes have turned into tiny wet dots' }, { serial: 'S4359', after: 5, alt: 'Two big snowflakes side by side on the red mitten, the girl only looking at them' }, { serial: 'S4360', after: 7, alt: 'Three big snowflakes scattered on the red mitten, the girl smiling up at her mom' }, { serial: 'S4361', after: 8, alt: 'The girl with a pink nose holding out her mitten in the falling snow, her mom smiling beside her' }],
+  title: 'Before they melt', art: 'S4357', cast: [],
+  alt: 'A small girl holding out her red mitten to catch falling snowflakes, her mom standing close beside her',
+  words: [
+    'Big, fluffy snowflakes drifted down. Blanche held out her red mitten, warm from her pocket, to catch some. Mom stood close beside her in the cold yard.',
+    'A few landed on her mitten. How many do I have? asked Blanche, and she pointed to count them.',
+    'One, she began. But they had melted already, every last flake.',
+    'It happened again and again. Each time Blanche started to count, her snowflakes turned into tiny wet dots.',
+    'Your warm mitten melts them too fast for counting, said Mom. But some groups we can see without counting. Just look, and tell me how many.',
+    'More snowflakes landed, side by side, and this time Blanche did not point at all. She only looked. Two! she said.',
+    'Those melted, and more came floating down. They landed all scattered, down by her thumb and up by her fingertips.',
+    'Three! said Blanche, as quick as a blink. You saw them all at once, said Mom.',
+    'Blanche caught snowflakes until her nose turned pink, and she never pointed again. She looked, and she knew. Then Mom took her inside to get warm.',
+    'Some groups we can see without counting. A quick look can tell us how many.',
+  ],
+  audio: [
+    '[softly] Big, fluffy snowflakes drifted down. [warmly] Blanche held out her red mitten, warm from her pocket, to catch some. [calmly] Mom stood close beside her in the cold yard.',
+    '[warmly] A few landed on her mitten. [in a little, breathy voice, curious] How many do I have? asked Blanche, [calmly] and she pointed to count them.',
+    '[in a little, breathy voice, slowly] One, she began. [softly] But they had melted already, every last flake.',
+    '[calmly] It happened again and again. [slowly] Each time Blanche started to count, her snowflakes turned into tiny wet dots.',
+    '[pause] [in a soft, cozy voice, kindly] Your warm mitten melts them too fast for counting, said Mom. But some groups we can see without counting. Just look, and tell me how many.',
+    '[softly] More snowflakes landed, side by side, and this time Blanche did not point at all. [slowly] She only looked. [in a little, breathy voice, delighted] Two! she said.',
+    '[calmly] Those melted, and more came floating down. [curious] They landed all scattered, down by her thumb and up by her fingertips.',
+    '[in a little, breathy voice, brightly] Three! said Blanche, [playful] as quick as a blink. [in a soft, cozy voice, pleased] You saw them all at once, said Mom.',
+    '[warmly] Blanche caught snowflakes until her nose turned pink, and she never pointed again. [proudly] She looked, and she knew. [calmly] Then Mom took her inside to get warm.',
+    '[slowly, warmly] Some groups we can see without counting. A quick look can tell us how many.',
+  ],
+};
+STORIES['quick-look-six'] = {
+  about: 'a toy train that rolls into its tunnel too soon to count, and the small groups a boy learns to see inside it',
+  more: [{ serial: 'S4363', after: 1, alt: 'The boy pointing at the toy train as its last car rolls into the box tunnel' }, { serial: 'S4364', after: 5, alt: 'The whole toy train out on the track, three red cars and then three blue cars behind the little green engine, the boy pointing at it' }, { serial: 'S4365', after: 7, alt: 'The boy touching the last car of the stopped toy train as he counts, his uncle holding the engine still' }, { serial: 'S4366', after: 8, alt: 'The toy train rolling back into the box tunnel, the boy and his uncle smiling' }],
+  title: 'Into the tunnel', art: 'S4362', cast: [],
+  alt: 'A small boy and his uncle beside a toy train track laid in a big loop, a little green engine coming out of a box tunnel',
+  words: [
+    'Ignacio\'s uncle laid a train track in a big loop, with a box for a tunnel. A little green engine pulled its cars around and around, clickety-clack.',
+    'How many cars is it pulling? asked his uncle. Ignacio pointed. One, two, he counted, but the train rolled into the tunnel.',
+    'Next time, he tried a quick look at the whole train. Is it five, he asked, or seven?',
+    'That is a lot for a single look, said his uncle. But we can see small groups without counting them. Look for small groups in the train.',
+    'Clickety-clack, here it came again. This time Ignacio saw red cars in front and blue cars behind.',
+    'Three red cars and three blue cars! said Ignacio. Three and three, he said, that makes six!',
+    'His uncle reached out and held the little engine still. Count and check, he said.',
+    'Ignacio touched each car. One, two, three, four, five, six! he counted, and he was right.',
+    'Off went the train, back into the tunnel. This time Ignacio knew how many cars would come out.',
+    'We can see small groups without counting them. In a bigger group, we look for the small groups inside.',
+  ],
+  audio: [
+    '[warmly] Ignacio\'s uncle laid a train track in a big loop, with a box for a tunnel. [lively] A little green engine pulled its cars around and around, [a toy train clattering along its track] clickety-clack.',
+    '[in a low, friendly voice, curious] How many cars is it pulling? asked his uncle. [calmly] Ignacio pointed. [in a small, careful voice, slowly] One, two, he counted, [calmly] but the train rolled into the tunnel.',
+    '[thoughtful] Next time, he tried a quick look at the whole train. [in a small, careful voice, puzzled] Is it five, he asked, or seven?',
+    '[pause] [in a low, friendly voice, kindly] That is a lot for a single look, said his uncle. But we can see small groups without counting them. Look for small groups in the train.',
+    '[playful] Clickety-clack, here it came again. [slowly] This time Ignacio saw red cars in front and blue cars behind.',
+    '[in a small, careful voice, brightly] Three red cars and three blue cars! said Ignacio. [in a small, careful voice, slowly] Three and three, he said, that makes six!',
+    '[calmly] His uncle reached out and held the little engine still. [in a low, friendly voice] Count and check, he said.',
+    '[calmly] Ignacio touched each car. [in a small, careful voice, proudly] One, two, three, four, five, six! he counted, [warmly] and he was right.',
+    '[cheerful] Off went the train, back into the tunnel. [proudly] This time Ignacio knew how many cars would come out.',
+    '[slowly, warmly] We can see small groups without counting them. In a bigger group, we look for the small groups inside.',
+  ],
+};
+STORIES['show-how-many'] = {
+  about: 'a boy who asks for three pancakes with a whole hand of fingers, and the fingers, the pancakes and the drawing that show three',
+  more: [{ serial: 'S4368', after: 2, alt: 'The boy pointing at a tall stack of five pancakes on a big plate, his other hand still up with every finger spread wide' }, { serial: 'S4369', after: 5, alt: 'The boy holding up three fingers, his thumb and his little finger tucked down, his grandma smiling' }, { serial: 'S4370', after: 6, alt: 'Three pancakes on the boy\'s own plate, his grandma taking back the big plate with the rest' }, { serial: 'S4371', after: 7, alt: 'The boy holding up his drawing of three round pancakes on a card, his grandma smiling' }],
+  title: 'What his hand said', art: 'S4367', cast: [],
+  alt: 'A grandma flipping a pancake at the stove, and a small boy waiting at the kitchen table',
+  words: [
+    'Grandma was flipping pancakes, and the kitchen smelled warm and sweet. How many would you like, Nikhil? she called.',
+    'Three, please! said Nikhil. He held up his hand to show her, with every finger spread wide.',
+    'Grandma looked at his hand and set down a big plate with a tall stack. Nikhil touched each pancake. One, two, three, four, five! he counted. That is not three! he said.',
+    'Your mouth said three, said Grandma, but your hand showed me five.',
+    'We can show a number with fingers, things or drawings, she said. Can you show me three fingers?',
+    'Nikhil tucked down his thumb and his little finger. One, two, three, he counted. Now his hand and his mouth said the same number.',
+    'Next he showed three with things. One, two, three, he said, as he slid pancakes onto his own plate. The rest went back to Grandma.',
+    'After breakfast, he showed three with a drawing. He drew three round pancakes on a card, and Grandma kept it for tomorrow.',
+    'The next morning, Grandma looked at the card and made just three.',
+    'We can show a number with fingers, things or drawings. Each way shows how many.',
+  ],
+  audio: [
+    '[warmly] Grandma was flipping pancakes, and the kitchen smelled warm and sweet. [in a warm, crackly voice, cheerful] How many would you like, Nikhil? she called.',
+    '[in a small, sure voice, happily] Three, please! said Nikhil. [calmly] He held up his hand to show her, with every finger spread wide.',
+    '[calmly] Grandma looked at his hand and set down a big plate with a tall stack. [slowly] Nikhil touched each pancake. [in a small, sure voice, slowly] One, two, three, four, five! he counted. [in a small, sure voice, surprised] That is not three! he said.',
+    '[in a warm, crackly voice, playful] Your mouth said three, said Grandma, but your hand showed me five.',
+    '[pause] [in a warm, crackly voice, kindly] We can show a number with fingers, things or drawings, she said. Can you show me three fingers?',
+    '[thoughtful] Nikhil tucked down his thumb and his little finger. [in a small, sure voice, slowly] One, two, three, he counted. [brightly] Now his hand and his mouth said the same number.',
+    '[cheerful] Next he showed three with things. [in a small, sure voice, slowly] One, two, three, he said, [calmly] as he slid pancakes onto his own plate. The rest went back to Grandma.',
+    '[warmly] After breakfast, he showed three with a drawing. [calmly] He drew three round pancakes on a card, and Grandma kept it for tomorrow.',
+    '[proudly] The next morning, Grandma looked at the card and made just three.',
+    '[slowly, warmly] We can show a number with fingers, things or drawings. Each way shows how many.',
+  ],
+};
+STORIES['show-ten'] = {
+  about: 'sunflowers at the far end of the garden, a number that slips away at the gate, and the bucket of leaves that carries it back',
+  more: [{ serial: 'S4373', after: 2, alt: 'The girl holding up seven fingers, five on one hand and two on the other, tall sunflower stems behind her' }, { serial: 'S4374', after: 3, alt: 'The girl pushing the garden gate open with both hands, looking puzzled' }, { serial: 'S4375', after: 5, alt: 'The girl dropping a dry leaf into her little bucket at the foot of a tall sunflower' }, { serial: 'S4376', after: 7, alt: 'The girl drawing seven round sunflowers in the garden book on her grandpa\'s lap, the bucket of leaves beside them' }],
+  title: 'A bucket of leaves', art: 'S4372', cast: [],
+  alt: 'A grandpa in a chair on the porch with one leg resting on a stool, and a small girl running down the garden',
+  words: [
+    'Grandpa\'s knee was sore, so he stayed on the porch. Have my sunflowers opened? he asked, and he watched Dominique run down the garden to see.',
+    'They had! Dominique touched each scratchy stem as she counted. One, two, three, four, five, six, seven! she said.',
+    'To carry the number back, she held up five fingers on one hand and two on the other.',
+    'But the garden gate had swung shut. Dominique needed both hands to open it, and her number slipped away.',
+    'Was it six, or was it eight? she asked. Hands get busy, said Grandpa. But we can show a number with fingers, things or drawings. This time, try things.',
+    'So Dominique took her little bucket from the porch. For every sunflower, she dropped a dry, crackly leaf into it.',
+    'This time her hands opened the gate, and the number rode along in the bucket. Seven leaves, so seven sunflowers! she told Grandpa.',
+    'Then Grandpa handed her his pencil, and she drew seven round sunflowers in his garden book. Now the number will stay, he said.',
+    'We can show a number with fingers, things or drawings. Things and drawings keep a number when our hands are busy.',
+  ],
+  audio: [
+    '[warmly] Grandpa\'s knee was sore, so he stayed on the porch. [in a slow, gravelly voice, curious] Have my sunflowers opened? he asked, [lively] and he watched Dominique run down the garden to see.',
+    '[brightly] They had! [calmly] Dominique touched each scratchy stem as she counted. [in a clear, piping voice, slowly] One, two, three, four, five, six, seven! she said.',
+    '[calmly] To carry the number back, she held up five fingers on one hand and two on the other.',
+    '[slowly] But the garden gate had swung shut. [puzzled] Dominique needed both hands to open it, and her number slipped away.',
+    '[in a clear, piping voice, puzzled] Was it six, or was it eight? she asked. [pause] [in a slow, gravelly voice, kindly] Hands get busy, said Grandpa. But we can show a number with fingers, things or drawings. This time, try things.',
+    '[cheerful] So Dominique took her little bucket from the porch. [playful] For every sunflower, she dropped a dry, crackly leaf into it.',
+    '[lively] This time her hands opened the gate, and the number rode along in the bucket. [in a clear, piping voice, proudly] Seven leaves, so seven sunflowers! she told Grandpa.',
+    '[warmly] Then Grandpa handed her his pencil, and she drew seven round sunflowers in his garden book. [in a slow, gravelly voice, pleased] Now the number will stay, he said.',
+    '[slowly, warmly] We can show a number with fingers, things or drawings. Things and drawings keep a number when our hands are busy.',
+  ],
+};
+STORIES['put-together'] = {
+  about: 'a bus made of little chairs, a toy bear with nowhere to sit, and the stool that makes room for him',
+  more: [{ serial: 'S4378', after: 2, alt: 'The toy bear lying on the rug beside the chair bus, where the rabbit and the duck sit, the boy looking down at it' }, { serial: 'S4379', after: 4, alt: 'The grandpa pointing to a stool by the door, the boy turning to look' }, { serial: 'S4380', after: 5, alt: 'The stool set behind the chairs, the rabbit, the duck and the bear each on a seat, the boy counting the seats' }, { serial: 'S4381', after: 7, alt: 'The boy carrying the stool back to the door, the little chairs back at the table' }],
+  title: 'A seat for the bear', art: 'S4377', cast: [],
+  alt: 'A small boy pushing his little chairs together to make a bus, his toy rabbit, duck and bear on the rug, his grandpa reading nearby',
+  words: [
+    'Evander pushed his little chairs together to make a bus. Beep, beep, all aboard! he called.',
+    'His toy rabbit took a seat, and so did his toy duck. But there was nowhere for his big brown bear to sit.',
+    'Evander squeezed the bear in beside the rabbit. Plop! The bear slid off onto the rug.',
+    'My bus is not big enough, said Evander. I only have two seats.',
+    'Grandpa looked up from his book and pointed to the stool by the door. Two small groups can make one bigger group, he said. Put your chairs and that stool together.',
+    'Evander dragged the stool over and set it behind the chairs. Two seats and one seat, he said, and he counted them all. One, two, three seats! said Evander.',
+    'Now the bear had a seat. Off drove the bus, bumpity-bump, with everybody on board, beep, beep!',
+    'At cleanup time, Evander took his bus apart. Two chairs went back to the table, and one stool went back by the door. Three seats are two and one again, said Grandpa.',
+    'Two small groups can make one bigger group. We can put groups together, and we can take them apart again.',
+  ],
+  audio: [
+    '[playful] Evander pushed his little chairs together to make a bus. [in a bright, busy voice, calling] Beep, beep, all aboard! he called.',
+    '[cheerful] His toy rabbit took a seat, and so did his toy duck. [slowly] But there was nowhere for his big brown bear to sit.',
+    '[playful] Evander squeezed the bear in beside the rabbit. [a soft toy plopping onto a rug] Plop! [slowly] The bear slid off onto the rug.',
+    '[in a bright, busy voice, glumly] My bus is not big enough, said Evander. I only have two seats.',
+    '[calmly] Grandpa looked up from his book and pointed to the stool by the door. [pause] [in a low, twinkly voice, kindly] Two small groups can make one bigger group, he said. Put your chairs and that stool together.',
+    '[lively] Evander dragged the stool over and set it behind the chairs. [in a bright, busy voice, thoughtful] Two seats and one seat, he said, [calmly] and he counted them all. [in a bright, busy voice, delighted] One, two, three seats! said Evander.',
+    '[warmly] Now the bear had a seat. [playful] Off drove the bus, bumpity-bump, with everybody on board, beep, beep!',
+    '[calmly] At cleanup time, Evander took his bus apart. [slowly] Two chairs went back to the table, and one stool went back by the door. [in a low, twinkly voice, warmly] Three seats are two and one again, said Grandpa.',
+    '[slowly, warmly] Two small groups can make one bigger group. We can put groups together, and we can take them apart again.',
+  ],
+};
+STORIES['ways-to-make'] = {
+  about: 'paper caterpillars six circles long, a girl sure there is only one way to make six, and the count that shows her another',
+  more: [{ serial: 'S4383', after: 1, alt: 'The girl gluing a red circle for the head onto her row of five green circles' }, { serial: 'S4384', after: 2, alt: 'The big brother pressing down the last circle of his caterpillar of three orange circles and three purple circles' }, { serial: 'S4385', after: 5, alt: 'The two paper caterpillars lying side by side, both ending at the same spot, the girl touching her brother\'s circles as she counts' }, { serial: 'S4386', after: 7, alt: 'The girl gluing four yellow circles and two blue circles into a new caterpillar, her grandma smiling' }],
+  title: 'Caterpillars on the table', art: 'S4382', cast: [],
+  alt: 'A grandma at a table with a pile of paper circles, and a small girl and her big brother each holding a glue stick',
+  words: [
+    'Grandma cut a pile of paper circles, each as big as a cookie. Let\'s each make a caterpillar that is six circles long, she said.',
+    'Laurel glued five green circles in a row, and then a red circle for the head. The glue felt cool and sticky.',
+    'Her big brother made his caterpillar with three orange circles and three purple circles.',
+    'Laurel shook her head. That is not six, she said, because six is five and one, like mine!',
+    'It looks different, said her brother, but I counted six. How could we find out? asked Grandma.',
+    'So they laid the two caterpillars side by side, and both ended at the same spot. Then Laurel touched her brother\'s circles and counted. One, two, three, four, five, six! she said.',
+    'Six can be five and one, said Grandma, or it can be three and three. The same number can be made in different ways.',
+    'Is there another way? asked Laurel. She glued four yellow circles and two blue circles, and she counted them. Six again! she said.',
+    'The same number can be made in different ways. Six can be five and one, or three and three, or four and two.',
+  ],
+  audio: [
+    '[warmly] Grandma cut a pile of paper circles, each as big as a cookie. [in a gentle, humming voice, cheerful] Let\'s each make a caterpillar that is six circles long, she said.',
+    '[calmly] Laurel glued five green circles in a row, and then a red circle for the head. [playful] The glue felt cool and sticky.',
+    '[calmly] Her big brother made his caterpillar with three orange circles and three purple circles.',
+    '[slowly] Laurel shook her head. [in a firm, little voice, very sure] That is not six, she said, because six is five and one, like mine!',
+    '[in a husky, big-boy voice, calmly] It looks different, said her brother, but I counted six. [in a gentle, humming voice, curious] How could we find out? asked Grandma.',
+    '[thoughtful] So they laid the two caterpillars side by side, and both ended at the same spot. [calmly] Then Laurel touched her brother\'s circles and counted. [in a firm, little voice, slowly] One, two, three, four, five, six! she said.',
+    '[pause] [in a gentle, humming voice, warmly] Six can be five and one, said Grandma, or it can be three and three. The same number can be made in different ways.',
+    '[in a firm, little voice, curious] Is there another way? asked Laurel. [calmly] She glued four yellow circles and two blue circles, and she counted them. [in a firm, little voice, delighted] Six again! she said.',
+    '[slowly, warmly] The same number can be made in different ways. Six can be five and one, or three and three, or four and two.',
+  ],
+};
+// End of pass OE (story writer).
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.
@@ -12468,6 +12714,26 @@ export const COLOR_PAGES = {
   // puts in order. No paper, envelope or box carries a letter, and no seed lies loose (a seed is on the choking list).
   'make-it-better': ['D349', 'An easel holding a big sheet of paper, its only marks a simple drawing of a cat and a few plain lines, with a plain box of crayons on a little table beside it and a small chair'],
   'fix-our-writing': ['D350', 'A flower pot full of soil and a watering can on a little table, with an envelope leaning against the pot and a mailbox standing beside the table'],
+  // Pass OE (engineer E1), the two lessons on counting by rote: pre-K 3's backyard where its two children play hide and seek, a big tree,
+  // a round bush and a garden bench under the sun, and pre-K 4's playground slide where a child counts to thirty while she waits her turn,
+  // with a sandbox, a pail and a shovel. No page carries a number or a letter.
+  'count-to-ten': ['D351', 'A big leafy tree in a backyard with a round bush beside it, a garden bench on the grass and the sun above them'],
+  'count-to-thirty': ['D352', 'A playground slide with its ladder, a sandbox beside it with a pail and a shovel in the sand, and the sun above them'],
+  // Pass OE (engineer E2): a quick look's things to color, each card standing with its plain back toward us, so no page carries a count
+  // to see or a letter: pre-K 3's card on a little table beside a ball and a paper star, things its lines draw, and a teddy on a chair;
+  // pre-K 4's kite over a table where a card leans on a flower pot, and paper hearts on strings, the kites and hearts its lines draw.
+  'quick-look': ['D353', 'A small table with a plain card standing up on it, its back toward us, a ball and a big paper star beside the card, and a teddy bear sitting on a small chair'],
+  'quick-look-six': ['D354', 'A kite with a long tail flying over a small table, a big plain card leaning against a flower pot on the table, its back toward us, and two paper hearts hanging above the table on strings'],
+  // Pass OE (engineer E3), the two lessons on showing a number with fingers, things or drawings: pre-K 3's row of big toy blocks beside a
+  // paper of big dots and a crayon, and pre-K 4's basket of blocks on a rug with blocks lined up beside it and a paper of dots, the things a
+  // child counts out and draws. No page carries a numeral or a letter.
+  'show-how-many': ['D355', 'A row of four big toy blocks on a little table, beside a sheet of paper with four big round dots drawn on it in a row and a crayon lying next to the paper'],
+  'show-ten': ['D356', 'A basket of big toy blocks on a rug with a row of seven blocks lined up beside it, five and then two more, and a sheet of paper with seven big round dots drawn on it, five in its top row and two in the row under it, with a crayon lying beside the paper'],
+  // Pass OE (engineer E4), the two lessons on parts and wholes: pre-K 3's two big blocks and one big block beside the tower of three they
+  // make together, as two and one make three, and pre-K 4's two dominoes that each make six, five and one beside three and three, the
+  // same number made in two ways. No block or domino carries a letter or a numeral.
+  'put-together': ['D357', 'Two big wooden blocks in one small pile and one big wooden block on its own, on a rug beside a tower of three big wooden blocks'],
+  'ways-to-make': ['D358', 'Two big dominoes lying side by side on a table, one with five dots on one half and one dot on the other half, and one with three dots on each half, above a paper caterpillar made of six big paper circles in a row, with a glue stick lying beside it'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

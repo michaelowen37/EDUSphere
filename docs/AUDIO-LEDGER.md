@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-07 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 15842 clips, 2,271,989 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 308 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-08 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 16238 clips, 2,312,671 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 316 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 11283 | 1,256,248 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 11679 | 1,296,930 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 11536 | 1,287,901 |
+| Pre-K to grade 2 | 11932 | 1,328,583 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -102,9 +102,9 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 | Kind | Clips |
 |---|---|
-| story title | 771 |
-| story | 5179 |
-| lesson line | 8508 |
+| story title | 779 |
+| story | 5254 |
+| lesson line | 8821 |
 | long story title | 106 |
 | long story | 858 |
 | next long story title | 4 |
@@ -2925,6 +2925,105 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4342-8: [in a clear, peppy voice, eager] No dot at the end! said Zachary, [calmly] pointing to the last one. [warmly] So she gave him the marker, and he made a period, one little dot.
 - S4342-9: [cheerful] Then Zachary did every step in order. [brightly] This time water came out, and the plant got its drink.
 - S4342-10: [slowly, warmly] We can make our writing better. We can add, take out, change the order, and check each big letter and end mark.
+
+### The basket car (S4347, count-to-ten)
+
+- S4347-1: [warmly] The laundry basket was Tariq's race car, and Dad was its engine. [in a deep, jolly voice, playful] Count with me, said Dad, and on ten, off we go!
+- S4347-2: [playful] Tariq knew lots of numbers, and he liked to say them his own way. [in a small, bouncy voice, loudly] One, two, five, three, ten! he shouted.
+- S4347-3: [slowly] But Dad had only counted to four. [puzzled] Their numbers bumped into each other, and the race car stayed put.
+- S4347-4: [in a small, bouncy voice, eager] Go, Dad, go! said Tariq. [in a deep, jolly voice, kindly] Not yet, said Dad, because we did not reach ten together.
+- S4347-5: [pause] [in a deep, jolly voice, warmly] We say the numbers in the same order every time, said Dad. That way, we can say them together.
+- S4347-6: [calmly] So they began again, slowly, and each number was a word of its own. [slowly, two voices together] One, two, three, four, five, six, seven, eight, nine, ten! they said together.
+- S4347-7: [a toy car engine revving] Vroom! [lively] Dad pushed the basket across the rug so fast that Tariq's tummy tickled.
+- S4347-8: [cheerful] Next, it was his teddy bear's turn. [calmly] Tariq was the engine now, and he counted all by himself. [in a small, bouncy voice, proudly] One, two, three, four, five, six, seven, eight, nine, ten! said Tariq, [warmly] and off went the bear.
+- S4347-9: [slowly, warmly] We say the numbers in the same order every time. We start with one, and each number is a word of its own.
+
+### The wobbly flamingo (S4352, count-to-thirty)
+
+- S4352-1: [warmly] Out in the backyard, Mom stood on one leg like a flamingo. [in a warm, laughing voice, playful] Count as high as you can, she said, and I will stand like this!
+- S4352-2: [lively] Odalys counted fast and loud. She zipped past ten, past eleven and twelve, and on through thirteen, fourteen and fifteen.
+- S4352-3: [in a quick, clear voice, singing] Sixteen, seventeen, eighteen, nineteen, she sang, [slowly] and then she stopped. [in a quick, clear voice, puzzled] What comes after nineteen? Is it ten-teen? she asked, [playful] and Mom's leg began to wobble.
+- S4352-4: [pause] [in a warm, laughing voice, kindly] The numbers keep going, said Mom, in the same order every time. After nineteen comes twenty, and then the numbers you know come back, twenty-one, twenty-two, twenty-three!
+- S4352-5: [calmly] Odalys took it from there. [in a quick, clear voice, steadily] Twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine, she counted, [slowly] and she stopped again. [in a quick, clear voice, puzzled] Twenty-ten? she asked.
+- S4352-6: [playful] Mom hopped and flapped her arms. [in a warm, laughing voice, out of breath] After twenty-nine comes a brand-new word, thirty! she puffed.
+- S4352-7: [in a quick, clear voice, delighted] Thirty! shouted Odalys. [cheerful] Down came Mom's foot with a thump in the cool grass.
+- S4352-8: [warmly] Then Odalys was the flamingo, and she only wobbled a little. She did her own counting. [in a quick, clear voice, proudly] Eighteen, nineteen, twenty! she said, [calmly] and on she went. [in a quick, clear voice, proudly] Twenty-eight, twenty-nine, thirty! said Odalys.
+- S4352-9: [slowly, warmly] The numbers keep going, in the same order every time. After nineteen comes twenty, and after twenty-nine comes thirty.
+
+### Before they melt (S4357, quick-look)
+
+- S4357-1: [softly] Big, fluffy snowflakes drifted down. [warmly] Blanche held out her red mitten, warm from her pocket, to catch some. [calmly] Mom stood close beside her in the cold yard.
+- S4357-2: [warmly] A few landed on her mitten. [in a little, breathy voice, curious] How many do I have? asked Blanche, [calmly] and she pointed to count them.
+- S4357-3: [in a little, breathy voice, slowly] One, she began. [softly] But they had melted already, every last flake.
+- S4357-4: [calmly] It happened again and again. [slowly] Each time Blanche started to count, her snowflakes turned into tiny wet dots.
+- S4357-5: [pause] [in a soft, cozy voice, kindly] Your warm mitten melts them too fast for counting, said Mom. But some groups we can see without counting. Just look, and tell me how many.
+- S4357-6: [softly] More snowflakes landed, side by side, and this time Blanche did not point at all. [slowly] She only looked. [in a little, breathy voice, delighted] Two! she said.
+- S4357-7: [calmly] Those melted, and more came floating down. [curious] They landed all scattered, down by her thumb and up by her fingertips.
+- S4357-8: [in a little, breathy voice, brightly] Three! said Blanche, [playful] as quick as a blink. [in a soft, cozy voice, pleased] You saw them all at once, said Mom.
+- S4357-9: [warmly] Blanche caught snowflakes until her nose turned pink, and she never pointed again. [proudly] She looked, and she knew. [calmly] Then Mom took her inside to get warm.
+- S4357-10: [slowly, warmly] Some groups we can see without counting. A quick look can tell us how many.
+
+### Into the tunnel (S4362, quick-look-six)
+
+- S4362-1: [warmly] Ignacio's uncle laid a train track in a big loop, with a box for a tunnel. [lively] A little green engine pulled its cars around and around, [a toy train clattering along its track] clickety-clack.
+- S4362-2: [in a low, friendly voice, curious] How many cars is it pulling? asked his uncle. [calmly] Ignacio pointed. [in a small, careful voice, slowly] One, two, he counted, [calmly] but the train rolled into the tunnel.
+- S4362-3: [thoughtful] Next time, he tried a quick look at the whole train. [in a small, careful voice, puzzled] Is it five, he asked, or seven?
+- S4362-4: [pause] [in a low, friendly voice, kindly] That is a lot for a single look, said his uncle. But we can see small groups without counting them. Look for small groups in the train.
+- S4362-5: [playful] Clickety-clack, here it came again. [slowly] This time Ignacio saw red cars in front and blue cars behind.
+- S4362-6: [in a small, careful voice, brightly] Three red cars and three blue cars! said Ignacio. [in a small, careful voice, slowly] Three and three, he said, that makes six!
+- S4362-7: [calmly] His uncle reached out and held the little engine still. [in a low, friendly voice] Count and check, he said.
+- S4362-8: [calmly] Ignacio touched each car. [in a small, careful voice, proudly] One, two, three, four, five, six! he counted, [warmly] and he was right.
+- S4362-9: [cheerful] Off went the train, back into the tunnel. [proudly] This time Ignacio knew how many cars would come out.
+- S4362-10: [slowly, warmly] We can see small groups without counting them. In a bigger group, we look for the small groups inside.
+
+### What his hand said (S4367, show-how-many)
+
+- S4367-1: [warmly] Grandma was flipping pancakes, and the kitchen smelled warm and sweet. [in a warm, crackly voice, cheerful] How many would you like, Nikhil? she called.
+- S4367-2: [in a small, sure voice, happily] Three, please! said Nikhil. [calmly] He held up his hand to show her, with every finger spread wide.
+- S4367-3: [calmly] Grandma looked at his hand and set down a big plate with a tall stack. [slowly] Nikhil touched each pancake. [in a small, sure voice, slowly] One, two, three, four, five! he counted. [in a small, sure voice, surprised] That is not three! he said.
+- S4367-4: [in a warm, crackly voice, playful] Your mouth said three, said Grandma, but your hand showed me five.
+- S4367-5: [pause] [in a warm, crackly voice, kindly] We can show a number with fingers, things or drawings, she said. Can you show me three fingers?
+- S4367-6: [thoughtful] Nikhil tucked down his thumb and his little finger. [in a small, sure voice, slowly] One, two, three, he counted. [brightly] Now his hand and his mouth said the same number.
+- S4367-7: [cheerful] Next he showed three with things. [in a small, sure voice, slowly] One, two, three, he said, [calmly] as he slid pancakes onto his own plate. The rest went back to Grandma.
+- S4367-8: [warmly] After breakfast, he showed three with a drawing. [calmly] He drew three round pancakes on a card, and Grandma kept it for tomorrow.
+- S4367-9: [proudly] The next morning, Grandma looked at the card and made just three.
+- S4367-10: [slowly, warmly] We can show a number with fingers, things or drawings. Each way shows how many.
+
+### A bucket of leaves (S4372, show-ten)
+
+- S4372-1: [warmly] Grandpa's knee was sore, so he stayed on the porch. [in a slow, gravelly voice, curious] Have my sunflowers opened? he asked, [lively] and he watched Dominique run down the garden to see.
+- S4372-2: [brightly] They had! [calmly] Dominique touched each scratchy stem as she counted. [in a clear, piping voice, slowly] One, two, three, four, five, six, seven! she said.
+- S4372-3: [calmly] To carry the number back, she held up five fingers on one hand and two on the other.
+- S4372-4: [slowly] But the garden gate had swung shut. [puzzled] Dominique needed both hands to open it, and her number slipped away.
+- S4372-5: [in a clear, piping voice, puzzled] Was it six, or was it eight? she asked. [pause] [in a slow, gravelly voice, kindly] Hands get busy, said Grandpa. But we can show a number with fingers, things or drawings. This time, try things.
+- S4372-6: [cheerful] So Dominique took her little bucket from the porch. [playful] For every sunflower, she dropped a dry, crackly leaf into it.
+- S4372-7: [lively] This time her hands opened the gate, and the number rode along in the bucket. [in a clear, piping voice, proudly] Seven leaves, so seven sunflowers! she told Grandpa.
+- S4372-8: [warmly] Then Grandpa handed her his pencil, and she drew seven round sunflowers in his garden book. [in a slow, gravelly voice, pleased] Now the number will stay, he said.
+- S4372-9: [slowly, warmly] We can show a number with fingers, things or drawings. Things and drawings keep a number when our hands are busy.
+
+### A seat for the bear (S4377, put-together)
+
+- S4377-1: [playful] Evander pushed his little chairs together to make a bus. [in a bright, busy voice, calling] Beep, beep, all aboard! he called.
+- S4377-2: [cheerful] His toy rabbit took a seat, and so did his toy duck. [slowly] But there was nowhere for his big brown bear to sit.
+- S4377-3: [playful] Evander squeezed the bear in beside the rabbit. [a soft toy plopping onto a rug] Plop! [slowly] The bear slid off onto the rug.
+- S4377-4: [in a bright, busy voice, glumly] My bus is not big enough, said Evander. I only have two seats.
+- S4377-5: [calmly] Grandpa looked up from his book and pointed to the stool by the door. [pause] [in a low, twinkly voice, kindly] Two small groups can make one bigger group, he said. Put your chairs and that stool together.
+- S4377-6: [lively] Evander dragged the stool over and set it behind the chairs. [in a bright, busy voice, thoughtful] Two seats and one seat, he said, [calmly] and he counted them all. [in a bright, busy voice, delighted] One, two, three seats! said Evander.
+- S4377-7: [warmly] Now the bear had a seat. [playful] Off drove the bus, bumpity-bump, with everybody on board, beep, beep!
+- S4377-8: [calmly] At cleanup time, Evander took his bus apart. [slowly] Two chairs went back to the table, and one stool went back by the door. [in a low, twinkly voice, warmly] Three seats are two and one again, said Grandpa.
+- S4377-9: [slowly, warmly] Two small groups can make one bigger group. We can put groups together, and we can take them apart again.
+
+### Caterpillars on the table (S4382, ways-to-make)
+
+- S4382-1: [warmly] Grandma cut a pile of paper circles, each as big as a cookie. [in a gentle, humming voice, cheerful] Let's each make a caterpillar that is six circles long, she said.
+- S4382-2: [calmly] Laurel glued five green circles in a row, and then a red circle for the head. [playful] The glue felt cool and sticky.
+- S4382-3: [calmly] Her big brother made his caterpillar with three orange circles and three purple circles.
+- S4382-4: [slowly] Laurel shook her head. [in a firm, little voice, very sure] That is not six, she said, because six is five and one, like mine!
+- S4382-5: [in a husky, big-boy voice, calmly] It looks different, said her brother, but I counted six. [in a gentle, humming voice, curious] How could we find out? asked Grandma.
+- S4382-6: [thoughtful] So they laid the two caterpillars side by side, and both ended at the same spot. [calmly] Then Laurel touched her brother's circles and counted. [in a firm, little voice, slowly] One, two, three, four, five, six! she said.
+- S4382-7: [pause] [in a gentle, humming voice, warmly] Six can be five and one, said Grandma, or it can be three and three. The same number can be made in different ways.
+- S4382-8: [in a firm, little voice, curious] Is there another way? asked Laurel. [calmly] She glued four yellow circles and two blue circles, and she counted them. [in a firm, little voice, delighted] Six again! she said.
+- S4382-9: [slowly, warmly] The same number can be made in different ways. Six can be five and one, or three and three, or four and two.
 
 ### The glitter (S1226, washing-hands)
 

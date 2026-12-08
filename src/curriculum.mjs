@@ -428,14 +428,28 @@ const PREK_TAUGHT = [
     source: 'Texas Prekindergarten Guidelines as the 2027 Pre-K Guidelines Review Committee recommends them (TEA, five documents posted for public feedback in September 2026, adopted by the app in pass MR at Mikey\'s word and read from them in pass MR, docs/standards/tea-pk3-2027-recommended.txt), PK3 outcomes; before pass MR, the Texas Prekindergarten Guidelines (2022), PK3 outcomes in Domains I, II, IV, V and IX, read in full in the PK3 Streamlined Version (TEA) in pass MA, Domain I again in pass MD and pass MN and Domain V (B. Joining and Separating) again in pass ME; Head Start Early Learning Outcomes Framework, preschool goals for Mathematics, Scientific Reasoning, Social and Emotional, and Perceptual, Motor, and Physical Development, with their 36 to 48 month progressions (P-MATH 6 read on headstart.gov in pass ME)',
     standards: [
       { framework: 'TEKS', code: 'PK3.V.D.1', text: 'Child sorts objects based on one attribute such as color, shape, or size.', moduleIds: ['red-and-blue', 'find-the-match', 'yellow-and-green', 'match-the-animals'] },
-      { framework: 'TEKS', code: 'PK3.V.A.3', text: 'Child counts up to 5 objects with one-to-one correspondence.', moduleIds: ['one-and-two', 'more-or-fewer', 'one-more-one-fewer'] },
-      { framework: 'TEKS', code: 'PK3.V.A.4', text: 'Child counts up to 5 items and demonstrates cardinality by communicating that the last number indicates how many items are in the set.', moduleIds: ['one-and-two', 'more-or-fewer', 'one-more-one-fewer'] },
+      // Pass OE (engineer E1): Count to ten says the numbers from one to ten in order, each its own word, in part (counting aloud from memory
+      // is the child's own talk), and joins the P-MATH 1 row below.
+      { framework: 'TEKS', code: 'PK3.V.A.1', text: 'Child rote counts from 1 to 10.', moduleIds: ['count-to-ten'] },
+      // Pass OE (engineer E2): Quick look, PK3 V.A.2 and Head Start P-MATH 2 at 36 to 48 months, each taught whole.
+      { framework: 'TEKS', code: 'PK3.V.A.2', text: 'Child instantly recognizes the quantity of up to 3 objects without counting (subitizes) in organized and random arrangements.', moduleIds: ['quick-look'] },
+      { framework: 'CCSS', code: 'ELOF.P-MATH.2', text: 'Recognizes the number of objects in a small set.', moduleIds: ['quick-look'] },
+      { framework: 'TEKS', code: 'PK3.V.A.3', text: 'Child counts up to 5 objects with one-to-one correspondence.', moduleIds: ['one-and-two', 'more-or-fewer', 'one-more-one-fewer', 'show-how-many'] },
+      { framework: 'TEKS', code: 'PK3.V.A.4', text: 'Child counts up to 5 items and demonstrates cardinality by communicating that the last number indicates how many items are in the set.', moduleIds: ['one-and-two', 'more-or-fewer', 'one-more-one-fewer', 'show-how-many'] },
+      // Pass OE (engineer E3): a quantity up to five shown with fingers, things or drawings, made and shown, in Show how many (in part since
+      // pass OE's fix round: the child's own showing and making of a set are the child's own), with the
+      // 36 to 48 month progressions of Head Start's P-MATH 3 (counting out a group, the last number telling how many) and P-MATH 5 in part
+      // (dots drawn to represent a number), read word for word in docs/standards/tea-pk3-2027-recommended.txt and elof-preschool-math-sci-se.txt.
+      { framework: 'TEKS', code: 'PK3.V.A.6', text: 'Child represents quantities up to 5 by creating or showing sets using objects, fingers, or drawings.', moduleIds: ['show-how-many'] },
+      { framework: 'CCSS', code: 'ELOF.P-MATH.5', text: 'Associates a quantity with written numerals up to 5 and begins to write numbers.', moduleIds: ['show-how-many'] },
       { framework: 'TEKS', code: 'PK3.V.A.5', text: 'Child recognizes numerals 0-5.', moduleIds: ['one-and-two', 'three-dots'] },
       { framework: 'TEKS', code: 'PK3.V.A.8', text: 'Child compares two sets of up to 5 objects in each set using comparative language (e.g., more than, less than, same number of).', moduleIds: ['more-or-fewer'] },
+      // Pass OE (engineer E4): composing and decomposing sets up to five, taught whole in Put together, take apart.
+      { framework: 'TEKS', code: 'PK3.V.A.7', text: 'Child explores composing and decomposing sets of objects up to 5 with support.', moduleIds: ['put-together'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.4', text: 'Compares numbers.', moduleIds: ['more-or-fewer'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.8', text: 'Measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.', moduleIds: ['big-and-little', 'big-and-small'] },
-      { framework: 'CCSS', code: 'ELOF.P-MATH.1', text: 'Knows number names and the count sequence.', moduleIds: ['one-and-two', 'more-or-fewer', 'one-more-one-fewer'] },
-      { framework: 'CCSS', code: 'ELOF.P-MATH.3', text: 'Understands the relationship between numbers and quantities.', moduleIds: ['one-and-two', 'more-or-fewer', 'one-more-one-fewer'] },
+      { framework: 'CCSS', code: 'ELOF.P-MATH.1', text: 'Knows number names and the count sequence.', moduleIds: ['one-and-two', 'more-or-fewer', 'one-more-one-fewer', 'count-to-ten'] },
+      { framework: 'CCSS', code: 'ELOF.P-MATH.3', text: 'Understands the relationship between numbers and quantities.', moduleIds: ['one-and-two', 'more-or-fewer', 'one-more-one-fewer', 'show-how-many'] },
       // Pass ME, earmark E12 part two: joining and separating, read in full in TEA's PK3 Streamlined Version (Domain V, B. Joining
       // and Separating) and on headstart.gov (P-MATH 6 with its 36 to 48 month progression), quoted word for word.
       { framework: 'TEKS', code: 'PK3.V.A.9', text: 'Child uses objects or pictorial models to represent real world addition problems up to 5 with support.', moduleIds: ['one-more-one-fewer'] },
@@ -677,17 +691,30 @@ const PREK_TAUGHT = [
     grade: 'PK4', subject: 'Math', status: 'ready',
     source: 'Texas Prekindergarten Guidelines as the 2027 Pre-K Guidelines Review Committee recommends them (TEA, five documents posted for public feedback in September 2026, adopted by the app in pass MR at Mikey\'s word and read from them in pass MR, docs/standards/tea-pk4-2027-recommended.txt), PK4 outcomes; before pass MR, the Texas Prekindergarten Guidelines (2022), PK4 outcomes, read in full in pass ML (First Steps teaches Domains I, II, IV, V, VI, VII and IX in part, and since pass MM First Sounds and Letters\' Which came first? and Second and last teach P-MATH 4\'s order sentence and II.D.1\'s order words in part, and Domain I was read again in pass MN for First Steps\' three feelings lessons); Head Start Early Learning Outcomes Framework, preschool goals with their 48 to 60 month progressions',
     standards: [
-      { framework: 'TEKS', code: 'PK4.V.A.3', text: 'Child counts up to 10 objects with one-to-one correspondence.', moduleIds: ['count-to-3', 'more-and-fewer-5'] },
-      { framework: 'TEKS', code: 'PK4.V.A.4', text: 'Child counts up to 10 items and demonstrates cardinality by communicating that the last number indicates how many items are in the set.', moduleIds: ['count-to-3', 'more-and-fewer-5'] },
+      // Pass OE (engineer E1): Count to thirty says the numbers from one to thirty in order, the teens and the twenties with their turns, in
+      // part (counting aloud from memory is the child's own talk), and joins the P-MATH 1 row below.
+      { framework: 'TEKS', code: 'PK4.V.A.1', text: 'Child rote counts from 1 to 30.', moduleIds: ['count-to-thirty'] },
+      // Pass OE (engineer E2): Quick look to six, PK4 V.A.2 and Head Start P-MATH 2 at 48 to 60 months, each taught whole.
+      { framework: 'TEKS', code: 'PK4.V.A.2', text: 'Child instantly recognizes the quantity of up to 6 objects without counting (subitizes) in organized and random arrangements.', moduleIds: ['quick-look-six'] },
+      { framework: 'CCSS', code: 'ELOF.P-MATH.2', text: 'Recognizes the number of objects in a small set.', moduleIds: ['quick-look-six'] },
+      { framework: 'TEKS', code: 'PK4.V.A.3', text: 'Child counts up to 10 objects with one-to-one correspondence.', moduleIds: ['count-to-3', 'more-and-fewer-5', 'show-ten'] },
+      { framework: 'TEKS', code: 'PK4.V.A.4', text: 'Child counts up to 10 items and demonstrates cardinality by communicating that the last number indicates how many items are in the set.', moduleIds: ['count-to-3', 'more-and-fewer-5', 'show-ten'] },
+      // Pass OE (engineer E3): a quantity up to ten shown with fingers, things or drawings, made and shown, in Show it to ten (in part since
+      // pass OE's fix round, as at pre-K 3), whose groups of
+      // six to ten are counted one thing at a time (V.A.3 and V.A.4 to ten), with Head Start's P-MATH 3 in part at 48 to 60 months.
+      { framework: 'TEKS', code: 'PK4.V.A.6', text: 'Child represents quantities up to 10 by creating or showing sets using objects, fingers, or drawings.', moduleIds: ['show-ten'] },
       { framework: 'TEKS', code: 'PK4.V.A.5', text: 'Child names numerals 0-10.', moduleIds: ['count-to-3', 'connect-the-dots'] },
       { framework: 'TEKS', code: 'PK4.V.A.8', text: 'Child compares two sets of up to 10 objects in each set using comparative language (e.g., greater/more than, less/fewer than, equal to/same number of).', moduleIds: ['count-to-3', 'more-and-fewer-5'] },
+      // Pass OE (engineer E4): sets up to ten composed and decomposed in at least two ways, in Ways to make a number, in part since pass OE's
+      // fix round (the child's own use of objects is the child's own, RULES-AUDIT section 5's row on an outcome's two halves).
+      { framework: 'TEKS', code: 'PK4.V.A.7', text: 'Child uses objects to represent how sets up to 10 can be composed and decomposed in at least two different compositions.', moduleIds: ['ways-to-make'] },
       { framework: 'TEKS', code: 'PK4.V.B.1', text: 'Child names two-dimensional shapes including circles, squares, rectangles, triangles, ovals, and rhombi regardless of size and orientation.', moduleIds: ['match-the-shapes', 'draw-the-shapes', 'any-size-any-turn'] },
       { framework: 'TEKS', code: 'PK4.V.B.2', text: 'Child recognizes three-dimensional shapes including spheres, cubes, cylinders, and cones.', moduleIds: ['match-the-solids'] },
       { framework: 'TEKS', code: 'PK4.V.C.1', text: 'Child recognizes and compares the attributes of heights or lengths of people or objects using language including longer, shorter, taller, higher, lower or same.', moduleIds: ['bigger-and-smaller'] },
       { framework: 'TEKS', code: 'PK4.V.D.1', text: 'Child sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different.', moduleIds: ['colours', 'same-and-different', 'match-the-vehicles', 'match-the-things', 'match-the-water-animals', 'match-the-land-animals', 'match-the-shapes', 'match-the-solids'] },
       { framework: 'TEKS', code: 'PK4.V.D.3', text: 'Child extends and creates simple repeating AB, AAB, or ABB patterns using objects, actions, or sounds with support.', moduleIds: ['patterns'] },
-      { framework: 'CCSS', code: 'ELOF.P-MATH.1', text: 'Knows number names and the count sequence.', moduleIds: ['count-to-3', 'connect-the-dots'] },
-      { framework: 'CCSS', code: 'ELOF.P-MATH.3', text: 'Understands the relationship between numbers and quantities.', moduleIds: ['count-to-3', 'more-and-fewer-5'] },
+      { framework: 'CCSS', code: 'ELOF.P-MATH.1', text: 'Knows number names and the count sequence.', moduleIds: ['count-to-3', 'connect-the-dots', 'count-to-thirty'] },
+      { framework: 'CCSS', code: 'ELOF.P-MATH.3', text: 'Understands the relationship between numbers and quantities.', moduleIds: ['count-to-3', 'more-and-fewer-5', 'show-ten'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.4', text: 'Compares numbers.', moduleIds: ['more-and-fewer-5', 'which-came-first', 'which-came-second'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.5', text: 'Associates a quantity with written numerals up to 5 and begins to write numbers.', moduleIds: ['count-to-3'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.7', text: 'Understands simple patterns.', moduleIds: ['patterns'] },

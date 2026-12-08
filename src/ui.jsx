@@ -2540,7 +2540,26 @@ function ellsIn(nodes, keyPrefix = 'l') {
 // Since pass NE (EARMARKS A92) a dot on the dark theme's paper (paper, which PictureInner passes) wears the paper's own green as its rim:
 // there its lit side, the dark theme's green fading to #9CC7B0, read 1.5 to 1, so 0.68 to 0.76 of a group's edge read 3 to 1; B.green
 // reads 5.82. Only the paper's dots wear it: an explanation's dots, drawn on the answer's own green or clay box, keep theirs.
-function DotGroup({ count, size = 34, animate = false, animKey = 0, frame = 5, snap = false, gap = 8, tile = false, paper = false }) {
+// Since pass OE (engineer E2; PK3 and PK4 V.A.2, "in organized and random arrangements") a group may name where each dot sits (at: one
+// [column, row] place a dot, counted in cells of a dot and its gap, halves allowed) inside a box of cells (box: [columns, rows]), so a quick
+// look can show three dots on a slant, two on the bottom and one on top, or here and there, as well as in a row. Every group of one bank
+// names the same box, so the picture, and the cover a quick look puts over it, keep one size from question to question; the dots keep
+// the group's own look, size and rims, and a screen reader still hears how many.
+function DotGroup({ count, size = 34, animate = false, animKey = 0, frame = 5, snap = false, gap = 8, tile = false, paper = false, at = null, box = null }) {
+  if (Array.isArray(at) && at.length) {
+    const cell = size + gap; const [bc, br] = Array.isArray(box) ? box : [Math.max(...at.map((p) => p[0])) + 1, Math.max(...at.map((p) => p[1])) + 1];
+    const bw = bc * size + (bc - 1) * gap; const bh = br * size + (br - 1) * gap;
+    return (
+      <svg viewBox={`0 0 ${bw} ${bh}`} width={bw} height={bh} role="img" aria-label={`${at.length} ${at.length === 1 ? 'dot' : 'dots'}`} data-placed-dots={at.length} style={{ display: 'block', maxWidth: '100%', height: 'auto', overflow: 'visible', margin: '0 auto' }}>
+        <defs>
+          <radialGradient id="edu-ball" cx="35%" cy="32%" r="70%"><stop offset="0%" stopColor="#9CC7B0" /><stop offset="45%" stopColor={C.green} /><stop offset="100%" stopColor="#1F3B31" /></radialGradient>
+        </defs>
+        {at.map(([x, y], i) => (
+          <circle key={`${animKey}-${i}`} cx={x * cell + size / 2} cy={y * cell + size / 2} r={size / 2 - 2} fill="url(#edu-ball)" {...(tile && C.mode === 'dark' ? { stroke: '#9CC7B0', strokeWidth: 2 } : paper && C.mode === 'dark' ? { stroke: B.green, strokeWidth: 2 } : {})} />
+        ))}
+      </svg>
+    );
+  }
   // gap is the space between dots: 8 for every group, wider for the long row of the long-row picture (pass MA), narrower for
   // the five close together beneath it.
   const cols = frame; const rows = Math.ceil(count / cols);
@@ -2563,6 +2582,150 @@ function DotGroup({ count, size = 34, animate = false, animKey = 0, frame = 5, s
           cx={lead + (i % cols) * (size + gap) + size / 2} cy={Math.floor(i / cols) * (size + gap) + size / 2} r={size / 2 - 2} fill="url(#edu-ball)" {...(tile && C.mode === 'dark' ? { stroke: '#9CC7B0', strokeWidth: 2 } : paper && C.mode === 'dark' ? { stroke: B.green, strokeWidth: 2 } : {})} />
       ))}
     </svg>
+  );
+}
+// A group made of two parts (pass OE, engineer E4: Put together, take apart and Ways to make a number, PK3 and PK4 V.A.7). In plain
+// terms: a set drawn as two small groups, the first part's dots green, as every counting dot is, and the second part's yellow, so a child
+// sees the two parts inside the whole, as two-color counters and a ten frame show them in a preschool classroom. Apart (apart), the two
+// parts stand with a wide space between them, in one row when they fit in five, and otherwise the green part's rows of five above the
+// yellow part's; put together, they fill one group, in one row up to five, and in rows of five from the left beyond it, the yellow dots
+// going on where the green ones stop. Green and yellow differ in lightness as well as hue (a dark green ball beside a light yellow one), so
+// the parts read apart for a child who sees few colors too. Each dot keeps the counting dots' size and spacing, so a part beside a plain
+// group of dots counts at one scale, and a screen reader hears both parts' counts (the choice's name in words is describeChoice's).
+function PartsGroup({ a, b, size = 34, frame = 5, gap = 8, apart = false, tile = false, paper = false }) {
+  const cols = frame; const total = a + b; const oneRow = total <= cols; const space = Math.round(size * 0.8);
+  // Where each dot sits: one row, the parts side by side (with the wide space when apart); past one row apart, the two parts side by side
+  // in two rows, each a block of its own with the wide space between (since pass OE's fold check: the yellow part on rows of its own
+  // drew a tile apart two rows taller than one put together); or, put together, rows of five, filling on from where the green part stops.
+  const step = size + gap; const cg = Math.ceil(a / 2); const cy = Math.ceil(b / 2);
+  const spots = oneRow
+    ? Array.from({ length: total }, (_, i) => [i * step + (apart && i >= a ? space : 0), 0])
+    : apart
+      ? Array.from({ length: total }, (_, i) => (i < a ? [(i % cg) * step, Math.floor(i / cg) * step] : [cg * step + space + ((i - a) % cy) * step, Math.floor((i - a) / cy) * step]))
+      : Array.from({ length: total }, (_, i) => [(i % cols) * step, Math.floor(i / cols) * step]);
+  const w = oneRow ? cols * size + (cols - 1) * gap + space : apart ? (cg + cy) * step - gap + space : cols * size + (cols - 1) * gap; const h = Math.max(...spots.map(([, y]) => y)) + size;
+  // One row sits in the middle of its frame, as a counting group's does; rows of five keep to the left, as a ten frame's do.
+  const lead = oneRow ? (w - (spots[total - 1][0] + size)) / 2 : 0;
+  const dk = C.mode === 'dark';
+  // The yellow part keeps a darker yellow edge on paper, where its light body would fade into a light page, and a pale one on a dark answer
+  // tile; the green part's edge on a dark tile or dark paper is the counting dots' own (DotGroup), and on light ground its darkest green.
+  // Since pass OE's fix round (fix engineer FA, R1-V S4) a green dot on light ground wears a 2-pixel edge too, its own darkest green, so the
+  // two parts are drawn one size: with the yellow part's edge alone, the green dots' ink measured 24 pixels to the yellow's 26. A plain counting
+  // dot on light ground (DotGroup) has no edge, so a part's dot there is 2 pixels wider than a counting dot beside it (round two's Fable read).
+  const edge = (yellow) => (yellow ? { stroke: tile && dk ? '#FAE289' : '#9C7A14', strokeWidth: 2 } : tile && dk ? { stroke: '#9CC7B0', strokeWidth: 2 } : paper && dk ? { stroke: B.green, strokeWidth: 2 } : { stroke: '#1F3B31', strokeWidth: 2 });
+  const said = (n, colour) => `${n} ${colour} ${n === 1 ? 'dot' : 'dots'}`;
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} role="img" aria-label={`${said(a, 'green')} and ${said(b, 'yellow')}`} data-parts={`${a}-${b}`} style={{ display: 'block', maxWidth: '100%', overflow: 'visible', margin: '0 auto' }}>
+      <defs>
+        <radialGradient id="edu-part-green" cx="35%" cy="32%" r="70%"><stop offset="0%" stopColor="#9CC7B0" /><stop offset="45%" stopColor={C.green} /><stop offset="100%" stopColor="#1F3B31" /></radialGradient>
+        <radialGradient id="edu-part-yellow" cx="35%" cy="32%" r="70%"><stop offset="0%" stopColor="#FFF6CC" /><stop offset="45%" stopColor="#F0C93A" /><stop offset="100%" stopColor="#B8901E" /></radialGradient>
+      </defs>
+      {spots.map(([x, y], i) => <circle key={i} cx={lead + x + size / 2} cy={y + size / 2} r={size / 2 - 2} fill={i < a ? 'url(#edu-part-green)' : 'url(#edu-part-yellow)'} {...edge(i >= a)} />)}
+    </svg>
+  );
+}
+
+// A group of things in their places (pass OE, engineer E2): a quick look at balls, stars, hearts or kites set on a slant, in a row or here and
+// there, like a placed group of dots (at, in a box of cells, DotGroup above), each thing the app's own drawing of it (IconPic) at one size, so
+// no thing of a group looks bigger than another. It says how many to a screen reader, as a group of dots does.
+function OE2_SpotGroup({ thing, at = [], box = null, size = 40 }) {
+  const gap = Math.round(size * 0.2); const cell = size + gap;
+  const [bc, br] = Array.isArray(box) ? box : [Math.max(1, ...at.map((p) => p[0] + 1)), Math.max(1, ...at.map((p) => p[1] + 1))];
+  const bw = bc * size + (bc - 1) * gap; const bh = br * size + (br - 1) * gap;
+  const n = at.length; const word = `${thing}${n === 1 ? '' : 's'}`;   // balls, stars, hearts and kites; the first draft's fish, whose plural takes no s, is gone
+  return (
+    <div role="img" aria-label={`${n} ${word}`} data-placed-things={n} style={{ position: 'relative', width: bw, height: bh, maxWidth: '100%', margin: '0 auto' }}>
+      {at.map(([x, y], i) => <span key={i} aria-hidden="true" style={{ position: 'absolute', left: x * cell, top: y * cell, width: size, height: size, display: 'block' }}><IconPic name={thing} size={size} /></span>)}
+    </div>
+  );
+}
+
+// Show how many and Show it to ten (pass OE, engineer E3; PK3 and PK4 V.A.6, a quantity shown with fingers, things or drawings). In
+// plain terms: three drawings a child counts to see the number each one shows. OE3Fingers is a hand, or two hands, holding up fingers;
+// OE3Things is a group of toy blocks; OE3Ways sets fingers, blocks and dots for one number side by side. Each draws exactly the count it
+// is given, so a question's answer is worked out from what is drawn (the rules test reads the count from the choice, fingers:4 or
+// things:block-4), and none prints a word or a numeral.
+// A hand is drawn palm out, as a friend holds a hand up to show you a number, in the feeling faces' yellow (FeelingFace), so no child's
+// own skin is the one drawn. Its fingers go up as a child counts on them: the pointer finger first, then the middle finger, the ring
+// finger and the little finger, and the thumb last, so four fingers keep the thumb folded across the palm and five open the whole hand
+// (Hurst, Levine and Oswald, "Math at Your Fingertips!", DREME Network, Stanford, 2020: pairing a number gesture with its number word
+// supports children's early math). A finger that is down is a short curl above the palm, with its fingertip's crease on the palm. Six to
+// ten take two hands, five and some more: the first hand all five, the second its fingers in the same order, the two thumbs toward the
+// middle, as a friend's two hands face you. One hand is OE3_HAND_W wide and both are drawn OE3_HAND_H tall at every count, so a hand that
+// shows more is never drawn bigger.
+const OE3_HAND_YELLOW = '#FFD45C';
+const OE3_SLEEVE = '#4A7FC1';
+const OE3_HAND_W = 92; const OE3_HAND_H = 112;
+// Pinky, ring, middle and pointer finger, left to right on a right hand seen palm out (its thumb on the right): where each stands on the
+// palm, where its tip reaches when it is up (spread a little, as a hand held up to count is, so each finger stands apart), and how wide it is.
+const OE3_FINGERS = [[31, 36, 9.5, 21], [43, 23, 10.5, 37], [55, 17, 11, 55], [67, 23, 10.5, 73]];
+function OE3Hand({ up, mirror = false, tile = false }) {
+  // up: the fingers this hand holds up, 0 to 5; the pointer finger goes up first and the thumb last (OE3_FINGERS, read right to left).
+  // On a dark answer tile (tile) the hand's outer outline is a light rim (edge), since pass OE's tile-edges read: the dark outline melted
+  // into the tile, 81 to 87 percent of its edge at 3 to 1; the creases inside stay the ink.
+  const ink = B.ink; const edge = tile && C.mode === 'dark' ? '#FFF0B8' : ink; const n = Math.max(0, Math.min(5, up));
+  const raised = (i) => n >= 4 - i;   // index 3 is the pointer finger, up from one; index 0 the little finger, up from four
+  const thumbUp = n >= 5;
+  const fingerPath = ([x, top, , tipX], i) => (raised(i) ? `M${x} 62 L${tipX} ${top}` : `M${x} 62 L${x} 54.5`);
+  const palm = 'M24 58 L74 58 L74 92 Q74 104 62 104 L36 104 Q24 104 24 92 Z';
+  const body = <g>
+    <rect x="31" y="101" width="36" height="15" rx="4" fill={OE3_SLEEVE} stroke={edge} strokeWidth="2.5" />
+    {OE3_FINGERS.map((f, i) => <path key={`o${i}`} d={fingerPath(f, i)} stroke={edge} strokeWidth={f[2] + 5} strokeLinecap="round" fill="none" />)}
+    {thumbUp && <path d="M71 90 L87 69" stroke={edge} strokeWidth="15.5" strokeLinecap="round" fill="none" />}
+    <path d={palm} fill={edge} stroke={edge} strokeWidth="5" strokeLinejoin="round" />
+    <path d={palm} fill={OE3_HAND_YELLOW} />
+    {OE3_FINGERS.map((f, i) => <path key={`f${i}`} d={fingerPath(f, i)} stroke={OE3_HAND_YELLOW} strokeWidth={f[2]} strokeLinecap="round" fill="none" />)}
+    {thumbUp && <path d="M71 90 L87 69" stroke={OE3_HAND_YELLOW} strokeWidth="10.5" strokeLinecap="round" fill="none" />}
+    {/* Each finger that is down shows its fingertip's crease on the palm, a short curve under its curl. */}
+    {OE3_FINGERS.map(([x], i) => (raised(i) ? null : <path key={`c${i}`} d={`M${x - 4} 64 Q${x} 68.5 ${x + 4} 64`} stroke={ink} strokeWidth="2.2" strokeLinecap="round" fill="none" />))}
+    {/* A thumb that is down lies across the palm, outlined on top of it. */}
+    {!thumbUp && <><path d="M74 91 L54 80" stroke={edge} strokeWidth="15" strokeLinecap="round" fill="none" /><path d="M74 91 L54 80" stroke={OE3_HAND_YELLOW} strokeWidth="10" strokeLinecap="round" fill="none" /></>}
+  </g>;
+  return mirror ? <g transform="translate(100 0) scale(-1 1)">{body}</g> : body;
+}
+// A count of fingers held up: one hand for one to five, two hands for six to ten, the first all five (OE3Hand). size is the drawing's
+// height in pixels, the same at every count.
+function OE3Fingers({ count, size = 110, tile = false }) {
+  const n = Math.max(1, Math.min(10, Math.round(Number(count) || 1))); const two = n > 5;
+  const w = two ? OE3_HAND_W * 2 + 4 : OE3_HAND_W;
+  return (
+    <svg viewBox={`0 0 ${w} ${OE3_HAND_H}`} width={Math.round((size * w) / OE3_HAND_H)} height={size} role="img" aria-label={`${two ? 'two hands' : 'a hand'} holding up ${n} ${n === 1 ? 'finger' : 'fingers'}`} data-fingers={n} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      <svg x="0" y="0" width={OE3_HAND_W} height={OE3_HAND_H} viewBox={`4 8 ${OE3_HAND_W} ${OE3_HAND_H}`}><OE3Hand up={two ? 5 : n} tile={tile} /></svg>
+      {two && <svg x={OE3_HAND_W + 4} y="0" width={OE3_HAND_W} height={OE3_HAND_H} viewBox={`4 8 ${OE3_HAND_W} ${OE3_HAND_H}`}><OE3Hand up={n - 5} mirror tile={tile} /></svg>}
+    </svg>
+  );
+}
+// A group of toy blocks, each the app's own block (IconPic's block, its three faces and its edge), set out as DotGroup sets dots: one row
+// in the middle of a frame five blocks wide, and six to ten in rows of five from the left, so a group of more is never wider than a group
+// of fewer drawn the same size. cell is one block's square; a block drawn big or little (look) is a bigger or a smaller cell, which a
+// question chooses with no regard to its answer, so the look never tells which group shows the number. On a dark answer tile (tile) each
+// block's edge is the icon's light rim, as IconPic draws it there.
+const OE3_BLOCK_LOOK = { big: 1.2, little: 0.62 };
+function OE3Things({ count, name = 'block', cell = 28, frame = 5, gap = null, tile = false }) {
+  const n = Math.max(1, Math.min(10, Math.round(Number(count) || 1))); const cols = frame; const rows = Math.ceil(n / cols);
+  const g = gap === null ? Math.max(3, Math.round(cell * 0.22)) : gap;
+  const w = cols * cell + (cols - 1) * g; const h = rows * cell + (rows - 1) * g;
+  const lead = n <= cols ? ((cols - n) / 2) * (cell + g) : 0;
+  const edge = C.mode === 'dark' && tile ? '#F0A99A' : '#7A2E1F';
+  const block = <g><path d="M24 36 L54 24 L80 32 L50 44 Z" fill="#E46B57" stroke={edge} strokeWidth="3" strokeLinejoin="round" /><path d="M24 36 L50 44 L50 84 L24 76 Z" fill="#C9573E" stroke={edge} strokeWidth="3" strokeLinejoin="round" /><path d="M50 44 L80 32 L80 72 L50 84 Z" fill="#A8432D" stroke={edge} strokeWidth="3" strokeLinejoin="round" /><path d="M31 36.5 L53 28.5" stroke="#F4A394" strokeWidth="2.6" strokeLinecap="round" opacity="0.8" /></g>;
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} role="img" aria-label={`${n} ${n === 1 ? name : name + 's'}`} data-things={`${name}-${n}`} style={{ display: 'block', maxWidth: '100%', height: 'auto', overflow: 'visible', margin: '0 auto' }}>
+      {Array.from({ length: n }, (_, i) => <svg key={i} x={lead + (i % cols) * (cell + g)} y={Math.floor(i / cols) * (cell + g)} width={cell} height={cell} viewBox="20 20 64 68">{block}</svg>)}
+    </svg>
+  );
+}
+// One number shown three ways (Show how many's and Show it to ten's last lines): the fingers on the left, and beside them a group of
+// blocks above a group of dots, each counted to the same number, as the line says it; the blocks and the dots share one frame, so each
+// block sits over a dot. A part may carry a count of its own (fingers, blocks or dots), as the line that asks which one does not show
+// the number draws two dots beside three fingers and three blocks.
+function OE3Ways({ count, fingers = null, blocks = null, dots = null, k = 1 }) {
+  const one = (x) => Math.max(1, Math.min(10, Math.round(Number(x) || 1)));
+  const n = one(count); const f = one(fingers ?? n); const b = one(blocks ?? n); const d = one(dots ?? n); const frame = Math.min(5, Math.max(b, d));
+  return (
+    <div data-ways={n} style={{ padding: '6px 0', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6%' }}>
+      <div style={{ flex: f > 5 ? '0 1 46%' : '0 1 30%' }}><OE3Fingers count={f} size={Math.round(96 * k)} /></div>
+      <div style={{ flex: '0 1 48%', display: 'grid', gap: 10 }}><OE3Things count={b} cell={Math.round(30 * k)} frame={frame} gap={8} /><DotGroup count={d} size={Math.round(30 * k)} frame={frame} paper /></div>
+    </div>
   );
 }
 
@@ -2697,8 +2860,49 @@ function NotedDrawing({ children, animKey = 0 }) {
 // The note (pass LW): `note` true always wears it (a lesson line whose painting is on the way, a story's drawn fallback),
 // false never (half of a pair, whose whole picture decides; a question a child is answering, where a mark on one picture
 // could point at an answer); left unset, a picture wears it only when it holds a thing drawn in place of its coloring page.
+// A quick look (pass OE, engineer E2; PK3 and PK4 V.A.2, "instantly recognizes the quantity of up to 3 [up to 6] objects without counting
+// (subitizes) in organized and random arrangements"). In plain terms: a quick-look question's group sits under a cover with an eye on it.
+// The child taps the eye, the group shows for OE2_GLANCE_MS (two seconds) and the cover comes back, saying Look again, as many times as the child
+// likes. That is how a teacher plays it with a card: "flash the quantity card for 2-3 seconds", and "If the child did not see the card,
+// quickly flash it again for 2-3 seconds" (the Regional Educational Laboratory's routine for Teaching Math to Young Children, module 1,
+// ies.ed.gov, read December 7, 2026), so the group is seen at a glance, not counted one by one. The cover takes the picture's own box (the
+// picture is laid out underneath it, only unseen), so nothing on the screen moves when it lifts or comes back; nothing slides or fades, so
+// it is the same with motion off; it is a real button that says Look to a screen reader, and while it is down the group is hidden from a
+// screen reader too, so no one hears how many before looking. Once the question is answered right it stays open (open), so the child sees
+// what was there. It never speaks and never waits on the voice, so a device with no voice and the grown-up reading aloud work the same.
+const OE2_GLANCE_MS = 2000;
+function OE2_GlanceCover({ open = false, children }) {
+  const [showing, setShowing] = useState(false); const [looks, setLooks] = useState(0);
+  // The cover keeps a keyboard's, a switch's or a screen reader's place (pass OE's fix round, fix engineer FA, R1-C 7): the eye goes away
+  // while the group shows, so the place it held went with it on every look. So when the cover comes back, the eye is focused again, unless
+  // the child has moved on to something else meanwhile (an answer tapped while the group showed keeps its focus); and the group is a polite
+  // live region, so a screen reader says it once it shows.
+  const eye = useRef(null); const refocus = useRef(false);
+  // The group hides again OE2_GLANCE_MS after each tap of the eye; a new tap while it shows starts no second clock.
+  useEffect(() => { if (!showing) return undefined; const t = setTimeout(() => setShowing(false), OE2_GLANCE_MS); return () => clearTimeout(t); }, [showing, looks]);
+  useEffect(() => { if (showing || open || !refocus.current) return; refocus.current = false; const was = typeof document !== 'undefined' ? document.activeElement : null;
+    if (eye.current && (!was || was === document.body)) eye.current.focus({ preventScroll: true }); }, [showing, open]);
+  const seen = open || showing; const word = looks ? 'Look again' : 'Look';
+  return (
+    <div data-glance={seen ? 'shown' : 'covered'} data-glance-looks={looks} style={{ position: 'relative', width: 'fit-content', minWidth: 150, maxWidth: '100%', margin: '0 auto' }}>
+      <div aria-hidden={seen ? undefined : 'true'} aria-live="polite" style={{ visibility: seen ? 'visible' : 'hidden' }}>{children}</div>
+      {!seen && (
+        <button type="button" ref={eye} data-glance-eye="" aria-label={word} onClick={() => { refocus.current = true; setLooks((n) => n + 1); setShowing(true); }}
+          style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, width: '100%', height: '100%', boxSizing: 'border-box', border: `2px solid ${C.green}`, borderRadius: 12, background: C.green, color: C.onAccent, fontFamily: FONT, fontSize: 18, fontWeight: 700, cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4, padding: 0 }}>
+          {/* The eye: an almond, its round iris and a shine, drawn in the button's own ink. */}
+          <svg viewBox="0 0 48 30" width="56" height="35" aria-hidden="true"><path d="M3 15 Q24 -6 45 15 Q24 36 3 15 Z" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinejoin="round" /><circle cx="24" cy="15" r="7.5" fill="currentColor" /><circle cx="27" cy="12" r="2.4" fill={C.green} /></svg>
+          <span>{word}</span>
+        </button>
+      )}
+    </div>
+  );
+}
 function Picture(props) {
   if (!props.visual) return null;
+  // A quick look (pass OE, engineer E2): the picture a glance holds, under a cover the child lifts for a moment (OE2_GlanceCover). Keyed by the
+  // question it belongs to (token, from the practice screen) or by the lesson line (animKey), so each question and each line starts covered.
+  if (props.visual.kind === 'glance') { const { visual, ...rest } = props;
+    return <OE2_GlanceCover key={String(visual.token || props.animKey || JSON.stringify(visual.show))} open={!!visual.open}><Picture {...rest} visual={visual.show} /></OE2_GlanceCover>; }
   // bare (pass MA): a picture drawn on another picture's paper, half of a pair, takes no paper card of its own.
   const { note, bare, big, shrink, ...rest } = props;
   // A size in words (a big, middle or small shape) scales with the rest, so a lesson's three sizes keep their order (the code
@@ -2712,7 +2916,7 @@ function Picture(props) {
   const drawing = noted ? <NotedDrawing animKey={props.animKey}><PictureInner {...rest} /></NotedDrawing> : <PictureInner {...rest} />;
   // A picture of one thing, one short row or two such things side by side sits on a paper sized to it (pass MH); a diagram, a
   // counted row with cells of a set size and a stacked pair keep the full width their layout is measured against.
-  const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'dots', 'swatch', 'item'].includes(v.kind) && !(v.kind === 'pattern' && v.size);
+  const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'dots', 'swatch', 'item', 'spots', 'fingers', 'things'].includes(v.kind) && !(v.kind === 'pattern' && v.size);
   const snug = snugKind(props.visual) || (props.visual.kind === 'pair' && !props.visual.stack && snugKind(props.visual.a) && snugKind(props.visual.b));
   // The snug paper keeps the old paper's 4 pixels above and below (a 375 by 667 phone's Check answer sits 1 pixel above the fold
   // on a four-color question), and a row of shapes keeps 12 at its sides, so a long row on a phone has the width to stay on one line.
@@ -2782,7 +2986,8 @@ function shortPhone() {
 }
 // The answers a question shows as one picture each (a drawn thing, an animal, a face, a shape, a color square, a die), which a short
 // phone draws at SHORT_PICTURES of their size; a group of dots, a tower, a word or a heard sentence keeps its size.
-const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice):/;
+// Since pass OE (engineer E3) a hand holding up fingers (fingers:) is one picture too.
+const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fingers):/;
 // A lone letter offered among pictures, every other answer one picture (pass NF, round one's lesson read: Look and write's Which one is a
 // real letter? drew its S at body-text size, 18 pixels, beside a 64-pixel drawing of marks, so the real letter was the smallest thing on
 // the screen, in a tile as wide as a laptop's card): it draws as large and as bold as the lesson draws its letters, at LETTER_TILE pixels
@@ -2809,8 +3014,18 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   const at = (n) => Math.round(n * k);   // a size, scaled for a question's or a lesson's own picture (k is 1 everywhere else)
   // Dots to count grow a little more than other pictures (60 pixels on a laptop, 40 on a phone), so a row of two or three fills
   // the paper the way a counting picture should (pass MH).
-  if (visual.kind === 'dots') return <div style={{ padding: '6px 0' }}><DotGroup count={visual.count} size={visual.size || (k > 1 ? (k >= 1.4 ? 60 : 40) : 34)} frame={visual.frame || 5} snap={!!visual.snap} gap={visual.gap || 8} animate={animate} animKey={animKey} paper /></div>;
+  if (visual.kind === 'dots') return <div style={{ padding: '6px 0' }}><DotGroup count={visual.count} size={visual.size || (k > 1 ? (k >= 1.4 ? 60 : 40) : 34)} frame={visual.frame || 5} snap={!!visual.snap} gap={visual.gap || 8} animate={animate} animKey={animKey} paper at={visual.at || null} box={visual.box || null} /></div>;
+  // Things in their places (pass OE, engineer E2): a quick look at balls, stars, hearts or kites on a slant, in a row or here and there, each
+  // drawn as the app draws that thing alone (IconPic), set where its cell says, in a box of cells as a placed group of dots is.
+  if (visual.kind === 'spots') return <div style={{ padding: '6px 0' }}><OE2_SpotGroup thing={visual.thing} at={visual.at} box={visual.box} size={k > 1 ? (k >= 1.4 ? 60 : 44) : 40} /></div>;
+  // A group of two parts (pass OE, engineer E4), at the counting dots' size: apart, or put together (PartsGroup).
+  if (visual.kind === 'parts') return <div style={{ padding: '6px 0' }}><PartsGroup a={visual.a} b={visual.b} apart={!!visual.apart} size={visual.size || (k > 1 ? (k >= 1.4 ? 60 : 40) : 34)} frame={visual.frame || 5} paper /></div>;
   if (visual.kind === 'trace') return <div style={{ padding: '6px 0' }}><TraceDemo letter={visual.text} animKey={animKey} pace={visual.pace} nudge={nudge} /></div>;
+  // Show how many and Show it to ten (pass OE, engineer E3): fingers held up, a group of blocks (big or little by its look), and one number
+  // shown all three ways, each drawn still, since a child counts them.
+  if (visual.kind === 'fingers') return <div style={{ padding: '6px 0' }}><OE3Fingers count={visual.count} size={at(typeof visual.size === 'number' ? visual.size : 110)} /></div>;
+  if (visual.kind === 'things') return <div style={{ padding: '6px 0' }}><OE3Things count={visual.count} name={visual.name || 'block'} cell={at(34 * (OE3_BLOCK_LOOK[visual.look] || 1))} /></div>;
+  if (visual.kind === 'ways') return <OE3Ways count={visual.count} fingers={visual.fingers} blocks={visual.blocks} dots={visual.dots} k={k} />;
   if (DIAGRAMS[visual.kind]) { const D = DIAGRAMS[visual.kind]; return <div key={animKey} style={{ padding: '6px 0' }}><D {...visual} /></div>; }
   if (visual.kind === 'numberline' && visual.from !== undefined) return <div key={animKey} style={{ padding: '6px 0' }}><NumberLinePic from={visual.from} to={visual.to} mark={visual.mark ?? null} marks={visual.marks || []} /></div>;
   if (visual.kind === 'tri') return <div key={animKey} style={{ padding: '6px 0' }}><TriPic base={visual.base} height={visual.height} area={visual.area} /></div>;
@@ -2852,7 +3067,8 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     // A group with its own spacing (gap: the long-row picture, three dots spread out over five close together, and since pass MG
     // the size trap's five little circles, spread to the big row's length) keeps a frame as wide as its own group and shares
     // none, so the long row is truly the longer one, as the words say it looks, and the trap's big circles keep their size.
-    const counted = (v) => (v && v.kind === 'dots' ? v.count : v && v.kind === 'pattern' && v.size ? v.items.length : 0);
+    // A group of two parts (pass OE, engineer E4) counts as its whole, so it shares the frame of a group of dots beside it.
+    const counted = (v) => (v && v.kind === 'dots' ? v.count : v && v.kind === 'parts' ? v.a + v.b : v && v.kind === 'pattern' && v.size ? v.items.length : 0);
     const spaced = [visual.a, visual.b].some((v) => v && v.gap);
     const frame = !spaced && counted(visual.a) && counted(visual.b) ? Math.min(5, Math.max(counted(visual.a), counted(visual.b))) : null;
     const own = (v) => (v && v.kind === 'dots' ? { ...v, frame: v.count } : v);
@@ -15578,7 +15794,12 @@ function EduSphereScreens() {
     // such drawings, and Draw and tell's and Write to tell's which job the stop sign beside a book, a card and a list. Since round three's
     // screen read the ink inside the box is read too: the tree draws larger on these tiles (PRINT_TILE_GROW), and the bank's dog sits up.
     const printTiles = q.type === 'choice' && Array.isArray(q.choices) && q.choices.some((c) => /^icon:/.test(String(c)) && !!DRAWN_WORDS[String(c).slice(5)]);
-    const choiceFace = (c, k = 1, paper = false) => (/^look:/.test(c) ? <LookGroup token={c} k={k} tile={!paper} /> : /^dots:(\d+)$/.test(c) ? <DotGroup count={Number(c.split(':')[1])} size={Math.round(28 * k)} frame={dotFrame || 5} snap={dotFrame > 0} tile={!paper} paper={paper} /> : /^shape:/.test(c) ? <ShapePic name={c.split(':')[1]} color={paper ? B.green : undefined} size={Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k)} /> : /^tens:(\d+)$/.test(c) ? <TensGroup count={Number(c.split(':')[1])} size={Math.round(14 * k)} paper={paper} /> : /^bar:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} size={Math.round(18 * k)} tile={!paper} /> : /^tower:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} vertical size={Math.round(14 * k)} tile={!paper} /> : /^solid:/.test(c) ? <SolidPic name={c.slice(6).split('#')[0]} color={paper ? B.green : undefined} size={Math.round(64 * k)} tile={!paper} /> : /^shares:/.test(c) ? <SharesPic shape={c.split(':')[1]} cut={c.split(':')[2]} shaded={Number(c.split(':')[3] || 0)} size={Math.round(72 * k)} /> : /^dice:/.test(c) ? <DicePic pips={Number(c.split(':')[1].split('#')[0])} size={Math.round(64 * k)} /> : /^pic:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><StudentPicture name={c.slice(4).split('#')[0]} size={Math.round(72 * k)} tile={!paper} /></span> : /^art:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><ColorThumb picture={c.slice(4).split('#')[0]} size={Math.round(84 * k)} thing /></span> : /^icon:drawing~/.test(c) || (printTiles && /^icon:/.test(c)) ? <IconPic name={c.slice(5)} size={Math.round(84 * k)} grow={printTiles ? PRINT_TILE_GROW[c.slice(5)] || null : null} tile={!paper} /> : /^icon:/.test(c) ? <IconPic name={c.slice(5)} size={Math.round(64 * k)} tile={!paper} /> : /^face:/.test(c) ? <FeelingFace feeling={c.slice(5).split('#')[0]} size={Math.round(84 * k)} /> : /^swatch:/.test(c) ? <Swatch colour={c.slice(7)} size={Math.round(64 * k)} tile={!paper} /> : /^item:/.test(c) ? <Item spec={c.slice(5)} size={Math.round(64 * k)} tile={!paper} /> : /^clock:/.test(c) ? <ClockPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(80 * k)} paper={paper} /> : /^digital:/.test(c) ? <DigitalPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(96 * k)} tile={!paper} /> : /^array:/.test(c) ? <ArrayPic rows={Number(c.slice(6).split('x')[0])} cols={Number(c.slice(6).split('x')[1])} size={Math.round(12 * k)} paper={paper} /> : /^print:/.test(c) ? <PrintWords text={c.slice(6)} size={Math.round(22 * k)} paper={paper} /> : sentenceWritings(q.choices) ? <FitText size={Math.round(26 * k)} min={14} style={{ fontWeight: 700 }}>{c}</FitText> : /^[A-Za-z]$/.test(c) && loneLetterAmongPictures(q.choices) ? <span data-tile-letter="" style={{ display: 'block', fontSize: Math.round(LETTER_TILE * k), fontWeight: 700, lineHeight: 1.1 }}>{c}</span> : c);
+    // Every two-part choice of one question is drawn the same way (since pass OE's fix round, fix engineer FA, R1-C 4 and R1-L2 SCi): apart
+    // where the question asks for it (partsApart: Ways to make a number's which and another banks, whose tiles put together had the outline
+    // of the group shown, so a child could match where a bottom row ends), and otherwise apart only when every one is five or fewer, one row
+    // with a space; until then each choice chose for itself, and a wrong five drawn apart stood beside an answer put together.
+    const partsDrawnApart = !!q && (!!q.partsApart || (q.choices || []).filter((x) => /^parts:\d+-\d+$/.test(String(x))).every((x) => String(x).slice(6).split('-').reduce((s, v) => s + Number(v), 0) <= 5));
+    const choiceFace = (c, k = 1, paper = false) => (/^look:/.test(c) ? <LookGroup token={c} k={k} tile={!paper} /> : /^fingers:\d+$/.test(c) ? <OE3Fingers count={Number(c.split(':')[1])} size={Math.round(84 * k)} tile={!paper} /> : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? <OE3Things count={Number(c.split('-')[1])} name={c.slice(7).split('-')[0]} cell={Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k)} tile={!paper} /> : /^dots:(\d+)$/.test(c) ? <DotGroup count={Number(c.split(':')[1])} size={Math.round(28 * k)} frame={dotFrame || 5} snap={dotFrame > 0} tile={!paper} paper={paper} /> : /^parts:\d+-\d+$/.test(c) ? <PartsGroup a={Number(c.slice(6).split('-')[0])} b={Number(c.slice(6).split('-')[1])} apart={partsDrawnApart} size={Math.round(28 * k)} tile={!paper} paper={paper} /> : /^shape:/.test(c) ? <ShapePic name={c.split(':')[1]} color={paper ? B.green : undefined} size={Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k)} /> : /^tens:(\d+)$/.test(c) ? <TensGroup count={Number(c.split(':')[1])} size={Math.round(14 * k)} paper={paper} /> : /^bar:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} size={Math.round(18 * k)} tile={!paper} /> : /^tower:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} vertical size={Math.round(14 * k)} tile={!paper} /> : /^solid:/.test(c) ? <SolidPic name={c.slice(6).split('#')[0]} color={paper ? B.green : undefined} size={Math.round(64 * k)} tile={!paper} /> : /^shares:/.test(c) ? <SharesPic shape={c.split(':')[1]} cut={c.split(':')[2]} shaded={Number(c.split(':')[3] || 0)} size={Math.round(72 * k)} /> : /^dice:/.test(c) ? <DicePic pips={Number(c.split(':')[1].split('#')[0])} size={Math.round(64 * k)} /> : /^pic:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><StudentPicture name={c.slice(4).split('#')[0]} size={Math.round(72 * k)} tile={!paper} /></span> : /^art:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><ColorThumb picture={c.slice(4).split('#')[0]} size={Math.round(84 * k)} thing /></span> : /^icon:drawing~/.test(c) || (printTiles && /^icon:/.test(c)) ? <IconPic name={c.slice(5)} size={Math.round(84 * k)} grow={printTiles ? PRINT_TILE_GROW[c.slice(5)] || null : null} tile={!paper} /> : /^icon:/.test(c) ? <IconPic name={c.slice(5)} size={Math.round(64 * k)} tile={!paper} /> : /^face:/.test(c) ? <FeelingFace feeling={c.slice(5).split('#')[0]} size={Math.round(84 * k)} /> : /^swatch:/.test(c) ? <Swatch colour={c.slice(7)} size={Math.round(64 * k)} tile={!paper} /> : /^item:/.test(c) ? <Item spec={c.slice(5)} size={Math.round(64 * k)} tile={!paper} /> : /^clock:/.test(c) ? <ClockPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(80 * k)} paper={paper} /> : /^digital:/.test(c) ? <DigitalPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(96 * k)} tile={!paper} /> : /^array:/.test(c) ? <ArrayPic rows={Number(c.slice(6).split('x')[0])} cols={Number(c.slice(6).split('x')[1])} size={Math.round(12 * k)} paper={paper} /> : /^print:/.test(c) ? <PrintWords text={c.slice(6)} size={Math.round(22 * k)} paper={paper} /> : sentenceWritings(q.choices) ? <FitText size={Math.round(26 * k)} min={14} style={{ fontWeight: 700 }}>{c}</FitText> : /^[A-Za-z]$/.test(c) && loneLetterAmongPictures(q.choices) ? <span data-tile-letter="" style={{ display: 'block', fontSize: Math.round(LETTER_TILE * k), fontWeight: 700, lineHeight: 1.1 }}>{c}</span> : c);
     // More Info (pass MH): why each wrong choice does not fit, the one picked now first, in words that remember earlier rounds.
     const pickedNow = checked ? (readAloud ? [...wrongPicks, ...(wasCorrect ? [] : [String(given)])] : (wasCorrect ? [] : [String(given)])) : [];
     const insight = q.type === 'choice' ? choiceInsight(q, pickedNow, qHistory) : null;
@@ -15598,6 +15819,9 @@ function EduSphereScreens() {
     const grownCard = !canSpeak() ? grownUpCard(q) : null;
     const cardKey = [attempt ? attempt.moduleId + ':' + attempt.seed : '', qIndex, q.genId || '', q.seed === undefined ? '' : q.seed].join('|');
     const cardUp = !!grownCard && !checked && cardReady !== cardKey;
+    // A quick look's picture (pass OE, engineer E2; OE2_GlanceCover) is keyed to this question, so each question's group starts covered, and
+    // stays open once the question is answered right, here and in More Info; every other picture is drawn as it was.
+    const seenVisual = q.visual && q.visual.kind === 'glance' ? { ...q.visual, token: cardKey, open: checked && wasCorrect } : shownVisual;
     // Since pass NH (Q97, Mikey's answer "Q97 - A"): a kind whose card hides (grownCard.hides) draws neither its picture nor its print
     // while the card is up, so the letter it asks about is never on the screen with the card's words; Ready shows them with the answers.
     const cardHides = !!grownCard && grownCard.hides && cardUp;
@@ -15670,7 +15894,7 @@ function EduSphereScreens() {
           {shownQ.prompt !== '' && readAlongOver(<p data-question-text="" style={{ fontSize: 20, fontWeight: 600, margin: shortPhone() ? '0 0 10px' : '0 0 14px', textAlign: 'center', textWrap: 'balance', scrollMarginTop: 12 }}>{wholeHyphens(shownQ.prompt)}</p>, lookFor(askedAt[1], C.surface))}
           {/* The question's own picture draws bigger (pass MH, Mikey), except when its answers are pictures of the same kind (a
               turtle to match among animal answers), so the one that is the same never looks a different size from the answer. */}
-          {q.visual && !cardHides && <div data-question-picture="" style={{ margin: shortPhone() ? '0 0 10px' : '0 0 14px' }}><Picture visual={Array.isArray(q.choices) && q.choices.some((c) => String(c).startsWith(`${q.visual.kind}:`)) && matchSize(q.visual, printTiles) ? { ...shownVisual, size: matchSize(q.visual, printTiles) } : shownVisual} note={record.preview ? undefined : false} big={!(Array.isArray(q.choices) && q.choices.some((c) => String(c).startsWith(`${q.visual.kind}:`)))} shrink={shortPictures ? SHORT_PICTURES : 1} /></div>}
+          {q.visual && !cardHides && <div data-question-picture="" style={{ margin: shortPhone() ? '0 0 10px' : '0 0 14px' }}><Picture visual={Array.isArray(q.choices) && q.choices.some((c) => String(c).startsWith(`${q.visual.kind}:`)) && matchSize(q.visual, printTiles) ? { ...shownVisual, size: matchSize(q.visual, printTiles) } : seenVisual} note={record.preview ? undefined : false} big={!(Array.isArray(q.choices) && q.choices.some((c) => String(c).startsWith(`${q.visual.kind}:`)))} shrink={shortPictures ? SHORT_PICTURES : 1} /></div>}
           {q.type === 'choice' && cardUp ? (
             // The grown-up's card stands in the answers' place until Ready (Q91 (a), pass NG; GrownUpCard above). Since round one's reads
             // (pass NG) Ready brings the question back into view when the page was scrolled past it to reach Ready (at 320 by 568 the card
@@ -15698,7 +15922,7 @@ function EduSphereScreens() {
             // Since pass NK four single letters, one of them in both its sizes, stand two by two on a phone and four in a row wider (Small
             // letters' tap: three and one had left the fourth tile alone on its row). Round two's code read: the rule had read any four single
             // letters, and so grew nine older banks by a row at 375 wide, where four had fitted one row; lettersInBothSizes (logic.mjs) reads it.
-            <PrintGroupIf on={q.choices.filter((c) => /^print:/.test(String(c))).length >= 2 || sentenceWritings(q.choices)}><div style={{ display: 'grid', gap: shortPhone() ? 8 : 10, alignItems: q.choices.every((c) => /^tower:\d+$/.test(c)) ? 'end' : undefined, gridTemplateColumns: q.corners ? 'repeat(2, minmax(0, 1fr))' : q.choices.every((c) => /^tower:\d+$/.test(c)) ? `repeat(${q.choices.length}, 1fr)` : q.choices.length === 4 && lettersInBothSizes(q.choices) ? `repeat(${typeof window !== 'undefined' && window.innerWidth < 700 ? 2 : 4}, minmax(0, 1fr))` : q.choices.every((c) => /^(\d+|[A-Za-z]|[.?!])$/.test(c)) ? `repeat(auto-fit, minmax(${Math.max(70, Math.max(...q.choices.map((c) => c.length)) * 15 + 24)}px, 1fr))` : grownCard && grownCard.sounds ? 'repeat(auto-fit, minmax(70px, 1fr))' : '1fr', ...(q.corners ? { maxWidth: 360, margin: '0 auto' } : q.choices.every((c) => ONE_PICTURE_CHOICE.test(String(c)) || /^dots:\d+$/.test(String(c)) || /^print:/.test(String(c))) || loneLetterAmongPictures(q.choices) ? { maxWidth: PICTURE_COLUMN, margin: '0 auto' } : null) }}>
+            <PrintGroupIf on={q.choices.filter((c) => /^print:/.test(String(c))).length >= 2 || sentenceWritings(q.choices)}><div style={{ display: 'grid', gap: shortPhone() ? 8 : 10, alignItems: q.choices.every((c) => /^tower:\d+$/.test(c)) ? 'end' : undefined, gridTemplateColumns: q.corners ? 'repeat(2, minmax(0, 1fr))' : q.choices.every((c) => /^tower:\d+$/.test(c)) ? `repeat(${q.choices.length}, 1fr)` : q.choices.length === 4 && lettersInBothSizes(q.choices) ? `repeat(${typeof window !== 'undefined' && window.innerWidth < 700 ? 2 : 4}, minmax(0, 1fr))` : q.choices.every((c) => /^(\d+|[A-Za-z]|[.?!])$/.test(c)) ? `repeat(auto-fit, minmax(${Math.max(70, Math.max(...q.choices.map((c) => c.length)) * 15 + 24)}px, 1fr))` : grownCard && grownCard.sounds ? 'repeat(auto-fit, minmax(70px, 1fr))' : '1fr', ...(q.corners ? { maxWidth: 360, margin: '0 auto' } : q.choices.every((c) => ONE_PICTURE_CHOICE.test(String(c)) || /^(?:dots:\d+$|parts:\d+-\d+$|things:)/.test(String(c)) || /^print:/.test(String(c))) || loneLetterAmongPictures(q.choices) ? { maxWidth: PICTURE_COLUMN, margin: '0 auto' } : null) }}>
               {q.choices.map((c) => {
                 const picked = given === c;
                 let bg = C.surface; let border = C.line;
@@ -15892,7 +16116,7 @@ function EduSphereScreens() {
           )}
           {/* A print answer at its own size in More Info (pass NI's round one screen read: Write your name's tries, the comparison its question is
             about, drew at 13 pixels under the question's own name at 28; FitText still fits the row). */}
-          {moreInfo && insight && insight.any && <MoreInfoSheet insight={insight} face={(c) => choiceFace(c, /^print:/.test(String(c)) ? 1 : 0.6, true)} visual={q.visual || null} young={readAloud} onClose={() => setMoreInfo(false)} />}
+          {moreInfo && insight && insight.any && <MoreInfoSheet insight={insight} face={(c) => choiceFace(c, /^print:/.test(String(c)) ? 1 : 0.6, true)} visual={q.visual && q.visual.kind === 'glance' ? seenVisual : (q.visual || null)} young={readAloud} onClose={() => setMoreInfo(false)} />}
         </div>
         {/* A pre-reader who got it wrong tries again. Nobody moves on from a wrong answer. The row is a scroll cue's target (pass
             MH, the alignment read): a pre-reader's reason after a wrong tap can push Try again below a short phone's screen, where a

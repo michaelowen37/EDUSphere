@@ -238,8 +238,10 @@ step "13k/13 every drawing on an answer tile, at its edge, in both themes" /tmp/
 # found by the screen read beyond A89's tiles; the light theme's paper is white, a light tile's color, which 13k reads), none waiting,
 # and every kind a lesson or a question shows read or left out by name: about two and a half minutes alone, so its limit of five
 # minutes was about twice its time. Since pass NF (EARMARKS A98) it reads the 31 kinds of diagram too, their guides aside, More Info's
-# paper boxes and the paper's palette, about eight and a half minutes alone, so its limit is about twice that.
-step "13l/13 every drawing on the dark theme's lesson paper, at its edge" /tmp/edu_paper.txt && { run "the paper edges" 1030 node tests/e2e/paper-edges.mjs 2>&1 | tail -1 | tee /tmp/edu_paper.txt; grep -q " 0 failed" /tmp/edu_paper.txt || failed; }
+# paper boxes and the paper's palette, about eight and a half minutes alone, so its limit was about twice that. Pass OE's check.sh run
+# took 799 of its 1,030 seconds (its NOTE; the pass's new kinds, parts, spots, things, fingers and ways, read too), so its limit is
+# 1,600, about twice that.
+step "13l/13 every drawing on the dark theme's lesson paper, at its edge" /tmp/edu_paper.txt && { run "the paper edges" 1600 node tests/e2e/paper-edges.mjs 2>&1 | tail -1 | tee /tmp/edu_paper.txt; grep -q " 0 failed" /tmp/edu_paper.txt || failed; }
 # No word of a pre-K lesson line, its say-along strip or a practice round's feedback lies under the scroll cue on a short phone (pass NE,
 # EARMARKS A63, the screen read): every read-aloud pre-K lesson line at 320 by 568 and 375 by 667 in both themes, and every pre-K bank
 # after a first wrong tap and the right one, each of its six seeds in one of the four in turn, with the fix undone in the page caught on
@@ -247,10 +249,11 @@ step "13l/13 every drawing on the dark theme's lesson paper, at its edge" /tmp/e
 # every frame with the motion on and Say it again, about five and a half (330 seconds beside four readers; 278 alone since the third read's phone turned during a wobble), so its limit was eleven. Since pass NF (EARMARKS A99 and A103) it reads
 # every read-aloud course's lines, the story pages with no voice and three with the voice, the questions before a pick, the say-along word
 # and the long pairs too: 369 seconds alone on pass NF's merged copy (379 on the engineer's), so its limit was 760, about twice. Pass NJ's
-# run took 510 of the 760 (its NOTE), so its limit is 1020, about twice that.
+# run took 510 of the 760 (its NOTE), so its limit was 1020, about twice that. Pass OE's run took 783 of the 1,020 (its NOTE, the
+# pass's eight lessons and forty banks read too), so its limit is 1,570, about twice that.
 # Since pass NH the cue's words keep their whole log in /tmp/edu_cue_words.log, as the click-through does, since check.sh's first run of
 # that pass ended 48 passed, 1 failed here, with the failing check's own line lost to tail, and the step run alone passed all 49.
-step "13m/13 no word under the scroll cue on a short phone, in both themes" /tmp/edu_cuewords.txt && { run "the cue's words" 1020 node tests/e2e/cue-words.mjs > /tmp/edu_cue_words.log 2>&1; tail -1 /tmp/edu_cue_words.log | tee /tmp/edu_cuewords.txt; grep -q " 0 failed" /tmp/edu_cuewords.txt || failed; }
+step "13m/13 no word under the scroll cue on a short phone, in both themes" /tmp/edu_cuewords.txt && { run "the cue's words" 1570 node tests/e2e/cue-words.mjs > /tmp/edu_cue_words.log 2>&1; tail -1 /tmp/edu_cue_words.log | tee /tmp/edu_cuewords.txt; grep -q " 0 failed" /tmp/edu_cuewords.txt || failed; }
 # The grown-up's card on a device with no voice (Q91, Mikey's answer in pass NG: "Q91 - A"): the 24 letters banks show a card with the
 # words to say until Ready, the words and the answers never on the screen together, in both themes, and at 320 by 568 (323 seconds alone
 # after pass NG's round two, so its limit was 660). Since the third read it walks a phone held sideways too and sweeps the which-sound
@@ -260,8 +263,9 @@ step "13m/13 no word under the scroll cue on a short phone, in both themes" /tmp
 # Since pass NI (Q98 (a), and Q, V and Y's five) it walks 44 banks: 862 seconds alone beside two reading agents, just under two thirds
 # of the 1,300 it had, so its limit is 1,700, about twice.
 # Since pass NK (A, E and I's, O and U's and Small letters' fourteen) it walks 58 banks: 1,310 seconds in check.sh's second run, past
-# two thirds of the 1,700 it had, so its limit is 2,620, about twice.
-step "13n/13 the grown-up's card on a device with no voice, in both themes" /tmp/edu_card.txt && { run "the grown-up's card" 2620 node tests/e2e/grown-up-card.mjs 2>&1 | tail -1 | tee /tmp/edu_card.txt; grep -q " 0 failed" /tmp/edu_card.txt || failed; }
+# two thirds of the 1,700 it had, so its limit was 2,620, about twice. Its runs then took 1,682 to 1,738 seconds, near two thirds, and
+# pass OE's took 1,824 (its NOTE, past two thirds), so its limit is 3,650, about twice that.
+step "13n/13 the grown-up's card on a device with no voice, in both themes" /tmp/edu_card.txt && { run "the grown-up's card" 3650 node tests/e2e/grown-up-card.mjs 2>&1 | tail -1 | tee /tmp/edu_card.txt; grep -q " 0 failed" /tmp/edu_card.txt || failed; }
 # A browser too old for the app (Q92, Mikey's answer in pass NG: "Q92 - B"): a note in place of the Loading word when the app cannot
 # start, never when it can, and nothing in the page newer than the browsers the note names (204 seconds beside the rules test after pass
 # NG's round two, so its limit is 420, about twice).
@@ -303,6 +307,14 @@ step "13s/13 a print question's drawings: each word inside its outline and each 
 # measures at 320 by 568 and 1280 by 800 in both themes: 99 checks, 245 and 271 seconds in two runs alone beside other agents' work, past
 # two thirds of 300, so its limit is 480, near twice its time.
 step "13t/13 each record kept in IndexedDB, moved once from localStorage, and the Home Screen note" /tmp/edu_store.txt && { run "the storage move" 480 node tests/e2e/storage-move.mjs 2>&1 | tail -1 | tee /tmp/edu_store.txt; grep -q " 0 failed" /tmp/edu_store.txt || failed; }
+# A quick look's cover, as a child meets it (pass OE, engineer E2; PK3 and PK4 V.A.2): Quick look's and Quick look to six's questions put
+# their group under a cover with an eye; a tap shows it for two seconds and the cover comes back, and no other test taps the eye. Down at
+# first and hidden from a screen reader, the cover the group's own box, nothing moved when it lifts, back saying Look again, open after a
+# right answer, its words 4.5 to 1, Check answer above a 375 by 667 phone's fold, and with no voice no grown-up's card, at four sizes in
+# both themes, with motion on and with no voice, and each lesson's line 5 in the educator's walk-through; four plants. 6 checks, 138
+# seconds in a run alone beside other agents' work, so its limit was 300, about twice its time. With round one's fixes (11 checks) pass
+# OE's check.sh run took 216 of the 300 (its NOTE), so its limit is 430, about twice that.
+step "13u/13 a quick look's cover, as a child meets it" /tmp/edu_quick.txt && { run "the quick look" 430 node tests/e2e/quick-look.mjs 2>&1 | tail -1 | tee /tmp/edu_quick.txt; grep -q " 0 failed" /tmp/edu_quick.txt || failed; }
 # The run's end (finish, above): a step stopped at its limit, or one past two thirds of it, is named again, then the verdict, and after it
 # the run's step times when CHECK_TIMES_FILE is set; the exit code is the verdict's, as before.
 finish || exit 1

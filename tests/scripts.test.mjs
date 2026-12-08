@@ -6,6 +6,10 @@ import { readFileSync } from 'node:fs';
 let pass = 0, fail = 0;
 const ok = (name, cond, detail = '') => { if (cond) { pass++; console.log('PASS -', name); } else { fail++; console.log('FAIL -', name, detail); } };
 const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety', 'hundred'];
+// A count's word by its value, one to thirty (pass OE's fix round, fix engineer FA, R1-C 8): NUMBER_WORDS above lists words a sentence may
+// be (twenty, thirty, forty), not counts, so read by a count it gave 21 thirty, 25 seventy, and nothing for 29 and 30, and a line showing
+// 21 to 30 dots passed only if it said "count". NUMBER_BY_VALUE[25] is twenty-five; NUMBER_WORDS keeps its own job, nameOnly's list.
+const NUMBER_BY_VALUE = [...NUMBER_WORDS.slice(0, 21), ...NUMBER_WORDS.slice(1, 10).map((w) => `twenty-${w}`), 'thirty'];
 const nameOnly = (sentence) => /^[A-Za-z]$/.test(sentence) || NUMBER_WORDS.includes(sentence.toLowerCase()) || /^[A-Za-z]([, ]+[A-Za-z])+$/.test(sentence);
 
 const fragments = []; const mismatches = [];
@@ -56,6 +60,8 @@ const nameBase = (n) => String(n).split('~')[0];
 // the animals"): friend or friends, or animals, each as a whole word, so "friendly" alone or "animal" alone names none, and a sound alone
 // ("meow") never does. They name a sign-in animal only, never an icon, art or any other kind.
 const FRIEND_OR_ANIMALS = /\b(?:friends?|animals)\b/;
+// The number words by value, zero to ten, for the parts below (pass OE, engineer E4).
+const OE4_WORD = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const PICTURE_NAMES = {
   icon: { every: true, unnamed: (h, said) => (said.includes(nameBase(h.name)) ? [] : [`the ${h.name}`]) },
   art: { every: true, unnamed: (h, said) => (said.includes(nameBase(h.name)) ? [] : [`the ${h.name}`]) },
@@ -67,7 +73,17 @@ const PICTURE_NAMES = {
   swatch: { every: false, unnamed: (h, said) => (said.includes(h.colour) ? [] : [`the color ${h.colour}`]) },
   item: { every: false, unnamed: (h, said) => (said.includes(nameBase(h.shape)) || said.includes(h.colour) ? [] : [`the ${h.colour} ${h.shape}`]) },   // by its shape or its color
   '': { every: false, unnamed: (h, said) => (said.includes(h.shape) ? [] : [`the ${h.shape}`]) },   // a pair's half with no kind, drawn as an item from its shape and color, named by its shape
-  dots: { every: false, unnamed: (h, said) => (said.includes(NUMBER_WORDS[h.count]) || said.includes(String(h.count)) || /count|one, two|more|less|fewer|away|left|dots|tap|group/.test(said) ? [] : [`${h.count} dots`]) },
+  dots: { every: false, unnamed: (h, said) => (said.includes(NUMBER_BY_VALUE[h.count]) || said.includes(String(h.count)) || /count|one, two|more|less|fewer|away|left|dots|tap|group/.test(said) ? [] : [`${h.count} dots`]) },
+  // A group of two parts (pass OE, engineer E4: Put together, take apart and Ways to make a number) is named by the count of each of its
+  // parts said as a word, and, put together, by its whole's count too, since every group of dots a counting line shows is a count it says.
+  parts: { every: false, unnamed: (h, said) => [h.a, h.b, ...(h.apart ? [] : [h.a + h.b])].filter((n) => !new RegExp(`\\b${OE4_WORD[n]}\\b`).test(said)).map((n) => `a part or a whole of ${n} dots`) },
+  // Things in their places (pass OE, engineer E2; OE2_SpotGroup): balls, stars, hearts or kites, named by the thing, one or more of it.
+  spots: { every: true, unnamed: (h, said) => (new RegExp(`\\b${h.thing}(?:s|es)?\\b`).test(said) ? [] : [`the ${h.thing}`]) },
+  // Pass OE (engineer E3): Show how many's and Show it to ten's fingers held up and group of blocks, each named by its count or by what it
+  // is (fingers or a hand, the blocks), and the number shown three ways, named by all three (fingers, blocks or things, dots or drawings).
+  fingers: { every: false, unnamed: (h, said) => (/\b(?:fingers?|hands?)\b/.test(said) || said.includes(NUMBER_BY_VALUE[h.count]) ? [] : [`${h.count} fingers`]) },
+  things: { every: false, unnamed: (h, said) => (said.includes(h.name || 'block') || said.includes(NUMBER_BY_VALUE[h.count]) ? [] : [`${h.count} ${h.name || 'block'}s`]) },
+  ways: { every: false, unnamed: (h, said) => (/\bfingers?\b/.test(said) && /\b(?:blocks?|things?)\b/.test(said) && /\b(?:dots?|drawings?)\b/.test(said) ? [] : ['a number shown with fingers, blocks and dots']) },
 };
 // Every other kind a lesson line shows, with its reason: none is a drawn thing a word names. A pair and a row are on neither list, since
 // they only hold other pictures, which the judge walks into.
@@ -80,8 +96,9 @@ const PICTURES_NOT_NAMED = Object.fromEntries([
 const INSTRUCTION = /^(read|find|look|listen|touch|say|tap|sound|count|start|try|watch|now|what)\b/i;
 // Every drawn thing a picture holds, at every depth: the picture itself, a pair's two halves and a row's items, a row or a pair inside a
 // pair too. A pair and a row only hold other pictures, so they are walked through, never read as things of their own.
+// Since pass OE (engineer E2) a quick look's cover (glance) holds one picture as a pair holds two, so the judge walks into it too.
 const drawnThings = (v, out = []) => { if (!v || typeof v !== 'object') return out;
-  if (v.kind === 'pair') { drawnThings(v.a, out); drawnThings(v.b, out); } else if (v.kind === 'row') { for (const x of v.items || []) drawnThings(x, out); } else out.push(v);
+  if (v.kind === 'pair') { drawnThings(v.a, out); drawnThings(v.b, out); } else if (v.kind === 'row') { for (const x of v.items || []) drawnThings(x, out); } else if (v.kind === 'glance') drawnThings(v.show, out); else out.push(v);
   return out; };
 // The judge: every thing a line's picture shows that its words never name, and every kind it shows that neither list places, each with its
 // kind and its name before any ~ (for the waits). A kind read is counted in reads, when given, so the live read can show it read each kind.
@@ -190,9 +207,9 @@ for (const mod of L.MODULES) {
 // pointed at by the words, so what a child sees and hears agree.
 const THING = { sphere: 'ball', cube: 'block', cylinder: 'can', cone: 'cone', box: 'box', prism: 'prism' };   // the two prisms are named by their own words (pass KY)
 const deictic = /\b(this|it|these|those|the picture|the word|the group|the shape|the letter|the letters|the array|the line|the frame|the clock|the sentence|the story|here)\b/i;
-const qbad = [];
-for (const c of L.COURSES.filter((x) => x.readAloud)) for (const m of c.modules) for (const g of new Set(m.generators)) for (let seed = 1; seed <= 40; seed++) {
-  const q = L.generateQuestion(g, seed); const v = q.visual; if (!v) continue;
+// Since pass OE (engineer E2) the reading is one function of a question (oe2NamesPicture), so a plant can be read by it: a quick look's cover
+// (glance) is read by the group it holds, and a group of things in their places (spots) by the thing or a counting word.
+const oe2NamesPicture = (q) => { const v = q.visual && q.visual.kind === 'glance' ? q.visual.show : q.visual; if (!v) return true;
   const text = `${q.story || ''} ${q.prompt}`.toLowerCase();
   let fine = deictic.test(text);
   if (!fine) {
@@ -200,16 +217,22 @@ for (const c of L.COURSES.filter((x) => x.readAloud)) for (const m of c.modules)
     else if (v.kind === 'shape' || v.kind === 'solid') fine = text.includes(v.name) || (v.kind === 'solid' && text.includes(THING[v.name]));
     else if (v.kind === 'swatch') fine = text.includes(v.colour);
     else if (v.kind === 'icon') fine = text.includes(String(v.name).split('~')[0]);
-    else if (v.kind === 'dots') fine = text.includes(NUMBER_WORDS[v.count]) || text.includes(String(v.count)) || /how many|count/.test(text);
+    else if (v.kind === 'dots') fine = text.includes(NUMBER_BY_VALUE[v.count]) || text.includes(String(v.count)) || /how many|count/.test(text);
     else if (v.kind === 'tens') fine = text.includes(String(v.count * 10)) || /how many|count|tens/.test(text);
     else if (v.kind === 'tenframe') fine = /ten|frame|make 10|empty|spaces|left|more/.test(text) || text.includes(String(v.filled));
-    else if (v.kind === 'pair') fine = [v.a, v.b].every((h) => (h.kind ? text.includes(h.colour || '') || text.includes(h.shape || h.name || '') || (h.kind === 'dots' && (text.includes(NUMBER_WORDS[h.count]) || /more|fewer|how many|count/.test(text))) : text.includes(h.shape)));
+    else if (v.kind === 'pair') fine = [v.a, v.b].every((h) => (h.kind ? text.includes(h.colour || '') || text.includes(h.shape || h.name || '') || (h.kind === 'dots' && (text.includes(NUMBER_BY_VALUE[h.count]) || /more|fewer|how many|count/.test(text))) : text.includes(h.shape)));
     else if (v.kind === 'item') fine = text.includes(v.shape) || text.includes(v.colour);
     else if (v.kind === 'face') fine = text.includes(v.feeling);   // pass MD
     else if (v.kind === 'pattern') fine = v.counting ? (/how many|count/.test(text) || text.includes(v.items[0])) : /pattern|next|missing|repeat/.test(text); // a counting row (pass HT) is counted like dots
+    else if (v.kind === 'spots') fine = text.includes(v.thing) || /how many|count/.test(text);
     else if (v.kind === 'bars' || v.kind === 'bar') fine = /line|long|short|bar|same/.test(text) || (v.shaded !== undefined && text.includes(String(v.shaded)));
     else fine = true;
   }
+
+  return fine; };
+const qbad = [];
+for (const c of L.COURSES.filter((x) => x.readAloud)) for (const m of c.modules) for (const g of new Set(m.generators)) for (let seed = 1; seed <= 40; seed++) {
+  const q = L.generateQuestion(g, seed); const v = q.visual && q.visual.kind === 'glance' ? q.visual.show : q.visual; if (!v) continue; const fine = oe2NamesPicture(q);
   if (!fine && !qbad.some((x) => x.startsWith(g + ':'))) qbad.push(`${g}: "${q.story || ''} ${q.prompt}" shows ${JSON.stringify(v)}`);
 }
 // Lesson pictures in read-aloud courses (pass JP): a pre-reader meets the lesson one spoken line at a time, so every
@@ -277,7 +300,12 @@ const ROUND = ['O', 'C', 'o', 'c', '0', '6', '8', 'line-circle', 'line-wave', 's
 const flatRound = ROUND.filter((k) => !(L.TRACE_LETTERS[k] && Array.isArray(L.TRACE_LETTERS[k].curve)));
 ok('every round trace shape is drawn as a curve', flatRound.length === 0, flatRound.join(', '));
 ok('every spoken lesson line reads like a person talking', fragments.length === 0, '\n  ' + fragments.slice(0, 12).join('\n  '));
-ok('every young-learner question names or points at its picture', qbad.length === 0, '\n  ' + qbad.slice(0, 12).join('\n  '));
+// The cover's plants (pass OE, engineer E2): a covered group of dots that no word names fails, as it would bare, and a covered group of
+// things the question names passes.
+const oe2CoverPlants = !oe2NamesPicture({ story: null, prompt: 'Which one?', visual: { kind: 'glance', show: { kind: 'dots', count: 3, at: [[0, 0], [1, 0], [2, 0]], box: [3, 2] } } })
+  && oe2NamesPicture({ story: null, prompt: 'Did you see the stars?', visual: { kind: 'glance', show: { kind: 'spots', thing: 'star', at: [[0, 0]], box: [3, 2] } } })
+  && !oe2NamesPicture({ story: null, prompt: 'Which one?', visual: { kind: 'glance', show: { kind: 'spots', thing: 'star', at: [[0, 0]], box: [3, 2] } } });
+ok('every young-learner question names or points at its picture, a quick look\'s covered group read by what it holds (since pass OE; a covered group no word names, planted, caught)', qbad.length === 0 && oe2CoverPlants, '\n  ' + qbad.slice(0, 12).join('\n  '));
 ok('every lesson picture matches the words spoken over it', mismatches.length === 0, '\n  ' + mismatches.slice(0, 12).join('\n  '));
 // A row inside a pair (pass MW, from looking at One cat, two cats in the real page, where "Here is one cup, and here are two cups."
 // drew two cups and no one cup): only a stacked pair holds a row, since a side-by-side half is under half the card's width and its
@@ -2150,5 +2178,11 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const nearMiss = unhanded(ui.replace("'door~ajar': ({ dk, gold }) =>", "'door~ajar': ({ dk, gold }) => {/* the knob is gold, and grey is not used */}"));
   ok(`every drawing's look uses only the colors it is handed: each entry of ICON_LOOKS, its comments taken out, names no part of the palette (grey, gold, dk, dkPaper, uid) it does not take, and the drawing hands it all five (pass OB, round two's lesson and code read; the open door's ({ dk }) put back, planted, caught by name; a palette name in a comment passed)`,
     handsAll && live.length === 0 && planted.join() === 'door~ajar uses gold' && nearMiss.length === 0, JSON.stringify({ handsAll, live, planted, nearMiss })); }
+// A count read by its value to thirty (pass OE's fix round, R1-C 8): the dot group's rule passes a line that says twenty-five over 25 dots,
+// and NUMBER_WORDS read by a count, as the rule read it until then, fails that line (seventy, not twenty-five).
+{ const rule = PICTURE_NAMES.dots.unnamed; const line = 'here are twenty-five, and twenty-nine, and thirty';
+  const byValue = [25, 29, 30].every((n) => rule({ count: n }, line).length === 0) && NUMBER_BY_VALUE.length === 31 && NUMBER_BY_VALUE[21] === 'twenty-one' && NUMBER_BY_VALUE[20] === 'twenty';
+  const oldRead = [25, 29, 30].filter((n) => !(line.includes(NUMBER_WORDS[n]) || /count|one, two|more|less|fewer|away|left|dots|tap|group/.test(line))).length === 3;
+  ok(`a count is read by its value to thirty, so twenty-five over 25 dots is named (pass OE's fix round, R1-C 8); the old reading by NUMBER_WORDS, which read 25 as seventy and 29 and 30 as nothing, planted, caught`, byValue && oldRead, JSON.stringify({ byValue, oldRead })); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

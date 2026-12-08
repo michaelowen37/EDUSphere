@@ -9,6 +9,12 @@ The newest block is what educators see once, in a pop-up on the classroom page, 
 
 
 
+## December 8, 2026 (eight new pre-K lessons about numbers)
+
+- Eight new pre-K lessons start math. Three-year-olds count to ten, see how many at a quick look, show a number with fingers, blocks or dots, and put two small groups together and take them apart. Four-year-olds count to thirty, see up to six at a quick look by spotting the small groups inside, show numbers up to ten, and find different ways to make the same number. Each lesson has its own story and a new Wonder question.
+- In the quick look lessons, the dots or pictures wait under a cover. Your child taps the eye to see them for two seconds, then answers how many. They can look again as often as they need, so the lesson is about seeing a small group at once, never about racing a clock.
+- The counting questions sometimes play a counting with a mistake in it, like a number skipped or said twice. Before any question asks about a kind of mistake, the lesson says that mistake out loud first, so your child hears it and knows what to listen for. A mistake in counting is treated kindly: "that is okay, because we can count again."
+
 ## December 7, 2026 (eight new pre-K lessons about books and writing together)
 
 - Eight new pre-K lessons are about learning from books and writing together. In What the book told us, for three-year-olds, and Learn it from a book, for four-year-olds, a grown-up reads a little book aloud, and your child uses what it told to describe animals and sort them into groups. Four-year-olds also link what they learned to things they already know, and say what is the same and what is different about two animals. The other six lessons are about writing: drawing about a story you just heard, and at four writing a letter beside the drawing; writing together while the teacher holds the marker; sharing what you made by telling what it means; and making a drawing or a piece of writing better by adding, taking out or changing a part. Each lesson has its own story and a new Wonder question.

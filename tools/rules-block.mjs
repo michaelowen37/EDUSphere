@@ -104,7 +104,7 @@ export function readParts(src) {
     else { info.role = 'part'; info.checks = s.checks; info.number = ++number;
       info.kind = ts.isBlock(st) ? 'block' : (ts.isForStatement(st) || ts.isForOfStatement(st) || ts.isForInStatement(st) || ts.isWhileStatement(st) || ts.isDoStatement(st)) ? 'loop' : s.checks ? 'check' : 'setup';
       const comment = (ts.getLeadingCommentRanges(src, fullStart) || []).map((r) => src.slice(r.pos, r.end)).filter((c) => !/^\/\/ ---- /.test(c)).map((c) => c.replace(/^\/\/+\s?|^\/\*+\s?|\s?\*\/$/g, '').trim()).find((c) => c);
-      info.label = comment || st.getText(sf).replace(/\s+/g, ' ').slice(0, 90); }
+      info.label = comment || st.getText(sf).replace(/\s+/g, ' ').replace(/^\{ await \(async \(\) => \{ /, '{ ').slice(0, 90); }   // since pass OE a block's own words, not its wrap (round one's code read)
     out.push(info);
   }
   return { sf, parts: out, sections, source: src };
@@ -243,6 +243,14 @@ async function selfTest() {
   const col0 = src.split('\n').filter((l) => /^\{/.test(l)).length; const listed = listParts(read).filter((l) => !l.startsWith('==')).length;
   ok(`--list names ${listed} parts, at least the ${col0} top-level { blocks of the file`, listed >= col0 && read.parts.filter((x) => x.kind === 'block').length >= col0 - 5, { listed, col0 });
   ok('every listed part has a number, its lines and a first comment or words', listParts(read).filter((l) => !l.startsWith('==')).every((l) => /^\s+\d+\s+\d+-\d+\s+(block|loop|check|setup)\s+\S/.test(l)));
+  // 3a. Every top-level block of the rules test runs in an async function of its own, written { await (async () => { ... })(); }, so its
+  // locals are let go when it ends (pass OE, the lead, EARMARKS L36's open item): in an ES module V8 keeps a top-level block's locals in
+  // the module's own frame until the run ends, so until pass OE every block's tables stayed for the whole run, and its whole run ran out
+  // of its 4,096 MB (the heap after collections 1,679 MB by its 250th check and 2,987 MB by its 2,675th). A plain block, planted, is named.
+  const plainBlocks = (r) => r.parts.filter((x) => x.kind === 'block' && !(x.node.statements.length === 1 && /^await \(async \(\) => \{/.test(x.node.statements[0].getText(r.sf)))).map((x) => x.first);
+  const plainNow = plainBlocks(read); const plantRead = readParts(src + "\n{ const planted = [1]; ok('a planted plain block', planted.length === 1); }\n");
+  ok(`every top-level block of the rules test runs in an async function of its own (${read.parts.filter((x) => x.kind === 'block').length} blocks, ${plainNow.length} plain${plainNow.length ? ': lines ' + plainNow.slice(0, 5).join(', ') : ''}), and a plain block planted is named`,
+    read.parts.some((x) => x.kind === 'block') && plainNow.length === 0 && plainBlocks(plantRead).length === 1, { plainNow });
   // 3b. A kept check that reads a table a dropped part fills with Object.assign: a NOTE names it, the run exits 3 though the copy passes,
   // --allow-note keeps the copy's 0, and naming the filler too leaves no NOTE. A made test in the temporary folder stands for the table.
   const dir = mkdtempSync(join(tmpdir(), 'rules-block-self-')); const made = join(dir, 'made.test.mjs');

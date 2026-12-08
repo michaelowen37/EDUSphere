@@ -861,9 +861,21 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   // Twenty-four since pass NQ's lesson look (13q), and twenty-five since pass NV's step for a question's hyphenated words (13r).
   // Twenty-six since pass NX's step for a print question's drawings read in the page (13s, EARMARKS L35).
   // Twenty-seven since pass OA's step for each record kept in IndexedDB, moved once from localStorage, and the Home Screen note (13t, Q135 (a)).
+  // Twenty-eight since pass OE's step for a quick look's cover, as a child meets it (13u, engineer E2).
+  // And each step's test file has something in it (pass OE's fix round, fix engineer FA, R1-C 1): a merge emptied tests/e2e/quick-look.mjs,
+  // and node runs an empty file, prints nothing and exits 0, so only the step's own " 0 failed" grep would have told, at check.sh's end.
+  // Every test or tool file a step's run line names is read; a step that names an empty file, planted in a folder of its own, is caught.
+  const { mkdirSync, writeFileSync } = await import('node:fs'); const { fileURLToPath } = await import('node:url');
+  const stepFiles = (lines, root) => lines.flatMap((l) => [...l.matchAll(/\b(?:node|tsx) ((?:tests|tools)\/[\w\/.-]+\.mjs)\b/g)].map((m) => join(root, m[1])));
+  const emptyOf = (files) => files.filter((f) => { try { return readFileSync(f, 'utf8').trim().length === 0; } catch (e) { return true; } });
+  const stepFilesNow = stepFiles(steps, fileURLToPath(new URL('..', import.meta.url))); const emptyNow = emptyOf(stepFilesNow);
+  const emptyDir = mkdtempSync(join(tmpdir(), 'edu-empty-')); mkdirSync(join(emptyDir, 'tests', 'e2e'), { recursive: true }); writeFileSync(join(emptyDir, 'tests', 'e2e', 'quick-look.mjs'), '');
+  const emptyPlant = emptyOf(stepFiles(steps.filter((l) => /quick-look\.mjs/.test(l)), emptyDir)).length === 1; rmSync(emptyDir, { recursive: true, force: true });
+  ok(`every browser step's test file has something in it (pass OE's fix round, R1-C 1: ${stepFilesNow.length} files named, ${emptyNow.length} empty or missing${emptyNow.length ? ': ' + emptyNow.join(', ') : ''}); the quick look's test emptied, planted, caught`,
+    stepFilesNow.length >= steps.length && emptyNow.length === 0 && emptyPlant, JSON.stringify({ emptyNow, emptyPlant }));
   ok(`check.sh names a browser step stopped at its time limit and notes one past two thirds of it, so a limit is raised before it stops a passing run (pass MT; ${steps.length} browser steps, each through run; the click-through's 695 seconds of 720 noted, a hung step named with its code kept, three near misses passed, a bare timeout caught)`,
     slowFn !== '' && runFn !== '' && notes.length === want.length && want.every((w, i) => notes[i].startsWith(w)) && last.startsWith(hung) && codes === 'code 124\ncode 0\ncode 1'
-    && steps.length === 27 && steps.every((l) => / run "[^"]+" \d+ /.test(l)) && bare(check).length === 0 && bare(planted).length === 1,
+    && steps.length === 28 && steps.every((l) => / run "[^"]+" \d+ /.test(l)) && bare(check).length === 0 && bare(planted).length === 1,
     JSON.stringify({ notes, codes, last: last.slice(0, 60), steps: steps.length, bare: bare(check).length, planted: bare(planted).length }));
 }
 // Every step that runs a tool's self-test runs under a limit through run, and every step run under a limit has a comment naming the pass
@@ -2286,6 +2298,74 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   ];
   const plants = PLANTS.map(([want, a, h]) => { const f = judge(a, h); return f.some((x) => x.startsWith(want)) ? '' : `${want}: ${f.join(' | ') || 'no fault'}`; });
   ok(`docs/RULES-AUDIT-HISTORY.md keeps the ${ROWS} lines pass OD corrected under Q85 as pass OC left them (digest ${DIGEST}), each changed in place, found by its first 60 characters and carrying its note once, no other line carrying it, and the Q85 row naming them; section 5's four rows reading passes OA's, OB's, OC's and OD's lessons each there once; and every table row of RULES-AUDIT has three cells, no blank line splits a table and no heading follows a table's last row (pass OD's full records read; a letter in the block, a row put back, its note taken out, the note on another line, the naming taken out, a read row taken out, a bare pipe, a blank line in a table and a heading against a table, each planted, caught)`,
+    live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live: live.slice(0, 6), plants: plants.filter(Boolean) })); }
+// Pass OE's records (records engineer REC, at the pass's end): Mikey's answer Q139 ("B": the Fable readers at effort "xhigh", every other
+// Fable agent at the model's default), in one line in section 11 and in full, as it was asked in pass OE, in docs/RULES-AUDIT-HISTORY.md's
+// pass OE block for answered questions; section 9's rows on which model a task runs on (his answer to Q139) and on build mode (his message
+// of December 7, 2026: the old scoreboard and the new side by side in every delivery) changed at his word, their pass OD words in the pass
+// OE block for his word, each carrying its own note once; six lines corrected under his answer to Q85 (section 2's lines on the Wonder
+// questions and on what pre-K teaches, section 6's rows on every pre-K answer derived again and on no one word telling a yes or no answer,
+// section 7's row on all four Wonder voices, and section 9's row on a check that reads its banks from the lessons), their pass OD
+// words in the pass OE block for Q85, which the Q85 row names; section 5's row reading the pass's lessons
+// and section 9's row on what pass OE learned, each there once; and CLAUDE.md's line on running the rules test, changed under Mikey's
+// standing word of pass NG on CLAUDE.md, its pass OD words in docs/CLAUDE-HISTORY.md's pass OE block (held by its digest), the line now
+// naming the block runner's form, and section 9's row on CLAUDE.md lines naming it. Each block is held by its digest; each row is found
+// today by its first 60 characters, carries its note once and differs from its old words, in RULES-AUDIT's order. One judge reads the live
+// files and the plants: a letter edited in each block, a changed row put back, each note taken out, Q139's answer changed, the Q85 row's
+// naming taken out, a new row taken out and CLAUDE.md's old line put back.
+{ const { createHash } = await import('node:crypto');
+  const hist = readFileSync(new URL('../docs/RULES-AUDIT-HISTORY.md', import.meta.url), 'utf8'); const audit = readFileSync(new URL('../docs/RULES-AUDIT.md', import.meta.url), 'utf8');
+  const chist = readFileSync(new URL('../docs/CLAUDE-HISTORY.md', import.meta.url), 'utf8'); const claude = readFileSync(new URL('../CLAUDE.md', import.meta.url), 'utf8');
+  const qName = "RULES-AUDIT section 11's answered questions in pass OE, word for word";
+  const wName = "RULES-AUDIT rows as pass OD left them, before pass OE changed them at Mikey's word, word for word";
+  const kName = "RULES-AUDIT rows as pass OD left them, before pass OE corrected them under Q85, word for word";
+  const cName = "CLAUDE.md's line on the rules test as pass OD left it, before pass OE changed it, word for word";
+  const WORDS = ["Changed in place in pass OE, at Mikey's word (his answer to Q139, \"B\"), its pass OD words in docs/RULES-AUDIT-HISTORY.md's pass OE block.",
+    "Changed in place in pass OE, at Mikey's word (his message of December 7, 2026), its pass OD words in docs/RULES-AUDIT-HISTORY.md's pass OE block."];
+  const NOTE = "Corrected in place in pass OE, under Mikey's answer to Q85, its pass OD words in docs/RULES-AUDIT-HISTORY.md's pass OE block for Q85.";
+  const NAMED = "Corrected in pass OE, under Mikey's answer to Q85, each saying so, their pass OD words in docs/RULES-AUDIT-HISTORY.md's pass OE block for Q85:";
+  const CLAUDE_NAMED = "Changed in pass OE, under Mikey's standing word of pass NG on CLAUDE.md: CLAUDE.md's line on running the rules test alone";
+  const NEW_ROWS = ["| **Domain V's counting, quick looks, showing a number, and parts and wholes, read (pass OE,", "| **What pass OE learned (Claude's, from the build and the reads):**"];
+  const DIGESTS = { [qName]: '21ce6e32', [wName]: '9c91df2d', [kName]: '7772b680', [cName]: 'c66f8414' };
+  const ANSWER = '- Q139. Answered in pass OE (Mikey: "B")';
+  const inside = (h, name) => { const a = h.indexOf(`<!-- ${name}: begin -->\n`); const b = h.indexOf(`\n<!-- ${name}: end -->`); return a < 0 || b < a ? '' : h.slice(a + `<!-- ${name}: begin -->\n`.length, b); };
+  const dig = (x) => createHash('sha256').update(x, 'utf8').digest('hex').slice(0, 8);
+  const judge = (a, h, ch, cl) => { const faults = []; const lines = a.split('\n');
+    for (const name of [qName, wName, kName]) if (dig(inside(h, name)) !== DIGESTS[name]) faults.push(`digest: ${name.slice(0, 40)}`);
+    if (dig(inside(ch, cName)) !== DIGESTS[cName]) faults.push('digest: CLAUDE.md');
+    for (const [name, notes] of [[wName, WORDS], [kName, [NOTE]]]) { let last = -1;
+      for (const r of inside(h, name).split('\n').filter(Boolean)) { const at = lines.map((l, i) => (l.startsWith(r.slice(0, 60)) ? i : -1)).filter((i) => i >= 0);
+        if (at.length !== 1) { faults.push(`found ${at.length}: ${r.slice(0, 40)}`); continue; }
+        const now = lines[at[0]]; if (at[0] < last) faults.push(`out of order: ${r.slice(0, 40)}`); last = at[0];
+        if (now === r) faults.push(`unchanged: ${r.slice(0, 40)}`);
+        if (notes.filter((n) => now.split(n).length === 2).length !== 1 || notes.some((n) => now.split(n).length > 2)) faults.push(`note: ${r.slice(0, 40)}`); } }
+    if (a.split(NOTE).length - 1 !== inside(h, kName).split('\n').filter(Boolean).length) faults.push('notes on rows the block does not hold');
+    if (!a.includes(NAMED)) faults.push('named');
+    if (!a.includes(CLAUDE_NAMED)) faults.push('CLAUDE.md change not named');
+    for (const t of NEW_ROWS) if (lines.filter((l) => l.startsWith(t)).length !== 1) faults.push(`new row: ${t.slice(5, 45)}`);
+    if (!inside(h, qName).split('\n').some((l) => l.startsWith(ANSWER))) faults.push('the history has no full Q139');
+    if (!lines.some((l) => l.startsWith(ANSWER) && / Its rule lives in /.test(l))) faults.push('section 11 has no Q139 line in the form');
+    const old = inside(ch, cName); const ruleLine = cl.split('\n').find((l) => l.startsWith('- `node --max-old-space-size=4096 tests/logic.test.mjs`')) || '';
+    if (!old || cl.split('\n').includes(old) || !ruleLine.includes('{ await (async () => { ... })(); }')) faults.push('CLAUDE.md line');
+    return faults; };
+  const live = judge(audit, hist, chist, claude);
+  const flip = (t, name) => { const b = inside(t, name); const at = Math.min(80, b.length - 1); return t.replace(b, b.slice(0, at) + (b[at] === 'x' ? 'y' : 'x') + b.slice(at + 1)); };
+  const firstOf = (name) => inside(hist, name).split('\n')[0] || '';
+  const back = (name) => audit.split('\n').map((l) => (l.startsWith(firstOf(name).slice(0, 60)) ? firstOf(name) : l)).join('\n');
+  const readRow = audit.split('\n').find((l) => l.startsWith(NEW_ROWS[0])) || '\u0000';
+  const claudeNow = claude.split('\n').find((l) => l.startsWith('- `node --max-old-space-size=4096 tests/logic.test.mjs`')) || '\u0000';
+  const PLANTS = [
+    ['digest: ' + qName.slice(0, 40), audit, flip(hist, qName), chist, claude], ['digest: ' + wName.slice(0, 40), audit, flip(hist, wName), chist, claude],
+    ['digest: ' + kName.slice(0, 40), audit, flip(hist, kName), chist, claude], ['digest: CLAUDE.md', audit, hist, flip(chist, cName), claude],
+    ['unchanged', back(wName), hist, chist, claude], ['unchanged', back(kName), hist, chist, claude],
+    ['note', audit.replace(' ' + WORDS[0], ''), hist, chist, claude], ['note', audit.replace(' ' + WORDS[1], ''), hist, chist, claude], ['note', audit.replace(' ' + NOTE, ''), hist, chist, claude],
+    ['named', audit.replace(NAMED, ''), hist, chist, claude], ['CLAUDE.md change not named', audit.replace(CLAUDE_NAMED, ''), hist, chist, claude],
+    ['new row', audit.replace(readRow + '\n', ''), hist, chist, claude],
+    ['section 11 has no Q139 line in the form', audit.replace(ANSWER, '- Q139. Answered in pass OE (Mikey: "C")'), hist, chist, claude],
+    ['CLAUDE.md line', audit, hist, chist, claude.replace(claudeNow, inside(chist, cName))],
+  ];
+  const plants = PLANTS.map(([want, a, h, ch, cl]) => { const f = judge(a, h, ch, cl); return f.some((x) => x.startsWith(want)) ? '' : `${want}: ${f.join(' | ') || 'no fault'}`; });
+  ok("docs/RULES-AUDIT-HISTORY.md keeps pass OE's three blocks: Q139 answered, in full as it was asked (digest 21ce6e32) and in one line in section 11; section 9's rows on which model a task runs on and on build mode as pass OD left them, changed at Mikey's word (digest 9c91df2d), each carrying its own note once; and six lines corrected under Q85 as pass OD left them (digest 7772b680), which the Q85 row names, each changed in place, found by its first 60 characters and carrying its note once; section 5's row reading pass OE's lessons and the row on what pass OE learned there once; and CLAUDE.md's line on the rules test as pass OD left it in docs/CLAUDE-HISTORY.md (digest c66f8414), the line now naming the block runner's form and section 9's row naming the change (a letter in each block, a row put back, each note, the namings and a new row taken out, Q139's answer changed and the old line put back, each planted, caught)",
     live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live: live.slice(0, 6), plants: plants.filter(Boolean) })); }
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exitCode = failed ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (CLAUDE.md, 2026-09-23)

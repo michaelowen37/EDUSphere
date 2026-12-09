@@ -11,6 +11,12 @@ couple of focused hours, the rest of the day opens up. That is why there is a wh
 section on practical life skills, from tying shoes to reading a payslip, written for
 the educator rather than the child.
 
+It is built just as much for families whose children go to public or private school and
+want more: a short session after school, on weekends or over the summer, with a parent as
+the educator. A parent can assign the lessons their child's class is on now and print a
+report or a transcript to share with the teacher. Two things it does not do: there is no
+live tutor, and it does not connect to the child's school or report to their teacher.
+
 ## How it works
 
 **Gated modules.** Every module has to be passed before the one after it opens.
@@ -106,7 +112,7 @@ where they suit the question: pre-K 3 in full now, and each grade as it is revie
 course celebrates twice, when every lesson is passed and again when every star is earned
 on another day, each time opening its long story where it has one (since pass MH).
 
-**Life skills.** Forty-five so far, in one sequence from earliest to most mature, each
+**Life skills.** Sixty-five so far, in one sequence from earliest to most mature, each
 with why it matters and how to practice it. Educators mark them as covered for the
 classroom. Nothing here is graded, tracked or shown to a child.
 
@@ -277,14 +283,12 @@ breaks is in `docs/RUNBOOK.md`.
 
 ## Where it stands
 
-One file, no server, no accounts, nothing leaves the device. Sixty-two modules:
-pre-K first steps (four), kindergarten counting (eleven) and letters (nine), grade 1
-numbers to 20 (five) and reading (five), grade 2 numbers to 1,000 (six) and reading
-(four), grade 3 fractions (five), multiplication and division (four) and reading
-(four), and grade 4 bigger numbers and operations (five). Every grade and subject
-that exists, pre-K through grade 3 in reading and pre-K through grade 4 in math, is
-complete against its frameworks and marked ready, so any future gap fails the checks. The map in
-`src/curriculum.mjs` is the work list for everything else.
+One web page, no server, no accounts, nothing leaves the device. On December 9, 2026
+the code held 781 lessons in 122 courses across fifteen subjects, from pre-K 3 to
+college, each lesson with its own story. Pre-K 3 to grade 1 are being built to the full
+published standard first and then painted and recorded, so young learners can test; each
+grade after that is deepened when its review comes. The map in `src/curriculum.mjs` is
+the work list, and docs/EARMARKS.md lists every standard still waiting for a lesson.
 
 Next: letter tracing with a finger, the spoken two-voice reflection for the youngest
 children, placement checks, a class-wide report ranking who needs help most, and

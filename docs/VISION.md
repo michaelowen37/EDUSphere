@@ -19,7 +19,9 @@ being outside, being bored, learning to speak to people and to handle their own 
 
 Alpha School has shown this is possible with an AI tutor and roughly two hours a day.
 EduSphere is a version of that idea that a homeschooling family or a microschool can
-run on an iPad, with no account, no server, and no child's data leaving the room.
+run on an iPad, with no account, no server, and no child's data leaving the room. A
+family whose child goes to public school can run the same app beside it, after school,
+on weekends and over the summer (Mikey, December 9, 2026, below).
 
 Since pass MM (October 19, 2026), Mikey's words: "We don't need to lean too heavily in the 2 hour learning part of the vision; depth, quality of learning and student experience matter more." The two hours stay the bet, but a change is judged first by what it does for depth, the quality of the learning and the student's experience; time saved is a gain only when none of those pays for it.
 
@@ -68,11 +70,23 @@ by a test, and that is the extent of what we promise.
 
 ## Who it is for, in order
 
-1. Microschools and homeschooling families, who share the philosophy and can run it on
-   a handful of devices with a file for a backup.
-2. Families supplementing a traditional school, once the library is wide enough.
-3. Daycare centers, with pre-K material that prepares for kindergarten.
-4. Trades and workplace training, later, with the reflection and life skills sections
+1. Families and small schools who run it themselves: microschools and homeschooling
+   families, who share the philosophy and can run it on a handful of devices with a file
+   for a backup, and, since December 9, 2026, families who use it alongside public or
+   private school. Mikey: "I also want to expand our product to be relevant for those who
+   just want supplemental material alongside their public education rather than confining
+   to only microschools and homeschooling." Until then these families came second, "once
+   the library is wide enough"; now a change is judged for them too. For them the parent is
+   the educator in the app, a session is short and comes after a school day, and the
+   lessons that matter most are the ones their child's class is on now, which the educator
+   can assign or open by hand. Two things the app does not do for them, and Mikey accepts
+   both: there is no live teacher, and a child's progress is not linked to their school
+   teacher; a parent who wants the teacher to see it prints the report or the transcript.
+   A child enrolled full time in a Texas public school cannot hold a Texas Education
+   Freedom Account, so these families would buy grade 1 and up directly, through the
+   family web checkout docs/TEFA-PLAN.md plans, not through the accounts.
+2. Daycare centers, with pre-K material that prepares for kindergarten.
+3. Trades and workplace training, later, with the reflection and life skills sections
    switched off. Every part of the platform that assumes a child can be removed by one
    setting so this stays possible.
 

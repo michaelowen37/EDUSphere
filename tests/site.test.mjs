@@ -89,6 +89,7 @@ ok("What's new stays closed after a reload, because Got it was remembered", news
 { const http = await import('node:http');
   const html = readFileSync('index.html');
   const server = http.createServer((req, res) => {
+    if (req.url.startsWith('/app.js')) { res.writeHead(200, { 'content-type': 'text/javascript' }); res.end(readFileSync('app.js')); return; }   // the page's code file (2026-12-09)
     res.writeHead(200, { 'content-type': 'text/html' });
     if (req.url.startsWith('/outer')) res.end(`<!doctype html><meta charset="utf-8"><iframe id="app" sandbox="allow-scripts allow-same-origin allow-forms" style="border:0;width:100%;height:760px" src="http://127.0.0.1:${server.address().port}/index.html"></iframe>`);
     else res.end(html);
@@ -118,6 +119,7 @@ ok("What's new stays closed after a reload, because Got it was remembered", news
 { const http = await import('node:http');
   const html = readFileSync('index.html');
   const server = http.createServer((req, res) => {
+    if (req.url.startsWith('/app.js')) { res.writeHead(200, { 'content-type': 'text/javascript' }); res.end(readFileSync('app.js')); return; }   // the page's code file (2026-12-09)
     res.writeHead(200, { 'content-type': 'text/html' });
     if (req.url.startsWith('/tall')) res.end(`<!doctype html><meta charset="utf-8"><body style="margin:0"><div style="height:120px"></div><iframe id="app" sandbox="allow-scripts allow-same-origin allow-forms" style="border:0;width:100%;height:5000px;display:block" src="http://127.0.0.1:${server.address().port}/index.html"></iframe><div style="height:600px"></div></body>`);
     else res.end(html);
@@ -163,6 +165,7 @@ ok("What's new stays closed after a reload, because Got it was remembered", news
 { const http = await import('node:http');
   const html = readFileSync('index.html');
   const server = http.createServer((req, res) => {
+    if (req.url.startsWith('/app.js')) { res.writeHead(200, { 'content-type': 'text/javascript' }); res.end(readFileSync('app.js')); return; }   // the page's code file (2026-12-09)
     res.writeHead(200, { 'content-type': 'text/html' });
     if (req.url.startsWith('/tall')) res.end(`<!doctype html><meta charset="utf-8"><body style="margin:0"><div style="height:120px"></div><iframe id="app" sandbox="allow-scripts allow-same-origin allow-forms" style="border:0;width:100%;height:5000px;display:block" src="http://127.0.0.1:${server.address().port}/index.html"></iframe><div style="height:600px"></div></body>`);
     else res.end(html);
@@ -441,6 +444,50 @@ ok("What's new stays closed after a reload, because Got it was remembered", news
     await ctx.close(); }
   ok(`on a phone held sideways, past the ask to turn upright, What's new says that more notes follow while any run past its notes' foot, at 667 by 375 as it opens and at 740 by 360 and 844 by 390 as the phone turns, in both themes, counts the notes not begun, and goes at the notes' end; turned upright with every note showing it shows none (pass NX, EARMARKS A175; ${opened} pop-ups opened, a long note planted at each size, the cue's two thresholds each placed on both sides, and a browser without ResizeObserver opened sideways at ${turned.size}, where the notes run past, and turned)`,
     opened === 3 && faults.length === 0, { faults: faults.slice(0, 8), seen, turned }); }
+// The offline helper (sw.js) and the page's code file (2026-12-09, load speed, Mikey: "The two files sound good as long as everything
+// can still work offline appropriately."). Served from this machine with no caching by the browser, so every visit asks the server
+// and the helper alone decides what shows: no network at all, a network that never answers, a server error, a newer page, and a
+// code file that cannot load where nothing is saved. By eye: the stalled-network and server-error checks failed on the build before
+// it (its helper waited on a stalled network for ever and showed the server's error page), and the code-file check failed with the
+// file's load-error hook taken out of the page (the too-old note showed).
+{ const http = await import('node:http'); const { existsSync } = await import('node:fs');
+  let mode = 'up'; const held = []; const asked = {};   // the stalled page requests, and each mode's page requests the server saw
+  const types = { html: 'text/html; charset=utf-8', js: 'text/javascript', webmanifest: 'application/manifest+json', png: 'image/png' };
+  const server = http.createServer((req, res) => {
+    const path = decodeURIComponent(String(req.url).split('?')[0]); const file = path === '/' ? 'index.html' : path.slice(1); const isPage = file === 'index.html';
+    if (isPage) asked[mode] = (asked[mode] || 0) + 1;
+    if (mode === 'down') { req.socket.destroy(); return; }   // as with no network: the request fails
+    if (mode === 'stall' && isPage) { held.push(req); return; }   // up but stalled: the page's request is held and never answered
+    if (mode === 'error' && isPage) { res.writeHead(500, { 'content-type': 'text/plain' }); res.end('server error'); return; }
+    if (mode === 'noapp' && file === 'app.js') { res.writeHead(404); res.end(); return; }
+    if (!/^(index\.html|app\.js|sw\.js|manifest\.webmanifest|icons\/[\w-]+\.png)$/.test(file) || !existsSync(file)) { res.writeHead(404); res.end(); return; }
+    let body = readFileSync(file); if (mode === 'new' && isPage) body = Buffer.from(String(body).replace('<title>', '<meta name="edu-build-test" content="newer"><title>'));
+    res.writeHead(200, { 'content-type': types[file.split('.').pop()], 'cache-control': 'no-cache' }); res.end(body);
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r)); const origin = `http://127.0.0.1:${server.address().port}`;
+  const oc = await b.newContext({ viewport: { width: 1280, height: 800 } }); const op = await oc.newPage();
+  const shown = (p) => p.waitForFunction(() => window.__eduAppShown === true, null, { timeout: 30000, polling: 100 }).then(() => true, () => false);
+  const reload = (p) => p.reload({ waitUntil: 'commit', timeout: 30000 }).catch(() => {});
+  await op.goto(`${origin}/`); const first = await shown(op);
+  const controlled = await op.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 30000 }).then(() => true, () => false);
+  const appName = (readFileSync('index.html', 'utf8').match(/<script src="(app\.js\?v=[0-9a-f]+)"/) || [])[1] || 'none';
+  const saved = await op.evaluate(async (name) => { for (const k of await caches.keys()) { const c = await caches.open(k); if ((await c.match(name)) && (await c.match('./'))) return true; } return false; }, appName);
+  mode = 'down'; await reload(op); const offline = await shown(op);
+  mode = 'stall'; const t0 = Date.now(); await reload(op); const stalled = await shown(op); const stallMs = Date.now() - t0;
+  held.forEach((r) => r.socket.destroy());   // let go, since the browser holds every later request for the same address behind a stalled one
+  mode = 'error'; await reload(op); const onError = (await shown(op)) && !(await op.getByText('server error').count()) && asked.error > 0;
+  mode = 'new'; await reload(op); const fresh = await shown(op); const newer = asked.new > 0 && await op.evaluate(() => !!document.querySelector('meta[name="edu-build-test"]'));
+  await oc.close();
+  mode = 'noapp'; const nc = await b.newContext({ viewport: { width: 1280, height: 800 } }); const np = await nc.newPage(); await np.goto(`${origin}/`);
+  const stoppedNote = await np.waitForSelector('[data-too-old="stopped"]', { timeout: 15000 }).then(() => true, () => false);
+  const noApp = await np.evaluate(() => window.__eduAppShown !== true); await nc.close();
+  server.closeAllConnections(); server.close();
+  ok('the page names its code file, and on the first visit the offline helper takes charge and saves the page and that file (2026-12-09)', appName !== 'none' && first && controlled && saved, { appName, first, controlled, saved });
+  ok('with no network at all, the app opens from what the offline helper saved', offline);
+  ok(`on a network that never answers, the saved page shows in a few seconds (${stallMs} ms; the helper waits 3), not the Loading word for ever`, stalled && stallMs < 12000, { stalled, stallMs });
+  ok('when the server answers the page with an error, the saved page shows, never the error', onError, asked);
+  ok('when the network answers with a newer page, the newer page shows', fresh && newer, { fresh, newer });
+  ok('when the code file cannot load and nothing was saved, the note that the app could not start shows, not the too-old note', stoppedNote && noApp, { stoppedNote, noApp }); }
 await b.close();
 // What's new's cue leaves the notes' scrollbar uncovered where one is drawn beside them, as a laptop draws it (pass NX, EARMARKS A175). Playwright
 // starts headless Chromium with --hide-scrollbars, so no scrollbar takes room in the browser above; this one is started without it, once that

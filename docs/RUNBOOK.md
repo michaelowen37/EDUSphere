@@ -48,8 +48,9 @@ Making that folder: in Finder choose Go, then Home, then File, then New Folder, 
 
 ## Today: phase 0
 
-There is no server. The product is one file that runs inside the browser, and every
-student's record lives on that device. That means:
+There is no server. The product is one page and its code file (index.html and app.js, side by
+side since December 9, 2026) that run inside the browser, and every student's record lives on
+that device. That means:
 
 - Nothing can go down at 2 a.m., because nothing is running.
 - A bug reaches a school only when they load a new copy of the file.

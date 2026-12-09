@@ -64,7 +64,7 @@ const HERE = resolve(fileURLToPath(new URL('..', import.meta.url)));
 // A run's seconds, said as a person says them ("1 second", "12 seconds").
 const secondsSince = (start) => { const s = Math.round((Date.now() - start) / 1000); return s === 1 ? '1 second' : s + ' seconds'; };
 const SELF = 'tools/ripple-manifest.mjs';
-const SKIPPED = /^(?:\.git|node_modules|dist|CHECKPOINT|tests\/e2e\/out|tests\/e2e\/art)(?:\/|$)|^(?:index\.html|sw\.js)$|(?:^|\/)\.DS_Store$/;
+const SKIPPED = /^(?:\.git|node_modules|dist|CHECKPOINT|tests\/e2e\/out|tests\/e2e\/art)(?:\/|$)|^(?:index\.html|app\.js|sw\.js)$|(?:^|\/)\.DS_Store$/;
 // The six quick tests whose printed counts L28's item 3 diffs, each run as check.sh runs it (its steps 4, 5, 3, 5b, 2 and 5c).
 const QUICK_TESTS = ['tests/scripts.test.mjs', 'tests/stories.test.mjs', 'tests/spelling.test.mjs', 'tests/ledger.test.mjs', 'tests/coverage.test.mjs', 'tests/pictures.test.mjs'];
 // The records whose removed and changed lines section 4 lists: the pass's own records (the engineer brief's list), the records the
@@ -606,7 +606,7 @@ export async function manifest({ base, tree, quick = QUICK_TESTS, lessonPass = n
   const added = [...treeFiles.keys()].filter((r) => !baseFiles.has(r)); const removed = [...baseFiles.keys()].filter((r) => !treeFiles.has(r));
   const renamedFiles = []; for (const r of removed.slice()) { const d = baseFiles.get(r).digest; const j = added.findIndex((x) => treeFiles.get(x).digest === d); if (j >= 0) { renamedFiles.push([r, added[j]]); added.splice(j, 1); removed.splice(removed.indexOf(r), 1); } }
   const changedFiles = [...treeFiles.keys()].filter((r) => baseFiles.has(r) && baseFiles.get(r).digest !== treeFiles.get(r).digest);
-  sec3.push('', '### Files (index.html, sw.js, dist and the tests\' pictures left out)', '', `- added (${added.length}): ${added.join(', ') || 'none'}`, `- removed (${removed.length}): ${removed.join(', ') || 'none'}`,
+  sec3.push('', '### Files (index.html, app.js, sw.js, dist and the tests\' pictures left out)', '', `- added (${added.length}): ${added.join(', ') || 'none'}`, `- removed (${removed.length}): ${removed.join(', ') || 'none'}`,
     `- renamed (${renamedFiles.length}): ${renamedFiles.map(([a, b]) => a + ' to ' + b + ' (the same bytes)').join(', ') || 'none'}`, `- changed (${changedFiles.length}): ${changedFiles.join(', ') || 'none'}`);
   counted[3] = (counted[3] || 0) + added.length + removed.length + renamedFiles.length;
   sec3.push('', '### Code names and tool flags, script by script (exported names, in src every top-level name, and the flags each script\'s strings hold)', '');

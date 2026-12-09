@@ -130,6 +130,7 @@ const server = createServer((req, res) => {
   if (path === '/blank.html') { res.writeHead(200, { 'content-type': 'text/html' }); res.end('<!doctype html><title>blank</title>'); return; }
   if (path === '/shim.html') { res.writeHead(200, { 'content-type': 'text/html' }); res.end(`<!doctype html><title>shim</title><script>${script(params.get('plant'))}</script>`); return; }
   if (PAGES[path]) { res.writeHead(200, { 'content-type': 'text/html' }); res.end(PAGES[path]); return; }
+  if (path === '/app.js' && !SHIM_ONLY) { res.writeHead(200, { 'content-type': 'text/javascript' }); res.end(readFileSync('app.js')); return; }   // the page's code file (2026-12-09)
   if (/^\/(icons\/[\w-]+\.png|manifest\.webmanifest)$/.test(path) && existsSync('.' + path)) { res.writeHead(200); res.end(readFileSync('.' + path)); return; }
   res.writeHead(404); res.end();
 });

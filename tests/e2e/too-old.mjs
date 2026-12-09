@@ -64,6 +64,13 @@ for (const [name, code] of [['the note\'s script', TOO_OLD_SCRIPT], ['the start\
 // 2. The built page carries both scripts word for word: the note's first of all the page's scripts, the start's last.
 const page = readFileSync('index.html', 'utf8');
 const scripts = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+// Since 2026-12-09 (load speed) the app's code is a file of its own beside the page, app.js, named with a fingerprint, between the
+// storage script and the guarded start; dist/index.html, the claude.ai preview's copy, is the same page with that code inside it.
+const appFile = readFileSync('app.js', 'utf8'); const one = readFileSync('dist/index.html', 'utf8');
+const appTag = (page.match(/<script src="app\.js\?v=[0-9a-f]{12}" onerror="[^"]*"><\/script>/) || [])[0] || '';
+ok('index.html names its code file once, between the storage script and the guarded start, and dist/index.html is the page with that code inside it',
+  appTag !== '' && page.split(appTag).length === 2 && page.indexOf(appTag) > page.indexOf('window.storage = {') && page.indexOf(appTag) < page.lastIndexOf(START_SCRIPT)
+  && one === page.slice(0, page.indexOf(appTag)) + '<script>' + appFile + '</script>' + page.slice(page.indexOf(appTag) + appTag.length), appTag);
 ok('index.html runs the note\'s script before any other and the guarded start last, word for word', scripts.length >= 3 && scripts[0] === TOO_OLD_SCRIPT && scripts[scripts.length - 1] === START_SCRIPT && page.indexOf(TOO_OLD_SCRIPT) > page.indexOf('id="edu-boot"'), scripts.length);
 
 // 3. Nothing newer than Safari 16.4, Chrome and Edge 80 and Firefox 78 read. Each built-in with the first versions that read it
@@ -95,16 +102,19 @@ const newerFeatures = (code) => {
   };
   visit(sf); return [...found.entries()].map(([k, v]) => `${k} x${v}`);
 };
-const pageCode = scripts.join('\n;\n');
+const pageCode = [...scripts, appFile].join('\n;\n');
 const real = newerFeatures(pageCode);
 ok('the page uses no built-in, syntax or regular expression flag newer than Safari 16.4, Chrome and Edge 80 and Firefox 78 read', real.length === 0, real);
 { const plants = ['[1, 2].at(-1);', 'Object.hasOwn({}, "a");', 'var r = /a/v;'].map((extra) => newerFeatures(scripts[0] + '\n' + extra));
   ok("near misses: Array's at, Object.hasOwn and a regular expression's v flag, each planted, are caught", plants.every((p) => p.length === 1), plants); }
 
-// 4. In a real browser. Each variant of the page is written to a folder of its own and opened as a family would open the file.
+// 4. In a real browser. Each variant of the page is written to a folder of its own and opened as a family would open the file. The
+//    planted ones are made from the one-file copy (dist/index.html), whose code is the code file's, word for word.
 const dir = mkdtempSync(join(tmpdir(), 'edu-too-old-'));
-const appScript = scripts.find((s) => s.includes('__def("app"')) || '';
-const storageScript = scripts.find((s) => s.includes('window.storage = {')) || '';
+const oneScripts = [...one.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+const appScript = oneScripts.find((s) => s.includes('__def("app"')) || '';
+const storageScript = oneScripts.find((s) => s.includes('window.storage = {')) || '';
+writeFileSync(join(dir, 'app.js'), appFile);
 const variant = (name, html) => { const f = join(dir, `${name}.html`); writeFileSync(f, html); return pathToFileURL(f).href; };
 // One exact swap, its new text taken as it is: String's replace reads $& and $' in a new text as patterns, and the page's code is
 // full of $, so a plain replace pasted pieces of the page into its own app script. Each swap must find its text once.
@@ -113,29 +123,29 @@ const brokenApp = swap(appScript, '__def("app"', '__def(@@ "app"');
 // The places a stop is planted inside the app (the compiled src/ui.jsx): its screens' first line, the line that makes its screen state
 // (a stop once that state leaves Loading is a stop in the first screen past it), and the crash guard's early path.
 const SCREENS = 'function EduSphereScreens() {'; const SCREEN_STATE = "const [screen, setScreen] = (0, react_1.useState)('loading');";
-const firstScreenStops = swap(page, SCREEN_STATE, `${SCREEN_STATE} if (screen !== 'loading') throw new Error('planted: the first screen stops');`);
+const firstScreenStops = swap(one, SCREEN_STATE, `${SCREEN_STATE} if (screen !== 'loading') throw new Error('planted: the first screen stops');`);
 // Since round two's code read: an effect of the first screen that runs after the app's mark (placed before the state line that follows
 // the mark's effect), a remembered overview that stops, the note's script without its wait on the app's word, and no note's script.
 const NAME_STATE = "const [nameInput, setNameInput] = (0, react_1.useState)('');";
-const laterEffect = swap(page, NAME_STATE, `(0, react_1.useEffect)(() => { if (screen !== 'loading') throw new Error('planted: a later effect stops'); }, [screen]); ${NAME_STATE}`);
-const overviewStops = swap(page, SCREEN_STATE, `${SCREEN_STATE} if (screen === 'overview') throw new Error('planted: the remembered overview stops');`);
+const laterEffect = swap(one, NAME_STATE, `(0, react_1.useEffect)(() => { if (screen !== 'loading') throw new Error('planted: a later effect stops'); }, [screen]); ${NAME_STATE}`);
+const overviewStops = swap(one, SCREEN_STATE, `${SCREEN_STATE} if (screen === 'overview') throw new Error('planted: the remembered overview stops');`);
 const ERASE = "if (this.state.early) {\n            saveWhere(null);\n";
 const variants = {
-  asBuilt: variant('as-built', page),
-  appUnreadable: variant('app-unreadable', swap(page, appScript, brokenApp)),
-  allUnreadable: variant('all-unreadable', swap(swap(page, appScript, brokenApp), storageScript, swap(storageScript, 'get: async function', 'get: async @@ function'))),
-  outsideGuard: variant('outside-guard', swap(page, START_SCRIPT, swap(START_SCRIPT, "var App = require('app').default;", "var App = function () { throw new Error('planted: the app stops outside its guard'); };"))),
-  drawing: variant('drawing', swap(page, SCREENS, `${SCREENS} throw new Error('planted: the app stops drawing');`)),
-  layoutEffect: variant('layout-effect', swap(page, SCREENS, `${SCREENS} react_1.default.useLayoutEffect(() => { throw new Error('planted: a layout effect stops'); }, []);`)),
-  effect: variant('effect', swap(page, SCREENS, `${SCREENS} (0, react_1.useEffect)(() => { throw new Error('planted: an effect stops'); }, []);`)),
+  asBuilt: variant('as-built', page),   // the page as built, its code file beside it in the same folder; every other variant is the one-file copy, its code inside it
+  appUnreadable: variant('app-unreadable', swap(one, appScript, brokenApp)),
+  allUnreadable: variant('all-unreadable', swap(swap(one, appScript, brokenApp), storageScript, swap(storageScript, 'get: async function', 'get: async @@ function'))),
+  outsideGuard: variant('outside-guard', swap(one, START_SCRIPT, swap(START_SCRIPT, "var App = require('app').default;", "var App = function () { throw new Error('planted: the app stops outside its guard'); };"))),
+  drawing: variant('drawing', swap(one, SCREENS, `${SCREENS} throw new Error('planted: the app stops drawing');`)),
+  layoutEffect: variant('layout-effect', swap(one, SCREENS, `${SCREENS} react_1.default.useLayoutEffect(() => { throw new Error('planted: a layout effect stops'); }, []);`)),
+  effect: variant('effect', swap(one, SCREENS, `${SCREENS} (0, react_1.useEffect)(() => { throw new Error('planted: an effect stops'); }, []);`)),
   firstScreen: variant('first-screen', firstScreenStops),
-  noGuard: variant('no-guard', swap(swap(page, appScript, brokenApp), START_SCRIPT, "\nvar React = require('react'); var App = require('app').default;\nrequire('react-dom/client').createRoot(document.getElementById('root')).render(React.createElement(App));\n")),
+  noGuard: variant('no-guard', swap(swap(one, appScript, brokenApp), START_SCRIPT, "\nvar React = require('react'); var App = require('app').default;\nrequire('react-dom/client').createRoot(document.getElementById('root')).render(React.createElement(App));\n")),
   noEarlyPath: variant('no-early-path', swap(firstScreenStops, 'early: !appShown &&', 'early: false &&')),
   laterEffect: variant('later-effect', laterEffect),
   markAtOnce: variant('mark-at-once', swap(laterEffect, 'let live = true;\n        let line = null;\n', 'let live = true; appShown = true; window.__eduAppShown = true;\n        let line = null;\n')),
   overviewStops: variant('overview-stops', overviewStops),
   noErase: variant('no-erase', swap(overviewStops, ERASE, 'if (this.state.early) {\n')),
-  noWait: variant('no-wait', swap(page, TOO_OLD_SCRIPT, swap(TOO_OLD_SCRIPT, 'if (shown || window.__eduAppShown || !boot', 'if (shown || !boot'))),
+  noWait: variant('no-wait', swap(one, TOO_OLD_SCRIPT, swap(TOO_OLD_SCRIPT, 'if (shown || window.__eduAppShown || !boot', 'if (shown || !boot'))),
   noNoteScript: variant('no-note-script', swap(firstScreenStops, `<script>${TOO_OLD_SCRIPT}</script>`, '')),
 };
 const browser = await chromium.launch();
@@ -214,15 +224,15 @@ const loneWords = async (url) => { const p = await browser.newPage({ viewport: {
 const plainHolds = (html) => { const nb = ' '; let out = html; for (const held of [`or${nb}Safari.`, `this${nb}browser.`]) out = out.split(held).join(held.replace(nb, ' ')); return out; };
 { const lone = { old: await loneWords(variants.appUnreadable), stopped: await loneWords(variants.drawing) };
   ok("no paragraph of either note ends on one word alone at any width from 320 to 1280 pixels, read every 4 pixels", lone.old.length === 0 && lone.stopped.length === 0, lone);
-  const plainOld = await loneWords(variant('plain-old', plainHolds(swap(page, appScript, brokenApp))));
-  const plainStopped = await loneWords(variant('plain-stopped', plainHolds(swap(page, SCREENS, `${SCREENS} throw new Error('planted: the app stops drawing');`))));
+  const plainOld = await loneWords(variant('plain-old', plainHolds(swap(one, appScript, brokenApp))));
+  const plainStopped = await loneWords(variant('plain-stopped', plainHolds(swap(one, SCREENS, `${SCREENS} throw new Error('planted: the app stops drawing');`))));
   ok("near misses: each note with its held words written with plain spaces leaves a word alone at some width, and is caught", plainOld.length > 0 && plainStopped.length > 0, { plainOld: plainOld.slice(0, 2), plainStopped: plainStopped.slice(0, 2) }); }
 // Since the third read: a remembered overview that stops after the app has shown it brings Go home back to it once, and the second Go
 // home goes to the front door (the note of where the student was erased), where until then every Go home restored it and stopped again;
 // the erase taken out, planted, Go home restores the overview again, caught. And the guard's own screen where the note's function returns
 // false (the note not shown), as on a page whose note has already shown.
 const LATE = "(0, react_1.useEffect)(() => { if (screen === 'overview') { const t = setTimeout(() => setBoom(true), 600); return () => clearTimeout(t); } }, [screen]); ";
-const lateOverview = swap(page, NAME_STATE, `${LATE}${NAME_STATE}`);
+const lateOverview = swap(one, NAME_STATE, `${LATE}${NAME_STATE}`);
 const goHome = async (url) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage();
   await p.goto(variants.asBuilt); await p.waitForTimeout(5000);

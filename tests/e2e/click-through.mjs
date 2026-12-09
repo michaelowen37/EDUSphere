@@ -862,7 +862,7 @@ await tap('Back to Classroom');
   // Paintings in the printed book (2026-09-24, Mikey): with every picture of the grade 3 fractions book painted, each picture
   // sits in the same sheet as its paragraph, a story may take a second sheet, and no sheet is cut off at the bottom.
   {
-    const { createRequire: cr } = await import('node:module'); const sharp = cr(import.meta.url)('/home/claude/.npm-global/lib/node_modules/sharp');
+    const { createRequire: cr } = await import('node:module'); const sharp = cr(import.meta.url)(`${G}/sharp`);
     const fs = await import('node:fs'); const artDir = 'tests/e2e/art/stories'; fs.mkdirSync(artDir, { recursive: true });
     const fr = L.getCourse('fractions-intro').modules.filter((m) => S.STORIES[m.id]).map((m) => S.STORIES[m.id]);
     const frSerials = fr.flatMap((st) => [st.art, ...(st.more || []).map((x) => x.serial)]);

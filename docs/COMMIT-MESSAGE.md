@@ -1,18 +1,21 @@
-OF: two pre-K lessons on making shapes; agents under the 4-minute rule
+OG: picture ledger on Nano Banana 3 in the Gemini app; first thread pass
 
-- Pass OF (committed through OE): a short lesson pass in build mode, the sixth (Mikey's answers to Q134 (a) and Q140), the first half of his test of an agent's cache: every agent under the 4-minute rule on its five-minute cache; pass OG tries an hour-long agent cache without it.
-- Two new pre-K lessons on TEA's 2027 V.B.3 (creates shapes using materials), each with its story and an early Wonder question:
-  - Pre-K 3: Make a shape (a triangle, a square, a long rectangle and a circle from craft sticks, a short piece of yarn and play dough; which stick fits where a side is missing).
-  - Pre-K 4: Build a shape (the six shapes from their sides; the same four sticks a square or, leaned over, a rhombus; a bendy loop of yarn a circle or an oval, which straight sticks cannot make).
-  - OF1_Sticks, a new drawing of sticks, yarn, play dough and straws, with the words a screen reader hears for each; ten banks; paintings P240 and P241 and coloring pages D359 and D360 logged.
-  - Two stories by a Fable writer, Boxes on its back (S4387 to S4391) and The droopy window (S4392 to S4396), and two early Wonder questions.
-  - Scoreboard, old and new: pre-K taught whole 106 of 255 before and after, in part 74 to 76, not yet 75 to 73 (V.B.3 at both ages in part: the child's own making of shapes is the child's own).
-- Round one's two reads (Fable at "xhigh" for the lesson and code read, Opus for the stories, Wonder, pictures and screens) and their fixes by fix engineer FA (21 items) and the lead: which-sticks banks answered by the tiles alone, "leaning" said of every rhombus, one judge of the words a child hears after a tap, a short piece of yarn with a grown-up near, a giraffe's door, two short voices that told a three-year-old something straight could make a circle.
-- Round two: the Fable read found ten yes or no rows whose drawing told the answer two times in three (they now show their loose sticks, and block 2c reads that way) and two words a pre-K child does not hear in the lessons; the Opus read settled the rewritten words.
-- Nano Banana 3 (Mikey's message of 1:39 AM on December 9): the first research (Google's two posts of December 8 and its prompt guide; docs/AI-RESEARCH.md), and Q141 asked and answered ("A - I will try Gemini"): pass OG paints a trial in the Gemini app before the ledger moves.
-- check.sh: ALL CHECKS PASSED (December 9, 2:15 AM, one run of 245 minutes on a frozen copy; 3,732 rule tests, stories 7,314; every step under two thirds of its limit, so no limit was raised).
-- New: tools/session-check.mjs, the first step of a new chat (a chat in a Project reads no repository settings); NEW-CHAT step 4 runs it.
-- Records: DECISIONS' pass OF entry; RULES-AUDIT's rows on an agent's cache kept warm and on what pass OF learned, Q140 and Q141, and six rows corrected under Q85; EARMARKS row 41's V.B.3 cells, E12, E13, A232 and A233; INDEPENDENT-CHECKS How item 7; NEW-CHAT (step 4, Usage by pass, When for pass OG); AI-RESEARCH (the cache's rates, a cached read 0.05 of the input price on Opus 5.5 and 0.025 on Fable 5.2, and Nano Banana 3); HANDOFF, What's new and the Project Context.
+- Pass OG (committed through OF): a pictures pass with no lesson (Mikey's answers to Q142 and Q145), and the first pass run in one of the Project's threads.
+- The picture ledger moved from Nano Banana 2.1 in Leonardo to Nano Banana 3 in the Gemini app (tools/prompts-csv.mjs: MODEL, PAINT_PLACE, HOUSE_STYLE @wisehuman):
+  - Every prompt that uploads a reference opens by naming the person each one shows, in the order uploaded, and every prompt ends by asking for its shape (4:3 paintings, 3:2 character sheets, 1:1 Wonder portraits and coloring pages, each map its box's nearest ratio).
+  - The settings column in the app's words: the shape, 2K, 2 or 4 images, what to upload, and the custom style.
+  - The coloring and letter pages too (Q145, "Gemini too, trial first"): the five trial pages painted once each, each saved as its level's coloring style; Leonardo out of the plan.
+  - Both spreadsheets written again: 5,553 rows, all Nano Banana 3; the early file 2,157 rows and 5,074 images. No prompt's words changed but the two new sentences.
+- docs/LEONARDO-BRIEF.md: The model and its settings, new (the shape, 2K, images at once, references, custom styles, privacy, the visible mark and the app's Media Watermark switch, ownership, other places to paint), the coloring trial rewritten, A22's first sentence to delete where a sheet is left off.
+- tests/ledger.test.mjs: every row's place, shape, image count, naming sentence and style, with the numbers and names written in the test and eight planted mistakes in it.
+- Questions: Q142, Q145 and Q146 answered (the first band ends at grade 1, as planned); Q143 answered (a pass now comes as a pull request, no zip); Q144 asked and withdrawn (the Gemini app's switch for the visible sparkle). None open.
+- Threads: tools/session-check.mjs works out the module link from where the repository is; NEW-CHAT says how a thread starts, pushes at milestones, and the two scheduled tasks (Sundays at 4:15 PM Central and every six hours) that keep the work moving.
+- Reads: one Fable read (13 must fixes, among them the watermark switch, a privacy quote put back, the test pinning numbers) and the short final read (10 must fixes, among them Q146 and the pinned names), each fixed.
+- check.sh: 46 of 51 steps passed in one run of 254 minutes; the other 5 could not start (no sharp in the container, and four tests loading Playwright or sharp from the old chats' folder), and passed alone once fixed.
+- Tests: four browser tests find their packages by npm root -g; the docs sync test fails on a package loaded from a machine's own folder; tools/session-check.mjs names missing global packages.
+- Records: DECISIONS' pass OG entry; RULES-AUDIT's rows on the prompts and the coloring trial, eight rows changed at Mikey's word with their pass OF words in RULES-AUDIT-HISTORY, section 9's row on what pass OG learned, Q141 to Q146; EARMARKS L14, L23 and A22; AI-RESEARCH's pass OG entry; ART-REQUESTS, LICENSING-AND-HOSTING, PROJECT-CONTEXT, HANDOFF, INDEPENDENT-CHECKS and the two skills.
+
+Passes: OG
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01NP3XVPqmDCYNRTgzxTQn6T
+Claude-Session: https://claude.ai/code/session_01NP3XVNS69ZS3M4rBnDzHeN

@@ -2416,5 +2416,77 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   const plants = PLANTS.map(([want, a, h]) => { const f = judge(a, h); return f.some((x) => x.startsWith(want)) ? '' : `${want}: ${f.join(' | ') || 'no fault'}`; });
   ok("docs/RULES-AUDIT-HISTORY.md keeps pass OF's two blocks: Q140 and Q141 answered, in full as each was asked (digest 13e3d860) and in one line in section 11; and the six lines pass OF corrected under Mikey's answer to Q85 as pass OE left them (digest 9f10ad30), each changed in place, found by its first 60 characters and carrying its note once, the Q85 row naming them; and the pass's three new rows, each once (a letter edited in each block, a row put back, its note, the naming and each new row taken out and Q140's answer changed, planted, caught)",
     live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live: live.slice(0, 6), plants: plants.filter(Boolean) })); }
+// Pass OG's records (the lead): Mikey's answers to Q142 (on its card, "A", the pictures alone) and Q145 (on its card, "Gemini too,
+// trial first"), and later Q146 and Q143 (on its card, "Pull request on GitHub"), each in one line in section 11 and in full in
+// docs/RULES-AUDIT-HISTORY.md's pass OG block for answered questions;
+// two section 5 rows (the prompts and the coloring trial), Q141's line, after the pass's Fable read section 2's line on Let's
+// Color, section 5's row on the art ledger in two builds, section 8's row on licensing and section 10's step on the
+// illustrations, and after its short final read Q140's line, changed at his word (his answers to Q141, Q142 and Q145),
+// their pass OF words in the pass OG block for rows, each changed in place, found by its first 60 characters and carrying its note
+// once; and section 9's new row on what pass OG learned, there once. Each block is held by its digest. One judge reads the live files
+// and the plants: a letter edited in each block, a changed row put back, its note taken out, the new row taken out and Q142's and
+// Q145's answers changed (Q142's since the pass's Fable read, which found its line unread).
+{ const { createHash } = await import('node:crypto');
+  const hist = readFileSync(new URL('../docs/RULES-AUDIT-HISTORY.md', import.meta.url), 'utf8'); const audit = readFileSync(new URL('../docs/RULES-AUDIT.md', import.meta.url), 'utf8');
+  const qName = "RULES-AUDIT section 11's answered questions in pass OG, word for word";
+  const kName = "RULES-AUDIT rows as pass OF left them, before pass OG changed them at Mikey's word, word for word";
+  const NOTE = "Changed in pass OG at Mikey's word (his answers to Q141, Q142 and Q145), its pass OF words in docs/RULES-AUDIT-HISTORY.md's pass OG block.";
+  const NEW_ROWS = ["| **What pass OG learned (Claude's, from the move to Nano Banana 3 and the first thread):**"];
+  const DIGESTS = { [qName]: '2ab2c0f7', [kName]: '16afde7d' };
+  const ANSWER = '- Q145. Answered in pass OG (Mikey: "Gemini too, trial first", on its card)';
+  const ANSWER_142 = '- Q142. Answered in pass OG (Mikey: "A", on its card, pictures only)';
+  const ANSWER_143 = '- Q143. Answered in pass OG (Mikey: "Pull request on GitHub", on its card)';
+  const inside = (h, name) => { const a = h.indexOf(`<!-- ${name}: begin -->\n`); const b = h.indexOf(`\n<!-- ${name}: end -->`); return a < 0 || b < a ? '' : h.slice(a + `<!-- ${name}: begin -->\n`.length, b); };
+  const dig = (x) => createHash('sha256').update(x, 'utf8').digest('hex').slice(0, 8);
+  const judge = (a, h) => { const faults = []; const lines = a.split('\n');
+    for (const name of [qName, kName]) if (dig(inside(h, name)) !== DIGESTS[name]) faults.push(`digest: ${name.slice(0, 40)}`);
+    let last = -1;
+    for (const r of inside(h, kName).split('\n').filter(Boolean)) { const at = lines.map((l, i) => (l.startsWith(r.slice(0, 60)) ? i : -1)).filter((i) => i >= 0);
+      if (at.length !== 1) { faults.push(`found ${at.length}: ${r.slice(0, 40)}`); continue; }
+      const now = lines[at[0]]; if (at[0] < last) faults.push(`out of order: ${r.slice(0, 40)}`); last = at[0];
+      if (now === r) faults.push(`unchanged: ${r.slice(0, 40)}`);
+      if (now.split(NOTE).length !== 2) faults.push(`note: ${r.slice(0, 40)}`); }
+    if (a.split(NOTE).length - 1 !== inside(h, kName).split('\n').filter(Boolean).length) faults.push('notes on rows the block does not hold');
+    for (const t of NEW_ROWS) if (lines.filter((l) => l.startsWith(t)).length !== 1) faults.push(`new row: ${t.slice(5, 45)}`);
+    if (!inside(h, qName).split('\n').some((l) => l.startsWith(ANSWER))) faults.push('the history has no full Q145');
+    if (!lines.some((l) => l.startsWith(ANSWER) && / Its rule lives in /.test(l))) faults.push('section 11 has no Q145 line in the form');
+    if (!inside(h, qName).split('\n').some((l) => l.startsWith(ANSWER_142))) faults.push('the history has no full Q142');
+    if (!lines.some((l) => l.startsWith(ANSWER_142) && / Its rule lives in /.test(l))) faults.push('section 11 has no Q142 line in the form');
+    if (!inside(h, qName).split('\n').some((l) => l.startsWith(ANSWER_143))) faults.push('the history has no full Q143');
+    if (!lines.some((l) => l.startsWith(ANSWER_143) && / Its rule lives in /.test(l))) faults.push('section 11 has no Q143 line in the form');
+    return faults; };
+  const live = judge(audit, hist);
+  const flip = (t, name) => { const b = inside(t, name); const at = Math.min(80, b.length - 1); return t.replace(b, b.slice(0, at) + (b[at] === 'x' ? 'y' : 'x') + b.slice(at + 1)); };
+  const firstOf = (name) => inside(hist, name).split('\n')[0] || '';
+  const back = (name) => audit.split('\n').map((l) => (l.startsWith(firstOf(name).slice(0, 60)) ? firstOf(name) : l)).join('\n');
+  const rowOf = (t) => audit.split('\n').find((l) => l.startsWith(t)) || '\u0000';
+  const PLANTS = [
+    ['digest: ' + qName.slice(0, 40), audit, flip(hist, qName)], ['digest: ' + kName.slice(0, 40), audit, flip(hist, kName)],
+    ['unchanged', back(kName), hist], ['note', audit.replace(' ' + NOTE, ''), hist],
+    ...NEW_ROWS.map((t) => ['new row: ' + t.slice(5, 45), audit.replace(rowOf(t) + '\n', ''), hist]),
+    ['section 11 has no Q145 line in the form', audit.replace(ANSWER, '- Q145. Answered in pass OG (Mikey: "Keep Leonardo for them"'), hist],
+    ['section 11 has no Q142 line in the form', audit.replace(ANSWER_142, '- Q142. Answered in pass OG (Mikey: "B", on its card, pictures only)'), hist],
+    ['section 11 has no Q143 line in the form', audit.replace(ANSWER_143, '- Q143. Open since pass OG (Mikey: "Pull request on GitHub", on its card)'), hist],
+  ];
+  const plants = PLANTS.map(([want, a, h]) => { const f = judge(a, h); return f.some((x) => x.startsWith(want)) ? '' : `${want}: ${f.join(' | ') || 'no fault'}`; });
+  ok("docs/RULES-AUDIT-HISTORY.md keeps pass OG's two blocks: Q142, Q143, Q145 and Q146 answered, in full (digest 2ab2c0f7) and in one line in section 11; and the rows and Q141's line pass OG changed at Mikey's word (eight in all) as pass OF left them (digest 16afde7d), each changed in place, found by its first 60 characters and carrying its note once; and section 9's row on what pass OG learned, once (a letter edited in each block, a row put back, its note and the new row taken out and Q142's, Q143's and Q145's answers changed, planted, caught)",
+    live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live: live.slice(0, 6), plants: plants.filter(Boolean) })); }
+// No test or tool loads a package from a machine's own folder (pass OG): four browser tests required Playwright or sharp from
+// /home/claude/.npm-global, where the old chats kept npm's global folder, so check.sh's first full run in a thread failed five steps
+// that never started. A package outside the repository is found by `npm root -g`, wherever the machine keeps it. The judge reads every
+// script check.sh runs from tests/, tests/e2e/ and tools/, and finds a require or import whose quoted path starts at /home/ or /Users/;
+// a comment naming such a folder is fine. A planted line is caught.
+{ await (async () => {
+  const { readdirSync } = await import('node:fs');
+  const folders = ['../tests/', '../tests/e2e/', '../tools/'];
+  const files = folders.flatMap((d) => readdirSync(new URL(d, import.meta.url)).filter((f) => f.endsWith('.mjs')).map((f) => d + f));
+  const PATH_LOAD = /(?:require|import)\s*\(\s*['"`](?:\/home\/|\/Users\/)/;
+  const judge = (text) => text.split('\n').filter((l) => !/^\s*\/\//.test(l) && PATH_LOAD.test(l));
+  const found = files.flatMap((f) => judge(readFileSync(new URL(f, import.meta.url), 'utf8')).map((l) => `${f.slice(3)}: ${l.trim().slice(0, 80)}`));
+  const REQ = 'requ' + 'ire';   // split, so this file's own plant is not a line the judge finds
+  const planted = judge(`const { chromium } = ${REQ}('/home/claude/.npm-global/lib/node_modules/playwright');\n// ${REQ}('/home/claude/x') in a comment\nconst s = cr(import.meta.url)(\`\${G}/sharp\`);`);
+  ok(`no test or tool loads a package by a machine's own folder (${files.length} scripts read; a planted require caught, a comment and npm root's path passed)`,
+    found.length === 0 && planted.length === 1, JSON.stringify(found.slice(0, 5)));
+})(); }
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exitCode = failed ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (CLAUDE.md, 2026-09-23)

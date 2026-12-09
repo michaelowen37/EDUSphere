@@ -3,9 +3,10 @@
 // page scrolling sideways, the board wider or taller than the screen, any piece of the board drawn outside it, and any
 // words spilling out of the tile that holds them. Writes tests/e2e/out/game-layout.json and prints one line per problem.
 // Run: node tests/e2e/game-layout.mjs   (after check.sh has built tests/e2e/page.html)
-import { createRequire } from 'node:module'; import fs from 'node:fs';
+import { createRequire } from 'node:module'; import fs from 'node:fs'; import { execSync } from 'node:child_process';
 const require = createRequire(import.meta.url);
-const { chromium } = require('/home/claude/.npm-global/lib/node_modules/playwright');
+// Playwright is found in npm's global folder, wherever this machine keeps it (pass OG: the path written here was the old chat's).
+const { chromium } = require(`${execSync('npm root -g').toString().trim()}/playwright`);
 const L = await import(new URL('../../src/logic.mjs', import.meta.url).href);
 // 844 by 390 was a phone held sideways until pass MR, when a sideways phone began asking to be turned upright (Q71); it is read now as a
 // short window (this page keeps the screen it opened with, upright, so the ask never covers it).

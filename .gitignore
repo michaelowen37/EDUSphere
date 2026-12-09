@@ -6,3 +6,5 @@ tests/e2e/page-licensed.html
 tests/e2e/art/
 # Takes of the app's own sounds, made by tools/audio-generate.mjs for Mikey to pick from (pass MW); the one he picks is copied to audio/<key>.mp3.
 audio/takes/
+# The build's own output (./build.sh writes dist/edusphere-prototype.jsx and dist/index.html, the one-file copy for the preview); never committed (pass OG).
+dist/

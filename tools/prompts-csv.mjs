@@ -1,5 +1,6 @@
 // The Wise Human. Copyright (c) 2026. Source-available; not for reuse. See LICENSE.md.
-// The art ledger as a spreadsheet for Leonardo sessions (2026-09-23, Mikey): one row per serial with the serial, where it goes,
+// The art ledger as a spreadsheet for painting sessions (2026-09-23, Mikey; in Leonardo until pass OG, in the Gemini app since,
+// MODEL below): one row per serial with the serial, where it goes,
 // the scene, the prompt to paste, the character sheets to attach, the bans and the status. Since pass MK the rows come in the
 // order Mikey paints them, with the model, the settings and each character reference's name (generationOrder, below).
 //
@@ -24,7 +25,10 @@
 // its prompt in double quotes and spelled out in its check note; its bans say 'text other than the scene words', and the fold
 // names those words as the only writing (SCENE_WORDS_BAN, sceneWords). Q44, "run the trial, then move them if they pass": five
 // coloring pages are painted first on Nano Banana 2.1 and on Lucid Origin, and the coloring pages move to Lucid Origin, painted
-// last, unless the trial fails (COLORING_TRIAL, modelFor, trialRows).
+// last, unless the trial fails (COLORING_TRIAL, modelFor, trialRows); since Q145 (pass OG) the trial and the pages are on Nano
+// Banana 3 in the Gemini app, each level's pages in its own coloring style (COLORING_STYLES).
+// Since pass OG the paintings are made with Nano Banana 3 in the Gemini app, for which Google documents no negative prompt either,
+// so the fold stands; each prompt also opens by naming the references it uploads and ends by asking for its shape (MODEL, below).
 // Run: node tools/prompts-csv.mjs > docs/LEONARDO-PROMPTS.csv, and since pass NJ node tools/prompts-csv.mjs --build 1 > docs/LEONARDO-PROMPTS-EARLY.csv
 import { readFileSync } from 'node:fs';
 import { MODULES, getCourse, GRADES, gradeLabel, MAPS } from '../src/logic.mjs';
@@ -181,7 +185,7 @@ export function saysNot(prompt) {
   return m ? m[0].trim() : null;
 }
 
-// The prompt for Nano Banana 2 and the character sheets its note named.
+// The prompt for the Nano Banana models (2 from pass MC, 2.1 from pass MK, 3 from pass OG) and the character sheets its note named.
 export function foldPrompt(prompt, negative) {
   const bans = String(negative || '').split(',').map((x) => x.trim()).filter(Boolean);
   const has = (x) => bans.includes(x);
@@ -268,61 +272,101 @@ export const CAST_ORDER = ['Mike', 'Chloe', 'Frederick', 'Georgette', 'Savanah',
 export const REFERENCE_NAMES = { C1: 'Mike - 1', C2: 'Mike - 4', C12: 'Chloe - 1', C3: 'Chloe - 2', C4: 'Chloe - 4', C13: 'Frederick - 1', C5: 'Frederick - 3', C6: 'Frederick - 4', C14: 'Georgette - 1', C11: 'Georgette - 3', C7: 'Savanah - 2', C8: 'Savanah - 3', C9: 'Jaxon - 1', C10: 'Harlow - 1' };
 export const personOf = (sheet) => (REFERENCE_NAMES[sheet] ? REFERENCE_NAMES[sheet].split(' - ')[0] : null);
 export const referenceLabel = (sheet) => (REFERENCE_NAMES[sheet] ? `${REFERENCE_NAMES[sheet]} (${sheet})` : sheet);
-// The model every picture is made with (Mikey: "After I created the text above, I saw that there is now a Nano Banana 2.1 so
-// that is the one I would use over Nano Banana 2"), one model for the whole set as the brief's rule 2 keeps it, and the settings
-// by kind of picture in the app's own words, from Mikey's screenshots of Nano Banana 2.1's panel (pass MK): Image Dimensions
-// 16:9, 1:1, 9:16 or Custom (so 4:3 and 3:2 are Custom; the story pages show every painting at 4:3, cropped to fill), at Small
-// 1024, Medium 2048 or Large 4096; Style, which starts on Dynamic, set to None; Prompt Enhance, which starts on Auto, set to
-// Off ("Prompts will not be modified"); Number of generations, one to four, five to eight on a paid plan; Private Mode On, a paid
-// plan's switch, since with it off Leonardo's help page says "generations will be visible to the public". Leonardo's documentation adds up to
-// six references, each at Low, Mid or High, and ten aspect ratios. A newer model on generation day is one edit here.
-export const MODEL = 'Nano Banana 2.1';
-// The coloring pages' model (Mikey's answer to Q44, pass ML: "run the trial, then move them if they pass"). In plain terms: a
-// coloring page is black outlines on white and shares no look with the paintings, so it can come from Leonardo's own Lucid
-// Origin, which Relaxed Generation keeps painting once every token, the rollover bank too, is spent; Nano Banana 2.1 always
-// spends tokens. So five pages are painted first on both models, side by side (TRIAL_PAGES, one each for pre-K 3, pre-K 4,
-// kindergarten and grade 2, chosen for a round shape that must close, a page that stands in for a thing, a count, fine detail
-// with people and coins, and the letters A and a), and a page passes on Lucid Origin when every outline is clean and closed
-// and nothing extra is on the page (docs/LEONARDO-BRIEF.md, The coloring trial). If they pass, every coloring page moves to
-// Lucid Origin and is painted last, level by level, each with its level's approved trial page as a Style Reference so the
-// outlines stay alike. COLORING_TRIAL holds the outcome, one for the scene pages (D and G) and one for the letter pages (L),
-// since a letter's exact shape is a risk of its own: 'waiting' until Mikey reports the trial, then 'passed' or 'failed'; a
-// kind that fails goes back to Nano Banana 2.1 in its old place, by grade. Changing one word here moves the whole spreadsheet.
-export const COLORING_MODEL = 'Lucid Origin';
+// The model every picture is made with, and where it is painted. Since pass OG it is Nano Banana 3 in the Gemini app (Mikey,
+// December 9, 2026: "Nano Banana 3 is available now so we will use that for our images.   Do your research on it to optimize
+// our ledger submissions"; his answer to Q141, "A - I will try Gemini"; and, opening pass OG, "We don't have to trial Gemini
+// before deciding on it.  I will just use it."). From pass MK to pass OF it was Nano Banana 2.1 in Leonardo (Mikey: "After I
+// created the text above, I saw that there is now a Nano Banana 2.1 so that is the one I would use over Nano Banana 2"), and
+// the settings column used the words of Leonardo's panel (Custom 4:3 at Medium, Style None, Prompt Enhance Off, Private Mode
+// On). Since Mikey's answer to Q145 the coloring pages are painted there too (below), so one model paints the whole set, as
+// the brief's rule 2 keeps it.
+// In plain terms, the Gemini app has no panel of switches like Leonardo's, so a row's settings say only what is chosen there,
+// in Google's own words (docs/LEONARDO-BRIEF.md, The model and its settings, gives each source): the shape, which is asked for
+// in the prompt's last sentence (ratioSentence, below), as Google's prompt guide for its image models says ("Prompt for your
+// desired aspect ratio (like 4:3, 1:1, or 9:16)"), and named in the settings too so the painter can check it; the size, 2K,
+// the largest the model paints before upscaling (1K and 2K native, 4K and 8K upscaled, by Google's post on the model as pass
+// OG's research agent and Fable read read it); how many images to ask
+// for, since "You can create up to four images at once" (10 on AI Pro and Ultra); the references to upload, in the spreadsheet's
+// order; and the custom style, HOUSE_STYLE, which the app builds from a few reference images ("Create your custom style.") and
+// calls by its @ name ("Then @mention it using tags like @stylename or @mybrand"), in place of Leonardo's approved painting
+// attached at Mid for the look. Another model or another place to paint (AI Studio, Google Flow) is an edit
+// here and in the brief.
+export const MODEL = 'Nano Banana 3';
+export const PAINT_PLACE = 'Gemini app';
+export const HOUSE_STYLE = '@wisehuman';
+// The coloring pages (Mikey's answers to Q44, pass ML: "run the trial, then move them if they pass", and to Q145, pass OG, on its
+// card: "Gemini too, trial first"). In plain terms: a coloring page is black outlines on white and shares no look with the
+// paintings. From pass ML to pass OF the plan was Leonardo's Lucid Origin, which Relaxed Generation keeps painting once every
+// token is spent, after a trial of five pages on both models; since pass OG the paintings are made in the Gemini app, which
+// spends no Leonardo tokens, so at Q145 the pages are painted there too, on the same model, and Leonardo leaves the plan. The
+// trial stays, now on the one model: five pages are painted first (TRIAL_PAGES, one each for pre-K 3, pre-K 4, kindergarten and
+// grade 2, chosen for a round shape that must close, a page that stands in for a thing, a count, fine detail with people and
+// coins, and the letters A and a), and a page passes when every outline is clean and closed and nothing extra is on the page
+// (docs/LEONARDO-BRIEF.md, The coloring trial). Each approved trial page is saved as its level's custom style (COLORING_STYLES),
+// in place of the Style Reference it gave each level's pages on Lucid Origin, so a level's outlines stay alike; the pages are then
+// painted last, level by level, each picking its level's style. COLORING_TRIAL holds the outcome, one for the scene pages (D and
+// G) and one for the letter pages (L), since a letter's exact shape is a risk of its own: 'waiting' until Mikey reports the
+// trial, then 'passed' or 'failed'; a kind that fails goes back to its old place by grade, painted from its words alone with no
+// coloring style, and its plan is settled with Mikey before more pages are painted. Changing one word here moves the whole
+// spreadsheet.
 export const COLORING_TRIAL = { pages: 'waiting', letters: 'waiting' };
 export const TRIAL_PAGES = ['D40', 'D5', 'D90', 'D140', 'L1'];
-// The approved trial page each level's pages attach as a Style Reference (grade 1's first approved page serves grade 1).
+// The approved trial page each level's coloring style is saved from (grade 1's style from its own first approved pages).
 export const TRIAL_REFERENCE = { PK3: 'D40', PK4: 'D5', K: 'D90', 2: 'D140', L: 'L1' };
+// Each level's coloring style, by its @ name in the Gemini app: one a level, since a level's line weight is its own (extra thick
+// for pre-K 3 down to fine for grade 2), and one for the letter pages.
+export const COLORING_STYLES = { PK3: '@coloringpk3', PK4: '@coloringpk4', K: '@coloringk', 1: '@coloring1', 2: '@coloring2', L: '@letterpages' };
 export const coloringKind = (serial) => (/^L\d/.test(serial) ? 'letters' : /^[DG]\d/.test(serial) ? 'pages' : null);
-// Whether a picture is a coloring page painted on Lucid Origin, last: yes until its kind's trial fails.
-export const onLucid = (serial) => { const k = coloringKind(serial); return k ? COLORING_TRIAL[k] !== 'failed' : false; };
-// The model a picture is made with, in the spreadsheet's words.
-export function modelFor(serial) {
-  const k = coloringKind(serial);
-  if (!k || COLORING_TRIAL[k] === 'failed') return MODEL;
-  return COLORING_TRIAL[k] === 'passed' ? COLORING_MODEL : `${COLORING_MODEL}, or ${MODEL} if the trial fails`;
-}
-// A coloring page's level for the Style Reference: its lesson's grade or its place in Let's Color, and L for a letter page.
+// Whether a picture is a coloring page painted in the coloring set, last, with its level's style: yes until its kind's trial fails.
+export const inColoringSet = (serial) => { const k = coloringKind(serial); return k ? COLORING_TRIAL[k] !== 'failed' : false; };
+// The model a picture is made with, in the spreadsheet's words: since Q145 one model for every picture.
+export function modelFor() { return MODEL; }
+// A coloring page's level for its coloring style: its lesson's grade or its place in Let's Color, and L for a letter page.
 const pageLevel = (serial, page) => (/^L\d/.test(serial) ? 'L' : levelOf(serial, page));
 const RATIOS = [[1, 1], [2, 3], [3, 2], [3, 4], [4, 3], [4, 5], [5, 4], [9, 16], [16, 9], [21, 9]];
 const nearestRatio = (w, h) => RATIOS.reduce((best, r) => (Math.abs(Math.log(r[0] / r[1] / (w / h))) < Math.abs(Math.log(best[0] / best[1] / (w / h))) ? r : best)).join(':');
-const dimsFor = (ratio) => `${['16:9', '1:1', '9:16'].includes(ratio) ? ratio : `Custom ${ratio}`}, Medium`;   // a preset, or Custom
+// The shape a picture is painted at: a character reference 3:2, wide enough for a front and a side view; a Wonder portrait and
+// a coloring page square; a map the ratio nearest its own box in MAPS; and every story and lesson painting 4:3, the shape the
+// story and lesson pages show it at, cropped to fill, so a 16:9 painting would lose a quarter of its width there.
+export function ratioFor(serial, box = null) {
+  if (/^C\d/.test(serial)) return '3:2';
+  if (/^[UDLG]\d/.test(serial)) return '1:1';
+  if (/^M\d/.test(serial)) { const [w, h] = box ? [box[2] - box[0], box[3] - box[1]] : [1, 1]; return nearestRatio(w, h); }
+  return '4:3';
+}
+// The prompt's last sentence, which asks for that shape in words, as Google's guide says to ("Prompt for your desired aspect
+// ratio (like 4:3, 1:1, or 9:16)"): "The image is 4:3, in landscape." or "The image is square, 1:1."
+export const ratioSentence = (ratio) => { const [w, h] = ratio.split(':').map(Number); return w === h ? 'The image is square, 1:1.' : `The image is ${ratio}, in ${w > h ? 'landscape' : 'portrait'}.`; };
+// The prompt's first sentence where a picture uploads character references: it names the person each one shows, in the order
+// they are uploaded, as Google's prompt guide for its image models asks ("Upload clear reference images, and assign a distinct name to each
+// character or object in your prompt.") and as EARMARKS L14 planned for Leonardo, and asks that each person keep what rule 4
+// of the brief keeps (face, eye color, skin tone, hair color and build). No picture uploads two references of one person, so a
+// first name is distinct. A Wonder portrait's prompt already opens on its sheet ("Using the attached character sheet ..."), so
+// it takes none, and a picture with no reference takes none.
+export function referenceSentence(serial, refs = []) {
+  if (!refs.length || /^U\d/.test(serial)) return '';
+  const names = refs.map((s) => personOf(s) || s);
+  return names.length === 1
+    ? `The attached reference image shows ${names[0]}, who keeps the face, eye color, skin tone, hair color and build shown there.`
+    : `The attached reference images show, in order, ${listOf(names)}, each keeping the face, eye color, skin tone, hair color and build shown in their own image.`;
+}
+// A row's settings, by kind of picture, in the words of the place it is painted (the long comment above MODEL says why).
 export function settingsFor(serial, refs = [], box = null, page = '') {
-  const base = 'Style None, Prompt Enhance Off, Private Mode On';
-  // A coloring page on Lucid Origin (Q44): Leonardo's page for the model lists Style None, Prompt Enhance, a Generation mode of
-  // Fast or Ultra, and one Style Reference, with no negative prompt, so the folded prompt is pasted as it is; the page attaches
-  // its level's approved trial page so the outlines of a level stay alike.
-  if (onLucid(serial)) {
-    const ref = TRIAL_REFERENCE[pageLevel(serial, page)];
-    const look = ref ? `the approved ${ref} as a Style Reference at Mid` : 'the first approved page of its level as a Style Reference at Mid';
-    return `${dimsFor('1:1')}, ${base}, Generation mode Fast, 4 generations; ${look}, so the outlines of a level stay alike`;
+  // A coloring page in the coloring set (Q44, Q145): square, 4 images, its level's coloring style, saved from the level's
+  // approved trial page, so the outlines of a level stay alike.
+  if (inColoringSet(serial)) {
+    const level = pageLevel(serial, page); const ref = TRIAL_REFERENCE[level];
+    const from = ref ? `saved from the approved ${ref}` : `saved from ${level === '1' ? "grade 1's" : 'its level\'s'} first approved pages`;
+    return `${PAINT_PLACE}, 1:1 (asked in the prompt), 2K, 4 images; the custom style ${COLORING_STYLES[level]}, ${from}, so the outlines of a level stay alike`;
   }
-  if (/^C\d/.test(serial)) return `${dimsFor('3:2')}, ${base}, 4 generations; once a person's first reference is approved, it is attached at High to make the others, so the person keeps one face, and the set's first approved reference goes at Mid on every other person's, so all seven share one look`;
-  if (/^U\d/.test(serial)) return `${dimsFor('1:1')}, ${base}, 2 generations; the person's reference at High, and once one portrait passes, that portrait at Mid for the other three, since an approved painting would pull a flat portrait back to 3D`;
-  if (/^(D|L|G)\d/.test(serial)) return `${dimsFor('1:1')}, ${base}, 4 generations`;
-  if (/^M\d/.test(serial)) { const [w, h] = box ? [box[2] - box[0], box[3] - box[1]] : [1, 1]; return `${dimsFor(nearestRatio(w, h))}, ${base}, 2 generations, cropped to the map's own box (${w} by ${h} in MAPS) before its hit areas are traced`; }
-  const look = 'one approved painting at Mid for the look';
-  return refs.length ? `${dimsFor('4:3')}, ${base}, 2 generations; ${refs.length > 1 ? 'the references' : 'the reference'} at High, and ${look}` : `${dimsFor('4:3')}, ${base}, 2 generations; ${look}`;
+  // Everything else: the shape (asked in the prompt), 2K, how many images, then what to upload and the style.
+  const at = `${PAINT_PLACE}, ${ratioFor(serial, box)} (asked in the prompt), 2K`;
+  if (/^C\d/.test(serial)) return `${at}, 4 images; once a person's first reference is approved, upload it to make the others, so the person keeps one face, and once the set's first references are approved, save them as the custom style ${HOUSE_STYLE} and pick it for every other person's, so all seven share one look`;
+  if (/^U\d/.test(serial)) return `${at}, 2 images, no custom style, since the house style would pull a flat portrait back to 3D; upload the person's reference, and once one portrait passes, that portrait too for the other three`;
+  if (/^[DLG]\d/.test(serial)) return `${at}, 4 images, no custom style, since its kind's coloring trial failed`;
+  if (/^M\d/.test(serial)) { const [w, h] = box ? [box[2] - box[0], box[3] - box[1]] : [1, 1]; return `${at}, 2 images, cropped to the map's own box (${w} by ${h} in MAPS) before its hit areas are traced`; }
+  const style = `the custom style ${HOUSE_STYLE} for the look`;
+  return refs.length ? `${at}, 2 images; upload ${refs.length > 1 ? 'the references in the order listed' : 'the reference'}, and pick ${style}` : `${at}, 2 images; pick ${style}`;
 }
 // A picture's grade, from where it goes: a lesson or its coloring page (lesson-<module>), a module's story, or a course's long
 // story; null for a Let's Color drawing or letter page, a map, the star and the Wonder portraits.
@@ -333,19 +377,19 @@ export function gradeOfWhere(where) {
 // The order Mikey paints in: each person's references, then the pictures with that person alone, person by person in
 // CAST_ORDER; then the pictures with two or more of the cast; then everything else by grade from pre-K 3 up; last, what has
 // no grade (the Let's Color drawing and letter pages, the maps, the star). Within a group, by grade and then ledger order.
-// Since pass ML (Q44) the coloring pages painted on Lucid Origin come after everything else, level by level from pre-K 3 to
-// grade 2 and then the letter pages, since Relaxed Generation covers them only once the tokens are spent; and the group of
-// pictures with no grade is named for what is left in it.
+// Since pass ML (Q44) the coloring pages come after everything else, level by level from pre-K 3 to grade 2 and then the letter
+// pages (first so Relaxed Generation could cover them on Lucid Origin, and since Q145, pass OG, so each level's coloring style
+// is picked once for all its pages); and the group of pictures with no grade is named for what is left in it.
 export const COLORING_LEVEL_ORDER = ['PK3', 'PK4', 'K', '1', '2', 'L'];
 export function coloringGroupName(build = 1) {
   // Since pass NJ by build: the letter pages are build 1's, so build 2's group names the coloring pages alone.
   const kinds = Object.keys(COLORING_TRIAL).filter((k) => COLORING_TRIAL[k] !== 'failed' && (build === 1 || k === 'pages'));
   const what = kinds.length === 2 ? 'Coloring and letter pages' : kinds[0] === 'letters' ? 'Letter pages' : 'Coloring pages';
-  return `${what} on ${COLORING_MODEL}, painted last${kinds.some((k) => COLORING_TRIAL[k] === 'waiting') ? ' once the trial passes' : ''} (Q44)`;
+  return `${what}, painted last, level by level in each level's coloring style${kinds.some((k) => COLORING_TRIAL[k] === 'waiting') ? ' once the trial passes' : ''} (Q44, Q145)`;
 }
 export function noGradeGroupName(build = 2) {
   // Since pass NJ by build: build 1's holds the Let's Color drawing pages, the letter pages and the star only if their trial fails
-  // (until then they are painted on Lucid Origin, last), and build 2's the maps. The Wonder portraits sit in their persons' groups,
+  // (until then they are painted in the coloring set, last), and build 2's the maps. The Wonder portraits sit in their persons' groups,
   // so no group of what has no grade names them (round one's code read).
   const pages = COLORING_TRIAL.pages === 'failed'; const letters = COLORING_TRIAL.letters === 'failed';
   const left = build === 1 ? [pages && "Let's Color drawing pages", letters && 'letter pages', pages && 'the star'] : ['maps'];
@@ -363,7 +407,7 @@ export function noGradeGroupName(build = 2) {
 // old looks are made in one sitting and one style; build 2, grade 2 and up, is painted after those grades' review, as planned before.
 // Inside each build the order is his of pass MK: the coloring trial first while it waits (build 1), each person's references and then
 // the pictures with that person alone, person by person; the pictures with two or more of the cast; the rest by grade; what has no
-// grade; and the coloring pages on Lucid Origin last. A row's build: a character sheet or a Wonder portrait, 1 (the voices speak from
+// grade; and the coloring pages in the coloring set last. A row's build: a character sheet or a Wonder portrait, 1 (the voices speak from
 // pre-K 3 up); a map, 2 (the map games start at grade 3); a lesson's, a story's or a long story's, its course's grade; and every Let's
 // Color drawing page, letter page and the star, 1, since a page opens for each lesson passed (coloringUnlocked) and pre-K 3 and pre-K 4
 // hold more lessons than Let's Color has pages, so a child opens every one before grade 2 (round one's code read: the last four drawing
@@ -382,7 +426,7 @@ export function generationOrder(rows) {
   const gradeAt = (r) => { const i = GRADES.indexOf(String(r.grade)); return i < 0 ? GRADES.length : i; };
   const keyed = rows.map((r) => {
     const build = buildOf(r);
-    if (onLucid(r.serial)) return { r, build, g: 2 * CAST_ORDER.length + 3, sub: COLORING_LEVEL_ORDER.indexOf(pageLevel(r.serial, r.where)), group: coloringGroupName(build) };
+    if (inColoringSet(r.serial)) return { r, build, g: 2 * CAST_ORDER.length + 3, sub: COLORING_LEVEL_ORDER.indexOf(pageLevel(r.serial, r.where)), group: coloringGroupName(build) };
     const self = /^C\d/.test(r.serial) ? personOf(r.serial) : null; const who = people(r);
     if (self) return { r, build, g: 2 * CAST_ORDER.indexOf(self), sub: Number(REFERENCE_NAMES[r.serial].split(' - ')[1]), group: `${self}: references` };
     if (who.length === 1) return { r, build, g: 2 * CAST_ORDER.indexOf(who[0]) + 1, sub: gradeAt(r), group: who[0] };
@@ -392,29 +436,31 @@ export function generationOrder(rows) {
   return keyed.sort((a, b) => a.build - b.build || a.g - b.g || a.sub - b.sub || a.r.at - b.r.at);
 }
 
-// The trial's rows (Q44): each of TRIAL_PAGES whose kind is still waiting, once on each model, in the order the pages are listed.
-export const TRIAL_GROUP = 'Coloring trial (Q44): five pages on Nano Banana 2.1 and on Lucid Origin, painted first and compared';
+// The trial's rows (Q44, Q145): each of TRIAL_PAGES whose kind is still waiting, once, in the order the pages are listed, painted
+// from its words alone and judged before any other coloring page; once approved, each is saved as its level's coloring style.
+export const TRIAL_GROUP = `Coloring trial (Q44, Q145): five pages on ${MODEL}, painted first and judged, each then saved as its level's coloring style`;
 export function trialRows(rows) {
-  const none = 'no reference, so the two models are compared on the words alone';
   return TRIAL_PAGES.filter((s) => COLORING_TRIAL[coloringKind(s)] === 'waiting').flatMap((s) => {
     const r = rows.find((x) => x.serial === s); if (!r) return [];
-    return [{ r, group: TRIAL_GROUP, model: MODEL, settings: `${dimsFor('1:1')}, Style None, Prompt Enhance Off, Private Mode On, 4 generations; ${none}`, status: 'Trial' },
-      { r, group: TRIAL_GROUP, model: COLORING_MODEL, settings: `${dimsFor('1:1')}, Style None, Prompt Enhance Off, Private Mode On, Generation mode Fast, 4 generations; ${none}`, status: 'Trial' }];
+    const style = COLORING_STYLES[pageLevel(s, r.where)];
+    return [{ r, group: TRIAL_GROUP, model: MODEL, settings: `${PAINT_PLACE}, 1:1 (asked in the prompt), 2K, 4 images, no custom style; no reference, so the page is judged on its words alone, and once approved it is saved as the custom style ${style}`, status: 'Trial' }];
   });
 }
 // The spreadsheet as text, the header and one line per ledger row in generationOrder, after the trial's rows (the ledger test
-// compares the file with it).
+// compares the file with it). Since pass OG a row's prompt is its folded prompt with the reference sentence before it, where
+// the row uploads references, and the shape sentence after it (referenceSentence and ratioSentence, above).
 export function csvText(ledger, earmarks = '', { build = null } = {}) {
   const cell = (t) => '"' + String(t).replace(/"/g, '""') + '"';
   const replan = replanSerials(earmarks);
   const boxOf = (serial) => { const m = Object.values(MAPS).find((x) => x.art === serial); return m ? m.box : null; };
   const rows = ledgerRows(ledger).map(([serial, where, scene, prompt, negative, status], at) => {
     const f = foldPrompt(prompt, negative); const refs = (f.sheets || '').split(/[,\s]+/).filter(Boolean);
-    return { serial, where, scene, prompt: f.prompt, negative, refs, at, grade: gradeOfWhere(where), status: replan.has(serial) && status === 'Needed' ? 'Re-plan first (A6)' : status };
+    const asked = [referenceSentence(serial, refs), f.prompt, ratioSentence(ratioFor(serial, boxOf(serial)))].filter(Boolean).join(' ');
+    return { serial, where, scene, prompt: asked, negative, refs, at, grade: gradeOfWhere(where), status: replan.has(serial) && status === 'Needed' ? 'Re-plan first (A6)' : status };
   });
   const out = [['order', 'build', 'group', 'serial', 'reference name', 'where', 'grade', 'scene', 'model', 'settings', 'references to attach', 'prompt (bans folded in)', 'bans (already in the prompt)', 'status'].map(cell).join(',')];
-  // The coloring trial (Q44) comes first, while its outcome is waiting: each trial page twice, on Nano Banana 2.1 and then on
-  // Lucid Origin, with no reference, so the two models are compared on the words alone. Its pages are not listed again later.
+  // The coloring trial (Q44, Q145) comes first, while its outcome is waiting: each trial page once, with no reference and no
+  // coloring style, so it is judged on its words alone. Its pages are not listed again later.
   const trial = trialRows(rows);
   const later = generationOrder(rows.filter((r) => !trial.some((t) => t.r === r)));
   // The trial's rows open build 1; a row's number is the same in the whole spreadsheet and in its build's own file.

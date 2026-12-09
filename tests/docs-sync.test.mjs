@@ -2471,5 +2471,22 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   const plants = PLANTS.map(([want, a, h]) => { const f = judge(a, h); return f.some((x) => x.startsWith(want)) ? '' : `${want}: ${f.join(' | ') || 'no fault'}`; });
   ok("docs/RULES-AUDIT-HISTORY.md keeps pass OG's two blocks: Q142, Q143, Q145 and Q146 answered, in full (digest 2ab2c0f7) and in one line in section 11; and the rows and Q141's line pass OG changed at Mikey's word (eight in all) as pass OF left them (digest 16afde7d), each changed in place, found by its first 60 characters and carrying its note once; and section 9's row on what pass OG learned, once (a letter edited in each block, a row put back, its note and the new row taken out and Q142's, Q143's and Q145's answers changed, planted, caught)",
     live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live: live.slice(0, 6), plants: plants.filter(Boolean) })); }
+// No test or tool loads a package from a machine's own folder (pass OG): four browser tests required Playwright or sharp from
+// /home/claude/.npm-global, where the old chats kept npm's global folder, so check.sh's first full run in a thread failed five steps
+// that never started. A package outside the repository is found by `npm root -g`, wherever the machine keeps it. The judge reads every
+// script check.sh runs from tests/, tests/e2e/ and tools/, and finds a require or import whose quoted path starts at /home/ or /Users/;
+// a comment naming such a folder is fine. A planted line is caught.
+{ await (async () => {
+  const { readdirSync } = await import('node:fs');
+  const folders = ['../tests/', '../tests/e2e/', '../tools/'];
+  const files = folders.flatMap((d) => readdirSync(new URL(d, import.meta.url)).filter((f) => f.endsWith('.mjs')).map((f) => d + f));
+  const PATH_LOAD = /(?:require|import)\s*\(\s*['"`](?:\/home\/|\/Users\/)/;
+  const judge = (text) => text.split('\n').filter((l) => !/^\s*\/\//.test(l) && PATH_LOAD.test(l));
+  const found = files.flatMap((f) => judge(readFileSync(new URL(f, import.meta.url), 'utf8')).map((l) => `${f.slice(3)}: ${l.trim().slice(0, 80)}`));
+  const REQ = 'requ' + 'ire';   // split, so this file's own plant is not a line the judge finds
+  const planted = judge(`const { chromium } = ${REQ}('/home/claude/.npm-global/lib/node_modules/playwright');\n// ${REQ}('/home/claude/x') in a comment\nconst s = cr(import.meta.url)(\`\${G}/sharp\`);`);
+  ok(`no test or tool loads a package by a machine's own folder (${files.length} scripts read; a planted require caught, a comment and npm root's path passed)`,
+    found.length === 0 && planted.length === 1, JSON.stringify(found.slice(0, 5)));
+})(); }
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exitCode = failed ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (CLAUDE.md, 2026-09-23)

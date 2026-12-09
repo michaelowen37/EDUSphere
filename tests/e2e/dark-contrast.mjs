@@ -4,10 +4,12 @@
 // or 3 to 1 for large words). Paper screens must stay light, and the choice must survive a reload.
 // Run: node tests/e2e/make-page.mjs && node tests/e2e/dark-contrast.mjs
 import { createRequire } from 'node:module';
+import { execSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { readFileSync } from 'node:fs';
 const require = createRequire(import.meta.url);
-const { chromium } = require('/home/claude/.npm-global/lib/node_modules/playwright');
+// Playwright is found in npm's global folder, wherever this machine keeps it (pass OG: the path written here was the old chat's).
+const { chromium } = require(`${execSync('npm root -g').toString().trim()}/playwright`);
 let pass = 0, fail = 0;
 const ok = (label, cond, detail = '') => { console.log((cond ? 'PASS' : 'FAIL') + ' - ' + label + (cond || !detail ? '' : '  ' + detail)); cond ? pass++ : fail++; };
 const src = readFileSync('src/ui.jsx', 'utf8');

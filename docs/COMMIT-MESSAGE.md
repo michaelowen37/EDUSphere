@@ -11,7 +11,8 @@ OG: picture ledger on Nano Banana 3 in the Gemini app; first thread pass
 - Questions: Q142, Q145 and Q146 answered (the first band ends at grade 1, as planned); Q143 answered (a pass now comes as a pull request, no zip); Q144 asked and withdrawn (the Gemini app's switch for the visible sparkle). None open.
 - Threads: tools/session-check.mjs works out the module link from where the repository is; NEW-CHAT says how a thread starts, pushes at milestones, and the two scheduled tasks (Sundays at 4:15 PM Central and every six hours) that keep the work moving.
 - Reads: one Fable read (13 must fixes, among them the watermark switch, a privacy quote put back, the test pinning numbers) and the short final read (10 must fixes, among them Q146 and the pinned names), each fixed.
-- check.sh: CHECK_SH_OG
+- check.sh: 46 of 51 steps passed in one run of 254 minutes; the other 5 could not start (no sharp in the container, and four tests loading Playwright or sharp from the old chats' folder), and passed alone once fixed.
+- Tests: four browser tests find their packages by npm root -g; the docs sync test fails on a package loaded from a machine's own folder; tools/session-check.mjs names missing global packages.
 - Records: DECISIONS' pass OG entry; RULES-AUDIT's rows on the prompts and the coloring trial, eight rows changed at Mikey's word with their pass OF words in RULES-AUDIT-HISTORY, section 9's row on what pass OG learned, Q141 to Q146; EARMARKS L14, L23 and A22; AI-RESEARCH's pass OG entry; ART-REQUESTS, LICENSING-AND-HOSTING, PROJECT-CONTEXT, HANDOFF, INDEPENDENT-CHECKS and the two skills.
 
 Passes: OG

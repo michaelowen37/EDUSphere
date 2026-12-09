@@ -5,12 +5,14 @@
 // no word may spill out of its box or sit off center beside an icon, on any screen, where the game sweep (check.sh 13g) reads only
 // the games. Run: node tests/e2e/make-page.mjs && node tests/e2e/back-sweep.mjs
 import { createRequire } from 'node:module';
+import { execSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { readFileSync } from 'node:fs';
 const { LAYOUT_SOURCE } = await import('./layout-check.mjs');
 const { COURSES } = await import('../../src/logic.mjs');   // a module's first bank, for the reads after a wrong tap (pass NN)
 const require = createRequire(import.meta.url);
-const { chromium } = require('/home/claude/.npm-global/lib/node_modules/playwright');
+// Playwright is found in npm's global folder, wherever this machine keeps it (pass OG: the path written here was the old chat's).
+const { chromium } = require(`${execSync('npm root -g').toString().trim()}/playwright`);
 let pass = 0, fail = 0;
 const ok = (label, cond, detail = '') => { console.log((cond ? 'PASS' : 'FAIL') + ' - ' + label + (cond || !detail ? '' : '  ' + detail)); cond ? pass++ : fail++; };
 // Every screen the source can set, minus the ones that only exist mid-flow (a result after an answer, a sent piece of

@@ -357,6 +357,9 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
     const twoNamed = referenceSentence('S1', ['C14', 'C1']); const oneNamed = referenceSentence('S1', ['C7']);
     ok(`every row says where it is painted (all ${lines.length} in the ${PAINT_PLACE}), with the shape and the number of images its kind takes, written here as numbers; every prompt ends by asking for that shape; every row that uploads references opens by naming each person in the references column's order; and the custom style ${HOUSE_STYLE} is picked only where the look comes from it (pass OG; ${caught.length} plants, each caught: ${caught.map(([w]) => w).join(', ')})`,
       countOf(faults) === 0 && caught.every(([, c]) => c) && stylesApart(COLORING_STYLES)
+      // The place and the styles' names, written here as words too (the short final read changed each in a copy, and the check passed).
+      && PAINT_PLACE === 'Gemini app' && HOUSE_STYLE === '@wisehuman' && Object.keys(COLORING_STYLES).length === 6
+      && ['PK3 @coloringpk3', 'PK4 @coloringpk4', 'K @coloringk', '1 @coloring1', '2 @coloring2', 'L @letterpages'].every((x) => COLORING_STYLES[x.split(' ')[0]] === x.split(' ')[1])
       && twoNamed === 'The attached reference images show, in order, Georgette and Mike, each keeping the face, eye color, skin tone, hair color and build shown in their own image.'
       && oneNamed.startsWith('The attached reference image shows Savanah, ') && referenceSentence('U5', ['C2']) === '' && referenceSentence('S1', []) === ''
       && ratioSentence('4:3') === 'The image is 4:3, in landscape.' && ratioSentence('2:3') === 'The image is 2:3, in portrait.' && ratioSentence('1:1') === 'The image is square, 1:1.'

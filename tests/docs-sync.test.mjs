@@ -2418,9 +2418,9 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live: live.slice(0, 6), plants: plants.filter(Boolean) })); }
 // Pass OG's records (the lead): Mikey's answers to Q142 (on its card, "A", the pictures alone) and Q145 (on its card, "Gemini too,
 // trial first"), each in one line in section 11 and in full in docs/RULES-AUDIT-HISTORY.md's pass OG block for answered questions;
-// two section 3 rows (the prompts and the coloring trial), Q141's line, and after the pass's Fable read section 1's row on the
-// coloring pages, section 3's row on the art ledger in two builds and two rows of the plan's order (the roadmap's line on what
-// comes after the moat and section 10's step on the illustrations), changed at his word (his answers to Q141, Q142 and Q145),
+// two section 5 rows (the prompts and the coloring trial), Q141's line, after the pass's Fable read section 2's line on Let's
+// Color, section 5's row on the art ledger in two builds, section 8's row on licensing and section 10's step on the
+// illustrations, and after its short final read Q140's line, changed at his word (his answers to Q141, Q142 and Q145),
 // their pass OF words in the pass OG block for rows, each changed in place, found by its first 60 characters and carrying its note
 // once; and section 9's new row on what pass OG learned, there once. Each block is held by its digest. One judge reads the live files
 // and the plants: a letter edited in each block, a changed row put back, its note taken out, the new row taken out and Q142's and
@@ -2431,7 +2431,7 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   const kName = "RULES-AUDIT rows as pass OF left them, before pass OG changed them at Mikey's word, word for word";
   const NOTE = "Changed in pass OG at Mikey's word (his answers to Q141, Q142 and Q145), its pass OF words in docs/RULES-AUDIT-HISTORY.md's pass OG block.";
   const NEW_ROWS = ["| **What pass OG learned (Claude's, from the move to Nano Banana 3 and the first thread):**"];
-  const DIGESTS = { [qName]: '05202199', [kName]: '31d01248' };
+  const DIGESTS = { [qName]: '05202199', [kName]: '16afde7d' };
   const ANSWER = '- Q145. Answered in pass OG (Mikey: "Gemini too, trial first", on its card)';
   const ANSWER_142 = '- Q142. Answered in pass OG (Mikey: "A", on its card, pictures only)';
   const inside = (h, name) => { const a = h.indexOf(`<!-- ${name}: begin -->\n`); const b = h.indexOf(`\n<!-- ${name}: end -->`); return a < 0 || b < a ? '' : h.slice(a + `<!-- ${name}: begin -->\n`.length, b); };
@@ -2464,7 +2464,7 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     ['section 11 has no Q142 line in the form', audit.replace(ANSWER_142, '- Q142. Answered in pass OG (Mikey: "B", on its card, pictures only)'), hist],
   ];
   const plants = PLANTS.map(([want, a, h]) => { const f = judge(a, h); return f.some((x) => x.startsWith(want)) ? '' : `${want}: ${f.join(' | ') || 'no fault'}`; });
-  ok("docs/RULES-AUDIT-HISTORY.md keeps pass OG's two blocks: Q142 and Q145 answered, in full (digest 05202199) and in one line in section 11; and the rows and Q141's line pass OG changed at Mikey's word (seven in all) as pass OF left them (digest 31d01248), each changed in place, found by its first 60 characters and carrying its note once; and section 9's row on what pass OG learned, once (a letter edited in each block, a row put back, its note and the new row taken out and Q142's and Q145's answers changed, planted, caught)",
+  ok("docs/RULES-AUDIT-HISTORY.md keeps pass OG's two blocks: Q142 and Q145 answered, in full (digest 05202199) and in one line in section 11; and the rows and Q141's line pass OG changed at Mikey's word (eight in all) as pass OF left them (digest 16afde7d), each changed in place, found by its first 60 characters and carrying its note once; and section 9's row on what pass OG learned, once (a letter edited in each block, a row put back, its note and the new row taken out and Q142's and Q145's answers changed, planted, caught)",
     live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live: live.slice(0, 6), plants: plants.filter(Boolean) })); }
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exitCode = failed ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (CLAUDE.md, 2026-09-23)

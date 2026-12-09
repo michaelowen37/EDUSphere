@@ -338,7 +338,7 @@ export function ratioFor(serial, box = null) {
 // ratio (like 4:3, 1:1, or 9:16)"): "The image is 4:3, in landscape." or "The image is square, 1:1."
 export const ratioSentence = (ratio) => { const [w, h] = ratio.split(':').map(Number); return w === h ? 'The image is square, 1:1.' : `The image is ${ratio}, in ${w > h ? 'landscape' : 'portrait'}.`; };
 // The prompt's first sentence where a picture uploads character references: it names the person each one shows, in the order
-// they are uploaded, as Google's guide for the model asks ("Upload clear reference images, and assign a distinct name to each
+// they are uploaded, as Google's prompt guide for its image models asks ("Upload clear reference images, and assign a distinct name to each
 // character or object in your prompt.") and as EARMARKS L14 planned for Leonardo, and asks that each person keep what rule 4
 // of the brief keeps (face, eye color, skin tone, hair color and build). No picture uploads two references of one person, so a
 // first name is distinct. A Wonder portrait's prompt already opens on its sheet ("Using the attached character sheet ..."), so

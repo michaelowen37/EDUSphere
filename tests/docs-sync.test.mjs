@@ -2418,19 +2418,22 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live: live.slice(0, 6), plants: plants.filter(Boolean) })); }
 // Pass OG's records (the lead): Mikey's answers to Q142 (on its card, "A", the pictures alone) and Q145 (on its card, "Gemini too,
 // trial first"), each in one line in section 11 and in full in docs/RULES-AUDIT-HISTORY.md's pass OG block for answered questions;
-// two section 3 rows (the prompts and the coloring trial) and Q141's line changed at his word (his answers to Q141, Q142 and Q145),
+// two section 3 rows (the prompts and the coloring trial), Q141's line, and after the pass's Fable read section 1's row on the
+// coloring pages, section 3's row on the art ledger in two builds and two rows of the plan's order (the roadmap's line on what
+// comes after the moat and section 10's step on the illustrations), changed at his word (his answers to Q141, Q142 and Q145),
 // their pass OF words in the pass OG block for rows, each changed in place, found by its first 60 characters and carrying its note
 // once; and section 9's new row on what pass OG learned, there once. Each block is held by its digest. One judge reads the live files
-// and the plants: a letter edited in each block, a changed row put back, its note taken out, the new row taken out and Q145's
-// answer changed.
+// and the plants: a letter edited in each block, a changed row put back, its note taken out, the new row taken out and Q142's and
+// Q145's answers changed (Q142's since the pass's Fable read, which found its line unread).
 { const { createHash } = await import('node:crypto');
   const hist = readFileSync(new URL('../docs/RULES-AUDIT-HISTORY.md', import.meta.url), 'utf8'); const audit = readFileSync(new URL('../docs/RULES-AUDIT.md', import.meta.url), 'utf8');
   const qName = "RULES-AUDIT section 11's answered questions in pass OG, word for word";
   const kName = "RULES-AUDIT rows as pass OF left them, before pass OG changed them at Mikey's word, word for word";
   const NOTE = "Changed in pass OG at Mikey's word (his answers to Q141, Q142 and Q145), its pass OF words in docs/RULES-AUDIT-HISTORY.md's pass OG block.";
   const NEW_ROWS = ["| **What pass OG learned (Claude's, from the move to Nano Banana 3 and the first thread):**"];
-  const DIGESTS = { [qName]: '05202199', [kName]: 'f0594d28' };
+  const DIGESTS = { [qName]: '05202199', [kName]: '31d01248' };
   const ANSWER = '- Q145. Answered in pass OG (Mikey: "Gemini too, trial first", on its card)';
+  const ANSWER_142 = '- Q142. Answered in pass OG (Mikey: "A", on its card, pictures only)';
   const inside = (h, name) => { const a = h.indexOf(`<!-- ${name}: begin -->\n`); const b = h.indexOf(`\n<!-- ${name}: end -->`); return a < 0 || b < a ? '' : h.slice(a + `<!-- ${name}: begin -->\n`.length, b); };
   const dig = (x) => createHash('sha256').update(x, 'utf8').digest('hex').slice(0, 8);
   const judge = (a, h) => { const faults = []; const lines = a.split('\n');
@@ -2445,6 +2448,8 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     for (const t of NEW_ROWS) if (lines.filter((l) => l.startsWith(t)).length !== 1) faults.push(`new row: ${t.slice(5, 45)}`);
     if (!inside(h, qName).split('\n').some((l) => l.startsWith(ANSWER))) faults.push('the history has no full Q145');
     if (!lines.some((l) => l.startsWith(ANSWER) && / Its rule lives in /.test(l))) faults.push('section 11 has no Q145 line in the form');
+    if (!inside(h, qName).split('\n').some((l) => l.startsWith(ANSWER_142))) faults.push('the history has no full Q142');
+    if (!lines.some((l) => l.startsWith(ANSWER_142) && / Its rule lives in /.test(l))) faults.push('section 11 has no Q142 line in the form');
     return faults; };
   const live = judge(audit, hist);
   const flip = (t, name) => { const b = inside(t, name); const at = Math.min(80, b.length - 1); return t.replace(b, b.slice(0, at) + (b[at] === 'x' ? 'y' : 'x') + b.slice(at + 1)); };
@@ -2456,9 +2461,10 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     ['unchanged', back(kName), hist], ['note', audit.replace(' ' + NOTE, ''), hist],
     ...NEW_ROWS.map((t) => ['new row: ' + t.slice(5, 45), audit.replace(rowOf(t) + '\n', ''), hist]),
     ['section 11 has no Q145 line in the form', audit.replace(ANSWER, '- Q145. Answered in pass OG (Mikey: "Keep Leonardo for them"'), hist],
+    ['section 11 has no Q142 line in the form', audit.replace(ANSWER_142, '- Q142. Answered in pass OG (Mikey: "B", on its card, pictures only)'), hist],
   ];
   const plants = PLANTS.map(([want, a, h]) => { const f = judge(a, h); return f.some((x) => x.startsWith(want)) ? '' : `${want}: ${f.join(' | ') || 'no fault'}`; });
-  ok("docs/RULES-AUDIT-HISTORY.md keeps pass OG's two blocks: Q142 and Q145 answered, in full (digest 05202199) and in one line in section 11; and the two section 3 rows and Q141's line pass OG changed at Mikey's word as pass OF left them (digest f0594d28), each changed in place, found by its first 60 characters and carrying its note once; and section 9's row on what pass OG learned, once (a letter edited in each block, a row put back, its note and the new row taken out and Q145's answer changed, planted, caught)",
+  ok("docs/RULES-AUDIT-HISTORY.md keeps pass OG's two blocks: Q142 and Q145 answered, in full (digest 05202199) and in one line in section 11; and the rows and Q141's line pass OG changed at Mikey's word (seven in all) as pass OF left them (digest 31d01248), each changed in place, found by its first 60 characters and carrying its note once; and section 9's row on what pass OG learned, once (a letter edited in each block, a row put back, its note and the new row taken out and Q142's and Q145's answers changed, planted, caught)",
     live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live: live.slice(0, 6), plants: plants.filter(Boolean) })); }
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exitCode = failed ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (CLAUDE.md, 2026-09-23)

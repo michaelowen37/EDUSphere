@@ -306,26 +306,63 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
     // and a prompt whose row uploads references opens by naming the person each one shows, in the order listed, as Google's guide
     // asks ("assign a distinct name to each character or object in your prompt"), a Wonder portrait aside, whose prompt opens on
     // its sheet. The custom style is picked where the look comes from it and never on a flat portrait, a coloring page or a map.
+    // The shapes and image counts are written here as numbers, not read from the tool (a test that compares a tool with its own
+    // constant pins nothing; pass OG's Fable read planted 16:9 paintings, square sheets, square maps and four-image paintings, and
+    // the first form of this check passed them all): 4:3 for a story, long-story or lesson painting, 3:2 for a character sheet,
+    // 1:1 for a Wonder portrait and every coloring and letter page, and each map the ratio nearest its box; four images for a
+    // sheet or a coloring page, two for the rest.
+    const SHAPE_BY_KIND = { S: '4:3', CS: '4:3', P: '4:3', C: '3:2', U: '1:1', D: '1:1', L: '1:1', G: '1:1' };
+    const MAP_SHAPES = { M1: '3:2', M2: '1:1', M3: '3:2', M4: '5:4', M5: '5:4', M6: '5:4', M7: '5:4' };
+    const IMAGES_BY_KIND = { S: 2, CS: 2, P: 2, M: 2, U: 2, C: 4, D: 4, L: 4, G: 4 };
+    const kindOfSerial = (s) => (/^(CS|[A-Z])\d/.exec(s) || [])[1];
     const promptOf = (l) => l[col('prompt (bans folded in)')]; const settingsOf = (l) => l[col('settings')];
     const shapeOf = (l) => /^(\d+:\d+) \(asked in the prompt\)/.exec(settingsOf(l).split(', ').slice(1).join(', '));
-    const peopleOf = (l) => l[col('references to attach')].split(', ').filter(Boolean).map((x) => x.split(' - ')[0]);
-    const badPlace = lines.filter((l) => !(settingsOf(l).startsWith(`${PAINT_PLACE}, `) && shapeOf(l) && /, 2K, [24] images/.test(settingsOf(l))));
-    const badShape = lines.filter((l) => { const shape = (shapeOf(l) || [])[1]; return !shape || !promptOf(l).endsWith(` ${ratioSentence(shape)}`) || (shape !== ratioFor(l[col('serial')], null) && !/^M\d/.test(l[col('serial')])); });
-    const badNames = lines.filter((l) => { const who = peopleOf(l); const opens = who.length && !/^U\d/.test(l[col('serial')]) ? referenceSentence(l[col('serial')], l[col('references to attach')].split(', ').map((x) => /\((C\d+)\)/.exec(x)[1])) : '';
-      return opens ? !(promptOf(l).startsWith(`${opens} `) && who.every((p) => opens.includes(p))) : /^The attached reference image/.test(promptOf(l)); });
-    const badStyle = lines.filter((l) => { const s = l[col('serial')]; const picks = settingsOf(l).includes(HOUSE_STYLE);
-      return /^[UDLGM]\d/.test(s) ? picks : !picks; });
+    const refsOf = (l) => l[col('references to attach')].split(', ').filter(Boolean);
+    // What a row's naming sentence must be, worked out here from the references column alone (the person before " - ", in order).
+    const namingFor = (l) => { const who = refsOf(l).map((x) => x.split(' - ')[0]); if (!who.length || /^U\d/.test(l[col('serial')])) return '';
+      const keep = 'the face, eye color, skin tone, hair color and build shown';
+      if (who.length === 1) return `The attached reference image shows ${who[0]}, who keeps ${keep} there.`;
+      const list = who.length === 2 ? who.join(' and ') : `${who.slice(0, -1).join(', ')} and ${who[who.length - 1]}`;
+      return `The attached reference images show, in order, ${list}, each keeping ${keep} in their own image.`; };
+    const judge = (rows) => {
+      const place = rows.filter((l) => { const k = kindOfSerial(l[col('serial')]); const n = /, 2K, (\d+) images/.exec(settingsOf(l));
+        return !(settingsOf(l).startsWith(`${PAINT_PLACE}, `) && shapeOf(l) && n && Number(n[1]) === IMAGES_BY_KIND[k]); });
+      const shape = rows.filter((l) => { const s = l[col('serial')]; const want = MAP_SHAPES[s] || SHAPE_BY_KIND[kindOfSerial(s)]; const got = (shapeOf(l) || [])[1];
+        return !want || got !== want || !promptOf(l).endsWith(` ${ratioSentence(want)}`); });
+      const names = rows.filter((l) => { const opens = namingFor(l);
+        return opens ? !promptOf(l).startsWith(`${opens} `) : /^The attached reference image/.test(promptOf(l)); });
+      const style = rows.filter((l) => { const picks = settingsOf(l).includes(HOUSE_STYLE); return /^[UDLGM]\d/.test(l[col('serial')]) ? picks : !picks; });
+      return { place, shape, names, style }; };
+    const faults = judge(lines); const countOf = (f) => f.place.length + f.shape.length + f.names.length + f.style.length;
+    // Plants, each one row changed in a copy and judged by the same judge as the live rows: a painting at 16:9, a character sheet
+    // square, a map square, a painting at four images, a row with references and no naming sentence, its references named in
+    // reverse, the house style on a coloring page; and two levels given one coloring style.
+    const firstOf = (re) => lines.find((l) => re.test(l[col('serial')]));
+    const twoRefRow = lines.find((l) => refsOf(l).length >= 2 && !/^U\d/.test(l[col('serial')]));
+    const swap = (l, i, v) => { const c = l.slice(); c[col(i)] = v; return c; };
+    const reshape = (l, from, to) => swap(swap(l, 'settings', settingsOf(l).replace(`${from} (asked in the prompt)`, `${to} (asked in the prompt)`)), 'prompt (bans folded in)', promptOf(l).replace(` ${ratioSentence(from)}`, ` ${ratioSentence(to)}`));
+    const plantRows = {
+      'a painting at 16:9': [reshape(firstOf(/^S\d/), '4:3', '16:9'), 'shape'],
+      'a character sheet square': [reshape(firstOf(/^C\d/), '3:2', '1:1'), 'shape'],
+      'a map square': [reshape(firstOf(/^M1$/), '3:2', '1:1'), 'shape'],
+      'a painting at four images': [swap(firstOf(/^S\d/), 'settings', settingsOf(firstOf(/^S\d/)).replace(', 2 images', ', 4 images')), 'place'],
+      'no naming sentence': [swap(twoRefRow, 'prompt (bans folded in)', promptOf(twoRefRow).slice(namingFor(twoRefRow).length + 1)), 'names'],
+      'references named in reverse': [swap(twoRefRow, 'references to attach', refsOf(twoRefRow).slice().reverse().join(', ')), 'names'],
+      'the house style on a coloring page': [swap(firstOf(/^D\d/), 'settings', `${settingsOf(firstOf(/^D\d/))}; ${HOUSE_STYLE}`), 'style'] };
+    const caught = Object.entries(plantRows).map(([what, [row, kind]]) => [what, judge([row])[kind].length === 1]);
+    const stylesApart = (m) => new Set(Object.values(m)).size === Object.keys(m).length;
+    caught.push(['two levels sharing a style', !stylesApart({ ...COLORING_STYLES, PK4: COLORING_STYLES.PK3 })]);
     // A coloring page whose trial failed goes to the paintings' model in the Gemini app, square, with no custom style.
     const wasTrial = { ...COLORING_TRIAL }; COLORING_TRIAL.pages = 'failed'; const failedPage = settingsFor('D40'); Object.assign(COLORING_TRIAL, wasTrial);
     const twoNamed = referenceSentence('S1', ['C14', 'C1']); const oneNamed = referenceSentence('S1', ['C7']);
-    ok(`every row says where it is painted (all ${lines.length} in the ${PAINT_PLACE}), every prompt ends by asking for its shape, every row that uploads references opens by naming each person in order, and the custom style ${HOUSE_STYLE} is picked only where the look comes from it (pass OG)`,
-      badPlace.length === 0 && badShape.length === 0 && badNames.length === 0 && badStyle.length === 0
+    ok(`every row says where it is painted (all ${lines.length} in the ${PAINT_PLACE}), with the shape and the number of images its kind takes, written here as numbers; every prompt ends by asking for that shape; every row that uploads references opens by naming each person in the references column's order; and the custom style ${HOUSE_STYLE} is picked only where the look comes from it (pass OG; ${caught.length} plants, each caught: ${caught.map(([w]) => w).join(', ')})`,
+      countOf(faults) === 0 && caught.every(([, c]) => c) && stylesApart(COLORING_STYLES)
       && twoNamed === 'The attached reference images show, in order, Georgette and Mike, each keeping the face, eye color, skin tone, hair color and build shown in their own image.'
       && oneNamed.startsWith('The attached reference image shows Savanah, ') && referenceSentence('U5', ['C2']) === '' && referenceSentence('S1', []) === ''
       && ratioSentence('4:3') === 'The image is 4:3, in landscape.' && ratioSentence('2:3') === 'The image is 2:3, in portrait.' && ratioSentence('1:1') === 'The image is square, 1:1.'
       && failedPage.startsWith(`${PAINT_PLACE}, 1:1 (asked in the prompt), 2K, 4 images`) && !failedPage.includes(HOUSE_STYLE) && COLORING_TRIAL.pages === wasTrial.pages
       && [twoNamed, oneNamed, ratioSentence('4:3'), ratioSentence('1:1')].every((t) => saysNot(t) === null) && personOf('C2') === 'Mike',
-      JSON.stringify({ place: badPlace.slice(0, 3).map((l) => l[col('serial')]), shape: badShape.slice(0, 3).map((l) => l[col('serial')]), names: badNames.slice(0, 3).map((l) => l[col('serial')]), style: badStyle.slice(0, 3).map((l) => l[col('serial')]) })); }
+      JSON.stringify({ place: faults.place.slice(0, 3).map((l) => l[col('serial')]), shape: faults.shape.slice(0, 3).map((l) => l[col('serial')]), names: faults.names.slice(0, 3).map((l) => l[col('serial')]), style: faults.style.slice(0, 3).map((l) => l[col('serial')]), missed: caught.filter(([, c]) => !c).map(([w]) => w) })); }
   // Scene words (Mikey's answer to Q42, pass ML: "relax it for scene words only, from grade 3 up."): a row may show words only
   // when its bans say SCENE_WORDS_BAN, and then only in a story scene, a long story's scene or a lesson painting for grade 3 or
   // older; its prompt quotes one or two short words or phrases (letters, spaces and apostrophes, under 26 characters, never a

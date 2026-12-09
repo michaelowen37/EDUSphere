@@ -29,5 +29,5 @@ Flashbacks and memories (Mikey, pass MG, Q3: "yes, it's good and your someth mor
 ## Adding a story
 
 1. Add an entry to `STORIES` in `src/stories.mjs`: `title`, `art` (the next free S serial), `cast` (core names only), `alt` (one sentence describing the picture), `words` (3 to 6 paragraphs).
-2. Add its row to `docs/ART-REQUESTS.md` with a prompt in the Leonardo template and the character sheet it should reference.
+2. Add its row to `docs/ART-REQUESTS.md` with a prompt in the house template (docs/LEONARDO-BRIEF.md) and the character sheet it should reference.
 3. `node tests/stories.test.mjs` checks the module exists, the limits, the serial, and the cast names.

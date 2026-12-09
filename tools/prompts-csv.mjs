@@ -282,9 +282,10 @@ export const referenceLabel = (sheet) => (REFERENCE_NAMES[sheet] ? `${REFERENCE_
 // the brief's rule 2 keeps it.
 // In plain terms, the Gemini app has no panel of switches like Leonardo's, so a row's settings say only what is chosen there,
 // in Google's own words (docs/LEONARDO-BRIEF.md, The model and its settings, gives each source): the shape, which is asked for
-// in the prompt's last sentence (ratioSentence, below), the one way Google documents ("Prompt for your desired aspect ratio
-// (like 4:3, 1:1, or 9:16)"), and named in the settings too so the painter can check it; the size, 2K, the largest the model
-// paints before upscaling ("Look for the in-product resolution dropdowns to upscale to 2K or 4K."); how many images to ask
+// in the prompt's last sentence (ratioSentence, below), as Google's prompt guide for its image models says ("Prompt for your
+// desired aspect ratio (like 4:3, 1:1, or 9:16)"), and named in the settings too so the painter can check it; the size, 2K,
+// the largest the model paints before upscaling (1K and 2K native, 4K and 8K upscaled, by Google's post on the model as pass
+// OG's research agent and Fable read read it); how many images to ask
 // for, since "You can create up to four images at once" (10 on AI Pro and Ultra); the references to upload, in the spreadsheet's
 // order; and the custom style, HOUSE_STYLE, which the app builds from a few reference images ("Create your custom style.") and
 // calls by its @ name ("Then @mention it using tags like @stylename or @mybrand"), in place of Leonardo's approved painting

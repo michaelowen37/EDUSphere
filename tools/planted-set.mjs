@@ -75,7 +75,7 @@ export function gitignoreGaps(text) {
 }
 
 // The histories a reader of these briefs does not need, which quote content word for word, and the built page, which holds every
-// item as it stood. Each becomes one line in the copy. No test the copy must pass reads them (only the docs sync test reads the
+// item as it stood, with its code file (app.js, since 2026-12-09). Each becomes one line in the copy. No test the copy must pass reads them (only the docs sync test reads the
 // histories, and it is not run on the copy; no light test and not the rules test reads index.html).
 export const STUBS = {
   'docs/DECISIONS.md': '# Decisions\n\nThe pass history is kept in the main project and is not part of this copy.\n',
@@ -83,6 +83,7 @@ export const STUBS = {
   'docs/NEW-CHAT-HISTORY.md': '# NEW-CHAT history\n\nThe history of NEW-CHAT.md is kept in the main project and is not part of this copy.\n',
   'docs/RULES-AUDIT-HISTORY.md': '# Rules audit history\n\nThe history of RULES-AUDIT.md is kept in the main project and is not part of this copy.\n',
   'index.html': '<!-- The page is not built in this copy. Build it from the source with bash build.sh. -->\n',
+  'app.js': '// The page\'s code is not built in this copy (since 2026-12-09 a file of its own beside the page). Build it with bash build.sh.\n',
 };
 
 // The generated docs, each rewritten from the planted source by the tool that writes it (the Run line in each tool's header), so a

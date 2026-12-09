@@ -242,9 +242,13 @@ page to nothing newer than these versions read (tests/e2e/too-old.mjs).
 
 ## Running it
 
-**To use it:** open `index.html`. That one file is the whole product, with React
-inside it, so it works from GitHub Pages, from a school's own web server, from a USB
-stick, or double-clicked from a folder on a laptop. Nothing is fetched from anywhere.
+**To use it:** open `index.html`. The page and its code file beside it, `app.js`,
+are the whole product, with React inside the code file, so the two work from GitHub
+Pages, from a school's own web server, from a USB stick, or double-clicked from a folder
+on a laptop, as long as they stay side by side. Nothing is fetched from anywhere else.
+Since December 9, 2026 the code is a file of its own: a browser compiles it while it
+downloads and keeps it compiled between visits, which a page with its code inside cannot
+do, and the offline helper saves both files on the first visit.
 
 **To publish it:** push this repository to GitHub, turn on GitHub Pages for the main
 branch in the repository settings, and the app is live at

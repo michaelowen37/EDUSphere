@@ -92,7 +92,7 @@ The Wise Human (formerly EduSphere), by iECHO, LLC, tagline "Where Knowledge Mee
 
 Since pass MM, Mikey's words: "We don't need to lean too heavily in the 2 hour learning part of the vision; depth, quality of learning and student experience matter more." The two hours stay the bet, but a change is judged first by what it does for depth, the quality of the learning and the student's experience; time saved is a gain only when none of those pays for it.
 
-- Audience: homeschool families and microschools, Texas first, through the Texas Education Freedom Accounts vendor plan (docs/TEFA-PLAN.md).
+- Audience: homeschool families and microschools, and since December 9, 2026 families who use the app alongside public school, after school, on weekends and over the summer (Mikey: "I also want to expand our product to be relevant for those who just want supplemental material alongside their public education rather than confining to only microschools and homeschooling."), with no live teacher and no link to the child's school teacher, both of which he accepts. Texas first, through the Texas Education Freedom Accounts vendor plan (docs/TEFA-PLAN.md), which a child enrolled full time in a Texas public school cannot use, so those families buy directly. docs/COMPETITORS.md compares the app with Imagine Math (EARMARKS L46).
 - The moat is depth: every subject strand from kindergarten to grade 12 and college, standards alignment checked against published texts, a recurring cast that grows up with the learner, Wonder questions, a new game for every course, large question banks and an offline, private design. A few lessons are easy to copy; the whole connected system is not.
 
 ## Roles

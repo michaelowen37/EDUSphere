@@ -8,7 +8,7 @@ OG: picture ledger on Nano Banana 3 in the Gemini app; first thread pass
   - Both spreadsheets written again: 5,553 rows, all Nano Banana 3; the early file 2,157 rows and 5,074 images. No prompt's words changed but the two new sentences.
 - docs/LEONARDO-BRIEF.md: The model and its settings, new (the shape, 2K, images at once, references, custom styles, privacy, the visible mark and the app's Media Watermark switch, ownership, other places to paint), the coloring trial rewritten, A22's first sentence to delete where a sheet is left off.
 - tests/ledger.test.mjs: every row's place, shape, image count, naming sentence and style, with the numbers and names written in the test and eight planted mistakes in it.
-- Questions: Q142, Q145 and Q146 answered (the first band ends at grade 1, as planned); Q144 asked and withdrawn (the Gemini app's switch for the visible sparkle); Q143 (how a pass reaches Mikey) open.
+- Questions: Q142, Q145 and Q146 answered (the first band ends at grade 1, as planned); Q143 answered (a pass now comes as a pull request, no zip); Q144 asked and withdrawn (the Gemini app's switch for the visible sparkle). None open.
 - Threads: tools/session-check.mjs works out the module link from where the repository is; NEW-CHAT says how a thread starts, pushes at milestones, and the two scheduled tasks (Sundays at 4:15 PM Central and every six hours) that keep the work moving.
 - Reads: one Fable read (13 must fixes, among them the watermark switch, a privacy quote put back, the test pinning numbers) and the short final read (10 must fixes, among them Q146 and the pinned names), each fixed.
 - check.sh: CHECK_SH_OG

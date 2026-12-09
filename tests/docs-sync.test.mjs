@@ -2417,7 +2417,8 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   ok("docs/RULES-AUDIT-HISTORY.md keeps pass OF's two blocks: Q140 and Q141 answered, in full as each was asked (digest 13e3d860) and in one line in section 11; and the six lines pass OF corrected under Mikey's answer to Q85 as pass OE left them (digest 9f10ad30), each changed in place, found by its first 60 characters and carrying its note once, the Q85 row naming them; and the pass's three new rows, each once (a letter edited in each block, a row put back, its note, the naming and each new row taken out and Q140's answer changed, planted, caught)",
     live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live: live.slice(0, 6), plants: plants.filter(Boolean) })); }
 // Pass OG's records (the lead): Mikey's answers to Q142 (on its card, "A", the pictures alone) and Q145 (on its card, "Gemini too,
-// trial first"), each in one line in section 11 and in full in docs/RULES-AUDIT-HISTORY.md's pass OG block for answered questions;
+// trial first"), and later Q146 and Q143 (on its card, "Pull request on GitHub"), each in one line in section 11 and in full in
+// docs/RULES-AUDIT-HISTORY.md's pass OG block for answered questions;
 // two section 5 rows (the prompts and the coloring trial), Q141's line, after the pass's Fable read section 2's line on Let's
 // Color, section 5's row on the art ledger in two builds, section 8's row on licensing and section 10's step on the
 // illustrations, and after its short final read Q140's line, changed at his word (his answers to Q141, Q142 and Q145),
@@ -2431,9 +2432,10 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   const kName = "RULES-AUDIT rows as pass OF left them, before pass OG changed them at Mikey's word, word for word";
   const NOTE = "Changed in pass OG at Mikey's word (his answers to Q141, Q142 and Q145), its pass OF words in docs/RULES-AUDIT-HISTORY.md's pass OG block.";
   const NEW_ROWS = ["| **What pass OG learned (Claude's, from the move to Nano Banana 3 and the first thread):**"];
-  const DIGESTS = { [qName]: '9655bf83', [kName]: '16afde7d' };
+  const DIGESTS = { [qName]: '2ab2c0f7', [kName]: '16afde7d' };
   const ANSWER = '- Q145. Answered in pass OG (Mikey: "Gemini too, trial first", on its card)';
   const ANSWER_142 = '- Q142. Answered in pass OG (Mikey: "A", on its card, pictures only)';
+  const ANSWER_143 = '- Q143. Answered in pass OG (Mikey: "Pull request on GitHub", on its card)';
   const inside = (h, name) => { const a = h.indexOf(`<!-- ${name}: begin -->\n`); const b = h.indexOf(`\n<!-- ${name}: end -->`); return a < 0 || b < a ? '' : h.slice(a + `<!-- ${name}: begin -->\n`.length, b); };
   const dig = (x) => createHash('sha256').update(x, 'utf8').digest('hex').slice(0, 8);
   const judge = (a, h) => { const faults = []; const lines = a.split('\n');
@@ -2450,6 +2452,8 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     if (!lines.some((l) => l.startsWith(ANSWER) && / Its rule lives in /.test(l))) faults.push('section 11 has no Q145 line in the form');
     if (!inside(h, qName).split('\n').some((l) => l.startsWith(ANSWER_142))) faults.push('the history has no full Q142');
     if (!lines.some((l) => l.startsWith(ANSWER_142) && / Its rule lives in /.test(l))) faults.push('section 11 has no Q142 line in the form');
+    if (!inside(h, qName).split('\n').some((l) => l.startsWith(ANSWER_143))) faults.push('the history has no full Q143');
+    if (!lines.some((l) => l.startsWith(ANSWER_143) && / Its rule lives in /.test(l))) faults.push('section 11 has no Q143 line in the form');
     return faults; };
   const live = judge(audit, hist);
   const flip = (t, name) => { const b = inside(t, name); const at = Math.min(80, b.length - 1); return t.replace(b, b.slice(0, at) + (b[at] === 'x' ? 'y' : 'x') + b.slice(at + 1)); };
@@ -2462,9 +2466,10 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     ...NEW_ROWS.map((t) => ['new row: ' + t.slice(5, 45), audit.replace(rowOf(t) + '\n', ''), hist]),
     ['section 11 has no Q145 line in the form', audit.replace(ANSWER, '- Q145. Answered in pass OG (Mikey: "Keep Leonardo for them"'), hist],
     ['section 11 has no Q142 line in the form', audit.replace(ANSWER_142, '- Q142. Answered in pass OG (Mikey: "B", on its card, pictures only)'), hist],
+    ['section 11 has no Q143 line in the form', audit.replace(ANSWER_143, '- Q143. Open since pass OG (Mikey: "Pull request on GitHub", on its card)'), hist],
   ];
   const plants = PLANTS.map(([want, a, h]) => { const f = judge(a, h); return f.some((x) => x.startsWith(want)) ? '' : `${want}: ${f.join(' | ') || 'no fault'}`; });
-  ok("docs/RULES-AUDIT-HISTORY.md keeps pass OG's two blocks: Q142, Q145 and Q146 answered, in full (digest 9655bf83) and in one line in section 11; and the rows and Q141's line pass OG changed at Mikey's word (eight in all) as pass OF left them (digest 16afde7d), each changed in place, found by its first 60 characters and carrying its note once; and section 9's row on what pass OG learned, once (a letter edited in each block, a row put back, its note and the new row taken out and Q142's and Q145's answers changed, planted, caught)",
+  ok("docs/RULES-AUDIT-HISTORY.md keeps pass OG's two blocks: Q142, Q143, Q145 and Q146 answered, in full (digest 2ab2c0f7) and in one line in section 11; and the rows and Q141's line pass OG changed at Mikey's word (eight in all) as pass OF left them (digest 16afde7d), each changed in place, found by its first 60 characters and carrying its note once; and section 9's row on what pass OG learned, once (a letter edited in each block, a row put back, its note and the new row taken out and Q142's, Q143's and Q145's answers changed, planted, caught)",
     live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live: live.slice(0, 6), plants: plants.filter(Boolean) })); }
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exitCode = failed ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (CLAUDE.md, 2026-09-23)

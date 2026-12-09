@@ -1,6 +1,10 @@
 // tools/session-check.mjs: what a new chat checks first about its own session (pass OF, at Mikey's answer to Q140 and his question of
 // December 8, 2026, "Can you make it to where you start reading .claude/settings.json").
 //
+// Since pass OG the passes run in the Project's threads, which read .claude/settings.json no more than a chat did (the docs' "What
+// threads pick up from your repositories"), and whose repository sits in /home/user rather than /home/claude, so the module link is
+// worked out from where the repository is, and the fix line names the folder npm installs into.
+//
 // In plain terms: a chat inside the claude.ai Project does not read the project's .claude/settings.json (no hooks, no advisor, no env;
 // the docs' "What threads pick up from your repositories", and a probe hook that never fired in pass OF), and the cache lifetimes Mikey
 // sets come only from the session's cloud environment. So the chat's lead runs this once at its start: it prints the two cache-lifetime
@@ -12,11 +16,13 @@
 
 import { existsSync, readFileSync, lstatSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 
 // The variables Claude Code reads for the two caches (code.claude.com's prompt caching page, read December 8, 2026).
 export const CACHE_VARIABLES = ['CLAUDE_CODE_PROMPT_CACHE_TTL', 'CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL'];
-// The module link NEW-CHAT asks for in every new container (check.sh's render smoke test needs React DOM through it).
-export const MODULE_LINK = '/home/claude/node_modules';
+// The module link NEW-CHAT asks for in every new container (check.sh's render smoke test needs React DOM through it): the folder
+// node_modules beside the repository's own folder (/home/claude/node_modules in the old chats, /home/user/node_modules in a thread).
+export const MODULE_LINK = resolve(fileURLToPath(new URL('..', import.meta.url)), '..', 'node_modules');
 
 // Reads the session's facts from an environment and a settings file's text, taken as arguments so a later test can hand in made ones (none does yet;
 // the short final read of pass OF found none, and the tool is run by hand at a new chat's start, NEW-CHAT step 4).
@@ -34,8 +40,8 @@ export function sessionLines(f) {
   const out = [];
   for (const k of CACHE_VARIABLES) out.push(`${k}: ${f.cache[k] ? f.cache[k] : 'not set in this session'}`);
   out.push(`effort: ${f.effort || 'not given'}`);
-  out.push(`module link ${MODULE_LINK}: ${f.link ? 'there' : 'missing (ln -sfn /home/claude/.npm-global/lib/node_modules /home/claude/node_modules)'}`);
-  if (f.advisor) out.push(`.claude/settings.json names advisor "${f.advisor}", which a chat in the Project does not read (no advisor tool here)`);
+  out.push(`module link ${MODULE_LINK}: ${f.link ? 'there' : `missing (npm install -g react@19.2.8 react-dom@19.2.8, the React index.html bundles, then ln -sfn "$(npm root -g)" ${MODULE_LINK})`}`);
+  if (f.advisor) out.push(`.claude/settings.json names advisor "${f.advisor}", which a chat or a thread in the Project does not read (no advisor tool here)`);
   for (const h of f.hooks) out.push(`run by hand (${h.event} hook): ${h.command}`);
   return out;
 }

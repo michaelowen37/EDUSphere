@@ -107,12 +107,13 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   const strays = lines.filter((l, i) => (i <= at || i >= end) && TRY_ROW.test(l));
   ok('the Images to try section holds only Try rows, and no Try row sits anywhere else', at > 0 && inside.length >= 1 && inside.every((l) => TRY_ROW.test(l)) && strays.length === 0, inside.filter((l) => !TRY_ROW.test(l)).map((l) => l.slice(0, 12)).join(','));
 }
-// Nano Banana 2 takes no negative prompt (pass MC, Mikey: "Yeah, let's fold into the prompt."), so the spreadsheet a Leonardo
-// session pastes from carries each row's bans as closing sentences of its prompt. Every ban the ledger uses has its sentence,
+// Nano Banana 2 takes no negative prompt (pass MC, Mikey: "Yeah, let's fold into the prompt."), and Google documents none for
+// Nano Banana 3, painted in the Gemini app since pass OG, so the spreadsheet a session pastes from carries each row's bans as
+// closing sentences of its prompt. Every ban the ledger uses has its sentence,
 // each said the way Google's guide for the model advises (what the picture is, never what it is not), the character-sheet note
 // moves to its own column, and docs/LEONARDO-PROMPTS.csv is what the tool writes today.
 {
-  const { foldPrompt, ledgerRows, csvText, hasPerson, replanSerials, saysNot, REFERENCE_NAMES, CAST_ORDER, MODEL, modelFor, COLORING_MODEL, COLORING_TRIAL, TRIAL_PAGES, TRIAL_GROUP, coloringKind, onLucid, gradeOfWhere, sceneWords, SCENE_WORDS_BAN, SCENE_WORDS_FROM } = await import('../tools/prompts-csv.mjs');
+  const { foldPrompt, ledgerRows, csvText, hasPerson, replanSerials, saysNot, REFERENCE_NAMES, CAST_ORDER, MODEL, PAINT_PLACE, HOUSE_STYLE, ratioFor, ratioSentence, referenceSentence, personOf, settingsFor, modelFor, COLORING_STYLES, COLORING_TRIAL, TRIAL_PAGES, TRIAL_GROUP, coloringKind, inColoringSet, gradeOfWhere, sceneWords, SCENE_WORDS_BAN, SCENE_WORDS_FROM } = await import('../tools/prompts-csv.mjs');
   const { GRADES } = await import('../src/logic.mjs');
   const earmarks = readFileSync('docs/EARMARKS.md', 'utf8');
   const all = ledgerRows(ledger); const unknown = new Set(); const noteLeft = []; const sheetsLost = []; const unwritten = []; const negative = [];
@@ -221,9 +222,9 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
     };
     const one = order(1); const two = order(2);
     const label = (g) => ({ PK3: 'Pre-K 3', PK4: 'Pre-K 4', K: 'Kindergarten', 1: 'Grade 1' }[g]);
-    ok('the spreadsheet runs in two builds, build 1 (pre-K 3 to grade 1, with every character reference) and then build 2 (grade 2 and up), each in Mikey\'s painting order: in build 1 the coloring trial first while it waits, then each person\'s references and their pictures, person by person, then two or more of the cast, then by grade from pre-K 3 to grade 1, then the coloring pages on Lucid Origin; in build 2 the same from grade 2, its last grade group the maps; numbered from 1 through both, each group once in its build (pass NJ)',
+    ok('the spreadsheet runs in two builds, build 1 (pre-K 3 to grade 1, with every character reference) and then build 2 (grade 2 and up), each in Mikey\'s painting order: in build 1 the coloring trial first while it waits, then each person\'s references and their pictures, person by person, then two or more of the cast, then by grade from pre-K 3 to grade 1, then the coloring pages, level by level; in build 2 the same from grade 2, its last grade group the maps; numbered from 1 through both, each group once in its build (pass NJ)',
       head[1] === 'build' && builds.join('|') === `${BUILDS[1]}|${BUILDS[2]}` && lines.every((l, k) => Number(l[col('order')]) === k + 1)
-      && [one, two].every((o) => o.groups.length === new Set(o.groups).size && o.middle.slice(0, o.castGroups.length).join() === o.castGroups.join() && (!moved || /on Lucid Origin, painted last/.test(o.colorGroup)))
+      && [one, two].every((o) => o.groups.length === new Set(o.groups).size && o.middle.slice(0, o.castGroups.length).join() === o.castGroups.join() && (!moved || /, painted last, level by level in each level's coloring style/.test(o.colorGroup)))
       && one.castGroups[0] === 'Mike: references' && one.gradeGroups.join('|') === EARLY_GRADES.map(label).join('|') && (!waiting || one.trialGroup === TRIAL_GROUP)
       && two.castGroups.every((g) => !/: references$/.test(g)) && two.gradeGroups[0] === 'Grade 2' && two.gradeGroups[two.gradeGroups.length - 1].startsWith('No grade') && !two.groups.includes(TRIAL_GROUP),
       `${one.groups.join(' | ')} || ${two.groups.join(' | ')}`);
@@ -253,7 +254,7 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
         JSON.stringify({ notIn1, byLevel, earlyLessons })); }
     // Since round one's code read the group of pictures with no grade names only what is in it, build by build: the Wonder portraits sit
     // in their persons' groups, build 2's group is the maps, and build 1's holds the Let's Color pages only if their trial fails (until
-    // then they are painted last on Lucid Origin). A name that names the portraits, as pass NI's did, planted, is caught.
+    // then they are painted last, in the coloring set). A name that names the portraits, as pass NI's did, planted, is caught.
     { const pc = await import('../tools/prompts-csv.mjs');
       const kindOf = (serial) => (/^M\d/.test(serial) ? 'maps' : /^U\d/.test(serial) ? 'Wonder portraits' : /^D\d/.test(serial) ? "Let's Color drawing pages" : /^L\d/.test(serial) ? 'letter pages' : /^G\d/.test(serial) ? 'the star' : 'other');
       const namesWhatItHolds = (name, serials) => { const named = (name.split('No grade: ')[1] || '').split(/, and |, | and /).filter(Boolean); const held = [...new Set(serials.map(kindOf))]; return named.length === held.length && held.every((k) => named.includes(k)); };
@@ -266,31 +267,65 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
         && pc.noGradeGroupName(1) === 'No grade' && ifFailed === "No grade: Let's Color drawing pages, letter pages and the star" && !/portrait/i.test(groups[0] + ifFailed)
         && !namesWhatItHolds('No grade: Wonder portraits and maps', noGrade.map((l) => l[col('serial')])),
         JSON.stringify({ groups, ifFailed, serials: noGrade.map((l) => l[col('serial')]) })); }
-    const names = Object.values(REFERENCE_NAMES); const inColorGroup = (l) => moved && /on Lucid Origin, painted last/.test(l[col('group')]);   // the Lucid groups of both builds (pass NJ)
-    // Every row names its model: Nano Banana 2.1 for every painting, reference and map, and for a coloring page the model its
-    // kind's trial gives it (Lucid Origin, said with its fallback while the trial waits); the trial's rows name one model each.
+    const names = Object.values(REFERENCE_NAMES); const inColorGroup = (l) => moved && /, painted last, level by level in each level's coloring style/.test(l[col('group')]);   // the coloring groups of both builds (pass NJ; on Lucid Origin until pass OG)
+    // Every row names its model: Nano Banana 3 for every painting, reference and map (Nano Banana 2.1 in Leonardo until pass OG),
+    // and since Mikey's answer to Q145 (pass OG) for every coloring and letter page too, where from pass ML to pass OF a coloring
+    // page named Lucid Origin, said with its fallback while the trial waited.
     const trialLines = lines.filter((l) => l[col('group')] === TRIAL_GROUP);
-    ok('every row names its model and its settings: Nano Banana 2.1 for every painting, reference and map, and for a coloring page the model its trial gives it; every character sheet has a reference name of its own, and a picture names each reference it needs',
-      MODEL === 'Nano Banana 2.1' && COLORING_MODEL === 'Lucid Origin' && lines.every((l) => l[col('settings')].length > 20) && sheetsListed.every((s) => REFERENCE_NAMES[s]) && new Set(names).size === names.length
-      && lines.filter((l) => l[col('group')] !== TRIAL_GROUP).every((l) => l[col('model')] === modelFor(l[col('serial')]) && (coloringKind(l[col('serial')]) || l[col('model')] === MODEL))
-      && lines.filter((l) => coloringKind(l[col('serial')]) && l[col('group')] !== TRIAL_GROUP).every((l) => inColorGroup(l) === onLucid(l[col('serial')]) && /Lucid Origin/.test(l[col('model')]) === onLucid(l[col('serial')]))
+    ok('every row names its model and its settings: Nano Banana 3 for every picture, coloring pages too since Q145; every character sheet has a reference name of its own, and a picture names each reference it needs',
+      MODEL === 'Nano Banana 3' && lines.every((l) => l[col('settings')].length > 20) && sheetsListed.every((s) => REFERENCE_NAMES[s]) && new Set(names).size === names.length
+      && lines.every((l) => l[col('model')] === modelFor(l[col('serial')]) && l[col('model')] === MODEL)
+      && lines.filter((l) => coloringKind(l[col('serial')]) && l[col('group')] !== TRIAL_GROUP).every((l) => inColorGroup(l) === inColoringSet(l[col('serial')]))
       && lines.filter((l) => l[col('references to attach')]).every((l) => l[col('references to attach')].split(', ').every((x) => /^[A-Z][a-z]+ - \d \(C\d+\)$/.test(x))), names.join(', '));
-    // The trial (Q44): five pages, one each of pre-K 3, pre-K 4, kindergarten and grade 2 and one letter page, each painted on
-    // Nano Banana 2.1 and then on Lucid Origin with no reference, and none of them listed again later while the trial waits.
+    // The trial (Q44, and Q145 since pass OG): five pages, one each of pre-K 3, pre-K 4, kindergarten and grade 2 and one letter
+    // page, each painted once on Nano Banana 3 with no reference and no style, then saved as its level's coloring style, and none of
+    // them listed again later while the trial waits (until pass OG each was listed twice, on Nano Banana 2.1 and on Lucid Origin).
     const trialSerials = TRIAL_PAGES.filter((s) => COLORING_TRIAL[coloringKind(s)] === 'waiting');
-    ok('the coloring trial lists each of its five pages twice, on Nano Banana 2.1 and then on Lucid Origin, with no reference, and not again later while it waits (Q44)',
+    ok('the coloring trial lists each of its five pages once, on Nano Banana 3 with no reference, each saved as its level\'s coloring style once approved, and not again later while it waits (Q44, Q145)',
       TRIAL_PAGES.length === 5 && TRIAL_PAGES.every((s) => coloringKind(s)) && TRIAL_PAGES.some((s) => coloringKind(s) === 'letters')
-      && trialLines.length === 2 * trialSerials.length && trialSerials.every((s, i) => trialLines[2 * i][col('serial')] === s && trialLines[2 * i + 1][col('serial')] === s && trialLines[2 * i][col('model')] === MODEL && trialLines[2 * i + 1][col('model')] === COLORING_MODEL)
-      && trialLines.every((l) => /no reference, so the two models are compared on the words alone/.test(l[col('settings')]) && l[col('status')] === 'Trial')
+      && trialLines.length === trialSerials.length && trialSerials.every((s, i) => trialLines[i][col('serial')] === s && trialLines[i][col('model')] === MODEL)
+      && trialLines.every((l) => /no custom style; no reference, so the page is judged on its words alone, and once approved it is saved as the custom style @/.test(l[col('settings')]) && l[col('status')] === 'Trial')
+      && new Set(trialLines.map((l) => /saved as the custom style (@\w+)$/.exec(l[col('settings')])[1])).size === trialLines.length
       && lines.filter((l) => trialSerials.includes(l[col('serial')])).length === trialLines.length,
       trialLines.map((l) => `${l[col('serial')]}:${l[col('model')]}`).join(','));
-    // A coloring page on Lucid Origin attaches its level's approved trial page as a Style Reference, so a level's outlines stay alike.
-    ok('every coloring page on Lucid Origin attaches its level\'s approved page as a Style Reference (Q44)',
-      lines.filter(inColorGroup).every((l) => /as a Style Reference at Mid/.test(l[col('settings')])) && (!moved || lines.filter(inColorGroup).length >= 25),
+    // A coloring page picks its level's coloring style, saved from the level's approved trial page, so a level's outlines stay alike
+    // (a Style Reference on Lucid Origin until pass OG); the trial row of each level names the same style.
+    const styleOfTrial = Object.fromEntries(trialLines.map((l) => [/saved as the custom style (@\w+)$/.exec(l[col('settings')])[1], l[col('serial')]]));
+    ok('every coloring page picks its level\'s coloring style, one style a level, each a trial page\'s where its level has one (Q44, Q145)',
+      lines.filter(inColorGroup).every((l) => { const m = /the custom style (@\w+), saved from (the approved (\w+)|.+ first approved pages), so the outlines of a level stay alike$/.exec(l[col('settings')]);
+        return m && Object.values(COLORING_STYLES).includes(m[1]) && (!m[3] || styleOfTrial[m[1]] === m[3] || !waiting) && !l[col('settings')].includes(HOUSE_STYLE); })
+      && new Set(Object.values(COLORING_STYLES)).size === Object.keys(COLORING_STYLES).length && (!moved || lines.filter(inColorGroup).length >= 25),
       String(lines.filter(inColorGroup).length));
-    // Leonardo's page for Lucid Origin takes a prompt of up to 2,000 characters, so every coloring page's folded prompt fits it.
+    // Leonardo's page for Lucid Origin took a prompt of up to 2,000 characters; since pass OG the pages are on Nano Banana 3, and the
+    // 2,000 characters stay a ceiling, since a page's prompt should stay short and plain.
     const long = lines.filter((l) => coloringKind(l[col('serial')]) && l[col('prompt (bans folded in)')].length >= 2000).map((l) => l[col('serial')]);
-    ok('every coloring page\'s folded prompt fits Lucid Origin\'s 2,000 characters (Q44)', long.length === 0 && lines.some((l) => coloringKind(l[col('serial')])), long.join(',')); }
+    ok('every coloring page\'s folded prompt stays under 2,000 characters (Lucid Origin\'s limit until pass OG, kept as a ceiling)', long.length === 0 && lines.some((l) => coloringKind(l[col('serial')])), long.join(','));
+    // Since pass OG (Nano Banana 3 in the Gemini app, Mikey's answers to Q141 and Q142): a row painted there says so first in its
+    // settings, with the shape it is asked at, 2K and how many images (since Q145 every row, coloring pages too);
+    // every prompt ends by asking for its shape in words, the one way Google documents ("Prompt for your desired aspect ratio"),
+    // and a prompt whose row uploads references opens by naming the person each one shows, in the order listed, as Google's guide
+    // asks ("assign a distinct name to each character or object in your prompt"), a Wonder portrait aside, whose prompt opens on
+    // its sheet. The custom style is picked where the look comes from it and never on a flat portrait, a coloring page or a map.
+    const promptOf = (l) => l[col('prompt (bans folded in)')]; const settingsOf = (l) => l[col('settings')];
+    const shapeOf = (l) => /^(\d+:\d+) \(asked in the prompt\)/.exec(settingsOf(l).split(', ').slice(1).join(', '));
+    const peopleOf = (l) => l[col('references to attach')].split(', ').filter(Boolean).map((x) => x.split(' - ')[0]);
+    const badPlace = lines.filter((l) => !(settingsOf(l).startsWith(`${PAINT_PLACE}, `) && shapeOf(l) && /, 2K, [24] images/.test(settingsOf(l))));
+    const badShape = lines.filter((l) => { const shape = (shapeOf(l) || [])[1]; return !shape || !promptOf(l).endsWith(` ${ratioSentence(shape)}`) || (shape !== ratioFor(l[col('serial')], null) && !/^M\d/.test(l[col('serial')])); });
+    const badNames = lines.filter((l) => { const who = peopleOf(l); const opens = who.length && !/^U\d/.test(l[col('serial')]) ? referenceSentence(l[col('serial')], l[col('references to attach')].split(', ').map((x) => /\((C\d+)\)/.exec(x)[1])) : '';
+      return opens ? !(promptOf(l).startsWith(`${opens} `) && who.every((p) => opens.includes(p))) : /^The attached reference image/.test(promptOf(l)); });
+    const badStyle = lines.filter((l) => { const s = l[col('serial')]; const picks = settingsOf(l).includes(HOUSE_STYLE);
+      return /^[UDLGM]\d/.test(s) ? picks : !picks; });
+    // A coloring page whose trial failed goes to the paintings' model in the Gemini app, square, with no custom style.
+    const wasTrial = { ...COLORING_TRIAL }; COLORING_TRIAL.pages = 'failed'; const failedPage = settingsFor('D40'); Object.assign(COLORING_TRIAL, wasTrial);
+    const twoNamed = referenceSentence('S1', ['C14', 'C1']); const oneNamed = referenceSentence('S1', ['C7']);
+    ok(`every row says where it is painted (all ${lines.length} in the ${PAINT_PLACE}), every prompt ends by asking for its shape, every row that uploads references opens by naming each person in order, and the custom style ${HOUSE_STYLE} is picked only where the look comes from it (pass OG)`,
+      badPlace.length === 0 && badShape.length === 0 && badNames.length === 0 && badStyle.length === 0
+      && twoNamed === 'The attached reference images show, in order, Georgette and Mike, each keeping the face, eye color, skin tone, hair color and build shown in their own image.'
+      && oneNamed.startsWith('The attached reference image shows Savanah, ') && referenceSentence('U5', ['C2']) === '' && referenceSentence('S1', []) === ''
+      && ratioSentence('4:3') === 'The image is 4:3, in landscape.' && ratioSentence('2:3') === 'The image is 2:3, in portrait.' && ratioSentence('1:1') === 'The image is square, 1:1.'
+      && failedPage.startsWith(`${PAINT_PLACE}, 1:1 (asked in the prompt), 2K, 4 images`) && !failedPage.includes(HOUSE_STYLE) && COLORING_TRIAL.pages === wasTrial.pages
+      && [twoNamed, oneNamed, ratioSentence('4:3'), ratioSentence('1:1')].every((t) => saysNot(t) === null) && personOf('C2') === 'Mike',
+      JSON.stringify({ place: badPlace.slice(0, 3).map((l) => l[col('serial')]), shape: badShape.slice(0, 3).map((l) => l[col('serial')]), names: badNames.slice(0, 3).map((l) => l[col('serial')]), style: badStyle.slice(0, 3).map((l) => l[col('serial')]) })); }
   // Scene words (Mikey's answer to Q42, pass ML: "relax it for scene words only, from grade 3 up."): a row may show words only
   // when its bans say SCENE_WORDS_BAN, and then only in a story scene, a long story's scene or a lesson painting for grade 3 or
   // older; its prompt quotes one or two short words or phrases (letters, spaces and apostrophes, under 26 characters, never a

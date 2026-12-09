@@ -2625,6 +2625,67 @@ function PartsGroup({ a, b, size = 34, frame = 5, gap = 8, apart = false, tile =
   );
 }
 
+// Make a shape and Build a shape (pass OF, engineer E1; PK3 and PK4 V.B.3). In plain terms: the pieces a child makes a shape with, drawn
+// so the pieces show. A craft stick is a wooden bar with round ends, and where two sticks meet at a corner each one's end shows a little
+// past the corner, so a child sees that a triangle is three sticks and a square four, not one outline. A shape of sticks (made-), a shape
+// with one side missing and a long stick and a short stick below it at the shape's own scale (gap-), a group of sticks standing side by
+// side on one line (set-), a loop of red yarn round for a circle or stretched long for an oval (loop-), a ring of play dough (dough-), and
+// the materials together on a first line (kit, with play dough; kit2, with straws). A shape with a side missing misses its bottom side, a
+// triangle its right side, and a rhombus its top side (round one's Opus read: with its bottom side gone it read as 17), and a long rectangle
+// missing a short side stands up tall with its bottom side gone, so the gap lies flat like the two loose sticks below it. Every drawing fills one box, 120
+// by 100, so two choices of sticks draw at one scale and a group of more sticks is never drawn bigger. A short stick is 44 units and a long
+// one 72 (a gap's drawing six tenths of that, with its loose sticks at the same six tenths, well below the gap so neither reads as its side). On paper and on a light tile a stick
+// wears a dark brown edge; on a dark answer tile a pale one (as OE3Hand's rim since pass OE's tile-edges read), since a dark edge melts
+// into a dark tile. The yarn is red (#C8322B on light ground, a 4.9 to 1 line on white), a closed loop with no loose end (round one's Opus
+// read: a tail down its right side read as a letter a at three times its size). The dough is lavender with a darker rim, a color no food is
+// (round one's Opus read: a pink ring read as a frosted donut). It says what it
+// shows to a screen reader in OF1_PIECES's words (of1Said in logic.mjs), and carries data-sticks for the browser tests.
+const OF1_WOOD = '#E9BF78'; const OF1_WOOD_EDGE = '#7A4A14'; const OF1_WOOD_RIM = '#FFF0C8';
+const OF1_YARN = '#C8322B'; const OF1_YARN_TILE = '#FF9A8F'; const OF1_DOUGH = '#C9B4EE'; const OF1_DOUGH_EDGE = '#5B3F96';
+const OF1_STRAW = '#5DB3E8'; const OF1_STRAW_EDGE = '#1F5F8B';
+const OF1_SHORT = 44; const OF1_LONG = 72; const OF1_OVER = 5; const OF1_T = 9;
+// One craft stick from one end to the other, its ends pushed OF1_OVER past the two points, so where two sticks meet each end shows.
+function OF1_Stick({ x1, y1, x2, y2, edge, t = OF1_T, over = OF1_OVER, fill = OF1_WOOD }) {
+  const dx = x2 - x1; const dy = y2 - y1; const d = Math.hypot(dx, dy) || 1; const ux = (dx / d) * over; const uy = (dy / d) * over;
+  const p = `M${(x1 - ux).toFixed(1)} ${(y1 - uy).toFixed(1)} L${(x2 + ux).toFixed(1)} ${(y2 + uy).toFixed(1)}`;
+  return <g><path d={p} stroke={edge} strokeWidth={t + 4} strokeLinecap="round" fill="none" /><path d={p} stroke={fill} strokeWidth={t} strokeLinecap="round" fill="none" /></g>;
+}
+// The corners of each shape of sticks, centered on (cx, cy), with side a (a rectangle's long side and short side, a rhombus leaning over).
+function of1Corners(shape, a, cx, cy, tall = false) {
+  if (shape === 'triangle') { const h = (a * Math.sqrt(3)) / 2; return [[cx, cy - (2 * h) / 3], [cx + a / 2, cy + h / 3], [cx - a / 2, cy + h / 3]]; }
+  if (shape === 'square') return [[cx - a / 2, cy - a / 2], [cx + a / 2, cy - a / 2], [cx + a / 2, cy + a / 2], [cx - a / 2, cy + a / 2]];
+  if (shape === 'rectangle') { const [w, h] = tall ? [a * (OF1_SHORT / OF1_LONG), a] : [a, a * (OF1_SHORT / OF1_LONG)]; return [[cx - w / 2, cy - h / 2], [cx + w / 2, cy - h / 2], [cx + w / 2, cy + h / 2], [cx - w / 2, cy + h / 2]]; }
+  // A rhombus leans over by sixty degrees: its top side starts half a side to the right of its bottom side.
+  const h = (a * Math.sqrt(3)) / 2; const w = a * 1.5; return [[cx - w / 2 + a / 2, cy - h / 2], [cx + w / 2, cy - h / 2], [cx + w / 2 - a / 2, cy + h / 2], [cx - w / 2, cy + h / 2]];
+}
+function OF1_Sticks({ show, size = 110, tile = false, paper = false }) {
+  const dk = C.mode === 'dark'; const edge = tile && dk && !paper ? OF1_WOOD_RIM : OF1_WOOD_EDGE; const yarn = tile && dk && !paper ? OF1_YARN_TILE : OF1_YARN;
+  const parts = String(show || '').split('-'); const kind = parts[0]; const len = (w) => (w === 'long' ? OF1_LONG : OF1_SHORT);
+  const sidesOf = (shape, a, cx, cy, tall, skip = -1) => { const c = of1Corners(shape, a, cx, cy, tall); return c.map((p, i) => [p, c[(i + 1) % c.length], i]).filter(([, , i]) => i !== skip).map(([p, q, i]) => <OF1_Stick key={i} x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} edge={edge} />); };
+  const loop = (rx, ry) => <g><ellipse cx="60" cy="50" rx={rx} ry={ry} fill="none" stroke={tile && dk && !paper ? '#5A1410' : '#7A1712'} strokeWidth="9" /><ellipse cx="60" cy="50" rx={rx} ry={ry} fill="none" stroke={yarn} strokeWidth="6" /></g>;
+  let body = null;
+  if (kind === 'made') { const shape = parts[1]; const tall = parts[2] === 'tall'; body = sidesOf(shape, shape === 'rectangle' ? OF1_LONG : len(parts[2]), 60, 50, tall); }
+  else if (kind === 'gap') { const shape = parts[1]; const f = 0.6; const a = shape === 'rectangle' ? OF1_LONG * f : len(parts[2]) * f;
+    // The missing side: a shape's bottom side, a triangle's right side, a rhombus's top side, and a long rectangle missing a short side
+    // stands up tall with its bottom side gone.
+    const tallGap = shape === 'rectangle' && parts[2] === 'short'; const skip = shape === 'triangle' ? 1 : shape === 'rhombus' ? 0 : 2;
+    // The long stick and the short stick lie one above the other, their left ends lined up, so the child sees at once which is longer.
+    body = <g>{sidesOf(shape, a, 60, shape === 'triangle' ? 34 : 28, tallGap, skip)}<OF1_Stick x1={14} y1={76} x2={14 + OF1_LONG * f} y2={76} edge={edge} /><OF1_Stick x1={14} y1={93} x2={14 + OF1_SHORT * f} y2={93} edge={edge} /></g>; }
+  else if (kind === 'set') { const lens = parts[1] === '2' ? [OF1_LONG, OF1_LONG, OF1_SHORT, OF1_SHORT] : Array(Number(parts[1])).fill(len(parts[2])); const step = 18; const x0 = 60 - ((lens.length - 1) * step) / 2;
+    body = lens.map((l, i) => <OF1_Stick key={i} x1={x0 + i * step} y1={88 - l} x2={x0 + i * step} y2={88} edge={edge} />); }
+  // A loop of yarn: a circle big or little, an oval lying down or standing up tall.
+  else if (kind === 'loop') body = parts[1] === 'oval' ? (parts[2] === 'tall' ? loop(27, 46) : loop(48, 27)) : parts[2] === 'small' ? loop(23, 23) : loop(34, 34);
+  else if (kind === 'dough') body = <g><circle cx="60" cy="50" r="31" fill="none" stroke={OF1_DOUGH_EDGE} strokeWidth="16" /><circle cx="60" cy="50" r="31" fill="none" stroke={OF1_DOUGH} strokeWidth="12" /></g>;
+  else if (kind === 'kit' || kind === 'kit2') body = <g><OF1_Stick x1={14} y1={30} x2={58} y2={30} edge={edge} /><OF1_Stick x1={14} y1={46} x2={58} y2={46} edge={edge} />
+    <path d="M68 38 C 76 24, 84 52, 92 38 S 108 24, 114 38" stroke={yarn} strokeWidth="6" strokeLinecap="round" fill="none" />
+    {kind === 'kit' ? <g><circle cx="38" cy="76" r="15" fill={OF1_DOUGH} stroke={OF1_DOUGH_EDGE} strokeWidth="3" /></g>
+      : <g>{[64, 80].map((y) => <g key={y}><path d={`M18 ${y} L102 ${y}`} stroke={OF1_STRAW_EDGE} strokeWidth="11" strokeLinecap="round" /><path d={`M18 ${y} L102 ${y}`} stroke={OF1_STRAW} strokeWidth="7" strokeLinecap="round" />
+        {/* A straw's white stripes wind round it, so it reads as a straw and not a stick. */}
+        {[26, 40, 54, 68, 82, 96].map((x) => <path key={x} d={`M${x} ${y + 3} L${x + 5} ${y - 3}`} stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" />)}</g>)}</g>}</g>;
+  return (
+    <svg viewBox="0 0 120 100" width={Math.round(size * 1.2)} height={size} role="img" aria-label={of1Said(show)} data-sticks={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto', overflow: 'visible' }}>{body}</svg>
+  );
+}
 // A group of things in their places (pass OE, engineer E2): a quick look at balls, stars, hearts or kites set on a slant, in a row or here and
 // there, like a placed group of dots (at, in a box of cells, DotGroup above), each thing the app's own drawing of it (IconPic) at one size, so
 // no thing of a group looks bigger than another. It says how many to a screen reader, as a group of dots does.
@@ -2916,7 +2977,7 @@ function Picture(props) {
   const drawing = noted ? <NotedDrawing animKey={props.animKey}><PictureInner {...rest} /></NotedDrawing> : <PictureInner {...rest} />;
   // A picture of one thing, one short row or two such things side by side sits on a paper sized to it (pass MH); a diagram, a
   // counted row with cells of a set size and a stacked pair keep the full width their layout is measured against.
-  const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'dots', 'swatch', 'item', 'spots', 'fingers', 'things'].includes(v.kind) && !(v.kind === 'pattern' && v.size);
+  const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'dots', 'swatch', 'item', 'spots', 'fingers', 'things', 'sticks'].includes(v.kind) && !(v.kind === 'pattern' && v.size);   // sticks since pass OF (engineer E1)
   const snug = snugKind(props.visual) || (props.visual.kind === 'pair' && !props.visual.stack && snugKind(props.visual.a) && snugKind(props.visual.b));
   // The snug paper keeps the old paper's 4 pixels above and below (a 375 by 667 phone's Check answer sits 1 pixel above the fold
   // on a four-color question), and a row of shapes keeps 12 at its sides, so a long row on a phone has the width to stay on one line.
@@ -2987,7 +3048,8 @@ function shortPhone() {
 // The answers a question shows as one picture each (a drawn thing, an animal, a face, a shape, a color square, a die), which a short
 // phone draws at SHORT_PICTURES of their size; a group of dots, a tower, a word or a heard sentence keeps its size.
 // Since pass OE (engineer E3) a hand holding up fingers (fingers:) is one picture too.
-const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fingers):/;
+// Since pass OF (engineer E1) a drawing of the pieces of a shape (sticks:) is one picture too.
+const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fingers|sticks):/;
 // A lone letter offered among pictures, every other answer one picture (pass NF, round one's lesson read: Look and write's Which one is a
 // real letter? drew its S at body-text size, 18 pixels, beside a 64-pixel drawing of marks, so the real letter was the smallest thing on
 // the screen, in a tile as wide as a laptop's card): it draws as large and as bold as the lesson draws its letters, at LETTER_TILE pixels
@@ -3020,6 +3082,8 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   if (visual.kind === 'spots') return <div style={{ padding: '6px 0' }}><OE2_SpotGroup thing={visual.thing} at={visual.at} box={visual.box} size={k > 1 ? (k >= 1.4 ? 60 : 44) : 40} /></div>;
   // A group of two parts (pass OE, engineer E4), at the counting dots' size: apart, or put together (PartsGroup).
   if (visual.kind === 'parts') return <div style={{ padding: '6px 0' }}><PartsGroup a={visual.a} b={visual.b} apart={!!visual.apart} size={visual.size || (k > 1 ? (k >= 1.4 ? 60 : 40) : 34)} frame={visual.frame || 5} paper /></div>;
+  // The pieces of a shape (pass OF, engineer E1): sticks, a loop of yarn or a ring of play dough, on the paper (OF1_Sticks).
+  if (visual.kind === 'sticks') return <div style={{ padding: '6px 0' }}><OF1_Sticks show={visual.show} size={at(typeof visual.size === 'number' ? visual.size : 130)} paper /></div>;
   if (visual.kind === 'trace') return <div style={{ padding: '6px 0' }}><TraceDemo letter={visual.text} animKey={animKey} pace={visual.pace} nudge={nudge} /></div>;
   // Show how many and Show it to ten (pass OE, engineer E3): fingers held up, a group of blocks (big or little by its look), and one number
   // shown all three ways, each drawn still, since a child counts them.
@@ -15799,7 +15863,7 @@ function EduSphereScreens() {
     // of the group shown, so a child could match where a bottom row ends), and otherwise apart only when every one is five or fewer, one row
     // with a space; until then each choice chose for itself, and a wrong five drawn apart stood beside an answer put together.
     const partsDrawnApart = !!q && (!!q.partsApart || (q.choices || []).filter((x) => /^parts:\d+-\d+$/.test(String(x))).every((x) => String(x).slice(6).split('-').reduce((s, v) => s + Number(v), 0) <= 5));
-    const choiceFace = (c, k = 1, paper = false) => (/^look:/.test(c) ? <LookGroup token={c} k={k} tile={!paper} /> : /^fingers:\d+$/.test(c) ? <OE3Fingers count={Number(c.split(':')[1])} size={Math.round(84 * k)} tile={!paper} /> : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? <OE3Things count={Number(c.split('-')[1])} name={c.slice(7).split('-')[0]} cell={Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k)} tile={!paper} /> : /^dots:(\d+)$/.test(c) ? <DotGroup count={Number(c.split(':')[1])} size={Math.round(28 * k)} frame={dotFrame || 5} snap={dotFrame > 0} tile={!paper} paper={paper} /> : /^parts:\d+-\d+$/.test(c) ? <PartsGroup a={Number(c.slice(6).split('-')[0])} b={Number(c.slice(6).split('-')[1])} apart={partsDrawnApart} size={Math.round(28 * k)} tile={!paper} paper={paper} /> : /^shape:/.test(c) ? <ShapePic name={c.split(':')[1]} color={paper ? B.green : undefined} size={Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k)} /> : /^tens:(\d+)$/.test(c) ? <TensGroup count={Number(c.split(':')[1])} size={Math.round(14 * k)} paper={paper} /> : /^bar:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} size={Math.round(18 * k)} tile={!paper} /> : /^tower:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} vertical size={Math.round(14 * k)} tile={!paper} /> : /^solid:/.test(c) ? <SolidPic name={c.slice(6).split('#')[0]} color={paper ? B.green : undefined} size={Math.round(64 * k)} tile={!paper} /> : /^shares:/.test(c) ? <SharesPic shape={c.split(':')[1]} cut={c.split(':')[2]} shaded={Number(c.split(':')[3] || 0)} size={Math.round(72 * k)} /> : /^dice:/.test(c) ? <DicePic pips={Number(c.split(':')[1].split('#')[0])} size={Math.round(64 * k)} /> : /^pic:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><StudentPicture name={c.slice(4).split('#')[0]} size={Math.round(72 * k)} tile={!paper} /></span> : /^art:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><ColorThumb picture={c.slice(4).split('#')[0]} size={Math.round(84 * k)} thing /></span> : /^icon:drawing~/.test(c) || (printTiles && /^icon:/.test(c)) ? <IconPic name={c.slice(5)} size={Math.round(84 * k)} grow={printTiles ? PRINT_TILE_GROW[c.slice(5)] || null : null} tile={!paper} /> : /^icon:/.test(c) ? <IconPic name={c.slice(5)} size={Math.round(64 * k)} tile={!paper} /> : /^face:/.test(c) ? <FeelingFace feeling={c.slice(5).split('#')[0]} size={Math.round(84 * k)} /> : /^swatch:/.test(c) ? <Swatch colour={c.slice(7)} size={Math.round(64 * k)} tile={!paper} /> : /^item:/.test(c) ? <Item spec={c.slice(5)} size={Math.round(64 * k)} tile={!paper} /> : /^clock:/.test(c) ? <ClockPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(80 * k)} paper={paper} /> : /^digital:/.test(c) ? <DigitalPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(96 * k)} tile={!paper} /> : /^array:/.test(c) ? <ArrayPic rows={Number(c.slice(6).split('x')[0])} cols={Number(c.slice(6).split('x')[1])} size={Math.round(12 * k)} paper={paper} /> : /^print:/.test(c) ? <PrintWords text={c.slice(6)} size={Math.round(22 * k)} paper={paper} /> : sentenceWritings(q.choices) ? <FitText size={Math.round(26 * k)} min={14} style={{ fontWeight: 700 }}>{c}</FitText> : /^[A-Za-z]$/.test(c) && loneLetterAmongPictures(q.choices) ? <span data-tile-letter="" style={{ display: 'block', fontSize: Math.round(LETTER_TILE * k), fontWeight: 700, lineHeight: 1.1 }}>{c}</span> : c);
+    const choiceFace = (c, k = 1, paper = false) => (/^look:/.test(c) ? <LookGroup token={c} k={k} tile={!paper} /> : /^sticks:[a-z0-9-]+$/.test(c) ? <OF1_Sticks show={c.slice(7)} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^fingers:\d+$/.test(c) ? <OE3Fingers count={Number(c.split(':')[1])} size={Math.round(84 * k)} tile={!paper} /> : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? <OE3Things count={Number(c.split('-')[1])} name={c.slice(7).split('-')[0]} cell={Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k)} tile={!paper} /> : /^dots:(\d+)$/.test(c) ? <DotGroup count={Number(c.split(':')[1])} size={Math.round(28 * k)} frame={dotFrame || 5} snap={dotFrame > 0} tile={!paper} paper={paper} /> : /^parts:\d+-\d+$/.test(c) ? <PartsGroup a={Number(c.slice(6).split('-')[0])} b={Number(c.slice(6).split('-')[1])} apart={partsDrawnApart} size={Math.round(28 * k)} tile={!paper} paper={paper} /> : /^shape:/.test(c) ? <ShapePic name={c.split(':')[1]} color={paper ? B.green : undefined} size={Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k)} /> : /^tens:(\d+)$/.test(c) ? <TensGroup count={Number(c.split(':')[1])} size={Math.round(14 * k)} paper={paper} /> : /^bar:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} size={Math.round(18 * k)} tile={!paper} /> : /^tower:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} vertical size={Math.round(14 * k)} tile={!paper} /> : /^solid:/.test(c) ? <SolidPic name={c.slice(6).split('#')[0]} color={paper ? B.green : undefined} size={Math.round(64 * k)} tile={!paper} /> : /^shares:/.test(c) ? <SharesPic shape={c.split(':')[1]} cut={c.split(':')[2]} shaded={Number(c.split(':')[3] || 0)} size={Math.round(72 * k)} /> : /^dice:/.test(c) ? <DicePic pips={Number(c.split(':')[1].split('#')[0])} size={Math.round(64 * k)} /> : /^pic:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><StudentPicture name={c.slice(4).split('#')[0]} size={Math.round(72 * k)} tile={!paper} /></span> : /^art:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><ColorThumb picture={c.slice(4).split('#')[0]} size={Math.round(84 * k)} thing /></span> : /^icon:drawing~/.test(c) || (printTiles && /^icon:/.test(c)) ? <IconPic name={c.slice(5)} size={Math.round(84 * k)} grow={printTiles ? PRINT_TILE_GROW[c.slice(5)] || null : null} tile={!paper} /> : /^icon:/.test(c) ? <IconPic name={c.slice(5)} size={Math.round(64 * k)} tile={!paper} /> : /^face:/.test(c) ? <FeelingFace feeling={c.slice(5).split('#')[0]} size={Math.round(84 * k)} /> : /^swatch:/.test(c) ? <Swatch colour={c.slice(7)} size={Math.round(64 * k)} tile={!paper} /> : /^item:/.test(c) ? <Item spec={c.slice(5)} size={Math.round(64 * k)} tile={!paper} /> : /^clock:/.test(c) ? <ClockPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(80 * k)} paper={paper} /> : /^digital:/.test(c) ? <DigitalPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(96 * k)} tile={!paper} /> : /^array:/.test(c) ? <ArrayPic rows={Number(c.slice(6).split('x')[0])} cols={Number(c.slice(6).split('x')[1])} size={Math.round(12 * k)} paper={paper} /> : /^print:/.test(c) ? <PrintWords text={c.slice(6)} size={Math.round(22 * k)} paper={paper} /> : sentenceWritings(q.choices) ? <FitText size={Math.round(26 * k)} min={14} style={{ fontWeight: 700 }}>{c}</FitText> : /^[A-Za-z]$/.test(c) && loneLetterAmongPictures(q.choices) ? <span data-tile-letter="" style={{ display: 'block', fontSize: Math.round(LETTER_TILE * k), fontWeight: 700, lineHeight: 1.1 }}>{c}</span> : c);
     // More Info (pass MH): why each wrong choice does not fit, the one picked now first, in words that remember earlier rounds.
     const pickedNow = checked ? (readAloud ? [...wrongPicks, ...(wasCorrect ? [] : [String(given)])] : (wasCorrect ? [] : [String(given)])) : [];
     const insight = q.type === 'choice' ? choiceInsight(q, pickedNow, qHistory) : null;

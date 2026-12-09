@@ -9,6 +9,12 @@ The newest block is what educators see once, in a pop-up on the classroom page, 
 
 
 
+## December 9, 2026 (two new pre-K lessons about making shapes)
+
+- Two new pre-K lessons are about making shapes. Three-year-olds make a triangle, a square, a long rectangle and a circle from craft sticks, a short piece of yarn and play dough. Four-year-olds build all six shapes they know, and find that the same four sticks make a square, or a rhombus when they lean over. Each lesson has its own story and a new Wonder question.
+- Both lessons show why some pieces work and some don't. Straight sticks can't make a circle or an oval, because those shapes have no straight sides, but a bendy loop of yarn can. When one side of a shape is missing, your child picks the stick that fits: a long one or a short one.
+- Each lesson ends by inviting your child to make shapes for real, with a grown-up near: big craft sticks or straws, a short piece of yarn and, for three-year-olds, some play dough. These were chosen so that no piece is a small part, and the yarn is kept short on purpose.
+
 ## December 8, 2026 (eight new pre-K lessons about numbers)
 
 - Eight new pre-K lessons start math. Three-year-olds count to ten, see how many at a quick look, show a number with fingers, blocks or dots, and put two small groups together and take them apart. Four-year-olds count to thirty, see up to six at a quick look by spotting the small groups inside, show numbers up to ten, and find different ways to make the same number. Each lesson has its own story and a new Wonder question.

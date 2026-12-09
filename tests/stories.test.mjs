@@ -552,6 +552,11 @@ for (const [, cs, id] of LONG_ENTRIES) {
     'lesson:not-the-same apple': 'one red apple in a bowl of green apples, told apart by color, never eaten (pass OD)',
     'two-ideas-more carrot': 'a whole carrot a child holds out to a goat at a petting farm, the goat eating it and no child, the farmer beside her (the story, S3959 to S3962, D257) (pass OD)',
     'triangles-too cheese': 'cheese melted on a slice of pizza, a topping, not the chunks of cheese or string cheese the AAP lists (S1393, P15) (pass OD)',
+    // Pass OF's fix round (round one's Fable read, its should consider 7), beside these reasons though no entry: yarn is no small part and
+    // on no choking list, so CHOKE never reads it, but a long loop of it is a cord that can go round a neck (Head Start's Caring for Our
+    // Children keeps such cords out of young children's reach, and the CPSC counts most of its cases of strings and straps among children
+    // under three), so Make a shape and Build a shape give a short piece of yarn, with a grown-up near, in their lines and paragraphs and
+    // in their paintings' and coloring pages' check notes (P240, P241, D359, D360); engineer E1's block in the rules test holds the lines.
   };
   const PREK = new Set(['PK3', 'PK4']); const courseOf = (id) => L.COURSES.find((c) => c.id === id || c.modules.some((m) => m.id === id));
   const hits = new Map(); let stories = 0; let rows = 0;

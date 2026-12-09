@@ -1,19 +1,18 @@
-OE: eight pre-K math lessons, stories, Wonder; Fable readers at xhigh
+OF: two pre-K lessons on making shapes; agents under the 4-minute rule
 
-- Pass OE (committed through OD): a lesson pass in build mode, the fifth (Mikey's answer to Q134 (a)); this week at extra effort, and since his answer to Q139 ("B") the Fable readers at effort "xhigh".
-- Eight new pre-K lessons, the first of Domain V (Mathematics), on TEA's 2027 V.A.1, V.A.2, V.A.6 and V.A.7, each with its story and an early Wonder question:
-  - Pre-K 3: Count to ten, Quick look, Show how many and Put together, take apart.
-  - Pre-K 4: Count to thirty, Quick look to six, Show it to ten and Ways to make a number.
-  - A quick look's cover the child lifts for two seconds and may lift again, drawn hands, blocks big and little, placed dots and a parts group in green and yellow.
-  - Eight stories (S4347 to S4386) and eight early Wonder questions, by Fable writers; paintings P232 to P239 and coloring pages D351 to D358 logged.
-  - Scoreboard, old and new: pre-K taught whole 101 to 106 of 255, in part 71 to 74, not yet 83 to 75 (V.A.6 at both ages and pre-K 4's V.A.7 cited in part, the child's own act unseen).
-- The weekly research sweep and flow review: a Fable agent never takes the session's effort, so every Fable agent through pass OD ran at medium; Q139 asked and answered, the Fable readers now launched at "xhigh".
-- The rules test's top-level blocks each run in an async function of their own (EARMARKS L36): the first whole run on the merged tree ran out of its 4 GB, the next held about 1.1 GB of heap; the block runner's self-test holds the form.
-- The lead's merge fixes p1 to p14: the merged floors at the code's counts, screen pins, turn lines, a painting's tower, the course's finished list, Ways to make a number on Show it to ten, "says two again", round one's picture rows and story points, and a quick-look browser test the merge tool had emptied (restored; the tool reads first, and the docs sync test fails an empty browser step).
-- Round one's five reads and their fixes by fix engineer FA (36 items), fix writer FW (16) and the lead: mistakes said on a heard line before a bank asks about them, a quick look's silent first tap and its cover's width, five and six seen as parts, two yes or no banks answered by the number heard, the line on fingers, a girl off the slide's end, and coins, buttons, walnuts and cherries out of what small children hear and see.
-- Round two: two narrow reads (Fable and Opus) found two faults the fixes made, Check answer under the fold on two Ways to make a number banks and a pre-K 4 habit at 60 percent, both mended, with five Wonder voices and three picture rows.
-- check.sh: ALL CHECKS PASSED (December 8, 9:14 AM, one run of 265 minutes on a frozen copy, resumed once from step 3c after two record checks failed and were mended; 3,720 rule tests, stories 7,296; four limits raised to about twice their times after it: the paper edges, the cue's words, the grown-up's card and the quick look).
-- Records: DECISIONS' pass OE entry; RULES-AUDIT's model map and build mode rows at Mikey's word, Q139, section 5's read row, a learned row and six rows corrected under Q85; EARMARKS L17, L36, E12, E13, the map's row V and A228 to A231; INDEPENDENT-CHECKS How item 7; NEW-CHAT (step 4, the scoreboard old and new, Usage by pass); CLAUDE.md's line on the rules test; HANDOFF, AI-RESEARCH, What's new and the Project Context.
+- Pass OF (committed through OE): a short lesson pass in build mode, the sixth (Mikey's answers to Q134 (a) and Q140), the first half of his test of an agent's cache: every agent under the 4-minute rule on its five-minute cache; pass OG tries an hour-long agent cache without it.
+- Two new pre-K lessons on TEA's 2027 V.B.3 (creates shapes using materials), each with its story and an early Wonder question:
+  - Pre-K 3: Make a shape (a triangle, a square, a long rectangle and a circle from craft sticks, a short piece of yarn and play dough; which stick fits where a side is missing).
+  - Pre-K 4: Build a shape (the six shapes from their sides; the same four sticks a square or, leaned over, a rhombus; a bendy loop of yarn a circle or an oval, which straight sticks cannot make).
+  - OF1_Sticks, a new drawing of sticks, yarn, play dough and straws, with the words a screen reader hears for each; ten banks; paintings P240 and P241 and coloring pages D359 and D360 logged.
+  - Two stories by a Fable writer, Boxes on its back (S4387 to S4391) and The droopy window (S4392 to S4396), and two early Wonder questions.
+  - Scoreboard, old and new: pre-K taught whole 106 of 255 before and after, in part 74 to 76, not yet 75 to 73 (V.B.3 at both ages in part: the child's own making of shapes is the child's own).
+- Round one's two reads (Fable at "xhigh" for the lesson and code read, Opus for the stories, Wonder, pictures and screens) and their fixes by fix engineer FA (21 items) and the lead: which-sticks banks answered by the tiles alone, "leaning" said of every rhombus, one judge of the words a child hears after a tap, a short piece of yarn with a grown-up near, a giraffe's door, two short voices that told a three-year-old something straight could make a circle.
+- Round two: the Fable read found ten yes or no rows whose drawing told the answer two times in three (they now show their loose sticks, and block 2c reads that way) and two words a pre-K child does not hear in the lessons; the Opus read settled the rewritten words.
+- Nano Banana 3 (Mikey's message of 1:39 AM on December 9): the first research (Google's two posts of December 8 and its prompt guide; docs/AI-RESEARCH.md), and Q141 asked and answered ("A - I will try Gemini"): pass OG paints a trial in the Gemini app before the ledger moves.
+- check.sh: ALL CHECKS PASSED (December 9, 2:15 AM, one run of 245 minutes on a frozen copy; 3,732 rule tests, stories 7,314; every step under two thirds of its limit, so no limit was raised).
+- New: tools/session-check.mjs, the first step of a new chat (a chat in a Project reads no repository settings); NEW-CHAT step 4 runs it.
+- Records: DECISIONS' pass OF entry; RULES-AUDIT's rows on an agent's cache kept warm and on what pass OF learned, Q140 and Q141, and six rows corrected under Q85; EARMARKS row 41's V.B.3 cells, E12, E13, A232 and A233; INDEPENDENT-CHECKS How item 7; NEW-CHAT (step 4, Usage by pass, When for pass OG); AI-RESEARCH (the cache's rates, a cached read 0.05 of the input price on Opus 5.5 and 0.025 on Fable 5.2, and Nano Banana 3); HANDOFF, What's new and the Project Context.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01NP3XVPAkvxsK848urMdeyg
+Claude-Session: https://claude.ai/code/session_01NP3XVPqmDCYNRTgzxTQn6T

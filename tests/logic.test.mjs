@@ -2066,6 +2066,69 @@ const oe3YesNoD = (age) => (q) => { const cs = (q.choices || []).map(String).sor
     if (n < 1 || n > top || (m[2] === 'block') !== (n === 1) || q.prompt !== `Should ${W.he} stop now?` || !said.every((w, i) => w === OE3_NUM[i + 1])) return null;
     if (!shown || shown.way !== 'blocks' || shown.look || shown.k !== k) return null; return k === n ? 'Yes' : k === n - 1 ? 'No' : null; }
   return null; };
+// Pass OF (engineer E1): the answers of Make a shape and Build a shape, worked out again from what each question says and shows, by this
+// test's own reading of the pieces drawn (never the banks' tables). A drawing of pieces is { kind: 'sticks', show }, and a choice of pieces
+// sticks:<show>. What each drawing is, read from its name: made-<shape>-<look> a shape of sticks (a triangle three sticks, a square, a long
+// rectangle and a rhombus four), loop-<shape> and dough-circle a round shape of yarn or of play dough, gap-<shape>-<length> a shape with a
+// side of that length missing, set-<n>-<length> n sticks all one length, and set-2-2 two long sticks and two short ones. What a group of
+// sticks can make, one stick for each side: as many sticks as the shape has sides, a triangle three of one length, a square and a rhombus
+// four of one length, a long rectangle two long and two short, and no round shape. Each reading takes only a question whose words, picture
+// and choices are its kind's, or it derives nothing.
+const OF1T_SIDES = { triangle: 3, square: 4, rectangle: 4, rhombus: 4 };
+const of1tDrawn = (v) => (v && v.kind === 'sticks' && typeof v.show === 'string' ? v.show : null);
+const of1tTok = (c) => { const m = /^sticks:([a-z0-9-]+)$/.exec(String(c)); return m ? m[1] : null; };
+// The shape a drawing makes: a shape of sticks has straight sides, a loop or a ring of dough is round.
+const of1tShape = (body) => { const m = /^(made|loop|dough)-(triangle|square|rectangle|rhombus|circle|oval)(?:-(short|long|tall|small))?$/.exec(String(body || '')); if (!m) return null;
+  const round = m[2] === 'circle' || m[2] === 'oval'; return (m[1] === 'made') !== round ? m[2] : null; };
+// A group of sticks: the length of each stick.
+const of1tSet = (body) => { const m = /^set-(\d)-(short|long)$/.exec(String(body || '')); if (m) return Array(Number(m[1])).fill(m[2]); return body === 'set-2-2' ? ['long', 'long', 'short', 'short'] : null; };
+const of1tCanMake = (lens, shape) => !!lens && OF1T_SIDES[shape] === lens.length && (shape === 'rectangle' ? lens.filter((l) => l === 'long').length === 2 && lens.filter((l) => l === 'short').length === 2 : new Set(lens).size === 1);
+const OF1T_WORD = { triangle: 'triangle', square: 'square', 'long rectangle': 'rectangle', rhombus: 'rhombus', circle: 'circle', oval: 'oval' };
+// Two shapes of a pair never share a screen: a square is a rectangle and a rhombus too, and a circle an oval in oval's broad sense.
+const OF1T_NEVER = [['square', 'rectangle'], ['square', 'rhombus'], ['circle', 'oval']];
+const of1tApart = (shapes) => !OF1T_NEVER.some(([a, b]) => shapes.includes(a) && shapes.includes(b));
+// Which shape did we make? The one word choice that is the drawing's shape, among two (pre-K 3) or three (pre-K 4), on a screen that holds no
+// two of a pair.
+const of1tWhat = (q) => { const s = of1tShape(of1tDrawn(q.visual)); const cs = (q.choices || []).map(String); if (q.prompt !== 'Which shape did we make?' || q.story || !s || cs.length < 2 || cs.length > 3 || new Set(cs).size !== cs.length || !of1tApart([s, ...cs])) return null;
+  return cs.filter((c) => c === s).length === 1 ? s : null; };
+// How many sticks do we need to make a shape: the group that can make the shape drawn in sticks and named, one stick for each side.
+const of1tMany = (q) => { const m = /^How many sticks do we need to make (?:a|an) (triangle|square|long rectangle)\?$/.exec(q.prompt || ''); const s = m && OF1T_WORD[m[1]]; const cs = (q.choices || []).map(String);
+  if (!s || q.story || of1tShape(of1tDrawn(q.visual)) !== s || cs.length !== 2 || !cs.every((c) => of1tSet(of1tTok(c)))) return null; const hit = cs.filter((c) => of1tCanMake(of1tSet(of1tTok(c)), s)); return hit.length === 1 ? hit[0] : null; };
+// Which sticks make a shape, asked by ear with no picture: the one group that can make it. Since round one's fixes (pass OF) a triangle is
+// asked one stick for each side, since two short sticks end to end make one side and three of four sticks a triangle, and every other shape
+// end to end, since sticks crossed past their corners frame a square from two long and two short; a question asked the other way, or with
+// neither, has more than one fair answer and derives nothing.
+const OF1T_HOW = (s) => (s === 'triangle' ? 'one stick for each side' : 'end to end');
+const of1tSetOf = (q) => { const m = /^Which sticks make (?:a|an) (square|rhombus|long rectangle|triangle), (end to end|one stick for each side)\?$/.exec(q.prompt || ''); const s = m && OF1T_WORD[m[1]]; const cs = (q.choices || []).map(String);
+  if (!s || m[2] !== OF1T_HOW(s) || q.story || q.visual || cs.length !== 2 || !cs.every((c) => of1tSet(of1tTok(c)))) return null; const hit = cs.filter((c) => of1tCanMake(of1tSet(of1tTok(c)), s)); return hit.length === 1 ? hit[0] : null; };
+// Which stick fits: the one as long as the missing side, which is the length the drawing's name gives.
+const OF1T_FITS = ['The long stick', 'The short stick'];
+const of1tFits = (q) => { const m = /^gap-(triangle|square|rectangle|rhombus)-(short|long)$/.exec(of1tDrawn(q.visual) || ''); const cs = (q.choices || []).map(String).sort().join('|');
+  if (!m || q.prompt !== 'One side is missing. Which stick fits?' || q.story || cs !== [...OF1T_FITS].sort().join('|')) return null; return m[2] === 'long' ? OF1T_FITS[0] : OF1T_FITS[1]; };
+// Which shape can these sticks make: the one drawn shape the group shown can make, of sticks the group's length, the setup saying the group.
+const OF1T_SET_SAID = { 'set-3-short': 'three short sticks, all the same length', 'set-3-long': 'three long sticks, all the same length', 'set-4-short': 'four short sticks, all the same length', 'set-4-long': 'four long sticks, all the same length', 'set-2-2': 'two long sticks and two short sticks' };
+const of1tMake = (q) => { const body = of1tDrawn(q.visual); const lens = of1tSet(body); const cs = (q.choices || []).map(String); const shapes = cs.map((c) => of1tShape(of1tTok(c)));
+  if (!lens || q.story !== `Here are ${OF1T_SET_SAID[body]}.` || q.prompt !== 'Which shape can these sticks make, one stick for each side?' || cs.length !== 2 || shapes.some((s) => !s) || !of1tApart(shapes)) return null;
+  const fits = cs.filter((c, i) => { const len = /-(short|long)$/.exec(of1tTok(c)); return of1tCanMake(lens, shapes[i]) && (!len || lens.every((l) => l === len[1])); }); return fits.length === 1 ? fits[0] : null; };
+// Yes or no, read from the row's own words: what a group of sticks or a loop of yarn can make (straight sticks only shapes with straight
+// sides, a loop of yarn a round shape), whether a round shape has corners, a square's sides leaned over, and whether the shape drawn is a
+// square; each row only over a drawing of the pieces it names, a group of sticks or a shape made of them, or, for straight sticks, the
+// round shape it asks about (since round one's fixes, pass OF). A No about four sticks needs the row's own way of putting them: a triangle
+// one stick for each side (three of four sticks make one, and two short sticks end to end one side), or, from four all the same length,
+// end to end too (four end to end lie flat), and a square, a rhombus or a long rectangle end to end (sticks crossed past their corners
+// frame one); a row that leaves it out, or says it another way, derives nothing.
+const OF1T_GROUP = { 'three sticks': [/^(?:set-3-|made-triangle-)/, (s) => OF1T_SIDES[s] === 3], 'four sticks, all the same length': [/^(?:set-4-|made-(?:square|rhombus)-)/, (s) => s === 'square' || s === 'rhombus'],
+  'two long sticks and two short sticks': [/^(?:set-2-2$|made-rectangle)/, (s) => s === 'rectangle'], 'straight sticks': [/^(?:set-|made-(?:triangle|square|rectangle|rhombus))/, (s) => !!OF1T_SIDES[s]], 'a loop of yarn': [/^loop-/, (s) => s === 'circle' || s === 'oval'] };
+const of1tYesNo = (q) => { const cs = (q.choices || []).map(String).sort().join('|'); const body = of1tDrawn(q.visual) || ''; if (cs !== 'No|Yes' || q.story || !body) return null;
+  const can = /^Can (three sticks|four sticks, all the same length|two long sticks and two short sticks|straight sticks|a loop of yarn),? make (?:a|an) (triangle|square|long rectangle|rhombus|circle|oval)(?:, (end to end|one stick for each side))?\?$/.exec(q.prompt || '');
+  if (can) { const [shown, rule] = OF1T_GROUP[can[1]]; const s = OF1T_WORD[can[2]]; const roundShown = can[1] === 'straight sticks' && !OF1T_SIDES[s] && /^loop-/.test(body) && of1tShape(body) === s;
+    if ((!shown.test(body) && !roundShown) || (can[1] === 'a loop of yarn' && of1tShape(body) !== s)) return null;
+    const mixed = can[1] === 'two long sticks and two short sticks'; const alike = can[1] === 'four sticks, all the same length';
+    if ((mixed || alike) && !rule(s) && OF1T_SIDES[s] && !(can[3] === OF1T_HOW(s) || (alike && s === 'triangle' && can[3] === 'end to end'))) return null; return rule(s) ? 'Yes' : 'No'; }
+  const corners = /^Does (?:a|an) (circle|oval) have corners\?$/.exec(q.prompt || ''); if (corners) return of1tShape(body) === corners[1] ? 'No' : null;
+  const lean = /^If we lean a square's sides over, do we make (?:a|an) (triangle|square|long rectangle|rhombus)\?$/.exec(q.prompt || ''); if (lean) return /^made-(?:square|rhombus)-/.test(body) ? (lean[1] === 'rhombus' ? 'Yes' : 'No') : null;
+  if (q.prompt === 'Is this shape a square?') { const s = of1tShape(body); return s && s !== 'circle' && s !== 'oval' ? (s === 'square' ? 'Yes' : 'No') : null; }
+  return null; };
 const PREK_DERIVE = {
   // Learning words (pre-K 3): the one just like the picture shown; the one not like the two alike; whether the counted row holds the
   // number asked; the one in the group's color; and the shape the lesson says has those sides or corners.
@@ -2569,6 +2632,10 @@ const PREK_DERIVE = {
   // Pass OE (engineer E3): Show how many and Show it to ten, each worked out again by the OE3 readings above.
   'p3-show-hand': (q) => oe3WhichD(3, ['fingers'])(q), 'p3-show-things': (q) => oe3WhichD(3, ['blocks', 'dots'])(q), 'p3-show-same': (q) => oe3SameD(3)(q), 'p3-show-not': (q) => oe3NotD(3)(q), 'p3-show-yesno': (q) => oe3YesNoD(3)(q),
   'p4-show-hand': (q) => oe3WhichD(4, ['fingers'])(q), 'p4-show-things': (q) => oe3WhichD(4, ['blocks', 'dots'])(q), 'p4-show-same': (q) => oe3SameD(4)(q), 'p4-show-not': (q) => oe3NotD(4)(q), 'p4-show-yesno': (q) => oe3YesNoD(4)(q),
+
+  // Pass OF (engineer E1): Make a shape and Build a shape, each worked out again by the OF1T readings above (the pieces drawn).
+  'p3-make-what': (q) => of1tWhat(q), 'p3-make-many': (q) => of1tMany(q), 'p3-make-set': (q) => of1tSetOf(q), 'p3-make-fits': (q) => of1tFits(q), 'p3-make-yesno': (q) => of1tYesNo(q),
+  'p4-build-what': (q) => of1tWhat(q), 'p4-build-set': (q) => of1tSetOf(q), 'p4-build-make': (q) => of1tMake(q), 'p4-build-fits': (q) => of1tFits(q), 'p4-build-yesno': (q) => of1tYesNo(q),
 };
 // The new banks' derivations read what a question shows as well as what it says (pass MY, round one's code check): a yes or no that
 // draws birdhouse under "Do dog and house make doghouse?", "Listen. Dog. Dog." over a dog and a banana, a counted word drawn as
@@ -6535,8 +6602,9 @@ const NZ_OLD_ROWS = {
   const prek = [...new Set(L.COURSES.filter((c) => ['PK3', 'PK4'].includes(c.grade)).flatMap((c) => c.modules.flatMap((m) => m.generators)))];
   // A bank is read whole only when one of its first 40 seeds asks yes or no, as the yes-or-no reason check finds its banks (all 92 found
   // so in pass NV, the same as every seed to 2,000 finds), so the other banks' questions are never made by the thousand; a bank that
-  // throws is named (round one's code read: both catches had passed a throw in silence), and the read holds the 120 the code has (92
-  // through pass OC's records; pass OD's merge, the lead, set the code's count, 112 at pass OC's end and the eight lessons' eight).
+  // throws is named (round one's code read: both catches had passed a throw in silence), and the read holds the 130 the code has (92
+  // through pass OC's records; pass OD's merge, the lead, set the code's count, 112 at pass OC's end and the eight lessons' eight; 130 since
+  // pass OF, set to the code's count by its fix round, where 120 had stood since pass OD).
   const thrown = [];
   const probe = (g, into) => { for (let s = 1; s <= 40; s++) { let q; try { q = L.generateQuestion(g, s); } catch (e) { into.push(`${g} at seed ${s}`); return false; } if (yesNo(q)) return true; } return false; };
   const asksYesNo = (g) => probe(g, thrown);
@@ -6594,8 +6662,8 @@ const NZ_OLD_ROWS = {
   const unwaited = judge([oldClue], {}).over.some((x) => x.startsWith('p4-clue-check '));
   const show = (ids) => ids.map((g) => (readOf.has(g) ? `${g} ${pct(readOf.get(g)[0])} on ${readOf.get(g)[1]}` : `${g} not found`)).join(', ');
   const PASS_NZ = Object.keys(NZ_OLD_ROWS);
-  ok(`no one word tells the answer in any pre-K yes or no bank (${res.length} banks found by their choices, at least the 120 the code has, none throwing, seeds 1 to 2,000: no word in every Yes question and no No question, or the other way about), and the best one-word rule is right under 80 percent of the time in each but the ${Object.keys(ONE_WORD_WAITS).length} ONE_WORD_WAITS holds, each at or under its wait and within a point of it (pass NV's five: ${show(PASS_NV)}; pass NR's six: ${show(PASS_NR)}; since pass NZ the seven that waited, EARMARKS A178: ${show(PASS_NZ)}; waiting: ${Object.keys(ONE_WORD_WAITS).length ? show(Object.keys(ONE_WORD_WAITS)) : 'none'}). Planted, each judged by the same rule: the seven banks' rows as pass NY left them, each over the bound (${nzJudge.over.join(', ')}); Play with a plan's rows as round one of pass NR read them, every Yes row saying can, caught; the five older banks' rows as pass NU left them, each caught by its own words: ${nuJudge.marked.join(', ')}; round one's two only rows in place of the roof and new idea rows, ${pct(onlyRow[2])} on ${onlyRow[3]}, and Being a good friend's cannot said on its hurt friend's Yes row too, ${pct(cannotRow[2])} on ${cannotRow[3]}, each caught by the bound alone; a wait a point under its read, one two points over it, a wait for a bank under the bound and one for a bank there is not, and a waited bank with its wait taken away, and a bank made to throw while it is probed and while it is read whole, each caught`,
-    res.length >= 120 && thrown.length === 0 && [...PASS_NR, ...PASS_NV, ...PASS_NZ].every((g) => readOf.has(g)) && clean(live) && plant && nuPlant && nzPlant && onlyPlant && cannotPlant && lowered && loosened && stalePlant && unwaited && throwPlant && dealPlant,
+  ok(`no one word tells the answer in any pre-K yes or no bank (${res.length} banks found by their choices, at least the 130 the code has, none throwing, seeds 1 to 2,000: no word in every Yes question and no No question, or the other way about), and the best one-word rule is right under 80 percent of the time in each but the ${Object.keys(ONE_WORD_WAITS).length} ONE_WORD_WAITS holds, each at or under its wait and within a point of it (pass NV's five: ${show(PASS_NV)}; pass NR's six: ${show(PASS_NR)}; since pass NZ the seven that waited, EARMARKS A178: ${show(PASS_NZ)}; waiting: ${Object.keys(ONE_WORD_WAITS).length ? show(Object.keys(ONE_WORD_WAITS)) : 'none'}). Planted, each judged by the same rule: the seven banks' rows as pass NY left them, each over the bound (${nzJudge.over.join(', ')}); Play with a plan's rows as round one of pass NR read them, every Yes row saying can, caught; the five older banks' rows as pass NU left them, each caught by its own words: ${nuJudge.marked.join(', ')}; round one's two only rows in place of the roof and new idea rows, ${pct(onlyRow[2])} on ${onlyRow[3]}, and Being a good friend's cannot said on its hurt friend's Yes row too, ${pct(cannotRow[2])} on ${cannotRow[3]}, each caught by the bound alone; a wait a point under its read, one two points over it, a wait for a bank under the bound and one for a bank there is not, and a waited bank with its wait taken away, and a bank made to throw while it is probed and while it is read whole, each caught`,
+    res.length >= 130 && thrown.length === 0 && [...PASS_NR, ...PASS_NV, ...PASS_NZ].every((g) => readOf.has(g)) && clean(live) && plant && nuPlant && nzPlant && onlyPlant && cannotPlant && lowered && loosened && stalePlant && unwaited && throwPlant && dealPlant,
     JSON.stringify({ live, thrown, nu: nuJudge.marked, nz: nzJudge.over, only: onlyJ, cannot: cannotJ, lowered, loosened, stale: staleJ, unwaited, throwPlant, dealPlant })); })(); }
 // My voice tells more, Words for people and Two steps (pass NY, EARMARKS A181: the findings of pass NX's measured lesson reads in these
 // three lessons, each read against the project before it was fixed). In plain terms: each check below holds one thing the pass fixed,
@@ -8403,6 +8471,8 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     // Show how many and Show it to ten (pass OE, engineer E3): fingers held up, one hand to five and two hands from six to ten, and a group
     // of one to ten blocks, plain, big or little, as OE3Fingers and OE3Things in src/ui.jsx draw them.
     else if (q.visual && q.visual.kind === 'fingers') { if (!(Number.isInteger(q.visual.count) && q.visual.count >= 1 && q.visual.count <= 10)) problems.push('fingers out of range'); }
+    // The pieces of a shape (pass OF, engineer E1): a drawing the screen has words for and draws (OF1_PIECES, OF1_Sticks).
+    else if (q.visual && q.visual.kind === 'sticks') { if (!(typeof q.visual.show === 'string' && Object.hasOwn(L.OF1_PIECES, q.visual.show))) problems.push('a drawing of pieces the screen cannot draw'); }
     else if (q.visual && q.visual.kind === 'things') { if (!(q.visual.name === 'block' && Number.isInteger(q.visual.count) && q.visual.count >= 1 && q.visual.count <= 10 && [undefined, 'big', 'little'].includes(q.visual.look))) problems.push('blocks out of range'); }
     else if (q.visual && !(q.visual.shaded >= 0 && q.visual.shaded <= q.visual.parts)) problems.push('visual out of range');
     // A face choice (pass MD) is one of the feelings FeelingFace draws (four, and since pass MN worried and embarrassed), and a
@@ -9670,7 +9740,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     for (const e of Object.values(q.whyNot || {})) if (!fits(q, e)) off.push(`${g}: "${q.prompt}" ${e.name} ${e.why}`); }
   const planted = !fits({ prompt: 'Are glad and happy opposites?' }, { why: 'would mean they do, but they do not.' }) && fits({ prompt: 'Is this the letter B?' }, { why: 'means it is B, but it has two round bumps.' })
     && !fits({ prompt: 'Do I say it right?' }, { why: 'would mean I got it wrong, but I did not.' });
-  ok(`a yes-or-no reason in every pre-K bank that asks yes or no names a word of its own question (pass MQ; since pass MX all ${banks.length} found by their choices; a reason naming nothing planted and caught, and one fitting only by the pronoun I)`, banks.length >= 128 && off.length === 0 && planted, [...new Set(off)].slice(0, 3).join(' | ')); })(); }
+  ok(`a yes-or-no reason in every pre-K bank that asks yes or no names a word of its own question (pass MQ; since pass MX all ${banks.length} found by their choices; a reason naming nothing planted and caught, and one fitting only by the pronoun I)`, banks.length >= 130 && off.length === 0 && planted, [...new Set(off)].slice(0, 3).join(' | ')); })(); }
 
 // Q83 (a), Mikey: "Q83 - A (I want the correct form and don't want to make it confusing)" (pass MX, round two's alignment read: no test
 // held it). Every wrong form a pre-K "Which one says it right?" question offers, and the form a No yes or no "Do we say, X?" asks
@@ -9928,7 +9998,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
 // run that read a tenth of the questions, or skipped most banks, still passed. Each is a named floor now, so the floor guard
 // (tests/floor-guard.test.mjs) fails a lowering that no Loosened item names; a change that adds banks or questions raises them to its
 // own count.
-const PREK_DERIVE_FLOORS = { banks: 737, questions: 31591 };   // since pass OE's merge (the lead): the code's own count on the merged tree, run with the floors raised in a copy so the line printed (rules-block parts 81, 86 and 87): 737 banks, 31,591 questions and 44,110 mutants, the four engineers' forty banks (each engineer's own count added up to the same, 1,640 questions); since pass OD's round one (fix engineer FA; R1-C MUST FIX 2): the code's own count, run on FA's finished copy with the banks floor raised so the line printed (rules-block parts 81, 86 and 87): 697 banks, 29,951 questions and 42,301 mutants, the 29,925 round one's code read ran on its copy and the 26 questions FA's yes or no rows add (the merge's 29,923 had been added up from the engineers' counts, never run); since pass OD's merge (the lead): the four engineers' forty banks; since pass OD (engineer E2): the code's own count with Draw about the story's and Draw and write about a story's ten banks (657 and 29,383 before, since pass OC)
+const PREK_DERIVE_FLOORS = { banks: 747, questions: 31684 };   // since pass OF's fix round (the lead, from the whole run on round two's copy: 747 banks, 31,684 questions and 44,215 mutants, fix engineer FA's yes or no banks grown to eighteen rows); since pass OF (engineer E1): the code's own count on engineer E1's copy, run with the floors raised in a copy so the line printed (rules-block parts 81, 86 and 87): 747 banks, 31,670 questions and 44,201 mutants, Make a shape's and Build a shape's ten banks and 79 questions; since pass OE's merge (the lead): the code's own count on the merged tree, run with the floors raised in a copy so the line printed (rules-block parts 81, 86 and 87): 737 banks, 31,591 questions and 44,110 mutants, the four engineers' forty banks (each engineer's own count added up to the same, 1,640 questions); since pass OD's round one (fix engineer FA; R1-C MUST FIX 2): the code's own count, run on FA's finished copy with the banks floor raised so the line printed (rules-block parts 81, 86 and 87): 697 banks, 29,951 questions and 42,301 mutants, the 29,925 round one's code read ran on its copy and the 26 questions FA's yes or no rows add (the merge's 29,923 had been added up from the engineers' counts, never run); since pass OD's merge (the lead): the four engineers' forty banks; since pass OD (engineer E2): the code's own count with Draw about the story's and Draw and write about a story's ten banks (657 and 29,383 before, since pass OC)
 ok(`every pre-K bank's answer is derived again: each of its questions keyed wrong is caught (${PREK_BANKS.size} banks, ${prekQuestions} questions, ${prekMutants} mutants; floors ${PREK_DERIVE_FLOORS.banks} and ${PREK_DERIVE_FLOORS.questions}, the code's own counts)`, PREK_UNCAUGHT.size === 0 && PREK_BANKS.size >= PREK_DERIVE_FLOORS.banks && prekQuestions >= PREK_DERIVE_FLOORS.questions, [...PREK_UNCAUGHT.entries()].map(([g, m]) => `${g} (${m.length}: ${m[0]})`).join(' | '));
 // Why each wrong answer does not fit (pass MH): the pre-K 3 checks above, on a line of their own, over every choice kind the
 // two pre-K 3 courses use (70 when pass MH wrote them; the two tracing kinds have no choices).
@@ -11207,7 +11277,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
   const yesShare = (g) => { const qs = gen(g).filter(yesNo); return qs.filter((q) => q.answer === 'Yes').length / qs.length; };
   const evenNow = Object.keys(R1_ABILITY).map((g) => [g, Math.round(1000 * yesShare(g)) / 10]);
   ok(`no pre-K yes or no question asks what a child can do (${ynBanks.length} banks found by their choices, seeds 1 to 2,000, none saying can you, could you, can we, could we, are you able or able to but in words it quotes after ask, say or tell), and the six banks whose rows were reworded answer Yes 40 to 60 percent of the time alone (${evenNow.map(([g, v]) => `${g} ${v}`).join(', ')}); planted, the twelve rows as round one read them (${r1Caught} caught) and a row in each other form, caught, and four near misses passed`,
-    ynBanks.length >= 120 && abilityNow.length === 0 && r1Caught === 12 && OTHER_FORMS.every(asksAbility) && !NEAR.some(asksAbility) && evenNow.every(([, v]) => v >= 40 && v <= 60), JSON.stringify({ abilityNow, r1Caught, evenNow }));
+    ynBanks.length >= 130 && abilityNow.length === 0 && r1Caught === 12 && OTHER_FORMS.every(asksAbility) && !NEAR.some(asksAbility) && evenNow.every(([, v]) => v >= 40 && v <= 60), JSON.stringify({ abilityNow, r1Caught, evenNow }));
 
   // 2. Every question the two banks kindergarten shares with pre-K 4 asks (the good choice and the which helper questions) is said on a
   //    line, and in the paragraphs an educator reads, of each lesson that deals it (round one's lesson read, its item 10: Rules and helpers'
@@ -11358,7 +11428,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
   const pizzaPlant = plantWith('p4-plan-yesno', swapPrompt('Do friends make plans for pretend play?', 'Do friends make plans for pretend play, like a pizza shop?'), () => endsIn('p4-plan-yesno').length);
   const littleWord = gen('p3-words-yesno', 400).some((q) => q.prompt === 'Does a little word, like the, count as a word?');
   ok(`no pre-K yes or no question gives an example of its own answer at its end (${yesNoBanks10.length} banks, seeds 1 to 400); planted, the card row as round one read it and the pizza shop row, each caught in its bank, and the little word row, whose example names its subject mid-question, passed`,
-    yesNoBanks10.length >= 120 && endsNow.length === 0 && cardPlant === 1 && pizzaPlant === 1 && littleWord, JSON.stringify({ endsNow, cardPlant, pizzaPlant, littleWord }));
+    yesNoBanks10.length >= 130 && endsNow.length === 0 && cardPlant === 1 && pizzaPlant === 1 && littleWord, JSON.stringify({ endsNow, cardPlant, pizzaPlant, littleWord }));
 
   // 11. (The lead, from fix engineer FA's report, its outside item 7.) Helpers all around's question on who helps everyone follow the
   //     rules, new in the pass, is told by no other question of the lesson: no explanation or more right answers line of its banks holds
@@ -14119,7 +14189,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
   const besideNow = besideOk(L.PAIR_DRAWINGS) && L.dotsBesideDrawing({ kind: 'dots', count: 2 }, { kind: 'spots', thing: 'star', at: [[0, 0]], box: [3, 2] }).frame === 2; const besidePlant = !besideOk(L.PAIR_DRAWINGS.filter((k) => k !== 'spots'));
   const drawNow = screensDraw(uiSrc) && besideNow;
   const drawPlant = !screensDraw(uiSrc.replace('open: checked && wasCorrect', 'open: false')) && !screensDraw(uiSrc.replace("if (visual.kind === 'spots') return", "if (visual.kind === 'spotz') return")) && !screensDraw(uiSrc.replace('const OE2_GLANCE_MS = 2000;', 'const OE2_GLANCE_MS = 9000;'))
-    && !screensDraw(uiSrc.replace("'item', 'spots', 'fingers', 'things'].includes(v.kind)", "'item', 'fingers', 'things'].includes(v.kind)"));
+    && !screensDraw(uiSrc.replace("'item', 'spots', 'fingers', 'things'", "'item', 'fingers', 'things'"));
   const { COLOR_PAGES } = await import('../src/stories.mjs');
   const pageOk = (pages) => [['quick-look', 'D353'], ['quick-look-six', 'D354']].every(([m, d]) => Array.isArray(pages[m]) && pages[m][0] === d && (String(pages[m][1]).match(/,| and | with /g) || []).length >= 2);
   const colorNow = pageOk(COLOR_PAGES); const colorPlant = !pageOk({ ...COLOR_PAGES, 'quick-look-six': undefined });
@@ -14348,7 +14418,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
   // With them, where the screen lays them out: a lesson's fingers and blocks on a paper sized to them (snugKind), a hand one picture a
   // short phone draws smaller (ONE_PICTURE_CHOICE), and the blocks in the phone-wide column of picture answers.
   const drawn = ["visual.kind === 'fingers'", "visual.kind === 'things'", "visual.kind === 'ways'", '/^fingers:\\d+$/.test(c) ? <OE3Fingers', '/^things:[a-z]+-\\d+(?:-(?:big|little))?$/.test(c) ? <OE3Things',
-    "'fingers', 'things'].includes(v.kind)", 'solid|dice|fingers):/;', '|things:)/.test(String(c))'].filter((x) => !ui.includes(x));
+    "'fingers', 'things'", 'solid|dice|fingers', '|things:)/.test(String(c))'].filter((x) => !ui.includes(x));
   // The fingers up for each count, read from OE3Hand's own lines: a finger at place i (0 the little finger, 3 the pointer) is up from 4 - i.
   const handSrc = (ui.match(/function OE3Hand\([\s\S]*?\n}\n/) || [''])[0];
   const upRule = /const raised = \(i\) => n >= 4 - i;/.test(handSrc) && /const thumbUp = n >= 5;/.test(handSrc) && /two \? 5 : n/.test(ui) && /up=\{n - 5\} mirror/.test(ui);
@@ -16262,9 +16332,9 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   ok('every question names a stage the platform knows', L.WONDER.every((w) => L.LIFE_STAGES.some((st) => st.id === w.stage)));
   // Every First steps lesson, so the course is finished (since pass OA with its two Self-Concept lessons, and since pass OB with Our
   // classroom jobs, Take care of our things, Keeping a friend and Remember the rules, and since pass OE with Count to thirty, Quick look
-  // to six, Show it to ten and Ways to make a number; a lesson the course gains joins this list, or the course reads as unfinished and
+  // to six, Show it to ten and Ways to make a number, and since pass OF with Build a shape; a lesson the course gains joins this list, or the course reads as unfinished and
   // nothing unlocks).
-  { const done = ['colours', 'same-and-different', 'match-the-vehicles', 'match-the-things', 'match-the-water-animals', 'match-the-land-animals', 'match-the-shapes', 'match-the-solids', 'more-and-fewer-5', 'bigger-and-smaller', 'patterns', 'count-to-3', 'first-strokes', 'connect-the-dots', 'draw-the-shapes', 'taking-turns', 'big-bigger-biggest', 'helpers-all-around', 'my-space-your-space', 'i-can-not-yet', 'when-it-is-hard', 'stay-with-it', 'our-classroom-jobs', 'take-care-of-things', 'feelings-show', 'how-friends-feel', 'good-friend', 'play-together', 'play-with-a-plan', 'say-it-to-fit', 'any-size-any-turn', 'keep-a-friend', 'remember-the-rules', 'count-to-thirty', 'quick-look-six', 'show-ten', 'ways-to-make'].map((id, i) => ({ type: 'attempt_completed', at: `u${i}`, startedAt: 'u', moduleId: id, seed: 1, core: [], review: null, coreCorrect: 5, coreTotal: 5 }));
+  { const done = ['colours', 'same-and-different', 'match-the-vehicles', 'match-the-things', 'match-the-water-animals', 'match-the-land-animals', 'match-the-shapes', 'match-the-solids', 'more-and-fewer-5', 'bigger-and-smaller', 'patterns', 'count-to-3', 'first-strokes', 'connect-the-dots', 'draw-the-shapes', 'taking-turns', 'big-bigger-biggest', 'helpers-all-around', 'my-space-your-space', 'i-can-not-yet', 'when-it-is-hard', 'stay-with-it', 'our-classroom-jobs', 'take-care-of-things', 'feelings-show', 'how-friends-feel', 'good-friend', 'play-together', 'play-with-a-plan', 'say-it-to-fit', 'any-size-any-turn', 'keep-a-friend', 'remember-the-rules', 'count-to-thirty', 'quick-look-six', 'show-ten', 'ways-to-make', 'build-a-shape'].map((id, i) => ({ type: 'attempt_completed', at: `u${i}`, startedAt: 'u', moduleId: id, seed: 1, core: [], review: null, coreCorrect: 5, coreTotal: 5 }));
     ok('finishing a course unlocks the next course up in that subject', JSON.stringify(L.coursesToUnlock([L.makeCoursesEnabledEvent(['first-steps-pk'], 't'), ...done])) === '["counting-k"]');
     ok('nothing unlocks while a course is unfinished', L.coursesToUnlock([L.makeCoursesEnabledEvent(['first-steps-pk'], 't'), ...done.slice(0, 2)]).length === 0); }
   // The cadence: one reflection after every two different lessons worked, rotating through the pool
@@ -16364,9 +16434,9 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
     const relabeled = planted(OC[1], (w) => { w.theme = 'failure'; }, () => PREK.some(hardFirst));
     const elsewhere = met('counting-k', 16).map((w) => w.id);
     const at = (id) => L.WONDER.findIndex((w) => w.id === id);
-    ok('in each pre-K course pass OC\'s two questions are met straight after pass OA\'s eight and pass OB\'s six following a hard round, the failure question first and the two themes by turns, 19 of the course\'s own in pre-K 3 and 18 in pre-K 4 since pass OE, whose three and one come after them (EARMARKS A151; a course list emptied, one course named alone and the feelings question relabeled failure, each planted, caught; in a course neither names, neither is among the first sixteen met)',
+    ok('in each pre-K course pass OC\'s two questions are met straight after pass OA\'s eight and pass OB\'s six following a hard round, the failure question first and the two themes by turns, 20 of the course\'s own in pre-K 3 and 18 in pre-K 4 since pass OF, pass OE\'s three and one and pass OF\'s one, in pre-K 3, coming after them (EARMARKS A151; a course list emptied, one course named alone and the feelings question relabeled failure, each planted, caught; in a course neither names, neither is among the first sixteen met)',
       OC.every((id) => L.WONDER.some((w) => w.id === id)) && find(OC[0]).theme === 'failure' && find(OC[1]).theme === 'feelings' && now && !noCourse && !oneCourse && !relabeled
-      && own('very-first-steps-pk3').length === 19 && own('first-steps-pk').length === 18 && elsewhere.length === 16 && !elsewhere.some((id) => OC.includes(id))
+      && own('very-first-steps-pk3').length === 20 && own('first-steps-pk').length === 18 && elsewhere.length === 16 && !elsewhere.some((id) => OC.includes(id))
       && at(OC[0]) > at(OB_HARD[OB_HARD.length - 1]) && at(OC[1]) === at(OC[0]) + 1,
       JSON.stringify({ now, noCourse, oneCourse, relabeled, pk3: met('very-first-steps-pk3', 16).map((w) => w.id), pk4: met('first-steps-pk', 17).map((w) => w.id), elsewhere })); }
   ok('nothing is due when every question is turned off', L.nextWonder(two, 'counting-k', L.setAllWonder(L.emptyWonderReview(), false)) === null && L.nextWonder(two, 'counting-k', L.emptyWonderReview()) !== null);
@@ -16686,7 +16756,7 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
       const oc = OC_IDS.map((id) => L.WONDER.find((w) => w.id === id)).filter(Boolean);
       const withShort = earlyAll.filter((w) => Array.isArray(w.simple));
       const shaped = oc.length === 2 && oc.every((w) => w.stage === 'early' && w.answerMode === 'pick' && w.options.length === 3 && w.courseIds.join() === 'very-first-steps-pk3,first-steps-pk' && Array.isArray(w.simple) && w.simple.length === 4 && w.perspectives.length === 4)
-        && oc[0].theme === 'failure' && oc[1].theme === 'feelings' && earlyAll.length === 183 && withShort.length === 181 && earlyAll.slice(-18, -16).map((w) => w.id).join() === OC_IDS.join();
+        && oc[0].theme === 'failure' && oc[1].theme === 'feelings' && earlyAll.length === 185 && withShort.length === 183 && earlyAll.slice(-20, -18).map((w) => w.id).join() === OC_IDS.join();
       const sameOpening = (lines) => { const seen = new Map(); const twice = []; for (const says of lines) { const k = says.toLowerCase().replace(/[^a-z\s-]/g, '').split(/\s+/).slice(0, 4).join(' '); if (seen.has(k)) twice.push(k); seen.set(k, true); } return twice; };
       const runsOf = (says) => { const ws = says.toLowerCase().replace(/[^a-z\s-]/g, '').split(/\s+/).filter(Boolean); return ws.slice(0, -3).map((_, i) => ws.slice(i, i + 4).join(' ')); };
       const heard = withShort.flatMap((w) => w.simple.map((v, at) => ({ id: w.id, at, says: v.says })));
@@ -16709,7 +16779,7 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
       const nearEchoes = [['w-early-did-not-like-my-book', 3, 'At page two, I said my book was no good.'], ['w-early-did-not-like-my-book', 2, 'No picking! She gave thanks for our full shelf.']];
       const twice = sameOpening(shorts); const echoes = oc.flatMap((w) => w.simple.flatMap((v, at) => echoOf(w.id, at, v.says)));
       const long = tooLong(shorts); const grown = [...shorts, ...longs].filter((t) => GROWN_TURN.test(t)); const yes = shorts.filter((t) => FRIEND_YES.test(t)); const off = apart(THINGS, oc);
-      ok('pass OC\'s two early questions keep their shape (the two before pass OD\'s eight and pass OE\'s eight, of 183 since pass OE, a failure question and then a feelings question, both pre-K courses), no two of their short voices open on the same four words, none shares a run of four words with any other early short voice, none is longer than 150 characters, the feelings question has a short voice that says sad, none turns to its grown years, states an age or rests on a friend\'s yes, and each short voice\'s own thing is in its long voice (the first draft\'s lines, planted, caught; their near misses pass)',
+      ok('pass OC\'s two early questions keep their shape (the two before pass OD\'s eight, pass OE\'s eight and pass OF\'s two, of 185 since pass OF, a failure question and then a feelings question, both pre-K courses), no two of their short voices open on the same four words, none shares a run of four words with any other early short voice, none is longer than 150 characters, the feelings question has a short voice that says sad, none turns to its grown years, states an age or rests on a friend\'s yes, and each short voice\'s own thing is in its long voice (the first draft\'s lines, planted, caught; their near misses pass)',
         shaped && twice.length === 0 && sameOpening(draftOpening).length === 1 && sameOpening(nearOpening).length === 0
         && echoes.length === 0 && draftEchoes.every(([id, at, says]) => echoOf(id, at, says).length >= 1) && nearEchoes.every(([id, at, says]) => echoOf(id, at, says).length === 0)
         && long.length === 0 && tooLong(['x'.repeat(151)]).length === 1 && tooLong(['x'.repeat(150)]).length === 0
@@ -18038,7 +18108,8 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
 })(); }
 { await (async () => { // Taught before asked: a ratchet on tools/untaught.mjs. History is clean; the rest may only shrink.
   const STOP = new Set(['yes', 'no', 'true', 'false', 'same', 'different', 'more', 'fewer', 'less', 'bigger', 'smaller', 'both', 'neither', 'none', 'all']);
-  const wordy = (a) => typeof a === 'string' && !/\d/.test(a) && a.trim().split(/\s+/).length <= 3 && !STOP.has(a.toLowerCase().replace(/[.!]$/, '')) && !/^(dots|shape|item|pic|art|icon|swatch|letters|solid|face):/.test(a) && a.length > 1;
+  // A picture is never a recall answer: since pass OF (engineer E1) the pieces of a shape too (sticks:made-square-long), as in the tool.
+  const wordy = (a) => typeof a === 'string' && !/\d/.test(a) && a.trim().split(/\s+/).length <= 3 && !STOP.has(a.toLowerCase().replace(/[.!]$/, '')) && !/^(dots|shape|item|pic|art|icon|swatch|letters|solid|face|sticks):/.test(a) && a.length > 1;
   const untaught = (m) => { const ex = m.lesson.example || {}; const taught = [...m.lesson.paragraphs, m.lesson.keyIdea, ex.caption || '', ex.formula || '', ex.text || '', ...(m.lesson.script || []).map((x) => x.say)].join(' ').toLowerCase();
     for (const g of new Set(m.generators)) for (let seed = 1; seed <= 40; seed++) { const q = L.generateQuestion(g, seed); if (q.type !== 'choice' || !wordy(q.answer)) continue; const a = String(q.answer).toLowerCase().replace(/[.!]$/, ''); if (!taught.includes(a) && !`${q.story || ''} ${q.prompt || ''}`.toLowerCase().includes(a)) return true; } return false; };
   const flagged = L.MODULES.filter((m) => L.getCourse(m.courseId).subject !== 'Reading' && untaught(m)); const history = flagged.filter((m) => ['History', 'Science'].includes(L.getCourse(m.courseId).subject));
@@ -19824,7 +19895,7 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
   const otherPair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
   const otherPriv = await crypto.subtle.exportKey('jwk', otherPair.privateKey);
   ok('a code signed with any other key is refused', (await L.checkLicenseCode(await L.makeLicenseCode(otherPriv, { id: 'X', name: 'Y', year: '2026-27', until: '2027-07-31' }), new Date('2026-10-01'))).ok === false);
-  ok('pre-K 3, pre-K 4 and kindergarten courses are free, grade 1 and up are not', L.COURSES.filter(L.courseIsFree).length > 0 && L.COURSES.every((c) => L.courseIsFree(c) === ['PK3', 'PK4', 'K'].includes(c.grade)) && L.COURSES.filter(L.courseIsFree).reduce((n, c) => n + c.modules.length, 0) === 269)   // 269 since pass OE's merge (the lead: the eight Domain V lessons, counted by L.COURSES on the merged tree); 261 since pass OD's merge (the lead): the four engineers' eight lessons; 255 since pass OD: engineer E2's Draw about the story and Draw and write about a story; 253 since pass OC: engineer E's I like books! and Pick a book; 251 since pass OB: engineer A's Clean-up time, Classroom helpers, Our classroom jobs and Take care of our things, engineer B's Play beside, play with, My friends and Keeping a friend, and engineer R's Rules at school and Remember the rules; 242 since pass OA: engineer A's My body and my space, What I like and what I can do, My space and your space and I can, and I am learning, and engineer B's Try again, One thing at a time, When it is hard and Stay with it; 234 since pass NR's second wave, That is like me! and That reminds me!; 232 since pass NR's Words all around us and Print tells us something; 230 since pass NP's second wave, Hold a book and Which way we read; 228 since pass NP's What happens next?, Act it out, Story clues and Tell it again; 224 since pass NM's Listen to the story, Pictures and words and Questions about a story; 221 since pass NL's Almost the same and More small letters; 219 since pass NK's second wave, Small letters and End marks; 217 since pass NK's A, E and I, O and U, Any size, any turn and Rectangles; 213 since pass NI's Q, V and Y and Write your name; 211 since pass NF's Hear it in a word and Look and write; 209 since pass NE's two pre-K 4 lessons;   // 86 plus computer science (FS), economics (FV), art and music (GE), philosophy (GL), psychology (GP) and speech (GT), four modules each, plus the five kindergarten science modules of earmark E1 (pass KK) the two Counting modules of earmark E2 (pass KL) the seven Me and my community modules of earmark E3 (passes KM and KN) the seven Taking care of me modules of earmark E4 (passes KO and KP) the four Tell, show, step and repeat modules of earmark E5 (passes KQ and KR) and the five Letters tracing modules of earmark E6 (pass KS), plus the two Very First Steps feelings modules of earmark E12 (pass MD) and its One more and one fewer and Listen and Point's Words that rhyme (pass ME), plus Very First Steps' Can I play too? and First Steps' three feelings lessons of earmarks E12 and E13 (pass MN), plus First Steps' Let's play together of earmark E13 and Listen and Point's Two steps and Two ideas and First Sounds and Letters' Three steps of earmarks E12 and E13 (pass MO), plus Listen and Point's Learning words and People and events, Very First Steps' Talking with a friend, and First Sounds and Letters' More learning words and Words that go together of earmarks E12 and E13 (pass MQ), plus the nine second halves of Mikey's answer to Q70 (pass MR: four of pre-K 3's, five of pre-K 4's), plus Very First Steps' Say what you need and First Steps' Say it to fit and First Sounds and Letters' Things we do of earmarks E12 and E13 (pass MS), plus Very First Steps' A voice to fit the place, Listen and Point's My voice goes up and down and First Sounds and Letters' My voice tells more of earmarks E12 and E13 (pass MV), plus Listen and Point's Say it in a sentence and One cat, two cats and First Sounds and Letters' Longer sentences and Words that change of earmarks E12 and E13 (pass MW), plus First Sounds and Letters' She, he and they, the second half of Words that change by Mikey's Q70 at his answer to Q83, and Listen and Point's Words in a sentence and First Sounds and Letters' Count the words of earmarks E12 and E13 (pass MX), plus Listen and Point's Two words make one and First Sounds and Letters' Clap the beats of earmarks E12 and E13 (pass MY), plus Listen and Point's Cat or hat? and First Sounds and Letters' Same word or different? of earmarks E12 and E13 (pass MZ), plus Listen and Point's Sun and sock and First Sounds and Letters' Think of a word of earmarks E12 and E13 and Put the beats together, Clap the beats' second half by earmark A75 (pass NA), plus Listen and Point's Dog and frog and First Sounds and Letters' Star and spoon and Make a rhyme of earmarks E12 and E13 (pass NB), plus Listen and Point's Sounds in a word and Draw and tell and First Sounds and Letters' The very first sound, Sound by sound and Write to tell of earmarks E12 and E13 (pass NC)
+  ok('pre-K 3, pre-K 4 and kindergarten courses are free, grade 1 and up are not', L.COURSES.filter(L.courseIsFree).length > 0 && L.COURSES.every((c) => L.courseIsFree(c) === ['PK3', 'PK4', 'K'].includes(c.grade)) && L.COURSES.filter(L.courseIsFree).reduce((n, c) => n + c.modules.length, 0) === 271)   // 271 since pass OF (engineer E1: Make a shape and Build a shape, counted by L.COURSES); 269 since pass OE's merge (the lead: the eight Domain V lessons, counted by L.COURSES on the merged tree); 261 since pass OD's merge (the lead): the four engineers' eight lessons; 255 since pass OD: engineer E2's Draw about the story and Draw and write about a story; 253 since pass OC: engineer E's I like books! and Pick a book; 251 since pass OB: engineer A's Clean-up time, Classroom helpers, Our classroom jobs and Take care of our things, engineer B's Play beside, play with, My friends and Keeping a friend, and engineer R's Rules at school and Remember the rules; 242 since pass OA: engineer A's My body and my space, What I like and what I can do, My space and your space and I can, and I am learning, and engineer B's Try again, One thing at a time, When it is hard and Stay with it; 234 since pass NR's second wave, That is like me! and That reminds me!; 232 since pass NR's Words all around us and Print tells us something; 230 since pass NP's second wave, Hold a book and Which way we read; 228 since pass NP's What happens next?, Act it out, Story clues and Tell it again; 224 since pass NM's Listen to the story, Pictures and words and Questions about a story; 221 since pass NL's Almost the same and More small letters; 219 since pass NK's second wave, Small letters and End marks; 217 since pass NK's A, E and I, O and U, Any size, any turn and Rectangles; 213 since pass NI's Q, V and Y and Write your name; 211 since pass NF's Hear it in a word and Look and write; 209 since pass NE's two pre-K 4 lessons;   // 86 plus computer science (FS), economics (FV), art and music (GE), philosophy (GL), psychology (GP) and speech (GT), four modules each, plus the five kindergarten science modules of earmark E1 (pass KK) the two Counting modules of earmark E2 (pass KL) the seven Me and my community modules of earmark E3 (passes KM and KN) the seven Taking care of me modules of earmark E4 (passes KO and KP) the four Tell, show, step and repeat modules of earmark E5 (passes KQ and KR) and the five Letters tracing modules of earmark E6 (pass KS), plus the two Very First Steps feelings modules of earmark E12 (pass MD) and its One more and one fewer and Listen and Point's Words that rhyme (pass ME), plus Very First Steps' Can I play too? and First Steps' three feelings lessons of earmarks E12 and E13 (pass MN), plus First Steps' Let's play together of earmark E13 and Listen and Point's Two steps and Two ideas and First Sounds and Letters' Three steps of earmarks E12 and E13 (pass MO), plus Listen and Point's Learning words and People and events, Very First Steps' Talking with a friend, and First Sounds and Letters' More learning words and Words that go together of earmarks E12 and E13 (pass MQ), plus the nine second halves of Mikey's answer to Q70 (pass MR: four of pre-K 3's, five of pre-K 4's), plus Very First Steps' Say what you need and First Steps' Say it to fit and First Sounds and Letters' Things we do of earmarks E12 and E13 (pass MS), plus Very First Steps' A voice to fit the place, Listen and Point's My voice goes up and down and First Sounds and Letters' My voice tells more of earmarks E12 and E13 (pass MV), plus Listen and Point's Say it in a sentence and One cat, two cats and First Sounds and Letters' Longer sentences and Words that change of earmarks E12 and E13 (pass MW), plus First Sounds and Letters' She, he and they, the second half of Words that change by Mikey's Q70 at his answer to Q83, and Listen and Point's Words in a sentence and First Sounds and Letters' Count the words of earmarks E12 and E13 (pass MX), plus Listen and Point's Two words make one and First Sounds and Letters' Clap the beats of earmarks E12 and E13 (pass MY), plus Listen and Point's Cat or hat? and First Sounds and Letters' Same word or different? of earmarks E12 and E13 (pass MZ), plus Listen and Point's Sun and sock and First Sounds and Letters' Think of a word of earmarks E12 and E13 and Put the beats together, Clap the beats' second half by earmark A75 (pass NA), plus Listen and Point's Dog and frog and First Sounds and Letters' Star and spoon and Make a rhyme of earmarks E12 and E13 (pass NB), plus Listen and Point's Sounds in a word and Draw and tell and First Sounds and Letters' The very first sound, Sound by sound and Write to tell of earmarks E12 and E13 (pass NC)
   const mixed = ['counting-k', 'reading-3', 'letters-k'];
   ok('without a license only the free courses open; with one, all of them do', JSON.stringify(L.openCourseIds(mixed, false)) === JSON.stringify(['counting-k', 'letters-k']) && L.openCourseIds(mixed, true).length === 3);
   ok('the app carries a public key only, marked as the development key until launch', !('d' in L.LICENSE_PUBLIC_KEY) && L.LICENSE_KEY_IS_DEVELOPMENT === true);
@@ -23549,6 +23620,275 @@ const moreRightProblems = (L) => { const r = {};
 // The run's memory (pass NT, EARMARKS L36): the most the process held, as the system measured it, and the highest heap read at a check
 // (garbage not yet collected included), against the heap's limit, so a run growing toward its limit says so in its own last lines, before
 // the summary, which stays the last line for check.sh's step 1.
+// Pass OF (engineer E1): Make a shape (pre-K 3) and Build a shape (pre-K 4), PK3 and PK4 V.B.3 in part with Head Start's P-MATH 9 in part,
+// each held in a block of its own from the start, as pass OE's lessons were. One reader of the rules both blocks share (of1tLesson), each
+// rule with a plant that trips it: every question keyed and each kind dealt in a round; the blind habits alone and in rounds as built (the
+// first button, one choice, Yes), each group under chance and the tool's own margin; every kind modeled on a line in its bank's own words,
+// its answer the next sentence; the shared sentence the key idea and the last line; every question derived again and near misses derived
+// to nothing; the two new names in no other lesson, bank or story; the coloring page and the painting on the first line, its alt its ledger
+// scene; no screen holding two shapes of a pair (SHAPE_NEVER) and no rectangle named without long; nothing small enough to choke on in the
+// lesson's words; the lines' shape; every word the banks' explanations and reasons stand on said in the lines; every drawing the lessons
+// and banks show one the screen draws and has words for; the course, order, requirement and skill. Since round one's fixes (fix engineer
+// FA, from both of round one's reads): the screen alone and a group of either length as one choice, a yes or no by its opening, its pieces
+// and its shape, one judge of every explanation, reason, More right answer and sticks choice's name, and a short piece of yarn, each with
+// its plants.
+const of1tLesson = async (cfg) => {
+  const MOD = cfg.mod; const mod = L.getModule(MOD); const BANKS = [...new Set(mod.generators)]; const script = mod.lesson.script;
+  const gen = (g, n) => Array.from({ length: n }, (_, i) => ({ ...L.generateQuestion(g, i + 1), genId: g }));
+  const pct = (v) => Math.round(v * 1000) / 10; const sentencesOf = (t) => String(t).split(L.SENTENCE_BREAK).map((x) => x.trim()).filter(Boolean);
+  const { roundsOf: blindRounds } = await import('../tools/blind-read.mjs');
+  const RG = blindRounds(L, MOD, 1000); const played = [...RG.first, ...RG.later];
+  const q2000 = Object.fromEntries(BANKS.map((g) => [g, gen(g, 2000)])); const bad = {}; const plants = {}; const info = {};
+  // 1. Every question keyed, and every kind dealt in a round (a round asks about each shape once while it can).
+  const keyed = (q) => Array.isArray(q.aboutWords) && q.aboutWords.length > 0 && q.aboutWords.every((w) => typeof w === 'string' && w.trim().length > 0);
+  const kindShort = (RR) => RR.filter((r) => new Set(r.map((q) => q.genId)).size < BANKS.length).length / RR.length;
+  info.short = pct(kindShort(played));
+  bad.keys = [...BANKS.filter((g) => !q2000[g].slice(0, 400).every(keyed)), ...(kindShort(played) > 0.03 ? ['kinds handed on'] : [])];
+  plants.keys = !keyed({ ...q2000[BANKS[0]][0], aboutWords: [] }) && kindShort([played[0].filter((q) => q.genId !== BANKS[0])]) === 1;
+  // 2. The blind habits, alone and in rounds as built: the first button, always one choice, and a yes or no's share of Yes, each group under
+  // chance and the tool's margin (six points, or three standard errors where a group is small).
+  const groups = (g) => { const of = (RR) => RR.flatMap((r) => r.filter((q) => q.genId === g)); return [q2000[g], of(RG.first), of(RG.later), of(RG.dose), of(RG.review)].filter((qs) => qs.length >= 30); };
+  const firstBtn = (qs) => qs.filter((q) => String(q.choices[0]) === String(q.answer)).length / qs.length;
+  const oneChoice = (qs) => { const all = [...new Set(qs.flatMap((q) => q.choices.map(String)))]; return Math.max(...all.map((w) => qs.reduce((n, q) => n + (q.choices.includes(w) ? (q.answer === w ? 1 : 0) : 1 / q.choices.length), 0) / qs.length)); };
+  const yesShare = (qs) => qs.filter((q) => q.answer === 'Yes').length / qs.length;
+  const habits = BANKS.map((g) => { const gs = groups(g); const k = q2000[g][0].choices.length; const p = 1 / k; const yn = q2000[g][0].choices.includes('Yes');
+    return { g, n: gs.length, lim: p + Math.max(0.06, 3 * Math.sqrt((p * (1 - p)) / Math.min(...gs.map((qs) => qs.length)))), first: Math.max(...gs.map(firstBtn)), one: Math.max(...gs.map(oneChoice)), yes: yn ? [Math.min(...gs.map(yesShare)), Math.max(...gs.map(yesShare))] : null }; });
+  info.habits = habits.map((h) => `${h.g} ${pct(h.first)}/${pct(h.one)} of ${pct(h.lim)}${h.yes ? ` Yes ${pct(h.yes[0])} to ${pct(h.yes[1])}` : ''}`);
+  bad.habits = habits.filter((h) => h.n < 4 || h.first >= h.lim || h.one >= h.lim || (h.yes && (h.yes[0] < 0.4 || h.yes[1] > 0.6))).map((h) => h.g);
+  const leaning = q2000[BANKS[1]].map((q) => ({ ...q, choices: [q.answer, ...q.choices.filter((c) => c !== q.answer)] }));
+  const tally = {}; for (const q of q2000[BANKS[1]]) for (const c of q.choices) tally[c] = (tally[c] || 0) + 1; const most = Object.keys(tally).sort((x, y) => tally[y] - tally[x])[0];
+  plants.habits = firstBtn(leaning) >= 0.9 && oneChoice(q2000[BANKS[1]].map((q) => (q.choices.includes(most) ? { ...q, answer: most } : q))) >= 0.6;
+  // 2b. The screen alone, and a group of either length as one choice (round one's fixes, pass OF: the which-sticks banks as first built were
+  // answered by their two groups alone, 100 percent at pre-K 3 and 86.8 at pre-K 4, and four of one length, either length, read 56.5 to
+  // 57.6 at pre-K 4 while the one-choice read above, counting its two lengths apart, passed it): a child who knows each screen's answer, its
+  // choices read without their sticks' length, and a child who always taps one group of either length, each under chance and the margin, in
+  // every bank, alone and in rounds. Planted: the which-sticks banks dealt as first built (beside a square's or a rhombus's four, two and two;
+  // beside the long rectangle's two and two, three; beside a triangle's three, four), and the old pre-K 4 screens' lean, caught.
+  const kindOf = (c) => String(c).replace(/^sticks:(set-\d)-(?:short|long)$/, 'sticks:$1');
+  const byScreen = (qs) => { const tl = new Map(); for (const q of qs) { const k = q.choices.map(kindOf).sort().join('|'); if (!tl.has(k)) tl.set(k, new Map()); const m = tl.get(k); const a = kindOf(q.answer); m.set(a, (m.get(a) || 0) + 1); } let n = 0; for (const m of tl.values()) n += Math.max(...m.values()); return n / qs.length; };
+  const oneGroup = (qs) => oneChoice(qs.map((q) => ({ ...q, choices: q.choices.map(kindOf), answer: kindOf(q.answer) })));
+  const screenReads = BANKS.map((g) => { const gs = groups(g); const p = 1 / q2000[g][0].choices.length; const lim = p + Math.max(0.06, 3 * Math.sqrt((p * (1 - p)) / Math.min(...gs.map((qs) => qs.length))));
+    return { g, lim, screen: Math.max(...gs.map(byScreen)), group: Math.max(...gs.map(oneGroup)) }; });
+  info.screens = screenReads.map((h) => `${h.g} ${pct(h.screen)}/${pct(h.group)} of ${pct(h.lim)}`);
+  bad.screens = screenReads.filter((h) => h.screen >= h.lim || h.group >= h.lim).map((h) => h.g);
+  const setBank = BANKS.find((g) => /-set$/.test(g)); const asFirstBuilt = (q) => { const s = /make (?:a|an) (square|rhombus|long rectangle|triangle)/.exec(q.prompt)[1]; const len = (/-(short|long)$/.exec(q.answer) || /-(short|long)$/.exec(q.choices.find((c) => /-(short|long)$/.test(c))) || [])[1] || 'short';
+    const wrong = s === 'long rectangle' ? `sticks:set-3-${len}` : s === 'triangle' ? `sticks:set-4-${len}` : 'sticks:set-2-2'; return { ...q, choices: [q.answer, wrong] }; };
+  const fourAnswers = q2000[setBank].map((q) => { const four = q.choices.find((c) => /set-4-/.test(c)); return four ? { ...q, answer: four } : q; });
+  plants.screens = byScreen(q2000[setBank].map(asFirstBuilt)) >= 0.85 && oneGroup(fourAnswers) >= screenReads.find((h) => h.g === setBank).lim && kindOf('sticks:set-4-short') === kindOf('sticks:set-4-long') && kindOf('sticks:set-2-2') === 'sticks:set-2-2';
+  // 2c. A yes or no told by its words alone (round one's fixes, pass OF, the Fable read's should consider 1: as first built a loop of yarn and
+  // "If we lean" were always Yes, "Does" and "Is this" always No, so the pieces or opening named read 61.6 percent at pre-K 3 and 75.6 at
+  // pre-K 4, and the shape named 60.5 and 58.3): the opening word, the pieces or opening named (the pieces of a "Can" row, else its opening)
+  // and the last shape named, each a child who knows each group's commoner answer, under 60 percent in every group, alone and in rounds.
+  // Planted: the bank with every No of a "Can" row taken out, caught. And a fourth read (round two's Fable read, pass OF, its MUST FIX 1:
+  // ten rows over the shape made let the shape seen against the shape heard answer two questions in three, 66.7 percent by the rows at both
+  // ages): a child who says Yes when the shape drawn is the last shape heard, No when another shape is drawn, and guesses over loose
+  // pieces, under 60 percent too. Planted: every group of sticks drawn as the shape its sticks make, caught.
+  const SHAPES_SAID = ['triangle', 'square', 'long rectangle', 'rhombus', 'circle', 'oval'];
+  const lastShape = (q) => { const p = q.prompt.toLowerCase(); let at = -1; let w = '-'; for (const s of SHAPES_SAID) { const i = p.lastIndexOf(s); if (i > at) { at = i; w = s; } } return w; };
+  const ynKeys = { opening: (q) => q.prompt.split(' ')[0], pieces: (q) => (/^Can (.+?),? make/.exec(q.prompt) || /^(Does|If we lean|Is this)/.exec(q.prompt) || [null, q.prompt])[1], shape: lastShape };
+  const ynRead = (qs, key) => { const tl = new Map(); for (const q of qs) { const k = key(q); if (!tl.has(k)) tl.set(k, { Yes: 0, No: 0 }); tl.get(k)[q.answer] += 1; } let n = 0; for (const v of tl.values()) n += Math.max(v.Yes, v.No); return n / qs.length; };
+  const ynDrawnShape = (show) => { const m = /^made-([a-z]+)/.exec(show) || /^(?:loop|dough)-(circle|oval)/.exec(show); return m ? m[1] : null; };
+  const ynDrawn = (qs) => qs.reduce((t, q) => { const s = ynDrawnShape(String(q.visual && q.visual.show)); if (!s) return t + 0.5; const w = lastShape(q) === 'long rectangle' ? 'rectangle' : lastShape(q); return t + ((s === w ? 'Yes' : 'No') === q.answer ? 1 : 0); }, 0) / qs.length;
+  const ynG2 = BANKS.find((g) => /-yesno$/.test(g)); const ynWorst = (gs) => ({ ...Object.fromEntries(Object.entries(ynKeys).map(([k, key]) => [k, Math.max(...gs.map((qs) => ynRead(qs, key)))])), drawn: Math.max(...gs.map(ynDrawn)) });
+  const ynNow = ynWorst(groups(ynG2)); info.yesno = Object.entries(ynNow).map(([k, v]) => `${k} ${pct(v)}`).join(', ');
+  bad.yesnoWords = Object.entries(ynNow).filter(([, v]) => v >= 0.6).map(([k]) => k);
+  plants.yesnoWords = ynWorst([q2000[ynG2].filter((q) => !(q.answer === 'No' && /^Can /.test(q.prompt)))]).opening >= 0.6 && ynWorst([q2000[ynG2].filter((q) => !(q.answer === 'No' && /^Can /.test(q.prompt)))]).pieces >= 0.6;
+  const asMade = (show) => ({ 'set-2-2': 'made-rectangle' })[show] || String(show).replace(/^set-3-.*/, 'made-triangle').replace(/^set-4-.*/, 'made-square');
+  plants.yesnoDrawn = ynDrawn(q2000[ynG2].map((q) => ({ ...q, visual: { ...q.visual, show: asMade(q.visual.show) } }))) >= 0.6;
+  // 3. Every kind modeled: its question on a line, in the bank's own words, and its answer the next sentence; every question of a bank in
+  // its kind's words.
+  // A question of two sentences ("One side is missing. Which stick fits?") is read as the sentence and the one before it.
+  const modeled = (lines, g) => lines.some((l) => { const ss = sentencesOf(l.say); const i = ss.findIndex((s, j) => cfg.kind[g][0].test(s) || (j > 0 && cfg.kind[g][0].test(`${ss[j - 1]} ${s}`))); return i >= 0 && i + 1 < ss.length && cfg.kind[g][1].test(ss[i + 1]); });
+  bad.modeled = BANKS.filter((g) => !modeled(script, g) || !q2000[g].every((q) => cfg.kind[g][0].test(q.prompt)));
+  const asks = (l, g) => sentencesOf(l.say).some((s, j, ss) => cfg.kind[g][0].test(s) || (j > 0 && cfg.kind[g][0].test(`${ss[j - 1]} ${s}`)));
+  plants.modeled = BANKS.every((g) => !modeled(script.filter((l) => !asks(l, g)), g)) && !modeled([{ say: 'A triangle! Which shape did we make?' }], BANKS[0]);
+  // 4. The shared sentence: the key idea, the last line whole, and said at the lesson's start too where the lesson opens on it.
+  const sharedOk = (lines) => mod.lesson.keyIdea === cfg.shared && lines[lines.length - 1].say === cfg.shared;
+  bad.shared = sharedOk(script) ? [] : ['the shared sentence'];
+  plants.shared = !sharedOk(script.slice(0, -1)) && !sharedOk([...script.slice(0, -1), { ...script.at(-1), say: cfg.shared + ' Yes.' }]);
+  // 5. Every question derived again by this test's own reading, and each near miss derived to nothing.
+  bad.derive = [...new Set(BANKS.flatMap((g) => q2000[g].filter((q) => PREK_DERIVE[g](q) !== q.answer).map((q) => `${g}: ${q.prompt}`)))].slice(0, 4);
+  const nearOf = (g, test, lie) => { const q = q2000[g].find(test); return !!q && PREK_DERIVE[g](q) === q.answer && PREK_DERIVE[g](lie(q)) === null; };
+  const nears = cfg.nears(nearOf); bad.nearsMissed = Object.keys(nears).filter((k) => !nears[k]); plants.derive = Object.keys(nears).length >= 6;
+  // 5b. One judge of every word a child hears after a tap, and of every group of sticks a screen reader names (round one's fixes, pass OF,
+  // the Fable read's MUST FIX 4: four false explanations and reasons planted together passed every part that read these banks, and the
+  // sticks branch of describeChoice taken out passed too). (a) An explanation opens with the answer this test derives: Yes or No, the
+  // stick that fits, the group of sticks, or the shape. (b) Every count said beside a shape's sides, sticks or corners is that shape's
+  // (OF1T_SIDES), and sticks make as many sides as there are sticks. (c) A reason names the choice it is the reason for: its group's count,
+  // its stick, its shape, or its Yes or No. (d) Every choice of sticks a bank offers is named to a screen reader as "the " and this test's
+  // own words for it. Each of the Fable read's four sentences, planted alone, and the sticks branch taken out alone, caught.
+  const NUMW = { three: 3, four: 4 }; const SHAPE_RE = '(triangle|square|long rectangle|rhombus|circle|oval)'; const sidesOfWord = (w) => OF1T_SIDES[OF1T_WORD[w]];
+  const groupWords = (b) => { const lens = of1tSet(b); if (!lens) return null; return b === 'set-2-2' ? 'Two long sticks and two short sticks' : lens.length === 3 ? 'Three sticks' : 'Four sticks'; };
+  const answerOpens = (d) => { const tok = of1tTok(d); if (d === 'Yes' || d === 'No') return d; if (OF1T_FITS.includes(d)) return `${d} fits`; if (tok && of1tSet(tok)) return groupWords(tok);
+    const s = tok ? of1tShape(tok) : d; const w = s === 'rectangle' ? 'long rectangle' : s; return w ? `${/^[aeiou]/.test(w) ? 'An' : 'A'} ${w}` : null; };
+  const countFaults = (text) => { const out = []; const x = String(text).toLowerCase().replace(/two long sticks and two short sticks/g, 'four sticks').replace(/two long sides and two short sides/g, 'four sides');
+    for (const m of x.matchAll(new RegExp(`(?:a|an|the|this) ${SHAPE_RE}(?:'s)? (?:has|needs) (three|four)\\b`, 'g'))) if (sidesOfWord(m[1]) !== NUMW[m[2]]) out.push(m[0]);
+    for (const m of x.matchAll(new RegExp(`${SHAPE_RE}'s (three|four) sides`, 'g'))) if (sidesOfWord(m[1]) !== NUMW[m[2]]) out.push(m[0]);
+    for (const m of x.matchAll(new RegExp(`\\b(three|four) (?:straight )?(?:sides|sticks)(?:, all the same length,)? make (?:a|an) ${SHAPE_RE}`, 'g'))) if (sidesOfWord(m[2]) !== NUMW[m[1]]) out.push(m[0]);
+    for (const m of x.matchAll(new RegExp(`${SHAPE_RE}, with (three|four) (?:square )?corners`, 'g'))) if (sidesOfWord(m[1]) !== NUMW[m[2]]) out.push(m[0]);
+    for (const m of x.matchAll(/\b(three|four) sticks(?:, all the same length,)? make (three|four) sides/g)) if (m[1] !== m[2]) out.push(m[0]);
+    return out; };
+  const namesChoice = (k, sentence) => { const s = String(sentence).toLowerCase(); const tok = of1tTok(k); if (k === 'Yes' || k === 'No') return s.startsWith(k.toLowerCase() + ' ');
+    if (OF1T_FITS.includes(k)) return s.startsWith(k.toLowerCase()) && s.includes(k === OF1T_FITS[0] ? 'too long' : 'too short');
+    if (tok && of1tSet(tok)) return s.startsWith(groupWords(tok).toLowerCase());
+    const sh = tok ? of1tShape(tok) : k; return !!sh && s.includes(sh === 'rectangle' ? 'long rectangle' : sh); };
+  const OWN_WORDS = (b) => { const m = /^made-(triangle|square|rhombus|rectangle)(?:-(short|long|tall))?$/.exec(b); if (OF1T_SET_SAID[b]) return OF1T_SET_SAID[b]; if (!m) return null;
+    if (m[1] === 'rectangle') return `long rectangle${m[2] === 'tall' ? ' standing up tall,' : ''} made of two long sticks and two short sticks`;
+    return `${m[1]} made of ${m[1] === 'triangle' ? 'three' : 'four'} ${m[2]} sticks${m[1] === 'rhombus' ? ', leaning over' : ''}`; };
+  const judge = (bank, describe = (c, q) => L.describeChoice(c, q)) => { const faults = [];
+    for (const g of BANKS) for (const q of bank[g]) { const d = PREK_DERIVE[g](q); const opens = answerOpens(d); const first = sentencesOf(q.explain)[0] || '';
+      if (!opens || !first.startsWith(opens) || /[a-z]/i.test(first.charAt(opens.length))) faults.push(`${g} opens: ${first}`);
+      for (const tx of [q.explain, ...Object.values(q.whyNot || {}).map((w) => L.whyNotSentence(w)), ...(q.alsoRight || [])]) for (const f of countFaults(tx)) faults.push(`${g} count: ${f}`);
+      for (const [k, w] of Object.entries(q.whyNot || {})) if (!namesChoice(k, L.whyNotSentence(w))) faults.push(`${g} reason for ${k}: ${L.whyNotSentence(w)}`);
+      for (const c of q.choices) { const tok = of1tTok(c); if (tok && describe(String(c), q) !== 'the ' + OWN_WORDS(tok)) faults.push(`${g} names ${c}: ${describe(String(c), q)}`); } }
+    return [...new Set(faults)]; };
+  const heard600 = Object.fromEntries(BANKS.map((g) => [g, q2000[g].slice(0, 600)]));
+  bad.judge = judge(heard600).slice(0, 4); info.judged = BANKS.reduce((n, g) => n + heard600[g].length, 0);
+  const plantIn = (g, edit) => { let changed = 0; const qs = heard600[g].map((q) => { const e = edit(q); if (e !== q) changed += 1; return e; }); return changed > 0 && judge({ ...Object.fromEntries(BANKS.map((x) => [x, []])), [g]: qs }).length > 0; };
+  const whatG = BANKS.find((g) => /-what$/.test(g)); const fitsG = BANKS.find((g) => /-fits$/.test(g)); const ynG = BANKS.find((g) => /-yesno$/.test(g)); const countG = BANKS.find((g) => /-many$/.test(g)) || setBank;
+  const swapExplain = (a, b) => (q) => (q.explain.includes(a) ? { ...q, explain: q.explain.replace(a, b) } : q);
+  const swapCounts = (q) => { const k = Object.keys(q.whyNot || {}).find((x) => /make (three|four) sides, and (?:a|an) [a-z ]+ has (three|four) sides/.test(q.whyNot[x].why)); if (!k) return q;
+    const why = q.whyNot[k].why.replace(/make (three|four) sides, and ((?:a|an) [a-z ]+) has (three|four) sides/, (m0, x, s, y) => `make ${y} sides, and ${s} has ${x} sides`); return { ...q, whyNot: { ...q.whyNot, [k]: { ...q.whyNot[k], why } } }; };
+  const otherStick = (q) => { const [x, y] = q.answer === OF1T_FITS[0] ? OF1T_FITS : [...OF1T_FITS].reverse(); return { ...q, explain: q.explain.replace(`${x} fits.`, `${y} fits.`) }; };
+  const savedPieces = { ...L.OF1_PIECES }; let branchOut = false;
+  try { for (const k of Object.keys(L.OF1_PIECES)) delete L.OF1_PIECES[k]; branchOut = judge(heard600).some((f) => / names sticks:/.test(f)); } finally { Object.assign(L.OF1_PIECES, savedPieces); }
+  plants.judge = plantIn(whatG, swapExplain('Three straight sides make a triangle, with three corners.', 'Four straight sides make a triangle, with four corners.')) && plantIn(countG, swapCounts)
+    && plantIn(fitsG, otherStick) && plantIn(ynG, swapExplain('Yes. Three sticks make a triangle, one stick for each side.', 'Yes. Four sticks make a triangle, one stick for each side.')) && branchOut && Object.keys(L.OF1_PIECES).length === Object.keys(savedPieces).length;
+  // 6. The two new names in no other lesson, bank or story: the source read with this lesson and its banks cut out.
+  const srcOf = (f) => readFileSync(new URL('../src/' + f, import.meta.url), 'utf8'); const logicSrc = srcOf('logic.mjs');
+  const cut = (t, a, b) => { const i = t.indexOf(a); const j = t.indexOf(b, i); return i >= 0 && j > i ? t.slice(0, i) + t.slice(j + b.length) : t; };
+  const logicCut = cut(logicSrc, cfg.cutFrom, cfg.cutTo); const art = readFileSync(new URL('../docs/ART-REQUESTS.md', import.meta.url), 'utf8');
+  const artOthers = art.split('\n').filter((l) => !l.startsWith(`| ${cfg.paint} |`)).join('\n'); const elsewhere = logicCut + srcOf('stories.mjs') + artOthers;
+  const usedElsewhere = (names, text) => names.filter((n) => new RegExp(`\\b${n}\\b`).test(text));
+  bad.names = usedElsewhere(cfg.names, elsewhere);
+  plants.names = usedElsewhere(['Chester', 'Sakura'], elsewhere).length === 2 && logicSrc.length - logicCut.length > 8000 && cfg.names.every((n) => script[0].say.includes(n));
+  // 7. The coloring page and the painting: the page's scene names more than one thing, and the painting is on the first line, its alt its
+  // ledger scene word for word, the line naming every thing the scene shows, in its order (the children, then each material, then the teacher).
+  const { COLOR_PAGES } = await import('../src/stories.mjs');
+  const pageOk = (pages) => Array.isArray(pages[MOD]) && pages[MOD][0] === cfg.page && (String(pages[MOD][1]).match(/,| and | with /g) || []).length >= 2;
+  const sceneOf = (serial) => { const row = art.split('\n').find((l) => l.startsWith(`| ${serial} |`)); return row ? row.split('|')[3].trim().replace(/ \(check: .*\)$/, '') : null; };
+  const inOrder = (text, words) => { let at = -1; for (const w of words) { const i = text.indexOf(w, at + 1); if (i < 0) return false; at = i; } return true; };
+  const paintOk = (m) => { const pics = m.lesson.pictures || []; return pics.length === 1 && pics[0].serial === cfg.paint && pics[0].step === 0 && pics[0].alt === sceneOf(cfg.paint) && inOrder(sceneOf(cfg.paint), cfg.paintWords) && inOrder(m.lesson.script[0].say, cfg.lineWords); };
+  bad.pictures = [...(pageOk(COLOR_PAGES) ? [] : [cfg.page]), ...(paintOk(mod) ? [] : [cfg.paint])];
+  plants.pictures = !pageOk({ ...COLOR_PAGES, [MOD]: [cfg.page, 'A stick'] }) && !paintOk({ ...mod, lesson: { ...mod.lesson, pictures: [{ ...mod.lesson.pictures[0], alt: mod.lesson.pictures[0].alt.replace(/ in a /, ' in an orange ') }] } })
+    && !paintOk({ ...mod, lesson: { ...mod.lesson, pictures: [{ ...mod.lesson.pictures[0], step: 1 }] } });
+  // 8. No screen holds two shapes of a pair, in words or drawings, and no question, explanation or reason names the rectangle without long.
+  const shapesOn = (q) => [of1tShape(of1tDrawn(q.visual)), ...(of1tDrawn(q.visual) || '').match(/triangle|square|rectangle|rhombus|circle|oval/g) || [], ...q.choices.map((c) => of1tShape(of1tTok(c)) || (['triangle', 'square', 'rectangle', 'rhombus', 'circle', 'oval'].includes(c) ? c : null))].filter(Boolean);
+  const bareRect = (t) => /\brectangles?\b/i.test(String(t || '').replace(/\blong rectangles?\b/gi, ''));
+  const heardOf = (q) => [q.story, q.prompt, q.explain, ...Object.values(q.whyNot || {}).map((w) => L.whyNotSentence(w)), ...(q.alsoRight || [])];
+  const pairOnScreen = (q) => !of1tApart(shapesOn(q)); const bareIn = (q) => heardOf(q).some(bareRect);
+  bad.never = [...new Set(BANKS.flatMap((g) => q2000[g].filter((q) => pairOnScreen(q) || bareIn(q)).map((q) => `${g}: ${q.prompt}`)))].slice(0, 4)
+    .concat(script.filter((l) => bareRect(l.say)).map((l) => l.say.slice(0, 40)));
+  const q0 = q2000[BANKS[0]][0];
+  plants.never = pairOnScreen({ ...q0, choices: ['square', 'rectangle', 'triangle'] }) && pairOnScreen({ ...q0, visual: { kind: 'sticks', show: 'loop-oval' }, choices: ['circle', 'square', 'triangle'] }) && bareIn({ ...q0, prompt: 'Which sticks make a rectangle?' }) && !bareIn({ ...q0, prompt: 'Which sticks make a long rectangle?' });
+  // 9. Nothing small enough to choke on in the lesson's words or its banks' (section 3's choking row, the AAP's foods and 16 CFR part 1501).
+  const SMALL = /\b(?:toothpicks?|marshmallows?|beads?|buttons?|coins?|pasta|macaroni|noodles?|raisins?|grapes?|nuts?|candy|candies|pebbles?|marbles?|beans?|cereal|pom-?poms?|googly)\b/i;
+  const lessonText = [...mod.lesson.paragraphs, mod.lesson.keyIdea, ...script.map((l) => l.say), ...BANKS.flatMap((g) => q2000[g].slice(0, 300).flatMap(heardOf))].filter(Boolean);
+  bad.safety = [...new Set(lessonText.filter((t) => SMALL.test(t)))].slice(0, 3);
+  plants.safety = SMALL.test('Glue beads to the sticks.') && SMALL.test('Use toothpicks and marshmallows.') && !SMALL.test('Use big craft sticks and play dough.');
+  // Yarn is no small part and on no list, but a long loop of it is a cord that can go round a neck (Head Start's Caring for Our Children
+  // keeps such cords out of young children's reach, and the CPSC counts most of its cases of strings and straps among children under three;
+  // round one's Fable read, pass OF), so wherever a line or a paragraph gives the child a piece of yarn it is a short one, with a grown-up near,
+  // and so is every drawing's yarn a screen reader names (round two's Fable read, pass OF, its should consider 6: the kits' were not).
+  const longYarn = (texts) => texts.filter((x) => /\bpieces? of yarn\b/i.test(x) && !/\bshort pieces? of yarn\b/i.test(x));
+  bad.yarn = longYarn([...mod.lesson.paragraphs, ...script.map((l) => l.say), ...Object.values(L.OF1_PIECES)]);
+  plants.yarn = longYarn(['Make a circle with a piece of yarn.']).length === 1 && longYarn(['Make a circle with a short piece of yarn.']).length === 0;
+  // 10. The lines: eleven to fourteen, a picture on every line but the turn, which shows none, the key idea the last line.
+  const shapeOk = (lines) => lines.length >= 11 && lines.length <= 14 && lines.every((l) => (/^Now you try\b/.test(l.say) ? l.show === null : !!l.show)) && lines.filter((l) => /^Now you try\b/.test(l.say)).length === 1;
+  bad.lines = shapeOk(script) ? [] : ['the lines'];
+  plants.lines = !shapeOk([...script, { say: 'One more.', show: { kind: 'sticks', show: 'kit' } }]) && !shapeOk(script.map((l) => ({ ...l, show: null })));
+  // 11. Every phrase the banks' explanations and reasons stand on is said on a line of this lesson (taught before asked).
+  const said = script.map((l) => l.say.toLowerCase()).join(' ');
+  const heardAll = BANKS.flatMap((g) => q2000[g].slice(0, 600).flatMap(heardOf)).filter(Boolean).join(' ').toLowerCase();
+  const unsaid = (txt) => cfg.phrases.filter((p) => heardAll.includes(p) && !txt.includes(p));
+  bad.phrases = unsaid(said); info.phrases = cfg.phrases.filter((p) => heardAll.includes(p)).length;
+  plants.phrases = unsaid(said.replace(/too short/g, 'short')).includes('too short') && cfg.phrases.every((p) => heardAll.includes(p));
+  // 11b. What a shape is, said of the shape in general (round one's fixes, pass OF, the Fable read's MUST FIX 3; RULES-AUDIT section 5's
+  // row of pass NK): a square is a rhombus too, so no sentence says a rhombus in general leans ("A rhombus has four straight sides, all the
+  // same length, leaning over."), the one shown said to lean as "this one"; and four sides all the same length make a square only with
+  // four square corners, said in the same sentence (a question asks, and is not read). Planted: the sentences as first built, caught
+  // (the rule's first run found one more, the which-sticks reason "Four sticks, all the same length, make a square, not a long rectangle.").
+  const shapeWords = (texts) => texts.flatMap((x) => sentencesOf(x)).filter((s) => !/\?$/.test(s)).filter((s) => /\b(?:a|the) rhombus (?:has|is)\b[^.!?]*\blean/i.test(s) || /\blean(?:ing)? over, make (?:a|the) rhombus/i.test(s) || (/all the same length, make a square/i.test(s) && !/square corners/i.test(s)));
+  // A long rectangle's four sides, which the banks' reasons and More right answers count, said on a line at each age (the Fable read's
+  // should consider 6: as first built no line said a long rectangle has four sides).
+  const FOUR_SIDES = 'A long rectangle has four sides, two long and two short.'; const saysFour = (lines) => lines.some((l) => sentencesOf(l.say).includes(FOUR_SIDES));
+  bad.fourSides = saysFour(script) ? [] : [FOUR_SIDES]; plants.fourSides = !saysFour(script.map((l) => ({ ...l, say: l.say.replace(FOUR_SIDES, '') })));
+  bad.shapeWords = shapeWords([...script.map((l) => l.say), ...BANKS.flatMap((g) => q2000[g].slice(0, 600).flatMap(heardOf))].filter(Boolean)).slice(0, 3);
+  plants.shapeWords = shapeWords(['A rhombus has four straight sides, all the same length, leaning over.']).length === 1 && shapeWords(['Four straight sides, all the same length, leaning over, make a rhombus.']).length === 1
+    && shapeWords(['Four straight sides, all the same length, make a square!']).length === 1 && shapeWords(['A rhombus has four straight sides, all the same length. This one leans over.', 'Four straight sides, all the same length, make a square, with four square corners.', 'Can four sticks, all the same length, make a square?']).length === 0;
+  // 12. Every drawing the lines and banks show is one the screen draws, with its words (OF1_PIECES), and the screen holds the drawing's hooks.
+  const drawnAll = (v, out = []) => { if (!v) return out; if (v.kind === 'pair') { drawnAll(v.a, out); drawnAll(v.b, out); } else if (v.kind === 'row') (v.items || []).forEach((x) => drawnAll(x, out)); else out.push(v); return out; };
+  const bodies = [...new Set([...script.flatMap((l) => drawnAll(l.show)).filter((v) => v.kind === 'sticks').map((v) => v.show), ...BANKS.flatMap((g) => q2000[g].flatMap((q) => [of1tDrawn(q.visual), ...q.choices.map(of1tTok)])).filter(Boolean)])];
+  const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8');
+  const HOOKS = [/function OF1_Sticks\(\{ show, size = 110, tile = false, paper = false \}\)/, /if \(visual\.kind === 'sticks'\) return <div style=\{\{ padding: '6px 0' \}\}><OF1_Sticks /, /\/\^sticks:\[a-z0-9-\]\+\$\/\.test\(c\) \? <OF1_Sticks /, /const ONE_PICTURE_CHOICE = \/\^\([a-z|]*\|sticks(?:\|[a-z]+)*\):\//, /'fingers', 'things', 'sticks'(?:, '[a-z]+')*\]\.includes\(v\.kind\)/];
+  const DRAWS = ['made', 'gap', 'set', 'loop', 'dough', 'kit'].filter((k) => new RegExp(`kind === '${k}'`).test(ui.slice(ui.indexOf('function OF1_Sticks('), ui.indexOf('function OF1_Sticks(') + 6000)));
+  const drawsBody = (b) => DRAWS.includes(b.split('-')[0].replace(/2$/, '')) && !!L.OF1_PIECES[b];
+  // Every choice of pieces a bank offers is drawn on a line of its own lesson, and every picture a question shows is a kind its lines draw
+  // (a shape of sticks, a loop of yarn, a ring of play dough, a shape with a side missing, a group of sticks), its sticks long or short.
+  const onLines = new Set(script.flatMap((l) => drawnAll(l.show)).filter((v) => v.kind === 'sticks').map((v) => v.show)); const kindsOnLines = new Set([...onLines].map((b) => b.split('-')[0]));
+  const offered = (ids) => [...new Set(ids.flatMap((g) => q2000[g].flatMap((q) => q.choices.map(of1tTok)).filter(Boolean)))];
+  const choicesUndrawn = (lines) => offered(BANKS).filter((b) => !lines.has(b)); const shownUndrawn = [...new Set(BANKS.flatMap((g) => q2000[g].map((q) => of1tDrawn(q.visual)).filter(Boolean)))].filter((b) => !kindsOnLines.has(b.split('-')[0]));
+  bad.drawing = [...bodies.filter((b) => !drawsBody(b)), ...HOOKS.filter((re) => !re.test(ui)).map(String), ...choicesUndrawn(onLines), ...shownUndrawn];
+  plants.choicesDrawn = offered(BANKS).length >= 1 && choicesUndrawn(new Set([...onLines].filter((b) => b !== offered(BANKS)[0]))).length === 1;
+  // The browser tests that read every drawing's edge on a tile and on the paper read this one too (the brief: tile-edges' and paper-edges'
+  // lists), each list read from its file.
+  const e2e = (f) => readFileSync(new URL('./e2e/' + f, import.meta.url), 'utf8'); const listHolds = (src, name) => { const m = new RegExp(`const ${name} = \\[([^\\]]*)\\]`).exec(src); return !!m && /'sticks'/.test(m[1]); };
+  const edgeLists = (tile, paper) => [listHolds(tile, 'KINDS') || 'tile-edges KINDS', listHolds(paper, 'KINDS') || 'paper-edges KINDS', listHolds(paper, 'BOX_KINDS') || 'paper-edges BOX_KINDS'].filter((x) => x !== true);
+  bad.edgeLists = edgeLists(e2e('tile-edges.mjs'), e2e('paper-edges.mjs'));
+  plants.edgeLists = edgeLists(e2e('tile-edges.mjs').replace("'sticks']", ']'), e2e('paper-edges.mjs')).length === 1;
+  plants.drawing = !drawsBody('made-hexagon-long') && HOOKS.every((re) => !re.test(ui.replace(re, 'x'))) && bodies.length >= 10;
+  // 13. The course, order, requirement and skill, and why it builds on what it requires.
+  const pinned = (m) => m.courseId === cfg.pin[0] && m.order === cfg.pin[1] && JSON.stringify(m.requires) === JSON.stringify(cfg.pin[2]) && m.skill === cfg.pin[3] && /builds on/.test(m.requiresWhy || '');
+  bad.pins = pinned(mod) ? [] : ['pins']; plants.pins = !pinned({ ...mod, requires: [] }) && !pinned({ ...mod, order: cfg.pin[1] + 1 });
+  // 14. The citations: V.B.3 and P-MATH 9 each in part, naming the child's own making as the gap, and no older P-MATH 9 citation of this
+  // age saying composing shapes waits while this lesson teaches it (the lesson brief's item 11).
+  const src = mod.sources.join(' ');
+  const citeOk = (t) => /V\.B\.3 \(creates shapes including [^)]+\.\), in part, since the lesson/.test(t) && /P-MATH 9 \(identifies, describes, compares, and composes shapes\), whose (?:36 to 48|48 to 60) month progression reads "[^"]+", in part,/.test(t) && (t.match(/the child's own (?:making|composing) of shapes with real materials/g) || []).length === 2;
+  const olderOf = (get) => cfg.older.filter((id) => { const t = get(id); return /composing shapes waits/.test(t) || !t.includes(`composing shapes from their sides is taught in ${mod.title}`); });
+  bad.cite = [...(citeOk(src) ? [] : ['the citation']), ...olderOf((id) => L.getModule(id).sources.join(' '))];
+  // The citation's list of which sticks make which shape names every shape its which-sticks bank asks (round one's Fable read: both lists
+  // left out the triangle their banks ask).
+  const setShapes = [...new Set(q2000[setBank].map((q) => /make (?:a|an) (square|rhombus|long rectangle|triangle)/.exec(q.prompt)[1]))];
+  const listOf = (txt) => (/which sticks make ([^]*?), which (?:stick|shape)/.exec(txt) || [null, ''])[1];
+  const unlisted = (txt) => setShapes.filter((s) => !new RegExp(`\\b${s}\\b`).test(listOf(txt)));
+  bad.citeList = unlisted(src); plants.citeList = setShapes.length >= 3 && unlisted(src.replace(/ or a triangle, which/, ', which').replace(/, a long rectangle or a triangle, which/, ' or a long rectangle, which')).includes('triangle');
+  plants.cite = !citeOk(src.replace(', in part, since the lesson creates', ', since the lesson creates')) && olderOf((id) => L.getModule(id).sources.join(' ').replace(/composing shapes from their sides is taught in [^,]+, the child's own composing with real materials the child's own/, 'composing shapes waits')).length === cfg.older.length;
+  const badNow = Object.entries(bad).filter(([, v]) => (Array.isArray(v) ? v.length : v)).map(([k]) => k); const missed = Object.keys(plants).filter((k) => !plants[k]);
+  return { badNow, missed, bad, plants, info, banks: BANKS.length, read: BANKS.length * 2000 };
+};
+{ await (async () => { const r = await of1tLesson({ mod: 'make-a-shape', shared: 'We make a shape by putting its sides together.', names: ['Keziah', 'Pekka'], paint: 'P240', page: 'D359',
+    paintWords: ['children', 'craft sticks', 'yarn', 'play dough', 'teacher'], lineWords: ['Keziah', 'Pekka', 'craft sticks', 'yarn', 'play dough', 'teacher'],
+    cutFrom: '  // Make a shape (pass OF', cutTo: "'p3-make-yesno'],\n", pin: ['very-first-steps-pk3', 35, ['rectangles-too'], 'Shapes'], older: ['rectangles-too'],
+    kind: { 'p3-make-what': [/^Which shape did we make\?$/, /^A (?:long rectangle|triangle|square|circle)\b/], 'p3-make-many': [/^How many sticks do we need to make (?:a|an) (?:triangle|square|long rectangle)\?$/, /^(?:Three|Four) sticks\b/],
+      'p3-make-set': [/^Which sticks make (?:a|an) (?:square|long rectangle|triangle), (?:end to end|one stick for each side)\?$/, /^(?:Four sticks, all the same length|Two long sticks and two short sticks|Three sticks)\b/], 'p3-make-fits': [/^One side is missing\. Which stick fits\?$/, /^The (?:long|short) stick\b/],
+      'p3-make-yesno': [/^(?:Can .+ make (?:a|an) [a-z ]+(?:, (?:end to end|one stick for each side))?|Does (?:a|an) (?:circle|oval) have corners)\?$/, /^(?:Yes|No)\b/] },
+    phrases: ['one stick for each side', 'all the same length', 'square corners', 'too long', 'stick out past the corners', 'too short', 'leave a gap', 'cannot make', 'bendy', 'loop of yarn', 'no corners and no straight sides', 'two long sides and two short sides', 'straight sides', 'three corners', 'go round'],
+    nears: (nearOf) => ({ what: nearOf('p3-make-what', () => true, (q) => ({ ...q, visual: { kind: 'sticks', show: 'set-3-short' } })), whatPair: nearOf('p3-make-what', (q) => q.answer === 'square', (q) => ({ ...q, choices: q.choices.map((c) => (c !== 'square' ? 'rectangle' : c)) })),
+      many: nearOf('p3-make-many', (q) => q.answer === 'sticks:set-3-short', (q) => ({ ...q, visual: { kind: 'sticks', show: 'made-square-short' } })), manyBoth: nearOf('p3-make-many', (q) => /square/.test(q.prompt), (q) => ({ ...q, choices: ['sticks:set-4-short', 'sticks:set-4-long'] })),
+      set: nearOf('p3-make-set', () => true, (q) => ({ ...q, visual: { kind: 'sticks', show: 'made-square-short' } })), fits: nearOf('p3-make-fits', () => true, (q) => ({ ...q, visual: { kind: 'sticks', show: 'made-square-short' } })),
+      yesno: nearOf('p3-make-yesno', (q) => /yarn/.test(q.prompt), (q) => ({ ...q, visual: { kind: 'sticks', show: 'set-4-long' } })), yesnoWords: nearOf('p3-make-yesno', (q) => /three sticks/.test(q.prompt), (q) => ({ ...q, prompt: q.prompt.replace('three sticks', 'five sticks') })),
+      yesnoHow: nearOf('p3-make-yesno', (q) => /^Can two long sticks and two short sticks make a square, end to end/.test(q.prompt), (q) => ({ ...q, prompt: 'Can two long sticks and two short sticks make a square?' })),
+      setHow: nearOf('p3-make-set', (q) => /square/.test(q.prompt), (q) => ({ ...q, prompt: 'Which sticks make a square, one stick for each side?' })) }) });
+  ok(`Make a shape holds its rules (pass OF, engineer E1): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice of the bound) ${r.info.habits.join(', ')}; the screen alone / a group of either length ${r.info.screens.join(', ')}; the yes or no by its words, at most ${r.info.yesno}; every kind modeled in its own words; the shared sentence; every question derived and its near misses to nothing; ${r.info.judged} questions' explanations, reasons and names judged; a short piece of yarn; Keziah and Pekka nowhere else; D359 and P240 on the first line; no pair of SHAPE_NEVER on a screen and no rectangle without long; nothing small enough to choke on; the lines; ${r.info.phrases} phrases of the banks said in the lines; every drawing drawn and named; the pins; the citations, with Rectangles' P-MATH 9 naming the lesson; ${Object.keys(r.plants).length} plants, each caught`,
+    r.badNow.length === 0 && r.missed.length === 0, JSON.stringify({ bad: Object.fromEntries(r.badNow.map((k) => [k, r.bad[k]])), missed: r.missed }));
+})(); }
+{ await (async () => { const r = await of1tLesson({ mod: 'build-a-shape', shared: 'The pieces we pick, and how we put them, make the shape.', names: ['Pooja', 'Kelechi'], paint: 'P241', page: 'D360',
+    paintWords: ['children', 'craft sticks', 'straws', 'yarn', 'teacher'], lineWords: ['Pooja', 'Kelechi', 'craft sticks', 'straws', 'yarn', 'teacher'],
+    cutFrom: '  // Build a shape (pass OF', cutTo: "'p4-build-yesno'],\n", pin: ['first-steps-pk', 38, ['any-size-any-turn'], 'Shapes'], older: ['match-the-shapes', 'match-the-solids', 'draw-the-shapes', 'any-size-any-turn'],
+    kind: { 'p4-build-what': [/^Which shape did we make\?$/, /^An? (?:long rectangle|triangle|square|circle|rhombus|oval)\b/], 'p4-build-set': [/^Which sticks make (?:a|an) (?:square|rhombus|long rectangle|triangle), (?:end to end|one stick for each side)\?$/, /^(?:Four sticks, all the same length|Two long sticks and two short sticks|Three sticks)\b/],
+      'p4-build-make': [/^Which shape can these sticks make, one stick for each side\?$/, /^An? (?:triangle|square|rhombus|long rectangle)!/], 'p4-build-fits': [/^One side is missing\. Which stick fits\?$/, /^The (?:long|short) stick\b/],
+      'p4-build-yesno': [/^(?:Can .+ make (?:a|an) [a-z ]+(?:, (?:end to end|one stick for each side))?|Does (?:a|an) (?:circle|oval) have corners|If we lean a square's sides over, do we make (?:a|an) [a-z ]+|Is this shape a square)\?$/, /^(?:Yes|No)\b/] },
+    phrases: ['one stick for each side', 'all the same length', 'square corners', 'too long', 'stick out past the corners', 'too short', 'leave a gap', 'cannot make', 'bendy', 'loop of yarn', 'no corners and no straight sides', 'two long sides and two short sides', 'straight sides', 'three corners', 'lean over', 'longer one way than the other', 'stretch'],
+    nears: (nearOf) => ({ what: nearOf('p4-build-what', () => true, (q) => ({ ...q, visual: { kind: 'sticks', show: 'set-3-short' } })), whatPair: nearOf('p4-build-what', (q) => q.answer === 'circle', (q) => ({ ...q, choices: q.choices.map((c, i) => (c !== 'circle' && i === q.choices.findIndex((x) => x !== 'circle') ? 'oval' : c)) })),
+      set: nearOf('p4-build-set', (q) => /rhombus/.test(q.prompt), (q) => ({ ...q, choices: ['sticks:set-4-short', 'sticks:set-4-long'] })), make: nearOf('p4-build-make', () => true, (q) => ({ ...q, story: 'Here are some sticks.' })),
+      makeLength: nearOf('p4-build-make', (q) => /^Here are four short/.test(q.story) && /square/.test(q.answer), (q) => ({ ...q, visual: { kind: 'sticks', show: 'set-4-long' }, story: 'Here are four long sticks, all the same length.' })),
+      fits: nearOf('p4-build-fits', () => true, (q) => ({ ...q, prompt: 'Which stick fits?' })), yesno: nearOf('p4-build-yesno', (q) => /^Is this shape a square/.test(q.prompt), (q) => ({ ...q, visual: { kind: 'sticks', show: 'loop-oval' } })),
+      yesnoLean: nearOf('p4-build-yesno', (q) => /^If we lean/.test(q.prompt), (q) => ({ ...q, visual: { kind: 'sticks', show: 'set-3-long' } })),
+      yesnoHow: nearOf('p4-build-yesno', (q) => /^Can two long sticks and two short sticks make a rhombus, end to end/.test(q.prompt), (q) => ({ ...q, prompt: 'Can two long sticks and two short sticks make a rhombus, one stick for each side?' })),
+      setHow: nearOf('p4-build-set', (q) => /triangle/.test(q.prompt), (q) => ({ ...q, prompt: 'Which sticks make a triangle, end to end?' })) }) });
+  ok(`Build a shape holds its rules (pass OF, engineer E1): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice of the bound) ${r.info.habits.join(', ')}; the screen alone / a group of either length ${r.info.screens.join(', ')}; the yes or no by its words, at most ${r.info.yesno}; every kind modeled in its own words; the shared sentence; every question derived and its near misses to nothing; ${r.info.judged} questions' explanations, reasons and names judged; a short piece of yarn; Pooja and Kelechi nowhere else; D360 and P241 on the first line; no pair of SHAPE_NEVER on a screen and no rectangle without long; nothing small enough to choke on; the lines; ${r.info.phrases} phrases of the banks said in the lines; every drawing drawn and named; the pins; the citations, with four older P-MATH 9 citations naming the lesson; ${Object.keys(r.plants).length} plants, each caught`,
+    r.badNow.length === 0 && r.missed.length === 0, JSON.stringify({ bad: Object.fromEntries(r.badNow.map((k) => [k, r.bad[k]])), missed: r.missed }));
+})(); }
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;
   console.log(`memory: ${Math.round(process.resourceUsage().maxRSS / 1024)} MB held at the most (maxRSS), the highest heap read at a check ${Math.round(peakHeap / 1048576)} MB of its ${Math.round(limit / 1048576)} MB limit`); })(); }
 console.log(`\n${pass} passed, ${fail} failed`);

@@ -84,6 +84,13 @@ const PICTURE_NAMES = {
   fingers: { every: false, unnamed: (h, said) => (/\b(?:fingers?|hands?)\b/.test(said) || said.includes(NUMBER_BY_VALUE[h.count]) ? [] : [`${h.count} fingers`]) },
   things: { every: false, unnamed: (h, said) => (said.includes(h.name || 'block') || said.includes(NUMBER_BY_VALUE[h.count]) ? [] : [`${h.count} ${h.name || 'block'}s`]) },
   ways: { every: false, unnamed: (h, said) => (/\bfingers?\b/.test(said) && /\b(?:blocks?|things?)\b/.test(said) && /\b(?:dots?|drawings?)\b/.test(said) ? [] : ['a number shown with fingers, blocks and dots']) },
+  // Pass OF (engineer E1): the pieces of a shape (Make a shape and Build a shape), each named by what it is: a shape of sticks, a loop of yarn
+  // or a ring of play dough by its shape, or by shape and its sides or pieces together (the closing lines' "putting its sides together" and
+  // "The pieces we pick"); a shape with a
+  // side missing by its shape or its missing side; a group of sticks by sticks; the materials together by sticks (and straws, where it draws them).
+  sticks: { every: false, unnamed: (h, said) => { const [k, s] = String(h.show || '').split('-'); const named = { made: () => said.includes(s) || (/\bshapes?\b/.test(said) && /\b(?:sides?|pieces)\b/.test(said)), loop: () => said.includes(s), dough: () => said.includes(s) && said.includes('dough'),
+    gap: () => said.includes(s) || /\bside is missing\b|\bside missing\b/.test(said), set: () => /\bsticks\b/.test(said), kit: () => /\bsticks\b/.test(said), kit2: () => /\bsticks\b/.test(said) && said.includes('straws') }[k];
+    return named && named() ? [] : [`the ${h.show}`]; } },
 };
 // Every other kind a lesson line shows, with its reason: none is a drawn thing a word names. A pair and a row are on neither list, since
 // they only hold other pictures, which the judge walks into.

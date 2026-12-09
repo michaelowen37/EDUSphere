@@ -8975,6 +8975,76 @@ STORIES['ways-to-make'] = {
   ],
 };
 // End of pass OE (story writer).
+// Pass OF (writer W): the short stories of the two pre-K lessons on making shapes (TEA 2027 V.B.3 at each age: creates shapes using
+// materials). In plain terms: each is a small picture-book story a child hears after the lesson's first passed round, with one child, a
+// problem the easy way cannot solve, a grown-up near, safe materials (big craft sticks, paper straws and big lumps of play dough), and a
+// closing line that says the lesson's own sentence word for word. In Boxes on its back a boy copies his toy dinosaur with craft sticks
+// and gives every part four sticks, so its pointy plates come out as boxes, until he counts a plate's sides and puts three sticks
+// together. In The droopy window a girl's square of straws droops each time she lifts it, and she is sure it is broken, though every
+// straw is still there: the same pieces put a new way are a rhombus, two longer pieces make a rectangle, and a circle of play dough
+// pulled long is an oval. What the second story stands on, read on its source: a square of four rods hinged at its corners "can easily
+// be transformed into a parallelogram", while a triangle "can't" be (Underground Mathematics, University of Cambridge, Triangles are the
+// strongest shape, read December 8, 2026), and four equal straws leaning are a rhombus, as the lesson says. Each child is a one-off of
+// their story alone, and no core cast appears.
+STORIES['make-a-shape'] = {
+  about: 'a dinosaur made of big craft sticks, pointy plates that come out as boxes, and the three sides that make them right',
+  more: [{ serial: 'S4388', after: 3, alt: 'The boy frowning at two squares of craft sticks on the back of his stick dinosaur' }, { serial: 'S4389', after: 5, alt: 'The boy running one finger around a pointy plate on the back of his toy dinosaur, his nana kneeling beside him' }, { serial: 'S4390', after: 6, alt: 'The boy putting three craft sticks together, end to end, to make a triangle on the back of his stick dinosaur' }, { serial: 'S4391', after: 7, alt: 'The toy dinosaur standing beside the dinosaur made of craft sticks, three triangles along its back, the boy roaring happily' }],
+  title: 'Boxes on its back', art: 'S4387', cast: [],
+  alt: 'A small boy laying big craft sticks on a rug beside his toy dinosaur, his nana watching from her chair',
+  words: [
+    'Rashad was making a dinosaur on the rug with big craft sticks, and Nana watched from her chair. His toy dinosaur stood beside him to show the way.',
+    'Two long sticks and two short ones made a rectangle for its body. Four sticks, all the same length, made a square for its head.',
+    'Then came the pointy plates on its back. Rashad put four sticks together, and then four more.',
+    'He sat back and frowned at them. Those are boxes, said Rashad, and my dinosaur is carrying boxes on its back!',
+    'Nana came and knelt beside him. We make a shape by putting its sides together, she said. How many sides does a pointy plate have?',
+    'Rashad ran a finger up a plate on his toy, down the other side, and along the bottom. One, two, three, he counted, only three sides!',
+    'So he took one stick away and put three sticks together, end to end. A triangle! said Rashad. Soon three pointy triangles lay along its back.',
+    'Rashad set his toy beside the dinosaur he had made. Roar! he said. Now you have a friend with the same pointy back.',
+    'We make a shape by putting its sides together.',
+  ],
+  audio: [
+    '[warmly] Rashad was making a dinosaur on the rug with big craft sticks, and Nana watched from her chair. [playful] His toy dinosaur stood beside him to show the way.',
+    '[calmly] Two long sticks and two short ones made a rectangle for its body. [brightly] Four sticks, all the same length, made a square for its head.',
+    '[curious] Then came the pointy plates on its back. [slowly] Rashad put four sticks together, and then four more.',
+    '[slowly] He sat back and frowned at them. [in a small, husky voice, puzzled] Those are boxes, said Rashad, and my dinosaur is carrying boxes on its back!',
+    '[pause] [calmly] Nana came and knelt beside him. [in a soft, sing-song voice, kindly] We make a shape by putting its sides together, she said. How many sides does a pointy plate have?',
+    '[thoughtful] Rashad ran a finger up a plate on his toy, down the other side, and along the bottom. [in a small, husky voice, slowly] One, two, three, he counted, only three sides!',
+    '[calmly] So he took one stick away and put three sticks together, end to end. [in a small, husky voice, delighted] A triangle! said Rashad. [cheerful] Soon three pointy triangles lay along its back.',
+    '[warmly] Rashad set his toy beside the dinosaur he had made. [in a small, husky voice, playful] Roar! he said. Now you have a friend with the same pointy back.',
+    '[slowly, warmly] We make a shape by putting its sides together.',
+  ],
+};
+STORIES['build-a-shape'] = {
+  about: 'a square window of paper straws that droops each time a girl lifts it, and the same four straws put a new way',
+  more: [{ serial: 'S4393', after: 2, alt: 'The girl holding up her straw window to peek through it as it droops to one side, her dad looking over' }, { serial: 'S4394', after: 4, alt: 'The girl touching one of the four straws of the leaning shape as she counts, her dad crouching beside her' }, { serial: 'S4395', after: 6, alt: 'The leaning straw shape lying flat on the table, the girl pushing one corner with a finger' }, { serial: 'S4396', after: 8, alt: 'A straw rectangle and a play dough oval lying on the table, the girl with both hands up in delight, her dad smiling' }],
+  title: 'The droopy window', art: 'S4392', cast: [],
+  alt: 'A small girl at a coffee table pressing paper straws into lumps of play dough, her dad watering a plant behind her',
+  words: [
+    'Waverly was building at the coffee table with paper straws, short ones and long ones, and big lumps of play dough. Dad watered his plants nearby.',
+    'She pushed four straws, all the same length, into four lumps. A square window! she said.',
+    'She held it up to peek at Dad, and the window drooped to one side.',
+    'Waverly pushed it straight and lifted it, and it drooped again. It keeps breaking! she said.',
+    'Is anything missing? asked Dad, so Waverly counted her straws. One, two, three, four, she said, and they are all here!',
+    'Nothing broke, said Dad. You picked the same pieces, but now they are put a new way. Four sides the same length make a rhombus. Yours leans.',
+    'Waverly laid it flat and pushed one corner. Square! she said. She pushed it back the other way. Rhombus! said Waverly.',
+    'She picked two long straws and pushed them in for the two sides. Now it is a rectangle, she said, a door for a giraffe!',
+    'Last, she rolled a play dough rope into a circle and pulled it long. An oval, like an egg! said Waverly.',
+    'The pieces we pick, and how we put them, make the shape.',
+  ],
+  audio: [
+    '[warmly] Waverly was building at the coffee table with paper straws, short ones and long ones, and big lumps of play dough. [calmly] Dad watered his plants nearby.',
+    '[calmly] She pushed four straws, all the same length, into four lumps. [in a high, chirpy voice, proudly] A square window! she said.',
+    '[playful] She held it up to peek at Dad, and the window drooped to one side.',
+    '[calmly] Waverly pushed it straight and lifted it, and it drooped again. [in a high, chirpy voice, upset] It keeps breaking! she said.',
+    '[in an easy, rumbly voice, curious] Is anything missing? asked Dad, [calmly] so Waverly counted her straws. [in a high, chirpy voice, slowly] One, two, three, four, she said, and they are all here!',
+    '[pause] [in an easy, rumbly voice, kindly] Nothing broke, said Dad. You picked the same pieces, but now they are put a new way. Four sides the same length make a rhombus. Yours leans.',
+    '[calmly] Waverly laid it flat and pushed one corner. [in a high, chirpy voice, brightly] Square! she said. [calmly] She pushed it back the other way. [in a high, chirpy voice, delighted] Rhombus! said Waverly.',
+    '[cheerful] She picked two long straws and pushed them in for the two sides. [in a high, chirpy voice, proudly] Now it is a rectangle, she said, a door for a giraffe!',
+    '[warmly] Last, she rolled a play dough rope into a circle and pulled it long. [in a high, chirpy voice, delighted] An oval, like an egg! said Waverly.',
+    '[slowly, warmly] The pieces we pick, and how we put them, make the shape.',
+  ],
+};
+// End of pass OF (writer W).
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.
@@ -12734,6 +12804,8 @@ export const COLOR_PAGES = {
   // same number made in two ways. No block or domino carries a letter or a numeral.
   'put-together': ['D357', 'Two big wooden blocks in one small pile and one big wooden block on its own, on a rug beside a tower of three big wooden blocks'],
   'ways-to-make': ['D358', 'Two big dominoes lying side by side on a table, one with five dots on one half and one dot on the other half, and one with three dots on each half, above a paper caterpillar made of six big paper circles in a row, with a glue stick lying beside it'],
+  'make-a-shape': ['D359', 'Four big craft sticks laid as a square on a table, beside a thick loop of chunky yarn shaped like a circle and a ball of play dough'],
+  'build-a-shape': ['D360', 'Three big craft sticks laid as a triangle and four big craft sticks laid as a leaning rhombus on a rug, beside a loop of yarn stretched long into an oval and two straws'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

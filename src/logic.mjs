@@ -6184,7 +6184,7 @@ function PREK3_MODULES() { return [
         { say: 'A shape keeps its name when it is big or little, turned, or a new color. The red rectangle, the blue triangle and the green square keep theirs.', show: { kind: 'row', items: [{ kind: 'item', shape: 'rectangle~thin', colour: 'red' }, { kind: 'item', shape: 'triangle~turned', colour: 'blue' }, { kind: 'item', shape: 'square~turned', colour: 'green' }] } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.1 (recognizes two-dimensional shapes including circles, squares, rectangles, and triangles regardless of size and orientation.), since the lesson recognizes the long rectangle, with four corners, two long sides and two short ones, big and little, standing up tall and long and thin, and a door as one, beside the circle, the square turned on its corner and the triangle upside down, in four colors, and asks which shape does not belong among three, two of them one shape in different sizes, turns and colors, which one is a shape named, which one is the same shape as one shown, whether a shape shown is a shape named and what shape one shown is, so with Circle and square and Triangles it is taught whole, and Head Start ELOF Goal P-MATH 9 (identifies, describes, compares, and composes shapes), whose 36 to 48 month progression reads "Recognizes and names typical circle, square, and sometimes a triangle. With adult support, matches some shapes that are different sizes and orientations.", in part, since the lesson matches shapes that are different sizes and orientations, the voice the adult support, while composing shapes waits (EARMARKS E12).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.1 (recognizes two-dimensional shapes including circles, squares, rectangles, and triangles regardless of size and orientation.), since the lesson recognizes the long rectangle, with four corners, two long sides and two short ones, big and little, standing up tall and long and thin, and a door as one, beside the circle, the square turned on its corner and the triangle upside down, in four colors, and asks which shape does not belong among three, two of them one shape in different sizes, turns and colors, which one is a shape named, which one is the same shape as one shown, whether a shape shown is a shape named and what shape one shown is, so with Circle and square and Triangles it is taught whole, and Head Start ELOF Goal P-MATH 9 (identifies, describes, compares, and composes shapes), whose 36 to 48 month progression reads "Recognizes and names typical circle, square, and sometimes a triangle. With adult support, matches some shapes that are different sizes and orientations.", in part, since the lesson matches shapes that are different sizes and orientations, the voice the adult support, while composing shapes from their sides is taught in Make a shape, the child\'s own composing with real materials the child\'s own (EARMARKS E12).'],
     generators: ['p3-rect-odd', 'p3-rect-name', 'p3-rect-same', 'p3-rect-yesno', 'p3-rect-what'],
   },
   // Pass OB (engineer B): pre-K 3's I.C.4 of the 2027 recommendations (docs/standards/tea-pk3-2027-recommended.txt), parallel and
@@ -6322,6 +6322,63 @@ function PREK3_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.7 (explores composing and decomposing sets of objects up to 5 with support.), since the lesson puts two small groups of dots together into one bigger group and counts them all (two dots and one dot make three dots), takes a group apart into two small groups (three dots into two dots and one dot), and shows four as three and one or two and two, and five as four and one or three and two, each part drawn in its own color, and asks the child which group shows how many there are now, which two small groups make a group, which two make it too, whether two small groups were put together or a group taken apart, and yes or no whether two small groups make a number, every set up to five, with the voice that says every count and the dots there to count, the support, and a turn of the child\'s own to put big blocks together and take them apart with a grown-up, so it is taught whole, since composing and decomposing are each shown and asked, and the outcome names no independence, routine or frequency that would be the child\'s own.'],
     generators: ['p3-put-count', 'p3-put-apart', 'p3-put-did', 'p3-put-another', 'p3-put-yesno'],
+  },
+  // Make a shape (pass OF, engineer E1, PK3 V.B.3 in part with Head Start's P-MATH 9 in part; the lead's brief, engineer E1's words). In
+  // plain terms: we make a shape by putting its sides together, end to end. Three craft sticks, all the same length, make a triangle, with
+  // three straight sides and three corners; four sticks, all the same length, with four square corners, make a square; two long sticks and
+  // two short sticks make a long rectangle; and a circle, round with no corners and no straight sides, is made with a bendy loop of yarn or a
+  // roll of play dough, since straight sticks cannot make it. A square is a rectangle too, so the lessons say the long rectangle, and no
+  // screen holds a square beside it (SHAPE_NEVER). The lesson models each kind its banks ask in the bank's own words with the answer in the
+  // next sentence: which shape did we make, how many sticks a triangle or a square needs, which sticks make a square, which stick fits where
+  // a side is missing (the one as long as the gap: one too short leaves a gap, one too long sticks out past the corners), and yes or no
+  // about what sticks and yarn can make. V.B.3's "with support" is the voice, the grown-up near on the first line and in the turn. The
+  // materials are big craft sticks, straws, a piece of yarn and play dough, none small enough to choke on (16 CFR part 1501's small parts;
+  // the American Academy of Pediatrics' list of foods). Keziah and Pekka, new names read against every early-years name by their letters and
+  // their sound, make shapes at a table with their teacher in its painting, P240, and its first line. It builds on Rectangles, which tells
+  // the four shapes apart by their corners and sides (Mikey's answer to Q84). Line 13, the turn, shows no picture; every other line shows
+  // the pieces it names.
+  {
+    id: 'make-a-shape',
+    skill: 'Shapes',
+    order: 35,
+    requires: ['rectangles-too'],
+    requiresWhy: 'Make a shape puts sides together to make a triangle, a square, a long rectangle and a circle, so it builds on Rectangles, which tells those four shapes apart by their corners and their sides.',
+    title: 'Make a shape',
+    tagline: 'Put the sides together',
+    lesson: {
+      paragraphs: ['We make a shape by putting its sides together, end to end. Three craft sticks, all the same length, make a triangle, with three straight sides and three corners. Four straight sticks, all the same length, with four square corners, make a square. Two long sticks and two short sticks make a long rectangle.',
+        'A circle is round, with no corners and no straight sides, so straight sticks cannot make it. A bendy loop of yarn can, and so can a roll of play dough, bent round into a ring.',
+        'When one side is missing, the stick that fits is just as long as the gap. A stick that is too short would leave a gap, and one that is too long would stick out past the corners.',
+        'Try it with a grown-up near, with big craft sticks or straws, a short piece of yarn and play dough.'],
+      keyIdea: 'We make a shape by putting its sides together.',
+      example: { kind: 'sticks', show: 'made-triangle-short', caption: 'Three sticks make a triangle.' },
+      // P240 paints Keziah and Pekka at a low table with their teacher, the craft sticks, the yarn and the play dough, on the line that names
+      // them (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the sticks, the yarn and the play dough shows.
+      pictures: [{ serial: 'P240', alt: 'Two small children at a low classroom table, a girl with black hair in springy coils and dark brown skin in a plum overall dress pressing four craft sticks together into a square, and a boy with blond hair in a mohawk and fair skin in a mint-green sweatshirt pressing three craft sticks together into a triangle, a short piece of red yarn bent round into a circle and a ball of lavender play dough on the table, and their teacher sitting beside them, a woman with dark brown hair in two low buns and light brown skin in a rust-orange cardigan, all three smiling', step: 0 }],
+      script: [
+        { say: 'Keziah and Pekka make shapes at the table, with craft sticks, a short piece of yarn and play dough. Their teacher sits with them and helps.', show: { kind: 'sticks', show: 'kit' } },
+        { say: 'Pekka puts three short sticks together, end to end, all the same length. Three straight sides make a triangle, with three corners!', show: { kind: 'sticks', show: 'made-triangle-short' } },
+        // The how-many kind, asked in its bank's own words with its answer after it.
+        { say: 'How many sticks do we need to make a triangle? Three sticks, one stick for each side! One, two, three.', show: { kind: 'pair', a: { kind: 'sticks', show: 'made-triangle-long' }, b: { kind: 'sticks', show: 'set-3-long' } } },
+        { say: 'Keziah puts four straight sticks together, all the same length. Four straight sides, all the same length, make a square, with four square corners!', show: { kind: 'sticks', show: 'made-square-short' } },
+        { say: 'How many sticks do we need to make a square? Four sticks! One, two, three, four.', show: { kind: 'pair', a: { kind: 'sticks', show: 'made-square-short' }, b: { kind: 'sticks', show: 'set-4-short' } } },
+        { say: 'Pekka puts two long sticks and two short sticks together, with four square corners, and makes a long rectangle. A long rectangle has four sides, two long and two short.', show: { kind: 'sticks', show: 'made-rectangle' } },
+        // The which-sticks kind, and what four sticks the same length cannot make.
+        { say: 'Which sticks make a square, end to end? Four sticks, all the same length! Two long sticks and two short sticks make a long rectangle, not a square.', show: { kind: 'pair', a: { kind: 'sticks', show: 'set-4-long' }, b: { kind: 'sticks', show: 'set-2-2' } } },
+        { say: 'A circle is round, with no corners and no straight sides, so straight sticks cannot make a circle. Yarn is bendy, so a loop of yarn can go round, and so can a roll of play dough, bent round!', show: { kind: 'pair', a: { kind: 'sticks', show: 'loop-circle' }, b: { kind: 'sticks', show: 'dough-circle' } } },
+        // The which-shape kind, over a long rectangle standing up tall.
+        { say: 'Which shape did we make? A long rectangle, standing up tall, with two long sides and two short sides!', show: { kind: 'sticks', show: 'made-rectangle-tall' } },
+        // The which-stick-fits kind, and both ways a stick does not fit.
+        { say: 'One side is missing. Which stick fits? The short stick, just as long as the other three sides! A square\'s four sides are all the same length. A long stick would be too long, so it would stick out past the corners.', show: { kind: 'sticks', show: 'gap-square-short' } },
+        { say: 'This long rectangle has a long side missing. The long stick fits, and the missing side is a long one. The short stick is too short, so it would leave a gap.', show: { kind: 'sticks', show: 'gap-rectangle-long' } },
+        // The yes or no kind, asked both ways.
+        { say: 'Can three sticks make a square? No, a square needs four sticks, one for each of its four sides. Can three sticks make a triangle? Yes!', show: { kind: 'sticks', show: 'set-3-short' } },
+        { say: 'Now you try, with your grown-up near. Make a triangle with three craft sticks or straws, and make a circle with yarn or play dough!', show: null },
+        { say: 'We make a shape by putting its sides together.', show: { kind: 'sticks', show: 'made-square-long' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.3 (creates shapes including circles, squares, rectangles, and triangles using materials and/or manipulatives with support.), in part, since the lesson creates each of the four shapes from materials by putting its sides together, three craft sticks, end to end, making a triangle, four sticks all the same length, with four square corners, a square, two long sticks and two short sticks a long rectangle, and a bendy loop of yarn or a roll of play dough, bent round, a circle, which straight sticks cannot make, and asks the child which shape some pieces make, how many sticks a triangle or a square needs, which sticks make a square, a long rectangle or a triangle, which stick fits where one side is missing, and yes or no about what sticks and yarn can make, the voice and a grown-up near the support, with a turn of the child\'s own to make a triangle and a circle with a grown-up near, while the child\'s own making of shapes with real materials, with a grown-up, is the child\'s own (EARMARKS E12), and Head Start ELOF Goal P-MATH 9 (identifies, describes, compares, and composes shapes), whose 36 to 48 month progression reads "Recognizes and names typical circle, square, and sometimes a triangle. With adult support, matches some shapes that are different sizes and orientations.", in part, since the lesson composes the circle, the square and the triangle, with the long rectangle, from their sides and names each one made, of short sticks or long ones and standing up tall, the voice the adult support, while the child\'s own composing of shapes with real materials is the child\'s own (EARMARKS E12).'],
+    generators: ['p3-make-what', 'p3-make-many', 'p3-make-set', 'p3-make-fits', 'p3-make-yesno'],
   },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
   // terms: counting by rote is saying the numbers in order from memory, starting with one, each number its own word (P-MATH 1's 36 to 48
@@ -8707,7 +8764,7 @@ function PREK_MODULES() { return [
         { say: 'Draw a triangle in the air with your finger. One, two, three corners!', show: { kind: 'shape', name: 'triangle' } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.1 (names two-dimensional shapes including circles, squares, rectangles, triangles, ovals, and rhombi regardless of size and orientation), in part, since the lesson names the circle, the square, the triangle and the rectangle and tells them apart by their corners and sides, while the oval and the rhombus, and these shapes in different sizes and orientations, are taught in Any size, any turn, and V.D.1 (sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different), in part, since the lesson finds the shape that is the same and the one that is different, while describing how the groups are similar and different is the child\'s own talk, for a grown-up to hear (EARMARKS E13), and Head Start ELOF Goal P-MATH 9 (identifies, describes, compares, and composes shapes), whose 48 to 60 month progression reads "Recognizes and compares a greater number of shapes of different sizes and orientations. Begins to identify sides and angles as distinct parts of shapes.", in part, since the lesson compares four shapes by their corners and sides, while shapes of different sizes and orientations are taught in Any size, any turn, and composing shapes waits (EARMARKS E13).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.1 (names two-dimensional shapes including circles, squares, rectangles, triangles, ovals, and rhombi regardless of size and orientation), in part, since the lesson names the circle, the square, the triangle and the rectangle and tells them apart by their corners and sides, while the oval and the rhombus, and these shapes in different sizes and orientations, are taught in Any size, any turn, and V.D.1 (sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different), in part, since the lesson finds the shape that is the same and the one that is different, while describing how the groups are similar and different is the child\'s own talk, for a grown-up to hear (EARMARKS E13), and Head Start ELOF Goal P-MATH 9 (identifies, describes, compares, and composes shapes), whose 48 to 60 month progression reads "Recognizes and compares a greater number of shapes of different sizes and orientations. Begins to identify sides and angles as distinct parts of shapes.", in part, since the lesson compares four shapes by their corners and sides, while shapes of different sizes and orientations are taught in Any size, any turn, and composing shapes from their sides is taught in Build a shape, the child\'s own composing with real materials the child\'s own (EARMARKS E13).'],
     generators: ['pm-same-shape', 'pm-different-shape', 'pm-shape-corners', 'pm-tap-shape', 'pm-same-shape'],
   },
   {
@@ -8734,7 +8791,7 @@ function PREK_MODULES() { return [
         { say: 'Try it at home. Roll a ball, then stack two blocks.', show: { kind: 'pair', a: { kind: 'solid', name: 'sphere' }, b: { kind: 'solid', name: 'cube' } } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.2 (recognizes three-dimensional shapes including spheres, cubes, cylinders, and cones), since the lesson recognizes and names all four, the cube, the sphere, the cone and the cylinder, and real things shaped like them, a block, a ball, an ice cream cone and a can, V.D.1 (sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different), in part, since the lesson finds the solid that is the same and the one that is different, while describing how the groups are similar and different is the child\'s own talk, for a grown-up to hear (EARMARKS E13), and VI.B.1 (identifies and compares observable properties of objects such as color, shape, texture, and size), since the lesson identifies and compares the shapes of solids, a sphere round all over, a cube with flat sides and corners and a cylinder with a curved side and a flat end, and what each shape lets a thing do, spheres roll and cubes stack, and Head Start ELOF Goal P-MATH 9 (identifies, describes, compares, and composes shapes), whose 48 to 60 month progression reads "Recognizes and compares a greater number of shapes of different sizes and orientations. Begins to identify sides and angles as distinct parts of shapes.", in part, since the lesson recognizes and compares four solid shapes and names a cube\'s flat sides and corners, while flat shapes of different sizes and orientations are taught in Any size, any turn, and composing shapes waits (EARMARKS E13).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.2 (recognizes three-dimensional shapes including spheres, cubes, cylinders, and cones), since the lesson recognizes and names all four, the cube, the sphere, the cone and the cylinder, and real things shaped like them, a block, a ball, an ice cream cone and a can, V.D.1 (sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different), in part, since the lesson finds the solid that is the same and the one that is different, while describing how the groups are similar and different is the child\'s own talk, for a grown-up to hear (EARMARKS E13), and VI.B.1 (identifies and compares observable properties of objects such as color, shape, texture, and size), since the lesson identifies and compares the shapes of solids, a sphere round all over, a cube with flat sides and corners and a cylinder with a curved side and a flat end, and what each shape lets a thing do, spheres roll and cubes stack, and Head Start ELOF Goal P-MATH 9 (identifies, describes, compares, and composes shapes), whose 48 to 60 month progression reads "Recognizes and compares a greater number of shapes of different sizes and orientations. Begins to identify sides and angles as distinct parts of shapes.", in part, since the lesson recognizes and compares four solid shapes and names a cube\'s flat sides and corners, while flat shapes of different sizes and orientations are taught in Any size, any turn, and composing shapes from their sides is taught in Build a shape, the child\'s own composing with real materials the child\'s own (EARMARKS E13).'],
     generators: ['pm-same-solid', 'pm-different-solid', 'pm-solid-like', 'pm-solid-do', 'pm-same-solid'],
   },
   {
@@ -8950,7 +9007,7 @@ function PREK_MODULES() { return [
         { say: 'Look for these shapes around you. A button is round, a cracker can be square, and a heart can be on a card.', show: null },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) IX.B.2 (demonstrates control, coordination and increasing precision when completing tasks that require eye-hand coordination) and V.B.1 (names two-dimensional shapes including circles, squares, rectangles, triangles, ovals, and rhombi regardless of size and orientation), in part, since the lesson names a circle, a square and a triangle, with a star and a heart, and describes their corners and points, while the rectangle is named in Match the shapes, and the oval, the rhombus and shapes of different sizes and orientations are taught in Any size, any turn, and Head Start ELOF Goals P-PMP 3 (demonstrates increasing control, strength, and coordination of small muscles), whose 48 to 60 month progression reads "Performs tasks that require more complex hand-eye coordination, such as cutting out shapes and drawing letter-like forms, with moderate levels of precision and control.", in part, since the lesson draws five closed shapes all the way around, while cutting out shapes is a grown-up\'s to guide (EARMARKS E13) and letter-like forms are traced in First Sounds and Letters, and P-MATH 9 (identifies, describes, compares, and composes shapes), whose 48 to 60 month progression reads "Recognizes and compares a greater number of shapes of different sizes and orientations. Begins to identify sides and angles as distinct parts of shapes.", in part, since the lesson recognizes five shapes and counts their corners, while shapes of different sizes and orientations are taught in Any size, any turn, sides in Match the shapes, and composing shapes waits (EARMARKS E13).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) IX.B.2 (demonstrates control, coordination and increasing precision when completing tasks that require eye-hand coordination) and V.B.1 (names two-dimensional shapes including circles, squares, rectangles, triangles, ovals, and rhombi regardless of size and orientation), in part, since the lesson names a circle, a square and a triangle, with a star and a heart, and describes their corners and points, while the rectangle is named in Match the shapes, and the oval, the rhombus and shapes of different sizes and orientations are taught in Any size, any turn, and Head Start ELOF Goals P-PMP 3 (demonstrates increasing control, strength, and coordination of small muscles), whose 48 to 60 month progression reads "Performs tasks that require more complex hand-eye coordination, such as cutting out shapes and drawing letter-like forms, with moderate levels of precision and control.", in part, since the lesson draws five closed shapes all the way around, while cutting out shapes is a grown-up\'s to guide (EARMARKS E13) and letter-like forms are traced in First Sounds and Letters, and P-MATH 9 (identifies, describes, compares, and composes shapes), whose 48 to 60 month progression reads "Recognizes and compares a greater number of shapes of different sizes and orientations. Begins to identify sides and angles as distinct parts of shapes.", in part, since the lesson recognizes five shapes and counts their corners, while shapes of different sizes and orientations are taught in Any size, any turn, sides in Match the shapes, and composing shapes from their sides is taught in Build a shape, the child\'s own composing with real materials the child\'s own (EARMARKS E13).'],
     generators: ["kn-trace-shape", "kn-trace-shape", "kn-trace-shape", "kn-trace-shape", "kn-trace-shape"],
   },
   {
@@ -9730,7 +9787,7 @@ function PREK_MODULES() { return [
         { say: 'A shape keeps its name when it is big or little, turned, or a new color. The red triangle, the blue oval and the green rhombus keep theirs. Look at the shape only.', show: { kind: 'row', items: [{ kind: 'item', shape: 'triangle~turned', colour: 'red' }, { kind: 'item', shape: 'oval~tall', colour: 'blue' }, { kind: 'item', shape: 'rhombus~wide', colour: 'green' }] } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.1 (names two-dimensional shapes including circles, squares, rectangles, triangles, ovals, and rhombi regardless of size and orientation.), since the lesson names the oval and the rhombus, which with Match the shapes\' circle, square, rectangle and triangle makes the six the outcome names, and names each of the six big and little, turned and in four colors, a triangle upside down, tall and thin and wide and flat, a square turned on its corner, a rectangle standing up tall and long and thin, an oval standing up tall and tipped over and a rhombus lying on its side and leaning over, and asks which shape does not belong among four, three of them one shape in different sizes, turns and colors, which one is a shape named, which one is the same shape as one shown, whether a shape shown is a shape named and what shape one shown is, and the child names a shape aloud in a turn of their own, saying which one does not belong, for a grown-up to hear, so with Match the shapes it is taught whole, and Head Start ELOF Goal P-MATH 9 (identifies, describes, compares, and composes shapes), whose 48 to 60 month progression reads "Recognizes and compares a greater number of shapes of different sizes and orientations. Begins to identify sides and angles as distinct parts of shapes.", in part, since the lesson recognizes and compares six shapes of different sizes and orientations and names the sides and corners of a triangle, a rhombus and a square turned on its corner, while composing shapes waits (EARMARKS E13).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.1 (names two-dimensional shapes including circles, squares, rectangles, triangles, ovals, and rhombi regardless of size and orientation.), since the lesson names the oval and the rhombus, which with Match the shapes\' circle, square, rectangle and triangle makes the six the outcome names, and names each of the six big and little, turned and in four colors, a triangle upside down, tall and thin and wide and flat, a square turned on its corner, a rectangle standing up tall and long and thin, an oval standing up tall and tipped over and a rhombus lying on its side and leaning over, and asks which shape does not belong among four, three of them one shape in different sizes, turns and colors, which one is a shape named, which one is the same shape as one shown, whether a shape shown is a shape named and what shape one shown is, and the child names a shape aloud in a turn of their own, saying which one does not belong, for a grown-up to hear, so with Match the shapes it is taught whole, and Head Start ELOF Goal P-MATH 9 (identifies, describes, compares, and composes shapes), whose 48 to 60 month progression reads "Recognizes and compares a greater number of shapes of different sizes and orientations. Begins to identify sides and angles as distinct parts of shapes.", in part, since the lesson recognizes and compares six shapes of different sizes and orientations and names the sides and corners of a triangle, a rhombus and a square turned on its corner, while composing shapes from their sides is taught in Build a shape, the child\'s own composing with real materials the child\'s own (EARMARKS E13).'],
     generators: ['p4-turn-odd', 'p4-turn-name', 'p4-turn-same', 'p4-turn-yesno', 'p4-turn-what'],
   },
   // Pass OB (engineer B): pre-K 4's I.C.7 of the 2027 recommendations (docs/standards/tea-pk4-2027-recommended.txt), developing and
@@ -9836,6 +9893,63 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.7 (uses objects to represent how sets up to 10 can be composed and decomposed in at least two different compositions.), in part, since the lesson shows four as three and one, five as three and two, six as five and one, four and two, and three and three, seven as five and two and as four and three, eight as five and three, four and four, and six and two, nine as five and four, and ten as five and five, nine and one, and seven and three, in green and yellow dots in rows of five and on the child\'s fingers, puts two groups together and takes a group apart, and asks the child how many dots two groups make together, which group shows a way to make a number, which shows another way, how many dots are in the other group, and yes or no whether two groups make a number, every set up to ten, with a turn of the child\'s own to make seven with blocks of two colors in two different ways with a grown-up, composing and decomposing each shown and asked in at least two different compositions, while the child\'s own use of objects, blocks of two colors with a grown-up, is the child\'s own (EARMARKS E13).'],
     generators: ['p4-ways-count', 'p4-ways-which', 'p4-ways-another', 'p4-ways-other', 'p4-ways-yesno'],
+  },
+  // Build a shape (pass OF, engineer E1, PK4 V.B.3 in part with Head Start's P-MATH 9 in part; the lead's brief, engineer E1's words). In
+  // plain terms: the pieces we pick, and how we put them, make the shape. Three sticks, end to end, make a triangle, its corners where two
+  // sides meet; four sticks, all the same length, make a square when they meet with four square corners, and the same four leaned over make a
+  // rhombus; two long sticks and two short sticks make a long rectangle; and a bendy loop of yarn makes a circle, round with no corners, and
+  // stretched long an oval, longer one way than the other (Any size, any turn's words for the oval and the rhombus; its "like an egg" is a
+  // comparison no line here adds, so docs/PICTURE-CANDIDATES.md does not grow), which straight sticks cannot make. A square is a rectangle and a rhombus too, and a circle an oval in oval's broad sense, so no screen holds two of a pair
+  // (SHAPE_NEVER), no question asks for the rhombus while a square is its answer, and the rectangle is always the long rectangle. The lesson
+  // models each kind its banks ask in the bank's own words with the answer in the next sentence: which sticks make a rhombus, which shape some
+  // sticks can make, one stick for each side, which shape did we make, which stick fits where a side is missing, and yes or no about what
+  // the pieces make and how they are put. The materials are craft sticks, straws and a piece of yarn, with a grown-up. Pooja and Kelechi,
+  // new names read against every early-years name by their letters and their sound, build on a rug with their teacher in its painting,
+  // P241, and its first line. It builds on Any size, any turn, which names all six shapes (Mikey's answer to Q84). Line 13, the turn, shows
+  // no picture; every other line shows the pieces it names.
+  {
+    id: 'build-a-shape',
+    skill: 'Shapes',
+    order: 38,
+    requires: ['any-size-any-turn'],
+    requiresWhy: 'Build a shape makes the circle, the square, the long rectangle, the triangle, the oval and the rhombus from their sides, so it builds on Any size, any turn, which names all six and tells them apart by their sides and corners.',
+    title: 'Build a shape',
+    tagline: 'Pick the pieces, put them together',
+    lesson: {
+      paragraphs: ['The pieces we pick, and how we put them, make the shape. Three sticks make a triangle. Four sticks, all the same length, make a square when they meet with four square corners, and a rhombus when they lean over. Two long sticks and two short sticks make a long rectangle.',
+        'A circle and an oval are round, with no corners and no straight sides, so straight sticks cannot make them. A bendy loop of yarn can make a circle, and stretched long, an oval, longer one way than the other.',
+        'When one side is missing, the stick that fits is just as long as the gap. A stick that is too short leaves a gap, and one that is too long sticks out past the corners.',
+        'Try it with your grown-up, with craft sticks or straws and a short piece of yarn.'],
+      keyIdea: 'The pieces we pick, and how we put them, make the shape.',
+      example: { kind: 'sticks', show: 'made-rhombus-long', caption: 'Four sticks, all the same length, make this rhombus.' },
+      // P241 paints Pooja and Kelechi on a rug with their teacher, the craft sticks, the straws and the yarn, on the line that names them
+      // (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the sticks, the straws and the yarn shows.
+      pictures: [{ serial: 'P241', alt: 'Two small children kneeling on a classroom rug, a girl with black hair in loose waves and medium brown skin in a coral t-shirt laying four craft sticks as a square, two long blue straws on the rug beside her, and a boy with black hair in a flat-top and deep brown skin in a forest-green hoodie stretching a loop of red yarn long into an oval, and their teacher kneeling beside them, a man with short black hair in neat twists, a clean-shaven face and light tan skin, in a lemon-yellow sweater, all three smiling', step: 0 }],
+      script: [
+        { say: 'Pooja and Kelechi build shapes on the rug, with craft sticks, straws and a short piece of yarn. Their teacher is right there with them.', show: { kind: 'sticks', show: 'kit2' } },
+        { say: 'The pieces we pick, and how we put them, make the shape. Kelechi picks three long sticks, all the same length, and puts them end to end. Three straight sides make a triangle, with three corners, where two sides meet!', show: { kind: 'pair', a: { kind: 'sticks', show: 'set-3-long' }, b: { kind: 'sticks', show: 'made-triangle-long' } } },
+        { say: 'Pooja picks four long sticks. Four straight sides, all the same length, make a square, with four square corners.', show: { kind: 'pair', a: { kind: 'sticks', show: 'set-4-long' }, b: { kind: 'sticks', show: 'made-square-long' } } },
+        // How we put them: the same four sticks leaned over.
+        { say: 'Then she leans the same four sticks over, and now they make a rhombus! A rhombus has four straight sides, all the same length. This one leans over.', show: { kind: 'sticks', show: 'made-rhombus-long' } },
+        { say: 'Kelechi picks two long sticks and two short sticks, and puts them with four square corners. Two long sides and two short sides make a long rectangle. A long rectangle has four sides, two long and two short.', show: { kind: 'sticks', show: 'made-rectangle' } },
+        // The which-sticks kind.
+        { say: 'Which sticks make a rhombus, end to end? Four sticks, all the same length! Two long sticks and two short sticks make a long rectangle, not a rhombus.', show: { kind: 'pair', a: { kind: 'sticks', show: 'set-4-short' }, b: { kind: 'sticks', show: 'set-2-2' } } },
+        // The which-shape-can-these-sticks-make kind.
+        { say: 'Here are three short sticks, all the same length. Which shape can these sticks make, one stick for each side? A triangle! A square or a rhombus needs four sticks.', show: { kind: 'pair', a: { kind: 'sticks', show: 'set-3-short' }, b: { kind: 'sticks', show: 'made-triangle-short' } } },
+        { say: 'Yarn is bendy, so Kelechi bends a loop of yarn round, and makes a circle. A circle is round, with no corners and no straight sides, so straight sticks cannot make it.', show: { kind: 'sticks', show: 'loop-circle' } },
+        { say: 'Then he stretches the loop of yarn long. Now it makes an oval! An oval is round, with no corners, but it is longer one way than the other. Straight sticks cannot make an oval either.', show: { kind: 'sticks', show: 'loop-oval' } },
+        // The which-shape kind, over a rhombus of short sticks.
+        { say: 'Which shape did we make? A rhombus! Four straight sides, all the same length, leaning over.', show: { kind: 'sticks', show: 'made-rhombus-short' } },
+        // The which-stick-fits kind, and both ways a stick does not fit.
+        { say: 'One side is missing. Which stick fits? The long stick, as long as the gap! The short stick is too short, so it would leave a gap. A stick too long would stick out past the corners.', show: { kind: 'sticks', show: 'gap-rectangle-long' } },
+        // The yes or no kind, asked both ways: how we put the sticks.
+        { say: 'If we lean a square\'s sides over, do we make a rhombus? Yes! Is this shape a square? No! Its sides lean over, so its corners are not square corners.', show: { kind: 'sticks', show: 'made-rhombus-long' } },
+        { say: 'Now you try, with your grown-up. Build a square with four straws, all the same length, and then lean it over to make a rhombus!', show: null },
+        { say: 'The pieces we pick, and how we put them, make the shape.', show: { kind: 'sticks', show: 'made-square-short' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.3 (creates shapes including circles, squares, rectangles, triangles, ovals, and rhombi using materials and/or manipulatives.), in part, since the lesson creates each of the six shapes from materials, the pieces picked and how they are put making the shape, three sticks, end to end, making a triangle, four sticks all the same length a square with four square corners and, leaned over, a rhombus, two long sticks and two short sticks a long rectangle, and a bendy loop of yarn a circle and, stretched long, an oval, which straight sticks cannot make, and asks the child which shape some pieces make, which sticks make a square, a rhombus, a long rectangle or a triangle, which shape some sticks can make, one stick for each side, which stick fits where one side is missing, and yes or no about what sticks and yarn can make and how sticks are put, with a turn of the child\'s own to build a square with straws and lean it into a rhombus, while the child\'s own making of shapes with real materials, with a grown-up, is the child\'s own (EARMARKS E13), and Head Start ELOF Goal P-MATH 9 (identifies, describes, compares, and composes shapes), whose 48 to 60 month progression reads "Recognizes and compares a greater number of shapes of different sizes and orientations. Begins to identify sides and angles as distinct parts of shapes.", in part, since the lesson composes six shapes from their sides, of short sticks or long ones and a long rectangle standing up tall, compares the pieces each one needs, and counts each shape\'s sides and corners as its parts, a stick for each side and a corner where two sides meet, while the child\'s own composing of shapes with real materials is the child\'s own (EARMARKS E13).'],
+    generators: ['p4-build-what', 'p4-build-set', 'p4-build-make', 'p4-build-fits', 'p4-build-yesno'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -40416,6 +40530,208 @@ Object.assign(GENERATORS, {
       alsoRight: [], aboutWords: [`ways ${a} ${b}`] }; },
 });
 
+// ---- Pass OF (engineer E1): making shapes, Make a shape (pre-K 3) and Build a shape (pre-K 4), PK3 and PK4 V.B.3 in part, with Head
+// Start's P-MATH 9 in part. In plain terms: a shape is made by putting its sides together, end to end, a straight craft stick for each
+// straight side. Three sticks make a triangle, with three corners; four sticks, all the same length, with four square corners, make a
+// square; two long sticks and two short sticks make a long rectangle; and a round shape has no straight sides, so straight sticks cannot
+// make it, while a bendy loop of yarn or a roll of play dough can, round for a circle and stretched long for an oval (pre-K 4). At pre-K 4
+// the same four sticks of one length leaned over make a rhombus, so the pieces we pick, and how we put them, make the shape. This is
+// Clements and Sarama's level "Constructor of Shapes from Parts, Looks Like" (age 4: "asked to make a triangle with sticks"), in the
+// learning trajectories' handout Learning Trajectories for Primary Grades Mathematics (read through the fetch tool, December 8, 2026),
+// and Head Start's indicator for P-MATH 9 by 60 months "Creates and builds shapes from components." (headstart.gov's math preschool page,
+// last updated May 21, 2024, read December 8, 2026; the indicators column is not in docs/standards, so no citation quotes it). The app
+// cannot see a child's hands, so a question asks which shape some pieces make, how many sticks a shape needs, which sticks make a shape,
+// which stick fits where a side is missing, and yes or no about what pieces can make, each over a drawing of the pieces (OF1_Sticks in
+// src/ui.jsx: craft sticks with their rounded ends showing where they meet, a loop of yarn, a ring of play dough), and the child's own
+// making with real materials, with a grown-up, is the child's own (each citation says so). The pieces are drawn, never named in print:
+// a choice of pieces is a sticks: token (sticks:set-4-short, four short sticks all the same length), its words OF1_PIECES's. A square
+// is a rectangle too, and a rhombus, and a circle an oval in oval's broad sense (SHAPE_NEVER): no question sets two of a pair on one
+// screen, and every question that names the rectangle says the long rectangle.
+// Each piece's words: what a screen reader hears for its drawing (an article first) and how describeChoice names it as a choice (the).
+export const OF1_PIECES = {
+  'made-triangle-short': 'triangle made of three short sticks', 'made-triangle-long': 'triangle made of three long sticks',
+  'made-square-short': 'square made of four short sticks', 'made-square-long': 'square made of four long sticks',
+  'made-rectangle': 'long rectangle made of two long sticks and two short sticks', 'made-rectangle-tall': 'long rectangle standing up tall, made of two long sticks and two short sticks',
+  'made-rhombus-short': 'rhombus made of four short sticks, leaning over', 'made-rhombus-long': 'rhombus made of four long sticks, leaning over',
+  'loop-circle': 'circle made of a loop of yarn', 'loop-circle-small': 'little circle made of a loop of yarn', 'loop-oval': 'oval made of a loop of yarn, stretched long',
+  'loop-oval-tall': 'oval made of a loop of yarn, stretched long and standing up tall', 'dough-circle': 'circle made of a roll of play dough',
+  'gap-triangle-short': 'triangle of short sticks with one side missing, and a long stick and a short stick below it', 'gap-triangle-long': 'triangle of long sticks with one side missing, and a long stick and a short stick below it',
+  'gap-square-short': 'square of short sticks with one side missing, and a long stick and a short stick below it', 'gap-square-long': 'square of long sticks with one side missing, and a long stick and a short stick below it',
+  'gap-rectangle-long': 'long rectangle with one long side missing, and a long stick and a short stick below it', 'gap-rectangle-short': 'long rectangle with one short side missing, and a long stick and a short stick below it',
+  'gap-rhombus-short': 'rhombus of short sticks with one side missing, and a long stick and a short stick below it', 'gap-rhombus-long': 'rhombus of long sticks with one side missing, and a long stick and a short stick below it',
+  'set-3-short': 'three short sticks, all the same length', 'set-3-long': 'three long sticks, all the same length', 'set-4-short': 'four short sticks, all the same length',
+  'set-4-long': 'four long sticks, all the same length', 'set-2-2': 'two long sticks and two short sticks', kit: 'craft sticks, a short piece of yarn and a ball of play dough',
+  kit2: 'craft sticks, two straws and a short piece of yarn' };
+// A piece's words with its article, as a screen reader hears its drawing: a set of sticks and the kit are plural, every other piece one thing.
+export const of1Said = (body) => { const w = OF1_PIECES[body] || ''; return /^(?:three|four|two|craft)\b/.test(w) ? w : (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w; };
+// The shapes each age makes (V.B.3: "circles, squares, rectangles, and triangles", and at pre-K 4 "ovals, and rhombi"), the words a
+// question's choice and its reason say for each, and what makes each, as the lines say it.
+export const OF1_SHAPES3 = ['triangle', 'square', 'rectangle', 'circle'];
+export const OF1_SHAPES4 = ['triangle', 'square', 'rectangle', 'rhombus', 'circle', 'oval'];
+const OF1_HAS = { triangle: 'has three straight sides and three corners', square: 'has four straight sides, all the same length', rectangle: 'has two long sides and two short sides',
+  rhombus: 'has four straight sides, all the same length', circle: 'is round, with no corners and no straight sides', oval: 'is round, with no corners, and longer one way than the other' };
+const OF1_SAYS = { triangle: 'Three straight sides make a triangle, with three corners.', square: 'Four straight sides, all the same length, make a square, with four square corners.',
+  rectangle: 'Two long sides and two short sides make a long rectangle, with four square corners.', rhombus: 'Four straight sides, all the same length, make a rhombus, and this one leans over.',
+  circle: 'A circle is round, with no corners and no straight sides.', oval: 'An oval is round, with no corners, but it is longer one way than the other.' };
+// The drawings of each shape a which-shape question may show: sticks short or long, a rectangle lying down or standing up tall, a
+// circle of yarn or of play dough, and an oval of yarn.
+const OF1_MADE = { triangle: ['made-triangle-short', 'made-triangle-long'], square: ['made-square-short', 'made-square-long'], rectangle: ['made-rectangle', 'made-rectangle-tall'],
+  rhombus: ['made-rhombus-short', 'made-rhombus-long'], circle: ['loop-circle', 'dough-circle'], oval: ['loop-oval'] };
+// Pre-K 4's lesson makes its circle with yarn alone (its materials are sticks, straws and yarn), so its questions draw no ring of play dough.
+// Every shape has two drawings at each age, so a round that deals each question once while it can (questionKey) still asks about every
+// shape as often as the others; pre-K 4's circle and oval are a loop of yarn big or little, lying down or standing up tall.
+const of1Made = (age, s) => (age === 4 && s === 'circle' ? ['loop-circle', 'loop-circle-small'] : age === 4 && s === 'oval' ? ['loop-oval', 'loop-oval-tall'] : OF1_MADE[s]);
+const of1Called = (s) => (s === 'rectangle' ? 'long rectangle' : s);
+const of1An = (s) => (/^[aeiou]/.test(s) ? 'an ' : 'a ') + s;
+// Which shape did we make? The shape the pieces make, its word among shapes that may stand beside it and beside each other (SHAPE_NEVER).
+// Each shape is asked as often as the others, each of its two drawings half the time, so a round that deals each question once while it
+// can (questionKey, and a dose's key by kind and shape) asks the same mix as one question alone. At pre-K 3 a question has two choices,
+// since its four shapes hold the square and the long rectangle apart: with three, every screen held the triangle and the circle, and a
+// child who always tapped square was right 41.7 percent of the time against a third (the engineer's block, in triple doses). So the
+// triangle's and the circle's wrong choice is the square or the long rectangle, and theirs the triangle or the circle, half the time each,
+// worked out so every shape's word is the answer as often as it stands wrong (a child who always taps one word is right half the time).
+// At pre-K 4 a question has three choices on one of four screens, each shape on two of them: the square, the triangle and the circle; the
+// square, the triangle and the oval; the long rectangle, the rhombus and the circle; and the long rectangle, the rhombus and the oval, none
+// holding two of a SHAPE_NEVER pair. Each shape is asked as often as the others, on either of its two screens half the time, so every screen
+// is drawn as often as the others and each of its three shapes is its answer a third of the time: a child who taps by the screen alone, or
+// always taps one word, is right a third of the time (round one's fixes, pass OF: the engineer's weighted screens of all nine that
+// SHAPE_NEVER allows held the one-choice read to 25.8 to 35.5 percent, but the screen alone read 38.8 percent, and 43.0 in first rounds,
+// against a third and the tool's margin; equal reads by the screen and by the shape asked leave only these four screens).
+const OF1_WRONG3 = { triangle: ['square', 'rectangle'], circle: ['square', 'rectangle'], square: ['triangle', 'circle'], rectangle: ['triangle', 'circle'] };
+const OF1_SCREENS4 = [['square', 'triangle', 'circle'], ['square', 'triangle', 'oval'], ['rectangle', 'rhombus', 'circle'], ['rectangle', 'rhombus', 'oval']];
+function of1What(rng, age) { const shapes = age === 3 ? OF1_SHAPES3 : OF1_SHAPES4; const a = pick(rng, shapes); const body = pick(rng, of1Made(age, a));
+  const others = age === 3 ? [pick(rng, OF1_WRONG3[a])] : pick(rng, OF1_SCREENS4.filter((sc) => sc.includes(a))).filter((x) => x !== a);
+  return { type: 'choice', story: null, prompt: 'Which shape did we make?', choices: shuffle(rng, [a, ...others]), answer: a, aboutWords: [`what ${a}`],
+    explain: `${capFirst(of1An(of1Called(a)))}. ${OF1_SAYS[a]}`, visual: { kind: 'sticks', show: body }, explainVisual: null,
+    whyNot: Object.fromEntries(others.map((s) => [s, { name: capFirst(of1An(of1Called(s))), why: OF1_HAS[s] + '.' }])), alsoRight: [] }; }
+// How many sticks do we need to make a triangle, or a square (pre-K 3)? The shape drawn in sticks, short or long, and two groups of sticks
+// of its length to tap, three and four, one stick for each side. Each shape is half the bank, so each group is the answer as often as it
+// is wrong, alone and in every round (two prompts, each dealt as often as the other).
+const OF1_MANY = [['triangle', 'short'], ['triangle', 'long'], ['square', 'short'], ['square', 'long']];
+const OF1_COUNT_WORD = ['', '', '', 'three', 'four'];
+function of1Many(rng) { const [s, len] = pick(rng, OF1_MANY); const n = s === 'triangle' ? 3 : 4; const k = 7 - n; const answer = `sticks:set-${n}-${len}`; const off = `sticks:set-${k}-${len}`; const word = OF1_COUNT_WORD;
+  return { type: 'choice', story: null, prompt: `How many sticks do we need to make ${of1An(s)}?`, choices: shuffle(rng, [answer, off]), answer, aboutWords: [`many ${s}`],
+    explain: `${capFirst(word[n])} sticks. ${capFirst(of1An(s))} has ${word[n]} sides, so we need ${word[n]} sticks, one for each side. ${n === 3 ? 'One, two, three.' : 'One, two, three, four.'}`, visual: { kind: 'sticks', show: `made-${s}-${len}` }, explainVisual: null,
+    whyNot: { [off]: { name: `${capFirst(word[k])} sticks`, why: `make ${word[k]} sides, and ${of1An(s)} has ${word[n]} sides.` } },
+    alsoRight: s === 'square' ? ['A long rectangle needs four sticks too, two long sticks and two short sticks.'] : [] }; }
+// Which sticks make a square, a rhombus (pre-K 4), a long rectangle or a triangle? Two groups of sticks, asked by ear with no picture: four
+// sticks all one length make a square or a rhombus, two long sticks and two short sticks a long rectangle, three sticks of one length a
+// triangle. Each shape is asked as often as the others, and each wrong group is one that cannot make it: a square, a rhombus and a long
+// rectangle are asked end to end, since sticks crossed past their corners can frame a square from two long and two short and a long
+// rectangle from four alike (round one's Fable read, pass OF), and a triangle one stick for each side, since two short sticks end to end can
+// make one side and three of four sticks a triangle. The pair of groups on the screen never tells the answer alone (round one's Fable read:
+// as first built each pair had one answer, 100 percent at pre-K 3 and 86.8 at pre-K 4): at pre-K 3 the wrong group is either of the other
+// two, half the time each, so each pair is the answer of two shapes; at pre-K 4 the long rectangle's and the triangle's wrong group is four of
+// one length, and the square's and the rhombus's two and two or three sticks, half the time each. So a child who taps by the pair, or always
+// taps one group (four of one length, either length, as one group), is right half the time, alone and in every round.
+const OF1_SET = { 3: ['square', 'rectangle', 'triangle'], 4: ['square', 'rhombus', 'rectangle', 'triangle'] };
+const OF1_SET_NEEDS = { square: 'A square\'s four sides are all the same length.', rhombus: 'A rhombus has four straight sides, all the same length.', rectangle: 'A long rectangle has two long sides and two short sides.', triangle: 'A triangle has three sides, one stick for each side.' };
+function of1Set(rng, age) { const s = pick(rng, OF1_SET[age]); const len = rng() < 0.5 ? 'short' : 'long'; const mixed = 'set-2-2';
+  const right = s === 'rectangle' ? mixed : s === 'triangle' ? `set-3-${len}` : `set-4-${len}`;
+  const others = [mixed, `set-3-${len}`, `set-4-${len}`].filter((b) => b !== right); const half = rng() < 0.5;
+  const wrong = age === 4 ? (s === 'rectangle' || s === 'triangle' ? `set-4-${len}` : half ? mixed : `set-3-${len}`) : others[half ? 0 : 1];
+  const said = { [mixed]: ['Two long sticks and two short sticks', 'make'], [`set-3-${len}`]: ['Three sticks', 'make'], [`set-4-${len}`]: ['Four sticks, all the same length', 'make'] };
+  const whyNot = { [mixed]: s === 'triangle' ? 'make four sides, and a triangle has three sides.' : `make a long rectangle, not ${of1An(s)}.`, [`set-3-${len}`]: `make three sides, and ${of1An(of1Called(s))} has four sides.`, [`set-4-${len}`]: s === 'rectangle' ? 'make a square, with four square corners, not a long rectangle.' : 'make four sides, and a triangle has three sides.' };
+  const how = s === 'triangle' ? 'one stick for each side' : 'end to end';
+  return { type: 'choice', story: null, prompt: `Which sticks make ${of1An(of1Called(s))}, ${how}?`, choices: shuffle(rng, [`sticks:${right}`, `sticks:${wrong}`]), answer: `sticks:${right}`, aboutWords: [`set ${s}`],
+    explain: `${said[right][0]}. ${OF1_SET_NEEDS[s]}`, visual: null, explainVisual: null,
+    whyNot: { [`sticks:${wrong}`]: { name: said[wrong][0], why: whyNot[wrong] } }, alsoRight: [] }; }
+// One side is missing: which stick fits? A shape drawn with one side gone and, below it, one long stick and one short stick, drawn at
+// the shape's own scale, so the child sees which one is as long as the gap; the choices are their words, The long stick and The short
+// stick, since two sticks drawn on two tiles would each be drawn at a tile's scale, not the shape's. Each gap is drawn as often as the
+// others, so the long stick fits half the time (a triangle, a square and a rhombus of short or of long sticks, and a long rectangle with
+// a long or a short side missing).
+const OF1_GAPS = { 3: ['gap-triangle-short', 'gap-triangle-long', 'gap-square-short', 'gap-square-long', 'gap-rectangle-long', 'gap-rectangle-short'],
+  4: ['gap-triangle-short', 'gap-triangle-long', 'gap-square-short', 'gap-square-long', 'gap-rectangle-long', 'gap-rectangle-short', 'gap-rhombus-short', 'gap-rhombus-long'] };
+export const OF1_FITS = ['The long stick', 'The short stick'];
+function of1Fits(rng, age) { const body = pick(rng, OF1_GAPS[age]); const [, s, len] = body.split('-'); const long = len === 'long'; const answer = long ? OF1_FITS[0] : OF1_FITS[1]; const wrong = long ? OF1_FITS[1] : OF1_FITS[0];
+  const others = s === 'triangle' ? 'two' : 'three'; const whole = s === 'triangle' ? 'this triangle\'s three sides are' : `a ${s}'s four sides are`;
+  const why = s === 'rectangle' ? `A long rectangle has two long sides and two short sides, and the missing side is a ${len} one.` : `The other ${others} sides are ${len} sticks, and ${whole} all the same length.`;
+  return { type: 'choice', story: null, prompt: 'One side is missing. Which stick fits?', choices: shuffle(rng, [...OF1_FITS]), answer, aboutWords: [`gap ${s}`],
+    explain: `${answer} fits. ${why}`, visual: { kind: 'sticks', show: body }, explainVisual: null,
+    whyNot: { [wrong]: long ? { name: 'The short stick', why: 'is too short, so it would leave a gap.' } : { name: 'The long stick', why: 'is too long, so it would stick out past the corners.' } }, alsoRight: [] }; }
+// Which shape can these sticks make, one stick for each side (pre-K 4)? A group of sticks drawn, and two shapes of sticks to tap: the one
+// those sticks make, and one they cannot (a shape with another count of sides, or sides of other lengths), each read against every way a
+// child could put the sticks. Square and rhombus never stand together, nor square and long rectangle (SHAPE_NEVER). Each shape is the
+// answer as often as the others, and each drawing is offered wrong exactly as often as it is the answer (the engineer's sum: three sticks
+// make a triangle beside a square, four sticks a square beside a triangle and a rhombus beside a long rectangle, and two long and two short
+// a long rectangle beside a rhombus), so a child who always taps one drawing is right half the time, alone and in every round.
+const OF1_MAKE = ['short', 'long'].flatMap((l) => [[`set-3-${l}`, `made-triangle-${l}`, `made-square-${l}`], [`set-4-${l}`, `made-square-${l}`, `made-triangle-${l}`],
+  [`set-4-${l}`, `made-rhombus-${l}`, 'made-rectangle'], ['set-2-2', 'made-rectangle', `made-rhombus-${l}`]]);
+const of1ShapeOf = (body) => body.split('-')[1];
+function of1Make(rng) { const [set, right, wrong] = pick(rng, OF1_MAKE); const s = of1ShapeOf(right); const w = of1ShapeOf(wrong); const answer = `sticks:${right}`;
+  const need = { triangle: 'three sticks', square: 'four sticks, all the same length', rhombus: 'four sticks, all the same length', rectangle: 'two long sticks and two short sticks' };
+  return { type: 'choice', story: `Here are ${OF1_PIECES[set]}.`, prompt: 'Which shape can these sticks make, one stick for each side?', choices: shuffle(rng, [answer, `sticks:${wrong}`]), answer, aboutWords: [`make ${s}`],
+    explain: `${capFirst(of1An(of1Called(s)))}. ${OF1_SAYS[s]}`, visual: { kind: 'sticks', show: set }, explainVisual: null,
+    whyNot: { [`sticks:${wrong}`]: { name: `The ${of1Called(w)}`, why: `needs ${need[w]}.` } }, alsoRight: [] }; }
+// Yes or no about what some pieces can make, two rows over one drawing, one Yes and one No, so the drawing tells nothing, and each row's
+// words said on a line of its lesson first. Balanced so that neither its opening words, nor the pieces it names, nor the shape it names
+// tells the answer (round one's Fable read, pass OF: as first built a loop of yarn and "If we lean" were always Yes and "Does", "Is this"
+// and pre-K 4's straight sticks always No, so the pieces or opening named read 61.6 percent at pre-K 3 and 75.6 at pre-K 4, and a
+// triangle was always Yes): every opening, every shape and every drawing is Yes as often as No, and so is every group of sticks a row
+// names but two, the loop of yarn, which can make any shape and so is never a No, and the straight sticks, whose No beside it over the same
+// round shape keeps that shape and that drawing even. So a child who knows each group's commoner answer is right 55.6 percent of the time
+// (eighteen rows at each age, nine of them Yes), and by the opening, the shape or the drawing half the time, alone, and the rules test
+// reads each in rounds too. A No about a square, a rhombus or a long rectangle from four sticks says end to end, since sticks crossed past
+// their corners frame a square from two long and two short and a long rectangle from four alike, and a No about a triangle from two long
+// and two short says one stick for each side, since two short sticks end to end make one side; four sticks all the same length make no
+// triangle either way, since three of them would be one stick for each side and four end to end lie flat. A row's picture is the pieces it names, loose, or for
+// straight sticks the round shape they cannot make (round two's Fable read, pass OF, its MUST FIX 1: ten rows had shown the shape made, so a
+// child who said Yes when the shape drawn was the last shape heard and No when another was drawn was right two times in three, 66.7 percent
+// by the rows at both ages; over loose sticks that reads half the time at pre-K 3, and a little more at pre-K 4, whose "Is this shape a
+// square?" rows show the shape they ask about by design). "Does a circle have corners?" and "Does an oval have corners?" gave way to rows the
+// other way, since no row about a round shape can be a Yes but the yarn's.
+// [prompt, answer, drawing, explanation, the wrong answer's reason]
+const OF1_YESNO3 = [['Can a loop of yarn make a circle?', 'Yes', 'loop-circle', 'Yes. Yarn is bendy, so a loop of yarn can go round, with no corners.', 'would mean a loop of yarn cannot make a circle, but it can.'],
+  ['Can straight sticks make a circle?', 'No', 'loop-circle', 'No. A circle has no straight sides, so straight sticks cannot make it.', 'would mean straight sticks can make a circle, but a circle has no straight sides.'],
+  ['Can three sticks make a triangle, one stick for each side?', 'Yes', 'set-3-short', 'Yes. Three sticks make a triangle, one stick for each side.', 'would mean three sticks cannot make a triangle, but they can.'],
+  ['Can three sticks make a long rectangle?', 'No', 'set-3-short', 'No. A long rectangle has four sides, so it needs four sticks.', 'would mean three sticks can make a long rectangle, but it needs four.'],
+  ['Can four sticks, all the same length, make a square, end to end?', 'Yes', 'set-4-short', 'Yes. A square\'s four sides are all the same length.', 'would mean four sticks, all the same length, cannot make a square, but they can.'],
+  ['Can four sticks, all the same length, make a triangle, one stick for each side?', 'No', 'set-4-short', 'No. A triangle has three sides, so it needs three sticks.', 'would mean four sticks can make a triangle, but a triangle needs three.'],
+  ['Can two long sticks and two short sticks make a long rectangle, end to end?', 'Yes', 'set-2-2', 'Yes. A long rectangle has two long sides and two short sides.', 'would mean they cannot make a long rectangle, but they can.'],
+  ['Can two long sticks and two short sticks make a square, end to end?', 'No', 'set-2-2', 'No. A square\'s four sides are all the same length.', 'would mean they can make a square, but a square\'s four sides are all the same length.'],
+  ['Can four sticks, all the same length, make a square?', 'Yes', 'set-4-long', 'Yes. Four sticks, all the same length, make a square, with four square corners.', 'would mean four sticks, all the same length, cannot make a square, but they can.'],
+  ['Can four sticks, all the same length, make a long rectangle, end to end?', 'No', 'set-4-long', 'No. A long rectangle needs two long sticks and two short sticks.', 'would mean four sticks the same length can make a long rectangle, but they cannot.'],
+  ['Can three sticks make a triangle?', 'Yes', 'set-3-long', 'Yes. Three straight sticks make a triangle, with three corners.', 'would mean three sticks cannot make a triangle, but they can.'],
+  ['Can three sticks make a square?', 'No', 'set-3-long', 'No. A square has four sides, so it needs four sticks.', 'would mean three sticks can make a square, but a square needs four.'],
+  ['Can two long sticks and two short sticks make a long rectangle?', 'Yes', 'set-2-2', 'Yes. Two long sides and two short sides make a long rectangle, with four square corners.', 'would mean they cannot make a long rectangle, but they can.'],
+  ['Can two long sticks and two short sticks make a triangle, one stick for each side?', 'No', 'set-2-2', 'No. A triangle has three sides, so it needs three sticks.', 'would mean four sticks can make a triangle, but a triangle needs three.'],
+  ['Can three sticks make a triangle, end to end?', 'Yes', 'set-3-short', 'Yes. Three sticks make a triangle, one stick for each side.', 'would mean three sticks cannot make a triangle, but they can.'],
+  ['Can three sticks make a square, end to end?', 'No', 'set-3-short', 'No. A square has four sides, so it needs four sticks.', 'would mean three sticks can make a square, but a square needs four.'],
+  ['Can four sticks, all the same length, make a square, one stick for each side?', 'Yes', 'set-4-short', 'Yes. Four straight sides, all the same length, make a square, with four square corners.', 'would mean four sticks, all the same length, cannot make a square, but they can.'],
+  ['Can four sticks, all the same length, make a triangle, end to end?', 'No', 'set-4-short', 'No. A triangle has three sides, so it needs three sticks.', 'would mean four sticks can make a triangle, but a triangle needs three.']];
+const OF1_YESNO4 = [['Can a loop of yarn make an oval?', 'Yes', 'loop-oval', 'Yes. Yarn is bendy, so we can stretch it long and round, with no corners.', 'would mean a loop of yarn cannot make an oval, but it can.'],
+  ['Can straight sticks make an oval?', 'No', 'loop-oval', 'No. An oval is round, with no straight sides, so straight sticks cannot make it.', 'would mean straight sticks can make an oval, but an oval has no straight sides.'],
+  ['Can three sticks make a triangle, one stick for each side?', 'Yes', 'set-3-long', 'Yes. Three sticks make a triangle, one stick for each side.', 'would mean three sticks cannot make a triangle, but they can.'],
+  ['Can three sticks make a rhombus?', 'No', 'set-3-long', 'No. A rhombus has four sides, so it needs four sticks.', 'would mean three sticks can make a rhombus, but a rhombus needs four.'],
+  ['Can four sticks, all the same length, make a rhombus, end to end?', 'Yes', 'set-4-long', 'Yes. A rhombus has four straight sides, all the same length.', 'would mean four sticks, all the same length, cannot make a rhombus, but they can.'],
+  ['Can four sticks, all the same length, make a triangle, one stick for each side?', 'No', 'set-4-long', 'No. A triangle has three sides, so it needs three sticks.', 'would mean four sticks can make a triangle, but a triangle needs three.'],
+  ['Can two long sticks and two short sticks make a long rectangle, end to end?', 'Yes', 'set-2-2', 'Yes. A long rectangle has two long sides and two short sides.', 'would mean they cannot make a long rectangle, but they can.'],
+  ['Can two long sticks and two short sticks make a rhombus, end to end?', 'No', 'set-2-2', 'No. A rhombus has four sides, all the same length.', 'would mean they can make a rhombus, but a rhombus has four sides all the same length.'],
+  ['Can four sticks, all the same length, make a square?', 'Yes', 'set-4-short', 'Yes. A square\'s four sides are all the same length.', 'would mean four sticks, all the same length, cannot make a square, but they can.'],
+  ['Can four sticks, all the same length, make a long rectangle, end to end?', 'No', 'set-4-short', 'No. A long rectangle needs two long sticks and two short sticks.', 'would mean four sticks the same length can make a long rectangle, but they cannot.'],
+  ['If we lean a square\'s sides over, do we make a rhombus?', 'Yes', 'made-rhombus-long', 'Yes. Leaning its sides over makes a rhombus, its four sides still all the same length.', 'would mean leaning a square\'s sides over does not make a rhombus, but it does.'],
+  ['Is this shape a square?', 'No', 'made-rhombus-long', 'No. It is a rhombus. Its sides lean over, so its corners are not square corners.', 'would mean this shape is a square, but its sides lean over.'],
+  ['Is this shape a square?', 'Yes', 'made-square-long', 'Yes. Its four sides are all the same length, with four square corners.', 'would mean this shape is not a square, but it is one.'],
+  ['If we lean a square\'s sides over, do we make a square?', 'No', 'made-square-long', 'No. Leaning its sides over makes a rhombus, so its corners are not square corners.', 'would mean leaning a square\'s sides over still makes a square, but it makes a rhombus.'],
+  ['Can three sticks make a triangle, end to end?', 'Yes', 'set-3-long', 'Yes. Three sticks make a triangle, one stick for each side.', 'would mean three sticks cannot make a triangle, but they can.'],
+  ['Can three sticks make a square, end to end?', 'No', 'set-3-long', 'No. A square has four sides, so it needs four sticks.', 'would mean three sticks can make a square, but a square needs four.'],
+  ['Can four sticks, all the same length, make a square, one stick for each side?', 'Yes', 'set-4-short', 'Yes. Four straight sides, all the same length, make a square, with four square corners.', 'would mean four sticks, all the same length, cannot make a square, but they can.'],
+  ['Can four sticks, all the same length, make a triangle, end to end?', 'No', 'set-4-short', 'No. A triangle has three sides, so it needs three sticks.', 'would mean four sticks can make a triangle, but a triangle needs three.']];
+// Each question's key is its kind and what it asks about (what triangle, many square, gap rectangle, and a yes or no row its own words less
+// a closing "end to end" or "one stick for each side", so that two rows asking the same pieces about the same shape are one question: round
+// two's Fable read, pass OF, its should consider 1, found them asked twice in 17.6 percent of pre-K 3's doses of three and 5.8 of pre-K 4's), so
+// a dose or a review asks one kind about one thing once while it can; a key shared across the kinds, the shape alone, had left a pre-K 3
+// round without one of its five kinds 23.7 percent of the time (four shapes for five kinds) and tilted the rounds' answers past the blind
+// read's bounds (the engineer's block). So an earlier explanation in a round may tell a later question's fact, as the lines already have.
+function of1YesNo(rng, rows) { const [prompt, answer, body, explain, why] = pick(rng, rows); const wrong = answer === 'Yes' ? 'No' : 'Yes';
+  return { type: 'choice', story: null, prompt, choices: yesNo(rng), answer, aboutWords: [`yesno ${prompt.replace(/, (?:end to end|one stick for each side)\?$/, '?')}`], explain, visual: { kind: 'sticks', show: body }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] }; }
+Object.assign(GENERATORS, {
+  'p3-make-what': (rng) => of1What(rng, 3), 'p3-make-many': (rng) => of1Many(rng), 'p3-make-set': (rng) => of1Set(rng, 3), 'p3-make-fits': (rng) => of1Fits(rng, 3), 'p3-make-yesno': (rng) => of1YesNo(rng, OF1_YESNO3),
+  'p4-build-what': (rng) => of1What(rng, 4), 'p4-build-set': (rng) => of1Set(rng, 4), 'p4-build-make': (rng) => of1Make(rng), 'p4-build-fits': (rng) => of1Fits(rng, 4), 'p4-build-yesno': (rng) => of1YesNo(rng, OF1_YESNO4),
+});
+
 // ---- Grade 6 world cultures, grade 7 Texas history and grade 9 world geography generators.
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
 const CONTINENTS7 = ['Africa', 'Antarctica', 'Asia', 'Australia', 'Europe', 'North America', 'South America'];
@@ -46228,6 +46544,9 @@ export function describeChoice(choice, q = null) {
     if (/^[A-Za-z]$/.test(raw) && cs.every((c) => /^[A-Za-z]$/.test(c)) && cs.some((c) => c !== raw && c.toLowerCase() === raw.toLowerCase())) return (raw === raw.toUpperCase() ? 'big ' : 'small ') + raw;
     if (raw.length > 1 && /^[A-Za-z]/.test(raw) && cs.includes(raw) && sentenceWritings(cs)) return raw.replace(/[.?!]$/, '') + ', starting with a ' + (raw[0] === raw[0].toUpperCase() ? 'big ' : 'small ') + raw[0];
   }
+  // The pieces of a shape (pass OF, engineer E1: Make a shape and Build a shape), named as their drawing says them (OF1_PIECES): the four
+  // short sticks, all the same length; the rhombus made of four long sticks, leaning over.
+  const stk = /^sticks:([a-z0-9-]+)$/.exec(raw); if (stk && OF1_PIECES[stk[1]]) return 'the ' + OF1_PIECES[stk[1]];
   const m = /^dots:(\d+)$/.exec(raw);
   if (m) return `the group with ${m[1]}`;
   // A group of two parts (pass OE, engineer E4), named by both parts' counts and colors, as its picture draws them.
@@ -55376,6 +55695,74 @@ export const WONDER = [
       { voice: 'A skeptic', says: 'I had four rocks, each as big as an egg, from the path by the back step, where my grandpa was sweeping, and two pockets in my pants. I put three rocks in one pocket and one rock in the other. That side hung down heavy, and I had to hold my pants up as I walked. Three and one made four, and I could feel which side had the three. Then I wondered about one and three. Was that another way to make four, or the same way over again? I took the rocks out and swapped them. Now the other pocket had the three. The heavy side had moved across, and nothing else had changed. I still had a heavy side and a light side, and I still had four rocks. I said that it was the same way, only turned around. My big brother said that it was a new way, since a different pocket was full. We went back and forth about it until supper, and neither of us could show the other. I liked that four rocks could hold a question that big. We did not settle it. I put the rocks back by the step.' },
     ],
     closing: 'What could you make with four blocks?',
+  },
+  // Pass OF (writer W): two early questions for the two pre-K lessons on making shapes (TEA 2027 V.B.3 at each age), one for each course.
+  // In plain terms: a pre-reader hears each question, taps one of three answers, none of them marked right, and then hears the four voices,
+  // Frederick, Chloe, Georgette and Mike, each on a card of its own, and a closing thought. The first is about a try that keeps failing
+  // because of what it is made with, and the mad feeling that comes with it: a circle will not come out of straight sticks. It is marked
+  // feelings, not failure, since its prompt names the feeling and each pre-K course's failure and feelings questions come by turns after a
+  // hard round (EARMARKS A151): pre-K 3 had ten failure questions and nine feelings questions, so one more failure question would have met
+  // another back to back. The second is about the world: when a triangle of three
+  // sticks is pulled apart, the sticks are all still there, so where is the triangle? Each voice tells one small memory in the first
+  // person and makes a point no older early question makes: the scientist counts a corner for every stick and finds the shape rounder
+  // each time and never round, and finds that a corner is on no stick alone; the artist sees that her pointy ring was a sun already,
+  // its points a crayon sun's pointy lines (round one's Opus read: that the ring looked round from the door was false at room scale, and
+  // step back was w-stuck's), and that a triangle pressed into play dough stays behind as a print; the grandparent's family holds hands for
+  // grace, all the way around a table none of them could reach around alone (round one's Opus read: straight arms that made a ring told a
+  // pre-K 3 child that straight things make a circle), and her church meets under a tree while its building is painted; the skeptic's grandpa
+  // tests whether a stick can bend, and the skeptic finds that a triangle goes all at once when one stick leaves, and builds it once more to
+  // watch it come back. The grandparent's faith is her own and her family's, and no voice answers it. A child at a stove or outdoors has a grown-up named
+  // beside them (the grandpa does the boiling while the child sits well back; the grandmother holds her hand in the meadow).
+  // The facts, each read on its source on December 8, 2026 through the fetch tool (whose quoting cannot be checked from the shell, so
+  // each is told in the voice's own words): a row of regular polygons with more and more sides comes close to a circle, and with the
+  // side's length kept the shape grows (Wikipedia, Regular polygon); a large craft stick boiled for about fifteen minutes is easy to
+  // bend, is guided slowly into a jar and keeps its curve once it has dried there overnight, a grown-up's job (KiwiCo, Craft Stick
+  // Bangle). Everything else is a child's own test.
+  // People, each as docs/CHARACTERS.md gives them: the scientist's dad; the artist's mom; the grandparent's grandmother, grandfather
+  // and older sister, and their church by the meadow; the skeptic's grandpa and his big brother.
+  {
+    id: 'w-early-circle-came-out-pointy',
+    theme: 'feelings',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'You want to make a circle with sticks. It keeps coming out pointy, and you feel mad. What could you do?',
+    options: ['Add more sticks', 'Find something bendy', 'Keep my pointy shape'],
+    simple: [
+      { voice: 'A scientist says', says: 'I tried three sticks, then four, then eight. I counted the corners. More sticks, more corners! Technically, it got rounder, never round.' },
+      { voice: 'An artist says', says: 'My stick sun came out pointy. I felt mad. Mom asked how I draw a sun. Pointy! I think mine was a sun already.' },
+      { voice: 'A grandparent of faith says', says: 'We held hands to pray around Grandmother\'s table. Nobody could reach all the way around alone. Together we did! I believe joining does that.' },
+      { voice: 'A skeptic says', says: 'Grandpa said sticks cannot bend. Could they? He boiled one in a pot, then curled it inside a jar. Next morning, it stayed curved!' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I wanted to make a circle on the floor with my wooden sticks, and it would not come. Three sticks gave me three corners. So I tried four sticks, and I got four corners. My dad was reading nearby, and he asked me what I thought more sticks would do. I did not know, so I kept a count. With five sticks I had five corners. With six I had six, and with eight I had eight. Every new stick brought one more corner along with it! But I saw something else as I went. The corners were changing, too. On my triangle they were sharp, like the tip of a paper hat. On my shape of eight they were wide and gentle, and the whole shape had grown big and nearly round. I used up my sticks at twelve. That gave me twelve corners, and each one was hardly a bend at all. Technically, it was still not a circle, since I could put my finger on every corner. More sticks got me closer each time, and they never got me all the way there. I found that I liked getting closer. My dad found me more sticks the next day.' },
+      { voice: 'An artist', says: 'I wanted a round, round sun on the floor of my room, and my sticks would only make corners. I had eight sticks in a ring, and I could see eight points poking out. I felt mad at every one of them. My mom looked in from the hall. She did not fix my sun. She asked me how I draw a sun with my crayons. I draw a circle, and then I draw pointy lines all around it. So I looked at my ring of sticks again. It had eight points all the way around, like the pointy lines on my crayon suns. My sun had been a sun the whole time, only a different kind of sun. To me, that was like finding a picture hiding inside my mistake. I left my pointy sun on the floor all week. Each morning it was the first thing I saw.' },
+      { voice: 'A grandparent of faith', says: 'At my grandmother\'s house, nobody ate before grace, the prayer that started supper. We stood around her supper table, and each of us took the hand of the one beside us. I was the smallest, so I had to reach up on both sides. One evening I looked around while the others had their eyes shut. Not one of us could have reached around that table alone. My arms were the shortest of all. But the four of us together went all the way around it, with no gap anywhere. My grandmother finished her prayer, and she saw me looking. I told her that we had gone all the way around together. She laughed and squeezed my hand. She said that was why she liked us to hold hands for grace. None of us can go all the way around alone, she said. I believe she was right about that. There are some things I cannot do by myself, however hard I try. I can only do my part of them, and hold on. The soup was getting cold, so we sat down and ate it.' },
+      { voice: 'A skeptic', says: 'I told my grandpa that my sticks were no good for circles, since sticks cannot bend. He said that was right. Then he scratched his chin and said, well, let us find out. I liked that about him. He put one of my flat wooden sticks in a pot of water on the stove. I sat at the table, well back from it, and watched the steam. He let it boil for a good long while. Then he lifted the stick out with a spoon and let it cool. When he handed it to me, it felt bendy, and it had not felt that way before. He curled it slowly around the inside of a jar, and it did not snap! We left it there on the windowsill all night. In the morning it was dry, and he tipped it out. My stick was a curve now, most of a ring, and it stayed that way. So I had been wrong, and so had my grandpa. A stick can bend, if I am willing to change the stick first. I am not sure if it was still a stick after that. It took us one whole stick to find out.' },
+    ],
+    closing: 'What round thing can you find near you?',
+  },
+  {
+    id: 'w-early-took-my-triangle-apart',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'You make a triangle with three sticks. Then you pull the sticks apart. The sticks are still here. Is the triangle gone?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I looked at one stick alone. No corners! Two sticks touching made one corner. Technically, the corners were between my sticks, not in them.' },
+      { voice: 'An artist says', says: 'I pressed my stick triangle into play dough, and lifted the sticks out. A triangle stayed in the dough! I think shapes leave footprints.' },
+      { voice: 'A grandparent of faith says', says: 'Our church was being painted, so we prayed under a tree. I asked Grandmother, where did church go? It came with us, she said.' },
+      { voice: 'A skeptic says', says: 'I slid one stick away. Was it a little bit triangle? No! It was gone all at once. I slid it back. Triangle!' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I had made a triangle on the kitchen floor with three sticks. Then my dad needed the floor, so I pulled it apart. That left me with a question. Where had the triangle been? I thought that it might be inside the sticks, so I looked. I picked up one stick and turned it over and over. It had two ends and two long edges, and no corner of the kind a triangle has. I looked at the next stick, and at the last one. Not one of them had a piece of triangle on it anywhere. So I tried something else. I laid two sticks down with their ends touching, and there was a corner, right where they met! It had not been on one stick or on the other. I slid the sticks apart, and the corner was gone. I pushed them together, and it was back. Technically, a corner is not a thing that a stick has. It is a thing that two sticks do together. A triangle is three sticks doing that three times. My dad stepped over all of it very carefully.' },
+      { voice: 'An artist', says: 'I had a flat piece of play dough on the table, as big as my two hands, and three sticks. I made a triangle with the sticks on top of the dough. Then I pushed down on each stick, gently, and I lifted all three away. The sticks were in my hand, and a triangle was still on the table! It was there in the dough, three thin lines with three sharp corners. I ran my finger along it. It was a triangle made of nothing at all, only of the places where the sticks had been. My mom came to see, and I showed her. She said that it was a print, like the ones my boots leave in the mud. After that I looked for what shapes leave behind them. A cup left a wet ring on the table. My hand left a hand on the cold window. I think a shape can stay behind after the thing that made it has gone away. I smoothed the dough flat with my thumb, and then I pressed a new one.' },
+      { voice: 'A grandparent of faith', says: 'One summer the men of our church were painting it, inside and out, and nobody could go in. I thought that there would be no church that Sunday. But my grandmother put on her hat as she always did, and she took my hand. We walked to the meadow behind the church, and everyone was there. The benches had been carried out and set under the old maple tree. We sang the same songs, and a bird sang over the top of us. I kept looking back at the building, with its doors shut and its ladders against the wall. I asked my grandmother where church had gone. She said that it had not gone anywhere. It came out here with us, she said. I thought about that through the whole last song. The walls were over there, and the church was over here, under a tree. I believe some things are not the pieces they are made of. They are in the people who come together to make them. When the paint was dry we went back inside, and it was still church there too.' },
+      { voice: 'A skeptic', says: 'I wanted to know just when a triangle goes away. I had mine on the floor, three sticks with their ends touching. I thought that it might go a little at a time, the way my juice goes down in the cup. So I made a guess that I could check. If I took one stick away, I ought to have most of a triangle left. I slid one stick out, slowly, and I looked. I did not have most of a triangle. I had two sticks leaning together, like a tent with no floor. The triangle had gone all at once, and one stick had done it! I slid the stick back, and the whole triangle came back with it, just as fast. I tried each stick in turn, and it was the same with all three. Not one of them was a stick that did not matter. Then I built it once more, just to watch it come back.' },
+    ],
+    closing: 'What could you build, take apart, and build again?',
   },
   {
     id: 'w-growing-left-it-at-home',

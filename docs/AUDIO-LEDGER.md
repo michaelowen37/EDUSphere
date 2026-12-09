@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-08 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 16238 clips, 2,312,671 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 316 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-08 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 16337 clips, 2,323,601 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 318 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 11679 | 1,296,930 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 11778 | 1,307,860 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 11932 | 1,328,583 |
+| Pre-K to grade 2 | 12031 | 1,339,513 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -102,9 +102,9 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 | Kind | Clips |
 |---|---|
-| story title | 779 |
-| story | 5254 |
-| lesson line | 8821 |
+| story title | 781 |
+| story | 5273 |
+| lesson line | 8899 |
 | long story title | 106 |
 | long story | 858 |
 | next long story title | 4 |
@@ -3024,6 +3024,31 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4382-7: [pause] [in a gentle, humming voice, warmly] Six can be five and one, said Grandma, or it can be three and three. The same number can be made in different ways.
 - S4382-8: [in a firm, little voice, curious] Is there another way? asked Laurel. [calmly] She glued four yellow circles and two blue circles, and she counted them. [in a firm, little voice, delighted] Six again! she said.
 - S4382-9: [slowly, warmly] The same number can be made in different ways. Six can be five and one, or three and three, or four and two.
+
+### Boxes on its back (S4387, make-a-shape)
+
+- S4387-1: [warmly] Rashad was making a dinosaur on the rug with big craft sticks, and Nana watched from her chair. [playful] His toy dinosaur stood beside him to show the way.
+- S4387-2: [calmly] Two long sticks and two short ones made a rectangle for its body. [brightly] Four sticks, all the same length, made a square for its head.
+- S4387-3: [curious] Then came the pointy plates on its back. [slowly] Rashad put four sticks together, and then four more.
+- S4387-4: [slowly] He sat back and frowned at them. [in a small, husky voice, puzzled] Those are boxes, said Rashad, and my dinosaur is carrying boxes on its back!
+- S4387-5: [pause] [calmly] Nana came and knelt beside him. [in a soft, sing-song voice, kindly] We make a shape by putting its sides together, she said. How many sides does a pointy plate have?
+- S4387-6: [thoughtful] Rashad ran a finger up a plate on his toy, down the other side, and along the bottom. [in a small, husky voice, slowly] One, two, three, he counted, only three sides!
+- S4387-7: [calmly] So he took one stick away and put three sticks together, end to end. [in a small, husky voice, delighted] A triangle! said Rashad. [cheerful] Soon three pointy triangles lay along its back.
+- S4387-8: [warmly] Rashad set his toy beside the dinosaur he had made. [in a small, husky voice, playful] Roar! he said. Now you have a friend with the same pointy back.
+- S4387-9: [slowly, warmly] We make a shape by putting its sides together.
+
+### The droopy window (S4392, build-a-shape)
+
+- S4392-1: [warmly] Waverly was building at the coffee table with paper straws, short ones and long ones, and big lumps of play dough. [calmly] Dad watered his plants nearby.
+- S4392-2: [calmly] She pushed four straws, all the same length, into four lumps. [in a high, chirpy voice, proudly] A square window! she said.
+- S4392-3: [playful] She held it up to peek at Dad, and the window drooped to one side.
+- S4392-4: [calmly] Waverly pushed it straight and lifted it, and it drooped again. [in a high, chirpy voice, upset] It keeps breaking! she said.
+- S4392-5: [in an easy, rumbly voice, curious] Is anything missing? asked Dad, [calmly] so Waverly counted her straws. [in a high, chirpy voice, slowly] One, two, three, four, she said, and they are all here!
+- S4392-6: [pause] [in an easy, rumbly voice, kindly] Nothing broke, said Dad. You picked the same pieces, but now they are put a new way. Four sides the same length make a rhombus. Yours leans.
+- S4392-7: [calmly] Waverly laid it flat and pushed one corner. [in a high, chirpy voice, brightly] Square! she said. [calmly] She pushed it back the other way. [in a high, chirpy voice, delighted] Rhombus! said Waverly.
+- S4392-8: [cheerful] She picked two long straws and pushed them in for the two sides. [in a high, chirpy voice, proudly] Now it is a rectangle, she said, a door for a giraffe!
+- S4392-9: [warmly] Last, she rolled a play dough rope into a circle and pulled it long. [in a high, chirpy voice, delighted] An oval, like an egg! said Waverly.
+- S4392-10: [slowly, warmly] The pieces we pick, and how we put them, make the shape.
 
 ### The glitter (S1226, washing-hands)
 

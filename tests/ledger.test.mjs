@@ -402,7 +402,9 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // 1,484 since pass OD (the story writer): pass OC's 10 pictures and pass OD's 40 are read too, and with them the floor of 1,434
   // no longer caught the mastery stories' pictures dropping out of the read. The eight new stories are read only once their lessons
   // exist, so in a tree without those lessons 1,444 pictures are read and this floor fails, as it should.
-  const NAME_FLOOR = 1484; const hits = []; let read = 0; let readMastery = 0;
+  // 1,534 since pass OF (the lead, at the merge): pass OE's 40 pictures and pass OF's 10 are read too, and with them the floor of
+  // 1,484 no longer caught the mastery stories' pictures dropping out of the read.
+  const NAME_FLOOR = 1534; const hits = []; let read = 0; let readMastery = 0;
   for (const [id, st] of [...Object.entries(STORIES), ...Object.entries(COURSE_STORIES), ...Object.entries(MASTERY_STORIES)]) {
     if (!['PK3', 'PK4', 'K', '1'].includes(gradeOf(id))) continue; const names = namesIn(st.words || []);
     for (const serial of [st.art, ...(st.more || []).map((m) => m.serial)]) { read++; if (Object.hasOwn(MASTERY_STORIES, id)) readMastery++; const found = named(names, promptOf[serial] || ''); if (found.length) hits.push(`${serial} (${found.join(', ')})`); } }

@@ -2,7 +2,7 @@
 
 Generated 2026-12-08 by tools/review-ledger.mjs. What Mikey wants from the review is in docs/FABLE-REVIEW.md; this file is the work list, in order. To mark an item reviewed, add its key to "reviewed" in docs/review-status.json with the pass that did it (keys look like module:saving-investing-and-risk, course-story:econ-9, game:dots-kite, wonder:w-grown-the-rumor), then run the tool again.
 
-Reviewed to the full standard so far: 285 of 1636 items; first pass only (accuracy, punctuation, audio tags): 0 (779 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 453 Wonder questions). Colons today: 2119 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
+Reviewed to the full standard so far: 285 of 1640 items; first pass only (accuracy, punctuation, audio tags): 0 (781 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 455 Wonder questions). Colons today: 2119 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
 
 ## 1. Every module, in review order (pre-K first, then up through college)
 
@@ -39,6 +39,7 @@ Reviewed to the full standard so far: 285 of 1636 items; first pass only (accura
 | yes (OB, new (Mikey's answer to Q134 (a), build mode; TEA's 2027 Domain I): built by engineer B, read at the full standard by round one's two lesson reads (Fable, in the lesson brief's checklist form, and Opus), its read of the stories, Wonder questions and pictures and its screen read, fixed by fix engineer FB and fix writer FW (DECISIONS, pass OB), and read again by round two's narrow reads, and fixed after them by the lead (beside's No row asks whether friends who play beside play with each other, and its turn says play beside each other)) | PK3 | Very first steps | Play beside, play with (`play-beside-play-with`) | 0 | The deep hole (S4277) | 0 | p3-beside-way, p3-beside-say, p3-beside-turn, p3-beside-trade, p3-beside-yesno |
 | yes (OB, new (Mikey's answer to Q134 (a), build mode; TEA's 2027 Domain I): built by engineer B, read at the full standard by round one's two lesson reads (Fable, in the lesson brief's checklist form, and Opus), its read of the stories, Wonder questions and pictures and its screen read, fixed by fix engineer FB and fix writer FW (DECISIONS, pass OB), and read again by round two's narrow reads) | PK3 | Very first steps | My friends (`my-friends`) | 0 | A day without Ferris (S4281) | 0 | p3-friends-who, p3-friends-say, p3-friends-kind, p3-friends-show, p3-friends-yesno |
 |  | PK3 | Very first steps | Put together, take apart (`put-together`) | 0 | A seat for the bear (S4377) | 0 | p3-put-count, p3-put-apart, p3-put-did, p3-put-another, p3-put-yesno |
+|  | PK3 | Very first steps | Make a shape (`make-a-shape`) | 0 | Boxes on its back (S4387) | 0 | p3-make-what, p3-make-many, p3-make-set, p3-make-fits, p3-make-yesno |
 |  | PK3 | Very first steps | Count to ten (`count-to-ten`) | 0 | The basket car (S4347) | 0 | p3-ten-after, p3-ten-missing, p3-ten-right, p3-ten-who, p3-ten-yesno |
 |  | PK3 | Very first steps | Quick look (`quick-look`) | 1 | Before they melt (S4357) | 0 | p3-quick-dots, p3-quick-mixed, p3-quick-things, p3-quick-shapes, p3-quick-yesno |
 |  | PK3 | Very first steps | Show how many (`show-how-many`) | 1 | What his hand said (S4367) | 0 | p3-show-hand, p3-show-things, p3-show-same, p3-show-not, p3-show-yesno |
@@ -115,6 +116,7 @@ Reviewed to the full standard so far: 285 of 1636 items; first pass only (accura
 |  | PK4 | First steps | Any size, any turn (`any-size-any-turn`) | 0 | Four paper shapes (S4152) | 0 | p4-turn-odd, p4-turn-name, p4-turn-same, p4-turn-yesno, p4-turn-what |
 | yes (OB, new (Mikey's answer to Q134 (a), build mode; TEA's 2027 Domain I): built by engineer B, read at the full standard by round one's two lesson reads (Fable, in the lesson brief's checklist form, and Opus), its read of the stories, Wonder questions and pictures and its screen read, fixed by fix engineer FB and fix writer FW (DECISIONS, pass OB), and read again by round two's narrow reads) | PK4 | First steps | Keeping a friend (`keep-a-friend`) | 0 | The tiger puzzle (S4285) | 0 | p4-keep-sorry, p4-keep-likes, p4-keep-help, p4-keep-invite, p4-keep-yesno |
 |  | PK4 | First steps | Ways to make a number (`ways-to-make`) | 0 | Caterpillars on the table (S4382) | 0 | p4-ways-count, p4-ways-which, p4-ways-another, p4-ways-other, p4-ways-yesno |
+|  | PK4 | First steps | Build a shape (`build-a-shape`) | 0 | The droopy window (S4392) | 0 | p4-build-what, p4-build-set, p4-build-make, p4-build-fits, p4-build-yesno |
 |  | PK4 | First steps | Count to thirty (`count-to-thirty`) | 0 | The wobbly flamingo (S4352) | 0 | p4-thirty-next, p4-thirty-after, p4-thirty-missing, p4-thirty-right, p4-thirty-yesno |
 |  | PK4 | First steps | Quick look to six (`quick-look-six`) | 2 | Into the tunnel (S4362) | 0 | p4-quick-dots, p4-quick-mixed, p4-quick-parts, p4-quick-things, p4-quick-yesno |
 |  | PK4 | First steps | Show it to ten (`show-ten`) | 1 | A bucket of leaves (S4372) | 0 | p4-show-hand, p4-show-things, p4-show-same, p4-show-not, p4-show-yesno |
@@ -1636,6 +1638,8 @@ Reviewed to the full standard so far: 285 of 1636 items; first pass only (accura
 |  | `w-early-knew-without-counting` | You look at three apples. Right away, you know there are three. You did not count. How did you know? |
 |  | `w-early-fingers-and-dots` | You hold up five fingers. Your friend draws five dots. Fingers are not dots! Are they both five? |
 |  | `w-early-two-and-two` | Two and two make four. Three and one make four too. Are they the same? |
+|  | `w-early-circle-came-out-pointy` | You want to make a circle with sticks. It keeps coming out pointy, and you feel mad. What could you do? |
+|  | `w-early-took-my-triangle-apart` | You make a triangle with three sticks. Then you pull the sticks apart. The sticks are still here. Is the triangle gone? |
 |  | `w-growing-left-it-at-home` | You finished your homework and then left it at home. What would help next time? |
 |  | `w-growing-blamed-the-wrong-friend` | You blamed a friend for something, and then found out they did not do it. What now? |
 |  | `w-growing-one-small-lie` | You told a small lie to stay out of trouble, and now you have to keep remembering it. Was it worth it? |

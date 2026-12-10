@@ -205,6 +205,30 @@ At Mikey's word ("Great, please continue"), three sources were read for what the
 
 What this means for the gap "Evidence", above: under the federal law's evidence tiers, "Promising" needs at least one well-designed correlational study with statistical controls for selection bias. A study of the app is out of reach until it has learners, but the record it keeps (every round's start, finish and result) is the kind of data such a study would use.
 
+### Common Core, counted the same way (December 10, 2026, about 5:30 AM Central)
+
+Mikey uploaded the official Common Core State Standards PDFs for mathematics and for English language arts (the two files thecorestandards.org offers, whose own pages a script cannot open), and a script listed every standard in them: math by domain and number (K to 8 and high school, 382 in all, every grade's count matching the document's), English language arts by strand, grade and number (455 from kindergarten to grades 11 and 12, leaving out the cells the document marks not applicable or beginning in a later grade), and the separate literacy standards for history, science and technical subjects in grades 6 to 12 (87). Each Common Core row in src/curriculum.mjs was matched by its code; a lettered part (W.4.2a) counts for its standard, and the cluster letter in a math code is not checked.
+
+| Grade | Math | English language arts |
+|---|---|---|
+| K | 18 of 22 | 11 of 41 |
+| 1 | 19 of 21 | 7 of 41 |
+| 2 | 7 of 26 | 5 of 40 |
+| 3 | 8 of 25 | 14 of 42 |
+| 4 | 8 of 28 | 9 of 43 |
+| 5 | 7 of 26 | 9 of 43 |
+| 6 | 7 of 29 | 15 of 41 |
+| 7 | 7 of 21 | 7 of 41 |
+| 8 | 7 of 28 | 7 of 41 |
+| 9 and 10 | 23 of 156 (high school, all courses) | 16 of 41 |
+| 11 and 12 | | 12 of 41 |
+
+What the numbers say.
+
+- **The same picture as Texas.** Kindergarten and grade 1 math are nearly whole (37 of 43); grades 2 to 8 math have 51 of 183, about one in four; high school math 23 of 156; English language arts 112 of 455, about one in four, thinnest in grades 1, 2, 7 and 8. The literacy standards for history, science and technical subjects have 1 of 87.
+- **The Common Core codes are clean.** All 264 Common Core rows the script could read name a standard that exists, and every math row's words match its standard's. This is unlike the Texas rows above, where about three in ten of the core rows name a different standard, likely because the Texas standards were revised (science in 2020 and 2021, social studies in 2022) and Common Core has not been since 2010.
+- **Common Core gaps are reported, not failed.** The coverage test enforces ready only against TEKS (tests/coverage.test.mjs), so a plan marked planned next pass will show its Common Core gaps beside its Texas ones on the standards map, and nothing more is needed for them now.
+
 ### Each gap, sorted: a draft for the next pass (December 10, 2026, about 5 AM Central)
 
 L46 asks each gap to be listed as fixed, earmarked or accepted, and each one to close asked of Mikey by number. This is the draft, at Mikey's word ("Any other research you can run on a longer pass?  Tidying up or anything else useful?"); the next pass numbers the questions (from Q147, RULES-AUDIT section 11) and records his answers. Nothing here is decided.

@@ -176,6 +176,25 @@ At Mikey's word ("Please continue"), the 25 elective TEKS sections the plans cit
 - **Not read.** Grade 9 business cites §127.241, which law.cornell.edu does not have, and grade 3 and 4 art cite codes such as Art 3.1 that name no section; the college courses cite the Texas College and Career Readiness Standards and the ACGM, which are not TEKS.
 
 
+### Imagine Math's claims, checked on their current pages (December 10, 2026, about 4:30 AM Central)
+
+At Mikey's word ("Please continue"), once he allowed www.imaginelearning.com, three of Imagine Learning's pages were read: Imagine+ Math (imaginelearning.com/programs/math/imagine-plus-math/, where the address read on December 9 now leads), the older Imagine Math (imaginelearning.com/programs/math/math/, "PreK–Geometry"), and a program update of August 25, 2026 that the old Imagine Math product address now forwards to. Neither product page gives a price.
+
+Confirmed as this file has them:
+- Imagine+ Math is "a new K–8 supplemental solution", with 9–12 marked "Coming Soon".
+- Two pathways: a Mastery Pathway for students on or slightly below grade level, and a Builder Pathway "for students two or more grade levels behind", which also gives "direct instruction and practice with new concepts for above-grade-level students".
+- On-Demand Tutoring "Starting in grade 3", "in English and Spanish", with "a two-way interactive whiteboard". The older Imagine Math gives its bilingual Live Teachers "75+ hours/week, including nights and weekends", so slide 8's hours are the older product's.
+- "Offline worksheets and project-based learning opportunities in English and Spanish are attached to the lessons."
+- Reports that update "in real time", except the Benchmark Growth Report (hourly) and the Cumulative Performance Report (daily).
+
+New, or different from what this file said:
+- **Placement.** Every student starts in their grade's Mastery Pathway; an assessment then recommends a pathway, and the teacher reviews it; manual placement is offered too. Slide 4's Quantile placement is the older product's: the Imagine+ page never says Quantile.
+- **Aligned to the class's own textbook.** The Mastery Pathways follow "the scope and sequence of popular core math programs": Illustrative Mathematics, Eureka, enVision, Bridges, Big Ideas, GO Math! and Bluebonnet Learning. A family whose child's school uses one of these gets practice in the class's own order. The Wise Human follows the TEKS order, not any one textbook's.
+- **Who sees reports.** The Imagine+ page names reports "for administrators, teachers, and even for students": Usage, Class and Student Progress, Class Summary, Standards Proficiency, Benchmark Growth, Cumulative Performance and Imagine Diagnostic. It names no parent report. Slide 7's parent page is the older product's, from 2018, so "Theirs gives a parent their own login" (Parent reporting, above) is confirmed only for the older product.
+- **Evidence, sharper than "years of classroom use".** The older Imagine Math cites a 2021 to 2022 analysis of 228,409 students' benchmarks with an "Overall average Quantile growth" of 108Q, and says Evidence for ESSA rates it "Promising". These are the company's own claims, not read at their source. Our gap "Evidence", above, is the widest of all.
+- **A story for the youngest, theirs too.** The older Imagine Math says its PreK to grade 2 program "immerses early learners in an engaging storybook context", "Fully available in both English and Spanish". So "a story for every lesson" is ours ahead in every grade above 2 and in reach (every subject, every lesson), but not in kind for the youngest, and no one here has seen their storybook to compare depth.
+- **Rewards.** Lessons earn rewards students spend on "nationwide contests", class goals ("pizza party, anyone?") or charity donations, "$1 million" so far. The Wise Human has no points or prizes by design (docs/VISION.md, no pressure tricks).
+
 ### What the research sweep checks (EARMARKS L46)
 
 Read the nine photos and this file again, then: confirm each claim about Imagine Math on their current pages, and mark any that changed; read the newest research on adaptive pathways, scaffolding, visual models in early math and benchmark growth measures against what the app does; list each gap above as fixed, earmarked or accepted, and for each we choose to close, say what closing it would take; and add any product Mikey names next as its own section here.

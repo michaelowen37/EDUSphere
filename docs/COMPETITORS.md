@@ -55,9 +55,24 @@ Gaps to weigh:
 - **Reports for a school.** Their administrators see usage, growth and standards mastery across hundreds of students, with a data export. Our report is one learner at a time, a row for each lesson naming its standards, beside a Who Needs Help list across the class, with no roll-up by standard and no export beyond the backup file. That suits a family or a microschool; it would not satisfy a district.
 - **More than one device.** Their parent signs in from anywhere. A child's record here lives on one device, and moving it means a backup file.
 - **Spanish.** They offer English and Spanish, live tutoring included. The app is in English; only the certificate can be printed in Spanish.
+- **Time spent.** Their parent page shows weekly minutes; no report of ours shows minutes, though the record holds every round's start and finish (Parent reporting, below).
 - **Practice worksheets.** They print a worksheet for each lesson. We print reports, weekly notes, transcripts, certificates, coloring pages and the story book, but no practice sheet.
 - **Finished pictures and voices.** Their games are fully animated. Our paintings and recorded voices come with build 1 (EARMARKS L23); until then the app draws its own pictures and the device's voice reads.
 - **Evidence.** Their parent sample is dated February 2018, so their product has years of classroom use behind it. We have none yet, and we claim none (docs/VISION.md).
+
+### Parent reporting, side by side (slide 7; read from the code on December 9, 2026, evening)
+
+A first slice of L46's research, chosen because families who use the app alongside school now count as a main audience, and for them the parent is the educator.
+
+- **A summary in plain words.** Ours is ahead. The weekly note (weeklyNote in src/logic.mjs) tells a parent, in sentences, what was mastered this week, what is still being practiced, the stories read and what each was meant to teach, the games and coloring, the reviews, and the lesson that comes next, and summaryParagraph describes every assigned course at once. Their parent page shows a feed of single events ("passed lesson ... via Pre-Quiz") and tables.
+- **What happened, and when.** Even. Their activity feed and lesson list give each lesson's date, pass or fail, and pre-quiz and post-quiz scores. Our report gives each lesson's rounds, passes, the days it was passed on, its best score, its accuracy, its first and last dates and a confidence score from 1 to 5, and the educator view holds the full record of every event.
+- **Whether old learning held.** Ours is ahead. The report says how old lessons fared when they came back as memory checks; their slide shows nothing like it.
+- **Time spent.** Theirs is ahead. Their benchmark detail shows average weekly math time and lessons completed a week, and each lesson's time. Our record already stores when every round started and finished (makeAttemptEvent's startedAt and at), but no report or weekly note shows minutes practiced, as far as a search of src/ui.jsx and src/logic.mjs found. A parent fitting the app around a school day would want that line, and the docs promise efficiency "measured in minutes per day".
+- **A grade level.** Theirs is ahead: an instructional grade level, a performance level and a Quantile measure from each benchmark. Ours shows none (the gap "A measure against other children", above).
+- **Something to hand the child's teacher.** Neither does it fully. Theirs links nothing to a public-school teacher either; a parent prints a report. Our transcript (buildTranscript) lists courses and lessons but not the standards behind them, so a parent cannot show a teacher which standards were mastered, though each lesson cites its standards in its sources.
+- **Signing in.** Theirs gives a parent their own login on any device. Ours is the educator view on the child's device (the gap "More than one device", above).
+
+Two small things this slice suggests, for Mikey to choose, not built: a line in the weekly note giving the minutes practiced this week, worked out from the rounds' start and finish times, which the record already holds; and a one-page summary for the child's teacher naming the standards behind each lesson passed or mastered, read from each lesson's sources.
 
 ### What the research sweep checks (EARMARKS L46)
 

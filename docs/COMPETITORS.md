@@ -50,7 +50,7 @@ Accepted, by Mikey's word on December 9, 2026: no live teacher (their slide 8), 
 
 Gaps to weigh:
 
-- **Math depth above grade 1, the biggest gap for a family supplementing school math.** The math lessons per grade today: pre-K 3 35, pre-K 4 38, kindergarten 16, grade 1 19, grade 2 7, grade 3 11, grades 4 to 8 seven or eight each, grades 9 to 12 and college five each. The build to the full standard is still in pre-K (pass OF's two lessons on making shapes are the newest), and grade 1's earmarks wait: 97 grade 1 codes are taught by no lesson yet (EARMARKS L44). Imagine+ Math is a full supplemental pathway from kindergarten to grade 8.
+- **Math depth above grade 1, the biggest gap for a family supplementing school math.** The math lessons per grade today: pre-K 3 35, pre-K 4 38, kindergarten 16, grade 1 19, grade 2 7, grade 3 11, grades 4 to 8 seven or eight each, grades 9 to 12 and college five each. The build to the full standard is still in pre-K (pass OF's two lessons on making shapes are the newest), and grade 1's earmarks wait: 97 grade 1 codes are taught by no lesson yet (EARMARKS L44). Imagine+ Math is a full supplemental pathway from kindergarten to grade 8. Counted against the published TEKS later that evening: about one in five of the core math standards of grades 2 to 8 has a lesson (the section "Math above grade 1, counted against the TEKS", below).
 - **A measure against other children.** Their benchmark gives a Quantile measure, an instructional grade level and growth across the year. Our placement is four questions a grade, and no report says where a child stands beside children nationally, the question a supplementing parent is most likely to ask.
 - **Reports for a school.** Their administrators see usage, growth and standards mastery across hundreds of students, with a data export. Our report is one learner at a time, a row for each lesson naming its standards, beside a Who Needs Help list across the class, with no roll-up by standard and no export beyond the backup file. That suits a family or a microschool; it would not satisfy a district.
 - **More than one device.** Their parent signs in from anywhere. A child's record here lives on one device, and moving it means a backup file.
@@ -73,6 +73,42 @@ A first slice of L46's research, chosen because families who use the app alongsi
 - **Signing in.** Theirs gives a parent their own login on any device. Ours is the educator view on the child's device (the gap "More than one device", above).
 
 Two small things this slice suggests, for Mikey to choose, not built: a line in the weekly note giving the minutes practiced this week, worked out from the rounds' start and finish times, which the record already holds; and a one-page summary for the child's teacher naming the standards behind each lesson passed or mastered, read from each lesson's sources.
+
+### Math above grade 1, counted against the TEKS (December 9, 2026, about 6:30 PM Central)
+
+A second slice of L46's research. The math TEKS for grades 1 to 8 (19 TAC §§111.3 to 111.7 and 111.26 to 111.28, Adopted 2012) were read on law.cornell.edu that evening and counted against the plans in src/curriculum.mjs and the math courses in src/logic.mjs, at main d0af4ab.
+
+How it was counted. A standard is one student expectation: a lettered item, such as 2.2A, or a numbered statement with no letters, such as 5.5. The seven process standards, (b)(1), are the same at every grade and are taught through the others, so they are left out. A standard "has a lesson" when a math plan, or a money course's plan citing the math TEKS by name, names at least one lesson for it. The lessons themselves were not read for this count, so a standard a lesson teaches only in part counts as having one. The script's copy of the standards, each marked with or without a lesson, is in the project's private files (research/teks-math/teks-math-grades-1-8.md); it is a working copy, not a checked transcription, so docs/standards/README.md's reads come before any lesson quotes it.
+
+| Grade | Published standards | With a lesson | Math lessons today |
+|---|---|---|---|
+| 1 | 43 | 42 | 19 |
+| 2 | 43 | 10 | 7 |
+| 3 | 46 | 20 | 11 |
+| 4 | 46 | 14 | 7 |
+| 5 | 39 | 12 | 8 |
+| 6 | 52 | 15 | 7 |
+| 7 | 43 | 10 | 7 |
+| 8 | 45 | 13 | 7 |
+| 2 to 8 | 314 | 94 | 54 |
+
+What the numbers say.
+
+- **Money is mostly covered, the rest mostly is not.** Of the 94 with a lesson, 37 are personal financial literacy standards, taught in the money courses (Needs, wants, work and saving; Money that works; Money over time), not the math courses. The other strands of grades 2 to 8 (numbers, algebra, geometry and measurement, data) hold 270 standards, and 57 of them have a lesson: about one in five. Grade 1, for comparison, has a lesson for 42 of its 43.
+- **The emptiest strands.** In grades 2 to 5, geometry and measurement has 41 standards and 4 with a lesson, data analysis 11 and 2, and algebraic reasoning 20 and 3. In grades 6 to 8, proportionality has 43 and 6, and expressions, equations and relationships 42 and 6. Number and operations is the fullest strand, and still more than half empty in five of the seven grades.
+- **The plans say ready.** Each of the seven math plans for grades 2 to 8 is marked ready, and the coverage check passes, because every standard a plan lists has a lesson. But each plan lists only the standards it teaches: between them, the seven math plans and the money plans list 94 of the 314. CLAUDE.md asks a plan to hold every code and a grade to be marked ready only when every code is covered (its section When you add a course), so these seven plans disagree with that rule. Reported here, not changed (part three's last line): listing every code would turn grades 2 to 8 from ready to not ready on the standards map, which is Mikey's to decide, most naturally when the build reaches grade 2.
+- **One grade 1 gap.** Grade 1's plan says every grade 1 code is taught, but 1.9A (define money earned as income) is in no plan. The next pass that touches the grade 1 money lessons checks whether a lesson teaches it.
+- **A rough size, a guess and not a plan.** Grade 1 teaches its 39 standards outside money in 19 math lessons. At that pace the 270 of grades 2 to 8 would take about 130 lessons, against the 54 there are, so roughly 80 more, about 11 a grade. Later grades' standards are often bigger ideas, so the real number is likely higher.
+
+The standards with no lesson, by code (their words are in the TEKS and in the working copy):
+
+- Grade 2: number and operations 2.2C, 2.2D, 2.2E, 2.2F, 2.3A, 2.3B, 2.3C, 2.3D, 2.4A, 2.4C, 2.4D, 2.6B; algebraic reasoning 2.7A, 2.7B, 2.7C; geometry and measurement 2.8A, 2.8B, 2.8C, 2.8D, 2.8E, 2.9A, 2.9B, 2.9C, 2.9D, 2.9E, 2.9F; data analysis 2.10A, 2.10B, 2.10C, 2.10D; personal financial literacy 2.11D, 2.11E, 2.11F.
+- Grade 3: number and operations 3.2A, 3.2B, 3.2C, 3.2D, 3.4B, 3.4C, 3.4E, 3.4G, 3.4H, 3.4I, 3.4J; algebraic reasoning 3.5A, 3.5B, 3.5C, 3.5D, 3.5E; geometry and measurement 3.6A, 3.6B, 3.6C, 3.6D, 3.6E, 3.7A, 3.7C, 3.7D, 3.7E; data analysis 3.8B.
+- Grade 4: number and operations 4.2A, 4.2B, 4.2C, 4.2D, 4.2F, 4.2H, 4.3A, 4.3B, 4.3C, 4.3D, 4.3F, 4.3G, 4.4A, 4.4C, 4.4G, 4.4H; algebraic reasoning 4.5A, 4.5B, 4.5C; geometry and measurement 4.6A, 4.6B, 4.6D, 4.7A, 4.7B, 4.7C, 4.7D, 4.7E, 4.8A, 4.8B, 4.8C; data analysis 4.9A, 4.9B.
+- Grade 5: number and operations 5.2A, 5.2B, 5.2C, 5.3A, 5.3B, 5.3D, 5.3F, 5.3G, 5.3H, 5.3J, 5.3L; algebraic reasoning 5.4A, 5.4B, 5.4C, 5.4D, 5.4E, 5.4G; geometry and measurement 5.5, 5.6A, 5.6B, 5.7, 5.8B, 5.8C; data analysis 5.9B, 5.9C; personal financial literacy 5.10C, 5.10D.
+- Grade 6: number and operations 6.2A, 6.2C, 6.2E, 6.3A, 6.3B, 6.3C, 6.3D; proportionality 6.4A, 6.4C, 6.4D, 6.4E, 6.4F, 6.4G, 6.4H, 6.5A, 6.5B, 6.5C; expressions, equations and relationships 6.6A, 6.6B, 6.6C, 6.7A, 6.7B, 6.7C, 6.7D, 6.8A, 6.8B, 6.8C, 6.9A, 6.9B, 6.9C, 6.10B; measurement and data 6.11, 6.12A, 6.12B, 6.12D, 6.13A, 6.13B.
+- Grade 7: number and operations 7.2, 7.3B; proportionality 7.4A, 7.4B, 7.4C, 7.4E, 7.5A, 7.5B, 7.6A, 7.6B, 7.6D, 7.6E, 7.6F, 7.6G, 7.6H, 7.6I; expressions, equations and relationships 7.7, 7.8A, 7.8B, 7.8C, 7.9A, 7.9C, 7.9D, 7.10A, 7.10B, 7.10C, 7.11B, 7.11C; measurement and data 7.12A, 7.12B, 7.12C; personal financial literacy 7.13D, 7.13F.
+- Grade 8: number and operations 8.2A, 8.2D; proportionality 8.3A, 8.3B, 8.3C, 8.4A, 8.4B, 8.5A, 8.5B, 8.5C, 8.5D, 8.5E, 8.5F, 8.5G, 8.5H; expressions, equations and relationships 8.6A, 8.6B, 8.6C, 8.7B, 8.7D, 8.8A, 8.8B, 8.8C, 8.8D, 8.9; two-dimensional shapes 8.10A, 8.10B, 8.10C, 8.10D; measurement and data 8.11A, 8.11B, 8.11C.
 
 ### What the research sweep checks (EARMARKS L46)
 

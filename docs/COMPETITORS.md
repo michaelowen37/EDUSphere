@@ -262,7 +262,7 @@ Planned already, by his earlier word:
 
 Accepted by his word: no live teacher, and no link to the child's school teacher.
 
-Proposed to accept for now, each a question for him:
+Proposed to accept for now, each a question for him (asked on December 10 as Q147 to Q152, RULES-AUDIT section 11):
 - **A measure against other children.** A national norm needs either a licensed scale (the Quantile Framework belongs to MetaMetrics) or a norming study with many children, neither possible before the app has learners. Proposed: accept, and keep placement as where practice begins, never a verdict (CLAUDE.md, Starting levels).
 - **Reports for a school.** The audience is families, homeschools and microschools (docs/VISION.md), whose one-learner report and Who Needs Help list fit. Proposed: accept until a school asks, then earmark a roll-up by standard and an export.
 - **Practice in the order of the child's textbook.** Imagine+ follows seven core programs' order. Proposed: accept the TEKS order, with one question worth asking: whether to offer Texas's own Bluebonnet Learning order later, since a Texas family supplementing school may meet it.

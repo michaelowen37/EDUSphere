@@ -229,6 +229,26 @@ What the numbers say.
 - **The Common Core codes are clean.** All 264 Common Core rows the script could read name a standard that exists, and every math row's words match its standard's. This is unlike the Texas rows above, where about three in ten of the core rows name a different standard, likely because the Texas standards were revised (science in 2020 and 2021, social studies in 2022) and Common Core has not been since 2010.
 - **Common Core gaps are reported, not failed.** The coverage test enforces ready only against TEKS (tests/coverage.test.mjs), so a plan marked planned next pass will show its Common Core gaps beside its Texas ones on the standards map, and nothing more is needed for them now.
 
+### The newest editions, and what they change (December 10, 2026, about 5 AM Central)
+
+Mikey set a rule for every label: "Great, if you need to make decisions based on how to label a standard, always pick the newest standard guidelines, even if those are set to occur in the future" (now a row of docs/RULES-AUDIT.md section 5). TEA keeps a list of the State Board's adopted rules that are not yet in effect (tea.texas.gov, Laws and Rules), which links each rule's adopted text, and the Board's timeline for revising the TEKS (approved November 22, 2024) shows what comes later. Read on December 10:
+
+| Subject | Newest adopted edition | In classrooms from | What it means for the plans |
+|---|---|---|---|
+| Social studies, kindergarten to grade 5 | §§113.1 to 113.6, Adopted 2026 (June 26, 2026) | 2030-2031 | Relabel from the 2022 edition. The grades change topics: grade 3 studies early civilizations, grade 4 the Middle Ages, grade 5 the Reformation to the founding. About 365 expectations. |
+| Social studies, grades 6 to 8 | §§113.21 to 113.23, Adopted 2026 | 2031-2032 (grade 6), 2032-2033 (grades 7 and 8) | Relabel. Grade 6 is the 1800s and early 1900s, grade 7 the Progressive Era to the early 2000s, and grade 8 a Texas history capstone. About 278 expectations. |
+| World History Studies, World Geography Studies | §§113.27 and 113.28, Adopted 2026 | 2033-2034 | Relabel (about 113 and 104 expectations). |
+| Psychology | §113.32, Adopted 2026 | 2033-2034 | Relabel from §113.45. |
+| Personal financial literacy | §113.26, Applied Personal Financial Literacy, Adopted 2026 | 2028-2029 | Relabel from §113.49. |
+| English language arts and reading | §§110.10, 110.30 and 110.70, Literary Works Lists, Adopted 2026 | 2030-2031 | The 2017 knowledge and skills stay. Each grade gains a list of works to read, which the lessons' reading choices can follow. |
+| Everything else the plans cite | No newer edition adopted | | Mathematics (2012), science (2021), fine arts (2013), health (2020), physical education (2019), technology applications (2022), United States history, government, economics and the career courses stay. The Board's timeline starts the next math review in 2031-2032. Common Core has one edition (2010). |
+
+What it changes for the next pass:
+
+- **Social studies is counted again, against the 2026 edition.** The 74 of 571 above was counted against the 2022 edition. The 2026 edition has about 643 expectations from kindergarten to grade 8 (by the same count of lettered expectations under each grade's knowledge and skills), and it moves topics between grades. So the next pass lists the 2026 codes, not the 2022 ones, and reads where each existing lesson's topic now falls. A Texas history lesson written for grade 4 or grade 7, for example, may now match grade 8's capstone or a Texas strand in another grade, and each is read.
+- **Nine of the 136 drafted code fixes give way.** They are the grade 5, grade 8 and World History rows. Relabeling to the 2026 edition replaces them. The other 127 stand, including the 2 in United States history.
+- **Nothing changes for math, science, reading's knowledge and skills or the electives,** since none has a newer adopted edition.
+
 ### Each gap, sorted: a draft for the next pass (December 10, 2026, about 5 AM Central)
 
 L46 asks each gap to be listed as fixed, earmarked or accepted, and each one to close asked of Mikey by number. This is the draft, at Mikey's word ("Any other research you can run on a longer pass?  Tidying up or anything else useful?"); the next pass numbers the questions (from Q147, RULES-AUDIT section 11) and records his answers. Nothing here is decided.

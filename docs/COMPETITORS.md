@@ -110,6 +110,31 @@ The standards with no lesson, by code (their words are in the TEKS and in the wo
 - Grade 7: number and operations 7.2, 7.3B; proportionality 7.4A, 7.4B, 7.4C, 7.4E, 7.5A, 7.5B, 7.6A, 7.6B, 7.6D, 7.6E, 7.6F, 7.6G, 7.6H, 7.6I; expressions, equations and relationships 7.7, 7.8A, 7.8B, 7.8C, 7.9A, 7.9C, 7.9D, 7.10A, 7.10B, 7.10C, 7.11B, 7.11C; measurement and data 7.12A, 7.12B, 7.12C; personal financial literacy 7.13D, 7.13F.
 - Grade 8: number and operations 8.2A, 8.2D; proportionality 8.3A, 8.3B, 8.3C, 8.4A, 8.4B, 8.5A, 8.5B, 8.5C, 8.5D, 8.5E, 8.5F, 8.5G, 8.5H; expressions, equations and relationships 8.6A, 8.6B, 8.6C, 8.7B, 8.7D, 8.8A, 8.8B, 8.8C, 8.8D, 8.9; two-dimensional shapes 8.10A, 8.10B, 8.10C, 8.10D; measurement and data 8.11A, 8.11B, 8.11C.
 
+### Reading, science and social studies, kindergarten to grade 8, counted the same way (December 9, 2026, about 8 PM Central)
+
+At Mikey's word after the math count ("You can continue to review the standards for all grades with the remaining usage."), the TEKS for English language arts and reading (19 TAC §§110.2 to 110.7 and 110.22 to 110.24, Adopted 2017), science (§§112.2 to 112.7 and 112.26 to 112.28, Adopted 2021) and social studies (§§113.11 to 113.16 and 113.18 to 113.20, Adopted 2022) were read on law.cornell.edu and counted against src/curriculum.mjs the same way as math, at main after PR 6. Reading and writing counts the Reading, Writing and Speech plans; science counts the Science plans and the Agriculture plans that cite §112; social studies counts the History plans. Science's practice strands, (b)(1) to (b)(4), are left out, as math's process standards are. A lettered standard counts as having a lesson when a plan names a lesson for it or for any one of its numbered parts (2.2B.ii counts for 2.2B), so these counts lean generous.
+
+| Grade | Reading and writing | Science | Social studies |
+|---|---|---|---|
+| K | 11 of 56 | 17 of 23 | 28 of 37 |
+| 1 | 9 of 60 | 6 of 28 | 9 of 48 |
+| 2 | 5 of 62 | 3 of 29 | 6 of 48 |
+| 3 | 13 of 65 | 16 of 29 | 3 of 48 |
+| 4 | 9 of 63 | 6 of 27 | 4 of 73 |
+| 5 | 9 of 63 | 4 of 26 | 7 of 77 |
+| 6 | 13 of 63 | 9 of 31 | 7 of 68 |
+| 7 | 7 of 63 | 5 of 34 | 6 of 73 |
+| 8 | 7 of 64 | 6 of 31 | 4 of 99 |
+| K to 8 | 83 of 559 | 72 of 258 | 74 of 571 |
+
+What the numbers say.
+
+- **Every subject is thinner than math was.** Math in grades 2 to 8 had about one in five of its standards taught outside money. Reading and writing from kindergarten to grade 8 has about one in seven, science about one in four (most of it in kindergarten and grade 3), and social studies about one in eight, with kindergarten's 28 of 37 the only grade past half.
+- **Kindergarten and grade 1 are not done either.** The first band ends at grade 1 (Q146), and its reading and writing plans list 11 of kindergarten's 56 standards and 9 of grade 1's 60. EARMARKS L44 already says grade 1's plans list only what a lesson teaches and waits for grade 1's review; kindergarten's plans are in the same state.
+- **Every one of these plans is marked ready** for the same reason the math plans were: each lists only the standards it teaches. Mikey's answer for math ("we can mark as not ready until we fulfill the standards") would mark all 27 of these grade and subject pairs not ready too, about 1,160 rows added; that is asked of him, not done.
+
+The script's copy of the standards, each marked with or without a lesson, is in the project's private files (research/teks-math/teks-elar-science-social-k-8.md), a working copy, not a checked transcription. Grades 9 to 12, which the TEKS split into courses (Algebra I, Biology, English I and the rest), and the elective subjects are not counted yet.
+
 ### What the research sweep checks (EARMARKS L46)
 
 Read the nine photos and this file again, then: confirm each claim about Imagine Math on their current pages, and mark any that changed; read the newest research on adaptive pathways, scaffolding, visual models in early math and benchmark growth measures against what the app does; list each gap above as fixed, earmarked or accepted, and for each we choose to close, say what closing it would take; and add any product Mikey names next as its own section here.

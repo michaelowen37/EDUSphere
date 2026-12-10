@@ -135,6 +135,76 @@ What the numbers say.
 
 The script's copy of the standards, each marked with or without a lesson, is in the project's private files (research/teks-math/teks-elar-science-social-k-8.md), a working copy, not a checked transcription. Grades 9 to 12, which the TEKS split into courses (Algebra I, Biology, English I and the rest), and the elective subjects are not counted yet.
 
+### High school, and whether the codes name the right standards (December 9, 2026, about 10:30 PM Central)
+
+At Mikey's word ("you can continue any necessary or helpful research"), the 17 high school courses the grade 9 to 12 plans cite were read on law.cornell.edu and counted the same way: Algebra I, Geometry, Algebra II and Precalculus (19 TAC §§111.39 to 111.42, Adopted 2012), English I to IV (§§110.36 to 110.39, Adopted 2017), Biology, Chemistry and Physics (§§112.42, 112.43 and 112.45, Adopted 2020), Earth Systems Science (§112.49, Adopted 2021), and World Geography, World History, U.S. History since 1877, U.S. Government and Economics (§§113.43, 113.42, 113.41, 113.44 and 113.31, Adopted 2022). Math's process standards and science's practice strands are left out, as before.
+
+| Course (grade in the app) | Published standards | With a lesson |
+|---|---|---|
+| Algebra I (9) | 49 | 6 |
+| Geometry (10) | 42 | 5 |
+| Algebra II (11) | 48 | 4 |
+| Precalculus (12) | 50 | 5 |
+| English I (9) | 62 | 3 |
+| English II (10) | 62 | 5 |
+| English III (11) | 64 | 3 |
+| English IV (12) | 64 | 3 |
+| Biology (9) | 27 | 6 |
+| Chemistry (10) | 41 | 7 |
+| Physics (11) | 29 | 6 |
+| Earth Systems Science (12) | 44 | 5 |
+| World Geography (9) | 70 | 6 |
+| World History (10) | 119 | 6 |
+| U.S. History since 1877 (11) | 111 | 5 |
+| U.S. Government (12) | 73 | 6 |
+| Economics (12) | 71 | 6 |
+| All 17 courses | 1,026 | 87 |
+
+What the numbers say, and a bigger finding.
+
+- **High school is the thinnest of all**: 87 of 1,026, under one in eleven. Each plan is marked ready for the same reason as the others, and Mikey's choice of December 9 ("Yes, all at once next pass") covers these too: asked, he chose "Yes, include high school" (December 10, 4:01 AM Central), so the next pass marks the high school plans not ready with the rest.
+- **Many codes name the wrong standard.** A script compared each taught TEKS row's words with the published standard its code names, in the editions in force today. 128 of the 395 rows it could check (kindergarten math was not read) share under a quarter of their words with that standard, or cite a code the current edition does not have (31 of them). Ten were read by eye, and all ten were real mismatches, most numbered by an older edition: grade 3 science's 3.5B is worded as the 2021 TEKS's 3.6B (solids, liquids and gases), grade 5 history's 5.2A as an older edition's exploration standard while the 2022 5.2A is the American Revolution, grade 7 reading's 7.9D.i as 7.9A (the author's purpose and message), and Biology's Bio.6A as DNA while the 2020 Bio.6A is the cell cycle. The test is rough, so some listed rows may be fair paraphrases; the list is in the project's private files (research/teks-math/plan-codes-to-recheck.md). Science, reading and writing, and history hold most of them; math's rows, above kindergarten, nearly all match.
+- **Earth and Space Science.** Grade 12 science's plan cites "Earth and Space Science (2021)", but the 2021 adoption has no course of that name: the old Earth and Space Science, §112.36, is repealed, and §112.49 is Earth Systems Science. All eight of the plan's ESS codes read as different standards in §112.49, so its 5 "with a lesson" above are likely none.
+- **So every count here leans high.** A row counts as taught when its code has a lesson, whether or not the code names that lesson's standard. Since one wrong code is the kind of mistake that costs the product its credibility (CLAUDE-PART-2's Accuracy line), each listed row should be read against the current TEKS and corrected before any new lesson cites it.
+
+### The electives, counted the same way (December 10, 2026, about 4:15 AM Central)
+
+At Mikey's word ("Please continue"), the 25 elective TEKS sections the plans cite by section number were read on law.cornell.edu: art and music (19 TAC Chapter 117, Adopted 2013), health (Chapter 115, Adopted 2020, with kindergarten's and grade 4's health plans, which cite by grade, read against §§115.12 and 115.16), technology applications and computer science (Chapters 126 and 127, Adopted 2022), Principles of Agriculture, Food, and Natural Resources (§127.30), Psychology (§113.45), Personal Financial Literacy (§113.49, Adopted 2016) and Communication Applications (§110.58). Each counts every lettered standard of the section.
+
+- **The electives are far fuller than the core subjects.** 413 of their 913 standards have a lesson. Kindergarten's health (36 of 36) and technology (18 of 18) are complete, grade 6 health has 76 of 101 and Health I 43 of 57; the thinnest are grade 4 health (1 of 57), grade 3, 5 and 7 technology (1 of 29, 0 of 30 and 2 of 36) and grade 1 and 4 music (3 of 21 and 3 of 26). An elective plan covers a band of grades, so a section it cites in part is no gap in a required subject.
+- **The codes mostly match.** 15 of the 425 cited rows read as a different standard or cite a code the current edition does not have (10 of them), far fewer than the core subjects' 128 of 395: grade 4 health's 4.1A, 4.1B and 4.1C (the 2020 edition's (1) is one sentence with no lettered parts) and 4.6A; technology's 126.8(b)(4)(A) and (B), 126.10(b)(4)(B), (C) and (E), 126.17(b)(6)(A) and 126.18(b)(6)(A) (each of those strands is one sentence), and 126.18(b)(3)(B) and (5)(A); and grade 4 music's 117.115(b)(1)(B) and (C). They are added to the list in the project's private files (research/teks-math/plan-codes-to-recheck.md).
+- **Not read.** Grade 9 business cites §127.241, which law.cornell.edu does not have, and grade 3 and 4 art cite codes such as Art 3.1 that name no section; the college courses cite the Texas College and Career Readiness Standards and the ACGM, which are not TEKS.
+
+
+### Imagine Math's claims, checked on their current pages (December 10, 2026, about 4:30 AM Central)
+
+At Mikey's word ("Please continue"), once he allowed www.imaginelearning.com, three of Imagine Learning's pages were read: Imagine+ Math (imaginelearning.com/programs/math/imagine-plus-math/, where the address read on December 9 now leads), the older Imagine Math (imaginelearning.com/programs/math/math/, "PreK–Geometry"), and a program update of August 25, 2026 that the old Imagine Math product address now forwards to. Neither product page gives a price.
+
+Confirmed as this file has them:
+- Imagine+ Math is "a new K–8 supplemental solution", with 9–12 marked "Coming Soon".
+- Two pathways: a Mastery Pathway for students on or slightly below grade level, and a Builder Pathway "for students two or more grade levels behind", which also gives "direct instruction and practice with new concepts for above-grade-level students".
+- On-Demand Tutoring "Starting in grade 3", "in English and Spanish", with "a two-way interactive whiteboard". The older Imagine Math gives its bilingual Live Teachers "75+ hours/week, including nights and weekends", so slide 8's hours are the older product's.
+- "Offline worksheets and project-based learning opportunities in English and Spanish are attached to the lessons."
+- Reports that update "in real time", except the Benchmark Growth Report (hourly) and the Cumulative Performance Report (daily).
+
+New, or different from what this file said:
+- **Placement.** Every student starts in their grade's Mastery Pathway; an assessment then recommends a pathway, and the teacher reviews it; manual placement is offered too. Slide 4's Quantile placement is the older product's: the Imagine+ page never says Quantile.
+- **Aligned to the class's own textbook.** The Mastery Pathways follow "the scope and sequence of popular core math programs": Illustrative Mathematics, Eureka, enVision, Bridges, Big Ideas, GO Math! and Bluebonnet Learning. A family whose child's school uses one of these gets practice in the class's own order. The Wise Human follows the TEKS order, not any one textbook's.
+- **Who sees reports.** The Imagine+ page names reports "for administrators, teachers, and even for students": Usage, Class and Student Progress, Class Summary, Standards Proficiency, Benchmark Growth, Cumulative Performance and Imagine Diagnostic. It names no parent report. Slide 7's parent page is the older product's, from 2018, so "Theirs gives a parent their own login" (Parent reporting, above) is confirmed only for the older product.
+- **Evidence, sharper than "years of classroom use".** The older Imagine Math cites a 2021 to 2022 analysis of 228,409 students' benchmarks with an "Overall average Quantile growth" of 108Q, and says Evidence for ESSA rates it "Promising". These are the company's own claims, not read at their source. Our gap "Evidence", above, is the widest of all.
+- **A story for the youngest, theirs too.** The older Imagine Math says its PreK to grade 2 program "immerses early learners in an engaging storybook context", "Fully available in both English and Spanish". So "a story for every lesson" is ours ahead in every grade above 2 and in reach (every subject, every lesson), but not in kind for the youngest, and no one here has seen their storybook to compare depth.
+- **Rewards.** Lessons earn rewards students spend on "nationwide contests", class goals ("pizza party, anyone?") or charity donations, "$1 million" so far. The Wise Human holds no contests or prizes (a search of src/ui.jsx and src/logic.mjs found none), and its vision rules out pressure tricks (CLAUDE.md, Vision).
+
+### The research their slides rest on, and where we stand (December 10, 2026, about 4:45 AM Central)
+
+At Mikey's word ("Great, please continue"), three sources were read for what the slides claim: adaptive pathways, scaffolds and visual models, and benchmark growth.
+
+- **How to teach math to children who struggle.** The What Works Clearinghouse practice guide Assisting Students Struggling with Mathematics: Intervention in the Elementary Grades (WWC 2021006, March 2021; ies.ed.gov) makes six recommendations: systematic instruction; clear and concise mathematical language; "a well-chosen set of concrete and semi-concrete representations"; the number line; deliberate instruction on word problems; and "timed activities as one way to build fluency". Its table of how strong the evidence is for each did not come through the reader, so the grades are not quoted here. Where the app stands, from the code: its lessons give a worked example before questions (CLAUDE-PART-2's Teaching line) and draw their pictures beside the words (776 lesson examples in src/logic.mjs); it draws number lines (kinds numberline and openline) and tens and ones; every question is a story line and a prompt, which is word-problem practice in kind; and a timed round, Quick fire, opens from grade 3 (sprint-math). So the app follows this guide in kind. What it lacks is the guide's reach above grade 1, the math gap counted above.
+- **Do tutoring programs on a screen work?** The newest broad review found, Leite and six others, "Do intelligent tutoring systems benefit K-12 students? A meta-analysis and evaluation of heterogeneity of treatment effects in the U.S" (arXiv 2511.04997, November 7, 2025): 18 studies, 77 effect sizes, 11 systems, an overall effect of g = 0.271, similar in elementary and middle school and for low-achieving students, lower in studies with rural schools. The moderators it found most important include "providing worked-out examples" and measuring right after the program. A preprint, not yet peer reviewed when read. The app's design (worked examples first, mastery before moving on, memory checks later) matches what this finds helps, but the app has no study of its own.
+- **Imagine Math's own evidence, at the source.** Evidence for ESSA (evidenceforessa.org, page last modified March 11, 2026) rates Imagine Math "Promising", from two studies, both quasi-experimental or retrospective: a K to 8 charter network in Florida and North Carolina, 2020 to 2021, and grades 1 to 8 in Indiana and Texas districts, 2023 to 2024. "Across the two studies, the weighted average effect size was +0.06", with +0.08 in the charter network and +0.13 for Indiana's grades 3 to 5, the other results not significant. So their evidence is real but small, and "Promising" is the lowest of the three ESSA ratings the site gives (Strong, Moderate, Promising). The 108Q Quantile growth on their own page is a growth figure, not a comparison with children who did not use it.
+
+What this means for the gap "Evidence", above: under the federal law's evidence tiers, "Promising" needs at least one well-designed correlational study with statistical controls for selection bias. A study of the app is out of reach until it has learners, but the record it keeps (every round's start, finish and result) is the kind of data such a study would use.
+
 ### What the research sweep checks (EARMARKS L46)
 
 Read the nine photos and this file again, then: confirm each claim about Imagine Math on their current pages, and mark any that changed; read the newest research on adaptive pathways, scaffolding, visual models in early math and benchmark growth measures against what the app does; list each gap above as fixed, earmarked or accepted, and for each we choose to close, say what closing it would take; and add any product Mikey names next as its own section here.

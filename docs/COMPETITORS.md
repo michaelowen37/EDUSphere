@@ -135,6 +135,40 @@ What the numbers say.
 
 The script's copy of the standards, each marked with or without a lesson, is in the project's private files (research/teks-math/teks-elar-science-social-k-8.md), a working copy, not a checked transcription. Grades 9 to 12, which the TEKS split into courses (Algebra I, Biology, English I and the rest), and the elective subjects are not counted yet.
 
+### High school, and whether the codes name the right standards (December 9, 2026, about 10:30 PM Central)
+
+At Mikey's word ("you can continue any necessary or helpful research"), the 17 high school courses the grade 9 to 12 plans cite were read on law.cornell.edu and counted the same way: Algebra I, Geometry, Algebra II and Precalculus (19 TAC §§111.39 to 111.42, Adopted 2012), English I to IV (§§110.36 to 110.39, Adopted 2017), Biology, Chemistry and Physics (§§112.42, 112.43 and 112.45, Adopted 2020), Earth Systems Science (§112.49, Adopted 2021), and World Geography, World History, U.S. History since 1877, U.S. Government and Economics (§§113.43, 113.42, 113.41, 113.44 and 113.31, Adopted 2022). Math's process standards and science's practice strands are left out, as before.
+
+| Course (grade in the app) | Published standards | With a lesson |
+|---|---|---|
+| Algebra I (9) | 49 | 6 |
+| Geometry (10) | 42 | 5 |
+| Algebra II (11) | 48 | 4 |
+| Precalculus (12) | 50 | 5 |
+| English I (9) | 62 | 3 |
+| English II (10) | 62 | 5 |
+| English III (11) | 64 | 3 |
+| English IV (12) | 64 | 3 |
+| Biology (9) | 27 | 6 |
+| Chemistry (10) | 41 | 7 |
+| Physics (11) | 29 | 6 |
+| Earth Systems Science (12) | 44 | 5 |
+| World Geography (9) | 70 | 6 |
+| World History (10) | 119 | 6 |
+| U.S. History since 1877 (11) | 111 | 5 |
+| U.S. Government (12) | 73 | 6 |
+| Economics (12) | 71 | 6 |
+| All 17 courses | 1,026 | 87 |
+
+What the numbers say, and a bigger finding.
+
+- **High school is the thinnest of all**: 87 of 1,026, under one in eleven. Each plan is marked ready for the same reason as the others, and Mikey's choice of December 9 ("Yes, all at once next pass") covers these too if he wants it to; the next pass asks.
+- **Many codes name the wrong standard.** A script compared each taught TEKS row's words with the published standard its code names, in the editions in force today. 128 of the 395 rows it could check (kindergarten math was not read) share under a quarter of their words with that standard, or cite a code the current edition does not have (31 of them). Ten were read by eye, and all ten were real mismatches, most numbered by an older edition: grade 3 science's 3.5B is worded as the 2021 TEKS's 3.6B (solids, liquids and gases), grade 5 history's 5.2A as an older edition's exploration standard while the 2022 5.2A is the American Revolution, grade 7 reading's 7.9D.i as 7.9A (the author's purpose and message), and Biology's Bio.6A as DNA while the 2020 Bio.6A is the cell cycle. The test is rough, so some listed rows may be fair paraphrases; the list is in the project's private files (research/teks-math/plan-codes-to-recheck.md). Science, reading and writing, and history hold most of them; math's rows, above kindergarten, nearly all match.
+- **Earth and Space Science.** Grade 12 science's plan cites "Earth and Space Science (2021)", but the 2021 adoption has no course of that name: the old Earth and Space Science, §112.36, is repealed, and §112.49 is Earth Systems Science. All eight of the plan's ESS codes read as different standards in §112.49, so its 5 "with a lesson" above are likely none.
+- **So every count here leans high.** A row counts as taught when its code has a lesson, whether or not the code names that lesson's standard. Since one wrong code is the kind of mistake that costs the product its credibility (CLAUDE-PART-2's Accuracy line), each listed row should be read against the current TEKS and corrected before any new lesson cites it.
+
+The electives (art, music, speech, psychology, health, technology, business, agriculture and the money courses' high school plan) are not counted yet.
+
 ### What the research sweep checks (EARMARKS L46)
 
 Read the nine photos and this file again, then: confirm each claim about Imagine Math on their current pages, and mark any that changed; read the newest research on adaptive pathways, scaffolding, visual models in early math and benchmark growth measures against what the app does; list each gap above as fixed, earmarked or accepted, and for each we choose to close, say what closing it would take; and add any product Mikey names next as its own section here.

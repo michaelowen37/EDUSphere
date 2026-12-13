@@ -55764,6 +55764,98 @@ export const WONDER = [
     ],
     closing: 'What could you build, take apart, and build again?',
   },
+  // Pass OH (writer W): three early questions for the three pre-K lessons on where things are (in, on and under at pre-K 3; above,
+  // below, next to and between, and first, last, in front and behind, at pre-K 4), one for each lesson, each naming its lesson's course.
+  // In plain terms: a pre-reader hears each question, taps one of three answers, none of them marked right, and then hears the four
+  // voices, Frederick, Chloe, Georgette and Mike, each on a card of its own, and a closing thought. All three are about the world, and
+  // each asks whether a word for where a thing is can be true two ways at once: a hat is on your head, so is your head in your hat?
+  // A room seen upside down between your knees: is the ceiling still above you? A line that turns around: is the last one first now?
+  // Each voice tells one small memory in the first person and makes a point no older early question makes. The hat: the scientist
+  // finds that a sock on his foot is a foot in his sock, and that a cup on a table will not turn around the same way, so there are
+  // two kinds of on; the artist looks into her hat and finds a little dark room that only her head goes to; the grandparent counts
+  // the things she is in, her bed, her room, her grandmother's house, and is told of one more; the skeptic tries every hat in the
+  // house and gets a how much where he wanted a yes or a no. The upside-down room: the scientist drops his toy bear and it lands on
+  // the same floor; the artist sees her mom's smile turn into a frown and back; the grandparent asks if heaven is under her feet now;
+  // the skeptic shuts his eyes and asks his shirt and his cap which way is down. The line: the scientist turns each wooden animal
+  // around where it stands, and the first is last though none changed places; the artist's row of painted hands keeps which came
+  // first, however the paper is turned; the grandparent leads the way home with her grandmother calling the turns from the back of
+  // the line; the skeptic turns around all by himself and is only a boy walking the wrong way. The grandparent's faith is her own and
+  // her grandmother's, and no voice answers it. A child out of doors has a grown-up named beside them (the grandmother on the meadow
+  // path, the grandpa on the path to the back fence), and nothing a voice tries needs more than a sock, a hat, a soft toy or a look
+  // between the knees with both feet on the floor. No voice says left or right.
+  // What a child will see when it tries what a voice tried, each worked out before it stood: a sock goes around a foot and a cup only
+  // rests on a table; a thing let go by a child who is bent over lands on the floor, though it seems to that child to fall up; a
+  // smile seen upside down curves the way a frown does; a loose shirt slides toward the chin and a cap drops off a head that is
+  // upside down; toys turned around where they stand keep their places and trade first for last; and a hand dipped in paint once and
+  // pressed again and again leaves each print paler than the one before. No study or outside fact is told: every one is a child's own test.
+  // People, each as docs/CHARACTERS.md gives them: the scientist's dad and his wooden animals; the artist's mom; the grandparent's
+  // grandmother and older sister, and the path through the meadow to their church; the skeptic's grandpa and his big brother.
+  {
+    id: 'w-early-hat-on-my-head',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'Your hat is on your head. Is your head in your hat?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'My sock was on my foot. My foot was in my sock! Technically, I had said one thing two ways.' },
+      { voice: 'An artist says', says: 'I took off my hat and looked in. It was dark and round in there. I think only my hair sees that room.' },
+      { voice: 'A grandparent of faith says', says: 'I was in my bed, in my room, in Grandmother\'s house. I believe I was in God\'s care too, all at once.' },
+      { voice: 'A skeptic says', says: 'Grandpa\'s hat came down over my eyes. My head was in it! My cap only sat on top. It depends on the hat!' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One morning I sat on my bed and pulled on my socks, and I stopped with one sock half on. My sock was on my foot. But my foot was in my sock! I said it both ways out loud, and both ways were true. My dad was tying his shoes beside me, and I asked him which one was right. He said that I had better find out. So I went looking for more. My mitten was on my hand, and my hand was in my mitten. The pillowcase was on my pillow, and my pillow was in the pillowcase. It worked every time, and I thought that I had found a rule. Then I set my cup on the table. The cup was on the table, but the table was not in the cup! That one would not turn around. I looked at what was different. My sock went all the way around my foot, and my cup only sat on top of the table. Technically, I had found two kinds of on. One kind wraps around a thing, and that kind has an in hiding in it. The other kind only rests on top. My dad said that his shoe was the first kind, and he wiggled his foot.' },
+      { voice: 'An artist', says: 'I had a yellow rain hat, and I wore it even when the sun was out. One day I wanted to draw myself in it. I drew my face, and I drew my hat on top. Then I wondered about the part of my head that I could not draw, the part that was up in the hat. So I took my hat off and looked into it. It was dark in there, and round, like a tiny cave. It was still warm from my head. A soft band ran all the way around, and one of my hairs was stuck to it. I had worn that hat a hundred times, and I had never once looked at where my head went. Everybody else saw the yellow part. Only my head ever went to the dark part. I think a hat is two things at once. It is a thing that sits on me, for everyone to look at. And it is a little room that I am in, where nobody can look but me. I drew that room on the back of my paper. My mom asked what the dark circle was. I told her that it was where my head lives when I go out.' },
+      { voice: 'A grandparent of faith', says: 'When I stayed at my grandmother\'s house, she tucked me in at night under the quilt that her own mother had made. One night I could not sleep, and I started to count the things I was in. I was in my nightgown. I was in my bed. My bed was in the little room beside the kitchen, so I was in that too. The room was in my grandmother\'s house, and her house was in our town. I could be in five things at once, and I had not even moved! I told my grandmother when she came to hear my prayers. She listened to all five, and she nodded at each one. Then she said that there was one more, and that it was the biggest. You are in God\'s care, she said, and so is the town, and the house, and the bed with you in it. I believe that to this day. I cannot see it the way I could see my quilt. But that night it felt like one more blanket, tucked in around all the others. I was asleep before she reached the door.' },
+      { voice: 'A skeptic', says: 'My grandpa had a big brown hat that hung on a hook by the door. One day he set it on my head for fun, and it came right down over my eyes. I could not see a thing. My head was in that hat, all the way in, and nobody could have told me that it was not. Then I put on my own little cap. It sat up on top of my head, and I could see everything. My head was not in it at all. The cap was only on me. So now I had a problem. The same question had two answers, and both of them were mine. Was my head in my hat or not? I tried every hat in the house to find out. My big brother\'s cap came down to my eyebrows. My grandpa\'s wool hat for winter came down to my nose. Each one was a little more in, or a little less. I had wanted a yes or a no, and what I got was a how much. I am still not sure where on stops and in begins. It may be somewhere around my ears. My grandpa laughed, and he hung his hat back on its hook.' },
+    ],
+    closing: 'What are you on right now, and what are you in?',
+  },
+  {
+    id: 'w-early-upside-down-room',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'You bend down and look between your knees. Everything looks upside down! Is the ceiling still above you?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I looked between my knees and let go of my bear. He dropped to the same old floor. Technically, only I had turned over.' },
+      { voice: 'An artist says', says: 'Mom\'s smile looked like a frown from down there! I laughed, and her frown got bigger. I think smiles have a right way up.' },
+      { voice: 'A grandparent of faith says', says: 'I asked Grandmother, is heaven under my feet now? She laughed. I believe God is above us, below us and next to us.' },
+      { voice: 'A skeptic says', says: 'Upside down, I kept my eyes shut. My shirt slid to my chin, and my cap fell off. I still knew where down was!' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I liked to bend down and look at our kitchen between my knees. The table hung from the floor, and the floor was up where the ceiling should have been. It looked as if the whole room had turned over. I wanted to know if it really had. So I thought of a test. If the room had turned over, a thing that I let go of ought to fall the new way, toward the ceiling. My dad was drying the dishes, and I told him to watch. I held my toy bear out, and I looked between my knees, and I let go. From where I was looking, the bear seemed to fall up! But he landed on the floor with a soft bump, right where things had always landed. I tried it four more times, and he landed on the same floor every time. Then I stood up straight and dropped him once more, and it was the same. Technically, the room had not turned over at all. The floor was still below me, and the ceiling was still above me. The only thing that had turned over was my head. My dad said that the bear had been very brave, and he handed me a dish towel.' },
+      { voice: 'An artist', says: 'I found out that my room had a second room in it. All I had to do was bend down and look between my knees. The lamp grew out of the floor like a flower. My bed was stuck to the ceiling, and my slippers were stuck up there beside it. I looked for a long time. Then my mom came to the door. I knew that she was smiling, since she always smiles when she finds me that way. But from where I was, her mouth curved the wrong way. It looked just like a frown! That made me laugh, and when I laughed she smiled more, and her upside-down frown got bigger and bigger. I stood up, and it was a smile again. I bent down, and it was a frown. Her face had not changed at all. I think a smile has a right way up, the way a cup does. Turn it over, and it holds a different feeling. After that I drew my mom two ways on one paper. One way up she was happy, and the other way up she was sad. I gave it to her, and she turned it around and around.' },
+      { voice: 'A grandparent of faith', says: 'I was a girl who could not hear about a thing without trying it. So when my sister showed me how to bend down and look between my knees, I did it all over my grandmother\'s house. I did it in the kitchen, where the table seemed to hang down like a bat. I did it in the front room, where the clock sat at the bottom of the wall. Everything that had been above me looked as if it were below me. That gave me a worry. I had been told that heaven was above us, and now I did not know where above was. I stood up and asked my grandmother if heaven was under my feet now. She laughed until she had to wipe her eyes. Then she said that she did not think God stayed in one place, waiting for us to stand up straight. I believe God is above us, she said, and below us, and next to us. I have kept those words with me. When I say my prayers, I do not always look up. Some days I look down at my hands, and some days I look at whoever is next to me.' },
+      { voice: 'A skeptic', says: 'I did not trust my eyes about this one. When I looked between my knees, my eyes told me that the floor was on top. They had fooled me before, so I wanted somebody else to ask. I bent down again in my grandpa\'s front room, and this time I shut my eyes tight. Now I had nothing to look at. Could I still tell which way was down? I waited to find out. My shirt slid along my back until it bunched up at my chin. My cap dropped off my head, and I heard it land on the rug. My face felt warm and full, like a cup filling up. Every one of those was telling me the same thing. Down was still down, right where the rug was, and I was the one pointing the wrong way. My eyes had given me one answer. My shirt, my cap and my face had given me another, and that made three against one. So I went with the three. My grandpa looked over his newspaper and asked what I was doing down there. I said that I was asking my shirt a question. He said to let him know what it told me.' },
+    ],
+    closing: 'What is above your head in this room? What is below your feet?',
+  },
+  {
+    id: 'w-early-line-turned-around',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'You are last in the line. Then everyone turns around, and the line goes back the other way. Are you first now?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'My wooden horse was first. I turned each animal around, right where it stood. Now the cow was first! Technically, nobody had changed places.' },
+      { voice: 'An artist says', says: 'I pressed my painted hand along a paper. The first hand came out dark, the last one pale. I think the row remembers.' },
+      { voice: 'A grandparent of faith says', says: 'Walking home, I was first in our line! Grandmother called each turn from behind me. I believe God leads me so.' },
+      { voice: 'A skeptic says', says: 'I was last behind Grandpa, so I turned around alone. Was I first? No! I was only walking away. Everyone has to turn.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I took my wooden animals down from their shelf and stood them in a line on the floor of my room, with their noses pointing at the door. The horse was first, at the front. Behind him came the pig, the sheep and the duck, and the cow was last, at the end. One day I wondered what made the horse first. Was it the horse, or was it the spot where he stood? I thought of a way to find out. I turned every animal around, right where it stood, so that all their noses pointed at the window. I did not slide one of them along the floor. Then I looked at my line. The cow was at the front now, with nobody ahead of her. The horse was at the end! He was on the very same spot as before, and he had gone from first to last. I turned them all back, and he was first again. Technically, first was not a place on my floor, and it was not the horse either. It was the end of the line that the noses pointed to. My dad came in to say good night. I asked him to mind the cow, since she had just been first for the first time.' },
+      { voice: 'An artist', says: 'My mom rolled a long paper out across the kitchen floor and poured blue paint in a dish. I pressed my hand in the paint one time. Then I pressed it on the paper, again and again, in a line all the way along. When I stood back, I had a row of blue hands. The one at the near end was dark and wet. The next was a little lighter. Each hand had less paint than the hand before it, and the one at the far end was so pale that I could count its lines. My mom walked around to the other side of the paper and asked which hand was first. From her side, the pale one was at the front. I said that it could not be first, since I had made it last! We turned the paper all the way around, and the dark hand was still the first one I had made. I think there are two kinds of first. One kind is where a thing is standing, and that kind can change when a line turns around. The other kind is when a thing happened, and that kind stays put. My row of hands kept both kinds, and I could see which was which.' },
+      { voice: 'A grandparent of faith', says: 'The path from my grandmother\'s house to our church went through the meadow, and in summer the grass grew so tall beside it that we walked one behind another. My grandmother went first, with her hat on. My sister went next, close behind her. I was the smallest, so I came last, and all I had to do was follow the back of my sister\'s dress. After church we turned around to go home, and the line turned around with us. Now I was at the front, with my sister behind me and my grandmother behind her. Nobody was ahead of me. There was only grass, and a path that split in two a little way on. I stopped where I was. I had walked that way every Sunday, and I did not know it at all! I had only known my sister\'s dress. Then my grandmother called from the back of the line. Go on, she said, I can see you, and I will tell you the turns. So I led us home with her voice at my back. I believe I have been led that way ever since. I am often put at the front, where I cannot see anyone ahead of me. But when I listen, I am told the turns.' },
+      { voice: 'A skeptic', says: 'My grandpa, my big brother and I walked out to the back fence one evening, one behind another on the narrow path. I was last, and I did not like last. I had heard that when a line turns around, the last one gets to be first. So I thought that I would turn around early and be first right away. I turned around all by myself. Was I first in line now? I looked, and there was nobody behind me. My grandpa and my brother were still walking toward the fence, and I was walking toward the house. I was not first in our line. I was not even in it! I was only a boy walking the wrong way. So I hurried back and got in at the end. At the fence, my grandpa said that it was time to head in, and all three of us turned around together. Now I was at the front, and they both came along behind me. It had worked this time. Turning around had not made me first. All of us turning around had done it. I thought about my line of one on the way in. I could not decide if I had been first in it or last. Maybe I had been both.' },
+    ],
+    closing: 'If you were first in line, where would you lead everyone?',
+  },
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

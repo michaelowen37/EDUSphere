@@ -9,6 +9,13 @@ The newest block is what educators see once, in a pop-up on the classroom page, 
 
 
 
+## December 14, 2026 (three new pre-K lessons about where things are)
+
+- Three new pre-K lessons teach the little words that say where things are. Three-year-olds learn in, on and under, with a ball, a teddy and a cat in a box, on a bed or under a table. Four-year-olds learn above, below, next to and between with toys on a shelf, and first, last, in front and behind with animals walking in a line to a pond and standing by a tree.
+- Every picture shows the very thing the words say. When your child hears "The ball is under the table," the picture has the ball under the table, and the questions ask where a thing is, which picture shows it, or a yes or no about a picture. A wrong tap is told what the tapped word means, so the next try is a real try, not a guess.
+- Each lesson ends with something to do for real, with a grown-up near: putting a soft toy in, on and under things, holding a toy above the head and below the knees, standing between two friends, or standing in a line and saying who is first and who is last.
+- Each lesson comes with a short story, and three new Wonder questions ask things like whether your head is in your hat when your hat is on your head. There is no right answer, only good thinking.
+
 ## December 9, 2026 (two new pre-K lessons about making shapes)
 
 - Two new pre-K lessons are about making shapes. Three-year-olds make a triangle, a square, a long rectangle and a circle from craft sticks, a short piece of yarn and play dough. Four-year-olds build all six shapes they know, and find that the same four sticks make a square, or a rhombus when they lean over. Each lesson has its own story and a new Wonder question.

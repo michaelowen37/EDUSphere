@@ -19907,7 +19907,10 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
     // The pop-up shows each note cut at its first sentence, so a note whose first period sits inside a quotation would leave the
     // quote open on screen (pass MK, the final read: `the voice now says "Not that one.`). Every short note closes what it opens.
     { const news = newestNews(readFileSync(new URL('../docs/WHATS-NEW.md', import.meta.url), 'utf8')); const open = news.brief.filter((b) => (b.match(/"/g) || []).length % 2 === 1 || (b.match(/\u201C/g) || []).length !== (b.match(/\u201D/g) || []).length);
-      ok("every short note in the newest What's new block closes the quotation marks it opens", news.brief.length >= 2 && open.length === 0, open.join(' | ')); }
+      ok("every short note in the newest What's new block closes the quotation marks it opens", news.brief.length >= 2 && open.length === 0, open.join(' | '));
+      // Two to four notes, as docs/WHATS-NEW.md's head says (pass OH, check.sh's first run: a fifth note put the pop-up's "And 1 more in
+      // More Details." line below the notes, and tests/site.test.mjs's sideways check, which plants its long note last, failed on it).
+      ok("the newest What's new block holds two to four notes, as the file's head says", news.items.length >= 2 && news.items.length <= 4, String(news.items.length)); }
   }
   { // Read the Label (pass HM): six comparisons, two for each nutrient, the asked-for difference at least its gap, and the answer the better label.
     const gap = { sodium: 80, 'added sugars': 3, fiber: 2 };

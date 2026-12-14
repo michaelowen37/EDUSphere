@@ -22753,6 +22753,41 @@ function PREK3_MODULES() {
             generators: ['p3-make-what', 'p3-make-many', 'p3-make-set', 'p3-make-fits', 'p3-make-yesno'],
         },
         {
+            id: 'in-on-under',
+            skill: 'Shapes',
+            order: 36,
+            requires: [],
+            requiresWhy: 'In, on and under is the first lesson about where things are, and it says every word its questions use in its own lines, so it needs no lesson first.',
+            title: 'In, on and under',
+            tagline: 'Where is it?',
+            lesson: {
+                paragraphs: ['In, on and under tell where a thing is. In means inside it. A ball in a box is inside the box, and a spoon in a cup is inside the cup.',
+                    'On means on top of it, resting on it. A teddy on a bed is on top of the bed. When a box is shut, a toy can sit on the box, on top of it, but not in it.',
+                    'Under means below it, with the other thing over it. A ball under a table is below the table, and the table is over the ball.',
+                    'Try it with a grown-up near, with a soft toy, a box and a chair. Say where the toy is each time.'],
+                keyIdea: 'In, on and under tell where a thing is.',
+                example: { kind: 'where', show: 'ball-in-box', caption: 'The ball is in the box.' },
+                pictures: [{ serial: 'P242', alt: 'Two small children tidying a classroom play corner, a girl with black hair in Bantu knots and deep brown skin in a sunflower-yellow pinafore setting a brown teddy bear on a little doll bed, and a boy with black hair combed neatly to one side and light tan skin in a teal hooded sweatshirt dropping a big red ball into an open cardboard toy box, and their teacher kneeling beside them, a man with a shaved head, a neat silver-gray beard and olive skin in a plum cardigan, all three smiling', step: 0 }],
+                script: [
+                    { say: 'Mbali and Tenzin tidy up the toys with their teacher. Tenzin puts the ball in the toy box. In means inside it!', show: { kind: 'where', show: 'ball-in-box' } },
+                    { say: 'The cat hops in the box too, inside it, and peeks out. A spoon goes in a cup, inside it.', show: { kind: 'pair', a: { kind: 'where', show: 'cat-in-box' }, b: { kind: 'where', show: 'spoon-in-cup' } } },
+                    { say: 'Mbali puts the teddy on the bed. On means on top of it, resting on it.', show: { kind: 'where', show: 'teddy-on-bed' } },
+                    { say: 'When the box is open, the teddy can go in the box. When the box is shut, the teddy sits on the box, on top of it, not in it.', show: { kind: 'pair', a: { kind: 'where', show: 'teddy-in-box' }, b: { kind: 'where', show: 'teddy-on-box' } } },
+                    { say: 'The ball rolls under the table. Under means below it, and the table is over the ball.', show: { kind: 'where', show: 'ball-under-table' } },
+                    { say: 'Where is the cat? Under the chair, below it, with the chair over its head! Now where is the cat? It hopped up on the chair, so the cat is on the chair, on top of it.', show: { kind: 'pair', a: { kind: 'where', show: 'cat-under-chair' }, b: { kind: 'where', show: 'cat-on-chair' } } },
+                    { say: 'Tap the picture where the teddy is under the bed. That teddy is below the bed, and the bed is over it. In the other picture, the teddy is on the bed.', show: { kind: 'pair', a: { kind: 'where', show: 'teddy-under-bed' }, b: { kind: 'where', show: 'teddy-on-bed' } } },
+                    { say: 'What is on the table? The ball, resting on top of it! And what is under the table, down on the floor? The cat, below it.', show: { kind: 'where', show: 'ball-on-table-cat-under' } },
+                    { say: 'We put the teddy under the chair. Which picture shows it? The one where the teddy sits under the chair, on the floor! The other teddy is under the bed, not the chair.', show: { kind: 'pair', a: { kind: 'where', show: 'teddy-under-chair' }, b: { kind: 'where', show: 'teddy-under-bed' } } },
+                    { say: 'Is the cat in the box? No, the box is shut, so the cat is on the box. Is the cat on the box? Yes!', show: { kind: 'where', show: 'cat-on-box' } },
+                    { say: 'Is the ball on the bed? No, the ball is under the bed, below it. Is the ball under the bed? Yes!', show: { kind: 'where', show: 'ball-under-bed' } },
+                    { say: 'Now you try, with your grown-up near. Put a soft toy in a box, on the box, and under a chair, and say where it is each time. Then put your hands on your head, and under your chin!', show: null },
+                    { say: 'In, on and under tell where a thing is. The ball is in the box, and the cat is under the table.', show: { kind: 'pair', a: { kind: 'where', show: 'ball-in-box' }, b: { kind: 'where', show: 'cat-under-table' } } },
+                ],
+            },
+            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.4 (uses positional words including in, on, and under with support.), in part, since the lesson teaches all three words with things a young child knows, in meaning inside it, a ball, a teddy or a cat in an open box and a spoon in a cup, on meaning on top of it, resting on it, a teddy on a bed, a cat on a chair and a toy on a shut box, and under meaning below it, with the other thing over it, a ball under a table or a bed, and asks the child where a thing is, which picture shows a thing in, on or under another, what is on a table, a bed or a chair and what is under it, which picture shows a toy put on or under a thing, and yes or no about where a thing is, the voice and a grown-up near the support, with a turn of the child\'s own to put a soft toy in, on and under things and say where it is, while the child\'s own use of the words in talk is the child\'s own, which the app cannot hear, and Head Start ELOF Goal P-MATH 10 (explores the positions of objects in space), whose 36 to 48 month progression reads "Begins to understand spatial vocabulary. With adult support, follows directions involving their own position in space, such as "Stand up and stretch your arms to the sky."", in part, since the lesson teaches the spatial words in, on and under for where things are, the voice the adult support, with a turn that asks the child to put hands on the head and then under the chin, while the child\'s own following of directions about their own position is the child\'s own, which the app cannot see.'],
+            generators: ['p3-place-word', 'p3-place-tap', 'p3-place-what', 'p3-place-two', 'p3-place-yesno'],
+        },
+        {
             id: 'count-to-ten',
             skill: 'Counting',
             order: 31,
@@ -25498,6 +25533,73 @@ function PREK_MODULES() {
             },
             sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.3 (creates shapes including circles, squares, rectangles, triangles, ovals, and rhombi using materials and/or manipulatives.), in part, since the lesson creates each of the six shapes from materials, the pieces picked and how they are put making the shape, three sticks, end to end, making a triangle, four sticks all the same length a square with four square corners and, leaned over, a rhombus, two long sticks and two short sticks a long rectangle, and a bendy loop of yarn a circle and, stretched long, an oval, which straight sticks cannot make, and asks the child which shape some pieces make, which sticks make a square, a rhombus, a long rectangle or a triangle, which shape some sticks can make, one stick for each side, which stick fits where one side is missing, and yes or no about what sticks and yarn can make and how sticks are put, with a turn of the child\'s own to build a square with straws and lean it into a rhombus, while the child\'s own making of shapes with real materials, with a grown-up, is the child\'s own (EARMARKS E13), and Head Start ELOF Goal P-MATH 9 (identifies, describes, compares, and composes shapes), whose 48 to 60 month progression reads "Recognizes and compares a greater number of shapes of different sizes and orientations. Begins to identify sides and angles as distinct parts of shapes.", in part, since the lesson composes six shapes from their sides, of short sticks or long ones and a long rectangle standing up tall, compares the pieces each one needs, and counts each shape\'s sides and corners as its parts, a stick for each side and a corner where two sides meet, while the child\'s own composing of shapes with real materials is the child\'s own (EARMARKS E13).'],
             generators: ['p4-build-what', 'p4-build-set', 'p4-build-make', 'p4-build-fits', 'p4-build-yesno'],
+        },
+        {
+            id: 'above-below-between',
+            skill: 'Shapes',
+            order: 39,
+            requires: [],
+            requiresWhy: 'Above, below, next to and between is the first lesson about these four words, and it says what each one means in its own lines, so it needs no lesson first.',
+            title: 'Above, below, next to and between',
+            tagline: 'Where is it on the shelf?',
+            lesson: {
+                paragraphs: ['Above, below, next to and between tell where a thing is. Above means higher up, over it. Below means lower down, under it. A teddy on the top shelf, just over a ball, is above the ball, and the ball is below the teddy.',
+                    'Next to means side by side. Between means in the middle of two, with one thing on each side. A toy between two others is next to each of them too.',
+                    'Try it with your grown-up, with a few toys on a low shelf you can reach without climbing.'],
+                keyIdea: 'Above, below, next to and between tell where a thing is.',
+                example: { kind: 'where', show: 'shelf-x.teddy.x-x.ball.x', caption: 'The teddy is above the ball.' },
+                pictures: [{ serial: 'P243', alt: 'Two small children at a low wooden toy shelf with two shelves, a boy with dark brown hair swept up in a quiff and medium brown skin in a sky-blue polo shirt setting a brown teddy bear on the top shelf, and a girl with black hair in two plaits tied with yellow ribbons and dark brown skin in a cherry-red jumper setting a big red ball on the bottom shelf, just under the teddy, and their teacher crouching beside them, a woman with auburn hair pinned up in a French twist and freckled fair skin in a sage-green blouse, all three smiling', step: 0 }],
+                script: [
+                    { say: 'Makoa and Tsion put the toys away on the shelf with their teacher. Makoa puts the teddy on the top shelf, and Tsion puts the ball on the bottom shelf.', show: { kind: 'where', show: 'shelf-x.teddy.x-x.ball.x' } },
+                    { say: 'The teddy is above the ball. Above means higher up, over the top of it. Now look at the ball, down on the bottom shelf. The ball is below the teddy, and below means lower down, under it.', show: { kind: 'where', show: 'shelf-x.teddy.x-x.ball.x' } },
+                    { say: 'Where is the cup? Below the block! The cup is lower down, under the block.', show: { kind: 'where', show: 'shelf-x.x.block-x.x.cup' } },
+                    { say: 'Makoa puts the ball next to the block. Next to means side by side.', show: { kind: 'where', show: 'shelf-x.x.x-ball.block.x' } },
+                    { say: 'Tsion puts the teddy between the ball and the cup. Between means in the middle of two, with one thing on each side. So the teddy is next to the ball, and it is next to the cup too!', show: { kind: 'where', show: 'shelf-x.x.x-ball.teddy.cup' } },
+                    { say: 'Tap the picture where the block is above the cup. That block is higher up, just over the cup! In the other picture, the block is below the cup, lower down.', show: { kind: 'pair', a: { kind: 'where', show: 'shelf-x.block.x-x.cup.x' }, b: { kind: 'where', show: 'shelf-x.cup.x-x.block.x' } } },
+                    { say: 'What is above the ball? The cup, just over it on the top shelf! And what is next to the ball? The block, sitting side by side with it on the bottom shelf.', show: { kind: 'where', show: 'shelf-x.cup.x-block.ball.x' } },
+                    { say: 'We put the teddy below the cup. Which picture shows it? The one with the teddy lower down, just under the cup! In the other picture, the teddy is next to the cup.', show: { kind: 'pair', a: { kind: 'where', show: 'shelf-x.cup.x-x.teddy.x' }, b: { kind: 'where', show: 'shelf-x.x.x-teddy.cup.x' } } },
+                    { say: 'Where is the block? Between the cup and the teddy, in the middle of the two!', show: { kind: 'where', show: 'shelf-x.x.x-cup.block.teddy' } },
+                    { say: 'Is the ball between the block and the teddy? No! The ball is at the end, next to the block. Is the block between the ball and the teddy? Yes!', show: { kind: 'where', show: 'shelf-x.x.x-ball.block.teddy' } },
+                    { say: 'Is the cup next to the teddy? No, the cup is above the teddy, just over it. Is the cup above the teddy? Yes!', show: { kind: 'where', show: 'shelf-cup.x.x-teddy.x.x' } },
+                    { say: 'Now you try, with your grown-up. Hold a toy above your head, then below your knees. Then stand between two friends, with one friend on each side!', show: null },
+                    { say: 'Above, below, next to and between tell where a thing is. The block is between the ball and the teddy, next to each of them.', show: { kind: 'where', show: 'shelf-x.x.x-ball.block.teddy' } },
+                ],
+            },
+            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.4 (uses positional words including first, last, above, below, front, behind, next to, and between.), in part, since the lesson teaches four of its words, above meaning higher up, over it, below meaning lower down, under it, next to meaning side by side, and between meaning in the middle of two, with one thing on each side, with toys on a shelf of two shelves, and asks the child where a toy is, which picture shows a toy above, below, next to or between others, what is above, below or next to a toy, which picture shows a toy put above, below or next to another, and yes or no about where a toy is, with a turn of the child\'s own to hold a toy above the head and below the knees and to stand between two friends, while first, last, front and behind are taught in First, last, in front and behind, and the child\'s own use of the words in talk is the child\'s own, which the app cannot hear, and Head Start ELOF Goal P-MATH 10 (explores the positions of objects in space), whose 48 to 60 month progression reads "Increasingly understands spatial vocabulary. Follows directions involving their own position in space, such as "Move to the front of the line."", in part, since the lesson teaches the spatial words above, below, next to and between for where things are, with a turn that asks the child to hold a toy above the head and below the knees and to stand between two friends, while the child\'s own following of directions about their own position is the child\'s own, which the app cannot see.'],
+            generators: ['p4-spot-word', 'p4-spot-tap', 'p4-spot-what', 'p4-spot-two', 'p4-spot-yesno'],
+        },
+        {
+            id: 'first-and-last',
+            skill: 'Shapes',
+            order: 40,
+            requires: [],
+            requiresWhy: 'First, last, in front and behind is the first lesson about these words, and it says what each one means in its own lines, so it needs no lesson first.',
+            title: 'First, last, in front and behind',
+            tagline: 'Who is first in line?',
+            lesson: {
+                paragraphs: ['First, last, in front of and behind tell where a thing is. In a line, the first one is at the front of the line, where the line is going. The last one is at the end of the line.',
+                    'In front of a tree means closer to us, so we see all of the animal, and it hides part of the tree. Behind the tree means at the back of it, so the tree hides part of the animal.',
+                    'Try it with your grown-up and your friends. Stand in a line, and say who is first and who is last.'],
+                keyIdea: 'First, last, in front of and behind tell where a thing is.',
+                example: { kind: 'where', show: 'line-r-duck-dog-pig', caption: 'The duck is first, and the pig is last.' },
+                pictures: [{ serial: 'P244', alt: 'Two small children standing at a low wooden farm fence with their teacher, watching a white duck, a brown dog and a pink pig walk in a line along a dirt path toward a small pond, a boy with black hair parted in the middle and warm brown skin in a burnt-orange jacket pointing at the duck at the front, and a girl with light brown hair held back by a wide headband and pale skin in a lilac raincoat, and their teacher, a woman with black hair in a sleek bob and golden-tan skin in a denim jacket, all three smiling', step: 0 }],
+                script: [
+                    { say: 'Mansur and Tekla watch the farm animals with their teacher. Down the path, the duck, the dog and the pig walk in a line to the pond.', show: { kind: 'where', show: 'line-r-duck-dog-pig' } },
+                    { say: 'The duck is first, at the front of the line, where the line is going. The pig is last, at the end of the line. In the middle walks the dog.', show: { kind: 'where', show: 'line-r-duck-dog-pig' } },
+                    { say: 'This line walks the other way, to the pond. Who is first in line? The sheep is first, at the very front, so the sheep gets to the pond first! Who is last? The pig is last, way back at the end of the line. And who is in the middle of the line? The dog is.', show: { kind: 'where', show: 'line-l-sheep-dog-pig' } },
+                    { say: 'Where is the duck in the line? Last! The duck is at the end of the line. The dog is first, and the sheep is in the middle.', show: { kind: 'where', show: 'line-r-dog-sheep-duck' } },
+                    { say: 'Now the dog stands in front of the tree. In front of means closer to us, so we see all of the dog, and the dog hides part of the tree.', show: { kind: 'where', show: 'dog-front-tree' } },
+                    { say: 'The pig goes behind the tree. Behind means at the back of it, so the tree hides part of the pig. We see the pig\'s head and its tail.', show: { kind: 'where', show: 'pig-behind-tree' } },
+                    { say: 'Where is the sheep? Behind the tree! The tree hides part of the sheep.', show: { kind: 'where', show: 'sheep-behind-tree' } },
+                    { say: 'Tap the picture where the duck is in front of the tree. We see all of that duck! In the other picture, the duck is behind the tree.', show: { kind: 'pair', a: { kind: 'where', show: 'duck-front-tree' }, b: { kind: 'where', show: 'duck-behind-tree' } } },
+                    { say: 'Is the dog last in line? No, the dog is first, at the front. The pig is in the middle, and the sheep is last. Is the dog first in line? Yes!', show: { kind: 'where', show: 'line-l-dog-pig-sheep' } },
+                    { say: 'Is the pig behind the tree? No, we see all of the pig, so the pig is in front of the tree. Is the pig in front of the tree? Yes!', show: { kind: 'where', show: 'pig-front-tree' } },
+                    { say: 'Now you try, with your grown-up. Stand in a line with your friends, and say who is first and who is last. Then stand in front of a chair, and then behind it!', show: null },
+                    { say: 'First, last, in front of and behind tell where a thing is. The duck is first in line, the pig is in the middle, and the sheep is last.', show: { kind: 'where', show: 'line-r-duck-pig-sheep' } },
+                ],
+            },
+            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.4 (uses positional words including first, last, above, below, front, behind, next to, and between.), in part, since the lesson teaches four of its words, first meaning at the front of a line, where the line is going, last meaning at the end of the line, front taught as in front of, meaning closer to us, so we see all of a thing and it hides part of what is behind it, and behind meaning at the back of a thing, so that thing hides part of it, with a line of animals walking to a pond and an animal by a tree, and asks the child who is first, last or in the middle of a line, where an animal is in the line, where an animal is by a tree, which picture shows an animal in front of a tree or behind it, and yes or no about where an animal is, with a turn of the child\'s own to stand in a line and say who is first and who is last, and to stand in front of a chair and behind it, while above, below, next to and between are taught in Above, below, next to and between, and the child\'s own use of the words in talk is the child\'s own, which the app cannot hear, and Head Start ELOF Goal P-MATH 10 (explores the positions of objects in space), whose 48 to 60 month progression reads "Increasingly understands spatial vocabulary. Follows directions involving their own position in space, such as "Move to the front of the line."", in part, since the lesson teaches the spatial words first, last, in front of and behind for where things are, with a turn that asks the child to stand in a line and to stand in front of a chair and behind it, while the child\'s own following of directions about their own position is the child\'s own, which the app cannot see.'],
+            generators: ['p4-line-who', 'p4-line-word', 'p4-line-where', 'p4-line-tap', 'p4-line-yesno'],
         },
         {
             id: 'count-to-thirty',
@@ -54626,6 +54728,346 @@ Object.assign(GENERATORS, {
     'p3-make-what': (rng) => of1What(rng, 3), 'p3-make-many': (rng) => of1Many(rng), 'p3-make-set': (rng) => of1Set(rng, 3), 'p3-make-fits': (rng) => of1Fits(rng, 3), 'p3-make-yesno': (rng) => of1YesNo(rng, OF1_YESNO3),
     'p4-build-what': (rng) => of1What(rng, 4), 'p4-build-set': (rng) => of1Set(rng, 4), 'p4-build-make': (rng) => of1Make(rng), 'p4-build-fits': (rng) => of1Fits(rng, 4), 'p4-build-yesno': (rng) => of1YesNo(rng, OF1_YESNO4),
 });
+const OH1_TOYS3 = ['ball', 'teddy', 'cat'];
+const OH1_TOYS4 = ['ball', 'teddy', 'block', 'cup'];
+const OH1_ANIMALS = ['duck', 'dog', 'pig', 'sheep'];
+const OH1_REFS3 = ['box', 'table', 'bed', 'chair'];
+function oh1Scene(show) {
+    const s = String(show || '');
+    let m;
+    if ([...OH1_TOYS3, ...OH1_TOYS4, ...OH1_ANIMALS].includes(s))
+        return { type: 'lone', thing: s };
+    if ((m = /^(ball|teddy|cat)-on-(table|bed|chair)-(ball|teddy|cat)-under$/.exec(s)) && m[1] !== m[3])
+        return { type: 'two', top: m[1], ref: m[2], low: m[3] };
+    if ((m = /^(ball|teddy|cat)-(in|on)-box$/.exec(s)))
+        return { type: 'at', thing: m[1], pos: m[2], ref: 'box' };
+    if ((m = /^(ball|teddy|cat)-(on|under)-(table|bed|chair)$/.exec(s)))
+        return { type: 'at', thing: m[1], pos: m[2], ref: m[3] };
+    if (s === 'spoon-in-cup')
+        return { type: 'at', thing: 'spoon', pos: 'in', ref: 'cup' };
+    if ((m = /^shelf-([a-z.]+)-([a-z.]+)$/.exec(s))) {
+        const top = m[1].split('.');
+        const bottom = m[2].split('.');
+        const ok = (row) => row.length === 3 && row.every((x) => x === 'x' || OH1_TOYS4.includes(x));
+        const all = [...top, ...bottom].filter((x) => x !== 'x');
+        return ok(top) && ok(bottom) && all.length >= 2 && new Set(all).size === all.length ? { type: 'shelf', top, bottom } : null;
+    }
+    if ((m = /^line-(r|l)-([a-z]+)-([a-z]+)-([a-z]+)$/.exec(s))) {
+        const order = [m[2], m[3], m[4]];
+        return order.every((a) => OH1_ANIMALS.includes(a)) && new Set(order).size === 3 ? { type: 'line', dir: m[1], order } : null;
+    }
+    if ((m = /^(duck|dog|pig|sheep)-(front|behind)-tree$/.exec(s)))
+        return { type: 'tree', thing: m[1], pos: m[2] };
+    return null;
+}
+function oh1Nouns(show) {
+    const sc = oh1Scene(show);
+    if (!sc)
+        return [];
+    if (sc.type === 'lone')
+        return [sc.thing];
+    if (sc.type === 'at')
+        return [sc.thing, sc.ref];
+    if (sc.type === 'two')
+        return [sc.top, sc.ref, sc.low];
+    if (sc.type === 'shelf')
+        return [...sc.top, ...sc.bottom].filter((x) => x !== 'x');
+    if (sc.type === 'line')
+        return [...sc.order];
+    return [sc.thing, 'tree'];
+}
+function oh1ShelfSaid(top, bottom, a = 'a') {
+    const out = [];
+    for (let c = 0; c < 3; c += 1)
+        if (top[c] !== 'x' && bottom[c] !== 'x')
+            out.push(`${a} ${top[c]} above ${a} ${bottom[c]}`);
+    for (const row of [top, bottom]) {
+        const on = row.filter((x) => x !== 'x');
+        if (on.length === 3)
+            out.push(`${a} ${row[1]} between ${a} ${row[0]} and ${a} ${row[2]}`);
+        else if (on.length === 2 && (row[1] !== 'x'))
+            out.push(`${a} ${on[0]} next to ${a} ${on[1]}`);
+    }
+    return out;
+}
+function oh1Said(show) {
+    const sc = oh1Scene(show);
+    if (!sc)
+        return '';
+    const an = (w) => (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w;
+    if (sc.type === 'lone')
+        return an(sc.thing);
+    if (sc.type === 'at')
+        return sc.ref === 'box' ? (sc.pos === 'in' ? `${an(sc.thing)} in an open box` : `${an(sc.thing)} on a shut box`) : `${an(sc.thing)} ${sc.pos} ${an(sc.ref)}`;
+    if (sc.type === 'two')
+        return `${an(sc.top)} on ${an(sc.ref)}, and ${an(sc.low)} under it`;
+    if (sc.type === 'shelf')
+        return `a shelf with ${oh1ShelfSaid(sc.top, sc.bottom).join(', and ')}`;
+    if (sc.type === 'line')
+        return `a line of animals walking to a pond, the ${sc.order[0]} first, the ${sc.order[1]} in the middle and the ${sc.order[2]} last`;
+    return sc.pos === 'front' ? `${an(sc.thing)} in front of a tree` : `${an(sc.thing)} behind a tree, the tree hiding part of it`;
+}
+const OH1_MEANS = { in: 'inside it', on: 'on top of it', under: 'below it', above: 'higher up', below: 'lower down', 'next to': 'side by side', between: 'in the middle of two' };
+const OH1_NOT = { in: 'inside', on: 'on top of', under: 'below' };
+const oh1Cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+const oh1At3 = (t, p, r) => (p === 'in' ? `The ${t} is in the ${r}, inside it.` : p === 'on' ? `The ${t} is on the ${r}, on top of it.` : `The ${t} is under the ${r}, below it. The ${r} is over the ${t}.`);
+const OH1_PAIR3 = (r) => (r === 'box' ? ['in', 'on'] : ['on', 'under']);
+const OH1_WORD3 = { in: ['ball-in-box', 'teddy-in-box', 'cat-in-box', 'spoon-in-cup'], on: ['ball-on-table', 'teddy-on-bed', 'cat-on-chair', 'teddy-on-box', 'ball-on-chair', 'cat-on-table'],
+    under: ['ball-under-table', 'cat-under-bed', 'teddy-under-chair', 'cat-under-table', 'ball-under-bed', 'teddy-under-table'] };
+function oh1Word3(rng) {
+    const p = pick(rng, ['in', 'on', 'under']);
+    const body = pick(rng, OH1_WORD3[p]);
+    const { thing: t, ref: r } = oh1Scene(body);
+    const others = ['in', 'on', 'under'].filter((w) => w !== p);
+    return { type: 'choice', story: null, prompt: `Where is the ${t}?`, choices: shuffle(rng, ['in', 'on', 'under']), answer: p, aboutWords: [`word ${body}`],
+        explain: `${oh1Cap(p)}. ${oh1At3(t, p, r)}`, visual: { kind: 'where', show: body }, explainVisual: null,
+        whyNot: Object.fromEntries(others.map((w) => [w, { name: oh1Cap(w), why: w === 'in' && !['box', 'cup'].includes(r) ? `means ${OH1_MEANS[w]}, and the ${t} is not inside anything.` : `means ${OH1_MEANS[w]}, and the ${t} is not ${OH1_NOT[w]} the ${r}.` }])), alsoRight: [] };
+}
+function oh1Tap3(rng) {
+    const r = pick(rng, OH1_REFS3);
+    const t = pick(rng, OH1_TOYS3);
+    const [p, q] = shuffle(rng, OH1_PAIR3(r));
+    const answer = `where:${t}-${p}-${r}`;
+    const wrong = `where:${t}-${q}-${r}`;
+    return { type: 'choice', story: null, prompt: `Tap the picture where the ${t} is ${p} the ${r}.`, choices: shuffle(rng, [answer, wrong]), answer, aboutWords: [`tap ${t} ${p} ${r}`],
+        explain: `The ${t} ${p} the ${r}. ${oh1At3(t, p, r)}`, visual: null, explainVisual: null,
+        whyNot: { [wrong]: { name: `The ${t} ${q} the ${r}`, why: `is ${OH1_NOT[q]} the ${r}, not ${p} it.` } }, alsoRight: [] };
+}
+function oh1What3(rng) {
+    const r = pick(rng, ['table', 'bed', 'chair']);
+    const [a, b] = shuffle(rng, OH1_TOYS3).slice(0, 2);
+    const p = pick(rng, ['on', 'under']);
+    const ans = p === 'on' ? a : b;
+    const other = p === 'on' ? b : a;
+    return { type: 'choice', story: null, prompt: `What is ${p} the ${r}?`, choices: shuffle(rng, [`where:${a}`, `where:${b}`]), answer: `where:${ans}`, aboutWords: [`what ${r} ${p}`],
+        explain: `The ${ans}. The ${a} is on the ${r}, and the ${b} is under it.`, visual: { kind: 'where', show: `${a}-on-${r}-${b}-under` }, explainVisual: null,
+        whyNot: { [`where:${other}`]: { name: `The ${other}`, why: `is ${p === 'on' ? 'under' : 'on'} the ${r}, not ${p} it.` } }, alsoRight: [] };
+}
+const OH1_TWO_REFS = [['table', 'bed'], ['table', 'chair'], ['bed', 'chair']];
+function oh1Two3(rng) {
+    const refs = pick(rng, OH1_TWO_REFS);
+    const t = pick(rng, ['ball', 'teddy']);
+    const p = pick(rng, ['on', 'under']);
+    const r = pick(rng, refs);
+    const tok = (pp, rr) => `where:${t}-${pp}-${rr}`;
+    const answer = tok(p, r);
+    const all = refs.flatMap((rr) => ['on', 'under'].map((pp) => [pp, rr]));
+    const whyOf = (pp, rr) => (rr === r ? `is ${OH1_NOT[pp]} the ${r}, not ${p} it.` : pp === p ? `is ${p} the ${rr}, not the ${r}.` : `is ${pp} the ${rr}, not ${p} the ${r}.`);
+    return { type: 'choice', story: null, prompt: `We put the ${t} ${p} the ${r}. Which picture shows it?`, choices: shuffle(rng, all.map(([pp, rr]) => tok(pp, rr))), answer, aboutWords: [`two ${t} ${p} ${r}`],
+        explain: `The ${t} ${p} the ${r}. ${oh1At3(t, p, r)}`, visual: null, explainVisual: null,
+        whyNot: Object.fromEntries(all.filter(([pp, rr]) => tok(pp, rr) !== answer).map(([pp, rr]) => [tok(pp, rr), { name: `The ${t} ${pp} the ${rr}`, why: whyOf(pp, rr) }])), alsoRight: [] };
+}
+const OH1_YESNO3_PICS = ['ball-in-box', 'teddy-in-box', 'ball-on-box', 'teddy-on-box', 'ball-on-table', 'teddy-on-bed', 'cat-on-chair', 'cat-under-table', 'ball-under-bed', 'teddy-under-chair'];
+function oh1YesNo3(rng) {
+    const body = pick(rng, OH1_YESNO3_PICS);
+    const { thing: t, pos: p, ref: r } = oh1Scene(body);
+    const q = OH1_PAIR3(r).find((w) => w !== p);
+    const yes = rng() < 0.5;
+    const asked = yes ? p : q;
+    const answer = yes ? 'Yes' : 'No';
+    const wrong = yes ? 'No' : 'Yes';
+    const explain = yes ? `Yes. ${oh1At3(t, p, r)}` : `No. The ${t} is ${p} the ${r}, not ${q} it.`;
+    const why = yes ? `would mean the ${t} is not ${p} the ${r}, but it is.` : `would mean the ${t} is ${q} the ${r}, but it is ${p} the ${r}.`;
+    return { type: 'choice', story: null, prompt: `Is the ${t} ${asked} the ${r}?`, choices: yesNo(rng), answer, aboutWords: [`yesno ${body}`], explain, visual: { kind: 'where', show: body }, explainVisual: null,
+        whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
+}
+const oh1Shelf = (top, bottom) => `shelf-${top.join('.')}-${bottom.join('.')}`;
+const oh1Row = (things, at) => { const row = ['x', 'x', 'x']; things.forEach((t, i) => { row[at + i] = t; }); return row; };
+const oh1Over = (a, b, c) => oh1Shelf(oh1Row([a], c), oh1Row([b], c));
+const oh1Side = (a, b, at = 0) => oh1Shelf(['x', 'x', 'x'], oh1Row([a, b], at));
+const oh1Three = (a, m, b) => oh1Shelf(['x', 'x', 'x'], [a, m, b]);
+const oh1At4 = (t, w, ref) => (w === 'between' ? `The ${t} is between the ${ref[0]} and the ${ref[1]}, in the middle of the two.` : `The ${t} is ${w} the ${ref[0]}, ${OH1_MEANS[w]}.`);
+const OH1_LEAVE = { above: ['below', 'below', 'between'], below: ['above', 'above', 'between'], 'next to': ['above', 'below', 'between'], between: ['next to'] };
+function oh1Word4(rng) {
+    const w = pick(rng, ['above', 'below', 'next to', 'between']);
+    const [a, b, c] = shuffle(rng, OH1_TOYS4);
+    let body;
+    let t;
+    let ref;
+    if (w === 'above' || w === 'below') {
+        body = oh1Over(a, b, pick(rng, [0, 1, 2]));
+        t = w === 'above' ? a : b;
+        ref = [w === 'above' ? b : a];
+    }
+    else if (w === 'next to' && rng() < 0.5) {
+        body = oh1Side(a, b, pick(rng, [0, 1]));
+        t = a;
+        ref = [b];
+    }
+    else if (w === 'next to') {
+        body = oh1Three(a, b, c);
+        t = pick(rng, [a, c]);
+        ref = [b];
+    }
+    else {
+        body = oh1Three(a, b, c);
+        t = b;
+        ref = [a, c];
+    }
+    const leave = pick(rng, OH1_LEAVE[w]);
+    const offered = ['above', 'below', 'next to', 'between'].filter((x) => x !== leave);
+    const whyOf = (x) => (x === 'between' ? `means ${OH1_MEANS[x]}, and the ${t} is not between two toys.` : `means ${OH1_MEANS[x]}, and the ${t} is not ${x} another toy.`);
+    return { type: 'choice', story: null, prompt: `Where is the ${t}?`, choices: shuffle(rng, offered), answer: w, aboutWords: [`word ${w} ${t}`],
+        explain: `${oh1Cap(w)}. ${oh1At4(t, w, ref)}`, visual: { kind: 'where', show: body }, explainVisual: null,
+        whyNot: Object.fromEntries(offered.filter((x) => x !== w).map((x) => [x, { name: oh1Cap(x), why: whyOf(x) }])), alsoRight: [] };
+}
+function oh1Tap4(rng) {
+    const kind = pick(rng, ['over', 'side', 'row']);
+    const [a, b, c] = shuffle(rng, OH1_TOYS4);
+    const first = rng() < 0.5;
+    let pics;
+    let prompt;
+    let said;
+    let why;
+    if (kind === 'over') {
+        pics = [oh1Over(a, b, 1), oh1Over(b, a, 1)];
+        const w = first ? 'above' : 'below';
+        prompt = `Tap the picture where the ${a} is ${w} the ${b}.`;
+        said = [`The ${a} ${w} the ${b}.`, oh1At4(a, w, [b])];
+        why = `shows the ${a} ${first ? 'below' : 'above'} the ${b}, not ${w} it.`;
+    }
+    else if (kind === 'side') {
+        pics = [oh1Side(a, b), oh1Over(a, b, 1)];
+        const w = first ? 'next to' : 'above';
+        prompt = `Tap the picture where the ${a} is ${w} the ${b}.`;
+        said = [`The ${a} ${w} the ${b}.`, oh1At4(a, w, [b])];
+        why = `shows the ${a} ${first ? 'above' : 'next to'} the ${b}, not ${w} it.`;
+    }
+    else {
+        pics = [oh1Three(b, a, c), oh1Three(a, b, c)];
+        const [m, x, y] = first ? [a, b, c] : [b, a, c];
+        prompt = `Tap the picture where the ${m} is between the ${x} and the ${y}.`;
+        said = [`The ${m} between the ${x} and the ${y}.`, oh1At4(m, 'between', [x, y])];
+        why = `shows the ${x} in the middle, not the ${m}.`;
+    }
+    const answer = `where:${pics[first ? 0 : 1]}`;
+    const wrong = `where:${pics[first ? 1 : 0]}`;
+    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [answer, wrong]), answer, aboutWords: [`tap ${kind} ${first ? 'one' : 'two'}`],
+        explain: said.join(' '), visual: null, explainVisual: null,
+        whyNot: { [wrong]: { name: 'That picture', why } }, alsoRight: [] };
+}
+function oh1What4(rng) {
+    const [a, b, s] = shuffle(rng, OH1_TOYS4);
+    const c = pick(rng, [0, 1, 2]);
+    const side = c === 0 ? 1 : c === 2 ? 1 : pick(rng, [0, 2]);
+    const low = rng() < 0.5;
+    const top = ['x', 'x', 'x'];
+    const bottom = ['x', 'x', 'x'];
+    top[c] = a;
+    bottom[c] = b;
+    if (low)
+        bottom[side] = s;
+    else
+        top[side] = s;
+    const ref = low ? b : a;
+    const near = rng() < 0.5;
+    const w = near ? 'next to' : low ? 'above' : 'below';
+    const ans = near ? s : low ? a : b;
+    const other = ans === s ? (low ? a : b) : s;
+    const otherW = other === s ? 'next to' : low ? 'above' : 'below';
+    return { type: 'choice', story: null, prompt: `What is ${w} the ${ref}?`, choices: shuffle(rng, [`where:${ans}`, `where:${other}`]), answer: `where:${ans}`, aboutWords: [`what ${w} ${ref}`],
+        explain: `The ${ans}. ${oh1At4(ans, w, [ref])}`, visual: { kind: 'where', show: oh1Shelf(top, bottom) }, explainVisual: null,
+        whyNot: { [`where:${other}`]: { name: `The ${other}`, why: `is ${otherW} the ${ref}, not ${w} it.` } }, alsoRight: [] };
+}
+const OH1_TWO_WORDS = [['above', 'below'], ['above', 'next to'], ['below', 'next to']];
+const oh1Put = (t, w, r) => (w === 'above' ? oh1Over(t, r, 1) : w === 'below' ? oh1Over(r, t, 1) : oh1Side(t, r));
+function oh1Two4(rng) {
+    const ws = pick(rng, OH1_TWO_WORDS);
+    const [t, r1, r2] = shuffle(rng, OH1_TOYS4);
+    const w = pick(rng, ws);
+    const r = pick(rng, [r1, r2]);
+    const all = [r1, r2].flatMap((rr) => ws.map((ww) => [ww, rr]));
+    const tok = (ww, rr) => `where:${oh1Put(t, ww, rr)}`;
+    const answer = tok(w, r);
+    const whyOf = (ww, rr) => (rr === r ? `is ${ww} the ${r}, not ${w} it.` : ww === w ? `is ${w} the ${rr}, not the ${r}.` : `is ${ww} the ${rr}, not ${w} the ${r}.`);
+    return { type: 'choice', story: null, prompt: `We put the ${t} ${w} the ${r}. Which picture shows it?`, choices: shuffle(rng, all.map(([ww, rr]) => tok(ww, rr))), answer, aboutWords: [`two ${t} ${w} ${r}`],
+        explain: `The ${t} ${w} the ${r}. ${oh1At4(t, w, [r])}`, visual: null, explainVisual: null,
+        whyNot: Object.fromEntries(all.filter(([ww, rr]) => tok(ww, rr) !== answer).map(([ww, rr]) => [tok(ww, rr), { name: `The ${t} ${ww} the ${rr}`, why: whyOf(ww, rr) }])), alsoRight: [] };
+}
+const OH1_YESNO4 = [['over', 'X above Y', 'X below Y'], ['over', 'Y below X', 'Y above X'], ['over', 'X above Y', 'X next to Y'], ['over', 'Y below X', 'Y next to X'],
+    ['side', 'X next to Y', 'X above Y'], ['side', 'X next to Y', 'X below Y'], ['row', 'M between A and B', 'A between M and B'], ['row', 'A next to M', 'A between M and B'], ['row', 'M between A and B', 'A next to B']];
+function oh1YesNo4(rng) {
+    const [kind, yesWords, noWords] = pick(rng, OH1_YESNO4);
+    const [p, q, r] = shuffle(rng, OH1_TOYS4);
+    const yes = rng() < 0.5;
+    const name = kind === 'row' ? { A: p, M: q, B: r } : { X: p, Y: q };
+    const body = kind === 'over' ? oh1Over(p, q, pick(rng, [0, 1, 2])) : kind === 'side' ? oh1Side(p, q, pick(rng, [0, 1])) : oh1Three(p, q, r);
+    const fill = (words) => words.replace(/\b[XYAMB]\b/g, (k) => `the ${name[k]}`);
+    const words = fill(yes ? yesWords : noWords);
+    const [, subj, pred] = /^(the [a-z]+) (.*)$/.exec(words);
+    const truth = { over: `The ${p} is above the ${q}, ${OH1_MEANS.above}.`, side: `The ${p} is next to the ${q}, ${OH1_MEANS['next to']}.`, row: `The ${q} is between the ${p} and the ${r}, in the middle of the two.` }[kind];
+    const answer = yes ? 'Yes' : 'No';
+    const wrong = yes ? 'No' : 'Yes';
+    return { type: 'choice', story: null, prompt: `Is ${subj} ${pred}?`, choices: yesNo(rng), answer, aboutWords: [`yesno ${body}`], explain: `${answer}. ${truth}`, visual: { kind: 'where', show: body }, explainVisual: null,
+        whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${subj} is not ${pred}, but it is.` : `would mean ${subj} is ${pred}, but it is not.` } }, alsoRight: [] };
+}
+const oh1Line = (rng) => { const order = shuffle(rng, OH1_ANIMALS).slice(0, 3); return { dir: pick(rng, ['r', 'l']), order }; };
+const oh1LineTok = (l) => `line-${l.dir}-${l.order.join('-')}`;
+const OH1_ENDS = { first: 'first, at the front of the line', last: 'last, at the end of the line', middle: 'in the middle of the line' };
+function oh1Who(rng) {
+    const l = oh1Line(rng);
+    const w = pick(rng, ['first', 'middle', 'last']);
+    const at = { first: 0, middle: 1, last: 2 };
+    const ans = l.order[at[w]];
+    const placeOf = (a) => ['first', 'middle', 'last'][l.order.indexOf(a)];
+    return { type: 'choice', story: null, prompt: w === 'middle' ? 'Who is in the middle of the line?' : `Who is ${w} in line?`, choices: shuffle(rng, l.order.map((a) => `where:${a}`)), answer: `where:${ans}`, aboutWords: [`who ${w}`],
+        explain: `The ${ans}. The ${ans} is ${OH1_ENDS[w]}.`, visual: { kind: 'where', show: oh1LineTok(l) }, explainVisual: null,
+        whyNot: Object.fromEntries(l.order.filter((a) => a !== ans).map((a) => [`where:${a}`, { name: `The ${a}`, why: `is ${OH1_ENDS[placeOf(a)]}.` }])), alsoRight: [] };
+}
+function oh1LineWord(rng) {
+    const l = oh1Line(rng);
+    const w = pick(rng, ['first', 'last']);
+    const t = w === 'first' ? l.order[0] : l.order[2];
+    const o = w === 'first' ? 'last' : 'first';
+    return { type: 'choice', story: null, prompt: `Where is the ${t} in the line?`, choices: shuffle(rng, ['first', 'last']), answer: w, aboutWords: [`line ${w}`],
+        explain: `${oh1Cap(w)}. The ${t} is ${OH1_ENDS[w].replace(/^[a-z]+, /, '')}.`, visual: { kind: 'where', show: oh1LineTok(l) }, explainVisual: null,
+        whyNot: { [o]: { name: oh1Cap(o), why: `means ${OH1_ENDS[o].replace(/^[a-z]+, /, '')}, and the ${t} is not there.` } }, alsoRight: [] };
+}
+const OH1_TREE = { front: 'in front of the tree', behind: 'behind the tree' };
+const oh1TreeSays = (t, p) => (p === 'front' ? `We see all of the ${t}, and it hides part of the tree.` : `The tree hides part of the ${t}.`);
+function oh1Where(rng) {
+    const t = pick(rng, OH1_ANIMALS);
+    const p = pick(rng, ['front', 'behind']);
+    const o = p === 'front' ? 'behind' : 'front';
+    return { type: 'choice', story: null, prompt: `Where is the ${t}?`, choices: shuffle(rng, [OH1_TREE.front, OH1_TREE.behind]), answer: OH1_TREE[p], aboutWords: [`tree ${p}`],
+        explain: `${oh1Cap(OH1_TREE[p])}. ${oh1TreeSays(t, p)}`, visual: { kind: 'where', show: `${t}-${p}-tree` }, explainVisual: null,
+        whyNot: { [OH1_TREE[o]]: { name: oh1Cap(OH1_TREE[o]), why: o === 'behind' ? `would mean the tree hides part of the ${t}, and it does not.` : `would mean we see all of the ${t}, and we do not.` } }, alsoRight: [] };
+}
+function oh1TreeTap(rng) {
+    const t = pick(rng, OH1_ANIMALS);
+    const p = pick(rng, ['front', 'behind']);
+    const o = p === 'front' ? 'behind' : 'front';
+    const answer = `where:${t}-${p}-tree`;
+    const wrong = `where:${t}-${o}-tree`;
+    return { type: 'choice', story: null, prompt: `Tap the picture where the ${t} is ${OH1_TREE[p]}.`, choices: shuffle(rng, [answer, wrong]), answer, aboutWords: [`treetap ${t} ${p}`],
+        explain: `The ${t} ${OH1_TREE[p]}. ${oh1TreeSays(t, p)}`, visual: null, explainVisual: null,
+        whyNot: { [wrong]: { name: `The ${t} ${OH1_TREE[o]}`, why: o === 'front' ? `shows all of the ${t}, nothing hiding it.` : 'shows the tree hiding part of it.' } }, alsoRight: [] };
+}
+function oh1YesNoLine(rng) {
+    const yes = rng() < 0.5;
+    const answer = yes ? 'Yes' : 'No';
+    const wrong = yes ? 'No' : 'Yes';
+    if (rng() < 0.5) {
+        const l = oh1Line(rng);
+        const w = pick(rng, ['first', 'last']);
+        const want = w === 'first' ? l.order[0] : l.order[2];
+        const t = yes ? want : (w === 'first' ? l.order[2] : l.order[0]);
+        const where = t === l.order[0] ? 'first' : 'last';
+        return { type: 'choice', story: null, prompt: `Is the ${t} ${w} in line?`, choices: yesNo(rng), answer, aboutWords: [`yesno ${oh1LineTok(l)}`], explain: `${answer}. The ${t} is ${OH1_ENDS[where]}.`, visual: { kind: 'where', show: oh1LineTok(l) }, explainVisual: null,
+            whyNot: { [wrong]: { name: wrong, why: yes ? `would mean the ${t} is not ${w} in line, but it is.` : `would mean the ${t} is ${w} in line, but it is ${where}.` } }, alsoRight: [] };
+    }
+    const t = pick(rng, OH1_ANIMALS);
+    const p = pick(rng, ['front', 'behind']);
+    const asked = yes ? p : (p === 'front' ? 'behind' : 'front');
+    return { type: 'choice', story: null, prompt: `Is the ${t} ${OH1_TREE[asked]}?`, choices: yesNo(rng), answer, aboutWords: [`yesno ${t}-${p}-tree`],
+        explain: `${answer}. The ${t} is ${OH1_TREE[p]}. ${oh1TreeSays(t, p)}`, visual: { kind: 'where', show: `${t}-${p}-tree` }, explainVisual: null,
+        whyNot: { [wrong]: { name: wrong, why: yes ? `would mean the ${t} is not ${OH1_TREE[p]}, but it is.` : `would mean the ${t} is ${OH1_TREE[asked]}, but it is ${OH1_TREE[p]}.` } }, alsoRight: [] };
+}
+Object.assign(GENERATORS, {
+    'p3-place-word': (rng) => oh1Word3(rng), 'p3-place-tap': (rng) => oh1Tap3(rng), 'p3-place-what': (rng) => oh1What3(rng), 'p3-place-two': (rng) => oh1Two3(rng), 'p3-place-yesno': (rng) => oh1YesNo3(rng),
+    'p4-spot-word': (rng) => oh1Word4(rng), 'p4-spot-tap': (rng) => oh1Tap4(rng), 'p4-spot-what': (rng) => oh1What4(rng), 'p4-spot-two': (rng) => oh1Two4(rng), 'p4-spot-yesno': (rng) => oh1YesNo4(rng),
+    'p4-line-who': (rng) => oh1Who(rng), 'p4-line-word': (rng) => oh1LineWord(rng), 'p4-line-where': (rng) => oh1Where(rng), 'p4-line-tap': (rng) => oh1TreeTap(rng), 'p4-line-yesno': (rng) => oh1YesNoLine(rng),
+});
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
 const CONTINENTS7 = ['Africa', 'Antarctica', 'Asia', 'Australia', 'Europe', 'North America', 'South America'];
 const WORLD_FEATURES = [['The Sahara', 'Africa', 'Desert'], ['The Nile', 'Africa', 'River'], ['The Himalayas', 'Asia', 'Mountain range'], ['The Gobi', 'Asia', 'Desert'], ['The Alps', 'Europe', 'Mountain range'], ['The Rocky Mountains', 'North America', 'Mountain range'], ['The Mississippi', 'North America', 'River'], ['The Amazon rainforest', 'South America', 'Rainforest'], ['The Andes', 'South America', 'Mountain range'], ['The Great Barrier Reef', 'Australia', 'Reef']];
@@ -60460,6 +60902,9 @@ function describeChoice(choice, q = null) {
     const stk = /^sticks:([a-z0-9-]+)$/.exec(raw);
     if (stk && OF1_PIECES[stk[1]])
         return 'the ' + OF1_PIECES[stk[1]];
+    const whr = /^where:([a-z.-]+)$/.exec(raw);
+    if (whr && oh1Scene(whr[1]))
+        return oh1Scene(whr[1]).type === 'lone' ? 'the ' + whr[1] : oh1Said(whr[1]);
     const m = /^dots:(\d+)$/.exec(raw);
     if (m)
         return `the group with ${m[1]}`;
@@ -68966,6 +69411,72 @@ const WONDER = [
         closing: 'What could you build, take apart, and build again?',
     },
     {
+        id: 'w-early-hat-on-my-head',
+        theme: 'world',
+        stage: 'early',
+        courseIds: ['very-first-steps-pk3'],
+        answerMode: 'pick',
+        prompt: 'Your hat is on your head. Is your head in your hat?',
+        options: ['Yes', 'No', 'Not sure'],
+        simple: [
+            { voice: 'A scientist says', says: 'My sock was on my foot. My foot was in my sock! Technically, I had said one thing two ways.' },
+            { voice: 'An artist says', says: 'I took off my hat and looked in. It was dark and round in there. I think only my hair sees that room.' },
+            { voice: 'A grandparent of faith says', says: 'I was in my bed, in my room, in Grandmother\'s house. I believe I was in God\'s care too, all at once.' },
+            { voice: 'A skeptic says', says: 'Grandpa\'s hat came down over my eyes. My head was in it! My cap only sat on top. It depends on the hat!' },
+        ],
+        perspectives: [
+            { voice: 'A scientist', says: 'One morning I sat on my bed and pulled on my socks, and I stopped with one sock half on. My sock was on my foot. But my foot was in my sock! I said it both ways out loud, and both ways were true. My dad was tying his shoes beside me, and I asked him which one was right. He said that I had better find out. So I went looking for more. My mitten was on my hand, and my hand was in my mitten. The pillowcase was on my pillow, and my pillow was in the pillowcase. It worked every time, and I thought that I had found a rule. Then I set my cup on the table. The cup was on the table, but the table was not in the cup! That one would not turn around. I looked at what was different. My sock went all the way around my foot, and my cup only sat on top of the table. Technically, I had found two kinds of on. One kind wraps around a thing, and that kind has an in hiding in it. The other kind only rests on top. My dad said that his shoe was the first kind, and he wiggled his foot.' },
+            { voice: 'An artist', says: 'I had a yellow rain hat, and I wore it even when the sun was out. One day I wanted to draw myself in it. I drew my face, and I drew my hat on top. Then I wondered about the part of my head that I could not draw, the part that was up in the hat. So I took my hat off and looked into it. It was dark in there, and round, like a tiny cave. It was still warm from my head. A soft band ran all the way around, and one of my hairs was stuck to it. I had worn that hat a hundred times, and I had never once looked at where my head went. Everybody else saw the yellow part. Only my head ever went to the dark part. I think a hat is two things at once. It is a thing that sits on me, for everyone to look at. And it is a little room that I am in, where nobody can look but me. I drew that room on the back of my paper. My mom asked what the dark circle was. I told her that it was where my head lives when I go out.' },
+            { voice: 'A grandparent of faith', says: 'When I stayed at my grandmother\'s house, she tucked me in at night under the quilt that her own mother had made. One night I could not sleep, and I started to count the things I was in. I was in my nightgown. I was in my bed. My bed was in the little room beside the kitchen, so I was in that too. The room was in my grandmother\'s house, and her house was in our town. I could be in five things at once, and I had not even moved! I told my grandmother when she came to hear my prayers. She listened to all five, and she nodded at each one. Then she said that there was one more, and that it was the biggest. You are in God\'s care, she said, and so is the town, and the house, and the bed with you in it. I believe that to this day. I cannot see it the way I could see my quilt. But that night it felt like one more blanket, tucked in around all the others. I was asleep before she reached the door.' },
+            { voice: 'A skeptic', says: 'My grandpa had a big brown hat that hung on a hook by the door. One day he set it on my head for fun, and it came right down over my eyes. I could not see a thing. My head was in that hat, all the way in, and nobody could have told me that it was not. Then I put on my own little cap. It sat up on top of my head, and I could see everything. My head was not in it at all. The cap was only on me. So now I had a problem. The same question had two answers, and both of them were mine. Was my head in my hat or not? I tried every hat in the house to find out. My big brother\'s cap came down to my eyebrows. My grandpa\'s wool hat for winter came down to my nose. Each one was a little more in, or a little less. I had wanted a yes or a no, and what I got was a how much. I am still not sure where on stops and in begins. It may be somewhere around my ears. My grandpa laughed, and he hung his hat back on its hook.' },
+        ],
+        closing: 'What are you on right now, and what are you in?',
+    },
+    {
+        id: 'w-early-upside-down-room',
+        theme: 'world',
+        stage: 'early',
+        courseIds: ['first-steps-pk'],
+        answerMode: 'pick',
+        prompt: 'You bend down and look between your knees. Everything looks upside down! Is the ceiling still above you?',
+        options: ['Yes', 'No', 'Not sure'],
+        simple: [
+            { voice: 'A scientist says', says: 'I looked between my knees and let go of my bear. He dropped to the same old floor. Technically, only I had turned over.' },
+            { voice: 'An artist says', says: 'Mom\'s smile looked like a frown from down there! I laughed, and her frown got bigger. I think smiles have a right way up.' },
+            { voice: 'A grandparent of faith says', says: 'I asked Grandmother, is heaven under my feet now? She laughed. I believe God is above us, below us and next to us.' },
+            { voice: 'A skeptic says', says: 'Upside down, I kept my eyes shut. My shirt slid to my chin, and my cap fell off. I still knew where down was!' },
+        ],
+        perspectives: [
+            { voice: 'A scientist', says: 'I liked to bend down and look at our kitchen between my knees. The table hung from the floor, and the floor was up where the ceiling should have been. It looked as if the whole room had turned over. I wanted to know if it really had. So I thought of a test. If the room had turned over, a thing that I let go of ought to fall the new way, toward the ceiling. My dad was drying the dishes, and I told him to watch. I held my toy bear out, and I looked between my knees, and I let go. From where I was looking, the bear seemed to fall up! But he landed on the floor with a soft bump, right where things had always landed. I tried it four more times, and he landed on the same floor every time. Then I stood up straight and dropped him once more, and it was the same. Technically, the room had not turned over at all. The floor was still below me, and the ceiling was still above me. The only thing that had turned over was my head. My dad said that the bear had been very brave, and he handed me a dish towel.' },
+            { voice: 'An artist', says: 'I found out that my room had a second room in it. All I had to do was bend down and look between my knees. The lamp grew out of the floor like a flower. My bed was stuck to the ceiling, and my slippers were stuck up there beside it. I looked for a long time. Then my mom came to the door. I knew that she was smiling, since she always smiles when she finds me that way. But from where I was, her mouth curved the wrong way. It looked just like a frown! That made me laugh, and when I laughed she smiled more, and her upside-down frown got bigger and bigger. I stood up, and it was a smile again. I bent down, and it was a frown. Her face had not changed at all. I think a smile has a right way up, the way a cup does. Turn it over, and it holds a different feeling. After that I drew my mom two ways on one paper. One way up she was happy, and the other way up she was sad. I gave it to her, and she turned it around and around.' },
+            { voice: 'A grandparent of faith', says: 'I was a girl who could not hear about a thing without trying it. So when my sister showed me how to bend down and look between my knees, I did it all over my grandmother\'s house. I did it in the kitchen, where the table seemed to hang down like a bat. I did it in the front room, where the clock sat at the bottom of the wall. Everything that had been above me looked as if it were below me. That gave me a worry. I had been told that heaven was above us, and now I did not know where above was. I stood up and asked my grandmother if heaven was under my feet now. She laughed until she had to wipe her eyes. Then she said that she did not think God stayed in one place, waiting for us to stand up straight. I believe God is above us, she said, and below us, and next to us. I have kept those words with me. When I say my prayers, I do not always look up. Some days I look down at my hands, and some days I look at whoever is next to me.' },
+            { voice: 'A skeptic', says: 'I did not trust my eyes about this one. When I looked between my knees, my eyes told me that the floor was on top. They had fooled me before, so I wanted somebody else to ask. I bent down again in my grandpa\'s front room, and this time I shut my eyes tight. Now I had nothing to look at. Could I still tell which way was down? I waited to find out. My shirt slid along my back until it bunched up at my chin. My cap dropped off my head, and I heard it land on the rug. My face felt warm and full, like a cup filling up. Every one of those was telling me the same thing. Down was still down, right where the rug was, and I was the one pointing the wrong way. My eyes had given me one answer. My shirt, my cap and my face had given me another, and that made three against one. So I went with the three. My grandpa looked over his newspaper and asked what I was doing down there. I said that I was asking my shirt a question. He said to let him know what it told me.' },
+        ],
+        closing: 'What is above your head in this room? What is below your feet?',
+    },
+    {
+        id: 'w-early-line-turned-around',
+        theme: 'world',
+        stage: 'early',
+        courseIds: ['first-steps-pk'],
+        answerMode: 'pick',
+        prompt: 'You are last in the line. Then everyone turns around, and the line goes back the other way. Are you first now?',
+        options: ['Yes', 'No', 'Not sure'],
+        simple: [
+            { voice: 'A scientist says', says: 'My wooden horse was first. I turned each animal around, right where it stood. Now the cow was first! Technically, nobody had changed places.' },
+            { voice: 'An artist says', says: 'I pressed my painted hand along a paper. The first hand came out dark, the last one pale. I think the row remembers.' },
+            { voice: 'A grandparent of faith says', says: 'Walking home, I was first in our line! Grandmother called each turn from behind me. I believe God leads me so.' },
+            { voice: 'A skeptic says', says: 'I was last behind Grandpa, so I turned around alone. Was I first? No! I was only walking away. Everyone has to turn.' },
+        ],
+        perspectives: [
+            { voice: 'A scientist', says: 'I took my wooden animals down from their shelf and stood them in a line on the floor of my room, with their noses pointing at the door. The horse was first, at the front. Behind him came the pig, the sheep and the duck, and the cow was last, at the end. One day I wondered what made the horse first. Was it the horse, or was it the spot where he stood? I thought of a way to find out. I turned every animal around, right where it stood, so that all their noses pointed at the window. I did not slide one of them along the floor. Then I looked at my line. The cow was at the front now, with nobody ahead of her. The horse was at the end! He was on the very same spot as before, and he had gone from first to last. I turned them all back, and he was first again. Technically, first was not a place on my floor, and it was not the horse either. It was the end of the line that the noses pointed to. My dad came in to say good night. I asked him to mind the cow, since she had just been first for the first time.' },
+            { voice: 'An artist', says: 'My mom rolled a long paper out across the kitchen floor and poured blue paint in a dish. I pressed my hand in the paint one time. Then I pressed it on the paper, again and again, in a line all the way along. When I stood back, I had a row of blue hands. The one at the near end was dark and wet. The next was a little lighter. Each hand had less paint than the hand before it, and the one at the far end was so pale that I could count its lines. My mom walked around to the other side of the paper and asked which hand was first. From her side, the pale one was at the front. I said that it could not be first, since I had made it last! We turned the paper all the way around, and the dark hand was still the first one I had made. I think there are two kinds of first. One kind is where a thing is standing, and that kind can change when a line turns around. The other kind is when a thing happened, and that kind stays put. My row of hands kept both kinds, and I could see which was which.' },
+            { voice: 'A grandparent of faith', says: 'The path from my grandmother\'s house to our church went through the meadow, and in summer the grass grew so tall beside it that we walked one behind another. My grandmother went first, with her hat on. My sister went next, close behind her. I was the smallest, so I came last, and all I had to do was follow the back of my sister\'s dress. After church we turned around to go home, and the line turned around with us. Now I was at the front, with my sister behind me and my grandmother behind her. Nobody was ahead of me. There was only grass, and a path that split in two a little way on. I stopped where I was. I had walked that way every Sunday, and I did not know it at all! I had only known my sister\'s dress. Then my grandmother called from the back of the line. Go on, she said, I can see you, and I will tell you the turns. So I led us home with her voice at my back. I believe I have been led that way ever since. I am often put at the front, where I cannot see anyone ahead of me. But when I listen, I am told the turns.' },
+            { voice: 'A skeptic', says: 'My grandpa, my big brother and I walked out to the back fence one evening, one behind another on the narrow path. I was last, and I did not like last. I had heard that when a line turns around, the last one gets to be first. So I thought that I would turn around early and be first right away. I turned around all by myself. Was I first in line now? I looked, and there was nobody behind me. My grandpa and my brother were still walking toward the fence, and I was walking toward the house. I was not first in our line. I was not even in it! I was only a boy walking the wrong way. So I hurried back and got in at the end. At the fence, my grandpa said that it was time to head in, and all three of us turned around together. Now I was at the front, and they both came along behind me. It had worked this time. Turning around had not made me first. All of us turning around had done it. I thought about my line of one on the way in. I could not decide if I had been first in it or last. Maybe I had been both.' },
+        ],
+        closing: 'If you were first in line, where would you lead everyone?',
+    },
+    {
         id: 'w-growing-left-it-at-home',
         theme: 'failure',
         stage: 'growing',
@@ -73701,6 +74212,7 @@ const PREK_TAUGHT = [
             { framework: 'CCSS', code: 'ELOF.P-PMP.3', text: 'Demonstrates increasing control, strength, and coordination of small muscles.', moduleIds: ['first-marks', 'three-dots'] },
             { framework: 'TEKS', code: 'PK3.V.B.1', text: 'Child recognizes two-dimensional shapes including circles, squares, rectangles, and triangles regardless of size and orientation.', moduleIds: ['triangles-too', 'rectangles-too'] },
             { framework: 'TEKS', code: 'PK3.V.B.3', text: 'Child creates shapes including circles, squares, rectangles, and triangles using materials and/or manipulatives with support.', moduleIds: ['make-a-shape'] },
+            { framework: 'TEKS', code: 'PK3.V.B.4', text: 'Child uses positional words including in, on, and under with support.', moduleIds: ['in-on-under'] },
             { framework: 'TEKS', code: 'PK3.V.C.1', text: 'Child explores the heights or lengths of people or objects and uses language including bigger, smaller, longer, shorter, or taller with support.', moduleIds: ['big-and-small'] },
             { framework: 'TEKS', code: 'PK3.I.C.1', text: 'Child begins to use effective verbal and nonverbal communication skills, home language, assistive communication, or other preferred methods to develop positive relationships with adults and peers.', moduleIds: ['please-and-thank-you', 'talk-with-a-friend'] },
             { framework: 'TEKS', code: 'PK3.I.A.1', text: 'Child is building awareness of where own body is in space and an understanding of personal boundaries.', moduleIds: ['talk-with-a-friend', 'my-body-my-space'] },
@@ -73730,6 +74242,7 @@ const PREK_TAUGHT = [
             { framework: 'CCSS', code: 'ELOF.P-SE.7', text: 'Expresses care and concern toward others.', moduleIds: ['help-a-friend'] },
             { framework: 'CCSS', code: 'ELOF.P-SE.8', text: 'Manages emotions with increasing independence.', moduleIds: ['four-feelings'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.9', text: 'Identifies, describes, compares, and composes shapes.', moduleIds: ['triangles-too', 'rectangles-too', 'make-a-shape'] },
+            { framework: 'CCSS', code: 'ELOF.P-MATH.10', text: 'Explores the positions of objects in space.', moduleIds: ['in-on-under'] },
             { framework: 'TEKS', code: 'PK3.VI.B.1', text: 'Child explores observable properties of objects and materials using senses.', moduleIds: ['red-and-blue', 'yellow-and-green', 'big-and-little'] },
             { framework: 'TEKS', code: 'PK3.I.A.4', text: 'Child shows initiative in trying new activities but may not persist when obstacles or challenges arise.', moduleIds: ['try-again'] },
             { framework: 'TEKS', code: 'PK3.I.B.3.a', text: 'Child focuses attention on one task at a time but may not stay with it to completion.', moduleIds: ['one-thing-at-a-time'] },
@@ -73839,6 +74352,7 @@ const PREK_TAUGHT = [
             { framework: 'TEKS', code: 'PK4.V.A.7', text: 'Child uses objects to represent how sets up to 10 can be composed and decomposed in at least two different compositions.', moduleIds: ['ways-to-make'] },
             { framework: 'TEKS', code: 'PK4.V.B.1', text: 'Child names two-dimensional shapes including circles, squares, rectangles, triangles, ovals, and rhombi regardless of size and orientation.', moduleIds: ['match-the-shapes', 'draw-the-shapes', 'any-size-any-turn'] },
             { framework: 'TEKS', code: 'PK4.V.B.3', text: 'Child creates shapes including circles, squares, rectangles, triangles, ovals, and rhombi using materials and/or manipulatives.', moduleIds: ['build-a-shape'] },
+            { framework: 'TEKS', code: 'PK4.V.B.4', text: 'Child uses positional words including first, last, above, below, front, behind, next to, and between.', moduleIds: ['above-below-between', 'first-and-last'] },
             { framework: 'TEKS', code: 'PK4.V.B.2', text: 'Child recognizes three-dimensional shapes including spheres, cubes, cylinders, and cones.', moduleIds: ['match-the-solids'] },
             { framework: 'TEKS', code: 'PK4.V.C.1', text: 'Child recognizes and compares the attributes of heights or lengths of people or objects using language including longer, shorter, taller, higher, lower or same.', moduleIds: ['bigger-and-smaller'] },
             { framework: 'TEKS', code: 'PK4.V.D.1', text: 'Child sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different.', moduleIds: ['colours', 'same-and-different', 'match-the-vehicles', 'match-the-things', 'match-the-water-animals', 'match-the-land-animals', 'match-the-shapes', 'match-the-solids'] },
@@ -73850,6 +74364,7 @@ const PREK_TAUGHT = [
             { framework: 'CCSS', code: 'ELOF.P-MATH.7', text: 'Understands simple patterns.', moduleIds: ['patterns'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.8', text: 'Measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.', moduleIds: ['same-and-different', 'match-the-water-animals', 'bigger-and-smaller', 'big-bigger-biggest'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.9', text: 'Identifies, describes, compares, and composes shapes.', moduleIds: ['match-the-shapes', 'match-the-solids', 'draw-the-shapes', 'any-size-any-turn', 'build-a-shape'] },
+            { framework: 'CCSS', code: 'ELOF.P-MATH.10', text: 'Explores the positions of objects in space.', moduleIds: ['above-below-between', 'first-and-last'] },
             { framework: 'TEKS', code: 'PK4.IX.B.2', text: 'Child demonstrates control, coordination and increasing precision when completing tasks that require eye-hand coordination.', moduleIds: ['first-strokes', 'connect-the-dots', 'draw-the-shapes', 'first-letter-tracing', 'more-big-letters', 'trace-straight-letters'] },
             { framework: 'CCSS', code: 'ELOF.P-PMP.3', text: 'Demonstrates increasing control, strength, and coordination of small muscles.', moduleIds: ['first-strokes', 'connect-the-dots', 'draw-the-shapes', 'first-letter-tracing', 'more-big-letters', 'trace-straight-letters'] },
             { framework: 'TEKS', code: 'PK4.II.D.1', text: 'Child understands (receptive) and uses (expressive) a growing variety of words to label, describe and make connections among objects, people, places, actions, and events.', moduleIds: ['colours', 'big-bigger-biggest', 'which-came-first', 'which-came-second', 'words-go-together', 'helpers-all-around', 'opposites-and-same', 'things-we-do'] },
@@ -85576,6 +86091,94 @@ STORIES['build-a-shape'] = {
         '[slowly, warmly] The pieces we pick, and how we put them, make the shape.',
     ],
 };
+STORIES['in-on-under'] = {
+    about: 'a soft new bed the cat will not sleep on, a big empty box she likes better, and the place a boy finds for the bed',
+    more: [{ serial: 'S4398', after: 2, alt: 'The orange cat curled up in the big box, the boy pointing at her, the cat bed empty on the rug' }, { serial: 'S4399', after: 4, alt: 'The cat bed on the little table and the orange cat lying under the table, the boy bending down to look at her' }, { serial: 'S4400', after: 6, alt: 'The boy pointing at the empty box, his dad sitting on the rug beside him' }, { serial: 'S4401', after: 8, alt: 'The orange cat curled up on her bed inside the big box, the boy and his dad smiling down at her' }],
+    title: 'A bed for Ginger', art: 'S4397', cast: [],
+    alt: 'A small boy patting a soft round cat bed on a rug, his dad setting down a big empty box, an orange cat watching',
+    words: [
+        'Dad carried in a big box. Inside was a soft new bed for Ginger the cat, and Bashir set it on the rug.',
+        'Ginger sniffed the bed once and walked away. She hopped into the empty box and curled up, thump.',
+        'She is in the box, said Bashir, not on her bed!',
+        'Bashir had an idea. He put her bed on the little table and patted it.',
+        'Ginger came, but she did not hop up. Now she is under the table! said Bashir.',
+        'Dad sat down beside him on the rug and looked at the box, the table and the cat. Where does Ginger like to be? he asked.',
+        'Bashir looked at the empty box. In the box! he said.',
+        'He lifted the bed off the table and pushed it down into the box. Ginger crept out and climbed in, purr, purr.',
+        'She is on her bed, said Bashir, and her bed is in the box!',
+        'In, on and under tell us where things are.',
+    ],
+    audio: [
+        '[warmly] Dad carried in a big box. [playful] Inside was a soft new bed for Ginger the cat, and Bashir set it on the rug.',
+        '[calmly] Ginger sniffed the bed once and walked away. [lively] She hopped into the empty box and curled up, thump.',
+        '[in a small, bright voice, surprised] She is in the box, said Bashir, not on her bed!',
+        '[thoughtful] Bashir had an idea. [calmly] He put her bed on the little table and patted it.',
+        '[slowly] Ginger came, but she did not hop up. [in a small, bright voice, puzzled] Now she is under the table! said Bashir.',
+        '[pause] [calmly] Dad sat down beside him on the rug and looked at the box, the table and the cat. [in a low, easy voice, curious] Where does Ginger like to be? he asked.',
+        '[slowly] Bashir looked at the empty box. [in a small, bright voice, delighted] In the box! he said.',
+        '[cheerful] He lifted the bed off the table and pushed it down into the box. [a cat purring] [softly] Ginger crept out and climbed in, purr, purr.',
+        '[in a small, bright voice, proudly] She is on her bed, said Bashir, and her bed is in the box!',
+        '[slowly, warmly] In, on and under tell us where things are.',
+    ],
+};
+STORIES['above-below-between'] = {
+    about: 'story time on the couch, a girl who wants to sit next to Grandma and next to Grandpa at once, and the one spot that is next to both',
+    more: [{ serial: 'S4403', after: 2, alt: 'The girl sitting next to her grandpa and leaning to see the book, her grandma on his other side' }, { serial: 'S4404', after: 5, alt: 'The girl standing on the rug and pointing at the middle of the couch, where her grandma and her grandpa sit close together' }, { serial: 'S4405', after: 6, alt: 'The girl sitting between her grandma and her grandpa on the couch, all three smiling' }, { serial: 'S4406', after: 7, alt: 'The girl between her grandma and her grandpa, her toy owl on the back of the couch above her head and her dog on the rug below her feet' }],
+    title: 'Next to both', art: 'S4402', cast: [],
+    alt: 'A grandma and a grandpa side by side on a couch with a picture book, a small girl coming with her toy owl and her dog',
+    words: [
+        'It was story time on the big couch. Grandma held the book, and Grandpa did all the animal voices. Daniela came with Owl under her arm, and Scout the dog came too.',
+        'Daniela sat down next to Grandma, side by side. But now Grandpa was all the way on the other side of Grandma!',
+        'So she hopped down and sat next to Grandpa. Now Grandma and her book were too far away.',
+        'Daniela frowned. I want to sit next to both of you, she said, and there is only one of me!',
+        'Is there a spot that is next to Grandma and next to me? asked Grandpa.',
+        'Daniela looked at the two of them, sitting close together. Then she pointed. Between you! she said.',
+        'Grandma and Grandpa scooted apart, and Daniela wiggled in between them. Now she was next to both at once!',
+        'Grandpa sat Owl on the back of the couch, and Scout flopped down on the rug. Owl is above me, said Daniela, and Scout is below me!',
+        'Grandma opened the book, and everybody could see.',
+        'Above, below, next to and between tell us where things are.',
+    ],
+    audio: [
+        '[warmly] It was story time on the big couch. [calmly] Grandma held the book, and Grandpa did all the animal voices. [playful] Daniela came with Owl under her arm, and Scout the dog came too.',
+        '[calmly] Daniela sat down next to Grandma, side by side. [surprised] But now Grandpa was all the way on the other side of Grandma!',
+        '[lively] So she hopped down and sat next to Grandpa. [slowly] Now Grandma and her book were too far away.',
+        '[softly] Daniela frowned. [in a clear, piping voice, upset] I want to sit next to both of you, she said, and there is only one of me!',
+        '[in a deep, rumbly voice, kindly] Is there a spot that is next to Grandma and next to me? asked Grandpa.',
+        '[pause] [thoughtful] Daniela looked at the two of them, sitting close together. [slowly] Then she pointed. [in a clear, piping voice, delighted] Between you! she said.',
+        '[cheerful] Grandma and Grandpa scooted apart, and Daniela wiggled in between them. [warmly] Now she was next to both at once!',
+        '[playful] Grandpa sat Owl on the back of the couch, and Scout flopped down on the rug. [in a clear, piping voice, proudly] Owl is above me, said Daniela, and Scout is below me!',
+        '[warmly] Grandma opened the book, and everybody could see.',
+        '[slowly, warmly] Above, below, next to and between tell us where things are.',
+    ],
+};
+STORIES['first-and-last'] = {
+    about: 'a parade of toys with the tallest one first, a picture with nobody in it but a giraffe, and a little mouse who trades places',
+    more: [{ serial: 'S4408', after: 3, alt: 'The line of toys seen from the front, the tall giraffe in front and only the tips of the bear\'s ears showing behind it, the boy crouching beside his mom' }, { serial: 'S4409', after: 4, alt: 'The boy standing the little mouse up as tall as he can at the end of the line, the giraffe still much taller at the front' }, { serial: 'S4410', after: 6, alt: 'The boy setting the little mouse down at the front of the line, the bear in the middle and the giraffe now at the end' }, { serial: 'S4411', after: 7, alt: 'The line of toys seen from the front, the little mouse in front, the bear behind it and the giraffe behind the bear, every face showing, the boy cheering' }],
+    title: 'The toy parade', art: 'S4407', cast: [],
+    alt: 'A small boy lining up three soft toys on a rug, a tall giraffe at the front, a bear, and a little mouse at the end, his mom kneeling at the front with a camera',
+    words: [
+        'Bilal lined up his toys for a parade across the rug. Giraffe stood at the front, then came Bear, and little Mouse stood at the end. Giraffe is first, said Bilal, and Mouse is last!',
+        'Mom knelt down at the front of the line with her camera. Click!',
+        'She showed Bilal the picture, and he looked and looked. Where is Mouse? he asked.',
+        'Bilal crouched down at the front, right where Mom had been. All he could see was Giraffe. Mouse is behind Giraffe! he said.',
+        'So he went back and stood Mouse up as tall as he could. But Mouse was still little, and Giraffe was still tall.',
+        'Who should go first? asked Mom. Bilal looked down at the toy in his hand. Mouse! he said.',
+        'He carried Mouse to the front of the line and moved Giraffe to the end. Now Mouse is first, said Bilal, and Giraffe is last!',
+        'Click! went the camera again. Look, said Bilal, Mouse is in front, Bear and Giraffe are behind him, and I can see everybody!',
+        'First is at the front of the line, and last is at the end.',
+    ],
+    audio: [
+        '[warmly] Bilal lined up his toys for a parade across the rug. [calmly] Giraffe stood at the front, then came Bear, and little Mouse stood at the end. [in a bright, bouncy voice, proudly] Giraffe is first, said Bilal, and Mouse is last!',
+        '[calmly] Mom knelt down at the front of the line with her camera. [a camera clicking] Click!',
+        '[calmly] She showed Bilal the picture, and he looked and looked. [in a bright, bouncy voice, puzzled] Where is Mouse? he asked.',
+        '[slowly] Bilal crouched down at the front, right where Mom had been. [softly] All he could see was Giraffe. [in a bright, bouncy voice, surprised] Mouse is behind Giraffe! he said.',
+        '[thoughtful] So he went back and stood Mouse up as tall as he could. [slowly] But Mouse was still little, and Giraffe was still tall.',
+        '[pause] [in a soft, smiling voice, curious] Who should go first? asked Mom. [calmly] Bilal looked down at the toy in his hand. [in a bright, bouncy voice, delighted] Mouse! he said.',
+        '[cheerful] He carried Mouse to the front of the line and moved Giraffe to the end. [in a bright, bouncy voice, proudly] Now Mouse is first, said Bilal, and Giraffe is last!',
+        '[lively] Click! went the camera again. [in a bright, bouncy voice, delighted] Look, said Bilal, Mouse is in front, Bear and Giraffe are behind him, and I can see everybody!',
+        '[slowly, warmly] First is at the front of the line, and last is at the end.',
+    ],
+};
 const COURSE_STORIES = {
     'very-first-steps-pk3': { title: 'The mixed-up picnic', about: 'three friends sort a mixed-up picnic basket by color, size and how many, and ask for the last cookie kindly', art: 'CS613', alt: 'Three small children and their teacher on a red picnic blanket in a park, with a big basket, cups and bowls around them', cast: ['Chloe', 'Mike', 'Frederick'], words: ['Chloe, Mike and Frederick were going on a picnic in the park with their teacher, Miss Hazel. Chloe carried the blanket, and it was red, red like a strawberry. Mike carried the big basket with both arms. Frederick carried nothing at all, because he was busy watching a bug.', 'They spread the red blanket on the grass and opened the basket. Oh no! Everything was mixed up. Cups and bowls and napkins and socks were all tumbled together. Socks? said Mike. Who packs socks for a picnic?', 'Those are my rain socks, in case it rains, said Chloe with a laugh. She pulled out two. They did not match! One was blue with stars, and one was green with stripes. She dug again, down to the bottom of the basket, and found the other blue sock with stars. Now they matched.', 'Next came the cups, two red and two blue. Chloe put the red cups on one side and the blue cups on the other. Mike frowned. How do you know which is which? Chloe held one up and looked at it closely, the way she always did. Look at the color, she said. Red is red, and blue is blue.', 'Then the bowls came out, a big bowl, a middle-size bowl and a little bowl. Frederick lined them up from the biggest to the littlest. The cookies go in the big bowl, he said, because there are lots of cookies. And the crackers go in the little bowl.', 'Mike counted the crackers, one, two, and there were just two. And how many cookies are in the big bowl? he asked. Let\'s count them, said Miss Hazel. So they counted together, one, two, three, four. Four cookies are more than two crackers! said Mike. And two crackers are fewer than four cookies, said Chloe.', 'Chloe took a napkin and a crayon from the basket and made three dots. She joined them, one, two, three, and back to one. A triangle! Frederick folded his bread corner to corner, and now his sandwich was almost a triangle too.', 'At the end there was one cookie left. Mike reached for it, then stopped and looked at his friends. May I have the last cookie, please? Chloe nodded, and Frederick nodded too. Thank you, said Mike. Then he gave it to Frederick, who had been too busy with his bug to eat even one.', 'Look closely at color, shape and size, and count to find how many. Kind words make sharing easy.'], more: [{ serial: 'CS614', after: 1, alt: 'Socks, cups, bowls and napkins tumbled together in an open picnic basket' }, { serial: 'CS615', after: 3, alt: 'A small girl holding up a red cup beside one red cup and two blue cups on a red blanket' }, { serial: 'CS616', after: 4, alt: 'A big bowl, a middle-size bowl and a little bowl, all empty, lined up on a red picnic blanket' }, { serial: 'CS617', after: 6, alt: 'A napkin with a crayon triangle beside a sandwich folded into almost a triangle' }, { serial: 'CS618', after: 7, alt: 'A small boy giving the last cookie to a friend on a red picnic blanket' }] },
     'listen-and-point-pk3': { title: 'The ball that rolled away', about: 'a red ball lost in the park, and the shapes, sounds and letters that helped Mike find it', art: 'CS619', alt: 'A small boy holding a red ball at the top of a grassy hill in a park, a woman in a red coat beside him', cast: ['Mike', 'Georgette'], words: ['Mike was three, and his favorite thing was his red ball, round all over. One windy morning he took it to the park with Georgette, who wore her red coat.', 'At the top of a grassy hill, Mike set the ball down so Georgette could tie his shoe. When he looked up, the ball was gone! He looked under the bench and behind the big tree, but he could not find his ball anywhere.', 'Mike\'s lip began to shake, and Georgette knelt down beside him. Let\'s think, she said. Your ball is round all over, with no corners at all. What do round things do?', 'They roll! said Mike. Yes, said Georgette, round things like your ball roll, but things with corners, like the bench, do not. And on a hill, a ball rolls down. Mike looked down the long slope of grass to the pond at the bottom. It must have rolled all the way down there!', 'So down the hill they went, and Mike listened as they walked. Buzz! A bee was busy on a yellow flower. Quack! Ducks paddled on the pond below. You can hear who is near before you see them, said Georgette.', 'At the bottom stood a sign with big letters and an arrow. Mike could not read it yet, but he found a letter he knew. B, with two round bumps on one side! B, like ball! There was an A too, with two slanted sides that met at the top, and a bar across. That sign says boats, said Georgette, and the arrow points to the water. Boat starts with B, she said, and arrow starts with A.', 'Mike looked out at the pond. Lily pads floated on the water, green and green and green, and one round thing was red. Which one is different? asked Georgette. Mike saw it at once, the red one, his ball!', 'But the ball was out of reach, and something was sitting on top of it. Ribbit! A little green frog! Mike laughed so hard that the frog jumped off with a splash. The splash and the wind pushed the ball to the edge. Mike waited on the grass while Georgette scooped it out.', 'Before they went home, Georgette played a game on the grass by the pond. She said a word, and Mike found the real thing. Cloud! Mike pointed up at a puffy white cloud in the sky. Fish! Holding Georgette\'s hand, he pointed down at an orange fish swimming in the water. Ball! He held his ball up high and hugged it.', 'Listen closely and look closely. Sounds, shapes and letters are clues all around you.'], more: [{ serial: 'CS620', after: 3, alt: 'A grassy slope running down to a pond, a small boy pointing down the hill' }, { serial: 'CS621', after: 4, alt: 'A bee on a yellow flower, with ducks paddling on a pond below' }, { serial: 'CS622', after: 6, alt: 'A red ball floating among green lily pads on a pond' }, { serial: 'CS623', after: 7, alt: 'A little green frog sitting on a red ball floating on a pond' }, { serial: 'CS624', after: 8, alt: 'A small boy pointing up at a puffy white cloud, a woman in a red coat beside him by a pond' }] },
@@ -89193,6 +89796,9 @@ const COLOR_PAGES = {
     'ways-to-make': ['D358', 'Two big dominoes lying side by side on a table, one with five dots on one half and one dot on the other half, and one with three dots on each half, above a paper caterpillar made of six big paper circles in a row, with a glue stick lying beside it'],
     'make-a-shape': ['D359', 'Four big craft sticks laid as a square on a table, beside a thick loop of chunky yarn shaped like a circle and a ball of play dough'],
     'build-a-shape': ['D360', 'Three big craft sticks laid as a triangle and four big craft sticks laid as a leaning rhombus on a rug, beside a loop of yarn stretched long into an oval and two straws'],
+    'in-on-under': ['D361', 'A big ball inside an open cardboard box with its flaps up, a teddy bear sitting on a little bed, and a cat sitting on the floor under a small table'],
+    'above-below-between': ['D362', 'A low toy shelf with two shelves, a teddy bear on the top shelf just above a ball on the bottom shelf, and a block between a cup and the ball on the bottom shelf'],
+    'first-and-last': ['D363', 'A duck, a dog and a pig walking in a line along a path toward a small pond, beside a big tree'],
 };
 STORIES["red-and-blue"].audio = ["[cheerful] Mia had a bucket of red balls, red like a strawberry. [playful] Sam had a bucket of blue balls, blue like the sky.", "[excited] They tipped both buckets out on the grass, and the balls rolled together into one jumble.", "[warmly] Time to tidy up, said Mia's mom. [puzzled] Mia looked at the jumble and scratched her head. Which balls are mine? she asked.", "[thoughtful] She picked up one ball and felt it, and then another. [slowly] They were the same size and the same shape, and they felt the same.", "[gently] Colors help us tell things apart, said Mia's mom. [curious] Mia looked again, [delighted] and she grinned. Mine are the red ones! she said.", "[proud] Mia put the red ones together in her bucket, and Sam put the blue ones together in his.", "[slowly, warmly] Red and blue are colors. Colors help us tell things apart and sort them into groups."];
 STORIES["find-the-match"].audio = ["[excited] Snow! Leo wanted to go out, so he needed his mittens. [curious] He found one, and it was red.", "[worried] One mitten, but two hands, so one hand would be cold. [whispering] Where was the other one?", "[rushed] Leo tipped the basket over, and out came mittens and gloves of every kind. [amazed] Blue ones, black ones and striped ones.", "[thoughtful] He held up a blue mitten, the same shape as his, but not the same color. [curious] Then he found a red glove with fingers. [disappointed] Same color, but not the same shape!", "[gasps] At last he saw it, a red mitten, just like the first. He put them side by side, the same shape and the same color. [delighted] A match!", "[happy] Two red mittens meant two warm hands, and Leo ran out to play in the snow with Dad.", "[slowly, warmly] The same means just alike, the same shape and the same color."];
@@ -89633,7 +90239,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-09 07:36 PM CST';
+const BUILD_STAMP = '2026-12-13 07:39 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -92597,6 +93203,214 @@ function OF1_Sticks({ show, size = 110, tile = false, paper = false }) {
                     [26, 40, 54, 68, 82, 96].map((x) => react_1.default.createElement("path", { key: x, d: `M${x} ${y + 3} L${x + 5} ${y - 3}`, stroke: "#FFFFFF", strokeWidth: "2.5", strokeLinecap: "round" }))))));
     return (react_1.default.createElement("svg", { viewBox: "0 0 120 100", width: Math.round(size * 1.2), height: size, role: "img", "aria-label": of1Said(show), "data-sticks": show, style: { display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto', overflow: 'visible' } }, body));
 }
+const OH1_INK = '#2E2218';
+const OH1_RIM = '#F4EAD8';
+const OH1_COLORS = { ball: '#E0453A', teddy: '#B07A45', tan: '#EED3AC', cat: '#F2A541', cup: '#4F8FD6', block: '#F4C430', blockTop: '#FFE48A', blockSide: '#D29E12',
+    box: '#D4A064', boxDark: '#8A5A2E', boxTop: '#E8BE84', wood: '#B5763C', woodLight: '#F3DFBC', blanket: '#7FB3E6', pillow: '#FFFFFF', spoon: '#C3CAD2',
+    duck: '#FFFFFF', orange: '#F28C28', dog: '#A8743F', dogDark: '#6B4423', pig: '#F5A9BC', pigDark: '#D9738F', wool: '#FFFFFF', sheepFace: '#4A4A4A', pond: '#4FA3D9', leaf: '#5BAA4E', trunk: '#8B5A2B' };
+function oh1Thing(name, cx, by, s, e, key) {
+    const k = OH1_COLORS;
+    const w = 2.4;
+    const st = { stroke: e, strokeWidth: w, strokeLinejoin: 'round' };
+    const dot = (x, y, r = 1.4) => react_1.default.createElement("circle", { cx: x, cy: y, r: r * s, fill: OH1_INK });
+    if (name === 'ball') {
+        const r = 13 * s;
+        const cy = by - r;
+        return react_1.default.createElement("g", { key: key },
+            react_1.default.createElement("circle", { cx: cx, cy: cy, r: r, fill: k.ball, ...st }),
+            react_1.default.createElement("path", { d: `M${cx - r * 0.95} ${cy - r * 0.15} Q ${cx} ${cy + r * 0.55} ${cx + r * 0.95} ${cy - r * 0.15}`, stroke: "#FFFFFF", strokeWidth: 3 * s, fill: "none" }),
+            react_1.default.createElement("circle", { cx: cx - r * 0.38, cy: cy - r * 0.45, r: r * 0.16, fill: "#FFFFFF", opacity: "0.8" }));
+    }
+    if (name === 'teddy')
+        return react_1.default.createElement("g", { key: key },
+            [-1, 1].map((d) => react_1.default.createElement("circle", { key: d, cx: cx + d * 7 * s, cy: by - 29 * s, r: 3.6 * s, fill: k.teddy, ...st })),
+            react_1.default.createElement("ellipse", { cx: cx, cy: by - 9.5 * s, rx: 10.5 * s, ry: 9.5 * s, fill: k.teddy, ...st }),
+            [-1, 1].map((d) => react_1.default.createElement("ellipse", { key: 'f' + d, cx: cx + d * 6.5 * s, cy: by - 2.6 * s, rx: 3.8 * s, ry: 2.6 * s, fill: k.tan, ...st })),
+            react_1.default.createElement("circle", { cx: cx, cy: by - 23 * s, r: 8.5 * s, fill: k.teddy, ...st }),
+            react_1.default.createElement("ellipse", { cx: cx, cy: by - 20.5 * s, rx: 3.8 * s, ry: 3 * s, fill: k.tan }),
+            dot(cx - 3.2 * s, by - 25 * s),
+            dot(cx + 3.2 * s, by - 25 * s),
+            dot(cx, by - 21.5 * s, 1.2));
+    if (name === 'cat')
+        return react_1.default.createElement("g", { key: key },
+            react_1.default.createElement("path", { d: `M${cx + 7 * s} ${by - 4 * s} C ${cx + 18 * s} ${by - 4 * s}, ${cx + 17 * s} ${by - 18 * s}, ${cx + 13 * s} ${by - 21 * s}`, stroke: e, strokeWidth: 6.4 * s + w, strokeLinecap: "round", fill: "none" }),
+            react_1.default.createElement("path", { d: `M${cx + 7 * s} ${by - 4 * s} C ${cx + 18 * s} ${by - 4 * s}, ${cx + 17 * s} ${by - 18 * s}, ${cx + 13 * s} ${by - 21 * s}`, stroke: k.cat, strokeWidth: 6.4 * s - w, strokeLinecap: "round", fill: "none" }),
+            react_1.default.createElement("ellipse", { cx: cx, cy: by - 9.5 * s, rx: 9.5 * s, ry: 9.5 * s, fill: k.cat, ...st }),
+            [-1, 1].map((d) => react_1.default.createElement("path", { key: d, d: `M${cx + d * 7.8 * s} ${by - 25 * s} L${cx + d * 7 * s} ${by - 33.5 * s} L${cx + d * 1.5 * s} ${by - 29 * s} Z`, fill: k.cat, ...st })),
+            react_1.default.createElement("circle", { cx: cx, cy: by - 23.5 * s, r: 8.2 * s, fill: k.cat, ...st }),
+            dot(cx - 3 * s, by - 25 * s),
+            dot(cx + 3 * s, by - 25 * s),
+            react_1.default.createElement("path", { d: `M${cx - 1.4 * s} ${by - 21.6 * s} L${cx + 1.4 * s} ${by - 21.6 * s} L${cx} ${by - 20.2 * s} Z`, fill: k.pigDark }));
+    if (name === 'cup' || name === 'spoon-cup') {
+        const x0 = cx - 11 * s;
+        const x1 = cx + 8 * s;
+        const top = by - 24 * s;
+        return react_1.default.createElement("g", { key: key },
+            name === 'spoon-cup' ? react_1.default.createElement("g", null,
+                react_1.default.createElement("path", { d: `M${cx - 2 * s} ${by - 10 * s} L${cx - 12 * s} ${by - 36 * s}`, stroke: e, strokeWidth: 4.6 * s + w, strokeLinecap: "round" }),
+                react_1.default.createElement("path", { d: `M${cx - 2 * s} ${by - 10 * s} L${cx - 12 * s} ${by - 36 * s}`, stroke: k.spoon, strokeWidth: 4.6 * s - w, strokeLinecap: "round" })) : null,
+            react_1.default.createElement("path", { d: `M${x1} ${top + 6 * s} C ${x1 + 10 * s} ${top + 4 * s}, ${x1 + 10 * s} ${top + 18 * s}, ${x1} ${top + 17 * s}`, stroke: e, strokeWidth: 4.4 * s + w, fill: "none" }),
+            react_1.default.createElement("path", { d: `M${x1} ${top + 6 * s} C ${x1 + 10 * s} ${top + 4 * s}, ${x1 + 10 * s} ${top + 18 * s}, ${x1} ${top + 17 * s}`, stroke: k.cup, strokeWidth: 4.4 * s - w, fill: "none" }),
+            react_1.default.createElement("path", { d: `M${x0} ${top} L${x1} ${top} L${x1 - 1 * s} ${by - 3 * s} Q ${x1 - 1.5 * s} ${by} ${x1 - 4 * s} ${by} L${x0 + 4 * s} ${by} Q ${x0 + 1.5 * s} ${by} ${x0 + 1 * s} ${by - 3 * s} Z`, fill: k.cup, ...st }),
+            react_1.default.createElement("ellipse", { cx: (x0 + x1) / 2, cy: top, rx: (x1 - x0) / 2, ry: 2.6 * s, fill: "#2B5E9A", ...st }));
+    }
+    if (name === 'block') {
+        const a = 20 * s;
+        const d = 6 * s;
+        const x0 = cx - (a + d) / 2;
+        const y0 = by - a;
+        return react_1.default.createElement("g", { key: key },
+            react_1.default.createElement("path", { d: `M${x0} ${y0} L${x0 + d} ${y0 - d} L${x0 + a + d} ${y0 - d} L${x0 + a} ${y0} Z`, fill: k.blockTop, ...st }),
+            react_1.default.createElement("path", { d: `M${x0 + a} ${y0} L${x0 + a + d} ${y0 - d} L${x0 + a + d} ${by - d} L${x0 + a} ${by} Z`, fill: k.blockSide, ...st }),
+            react_1.default.createElement("rect", { x: x0, y: y0, width: a, height: a, fill: k.block, ...st }),
+            react_1.default.createElement("rect", { x: x0 + a * 0.24, y: y0 + a * 0.24, width: a * 0.52, height: a * 0.52, fill: "none", stroke: k.blockSide, strokeWidth: 2 * s }));
+    }
+    const legs = (xs, top, color) => xs.map((x) => react_1.default.createElement("rect", { key: x, x: cx + x * s - 1.6 * s, y: by - top * s, width: 3.2 * s, height: top * s, rx: 1 * s, fill: color, stroke: e, strokeWidth: w * 0.8 }));
+    if (name === 'duck')
+        return react_1.default.createElement("g", { key: key },
+            [-3, 3].map((x) => react_1.default.createElement("path", { key: 'e' + x, d: `M${cx + x * s} ${by - 5 * s} L${cx + x * s} ${by} L${cx + (x + 4) * s} ${by}`, stroke: e, strokeWidth: 2.2 * s + w, strokeLinecap: "round", strokeLinejoin: "round", fill: "none" })),
+            [-3, 3].map((x) => react_1.default.createElement("path", { key: x, d: `M${cx + x * s} ${by - 5 * s} L${cx + x * s} ${by} L${cx + (x + 4) * s} ${by}`, stroke: k.orange, strokeWidth: 2.2 * s, strokeLinecap: "round", strokeLinejoin: "round", fill: "none" })),
+            react_1.default.createElement("path", { d: `M${cx - 15 * s} ${by - 15 * s} Q ${cx - 12 * s} ${by - 4 * s} ${cx - 2 * s} ${by - 4 * s} Q ${cx + 10 * s} ${by - 4 * s} ${cx + 9 * s} ${by - 12 * s} Q ${cx + 4 * s} ${by - 15 * s} ${cx - 6 * s} ${by - 13 * s} Z`, fill: k.duck, ...st }),
+            react_1.default.createElement("path", { d: `M${cx - 6 * s} ${by - 10 * s} Q ${cx} ${by - 7 * s} ${cx + 4 * s} ${by - 10 * s}`, stroke: e, strokeWidth: 1.6 * s, fill: "none" }),
+            react_1.default.createElement("path", { d: `M${cx + 11 * s} ${by - 21 * s} L${cx + 19 * s} ${by - 19 * s} L${cx + 11 * s} ${by - 17 * s} Z`, fill: k.orange, ...st }),
+            react_1.default.createElement("circle", { cx: cx + 6.5 * s, cy: by - 20 * s, r: 5.6 * s, fill: k.duck, ...st }),
+            react_1.default.createElement("rect", { x: cx + 3.5 * s, y: by - 16 * s, width: 5 * s, height: 5 * s, fill: k.duck }),
+            dot(cx + 8 * s, by - 21.5 * s));
+    if (name === 'dog')
+        return react_1.default.createElement("g", { key: key },
+            react_1.default.createElement("path", { d: `M${cx - 11 * s} ${by - 13 * s} L${cx - 16 * s} ${by - 22 * s}`, stroke: e, strokeWidth: 3.2 * s + w, strokeLinecap: "round" }),
+            react_1.default.createElement("path", { d: `M${cx - 11 * s} ${by - 13 * s} L${cx - 16 * s} ${by - 22 * s}`, stroke: k.dog, strokeWidth: 3.2 * s - w * 0.6, strokeLinecap: "round" }),
+            legs([-8, -4, 4, 8], 10, k.dog),
+            react_1.default.createElement("ellipse", { cx: cx - 1 * s, cy: by - 12 * s, rx: 12 * s, ry: 6.5 * s, fill: k.dog, ...st }),
+            react_1.default.createElement("ellipse", { cx: cx + 15.5 * s, cy: by - 17 * s, rx: 4.2 * s, ry: 3 * s, fill: k.dog, ...st }),
+            react_1.default.createElement("circle", { cx: cx + 10 * s, cy: by - 19.5 * s, r: 6.2 * s, fill: k.dog, ...st }),
+            react_1.default.createElement("ellipse", { cx: cx + 7.4 * s, cy: by - 17.5 * s, rx: 2.6 * s, ry: 4.8 * s, fill: k.dogDark, ...st, transform: `rotate(15 ${cx + 7.4 * s} ${by - 17.5 * s})` }),
+            dot(cx + 12 * s, by - 21 * s),
+            dot(cx + 19.4 * s, by - 17.6 * s, 1.5));
+    if (name === 'pig')
+        return react_1.default.createElement("g", { key: key },
+            react_1.default.createElement("path", { d: `M${cx - 12 * s} ${by - 13 * s} c ${-4 * s} ${-1 * s}, ${-5 * s} ${-5 * s}, ${-2 * s} ${-6 * s} s ${2 * s} ${3 * s}, ${-1 * s} ${4 * s}`, stroke: e, strokeWidth: 1.8 * s, fill: "none", strokeLinecap: "round" }),
+            legs([-8, -4, 4, 8], 9, k.pig),
+            react_1.default.createElement("ellipse", { cx: cx - 1 * s, cy: by - 12.5 * s, rx: 12.5 * s, ry: 7.5 * s, fill: k.pig, ...st }),
+            react_1.default.createElement("circle", { cx: cx + 10.5 * s, cy: by - 15 * s, r: 6.4 * s, fill: k.pig, ...st }),
+            react_1.default.createElement("path", { d: `M${cx + 8 * s} ${by - 20 * s} L${cx + 6 * s} ${by - 25.5 * s} L${cx + 12 * s} ${by - 21.5 * s} Z`, fill: k.pigDark, ...st }),
+            react_1.default.createElement("ellipse", { cx: cx + 17 * s, cy: by - 14 * s, rx: 2.4 * s, ry: 3.4 * s, fill: k.pigDark, ...st }),
+            dot(cx + 12 * s, by - 17 * s));
+    if (name === 'sheep')
+        return react_1.default.createElement("g", { key: key },
+            legs([-8, -4, 4, 8], 9, k.sheepFace),
+            [[-9, -13], [-3, -17], [4, -16], [9, -12], [3, -9], [-5, -9]].map(([x, y], i) => react_1.default.createElement("circle", { key: 'r' + i, cx: cx + x * s, cy: by + y * s, r: 6 * s + w / 2, fill: e })),
+            [[-9, -13], [-3, -17], [4, -16], [9, -12], [3, -9], [-5, -9]].map(([x, y], i) => react_1.default.createElement("circle", { key: 'w' + i, cx: cx + x * s, cy: by + y * s, r: 6 * s - w / 2, fill: k.wool })),
+            react_1.default.createElement("ellipse", { cx: cx + 15 * s, cy: by - 16 * s, rx: 4.6 * s, ry: 5.8 * s, fill: k.sheepFace, ...st, transform: `rotate(-20 ${cx + 15 * s} ${by - 16 * s})` }),
+            react_1.default.createElement("ellipse", { cx: cx + 11 * s, cy: by - 20 * s, rx: 3.2 * s, ry: 1.6 * s, fill: k.sheepFace, ...st }),
+            react_1.default.createElement("circle", { cx: cx + 16.4 * s, cy: by - 17.6 * s, r: 1.3 * s, fill: "#FFFFFF" }));
+    return null;
+}
+const oh1Grow = (ref, pos) => (pos !== 'under' ? (ref === 'box' ? 1.3 : 1.2) : ref === 'table' ? 1.05 : 0.95);
+const OH1_SIZE = { ball: 1.05, teddy: 0.95, cat: 0.95, cup: 1.15, block: 1.2, duck: 1, dog: 1, pig: 1, sheep: 1, 'spoon-cup': 1 };
+function WhereScene({ show, size = 110, tile = false, paper = false }) {
+    const sc = oh1Scene(show);
+    const dk = C.mode === 'dark';
+    const e = tile && dk && !paper ? OH1_RIM : OH1_INK;
+    const k = OH1_COLORS;
+    const w = 2.4;
+    const st = { stroke: e, strokeWidth: w, strokeLinejoin: 'round' };
+    const thing = (name, cx, by, f = 1, key) => oh1Thing(name, cx, by, f * (OH1_SIZE[name] || 1), e, key);
+    const floor = (y = 90) => react_1.default.createElement("path", { d: `M8 ${y} L112 ${y}`, stroke: e, strokeWidth: w, strokeLinecap: "round" });
+    const at = (ref, pos) => {
+        if (ref === 'box' && pos === 'in')
+            return { back: react_1.default.createElement("g", null,
+                    react_1.default.createElement("path", { d: "M30 60 L40 51 L92 51 L82 60 Z", fill: k.boxDark, ...st }),
+                    react_1.default.createElement("path", { d: "M30 60 L17 49 L28 41 L40 51 Z", fill: k.boxTop, ...st }),
+                    react_1.default.createElement("path", { d: "M92 51 L105 42 L108 53 L82 60 Z", fill: k.boxTop, ...st })),
+                spot: [61, 74], front: react_1.default.createElement("g", null,
+                    react_1.default.createElement("path", { d: "M82 60 L92 51 L92 81 L82 89 Z", fill: k.boxDark, ...st }),
+                    react_1.default.createElement("rect", { x: "30", y: "60", width: "52", height: "29", fill: k.box, ...st }),
+                    floor(90)) };
+        if (ref === 'box')
+            return { back: react_1.default.createElement("g", null,
+                    react_1.default.createElement("path", { d: "M82 62 L92 54 L92 81 L82 89 Z", fill: k.boxDark, ...st }),
+                    react_1.default.createElement("rect", { x: "30", y: "62", width: "52", height: "27", fill: k.box, ...st }),
+                    react_1.default.createElement("path", { d: "M30 62 L40 54 L92 54 L82 62 Z", fill: k.boxTop, ...st }),
+                    react_1.default.createElement("path", { d: "M56 62 L66 54", stroke: e, strokeWidth: "2" }),
+                    floor(90)), spot: [60, 59], front: null };
+        if (ref === 'table')
+            return { back: react_1.default.createElement("g", null,
+                    floor(90),
+                    react_1.default.createElement("rect", { x: "28", y: "52", width: "7", height: "38", fill: k.wood, ...st }),
+                    react_1.default.createElement("rect", { x: "85", y: "52", width: "7", height: "38", fill: k.wood, ...st }),
+                    react_1.default.createElement("rect", { x: "18", y: "45", width: "84", height: "8", rx: "2", fill: k.wood, ...st })),
+                spot: pos === 'on' ? [60, 45] : [60, 90], front: null };
+        if (ref === 'bed')
+            return { back: react_1.default.createElement("g", null,
+                    floor(90),
+                    react_1.default.createElement("rect", { x: "12", y: "26", width: "10", height: "64", rx: "3", fill: k.wood, ...st }),
+                    react_1.default.createElement("rect", { x: "100", y: "42", width: "9", height: "48", rx: "3", fill: k.wood, ...st }),
+                    react_1.default.createElement("rect", { x: "22", y: "46", width: "78", height: "12", rx: "3", fill: k.blanket, ...st }),
+                    react_1.default.createElement("ellipse", { cx: "34", cy: "42", rx: "10", ry: "5", fill: k.pillow, ...st })),
+                spot: pos === 'on' ? [68, 46] : [60, 90], front: null };
+        return { back: react_1.default.createElement("g", null,
+                floor(90),
+                react_1.default.createElement("rect", { x: "32", y: "14", width: "7", height: "44", rx: "2", fill: k.wood, ...st }),
+                react_1.default.createElement("rect", { x: "34", y: "57", width: "6", height: "33", fill: k.wood, ...st }),
+                react_1.default.createElement("rect", { x: "80", y: "57", width: "6", height: "33", fill: k.wood, ...st }),
+                react_1.default.createElement("rect", { x: "30", y: "51", width: "58", height: "7", rx: "2", fill: k.wood, ...st })),
+            spot: pos === 'on' ? [64, 51] : [61, 90], front: null };
+    };
+    let body = null;
+    if (!sc)
+        body = null;
+    else if (sc.type === 'lone')
+        body = thing(sc.thing, 60, 86, ['duck', 'dog', 'pig', 'sheep'].includes(sc.thing) ? 2.3 : 2.2);
+    else if (sc.type === 'at') {
+        const p = at(sc.ref, sc.pos);
+        const name = sc.thing === 'spoon' ? 'spoon-cup' : sc.thing;
+        body = sc.ref === 'cup' ? react_1.default.createElement("g", null,
+            floor(90),
+            thing('spoon-cup', 58, 90, 2)) : react_1.default.createElement("g", null,
+            p.back,
+            thing(name, p.spot[0], p.spot[1], oh1Grow(sc.ref, sc.pos)),
+            p.front);
+    }
+    else if (sc.type === 'two') {
+        const on = at(sc.ref, 'on');
+        const under = at(sc.ref, 'under');
+        body = react_1.default.createElement("g", null,
+            on.back,
+            thing(sc.top, on.spot[0], on.spot[1], oh1Grow(sc.ref, 'on'), 'a'),
+            thing(sc.low, under.spot[0], under.spot[1], oh1Grow(sc.ref, 'under'), 'b'));
+    }
+    else if (sc.type === 'shelf') {
+        const xs = [27, 60, 93];
+        body = react_1.default.createElement("g", null,
+            react_1.default.createElement("rect", { x: "8", y: "8", width: "104", height: "88", rx: "3", fill: k.woodLight, ...st }),
+            [[8, 6], [106, 6]].map(([x, wd]) => react_1.default.createElement("rect", { key: x, x: x, y: "8", width: wd, height: "88", fill: k.wood, ...st })),
+            [8, 49, 89].map((y) => react_1.default.createElement("rect", { key: y, x: "8", y: y, width: "104", height: "6", fill: k.wood, ...st })),
+            sc.top.map((t, i) => (t === 'x' ? null : thing(t, xs[i], 49, 0.92, 't' + i))),
+            sc.bottom.map((t, i) => (t === 'x' ? null : thing(t, xs[i], 89, 0.92, 'b' + i))));
+    }
+    else if (sc.type === 'line') {
+        const inner = react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M3 92 L157 92", stroke: e, strokeWidth: w, strokeLinecap: "round" }),
+            react_1.default.createElement("ellipse", { cx: "146", cy: "92", rx: "12", ry: "5", fill: k.pond, ...st }),
+            sc.order.map((a, i) => thing(a, [113, 67, 21][i], 92, 1.3, a)));
+        body = sc.dir === 'l' ? react_1.default.createElement("g", { transform: "translate(160 0) scale(-1 1)" }, inner) : inner;
+    }
+    else {
+        const crown = [[60, 18, 18], [44, 25, 12], [76, 25, 12]];
+        const tree = react_1.default.createElement("g", null,
+            react_1.default.createElement("rect", { x: "53", y: "30", width: "14", height: "62", fill: k.trunk, ...st }),
+            crown.map(([x, y, r]) => react_1.default.createElement("circle", { key: 'e' + x, cx: x, cy: y, r: r + w / 2, fill: e })),
+            crown.map(([x, y, r]) => react_1.default.createElement("circle", { key: 'l' + x, cx: x, cy: y, r: r - w / 2, fill: k.leaf })));
+        body = sc.pos === 'front' ? react_1.default.createElement("g", null,
+            tree,
+            thing(sc.thing, 60, 97, 2.1)) : react_1.default.createElement("g", null,
+            thing(sc.thing, 60, 92, 2.2),
+            tree);
+    }
+    const wide = !!sc && sc.type === 'line';
+    return (react_1.default.createElement("svg", { viewBox: wide ? '0 50 160 50' : '0 0 120 100', width: Math.round(size * (wide ? 1.6 : 1.2)), height: Math.round(size * (wide ? 0.5 : 1)), role: "img", "aria-label": oh1Said(show), "data-where": show, style: { display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto', overflow: 'visible' } }, body));
+}
 function OE2_SpotGroup({ thing, at = [], box = null, size = 40 }) {
     const gap = Math.round(size * 0.2);
     const cell = size + gap;
@@ -92882,7 +93696,7 @@ function Picture(props) {
     const noted = note === true || (note !== false && visualStandIn(props.visual));
     const drawing = noted ? react_1.default.createElement(NotedDrawing, { animKey: props.animKey },
         react_1.default.createElement(PictureInner, { ...rest })) : react_1.default.createElement(PictureInner, { ...rest });
-    const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'dots', 'swatch', 'item', 'spots', 'fingers', 'things', 'sticks'].includes(v.kind) && !(v.kind === 'pattern' && v.size);
+    const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'dots', 'swatch', 'item', 'spots', 'fingers', 'things', 'sticks', 'where'].includes(v.kind) && !(v.kind === 'pattern' && v.size);
     const snug = snugKind(props.visual) || (props.visual.kind === 'pair' && !props.visual.stack && snugKind(props.visual.a) && snugKind(props.visual.b));
     const side = props.visual.kind === 'pattern' ? 12 : 22;
     return C.mode === 'dark' && !bare ? react_1.default.createElement("div", { className: "edu-paper-picture", style: { background: C.paperBoard, borderRadius: 12, padding: snug ? `4px ${side}px` : '4px 10px', color: B.ink, ...(snug ? { width: 'fit-content', maxWidth: '100%', margin: '0 auto', boxSizing: 'border-box' } : {}) } }, drawing) : drawing;
@@ -92911,7 +93725,7 @@ function shortPhone() {
     }
     return SHORT_PHONE_SEEN.short;
 }
-const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fingers|sticks):/;
+const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fingers|sticks|where):/;
 const LETTER_TILE = 56;
 const loneLetterAmongPictures = (choices) => Array.isArray(choices) && choices.every((c) => ONE_PICTURE_CHOICE.test(String(c)) || /^[A-Za-z]$/.test(String(c))) && choices.some((c) => ONE_PICTURE_CHOICE.test(String(c))) && choices.some((c) => /^[A-Za-z]$/.test(String(c)));
 const PICTURE_COLUMN = 420;
@@ -92936,6 +93750,9 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     if (visual.kind === 'sticks')
         return react_1.default.createElement("div", { style: { padding: '6px 0' } },
             react_1.default.createElement(OF1_Sticks, { show: visual.show, size: at(typeof visual.size === 'number' ? visual.size : 130), paper: true }));
+    if (visual.kind === 'where')
+        return react_1.default.createElement("div", { style: { padding: '6px 0' } },
+            react_1.default.createElement(WhereScene, { show: visual.show, size: at(typeof visual.size === 'number' ? visual.size : 130), paper: true }));
     if (visual.kind === 'trace')
         return react_1.default.createElement("div", { style: { padding: '6px 0' } },
             react_1.default.createElement(TraceDemo, { letter: visual.text, animKey: animKey, pace: visual.pace, nudge: nudge }));
@@ -107668,7 +108485,7 @@ function EduSphereScreens() {
         const shownVisual = q.visual && dotFrame && q.visual.kind === 'pattern' && q.visual.size ? { ...q.visual, frame: dotFrame, snap: true } : q.visual;
         const printTiles = q.type === 'choice' && Array.isArray(q.choices) && q.choices.some((c) => /^icon:/.test(String(c)) && !!DRAWN_WORDS[String(c).slice(5)]);
         const partsDrawnApart = !!q && (!!q.partsApart || (q.choices || []).filter((x) => /^parts:\d+-\d+$/.test(String(x))).every((x) => String(x).slice(6).split('-').reduce((s, v) => s + Number(v), 0) <= 5));
-        const choiceFace = (c, k = 1, paper = false) => (/^look:/.test(c) ? react_1.default.createElement(LookGroup, { token: c, k: k, tile: !paper }) : /^sticks:[a-z0-9-]+$/.test(c) ? react_1.default.createElement(OF1_Sticks, { show: c.slice(7), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^fingers:\d+$/.test(c) ? react_1.default.createElement(OE3Fingers, { count: Number(c.split(':')[1]), size: Math.round(84 * k), tile: !paper }) : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? react_1.default.createElement(OE3Things, { count: Number(c.split('-')[1]), name: c.slice(7).split('-')[0], cell: Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k), tile: !paper }) : /^dots:(\d+)$/.test(c) ? react_1.default.createElement(DotGroup, { count: Number(c.split(':')[1]), size: Math.round(28 * k), frame: dotFrame || 5, snap: dotFrame > 0, tile: !paper, paper: paper }) : /^parts:\d+-\d+$/.test(c) ? react_1.default.createElement(PartsGroup, { a: Number(c.slice(6).split('-')[0]), b: Number(c.slice(6).split('-')[1]), apart: partsDrawnApart, size: Math.round(28 * k), tile: !paper, paper: paper }) : /^shape:/.test(c) ? react_1.default.createElement(ShapePic, { name: c.split(':')[1], color: paper ? B.green : undefined, size: Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k) }) : /^tens:(\d+)$/.test(c) ? react_1.default.createElement(TensGroup, { count: Number(c.split(':')[1]), size: Math.round(14 * k), paper: paper }) : /^bar:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), size: Math.round(18 * k), tile: !paper }) : /^tower:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), vertical: true, size: Math.round(14 * k), tile: !paper }) : /^solid:/.test(c) ? react_1.default.createElement(SolidPic, { name: c.slice(6).split('#')[0], color: paper ? B.green : undefined, size: Math.round(64 * k), tile: !paper }) : /^shares:/.test(c) ? react_1.default.createElement(SharesPic, { shape: c.split(':')[1], cut: c.split(':')[2], shaded: Number(c.split(':')[3] || 0), size: Math.round(72 * k) }) : /^dice:/.test(c) ? react_1.default.createElement(DicePic, { pips: Number(c.split(':')[1].split('#')[0]), size: Math.round(64 * k) }) : /^pic:/.test(c) ? react_1.default.createElement("span", { style: { display: 'flex', justifyContent: 'center' } },
+        const choiceFace = (c, k = 1, paper = false) => (/^look:/.test(c) ? react_1.default.createElement(LookGroup, { token: c, k: k, tile: !paper }) : /^sticks:[a-z0-9-]+$/.test(c) ? react_1.default.createElement(OF1_Sticks, { show: c.slice(7), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^where:[a-z.-]+$/.test(c) ? react_1.default.createElement(WhereScene, { show: c.slice(6), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^fingers:\d+$/.test(c) ? react_1.default.createElement(OE3Fingers, { count: Number(c.split(':')[1]), size: Math.round(84 * k), tile: !paper }) : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? react_1.default.createElement(OE3Things, { count: Number(c.split('-')[1]), name: c.slice(7).split('-')[0], cell: Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k), tile: !paper }) : /^dots:(\d+)$/.test(c) ? react_1.default.createElement(DotGroup, { count: Number(c.split(':')[1]), size: Math.round(28 * k), frame: dotFrame || 5, snap: dotFrame > 0, tile: !paper, paper: paper }) : /^parts:\d+-\d+$/.test(c) ? react_1.default.createElement(PartsGroup, { a: Number(c.slice(6).split('-')[0]), b: Number(c.slice(6).split('-')[1]), apart: partsDrawnApart, size: Math.round(28 * k), tile: !paper, paper: paper }) : /^shape:/.test(c) ? react_1.default.createElement(ShapePic, { name: c.split(':')[1], color: paper ? B.green : undefined, size: Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k) }) : /^tens:(\d+)$/.test(c) ? react_1.default.createElement(TensGroup, { count: Number(c.split(':')[1]), size: Math.round(14 * k), paper: paper }) : /^bar:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), size: Math.round(18 * k), tile: !paper }) : /^tower:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), vertical: true, size: Math.round(14 * k), tile: !paper }) : /^solid:/.test(c) ? react_1.default.createElement(SolidPic, { name: c.slice(6).split('#')[0], color: paper ? B.green : undefined, size: Math.round(64 * k), tile: !paper }) : /^shares:/.test(c) ? react_1.default.createElement(SharesPic, { shape: c.split(':')[1], cut: c.split(':')[2], shaded: Number(c.split(':')[3] || 0), size: Math.round(72 * k) }) : /^dice:/.test(c) ? react_1.default.createElement(DicePic, { pips: Number(c.split(':')[1].split('#')[0]), size: Math.round(64 * k) }) : /^pic:/.test(c) ? react_1.default.createElement("span", { style: { display: 'flex', justifyContent: 'center' } },
             react_1.default.createElement(StudentPicture, { name: c.slice(4).split('#')[0], size: Math.round(72 * k), tile: !paper })) : /^art:/.test(c) ? react_1.default.createElement("span", { style: { display: 'flex', justifyContent: 'center' } },
             react_1.default.createElement(ColorThumb, { picture: c.slice(4).split('#')[0], size: Math.round(84 * k), thing: true })) : /^icon:drawing~/.test(c) || (printTiles && /^icon:/.test(c)) ? react_1.default.createElement(IconPic, { name: c.slice(5), size: Math.round(84 * k), grow: printTiles ? PRINT_TILE_GROW[c.slice(5)] || null : null, tile: !paper }) : /^icon:/.test(c) ? react_1.default.createElement(IconPic, { name: c.slice(5), size: Math.round(64 * k), tile: !paper }) : /^face:/.test(c) ? react_1.default.createElement(FeelingFace, { feeling: c.slice(5).split('#')[0], size: Math.round(84 * k) }) : /^swatch:/.test(c) ? react_1.default.createElement(Swatch, { colour: c.slice(7), size: Math.round(64 * k), tile: !paper }) : /^item:/.test(c) ? react_1.default.createElement(Item, { spec: c.slice(5), size: Math.round(64 * k), tile: !paper }) : /^clock:/.test(c) ? react_1.default.createElement(ClockPic, { hour: Number(c.split(':')[1]), minute: Number(c.split(':')[2]), size: Math.round(80 * k), paper: paper }) : /^digital:/.test(c) ? react_1.default.createElement(DigitalPic, { hour: Number(c.split(':')[1]), minute: Number(c.split(':')[2]), size: Math.round(96 * k), tile: !paper }) : /^array:/.test(c) ? react_1.default.createElement(ArrayPic, { rows: Number(c.slice(6).split('x')[0]), cols: Number(c.slice(6).split('x')[1]), size: Math.round(12 * k), paper: paper }) : /^print:/.test(c) ? react_1.default.createElement(PrintWords, { text: c.slice(6), size: Math.round(22 * k), paper: paper }) : sentenceWritings(q.choices) ? react_1.default.createElement(FitText, { size: Math.round(26 * k), min: 14, style: { fontWeight: 700 } }, c) : /^[A-Za-z]$/.test(c) && loneLetterAmongPictures(q.choices) ? react_1.default.createElement("span", { "data-tile-letter": "", style: { display: 'block', fontSize: Math.round(LETTER_TILE * k), fontWeight: 700, lineHeight: 1.1 } }, c) : c);
         const pickedNow = checked ? (readAloud ? [...wrongPicks, ...(wasCorrect ? [] : [String(given)])] : (wasCorrect ? [] : [String(given)])) : [];

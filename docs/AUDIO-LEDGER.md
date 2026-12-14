@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-13 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 16458 clips, 2,333,416 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 318 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-13 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 16490 clips, 2,338,632 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 321 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 11899 | 1,317,675 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 11931 | 1,322,891 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 12152 | 1,349,328 |
+| Pre-K to grade 2 | 12184 | 1,354,544 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -102,8 +102,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 | Kind | Clips |
 |---|---|
-| story title | 781 |
-| story | 5273 |
+| story title | 784 |
+| story | 5302 |
 | lesson line | 9020 |
 | long story title | 106 |
 | long story | 858 |
@@ -3049,6 +3049,44 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4392-8: [cheerful] She picked two long straws and pushed them in for the two sides. [in a high, chirpy voice, proudly] Now it is a rectangle, she said, a door for a giraffe!
 - S4392-9: [warmly] Last, she rolled a play dough rope into a circle and pulled it long. [in a high, chirpy voice, delighted] An oval, like an egg! said Waverly.
 - S4392-10: [slowly, warmly] The pieces we pick, and how we put them, make the shape.
+
+### A bed for Ginger (S4397, in-on-under)
+
+- S4397-1: [warmly] Dad carried in a big box. [playful] Inside was a soft new bed for Ginger the cat, and Bashir set it on the rug.
+- S4397-2: [calmly] Ginger sniffed the bed once and walked away. [lively] She hopped into the empty box and curled up, thump.
+- S4397-3: [in a small, bright voice, surprised] She is in the box, said Bashir, not on her bed!
+- S4397-4: [thoughtful] Bashir had an idea. [calmly] He put her bed on the little table and patted it.
+- S4397-5: [slowly] Ginger came, but she did not hop up. [in a small, bright voice, puzzled] Now she is under the table! said Bashir.
+- S4397-6: [pause] [calmly] Dad sat down beside him on the rug and looked at the box, the table and the cat. [in a low, easy voice, curious] Where does Ginger like to be? he asked.
+- S4397-7: [slowly] Bashir looked at the empty box. [in a small, bright voice, delighted] In the box! he said.
+- S4397-8: [cheerful] He lifted the bed off the table and pushed it down into the box. [a cat purring] [softly] Ginger crept out and climbed in, purr, purr.
+- S4397-9: [in a small, bright voice, proudly] She is on her bed, said Bashir, and her bed is in the box!
+- S4397-10: [slowly, warmly] In, on and under tell us where things are.
+
+### Next to both (S4402, above-below-between)
+
+- S4402-1: [warmly] It was story time on the big couch. [calmly] Grandma held the book, and Grandpa did all the animal voices. [playful] Daniela came with Owl under her arm, and Scout the dog came too.
+- S4402-2: [calmly] Daniela sat down next to Grandma, side by side. [surprised] But now Grandpa was all the way on the other side of Grandma!
+- S4402-3: [lively] So she hopped down and sat next to Grandpa. [slowly] Now Grandma and her book were too far away.
+- S4402-4: [softly] Daniela frowned. [in a clear, piping voice, upset] I want to sit next to both of you, she said, and there is only one of me!
+- S4402-5: [in a deep, rumbly voice, kindly] Is there a spot that is next to Grandma and next to me? asked Grandpa.
+- S4402-6: [pause] [thoughtful] Daniela looked at the two of them, sitting close together. [slowly] Then she pointed. [in a clear, piping voice, delighted] Between you! she said.
+- S4402-7: [cheerful] Grandma and Grandpa scooted apart, and Daniela wiggled in between them. [warmly] Now she was next to both at once!
+- S4402-8: [playful] Grandpa sat Owl on the back of the couch, and Scout flopped down on the rug. [in a clear, piping voice, proudly] Owl is above me, said Daniela, and Scout is below me!
+- S4402-9: [warmly] Grandma opened the book, and everybody could see.
+- S4402-10: [slowly, warmly] Above, below, next to and between tell us where things are.
+
+### The toy parade (S4407, first-and-last)
+
+- S4407-1: [warmly] Bilal lined up his toys for a parade across the rug. [calmly] Giraffe stood at the front, then came Bear, and little Mouse stood at the end. [in a bright, bouncy voice, proudly] Giraffe is first, said Bilal, and Mouse is last!
+- S4407-2: [calmly] Mom knelt down at the front of the line with her camera. [a camera clicking] Click!
+- S4407-3: [calmly] She showed Bilal the picture, and he looked and looked. [in a bright, bouncy voice, puzzled] Where is Mouse? he asked.
+- S4407-4: [slowly] Bilal crouched down at the front, right where Mom had been. [softly] All he could see was Giraffe. [in a bright, bouncy voice, surprised] Mouse is behind Giraffe! he said.
+- S4407-5: [thoughtful] So he went back and stood Mouse up as tall as he could. [slowly] But Mouse was still little, and Giraffe was still tall.
+- S4407-6: [pause] [in a soft, smiling voice, curious] Who should go first? asked Mom. [calmly] Bilal looked down at the toy in his hand. [in a bright, bouncy voice, delighted] Mouse! he said.
+- S4407-7: [cheerful] He carried Mouse to the front of the line and moved Giraffe to the end. [in a bright, bouncy voice, proudly] Now Mouse is first, said Bilal, and Giraffe is last!
+- S4407-8: [lively] Click! went the camera again. [in a bright, bouncy voice, delighted] Look, said Bilal, Mouse is in front, Bear and Giraffe are behind him, and I can see everybody!
+- S4407-9: [slowly, warmly] First is at the front of the line, and last is at the end.
 
 ### The glitter (S1226, washing-hands)
 

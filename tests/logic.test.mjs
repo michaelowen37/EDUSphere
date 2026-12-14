@@ -24247,10 +24247,13 @@ const oh1tLesson = async (cfg) => {
   // Since round two's Fable read (its consider) a meaning given in other words is read too: "Behind is at the back of it" and "Behind a
   // thing means at the back of it" each give the word a meaning of no tree, and a tree has no back, so "at the back of" is never said.
   const bareMeaning = (t) => /\b(?:in front of|in front|behind)\s+(?:(?:a|an|the|this|that|it)\s+(?!tree\b)(?:[a-z]+\s+)?)?(?:means|is)\b/i.test(t) || /\bat the back of\b/i.test(t);
-  bad.sides = texts.filter((t) => sided(t) || behindOff(t) || bareMeaning(t)).slice(0, 5);
+  // The citations' own words too (round two's fix round: the citation said behind meant at the back of a thing after the lines had
+  // stopped saying it, and nothing read it): our words around the quoted standard give no meaning but the lines' own.
+  bad.sides = [...texts.filter((t) => sided(t) || behindOff(t) || bareMeaning(t)), ...mod.sources.filter(bareMeaning)].slice(0, 5);
   plants.sides = sided('The duck is on the right.') && behindOff('The sheep is behind the pig.') && !behindOff('The pig goes behind the tree.')
     && bareMeaning('Now the dog stands in front of the tree. In front of means closer to us, so we see all of the dog.') && bareMeaning('The pig goes behind the tree. Behind means at the back of it, so the tree hides part of the pig.')
     && bareMeaning('Behind is at the back of it.') && bareMeaning('Behind a thing means at the back of it.') && bareMeaning('Behind the tree means at the back of it.')
+    && bareMeaning('front taught as in front of, meaning closer to us, so we see all of a thing and it hides part of what is behind it, and behind meaning at the back of a thing, so that thing hides part of it')
     && !bareMeaning('In front of a tree means on our side of it, closer to us.') && !bareMeaning('Behind a tree means on the far side of it.') && !bareMeaning('The pig is behind the tree.') && !bareMeaning('The pig goes behind the tree.');
   // 8. The turns safe.
   // The turns and the lesson's try-it paragraph, its last, are what a child does: no climbing (a shelf is one reached without it), nothing in a

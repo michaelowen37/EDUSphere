@@ -54710,7 +54710,7 @@ const OF1_YESNO4 = [['Can a loop of yarn make an oval?', 'Yes', 'loop-oval', 'Ye
     ['Can two long sticks and two short sticks make a rhombus, end to end?', 'No', 'set-2-2', 'No. A rhombus has four sides, all the same length.', 'would mean they can make a rhombus, but a rhombus has four sides all the same length.'],
     ['Can four sticks, all the same length, make a square?', 'Yes', 'set-4-short', 'Yes. A square\'s four sides are all the same length.', 'would mean four sticks, all the same length, cannot make a square, but they can.'],
     ['Can four sticks, all the same length, make a long rectangle, end to end?', 'No', 'set-4-short', 'No. A long rectangle needs two long sticks and two short sticks.', 'would mean four sticks the same length can make a long rectangle, but they cannot.'],
-    ['If we lean a square\'s sides over, do we make a rhombus?', 'Yes', 'made-rhombus-long', 'Yes. Leaning its sides over makes a rhombus, its four sides still all the same length.', 'would mean leaning a square\'s sides over does not make a rhombus, but it does.'],
+    ['If we lean a square\'s sides over, do we make a rhombus?', 'Yes', 'made-square-long', 'Yes. Leaning its sides over makes a rhombus, its four sides still all the same length.', 'would mean leaning a square\'s sides over does not make a rhombus, but it does.'],
     ['Is this shape a square?', 'No', 'made-rhombus-long', 'No. It is a rhombus. Its sides lean over, so its corners are not square corners.', 'would mean this shape is a square, but its sides lean over.'],
     ['Is this shape a square?', 'Yes', 'made-square-long', 'Yes. Its four sides are all the same length, with four square corners.', 'would mean this shape is not a square, but it is one.'],
     ['If we lean a square\'s sides over, do we make a square?', 'No', 'made-square-long', 'No. Leaning its sides over makes a rhombus, so its corners are not square corners.', 'would mean leaning a square\'s sides over still makes a square, but it makes a rhombus.'],
@@ -90271,7 +90271,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-14 02:25 AM CST';
+const BUILD_STAMP = '2026-12-14 03:15 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,

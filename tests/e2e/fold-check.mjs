@@ -84,7 +84,9 @@ const seedsOf = (g) => (/^p[34]-(?:turn|rect)-/.test(g) ? [...new Set([...Array.
 // Since pass OF's fix round the banks floor is 747, the count its fix engineer's run read alone on the fixed tree (16:32 to 17:24,
 // December 8, 2026: 747 banks and 4,500 questions in each theme), where 647 had stood since pass OB while two passes of lessons grew it.
 // The lines floor is 1,959 since then too, the lines that run read (the lead, at its merge), where 1,692 had stood since pass OB.
-const FLOORS = { lines: 1959, banks: 747, cue: { light: 60, dark: 62 }, paintings: 137, whole: 234, lit: 8538 };
+// Since pass OH (engineer E1) the lines floor is 1,997 and the banks floor 762, the counts engineer E1's run read on its copy (December 13,
+// 2026, 3,140 seconds: 1,997 lines of 169 lessons and 762 banks with 4,590 questions in each theme), its three lessons' 38 lines and 15 banks.
+const FLOORS = { lines: 1997, banks: 762, cue: { light: 60, dark: 62 }, paintings: 137, whole: 234, lit: 8538 };
 // EARMARKS A82 decided (pass NC, round one's screen check): at 320 by 568 no pre-K lesson line ends on one lone word (25 of the 69 lines
 // past six lines did, where a browser balances nothing), a line past six lines wrapping pretty (LessonWords in ui.jsx). A line that
 // must end alone is named here by lesson and line with the reason; a wait for a line that no longer ends alone fails.

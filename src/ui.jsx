@@ -2686,6 +2686,130 @@ function OF1_Sticks({ show, size = 110, tile = false, paper = false }) {
     <svg viewBox="0 0 120 100" width={Math.round(size * 1.2)} height={size} role="img" aria-label={of1Said(show)} data-sticks={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto', overflow: 'visible' }}>{body}</svg>
   );
 }
+// In, on and under, Above, below, next to and between, and First, last, in front and behind (pass OH, engineer E1; PK3 and PK4 V.B.4).
+// In plain terms: a picture of where a thing is, drawn so its place is plain at a phone's size. Things a young child knows, each drawn in
+// one box, 120 by 100: a ball, a teddy, a cat, a block and a cup, a spoon in a cup, and four farm animals side on, a duck, a dog, a pig
+// and a sheep, each facing the way its line walks. A box open at the top, its flaps up and the thing peeking out over its front, holds a
+// thing in it; a box shut tight, its flaps down and its seam showing, holds a thing on it; a table, a bed and a chair stand on a floor line,
+// so a thing on one rests on its top and a thing under one sits on the floor below it, the table, the bed or the chair over it. A shelf of
+// two shelves, three places each, holds the pre-K 4 toys: a toy on the top shelf right over one on the bottom is above it, two in places
+// side by side are next to each other, and the middle one of three is between. A line of three animals walks to a pond at its front, the
+// whole picture turned over for a line walking left, so first is never only the one on one side. By a tree, an animal in front of it is
+// drawn after the trunk, lower and bigger, so all of it shows and it hides the trunk's foot; an animal behind it is drawn before the trunk,
+// higher and smaller, so the trunk hides its middle and only its head and its tail show. What it shows is read from its name (oh1Scene in
+// logic.mjs), and it says so to a screen reader in oh1Said's words, with data-where for the browser tests. On paper and a light tile every
+// part wears a dark edge; on a dark answer tile a pale one, as OF1_Sticks' rim does, since a dark edge melts into a dark tile.
+const OH1_INK = '#2E2218'; const OH1_RIM = '#F4EAD8';
+const OH1_COLORS = { ball: '#E0453A', teddy: '#B07A45', tan: '#EED3AC', cat: '#F2A541', cup: '#4F8FD6', block: '#F4C430', blockTop: '#FFE48A', blockSide: '#D29E12',
+  box: '#D4A064', boxDark: '#8A5A2E', boxTop: '#E8BE84', wood: '#B5763C', woodLight: '#F3DFBC', blanket: '#7FB3E6', pillow: '#FFFFFF', spoon: '#C3CAD2',
+  duck: '#FFFFFF', orange: '#F28C28', dog: '#A8743F', dogDark: '#6B4423', pig: '#F5A9BC', pigDark: '#D9738F', wool: '#FFFFFF', sheepFace: '#4A4A4A', pond: '#4FA3D9', leaf: '#5BAA4E', trunk: '#8B5A2B' };
+// One toy or animal, centered at cx with its feet on by, at scale s (one is about 30 units tall), its outline in ink e.
+function oh1Thing(name, cx, by, s, e, key) {
+  const k = OH1_COLORS; const w = 2.4; const st = { stroke: e, strokeWidth: w, strokeLinejoin: 'round' };
+  const dot = (x, y, r = 1.4) => <circle cx={x} cy={y} r={r * s} fill={OH1_INK} />;
+  if (name === 'ball') { const r = 13 * s; const cy = by - r; return <g key={key}><circle cx={cx} cy={cy} r={r} fill={k.ball} {...st} /><path d={`M${cx - r * 0.95} ${cy - r * 0.15} Q ${cx} ${cy + r * 0.55} ${cx + r * 0.95} ${cy - r * 0.15}`} stroke="#FFFFFF" strokeWidth={3 * s} fill="none" /><circle cx={cx - r * 0.38} cy={cy - r * 0.45} r={r * 0.16} fill="#FFFFFF" opacity="0.8" /></g>; }
+  if (name === 'teddy') return <g key={key}>
+    {[-1, 1].map((d) => <circle key={d} cx={cx + d * 7 * s} cy={by - 29 * s} r={3.6 * s} fill={k.teddy} {...st} />)}
+    <ellipse cx={cx} cy={by - 9.5 * s} rx={10.5 * s} ry={9.5 * s} fill={k.teddy} {...st} />
+    {[-1, 1].map((d) => <ellipse key={'f' + d} cx={cx + d * 6.5 * s} cy={by - 2.6 * s} rx={3.8 * s} ry={2.6 * s} fill={k.tan} {...st} />)}
+    <circle cx={cx} cy={by - 23 * s} r={8.5 * s} fill={k.teddy} {...st} /><ellipse cx={cx} cy={by - 20.5 * s} rx={3.8 * s} ry={3 * s} fill={k.tan} />
+    {dot(cx - 3.2 * s, by - 25 * s)}{dot(cx + 3.2 * s, by - 25 * s)}{dot(cx, by - 21.5 * s, 1.2)}</g>;
+  if (name === 'cat') return <g key={key}>
+    <path d={`M${cx + 7 * s} ${by - 4 * s} C ${cx + 18 * s} ${by - 4 * s}, ${cx + 17 * s} ${by - 18 * s}, ${cx + 13 * s} ${by - 21 * s}`} stroke={e} strokeWidth={6.4 * s + w} strokeLinecap="round" fill="none" />
+    <path d={`M${cx + 7 * s} ${by - 4 * s} C ${cx + 18 * s} ${by - 4 * s}, ${cx + 17 * s} ${by - 18 * s}, ${cx + 13 * s} ${by - 21 * s}`} stroke={k.cat} strokeWidth={6.4 * s - w} strokeLinecap="round" fill="none" />
+    <ellipse cx={cx} cy={by - 9.5 * s} rx={9.5 * s} ry={9.5 * s} fill={k.cat} {...st} />
+    {[-1, 1].map((d) => <path key={d} d={`M${cx + d * 7.8 * s} ${by - 25 * s} L${cx + d * 7 * s} ${by - 33.5 * s} L${cx + d * 1.5 * s} ${by - 29 * s} Z`} fill={k.cat} {...st} />)}
+    <circle cx={cx} cy={by - 23.5 * s} r={8.2 * s} fill={k.cat} {...st} />
+    {dot(cx - 3 * s, by - 25 * s)}{dot(cx + 3 * s, by - 25 * s)}<path d={`M${cx - 1.4 * s} ${by - 21.6 * s} L${cx + 1.4 * s} ${by - 21.6 * s} L${cx} ${by - 20.2 * s} Z`} fill={k.pigDark} /></g>;
+  if (name === 'cup' || name === 'spoon-cup') { const x0 = cx - 11 * s; const x1 = cx + 8 * s; const top = by - 24 * s;
+    return <g key={key}>
+      {name === 'spoon-cup' ? <g><path d={`M${cx - 2 * s} ${by - 10 * s} L${cx - 12 * s} ${by - 36 * s}`} stroke={e} strokeWidth={4.6 * s + w} strokeLinecap="round" /><path d={`M${cx - 2 * s} ${by - 10 * s} L${cx - 12 * s} ${by - 36 * s}`} stroke={k.spoon} strokeWidth={4.6 * s - w} strokeLinecap="round" /></g> : null}
+      <path d={`M${x1} ${top + 6 * s} C ${x1 + 10 * s} ${top + 4 * s}, ${x1 + 10 * s} ${top + 18 * s}, ${x1} ${top + 17 * s}`} stroke={e} strokeWidth={4.4 * s + w} fill="none" /><path d={`M${x1} ${top + 6 * s} C ${x1 + 10 * s} ${top + 4 * s}, ${x1 + 10 * s} ${top + 18 * s}, ${x1} ${top + 17 * s}`} stroke={k.cup} strokeWidth={4.4 * s - w} fill="none" />
+      <path d={`M${x0} ${top} L${x1} ${top} L${x1 - 1 * s} ${by - 3 * s} Q ${x1 - 1.5 * s} ${by} ${x1 - 4 * s} ${by} L${x0 + 4 * s} ${by} Q ${x0 + 1.5 * s} ${by} ${x0 + 1 * s} ${by - 3 * s} Z`} fill={k.cup} {...st} />
+      <ellipse cx={(x0 + x1) / 2} cy={top} rx={(x1 - x0) / 2} ry={2.6 * s} fill="#2B5E9A" {...st} /></g>; }
+  if (name === 'block') { const a = 20 * s; const d = 6 * s; const x0 = cx - (a + d) / 2; const y0 = by - a;
+    return <g key={key}><path d={`M${x0} ${y0} L${x0 + d} ${y0 - d} L${x0 + a + d} ${y0 - d} L${x0 + a} ${y0} Z`} fill={k.blockTop} {...st} />
+      <path d={`M${x0 + a} ${y0} L${x0 + a + d} ${y0 - d} L${x0 + a + d} ${by - d} L${x0 + a} ${by} Z`} fill={k.blockSide} {...st} />
+      <rect x={x0} y={y0} width={a} height={a} fill={k.block} {...st} /><rect x={x0 + a * 0.24} y={y0 + a * 0.24} width={a * 0.52} height={a * 0.52} fill="none" stroke={k.blockSide} strokeWidth={2 * s} /></g>; }
+  // The farm animals stand side on, facing right; a line walking left turns its whole picture over.
+  const legs = (xs, top, color) => xs.map((x) => <rect key={x} x={cx + x * s - 1.6 * s} y={by - top * s} width={3.2 * s} height={top * s} rx={1 * s} fill={color} stroke={e} strokeWidth={w * 0.8} />);
+  if (name === 'duck') return <g key={key}>
+    {/* The feet wear the outline's ink under their orange, since orange alone is too faint at a light tile's edge (tile-edges, pass OH). */}
+    {[-3, 3].map((x) => <path key={'e' + x} d={`M${cx + x * s} ${by - 5 * s} L${cx + x * s} ${by} L${cx + (x + 4) * s} ${by}`} stroke={e} strokeWidth={2.2 * s + w} strokeLinecap="round" strokeLinejoin="round" fill="none" />)}
+    {[-3, 3].map((x) => <path key={x} d={`M${cx + x * s} ${by - 5 * s} L${cx + x * s} ${by} L${cx + (x + 4) * s} ${by}`} stroke={k.orange} strokeWidth={2.2 * s} strokeLinecap="round" strokeLinejoin="round" fill="none" />)}
+    <path d={`M${cx - 15 * s} ${by - 15 * s} Q ${cx - 12 * s} ${by - 4 * s} ${cx - 2 * s} ${by - 4 * s} Q ${cx + 10 * s} ${by - 4 * s} ${cx + 9 * s} ${by - 12 * s} Q ${cx + 4 * s} ${by - 15 * s} ${cx - 6 * s} ${by - 13 * s} Z`} fill={k.duck} {...st} />
+    <path d={`M${cx - 6 * s} ${by - 10 * s} Q ${cx} ${by - 7 * s} ${cx + 4 * s} ${by - 10 * s}`} stroke={e} strokeWidth={1.6 * s} fill="none" />
+    <path d={`M${cx + 11 * s} ${by - 21 * s} L${cx + 19 * s} ${by - 19 * s} L${cx + 11 * s} ${by - 17 * s} Z`} fill={k.orange} {...st} />
+    <circle cx={cx + 6.5 * s} cy={by - 20 * s} r={5.6 * s} fill={k.duck} {...st} /><rect x={cx + 3.5 * s} y={by - 16 * s} width={5 * s} height={5 * s} fill={k.duck} />{dot(cx + 8 * s, by - 21.5 * s)}</g>;
+  if (name === 'dog') return <g key={key}>
+    <path d={`M${cx - 11 * s} ${by - 13 * s} L${cx - 16 * s} ${by - 22 * s}`} stroke={e} strokeWidth={3.2 * s + w} strokeLinecap="round" /><path d={`M${cx - 11 * s} ${by - 13 * s} L${cx - 16 * s} ${by - 22 * s}`} stroke={k.dog} strokeWidth={3.2 * s - w * 0.6} strokeLinecap="round" />
+    {legs([-8, -4, 4, 8], 10, k.dog)}
+    <ellipse cx={cx - 1 * s} cy={by - 12 * s} rx={12 * s} ry={6.5 * s} fill={k.dog} {...st} />
+    <ellipse cx={cx + 15.5 * s} cy={by - 17 * s} rx={4.2 * s} ry={3 * s} fill={k.dog} {...st} />
+    <circle cx={cx + 10 * s} cy={by - 19.5 * s} r={6.2 * s} fill={k.dog} {...st} />
+    <ellipse cx={cx + 7.4 * s} cy={by - 17.5 * s} rx={2.6 * s} ry={4.8 * s} fill={k.dogDark} {...st} transform={`rotate(15 ${cx + 7.4 * s} ${by - 17.5 * s})`} />
+    {dot(cx + 12 * s, by - 21 * s)}{dot(cx + 19.4 * s, by - 17.6 * s, 1.5)}</g>;
+  if (name === 'pig') return <g key={key}>
+    <path d={`M${cx - 12 * s} ${by - 13 * s} c ${-4 * s} ${-1 * s}, ${-5 * s} ${-5 * s}, ${-2 * s} ${-6 * s} s ${2 * s} ${3 * s}, ${-1 * s} ${4 * s}`} stroke={e} strokeWidth={1.8 * s} fill="none" strokeLinecap="round" />
+    {legs([-8, -4, 4, 8], 9, k.pig)}
+    <ellipse cx={cx - 1 * s} cy={by - 12.5 * s} rx={12.5 * s} ry={7.5 * s} fill={k.pig} {...st} />
+    <circle cx={cx + 10.5 * s} cy={by - 15 * s} r={6.4 * s} fill={k.pig} {...st} />
+    <path d={`M${cx + 8 * s} ${by - 20 * s} L${cx + 6 * s} ${by - 25.5 * s} L${cx + 12 * s} ${by - 21.5 * s} Z`} fill={k.pigDark} {...st} />
+    <ellipse cx={cx + 17 * s} cy={by - 14 * s} rx={2.4 * s} ry={3.4 * s} fill={k.pigDark} {...st} />{dot(cx + 12 * s, by - 17 * s)}</g>;
+  if (name === 'sheep') return <g key={key}>
+    {legs([-8, -4, 4, 8], 9, k.sheepFace)}
+    {[[-9, -13], [-3, -17], [4, -16], [9, -12], [3, -9], [-5, -9]].map(([x, y], i) => <circle key={'r' + i} cx={cx + x * s} cy={by + y * s} r={6 * s + w / 2} fill={e} />)}
+    {[[-9, -13], [-3, -17], [4, -16], [9, -12], [3, -9], [-5, -9]].map(([x, y], i) => <circle key={'w' + i} cx={cx + x * s} cy={by + y * s} r={6 * s - w / 2} fill={k.wool} />)}
+    <ellipse cx={cx + 15 * s} cy={by - 16 * s} rx={4.6 * s} ry={5.8 * s} fill={k.sheepFace} {...st} transform={`rotate(-20 ${cx + 15 * s} ${by - 16 * s})`} />
+    <ellipse cx={cx + 11 * s} cy={by - 20 * s} rx={3.2 * s} ry={1.6 * s} fill={k.sheepFace} {...st} />
+    <circle cx={cx + 16.4 * s} cy={by - 17.6 * s} r={1.3 * s} fill="#FFFFFF" /></g>;
+  return null;
+}
+// How much bigger a thing draws at a place: in a box or on a box, a table, a bed or a chair it grows, so most of it shows; under a table it
+// grows less, and under a bed or a chair not at all, so it fits below.
+const oh1Grow = (ref, pos) => (pos !== 'under' ? (ref === 'box' ? 1.3 : 1.2) : ref === 'table' ? 1.05 : 0.95);
+// The size each thing draws at, so a ball, a teddy, a cat, a block and a cup all stand about as tall as one another.
+const OH1_SIZE = { ball: 1.05, teddy: 0.95, cat: 0.95, cup: 1.15, block: 1.2, duck: 1, dog: 1, pig: 1, sheep: 1, 'spoon-cup': 1 };
+function WhereScene({ show, size = 110, tile = false, paper = false }) {
+  const sc = oh1Scene(show); const dk = C.mode === 'dark'; const e = tile && dk && !paper ? OH1_RIM : OH1_INK; const k = OH1_COLORS; const w = 2.4; const st = { stroke: e, strokeWidth: w, strokeLinejoin: 'round' };
+  const thing = (name, cx, by, f = 1, key) => oh1Thing(name, cx, by, f * (OH1_SIZE[name] || 1), e, key);
+  const floor = (y = 90) => <path d={`M8 ${y} L112 ${y}`} stroke={e} strokeWidth={w} strokeLinecap="round" />;
+  // The places a thing can be at: each draws its back, then the thing (at, the spot where it rests), then its front.
+  const at = (ref, pos) => {
+    if (ref === 'box' && pos === 'in') return { back: <g><path d="M30 60 L40 51 L92 51 L82 60 Z" fill={k.boxDark} {...st} /><path d="M30 60 L17 49 L28 41 L40 51 Z" fill={k.boxTop} {...st} /><path d="M92 51 L105 42 L108 53 L82 60 Z" fill={k.boxTop} {...st} /></g>,
+      spot: [61, 74], front: <g><path d="M82 60 L92 51 L92 81 L82 89 Z" fill={k.boxDark} {...st} /><rect x="30" y="60" width="52" height="29" fill={k.box} {...st} />{floor(90)}</g> };
+    if (ref === 'box') return { back: <g><path d="M82 62 L92 54 L92 81 L82 89 Z" fill={k.boxDark} {...st} /><rect x="30" y="62" width="52" height="27" fill={k.box} {...st} /><path d="M30 62 L40 54 L92 54 L82 62 Z" fill={k.boxTop} {...st} /><path d="M56 62 L66 54" stroke={e} strokeWidth="2" />{floor(90)}</g>, spot: [60, 59], front: null };
+    if (ref === 'table') return { back: <g>{floor(90)}<rect x="28" y="52" width="7" height="38" fill={k.wood} {...st} /><rect x="85" y="52" width="7" height="38" fill={k.wood} {...st} /><rect x="18" y="45" width="84" height="8" rx="2" fill={k.wood} {...st} /></g>,
+      spot: pos === 'on' ? [60, 45] : [60, 90], front: null };
+    if (ref === 'bed') return { back: <g>{floor(90)}<rect x="12" y="26" width="10" height="64" rx="3" fill={k.wood} {...st} /><rect x="100" y="42" width="9" height="48" rx="3" fill={k.wood} {...st} /><rect x="22" y="46" width="78" height="12" rx="3" fill={k.blanket} {...st} /><ellipse cx="34" cy="42" rx="10" ry="5" fill={k.pillow} {...st} /></g>,
+      spot: pos === 'on' ? [68, 46] : [60, 90], front: null };
+    return { back: <g>{floor(90)}<rect x="32" y="14" width="7" height="44" rx="2" fill={k.wood} {...st} /><rect x="34" y="57" width="6" height="33" fill={k.wood} {...st} /><rect x="80" y="57" width="6" height="33" fill={k.wood} {...st} /><rect x="30" y="51" width="58" height="7" rx="2" fill={k.wood} {...st} /></g>,
+      spot: pos === 'on' ? [64, 51] : [61, 90], front: null };
+  };
+  let body = null;
+  if (!sc) body = null;
+  else if (sc.type === 'lone') body = thing(sc.thing, 60, 86, ['duck', 'dog', 'pig', 'sheep'].includes(sc.thing) ? 2.3 : 2.2);
+  else if (sc.type === 'at') { const p = at(sc.ref, sc.pos); const name = sc.thing === 'spoon' ? 'spoon-cup' : sc.thing;
+    body = sc.ref === 'cup' ? <g>{floor(90)}{thing('spoon-cup', 58, 90, 2)}</g> : <g>{p.back}{thing(name, p.spot[0], p.spot[1], oh1Grow(sc.ref, sc.pos))}{p.front}</g>; }
+  else if (sc.type === 'two') { const on = at(sc.ref, 'on'); const under = at(sc.ref, 'under'); body = <g>{on.back}{thing(sc.top, on.spot[0], on.spot[1], oh1Grow(sc.ref, 'on'), 'a')}{thing(sc.low, under.spot[0], under.spot[1], oh1Grow(sc.ref, 'under'), 'b')}</g>; }
+  else if (sc.type === 'shelf') { const xs = [27, 60, 93];
+    body = <g><rect x="8" y="8" width="104" height="88" rx="3" fill={k.woodLight} {...st} />
+      {[[8, 6], [106, 6]].map(([x, wd]) => <rect key={x} x={x} y="8" width={wd} height="88" fill={k.wood} {...st} />)}
+      {[8, 49, 89].map((y) => <rect key={y} x="8" y={y} width="104" height="6" fill={k.wood} {...st} />)}
+      {sc.top.map((t, i) => (t === 'x' ? null : thing(t, xs[i], 49, 0.92, 't' + i)))}{sc.bottom.map((t, i) => (t === 'x' ? null : thing(t, xs[i], 89, 0.92, 'b' + i)))}</g>; }
+  // A line is drawn on a wider, shorter box, 160 by 50, so three animals walk one behind another at a size a phone shows plainly.
+  else if (sc.type === 'line') { const inner = <g><path d="M3 92 L157 92" stroke={e} strokeWidth={w} strokeLinecap="round" /><ellipse cx="146" cy="92" rx="12" ry="5" fill={k.pond} {...st} />
+      {sc.order.map((a, i) => thing(a, [113, 67, 21][i], 92, 1.3, a))}</g>;
+    body = sc.dir === 'l' ? <g transform="translate(160 0) scale(-1 1)">{inner}</g> : inner; }
+  else { const crown = [[60, 18, 18], [44, 25, 12], [76, 25, 12]];
+    const tree = <g><rect x="53" y="30" width="14" height="62" fill={k.trunk} {...st} />
+      {crown.map(([x, y, r]) => <circle key={'e' + x} cx={x} cy={y} r={r + w / 2} fill={e} />)}{crown.map(([x, y, r]) => <circle key={'l' + x} cx={x} cy={y} r={r - w / 2} fill={k.leaf} />)}</g>;
+    body = sc.pos === 'front' ? <g>{tree}{thing(sc.thing, 60, 97, 2.1)}</g> : <g>{thing(sc.thing, 60, 92, 2.2)}{tree}</g>; }
+  const wide = !!sc && sc.type === 'line';
+  return (
+    <svg viewBox={wide ? '0 50 160 50' : '0 0 120 100'} width={Math.round(size * (wide ? 1.6 : 1.2))} height={Math.round(size * (wide ? 0.5 : 1))} role="img" aria-label={oh1Said(show)} data-where={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto', overflow: 'visible' }}>{body}</svg>
+  );
+}
 // A group of things in their places (pass OE, engineer E2): a quick look at balls, stars, hearts or kites set on a slant, in a row or here and
 // there, like a placed group of dots (at, in a box of cells, DotGroup above), each thing the app's own drawing of it (IconPic) at one size, so
 // no thing of a group looks bigger than another. It says how many to a screen reader, as a group of dots does.
@@ -2977,7 +3101,7 @@ function Picture(props) {
   const drawing = noted ? <NotedDrawing animKey={props.animKey}><PictureInner {...rest} /></NotedDrawing> : <PictureInner {...rest} />;
   // A picture of one thing, one short row or two such things side by side sits on a paper sized to it (pass MH); a diagram, a
   // counted row with cells of a set size and a stacked pair keep the full width their layout is measured against.
-  const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'dots', 'swatch', 'item', 'spots', 'fingers', 'things', 'sticks'].includes(v.kind) && !(v.kind === 'pattern' && v.size);   // sticks since pass OF (engineer E1)
+  const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'dots', 'swatch', 'item', 'spots', 'fingers', 'things', 'sticks', 'where'].includes(v.kind) && !(v.kind === 'pattern' && v.size);   // sticks since pass OF (engineer E1), where since pass OH (engineer E1)
   const snug = snugKind(props.visual) || (props.visual.kind === 'pair' && !props.visual.stack && snugKind(props.visual.a) && snugKind(props.visual.b));
   // The snug paper keeps the old paper's 4 pixels above and below (a 375 by 667 phone's Check answer sits 1 pixel above the fold
   // on a four-color question), and a row of shapes keeps 12 at its sides, so a long row on a phone has the width to stay on one line.
@@ -3048,8 +3172,9 @@ function shortPhone() {
 // The answers a question shows as one picture each (a drawn thing, an animal, a face, a shape, a color square, a die), which a short
 // phone draws at SHORT_PICTURES of their size; a group of dots, a tower, a word or a heard sentence keeps its size.
 // Since pass OE (engineer E3) a hand holding up fingers (fingers:) is one picture too.
-// Since pass OF (engineer E1) a drawing of the pieces of a shape (sticks:) is one picture too.
-const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fingers|sticks):/;
+// Since pass OF (engineer E1) a drawing of the pieces of a shape (sticks:) is one picture too, and since pass OH (engineer E1) a picture
+// of where a thing is (where:).
+const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fingers|sticks|where):/;
 // A lone letter offered among pictures, every other answer one picture (pass NF, round one's lesson read: Look and write's Which one is a
 // real letter? drew its S at body-text size, 18 pixels, beside a 64-pixel drawing of marks, so the real letter was the smallest thing on
 // the screen, in a tile as wide as a laptop's card): it draws as large and as bold as the lesson draws its letters, at LETTER_TILE pixels
@@ -3084,6 +3209,8 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   if (visual.kind === 'parts') return <div style={{ padding: '6px 0' }}><PartsGroup a={visual.a} b={visual.b} apart={!!visual.apart} size={visual.size || (k > 1 ? (k >= 1.4 ? 60 : 40) : 34)} frame={visual.frame || 5} paper /></div>;
   // The pieces of a shape (pass OF, engineer E1): sticks, a loop of yarn or a ring of play dough, on the paper (OF1_Sticks).
   if (visual.kind === 'sticks') return <div style={{ padding: '6px 0' }}><OF1_Sticks show={visual.show} size={at(typeof visual.size === 'number' ? visual.size : 130)} paper /></div>;
+  // Where a thing is (pass OH, engineer E1): a thing in, on or under another, a shelf, a line of animals or an animal by a tree (WhereScene).
+  if (visual.kind === 'where') return <div style={{ padding: '6px 0' }}><WhereScene show={visual.show} size={at(typeof visual.size === 'number' ? visual.size : 130)} paper /></div>;
   if (visual.kind === 'trace') return <div style={{ padding: '6px 0' }}><TraceDemo letter={visual.text} animKey={animKey} pace={visual.pace} nudge={nudge} /></div>;
   // Show how many and Show it to ten (pass OE, engineer E3): fingers held up, a group of blocks (big or little by its look), and one number
   // shown all three ways, each drawn still, since a child counts them.
@@ -15863,7 +15990,7 @@ function EduSphereScreens() {
     // of the group shown, so a child could match where a bottom row ends), and otherwise apart only when every one is five or fewer, one row
     // with a space; until then each choice chose for itself, and a wrong five drawn apart stood beside an answer put together.
     const partsDrawnApart = !!q && (!!q.partsApart || (q.choices || []).filter((x) => /^parts:\d+-\d+$/.test(String(x))).every((x) => String(x).slice(6).split('-').reduce((s, v) => s + Number(v), 0) <= 5));
-    const choiceFace = (c, k = 1, paper = false) => (/^look:/.test(c) ? <LookGroup token={c} k={k} tile={!paper} /> : /^sticks:[a-z0-9-]+$/.test(c) ? <OF1_Sticks show={c.slice(7)} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^fingers:\d+$/.test(c) ? <OE3Fingers count={Number(c.split(':')[1])} size={Math.round(84 * k)} tile={!paper} /> : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? <OE3Things count={Number(c.split('-')[1])} name={c.slice(7).split('-')[0]} cell={Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k)} tile={!paper} /> : /^dots:(\d+)$/.test(c) ? <DotGroup count={Number(c.split(':')[1])} size={Math.round(28 * k)} frame={dotFrame || 5} snap={dotFrame > 0} tile={!paper} paper={paper} /> : /^parts:\d+-\d+$/.test(c) ? <PartsGroup a={Number(c.slice(6).split('-')[0])} b={Number(c.slice(6).split('-')[1])} apart={partsDrawnApart} size={Math.round(28 * k)} tile={!paper} paper={paper} /> : /^shape:/.test(c) ? <ShapePic name={c.split(':')[1]} color={paper ? B.green : undefined} size={Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k)} /> : /^tens:(\d+)$/.test(c) ? <TensGroup count={Number(c.split(':')[1])} size={Math.round(14 * k)} paper={paper} /> : /^bar:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} size={Math.round(18 * k)} tile={!paper} /> : /^tower:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} vertical size={Math.round(14 * k)} tile={!paper} /> : /^solid:/.test(c) ? <SolidPic name={c.slice(6).split('#')[0]} color={paper ? B.green : undefined} size={Math.round(64 * k)} tile={!paper} /> : /^shares:/.test(c) ? <SharesPic shape={c.split(':')[1]} cut={c.split(':')[2]} shaded={Number(c.split(':')[3] || 0)} size={Math.round(72 * k)} /> : /^dice:/.test(c) ? <DicePic pips={Number(c.split(':')[1].split('#')[0])} size={Math.round(64 * k)} /> : /^pic:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><StudentPicture name={c.slice(4).split('#')[0]} size={Math.round(72 * k)} tile={!paper} /></span> : /^art:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><ColorThumb picture={c.slice(4).split('#')[0]} size={Math.round(84 * k)} thing /></span> : /^icon:drawing~/.test(c) || (printTiles && /^icon:/.test(c)) ? <IconPic name={c.slice(5)} size={Math.round(84 * k)} grow={printTiles ? PRINT_TILE_GROW[c.slice(5)] || null : null} tile={!paper} /> : /^icon:/.test(c) ? <IconPic name={c.slice(5)} size={Math.round(64 * k)} tile={!paper} /> : /^face:/.test(c) ? <FeelingFace feeling={c.slice(5).split('#')[0]} size={Math.round(84 * k)} /> : /^swatch:/.test(c) ? <Swatch colour={c.slice(7)} size={Math.round(64 * k)} tile={!paper} /> : /^item:/.test(c) ? <Item spec={c.slice(5)} size={Math.round(64 * k)} tile={!paper} /> : /^clock:/.test(c) ? <ClockPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(80 * k)} paper={paper} /> : /^digital:/.test(c) ? <DigitalPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(96 * k)} tile={!paper} /> : /^array:/.test(c) ? <ArrayPic rows={Number(c.slice(6).split('x')[0])} cols={Number(c.slice(6).split('x')[1])} size={Math.round(12 * k)} paper={paper} /> : /^print:/.test(c) ? <PrintWords text={c.slice(6)} size={Math.round(22 * k)} paper={paper} /> : sentenceWritings(q.choices) ? <FitText size={Math.round(26 * k)} min={14} style={{ fontWeight: 700 }}>{c}</FitText> : /^[A-Za-z]$/.test(c) && loneLetterAmongPictures(q.choices) ? <span data-tile-letter="" style={{ display: 'block', fontSize: Math.round(LETTER_TILE * k), fontWeight: 700, lineHeight: 1.1 }}>{c}</span> : c);
+    const choiceFace = (c, k = 1, paper = false) => (/^look:/.test(c) ? <LookGroup token={c} k={k} tile={!paper} /> : /^sticks:[a-z0-9-]+$/.test(c) ? <OF1_Sticks show={c.slice(7)} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^where:[a-z.-]+$/.test(c) ? <WhereScene show={c.slice(6)} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^fingers:\d+$/.test(c) ? <OE3Fingers count={Number(c.split(':')[1])} size={Math.round(84 * k)} tile={!paper} /> : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? <OE3Things count={Number(c.split('-')[1])} name={c.slice(7).split('-')[0]} cell={Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k)} tile={!paper} /> : /^dots:(\d+)$/.test(c) ? <DotGroup count={Number(c.split(':')[1])} size={Math.round(28 * k)} frame={dotFrame || 5} snap={dotFrame > 0} tile={!paper} paper={paper} /> : /^parts:\d+-\d+$/.test(c) ? <PartsGroup a={Number(c.slice(6).split('-')[0])} b={Number(c.slice(6).split('-')[1])} apart={partsDrawnApart} size={Math.round(28 * k)} tile={!paper} paper={paper} /> : /^shape:/.test(c) ? <ShapePic name={c.split(':')[1]} color={paper ? B.green : undefined} size={Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k)} /> : /^tens:(\d+)$/.test(c) ? <TensGroup count={Number(c.split(':')[1])} size={Math.round(14 * k)} paper={paper} /> : /^bar:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} size={Math.round(18 * k)} tile={!paper} /> : /^tower:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} vertical size={Math.round(14 * k)} tile={!paper} /> : /^solid:/.test(c) ? <SolidPic name={c.slice(6).split('#')[0]} color={paper ? B.green : undefined} size={Math.round(64 * k)} tile={!paper} /> : /^shares:/.test(c) ? <SharesPic shape={c.split(':')[1]} cut={c.split(':')[2]} shaded={Number(c.split(':')[3] || 0)} size={Math.round(72 * k)} /> : /^dice:/.test(c) ? <DicePic pips={Number(c.split(':')[1].split('#')[0])} size={Math.round(64 * k)} /> : /^pic:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><StudentPicture name={c.slice(4).split('#')[0]} size={Math.round(72 * k)} tile={!paper} /></span> : /^art:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><ColorThumb picture={c.slice(4).split('#')[0]} size={Math.round(84 * k)} thing /></span> : /^icon:drawing~/.test(c) || (printTiles && /^icon:/.test(c)) ? <IconPic name={c.slice(5)} size={Math.round(84 * k)} grow={printTiles ? PRINT_TILE_GROW[c.slice(5)] || null : null} tile={!paper} /> : /^icon:/.test(c) ? <IconPic name={c.slice(5)} size={Math.round(64 * k)} tile={!paper} /> : /^face:/.test(c) ? <FeelingFace feeling={c.slice(5).split('#')[0]} size={Math.round(84 * k)} /> : /^swatch:/.test(c) ? <Swatch colour={c.slice(7)} size={Math.round(64 * k)} tile={!paper} /> : /^item:/.test(c) ? <Item spec={c.slice(5)} size={Math.round(64 * k)} tile={!paper} /> : /^clock:/.test(c) ? <ClockPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(80 * k)} paper={paper} /> : /^digital:/.test(c) ? <DigitalPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(96 * k)} tile={!paper} /> : /^array:/.test(c) ? <ArrayPic rows={Number(c.slice(6).split('x')[0])} cols={Number(c.slice(6).split('x')[1])} size={Math.round(12 * k)} paper={paper} /> : /^print:/.test(c) ? <PrintWords text={c.slice(6)} size={Math.round(22 * k)} paper={paper} /> : sentenceWritings(q.choices) ? <FitText size={Math.round(26 * k)} min={14} style={{ fontWeight: 700 }}>{c}</FitText> : /^[A-Za-z]$/.test(c) && loneLetterAmongPictures(q.choices) ? <span data-tile-letter="" style={{ display: 'block', fontSize: Math.round(LETTER_TILE * k), fontWeight: 700, lineHeight: 1.1 }}>{c}</span> : c);
     // More Info (pass MH): why each wrong choice does not fit, the one picked now first, in words that remember earlier rounds.
     const pickedNow = checked ? (readAloud ? [...wrongPicks, ...(wasCorrect ? [] : [String(given)])] : (wasCorrect ? [] : [String(given)])) : [];
     const insight = q.type === 'choice' ? choiceInsight(q, pickedNow, qHistory) : null;

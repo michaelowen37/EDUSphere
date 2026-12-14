@@ -91,6 +91,10 @@ const PICTURE_NAMES = {
   sticks: { every: false, unnamed: (h, said) => { const [k, s] = String(h.show || '').split('-'); const named = { made: () => said.includes(s) || (/\bshapes?\b/.test(said) && /\b(?:sides?|pieces)\b/.test(said)), loop: () => said.includes(s), dough: () => said.includes(s) && said.includes('dough'),
     gap: () => said.includes(s) || /\bside is missing\b|\bside missing\b/.test(said), set: () => /\bsticks\b/.test(said), kit: () => /\bsticks\b/.test(said), kit2: () => /\bsticks\b/.test(said) && said.includes('straws') }[k];
     return named && named() ? [] : [`the ${h.show}`]; } },
+  // Pass OH (engineer E1): a picture of where a thing is (In, on and under, Above, below, next to and between, and First, last, in front
+  // and behind), named by every thing it shows, each as a whole word: the toy or the animal, and the box, the cup, the table, the bed, the
+  // chair or the tree it is at (oh1Nouns reads them from the picture's name). A shelf is named by its toys.
+  where: { every: true, unnamed: (h, said) => L.oh1Nouns(h.show).filter((n) => !new RegExp(`\\b${n}\\b`).test(said)).map((n) => `the ${n}`) },
 };
 // Every other kind a lesson line shows, with its reason: none is a drawn thing a word names. A pair and a row are on neither list, since
 // they only hold other pictures, which the judge walks into.

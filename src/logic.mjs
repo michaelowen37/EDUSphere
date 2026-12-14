@@ -6380,6 +6380,62 @@ function PREK3_MODULES() { return [
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.3 (creates shapes including circles, squares, rectangles, and triangles using materials and/or manipulatives with support.), in part, since the lesson creates each of the four shapes from materials by putting its sides together, three craft sticks, end to end, making a triangle, four sticks all the same length, with four square corners, a square, two long sticks and two short sticks a long rectangle, and a bendy loop of yarn or a roll of play dough, bent round, a circle, which straight sticks cannot make, and asks the child which shape some pieces make, how many sticks a triangle or a square needs, which sticks make a square, a long rectangle or a triangle, which stick fits where one side is missing, and yes or no about what sticks and yarn can make, the voice and a grown-up near the support, with a turn of the child\'s own to make a triangle and a circle with a grown-up near, while the child\'s own making of shapes with real materials, with a grown-up, is the child\'s own (EARMARKS E12), and Head Start ELOF Goal P-MATH 9 (identifies, describes, compares, and composes shapes), whose 36 to 48 month progression reads "Recognizes and names typical circle, square, and sometimes a triangle. With adult support, matches some shapes that are different sizes and orientations.", in part, since the lesson composes the circle, the square and the triangle, with the long rectangle, from their sides and names each one made, of short sticks or long ones and standing up tall, the voice the adult support, while the child\'s own composing of shapes with real materials is the child\'s own (EARMARKS E12).'],
     generators: ['p3-make-what', 'p3-make-many', 'p3-make-set', 'p3-make-fits', 'p3-make-yesno'],
   },
+  // In, on and under (pass OH, engineer E1, PK3 V.B.4 in part with Head Start's P-MATH 10 in part; the lead's brief, engineer E1's
+  // words). In plain terms: in, on and under tell where a thing is. In means inside it (a ball, a teddy or a cat in an open box, a spoon in
+  // a cup); on means on top of it, resting on it (a teddy on a bed, a cat on a chair, a toy on a box shut tight); under means below it, the
+  // other thing over it (a ball under a table or a bed). An open box holds a thing in it and a shut box holds a thing on it, so a box never
+  // shows a thing that could be either. The lesson models each kind its banks ask in the bank's own words with the answer in the next
+  // sentence: where is the thing, tap the picture where it is, what is on a thing and what is under it, which picture shows a toy put
+  // somewhere, and yes or no about where a thing is, each yes or no asked both ways. V.B.4's "with support" is the voice and the grown-up
+  // near; saying the words is the child's own talk, which the app cannot hear, so the turn asks the child to say them to the grown-up, and
+  // P-MATH 10's directions about the child's own position (hands on the head, then under the chin) are the turn's too. The toys are soft
+  // ones and a big ball, nothing small enough to choke on, and nobody climbs or hides. Mbali and Tenzin, new names read against every
+  // early-years name by their letters and their sound, tidy the toys away with their teacher in its painting, P242, and its first line. It
+  // is the first lesson about where things are, so it needs none first. Line 12, the turn, shows no picture; every other line shows the
+  // things it names, drawn by WhereScene in src/ui.jsx.
+  {
+    id: 'in-on-under',
+    skill: 'Shapes',
+    order: 36,
+    requires: [],
+    requiresWhy: 'In, on and under is the first lesson about where things are, and it says every word its questions use in its own lines, so it needs no lesson first.',
+    title: 'In, on and under',
+    tagline: 'Where is it?',
+    lesson: {
+      paragraphs: ['In, on and under tell where a thing is. In means inside it. A ball in a box is inside the box, and a spoon in a cup is inside the cup.',
+        'On means on top of it, resting on it. A teddy on a bed is on top of the bed. When a box is shut, a toy can sit on the box, on top of it, but not in it.',
+        'Under means below it, with the other thing over it. A ball under a table is below the table, and the table is over the ball.',
+        'Try it with a grown-up near, with a soft toy, a box and a chair. Say where the toy is each time.'],
+      keyIdea: 'In, on and under tell where a thing is.',
+      example: { kind: 'where', show: 'ball-in-box', caption: 'The ball is in the box.' },
+      // P242 paints Mbali and Tenzin tidying the toys away with their teacher, on the line that names them (docs/ART-REQUESTS.md). Until it
+      // is painted, the line's drawing of the ball in the box shows.
+      pictures: [{ serial: 'P242', alt: 'Two small children tidying a classroom play corner, a girl with black hair in Bantu knots and deep brown skin in a sunflower-yellow pinafore setting a brown teddy bear on a little doll bed, and a boy with black hair combed neatly to one side and light tan skin in a teal hooded sweatshirt dropping a big red ball into an open cardboard toy box, and their teacher kneeling beside them, a man with a shaved head, a neat silver-gray beard and olive skin in a plum cardigan, all three smiling', step: 0 }],
+      script: [
+        { say: 'Mbali and Tenzin tidy up the toys with their teacher. Tenzin puts the ball in the toy box. In means inside it!', show: { kind: 'where', show: 'ball-in-box' } },
+        { say: 'The cat hops in the box too, inside it, and peeks out. A spoon goes in a cup, inside it.', show: { kind: 'pair', a: { kind: 'where', show: 'cat-in-box' }, b: { kind: 'where', show: 'spoon-in-cup' } } },
+        { say: 'Mbali puts the teddy on the bed. On means on top of it, resting on it.', show: { kind: 'where', show: 'teddy-on-bed' } },
+        // An open box and a shut one: the box the tap kind and the yes or no kind draw.
+        { say: 'When the box is open, the teddy can go in the box. When the box is shut, the teddy sits on the box, on top of it, not in it.', show: { kind: 'pair', a: { kind: 'where', show: 'teddy-in-box' }, b: { kind: 'where', show: 'teddy-on-box' } } },
+        { say: 'The ball rolls under the table. Under means below it, and the table is over the ball.', show: { kind: 'where', show: 'ball-under-table' } },
+        // The where-is-it kind, asked in its bank's own words with its answer after it.
+        { say: 'Where is the cat? Under the chair, below it, with the chair over its head! Now where is the cat? It hopped up on the chair, so the cat is on the chair, on top of it.', show: { kind: 'pair', a: { kind: 'where', show: 'cat-under-chair' }, b: { kind: 'where', show: 'cat-on-chair' } } },
+        // The tap kind.
+        { say: 'Tap the picture where the teddy is under the bed. That teddy is below the bed, and the bed is over it. In the other picture, the teddy is on the bed.', show: { kind: 'pair', a: { kind: 'where', show: 'teddy-under-bed' }, b: { kind: 'where', show: 'teddy-on-bed' } } },
+        // The what kind: one thing on it, one under it.
+        { say: 'What is on the table? The ball, resting on top of it! And what is under the table, down on the floor? The cat, below it.', show: { kind: 'where', show: 'ball-on-table-cat-under' } },
+        // The which-picture kind: a toy put somewhere, and a picture of it somewhere else.
+        { say: 'We put the teddy under the chair. Which picture shows it? The one where the teddy sits under the chair, on the floor! The other teddy is under the bed, not the chair.', show: { kind: 'pair', a: { kind: 'where', show: 'teddy-under-chair' }, b: { kind: 'where', show: 'teddy-under-bed' } } },
+        // The yes or no kind, asked both ways.
+        { say: 'Is the cat in the box? No, the box is shut, so the cat is on the box. Is the cat on the box? Yes!', show: { kind: 'where', show: 'cat-on-box' } },
+        { say: 'Is the ball on the bed? No, the ball is under the bed, below it. Is the ball under the bed? Yes!', show: { kind: 'where', show: 'ball-under-bed' } },
+        { say: 'Now you try, with your grown-up near. Put a soft toy in a box, on the box, and under a chair, and say where it is each time. Then put your hands on your head, and under your chin!', show: null },
+        { say: 'In, on and under tell where a thing is. The ball is in the box, and the cat is under the table.', show: { kind: 'pair', a: { kind: 'where', show: 'ball-in-box' }, b: { kind: 'where', show: 'cat-under-table' } } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.4 (uses positional words including in, on, and under with support.), in part, since the lesson teaches all three words with things a young child knows, in meaning inside it, a ball, a teddy or a cat in an open box and a spoon in a cup, on meaning on top of it, resting on it, a teddy on a bed, a cat on a chair and a toy on a shut box, and under meaning below it, with the other thing over it, a ball under a table or a bed, and asks the child where a thing is, which picture shows a thing in, on or under another, what is on a table, a bed or a chair and what is under it, which picture shows a toy put on or under a thing, and yes or no about where a thing is, the voice and a grown-up near the support, with a turn of the child\'s own to put a soft toy in, on and under things and say where it is, while the child\'s own use of the words in talk is the child\'s own, which the app cannot hear, and Head Start ELOF Goal P-MATH 10 (explores the positions of objects in space), whose 36 to 48 month progression reads "Begins to understand spatial vocabulary. With adult support, follows directions involving their own position in space, such as "Stand up and stretch your arms to the sky."", in part, since the lesson teaches the spatial words in, on and under for where things are, the voice the adult support, with a turn that asks the child to put hands on the head and then under the chin, while the child\'s own following of directions about their own position is the child\'s own, which the app cannot see.'],
+    generators: ['p3-place-word', 'p3-place-tap', 'p3-place-what', 'p3-place-two', 'p3-place-yesno'],
+  },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
   // terms: counting by rote is saying the numbers in order from memory, starting with one, each number its own word (P-MATH 1's 36 to 48
   // month progression), the same order every time (the stable-order principle, Ian Thompson's The principal counting principles). The
@@ -9950,6 +10006,112 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.3 (creates shapes including circles, squares, rectangles, triangles, ovals, and rhombi using materials and/or manipulatives.), in part, since the lesson creates each of the six shapes from materials, the pieces picked and how they are put making the shape, three sticks, end to end, making a triangle, four sticks all the same length a square with four square corners and, leaned over, a rhombus, two long sticks and two short sticks a long rectangle, and a bendy loop of yarn a circle and, stretched long, an oval, which straight sticks cannot make, and asks the child which shape some pieces make, which sticks make a square, a rhombus, a long rectangle or a triangle, which shape some sticks can make, one stick for each side, which stick fits where one side is missing, and yes or no about what sticks and yarn can make and how sticks are put, with a turn of the child\'s own to build a square with straws and lean it into a rhombus, while the child\'s own making of shapes with real materials, with a grown-up, is the child\'s own (EARMARKS E13), and Head Start ELOF Goal P-MATH 9 (identifies, describes, compares, and composes shapes), whose 48 to 60 month progression reads "Recognizes and compares a greater number of shapes of different sizes and orientations. Begins to identify sides and angles as distinct parts of shapes.", in part, since the lesson composes six shapes from their sides, of short sticks or long ones and a long rectangle standing up tall, compares the pieces each one needs, and counts each shape\'s sides and corners as its parts, a stick for each side and a corner where two sides meet, while the child\'s own composing of shapes with real materials is the child\'s own (EARMARKS E13).'],
     generators: ['p4-build-what', 'p4-build-set', 'p4-build-make', 'p4-build-fits', 'p4-build-yesno'],
+  },
+  // Above, below, next to and between (pass OH, engineer E1, PK4 V.B.4 in part with Head Start's P-MATH 10 in part; the lead's brief,
+  // engineer E1's words). In plain terms: above, below, next to and between tell where a thing is, shown on a toy shelf of two shelves, three
+  // places on each. Above means higher up, over it (a teddy on the top shelf, right over a ball on the bottom one); below means lower down,
+  // under it; next to means side by side (two toys in places beside each other on one shelf); and between means in the middle of two, with
+  // one thing on each side, so a toy between two others is next to each of them too, and no question offers next to while between is the
+  // answer. The lesson models each kind its banks ask in the bank's own words with the answer in the next sentence: where is the toy, tap
+  // the picture where it is, what is above, below or next to a toy, which picture shows a toy put somewhere, and yes or no, asked both ways.
+  // Saying the words is the child's own talk, which the app cannot hear, and P-MATH 10's directions about the child's own position (a toy
+  // held above the head, then below the knees, and standing between two friends) are the turn's. The shelf is a low one the child reaches
+  // without climbing. Makoa and Tsion, new names read against every early-years name by their letters and their sound, put the toys away
+  // with their teacher in its painting, P243, and its first line. It is the first lesson about these four words, and it says what each
+  // means, so it needs none first. Line 12, the turn, shows no picture; every other line shows the toys it names, drawn by WhereScene in src/ui.jsx.
+  {
+    id: 'above-below-between',
+    skill: 'Shapes',
+    order: 39,
+    requires: [],
+    requiresWhy: 'Above, below, next to and between is the first lesson about these four words, and it says what each one means in its own lines, so it needs no lesson first.',
+    title: 'Above, below, next to and between',
+    tagline: 'Where is it on the shelf?',
+    lesson: {
+      paragraphs: ['Above, below, next to and between tell where a thing is. Above means higher up, over it. Below means lower down, under it. A teddy on the top shelf, just over a ball, is above the ball, and the ball is below the teddy.',
+        'Next to means side by side. Between means in the middle of two, with one thing on each side. A toy between two others is next to each of them too.',
+        'Try it with your grown-up, with a few toys on a low shelf you can reach without climbing.'],
+      keyIdea: 'Above, below, next to and between tell where a thing is.',
+      example: { kind: 'where', show: 'shelf-x.teddy.x-x.ball.x', caption: 'The teddy is above the ball.' },
+      // P243 paints Makoa and Tsion at the toy shelf with their teacher, on the line that names them (docs/ART-REQUESTS.md). Until it is
+      // painted, the line's drawing of the shelf shows.
+      pictures: [{ serial: 'P243', alt: 'Two small children at a low wooden toy shelf with two shelves, a boy with dark brown hair swept up in a quiff and medium brown skin in a sky-blue polo shirt setting a brown teddy bear on the top shelf, and a girl with black hair in two plaits tied with yellow ribbons and dark brown skin in a cherry-red jumper setting a big red ball on the bottom shelf, just under the teddy, and their teacher crouching beside them, a woman with auburn hair pinned up in a French twist and freckled fair skin in a sage-green blouse, all three smiling', step: 0 }],
+      script: [
+        { say: 'Makoa and Tsion put the toys away on the shelf with their teacher. Makoa puts the teddy on the top shelf, and Tsion puts the ball on the bottom shelf.', show: { kind: 'where', show: 'shelf-x.teddy.x-x.ball.x' } },
+        { say: 'The teddy is above the ball. Above means higher up, over the top of it. Now look at the ball, down on the bottom shelf. The ball is below the teddy, and below means lower down, under it.', show: { kind: 'where', show: 'shelf-x.teddy.x-x.ball.x' } },
+        // The where-is-it kind, asked in its bank's own words with its answer after it.
+        { say: 'Where is the cup? Below the block! The cup is lower down, under the block.', show: { kind: 'where', show: 'shelf-x.x.block-x.x.cup' } },
+        { say: 'Makoa puts the ball next to the block. Next to means side by side.', show: { kind: 'where', show: 'shelf-x.x.x-ball.block.x' } },
+        { say: 'Tsion puts the teddy between the ball and the cup. Between means in the middle of two, with one thing on each side. So the teddy is next to the ball, and it is next to the cup too!', show: { kind: 'where', show: 'shelf-x.x.x-ball.teddy.cup' } },
+        // The tap kind.
+        { say: 'Tap the picture where the block is above the cup. That block is higher up, just over the cup! In the other picture, the block is below the cup, lower down.', show: { kind: 'pair', a: { kind: 'where', show: 'shelf-x.block.x-x.cup.x' }, b: { kind: 'where', show: 'shelf-x.cup.x-x.block.x' } } },
+        // The what kind.
+        { say: 'What is above the ball? The cup, just over it on the top shelf! And what is next to the ball? The block, sitting side by side with it on the bottom shelf.', show: { kind: 'where', show: 'shelf-x.cup.x-block.ball.x' } },
+        // The which-picture kind: a toy put somewhere, and a picture of it somewhere else.
+        { say: 'We put the teddy below the cup. Which picture shows it? The one with the teddy lower down, just under the cup! In the other picture, the teddy is next to the cup.', show: { kind: 'pair', a: { kind: 'where', show: 'shelf-x.cup.x-x.teddy.x' }, b: { kind: 'where', show: 'shelf-x.x.x-teddy.cup.x' } } },
+        { say: 'Where is the block? Between the cup and the teddy, in the middle of the two!', show: { kind: 'where', show: 'shelf-x.x.x-cup.block.teddy' } },
+        // The yes or no kind, asked both ways.
+        { say: 'Is the ball between the block and the teddy? No! The ball is at the end, next to the block. Is the block between the ball and the teddy? Yes!', show: { kind: 'where', show: 'shelf-x.x.x-ball.block.teddy' } },
+        { say: 'Is the cup next to the teddy? No, the cup is above the teddy, just over it. Is the cup above the teddy? Yes!', show: { kind: 'where', show: 'shelf-cup.x.x-teddy.x.x' } },
+        { say: 'Now you try, with your grown-up. Hold a toy above your head, then below your knees. Then stand between two friends, with one friend on each side!', show: null },
+        { say: 'Above, below, next to and between tell where a thing is. The block is between the ball and the teddy, next to each of them.', show: { kind: 'where', show: 'shelf-x.x.x-ball.block.teddy' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.4 (uses positional words including first, last, above, below, front, behind, next to, and between.), in part, since the lesson teaches four of its words, above meaning higher up, over it, below meaning lower down, under it, next to meaning side by side, and between meaning in the middle of two, with one thing on each side, with toys on a shelf of two shelves, and asks the child where a toy is, which picture shows a toy above, below, next to or between others, what is above, below or next to a toy, which picture shows a toy put above, below or next to another, and yes or no about where a toy is, with a turn of the child\'s own to hold a toy above the head and below the knees and to stand between two friends, while first, last, front and behind are taught in First, last, in front and behind, and the child\'s own use of the words in talk is the child\'s own, which the app cannot hear, and Head Start ELOF Goal P-MATH 10 (explores the positions of objects in space), whose 48 to 60 month progression reads "Increasingly understands spatial vocabulary. Follows directions involving their own position in space, such as "Move to the front of the line."", in part, since the lesson teaches the spatial words above, below, next to and between for where things are, with a turn that asks the child to hold a toy above the head and below the knees and to stand between two friends, while the child\'s own following of directions about their own position is the child\'s own, which the app cannot see.'],
+    generators: ['p4-spot-word', 'p4-spot-tap', 'p4-spot-what', 'p4-spot-two', 'p4-spot-yesno'],
+  },
+  // First, last, in front and behind (pass OH, engineer E1, PK4 V.B.4 in part with Head Start's P-MATH 10 in part; the lead's brief,
+  // engineer E1's words). In plain terms: in a line of animals walking to a pond, first is at the front of the line, where the line is
+  // going, and last is at the end, the line walking either way across the screen, so first is never only the one on one side; and by a
+  // tree, in front of it means closer to us, so we see all of the animal and it hides part of the tree, and behind it means at its back,
+  // so the tree hides part of the animal (its head and tail show past the trunk), each true from where the picture looks. V.B.4's word
+  // front is taught as in front of, as its citation says. Behind is said only of the tree, never of a line, so the word keeps one meaning
+  // here. The lesson models each kind its banks ask in the bank's own words with the answer in the next sentence: who is first, last or in the middle,
+  // where an animal is in the line, where an animal is by the tree, tap the picture where it is, and yes or no, asked both ways. Saying the
+  // words is the child's own talk, which the app cannot hear, and P-MATH 10's directions about the child's own position (standing in a line,
+  // in front of a chair and behind it) are the turn's, its 48 to 60 month example being "Move to the front of the line." Mansur and Tekla,
+  // new names read against every early-years name by their letters and their sound, watch the animals with their teacher in its painting,
+  // P244, and its first line. It is the first lesson about these words, and it says what each means, so it needs none first. Line 11, the
+  // turn, shows no picture; every other line shows the animals it names, drawn by WhereScene in src/ui.jsx.
+  {
+    id: 'first-and-last',
+    skill: 'Shapes',
+    order: 40,
+    requires: [],
+    requiresWhy: 'First, last, in front and behind is the first lesson about these words, and it says what each one means in its own lines, so it needs no lesson first.',
+    title: 'First, last, in front and behind',
+    tagline: 'Who is first in line?',
+    lesson: {
+      paragraphs: ['First, last, in front of and behind tell where a thing is. In a line, the first one is at the front of the line, where the line is going. The last one is at the end of the line.',
+        'In front of a tree means closer to us, so we see all of the animal, and it hides part of the tree. Behind the tree means at the back of it, so the tree hides part of the animal.',
+        'Try it with your grown-up and your friends. Stand in a line, and say who is first and who is last.'],
+      keyIdea: 'First, last, in front of and behind tell where a thing is.',
+      example: { kind: 'where', show: 'line-r-duck-dog-pig', caption: 'The duck is first, and the pig is last.' },
+      // P244 paints Mansur and Tekla at the farm fence with their teacher, watching the line of animals, on the line that names them
+      // (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the animals shows.
+      pictures: [{ serial: 'P244', alt: 'Two small children standing at a low wooden farm fence with their teacher, watching a white duck, a brown dog and a pink pig walk in a line along a dirt path toward a small pond, a boy with black hair parted in the middle and warm brown skin in a burnt-orange jacket pointing at the duck at the front, and a girl with light brown hair held back by a wide headband and pale skin in a lilac raincoat, and their teacher, a woman with black hair in a sleek bob and golden-tan skin in a denim jacket, all three smiling', step: 0 }],
+      script: [
+        { say: 'Mansur and Tekla watch the farm animals with their teacher. Down the path, the duck, the dog and the pig walk in a line to the pond.', show: { kind: 'where', show: 'line-r-duck-dog-pig' } },
+        { say: 'The duck is first, at the front of the line, where the line is going. The pig is last, at the end of the line. In the middle walks the dog.', show: { kind: 'where', show: 'line-r-duck-dog-pig' } },
+        // The who kind, over a line walking the other way.
+        { say: 'This line walks the other way, to the pond. Who is first in line? The sheep is first, at the very front, so the sheep gets to the pond first! Who is last? The pig is last, way back at the end of the line. And who is in the middle of the line? The dog is.', show: { kind: 'where', show: 'line-l-sheep-dog-pig' } },
+        // The where-in-the-line kind.
+        { say: 'Where is the duck in the line? Last! The duck is at the end of the line. The dog is first, and the sheep is in the middle.', show: { kind: 'where', show: 'line-r-dog-sheep-duck' } },
+        { say: 'Now the dog stands in front of the tree. In front of means closer to us, so we see all of the dog, and the dog hides part of the tree.', show: { kind: 'where', show: 'dog-front-tree' } },
+        { say: 'The pig goes behind the tree. Behind means at the back of it, so the tree hides part of the pig. We see the pig\'s head and its tail.', show: { kind: 'where', show: 'pig-behind-tree' } },
+        // The where-by-the-tree kind.
+        { say: 'Where is the sheep? Behind the tree! The tree hides part of the sheep.', show: { kind: 'where', show: 'sheep-behind-tree' } },
+        // The tap kind.
+        { say: 'Tap the picture where the duck is in front of the tree. We see all of that duck! In the other picture, the duck is behind the tree.', show: { kind: 'pair', a: { kind: 'where', show: 'duck-front-tree' }, b: { kind: 'where', show: 'duck-behind-tree' } } },
+        // The yes or no kind, asked both ways.
+        { say: 'Is the dog last in line? No, the dog is first, at the front. The pig is in the middle, and the sheep is last. Is the dog first in line? Yes!', show: { kind: 'where', show: 'line-l-dog-pig-sheep' } },
+        { say: 'Is the pig behind the tree? No, we see all of the pig, so the pig is in front of the tree. Is the pig in front of the tree? Yes!', show: { kind: 'where', show: 'pig-front-tree' } },
+        { say: 'Now you try, with your grown-up. Stand in a line with your friends, and say who is first and who is last. Then stand in front of a chair, and then behind it!', show: null },
+        { say: 'First, last, in front of and behind tell where a thing is. The duck is first in line, the pig is in the middle, and the sheep is last.', show: { kind: 'where', show: 'line-r-duck-pig-sheep' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.4 (uses positional words including first, last, above, below, front, behind, next to, and between.), in part, since the lesson teaches four of its words, first meaning at the front of a line, where the line is going, last meaning at the end of the line, front taught as in front of, meaning closer to us, so we see all of a thing and it hides part of what is behind it, and behind meaning at the back of a thing, so that thing hides part of it, with a line of animals walking to a pond and an animal by a tree, and asks the child who is first, last or in the middle of a line, where an animal is in the line, where an animal is by a tree, which picture shows an animal in front of a tree or behind it, and yes or no about where an animal is, with a turn of the child\'s own to stand in a line and say who is first and who is last, and to stand in front of a chair and behind it, while above, below, next to and between are taught in Above, below, next to and between, and the child\'s own use of the words in talk is the child\'s own, which the app cannot hear, and Head Start ELOF Goal P-MATH 10 (explores the positions of objects in space), whose 48 to 60 month progression reads "Increasingly understands spatial vocabulary. Follows directions involving their own position in space, such as "Move to the front of the line."", in part, since the lesson teaches the spatial words first, last, in front of and behind for where things are, with a turn that asks the child to stand in a line and to stand in front of a chair and behind it, while the child\'s own following of directions about their own position is the child\'s own, which the app cannot see.'],
+    generators: ['p4-line-who', 'p4-line-word', 'p4-line-where', 'p4-line-tap', 'p4-line-yesno'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -40732,6 +40894,242 @@ Object.assign(GENERATORS, {
   'p4-build-what': (rng) => of1What(rng, 4), 'p4-build-set': (rng) => of1Set(rng, 4), 'p4-build-make': (rng) => of1Make(rng), 'p4-build-fits': (rng) => of1Fits(rng, 4), 'p4-build-yesno': (rng) => of1YesNo(rng, OF1_YESNO4),
 });
 
+// ---- Pass OH (engineer E1): where things are, In, on and under (pre-K 3), Above, below, next to and between and First, last, in front
+// and behind (pre-K 4), PK3 and PK4 V.B.4 in part, with Head Start's P-MATH 10 in part. In plain terms: a word of place tells where a
+// thing is, and each lesson teaches its words with things a young child knows, each drawn so its place is plain (WhereScene in
+// src/ui.jsx). At pre-K 3: in means inside it (a ball, a teddy or a cat in an open box, its flaps up, peeking out; a spoon in a cup), on
+// means on top of it, resting on it (on a table, a bed, a chair, or a shut box), and under means below it, with the other thing over it
+// (on the floor under a table, a bed or a chair). At pre-K 4, on a shelf of two shelves, each with three places: above means higher up,
+// over it, and below lower down, under it (one toy right over another, on the shelf above), next to side by side (two toys in places
+// beside each other on one shelf), and between in the middle of two, with one thing on each side (the middle one of three in a row, which
+// is next to each of the others too). And in a line of animals walking to a pond, first is at the front, where the line is going, and
+// last at the end, the line walking right or left, so first is never only the one on one side; in front of a tree means closer to us, so
+// we see all of the animal and it hides part of the tree, and behind it means at its back, so the tree hides part of the animal, each
+// true from where the picture looks (left and right are not this standard's words, and no line says them). The app cannot hear a child,
+// so the questions ask where a thing is, which picture shows a place, what is at a place, which of four pictures shows a toy put at a
+// place, and yes or no about a place, and the child's own saying of the words, to a grown-up, is the child's own talk (each citation says so).
+// A picture is a where: token (where:cat-under-table), its words oh1Said's (what a screen reader hears) and describeChoice's.
+//
+// What a picture shows, read from its name: a thing alone (ball), a thing at a place (cat-under-table, ball-in-box, teddy-on-box, the box
+// open for in and shut for on), two things at one place (ball-on-table-cat-under: the first on it, the second under it), a shelf of two
+// shelves with three places each (shelf-x.teddy.x-x.ball.x: the top shelf's three places, then the bottom shelf's, x an empty place), a
+// line (line-r-duck-dog-pig: walking right, the duck first and the pig last; line-l walks left), and an animal by a tree (dog-front-tree,
+// dog-behind-tree).
+export const OH1_TOYS3 = ['ball', 'teddy', 'cat'];
+export const OH1_TOYS4 = ['ball', 'teddy', 'block', 'cup'];
+export const OH1_ANIMALS = ['duck', 'dog', 'pig', 'sheep'];
+const OH1_REFS3 = ['box', 'table', 'bed', 'chair'];
+// Read a picture's name into what it shows; null for a name no drawing has.
+export function oh1Scene(show) {
+  const s = String(show || ''); let m;
+  if ([...OH1_TOYS3, ...OH1_TOYS4, ...OH1_ANIMALS].includes(s)) return { type: 'lone', thing: s };
+  if ((m = /^(ball|teddy|cat)-on-(table|bed|chair)-(ball|teddy|cat)-under$/.exec(s)) && m[1] !== m[3]) return { type: 'two', top: m[1], ref: m[2], low: m[3] };
+  if ((m = /^(ball|teddy|cat)-(in|on)-box$/.exec(s))) return { type: 'at', thing: m[1], pos: m[2], ref: 'box' };
+  if ((m = /^(ball|teddy|cat)-(on|under)-(table|bed|chair)$/.exec(s))) return { type: 'at', thing: m[1], pos: m[2], ref: m[3] };
+  if (s === 'spoon-in-cup') return { type: 'at', thing: 'spoon', pos: 'in', ref: 'cup' };
+  if ((m = /^shelf-([a-z.]+)-([a-z.]+)$/.exec(s))) { const top = m[1].split('.'); const bottom = m[2].split('.'); const ok = (row) => row.length === 3 && row.every((x) => x === 'x' || OH1_TOYS4.includes(x));
+    const all = [...top, ...bottom].filter((x) => x !== 'x'); return ok(top) && ok(bottom) && all.length >= 2 && new Set(all).size === all.length ? { type: 'shelf', top, bottom } : null; }
+  if ((m = /^line-(r|l)-([a-z]+)-([a-z]+)-([a-z]+)$/.exec(s))) { const order = [m[2], m[3], m[4]]; return order.every((a) => OH1_ANIMALS.includes(a)) && new Set(order).size === 3 ? { type: 'line', dir: m[1], order } : null; }
+  if ((m = /^(duck|dog|pig|sheep)-(front|behind)-tree$/.exec(s))) return { type: 'tree', thing: m[1], pos: m[2] };
+  return null;
+}
+// The things a picture shows, each named once: what a lesson line must say for the picture it shows (tests/scripts.test.mjs).
+export function oh1Nouns(show) { const sc = oh1Scene(show); if (!sc) return [];
+  if (sc.type === 'lone') return [sc.thing]; if (sc.type === 'at') return [sc.thing, sc.ref]; if (sc.type === 'two') return [sc.top, sc.ref, sc.low];
+  if (sc.type === 'shelf') return [...sc.top, ...sc.bottom].filter((x) => x !== 'x'); if (sc.type === 'line') return [...sc.order]; return [sc.thing, 'tree']; }
+// What a shelf shows, said: each toy right over another (above), the middle of three in a row (between), and two side by side (next to).
+function oh1ShelfSaid(top, bottom, a = 'a') { const out = [];
+  for (let c = 0; c < 3; c += 1) if (top[c] !== 'x' && bottom[c] !== 'x') out.push(`${a} ${top[c]} above ${a} ${bottom[c]}`);
+  for (const row of [top, bottom]) { const on = row.filter((x) => x !== 'x');
+    if (on.length === 3) out.push(`${a} ${row[1]} between ${a} ${row[0]} and ${a} ${row[2]}`);
+    else if (on.length === 2 && (row[1] !== 'x')) out.push(`${a} ${on[0]} next to ${a} ${on[1]}`); }
+  return out; }
+// A picture's words, as a screen reader hears it (an article first).
+export function oh1Said(show) { const sc = oh1Scene(show); if (!sc) return '';
+  const an = (w) => (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w;
+  if (sc.type === 'lone') return an(sc.thing);
+  if (sc.type === 'at') return sc.ref === 'box' ? (sc.pos === 'in' ? `${an(sc.thing)} in an open box` : `${an(sc.thing)} on a shut box`) : `${an(sc.thing)} ${sc.pos} ${an(sc.ref)}`;
+  if (sc.type === 'two') return `${an(sc.top)} on ${an(sc.ref)}, and ${an(sc.low)} under it`;
+  if (sc.type === 'shelf') return `a shelf with ${oh1ShelfSaid(sc.top, sc.bottom).join(', and ')}`;
+  if (sc.type === 'line') return `a line of animals walking to a pond, the ${sc.order[0]} first, the ${sc.order[1]} in the middle and the ${sc.order[2]} last`;
+  return sc.pos === 'front' ? `${an(sc.thing)} in front of a tree` : `${an(sc.thing)} behind a tree, the tree hiding part of it`; }
+// What each word means, as the lines say it, and how a reason says a thing is not there.
+const OH1_MEANS = { in: 'inside it', on: 'on top of it', under: 'below it', above: 'higher up', below: 'lower down', 'next to': 'side by side', between: 'in the middle of two' };
+const OH1_NOT = { in: 'inside', on: 'on top of', under: 'below' };
+const oh1Cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+// Where a thing is, said with its meaning (the explanation's second sentence at pre-K 3).
+const oh1At3 = (t, p, r) => (p === 'in' ? `The ${t} is in the ${r}, inside it.` : p === 'on' ? `The ${t} is on the ${r}, on top of it.` : `The ${t} is under the ${r}, below it. The ${r} is over the ${t}.`);
+// The places a pre-K 3 picture can show: in a box (open) or on it (shut), and on or under a table, a bed or a chair. A spoon in a cup is
+// the lesson's own example, and the which-word bank's too.
+const OH1_PAIR3 = (r) => (r === 'box' ? ['in', 'on'] : ['on', 'under']);
+// In, on or under? A thing at one place, and the three words to tap, each said aloud. Each word is the answer a third of the time (its
+// place first, then its picture), so a child who always taps one word is right a third of the time; each wrong word's reason says what
+// it means and that the thing is not there (in, of a thing on or under a table, a bed or a chair, that it is not inside anything), never
+// the answer's meaning, since two words are still open after a first wrong tap.
+const OH1_WORD3 = { in: ['ball-in-box', 'teddy-in-box', 'cat-in-box', 'spoon-in-cup'], on: ['ball-on-table', 'teddy-on-bed', 'cat-on-chair', 'teddy-on-box', 'ball-on-chair', 'cat-on-table'],
+  under: ['ball-under-table', 'cat-under-bed', 'teddy-under-chair', 'cat-under-table', 'ball-under-bed', 'teddy-under-table'] };
+function oh1Word3(rng) { const p = pick(rng, ['in', 'on', 'under']); const body = pick(rng, OH1_WORD3[p]); const { thing: t, ref: r } = oh1Scene(body); const others = ['in', 'on', 'under'].filter((w) => w !== p);
+  return { type: 'choice', story: null, prompt: `Where is the ${t}?`, choices: shuffle(rng, ['in', 'on', 'under']), answer: p, aboutWords: [`word ${body}`],
+    explain: `${oh1Cap(p)}. ${oh1At3(t, p, r)}`, visual: { kind: 'where', show: body }, explainVisual: null,
+    whyNot: Object.fromEntries(others.map((w) => [w, { name: oh1Cap(w), why: w === 'in' && !['box', 'cup'].includes(r) ? `means ${OH1_MEANS[w]}, and the ${t} is not inside anything.` : `means ${OH1_MEANS[w]}, and the ${t} is not ${OH1_NOT[w]} the ${r}.` }])), alsoRight: [] }; }
+// Tap the picture where a thing is at a place: two pictures of one thing at one place, in or on a box, or on or under a table, a bed or
+// a chair, and either asked, so each picture is the answer as often as it is wrong.
+function oh1Tap3(rng) { const r = pick(rng, OH1_REFS3); const t = pick(rng, OH1_TOYS3); const [p, q] = shuffle(rng, OH1_PAIR3(r)); const answer = `where:${t}-${p}-${r}`; const wrong = `where:${t}-${q}-${r}`;
+  return { type: 'choice', story: null, prompt: `Tap the picture where the ${t} is ${p} the ${r}.`, choices: shuffle(rng, [answer, wrong]), answer, aboutWords: [`tap ${t} ${p} ${r}`],
+    explain: `The ${t} ${p} the ${r}. ${oh1At3(t, p, r)}`, visual: null, explainVisual: null,
+    whyNot: { [wrong]: { name: `The ${t} ${q} the ${r}`, why: `is ${OH1_NOT[q]} the ${r}, not ${p} it.` } }, alsoRight: [] }; }
+// What is on it, or under it? Two toys at one table, bed or chair, one on it and one under it, and the two toys to tap: the same two
+// for either question, so each toy is the answer half the time.
+function oh1What3(rng) { const r = pick(rng, ['table', 'bed', 'chair']); const [a, b] = shuffle(rng, OH1_TOYS3).slice(0, 2); const p = pick(rng, ['on', 'under']); const ans = p === 'on' ? a : b; const other = p === 'on' ? b : a;
+  return { type: 'choice', story: null, prompt: `What is ${p} the ${r}?`, choices: shuffle(rng, [`where:${a}`, `where:${b}`]), answer: `where:${ans}`, aboutWords: [`what ${r} ${p}`],
+    explain: `The ${ans}. The ${a} is on the ${r}, and the ${b} is under it.`, visual: { kind: 'where', show: `${a}-on-${r}-${b}-under` }, explainVisual: null,
+    whyNot: { [`where:${other}`]: { name: `The ${other}`, why: `is ${p === 'on' ? 'under' : 'on'} the ${r}, not ${p} it.` } }, alsoRight: [] }; }
+// We put a toy on or under one of two things: which of four pictures shows it? All four corners show (on and under each of the two
+// things), so the answer is never the one picture most like the others (the lesson brief's item 2 on a question of two ideas), and each
+// corner is the answer a quarter of the time. A reason after a wrong tap says what the tapped picture shows.
+const OH1_TWO_REFS = [['table', 'bed'], ['table', 'chair'], ['bed', 'chair']];
+function oh1Two3(rng) { const refs = pick(rng, OH1_TWO_REFS); const t = pick(rng, ['ball', 'teddy']); const p = pick(rng, ['on', 'under']); const r = pick(rng, refs);
+  const tok = (pp, rr) => `where:${t}-${pp}-${rr}`; const answer = tok(p, r); const all = refs.flatMap((rr) => ['on', 'under'].map((pp) => [pp, rr]));
+  const whyOf = (pp, rr) => (rr === r ? `is ${OH1_NOT[pp]} the ${r}, not ${p} it.` : pp === p ? `is ${p} the ${rr}, not the ${r}.` : `is ${pp} the ${rr}, not ${p} the ${r}.`);
+  return { type: 'choice', story: null, prompt: `We put the ${t} ${p} the ${r}. Which picture shows it?`, choices: shuffle(rng, all.map(([pp, rr]) => tok(pp, rr))), answer, aboutWords: [`two ${t} ${p} ${r}`],
+    explain: `The ${t} ${p} the ${r}. ${oh1At3(t, p, r)}`, visual: null, explainVisual: null,
+    whyNot: Object.fromEntries(all.filter(([pp, rr]) => tok(pp, rr) !== answer).map(([pp, rr]) => [tok(pp, rr), { name: `The ${t} ${pp} the ${rr}`, why: whyOf(pp, rr) }])), alsoRight: [] }; }
+// Yes or no: ten pictures, each asked once with its own place (Yes) and once with the other place it could be (No): in or on a box,
+// on or under a table, a bed or a chair. Two things in an open box and two on a shut one, three on a table, a bed or a chair and three
+// under one, so in, on and under, every toy, every thing it is at and every picture are each Yes as often as No, and no one word tells the
+// answer. The cat is never asked about a box, since "Is the cat in the box?" holds no word of four letters for its reason to name, as
+// every pre-K yes or no reason does (the rules test's pass MQ check, which caught the engineer's first build of twelve).
+const OH1_YESNO3_PICS = ['ball-in-box', 'teddy-in-box', 'ball-on-box', 'teddy-on-box', 'ball-on-table', 'teddy-on-bed', 'cat-on-chair', 'cat-under-table', 'ball-under-bed', 'teddy-under-chair'];
+function oh1YesNo3(rng) { const body = pick(rng, OH1_YESNO3_PICS); const { thing: t, pos: p, ref: r } = oh1Scene(body); const q = OH1_PAIR3(r).find((w) => w !== p); const yes = rng() < 0.5; const asked = yes ? p : q;
+  const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+  const explain = yes ? `Yes. ${oh1At3(t, p, r)}` : `No. The ${t} is ${p} the ${r}, not ${q} it.`;
+  const why = yes ? `would mean the ${t} is not ${p} the ${r}, but it is.` : `would mean the ${t} is ${q} the ${r}, but it is ${p} the ${r}.`;
+  return { type: 'choice', story: null, prompt: `Is the ${t} ${asked} the ${r}?`, choices: yesNo(rng), answer, aboutWords: [`yesno ${body}`], explain, visual: { kind: 'where', show: body }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] }; }
+
+// Pre-K 4, the shelf. A shelf token from its two rows of three places.
+const oh1Shelf = (top, bottom) => `shelf-${top.join('.')}-${bottom.join('.')}`;
+const oh1Row = (things, at) => { const row = ['x', 'x', 'x']; things.forEach((t, i) => { row[at + i] = t; }); return row; };
+// A toy right over another, in place c (0 to 2), on the shelf above.
+const oh1Over = (a, b, c) => oh1Shelf(oh1Row([a], c), oh1Row([b], c));
+// Two toys side by side on the bottom shelf, from place at (0 or 1), and three in a row there.
+const oh1Side = (a, b, at = 0) => oh1Shelf(['x', 'x', 'x'], oh1Row([a, b], at));
+const oh1Three = (a, m, b) => oh1Shelf(['x', 'x', 'x'], [a, m, b]);
+// The explanation's second sentence at pre-K 4: where a toy is, with the word's meaning.
+const oh1At4 = (t, w, ref) => (w === 'between' ? `The ${t} is between the ${ref[0]} and the ${ref[1]}, in the middle of the two.` : `The ${t} is ${w} the ${ref[0]}, ${OH1_MEANS[w]}.`);
+// Where is it? A toy on the shelf, and three of the four words to tap, each said aloud. Each word is the answer a quarter of the time, and
+// each is left off a quarter of the time, so a child who always taps one word is right a third of the time (the engineer's sum: next to is
+// left off whenever between is the answer, since the middle toy is next to each of the others too; above is left off two times in three
+// when below is the answer and between one in three, below the same when above is, and above, below and between a third of the time each
+// when next to is). Every word offered but the answer is false of the toy asked, and each wrong word's reason says what it means and
+// that the toy is not so, never the answer's meaning.
+const OH1_LEAVE = { above: ['below', 'below', 'between'], below: ['above', 'above', 'between'], 'next to': ['above', 'below', 'between'], between: ['next to'] };
+function oh1Word4(rng) { const w = pick(rng, ['above', 'below', 'next to', 'between']); const [a, b, c] = shuffle(rng, OH1_TOYS4); let body; let t; let ref;
+  if (w === 'above' || w === 'below') { body = oh1Over(a, b, pick(rng, [0, 1, 2])); t = w === 'above' ? a : b; ref = [w === 'above' ? b : a]; }
+  else if (w === 'next to' && rng() < 0.5) { body = oh1Side(a, b, pick(rng, [0, 1])); t = a; ref = [b]; }
+  else if (w === 'next to') { body = oh1Three(a, b, c); t = pick(rng, [a, c]); ref = [b]; }
+  else { body = oh1Three(a, b, c); t = b; ref = [a, c]; }
+  const leave = pick(rng, OH1_LEAVE[w]); const offered = ['above', 'below', 'next to', 'between'].filter((x) => x !== leave);
+  const whyOf = (x) => (x === 'between' ? `means ${OH1_MEANS[x]}, and the ${t} is not between two toys.` : `means ${OH1_MEANS[x]}, and the ${t} is not ${x} another toy.`);
+  return { type: 'choice', story: null, prompt: `Where is the ${t}?`, choices: shuffle(rng, offered), answer: w, aboutWords: [`word ${w} ${t}`],
+    explain: `${oh1Cap(w)}. ${oh1At4(t, w, ref)}`, visual: { kind: 'where', show: body }, explainVisual: null,
+    whyNot: Object.fromEntries(offered.filter((x) => x !== w).map((x) => [x, { name: oh1Cap(x), why: whyOf(x) }])), alsoRight: [] }; }
+// Tap the picture: two shelves, each the answer of one of two questions, so each picture is the answer as often as it is wrong: a toy over
+// another and the same two the other way up (above, or below), two side by side and one over the other (next to, or above), and three in
+// a row with the asked toy in the middle or at the end (between, asked of the middle toy of either picture).
+function oh1Tap4(rng) { const kind = pick(rng, ['over', 'side', 'row']); const [a, b, c] = shuffle(rng, OH1_TOYS4); const first = rng() < 0.5; let pics; let prompt; let said; let why;
+  // Each reason says what the other picture shows instead, in eighteen words or fewer.
+  if (kind === 'over') { pics = [oh1Over(a, b, 1), oh1Over(b, a, 1)]; const w = first ? 'above' : 'below'; prompt = `Tap the picture where the ${a} is ${w} the ${b}.`; said = [`The ${a} ${w} the ${b}.`, oh1At4(a, w, [b])]; why = `shows the ${a} ${first ? 'below' : 'above'} the ${b}, not ${w} it.`; }
+  else if (kind === 'side') { pics = [oh1Side(a, b), oh1Over(a, b, 1)]; const w = first ? 'next to' : 'above'; prompt = `Tap the picture where the ${a} is ${w} the ${b}.`; said = [`The ${a} ${w} the ${b}.`, oh1At4(a, w, [b])]; why = `shows the ${a} ${first ? 'above' : 'next to'} the ${b}, not ${w} it.`; }
+  else { pics = [oh1Three(b, a, c), oh1Three(a, b, c)]; const [m, x, y] = first ? [a, b, c] : [b, a, c]; prompt = `Tap the picture where the ${m} is between the ${x} and the ${y}.`; said = [`The ${m} between the ${x} and the ${y}.`, oh1At4(m, 'between', [x, y])]; why = `shows the ${x} in the middle, not the ${m}.`; }
+  const answer = `where:${pics[first ? 0 : 1]}`; const wrong = `where:${pics[first ? 1 : 0]}`;
+  return { type: 'choice', story: null, prompt, choices: shuffle(rng, [answer, wrong]), answer, aboutWords: [`tap ${kind} ${first ? 'one' : 'two'}`],
+    explain: said.join(' '), visual: null, explainVisual: null,
+    whyNot: { [wrong]: { name: 'That picture', why } }, alsoRight: [] }; }
+// What is above it, below it, or next to it? Three toys on the shelf: one right over another and one beside the lower toy (asked what is
+// above the lower toy, or next to it), or one right over another and one beside the upper toy (asked what is below the upper toy, or next
+// to it). The two toys to tap are the same for either question, so each is the answer half the time.
+function oh1What4(rng) { const [a, b, s] = shuffle(rng, OH1_TOYS4); const c = pick(rng, [0, 1, 2]); const side = c === 0 ? 1 : c === 2 ? 1 : pick(rng, [0, 2]); const low = rng() < 0.5;
+  const top = ['x', 'x', 'x']; const bottom = ['x', 'x', 'x']; top[c] = a; bottom[c] = b; if (low) bottom[side] = s; else top[side] = s;
+  const ref = low ? b : a; const near = rng() < 0.5; const w = near ? 'next to' : low ? 'above' : 'below'; const ans = near ? s : low ? a : b; const other = ans === s ? (low ? a : b) : s;
+  const otherW = other === s ? 'next to' : low ? 'above' : 'below';
+  return { type: 'choice', story: null, prompt: `What is ${w} the ${ref}?`, choices: shuffle(rng, [`where:${ans}`, `where:${other}`]), answer: `where:${ans}`, aboutWords: [`what ${w} ${ref}`],
+    explain: `The ${ans}. ${oh1At4(ans, w, [ref])}`, visual: { kind: 'where', show: oh1Shelf(top, bottom) }, explainVisual: null,
+    whyNot: { [`where:${other}`]: { name: `The ${other}`, why: `is ${otherW} the ${ref}, not ${w} it.` } }, alsoRight: [] }; }
+// We put a toy above, below or next to one of two toys: which of four pictures shows it? All four corners show, two words by two toys
+// (above and below, above and next to, or below and next to), so the answer is never the one picture most like the others, and each
+// corner is the answer a quarter of the time.
+const OH1_TWO_WORDS = [['above', 'below'], ['above', 'next to'], ['below', 'next to']];
+const oh1Put = (t, w, r) => (w === 'above' ? oh1Over(t, r, 1) : w === 'below' ? oh1Over(r, t, 1) : oh1Side(t, r));
+function oh1Two4(rng) { const ws = pick(rng, OH1_TWO_WORDS); const [t, r1, r2] = shuffle(rng, OH1_TOYS4); const w = pick(rng, ws); const r = pick(rng, [r1, r2]);
+  const all = [r1, r2].flatMap((rr) => ws.map((ww) => [ww, rr])); const tok = (ww, rr) => `where:${oh1Put(t, ww, rr)}`; const answer = tok(w, r);
+  const whyOf = (ww, rr) => (rr === r ? `is ${ww} the ${r}, not ${w} it.` : ww === w ? `is ${w} the ${rr}, not the ${r}.` : `is ${ww} the ${rr}, not ${w} the ${r}.`);
+  return { type: 'choice', story: null, prompt: `We put the ${t} ${w} the ${r}. Which picture shows it?`, choices: shuffle(rng, all.map(([ww, rr]) => tok(ww, rr))), answer, aboutWords: [`two ${t} ${w} ${r}`],
+    explain: `The ${t} ${w} the ${r}. ${oh1At4(t, w, [r])}`, visual: null, explainVisual: null,
+    whyNot: Object.fromEntries(all.filter(([ww, rr]) => tok(ww, rr) !== answer).map(([ww, rr]) => [tok(ww, rr), { name: `The ${t} ${ww} the ${rr}`, why: whyOf(ww, rr) }])), alsoRight: [] }; }
+// Yes or no: nine kinds of picture, each asked once Yes and once No, eighteen rows, so above, below, next to and between, and every toy,
+// are each Yes as often as No (the engineer's tally: above two and two, below two and two, next to three and three, between two and two).
+// A No about between asks it of a toy at the end of a row, and the row's two ends are never next to each other, since the middle toy is
+// between them. [the picture's kind, the Yes question's words, the No question's words], a toy over another (X over Y), two side by side
+// (X and Y) or three in a row (A, M, B).
+const OH1_YESNO4 = [['over', 'X above Y', 'X below Y'], ['over', 'Y below X', 'Y above X'], ['over', 'X above Y', 'X next to Y'], ['over', 'Y below X', 'Y next to X'],
+  ['side', 'X next to Y', 'X above Y'], ['side', 'X next to Y', 'X below Y'], ['row', 'M between A and B', 'A between M and B'], ['row', 'A next to M', 'A between M and B'], ['row', 'M between A and B', 'A next to B']];
+function oh1YesNo4(rng) { const [kind, yesWords, noWords] = pick(rng, OH1_YESNO4); const [p, q, r] = shuffle(rng, OH1_TOYS4); const yes = rng() < 0.5;
+  const name = kind === 'row' ? { A: p, M: q, B: r } : { X: p, Y: q }; const body = kind === 'over' ? oh1Over(p, q, pick(rng, [0, 1, 2])) : kind === 'side' ? oh1Side(p, q, pick(rng, [0, 1])) : oh1Three(p, q, r);
+  const fill = (words) => words.replace(/\b[XYAMB]\b/g, (k) => `the ${name[k]}`); const words = fill(yes ? yesWords : noWords);
+  const [, subj, pred] = /^(the [a-z]+) (.*)$/.exec(words);
+  const truth = { over: `The ${p} is above the ${q}, ${OH1_MEANS.above}.`, side: `The ${p} is next to the ${q}, ${OH1_MEANS['next to']}.`, row: `The ${q} is between the ${p} and the ${r}, in the middle of the two.` }[kind];
+  const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+  return { type: 'choice', story: null, prompt: `Is ${subj} ${pred}?`, choices: yesNo(rng), answer, aboutWords: [`yesno ${body}`], explain: `${answer}. ${truth}`, visual: { kind: 'where', show: body }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${subj} is not ${pred}, but it is.` : `would mean ${subj} is ${pred}, but it is not.` } }, alsoRight: [] }; }
+
+// Pre-K 4, the line and the tree. A line of three of the four animals, walking right or left to the pond, the first named first.
+const oh1Line = (rng) => { const order = shuffle(rng, OH1_ANIMALS).slice(0, 3); return { dir: pick(rng, ['r', 'l']), order }; };
+const oh1LineTok = (l) => `line-${l.dir}-${l.order.join('-')}`;
+const OH1_ENDS = { first: 'first, at the front of the line', last: 'last, at the end of the line', middle: 'in the middle of the line' };
+// Who is first in line, last, or in the middle? A line, and its three animals to tap. Each place is asked a third of the time, so each
+// animal of a line is the answer as often as the others, and a child who saw only the line, not the question, is right a third of the
+// time (the engineer's blind read of the first build, which asked first or last alone: 53 percent, as either end was right half the
+// time). A reason after a wrong tap says where the tapped animal is, never where the answer is.
+function oh1Who(rng) { const l = oh1Line(rng); const w = pick(rng, ['first', 'middle', 'last']); const at = { first: 0, middle: 1, last: 2 }; const ans = l.order[at[w]];
+  const placeOf = (a) => ['first', 'middle', 'last'][l.order.indexOf(a)];
+  return { type: 'choice', story: null, prompt: w === 'middle' ? 'Who is in the middle of the line?' : `Who is ${w} in line?`, choices: shuffle(rng, l.order.map((a) => `where:${a}`)), answer: `where:${ans}`, aboutWords: [`who ${w}`],
+    explain: `The ${ans}. The ${ans} is ${OH1_ENDS[w]}.`, visual: { kind: 'where', show: oh1LineTok(l) }, explainVisual: null,
+    whyNot: Object.fromEntries(l.order.filter((a) => a !== ans).map((a) => [`where:${a}`, { name: `The ${a}`, why: `is ${OH1_ENDS[placeOf(a)]}.` }])), alsoRight: [] }; }
+// Where is it in the line, first or last? An animal at one end of a line, and the two words to tap, each the answer half the time.
+function oh1LineWord(rng) { const l = oh1Line(rng); const w = pick(rng, ['first', 'last']); const t = w === 'first' ? l.order[0] : l.order[2]; const o = w === 'first' ? 'last' : 'first';
+  return { type: 'choice', story: null, prompt: `Where is the ${t} in the line?`, choices: shuffle(rng, ['first', 'last']), answer: w, aboutWords: [`line ${w}`],
+    explain: `${oh1Cap(w)}. The ${t} is ${OH1_ENDS[w].replace(/^[a-z]+, /, '')}.`, visual: { kind: 'where', show: oh1LineTok(l) }, explainVisual: null,
+    whyNot: { [o]: { name: oh1Cap(o), why: `means ${OH1_ENDS[o].replace(/^[a-z]+, /, '')}, and the ${t} is not there.` } }, alsoRight: [] }; }
+// In front of the tree, or behind it? An animal by a tree: in front of it, all of the animal shows and it hides part of the tree; behind
+// it, the tree hides part of the animal. Two places to tap, each the answer half the time.
+const OH1_TREE = { front: 'in front of the tree', behind: 'behind the tree' };
+const oh1TreeSays = (t, p) => (p === 'front' ? `We see all of the ${t}, and it hides part of the tree.` : `The tree hides part of the ${t}.`);
+function oh1Where(rng) { const t = pick(rng, OH1_ANIMALS); const p = pick(rng, ['front', 'behind']); const o = p === 'front' ? 'behind' : 'front';
+  return { type: 'choice', story: null, prompt: `Where is the ${t}?`, choices: shuffle(rng, [OH1_TREE.front, OH1_TREE.behind]), answer: OH1_TREE[p], aboutWords: [`tree ${p}`],
+    explain: `${oh1Cap(OH1_TREE[p])}. ${oh1TreeSays(t, p)}`, visual: { kind: 'where', show: `${t}-${p}-tree` }, explainVisual: null,
+    whyNot: { [OH1_TREE[o]]: { name: oh1Cap(OH1_TREE[o]), why: o === 'behind' ? `would mean the tree hides part of the ${t}, and it does not.` : `would mean we see all of the ${t}, and we do not.` } }, alsoRight: [] }; }
+// Tap the picture where an animal is in front of the tree, or behind it: the same animal both ways, either asked.
+function oh1TreeTap(rng) { const t = pick(rng, OH1_ANIMALS); const p = pick(rng, ['front', 'behind']); const o = p === 'front' ? 'behind' : 'front'; const answer = `where:${t}-${p}-tree`; const wrong = `where:${t}-${o}-tree`;
+  return { type: 'choice', story: null, prompt: `Tap the picture where the ${t} is ${OH1_TREE[p]}.`, choices: shuffle(rng, [answer, wrong]), answer, aboutWords: [`treetap ${t} ${p}`],
+    explain: `The ${t} ${OH1_TREE[p]}. ${oh1TreeSays(t, p)}`, visual: null, explainVisual: null,
+    whyNot: { [wrong]: { name: `The ${t} ${OH1_TREE[o]}`, why: o === 'front' ? `shows all of the ${t}, nothing hiding it.` : 'shows the tree hiding part of it.' } }, alsoRight: [] }; }
+// Yes or no: a line asked who is first (Yes for the first animal, No for the last) or who is last (Yes for the last, No for the first),
+// and an animal by the tree asked both ways, so first, last, in front of and behind, and every animal, are each Yes as often as No.
+function oh1YesNoLine(rng) { const yes = rng() < 0.5; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+  if (rng() < 0.5) { const l = oh1Line(rng); const w = pick(rng, ['first', 'last']); const want = w === 'first' ? l.order[0] : l.order[2]; const t = yes ? want : (w === 'first' ? l.order[2] : l.order[0]);
+    const where = t === l.order[0] ? 'first' : 'last';
+    return { type: 'choice', story: null, prompt: `Is the ${t} ${w} in line?`, choices: yesNo(rng), answer, aboutWords: [`yesno ${oh1LineTok(l)}`], explain: `${answer}. The ${t} is ${OH1_ENDS[where]}.`, visual: { kind: 'where', show: oh1LineTok(l) }, explainVisual: null,
+      whyNot: { [wrong]: { name: wrong, why: yes ? `would mean the ${t} is not ${w} in line, but it is.` : `would mean the ${t} is ${w} in line, but it is ${where}.` } }, alsoRight: [] }; }
+  const t = pick(rng, OH1_ANIMALS); const p = pick(rng, ['front', 'behind']); const asked = yes ? p : (p === 'front' ? 'behind' : 'front');
+  return { type: 'choice', story: null, prompt: `Is the ${t} ${OH1_TREE[asked]}?`, choices: yesNo(rng), answer, aboutWords: [`yesno ${t}-${p}-tree`],
+    explain: `${answer}. The ${t} is ${OH1_TREE[p]}. ${oh1TreeSays(t, p)}`, visual: { kind: 'where', show: `${t}-${p}-tree` }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why: yes ? `would mean the ${t} is not ${OH1_TREE[p]}, but it is.` : `would mean the ${t} is ${OH1_TREE[asked]}, but it is ${OH1_TREE[p]}.` } }, alsoRight: [] }; }
+Object.assign(GENERATORS, {
+  'p3-place-word': (rng) => oh1Word3(rng), 'p3-place-tap': (rng) => oh1Tap3(rng), 'p3-place-what': (rng) => oh1What3(rng), 'p3-place-two': (rng) => oh1Two3(rng), 'p3-place-yesno': (rng) => oh1YesNo3(rng),
+  'p4-spot-word': (rng) => oh1Word4(rng), 'p4-spot-tap': (rng) => oh1Tap4(rng), 'p4-spot-what': (rng) => oh1What4(rng), 'p4-spot-two': (rng) => oh1Two4(rng), 'p4-spot-yesno': (rng) => oh1YesNo4(rng),
+  'p4-line-who': (rng) => oh1Who(rng), 'p4-line-word': (rng) => oh1LineWord(rng), 'p4-line-where': (rng) => oh1Where(rng), 'p4-line-tap': (rng) => oh1TreeTap(rng), 'p4-line-yesno': (rng) => oh1YesNoLine(rng),
+});
 // ---- Grade 6 world cultures, grade 7 Texas history and grade 9 world geography generators.
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
 const CONTINENTS7 = ['Africa', 'Antarctica', 'Asia', 'Australia', 'Europe', 'North America', 'South America'];
@@ -46547,6 +46945,9 @@ export function describeChoice(choice, q = null) {
   // The pieces of a shape (pass OF, engineer E1: Make a shape and Build a shape), named as their drawing says them (OF1_PIECES): the four
   // short sticks, all the same length; the rhombus made of four long sticks, leaning over.
   const stk = /^sticks:([a-z0-9-]+)$/.exec(raw); if (stk && OF1_PIECES[stk[1]]) return 'the ' + OF1_PIECES[stk[1]];
+  // Where a thing is (pass OH, engineer E1: In, on and under, Above, below, next to and between, and First, last, in front and behind),
+  // said as its drawing shows it (oh1Said): a thing alone as the thing, and a picture of a place by what is where.
+  const whr = /^where:([a-z.-]+)$/.exec(raw); if (whr && oh1Scene(whr[1])) return oh1Scene(whr[1]).type === 'lone' ? 'the ' + whr[1] : oh1Said(whr[1]);
   const m = /^dots:(\d+)$/.exec(raw);
   if (m) return `the group with ${m[1]}`;
   // A group of two parts (pass OE, engineer E4), named by both parts' counts and colors, as its picture draws them.

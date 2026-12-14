@@ -12806,6 +12806,9 @@ export const COLOR_PAGES = {
   'ways-to-make': ['D358', 'Two big dominoes lying side by side on a table, one with five dots on one half and one dot on the other half, and one with three dots on each half, above a paper caterpillar made of six big paper circles in a row, with a glue stick lying beside it'],
   'make-a-shape': ['D359', 'Four big craft sticks laid as a square on a table, beside a thick loop of chunky yarn shaped like a circle and a ball of play dough'],
   'build-a-shape': ['D360', 'Three big craft sticks laid as a triangle and four big craft sticks laid as a leaning rhombus on a rug, beside a loop of yarn stretched long into an oval and two straws'],
+  'in-on-under': ['D361', 'A big ball inside an open cardboard box with its flaps up, a teddy bear sitting on a little bed, and a cat sitting on the floor under a small table'],
+  'above-below-between': ['D362', 'A low toy shelf with two shelves, a teddy bear on the top shelf just above a ball on the bottom shelf, and a block between a cup and the ball on the bottom shelf'],
+  'first-and-last': ['D363', 'A duck, a dog and a pig walking in a line along a path toward a small pond, beside a big tree'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

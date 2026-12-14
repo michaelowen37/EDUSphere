@@ -12907,6 +12907,11 @@ export const COLOR_PAGES = {
   'in-on-under': ['D361', 'A big ball inside an open cardboard box with its flaps up, a teddy bear sitting on a little bed, and a cat sitting under a small table'],
   'above-below-between': ['D362', 'A low toy shelf with two shelves, a teddy bear on the top shelf just above a ball on the bottom shelf, and a block between a cup and the ball on the bottom shelf'],
   'first-and-last': ['D363', 'A duck, a dog and a pig walking in a line along a path toward a small pond, beside a big tree'],
+  // Pass OI (engineer E1), the two lessons on copying a pattern: pre-K 3's AB row of big soft blocks and balls with its copy right under it,
+  // and pre-K 4's AAB row with its copy, the pattern told by shape, block or ball, since a coloring page has no colors of its own. Every
+  // toy is as big as a child's head, never a bead or a small block, and none carries a letter or a numeral.
+  'copy-the-pattern': ['D364', 'Two rows of four big soft toys on a classroom rug, one row right under the other, each row a big block, a big ball, a big block and a big ball'],
+  'copy-a-pattern': ['D365', 'Two rows of six big soft toys on a classroom rug, one row right under the other, each row a big block, a big block, a big ball, a big block, a big block and a big ball'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

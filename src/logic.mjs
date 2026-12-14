@@ -41376,7 +41376,7 @@ const OI1_COUNT = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
 function oi1Gap(rng, age) { const { a, b } = oi1Things(rng); const kind = age === 3 ? 'ab' : pick(rng, ['ab', 'aab', 'abb']); const model = oi1Row(kind, a, b, age === 3 ? 4 : 6);
   const at = randInt(rng, 0, model.length - 1); const ans = model[at]; const other = ans === a ? b : a; const copy = model.map((x, i) => (i === at ? '?' : x)); const has = model.filter((x) => x === other).length;
   return { type: 'choice', story: null, prompt: 'Tap the piece that is missing from the copy.', choices: shuffle(rng, [oi1Piece(a), oi1Piece(b)]), answer: oi1Piece(ans), aboutWords: [oi1Key(a, b)],
-    explain: `${oi1Cap(oi1Named(ans))}. Say the pattern out loud: ${oi1Said(model)}. The copy goes the same way.`, visual: { kind: 'copy', rows: [model, copy] }, explainVisual: null,
+    explain: `${oi1Cap(oi1Named(ans))}. Say the pattern out loud, and it goes ${oi1Said(model)}. The copy goes the same way.`, visual: { kind: 'copy', rows: [model, copy] }, explainVisual: null,
     whyNot: { [oi1Piece(other)]: { name: oi1PieceName(other), why: `would make ${OI1_COUNT[has + 1]} ${oi1Many(other)} in the copy, and the pattern has ${OI1_COUNT[has]}.` } }, alsoRight: [] }; }
 // Is the row under the pattern a copy of it? (pre-K 3) Yes half the time; otherwise a row that starts the other way or has another
 // thing in it (oi1NotCopy3), so the row under it, read alone, is a back-and-forth row either way.
@@ -41410,14 +41410,14 @@ function oi1Hear(rng, age) { const { set, a, b, c } = oi1Things(rng, OI1_HEARD);
 // wrong tap counts what the tapped row has each time through, never what the pattern has.
 function oi1Which4(rng) { const { a, b } = oi1Things(rng); const kind = pick(rng, Object.keys(OI1_UNITS)); const row = (k) => oi1RowTok(oi1Row(k, a, b, 6)); const answer = row(kind);
   return { type: 'choice', story: null, prompt: 'Which row is a copy of this pattern?', choices: shuffle(rng, Object.keys(OI1_UNITS).map(row)), answer, aboutWords: [oi1Key(a, b)],
-    explain: `Say it out loud: ${oi1Said(oi1Row(kind, a, b, 6))}. The copy has ${oi1Counted(kind, a, b)} each time, the same as the pattern.`, visual: { kind: 'copy', rows: [oi1Row(kind, a, b, 6)] }, explainVisual: null,
+    explain: `Say it out loud, and it goes ${oi1Said(oi1Row(kind, a, b, 6))}. The copy has ${oi1Counted(kind, a, b)} each time, the same as the pattern.`, visual: { kind: 'copy', rows: [oi1Row(kind, a, b, 6)] }, explainVisual: null,
     whyNot: Object.fromEntries(Object.keys(OI1_UNITS).filter((k) => k !== kind).map((k) => [row(k), { name: oi1Cap(oi1Said(oi1Row(k, a, b, 6))), why: `has ${oi1Counted(k, a, b).replace(' and then ', ', then ')}, each time.` }])), alsoRight: [] }; }
 // Say it out loud: does this pattern go red, red, blue, or red, blue, blue? (pre-K 4) The pattern, and two of the three kinds' parts said
 // in the question, in either order; each is the answer half the time it is offered, so only saying the pattern tells which.
 function oi1Say4(rng) { const { a, b } = oi1Things(rng); const [k1, k2] = shuffle(rng, Object.keys(OI1_UNITS)).slice(0, 2); const kind = pick(rng, [k1, k2]); const other = kind === k1 ? k2 : k1;
   const u = (k) => oi1Unit(k, a, b); const model = oi1Row(kind, a, b, 6);
   return { type: 'choice', story: null, prompt: `Say it out loud. Does this pattern go ${u(k1)}, or ${u(k2)}?`, choices: shuffle(rng, [u(k1), u(k2)]), answer: u(kind), aboutWords: [oi1Key(a, b)],
-    explain: `${oi1Cap(u(kind))}. Say it out loud: ${oi1Said(model)}. It has ${oi1Counted(kind, a, b)} each time.`, visual: { kind: 'copy', rows: [model] }, explainVisual: null,
+    explain: `${oi1Cap(u(kind))}. Say it out loud, and it goes ${oi1Said(model)}. It has ${oi1Counted(kind, a, b)} each time.`, visual: { kind: 'copy', rows: [model] }, explainVisual: null,
     whyNot: { [u(other)]: { name: oi1Cap(u(other)), why: `has ${oi1Counted(other, a, b)} each time, and this pattern does not.` } }, alsoRight: [] }; }
 // Is the row under the pattern a copy of it? (pre-K 4) Yes half the time; otherwise another kind made of the same two things, or the same
 // kind with another thing in it, so the row under it, read alone, is always a pattern of one of the three kinds.

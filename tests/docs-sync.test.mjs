@@ -739,15 +739,22 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     `stale ${off.map((d) => 'docs/' + d + '.md').join(', ')} (run each doc's tool with > into it); near misses ${plants}`); }
 // TEA's guidelines page looked at in each pass that cites pre-K (EARMARKS L17; pass NM, round three's whole reads of EARMARKS and of
 // INDEPENDENT-CHECKS: passes NJ, NL and NM each cited pre-K codes and recorded no look until a later read found it missing): when the
-// newest DECISIONS entry cites a 2027 pre-K code (PK3 or PK4 and a code), L17 says "Checked in pass" and that entry's pass. The row with
-// that pass's clause renamed, planted, is caught.
+// newest DECISIONS entry cites a 2027 pre-K code, L17 says "Checked in pass" and that entry's pass. The row with that pass's clause
+// renamed, planted, is caught. A citation is a code written as PK3 or PK4 and the code, or, since pass OH (whose whole read found pass OF's
+// "2027 V.B.3" at both ages read as no citation, so no look was owed or made), as 2027 and the code, or a code beside pre-K 3, pre-K 4 or
+// both ages: pass OF's entry, planted, is caught, and pass OG's, which names V.B.4 only as the next pass's plan, is the near miss.
 { const dec = readFileSync(new URL('../docs/DECISIONS.md', import.meta.url), 'utf8'); const ear = readFileSync(new URL('../docs/EARMARKS.md', import.meta.url), 'utf8');
   const heads = [...dec.matchAll(/^## (\d{4}-\d{2}-\d{2})[^\n]*$/gm)]; const last = heads[heads.length - 1];
   const code = last ? ((last[0].match(/\(pass ([A-Z]{2})\)/) || [])[1] || '') : ''; const end = last ? dec.indexOf('\n## ', last.index + 5) : -1;
-  const body = last ? dec.slice(last.index, end < 0 ? dec.length : end) : ''; const cites = /\bPK[34] [IVX]+\.[A-Z]\.\d/.test(body);
+  const body = last ? dec.slice(last.index, end < 0 ? dec.length : end) : '';
+  const citesPreK = (text) => /\bPK[34] [IVX]+\.[A-Z]\.\d/.test(text) || /\b2027(?: recommendations'?)? [IVX]+\.[A-Z]\.\d/.test(text)
+    || /\bpre-K [34](?:'s)? [IVX]+\.[A-Z]\.\d/.test(text) || /\b[IVX]+\.[A-Z]\.\d[^.;]{0,60}?\bat (?:pre-K [34]|both ages)\b/.test(text);
+  const entryOf = (pass) => { const h = heads.find((m) => m[0].includes(`(pass ${pass})`)); if (!h) return ''; const e = dec.indexOf('\n## ', h.index + 5); return dec.slice(h.index, e < 0 ? dec.length : e); };
+  const cites = citesPreK(body); const ofEntry = entryOf('OF'), ogEntry = entryOf('OG');
   const l17 = ear.split('\n').find((l) => l.startsWith('| L17 |')) || ''; const names = (row) => !!code && row.includes(`Checked in pass ${code} (`);
-  ok(`EARMARKS L17 records a look at TEA's guidelines page in the newest pass when it cites pre-K (pass ${code || '?'}${cites ? ', which cites pre-K' : ', which cites no pre-K code'}; the look renamed to another pass, planted, caught)`,
-    !!l17 && (!cites || (names(l17) && !names(l17.split(`Checked in pass ${code} (`).join('Checked in pass XX (')))), cites ? 'add "Checked in pass ' + code + ' (...)" to L17 once the page is read' : ''); }
+  ok(`EARMARKS L17 records a look at TEA's guidelines page in the newest pass when it cites pre-K (pass ${code || '?'}${cites ? ', which cites pre-K' : ', which cites no pre-K code'}; the look renamed to another pass, planted, caught; pass OF's "2027 V.B.3" entry read as a citation, and pass OG's plan-only V.B.4 not)`,
+    !!l17 && (!cites || (names(l17) && !names(l17.split(`Checked in pass ${code} (`).join('Checked in pass XX (')))) && !!ofEntry && citesPreK(ofEntry) && !!ogEntry && !citesPreK(ogEntry),
+    (cites ? 'add "Checked in pass ' + code + ' (...)" to L17 once the page is read; ' : '') + `pass OF's entry read as a citation: ${citesPreK(ofEntry)}; pass OG's: ${citesPreK(ogEntry)}`); }
 // NEW-CHAT names the newest preview (pass NB, the lead's read of How a pass is delivered: pass NA published a new preview, recorded in
 // its DECISIONS entry, and NEW-CHAT's chain still began with pass MZ's link, so a new chat would have been told to update a page two
 // passes old). The first link of the chain, after "since pass", is the newest DECISIONS entry's preview; a chain one pass behind is

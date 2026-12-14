@@ -82,7 +82,7 @@ How it was counted. A standard is one student expectation: a lettered item, such
 
 | Grade | Published standards | With a lesson | Math lessons today |
 |---|---|---|---|
-| 1 | 43 | 42 | 19 |
+| 1 | 43 | 43 | 19 |
 | 2 | 43 | 10 | 7 |
 | 3 | 46 | 20 | 11 |
 | 4 | 46 | 14 | 7 |
@@ -94,10 +94,10 @@ How it was counted. A standard is one student expectation: a lettered item, such
 
 What the numbers say.
 
-- **Money is mostly covered, the rest mostly is not.** Of the 94 with a lesson, 37 are personal financial literacy standards, taught in the money courses (Needs, wants, work and saving; Money that works; Money over time), not the math courses. The other strands of grades 2 to 8 (numbers, algebra, geometry and measurement, data) hold 270 standards, and 57 of them have a lesson: about one in five. Grade 1, for comparison, has a lesson for 42 of its 43.
+- **Money is mostly covered, the rest mostly is not.** Of the 94 with a lesson, 37 are personal financial literacy standards, taught in the money courses (Needs, wants, work and saving; Money that works; Money over time), not the math courses. The other strands of grades 2 to 8 (numbers, algebra, geometry and measurement, data) hold 270 standards, and 57 of them have a lesson: about one in five. Grade 1, for comparison, has a lesson for all 43 (42 as first counted; see One grade 1 gap, below).
 - **The emptiest strands.** In grades 2 to 5, geometry and measurement has 41 standards and 4 with a lesson, data analysis 11 and 2, and algebraic reasoning 20 and 3. In grades 6 to 8, proportionality has 43 and 6, and expressions, equations and relationships 42 and 6. Number and operations is the fullest strand, and still more than half empty in five of the seven grades.
 - **The plans say ready.** Each of the seven math plans for grades 2 to 8 is marked ready, and the coverage check passes, because every standard a plan lists has a lesson. But each plan lists only the standards it teaches: between them, the seven math plans and the money plans list 94 of the 314. CLAUDE.md asks a plan to hold every code and a grade to be marked ready only when every code is covered (its section When you add a course), so these seven plans disagree with that rule. Reported to Mikey, who answered the same evening, 7:34 PM Central: "we can mark as not ready until we fulfill the standards". So each of the seven plans now lists every code of its grade outside the process standards (a money code a money course's plan already lists stays there), 220 rows added with no lesson, in the TEKS's own words, and each is marked planned, which the standards map shows as still being written, until every row has a lesson.
-- **One grade 1 gap.** Grade 1's plan says every grade 1 code is taught, but 1.9A (define money earned as income) is in no plan. The next pass that touches the grade 1 money lessons checks whether a lesson teaches it.
+- **One grade 1 gap, which is none.** Grade 1's plan says every grade 1 code is taught, and 1.9A (define money earned as income) was first counted in no plan. It is in kindergarten's Business plan (src/curriculum.mjs, 111.3(b)(9)(A)), taught by Money and me's Earning money, not in grade 1's Math plan, as 1.9B to 1.9D are (pass OH's whole read), so grade 1 has a lesson for all 43.
 - **A rough size, a guess and not a plan.** Grade 1 teaches its 39 standards outside money in 19 math lessons. At that pace the 270 of grades 2 to 8 would take about 130 lessons, against the 54 there are, so roughly 80 more, about 11 a grade. Later grades' standards are often bigger ideas, so the real number is likely higher.
 
 The standards with no lesson, by code (their words are in the TEKS and in the working copy):

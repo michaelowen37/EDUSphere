@@ -40832,10 +40832,11 @@ function of1Make(rng) { const [set, right, wrong] = pick(rng, OF1_MAKE); const s
 // words said on a line of its lesson first. Balanced so that neither its opening words, nor the pieces it names, nor the shape it names
 // tells the answer (round one's Fable read, pass OF: as first built a loop of yarn and "If we lean" were always Yes and "Does", "Is this"
 // and pre-K 4's straight sticks always No, so the pieces or opening named read 61.6 percent at pre-K 3 and 75.6 at pre-K 4, and a
-// triangle was always Yes): every opening, every shape and every drawing is Yes as often as No, and so is every group of sticks a row
+// triangle was always Yes): every opening, every shape and every drawing (but pre-K 4's two of four long sticks, below) is Yes as often as No, and so is every group of sticks a row
 // names but two, the loop of yarn, which can make any shape and so is never a No, and the straight sticks, whose No beside it over the same
 // round shape keeps that shape and that drawing even. So a child who knows each group's commoner answer is right 55.6 percent of the time
-// (eighteen rows at each age, nine of them Yes), and by the opening, the shape or the drawing half the time, alone, and the rules test
+// (eighteen rows at each age, nine of them Yes), and by the opening or the shape half the time, alone, and by the drawing half the time at
+// pre-K 3 and, since pass OH (below), 55.6 percent at pre-K 4, and the rules test
 // reads each in rounds too. A No about a square, a rhombus or a long rectangle from four sticks says end to end, since sticks crossed past
 // their corners frame a square from two long and two short and a long rectangle from four alike, and a No about a triangle from two long
 // and two short says one stick for each side, since two short sticks end to end make one side; four sticks all the same length make no
@@ -40843,7 +40844,14 @@ function of1Make(rng) { const [set, right, wrong] = pick(rng, OF1_MAKE); const s
 // straight sticks the round shape they cannot make (round two's Fable read, pass OF, its MUST FIX 1: ten rows had shown the shape made, so a
 // child who said Yes when the shape drawn was the last shape heard and No when another was drawn was right two times in three, 66.7 percent
 // by the rows at both ages; over loose sticks that reads half the time at pre-K 3, and a little more at pre-K 4, whose "Is this shape a
-// square?" rows show the shape they ask about by design). "Does a circle have corners?" and "Does an oval have corners?" gave way to rows the
+// square?" rows show the shape they ask about by design). Since pass OH's cold sample read, pre-K 4's two "If we lean" rows both show the
+// upright square of four long sticks, the shape before it is leaned, where the Yes about a rhombus had shown the rhombus it makes: one
+// version pictured the answer and the other the start, so a child who read the picture as the shape made, as the which-shape rows teach,
+// was scored wrong on the square; now the answer rests on knowing what leaning does. So that drawing holds two Yes rows and one No, and
+// the leaning rhombus is left to its "Is this shape a square?" No (the drawing read 55.6 percent, where it was half; the shape seen against the
+// shape heard, which the rules test reads, 50 percent, where it was 55.6), the pair of those rows showing the shape they ask about by design;
+// lesson line 12 still draws the rhombus, its picture the answer to its question and the shape its next question asks about.
+// "Does a circle have corners?" and "Does an oval have corners?" gave way to rows the
 // other way, since no row about a round shape can be a Yes but the yarn's.
 // [prompt, answer, drawing, explanation, the wrong answer's reason]
 const OF1_YESNO3 = [['Can a loop of yarn make a circle?', 'Yes', 'loop-circle', 'Yes. Yarn is bendy, so a loop of yarn can go round, with no corners.', 'would mean a loop of yarn cannot make a circle, but it can.'],
@@ -40874,7 +40882,7 @@ const OF1_YESNO4 = [['Can a loop of yarn make an oval?', 'Yes', 'loop-oval', 'Ye
   ['Can two long sticks and two short sticks make a rhombus, end to end?', 'No', 'set-2-2', 'No. A rhombus has four sides, all the same length.', 'would mean they can make a rhombus, but a rhombus has four sides all the same length.'],
   ['Can four sticks, all the same length, make a square?', 'Yes', 'set-4-short', 'Yes. A square\'s four sides are all the same length.', 'would mean four sticks, all the same length, cannot make a square, but they can.'],
   ['Can four sticks, all the same length, make a long rectangle, end to end?', 'No', 'set-4-short', 'No. A long rectangle needs two long sticks and two short sticks.', 'would mean four sticks the same length can make a long rectangle, but they cannot.'],
-  ['If we lean a square\'s sides over, do we make a rhombus?', 'Yes', 'made-rhombus-long', 'Yes. Leaning its sides over makes a rhombus, its four sides still all the same length.', 'would mean leaning a square\'s sides over does not make a rhombus, but it does.'],
+  ['If we lean a square\'s sides over, do we make a rhombus?', 'Yes', 'made-square-long', 'Yes. Leaning its sides over makes a rhombus, its four sides still all the same length.', 'would mean leaning a square\'s sides over does not make a rhombus, but it does.'],
   ['Is this shape a square?', 'No', 'made-rhombus-long', 'No. It is a rhombus. Its sides lean over, so its corners are not square corners.', 'would mean this shape is a square, but its sides lean over.'],
   ['Is this shape a square?', 'Yes', 'made-square-long', 'Yes. Its four sides are all the same length, with four square corners.', 'would mean this shape is not a square, but it is one.'],
   ['If we lean a square\'s sides over, do we make a square?', 'No', 'made-square-long', 'No. Leaning its sides over makes a rhombus, so its corners are not square corners.', 'would mean leaning a square\'s sides over still makes a square, but it makes a rhombus.'],

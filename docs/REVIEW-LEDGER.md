@@ -2,7 +2,7 @@
 
 Generated 2026-12-13 by tools/review-ledger.mjs. What Mikey wants from the review is in docs/FABLE-REVIEW.md; this file is the work list, in order. To mark an item reviewed, add its key to "reviewed" in docs/review-status.json with the pass that did it (keys look like module:saving-investing-and-risk, course-story:econ-9, game:dots-kite, wonder:w-grown-the-rumor), then run the tool again.
 
-Reviewed to the full standard so far: 285 of 1646 items; first pass only (accuracy, punctuation, audio tags): 0 (784 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 458 Wonder questions). Colons today: 2119 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
+Reviewed to the full standard so far: 285 of 1646 items; first pass only (accuracy, punctuation, audio tags): 0 (784 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 458 Wonder questions). Colons today: 2121 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
 
 ## 1. Every module, in review order (pre-K first, then up through college)
 
@@ -40,7 +40,7 @@ Reviewed to the full standard so far: 285 of 1646 items; first pass only (accura
 | yes (OB, new (Mikey's answer to Q134 (a), build mode; TEA's 2027 Domain I): built by engineer B, read at the full standard by round one's two lesson reads (Fable, in the lesson brief's checklist form, and Opus), its read of the stories, Wonder questions and pictures and its screen read, fixed by fix engineer FB and fix writer FW (DECISIONS, pass OB), and read again by round two's narrow reads) | PK3 | Very first steps | My friends (`my-friends`) | 0 | A day without Ferris (S4281) | 0 | p3-friends-who, p3-friends-say, p3-friends-kind, p3-friends-show, p3-friends-yesno |
 |  | PK3 | Very first steps | Put together, take apart (`put-together`) | 0 | A seat for the bear (S4377) | 0 | p3-put-count, p3-put-apart, p3-put-did, p3-put-another, p3-put-yesno |
 |  | PK3 | Very first steps | Make a shape (`make-a-shape`) | 0 | Boxes on its back (S4387) | 0 | p3-make-what, p3-make-many, p3-make-set, p3-make-fits, p3-make-yesno |
-|  | PK3 | Very first steps | In, on and under (`in-on-under`) | 0 | A bed for Ginger (S4397) | 0 | p3-place-word, p3-place-tap, p3-place-what, p3-place-two, p3-place-yesno |
+|  | PK3 | Very first steps | In, on and under (`in-on-under`) | 2 | A bed for Ginger (S4397) | 0 | p3-place-word, p3-place-tap, p3-place-what, p3-place-two, p3-place-yesno |
 |  | PK3 | Very first steps | Count to ten (`count-to-ten`) | 0 | The basket car (S4347) | 0 | p3-ten-after, p3-ten-missing, p3-ten-right, p3-ten-who, p3-ten-yesno |
 |  | PK3 | Very first steps | Quick look (`quick-look`) | 1 | Before they melt (S4357) | 0 | p3-quick-dots, p3-quick-mixed, p3-quick-things, p3-quick-shapes, p3-quick-yesno |
 |  | PK3 | Very first steps | Show how many (`show-how-many`) | 1 | What his hand said (S4367) | 0 | p3-show-hand, p3-show-things, p3-show-same, p3-show-not, p3-show-yesno |

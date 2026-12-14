@@ -22767,17 +22767,17 @@ function PREK3_MODULES() {
                     'Try it with a grown-up near, with a soft toy, a box and a chair. Say where the toy is each time.'],
                 keyIdea: 'In, on and under tell where a thing is.',
                 example: { kind: 'where', show: 'ball-in-box', caption: 'The ball is in the box.' },
-                pictures: [{ serial: 'P242', alt: 'Two small children tidying a classroom play corner, a girl with black hair in Bantu knots and deep brown skin in a sunflower-yellow pinafore setting a brown teddy bear on a little doll bed, and a boy with black hair combed neatly to one side and light tan skin in a teal hooded sweatshirt dropping a big red ball into an open cardboard toy box, and their teacher kneeling beside them, a man with a shaved head, a neat silver-gray beard and olive skin in a plum cardigan, all three smiling', step: 0 }],
+                pictures: [{ serial: 'P242', alt: 'Two small children tidying a classroom play corner, a girl with long wavy dark brown hair and deep brown skin in a coral pinafore setting a brown teddy bear on a little doll bed, and a boy with straight brown hair in a bowl cut and light tan skin in a forest-green hooded sweatshirt dropping a big red ball into an open cardboard toy box, and their teacher kneeling beside them, a man with wavy chestnut hair to his collar, a clean-shaven face and fair skin in a plum cardigan, all three smiling', step: 0 }],
                 script: [
                     { say: 'Mbali and Tenzin tidy up the toys with their teacher. Tenzin puts the ball in the toy box. In means inside it!', show: { kind: 'where', show: 'ball-in-box' } },
                     { say: 'The cat hops in the box too, inside it, and peeks out. A spoon goes in a cup, inside it.', show: { kind: 'pair', a: { kind: 'where', show: 'cat-in-box' }, b: { kind: 'where', show: 'spoon-in-cup' } } },
                     { say: 'Mbali puts the teddy on the bed. On means on top of it, resting on it.', show: { kind: 'where', show: 'teddy-on-bed' } },
                     { say: 'When the box is open, the teddy can go in the box. When the box is shut, the teddy sits on the box, on top of it, not in it.', show: { kind: 'pair', a: { kind: 'where', show: 'teddy-in-box' }, b: { kind: 'where', show: 'teddy-on-box' } } },
                     { say: 'The ball rolls under the table. Under means below it, and the table is over the ball.', show: { kind: 'where', show: 'ball-under-table' } },
-                    { say: 'Where is the cat? Under the chair, below it, with the chair over its head! Now where is the cat? It hopped up on the chair, so the cat is on the chair, on top of it.', show: { kind: 'pair', a: { kind: 'where', show: 'cat-under-chair' }, b: { kind: 'where', show: 'cat-on-chair' } } },
-                    { say: 'Tap the picture where the teddy is under the bed. That teddy is below the bed, and the bed is over it. In the other picture, the teddy is on the bed.', show: { kind: 'pair', a: { kind: 'where', show: 'teddy-under-bed' }, b: { kind: 'where', show: 'teddy-on-bed' } } },
-                    { say: 'What is on the table? The ball, resting on top of it! And what is under the table, down on the floor? The cat, below it.', show: { kind: 'where', show: 'ball-on-table-cat-under' } },
-                    { say: 'We put the teddy under the chair. Which picture shows it? The one where the teddy sits under the chair, on the floor! The other teddy is under the bed, not the chair.', show: { kind: 'pair', a: { kind: 'where', show: 'teddy-under-chair' }, b: { kind: 'where', show: 'teddy-under-bed' } } },
+                    { say: 'Where is the cat: in, on or under the chair? Under the chair! The chair is over the cat. Now where is the cat: in, on or under the chair? On the chair! It hopped up, so the cat is on top of it.', show: { kind: 'pair', a: { kind: 'where', show: 'cat-under-chair' }, b: { kind: 'where', show: 'cat-on-chair' } } },
+                    { say: 'Tap the picture where the teddy is under the bed. That teddy is below the bed, and the bed is over it. In the other picture, the teddy is on the bed, resting on top of it, all cozy.', show: { kind: 'pair', a: { kind: 'where', show: 'teddy-under-bed' }, b: { kind: 'where', show: 'teddy-on-bed' } } },
+                    { say: 'What is on the table? The ball, resting on top of it! And what is under the table? The cat! It is below the table, and the table is over it.', show: { kind: 'where', show: 'ball-on-table-cat-under' } },
+                    { say: 'We put the teddy under the chair. Which picture shows it? The one where the teddy sits under the chair, below it! The other teddy is under the bed, not the chair.', show: { kind: 'pair', a: { kind: 'where', show: 'teddy-under-chair' }, b: { kind: 'where', show: 'teddy-under-bed' } } },
                     { say: 'Is the cat in the box? No, the box is shut, so the cat is on the box. Is the cat on the box? Yes!', show: { kind: 'where', show: 'cat-on-box' } },
                     { say: 'Is the ball on the bed? No, the ball is under the bed, below it. Is the ball under the bed? Yes!', show: { kind: 'where', show: 'ball-under-bed' } },
                     { say: 'Now you try, with your grown-up near. Put a soft toy in a box, on the box, and under a chair, and say where it is each time. Then put your hands on your head, and under your chin!', show: null },
@@ -25548,7 +25548,7 @@ function PREK_MODULES() {
                     'Try it with your grown-up, with a few toys on a low shelf you can reach without climbing.'],
                 keyIdea: 'Above, below, next to and between tell where a thing is.',
                 example: { kind: 'where', show: 'shelf-x.teddy.x-x.ball.x', caption: 'The teddy is above the ball.' },
-                pictures: [{ serial: 'P243', alt: 'Two small children at a low wooden toy shelf with two shelves, a boy with dark brown hair swept up in a quiff and medium brown skin in a sky-blue polo shirt setting a brown teddy bear on the top shelf, and a girl with black hair in two plaits tied with yellow ribbons and dark brown skin in a cherry-red jumper setting a big red ball on the bottom shelf, just under the teddy, and their teacher crouching beside them, a woman with auburn hair pinned up in a French twist and freckled fair skin in a sage-green blouse, all three smiling', step: 0 }],
+                pictures: [{ serial: 'P243', alt: 'Two small children at a low wooden toy shelf with two shelves, a boy with dark brown hair in a short ponytail and medium brown skin in a sky-blue polo shirt setting a brown teddy bear on the top shelf, and a girl with black hair in two plaits tied with yellow ribbons and dark brown skin in a cherry-red jumper setting a big red ball on the bottom shelf, just under the teddy, and their teacher crouching beside them, a woman with long straight auburn hair and freckled fair skin in a sage-green blouse, all three smiling', step: 0 }],
                 script: [
                     { say: 'Makoa and Tsion put the toys away on the shelf with their teacher. Makoa puts the teddy on the top shelf, and Tsion puts the ball on the bottom shelf.', show: { kind: 'where', show: 'shelf-x.teddy.x-x.ball.x' } },
                     { say: 'The teddy is above the ball. Above means higher up, over the top of it. Now look at the ball, down on the bottom shelf. The ball is below the teddy, and below means lower down, under it.', show: { kind: 'where', show: 'shelf-x.teddy.x-x.ball.x' } },
@@ -25559,7 +25559,7 @@ function PREK_MODULES() {
                     { say: 'What is above the ball? The cup, just over it on the top shelf! And what is next to the ball? The block, sitting side by side with it on the bottom shelf.', show: { kind: 'where', show: 'shelf-x.cup.x-block.ball.x' } },
                     { say: 'We put the teddy below the cup. Which picture shows it? The one with the teddy lower down, just under the cup! In the other picture, the teddy is next to the cup.', show: { kind: 'pair', a: { kind: 'where', show: 'shelf-x.cup.x-x.teddy.x' }, b: { kind: 'where', show: 'shelf-x.x.x-teddy.cup.x' } } },
                     { say: 'Where is the block? Between the cup and the teddy, in the middle of the two!', show: { kind: 'where', show: 'shelf-x.x.x-cup.block.teddy' } },
-                    { say: 'Is the ball between the block and the teddy? No! The ball is at the end, next to the block. Is the block between the ball and the teddy? Yes!', show: { kind: 'where', show: 'shelf-x.x.x-ball.block.teddy' } },
+                    { say: 'Is the ball between the block and the teddy? No! The ball is at the end, next to the block. Is the block between the ball and the teddy? Yes! Is the ball next to the teddy? No, the block is between them.', show: { kind: 'where', show: 'shelf-x.x.x-ball.block.teddy' } },
                     { say: 'Is the cup next to the teddy? No, the cup is above the teddy, just over it. Is the cup above the teddy? Yes!', show: { kind: 'where', show: 'shelf-cup.x.x-teddy.x.x' } },
                     { say: 'Now you try, with your grown-up. Hold a toy above your head, then below your knees. Then stand between two friends, with one friend on each side!', show: null },
                     { say: 'Above, below, next to and between tell where a thing is. The block is between the ball and the teddy, next to each of them.', show: { kind: 'where', show: 'shelf-x.x.x-ball.block.teddy' } },
@@ -25588,8 +25588,8 @@ function PREK_MODULES() {
                     { say: 'The duck is first, at the front of the line, where the line is going. The pig is last, at the end of the line. In the middle walks the dog.', show: { kind: 'where', show: 'line-r-duck-dog-pig' } },
                     { say: 'This line walks the other way, to the pond. Who is first in line? The sheep is first, at the very front, so the sheep gets to the pond first! Who is last? The pig is last, way back at the end of the line. And who is in the middle of the line? The dog is.', show: { kind: 'where', show: 'line-l-sheep-dog-pig' } },
                     { say: 'Where is the duck in the line? Last! The duck is at the end of the line. The dog is first, and the sheep is in the middle.', show: { kind: 'where', show: 'line-r-dog-sheep-duck' } },
-                    { say: 'Now the dog stands in front of the tree. In front of means closer to us, so we see all of the dog, and the dog hides part of the tree.', show: { kind: 'where', show: 'dog-front-tree' } },
-                    { say: 'The pig goes behind the tree. Behind means at the back of it, so the tree hides part of the pig. We see the pig\'s head and its tail.', show: { kind: 'where', show: 'pig-behind-tree' } },
+                    { say: 'Now the dog stands in front of the tree. It is on our side of the tree, closer to us, so we see all of the dog, and the dog hides part of the tree.', show: { kind: 'where', show: 'dog-front-tree' } },
+                    { say: 'The pig goes behind the tree. The pig is on the far side of the tree, so the tree hides part of the pig. We see the pig\'s head and its tail.', show: { kind: 'where', show: 'pig-behind-tree' } },
                     { say: 'Where is the sheep? Behind the tree! The tree hides part of the sheep.', show: { kind: 'where', show: 'sheep-behind-tree' } },
                     { say: 'Tap the picture where the duck is in front of the tree. We see all of that duck! In the other picture, the duck is behind the tree.', show: { kind: 'pair', a: { kind: 'where', show: 'duck-front-tree' }, b: { kind: 'where', show: 'duck-behind-tree' } } },
                     { say: 'Is the dog last in line? No, the dog is first, at the front. The pig is in the middle, and the sheep is last. Is the dog first in line? Yes!', show: { kind: 'where', show: 'line-l-dog-pig-sheep' } },
@@ -54776,20 +54776,51 @@ function oh1Nouns(show) {
         return [...sc.order];
     return [sc.thing, 'tree'];
 }
-function oh1ShelfSaid(top, bottom, a = 'a') {
+function oh1ShelfSaid(top, bottom) {
     const out = [];
+    const named = new Set();
+    const the = (x) => { const w = `${named.has(x) ? 'the' : 'a'} ${x}`; named.add(x); return w; };
     for (let c = 0; c < 3; c += 1)
         if (top[c] !== 'x' && bottom[c] !== 'x')
-            out.push(`${a} ${top[c]} above ${a} ${bottom[c]}`);
+            out.push(`${the(top[c])} above ${the(bottom[c])}`);
     for (const row of [top, bottom]) {
         const on = row.filter((x) => x !== 'x');
         if (on.length === 3)
-            out.push(`${a} ${row[1]} between ${a} ${row[0]} and ${a} ${row[2]}`);
+            out.push(`${the(row[1])} between ${the(row[0])} and ${the(row[2])}`);
         else if (on.length === 2 && (row[1] !== 'x'))
-            out.push(`${a} ${on[0]} next to ${a} ${on[1]}`);
+            out.push(`${the(on[0])} next to ${the(on[1])}`);
     }
     return out;
 }
+const oh1Facts = (show) => {
+    const sc = oh1Scene(show);
+    if (!sc)
+        return [];
+    if (sc.type === 'at')
+        return [`${sc.thing} ${sc.ref}`];
+    if (sc.type === 'two')
+        return [`${sc.top} ${sc.ref}`, `${sc.low} ${sc.ref}`];
+    if (sc.type === 'tree')
+        return [`${sc.thing} tree`];
+    if (sc.type === 'line')
+        return [`line ${sc.order.join(' ')}`];
+    if (sc.type !== 'shelf')
+        return [];
+    const out = [];
+    for (let c = 0; c < 3; c += 1)
+        if (sc.top[c] !== 'x' && sc.bottom[c] !== 'x')
+            out.push(`over ${sc.top[c]} ${sc.bottom[c]}`);
+    for (const row of [sc.top, sc.bottom]) {
+        if (row.every((x) => x !== 'x'))
+            out.push(`row ${row[1]} ${[row[0], row[2]].sort().join(' ')}`);
+        else
+            for (let c = 0; c < 2; c += 1)
+                if (row[c] !== 'x' && row[c + 1] !== 'x')
+                    out.push(`side ${[row[c], row[c + 1]].sort().join(' ')}`);
+    }
+    return out;
+};
+const oh1About = (...shows) => [...new Set(shows.flat().filter(Boolean).map((x) => String(x).replace(/^where:/, '')).flatMap(oh1Facts))];
 function oh1Said(show) {
     const sc = oh1Scene(show);
     if (!sc)
@@ -54812,14 +54843,14 @@ const OH1_NOT = { in: 'inside', on: 'on top of', under: 'below' };
 const oh1Cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
 const oh1At3 = (t, p, r) => (p === 'in' ? `The ${t} is in the ${r}, inside it.` : p === 'on' ? `The ${t} is on the ${r}, on top of it.` : `The ${t} is under the ${r}, below it. The ${r} is over the ${t}.`);
 const OH1_PAIR3 = (r) => (r === 'box' ? ['in', 'on'] : ['on', 'under']);
-const OH1_WORD3 = { in: ['ball-in-box', 'teddy-in-box', 'cat-in-box', 'spoon-in-cup'], on: ['ball-on-table', 'teddy-on-bed', 'cat-on-chair', 'teddy-on-box', 'ball-on-chair', 'cat-on-table'],
+const OH1_WORD3 = { in: ['ball-in-box', 'teddy-in-box', 'cat-in-box'], on: ['ball-on-table', 'teddy-on-bed', 'cat-on-chair', 'teddy-on-box', 'ball-on-chair', 'cat-on-table', 'ball-on-box', 'cat-on-box'],
     under: ['ball-under-table', 'cat-under-bed', 'teddy-under-chair', 'cat-under-table', 'ball-under-bed', 'teddy-under-table'] };
 function oh1Word3(rng) {
     const p = pick(rng, ['in', 'on', 'under']);
     const body = pick(rng, OH1_WORD3[p]);
     const { thing: t, ref: r } = oh1Scene(body);
     const others = ['in', 'on', 'under'].filter((w) => w !== p);
-    return { type: 'choice', story: null, prompt: `Where is the ${t}?`, choices: shuffle(rng, ['in', 'on', 'under']), answer: p, aboutWords: [`word ${body}`],
+    return { type: 'choice', story: null, prompt: `Where is the ${t}: in, on or under the ${r}?`, choices: shuffle(rng, ['in', 'on', 'under']), answer: p, aboutWords: oh1About(body),
         explain: `${oh1Cap(p)}. ${oh1At3(t, p, r)}`, visual: { kind: 'where', show: body }, explainVisual: null,
         whyNot: Object.fromEntries(others.map((w) => [w, { name: oh1Cap(w), why: w === 'in' && !['box', 'cup'].includes(r) ? `means ${OH1_MEANS[w]}, and the ${t} is not inside anything.` : `means ${OH1_MEANS[w]}, and the ${t} is not ${OH1_NOT[w]} the ${r}.` }])), alsoRight: [] };
 }
@@ -54829,7 +54860,7 @@ function oh1Tap3(rng) {
     const [p, q] = shuffle(rng, OH1_PAIR3(r));
     const answer = `where:${t}-${p}-${r}`;
     const wrong = `where:${t}-${q}-${r}`;
-    return { type: 'choice', story: null, prompt: `Tap the picture where the ${t} is ${p} the ${r}.`, choices: shuffle(rng, [answer, wrong]), answer, aboutWords: [`tap ${t} ${p} ${r}`],
+    return { type: 'choice', story: null, prompt: `Tap the picture where the ${t} is ${p} the ${r}.`, choices: shuffle(rng, [answer, wrong]), answer, aboutWords: oh1About(answer, wrong),
         explain: `The ${t} ${p} the ${r}. ${oh1At3(t, p, r)}`, visual: null, explainVisual: null,
         whyNot: { [wrong]: { name: `The ${t} ${q} the ${r}`, why: `is ${OH1_NOT[q]} the ${r}, not ${p} it.` } }, alsoRight: [] };
 }
@@ -54839,7 +54870,7 @@ function oh1What3(rng) {
     const p = pick(rng, ['on', 'under']);
     const ans = p === 'on' ? a : b;
     const other = p === 'on' ? b : a;
-    return { type: 'choice', story: null, prompt: `What is ${p} the ${r}?`, choices: shuffle(rng, [`where:${a}`, `where:${b}`]), answer: `where:${ans}`, aboutWords: [`what ${r} ${p}`],
+    return { type: 'choice', story: null, prompt: `What is ${p} the ${r}?`, choices: shuffle(rng, [`where:${a}`, `where:${b}`]), answer: `where:${ans}`, aboutWords: oh1About(`${a}-on-${r}-${b}-under`),
         explain: `The ${ans}. The ${a} is on the ${r}, and the ${b} is under it.`, visual: { kind: 'where', show: `${a}-on-${r}-${b}-under` }, explainVisual: null,
         whyNot: { [`where:${other}`]: { name: `The ${other}`, why: `is ${p === 'on' ? 'under' : 'on'} the ${r}, not ${p} it.` } }, alsoRight: [] };
 }
@@ -54853,11 +54884,12 @@ function oh1Two3(rng) {
     const answer = tok(p, r);
     const all = refs.flatMap((rr) => ['on', 'under'].map((pp) => [pp, rr]));
     const whyOf = (pp, rr) => (rr === r ? `is ${OH1_NOT[pp]} the ${r}, not ${p} it.` : pp === p ? `is ${p} the ${rr}, not the ${r}.` : `is ${pp} the ${rr}, not ${p} the ${r}.`);
-    return { type: 'choice', story: null, prompt: `We put the ${t} ${p} the ${r}. Which picture shows it?`, choices: shuffle(rng, all.map(([pp, rr]) => tok(pp, rr))), answer, aboutWords: [`two ${t} ${p} ${r}`],
+    return { type: 'choice', story: null, prompt: `We put the ${t} ${p} the ${r}. Which picture shows it?`, choices: shuffle(rng, all.map(([pp, rr]) => tok(pp, rr))), answer, aboutWords: oh1About(all.map(([pp, rr]) => tok(pp, rr))),
         explain: `The ${t} ${p} the ${r}. ${oh1At3(t, p, r)}`, visual: null, explainVisual: null,
         whyNot: Object.fromEntries(all.filter(([pp, rr]) => tok(pp, rr) !== answer).map(([pp, rr]) => [tok(pp, rr), { name: `The ${t} ${pp} the ${rr}`, why: whyOf(pp, rr) }])), alsoRight: [] };
 }
-const OH1_YESNO3_PICS = ['ball-in-box', 'teddy-in-box', 'ball-on-box', 'teddy-on-box', 'ball-on-table', 'teddy-on-bed', 'cat-on-chair', 'cat-under-table', 'ball-under-bed', 'teddy-under-chair'];
+const OH1_YESNO3_PICS = ['ball-in-box', 'teddy-in-box', 'ball-on-box', 'teddy-on-box', 'ball-on-table', 'ball-under-table', 'teddy-on-bed', 'teddy-under-bed', 'cat-on-chair', 'cat-under-chair',
+    'cat-under-table', 'cat-on-table', 'ball-under-bed', 'ball-on-bed', 'teddy-under-chair', 'teddy-on-chair'];
 function oh1YesNo3(rng) {
     const body = pick(rng, OH1_YESNO3_PICS);
     const { thing: t, pos: p, ref: r } = oh1Scene(body);
@@ -54868,7 +54900,7 @@ function oh1YesNo3(rng) {
     const wrong = yes ? 'No' : 'Yes';
     const explain = yes ? `Yes. ${oh1At3(t, p, r)}` : `No. The ${t} is ${p} the ${r}, not ${q} it.`;
     const why = yes ? `would mean the ${t} is not ${p} the ${r}, but it is.` : `would mean the ${t} is ${q} the ${r}, but it is ${p} the ${r}.`;
-    return { type: 'choice', story: null, prompt: `Is the ${t} ${asked} the ${r}?`, choices: yesNo(rng), answer, aboutWords: [`yesno ${body}`], explain, visual: { kind: 'where', show: body }, explainVisual: null,
+    return { type: 'choice', story: null, prompt: `Is the ${t} ${asked} the ${r}?`, choices: yesNo(rng), answer, aboutWords: oh1About(body), explain, visual: { kind: 'where', show: body }, explainVisual: null,
         whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
 }
 const oh1Shelf = (top, bottom) => `shelf-${top.join('.')}-${bottom.join('.')}`;
@@ -54877,9 +54909,10 @@ const oh1Over = (a, b, c) => oh1Shelf(oh1Row([a], c), oh1Row([b], c));
 const oh1Side = (a, b, at = 0) => oh1Shelf(['x', 'x', 'x'], oh1Row([a, b], at));
 const oh1Three = (a, m, b) => oh1Shelf(['x', 'x', 'x'], [a, m, b]);
 const oh1At4 = (t, w, ref) => (w === 'between' ? `The ${t} is between the ${ref[0]} and the ${ref[1]}, in the middle of the two.` : `The ${t} is ${w} the ${ref[0]}, ${OH1_MEANS[w]}.`);
-const OH1_LEAVE = { above: ['below', 'below', 'between'], below: ['above', 'above', 'between'], 'next to': ['above', 'below', 'between'], between: ['next to'] };
 function oh1Word4(rng) {
-    const w = pick(rng, ['above', 'below', 'next to', 'between']);
+    const third = pick(rng, ['next to', 'between']);
+    const offered = ['above', 'below', third];
+    const w = pick(rng, offered);
     const [a, b, c] = shuffle(rng, OH1_TOYS4);
     let body;
     let t;
@@ -54904,10 +54937,8 @@ function oh1Word4(rng) {
         t = b;
         ref = [a, c];
     }
-    const leave = pick(rng, OH1_LEAVE[w]);
-    const offered = ['above', 'below', 'next to', 'between'].filter((x) => x !== leave);
     const whyOf = (x) => (x === 'between' ? `means ${OH1_MEANS[x]}, and the ${t} is not between two toys.` : `means ${OH1_MEANS[x]}, and the ${t} is not ${x} another toy.`);
-    return { type: 'choice', story: null, prompt: `Where is the ${t}?`, choices: shuffle(rng, offered), answer: w, aboutWords: [`word ${w} ${t}`],
+    return { type: 'choice', story: null, prompt: `Where is the ${t}?`, choices: shuffle(rng, offered), answer: w, aboutWords: [`word ${body}`], saysFirstOf: oh1About(body),
         explain: `${oh1Cap(w)}. ${oh1At4(t, w, ref)}`, visual: { kind: 'where', show: body }, explainVisual: null,
         whyNot: Object.fromEntries(offered.filter((x) => x !== w).map((x) => [x, { name: oh1Cap(x), why: whyOf(x) }])), alsoRight: [] };
 }
@@ -54942,7 +54973,7 @@ function oh1Tap4(rng) {
     }
     const answer = `where:${pics[first ? 0 : 1]}`;
     const wrong = `where:${pics[first ? 1 : 0]}`;
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [answer, wrong]), answer, aboutWords: [`tap ${kind} ${first ? 'one' : 'two'}`],
+    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [answer, wrong]), answer, aboutWords: oh1About(answer, wrong), asksFirstOf: oh1About(answer, wrong),
         explain: said.join(' '), visual: null, explainVisual: null,
         whyNot: { [wrong]: { name: 'That picture', why } }, alsoRight: [] };
 }
@@ -54965,7 +54996,7 @@ function oh1What4(rng) {
     const ans = near ? s : low ? a : b;
     const other = ans === s ? (low ? a : b) : s;
     const otherW = other === s ? 'next to' : low ? 'above' : 'below';
-    return { type: 'choice', story: null, prompt: `What is ${w} the ${ref}?`, choices: shuffle(rng, [`where:${ans}`, `where:${other}`]), answer: `where:${ans}`, aboutWords: [`what ${w} ${ref}`],
+    return { type: 'choice', story: null, prompt: `What is ${w} the ${ref}?`, choices: shuffle(rng, [`where:${ans}`, `where:${other}`]), answer: `where:${ans}`, aboutWords: oh1About(oh1Shelf(top, bottom)), asksFirstOf: oh1About(oh1Shelf(top, bottom)),
         explain: `The ${ans}. ${oh1At4(ans, w, [ref])}`, visual: { kind: 'where', show: oh1Shelf(top, bottom) }, explainVisual: null,
         whyNot: { [`where:${other}`]: { name: `The ${other}`, why: `is ${otherW} the ${ref}, not ${w} it.` } }, alsoRight: [] };
 }
@@ -54980,7 +55011,7 @@ function oh1Two4(rng) {
     const tok = (ww, rr) => `where:${oh1Put(t, ww, rr)}`;
     const answer = tok(w, r);
     const whyOf = (ww, rr) => (rr === r ? `is ${ww} the ${r}, not ${w} it.` : ww === w ? `is ${w} the ${rr}, not the ${r}.` : `is ${ww} the ${rr}, not ${w} the ${r}.`);
-    return { type: 'choice', story: null, prompt: `We put the ${t} ${w} the ${r}. Which picture shows it?`, choices: shuffle(rng, all.map(([ww, rr]) => tok(ww, rr))), answer, aboutWords: [`two ${t} ${w} ${r}`],
+    return { type: 'choice', story: null, prompt: `We put the ${t} ${w} the ${r}. Which picture shows it?`, choices: shuffle(rng, all.map(([ww, rr]) => tok(ww, rr))), answer, aboutWords: oh1About(all.map(([ww, rr]) => tok(ww, rr))), asksFirstOf: oh1About(all.map(([ww, rr]) => tok(ww, rr))),
         explain: `The ${t} ${w} the ${r}. ${oh1At4(t, w, [r])}`, visual: null, explainVisual: null,
         whyNot: Object.fromEntries(all.filter(([ww, rr]) => tok(ww, rr) !== answer).map(([ww, rr]) => [tok(ww, rr), { name: `The ${t} ${ww} the ${rr}`, why: whyOf(ww, rr) }])), alsoRight: [] };
 }
@@ -54998,7 +55029,8 @@ function oh1YesNo4(rng) {
     const truth = { over: `The ${p} is above the ${q}, ${OH1_MEANS.above}.`, side: `The ${p} is next to the ${q}, ${OH1_MEANS['next to']}.`, row: `The ${q} is between the ${p} and the ${r}, in the middle of the two.` }[kind];
     const answer = yes ? 'Yes' : 'No';
     const wrong = yes ? 'No' : 'Yes';
-    return { type: 'choice', story: null, prompt: `Is ${subj} ${pred}?`, choices: yesNo(rng), answer, aboutWords: [`yesno ${body}`], explain: `${answer}. ${truth}`, visual: { kind: 'where', show: body }, explainVisual: null,
+    const said = yes ? `${oh1Cap(subj)} is ${pred}, ${/^between /.test(pred) ? 'in the middle of the two' : OH1_MEANS[/^(above|below|next to) /.exec(pred)[1]]}.` : truth;
+    return { type: 'choice', story: null, prompt: `Is ${subj} ${pred}?`, choices: yesNo(rng), answer, aboutWords: oh1About(body), asksFirstOf: oh1About(body), explain: `${answer}. ${said}`, visual: { kind: 'where', show: body }, explainVisual: null,
         whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${subj} is not ${pred}, but it is.` : `would mean ${subj} is ${pred}, but it is not.` } }, alsoRight: [] };
 }
 const oh1Line = (rng) => { const order = shuffle(rng, OH1_ANIMALS).slice(0, 3); return { dir: pick(rng, ['r', 'l']), order }; };
@@ -55010,7 +55042,7 @@ function oh1Who(rng) {
     const at = { first: 0, middle: 1, last: 2 };
     const ans = l.order[at[w]];
     const placeOf = (a) => ['first', 'middle', 'last'][l.order.indexOf(a)];
-    return { type: 'choice', story: null, prompt: w === 'middle' ? 'Who is in the middle of the line?' : `Who is ${w} in line?`, choices: shuffle(rng, l.order.map((a) => `where:${a}`)), answer: `where:${ans}`, aboutWords: [`who ${w}`],
+    return { type: 'choice', story: null, prompt: w === 'middle' ? 'Who is in the middle of the line?' : `Who is ${w} in line?`, choices: shuffle(rng, l.order.map((a) => `where:${a}`)), answer: `where:${ans}`, aboutWords: oh1About(oh1LineTok(l)),
         explain: `The ${ans}. The ${ans} is ${OH1_ENDS[w]}.`, visual: { kind: 'where', show: oh1LineTok(l) }, explainVisual: null,
         whyNot: Object.fromEntries(l.order.filter((a) => a !== ans).map((a) => [`where:${a}`, { name: `The ${a}`, why: `is ${OH1_ENDS[placeOf(a)]}.` }])), alsoRight: [] };
 }
@@ -55019,7 +55051,7 @@ function oh1LineWord(rng) {
     const w = pick(rng, ['first', 'last']);
     const t = w === 'first' ? l.order[0] : l.order[2];
     const o = w === 'first' ? 'last' : 'first';
-    return { type: 'choice', story: null, prompt: `Where is the ${t} in the line?`, choices: shuffle(rng, ['first', 'last']), answer: w, aboutWords: [`line ${w}`],
+    return { type: 'choice', story: null, prompt: `Where is the ${t} in the line?`, choices: shuffle(rng, ['first', 'last']), answer: w, aboutWords: oh1About(oh1LineTok(l)),
         explain: `${oh1Cap(w)}. The ${t} is ${OH1_ENDS[w].replace(/^[a-z]+, /, '')}.`, visual: { kind: 'where', show: oh1LineTok(l) }, explainVisual: null,
         whyNot: { [o]: { name: oh1Cap(o), why: `means ${OH1_ENDS[o].replace(/^[a-z]+, /, '')}, and the ${t} is not there.` } }, alsoRight: [] };
 }
@@ -55029,7 +55061,7 @@ function oh1Where(rng) {
     const t = pick(rng, OH1_ANIMALS);
     const p = pick(rng, ['front', 'behind']);
     const o = p === 'front' ? 'behind' : 'front';
-    return { type: 'choice', story: null, prompt: `Where is the ${t}?`, choices: shuffle(rng, [OH1_TREE.front, OH1_TREE.behind]), answer: OH1_TREE[p], aboutWords: [`tree ${p}`],
+    return { type: 'choice', story: null, prompt: `Where is the ${t}?`, choices: shuffle(rng, [OH1_TREE.front, OH1_TREE.behind]), answer: OH1_TREE[p], aboutWords: oh1About(`${t}-${p}-tree`),
         explain: `${oh1Cap(OH1_TREE[p])}. ${oh1TreeSays(t, p)}`, visual: { kind: 'where', show: `${t}-${p}-tree` }, explainVisual: null,
         whyNot: { [OH1_TREE[o]]: { name: oh1Cap(OH1_TREE[o]), why: o === 'behind' ? `would mean the tree hides part of the ${t}, and it does not.` : `would mean we see all of the ${t}, and we do not.` } }, alsoRight: [] };
 }
@@ -55039,9 +55071,9 @@ function oh1TreeTap(rng) {
     const o = p === 'front' ? 'behind' : 'front';
     const answer = `where:${t}-${p}-tree`;
     const wrong = `where:${t}-${o}-tree`;
-    return { type: 'choice', story: null, prompt: `Tap the picture where the ${t} is ${OH1_TREE[p]}.`, choices: shuffle(rng, [answer, wrong]), answer, aboutWords: [`treetap ${t} ${p}`],
+    return { type: 'choice', story: null, prompt: `Tap the picture where the ${t} is ${OH1_TREE[p]}.`, choices: shuffle(rng, [answer, wrong]), answer, aboutWords: oh1About(answer, wrong),
         explain: `The ${t} ${OH1_TREE[p]}. ${oh1TreeSays(t, p)}`, visual: null, explainVisual: null,
-        whyNot: { [wrong]: { name: `The ${t} ${OH1_TREE[o]}`, why: o === 'front' ? `shows all of the ${t}, nothing hiding it.` : 'shows the tree hiding part of it.' } }, alsoRight: [] };
+        whyNot: { [wrong]: { name: 'That picture', why: `shows the ${t} ${OH1_TREE[o]}, so ${o === 'front' ? `we see all of the ${t}` : `the tree hides part of the ${t}`}.` } }, alsoRight: [] };
 }
 function oh1YesNoLine(rng) {
     const yes = rng() < 0.5;
@@ -55053,13 +55085,13 @@ function oh1YesNoLine(rng) {
         const want = w === 'first' ? l.order[0] : l.order[2];
         const t = yes ? want : (w === 'first' ? l.order[2] : l.order[0]);
         const where = t === l.order[0] ? 'first' : 'last';
-        return { type: 'choice', story: null, prompt: `Is the ${t} ${w} in line?`, choices: yesNo(rng), answer, aboutWords: [`yesno ${oh1LineTok(l)}`], explain: `${answer}. The ${t} is ${OH1_ENDS[where]}.`, visual: { kind: 'where', show: oh1LineTok(l) }, explainVisual: null,
+        return { type: 'choice', story: null, prompt: `Is the ${t} ${w} in line?`, choices: yesNo(rng), answer, aboutWords: oh1About(oh1LineTok(l)), explain: `${answer}. The ${t} is ${OH1_ENDS[where]}.`, visual: { kind: 'where', show: oh1LineTok(l) }, explainVisual: null,
             whyNot: { [wrong]: { name: wrong, why: yes ? `would mean the ${t} is not ${w} in line, but it is.` : `would mean the ${t} is ${w} in line, but it is ${where}.` } }, alsoRight: [] };
     }
     const t = pick(rng, OH1_ANIMALS);
     const p = pick(rng, ['front', 'behind']);
     const asked = yes ? p : (p === 'front' ? 'behind' : 'front');
-    return { type: 'choice', story: null, prompt: `Is the ${t} ${OH1_TREE[asked]}?`, choices: yesNo(rng), answer, aboutWords: [`yesno ${t}-${p}-tree`],
+    return { type: 'choice', story: null, prompt: `Is the ${t} ${OH1_TREE[asked]}?`, choices: yesNo(rng), answer, aboutWords: oh1About(`${t}-${p}-tree`),
         explain: `${answer}. The ${t} is ${OH1_TREE[p]}. ${oh1TreeSays(t, p)}`, visual: { kind: 'where', show: `${t}-${p}-tree` }, explainVisual: null,
         whyNot: { [wrong]: { name: wrong, why: yes ? `would mean the ${t} is not ${OH1_TREE[p]}, but it is.` : `would mean the ${t} is ${OH1_TREE[asked]}, but it is ${OH1_TREE[p]}.` } }, alsoRight: [] };
 }
@@ -86095,7 +86127,7 @@ STORIES['in-on-under'] = {
     about: 'a soft new bed the cat will not sleep on, a big empty box she likes better, and the place a boy finds for the bed',
     more: [{ serial: 'S4398', after: 2, alt: 'The orange cat curled up in the big box, the boy pointing at her, the cat bed empty on the rug' }, { serial: 'S4399', after: 4, alt: 'The cat bed on the little table and the orange cat lying under the table, the boy bending down to look at her' }, { serial: 'S4400', after: 6, alt: 'The boy pointing at the empty box, his dad sitting on the rug beside him' }, { serial: 'S4401', after: 8, alt: 'The orange cat curled up on her bed inside the big box, the boy and his dad smiling down at her' }],
     title: 'A bed for Ginger', art: 'S4397', cast: [],
-    alt: 'A small boy patting a soft round cat bed on a rug, his dad setting down a big empty box, an orange cat watching',
+    alt: 'A small boy patting a soft round cat bed on a rug, his dad standing beside a big empty box, an orange cat watching',
     words: [
         'Dad carried in a big box. Inside was a soft new bed for Ginger the cat, and Bashir set it on the rug.',
         'Ginger sniffed the bed once and walked away. She hopped into the empty box and curled up, thump.',
@@ -86153,7 +86185,7 @@ STORIES['above-below-between'] = {
 };
 STORIES['first-and-last'] = {
     about: 'a parade of toys with the tallest one first, a picture with nobody in it but a giraffe, and a little mouse who trades places',
-    more: [{ serial: 'S4408', after: 3, alt: 'The line of toys seen from the front, the tall giraffe in front and only the tips of the bear\'s ears showing behind it, the boy crouching beside his mom' }, { serial: 'S4409', after: 4, alt: 'The boy standing the little mouse up as tall as he can at the end of the line, the giraffe still much taller at the front' }, { serial: 'S4410', after: 6, alt: 'The boy setting the little mouse down at the front of the line, the bear in the middle and the giraffe now at the end' }, { serial: 'S4411', after: 7, alt: 'The line of toys seen from the front, the little mouse in front, the bear behind it and the giraffe behind the bear, every face showing, the boy cheering' }],
+    more: [{ serial: 'S4408', after: 3, alt: 'The line of toys seen from the front, only the tall giraffe showing, the boy crouching beside his mom' }, { serial: 'S4409', after: 4, alt: 'The boy standing the little mouse up as tall as he can at the end of the line, the giraffe still much taller at the front' }, { serial: 'S4410', after: 6, alt: 'The boy setting the little mouse down at the front of the line, the bear in the middle and the giraffe now at the end' }, { serial: 'S4411', after: 7, alt: 'The line of toys seen from the front, the little mouse in front, the bear behind it and the giraffe behind the bear, every face showing, the boy cheering' }],
     title: 'The toy parade', art: 'S4407', cast: [],
     alt: 'A small boy lining up three soft toys on a rug, a tall giraffe at the front, a bear, and a little mouse at the end, his mom kneeling at the front with a camera',
     words: [
@@ -89796,7 +89828,7 @@ const COLOR_PAGES = {
     'ways-to-make': ['D358', 'Two big dominoes lying side by side on a table, one with five dots on one half and one dot on the other half, and one with three dots on each half, above a paper caterpillar made of six big paper circles in a row, with a glue stick lying beside it'],
     'make-a-shape': ['D359', 'Four big craft sticks laid as a square on a table, beside a thick loop of chunky yarn shaped like a circle and a ball of play dough'],
     'build-a-shape': ['D360', 'Three big craft sticks laid as a triangle and four big craft sticks laid as a leaning rhombus on a rug, beside a loop of yarn stretched long into an oval and two straws'],
-    'in-on-under': ['D361', 'A big ball inside an open cardboard box with its flaps up, a teddy bear sitting on a little bed, and a cat sitting on the floor under a small table'],
+    'in-on-under': ['D361', 'A big ball inside an open cardboard box with its flaps up, a teddy bear sitting on a little bed, and a cat sitting under a small table'],
     'above-below-between': ['D362', 'A low toy shelf with two shelves, a teddy bear on the top shelf just above a ball on the bottom shelf, and a block between a cup and the ball on the bottom shelf'],
     'first-and-last': ['D363', 'A duck, a dog and a pig walking in a line along a path toward a small pond, beside a big tree'],
 };
@@ -90239,7 +90271,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-13 07:39 PM CST';
+const BUILD_STAMP = '2026-12-13 09:06 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -93315,7 +93347,7 @@ function WhereScene({ show, size = 110, tile = false, paper = false }) {
     const k = OH1_COLORS;
     const w = 2.4;
     const st = { stroke: e, strokeWidth: w, strokeLinejoin: 'round' };
-    const thing = (name, cx, by, f = 1, key) => oh1Thing(name, cx, by, f * (OH1_SIZE[name] || 1), e, key);
+    const thing = (name, cx, by, f = 1, key) => react_1.default.createElement("g", { key: key, "data-where-thing": name === 'spoon-cup' ? 'spoon' : name }, oh1Thing(name, cx, by, f * (OH1_SIZE[name] || 1), e));
     const floor = (y = 90) => react_1.default.createElement("path", { d: `M8 ${y} L112 ${y}`, stroke: e, strokeWidth: w, strokeLinecap: "round" });
     const at = (ref, pos) => {
         if (ref === 'box' && pos === 'in')
@@ -93392,20 +93424,20 @@ function WhereScene({ show, size = 110, tile = false, paper = false }) {
     else if (sc.type === 'line') {
         const inner = react_1.default.createElement("g", null,
             react_1.default.createElement("path", { d: "M3 92 L157 92", stroke: e, strokeWidth: w, strokeLinecap: "round" }),
-            react_1.default.createElement("ellipse", { cx: "146", cy: "92", rx: "12", ry: "5", fill: k.pond, ...st }),
+            react_1.default.createElement("ellipse", { "data-where-part": "pond", cx: "146", cy: "92", rx: "12", ry: "5", fill: k.pond, ...st }),
             sc.order.map((a, i) => thing(a, [113, 67, 21][i], 92, 1.3, a)));
         body = sc.dir === 'l' ? react_1.default.createElement("g", { transform: "translate(160 0) scale(-1 1)" }, inner) : inner;
     }
     else {
         const crown = [[60, 18, 18], [44, 25, 12], [76, 25, 12]];
         const tree = react_1.default.createElement("g", null,
-            react_1.default.createElement("rect", { x: "53", y: "30", width: "14", height: "62", fill: k.trunk, ...st }),
+            react_1.default.createElement("rect", { "data-where-part": "trunk", x: "53", y: "30", width: "14", height: "62", fill: k.trunk, ...st }),
             crown.map(([x, y, r]) => react_1.default.createElement("circle", { key: 'e' + x, cx: x, cy: y, r: r + w / 2, fill: e })),
             crown.map(([x, y, r]) => react_1.default.createElement("circle", { key: 'l' + x, cx: x, cy: y, r: r - w / 2, fill: k.leaf })));
         body = sc.pos === 'front' ? react_1.default.createElement("g", null,
             tree,
             thing(sc.thing, 60, 97, 2.1)) : react_1.default.createElement("g", null,
-            thing(sc.thing, 60, 92, 2.2),
+            thing(sc.thing, 60, 92, 1.8),
             tree);
     }
     const wide = !!sc && sc.type === 'line';

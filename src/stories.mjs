@@ -9058,7 +9058,7 @@ STORIES['in-on-under'] = {
   about: 'a soft new bed the cat will not sleep on, a big empty box she likes better, and the place a boy finds for the bed',
   more: [{ serial: 'S4398', after: 2, alt: 'The orange cat curled up in the big box, the boy pointing at her, the cat bed empty on the rug' }, { serial: 'S4399', after: 4, alt: 'The cat bed on the little table and the orange cat lying under the table, the boy bending down to look at her' }, { serial: 'S4400', after: 6, alt: 'The boy pointing at the empty box, his dad sitting on the rug beside him' }, { serial: 'S4401', after: 8, alt: 'The orange cat curled up on her bed inside the big box, the boy and his dad smiling down at her' }],
   title: 'A bed for Ginger', art: 'S4397', cast: [],
-  alt: 'A small boy patting a soft round cat bed on a rug, his dad setting down a big empty box, an orange cat watching',
+  alt: 'A small boy patting a soft round cat bed on a rug, his dad standing beside a big empty box, an orange cat watching',
   words: [
     'Dad carried in a big box. Inside was a soft new bed for Ginger the cat, and Bashir set it on the rug.',
     'Ginger sniffed the bed once and walked away. She hopped into the empty box and curled up, thump.',
@@ -9116,7 +9116,7 @@ STORIES['above-below-between'] = {
 };
 STORIES['first-and-last'] = {
   about: 'a parade of toys with the tallest one first, a picture with nobody in it but a giraffe, and a little mouse who trades places',
-  more: [{ serial: 'S4408', after: 3, alt: 'The line of toys seen from the front, the tall giraffe in front and only the tips of the bear\'s ears showing behind it, the boy crouching beside his mom' }, { serial: 'S4409', after: 4, alt: 'The boy standing the little mouse up as tall as he can at the end of the line, the giraffe still much taller at the front' }, { serial: 'S4410', after: 6, alt: 'The boy setting the little mouse down at the front of the line, the bear in the middle and the giraffe now at the end' }, { serial: 'S4411', after: 7, alt: 'The line of toys seen from the front, the little mouse in front, the bear behind it and the giraffe behind the bear, every face showing, the boy cheering' }],
+  more: [{ serial: 'S4408', after: 3, alt: 'The line of toys seen from the front, only the tall giraffe showing, the boy crouching beside his mom' }, { serial: 'S4409', after: 4, alt: 'The boy standing the little mouse up as tall as he can at the end of the line, the giraffe still much taller at the front' }, { serial: 'S4410', after: 6, alt: 'The boy setting the little mouse down at the front of the line, the bear in the middle and the giraffe now at the end' }, { serial: 'S4411', after: 7, alt: 'The line of toys seen from the front, the little mouse in front, the bear behind it and the giraffe behind the bear, every face showing, the boy cheering' }],
   title: 'The toy parade', art: 'S4407', cast: [],
   alt: 'A small boy lining up three soft toys on a rug, a tall giraffe at the front, a bear, and a little mouse at the end, his mom kneeling at the front with a camera',
   words: [
@@ -12904,7 +12904,7 @@ export const COLOR_PAGES = {
   'ways-to-make': ['D358', 'Two big dominoes lying side by side on a table, one with five dots on one half and one dot on the other half, and one with three dots on each half, above a paper caterpillar made of six big paper circles in a row, with a glue stick lying beside it'],
   'make-a-shape': ['D359', 'Four big craft sticks laid as a square on a table, beside a thick loop of chunky yarn shaped like a circle and a ball of play dough'],
   'build-a-shape': ['D360', 'Three big craft sticks laid as a triangle and four big craft sticks laid as a leaning rhombus on a rug, beside a loop of yarn stretched long into an oval and two straws'],
-  'in-on-under': ['D361', 'A big ball inside an open cardboard box with its flaps up, a teddy bear sitting on a little bed, and a cat sitting on the floor under a small table'],
+  'in-on-under': ['D361', 'A big ball inside an open cardboard box with its flaps up, a teddy bear sitting on a little bed, and a cat sitting under a small table'],
   'above-below-between': ['D362', 'A low toy shelf with two shelves, a teddy bear on the top shelf just above a ball on the bottom shelf, and a block between a cup and the ball on the bottom shelf'],
   'first-and-last': ['D363', 'A duck, a dog and a pig walking in a line along a path toward a small pond, beside a big tree'],
 };

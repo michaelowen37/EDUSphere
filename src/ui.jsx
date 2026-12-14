@@ -2696,8 +2696,10 @@ function OF1_Sticks({ show, size = 110, tile = false, paper = false }) {
 // side by side are next to each other, and the middle one of three is between. A line of three animals walks to a pond at its front, the
 // whole picture turned over for a line walking left, so first is never only the one on one side. By a tree, an animal in front of it is
 // drawn after the trunk, lower and bigger, so all of it shows and it hides the trunk's foot; an animal behind it is drawn before the trunk,
-// higher and smaller, so the trunk hides its middle and only its head and its tail show. What it shows is read from its name (oh1Scene in
-// logic.mjs), and it says so to a screen reader in oh1Said's words, with data-where for the browser tests. On paper and a light tile every
+// higher and smaller, so the trunk hides its middle and only its head and its tail show (until round one's Fable read, pass OH, its
+// consider 2, an animal behind drew at 2.2 against 2.1 in front, a little bigger, not smaller). What it shows is read from its name (oh1Scene in
+// logic.mjs), and it says so to a screen reader in oh1Said's words, with data-where for the browser tests; each thing it draws is marked
+// data-where-thing, and the tree's trunk and the line's pond data-where-part, so tests/e2e/paper-edges.mjs reads where each one is drawn. On paper and a light tile every
 // part wears a dark edge; on a dark answer tile a pale one, as OF1_Sticks' rim does, since a dark edge melts into a dark tile.
 const OH1_INK = '#2E2218'; const OH1_RIM = '#F4EAD8';
 const OH1_COLORS = { ball: '#E0453A', teddy: '#B07A45', tan: '#EED3AC', cat: '#F2A541', cup: '#4F8FD6', block: '#F4C430', blockTop: '#FFE48A', blockSide: '#D29E12',
@@ -2772,7 +2774,7 @@ const oh1Grow = (ref, pos) => (pos !== 'under' ? (ref === 'box' ? 1.3 : 1.2) : r
 const OH1_SIZE = { ball: 1.05, teddy: 0.95, cat: 0.95, cup: 1.15, block: 1.2, duck: 1, dog: 1, pig: 1, sheep: 1, 'spoon-cup': 1 };
 function WhereScene({ show, size = 110, tile = false, paper = false }) {
   const sc = oh1Scene(show); const dk = C.mode === 'dark'; const e = tile && dk && !paper ? OH1_RIM : OH1_INK; const k = OH1_COLORS; const w = 2.4; const st = { stroke: e, strokeWidth: w, strokeLinejoin: 'round' };
-  const thing = (name, cx, by, f = 1, key) => oh1Thing(name, cx, by, f * (OH1_SIZE[name] || 1), e, key);
+  const thing = (name, cx, by, f = 1, key) => <g key={key} data-where-thing={name === 'spoon-cup' ? 'spoon' : name}>{oh1Thing(name, cx, by, f * (OH1_SIZE[name] || 1), e)}</g>;
   const floor = (y = 90) => <path d={`M8 ${y} L112 ${y}`} stroke={e} strokeWidth={w} strokeLinecap="round" />;
   // The places a thing can be at: each draws its back, then the thing (at, the spot where it rests), then its front.
   const at = (ref, pos) => {
@@ -2798,13 +2800,13 @@ function WhereScene({ show, size = 110, tile = false, paper = false }) {
       {[8, 49, 89].map((y) => <rect key={y} x="8" y={y} width="104" height="6" fill={k.wood} {...st} />)}
       {sc.top.map((t, i) => (t === 'x' ? null : thing(t, xs[i], 49, 0.92, 't' + i)))}{sc.bottom.map((t, i) => (t === 'x' ? null : thing(t, xs[i], 89, 0.92, 'b' + i)))}</g>; }
   // A line is drawn on a wider, shorter box, 160 by 50, so three animals walk one behind another at a size a phone shows plainly.
-  else if (sc.type === 'line') { const inner = <g><path d="M3 92 L157 92" stroke={e} strokeWidth={w} strokeLinecap="round" /><ellipse cx="146" cy="92" rx="12" ry="5" fill={k.pond} {...st} />
+  else if (sc.type === 'line') { const inner = <g><path d="M3 92 L157 92" stroke={e} strokeWidth={w} strokeLinecap="round" /><ellipse data-where-part="pond" cx="146" cy="92" rx="12" ry="5" fill={k.pond} {...st} />
       {sc.order.map((a, i) => thing(a, [113, 67, 21][i], 92, 1.3, a))}</g>;
     body = sc.dir === 'l' ? <g transform="translate(160 0) scale(-1 1)">{inner}</g> : inner; }
   else { const crown = [[60, 18, 18], [44, 25, 12], [76, 25, 12]];
-    const tree = <g><rect x="53" y="30" width="14" height="62" fill={k.trunk} {...st} />
+    const tree = <g><rect data-where-part="trunk" x="53" y="30" width="14" height="62" fill={k.trunk} {...st} />
       {crown.map(([x, y, r]) => <circle key={'e' + x} cx={x} cy={y} r={r + w / 2} fill={e} />)}{crown.map(([x, y, r]) => <circle key={'l' + x} cx={x} cy={y} r={r - w / 2} fill={k.leaf} />)}</g>;
-    body = sc.pos === 'front' ? <g>{tree}{thing(sc.thing, 60, 97, 2.1)}</g> : <g>{thing(sc.thing, 60, 92, 2.2)}{tree}</g>; }
+    body = sc.pos === 'front' ? <g>{tree}{thing(sc.thing, 60, 97, 2.1)}</g> : <g>{thing(sc.thing, 60, 92, 1.8)}{tree}</g>; }
   const wide = !!sc && sc.type === 'line';
   return (
     <svg viewBox={wide ? '0 50 160 50' : '0 0 120 100'} width={Math.round(size * (wide ? 1.6 : 1.2))} height={Math.round(size * (wide ? 0.5 : 1))} role="img" aria-label={oh1Said(show)} data-where={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto', overflow: 'visible' }}>{body}</svg>

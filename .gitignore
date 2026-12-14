@@ -8,3 +8,5 @@ tests/e2e/art/
 audio/takes/
 # The build's own output (./build.sh writes dist/edusphere-prototype.jsx and dist/index.html, the one-file copy for the preview); never committed (pass OG).
 dist/
+# A long pass's checkpoint folder (tools/checkpoint.sh, pass MD), kept out of a pull request as the delivery zip's exclusions kept it out of a zip (pass OH's whole read: a pass delivered as a pull request since pass OG, Q143, had neither the zip's exclusions nor the updater).
+CHECKPOINT/

@@ -66,7 +66,8 @@ let passed = 0, failed = 0; const ok = (name, cond, info) => { if (cond) { passe
 // drawings of the same sort: a group of faces, a row of shapes, a ten-frame, a domino and a letter, a line or dots drawing themselves.
 const KINDS = ['icon', 'pic', 'face', 'faces', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'domino', 'shares', 'dots', 'tens', 'array', 'tenframe', 'bars', 'clock', 'digital', 'pattern', 'trace',
   'parts', 'spots', 'things', 'fingers', 'ways',   // since pass OE: Put together's parts, Quick look's placed spots, Show how many's blocks, hands and three ways
-  'sticks'];   // since pass OF (engineer E1): Make a shape's and Build a shape's sticks, loops of yarn and ring of play dough
+  'sticks',   // since pass OF (engineer E1): Make a shape's and Build a shape's sticks, loops of yarn and ring of play dough
+  'where'];   // since pass OH (engineer E1): In, on and under's, Above, below, next to and between's and First, last, in front and behind's places
 // The diagrams, charts, maps and number lines (pass NF, EARMARKS A98; until then left out by name): read as a group of their own, as a
 // drawing is read, except that a diagram's guides are hidden for the shot (GUIDED, below).
 const DIAGRAM_KINDS = ['numberline', 'openline', 'sets', 'pans', 'joined', 'measure', 'tally', 'bargraph', 'picto', 'daynight', 'flow', 'sign', 'flag', 'map', 'compass', 'growthbars', 'loop', 'twoway', 'stack', 'bar', 'plot', 'groups', 'tri', 'para', 'percentgrid', 'angles', 'cell', 'alleles', 'periodic', 'beaker', 'lightray'];
@@ -114,7 +115,11 @@ const DEEP_GOLD = ((/const paperGold = \(\) => \(C\.mode === 'dark' \? '(#[0-9A-
 // pass's new lines, and that floor stays.
 // Since pass OF's fix round the drawings floor is 1,769 and the kinds 27, the counts its fix engineer's run read alone on the fixed tree
 // (17:37 to 17:47, December 8, 2026), where 1,534 and 21 had stood though engineer E1 read 1,769 of 27 kinds.
-const FLOORS = { drawings: 1769, kinds: 27, diagrams: 2773, diagramKinds: 31, guides: 2377, boxes: 439, sheets: 316, palette: 99 };
+// Since pass OH (engineer E1) the drawings floor is 1,983 and the kinds 28, the boxes 648 in 448 sheets, the counts its run read alone on
+// engineer E1's copy (December 14, 2026, 733 seconds), with the three lessons' pictures of where things are (where) as the kind added.
+// Since pass OH's round two fixes the drawings floor is 1,989 and the where floor 220 (from 1,988 and 219), the counts the fixed tree's
+// run read alone (December 14, 2026): the where-is-it kind of In, on and under now shows every toy at every thing both ways.
+const FLOORS = { drawings: 1989, kinds: 28, diagrams: 2773, diagramKinds: 31, guides: 2377, boxes: 648, sheets: 448, palette: 99, where: 220 };
 // A picture's fields that only place or size it (a pair's frame, a step's number, a lesson's caption) are no part of its drawing, and a
 // name's #2 only tells two of one picture apart.
 const LAYOUT = ['size', 'step', 'frame', 'snap', 'gap', 'grow', 'tight', 'align', 'caption', 'another'];
@@ -152,7 +157,7 @@ for (const c of L.COURSES) for (const m of c.modules) for (const g of [...new Se
 // More Info's boxes (pass NF, EARMARKS A98): every drawing a choice draws there (the kinds a tile draws, writing aside), at the first choice
 // question at seeds 1 to 80 whose sheet draws it in a box, a wrong choice with a reason of its own or the answer under why it fits
 // (choiceInsight, as the sheet reads it after the right answer is checked). A choice of a kind no list names fails here until it is placed.
-const BOX_KINDS = ['icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'shares', 'dots', 'look', 'bar', 'tower', 'tens', 'array', 'clock', 'digital', 'parts', 'fingers', 'things', 'sticks'];   // sticks since pass OF
+const BOX_KINDS = ['icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'shares', 'dots', 'look', 'bar', 'tower', 'tens', 'array', 'clock', 'digital', 'parts', 'fingers', 'things', 'sticks', 'where'];   // sticks since pass OF, where since pass OH
 const BOX_WRITING = ['print'];
 const boxPlanned = new Map(); const boxAsks = new Map(); const boxUnplaced = new Set();
 for (const c of L.COURSES) for (const m of c.modules) for (const g of [...new Set(m.generators || [])]) for (let s = 1; s <= 80; s++) {
@@ -232,6 +237,54 @@ const guidesIn = (page, i) => page.evaluate((n) => { const f = document.querySel
 const colorsIn = (page, i) => page.evaluate((n) => { const f = document.querySelector(`[data-edge-i="${n}"]`); const out = new Set(); if (!f) return [];
   for (const el of [f, ...f.querySelectorAll('*')]) { const cs = getComputedStyle(el); for (const c of [cs.fill, cs.stroke]) { const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c || ''); if (m) out.add('#' + [m[1], m[2], m[3]].map((x) => Number(x).toString(16).padStart(2, '0')).join('').toUpperCase()); } }
   return [...out]; }, i);
+// Where a where picture draws each thing (pass OH's fix round, round one's Fable read, its should fix 8: no check read the drawing, only
+// that WhereScene was wired). In plain terms: In, on and under's, Above, below, next to and between's and First, last, in front and
+// behind's pictures say where a thing is by where it is drawn, so a picture drawn wrong teaches the wrong word. Each one WhereScene draws
+// marks its things (data-where-thing) and its tree's trunk and its line's pond (data-where-part); this reads each one's box on the page,
+// as a share of its picture's own box, and its place in the page's order, and holds what the picture's name (data-where, read by
+// oh1Scene) says: in a line the first animal is nearest the pond, the middle one next and the last farthest, and the pond is on the side
+// the line walks to (to the right for line-r, to the left for line-l); by the tree an animal in front of it comes after the trunk in the
+// page's order, drawn over it, and one behind it before the trunk, drawn under it; on the shelf a toy on the top shelf stands higher than
+// one on the bottom; and, over every animal read both by the tree and behind it, the one behind is drawn smaller and higher than the one
+// in front (its box shorter, its foot higher), as WhereScene's comment says. Its plants, each once, on the first picture of its kind
+// read, put back after: a line drawn back to front (each animal moved to the other end's place), the tree the wrong way round (the
+// animal moved to the trunk's other side in the page's order), and a line walking left with its mirror taken away; and the sizes read
+// with front and behind swapped. Each is also proven in the code, each alone (the fix round's report): the line's places reversed, the
+// tree's two orders swapped, and the mirror for a line walking left taken out of WhereScene, each caught here. Since round two's Fable
+// read (pass OH, its should fix 6, which found three drawings wrong that this read passed): a thing in, on or under a box, a table, a bed
+// or a chair is read against the box's front, the table's top, the bed's blanket or the chair's seat (each marked data-where-part); each
+// shelf toy against its place across (left, middle or right); and an animal behind the tree held to be drawn across the trunk, so the
+// trunk hides its middle. Their plants, each once on the first picture of its kind read: a thing on moved below or under moved onto, a
+// shelf toy moved one place across, and an animal behind moved out beside the trunk; and in the code, each run alone (round two's fix
+// round's report): the table's on and under spots swapped, the shelf's middle and right places swapped, and an animal behind drawn
+// beside the trunk.
+const whereAt = (page, i) => page.evaluate((n) => { const f = document.querySelector(`[data-edge-i="${n}"]`); if (!f || !f.matches('svg[data-where]')) return null;
+  const R = f.getBoundingClientRect(); const box = (el) => { const r = el.getBoundingClientRect(); return { x: (r.left - R.left + r.width / 2) / R.width, left: (r.left - R.left) / R.width, right: (r.right - R.left) / R.width, top: (r.top - R.top) / R.height, bottom: (r.bottom - R.top) / R.height, h: r.height / R.height }; };
+  return { show: f.getAttribute('data-where'), parts: [...f.querySelectorAll('[data-where-thing], [data-where-part]')].map((el, k) => ({ thing: el.getAttribute('data-where-thing'), part: el.getAttribute('data-where-part'), at: k, ...box(el) })) }; }, i);
+const whereFaults = (g) => { const sc = L.oh1Scene(g.show); if (!sc) return [`${g.show}: no picture of that name`]; const th = (a) => g.parts.find((x) => x.thing === a); const pt = (a) => g.parts.find((x) => x.part === a);
+  if (sc.type === 'line') { const pond = pt('pond'); const xs = sc.order.map(th); if (!pond || xs.some((x) => !x)) return [`${g.show}: a part not marked`]; const out = []; const d = xs.map((x) => Math.abs(x.x - pond.x));
+    if (!(d[0] < d[1] && d[1] < d[2])) out.push(`${g.show}: the ${sc.order[0]} is not nearest the pond and the ${sc.order[2]} farthest`);
+    if (!xs.every((x) => (sc.dir === 'r' ? pond.x > x.x : pond.x < x.x))) out.push(`${g.show}: the pond is not on the side the line walks to`); return out; }
+  if (sc.type === 'tree') { const t = th(sc.thing); const trunk = pt('trunk'); if (!t || !trunk) return [`${g.show}: a part not marked`]; const out = (sc.pos === 'front' ? t.at > trunk.at : t.at < trunk.at) ? [] : [`${g.show}: drawn on the trunk's wrong side`];
+    if (sc.pos === 'behind' && !(t.left < trunk.left && t.right > trunk.right)) out.push(`${g.show}: the ${sc.thing} behind is not drawn across the trunk, so the tree hides none of it`); return out; }
+  if (sc.type === 'shelf') { const top = sc.top.filter((x) => x !== 'x').map(th); const low = sc.bottom.filter((x) => x !== 'x').map(th); if ([...top, ...low].some((x) => !x)) return [`${g.show}: a toy not marked`];
+    const out = top.every((a) => low.every((b) => a.bottom < b.bottom)) ? [] : [`${g.show}: a top shelf toy not above the bottom shelf's`];
+    // Each toy in its own place across, the first of three at the left, the middle one at the middle, the last at the right.
+    for (const row of [sc.top, sc.bottom]) row.forEach((a, c) => { if (a === 'x') return; const t = th(a); if (Math.abs(t.x - SHELF_ACROSS[c]) > 0.1) out.push(`${g.show}: the ${a} is not drawn in its place across`); });
+    return out; }
+  // In, on and under by the thing it is at (since round two's fix round, its should fix 6): the box's front, the table's top, the bed's
+  // blanket and the chair's seat each marked (data-where-part). On it, a thing's foot rests on the top and the thing stands over it; under
+  // it, the thing is below the top, all of it; in the box, its foot is inside the box's front and its top peeks out over it.
+  const at = (thing, pos, ref) => { const t = th(thing); const r = pt(ref); if (!t || !r) return [`${g.show}: a part not marked`]; const over = t.x > r.left && t.x < r.right;
+    const so = pos === 'on' ? t.bottom <= r.top + 0.03 : pos === 'under' ? t.top >= r.bottom - 0.02 : t.bottom > r.top && t.bottom <= r.bottom + 0.02 && t.top < r.top;
+    return over && so ? [] : [`${g.show}: the ${thing} is not drawn ${pos} the ${ref}`]; };
+  if (sc.type === 'at' && sc.ref !== 'cup') return at(sc.thing, sc.pos, sc.ref);
+  if (sc.type === 'two') return [...at(sc.top, 'on', sc.ref), ...at(sc.low, 'under', sc.ref)];
+  return []; };
+// Where a shelf's three places stand across its picture, as shares of its width (WhereScene's 27, 60 and 93 of 120).
+const SHELF_ACROSS = [27 / 120, 60 / 120, 93 / 120];
+// Over every animal read in front of the tree and behind it: the one behind smaller and higher.
+const treeSizeFaults = (trees) => Object.entries(trees).filter(([, v]) => v.front && v.behind).filter(([, v]) => !(v.behind.h < v.front.h && v.behind.bottom < v.front.bottom)).map(([a]) => `the ${a} behind the tree not smaller and higher than in front`);
 const browser = await chromium.launch();
 const errors = []; const read = {}; const missing = []; const papers = new Set(); let linesShown = 0; let questionsShown = 0;
 let plantTurned = null; let nearMelted = null; let plantWide = null; let plantPaper = null; let plantDark = null; let barLow = null; let barHigh = null;
@@ -240,6 +293,8 @@ let plantTurned = null; let nearMelted = null; let plantWide = null; let plantPa
 // its guides shown, the guides a bar planted as one and a guide line planted wide add, the dark theme colors a clock planted with its
 // face in the dark theme's surface wears, and a More Info box's dots' share with their rim taken away).
 let guidesRead = 0; const badGuides = []; let paletteRead = 0; const darkOwn = [];
+// Since pass OH's fix round: the where pictures read, their faults, each animal's box by the tree, and the plants (each the faults found).
+let whereRead = 0; const whereBad = []; const trees = {}; const wherePlant = { line: null, tree: null, mirror: null, onUnder: null, across: null, beside: null };
 let plantSun = null; let guidesShown = null; let plantGuideBar = null; let plantGuideWide = null; let plantPalette = null; let plantRim = null;
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, reducedMotion: 'reduce' });
 await ctx.addInitScript(() => { try { localStorage.setItem('edusphere_v1_theme', 'dark'); } catch (e) { /* none */ } });
@@ -265,6 +320,28 @@ const readPaper = async (scope, visual, where) => {
     for (const [lab, d] of subs) { const b64 = await shoot(page, d.i); const r = b64 ? await readEdge(page, b64, [paper]) : null; const k = one ? key : `${key} › ${lab}`;
       read[k] = r ? { share: r.shares[0], name: one ? nameOf(v) : `${nameOf(v)} › ${lab}`, where, kind: v.kind, diagram } : null;
       if (!r) missing.push(`${where}: ${nameOf(v)} was not shot`);
+      // A where picture's places (pass OH's fix round), and its plants, once each, put back after.
+      if (v.kind === 'where') { const g = await whereAt(page, d.i); if (!g) missing.push(`${where}: ${nameOf(v)} has no data-where`); else {
+        whereRead += 1; whereBad.push(...whereFaults(g).map((x) => `${where}: ${x}`)); const sc = L.oh1Scene(g.show);
+        if (sc && sc.type === 'tree') { const t = g.parts.find((x) => x.thing === sc.thing); if (t) { trees[sc.thing] = trees[sc.thing] || {}; trees[sc.thing][sc.pos] = t; } }
+        if (sc && sc.type === 'line' && wherePlant.line === null) { await page.evaluate(([n, order]) => { const f = document.querySelector(`[data-edge-i="${n}"]`); const at = (a) => f.querySelector(`[data-where-thing="${a}"]`);
+            at(order[0]).setAttribute('transform', 'translate(-92 0)'); at(order[2]).setAttribute('transform', 'translate(92 0)'); }, [d.i, sc.order]);
+          const gp = await whereAt(page, d.i); wherePlant.line = gp ? whereFaults(gp).length : -1;
+          await page.evaluate((n) => { for (const x of document.querySelectorAll(`[data-edge-i="${n}"] [data-where-thing]`)) x.removeAttribute('transform'); }, d.i); }
+        if (sc && sc.type === 'line' && sc.dir === 'l' && wherePlant.mirror === null) { const was = await page.evaluate((n) => { const f = document.querySelector(`[data-edge-i="${n}"]`); const m = f && [...f.querySelectorAll('g')].find((x) => /scale\(-1/.test(x.getAttribute('transform') || '')); if (!m) return null; const w = m.getAttribute('transform'); m.removeAttribute('transform'); m.setAttribute('data-where-plant', ''); return w; }, d.i);
+          const gp = was ? await whereAt(page, d.i) : null; wherePlant.mirror = gp ? whereFaults(gp).length : -1;
+          await page.evaluate(([n, w]) => { const m = document.querySelector(`[data-edge-i="${n}"] [data-where-plant]`); if (m) { m.setAttribute('transform', w); m.removeAttribute('data-where-plant'); } }, [d.i, was]); }
+        if (sc && sc.type === 'tree' && wherePlant.tree === null) { await page.evaluate((n) => { const f = document.querySelector(`[data-edge-i="${n}"]`); const t = f.querySelector('[data-where-thing]'); const tree = f.querySelector('[data-where-part="trunk"]').parentElement;
+            t.setAttribute('data-where-moved', t.nextElementSibling ? 'after' : 'before'); if (t.nextElementSibling) tree.after(t); else tree.before(t); }, d.i);
+          const gp = await whereAt(page, d.i); wherePlant.tree = gp ? whereFaults(gp).length : -1;
+          await page.evaluate((n) => { const f = document.querySelector(`[data-edge-i="${n}"]`); const t = f.querySelector('[data-where-moved]'); const tree = f.querySelector('[data-where-part="trunk"]').parentElement; if (t.getAttribute('data-where-moved') === 'after') tree.before(t); else tree.after(t); t.removeAttribute('data-where-moved'); }, d.i); }
+        // Round two's fix round (its should fix 6): a thing on a table, a bed or a chair moved to the floor below it, or one under it
+        // moved up onto it; a shelf toy moved one place across; and an animal behind the tree moved out beside the trunk.
+        const movedFaults = async (thing, how) => { await page.evaluate(([n, a, tr]) => { document.querySelector(`[data-edge-i="${n}"] [data-where-thing="${a}"]`).setAttribute('transform', tr); }, [d.i, thing, how]);
+          const gp = await whereAt(page, d.i); await page.evaluate(([n, a]) => { document.querySelector(`[data-edge-i="${n}"] [data-where-thing="${a}"]`).removeAttribute('transform'); }, [d.i, thing]); return gp ? whereFaults(gp).length : -1; };
+        if (sc && sc.type === 'at' && sc.ref !== 'box' && sc.ref !== 'cup' && wherePlant.onUnder === null) wherePlant.onUnder = await movedFaults(sc.thing, sc.pos === 'on' ? 'translate(0 45)' : 'translate(0 -45)');
+        if (sc && sc.type === 'shelf' && wherePlant.across === null) { const c = sc.bottom.findIndex((x, i) => x !== 'x' && i > 0); if (c > 0) wherePlant.across = await movedFaults(sc.bottom[c], c === 1 ? 'translate(33 0)' : 'translate(-33 0)'); }
+        if (sc && sc.type === 'tree' && sc.pos === 'behind' && wherePlant.beside === null) wherePlant.beside = await movedFaults(sc.thing, 'translate(45 0)'); } }
       // A diagram's guides, each held to a guide's look and to a kind GUIDED names (pass NF).
       if (diagram) for (const g of await guidesIn(page, d.i)) { guidesRead += 1; if (!GUIDED.includes(v.kind) || !guideLook(g)) badGuides.push(`${where}: ${nameOf(v)}: a ${g.tag} ${g.width || ''} marked a guide`); }
       // The paper's palette (pass NF): a clock, a ten-frame or a fraction bar wears no color of the dark theme's own.
@@ -394,6 +471,11 @@ ok(`every drawing in More Info's paper boxes reads at its edge, 3 to 1 or better
 ok(`a clock, a ten-frame and a fraction bar on the dark theme's paper draw in the light palette, wearing no color of the dark theme's own (${paletteRead} read; ${DARK_OWN.length} colors THEMES names for the dark theme alone, read from src/ui.jsx) (pass NF, EARMARKS A98; a clock's face filled with the dark theme's surface, ${DARK_SURFACE}, as it drew before pass NF, planted, caught)`,
   darkOwn.length === 0 && paletteRead >= FLOORS.palette && DARK_OWN.length >= 20 && typeof plantPalette === 'number' && plantPalette >= 1,
   { darkOwn: darkOwn.slice(0, 6), paletteRead, plantPalette });
+// Since pass OH's fix round: every where picture draws its things where its name says.
+const sizeFaults = treeSizeFaults(trees); const swapped = Object.fromEntries(Object.entries(trees).map(([a, v]) => [a, { front: v.behind, behind: v.front }])); const sizePlant = treeSizeFaults(swapped).length;
+ok(`every where picture draws its things where its name says (${whereRead} read, ${Object.keys(trees).filter((a) => trees[a].front && trees[a].behind).length} animals both by the tree and behind it): the first in a line nearest the pond, the pond on the side the line walks to, an animal in front of the tree after the trunk and one behind before it, drawn smaller and higher, and a top shelf toy above the bottom's, each in its place across, an animal behind drawn across the trunk, and a thing in a box, on a table, a bed or a chair or under it drawn there, by the thing's marked top (pass OH's fix round and round two's; planted, each caught: a line back to front ${wherePlant.line} faults, a line walking left unmirrored ${wherePlant.mirror}, the tree the wrong way round ${wherePlant.tree}, front and behind's sizes swapped ${sizePlant}, a thing moved from on to under or under to on ${wherePlant.onUnder}, a shelf toy moved one place across ${wherePlant.across}, an animal behind moved beside the trunk ${wherePlant.beside})`,
+  whereBad.length === 0 && sizeFaults.length === 0 && whereRead >= FLOORS.where && Object.keys(trees).filter((a) => trees[a].front && trees[a].behind).length === 4 && wherePlant.line > 0 && wherePlant.mirror > 0 && wherePlant.tree > 0 && sizePlant > 0 && wherePlant.onUnder > 0 && wherePlant.across > 0 && wherePlant.beside > 0,
+  { bad: [...whereBad, ...sizeFaults].slice(0, 8), whereRead, wherePlant, sizePlant });
 ok('no page errors along the way', errors.length === 0, errors);
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exitCode = failed ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

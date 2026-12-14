@@ -35,6 +35,18 @@ const withMovedRows = (text, histText) => { const lines = text.split('\n');
     if (oldRule.startsWith(keep + ' ')) lines[k] = oldRule + lines[k].slice(m.index + m[0].length); }
   return lines.join('\n'); };
 const auditMoved = withMovedRows(audit, readFileSync(new URL('../docs/RULES-AUDIT-HISTORY.md', import.meta.url), 'utf8'));
+// Since pass OH (the stale CLAUDE lines docs/NEW-CHAT.md listed on December 10, 2026, corrected under Mikey's standing word of pass NG
+// on CLAUDE.md) ten lines of CLAUDE.md and its part two say a pull request, app.js and dist/index.html, about four hours and the 2026
+// TEKS, and their words as pass OG left them are kept word for word in docs/CLAUDE-HISTORY.md's two pass OH blocks (ohBlock). The older
+// checks that pin check.sh's time as pass NQ wrote it read it through asOGTimes, which puts pass OG's words on the time back in place of
+// pass OH's, phrase by phrase (OH_TIMES), and nothing else, so their plants still read the rest of each line as it stands; pass OH's own
+// check, at the end of this test, holds each block by its digest and each of its time lines to today's line with these phrases put back.
+const OH_CLAUDE = { manual: "CLAUDE.md lines as pass OG left them, before pass OH changed them, word for word", part2: "CLAUDE-PART-2.md lines as pass OG left them, before pass OH changed them, word for word" };
+const ohBlock = (histText, which) => { const o = `<!-- ${OH_CLAUDE[which]}: begin -->\n`; const ia = histText.indexOf(o); const ib = histText.indexOf(`\n<!-- ${OH_CLAUDE[which]}: end -->`); return ia >= 0 && ib > ia ? histText.slice(ia + o.length, ib) : ''; };
+const OH_TIMES = [["`./check.sh`, which takes about four hours,", "`./check.sh`, which takes about three hours,"],
+  ["about four hours (245 minutes in pass OF's run)", "about three hours (187 minutes in pass NP's final run and 191 in pass NQ's mid-pass run)"],
+  ["it takes about four hours (245 minutes in pass OF's run and 254 in pass OG's;", "it takes about three hours (187 minutes in pass NP's final run and 191 in pass NQ's mid-pass run;"]];
+const asOGTimes = (text) => OH_TIMES.reduce((s, [now, was]) => s.split(now).join(was), text);
 ok('the rules audit lists the Quick Review sentences exactly as the code writes them (fix: node tools/audit-sentences.mjs --write)', a >= 0 && b > a && audit.slice(a, b + '<!-- sentences:end -->'.length) === sentencesBlock());
 for (const [doc, name] of [[audit, 'rules audit'], [algo, 'algorithms note']]) {
   ok(`the ${name} states the first review at ${L.LIGHT_REVIEW_FIRST_DAYS} calendar days`, doc.includes(`${L.LIGHT_REVIEW_FIRST_DAYS} calendar days`));
@@ -534,6 +546,9 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     // storage (storageGet's missing key, the same answer), each changed at his word and read by Fable before it stood, count as kept too.
     const oaOpen = "<!-- CLAUDE.md lines as pass NZ left them, before pass OA changed them, word for word: begin -->\n"; const oaA = hist.indexOf(oaOpen); const oaB = hist.indexOf("<!-- CLAUDE.md lines as pass NZ left them, before pass OA changed them, word for word: end -->");
     for (const l of (oaA >= 0 && oaB > oaA ? hist.slice(oaA + oaOpen.length, oaB).split('\n') : [])) ngKept.add(l);
+    // Since pass OH the lines it corrected from docs/NEW-CHAT.md's list of December 10, 2026 (a pull request, app.js, about four hours, the
+    // 2026 TEKS), each read by Fable before it stood, count as kept too, their pass OG words in the two pass OH blocks.
+    for (const which of ['manual', 'part2']) for (const l of ohBlock(hist, which).split('\n')) ngKept.add(l);
     const lost = (a, b) => { const have = new Set([...a.split('\n'), ...b.split('\n')]); return mr.split('\n').filter((l) => l.trim() && !have.has(l) && !ngKept.has(l)).filter((l) => { if (!l.startsWith('- ')) return true; const m = /^- ([^:]+):/.exec(l); const label = m ? m[1] : null; return !label || !new RegExp(`${esc(label)}(?=,|;| and )`).test(row); }); };
     const real = lost(manual, part2 + '\n' + part3); const someLine = keptLines[3] || ''; const rule5 = manual.split('\n').find((l) => l.startsWith('5. Every answer and explanation is computed by arithmetic')) || '';
     const plants = [!imports(manual.replace('@CLAUDE-PART-2.md', '`@CLAUDE-PART-2.md`')), lost(manual, part2.replace(`${someLine}\n`, '') + '\n' + part3).length > 0, rule5 !== '' && lost(manual.replace(`${rule5}\n`, ''), part2 + '\n' + part3).length > 0, !imports(manual.replace('@CLAUDE-PART-3.md', ''))];
@@ -604,8 +619,8 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     const nqKept = slice('CLAUDE.md lines as pass NP left them, before pass NQ corrected them, word for word'); const nqRun = slice("CLAUDE-PART-2.md's line on running check.sh as pass NP left it, before pass NQ changed it, word for word");
     ok("docs/CLAUDE-HISTORY.md keeps the four lines pass NJ corrected as pass NI left them (Reflection questions, opt in until Mikey's word; check.sh's time and how to wait for it, here and in part two; part two's Wonder text line), and the new lines stand (pass NJ; a word changed in the block, planted, caught)",
       /^- Reflection questions are opt in: nothing reaches a student until somebody at the school approves it\./.test(kept) && kept.includes('\n- check.sh takes about ten minutes, so start it detached and poll it') && kept.includes('\n- Running check.sh (2026-09-28): it takes about ten minutes') && digest(kept) === NJ_DIGEST && digest(kept.replace('deliberate', 'deliberated')) !== NJ_DIGEST && kept.includes('deliberate')
-      && manual.includes('- Reflection questions are on by default since pass NJ (Mikey:') && (manual.includes('- check.sh takes about two and a half hours (149 minutes in pass NI)') || (manual.includes('- check.sh takes about three hours (') && nqKept.includes('\n- check.sh takes about two and a half hours (149 minutes in pass NI)')))
-      && (part2.includes('- Running check.sh (2026-09-28): it takes about two and a half hours') || (part2.includes('- Running check.sh (2026-09-28): it takes about three hours (') && nqRun.startsWith('- Running check.sh (2026-09-28): it takes about two and a half hours'))) && !/check\.sh takes about ten minutes/.test(manual)
+      && manual.includes('- Reflection questions are on by default since pass NJ (Mikey:') && (manual.includes('- check.sh takes about two and a half hours (149 minutes in pass NI)') || (asOGTimes(manual).includes('- check.sh takes about three hours (') && nqKept.includes('\n- check.sh takes about two and a half hours (149 minutes in pass NI)')))
+      && (part2.includes('- Running check.sh (2026-09-28): it takes about two and a half hours') || (asOGTimes(part2).includes('- Running check.sh (2026-09-28): it takes about three hours (') && nqRun.startsWith('- Running check.sh (2026-09-28): it takes about two and a half hours'))) && !/check\.sh takes about ten minutes/.test(manual)
       && kept.includes("\n- Wonder text (Mikey, pass MB): ") && kept.includes("An educator's approval in the app is unchanged.") && part2.includes("In the app, an educator's approval gave way in pass NJ, at Mikey's word, to every question starting on") && !part2.includes("An educator's approval in the app is unchanged.")); }
   // Pass NL, at Mikey's word ("Feel free to edit all Claude files at your discretion only when you think it's feasible to do so and that it
   // won't impact our product as a whole.  These edits would probably be good to double check with the advisor (if any are made)"): the 23
@@ -724,15 +739,22 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     `stale ${off.map((d) => 'docs/' + d + '.md').join(', ')} (run each doc's tool with > into it); near misses ${plants}`); }
 // TEA's guidelines page looked at in each pass that cites pre-K (EARMARKS L17; pass NM, round three's whole reads of EARMARKS and of
 // INDEPENDENT-CHECKS: passes NJ, NL and NM each cited pre-K codes and recorded no look until a later read found it missing): when the
-// newest DECISIONS entry cites a 2027 pre-K code (PK3 or PK4 and a code), L17 says "Checked in pass" and that entry's pass. The row with
-// that pass's clause renamed, planted, is caught.
+// newest DECISIONS entry cites a 2027 pre-K code, L17 says "Checked in pass" and that entry's pass. The row with that pass's clause
+// renamed, planted, is caught. A citation is a code written as PK3 or PK4 and the code, or, since pass OH (whose whole read found pass OF's
+// "2027 V.B.3" at both ages read as no citation, so no look was owed or made), as 2027 and the code, or a code beside pre-K 3, pre-K 4 or
+// both ages: pass OF's entry, planted, is caught, and pass OG's, which names V.B.4 only as the next pass's plan, is the near miss.
 { const dec = readFileSync(new URL('../docs/DECISIONS.md', import.meta.url), 'utf8'); const ear = readFileSync(new URL('../docs/EARMARKS.md', import.meta.url), 'utf8');
   const heads = [...dec.matchAll(/^## (\d{4}-\d{2}-\d{2})[^\n]*$/gm)]; const last = heads[heads.length - 1];
   const code = last ? ((last[0].match(/\(pass ([A-Z]{2})\)/) || [])[1] || '') : ''; const end = last ? dec.indexOf('\n## ', last.index + 5) : -1;
-  const body = last ? dec.slice(last.index, end < 0 ? dec.length : end) : ''; const cites = /\bPK[34] [IVX]+\.[A-Z]\.\d/.test(body);
+  const body = last ? dec.slice(last.index, end < 0 ? dec.length : end) : '';
+  const citesPreK = (text) => /\bPK[34] [IVX]+\.[A-Z]\.\d/.test(text) || /\b2027(?: recommendations'?)? [IVX]+\.[A-Z]\.\d/.test(text)
+    || /\bpre-K [34](?:'s)? [IVX]+\.[A-Z]\.\d/.test(text) || /\b[IVX]+\.[A-Z]\.\d[^.;]{0,60}?\bat (?:pre-K [34]|both ages)\b/.test(text);
+  const entryOf = (pass) => { const h = heads.find((m) => m[0].includes(`(pass ${pass})`)); if (!h) return ''; const e = dec.indexOf('\n## ', h.index + 5); return dec.slice(h.index, e < 0 ? dec.length : e); };
+  const cites = citesPreK(body); const ofEntry = entryOf('OF'), ogEntry = entryOf('OG');
   const l17 = ear.split('\n').find((l) => l.startsWith('| L17 |')) || ''; const names = (row) => !!code && row.includes(`Checked in pass ${code} (`);
-  ok(`EARMARKS L17 records a look at TEA's guidelines page in the newest pass when it cites pre-K (pass ${code || '?'}${cites ? ', which cites pre-K' : ', which cites no pre-K code'}; the look renamed to another pass, planted, caught)`,
-    !!l17 && (!cites || (names(l17) && !names(l17.split(`Checked in pass ${code} (`).join('Checked in pass XX (')))), cites ? 'add "Checked in pass ' + code + ' (...)" to L17 once the page is read' : ''); }
+  ok(`EARMARKS L17 records a look at TEA's guidelines page in the newest pass when it cites pre-K (pass ${code || '?'}${cites ? ', which cites pre-K' : ', which cites no pre-K code'}; the look renamed to another pass, planted, caught; pass OF's "2027 V.B.3" entry read as a citation, and pass OG's plan-only V.B.4 not)`,
+    !!l17 && (!cites || (names(l17) && !names(l17.split(`Checked in pass ${code} (`).join('Checked in pass XX (')))) && !!ofEntry && citesPreK(ofEntry) && !!ogEntry && !citesPreK(ogEntry),
+    (cites ? 'add "Checked in pass ' + code + ' (...)" to L17 once the page is read; ' : '') + `pass OF's entry read as a citation: ${citesPreK(ofEntry)}; pass OG's: ${citesPreK(ogEntry)}`); }
 // NEW-CHAT names the newest preview (pass NB, the lead's read of How a pass is delivered: pass NA published a new preview, recorded in
 // its DECISIONS entry, and NEW-CHAT's chain still began with pass MZ's link, so a new chat would have been told to update a page two
 // passes old). The first link of the chain, after "since pass", is the newest DECISIONS entry's preview; a chain one pass behind is
@@ -1431,11 +1453,11 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     && /^- The read-along, sentence by sentence \(pass NO, /.test(line) && auditMoved.includes("Changed in pass NQ, under Mikey's standing word of pass NG on CLAUDE.md: part three's read-along line")
     && part3.includes('the reason after a wrong tap wears no faint and no mark on its clay strip, where none could be seen (since pass NQ, Mikey\'s answer to Q112, "Q112 - C"), the green strip keeping its faint') && plants.every(Boolean)
     && /^- Running check\.sh \(2026-09-28\): [^\n]*setsid nohup bash -c '\.\/check\.sh > /.test(runLine) && part2.includes("setsid nohup bash -c 'CHECK_TIMES_FILE=<the project>/docs/CHECK-TIMES.md ./check.sh > /tmp/check.log 2>&1;")
-    && part2.includes("- Running check.sh (2026-09-28): it takes about three hours (187 minutes in pass NP's final run and 191 in pass NQ's mid-pass run;") && part2.includes("names the project's step-times file, or records no step times; EARMARKS L20)")
+    && asOGTimes(part2).includes("- Running check.sh (2026-09-28): it takes about three hours (187 minutes in pass NP's final run and 191 in pass NQ's mid-pass run;") && part2.includes("names the project's step-times file, or records no step times; EARMARKS L20)")
     && auditMoved.includes("and part two's line Running check.sh (2026-09-28) starts check.sh with CHECK_TIMES_FILE naming the project's step-times file, docs/CHECK-TIMES.md")
     && mdLines.split('\n').filter(Boolean).length === 4 && mdLines.startsWith('Then `src/logic.mjs`, then `src/ui.jsx`, then the tests.') && mdLines.includes('\n- Backups (2026-09-20): `autoBackup(reason)` runs on sign-out, first sign-in of the day and course finish,')
     && manual.includes('\n- Backups (2026-09-20): `autoBackup(reason)` runs when a student taps Exit and when an educator signs out, only if something changed,') && !manual.includes('first sign-in of the day and course finish, and saves')
-    && manual.split("about three hours (187 minutes in pass NP's final run and 191 in pass NQ's mid-pass run)").length === 3 && manual.includes('`./check.sh`, which takes about three hours,') && !/about two and a half hours/.test(manual)
+    && asOGTimes(manual).split("about three hours (187 minutes in pass NP's final run and 191 in pass NQ's mid-pass run)").length === 3 && asOGTimes(manual).includes('`./check.sh`, which takes about three hours,') && !/about two and a half hours/.test(manual)
     && auditMoved.includes("Corrected in pass NQ too, under the same word, after round three's records read: four lines of CLAUDE.md itself, the line Backups (2026-09-20),"),
     JSON.stringify({ q: dig(qs), s: dig(s2), w: dig(word), c: dig(q85), l: dig(line), k: dig(runLine), m: dig(mdLines), nWord: wordRows.length, nQ85: q85Rows.length, changed, corrected, answered, raised, withdrawn: withdrawn(audit), s2Now, plants })); }
 // The commit message's title (CLAUDE-PART-2's Commit message line, Mikey, 2026-09-24: "a GitHub title of 72 characters or fewer"): round
@@ -1957,7 +1979,7 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     if (dig(head) !== 'ef444b94' || head !== HEAD + ')\n') faults.push("the heading's block is not the index heading as pass NW left it");
     if ((p3.split('\n').find((l) => l.startsWith('## Lines moved in pass NL')) || '') !== HEAD + ', the last between "line moved in pass NX")') faults.push('the index heading does not name the pass NX block');
     if (dig(run) !== '752a56b8' || !run.startsWith(RUN) || !run.endsWith(' its record naming them. It writes no step times.\n')) faults.push('the Running check.sh block is not the line as pass NW left it');
-    const runNow = p2.split('\n').find((l) => l.startsWith(RUN)) || '';
+    const runNow = asOGTimes(p2.split('\n').find((l) => l.startsWith(RUN)) || '');   // since pass OH its time is pass OG's words read back (asOGTimes)
     if (!runNow.endsWith(' its record naming them.' + RESUME) || runNow.slice(0, runNow.length - RESUME.length) + ' It writes no step times.\n' !== run) faults.push("part two's Running check.sh line is not pass NW's with check.sh --from in its last sentence's place");
     if (!/^from=''; if \[ "\$\{1:-\}" = --from \]/m.test(sh) || !/^times_file=\/tmp\//m.test(sh)) faults.push('check.sh takes no --from, or keeps its record outside /tmp');
     const last = p3.slice(Math.max(0, p3.indexOf('\n## Lines added since pass NL\n'))).split('\n').filter((l) => l.startsWith('- '));
@@ -2470,6 +2492,81 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   ];
   const plants = PLANTS.map(([want, a, h]) => { const f = judge(a, h); return f.some((x) => x.startsWith(want)) ? '' : `${want}: ${f.join(' | ') || 'no fault'}`; });
   ok("docs/RULES-AUDIT-HISTORY.md keeps pass OG's two blocks: Q142, Q143, Q145 and Q146 answered, in full (digest 2ab2c0f7) and in one line in section 11; and the rows and Q141's line pass OG changed at Mikey's word (eight in all) as pass OF left them (digest 16afde7d), each changed in place, found by its first 60 characters and carrying its note once; and section 9's row on what pass OG learned, once (a letter edited in each block, a row put back, its note and the new row taken out and Q142's, Q143's and Q145's answers changed, planted, caught)",
+    live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live: live.slice(0, 6), plants: plants.filter(Boolean) })); }
+// Pass OH's records (the records engineer, at the pass's end): Mikey's answers to Q147 to Q154 (given on December 10, 2026, between
+// passes OG and OH: "147: A", "148: B but what is Bluebonnet?", "149: A", "150: A", "151: A", "152: B", "Q153- B" with his note at
+// 7:10 AM, and "Q154- A"), each in one line in section 11 and in full, as it was asked, in docs/RULES-AUDIT-HISTORY.md's pass OH block
+// for answered questions; nine lines corrected under his answer to Q85 (section 2's lines on the Wonder questions and on what pre-K
+// teaches, section 6's rows on every pre-K answer derived again and on no one word telling a yes or no answer, section 7's row on all
+// four Wonder voices, section 8's rows on the fold check's, the tile edges' and the paper edges' floors, and section 9's row on a check
+// that reads its banks from the lessons), their pass OG words in the pass OH block for Q85, which the Q85 row names, and 48 lines more
+// corrected at pass OH's full records read, added to the same block in file order (section 5's row on a plan listed whole, Mikey's
+// "we can mark as not ready until we fulfill the standards", and section 8's row on a quick look's cover, new with them); section 5's row
+// reading the pass's lessons and section 9's row on what pass OH learned, each there once; and the ten CLAUDE lines docs/NEW-CHAT.md
+// listed as stale on December 10 (a pull request, app.js and dist/index.html, about four hours, the 2026 TEKS), changed under Mikey's
+// standing word of pass NG on CLAUDE.md, their pass OG words in docs/CLAUDE-HISTORY.md's two pass OH blocks, each held by its digest,
+// each old line in no CLAUDE file today and each changed line found once by the words it opens with, the three time lines today's with
+// pass OG's time put back (asOGTimes, which the older checks read), and section 9's row on CLAUDE.md lines naming the change. One judge
+// reads the live files and the plants: a letter edited in each block, a corrected row put back, its note taken out, the Q85 row's naming
+// and the CLAUDE naming taken out, each new row taken out, Q153's answer changed and an old CLAUDE line put back.
+{ const { createHash } = await import('node:crypto');
+  const hist = readFileSync(new URL('../docs/RULES-AUDIT-HISTORY.md', import.meta.url), 'utf8'); const audit = readFileSync(new URL('../docs/RULES-AUDIT.md', import.meta.url), 'utf8');
+  const chist = readFileSync(new URL('../docs/CLAUDE-HISTORY.md', import.meta.url), 'utf8');
+  const claude = { manual: readFileSync(new URL('../CLAUDE.md', import.meta.url), 'utf8'), part2: readFileSync(new URL('../CLAUDE-PART-2.md', import.meta.url), 'utf8') };
+  const qName = "RULES-AUDIT section 11's answered questions in pass OH, word for word";
+  const kName = "RULES-AUDIT rows as pass OG left them, before pass OH corrected them under Q85, word for word";
+  const NOTE = "Corrected in place in pass OH, under Mikey's answer to Q85, its pass OG words in docs/RULES-AUDIT-HISTORY.md's pass OH block for Q85.";
+  const NAMED = "Corrected in pass OH, under Mikey's answer to Q85, each saying so, their pass OG words in docs/RULES-AUDIT-HISTORY.md's pass OH block for Q85:";
+  const CLAUDE_NAMED = "Changed in pass OH, under Mikey's standing word of pass NG on CLAUDE.md: the stale lines docs/NEW-CHAT.md listed on December 10, 2026,";
+  const NEW_ROWS = ["| **Domain V's position words, read (pass OH,", "| **What pass OH learned (Claude's, from the build and the reads):**", "| **A plan listed whole is marked not ready until every code has a lesson", "| **A quick look's cover, as a child meets it (pass OE,"];
+  const DIGESTS = { [qName]: 'c3cdcda3', [kName]: 'b9c2d9d7', manual: 'e2d30fc1', part2: '80b0680f' };
+  const ANSWERS = ['- Q147. Answered in pass OH (Mikey: "147: A")', '- Q148. Answered in pass OH (Mikey: "148: B but what is Bluebonnet?")', '- Q149. Answered in pass OH (Mikey: "149: A")',
+    '- Q150. Answered in pass OH (Mikey: "150: A")', '- Q151. Answered in pass OH (Mikey: "151: A")', '- Q152. Answered in pass OH (Mikey: "152: B")',
+    '- Q153. Answered in pass OH (Mikey: "Q153- B", and at 7:10 AM "153 - split by depth', '- Q154. Answered in pass OH (Mikey: "Q154- A")'];
+  const OPENS = { manual: ['Then `src/logic.mjs`, then `src/ui.jsx`, then the tests.', '- `./check.sh` — runs everything', '- `index.html` — the standalone product', '- In the browser test, `window.__eduTest.openModule(id)`', '- Mikey merges and pulls each pull request (Q143)', '- check.sh takes about four hours ('],
+    part2: ['- Commit message (2026-09-24, Mikey): ', '- Running check.sh (2026-09-28): ', '- Delivering (2026-10-03, Mikey): ', '- Accuracy first, then new material (Mikey, 2026-10-04, pass JZ): '] };
+  const TIMED = { manual: [0, 1, 5], part2: [1] };   // the lines whose only change is check.sh's time
+  const inside = (h, name) => { const a = h.indexOf(`<!-- ${name}: begin -->\n`); const b = h.indexOf(`\n<!-- ${name}: end -->`); return a < 0 || b < a ? '' : h.slice(a + `<!-- ${name}: begin -->\n`.length, b); };
+  const dig = (x) => createHash('sha256').update(x, 'utf8').digest('hex').slice(0, 8);
+  const judge = (a, h, ch, cl) => { const faults = []; const lines = a.split('\n');
+    for (const name of [qName, kName]) if (dig(inside(h, name)) !== DIGESTS[name]) faults.push(`digest: ${name.slice(0, 40)}`);
+    for (const which of ['manual', 'part2']) if (dig(ohBlock(ch, which)) !== DIGESTS[which]) faults.push(`digest: CLAUDE ${which}`);
+    let last = -1;
+    for (const r of inside(h, kName).split('\n').filter(Boolean)) { const at = lines.map((l, i) => (l.startsWith(r.slice(0, 60)) ? i : -1)).filter((i) => i >= 0);
+      if (at.length !== 1) { faults.push(`found ${at.length}: ${r.slice(0, 40)}`); continue; }
+      const now = lines[at[0]]; if (at[0] < last) faults.push(`out of order: ${r.slice(0, 40)}`); last = at[0];
+      if (now === r) faults.push(`unchanged: ${r.slice(0, 40)}`);
+      if (now.split(NOTE).length !== 2) faults.push(`note: ${r.slice(0, 40)}`); }
+    if (a.split(NOTE).length - 1 !== inside(h, kName).split('\n').filter(Boolean).length) faults.push('notes on rows the block does not hold');
+    if (!a.includes(NAMED)) faults.push('named');
+    if (!a.includes(CLAUDE_NAMED)) faults.push('CLAUDE change not named');
+    for (const t of NEW_ROWS) if (lines.filter((l) => l.startsWith(t)).length !== 1) faults.push(`new row: ${t.slice(5, 45)}`);
+    for (const ans of ANSWERS) { if (!inside(h, qName).split('\n').some((l) => l.startsWith(ans))) faults.push(`the history has no full ${ans.slice(2, 6)}`);
+      if (!lines.some((l) => l.startsWith(ans) && / Its rule lives in /.test(l))) faults.push(`section 11 has no ${ans.slice(2, 6)} line in the form`); }
+    for (const which of ['manual', 'part2']) { const old = ohBlock(ch, which).split('\n'); const now = cl[which].split('\n');
+      if (old.length !== OPENS[which].length) { faults.push(`CLAUDE ${which}: the block holds ${old.length} lines`); continue; }
+      OPENS[which].forEach((open, k) => { const at = now.filter((l) => l.startsWith(open));
+        if (now.includes(old[k]) || at.length !== 1) faults.push(`CLAUDE ${which} line: ${open.slice(0, 30)}`);
+        else if (TIMED[which].includes(k) && asOGTimes(at[0]) !== old[k]) faults.push(`CLAUDE ${which} time: ${open.slice(0, 30)}`); }); }
+    return faults; };
+  const live = judge(audit, hist, chist, claude);
+  const flip = (t, name, get = inside) => { const b = get(t, name); const at = Math.min(80, b.length - 1); return t.replace(b, b.slice(0, at) + (b[at] === 'x' ? 'y' : 'x') + b.slice(at + 1)); };
+  const firstOf = (name) => inside(hist, name).split('\n')[0] || '';
+  const back = (name) => audit.split('\n').map((l) => (l.startsWith(firstOf(name).slice(0, 60)) ? firstOf(name) : l)).join('\n');
+  const rowOf = (t) => audit.split('\n').find((l) => l.startsWith(t)) || '\u0000';
+  const oldZip = ohBlock(chist, 'manual').split('\n')[4] || '\u0000'; const nowZip = claude.manual.split('\n').find((l) => l.startsWith(OPENS.manual[4])) || '\u0000';
+  const PLANTS = [
+    ['digest: ' + qName.slice(0, 40), audit, flip(hist, qName), chist, claude], ['digest: ' + kName.slice(0, 40), audit, flip(hist, kName), chist, claude],
+    ['digest: CLAUDE manual', audit, hist, flip(chist, 'manual', ohBlock), claude], ['digest: CLAUDE part2', audit, hist, flip(chist, 'part2', ohBlock), claude],
+    ['unchanged', back(kName), hist, chist, claude], ['note', audit.replace(' ' + NOTE, ''), hist, chist, claude], ['named', audit.replace(NAMED, ''), hist, chist, claude],
+    ['CLAUDE change not named', audit.replace(CLAUDE_NAMED, ''), hist, chist, claude],
+    ...NEW_ROWS.map((t) => ['new row: ' + t.slice(5, 45), audit.replace(rowOf(t) + '\n', ''), hist, chist, claude]),
+    ['section 11 has no Q153 line in the form', audit.replace(ANSWERS[6], '- Q153. Answered in pass OH (Mikey: "Q153- A", and at 7:10 AM "153 - split by depth'), hist, chist, claude],
+    ['CLAUDE manual line', audit, hist, chist, { ...claude, manual: claude.manual.replace(nowZip, oldZip) }],
+    ['CLAUDE part2 time', audit, hist, chist, { ...claude, part2: claude.part2.replace("(245 minutes in pass OF's run and 254 in pass OG's;", "(245 minutes in pass OF's run;") }],
+  ];
+  const plants = PLANTS.map(([want, a, h, ch, cl]) => { const f = judge(a, h, ch, cl); return f.some((x) => x.startsWith(want)) ? '' : `${want}: ${f.join(' | ') || 'no fault'}`; });
+  ok("docs/RULES-AUDIT-HISTORY.md keeps pass OH's two blocks: Q147 to Q154 answered, in full as each was asked (digest c3cdcda3) and in one line in section 11; and the 57 lines pass OH corrected under Mikey's answer to Q85 as pass OG left them (nine at its records, 48 more at its full records read; digest b9c2d9d7), each changed in place, found by its first 60 characters and carrying its note once, the Q85 row naming them; section 5's rows reading pass OH's lessons and on a plan listed whole, section 8's row on a quick look's cover and the row on what pass OH learned, each once; and docs/CLAUDE-HISTORY.md keeps the ten CLAUDE lines pass OH changed as pass OG left them (digests e2d30fc1 and 80b0680f), none in a CLAUDE file today, each changed line there once, the time lines differing only in check.sh's time, and section 9's row naming the change (a letter edited in each block, a row put back, its note, both namings and each new row taken out, Q153's answer changed, an old CLAUDE line put back and a time line's words changed, planted, caught)",
     live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live: live.slice(0, 6), plants: plants.filter(Boolean) })); }
 // No test or tool loads a package from a machine's own folder (pass OG): four browser tests required Playwright or sharp from
 // /home/claude/.npm-global, where the old chats kept npm's global folder, so check.sh's first full run in a thread failed five steps

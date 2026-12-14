@@ -9045,6 +9045,104 @@ STORIES['build-a-shape'] = {
   ],
 };
 // End of pass OF (writer W).
+// Pass OH (writer W): the short stories of the three pre-K lessons on where things are (in, on and under at pre-K 3; above, below,
+// next to and between, and first, last, in front and behind, at pre-K 4). In plain terms: each is a small picture-book story a child
+// hears after the lesson's first passed round, with one child, a problem the easy way cannot solve, a grown-up near, and a closing
+// line that says the lesson's idea. In A bed for Ginger a cat will not sleep on her new bed: she sits in the box it came in, and
+// under the table when the bed goes on the table, until the boy puts the bed in the box. In Next to both a girl wants to sit next
+// to Grandma and next to Grandpa at once, and finds the one spot that is next to both, between them, with her owl above her and her
+// dog below. In The toy parade a boy's tallest toy is first in line, so a picture taken from the front shows nobody else, until the
+// little mouse goes first and the giraffe last. Every position a line names is the position its picture shows, from where the
+// picture looks, and no story says left or right. Each child is a one-off of their story alone, and no core cast appears.
+STORIES['in-on-under'] = {
+  about: 'a soft new bed the cat will not sleep on, a big empty box she likes better, and the place a boy finds for the bed',
+  more: [{ serial: 'S4398', after: 2, alt: 'The orange cat curled up in the big box, the boy pointing at her, the cat bed empty on the rug' }, { serial: 'S4399', after: 4, alt: 'The cat bed on the little table and the orange cat lying under the table, the boy bending down to look at her' }, { serial: 'S4400', after: 6, alt: 'The boy pointing at the empty box, his dad sitting on the rug beside him' }, { serial: 'S4401', after: 8, alt: 'The orange cat curled up on her bed inside the big box, the boy and his dad smiling down at her' }],
+  title: 'A bed for Ginger', art: 'S4397', cast: [],
+  alt: 'A small boy patting a soft round cat bed on a rug, his dad standing beside a big empty box, an orange cat watching',
+  words: [
+    'Dad carried in a big box. Inside was a soft new bed for Ginger the cat, and Bashir set it on the rug.',
+    'Ginger sniffed the bed once and walked away. She hopped into the empty box and curled up, thump.',
+    'She is in the box, said Bashir, not on her bed!',
+    'Bashir had an idea. He put her bed on the little table and patted it.',
+    'Ginger came, but she did not hop up. Now she is under the table! said Bashir.',
+    'Dad sat down beside him on the rug and looked at the box, the table and the cat. Where does Ginger like to be? he asked.',
+    'Bashir looked at the empty box. In the box! he said.',
+    'He lifted the bed off the table and pushed it down into the box. Ginger crept out and climbed in, purr, purr.',
+    'She is on her bed, said Bashir, and her bed is in the box!',
+    'In, on and under tell us where things are.',
+  ],
+  audio: [
+    '[warmly] Dad carried in a big box. [playful] Inside was a soft new bed for Ginger the cat, and Bashir set it on the rug.',
+    '[calmly] Ginger sniffed the bed once and walked away. [lively] She hopped into the empty box and curled up, thump.',
+    '[in a small, bright voice, surprised] She is in the box, said Bashir, not on her bed!',
+    '[thoughtful] Bashir had an idea. [calmly] He put her bed on the little table and patted it.',
+    '[slowly] Ginger came, but she did not hop up. [in a small, bright voice, puzzled] Now she is under the table! said Bashir.',
+    '[pause] [calmly] Dad sat down beside him on the rug and looked at the box, the table and the cat. [in a low, easy voice, curious] Where does Ginger like to be? he asked.',
+    '[slowly] Bashir looked at the empty box. [in a small, bright voice, delighted] In the box! he said.',
+    '[cheerful] He lifted the bed off the table and pushed it down into the box. [a cat purring] [softly] Ginger crept out and climbed in, purr, purr.',
+    '[in a small, bright voice, proudly] She is on her bed, said Bashir, and her bed is in the box!',
+    '[slowly, warmly] In, on and under tell us where things are.',
+  ],
+};
+STORIES['above-below-between'] = {
+  about: 'story time on the couch, a girl who wants to sit next to Grandma and next to Grandpa at once, and the one spot that is next to both',
+  more: [{ serial: 'S4403', after: 2, alt: 'The girl sitting next to her grandpa and leaning to see the book, her grandma on his other side' }, { serial: 'S4404', after: 5, alt: 'The girl standing on the rug and pointing at the middle of the couch, where her grandma and her grandpa sit close together' }, { serial: 'S4405', after: 6, alt: 'The girl sitting between her grandma and her grandpa on the couch, all three smiling' }, { serial: 'S4406', after: 7, alt: 'The girl between her grandma and her grandpa, her toy owl on the back of the couch above her head and her dog on the rug below her feet' }],
+  title: 'Next to both', art: 'S4402', cast: [],
+  alt: 'A grandma and a grandpa side by side on a couch with a picture book, a small girl coming with her toy owl and her dog',
+  words: [
+    'It was story time on the big couch. Grandma held the book, and Grandpa did all the animal voices. Daniela came with Owl under her arm, and Scout the dog came too.',
+    'Daniela sat down next to Grandma, side by side. But now Grandpa was all the way on the other side of Grandma!',
+    'So she hopped down and sat next to Grandpa. Now Grandma and her book were too far away.',
+    'Daniela frowned. I want to sit next to both of you, she said, and there is only one of me!',
+    'Is there a spot that is next to Grandma and next to me? asked Grandpa.',
+    'Daniela looked at the two of them, sitting close together. Then she pointed. Between you! she said.',
+    'Grandma and Grandpa scooted apart, and Daniela wiggled in between them. Now she was next to both at once!',
+    'Grandpa sat Owl on the back of the couch, and Scout flopped down on the rug. Owl is above me, said Daniela, and Scout is below me!',
+    'Grandma opened the book, and everybody could see.',
+    'Above, below, next to and between tell us where things are.',
+  ],
+  audio: [
+    '[warmly] It was story time on the big couch. [calmly] Grandma held the book, and Grandpa did all the animal voices. [playful] Daniela came with Owl under her arm, and Scout the dog came too.',
+    '[calmly] Daniela sat down next to Grandma, side by side. [surprised] But now Grandpa was all the way on the other side of Grandma!',
+    '[lively] So she hopped down and sat next to Grandpa. [slowly] Now Grandma and her book were too far away.',
+    '[softly] Daniela frowned. [in a clear, piping voice, upset] I want to sit next to both of you, she said, and there is only one of me!',
+    '[in a deep, rumbly voice, kindly] Is there a spot that is next to Grandma and next to me? asked Grandpa.',
+    '[pause] [thoughtful] Daniela looked at the two of them, sitting close together. [slowly] Then she pointed. [in a clear, piping voice, delighted] Between you! she said.',
+    '[cheerful] Grandma and Grandpa scooted apart, and Daniela wiggled in between them. [warmly] Now she was next to both at once!',
+    '[playful] Grandpa sat Owl on the back of the couch, and Scout flopped down on the rug. [in a clear, piping voice, proudly] Owl is above me, said Daniela, and Scout is below me!',
+    '[warmly] Grandma opened the book, and everybody could see.',
+    '[slowly, warmly] Above, below, next to and between tell us where things are.',
+  ],
+};
+STORIES['first-and-last'] = {
+  about: 'a parade of toys with the tallest one first, a picture with nobody in it but a giraffe, and a little mouse who trades places',
+  more: [{ serial: 'S4408', after: 3, alt: 'The line of toys seen from the front, only the tall giraffe showing, the boy crouching beside his mom' }, { serial: 'S4409', after: 4, alt: 'The boy standing the little mouse up as tall as he can at the end of the line, the giraffe still much taller at the front' }, { serial: 'S4410', after: 6, alt: 'The boy setting the little mouse down at the front of the line, the bear in the middle and the giraffe now at the end' }, { serial: 'S4411', after: 7, alt: 'The line of toys seen from the front, the little mouse in front, the bear behind it and the giraffe behind the bear, every face showing, the boy cheering' }],
+  title: 'The toy parade', art: 'S4407', cast: [],
+  alt: 'A small boy lining up three soft toys on a rug, a tall giraffe at the front, a bear, and a little mouse at the end, his mom kneeling at the front with a camera',
+  words: [
+    'Bilal lined up his toys for a parade across the rug. Giraffe stood at the front, then came Bear, and little Mouse stood at the end. Giraffe is first, said Bilal, and Mouse is last!',
+    'Mom knelt down at the front of the line with her camera. Click!',
+    'She showed Bilal the picture, and he looked and looked. Where is Mouse? he asked.',
+    'Bilal crouched down at the front, right where Mom had been. All he could see was Giraffe. Mouse is behind Giraffe! he said.',
+    'So he went back and stood Mouse up as tall as he could. But Mouse was still little, and Giraffe was still tall.',
+    'Who should go first? asked Mom. Bilal looked down at the toy in his hand. Mouse! he said.',
+    'He carried Mouse to the front of the line and moved Giraffe to the end. Now Mouse is first, said Bilal, and Giraffe is last!',
+    'Click! went the camera again. Look, said Bilal, Mouse is in front, Bear and Giraffe are behind him, and I can see everybody!',
+    'First is at the front of the line, and last is at the end.',
+  ],
+  audio: [
+    '[warmly] Bilal lined up his toys for a parade across the rug. [calmly] Giraffe stood at the front, then came Bear, and little Mouse stood at the end. [in a bright, bouncy voice, proudly] Giraffe is first, said Bilal, and Mouse is last!',
+    '[calmly] Mom knelt down at the front of the line with her camera. [a camera clicking] Click!',
+    '[calmly] She showed Bilal the picture, and he looked and looked. [in a bright, bouncy voice, puzzled] Where is Mouse? he asked.',
+    '[slowly] Bilal crouched down at the front, right where Mom had been. [softly] All he could see was Giraffe. [in a bright, bouncy voice, surprised] Mouse is behind Giraffe! he said.',
+    '[thoughtful] So he went back and stood Mouse up as tall as he could. [slowly] But Mouse was still little, and Giraffe was still tall.',
+    '[pause] [in a soft, smiling voice, curious] Who should go first? asked Mom. [calmly] Bilal looked down at the toy in his hand. [in a bright, bouncy voice, delighted] Mouse! he said.',
+    '[cheerful] He carried Mouse to the front of the line and moved Giraffe to the end. [in a bright, bouncy voice, proudly] Now Mouse is first, said Bilal, and Giraffe is last!',
+    '[lively] Click! went the camera again. [in a bright, bouncy voice, delighted] Look, said Bilal, Mouse is in front, Bear and Giraffe are behind him, and I can see everybody!',
+    '[slowly, warmly] First is at the front of the line, and last is at the end.',
+  ],
+};
+// End of pass OH (writer W).
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.
@@ -12806,6 +12904,9 @@ export const COLOR_PAGES = {
   'ways-to-make': ['D358', 'Two big dominoes lying side by side on a table, one with five dots on one half and one dot on the other half, and one with three dots on each half, above a paper caterpillar made of six big paper circles in a row, with a glue stick lying beside it'],
   'make-a-shape': ['D359', 'Four big craft sticks laid as a square on a table, beside a thick loop of chunky yarn shaped like a circle and a ball of play dough'],
   'build-a-shape': ['D360', 'Three big craft sticks laid as a triangle and four big craft sticks laid as a leaning rhombus on a rug, beside a loop of yarn stretched long into an oval and two straws'],
+  'in-on-under': ['D361', 'A big ball inside an open cardboard box with its flaps up, a teddy bear sitting on a little bed, and a cat sitting under a small table'],
+  'above-below-between': ['D362', 'A low toy shelf with two shelves, a teddy bear on the top shelf just above a ball on the bottom shelf, and a block between a cup and the ball on the bottom shelf'],
+  'first-and-last': ['D363', 'A duck, a dog and a pig walking in a line along a path toward a small pond, beside a big tree'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

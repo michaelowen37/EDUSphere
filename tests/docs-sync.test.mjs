@@ -2492,7 +2492,9 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
 // for answered questions; nine lines corrected under his answer to Q85 (section 2's lines on the Wonder questions and on what pre-K
 // teaches, section 6's rows on every pre-K answer derived again and on no one word telling a yes or no answer, section 7's row on all
 // four Wonder voices, section 8's rows on the fold check's, the tile edges' and the paper edges' floors, and section 9's row on a check
-// that reads its banks from the lessons), their pass OG words in the pass OH block for Q85, which the Q85 row names; section 5's row
+// that reads its banks from the lessons), their pass OG words in the pass OH block for Q85, which the Q85 row names, and 48 lines more
+// corrected at pass OH's full records read, added to the same block in file order (section 5's row on a plan listed whole, Mikey's
+// "we can mark as not ready until we fulfill the standards", and section 8's row on a quick look's cover, new with them); section 5's row
 // reading the pass's lessons and section 9's row on what pass OH learned, each there once; and the ten CLAUDE lines docs/NEW-CHAT.md
 // listed as stale on December 10 (a pull request, app.js and dist/index.html, about four hours, the 2026 TEKS), changed under Mikey's
 // standing word of pass NG on CLAUDE.md, their pass OG words in docs/CLAUDE-HISTORY.md's two pass OH blocks, each held by its digest,
@@ -2509,8 +2511,8 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   const NOTE = "Corrected in place in pass OH, under Mikey's answer to Q85, its pass OG words in docs/RULES-AUDIT-HISTORY.md's pass OH block for Q85.";
   const NAMED = "Corrected in pass OH, under Mikey's answer to Q85, each saying so, their pass OG words in docs/RULES-AUDIT-HISTORY.md's pass OH block for Q85:";
   const CLAUDE_NAMED = "Changed in pass OH, under Mikey's standing word of pass NG on CLAUDE.md: the stale lines docs/NEW-CHAT.md listed on December 10, 2026,";
-  const NEW_ROWS = ["| **Domain V's position words, read (pass OH,", "| **What pass OH learned (Claude's, from the build and the reads):**"];
-  const DIGESTS = { [qName]: 'c3cdcda3', [kName]: '899ba884', manual: 'e2d30fc1', part2: '80b0680f' };
+  const NEW_ROWS = ["| **Domain V's position words, read (pass OH,", "| **What pass OH learned (Claude's, from the build and the reads):**", "| **A plan listed whole is marked not ready until every code has a lesson", "| **A quick look's cover, as a child meets it (pass OE,"];
+  const DIGESTS = { [qName]: 'c3cdcda3', [kName]: 'b9c2d9d7', manual: 'e2d30fc1', part2: '80b0680f' };
   const ANSWERS = ['- Q147. Answered in pass OH (Mikey: "147: A")', '- Q148. Answered in pass OH (Mikey: "148: B but what is Bluebonnet?")', '- Q149. Answered in pass OH (Mikey: "149: A")',
     '- Q150. Answered in pass OH (Mikey: "150: A")', '- Q151. Answered in pass OH (Mikey: "151: A")', '- Q152. Answered in pass OH (Mikey: "152: B")',
     '- Q153. Answered in pass OH (Mikey: "Q153- B", and at 7:10 AM "153 - split by depth', '- Q154. Answered in pass OH (Mikey: "Q154- A")'];
@@ -2557,7 +2559,7 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     ['CLAUDE part2 time', audit, hist, chist, { ...claude, part2: claude.part2.replace("(245 minutes in pass OF's run and 254 in pass OG's;", "(245 minutes in pass OF's run;") }],
   ];
   const plants = PLANTS.map(([want, a, h, ch, cl]) => { const f = judge(a, h, ch, cl); return f.some((x) => x.startsWith(want)) ? '' : `${want}: ${f.join(' | ') || 'no fault'}`; });
-  ok("docs/RULES-AUDIT-HISTORY.md keeps pass OH's two blocks: Q147 to Q154 answered, in full as each was asked (digest c3cdcda3) and in one line in section 11; and the nine lines pass OH corrected under Mikey's answer to Q85 as pass OG left them (digest 899ba884), each changed in place, found by its first 60 characters and carrying its note once, the Q85 row naming them; section 5's row reading pass OH's lessons and the row on what pass OH learned, each once; and docs/CLAUDE-HISTORY.md keeps the ten CLAUDE lines pass OH changed as pass OG left them (digests e2d30fc1 and 80b0680f), none in a CLAUDE file today, each changed line there once, the time lines differing only in check.sh's time, and section 9's row naming the change (a letter edited in each block, a row put back, its note, both namings and each new row taken out, Q153's answer changed, an old CLAUDE line put back and a time line's words changed, planted, caught)",
+  ok("docs/RULES-AUDIT-HISTORY.md keeps pass OH's two blocks: Q147 to Q154 answered, in full as each was asked (digest c3cdcda3) and in one line in section 11; and the 57 lines pass OH corrected under Mikey's answer to Q85 as pass OG left them (nine at its records, 48 more at its full records read; digest b9c2d9d7), each changed in place, found by its first 60 characters and carrying its note once, the Q85 row naming them; section 5's rows reading pass OH's lessons and on a plan listed whole, section 8's row on a quick look's cover and the row on what pass OH learned, each once; and docs/CLAUDE-HISTORY.md keeps the ten CLAUDE lines pass OH changed as pass OG left them (digests e2d30fc1 and 80b0680f), none in a CLAUDE file today, each changed line there once, the time lines differing only in check.sh's time, and section 9's row naming the change (a letter edited in each block, a row put back, its note, both namings and each new row taken out, Q153's answer changed, an old CLAUDE line put back and a time line's words changed, planted, caught)",
     live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live: live.slice(0, 6), plants: plants.filter(Boolean) })); }
 // No test or tool loads a package from a machine's own folder (pass OG): four browser tests required Playwright or sharp from
 // /home/claude/.npm-global, where the old chats kept npm's global folder, so check.sh's first full run in a thread failed five steps

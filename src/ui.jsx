@@ -2696,10 +2696,12 @@ function OF1_Sticks({ show, size = 110, tile = false, paper = false }) {
 // side by side are next to each other, and the middle one of three is between. A line of three animals walks to a pond at its front, the
 // whole picture turned over for a line walking left, so first is never only the one on one side. By a tree, an animal in front of it is
 // drawn after the trunk, lower and bigger, so all of it shows and it hides the trunk's foot; an animal behind it is drawn before the trunk,
-// higher and smaller, so the trunk hides its middle and only its head and its tail show (until round one's Fable read, pass OH, its
+// higher and smaller, so the trunk hides its middle and its two ends show, its head on one side of the trunk and its back end, with its tail,
+// on the other (until round one's Fable read, pass OH, its
 // consider 2, an animal behind drew at 2.2 against 2.1 in front, a little bigger, not smaller). What it shows is read from its name (oh1Scene in
 // logic.mjs), and it says so to a screen reader in oh1Said's words, with data-where for the browser tests; each thing it draws is marked
-// data-where-thing, and the tree's trunk and the line's pond data-where-part, so tests/e2e/paper-edges.mjs reads where each one is drawn. On paper and a light tile every
+// data-where-thing, and the tree's trunk, the line's pond, and since round two's fix round the box's front, the table's top, the bed's
+// blanket and the chair's seat data-where-part, so tests/e2e/paper-edges.mjs reads where each one is drawn. On paper and a light tile every
 // part wears a dark edge; on a dark answer tile a pale one, as OF1_Sticks' rim does, since a dark edge melts into a dark tile.
 const OH1_INK = '#2E2218'; const OH1_RIM = '#F4EAD8';
 const OH1_COLORS = { ball: '#E0453A', teddy: '#B07A45', tan: '#EED3AC', cat: '#F2A541', cup: '#4F8FD6', block: '#F4C430', blockTop: '#FFE48A', blockSide: '#D29E12',
@@ -2779,13 +2781,13 @@ function WhereScene({ show, size = 110, tile = false, paper = false }) {
   // The places a thing can be at: each draws its back, then the thing (at, the spot where it rests), then its front.
   const at = (ref, pos) => {
     if (ref === 'box' && pos === 'in') return { back: <g><path d="M30 60 L40 51 L92 51 L82 60 Z" fill={k.boxDark} {...st} /><path d="M30 60 L17 49 L28 41 L40 51 Z" fill={k.boxTop} {...st} /><path d="M92 51 L105 42 L108 53 L82 60 Z" fill={k.boxTop} {...st} /></g>,
-      spot: [61, 74], front: <g><path d="M82 60 L92 51 L92 81 L82 89 Z" fill={k.boxDark} {...st} /><rect x="30" y="60" width="52" height="29" fill={k.box} {...st} />{floor(90)}</g> };
-    if (ref === 'box') return { back: <g><path d="M82 62 L92 54 L92 81 L82 89 Z" fill={k.boxDark} {...st} /><rect x="30" y="62" width="52" height="27" fill={k.box} {...st} /><path d="M30 62 L40 54 L92 54 L82 62 Z" fill={k.boxTop} {...st} /><path d="M56 62 L66 54" stroke={e} strokeWidth="2" />{floor(90)}</g>, spot: [60, 59], front: null };
-    if (ref === 'table') return { back: <g>{floor(90)}<rect x="28" y="52" width="7" height="38" fill={k.wood} {...st} /><rect x="85" y="52" width="7" height="38" fill={k.wood} {...st} /><rect x="18" y="45" width="84" height="8" rx="2" fill={k.wood} {...st} /></g>,
+      spot: [61, 74], front: <g><path d="M82 60 L92 51 L92 81 L82 89 Z" fill={k.boxDark} {...st} /><rect data-where-part="box" x="30" y="60" width="52" height="29" fill={k.box} {...st} />{floor(90)}</g> };
+    if (ref === 'box') return { back: <g><path d="M82 62 L92 54 L92 81 L82 89 Z" fill={k.boxDark} {...st} /><rect data-where-part="box" x="30" y="62" width="52" height="27" fill={k.box} {...st} /><path d="M30 62 L40 54 L92 54 L82 62 Z" fill={k.boxTop} {...st} /><path d="M56 62 L66 54" stroke={e} strokeWidth="2" />{floor(90)}</g>, spot: [60, 59], front: null };
+    if (ref === 'table') return { back: <g>{floor(90)}<rect x="28" y="52" width="7" height="38" fill={k.wood} {...st} /><rect x="85" y="52" width="7" height="38" fill={k.wood} {...st} /><rect data-where-part="table" x="18" y="45" width="84" height="8" rx="2" fill={k.wood} {...st} /></g>,
       spot: pos === 'on' ? [60, 45] : [60, 90], front: null };
-    if (ref === 'bed') return { back: <g>{floor(90)}<rect x="12" y="26" width="10" height="64" rx="3" fill={k.wood} {...st} /><rect x="100" y="42" width="9" height="48" rx="3" fill={k.wood} {...st} /><rect x="22" y="46" width="78" height="12" rx="3" fill={k.blanket} {...st} /><ellipse cx="34" cy="42" rx="10" ry="5" fill={k.pillow} {...st} /></g>,
+    if (ref === 'bed') return { back: <g>{floor(90)}<rect x="12" y="26" width="10" height="64" rx="3" fill={k.wood} {...st} /><rect x="100" y="42" width="9" height="48" rx="3" fill={k.wood} {...st} /><rect data-where-part="bed" x="22" y="46" width="78" height="12" rx="3" fill={k.blanket} {...st} /><ellipse cx="34" cy="42" rx="10" ry="5" fill={k.pillow} {...st} /></g>,
       spot: pos === 'on' ? [68, 46] : [60, 90], front: null };
-    return { back: <g>{floor(90)}<rect x="32" y="14" width="7" height="44" rx="2" fill={k.wood} {...st} /><rect x="34" y="57" width="6" height="33" fill={k.wood} {...st} /><rect x="80" y="57" width="6" height="33" fill={k.wood} {...st} /><rect x="30" y="51" width="58" height="7" rx="2" fill={k.wood} {...st} /></g>,
+    return { back: <g>{floor(90)}<rect x="32" y="14" width="7" height="44" rx="2" fill={k.wood} {...st} /><rect x="34" y="57" width="6" height="33" fill={k.wood} {...st} /><rect x="80" y="57" width="6" height="33" fill={k.wood} {...st} /><rect data-where-part="chair" x="30" y="51" width="58" height="7" rx="2" fill={k.wood} {...st} /></g>,
       spot: pos === 'on' ? [64, 51] : [61, 90], front: null };
   };
   let body = null;

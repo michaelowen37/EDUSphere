@@ -2158,7 +2158,7 @@ const OH1T_TREE = { front: 'in front of the tree', behind: 'behind the tree' };
 const oh1tOne = (q, isSo) => { const hits = (q.choices || []).filter((c) => isSo(c)); return hits.length === 1 ? hits[0] : null; };
 const oh1tYes = (q, so) => ((q.choices || []).map(String).sort().join('|') === 'No|Yes' && so !== null ? (so ? 'Yes' : 'No') : null);
 // Pre-K 3: where a thing is, in, on or under.
-const oh1tWord3 = (q) => { const m = /^Where is the ([a-z]+): in, on or under the ([a-z]+)\?$/.exec(q.prompt || ''); const a = oh1tAt(oh1tShow(q.visual)); return m && a && a.t === m[1] && a.r === m[2] && (q.choices || []).includes(a.p) ? a.p : null; };
+const oh1tWord3 = (q) => { const m = /^Where is the ([a-z]+): (in|on) the ([a-z]+) or (on|under) it\?$/.exec(q.prompt || ''); const a = oh1tAt(oh1tShow(q.visual)); return m && a && a.t === m[1] && a.r === m[3] && [m[2], m[4]].includes(a.p) && (q.choices || []).includes(a.p) ? a.p : null; };
 const oh1tTap3 = (q) => { const m = /^Tap the picture where the ([a-z]+) is (in|on|under) the ([a-z]+)\.$/.exec(q.prompt || ''); return m && !q.visual ? oh1tOne(q, (c) => { const a = oh1tAt(oh1tTok(c)); return !!a && a.t === m[1] && a.p === m[2] && a.r === m[3]; }) : null; };
 const oh1tWhat3 = (q) => { const m = /^What is (on|under) the ([a-z]+)\?$/.exec(q.prompt || ''); const two = oh1tTwo(oh1tShow(q.visual)); if (!m || !two || two.r !== m[2]) return null; const want = m[1] === 'on' ? two.top : two.low; return oh1tOne(q, (c) => oh1tTok(c) === want); };
 const oh1tTwo3 = (q) => { const m = /^We put the ([a-z]+) (on|under) the ([a-z]+)\. Which picture shows it\?$/.exec(q.prompt || ''); return m && !q.visual ? oh1tOne(q, (c) => { const a = oh1tAt(oh1tTok(c)); return !!a && a.t === m[1] && a.p === m[2] && a.r === m[3]; }) : null; };
@@ -2189,15 +2189,31 @@ const oh1tYesNoLine = (q) => { let m; const show = oh1tShow(q.visual);
 // order; front or behind by the tree), what it is at, and whether the sentence says it is not so. It reads "the ball is under the
 // table", "the ball under the table" (a picture's own words), "the table is over the ball", "we see all of the dog" (in front) and "the
 // tree hides part of the dog" (behind), "on our side of the tree" and "on the far side of the tree", the answer after a question ("Where
-// is the cat: in, on or under the chair? Under the chair!", "What is on the table? The ball"), a place said again with no thing named
+// is the cat: on the chair or under it? Under the chair!", "What is on the table? The ball"), a place said again with no thing named
 // ("on top of it", "not on it", "not the chair"), each "it" the thing or the place said last, and "would mean ..., but it is ..." (the
 // part after would mean is not so, the part after but it is is). A sentence it cannot read gives no claim, and the parts below fail on a
 // text that gives none, so a sentence the reader cannot read is never passed unread.
 const OH1T_THINGS = new Set(['ball', 'teddy', 'cat', 'spoon', 'block', 'cup', 'duck', 'dog', 'pig', 'sheep']); const OH1T_REFS = new Set(['box', 'table', 'bed', 'chair', 'cup']);
 const OH1T_ANIMALS = new Set(['duck', 'dog', 'pig', 'sheep']); const OH1T_TOYS4 = new Set(['ball', 'teddy', 'block', 'cup']);
 const OH1T_PLACE = 'in front of|on top of|next to|side by side with|between|inside|above|below|under|over|in|on|behind';
-const oh1tClaims = (text) => { const out = []; let lastS = null; let lastO = null;
-  const norm = String(text).toLowerCase().replace(/\btoy box\b/g, 'box').replace(/\b(?:that|a|an)\s+(?=(?:ball|teddy|cat|spoon|block|cup|duck|dog|pig|sheep|box|table|bed|chair)\b)/g, 'the ').replace(/'s\b/g, '');
+// What each word means, word for word as src/logic.mjs's OH1_MEANS says it (part 4b holds that table to these words), and the meanings
+// the line and the tree's lines give (round two's Fable read, pass OH, its should fix 4 and 5): a sentence "<word> means <meaning>" is
+// read as a claim about the word, so as the meaning its word has, and a meaning said after a place ("The cup is above the teddy, higher
+// up.") as that place again, of the same two things.
+const OH1T_MEANS = { in: 'inside it', on: 'on top of it', under: 'below it', above: 'higher up', below: 'lower down', 'next to': 'side by side', between: 'in the middle of two' };
+const OH1T_MEANS_MORE = { first: 'at the front of the line', last: 'at the end of the line', 'in front of the tree': 'on our side of it', 'behind the tree': 'on the far side of it' };
+const OH1T_TAIL = { 'higher up': 'above', 'lower down': 'below', 'side by side': 'next to', 'in the middle of two': 'between', 'in the middle of the two': 'between',
+  'at the front of the line': 'first', 'at the end of the line': 'last', 'in the middle of the line': 'middle' };
+// The parts of a bank's sentence after its place that say no place of their own: "would mean ..., but it is", "and we do not", "not the
+// chair". Any other part after a place is its meaning, read against its word, or a part part 4b cannot read, which fails.
+const OH1T_JOINS = /^(?:but it is(?: not)?|and (?:it|we) do(?:es)? not|not the [a-z]+)$/;
+// A clause that says a place word the lessons teach: one that gives no claim is a sentence the reader cannot read (part 6b fails it).
+// A sentence that names the lesson's words together ("In, on and under tell where a thing is.") says no place, and the shelf a pre-K 4
+// lesson's toys go on, and the other picture of two, are where things are, never a place word's claim.
+const OH1T_TAUGHT = /\b(?:inside|on top of|under|above|below|next to|side by side|between|first|last|middle|in front of|behind|far side|our side)\b|\b(?:in|on|over) (?:the(?! shelf\b| other picture\b)|it)\b/;
+const OH1T_TITLE = /\btells? where a thing is\b/;
+const oh1tClaims = (text) => { const out = []; let lastS = null; let lastO = null; let senFrom = 0; let pair = null; const unread = []; const unreadSentences = []; const tailsUnread = [];
+  const norm = String(text).toLowerCase().replace(/\btoy box\b/g, 'box').replace(/\b(?:that|a|an)\s+(?=(?:ball|teddy|cat|spoon|block|cup|duck|dog|pig|sheep|box|table|bed|chair)\b)/g, 'the ').replace(/'s\b/g, '').replace(/\bthe other (?=(?:ball|teddy|cat|spoon|block|cup|duck|dog|pig|sheep)\b)/g, 'the ');
   // A place word as the picture reads it: below a table is under it (pre-K 3), and under a toy on the shelf is below it (pre-K 4); the cup
   // is a place only for the spoon.
   const word = (p, o, subj) => { if (p === 'inside') return 'in'; if (p === 'on top of') return 'on'; if (p === 'side by side with') return 'next to';
@@ -2206,6 +2222,17 @@ const oh1tClaims = (text) => { const out = []; let lastS = null; let lastO = nul
   const itOf = (o, subj) => (o !== 'it' ? o : OH1T_REFS.has(subj) && !OH1T_TOYS4.has(subj) ? lastS : lastO);
   // One clause: a thing and its place, the line's places, the tree's, or a place said again of the thing named last.
   const clause = (c, not) => { let m; c = c.trim().replace(/^(?:and|so|but|now|then|yes|no|just)\s+/, '').trim(); if (!c) return;
+    // A word's meaning ("under means below it"), a meaning said after a place, of the same two things ("lower down"), a thing said
+    // again as it ("it is next to the cup too"), and two things a yes or no just named said again as them ("the block is between them").
+    if ((m = /^(in front of (?:a|the) tree|behind (?:a|the) tree|next to|in|on|under|above|below|between|first|last) means (.+)$/.exec(c))) { out.push({ meaning: true, w: m[1].replace(/ (?:a|the) tree$/, ' the tree'), m: m[2], not: false }); return; }
+    if ((m = /^(higher up|lower down|side by side|in the middle of (?:the )?two|at the (?:front|end) of the line|in the middle of the line)$/.exec(c))) { const prev = out.slice(senFrom).filter((x) => !x.meaning).pop(); if (prev) out.push({ ...prev, w: OH1T_TAIL[m[1]] }); else unread.push(c); return; }
+    if (lastS && OH1T_THINGS.has(lastS) && /^it (?:is|sits|stands)\b/.test(c)) c = c.replace(/^it /, `the ${lastS} `);
+    if ((m = /^look at the ([a-z]+)$/.exec(c)) && OH1T_THINGS.has(m[1])) { lastS = m[1]; return; }
+    if (/^it hides part of the tree$/.test(c) && lastS && OH1T_ANIMALS.has(lastS)) { add({ s: lastS, w: 'front', o: 'tree', not: false }); return; }
+    if ((m = /^(?:down |up )?on the (top|bottom) shelf$/.exec(c)) && lastS && OH1T_TOYS4.has(lastS)) { add({ s: lastS, w: m[1], not: false }); return; }
+    if (pair && /\bbetween them\b/.test(c)) c = c.replace(/\bbetween them\b/, `between the ${pair[0]} and the ${pair[1]}`);
+    const before = out.length; clauseRead(c, not); if (out.length === before && OH1T_TAUGHT.test(c)) unread.push(c); };
+  const clauseRead = (c, not) => { let m;
     const neg = not || /\bis not\b|\bnot\b/.test(c) && !/\bnot there\b/.test(c) ? true : false;
     if ((m = /^in the middle (?:walks|is) the ([a-z]+)$/.exec(c))) { add({ s: m[1], w: 'middle', not }); return; }
     if ((m = /\bwe see all of the ([a-z]+)\b/.exec(c))) { add({ s: m[1], w: 'front', o: 'tree', not: neg }); return; }
@@ -2227,26 +2254,28 @@ const oh1tClaims = (text) => { const out = []; let lastS = null; let lastO = nul
     // A clause that names a thing and no place it can read ("the ball is at the end") still names the thing a place said next is of.
     if ((m = /^the ([a-z]+) is\b/.exec(c)) && OH1T_THINGS.has(m[1])) lastS = m[1]; };
   const sentences = norm.split(/(?<=[.!?])\s+/).map((x) => x.trim()).filter(Boolean); let asked = null;
-  for (const sen of sentences) { let m;
+  // A sentence that says a place word the lessons teach and gives no claim is one this reader cannot read (unreadSentences; part 6b fails it).
+  let prevSen = null; const heldUnread = () => { if (prevSen !== null && out.length === senFrom && !/\?$/.test(prevSen) && OH1T_TAUGHT.test(prevSen) && !OH1T_TITLE.test(prevSen)) unreadSentences.push(prevSen); };
+  for (const sen of sentences) { let m; heldUnread(); prevSen = sen; senFrom = out.length;
     // A line's order, named from its front: "the duck, the dog and the pig walk in a line".
     if ((m = /\bthe ([a-z]+), the ([a-z]+) and the ([a-z]+) walk in a line\b/.exec(sen))) { add({ s: m[1], w: 'order', o: [m[1], m[2], m[3]].join(' '), not: false }); continue; }
     // A yes or no asked and answered: "Is the cat in the box? No, ..." says the cat is not in the box, and "Is it on the box? Yes!" that it is.
     if (asked && asked.yn && /^(?:yes|no)\b/.test(sen)) { const before = out.length; clause(asked.yn, false); if (/^no\b/.test(sen)) for (let i = before; i < out.length; i++) out[i] = { ...out[i], not: !out[i].not }; }
     // A question is never a claim, but its answer, the next sentence, may name no thing: "Where is the cat? Under the chair!"
-    if (/\?$/.test(sen)) { asked = (m = /^(?:and )?is (the [a-z]+ .+)\?$/.exec(sen)) ? { yn: m[1].replace(/^(the [a-z]+) /, '$1 is ') } : (m = /^(?:and |now )?where is the ([a-z]+)(?:: in, on or under the [a-z]+| in the line)?\?$/.exec(sen)) ? { s: m[1] } : (m = /^(?:and |now )?what is (on|under|above|below|next to) the ([a-z]+)\?$/.exec(sen)) ? { w: m[1], o: m[2] } : null; continue; }
-    if (asked && asked.s && (m = new RegExp(`^(${OH1T_PLACE}|first|last) (?:the ([a-z]+)(?: and the ([a-z]+))?)?`).exec(sen.replace(/[!.]$/, '')))) {
+    if (/\?$/.test(sen)) { const two = /^(?:and )?is the ([a-z]+) [a-z ]+? the ([a-z]+)\?$/.exec(sen); pair = two ? [two[1], two[2]] : pair; asked = (m = /^(?:and )?is (the [a-z]+ .+)\?$/.exec(sen)) ? { yn: m[1].replace(/^(the [a-z]+) /, '$1 is ') } : (m = /^(?:and |now )?where is the ([a-z]+)(?:: (?:in|on) the [a-z]+ or (?:on|under) it| in the line)?\?$/.exec(sen)) ? { s: m[1] } : (m = /^(?:and |now )?what is (on|under|above|below|next to) the ([a-z]+)\?$/.exec(sen)) ? { w: m[1], o: m[2] } : null; continue; }
+    if (asked && asked.s && (m = new RegExp(`^(${OH1T_PLACE}|first|last)(?: the ([a-z]+)(?: and the ([a-z]+))?)?\\b`).exec(sen.replace(/[!.]$/, '')))) {
       const w = m[1]; lastS = asked.s; if (w === 'first' || w === 'last') add({ s: asked.s, w, not: false }); else if (m[2] === 'tree' || w === 'behind' || w === 'in front of') add({ s: asked.s, w: w === 'behind' ? 'behind' : 'front', o: 'tree', not: false }); else add({ s: asked.s, w: word(w, m[2], asked.s), o: m[2], o2: m[3] || null, not: false }); }
     else if (asked && asked.w && (m = /^the ([a-z]+)\b/.exec(sen))) { lastS = m[1]; lastO = asked.o; add({ s: m[1], w: word(asked.w, asked.o, m[1]), o: asked.o, not: false }); }
     asked = null;
-    if ((m = /^(first|last) means .*\bthe ([a-z]+) is not there[.!]?$/.exec(sen))) { add({ s: m[2], w: m[1], not: true }); continue; }
+    if ((m = /^(first|last) means (.*?), and the ([a-z]+) is not there[.!]?$/.exec(sen))) { out.push({ meaning: true, w: m[1], m: m[2], not: false }); add({ s: m[3], w: m[1], not: true }); continue; }
     // would mean X, but it is (Y): X is not so, and Y is.
     const wm = /^(.*?)\bwould mean (.*?)(?:, but it is(?: (.*?))?|, and (?:it|we) do(?:es)? not)?[.!]?$/.exec(sen);
     if (wm) { const before = out.length; clause(wm[2].replace(/[.!]$/, ''), false); for (let i = before; i < out.length; i++) out[i] = { ...out[i], not: !out[i].not }; const s0 = out[before] && out[before].s;
       if (wm[3] && s0) { const rest = wm[3].replace(/[.!]$/, '').replace(/^not$/, ''); if (rest) clause(`the ${s0} is ${rest}`, false); } continue; }
-    for (const part of sen.replace(/[.!]$/, '').split(/,\s*/)) clause(part, false); }
-  return out; };
+    sen.replace(/[.!]$/, '').split(/,\s*/).forEach((part, i) => { const before = out.length; clause(part, false); if (i > 0 && out.length === before && before > senFrom && !OH1T_JOINS.test(part.trim())) tailsUnread.push(part.trim()); }); }
+  heldUnread(); out.unread = unread; out.unreadSentences = unreadSentences; out.tailsUnread = tailsUnread; return out; };
 // Whether a claim is so of a picture: true, false, or null when the picture cannot say (the claim is about a thing it does not show).
-const oh1tSo = (show, c) => { const a = oh1tAt(show); const two = oh1tTwo(show); const rows = oh1tShelf(show); const line = oh1tLine(show); const tr = oh1tTree(show); let v = null;
+const oh1tSo = (show, c) => { if (c.meaning) return ({ ...OH1T_MEANS, ...OH1T_MEANS_MORE })[c.w] === c.m; const a = oh1tAt(show); const two = oh1tTwo(show); const rows = oh1tShelf(show); const line = oh1tLine(show); const tr = oh1tTree(show); let v = null;
   // A thing drawn at one place is at no other, so a claim that names another place for it, or another thing it is at, is not so.
   if (a) { if (c.s === a.t && OH1T_REFS.has(c.o === 'anything' ? a.r : c.o) && ['in', 'on', 'under'].includes(c.w)) v = (c.o === a.r || c.o === 'anything') && a.p === c.w; }
   else if (two) { if ([two.top, two.low].includes(c.s) && OH1T_REFS.has(c.o) && ['on', 'under'].includes(c.w)) v = c.o === two.r && (c.s === two.top ? 'on' : 'under') === c.w; }
@@ -2265,7 +2294,7 @@ const oh1tSceneOf = (q, c) => { const own = oh1tShow(q.visual); const tok = c !=
 const oh1tReasonText = (name, why) => { const m = /^The ([a-z]+)\b/.exec(name); return m && OH1T_THINGS.has(m[1]) && /^(?:is|shows)\b/.test(why) ? `The ${m[1]} ${why}` : `${name} ${why}`; };
 // Every place an explanation and each reason say, read against its picture: [what is wrong, ...], and how many claims were read.
 const oh1tTruths = (q) => { const bad = []; let n = 0;
-  const hold = (label, text, show) => { const cs = oh1tClaims(text); if (!cs.length) { bad.push(`${label} says no place: ${text}`); return; } for (const c of cs) { n += 1; const v = oh1tSo(show, c); if (v !== true) bad.push(`${label} ${v === null ? 'about nothing drawn' : 'not so'}: ${JSON.stringify(c)} of ${show}: ${text}`); } };
+  const hold = (label, text, show) => { const cs = oh1tClaims(text); if (!cs.length) { bad.push(`${label} says no place: ${text}`); return; } for (const x of cs.tailsUnread) bad.push(`${label} says after a place what it cannot read, "${x}": ${text}`); for (const c of cs) { n += 1; const v = oh1tSo(show, c); if (v !== true) bad.push(`${label} ${v === null ? 'about nothing drawn' : 'not so'}: ${JSON.stringify(c)} of ${show}: ${text}`); } };
   hold('explanation', q.explain, oh1tSceneOf(q));
   for (const [c, v] of Object.entries(q.whyNot || {})) { const show = oh1tSceneOf(q, c); hold(`reason for ${c}`, oh1tReasonText(v.name, v.why), show);
     if (/^The [a-z]+ /.test(v.name) && oh1tTok(c) && !OH1T_THINGS.has(oh1tTok(c))) hold(`name for ${c}`, v.name, show); }
@@ -24091,9 +24120,14 @@ const oh1tLesson = async (cfg) => {
   const BY_PICTURE = cfg.byPicture || [];
   const habits = BANKS.map((g) => { const gs = groups(g); const k = q2000[g][0].choices.length; const p = 1 / k; const yn = q2000[g][0].choices.includes('Yes'); const pic = !BY_PICTURE.includes(g) && q2000[g].some((q) => q.visual);
     return { g, n: gs.length, lim: p + Math.max(0.06, 3 * Math.sqrt((p * (1 - p)) / Math.min(...gs.map((qs) => qs.length)))), first: Math.max(...gs.map(firstBtn)), one: Math.max(...gs.map(oneChoice)), pic: pic ? Math.max(...gs.map(pictureOnly)) : 0,
-      yes: yn ? [Math.min(...gs.map(yesShare)), Math.max(...gs.map(yesShare))] : null, byPic: BY_PICTURE.includes(g) ? Math.min(...gs.map(pictureOnly)) : null }; });
-  info.habits = habits.map((h) => `${h.g} ${pct(h.first)}/${pct(h.one)}/${pct(h.pic)} of ${pct(h.lim)}${h.yes ? ` Yes ${pct(h.yes[0])} to ${pct(h.yes[1])}` : ''}${h.byPic !== null ? ` (the picture asked, ${pct(h.byPic)})` : ''}`);
-  bad.habits = habits.filter((h) => h.n < 4 || h.first >= h.lim || h.one >= h.lim || h.pic >= h.lim || (h.yes && (h.yes[0] < 0.4 || h.yes[1] > 0.6)) || (h.byPic !== null && h.byPic < (cfg.byPictureAt || {})[h.g])).map((h) => h.g);
+      yes: yn ? [Math.min(...gs.map(yesShare)), Math.max(...gs.map(yesShare))] : null, byPic: BY_PICTURE.includes(g) ? Math.min(...gs.map(pictureOnly)) : null, byPicMax: BY_PICTURE.includes(g) ? Math.max(...gs.map(pictureOnly)) : null }; });
+  info.habits = habits.map((h) => `${h.g} ${pct(h.first)}/${pct(h.one)}/${pct(h.pic)} of ${pct(h.lim)}${h.yes ? ` Yes ${pct(h.yes[0])} to ${pct(h.yes[1])}` : ''}${h.byPic !== null ? ` (the picture asked, ${pct(h.byPic)}${h.byPicMax !== h.byPic ? ` to ${pct(h.byPicMax)}` : ''})` : ''}`);
+  // A bank read the other way has a floor (cfg.byPictureAt) and, where the picture alone must not tell the word, a ceiling
+  // (cfg.byPictureCeil, round two's Fable read, its consider: a dealing whose layout told the word read 99.7 and passed), its plant the
+  // lesson's (cfg.byPicturePlant), read over the same groups' reader.
+  const CEIL = cfg.byPictureCeil || {};
+  bad.habits = habits.filter((h) => h.n < 4 || h.first >= h.lim || h.one >= h.lim || h.pic >= h.lim || (h.yes && (h.yes[0] < 0.4 || h.yes[1] > 0.6)) || (h.byPic !== null && h.byPic < (cfg.byPictureAt || {})[h.g]) || (h.byPicMax !== null && CEIL[h.g] !== undefined && h.byPicMax > CEIL[h.g])).map((h) => h.g);
+  if (cfg.byPicturePlant) { info.byPicturePlant = pct(pictureOnly(cfg.byPicturePlant())); plants.byPictureCeil = Object.values(CEIL).every((c) => pictureOnly(cfg.byPicturePlant()) > c); }
   const leaning = q2000[BANKS[1]].map((q) => ({ ...q, choices: [q.answer, ...q.choices.filter((c) => c !== q.answer)] }));
   plants.habits = firstBtn(leaning) >= 0.9 && pictureOnly(cfg.picturePlant(q2000)) >= cfg.picturePlantAt;
   // 2b. The words offered alone (pass OH's fix round, round one's Fable read, its should fix 1): a child who reads only which words or
@@ -24101,21 +24135,36 @@ const oh1tLesson = async (cfg) => {
   // always Yes and No, read by its Yes share). Its plant: the lesson's own (cfg.wordsPlant, the bank as first built), or a bank whose
   // answer is told by a choice only it is offered with.
   const wordsOnly = onlyBy((q) => q.choices.map(String).sort().join('|'));
-  const wordsRead = BANKS.filter((g) => !q2000[g][0].choices.includes('Yes')).map((g) => { const gs = groups(g); const p = 1 / q2000[g][0].choices.length; const lim = p + Math.max(0.06, 3 * Math.sqrt((p * (1 - p)) / Math.min(...gs.map((qs) => qs.length))));
+  // Its margin since round two's fix round: this read takes the commonest answer of each set of choices, so it is as noisy as the
+  // questions of one set, and its three standard errors are of a group's questions per set (round two's fix round found Which picture
+  // shows it? at 20.1 to 31.1 percent over six sets of 1,000 first rounds and 26.4 over 10,000, each set's four answers even within
+  // their noise, where the bound of a whole group's count had stood at 31.0).
+  const setsOf = (qs) => new Set(qs.map((q) => q.choices.map(String).sort().join('|'))).size;
+  const wordsRead = BANKS.filter((g) => !q2000[g][0].choices.includes('Yes')).map((g) => { const gs = groups(g); const p = 1 / q2000[g][0].choices.length; const lim = p + Math.max(0.06, 3 * Math.sqrt((p * (1 - p)) / Math.min(...gs.map((qs) => qs.length / setsOf(qs)))));
     return { g, v: Math.max(...gs.map(wordsOnly)), lim }; });
   info.words = wordsRead.map((h) => `${h.g} ${pct(h.v)} of ${pct(h.lim)}`);
   bad.words = wordsRead.filter((h) => h.v >= h.lim).map((h) => h.g);
   const wordsPlant = cfg.wordsPlant ? cfg.wordsPlant() : q2000[BANKS[0]].map((q) => ({ ...q, choices: [...q.choices, `${q.answer}+`] }));
   info.wordsPlant = pct(wordsOnly(wordsPlant)); plants.words = wordsOnly(wordsPlant) >= (cfg.wordsPlantAt || 0.9);
-  // 2c. A yes or no told by the question alone (its should fix 2): a child who remembers each question's commonest answer, at chance and
-  // the margin. Its plant: the lesson's own (cfg.questionPlant, In, on and under's first table of pictures), or a bank whose every
-  // question is asked of one picture.
+  // 2c. A question told by its words alone (its should fix 2, at the yes or no; at every bank since round two's Fable read, pass OH, its
+  // should fix 1, which found In, on and under's where-is-it kind answered from its words 80.0 percent of the time): a child who hears
+  // the question and sees the words and the lone things it offers, but no picture that shows a place (the question's own, or a tile's,
+  // which are all alike to that child, so one is tapped at random), and taps the choice most often right for that question across the
+  // bank, at chance and the margin, six points or three standard errors. Its plants: the lesson's own (cfg.questionPlants: In, on and
+  // under's first yes or no table and its where-is-it kind as it stood at c37ce86), or a yes or no bank whose every question is asked of
+  // one picture.
   const askedOnly = onlyBy((q) => q.prompt);
-  const ynQ = BANKS.filter((g) => q2000[g][0].choices.includes('Yes')).map((g) => { const gs = groups(g); return { g, v: Math.max(...gs.map(askedOnly)), lim: 0.5 + Math.max(0.06, 3 * Math.sqrt(0.25 / Math.min(...gs.map((qs) => qs.length)))) }; });
-  info.asked = ynQ.map((h) => `${h.g} ${pct(h.v)} of ${pct(h.lim)}`);
-  bad.asked = ynQ.filter((h) => h.v >= h.lim).map((h) => h.g);
-  const askedPlant = cfg.questionPlant ? cfg.questionPlant() : (() => { const first = new Map(); return q2000[ynQ[0].g].filter((q) => { const k = JSON.stringify(q.visual); if (!first.has(q.prompt)) first.set(q.prompt, k); return first.get(q.prompt) === k; }); })();
-  info.askedPlant = pct(askedOnly(askedPlant)); plants.asked = askedOnly(askedPlant) >= (cfg.questionPlantAt || 0.9);
+  const placeTile = (c) => { const t = oh1tTok(c); return !!t && !OH1T_THINGS.has(t); };
+  const heardOnly = (q) => ({ ...q, choices: q.choices.map((c) => (placeTile(c) ? '?' : String(c))), answer: placeTile(q.answer) ? '?' : String(q.answer) });
+  const askedRead = BANKS.map((g) => { const gs = groups(g).map((qs) => qs.map(heardOnly)); const p = 1 / q2000[g][0].choices.length; return { g, v: Math.max(...gs.map(askedOnly)), lim: p + Math.max(0.06, 3 * Math.sqrt((p * (1 - p)) / Math.min(...gs.map((qs) => qs.length)))) }; });
+  info.asked = askedRead.map((h) => `${h.g} ${pct(h.v)} of ${pct(h.lim)}`);
+  bad.asked = askedRead.filter((h) => h.v >= h.lim).map((h) => h.g);
+  const ynFirst = BANKS.find((g) => q2000[g][0].choices.includes('Yes'));
+  const askedPlants = cfg.questionPlants ? cfg.questionPlants() : { oneEach: (() => { const first = new Map(); return q2000[ynFirst].filter((q) => { const k = JSON.stringify(q.visual); if (!first.has(q.prompt)) first.set(q.prompt, k); return first.get(q.prompt) === k; }); })() };
+  // Each plant is judged by the bound a bank of its size is held to, so a plant caught is one this part would fail.
+  const askedPlantRead = Object.entries(askedPlants).map(([k, qs]) => { const p = 1 / qs[0].choices.length; return [k, askedOnly(qs.map(heardOnly)), p + Math.max(0.06, 3 * Math.sqrt((p * (1 - p)) / qs.length))]; });
+  info.askedPlant = askedPlantRead.map(([k, v, lim]) => `${k} ${pct(v)} of ${pct(lim)}`).join(', ');
+  plants.asked = askedPlantRead.every(([, v, lim]) => v >= lim);
   // 3. A yes or no told by one word: a child who knows, for each word of the question, which answer it most often has.
   const ynG = BANKS.find((g) => /-yesno$/.test(g));
   // Since pass OH's fix round (round one's Fable read, its consider 1) it reads the bank's own rows, each question and its answer once
@@ -24141,6 +24190,14 @@ const oh1tLesson = async (cfg) => {
   // changes.
   let truthClaims = 0; const truthBad = [];
   for (const g of BANKS) for (const q of q2000[g].slice(0, 600)) { const t = oh1tTruths(q); truthClaims += t.n; if (t.bad.length) truthBad.push(`${g}: ${t.bad[0]}`); }
+  // OH1_MEANS held word for word (round two's Fable read, its should fix 4): the meanings the banks say, read from src/logic.mjs's text,
+  // are this test's own (OH1T_MEANS), so a meaning changed there fails here as well as in every text that says it. Its plant: the table
+  // with above's meaning changed to far away, caught.
+  const meansIn = (text) => { const m = /\nconst OH1_MEANS = \{([^\n]*)\};\n/.exec(text); return m ? Object.fromEntries([...m[1].matchAll(/(?:'([a-z ]+)'|([a-z]+)): '([^']+)'/g)].map((x) => [x[1] || x[2], x[3]])) : null; };
+  const sameMeans = (o) => !!o && JSON.stringify(Object.entries(o).sort()) === JSON.stringify(Object.entries(OH1T_MEANS).sort());
+  const LOGIC_TEXT = readFileSync(new URL('../src/logic.mjs', import.meta.url), 'utf8');
+  if (!sameMeans(meansIn(LOGIC_TEXT))) truthBad.unshift('OH1_MEANS is not word for word OH1T_MEANS');
+  plants.means = sameMeans(meansIn(LOGIC_TEXT)) && !sameMeans(meansIn(LOGIC_TEXT.replace("above: 'higher up'", "above: 'far away'")));
   info.truths = truthClaims; bad.truths = truthBad.slice(0, 5);
   const truthPlants = Object.entries(cfg.truthPlants(q2000)).map(([k, qs]) => [k, qs.length, qs.filter((q) => oh1tTruths(q).bad.length > 0).length]);
   info.truthPlants = truthPlants.map(([k, n, c]) => `${k} ${c} of ${n}`); plants.truths = truthPlants.length > 0 && truthPlants.every(([, n, c]) => n > 0 && c === n);
@@ -24163,10 +24220,16 @@ const oh1tLesson = async (cfg) => {
   // OH's fix round, round one's Fable read, its should fix 7), read by the same words as 4b. Its plants, round one's three false lines
   // (cfg.linePlants: a line's words over the picture it was planted on), each caught.
   const linePics = (l) => (l.show ? (l.show.kind === 'pair' ? [l.show.a, l.show.b] : [l.show]) : []).filter((v) => v && v.kind === 'where').map((v) => v.show);
-  const lineBad = (say, pics) => { const cs = oh1tClaims(say); return [...pics.filter((p) => !cs.some((c) => oh1tSo(p, c) === true)).map((p) => `says nothing of ${p}`), ...cs.filter((c) => !pics.some((p) => oh1tSo(p, c) === true)).map((c) => `${c.s} ${c.not ? 'not ' : ''}${c.w} ${c.o || ''} is so of none`)]; };
+  // Since round two's Fable read (its should fix 5) a sentence that says a place word the lessons teach and gives the reader no claim
+  // fails (oh1tClaims' unreadSentences), and the reader reads a word's meaning, a meaning said after a place, a thing said again as it
+  // and two things a yes or no named said again as them, so a clause it passed unread is read or fails: its four plants, each a line of
+  // a lesson changed as the read changed it (cfg.linePlants), and a sentence it cannot read added to the first line that shows a picture.
+  const lineBad = (say, pics) => { const cs = oh1tClaims(say); const places = cs.filter((c) => !c.meaning); return [...pics.filter((p) => !places.some((c) => oh1tSo(p, c) === true)).map((p) => `says nothing of ${p}`),
+    ...cs.filter((c) => !pics.some((p) => oh1tSo(p, c) === true)).map((c) => (c.meaning ? `${c.w} means ${c.m}, not its meaning` : `${c.s} ${c.not ? 'not ' : ''}${c.w} ${c.o || ''} is so of none`)), ...cs.unreadSentences.map((x) => `cannot read: ${x}`)]; };
   const pictured = script.map((l, i) => [i + 1, l]).filter(([, l]) => linePics(l).length);
   info.lines = pictured.length; bad.lines = pictured.flatMap(([i, l]) => lineBad(l.say, linePics(l)).map((x) => `line ${i}: ${x}`)).slice(0, 5);
-  const lPlants = cfg.linePlants(script); plants.lines = lPlants.length > 0 && lPlants.every(([say, pics]) => lineBad(say, pics).length > 0);
+  const firstPictured = pictured[0][1]; const lPlants = [...cfg.linePlants(script), [`${firstPictured.say} Up on top of it all, the cup waits.`, linePics(firstPictured)]];
+  info.linePlants = lPlants.length; plants.lines = lPlants.every(([say, pics]) => lineBad(say, pics).length > 0);
   // 6c. A model line a lesson's config asks for beyond its kinds (cfg.endsModel; pass OH's fix round, round one's Fable read, its consider
   // 6): next to asked of a full row's two ends, answered No, on a line that shows that row, since the yes or no bank asks it and the
   // lesson's lines had shown next to only of toys side by side. Its plant: the lesson's lines with that question taken out, caught.
@@ -24181,11 +24244,14 @@ const oh1tLesson = async (cfg) => {
   // In front of and behind are never given a meaning on their own (pass OH's fix round, round one's Fable read, its should fix 4): the
   // lesson's lines had said "In front of means closer to us" and "Behind means at the back of it", a meaning a line of children or a chair
   // with a front does not share, so either word is said with the thing it is of, "in front of a tree means". Planted, caught: those two lines.
-  const bareMeaning = (t) => /\b(?:in front of|in front|behind)\s+means\b/i.test(t);
+  // Since round two's Fable read (its consider) a meaning given in other words is read too: "Behind is at the back of it" and "Behind a
+  // thing means at the back of it" each give the word a meaning of no tree, and a tree has no back, so "at the back of" is never said.
+  const bareMeaning = (t) => /\b(?:in front of|in front|behind)\s+(?:(?:a|an|the|this|that|it)\s+(?!tree\b)(?:[a-z]+\s+)?)?(?:means|is)\b/i.test(t) || /\bat the back of\b/i.test(t);
   bad.sides = texts.filter((t) => sided(t) || behindOff(t) || bareMeaning(t)).slice(0, 5);
   plants.sides = sided('The duck is on the right.') && behindOff('The sheep is behind the pig.') && !behindOff('The pig goes behind the tree.')
     && bareMeaning('Now the dog stands in front of the tree. In front of means closer to us, so we see all of the dog.') && bareMeaning('The pig goes behind the tree. Behind means at the back of it, so the tree hides part of the pig.')
-    && !bareMeaning('In front of a tree means closer to us.') && !bareMeaning('Behind the tree means at the back of it.');
+    && bareMeaning('Behind is at the back of it.') && bareMeaning('Behind a thing means at the back of it.') && bareMeaning('Behind the tree means at the back of it.')
+    && !bareMeaning('In front of a tree means on our side of it, closer to us.') && !bareMeaning('Behind a tree means on the far side of it.') && !bareMeaning('The pig is behind the tree.') && !bareMeaning('The pig goes behind the tree.');
   // 8. The turns safe.
   // The turns and the lesson's try-it paragraph, its last, are what a child does: no climbing (a shelf is one reached without it), nothing in a
   // mouth, no hiding and nobody under a bed.
@@ -24218,68 +24284,136 @@ const oh1tLesson = async (cfg) => {
   const course = L.COURSES.find((c) => c.modules.some((m) => m.id === MOD));
   bad.place = course.id === cfg.pin[0] && mod.order === cfg.pin[1] && JSON.stringify(mod.requires) === '[]' && mod.requiresWhy.includes(mod.title) && mod.skill === 'Shapes' && BANKS.length === 5 && L.moduleRules(MOD).questions === 5 ? [] : ['place'];
   // 13. The echo rule across the banks (pass OH's fix round, round one's Fable read, its should fix 3): what a question shows, read from
-  // its pictures by this test (a toy and what it is at, on it or under it alike; an animal by the tree; a line by its animals in order,
-  // either way; a shelf by its picture), its own picture and its tiles. No first or later round shows one thing twice (at most one in a
-  // hundred, or the lesson's bound, cfg.roundEcho: the shelf's where-is-it kind is keyed one way, as src/logic.mjs's oh1Facts says, so it
-  // can come after a question that showed its picture); a triple dose, fifteen questions about a few things, cannot hold it, so its share is the price, read and held to the
-  // lesson's bound (cfg.doseEcho), with each bank's mean count in a dose, which the echo rule's hand-on moves. Its plant: each bank's keys
-  // made its own again, as they were until this read (the keys prefixed by the bank), over 300 first and later rounds.
+  // its pictures by this test, its own picture and its tiles: a toy and what it is at (on it or under it alike), an animal by the tree
+  // (in front of it or behind it alike), a line by its animals in order (either way), and, since round two's Fable read (its should fix
+  // 3, which found the shelf read whole picture by whole picture, 3.3 percent of first rounds, while one fact came twice in 17.4), a
+  // shelf by each fact it shows, the facts src/logic.mjs's oh1Facts names: a toy right over another (over teddy ball), two side by side
+  // (side ball cup) and three in a row (row block ball teddy). No first or later round shows one thing twice, at most one in a hundred,
+  // or the lesson's bound (cfg.roundEcho), but where the later question is of a bank keyed one way (cfg.oneWay: the shelf's where-is-it
+  // kind tells its facts and asks none, so it can come after a question that showed them), whose rounds are the price, read and held to
+  // the lesson's bound (cfg.onePrice). A triple dose, fifteen questions about a few things, cannot hold it, so a dose is read three
+  // ways, each with a bound that can fail (round two's Fable read, its should fix 7, found the dose's bound of In, on and under at 100
+  // percent and each bank's count a mean): the mean number of questions in a dose that show a thing an earlier one showed (cfg.doseEcho),
+  // each bank's lowest count in any dose, at least one, and the most times one question's words come in a dose (cfg.promptMax, three
+  // unless a lesson says otherwise; its should fix 2 found Who is first in line? five times or more in 90.6 percent of First, last, in
+  // front and behind's doses). Its plants: each bank's keys made its own again, as they were until round one's fix round (the keys
+  // prefixed by the bank), over 300 first and later rounds and their doses; the doses with one bank taken out; and the lesson's own
+  // bank as it was keyed before (cfg.promptPlant).
+  const shelfFacts = (rows) => { const out = []; for (let c = 0; c < 3; c += 1) if (rows[0][c] !== 'x' && rows[1][c] !== 'x') out.push(`over ${rows[0][c]} ${rows[1][c]}`);
+    for (const row of rows) { if (row.every((x) => x !== 'x')) out.push(`row ${row[1]} ${[row[0], row[2]].sort().join(' ')}`); else for (let c = 0; c < 2; c += 1) if (row[c] !== 'x' && row[c + 1] !== 'x') out.push(`side ${[row[c], row[c + 1]].sort().join(' ')}`); }
+    return out; };
   const thingsOf = (q) => new Set([oh1tShow(q.visual), ...(q.choices || []).map(oh1tTok)].filter((t) => t && !OH1T_THINGS.has(t)).flatMap((t) => {
-    const a = oh1tAt(t); const two = oh1tTwo(t); const ln = oh1tLine(t); const tr = oh1tTree(t);
-    return a ? [`${a.t} ${a.r}`] : two ? [`${two.top} ${two.r}`, `${two.low} ${two.r}`] : ln ? [`line ${ln.join(' ')}`] : tr ? [`${tr.t} tree`] : [t]; }));
-  const twice = (r) => r.some((q, j) => r.slice(0, j).some((p) => [...thingsOf(p)].some((t) => thingsOf(q).has(t))));
-  const rate = (RR) => RR.filter(twice).length / RR.length;
-  const perDose = BANKS.map((g) => RG.dose.reduce((n, r) => n + r.filter((q) => q.genId === g).length, 0) / RG.dose.length);
-  info.echo = `${pct(rate(RG.first))} and ${pct(rate(RG.later))} percent of first and later rounds (bound ${pct(cfg.roundEcho || 0.01)}), ${pct(rate(RG.dose))} of triple doses (bound ${pct(cfg.doseEcho)}), each bank's mean in a dose ${BANKS.map((g, i) => `${g} ${perDose[i].toFixed(2)}`).join(', ')}`;
-  bad.echo = rate([...RG.first, ...RG.later]) > (cfg.roundEcho || 0.01) || rate(RG.dose) > cfg.doseEcho || Math.min(...perDose) < 1 ? ['one thing shown twice'] : [];
-  const own = {}; for (const g of BANKS) { own[g] = L.GENERATORS[g]; L.GENERATORS[g] = (rng) => { const q = own[g](rng); return { ...q, aboutWords: (q.aboutWords || []).map((w) => `${g} ${w}`) }; }; }
-  try { const R2 = blindRounds(L, MOD, 300); info.echoPlant = pct(rate([...R2.first, ...R2.later])); plants.echo = rate([...R2.first, ...R2.later]) > Math.max(0.05, 3 * (cfg.roundEcho || 0.01)); } finally { Object.assign(L.GENERATORS, own); }
-  // 13b. Every bank's keys meet another bank's (pass OH's fix round): a key is a fact of the pictures (oh1About), so each bank keys at least
-  // one fact some other bank of the lesson keys too, read over its 2,000 questions; a bank keyed by its own words alone, as every bank was
-  // before this round (what above teddy), meets none, and a lesson of five banks can stay under its echo bound with one such bank, so the
-  // rate alone does not hold it. Planted, caught: each bank's keys prefixed by its name.
-  const keysOf = (qs) => new Set(qs.flatMap((q) => [...(q.aboutWords || []), ...(q.asksFirstOf || []), ...(q.saysFirstOf || [])]));
-  const loneBanks = (pre) => { const ks = BANKS.map((g) => new Set([...keysOf(q2000[g])].map((k) => (pre ? `${g} ${k}` : k)))); return BANKS.filter((g, i) => ![...ks[i]].some((k) => ks.some((o, j) => j !== i && o.has(k)))); };
-  bad.keysShared = loneBanks(false); plants.keysShared = loneBanks(true).length === BANKS.length;
+    const a = oh1tAt(t); const two = oh1tTwo(t); const ln = oh1tLine(t); const tr = oh1tTree(t); const sh = oh1tShelf(t);
+    return a ? [`${a.t} ${a.r}`] : two ? [`${two.top} ${two.r}`, `${two.low} ${two.r}`] : ln ? [`line ${ln.join(' ')}`] : tr ? [`${tr.t} tree`] : sh ? shelfFacts(sh) : [t]; }));
+  const ONE_WAY = cfg.oneWay || [];
+  const twice = (r, price) => r.some((q, j) => (price || !ONE_WAY.includes(q.genId)) && r.slice(0, j).some((p) => [...thingsOf(p)].some((t) => thingsOf(q).has(t))));
+  const rate = (RR, price = false) => RR.filter((r) => twice(r, price)).length / RR.length;
+  const echoesIn = (r) => r.filter((q, j) => r.slice(0, j).some((p) => [...thingsOf(p)].some((t) => thingsOf(q).has(t)))).length;
+  const doseEchoes = (DD) => DD.reduce((n, r) => n + echoesIn(r), 0) / DD.length;
+  const lowest = (DD) => BANKS.map((g) => Math.min(...DD.map((r) => r.filter((q) => q.genId === g).length)));
+  const promptMost = (DD) => Math.max(...DD.map((r) => { const t = {}; for (const q of r) t[q.prompt] = (t[q.prompt] || 0) + 1; return Math.max(...Object.values(t)); }));
+  const RF = [...RG.first, ...RG.later]; const PROMPT_MAX = cfg.promptMax || 3;
+  info.echo = `${pct(rate(RG.first))} and ${pct(rate(RG.later))} percent of first and later rounds (bound ${pct(cfg.roundEcho || 0.01)})${ONE_WAY.length ? `, ${pct(rate(RF, true))} with ${ONE_WAY.join(' and ')} after a question that showed its fact, the price (bound ${pct(cfg.onePrice)})` : ''}; in a triple dose ${doseEchoes(RG.dose).toFixed(2)} questions showing a thing shown before (bound ${cfg.doseEcho}), each bank's lowest count ${BANKS.map((g, i) => `${g} ${lowest(RG.dose)[i]}`).join(', ')}, one question's words at most ${promptMost(RG.dose)} times (bound ${PROMPT_MAX})`;
+  bad.echo = [...(rate(RF) > (cfg.roundEcho || 0.01) ? ['one thing shown twice in a round'] : []), ...(ONE_WAY.length && rate(RF, true) > cfg.onePrice ? ['the one-way price'] : []),
+    ...(doseEchoes(RG.dose) > cfg.doseEcho ? ['things shown again in a dose'] : []), ...(Math.min(...lowest(RG.dose)) < 1 ? ['a bank missing from a dose'] : []), ...(promptMost(RG.dose) > PROMPT_MAX ? ['one question asked too often in a dose'] : [])];
+  const withGens = (over, fn) => { const own = {}; for (const g of Object.keys(over)) { own[g] = L.GENERATORS[g]; L.GENERATORS[g] = over[g](own[g]); } try { return fn(); } finally { Object.assign(L.GENERATORS, own); } };
+  const R2 = withGens(Object.fromEntries(BANKS.map((g) => [g, (gen) => (rng) => { const q = gen(rng); return { ...q, aboutWords: (q.aboutWords || []).map((w) => `${g} ${w}`) }; }])), () => blindRounds(L, MOD, 300));
+  const R2F = [...R2.first, ...R2.later];
+  info.echoPlant = `${pct(rate(R2F))} of rounds, ${doseEchoes(R2.dose).toFixed(2)} in a dose`;
+  const promptPlantMost = cfg.promptPlant ? withGens(cfg.promptPlant, () => promptMost(blindRounds(L, MOD, 300).dose)) : promptMost(R2.dose.map((r) => [...r, ...Array(PROMPT_MAX).fill(r[0])]));
+  info.dosePlants = `a bank taken out, its lowest ${Math.min(...lowest(RG.dose.map((r) => r.filter((q) => q.genId !== BANKS[0]))))}; ${cfg.promptPlant ? 'the bank as keyed before' : 'a dose with its first questions again'}, one question's words ${promptPlantMost} times`;
+  plants.echo = rate(R2F) > Math.max(0.05, 3 * (cfg.roundEcho || 0.01)) && doseEchoes(R2.dose) > cfg.doseEcho && Math.min(...lowest(RG.dose.map((r) => r.filter((q) => q.genId !== BANKS[0])))) < 1 && promptPlantMost > PROMPT_MAX;
+  // 13b. Every bank's keys meet another bank's (pass OH's fix round): a key is a fact of the pictures (oh1About), so each bank keys facts
+  // some other bank of the lesson keys too, read over its 2,000 questions; a bank keyed by its own words alone, as every bank was before
+  // that round (what above teddy), meets none, and a lesson of five banks can stay under its echo bound with one such bank, so the rate
+  // alone does not hold it. Since round two's Fable read (its should fix 3) each kind of key is held apart: a key a question is about
+  // (aboutWords) meets another bank's aboutWords, a fact it asks the first of (asksFirstOf) another bank's saysFirstOf, and one it tells
+  // first (saysFirstOf) another's asksFirstOf, and each kind of fact apart within each (a toy at a thing, an animal by the tree, a line,
+  // and a shelf's over, side and row), since two plants passed the read of every key at once: the what kind's aboutWords made its own,
+  // its asksFirstOf still meeting the others' aboutWords, and one bank's shelf facts keyed with the toy's column. A key only its own bank
+  // holds by design (OH1T_OWN: the shelf's where-is-it kind's picture and toy, the who kind's word, the line word kind's animal) is left
+  // out. Planted, caught: each bank's keys prefixed by its name; the first bank with shared keys of both kinds, its aboutWords made its
+  // own (cfg.privatePlant names it); and the second bank's keys of its first kind marked with a column.
+  const OH1T_OWN = /^(?:word|spot|who|end) /; const PARTNER = { about: 'about', asks: 'says', says: 'asks' };
+  const keyKind = (k) => (/^(over|side|row|line) /.exec(k) || [])[1] || (/ tree$/.test(k) ? 'tree' : 'at');
+  const keyTable = (g, mark) => { const t = { about: new Set(), asks: new Set(), says: new Set() };
+    for (const q of q2000[g]) for (const [ch, ks] of [['about', q.aboutWords], ['asks', q.asksFirstOf], ['says', q.saysFirstOf]]) for (const k of ks || []) if (!OH1T_OWN.test(k)) t[ch].add(mark(g, ch, k)); return t; };
+  const loneKeys = (mark = (g, ch, k) => k) => { const T = BANKS.map((g) => keyTable(g, mark)); const out = [];
+    BANKS.forEach((g, i) => { for (const ch of ['about', 'asks', 'says']) for (const kind of new Set([...T[i][ch]].map(keyKind))) {
+      const mine = [...T[i][ch]].filter((k) => keyKind(k) === kind); if (!mine.some((k) => T.some((o, j) => j !== i && o[PARTNER[ch]].has(k)))) out.push(`${g} ${ch} ${kind}`); } });
+    return out; };
+  bad.keysShared = loneKeys();
+  const privateBank = cfg.privatePlant || BANKS.find((g) => keyTable(g, (x, ch, k) => k).about.size && keyTable(g, (x, ch, k) => k).asks.size) || BANKS.find((g) => keyTable(g, (x, ch, k) => k).about.size);
+  const markedBank = BANKS[1]; const markedKind = keyKind([...keyTable(markedBank, (x, ch, k) => k).about][0]);
+  const keyPlants = { prefixed: loneKeys((g, ch, k) => `${g} ${k}`).length >= BANKS.length, privateAbout: loneKeys((g, ch, k) => (g === privateBank && ch === 'about' ? `${g} ${k}` : k)).some((x) => x.startsWith(`${privateBank} about`)),
+    column: loneKeys((g, ch, k) => (g === markedBank && keyKind(k) === markedKind ? `${k} 1` : k)).some((x) => x === `${markedBank} about ${markedKind}`) };
+  info.keysShared = `planted: ${Object.entries(keyPlants).map(([k, v]) => `${k} ${v ? 'caught' : 'missed'}`).join(', ')}`;
+  plants.keysShared = Object.values(keyPlants).every(Boolean);
   const badNow = Object.keys(bad).filter((k) => bad[k].length); const missed = Object.keys(plants).filter((k) => !plants[k]);
   return { banks: BANKS.length, read, info, bad, badNow, missed };
 };
 { await (async () => { const r = await oh1tLesson({ mod: 'in-on-under', names: ['Mbali', 'Tenzin'], paint: 'P242', page: 'D361', pin: ['very-first-steps-pk3', 36], ynWord: ' in the ',
     byPicture: ['p3-place-word'], byPictureAt: { 'p3-place-word': 0.99 },
-    // The yes or no's first table (pass OH as first built): ten pictures, each drawn one way, twelve of its sixteen questions with one
-    // answer whatever was drawn (round one's Fable read: 80.3 percent to a child who remembered each question's answer).
-    questionPlant: () => { const rng = L.makeRng(7); const PICS = ['ball-in-box', 'teddy-in-box', 'ball-on-box', 'teddy-on-box', 'ball-on-table', 'teddy-on-bed', 'cat-on-chair', 'cat-under-table', 'ball-under-bed', 'teddy-under-chair'];
+    // Part 2c's two plants. The yes or no's first table (pass OH as first built): ten pictures, each drawn one way, twelve of its sixteen
+    // questions with one answer whatever was drawn (round one's Fable read: 80.3 percent to a child who remembered each question's answer).
+    // The where-is-it kind as it stood at c37ce86 (pass OH's fix round): in, on and under offered over seventeen pictures, each drawn one
+    // way, seven of its twelve questions one answer whatever was drawn (round two's Fable read: 80.0 percent to a child who heard only
+    // the question).
+    questionPlants: () => ({ yesnoFirstTable: (() => { const rng = L.makeRng(7); const PICS = ['ball-in-box', 'teddy-in-box', 'ball-on-box', 'teddy-on-box', 'ball-on-table', 'teddy-on-bed', 'cat-on-chair', 'cat-under-table', 'ball-under-bed', 'teddy-under-chair'];
       return Array.from({ length: 4000 }, () => { const [t, p, r] = PICS[Math.floor(rng() * PICS.length)].split('-'); const q = r === 'box' ? (p === 'in' ? 'on' : 'in') : p === 'on' ? 'under' : 'on'; const yes = rng() < 0.5;
-        return { prompt: `Is the ${t} ${yes ? p : q} the ${r}?`, answer: yes ? 'Yes' : 'No', choices: ['Yes', 'No'] }; }); }, questionPlantAt: 0.75,
+        return { prompt: `Is the ${t} ${yes ? p : q} the ${r}?`, answer: yes ? 'Yes' : 'No', choices: ['Yes', 'No'] }; }); })(),
+      wordAsAtC37: (() => { const rng = L.makeRng(7); const W = { in: ['ball-in-box', 'teddy-in-box', 'cat-in-box'], on: ['ball-on-table', 'teddy-on-bed', 'cat-on-chair', 'teddy-on-box', 'ball-on-chair', 'cat-on-table', 'ball-on-box', 'cat-on-box'],
+        under: ['ball-under-table', 'cat-under-bed', 'teddy-under-chair', 'cat-under-table', 'ball-under-bed', 'teddy-under-table'] };
+        return Array.from({ length: 4000 }, () => { const p = ['in', 'on', 'under'][Math.floor(rng() * 3)]; const [t, , r] = W[p][Math.floor(rng() * W[p].length)].split('-'); return { prompt: `Where is the ${t}: in, on or under the ${r}?`, answer: p, choices: ['in', 'on', 'under'] }; }); })() }),
     // Round one's false texts: a tap kind's explanation naming the other place, the what kind's on and under swapped, and a reason after
     // the which-picture kind saying a toy under a thing is on top of it.
     truthPlants: (Q) => ({ tapOther: Q['p3-place-tap'].slice(0, 200).map((q) => ({ ...q, explain: /-in-|-on-box/.test(q.answer) && /box/.test(q.answer) ? oh1tSwap(q.explain, 'in', 'on') : oh1tSwap(q.explain, 'on', 'under') })),
       whatSwap: Q['p3-place-what'].slice(0, 200).map((q) => ({ ...q, explain: oh1tSwap(q.explain, 'on', 'under') })),
       twoUnderOn: Q['p3-place-two'].slice(0, 200).filter((q) => Object.values(q.whyNot).some((v) => / under the /.test(v.name) && /^is below the /.test(v.why))).map((q) => ({ ...q, whyNot: Object.fromEntries(Object.entries(q.whyNot).map(([c, v]) => [c, / under the /.test(v.name) ? { ...v, why: v.why.replace(/^is below the ([a-z]+)/, 'is on top of the $1') } : v])) })) }),
-    linePlants: (S) => [[S.find((l) => /^The ball rolls under the table\b/.test(l.say)).say, ['ball-on-table']]],
-    doseEcho: 1,
+    // and round two's (its should fix 5): a word given another word's meaning.
+    linePlants: (S) => [[S.find((l) => /^The ball rolls under the table\b/.test(l.say)).say, ['ball-on-table']], [S.find((l) => /^The ball rolls under the table\b/.test(l.say)).say.replace('Under means below it', 'Under means on top of it'), ['ball-under-table']]],
+    // In a triple dose 5.40 questions show a thing an earlier one showed (three toys at four things, fifteen questions); keys made each
+    // bank's own, 8.55.
+    doseEcho: 6,
     picturePlant: (Q) => Q['p3-place-what'].map((q) => ({ ...q, answer: q.choices.find((c) => c === `where:${/^([a-z]+)-on-/.exec(q.visual.show)[1]}`) || q.answer })), picturePlantAt: 0.9,
     quotes: ['V.B.4 (uses positional words including in, on, and under with support.)', 'P-MATH 10 (explores the positions of objects in space), whose 36 to 48 month progression reads "Begins to understand spatial vocabulary. With adult support, follows directions involving their own position in space, such as "Stand up and stretch your arms to the sky.""'],
-    kind: { 'p3-place-word': [/^Where is the [a-z]+: in, on or under the [a-z]+\?$/, /^(?:In|On|Under) the\b/], 'p3-place-tap': [/^Tap the picture where the [a-z]+ is (?:in|on|under) the [a-z]+\.$/, /^That [a-z]+ is (?:inside|on top of|below)\b/],
+    kind: { 'p3-place-word': [/^Where is the [a-z]+: (?:in the box or on it|on the (?:table|bed|chair) or under it)\?$/, /^(?:In|On|Under) the\b/], 'p3-place-tap': [/^Tap the picture where the [a-z]+ is (?:in|on|under) the [a-z]+\.$/, /^That [a-z]+ is (?:inside|on top of|below)\b/],
       'p3-place-what': [/^What is (?:on|under) the [a-z]+\?$/, /^The [a-z]+, (?:resting|below)\b/], 'p3-place-two': [/^We put the [a-z]+ (?:on|under) the [a-z]+\. Which picture shows it\?$/, /^The one where the [a-z]+ sits (?:on|under)\b/], 'p3-place-yesno': [/^Is the [a-z]+ (?:in|on|under) the [a-z]+\?$/, /^(?:Yes|No)\b/] },
-    nears: (nearOf) => ({ word: nearOf('p3-place-word', () => true, (q) => ({ ...q, prompt: q.prompt.replace(/the ([a-z]+)\?$/, (x, r) => (r === 'box' ? 'the table?' : 'the box?')) })), tap: nearOf('p3-place-tap', () => true, (q) => ({ ...q, prompt: q.prompt.replace(/the ([a-z]+)\.$/, 'the sofa.') })),
+    nears: (nearOf) => ({ word: nearOf('p3-place-word', () => true, (q) => ({ ...q, prompt: q.prompt.replace(/the ([a-z]+) or/, (x, r) => (r === 'box' ? 'the table or' : 'the box or')) })),
+      wordPlaces: nearOf('p3-place-word', (q) => q.answer === 'on' && /under it/.test(q.prompt), (q) => ({ ...q, prompt: q.prompt.replace(/: on the ([a-z]+) or under it\?$/, ': in the $1 or under it?') })), tap: nearOf('p3-place-tap', () => true, (q) => ({ ...q, prompt: q.prompt.replace(/the ([a-z]+)\.$/, 'the sofa.') })),
       what: nearOf('p3-place-what', () => true, (q) => ({ ...q, visual: { kind: 'where', show: 'ball-on-box' } })), two: nearOf('p3-place-two', () => true, (q) => ({ ...q, choices: q.choices.filter((c) => c !== q.answer) })),
       yesno: nearOf('p3-place-yesno', () => true, (q) => ({ ...q, prompt: q.prompt.replace(/^Is the [a-z]+/, 'Is the spoon') })) }) });
-  ok(`In, on and under holds its rules (pass OH, engineer E1): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice / the picture alone, of the bound) ${r.info.habits.join(', ')}; the words offered alone ${r.info.words.join(', ')} (its plant ${r.info.wordsPlant}); a yes or no by its question alone ${r.info.asked.join(', ')} (its plant ${r.info.askedPlant}); a yes or no's most telling word ${r.info.yesno}; every answer derived again with ${r.info.nears} near misses; every explanation and reason so of its picture (${r.info.truths} places read; planted ${r.info.truthPlants.join(', ')}) and no reason the answer; every kind modeled; ${r.info.lines} lines each saying its pictures' places and none they do not show; one thing shown twice in ${r.info.echo} (keys made each bank's own, ${r.info.echoPlant}); no left or right, behind only of a tree or a chair; the turns safe; every picture drawn and named at every place; the names, the painting and the page; the citations; its place (every part planted, caught)`,
+  ok(`In, on and under holds its rules (pass OH, engineer E1): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice / the picture alone, of the bound) ${r.info.habits.join(', ')}; the words offered alone ${r.info.words.join(', ')} (its plant ${r.info.wordsPlant}); each kind by its question alone ${r.info.asked.join(', ')} (planted ${r.info.askedPlant}); a yes or no's most telling word ${r.info.yesno}; every answer derived again with ${r.info.nears} near misses; every explanation and reason so of its picture (${r.info.truths} places read; planted ${r.info.truthPlants.join(', ')}) and no reason the answer; every kind modeled; ${r.info.lines} lines each saying its pictures' places and none they do not show, every sentence with a place word read (${r.info.linePlants} false lines planted); one thing shown twice in ${r.info.echo} (keys made each bank's own, ${r.info.echoPlant}; ${r.info.dosePlants}); every kind of key shared (${r.info.keysShared}); no left or right, behind only of a tree or a chair; the turns safe; every picture drawn and named at every place; the names, the painting and the page; the citations; its place (every part planted, caught)`,
     r.badNow.length === 0 && r.missed.length === 0, JSON.stringify({ bad: Object.fromEntries(r.badNow.map((k) => [k, r.bad[k]])), missed: r.missed }));
 })(); }
 { await (async () => { const r = await oh1tLesson({ mod: 'above-below-between', names: ['Makoa', 'Tsion'], paint: 'P243', page: 'D362', pin: ['first-steps-pk', 39], ynWord: ' between ',
-    // The picture alone reads 63 to 70 percent since the fix round's dealing (above and below two answers in three, a toy over another
-    // either one by the toy asked), 83.6 before it; its floor 0.75 until then.
-    byPicture: ['p4-spot-word'], byPictureAt: { 'p4-spot-word': 0.6 },
+    // The picture alone reads 64.8 to 69.9 percent (its groups, alone and in rounds as built) since the fix round's dealing (above and below two answers in three, a toy over another
+    // either one by the toy asked), 83.6 before it; its floor 0.75 until then. Its ceiling since round two's fix round (its consider):
+    // the picture alone must not tell the word, its plant a dealing whose layout tells it (above drawn at the left, below at the right,
+    // next to only of two toys side by side, between only of a row), which reads 99.7.
+    byPicture: ['p4-spot-word'], byPictureAt: { 'p4-spot-word': 0.6 }, byPictureCeil: { 'p4-spot-word': 0.75 },
+    byPicturePlant: () => { const rng = L.makeRng(11); const T = ['ball', 'teddy', 'block', 'cup']; return Array.from({ length: 4000 }, () => { const [a, b, c] = [...T].sort(() => rng() - 0.5); const third = rng() < 0.5 ? 'next to' : 'between'; const offered = ['above', 'below', third]; const w = offered[Math.floor(rng() * 3)];
+      const show = w === 'above' ? `shelf-${a}.x.x-${b}.x.x` : w === 'below' ? `shelf-x.x.${b}-x.x.${a}` : w === 'next to' ? `shelf-x.x.x-${a}.${b}.x` : `shelf-x.x.x-${b}.${a}.${c}`; return { prompt: `Where is the ${a}?`, answer: w, choices: offered, visual: { kind: 'where', show } }; }); },
     // The where-is-it kind as first built (pass OH): each word the answer a quarter of the time and one of the four left off, so the words
     // offered told the answer 66.5 percent of the time (round one's Fable read, its should fix 1).
     wordsPlant: () => { const rng = L.makeRng(7); const W = ['above', 'below', 'next to', 'between']; const LEAVE = { above: ['below', 'below', 'between'], below: ['above', 'above', 'between'], 'next to': ['above', 'below', 'between'], between: ['next to'] };
       return Array.from({ length: 4000 }, () => { const w = W[Math.floor(rng() * 4)]; const leave = LEAVE[w][Math.floor(rng() * LEAVE[w].length)]; return { prompt: 'Where is the ball?', answer: w, choices: W.filter((x) => x !== leave) }; }); }, wordsPlantAt: 0.6,
     // Round one's false text: a Yes explanation saying below for above.
-    truthPlants: (Q) => ({ yesnoAboveBelow: Q['p4-spot-yesno'].slice(0, 400).filter((q) => / above /.test(q.explain)).map((q) => ({ ...q, explain: q.explain.replace(/ above /, ' below ') })) }),
-    linePlants: (S) => [[S.find((l) => /^Where is the cup\? Below the block!/.test(l.say)).say, ['shelf-x.x.cup-x.x.block']]],
-    doseEcho: 0.6, roundEcho: 0.05,
+    // Round two's (its should fix 4): a meaning said after a place that is another word's ("Above. The cup is above the teddy, lower
+    // down."), and above's meaning changed to far away wherever a bank says it.
+    truthPlants: (Q) => ({ yesnoAboveBelow: Q['p4-spot-yesno'].slice(0, 400).filter((q) => / above /.test(q.explain)).map((q) => ({ ...q, explain: q.explain.replace(/ above /, ' below ') })),
+      tailSwap: Q['p4-spot-word'].slice(0, 400).filter((q) => /, higher up\.$/.test(q.explain)).map((q) => ({ ...q, explain: q.explain.replace(/, higher up\.$/, ', lower down.') })),
+      farAway: Q['p4-spot-word'].slice(0, 400).filter((q) => /higher up/.test(JSON.stringify([q.explain, q.whyNot]))).map((q) => ({ ...q, explain: q.explain.replace(/higher up/g, 'far away'), whyNot: Object.fromEntries(Object.entries(q.whyNot).map(([c, v]) => [c, { ...v, why: v.why.replace(/higher up/g, 'far away') }])) })) }),
+    // and round two's (its should fix 5): a thing said again as it, at a place it is not, and two things a yes or no named said again as
+    // them, the wrong one between.
+    linePlants: (S) => { const at = (re) => S.find((l) => re.test(l.say)); const five = at(/^Tsion puts the teddy between/); const ten = at(/^Is the ball between the block and the teddy\?/);
+      return [[at(/^Where is the cup\? Below the block!/).say, ['shelf-x.x.cup-x.x.block']], [five.say.replace('and it is next to the cup too!', 'and it is above the cup too!'), [five.show.show]], [ten.say.replace('No, the block is between them.', 'No, the ball is between them.'), [ten.show.show]]]; },
+    // The where-is-it kind after a question that showed its fact, the one-way price: 16.8 percent of first and later rounds (round two's
+    // Fable read: 17.4), every other round with nothing shown twice; in a dose 1.89 questions showing a thing shown before (keys made
+    // each bank's own, 7.26). Its toy keyed beside its picture since round two's fix round, so Where is the cup? comes at most three
+    // times in a dose (five or more in 9.7 percent before; its plant the bank keyed as before).
+    doseEcho: 2.5, oneWay: ['p4-spot-word'], onePrice: 0.2, privatePlant: 'p4-spot-what',
+    promptPlant: { 'p4-spot-word': (gen) => (rng) => { const q = gen(rng); return { ...q, aboutWords: q.aboutWords.filter((k) => !/^spot /.test(k)) }; } },
     picturePlant: (Q) => Q['p4-spot-what'].map((q) => ({ ...q, answer: q.choices[0] })).map((q) => ({ ...q, visual: { kind: 'where', show: q.answer } })), picturePlantAt: 0.9,
     quotes: ['V.B.4 (uses positional words including first, last, above, below, front, behind, next to, and between.)', 'P-MATH 10 (explores the positions of objects in space), whose 48 to 60 month progression reads "Increasingly understands spatial vocabulary. Follows directions involving their own position in space, such as "Move to the front of the line.""'],
     endsModel: true,
@@ -24288,7 +24422,7 @@ const oh1tLesson = async (cfg) => {
     nears: (nearOf) => ({ word: nearOf('p4-spot-word', () => true, (q) => ({ ...q, prompt: 'Where is the spoon?' })), tap: nearOf('p4-spot-tap', () => true, (q) => ({ ...q, choices: q.choices.map(() => q.answer) })),
       what: nearOf('p4-spot-what', () => true, (q) => ({ ...q, visual: { kind: 'where', show: 'shelf-x.x.x-x.x.x' } })), two: nearOf('p4-spot-two', () => true, (q) => ({ ...q, choices: q.choices.filter((c) => c !== q.answer) })),
       yesno: nearOf('p4-spot-yesno', () => true, (q) => ({ ...q, prompt: q.prompt.replace(/^Is the [a-z]+/, 'Is the spoon') })) }) });
-  ok(`Above, below, next to and between holds its rules (pass OH, engineer E1): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice / the picture alone, of the bound) ${r.info.habits.join(', ')}; the words offered alone ${r.info.words.join(', ')} (its plant ${r.info.wordsPlant}); a yes or no by its question alone ${r.info.asked.join(', ')} (its plant ${r.info.askedPlant}); a yes or no's most telling word ${r.info.yesno}; every answer derived again with ${r.info.nears} near misses; every explanation and reason so of its picture (${r.info.truths} places read; planted ${r.info.truthPlants.join(', ')}) and no reason the answer; every kind modeled, next to asked of a row\'s two ends too; ${r.info.lines} lines each saying its pictures' places and none they do not show; one thing shown twice in ${r.info.echo} (keys made each bank's own, ${r.info.echoPlant}); no left or right, behind only of a tree or a chair; the turns safe; every picture drawn and named at every place; the names, the painting and the page; the citations; its place (every part planted, caught)`,
+  ok(`Above, below, next to and between holds its rules (pass OH, engineer E1): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice / the picture alone, of the bound) ${r.info.habits.join(', ')} (the picture alone's ceiling planted with a dealing whose layout tells the word, ${r.info.byPicturePlant}); the words offered alone ${r.info.words.join(', ')} (its plant ${r.info.wordsPlant}); each kind by its question alone ${r.info.asked.join(', ')} (planted ${r.info.askedPlant}); a yes or no's most telling word ${r.info.yesno}; every answer derived again with ${r.info.nears} near misses; every explanation and reason so of its picture (${r.info.truths} places read; planted ${r.info.truthPlants.join(', ')}) and no reason the answer; every kind modeled, next to asked of a row\'s two ends too; ${r.info.lines} lines each saying its pictures' places and none they do not show, every sentence with a place word read (${r.info.linePlants} false lines planted); one thing shown twice in ${r.info.echo} (keys made each bank's own, ${r.info.echoPlant}; ${r.info.dosePlants}); every kind of key shared (${r.info.keysShared}); no left or right, behind only of a tree or a chair; the turns safe; every picture drawn and named at every place; the names, the painting and the page; the citations; its place (every part planted, caught)`,
     r.badNow.length === 0 && r.missed.length === 0, JSON.stringify({ bad: Object.fromEntries(r.badNow.map((k) => [k, r.bad[k]])), missed: r.missed }));
 })(); }
 { await (async () => { const r = await oh1tLesson({ mod: 'first-and-last', names: ['Mansur', 'Tekla'], paint: 'P244', page: 'D363', pin: ['first-steps-pk', 40], ynWord: ' first ',
@@ -24297,8 +24431,16 @@ const oh1tLesson = async (cfg) => {
     truthPlants: (Q) => ({ treeSwap: Q['p4-line-where'].slice(0, 200).map((q) => ({ ...q, explain: q.explain.replace(/We see all of the ([a-z]+), and it hides part of the tree\.|The tree hides part of the ([a-z]+)\./, (x, a, b) => (a ? `The tree hides part of the ${a}.` : `We see all of the ${b}, and it hides part of the tree.`)) })),
       whoFirstLast: Q['p4-line-who'].slice(0, 200).filter((q) => Object.values(q.whyNot).some((v) => v.why === 'is first, at the front of the line.')).map((q) => ({ ...q, whyNot: Object.fromEntries(Object.entries(q.whyNot).map(([c, v]) => [c, { ...v, why: v.why.replace('is first, at the front of the line.', 'is last, at the end of the line.') }])) })) }),
     // Round one's false lines: the sheep said first of a line whose sheep is last, and behind said of a sheep in front of the tree.
-    linePlants: (S) => [[S.find((l) => /^This line walks the other way\b/.test(l.say)).say, ['line-l-pig-dog-sheep']], [S.find((l) => /^Where is the sheep\? Behind the tree!/.test(l.say)).say, ['sheep-front-tree']]],
-    doseEcho: 0.02,
+    // And round two's (its should fix 5): the far side of the tree said of the dog in front of it, closer to us.
+    linePlants: (S) => { const five = S.find((l) => /^Now the dog stands in front of the tree\./.test(l.say));
+      return [[S.find((l) => /^This line walks the other way\b/.test(l.say)).say, ['line-l-pig-dog-sheep']], [S.find((l) => /^Where is the sheep\? Behind the tree!/.test(l.say)).say, ['sheep-front-tree']], [five.say.replace('It is on our side of the tree', 'It is on the far side of the tree'), ['dog-front-tree']]]; },
+    // The tree's kinds keyed by animal and place since round two's fix round (its should fix 2), so one animal by the tree comes in two
+    // questions of 7.0 and 9.2 percent of first and later rounds, the price (this test reads an animal by the tree as one thing, either
+    // way); in a dose 1.77 questions showing a thing shown before (keys made each bank's own, 4.55). The who kind keyed by its word beside
+    // its line, so Who is first in line? comes at most three times in a dose (five or more in 90.6 percent before; its plant the bank
+    // keyed as before).
+    doseEcho: 2.5, roundEcho: 0.12,
+    promptPlant: { 'p4-line-who': (gen) => (rng) => { const q = gen(rng); return { ...q, aboutWords: q.aboutWords.filter((k) => !/^who /.test(k)) }; } },
     // The who bank as first built (first or last asked alone): either end of a line right half the time to a child who saw only the line.
     picturePlant: (Q) => Q['p4-line-who'].filter((q) => !/middle/.test(q.prompt)), picturePlantAt: 0.45,
     quotes: ['V.B.4 (uses positional words including first, last, above, below, front, behind, next to, and between.)', 'P-MATH 10 (explores the positions of objects in space), whose 48 to 60 month progression reads "Increasingly understands spatial vocabulary. Follows directions involving their own position in space, such as "Move to the front of the line.""'],
@@ -24307,7 +24449,7 @@ const oh1tLesson = async (cfg) => {
     nears: (nearOf) => ({ who: nearOf('p4-line-who', () => true, (q) => ({ ...q, prompt: 'Who is second in line?' })), word: nearOf('p4-line-word', () => true, (q) => ({ ...q, prompt: q.prompt.replace(/the [a-z]+ in/, 'the cow in') })),
       where: nearOf('p4-line-where', () => true, (q) => ({ ...q, visual: { kind: 'where', show: 'line-r-duck-dog-pig' } })), tap: nearOf('p4-line-tap', () => true, (q) => ({ ...q, choices: q.choices.map(() => q.answer) })),
       yesno: nearOf('p4-line-yesno', (q) => /in line/.test(q.prompt), (q) => ({ ...q, visual: { kind: 'where', show: 'dog-front-tree' } })) }) });
-  ok(`First, last, in front and behind holds its rules (pass OH, engineer E1): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice / the picture alone, of the bound) ${r.info.habits.join(', ')}; the words offered alone ${r.info.words.join(', ')} (its plant ${r.info.wordsPlant}); a yes or no by its question alone ${r.info.asked.join(', ')} (its plant ${r.info.askedPlant}); a yes or no's most telling word ${r.info.yesno}; every answer derived again with ${r.info.nears} near misses; every explanation and reason so of its picture (${r.info.truths} places read; planted ${r.info.truthPlants.join(', ')}) and no reason the answer; every kind modeled; ${r.info.lines} lines each saying its pictures' places and none they do not show; one thing shown twice in ${r.info.echo} (keys made each bank's own, ${r.info.echoPlant}); no left or right, behind only of a tree or a chair; the turns safe; every picture drawn and named at every place; the names, the painting and the page; the citations; its place (every part planted, caught)`,
+  ok(`First, last, in front and behind holds its rules (pass OH, engineer E1): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice / the picture alone, of the bound) ${r.info.habits.join(', ')}; the words offered alone ${r.info.words.join(', ')} (its plant ${r.info.wordsPlant}); each kind by its question alone ${r.info.asked.join(', ')} (planted ${r.info.askedPlant}); a yes or no's most telling word ${r.info.yesno}; every answer derived again with ${r.info.nears} near misses; every explanation and reason so of its picture (${r.info.truths} places read; planted ${r.info.truthPlants.join(', ')}) and no reason the answer; every kind modeled; ${r.info.lines} lines each saying its pictures' places and none they do not show, every sentence with a place word read (${r.info.linePlants} false lines planted); one thing shown twice in ${r.info.echo} (keys made each bank's own, ${r.info.echoPlant}; ${r.info.dosePlants}); every kind of key shared (${r.info.keysShared}); no left or right, behind only of a tree or a chair; the turns safe; every picture drawn and named at every place; the names, the painting and the page; the citations; its place (every part planted, caught)`,
     r.badNow.length === 0 && r.missed.length === 0, JSON.stringify({ bad: Object.fromEntries(r.badNow.map((k) => [k, r.bad[k]])), missed: r.missed }));
 })(); }
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;

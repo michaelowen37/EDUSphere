@@ -22767,14 +22767,14 @@ function PREK3_MODULES() {
                     'Try it with a grown-up near, with a soft toy, a box and a chair. Say where the toy is each time.'],
                 keyIdea: 'In, on and under tell where a thing is.',
                 example: { kind: 'where', show: 'ball-in-box', caption: 'The ball is in the box.' },
-                pictures: [{ serial: 'P242', alt: 'Two small children tidying a classroom play corner, a girl with long wavy dark brown hair and deep brown skin in a coral pinafore setting a brown teddy bear on a little doll bed, and a boy with straight brown hair in a bowl cut and light tan skin in a forest-green hooded sweatshirt dropping a big red ball into an open cardboard toy box, and their teacher kneeling beside them, a man with wavy chestnut hair to his collar, a clean-shaven face and fair skin in a plum cardigan, all three smiling', step: 0 }],
+                pictures: [{ serial: 'P242', alt: 'Two small children tidying a classroom play corner, a girl with black hair in a side part held with two white barrettes and deep brown skin in a sky-blue pinafore setting a brown teddy bear on a little doll bed, and a boy with thick dark-brown hair combed back and light tan skin in a cranberry-red hooded sweatshirt dropping a big red ball into an open cardboard toy box, and their teacher kneeling beside them, a man with wavy chestnut hair to his collar, a clean-shaven face and fair skin in a plum cardigan, all three smiling', step: 0 }],
                 script: [
                     { say: 'Mbali and Tenzin tidy up the toys with their teacher. Tenzin puts the ball in the toy box. In means inside it!', show: { kind: 'where', show: 'ball-in-box' } },
                     { say: 'The cat hops in the box too, inside it, and peeks out. A spoon goes in a cup, inside it.', show: { kind: 'pair', a: { kind: 'where', show: 'cat-in-box' }, b: { kind: 'where', show: 'spoon-in-cup' } } },
                     { say: 'Mbali puts the teddy on the bed. On means on top of it, resting on it.', show: { kind: 'where', show: 'teddy-on-bed' } },
                     { say: 'When the box is open, the teddy can go in the box. When the box is shut, the teddy sits on the box, on top of it, not in it.', show: { kind: 'pair', a: { kind: 'where', show: 'teddy-in-box' }, b: { kind: 'where', show: 'teddy-on-box' } } },
                     { say: 'The ball rolls under the table. Under means below it, and the table is over the ball.', show: { kind: 'where', show: 'ball-under-table' } },
-                    { say: 'Where is the cat: in, on or under the chair? Under the chair! The chair is over the cat. Now where is the cat: in, on or under the chair? On the chair! It hopped up, so the cat is on top of it.', show: { kind: 'pair', a: { kind: 'where', show: 'cat-under-chair' }, b: { kind: 'where', show: 'cat-on-chair' } } },
+                    { say: 'Where is the cat: on the chair or under it? Under the chair! The chair is over the cat. Now where is the cat: on the chair or under it? On the chair! It hopped up, so the cat is on top of it.', show: { kind: 'pair', a: { kind: 'where', show: 'cat-under-chair' }, b: { kind: 'where', show: 'cat-on-chair' } } },
                     { say: 'Tap the picture where the teddy is under the bed. That teddy is below the bed, and the bed is over it. In the other picture, the teddy is on the bed, resting on top of it, all cozy.', show: { kind: 'pair', a: { kind: 'where', show: 'teddy-under-bed' }, b: { kind: 'where', show: 'teddy-on-bed' } } },
                     { say: 'What is on the table? The ball, resting on top of it! And what is under the table? The cat! It is below the table, and the table is over it.', show: { kind: 'where', show: 'ball-on-table-cat-under' } },
                     { say: 'We put the teddy under the chair. Which picture shows it? The one where the teddy sits under the chair, below it! The other teddy is under the bed, not the chair.', show: { kind: 'pair', a: { kind: 'where', show: 'teddy-under-chair' }, b: { kind: 'where', show: 'teddy-under-bed' } } },
@@ -25548,7 +25548,7 @@ function PREK_MODULES() {
                     'Try it with your grown-up, with a few toys on a low shelf you can reach without climbing.'],
                 keyIdea: 'Above, below, next to and between tell where a thing is.',
                 example: { kind: 'where', show: 'shelf-x.teddy.x-x.ball.x', caption: 'The teddy is above the ball.' },
-                pictures: [{ serial: 'P243', alt: 'Two small children at a low wooden toy shelf with two shelves, a boy with dark brown hair in a short ponytail and medium brown skin in a sky-blue polo shirt setting a brown teddy bear on the top shelf, and a girl with black hair in two plaits tied with yellow ribbons and dark brown skin in a cherry-red jumper setting a big red ball on the bottom shelf, just under the teddy, and their teacher crouching beside them, a woman with long straight auburn hair and freckled fair skin in a sage-green blouse, all three smiling', step: 0 }],
+                pictures: [{ serial: 'P243', alt: 'Two small children at a low wooden toy shelf with two shelves, a boy with dark brown hair in a short ponytail, round red glasses and medium brown skin in a sky-blue polo shirt setting a brown teddy bear on the top shelf, and a girl with black hair in two plaits tied with yellow ribbons and dark brown skin in a cherry-red jumper setting a big red ball on the bottom shelf, just under the teddy, and their teacher crouching beside them, a woman with dark brown hair pinned up in a French twist and light tan skin in a sage-green blouse, all three smiling', step: 0 }],
                 script: [
                     { say: 'Makoa and Tsion put the toys away on the shelf with their teacher. Makoa puts the teddy on the top shelf, and Tsion puts the ball on the bottom shelf.', show: { kind: 'where', show: 'shelf-x.teddy.x-x.ball.x' } },
                     { say: 'The teddy is above the ball. Above means higher up, over the top of it. Now look at the ball, down on the bottom shelf. The ball is below the teddy, and below means lower down, under it.', show: { kind: 'where', show: 'shelf-x.teddy.x-x.ball.x' } },
@@ -25578,7 +25578,7 @@ function PREK_MODULES() {
             tagline: 'Who is first in line?',
             lesson: {
                 paragraphs: ['First, last, in front of and behind tell where a thing is. In a line, the first one is at the front of the line, where the line is going. The last one is at the end of the line.',
-                    'In front of a tree means closer to us, so we see all of the animal, and it hides part of the tree. Behind the tree means at the back of it, so the tree hides part of the animal.',
+                    'In front of a tree means on our side of it, closer to us, so we see all of the animal, and it hides part of the tree. Behind a tree means on the far side of it, so the tree hides part of the animal.',
                     'Try it with your grown-up and your friends. Stand in a line, and say who is first and who is last.'],
                 keyIdea: 'First, last, in front of and behind tell where a thing is.',
                 example: { kind: 'where', show: 'line-r-duck-dog-pig', caption: 'The duck is first, and the pig is last.' },
@@ -25598,7 +25598,7 @@ function PREK_MODULES() {
                     { say: 'First, last, in front of and behind tell where a thing is. The duck is first in line, the pig is in the middle, and the sheep is last.', show: { kind: 'where', show: 'line-r-duck-pig-sheep' } },
                 ],
             },
-            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.4 (uses positional words including first, last, above, below, front, behind, next to, and between.), in part, since the lesson teaches four of its words, first meaning at the front of a line, where the line is going, last meaning at the end of the line, front taught as in front of, meaning closer to us, so we see all of a thing and it hides part of what is behind it, and behind meaning at the back of a thing, so that thing hides part of it, with a line of animals walking to a pond and an animal by a tree, and asks the child who is first, last or in the middle of a line, where an animal is in the line, where an animal is by a tree, which picture shows an animal in front of a tree or behind it, and yes or no about where an animal is, with a turn of the child\'s own to stand in a line and say who is first and who is last, and to stand in front of a chair and behind it, while above, below, next to and between are taught in Above, below, next to and between, and the child\'s own use of the words in talk is the child\'s own, which the app cannot hear, and Head Start ELOF Goal P-MATH 10 (explores the positions of objects in space), whose 48 to 60 month progression reads "Increasingly understands spatial vocabulary. Follows directions involving their own position in space, such as "Move to the front of the line."", in part, since the lesson teaches the spatial words first, last, in front of and behind for where things are, with a turn that asks the child to stand in a line and to stand in front of a chair and behind it, while the child\'s own following of directions about their own position is the child\'s own, which the app cannot see.'],
+            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.4 (uses positional words including first, last, above, below, front, behind, next to, and between.), in part, since the lesson teaches four of its words, first meaning at the front of a line, where the line is going, last meaning at the end of the line, front taught as in front of a tree, meaning on our side of the tree, closer to us, so we see all of the animal and it hides part of the tree, and behind taught as behind a tree, meaning on the far side of the tree, so the tree hides part of the animal, with a line of animals walking to a pond and an animal by a tree, and asks the child who is first, last or in the middle of a line, where an animal is in the line, where an animal is by a tree, which picture shows an animal in front of a tree or behind it, and yes or no about where an animal is, with a turn of the child\'s own to stand in a line and say who is first and who is last, and to stand in front of a chair and behind it, while above, below, next to and between are taught in Above, below, next to and between, and the child\'s own use of the words in talk is the child\'s own, which the app cannot hear, and Head Start ELOF Goal P-MATH 10 (explores the positions of objects in space), whose 48 to 60 month progression reads "Increasingly understands spatial vocabulary. Follows directions involving their own position in space, such as "Move to the front of the line."", in part, since the lesson teaches the spatial words first, last, in front of and behind for where things are, with a turn that asks the child to stand in a line and to stand in front of a chair and behind it, while the child\'s own following of directions about their own position is the child\'s own, which the app cannot see.'],
             generators: ['p4-line-who', 'p4-line-word', 'p4-line-where', 'p4-line-tap', 'p4-line-yesno'],
         },
         {
@@ -54801,7 +54801,7 @@ const oh1Facts = (show) => {
     if (sc.type === 'two')
         return [`${sc.top} ${sc.ref}`, `${sc.low} ${sc.ref}`];
     if (sc.type === 'tree')
-        return [`${sc.thing} tree`];
+        return [`${sc.thing} ${sc.pos} tree`];
     if (sc.type === 'line')
         return [`line ${sc.order.join(' ')}`];
     if (sc.type !== 'shelf')
@@ -54843,16 +54843,16 @@ const OH1_NOT = { in: 'inside', on: 'on top of', under: 'below' };
 const oh1Cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
 const oh1At3 = (t, p, r) => (p === 'in' ? `The ${t} is in the ${r}, inside it.` : p === 'on' ? `The ${t} is on the ${r}, on top of it.` : `The ${t} is under the ${r}, below it. The ${r} is over the ${t}.`);
 const OH1_PAIR3 = (r) => (r === 'box' ? ['in', 'on'] : ['on', 'under']);
-const OH1_WORD3 = { in: ['ball-in-box', 'teddy-in-box', 'cat-in-box'], on: ['ball-on-table', 'teddy-on-bed', 'cat-on-chair', 'teddy-on-box', 'ball-on-chair', 'cat-on-table', 'ball-on-box', 'cat-on-box'],
-    under: ['ball-under-table', 'cat-under-bed', 'teddy-under-chair', 'cat-under-table', 'ball-under-bed', 'teddy-under-table'] };
 function oh1Word3(rng) {
-    const p = pick(rng, ['in', 'on', 'under']);
-    const body = pick(rng, OH1_WORD3[p]);
-    const { thing: t, ref: r } = oh1Scene(body);
-    const others = ['in', 'on', 'under'].filter((w) => w !== p);
-    return { type: 'choice', story: null, prompt: `Where is the ${t}: in, on or under the ${r}?`, choices: shuffle(rng, ['in', 'on', 'under']), answer: p, aboutWords: oh1About(body),
+    const r = rng() < 2 / 3 ? 'box' : pick(rng, ['table', 'bed', 'chair']);
+    const t = pick(rng, OH1_TOYS3);
+    const [a, b] = OH1_PAIR3(r);
+    const p = pick(rng, [a, b]);
+    const o = p === a ? b : a;
+    const body = `${t}-${p}-${r}`;
+    return { type: 'choice', story: null, prompt: `Where is the ${t}: ${a} the ${r} or ${b} it?`, choices: shuffle(rng, [a, b]), answer: p, aboutWords: oh1About(body),
         explain: `${oh1Cap(p)}. ${oh1At3(t, p, r)}`, visual: { kind: 'where', show: body }, explainVisual: null,
-        whyNot: Object.fromEntries(others.map((w) => [w, { name: oh1Cap(w), why: w === 'in' && !['box', 'cup'].includes(r) ? `means ${OH1_MEANS[w]}, and the ${t} is not inside anything.` : `means ${OH1_MEANS[w]}, and the ${t} is not ${OH1_NOT[w]} the ${r}.` }])), alsoRight: [] };
+        whyNot: { [o]: { name: oh1Cap(o), why: `means ${OH1_MEANS[o]}, and the ${t} is not ${OH1_NOT[o]} the ${r}.` } }, alsoRight: [] };
 }
 function oh1Tap3(rng) {
     const r = pick(rng, OH1_REFS3);
@@ -54938,7 +54938,7 @@ function oh1Word4(rng) {
         ref = [a, c];
     }
     const whyOf = (x) => (x === 'between' ? `means ${OH1_MEANS[x]}, and the ${t} is not between two toys.` : `means ${OH1_MEANS[x]}, and the ${t} is not ${x} another toy.`);
-    return { type: 'choice', story: null, prompt: `Where is the ${t}?`, choices: shuffle(rng, offered), answer: w, aboutWords: [`word ${body}`], saysFirstOf: oh1About(body),
+    return { type: 'choice', story: null, prompt: `Where is the ${t}?`, choices: shuffle(rng, offered), answer: w, aboutWords: [`word ${body}`, `spot ${t}`], saysFirstOf: oh1About(body),
         explain: `${oh1Cap(w)}. ${oh1At4(t, w, ref)}`, visual: { kind: 'where', show: body }, explainVisual: null,
         whyNot: Object.fromEntries(offered.filter((x) => x !== w).map((x) => [x, { name: oh1Cap(x), why: whyOf(x) }])), alsoRight: [] };
 }
@@ -55042,7 +55042,7 @@ function oh1Who(rng) {
     const at = { first: 0, middle: 1, last: 2 };
     const ans = l.order[at[w]];
     const placeOf = (a) => ['first', 'middle', 'last'][l.order.indexOf(a)];
-    return { type: 'choice', story: null, prompt: w === 'middle' ? 'Who is in the middle of the line?' : `Who is ${w} in line?`, choices: shuffle(rng, l.order.map((a) => `where:${a}`)), answer: `where:${ans}`, aboutWords: oh1About(oh1LineTok(l)),
+    return { type: 'choice', story: null, prompt: w === 'middle' ? 'Who is in the middle of the line?' : `Who is ${w} in line?`, choices: shuffle(rng, l.order.map((a) => `where:${a}`)), answer: `where:${ans}`, aboutWords: [...oh1About(oh1LineTok(l)), `who ${w}`],
         explain: `The ${ans}. The ${ans} is ${OH1_ENDS[w]}.`, visual: { kind: 'where', show: oh1LineTok(l) }, explainVisual: null,
         whyNot: Object.fromEntries(l.order.filter((a) => a !== ans).map((a) => [`where:${a}`, { name: `The ${a}`, why: `is ${OH1_ENDS[placeOf(a)]}.` }])), alsoRight: [] };
 }
@@ -55051,7 +55051,7 @@ function oh1LineWord(rng) {
     const w = pick(rng, ['first', 'last']);
     const t = w === 'first' ? l.order[0] : l.order[2];
     const o = w === 'first' ? 'last' : 'first';
-    return { type: 'choice', story: null, prompt: `Where is the ${t} in the line?`, choices: shuffle(rng, ['first', 'last']), answer: w, aboutWords: oh1About(oh1LineTok(l)),
+    return { type: 'choice', story: null, prompt: `Where is the ${t} in the line?`, choices: shuffle(rng, ['first', 'last']), answer: w, aboutWords: [...oh1About(oh1LineTok(l)), `end ${t}`],
         explain: `${oh1Cap(w)}. The ${t} is ${OH1_ENDS[w].replace(/^[a-z]+, /, '')}.`, visual: { kind: 'where', show: oh1LineTok(l) }, explainVisual: null,
         whyNot: { [o]: { name: oh1Cap(o), why: `means ${OH1_ENDS[o].replace(/^[a-z]+, /, '')}, and the ${t} is not there.` } }, alsoRight: [] };
 }
@@ -69476,7 +69476,7 @@ const WONDER = [
             { voice: 'A scientist says', says: 'I looked between my knees and let go of my bear. He dropped to the same old floor. Technically, only I had turned over.' },
             { voice: 'An artist says', says: 'From down there, Mom\'s smile looked like a frown! I stood up. There was her smile! I think smiles have a right way up.' },
             { voice: 'A grandparent of faith says', says: 'I asked Grandmother, is heaven under my feet now? She laughed. I believe God is above us, below us and next to us.' },
-            { voice: 'A skeptic says', says: 'I bent down by Grandpa and shut my eyes. My shirt slid to my chin, and my face got warm. Down was still down!' },
+            { voice: 'A skeptic says', says: 'Eyes shut, I bent over by Grandpa. My shirt slid down to my chin. Still, I knew which way was down!' },
         ],
         perspectives: [
             { voice: 'A scientist', says: 'I liked to bend down and look at our kitchen between my knees. The table hung from the floor, and the floor was up where the ceiling should have been. It looked as if the whole room had turned over. I wanted to know if it really had. So I thought of a test. If the room had turned over, a thing that I let go of ought to fall the new way, toward the ceiling. My dad was drying the dishes, and I told him to watch. I held my toy bear out, and I looked between my knees, and I let go. From where I was looking, the bear seemed to fall up! But he landed on the floor with a soft bump, right where things had always landed. I tried it four more times, and he landed on the same floor every time. Then I stood up straight and dropped him once more, and it was the same. Technically, the room had not turned over at all. The floor was still below me, and the ceiling was still above me. The only thing that had turned over was my head. My dad said that the bear had been very brave, and he handed me a dish towel.' },
@@ -69496,13 +69496,13 @@ const WONDER = [
         options: ['Yes', 'No', 'Not sure'],
         simple: [
             { voice: 'A scientist says', says: 'My wooden horse was first. I turned each animal around, right where it stood. Now the cow was first! Technically, nobody had changed places.' },
-            { voice: 'An artist says', says: 'I pressed my painted hand along a paper. First it came out dark, then pale. I think the row remembers, even turned around.' },
+            { voice: 'An artist says', says: 'I pressed my painted hand along a paper, dark, then pale. I think the dark one stays first, even turned around.' },
             { voice: 'A grandparent of faith says', says: 'Walking home, I was first in our line! Grandmother called each turn from behind me. I believe God leads me like that too.' },
             { voice: 'A skeptic says', says: 'I was last behind Grandpa, so I turned around alone. Was I first? No, I only faced the wrong way! Everyone has to turn.' },
         ],
         perspectives: [
             { voice: 'A scientist', says: 'I took my wooden animals down from their shelf and stood them in a line on the floor of my room, with their noses pointing at the door. The horse was first, at the front. Behind him came the pig, the sheep and the duck, and the cow was last, at the end. One day I wondered what made the horse first. Was it the horse, or was it the spot where he stood? I thought of a way to find out. I turned every animal around, right where it stood, so that all their noses pointed at the window. I did not slide one of them along the floor. Then I looked at my line. The cow was at the front now, with nobody ahead of her. The horse was at the end! He was on the very same spot as before, and he had gone from first to last. I turned them all back, and he was first again. Technically, first was not a place on my floor, and it was not the horse either. It was the end of the line that the noses pointed to. My dad came in to say good night. I asked him to mind the cow, since she had just been first for the first time.' },
-            { voice: 'An artist', says: 'My mom rolled a long paper out across the kitchen floor and poured blue paint in a dish. I pressed my hand in the paint one time. Then I pressed it on the paper, again and again, in a line all the way along. When I stood up to look, I had a row of blue hands. All their fingers pointed at the window, so they looked like a line of hands walking that way. The one at the back was dark and wet. The next was a little lighter. Each hand had less paint than the hand before it, and the one at the front was so pale that I could count its lines. My mom asked which hand was first. I pointed at the pale one, out in front, where the line was going. Then I stopped. It could not be first, since I had made it last! So I pretended that all my hands turned around to walk back to me. Now the dark one was in front, and it was still the first one I had made. I think there are two kinds of first. One kind is who is at the front, and that kind can change when a line turns around. The other kind is when a thing happened, and that kind stays put. My row of hands kept both kinds, and I could see which was which.' },
+            { voice: 'An artist', says: 'My mom rolled a long paper out across the kitchen floor and poured blue paint in a dish. I pressed my hand in the paint one time. Then I pressed it on the paper, again and again, in a line all the way along. When I stood up to look, I had a row of blue hands. All their fingers pointed at the window, so they looked like a line of hands walking that way. The one at the back was dark and wet. The next was a little lighter. Each hand had less paint than the hand before it, and the one at the front was so pale that I could count its lines. My mom asked which hand was first. I pointed at the pale one, out in front, where the line was going. Then I stopped to think. It could not be first, since I had made it last! So I pretended that all my hands turned around to walk back the other way, away from the window. Now the dark one was in front, and it was still the first one I had made. I think there are two kinds of first. One kind is who is at the front, and that kind can change when a line turns around. The other kind is when a thing happened, and that kind stays put. My row of hands kept both kinds, and I could see which was which.' },
             { voice: 'A grandparent of faith', says: 'The path from my grandmother\'s house to our church went through the meadow, and in summer the grass grew so tall beside it that we walked one behind another. My grandmother went first, with her hat on. My sister went next, close behind her. I came last, and all I had to do was follow the back of my sister\'s dress. After church we turned around to go home, and the line turned around with us. Now I was at the front, with my sister behind me and my grandmother behind her. Nobody was ahead of me. There was only grass, and a path that split in two a little way on. I stopped where I was. I had walked that way every Sunday, and I did not know it at all! I had only known my sister\'s dress. Then my grandmother called from the back of the line. Go on, she said, I can see you, and I will tell you the turns. So I led us home with her voice at my back. I believe I have been led that way ever since. I am often put at the front, where I cannot see anyone ahead of me. But when I listen, I am told the turns.' },
             { voice: 'A skeptic', says: 'My grandpa, my big brother and I walked out to the back fence one evening, one behind another on the narrow path. I was last, and I did not like last. I had heard that when a line turns around, the last one gets to be first. So I thought that I would turn around early and be first right away. I turned around all by myself. Was I first in line now? I looked, and nobody was coming along behind me. My grandpa and my brother were still walking toward the fence, and I was facing the house. I was not first in our line. I was not even in it! I was only a boy facing the wrong way. So I turned back and hurried to catch up. At the fence, my grandpa said that it was time to head in, and all three of us turned around together. Now I was at the front, and they both came along behind me. It had worked this time. Turning around had not made me first. All of us turning around had done it. I thought about my line of one on the way in. I could not decide if I had been first in it or last. Maybe I had been both.' },
         ],
@@ -90271,7 +90271,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-13 11:11 PM CST';
+const BUILD_STAMP = '2026-12-14 12:25 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -93357,12 +93357,12 @@ function WhereScene({ show, size = 110, tile = false, paper = false }) {
                     react_1.default.createElement("path", { d: "M92 51 L105 42 L108 53 L82 60 Z", fill: k.boxTop, ...st })),
                 spot: [61, 74], front: react_1.default.createElement("g", null,
                     react_1.default.createElement("path", { d: "M82 60 L92 51 L92 81 L82 89 Z", fill: k.boxDark, ...st }),
-                    react_1.default.createElement("rect", { x: "30", y: "60", width: "52", height: "29", fill: k.box, ...st }),
+                    react_1.default.createElement("rect", { "data-where-part": "box", x: "30", y: "60", width: "52", height: "29", fill: k.box, ...st }),
                     floor(90)) };
         if (ref === 'box')
             return { back: react_1.default.createElement("g", null,
                     react_1.default.createElement("path", { d: "M82 62 L92 54 L92 81 L82 89 Z", fill: k.boxDark, ...st }),
-                    react_1.default.createElement("rect", { x: "30", y: "62", width: "52", height: "27", fill: k.box, ...st }),
+                    react_1.default.createElement("rect", { "data-where-part": "box", x: "30", y: "62", width: "52", height: "27", fill: k.box, ...st }),
                     react_1.default.createElement("path", { d: "M30 62 L40 54 L92 54 L82 62 Z", fill: k.boxTop, ...st }),
                     react_1.default.createElement("path", { d: "M56 62 L66 54", stroke: e, strokeWidth: "2" }),
                     floor(90)), spot: [60, 59], front: null };
@@ -93371,14 +93371,14 @@ function WhereScene({ show, size = 110, tile = false, paper = false }) {
                     floor(90),
                     react_1.default.createElement("rect", { x: "28", y: "52", width: "7", height: "38", fill: k.wood, ...st }),
                     react_1.default.createElement("rect", { x: "85", y: "52", width: "7", height: "38", fill: k.wood, ...st }),
-                    react_1.default.createElement("rect", { x: "18", y: "45", width: "84", height: "8", rx: "2", fill: k.wood, ...st })),
+                    react_1.default.createElement("rect", { "data-where-part": "table", x: "18", y: "45", width: "84", height: "8", rx: "2", fill: k.wood, ...st })),
                 spot: pos === 'on' ? [60, 45] : [60, 90], front: null };
         if (ref === 'bed')
             return { back: react_1.default.createElement("g", null,
                     floor(90),
                     react_1.default.createElement("rect", { x: "12", y: "26", width: "10", height: "64", rx: "3", fill: k.wood, ...st }),
                     react_1.default.createElement("rect", { x: "100", y: "42", width: "9", height: "48", rx: "3", fill: k.wood, ...st }),
-                    react_1.default.createElement("rect", { x: "22", y: "46", width: "78", height: "12", rx: "3", fill: k.blanket, ...st }),
+                    react_1.default.createElement("rect", { "data-where-part": "bed", x: "22", y: "46", width: "78", height: "12", rx: "3", fill: k.blanket, ...st }),
                     react_1.default.createElement("ellipse", { cx: "34", cy: "42", rx: "10", ry: "5", fill: k.pillow, ...st })),
                 spot: pos === 'on' ? [68, 46] : [60, 90], front: null };
         return { back: react_1.default.createElement("g", null,
@@ -93386,7 +93386,7 @@ function WhereScene({ show, size = 110, tile = false, paper = false }) {
                 react_1.default.createElement("rect", { x: "32", y: "14", width: "7", height: "44", rx: "2", fill: k.wood, ...st }),
                 react_1.default.createElement("rect", { x: "34", y: "57", width: "6", height: "33", fill: k.wood, ...st }),
                 react_1.default.createElement("rect", { x: "80", y: "57", width: "6", height: "33", fill: k.wood, ...st }),
-                react_1.default.createElement("rect", { x: "30", y: "51", width: "58", height: "7", rx: "2", fill: k.wood, ...st })),
+                react_1.default.createElement("rect", { "data-where-part": "chair", x: "30", y: "51", width: "58", height: "7", rx: "2", fill: k.wood, ...st })),
             spot: pos === 'on' ? [64, 51] : [61, 90], front: null };
     };
     let body = null;

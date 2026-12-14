@@ -55073,7 +55073,7 @@ function oh1TreeTap(rng) {
     const wrong = `where:${t}-${o}-tree`;
     return { type: 'choice', story: null, prompt: `Tap the picture where the ${t} is ${OH1_TREE[p]}.`, choices: shuffle(rng, [answer, wrong]), answer, aboutWords: oh1About(answer, wrong),
         explain: `The ${t} ${OH1_TREE[p]}. ${oh1TreeSays(t, p)}`, visual: null, explainVisual: null,
-        whyNot: { [wrong]: { name: 'That picture', why: `shows the ${t} ${OH1_TREE[o]}, so ${o === 'front' ? `we see all of the ${t}` : `the tree hides part of the ${t}`}.` } }, alsoRight: [] };
+        whyNot: { [wrong]: { name: 'That picture', why: `shows the ${t} ${OH1_TREE[o]}, so ${o === 'front' ? 'we see all of the ' + t : 'the tree hides part of the ' + t}.` } }, alsoRight: [] };
 }
 function oh1YesNoLine(rng) {
     const yes = rng() < 0.5;
@@ -90271,7 +90271,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-14 01:52 AM CST';
+const BUILD_STAMP = '2026-12-14 02:25 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,

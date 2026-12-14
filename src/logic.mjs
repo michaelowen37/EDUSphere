@@ -41162,7 +41162,7 @@ function oh1TreeTap(rng) { const t = pick(rng, OH1_ANIMALS); const p = pick(rng,
   return { type: 'choice', story: null, prompt: `Tap the picture where the ${t} is ${OH1_TREE[p]}.`, choices: shuffle(rng, [answer, wrong]), answer, aboutWords: oh1About(answer, wrong),
     explain: `The ${t} ${OH1_TREE[p]}. ${oh1TreeSays(t, p)}`, visual: null, explainVisual: null,
     // The reason says what the tapped picture shows in words that read well aloud (round one's Fable read, pass OH, its consider 3).
-    whyNot: { [wrong]: { name: 'That picture', why: `shows the ${t} ${OH1_TREE[o]}, so ${o === 'front' ? `we see all of the ${t}` : `the tree hides part of the ${t}`}.` } }, alsoRight: [] }; }
+    whyNot: { [wrong]: { name: 'That picture', why: `shows the ${t} ${OH1_TREE[o]}, so ${o === 'front' ? 'we see all of the ' + t : 'the tree hides part of the ' + t}.` } }, alsoRight: [] }; }
 // Yes or no: a line asked who is first (Yes for the first animal, No for the last) or who is last (Yes for the last, No for the first),
 // and an animal by the tree asked both ways, so first, last, in front of and behind, and every animal, are each Yes as often as No.
 function oh1YesNoLine(rng) { const yes = rng() < 0.5; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';

@@ -15,6 +15,7 @@ The newest block is what educators see once, in a pop-up on the classroom page, 
 - Every picture shows the very thing the words say. When your child hears "The ball is under the table," the picture has the ball under the table, and the questions ask where a thing is, which picture shows it, or a yes or no about a picture. A wrong tap is told what the tapped word means, so the next try is a real try, not a guess.
 - Each lesson ends with something to do for real, with a grown-up near: putting a soft toy in, on and under things, holding a toy above the head and below the knees, standing between two friends, or standing in a line and saying who is first and who is last.
 - Each lesson comes with a short story, and three new Wonder questions ask things like whether your head is in your hat when your hat is on your head. There is no right answer, only good thinking.
+- One question in Build a shape is fairer now. When it asks what leaning a square's sides makes, the picture always shows the square you start with, so the picture never gives the answer away.
 
 ## December 9, 2026 (two new pre-K lessons about making shapes)
 

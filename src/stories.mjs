@@ -9218,6 +9218,74 @@ STORIES['copy-a-pattern'] = {
   ],
 };
 // End of pass OI (writer W).
+// Pass OJ (writer W): the short stories of the two pre-K lessons on how much a container holds (full, empty and not full yet at
+// pre-K 3; which of two containers holds more, found by pouring one into the other, at pre-K 4). In plain terms: each is a small
+// picture-book story a child hears after the lesson's first passed round, with one child, a problem the easy way cannot solve, a
+// grown-up right beside the child, and a closing line that says the lesson's idea. In Tap, tap, lift! a boy in his grandma's
+// sandbox turns over a bucket with one scoop of sand in it and gets a little heap where she got a tower; he looks inside before he
+// turns it over, says that it is not full yet, fills it to the top, and gets his tower, with the bucket empty again, since his sand
+// is all in the tower. The bucket is empty, not full yet, full and empty in that order, each said by the boy and each what its
+// picture shows; the narrator never says full or empty before he does, and never says how full his grandma's bucket was. In A lake
+// for Dad a girl's dad, hot from the garden, asks her to pick the cup that holds more water; she picks the tall thin one because it
+// is taller, thinks of pouring one into the other herself, and finds that the tall cup's water does not fill the short wide cup (so
+// the tall cup holds less), and that the wide cup's water spills over the tall cup (so the wide cup holds more). The pour decides
+// both times, never the height. Every amount a line names is the amount its picture shows. The sand is wet, since dry sand slides
+// into a pile and keeps no shape; the cups are clear plastic, never glass; the water stays on a tray on the kitchen table with her
+// dad beside her, and the sandbox is in a backyard with his grandma kneeling in it. Each child is a one-off of their story alone
+// (Edgar and Opal, names no early-years story uses), and no core cast appears. No story says left or right.
+STORIES['full-and-empty'] = {
+  about: 'a sand tower that comes out as a little heap, a look inside the bucket before it is turned over, and the scoops that fill it to the top',
+  more: [{ serial: 'S4423', after: 1, alt: 'The boy holding the blue bucket upside down over a little heap of sand, his grandma\'s sand tower beside it, his mouth open' }, { serial: 'S4424', after: 4, alt: 'The boy looking down into the blue bucket, a little sand way down at its bottom, his grandma beside him' }, { serial: 'S4425', after: 5, alt: 'The boy patting the sand flat at the top of the full blue bucket, his grandma smiling beside him' }, { serial: 'S4426', after: 6, alt: 'The boy holding up the blue bucket with nothing in it beside his own sand tower, as tall as the bucket, his grandma clapping' }],
+  title: 'Tap, tap, lift!', art: 'S4422', cast: [],
+  alt: 'A grandma lifting a blue bucket off a sand tower in a sandbox, a small boy in a sun hat watching with a big yellow scoop in his hand',
+  words: [
+    'Grandma packed the blue bucket with wet sand and turned it over in the sandbox. Tap, tap, lift! There stood a sand tower, round and tall and smooth.',
+    'My turn! said Edgar. He dropped in one scoop of sand and turned the bucket over. Tap, tap, lift! But no tower stood there, only a little heap.',
+    'Edgar peeked inside the bucket. Empty! he said. All my sand came out, so where is my tower?',
+    'Fill it again, said Grandma, and look inside before you turn it over. Edgar dropped in two scoops and looked.',
+    'Is it full? asked Grandma. No! said Edgar. The sand is way down at the bottom. It is not full yet!',
+    'So he scooped and scooped and patted the sand flat, until it came all the way up to the top. Now it is full! said Edgar. It cannot hold one more scoop!',
+    'Grandma helped him turn the heavy bucket over. Tap, tap, lift! A tower stood there, as tall as the bucket. Edgar looked inside again. Empty! he said. My sand is all in my tower!',
+    'Full means it holds all it can, and empty means nothing is in it.',
+  ],
+  audio: [
+    '[warmly] Grandma packed the blue bucket with wet sand and turned it over in the sandbox. [slowly] Tap, tap, lift! [cheerful] There stood a sand tower, round and tall and smooth.',
+    '[in a small, husky voice, eagerly] My turn! said Edgar. [calmly] He dropped in one scoop of sand and turned the bucket over. [slowly] Tap, tap, lift! [surprised] But no tower stood there, only a little heap.',
+    '[calmly] Edgar peeked inside the bucket. [in a small, husky voice, surprised] Empty! he said. [in a small, husky voice, puzzled] All my sand came out, so where is my tower?',
+    '[pause] [in a low, smiling voice, kindly] Fill it again, said Grandma, and look inside before you turn it over. [calmly] Edgar dropped in two scoops and looked.',
+    '[in a low, smiling voice, curious] Is it full? asked Grandma. [in a small, husky voice, brightly] No! said Edgar. The sand is way down at the bottom. It is not full yet!',
+    '[cheerful] So he scooped and scooped and patted the sand flat, until it came all the way up to the top. [in a small, husky voice, proudly] Now it is full! said Edgar. It cannot hold one more scoop!',
+    '[calmly] Grandma helped him turn the heavy bucket over. [slowly] Tap, tap, lift! [warmly] A tower stood there, as tall as the bucket. Edgar looked inside again. [in a small, husky voice, delighted] Empty! he said. My sand is all in my tower!',
+    '[slowly, warmly] Full means it holds all it can, and empty means nothing is in it.',
+  ],
+};
+STORIES['holds-more'] = {
+  about: 'a thirsty dad who wants the cup that holds more water, a tall thin cup that looks like the one, and what pouring one cup into the other shows',
+  more: [{ serial: 'S4428', after: 1, alt: 'The girl pointing at the tall thin cup on the table, the short wide cup beside it, both cups with nothing in them, her dad smiling' }, { serial: 'S4429', after: 3, alt: 'The girl pouring water from the tall cup into the wide cup with two hands over a tray, her dad beside her' }, { serial: 'S4430', after: 4, alt: 'The girl looking into the wide cup, its water well below the top, the tall cup with nothing in it beside it on the tray, her dad beside her' }, { serial: 'S4431', after: 5, alt: 'The tall cup full to the top with water spilled over into the tray around it, the girl holding the wide cup with some water still in it, her dad laughing' }],
+  title: 'A lake for Dad', art: 'S4427', cast: [],
+  alt: 'A dad sitting on a kitchen chair and wiping his forehead, a small girl beside a table with two cups on it, one tall and thin and one short and wide, both with nothing in them',
+  words: [
+    'Dad came in from the garden, hot and dusty. I could drink a lake! he said. Pick me the cup that holds more water, Opal.',
+    'Two cups stood on the table, one tall and thin, one short and wide. The tall one! said Opal. It is taller, so it holds more!',
+    'Are you sure? asked Dad. How could we find out which one holds more? Opal thought hard, and then she knew. We can pour one into the other! she said.',
+    'So Dad filled the tall cup to the top and set both cups on a tray. Opal poured slowly, with two hands. Glug, glug, glug.',
+    'Every drop went into the wide cup, and Opal looked inside. It is not full yet! she said. There is still room, so the tall cup holds less!',
+    'Then they tried the other way. Dad filled the wide cup to the top, and Opal poured it into the tall one, until water spilled over onto the tray.',
+    'It spilled over! said Opal. The wide cup holds more! Then Dad filled the wide cup again and drank his lake.',
+    'Taller does not always hold more, so pour one into the other to find out.',
+  ],
+  audio: [
+    '[warmly] Dad came in from the garden, hot and dusty. [in a big, tired voice, playfully] I could drink a lake! he said. Pick me the cup that holds more water, Opal.',
+    '[calmly] Two cups stood on the table, one tall and thin, one short and wide. [in a clear, quick voice, sure of herself] The tall one! said Opal. It is taller, so it holds more!',
+    '[in a big, tired voice, curious] Are you sure? asked Dad. How could we find out which one holds more? [pause] [thoughtful] Opal thought hard, and then she knew. [in a clear, quick voice, brightly] We can pour one into the other! she said.',
+    '[calmly] So Dad filled the tall cup to the top and set both cups on a tray. [slowly] Opal poured slowly, with two hands. Glug, glug, glug.',
+    '[calmly] Every drop went into the wide cup, and Opal looked inside. [in a clear, quick voice, surprised] It is not full yet! she said. There is still room, so the tall cup holds less!',
+    '[calmly] Then they tried the other way. [slowly] Dad filled the wide cup to the top, and Opal poured it into the tall one, until water spilled over onto the tray.',
+    '[in a clear, quick voice, delighted] It spilled over! said Opal. The wide cup holds more! [warmly] Then Dad filled the wide cup again and drank his lake.',
+    '[slowly, warmly] Taller does not always hold more, so pour one into the other to find out.',
+  ],
+};
+// End of pass OJ (writer W).
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

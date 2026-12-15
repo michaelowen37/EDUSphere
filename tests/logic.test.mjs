@@ -25360,10 +25360,12 @@ const oj1tLesson = async (cfg) => {
   // written into the screen code was held by nothing). One table in logic.mjs says how high each level of each container is drawn
   // (OJ1_DRAWN, read by oj1DrawnLevel), and the screen draws every level from it and writes none of its own (oj1Container, OJ1Fill and
   // OJ1Hold read from src/ui.jsx). This test reads each level again by its own sizes: full and spilling over at the rim, empty at nothing,
-  // pre-K 3's not full yet at half its height, and pre-K 4's with room to spare holding half of what it holds where the container is the
+  // pre-K 3's not full yet at half its height (its bowl at a quarter), and pre-K 4's with room to spare holding half of what it holds where the container is the
   // bigger one of some pair (a pour of the smaller one into it leaves it just there) and a third for the rest. Its plants: pre-K 3's not
   // full yet drawn full, and pre-K 4's full drawn at six tenths (round one's P16 and P17), each in the table and each written into the screen.
-  const levelsRead = (D) => { const out = []; for (const p of Object.keys(OJ1T_STUFF)) for (const [lv, want] of [['full', 1], ['empty', 0], ['half', 0.5]]) if (Math.abs(D('fill', p, lv) - want) > 1e-6) out.push(`${p} ${lv} drawn at ${D('fill', p, lv)}`);
+  // Pre-K 3's bowl, short and wider at the top, is drawn not full yet at a quarter of its height (since pass OJ's second fix round: at
+  // half, in a row of three on a 320-pixel phone, about 4 pixels of cream showed between its rim and its water).
+  const levelsRead = (D) => { const out = []; for (const p of Object.keys(OJ1T_STUFF)) for (const [lv, want] of [['full', 1], ['empty', 0], ['half', p === 'bowl' ? 0.25 : 0.5]]) if (Math.abs(D('fill', p, lv) - want) > 1e-6) out.push(`${p} ${lv} drawn at ${D('fill', p, lv)}`);
     const bigger = new Set([...L.OJ1_PAIRS, ...L.OJ1_TWIN_PAIRS].map(([a, b]) => (oj1tCap(a) > oj1tCap(b) ? a : b)));
     for (const p of Object.keys(OJ1T_SIZES)) { for (const [lv, want] of [['full', 1], ['spill', 1], ['empty', 0]]) if (Math.abs(D('hold', p, lv) - want) > 1e-6) out.push(`${p} ${lv} drawn at ${D('hold', p, lv)}`);
       const f = D('hold', p, 'half'); const [rb, rt, h] = OJ1T_SIZES[p]; const share = oj1tVol([rb, rb + (rt - rb) * f, h * f]) / oj1tVol(OJ1T_SIZES[p]); if (Math.abs(share - (bigger.has(p) ? 0.5 : 1 / 3)) > 0.005) out.push(`${p} with room to spare holds ${share.toFixed(3)}`); }

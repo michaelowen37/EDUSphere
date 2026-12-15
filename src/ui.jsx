@@ -2877,7 +2877,7 @@ function WhereScene({ show, size = 110, tile = false, paper = false }) {
 // the colors never tell full from empty: only how high the inside reaches does.
 const OJ1_INK = OH1_INK; const OJ1_RIM = OH1_RIM;
 const OJ1_COLORS = { inside: '#FBF5E8', water: '#4FA3DC', waterTop: '#A8D8F2', waterEdge: '#2F7DB5', sand: '#E2B864', sandTop: '#F3DCA8', sandEdge: '#B98A33', grain: '#A87A2A',
-  apple: '#D93A30', blocks: ['#E0453A', '#3E7FD1', '#F4C430', '#4CAF6E'], glass: '#5FA9CC', bowl: '#E8833A', jar: '#5E9E4A', pot: '#C0504D', vase: '#8E6BBF', bucket: '#E0A82E', tub: '#4F7FAF',
+  apple: '#D93A30', blocks: ['#E0453A', '#3E7FD1', '#F4C430', '#4CAF6E'], glass: '#7E9C98', bowl: '#E8833A', jar: '#5E9E4A', pot: '#C0504D', vase: '#8E6BBF', bucket: '#E0A82E', tub: '#4F7FAF',
   cup: '#3E7FD1', box: '#C8935A', boxDark: '#A8743F', basket: '#B9854A', blue: '#2F6FD6', orange: '#EE8A2A' };
 // Pre-K 3's six, drawn each to fit (the same numbers as pre-K 4's bowl for the bowl, so one bowl looks like one bowl in both lessons). The
 // box is two rows of big blocks high and the basket three rows of apples, so a full one is full to its rim with whole blocks and apples
@@ -2893,7 +2893,15 @@ const oj1Look = (name, p) => p.look || name;
 // puddle on the right.
 const oj1RimRy = (p) => Math.min(3, p.rt * 0.14, p.h * 0.1);
 const oj1Head = (name, p, spill = false) => Math.max(oj1RimRy(p) + 1.5, spill ? 5.5 : 0, { bucket: p.rt * 0.45 + 2, basket: p.rt * 0.475 + 2, box: 7 }[oj1Look(name, p)] || 4);
-const oj1Side = (name, p, spill = false) => Math.max(4, { cup: 9, box: 8, pot: 7 }[oj1Look(name, p)] || 0, spill ? 18 : 0);
+// A spill's sheet falls on the right, clear of whatever stands out on that side (round two's screen read, pass OJ: on a cup the sheet ran
+// through the handle and on a pot over its tab), so it starts this far out from the rim's edge: past a cup's handle and a pot's tab, and
+// just beside the wall for the rest. Its room beside the container grows with it.
+const oj1Clear = (name, p) => ({ cup: 9.6, pot: 6.4 }[oj1Look(name, p)] || 1.9);
+const oj1Side = (name, p, spill = false) => Math.max(4, { cup: 9, box: 8, pot: 7 }[oj1Look(name, p)] || 0, spill ? 16.1 + oj1Clear(name, p) : 0);
+// A twin's own color is drawn wider than an outline (round two's lesson read, pass OJ: the twin called orange, full of blue water, read as
+// mostly blue, its color only a thin line): its walls and rim at a heavier line, and a painted foot under it that holds no water, so the
+// orange one reads orange full or empty, and the blue one blue.
+const OJ1_TWIN_LINE = 3.4; const OJ1_FOOT = 3.6;
 // One container, its bottom's middle at (cx, by), drawn in up to the share of its height top (0 for empty, 1 for full to the rim); spill
 // adds the water rising over the rim, the sheet down its side and the puddle. e is the outline's color.
 function oj1Container(name, p, stuff, top, spill, cx, by, e, key) {
@@ -2919,7 +2927,7 @@ function oj1Container(name, p, stuff, top, spill, cx, by, e, key) {
     for (let r = 0; r < rows; r++) { const y0 = r * step; const half = Math.min(at(y0), at(y0 + step)) - 1; const n = Math.max(1, Math.floor((2 * half) / d)); const left = cx - (n * d) / 2 + d / 2;
       for (let i = 0; i < n; i++) { const ax = left + i * d; const ay = Y(y0 + d / 2); parts.push(<g key={`a${r}.${i}`}><circle cx={ax} cy={ay} r={d / 2 - 0.4} fill={k.apple} stroke={e} strokeWidth="0.7" /><path d={`M${ax} ${ay - d / 2 + 0.6} l0.6 -1.6`} stroke={e} strokeWidth="0.8" /></g>); } }
   }
-  const color = k[p.color] || k[name] || k.cup;
+  const color = k[p.color] || k[name] || k.cup; const line = p.color ? OJ1_TWIN_LINE : 1.8;
   // A line in the container's own color laid over a wider line in the outline's color, so it keeps an edge on the dark theme's light paper
   // and on an answer tile (pass OJ, tests/e2e/paper-edges.mjs: the bucket's gold handle and the basket's tan one read at only 69 to 93
   // percent of their edge without it): the walls, the rim, a handle, a tab and a flap.
@@ -2932,7 +2940,10 @@ function oj1Container(name, p, stuff, top, spill, cx, by, e, key) {
   if (look === 'box') { feature.push(edged('f1', `M${X(-rt)} ${Y(h)} l-7 -6`, k.boxDark, 2.4)); feature.push(edged('f2', `M${X(rt)} ${Y(h)} l7 -6`, k.boxDark, 2.4)); }
   // A jar's screw band just under its rim, and a vase's painted band, each a mark that holds no water, so a jar reads as a jar and a vase as a
   // vase beside a glass (round one's screen read: the three were plain tubes told apart only by their width and their tint).
-  if (look === 'jar') feature.push(edged('f', `M${X(-rt)} ${Y(h - Math.min(5, h * 0.2))} A${rt} ${ry} 0 0 0 ${X(rt)} ${Y(h - Math.min(5, h * 0.2))}`, color, 1.4));
+  // The jar's band is a thin dashed thread since pass OJ's second fix round (round two's screen read: a solid band in the jar's color just
+  // under the rim made a thick collar at a phone's size, and a full jar's water seemed to stop at it).
+  if (look === 'jar') feature.push(<g key="f"><path d={`M${X(-rt)} ${Y(h - Math.min(5, h * 0.2))} A${rt} ${ry} 0 0 0 ${X(rt)} ${Y(h - Math.min(5, h * 0.2))}`} fill="none" stroke={e} strokeWidth="1.5" strokeDasharray="2.4 1.6" /><path d={`M${X(-rt)} ${Y(h - Math.min(5, h * 0.2))} A${rt} ${ry} 0 0 0 ${X(rt)} ${Y(h - Math.min(5, h * 0.2))}`} fill="none" stroke={color} strokeWidth="0.8" strokeDasharray="2.4 1.6" /></g>);
+  if (p.color) feature.push(edged('foot', `M${X(-rb - 1.2)} ${Y(0)} L${X(rb + 1.2)} ${Y(0)} L${X(rb + 0.4)} ${Y(-OJ1_FOOT)} L${X(-rb - 0.4)} ${Y(-OJ1_FOOT)} Z`, color, 1.2, color));
   if (look === 'vase') feature.push(edged('f', `M${X(-at(h * 0.8))} ${Y(h * 0.8)} A${at(h * 0.8)} ${ry} 0 0 0 ${X(at(h * 0.8))} ${Y(h * 0.8)}`, color, 1.4));
   // The spill (round one's screen read, pass OJ: two edged streams and a plate under the foot read as a frame, a lid with handles or a second
   // container). Now the water rises a little over the rim, with no line between it and the rim, and one sheet of it leaves the rim on the
@@ -2942,8 +2953,8 @@ function oj1Container(name, p, stuff, top, spill, cx, by, e, key) {
   // edge of deeper blue, so each reads on every paper.
   let spillUnder = null; let spillOver = null;
   if (spill) {
-    const falls = (rt - rb) / h > 0.12; const end = Math.max(6, h * 0.32);
-    const inner = (y) => (falls ? rt + 1.9 : at(y) + 1.9);
+    const clear = oj1Clear(name, p); const falls = (rt - rb) / h > 0.12 || clear > 1.9; const end = Math.max(6, h * 0.32);
+    const inner = (y) => (falls ? rt + clear : at(y) + clear);
     const thick = (y) => 2.2 + 1.8 * ((y - end) / (h - end));
     const down = []; for (let i = 0; i <= 8; i++) { const y = h - ((h - end) * i) / 8; down.push([inner(y) + thick(y), y]); }
     const outerPath = `M${X(rt - 1)} ${Y(h + 3.2)} Q${X(rt + 2.4)} ${Y(h + 2.6)} ${X(down[0][0])} ${Y(down[0][1] - 0.6)} ${down.slice(1).map(([x, y]) => `L${X(x)} ${Y(y)}`).join(' ')}`;
@@ -2962,12 +2973,13 @@ function oj1Container(name, p, stuff, top, spill, cx, by, e, key) {
   // full to the rim reads as full; a spilling container's rim shows only its front edge, the water standing over the back of it.
   const rim = look === 'box' ? `M${X(-rt)} ${Y(h)} L${X(-rt + 5)} ${Y(h + 4)} L${X(rt - 5)} ${Y(h + 4)} L${X(rt)} ${Y(h)}`
     : spill ? `M${X(-rt)} ${Y(h)} A${rt} ${ry} 0 0 0 ${X(rt)} ${Y(h)}` : `M${X(-rt)} ${Y(h)} A${rt} ${ry} 0 0 0 ${X(rt)} ${Y(h)} A${rt} ${ry} 0 0 0 ${X(-rt)} ${Y(h)}`;
-  return <g key={key} data-oj1-pot={name}>
+  // data-level is the share of its height the inside is drawn to, as drawn (tests/e2e/tile-edges.mjs reads it against oj1DrawnLevel).
+  return <g key={key} data-oj1-pot={name} data-level={Math.round((fillTo / h) * 10000) / 10000}>
     {spillUnder}
     <path d={wall} fill={k.inside} />
     {parts}
-    {edged('wall', wall, color, 1.8)}
-    {edged('rim', rim, color, 1.8)}
+    {edged('wall', wall, color, line)}
+    {edged('rim', rim, color, line)}
     {feature}{spillOver}
   </g>;
 }
@@ -2995,17 +3007,25 @@ function OJ1Fill({ show = [], size = 110, tile = false, paper = false }) {
 // empty, as the pour leaves it (round one's screen read: drawn full, a pour that fills right to the top showed two full containers, which
 // read as twice the water), an arrow from its rim over to the second, ending beside a bucket's handle, never on it, and the second as the
 // pour leaves it (oj1Pour): spilling over, full to the top, or not full, its water where oj1DrawnLevel puts it.
+// Since pass OJ's second fix round (round two's reads, S4 and SF2: a row of three bowls, one spilling, gave every bowl the spill's room
+// and drew the row about 29 pixels tall) the frame also gives each container its own cell (cells: the room on its left and on its right),
+// the spill's room on the right only of the one that spills, which a row of containers in one picture uses; the answer tiles, each its own
+// picture, keep one width w for all of a question's tiles, so no tile is drawn smaller for being narrower. A twin stands on its painted
+// foot, so the frame keeps room under it.
 const oj1Frame = (tokens) => { const items = tokens.map((t) => { const m = /^(?:hold:)?([a-z]+)(?:-([a-z]+))?$/.exec(String(t)); return m && OJ1_POTS[m[1]] ? { name: m[1], p: OJ1_POTS[m[1]], spill: m[2] === 'spill' } : null; }).filter(Boolean);
   const anySpill = items.some((x) => x.spill);
   const w = Math.max(...items.map((x) => 2 * (Math.max(x.p.rb, x.p.rt) + oj1Side(x.name, x.p, anySpill))), 20); const up = Math.max(...items.map((x) => x.p.h + oj1Head(x.name, x.p, anySpill)), 10);
-  return { w, h: up + 3, by: up }; };
+  const cells = items.map((x) => ({ l: Math.max(x.p.rb, x.p.rt) + oj1Side(x.name, x.p, false), r: Math.max(x.p.rb, x.p.rt) + oj1Side(x.name, x.p, x.spill) }));
+  const under = items.some((x) => x.p.color) ? OJ1_FOOT + 1.6 : 3;
+  return { w, h: up + under, by: up, cells }; };
 function OJ1Hold({ show = null, pour = null, sizeBy = null, size = 110, tile = false, paper = false }) {
   const dk = C.mode === 'dark'; const e = tile && dk && !paper ? OJ1_RIM : OJ1_INK;
   if (Array.isArray(pour)) { const [a, b] = pour; if (!OJ1_POTS[a] || !OJ1_POTS[b]) return null; const after = oj1Pour(a, b); if (!after) return null;
     const pa = OJ1_POTS[a]; const pb = OJ1_POTS[b];
     const F = oj1Frame([a, `${b}-${after}`]); const gap = 14; const W = F.w * 2 + gap; const ax = F.w / 2; const bx = F.w + gap + F.w / 2;
     // The arrow: from just over the first one's rim, up and over, down to just beside the second one's rim (beside a bucket's handle).
-    const S = [ax + pa.rt * 0.35, F.by - pa.h - oj1RimRy(pa) - 2.5]; const handle = oj1Look(b, pb) === 'bucket';
+    // A bucket poured first: the arrow starts beside its handle, never inside it (round two's screen read), as it ends beside one.
+    const S = oj1Look(a, pa) === 'bucket' ? [ax + pa.rt + 2.5, F.by - pa.h - 1.5] : [ax + pa.rt * 0.35, F.by - pa.h - oj1RimRy(pa) - 2.5]; const handle = oj1Look(b, pb) === 'bucket';
     const E = [bx - (handle ? pb.rt + 2.5 : pb.rt * 0.35), F.by - pb.h - (handle ? 1.5 : oj1RimRy(pb) + 3 + (after === 'spill' ? 4 : 0))];
     const Q = [(S[0] + E[0]) / 2, Math.min(S[1], E[1]) - 16]; const peak = 0.25 * S[1] + 0.5 * Q[1] + 0.25 * E[1]; const y0 = Math.min(0, peak - 4);
     const tx = E[0] - Q[0]; const ty = E[1] - Q[1]; const tl = Math.hypot(tx, ty) || 1; const ux = tx / tl; const uy = ty / tl;
@@ -3020,11 +3040,14 @@ function OJ1Hold({ show = null, pour = null, sizeBy = null, size = 110, tile = f
     );
   }
   const items = (show || []).map((t) => { const [pot, lv] = String(t).split('-'); return { pot, lv }; }).filter((x) => OJ1_POTS[x.pot]);
-  const F = oj1Frame(sizeBy && sizeBy.length ? sizeBy : (show || []));
+  const tiles = !!(sizeBy && sizeBy.length); const F = oj1Frame(tiles ? sizeBy : (show || []));
+  // Where each container stands: on a tile at the middle of one width; in a picture of its own each in its own cell, side by side.
+  const own = F.cells.length === items.length && !tiles; const at = items.map((x, i) => (own ? F.cells.slice(0, i).reduce((n, c) => n + c.l + c.r, 0) + F.cells[i].l : F.w * i + F.w / 2));
+  const W = own ? F.cells.reduce((n, c) => n + c.l + c.r, 0) : F.w * items.length;
   const label = (show || []).map((t) => describeChoice(`hold:${t}`)).join(', ');
   return (
-    <svg viewBox={`0 0 ${F.w * items.length} ${F.h}`} width={Math.round(size * (F.w * items.length) / F.h)} height={size} role="img" aria-label={label} data-hold={(show || []).join(' ')} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto', overflow: 'visible' }}>
-      {items.map((x, i) => oj1Container(x.pot, OJ1_POTS[x.pot], 'water', oj1DrawnLevel('hold', x.pot, x.lv), x.lv === 'spill', F.w * i + F.w / 2, F.by, e, `p${i}`))}
+    <svg viewBox={`0 0 ${W} ${F.h}`} width={Math.round(size * W / F.h)} height={size} role="img" aria-label={label} data-hold={(show || []).join(' ')} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto', overflow: 'visible' }}>
+      {items.map((x, i) => oj1Container(x.pot, OJ1_POTS[x.pot], 'water', oj1DrawnLevel('hold', x.pot, x.lv), x.lv === 'spill', at[i], F.by, e, `p${i}`))}
     </svg>
   );
 }

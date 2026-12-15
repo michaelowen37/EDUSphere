@@ -41732,15 +41732,19 @@ export const oj1Pour = (a, b) => { if (!OJ1_POTS[a] || !OJ1_POTS[b]) return null
 // How high each level is drawn, as a share of the container's height: one table the screen reads (OJ1Fill and OJ1Hold, through
 // oj1DrawnLevel) and the rules test reads again by its own sizes, so a level can be drawn only as this says (round one's lesson read, pass
 // OJ: a level written into the screen code was held by no check). Full and spilling over are drawn to the rim, empty to nothing, and pre-K
-// 3's not full yet to half its height. At pre-K 4 a container that is not full is drawn where half of what it holds would stand
+// 3's not full yet to half its height (its bowl to a quarter, below). At pre-K 4 a container that is not full is drawn where half of what it holds would stand
 // (oj1LevelAt), as a pour of a pair's smaller one into it leaves it, when it is the bigger one of any pair, so the picture a told pour
 // asks for is the pour's own; a container that is never the bigger one of a pair (the glass, the bowl, and each twin pair's smaller one)
 // is never left half full by a pour, so it is drawn with a third of what it holds, its empty band plain at a phone's size (round one's
 // screen read, pass OJ: the bowl half full by its water stood at 0.64 of its height, and its rim hid most of the band above it).
-export const OJ1_DRAWN = { fill: { full: 1, empty: 0, half: 0.5 }, hold: { full: 1, spill: 1, empty: 0 } };
+// Pre-K 3's bowl, wider at the top and short, is drawn not full yet at a quarter of its height (since pass OJ's second fix round, fix
+// engineer FB: at half its height, in a row of three on a phone's 320 pixels, the cream left between its rim and its water was about 4
+// pixels, and it read as full); every other pre-K 3 container at half.
+export const OJ1_DRAWN = { fill: { full: 1, empty: 0, half: 0.5 }, hold: { full: 1, spill: 1, empty: 0 }, fillHalf: { bowl: 0.25 } };
 const oj1Bigger = new Set([...OJ1_PAIRS, ...OJ1_TWIN_PAIRS].map(([a, b]) => (oj1Cap(a) > oj1Cap(b) ? a : b)));
 export const oj1HalfShare = (pot) => (oj1Bigger.has(pot) ? 0.5 : 1 / 3);
-export const oj1DrawnLevel = (kind, pot, level) => (kind === 'hold' && level === 'half' ? (OJ1_POTS[pot] ? oj1LevelAt(pot, oj1HalfShare(pot)) : 0) : (OJ1_DRAWN[kind] || {})[level] ?? 0);
+export const oj1DrawnLevel = (kind, pot, level) => (kind === 'hold' && level === 'half' ? (OJ1_POTS[pot] ? oj1LevelAt(pot, oj1HalfShare(pot)) : 0)
+  : kind === 'fill' && level === 'half' && Object.hasOwn(OJ1_DRAWN.fillHalf, pot) ? OJ1_DRAWN.fillHalf[pot] : (OJ1_DRAWN[kind] || {})[level] ?? 0);
 // Pre-K 3's six things, each with what fills it: water for the cup, the bowl and the jar, sand for the bucket, big blocks for the box and
 // apples for the basket (whole apples a grown-up puts in and takes out, never eaten).
 export const OJ1_PK3 = { cup: 'water', bowl: 'water', jar: 'water', bucket: 'sand', box: 'blocks', basket: 'apples' };

@@ -22788,6 +22788,44 @@ function PREK3_MODULES() {
             generators: ['p3-place-word', 'p3-place-tap', 'p3-place-what', 'p3-place-two', 'p3-place-yesno'],
         },
         {
+            id: 'copy-the-pattern',
+            skill: 'Patterns',
+            order: 37,
+            requires: ['yellow-and-green', 'triangles-too', 'find-the-match'],
+            requiresWhy: 'A copy matches its pattern piece by piece, the same things in the same order, so Copy the pattern builds on finding a match, as Find the match teaches. Its patterns are made of colors and shapes, yellow circles and triangles among them, as Yellow and green and Triangles teach.',
+            title: 'Copy the pattern',
+            tagline: 'Make it the same',
+            lesson: {
+                paragraphs: ['A copy of a pattern is the same pattern again. Red, blue, red, blue, and under it the copy, red, blue, red, blue: the same things, in the same order, starting the same way.',
+                    'Blue, red, blue, red is not a copy of red, blue, red, blue, since it starts the other way. Red, red, blue, blue is not a copy, since the order changes. Red, yellow, red, yellow is not a copy either, since a copy uses the same things.',
+                    'Say the pattern out loud, piece by piece, and then say the copy. If they say the same, it is a copy. Patterns can be sounds, like woof, quack, woof, quack, and actions, like clap, stomp, clap, stomp.',
+                    'Try it with a grown-up near. Copy their claps and stomps, and copy a pattern of big blocks, red, blue, red, blue.'],
+                keyIdea: 'A copy is the same pattern again: the same things, in the same order.',
+                example: { kind: 'copy', rows: [['red', 'blue', 'red', 'blue'], ['red', 'blue', 'red', 'blue']], caption: 'Red, blue, red, blue, and its copy under it.' },
+                pictures: [{ serial: 'P245', alt: 'Two small children at a low classroom table with their teacher, a boy with rust-red hair in a cowlick swirl and deep brown skin in a mustard-yellow sweater setting the last big soft block of a row of four, red, blue, red, blue, right under his teacher\'s row of four big soft blocks, red, blue, red, blue, and a girl with strawberry-blond hair in loose ringlets and fair skin in a teal pinafore watching beside him, and their teacher sitting with them, a woman with black hair in a big high puff and warm brown skin in a light-blue chambray shirt, all three smiling', step: 1 }],
+                script: [
+                    { say: 'Quincy and Zelda play a copy game with their teacher. Their teacher makes a pattern in a row: red, blue, red, blue.', show: { kind: 'copy', rows: [['red', 'blue', 'red', 'blue']] } },
+                    { say: 'Quincy makes a copy under it, piece by piece: red, blue, red, blue. Each thing in a pattern is a piece. A copy is the same pattern again, the same things in the same order.', show: { kind: 'copy', rows: [['red', 'blue', 'red', 'blue'], ['red', 'blue', 'red', 'blue']] } },
+                    { say: 'Here is a pattern of shapes: circle, square, circle, square. Which row is a copy of this pattern? Circle, square, circle, square! Say the pattern out loud, and then say the copy. They say the same.', show: { kind: 'copy', rows: [['circle', 'square', 'circle', 'square'], ['circle', 'square', 'circle', 'square']] } },
+                    { say: 'Square, circle, square, circle is not a copy of it. It starts with a square, and the pattern starts with a circle. A copy starts the same way.', show: { kind: 'copy', rows: [['circle', 'square', 'circle', 'square'], ['square', 'circle', 'square', 'circle']] } },
+                    { say: 'Circle, circle, square, square is not a copy either. It has two circles and then two squares, so it is not in the same order.', show: { kind: 'copy', rows: [['circle', 'square', 'circle', 'square'], ['circle', 'circle', 'square', 'square']] } },
+                    { say: 'Circle, square, square, circle is not a copy of it, since it has two squares together in the middle.', show: { kind: 'copy', rows: [['circle', 'square', 'circle', 'square'], ['circle', 'square', 'square', 'circle']] } },
+                    { say: 'Zelda makes a pattern of animals: dog, duck, dog, duck. Under it is dog, pig, dog, pig. Is the row under the pattern a copy of it? No! It has a pig, and the pattern has a duck, not a pig. A copy uses the same things.', show: { kind: 'copy', rows: [['dog', 'duck', 'dog', 'duck'], ['dog', 'pig', 'dog', 'pig']] } },
+                    { say: 'Now Zelda copies yellow, blue, yellow, blue. Is the row under the pattern a copy of it? Yes! Yellow, blue, yellow, blue, the same things in the same order.', show: { kind: 'copy', rows: [['yellow', 'blue', 'yellow', 'blue'], ['yellow', 'blue', 'yellow', 'blue']] } },
+                    { say: 'Quincy\'s copy has a piece missing. Tap the piece that is missing from the copy. The duck! Say the pattern out loud: duck, pig, duck, pig. The copy goes the same way. A pig there would make one pig too many.', show: { kind: 'copy', rows: [['duck', 'pig', 'duck', 'pig'], ['duck', 'pig', '?', 'pig']] } },
+                    { say: 'Now look at this pattern of shapes: triangle, square, triangle, square. Which row is not a copy of this pattern? Triangle, circle, triangle, circle! It has a circle where the pattern has a square.', show: { kind: 'copy', rows: [['triangle', 'square', 'triangle', 'square'], ['triangle', 'circle', 'triangle', 'circle']] } },
+                    { say: 'Patterns can be sounds too, and the animals on a farm make lots of them. A dog says woof, and a duck says quack. Woof, quack, woof, quack is a pattern of sounds, and so is oink, woof, oink, woof.', show: { kind: 'copy', rows: [['dog', 'duck', 'dog', 'duck']] } },
+                    { say: 'Listen to the pattern: woof, quack, woof, quack. Now listen again: woof, quack, woof, quack. Is that a copy of the pattern? Yes! The same sounds in the same order.', show: null },
+                    { say: 'Patterns can be actions too, made with your hands and your feet. Clap, stomp, clap, stomp is a pattern of actions, and so is jump, clap, jump, clap.', show: null },
+                    { say: 'Listen to the pattern: clap, stomp, clap, stomp. Now listen again: stomp, clap, stomp, clap. Is that a copy of the pattern? No! It starts with a stomp, and the pattern starts with a clap. The same actions in the same order make a copy.', show: null },
+                    { say: 'Now you try, with your grown-up near. Your grown-up claps and stomps: clap, stomp, clap, stomp. Copy it: clap, stomp, clap, stomp! Then copy a pattern of big blocks, red, blue, red, blue.', show: null },
+                    { say: 'A copy is the same pattern again: the same things, in the same order, starting the same way. Red, yellow, red, yellow, and its copy, red, yellow, red, yellow.', show: { kind: 'copy', rows: [['red', 'yellow', 'red', 'yellow'], ['red', 'yellow', 'red', 'yellow']] } },
+                ],
+            },
+            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.D.2 (duplicates simple repeating AB patterns using objects, actions, or sounds.), in part, since the lesson teaches what a copy of an AB pattern is, the same things in the same order, starting the same way, with patterns of colors, of shapes and of animals, of the actions clap, stomp and jump and of the animal sounds woof, quack and oink, and asks the child which row is a copy of a pattern, which row is not, which piece is missing from a copy, and yes or no about a row under a pattern and about a pattern heard again, with a turn of the child\'s own to copy a grown-up\'s claps and stomps and a pattern of big blocks, while the child\'s own copying of a pattern with real things, hands and voice is the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 7 (understands simple patterns), whose 36 to 48 month progression reads "Recognizes a simple pattern, and with adult assistance, fills in the missing element of a pattern, such as boy, girl, boy, girl, ___, girl. Duplicates and extends ABABAB patterns.", in part, since the lesson recognizes AB patterns, each shown going round twice, fills in the missing piece of a copy, the voice the adult assistance, and duplicates AB patterns, while extending a pattern, what comes next, waits, and the child\'s own copying with real things is the child\'s own.'],
+            generators: ['p3-copy-which', 'p3-copy-gap', 'p3-copy-yesno', 'p3-copy-not', 'p3-copy-hear'],
+        },
+        {
             id: 'count-to-ten',
             skill: 'Counting',
             order: 31,
@@ -24767,9 +24805,49 @@ function PREK_MODULES() {
             generators: ['p4-tap-bigger', 'p4-tap-smaller', 'kl-taller', 'kl-longer', 'p4-real-bigger'],
         },
         {
-            id: 'patterns',
+            id: 'copy-a-pattern',
             skill: 'Patterns',
             order: 3,
+            requires: ['same-and-different'],
+            requiresWhy: 'A copy is the same as its pattern, piece by piece, so Copy it again builds on telling the same from the different, as Same and different teaches.',
+            title: 'Copy it again',
+            tagline: 'Say it, then copy it',
+            lesson: {
+                paragraphs: ['A copy of a pattern is the same pattern again: the same things, in the same order. Red, red, blue, red, red, blue, and under it the copy, red, red, blue, red, red, blue.',
+                    'Say a pattern out loud to hear its kind. In red, blue, there is one red and then one blue each time. Red, red, blue has two reds and then one blue. And in red, blue, blue, you hear one red and then two blues, again and again, all along the row.',
+                    'A row of another kind is not a copy, and neither is a row with another thing in it, since a copy uses the same things. Patterns can be sounds, like woof, woof, oink, woof, woof, oink, and actions, like clap, clap, stomp, clap, clap, stomp.',
+                    'Try it with a grown-up near. Copy their claps and stomps, and copy a pattern of big blocks, red, blue, blue, red, blue, blue.'],
+                keyIdea: 'A copy is the same pattern again. Say it out loud, and it says the same.',
+                example: { kind: 'copy', rows: [['red', 'red', 'blue', 'red', 'red', 'blue'], ['red', 'red', 'blue', 'red', 'red', 'blue']], caption: 'Red, red, blue, red, red, blue, and its copy under it.' },
+                pictures: [{ serial: 'P246', alt: 'Two small children kneeling on a classroom rug with their teacher, a girl with sandy hair in a pixie cut and olive skin in a lavender dress setting the last big soft block of a row of six, red, red, blue, red, red, blue, right under her teacher\'s row of six big soft blocks, red, red, blue, red, red, blue, and a boy with dark-blond hair in a feathered shag and light tan skin in a navy striped shirt pointing at the rows, and their teacher kneeling beside them, a man with a curly ginger beard, short ginger hair and fair skin in a forest-green sweater vest, all three smiling', step: 1 }],
+                script: [
+                    { say: 'Ulysses and Sunniva play a copy game with their teacher. Their teacher makes a pattern in a row: red, red, blue, red, red, blue.', show: { kind: 'copy', rows: [['red', 'red', 'blue', 'red', 'red', 'blue']] } },
+                    { say: 'Sunniva makes a copy under it, piece by piece: red, red, blue, red, red, blue. Each thing in a pattern is a piece. A copy is the same pattern again, the same things in the same order.', show: { kind: 'copy', rows: [['red', 'red', 'blue', 'red', 'red', 'blue'], ['red', 'red', 'blue', 'red', 'red', 'blue']] } },
+                    { say: 'A pattern repeats the same way each time. Say it out loud to hear its kind. Red, red, blue has two reds and then one blue each time.', show: { kind: 'copy', rows: [['red', 'red', 'blue', 'red', 'red', 'blue']] } },
+                    { say: 'And red, blue, blue has one red and then two blues each time: red, blue, blue, red, blue, blue.', show: { kind: 'copy', rows: [['red', 'blue', 'blue', 'red', 'blue', 'blue']] } },
+                    { say: 'And red, blue has one red and then one blue each time: red, blue, red, blue, red, blue.', show: { kind: 'copy', rows: [['red', 'blue', 'red', 'blue', 'red', 'blue']] } },
+                    { say: 'Say it out loud. Does this pattern go dog, duck, duck, or dog, dog, duck? Dog, duck, duck! Dog, duck, duck, dog, duck, duck. It has one dog and then two ducks each time.', show: { kind: 'copy', rows: [['dog', 'duck', 'duck', 'dog', 'duck', 'duck']] } },
+                    { say: 'Say it out loud. Does this pattern go pig, dog, or pig, pig, dog? Pig, dog! Pig, dog, pig, dog, pig, dog. It has one pig and then one dog each time.', show: { kind: 'copy', rows: [['pig', 'dog', 'pig', 'dog', 'pig', 'dog']] } },
+                    { say: 'Here is a pattern of shapes: circle, square, square, circle, square, square. Which row is a copy of this pattern? Circle, square, square, circle, square, square! It has one circle and then two squares each time, the same as the pattern.', show: { kind: 'copy', rows: [['circle', 'square', 'square', 'circle', 'square', 'square'], ['circle', 'square', 'square', 'circle', 'square', 'square']] } },
+                    { say: 'Circle, circle, square, circle, circle, square is not a copy of it. It has two circles and then one square each time, so it does not repeat the same way as the pattern.', show: { kind: 'copy', rows: [['circle', 'square', 'square', 'circle', 'square', 'square'], ['circle', 'circle', 'square', 'circle', 'circle', 'square']] } },
+                    { say: 'The pattern goes pig, pig, dog, pig, pig, dog. Under it is pig, pig, duck, pig, pig, duck. Is the row under the pattern a copy of it? No! It has a duck, and the pattern has a dog, not a duck. A copy uses the same things.', show: { kind: 'copy', rows: [['pig', 'pig', 'dog', 'pig', 'pig', 'dog'], ['pig', 'pig', 'duck', 'pig', 'pig', 'duck']] } },
+                    { say: 'Sunniva copies yellow, blue, blue, yellow, blue, blue. Is the row under the pattern a copy of it? Yes! Yellow, blue, blue, yellow, blue, blue, the same things in the same order.', show: { kind: 'copy', rows: [['yellow', 'blue', 'blue', 'yellow', 'blue', 'blue'], ['yellow', 'blue', 'blue', 'yellow', 'blue', 'blue']] } },
+                    { say: 'Ulysses\'s copy has a piece missing. Tap the piece that is missing from the copy. The triangle! Say the pattern out loud: triangle, triangle, circle, triangle, triangle, circle. The copy goes the same way. A circle there would make one circle too many.', show: { kind: 'copy', rows: [['triangle', 'triangle', 'circle', 'triangle', 'triangle', 'circle'], ['triangle', 'triangle', 'circle', '?', 'triangle', 'circle']] } },
+                    { say: 'Patterns can be sounds too, and the animals on a farm make lots of them. A dog says woof, and a pig says oink. Woof, woof, oink, woof, woof, oink is a pattern of sounds, and so is quack, quack, woof, quack, quack, woof.', show: { kind: 'copy', rows: [['dog', 'dog', 'pig', 'dog', 'dog', 'pig']] } },
+                    { say: 'Listen to the pattern: woof, woof, oink, woof, woof, oink. Now listen again: woof, woof, oink, woof, woof, oink. Is that a copy of the pattern? Yes! The same sounds in the same order.', show: null },
+                    { say: 'Patterns can be actions too, made with your hands and your feet. Clap, stomp, stomp, clap, stomp, stomp is a pattern of actions, and so is jump, jump, clap, jump, jump, clap.', show: null },
+                    { say: 'Listen to the pattern: clap, stomp, stomp, clap, stomp, stomp. Now listen again: clap, stomp, clap, stomp, clap, stomp. Is that a copy of the pattern? No! It has one clap and then one stomp each time, and the pattern has one clap and then two stomps.', show: null },
+                    { say: 'Now you try, with your grown-up near. Your grown-up claps and stomps: clap, clap, stomp, clap, clap, stomp. Copy it: clap, clap, stomp, clap, clap, stomp! Then copy a pattern of big blocks, red, blue, blue, red, blue, blue.', show: null },
+                    { say: 'A copy is the same pattern again: the same things, in the same order. Red, blue, red, blue, red, blue, and its copy, red, blue, red, blue, red, blue. Say it out loud, and it says the same.', show: { kind: 'copy', rows: [['red', 'blue', 'red', 'blue', 'red', 'blue'], ['red', 'blue', 'red', 'blue', 'red', 'blue']] } },
+                ],
+            },
+            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.D.2 (duplicates simple repeating AB AAB, and ABB patterns using objects, actions, or sounds.), in part, since the lesson teaches what a copy of a pattern is, the same things in the same order, with AB, AAB and ABB patterns of colors, of shapes and of animals, of the actions clap, stomp and jump and of the animal sounds woof, quack and oink, each kind told apart by saying it out loud, and asks the child which row is a copy of a pattern, which kind a pattern is, which piece is missing from a copy, and yes or no about a row under a pattern and about a pattern heard again, with a turn of the child\'s own to copy a grown-up\'s claps and stomps and a pattern of big blocks, while the child\'s own copying of a pattern with real things, hands and voice is the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 7 (understands simple patterns), whose 48 to 60 month progression reads "Creates, identifies, extends, and duplicates simple repeating patterns in different forms, such as with objects, numbers, sounds, and movements.", in part, since the lesson identifies and duplicates AB, AAB and ABB patterns with objects, sounds and movements, while extending a pattern is taught in Patterns, creating one is the child\'s own, patterns of numbers wait, and the child\'s own copying with real things is the child\'s own.'],
+            generators: ['p4-copy-which', 'p4-copy-say', 'p4-copy-gap', 'p4-copy-yesno', 'p4-copy-hear'],
+        },
+        {
+            id: 'patterns',
+            skill: 'Patterns',
+            order: 41,
             title: 'Patterns',
             tagline: 'What comes next?',
             requires: ['same-and-different'],
@@ -24793,7 +24871,7 @@ function PREK_MODULES() {
                     { say: 'Make your own pattern with blocks or crayons, and ask a grown-up to guess what comes next.', show: { kind: 'pattern', items: ['square', 'triangle', 'square', 'triangle'] } },
                 ],
             },
-            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.D.3 (extends and creates simple repeating AB, AAB, or ABB patterns using objects, actions, or sounds with support), in part, since the lesson teaches extending AB patterns of shapes, of claps and stomps and of beads, while AAB and ABB patterns wait, and creating one, which the lesson invites, is a grown-up\'s to see (EARMARKS E13), and Head Start ELOF Goal P-MATH 7 (understands simple patterns), whose 48 to 60 month progression reads "Creates, identifies, extends, and duplicates simple repeating patterns in different forms, such as with objects, numbers, sounds, and movements.", in part, since the lesson identifies and extends repeating patterns of shapes, beads, claps and stomps, while duplicating a pattern and patterns of numbers wait and creating one is a grown-up\'s to see (EARMARKS E13).'],
+            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.D.3 (extends and creates simple repeating AB, AAB, or ABB patterns using objects, actions, or sounds with support), in part, since the lesson teaches extending AB patterns of shapes, of claps and stomps and of beads, while AAB and ABB patterns wait, and creating one, which the lesson invites, is a grown-up\'s to see (EARMARKS E13), and Head Start ELOF Goal P-MATH 7 (understands simple patterns), whose 48 to 60 month progression reads "Creates, identifies, extends, and duplicates simple repeating patterns in different forms, such as with objects, numbers, sounds, and movements.", in part, since the lesson identifies and extends repeating patterns of shapes, beads, claps and stomps, while duplicating a pattern is taught in Copy it again, patterns of numbers wait and creating one is a grown-up\'s to see (EARMARKS E13).'],
             generators: ['pp-what-next', 'pp-what-next', 'pp-which-repeats', 'pp-missing', 'pp-what-next'],
         },
         {
@@ -55100,6 +55178,174 @@ Object.assign(GENERATORS, {
     'p4-spot-word': (rng) => oh1Word4(rng), 'p4-spot-tap': (rng) => oh1Tap4(rng), 'p4-spot-what': (rng) => oh1What4(rng), 'p4-spot-two': (rng) => oh1Two4(rng), 'p4-spot-yesno': (rng) => oh1YesNo4(rng),
     'p4-line-who': (rng) => oh1Who(rng), 'p4-line-word': (rng) => oh1LineWord(rng), 'p4-line-where': (rng) => oh1Where(rng), 'p4-line-tap': (rng) => oh1TreeTap(rng), 'p4-line-yesno': (rng) => oh1YesNoLine(rng),
 });
+const OI1_SETS = { colors: ['red', 'blue', 'yellow'], shapes: ['circle', 'square', 'triangle'], animals: ['dog', 'duck', 'pig'] };
+const OI1_HEARD = { actions: ['clap', 'stomp', 'jump'], sounds: ['woof', 'quack', 'oink'] };
+const OI1_PIECES = [...OI1_SETS.colors, ...OI1_SETS.shapes, ...OI1_SETS.animals];
+const OI1_UNITS = { ab: ['a', 'b'], aab: ['a', 'a', 'b'], abb: ['a', 'b', 'b'] };
+const oi1Row = (kind, a, b, len) => Array.from({ length: len }, (_, i) => (OI1_UNITS[kind][i % OI1_UNITS[kind].length] === 'a' ? a : b));
+const oi1SetOf = (t) => [...Object.entries(OI1_SETS), ...Object.entries(OI1_HEARD)].find(([, xs]) => xs.includes(t))?.[0] || null;
+const oi1Said = (row) => row.join(', ');
+const oi1Cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const oi1One = (t) => (OI1_SETS.colors.includes(t) ? t : `${aOrAn(t)} ${t}`);
+const oi1Many = (t) => `${t}s`;
+const oi1Piece = (t) => (OI1_SETS.colors.includes(t) ? `item:circle-${t}` : OI1_SETS.shapes.includes(t) ? `item:${t}-green` : `icon:${t}`);
+const oi1Named = (t) => (OI1_SETS.colors.includes(t) ? t : 'the ' + t);
+const oi1PieceName = (t) => (OI1_SETS.colors.includes(t) ? `The ${t} circle` : `The ${t}`);
+const oi1RowTok = (row) => `row:${row.join('.')}`;
+const oi1RowOf = (c) => { const m = /^row:([a-z.]+)$/.exec(String(c)); if (!m)
+    return null; const r = m[1].split('.'); return r.every((t) => OI1_PIECES.includes(t)) ? r : null; };
+const oi1Counted = (kind, a, b) => (kind === 'ab' ? `one ${a} and then one ${b}` : kind === 'aab' ? `two ${oi1Many(a)} and then one ${b}` : `one ${a} and then two ${oi1Many(b)}`);
+const oi1Unit = (kind, a, b) => OI1_UNITS[kind].map((x) => (x === 'a' ? a : b)).join(', ');
+const oi1Key = (a, b) => `pair ${[a, b].sort().join(' ')}`;
+const oi1Things = (rng, sets = OI1_SETS) => { const set = pick(rng, Object.keys(sets)); const [a, b, c] = shuffle(rng, sets[set]); return { set, a, b, c }; };
+const OI1_NOT_WAYS = { pk3: ['start', 'second'], pk4OtherKind: { yesno: 0.5, hear: 0.5 } };
+function oi1NotCopy3(rng, a, b, c) {
+    const how = pick(rng, OI1_NOT_WAYS.pk3);
+    if (how === 'start')
+        return { how, row: [b, a, b, a], says: `starts with ${oi1One(b)}, and the pattern starts with ${oi1One(a)}`, short: `starts with ${oi1One(b)}` };
+    if (how === 'second')
+        return { how, row: [a, c, a, c], says: `has ${oi1One(c)}, and the pattern has ${oi1One(b)}, not ${oi1One(c)}`, short: `has ${oi1One(c)} in it` };
+    return { how, row: [c, b, c, b], says: `has ${oi1One(c)}, and the pattern has ${oi1One(a)}, not ${oi1One(c)}`, short: `has ${oi1One(c)} in it` };
+}
+function oi1Which3(rng) {
+    const { a, b, c } = oi1Things(rng);
+    const model = [a, b, a, b];
+    const other = [b, a, b, a];
+    const kept = rng() < 0.5 ? a : b;
+    const withC = kept === a ? [[a, c, a, c], [c, a, c, a]] : [[c, b, c, b], [b, c, b, c]];
+    const whereIs = (r) => (r[0] === c ? a : b);
+    const answer = oi1RowTok(model);
+    const whyNot = { [oi1RowTok(other)]: { name: oi1Cap(oi1Said(other)), why: `has the same things, but it starts with ${oi1One(b)}.` },
+        ...Object.fromEntries(withC.map((r) => [oi1RowTok(r), { name: oi1Cap(oi1Said(r)), why: `has ${oi1One(c)} where the pattern has ${oi1One(whereIs(r))}.` }])) };
+    return { type: 'choice', story: null, prompt: 'Which row is a copy of this pattern?', choices: shuffle(rng, [answer, oi1RowTok(other), ...withC.map(oi1RowTok)]), answer, aboutWords: [oi1Key(a, b)],
+        explain: `${oi1Cap(oi1Said(model))}. The copy goes ${oi1Said(model)} too, the same things in the same order.`, visual: { kind: 'copy', rows: [model] }, explainVisual: null,
+        whyNot, alsoRight: [] };
+}
+function oi1Gap(rng, age) {
+    const { a, b } = oi1Things(rng);
+    const kind = age === 3 ? 'ab' : pick(rng, ['ab', 'aab', 'abb']);
+    const model = oi1Row(kind, a, b, age === 3 ? 4 : 6);
+    const at = randInt(rng, 0, model.length - 1);
+    const ans = model[at];
+    const other = ans === a ? b : a;
+    const copy = model.map((x, i) => (i === at ? '?' : x));
+    return { type: 'choice', story: null, prompt: 'Tap the piece that is missing from the copy.', choices: shuffle(rng, [oi1Piece(a), oi1Piece(b)]), answer: oi1Piece(ans), aboutWords: [oi1Key(a, b)],
+        explain: `${oi1Cap(oi1Named(ans))}. Say the pattern out loud, and it goes ${oi1Said(model)}. The copy goes the same way.`, visual: { kind: 'copy', rows: [model, copy] }, explainVisual: null,
+        whyNot: { [oi1Piece(other)]: { name: oi1PieceName(other), why: `would make one ${other} too many in the copy.` } }, alsoRight: [] };
+}
+function oi1YesNo3(rng) {
+    const { a, b, c } = oi1Things(rng);
+    const model = [a, b, a, b];
+    const yes = rng() < 0.5;
+    const not = yes ? null : oi1NotCopy3(rng, a, b, c);
+    const under = yes ? model : not.row;
+    const answer = yes ? 'Yes' : 'No';
+    const wrong = yes ? 'No' : 'Yes';
+    const explain = yes ? `Yes. The row under the pattern goes ${oi1Said(model)}, the same things in the same order, so it is a copy.` : `No. The row under the pattern ${not.says}, so it is not a copy.`;
+    const why = yes ? 'would mean it is not a copy, but it has the same things in the same order.' : `would mean the row is a copy, but it ${not.short}.`;
+    return { type: 'choice', story: null, prompt: 'Is the row under the pattern a copy of it?', choices: yesNo(rng), answer, aboutWords: [oi1Key(a, b)], explain, visual: { kind: 'copy', rows: [model, under] }, explainVisual: null,
+        whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
+}
+function oi1Not3(rng) {
+    const { a, b, c } = oi1Things(rng);
+    const model = [a, b, a, b];
+    const not = oi1NotCopy3(rng, a, b, c);
+    const answer = oi1RowTok(not.row);
+    const copy = oi1RowTok(model);
+    return { type: 'choice', story: null, prompt: 'Which row is not a copy of this pattern?', choices: shuffle(rng, [copy, answer]), answer, aboutWords: [oi1Key(a, b)],
+        explain: `${oi1Cap(oi1Said(not.row))}. It ${not.says}, so it is not a copy.`, visual: { kind: 'copy', rows: [model] }, explainVisual: null,
+        whyNot: { [copy]: { name: oi1Cap(oi1Said(model)), why: 'is a copy of the pattern, the same things in the same order.' } }, alsoRight: [] };
+}
+const OI1_HEARD_PRINTED = 'Listen to the two patterns.';
+function oi1Hear(rng, age) {
+    const { set, a, b, c } = oi1Things(rng, OI1_HEARD);
+    const kind = age === 3 ? 'ab' : pick(rng, ['ab', 'aab', 'abb']);
+    const len = age === 3 ? 4 : 6;
+    const model = oi1Row(kind, a, b, len);
+    const yes = rng() < 0.5;
+    const what = set === 'actions' ? 'actions' : 'sounds';
+    let again;
+    let says;
+    let short;
+    if (yes)
+        again = model;
+    else if (age === 3) {
+        const n = oi1NotCopy3(rng, a, b, c);
+        again = n.row;
+        says = n.says;
+        short = n.short;
+    }
+    else if (rng() < OI1_NOT_WAYS.pk4OtherKind.hear) {
+        const k2 = pick(rng, Object.keys(OI1_UNITS).filter((k) => k !== kind));
+        again = oi1Row(k2, a, b, len);
+        says = `has ${oi1Counted(k2, a, b)} each time, and the pattern has ${oi1Counted(kind, a, b)}`;
+        short = `has ${oi1Counted(k2, a, b).replace(' and then ', ', then ')}, each time`;
+    }
+    else {
+        const first = rng() < 0.5;
+        again = first ? oi1Row(kind, c, b, len) : oi1Row(kind, a, c, len);
+        says = `has ${oi1One(c)}, and the pattern has ${oi1One(first ? a : b)}, not ${oi1One(c)}`;
+        short = `has ${oi1One(c)} in it`;
+    }
+    const answer = yes ? 'Yes' : 'No';
+    const wrong = yes ? 'No' : 'Yes';
+    return { type: 'choice', story: `Listen to the pattern: ${oi1Said(model)}. Now listen again: ${oi1Said(again)}.`, printedStory: OI1_HEARD_PRINTED, prompt: 'Is that a copy of the pattern?', choices: yesNo(rng), answer, aboutWords: [`heard ${[a, b].sort().join(' ')}`],
+        explain: yes ? `Yes. It goes ${oi1Said(model)}, the same ${what} in the same order, so it is a copy.` : `No. It ${says}, so it is not a copy.`, visual: null, explainVisual: null,
+        whyNot: { [wrong]: { name: wrong, why: yes ? `would mean it is not a copy, but it says the same ${what} in the same order.` : `would mean it is a copy, but it ${short}.` } }, alsoRight: [] };
+}
+function oi1Which4(rng) {
+    const { a, b } = oi1Things(rng);
+    const kind = pick(rng, Object.keys(OI1_UNITS));
+    const row = (k) => oi1RowTok(oi1Row(k, a, b, 6));
+    const answer = row(kind);
+    return { type: 'choice', story: null, prompt: 'Which row is a copy of this pattern?', choices: shuffle(rng, Object.keys(OI1_UNITS).map(row)), answer, aboutWords: [oi1Key(a, b)],
+        explain: `Say it out loud, and it goes ${oi1Said(oi1Row(kind, a, b, 6))}. The copy has ${oi1Counted(kind, a, b)} each time, the same as the pattern.`, visual: { kind: 'copy', rows: [oi1Row(kind, a, b, 6)] }, explainVisual: null,
+        whyNot: Object.fromEntries(Object.keys(OI1_UNITS).filter((k) => k !== kind).map((k) => [row(k), { name: oi1Cap(oi1Said(oi1Row(k, a, b, 6))), why: `has ${oi1Counted(k, a, b).replace(' and then ', ', then ')}, each time.` }])), alsoRight: [] };
+}
+const OI1_SAY_PAIRS = [['ab', 'aab'], ['aab', 'abb']];
+function oi1Say4(rng) {
+    const { a, b } = oi1Things(rng);
+    const [k1, k2] = shuffle(rng, pick(rng, OI1_SAY_PAIRS));
+    const kind = pick(rng, [k1, k2]);
+    const other = kind === k1 ? k2 : k1;
+    const u = (k) => oi1Unit(k, a, b);
+    const model = oi1Row(kind, a, b, 6);
+    return { type: 'choice', story: null, prompt: `Say it out loud. Does this pattern go ${u(k1)}, or ${u(k2)}?`, choices: shuffle(rng, [u(k1), u(k2)]), answer: u(kind), aboutWords: [oi1Key(a, b)],
+        explain: `${oi1Cap(u(kind))}. Say it out loud, and it goes ${oi1Said(model)}. It has ${oi1Counted(kind, a, b)} each time.`, visual: { kind: 'copy', rows: [model] }, explainVisual: null,
+        whyNot: { [u(other)]: { name: oi1Cap(u(other)), why: `has ${oi1Counted(other, a, b)} each time, and this pattern does not.` } }, alsoRight: [] };
+}
+function oi1YesNo4(rng) {
+    const { a, b, c } = oi1Things(rng);
+    const kind = pick(rng, Object.keys(OI1_UNITS));
+    const model = oi1Row(kind, a, b, 6);
+    const yes = rng() < 0.5;
+    let under = model;
+    let says = '';
+    let short = '';
+    if (!yes && rng() < OI1_NOT_WAYS.pk4OtherKind.yesno) {
+        const k2 = pick(rng, Object.keys(OI1_UNITS).filter((k) => k !== kind));
+        under = oi1Row(k2, a, b, 6);
+        says = `has ${oi1Counted(k2, a, b)} each time, and the pattern has ${oi1Counted(kind, a, b)}`;
+        short = `has ${oi1Counted(k2, a, b).replace(' and then ', ', then ')}, each time`;
+    }
+    else if (!yes) {
+        const first = rng() < 0.5;
+        under = first ? oi1Row(kind, c, b, 6) : oi1Row(kind, a, c, 6);
+        says = `has ${oi1One(c)}, and the pattern has ${oi1One(first ? a : b)}, not ${oi1One(c)}`;
+        short = `has ${oi1One(c)} in it`;
+    }
+    const answer = yes ? 'Yes' : 'No';
+    const wrong = yes ? 'No' : 'Yes';
+    return { type: 'choice', story: null, prompt: 'Is the row under the pattern a copy of it?', choices: yesNo(rng), answer, aboutWords: [oi1Key(a, b)],
+        explain: yes ? `Yes. The row under the pattern has ${oi1Counted(kind, a, b)} each time, the same things in the same order, so it is a copy.` : `No. The row under the pattern ${says}, so it is not a copy.`, visual: { kind: 'copy', rows: [model, under] }, explainVisual: null,
+        whyNot: { [wrong]: { name: wrong, why: yes ? 'would mean it is not a copy, but it has the same things in the same order.' : `would mean the row is a copy, but it ${short}.` } }, alsoRight: [] };
+}
+const oi1Nouns = (rows) => [...new Set((rows || []).flat().filter((t) => OI1_PIECES.includes(t)))];
+const oi1Words = (rows) => (rows || []).map((r, i) => `${i === 0 ? 'a pattern' : 'and under it a row'}: ${r.map((t) => (t === '?' ? 'a missing piece' : t)).join(', ')}`).join(', ');
+Object.assign(GENERATORS, {
+    'p3-copy-which': (rng) => oi1Which3(rng), 'p3-copy-gap': (rng) => oi1Gap(rng, 3), 'p3-copy-yesno': (rng) => oi1YesNo3(rng), 'p3-copy-not': (rng) => oi1Not3(rng), 'p3-copy-hear': (rng) => oi1Hear(rng, 3),
+    'p4-copy-which': (rng) => oi1Which4(rng), 'p4-copy-say': (rng) => oi1Say4(rng), 'p4-copy-gap': (rng) => oi1Gap(rng, 4), 'p4-copy-yesno': (rng) => oi1YesNo4(rng), 'p4-copy-hear': (rng) => oi1Hear(rng, 4),
+});
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
 const CONTINENTS7 = ['Africa', 'Antarctica', 'Asia', 'Australia', 'Europe', 'North America', 'South America'];
 const WORLD_FEATURES = [['The Sahara', 'Africa', 'Desert'], ['The Nile', 'Africa', 'River'], ['The Himalayas', 'Asia', 'Mountain range'], ['The Gobi', 'Asia', 'Desert'], ['The Alps', 'Europe', 'Mountain range'], ['The Rocky Mountains', 'North America', 'Mountain range'], ['The Mississippi', 'North America', 'River'], ['The Amazon rainforest', 'South America', 'Rainforest'], ['The Andes', 'South America', 'Mountain range'], ['The Great Barrier Reef', 'Australia', 'Reef']];
@@ -60937,6 +61183,9 @@ function describeChoice(choice, q = null) {
     const whr = /^where:([a-z.-]+)$/.exec(raw);
     if (whr && oh1Scene(whr[1]))
         return oh1Scene(whr[1]).type === 'lone' ? 'the ' + whr[1] : oh1Said(whr[1]);
+    const rowOf = oi1RowOf(raw);
+    if (rowOf)
+        return `the row ${oi1Said(rowOf)}`;
     const m = /^dots:(\d+)$/.exec(raw);
     if (m)
         return `the group with ${m[1]}`;
@@ -69509,6 +69758,50 @@ const WONDER = [
         closing: 'If you were first in line, where would you lead everyone?',
     },
     {
+        id: 'w-early-friend-copied-my-pattern',
+        theme: 'feelings',
+        stage: 'early',
+        courseIds: ['first-steps-pk'],
+        answerMode: 'pick',
+        prompt: 'You make a pattern. Red, red, blue, red, red, blue. Your friend copies it just right. How does that feel?',
+        options: ['Proud', 'A little mad', 'Both'],
+        simple: [
+            { voice: 'A scientist says', says: 'Dad waved, and I waved back. Technically, I was copying him! I had learned every word I knew that way.' },
+            { voice: 'An artist says', says: 'My friend copied my stripes, the same colors. Hers came out wide and wavy! I think a copy shows whose hand made it.' },
+            { voice: 'A grandparent of faith says', says: 'Grandmother bowed her head, so I did too. I peeked. My baby brother had bowed his! I believe we copy the ones we love.' },
+            { voice: 'A skeptic says', says: 'My sister copied my row of trucks. I was mad! I checked my row. Nothing was gone. So what had she taken?' },
+        ],
+        perspectives: [
+            { voice: 'A scientist', says: 'A boy from next door came to play one afternoon, and I laid out my big wooden blocks in a row, red, red, blue, red, red, blue. He looked at my row, and he made one just like it. I did not like that at all. I told my dad that the boy was copying me. My dad did not answer right away. He waved at me from his chair, and before I could think, I waved back. Then he clapped two times, and I clapped two times. He asked me who was copying now. That made me laugh out loud. It also made me wonder how much of what I knew had come to me that way. So I made a list. I had learned to wave by copying somebody. I had learned to clap that way, and to hold a spoon, and to say hello. Every word I knew was a word that somebody else had said first. Technically, I had been copying since I was a baby. It was how I had learned nearly everything. The boy from next door was only doing what I did all day long. So I showed him my next pattern, and I went slowly, so that he could see how it went.' },
+            { voice: 'An artist', says: 'I painted stripes on a big sheet of paper, red, red, blue, and again, all the way across. My friend sat down beside me and painted the very same stripes on her paper. At first I felt a little mad. They were my stripes, and I had thought of them first. Then we held our two papers up side by side. Her stripes were wide and wavy, and they leaned a little, the way grass leans in the wind. Mine were thin and straight. Hers had a drip of blue running down from one corner. It was the same pattern, red, red, blue, and anyone could see that. But nobody would have mixed up the two papers. Her hand was in hers, and my hand was in mine. I think that a copy is never only a copy. The pattern can go from one person to another, but the hand that makes it shows in every line. After that, I liked it when she copied me. I wanted to see what my idea would look like when it came out of somebody else. My mom hung both papers on the wall, mine next to hers.' },
+            { voice: 'A grandparent of faith', says: 'On Sundays we ate supper with my grandmother. Before we ate, she shut her eyes and bowed her head, and she said a few quiet words of thanks. I watched her do it for a long time. One Sunday I shut my eyes and bowed my head just the way she did. I did not know all her words yet, so I said the ones I knew. Then I opened one eye to see if I had done it right. My baby brother sat across from me in his high chair, between my mother and my father. His eyes were squeezed shut, and his chin was down on his bib. My own baby brother was copying me! I had been copying my grandmother, and he had been copying me, and not one of us had said a word about it. Nobody had told him to do it. I think he did it for the same reason I did. I wanted to be like her, and he wanted to be like me. I believe that we copy the ones we love. It is a way of saying so before we have the words. After that, when my brother copied me, I tried to hear what he was saying. My grandmother opened her eyes and smiled at the two of us.' },
+            { voice: 'A skeptic', says: 'I lined up my trucks across the porch floor one morning, big, big, little, big, big, little. My little sister watched me do it from beside my grandpa\'s chair. Then she got her own trucks and made a row right next to mine, big, big, little, big, big, little. I was mad about it. I told my grandpa that she had taken my pattern. He looked over his newspaper and asked me what was missing. I said that I did not know yet. He told me to go and check. That sounded silly to me, but I checked. I counted my trucks, and not one of them was gone. I looked at my row, and it still went big, big, little, big, big, little. I even looked under the porch chair. So what had she taken? I could not find one thing. If she had taken a truck, I would have had one truck less. But she had taken a pattern, and I still had all of it. I am not sure that a pattern can be taken at all. Maybe it can only be shared, whether I mean to share it or not. I was still a little mad, but I could not say what about. My sister clapped at her row, and I showed her where one more truck could go.' },
+        ],
+        closing: 'Who do you like to copy?',
+    },
+    {
+        id: 'w-early-copied-it-wrong',
+        theme: 'failure',
+        stage: 'early',
+        courseIds: ['very-first-steps-pk3'],
+        answerMode: 'pick',
+        prompt: 'You copy a pattern. Red, blue, red, blue. Yours comes out red, red, blue, blue. Is it a mistake, or a new pattern?',
+        options: ['A mistake', 'A new pattern', 'Both'],
+        simple: [
+            { voice: 'A scientist says', says: 'My copy went red, red, blue, blue. I kept going, and it repeated! Technically, it was a wrong copy and a real pattern.' },
+            { voice: 'An artist says', says: 'Mom\'s dots hopped, one red, one blue. Mine went two by two, like slow steps! I think my slip made a new feeling.' },
+            { voice: 'A grandparent of faith says', says: 'My row came out wrong. Two birds sang, each its own song. I believe God made room for both. Mother showed me hers again.' },
+            { voice: 'A skeptic says', says: 'I copied Grandpa\'s row wrong. Then he copied mine and slipped too, back to red, blue, red, blue! Now whose row was the mistake?' },
+        ],
+        perspectives: [
+            { voice: 'A scientist', says: 'My dad laid eight big blocks in a row on the rug. They went red, blue, red, blue, red, blue, red, blue. He asked me to copy his row with my own blocks. I worked fast, and my row came out red, red, blue, blue, red, red, blue, blue. My dad asked me to say both rows out loud. I said his, and then I said mine, and I heard it right away. I had made a mistake. But I did not want to stop there, since I had a question. Was my row a mess, or was it a pattern too? I knew a way to test it. A pattern repeats, so I said my row again, four blocks at a time. I said red, red, blue, blue, and then I said red, red, blue, blue again. It was the same thing both times! Then I added four more blocks the same way, and it said the same thing once more. A mess would not have done that. Technically, my row was two things at once. As a copy of my dad\'s row, it was wrong. As a row of its own, it was a pattern, and it kept going as long as I had blocks. I made the copy again, and this time it matched. I kept my other row on the rug beside it until supper.' },
+            { voice: 'An artist', says: 'My mom and I were painting a border along the bottom of a long paper. She painted fat dots, red, blue, red, blue, eight of them in all. I was to copy her dots on my end of the paper. I painted red, red, blue, blue, and then red, red, blue, blue again. I did not see it until we both stepped back. My end looked different from hers, and that surprised me. We had used the same two colors, and the same number of each. But her dots seemed to hop, one red, one blue, quick as a rabbit. My dots went two by two, and they looked like slow, wide steps. I had only put the same dots in a new order, and the whole feeling had changed! My mom said that we could paint over my end. I asked her to wait a little. I had not picked slow steps. My hand had picked them for me, and then my eyes liked them. I think the feeling of a pattern comes from how soon its colors take turns. So we left the border the way it was, hopping at one end and stepping at the other. Then I painted her dots the right way on a new paper, so that I would know how.' },
+            { voice: 'A grandparent of faith', says: 'My mother kept pots of flowers along the edge of our porch, and she liked them in a row. They went red, white, red, white, all the way along. One spring morning she gave me four small pots to set out on the bottom step. I meant to copy her row. Mine came out red, red, white, white. I saw it when I stood back, and my face went hot. I thought that I had spoiled her porch. I bent down to pull my pots away, but my mother put her hand on mine, and she told me to listen. Two birds were singing in the hedge. One sang two quick notes and then a long one. The other sang a long note first, and nothing like its neighbor. My mother said that she had never once heard the two of them sing the same song. I believe that God made room for more than one pattern. There is room for the first bird, and for the second, and for a girl who mixed up the flowers. Then my mother showed me her row again, slowly, and I said it with her. She gave me four more pots, and I set them out beside my first four, red, white, red, white. We watered every one of them, her row and both of mine.' },
+            { voice: 'A skeptic', says: 'My grandpa set four plastic cups in a row on the kitchen table, red, blue, red, blue. He told me to copy it. I set mine out underneath, and I got red, red, blue, blue. My big brother laughed and said that mine was wrong. I looked, and he was right. It did not match his row. But I wondered what made it wrong. My row was only wrong since Grandpa had made his first. If I had made mine first, his would have been the one that did not match. I wanted to test that idea. So I asked my grandpa to shut his eyes while I cleared his cups away. Then I told him to copy my row this time. He started out just fine. But his hands were used to his own pattern, and out came red, blue, red, blue! My brother laughed again, and this time he laughed at Grandpa. Now whose row was the mistake? It was the same row that had been right a minute before. I think a row is not a mistake all by itself. It is only a mistake as a copy of some other row. I still do not know what to call mine. My grandpa said that it was my pattern now, and he copied it again until he got it.' },
+        ],
+        closing: 'What two colors would you put in a pattern of your own?',
+    },
+    {
         id: 'w-growing-left-it-at-home',
         theme: 'failure',
         stage: 'growing',
@@ -74245,6 +74538,8 @@ const PREK_TAUGHT = [
             { framework: 'TEKS', code: 'PK3.V.B.1', text: 'Child recognizes two-dimensional shapes including circles, squares, rectangles, and triangles regardless of size and orientation.', moduleIds: ['triangles-too', 'rectangles-too'] },
             { framework: 'TEKS', code: 'PK3.V.B.3', text: 'Child creates shapes including circles, squares, rectangles, and triangles using materials and/or manipulatives with support.', moduleIds: ['make-a-shape'] },
             { framework: 'TEKS', code: 'PK3.V.B.4', text: 'Child uses positional words including in, on, and under with support.', moduleIds: ['in-on-under'] },
+            { framework: 'TEKS', code: 'PK3.V.D.2', text: 'Child duplicates simple repeating AB patterns using objects, actions, or sounds.', moduleIds: ['copy-the-pattern'] },
+            { framework: 'CCSS', code: 'ELOF.P-MATH.7', text: 'Understands simple patterns.', moduleIds: ['copy-the-pattern'] },
             { framework: 'TEKS', code: 'PK3.V.C.1', text: 'Child explores the heights or lengths of people or objects and uses language including bigger, smaller, longer, shorter, or taller with support.', moduleIds: ['big-and-small'] },
             { framework: 'TEKS', code: 'PK3.I.C.1', text: 'Child begins to use effective verbal and nonverbal communication skills, home language, assistive communication, or other preferred methods to develop positive relationships with adults and peers.', moduleIds: ['please-and-thank-you', 'talk-with-a-friend'] },
             { framework: 'TEKS', code: 'PK3.I.A.1', text: 'Child is building awareness of where own body is in space and an understanding of personal boundaries.', moduleIds: ['talk-with-a-friend', 'my-body-my-space'] },
@@ -74388,12 +74683,13 @@ const PREK_TAUGHT = [
             { framework: 'TEKS', code: 'PK4.V.B.2', text: 'Child recognizes three-dimensional shapes including spheres, cubes, cylinders, and cones.', moduleIds: ['match-the-solids'] },
             { framework: 'TEKS', code: 'PK4.V.C.1', text: 'Child recognizes and compares the attributes of heights or lengths of people or objects using language including longer, shorter, taller, higher, lower or same.', moduleIds: ['bigger-and-smaller'] },
             { framework: 'TEKS', code: 'PK4.V.D.1', text: 'Child sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different.', moduleIds: ['colours', 'same-and-different', 'match-the-vehicles', 'match-the-things', 'match-the-water-animals', 'match-the-land-animals', 'match-the-shapes', 'match-the-solids'] },
+            { framework: 'TEKS', code: 'PK4.V.D.2', text: 'Child duplicates simple repeating AB AAB, and ABB patterns using objects, actions, or sounds.', moduleIds: ['copy-a-pattern'] },
             { framework: 'TEKS', code: 'PK4.V.D.3', text: 'Child extends and creates simple repeating AB, AAB, or ABB patterns using objects, actions, or sounds with support.', moduleIds: ['patterns'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.1', text: 'Knows number names and the count sequence.', moduleIds: ['count-to-3', 'connect-the-dots', 'count-to-thirty'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.3', text: 'Understands the relationship between numbers and quantities.', moduleIds: ['count-to-3', 'more-and-fewer-5', 'show-ten'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.4', text: 'Compares numbers.', moduleIds: ['more-and-fewer-5', 'which-came-first', 'which-came-second'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.5', text: 'Associates a quantity with written numerals up to 5 and begins to write numbers.', moduleIds: ['count-to-3'] },
-            { framework: 'CCSS', code: 'ELOF.P-MATH.7', text: 'Understands simple patterns.', moduleIds: ['patterns'] },
+            { framework: 'CCSS', code: 'ELOF.P-MATH.7', text: 'Understands simple patterns.', moduleIds: ['copy-a-pattern', 'patterns'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.8', text: 'Measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.', moduleIds: ['same-and-different', 'match-the-water-animals', 'bigger-and-smaller', 'big-bigger-biggest'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.9', text: 'Identifies, describes, compares, and composes shapes.', moduleIds: ['match-the-shapes', 'match-the-solids', 'draw-the-shapes', 'any-size-any-turn', 'build-a-shape'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.10', text: 'Explores the positions of objects in space.', moduleIds: ['above-below-between', 'first-and-last'] },
@@ -86211,6 +86507,62 @@ STORIES['first-and-last'] = {
         '[slowly, warmly] First is at the front of the line, and last is at the end.',
     ],
 };
+STORIES['copy-the-pattern'] = {
+    about: 'a long table set for the cousins, a little table whose row starts with the other color, and one plate carried to the other end',
+    more: [{ serial: 'S4413', after: 2, alt: 'The boy with both arms up beside the little table, its four plates in a row, blue, red, blue, red, the long table behind him with its plates red, blue, red, blue' }, { serial: 'S4414', after: 4, alt: 'The boy at the long table with one finger on the red plate that starts its row, red, blue, red, blue, his mom beside him' }, { serial: 'S4415', after: 6, alt: 'The boy setting a blue plate down at the end of the row on the little table, the row now red, blue, red, blue, the same as the row on the long table behind it' }, { serial: 'S4416', after: 7, alt: 'The boy and his mom in a big hug beside the two tables, each table with its row of plates, red, blue, red, blue' }],
+    title: 'The little table', art: 'S4412', cast: [],
+    alt: 'A mom setting the last of four big paper plates in a row on a long table, red, blue, red, blue, a small boy watching from beside a little table with nothing on it',
+    words: [
+        'The cousins were coming for lunch! Mom set big paper plates in a row down the long table. Red, blue, red, blue.',
+        'She gave Fabian two red plates and two blue ones for the little table. Make a copy of my row, said Mom.',
+        'Fabian set his plates down one at a time. Blue, red, blue, red. All done! he said.',
+        'Then he looked at the long table, and his smile went away. But I took turns with my colors, just like you! said Fabian.',
+        'Where does my row start? asked Mom. Fabian went to the long table and touched her first plate. Red! said Fabian.',
+        'Then he went back and touched his own first plate. Mine starts with blue! he said. It has to start with red, like yours!',
+        'So he picked up that blue plate and set it down at the other end. Now it goes red, blue, red, blue! said Fabian.',
+        'He pointed at the first plate on each table. Red and red, he said. My row is a copy now! Mom hugged him tight, and the doorbell rang.',
+        'A copy starts the same way, with the same things in the same order.',
+    ],
+    audio: [
+        '[warmly] The cousins were coming for lunch! [calmly] Mom set big paper plates in a row down the long table. [slowly] Red, blue, red, blue.',
+        '[calmly] She gave Fabian two red plates and two blue ones for the little table. [in a warm, easy voice, kindly] Make a copy of my row, said Mom.',
+        '[calmly] Fabian set his plates down one at a time. [slowly] Blue, red, blue, red. [in a small, eager voice, proudly] All done! he said.',
+        '[slowly] Then he looked at the long table, and his smile went away. [in a small, eager voice, puzzled] But I took turns with my colors, just like you! said Fabian.',
+        '[pause] [in a warm, easy voice, curious] Where does my row start? asked Mom. [calmly] Fabian went to the long table and touched her first plate. [in a small, eager voice, brightly] Red! said Fabian.',
+        '[calmly] Then he went back and touched his own first plate. [in a small, eager voice, surprised] Mine starts with blue! he said. It has to start with red, like yours!',
+        '[cheerful] So he picked up that blue plate and set it down at the other end. [in a small, eager voice, delighted] Now it goes red, blue, red, blue! said Fabian.',
+        '[calmly] He pointed at the first plate on each table. [in a small, eager voice, proudly] Red and red, he said. My row is a copy now! [warmly] Mom hugged him tight, [a doorbell ringing] and the doorbell rang.',
+        '[slowly, warmly] A copy starts the same way, with the same things in the same order.',
+    ],
+};
+STORIES['copy-a-pattern'] = {
+    about: 'a quilt for a girl\'s bed, a second row of squares that will not look like the first, and what saying a row out loud tells her',
+    more: [{ serial: 'S4418', after: 3, alt: 'The girl sitting back and looking at two rows of cloth squares on the rug, her grandpa\'s row yellow, yellow, green, yellow, yellow, green, and her own row under it yellow, green, green, yellow, green, green' }, { serial: 'S4419', after: 4, alt: 'The girl touching the green square that is third in her grandpa\'s row, her grandpa kneeling beside her, her own row under his' }, { serial: 'S4420', after: 6, alt: 'The girl laying a yellow square in her row with a green square in her other hand, both rows now yellow, yellow, green, yellow, yellow, green, her grandpa smiling' }, { serial: 'S4421', after: 7, alt: 'The girl laying a green square in a third row that begins yellow, yellow, green, under two rows that match, her grandpa smiling beside her' }],
+    title: 'The second row', art: 'S4417', cast: [],
+    alt: 'A grandpa laying down the last of six big cloth squares in a row on a rug, yellow, yellow, green, yellow, yellow, green, a small girl kneeling beside a pile of yellow and green squares',
+    words: [
+        'Grandpa was making a quilt for Felicity\'s bed. He laid big soft squares in a row on the rug. Yellow, yellow, green, yellow, yellow, green.',
+        'I want every row to match, said Grandpa. Can you copy mine for row two?',
+        'Felicity took squares from Grandpa\'s pile and laid her row right under his. Yellow, green, green, yellow, green, green.',
+        'She sat back to look. Both rows had yellow and green, and both had two of one color side by side. So why did her row look different from his?',
+        'Say mine out loud, said Grandpa, and stop when it starts over. Felicity touched his squares one by one. Yellow, yellow, green, she said.',
+        'Next she touched her own squares the same way. Yellow, green, green! Mine says green two times, said Felicity, and yours says yellow two times!',
+        'So she checked the square above each of hers. Yellow, not green, she said, and she changed two greens for yellows.',
+        'Then she said her row again. Yellow, yellow, green! Now mine says the same, said Felicity, and she started row three all by herself.',
+        'Say a pattern out loud, and its copy says the same.',
+    ],
+    audio: [
+        '[warmly] Grandpa was making a quilt for Felicity\'s bed. [calmly] He laid big soft squares in a row on the rug. [slowly] Yellow, yellow, green, yellow, yellow, green.',
+        '[in a slow, gravelly voice, kindly] I want every row to match, said Grandpa. Can you copy mine for row two?',
+        '[calmly] Felicity took squares from Grandpa\'s pile and laid her row right under his. [slowly] Yellow, green, green, yellow, green, green.',
+        '[calmly] She sat back to look. [thoughtful] Both rows had yellow and green, and both had two of one color side by side. [curious] So why did her row look different from his?',
+        '[pause] [in a slow, gravelly voice, kindly] Say mine out loud, said Grandpa, and stop when it starts over. [calmly] Felicity touched his squares one by one. [in a quick, sunny voice, slowly] Yellow, yellow, green, she said.',
+        '[thoughtful] Next she touched her own squares the same way. [in a quick, sunny voice, surprised] Yellow, green, green! [in a quick, sunny voice, delighted] Mine says green two times, said Felicity, and yours says yellow two times!',
+        '[calmly] So she checked the square above each of hers. [in a quick, sunny voice, thoughtful] Yellow, not green, she said, [cheerful] and she changed two greens for yellows.',
+        '[calmly] Then she said her row again. [in a quick, sunny voice, slowly] Yellow, yellow, green! [in a quick, sunny voice, delighted] Now mine says the same, said Felicity, [cheerful] and she started row three all by herself.',
+        '[slowly, warmly] Say a pattern out loud, and its copy says the same.',
+    ],
+};
 const COURSE_STORIES = {
     'very-first-steps-pk3': { title: 'The mixed-up picnic', about: 'three friends sort a mixed-up picnic basket by color, size and how many, and ask for the last cookie kindly', art: 'CS613', alt: 'Three small children and their teacher on a red picnic blanket in a park, with a big basket, cups and bowls around them', cast: ['Chloe', 'Mike', 'Frederick'], words: ['Chloe, Mike and Frederick were going on a picnic in the park with their teacher, Miss Hazel. Chloe carried the blanket, and it was red, red like a strawberry. Mike carried the big basket with both arms. Frederick carried nothing at all, because he was busy watching a bug.', 'They spread the red blanket on the grass and opened the basket. Oh no! Everything was mixed up. Cups and bowls and napkins and socks were all tumbled together. Socks? said Mike. Who packs socks for a picnic?', 'Those are my rain socks, in case it rains, said Chloe with a laugh. She pulled out two. They did not match! One was blue with stars, and one was green with stripes. She dug again, down to the bottom of the basket, and found the other blue sock with stars. Now they matched.', 'Next came the cups, two red and two blue. Chloe put the red cups on one side and the blue cups on the other. Mike frowned. How do you know which is which? Chloe held one up and looked at it closely, the way she always did. Look at the color, she said. Red is red, and blue is blue.', 'Then the bowls came out, a big bowl, a middle-size bowl and a little bowl. Frederick lined them up from the biggest to the littlest. The cookies go in the big bowl, he said, because there are lots of cookies. And the crackers go in the little bowl.', 'Mike counted the crackers, one, two, and there were just two. And how many cookies are in the big bowl? he asked. Let\'s count them, said Miss Hazel. So they counted together, one, two, three, four. Four cookies are more than two crackers! said Mike. And two crackers are fewer than four cookies, said Chloe.', 'Chloe took a napkin and a crayon from the basket and made three dots. She joined them, one, two, three, and back to one. A triangle! Frederick folded his bread corner to corner, and now his sandwich was almost a triangle too.', 'At the end there was one cookie left. Mike reached for it, then stopped and looked at his friends. May I have the last cookie, please? Chloe nodded, and Frederick nodded too. Thank you, said Mike. Then he gave it to Frederick, who had been too busy with his bug to eat even one.', 'Look closely at color, shape and size, and count to find how many. Kind words make sharing easy.'], more: [{ serial: 'CS614', after: 1, alt: 'Socks, cups, bowls and napkins tumbled together in an open picnic basket' }, { serial: 'CS615', after: 3, alt: 'A small girl holding up a red cup beside one red cup and two blue cups on a red blanket' }, { serial: 'CS616', after: 4, alt: 'A big bowl, a middle-size bowl and a little bowl, all empty, lined up on a red picnic blanket' }, { serial: 'CS617', after: 6, alt: 'A napkin with a crayon triangle beside a sandwich folded into almost a triangle' }, { serial: 'CS618', after: 7, alt: 'A small boy giving the last cookie to a friend on a red picnic blanket' }] },
     'listen-and-point-pk3': { title: 'The ball that rolled away', about: 'a red ball lost in the park, and the shapes, sounds and letters that helped Mike find it', art: 'CS619', alt: 'A small boy holding a red ball at the top of a grassy hill in a park, a woman in a red coat beside him', cast: ['Mike', 'Georgette'], words: ['Mike was three, and his favorite thing was his red ball, round all over. One windy morning he took it to the park with Georgette, who wore her red coat.', 'At the top of a grassy hill, Mike set the ball down so Georgette could tie his shoe. When he looked up, the ball was gone! He looked under the bench and behind the big tree, but he could not find his ball anywhere.', 'Mike\'s lip began to shake, and Georgette knelt down beside him. Let\'s think, she said. Your ball is round all over, with no corners at all. What do round things do?', 'They roll! said Mike. Yes, said Georgette, round things like your ball roll, but things with corners, like the bench, do not. And on a hill, a ball rolls down. Mike looked down the long slope of grass to the pond at the bottom. It must have rolled all the way down there!', 'So down the hill they went, and Mike listened as they walked. Buzz! A bee was busy on a yellow flower. Quack! Ducks paddled on the pond below. You can hear who is near before you see them, said Georgette.', 'At the bottom stood a sign with big letters and an arrow. Mike could not read it yet, but he found a letter he knew. B, with two round bumps on one side! B, like ball! There was an A too, with two slanted sides that met at the top, and a bar across. That sign says boats, said Georgette, and the arrow points to the water. Boat starts with B, she said, and arrow starts with A.', 'Mike looked out at the pond. Lily pads floated on the water, green and green and green, and one round thing was red. Which one is different? asked Georgette. Mike saw it at once, the red one, his ball!', 'But the ball was out of reach, and something was sitting on top of it. Ribbit! A little green frog! Mike laughed so hard that the frog jumped off with a splash. The splash and the wind pushed the ball to the edge. Mike waited on the grass while Georgette scooped it out.', 'Before they went home, Georgette played a game on the grass by the pond. She said a word, and Mike found the real thing. Cloud! Mike pointed up at a puffy white cloud in the sky. Fish! Holding Georgette\'s hand, he pointed down at an orange fish swimming in the water. Ball! He held his ball up high and hugged it.', 'Listen closely and look closely. Sounds, shapes and letters are clues all around you.'], more: [{ serial: 'CS620', after: 3, alt: 'A grassy slope running down to a pond, a small boy pointing down the hill' }, { serial: 'CS621', after: 4, alt: 'A bee on a yellow flower, with ducks paddling on a pond below' }, { serial: 'CS622', after: 6, alt: 'A red ball floating among green lily pads on a pond' }, { serial: 'CS623', after: 7, alt: 'A little green frog sitting on a red ball floating on a pond' }, { serial: 'CS624', after: 8, alt: 'A small boy pointing up at a puffy white cloud, a woman in a red coat beside him by a pond' }] },
@@ -89831,6 +90183,8 @@ const COLOR_PAGES = {
     'in-on-under': ['D361', 'A big ball inside an open cardboard box with its flaps up, a teddy bear sitting on a little bed, and a cat sitting under a small table'],
     'above-below-between': ['D362', 'A low toy shelf with two shelves, a teddy bear on the top shelf just above a ball on the bottom shelf, and a block between a cup and the ball on the bottom shelf'],
     'first-and-last': ['D363', 'A duck, a dog and a pig walking in a line along a path toward a small pond, beside a big tree'],
+    'copy-the-pattern': ['D364', 'Two rows of four big soft toys on a classroom rug, one row right under the other, each row a big block, a big ball, a big block and a big ball'],
+    'copy-a-pattern': ['D365', 'Two rows of six big soft toys on a classroom rug, one row right under the other, each row a big block, a big block, a big ball, a big block, a big block and a big ball'],
 };
 STORIES["red-and-blue"].audio = ["[cheerful] Mia had a bucket of red balls, red like a strawberry. [playful] Sam had a bucket of blue balls, blue like the sky.", "[excited] They tipped both buckets out on the grass, and the balls rolled together into one jumble.", "[warmly] Time to tidy up, said Mia's mom. [puzzled] Mia looked at the jumble and scratched her head. Which balls are mine? she asked.", "[thoughtful] She picked up one ball and felt it, and then another. [slowly] They were the same size and the same shape, and they felt the same.", "[gently] Colors help us tell things apart, said Mia's mom. [curious] Mia looked again, [delighted] and she grinned. Mine are the red ones! she said.", "[proud] Mia put the red ones together in her bucket, and Sam put the blue ones together in his.", "[slowly, warmly] Red and blue are colors. Colors help us tell things apart and sort them into groups."];
 STORIES["find-the-match"].audio = ["[excited] Snow! Leo wanted to go out, so he needed his mittens. [curious] He found one, and it was red.", "[worried] One mitten, but two hands, so one hand would be cold. [whispering] Where was the other one?", "[rushed] Leo tipped the basket over, and out came mittens and gloves of every kind. [amazed] Blue ones, black ones and striped ones.", "[thoughtful] He held up a blue mitten, the same shape as his, but not the same color. [curious] Then he found a red glove with fingers. [disappointed] Same color, but not the same shape!", "[gasps] At last he saw it, a red mitten, just like the first. He put them side by side, the same shape and the same color. [delighted] A match!", "[happy] Two red mittens meant two warm hands, and Leo ran out to play in the snow with Dad.", "[slowly, warmly] The same means just alike, the same shape and the same color."];
@@ -90271,7 +90625,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-14 08:53 AM CST';
+const BUILD_STAMP = '2026-12-15 03:16 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -90481,6 +90835,30 @@ function PatternRow({ items, colour, k = 1 }) {
         ? react_1.default.createElement("span", { key: i, style: { width: '100%', aspectRatio: '1 / 1', boxSizing: 'border-box', borderRadius: 12, border: `3px dashed ${B.muted}`, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: Math.round(size / 2.4), lineHeight: 1, color: B.muted, fontWeight: 700 } }, "?")
         : react_1.default.createElement("span", { key: i, className: "edu-fit" },
             react_1.default.createElement(ShapePic, { name: it, size: size, color: SWATCH[colour] || B.green })))));
+}
+const OI1_ICON_GROW = { dog: [1.22, 53], pig: [1.3, 48] };
+function OI1Piece({ tok, size, tile = false }) {
+    if (OI1_SETS.colors.includes(tok))
+        return react_1.default.createElement(ShapePic, { name: "circle", size: size, color: SWATCH[tok], tile: tile });
+    if (OI1_SETS.shapes.includes(tok))
+        return react_1.default.createElement(ShapePic, { name: tok, size: size, color: SWATCH.green, tile: tile });
+    return react_1.default.createElement(IconPic, { name: tok, size: size, tile: tile, grow: OI1_ICON_GROW[tok] || null });
+}
+function OI1Row({ items, size = 48, tile = false, label = false }) {
+    const muted = tile ? C.muted : B.muted;
+    return (react_1.default.createElement("div", { "data-copy-row": items.join('.'), ...(label ? { role: 'img', 'aria-label': oi1Said(items) } : {}), style: { display: 'grid', gridTemplateColumns: `repeat(${items.length}, minmax(0, ${size}px))`, columnGap: `${Math.round(size * 0.2)}px`, justifyContent: 'center', alignItems: 'center' } }, items.map((t, i) => (t === '?'
+        ? react_1.default.createElement("span", { key: i, "data-copy-gap": "", "aria-hidden": "true", style: { width: '100%', aspectRatio: '1 / 1', boxSizing: 'border-box', borderRadius: 12, border: `3px dashed ${muted}`, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: Math.round(size / 2.4), lineHeight: 1, color: muted, fontWeight: 700 } }, "?")
+        : react_1.default.createElement("span", { key: i, className: "edu-fit", "aria-hidden": "true" },
+            react_1.default.createElement(OI1Piece, { tok: t, size: size, tile: tile }))))));
+}
+function OI1Copy({ rows, k = 1, piece = null }) {
+    const wide = typeof window !== 'undefined' && window.innerWidth >= 700;
+    const size = Math.round((piece || (wide ? 64 : 52)) * k);
+    return (react_1.default.createElement("div", { "data-copy": rows.map((r) => r.join('.')).join('|'), role: "img", "aria-label": oi1Words(rows), style: { display: 'grid', rowGap: 6 } },
+        react_1.default.createElement(OI1Row, { items: rows[0], size: size }),
+        rows[1] ? react_1.default.createElement("svg", { "aria-hidden": "true", viewBox: "0 0 24 16", width: "24", height: "16", style: { display: 'block', margin: '0 auto' } },
+            react_1.default.createElement("path", { d: "M12 1 L12 13 M6 8 L12 14 L18 8", stroke: B.muted, strokeWidth: "2.6", fill: "none", strokeLinecap: "round", strokeLinejoin: "round" })) : null,
+        rows[1] ? react_1.default.createElement(OI1Row, { items: rows[1], size: size }) : null));
 }
 function ClockPic({ hour, minute = 0, size = 120, paper = false }) {
     const P = paper ? B : C;
@@ -93728,9 +94106,9 @@ function Picture(props) {
     const noted = note === true || (note !== false && visualStandIn(props.visual));
     const drawing = noted ? react_1.default.createElement(NotedDrawing, { animKey: props.animKey },
         react_1.default.createElement(PictureInner, { ...rest })) : react_1.default.createElement(PictureInner, { ...rest });
-    const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'dots', 'swatch', 'item', 'spots', 'fingers', 'things', 'sticks', 'where'].includes(v.kind) && !(v.kind === 'pattern' && v.size);
+    const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'dots', 'swatch', 'copy', 'item', 'spots', 'fingers', 'things', 'sticks', 'where'].includes(v.kind) && !(v.kind === 'pattern' && v.size);
     const snug = snugKind(props.visual) || (props.visual.kind === 'pair' && !props.visual.stack && snugKind(props.visual.a) && snugKind(props.visual.b));
-    const side = props.visual.kind === 'pattern' ? 12 : 22;
+    const side = ['pattern', 'copy'].includes(props.visual.kind) ? 12 : 22;
     return C.mode === 'dark' && !bare ? react_1.default.createElement("div", { className: "edu-paper-picture", style: { background: C.paperBoard, borderRadius: 12, padding: snug ? `4px ${side}px` : '4px 10px', color: B.ink, ...(snug ? { width: 'fit-content', maxWidth: '100%', margin: '0 auto', boxSizing: 'border-box' } : {}) } }, drawing) : drawing;
 }
 function bigScale() { if (typeof window === 'undefined')
@@ -93740,6 +94118,14 @@ const MATCH_SIZE = { pic: 72, art: 84, item: 64, icon: 64 };
 const PRINT_TILE_GROW = { tree: [1.26, 53] };
 const BOOK_PAGE_SIZE = 120;
 const BOOK_PAGE_SHOWN = /^(?:page~(?:park|sea|sky)|drawing~(?:notail|nodoor|nowheel|farmfish|seacow))$/;
+const copyPieceSize = (q) => {
+    const v = q && q.visual;
+    if (!v || v.kind !== 'copy' || !Array.isArray(q.choices) || !q.choices.length)
+        return null;
+    if (q.choices.every((c) => /^row:/.test(String(c))))
+        return v.rows[0].length > 4 ? 42 : 52;
+    return q.choices.every((c) => /^(?:item|icon):/.test(String(c))) ? 64 : null;
+};
 const matchSize = (v, printTiles = false) => (v && v.kind === 'icon' && BOOK_PAGE_SHOWN.test(String(v.name)) ? BOOK_PAGE_SIZE : v && v.kind === 'icon' && (printTiles || /^drawing~/.test(String(v.name)) || DRAWN_WORDS[v.name]) ? 84 : MATCH_SIZE[v && v.kind]);
 const SHORT_PHONE_SEEN = { width: -1, height: -1, screen: -1, short: false };
 function seenHeight() { return framedFullHeight() ? Math.min(window.innerHeight, (window.screen && window.screen.availHeight) || window.innerHeight) : window.innerHeight; }
@@ -93912,6 +94298,9 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     if (visual.kind === 'pattern' && visual.size)
         return react_1.default.createElement("div", { key: animKey, className: animate ? 'edu-rise' : undefined, style: { padding: '6px 0' } },
             react_1.default.createElement(CountRow, { items: visual.items, colour: visual.colour || 'green', cell: visual.size, frame: visual.frame || 5, snap: !!visual.snap, gap: visual.gap || 8 }));
+    if (visual.kind === 'copy')
+        return react_1.default.createElement("div", { key: animKey, className: animate ? 'edu-rise' : undefined, style: { padding: typeof visual.size === 'number' && visual.overRows && C.mode !== 'dark' ? '6px 12px' : '6px 0' } },
+            react_1.default.createElement(OI1Copy, { rows: visual.rows, k: k, piece: typeof visual.size === 'number' ? visual.size : null }));
     if (visual.kind === 'pattern')
         return react_1.default.createElement("div", { key: animKey, className: animate ? 'edu-rise' : undefined, style: { padding: '6px 0' } },
             react_1.default.createElement(PatternRow, { items: visual.items, colour: visual.colour || 'green', k: k }));
@@ -94771,7 +95160,7 @@ function MoreInfoSheet({ insight, face, onClose, visual = null, young = false })
     const litAt = (i) => (lit && lit.i === i ? lit.s : null);
     const worded = [insight.answer, ...insight.wrong.map((w) => w.choice)].some((c) => typeof face(c) === 'string' && String(c).length > 3 && !Object.prototype.hasOwnProperty.call(VOICE_SOUNDS, String(c)));
     const drawn = (c) => typeof face(c) !== 'string' || !worded;
-    const wide = (c) => /^(look|print):/.test(String(c));
+    const wide = (c) => /^(look|print|row):/.test(String(c));
     const row = (c) => ({ display: 'grid', gridTemplateColumns: drawn(c) && !wide(c) ? '64px 1fr' : '1fr', gap: wide(c) ? 6 : 12, alignItems: 'center', padding: '10px 0', borderTop: `1px solid ${C.line}` });
     (0, react_1.useEffect)(() => {
         const back = typeof document !== 'undefined' ? document.activeElement : null;
@@ -108517,12 +108906,12 @@ function EduSphereScreens() {
         const shownVisual = q.visual && dotFrame && q.visual.kind === 'pattern' && q.visual.size ? { ...q.visual, frame: dotFrame, snap: true } : q.visual;
         const printTiles = q.type === 'choice' && Array.isArray(q.choices) && q.choices.some((c) => /^icon:/.test(String(c)) && !!DRAWN_WORDS[String(c).slice(5)]);
         const partsDrawnApart = !!q && (!!q.partsApart || (q.choices || []).filter((x) => /^parts:\d+-\d+$/.test(String(x))).every((x) => String(x).slice(6).split('-').reduce((s, v) => s + Number(v), 0) <= 5));
-        const choiceFace = (c, k = 1, paper = false) => (/^look:/.test(c) ? react_1.default.createElement(LookGroup, { token: c, k: k, tile: !paper }) : /^sticks:[a-z0-9-]+$/.test(c) ? react_1.default.createElement(OF1_Sticks, { show: c.slice(7), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^where:[a-z.-]+$/.test(c) ? react_1.default.createElement(WhereScene, { show: c.slice(6), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^fingers:\d+$/.test(c) ? react_1.default.createElement(OE3Fingers, { count: Number(c.split(':')[1]), size: Math.round(84 * k), tile: !paper }) : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? react_1.default.createElement(OE3Things, { count: Number(c.split('-')[1]), name: c.slice(7).split('-')[0], cell: Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k), tile: !paper }) : /^dots:(\d+)$/.test(c) ? react_1.default.createElement(DotGroup, { count: Number(c.split(':')[1]), size: Math.round(28 * k), frame: dotFrame || 5, snap: dotFrame > 0, tile: !paper, paper: paper }) : /^parts:\d+-\d+$/.test(c) ? react_1.default.createElement(PartsGroup, { a: Number(c.slice(6).split('-')[0]), b: Number(c.slice(6).split('-')[1]), apart: partsDrawnApart, size: Math.round(28 * k), tile: !paper, paper: paper }) : /^shape:/.test(c) ? react_1.default.createElement(ShapePic, { name: c.split(':')[1], color: paper ? B.green : undefined, size: Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k) }) : /^tens:(\d+)$/.test(c) ? react_1.default.createElement(TensGroup, { count: Number(c.split(':')[1]), size: Math.round(14 * k), paper: paper }) : /^bar:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), size: Math.round(18 * k), tile: !paper }) : /^tower:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), vertical: true, size: Math.round(14 * k), tile: !paper }) : /^solid:/.test(c) ? react_1.default.createElement(SolidPic, { name: c.slice(6).split('#')[0], color: paper ? B.green : undefined, size: Math.round(64 * k), tile: !paper }) : /^shares:/.test(c) ? react_1.default.createElement(SharesPic, { shape: c.split(':')[1], cut: c.split(':')[2], shaded: Number(c.split(':')[3] || 0), size: Math.round(72 * k) }) : /^dice:/.test(c) ? react_1.default.createElement(DicePic, { pips: Number(c.split(':')[1].split('#')[0]), size: Math.round(64 * k) }) : /^pic:/.test(c) ? react_1.default.createElement("span", { style: { display: 'flex', justifyContent: 'center' } },
+        const choiceFace = (c, k = 1, paper = false) => (/^look:/.test(c) ? react_1.default.createElement(LookGroup, { token: c, k: k, tile: !paper }) : /^sticks:[a-z0-9-]+$/.test(c) ? react_1.default.createElement(OF1_Sticks, { show: c.slice(7), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^where:[a-z.-]+$/.test(c) ? react_1.default.createElement(WhereScene, { show: c.slice(6), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^row:[a-z.]+$/.test(c) ? react_1.default.createElement(OI1Row, { items: c.slice(4).split('.'), size: Math.round((c.split('.').length > 4 ? 42 : 52) * (paper ? 1 : k)), tile: !paper, label: true }) : /^fingers:\d+$/.test(c) ? react_1.default.createElement(OE3Fingers, { count: Number(c.split(':')[1]), size: Math.round(84 * k), tile: !paper }) : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? react_1.default.createElement(OE3Things, { count: Number(c.split('-')[1]), name: c.slice(7).split('-')[0], cell: Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k), tile: !paper }) : /^dots:(\d+)$/.test(c) ? react_1.default.createElement(DotGroup, { count: Number(c.split(':')[1]), size: Math.round(28 * k), frame: dotFrame || 5, snap: dotFrame > 0, tile: !paper, paper: paper }) : /^parts:\d+-\d+$/.test(c) ? react_1.default.createElement(PartsGroup, { a: Number(c.slice(6).split('-')[0]), b: Number(c.slice(6).split('-')[1]), apart: partsDrawnApart, size: Math.round(28 * k), tile: !paper, paper: paper }) : /^shape:/.test(c) ? react_1.default.createElement(ShapePic, { name: c.split(':')[1], color: paper ? B.green : undefined, size: Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k) }) : /^tens:(\d+)$/.test(c) ? react_1.default.createElement(TensGroup, { count: Number(c.split(':')[1]), size: Math.round(14 * k), paper: paper }) : /^bar:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), size: Math.round(18 * k), tile: !paper }) : /^tower:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), vertical: true, size: Math.round(14 * k), tile: !paper }) : /^solid:/.test(c) ? react_1.default.createElement(SolidPic, { name: c.slice(6).split('#')[0], color: paper ? B.green : undefined, size: Math.round(64 * k), tile: !paper }) : /^shares:/.test(c) ? react_1.default.createElement(SharesPic, { shape: c.split(':')[1], cut: c.split(':')[2], shaded: Number(c.split(':')[3] || 0), size: Math.round(72 * k) }) : /^dice:/.test(c) ? react_1.default.createElement(DicePic, { pips: Number(c.split(':')[1].split('#')[0]), size: Math.round(64 * k) }) : /^pic:/.test(c) ? react_1.default.createElement("span", { style: { display: 'flex', justifyContent: 'center' } },
             react_1.default.createElement(StudentPicture, { name: c.slice(4).split('#')[0], size: Math.round(72 * k), tile: !paper })) : /^art:/.test(c) ? react_1.default.createElement("span", { style: { display: 'flex', justifyContent: 'center' } },
-            react_1.default.createElement(ColorThumb, { picture: c.slice(4).split('#')[0], size: Math.round(84 * k), thing: true })) : /^icon:drawing~/.test(c) || (printTiles && /^icon:/.test(c)) ? react_1.default.createElement(IconPic, { name: c.slice(5), size: Math.round(84 * k), grow: printTiles ? PRINT_TILE_GROW[c.slice(5)] || null : null, tile: !paper }) : /^icon:/.test(c) ? react_1.default.createElement(IconPic, { name: c.slice(5), size: Math.round(64 * k), tile: !paper }) : /^face:/.test(c) ? react_1.default.createElement(FeelingFace, { feeling: c.slice(5).split('#')[0], size: Math.round(84 * k) }) : /^swatch:/.test(c) ? react_1.default.createElement(Swatch, { colour: c.slice(7), size: Math.round(64 * k), tile: !paper }) : /^item:/.test(c) ? react_1.default.createElement(Item, { spec: c.slice(5), size: Math.round(64 * k), tile: !paper }) : /^clock:/.test(c) ? react_1.default.createElement(ClockPic, { hour: Number(c.split(':')[1]), minute: Number(c.split(':')[2]), size: Math.round(80 * k), paper: paper }) : /^digital:/.test(c) ? react_1.default.createElement(DigitalPic, { hour: Number(c.split(':')[1]), minute: Number(c.split(':')[2]), size: Math.round(96 * k), tile: !paper }) : /^array:/.test(c) ? react_1.default.createElement(ArrayPic, { rows: Number(c.slice(6).split('x')[0]), cols: Number(c.slice(6).split('x')[1]), size: Math.round(12 * k), paper: paper }) : /^print:/.test(c) ? react_1.default.createElement(PrintWords, { text: c.slice(6), size: Math.round(22 * k), paper: paper }) : sentenceWritings(q.choices) ? react_1.default.createElement(FitText, { size: Math.round(26 * k), min: 14, style: { fontWeight: 700 } }, c) : /^[A-Za-z]$/.test(c) && loneLetterAmongPictures(q.choices) ? react_1.default.createElement("span", { "data-tile-letter": "", style: { display: 'block', fontSize: Math.round(LETTER_TILE * k), fontWeight: 700, lineHeight: 1.1 } }, c) : c);
+            react_1.default.createElement(ColorThumb, { picture: c.slice(4).split('#')[0], size: Math.round(84 * k), thing: true })) : /^icon:drawing~/.test(c) || (printTiles && /^icon:/.test(c)) ? react_1.default.createElement(IconPic, { name: c.slice(5), size: Math.round(84 * k), grow: printTiles ? PRINT_TILE_GROW[c.slice(5)] || null : null, tile: !paper }) : /^icon:/.test(c) ? react_1.default.createElement(IconPic, { name: c.slice(5), size: Math.round(64 * k), tile: !paper, grow: q.visual && q.visual.kind === 'copy' ? OI1_ICON_GROW[c.slice(5)] || null : null }) : /^face:/.test(c) ? react_1.default.createElement(FeelingFace, { feeling: c.slice(5).split('#')[0], size: Math.round(84 * k) }) : /^swatch:/.test(c) ? react_1.default.createElement(Swatch, { colour: c.slice(7), size: Math.round(64 * k), tile: !paper }) : /^item:/.test(c) ? react_1.default.createElement(Item, { spec: c.slice(5), size: Math.round(64 * k), tile: !paper }) : /^clock:/.test(c) ? react_1.default.createElement(ClockPic, { hour: Number(c.split(':')[1]), minute: Number(c.split(':')[2]), size: Math.round(80 * k), paper: paper }) : /^digital:/.test(c) ? react_1.default.createElement(DigitalPic, { hour: Number(c.split(':')[1]), minute: Number(c.split(':')[2]), size: Math.round(96 * k), tile: !paper }) : /^array:/.test(c) ? react_1.default.createElement(ArrayPic, { rows: Number(c.slice(6).split('x')[0]), cols: Number(c.slice(6).split('x')[1]), size: Math.round(12 * k), paper: paper }) : /^print:/.test(c) ? react_1.default.createElement(PrintWords, { text: c.slice(6), size: Math.round(22 * k), paper: paper }) : sentenceWritings(q.choices) ? react_1.default.createElement(FitText, { size: Math.round(26 * k), min: 14, style: { fontWeight: 700 } }, c) : /^[A-Za-z]$/.test(c) && loneLetterAmongPictures(q.choices) ? react_1.default.createElement("span", { "data-tile-letter": "", style: { display: 'block', fontSize: Math.round(LETTER_TILE * k), fontWeight: 700, lineHeight: 1.1 } }, c) : c);
         const pickedNow = checked ? (readAloud ? [...wrongPicks, ...(wasCorrect ? [] : [String(given)])] : (wasCorrect ? [] : [String(given)])) : [];
         const insight = q.type === 'choice' ? choiceInsight(q, pickedNow, qHistory) : null;
-        const shortPictures = shortPhone() && q.type === 'choice' && Array.isArray(q.choices) && q.choices.every((c) => ONE_PICTURE_CHOICE.test(String(c))) && (!!q.visual || q.choices.length >= 3);
+        const shortPictures = shortPhone() && q.type === 'choice' && Array.isArray(q.choices) && (q.choices.every((c) => ONE_PICTURE_CHOICE.test(String(c))) || q.choices.every((c) => /^row:/.test(String(c)))) && (!!q.visual || q.choices.length >= 3);
         const itemAnswers = shortPictures && q.choices.every((c) => /^item:/.test(String(c)));
         const grownCard = !canSpeak() ? grownUpCard(q) : null;
         const cardKey = [attempt ? attempt.moduleId + ':' + attempt.seed : '', qIndex, q.genId || '', q.seed === undefined ? '' : q.seed].join('|');
@@ -108562,7 +108951,7 @@ function EduSphereScreens() {
                         react_1.default.createElement(RichText, { text: shownQ.story, size: 17, center: true, lineGap: 8, lit: !askedAt[0].whole && askedAt[0].lit >= 0 ? askedAt[0].lit : null, ahead: askedAt[0].reached === 0 })),
                     shownQ.prompt !== '' && readAlongOver(react_1.default.createElement("p", { "data-question-text": "", style: { fontSize: 20, fontWeight: 600, margin: shortPhone() ? '0 0 10px' : '0 0 14px', textAlign: 'center', textWrap: 'balance', scrollMarginTop: 12 } }, wholeHyphens(shownQ.prompt)), lookFor(askedAt[1], C.surface)),
                     q.visual && !cardHides && react_1.default.createElement("div", { "data-question-picture": "", style: { margin: shortPhone() ? '0 0 10px' : '0 0 14px' } },
-                        react_1.default.createElement(Picture, { visual: Array.isArray(q.choices) && q.choices.some((c) => String(c).startsWith(`${q.visual.kind}:`)) && matchSize(q.visual, printTiles) ? { ...shownVisual, size: matchSize(q.visual, printTiles) } : seenVisual, note: record.preview ? undefined : false, big: !(Array.isArray(q.choices) && q.choices.some((c) => String(c).startsWith(`${q.visual.kind}:`))), shrink: shortPictures ? SHORT_PICTURES : 1 })),
+                        react_1.default.createElement(Picture, { visual: copyPieceSize(q) ? { ...shownVisual, size: copyPieceSize(q), overRows: q.choices.every((c) => /^row:/.test(String(c))) } : Array.isArray(q.choices) && q.choices.some((c) => String(c).startsWith(`${q.visual.kind}:`)) && matchSize(q.visual, printTiles) ? { ...shownVisual, size: matchSize(q.visual, printTiles) } : seenVisual, note: record.preview ? undefined : false, big: !copyPieceSize(q) && !(Array.isArray(q.choices) && q.choices.some((c) => String(c).startsWith(`${q.visual.kind}:`))), shrink: shortPictures ? SHORT_PICTURES : 1 })),
                     q.type === 'choice' && cardUp ? (react_1.default.createElement(GrownUpCard, { card: grownCard, onReady: () => {
                             setCardReady(cardKey);
                             if (typeof window !== 'undefined')

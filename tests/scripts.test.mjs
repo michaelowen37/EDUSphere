@@ -95,6 +95,9 @@ const PICTURE_NAMES = {
   // and behind), named by every thing it shows, each as a whole word: the toy or the animal, and the box, the cup, the table, the bed, the
   // chair or the tree it is at (oh1Nouns reads them from the picture's name). A shelf is named by its toys.
   where: { every: true, unnamed: (h, said) => L.oh1Nouns(h.show).filter((n) => !new RegExp(`\\b${n}\\b`).test(said)).map((n) => `the ${n}`) },
+  // Pass OI (engineer E1): a pattern and the row under it (Copy the pattern and Copy it again), named by every thing its rows show, each as a
+  // whole word: red, blue and yellow, the circle, the square and the triangle, the dog, the duck and the pig (oi1Nouns reads them).
+  copy: { every: true, unnamed: (h, said) => L.oi1Nouns(h.rows).filter((n) => !new RegExp(`\\b${n}\\b`).test(said)).map((n) => `the ${n}`) },
 };
 // Every other kind a lesson line shows, with its reason: none is a drawn thing a word names. A pair and a row are on neither list, since
 // they only hold other pictures, which the judge walks into.

@@ -67,7 +67,8 @@ let passed = 0, failed = 0; const ok = (name, cond, info) => { if (cond) { passe
 const KINDS = ['icon', 'pic', 'face', 'faces', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'domino', 'shares', 'dots', 'tens', 'array', 'tenframe', 'bars', 'clock', 'digital', 'pattern', 'trace',
   'parts', 'spots', 'things', 'fingers', 'ways',   // since pass OE: Put together's parts, Quick look's placed spots, Show how many's blocks, hands and three ways
   'sticks',   // since pass OF (engineer E1): Make a shape's and Build a shape's sticks, loops of yarn and ring of play dough
-  'where'];   // since pass OH (engineer E1): In, on and under's, Above, below, next to and between's and First, last, in front and behind's places
+  'where',   // since pass OH (engineer E1): In, on and under's, Above, below, next to and between's and First, last, in front and behind's places
+  'copy'];   // since pass OI (engineer E1): Copy the pattern's and Copy it again's pattern and its copy, a row of pieces over a row of pieces
 // The diagrams, charts, maps and number lines (pass NF, EARMARKS A98; until then left out by name): read as a group of their own, as a
 // drawing is read, except that a diagram's guides are hidden for the shot (GUIDED, below).
 const DIAGRAM_KINDS = ['numberline', 'openline', 'sets', 'pans', 'joined', 'measure', 'tally', 'bargraph', 'picto', 'daynight', 'flow', 'sign', 'flag', 'map', 'compass', 'growthbars', 'loop', 'twoway', 'stack', 'bar', 'plot', 'groups', 'tri', 'para', 'percentgrid', 'angles', 'cell', 'alleles', 'periodic', 'beaker', 'lightray'];
@@ -119,7 +120,23 @@ const DEEP_GOLD = ((/const paperGold = \(\) => \(C\.mode === 'dark' \? '(#[0-9A-
 // engineer E1's copy (December 14, 2026, 733 seconds), with the three lessons' pictures of where things are (where) as the kind added.
 // Since pass OH's round two fixes the drawings floor is 1,989 and the where floor 220 (from 1,988 and 219), the counts the fixed tree's
 // run read alone (December 14, 2026): the where-is-it kind of In, on and under now shows every toy at every thing both ways.
-const FLOORS = { drawings: 1989, kinds: 28, diagrams: 2773, diagramKinds: 31, guides: 2377, boxes: 648, sheets: 448, palette: 99, where: 220 };
+// Since pass OI (engineer E1) the drawings floor is 2,746 and the kinds 29, the boxes 768 in 477 sheets, the counts its run read alone on
+// engineer E1's copy (December 15, 2026), with the two copy lessons' rows of things to copy (copy) as the kind added and every row a bank
+// puts in More Info drawn in a full-width box (row).
+// Since pass OI's fix round (fix engineer FA) the drawings floor is 2,739 (from 2,746) and the sheets 471 (from 477), the counts read on the fixed
+// tree (December 15, 2026), each lower than engineer E1's and each the code's own count, with no kind gone and each drawing still one its
+// bank deals past seed 80: the test reads only what seeds 1 to 80 deal, and the fixes changed what those seeds deal. Pre-K 3's not-a-copy row starts
+// the other way one time in two (the Fable read's S1), so its yes or no kind dealt four rows with a third thing in them fewer and four rows
+// that start the other way more within those seeds, and pre-K 4's say-it kind offers its AAB part in both its pairs (S4), so its banks
+// dealt three six-piece patterns fewer there (4,382 drawings planned on round one's tree, 4,379 on this one, listed by key); the which
+// kind's four rows put every row token in More Info's boxes by fewer questions (768 drawings, as before, in 471 sheets, not 477).
+// Since pass OI's round two fixes (fix engineer FB) the drawings floor is 2,725 (from 2,739), the count read on the fixed tree (December
+// 15, 2026), the code's own count, with no kind gone (29) and the sheets as they were (471): pre-K 3's not-a-copy row now starts the other
+// way or changes its second piece, never its first (the Fable read's S1, round two: a child who read only how a row starts passed 68.5
+// percent of rounds), so its yes or no, not-a-copy and heard banks have fewer different questions (54, 36 and 36, from 72, 54 and 48) and
+// seeds 1 to 80 first show 14 drawings fewer on the paper, all pre-K 3's copy pictures, since no other change of this round changes what
+// a bank deals.
+const FLOORS = { drawings: 2725, kinds: 29, diagrams: 2773, diagramKinds: 31, guides: 2377, boxes: 768, sheets: 471, palette: 99, where: 220 };
 // A picture's fields that only place or size it (a pair's frame, a step's number, a lesson's caption) are no part of its drawing, and a
 // name's #2 only tells two of one picture apart.
 const LAYOUT = ['size', 'step', 'frame', 'snap', 'gap', 'grow', 'tight', 'align', 'caption', 'another'];
@@ -157,7 +174,7 @@ for (const c of L.COURSES) for (const m of c.modules) for (const g of [...new Se
 // More Info's boxes (pass NF, EARMARKS A98): every drawing a choice draws there (the kinds a tile draws, writing aside), at the first choice
 // question at seeds 1 to 80 whose sheet draws it in a box, a wrong choice with a reason of its own or the answer under why it fits
 // (choiceInsight, as the sheet reads it after the right answer is checked). A choice of a kind no list names fails here until it is placed.
-const BOX_KINDS = ['icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'shares', 'dots', 'look', 'bar', 'tower', 'tens', 'array', 'clock', 'digital', 'parts', 'fingers', 'things', 'sticks', 'where'];   // sticks since pass OF, where since pass OH
+const BOX_KINDS = ['icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'shares', 'dots', 'look', 'bar', 'tower', 'tens', 'array', 'clock', 'digital', 'parts', 'fingers', 'things', 'sticks', 'where', 'row'];   // sticks since pass OF, where since pass OH, row since pass OI (a row of pieces offered)
 const BOX_WRITING = ['print'];
 const boxPlanned = new Map(); const boxAsks = new Map(); const boxUnplaced = new Set();
 for (const c of L.COURSES) for (const m of c.modules) for (const g of [...new Set(m.generators || [])]) for (let s = 1; s <= 80; s++) {

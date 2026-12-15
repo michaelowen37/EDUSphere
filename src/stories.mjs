@@ -9143,6 +9143,81 @@ STORIES['first-and-last'] = {
   ],
 };
 // End of pass OH (writer W).
+// Pass OI (writer W; reworked by fix writer FW after round one's reads): the short stories of the two pre-K lessons on copying a
+// pattern (an AB pattern at pre-K 3; AB, AAB and ABB patterns, told apart by saying them out loud, at pre-K 4). In plain terms: each
+// is a small picture-book story a child hears after the lesson's first passed round, with one child, a problem the easy way cannot
+// solve, a grown-up near, and a closing line that says the lesson's idea. In The little table a boy is given the same plates his mom
+// has put down the long table, two red and two blue, and takes turns with his colors as she did, blue, red, blue, red: the same
+// plates, one and then the other, but his row starts with blue and hers with red, which he finds by touching the first plate of each
+// row, and he mends it by carrying his first plate to the other end (round one's story read found this story, The second row and
+// pre-K 4's Red, blue, red, blue telling one plot, a copy in another order mended by saying a row out loud, with a clap pattern to
+// close, so this one now turns on pre-K 3's own third rule, a copy starts the same way, and closes on a hug and the doorbell). In
+// The second row a girl copies the first row of her grandpa's quilt, yellow, yellow, green, as yellow, green, green: both rows have
+// the two colors, and both have two of one color side by side, so looking does not tell her what is wrong, and saying each row out
+// loud does; she mends her row piece by piece, changing the two greens that sit under yellows, and says it again. Every pattern a
+// line names is the pattern its picture shows, square for square and plate for plate, the copy always in a second row beside the
+// first, and no story says left or right. Each child is a one-off of their story alone (the girl was Yesenia until round one's read
+// found her name beside Yasmin's and Yara's, two leads of her own course), and no core cast appears. The things are big ones (paper
+// plates, cloth squares as big as a plate). Since round two's fixes (fix engineer FB; round two's Opus read, its S1 and C3) Felicity
+// finds the fix herself, checking the square above each of hers and saying "Yellow, not green", where the narrator had found the two
+// greens under yellows for her, and Fabian says "like yours" once, on page six, where pages six and seven each said it.
+STORIES['copy-the-pattern'] = {
+  about: 'a long table set for the cousins, a little table whose row starts with the other color, and one plate carried to the other end',
+  more: [{ serial: 'S4413', after: 2, alt: 'The boy with both arms up beside the little table, its four plates in a row, blue, red, blue, red, the long table behind him with its plates red, blue, red, blue' }, { serial: 'S4414', after: 4, alt: 'The boy at the long table with one finger on the red plate that starts its row, red, blue, red, blue, his mom beside him' }, { serial: 'S4415', after: 6, alt: 'The boy setting a blue plate down at the end of the row on the little table, the row now red, blue, red, blue, the same as the row on the long table behind it' }, { serial: 'S4416', after: 7, alt: 'The boy and his mom in a big hug beside the two tables, each table with its row of plates, red, blue, red, blue' }],
+  title: 'The little table', art: 'S4412', cast: [],
+  alt: 'A mom setting the last of four big paper plates in a row on a long table, red, blue, red, blue, a small boy watching from beside a little table with nothing on it',
+  words: [
+    'The cousins were coming for lunch! Mom set big paper plates in a row down the long table. Red, blue, red, blue.',
+    'She gave Fabian two red plates and two blue ones for the little table. Make a copy of my row, said Mom.',
+    'Fabian set his plates down one at a time. Blue, red, blue, red. All done! he said.',
+    'Then he looked at the long table, and his smile went away. But I took turns with my colors, just like you! said Fabian.',
+    'Where does my row start? asked Mom. Fabian went to the long table and touched her first plate. Red! said Fabian.',
+    'Then he went back and touched his own first plate. Mine starts with blue! he said. It has to start with red, like yours!',
+    'So he picked up that blue plate and set it down at the other end. Now it goes red, blue, red, blue! said Fabian.',
+    'He pointed at the first plate on each table. Red and red, he said. My row is a copy now! Mom hugged him tight, and the doorbell rang.',
+    'A copy starts the same way, with the same things in the same order.',
+  ],
+  audio: [
+    '[warmly] The cousins were coming for lunch! [calmly] Mom set big paper plates in a row down the long table. [slowly] Red, blue, red, blue.',
+    '[calmly] She gave Fabian two red plates and two blue ones for the little table. [in a warm, easy voice, kindly] Make a copy of my row, said Mom.',
+    '[calmly] Fabian set his plates down one at a time. [slowly] Blue, red, blue, red. [in a small, eager voice, proudly] All done! he said.',
+    '[slowly] Then he looked at the long table, and his smile went away. [in a small, eager voice, puzzled] But I took turns with my colors, just like you! said Fabian.',
+    '[pause] [in a warm, easy voice, curious] Where does my row start? asked Mom. [calmly] Fabian went to the long table and touched her first plate. [in a small, eager voice, brightly] Red! said Fabian.',
+    '[calmly] Then he went back and touched his own first plate. [in a small, eager voice, surprised] Mine starts with blue! he said. It has to start with red, like yours!',
+    '[cheerful] So he picked up that blue plate and set it down at the other end. [in a small, eager voice, delighted] Now it goes red, blue, red, blue! said Fabian.',
+    '[calmly] He pointed at the first plate on each table. [in a small, eager voice, proudly] Red and red, he said. My row is a copy now! [warmly] Mom hugged him tight, [a doorbell ringing] and the doorbell rang.',
+    '[slowly, warmly] A copy starts the same way, with the same things in the same order.',
+  ],
+};
+STORIES['copy-a-pattern'] = {
+  about: 'a quilt for a girl\'s bed, a second row of squares that will not look like the first, and what saying a row out loud tells her',
+  more: [{ serial: 'S4418', after: 3, alt: 'The girl sitting back and looking at two rows of cloth squares on the rug, her grandpa\'s row yellow, yellow, green, yellow, yellow, green, and her own row under it yellow, green, green, yellow, green, green' }, { serial: 'S4419', after: 4, alt: 'The girl touching the green square that is third in her grandpa\'s row, her grandpa kneeling beside her, her own row under his' }, { serial: 'S4420', after: 6, alt: 'The girl laying a yellow square in her row with a green square in her other hand, both rows now yellow, yellow, green, yellow, yellow, green, her grandpa smiling' }, { serial: 'S4421', after: 7, alt: 'The girl laying a green square in a third row that begins yellow, yellow, green, under two rows that match, her grandpa smiling beside her' }],
+  title: 'The second row', art: 'S4417', cast: [],
+  alt: 'A grandpa laying down the last of six big cloth squares in a row on a rug, yellow, yellow, green, yellow, yellow, green, a small girl kneeling beside a pile of yellow and green squares',
+  words: [
+    'Grandpa was making a quilt for Felicity\'s bed. He laid big soft squares in a row on the rug. Yellow, yellow, green, yellow, yellow, green.',
+    'I want every row to match, said Grandpa. Can you copy mine for row two?',
+    'Felicity took squares from Grandpa\'s pile and laid her row right under his. Yellow, green, green, yellow, green, green.',
+    'She sat back to look. Both rows had yellow and green, and both had two of one color side by side. So why did her row look different from his?',
+    'Say mine out loud, said Grandpa, and stop when it starts over. Felicity touched his squares one by one. Yellow, yellow, green, she said.',
+    'Next she touched her own squares the same way. Yellow, green, green! Mine says green two times, said Felicity, and yours says yellow two times!',
+    'So she checked the square above each of hers. Yellow, not green, she said, and she changed two greens for yellows.',
+    'Then she said her row again. Yellow, yellow, green! Now mine says the same, said Felicity, and she started row three all by herself.',
+    'Say a pattern out loud, and its copy says the same.',
+  ],
+  audio: [
+    '[warmly] Grandpa was making a quilt for Felicity\'s bed. [calmly] He laid big soft squares in a row on the rug. [slowly] Yellow, yellow, green, yellow, yellow, green.',
+    '[in a slow, gravelly voice, kindly] I want every row to match, said Grandpa. Can you copy mine for row two?',
+    '[calmly] Felicity took squares from Grandpa\'s pile and laid her row right under his. [slowly] Yellow, green, green, yellow, green, green.',
+    '[calmly] She sat back to look. [thoughtful] Both rows had yellow and green, and both had two of one color side by side. [curious] So why did her row look different from his?',
+    '[pause] [in a slow, gravelly voice, kindly] Say mine out loud, said Grandpa, and stop when it starts over. [calmly] Felicity touched his squares one by one. [in a quick, sunny voice, slowly] Yellow, yellow, green, she said.',
+    '[thoughtful] Next she touched her own squares the same way. [in a quick, sunny voice, surprised] Yellow, green, green! [in a quick, sunny voice, delighted] Mine says green two times, said Felicity, and yours says yellow two times!',
+    '[calmly] So she checked the square above each of hers. [in a quick, sunny voice, thoughtful] Yellow, not green, she said, [cheerful] and she changed two greens for yellows.',
+    '[calmly] Then she said her row again. [in a quick, sunny voice, slowly] Yellow, yellow, green! [in a quick, sunny voice, delighted] Now mine says the same, said Felicity, [cheerful] and she started row three all by herself.',
+    '[slowly, warmly] Say a pattern out loud, and its copy says the same.',
+  ],
+};
+// End of pass OI (writer W).
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.
@@ -12907,6 +12982,11 @@ export const COLOR_PAGES = {
   'in-on-under': ['D361', 'A big ball inside an open cardboard box with its flaps up, a teddy bear sitting on a little bed, and a cat sitting under a small table'],
   'above-below-between': ['D362', 'A low toy shelf with two shelves, a teddy bear on the top shelf just above a ball on the bottom shelf, and a block between a cup and the ball on the bottom shelf'],
   'first-and-last': ['D363', 'A duck, a dog and a pig walking in a line along a path toward a small pond, beside a big tree'],
+  // Pass OI (engineer E1), the two lessons on copying a pattern: pre-K 3's AB row of big soft blocks and balls with its copy right under it,
+  // and pre-K 4's AAB row with its copy, the pattern told by shape, block or ball, since a coloring page has no colors of its own. Every
+  // toy is as big as a child's head, never a bead or a small block, and none carries a letter or a numeral.
+  'copy-the-pattern': ['D364', 'Two rows of four big soft toys on a classroom rug, one row right under the other, each row a big block, a big ball, a big block and a big ball'],
+  'copy-a-pattern': ['D365', 'Two rows of six big soft toys on a classroom rug, one row right under the other, each row a big block, a big block, a big ball, a big block, a big block and a big ball'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

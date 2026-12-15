@@ -10380,13 +10380,17 @@ function PREK_MODULES() { return [
         // on no line, though the banks pour them in about a quarter of their comparing questions), the orange one holding more where line 7's
         // blue jar did.
         { say: 'Here are an orange cup and a blue cup. We fill the orange cup to the top and pour it all into the blue cup, and the water spills over! Which holds less? The blue cup! It cannot hold all the water from the orange cup.', show: { kind: 'hold', pour: ['orangecupa', 'bluecupa'] } },
-        // The yes or no kind, asked two ways.
-        { say: 'We fill the jar to the top and pour it all into the pot. The water fills the pot right to the top, and none spills. Do the jar and the pot hold the same amount? Yes! Does the jar hold more than the pot? No!', show: { kind: 'hold', pour: ['jar', 'pot'] } },
-        // The what kind: what each holds told, more, the same amount (told the other way round) and less, and the three ways a pour can
-        // leave the second container.
-        { say: 'The jar holds more than the glass. We fill the jar to the top and pour it all into the glass. Which picture shows the glass now? The glass spilling over, since it cannot hold all the water!', show: { kind: 'hold', show: ['glass-spill', 'glass-full', 'glass-half'] } },
-        { say: 'The bowl and the glass hold the same amount. We fill the glass to the top and pour it all into the bowl. Which picture shows the bowl now? The bowl full to the top!', show: { kind: 'hold', show: ['bowl-half', 'bowl-spill', 'bowl-full'] } },
-        { say: 'The glass holds less than the pot. We fill the glass to the top and pour it all into the pot. Which picture shows the pot now? The pot with room to spare, since the glass holds less!', show: { kind: 'hold', show: ['pot-spill', 'pot-half', 'pot-full'] } },
+        // The yes or no kind, asked two ways, the second about the one poured into (since pass OJ's second fix round, round two's lesson read:
+        // the banks ask about either container, and every line asked about the one poured from).
+        { say: 'We fill the jar to the top and pour it all into the pot. The water fills the pot right to the top, and none spills. Do the jar and the pot hold the same amount? Yes! Does the pot hold more than the jar? No!', show: { kind: 'hold', pour: ['jar', 'pot'] } },
+        // The what kind: what each holds told, less, the same amount and more, and the three ways a pour can leave the second container. Since
+        // pass OJ's second fix round (round two's lesson read, its S2) the less and the more are told of the one poured into first, so the word
+        // less is a spill here and the word more is room to spare, against the one-word map (more means it spills, less means room) the banks'
+        // other way round asks a child to drop; and (round two's reads, S4 and SF2) the three in a row are tall ones, the bucket and the jar
+        // where three short, wide bowls and pots drew the room a level leaves a few pixels high.
+        { say: 'The glass holds less than the jar. We fill the jar to the top and pour it all into the glass. Which picture shows the glass now? The glass spilling over, since it cannot hold all the water!', show: { kind: 'hold', show: ['glass-spill', 'glass-full', 'glass-half'] } },
+        { say: 'The tub and the bucket hold the same amount. We fill the tub to the top and pour it all into the bucket. Which picture shows the bucket now? The bucket full to the top!', show: { kind: 'hold', show: ['bucket-half', 'bucket-spill', 'bucket-full'] } },
+        { say: 'The jar holds more than the bowl. We fill the bowl to the top and pour it all into the jar. Which picture shows the jar now? The jar with room to spare, since the bowl holds less!', show: { kind: 'hold', show: ['jar-spill', 'jar-half', 'jar-full'] } },
         // The full kind, both ways.
         { say: 'Which vase is full? The one with water right to the top! Which vase is empty? The one with nothing in it!', show: { kind: 'hold', show: ['vase-half', 'vase-full', 'vase-empty'] } },
         { say: 'Now you try, with your grown-up right beside you. Fill a cup with water or sand, and pour it all into a bowl. Does it spill over, or fill it right to the top, or is there room to spare? Say which holds more, which holds less, or if they hold the same amount. Then help pour the water out.', show: null },

@@ -2490,7 +2490,9 @@ const oj1tLevelClaims = (t, L, stuff) => { const x = String(t).toLowerCase(); co
   if ((m = /\bwe can put more ([a-z]+) in\b/.exec(x))) out.push(L !== 'full' && said(m[1]));
   if (/\bnot full yet\b/.test(x)) out.push(L === 'half');
   if ((m = /\b(?:still )?has some ([a-z]+) in it\b/.exec(x))) out.push(L !== 'empty' && said(m[1]));
-  if ((m = /\bsome ([a-z]+) (?:is|are) in it\b/.exec(x))) out.push(L !== 'empty' && said(m[1]));
+  // Some water or sand is in it, some blocks or apples are (since pass OJ's second fix round: an undo-alone run found "Some blocks is in
+  // it" passed every check).
+  if ((m = /\bsome ([a-z]+) (is|are) in it\b/.exec(x))) out.push(L !== 'empty' && said(m[1]) && (m[2] === 'are') === /s$/.test(m[1]));
   if (/\bnot empty\b/.test(x)) out.push(L !== 'empty');
   if (/\b(?:empty, )?not full\b/.test(x) && !/\bnot full yet\b/.test(x)) out.push(L !== 'full');
   if (/\bsomething is in\b/.test(x)) out.push(L !== 'empty');

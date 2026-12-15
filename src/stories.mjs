@@ -13059,8 +13059,8 @@ export const COLOR_PAGES = {
   // one empty, and pre-K 4's tall thin glass and short wide bowl with a pitcher, all three empty, since a page drawn in black lines can
   // show no water level to trust and a coloring page claims no amount. Every block is as big as a child's hand, never a bead or a small
   // block, the glass and the bowl are plastic, and nothing carries a letter or a numeral.
-  'full-and-empty': ['D366', 'Two big open toy boxes side by side on a classroom rug, one box full of big soft blocks right to the top and the other box empty with nothing in it'],
-  'holds-more': ['D367', 'A tall thin plastic glass and a short wide plastic bowl side by side on a low classroom table, with a big plastic pitcher beside them'],
+  'full-and-empty': ['D366', 'Two big open toy boxes side by side on a classroom rug, one box full of big soft blocks right to the top and the other box empty with nothing in it, each block a plain soft cube with blank faces, as big as a child\'s hand'],
+  'holds-more': ['D367', 'A tall thin plastic glass and a short wide plastic bowl side by side on a low classroom table, with a big plastic pitcher beside them, the glass, the bowl and the pitcher all empty, with nothing inside them'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

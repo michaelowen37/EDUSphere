@@ -9143,70 +9143,76 @@ STORIES['first-and-last'] = {
   ],
 };
 // End of pass OH (writer W).
-// Pass OI (writer W): the short stories of the two pre-K lessons on copying a pattern (an AB pattern at pre-K 3; AB, AAB and ABB
-// patterns, told apart by saying them out loud, at pre-K 4). In plain terms: each is a small picture-book story a child hears after
-// the lesson's first passed round, with one child, a problem the easy way cannot solve, a grown-up near, and a closing line that
-// says the lesson's idea. In The little table a boy is given the same plates his mom has put down the long table, two red and two
-// blue, and puts them down red, red, blue, blue: the same plates, but not the same row, until the two of them say her row out loud
-// and he sets a plate down for each word. In The second row a girl copies the first row of her grandpa's quilt, yellow, yellow,
-// green, as yellow, green, green: both rows have the two colors, and both have two of one color side by side, so looking does not
-// tell her what is wrong, and saying each row out loud does. Every pattern a line names is the pattern its picture shows, square for
-// square and plate for plate, the copy always in a second row beside the first, and no story says left or right. Each child is a
-// one-off of their story alone, and no core cast appears. The things are big ones (paper plates, cloth squares as big as a plate).
+// Pass OI (writer W; reworked by fix writer FW after round one's reads): the short stories of the two pre-K lessons on copying a
+// pattern (an AB pattern at pre-K 3; AB, AAB and ABB patterns, told apart by saying them out loud, at pre-K 4). In plain terms: each
+// is a small picture-book story a child hears after the lesson's first passed round, with one child, a problem the easy way cannot
+// solve, a grown-up near, and a closing line that says the lesson's idea. In The little table a boy is given the same plates his mom
+// has put down the long table, two red and two blue, and takes turns with his colors as she did, blue, red, blue, red: the same
+// plates, one and then the other, but his row starts with blue and hers with red, which he finds by touching the first plate of each
+// row, and he mends it by carrying his first plate to the other end (round one's story read found this story, The second row and
+// pre-K 4's Red, blue, red, blue telling one plot, a copy in another order mended by saying a row out loud, with a clap pattern to
+// close, so this one now turns on pre-K 3's own third rule, a copy starts the same way, and closes on a hug and the doorbell). In
+// The second row a girl copies the first row of her grandpa's quilt, yellow, yellow, green, as yellow, green, green: both rows have
+// the two colors, and both have two of one color side by side, so looking does not tell her what is wrong, and saying each row out
+// loud does; she mends her row piece by piece, changing the two greens that sit under yellows, and says it again. Every pattern a
+// line names is the pattern its picture shows, square for square and plate for plate, the copy always in a second row beside the
+// first, and no story says left or right. Each child is a one-off of their story alone (the girl was Yesenia until round one's read
+// found her name beside Yasmin's and Yara's, two leads of her own course), and no core cast appears. The things are big ones (paper
+// plates, cloth squares as big as a plate).
 STORIES['copy-the-pattern'] = {
-  about: 'a long table set for the cousins, a little table with the same plates put down another way, and a row said out loud',
-  more: [{ serial: 'S4413', after: 2, alt: 'The boy with both arms up beside the little table, its four plates in a row, red, red, blue, blue, the long table behind him with its plates red, blue, red, blue' }, { serial: 'S4414', after: 4, alt: 'The boy and his mom side by side at the long table, each with one finger on the red plate that starts its row, red, blue, red, blue' }, { serial: 'S4415', after: 6, alt: 'The boy setting the last plate down on the little table, its row now red, blue, red, blue, the same as the row on the long table behind it' }, { serial: 'S4416', after: 7, alt: 'The boy and his mom clapping their hands beside the two tables, each table with its row of plates, red, blue, red, blue' }],
+  about: 'a long table set for the cousins, a little table whose row starts with the other color, and one plate carried to the other end',
+  more: [{ serial: 'S4413', after: 2, alt: 'The boy with both arms up beside the little table, its four plates in a row, blue, red, blue, red, the long table behind him with its plates red, blue, red, blue' }, { serial: 'S4414', after: 4, alt: 'The boy at the long table with one finger on the red plate that starts its row, red, blue, red, blue, his mom beside him' }, { serial: 'S4415', after: 6, alt: 'The boy setting a blue plate down at the end of the row on the little table, the row now red, blue, red, blue, the same as the row on the long table behind it' }, { serial: 'S4416', after: 7, alt: 'The boy and his mom in a big hug beside the two tables, each table with its row of plates, red, blue, red, blue' }],
   title: 'The little table', art: 'S4412', cast: [],
-  alt: 'A mom setting the last of four big paper plates in a row on a long table, red, blue, red, blue, a small boy beside a little table holding a stack of red and blue plates',
+  alt: 'A mom setting the last of four big paper plates in a row on a long table, red, blue, red, blue, a small boy watching from beside a little table with nothing on it',
   words: [
     'The cousins were coming for lunch! Mom set big paper plates in a row down the long table. Red, blue, red, blue.',
-    'She gave Fabian two red plates and two blue ones for the little table. Make your row just like mine, said Mom.',
-    'Fabian set his plates down as fast as he could. Red, red, blue, blue. All done! he said.',
-    'Then he looked at the long table, and his smile went away. But I used red and blue, just like you! said Fabian.',
-    'Mom came and stood beside him. Let us say my row out loud, she said. They touched each plate and said it together, red, blue, red, blue.',
-    'Now Fabian touched each of his plates. Red, red, blue, blue. Mine does not sound like yours! said Fabian.',
-    'So he picked his plates up and said Mom\'s row as he went. Red, blue, red, blue, said Fabian, and he set a plate down for each word.',
-    'Now they match! he said. Mom clapped and tapped the table, clap, tap, clap, tap. Fabian copied her, clap, tap, clap, tap, and the doorbell rang.',
-    'To copy a pattern, make a row that repeats the same way.',
+    'She gave Fabian two red plates and two blue ones for the little table. Make a copy of my row, said Mom.',
+    'Fabian set his plates down one at a time. Blue, red, blue, red. All done! he said.',
+    'Then he looked at the long table, and his smile went away. But I took turns with my colors, just like you! said Fabian.',
+    'Where does my row start? asked Mom. Fabian went to the long table and touched her first plate. Red! said Fabian.',
+    'Then he went back and touched his own first plate. Mine starts with blue! he said. It has to start with red, like yours!',
+    'So he picked up that blue plate and set it down at the other end. Now it goes red, blue, red, blue, said Fabian, just like yours!',
+    'He pointed at the first plate on each table. Red and red, he said. My row is a copy now! Mom hugged him tight, and the doorbell rang.',
+    'A copy starts the same way, with the same things in the same order.',
   ],
   audio: [
     '[warmly] The cousins were coming for lunch! [calmly] Mom set big paper plates in a row down the long table. [slowly] Red, blue, red, blue.',
-    '[calmly] She gave Fabian two red plates and two blue ones for the little table. [in a warm, easy voice, kindly] Make your row just like mine, said Mom.',
-    '[lively] Fabian set his plates down as fast as he could. [slowly] Red, red, blue, blue. [in a small, eager voice, proudly] All done! he said.',
-    '[slowly] Then he looked at the long table, and his smile went away. [in a small, eager voice, puzzled] But I used red and blue, just like you! said Fabian.',
-    '[pause] [calmly] Mom came and stood beside him. [in a warm, easy voice, kindly] Let us say my row out loud, she said. [slowly] They touched each plate and said it together, red, blue, red, blue.',
-    '[thoughtful] Now Fabian touched each of his plates. [in a small, eager voice, slowly] Red, red, blue, blue. [in a small, eager voice, surprised] Mine does not sound like yours! said Fabian.',
-    '[calmly] So he picked his plates up and said Mom\'s row as he went. [in a small, eager voice, slowly] Red, blue, red, blue, said Fabian, [cheerful] and he set a plate down for each word.',
-    '[in a small, eager voice, delighted] Now they match! he said. [playful] Mom clapped and tapped the table, clap, tap, clap, tap. [lively] Fabian copied her, clap, tap, clap, tap, [a doorbell ringing] and the doorbell rang.',
-    '[slowly, warmly] To copy a pattern, make a row that repeats the same way.',
+    '[calmly] She gave Fabian two red plates and two blue ones for the little table. [in a warm, easy voice, kindly] Make a copy of my row, said Mom.',
+    '[calmly] Fabian set his plates down one at a time. [slowly] Blue, red, blue, red. [in a small, eager voice, proudly] All done! he said.',
+    '[slowly] Then he looked at the long table, and his smile went away. [in a small, eager voice, puzzled] But I took turns with my colors, just like you! said Fabian.',
+    '[pause] [in a warm, easy voice, curious] Where does my row start? asked Mom. [calmly] Fabian went to the long table and touched her first plate. [in a small, eager voice, brightly] Red! said Fabian.',
+    '[calmly] Then he went back and touched his own first plate. [in a small, eager voice, surprised] Mine starts with blue! he said. It has to start with red, like yours!',
+    '[cheerful] So he picked up that blue plate and set it down at the other end. [in a small, eager voice, slowly] Now it goes red, blue, red, blue, said Fabian, [in a small, eager voice, delighted] just like yours!',
+    '[calmly] He pointed at the first plate on each table. [in a small, eager voice, proudly] Red and red, he said. My row is a copy now! [warmly] Mom hugged him tight, [a doorbell ringing] and the doorbell rang.',
+    '[slowly, warmly] A copy starts the same way, with the same things in the same order.',
   ],
 };
 STORIES['copy-a-pattern'] = {
   about: 'a quilt for a girl\'s bed, a second row of squares that will not look like the first, and what saying a row out loud tells her',
-  more: [{ serial: 'S4418', after: 3, alt: 'The girl sitting back and looking at two rows of cloth squares on the rug, her grandpa\'s row yellow, yellow, green, yellow, yellow, green, and her own row under it yellow, green, green, yellow, green, green' }, { serial: 'S4419', after: 4, alt: 'The girl touching the green square that is third in her grandpa\'s row, her grandpa kneeling beside her, her own row under his' }, { serial: 'S4420', after: 6, alt: 'The girl putting down the last green square of her row, both rows now yellow, yellow, green, yellow, yellow, green, her grandpa smiling' }, { serial: 'S4421', after: 7, alt: 'The girl laying a green square in a third row that begins yellow, yellow, green, under two rows that match, her grandpa smiling beside her' }],
+  more: [{ serial: 'S4418', after: 3, alt: 'The girl sitting back and looking at two rows of cloth squares on the rug, her grandpa\'s row yellow, yellow, green, yellow, yellow, green, and her own row under it yellow, green, green, yellow, green, green' }, { serial: 'S4419', after: 4, alt: 'The girl touching the green square that is third in her grandpa\'s row, her grandpa kneeling beside her, her own row under his' }, { serial: 'S4420', after: 6, alt: 'The girl laying a yellow square in her row with a green square in her other hand, both rows now yellow, yellow, green, yellow, yellow, green, her grandpa smiling' }, { serial: 'S4421', after: 7, alt: 'The girl laying a green square in a third row that begins yellow, yellow, green, under two rows that match, her grandpa smiling beside her' }],
   title: 'The second row', art: 'S4417', cast: [],
   alt: 'A grandpa laying down the last of six big cloth squares in a row on a rug, yellow, yellow, green, yellow, yellow, green, a small girl kneeling beside a pile of yellow and green squares',
   words: [
-    'Grandpa was making a quilt for Yesenia\'s bed. He laid big soft squares in a row on the rug. Yellow, yellow, green, yellow, yellow, green.',
+    'Grandpa was making a quilt for Felicity\'s bed. He laid big soft squares in a row on the rug. Yellow, yellow, green, yellow, yellow, green.',
     'I want every row to match, said Grandpa. Can you copy mine for row two?',
-    'Yesenia took squares from Grandpa\'s pile and laid her row right under his. Yellow, green, green, yellow, green, green.',
-    'She sat back to look. Both rows had yellow and green, and both had two of one color side by side. So why did hers not look like his?',
-    'Say mine out loud, said Grandpa, and stop when it starts over. Yesenia touched his squares one by one. Yellow, yellow, green, she said.',
-    'Next she touched her own squares the same way. Yellow, green, green! Mine says green two times, said Yesenia, and yours says yellow two times!',
-    'So she picked up her squares and said Grandpa\'s pattern as she put each one down. Yellow, yellow, green, yellow, yellow, green.',
-    'Now the two rows matched, square for square. Yesenia did not wait for row three. Yellow, yellow, green, she sang, and down went the squares.',
-    'Say a pattern out loud, and you can copy it the same way.',
+    'Felicity took squares from Grandpa\'s pile and laid her row right under his. Yellow, green, green, yellow, green, green.',
+    'She sat back to look. Both rows had yellow and green, and both had two of one color side by side. So why did her row look different from his?',
+    'Say mine out loud, said Grandpa, and stop when it starts over. Felicity touched his squares one by one. Yellow, yellow, green, she said.',
+    'Next she touched her own squares the same way. Yellow, green, green! Mine says green two times, said Felicity, and yours says yellow two times!',
+    'So she looked at the square above each of hers. Two greens sat under yellows, and she changed each one for a yellow.',
+    'Then she said her row again. Yellow, yellow, green! Now mine says the same, said Felicity, and she started row three all by herself.',
+    'Say a pattern out loud, and its copy says the same.',
   ],
   audio: [
-    '[warmly] Grandpa was making a quilt for Yesenia\'s bed. [calmly] He laid big soft squares in a row on the rug. [slowly] Yellow, yellow, green, yellow, yellow, green.',
+    '[warmly] Grandpa was making a quilt for Felicity\'s bed. [calmly] He laid big soft squares in a row on the rug. [slowly] Yellow, yellow, green, yellow, yellow, green.',
     '[in a slow, gravelly voice, kindly] I want every row to match, said Grandpa. Can you copy mine for row two?',
-    '[lively] Yesenia took squares from Grandpa\'s pile and laid her row right under his. [slowly] Yellow, green, green, yellow, green, green.',
-    '[calmly] She sat back to look. [thoughtful] Both rows had yellow and green, and both had two of one color side by side. [curious] So why did hers not look like his?',
-    '[pause] [in a slow, gravelly voice, kindly] Say mine out loud, said Grandpa, and stop when it starts over. [calmly] Yesenia touched his squares one by one. [in a quick, sunny voice, slowly] Yellow, yellow, green, she said.',
-    '[thoughtful] Next she touched her own squares the same way. [in a quick, sunny voice, surprised] Yellow, green, green! [in a quick, sunny voice, delighted] Mine says green two times, said Yesenia, and yours says yellow two times!',
-    '[cheerful] So she picked up her squares and said Grandpa\'s pattern as she put each one down. [slowly] Yellow, yellow, green, yellow, yellow, green.',
-    '[warmly] Now the two rows matched, square for square. [playful] Yesenia did not wait for row three. [in a quick, sunny voice, sing-song] Yellow, yellow, green, she sang, [cheerful] and down went the squares.',
-    '[slowly, warmly] Say a pattern out loud, and you can copy it the same way.',
+    '[calmly] Felicity took squares from Grandpa\'s pile and laid her row right under his. [slowly] Yellow, green, green, yellow, green, green.',
+    '[calmly] She sat back to look. [thoughtful] Both rows had yellow and green, and both had two of one color side by side. [curious] So why did her row look different from his?',
+    '[pause] [in a slow, gravelly voice, kindly] Say mine out loud, said Grandpa, and stop when it starts over. [calmly] Felicity touched his squares one by one. [in a quick, sunny voice, slowly] Yellow, yellow, green, she said.',
+    '[thoughtful] Next she touched her own squares the same way. [in a quick, sunny voice, surprised] Yellow, green, green! [in a quick, sunny voice, delighted] Mine says green two times, said Felicity, and yours says yellow two times!',
+    '[calmly] So she looked at the square above each of hers. [cheerful] Two greens sat under yellows, and she changed each one for a yellow.',
+    '[calmly] Then she said her row again. [in a quick, sunny voice, slowly] Yellow, yellow, green! [in a quick, sunny voice, delighted] Now mine says the same, said Felicity, [cheerful] and she started row three all by herself.',
+    '[slowly, warmly] Say a pattern out loud, and its copy says the same.',
   ],
 };
 // End of pass OI (writer W).

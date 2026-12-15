@@ -56569,7 +56569,7 @@ export const WONDER = [
   // patterns, told apart by saying them out loud, at pre-K 4), one for each lesson, each naming its lesson's course.
   // In plain terms: a pre-reader hears each question, taps one of three answers, none of them marked right, and then hears the four
   // voices, Frederick, Chloe, Georgette and Mike, each on a card of its own, and a closing thought. The first, beside the pre-K 4 lesson, is about feelings:
-  // a friend copies your pattern, red, red, blue, just right, and how does that feel? The second, beside the pre-K 3 lesson, is about
+  // a friend copies your pattern, red, red, blue, red, red, blue, just right, and how does that feel? The second, beside the pre-K 3 lesson, is about
   // a slip: you copy red, blue, red, blue, and yours comes out red, red, blue, blue, so is it a mistake, or a new pattern? (Which
   // theme sits beside which course is set by the dealing order: after a hard round a course's own failure and feelings questions
   // come by turns, pre-K 3's list ending on a feelings question and pre-K 4's on a failure question, so pre-K 3 takes the failure
@@ -56581,29 +56581,37 @@ export const WONDER = [
   // grandmother does, peeks, and finds her baby brother copying her; the skeptic checks his row of trucks after his little sister
   // copies it and cannot find one thing she took. The slip: the scientist says his slipped row again, four blocks at a time, and it
   // repeats, so it is a wrong copy and a real pattern; the artist sees that her end of the border, its dots two by two, steps slowly
-  // where her mom's hops; the grandparent hears two birds, each with a song of its own, and believes there is room for more
-  // than one pattern; the skeptic asks his grandpa to copy the slipped row, and his grandpa slips back into his own. The grandparent's
-  // faith is her own and her grandmother's, and no voice answers it. A baby at the table sits in a high chair between his mother and
+  // where her mom's hops; the grandparent, whose row of flowerpots on the porch step slips, hears two birds in the hedge, each with a song of its own,
+  // believes there is room for more than one pattern, and is shown her mother's row again and makes the copy; the skeptic asks his
+  // grandpa to copy the slipped row, and his grandpa slips back into his own. In the first question the grandparent's faith is her own
+  // and her grandmother's, in the second her own, and no voice answers it. Since round one's Wonder read (fix writer FW): no short voice
+  // leaves the slipped row standing as a right copy (the grandparent's says her row came out wrong and that her mother showed her hers
+  // again, where it had only birds and room for hers; the skeptic's says he copied his grandpa's row wrong and that his grandpa slipped too); the
+  // scientist's short voice ends on a whole sentence; the artist's says her friend's stripes were the same colors, so wide and wavy is
+  // no wrong copy; the first prompt says its pattern twice, since red, red, blue once does not repeat; and the grandparent's second
+  // scene is her mother's porch, where both her scenes had been her grandmother's Sunday table, one of them a little table beside
+  // pre-K 3's story The little table. A baby at the table sits in a high chair between his mother and
   // his father, and a little sister on the porch has her grandpa in his chair beside her. The things are big ones (big wooden blocks,
-  // trucks, cloth napkins, plastic cups, fat dots of paint), and nobody climbs, hides or goes out alone. No voice says left or right.
+  // trucks, small pots of flowers, plastic cups, fat dots of paint), and nobody climbs, hides or goes out alone: the porch step is the
+  // bottom one, with her mother beside her. No voice says left or right.
   // What a child will see when it tries what a voice tried, each worked out before it stood: red, blue, red, blue, red, blue, red, blue copied
   // as red, red, blue, blue, red, red, blue, blue says the same four again and again, so it repeats, and four more blocks keep it
   // going; the two rows hold the same number of each color, and the colors take turns after every dot in the first and after every
   // two in the second; a row someone else copies is all still there, block for block; and two children who paint the
   // same stripes do not paint them alike. No study or outside fact is told: every one is a child's own test.
   // People, each as docs/CHARACTERS.md gives them: the scientist's dad and a boy from next door; the artist's mom and a friend; the
-  // grandparent's grandmother, her mother and father and her baby brother; the skeptic's grandpa, his big brother and his little sister.
+  // grandparent's grandmother, her mother and father and her baby brother, and in the second question her mother; the skeptic's grandpa, his big brother and his little sister.
   {
     id: 'w-early-friend-copied-my-pattern',
     theme: 'feelings',
     stage: 'early',
     courseIds: ['first-steps-pk'],
     answerMode: 'pick',
-    prompt: 'You make a pattern. Red, red, blue. Your friend copies it just right. How does that feel?',
+    prompt: 'You make a pattern. Red, red, blue, red, red, blue. Your friend copies it just right. How does that feel?',
     options: ['Proud', 'A little mad', 'Both'],
     simple: [
       { voice: 'A scientist says', says: 'Dad waved, and I waved back. Technically, I was copying him! I had learned every word I knew that way.' },
-      { voice: 'An artist says', says: 'My friend copied my stripes. Hers came out wide and wavy! I think a copy shows whose hand made it.' },
+      { voice: 'An artist says', says: 'My friend copied my stripes, the same colors. Hers came out wide and wavy! I think a copy shows whose hand made it.' },
       { voice: 'A grandparent of faith says', says: 'Grandmother bowed her head, so I did too. I peeked. My baby brother had bowed his! I believe we copy the ones we love.' },
       { voice: 'A skeptic says', says: 'My sister copied my row of trucks. I was mad! I checked my row. Nothing was gone. So what had she taken?' },
     ],
@@ -56624,15 +56632,15 @@ export const WONDER = [
     prompt: 'You copy a pattern. Red, blue, red, blue. Yours comes out red, red, blue, blue. Is it a mistake, or a new pattern?',
     options: ['A mistake', 'A new pattern', 'Both'],
     simple: [
-      { voice: 'A scientist says', says: 'My copy said red, red, blue, blue. Did it repeat? I kept going. It did! Technically, a wrong copy and a real pattern.' },
+      { voice: 'A scientist says', says: 'My copy went red, red, blue, blue. I kept going, and it repeated! Technically, it was a wrong copy and a real pattern.' },
       { voice: 'An artist says', says: 'Mom\'s dots hopped, one red, one blue. Mine went two by two, like slow steps! I think my slip made a new feeling.' },
-      { voice: 'A grandparent of faith says', says: 'Grandmother opened her window. Two birds sang, each one its own song. I believe God made room for many patterns, and for mine.' },
-      { voice: 'A skeptic says', says: 'I asked Grandpa to copy my row. He slipped, and out came red, blue, red, blue! Now whose row was the mistake?' },
+      { voice: 'A grandparent of faith says', says: 'My row came out wrong. Two birds sang, each its own song. I believe God made room for both. Mother showed me hers again.' },
+      { voice: 'A skeptic says', says: 'I copied Grandpa\'s row wrong. Then he copied mine and slipped too, back to red, blue, red, blue! Now whose row was the mistake?' },
     ],
     perspectives: [
       { voice: 'A scientist', says: 'My dad laid eight big blocks in a row on the rug. They went red, blue, red, blue, red, blue, red, blue. He asked me to copy his row with my own blocks. I worked fast, and my row came out red, red, blue, blue, red, red, blue, blue. My dad asked me to say both rows out loud. I said his, and then I said mine, and I heard it right away. I had made a mistake. But I did not want to stop there, since I had a question. Was my row a mess, or was it a pattern too? I knew a way to test it. A pattern repeats, so I said my row again, four blocks at a time. I said red, red, blue, blue, and then I said red, red, blue, blue again. It was the same thing both times! Then I added four more blocks the same way, and it said the same thing once more. A mess would not have done that. Technically, my row was two things at once. As a copy of my dad\'s row, it was wrong. As a row of its own, it was a pattern, and it kept going as long as I had blocks. I made the copy again, and this time it matched. I kept my other row on the rug beside it until supper.' },
       { voice: 'An artist', says: 'My mom and I were painting a border along the bottom of a long paper. She painted fat dots, red, blue, red, blue, eight of them in all. I was to copy her dots on my end of the paper. I painted red, red, blue, blue, and then red, red, blue, blue again. I did not see it until we both stepped back. My end looked different from hers, and that surprised me. We had used the same two colors, and the same number of each. But her dots seemed to hop, one red, one blue, quick as a rabbit. My dots went two by two, and they looked like slow, wide steps. I had only put the same dots in a new order, and the whole feeling had changed! My mom said that we could paint over my end. I asked her to wait a little. I had not picked slow steps. My hand had picked them for me, and then my eyes liked them. I think the feeling of a pattern comes from how soon its colors take turns. So we left the border the way it was, hopping at one end and stepping at the other. Then I painted her dots the right way on a new paper, so that I would know how.' },
-      { voice: 'A grandparent of faith', says: 'My grandmother set her Sunday table with her good cloth napkins, and she liked them in a row down the middle. They went white, blue, white, blue, all the way along. One Sunday she let me set the little table by the window. I meant to copy her row. Mine came out white, white, blue, blue. I saw it when I stood back, and my face went hot. I thought that I had spoiled her table. I reached out to pull my napkins away, but my grandmother stopped my hand. She opened the window a little, and she told me to listen. Two birds were singing in the yard. One sang two quick notes and then a long one. The other sang a long note first, and nothing like its neighbor. My grandmother said that she had never once heard the two of them sing the same song. I believe that God made room for more than one pattern. There is room for the first bird, and for the second, and for a girl who mixed up the napkins. She showed me her row again, slowly, and by then I could say it. But we left my little table as it was. Then we said our thanks over both tables.' },
+      { voice: 'A grandparent of faith', says: 'My mother kept pots of flowers along the edge of our porch, and she liked them in a row. They went red, white, red, white, all the way along. One spring morning she gave me four small pots to set out on the bottom step. I meant to copy her row. Mine came out red, red, white, white. I saw it when I stood back, and my face went hot. I thought that I had spoiled her porch. I bent down to pull my pots away, but my mother put her hand on mine, and she told me to listen. Two birds were singing in the hedge. One sang two quick notes and then a long one. The other sang a long note first, and nothing like its neighbor. My mother said that she had never once heard the two of them sing the same song. I believe that God made room for more than one pattern. There is room for the first bird, and for the second, and for a girl who mixed up the flowers. Then my mother showed me her row again, slowly, and I said it with her. She gave me four more pots, and I set them out beside my first four, red, white, red, white. We watered every one of them, her row and both of mine.' },
       { voice: 'A skeptic', says: 'My grandpa set four plastic cups in a row on the kitchen table, red, blue, red, blue. He told me to copy it. I set mine out underneath, and I got red, red, blue, blue. My big brother laughed and said that mine was wrong. I looked, and he was right. It did not match his row. But I wondered what made it wrong. My row was only wrong since Grandpa had made his first. If I had made mine first, his would have been the one that did not match. I wanted to test that idea. So I asked my grandpa to shut his eyes while I cleared his cups away. Then I told him to copy my row this time. He started out just fine. But his hands were used to his own pattern, and out came red, blue, red, blue! My brother laughed again, and this time he laughed at Grandpa. Now whose row was the mistake? It was the same row that had been right a minute before. I think a row is not a mistake all by itself. It is only a mistake as a copy of some other row. I still do not know what to call mine. My grandpa said that it was my pattern now, and he copied it again until he got it.' },
     ],
     closing: 'What two colors would you put in a pattern of your own?',

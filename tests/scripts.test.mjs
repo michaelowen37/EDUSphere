@@ -99,8 +99,9 @@ const PICTURE_NAMES = {
   // whole word: red, blue and yellow, the circle, the square and the triangle, the dog, the duck and the pig (oi1Nouns reads them).
   copy: { every: true, unnamed: (h, said) => L.oi1Nouns(h.rows).filter((n) => !new RegExp(`\\b${n}\\b`).test(said)).map((n) => `the ${n}`) },
   // Pass OJ (engineer E1): a container full, empty or not full yet (Full and empty), and a pour from one into another or a row of containers
-  // (Which holds more?), named by every container it shows, each as a whole word: the cup, the bowl, the bucket, the bathtub, the box or
-  // the basket, the glass, the jar, the pot, the vase or the tub (oj1Nouns reads them from the picture). What the line says of each one's
+  // (Which holds more?), named by every container it shows, each as a whole word: the cup, the bowl, the jar, the bucket, the box or
+  // the basket, the glass, the jar, the pot, the vase or the tub, and since pass OJ's fix round a twin by its color and its kind, the blue
+  // jar or the orange cup (oj1Nouns reads them from the picture). What the line says of each one's
   // fill, and that the picture shows it, the rules test's truth judge reads (oj1tLesson).
   fill: { every: true, unnamed: (h, said) => L.oj1Nouns(h).filter((n) => !new RegExp(`\\b${n}\\b`).test(said)).map((n) => `the ${n}`) },
   hold: { every: true, unnamed: (h, said) => L.oj1Nouns(h).filter((n) => !new RegExp(`\\b${n}\\b`).test(said)).map((n) => `the ${n}`) },

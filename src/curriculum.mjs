@@ -475,9 +475,9 @@ const PREK_TAUGHT = [
       { framework: 'CCSS', code: 'ELOF.P-MATH.7', text: 'Understands simple patterns.', moduleIds: ['copy-the-pattern'] },
       { framework: 'TEKS', code: 'PK3.V.C.1', text: 'Child explores the heights or lengths of people or objects and uses language including bigger, smaller, longer, shorter, or taller with support.', moduleIds: ['big-and-small'] },
       // Pass OJ (engineer E1): Full and empty, full, empty and not full yet shown with water, sand, big blocks and apples in a cup, a bowl, a
-      // bucket, a bathtub, a box and a basket, and asked which is full, which is empty and which can hold more now, in part (the child's own
-      // hands-on filling and pouring, with a grown-up beside, and the child's own use of the words in talk are the child's own), and joins
-      // the P-MATH 8 row above.
+      // bucket, a jar (a plastic jar since pass OJ's fix round, where a bathtub stood), a box and a basket, and asked which is full, which is
+      // empty, which we can put more in and what a fill, an empty or a little poured in makes, in part (the child's own hands-on filling and
+      // pouring, with a grown-up beside, and the child's own use of the words in talk are the child's own), and joins the P-MATH 8 row above.
       { framework: 'TEKS', code: 'PK3.V.C.2', text: 'Child explores the capacity of containers through hands-on experiences with liquids and other materials and uses language including full or empty with support.', moduleIds: ['full-and-empty'] },
       // Pass MR (round one's standards check): I.C.1's list is joined by "or", any of its ways, so its kind words (Please and thank you)
       // and its nonverbal skills (Talking with a friend) teach it between them, each in part; I.A.1's personal boundaries, a friend's

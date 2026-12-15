@@ -2,7 +2,7 @@
 
 Generated 2026-12-15 by tools/review-ledger.mjs. What Mikey wants from the review is in docs/FABLE-REVIEW.md; this file is the work list, in order. To mark an item reviewed, add its key to "reviewed" in docs/review-status.json with the pass that did it (keys look like module:saving-investing-and-risk, course-story:econ-9, game:dots-kite, wonder:w-grown-the-rumor), then run the tool again.
 
-Reviewed to the full standard so far: 285 of 1652 items; first pass only (accuracy, punctuation, audio tags): 0 (788 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 460 Wonder questions). Colons today: 2150 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
+Reviewed to the full standard so far: 285 of 1654 items; first pass only (accuracy, punctuation, audio tags): 0 (788 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 462 Wonder questions). Colons today: 2150 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
 
 ## 1. Every module, in review order (pre-K first, then up through college)
 
@@ -42,7 +42,7 @@ Reviewed to the full standard so far: 285 of 1652 items; first pass only (accura
 |  | PK3 | Very first steps | Make a shape (`make-a-shape`) | 0 | Boxes on its back (S4387) | 0 | p3-make-what, p3-make-many, p3-make-set, p3-make-fits, p3-make-yesno |
 |  | PK3 | Very first steps | In, on and under (`in-on-under`) | 2 | A bed for Ginger (S4397) | 0 | p3-place-word, p3-place-tap, p3-place-what, p3-place-two, p3-place-yesno |
 |  | PK3 | Very first steps | Copy the pattern (`copy-the-pattern`) | 15 | The little table (S4412) | 0 | p3-copy-which, p3-copy-gap, p3-copy-yesno, p3-copy-not, p3-copy-hear |
-|  | PK3 | Very first steps | Full and empty (`full-and-empty`) | 0 | none |  | p3-full-which, p3-full-empty, p3-full-yesno, p3-full-more, p3-full-after |
+|  | PK3 | Very first steps | Full and empty (`full-and-empty`) | 0 | Tap, tap, lift! (S4422) | 0 | p3-full-which, p3-full-empty, p3-full-yesno, p3-full-more, p3-full-after |
 |  | PK3 | Very first steps | Count to ten (`count-to-ten`) | 0 | The basket car (S4347) | 0 | p3-ten-after, p3-ten-missing, p3-ten-right, p3-ten-who, p3-ten-yesno |
 |  | PK3 | Very first steps | Quick look (`quick-look`) | 1 | Before they melt (S4357) | 0 | p3-quick-dots, p3-quick-mixed, p3-quick-things, p3-quick-shapes, p3-quick-yesno |
 |  | PK3 | Very first steps | Show how many (`show-how-many`) | 1 | What his hand said (S4367) | 0 | p3-show-hand, p3-show-things, p3-show-same, p3-show-not, p3-show-yesno |
@@ -123,7 +123,7 @@ Reviewed to the full standard so far: 285 of 1652 items; first pass only (accura
 |  | PK4 | First steps | Build a shape (`build-a-shape`) | 0 | The droopy window (S4392) | 0 | p4-build-what, p4-build-set, p4-build-make, p4-build-fits, p4-build-yesno |
 |  | PK4 | First steps | Above, below, next to and between (`above-below-between`) | 0 | Next to both (S4402) | 0 | p4-spot-word, p4-spot-tap, p4-spot-what, p4-spot-two, p4-spot-yesno |
 |  | PK4 | First steps | First, last, in front and behind (`first-and-last`) | 0 | The toy parade (S4407) | 0 | p4-line-who, p4-line-word, p4-line-where, p4-line-tap, p4-line-yesno |
-|  | PK4 | First steps | Which holds more? (`holds-more`) | 0 | none |  | p4-hold-spill, p4-hold-room, p4-hold-yesno, p4-hold-what, p4-hold-full |
+|  | PK4 | First steps | Which holds more? (`holds-more`) | 0 | A lake for Dad (S4427) | 0 | p4-hold-spill, p4-hold-room, p4-hold-yesno, p4-hold-what, p4-hold-full |
 |  | PK4 | First steps | Count to thirty (`count-to-thirty`) | 0 | The wobbly flamingo (S4352) | 0 | p4-thirty-next, p4-thirty-after, p4-thirty-missing, p4-thirty-right, p4-thirty-yesno |
 |  | PK4 | First steps | Quick look to six (`quick-look-six`) | 2 | Into the tunnel (S4362) | 0 | p4-quick-dots, p4-quick-mixed, p4-quick-parts, p4-quick-things, p4-quick-yesno |
 |  | PK4 | First steps | Show it to ten (`show-ten`) | 1 | A bucket of leaves (S4372) | 0 | p4-show-hand, p4-show-things, p4-show-same, p4-show-not, p4-show-yesno |
@@ -1652,6 +1652,8 @@ Reviewed to the full standard so far: 285 of 1652 items; first pass only (accura
 |  | `w-early-line-turned-around` | You are last in the line. Then everyone turns around, and the line goes back the other way. Are you first now? |
 |  | `w-early-friend-copied-my-pattern` | You make a pattern. Red, red, blue, red, red, blue. Your friend copies it just right. How does that feel? |
 |  | `w-early-copied-it-wrong` | You copy a pattern. Red, blue, red, blue. Yours comes out red, red, blue, blue. Is it a mistake, or a new pattern? |
+|  | `w-early-my-cup-is-empty` | You drink all your milk. Now your cup is empty. Is an empty cup a sad thing? |
+|  | `w-early-never-gets-full` | A little cup gets full fast. A big bucket holds more. Is there anything that never gets full? |
 |  | `w-growing-left-it-at-home` | You finished your homework and then left it at home. What would help next time? |
 |  | `w-growing-blamed-the-wrong-friend` | You blamed a friend for something, and then found out they did not do it. What now? |
 |  | `w-growing-one-small-lie` | You told a small lie to stay out of trouble, and now you have to keep remembering it. Was it worth it? |

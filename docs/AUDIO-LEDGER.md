@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-15 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 16730 clips, 2,361,464 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 323 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-15 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 16748 clips, 2,365,000 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 325 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 12171 | 1,345,723 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 12189 | 1,349,259 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 12424 | 1,377,376 |
+| Pre-K to grade 2 | 12442 | 1,380,912 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -102,8 +102,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 | Kind | Clips |
 |---|---|
-| story title | 786 |
-| story | 5320 |
+| story title | 788 |
+| story | 5336 |
 | lesson line | 9240 |
 | long story title | 106 |
 | long story | 858 |
@@ -3111,6 +3111,28 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4417-7: [calmly] So she checked the square above each of hers. [in a quick, sunny voice, thoughtful] Yellow, not green, she said, [cheerful] and she changed two greens for yellows.
 - S4417-8: [calmly] Then she said her row again. [in a quick, sunny voice, slowly] Yellow, yellow, green! [in a quick, sunny voice, delighted] Now mine says the same, said Felicity, [cheerful] and she started row three all by herself.
 - S4417-9: [slowly, warmly] Say a pattern out loud, and its copy says the same.
+
+### Tap, tap, lift! (S4422, full-and-empty)
+
+- S4422-1: [warmly] Grandma packed the blue bucket with wet sand and turned it over in the sandbox. [slowly] Tap, tap, lift! [cheerful] There stood a sand tower, round and tall and smooth.
+- S4422-2: [in a small, husky voice, eagerly] My turn! said Edgar. [calmly] He dropped in one scoop of sand and turned the bucket over. [slowly] Tap, tap, lift! [surprised] But no tower stood there, only a little heap.
+- S4422-3: [calmly] Edgar peeked inside the bucket. [in a small, husky voice, surprised] Empty! he said. [in a small, husky voice, puzzled] All my sand came out, so where is my tower?
+- S4422-4: [pause] [in a low, smiling voice, kindly] Fill it again, said Grandma, and look inside before you turn it over. [calmly] Edgar dropped in two scoops and looked.
+- S4422-5: [in a low, smiling voice, curious] Is it full? asked Grandma. [in a small, husky voice, brightly] No! said Edgar. The sand is way down at the bottom. It is not full yet!
+- S4422-6: [cheerful] So he scooped and scooped and patted the sand flat, until it came all the way up to the top. [in a small, husky voice, proudly] Now it is full! said Edgar. It cannot hold one more scoop!
+- S4422-7: [calmly] Grandma helped him turn the heavy bucket over. [slowly] Tap, tap, lift! [warmly] A tower stood there, as tall as the bucket. Edgar looked inside again. [in a small, husky voice, delighted] Empty! he said. My sand is all in my tower!
+- S4422-8: [slowly, warmly] Full means it holds all it can, and empty means nothing is in it.
+
+### A lake for Dad (S4427, holds-more)
+
+- S4427-1: [warmly] Dad came in from the garden, hot and dusty. [in a big, tired voice, playfully] I could drink a lake! he said. Pick me the cup that holds more water, Opal.
+- S4427-2: [calmly] Two cups stood on the table, one tall and thin, one short and wide. [in a clear, quick voice, sure of herself] The tall one! said Opal. It is taller, so it holds more!
+- S4427-3: [in a big, tired voice, curious] Are you sure? asked Dad. How could we find out which one holds more? [pause] [thoughtful] Opal thought hard, and then she knew. [in a clear, quick voice, brightly] We can pour one into the other! she said.
+- S4427-4: [calmly] So Dad filled the tall cup to the top and set both cups on a tray. [slowly] Opal poured slowly, with two hands. Glug, glug, glug.
+- S4427-5: [calmly] Every drop went into the wide cup, and Opal looked inside. [in a clear, quick voice, surprised] It is not full yet! she said. There is still room, so the tall cup holds less!
+- S4427-6: [calmly] Then they tried the other way. [slowly] Dad filled the wide cup to the top, and Opal poured it into the tall one, until water spilled over onto the tray.
+- S4427-7: [in a clear, quick voice, delighted] It spilled over! said Opal. The wide cup holds more! [warmly] Then Dad filled the wide cup again and drank his lake.
+- S4427-8: [slowly, warmly] Taller does not always hold more, so pour one into the other to find out.
 
 ### The glitter (S1226, washing-hands)
 

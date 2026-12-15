@@ -10322,8 +10322,8 @@ function PREK_MODULES() { return [
   // thin vase, while the taller bucket holds more than the pot, so the lesson says to pour to find out, and no bank can be answered by the
   // taller or the bigger drawing (OJ1_PAIRS). Every pour a line or a bank draws is worked out from what each container holds (oj1Cap,
   // oj1Pour), and each container is drawn at its true size on one scale (OJ1Hold in src/ui.jsx). The lesson models each kind its banks ask
-  // in the bank's own words with the answer in the next sentence: which holds more, which holds less, yes or no about the same amount and
-  // more, which picture shows a container after a pour when we know which holds more, and which one is full or empty. The hands-on
+  // in the bank's own words with the answer in the next sentence: which holds more or less over a pour that spills and over one that
+  // leaves room to spare, yes or no about the same amount and more, which picture shows a container after a pour when we know which holds more, and which one is full or empty. The hands-on
   // comparing and the child's own words are the child's own, which the app cannot see or hear, so the turn has the child pour water or sand
   // with a grown-up near and say which holds more. Bettina and Linus, new names read against every early-years name by their letters and
   // their sound, play at the water table with their teacher in its painting, P248, on its first line. Its idea builds on Bigger and smaller,
@@ -41717,8 +41717,9 @@ function oj1YesNo3(rng) { const p = pick(rng, Object.keys(OJ1_PK3)); const s = O
   const yes = drawn === asked; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
   const explain = drawn === 'full' ? (yes ? `Yes. The ${p} holds all the ${s} it can, right to the top, so it is full.` : `No. The ${p} holds all the ${s} it can, right to the top, so it is full, not empty.`)
     : (yes ? `Yes. Nothing is in the ${p}, so it is empty.` : `No. Nothing is in the ${p}, so it is empty, not full.`);
-  const why = drawn === 'full' ? (yes ? `would mean the ${p} is not full, but it holds all the ${s} it can.` : `would mean nothing is in the ${p}, but it is full, right to the top.`)
-    : (yes ? `would mean something is in the ${p}, but nothing is in it.` : `would mean the ${p} is full, but nothing is in it.`);
+  // The reason after the wrong tap says the word the question asked (full or empty), so it answers the child's own question.
+  const why = drawn === 'full' ? (yes ? `would mean the ${p} is not full, but it holds all the ${s} it can.` : `would mean the ${p} is empty, but it is full, right to the top.`)
+    : (yes ? `would mean the ${p} is not empty, but nothing is in it.` : `would mean the ${p} is full, but nothing is in it.`);
   return { type: 'choice', story: null, prompt: `Is the ${p} ${asked}?`, choices: yesNo(rng), answer, aboutWords: [oj1Key3(p)], explain, visual: { kind: 'fill', show: [`${p}-${drawn}`] }, explainVisual: null,
     whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] }; }
 // Which cup can hold more water now? Which cup has no room for more water? (pre-K 3) Two of one container, one full and one empty, so the
@@ -41767,9 +41768,11 @@ function oj1YesNo4(rng) { const form = pick(rng, ['same', 'more', 'less']); cons
   const truth = result === 'full' ? `The ${a} and the ${b} hold the same amount` : result === 'spill' ? `The ${a} holds more than the ${b}` : `The ${a} holds less than the ${b}`;
   const seen = result === 'full' ? 'The water fills it right to the top, and none spills' : result === 'spill' ? 'The water spills over' : `The ${b} is not full`;
   const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
-  const claim = form === 'same' ? `the ${a} and the ${b} hold the same amount` : `the ${a} holds ${form}`;
-  const notClaim = form === 'same' ? `the ${a} and the ${b} do not hold the same amount` : `the ${a} does not hold ${form}`;
-  const why = `would mean ${yes ? notClaim : claim}, but ${seen.charAt(0).toLowerCase()}${seen.slice(1)}.`;
+  // The reason after the wrong tap, at most eighteen words with its Yes or No: what that answer would mean, and what the pour shows.
+  const claim = form === 'same' ? 'they hold the same amount' : `the ${a} holds ${form}`;
+  const notClaim = form === 'same' ? 'they do not hold the same amount' : `the ${a} does not hold ${form}`;
+  const shown = result === 'full' ? 'the water fills it, and none spills' : result === 'spill' ? 'the water spills over' : `the ${b} is not full`;
+  const why = `would mean ${yes ? notClaim : claim}, but ${shown}.`;
   return { type: 'choice', story: oj1Story4(a, b), prompt, choices: yesNo(rng), answer, aboutWords: [oj1Key4(a, b)],
     explain: `${answer}. ${seen}, so ${truth.charAt(0).toLowerCase()}${truth.slice(1)}.`, visual: { kind: 'hold', pour: [a, b] }, explainVisual: null,
     whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] }; }

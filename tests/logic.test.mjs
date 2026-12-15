@@ -2474,6 +2474,7 @@ const oj1tPourClaims = (t, a, b, r, c = null) => { const x = String(t).toLowerCa
   while ((m = re.exec(x))) { const s = m[1]; const o = m[3] || (s === a ? b : s === b ? a : null); out.push(!!o && OJ1T_SIZES[s] && (m[2] === 'more' ? cap(s) > cap(o) * 1.02 : cap(s) * 1.02 < cap(o))); }
   if ((m = /\bthe ([a-z]+) and the ([a-z]+) (?:do not )?hold the same amount\b/.exec(x))) out.push((Math.abs(cap(m[1]) / cap(m[2]) - 1) < 0.02) === !/do not hold/.test(x));
   if (/\bthey hold the same amount\b/.test(x)) out.push(r === 'full');
+  if (/\bthey do not hold the same amount\b/.test(x)) out.push(r !== 'full');
   if ((m = /\bthe ([a-z]+) does not hold (more|less)\b/.exec(x))) { const o = m[1] === a ? b : a; out.push(m[2] === 'more' ? !(cap(m[1]) > cap(o) * 1.02) : !(cap(m[1]) * 1.02 < cap(o))); }
   if (/\bspills? over\b/.test(x)) out.push(r === 'spill');
   if (/\bnone spills\b/.test(x)) out.push(r === 'full');

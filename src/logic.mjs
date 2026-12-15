@@ -6510,13 +6510,13 @@ function PREK3_MODULES() { return [
   },
   // Full and empty (pass OJ, engineer E1, PK3 V.C.2 in part with Head Start's P-MATH 8; the lead's brief, engineer E1's words). In plain
   // terms: full means a container holds all it can, right to the top, and empty means nothing is in it; with some in it and room for more,
-  // it is not full yet, which the lesson says and, since pass OJ's fix round, two kinds ask for (what a little poured in makes, and
+  // it is not full yet, which the lesson says and, since pass OJ's fix round, two kinds ask for (what some put into an empty one makes, and
   // which we can put more in, a full one beside one not full yet), never as a comparison of sizes. The lesson fills a cup at a water table and pours it
   // out, then shows full and empty with sand, big blocks and apples (OJ1_PK3), and models each way its banks ask in the bank's own words
   // with the answer in the next sentence: which one is full and tap the one that is full, which one is empty and tap the one that has
   // nothing in it, yes or no about full and empty, which one we can put more in and which has no room for more (two of one container, so
-  // it is about full and empty, never size), and which picture shows a container after we fill it, empty it or pour a little into the
-  // empty one. V.C.2's "with support" is the voice and the grown-up near; the hands-on exploring and the child's own words are the child's
+  // it is about full and empty, never size), and which picture shows a container after we fill it, empty it or put some into the
+  // empty one (since pass OJ's second fix round some, where a little was drawn half full; round two's lesson read, its C8). V.C.2's "with support" is the voice and the grown-up near; the hands-on exploring and the child's own words are the child's
   // own, which the app cannot see or hear, so the turn has the child fill a cup and pour it out with a grown-up beside them and say full
   // and empty. Water play always has a grown-up right beside the child (line 1 puts the teacher beside Bram and Lumi, and the jar's line a
   // grown-up beside you; since pass OJ's fix round a plastic jar stands where a bathtub did, round one's lesson read), the bucket holds
@@ -6548,7 +6548,7 @@ function PREK3_MODULES() { return [
         { say: 'Bram and Lumi play at the water table, and their teacher is right beside them. Bram fills a cup with water, right to the top.', show: { kind: 'fill', show: ['cup-full'] } },
         { say: 'Now the cup is full! Full means it holds all it can. The full cup holds all the water it can, right to the top.', show: { kind: 'fill', show: ['cup-full'] } },
         { say: 'Lumi pours all the water out of the cup. Now the cup is empty! Empty means nothing is in it, not even one drop of water.', show: { kind: 'fill', show: ['cup-empty'] } },
-        { say: 'We pour a little water into the empty cup. Which picture shows the cup now? The cup that is not full yet! Some water is in it, and there is still room for more at the top.', show: { kind: 'fill', show: ['cup-full', 'cup-half', 'cup-empty'] } },
+        { say: 'We pour some water into the empty cup. Which picture shows the cup now? The cup that is not full yet! Some water is in it, and there is still room for more at the top.', show: { kind: 'fill', show: ['cup-full', 'cup-half', 'cup-empty'] } },
         { say: 'Full and empty work for other things too. The bucket is full of sand, and the basket is full of apples, but the box is empty, with nothing in it.', show: { kind: 'fill', show: ['bucket-full', 'basket-full', 'box-empty'] } },
         // The which kind, asked in its bank's own words with its answer in the next sentence.
         { say: 'Here are three bowls. Which bowl is full? The one with water right to the very top! The other two bowls still have room for more water.', show: { kind: 'fill', show: ['bowl-empty', 'bowl-full', 'bowl-half'] } },
@@ -6561,14 +6561,14 @@ function PREK3_MODULES() { return [
         { say: 'Is the basket full? Yes! It holds all the apples it can, right to the top. Is the basket empty? No! It has apples in it.', show: { kind: 'fill', show: ['basket-full'] } },
         // The more kind, both ways, two of one container, and the grown-up right beside the child wherever there is water.
         { say: 'At the water table, a grown-up fills a plastic jar and stays right beside you. Here are two jars. Which jar can we put more water in? The empty one! Which jar has no room for more water? The full one!', show: { kind: 'fill', show: ['jar-full', 'jar-empty'] } },
-        // The after kind, both ways (and line 4 its third story, a little poured into the empty one).
+        // The after kind, both ways (and line 4 its third story, some poured into the empty one).
         { say: 'We fill the bucket with sand until it is full, right to the top. Which picture shows the bucket now? The full bucket! It holds all the sand it can.', show: { kind: 'fill', show: ['bucket-empty', 'bucket-full', 'bucket-half'] } },
         { say: 'We take all the blocks out of the box. Which picture shows the box now? The empty box, with nothing left in it at all!', show: { kind: 'fill', show: ['box-half', 'box-empty', 'box-full'] } },
         { say: 'Now you try, with your grown-up right beside you. Fill a cup with water, right to the top, and say full! Then pour it all out, and say empty!', show: null },
         { say: 'Full means it holds all it can, right to the top, like the first cup. Empty means nothing is in it, like the second cup.', show: { kind: 'fill', show: ['cup-full', 'cup-empty'] } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.2 (explores the capacity of containers through hands-on experiences with liquids and other materials and uses language including full or empty with support.), in part, since the lesson teaches full, a container that holds all it can, right to the top, and empty, a container with nothing in it, with a cup, a bowl and a plastic jar of water, a bucket of sand, a box of big blocks and a basket of apples, says that one with some in it is not full yet, with room for more, and asks the child which one is full, which one is empty, yes or no about full and empty, which one we can put more in and which has no room for more, and which picture shows a container after we fill it, empty it or pour a little into it, the voice and a grown-up near the support, with a turn of the child\'s own to fill a cup with water and pour it out with a grown-up beside them, while the child\'s own hands-on exploring with liquids and other materials and the child\'s own use of the words full and empty in talk are the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 36 to 48 month progression reads "With adult support, begins to understand that attributes can be compared, such as one child can be taller than another child.", since the lesson compares how much is in two or three of one container, full, empty and not full yet, and which one we can put more in, the voice the adult support.'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.2 (explores the capacity of containers through hands-on experiences with liquids and other materials and uses language including full or empty with support.), in part, since the lesson teaches full, a container that holds all it can, right to the top, and empty, a container with nothing in it, with a cup, a bowl and a plastic jar of water, a bucket of sand, a box of big blocks and a basket of apples, says that one with some in it is not full yet, with room for more, and asks the child which one is full, which one is empty, yes or no about full and empty, which one we can put more in and which has no room for more, and which picture shows a container after we fill it, empty it or put some in it, the voice and a grown-up near the support, with a turn of the child\'s own to fill a cup with water and pour it out with a grown-up beside them, while the child\'s own hands-on exploring with liquids and other materials and the child\'s own use of the words full and empty in talk are the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 36 to 48 month progression reads "With adult support, begins to understand that attributes can be compared, such as one child can be taller than another child.", since the lesson compares how much is in two or three of one container, full, empty and not full yet, and which one we can put more in, the voice the adult support.'],
     generators: ['p3-full-which', 'p3-full-empty', 'p3-full-yesno', 'p3-full-more', 'p3-full-after'],
   },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
@@ -41777,12 +41777,13 @@ const oj1Key3 = (p) => `pot ${p}`;
 const oj1Key4 = (a, b) => `pots ${[oj1Name(a), oj1Name(b)].sort().join(' ')}`;
 // How a pre-K 3 line says filling and emptying: water and sand pour, and blocks and apples are put in and taken out. Since pass OJ's fix
 // round the fill says the word full (a reason after a wrong tap on the not-full-yet picture says full, and was held back as "Not that one"
-// while the question never said it, round one's screen read), and a third story pours a little water or sand into an empty one, whose
+// while the question never said it, round one's screen read), and a third story pours some water or sand into an empty one, or puts some blocks or apples in (since pass OJ's
+// second fix round, round two's lesson read, its C4 and C8: some, where a little was drawn half full, and all six containers), whose
 // picture is the one not full yet (round one's lesson read: that picture was never the answer, so a child who never tapped it passed more).
 const oj1Pours = (p) => ['water', 'sand'].includes(OJ1_PK3[p]);
 const oj1Filled = (p) => `We fill the ${p} with ${OJ1_PK3[p]} until it is full, right to the top.`;
 const oj1Emptied = (p) => (oj1Pours(p) ? `We pour all the ${OJ1_PK3[p]} out of the ${p}.` : `We take all the ${OJ1_PK3[p]} out of the ${p}.`);
-const oj1Little = (p) => `We pour a little ${OJ1_PK3[p]} into the empty ${p}.`;
+const oj1Little = (p) => (oj1Pours(p) ? `We pour some ${OJ1_PK3[p]} into the empty ${p}.` : `We put some ${OJ1_PK3[p]} into the empty ${p}.`);
 // Three of one container, full, empty and not full yet, in any order (pre-K 3).
 const oj1Three = (rng, p) => shuffle(rng, OJ1_LEVELS3.map((l) => `fill:${p}-${l}`));
 // Which cup is full? (pre-K 3) Three of one container; the full one, right to the top. Each reason says what the tapped one is, never the answer.
@@ -41823,14 +41824,15 @@ function oj1More3(rng) { const p = pick(rng, Object.keys(OJ1_PK3)); const s = OJ
     explain: room ? (other === 'empty' ? `The empty ${p}. Nothing is in it, so we can put more ${s} in.` : `${capFirst(OJ1_SAID3.half(p))}. There is still room for more at the top, so we can put more ${s} in.`) : `The full ${p}. It holds all the ${s} it can, so it has no room for more.`, visual: null, explainVisual: null,
     whyNot: { [wrong]: whyWrong }, alsoRight: [] }; }
 // We fill the cup with water until it is full, right to the top. Which picture shows the cup now? (pre-K 3) Filling makes it full; pouring
-// or taking it all out makes it empty; and, for water and sand, pouring a little into the empty one leaves it not full yet: a third of the
-// time each for water and sand, and half the time each for blocks and apples.
-function oj1After3(rng) { const p = pick(rng, Object.keys(OJ1_PK3)); const s = OJ1_PK3[p]; const what = pick(rng, oj1Pours(p) ? ['full', 'empty', 'half'] : ['full', 'empty']); const answer = `fill:${p}-${what}`;
+// or taking it all out makes it empty; and pouring some water or sand into the empty one, or putting some blocks or apples in, leaves it
+// not full yet: a third of the time each, for all six containers (since pass OJ's second fix round; blocks and apples were full or empty
+// only, half the time each).
+function oj1After3(rng) { const p = pick(rng, Object.keys(OJ1_PK3)); const s = OJ1_PK3[p]; const what = pick(rng, ['full', 'empty', 'half']); const answer = `fill:${p}-${what}`;
   const said = { full: { name: capFirst(OJ1_SAID3.full(p)), why: what === 'empty' ? `still holds all the ${s} it can.` : `holds all the ${s} it can, right to the top.` },
     empty: { name: capFirst(OJ1_SAID3.empty(p)), why: what === 'half' ? 'still has nothing in it.' : 'has nothing in it.' },
     half: { name: capFirst(OJ1_SAID3.half(p)), why: what === 'empty' ? `still has some ${s} in it.` : `still has room for more ${s} at the top.` } };
   const story = { full: oj1Filled(p), empty: oj1Emptied(p), half: oj1Little(p) }[what];
-  const explain = { full: `It is full. It holds all the ${s} it can, right to the top.`, empty: `It is empty. Nothing is in the ${p} now.`, half: `It is not full yet. Some ${s} is in it, and there is still room for more at the top.` }[what];
+  const explain = { full: `It is full. It holds all the ${s} it can, right to the top.`, empty: `It is empty. Nothing is in the ${p} now.`, half: `It is not full yet. Some ${s} ${oj1Pours(p) ? 'is' : 'are'} in it, and there is still room for more at the top.` }[what];
   return { type: 'choice', story, prompt: `Which picture shows the ${p} now?`, choices: oj1Three(rng, p), answer, aboutWords: [oj1Key3(p)],
     explain, visual: null, explainVisual: null, whyNot: Object.fromEntries(OJ1_LEVELS3.filter((l) => l !== what).map((l) => [`fill:${p}-${l}`, said[l]])), alsoRight: [] }; }
 // A pour (pre-K 4): the first filled and poured into the second, and what the pour does, said as the picture shows it.

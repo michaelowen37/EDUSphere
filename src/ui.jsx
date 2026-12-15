@@ -2863,6 +2863,124 @@ function WhereScene({ show, size = 110, tile = false, paper = false }) {
     <svg viewBox={wide ? '0 50 160 50' : '0 0 120 100'} width={Math.round(size * (wide ? 1.6 : 1.2))} height={Math.round(size * (wide ? 0.5 : 1))} role="img" aria-label={oh1Said(show)} data-where={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto', overflow: 'visible' }}>{body}</svg>
   );
 }
+// Full and empty, and Which holds more? (pass OJ, engineer E1). In plain terms: a container drawn from the side, see-through, with what is
+// in it, so a child sees at a glance whether it is full (right to the top), empty (nothing in it), not full yet (about half), or, at
+// pre-K 4, spilling over (the water heaped over the rim, running down both sides and pooling at its foot). Each container is a slice of a
+// cone, its bottom's and its top's half-widths (rb, rt) and its height (h) in the drawing's own units: pre-K 4's seven come from
+// OJ1_POTS in logic.mjs, the very numbers oj1Cap works out what each holds from, so a container drawn bigger is one that is bigger, and a
+// pour's water stands where oj1LevelAt puts it. Pre-K 3's six (OJ1_SHAPES3) are drawn each to fit its own picture, since a pre-K 3
+// question shows one kind of container at a time. The walls are a pale glass with a dark outline (a light rim on a dark answer tile, as
+// WhereScene's), the water blue, the sand gold, the blocks big squares of four colors and the apples red, so the colors never tell full
+// from empty: only how high the inside reaches does.
+const OJ1_INK = OH1_INK; const OJ1_RIM = OH1_RIM;
+const OJ1_COLORS = { wall: '#F4FAFD', water: '#4FA3DC', waterTop: '#A8D8F2', sand: '#E2B864', sandTop: '#F3DCA8', apple: '#D93A30', leaf: '#3F9B4B',
+  blocks: ['#E0453A', '#3E7FD1', '#F4C430', '#4CAF6E'], glass: '#8EC3DA', bowl: '#E8833A', jar: '#6FA85A', pot: '#C0504D', vase: '#8E6BBF', bucket: '#E0A82E', tub: '#4F7FAF',
+  cup: '#3E7FD1', bathtub: '#7FB2D6', box: '#C8935A', boxDark: '#A8743F', basket: '#B9854A' };
+// Pre-K 3's six, drawn each to fit (the same numbers as pre-K 4's bowl for the bowl, so one bowl looks like one bowl in both lessons).
+const OJ1_SHAPES3 = { cup: { rb: 11, rt: 13, h: 26 }, bowl: { rb: 12, rt: 22, h: 12.93 }, bucket: { rb: 14, rt: 18, h: 30 }, bathtub: { rb: 30, rt: 34, h: 18 }, box: { rb: 24, rt: 24, h: 26 }, basket: { rb: 18, rt: 24, h: 20 } };
+const OJ1_STUFF3 = { cup: 'water', bowl: 'water', bathtub: 'water', bucket: 'sand', box: 'blocks', basket: 'apples' };
+// One container, its bottom's middle at (cx, by), drawn in up to the share of its height top (0 for empty, 1 for full to the rim); spill
+// adds the heap over the rim, the two streams and the puddle. e is the outline's color.
+function oj1Container(name, p, stuff, top, spill, cx, by, e, key) {
+  const { rb, rt, h } = p; const k = OJ1_COLORS; const w = 1.6; const ry = Math.min(3, rt * 0.14);
+  const at = (y) => rb + ((rt - rb) * y) / h;   // the half-width at height y above the bottom
+  const X = (dx) => cx + dx; const Y = (y) => by - y;
+  const wall = `M${X(-rb)} ${Y(0)} L${X(-rt)} ${Y(h)} L${X(rt)} ${Y(h)} L${X(rb)} ${Y(0)} Z`;
+  const fillTo = Math.max(0, Math.min(1, top)) * h; const parts = [];
+  // What is in it, up to fillTo: water and sand as one shape with a lighter top, blocks as rows of big squares, apples as rows of circles,
+  // each row placed inside the walls at its own height, so nothing pokes through a wall.
+  if (fillTo > 0 && (stuff === 'water' || stuff === 'sand')) {
+    const c = stuff === 'water' ? k.water : k.sand; const ct = stuff === 'water' ? k.waterTop : k.sand; const tw = at(fillTo);
+    parts.push(<path key="in" d={`M${X(-rb)} ${Y(0)} L${X(-tw)} ${Y(fillTo)} L${X(tw)} ${Y(fillTo)} L${X(rb)} ${Y(0)} Z`} fill={c} />);
+    parts.push(<ellipse key="top" cx={cx} cy={Y(fillTo)} rx={tw} ry={Math.min(1.6, ry * 0.6)} fill={stuff === 'water' ? ct : k.sandTop} stroke={stuff === 'water' ? '#2F7DB5' : '#B98A33'} strokeWidth="0.9" />);
+    // Sand shows its grains, so a bucket full of sand never reads as a gold bucket with nothing in it.
+    if (stuff === 'sand') for (let gy = 3; gy < fillTo - 1.5; gy += 4.5) { const half = at(gy) - 2.5; for (let gx = -half + ((gy / 4.5) % 2) * 2.2; gx <= half; gx += 4.4) parts.push(<circle key={`g${gy}.${gx.toFixed(1)}`} cx={X(gx)} cy={Y(gy)} r="0.75" fill="#A87A2A" />); }
+  } else if (fillTo > 0 && stuff === 'blocks') {
+    const s = 9; const rows = Math.max(1, Math.round(fillTo / s)); const step = fillTo / rows;
+    for (let r = 0; r < rows; r++) { const y0 = r * step; const half = Math.min(at(y0), at(y0 + step)) - 1; const n = Math.max(1, Math.floor((2 * half) / s)); const left = cx - (n * s) / 2;
+      for (let i = 0; i < n; i++) parts.push(<rect key={`b${r}.${i}`} x={left + i * s + 0.4} y={Y(y0 + step) + 0.4} width={s - 0.8} height={step - 0.8} rx="1" fill={k.blocks[(r + i) % 4]} stroke={e} strokeWidth="0.7" />); }
+  } else if (fillTo > 0 && stuff === 'apples') {
+    const d = 8; const rows = Math.max(1, Math.round(fillTo / d)); const step = fillTo / rows;
+    for (let r = 0; r < rows; r++) { const y0 = r * step; const half = Math.min(at(y0), at(y0 + step)) - 1; const n = Math.max(1, Math.floor((2 * half) / d)); const left = cx - (n * d) / 2 + d / 2;
+      for (let i = 0; i < n; i++) { const ax = left + i * d; const ay = Y(y0 + step / 2); parts.push(<g key={`a${r}.${i}`}><circle cx={ax} cy={ay} r={d / 2 - 0.4} fill={k.apple} stroke={e} strokeWidth="0.7" /><path d={`M${ax} ${ay - d / 2 + 0.6} l0.6 -1.6`} stroke={e} strokeWidth="0.8" /></g>); } }
+  }
+  const color = k[name] || k.cup;
+  const feature = [];
+  if (name === 'cup') feature.push(<path key="f" d={`M${X(rt - 0.6)} ${Y(h * 0.8)} q8 1 7 9 q-1 7 -8.6 6`} fill="none" stroke={color} strokeWidth="2.6" strokeLinecap="round" />);
+  if (name === 'pot') feature.push(<g key="f"><path d={`M${X(-rt)} ${Y(h * 0.78)} h-5 v-3.4 h5`} fill="none" stroke={color} strokeWidth="2.2" /><path d={`M${X(rt)} ${Y(h * 0.78)} h5 v-3.4 h-5`} fill="none" stroke={color} strokeWidth="2.2" /></g>);
+  if (name === 'bucket') feature.push(<path key="f" d={`M${X(-rt)} ${Y(h)} Q${cx} ${Y(h + rt * 0.9)} ${X(rt)} ${Y(h)}`} fill="none" stroke={color} strokeWidth="1.8" />);
+  if (name === 'basket') feature.push(<path key="f" d={`M${X(-rt + 3)} ${Y(h)} Q${cx} ${Y(h + rt * 0.95)} ${X(rt - 3)} ${Y(h)}`} fill="none" stroke={color} strokeWidth="2.6" />);
+  if (name === 'bathtub') feature.push(<g key="f"><circle cx={X(-rb + 5)} cy={Y(-2)} r="2.2" fill={color} stroke={e} strokeWidth="0.8" /><circle cx={X(rb - 5)} cy={Y(-2)} r="2.2" fill={color} stroke={e} strokeWidth="0.8" /></g>);
+  if (name === 'box') feature.push(<g key="f"><path d={`M${X(-rt)} ${Y(h)} l-7 -6`} stroke={k.boxDark} strokeWidth="2.4" strokeLinecap="round" /><path d={`M${X(rt)} ${Y(h)} l7 -6`} stroke={k.boxDark} strokeWidth="2.4" strokeLinecap="round" /></g>);
+  // The spill: water heaped a little over the rim, running down both sides to a puddle at the foot.
+  const spillParts = spill ? <g data-oj1-spill="">
+    <path d={`M${X(-rt - 1)} ${Y(h)} Q${cx} ${Y(h + 9)} ${X(rt + 1)} ${Y(h)} Z`} fill={k.water} stroke="#2F7DB5" strokeWidth="0.9" />
+    <path d={`M${X(-rt - 1)} ${Y(h)} Q${X(-rt - 4.5)} ${Y(h * 0.6)} ${X(-rb - 4)} ${Y(1)}`} fill="none" stroke={k.water} strokeWidth="2.6" strokeLinecap="round" />
+    <path d={`M${X(rt + 1)} ${Y(h)} Q${X(rt + 4.5)} ${Y(h * 0.6)} ${X(rb + 4)} ${Y(1)}`} fill="none" stroke={k.water} strokeWidth="2.6" strokeLinecap="round" />
+    <circle cx={X(-rt - 6)} cy={Y(h * 0.75)} r="1.4" fill={k.water} /><circle cx={X(rt + 6)} cy={Y(h * 0.5)} r="1.4" fill={k.water} />
+    <ellipse cx={cx} cy={Y(-1.2)} rx={rb + 12} ry="3" fill={k.water} stroke="#2F7DB5" strokeWidth="0.8" /></g> : null;
+  // The walls: a pale back tinted with the container's own color, what is in it, then the outline and the rim over it, so nothing covers
+  // the top of what is in it and full to the rim reads as full.
+  return <g key={key} data-oj1-pot={name}>
+    {spill ? <ellipse cx={cx} cy={Y(-1.2)} rx={rb + 12} ry="3" fill={k.water} /> : null}
+    <path d={wall} fill={k.wall} opacity="0.85" />
+    <path d={wall} fill={color} opacity="0.14" />
+    {parts}
+    <path d={wall} fill="none" stroke={e} strokeWidth={w} strokeLinejoin="round" />
+    {name === 'box' ? <path d={`M${X(-rt)} ${Y(h)} L${X(-rt + 5)} ${Y(h + 4)} L${X(rt - 5)} ${Y(h + 4)} L${X(rt)} ${Y(h)}`} fill="none" stroke={e} strokeWidth={w} strokeLinejoin="round" /> : <ellipse cx={cx} cy={Y(h)} rx={rt} ry={ry} fill="none" stroke={e} strokeWidth={w} />}
+    {feature}{spillParts}
+  </g>;
+}
+// Pre-K 3: one to three containers in a row, each of the same kind and drawn at one size, each fitted to its share of the picture
+// (fill:cup-full on a tile; { kind: 'fill', show: ['cup-full', 'cup-empty'] } as a picture). Not full yet stands at about half.
+function OJ1Fill({ show = [], size = 110, tile = false, paper = false }) {
+  const dk = C.mode === 'dark'; const e = tile && dk && !paper ? OJ1_RIM : OJ1_INK;
+  const items = show.map((t) => { const [pot, level] = String(t).split('-'); return { pot, level }; }).filter((x) => OJ1_SHAPES3[x.pot]);
+  const cellW = Math.max(...items.map((x) => 2 * Math.max(OJ1_SHAPES3[x.pot].rb, OJ1_SHAPES3[x.pot].rt) + 16), 40);
+  const cellH = Math.max(...items.map((x) => OJ1_SHAPES3[x.pot].h + Math.max(OJ1_SHAPES3[x.pot].rt * 0.95, 8) + 8), 40);
+  const top = { full: 1, empty: 0, half: 0.5 };
+  const label = show.map((t) => describeChoice(`fill:${t}`)).join(', ');
+  return (
+    <svg viewBox={`0 0 ${cellW * items.length} ${cellH}`} width={Math.round(size * (cellW * items.length) / cellH)} height={size} role="img" aria-label={label} data-fill={show.join(' ')} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto', overflow: 'visible' }}>
+      {items.map((x, i) => oj1Container(x.pot, OJ1_SHAPES3[x.pot], OJ1_STUFF3[x.pot], top[x.level] ?? 0, false, cellW * i + cellW / 2, cellH - 5, e, `p${i}`))}
+    </svg>
+  );
+}
+// Pre-K 4: one to three containers, or a pour, each drawn at its true size on one scale for the whole question, so a bigger drawing is a
+// bigger container (hold:glass-empty on a tile; { kind: 'hold', show: [...] } and { kind: 'hold', pour: ['glass', 'bowl'] } as a picture).
+// The scale is set by the containers the question shows (oj1Frame): a picture by its own, and an answer tile by every container among the
+// question's answers (sizeBy), so two tiles of a glass and a pot draw them at one scale, and three tiles of one bowl draw it as large as
+// the tile allows, its level plain at a phone's size. A pour draws the first container full, an arrow from its rim over to the second,
+// and the second as the pour leaves it (oj1Pour): spilling over, full to the top, or with its water where half of what it holds stands
+// (oj1LevelAt).
+const oj1Frame = (pots) => { const ps = pots.filter((n) => OJ1_POTS[n]).map((n) => OJ1_POTS[n]);
+  const w = Math.max(...ps.map((p) => 2 * Math.max(p.rb, p.rt) + 30)); const up = Math.max(...ps.map((p, i) => p.h + (pots.filter((n) => OJ1_POTS[n])[i] === 'bucket' ? p.rt * 0.95 : 0) + 10));
+  return { w, h: up + 6, by: up + 1 }; };
+const OJ1_TOP4 = { empty: 0, full: 1 };
+function OJ1Hold({ show = null, pour = null, sizeBy = null, size = 110, tile = false, paper = false }) {
+  const dk = C.mode === 'dark'; const e = tile && dk && !paper ? OJ1_RIM : OJ1_INK;
+  const level = (pot, lv) => (lv === 'half' ? oj1LevelAt(pot, 0.5) : lv === 'spill' ? 1 : OJ1_TOP4[lv] ?? 0);
+  if (Array.isArray(pour)) { const [a, b] = pour; const after = oj1Pour(a, b); if (!OJ1_POTS[a] || !OJ1_POTS[b] || !after) return null;
+    const F = oj1Frame([a, b]); const gap = 16; const W = F.w * 2 + gap; const ax = F.w / 2; const bx = F.w + gap + F.w / 2;
+    const ta = F.by - OJ1_POTS[a].h - 3; const tb = F.by - OJ1_POTS[b].h - 6; const peak = Math.min(ta, tb) - 10; const y0 = Math.min(0, peak - 8);
+    return (
+      <svg viewBox={`0 ${y0} ${W} ${F.h - y0}`} width={Math.round(size * (W / (F.h - y0)))} height={size} role="img" aria-label={oj1Words({ pour })} data-pour={`${a}.${b}`} data-pour-after={after} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto', overflow: 'visible' }}>
+        {oj1Container(a, OJ1_POTS[a], 'water', 1, false, ax, F.by, e, 'a')}
+        <path d={`M${ax + 3} ${ta} Q${(ax + bx) / 2} ${peak - 10} ${bx - 3} ${tb}`} fill="none" stroke={e} strokeWidth="2" strokeLinecap="round" />
+        <path d={`M${bx - 3} ${tb} l-6.5 -3.2 M${bx - 3} ${tb} l-1.2 -7`} fill="none" stroke={e} strokeWidth="2" strokeLinecap="round" />
+        {oj1Container(b, OJ1_POTS[b], 'water', level(b, after), after === 'spill', bx, F.by, e, 'b')}
+      </svg>
+    );
+  }
+  const items = (show || []).map((t) => { const [pot, lv] = String(t).split('-'); return { pot, lv }; }).filter((x) => OJ1_POTS[x.pot]);
+  const F = oj1Frame(sizeBy && sizeBy.length ? sizeBy : items.map((x) => x.pot));
+  const label = (show || []).map((t) => describeChoice(`hold:${t}`)).join(', ');
+  return (
+    <svg viewBox={`0 0 ${F.w * items.length} ${F.h}`} width={Math.round(size * (F.w * items.length) / F.h)} height={size} role="img" aria-label={label} data-hold={(show || []).join(' ')} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto', overflow: 'visible' }}>
+      {items.map((x, i) => oj1Container(x.pot, OJ1_POTS[x.pot], 'water', level(x.pot, x.lv), x.lv === 'spill', F.w * i + F.w / 2, F.by, e, `p${i}`))}
+    </svg>
+  );
+}
 // A group of things in their places (pass OE, engineer E2): a quick look at balls, stars, hearts or kites set on a slant, in a row or here and
 // there, like a placed group of dots (at, in a box of cells, DotGroup above), each thing the app's own drawing of it (IconPic) at one size, so
 // no thing of a group looks bigger than another. It says how many to a screen reader, as a group of dots does.
@@ -3154,7 +3272,7 @@ function Picture(props) {
   const drawing = noted ? <NotedDrawing animKey={props.animKey}><PictureInner {...rest} /></NotedDrawing> : <PictureInner {...rest} />;
   // A picture of one thing, one short row or two such things side by side sits on a paper sized to it (pass MH); a diagram, a
   // counted row with cells of a set size and a stacked pair keep the full width their layout is measured against.
-  const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'dots', 'swatch', 'copy', 'item', 'spots', 'fingers', 'things', 'sticks', 'where'].includes(v.kind) && !(v.kind === 'pattern' && v.size);   // sticks since pass OF (engineer E1), where since pass OH (engineer E1), copy since pass OI (engineer E1; before item since its fix round, fix engineer FA, since pass OE's, OF's and OH's rules tests read item, spots, fingers, things, sticks and where in that order at the list's end)
+  const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'dots', 'swatch', 'copy', 'item', 'spots', 'fingers', 'things', 'sticks', 'where', 'fill', 'hold'].includes(v.kind) && !(v.kind === 'pattern' && v.size);   // sticks since pass OF (engineer E1), where since pass OH (engineer E1), copy since pass OI (engineer E1; before item since its fix round, fix engineer FA, since pass OE's, OF's and OH's rules tests read item, spots, fingers, things, sticks and where in that order at the list's end)
   const snug = snugKind(props.visual) || (props.visual.kind === 'pair' && !props.visual.stack && snugKind(props.visual.a) && snugKind(props.visual.b));
   // The snug paper keeps the old paper's 4 pixels above and below (a 375 by 667 phone's Check answer sits 1 pixel above the fold
   // on a four-color question), and a row of shapes keeps 12 at its sides, so a long row on a phone has the width to stay on one line.
@@ -3238,7 +3356,8 @@ function shortPhone() {
 // Since pass OE (engineer E3) a hand holding up fingers (fingers:) is one picture too.
 // Since pass OF (engineer E1) a drawing of the pieces of a shape (sticks:) is one picture too, and since pass OH (engineer E1) a picture
 // of where a thing is (where:).
-const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fingers|sticks|where):/;
+// Since pass OJ (engineer E1) a container and what is in it (fill:, hold:) is one picture too.
+const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fingers|sticks|where|fill|hold):/;
 // A lone letter offered among pictures, every other answer one picture (pass NF, round one's lesson read: Look and write's Which one is a
 // real letter? drew its S at body-text size, 18 pixels, beside a 64-pixel drawing of marks, so the real letter was the smallest thing on
 // the screen, in a tile as wide as a laptop's card): it draws as large and as bold as the lesson draws its letters, at LETTER_TILE pixels
@@ -3275,6 +3394,10 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   if (visual.kind === 'sticks') return <div style={{ padding: '6px 0' }}><OF1_Sticks show={visual.show} size={at(typeof visual.size === 'number' ? visual.size : 130)} paper /></div>;
   // Where a thing is (pass OH, engineer E1): a thing in, on or under another, a shelf, a line of animals or an animal by a tree (WhereScene).
   if (visual.kind === 'where') return <div style={{ padding: '6px 0' }}><WhereScene show={visual.show} size={at(typeof visual.size === 'number' ? visual.size : 130)} paper /></div>;
+  // Full and empty, and Which holds more? (pass OJ, engineer E1): containers and what is in them (OJ1Fill), and at pre-K 4 at one true scale, or a
+  // pour (OJ1Hold).
+  if (visual.kind === 'fill') return <div style={{ padding: '6px 0' }}><OJ1Fill show={visual.show} size={at(typeof visual.size === 'number' ? visual.size : 110)} paper /></div>;
+  if (visual.kind === 'hold') return <div style={{ padding: '6px 0' }}><OJ1Hold show={visual.show || null} pour={visual.pour || null} size={at(typeof visual.size === 'number' ? visual.size : 130)} paper /></div>;
   if (visual.kind === 'trace') return <div style={{ padding: '6px 0' }}><TraceDemo letter={visual.text} animKey={animKey} pace={visual.pace} nudge={nudge} /></div>;
   // Show how many and Show it to ten (pass OE, engineer E3): fingers held up, a group of blocks (big or little by its look), and one number
   // shown all three ways, each drawn still, since a child counts them.
@@ -16067,7 +16190,7 @@ function EduSphereScreens() {
     // two's fixes (pass OI, fix engineer FB; the Opus read's MUST FIX 1): drawn without it, the pig to tap stood 38 pixels wide under a
     // pattern's pig of 50 on a 390 by 844 phone (41.5 under 53.9 at 1280 by 800), so the piece a child hunts for looked smaller than the
     // same animal in the pattern, and the wrong duck bigger than both. Every other question draws its animals as before.
-    const choiceFace = (c, k = 1, paper = false) => (/^look:/.test(c) ? <LookGroup token={c} k={k} tile={!paper} /> : /^sticks:[a-z0-9-]+$/.test(c) ? <OF1_Sticks show={c.slice(7)} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^where:[a-z.-]+$/.test(c) ? <WhereScene show={c.slice(6)} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^row:[a-z.]+$/.test(c) ? <OI1Row items={c.slice(4).split('.')} size={Math.round((c.split('.').length > 4 ? 42 : 52) * (paper ? 1 : k))} tile={!paper} label /> : /^fingers:\d+$/.test(c) ? <OE3Fingers count={Number(c.split(':')[1])} size={Math.round(84 * k)} tile={!paper} /> : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? <OE3Things count={Number(c.split('-')[1])} name={c.slice(7).split('-')[0]} cell={Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k)} tile={!paper} /> : /^dots:(\d+)$/.test(c) ? <DotGroup count={Number(c.split(':')[1])} size={Math.round(28 * k)} frame={dotFrame || 5} snap={dotFrame > 0} tile={!paper} paper={paper} /> : /^parts:\d+-\d+$/.test(c) ? <PartsGroup a={Number(c.slice(6).split('-')[0])} b={Number(c.slice(6).split('-')[1])} apart={partsDrawnApart} size={Math.round(28 * k)} tile={!paper} paper={paper} /> : /^shape:/.test(c) ? <ShapePic name={c.split(':')[1]} color={paper ? B.green : undefined} size={Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k)} /> : /^tens:(\d+)$/.test(c) ? <TensGroup count={Number(c.split(':')[1])} size={Math.round(14 * k)} paper={paper} /> : /^bar:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} size={Math.round(18 * k)} tile={!paper} /> : /^tower:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} vertical size={Math.round(14 * k)} tile={!paper} /> : /^solid:/.test(c) ? <SolidPic name={c.slice(6).split('#')[0]} color={paper ? B.green : undefined} size={Math.round(64 * k)} tile={!paper} /> : /^shares:/.test(c) ? <SharesPic shape={c.split(':')[1]} cut={c.split(':')[2]} shaded={Number(c.split(':')[3] || 0)} size={Math.round(72 * k)} /> : /^dice:/.test(c) ? <DicePic pips={Number(c.split(':')[1].split('#')[0])} size={Math.round(64 * k)} /> : /^pic:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><StudentPicture name={c.slice(4).split('#')[0]} size={Math.round(72 * k)} tile={!paper} /></span> : /^art:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><ColorThumb picture={c.slice(4).split('#')[0]} size={Math.round(84 * k)} thing /></span> : /^icon:drawing~/.test(c) || (printTiles && /^icon:/.test(c)) ? <IconPic name={c.slice(5)} size={Math.round(84 * k)} grow={printTiles ? PRINT_TILE_GROW[c.slice(5)] || null : null} tile={!paper} /> : /^icon:/.test(c) ? <IconPic name={c.slice(5)} size={Math.round(64 * k)} tile={!paper} grow={q.visual && q.visual.kind === 'copy' ? OI1_ICON_GROW[c.slice(5)] || null : null} /> : /^face:/.test(c) ? <FeelingFace feeling={c.slice(5).split('#')[0]} size={Math.round(84 * k)} /> : /^swatch:/.test(c) ? <Swatch colour={c.slice(7)} size={Math.round(64 * k)} tile={!paper} /> : /^item:/.test(c) ? <Item spec={c.slice(5)} size={Math.round(64 * k)} tile={!paper} /> : /^clock:/.test(c) ? <ClockPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(80 * k)} paper={paper} /> : /^digital:/.test(c) ? <DigitalPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(96 * k)} tile={!paper} /> : /^array:/.test(c) ? <ArrayPic rows={Number(c.slice(6).split('x')[0])} cols={Number(c.slice(6).split('x')[1])} size={Math.round(12 * k)} paper={paper} /> : /^print:/.test(c) ? <PrintWords text={c.slice(6)} size={Math.round(22 * k)} paper={paper} /> : sentenceWritings(q.choices) ? <FitText size={Math.round(26 * k)} min={14} style={{ fontWeight: 700 }}>{c}</FitText> : /^[A-Za-z]$/.test(c) && loneLetterAmongPictures(q.choices) ? <span data-tile-letter="" style={{ display: 'block', fontSize: Math.round(LETTER_TILE * k), fontWeight: 700, lineHeight: 1.1 }}>{c}</span> : c);
+    const choiceFace = (c, k = 1, paper = false) => (/^look:/.test(c) ? <LookGroup token={c} k={k} tile={!paper} /> : /^sticks:[a-z0-9-]+$/.test(c) ? <OF1_Sticks show={c.slice(7)} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^where:[a-z.-]+$/.test(c) ? <WhereScene show={c.slice(6)} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^fill:[a-z]+-[a-z]+$/.test(c) ? <OJ1Fill show={[c.slice(5)]} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^hold:[a-z]+-[a-z]+$/.test(c) ? <OJ1Hold show={[c.slice(5)]} sizeBy={(q && Array.isArray(q.choices) ? q.choices : []).map((x) => (oj1HoldOf(x) || {}).pot).filter(Boolean)} size={Math.round(84 * k)} tile={!paper} paper={paper} /> : /^row:[a-z.]+$/.test(c) ? <OI1Row items={c.slice(4).split('.')} size={Math.round((c.split('.').length > 4 ? 42 : 52) * (paper ? 1 : k))} tile={!paper} label /> : /^fingers:\d+$/.test(c) ? <OE3Fingers count={Number(c.split(':')[1])} size={Math.round(84 * k)} tile={!paper} /> : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? <OE3Things count={Number(c.split('-')[1])} name={c.slice(7).split('-')[0]} cell={Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k)} tile={!paper} /> : /^dots:(\d+)$/.test(c) ? <DotGroup count={Number(c.split(':')[1])} size={Math.round(28 * k)} frame={dotFrame || 5} snap={dotFrame > 0} tile={!paper} paper={paper} /> : /^parts:\d+-\d+$/.test(c) ? <PartsGroup a={Number(c.slice(6).split('-')[0])} b={Number(c.slice(6).split('-')[1])} apart={partsDrawnApart} size={Math.round(28 * k)} tile={!paper} paper={paper} /> : /^shape:/.test(c) ? <ShapePic name={c.split(':')[1]} color={paper ? B.green : undefined} size={Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k)} /> : /^tens:(\d+)$/.test(c) ? <TensGroup count={Number(c.split(':')[1])} size={Math.round(14 * k)} paper={paper} /> : /^bar:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} size={Math.round(18 * k)} tile={!paper} /> : /^tower:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} vertical size={Math.round(14 * k)} tile={!paper} /> : /^solid:/.test(c) ? <SolidPic name={c.slice(6).split('#')[0]} color={paper ? B.green : undefined} size={Math.round(64 * k)} tile={!paper} /> : /^shares:/.test(c) ? <SharesPic shape={c.split(':')[1]} cut={c.split(':')[2]} shaded={Number(c.split(':')[3] || 0)} size={Math.round(72 * k)} /> : /^dice:/.test(c) ? <DicePic pips={Number(c.split(':')[1].split('#')[0])} size={Math.round(64 * k)} /> : /^pic:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><StudentPicture name={c.slice(4).split('#')[0]} size={Math.round(72 * k)} tile={!paper} /></span> : /^art:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><ColorThumb picture={c.slice(4).split('#')[0]} size={Math.round(84 * k)} thing /></span> : /^icon:drawing~/.test(c) || (printTiles && /^icon:/.test(c)) ? <IconPic name={c.slice(5)} size={Math.round(84 * k)} grow={printTiles ? PRINT_TILE_GROW[c.slice(5)] || null : null} tile={!paper} /> : /^icon:/.test(c) ? <IconPic name={c.slice(5)} size={Math.round(64 * k)} tile={!paper} grow={q.visual && q.visual.kind === 'copy' ? OI1_ICON_GROW[c.slice(5)] || null : null} /> : /^face:/.test(c) ? <FeelingFace feeling={c.slice(5).split('#')[0]} size={Math.round(84 * k)} /> : /^swatch:/.test(c) ? <Swatch colour={c.slice(7)} size={Math.round(64 * k)} tile={!paper} /> : /^item:/.test(c) ? <Item spec={c.slice(5)} size={Math.round(64 * k)} tile={!paper} /> : /^clock:/.test(c) ? <ClockPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(80 * k)} paper={paper} /> : /^digital:/.test(c) ? <DigitalPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(96 * k)} tile={!paper} /> : /^array:/.test(c) ? <ArrayPic rows={Number(c.slice(6).split('x')[0])} cols={Number(c.slice(6).split('x')[1])} size={Math.round(12 * k)} paper={paper} /> : /^print:/.test(c) ? <PrintWords text={c.slice(6)} size={Math.round(22 * k)} paper={paper} /> : sentenceWritings(q.choices) ? <FitText size={Math.round(26 * k)} min={14} style={{ fontWeight: 700 }}>{c}</FitText> : /^[A-Za-z]$/.test(c) && loneLetterAmongPictures(q.choices) ? <span data-tile-letter="" style={{ display: 'block', fontSize: Math.round(LETTER_TILE * k), fontWeight: 700, lineHeight: 1.1 }}>{c}</span> : c);
     // More Info (pass MH): why each wrong choice does not fit, the one picked now first, in words that remember earlier rounds.
     const pickedNow = checked ? (readAloud ? [...wrongPicks, ...(wasCorrect ? [] : [String(given)])] : (wasCorrect ? [] : [String(given)])) : [];
     const insight = q.type === 'choice' ? choiceInsight(q, pickedNow, qHistory) : null;

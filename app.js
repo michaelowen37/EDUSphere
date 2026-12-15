@@ -55222,7 +55222,7 @@ function oi1Gap(rng, age) {
     const copy = model.map((x, i) => (i === at ? '?' : x));
     const has = model.filter((x) => x === other).length;
     return { type: 'choice', story: null, prompt: 'Tap the piece that is missing from the copy.', choices: shuffle(rng, [oi1Piece(a), oi1Piece(b)]), answer: oi1Piece(ans), aboutWords: [oi1Key(a, b)],
-        explain: `${oi1Cap(oi1Named(ans))}. Say the pattern out loud: ${oi1Said(model)}. The copy goes the same way.`, visual: { kind: 'copy', rows: [model, copy] }, explainVisual: null,
+        explain: `${oi1Cap(oi1Named(ans))}. Say the pattern out loud, and it goes ${oi1Said(model)}. The copy goes the same way.`, visual: { kind: 'copy', rows: [model, copy] }, explainVisual: null,
         whyNot: { [oi1Piece(other)]: { name: oi1PieceName(other), why: `would make ${OI1_COUNT[has + 1]} ${oi1Many(other)} in the copy, and the pattern has ${OI1_COUNT[has]}.` } }, alsoRight: [] };
 }
 function oi1YesNo3(rng) {
@@ -55290,7 +55290,7 @@ function oi1Which4(rng) {
     const row = (k) => oi1RowTok(oi1Row(k, a, b, 6));
     const answer = row(kind);
     return { type: 'choice', story: null, prompt: 'Which row is a copy of this pattern?', choices: shuffle(rng, Object.keys(OI1_UNITS).map(row)), answer, aboutWords: [oi1Key(a, b)],
-        explain: `Say it out loud: ${oi1Said(oi1Row(kind, a, b, 6))}. The copy has ${oi1Counted(kind, a, b)} each time, the same as the pattern.`, visual: { kind: 'copy', rows: [oi1Row(kind, a, b, 6)] }, explainVisual: null,
+        explain: `Say it out loud, and it goes ${oi1Said(oi1Row(kind, a, b, 6))}. The copy has ${oi1Counted(kind, a, b)} each time, the same as the pattern.`, visual: { kind: 'copy', rows: [oi1Row(kind, a, b, 6)] }, explainVisual: null,
         whyNot: Object.fromEntries(Object.keys(OI1_UNITS).filter((k) => k !== kind).map((k) => [row(k), { name: oi1Cap(oi1Said(oi1Row(k, a, b, 6))), why: `has ${oi1Counted(k, a, b).replace(' and then ', ', then ')}, each time.` }])), alsoRight: [] };
 }
 function oi1Say4(rng) {
@@ -55301,7 +55301,7 @@ function oi1Say4(rng) {
     const u = (k) => oi1Unit(k, a, b);
     const model = oi1Row(kind, a, b, 6);
     return { type: 'choice', story: null, prompt: `Say it out loud. Does this pattern go ${u(k1)}, or ${u(k2)}?`, choices: shuffle(rng, [u(k1), u(k2)]), answer: u(kind), aboutWords: [oi1Key(a, b)],
-        explain: `${oi1Cap(u(kind))}. Say it out loud: ${oi1Said(model)}. It has ${oi1Counted(kind, a, b)} each time.`, visual: { kind: 'copy', rows: [model] }, explainVisual: null,
+        explain: `${oi1Cap(u(kind))}. Say it out loud, and it goes ${oi1Said(model)}. It has ${oi1Counted(kind, a, b)} each time.`, visual: { kind: 'copy', rows: [model] }, explainVisual: null,
         whyNot: { [u(other)]: { name: oi1Cap(u(other)), why: `has ${oi1Counted(other, a, b)} each time, and this pattern does not.` } }, alsoRight: [] };
 }
 function oi1YesNo4(rng) {
@@ -90515,7 +90515,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-14 04:59 PM CST';
+const BUILD_STAMP = '2026-12-14 05:58 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -93995,7 +93995,7 @@ function Picture(props) {
     const noted = note === true || (note !== false && visualStandIn(props.visual));
     const drawing = noted ? react_1.default.createElement(NotedDrawing, { animKey: props.animKey },
         react_1.default.createElement(PictureInner, { ...rest })) : react_1.default.createElement(PictureInner, { ...rest });
-    const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'dots', 'swatch', 'item', 'spots', 'fingers', 'things', 'sticks', 'where', 'copy'].includes(v.kind) && !(v.kind === 'pattern' && v.size);
+    const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'dots', 'swatch', 'item', 'spots', 'fingers', 'things', 'copy', 'sticks', 'where'].includes(v.kind) && !(v.kind === 'pattern' && v.size);
     const snug = snugKind(props.visual) || (props.visual.kind === 'pair' && !props.visual.stack && snugKind(props.visual.a) && snugKind(props.visual.b));
     const side = props.visual.kind === 'pattern' ? 12 : 22;
     return C.mode === 'dark' && !bare ? react_1.default.createElement("div", { className: "edu-paper-picture", style: { background: C.paperBoard, borderRadius: 12, padding: snug ? `4px ${side}px` : '4px 10px', color: B.ink, ...(snug ? { width: 'fit-content', maxWidth: '100%', margin: '0 auto', boxSizing: 'border-box' } : {}) } }, drawing) : drawing;
@@ -95041,7 +95041,7 @@ function MoreInfoSheet({ insight, face, onClose, visual = null, young = false })
     const litAt = (i) => (lit && lit.i === i ? lit.s : null);
     const worded = [insight.answer, ...insight.wrong.map((w) => w.choice)].some((c) => typeof face(c) === 'string' && String(c).length > 3 && !Object.prototype.hasOwnProperty.call(VOICE_SOUNDS, String(c)));
     const drawn = (c) => typeof face(c) !== 'string' || !worded;
-    const wide = (c) => /^(look|print):/.test(String(c));
+    const wide = (c) => /^(look|print|row):/.test(String(c));
     const row = (c) => ({ display: 'grid', gridTemplateColumns: drawn(c) && !wide(c) ? '64px 1fr' : '1fr', gap: wide(c) ? 6 : 12, alignItems: 'center', padding: '10px 0', borderTop: `1px solid ${C.line}` });
     (0, react_1.useEffect)(() => {
         const back = typeof document !== 'undefined' ? document.activeElement : null;

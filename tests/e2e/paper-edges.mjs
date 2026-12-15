@@ -120,7 +120,10 @@ const DEEP_GOLD = ((/const paperGold = \(\) => \(C\.mode === 'dark' \? '(#[0-9A-
 // engineer E1's copy (December 14, 2026, 733 seconds), with the three lessons' pictures of where things are (where) as the kind added.
 // Since pass OH's round two fixes the drawings floor is 1,989 and the where floor 220 (from 1,988 and 219), the counts the fixed tree's
 // run read alone (December 14, 2026): the where-is-it kind of In, on and under now shows every toy at every thing both ways.
-const FLOORS = { drawings: 1989, kinds: 28, diagrams: 2773, diagramKinds: 31, guides: 2377, boxes: 648, sheets: 448, palette: 99, where: 220 };
+// Since pass OI (engineer E1) the drawings floor is 2,746 and the kinds 29, the boxes 768 in 477 sheets, the counts its run read alone on
+// engineer E1's copy (December 15, 2026), with the two copy lessons' rows of things to copy (copy) as the kind added and every row a bank
+// puts in More Info drawn in a full-width box (row).
+const FLOORS = { drawings: 2746, kinds: 29, diagrams: 2773, diagramKinds: 31, guides: 2377, boxes: 768, sheets: 477, palette: 99, where: 220 };
 // A picture's fields that only place or size it (a pair's frame, a step's number, a lesson's caption) are no part of its drawing, and a
 // name's #2 only tells two of one picture apart.
 const LAYOUT = ['size', 'step', 'frame', 'snap', 'gap', 'grow', 'tight', 'align', 'caption', 'another'];

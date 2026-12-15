@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-14 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 16607 clips, 2,348,954 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 321 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-14 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 16627 clips, 2,352,779 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 323 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 12048 | 1,333,213 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 12068 | 1,337,038 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 12301 | 1,364,866 |
+| Pre-K to grade 2 | 12321 | 1,368,691 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -102,8 +102,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 | Kind | Clips |
 |---|---|
-| story title | 784 |
-| story | 5302 |
+| story title | 786 |
+| story | 5320 |
 | lesson line | 9137 |
 | long story title | 106 |
 | long story | 858 |
@@ -3087,6 +3087,30 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4407-7: [cheerful] He carried Mouse to the front of the line and moved Giraffe to the end. [in a bright, bouncy voice, proudly] Now Mouse is first, said Bilal, and Giraffe is last!
 - S4407-8: [lively] Click! went the camera again. [in a bright, bouncy voice, delighted] Look, said Bilal, Mouse is in front, Bear and Giraffe are behind him, and I can see everybody!
 - S4407-9: [slowly, warmly] First is at the front of the line, and last is at the end.
+
+### The little table (S4412, copy-the-pattern)
+
+- S4412-1: [warmly] The cousins were coming for lunch! [calmly] Mom set big paper plates in a row down the long table. [slowly] Red, blue, red, blue.
+- S4412-2: [calmly] She gave Fabian two red plates and two blue ones for the little table. [in a warm, easy voice, kindly] Make your row just like mine, said Mom.
+- S4412-3: [lively] Fabian set his plates down as fast as he could. [slowly] Red, red, blue, blue. [in a small, eager voice, proudly] All done! he said.
+- S4412-4: [slowly] Then he looked at the long table, and his smile went away. [in a small, eager voice, puzzled] But I used red and blue, just like you! said Fabian.
+- S4412-5: [pause] [calmly] Mom came and stood beside him. [in a warm, easy voice, kindly] Let us say my row out loud, she said. [slowly] They touched each plate and said it together, red, blue, red, blue.
+- S4412-6: [thoughtful] Now Fabian touched each of his plates. [in a small, eager voice, slowly] Red, red, blue, blue. [in a small, eager voice, surprised] Mine does not sound like yours! said Fabian.
+- S4412-7: [calmly] So he picked his plates up and said Mom's row as he went. [in a small, eager voice, slowly] Red, blue, red, blue, said Fabian, [cheerful] and he set a plate down for each word.
+- S4412-8: [in a small, eager voice, delighted] Now they match! he said. [playful] Mom clapped and tapped the table, clap, tap, clap, tap. [lively] Fabian copied her, clap, tap, clap, tap, [a doorbell ringing] and the doorbell rang.
+- S4412-9: [slowly, warmly] To copy a pattern, make a row that repeats the same way.
+
+### The second row (S4417, copy-a-pattern)
+
+- S4417-1: [warmly] Grandpa was making a quilt for Yesenia's bed. [calmly] He laid big soft squares in a row on the rug. [slowly] Yellow, yellow, green, yellow, yellow, green.
+- S4417-2: [in a slow, gravelly voice, kindly] I want every row to match, said Grandpa. Can you copy mine for row two?
+- S4417-3: [lively] Yesenia took squares from Grandpa's pile and laid her row right under his. [slowly] Yellow, green, green, yellow, green, green.
+- S4417-4: [calmly] She sat back to look. [thoughtful] Both rows had yellow and green, and both had two of one color side by side. [curious] So why did hers not look like his?
+- S4417-5: [pause] [in a slow, gravelly voice, kindly] Say mine out loud, said Grandpa, and stop when it starts over. [calmly] Yesenia touched his squares one by one. [in a quick, sunny voice, slowly] Yellow, yellow, green, she said.
+- S4417-6: [thoughtful] Next she touched her own squares the same way. [in a quick, sunny voice, surprised] Yellow, green, green! [in a quick, sunny voice, delighted] Mine says green two times, said Yesenia, and yours says yellow two times!
+- S4417-7: [cheerful] So she picked up her squares and said Grandpa's pattern as she put each one down. [slowly] Yellow, yellow, green, yellow, yellow, green.
+- S4417-8: [warmly] Now the two rows matched, square for square. [playful] Yesenia did not wait for row three. [in a quick, sunny voice, sing-song] Yellow, yellow, green, she sang, [cheerful] and down went the squares.
+- S4417-9: [slowly, warmly] Say a pattern out loud, and you can copy it the same way.
 
 ### The glitter (S1226, washing-hands)
 

@@ -22840,24 +22840,25 @@ function PREK3_MODULES() {
                     'Try it with a grown-up right beside you, at a sink or a water table. Fill a cup with water, right to the top, and say full. Then pour it all out, and say empty.'],
                 keyIdea: 'Full means it holds all it can. Empty means nothing is in it.',
                 example: { kind: 'fill', show: ['cup-full', 'cup-empty'], caption: 'A full cup and an empty cup.' },
-                pictures: [{ serial: 'P247', alt: 'Two small children at a classroom water table with their teacher, a boy with chestnut-brown hair in a short mohawk and deep brown skin in a tomato-red t-shirt filling a clear plastic cup with water right to the top, a girl with platinum-blond hair in two high puffs and pale skin in a mint-green sweatshirt watching beside him, and their teacher kneeling right beside them, a woman with gray locs tied back and dark brown skin in a mustard-yellow cardigan, all three smiling', step: 0 }],
+                pictures: [{ serial: 'P247', alt: 'Two small children at a classroom water table with their teacher, a boy with chestnut-brown hair in a short mohawk and deep brown skin in a tomato-red t-shirt holding up one clear plastic cup he has just filled with water right to its brim, none spilling, a girl with platinum-blond hair in two high puffs and pale skin in a mint-green sweatshirt watching beside him, her hands empty, and their teacher kneeling right beside them, a woman with dark-brown locs pinned up in a high bun and dark brown skin in a mustard-yellow cardigan, the water table holding only its water and the boy\'s one cup, all three smiling', step: 0 }],
                 script: [
                     { say: 'Bram and Lumi play at the water table, and their teacher is right beside them. Bram fills a cup with water, right to the top.', show: { kind: 'fill', show: ['cup-full'] } },
                     { say: 'Now the cup is full! Full means it holds all it can. The full cup holds all the water it can, right to the top.', show: { kind: 'fill', show: ['cup-full'] } },
-                    { say: 'Lumi pours all the water out of the cup. Now the cup is empty! Empty means nothing is in it, not one drop.', show: { kind: 'fill', show: ['cup-empty'] } },
-                    { say: 'Bram pours a little water back in. The cup is not full yet, because there is still room for more water at the top.', show: { kind: 'fill', show: ['cup-half'] } },
+                    { say: 'Lumi pours all the water out of the cup. Now the cup is empty! Empty means nothing is in it, not even one drop of water.', show: { kind: 'fill', show: ['cup-empty'] } },
+                    { say: 'We pour a little water into the empty cup. Which picture shows the cup now? The cup that is not full yet! Some water is in it, and there is still room for more at the top.', show: { kind: 'fill', show: ['cup-full', 'cup-half', 'cup-empty'] } },
                     { say: 'Full and empty work for other things too. The bucket is full of sand, and the basket is full of apples, but the box is empty, with nothing in it.', show: { kind: 'fill', show: ['bucket-full', 'basket-full', 'box-empty'] } },
-                    { say: 'Here are three bowls of water. Which bowl is full? The one with water right to the very top! The other two bowls still have room for a little more water.', show: { kind: 'fill', show: ['bowl-empty', 'bowl-full', 'bowl-half'] } },
-                    { say: 'Now three boxes of big blocks. Tap the box that has nothing in it. The empty box! Nothing is in it, so it is empty.', show: { kind: 'fill', show: ['box-full', 'box-half', 'box-empty'] } },
+                    { say: 'Here are three bowls. Which bowl is full? The one with water right to the very top! The other two bowls still have room for more water.', show: { kind: 'fill', show: ['bowl-empty', 'bowl-full', 'bowl-half'] } },
+                    { say: 'Now three boxes. Tap the box that has nothing in it. The empty box! Nothing is in it, so it is empty.', show: { kind: 'fill', show: ['box-full', 'box-half', 'box-empty'] } },
+                    { say: 'Here are three cups, and one of them holds all the water it can. Tap the cup that is full. The full cup, right to the top! Which cup is empty? The one with nothing in it at all, not one drop!', show: { kind: 'fill', show: ['cup-half', 'cup-empty', 'cup-full'] } },
                     { say: 'Is the basket full? Yes! It holds all the apples it can, right to the top. Is the basket empty? No! It has apples in it.', show: { kind: 'fill', show: ['basket-full'] } },
-                    { say: 'At bath time, a grown-up fills the bathtub and stays right beside you. Which bathtub can hold more water now? The empty one! Which bathtub has no room for more water? The full one!', show: { kind: 'fill', show: ['bathtub-full', 'bathtub-empty'] } },
-                    { say: 'We fill the bucket with sand, right to the top. Which picture shows the bucket now? The full bucket! It holds all the sand it can.', show: { kind: 'fill', show: ['bucket-empty', 'bucket-full', 'bucket-half'] } },
+                    { say: 'At the water table, a grown-up fills a plastic jar and stays right beside you. Here are two jars. Which jar can we put more water in? The empty one! Which jar has no room for more water? The full one!', show: { kind: 'fill', show: ['jar-full', 'jar-empty'] } },
+                    { say: 'We fill the bucket with sand until it is full, right to the top. Which picture shows the bucket now? The full bucket! It holds all the sand it can.', show: { kind: 'fill', show: ['bucket-empty', 'bucket-full', 'bucket-half'] } },
                     { say: 'We take all the blocks out of the box. Which picture shows the box now? The empty box, with nothing left in it at all!', show: { kind: 'fill', show: ['box-half', 'box-empty', 'box-full'] } },
                     { say: 'Now you try, with your grown-up right beside you. Fill a cup with water, right to the top, and say full! Then pour it all out, and say empty!', show: null },
-                    { say: 'Full means it holds all it can, right to the top. Empty means nothing is in it, like this cup.', show: { kind: 'fill', show: ['cup-full', 'cup-empty'] } },
+                    { say: 'Full means it holds all it can, right to the top, like the first cup. Empty means nothing is in it, like the second cup.', show: { kind: 'fill', show: ['cup-full', 'cup-empty'] } },
                 ],
             },
-            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.2 (explores the capacity of containers through hands-on experiences with liquids and other materials and uses language including full or empty with support.), in part, since the lesson teaches full, a container that holds all it can, right to the top, and empty, a container with nothing in it, with a cup, a bowl and a bathtub of water, a bucket of sand, a box of big blocks and a basket of apples, says that one with some in it is not full yet, with room for more, and asks the child which one is full, which one is empty, yes or no about full and empty, which one can hold more now and which has no room for more, and which picture shows a container after we fill it or empty it, the voice and a grown-up near the support, with a turn of the child\'s own to fill a cup with water and pour it out with a grown-up beside them, while the child\'s own hands-on exploring with liquids and other materials and the child\'s own use of the words full and empty in talk are the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 36 to 48 month progression reads "With adult support, begins to understand that attributes can be compared, such as one child can be taller than another child.", since the lesson compares how much is in two or three of one container, full, empty and not full yet, and which one can hold more now, the voice the adult support.'],
+            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.2 (explores the capacity of containers through hands-on experiences with liquids and other materials and uses language including full or empty with support.), in part, since the lesson teaches full, a container that holds all it can, right to the top, and empty, a container with nothing in it, with a cup, a bowl and a plastic jar of water, a bucket of sand, a box of big blocks and a basket of apples, says that one with some in it is not full yet, with room for more, and asks the child which one is full, which one is empty, yes or no about full and empty, which one we can put more in and which has no room for more, and which picture shows a container after we fill it, empty it or pour a little into it, the voice and a grown-up near the support, with a turn of the child\'s own to fill a cup with water and pour it out with a grown-up beside them, while the child\'s own hands-on exploring with liquids and other materials and the child\'s own use of the words full and empty in talk are the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 36 to 48 month progression reads "With adult support, begins to understand that attributes can be compared, such as one child can be taller than another child.", since the lesson compares how much is in two or three of one container, full, empty and not full yet, and which one we can put more in, the voice the adult support.'],
             generators: ['p3-full-which', 'p3-full-empty', 'p3-full-yesno', 'p3-full-more', 'p3-full-after'],
         },
         {
@@ -25725,29 +25726,32 @@ function PREK_MODULES() {
             lesson: {
                 paragraphs: ['Full means a thing holds all it can, right to the top. Empty means nothing is in it.',
                     'Some things hold more than others. To find out which holds more, fill one right to the top and pour it all into the other. If the water spills over, the first holds more, and the other holds less. When the other is not full, the other holds more. And if the water fills it right to the top and none spills, they hold the same amount.',
-                    'Taller does not always mean it holds more. A tall, thin glass holds the same amount as a short, wide bowl, and a short, wide tub holds more than a tall, thin vase. Sometimes the taller one does hold more, so pour to find out.',
-                    'Try it with a grown-up near, with water at a sink or a water table, or sand in a big sand tub. Pour one into another, and say which holds more, which holds less, or if they hold the same amount.'],
+                    'Taller does not always mean it holds more. Our tall, thin glass holds the same amount as our short, wide bowl, and our short, wide tub holds more than our tall, thin vase. Sometimes the taller one does hold more, so pour to find out.',
+                    'Try it with a grown-up right beside you, with water at a sink or a water table, or sand in a big sand tub. Pour one into another, and say which holds more, which holds less, or if they hold the same amount. Then pour the water out.'],
                 keyIdea: 'To find which holds more, pour one into the other. Taller does not always mean it holds more.',
                 example: { kind: 'hold', pour: ['glass', 'bowl'], caption: 'The tall glass fills the short, wide bowl right to the top, so they hold the same amount.' },
-                pictures: [{ serial: 'P248', alt: 'Two small children at a classroom water table with their teacher, a boy with auburn hair in short twists and golden-brown skin in a lime-green t-shirt holding up a clear plastic jar filled with water right to the top, a girl with chestnut-brown hair in a French twist and fair skin in cobalt-blue overalls tipping an empty clear plastic jar over the water table, and their teacher standing right beside them, a man with sandy-brown hair in a neat side part, a trimmed sandy beard and medium brown skin in a heather-gray hoodie, all three smiling', step: 0 }],
+                pictures: [{ serial: 'P248', alt: 'Two small children at a classroom water table with their teacher, a boy with auburn hair in short twists and golden-brown skin in a lime-green t-shirt holding up a clear plastic jar filled with water right to the top, a girl with chestnut-brown hair in a French twist and fair skin in cobalt-blue overalls holding up one empty clear plastic jar upside down over the water table, nothing coming out of it, her jar the same size and shape as the boy\'s, and their teacher standing right beside them, a man with sandy-brown hair in a neat side part, a trimmed sandy beard and medium brown skin in a heather-gray hoodie, the water table holding only its water and the two jars, all three smiling', step: 0 }],
                 script: [
-                    { say: 'Bettina and Linus play at the water table, with their teacher right beside them. Linus fills his jar right to the top, so it is full. Bettina pours all the water out of her jar, so it is empty.', show: { kind: 'hold', show: ['jar-full', 'jar-empty'] } },
+                    { say: 'Bettina and Linus play at the water table, with their teacher right beside them. Their glass, jar and vase are all plastic. Linus fills his jar right to the top, so it is full. Bettina pours all the water out of her jar, so it is empty.', show: { kind: 'hold', show: ['jar-full', 'jar-empty'] } },
                     { say: 'Full means it holds all it can. Empty means nothing is in it. Some things hold more water than others, and the jar and the bowl are two to try. To find out which holds more, fill one right to the top, and pour it all into the other.', show: { kind: 'hold', show: ['jar-full', 'bowl-empty'] } },
-                    { say: 'Linus fills the jar to the top and pours it all into the bowl. The water spills over! The bowl is too small for all of it, so the jar holds more, and the bowl holds less.', show: { kind: 'hold', pour: ['jar', 'bowl'] } },
-                    { say: 'Now Bettina fills the bowl and pours it all into the jar. The jar is not full. It has room to spare, so the jar holds more than the bowl.', show: { kind: 'hold', pour: ['bowl', 'jar'] } },
+                    { say: 'Linus fills the jar to the top and pours it all into the bowl. The water spills over! The bowl cannot hold all of it, so the jar holds more, and the bowl holds less.', show: { kind: 'hold', pour: ['jar', 'bowl'] } },
+                    { say: 'Now Bettina fills the bowl and pours it all into the jar. The jar is not full. It has room to spare, so the jar holds more than the bowl. Which holds less? The bowl!', show: { kind: 'hold', pour: ['bowl', 'jar'] } },
                     { say: 'Linus fills the tall glass and pours it all into the short, wide bowl. The water fills the bowl right to the top, and none spills. The glass and the bowl hold the same amount!', show: { kind: 'hold', pour: ['glass', 'bowl'] } },
                     { say: 'Look, the glass is taller than the bowl, but it does not hold more. Taller does not always mean it holds more, so pour to find out!', show: { kind: 'hold', show: ['glass-empty', 'bowl-empty'] } },
+                    { say: 'Here are a blue jar and an orange jar. We cannot tell which holds more just by looking, so we pour. We fill the blue jar to the top and pour it all into the orange jar, and the water spills over. Which holds more? The blue jar!', show: { kind: 'hold', pour: ['bluejara', 'orangejara'] } },
                     { say: 'The vase is tall and thin, and the tub is short and wide. We fill the vase to the top and pour it all into the tub, and the tub is not full. Which holds more? The tub, the short one!', show: { kind: 'hold', pour: ['vase', 'tub'] } },
-                    { say: 'We fill the pot to the top and pour it all into the bucket, and the bucket is not full. Which holds more? The bucket! This time, the taller one does hold more.', show: { kind: 'hold', pour: ['pot', 'bucket'] } },
-                    { say: 'We fill the vase to the top and pour it all into the bowl, and the water spills over! Which holds less? The bowl! It is too small for all the water.', show: { kind: 'hold', pour: ['vase', 'bowl'] } },
+                    { say: 'We fill the pot to the top and pour it all into the bucket, and the bucket is not full. Which holds more? The bucket! This time, the taller one does hold more. Does the pot hold less than the bucket? Yes!', show: { kind: 'hold', pour: ['pot', 'bucket'] } },
+                    { say: 'We fill the vase to the top and pour it all into the bowl, and the water spills over! Which holds less? The bowl! It cannot hold all the water from the vase.', show: { kind: 'hold', pour: ['vase', 'bowl'] } },
                     { say: 'We fill the jar to the top and pour it all into the pot. The water fills the pot right to the top, and none spills. Do the jar and the pot hold the same amount? Yes! Does the jar hold more than the pot? No!', show: { kind: 'hold', pour: ['jar', 'pot'] } },
-                    { say: 'The jar holds more than the glass. We fill the jar to the top and pour it all into the glass. Which picture shows the glass now? The glass spilling over, since it is too small!', show: { kind: 'hold', show: ['glass-spill', 'glass-full', 'glass-half'] } },
+                    { say: 'The jar holds more than the glass. We fill the jar to the top and pour it all into the glass. Which picture shows the glass now? The glass spilling over, since it cannot hold all the water!', show: { kind: 'hold', show: ['glass-spill', 'glass-full', 'glass-half'] } },
+                    { say: 'The bowl and the glass hold the same amount. We fill the glass to the top and pour it all into the bowl. Which picture shows the bowl now? The bowl full to the top!', show: { kind: 'hold', show: ['bowl-half', 'bowl-spill', 'bowl-full'] } },
+                    { say: 'The glass holds less than the pot. We fill the glass to the top and pour it all into the pot. Which picture shows the pot now? The pot with room to spare, since the glass holds less!', show: { kind: 'hold', show: ['pot-spill', 'pot-half', 'pot-full'] } },
                     { say: 'Which vase is full? The one with water right to the top! Which vase is empty? The one with nothing in it!', show: { kind: 'hold', show: ['vase-half', 'vase-full', 'vase-empty'] } },
-                    { say: 'Now you try, with your grown-up near. Fill a cup with water or sand, and pour it all into a bowl. Does it spill over, or fill it right to the top, or is there room to spare? Say which holds more, which holds less, or if they hold the same amount.', show: null },
+                    { say: 'Now you try, with your grown-up right beside you. Fill a cup with water or sand, and pour it all into a bowl. Does it spill over, or fill it right to the top, or is there room to spare? Say which holds more, which holds less, or if they hold the same amount. Then help pour the water out.', show: null },
                     { say: 'To find which holds more, pour one into the other. The tall glass fills the short, wide bowl right to the top, so they hold the same amount.', show: { kind: 'hold', pour: ['glass', 'bowl'] } },
                 ],
             },
-            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.2 (recognizes and compares the capacity of containers through hands-on experiences with liquids and other materials and uses language including full, empty, more, less, or same amount.), in part, since the lesson teaches full and empty, and compares how much two containers hold by filling one right to the top and pouring it all into the other, the one whose water spills over holding more and the other less, and two that fill each other right to the top holding the same amount, with a glass, a bowl, a jar, a pot, a vase, a bucket and a tub of water, teaches that a taller container does not always hold more, and asks the child which holds more, which holds less, yes or no about the same amount, more and less, what a pour does when we know which holds more, and which one is full or empty, with a turn of the child\'s own to pour water or sand with a grown-up near and say which holds more, while the child\'s own hands-on comparing with liquids and other materials and the child\'s own use of the words full, empty, more, less and same amount in talk are the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 48 to 60 month progression reads "With some adult support, uses measurable attributes to make comparisons, such as identifies objects as the same/different and more/less.", since the lesson compares how much containers hold, more, less or the same amount, by pouring one into the other, the voice the adult support.'],
+            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.2 (recognizes and compares the capacity of containers through hands-on experiences with liquids and other materials and uses language including full, empty, more, less, or same amount.), in part, since the lesson teaches full and empty, and compares how much two containers hold by filling one right to the top and pouring it all into the other, the one whose water spills over holding more and the other less, and two that fill each other right to the top holding the same amount, with a glass, a bowl, a jar, a pot, a vase, a bucket and a tub of water, and with two jars and two cups told apart only by their colors, blue and orange, so only the pour tells, teaches that a taller container does not always hold more, and asks the child which holds more, which holds less, yes or no about the same amount, more and less, asked about either container, what a pour does when we know which holds more, which holds less or that they hold the same amount, and which one is full or empty, with a turn of the child\'s own to pour water or sand with a grown-up right beside them, say which holds more, and help pour the water out, while the child\'s own hands-on comparing with liquids and other materials and the child\'s own use of the words full, empty, more, less and same amount in talk are the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 48 to 60 month progression reads "With some adult support, uses measurable attributes to make comparisons, such as identifies objects as the same/different and more/less.", since the lesson compares how much containers hold, more, less or the same amount, by pouring one into the other, the voice the adult support.'],
             generators: ['p4-hold-spill', 'p4-hold-room', 'p4-hold-yesno', 'p4-hold-what', 'p4-hold-full'],
         },
         {
@@ -55425,9 +55429,21 @@ const OJ1_POTS = {
     vase: { rb: 10.5, rt: 10.5, h: 69.75 },
     bucket: { rb: 13, rt: 17, h: 67.95 },
     tub: { rb: 28, rt: 32, h: 17.06 },
+    bluejara: { rb: 11, rt: 11, h: 63.55, say: 'blue jar', color: 'blue', look: 'jar' },
+    orangejara: { rb: 14, rt: 14, h: 19.62, say: 'orange jar', color: 'orange', look: 'jar' },
+    bluejarb: { rb: 8, rt: 8, h: 60.08, say: 'blue jar', color: 'blue', look: 'jar' },
+    orangejarb: { rb: 18, rt: 18, h: 23.73, say: 'orange jar', color: 'orange', look: 'jar' },
+    orangecupa: { rb: 9, rt: 12, h: 69.28, say: 'orange cup', color: 'orange', look: 'cup' },
+    bluecupa: { rb: 11, rt: 16, h: 20.86, say: 'blue cup', color: 'blue', look: 'cup' },
+    orangecupb: { rb: 7, rt: 9, h: 59.77, say: 'orange cup', color: 'orange', look: 'cup' },
+    bluecupb: { rb: 14, rt: 19, h: 28.03, say: 'blue cup', color: 'blue', look: 'cup' },
 };
 const OJ1_PAIRS = [['glass', 'pot'], ['vase', 'tub'], ['jar', 'tub'], ['bowl', 'jar'], ['bowl', 'vase'], ['pot', 'bucket']];
 const OJ1_SAME = [['glass', 'bowl'], ['vase', 'pot'], ['jar', 'pot'], ['bucket', 'tub']];
+const OJ1_TWIN_PAIRS = [['bluejara', 'orangejara'], ['bluejarb', 'orangejarb'], ['orangecupa', 'bluecupa'], ['orangecupb', 'bluecupb']];
+const OJ1_TWIN_SAME = [['bluejara', 'orangejarb'], ['orangecupa', 'bluecupb']];
+const OJ1_SEVEN = Object.keys(OJ1_POTS).filter((n) => !OJ1_POTS[n].say);
+const oj1Name = (n) => (OJ1_POTS[n] && OJ1_POTS[n].say) || n;
 const oj1Vol = (p, h = p.h) => { const r = p.rb + ((p.rt - p.rb) * h) / p.h; return (h / 3) * (p.rb * p.rb + p.rb * r + r * r); };
 const oj1Cap = (name) => oj1Vol(OJ1_POTS[name]) / oj1Vol(OJ1_POTS.glass);
 const oj1LevelAt = (name, frac) => {
@@ -55444,25 +55460,31 @@ const oj1LevelAt = (name, frac) => {
     }
     return (lo + hi) / 2 / p.h;
 };
-const oj1Pour = (a, b) => { const ca = oj1Cap(a); const cb = oj1Cap(b); return Math.abs(ca - cb) < 0.01 * cb ? 'full' : ca > cb ? 'spill' : Math.abs(ca / cb - 0.5) < 0.01 ? 'half' : null; };
-const OJ1_PK3 = { cup: 'water', bowl: 'water', bathtub: 'water', bucket: 'sand', box: 'blocks', basket: 'apples' };
+const oj1Pour = (a, b) => { if (!OJ1_POTS[a] || !OJ1_POTS[b])
+    return null; const ca = oj1Cap(a); const cb = oj1Cap(b); return Math.abs(ca - cb) < 0.01 * cb ? 'full' : ca > cb ? 'spill' : Math.abs(ca / cb - 0.5) < 0.01 ? 'half' : null; };
+const OJ1_DRAWN = { fill: { full: 1, empty: 0, half: 0.5 }, hold: { full: 1, spill: 1, empty: 0 } };
+const oj1Bigger = new Set([...OJ1_PAIRS, ...OJ1_TWIN_PAIRS].map(([a, b]) => (oj1Cap(a) > oj1Cap(b) ? a : b)));
+const oj1HalfShare = (pot) => (oj1Bigger.has(pot) ? 0.5 : 1 / 3);
+const oj1DrawnLevel = (kind, pot, level) => (kind === 'hold' && level === 'half' ? (OJ1_POTS[pot] ? oj1LevelAt(pot, oj1HalfShare(pot)) : 0) : (OJ1_DRAWN[kind] || {})[level] ?? 0);
+const OJ1_PK3 = { cup: 'water', bowl: 'water', jar: 'water', bucket: 'sand', box: 'blocks', basket: 'apples' };
 const OJ1_LEVELS3 = ['full', 'empty', 'half'];
 const OJ1_LEVELS4 = ['empty', 'half', 'full', 'spill'];
 const oj1FillOf = (c) => { const m = /^fill:([a-z]+)-([a-z]+)$/.exec(String(c)); return m && OJ1_PK3[m[1]] && OJ1_LEVELS3.includes(m[2]) ? { pot: m[1], level: m[2] } : null; };
 const oj1HoldOf = (c) => { const m = /^hold:([a-z]+)-([a-z]+)$/.exec(String(c)); return m && OJ1_POTS[m[1]] && OJ1_LEVELS4.includes(m[2]) ? { pot: m[1], level: m[2] } : null; };
 const OJ1_SAID3 = { full: (p) => `the full ${p}`, empty: (p) => `the empty ${p}`, half: (p) => `the ${p} that is not full yet` };
-const OJ1_SAID4 = { empty: (p) => `the empty ${p}`, full: (p) => `the ${p} full to the top`, half: (p) => `the ${p} that is not full`, spill: (p) => `the ${p} spilling over` };
+const OJ1_SAID4 = { empty: (p) => `the empty ${oj1Name(p)}`, full: (p) => `the ${oj1Name(p)} full to the top`, half: (p) => `the ${oj1Name(p)} with room to spare`, spill: (p) => `the ${oj1Name(p)} spilling over` };
 const oj1Said = (c) => { const f = oj1FillOf(c); if (f)
     return OJ1_SAID3[f.level](f.pot); const h = oj1HoldOf(c); return h ? OJ1_SAID4[h.level](h.pot) : null; };
 const OJ1_AFTER = { spill: 'spilling over', full: 'full to the top', half: 'not full' };
-const oj1Words = (v) => (!v ? '' : Array.isArray(v.pour) ? `the ${v.pour[0]}, full of water, poured into the ${v.pour[1]}, and the ${v.pour[1]} ${OJ1_AFTER[oj1Pour(v.pour[0], v.pour[1])]}`
+const oj1Words = (v) => (!v ? '' : Array.isArray(v.pour) ? `the ${oj1Name(v.pour[0])}, full of water, poured into the ${oj1Name(v.pour[1])}, and the ${oj1Name(v.pour[1])} ${OJ1_AFTER[oj1Pour(v.pour[0], v.pour[1])]}`
     : (v.show || []).map((t) => oj1Said(`${v.kind}:${t}`)).join(', '));
-const oj1Nouns = (v) => [...new Set(!v ? [] : Array.isArray(v.pour) ? v.pour : (v.show || []).map((t) => t.split('-')[0]))];
+const oj1Nouns = (v) => [...new Set(!v ? [] : Array.isArray(v.pour) ? v.pour.map(oj1Name) : (v.show || []).map((t) => (v.kind === 'hold' ? oj1Name(t.split('-')[0]) : t.split('-')[0])))];
 const oj1Key3 = (p) => `pot ${p}`;
-const oj1Key4 = (a, b) => `pots ${[a, b].sort().join(' ')}`;
+const oj1Key4 = (a, b) => `pots ${[oj1Name(a), oj1Name(b)].sort().join(' ')}`;
 const oj1Pours = (p) => ['water', 'sand'].includes(OJ1_PK3[p]);
-const oj1Filled = (p) => `We fill the ${p} with ${OJ1_PK3[p]}, right to the top.`;
+const oj1Filled = (p) => `We fill the ${p} with ${OJ1_PK3[p]} until it is full, right to the top.`;
 const oj1Emptied = (p) => (oj1Pours(p) ? `We pour all the ${OJ1_PK3[p]} out of the ${p}.` : `We take all the ${OJ1_PK3[p]} out of the ${p}.`);
+const oj1Little = (p) => `We pour a little ${OJ1_PK3[p]} into the empty ${p}.`;
 const oj1Three = (rng, p) => shuffle(rng, OJ1_LEVELS3.map((l) => `fill:${p}-${l}`));
 function oj1Which3(rng) {
     const p = pick(rng, Object.keys(OJ1_PK3));
@@ -55478,7 +55500,7 @@ function oj1Empty3(rng) {
     const answer = `fill:${p}-empty`;
     return { type: 'choice', story: null, prompt: pick(rng, [`Which ${p} is empty?`, `Tap the ${p} that has nothing in it.`]), choices: oj1Three(rng, p), answer, aboutWords: [oj1Key3(p)],
         explain: `The ${p} with nothing in it. It is empty.`, visual: null, explainVisual: null,
-        whyNot: { [`fill:${p}-full`]: { name: capFirst(OJ1_SAID3.full(p)), why: `holds all the ${s} it can, right to the top.` }, [`fill:${p}-half`]: { name: capFirst(OJ1_SAID3.half(p)), why: `has some ${s} in it, so it is not empty.` } }, alsoRight: [] };
+        whyNot: { [`fill:${p}-full`]: { name: capFirst(OJ1_SAID3.full(p)), why: `holds all the ${s} it can, right to the top.` }, [`fill:${p}-half`]: { name: capFirst(OJ1_SAID3.half(p)), why: `has some ${s} in it.` } }, alsoRight: [] };
 }
 function oj1YesNo3(rng) {
     const p = pick(rng, Object.keys(OJ1_PK3));
@@ -55499,72 +55521,97 @@ function oj1More3(rng) {
     const p = pick(rng, Object.keys(OJ1_PK3));
     const s = OJ1_PK3[p];
     const room = rng() < 0.5;
-    const answer = room ? `fill:${p}-empty` : `fill:${p}-full`;
-    const wrong = room ? `fill:${p}-full` : `fill:${p}-empty`;
-    return { type: 'choice', story: null, prompt: room ? `Which ${p} can hold more ${s} now?` : `Which ${p} has no room for more ${s}?`, choices: shuffle(rng, [`fill:${p}-full`, `fill:${p}-empty`]), answer, aboutWords: [oj1Key3(p)],
-        explain: room ? `The empty ${p}. Nothing is in it, so it can hold more ${s} now.` : `The full ${p}. It holds all the ${s} it can, so it has no room for more.`, visual: null, explainVisual: null,
-        whyNot: { [wrong]: room ? { name: capFirst(OJ1_SAID3.full(p)), why: `holds all the ${s} it can, so it has no room for more.` } : { name: capFirst(OJ1_SAID3.empty(p)), why: 'has nothing in it, so it has lots of room for more.' } }, alsoRight: [] };
+    const other = rng() < 0.5 ? 'empty' : 'half';
+    const answer = room ? `fill:${p}-${other}` : `fill:${p}-full`;
+    const wrong = room ? `fill:${p}-full` : `fill:${p}-${other}`;
+    const whyWrong = room ? { name: capFirst(OJ1_SAID3.full(p)), why: `holds all the ${s} it can, so it has no room for more.` }
+        : other === 'empty' ? { name: capFirst(OJ1_SAID3.empty(p)), why: 'has nothing in it, so it has room for more.' } : { name: capFirst(OJ1_SAID3.half(p)), why: `still has room for more ${s} at the top.` };
+    return { type: 'choice', story: null, prompt: room ? `Which ${p} can we put more ${s} in?` : `Which ${p} has no room for more ${s}?`, choices: shuffle(rng, [`fill:${p}-full`, `fill:${p}-${other}`]), answer, aboutWords: [oj1Key3(p)],
+        explain: room ? (other === 'empty' ? `The empty ${p}. Nothing is in it, so we can put more ${s} in.` : `${capFirst(OJ1_SAID3.half(p))}. There is still room for more at the top, so we can put more ${s} in.`) : `The full ${p}. It holds all the ${s} it can, so it has no room for more.`, visual: null, explainVisual: null,
+        whyNot: { [wrong]: whyWrong }, alsoRight: [] };
 }
 function oj1After3(rng) {
     const p = pick(rng, Object.keys(OJ1_PK3));
     const s = OJ1_PK3[p];
-    const fill = rng() < 0.5;
-    const answer = `fill:${p}-${fill ? 'full' : 'empty'}`;
-    const whyNot = fill ? { [`fill:${p}-empty`]: { name: capFirst(OJ1_SAID3.empty(p)), why: 'has nothing in it.' }, [`fill:${p}-half`]: { name: capFirst(OJ1_SAID3.half(p)), why: `still has room for more ${s} at the top.` } }
-        : { [`fill:${p}-full`]: { name: capFirst(OJ1_SAID3.full(p)), why: `still holds all the ${s} it can.` }, [`fill:${p}-half`]: { name: capFirst(OJ1_SAID3.half(p)), why: `still has some ${s} in it.` } };
-    return { type: 'choice', story: fill ? oj1Filled(p) : oj1Emptied(p), prompt: `Which picture shows the ${p} now?`, choices: oj1Three(rng, p), answer, aboutWords: [oj1Key3(p)],
-        explain: fill ? `It is full. It holds all the ${s} it can, right to the top.` : `It is empty. Nothing is in the ${p} now.`, visual: null, explainVisual: null, whyNot, alsoRight: [] };
+    const what = pick(rng, oj1Pours(p) ? ['full', 'empty', 'half'] : ['full', 'empty']);
+    const answer = `fill:${p}-${what}`;
+    const said = { full: { name: capFirst(OJ1_SAID3.full(p)), why: what === 'empty' ? `still holds all the ${s} it can.` : `holds all the ${s} it can, right to the top.` },
+        empty: { name: capFirst(OJ1_SAID3.empty(p)), why: what === 'half' ? 'still has nothing in it.' : 'has nothing in it.' },
+        half: { name: capFirst(OJ1_SAID3.half(p)), why: what === 'empty' ? `still has some ${s} in it.` : `still has room for more ${s} at the top.` } };
+    const story = { full: oj1Filled(p), empty: oj1Emptied(p), half: oj1Little(p) }[what];
+    const explain = { full: `It is full. It holds all the ${s} it can, right to the top.`, empty: `It is empty. Nothing is in the ${p} now.`, half: `It is not full yet. Some ${s} is in it, and there is still room for more at the top.` }[what];
+    return { type: 'choice', story, prompt: `Which picture shows the ${p} now?`, choices: oj1Three(rng, p), answer, aboutWords: [oj1Key3(p)],
+        explain, visual: null, explainVisual: null, whyNot: Object.fromEntries(OJ1_LEVELS3.filter((l) => l !== what).map((l) => [`fill:${p}-${l}`, said[l]])), alsoRight: [] };
 }
 const OJ1_POURED = { spill: () => 'The water spills over!', half: (b) => `The ${b} is not full.`, full: (b) => `The water fills the ${b} right to the top, and none spills.` };
-const oj1Story4 = (a, b) => `We fill the ${a} to the top and pour it all into the ${b}. ${OJ1_POURED[oj1Pour(a, b)](b)}`;
+const oj1Story4 = (a, b) => `We fill the ${oj1Name(a)} to the top and pour it all into the ${oj1Name(b)}. ${OJ1_POURED[oj1Pour(a, b)](oj1Name(b))}`;
 const oj1PourPair = (rng, list = OJ1_PAIRS) => shuffle(rng, pick(rng, list));
-function oj1MoreLess4(rng, spill) {
-    const [x, y] = pick(rng, OJ1_PAIRS);
+const oj1Pair = (rng) => pick(rng, rng() < 0.5 ? OJ1_TWIN_PAIRS : OJ1_PAIRS);
+const oj1SamePair = (rng) => shuffle(rng, pick(rng, rng() < 0.5 ? OJ1_TWIN_SAME : OJ1_SAME));
+const oj1PourFor = (rng, result, twins = true) => {
+    if (result === 'full')
+        return twins ? oj1SamePair(rng) : oj1PourPair(rng, OJ1_SAME);
+    const [x, y] = twins ? oj1Pair(rng) : pick(rng, OJ1_PAIRS);
     const big = oj1Cap(x) > oj1Cap(y) ? x : y;
     const small = big === x ? y : x;
-    const [a, b] = spill ? [big, small] : [small, big];
+    return result === 'spill' ? [big, small] : [small, big];
+};
+function oj1MoreLess4(rng, spill) {
+    const [a, b] = oj1PourFor(rng, spill ? 'spill' : 'half');
+    const big = spill ? a : b;
+    const small = spill ? b : a;
     const more = rng() < 0.5;
     const ans = more ? big : small;
     const other = more ? small : big;
-    const explain = more ? (spill ? `The ${a}. Its water is too much for the ${b} and spills over, so the ${a} holds more.` : `The ${b}. The water from the ${a} does not fill it, so the ${b} holds more.`)
-        : (spill ? `The ${b}. It is too small for all the water from the ${a}, so the ${b} holds less.` : `The ${a}. All its water fits in the ${b} with room to spare, so the ${a} holds less.`);
-    const why = more ? (spill ? 'holds less. It is too small for all the water, so the water spills over.' : 'holds less. All its water fits, with room to spare.')
-        : (spill ? 'holds more. It has too much water to fit, so the water spills over.' : 'holds more. It is not full, so it has room to spare.');
+    const A = oj1Name(a);
+    const B = oj1Name(b);
+    const explain = more ? (spill ? `The ${A}. When we pour it all into the ${B}, the water spills over, so the ${A} holds more.` : `The ${B}. The water from the ${A} does not fill it, so the ${B} holds more.`)
+        : (spill ? `The ${B}. It cannot hold all the water from the ${A}, so the ${B} holds less.` : `The ${A}. When we pour it all into the ${B}, there is room to spare, so the ${A} holds less.`);
+    const why = more ? (spill ? 'holds less. It cannot hold all the water, so the water spills over.' : 'holds less. When we pour it all in, there is room to spare.')
+        : (spill ? 'holds more. When we pour it all in, the water spills over.' : 'holds more. It is not full, so it has room to spare.');
     return { type: 'choice', story: oj1Story4(a, b), prompt: more ? 'Which holds more?' : 'Which holds less?', choices: shuffle(rng, [`hold:${a}-empty`, `hold:${b}-empty`]), answer: `hold:${ans}-empty`, aboutWords: [oj1Key4(a, b)],
-        explain, visual: { kind: 'hold', pour: [a, b] }, explainVisual: null, whyNot: { [`hold:${other}-empty`]: { name: `The ${other}`, why } }, alsoRight: [] };
+        explain, visual: { kind: 'hold', pour: [a, b] }, explainVisual: null, whyNot: { [`hold:${other}-empty`]: { name: `The ${oj1Name(other)}`, why } }, alsoRight: [] };
 }
 function oj1YesNo4(rng) {
     const form = pick(rng, ['same', 'more', 'less']);
     const yes = rng() < 0.5;
-    const want = { same: 'full', more: 'spill', less: 'half' }[form];
+    const rev = rng() < 0.5;
+    const want = form === 'same' ? 'full' : (form === 'more') !== rev ? 'spill' : 'half';
     const result = yes ? want : pick(rng, ['full', 'spill', 'half'].filter((r) => r !== want));
-    const [a, b] = result === 'full' ? oj1PourPair(rng, OJ1_SAME) : (() => { const [x, y] = pick(rng, OJ1_PAIRS); const big = oj1Cap(x) > oj1Cap(y) ? x : y; const small = big === x ? y : x; return result === 'spill' ? [big, small] : [small, big]; })();
-    const prompt = form === 'same' ? `Do the ${a} and the ${b} hold the same amount?` : `Does the ${a} hold ${form} than the ${b}?`;
-    const truth = result === 'full' ? `The ${a} and the ${b} hold the same amount` : result === 'spill' ? `The ${a} holds more than the ${b}` : `The ${a} holds less than the ${b}`;
-    const seen = result === 'full' ? 'The water fills it right to the top, and none spills' : result === 'spill' ? 'The water spills over' : `The ${b} is not full`;
+    const [a, b] = oj1PourFor(rng, result);
+    const [s, o] = rev ? [b, a] : [a, b];
+    const S = oj1Name(s);
+    const O = oj1Name(o);
+    const B = oj1Name(b);
+    const prompt = form === 'same' ? `Do the ${S} and the ${O} hold the same amount?` : `Does the ${S} hold ${form} than the ${O}?`;
+    const sMore = (result === 'spill') === (s === a);
+    const truth = result === 'full' ? `the ${S} and the ${O} hold the same amount` : `the ${S} holds ${sMore ? 'more' : 'less'} than the ${O}`;
+    const seen = result === 'full' ? `The water fills the ${B} right to the top, and none spills` : result === 'spill' ? 'The water spills over' : `The ${B} is not full`;
     const answer = yes ? 'Yes' : 'No';
     const wrong = yes ? 'No' : 'Yes';
-    const claim = form === 'same' ? 'they hold the same amount' : `the ${a} holds ${form}`;
-    const notClaim = form === 'same' ? 'they do not hold the same amount' : `the ${a} does not hold ${form}`;
-    const shown = result === 'full' ? 'the water fills it, and none spills' : result === 'spill' ? 'the water spills over' : `the ${b} is not full`;
+    const claim = form === 'same' ? 'they hold the same amount' : `the ${S} holds ${form}`;
+    const notClaim = form === 'same' ? 'they hold different amounts' : `the ${S} does not hold ${form}`;
+    const shown = result === 'full' ? `the water fills the ${B}, and none spills` : result === 'spill' ? 'the water spills over' : `the ${B} is not full`;
     const why = `would mean ${yes ? notClaim : claim}, but ${shown}.`;
     return { type: 'choice', story: oj1Story4(a, b), prompt, choices: yesNo(rng), answer, aboutWords: [oj1Key4(a, b)],
-        explain: `${answer}. ${seen}, so ${truth.charAt(0).toLowerCase()}${truth.slice(1)}.`, visual: { kind: 'hold', pour: [a, b] }, explainVisual: null,
+        explain: `${answer}. ${seen}, so ${truth}.`, visual: { kind: 'hold', pour: [a, b] }, explainVisual: null,
         whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
 }
 function oj1What4(rng) {
     const result = pick(rng, ['spill', 'full', 'half']);
-    const [a, b] = result === 'full' ? oj1PourPair(rng, OJ1_SAME) : (() => { const [x, y] = pick(rng, OJ1_PAIRS); const big = oj1Cap(x) > oj1Cap(y) ? x : y; const small = big === x ? y : x; return result === 'spill' ? [big, small] : [small, big]; })();
-    const told = result === 'full' ? `The ${a} and the ${b} hold the same amount.` : result === 'spill' ? `The ${a} holds more than the ${b}.` : `The ${a} holds less than the ${b}.`;
+    const rev = rng() < 0.5;
+    const [a, b] = oj1PourFor(rng, result, false);
+    const rel = (r, flip) => (r === 'full' ? (flip ? `the ${b} and the ${a} hold the same amount` : `the ${a} and the ${b} hold the same amount`)
+        : flip ? `the ${b} holds ${r === 'spill' ? 'less' : 'more'} than the ${a}` : `the ${a} holds ${r === 'spill' ? 'more' : 'less'} than the ${b}`);
+    const told = `${capFirst(rel(result, rev))}.`;
     const answer = `hold:${b}-${result}`;
-    const means = { spill: `would mean the ${a} holds more than the ${b}.`, full: `would mean the ${a} and the ${b} hold the same amount.`, half: `would mean the ${a} holds less than the ${b}.` };
-    const explain = result === 'spill' ? `It spills over. The ${a} holds more, so its water is too much for the ${b}.` : result === 'full' ? `It is full right to the top, and none spills. They hold the same amount.` : `It is not full. The ${a} holds less, so the ${b} has room to spare.`;
+    const explain = result === 'spill' ? `It spills over. The ${a} holds more, so the ${b} cannot hold all its water.` : result === 'full' ? 'It is full right to the top, and none spills. They hold the same amount.' : `It is not full. The ${a} holds less, so the ${b} has room to spare.`;
     return { type: 'choice', story: `${told} We fill the ${a} to the top and pour it all into the ${b}.`, prompt: `Which picture shows the ${b} now?`, choices: shuffle(rng, ['spill', 'full', 'half'].map((r) => `hold:${b}-${r}`)), answer, aboutWords: [oj1Key4(a, b)],
         explain, visual: null, explainVisual: null,
-        whyNot: Object.fromEntries(['spill', 'full', 'half'].filter((r) => r !== result).map((r) => [`hold:${b}-${r}`, { name: capFirst(OJ1_SAID4[r](b)), why: means[r] }])), alsoRight: [] };
+        whyNot: Object.fromEntries(['spill', 'full', 'half'].filter((r) => r !== result).map((r) => [`hold:${b}-${r}`, { name: capFirst(OJ1_SAID4[r](b)), why: `would mean ${rel(r, rev)}.` }])), alsoRight: [] };
 }
 function oj1Full4(rng) {
-    const p = pick(rng, Object.keys(OJ1_POTS));
+    const p = pick(rng, OJ1_SEVEN);
     const full = rng() < 0.5;
     const answer = `hold:${p}-${full ? 'full' : 'empty'}`;
     const whyNot = full ? { [`hold:${p}-empty`]: { name: `The empty ${p}`, why: 'has nothing in it, so it is empty.' }, [`hold:${p}-half`]: { name: capFirst(OJ1_SAID4.half(p)), why: 'has room for more water at the top.' } }
@@ -70033,6 +70080,50 @@ const WONDER = [
             { voice: 'A skeptic', says: 'My grandpa set four plastic cups in a row on the kitchen table, red, blue, red, blue. He told me to copy it. I set mine out underneath, and I got red, red, blue, blue. My big brother laughed and said that mine was wrong. I looked, and he was right. It did not match his row. But I wondered what made it wrong. My row was only wrong since Grandpa had made his first. If I had made mine first, his would have been the one that did not match. I wanted to test that idea. So I asked my grandpa to shut his eyes while I cleared his cups away. Then I told him to copy my row this time. He started out just fine. But his hands were used to his own pattern, and out came red, blue, red, blue! My brother laughed again, and this time he laughed at Grandpa. Now whose row was the mistake? It was the same row that had been right a minute before. I think a row is not a mistake all by itself. It is only a mistake as a copy of some other row. I still do not know what to call mine. My grandpa said that it was my pattern now, and he copied it again until he got it.' },
         ],
         closing: 'What two colors would you put in a pattern of your own?',
+    },
+    {
+        id: 'w-early-my-cup-is-empty',
+        theme: 'feelings',
+        stage: 'early',
+        courseIds: ['very-first-steps-pk3'],
+        answerMode: 'pick',
+        prompt: 'You drink all your milk. Now your cup is empty. Is an empty cup a sad thing?',
+        options: ['Yes', 'No', 'Sometimes'],
+        simple: [
+            { voice: 'A scientist says', says: 'Dad\'s spoon tapped his full glass. A low ring! He drank it and tapped again. A high ring! Technically, empty has its own sound.' },
+            { voice: 'An artist says', says: 'My milk was gone, and that made me sad. Then I saw a fish painted inside! I think empty shows what full hides.' },
+            { voice: 'A grandparent of faith says', says: 'Before Grandmother made anything, she set out her big empty bowl, and she blessed it. I believe good things begin in an empty bowl.' },
+            { voice: 'A skeptic says', says: 'My cup looked empty. I tipped it over my tongue. One more drop! Then nothing came. I check before I feel sad.' },
+        ],
+        perspectives: [
+            { voice: 'A scientist', says: 'At supper one night, my dad tapped his water glass with a spoon to make me laugh. The glass was full, and it made a low sound that stopped quickly. Then he drank all his water and tapped the glass again. This time it rang, high and clear, and the sound went on and on. I thought that he had hit it harder. He had not, and he let me watch his hand closely while he did it again. So we made a test of it. He filled the glass to the top and tapped it, and it made the low sound. He poured half of the water out into my cup and tapped it, and the sound was higher. He poured out the rest, and the glass rang highest of all. We did it three times over, and it came out the same way each time. Technically, a glass rings by shaking very fast, and the water inside it slows that shaking down. I had thought that empty meant there was nothing to find out about a glass. I was wrong about that. An empty glass can do something that a full one cannot do. After that, I shut my eyes while my dad tapped, and I told him how full his glass was.' },
+            { voice: 'An artist', says: 'My mom gave me milk in a white cup every morning, and I liked the cup best when it was full. One morning I drank the last of my milk, and I felt a little sad, the way I did every time. The good part was over. I looked down into the cup to see if any was left. A small blue fish was looking back up at me! It was painted on the bottom of the cup, with one round eye and a curly tail. I had drunk from that cup more times than I could count, and I had never seen it. I asked my mom how long the fish had been there. She said that it had been there since the day she bought the cup. The milk had been covering it up. A full cup is all white on top, and it shows nothing but milk. An empty cup showed me what had been under the milk the whole time. I think empty is not only what is gone. It is also what you can see at last. After that, I drank my milk to say good morning to the fish. Then I began to look at the bottoms of bowls and the insides of boxes, to find out what else full things were hiding.' },
+            { voice: 'A grandparent of faith', says: 'The biggest bowl in my grandmother\'s kitchen was brown, and nearly everything she made began in it. I liked to be in her kitchen before anything had begun. She did not start with the flour, and she did not start with the spoons. She started by setting that bowl in the middle of the table, with nothing in it at all. Then she stood still for a moment with both hands on its rim, and her lips moved without a sound. I asked her once what she was saying to an empty bowl. She told me that she was asking a blessing on whatever was going to fill it, and on everyone who would eat it. I thought that was a funny time to pray. Nothing was there yet to be thankful for! My grandmother laughed, and she said that this was the best time. A full bowl has no room left for anything new, she told me. An empty one can still become a cake, or a pie, or soup for a neighbor. I believe that good things begin in an empty bowl. To me, empty is a little like the quiet before a song. Then she tipped in the flour, and a white cloud puffed up, and the bowl was not empty any more.' },
+            { voice: 'A skeptic', says: 'When I finished my milk, I used to say that my cup was empty, and I felt a little sad about it. One day my grandpa asked me how I knew that it was empty. I said that I had drunk it all. He asked me if I was sure, and I was very sure. So I tipped the cup up over my open mouth to show him. One more drop rolled down the side and landed on my tongue. I had said empty, and the cup had not been empty at all! I tipped it up again, and one more small drop came. I tipped it a third time, and I waited, and nothing came out. Now it was empty, and this time I had checked. My grandpa said that a drop is not much milk. I told him that a drop is not nothing, and that empty means nothing is in it. He laughed at that, and he said I was right. I still do not know if an empty cup is a sad thing. But I found out that I had been getting sad a little too early. Now I check my cup first. If there is one drop left, I get to have it, and then I decide how I feel.' },
+        ],
+        closing: 'Next time your cup is empty, what will you see inside?',
+    },
+    {
+        id: 'w-early-never-gets-full',
+        theme: 'world',
+        stage: 'early',
+        courseIds: ['first-steps-pk'],
+        answerMode: 'pick',
+        prompt: 'A little cup gets full fast. A big bucket holds more. Is there anything that never gets full?',
+        options: ['Yes', 'No', 'Not sure'],
+        simple: [
+            { voice: 'A scientist says', says: 'Our noodle bowl had holes. Dad let me try to fill it. Water ran right out! Technically, full needs the water to stay in.' },
+            { voice: 'An artist says', says: 'Mom and I picked flowers until my basket was full. My eyes were not full! I think eyes have room for a whole field.' },
+            { voice: 'A grandparent of faith says', says: 'Grandmother\'s prayer said her cup spilled over. Her teacup was not full! She meant her heart. I believe a full heart spills onto everyone.' },
+            { voice: 'A skeptic says', says: 'I looked for something that never gets full. My toy box filled. Dad\'s wheelbarrow? I ran out of toys, so I cannot tell yet!' },
+        ],
+        perspectives: [
+            { voice: 'A scientist', says: 'The tap by our back door was just my height, and my dad let me play there while he filled his watering can. I held my cup under the tap, and it was full before I could count to three. I held my sand bucket under it, and that took longer. Then I wanted the biggest thing we had, to see how long the biggest thing would take. My dad smiled, and he brought out our noodle bowl, the one with little holes all over it, which is called a strainer. It was as wide as a pot. I held it under the tap with both hands. The water ran in, and the water ran right out again, onto the grass. I held it there until my arms were tired. It was no fuller at the end than it had been at the start! My dad asked me why it would not fill, and I bent down and looked underneath. Every bit of water that went in at the top was coming out at the bottom. Technically, a thing only gets full when the water that goes in has to stay in. A cup keeps all that it is given. A strainer gives all of it back. So I had found one thing that never gets full, and I knew why. I filled my cup again, and I poured it through the noodle bowl to watch it go.' },
+            { voice: 'An artist', says: 'My mom and I went to pick flowers in the field behind our house, and I carried the basket. I picked a yellow one, and a white one, and a tall purple one, and I kept going. Soon the basket was full. One more flower would not fit, and I knew it, since the purple ones kept sliding out. I was a little sad to stop. Then I looked up from my basket. The whole field was still there. It had more yellow in it than I could ever pick, and white, and purple, and the green of all the stems. Behind the field there were trees, and over the trees there were clouds. I had looked at every bit of it, and my eyes did not feel full. Nothing was sliding out of them! My basket could hold ten flowers, or maybe twelve. My eyes had taken in a field, and they still had room for the clouds. I think that eyes are not like baskets. Looking does not use them up. My mom carried the basket home for me, and I walked beside her, looking at everything.' },
+            { voice: 'A grandparent of faith', says: 'Before supper, my grandmother said a psalm for her prayer, the same one on most nights, and I knew some of it by heart. One line in it said, my cup runneth over. I did not know what runneth meant, so I asked her. She said that it meant her cup was so full that it was spilling over the top. I looked hard at her teacup. It was not even full, and there was not a drop on the cloth! I told her so, and she did not laugh at me. She said that the cup in the psalm was not a teacup. It was her own heart. She told me that she had been given more good things than her heart could hold. When a heart is that full, she said, it does not stop and say, no more. It spills over, and it lands on whoever is close by. I believe that is true, since I was the one who was close by. Her kindness landed on me every day. I do not know of a cup that never gets full. But I believe a full heart is one that is meant to spill.' },
+            { voice: 'A skeptic', says: 'I wanted to find a thing that never gets full, so I went looking for one. I started with small things. My pocket was full after one sock and one toy truck. My drawer was full after all my shirts. Then I tried my toy box, which was the biggest thing in my room. I put in every toy I owned, one by one. It took a long time, and my little sister helped by handing me things. The lid would not shut over the last bear. So the toy box got full too, and it only took longer. I asked my dad for something bigger. He said that I could try his wheelbarrow, out in the yard, and he came out with me. We carried toys out by the armful. This time I ran out of toys before the wheelbarrow was full! I did not know what to say about that. I could not say that the wheelbarrow never gets full. I had only run out of things to put in it. This is all that my test showed. Every single thing I filled got full, and the big ones took longer. For the rest, I do not know yet. My test stopped before the answer came. My dad said that was a fine thing to know, and we wheeled the toys back to the house.' },
+        ],
+        closing: 'What is the biggest thing you have ever filled?',
     },
     {
         id: 'w-growing-left-it-at-home',
@@ -86798,6 +86889,58 @@ STORIES['copy-a-pattern'] = {
         '[slowly, warmly] Say a pattern out loud, and its copy says the same.',
     ],
 };
+STORIES['full-and-empty'] = {
+    about: 'a sand tower that comes out as a little heap, a look inside the bucket before it is turned over, and the scoops that fill it to the top',
+    more: [{ serial: 'S4423', after: 2, alt: 'The boy peeking into the empty red bucket, a little heap of sand in front of him, his grandma\'s sand tower beside it' }, { serial: 'S4424', after: 4, alt: 'The boy looking down into the red bucket, a little sand way down at its bottom, his grandma beside him' }, { serial: 'S4425', after: 5, alt: 'The boy patting the sand flat at the top of the full red bucket, his grandma smiling beside him' }, { serial: 'S4426', after: 6, alt: 'The boy holding up the red bucket with nothing in it beside his own sand tower, as tall as the bucket, his grandma clapping' }],
+    title: 'Tap, tap, lift!', art: 'S4422', cast: [],
+    alt: 'A grandma lifting a red bucket off a sand tower in a sandbox, a small boy in a sun hat watching with a big purple scoop in his hand',
+    words: [
+        'Grandma packed the red bucket with wet sand and turned it over in the sandbox. Tap, tap, lift! There stood a sand tower, round and tall and smooth.',
+        'My turn! said Edgar. He dropped in one scoop of sand and turned the bucket over. Tap, tap, lift! But no tower stood there, only a little heap.',
+        'Edgar peeked inside the bucket. Empty! he said. All my sand came out, so where is my tower?',
+        'Try again, said Grandma, and look inside before you turn it over. Edgar dropped in two scoops and looked.',
+        'Is it full? asked Grandma. No! said Edgar. The sand is way down at the bottom. It is not full yet!',
+        'So he scooped and patted, scooped and patted, until the sand came right to the top. Now it is full! said Edgar. It cannot hold one more scoop!',
+        'Grandma helped him turn the heavy bucket over. Tap, tap, lift! A tower stood there, as tall as the bucket. Edgar looked inside again. Empty! he said. My sand is all in my tower!',
+        'Full means it holds all it can, and empty means nothing is in it.',
+    ],
+    audio: [
+        '[warmly] Grandma packed the red bucket with wet sand and turned it over in the sandbox. [slowly] Tap, tap, lift! [cheerful] There stood a sand tower, round and tall and smooth.',
+        '[in a small, husky voice, eagerly] My turn! said Edgar. [calmly] He dropped in one scoop of sand and turned the bucket over. [slowly] Tap, tap, lift! [surprised] But no tower stood there, only a little heap.',
+        '[calmly] Edgar peeked inside the bucket. [in a small, husky voice, surprised] Empty! he said. [in a small, husky voice, puzzled] All my sand came out, so where is my tower?',
+        '[pause] [in a low, smiling voice, kindly] Try again, said Grandma, and look inside before you turn it over. [calmly] Edgar dropped in two scoops and looked.',
+        '[in a low, smiling voice, curious] Is it full? asked Grandma. [in a small, husky voice, brightly] No! said Edgar. The sand is way down at the bottom. It is not full yet!',
+        '[cheerful] So he scooped and patted, scooped and patted, until the sand came right to the top. [in a small, husky voice, proudly] Now it is full! said Edgar. It cannot hold one more scoop!',
+        '[calmly] Grandma helped him turn the heavy bucket over. [slowly] Tap, tap, lift! [warmly] A tower stood there, as tall as the bucket. Edgar looked inside again. [in a small, husky voice, delighted] Empty! he said. My sand is all in my tower!',
+        '[slowly, warmly] Full means it holds all it can, and empty means nothing is in it.',
+    ],
+};
+STORIES['holds-more'] = {
+    about: 'a thirsty dad who wants the cup that holds more water, a tall thin cup that looks like the one, and what pouring one cup into the other shows',
+    more: [{ serial: 'S4428', after: 1, alt: 'The girl pointing at the tall thin cup on the table, the short wide cup beside it, both cups with nothing in them, her dad smiling' }, { serial: 'S4429', after: 3, alt: 'The girl pouring water from the tall cup into the wide cup with two hands over a tray, her dad beside her' }, { serial: 'S4430', after: 4, alt: 'The girl looking into the wide cup, its water well below the top, the tall cup with nothing in it beside it on the tray, her dad beside her' }, { serial: 'S4431', after: 5, alt: 'The tall cup full to the top with water spilled over into the tray around it, the girl holding the wide cup with some water still in it, her dad laughing' }],
+    title: 'A lake for Dad', art: 'S4427', cast: [],
+    alt: 'A dad sitting on a kitchen chair and wiping his forehead, a small girl beside a table with two cups on it, one tall and thin and one short and wide, both with nothing in them',
+    words: [
+        'Dad came in from the garden, hot and dusty. I could drink a lake! he said. Pick me the cup that holds more water, Oakley.',
+        'Two cups stood on the table, one tall and thin, one short and wide. The tall one! said Oakley. It is taller, so it holds more!',
+        'Are you sure? asked Dad. How could we find out which one holds more? Oakley thought hard, and then she knew. We can pour one into the other! she said.',
+        'Dad set both cups on a tray and filled the tall one to the top. Oakley poured it into the wide cup with two hands. Glug, glug, glug.',
+        'Every drop went in, and Oakley looked inside. It is not full yet! she said. There is still room, so the wide cup holds more, and the tall cup holds less!',
+        'Then they tried the other way. Dad filled the wide cup to the top. Oakley poured it into the tall one, until water spilled over.',
+        'It spilled over! said Oakley. The wide cup holds more! Then Dad filled it and drank his lake.',
+        'A taller cup does not always hold more, so pour one into the other to find out.',
+    ],
+    audio: [
+        '[warmly] Dad came in from the garden, hot and dusty. [in a big, tired voice, playfully] I could drink a lake! he said. Pick me the cup that holds more water, Oakley.',
+        '[calmly] Two cups stood on the table, one tall and thin, one short and wide. [in a clear, quick voice, sure of herself] The tall one! said Oakley. It is taller, so it holds more!',
+        '[in a big, tired voice, curious] Are you sure? asked Dad. How could we find out which one holds more? [pause] [thoughtful] Oakley thought hard, and then she knew. [in a clear, quick voice, brightly] We can pour one into the other! she said.',
+        '[calmly] Dad set both cups on a tray and filled the tall one to the top. [slowly] Oakley poured it into the wide cup with two hands. Glug, glug, glug.',
+        '[calmly] Every drop went in, and Oakley looked inside. [in a clear, quick voice, surprised] It is not full yet! she said. There is still room, so the wide cup holds more, and the tall cup holds less!',
+        '[calmly] Then they tried the other way. [slowly] Dad filled the wide cup to the top. Oakley poured it into the tall one, until water spilled over.',
+        '[in a clear, quick voice, delighted] It spilled over! said Oakley. The wide cup holds more! [warmly] Then Dad filled it and drank his lake.',
+        '[slowly, warmly] A taller cup does not always hold more, so pour one into the other to find out.',
+    ],
+};
 const COURSE_STORIES = {
     'very-first-steps-pk3': { title: 'The mixed-up picnic', about: 'three friends sort a mixed-up picnic basket by color, size and how many, and ask for the last cookie kindly', art: 'CS613', alt: 'Three small children and their teacher on a red picnic blanket in a park, with a big basket, cups and bowls around them', cast: ['Chloe', 'Mike', 'Frederick'], words: ['Chloe, Mike and Frederick were going on a picnic in the park with their teacher, Miss Hazel. Chloe carried the blanket, and it was red, red like a strawberry. Mike carried the big basket with both arms. Frederick carried nothing at all, because he was busy watching a bug.', 'They spread the red blanket on the grass and opened the basket. Oh no! Everything was mixed up. Cups and bowls and napkins and socks were all tumbled together. Socks? said Mike. Who packs socks for a picnic?', 'Those are my rain socks, in case it rains, said Chloe with a laugh. She pulled out two. They did not match! One was blue with stars, and one was green with stripes. She dug again, down to the bottom of the basket, and found the other blue sock with stars. Now they matched.', 'Next came the cups, two red and two blue. Chloe put the red cups on one side and the blue cups on the other. Mike frowned. How do you know which is which? Chloe held one up and looked at it closely, the way she always did. Look at the color, she said. Red is red, and blue is blue.', 'Then the bowls came out, a big bowl, a middle-size bowl and a little bowl. Frederick lined them up from the biggest to the littlest. The cookies go in the big bowl, he said, because there are lots of cookies. And the crackers go in the little bowl.', 'Mike counted the crackers, one, two, and there were just two. And how many cookies are in the big bowl? he asked. Let\'s count them, said Miss Hazel. So they counted together, one, two, three, four. Four cookies are more than two crackers! said Mike. And two crackers are fewer than four cookies, said Chloe.', 'Chloe took a napkin and a crayon from the basket and made three dots. She joined them, one, two, three, and back to one. A triangle! Frederick folded his bread corner to corner, and now his sandwich was almost a triangle too.', 'At the end there was one cookie left. Mike reached for it, then stopped and looked at his friends. May I have the last cookie, please? Chloe nodded, and Frederick nodded too. Thank you, said Mike. Then he gave it to Frederick, who had been too busy with his bug to eat even one.', 'Look closely at color, shape and size, and count to find how many. Kind words make sharing easy.'], more: [{ serial: 'CS614', after: 1, alt: 'Socks, cups, bowls and napkins tumbled together in an open picnic basket' }, { serial: 'CS615', after: 3, alt: 'A small girl holding up a red cup beside one red cup and two blue cups on a red blanket' }, { serial: 'CS616', after: 4, alt: 'A big bowl, a middle-size bowl and a little bowl, all empty, lined up on a red picnic blanket' }, { serial: 'CS617', after: 6, alt: 'A napkin with a crayon triangle beside a sandwich folded into almost a triangle' }, { serial: 'CS618', after: 7, alt: 'A small boy giving the last cookie to a friend on a red picnic blanket' }] },
     'listen-and-point-pk3': { title: 'The ball that rolled away', about: 'a red ball lost in the park, and the shapes, sounds and letters that helped Mike find it', art: 'CS619', alt: 'A small boy holding a red ball at the top of a grassy hill in a park, a woman in a red coat beside him', cast: ['Mike', 'Georgette'], words: ['Mike was three, and his favorite thing was his red ball, round all over. One windy morning he took it to the park with Georgette, who wore her red coat.', 'At the top of a grassy hill, Mike set the ball down so Georgette could tie his shoe. When he looked up, the ball was gone! He looked under the bench and behind the big tree, but he could not find his ball anywhere.', 'Mike\'s lip began to shake, and Georgette knelt down beside him. Let\'s think, she said. Your ball is round all over, with no corners at all. What do round things do?', 'They roll! said Mike. Yes, said Georgette, round things like your ball roll, but things with corners, like the bench, do not. And on a hill, a ball rolls down. Mike looked down the long slope of grass to the pond at the bottom. It must have rolled all the way down there!', 'So down the hill they went, and Mike listened as they walked. Buzz! A bee was busy on a yellow flower. Quack! Ducks paddled on the pond below. You can hear who is near before you see them, said Georgette.', 'At the bottom stood a sign with big letters and an arrow. Mike could not read it yet, but he found a letter he knew. B, with two round bumps on one side! B, like ball! There was an A too, with two slanted sides that met at the top, and a bar across. That sign says boats, said Georgette, and the arrow points to the water. Boat starts with B, she said, and arrow starts with A.', 'Mike looked out at the pond. Lily pads floated on the water, green and green and green, and one round thing was red. Which one is different? asked Georgette. Mike saw it at once, the red one, his ball!', 'But the ball was out of reach, and something was sitting on top of it. Ribbit! A little green frog! Mike laughed so hard that the frog jumped off with a splash. The splash and the wind pushed the ball to the edge. Mike waited on the grass while Georgette scooped it out.', 'Before they went home, Georgette played a game on the grass by the pond. She said a word, and Mike found the real thing. Cloud! Mike pointed up at a puffy white cloud in the sky. Fish! Holding Georgette\'s hand, he pointed down at an orange fish swimming in the water. Ball! He held his ball up high and hugged it.', 'Listen closely and look closely. Sounds, shapes and letters are clues all around you.'], more: [{ serial: 'CS620', after: 3, alt: 'A grassy slope running down to a pond, a small boy pointing down the hill' }, { serial: 'CS621', after: 4, alt: 'A bee on a yellow flower, with ducks paddling on a pond below' }, { serial: 'CS622', after: 6, alt: 'A red ball floating among green lily pads on a pond' }, { serial: 'CS623', after: 7, alt: 'A little green frog sitting on a red ball floating on a pond' }, { serial: 'CS624', after: 8, alt: 'A small boy pointing up at a puffy white cloud, a woman in a red coat beside him by a pond' }] },
@@ -90420,8 +90563,8 @@ const COLOR_PAGES = {
     'first-and-last': ['D363', 'A duck, a dog and a pig walking in a line along a path toward a small pond, beside a big tree'],
     'copy-the-pattern': ['D364', 'Two rows of four big soft toys on a classroom rug, one row right under the other, each row a big block, a big ball, a big block and a big ball'],
     'copy-a-pattern': ['D365', 'Two rows of six big soft toys on a classroom rug, one row right under the other, each row a big block, a big block, a big ball, a big block, a big block and a big ball'],
-    'full-and-empty': ['D366', 'Two big open toy boxes side by side on a classroom rug, one box full of big soft blocks right to the top and the other box empty with nothing in it'],
-    'holds-more': ['D367', 'A tall thin plastic glass and a short wide plastic bowl side by side on a low classroom table, with a big plastic pitcher beside them'],
+    'full-and-empty': ['D366', 'Two big open toy boxes side by side on a classroom rug, one box full of big soft blocks right to the top and the other box empty with nothing in it, each block a plain soft cube with blank faces, as big as a child\'s hand'],
+    'holds-more': ['D367', 'A tall thin plastic glass and a short wide plastic bowl side by side on a low classroom table, with a big plastic pitcher beside them, the glass, the bowl and the pitcher all empty, with nothing inside them'],
 };
 STORIES["red-and-blue"].audio = ["[cheerful] Mia had a bucket of red balls, red like a strawberry. [playful] Sam had a bucket of blue balls, blue like the sky.", "[excited] They tipped both buckets out on the grass, and the balls rolled together into one jumble.", "[warmly] Time to tidy up, said Mia's mom. [puzzled] Mia looked at the jumble and scratched her head. Which balls are mine? she asked.", "[thoughtful] She picked up one ball and felt it, and then another. [slowly] They were the same size and the same shape, and they felt the same.", "[gently] Colors help us tell things apart, said Mia's mom. [curious] Mia looked again, [delighted] and she grinned. Mine are the red ones! she said.", "[proud] Mia put the red ones together in her bucket, and Sam put the blue ones together in his.", "[slowly, warmly] Red and blue are colors. Colors help us tell things apart and sort them into groups."];
 STORIES["find-the-match"].audio = ["[excited] Snow! Leo wanted to go out, so he needed his mittens. [curious] He found one, and it was red.", "[worried] One mitten, but two hands, so one hand would be cold. [whispering] Where was the other one?", "[rushed] Leo tipped the basket over, and out came mittens and gloves of every kind. [amazed] Blue ones, black ones and striped ones.", "[thoughtful] He held up a blue mitten, the same shape as his, but not the same color. [curious] Then he found a red glove with fingers. [disappointed] Same color, but not the same shape!", "[gasps] At last he saw it, a red mitten, just like the first. He put them side by side, the same shape and the same color. [delighted] A match!", "[happy] Two red mittens meant two warm hands, and Leo ran out to play in the snow with Dad.", "[slowly, warmly] The same means just alike, the same shape and the same color."];
@@ -90862,7 +91005,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-15 10:15 AM CST';
+const BUILD_STAMP = '2026-12-15 03:54 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -94060,16 +94203,20 @@ function WhereScene({ show, size = 110, tile = false, paper = false }) {
 }
 const OJ1_INK = OH1_INK;
 const OJ1_RIM = OH1_RIM;
-const OJ1_COLORS = { wall: '#F4FAFD', water: '#4FA3DC', waterTop: '#A8D8F2', sand: '#E2B864', sandTop: '#F3DCA8', apple: '#D93A30', leaf: '#3F9B4B',
-    blocks: ['#E0453A', '#3E7FD1', '#F4C430', '#4CAF6E'], glass: '#8EC3DA', bowl: '#E8833A', jar: '#6FA85A', pot: '#C0504D', vase: '#8E6BBF', bucket: '#E0A82E', tub: '#4F7FAF',
-    cup: '#3E7FD1', bathtub: '#7FB2D6', box: '#C8935A', boxDark: '#A8743F', basket: '#B9854A' };
-const OJ1_SHAPES3 = { cup: { rb: 11, rt: 13, h: 26 }, bowl: { rb: 12, rt: 22, h: 12.93 }, bucket: { rb: 14, rt: 18, h: 30 }, bathtub: { rb: 30, rt: 34, h: 18 }, box: { rb: 24, rt: 24, h: 26 }, basket: { rb: 18, rt: 24, h: 20 } };
-const OJ1_STUFF3 = { cup: 'water', bowl: 'water', bathtub: 'water', bucket: 'sand', box: 'blocks', basket: 'apples' };
+const OJ1_COLORS = { inside: '#FBF5E8', water: '#4FA3DC', waterTop: '#A8D8F2', waterEdge: '#2F7DB5', sand: '#E2B864', sandTop: '#F3DCA8', sandEdge: '#B98A33', grain: '#A87A2A',
+    apple: '#D93A30', blocks: ['#E0453A', '#3E7FD1', '#F4C430', '#4CAF6E'], glass: '#5FA9CC', bowl: '#E8833A', jar: '#5E9E4A', pot: '#C0504D', vase: '#8E6BBF', bucket: '#E0A82E', tub: '#4F7FAF',
+    cup: '#3E7FD1', box: '#C8935A', boxDark: '#A8743F', basket: '#B9854A', blue: '#2F6FD6', orange: '#EE8A2A' };
+const OJ1_SHAPES3 = { cup: { rb: 11, rt: 13, h: 26 }, bowl: { rb: 12, rt: 22, h: 12.93 }, jar: { rb: 13, rt: 13, h: 30 }, bucket: { rb: 14, rt: 18, h: 30 }, box: { rb: 24, rt: 24, h: 26 }, basket: { rb: 18, rt: 24, h: 24 } };
+const OJ1_STUFF3 = { cup: 'water', bowl: 'water', jar: 'water', bucket: 'sand', box: 'blocks', basket: 'apples' };
+const oj1Look = (name, p) => p.look || name;
+const oj1RimRy = (p) => Math.min(3, p.rt * 0.14, p.h * 0.1);
+const oj1Head = (name, p, spill = false) => Math.max(oj1RimRy(p) + 1.5, spill ? 5.5 : 0, { bucket: p.rt * 0.45 + 2, basket: p.rt * 0.475 + 2, box: 7 }[oj1Look(name, p)] || 4);
+const oj1Side = (name, p, spill = false) => Math.max(4, { cup: 9, box: 8, pot: 7 }[oj1Look(name, p)] || 0, spill ? 18 : 0);
 function oj1Container(name, p, stuff, top, spill, cx, by, e, key) {
     const { rb, rt, h } = p;
     const k = OJ1_COLORS;
-    const w = 1.6;
-    const ry = Math.min(3, rt * 0.14);
+    const ry = oj1RimRy(p);
+    const look = oj1Look(name, p);
     const at = (y) => rb + ((rt - rb) * y) / h;
     const X = (dx) => cx + dx;
     const Y = (y) => by - y;
@@ -94078,19 +94225,19 @@ function oj1Container(name, p, stuff, top, spill, cx, by, e, key) {
     const parts = [];
     if (fillTo > 0 && (stuff === 'water' || stuff === 'sand')) {
         const c = stuff === 'water' ? k.water : k.sand;
-        const ct = stuff === 'water' ? k.waterTop : k.sand;
         const tw = at(fillTo);
         parts.push(react_1.default.createElement("path", { key: "in", d: `M${X(-rb)} ${Y(0)} L${X(-tw)} ${Y(fillTo)} L${X(tw)} ${Y(fillTo)} L${X(rb)} ${Y(0)} Z`, fill: c }));
-        parts.push(react_1.default.createElement("ellipse", { key: "top", cx: cx, cy: Y(fillTo), rx: tw, ry: Math.min(1.6, ry * 0.6), fill: stuff === 'water' ? ct : k.sandTop, stroke: stuff === 'water' ? '#2F7DB5' : '#B98A33', strokeWidth: "0.9" }));
+        if (!spill)
+            parts.push(react_1.default.createElement("ellipse", { key: "top", cx: cx, cy: Y(fillTo), rx: tw, ry: Math.min(1.6, ry * 0.6), fill: stuff === 'water' ? k.waterTop : k.sandTop, stroke: stuff === 'water' ? k.waterEdge : k.sandEdge, strokeWidth: "0.9" }));
         if (stuff === 'sand')
             for (let gy = 3; gy < fillTo - 1.5; gy += 4.5) {
                 const half = at(gy) - 2.5;
                 for (let gx = -half + ((gy / 4.5) % 2) * 2.2; gx <= half; gx += 4.4)
-                    parts.push(react_1.default.createElement("circle", { key: `g${gy}.${gx.toFixed(1)}`, cx: X(gx), cy: Y(gy), r: "0.75", fill: "#A87A2A" }));
+                    parts.push(react_1.default.createElement("circle", { key: `g${gy}.${gx.toFixed(1)}`, cx: X(gx), cy: Y(gy), r: "0.75", fill: k.grain }));
             }
     }
     else if (fillTo > 0 && stuff === 'blocks') {
-        const s = 9;
+        const s = 13;
         const rows = Math.max(1, Math.round(fillTo / s));
         const step = fillTo / rows;
         for (let r = 0; r < rows; r++) {
@@ -94099,13 +94246,13 @@ function oj1Container(name, p, stuff, top, spill, cx, by, e, key) {
             const n = Math.max(1, Math.floor((2 * half) / s));
             const left = cx - (n * s) / 2;
             for (let i = 0; i < n; i++)
-                parts.push(react_1.default.createElement("rect", { key: `b${r}.${i}`, x: left + i * s + 0.4, y: Y(y0 + step) + 0.4, width: s - 0.8, height: step - 0.8, rx: "1", fill: k.blocks[(r + i) % 4], stroke: e, strokeWidth: "0.7" }));
+                parts.push(react_1.default.createElement("rect", { key: `b${r}.${i}`, x: left + i * s + 0.4, y: Y(y0 + step) + 0.4, width: s - 0.8, height: step - 0.8, rx: "1.4", fill: k.blocks[(r + i) % 4], stroke: e, strokeWidth: "0.7" }));
         }
     }
     else if (fillTo > 0 && stuff === 'apples') {
-        const d = 8;
-        const rows = Math.max(1, Math.round(fillTo / d));
+        const rows = Math.max(1, Math.floor(fillTo / 8 + 1e-6));
         const step = fillTo / rows;
+        const d = Math.min(8, step);
         for (let r = 0; r < rows; r++) {
             const y0 = r * step;
             const half = Math.min(at(y0), at(y0 + step)) - 1;
@@ -94113,98 +94260,129 @@ function oj1Container(name, p, stuff, top, spill, cx, by, e, key) {
             const left = cx - (n * d) / 2 + d / 2;
             for (let i = 0; i < n; i++) {
                 const ax = left + i * d;
-                const ay = Y(y0 + step / 2);
+                const ay = Y(y0 + d / 2);
                 parts.push(react_1.default.createElement("g", { key: `a${r}.${i}` },
                     react_1.default.createElement("circle", { cx: ax, cy: ay, r: d / 2 - 0.4, fill: k.apple, stroke: e, strokeWidth: "0.7" }),
                     react_1.default.createElement("path", { d: `M${ax} ${ay - d / 2 + 0.6} l0.6 -1.6`, stroke: e, strokeWidth: "0.8" })));
             }
         }
     }
-    const color = k[name] || k.cup;
-    const edged = (fk, d, c, sw) => react_1.default.createElement("g", { key: fk },
-        react_1.default.createElement("path", { d: d, fill: "none", stroke: e, strokeWidth: sw + 1.6, strokeLinecap: "round" }),
-        react_1.default.createElement("path", { d: d, fill: "none", stroke: c, strokeWidth: sw, strokeLinecap: "round" }));
+    const color = k[p.color] || k[name] || k.cup;
+    const edged = (fk, d, c, sw, fill = 'none') => react_1.default.createElement("g", { key: fk },
+        react_1.default.createElement("path", { d: d, fill: "none", stroke: e, strokeWidth: sw + 1.6, strokeLinecap: "round", strokeLinejoin: "round" }),
+        react_1.default.createElement("path", { d: d, fill: fill, stroke: c, strokeWidth: sw, strokeLinecap: "round", strokeLinejoin: "round" }));
     const feature = [];
-    if (name === 'cup')
-        feature.push(edged('f', `M${X(rt - 0.6)} ${Y(h * 0.8)} q8 1 7 9 q-1 7 -8.6 6`, color, 2.6));
-    if (name === 'pot') {
+    if (look === 'cup')
+        feature.push(edged('f', `M${X(rt - 0.6 - (rt - rb) * 0.2)} ${Y(h * 0.8)} q8 1 7 ${Math.min(9, h * 0.3)} q-1 ${Math.min(7, h * 0.25)} -8.6 ${Math.min(6, h * 0.22)}`, color, 2.6));
+    if (look === 'pot') {
         feature.push(edged('f1', `M${X(-rt)} ${Y(h * 0.78)} h-5 v-3.4 h5`, color, 2.2));
         feature.push(edged('f2', `M${X(rt)} ${Y(h * 0.78)} h5 v-3.4 h-5`, color, 2.2));
     }
-    if (name === 'bucket')
+    if (look === 'bucket')
         feature.push(edged('f', `M${X(-rt)} ${Y(h)} Q${cx} ${Y(h + rt * 0.9)} ${X(rt)} ${Y(h)}`, color, 1.8));
-    if (name === 'basket')
+    if (look === 'basket')
         feature.push(edged('f', `M${X(-rt + 3)} ${Y(h)} Q${cx} ${Y(h + rt * 0.95)} ${X(rt - 3)} ${Y(h)}`, color, 2.6));
-    if (name === 'bathtub')
-        feature.push(react_1.default.createElement("g", { key: "f" },
-            react_1.default.createElement("circle", { cx: X(-rb + 5), cy: Y(-2), r: "2.2", fill: color, stroke: e, strokeWidth: "0.8" }),
-            react_1.default.createElement("circle", { cx: X(rb - 5), cy: Y(-2), r: "2.2", fill: color, stroke: e, strokeWidth: "0.8" })));
-    if (name === 'box') {
+    if (look === 'box') {
         feature.push(edged('f1', `M${X(-rt)} ${Y(h)} l-7 -6`, k.boxDark, 2.4));
         feature.push(edged('f2', `M${X(rt)} ${Y(h)} l7 -6`, k.boxDark, 2.4));
     }
-    const spillParts = spill ? react_1.default.createElement("g", { "data-oj1-spill": "" },
-        react_1.default.createElement("path", { d: `M${X(-rt - 1)} ${Y(h)} Q${cx} ${Y(h + 9)} ${X(rt + 1)} ${Y(h)} Z`, fill: k.water, stroke: e, strokeWidth: "0.9" }),
-        edged('s1', `M${X(-rt - 1)} ${Y(h)} Q${X(-rt - 4.5)} ${Y(h * 0.6)} ${X(-rb - 4)} ${Y(1)}`, k.water, 2.6),
-        edged('s2', `M${X(rt + 1)} ${Y(h)} Q${X(rt + 4.5)} ${Y(h * 0.6)} ${X(rb + 4)} ${Y(1)}`, k.water, 2.6),
-        react_1.default.createElement("circle", { cx: X(-rt - 6), cy: Y(h * 0.75), r: "1.4", fill: k.water, stroke: e, strokeWidth: "0.8" }),
-        react_1.default.createElement("circle", { cx: X(rt + 6), cy: Y(h * 0.5), r: "1.4", fill: k.water, stroke: e, strokeWidth: "0.8" }),
-        react_1.default.createElement("ellipse", { cx: cx, cy: Y(-1.2), rx: rb + 12, ry: "3", fill: k.water, stroke: e, strokeWidth: "0.8" })) : null;
+    if (look === 'jar')
+        feature.push(edged('f', `M${X(-rt)} ${Y(h - Math.min(5, h * 0.2))} A${rt} ${ry} 0 0 0 ${X(rt)} ${Y(h - Math.min(5, h * 0.2))}`, color, 1.4));
+    if (look === 'vase')
+        feature.push(edged('f', `M${X(-at(h * 0.8))} ${Y(h * 0.8)} A${at(h * 0.8)} ${ry} 0 0 0 ${X(at(h * 0.8))} ${Y(h * 0.8)}`, color, 1.4));
+    let spillUnder = null;
+    let spillOver = null;
+    if (spill) {
+        const falls = (rt - rb) / h > 0.12;
+        const end = Math.max(6, h * 0.32);
+        const inner = (y) => (falls ? rt + 1.9 : at(y) + 1.9);
+        const thick = (y) => 2.2 + 1.8 * ((y - end) / (h - end));
+        const down = [];
+        for (let i = 0; i <= 8; i++) {
+            const y = h - ((h - end) * i) / 8;
+            down.push([inner(y) + thick(y), y]);
+        }
+        const outerPath = `M${X(rt - 1)} ${Y(h + 3.2)} Q${X(rt + 2.4)} ${Y(h + 2.6)} ${X(down[0][0])} ${Y(down[0][1] - 0.6)} ${down.slice(1).map(([x, y]) => `L${X(x)} ${Y(y)}`).join(' ')}`;
+        const sheet = `M${X(-rt + 0.6)} ${Y(h)} Q${X(-rt * 0.2)} ${Y(h + 5.6)} ${X(rt - 1)} ${Y(h + 3.2)} Q${X(rt + 2.4)} ${Y(h + 2.6)} ${X(down[0][0])} ${Y(down[0][1] - 0.6)} ${down.slice(1).map(([x, y]) => `L${X(x)} ${Y(y)}`).join(' ')} Q${X(inner(end) + thick(end) / 2)} ${Y(end - 1.6)} ${X(inner(end))} ${Y(end)} ${Array.from({ length: 9 }, (_, i) => { const y = end + ((h - end) * i) / 8; return `L${X(inner(y))} ${Y(y)}`; }).join(' ')} L${X(rt - 0.6)} ${Y(h)} Z`;
+        const dx = inner(end) + thick(end) / 2;
+        const pools = [[dx + 2.5, -0.8, 7.5, 2.3], [dx + 9.5, -0.5, 4.8, 1.7], [dx - 3.5, -1.1, 4.2, 1.9]];
+        spillUnder = react_1.default.createElement("g", { key: "pool", "data-oj1-puddle": "" },
+            pools.map(([px, py, rx, ryy], i) => react_1.default.createElement("ellipse", { key: `pe${i}`, cx: X(px), cy: Y(py), rx: rx, ry: ryy, fill: k.water, stroke: k.waterEdge, strokeWidth: "1.1" })),
+            pools.map(([px, py, rx, ryy], i) => react_1.default.createElement("ellipse", { key: `pf${i}`, cx: X(px), cy: Y(py), rx: rx - 0.55, ry: Math.max(0.5, ryy - 0.55), fill: k.water })));
+        spillOver = react_1.default.createElement("g", { key: "spill", "data-oj1-spill": "" },
+            react_1.default.createElement("path", { d: sheet, fill: k.water }),
+            react_1.default.createElement("path", { d: outerPath, fill: "none", stroke: e, strokeWidth: "1", strokeLinecap: "round", strokeLinejoin: "round" }),
+            react_1.default.createElement("path", { d: `M${X(-rt + 0.6)} ${Y(h)} Q${X(-rt * 0.2)} ${Y(h + 5.6)} ${X(rt - 1)} ${Y(h + 3.2)}`, fill: "none", stroke: k.waterEdge, strokeWidth: "0.9", strokeLinecap: "round" }),
+            [[dx, end * 0.56, 1.7], [dx + 0.6, end * 0.2 + 0.5, 1.15]].map(([px, py, r], i) => react_1.default.createElement("circle", { key: `d${i}`, cx: X(px), cy: Y(py), r: r, fill: k.water, stroke: k.waterEdge, strokeWidth: "0.8" })));
+    }
+    const rim = look === 'box' ? `M${X(-rt)} ${Y(h)} L${X(-rt + 5)} ${Y(h + 4)} L${X(rt - 5)} ${Y(h + 4)} L${X(rt)} ${Y(h)}`
+        : spill ? `M${X(-rt)} ${Y(h)} A${rt} ${ry} 0 0 0 ${X(rt)} ${Y(h)}` : `M${X(-rt)} ${Y(h)} A${rt} ${ry} 0 0 0 ${X(rt)} ${Y(h)} A${rt} ${ry} 0 0 0 ${X(-rt)} ${Y(h)}`;
     return react_1.default.createElement("g", { key: key, "data-oj1-pot": name },
-        spill ? react_1.default.createElement("ellipse", { cx: cx, cy: Y(-1.2), rx: rb + 12, ry: "3", fill: k.water }) : null,
-        react_1.default.createElement("path", { d: wall, fill: k.wall, opacity: "0.85" }),
-        react_1.default.createElement("path", { d: wall, fill: color, opacity: "0.14" }),
+        spillUnder,
+        react_1.default.createElement("path", { d: wall, fill: k.inside }),
         parts,
-        react_1.default.createElement("path", { d: wall, fill: "none", stroke: e, strokeWidth: w, strokeLinejoin: "round" }),
-        name === 'box' ? react_1.default.createElement("path", { d: `M${X(-rt)} ${Y(h)} L${X(-rt + 5)} ${Y(h + 4)} L${X(rt - 5)} ${Y(h + 4)} L${X(rt)} ${Y(h)}`, fill: "none", stroke: e, strokeWidth: w, strokeLinejoin: "round" }) : react_1.default.createElement("ellipse", { cx: cx, cy: Y(h), rx: rt, ry: ry, fill: "none", stroke: e, strokeWidth: w }),
+        edged('wall', wall, color, 1.8),
+        edged('rim', rim, color, 1.8),
         feature,
-        spillParts);
+        spillOver);
 }
 function OJ1Fill({ show = [], size = 110, tile = false, paper = false }) {
     const dk = C.mode === 'dark';
     const e = tile && dk && !paper ? OJ1_RIM : OJ1_INK;
     const items = show.map((t) => { const [pot, level] = String(t).split('-'); return { pot, level }; }).filter((x) => OJ1_SHAPES3[x.pot]);
-    const cellW = Math.max(...items.map((x) => 2 * Math.max(OJ1_SHAPES3[x.pot].rb, OJ1_SHAPES3[x.pot].rt) + 16), 40);
-    const cellH = Math.max(...items.map((x) => OJ1_SHAPES3[x.pot].h + Math.max(OJ1_SHAPES3[x.pot].rt * 0.95, 8) + 8), 40);
-    const top = { full: 1, empty: 0, half: 0.5 };
+    const cellW = Math.max(...items.map((x) => 2 * (Math.max(OJ1_SHAPES3[x.pot].rb, OJ1_SHAPES3[x.pot].rt) + oj1Side(x.pot, OJ1_SHAPES3[x.pot]))), 30);
+    const head = Math.max(...items.map((x) => oj1Head(x.pot, OJ1_SHAPES3[x.pot])), 4);
+    const tall = Math.max(...items.map((x) => OJ1_SHAPES3[x.pot].h), 10);
+    const cellH = head + tall + 3;
     const label = show.map((t) => describeChoice(`fill:${t}`)).join(', ');
-    return (react_1.default.createElement("svg", { viewBox: `0 0 ${cellW * items.length} ${cellH}`, width: Math.round(size * (cellW * items.length) / cellH), height: size, role: "img", "aria-label": label, "data-fill": show.join(' '), style: { display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto', overflow: 'visible' } }, items.map((x, i) => oj1Container(x.pot, OJ1_SHAPES3[x.pot], OJ1_STUFF3[x.pot], top[x.level] ?? 0, false, cellW * i + cellW / 2, cellH - 5, e, `p${i}`))));
+    return (react_1.default.createElement("svg", { viewBox: `0 0 ${cellW * items.length} ${cellH}`, width: Math.round(size * (cellW * items.length) / cellH), height: size, role: "img", "aria-label": label, "data-fill": show.join(' '), style: { display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto', overflow: 'visible' } }, items.map((x, i) => oj1Container(x.pot, OJ1_SHAPES3[x.pot], OJ1_STUFF3[x.pot], oj1DrawnLevel('fill', x.pot, x.level), false, cellW * i + cellW / 2, head + tall, e, `p${i}`))));
 }
-const oj1Frame = (pots) => {
-    const ps = pots.filter((n) => OJ1_POTS[n]).map((n) => OJ1_POTS[n]);
-    const w = Math.max(...ps.map((p) => 2 * Math.max(p.rb, p.rt) + 30));
-    const up = Math.max(...ps.map((p, i) => p.h + (pots.filter((n) => OJ1_POTS[n])[i] === 'bucket' ? p.rt * 0.95 : 0) + 10));
-    return { w, h: up + 6, by: up + 1 };
+const oj1Frame = (tokens) => {
+    const items = tokens.map((t) => { const m = /^(?:hold:)?([a-z]+)(?:-([a-z]+))?$/.exec(String(t)); return m && OJ1_POTS[m[1]] ? { name: m[1], p: OJ1_POTS[m[1]], spill: m[2] === 'spill' } : null; }).filter(Boolean);
+    const anySpill = items.some((x) => x.spill);
+    const w = Math.max(...items.map((x) => 2 * (Math.max(x.p.rb, x.p.rt) + oj1Side(x.name, x.p, anySpill))), 20);
+    const up = Math.max(...items.map((x) => x.p.h + oj1Head(x.name, x.p, anySpill)), 10);
+    return { w, h: up + 3, by: up };
 };
-const OJ1_TOP4 = { empty: 0, full: 1 };
 function OJ1Hold({ show = null, pour = null, sizeBy = null, size = 110, tile = false, paper = false }) {
     const dk = C.mode === 'dark';
     const e = tile && dk && !paper ? OJ1_RIM : OJ1_INK;
-    const level = (pot, lv) => (lv === 'half' ? oj1LevelAt(pot, 0.5) : lv === 'spill' ? 1 : OJ1_TOP4[lv] ?? 0);
     if (Array.isArray(pour)) {
         const [a, b] = pour;
-        const after = oj1Pour(a, b);
-        if (!OJ1_POTS[a] || !OJ1_POTS[b] || !after)
+        if (!OJ1_POTS[a] || !OJ1_POTS[b])
             return null;
-        const F = oj1Frame([a, b]);
-        const gap = 16;
+        const after = oj1Pour(a, b);
+        if (!after)
+            return null;
+        const pa = OJ1_POTS[a];
+        const pb = OJ1_POTS[b];
+        const F = oj1Frame([a, `${b}-${after}`]);
+        const gap = 14;
         const W = F.w * 2 + gap;
         const ax = F.w / 2;
         const bx = F.w + gap + F.w / 2;
-        const ta = F.by - OJ1_POTS[a].h - 3;
-        const tb = F.by - OJ1_POTS[b].h - 6;
-        const peak = Math.min(ta, tb) - 10;
-        const y0 = Math.min(0, peak - 8);
+        const S = [ax + pa.rt * 0.35, F.by - pa.h - oj1RimRy(pa) - 2.5];
+        const handle = oj1Look(b, pb) === 'bucket';
+        const E = [bx - (handle ? pb.rt + 2.5 : pb.rt * 0.35), F.by - pb.h - (handle ? 1.5 : oj1RimRy(pb) + 3 + (after === 'spill' ? 4 : 0))];
+        const Q = [(S[0] + E[0]) / 2, Math.min(S[1], E[1]) - 16];
+        const peak = 0.25 * S[1] + 0.5 * Q[1] + 0.25 * E[1];
+        const y0 = Math.min(0, peak - 4);
+        const tx = E[0] - Q[0];
+        const ty = E[1] - Q[1];
+        const tl = Math.hypot(tx, ty) || 1;
+        const ux = tx / tl;
+        const uy = ty / tl;
+        const head = (ang) => `M${E[0]} ${E[1]} l${(-ux * Math.cos(ang) + uy * Math.sin(ang)) * 6.5} ${(-uy * Math.cos(ang) - ux * Math.sin(ang)) * 6.5}`;
         return (react_1.default.createElement("svg", { viewBox: `0 ${y0} ${W} ${F.h - y0}`, width: Math.round(size * (W / (F.h - y0))), height: size, role: "img", "aria-label": oj1Words({ pour }), "data-pour": `${a}.${b}`, "data-pour-after": after, style: { display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto', overflow: 'visible' } },
-            oj1Container(a, OJ1_POTS[a], 'water', 1, false, ax, F.by, e, 'a'),
-            react_1.default.createElement("path", { d: `M${ax + 3} ${ta} Q${(ax + bx) / 2} ${peak - 10} ${bx - 3} ${tb}`, fill: "none", stroke: e, strokeWidth: "2", strokeLinecap: "round" }),
-            react_1.default.createElement("path", { d: `M${bx - 3} ${tb} l-6.5 -3.2 M${bx - 3} ${tb} l-1.2 -7`, fill: "none", stroke: e, strokeWidth: "2", strokeLinecap: "round" }),
-            oj1Container(b, OJ1_POTS[b], 'water', level(b, after), after === 'spill', bx, F.by, e, 'b')));
+            oj1Container(a, pa, 'water', oj1DrawnLevel('hold', a, 'empty'), false, ax, F.by, e, 'a'),
+            react_1.default.createElement("path", { d: `M${S[0]} ${S[1]} Q${Q[0]} ${Q[1]} ${E[0]} ${E[1]}`, fill: "none", stroke: e, strokeWidth: "2", strokeLinecap: "round" }),
+            react_1.default.createElement("path", { d: `${head(0.5)} ${head(-0.5)}`, fill: "none", stroke: e, strokeWidth: "2", strokeLinecap: "round" }),
+            oj1Container(b, pb, 'water', oj1DrawnLevel('hold', b, after), after === 'spill', bx, F.by, e, 'b')));
     }
     const items = (show || []).map((t) => { const [pot, lv] = String(t).split('-'); return { pot, lv }; }).filter((x) => OJ1_POTS[x.pot]);
-    const F = oj1Frame(sizeBy && sizeBy.length ? sizeBy : items.map((x) => x.pot));
+    const F = oj1Frame(sizeBy && sizeBy.length ? sizeBy : (show || []));
     const label = (show || []).map((t) => describeChoice(`hold:${t}`)).join(', ');
-    return (react_1.default.createElement("svg", { viewBox: `0 0 ${F.w * items.length} ${F.h}`, width: Math.round(size * (F.w * items.length) / F.h), height: size, role: "img", "aria-label": label, "data-hold": (show || []).join(' '), style: { display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto', overflow: 'visible' } }, items.map((x, i) => oj1Container(x.pot, OJ1_POTS[x.pot], 'water', level(x.pot, x.lv), x.lv === 'spill', F.w * i + F.w / 2, F.by, e, `p${i}`))));
+    return (react_1.default.createElement("svg", { viewBox: `0 0 ${F.w * items.length} ${F.h}`, width: Math.round(size * (F.w * items.length) / F.h), height: size, role: "img", "aria-label": label, "data-hold": (show || []).join(' '), style: { display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto', overflow: 'visible' } }, items.map((x, i) => oj1Container(x.pot, OJ1_POTS[x.pot], 'water', oj1DrawnLevel('hold', x.pot, x.lv), x.lv === 'spill', F.w * i + F.w / 2, F.by, e, `p${i}`))));
 }
 function OE2_SpotGroup({ thing, at = [], box = null, size = 40 }) {
     const gap = Math.round(size * 0.2);
@@ -109297,7 +109475,8 @@ function EduSphereScreens() {
         const shownVisual = q.visual && dotFrame && q.visual.kind === 'pattern' && q.visual.size ? { ...q.visual, frame: dotFrame, snap: true } : q.visual;
         const printTiles = q.type === 'choice' && Array.isArray(q.choices) && q.choices.some((c) => /^icon:/.test(String(c)) && !!DRAWN_WORDS[String(c).slice(5)]);
         const partsDrawnApart = !!q && (!!q.partsApart || (q.choices || []).filter((x) => /^parts:\d+-\d+$/.test(String(x))).every((x) => String(x).slice(6).split('-').reduce((s, v) => s + Number(v), 0) <= 5));
-        const choiceFace = (c, k = 1, paper = false) => (/^look:/.test(c) ? react_1.default.createElement(LookGroup, { token: c, k: k, tile: !paper }) : /^sticks:[a-z0-9-]+$/.test(c) ? react_1.default.createElement(OF1_Sticks, { show: c.slice(7), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^where:[a-z.-]+$/.test(c) ? react_1.default.createElement(WhereScene, { show: c.slice(6), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^fill:[a-z]+-[a-z]+$/.test(c) ? react_1.default.createElement(OJ1Fill, { show: [c.slice(5)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^hold:[a-z]+-[a-z]+$/.test(c) ? react_1.default.createElement(OJ1Hold, { show: [c.slice(5)], sizeBy: (q && Array.isArray(q.choices) ? q.choices : []).map((x) => (oj1HoldOf(x) || {}).pot).filter(Boolean), size: Math.round(84 * k), tile: !paper, paper: paper }) : /^row:[a-z.]+$/.test(c) ? react_1.default.createElement(OI1Row, { items: c.slice(4).split('.'), size: Math.round((c.split('.').length > 4 ? 42 : 52) * (paper ? 1 : k)), tile: !paper, label: true }) : /^fingers:\d+$/.test(c) ? react_1.default.createElement(OE3Fingers, { count: Number(c.split(':')[1]), size: Math.round(84 * k), tile: !paper }) : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? react_1.default.createElement(OE3Things, { count: Number(c.split('-')[1]), name: c.slice(7).split('-')[0], cell: Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k), tile: !paper }) : /^dots:(\d+)$/.test(c) ? react_1.default.createElement(DotGroup, { count: Number(c.split(':')[1]), size: Math.round(28 * k), frame: dotFrame || 5, snap: dotFrame > 0, tile: !paper, paper: paper }) : /^parts:\d+-\d+$/.test(c) ? react_1.default.createElement(PartsGroup, { a: Number(c.slice(6).split('-')[0]), b: Number(c.slice(6).split('-')[1]), apart: partsDrawnApart, size: Math.round(28 * k), tile: !paper, paper: paper }) : /^shape:/.test(c) ? react_1.default.createElement(ShapePic, { name: c.split(':')[1], color: paper ? B.green : undefined, size: Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k) }) : /^tens:(\d+)$/.test(c) ? react_1.default.createElement(TensGroup, { count: Number(c.split(':')[1]), size: Math.round(14 * k), paper: paper }) : /^bar:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), size: Math.round(18 * k), tile: !paper }) : /^tower:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), vertical: true, size: Math.round(14 * k), tile: !paper }) : /^solid:/.test(c) ? react_1.default.createElement(SolidPic, { name: c.slice(6).split('#')[0], color: paper ? B.green : undefined, size: Math.round(64 * k), tile: !paper }) : /^shares:/.test(c) ? react_1.default.createElement(SharesPic, { shape: c.split(':')[1], cut: c.split(':')[2], shaded: Number(c.split(':')[3] || 0), size: Math.round(72 * k) }) : /^dice:/.test(c) ? react_1.default.createElement(DicePic, { pips: Number(c.split(':')[1].split('#')[0]), size: Math.round(64 * k) }) : /^pic:/.test(c) ? react_1.default.createElement("span", { style: { display: 'flex', justifyContent: 'center' } },
+        const holdPair = !!q && q.type === 'choice' && Array.isArray(q.choices) && q.choices.length === 2 && q.choices.every((c) => /^hold:[a-z]+-[a-z]+$/.test(String(c)));
+        const choiceFace = (c, k = 1, paper = false) => (/^look:/.test(c) ? react_1.default.createElement(LookGroup, { token: c, k: k, tile: !paper }) : /^sticks:[a-z0-9-]+$/.test(c) ? react_1.default.createElement(OF1_Sticks, { show: c.slice(7), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^where:[a-z.-]+$/.test(c) ? react_1.default.createElement(WhereScene, { show: c.slice(6), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^fill:[a-z]+-[a-z]+$/.test(c) ? react_1.default.createElement(OJ1Fill, { show: [c.slice(5)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^hold:[a-z]+-[a-z]+$/.test(c) ? react_1.default.createElement(OJ1Hold, { show: [c.slice(5)], sizeBy: (q && Array.isArray(q.choices) ? q.choices : []).filter((x) => oj1HoldOf(x)), size: Math.round((holdPair && !paper ? 112 : 84) * k), tile: !paper, paper: paper }) : /^row:[a-z.]+$/.test(c) ? react_1.default.createElement(OI1Row, { items: c.slice(4).split('.'), size: Math.round((c.split('.').length > 4 ? 42 : 52) * (paper ? 1 : k)), tile: !paper, label: true }) : /^fingers:\d+$/.test(c) ? react_1.default.createElement(OE3Fingers, { count: Number(c.split(':')[1]), size: Math.round(84 * k), tile: !paper }) : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? react_1.default.createElement(OE3Things, { count: Number(c.split('-')[1]), name: c.slice(7).split('-')[0], cell: Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k), tile: !paper }) : /^dots:(\d+)$/.test(c) ? react_1.default.createElement(DotGroup, { count: Number(c.split(':')[1]), size: Math.round(28 * k), frame: dotFrame || 5, snap: dotFrame > 0, tile: !paper, paper: paper }) : /^parts:\d+-\d+$/.test(c) ? react_1.default.createElement(PartsGroup, { a: Number(c.slice(6).split('-')[0]), b: Number(c.slice(6).split('-')[1]), apart: partsDrawnApart, size: Math.round(28 * k), tile: !paper, paper: paper }) : /^shape:/.test(c) ? react_1.default.createElement(ShapePic, { name: c.split(':')[1], color: paper ? B.green : undefined, size: Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k) }) : /^tens:(\d+)$/.test(c) ? react_1.default.createElement(TensGroup, { count: Number(c.split(':')[1]), size: Math.round(14 * k), paper: paper }) : /^bar:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), size: Math.round(18 * k), tile: !paper }) : /^tower:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), vertical: true, size: Math.round(14 * k), tile: !paper }) : /^solid:/.test(c) ? react_1.default.createElement(SolidPic, { name: c.slice(6).split('#')[0], color: paper ? B.green : undefined, size: Math.round(64 * k), tile: !paper }) : /^shares:/.test(c) ? react_1.default.createElement(SharesPic, { shape: c.split(':')[1], cut: c.split(':')[2], shaded: Number(c.split(':')[3] || 0), size: Math.round(72 * k) }) : /^dice:/.test(c) ? react_1.default.createElement(DicePic, { pips: Number(c.split(':')[1].split('#')[0]), size: Math.round(64 * k) }) : /^pic:/.test(c) ? react_1.default.createElement("span", { style: { display: 'flex', justifyContent: 'center' } },
             react_1.default.createElement(StudentPicture, { name: c.slice(4).split('#')[0], size: Math.round(72 * k), tile: !paper })) : /^art:/.test(c) ? react_1.default.createElement("span", { style: { display: 'flex', justifyContent: 'center' } },
             react_1.default.createElement(ColorThumb, { picture: c.slice(4).split('#')[0], size: Math.round(84 * k), thing: true })) : /^icon:drawing~/.test(c) || (printTiles && /^icon:/.test(c)) ? react_1.default.createElement(IconPic, { name: c.slice(5), size: Math.round(84 * k), grow: printTiles ? PRINT_TILE_GROW[c.slice(5)] || null : null, tile: !paper }) : /^icon:/.test(c) ? react_1.default.createElement(IconPic, { name: c.slice(5), size: Math.round(64 * k), tile: !paper, grow: q.visual && q.visual.kind === 'copy' ? OI1_ICON_GROW[c.slice(5)] || null : null }) : /^face:/.test(c) ? react_1.default.createElement(FeelingFace, { feeling: c.slice(5).split('#')[0], size: Math.round(84 * k) }) : /^swatch:/.test(c) ? react_1.default.createElement(Swatch, { colour: c.slice(7), size: Math.round(64 * k), tile: !paper }) : /^item:/.test(c) ? react_1.default.createElement(Item, { spec: c.slice(5), size: Math.round(64 * k), tile: !paper }) : /^clock:/.test(c) ? react_1.default.createElement(ClockPic, { hour: Number(c.split(':')[1]), minute: Number(c.split(':')[2]), size: Math.round(80 * k), paper: paper }) : /^digital:/.test(c) ? react_1.default.createElement(DigitalPic, { hour: Number(c.split(':')[1]), minute: Number(c.split(':')[2]), size: Math.round(96 * k), tile: !paper }) : /^array:/.test(c) ? react_1.default.createElement(ArrayPic, { rows: Number(c.slice(6).split('x')[0]), cols: Number(c.slice(6).split('x')[1]), size: Math.round(12 * k), paper: paper }) : /^print:/.test(c) ? react_1.default.createElement(PrintWords, { text: c.slice(6), size: Math.round(22 * k), paper: paper }) : sentenceWritings(q.choices) ? react_1.default.createElement(FitText, { size: Math.round(26 * k), min: 14, style: { fontWeight: 700 } }, c) : /^[A-Za-z]$/.test(c) && loneLetterAmongPictures(q.choices) ? react_1.default.createElement("span", { "data-tile-letter": "", style: { display: 'block', fontSize: Math.round(LETTER_TILE * k), fontWeight: 700, lineHeight: 1.1 } }, c) : c);
         const pickedNow = checked ? (readAloud ? [...wrongPicks, ...(wasCorrect ? [] : [String(given)])] : (wasCorrect ? [] : [String(given)])) : [];
@@ -109358,7 +109537,7 @@ function EduSphereScreens() {
                                         first.focus({ preventScroll: true });
                                 });
                         } })) : q.type === 'choice' ? (react_1.default.createElement(PrintGroupIf, { on: q.choices.filter((c) => /^print:/.test(String(c))).length >= 2 || sentenceWritings(q.choices) },
-                        react_1.default.createElement("div", { style: { display: 'grid', gap: shortPhone() ? 8 : 10, alignItems: q.choices.every((c) => /^tower:\d+$/.test(c)) ? 'end' : undefined, gridTemplateColumns: q.corners ? 'repeat(2, minmax(0, 1fr))' : q.choices.every((c) => /^tower:\d+$/.test(c)) ? `repeat(${q.choices.length}, 1fr)` : q.choices.length === 4 && lettersInBothSizes(q.choices) ? `repeat(${typeof window !== 'undefined' && window.innerWidth < 700 ? 2 : 4}, minmax(0, 1fr))` : q.choices.every((c) => /^(\d+|[A-Za-z]|[.?!])$/.test(c)) ? `repeat(auto-fit, minmax(${Math.max(70, Math.max(...q.choices.map((c) => c.length)) * 15 + 24)}px, 1fr))` : grownCard && grownCard.sounds ? 'repeat(auto-fit, minmax(70px, 1fr))' : '1fr', ...(q.corners ? { maxWidth: 360, margin: '0 auto' } : q.choices.every((c) => ONE_PICTURE_CHOICE.test(String(c)) || /^(?:dots:\d+$|parts:\d+-\d+$|things:)/.test(String(c)) || /^print:/.test(String(c))) || loneLetterAmongPictures(q.choices) ? { maxWidth: PICTURE_COLUMN, margin: '0 auto' } : null) } }, q.choices.map((c) => {
+                        react_1.default.createElement("div", { style: { display: 'grid', gap: shortPhone() ? 8 : 10, alignItems: q.choices.every((c) => /^tower:\d+$/.test(c)) ? 'end' : undefined, gridTemplateColumns: q.corners || holdPair ? 'repeat(2, minmax(0, 1fr))' : q.choices.every((c) => /^tower:\d+$/.test(c)) ? `repeat(${q.choices.length}, 1fr)` : q.choices.length === 4 && lettersInBothSizes(q.choices) ? `repeat(${typeof window !== 'undefined' && window.innerWidth < 700 ? 2 : 4}, minmax(0, 1fr))` : q.choices.every((c) => /^(\d+|[A-Za-z]|[.?!])$/.test(c)) ? `repeat(auto-fit, minmax(${Math.max(70, Math.max(...q.choices.map((c) => c.length)) * 15 + 24)}px, 1fr))` : grownCard && grownCard.sounds ? 'repeat(auto-fit, minmax(70px, 1fr))' : '1fr', ...(q.corners ? { maxWidth: 360, margin: '0 auto' } : q.choices.every((c) => ONE_PICTURE_CHOICE.test(String(c)) || /^(?:dots:\d+$|parts:\d+-\d+$|things:)/.test(String(c)) || /^print:/.test(String(c))) || loneLetterAmongPictures(q.choices) ? { maxWidth: PICTURE_COLUMN, margin: '0 auto' } : null) } }, q.choices.map((c) => {
                             const picked = given === c;
                             let bg = C.surface;
                             let border = C.line;
@@ -109391,7 +109570,7 @@ function EduSphereScreens() {
                                             speak(c, q.voices ? { voices: q.voices } : {});
                                     }
                                     setGiven(c);
-                                } }, style: { opacity: ruledOut && !checked ? (C.mode === 'dark' ? 0.72 : 0.5) : 1, fontFamily: FONT, fontSize: choiceFont(q.choices), textAlign: 'center', textWrap: 'balance', padding: `${shortPictures ? (itemAnswers ? 2 : 6) : 12}px ${wordsRoom ? 'calc(10px + var(--cue-room, 0px))' : '10px'} ${standIn ? 34 : shortPictures ? (itemAnswers ? 2 : 6) : 12}px 10px`, ...(standIn ? { position: 'relative' } : null), minWidth: 0, overflowWrap: /^-?[\d.,\/ ]+$/.test(c) ? 'normal' : 'anywhere', whiteSpace: /^-?[\d.,\/ ]+$/.test(c) ? 'nowrap' : 'normal', borderRadius: 10, background: bg, border: `2px solid ${border}`, color: C.ink, cursor: checked ? 'default' : 'pointer', minHeight: 48 } },
+                                } }, style: { opacity: ruledOut && !checked ? (C.mode === 'dark' ? 0.72 : 0.5) : 1, fontFamily: FONT, fontSize: choiceFont(q.choices), textAlign: 'center', textWrap: 'balance', padding: `${shortPictures ? (itemAnswers ? 2 : 6) : 12}px ${wordsRoom ? 'calc(10px + var(--cue-room, 0px))' : '10px'} ${standIn ? 34 : shortPictures ? (itemAnswers ? 2 : 6) : 12}px 10px`, ...(standIn ? { position: 'relative' } : null), minWidth: 0, overflowWrap: /^-?[\d.,\/ ]+$/.test(c) ? 'normal' : 'anywhere', whiteSpace: /^-?[\d.,\/ ]+$/.test(c) ? 'nowrap' : 'normal', borderRadius: 10, background: bg, border: `2px solid ${border}`, color: C.ink, cursor: checked ? 'default' : 'pointer', minHeight: 48, ...(holdPair ? { aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center' } : null) } },
                                 heard ? react_1.default.createElement(HeardChoice, { text: heard }) : cardNumber ? react_1.default.createElement("span", { "data-card-number": cardNumber, style: { fontSize: 28, fontWeight: 700 } }, cardNumber) : face,
                                 standIn && react_1.default.createElement(ReplaceNote, { pal: C, style: { right: 8, bottom: 5 } })));
                         })))) : q.type === 'writing' ? (react_1.default.createElement("div", null,

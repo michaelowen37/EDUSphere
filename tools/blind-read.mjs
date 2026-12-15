@@ -148,8 +148,8 @@ export function readOrders(qs) {
 // with three. Pass NY grew p4-fit-enough, one of the ten (its longer choice had answered it, 82.2 percent), and its round one lesson read
 // (Fable 5.2) judged what is left by design, its entry at the share measured again at the tool's defaults (62.8 to 63.4 by group).
 export const BY_DESIGN = {
-  'p3-full-which': { habit: 'sameChoice', share: 0.454, best: 'fill:bucket-full', why: 'Full and empty (pass OJ): one full container beside two that are not, so the full one is the lesson\'s word itself; tapping any full container is knowing it, and the bucket shows most often' },
-  'p3-full-empty': { habit: 'sameChoice', share: 0.454, best: 'fill:bucket-empty', why: 'Full and empty (pass OJ): one empty container beside two that are not, so the empty one is the lesson\'s word itself; tapping any empty container is knowing it, and the bucket shows most often' },
+  'p3-full-which': { habit: 'sameChoice', share: 0.454, why: 'Full and empty (pass OJ): one full container beside two that are not, so the full one is the lesson\'s word itself; tapping any full container is knowing it' },
+  'p3-full-empty': { habit: 'sameChoice', share: 0.454, why: 'Full and empty (pass OJ): one empty container beside two that are not, so the empty one is the lesson\'s word itself; tapping any empty container is knowing it' },
   'p3-talk-listen': { habit: 'sameChoice', share: 0.752, best: 'Listen', why: 'Listen, what the lesson teaches a child to do while a friend talks, answers two of its four questions and is never a wrong choice' },
   'p4-play-plan': { habit: 'sameChoice', share: 0.605, why: 'each of its five questions offers one of the lesson\'s ways to plan and play together beside one that is not, and no right answer is ever a wrong choice' },
   'p4-plan-together': { habit: 'sameChoice', share: 0.681, why: 'each of its three questions offers one of the lesson\'s kind things to do or say together beside one that is not, and no right answer is ever a wrong choice' },

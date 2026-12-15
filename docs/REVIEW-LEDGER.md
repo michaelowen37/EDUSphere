@@ -1648,7 +1648,7 @@ Reviewed to the full standard so far: 285 of 1650 items; first pass only (accura
 |  | `w-early-hat-on-my-head` | Your hat is on your head. Is your head in your hat? |
 |  | `w-early-upside-down-room` | You bend down and look between your knees. Everything looks upside down! Is the ceiling still above you? |
 |  | `w-early-line-turned-around` | You are last in the line. Then everyone turns around, and the line goes back the other way. Are you first now? |
-|  | `w-early-friend-copied-my-pattern` | You make a pattern. Red, red, blue. Your friend copies it just right. How does that feel? |
+|  | `w-early-friend-copied-my-pattern` | You make a pattern. Red, red, blue, red, red, blue. Your friend copies it just right. How does that feel? |
 |  | `w-early-copied-it-wrong` | You copy a pattern. Red, blue, red, blue. Yours comes out red, red, blue, blue. Is it a mistake, or a new pattern? |
 |  | `w-growing-left-it-at-home` | You finished your homework and then left it at home. What would help next time? |
 |  | `w-growing-blamed-the-wrong-friend` | You blamed a friend for something, and then found out they did not do it. What now? |

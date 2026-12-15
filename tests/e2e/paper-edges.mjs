@@ -130,7 +130,13 @@ const DEEP_GOLD = ((/const paperGold = \(\) => \(C\.mode === 'dark' \? '(#[0-9A-
 // that start the other way more within those seeds, and pre-K 4's say-it kind offers its AAB part in both its pairs (S4), so its banks
 // dealt three six-piece patterns fewer there (4,382 drawings planned on round one's tree, 4,379 on this one, listed by key); the which
 // kind's four rows put every row token in More Info's boxes by fewer questions (768 drawings, as before, in 471 sheets, not 477).
-const FLOORS = { drawings: 2739, kinds: 29, diagrams: 2773, diagramKinds: 31, guides: 2377, boxes: 768, sheets: 471, palette: 99, where: 220 };
+// Since pass OI's round two fixes (fix engineer FB) the drawings floor is 2,725 (from 2,739), the count read on the fixed tree (December
+// 15, 2026), the code's own count, with no kind gone (29) and the sheets as they were (471): pre-K 3's not-a-copy row now starts the other
+// way or changes its second piece, never its first (the Fable read's S1, round two: a child who read only how a row starts passed 68.5
+// percent of rounds), so its yes or no, not-a-copy and heard banks have fewer different questions (54, 36 and 36, from 72, 54 and 48) and
+// seeds 1 to 80 first show 14 drawings fewer on the paper, all pre-K 3's copy pictures, since no other change of this round changes what
+// a bank deals.
+const FLOORS = { drawings: 2725, kinds: 29, diagrams: 2773, diagramKinds: 31, guides: 2377, boxes: 768, sheets: 471, palette: 99, where: 220 };
 // A picture's fields that only place or size it (a pair's frame, a step's number, a lesson's caption) are no part of its drawing, and a
 // name's #2 only tells two of one picture apart.
 const LAYOUT = ['size', 'step', 'frame', 'snap', 'gap', 'grow', 'tight', 'align', 'caption', 'another'];

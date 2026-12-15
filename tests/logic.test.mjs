@@ -20679,10 +20679,11 @@ const moreRightProblems = (L) => { const r = {};
   // or better on its answer tile, the light theme's on the dark theme's light paper, where lesson and More Info pictures sit (p45 had
   // lightened them there too, the cactus to 2.93 and the hat's crown to 2.43); IconPic lightens only on a tile, and an answer's tile
   // asks for it; and the rain's deeper grey and blue on that paper read 3 to 1 or better (2.54 and 2.96 before).
-  // Since round five's code read, on a resting, a right (greenSoft) and a wrong (claySoft) tile.
+  // Since round five's code read, on a resting, a right (greenSoft) and a wrong (claySoft) tile. Since pass OI's round two fixes (fix
+  // engineer FB; round two's Opus read, its MUST FIX 1) an answer's icon also takes a copy question's grow (OI1_ICON_GROW), after its tile.
   { const pairs = [...ui.matchAll(/\{dk \? '(#[0-9A-Fa-f]{6})' : '(#[0-9A-Fa-f]{6})'\}/g)].map((m) => ({ dark: m[1], light: m[2] }));
     const tileLow = pairs.filter((p) => ['surface', 'greenSoft', 'claySoft'].some((k) => ratio(p.dark, tone(k)) < 3)); const paperLow = pairs.filter((p) => ratio(p.light, tone('paperBoard')) < 3);
-    const gated = /const dk = C\.mode === 'dark' && tile; const dkPaper = C\.mode === 'dark' && !tile;/.test(ui) && /\/\^icon:\/\.test\(c\) \? <IconPic name=\{c\.slice\(5\)\} size=\{Math\.round\(64 \* k\)\} tile=\{!paper\} \/>/.test(ui);
+    const gated = /const dk = C\.mode === 'dark' && tile; const dkPaper = C\.mode === 'dark' && !tile;/.test(ui) && /\/\^icon:\/\.test\(c\) \? <IconPic name=\{c\.slice\(5\)\} size=\{Math\.round\(64 \* k\)\} tile=\{!paper\} grow=\{q\.visual && q\.visual\.kind === 'copy' \? OI1_ICON_GROW\[c\.slice\(5\)\] \|\| null : null\} \/>/.test(ui);
     // Since pass ND (EARMARKS A89) the rain's deeper grey outline is the light theme's too, 3 to 1 or better on the light theme's resting,
     // right and wrong tiles as well as on the dark theme's paper, a dark tile keeping the grey; and a dark tile's drops a lighter blue, 3
     // to 1 or better on the dark theme's resting, right and wrong tiles.

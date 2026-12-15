@@ -22802,18 +22802,18 @@ function PREK3_MODULES() {
                     'Try it with a grown-up near. Copy their claps and stomps, and copy a pattern of big blocks, red, blue, red, blue.'],
                 keyIdea: 'A copy is the same pattern again: the same things, in the same order.',
                 example: { kind: 'copy', rows: [['red', 'blue', 'red', 'blue'], ['red', 'blue', 'red', 'blue']], caption: 'Red, blue, red, blue, and its copy under it.' },
-                pictures: [{ serial: 'P245', alt: 'Two small children at a low classroom table with their teacher, a boy with rust-red hair in a cowlick swirl and deep brown skin in a mustard-yellow sweater setting the last big soft block of a row of four, red, blue, red, blue, right under his teacher\'s row of four big soft blocks, red, blue, red, blue, and a girl with strawberry-blond hair in loose ringlets and fair skin in a teal pinafore watching beside him, and their teacher sitting with them, a woman with black hair in a long low bun and warm brown skin in a plum cardigan, all three smiling', step: 1 }],
+                pictures: [{ serial: 'P245', alt: 'Two small children at a low classroom table with their teacher, a boy with rust-red hair in a cowlick swirl and deep brown skin in a mustard-yellow sweater setting the last big soft block of a row of four, red, blue, red, blue, right under his teacher\'s row of four big soft blocks, red, blue, red, blue, and a girl with strawberry-blond hair in loose ringlets and fair skin in a teal pinafore watching beside him, and their teacher sitting with them, a woman with black hair in a big high puff and warm brown skin in a light-blue chambray shirt, all three smiling', step: 1 }],
                 script: [
-                    { say: 'Nigel and Vanya play a copy game with their teacher. Their teacher makes a pattern in a row: red, blue, red, blue.', show: { kind: 'copy', rows: [['red', 'blue', 'red', 'blue']] } },
-                    { say: 'Nigel makes a copy under it, piece by piece: red, blue, red, blue. Each thing in a pattern is a piece. A copy is the same pattern again, the same things in the same order.', show: { kind: 'copy', rows: [['red', 'blue', 'red', 'blue'], ['red', 'blue', 'red', 'blue']] } },
+                    { say: 'Quincy and Zelda play a copy game with their teacher. Their teacher makes a pattern in a row: red, blue, red, blue.', show: { kind: 'copy', rows: [['red', 'blue', 'red', 'blue']] } },
+                    { say: 'Quincy makes a copy under it, piece by piece: red, blue, red, blue. Each thing in a pattern is a piece. A copy is the same pattern again, the same things in the same order.', show: { kind: 'copy', rows: [['red', 'blue', 'red', 'blue'], ['red', 'blue', 'red', 'blue']] } },
                     { say: 'Here is a pattern of shapes: circle, square, circle, square. Which row is a copy of this pattern? Circle, square, circle, square! Say the pattern out loud, and then say the copy. They say the same.', show: { kind: 'copy', rows: [['circle', 'square', 'circle', 'square'], ['circle', 'square', 'circle', 'square']] } },
                     { say: 'Square, circle, square, circle is not a copy of it. It starts with a square, and the pattern starts with a circle. A copy starts the same way.', show: { kind: 'copy', rows: [['circle', 'square', 'circle', 'square'], ['square', 'circle', 'square', 'circle']] } },
                     { say: 'Circle, circle, square, square is not a copy either. It has two circles and then two squares, so it is not in the same order.', show: { kind: 'copy', rows: [['circle', 'square', 'circle', 'square'], ['circle', 'circle', 'square', 'square']] } },
                     { say: 'Circle, square, square, circle is not a copy of it, since it has two squares together in the middle.', show: { kind: 'copy', rows: [['circle', 'square', 'circle', 'square'], ['circle', 'square', 'square', 'circle']] } },
-                    { say: 'Vanya makes a pattern of animals: dog, duck, dog, duck. Under it is dog, pig, dog, pig. Is the row under the pattern a copy of it? No! It has a pig, and the pattern has a duck, not a pig. A copy uses the same things.', show: { kind: 'copy', rows: [['dog', 'duck', 'dog', 'duck'], ['dog', 'pig', 'dog', 'pig']] } },
-                    { say: 'Now Vanya copies yellow, blue, yellow, blue. Is the row under the pattern a copy of it? Yes! Yellow, blue, yellow, blue, the same things in the same order.', show: { kind: 'copy', rows: [['yellow', 'blue', 'yellow', 'blue'], ['yellow', 'blue', 'yellow', 'blue']] } },
-                    { say: 'Nigel\'s copy has a piece missing. Tap the piece that is missing from the copy. The duck! Say the pattern out loud: duck, pig, duck, pig. The copy goes the same way. A pig there would make one pig too many.', show: { kind: 'copy', rows: [['duck', 'pig', 'duck', 'pig'], ['duck', 'pig', '?', 'pig']] } },
-                    { say: 'Now look at this pattern of shapes: triangle, square, triangle, square. Which row is not a copy of this pattern? Triangle, circle, triangle, circle! It has a circle in it, and the pattern has a square, not a circle.', show: { kind: 'copy', rows: [['triangle', 'square', 'triangle', 'square'], ['triangle', 'circle', 'triangle', 'circle']] } },
+                    { say: 'Zelda makes a pattern of animals: dog, duck, dog, duck. Under it is dog, pig, dog, pig. Is the row under the pattern a copy of it? No! It has a pig, and the pattern has a duck, not a pig. A copy uses the same things.', show: { kind: 'copy', rows: [['dog', 'duck', 'dog', 'duck'], ['dog', 'pig', 'dog', 'pig']] } },
+                    { say: 'Now Zelda copies yellow, blue, yellow, blue. Is the row under the pattern a copy of it? Yes! Yellow, blue, yellow, blue, the same things in the same order.', show: { kind: 'copy', rows: [['yellow', 'blue', 'yellow', 'blue'], ['yellow', 'blue', 'yellow', 'blue']] } },
+                    { say: 'Quincy\'s copy has a piece missing. Tap the piece that is missing from the copy. The duck! Say the pattern out loud: duck, pig, duck, pig. The copy goes the same way. A pig there would make one pig too many.', show: { kind: 'copy', rows: [['duck', 'pig', 'duck', 'pig'], ['duck', 'pig', '?', 'pig']] } },
+                    { say: 'Now look at this pattern of shapes: triangle, square, triangle, square. Which row is not a copy of this pattern? Triangle, circle, triangle, circle! It has a circle where the pattern has a square.', show: { kind: 'copy', rows: [['triangle', 'square', 'triangle', 'square'], ['triangle', 'circle', 'triangle', 'circle']] } },
                     { say: 'Patterns can be sounds too, and the animals on a farm make lots of them. A dog says woof, and a duck says quack. Woof, quack, woof, quack is a pattern of sounds, and so is oink, woof, oink, woof.', show: { kind: 'copy', rows: [['dog', 'duck', 'dog', 'duck']] } },
                     { say: 'Listen to the pattern: woof, quack, woof, quack. Now listen again: woof, quack, woof, quack. Is that a copy of the pattern? Yes! The same sounds in the same order.', show: null },
                     { say: 'Patterns can be actions too, made with your hands and your feet. Clap, stomp, clap, stomp is a pattern of actions, and so is jump, clap, jump, clap.', show: null },
@@ -24821,8 +24821,8 @@ function PREK_MODULES() {
                 example: { kind: 'copy', rows: [['red', 'red', 'blue', 'red', 'red', 'blue'], ['red', 'red', 'blue', 'red', 'red', 'blue']], caption: 'Red, red, blue, red, red, blue, and its copy under it.' },
                 pictures: [{ serial: 'P246', alt: 'Two small children kneeling on a classroom rug with their teacher, a girl with sandy hair in a pixie cut and olive skin in a lavender dress setting the last big soft block of a row of six, red, red, blue, red, red, blue, right under her teacher\'s row of six big soft blocks, red, red, blue, red, red, blue, and a boy with dark-blond hair in a feathered shag and light tan skin in a navy striped shirt pointing at the rows, and their teacher kneeling beside them, a man with a curly ginger beard, short ginger hair and fair skin in a forest-green sweater vest, all three smiling', step: 1 }],
                 script: [
-                    { say: 'Nkosi and Voula play a copy game with their teacher. Their teacher makes a pattern in a row: red, red, blue, red, red, blue.', show: { kind: 'copy', rows: [['red', 'red', 'blue', 'red', 'red', 'blue']] } },
-                    { say: 'Voula makes a copy under it, piece by piece: red, red, blue, red, red, blue. Each thing in a pattern is a piece. A copy is the same pattern again, the same things in the same order.', show: { kind: 'copy', rows: [['red', 'red', 'blue', 'red', 'red', 'blue'], ['red', 'red', 'blue', 'red', 'red', 'blue']] } },
+                    { say: 'Ulysses and Sunniva play a copy game with their teacher. Their teacher makes a pattern in a row: red, red, blue, red, red, blue.', show: { kind: 'copy', rows: [['red', 'red', 'blue', 'red', 'red', 'blue']] } },
+                    { say: 'Sunniva makes a copy under it, piece by piece: red, red, blue, red, red, blue. Each thing in a pattern is a piece. A copy is the same pattern again, the same things in the same order.', show: { kind: 'copy', rows: [['red', 'red', 'blue', 'red', 'red', 'blue'], ['red', 'red', 'blue', 'red', 'red', 'blue']] } },
                     { say: 'A pattern repeats the same way each time. Say it out loud to hear its kind. Red, red, blue has two reds and then one blue each time.', show: { kind: 'copy', rows: [['red', 'red', 'blue', 'red', 'red', 'blue']] } },
                     { say: 'And red, blue, blue has one red and then two blues each time: red, blue, blue, red, blue, blue.', show: { kind: 'copy', rows: [['red', 'blue', 'blue', 'red', 'blue', 'blue']] } },
                     { say: 'And red, blue has one red and then one blue each time: red, blue, red, blue, red, blue.', show: { kind: 'copy', rows: [['red', 'blue', 'red', 'blue', 'red', 'blue']] } },
@@ -24831,8 +24831,8 @@ function PREK_MODULES() {
                     { say: 'Here is a pattern of shapes: circle, square, square, circle, square, square. Which row is a copy of this pattern? Circle, square, square, circle, square, square! It has one circle and then two squares each time, the same as the pattern.', show: { kind: 'copy', rows: [['circle', 'square', 'square', 'circle', 'square', 'square'], ['circle', 'square', 'square', 'circle', 'square', 'square']] } },
                     { say: 'Circle, circle, square, circle, circle, square is not a copy of it. It has two circles and then one square each time, so it does not repeat the same way as the pattern.', show: { kind: 'copy', rows: [['circle', 'square', 'square', 'circle', 'square', 'square'], ['circle', 'circle', 'square', 'circle', 'circle', 'square']] } },
                     { say: 'The pattern goes pig, pig, dog, pig, pig, dog. Under it is pig, pig, duck, pig, pig, duck. Is the row under the pattern a copy of it? No! It has a duck, and the pattern has a dog, not a duck. A copy uses the same things.', show: { kind: 'copy', rows: [['pig', 'pig', 'dog', 'pig', 'pig', 'dog'], ['pig', 'pig', 'duck', 'pig', 'pig', 'duck']] } },
-                    { say: 'Voula copies yellow, blue, blue, yellow, blue, blue. Is the row under the pattern a copy of it? Yes! Yellow, blue, blue, yellow, blue, blue, the same things in the same order.', show: { kind: 'copy', rows: [['yellow', 'blue', 'blue', 'yellow', 'blue', 'blue'], ['yellow', 'blue', 'blue', 'yellow', 'blue', 'blue']] } },
-                    { say: 'Nkosi\'s copy has a piece missing. Tap the piece that is missing from the copy. The triangle! Say the pattern out loud: triangle, triangle, circle, triangle, triangle, circle. The copy goes the same way. A circle there would make one circle too many.', show: { kind: 'copy', rows: [['triangle', 'triangle', 'circle', 'triangle', 'triangle', 'circle'], ['triangle', 'triangle', 'circle', '?', 'triangle', 'circle']] } },
+                    { say: 'Sunniva copies yellow, blue, blue, yellow, blue, blue. Is the row under the pattern a copy of it? Yes! Yellow, blue, blue, yellow, blue, blue, the same things in the same order.', show: { kind: 'copy', rows: [['yellow', 'blue', 'blue', 'yellow', 'blue', 'blue'], ['yellow', 'blue', 'blue', 'yellow', 'blue', 'blue']] } },
+                    { say: 'Ulysses\'s copy has a piece missing. Tap the piece that is missing from the copy. The triangle! Say the pattern out loud: triangle, triangle, circle, triangle, triangle, circle. The copy goes the same way. A circle there would make one circle too many.', show: { kind: 'copy', rows: [['triangle', 'triangle', 'circle', 'triangle', 'triangle', 'circle'], ['triangle', 'triangle', 'circle', '?', 'triangle', 'circle']] } },
                     { say: 'Patterns can be sounds too, and the animals on a farm make lots of them. A dog says woof, and a pig says oink. Woof, woof, oink, woof, woof, oink is a pattern of sounds, and so is quack, quack, woof, quack, quack, woof.', show: { kind: 'copy', rows: [['dog', 'dog', 'pig', 'dog', 'dog', 'pig']] } },
                     { say: 'Listen to the pattern: woof, woof, oink, woof, woof, oink. Now listen again: woof, woof, oink, woof, woof, oink. Is that a copy of the pattern? Yes! The same sounds in the same order.', show: null },
                     { say: 'Patterns can be actions too, made with your hands and your feet. Clap, stomp, stomp, clap, stomp, stomp is a pattern of actions, and so is jump, jump, clap, jump, jump, clap.', show: null },
@@ -55198,8 +55198,9 @@ const oi1Counted = (kind, a, b) => (kind === 'ab' ? `one ${a} and then one ${b}`
 const oi1Unit = (kind, a, b) => OI1_UNITS[kind].map((x) => (x === 'a' ? a : b)).join(', ');
 const oi1Key = (a, b) => `pair ${[a, b].sort().join(' ')}`;
 const oi1Things = (rng, sets = OI1_SETS) => { const set = pick(rng, Object.keys(sets)); const [a, b, c] = shuffle(rng, sets[set]); return { set, a, b, c }; };
+const OI1_NOT_WAYS = { pk3: ['start', 'second'], pk4OtherKind: { yesno: 0.5, hear: 0.5 } };
 function oi1NotCopy3(rng, a, b, c) {
-    const how = pick(rng, ['start', 'start', 'second', 'first']);
+    const how = pick(rng, OI1_NOT_WAYS.pk3);
     if (how === 'start')
         return { how, row: [b, a, b, a], says: `starts with ${oi1One(b)}, and the pattern starts with ${oi1One(a)}`, short: `starts with ${oi1One(b)}` };
     if (how === 'second')
@@ -55274,7 +55275,7 @@ function oi1Hear(rng, age) {
         says = n.says;
         short = n.short;
     }
-    else if (rng() < 0.5) {
+    else if (rng() < OI1_NOT_WAYS.pk4OtherKind.hear) {
         const k2 = pick(rng, Object.keys(OI1_UNITS).filter((k) => k !== kind));
         again = oi1Row(k2, a, b, len);
         says = `has ${oi1Counted(k2, a, b)} each time, and the pattern has ${oi1Counted(kind, a, b)}`;
@@ -55321,7 +55322,7 @@ function oi1YesNo4(rng) {
     let under = model;
     let says = '';
     let short = '';
-    if (!yes && rng() < 0.5) {
+    if (!yes && rng() < OI1_NOT_WAYS.pk4OtherKind.yesno) {
         const k2 = pick(rng, Object.keys(OI1_UNITS).filter((k) => k !== kind));
         under = oi1Row(k2, a, b, 6);
         says = `has ${oi1Counted(k2, a, b)} each time, and the pattern has ${oi1Counted(kind, a, b)}`;
@@ -86518,7 +86519,7 @@ STORIES['copy-the-pattern'] = {
         'Then he looked at the long table, and his smile went away. But I took turns with my colors, just like you! said Fabian.',
         'Where does my row start? asked Mom. Fabian went to the long table and touched her first plate. Red! said Fabian.',
         'Then he went back and touched his own first plate. Mine starts with blue! he said. It has to start with red, like yours!',
-        'So he picked up that blue plate and set it down at the other end. Now it goes red, blue, red, blue, said Fabian, just like yours!',
+        'So he picked up that blue plate and set it down at the other end. Now it goes red, blue, red, blue! said Fabian.',
         'He pointed at the first plate on each table. Red and red, he said. My row is a copy now! Mom hugged him tight, and the doorbell rang.',
         'A copy starts the same way, with the same things in the same order.',
     ],
@@ -86529,7 +86530,7 @@ STORIES['copy-the-pattern'] = {
         '[slowly] Then he looked at the long table, and his smile went away. [in a small, eager voice, puzzled] But I took turns with my colors, just like you! said Fabian.',
         '[pause] [in a warm, easy voice, curious] Where does my row start? asked Mom. [calmly] Fabian went to the long table and touched her first plate. [in a small, eager voice, brightly] Red! said Fabian.',
         '[calmly] Then he went back and touched his own first plate. [in a small, eager voice, surprised] Mine starts with blue! he said. It has to start with red, like yours!',
-        '[cheerful] So he picked up that blue plate and set it down at the other end. [in a small, eager voice, slowly] Now it goes red, blue, red, blue, said Fabian, [in a small, eager voice, delighted] just like yours!',
+        '[cheerful] So he picked up that blue plate and set it down at the other end. [in a small, eager voice, delighted] Now it goes red, blue, red, blue! said Fabian.',
         '[calmly] He pointed at the first plate on each table. [in a small, eager voice, proudly] Red and red, he said. My row is a copy now! [warmly] Mom hugged him tight, [a doorbell ringing] and the doorbell rang.',
         '[slowly, warmly] A copy starts the same way, with the same things in the same order.',
     ],
@@ -86546,7 +86547,7 @@ STORIES['copy-a-pattern'] = {
         'She sat back to look. Both rows had yellow and green, and both had two of one color side by side. So why did her row look different from his?',
         'Say mine out loud, said Grandpa, and stop when it starts over. Felicity touched his squares one by one. Yellow, yellow, green, she said.',
         'Next she touched her own squares the same way. Yellow, green, green! Mine says green two times, said Felicity, and yours says yellow two times!',
-        'So she looked at the square above each of hers. Two greens sat under yellows, and she changed each one for a yellow.',
+        'So she checked the square above each of hers. Yellow, not green, she said, and she changed two greens for yellows.',
         'Then she said her row again. Yellow, yellow, green! Now mine says the same, said Felicity, and she started row three all by herself.',
         'Say a pattern out loud, and its copy says the same.',
     ],
@@ -86557,7 +86558,7 @@ STORIES['copy-a-pattern'] = {
         '[calmly] She sat back to look. [thoughtful] Both rows had yellow and green, and both had two of one color side by side. [curious] So why did her row look different from his?',
         '[pause] [in a slow, gravelly voice, kindly] Say mine out loud, said Grandpa, and stop when it starts over. [calmly] Felicity touched his squares one by one. [in a quick, sunny voice, slowly] Yellow, yellow, green, she said.',
         '[thoughtful] Next she touched her own squares the same way. [in a quick, sunny voice, surprised] Yellow, green, green! [in a quick, sunny voice, delighted] Mine says green two times, said Felicity, and yours says yellow two times!',
-        '[calmly] So she looked at the square above each of hers. [cheerful] Two greens sat under yellows, and she changed each one for a yellow.',
+        '[calmly] So she checked the square above each of hers. [in a quick, sunny voice, thoughtful] Yellow, not green, she said, [cheerful] and she changed two greens for yellows.',
         '[calmly] Then she said her row again. [in a quick, sunny voice, slowly] Yellow, yellow, green! [in a quick, sunny voice, delighted] Now mine says the same, said Felicity, [cheerful] and she started row three all by herself.',
         '[slowly, warmly] Say a pattern out loud, and its copy says the same.',
     ],
@@ -90624,7 +90625,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-14 11:04 PM CST';
+const BUILD_STAMP = '2026-12-14 11:39 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,

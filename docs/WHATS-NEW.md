@@ -9,6 +9,13 @@ The newest block is what educators see once, in a pop-up on the classroom page, 
 
 
 
+## December 15, 2026 (two new pre-K lessons about copying a pattern)
+
+- Two new pre-K lessons teach how to copy a pattern. Three-year-olds copy patterns that take turns, like red, blue, red, blue, in Copy the pattern. Four-year-olds, in Copy it again, also copy patterns like red, red, blue and red, blue, blue, and learn to say a pattern out loud to hear how it goes.
+- A copy is the same pattern again, with the same things in the same order. The lessons show rows that look close but are not copies, one that starts with the wrong thing, one with a dog where a duck should be, and say why each one is different. Patterns can be sounds and moves too, like woof, quack, woof, quack, or clap, stomp, clap, stomp.
+- Each lesson ends with something to do for real, with a grown-up near. Your grown-up claps and stomps a pattern, your child copies it, and then you both copy a pattern of big blocks. Each lesson also comes with a short story, and two new Wonder questions ask how it feels when a friend copies your pattern, and whether a copy that comes out different is a mistake or a new pattern.
+- For four-year-olds, Patterns now comes at the end of First Steps, after Copy it again, so your child copies a pattern before making one longer.
+
 ## December 14, 2026 (three new pre-K lessons about where things are)
 
 - Three new pre-K lessons teach the little words that say where things are. Three-year-olds learn in, on and under, with a ball, a teddy and a cat in a box, on a bed or under a table. Four-year-olds learn above, below, next to and between with toys on a shelf, and first, last, in front and behind with animals walking in a line to a pond and standing by a tree.

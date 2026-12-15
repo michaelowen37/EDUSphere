@@ -41863,9 +41863,11 @@ function oj1YesNo4(rng) { const form = pick(rng, ['same', 'more', 'less']); cons
   const seen = result === 'full' ? `The water fills the ${B} right to the top, and none spills` : result === 'spill' ? 'The water spills over' : `The ${B} is not full`;
   const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
   // The reason after the wrong tap, at most eighteen words with its Yes or No: what that answer would mean, and what the pour shows, the
-  // container the water fills named (round one's lesson read: "the water fills it" after "the pot" read as the pot, poured from).
+  // container the water fills named (round one's lesson read: "the water fills it" after "the pot" read as the pot, poured from). Said
+  // "they hold different amounts" for a No to the same amount, since with a twin's name the longer "they do not hold the same amount"
+  // ran to twenty words.
   const claim = form === 'same' ? 'they hold the same amount' : `the ${S} holds ${form}`;
-  const notClaim = form === 'same' ? 'they do not hold the same amount' : `the ${S} does not hold ${form}`;
+  const notClaim = form === 'same' ? 'they hold different amounts' : `the ${S} does not hold ${form}`;
   const shown = result === 'full' ? `the water fills the ${B}, and none spills` : result === 'spill' ? 'the water spills over' : `the ${B} is not full`;
   const why = `would mean ${yes ? notClaim : claim}, but ${shown}.`;
   return { type: 'choice', story: oj1Story4(a, b), prompt, choices: yesNo(rng), answer, aboutWords: [oj1Key4(a, b)],

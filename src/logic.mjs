@@ -10364,17 +10364,22 @@ function PREK_MODULES() { return [
         { say: 'Linus fills the jar to the top and pours it all into the bowl. The water spills over! The bowl cannot hold all of it, so the jar holds more, and the bowl holds less.', show: { kind: 'hold', pour: ['jar', 'bowl'] } },
         // The less kind over a pour with room to spare (since pass OJ's fix round each way a bank asks is modeled, round one's lesson read).
         { say: 'Now Bettina fills the bowl and pours it all into the jar. The jar is not full. It has room to spare, so the jar holds more than the bowl. Which holds less? The bowl!', show: { kind: 'hold', pour: ['bowl', 'jar'] } },
-        { say: 'Linus fills the tall glass and pours it all into the short, wide bowl. The water fills the bowl right to the top, and none spills. The glass and the bowl hold the same amount!', show: { kind: 'hold', pour: ['glass', 'bowl'] } },
-        { say: 'Look, the glass is taller than the bowl, but it does not hold more. Taller does not always mean it holds more, so pour to find out!', show: { kind: 'hold', show: ['glass-empty', 'bowl-empty'] } },
-        // Two of one kind, told apart only by their colors (pass OJ's fix round): only the pour tells which holds more. The more kind over a
-        // pour that spills.
-        { say: 'Here are a blue jar and an orange jar. We cannot tell which holds more just by looking, so we pour. We fill the blue jar to the top and pour it all into the orange jar, and the water spills over. Which holds more? The blue jar!', show: { kind: 'hold', pour: ['bluejara', 'orangejara'] } },
+        // The same amount, and the taller one that does not hold more, on one line (since pass OJ's second fix round, fix engineer FB, so the
+        // twins' line below fits within seventeen lines).
+        { say: 'Linus fills the tall glass and pours it all into the short, wide bowl. The water fills the bowl right to the top, and none spills. The glass and the bowl hold the same amount! The glass is taller than the bowl, but it does not hold more. Taller does not always mean it holds more, so pour to find out!', show: { kind: 'hold', pour: ['glass', 'bowl'] } },
+        // Two of one kind, named only by their colors (pass OJ's fix round): shown empty first, side by side, before they are poured (since
+        // pass OJ's second fix round, round two's lesson read: a jar's name is worn by more than one shape, so the line says jars and cups
+        // come in many sizes, and the next line's pour is the only way to tell). Then the more kind over a pour that spills.
+        { say: 'Here are a blue jar and an orange jar, both empty. Jars and cups come in many sizes, so we pour every time. We cannot tell which holds more just by looking.', show: { kind: 'hold', show: ['bluejara-empty', 'orangejara-empty'] } },
+        { say: 'We fill the blue jar to the top and pour it all into the orange jar, and the water spills over. Which holds more? The blue jar!', show: { kind: 'hold', pour: ['bluejara', 'orangejara'] } },
         // The more kind over a pour with room to spare, once where the short, wide one holds more, and once where the taller one does, so no
         // line teaches that the shorter one always holds more; and the yes or no's less.
         { say: 'The vase is tall and thin, and the tub is short and wide. We fill the vase to the top and pour it all into the tub, and the tub is not full. Which holds more? The tub, the short one!', show: { kind: 'hold', pour: ['vase', 'tub'] } },
         { say: 'We fill the pot to the top and pour it all into the bucket, and the bucket is not full. Which holds more? The bucket! This time, the taller one does hold more. Does the pot hold less than the bucket? Yes!', show: { kind: 'hold', pour: ['pot', 'bucket'] } },
-        // The less kind over a pour that spills.
-        { say: 'We fill the vase to the top and pour it all into the bowl, and the water spills over! Which holds less? The bowl! It cannot hold all the water from the vase.', show: { kind: 'hold', pour: ['vase', 'bowl'] } },
+        // The less kind over a pour that spills, with the twin cups (since pass OJ's second fix round, round two's lesson read: the cups were
+        // on no line, though the banks pour them in about a quarter of their comparing questions), the orange one holding more where line 7's
+        // blue jar did.
+        { say: 'Here are an orange cup and a blue cup. We fill the orange cup to the top and pour it all into the blue cup, and the water spills over! Which holds less? The blue cup! It cannot hold all the water from the orange cup.', show: { kind: 'hold', pour: ['orangecupa', 'bluecupa'] } },
         // The yes or no kind, asked two ways.
         { say: 'We fill the jar to the top and pour it all into the pot. The water fills the pot right to the top, and none spills. Do the jar and the pot hold the same amount? Yes! Does the jar hold more than the pot? No!', show: { kind: 'hold', pour: ['jar', 'pot'] } },
         // The what kind: what each holds told, more, the same amount (told the other way round) and less, and the three ways a pour can

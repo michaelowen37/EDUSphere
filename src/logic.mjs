@@ -6486,8 +6486,10 @@ function PREK3_MODULES() { return [
         // The missing-piece kind, and since round one's fixes (the Fable read's S3) what the other piece would do there, in the words a
         // reason after a wrong tap says.
         { say: 'Nigel\'s copy has a piece missing. Tap the piece that is missing from the copy. The duck! Say the pattern out loud: duck, pig, duck, pig. The copy goes the same way. A pig there would make one pig too many.', show: { kind: 'copy', rows: [['duck', 'pig', 'duck', 'pig'], ['duck', 'pig', '?', 'pig']] } },
-        // The not-a-copy kind.
-        { say: 'Now look at this pattern of shapes: triangle, square, triangle, square. Which row is not a copy of this pattern? Triangle, circle, triangle, circle! It has a circle in it, and the pattern has a square, not a circle.', show: { kind: 'copy', rows: [['triangle', 'square', 'triangle', 'square'], ['triangle', 'circle', 'triangle', 'circle']] } },
+        // The not-a-copy kind. Since round two's fixes (pass OI, fix engineer FB; round two's Fable read, its S4) its last sentence says the
+        // form the which kind's reason after a wrong tap says ("has a circle where the pattern has a triangle"), which no line had said; the
+        // form it said before ("It has a circle in it, and the pattern has a square, not a circle") line 7 says.
+        { say: 'Now look at this pattern of shapes: triangle, square, triangle, square. Which row is not a copy of this pattern? Triangle, circle, triangle, circle! It has a circle where the pattern has a square.', show: { kind: 'copy', rows: [['triangle', 'square', 'triangle', 'square'], ['triangle', 'circle', 'triangle', 'circle']] } },
         // The heard kind, sounds and actions. Since round one's fixes (the Fable read's C3) each comes in two lines, what the patterns are
         // and then the question, where each had been one line of 55 to 83 words with no picture; the sounds' first line shows the animals
         // that make them. The actions are clap, stomp and jump (C4: clap and tap differ only at their start).
@@ -41382,7 +41384,17 @@ const oi1Things = (rng, sets = OI1_SETS) => { const set = pick(rng, Object.keys(
 // Since round one's fixes (pass OI, fix engineer FA; the Fable read's S1) the row that starts the other way, the one way of the three
 // that has the same things as the pattern, comes one time in two, where it came one time in three: a child who knew only that a copy
 // uses the same things had passed 75 percent of pre-K 3's rounds, since 46 percent of rounds asked nothing about order.
-function oi1NotCopy3(rng, a, b, c) { const how = pick(rng, ['start', 'start', 'second', 'first']);
+// Since round two's fixes (pass OI, fix engineer FB; round two's Fable read, its S1) the other half is always the row with the third thing
+// in the second's place (a, c, a, c), which starts as the pattern starts: with the row with it in the first's place (c, b, c, b) a
+// quarter of the time, three rows in four that are not a copy started with another thing, so a child who looked only at how a row
+// starts passed 68.5 and 69.5 percent of first and later rounds (66.3 percent of triple doses at 12 of 15); now 51.7 and 53.0, the
+// child who knew only that a copy uses the same things 41.6 and 44.1, as before. The way of the three stays in the code, for the
+// rules test's plant of the weighting as it stood.
+// How often each way of not being a copy comes (OI1_NOT_WAYS), in one place the rules test's part 16 reads and plants other weightings
+// through: pre-K 3's ways, picked one at a time (pk3), and at pre-K 4 the share of the rows that are not a copy that are another kind made
+// of the same two things, at the yes or no kind and at the heard kind (pk4OtherKind); the rest have a third thing in them.
+export const OI1_NOT_WAYS = { pk3: ['start', 'second'], pk4OtherKind: { yesno: 0.5, hear: 0.5 } };
+function oi1NotCopy3(rng, a, b, c) { const how = pick(rng, OI1_NOT_WAYS.pk3);
   if (how === 'start') return { how, row: [b, a, b, a], says: `starts with ${oi1One(b)}, and the pattern starts with ${oi1One(a)}`, short: `starts with ${oi1One(b)}` };
   if (how === 'second') return { how, row: [a, c, a, c], says: `has ${oi1One(c)}, and the pattern has ${oi1One(b)}, not ${oi1One(c)}`, short: `has ${oi1One(c)} in it` };
   return { how, row: [c, b, c, b], says: `has ${oi1One(c)}, and the pattern has ${oi1One(a)}, not ${oi1One(c)}`, short: `has ${oi1One(c)} in it` }; }
@@ -41447,7 +41459,7 @@ function oi1Hear(rng, age) { const { set, a, b, c } = oi1Things(rng, OI1_HEARD);
   const yes = rng() < 0.5; const what = set === 'actions' ? 'actions' : 'sounds'; let again; let says; let short;
   if (yes) again = model;
   else if (age === 3) { const n = oi1NotCopy3(rng, a, b, c); again = n.row; says = n.says; short = n.short; }
-  else if (rng() < 0.5) { const k2 = pick(rng, Object.keys(OI1_UNITS).filter((k) => k !== kind)); again = oi1Row(k2, a, b, len); says = `has ${oi1Counted(k2, a, b)} each time, and the pattern has ${oi1Counted(kind, a, b)}`; short = `has ${oi1Counted(k2, a, b).replace(' and then ', ', then ')}, each time`; }
+  else if (rng() < OI1_NOT_WAYS.pk4OtherKind.hear) { const k2 = pick(rng, Object.keys(OI1_UNITS).filter((k) => k !== kind)); again = oi1Row(k2, a, b, len); says = `has ${oi1Counted(k2, a, b)} each time, and the pattern has ${oi1Counted(kind, a, b)}`; short = `has ${oi1Counted(k2, a, b).replace(' and then ', ', then ')}, each time`; }
   else { const first = rng() < 0.5; again = first ? oi1Row(kind, c, b, len) : oi1Row(kind, a, c, len); says = `has ${oi1One(c)}, and the pattern has ${oi1One(first ? a : b)}, not ${oi1One(c)}`; short = `has ${oi1One(c)} in it`; }
   const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
   return { type: 'choice', story: `Listen to the pattern: ${oi1Said(model)}. Now listen again: ${oi1Said(again)}.`, printedStory: OI1_HEARD_PRINTED, prompt: 'Is that a copy of the pattern?', choices: yesNo(rng), answer, aboutWords: [`heard ${[a, b].sort().join(' ')}`],
@@ -41476,7 +41488,7 @@ function oi1Say4(rng) { const { a, b } = oi1Things(rng); const [k1, k2] = shuffl
 // Is the row under the pattern a copy of it? (pre-K 4) Yes half the time; otherwise another kind made of the same two things, or the same
 // kind with another thing in it, so the row under it, read alone, is always a pattern of one of the three kinds.
 function oi1YesNo4(rng) { const { a, b, c } = oi1Things(rng); const kind = pick(rng, Object.keys(OI1_UNITS)); const model = oi1Row(kind, a, b, 6); const yes = rng() < 0.5; let under = model; let says = ''; let short = '';
-  if (!yes && rng() < 0.5) { const k2 = pick(rng, Object.keys(OI1_UNITS).filter((k) => k !== kind)); under = oi1Row(k2, a, b, 6); says = `has ${oi1Counted(k2, a, b)} each time, and the pattern has ${oi1Counted(kind, a, b)}`; short = `has ${oi1Counted(k2, a, b).replace(' and then ', ', then ')}, each time`; }
+  if (!yes && rng() < OI1_NOT_WAYS.pk4OtherKind.yesno) { const k2 = pick(rng, Object.keys(OI1_UNITS).filter((k) => k !== kind)); under = oi1Row(k2, a, b, 6); says = `has ${oi1Counted(k2, a, b)} each time, and the pattern has ${oi1Counted(kind, a, b)}`; short = `has ${oi1Counted(k2, a, b).replace(' and then ', ', then ')}, each time`; }
   else if (!yes) { const first = rng() < 0.5; under = first ? oi1Row(kind, c, b, 6) : oi1Row(kind, a, c, 6); says = `has ${oi1One(c)}, and the pattern has ${oi1One(first ? a : b)}, not ${oi1One(c)}`; short = `has ${oi1One(c)} in it`; }
   const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
   return { type: 'choice', story: null, prompt: 'Is the row under the pattern a copy of it?', choices: yesNo(rng), answer, aboutWords: [oi1Key(a, b)],

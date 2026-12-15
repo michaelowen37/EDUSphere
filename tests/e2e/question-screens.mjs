@@ -133,14 +133,40 @@ const rowLook = () => page.evaluate(() => {
     const pic = [...document.querySelectorAll('[data-question-picture] [data-copy-row] > span')]; const row = [...(document.querySelector('[data-choice] [data-copy-row]') || { children: [] }).children];
     const tiles = [...document.querySelectorAll('button[data-choice] svg')].filter((x) => !x.closest('[data-copy-row]') && !x.parentElement.closest('svg'));
     return { pic: pic.map(w), row: row.map(w), tiles: tiles.map((t) => Math.round(t.getBoundingClientRect().width)), lefts: pic.slice(0, row.length).map((x, i) => lx(x) - lx(row[i])) }; });
-  const copies = [];
-  for (const [w, h] of [[390, 844], [768, 1024], [1280, 900]]) { await page.setViewportSize({ width: w, height: h });
-    for (const [g, m] of [['p3-copy-which', 'copy-the-pattern'], ['p4-copy-which', 'copy-a-pattern'], ['p3-copy-gap', 'copy-the-pattern'], ['p3-copy-yesno', 'copy-the-pattern']]) { await show(g, 1, m); copies.push({ w, g, ...(await copyLook()) }); } }
-  // The pieces to tap draw at 64 pixels on every screen, and a phone has no room for four pieces of 64 across (at 390 by 844 this page's
-  // pattern drew 60, its margin taken), so there the pattern is never bigger than its tiles, and from 700 pixels wide it is their size.
-  const lined = (x) => (/which/.test(x.g) ? x.row.length > 0 && x.pic.every((v) => Math.abs(v - x.row[0]) <= 1) && x.lefts.every((d) => Math.abs(d) <= 1) : /gap/.test(x.g) ? x.tiles.length === 2 && x.pic.every((v) => v <= x.tiles[0] + 1 && (x.w < 700 || Math.abs(v - x.tiles[0]) <= 1)) : true);
-  const grows = copies.find((x) => x.w === 1280 && x.g === 'p3-copy-yesno'); const laptopRow = copies.find((x) => x.w === 1280 && x.g === 'p3-copy-which');
-  ok('a pattern to copy above its own rows or pieces draws at their size, piece over piece, at 390, 768 and 1280 pixels wide, and a yes or no question\'s pattern, its near miss, still grows on a laptop (pass OI, round one\'s fixes)', copies.every(lined) && !!grows && !!laptopRow && grows.pic[0] > laptopRow.row[0] * 1.3, copies.map((x) => `${x.w} ${x.g} ${x.pic[0]}/${x.row[0] || x.tiles[0] || '-'} ${x.lefts.join(',')}`));
+  // Since round two's fixes (pass OI, fix engineer FB; the Fable read's S7 and C9, the Opus read's MUST FIX 1) the check reads both themes
+  // and a 320 by 568 phone too, where it had read the dark theme alone from 390 wide, pre-K 4's missing piece among its questions; on a
+  // phone the pattern over pieces to tap is at least half a tile (C9); and an animal to tap draws as big as the same animal in the
+  // pattern, its ink width, scaled to the tile's box, within 2 pixels of the pattern's (p3-copy-gap seeds 17 and 31, p4-copy-gap seeds 2
+  // and 20, where the pig to tap had drawn 38 pixels under a pattern's pig of 50). Its plants, each made in the page and put back: the
+  // light theme's 12 pixels at a pattern's sides over rows taken off (U4, '6px 0'), and the grow taken off a tile's animal.
+  const inkLook = () => page.evaluate(() => { const ink = (svg) => { const b = svg.getBBox(); const m = svg.getScreenCTM(); return b.width * m.a; }; const box = (el) => el.getBoundingClientRect().width;
+    const pic = {}; for (const c of document.querySelectorAll('[data-question-picture] [data-copy-row] > span')) { const s = c.querySelector('svg'); const row = c.parentElement.getAttribute('data-copy-row').split('.'); const tok = row[[...c.parentElement.children].indexOf(c)]; if (s && !pic[tok]) pic[tok] = { ink: ink(s), box: box(c) }; }
+    return [...document.querySelectorAll('button[data-choice^="icon:"]')].map((b) => { const tok = b.getAttribute('data-choice').slice(5); const s = b.querySelector('svg'); const p = pic[tok]; return { tok, tile: Math.round(ink(s) * 10) / 10, pic: p ? Math.round((p.ink * box(s)) / p.box * 10) / 10 : null }; }); });
+  const copies = []; const inks = []; const plantsSeen = {}; const was = await page.evaluate(() => document.documentElement.getAttribute('data-theme') || 'light');
+  for (const theme of ['dark', 'light']) {
+    await page.evaluate(() => window.__eduTest.goTo('educator-pick')); await page.waitForTimeout(400); for (const n of ['Skip tour', 'Later', 'Got it']) await tapIf(n);
+    await page.getByLabel(theme === 'dark' ? 'Dark theme' : 'Light theme').first().click({ force: true }); await page.waitForTimeout(400); await walk('Walk through early years');
+    for (const [w, h] of [[320, 568], [390, 844], [768, 1024], [1280, 900]]) { await page.setViewportSize({ width: w, height: h });
+      for (const [g, m] of [['p3-copy-which', 'copy-the-pattern'], ['p4-copy-which', 'copy-a-pattern'], ['p3-copy-gap', 'copy-the-pattern'], ['p4-copy-gap', 'copy-a-pattern'], ['p3-copy-yesno', 'copy-the-pattern']]) { await show(g, 1, m); copies.push({ theme, w, g, ...(await copyLook()) });
+        // U4, the light theme's sides over rows taken off, on the 320 phone at pre-K 4's row of six, where it is felt (33.8 over 29.8).
+        if (theme === 'light' && w === 320 && g === 'p4-copy-which') { await page.evaluate(() => { const d = document.querySelector('[data-question-picture] [data-copy]').parentElement; window.__plantWas = d.style.padding; d.style.padding = '6px 0'; }); await page.waitForTimeout(150); plantsSeen.u4 = { theme, w, g, ...(await copyLook()) }; await page.evaluate(() => { document.querySelector('[data-question-picture] [data-copy]').parentElement.style.padding = window.__plantWas; delete window.__plantWas; }); } }
+      for (const [g, m, s] of [['p3-copy-gap', 'copy-the-pattern', 17], ['p3-copy-gap', 'copy-the-pattern', 31], ['p4-copy-gap', 'copy-a-pattern', 2], ['p4-copy-gap', 'copy-a-pattern', 20]]) { await show(g, s, m); inks.push({ theme, w, g, s, look: await inkLook() });
+        // The grow taken off the tile's animal (its pig or dog drawn as every other lesson draws it), once.
+        if (!plantsSeen.grow && theme === 'dark' && w === 1280) { const had = await page.evaluate(() => { const gs = [...document.querySelectorAll('button[data-choice^="icon:"] g[data-print-grow]')]; for (const x of gs) { x.__was = x.getAttribute('transform'); x.removeAttribute('transform'); } window.__plantGrow = gs; return gs.length; });
+          plantsSeen.grow = { had, look: await inkLook() }; await page.evaluate(() => { for (const x of window.__plantGrow || []) x.setAttribute('transform', x.__was); delete window.__plantGrow; }); } } }
+    await page.setViewportSize({ width: 1280, height: 900 }); await page.waitForTimeout(300); }
+  if (was !== 'light') { await page.evaluate(() => window.__eduTest.goTo('educator-pick')); await page.waitForTimeout(400); await page.getByLabel('Dark theme').first().click({ force: true }); await page.waitForTimeout(400); }
+  await walk('Walk through early years');
+  // The pieces to tap draw at 64 pixels on a phone (52 on a short one), and a phone has no room for four pieces of 64 across (at 390 by
+  // 844 this page's pattern drew 60, its margin taken), so there the pattern is never bigger than its tiles, and at least half of one
+  // (C9: pre-K 4's row of six drew 27.3 over tiles of 52 at 320 by 568 in the dark theme), and from 700 pixels wide it is their size.
+  const lined = (x) => (/which/.test(x.g) ? x.row.length > 0 && x.pic.every((v) => Math.abs(v - x.row[0]) <= 1) && x.lefts.every((d) => Math.abs(d) <= 1) : /gap/.test(x.g) ? x.tiles.length === 2 && x.pic.every((v) => v <= x.tiles[0] + 1 && v >= x.tiles[0] / 2 && (x.w < 700 || Math.abs(v - x.tiles[0]) <= 1)) : true);
+  const inkRight = (x) => x.look.length === 2 && x.look.every((y) => y.pic !== null && Math.abs(y.tile - y.pic) <= 2);
+  const grows = copies.filter((x) => x.w === 1280 && x.g === 'p3-copy-yesno'); const laptopRow = copies.find((x) => x.w === 1280 && x.g === 'p3-copy-which');
+  const caught = !!plantsSeen.u4 && !lined(plantsSeen.u4) && !!plantsSeen.grow && plantsSeen.grow.had > 0 && !inkRight(plantsSeen.grow);
+  ok('a pattern to copy above its own rows or pieces draws at their size, piece over piece, at 320, 390, 768 and 1280 pixels wide in both themes, over pieces to tap at least half a tile on a phone, an animal to tap as big as the same animal in the pattern, and a yes or no question\'s pattern, its near miss, still grows on a laptop (pass OI, round one\'s and round two\'s fixes; the light theme\'s sides taken off and the tile\'s grow taken off, each caught)',
+    copies.length === 40 && copies.every(lined) && inks.length === 32 && inks.every(inkRight) && grows.length === 2 && !!laptopRow && grows.every((x) => x.pic[0] > laptopRow.row[0] * 1.3) && caught,
+    { off: copies.filter((x) => !lined(x)).map((x) => `${x.theme} ${x.w} ${x.g} ${x.pic[0]}/${x.row[0] || x.tiles[0] || '-'} ${x.lefts.join(',')}`), ink: inks.filter((x) => !inkRight(x)).map((x) => `${x.theme} ${x.w} ${x.g} ${x.s} ${JSON.stringify(x.look)}`), plants: { u4: plantsSeen.u4 && `${plantsSeen.u4.pic[0]}/${plantsSeen.u4.row[0]}`, grow: plantsSeen.grow }, laptop: grows.map((x) => x.pic[0]) });
   await page.setViewportSize({ width: 1280, height: 900 }); await page.waitForTimeout(300); }
 
 // 2. The size lesson's three circles grow in order on a laptop (the code check: the middle one once drew bigger than the biggest).

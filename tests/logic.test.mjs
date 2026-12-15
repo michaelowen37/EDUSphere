@@ -24579,7 +24579,8 @@ const oh1tLesson = async (cfg) => {
 // row under it says not a copy, No, or missing exactly when the two rows differ; (8) the turns safe, big blocks and nothing small enough
 // to choke on (no beads, marbles, buttons or small blocks); (9) every picture drawn and named (OI1Copy and OI1Row at every place a
 // picture or a tile is drawn in src/ui.jsx); (10) the two new names in no other lesson, the painting's words the ledger's, the coloring
-// page in COLOR_PAGES; (11) the citations, V.D.2 and P-MATH 7 each in part, quoted word for word, with no pointer to a record; (12) the
+// page in COLOR_PAGES; (11) the citations, V.D.2 and P-MATH 7 each in part, quoted word for word, with no pointer to a record; (11b) every run of actions
+// the lesson names, OI1_HEARD's alone; (12) the
 // module's place, its order, what it requires and why, and its skill; and (13) the echo rule: no first or later round shows one pair of
 // things twice, read from the pictures and the words heard by this test, and in a triple dose the price read and held to a bound, each
 // bank's keys made its own again its plant; (13b) every picture bank's keys meet another bank's.
@@ -24766,6 +24767,17 @@ const oi1tLesson = async (cfg) => {
   const quoteOk = cfg.quotes.every((x) => src.includes(x)); const POINTER = /\bpass(?:es)? [A-Z]{2}\b|\bMikey\b|\bClaude\b|docs\/|\.(?:md|txt|mjs|json)\b|RULES-AUDIT|EARMARKS/;
   bad.cites = [...(quoteOk ? [] : ['quote']), ...(POINTER.test(src) ? ['pointer'] : []), ...((src.match(/, in part, since/g) || []).length === 2 ? [] : ['in part'])];
   plants.cites = POINTER.test(`${src} (EARMARKS E13)`) && !cfg.quotes.every((x) => src.replace(cfg.quotes[0], cfg.quotes[0].replace('duplicates', 'copies')).includes(x));
+  // 11b. The actions the lesson names are the ones its heard questions say (pass OI, the records fix engineer, after the final read:
+  // tools/undo-alone.mjs found the fix round's clap and tap made clap and stomp, in the paragraphs and the citation, held by nothing).
+  // Every run of action words in the script, the paragraphs and the citation (clap, stomp, clap, stomp; claps and stomps; clap, stomp
+  // and jump) uses only OI1_HEARD's actions, so no record of the lesson names an action its questions never say. A lone word is left
+  // alone, since "Tap the piece" is a finger on the screen. Its plant: the first stomp said as tap.
+  const ACT = '(clap|tap|stomp|jump|hop|snap|pat|stamp|wave|nod)s?';
+  const actRuns = (t) => [...String(t).matchAll(new RegExp(`\\b${ACT}(?:(?:, and |, | and )${ACT})+\\b`, 'gi'))].map((m) => m[0].toLowerCase());
+  const actFaults = (t) => [...new Set(actRuns(t).flatMap((run) => run.split(/, and |, | and /).map((w) => w.replace(/s$/, '')).filter((w) => !L.OI1_HEARD.actions.includes(w))))];
+  const actText = [...mod.lesson.paragraphs, ...script.map((l) => l.say), ...mod.sources].join(' ');
+  bad.actions = actFaults(actText); info.actionRuns = actRuns(actText).length;
+  plants.actions = actRuns(actText).length > 0 && actFaults(actText.replace(/\bstomp\b/, 'tap')).length > 0;
   // 12. Its place.
   const course = L.COURSES.find((c) => c.modules.some((m) => m.id === MOD));
   bad.place = course.id === cfg.pin[0] && mod.order === cfg.pin[1] && JSON.stringify(mod.requires) === JSON.stringify(cfg.requires) && cfg.requires.every((r) => mod.requiresWhy.includes(L.getModule(r).title)) && mod.requiresWhy.includes(mod.title) && mod.skill === 'Patterns' && BANKS.length === 5 && L.moduleRules(MOD).questions === 5 && (cfg.before || []).every((id) => L.getModule(id).order > mod.order && L.getModule(id).skill === mod.skill) ? [] : ['place'];

@@ -3357,7 +3357,7 @@ function shortPhone() {
 // Since pass OF (engineer E1) a drawing of the pieces of a shape (sticks:) is one picture too, and since pass OH (engineer E1) a picture
 // of where a thing is (where:).
 // Since pass OJ (engineer E1) a container and what is in it (fill:, hold:) is one picture too.
-const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fill|hold|fingers|sticks|where):/;
+const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fingers|fill|hold|sticks|where):/;
 // A lone letter offered among pictures, every other answer one picture (pass NF, round one's lesson read: Look and write's Which one is a
 // real letter? drew its S at body-text size, 18 pixels, beside a 64-pixel drawing of marks, so the real letter was the smallest thing on
 // the screen, in a tile as wide as a laptop's card): it draws as large and as bold as the lesson draws its letters, at LETTER_TILE pixels

@@ -2360,8 +2360,11 @@ const oi1tTruths = (q, describe = L.describeChoice) => { const bad = []; let n =
     if ((m = new RegExp(`^has the same things, but it starts with ${OI1T_TH}(?:, and the pattern starts with ${OI1T_TH})?$`).exec(t))) return [...new Set(S)].sort().join() === [...new Set(pat)].sort().join() && S[0] === oi1tWord(m[1]) && (m[2] ? pat[0] === oi1tWord(m[2]) : pat[0] !== S[0]);
     if ((m = new RegExp(`^starts with ${OI1T_TH}(?:, and the pattern starts with ${OI1T_TH})?(?:, so it is (not )?a copy)?$`).exec(t))) return S[0] === oi1tWord(m[1]) && (!m[2] || pat[0] === oi1tWord(m[2])) && (!/so it is/.test(t) || so(S, !!m[3]));
     if ((m = new RegExp(`^has ${OI1T_TH} where the pattern has ${OI1T_TH}$`).exec(t))) { const x = oi1tWord(m[1]); const y = oi1tWord(m[2]); return S.includes(x) && S.every((v, i) => v !== x || pat[i] === y); }
+    // Since round two's fixes (pass OI, fix engineer FB; round two's Fable read, its S2) both sides of the sentence are read: a row that
+    // "has a pig (in it)" has a pig the pattern does not, and "the pattern has a duck, not a pig" names a duck the row does not have, so a
+    // sentence naming a thing the row and the pattern share (it has a dog in it, over dog, pig, dog, pig under dog, duck, dog, duck) fails.
     if ((m = new RegExp(`^has ${OI1T_TH}(?: in it)?(?:, and the pattern has ${OI1T_TH}, not ${OI1T_TH})?(?:, so it is (not )?a copy)?$`).exec(t))) { const x = oi1tWord(m[1]);
-      return S.includes(x) && (!m[2] || (pat.includes(oi1tWord(m[2])) && oi1tWord(m[3]) === x && !pat.includes(x))) && (!/so it is/.test(t) || so(S, !!m[4])); }
+      return S.includes(x) && !pat.includes(x) && (!m[2] || (pat.includes(oi1tWord(m[2])) && !S.includes(oi1tWord(m[2])) && oi1tWord(m[3]) === x)) && (!/so it is/.test(t) || so(S, !!m[4])); }
     if ((m = new RegExp(`^would make one ${OI1T_TH} too many in the copy$`).exec(t))) { const x = oi1tWord(m[1]); const filled = (under || []).map((v) => (v === '?' ? x : v));
       return S.length === 1 && S[0] === x && filled.filter((v) => v === x).length === pat.filter((v) => v === x).length + 1; }
     if (t === 'is a copy of the pattern, the same things in the same order') return same(S, pat);
@@ -24584,6 +24587,36 @@ const oh1tLesson = async (cfg) => {
 const oi1tSayPart = (u, short = false) => { const a = u[0]; const na = u.filter((x) => x === a).length; const b = u.find((x) => x !== a); const nb = u.length - na; const w = (k, t) => `${k === 1 ? 'one' : 'two'} ${t}${k === 2 ? 's' : ''}`; return `${w(na, a)}${short ? ', then' : ' and then'} ${w(nb, b)}`; };
 const oi1tSwap = (u) => (u.length === 3 ? (u[0] === u[1] ? [u[0], u[2], u[2]] : [u[0], u[0], u[2]]) : u);
 const oi1tCap = (r) => { const t = r.join(', '); return t.charAt(0).toUpperCase() + t.slice(1); };
+// One piece said as the lesson says it (round two's fixes, fix engineer FB): a color by its name, anything else with a or an.
+const oi1tOneOf = (w) => (['red', 'blue', 'yellow'].includes(w) ? w : `${/^[aeiou]/.test(w) ? 'an' : 'a'} ${w}`);
+// A lesson line's sentence read against its picture (round two's fixes, fix engineer FB; round two's Fable read, its S3), in oi1tTruths'
+// forms: the picture's first row is the pattern and its second, or its only one, the row spoken of (It); a sentence that begins with a row
+// said (Red, red, blue has ...) speaks of the row drawn that begins so, or of the row said; "starts with", "has two circles and then two
+// squares" (the row's first two runs; with "each time", its repeating part, with "the same as the pattern" or "so it does not repeat the
+// same way as the pattern" held against the pattern's), "has a pig (in it)" (the pattern has none), ", and the pattern has a duck, not a
+// pig" (the row has no duck), "has a circle where the pattern has a square" and "The pattern goes ...". True, false, or null for a sentence
+// of none of these forms, which part 18's runs and modeled answers read instead.
+const oi1tRunsOf = (r) => r.reduce((acc, x) => { if (acc.length && acc[acc.length - 1][0] === x) acc[acc.length - 1][1] += 1; else acc.push([x, 1]); return acc; }, []);
+const oi1tLineSentence = (t, rows, allRows = rows) => { const pat = rows[0]; const row = rows[1] || rows[0]; const N2 = { one: 1, two: 2 }; let S = null; let m;
+  let x = t.replace(/[.!]$/, '').replace(/:.*$/, '').replace(/^And /, '').replace(/, so it is (?:not )?(?:a copy|in the same order)$/, '');
+  const likePat = / each time, the same as the pattern$/.test(x); const unlikePat = / each time, so it does not repeat the same way as the pattern$/.test(x);
+  x = x.replace(/ each time, (?:the same as the pattern|so it does not repeat the same way as the pattern)$/, ' each time');
+  if ((m = /^The pattern goes ([a-z]+(?:, [a-z]+)+)$/.exec(x))) return oi1tSame(pat, m[1].split(', ').map(oi1tWord));
+  if (/^It /.test(x)) { S = row; x = x.slice(3); }
+  else if ((m = /^([A-Za-z]+(?:, [a-z]+)+) (has .+|starts .+)$/.exec(x))) { const said = m[1].toLowerCase().split(', ').map(oi1tWord); if (said.some((w) => !w)) return null; S = allRows.find((r) => said.every((w, i) => r[i] === w)) || said; x = m[2]; }
+  else return null;
+  if ((m = new RegExp(`^starts with ${OI1T_TH}(?:, and the pattern starts with ${OI1T_TH})?$`).exec(x))) return S[0] === oi1tWord(m[1]) && (!m[2] || pat[0] === oi1tWord(m[2]));
+  if ((m = /^has (one|two) ([a-z]+) and then (one|two) ([a-z]+)( each time)?$/.exec(x))) { const a = oi1tWord(m[2]); const b = oi1tWord(m[4]); if (!a || !b) return null;
+    if (m[5]) { const u = [2, 3].map((n) => S.slice(0, n)).find((v) => S.length % v.length === 0 && S.every((y, i) => y === v[i % v.length]) && new Set(v).size === 2) || null; const up = oi1tUnitOf(pat);
+      return oi1tSame(u, [...Array(N2[m[1]]).fill(a), ...Array(N2[m[3]]).fill(b)]) && (!likePat || oi1tSame(up, u)) && (!unlikePat || !oi1tSame(up, u)); }
+    const r = oi1tRunsOf(S); return r.length >= 2 && r[0][0] === a && r[0][1] === N2[m[1]] && r[1][0] === b && r[1][1] === N2[m[3]]; }
+  if ((m = new RegExp(`^has ${OI1T_TH} where the pattern has ${OI1T_TH}$`).exec(x))) { const a = oi1tWord(m[1]); const b = oi1tWord(m[2]); return S.includes(a) && S.every((v, i) => v !== a || pat[i] === b); }
+  if ((m = new RegExp(`^has ${OI1T_TH}(?: in it)?(?:, and the pattern has ${OI1T_TH}, not ${OI1T_TH})?$`).exec(x))) { const a = oi1tWord(m[1]); if (!a) return null;
+    return S.includes(a) && !pat.includes(a) && (!m[2] || (pat.includes(oi1tWord(m[2])) && !S.includes(oi1tWord(m[2])) && oi1tWord(m[3]) === a)); }
+  return null; };
+// A run of animal sounds a line says (woof, quack, woof, quack), read as the animals that make them, where every one of them is drawn.
+const OI1T_SOUND_OF = { woof: 'dog', quack: 'duck', oink: 'pig' };
+const oi1tSoundRuns = (t) => [...String(t).toLowerCase().matchAll(/\b((?:woof|quack|oink)(?:, (?:woof|quack|oink))+)\b/g)].map((mm) => mm[1].split(', ').map((s) => OI1T_SOUND_OF[s]));
 const oi1tLesson = async (cfg) => {
   const MOD = cfg.mod; const mod = L.getModule(MOD); const BANKS = [...new Set(mod.generators)]; const script = mod.lesson.script;
   const gen = (g, n) => Array.from({ length: n }, (_, i) => ({ ...L.generateQuestion(g, i + 1), genId: g }));
@@ -24833,6 +24866,12 @@ const oi1tLesson = async (cfg) => {
           if (words.length === 1 && OI1T_THINGS.includes(tk)) run.push(tk);
           else { if (OI1T_THINGS.includes(firstW) && run.length) { run.push(firstW); flush(); } else flush(); if (OI1T_THINGS.includes(lastW) && words.length > 1) run = [lastW]; } }
         flush(); }
+      // Since round two's fixes (fix engineer FB; round two's Fable read, its S3): each sentence that is one of oi1tTruths' forms read true
+      // of the line's picture (oi1tLineSentence), and each run of sounds said read as its animals where every one of them is drawn.
+      const copyPics = pics.filter((v) => v && v.kind === 'copy');
+      if (copyPics.length) for (const t of ss.filter((y) => !/\?$/.test(y))) { const rows = copyPics[0].rows; const allRows = copyPics.flatMap((v) => v.rows);
+        if (oi1tLineSentence(t, rows, allRows) === false) out.push(`line ${li + 1} says ${t} over ${rows.map((r) => r.join('.')).join(' | ')}`);
+        const drawn = new Set(allRows.flat()); for (const run of oi1tSoundRuns(t)) if (run.every((a) => drawn.has(a)) && !allRows.some((r) => run.every((a, i) => r[i] === a))) out.push(`line ${li + 1} says the sounds of ${run.join(', ')} over ${allRows.map((r) => r.join('.')).join(' | ')}`); }
       for (const g of BANKS) { const [ask, ans] = cfg.kind[g]; ss.forEach((t, i) => { if (!ask.test(t) || !ss[i + 1] || !ans.test(ss[i + 1])) return; const said = ss[i + 1].replace(/!$/, ''); const v = pics[0] && pics[0].kind === 'copy' ? pics[0] : null; let q = null;
         if (/which|not/.test(g) && v) { const r = said.toLowerCase().split(', '); const pt = v.rows[0]; q = { prompt: t, visual: { kind: 'copy', rows: [pt] }, choices: [`row:${r.join('.')}`, `row:${(oi1tSame(r, pt) ? [...pt].reverse() : pt).join('.')}`] }; q.want = q.choices[0]; }
         else if (/gap/.test(g) && v) { const w = said.replace(/^The /, '').toLowerCase(); const other = v.rows[0].find((x) => x !== w) || OI1T_THINGS.find((x) => x !== w); q = { prompt: t, visual: v, choices: [L.oi1Piece(w), L.oi1Piece(other)] }; q.want = q.choices[0]; }
@@ -24876,6 +24915,11 @@ const oi1tLesson = async (cfg) => {
       q = first('p3-copy-which'); { const c = q.choices.find((x) => x !== q.answer); out.wrongRow = { ...q, explain: q.explain.replace(/^[^.]+\./, `${oi1tCap(L.oi1RowOf(c))}.`) }; }
       q = first('p3-copy-hear', (x) => x.answer === 'Yes' && /woof|quack|oink/.test(x.story)); out.heard = { ...q, whyNot: { No: { name: 'No', why: 'would mean it is not a copy, but it says the same actions in the same order.' } } };
       q = first('p3-copy-not'); { const c = q.choices.find((x) => x !== q.answer); const r = L.oi1RowOf(c); out.notReason = { ...q, whyNot: { [c]: { ...q.whyNot[c], why: `starts with ${r[1]}, and the pattern starts with ${r[0]}, so it is not a copy.` } } }; }
+      // Since round two's fixes (fix engineer FB; round two's Fable read, its S2, the reader's N6 and N14): over a row with the third thing in
+      // the second's place (a, c, a, c), the explanation saying the pattern has the thing the row kept, a, not c; and the reason after Yes
+      // saying the row has a in it, a thing the pattern has too.
+      q = first('p3-copy-yesno', (x) => x.answer === 'No' && x.visual.rows[1][0] === x.visual.rows[0][0]); { const [pa, pb] = q.visual.rows[0];
+        out.N6 = { ...q, explain: q.explain.replace(`the pattern has ${oi1tOneOf(pb)},`, `the pattern has ${oi1tOneOf(pa)},`) }; out.N14 = { ...q, whyNot: { Yes: { ...q.whyNot.Yes, why: q.whyNot.Yes.why.replace(/has [a-z ]+ in it\.$/, `has ${oi1tOneOf(pa)} in it.`) } } }; }
       return out; },
     // Part 17's plants (the Fable read's S6): a quarter of the yes or no kind's No rows in another order (a, a, b, b), and half of the
     // not-a-copy kind's answers in that order.
@@ -24885,7 +24929,14 @@ const oi1tLesson = async (cfg) => {
     // piece; the which line answered with the row that starts the other way; and the No line answered Yes.
     linePlants: (ls) => { const swap = (i, f) => ls.map((l, j) => (j === i ? f({ ...l }) : l)); const at = (re) => ls.findIndex((l) => re.test(l.say));
       return { drawn: swap(0, (l) => ({ ...l, show: { kind: 'copy', rows: [[...l.show.rows[0]].reverse()] } })), gap: swap(at(/^Quincy's copy has a piece missing/), (l) => ({ ...l, say: l.say.replace('The duck!', 'The pig!') })),
-        which: swap(at(/Which row is a copy of this pattern\?/), (l) => ({ ...l, say: l.say.replace('Circle, square, circle, square!', 'Square, circle, square, circle!') })), yesno: swap(at(/^Zelda makes a pattern of animals/), (l) => ({ ...l, say: l.say.replace('No!', 'Yes!') })) }; },
+        which: swap(at(/Which row is a copy of this pattern\?/), (l) => ({ ...l, say: l.say.replace('Circle, square, circle, square!', 'Square, circle, square, circle!') })), yesno: swap(at(/^Zelda makes a pattern of animals/), (l) => ({ ...l, say: l.say.replace('No!', 'Yes!') })),
+        // Since round two's fixes (fix engineer FB; round two's Fable read, its S3, the reader's plants): line 4's starts with told the wrong
+        // way round (P18b), and its two rows swapped in its picture (P18d); line 5's count said wrong (P18i); and the sounds line's animals
+        // drawn the other way round (P18h).
+        P18b: swap(at(/^Square, circle, square, circle is not a copy/), (l) => ({ ...l, say: l.say.replace('It starts with a square, and the pattern starts with a circle.', 'It starts with a circle, and the pattern starts with a square.') })),
+        P18d: swap(at(/^Square, circle, square, circle is not a copy/), (l) => ({ ...l, show: { kind: 'copy', rows: [l.show.rows[1], l.show.rows[0]] } })),
+        P18i: swap(at(/^Circle, circle, square, square is not a copy either/), (l) => ({ ...l, say: l.say.replace('two circles and then two squares', 'two circles and then one square') })),
+        P18h: swap(at(/^Patterns can be sounds too/), (l) => ({ ...l, show: { kind: 'copy', rows: [['duck', 'dog', 'duck', 'dog']] } })) }; },
     nears: (nearOf) => ({ which: nearOf('p3-copy-which', () => true, (q) => ({ ...q, visual: { kind: 'copy', rows: [['red', 'red', 'blue', 'blue']] } })), gap: nearOf('p3-copy-gap', () => true, (q) => ({ ...q, visual: { kind: 'copy', rows: [q.visual.rows[0], q.visual.rows[0]] } })),
       yesno: nearOf('p3-copy-yesno', (q) => q.answer === 'Yes', (q) => ({ ...q, visual: { kind: 'copy', rows: [q.visual.rows[0], [...q.visual.rows[0]].reverse()] } })), not: nearOf('p3-copy-not', () => true, (q) => ({ ...q, choices: q.choices.map(() => q.answer) })),
       hear: nearOf('p3-copy-hear', (q) => q.answer === 'Yes', (q) => ({ ...q, story: q.story.replace(/Now listen again: ([a-z]+), ([a-z]+),/, 'Now listen again: $2, $1,') })) }) });
@@ -24913,6 +24964,10 @@ const oi1tLesson = async (cfg) => {
       q = first('p4-copy-hear', (x) => x.answer === 'Yes' && /woof|quack|oink/.test(x.story)); out.heard = { ...q, whyNot: { No: { name: 'No', why: 'would mean it is not a copy, but it says the same actions in the same order.' } } };
       q = first('p4-copy-yesno', (x) => x.answer === 'Yes' && oi1tUnitOf(x.visual.rows[0]).length === 3); { const u = oi1tUnitOf(q.visual.rows[0]); out.yesKind = { ...q, explain: q.explain.replace(oi1tSayPart(u), oi1tSayPart(oi1tSwap(u))) }; }
       q = first('p4-copy-say'); { const c = q.choices.find((x) => x !== q.answer); out.sayKind = { ...q, explain: q.explain.replace(/^[^.]+\./, `${c.charAt(0).toUpperCase() + c.slice(1)}.`) }; }
+      // Since round two's fixes (fix engineer FB; round two's Fable read, its S2, the reader's N19): a second pattern heard with a third thing
+      // in it, its explanation saying the pattern has the thing the second one kept.
+      q = first('p4-copy-hear', (x) => x.answer === 'No' && /, and the pattern has [a-z ]+, not /.test(x.explain)); { const m = /^Listen to the pattern: ([a-z, ]+)\. Now listen again: ([a-z, ]+)\.$/.exec(q.story); const [x1, y1] = [m[1].split(', '), m[2].split(', ')]; const kept = y1.find((w) => x1.includes(w)); const gone = x1.find((w) => !y1.includes(w));
+        out.N19 = { ...q, explain: q.explain.replace(`the pattern has ${oi1tOneOf(gone)},`, `the pattern has ${oi1tOneOf(kept)},`) }; }
       return out; },
     // Part 17's plant (the Fable read's S6): half of the yes or no kind's No rows in another order (the row's pieces sorted).
     kindPlants: (Q) => ({ yesno: Q['p4-copy-yesno'].map((q, i) => (q.answer === 'No' && i % 2 === 0 ? { ...q, visual: { kind: 'copy', rows: [q.visual.rows[0], [...q.visual.rows[1]].sort()] } } : q)) }),
@@ -24920,7 +24975,10 @@ const oi1tLesson = async (cfg) => {
     // the other piece; the say-it line answered with the other part; and the No line answered Yes.
     linePlants: (ls) => { const swap = (i, f) => ls.map((l, j) => (j === i ? f({ ...l }) : l)); const at = (re) => ls.findIndex((l) => re.test(l.say));
       return { drawn: swap(0, (l) => ({ ...l, show: { kind: 'copy', rows: [[...l.show.rows[0]].reverse()] } })), gap: swap(at(/^Ulysses's copy has a piece missing/), (l) => ({ ...l, say: l.say.replace('The triangle!', 'The circle!') })),
-        say: swap(at(/Does this pattern go dog, duck, duck/), (l) => ({ ...l, say: l.say.replace('Dog, duck, duck!', 'Dog, dog, duck!') })), yesno: swap(at(/^The pattern goes pig, pig, dog/), (l) => ({ ...l, say: l.say.replace('No!', 'Yes!') })) }; },
+        say: swap(at(/Does this pattern go dog, duck, duck/), (l) => ({ ...l, say: l.say.replace('Dog, duck, duck!', 'Dog, dog, duck!') })), yesno: swap(at(/^The pattern goes pig, pig, dog/), (l) => ({ ...l, say: l.say.replace('No!', 'Yes!') })),
+        // Since round two's fixes (fix engineer FB; round two's Fable read, its S3, the reader's P18c): line 3's count said wrong, one red and
+        // then two blues over red, red, blue.
+        P18c: swap(at(/Red, red, blue has two reds and then one blue each time/), (l) => ({ ...l, say: l.say.replace('Red, red, blue has two reds and then one blue each time.', 'Red, red, blue has one red and then two blues each time.') })) }; },
     nears: (nearOf) => ({ which: nearOf('p4-copy-which', () => true, (q) => ({ ...q, visual: { kind: 'copy', rows: [['red', 'red', 'red', 'blue', 'blue', 'blue']] } })), say: nearOf('p4-copy-say', () => true, (q) => ({ ...q, visual: { kind: 'copy', rows: [['red', 'red', 'red', 'blue', 'blue', 'blue']] } })),
       gap: nearOf('p4-copy-gap', () => true, (q) => ({ ...q, visual: { kind: 'copy', rows: [q.visual.rows[0], q.visual.rows[1].map((t) => (t === '?' ? q.visual.rows[0][0] : '?'))] } })),
       yesno: nearOf('p4-copy-yesno', (q) => q.answer === 'Yes', (q) => ({ ...q, visual: { kind: 'copy', rows: [q.visual.rows[0], [...q.visual.rows[0]].reverse()] } })),

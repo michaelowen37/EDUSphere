@@ -9232,7 +9232,9 @@ STORIES['copy-a-pattern'] = {
 // both times, never the height. Every amount a line names is the amount its picture shows. The sand is wet, since dry sand slides
 // into a pile and keeps no shape; the cups are clear plastic, never glass; the water stays on a tray on the kitchen table with her
 // dad beside her, and the sandbox is in a backyard with his grandma kneeling in it. Each child is a one-off of their story alone
-// (Edgar and Opal, names no early-years story uses), and no core cast appears. No story says left or right.
+// (Edgar and Oakley, names no early-years story uses), and no core cast appears. No story says left or right. Oakley was Opal
+// until round one's fixes: Opal is two letters from Omar, who leads Two red cars in the same course (pass NR changed an earlier Opal
+// for that reason), and one sound from oval, a word the course teaches aloud three lessons before.
 STORIES['full-and-empty'] = {
   about: 'a sand tower that comes out as a little heap, a look inside the bucket before it is turned over, and the scoops that fill it to the top',
   more: [{ serial: 'S4423', after: 1, alt: 'The boy holding the blue bucket upside down over a little heap of sand, his grandma\'s sand tower beside it, his mouth open' }, { serial: 'S4424', after: 4, alt: 'The boy looking down into the blue bucket, a little sand way down at its bottom, his grandma beside him' }, { serial: 'S4425', after: 5, alt: 'The boy patting the sand flat at the top of the full blue bucket, his grandma smiling beside him' }, { serial: 'S4426', after: 6, alt: 'The boy holding up the blue bucket with nothing in it beside his own sand tower, as tall as the bucket, his grandma clapping' }],
@@ -9265,23 +9267,23 @@ STORIES['holds-more'] = {
   title: 'A lake for Dad', art: 'S4427', cast: [],
   alt: 'A dad sitting on a kitchen chair and wiping his forehead, a small girl beside a table with two cups on it, one tall and thin and one short and wide, both with nothing in them',
   words: [
-    'Dad came in from the garden, hot and dusty. I could drink a lake! he said. Pick me the cup that holds more water, Opal.',
-    'Two cups stood on the table, one tall and thin, one short and wide. The tall one! said Opal. It is taller, so it holds more!',
-    'Are you sure? asked Dad. How could we find out which one holds more? Opal thought hard, and then she knew. We can pour one into the other! she said.',
-    'Dad set both cups on a tray and filled the tall one to the top. Opal poured it into the wide cup with two hands. Glug, glug, glug.',
-    'Every drop went in, and Opal looked inside. It is not full yet! she said. There is still room, so the wide cup holds more, and the tall cup holds less!',
-    'Then they tried the other way. Dad filled the wide cup to the top. Opal poured it into the tall one, until water spilled over.',
-    'It spilled over! said Opal. The wide cup holds more! Then Dad filled it and drank his lake.',
+    'Dad came in from the garden, hot and dusty. I could drink a lake! he said. Pick me the cup that holds more water, Oakley.',
+    'Two cups stood on the table, one tall and thin, one short and wide. The tall one! said Oakley. It is taller, so it holds more!',
+    'Are you sure? asked Dad. How could we find out which one holds more? Oakley thought hard, and then she knew. We can pour one into the other! she said.',
+    'Dad set both cups on a tray and filled the tall one to the top. Oakley poured it into the wide cup with two hands. Glug, glug, glug.',
+    'Every drop went in, and Oakley looked inside. It is not full yet! she said. There is still room, so the wide cup holds more, and the tall cup holds less!',
+    'Then they tried the other way. Dad filled the wide cup to the top. Oakley poured it into the tall one, until water spilled over.',
+    'It spilled over! said Oakley. The wide cup holds more! Then Dad filled it and drank his lake.',
     'A taller cup does not always hold more, so pour one into the other to find out.',
   ],
   audio: [
-    '[warmly] Dad came in from the garden, hot and dusty. [in a big, tired voice, playfully] I could drink a lake! he said. Pick me the cup that holds more water, Opal.',
-    '[calmly] Two cups stood on the table, one tall and thin, one short and wide. [in a clear, quick voice, sure of herself] The tall one! said Opal. It is taller, so it holds more!',
-    '[in a big, tired voice, curious] Are you sure? asked Dad. How could we find out which one holds more? [pause] [thoughtful] Opal thought hard, and then she knew. [in a clear, quick voice, brightly] We can pour one into the other! she said.',
-    '[calmly] Dad set both cups on a tray and filled the tall one to the top. [slowly] Opal poured it into the wide cup with two hands. Glug, glug, glug.',
-    '[calmly] Every drop went in, and Opal looked inside. [in a clear, quick voice, surprised] It is not full yet! she said. There is still room, so the wide cup holds more, and the tall cup holds less!',
-    '[calmly] Then they tried the other way. [slowly] Dad filled the wide cup to the top. Opal poured it into the tall one, until water spilled over.',
-    '[in a clear, quick voice, delighted] It spilled over! said Opal. The wide cup holds more! [warmly] Then Dad filled it and drank his lake.',
+    '[warmly] Dad came in from the garden, hot and dusty. [in a big, tired voice, playfully] I could drink a lake! he said. Pick me the cup that holds more water, Oakley.',
+    '[calmly] Two cups stood on the table, one tall and thin, one short and wide. [in a clear, quick voice, sure of herself] The tall one! said Oakley. It is taller, so it holds more!',
+    '[in a big, tired voice, curious] Are you sure? asked Dad. How could we find out which one holds more? [pause] [thoughtful] Oakley thought hard, and then she knew. [in a clear, quick voice, brightly] We can pour one into the other! she said.',
+    '[calmly] Dad set both cups on a tray and filled the tall one to the top. [slowly] Oakley poured it into the wide cup with two hands. Glug, glug, glug.',
+    '[calmly] Every drop went in, and Oakley looked inside. [in a clear, quick voice, surprised] It is not full yet! she said. There is still room, so the wide cup holds more, and the tall cup holds less!',
+    '[calmly] Then they tried the other way. [slowly] Dad filled the wide cup to the top. Oakley poured it into the tall one, until water spilled over.',
+    '[in a clear, quick voice, delighted] It spilled over! said Oakley. The wide cup holds more! [warmly] Then Dad filled it and drank his lake.',
     '[slowly, warmly] A taller cup does not always hold more, so pour one into the other to find out.',
   ],
 };

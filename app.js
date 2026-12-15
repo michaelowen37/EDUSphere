@@ -55490,8 +55490,8 @@ function oj1YesNo3(rng) {
     const wrong = yes ? 'No' : 'Yes';
     const explain = drawn === 'full' ? (yes ? `Yes. The ${p} holds all the ${s} it can, right to the top, so it is full.` : `No. The ${p} holds all the ${s} it can, right to the top, so it is full, not empty.`)
         : (yes ? `Yes. Nothing is in the ${p}, so it is empty.` : `No. Nothing is in the ${p}, so it is empty, not full.`);
-    const why = drawn === 'full' ? (yes ? `would mean the ${p} is not full, but it holds all the ${s} it can.` : `would mean nothing is in the ${p}, but it is full, right to the top.`)
-        : (yes ? `would mean something is in the ${p}, but nothing is in it.` : `would mean the ${p} is full, but nothing is in it.`);
+    const why = drawn === 'full' ? (yes ? `would mean the ${p} is not full, but it holds all the ${s} it can.` : `would mean the ${p} is empty, but it is full, right to the top.`)
+        : (yes ? `would mean the ${p} is not empty, but nothing is in it.` : `would mean the ${p} is full, but nothing is in it.`);
     return { type: 'choice', story: null, prompt: `Is the ${p} ${asked}?`, choices: yesNo(rng), answer, aboutWords: [oj1Key3(p)], explain, visual: { kind: 'fill', show: [`${p}-${drawn}`] }, explainVisual: null,
         whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
 }
@@ -55544,9 +55544,10 @@ function oj1YesNo4(rng) {
     const seen = result === 'full' ? 'The water fills it right to the top, and none spills' : result === 'spill' ? 'The water spills over' : `The ${b} is not full`;
     const answer = yes ? 'Yes' : 'No';
     const wrong = yes ? 'No' : 'Yes';
-    const claim = form === 'same' ? `the ${a} and the ${b} hold the same amount` : `the ${a} holds ${form}`;
-    const notClaim = form === 'same' ? `the ${a} and the ${b} do not hold the same amount` : `the ${a} does not hold ${form}`;
-    const why = `would mean ${yes ? notClaim : claim}, but ${seen.charAt(0).toLowerCase()}${seen.slice(1)}.`;
+    const claim = form === 'same' ? 'they hold the same amount' : `the ${a} holds ${form}`;
+    const notClaim = form === 'same' ? 'they do not hold the same amount' : `the ${a} does not hold ${form}`;
+    const shown = result === 'full' ? 'the water fills it, and none spills' : result === 'spill' ? 'the water spills over' : `the ${b} is not full`;
+    const why = `would mean ${yes ? notClaim : claim}, but ${shown}.`;
     return { type: 'choice', story: oj1Story4(a, b), prompt, choices: yesNo(rng), answer, aboutWords: [oj1Key4(a, b)],
         explain: `${answer}. ${seen}, so ${truth.charAt(0).toLowerCase()}${truth.slice(1)}.`, visual: { kind: 'hold', pour: [a, b] }, explainVisual: null,
         whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
@@ -90861,7 +90862,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-15 09:03 AM CST';
+const BUILD_STAMP = '2026-12-15 10:00 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -94524,7 +94525,7 @@ function shortPhone() {
     }
     return SHORT_PHONE_SEEN.short;
 }
-const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fill|hold|fingers|sticks|where):/;
+const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fingers|fill|hold|sticks|where):/;
 const LETTER_TILE = 56;
 const loneLetterAmongPictures = (choices) => Array.isArray(choices) && choices.every((c) => ONE_PICTURE_CHOICE.test(String(c)) || /^[A-Za-z]$/.test(String(c))) && choices.some((c) => ONE_PICTURE_CHOICE.test(String(c))) && choices.some((c) => /^[A-Za-z]$/.test(String(c)));
 const PICTURE_COLUMN = 420;

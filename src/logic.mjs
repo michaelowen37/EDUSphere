@@ -6438,8 +6438,9 @@ function PREK3_MODULES() { return [
   },
   // Copy the pattern (pass OI, engineer E1, PK3 V.D.2 in part with Head Start's P-MATH 7 in part; the lead's outline, engineer E1's
   // words). In plain terms: a copy of a pattern is the same pattern again, the same things in the same order, starting the same way.
-  // Nigel and Vanya, new names read against every early-years name, play a copy game with their teacher, in its painting, P245, and its first
-  // line (since round one's fixes, pass OI, fix engineer FA: Nuri had sat by ear beside Noor, and Vika beside Vera, in this course). The lesson shows a pattern of colors, of shapes and of animals with a copy under it, says each out loud piece by piece, and shows
+  // Quincy and Zelda, new names read against every early-years name, play a copy game with their teacher, in its painting, P245, and its first
+  // line (since round one's fixes, pass OI, fix engineer FA: Nuri had sat by ear beside Noor, and Vika beside Vera, in this course; since
+  // round two's, fix engineer FB, the Fable read's C5: Nigel had sat by ear beside Nikhil and Nell, and Vanya beside Ana). The lesson shows a pattern of colors, of shapes and of animals with a copy under it, says each out loud piece by piece, and shows
   // what is not a copy: a row that starts the other way, a row in another order (two squares together) and a row with another thing in it
   // (a pig where the pattern has a duck), since a copy uses the same things. Patterns of sounds (woof, quack, oink) and of actions (clap,
   // stomp, jump) are heard, with no picture. Each kind its banks ask is asked on a line in the bank's own words with its answer in the next
@@ -6465,7 +6466,7 @@ function PREK3_MODULES() { return [
         'Try it with a grown-up near. Copy their claps and stomps, and copy a pattern of big blocks, red, blue, red, blue.'],
       keyIdea: 'A copy is the same pattern again: the same things, in the same order.',
       example: { kind: 'copy', rows: [['red', 'blue', 'red', 'blue'], ['red', 'blue', 'red', 'blue']], caption: 'Red, blue, red, blue, and its copy under it.' },
-      // P245 paints Nigel and Vanya copying their teacher's row of big blocks, on the line that says Nigel makes the copy, its second
+      // P245 paints Quincy and Zelda copying their teacher's row of big blocks, on the line that says Quincy makes the copy, its second
       // (step 1; since round one's fixes, both reads' C7: on the first line, whose words and drawing show only the teacher's row, it
       // showed the copy the second line says) (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the pattern shows.
       // Since round two's fixes (fix engineer FB; the Opus read's S3, the Fable read's C4) the teacher has black hair in a big high
@@ -6475,8 +6476,8 @@ function PREK3_MODULES() { return [
       script: [
         // Since round one's fixes (pass OI, fix engineer FA; the Fable read's C6) the first line says row, which the which kind's question
         // says, before a modeled question asks it.
-        { say: 'Nigel and Vanya play a copy game with their teacher. Their teacher makes a pattern in a row: red, blue, red, blue.', show: { kind: 'copy', rows: [['red', 'blue', 'red', 'blue']] } },
-        { say: 'Nigel makes a copy under it, piece by piece: red, blue, red, blue. Each thing in a pattern is a piece. A copy is the same pattern again, the same things in the same order.', show: { kind: 'copy', rows: [['red', 'blue', 'red', 'blue'], ['red', 'blue', 'red', 'blue']] } },
+        { say: 'Quincy and Zelda play a copy game with their teacher. Their teacher makes a pattern in a row: red, blue, red, blue.', show: { kind: 'copy', rows: [['red', 'blue', 'red', 'blue']] } },
+        { say: 'Quincy makes a copy under it, piece by piece: red, blue, red, blue. Each thing in a pattern is a piece. A copy is the same pattern again, the same things in the same order.', show: { kind: 'copy', rows: [['red', 'blue', 'red', 'blue'], ['red', 'blue', 'red', 'blue']] } },
         // The which kind, asked in its bank's own words with its answer in the next sentence.
         { say: 'Here is a pattern of shapes: circle, square, circle, square. Which row is a copy of this pattern? Circle, square, circle, square! Say the pattern out loud, and then say the copy. They say the same.', show: { kind: 'copy', rows: [['circle', 'square', 'circle', 'square'], ['circle', 'square', 'circle', 'square']] } },
         // What is not a copy, each way a bank shows it: the other way round, another order, another thing.
@@ -6484,11 +6485,11 @@ function PREK3_MODULES() { return [
         { say: 'Circle, circle, square, square is not a copy either. It has two circles and then two squares, so it is not in the same order.', show: { kind: 'copy', rows: [['circle', 'square', 'circle', 'square'], ['circle', 'circle', 'square', 'square']] } },
         { say: 'Circle, square, square, circle is not a copy of it, since it has two squares together in the middle.', show: { kind: 'copy', rows: [['circle', 'square', 'circle', 'square'], ['circle', 'square', 'square', 'circle']] } },
         // The yes or no kind, asked both ways.
-        { say: 'Vanya makes a pattern of animals: dog, duck, dog, duck. Under it is dog, pig, dog, pig. Is the row under the pattern a copy of it? No! It has a pig, and the pattern has a duck, not a pig. A copy uses the same things.', show: { kind: 'copy', rows: [['dog', 'duck', 'dog', 'duck'], ['dog', 'pig', 'dog', 'pig']] } },
-        { say: 'Now Vanya copies yellow, blue, yellow, blue. Is the row under the pattern a copy of it? Yes! Yellow, blue, yellow, blue, the same things in the same order.', show: { kind: 'copy', rows: [['yellow', 'blue', 'yellow', 'blue'], ['yellow', 'blue', 'yellow', 'blue']] } },
+        { say: 'Zelda makes a pattern of animals: dog, duck, dog, duck. Under it is dog, pig, dog, pig. Is the row under the pattern a copy of it? No! It has a pig, and the pattern has a duck, not a pig. A copy uses the same things.', show: { kind: 'copy', rows: [['dog', 'duck', 'dog', 'duck'], ['dog', 'pig', 'dog', 'pig']] } },
+        { say: 'Now Zelda copies yellow, blue, yellow, blue. Is the row under the pattern a copy of it? Yes! Yellow, blue, yellow, blue, the same things in the same order.', show: { kind: 'copy', rows: [['yellow', 'blue', 'yellow', 'blue'], ['yellow', 'blue', 'yellow', 'blue']] } },
         // The missing-piece kind, and since round one's fixes (the Fable read's S3) what the other piece would do there, in the words a
         // reason after a wrong tap says.
-        { say: 'Nigel\'s copy has a piece missing. Tap the piece that is missing from the copy. The duck! Say the pattern out loud: duck, pig, duck, pig. The copy goes the same way. A pig there would make one pig too many.', show: { kind: 'copy', rows: [['duck', 'pig', 'duck', 'pig'], ['duck', 'pig', '?', 'pig']] } },
+        { say: 'Quincy\'s copy has a piece missing. Tap the piece that is missing from the copy. The duck! Say the pattern out loud: duck, pig, duck, pig. The copy goes the same way. A pig there would make one pig too many.', show: { kind: 'copy', rows: [['duck', 'pig', 'duck', 'pig'], ['duck', 'pig', '?', 'pig']] } },
         // The not-a-copy kind. Since round two's fixes (pass OI, fix engineer FB; round two's Fable read, its S4) its last sentence says the
         // form the which kind's reason after a wrong tap says ("has a circle where the pattern has a triangle"), which no line had said; the
         // form it said before ("It has a circle in it, and the pattern has a square, not a circle") line 7 says.
@@ -8994,9 +8995,11 @@ function PREK_MODULES() { return [
   // Copy it again (pass OI, engineer E1, PK4 V.D.2 in part with Head Start's P-MATH 7 in part; the lead's outline, engineer E1's words).
   // In plain terms: a copy of a pattern is the same pattern again, the same things in the same order, and pre-K 4 copies three kinds, AB
   // (red, blue), AAB (red, red, blue) and ABB (red, blue, blue), told apart by saying each out loud: two reds and then one blue each time,
-  // or one red and then two blues. Nkosi and Voula, new names read against every early-years name, play a copy game with their teacher,
+  // or one red and then two blues. Ulysses and Sunniva, new names read against every early-years name, play a copy game with their teacher,
   // in its painting, P246, and its first line (since round one's fixes, pass OI, fix engineer FA: Vesna had sat by ear beside pre-K 3's
-  // Vera, and Naveen beside this course's Nadine; Voula's look is her own, where Vesna's had been P223's). Each kind its banks ask is asked on a line in the bank's own words with its answer in the
+  // Vera, and Naveen beside this course's Nadine; Sunniva's look is her own, where Vesna's had been P223's; since round two's fixes, fix
+  // engineer FB, the Fable read's C5: Voula had sat by ear beside Lola and Ana, and Nkosi starts with a sound an English device voice
+  // does not have). Each kind its banks ask is asked on a line in the bank's own words with its answer in the
   // next sentence; a row of another kind and a row with another thing in it are each shown as not a copy, since a copy uses the same
   // things. Copying comes before extending, so the lesson sits before Patterns, which builds on it. Copying with real things, the child's
   // own hands and voice, is the child's own, so the turn asks the child to copy a grown-up's claps and stomps and a pattern of big blocks.
@@ -9015,14 +9018,14 @@ function PREK_MODULES() { return [
         'Try it with a grown-up near. Copy their claps and stomps, and copy a pattern of big blocks, red, blue, blue, red, blue, blue.'],
       keyIdea: 'A copy is the same pattern again. Say it out loud, and it says the same.',
       example: { kind: 'copy', rows: [['red', 'red', 'blue', 'red', 'red', 'blue'], ['red', 'red', 'blue', 'red', 'red', 'blue']], caption: 'Red, red, blue, red, red, blue, and its copy under it.' },
-      // P246 paints Nkosi and Voula copying their teacher's row of big blocks, on the line that says Voula makes the copy, its second (step 1;
+      // P246 paints Ulysses and Sunniva copying their teacher's row of big blocks, on the line that says Sunniva makes the copy, its second (step 1;
       // since round one's fixes, both reads' C7: on the first line, whose words and drawing show only the teacher's row, it showed the copy
       // the second line says) (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the pattern shows.
       pictures: [{ serial: 'P246', alt: 'Two small children kneeling on a classroom rug with their teacher, a girl with sandy hair in a pixie cut and olive skin in a lavender dress setting the last big soft block of a row of six, red, red, blue, red, red, blue, right under her teacher\'s row of six big soft blocks, red, red, blue, red, red, blue, and a boy with dark-blond hair in a feathered shag and light tan skin in a navy striped shirt pointing at the rows, and their teacher kneeling beside them, a man with a curly ginger beard, short ginger hair and fair skin in a forest-green sweater vest, all three smiling', step: 1 }],
       script: [
         // Since round one's fixes (pass OI, fix engineer FA; the Fable read's C6) the first line says row before a question asks it.
-        { say: 'Nkosi and Voula play a copy game with their teacher. Their teacher makes a pattern in a row: red, red, blue, red, red, blue.', show: { kind: 'copy', rows: [['red', 'red', 'blue', 'red', 'red', 'blue']] } },
-        { say: 'Voula makes a copy under it, piece by piece: red, red, blue, red, red, blue. Each thing in a pattern is a piece. A copy is the same pattern again, the same things in the same order.', show: { kind: 'copy', rows: [['red', 'red', 'blue', 'red', 'red', 'blue'], ['red', 'red', 'blue', 'red', 'red', 'blue']] } },
+        { say: 'Ulysses and Sunniva play a copy game with their teacher. Their teacher makes a pattern in a row: red, red, blue, red, red, blue.', show: { kind: 'copy', rows: [['red', 'red', 'blue', 'red', 'red', 'blue']] } },
+        { say: 'Sunniva makes a copy under it, piece by piece: red, red, blue, red, red, blue. Each thing in a pattern is a piece. A copy is the same pattern again, the same things in the same order.', show: { kind: 'copy', rows: [['red', 'red', 'blue', 'red', 'red', 'blue'], ['red', 'red', 'blue', 'red', 'red', 'blue']] } },
         // The three kinds, each said out loud with what it has each time, each on a line and a picture of its own. Since round one's fixes
         // (the Opus read's consider 2) the ABB and the AB pattern are two lines: stacked on one paper they drew at about half the size of the
         // lines around them on a laptop and read like a pattern over a wrong copy. The AB line says its two-word part out loud (the Fable
@@ -9039,10 +9042,10 @@ function PREK_MODULES() { return [
         { say: 'Circle, circle, square, circle, circle, square is not a copy of it. It has two circles and then one square each time, so it does not repeat the same way as the pattern.', show: { kind: 'copy', rows: [['circle', 'square', 'square', 'circle', 'square', 'square'], ['circle', 'circle', 'square', 'circle', 'circle', 'square']] } },
         // The yes or no kind, asked both ways.
         { say: 'The pattern goes pig, pig, dog, pig, pig, dog. Under it is pig, pig, duck, pig, pig, duck. Is the row under the pattern a copy of it? No! It has a duck, and the pattern has a dog, not a duck. A copy uses the same things.', show: { kind: 'copy', rows: [['pig', 'pig', 'dog', 'pig', 'pig', 'dog'], ['pig', 'pig', 'duck', 'pig', 'pig', 'duck']] } },
-        { say: 'Voula copies yellow, blue, blue, yellow, blue, blue. Is the row under the pattern a copy of it? Yes! Yellow, blue, blue, yellow, blue, blue, the same things in the same order.', show: { kind: 'copy', rows: [['yellow', 'blue', 'blue', 'yellow', 'blue', 'blue'], ['yellow', 'blue', 'blue', 'yellow', 'blue', 'blue']] } },
+        { say: 'Sunniva copies yellow, blue, blue, yellow, blue, blue. Is the row under the pattern a copy of it? Yes! Yellow, blue, blue, yellow, blue, blue, the same things in the same order.', show: { kind: 'copy', rows: [['yellow', 'blue', 'blue', 'yellow', 'blue', 'blue'], ['yellow', 'blue', 'blue', 'yellow', 'blue', 'blue']] } },
         // The missing-piece kind, and since round one's fixes (the Fable read's S3) what the other piece would do there, in the words a
         // reason after a wrong tap says.
-        { say: 'Nkosi\'s copy has a piece missing. Tap the piece that is missing from the copy. The triangle! Say the pattern out loud: triangle, triangle, circle, triangle, triangle, circle. The copy goes the same way. A circle there would make one circle too many.', show: { kind: 'copy', rows: [['triangle', 'triangle', 'circle', 'triangle', 'triangle', 'circle'], ['triangle', 'triangle', 'circle', '?', 'triangle', 'circle']] } },
+        { say: 'Ulysses\'s copy has a piece missing. Tap the piece that is missing from the copy. The triangle! Say the pattern out loud: triangle, triangle, circle, triangle, triangle, circle. The copy goes the same way. A circle there would make one circle too many.', show: { kind: 'copy', rows: [['triangle', 'triangle', 'circle', 'triangle', 'triangle', 'circle'], ['triangle', 'triangle', 'circle', '?', 'triangle', 'circle']] } },
         // The heard kind, sounds and actions. Since round one's fixes (the Fable read's C3) each comes in two lines, what the patterns are
         // and then the question, where each had been one line of 55 to 83 words with no picture; the sounds' first line shows the animals
         // that make them. The actions are clap, stomp and jump (C4: clap and tap differ only at their start).

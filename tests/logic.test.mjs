@@ -24580,7 +24580,7 @@ const oh1tLesson = async (cfg) => {
 // to choke on (no beads, marbles, buttons or small blocks); (9) every picture drawn and named (OI1Copy and OI1Row at every place a
 // picture or a tile is drawn in src/ui.jsx); (10) the two new names in no other lesson, the painting's words the ledger's, the coloring
 // page in COLOR_PAGES; (11) the citations, V.D.2 and P-MATH 7 each in part, quoted word for word, with no pointer to a record; (11b) every run of actions
-// the lesson names, OI1_HEARD's alone; (12) the
+// the lesson names, OI1_HEARD's alone; (11c) a say-it question's wrong part never the words its pattern starts with; (12) the
 // module's place, its order, what it requires and why, and its skill; and (13) the echo rule: no first or later round shows one pair of
 // things twice, read from the pictures and the words heard by this test, and in a triple dose the price read and held to a bound, each
 // bank's keys made its own again its plant; (13b) every picture bank's keys meet another bank's.
@@ -24778,6 +24778,15 @@ const oi1tLesson = async (cfg) => {
   const actText = [...mod.lesson.paragraphs, ...script.map((l) => l.say), ...mod.sources].join(' ');
   bad.actions = actFaults(actText); info.actionRuns = actRuns(actText).length;
   plants.actions = actRuns(actText).length > 0 && actFaults(actText.replace(/\bstomp\b/, 'tap')).length > 0;
+  // 11c. A say-it question never offers, as its wrong part, the words the pattern starts with (pass OI, the records fix engineer, after the
+  // final read: tools/undo-alone.mjs found OI1_SAY_PAIRS held by nothing). An ABB row's first two pieces are the AB part (duck, pig, pig
+  // begins duck, pig), so a child who says the row from its start says the wrong choice first; round one's fixes offer AB with AAB and
+  // AAB with ABB, never AB as the other choice of an ABB row. Read on every dealt say-it question: the row said from its start does not
+  // begin with the wrong choice. Its plant: a question whose wrong choice is the row's first two pieces.
+  const sayBanks = BANKS.filter((g) => /-say$/.test(g)); const sayWords = (c) => String(c).split(', ');
+  const startsWrong = (q) => q.choices.some((c) => c !== q.answer && sayWords(c).every((w, i) => q.visual.rows[0][i] === w));
+  bad.sayStart = sayBanks.flatMap((g) => q2000[g].filter(startsWrong).slice(0, 2).map((q) => `${g}: ${q.prompt}`));
+  plants.sayStart = !sayBanks.length || sayBanks.every((g) => { const q = q2000[g][0]; const two = q.visual.rows[0].slice(0, 2).join(', '); return startsWrong({ ...q, choices: [q.answer, two === q.answer ? q.visual.rows[0].slice(0, 1).join(', ') : two] }); });
   // 12. Its place.
   const course = L.COURSES.find((c) => c.modules.some((m) => m.id === MOD));
   bad.place = course.id === cfg.pin[0] && mod.order === cfg.pin[1] && JSON.stringify(mod.requires) === JSON.stringify(cfg.requires) && cfg.requires.every((r) => mod.requiresWhy.includes(L.getModule(r).title)) && mod.requiresWhy.includes(mod.title) && mod.skill === 'Patterns' && BANKS.length === 5 && L.moduleRules(MOD).questions === 5 && (cfg.before || []).every((id) => L.getModule(id).order > mod.order && L.getModule(id).skill === mod.skill) ? [] : ['place'];

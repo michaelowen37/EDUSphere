@@ -164,6 +164,11 @@ const readInk = (page, b64) => (b64 ? page.evaluate(async (png) => {
   return n ? { w: (x1 - x0 + 1) / d, h: (y1 - y0 + 1) / d, area: n / (d * d) } : null;
 }, b64) : null);
 const browser = await chromium.launch();
+// The level each container on a tile is drawn to, as drawn (its data-level), beside the one table in logic.mjs says (oj1DrawnLevel): since
+// pass OJ's second fix round (fix engineer FB; round two's lesson read, its S5: the screen drawing a tile at six tenths of the table's level,
+// or a pre-K 3 level by its square root, passed the rules test, which reads the screen's code for its calls and not what it draws).
+const levelRead = [];
+const levelFaults = (lv) => levelRead.flatMap((r) => { const m = /^(fill|hold):([a-z]+)-([a-z]+)$/.exec(r.key); const want = lv(m[1], m[2], m[3]); return r.drawn.length === 1 && r.drawn[0][0] === m[2] && Math.abs(r.drawn[0][1] - want) < 0.001 ? [] : [`${r.theme} ${r.key} drawn ${JSON.stringify(r.drawn)}, the table ${want.toFixed(4)}`]; });
 const errors = []; const read = {}; let plantTurned = null; let nearMelted = null; let plantWide = null; let barLow = null; let barHigh = null; let plantTiles = null; let plantGrey = null; let plantRuled = null;
 // A square drawn in the page, white on a clear ground with a strip of its top edge (from its left corner, this many pixels long, deeper than
 // R) painted the dark theme's resting tile's own color, as a PNG: the bar's two cases (round one's code check).
@@ -189,7 +194,8 @@ for (const theme of ['light', 'dark']) {
     const shown = await page.evaluate(([g, s, m]) => window.__eduTest.showQuestion(g, Number(s), m), [gen, seed, mid]);
     if (!shown) { for (const x of list) read[theme + ' ' + x.key] = null; continue; }
     await screenIs('practice'); await page.waitForTimeout(150);
-    for (const x of list) { const b64 = await shoot(page, x.token); read[theme + ' ' + x.key] = b64 ? await readEdge(page, b64, TILES[theme]) : null;
+    for (const x of list) { if (/^(?:fill|hold):/.test(x.key)) levelRead.push({ theme, key: x.key, drawn: await page.evaluate((tok) => { const b = [...document.querySelectorAll('button[data-choice]')].find((e) => e.getAttribute('data-choice') === tok); return b ? [...b.querySelectorAll('[data-oj1-pot]')].map((g) => [g.getAttribute('data-oj1-pot'), Number(g.getAttribute('data-level'))]) : []; }, x.token) });
+      const b64 = await shoot(page, x.token); read[theme + ' ' + x.key] = b64 ? await readEdge(page, b64, TILES[theme]) : null;
       // The plant, once, in the dark theme: the jar, which reads, its every color turned the resting tile's own, caught.
       if (plantTurned === null && theme === 'dark' && x.key === 'icon:jar') { const p = await shoot(page, x.token, { all: TILES.dark[0] }); const r = p ? await readEdge(page, p, TILES.dark) : null; plantTurned = !!r && Math.min(...r.shares) < BAR;
         // The tiles' plant: the jar, which reads on the page's tiles, read against the grey the page was made to show, caught.
@@ -235,6 +241,11 @@ const perTheme = (t) => keys.filter((k) => k.startsWith(t + ' ') && read[k]).len
 ok(`every drawing a bank puts on an answer tile reads at its edge, 3 to 1 or better on ${Math.round(BAR * 100)} percent of it against the resting, right, wrong and ruled-out tiles, in the light theme (${perTheme('light')} drawings) and the dark theme (${perTheme('dark')}) (pass ND, EARMARKS A89; the key's outline turned the tile's color at seven units wide, caught; a square reading about 92 percent of its edge caught and one about 96 percent passed; the jar turned the tile's own colors, planted, caught, and the key's dark outline melted into the dark tile with its fill reading, passed)`,
   missing.length === 0 && short.length === 0 && perTheme('light') >= FLOORS.drawings && perTheme('dark') >= FLOORS.drawings && plantTurned === true && nearMelted === true && plantWide === true && barLow > 0 && barHigh > 0,
   { missing: missing.slice(0, 6), short: short.map((k) => k + ' ' + lowest(k).toFixed(3)).slice(0, 12), counts: [perTheme('light'), perTheme('dark')], plantTurned, nearMelted, plantWide, barLow, barHigh });
+// The levels: every container on a tile drawn where the table says, in both themes; its plant, the readings set against the table with
+// pre-K 3's not full yet drawn full, caught (the source plants, the screen's level times six tenths and pre-K 3's by its square root, each
+// caught by this check alone in pass OJ's second fix round, their logs in its report).
+const levelBad = levelFaults(L.oj1DrawnLevel); const levelPlant = levelFaults((k, p, lv) => (k === 'fill' && lv === 'half' ? 1 : L.oj1DrawnLevel(k, p, lv))).length > 0;
+ok(`every container on an answer tile is drawn to the level the one table in logic.mjs gives (oj1DrawnLevel, read from each drawing's data-level), ${levelRead.length} tiles in both themes (since pass OJ's second fix round; pre-K 3's not full yet planted as drawn full, caught)`, levelRead.length >= 100 && levelBad.length === 0 && levelPlant, { levelBad: levelBad.slice(0, 6), n: levelRead.length, levelPlant });
 const tileSet = (t) => Array.isArray(TILES[t]) && TILES[t].length === 4 && TILES[t].every((h) => /^#[0-9A-F]{6}$/.test(h)) && new Set(TILES[t]).size === 4;
 ok(`each theme's resting, right, wrong and ruled-out tiles are read from the page, not typed into the test (light ${(TILES.light || []).join(', ')}; dark ${(TILES.dark || []).join(', ')}; every tile turned grey in the page, read as that grey, and the jar caught on it; since round two's code read the belt read against the old ruled-out tile, #2C4238, planted, caught)`, tileSet('light') && tileSet('dark') && Array.isArray(plantTiles) && plantGrey === true && plantRuled === true, { TILES, plantTiles, plantGrey, plantRuled });
 // The print question's ink: in each size and theme, over seeds 1 to 2,000, how often the answer is the one extreme its question's kind gives

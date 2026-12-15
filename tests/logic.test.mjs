@@ -2506,6 +2506,7 @@ const oj1tPourClaims = (t, a, b, r, c = null) => { const x = String(t).toLowerCa
   if (/\bthey hold the same amount\b/.test(x)) out.push(r === 'full');
   if (/\bthey do not hold the same amount\b/.test(x)) out.push(r !== 'full');
   if (/\bthey hold different amounts\b/.test(x)) out.push(r !== 'full');
+  if (/\bone holds more\b/.test(x)) out.push(r !== 'full');
   if ((m = new RegExp(`\\bthe ${OJ1T_N} does not hold (more|less)\\b`).exec(x))) { const s = key(m[1]); const o = s === a ? b : a; out.push(!!s && (m[2] === 'more' ? !(cap(s) > cap(o) * 1.02) : !(cap(s) * 1.02 < cap(o)))); }
   if (/\bspills? over\b/.test(x)) out.push(r === 'spill');
   if (/\bnone spills\b/.test(x)) out.push(r === 'full');
@@ -2552,6 +2553,36 @@ const oj1tTruths = (q) => { const bad = []; let n = 0; const sents = (t) => Stri
     n += 1; const said = oj1tPourClaims(mm[1], a, b, r); const seen = oj1tPourClaims(mm[2], a, b, r);
     if (!said.length || !seen.length || !said.some((v) => !v) || seen.some((v) => !v)) bad.push(`reason for ${c} false: ${w.why}`); }
   return { bad, n }; };
+// Every pre-K 4 explanation and reason built again here in this test's own words and compared whole (since pass OJ's second fix round, fix
+// engineer FB; round two's lesson read, its S5: the judge above passes any sentence that holds one true claim it knows, so "the water
+// fills it, and none spills" and "It is too small, so the water spills over" each passed). Which container is which, what the pour does
+// and which holds more are this test's own (oj1tPour, oj1tCap, oj1tSay); a question it cannot read is named. Returns the differences.
+const oj1tRebuilt = (g, q) => { const v = q.visual; const out = []; const cap = oj1tCap; const say = oj1tSay;
+  const want = (what, got, exp) => { if (got !== exp) out.push(`${g} ${what}: ${got} | rebuilt: ${exp}`); };
+  if (g === 'p4-hold-spill' || g === 'p4-hold-room') { const [a, b] = v.pour; const r = oj1tPour(a, b); const A = say(a); const B = say(b); const more = /more/.test(q.prompt);
+    const big = cap(a) > cap(b) ? a : b; const small = big === a ? b : a; const ans = more ? big : small; const other = ans === a ? b : a; const spill = r === 'spill';
+    want('explain', q.explain, more ? (spill ? `The ${A}. When we pour it all into the ${B}, the water spills over, so the ${A} holds more.` : `The ${B}. The water from the ${A} does not fill it, so the ${B} holds more.`)
+      : (spill ? `The ${B}. It cannot hold all the water from the ${A}, so the ${B} holds less.` : `The ${A}. When we pour it all into the ${B}, there is room to spare, so the ${A} holds less.`));
+    const w = (q.whyNot || {})[`hold:${other}-empty`] || {}; want('reason name', w.name, `The ${say(other)}`);
+    want('reason', w.why, other === b ? (spill ? 'holds less. It cannot hold all the water, so the water spills over.' : 'holds more. It is not full, so it has room to spare.') : (spill ? 'holds more. When we pour it all in, the water spills over.' : 'holds less. When we pour it all in, there is room to spare.'));
+    return out; }
+  if (g === 'p4-hold-yesno') { const [a, b] = v.pour; const r = oj1tPour(a, b); const B = say(b);
+    const sm = new RegExp(`^Do the ${OJ1T_N} and the ${OJ1T_N} hold the same amount\\?$`).exec(q.prompt); const cm = new RegExp(`^Does the ${OJ1T_N} hold (more|less) than the ${OJ1T_N}\\?$`).exec(q.prompt);
+    if (!sm && !cm) return [`${g} unread: ${q.prompt}`]; const S = sm ? sm[1] : cm[1]; const O = sm ? sm[2] : cm[3]; const s = oj1tKey(S, a, b); const o = oj1tKey(O, a, b); if (!s || !o || s === o) return [`${g} unread names: ${q.prompt}`];
+    const form = sm ? 'same' : cm[2]; const yes = form === 'same' ? r === 'full' : r !== 'full' && (form === 'more' ? cap(s) > cap(o) : cap(s) < cap(o)); const ans = yes ? 'Yes' : 'No';
+    const seen = r === 'full' ? `The water fills the ${B} right to the top, and none spills` : r === 'spill' ? 'The water spills over' : `The ${B} is not full`;
+    want('explain', q.explain, r === 'full' ? `${ans}. ${seen}. They hold the same amount.` : `${ans}. ${seen}, so the ${S} holds ${cap(s) > cap(o) ? 'more' : 'less'} than the ${O}.`);
+    const wrong = yes ? 'No' : 'Yes'; const w = (q.whyNot || {})[wrong] || {}; const claim = form === 'same' ? 'they hold the same amount' : `the ${S} holds ${form}`; const notClaim = form === 'same' ? 'one holds more' : `the ${S} does not hold ${form}`;
+    const shown = r === 'full' ? `the water fills the ${B}, and none spills` : r === 'spill' ? 'the water spills over' : `the ${B} is not full`;
+    want('reason name', w.name, wrong); want('reason', w.why, `would mean ${wrong === 'Yes' ? claim : notClaim}, but ${shown}.`); return out; }
+  if (g === 'p4-hold-what') { const m = /^(?:The ([a-z]+) holds (?:more|less) than the ([a-z]+)|The ([a-z]+) and the ([a-z]+) hold the same amount)\. We fill the ([a-z]+) to the top and pour it all into the ([a-z]+)\.$/.exec(q.story || ''); if (!m) return [`${g} unread: ${q.story}`];
+    const a = m[5]; const b = m[6]; const r = oj1tPour(a, b); const flip = (m[1] || m[3]) !== a;
+    const rel = (x) => (x === 'full' ? (flip ? `the ${b} and the ${a} hold the same amount` : `the ${a} and the ${b} hold the same amount`) : flip ? `the ${b} holds ${x === 'spill' ? 'less' : 'more'} than the ${a}` : `the ${a} holds ${x === 'spill' ? 'more' : 'less'} than the ${b}`);
+    want('told', (q.story || '').split('. We fill')[0] + '.', `${rel(r).charAt(0).toUpperCase()}${rel(r).slice(1)}.`);
+    want('explain', q.explain, r === 'spill' ? `It spills over. The ${a} holds more, so the ${b} cannot hold all its water.` : r === 'full' ? 'It is full right to the top, and none spills. They hold the same amount.' : `It is not full. The ${a} holds less, so the ${b} has room to spare.`);
+    for (const lv of ['spill', 'full', 'half']) { if (`hold:${b}-${lv}` === q.answer) continue; const w = (q.whyNot || {})[`hold:${b}-${lv}`] || {}; want(`reason for ${lv}`, w.why, `would mean ${rel(lv === 'half' ? 'room' : lv)}.`); }
+    return out; }
+  return out; };
 const PREK_DERIVE = {
   // Learning words (pre-K 3): the one just like the picture shown; the one not like the two alike; whether the counted row holds the
   // number asked; the one in the group's color; and the shape the lesson says has those sides or corners.
@@ -25355,6 +25386,17 @@ const oj1tLesson = async (cfg) => {
     return out; };
   bad.caps = capsRead(OJ1T_SIZES);
   plants.caps = capsRead({ ...OJ1T_SIZES, vase: [10.5, 10.5, 80] }).length > 0 && capsRead(OJ1T_SIZES, [['bluejara', 'orangejara'], ['orangejarb', 'bluejarb'], ['bluecupb', 'orangecupb'], ['bluecupb', 'orangecupb']]).some((x) => /blue one holds more/.test(x));
+  // 7c. Each twin name pair dealt holding more, less and the same (since pass OJ's second fix round, fix engineer FB; round two's lesson
+  // read, its S5: the twins' same pairs never dealt passed, and then "Do the blue jar and the orange jar hold the same amount?" was always
+  // No): over the comparing banks' dealt pours, the blue one of each pair of names holds more, less and the same amount, each at least
+  // once. Its plant: the same pairs taken out of what was dealt, caught.
+  const twinDeals = (qs) => { const t = {}; for (const q of qs) { const pr = q.visual && Array.isArray(q.visual.pour) ? q.visual.pour : null; if (!pr || !pr.every((n) => OJ1T_SAY[n])) continue;
+    const blue = pr.find((n) => /^blue/.test(OJ1T_SAY[n])); const orange = pr.find((n) => n !== blue); if (!blue || !orange) continue; const k = `${OJ1T_SAY[blue]} and ${OJ1T_SAY[orange]}`; const rr = oj1tCap(blue) / oj1tCap(orange);
+    (t[k] = t[k] || new Set()).add(Math.abs(rr - 1) < 0.02 ? 'same' : rr > 1 ? 'more' : 'less'); } return t; };
+  const twinShort = (t) => { const kinds = [...new Set(Object.values(OJ1T_SAY).map((x) => x.split(' ')[1]))]; return kinds.filter((kd) => { const k = `blue ${kd} and orange ${kd}`; return !t[k] || t[k].size < 3; }); };
+  const compared = pk4 ? BANKS.filter((g) => /^p4-hold-(?:spill|room|yesno)$/.test(g)).flatMap((g) => q2000[g]) : [];
+  if (pk4) { bad.caps.push(...twinShort(twinDeals(compared)).map((kd) => `the blue ${kd} and the orange ${kd} not dealt holding more, less and the same`));
+    plants.caps = plants.caps && twinShort(twinDeals(compared.filter((q) => !q.visual || !Array.isArray(q.visual.pour) || oj1tPour(q.visual.pour[0], q.visual.pour[1]) !== 'full'))).length > 0; }
   info.caps = `${Object.keys(OJ1T_SIZES).length} containers (${L.OJ1_SEVEN.length} by name and ${Object.keys(OJ1T_SAY).length} twins), ${L.OJ1_PAIRS.length} pairs, ${L.OJ1_TWIN_PAIRS.length} twin pairs and ${L.OJ1_SAME.length + L.OJ1_TWIN_SAME.length} same pairs`;
   // 7b. The levels drawn (since pass OJ's fix round, round one's lesson read: no check read how high a container was drawn, and a level
   // written into the screen code was held by nothing). One table in logic.mjs says how high each level of each container is drawn
@@ -25396,16 +25438,34 @@ const oj1tLesson = async (cfg) => {
   const qWords = BANKS.flatMap((g) => q2000[g].slice(0, 400).map((q) => `${q.story || ''} ${q.prompt} ${q.explain}`));
   const qSetups = BANKS.flatMap((g) => q2000[g].slice(0, 400).map((q) => `${q.story || ''} ${q.prompt}`));
   const pic = mod.lesson.pictures[0];
-  const waterRead = (ls, ps, qs) => { const at = sceneAt(ls); const out = [];
-    const read = (t, scene) => { const wet = WATER_DO.test(t) || WATER_PLACE.test(t); if (!wet) return; if (ALONE.test(t)) out.push(`water alone: ${t.slice(0, 50)}`); else if (!scene && !BESIDE.test(t)) out.push(`water with no grown-up: ${t.slice(0, 50)}`); };
-    ls.forEach((t, i) => read(t, at >= 0 && i >= at)); ps.forEach((t) => read(t, false)); qs.forEach((t) => read(t, false)); return out; };
-  const safeRead = (tt, qw) => [...[...tt, ...qw, pic.alt].filter((t) => SMALL.test(t)).map((t) => t.slice(0, 50)), ...[...tt].filter((t) => !/\bgrown-up\b/.test(t)).map((t) => `no grown-up: ${t.slice(0, 40)}`)];
+  // Since pass OJ's second fix round (fix engineer FB; round two's lesson read, its S5: "We fill the bathtub right to the top." on a line
+  // after the scene's, a pond on pre-K 3's line 3 and a child carrying a tub of water to the sink each passed, since any line after the
+  // scene's was safe and we counted as a grown-up anywhere): the scene's grown-up covers only the scene's own place (the place its line
+  // names), so a line that names another water place (a sink, a bath, a bathtub, a pool or a pond) or has a child carry water needs its own
+  // grown-up or teacher; we counts as the grown-up's own voice only in a question's setup, and never beside a bath, a pool or a pond; and
+  // a line before the scene's, or a paragraph, needs its own grown-up or teacher.
+  const CARRY = /\bcarr(?:y|ies|ied|ying)\b/i; const DEEP = /\bbath(?:tub)?\b|\bbath time\b|\bpool\b|\bpond\b/i;
+  const waterRead = (ls, ps, qs) => { const at = sceneAt(ls); const out = []; const home = at >= 0 ? (WATER_PLACE.exec(ls[at]) || [''])[0].toLowerCase() : '';
+    const places = (t) => [...t.matchAll(new RegExp(WATER_PLACE.source, 'gi'))].map((m) => m[0].toLowerCase());
+    const read = (t, scene, setup) => { const wet = WATER_DO.test(t) || WATER_PLACE.test(t); if (!wet) return;
+      if (ALONE.test(t)) { out.push(`water alone: ${t.slice(0, 50)}`); return; }
+      const own = /\b(?:grown-up|teacher)\b/i.test(t) || (setup && /\bwe\b/i.test(t) && !DEEP.test(t));
+      const elsewhere = places(t).some((x) => x !== home) || CARRY.test(t);
+      if ((!scene || elsewhere) && !own) out.push(`water with no grown-up of its own: ${t.slice(0, 50)}`); };
+    ls.forEach((t, i) => read(t, at >= 0 && i >= at, false)); ps.forEach((t) => read(t, false, false)); qs.forEach((t) => read(t, false, true)); return out; };
+  // The turns and the try-it paragraph: a grown-up right beside the child (since pass OJ's second fix round; "a grown-up near" passed).
+  const safeRead = (tt, qw) => [...[...tt, ...qw, pic.alt].filter((t) => SMALL.test(t)).map((t) => t.slice(0, 50)), ...[...tt].filter((t) => !/\bgrown-up\b[^.]*\bright beside\b/.test(t)).map((t) => `no grown-up right beside: ${t.slice(0, 40)}`)];
   bad.safe = [...safeRead([...turns, tryIt], qWords), ...waterRead(lines, mod.lesson.paragraphs, [...new Set(qSetups)])].slice(0, 5);
-  // Its plants: rice in a turn; a line after the scene's that carries water alone (round one's C8); a line before it at the water table with
-  // no grown-up; a paragraph that names a sink and no water; and a question's story that pours water with no one beside.
+  // Its plants: rice in a turn; a turn with a grown-up near; a line after the scene's that carries water alone (round one's C8); a line
+  // before it at the water table with no grown-up; a paragraph that names a sink and no water; a question's story that pours water with no
+  // one beside; and round two's: a line after the scene's that fills a bathtub with we, one that sends a child to a pond, and one where a
+  // child carries water to the sink, each with no grown-up of its own.
   const after = (t) => [...lines.slice(0, Math.max(0, sceneAt(lines)) + 1), t, ...lines.slice(Math.max(0, sceneAt(lines)) + 1)];
-  plants.safe = safeRead(['Now pour some rice from a cup into a bowl, with a grown-up near.'], []).length > 0 && waterRead(after(`${cfg.names[0]} carries a bucket of water alone.`), [], []).length > 0
-    && waterRead([`${cfg.names[0]} plays at the water table.`, ...lines], [], []).length > 0 && waterRead(lines, [`${cfg.names[1]} plays at the sink.`], []).length > 0 && waterRead(lines, [], [`${cfg.names[1]} pours the water into the bowl. Which picture shows the bowl now?`]).length > 0;
+  plants.safe = safeRead(['Now pour some rice from a cup into a bowl, with a grown-up right beside you.'], []).length > 0 && safeRead(['Now you try, with a grown-up near. Fill a cup with water.'], []).length > 0
+    && waterRead(after(`${cfg.names[0]} carries a bucket of water alone.`), [], []).length > 0
+    && waterRead([`${cfg.names[0]} plays at the water table.`, ...lines], [], []).length > 0 && waterRead(lines, [`${cfg.names[1]} plays at the sink.`], []).length > 0 && waterRead(lines, [], [`${cfg.names[1]} pours the water into the bowl. Which picture shows the bowl now?`]).length > 0
+    && waterRead(after('We fill the bathtub right to the top. Here are two jars.'), [], []).length > 0 && waterRead(after(`${cfg.names[1]} can dip it in the pond for more.`), [], []).length > 0
+    && waterRead(after(`${cfg.names[1]} carries the tub of water to the sink.`), [], []).length > 0;
   // 9. Every picture drawn and named, and drawn at every place, at one scale for a question.
   const shows = [...script.flatMap((s) => (s.show ? [s.show] : [])), mod.lesson.example, ...BANKS.flatMap((g) => q2000[g].slice(0, 400).map((q) => q.visual).filter(Boolean))];
   const drawable = (v) => (v.kind === 'fill' && !pk4 ? Array.isArray(v.show) && v.show.length >= 1 && v.show.length <= 3 && v.show.every((s) => !!oj1tFill(`fill:${s}`)) && v.show.every((s) => L.oj1FillOf(`fill:${s}`))
@@ -25485,6 +25545,14 @@ const oj1tLesson = async (cfg) => {
   const firstOf = (g, f = () => true) => (q2000[g] || []).find(f);
   const truthPlants = cfg.truthPlants(firstOf); info.truthPlants = Object.keys(truthPlants).length;
   plants.truths = Object.values(truthPlants).every((q) => q && oj1tTruths(q).bad.length > 0);
+  // 14b. At pre-K 4 every explanation and reason built again in this test's own words and compared whole (oj1tRebuilt, since pass OJ's
+  // second fix round); its plants: round two's, the spill kind's reason saying "It is too small" and the yes or no's "the water fills it",
+  // each inside an otherwise true sentence, caught.
+  const rebuilt = pk4 ? BANKS.flatMap((g) => q2000[g].slice(0, 600).flatMap((q) => oj1tRebuilt(g, q))) : [];
+  bad.rebuilt = rebuilt.slice(0, 5); info.rebuilt = pk4 ? BANKS.filter((g) => g !== 'p4-hold-full').length * 600 : 0;
+  if (pk4) { const sq = firstOf('p4-hold-spill', (x) => Object.values(x.whyNot)[0].why.startsWith('holds less. It cannot')); const yq = firstOf('p4-hold-yesno', (x) => /none spills\.$/.test(Object.values(x.whyNot)[0].why));
+    plants.rebuilt = !!sq && !!yq && oj1tRebuilt('p4-hold-spill', { ...sq, whyNot: Object.fromEntries(Object.entries(sq.whyNot).map(([k, w]) => [k, { ...w, why: 'holds less. It is too small, so the water spills over.' }])) }).length > 0
+      && oj1tRebuilt('p4-hold-yesno', { ...yq, whyNot: Object.fromEntries(Object.entries(yq.whyNot).map(([k, w]) => [k, { ...w, why: w.why.replace(/fills the [a-z ]+, and none spills/, 'fills it, and none spills') }])) }).length > 0; }
   // 15. The children who know part of the rule, each read over the rounds as built (a round passed at four right of five), under a bound
   // about three points over its reading (cfg.children), each with a plant that builds the rounds again in a way that child would pass.
   // A child's score on a question is the chance it is right: 1, 0, or one over the tiles it would tap among. A bound may also hold a

@@ -6535,7 +6535,7 @@ function PREK3_MODULES() { return [
     tagline: 'All it can hold, or nothing',
     lesson: {
       paragraphs: ['Full means a thing holds all it can, right to the top. A full cup holds all the water it can.',
-        'Empty means nothing is in it. When we pour all the water out, the cup is empty. A cup with a little water in it is not full yet, since there is room for more.',
+        'Empty means nothing is in it. When all the water is poured out, the cup is empty. A cup with a little water in it is not full yet, since there is room for more.',
         'Full and empty work for sand, blocks and apples too. A bucket of sand, a box of big blocks and a basket of apples can each be full or empty.',
         'Try it with a grown-up right beside you, at a sink or a water table. Fill a cup with water, right to the top, and say full. Then pour it all out, and say empty.'],
       keyIdea: 'Full means it holds all it can. Empty means nothing is in it.',
@@ -10328,9 +10328,10 @@ function PREK_MODULES() { return [
   // always hold more: the tall, thin glass holds the same amount as the short, wide bowl, and the short, wide tub holds more than the tall,
   // thin vase, while the taller bucket holds more than the pot, so the lesson says to pour to find out, and no bank can be answered by the
   // taller or the bigger drawing (OJ1_PAIRS). Every pour a line or a bank draws is worked out from what each container holds (oj1Cap,
-  // oj1Pour), and each container is drawn at its true size on one scale (OJ1Hold in src/ui.jsx). Since pass OJ's fix round a blue jar and an
-  // orange jar (and a blue cup and an orange cup in the banks) can be told apart only by their colors, never by what a name says they hold,
-  // so a line pours one into the other: only the pour tells (OJ1_TWIN_PAIRS). The lesson models each way its banks ask in the bank's own
+  // oj1Pour), and each container is drawn at its true size on one scale (OJ1Hold in src/ui.jsx). Since pass OJ's fix round blue and orange jars
+  // and cups are named only by their colors, each name on two shapes (a tall, thin one and a short, wide one), so a name never says which
+  // holds more, and a line pours one into the other: only the pour tells (OJ1_TWIN_PAIRS; since pass OJ's second fix round both the jars
+  // and the cups are on a line, the jars shown empty first, and a line says jars and cups come in many sizes). The lesson models each way its banks ask in the bank's own
   // words with the answer in the next sentence: which holds more and which holds less over a pour that spills and over one that leaves room
   // to spare, yes or no about the same amount, more and less, which picture shows a container after a pour when we know which holds more,
   // which holds less, or that the two hold the same amount, and which one is full or empty. The hands-on comparing and the child's own words
@@ -10397,7 +10398,7 @@ function PREK_MODULES() { return [
         { say: 'To find which holds more, pour one into the other. The tall glass fills the short, wide bowl right to the top, so they hold the same amount.', show: { kind: 'hold', pour: ['glass', 'bowl'] } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.2 (recognizes and compares the capacity of containers through hands-on experiences with liquids and other materials and uses language including full, empty, more, less, or same amount.), in part, since the lesson teaches full and empty, and compares how much two containers hold by filling one right to the top and pouring it all into the other, the one whose water spills over holding more and the other less, and two that fill each other right to the top holding the same amount, with a glass, a bowl, a jar, a pot, a vase, a bucket and a tub of water, and with two jars and two cups told apart only by their colors, blue and orange, so only the pour tells, teaches that a taller container does not always hold more, and asks the child which holds more, which holds less, yes or no about the same amount, more and less, asked about either container, what a pour does when we know which holds more, which holds less or that they hold the same amount, and which one is full or empty, with a turn of the child\'s own to pour water or sand with a grown-up right beside them, say which holds more, and help pour the water out, while the child\'s own hands-on comparing with liquids and other materials and the child\'s own use of the words full, empty, more, less and same amount in talk are the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 48 to 60 month progression reads "With some adult support, uses measurable attributes to make comparisons, such as identifies objects as the same/different and more/less.", since the lesson compares how much containers hold, more, less or the same amount, by pouring one into the other, the voice the adult support.'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.2 (recognizes and compares the capacity of containers through hands-on experiences with liquids and other materials and uses language including full, empty, more, less, or same amount.), in part, since the lesson teaches full and empty, and compares how much two containers hold by filling one right to the top and pouring it all into the other, the one whose water spills over holding more and the other less, and two that fill each other right to the top holding the same amount, with a glass, a bowl, a jar, a pot, a vase, a bucket and a tub of water, and with blue and orange jars and cups, named only by their colors, each name on two shapes, so only the pour tells, teaches that a taller container does not always hold more, and asks the child which holds more, which holds less, yes or no about the same amount, more and less, asked about either container, what a pour does when we know which holds more, which holds less or that they hold the same amount, and which one is full or empty, with a turn of the child\'s own to pour water or sand with a grown-up right beside them, say which holds more, and help pour the water out, while the child\'s own hands-on comparing with liquids and other materials and the child\'s own use of the words full, empty, more, less and same amount in talk are the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 48 to 60 month progression reads "With some adult support, uses measurable attributes to make comparisons, such as identifies objects as the same/different and more/less.", since the lesson compares how much containers hold, more, less or the same amount, by pouring one into the other, the voice the adult support.'],
     generators: ['p4-hold-spill', 'p4-hold-room', 'p4-hold-yesno', 'p4-hold-what', 'p4-hold-full'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
@@ -41681,7 +41682,8 @@ Object.assign(GENERATORS, {
 // questions that compare (p4-hold-spill, p4-hold-room and p4-hold-yesno) pour between two of one kind that a name cannot tell apart (the
 // twins, OJ1_TWIN_PAIRS): a blue jar and an orange jar, or a blue cup and an orange cup, of different shapes, holding two to one, the taller
 // holding more in half of the pairs and less in the other half, and the blue one holding more in half and the orange one in the other half,
-// so only the pour tells which holds more (each twin's name is its color and its kind, oj1Name). The pairs that hold the same amount
+// so only the pour tells which holds more (each twin's name is its color and its kind, oj1Name: blue and orange jars and cups, named only
+// by their colors, each name on two shapes). The pairs that hold the same amount
 // (OJ1_SAME, and the twins' OJ1_TWIN_SAME) are a tall one beside a short, wide one, or two of a size: the glass and the bowl, the vase and
 // the pot, the jar and the pot, the bucket and the tub, and a tall blue jar and a short orange jar, a tall orange cup and a short blue cup.
 // The rules test's oj1tLesson measures each child who knows part of the rule: the taller, the bigger drawing, the wider, the one who knows
@@ -41877,14 +41879,17 @@ function oj1YesNo4(rng) { const form = pick(rng, ['same', 'more', 'less']); cons
   const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
   // The reason after the wrong tap, at most eighteen words with its Yes or No: what that answer would mean, and what the pour shows, the
   // container the water fills named (round one's lesson read: "the water fills it" after "the pot" read as the pot, poured from). Said
-  // "they hold different amounts" for a No to the same amount, since with a twin's name the longer "they do not hold the same amount"
-  // ran to twenty words.
+  // "one holds more" for a No to the same amount, since with a twin's name the longer "they do not hold the same amount" ran to twenty
+  // words, and since pass OJ's second fix round in words the lesson's lines say (round two's lesson read, its C2: "they hold different
+  // amounts" used two words no line says).
   const claim = form === 'same' ? 'they hold the same amount' : `the ${S} holds ${form}`;
-  const notClaim = form === 'same' ? 'they hold different amounts' : `the ${S} does not hold ${form}`;
+  const notClaim = form === 'same' ? 'one holds more' : `the ${S} does not hold ${form}`;
   const shown = result === 'full' ? `the water fills the ${B}, and none spills` : result === 'spill' ? 'the water spills over' : `the ${B} is not full`;
   const why = `would mean ${yes ? notClaim : claim}, but ${shown}.`;
   return { type: 'choice', story: oj1Story4(a, b), prompt, choices: yesNo(rng), answer, aboutWords: [oj1Key4(a, b)],
-    explain: `${answer}. ${seen}, so ${truth}.`, visual: { kind: 'hold', pour: [a, b] }, explainVisual: null,
+    // A pour that fills says so, then "They hold the same amount." (since pass OJ's second fix round, round two's lesson read, its C1: with
+    // a twin's names the one sentence ran to 25 words).
+    explain: result === 'full' ? `${answer}. ${seen}. They hold the same amount.` : `${answer}. ${seen}, so ${truth}.`, visual: { kind: 'hold', pour: [a, b] }, explainVisual: null,
     whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] }; }
 // The pot holds more than the glass. We fill the pot and pour it all into the glass. Which picture shows the glass now? (pre-K 4) What each
 // holds told, and the second container three ways to tap: spilling over, full to the top and with room to spare; the answer worked out from

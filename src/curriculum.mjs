@@ -447,7 +447,7 @@ const PREK_TAUGHT = [
       // Pass OE (engineer E4): composing and decomposing sets up to five, taught whole in Put together, take apart.
       { framework: 'TEKS', code: 'PK3.V.A.7', text: 'Child explores composing and decomposing sets of objects up to 5 with support.', moduleIds: ['put-together'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.4', text: 'Compares numbers.', moduleIds: ['more-or-fewer'] },
-      { framework: 'CCSS', code: 'ELOF.P-MATH.8', text: 'Measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.', moduleIds: ['big-and-little', 'big-and-small'] },
+      { framework: 'CCSS', code: 'ELOF.P-MATH.8', text: 'Measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.', moduleIds: ['big-and-little', 'big-and-small', 'full-and-empty'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.1', text: 'Knows number names and the count sequence.', moduleIds: ['one-and-two', 'more-or-fewer', 'one-more-one-fewer', 'count-to-ten'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.3', text: 'Understands the relationship between numbers and quantities.', moduleIds: ['one-and-two', 'more-or-fewer', 'one-more-one-fewer', 'show-how-many'] },
       // Pass ME, earmark E12 part two: joining and separating, read in full in TEA's PK3 Streamlined Version (Domain V, B. Joining
@@ -474,6 +474,11 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK3.V.D.2', text: 'Child duplicates simple repeating AB patterns using objects, actions, or sounds.', moduleIds: ['copy-the-pattern'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.7', text: 'Understands simple patterns.', moduleIds: ['copy-the-pattern'] },
       { framework: 'TEKS', code: 'PK3.V.C.1', text: 'Child explores the heights or lengths of people or objects and uses language including bigger, smaller, longer, shorter, or taller with support.', moduleIds: ['big-and-small'] },
+      // Pass OJ (engineer E1): Full and empty, full, empty and not full yet shown with water, sand, big blocks and apples in a cup, a bowl, a
+      // bucket, a bathtub, a box and a basket, and asked which is full, which is empty and which can hold more now, in part (the child's own
+      // hands-on filling and pouring, with a grown-up beside, and the child's own use of the words in talk are the child's own), and joins
+      // the P-MATH 8 row above.
+      { framework: 'TEKS', code: 'PK3.V.C.2', text: 'Child explores the capacity of containers through hands-on experiences with liquids and other materials and uses language including full or empty with support.', moduleIds: ['full-and-empty'] },
       // Pass MR (round one's standards check): I.C.1's list is joined by "or", any of its ways, so its kind words (Please and thank you)
       // and its nonverbal skills (Talking with a friend) teach it between them, each in part; I.A.1's personal boundaries, a friend's
       // personal space, are Talking with a friend's, while where one's own body is in space as it moves waited (EARMARKS E12) until pass
@@ -729,6 +734,10 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK4.V.B.4', text: 'Child uses positional words including first, last, above, below, front, behind, next to, and between.', moduleIds: ['above-below-between', 'first-and-last'] },
       { framework: 'TEKS', code: 'PK4.V.B.2', text: 'Child recognizes three-dimensional shapes including spheres, cubes, cylinders, and cones.', moduleIds: ['match-the-solids'] },
       { framework: 'TEKS', code: 'PK4.V.C.1', text: 'Child recognizes and compares the attributes of heights or lengths of people or objects using language including longer, shorter, taller, higher, lower or same.', moduleIds: ['bigger-and-smaller'] },
+      // Pass OJ (engineer E1): Which holds more?, full, empty, holds more, holds less and the same amount found by pouring one container into
+      // another, the taller one not always holding more, in part (the child's own hands-on pouring with water or sand, with a grown-up near,
+      // and the child's own use of the words in talk are the child's own), and joins the P-MATH 8 row below.
+      { framework: 'TEKS', code: 'PK4.V.C.2', text: 'Child recognizes and compares the capacity of containers through hands-on experiences with liquids and other materials and uses language including full, empty, more, less, or same amount.', moduleIds: ['holds-more'] },
       { framework: 'TEKS', code: 'PK4.V.D.1', text: 'Child sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different.', moduleIds: ['colours', 'same-and-different', 'match-the-vehicles', 'match-the-things', 'match-the-water-animals', 'match-the-land-animals', 'match-the-shapes', 'match-the-solids'] },
       // Pass OI (engineer E1): Copy it again, AB, AAB and ABB patterns copied with colors, shapes and animals, and heard as claps, stomps and
       // animal sounds, in part (the child's own copying with real things, with hands and with voice, is the child's own), and joins the P-MATH 7 row below.
@@ -739,7 +748,7 @@ const PREK_TAUGHT = [
       { framework: 'CCSS', code: 'ELOF.P-MATH.4', text: 'Compares numbers.', moduleIds: ['more-and-fewer-5', 'which-came-first', 'which-came-second'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.5', text: 'Associates a quantity with written numerals up to 5 and begins to write numbers.', moduleIds: ['count-to-3'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.7', text: 'Understands simple patterns.', moduleIds: ['copy-a-pattern', 'patterns'] },
-      { framework: 'CCSS', code: 'ELOF.P-MATH.8', text: 'Measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.', moduleIds: ['same-and-different', 'match-the-water-animals', 'bigger-and-smaller', 'big-bigger-biggest'] },
+      { framework: 'CCSS', code: 'ELOF.P-MATH.8', text: 'Measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.', moduleIds: ['same-and-different', 'match-the-water-animals', 'bigger-and-smaller', 'big-bigger-biggest', 'holds-more'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.9', text: 'Identifies, describes, compares, and composes shapes.', moduleIds: ['match-the-shapes', 'match-the-solids', 'draw-the-shapes', 'any-size-any-turn', 'build-a-shape'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.10', text: 'Explores the positions of objects in space.', moduleIds: ['above-below-between', 'first-and-last'] },
       { framework: 'TEKS', code: 'PK4.IX.B.2', text: 'Child demonstrates control, coordination and increasing precision when completing tasks that require eye-hand coordination.', moduleIds: ['first-strokes', 'connect-the-dots', 'draw-the-shapes', 'first-letter-tracing', 'more-big-letters', 'trace-straight-letters'] },

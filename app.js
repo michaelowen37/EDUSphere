@@ -22835,17 +22835,17 @@ function PREK3_MODULES() {
             tagline: 'All it can hold, or nothing',
             lesson: {
                 paragraphs: ['Full means a thing holds all it can, right to the top. A full cup holds all the water it can.',
-                    'Empty means nothing is in it. When we pour all the water out, the cup is empty. A cup with a little water in it is not full yet, since there is room for more.',
+                    'Empty means nothing is in it. When all the water is poured out, the cup is empty. A cup with a little water in it is not full yet, since there is room for more.',
                     'Full and empty work for sand, blocks and apples too. A bucket of sand, a box of big blocks and a basket of apples can each be full or empty.',
                     'Try it with a grown-up right beside you, at a sink or a water table. Fill a cup with water, right to the top, and say full. Then pour it all out, and say empty.'],
                 keyIdea: 'Full means it holds all it can. Empty means nothing is in it.',
                 example: { kind: 'fill', show: ['cup-full', 'cup-empty'], caption: 'A full cup and an empty cup.' },
-                pictures: [{ serial: 'P247', alt: 'Two small children at a classroom water table with their teacher, a boy with chestnut-brown hair in a short mohawk and deep brown skin in a tomato-red t-shirt holding up one clear plastic cup he has just filled with water right to its brim, none spilling, a girl with platinum-blond hair in two high puffs and pale skin in a mint-green sweatshirt watching beside him, her hands empty, and their teacher kneeling right beside them, a woman with dark-brown locs pinned up in a high bun and dark brown skin in a mustard-yellow cardigan, the water table holding only its water and the boy\'s one cup, all three smiling', step: 0 }],
+                pictures: [{ serial: 'P247', alt: 'Two small children at a classroom water table with their teacher, a boy with chestnut-brown hair in a short mohawk and deep brown skin in a tomato-red t-shirt holding up one clear plastic cup he has just filled with water right to its brim, none spilling, a girl with platinum-blond hair in two high puffs and pale skin in a mint-green sweatshirt watching beside him, her hands empty, and their teacher kneeling right beside them, a woman with dark-brown locs pinned up in a high bun and dark brown skin in a cornflower-blue cardigan, the water table holding only its water and the boy\'s one cup, all three smiling', step: 0 }],
                 script: [
                     { say: 'Bram and Lumi play at the water table, and their teacher is right beside them. Bram fills a cup with water, right to the top.', show: { kind: 'fill', show: ['cup-full'] } },
                     { say: 'Now the cup is full! Full means it holds all it can. The full cup holds all the water it can, right to the top.', show: { kind: 'fill', show: ['cup-full'] } },
                     { say: 'Lumi pours all the water out of the cup. Now the cup is empty! Empty means nothing is in it, not even one drop of water.', show: { kind: 'fill', show: ['cup-empty'] } },
-                    { say: 'We pour a little water into the empty cup. Which picture shows the cup now? The cup that is not full yet! Some water is in it, and there is still room for more at the top.', show: { kind: 'fill', show: ['cup-full', 'cup-half', 'cup-empty'] } },
+                    { say: 'We pour some water into the empty cup. Which picture shows the cup now? The cup that is not full yet! Some water is in it, and there is still room for more at the top.', show: { kind: 'fill', show: ['cup-full', 'cup-half', 'cup-empty'] } },
                     { say: 'Full and empty work for other things too. The bucket is full of sand, and the basket is full of apples, but the box is empty, with nothing in it.', show: { kind: 'fill', show: ['bucket-full', 'basket-full', 'box-empty'] } },
                     { say: 'Here are three bowls. Which bowl is full? The one with water right to the very top! The other two bowls still have room for more water.', show: { kind: 'fill', show: ['bowl-empty', 'bowl-full', 'bowl-half'] } },
                     { say: 'Now three boxes. Tap the box that has nothing in it. The empty box! Nothing is in it, so it is empty.', show: { kind: 'fill', show: ['box-full', 'box-half', 'box-empty'] } },
@@ -22858,7 +22858,7 @@ function PREK3_MODULES() {
                     { say: 'Full means it holds all it can, right to the top, like the first cup. Empty means nothing is in it, like the second cup.', show: { kind: 'fill', show: ['cup-full', 'cup-empty'] } },
                 ],
             },
-            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.2 (explores the capacity of containers through hands-on experiences with liquids and other materials and uses language including full or empty with support.), in part, since the lesson teaches full, a container that holds all it can, right to the top, and empty, a container with nothing in it, with a cup, a bowl and a plastic jar of water, a bucket of sand, a box of big blocks and a basket of apples, says that one with some in it is not full yet, with room for more, and asks the child which one is full, which one is empty, yes or no about full and empty, which one we can put more in and which has no room for more, and which picture shows a container after we fill it, empty it or pour a little into it, the voice and a grown-up near the support, with a turn of the child\'s own to fill a cup with water and pour it out with a grown-up beside them, while the child\'s own hands-on exploring with liquids and other materials and the child\'s own use of the words full and empty in talk are the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 36 to 48 month progression reads "With adult support, begins to understand that attributes can be compared, such as one child can be taller than another child.", since the lesson compares how much is in two or three of one container, full, empty and not full yet, and which one we can put more in, the voice the adult support.'],
+            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.2 (explores the capacity of containers through hands-on experiences with liquids and other materials and uses language including full or empty with support.), in part, since the lesson teaches full, a container that holds all it can, right to the top, and empty, a container with nothing in it, with a cup, a bowl and a plastic jar of water, a bucket of sand, a box of big blocks and a basket of apples, says that one with some in it is not full yet, with room for more, and asks the child which one is full, which one is empty, yes or no about full and empty, which one we can put more in and which has no room for more, and which picture shows a container after we fill it, empty it or put some in it, the voice and a grown-up near the support, with a turn of the child\'s own to fill a cup with water and pour it out with a grown-up beside them, while the child\'s own hands-on exploring with liquids and other materials and the child\'s own use of the words full and empty in talk are the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 36 to 48 month progression reads "With adult support, begins to understand that attributes can be compared, such as one child can be taller than another child.", since the lesson compares how much is in two or three of one container, full, empty and not full yet, and which one we can put more in, the voice the adult support.'],
             generators: ['p3-full-which', 'p3-full-empty', 'p3-full-yesno', 'p3-full-more', 'p3-full-after'],
         },
         {
@@ -25727,7 +25727,7 @@ function PREK_MODULES() {
                 paragraphs: ['Full means a thing holds all it can, right to the top. Empty means nothing is in it.',
                     'Some things hold more than others. To find out which holds more, fill one right to the top and pour it all into the other. If the water spills over, the first holds more, and the other holds less. When the other is not full, the other holds more. And if the water fills it right to the top and none spills, they hold the same amount.',
                     'Taller does not always mean it holds more. Our tall, thin glass holds the same amount as our short, wide bowl, and our short, wide tub holds more than our tall, thin vase. Sometimes the taller one does hold more, so pour to find out.',
-                    'Try it with a grown-up right beside you, with water at a sink or a water table, or sand in a big sand tub. Pour one into another, and say which holds more, which holds less, or if they hold the same amount. Then pour the water out.'],
+                    'Try it with a grown-up right beside you, with water at a sink or a water table, or sand in a big sand tub. Pour one into another, and say which holds more, which holds less, or if they hold the same amount. Then pour it all out.'],
                 keyIdea: 'To find which holds more, pour one into the other. Taller does not always mean it holds more.',
                 example: { kind: 'hold', pour: ['glass', 'bowl'], caption: 'The tall glass fills the short, wide bowl right to the top, so they hold the same amount.' },
                 pictures: [{ serial: 'P248', alt: 'Two small children at a classroom water table with their teacher, a boy with auburn hair in short twists and golden-brown skin in a lime-green t-shirt holding up a clear plastic jar filled with water right to the top, a girl with chestnut-brown hair in a French twist and fair skin in cobalt-blue overalls holding up one empty clear plastic jar upside down over the water table, nothing coming out of it, her jar the same size and shape as the boy\'s, and their teacher standing right beside them, a man with sandy-brown hair in a neat side part, a trimmed sandy beard and medium brown skin in a heather-gray hoodie, the water table holding only its water and the two jars, all three smiling', step: 0 }],
@@ -25736,22 +25736,22 @@ function PREK_MODULES() {
                     { say: 'Full means it holds all it can. Empty means nothing is in it. Some things hold more water than others, and the jar and the bowl are two to try. To find out which holds more, fill one right to the top, and pour it all into the other.', show: { kind: 'hold', show: ['jar-full', 'bowl-empty'] } },
                     { say: 'Linus fills the jar to the top and pours it all into the bowl. The water spills over! The bowl cannot hold all of it, so the jar holds more, and the bowl holds less.', show: { kind: 'hold', pour: ['jar', 'bowl'] } },
                     { say: 'Now Bettina fills the bowl and pours it all into the jar. The jar is not full. It has room to spare, so the jar holds more than the bowl. Which holds less? The bowl!', show: { kind: 'hold', pour: ['bowl', 'jar'] } },
-                    { say: 'Linus fills the tall glass and pours it all into the short, wide bowl. The water fills the bowl right to the top, and none spills. The glass and the bowl hold the same amount!', show: { kind: 'hold', pour: ['glass', 'bowl'] } },
-                    { say: 'Look, the glass is taller than the bowl, but it does not hold more. Taller does not always mean it holds more, so pour to find out!', show: { kind: 'hold', show: ['glass-empty', 'bowl-empty'] } },
-                    { say: 'Here are a blue jar and an orange jar. We cannot tell which holds more just by looking, so we pour. We fill the blue jar to the top and pour it all into the orange jar, and the water spills over. Which holds more? The blue jar!', show: { kind: 'hold', pour: ['bluejara', 'orangejara'] } },
+                    { say: 'Linus fills the tall glass and pours it all into the short, wide bowl. The water fills the bowl right to the top, and none spills. So the glass and the bowl hold the same amount! The glass is taller than the bowl, but it does not hold more. Taller does not always mean it holds more, so pour one into the other to find out!', show: { kind: 'hold', pour: ['glass', 'bowl'] } },
+                    { say: 'Here are a blue jar and an orange jar, both empty. Jars and cups come in many sizes, so we pour every time. We cannot tell which holds more just by looking.', show: { kind: 'hold', show: ['bluejara-empty', 'orangejara-empty'] } },
+                    { say: 'We fill the blue jar to the top and pour it all into the orange jar, and the water spills over. Which holds more? The blue jar!', show: { kind: 'hold', pour: ['bluejara', 'orangejara'] } },
                     { say: 'The vase is tall and thin, and the tub is short and wide. We fill the vase to the top and pour it all into the tub, and the tub is not full. Which holds more? The tub, the short one!', show: { kind: 'hold', pour: ['vase', 'tub'] } },
                     { say: 'We fill the pot to the top and pour it all into the bucket, and the bucket is not full. Which holds more? The bucket! This time, the taller one does hold more. Does the pot hold less than the bucket? Yes!', show: { kind: 'hold', pour: ['pot', 'bucket'] } },
-                    { say: 'We fill the vase to the top and pour it all into the bowl, and the water spills over! Which holds less? The bowl! It cannot hold all the water from the vase.', show: { kind: 'hold', pour: ['vase', 'bowl'] } },
-                    { say: 'We fill the jar to the top and pour it all into the pot. The water fills the pot right to the top, and none spills. Do the jar and the pot hold the same amount? Yes! Does the jar hold more than the pot? No!', show: { kind: 'hold', pour: ['jar', 'pot'] } },
-                    { say: 'The jar holds more than the glass. We fill the jar to the top and pour it all into the glass. Which picture shows the glass now? The glass spilling over, since it cannot hold all the water!', show: { kind: 'hold', show: ['glass-spill', 'glass-full', 'glass-half'] } },
-                    { say: 'The bowl and the glass hold the same amount. We fill the glass to the top and pour it all into the bowl. Which picture shows the bowl now? The bowl full to the top!', show: { kind: 'hold', show: ['bowl-half', 'bowl-spill', 'bowl-full'] } },
-                    { say: 'The glass holds less than the pot. We fill the glass to the top and pour it all into the pot. Which picture shows the pot now? The pot with room to spare, since the glass holds less!', show: { kind: 'hold', show: ['pot-spill', 'pot-half', 'pot-full'] } },
+                    { say: 'Here are an orange cup and a blue cup. We fill the orange cup to the top and pour it all into the blue cup, and the water spills over! Which holds less? The blue cup! It cannot hold all the water from the orange cup.', show: { kind: 'hold', pour: ['orangecupa', 'bluecupa'] } },
+                    { say: 'We fill the jar to the top and pour it all into the pot. The water fills the pot right to the top, and none spills. Do the jar and the pot hold the same amount? Yes! Does the pot hold more than the jar? No!', show: { kind: 'hold', pour: ['jar', 'pot'] } },
+                    { say: 'The glass holds less than the jar. We fill the jar to the top and pour it all into the glass. Which picture shows the glass now? The glass spilling over, since it cannot hold all the water!', show: { kind: 'hold', show: ['glass-spill', 'glass-full', 'glass-half'] } },
+                    { say: 'The tub and the bucket hold the same amount. We fill the tub to the top and pour it all into the bucket. Which picture shows the bucket now? The bucket full to the top!', show: { kind: 'hold', show: ['bucket-half', 'bucket-spill', 'bucket-full'] } },
+                    { say: 'The jar holds more than the bowl. We fill the bowl to the top and pour it all into the jar. Which picture shows the jar now? The jar with room to spare, since the bowl holds less!', show: { kind: 'hold', show: ['jar-spill', 'jar-half', 'jar-full'] } },
                     { say: 'Which vase is full? The one with water right to the top! Which vase is empty? The one with nothing in it!', show: { kind: 'hold', show: ['vase-half', 'vase-full', 'vase-empty'] } },
-                    { say: 'Now you try, with your grown-up right beside you. Fill a cup with water or sand, and pour it all into a bowl. Does it spill over, or fill it right to the top, or is there room to spare? Say which holds more, which holds less, or if they hold the same amount. Then help pour the water out.', show: null },
+                    { say: 'Now you try, with your grown-up right beside you. Fill a cup with water or sand, and pour it all into a bowl. Does it spill over, or fill it right to the top, or is there room to spare? Say which holds more, which holds less, or if they hold the same amount. Then help pour it all out.', show: null },
                     { say: 'To find which holds more, pour one into the other. The tall glass fills the short, wide bowl right to the top, so they hold the same amount.', show: { kind: 'hold', pour: ['glass', 'bowl'] } },
                 ],
             },
-            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.2 (recognizes and compares the capacity of containers through hands-on experiences with liquids and other materials and uses language including full, empty, more, less, or same amount.), in part, since the lesson teaches full and empty, and compares how much two containers hold by filling one right to the top and pouring it all into the other, the one whose water spills over holding more and the other less, and two that fill each other right to the top holding the same amount, with a glass, a bowl, a jar, a pot, a vase, a bucket and a tub of water, and with two jars and two cups told apart only by their colors, blue and orange, so only the pour tells, teaches that a taller container does not always hold more, and asks the child which holds more, which holds less, yes or no about the same amount, more and less, asked about either container, what a pour does when we know which holds more, which holds less or that they hold the same amount, and which one is full or empty, with a turn of the child\'s own to pour water or sand with a grown-up right beside them, say which holds more, and help pour the water out, while the child\'s own hands-on comparing with liquids and other materials and the child\'s own use of the words full, empty, more, less and same amount in talk are the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 48 to 60 month progression reads "With some adult support, uses measurable attributes to make comparisons, such as identifies objects as the same/different and more/less.", since the lesson compares how much containers hold, more, less or the same amount, by pouring one into the other, the voice the adult support.'],
+            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.2 (recognizes and compares the capacity of containers through hands-on experiences with liquids and other materials and uses language including full, empty, more, less, or same amount.), in part, since the lesson teaches full and empty, and compares how much two containers hold by filling one right to the top and pouring it all into the other, the one whose water spills over holding more and the other less, and two that fill each other right to the top holding the same amount, with a glass, a bowl, a jar, a pot, a vase, a bucket and a tub of water, and with blue and orange jars and cups, named only by their colors, each name on two shapes, so only the pour tells, teaches that a taller container does not always hold more, and asks the child which holds more, which holds less, yes or no about the same amount, more and less, asked about either container, what a pour does when we know which holds more, which holds less or that they hold the same amount, and which one is full or empty, with a turn of the child\'s own to pour water or sand with a grown-up right beside them, say which holds more, and help pour it all out, while the child\'s own hands-on comparing with liquids and other materials and the child\'s own use of the words full, empty, more, less and same amount in talk are the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 48 to 60 month progression reads "With some adult support, uses measurable attributes to make comparisons, such as identifies objects as the same/different and more/less.", since the lesson compares how much containers hold, more, less or the same amount, by pouring one into the other, the voice the adult support.'],
             generators: ['p4-hold-spill', 'p4-hold-room', 'p4-hold-yesno', 'p4-hold-what', 'p4-hold-full'],
         },
         {
@@ -55462,10 +55462,11 @@ const oj1LevelAt = (name, frac) => {
 };
 const oj1Pour = (a, b) => { if (!OJ1_POTS[a] || !OJ1_POTS[b])
     return null; const ca = oj1Cap(a); const cb = oj1Cap(b); return Math.abs(ca - cb) < 0.01 * cb ? 'full' : ca > cb ? 'spill' : Math.abs(ca / cb - 0.5) < 0.01 ? 'half' : null; };
-const OJ1_DRAWN = { fill: { full: 1, empty: 0, half: 0.5 }, hold: { full: 1, spill: 1, empty: 0 } };
+const OJ1_DRAWN = { fill: { full: 1, empty: 0, half: 0.5 }, hold: { full: 1, spill: 1, empty: 0 }, fillHalf: { bowl: 0.25 } };
 const oj1Bigger = new Set([...OJ1_PAIRS, ...OJ1_TWIN_PAIRS].map(([a, b]) => (oj1Cap(a) > oj1Cap(b) ? a : b)));
 const oj1HalfShare = (pot) => (oj1Bigger.has(pot) ? 0.5 : 1 / 3);
-const oj1DrawnLevel = (kind, pot, level) => (kind === 'hold' && level === 'half' ? (OJ1_POTS[pot] ? oj1LevelAt(pot, oj1HalfShare(pot)) : 0) : (OJ1_DRAWN[kind] || {})[level] ?? 0);
+const oj1DrawnLevel = (kind, pot, level) => (kind === 'hold' && level === 'half' ? (OJ1_POTS[pot] ? oj1LevelAt(pot, oj1HalfShare(pot)) : 0)
+    : kind === 'fill' && level === 'half' && Object.hasOwn(OJ1_DRAWN.fillHalf, pot) ? OJ1_DRAWN.fillHalf[pot] : (OJ1_DRAWN[kind] || {})[level] ?? 0);
 const OJ1_PK3 = { cup: 'water', bowl: 'water', jar: 'water', bucket: 'sand', box: 'blocks', basket: 'apples' };
 const OJ1_LEVELS3 = ['full', 'empty', 'half'];
 const OJ1_LEVELS4 = ['empty', 'half', 'full', 'spill'];
@@ -55484,7 +55485,7 @@ const oj1Key4 = (a, b) => `pots ${[oj1Name(a), oj1Name(b)].sort().join(' ')}`;
 const oj1Pours = (p) => ['water', 'sand'].includes(OJ1_PK3[p]);
 const oj1Filled = (p) => `We fill the ${p} with ${OJ1_PK3[p]} until it is full, right to the top.`;
 const oj1Emptied = (p) => (oj1Pours(p) ? `We pour all the ${OJ1_PK3[p]} out of the ${p}.` : `We take all the ${OJ1_PK3[p]} out of the ${p}.`);
-const oj1Little = (p) => `We pour a little ${OJ1_PK3[p]} into the empty ${p}.`;
+const oj1Little = (p) => (oj1Pours(p) ? `We pour some ${OJ1_PK3[p]} into the empty ${p}.` : `We put some ${OJ1_PK3[p]} into the empty ${p}.`);
 const oj1Three = (rng, p) => shuffle(rng, OJ1_LEVELS3.map((l) => `fill:${p}-${l}`));
 function oj1Which3(rng) {
     const p = pick(rng, Object.keys(OJ1_PK3));
@@ -55533,13 +55534,13 @@ function oj1More3(rng) {
 function oj1After3(rng) {
     const p = pick(rng, Object.keys(OJ1_PK3));
     const s = OJ1_PK3[p];
-    const what = pick(rng, oj1Pours(p) ? ['full', 'empty', 'half'] : ['full', 'empty']);
+    const what = pick(rng, ['full', 'empty', 'half']);
     const answer = `fill:${p}-${what}`;
     const said = { full: { name: capFirst(OJ1_SAID3.full(p)), why: what === 'empty' ? `still holds all the ${s} it can.` : `holds all the ${s} it can, right to the top.` },
         empty: { name: capFirst(OJ1_SAID3.empty(p)), why: what === 'half' ? 'still has nothing in it.' : 'has nothing in it.' },
         half: { name: capFirst(OJ1_SAID3.half(p)), why: what === 'empty' ? `still has some ${s} in it.` : `still has room for more ${s} at the top.` } };
     const story = { full: oj1Filled(p), empty: oj1Emptied(p), half: oj1Little(p) }[what];
-    const explain = { full: `It is full. It holds all the ${s} it can, right to the top.`, empty: `It is empty. Nothing is in the ${p} now.`, half: `It is not full yet. Some ${s} is in it, and there is still room for more at the top.` }[what];
+    const explain = { full: `It is full. It holds all the ${s} it can, right to the top.`, empty: `It is empty. Nothing is in the ${p} now.`, half: `It is not full yet. Some ${s} ${oj1Pours(p) ? 'is' : 'are'} in it, and there is still room for more at the top.` }[what];
     return { type: 'choice', story, prompt: `Which picture shows the ${p} now?`, choices: oj1Three(rng, p), answer, aboutWords: [oj1Key3(p)],
         explain, visual: null, explainVisual: null, whyNot: Object.fromEntries(OJ1_LEVELS3.filter((l) => l !== what).map((l) => [`fill:${p}-${l}`, said[l]])), alsoRight: [] };
 }
@@ -55590,11 +55591,11 @@ function oj1YesNo4(rng) {
     const answer = yes ? 'Yes' : 'No';
     const wrong = yes ? 'No' : 'Yes';
     const claim = form === 'same' ? 'they hold the same amount' : `the ${S} holds ${form}`;
-    const notClaim = form === 'same' ? 'they hold different amounts' : `the ${S} does not hold ${form}`;
+    const notClaim = form === 'same' ? 'one holds more' : `the ${S} does not hold ${form}`;
     const shown = result === 'full' ? `the water fills the ${B}, and none spills` : result === 'spill' ? 'the water spills over' : `the ${B} is not full`;
     const why = `would mean ${yes ? notClaim : claim}, but ${shown}.`;
     return { type: 'choice', story: oj1Story4(a, b), prompt, choices: yesNo(rng), answer, aboutWords: [oj1Key4(a, b)],
-        explain: `${answer}. ${seen}, so ${truth}.`, visual: { kind: 'hold', pour: [a, b] }, explainVisual: null,
+        explain: result === 'full' ? `${answer}. ${seen}. They hold the same amount.` : `${answer}. ${seen}, so ${truth}.`, visual: { kind: 'hold', pour: [a, b] }, explainVisual: null,
         whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
 }
 function oj1What4(rng) {
@@ -70090,7 +70091,7 @@ const WONDER = [
         prompt: 'You drink all your milk. Now your cup is empty. Is an empty cup a sad thing?',
         options: ['Yes', 'No', 'Sometimes'],
         simple: [
-            { voice: 'A scientist says', says: 'Dad\'s spoon tapped his full glass. A low ring! He drank it and tapped again. A high ring! Technically, empty has its own sound.' },
+            { voice: 'A scientist says', says: 'Dad\'s spoon tapped his full glass. A low ring! He drank his water. Tap! A high ring! Technically, empty has its own sound.' },
             { voice: 'An artist says', says: 'My milk was gone, and that made me sad. Then I saw a fish painted inside! I think empty shows what full hides.' },
             { voice: 'A grandparent of faith says', says: 'Before Grandmother made anything, she set out her big empty bowl, and she blessed it. I believe good things begin in an empty bowl.' },
             { voice: 'A skeptic says', says: 'My cup looked empty. I tipped it over my tongue. One more drop! Then nothing came. I check before I feel sad.' },
@@ -70098,7 +70099,7 @@ const WONDER = [
         perspectives: [
             { voice: 'A scientist', says: 'At supper one night, my dad tapped his water glass with a spoon to make me laugh. The glass was full, and it made a low sound that stopped quickly. Then he drank all his water and tapped the glass again. This time it rang, high and clear, and the sound went on and on. I thought that he had hit it harder. He had not, and he let me watch his hand closely while he did it again. So we made a test of it. He filled the glass to the top and tapped it, and it made the low sound. He poured half of the water out into my cup and tapped it, and the sound was higher. He poured out the rest, and the glass rang highest of all. We did it three times over, and it came out the same way each time. Technically, a glass rings by shaking very fast, and the water inside it slows that shaking down. I had thought that empty meant there was nothing to find out about a glass. I was wrong about that. An empty glass can do something that a full one cannot do. After that, I shut my eyes while my dad tapped, and I told him how full his glass was.' },
             { voice: 'An artist', says: 'My mom gave me milk in a white cup every morning, and I liked the cup best when it was full. One morning I drank the last of my milk, and I felt a little sad, the way I did every time. The good part was over. I looked down into the cup to see if any was left. A small blue fish was looking back up at me! It was painted on the bottom of the cup, with one round eye and a curly tail. I had drunk from that cup more times than I could count, and I had never seen it. I asked my mom how long the fish had been there. She said that it had been there since the day she bought the cup. The milk had been covering it up. A full cup is all white on top, and it shows nothing but milk. An empty cup showed me what had been under the milk the whole time. I think empty is not only what is gone. It is also what you can see at last. After that, I drank my milk to say good morning to the fish. Then I began to look at the bottoms of bowls and the insides of boxes, to find out what else full things were hiding.' },
-            { voice: 'A grandparent of faith', says: 'The biggest bowl in my grandmother\'s kitchen was brown, and nearly everything she made began in it. I liked to be in her kitchen before anything had begun. She did not start with the flour, and she did not start with the spoons. She started by setting that bowl in the middle of the table, with nothing in it at all. Then she stood still for a moment with both hands on its rim, and her lips moved without a sound. I asked her once what she was saying to an empty bowl. She told me that she was asking a blessing on whatever was going to fill it, and on everyone who would eat it. I thought that was a funny time to pray. Nothing was there yet to be thankful for! My grandmother laughed, and she said that this was the best time. A full bowl has no room left for anything new, she told me. An empty one can still become a cake, or a pie, or soup for a neighbor. I believe that good things begin in an empty bowl. To me, empty is a little like the quiet before a song. Then she tipped in the flour, and a white cloud puffed up, and the bowl was not empty any more.' },
+            { voice: 'A grandparent of faith', says: 'The biggest bowl in my grandmother\'s kitchen was brown, and nearly everything she made began in it. I liked to be in her kitchen early, while the table was still bare. She did not start with the flour, and she did not start with the spoons. She started by setting that bowl in the middle of the table, with nothing in it at all. Then she stood still for a moment with both hands on its rim, and her lips moved without a sound. I asked her once what she was saying to an empty bowl. She told me that she was asking a blessing on whatever was going to fill it, and on everyone who would eat it. I thought that was a funny time to pray. Nothing was there yet to be thankful for! My grandmother laughed, and she said that this was the best time. A full bowl has no room left for anything new, she told me. An empty one can still become a cake, or a pie, or soup for a neighbor. I believe that good things begin in an empty bowl. To me, empty is a little like the quiet before a song. Then she tipped in the flour, and a white cloud puffed up, and the bowl was not empty any more.' },
             { voice: 'A skeptic', says: 'When I finished my milk, I used to say that my cup was empty, and I felt a little sad about it. One day my grandpa asked me how I knew that it was empty. I said that I had drunk it all. He asked me if I was sure, and I was very sure. So I tipped the cup up over my open mouth to show him. One more drop rolled down the side and landed on my tongue. I had said empty, and the cup had not been empty at all! I tipped it up again, and one more small drop came. I tipped it a third time, and I waited, and nothing came out. Now it was empty, and this time I had checked. My grandpa said that a drop is not much milk. I told him that a drop is not nothing, and that empty means nothing is in it. He laughed at that, and he said I was right. I still do not know if an empty cup is a sad thing. But I found out that I had been getting sad a little too early. Now I check my cup first. If there is one drop left, I get to have it, and then I decide how I feel.' },
         ],
         closing: 'Next time your cup is empty, what will you see inside?',
@@ -91005,7 +91006,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-15 03:54 PM CST';
+const BUILD_STAMP = '2026-12-15 05:34 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -94204,14 +94205,17 @@ function WhereScene({ show, size = 110, tile = false, paper = false }) {
 const OJ1_INK = OH1_INK;
 const OJ1_RIM = OH1_RIM;
 const OJ1_COLORS = { inside: '#FBF5E8', water: '#4FA3DC', waterTop: '#A8D8F2', waterEdge: '#2F7DB5', sand: '#E2B864', sandTop: '#F3DCA8', sandEdge: '#B98A33', grain: '#A87A2A',
-    apple: '#D93A30', blocks: ['#E0453A', '#3E7FD1', '#F4C430', '#4CAF6E'], glass: '#5FA9CC', bowl: '#E8833A', jar: '#5E9E4A', pot: '#C0504D', vase: '#8E6BBF', bucket: '#E0A82E', tub: '#4F7FAF',
+    apple: '#D93A30', blocks: ['#E0453A', '#3E7FD1', '#F4C430', '#4CAF6E'], glass: '#7E9C98', bowl: '#E8833A', jar: '#5E9E4A', pot: '#C0504D', vase: '#8E6BBF', bucket: '#E0A82E', tub: '#4F7FAF',
     cup: '#3E7FD1', box: '#C8935A', boxDark: '#A8743F', basket: '#B9854A', blue: '#2F6FD6', orange: '#EE8A2A' };
 const OJ1_SHAPES3 = { cup: { rb: 11, rt: 13, h: 26 }, bowl: { rb: 12, rt: 22, h: 12.93 }, jar: { rb: 13, rt: 13, h: 30 }, bucket: { rb: 14, rt: 18, h: 30 }, box: { rb: 24, rt: 24, h: 26 }, basket: { rb: 18, rt: 24, h: 24 } };
 const OJ1_STUFF3 = { cup: 'water', bowl: 'water', jar: 'water', bucket: 'sand', box: 'blocks', basket: 'apples' };
 const oj1Look = (name, p) => p.look || name;
 const oj1RimRy = (p) => Math.min(3, p.rt * 0.14, p.h * 0.1);
 const oj1Head = (name, p, spill = false) => Math.max(oj1RimRy(p) + 1.5, spill ? 5.5 : 0, { bucket: p.rt * 0.45 + 2, basket: p.rt * 0.475 + 2, box: 7 }[oj1Look(name, p)] || 4);
-const oj1Side = (name, p, spill = false) => Math.max(4, { cup: 9, box: 8, pot: 7 }[oj1Look(name, p)] || 0, spill ? 18 : 0);
+const oj1Clear = (name, p) => ({ cup: 9.6, pot: 6.4 }[oj1Look(name, p)] || 1.9);
+const oj1Side = (name, p, spill = false) => Math.max(4, { cup: 9, box: 8, pot: 7 }[oj1Look(name, p)] || 0, spill ? 16.1 + oj1Clear(name, p) : 0);
+const OJ1_TWIN_LINE = 3.4;
+const OJ1_FOOT = 3.6;
 function oj1Container(name, p, stuff, top, spill, cx, by, e, key) {
     const { rb, rt, h } = p;
     const k = OJ1_COLORS;
@@ -94268,6 +94272,7 @@ function oj1Container(name, p, stuff, top, spill, cx, by, e, key) {
         }
     }
     const color = k[p.color] || k[name] || k.cup;
+    const line = p.color ? OJ1_TWIN_LINE : 1.8;
     const edged = (fk, d, c, sw, fill = 'none') => react_1.default.createElement("g", { key: fk },
         react_1.default.createElement("path", { d: d, fill: "none", stroke: e, strokeWidth: sw + 1.6, strokeLinecap: "round", strokeLinejoin: "round" }),
         react_1.default.createElement("path", { d: d, fill: fill, stroke: c, strokeWidth: sw, strokeLinecap: "round", strokeLinejoin: "round" }));
@@ -94287,15 +94292,20 @@ function oj1Container(name, p, stuff, top, spill, cx, by, e, key) {
         feature.push(edged('f2', `M${X(rt)} ${Y(h)} l7 -6`, k.boxDark, 2.4));
     }
     if (look === 'jar')
-        feature.push(edged('f', `M${X(-rt)} ${Y(h - Math.min(5, h * 0.2))} A${rt} ${ry} 0 0 0 ${X(rt)} ${Y(h - Math.min(5, h * 0.2))}`, color, 1.4));
+        feature.push(react_1.default.createElement("g", { key: "f" },
+            react_1.default.createElement("path", { d: `M${X(-rt)} ${Y(h - Math.min(5, h * 0.2))} A${rt} ${ry} 0 0 0 ${X(rt)} ${Y(h - Math.min(5, h * 0.2))}`, fill: "none", stroke: e, strokeWidth: "1.5", strokeDasharray: "2.4 1.6" }),
+            react_1.default.createElement("path", { d: `M${X(-rt)} ${Y(h - Math.min(5, h * 0.2))} A${rt} ${ry} 0 0 0 ${X(rt)} ${Y(h - Math.min(5, h * 0.2))}`, fill: "none", stroke: color, strokeWidth: "0.8", strokeDasharray: "2.4 1.6" })));
+    if (p.color)
+        feature.push(edged('foot', `M${X(-rb - 1.2)} ${Y(0)} L${X(rb + 1.2)} ${Y(0)} L${X(rb + 0.4)} ${Y(-OJ1_FOOT)} L${X(-rb - 0.4)} ${Y(-OJ1_FOOT)} Z`, color, 1.2, color));
     if (look === 'vase')
         feature.push(edged('f', `M${X(-at(h * 0.8))} ${Y(h * 0.8)} A${at(h * 0.8)} ${ry} 0 0 0 ${X(at(h * 0.8))} ${Y(h * 0.8)}`, color, 1.4));
     let spillUnder = null;
     let spillOver = null;
     if (spill) {
-        const falls = (rt - rb) / h > 0.12;
+        const clear = oj1Clear(name, p);
+        const falls = (rt - rb) / h > 0.12 || clear > 1.9;
         const end = Math.max(6, h * 0.32);
-        const inner = (y) => (falls ? rt + 1.9 : at(y) + 1.9);
+        const inner = (y) => (falls ? rt + clear : at(y) + clear);
         const thick = (y) => 2.2 + 1.8 * ((y - end) / (h - end));
         const down = [];
         for (let i = 0; i <= 8; i++) {
@@ -94317,12 +94327,12 @@ function oj1Container(name, p, stuff, top, spill, cx, by, e, key) {
     }
     const rim = look === 'box' ? `M${X(-rt)} ${Y(h)} L${X(-rt + 5)} ${Y(h + 4)} L${X(rt - 5)} ${Y(h + 4)} L${X(rt)} ${Y(h)}`
         : spill ? `M${X(-rt)} ${Y(h)} A${rt} ${ry} 0 0 0 ${X(rt)} ${Y(h)}` : `M${X(-rt)} ${Y(h)} A${rt} ${ry} 0 0 0 ${X(rt)} ${Y(h)} A${rt} ${ry} 0 0 0 ${X(-rt)} ${Y(h)}`;
-    return react_1.default.createElement("g", { key: key, "data-oj1-pot": name },
+    return react_1.default.createElement("g", { key: key, "data-oj1-pot": name, "data-level": Math.round((fillTo / h) * 10000) / 10000 },
         spillUnder,
         react_1.default.createElement("path", { d: wall, fill: k.inside }),
         parts,
-        edged('wall', wall, color, 1.8),
-        edged('rim', rim, color, 1.8),
+        edged('wall', wall, color, line),
+        edged('rim', rim, color, line),
         feature,
         spillOver);
 }
@@ -94342,7 +94352,9 @@ const oj1Frame = (tokens) => {
     const anySpill = items.some((x) => x.spill);
     const w = Math.max(...items.map((x) => 2 * (Math.max(x.p.rb, x.p.rt) + oj1Side(x.name, x.p, anySpill))), 20);
     const up = Math.max(...items.map((x) => x.p.h + oj1Head(x.name, x.p, anySpill)), 10);
-    return { w, h: up + 3, by: up };
+    const cells = items.map((x) => ({ l: Math.max(x.p.rb, x.p.rt) + oj1Side(x.name, x.p, false), r: Math.max(x.p.rb, x.p.rt) + oj1Side(x.name, x.p, x.spill) }));
+    const under = items.some((x) => x.p.color) ? OJ1_FOOT + 1.6 : 3;
+    return { w, h: up + under, by: up, cells };
 };
 function OJ1Hold({ show = null, pour = null, sizeBy = null, size = 110, tile = false, paper = false }) {
     const dk = C.mode === 'dark';
@@ -94361,7 +94373,7 @@ function OJ1Hold({ show = null, pour = null, sizeBy = null, size = 110, tile = f
         const W = F.w * 2 + gap;
         const ax = F.w / 2;
         const bx = F.w + gap + F.w / 2;
-        const S = [ax + pa.rt * 0.35, F.by - pa.h - oj1RimRy(pa) - 2.5];
+        const S = oj1Look(a, pa) === 'bucket' ? [ax + pa.rt + 2.5, F.by - pa.h - 1.5] : [ax + pa.rt * 0.35, F.by - pa.h - oj1RimRy(pa) - 2.5];
         const handle = oj1Look(b, pb) === 'bucket';
         const E = [bx - (handle ? pb.rt + 2.5 : pb.rt * 0.35), F.by - pb.h - (handle ? 1.5 : oj1RimRy(pb) + 3 + (after === 'spill' ? 4 : 0))];
         const Q = [(S[0] + E[0]) / 2, Math.min(S[1], E[1]) - 16];
@@ -94380,9 +94392,13 @@ function OJ1Hold({ show = null, pour = null, sizeBy = null, size = 110, tile = f
             oj1Container(b, pb, 'water', oj1DrawnLevel('hold', b, after), after === 'spill', bx, F.by, e, 'b')));
     }
     const items = (show || []).map((t) => { const [pot, lv] = String(t).split('-'); return { pot, lv }; }).filter((x) => OJ1_POTS[x.pot]);
-    const F = oj1Frame(sizeBy && sizeBy.length ? sizeBy : (show || []));
+    const tiles = !!(sizeBy && sizeBy.length);
+    const F = oj1Frame(tiles ? sizeBy : (show || []));
+    const own = F.cells.length === items.length && !tiles;
+    const at = items.map((x, i) => (own ? F.cells.slice(0, i).reduce((n, c) => n + c.l + c.r, 0) + F.cells[i].l : F.w * i + F.w / 2));
+    const W = own ? F.cells.reduce((n, c) => n + c.l + c.r, 0) : F.w * items.length;
     const label = (show || []).map((t) => describeChoice(`hold:${t}`)).join(', ');
-    return (react_1.default.createElement("svg", { viewBox: `0 0 ${F.w * items.length} ${F.h}`, width: Math.round(size * (F.w * items.length) / F.h), height: size, role: "img", "aria-label": label, "data-hold": (show || []).join(' '), style: { display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto', overflow: 'visible' } }, items.map((x, i) => oj1Container(x.pot, OJ1_POTS[x.pot], 'water', oj1DrawnLevel('hold', x.pot, x.lv), x.lv === 'spill', F.w * i + F.w / 2, F.by, e, `p${i}`))));
+    return (react_1.default.createElement("svg", { viewBox: `0 0 ${W} ${F.h}`, width: Math.round(size * W / F.h), height: size, role: "img", "aria-label": label, "data-hold": (show || []).join(' '), style: { display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto', overflow: 'visible' } }, items.map((x, i) => oj1Container(x.pot, OJ1_POTS[x.pot], 'water', oj1DrawnLevel('hold', x.pot, x.lv), x.lv === 'spill', at[i], F.by, e, `p${i}`))));
 }
 function OE2_SpotGroup({ thing, at = [], box = null, size = 40 }) {
     const gap = Math.round(size * 0.2);

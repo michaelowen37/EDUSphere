@@ -90862,7 +90862,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-15 10:00 AM CST';
+const BUILD_STAMP = '2026-12-15 10:15 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -94121,32 +94121,35 @@ function oj1Container(name, p, stuff, top, spill, cx, by, e, key) {
         }
     }
     const color = k[name] || k.cup;
+    const edged = (fk, d, c, sw) => react_1.default.createElement("g", { key: fk },
+        react_1.default.createElement("path", { d: d, fill: "none", stroke: e, strokeWidth: sw + 1.6, strokeLinecap: "round" }),
+        react_1.default.createElement("path", { d: d, fill: "none", stroke: c, strokeWidth: sw, strokeLinecap: "round" }));
     const feature = [];
     if (name === 'cup')
-        feature.push(react_1.default.createElement("path", { key: "f", d: `M${X(rt - 0.6)} ${Y(h * 0.8)} q8 1 7 9 q-1 7 -8.6 6`, fill: "none", stroke: color, strokeWidth: "2.6", strokeLinecap: "round" }));
-    if (name === 'pot')
-        feature.push(react_1.default.createElement("g", { key: "f" },
-            react_1.default.createElement("path", { d: `M${X(-rt)} ${Y(h * 0.78)} h-5 v-3.4 h5`, fill: "none", stroke: color, strokeWidth: "2.2" }),
-            react_1.default.createElement("path", { d: `M${X(rt)} ${Y(h * 0.78)} h5 v-3.4 h-5`, fill: "none", stroke: color, strokeWidth: "2.2" })));
+        feature.push(edged('f', `M${X(rt - 0.6)} ${Y(h * 0.8)} q8 1 7 9 q-1 7 -8.6 6`, color, 2.6));
+    if (name === 'pot') {
+        feature.push(edged('f1', `M${X(-rt)} ${Y(h * 0.78)} h-5 v-3.4 h5`, color, 2.2));
+        feature.push(edged('f2', `M${X(rt)} ${Y(h * 0.78)} h5 v-3.4 h-5`, color, 2.2));
+    }
     if (name === 'bucket')
-        feature.push(react_1.default.createElement("path", { key: "f", d: `M${X(-rt)} ${Y(h)} Q${cx} ${Y(h + rt * 0.9)} ${X(rt)} ${Y(h)}`, fill: "none", stroke: color, strokeWidth: "1.8" }));
+        feature.push(edged('f', `M${X(-rt)} ${Y(h)} Q${cx} ${Y(h + rt * 0.9)} ${X(rt)} ${Y(h)}`, color, 1.8));
     if (name === 'basket')
-        feature.push(react_1.default.createElement("path", { key: "f", d: `M${X(-rt + 3)} ${Y(h)} Q${cx} ${Y(h + rt * 0.95)} ${X(rt - 3)} ${Y(h)}`, fill: "none", stroke: color, strokeWidth: "2.6" }));
+        feature.push(edged('f', `M${X(-rt + 3)} ${Y(h)} Q${cx} ${Y(h + rt * 0.95)} ${X(rt - 3)} ${Y(h)}`, color, 2.6));
     if (name === 'bathtub')
         feature.push(react_1.default.createElement("g", { key: "f" },
             react_1.default.createElement("circle", { cx: X(-rb + 5), cy: Y(-2), r: "2.2", fill: color, stroke: e, strokeWidth: "0.8" }),
             react_1.default.createElement("circle", { cx: X(rb - 5), cy: Y(-2), r: "2.2", fill: color, stroke: e, strokeWidth: "0.8" })));
-    if (name === 'box')
-        feature.push(react_1.default.createElement("g", { key: "f" },
-            react_1.default.createElement("path", { d: `M${X(-rt)} ${Y(h)} l-7 -6`, stroke: k.boxDark, strokeWidth: "2.4", strokeLinecap: "round" }),
-            react_1.default.createElement("path", { d: `M${X(rt)} ${Y(h)} l7 -6`, stroke: k.boxDark, strokeWidth: "2.4", strokeLinecap: "round" })));
+    if (name === 'box') {
+        feature.push(edged('f1', `M${X(-rt)} ${Y(h)} l-7 -6`, k.boxDark, 2.4));
+        feature.push(edged('f2', `M${X(rt)} ${Y(h)} l7 -6`, k.boxDark, 2.4));
+    }
     const spillParts = spill ? react_1.default.createElement("g", { "data-oj1-spill": "" },
-        react_1.default.createElement("path", { d: `M${X(-rt - 1)} ${Y(h)} Q${cx} ${Y(h + 9)} ${X(rt + 1)} ${Y(h)} Z`, fill: k.water, stroke: "#2F7DB5", strokeWidth: "0.9" }),
-        react_1.default.createElement("path", { d: `M${X(-rt - 1)} ${Y(h)} Q${X(-rt - 4.5)} ${Y(h * 0.6)} ${X(-rb - 4)} ${Y(1)}`, fill: "none", stroke: k.water, strokeWidth: "2.6", strokeLinecap: "round" }),
-        react_1.default.createElement("path", { d: `M${X(rt + 1)} ${Y(h)} Q${X(rt + 4.5)} ${Y(h * 0.6)} ${X(rb + 4)} ${Y(1)}`, fill: "none", stroke: k.water, strokeWidth: "2.6", strokeLinecap: "round" }),
-        react_1.default.createElement("circle", { cx: X(-rt - 6), cy: Y(h * 0.75), r: "1.4", fill: k.water }),
-        react_1.default.createElement("circle", { cx: X(rt + 6), cy: Y(h * 0.5), r: "1.4", fill: k.water }),
-        react_1.default.createElement("ellipse", { cx: cx, cy: Y(-1.2), rx: rb + 12, ry: "3", fill: k.water, stroke: "#2F7DB5", strokeWidth: "0.8" })) : null;
+        react_1.default.createElement("path", { d: `M${X(-rt - 1)} ${Y(h)} Q${cx} ${Y(h + 9)} ${X(rt + 1)} ${Y(h)} Z`, fill: k.water, stroke: e, strokeWidth: "0.9" }),
+        edged('s1', `M${X(-rt - 1)} ${Y(h)} Q${X(-rt - 4.5)} ${Y(h * 0.6)} ${X(-rb - 4)} ${Y(1)}`, k.water, 2.6),
+        edged('s2', `M${X(rt + 1)} ${Y(h)} Q${X(rt + 4.5)} ${Y(h * 0.6)} ${X(rb + 4)} ${Y(1)}`, k.water, 2.6),
+        react_1.default.createElement("circle", { cx: X(-rt - 6), cy: Y(h * 0.75), r: "1.4", fill: k.water, stroke: e, strokeWidth: "0.8" }),
+        react_1.default.createElement("circle", { cx: X(rt + 6), cy: Y(h * 0.5), r: "1.4", fill: k.water, stroke: e, strokeWidth: "0.8" }),
+        react_1.default.createElement("ellipse", { cx: cx, cy: Y(-1.2), rx: rb + 12, ry: "3", fill: k.water, stroke: e, strokeWidth: "0.8" })) : null;
     return react_1.default.createElement("g", { key: key, "data-oj1-pot": name },
         spill ? react_1.default.createElement("ellipse", { cx: cx, cy: Y(-1.2), rx: rb + 12, ry: "3", fill: k.water }) : null,
         react_1.default.createElement("path", { d: wall, fill: k.wall, opacity: "0.85" }),

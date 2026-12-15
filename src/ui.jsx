@@ -2905,20 +2905,25 @@ function oj1Container(name, p, stuff, top, spill, cx, by, e, key) {
       for (let i = 0; i < n; i++) { const ax = left + i * d; const ay = Y(y0 + step / 2); parts.push(<g key={`a${r}.${i}`}><circle cx={ax} cy={ay} r={d / 2 - 0.4} fill={k.apple} stroke={e} strokeWidth="0.7" /><path d={`M${ax} ${ay - d / 2 + 0.6} l0.6 -1.6`} stroke={e} strokeWidth="0.8" /></g>); } }
   }
   const color = k[name] || k.cup;
+  // A handle or a flap is a line in the container's own color laid over a wider line in the outline's color, so it keeps an edge on the
+  // dark theme's light paper and on an answer tile (pass OJ, tests/e2e/paper-edges.mjs: the bucket's gold handle and the basket's tan one
+  // read at only 69 to 93 percent of their edge without it).
+  const edged = (fk, d, c, sw) => <g key={fk}><path d={d} fill="none" stroke={e} strokeWidth={sw + 1.6} strokeLinecap="round" /><path d={d} fill="none" stroke={c} strokeWidth={sw} strokeLinecap="round" /></g>;
   const feature = [];
-  if (name === 'cup') feature.push(<path key="f" d={`M${X(rt - 0.6)} ${Y(h * 0.8)} q8 1 7 9 q-1 7 -8.6 6`} fill="none" stroke={color} strokeWidth="2.6" strokeLinecap="round" />);
-  if (name === 'pot') feature.push(<g key="f"><path d={`M${X(-rt)} ${Y(h * 0.78)} h-5 v-3.4 h5`} fill="none" stroke={color} strokeWidth="2.2" /><path d={`M${X(rt)} ${Y(h * 0.78)} h5 v-3.4 h-5`} fill="none" stroke={color} strokeWidth="2.2" /></g>);
-  if (name === 'bucket') feature.push(<path key="f" d={`M${X(-rt)} ${Y(h)} Q${cx} ${Y(h + rt * 0.9)} ${X(rt)} ${Y(h)}`} fill="none" stroke={color} strokeWidth="1.8" />);
-  if (name === 'basket') feature.push(<path key="f" d={`M${X(-rt + 3)} ${Y(h)} Q${cx} ${Y(h + rt * 0.95)} ${X(rt - 3)} ${Y(h)}`} fill="none" stroke={color} strokeWidth="2.6" />);
+  if (name === 'cup') feature.push(edged('f', `M${X(rt - 0.6)} ${Y(h * 0.8)} q8 1 7 9 q-1 7 -8.6 6`, color, 2.6));
+  if (name === 'pot') { feature.push(edged('f1', `M${X(-rt)} ${Y(h * 0.78)} h-5 v-3.4 h5`, color, 2.2)); feature.push(edged('f2', `M${X(rt)} ${Y(h * 0.78)} h5 v-3.4 h-5`, color, 2.2)); }
+  if (name === 'bucket') feature.push(edged('f', `M${X(-rt)} ${Y(h)} Q${cx} ${Y(h + rt * 0.9)} ${X(rt)} ${Y(h)}`, color, 1.8));
+  if (name === 'basket') feature.push(edged('f', `M${X(-rt + 3)} ${Y(h)} Q${cx} ${Y(h + rt * 0.95)} ${X(rt - 3)} ${Y(h)}`, color, 2.6));
   if (name === 'bathtub') feature.push(<g key="f"><circle cx={X(-rb + 5)} cy={Y(-2)} r="2.2" fill={color} stroke={e} strokeWidth="0.8" /><circle cx={X(rb - 5)} cy={Y(-2)} r="2.2" fill={color} stroke={e} strokeWidth="0.8" /></g>);
-  if (name === 'box') feature.push(<g key="f"><path d={`M${X(-rt)} ${Y(h)} l-7 -6`} stroke={k.boxDark} strokeWidth="2.4" strokeLinecap="round" /><path d={`M${X(rt)} ${Y(h)} l7 -6`} stroke={k.boxDark} strokeWidth="2.4" strokeLinecap="round" /></g>);
+  if (name === 'box') { feature.push(edged('f1', `M${X(-rt)} ${Y(h)} l-7 -6`, k.boxDark, 2.4)); feature.push(edged('f2', `M${X(rt)} ${Y(h)} l7 -6`, k.boxDark, 2.4)); }
   // The spill: water heaped a little over the rim, running down both sides to a puddle at the foot.
+  // Each stream and drop is edged in the outline's color as the handles are, so the spill keeps an edge on the light paper too.
   const spillParts = spill ? <g data-oj1-spill="">
-    <path d={`M${X(-rt - 1)} ${Y(h)} Q${cx} ${Y(h + 9)} ${X(rt + 1)} ${Y(h)} Z`} fill={k.water} stroke="#2F7DB5" strokeWidth="0.9" />
-    <path d={`M${X(-rt - 1)} ${Y(h)} Q${X(-rt - 4.5)} ${Y(h * 0.6)} ${X(-rb - 4)} ${Y(1)}`} fill="none" stroke={k.water} strokeWidth="2.6" strokeLinecap="round" />
-    <path d={`M${X(rt + 1)} ${Y(h)} Q${X(rt + 4.5)} ${Y(h * 0.6)} ${X(rb + 4)} ${Y(1)}`} fill="none" stroke={k.water} strokeWidth="2.6" strokeLinecap="round" />
-    <circle cx={X(-rt - 6)} cy={Y(h * 0.75)} r="1.4" fill={k.water} /><circle cx={X(rt + 6)} cy={Y(h * 0.5)} r="1.4" fill={k.water} />
-    <ellipse cx={cx} cy={Y(-1.2)} rx={rb + 12} ry="3" fill={k.water} stroke="#2F7DB5" strokeWidth="0.8" /></g> : null;
+    <path d={`M${X(-rt - 1)} ${Y(h)} Q${cx} ${Y(h + 9)} ${X(rt + 1)} ${Y(h)} Z`} fill={k.water} stroke={e} strokeWidth="0.9" />
+    {edged('s1', `M${X(-rt - 1)} ${Y(h)} Q${X(-rt - 4.5)} ${Y(h * 0.6)} ${X(-rb - 4)} ${Y(1)}`, k.water, 2.6)}
+    {edged('s2', `M${X(rt + 1)} ${Y(h)} Q${X(rt + 4.5)} ${Y(h * 0.6)} ${X(rb + 4)} ${Y(1)}`, k.water, 2.6)}
+    <circle cx={X(-rt - 6)} cy={Y(h * 0.75)} r="1.4" fill={k.water} stroke={e} strokeWidth="0.8" /><circle cx={X(rt + 6)} cy={Y(h * 0.5)} r="1.4" fill={k.water} stroke={e} strokeWidth="0.8" />
+    <ellipse cx={cx} cy={Y(-1.2)} rx={rb + 12} ry="3" fill={k.water} stroke={e} strokeWidth="0.8" /></g> : null;
   // The walls: a pale back tinted with the container's own color, what is in it, then the outline and the rim over it, so nothing covers
   // the top of what is in it and full to the rim reads as full.
   return <g key={key} data-oj1-pot={name}>

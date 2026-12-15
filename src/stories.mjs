@@ -9237,11 +9237,11 @@ STORIES['copy-a-pattern'] = {
 // for that reason), and one sound from oval, a word the course teaches aloud three lessons before.
 STORIES['full-and-empty'] = {
   about: 'a sand tower that comes out as a little heap, a look inside the bucket before it is turned over, and the scoops that fill it to the top',
-  more: [{ serial: 'S4423', after: 1, alt: 'The boy holding the blue bucket upside down over a little heap of sand, his grandma\'s sand tower beside it, his mouth open' }, { serial: 'S4424', after: 4, alt: 'The boy looking down into the blue bucket, a little sand way down at its bottom, his grandma beside him' }, { serial: 'S4425', after: 5, alt: 'The boy patting the sand flat at the top of the full blue bucket, his grandma smiling beside him' }, { serial: 'S4426', after: 6, alt: 'The boy holding up the blue bucket with nothing in it beside his own sand tower, as tall as the bucket, his grandma clapping' }],
+  more: [{ serial: 'S4423', after: 2, alt: 'The boy peeking into the empty red bucket, a little heap of sand in front of him, his grandma\'s sand tower beside it' }, { serial: 'S4424', after: 4, alt: 'The boy looking down into the red bucket, a little sand way down at its bottom, his grandma beside him' }, { serial: 'S4425', after: 5, alt: 'The boy patting the sand flat at the top of the full red bucket, his grandma smiling beside him' }, { serial: 'S4426', after: 6, alt: 'The boy holding up the red bucket with nothing in it beside his own sand tower, as tall as the bucket, his grandma clapping' }],
   title: 'Tap, tap, lift!', art: 'S4422', cast: [],
-  alt: 'A grandma lifting a blue bucket off a sand tower in a sandbox, a small boy in a sun hat watching with a big yellow scoop in his hand',
+  alt: 'A grandma lifting a red bucket off a sand tower in a sandbox, a small boy in a sun hat watching with a big purple scoop in his hand',
   words: [
-    'Grandma packed the blue bucket with wet sand and turned it over in the sandbox. Tap, tap, lift! There stood a sand tower, round and tall and smooth.',
+    'Grandma packed the red bucket with wet sand and turned it over in the sandbox. Tap, tap, lift! There stood a sand tower, round and tall and smooth.',
     'My turn! said Edgar. He dropped in one scoop of sand and turned the bucket over. Tap, tap, lift! But no tower stood there, only a little heap.',
     'Edgar peeked inside the bucket. Empty! he said. All my sand came out, so where is my tower?',
     'Try again, said Grandma, and look inside before you turn it over. Edgar dropped in two scoops and looked.',
@@ -9251,7 +9251,7 @@ STORIES['full-and-empty'] = {
     'Full means it holds all it can, and empty means nothing is in it.',
   ],
   audio: [
-    '[warmly] Grandma packed the blue bucket with wet sand and turned it over in the sandbox. [slowly] Tap, tap, lift! [cheerful] There stood a sand tower, round and tall and smooth.',
+    '[warmly] Grandma packed the red bucket with wet sand and turned it over in the sandbox. [slowly] Tap, tap, lift! [cheerful] There stood a sand tower, round and tall and smooth.',
     '[in a small, husky voice, eagerly] My turn! said Edgar. [calmly] He dropped in one scoop of sand and turned the bucket over. [slowly] Tap, tap, lift! [surprised] But no tower stood there, only a little heap.',
     '[calmly] Edgar peeked inside the bucket. [in a small, husky voice, surprised] Empty! he said. [in a small, husky voice, puzzled] All my sand came out, so where is my tower?',
     '[pause] [in a low, smiling voice, kindly] Try again, said Grandma, and look inside before you turn it over. [calmly] Edgar dropped in two scoops and looked.',

@@ -9158,7 +9158,9 @@ STORIES['first-and-last'] = {
 // line names is the pattern its picture shows, square for square and plate for plate, the copy always in a second row beside the
 // first, and no story says left or right. Each child is a one-off of their story alone (the girl was Yesenia until round one's read
 // found her name beside Yasmin's and Yara's, two leads of her own course), and no core cast appears. The things are big ones (paper
-// plates, cloth squares as big as a plate).
+// plates, cloth squares as big as a plate). Since round two's fixes (fix engineer FB; round two's Opus read, its S1 and C3) Felicity
+// finds the fix herself, checking the square above each of hers and saying "Yellow, not green", where the narrator had found the two
+// greens under yellows for her, and Fabian says "like yours" once, on page six, where pages six and seven each said it.
 STORIES['copy-the-pattern'] = {
   about: 'a long table set for the cousins, a little table whose row starts with the other color, and one plate carried to the other end',
   more: [{ serial: 'S4413', after: 2, alt: 'The boy with both arms up beside the little table, its four plates in a row, blue, red, blue, red, the long table behind him with its plates red, blue, red, blue' }, { serial: 'S4414', after: 4, alt: 'The boy at the long table with one finger on the red plate that starts its row, red, blue, red, blue, his mom beside him' }, { serial: 'S4415', after: 6, alt: 'The boy setting a blue plate down at the end of the row on the little table, the row now red, blue, red, blue, the same as the row on the long table behind it' }, { serial: 'S4416', after: 7, alt: 'The boy and his mom in a big hug beside the two tables, each table with its row of plates, red, blue, red, blue' }],
@@ -9171,7 +9173,7 @@ STORIES['copy-the-pattern'] = {
     'Then he looked at the long table, and his smile went away. But I took turns with my colors, just like you! said Fabian.',
     'Where does my row start? asked Mom. Fabian went to the long table and touched her first plate. Red! said Fabian.',
     'Then he went back and touched his own first plate. Mine starts with blue! he said. It has to start with red, like yours!',
-    'So he picked up that blue plate and set it down at the other end. Now it goes red, blue, red, blue, said Fabian, just like yours!',
+    'So he picked up that blue plate and set it down at the other end. Now it goes red, blue, red, blue! said Fabian.',
     'He pointed at the first plate on each table. Red and red, he said. My row is a copy now! Mom hugged him tight, and the doorbell rang.',
     'A copy starts the same way, with the same things in the same order.',
   ],
@@ -9182,7 +9184,7 @@ STORIES['copy-the-pattern'] = {
     '[slowly] Then he looked at the long table, and his smile went away. [in a small, eager voice, puzzled] But I took turns with my colors, just like you! said Fabian.',
     '[pause] [in a warm, easy voice, curious] Where does my row start? asked Mom. [calmly] Fabian went to the long table and touched her first plate. [in a small, eager voice, brightly] Red! said Fabian.',
     '[calmly] Then he went back and touched his own first plate. [in a small, eager voice, surprised] Mine starts with blue! he said. It has to start with red, like yours!',
-    '[cheerful] So he picked up that blue plate and set it down at the other end. [in a small, eager voice, slowly] Now it goes red, blue, red, blue, said Fabian, [in a small, eager voice, delighted] just like yours!',
+    '[cheerful] So he picked up that blue plate and set it down at the other end. [in a small, eager voice, delighted] Now it goes red, blue, red, blue! said Fabian.',
     '[calmly] He pointed at the first plate on each table. [in a small, eager voice, proudly] Red and red, he said. My row is a copy now! [warmly] Mom hugged him tight, [a doorbell ringing] and the doorbell rang.',
     '[slowly, warmly] A copy starts the same way, with the same things in the same order.',
   ],
@@ -9199,7 +9201,7 @@ STORIES['copy-a-pattern'] = {
     'She sat back to look. Both rows had yellow and green, and both had two of one color side by side. So why did her row look different from his?',
     'Say mine out loud, said Grandpa, and stop when it starts over. Felicity touched his squares one by one. Yellow, yellow, green, she said.',
     'Next she touched her own squares the same way. Yellow, green, green! Mine says green two times, said Felicity, and yours says yellow two times!',
-    'So she looked at the square above each of hers. Two greens sat under yellows, and she changed each one for a yellow.',
+    'So she checked the square above each of hers. Yellow, not green, she said, and she changed two greens for yellows.',
     'Then she said her row again. Yellow, yellow, green! Now mine says the same, said Felicity, and she started row three all by herself.',
     'Say a pattern out loud, and its copy says the same.',
   ],
@@ -9210,7 +9212,7 @@ STORIES['copy-a-pattern'] = {
     '[calmly] She sat back to look. [thoughtful] Both rows had yellow and green, and both had two of one color side by side. [curious] So why did her row look different from his?',
     '[pause] [in a slow, gravelly voice, kindly] Say mine out loud, said Grandpa, and stop when it starts over. [calmly] Felicity touched his squares one by one. [in a quick, sunny voice, slowly] Yellow, yellow, green, she said.',
     '[thoughtful] Next she touched her own squares the same way. [in a quick, sunny voice, surprised] Yellow, green, green! [in a quick, sunny voice, delighted] Mine says green two times, said Felicity, and yours says yellow two times!',
-    '[calmly] So she looked at the square above each of hers. [cheerful] Two greens sat under yellows, and she changed each one for a yellow.',
+    '[calmly] So she checked the square above each of hers. [in a quick, sunny voice, thoughtful] Yellow, not green, she said, [cheerful] and she changed two greens for yellows.',
     '[calmly] Then she said her row again. [in a quick, sunny voice, slowly] Yellow, yellow, green! [in a quick, sunny voice, delighted] Now mine says the same, said Felicity, [cheerful] and she started row three all by herself.',
     '[slowly, warmly] Say a pattern out loud, and its copy says the same.',
   ],

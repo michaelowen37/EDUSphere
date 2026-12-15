@@ -20,7 +20,7 @@ Its six recommendations, each offered, not adopted: they wait for the next tools
 
 Not recommended: dropping the second lesson read, the cold sample read or round two. A trial, not a recommendation: running two of the three long browser steps (13e, 13j and 13n, 7,798 of about 15,800 seconds) side by side on the machine's four cores.
 
-What pass OI did with them: none adopted (the tools pass decides; half of the sixth, an agent's own report file, is tried with one agent next pass). The six wait for the next tools pass and the fifth for Mikey, whom the delivery message asks. The records slip was corrected in place. Mikey's question of December 14 at 21:51 UTC, whether the sweep and the flow review should run every other week, was answered with what they cost and catch and put to him as a choice (recommended: the flow review every other week, the research sweep weekly), not yet answered (DECISIONS' pass OI entry).
+What pass OI did with them: none adopted (the tools pass decides; half of the sixth, an agent's own report file, is tried with one agent next pass). The six wait for the next tools pass and the fifth for Mikey, whom the delivery message asks. The records slip was corrected in place. Mikey's question of December 14 at 21:51 UTC, whether the sweep and the flow review should run every other week, was answered with what they cost and catch and put to him as a choice (recommended: the flow review every other week, the research sweep weekly), answered by him on the card at 11:25 UTC on December 15, "Flow review biweekly, sweep weekly": the sweep stays weekly and the flow review runs every other week, this one the first of that rhythm (DECISIONS' pass OI entry).
 
 ## 2026-12-15 (pass OI, the weekly research sweep)
 

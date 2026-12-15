@@ -10367,7 +10367,7 @@ function PREK_MODULES() { return [
         { say: 'Now Bettina fills the bowl and pours it all into the jar. The jar is not full. It has room to spare, so the jar holds more than the bowl. Which holds less? The bowl!', show: { kind: 'hold', pour: ['bowl', 'jar'] } },
         // The same amount, and the taller one that does not hold more, on one line (since pass OJ's second fix round, fix engineer FB, so the
         // twins' line below fits within seventeen lines).
-        { say: 'Linus fills the tall glass and pours it all into the short, wide bowl. The water fills the bowl right to the top, and none spills. The glass and the bowl hold the same amount! The glass is taller than the bowl, but it does not hold more. Taller does not always mean it holds more, so pour to find out!', show: { kind: 'hold', pour: ['glass', 'bowl'] } },
+        { say: 'Linus fills the tall glass and pours it all into the short, wide bowl. The water fills the bowl right to the top, and none spills. So the glass and the bowl hold the same amount! The glass is taller than the bowl, but it does not hold more. Taller does not always mean it holds more, so pour one into the other to find out!', show: { kind: 'hold', pour: ['glass', 'bowl'] } },
         // Two of one kind, named only by their colors (pass OJ's fix round): shown empty first, side by side, before they are poured (since
         // pass OJ's second fix round, round two's lesson read: a jar's name is worn by more than one shape, so the line says jars and cups
         // come in many sizes, and the next line's pour is the only way to tell). Then the more kind over a pour that spills.

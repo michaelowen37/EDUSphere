@@ -6438,35 +6438,42 @@ function PREK3_MODULES() { return [
   },
   // Copy the pattern (pass OI, engineer E1, PK3 V.D.2 in part with Head Start's P-MATH 7 in part; the lead's outline, engineer E1's
   // words). In plain terms: a copy of a pattern is the same pattern again, the same things in the same order, starting the same way.
-  // Nuri and Vika, new names read against every early-years name, play a copy game with their teacher, in its painting, P245, and its first
-  // line. The lesson shows a pattern of colors, of shapes and of animals with a copy under it, says each out loud piece by piece, and shows
+  // Nigel and Vanya, new names read against every early-years name, play a copy game with their teacher, in its painting, P245, and its first
+  // line (since round one's fixes, pass OI, fix engineer FA: Nuri had sat by ear beside Noor, and Vika beside Vera, in this course). The lesson shows a pattern of colors, of shapes and of animals with a copy under it, says each out loud piece by piece, and shows
   // what is not a copy: a row that starts the other way, a row in another order (two squares together) and a row with another thing in it
   // (a pig where the pattern has a duck), since a copy uses the same things. Patterns of sounds (woof, quack, oink) and of actions (clap,
-  // tap, stomp) are heard, with no picture. Each kind its banks ask is asked on a line in the bank's own words with its answer in the next
+  // stomp, jump) are heard, with no picture. Each kind its banks ask is asked on a line in the bank's own words with its answer in the next
   // sentence. Copying with real things, the child's own hands and voice, is the child's own, which the app cannot see or hear, so the
-  // turn asks the child to copy a grown-up's claps and taps and a pattern of big blocks, nothing small enough to choke on. Its idea builds
-  // on Find the match, since a copy matches its pattern piece by piece.
+  // turn asks the child to copy a grown-up's claps and stomps and a pattern of big blocks, nothing small enough to choke on. Its idea builds
+  // on Find the match, since a copy matches its pattern piece by piece, and since round one's fixes (pass OI, fix engineer FA; the Fable
+  // read's C6) on Yellow and green and on Triangles, whose colors and shapes its patterns are made of, yellow and triangles among them
+  // (Find the match names them in passing; these two teach them). Find the match is listed last, so a child who misses a round twice goes
+  // back there (loopBackTarget takes the last). The word two is said of a pair seen together (two squares together), as Find the match says
+  // it of two red circles, so One and two is not asked for. The lesson is new in pass OI, so no child has it open (the rules test's 11b).
   {
     id: 'copy-the-pattern',
     skill: 'Patterns',
     order: 37,
-    requires: ['find-the-match'],
-    requiresWhy: 'A copy matches its pattern piece by piece, the same things in the same order, so Copy the pattern builds on finding a match, as Find the match teaches.',
+    requires: ['yellow-and-green', 'triangles-too', 'find-the-match'],
+    requiresWhy: 'A copy matches its pattern piece by piece, the same things in the same order, so Copy the pattern builds on finding a match, as Find the match teaches. Its patterns are made of colors and shapes, yellow circles and triangles among them, as Yellow and green and Triangles teach.',
     title: 'Copy the pattern',
     tagline: 'Make it the same',
     lesson: {
       paragraphs: ['A copy of a pattern is the same pattern again. Red, blue, red, blue, and under it the copy, red, blue, red, blue: the same things, in the same order, starting the same way.',
         'Blue, red, blue, red is not a copy of red, blue, red, blue, since it starts the other way. Red, red, blue, blue is not a copy, since the order changes. Red, yellow, red, yellow is not a copy either, since a copy uses the same things.',
-        'Say the pattern out loud, piece by piece, and then say the copy. If they say the same, it is a copy. Patterns can be sounds, like woof, quack, woof, quack, and actions, like clap, tap, clap, tap.',
-        'Try it with a grown-up near. Copy their claps and taps, and copy a pattern of big blocks, red, blue, red, blue.'],
+        'Say the pattern out loud, piece by piece, and then say the copy. If they say the same, it is a copy. Patterns can be sounds, like woof, quack, woof, quack, and actions, like clap, stomp, clap, stomp.',
+        'Try it with a grown-up near. Copy their claps and stomps, and copy a pattern of big blocks, red, blue, red, blue.'],
       keyIdea: 'A copy is the same pattern again: the same things, in the same order.',
       example: { kind: 'copy', rows: [['red', 'blue', 'red', 'blue'], ['red', 'blue', 'red', 'blue']], caption: 'Red, blue, red, blue, and its copy under it.' },
-      // P245 paints Nuri and Vika copying their teacher's row of big blocks, on the line that names them (docs/ART-REQUESTS.md). Until it is
-      // painted, the line's drawing of the pattern shows.
-      pictures: [{ serial: 'P245', alt: 'Two small children at a low classroom table with their teacher, a boy with rust-red hair in a cowlick swirl and deep brown skin in a mustard-yellow sweater setting the last big soft block of a row of four, red, blue, red, blue, right under his teacher\'s row of four big soft blocks, red, blue, red, blue, and a girl with strawberry-blond hair in loose ringlets and fair skin in a teal pinafore watching beside him, and their teacher sitting with them, a woman with silver-gray hair in a short pixie cut and light brown skin in a coral cardigan, all three smiling', step: 0 }],
+      // P245 paints Nigel and Vanya copying their teacher's row of big blocks, on the line that says Nigel makes the copy, its second
+      // (step 1; since round one's fixes, both reads' C7: on the first line, whose words and drawing show only the teacher's row, it
+      // showed the copy the second line says) (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the pattern shows.
+      pictures: [{ serial: 'P245', alt: 'Two small children at a low classroom table with their teacher, a boy with rust-red hair in a cowlick swirl and deep brown skin in a mustard-yellow sweater setting the last big soft block of a row of four, red, blue, red, blue, right under his teacher\'s row of four big soft blocks, red, blue, red, blue, and a girl with strawberry-blond hair in loose ringlets and fair skin in a teal pinafore watching beside him, and their teacher sitting with them, a woman with black hair in a long low bun and warm brown skin in a plum cardigan, all three smiling', step: 1 }],
       script: [
-        { say: 'Nuri and Vika play a copy game with their teacher. Their teacher makes a pattern: red, blue, red, blue.', show: { kind: 'copy', rows: [['red', 'blue', 'red', 'blue']] } },
-        { say: 'Nuri makes a copy under it, piece by piece: red, blue, red, blue. Each thing in a pattern is a piece. A copy is the same pattern again, the same things in the same order.', show: { kind: 'copy', rows: [['red', 'blue', 'red', 'blue'], ['red', 'blue', 'red', 'blue']] } },
+        // Since round one's fixes (pass OI, fix engineer FA; the Fable read's C6) the first line says row, which the which kind's question
+        // says, before a modeled question asks it.
+        { say: 'Nigel and Vanya play a copy game with their teacher. Their teacher makes a pattern in a row: red, blue, red, blue.', show: { kind: 'copy', rows: [['red', 'blue', 'red', 'blue']] } },
+        { say: 'Nigel makes a copy under it, piece by piece: red, blue, red, blue. Each thing in a pattern is a piece. A copy is the same pattern again, the same things in the same order.', show: { kind: 'copy', rows: [['red', 'blue', 'red', 'blue'], ['red', 'blue', 'red', 'blue']] } },
         // The which kind, asked in its bank's own words with its answer in the next sentence.
         { say: 'Here is a pattern of shapes: circle, square, circle, square. Which row is a copy of this pattern? Circle, square, circle, square! Say the pattern out loud, and then say the copy. They say the same.', show: { kind: 'copy', rows: [['circle', 'square', 'circle', 'square'], ['circle', 'square', 'circle', 'square']] } },
         // What is not a copy, each way a bank shows it: the other way round, another order, another thing.
@@ -6474,20 +6481,25 @@ function PREK3_MODULES() { return [
         { say: 'Circle, circle, square, square is not a copy either. It has two circles and then two squares, so it is not in the same order.', show: { kind: 'copy', rows: [['circle', 'square', 'circle', 'square'], ['circle', 'circle', 'square', 'square']] } },
         { say: 'Circle, square, square, circle is not a copy of it, since it has two squares together in the middle.', show: { kind: 'copy', rows: [['circle', 'square', 'circle', 'square'], ['circle', 'square', 'square', 'circle']] } },
         // The yes or no kind, asked both ways.
-        { say: 'Vika makes a pattern of animals: dog, duck, dog, duck. Under it is dog, pig, dog, pig. Is the row under the pattern a copy of it? No! It has a pig, and the pattern has a duck, not a pig. A copy uses the same things.', show: { kind: 'copy', rows: [['dog', 'duck', 'dog', 'duck'], ['dog', 'pig', 'dog', 'pig']] } },
-        { say: 'Now Vika copies yellow, blue, yellow, blue. Is the row under the pattern a copy of it? Yes! Yellow, blue, yellow, blue, the same things in the same order.', show: { kind: 'copy', rows: [['yellow', 'blue', 'yellow', 'blue'], ['yellow', 'blue', 'yellow', 'blue']] } },
-        // The missing-piece kind.
-        { say: 'Nuri\'s copy has a piece missing. Tap the piece that is missing from the copy. The duck! Say the pattern out loud: duck, pig, duck, pig. The copy goes the same way.', show: { kind: 'copy', rows: [['duck', 'pig', 'duck', 'pig'], ['duck', 'pig', '?', 'pig']] } },
+        { say: 'Vanya makes a pattern of animals: dog, duck, dog, duck. Under it is dog, pig, dog, pig. Is the row under the pattern a copy of it? No! It has a pig, and the pattern has a duck, not a pig. A copy uses the same things.', show: { kind: 'copy', rows: [['dog', 'duck', 'dog', 'duck'], ['dog', 'pig', 'dog', 'pig']] } },
+        { say: 'Now Vanya copies yellow, blue, yellow, blue. Is the row under the pattern a copy of it? Yes! Yellow, blue, yellow, blue, the same things in the same order.', show: { kind: 'copy', rows: [['yellow', 'blue', 'yellow', 'blue'], ['yellow', 'blue', 'yellow', 'blue']] } },
+        // The missing-piece kind, and since round one's fixes (the Fable read's S3) what the other piece would do there, in the words a
+        // reason after a wrong tap says.
+        { say: 'Nigel\'s copy has a piece missing. Tap the piece that is missing from the copy. The duck! Say the pattern out loud: duck, pig, duck, pig. The copy goes the same way. A pig there would make one pig too many.', show: { kind: 'copy', rows: [['duck', 'pig', 'duck', 'pig'], ['duck', 'pig', '?', 'pig']] } },
         // The not-a-copy kind.
         { say: 'Now look at this pattern of shapes: triangle, square, triangle, square. Which row is not a copy of this pattern? Triangle, circle, triangle, circle! It has a circle in it, and the pattern has a square, not a circle.', show: { kind: 'copy', rows: [['triangle', 'square', 'triangle', 'square'], ['triangle', 'circle', 'triangle', 'circle']] } },
-        // The heard kind, sounds and actions, with no picture.
-        { say: 'Patterns can be sounds too, and the animals on a farm make lots of them. Listen to the pattern: woof, quack, woof, quack. Now listen again: woof, quack, woof, quack. Is that a copy of the pattern? Yes! The same sounds in the same order. Oink, woof, oink, woof is a pattern of sounds too.', show: null },
-        { say: 'Patterns can be actions too, made with your hands and with your feet. Listen to the pattern: clap, tap, clap, tap. Now listen again: tap, clap, tap, clap. Is that a copy of the pattern? No! It starts with a tap, and the pattern starts with a clap. Stomp, clap, stomp, clap is a pattern of actions too, and the same actions in the same order make a copy.', show: null },
-        { say: 'Now you try, with your grown-up near. Your grown-up claps and taps: clap, tap, clap, tap. Copy it: clap, tap, clap, tap! Then copy a pattern of big blocks, red, blue, red, blue.', show: null },
+        // The heard kind, sounds and actions. Since round one's fixes (the Fable read's C3) each comes in two lines, what the patterns are
+        // and then the question, where each had been one line of 55 to 83 words with no picture; the sounds' first line shows the animals
+        // that make them. The actions are clap, stomp and jump (C4: clap and tap differ only at their start).
+        { say: 'Patterns can be sounds too, and the animals on a farm make lots of them. A dog says woof, and a duck says quack. Woof, quack, woof, quack is a pattern of sounds, and so is oink, woof, oink, woof.', show: { kind: 'copy', rows: [['dog', 'duck', 'dog', 'duck']] } },
+        { say: 'Listen to the pattern: woof, quack, woof, quack. Now listen again: woof, quack, woof, quack. Is that a copy of the pattern? Yes! The same sounds in the same order.', show: null },
+        { say: 'Patterns can be actions too, made with your hands and your feet. Clap, stomp, clap, stomp is a pattern of actions, and so is jump, clap, jump, clap.', show: null },
+        { say: 'Listen to the pattern: clap, stomp, clap, stomp. Now listen again: stomp, clap, stomp, clap. Is that a copy of the pattern? No! It starts with a stomp, and the pattern starts with a clap. The same actions in the same order make a copy.', show: null },
+        { say: 'Now you try, with your grown-up near. Your grown-up claps and stomps: clap, stomp, clap, stomp. Copy it: clap, stomp, clap, stomp! Then copy a pattern of big blocks, red, blue, red, blue.', show: null },
         { say: 'A copy is the same pattern again: the same things, in the same order, starting the same way. Red, yellow, red, yellow, and its copy, red, yellow, red, yellow.', show: { kind: 'copy', rows: [['red', 'yellow', 'red', 'yellow'], ['red', 'yellow', 'red', 'yellow']] } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.D.2 (duplicates simple repeating AB patterns using objects, actions, or sounds.), in part, since the lesson teaches what a copy of an AB pattern is, the same things in the same order, starting the same way, with patterns of colors, of shapes and of animals, of the actions clap, tap and stomp and of the animal sounds woof, quack and oink, and asks the child which row is a copy of a pattern, which row is not, which piece is missing from a copy, and yes or no about a row under a pattern and about a pattern heard again, with a turn of the child\'s own to copy a grown-up\'s claps and taps and a pattern of big blocks, while the child\'s own copying of a pattern with real things, hands and voice is the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 7 (understands simple patterns), whose 36 to 48 month progression reads "Recognizes a simple pattern, and with adult assistance, fills in the missing element of a pattern, such as boy, girl, boy, girl, ___, girl. Duplicates and extends ABABAB patterns.", in part, since the lesson recognizes AB patterns, each shown going round twice, fills in the missing piece of a copy, the voice the adult assistance, and duplicates AB patterns, while extending a pattern, what comes next, waits, and the child\'s own copying with real things is the child\'s own.'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.D.2 (duplicates simple repeating AB patterns using objects, actions, or sounds.), in part, since the lesson teaches what a copy of an AB pattern is, the same things in the same order, starting the same way, with patterns of colors, of shapes and of animals, of the actions clap, stomp and jump and of the animal sounds woof, quack and oink, and asks the child which row is a copy of a pattern, which row is not, which piece is missing from a copy, and yes or no about a row under a pattern and about a pattern heard again, with a turn of the child\'s own to copy a grown-up\'s claps and stomps and a pattern of big blocks, while the child\'s own copying of a pattern with real things, hands and voice is the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 7 (understands simple patterns), whose 36 to 48 month progression reads "Recognizes a simple pattern, and with adult assistance, fills in the missing element of a pattern, such as boy, girl, boy, girl, ___, girl. Duplicates and extends ABABAB patterns.", in part, since the lesson recognizes AB patterns, each shown going round twice, fills in the missing piece of a copy, the voice the adult assistance, and duplicates AB patterns, while extending a pattern, what comes next, waits, and the child\'s own copying with real things is the child\'s own.'],
     generators: ['p3-copy-which', 'p3-copy-gap', 'p3-copy-yesno', 'p3-copy-not', 'p3-copy-hear'],
   },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
@@ -8977,8 +8989,9 @@ function PREK_MODULES() { return [
   // Copy it again (pass OI, engineer E1, PK4 V.D.2 in part with Head Start's P-MATH 7 in part; the lead's outline, engineer E1's words).
   // In plain terms: a copy of a pattern is the same pattern again, the same things in the same order, and pre-K 4 copies three kinds, AB
   // (red, blue), AAB (red, red, blue) and ABB (red, blue, blue), told apart by saying each out loud: two reds and then one blue each time,
-  // or one red and then two blues. Naveen and Vesna, new names read against every early-years name, play a copy game with their teacher,
-  // in its painting, P246, and its first line. Each kind its banks ask is asked on a line in the bank's own words with its answer in the
+  // or one red and then two blues. Nkosi and Voula, new names read against every early-years name, play a copy game with their teacher,
+  // in its painting, P246, and its first line (since round one's fixes, pass OI, fix engineer FA: Vesna had sat by ear beside pre-K 3's
+  // Vera, and Naveen beside this course's Nadine; Voula's look is her own, where Vesna's had been P223's). Each kind its banks ask is asked on a line in the bank's own words with its answer in the
   // next sentence; a row of another kind and a row with another thing in it are each shown as not a copy, since a copy uses the same
   // things. Copying comes before extending, so the lesson sits before Patterns, which builds on it. Copying with real things, the child's
   // own hands and voice, is the child's own, so the turn asks the child to copy a grown-up's claps and stomps and a pattern of big blocks.
@@ -8997,33 +9010,46 @@ function PREK_MODULES() { return [
         'Try it with a grown-up near. Copy their claps and stomps, and copy a pattern of big blocks, red, blue, blue, red, blue, blue.'],
       keyIdea: 'A copy is the same pattern again. Say it out loud, and it says the same.',
       example: { kind: 'copy', rows: [['red', 'red', 'blue', 'red', 'red', 'blue'], ['red', 'red', 'blue', 'red', 'red', 'blue']], caption: 'Red, red, blue, red, red, blue, and its copy under it.' },
-      // P246 paints Naveen and Vesna copying their teacher's row of big blocks, on the line that names them (docs/ART-REQUESTS.md). Until it
-      // is painted, the line's drawing of the pattern shows.
-      pictures: [{ serial: 'P246', alt: 'Two small children kneeling on a classroom rug with their teacher, a girl with dark-brown hair in bantu knots and medium brown skin in a lime-green t-shirt setting the last big soft block of a row of six, red, red, blue, red, red, blue, right under her teacher\'s row of six big soft blocks, red, red, blue, red, red, blue, and a boy with dark-blond hair in a feathered shag and light tan skin in a navy striped shirt pointing at the rows, and their teacher kneeling beside them, a man with a curly ginger beard, short ginger hair and fair skin in a forest-green sweater vest, all three smiling', step: 0 }],
+      // P246 paints Nkosi and Voula copying their teacher's row of big blocks, on the line that says Voula makes the copy, its second (step 1;
+      // since round one's fixes, both reads' C7: on the first line, whose words and drawing show only the teacher's row, it showed the copy
+      // the second line says) (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the pattern shows.
+      pictures: [{ serial: 'P246', alt: 'Two small children kneeling on a classroom rug with their teacher, a girl with sandy hair in a pixie cut and olive skin in a lavender dress setting the last big soft block of a row of six, red, red, blue, red, red, blue, right under her teacher\'s row of six big soft blocks, red, red, blue, red, red, blue, and a boy with dark-blond hair in a feathered shag and light tan skin in a navy striped shirt pointing at the rows, and their teacher kneeling beside them, a man with a curly ginger beard, short ginger hair and fair skin in a forest-green sweater vest, all three smiling', step: 1 }],
       script: [
-        { say: 'Naveen and Vesna play a copy game with their teacher. Their teacher makes a pattern: red, red, blue, red, red, blue.', show: { kind: 'copy', rows: [['red', 'red', 'blue', 'red', 'red', 'blue']] } },
-        { say: 'Vesna makes a copy under it, piece by piece: red, red, blue, red, red, blue. Each thing in a pattern is a piece. A copy is the same pattern again, the same things in the same order.', show: { kind: 'copy', rows: [['red', 'red', 'blue', 'red', 'red', 'blue'], ['red', 'red', 'blue', 'red', 'red', 'blue']] } },
-        // The three kinds, each said out loud with what it has each time.
+        // Since round one's fixes (pass OI, fix engineer FA; the Fable read's C6) the first line says row before a question asks it.
+        { say: 'Nkosi and Voula play a copy game with their teacher. Their teacher makes a pattern in a row: red, red, blue, red, red, blue.', show: { kind: 'copy', rows: [['red', 'red', 'blue', 'red', 'red', 'blue']] } },
+        { say: 'Voula makes a copy under it, piece by piece: red, red, blue, red, red, blue. Each thing in a pattern is a piece. A copy is the same pattern again, the same things in the same order.', show: { kind: 'copy', rows: [['red', 'red', 'blue', 'red', 'red', 'blue'], ['red', 'red', 'blue', 'red', 'red', 'blue']] } },
+        // The three kinds, each said out loud with what it has each time, each on a line and a picture of its own. Since round one's fixes
+        // (the Opus read's consider 2) the ABB and the AB pattern are two lines: stacked on one paper they drew at about half the size of the
+        // lines around them on a laptop and read like a pattern over a wrong copy. The AB line says its two-word part out loud (the Fable
+        // read's S4), as the say-it kind asks it.
         { say: 'A pattern repeats the same way each time. Say it out loud to hear its kind. Red, red, blue has two reds and then one blue each time.', show: { kind: 'copy', rows: [['red', 'red', 'blue', 'red', 'red', 'blue']] } },
-        { say: 'And red, blue, blue has one red and then two blues each time. In red, blue, red, blue, there is one red and then one blue each time.', show: { kind: 'pair', stack: true, a: { kind: 'copy', rows: [['red', 'blue', 'blue', 'red', 'blue', 'blue']] }, b: { kind: 'copy', rows: [['red', 'blue', 'red', 'blue', 'red', 'blue']] } } },
-        // The say-it kind, asked in its bank's own words with its answer in the next sentence.
+        { say: 'And red, blue, blue has one red and then two blues each time: red, blue, blue, red, blue, blue.', show: { kind: 'copy', rows: [['red', 'blue', 'blue', 'red', 'blue', 'blue']] } },
+        { say: 'And red, blue has one red and then one blue each time: red, blue, red, blue, red, blue.', show: { kind: 'copy', rows: [['red', 'blue', 'red', 'blue', 'red', 'blue']] } },
+        // The say-it kind, asked in its bank's own words with its answer in the next sentence, with a three-word part and, since round
+        // one's fixes (the Fable read's S4 and the Opus read's S1), a two-word part.
         { say: 'Say it out loud. Does this pattern go dog, duck, duck, or dog, dog, duck? Dog, duck, duck! Dog, duck, duck, dog, duck, duck. It has one dog and then two ducks each time.', show: { kind: 'copy', rows: [['dog', 'duck', 'duck', 'dog', 'duck', 'duck']] } },
+        { say: 'Say it out loud. Does this pattern go pig, dog, or pig, pig, dog? Pig, dog! Pig, dog, pig, dog, pig, dog. It has one pig and then one dog each time.', show: { kind: 'copy', rows: [['pig', 'dog', 'pig', 'dog', 'pig', 'dog']] } },
         // The which kind.
         { say: 'Here is a pattern of shapes: circle, square, square, circle, square, square. Which row is a copy of this pattern? Circle, square, square, circle, square, square! It has one circle and then two squares each time, the same as the pattern.', show: { kind: 'copy', rows: [['circle', 'square', 'square', 'circle', 'square', 'square'], ['circle', 'square', 'square', 'circle', 'square', 'square']] } },
         { say: 'Circle, circle, square, circle, circle, square is not a copy of it. It has two circles and then one square each time, so it does not repeat the same way as the pattern.', show: { kind: 'copy', rows: [['circle', 'square', 'square', 'circle', 'square', 'square'], ['circle', 'circle', 'square', 'circle', 'circle', 'square']] } },
         // The yes or no kind, asked both ways.
         { say: 'The pattern goes pig, pig, dog, pig, pig, dog. Under it is pig, pig, duck, pig, pig, duck. Is the row under the pattern a copy of it? No! It has a duck, and the pattern has a dog, not a duck. A copy uses the same things.', show: { kind: 'copy', rows: [['pig', 'pig', 'dog', 'pig', 'pig', 'dog'], ['pig', 'pig', 'duck', 'pig', 'pig', 'duck']] } },
-        { say: 'Vesna copies yellow, blue, blue, yellow, blue, blue. Is the row under the pattern a copy of it? Yes! Yellow, blue, blue, yellow, blue, blue, the same things in the same order.', show: { kind: 'copy', rows: [['yellow', 'blue', 'blue', 'yellow', 'blue', 'blue'], ['yellow', 'blue', 'blue', 'yellow', 'blue', 'blue']] } },
-        // The missing-piece kind.
-        { say: 'Naveen\'s copy has a piece missing. Tap the piece that is missing from the copy. The triangle! Say the pattern out loud: triangle, triangle, circle, triangle, triangle, circle. The copy goes the same way.', show: { kind: 'copy', rows: [['triangle', 'triangle', 'circle', 'triangle', 'triangle', 'circle'], ['triangle', 'triangle', 'circle', '?', 'triangle', 'circle']] } },
-        // The heard kind, sounds and actions, with no picture.
-        { say: 'Patterns can be sounds too, and the animals on a farm make lots of them. Listen to the pattern: woof, woof, oink, woof, woof, oink. Now listen again: woof, woof, oink, woof, woof, oink. Is that a copy of the pattern? Yes! The same sounds in the same order. Quack, quack, woof, quack, quack, woof is a pattern of sounds too.', show: null },
-        { say: 'Patterns can be actions too, made with your hands and with your feet. Listen to the pattern: clap, stomp, stomp, clap, stomp, stomp. Now listen again: clap, stomp, clap, stomp, clap, stomp. Is that a copy of the pattern? No! It has one clap and then one stomp each time, and the pattern has one clap and then two stomps. Tap, tap, clap, tap, tap, clap is a pattern of actions too, and the same actions in the same order make a copy.', show: null },
+        { say: 'Voula copies yellow, blue, blue, yellow, blue, blue. Is the row under the pattern a copy of it? Yes! Yellow, blue, blue, yellow, blue, blue, the same things in the same order.', show: { kind: 'copy', rows: [['yellow', 'blue', 'blue', 'yellow', 'blue', 'blue'], ['yellow', 'blue', 'blue', 'yellow', 'blue', 'blue']] } },
+        // The missing-piece kind, and since round one's fixes (the Fable read's S3) what the other piece would do there, in the words a
+        // reason after a wrong tap says.
+        { say: 'Nkosi\'s copy has a piece missing. Tap the piece that is missing from the copy. The triangle! Say the pattern out loud: triangle, triangle, circle, triangle, triangle, circle. The copy goes the same way. A circle there would make one circle too many.', show: { kind: 'copy', rows: [['triangle', 'triangle', 'circle', 'triangle', 'triangle', 'circle'], ['triangle', 'triangle', 'circle', '?', 'triangle', 'circle']] } },
+        // The heard kind, sounds and actions. Since round one's fixes (the Fable read's C3) each comes in two lines, what the patterns are
+        // and then the question, where each had been one line of 55 to 83 words with no picture; the sounds' first line shows the animals
+        // that make them. The actions are clap, stomp and jump (C4: clap and tap differ only at their start).
+        { say: 'Patterns can be sounds too, and the animals on a farm make lots of them. A dog says woof, and a pig says oink. Woof, woof, oink, woof, woof, oink is a pattern of sounds, and so is quack, quack, woof, quack, quack, woof.', show: { kind: 'copy', rows: [['dog', 'dog', 'pig', 'dog', 'dog', 'pig']] } },
+        { say: 'Listen to the pattern: woof, woof, oink, woof, woof, oink. Now listen again: woof, woof, oink, woof, woof, oink. Is that a copy of the pattern? Yes! The same sounds in the same order.', show: null },
+        { say: 'Patterns can be actions too, made with your hands and your feet. Clap, stomp, stomp, clap, stomp, stomp is a pattern of actions, and so is jump, jump, clap, jump, jump, clap.', show: null },
+        { say: 'Listen to the pattern: clap, stomp, stomp, clap, stomp, stomp. Now listen again: clap, stomp, clap, stomp, clap, stomp. Is that a copy of the pattern? No! It has one clap and then one stomp each time, and the pattern has one clap and then two stomps.', show: null },
         { say: 'Now you try, with your grown-up near. Your grown-up claps and stomps: clap, clap, stomp, clap, clap, stomp. Copy it: clap, clap, stomp, clap, clap, stomp! Then copy a pattern of big blocks, red, blue, blue, red, blue, blue.', show: null },
         { say: 'A copy is the same pattern again: the same things, in the same order. Red, blue, red, blue, red, blue, and its copy, red, blue, red, blue, red, blue. Say it out loud, and it says the same.', show: { kind: 'copy', rows: [['red', 'blue', 'red', 'blue', 'red', 'blue'], ['red', 'blue', 'red', 'blue', 'red', 'blue']] } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.D.2 (duplicates simple repeating AB AAB, and ABB patterns using objects, actions, or sounds.), in part, since the lesson teaches what a copy of a pattern is, the same things in the same order, with AB, AAB and ABB patterns of colors, of shapes and of animals, of the actions clap, tap and stomp and of the animal sounds woof, quack and oink, each kind told apart by saying it out loud, and asks the child which row is a copy of a pattern, which kind a pattern is, which piece is missing from a copy, and yes or no about a row under a pattern and about a pattern heard again, with a turn of the child\'s own to copy a grown-up\'s claps and stomps and a pattern of big blocks, while the child\'s own copying of a pattern with real things, hands and voice is the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 7 (understands simple patterns), whose 48 to 60 month progression reads "Creates, identifies, extends, and duplicates simple repeating patterns in different forms, such as with objects, numbers, sounds, and movements.", in part, since the lesson identifies and duplicates AB, AAB and ABB patterns with objects, sounds and movements, while extending a pattern is taught in Patterns, creating one is the child\'s own, and patterns of numbers wait.'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.D.2 (duplicates simple repeating AB AAB, and ABB patterns using objects, actions, or sounds.), in part, since the lesson teaches what a copy of a pattern is, the same things in the same order, with AB, AAB and ABB patterns of colors, of shapes and of animals, of the actions clap, stomp and jump and of the animal sounds woof, quack and oink, each kind told apart by saying it out loud, and asks the child which row is a copy of a pattern, which kind a pattern is, which piece is missing from a copy, and yes or no about a row under a pattern and about a pattern heard again, with a turn of the child\'s own to copy a grown-up\'s claps and stomps and a pattern of big blocks, while the child\'s own copying of a pattern with real things, hands and voice is the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 7 (understands simple patterns), whose 48 to 60 month progression reads "Creates, identifies, extends, and duplicates simple repeating patterns in different forms, such as with objects, numbers, sounds, and movements.", in part, since the lesson identifies and duplicates AB, AAB and ABB patterns with objects, sounds and movements, while extending a pattern is taught in Patterns, creating one is the child\'s own, patterns of numbers wait, and the child\'s own copying with real things is the child\'s own.'],
     generators: ['p4-copy-which', 'p4-copy-say', 'p4-copy-gap', 'p4-copy-yesno', 'p4-copy-hear'],
   },
   {
@@ -41302,7 +41328,10 @@ Object.assign(GENERATORS, {
 // teaches after this lesson). A pattern is made of things a young child knows, each drawn so it reads at a phone's size in both themes:
 // colored circles (red, blue and yellow, never red beside green, so a color-blind child can still tell any two apart, each with its own
 // darker or lighter edge), green shapes (a circle, a square and a triangle, told apart by their shape alone), and farm animals (a dog, a
-// duck and a pig); and, heard with no picture, actions (clap, tap and stomp) and animal sounds (woof, quack and oink), said by the voice.
+// duck and a pig); and, heard with no picture, actions (clap, stomp and jump) and animal sounds (woof, quack and oink), said by the voice.
+// Since round one's fixes (pass OI, fix engineer FA; the Fable read's consider C4) the actions are clap, stomp and jump, each word
+// unlike the others from its first sound to its last: clap and tap, said by a device's voice, differ only at their start, and tap is
+// also the word every question uses for a finger on the screen.
 // A copy uses the same things: a row of the same kind of pattern made of other things is a pattern too, but not a copy of this one, and
 // each lesson says so on a line of its own (Claude's design, the lead's reading of the brief: to duplicate is to make the same again).
 // Pre-K 3's patterns are AB, four pieces (red, blue, red, blue); pre-K 4's are AB, AAB and ABB, six pieces, two times through the AAB
@@ -41315,7 +41344,7 @@ Object.assign(GENERATORS, {
 // pattern, never tells a copy from one that is not (a row in another order, two reds together, is shown on the lesson's lines alone);
 // at pre-K 4, every row in every bank is one of the three kinds made of two things, so no row alone tells a copy from one that is not.
 export const OI1_SETS = { colors: ['red', 'blue', 'yellow'], shapes: ['circle', 'square', 'triangle'], animals: ['dog', 'duck', 'pig'] };
-export const OI1_HEARD = { actions: ['clap', 'tap', 'stomp'], sounds: ['woof', 'quack', 'oink'] };
+export const OI1_HEARD = { actions: ['clap', 'stomp', 'jump'], sounds: ['woof', 'quack', 'oink'] };
 export const OI1_PIECES = [...OI1_SETS.colors, ...OI1_SETS.shapes, ...OI1_SETS.animals];
 // The three kinds of pattern, each by its repeating part (a and b the two things).
 export const OI1_UNITS = { ab: ['a', 'b'], aab: ['a', 'a', 'b'], abb: ['a', 'b', 'b'] };
@@ -41334,7 +41363,7 @@ const oi1Many = (t) => `${t}s`;
 export const oi1Piece = (t) => (OI1_SETS.colors.includes(t) ? `item:circle-${t}` : OI1_SETS.shapes.includes(t) ? `item:${t}-green` : `icon:${t}`);
 // A piece named as the answer to a missing-piece question: a color by its name, anything else as the one meant (the duck).
 const oi1Named = (t) => (OI1_SETS.colors.includes(t) ? t : 'the ' + t);
-const oi1PieceName = (t) => (OI1_SETS.colors.includes(t) ? `The ${t} circle` : OI1_SETS.shapes.includes(t) ? `The green ${t}` : `The ${t}`);
+const oi1PieceName = (t) => (OI1_SETS.colors.includes(t) ? `The ${t} circle` : `The ${t}`);
 // A row as an answer tile, and the row it shows (null for any other choice).
 export const oi1RowTok = (row) => `row:${row.join('.')}`;
 export const oi1RowOf = (c) => { const m = /^row:([a-z.]+)$/.exec(String(c)); if (!m) return null; const r = m[1].split('.'); return r.every((t) => OI1_PIECES.includes(t)) ? r : null; };
@@ -41350,40 +41379,54 @@ const oi1Things = (rng, sets = OI1_SETS) => { const set = pick(rng, Object.keys(
 // A row that is not a copy of an AB pattern a, b, a, b at pre-K 3, and still goes back and forth: it starts the other way (b, a, b, a),
 // or has the third thing in place of the second (a, c, a, c) or of the first (c, b, c, b). Each reads alone as a pattern of its own,
 // so only the pattern above it tells that it is not a copy. With its explanation and the words for why Yes, or a tap on it, is wrong.
-function oi1NotCopy3(rng, a, b, c) { const how = pick(rng, ['start', 'second', 'first']);
+// Since round one's fixes (pass OI, fix engineer FA; the Fable read's S1) the row that starts the other way, the one way of the three
+// that has the same things as the pattern, comes one time in two, where it came one time in three: a child who knew only that a copy
+// uses the same things had passed 75 percent of pre-K 3's rounds, since 46 percent of rounds asked nothing about order.
+function oi1NotCopy3(rng, a, b, c) { const how = pick(rng, ['start', 'start', 'second', 'first']);
   if (how === 'start') return { how, row: [b, a, b, a], says: `starts with ${oi1One(b)}, and the pattern starts with ${oi1One(a)}`, short: `starts with ${oi1One(b)}` };
   if (how === 'second') return { how, row: [a, c, a, c], says: `has ${oi1One(c)}, and the pattern has ${oi1One(b)}, not ${oi1One(c)}`, short: `has ${oi1One(c)} in it` };
   return { how, row: [c, b, c, b], says: `has ${oi1One(c)}, and the pattern has ${oi1One(a)}, not ${oi1One(c)}`, short: `has ${oi1One(c)} in it` }; }
-// Which row is a copy of this pattern? (pre-K 3) The pattern, a, b, a, b, and three rows, each going back and forth: the copy, a row
-// with the third thing in place of the second (a and c, starting either way) and a row with it in place of the first (c and b, either
-// way), neither of which a copy can be, since a copy uses the same things, as the lesson says on a line of its own (a row that starts the
-// other way is asked of in the not-a-copy, yes or no and heard kinds). Every row offered goes back and forth, each is the answer when it
-// is the pattern, and each shares one thing with each of the others, so neither a child who knows only that a pattern goes back and
-// forth nor one who reads only which rows are offered can tell the copy without comparing it with the pattern. Pass OI's own reads found
-// both before it shipped: a row in another order (two reds together), never the answer, told a child who knew that much a row to pass
-// over, one time in two right where chance is one in three; and the copy, the row that starts the other way and a row with the third
-// thing in it told the copy from the rows offered alone, again one time in two, by the row with a thing the other two do not share.
-function oi1Which3(rng) { const { a, b, c } = oi1Things(rng); const model = [a, b, a, b]; const ac = oi1Row('ab', ...shuffle(rng, [a, c]), 4); const cb = oi1Row('ab', ...shuffle(rng, [c, b]), 4);
-  const answer = oi1RowTok(model); const why = { name: (r) => oi1Cap(oi1Said(r)), why: `has ${oi1One(c)} in it, so it is not a copy.` };
-  return { type: 'choice', story: null, prompt: 'Which row is a copy of this pattern?', choices: shuffle(rng, [answer, oi1RowTok(ac), oi1RowTok(cb)]), answer, aboutWords: [oi1Key(a, b)],
+// Which row is a copy of this pattern? (pre-K 3) The pattern, a, b, a, b, and four rows, each going back and forth: the copy, the row
+// that starts the other way (b, a, b, a), and a row with the third thing in it in each of its two orders, the third thing in place of one
+// of the pattern's two (the first or the second, either one half the time) and the other kept (a and c, c and a; or c and b, b and c).
+// Since round one's fixes (pass OI, fix engineer FA; the Fable read's S1) the row that starts the other way stands among them, so every
+// round asks about order: before, the three rows were the copy and two rows with the third thing, and a child who knew only that a copy
+// uses the same things found the copy every time. The four rows are two pairs, each pair one pair of things in both orders, the two
+// pairs sharing one thing, so the rows offered read alone give each row the same chance, one in four: each of the four is the answer
+// as often as the others, for the same four rows (pass OI's own reads had found a row never the answer, and a row with a thing the other
+// rows do not share, each telling the copy from the rows offered alone one time in two). A reason after a wrong tap says what that row
+// has that no other wrong row has (the Fable read's S2: "has a yellow in it" had fitted both rows with yellow, so a child who tapped one
+// knew the other was wrong too): the row that starts the other way has the same things but starts with b; a row with the third thing
+// has it where the pattern has the one it took the place of, a or b, which the other row with it does not. None names the answer.
+function oi1Which3(rng) { const { a, b, c } = oi1Things(rng); const model = [a, b, a, b]; const other = [b, a, b, a];
+  const kept = rng() < 0.5 ? a : b;
+  // The two rows with the third thing: c where the pattern has a (c starts), and c where it has b (c second); one keeps a, or b.
+  const withC = kept === a ? [[a, c, a, c], [c, a, c, a]] : [[c, b, c, b], [b, c, b, c]];
+  const whereIs = (r) => (r[0] === c ? a : b);
+  const answer = oi1RowTok(model);
+  const whyNot = { [oi1RowTok(other)]: { name: oi1Cap(oi1Said(other)), why: `has the same things, but it starts with ${oi1One(b)}.` },
+    ...Object.fromEntries(withC.map((r) => [oi1RowTok(r), { name: oi1Cap(oi1Said(r)), why: `has ${oi1One(c)} where the pattern has ${oi1One(whereIs(r))}.` }])) };
+  return { type: 'choice', story: null, prompt: 'Which row is a copy of this pattern?', choices: shuffle(rng, [answer, oi1RowTok(other), ...withC.map(oi1RowTok)]), answer, aboutWords: [oi1Key(a, b)],
     explain: `${oi1Cap(oi1Said(model))}. The copy goes ${oi1Said(model)} too, the same things in the same order.`, visual: { kind: 'copy', rows: [model] }, explainVisual: null,
-    whyNot: Object.fromEntries([ac, cb].map((r) => [oi1RowTok(r), { name: why.name(r), why: why.why }])), alsoRight: [] }; }
+    whyNot, alsoRight: [] }; }
 // Tap the piece that is missing from the copy (both ages): the pattern on top and the copy under it with one piece missing, anywhere in
 // the row, and the two things to tap, each the answer about half the time. A reason after a wrong tap counts the tapped piece alone: it
-// would make one more of it in the copy than the pattern has (three blues, and the pattern has two), so it never names the answer. Each
-// reason is one line of 18 words at most, as every pre-K reason is, and names a drawn piece by its own color and shape.
-const OI1_COUNT = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
+// would make one of it too many in the copy, one more than the pattern has, so it never names the answer. Each reason is one line of 18
+// words at most, as every pre-K reason is, and names a drawn piece as the lesson says it. Since round one's fixes (pass OI, fix engineer
+// FA; the Fable read's S3) the reason says it in the lesson's own words, which the missing-piece line says first ("A pig there would make
+// one pig too many."): it had counted ("three blues, and the pattern has two"; four and five at pre-K 4) where pre-K 3's lines count to
+// two and pre-K 4's say one and two, and a shape's tile was "The green triangle", a color no line gives a shape.
 function oi1Gap(rng, age) { const { a, b } = oi1Things(rng); const kind = age === 3 ? 'ab' : pick(rng, ['ab', 'aab', 'abb']); const model = oi1Row(kind, a, b, age === 3 ? 4 : 6);
-  const at = randInt(rng, 0, model.length - 1); const ans = model[at]; const other = ans === a ? b : a; const copy = model.map((x, i) => (i === at ? '?' : x)); const has = model.filter((x) => x === other).length;
+  const at = randInt(rng, 0, model.length - 1); const ans = model[at]; const other = ans === a ? b : a; const copy = model.map((x, i) => (i === at ? '?' : x));
   return { type: 'choice', story: null, prompt: 'Tap the piece that is missing from the copy.', choices: shuffle(rng, [oi1Piece(a), oi1Piece(b)]), answer: oi1Piece(ans), aboutWords: [oi1Key(a, b)],
     explain: `${oi1Cap(oi1Named(ans))}. Say the pattern out loud, and it goes ${oi1Said(model)}. The copy goes the same way.`, visual: { kind: 'copy', rows: [model, copy] }, explainVisual: null,
-    whyNot: { [oi1Piece(other)]: { name: oi1PieceName(other), why: `would make ${OI1_COUNT[has + 1]} ${oi1Many(other)} in the copy, and the pattern has ${OI1_COUNT[has]}.` } }, alsoRight: [] }; }
+    whyNot: { [oi1Piece(other)]: { name: oi1PieceName(other), why: `would make one ${other} too many in the copy.` } }, alsoRight: [] }; }
 // Is the row under the pattern a copy of it? (pre-K 3) Yes half the time; otherwise a row that starts the other way or has another
 // thing in it (oi1NotCopy3), so the row under it, read alone, is a back-and-forth row either way.
 function oi1YesNo3(rng) { const { a, b, c } = oi1Things(rng); const model = [a, b, a, b]; const yes = rng() < 0.5; const not = yes ? null : oi1NotCopy3(rng, a, b, c); const under = yes ? model : not.row;
   const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
   const explain = yes ? `Yes. The row under the pattern goes ${oi1Said(model)}, the same things in the same order, so it is a copy.` : `No. The row under the pattern ${not.says}, so it is not a copy.`;
-  const why = yes ? 'would mean the row is not a copy, but each piece matches the pattern.' : `would mean the row is a copy, but it ${not.short}.`;
+  const why = yes ? 'would mean it is not a copy, but it has the same things in the same order.' : `would mean the row is a copy, but it ${not.short}.`;
   return { type: 'choice', story: null, prompt: 'Is the row under the pattern a copy of it?', choices: yesNo(rng), answer, aboutWords: [oi1Key(a, b)], explain, visual: { kind: 'copy', rows: [model, under] }, explainVisual: null,
     whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] }; }
 // Which row is not a copy of this pattern? (pre-K 3) The pattern, its copy and a row that is not one, which still goes back and forth
@@ -41395,6 +41438,11 @@ function oi1Not3(rng) { const { a, b, c } = oi1Things(rng); const model = [a, b,
 // Listen, and is that a copy of the pattern? (both ages) A pattern of actions or animal sounds said by the voice, then a second one: the
 // same (Yes, half the time), or not a copy. At pre-K 3 the second one still goes back and forth (it starts the other way, or has another
 // action or sound in it); at pre-K 4 it is another kind made of the same two, or the same kind with another one in it. No picture.
+// While the voice can speak the screen prints OI1_HEARD_PRINTED in the setup's place (printedStory, as every heard question prints its
+// own words, "Listen to the two words."): printed whole, both patterns stood on the screen while the voice said them, so a child who
+// compares two printed rows answered by sight every time, 2,000 of 2,000 seeds (round one's Fable read, its MUST FIX 1). With no voice
+// the setup prints whole, for the grown-up who reads it aloud.
+export const OI1_HEARD_PRINTED = 'Listen to the two patterns.';
 function oi1Hear(rng, age) { const { set, a, b, c } = oi1Things(rng, OI1_HEARD); const kind = age === 3 ? 'ab' : pick(rng, ['ab', 'aab', 'abb']); const len = age === 3 ? 4 : 6; const model = oi1Row(kind, a, b, len);
   const yes = rng() < 0.5; const what = set === 'actions' ? 'actions' : 'sounds'; let again; let says; let short;
   if (yes) again = model;
@@ -41402,7 +41450,7 @@ function oi1Hear(rng, age) { const { set, a, b, c } = oi1Things(rng, OI1_HEARD);
   else if (rng() < 0.5) { const k2 = pick(rng, Object.keys(OI1_UNITS).filter((k) => k !== kind)); again = oi1Row(k2, a, b, len); says = `has ${oi1Counted(k2, a, b)} each time, and the pattern has ${oi1Counted(kind, a, b)}`; short = `has ${oi1Counted(k2, a, b).replace(' and then ', ', then ')}, each time`; }
   else { const first = rng() < 0.5; again = first ? oi1Row(kind, c, b, len) : oi1Row(kind, a, c, len); says = `has ${oi1One(c)}, and the pattern has ${oi1One(first ? a : b)}, not ${oi1One(c)}`; short = `has ${oi1One(c)} in it`; }
   const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
-  return { type: 'choice', story: `Listen to the pattern: ${oi1Said(model)}. Now listen again: ${oi1Said(again)}.`, prompt: 'Is that a copy of the pattern?', choices: yesNo(rng), answer, aboutWords: [`heard ${[a, b].sort().join(' ')}`],
+  return { type: 'choice', story: `Listen to the pattern: ${oi1Said(model)}. Now listen again: ${oi1Said(again)}.`, printedStory: OI1_HEARD_PRINTED, prompt: 'Is that a copy of the pattern?', choices: yesNo(rng), answer, aboutWords: [`heard ${[a, b].sort().join(' ')}`],
     explain: yes ? `Yes. It goes ${oi1Said(model)}, the same ${what} in the same order, so it is a copy.` : `No. It ${says}, so it is not a copy.`, visual: null, explainVisual: null,
     whyNot: { [wrong]: { name: wrong, why: yes ? `would mean it is not a copy, but it says the same ${what} in the same order.` : `would mean it is a copy, but it ${short}.` } }, alsoRight: [] }; }
 // Which row is a copy of this pattern? (pre-K 4) The pattern, six pieces of one kind, and three rows, one of each kind, all made of the
@@ -41414,7 +41462,13 @@ function oi1Which4(rng) { const { a, b } = oi1Things(rng); const kind = pick(rng
     whyNot: Object.fromEntries(Object.keys(OI1_UNITS).filter((k) => k !== kind).map((k) => [row(k), { name: oi1Cap(oi1Said(oi1Row(k, a, b, 6))), why: `has ${oi1Counted(k, a, b).replace(' and then ', ', then ')}, each time.` }])), alsoRight: [] }; }
 // Say it out loud: does this pattern go red, red, blue, or red, blue, blue? (pre-K 4) The pattern, and two of the three kinds' parts said
 // in the question, in either order; each is the answer half the time it is offered, so only saying the pattern tells which.
-function oi1Say4(rng) { const { a, b } = oi1Things(rng); const [k1, k2] = shuffle(rng, Object.keys(OI1_UNITS)).slice(0, 2); const kind = pick(rng, [k1, k2]); const other = kind === k1 ? k2 : k1;
+// Since round one's fixes (pass OI, fix engineer FA; the Fable read's S4 and the Opus read's S1) the two parts offered are never the AB
+// part and the ABB part: an ABB row's first two pieces are the AB part (duck, pig, pig, duck, pig, pig begins duck, pig), so a child who
+// says the row from its start says the wrong choice first, in 16 percent of the bank's questions. Kept that way the pair could not be
+// offered at all, since keeping it only for an AB row would make its answer always the AB part, so the pairs are AB with AAB, and AAB
+// with ABB, neither part the start of a row of the other kind; AB and ABB are told apart at the which and the yes or no kinds.
+const OI1_SAY_PAIRS = [['ab', 'aab'], ['aab', 'abb']];
+function oi1Say4(rng) { const { a, b } = oi1Things(rng); const [k1, k2] = shuffle(rng, pick(rng, OI1_SAY_PAIRS)); const kind = pick(rng, [k1, k2]); const other = kind === k1 ? k2 : k1;
   const u = (k) => oi1Unit(k, a, b); const model = oi1Row(kind, a, b, 6);
   return { type: 'choice', story: null, prompt: `Say it out loud. Does this pattern go ${u(k1)}, or ${u(k2)}?`, choices: shuffle(rng, [u(k1), u(k2)]), answer: u(kind), aboutWords: [oi1Key(a, b)],
     explain: `${oi1Cap(u(kind))}. Say it out loud, and it goes ${oi1Said(model)}. It has ${oi1Counted(kind, a, b)} each time.`, visual: { kind: 'copy', rows: [model] }, explainVisual: null,
@@ -41427,7 +41481,7 @@ function oi1YesNo4(rng) { const { a, b, c } = oi1Things(rng); const kind = pick(
   const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
   return { type: 'choice', story: null, prompt: 'Is the row under the pattern a copy of it?', choices: yesNo(rng), answer, aboutWords: [oi1Key(a, b)],
     explain: yes ? `Yes. The row under the pattern has ${oi1Counted(kind, a, b)} each time, the same things in the same order, so it is a copy.` : `No. The row under the pattern ${says}, so it is not a copy.`, visual: { kind: 'copy', rows: [model, under] }, explainVisual: null,
-    whyNot: { [wrong]: { name: wrong, why: yes ? 'would mean the row is not a copy, but each piece matches the pattern.' : `would mean the row is a copy, but it ${short}.` } }, alsoRight: [] }; }
+    whyNot: { [wrong]: { name: wrong, why: yes ? 'would mean it is not a copy, but it has the same things in the same order.' : `would mean the row is a copy, but it ${short}.` } }, alsoRight: [] }; }
 // A copy picture's things, each named once, in the order they first show: what a lesson line must say for the picture it shows.
 export const oi1Nouns = (rows) => [...new Set((rows || []).flat().filter((t) => OI1_PIECES.includes(t)))];
 // A copy picture said to a screen reader: the pattern, and the row under it, missing piece and all.

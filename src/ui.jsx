@@ -593,27 +593,38 @@ function PatternRow({ items, colour, k = 1 }) {
 // as Patterns draws it. The pieces share the row's width and shrink together, so a row of six never breaks onto two lines. A row alone
 // is an answer tile (row:red.blue.red.blue); the whole picture says what it shows to a screen reader (oi1Words in logic.mjs), and each
 // row carries data-copy-row for the browser tests.
+// The dog's and the pig's faces fill a little more of their square (OI1_ICON_GROW, IconPic's grow: how much larger, and the middle of
+// the face's ink from top to bottom), since round one's fixes (pass OI, fix engineer FA; the Opus read's consider 4): the duck, a whole
+// duck on its water, fills its square side to side, where the dog's face filled 70 of its 100 and the pig's 60, so in a row of six at 320
+// pixels the pig drew about 20 pixels wide beside a duck of 33. Only in a pattern's pieces: every other lesson draws them as before.
+const OI1_ICON_GROW = { dog: [1.22, 53], pig: [1.3, 48] };
 function OI1Piece({ tok, size, tile = false }) {
   if (OI1_SETS.colors.includes(tok)) return <ShapePic name="circle" size={size} color={SWATCH[tok]} tile={tile} />;
   if (OI1_SETS.shapes.includes(tok)) return <ShapePic name={tok} size={size} color={SWATCH.green} tile={tile} />;
-  return <IconPic name={tok} size={size} tile={tile} />;
+  return <IconPic name={tok} size={size} tile={tile} grow={OI1_ICON_GROW[tok] || null} />;
 }
+// Its gaps are a fifth of a piece in pixels (since round one's fixes, pass OI, fix engineer FA): a gap of 3 percent of the row's box had
+// no width to be a share of on the dark theme's paper, which is as wide as what it holds, so the pattern above a question's rows drew
+// 10 to 12 percent smaller than the rows (47 pixels over 52 at 390 by 844), and its pieces stood off the rows' by up to 13 pixels; the
+// pieces still share the row's width and shrink together where a screen is too narrow for them.
 // A row offered as an answer draws its pieces at 52 pixels (42 for a row of six) on a tile, and at that size in More Info's paper box too,
 // where the sheet draws other answers at 0.6 of their size, in a box as wide as the sheet (MoreInfoSheet's wide): squeezed into a
 // 64-pixel box, a white duck and a yellow circle lost their edges on the paper (pass OI's paper read).
 function OI1Row({ items, size = 48, tile = false, label = false }) {
   const muted = tile ? C.muted : B.muted;
   return (
-    <div data-copy-row={items.join('.')} {...(label ? { role: 'img', 'aria-label': oi1Said(items) } : {})} style={{ display: 'grid', gridTemplateColumns: `repeat(${items.length}, minmax(0, ${size}px))`, columnGap: `min(${Math.round(size * 0.2)}px, 3%)`, justifyContent: 'center', alignItems: 'center' }}>
+    <div data-copy-row={items.join('.')} {...(label ? { role: 'img', 'aria-label': oi1Said(items) } : {})} style={{ display: 'grid', gridTemplateColumns: `repeat(${items.length}, minmax(0, ${size}px))`, columnGap: `${Math.round(size * 0.2)}px`, justifyContent: 'center', alignItems: 'center' }}>
       {items.map((t, i) => (t === '?'
         ? <span key={i} data-copy-gap="" aria-hidden="true" style={{ width: '100%', aspectRatio: '1 / 1', boxSizing: 'border-box', borderRadius: 12, border: `3px dashed ${muted}`, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: Math.round(size / 2.4), lineHeight: 1, color: muted, fontWeight: 700 }}>?</span>
         : <span key={i} className="edu-fit" aria-hidden="true"><OI1Piece tok={t} size={size} tile={tile} /></span>))}
     </div>
   );
 }
-function OI1Copy({ rows, k = 1 }) {
+function OI1Copy({ rows, k = 1, piece = null }) {
   // 52 pixels a piece on a phone and 64 from 700 wide, times k for a lesson's own picture, the size Patterns' rows draw at (PatternRow).
-  const wide = typeof window !== 'undefined' && window.innerWidth >= 700; const size = Math.round((wide ? 64 : 52) * k);
+  // A question whose answers are rows or pieces hands piece, the size its answers draw at (copyPieceSize), so the pattern and the rows
+  // under it line up piece for piece on every screen (k is then only a short phone's shrink, as the answers' is).
+  const wide = typeof window !== 'undefined' && window.innerWidth >= 700; const size = Math.round((piece || (wide ? 64 : 52)) * k);
   return (
     <div data-copy={rows.map((r) => r.join('.')).join('|')} role="img" aria-label={oi1Words(rows)} style={{ display: 'grid', rowGap: 6 }}>
       <OI1Row items={rows[0]} size={size} />
@@ -3143,11 +3154,13 @@ function Picture(props) {
   const drawing = noted ? <NotedDrawing animKey={props.animKey}><PictureInner {...rest} /></NotedDrawing> : <PictureInner {...rest} />;
   // A picture of one thing, one short row or two such things side by side sits on a paper sized to it (pass MH); a diagram, a
   // counted row with cells of a set size and a stacked pair keep the full width their layout is measured against.
-  const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'dots', 'swatch', 'item', 'spots', 'fingers', 'things', 'copy', 'sticks', 'where'].includes(v.kind) && !(v.kind === 'pattern' && v.size);   // sticks since pass OF (engineer E1), where since pass OH (engineer E1), copy since pass OI (engineer E1)
+  const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'dots', 'swatch', 'copy', 'item', 'spots', 'fingers', 'things', 'sticks', 'where'].includes(v.kind) && !(v.kind === 'pattern' && v.size);   // sticks since pass OF (engineer E1), where since pass OH (engineer E1), copy since pass OI (engineer E1; before item since its fix round, fix engineer FA, since pass OE's, OF's and OH's rules tests read item, spots, fingers, things, sticks and where in that order at the list's end)
   const snug = snugKind(props.visual) || (props.visual.kind === 'pair' && !props.visual.stack && snugKind(props.visual.a) && snugKind(props.visual.b));
   // The snug paper keeps the old paper's 4 pixels above and below (a 375 by 667 phone's Check answer sits 1 pixel above the fold
   // on a four-color question), and a row of shapes keeps 12 at its sides, so a long row on a phone has the width to stay on one line.
-  const side = props.visual.kind === 'pattern' ? 12 : 22;
+  // A pattern to copy keeps 12 too (since round one's fixes, pass OI, fix engineer FA): at 22 a row of six over rows of six drew 39 pixels
+  // a piece over the rows' 42 on a 390 by 844 phone in the dark theme, where the light theme, with no paper, drew them alike.
+  const side = ['pattern', 'copy'].includes(props.visual.kind) ? 12 : 22;
   return C.mode === 'dark' && !bare ? <div className="edu-paper-picture" style={{ background: C.paperBoard, borderRadius: 12, padding: snug ? `4px ${side}px` : '4px 10px', color: B.ink, ...(snug ? { width: 'fit-content', maxWidth: '100%', margin: '0 auto', boxSizing: 'border-box' } : {}) }}>{drawing}</div> : drawing;
 }
 // How much bigger a question's or a lesson's picture draws (pass MH): a wide screen has room to spare, a phone a little, and a
@@ -3190,6 +3203,15 @@ const PRINT_TILE_GROW = { tree: [1.26, 53] };
 // Since pass OD (engineer E4) Make it better's five class drawings draw so too, each a picture a child looks at closely to see what it misses or
 // what does not belong in it (the lead's look: at a drawing's 84, 76 on that phone, the sea drawing's cow was a speck above its question).
 const BOOK_PAGE_SIZE = 120; const BOOK_PAGE_SHOWN = /^(?:page~(?:park|sea|sky)|drawing~(?:notail|nodoor|nowheel|farmfish|seacow))$/;
+// A pattern to copy above answers that are its own pieces (pass OI, round one's fixes, fix engineer FA; the Opus read's MUST FIX 1): its
+// pieces draw at the size its answers draw theirs, 52 pixels above rows of four and 42 above rows of six (OI1Row on a tile, choiceFace),
+// and 64 above the pieces to tap (Item and IconPic on a tile), so the pattern and each row line up piece for piece and the missing piece's
+// tiles are the pattern's own size. Its picture keeps that size on every screen, as a picture to match keeps its answers' (matchSize): it
+// had grown with the screen (bigScale) while the rows kept theirs, pieces of 100 pixels over rows of 45 to 56 at 1280 by 800. A yes or no
+// or a say-it question has no such answers, and its picture grows as any other does.
+const copyPieceSize = (q) => { const v = q && q.visual; if (!v || v.kind !== 'copy' || !Array.isArray(q.choices) || !q.choices.length) return null;
+  if (q.choices.every((c) => /^row:/.test(String(c)))) return v.rows[0].length > 4 ? 42 : 52;
+  return q.choices.every((c) => /^(?:item|icon):/.test(String(c))) ? 64 : null; };
 const matchSize = (v, printTiles = false) => (v && v.kind === 'icon' && BOOK_PAGE_SHOWN.test(String(v.name)) ? BOOK_PAGE_SIZE : v && v.kind === 'icon' && (printTiles || /^drawing~/.test(String(v.name)) || DRAWN_WORDS[v.name]) ? 84 : MATCH_SIZE[v && v.kind]);
 // The height read is the height a person sees (seenHeight): in a frame taller than the screen (the claude.ai preview runs the app in a
 // page-tall frame), the screen's own height, so the preview on a phone draws the short phone's layout too (round one's code check, pass
@@ -3428,7 +3450,10 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   // number; every other row of shapes keeps PatternRow.
   if (visual.kind === 'pattern' && visual.size) return <div key={animKey} className={animate ? 'edu-rise' : undefined} style={{ padding: '6px 0' }}><CountRow items={visual.items} colour={visual.colour || 'green'} cell={visual.size} frame={visual.frame || 5} snap={!!visual.snap} gap={visual.gap || 8} /></div>;
   // A pattern and the row under it (pass OI, engineer E1: Copy the pattern and Copy it again), OI1Copy.
-  if (visual.kind === 'copy') return <div key={animKey} className={animate ? 'edu-rise' : undefined} style={{ padding: '6px 0' }}><OI1Copy rows={visual.rows} k={k} /></div>;
+  // Above a question's own rows or pieces (visual.size, copyPieceSize) the light theme keeps 12 pixels at the picture's sides, the room the
+  // dark theme's paper keeps there (Picture's side), so on a phone too narrow for the rows (320 by 568) the pattern shrinks with them,
+  // piece for piece, in both themes (round one's fixes, pass OI: 52 pixels over rows of 50, and 36 over 32, in the light theme alone).
+  if (visual.kind === 'copy') return <div key={animKey} className={animate ? 'edu-rise' : undefined} style={{ padding: typeof visual.size === 'number' && C.mode !== 'dark' ? '6px 12px' : '6px 0' }}><OI1Copy rows={visual.rows} k={k} piece={typeof visual.size === 'number' ? visual.size : null} /></div>;
   if (visual.kind === 'pattern') return <div key={animKey} className={animate ? 'edu-rise' : undefined} style={{ padding: '6px 0' }}><PatternRow items={visual.items} colour={visual.colour || 'green'} k={k} /></div>;
   if (visual.kind === 'solid') return <div key={animKey} className={animate ? 'edu-drift' : undefined} style={{ padding: '6px 0' }}><SolidPic name={visual.name} size={at(110)} color={B.green} /></div>;
   if (visual.kind === 'tenframe') return <div key={animKey} className={animate ? 'edu-rise' : undefined} style={{ padding: '6px 0' }}><TenFrame filled={visual.filled} /></div>;
@@ -16042,7 +16067,10 @@ function EduSphereScreens() {
     // On a short phone, a question whose answers are all one picture each, under a picture or three or more of them, draws them and the
     // picture above them at SHORT_PICTURES of their size, so Check answer ends above the fold (pass MZ, EARMARKS A80); two answers with
     // no picture above end high enough at full size, so they keep it (round one's screen check: 167 such screens ended at 640 at most).
-    const shortPictures = shortPhone() && q.type === 'choice' && Array.isArray(q.choices) && q.choices.every((c) => ONE_PICTURE_CHOICE.test(String(c))) && (!!q.visual || q.choices.length >= 3);
+    // Since pass OI's fix round (fix engineer FA) a copy lesson's rows to tap count too (OI1Row, every answer a row:), so the four rows
+    // of Copy the pattern's which question and the pattern above them shrink together, piece for piece, and Check answer ends above
+    // a 375 by 667 phone's fold (it ended at 702 with the rows at full size).
+    const shortPictures = shortPhone() && q.type === 'choice' && Array.isArray(q.choices) && (q.choices.every((c) => ONE_PICTURE_CHOICE.test(String(c))) || q.choices.every((c) => /^row:/.test(String(c)))) && (!!q.visual || q.choices.length >= 3);
     // Answers that are all shapes keep 2 pixels above and below there, not 6 (round one's screen read, pass NK: three big shapes on Rectangles'
     // same-shape question ended Check answer at 675 on a 375 by 667 phone in the dark theme, and four on Any size, any turn's at 669).
     const itemAnswers = shortPictures && q.choices.every((c) => /^item:/.test(String(c)));
@@ -16130,7 +16158,7 @@ function EduSphereScreens() {
           {shownQ.prompt !== '' && readAlongOver(<p data-question-text="" style={{ fontSize: 20, fontWeight: 600, margin: shortPhone() ? '0 0 10px' : '0 0 14px', textAlign: 'center', textWrap: 'balance', scrollMarginTop: 12 }}>{wholeHyphens(shownQ.prompt)}</p>, lookFor(askedAt[1], C.surface))}
           {/* The question's own picture draws bigger (pass MH, Mikey), except when its answers are pictures of the same kind (a
               turtle to match among animal answers), so the one that is the same never looks a different size from the answer. */}
-          {q.visual && !cardHides && <div data-question-picture="" style={{ margin: shortPhone() ? '0 0 10px' : '0 0 14px' }}><Picture visual={Array.isArray(q.choices) && q.choices.some((c) => String(c).startsWith(`${q.visual.kind}:`)) && matchSize(q.visual, printTiles) ? { ...shownVisual, size: matchSize(q.visual, printTiles) } : seenVisual} note={record.preview ? undefined : false} big={!(Array.isArray(q.choices) && q.choices.some((c) => String(c).startsWith(`${q.visual.kind}:`)))} shrink={shortPictures ? SHORT_PICTURES : 1} /></div>}
+          {q.visual && !cardHides && <div data-question-picture="" style={{ margin: shortPhone() ? '0 0 10px' : '0 0 14px' }}><Picture visual={copyPieceSize(q) ? { ...shownVisual, size: copyPieceSize(q) } : Array.isArray(q.choices) && q.choices.some((c) => String(c).startsWith(`${q.visual.kind}:`)) && matchSize(q.visual, printTiles) ? { ...shownVisual, size: matchSize(q.visual, printTiles) } : seenVisual} note={record.preview ? undefined : false} big={!copyPieceSize(q) && !(Array.isArray(q.choices) && q.choices.some((c) => String(c).startsWith(`${q.visual.kind}:`)))} shrink={shortPictures ? SHORT_PICTURES : 1} /></div>}
           {q.type === 'choice' && cardUp ? (
             // The grown-up's card stands in the answers' place until Ready (Q91 (a), pass NG; GrownUpCard above). Since round one's reads
             // (pass NG) Ready brings the question back into view when the page was scrolled past it to reach Ready (at 320 by 568 the card

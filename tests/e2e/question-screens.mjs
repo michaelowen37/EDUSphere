@@ -124,7 +124,24 @@ const rowLook = () => page.evaluate(() => {
   // A pattern's shapes are drawn in the color its answers are in (found in pass MH: the row was always green).
   const pq = await show('pp-what-next', 4);
   const fills = await page.evaluate(() => { const fillOf = (svg) => { const s = svg && svg.querySelector('[fill]:not([fill="none"])'); return s ? s.getAttribute('fill') : null; }; return { row: fillOf(document.querySelector('[data-pattern-row] svg')), choice: fillOf(document.querySelector('button[data-choice] svg')) }; });
-  ok("a pattern row is drawn in its answers' color", !!fills.row && fills.row === fills.choice, { fills, colour: pq.visual.colour }); }
+  ok("a pattern row is drawn in its answers' color", !!fills.row && fills.row === fills.choice, { fills, colour: pq.visual.colour });
+  // A pattern to copy above its own rows or pieces keeps their size (pass OI, round one's fixes, fix engineer FA; the Opus read's MUST
+  // FIX 1, the rule a picture to match keeps, A84): its pieces draw at the rows' size and stand over the rows' pieces, and over the pieces
+  // to tap at theirs, at 390, 768 and 1280 pixels wide, where it had grown to 100 pixels a piece over rows of 45 to 56 on a laptop. Its
+  // near miss: a yes or no question's pattern, with no such answers, still grows on a laptop.
+  const copyLook = () => page.evaluate(() => { const w = (s) => { const g = s.querySelector('svg') || s; return Math.round(g.getBoundingClientRect().width); }; const lx = (s) => Math.round(s.getBoundingClientRect().left);
+    const pic = [...document.querySelectorAll('[data-question-picture] [data-copy-row] > span')]; const row = [...(document.querySelector('[data-choice] [data-copy-row]') || { children: [] }).children];
+    const tiles = [...document.querySelectorAll('button[data-choice] svg')].filter((x) => !x.closest('[data-copy-row]') && !x.parentElement.closest('svg'));
+    return { pic: pic.map(w), row: row.map(w), tiles: tiles.map((t) => Math.round(t.getBoundingClientRect().width)), lefts: pic.slice(0, row.length).map((x, i) => lx(x) - lx(row[i])) }; });
+  const copies = [];
+  for (const [w, h] of [[390, 844], [768, 1024], [1280, 900]]) { await page.setViewportSize({ width: w, height: h });
+    for (const [g, m] of [['p3-copy-which', 'copy-the-pattern'], ['p4-copy-which', 'copy-a-pattern'], ['p3-copy-gap', 'copy-the-pattern'], ['p3-copy-yesno', 'copy-the-pattern']]) { await show(g, 1, m); copies.push({ w, g, ...(await copyLook()) }); } }
+  // The pieces to tap draw at 64 pixels on every screen, and a phone has no room for four pieces of 64 across (at 390 by 844 this page's
+  // pattern drew 60, its margin taken), so there the pattern is never bigger than its tiles, and from 700 pixels wide it is their size.
+  const lined = (x) => (/which/.test(x.g) ? x.row.length > 0 && x.pic.every((v) => Math.abs(v - x.row[0]) <= 1) && x.lefts.every((d) => Math.abs(d) <= 1) : /gap/.test(x.g) ? x.tiles.length === 2 && x.pic.every((v) => v <= x.tiles[0] + 1 && (x.w < 700 || Math.abs(v - x.tiles[0]) <= 1)) : true);
+  const grows = copies.find((x) => x.w === 1280 && x.g === 'p3-copy-yesno'); const laptopRow = copies.find((x) => x.w === 1280 && x.g === 'p3-copy-which');
+  ok('a pattern to copy above its own rows or pieces draws at their size, piece over piece, at 390, 768 and 1280 pixels wide, and a yes or no question\'s pattern, its near miss, still grows on a laptop (pass OI, round one\'s fixes)', copies.every(lined) && !!grows && !!laptopRow && grows.pic[0] > laptopRow.row[0] * 1.3, copies.map((x) => `${x.w} ${x.g} ${x.pic[0]}/${x.row[0] || x.tiles[0] || '-'} ${x.lefts.join(',')}`));
+  await page.setViewportSize({ width: 1280, height: 900 }); await page.waitForTimeout(300); }
 
 // 2. The size lesson's three circles grow in order on a laptop (the code check: the middle one once drew bigger than the biggest).
 { await page.evaluate(() => window.__eduTest.openModule('big-bigger-biggest')); await page.waitForTimeout(900);

@@ -123,7 +123,14 @@ const DEEP_GOLD = ((/const paperGold = \(\) => \(C\.mode === 'dark' \? '(#[0-9A-
 // Since pass OI (engineer E1) the drawings floor is 2,746 and the kinds 29, the boxes 768 in 477 sheets, the counts its run read alone on
 // engineer E1's copy (December 15, 2026), with the two copy lessons' rows of things to copy (copy) as the kind added and every row a bank
 // puts in More Info drawn in a full-width box (row).
-const FLOORS = { drawings: 2746, kinds: 29, diagrams: 2773, diagramKinds: 31, guides: 2377, boxes: 768, sheets: 477, palette: 99, where: 220 };
+// Since pass OI's fix round (fix engineer FA) the drawings floor is 2,739 (from 2,746) and the sheets 471 (from 477), the counts read on the fixed
+// tree (December 15, 2026), each lower than engineer E1's and each the code's own count, with no kind gone and each drawing still one its
+// bank deals past seed 80: the test reads only what seeds 1 to 80 deal, and the fixes changed what those seeds deal. Pre-K 3's not-a-copy row starts
+// the other way one time in two (the Fable read's S1), so its yes or no kind dealt four rows with a third thing in them fewer and four rows
+// that start the other way more within those seeds, and pre-K 4's say-it kind offers its AAB part in both its pairs (S4), so its banks
+// dealt three six-piece patterns fewer there (4,382 drawings planned on round one's tree, 4,379 on this one, listed by key); the which
+// kind's four rows put every row token in More Info's boxes by fewer questions (768 drawings, as before, in 471 sheets, not 477).
+const FLOORS = { drawings: 2739, kinds: 29, diagrams: 2773, diagramKinds: 31, guides: 2377, boxes: 768, sheets: 471, palette: 99, where: 220 };
 // A picture's fields that only place or size it (a pair's frame, a step's number, a lesson's caption) are no part of its drawing, and a
 // name's #2 only tells two of one picture apart.
 const LAYOUT = ['size', 'step', 'frame', 'snap', 'gap', 'grow', 'tight', 'align', 'caption', 'another'];

@@ -123,7 +123,7 @@ Reviewed to the full standard so far: 285 of 1652 items; first pass only (accura
 |  | PK4 | First steps | Build a shape (`build-a-shape`) | 0 | The droopy window (S4392) | 0 | p4-build-what, p4-build-set, p4-build-make, p4-build-fits, p4-build-yesno |
 |  | PK4 | First steps | Above, below, next to and between (`above-below-between`) | 0 | Next to both (S4402) | 0 | p4-spot-word, p4-spot-tap, p4-spot-what, p4-spot-two, p4-spot-yesno |
 |  | PK4 | First steps | First, last, in front and behind (`first-and-last`) | 0 | The toy parade (S4407) | 0 | p4-line-who, p4-line-word, p4-line-where, p4-line-tap, p4-line-yesno |
-|  | PK4 | First steps | Which holds more? (`holds-more`) | 0 | none |  | p4-hold-more, p4-hold-less, p4-hold-yesno, p4-hold-what, p4-hold-full |
+|  | PK4 | First steps | Which holds more? (`holds-more`) | 0 | none |  | p4-hold-spill, p4-hold-room, p4-hold-yesno, p4-hold-what, p4-hold-full |
 |  | PK4 | First steps | Count to thirty (`count-to-thirty`) | 0 | The wobbly flamingo (S4352) | 0 | p4-thirty-next, p4-thirty-after, p4-thirty-missing, p4-thirty-right, p4-thirty-yesno |
 |  | PK4 | First steps | Quick look to six (`quick-look-six`) | 2 | Into the tunnel (S4362) | 0 | p4-quick-dots, p4-quick-mixed, p4-quick-parts, p4-quick-things, p4-quick-yesno |
 |  | PK4 | First steps | Show it to ten (`show-ten`) | 1 | A bucket of leaves (S4372) | 0 | p4-show-hand, p4-show-things, p4-show-same, p4-show-not, p4-show-yesno |

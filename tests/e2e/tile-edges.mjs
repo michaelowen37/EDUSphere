@@ -36,7 +36,8 @@ const KINDS = ['icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid',
   'parts', 'fingers', 'things',   // since pass OE: the two parts, the hands and the blocks on an answer tile
   'sticks',   // since pass OF (engineer E1): the pieces of a shape, a group of sticks or a shape of sticks, on an answer tile
   'where',   // since pass OH (engineer E1): a thing alone, a thing at a place, a shelf of toys, an animal by a tree, on an answer tile
-  'row'];   // since pass OI (engineer E1): a row of four or six pieces (colored circles, green shapes, farm animals), on an answer tile
+  'row',   // since pass OI (engineer E1): a row of four or six pieces (colored circles, green shapes, farm animals), on an answer tile
+  'fill', 'hold'];   // since pass OJ (engineer E1): a container full, empty, not full yet or spilling over, on an answer tile
 const BAR = 0.95;
 // Each theme's resting, right and wrong tiles, read from the page itself (round one's screen read: typed into the test, a changed greenSoft
 // or claySoft would have been measured against the old color and passed): a resting tile's background, then a wrong tap and Check answer,

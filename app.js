@@ -22840,19 +22840,19 @@ function PREK3_MODULES() {
                     'Try it with a grown-up right beside you, at a sink or a water table. Fill a cup with water, right to the top, and say full. Then pour it all out, and say empty.'],
                 keyIdea: 'Full means it holds all it can. Empty means nothing is in it.',
                 example: { kind: 'fill', show: ['cup-full', 'cup-empty'], caption: 'A full cup and an empty cup.' },
-                pictures: [{ serial: 'P247', alt: 'Two small children at a classroom water table with their teacher, a boy with a short black flat-top and deep brown skin in a tomato-red smock filling a clear plastic cup with water right to the top, a girl with light-brown hair in two low pigtails and pale skin in a mint-green smock watching beside him, and their teacher kneeling right beside them, a woman with gray locs tied back and dark brown skin in a mustard-yellow cardigan, all three smiling', step: 0 }],
+                pictures: [{ serial: 'P247', alt: 'Two small children at a classroom water table with their teacher, a boy with chestnut-brown hair in a short mohawk and deep brown skin in a tomato-red t-shirt filling a clear plastic cup with water right to the top, a girl with platinum-blond hair in two high puffs and pale skin in a mint-green sweatshirt watching beside him, and their teacher kneeling right beside them, a woman with gray locs tied back and dark brown skin in a mustard-yellow cardigan, all three smiling', step: 0 }],
                 script: [
                     { say: 'Bram and Lumi play at the water table, and their teacher is right beside them. Bram fills a cup with water, right to the top.', show: { kind: 'fill', show: ['cup-full'] } },
                     { say: 'Now the cup is full! Full means it holds all it can. The full cup holds all the water it can, right to the top.', show: { kind: 'fill', show: ['cup-full'] } },
-                    { say: 'Lumi pours all the water out of the cup. Now the cup is empty! Empty means nothing is in it.', show: { kind: 'fill', show: ['cup-empty'] } },
-                    { say: 'Bram pours a little water back in. The cup is not full yet. There is room for more water at the top.', show: { kind: 'fill', show: ['cup-half'] } },
-                    { say: 'Full and empty work for other things too. The bucket is full of sand, and the basket is full of apples. The box is empty. Nothing is in it.', show: { kind: 'fill', show: ['bucket-full', 'basket-full', 'box-empty'] } },
-                    { say: 'Here are three bowls of water. Which bowl is full? The one with water right to the top! The other two have room for more water.', show: { kind: 'fill', show: ['bowl-empty', 'bowl-full', 'bowl-half'] } },
+                    { say: 'Lumi pours all the water out of the cup. Now the cup is empty! Empty means nothing is in it, not one drop.', show: { kind: 'fill', show: ['cup-empty'] } },
+                    { say: 'Bram pours a little water back in. The cup is not full yet, because there is still room for more water at the top.', show: { kind: 'fill', show: ['cup-half'] } },
+                    { say: 'Full and empty work for other things too. The bucket is full of sand, and the basket is full of apples, but the box is empty, with nothing in it.', show: { kind: 'fill', show: ['bucket-full', 'basket-full', 'box-empty'] } },
+                    { say: 'Here are three bowls of water. Which bowl is full? The one with water right to the very top! The other two bowls still have room for a little more water.', show: { kind: 'fill', show: ['bowl-empty', 'bowl-full', 'bowl-half'] } },
                     { say: 'Now three boxes of big blocks. Tap the box that has nothing in it. The empty box! Nothing is in it, so it is empty.', show: { kind: 'fill', show: ['box-full', 'box-half', 'box-empty'] } },
                     { say: 'Is the basket full? Yes! It holds all the apples it can, right to the top. Is the basket empty? No! It has apples in it.', show: { kind: 'fill', show: ['basket-full'] } },
                     { say: 'At bath time, a grown-up fills the bathtub and stays right beside you. Which bathtub can hold more water now? The empty one! Which bathtub has no room for more water? The full one!', show: { kind: 'fill', show: ['bathtub-full', 'bathtub-empty'] } },
                     { say: 'We fill the bucket with sand, right to the top. Which picture shows the bucket now? The full bucket! It holds all the sand it can.', show: { kind: 'fill', show: ['bucket-empty', 'bucket-full', 'bucket-half'] } },
-                    { say: 'We take all the blocks out of the box. Which picture shows the box now? The empty box! Nothing is in it now.', show: { kind: 'fill', show: ['box-half', 'box-empty', 'box-full'] } },
+                    { say: 'We take all the blocks out of the box. Which picture shows the box now? The empty box, with nothing left in it at all!', show: { kind: 'fill', show: ['box-half', 'box-empty', 'box-full'] } },
                     { say: 'Now you try, with your grown-up right beside you. Fill a cup with water, right to the top, and say full! Then pour it all out, and say empty!', show: null },
                     { say: 'Full means it holds all it can, right to the top. Empty means nothing is in it, like this cup.', show: { kind: 'fill', show: ['cup-full', 'cup-empty'] } },
                 ],
@@ -25724,31 +25724,31 @@ function PREK_MODULES() {
             tagline: 'Pour to find out',
             lesson: {
                 paragraphs: ['Full means a thing holds all it can, right to the top. Empty means nothing is in it.',
-                    'Some things hold more than others. To find out which holds more, fill one right to the top and pour it all into the other. If the water spills over, the first holds more, and the other holds less. If the other is not full, the other holds more. If the water fills it right to the top and none spills, they hold the same amount.',
+                    'Some things hold more than others. To find out which holds more, fill one right to the top and pour it all into the other. If the water spills over, the first holds more, and the other holds less. When the other is not full, the other holds more. And if the water fills it right to the top and none spills, they hold the same amount.',
                     'Taller does not always mean it holds more. A tall, thin glass holds the same amount as a short, wide bowl, and a short, wide tub holds more than a tall, thin vase. Sometimes the taller one does hold more, so pour to find out.',
                     'Try it with a grown-up near, with water at a sink or a water table, or sand in a big sand tub. Pour one into another, and say which holds more, which holds less, or if they hold the same amount.'],
                 keyIdea: 'To find which holds more, pour one into the other. Taller does not always mean it holds more.',
                 example: { kind: 'hold', pour: ['glass', 'bowl'], caption: 'The tall glass fills the short, wide bowl right to the top, so they hold the same amount.' },
-                pictures: [{ serial: 'P248', alt: 'Two small children at a classroom water table with their teacher, a boy with short black curls and golden-brown skin in a lime-green smock holding up a clear plastic jar filled with water right to the top, a girl with copper-red hair in a high bun and fair, freckled skin in a cobalt-blue smock tipping an empty clear plastic jar over the water table, and their teacher standing right beside them, a man with a short salt-and-pepper beard, a shaved head and medium brown skin in a heather-gray hoodie, all three smiling', step: 0 }],
+                pictures: [{ serial: 'P248', alt: 'Two small children at a classroom water table with their teacher, a boy with auburn hair in short twists and golden-brown skin in a lime-green t-shirt holding up a clear plastic jar filled with water right to the top, a girl with chestnut-brown hair in a French twist and fair skin in cobalt-blue overalls tipping an empty clear plastic jar over the water table, and their teacher standing right beside them, a man with sandy-brown hair in a neat side part, a trimmed sandy beard and medium brown skin in a heather-gray hoodie, all three smiling', step: 0 }],
                 script: [
                     { say: 'Bettina and Linus play at the water table, with their teacher right beside them. Linus fills his jar right to the top, so it is full. Bettina pours all the water out of her jar, so it is empty.', show: { kind: 'hold', show: ['jar-full', 'jar-empty'] } },
-                    { say: 'Full means it holds all it can. Empty means nothing is in it. Some things hold more water than others, like the jar and the bowl. To find out which holds more, fill one right to the top, and pour it all into the other.', show: { kind: 'hold', show: ['jar-empty', 'bowl-empty'] } },
+                    { say: 'Full means it holds all it can. Empty means nothing is in it. Some things hold more water than others, and the jar and the bowl are two to try. To find out which holds more, fill one right to the top, and pour it all into the other.', show: { kind: 'hold', show: ['jar-full', 'bowl-empty'] } },
                     { say: 'Linus fills the jar to the top and pours it all into the bowl. The water spills over! The bowl is too small for all of it, so the jar holds more, and the bowl holds less.', show: { kind: 'hold', pour: ['jar', 'bowl'] } },
                     { say: 'Now Bettina fills the bowl and pours it all into the jar. The jar is not full. It has room to spare, so the jar holds more than the bowl.', show: { kind: 'hold', pour: ['bowl', 'jar'] } },
                     { say: 'Linus fills the tall glass and pours it all into the short, wide bowl. The water fills the bowl right to the top, and none spills. The glass and the bowl hold the same amount!', show: { kind: 'hold', pour: ['glass', 'bowl'] } },
-                    { say: 'The glass is taller than the bowl, but it does not hold more. Taller does not always mean it holds more, so pour to find out!', show: { kind: 'hold', show: ['glass-empty', 'bowl-empty'] } },
-                    { say: 'The vase is tall and thin, and the tub is short and wide. We fill the vase to the top and pour it all into the tub. The tub is not full. Which holds more? The tub!', show: { kind: 'hold', pour: ['vase', 'tub'] } },
-                    { say: 'We fill the pot to the top and pour it all into the bucket. The bucket is not full. Which holds more? The bucket! This time, the taller one holds more.', show: { kind: 'hold', pour: ['pot', 'bucket'] } },
-                    { say: 'We fill the vase to the top and pour it all into the bowl. The water spills over! Which holds less? The bowl! It is too small for all the water.', show: { kind: 'hold', pour: ['vase', 'bowl'] } },
+                    { say: 'Look, the glass is taller than the bowl, but it does not hold more. Taller does not always mean it holds more, so pour to find out!', show: { kind: 'hold', show: ['glass-empty', 'bowl-empty'] } },
+                    { say: 'The vase is tall and thin, and the tub is short and wide. We fill the vase to the top and pour it all into the tub, and the tub is not full. Which holds more? The tub, the short one!', show: { kind: 'hold', pour: ['vase', 'tub'] } },
+                    { say: 'We fill the pot to the top and pour it all into the bucket, and the bucket is not full. Which holds more? The bucket! This time, the taller one does hold more.', show: { kind: 'hold', pour: ['pot', 'bucket'] } },
+                    { say: 'We fill the vase to the top and pour it all into the bowl, and the water spills over! Which holds less? The bowl! It is too small for all the water.', show: { kind: 'hold', pour: ['vase', 'bowl'] } },
                     { say: 'We fill the jar to the top and pour it all into the pot. The water fills the pot right to the top, and none spills. Do the jar and the pot hold the same amount? Yes! Does the jar hold more than the pot? No!', show: { kind: 'hold', pour: ['jar', 'pot'] } },
-                    { say: 'The jar holds more than the glass. We fill the jar to the top and pour it all into the glass. Which picture shows the glass now? The glass spilling over!', show: { kind: 'hold', show: ['glass-spill', 'glass-full', 'glass-half'] } },
+                    { say: 'The jar holds more than the glass. We fill the jar to the top and pour it all into the glass. Which picture shows the glass now? The glass spilling over, since it is too small!', show: { kind: 'hold', show: ['glass-spill', 'glass-full', 'glass-half'] } },
                     { say: 'Which vase is full? The one with water right to the top! Which vase is empty? The one with nothing in it!', show: { kind: 'hold', show: ['vase-half', 'vase-full', 'vase-empty'] } },
                     { say: 'Now you try, with your grown-up near. Fill a cup with water or sand, and pour it all into a bowl. Does it spill over, or fill it right to the top, or is there room to spare? Say which holds more, which holds less, or if they hold the same amount.', show: null },
                     { say: 'To find which holds more, pour one into the other. The tall glass fills the short, wide bowl right to the top, so they hold the same amount.', show: { kind: 'hold', pour: ['glass', 'bowl'] } },
                 ],
             },
             sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.2 (recognizes and compares the capacity of containers through hands-on experiences with liquids and other materials and uses language including full, empty, more, less, or same amount.), in part, since the lesson teaches full and empty, and compares how much two containers hold by filling one right to the top and pouring it all into the other, the one whose water spills over holding more and the other less, and two that fill each other right to the top holding the same amount, with a glass, a bowl, a jar, a pot, a vase, a bucket and a tub of water, teaches that a taller container does not always hold more, and asks the child which holds more, which holds less, yes or no about the same amount, more and less, what a pour does when we know which holds more, and which one is full or empty, with a turn of the child\'s own to pour water or sand with a grown-up near and say which holds more, while the child\'s own hands-on comparing with liquids and other materials and the child\'s own use of the words full, empty, more, less and same amount in talk are the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 48 to 60 month progression reads "With some adult support, uses measurable attributes to make comparisons, such as identifies objects as the same/different and more/less.", since the lesson compares how much containers hold, more, less or the same amount, by pouring one into the other, the voice the adult support.'],
-            generators: ['p4-hold-more', 'p4-hold-less', 'p4-hold-yesno', 'p4-hold-what', 'p4-hold-full'],
+            generators: ['p4-hold-spill', 'p4-hold-room', 'p4-hold-yesno', 'p4-hold-what', 'p4-hold-full'],
         },
         {
             id: 'count-to-thirty',
@@ -55518,17 +55518,18 @@ function oj1After3(rng) {
 const OJ1_POURED = { spill: () => 'The water spills over!', half: (b) => `The ${b} is not full.`, full: (b) => `The water fills the ${b} right to the top, and none spills.` };
 const oj1Story4 = (a, b) => `We fill the ${a} to the top and pour it all into the ${b}. ${OJ1_POURED[oj1Pour(a, b)](b)}`;
 const oj1PourPair = (rng, list = OJ1_PAIRS) => shuffle(rng, pick(rng, list));
-function oj1MoreLess4(rng, more) {
-    const [a, b] = oj1PourPair(rng);
-    const big = oj1Cap(a) > oj1Cap(b) ? a : b;
-    const small = big === a ? b : a;
+function oj1MoreLess4(rng, spill) {
+    const [x, y] = pick(rng, OJ1_PAIRS);
+    const big = oj1Cap(x) > oj1Cap(y) ? x : y;
+    const small = big === x ? y : x;
+    const [a, b] = spill ? [big, small] : [small, big];
+    const more = rng() < 0.5;
     const ans = more ? big : small;
     const other = more ? small : big;
-    const spilled = oj1Pour(a, b) === 'spill';
-    const explain = more ? (spilled ? `The ${a}. Its water is too much for the ${b} and spills over, so the ${a} holds more.` : `The ${b}. The water from the ${a} does not fill it, so the ${b} holds more.`)
-        : (spilled ? `The ${b}. It is too small for all the water from the ${a}, so the ${b} holds less.` : `The ${a}. All its water fits in the ${b} with room to spare, so the ${a} holds less.`);
-    const why = more ? (other === b ? 'holds less. It is too small for all the water, so the water spills over.' : 'holds less. All its water fits, with room to spare.')
-        : (other === a ? 'holds more. It has too much water to fit, so the water spills over.' : 'holds more. It is not full, so it has room to spare.');
+    const explain = more ? (spill ? `The ${a}. Its water is too much for the ${b} and spills over, so the ${a} holds more.` : `The ${b}. The water from the ${a} does not fill it, so the ${b} holds more.`)
+        : (spill ? `The ${b}. It is too small for all the water from the ${a}, so the ${b} holds less.` : `The ${a}. All its water fits in the ${b} with room to spare, so the ${a} holds less.`);
+    const why = more ? (spill ? 'holds less. It is too small for all the water, so the water spills over.' : 'holds less. All its water fits, with room to spare.')
+        : (spill ? 'holds more. It has too much water to fit, so the water spills over.' : 'holds more. It is not full, so it has room to spare.');
     return { type: 'choice', story: oj1Story4(a, b), prompt: more ? 'Which holds more?' : 'Which holds less?', choices: shuffle(rng, [`hold:${a}-empty`, `hold:${b}-empty`]), answer: `hold:${ans}-empty`, aboutWords: [oj1Key4(a, b)],
         explain, visual: { kind: 'hold', pour: [a, b] }, explainVisual: null, whyNot: { [`hold:${other}-empty`]: { name: `The ${other}`, why } }, alsoRight: [] };
 }
@@ -55572,7 +55573,7 @@ function oj1Full4(rng) {
 }
 Object.assign(GENERATORS, {
     'p3-full-which': (rng) => oj1Which3(rng), 'p3-full-empty': (rng) => oj1Empty3(rng), 'p3-full-yesno': (rng) => oj1YesNo3(rng), 'p3-full-more': (rng) => oj1More3(rng), 'p3-full-after': (rng) => oj1After3(rng),
-    'p4-hold-more': (rng) => oj1MoreLess4(rng, true), 'p4-hold-less': (rng) => oj1MoreLess4(rng, false), 'p4-hold-yesno': (rng) => oj1YesNo4(rng), 'p4-hold-what': (rng) => oj1What4(rng), 'p4-hold-full': (rng) => oj1Full4(rng),
+    'p4-hold-spill': (rng) => oj1MoreLess4(rng, true), 'p4-hold-room': (rng) => oj1MoreLess4(rng, false), 'p4-hold-yesno': (rng) => oj1YesNo4(rng), 'p4-hold-what': (rng) => oj1What4(rng), 'p4-hold-full': (rng) => oj1Full4(rng),
 });
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
 const CONTINENTS7 = ['Africa', 'Antarctica', 'Asia', 'Australia', 'Europe', 'North America', 'South America'];
@@ -74754,7 +74755,7 @@ const PREK_TAUGHT = [
             { framework: 'TEKS', code: 'PK3.V.A.8', text: 'Child compares two sets of up to 5 objects in each set using comparative language (e.g., more than, less than, same number of).', moduleIds: ['more-or-fewer'] },
             { framework: 'TEKS', code: 'PK3.V.A.7', text: 'Child explores composing and decomposing sets of objects up to 5 with support.', moduleIds: ['put-together'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.4', text: 'Compares numbers.', moduleIds: ['more-or-fewer'] },
-            { framework: 'CCSS', code: 'ELOF.P-MATH.8', text: 'Measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.', moduleIds: ['big-and-little', 'big-and-small'] },
+            { framework: 'CCSS', code: 'ELOF.P-MATH.8', text: 'Measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.', moduleIds: ['big-and-little', 'big-and-small', 'full-and-empty'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.1', text: 'Knows number names and the count sequence.', moduleIds: ['one-and-two', 'more-or-fewer', 'one-more-one-fewer', 'count-to-ten'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.3', text: 'Understands the relationship between numbers and quantities.', moduleIds: ['one-and-two', 'more-or-fewer', 'one-more-one-fewer', 'show-how-many'] },
             { framework: 'TEKS', code: 'PK3.V.A.9', text: 'Child uses objects or pictorial models to represent real world addition problems up to 5 with support.', moduleIds: ['one-more-one-fewer'] },
@@ -74772,6 +74773,7 @@ const PREK_TAUGHT = [
             { framework: 'TEKS', code: 'PK3.V.D.2', text: 'Child duplicates simple repeating AB patterns using objects, actions, or sounds.', moduleIds: ['copy-the-pattern'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.7', text: 'Understands simple patterns.', moduleIds: ['copy-the-pattern'] },
             { framework: 'TEKS', code: 'PK3.V.C.1', text: 'Child explores the heights or lengths of people or objects and uses language including bigger, smaller, longer, shorter, or taller with support.', moduleIds: ['big-and-small'] },
+            { framework: 'TEKS', code: 'PK3.V.C.2', text: 'Child explores the capacity of containers through hands-on experiences with liquids and other materials and uses language including full or empty with support.', moduleIds: ['full-and-empty'] },
             { framework: 'TEKS', code: 'PK3.I.C.1', text: 'Child begins to use effective verbal and nonverbal communication skills, home language, assistive communication, or other preferred methods to develop positive relationships with adults and peers.', moduleIds: ['please-and-thank-you', 'talk-with-a-friend'] },
             { framework: 'TEKS', code: 'PK3.I.A.1', text: 'Child is building awareness of where own body is in space and an understanding of personal boundaries.', moduleIds: ['talk-with-a-friend', 'my-body-my-space'] },
             { framework: 'TEKS', code: 'PK3.I.A.2', text: 'Child can identify some of their own physical attributes and indicate some personal preferences when prompted.', moduleIds: ['my-body-my-space', 'like-and-can-do'] },
@@ -74913,6 +74915,7 @@ const PREK_TAUGHT = [
             { framework: 'TEKS', code: 'PK4.V.B.4', text: 'Child uses positional words including first, last, above, below, front, behind, next to, and between.', moduleIds: ['above-below-between', 'first-and-last'] },
             { framework: 'TEKS', code: 'PK4.V.B.2', text: 'Child recognizes three-dimensional shapes including spheres, cubes, cylinders, and cones.', moduleIds: ['match-the-solids'] },
             { framework: 'TEKS', code: 'PK4.V.C.1', text: 'Child recognizes and compares the attributes of heights or lengths of people or objects using language including longer, shorter, taller, higher, lower or same.', moduleIds: ['bigger-and-smaller'] },
+            { framework: 'TEKS', code: 'PK4.V.C.2', text: 'Child recognizes and compares the capacity of containers through hands-on experiences with liquids and other materials and uses language including full, empty, more, less, or same amount.', moduleIds: ['holds-more'] },
             { framework: 'TEKS', code: 'PK4.V.D.1', text: 'Child sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different.', moduleIds: ['colours', 'same-and-different', 'match-the-vehicles', 'match-the-things', 'match-the-water-animals', 'match-the-land-animals', 'match-the-shapes', 'match-the-solids'] },
             { framework: 'TEKS', code: 'PK4.V.D.2', text: 'Child duplicates simple repeating AB AAB, and ABB patterns using objects, actions, or sounds.', moduleIds: ['copy-a-pattern'] },
             { framework: 'TEKS', code: 'PK4.V.D.3', text: 'Child extends and creates simple repeating AB, AAB, or ABB patterns using objects, actions, or sounds with support.', moduleIds: ['patterns'] },
@@ -74921,7 +74924,7 @@ const PREK_TAUGHT = [
             { framework: 'CCSS', code: 'ELOF.P-MATH.4', text: 'Compares numbers.', moduleIds: ['more-and-fewer-5', 'which-came-first', 'which-came-second'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.5', text: 'Associates a quantity with written numerals up to 5 and begins to write numbers.', moduleIds: ['count-to-3'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.7', text: 'Understands simple patterns.', moduleIds: ['copy-a-pattern', 'patterns'] },
-            { framework: 'CCSS', code: 'ELOF.P-MATH.8', text: 'Measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.', moduleIds: ['same-and-different', 'match-the-water-animals', 'bigger-and-smaller', 'big-bigger-biggest'] },
+            { framework: 'CCSS', code: 'ELOF.P-MATH.8', text: 'Measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.', moduleIds: ['same-and-different', 'match-the-water-animals', 'bigger-and-smaller', 'big-bigger-biggest', 'holds-more'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.9', text: 'Identifies, describes, compares, and composes shapes.', moduleIds: ['match-the-shapes', 'match-the-solids', 'draw-the-shapes', 'any-size-any-turn', 'build-a-shape'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.10', text: 'Explores the positions of objects in space.', moduleIds: ['above-below-between', 'first-and-last'] },
             { framework: 'TEKS', code: 'PK4.IX.B.2', text: 'Child demonstrates control, coordination and increasing precision when completing tasks that require eye-hand coordination.', moduleIds: ['first-strokes', 'connect-the-dots', 'draw-the-shapes', 'first-letter-tracing', 'more-big-letters', 'trace-straight-letters'] },
@@ -90416,6 +90419,8 @@ const COLOR_PAGES = {
     'first-and-last': ['D363', 'A duck, a dog and a pig walking in a line along a path toward a small pond, beside a big tree'],
     'copy-the-pattern': ['D364', 'Two rows of four big soft toys on a classroom rug, one row right under the other, each row a big block, a big ball, a big block and a big ball'],
     'copy-a-pattern': ['D365', 'Two rows of six big soft toys on a classroom rug, one row right under the other, each row a big block, a big block, a big ball, a big block, a big block and a big ball'],
+    'full-and-empty': ['D366', 'Two big open toy boxes side by side on a classroom rug, one box full of big soft blocks right to the top and the other box empty with nothing in it'],
+    'holds-more': ['D367', 'A tall thin plastic glass and a short wide plastic bowl side by side on a low classroom table, with a big plastic pitcher beside them'],
 };
 STORIES["red-and-blue"].audio = ["[cheerful] Mia had a bucket of red balls, red like a strawberry. [playful] Sam had a bucket of blue balls, blue like the sky.", "[excited] They tipped both buckets out on the grass, and the balls rolled together into one jumble.", "[warmly] Time to tidy up, said Mia's mom. [puzzled] Mia looked at the jumble and scratched her head. Which balls are mine? she asked.", "[thoughtful] She picked up one ball and felt it, and then another. [slowly] They were the same size and the same shape, and they felt the same.", "[gently] Colors help us tell things apart, said Mia's mom. [curious] Mia looked again, [delighted] and she grinned. Mine are the red ones! she said.", "[proud] Mia put the red ones together in her bucket, and Sam put the blue ones together in his.", "[slowly, warmly] Red and blue are colors. Colors help us tell things apart and sort them into groups."];
 STORIES["find-the-match"].audio = ["[excited] Snow! Leo wanted to go out, so he needed his mittens. [curious] He found one, and it was red.", "[worried] One mitten, but two hands, so one hand would be cold. [whispering] Where was the other one?", "[rushed] Leo tipped the basket over, and out came mittens and gloves of every kind. [amazed] Blue ones, black ones and striped ones.", "[thoughtful] He held up a blue mitten, the same shape as his, but not the same color. [curious] Then he found a red glove with fingers. [disappointed] Same color, but not the same shape!", "[gasps] At last he saw it, a red mitten, just like the first. He put them side by side, the same shape and the same color. [delighted] A match!", "[happy] Two red mittens meant two warm hands, and Leo ran out to play in the snow with Dad.", "[slowly, warmly] The same means just alike, the same shape and the same color."];
@@ -90856,7 +90861,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-15 08:29 AM CST';
+const BUILD_STAMP = '2026-12-15 09:03 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -94482,7 +94487,7 @@ function Picture(props) {
     const noted = note === true || (note !== false && visualStandIn(props.visual));
     const drawing = noted ? react_1.default.createElement(NotedDrawing, { animKey: props.animKey },
         react_1.default.createElement(PictureInner, { ...rest })) : react_1.default.createElement(PictureInner, { ...rest });
-    const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'dots', 'swatch', 'copy', 'item', 'spots', 'fingers', 'things', 'sticks', 'where', 'fill', 'hold'].includes(v.kind) && !(v.kind === 'pattern' && v.size);
+    const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'dots', 'fill', 'hold', 'swatch', 'copy', 'item', 'spots', 'fingers', 'things', 'sticks', 'where'].includes(v.kind) && !(v.kind === 'pattern' && v.size);
     const snug = snugKind(props.visual) || (props.visual.kind === 'pair' && !props.visual.stack && snugKind(props.visual.a) && snugKind(props.visual.b));
     const side = ['pattern', 'copy'].includes(props.visual.kind) ? 12 : 22;
     return C.mode === 'dark' && !bare ? react_1.default.createElement("div", { className: "edu-paper-picture", style: { background: C.paperBoard, borderRadius: 12, padding: snug ? `4px ${side}px` : '4px 10px', color: B.ink, ...(snug ? { width: 'fit-content', maxWidth: '100%', margin: '0 auto', boxSizing: 'border-box' } : {}) } }, drawing) : drawing;
@@ -94519,7 +94524,7 @@ function shortPhone() {
     }
     return SHORT_PHONE_SEEN.short;
 }
-const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fingers|sticks|where|fill|hold):/;
+const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fill|hold|fingers|sticks|where):/;
 const LETTER_TILE = 56;
 const loneLetterAmongPictures = (choices) => Array.isArray(choices) && choices.every((c) => ONE_PICTURE_CHOICE.test(String(c)) || /^[A-Za-z]$/.test(String(c))) && choices.some((c) => ONE_PICTURE_CHOICE.test(String(c))) && choices.some((c) => /^[A-Za-z]$/.test(String(c)));
 const PICTURE_COLUMN = 420;

@@ -6556,7 +6556,7 @@ function PREK3_MODULES() { return [
         { say: 'At bath time, a grown-up fills the bathtub and stays right beside you. Which bathtub can hold more water now? The empty one! Which bathtub has no room for more water? The full one!', show: { kind: 'fill', show: ['bathtub-full', 'bathtub-empty'] } },
         // The after kind, both ways.
         { say: 'We fill the bucket with sand, right to the top. Which picture shows the bucket now? The full bucket! It holds all the sand it can.', show: { kind: 'fill', show: ['bucket-empty', 'bucket-full', 'bucket-half'] } },
-        { say: 'We take all the blocks out of the box, one by one. Which picture shows the box now? The empty box, with nothing left in it!', show: { kind: 'fill', show: ['box-half', 'box-empty', 'box-full'] } },
+        { say: 'We take all the blocks out of the box. Which picture shows the box now? The empty box, with nothing left in it at all!', show: { kind: 'fill', show: ['box-half', 'box-empty', 'box-full'] } },
         { say: 'Now you try, with your grown-up right beside you. Fill a cup with water, right to the top, and say full! Then pour it all out, and say empty!', show: null },
         { say: 'Full means it holds all it can, right to the top. Empty means nothing is in it, like this cup.', show: { kind: 'fill', show: ['cup-full', 'cup-empty'] } },
       ],
@@ -10348,7 +10348,7 @@ function PREK_MODULES() { return [
       pictures: [{ serial: 'P248', alt: 'Two small children at a classroom water table with their teacher, a boy with auburn hair in short twists and golden-brown skin in a lime-green t-shirt holding up a clear plastic jar filled with water right to the top, a girl with chestnut-brown hair in a French twist and fair skin in cobalt-blue overalls tipping an empty clear plastic jar over the water table, and their teacher standing right beside them, a man with sandy-brown hair in a neat side part, a trimmed sandy beard and medium brown skin in a heather-gray hoodie, all three smiling', step: 0 }],
       script: [
         { say: 'Bettina and Linus play at the water table, with their teacher right beside them. Linus fills his jar right to the top, so it is full. Bettina pours all the water out of her jar, so it is empty.', show: { kind: 'hold', show: ['jar-full', 'jar-empty'] } },
-        { say: 'Full means it holds all it can. Empty means nothing is in it. Some things hold more water than others, and the jar and the bowl are two to try. To find out which holds more, fill one right to the top, and pour it all into the other.', show: { kind: 'hold', show: ['jar-empty', 'bowl-empty'] } },
+        { say: 'Full means it holds all it can. Empty means nothing is in it. Some things hold more water than others, and the jar and the bowl are two to try. To find out which holds more, fill one right to the top, and pour it all into the other.', show: { kind: 'hold', show: ['jar-full', 'bowl-empty'] } },
         { say: 'Linus fills the jar to the top and pours it all into the bowl. The water spills over! The bowl is too small for all of it, so the jar holds more, and the bowl holds less.', show: { kind: 'hold', pour: ['jar', 'bowl'] } },
         { say: 'Now Bettina fills the bowl and pours it all into the jar. The jar is not full. It has room to spare, so the jar holds more than the bowl.', show: { kind: 'hold', pour: ['bowl', 'jar'] } },
         { say: 'Linus fills the tall glass and pours it all into the short, wide bowl. The water fills the bowl right to the top, and none spills. The glass and the bowl hold the same amount!', show: { kind: 'hold', pour: ['glass', 'bowl'] } },
@@ -10370,7 +10370,7 @@ function PREK_MODULES() { return [
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.2 (recognizes and compares the capacity of containers through hands-on experiences with liquids and other materials and uses language including full, empty, more, less, or same amount.), in part, since the lesson teaches full and empty, and compares how much two containers hold by filling one right to the top and pouring it all into the other, the one whose water spills over holding more and the other less, and two that fill each other right to the top holding the same amount, with a glass, a bowl, a jar, a pot, a vase, a bucket and a tub of water, teaches that a taller container does not always hold more, and asks the child which holds more, which holds less, yes or no about the same amount, more and less, what a pour does when we know which holds more, and which one is full or empty, with a turn of the child\'s own to pour water or sand with a grown-up near and say which holds more, while the child\'s own hands-on comparing with liquids and other materials and the child\'s own use of the words full, empty, more, less and same amount in talk are the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 48 to 60 month progression reads "With some adult support, uses measurable attributes to make comparisons, such as identifies objects as the same/different and more/less.", since the lesson compares how much containers hold, more, less or the same amount, by pouring one into the other, the voice the adult support.'],
-    generators: ['p4-hold-more', 'p4-hold-less', 'p4-hold-yesno', 'p4-hold-what', 'p4-hold-full'],
+    generators: ['p4-hold-spill', 'p4-hold-room', 'p4-hold-yesno', 'p4-hold-what', 'p4-hold-full'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -41740,16 +41740,20 @@ function oj1After3(rng) { const p = pick(rng, Object.keys(OJ1_PK3)); const s = O
 const OJ1_POURED = { spill: () => 'The water spills over!', half: (b) => `The ${b} is not full.`, full: (b) => `The water fills the ${b} right to the top, and none spills.` };
 const oj1Story4 = (a, b) => `We fill the ${a} to the top and pour it all into the ${b}. ${OJ1_POURED[oj1Pour(a, b)](b)}`;
 const oj1PourPair = (rng, list = OJ1_PAIRS) => shuffle(rng, pick(rng, list));
-// Which holds more? Which holds less? (pre-K 4) The pour shown and told, and the two containers, empty, to tap. The answer is worked out from
-// what each holds (oj1Cap), and the pour drawn from the same numbers, so the picture and the answer always agree. A reason says what the
-// tapped one does, never the other.
-function oj1MoreLess4(rng, more) { const [a, b] = oj1PourPair(rng); const big = oj1Cap(a) > oj1Cap(b) ? a : b; const small = big === a ? b : a; const ans = more ? big : small; const other = more ? small : big;
-  const spilled = oj1Pour(a, b) === 'spill';
-  const explain = more ? (spilled ? `The ${a}. Its water is too much for the ${b} and spills over, so the ${a} holds more.` : `The ${b}. The water from the ${a} does not fill it, so the ${b} holds more.`)
-    : (spilled ? `The ${b}. It is too small for all the water from the ${a}, so the ${b} holds less.` : `The ${a}. All its water fits in the ${b} with room to spare, so the ${a} holds less.`);
+// Which holds more? Which holds less? (pre-K 4) The pour shown and told, and the two containers, empty, to tap. Two kinds, by what the pour
+// does: the water spills over (p4-hold-spill: a bigger one poured into a smaller one), or the one poured into is not full, with room to spare
+// (p4-hold-room: a smaller one poured into a bigger one). Each kind asks which holds more or which holds less, half the time each, so the
+// one poured from is the answer half the time, and so is any one container a child might always tap (the tub, the biggest, holds more
+// whenever it is shown, so a bank that only asked which holds more was right for a child who always tapped it two times in three). The
+// answer is worked out from what each holds (oj1Cap), and the pour drawn from the same numbers, so the picture and the answer always agree.
+// A reason says what the tapped one does, never the other.
+function oj1MoreLess4(rng, spill) { const [x, y] = pick(rng, OJ1_PAIRS); const big = oj1Cap(x) > oj1Cap(y) ? x : y; const small = big === x ? y : x;
+  const [a, b] = spill ? [big, small] : [small, big]; const more = rng() < 0.5; const ans = more ? big : small; const other = more ? small : big;
+  const explain = more ? (spill ? `The ${a}. Its water is too much for the ${b} and spills over, so the ${a} holds more.` : `The ${b}. The water from the ${a} does not fill it, so the ${b} holds more.`)
+    : (spill ? `The ${b}. It is too small for all the water from the ${a}, so the ${b} holds less.` : `The ${a}. All its water fits in the ${b} with room to spare, so the ${a} holds less.`);
   // The tapped one, by what the pour shows of it: the one poured from or the one poured into, and which way the pour went.
-  const why = more ? (other === b ? 'holds less. It is too small for all the water, so the water spills over.' : 'holds less. All its water fits, with room to spare.')
-    : (other === a ? 'holds more. It has too much water to fit, so the water spills over.' : 'holds more. It is not full, so it has room to spare.');
+  const why = more ? (spill ? 'holds less. It is too small for all the water, so the water spills over.' : 'holds less. All its water fits, with room to spare.')
+    : (spill ? 'holds more. It has too much water to fit, so the water spills over.' : 'holds more. It is not full, so it has room to spare.');
   return { type: 'choice', story: oj1Story4(a, b), prompt: more ? 'Which holds more?' : 'Which holds less?', choices: shuffle(rng, [`hold:${a}-empty`, `hold:${b}-empty`]), answer: `hold:${ans}-empty`, aboutWords: [oj1Key4(a, b)],
     explain, visual: { kind: 'hold', pour: [a, b] }, explainVisual: null, whyNot: { [`hold:${other}-empty`]: { name: `The ${other}`, why } }, alsoRight: [] }; }
 // Do the glass and the bowl hold the same amount? Does the jar hold more than the tub? Does the jar hold less than the tub? (pre-K 4) The pour
@@ -41789,7 +41793,7 @@ function oj1Full4(rng) { const p = pick(rng, Object.keys(OJ1_POTS)); const full 
     explain: full ? `The ${p} with water right to the top. It holds all the water it can, so it is full.` : `The ${p} with nothing in it. It is empty.`, visual: null, explainVisual: null, whyNot, alsoRight: [] }; }
 Object.assign(GENERATORS, {
   'p3-full-which': (rng) => oj1Which3(rng), 'p3-full-empty': (rng) => oj1Empty3(rng), 'p3-full-yesno': (rng) => oj1YesNo3(rng), 'p3-full-more': (rng) => oj1More3(rng), 'p3-full-after': (rng) => oj1After3(rng),
-  'p4-hold-more': (rng) => oj1MoreLess4(rng, true), 'p4-hold-less': (rng) => oj1MoreLess4(rng, false), 'p4-hold-yesno': (rng) => oj1YesNo4(rng), 'p4-hold-what': (rng) => oj1What4(rng), 'p4-hold-full': (rng) => oj1Full4(rng),
+  'p4-hold-spill': (rng) => oj1MoreLess4(rng, true), 'p4-hold-room': (rng) => oj1MoreLess4(rng, false), 'p4-hold-yesno': (rng) => oj1YesNo4(rng), 'p4-hold-what': (rng) => oj1What4(rng), 'p4-hold-full': (rng) => oj1Full4(rng),
 });
 // ---- Grade 6 world cultures, grade 7 Texas history and grade 9 world geography generators.
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];

@@ -6468,7 +6468,10 @@ function PREK3_MODULES() { return [
       // P245 paints Nigel and Vanya copying their teacher's row of big blocks, on the line that says Nigel makes the copy, its second
       // (step 1; since round one's fixes, both reads' C7: on the first line, whose words and drawing show only the teacher's row, it
       // showed the copy the second line says) (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the pattern shows.
-      pictures: [{ serial: 'P245', alt: 'Two small children at a low classroom table with their teacher, a boy with rust-red hair in a cowlick swirl and deep brown skin in a mustard-yellow sweater setting the last big soft block of a row of four, red, blue, red, blue, right under his teacher\'s row of four big soft blocks, red, blue, red, blue, and a girl with strawberry-blond hair in loose ringlets and fair skin in a teal pinafore watching beside him, and their teacher sitting with them, a woman with black hair in a long low bun and warm brown skin in a plum cardigan, all three smiling', step: 1 }],
+      // Since round two's fixes (fix engineer FB; the Opus read's S3, the Fable read's C4) the teacher has black hair in a big high
+      // puff and a light-blue chambray shirt: her black hair in a long low bun and plum cardigan sat beside In, on and under's teacher in a plum
+      // cardigan, the lesson before, Count to ten's grandmother in a plum cardigan and My body and my space's story's teacher with black hair in a high bun.
+      pictures: [{ serial: 'P245', alt: 'Two small children at a low classroom table with their teacher, a boy with rust-red hair in a cowlick swirl and deep brown skin in a mustard-yellow sweater setting the last big soft block of a row of four, red, blue, red, blue, right under his teacher\'s row of four big soft blocks, red, blue, red, blue, and a girl with strawberry-blond hair in loose ringlets and fair skin in a teal pinafore watching beside him, and their teacher sitting with them, a woman with black hair in a big high puff and warm brown skin in a light-blue chambray shirt, all three smiling', step: 1 }],
       script: [
         // Since round one's fixes (pass OI, fix engineer FA; the Fable read's C6) the first line says row, which the which kind's question
         // says, before a modeled question asks it.

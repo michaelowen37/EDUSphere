@@ -55590,7 +55590,7 @@ function oj1YesNo4(rng) {
     const answer = yes ? 'Yes' : 'No';
     const wrong = yes ? 'No' : 'Yes';
     const claim = form === 'same' ? 'they hold the same amount' : `the ${S} holds ${form}`;
-    const notClaim = form === 'same' ? 'they do not hold the same amount' : `the ${S} does not hold ${form}`;
+    const notClaim = form === 'same' ? 'they hold different amounts' : `the ${S} does not hold ${form}`;
     const shown = result === 'full' ? `the water fills the ${B}, and none spills` : result === 'spill' ? 'the water spills over' : `the ${B} is not full`;
     const why = `would mean ${yes ? notClaim : claim}, but ${shown}.`;
     return { type: 'choice', story: oj1Story4(a, b), prompt, choices: yesNo(rng), answer, aboutWords: [oj1Key4(a, b)],
@@ -91005,7 +91005,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-15 01:27 PM CST';
+const BUILD_STAMP = '2026-12-15 03:02 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,

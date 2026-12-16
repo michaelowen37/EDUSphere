@@ -41746,7 +41746,7 @@ export const OJ1_DRAWN = { fill: { full: 1, empty: 0, half: 0.5 }, hold: { full:
 const oj1Bigger = new Set([...OJ1_PAIRS, ...OJ1_TWIN_PAIRS].map(([a, b]) => (oj1Cap(a) > oj1Cap(b) ? a : b)));
 export const oj1HalfShare = (pot) => (oj1Bigger.has(pot) ? 0.5 : 1 / 3);
 export const oj1DrawnLevel = (kind, pot, level) => (kind === 'hold' && level === 'half' ? (OJ1_POTS[pot] ? oj1LevelAt(pot, oj1HalfShare(pot)) : 0)
-  : kind === 'fill' && level === 'half' && Object.hasOwn(OJ1_DRAWN.fillHalf, pot) ? OJ1_DRAWN.fillHalf[pot] : (OJ1_DRAWN[kind] || {})[level] ?? 0);
+  : kind === 'fill' && level === 'half' && Object.prototype.hasOwnProperty.call(OJ1_DRAWN.fillHalf, pot) ? OJ1_DRAWN.fillHalf[pot] : (OJ1_DRAWN[kind] || {})[level] ?? 0);
 // Pre-K 3's six things, each with what fills it: water for the cup, the bowl and the jar, sand for the bucket, big blocks for the box and
 // apples for the basket (whole apples a grown-up puts in and takes out, never eaten).
 export const OJ1_PK3 = { cup: 'water', bowl: 'water', jar: 'water', bucket: 'sand', box: 'blocks', basket: 'apples' };

@@ -99,8 +99,9 @@ step "3f/13 the blind read proves itself" /tmp/edu_br.txt && { run "the blind re
 # The planted-defect set (pass NQ, EARMARKS L19, Mikey's answer to Q113): its self-test builds a copy, checks every wording lands once,
 # that no file of the set reaches the copy and no old words leak, and scores made reports as it must (about a minute and a half). Since
 # round one's code read of pass NQ it runs under a limit through run: 147 seconds on the pass's two-CPU machine beside a check.sh run
-# with its browsers (about 110 beside other jobs, the lead's measure), so its limit is 300, about twice its time (run, above).
-step "3g/13 the planted-defect set builds, leaks nothing and scores as it must" /tmp/edu_pl.txt && { run "the planted-defect set's self-test" 300 node tools/planted-set.mjs --selftest 2>&1 | tail -1 | tee /tmp/edu_pl.txt; grep -q " 0 failed" /tmp/edu_pl.txt || failed; }
+# with its browsers (about 110 beside other jobs, the lead's measure), so its limit is 300, about twice its time (run, above). Since pass OJ's
+# run (203 seconds beside the next pass's engineer, past two thirds of 300) 420, about twice its time (pass MT).
+step "3g/13 the planted-defect set builds, leaks nothing and scores as it must" /tmp/edu_pl.txt && { run "the planted-defect set's self-test" 420 node tools/planted-set.mjs --selftest 2>&1 | tail -1 | tee /tmp/edu_pl.txt; grep -q " 0 failed" /tmp/edu_pl.txt || failed; }
 # Three tools of the checks, new or grown in pass NX, prove themselves on made cases: tools/undo-alone.mjs (each part of a change undone
 # alone in a copy, a test run on each; the week's flow review), tools/ripple-manifest.mjs (the ripple read's manifest, EARMARKS L28)
 # and tools/usage-by-model.mjs (each model's share of a pass, by agent since pass NX, EARMARKS L33). Each runs under a limit through
@@ -225,15 +226,17 @@ step "13i/13 the reading lists' Details, in both themes" /tmp/edu_books.txt && {
 # paintings, eleven before pass MZ), so its limit is about twice that. Since pass NE (its two lessons and ten banks, the scroll cue's
 # room and the lone-word reads) about 26 minutes (1,539 seconds beside four readers, round two's code read), so 3,100 seconds. Since pass
 # OA (its eight lessons, and the Wonder cards' titles, voices and room since fix engineer FC) 2,473 seconds in the pass's last run, past
-# two thirds of 3,100, so 5,000 seconds, about twice its time (pass MT).
-step "13j/13 every pre-K line and question on a short phone, in both themes" /tmp/edu_fold.txt && { run "the fold check" 5000 node tests/e2e/fold-check.mjs 2>&1 | tail -1 | tee /tmp/edu_fold.txt; grep -q " 0 failed" /tmp/edu_fold.txt || failed; }
+# two thirds of 3,100, so 5,000 seconds, about twice its time (pass MT). Since pass OJ (its two lessons, run beside the next pass's
+# engineer) 3,371 seconds, past two thirds of 5,000, so 6,800 seconds, about twice its time (pass MT).
+step "13j/13 every pre-K line and question on a short phone, in both themes" /tmp/edu_fold.txt && { run "the fold check" 6800 node tests/e2e/fold-check.mjs 2>&1 | tail -1 | tee /tmp/edu_fold.txt; grep -q " 0 failed" /tmp/edu_fold.txt || failed; }
 # Every drawing a bank puts on an answer tile reads at its edge on the resting, right and wrong tiles of both themes (pass ND, EARMARKS
 # A89, the screen read), none waiting, every kind of drawing read since round one's code check: about three minutes alone, so its limit of
 # eight minutes is about twice its time beside another step. Since round three's screen read of pass NR its ink check (every tile's painted
 # ink on Words all around us's thirty screens of which one has a word on it, or none, in both sizes and themes) took it to 326 seconds
 # alone, past two thirds of eight minutes, so the limit is eleven minutes, about twice its time (pass MT). Since pass NX (EARMARKS L35)
-# its ink check holds each drawing's width too: 327 and 335 seconds alone, under two thirds of the limit, which stands.
-step "13k/13 every drawing on an answer tile, at its edge, in both themes" /tmp/edu_edges.txt && { run "the tile edges" 660 node tests/e2e/tile-edges.mjs 2>&1 | tail -1 | tee /tmp/edu_edges.txt; grep -q " 0 failed" /tmp/edu_edges.txt || failed; }
+# its ink check holds each drawing's width too: 327 and 335 seconds alone, under two thirds of the limit, which stands. Since pass OJ's
+# run (452 seconds beside the next pass's engineer, past two thirds of eleven minutes) the limit is fifteen minutes, about twice its time.
+step "13k/13 every drawing on an answer tile, at its edge, in both themes" /tmp/edu_edges.txt && { run "the tile edges" 900 node tests/e2e/tile-edges.mjs 2>&1 | tail -1 | tee /tmp/edu_edges.txt; grep -q " 0 failed" /tmp/edu_edges.txt || failed; }
 # Every drawing a lesson's line or a question's own picture puts on the dark theme's light paper reads at its edge (pass NE, EARMARKS A92,
 # found by the screen read beyond A89's tiles; the light theme's paper is white, a light tile's color, which 13k reads), none waiting,
 # and every kind a lesson or a question shows read or left out by name: about two and a half minutes alone, so its limit of five

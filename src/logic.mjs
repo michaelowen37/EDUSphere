@@ -10371,7 +10371,7 @@ function PREK_MODULES() { return [
         // Two of one kind, named only by their colors (pass OJ's fix round): shown empty first, side by side, before they are poured (since
         // pass OJ's second fix round, round two's lesson read: a jar's name is worn by more than one shape, so the line says jars and cups
         // come in many sizes, and the next line's pour is the only way to tell). Then the more kind over a pour that spills.
-        { say: 'Here are a blue jar and an orange jar, both empty. Jars and cups come in many sizes, so we pour every time. We cannot tell which holds more just by looking.', show: { kind: 'hold', show: ['bluejara-empty', 'orangejara-empty'] } },
+        { say: 'Here are a blue jar and an orange jar, both empty. Jars and cups come in many sizes, so we pour every time. We cannot always tell which holds more just by looking.', show: { kind: 'hold', show: ['bluejara-empty', 'orangejara-empty'] } },
         { say: 'We fill the blue jar to the top and pour it all into the orange jar, and the water spills over. Which holds more? The blue jar!', show: { kind: 'hold', pour: ['bluejara', 'orangejara'] } },
         // The more kind over a pour with room to spare, once where the short, wide one holds more, and once where the taller one does, so no
         // line teaches that the shorter one always holds more; and the yes or no's less.

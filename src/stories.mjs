@@ -9300,8 +9300,8 @@ STORIES['holds-more'] = {
 // decide, never a look at the sizes. Weight cannot be painted, so each picture shows it by what a body or the balance does (arms
 // pulled straight, a rock that does not come up, a pan down and a pan up), and no row asks a painting for a number. Every heavy
 // thing is truly heavy and every light thing truly light: a leaf and a feather blow off a sheet of paper and a rock as big as a
-// loaf of bread holds it; a rock the size of a grown-up's fist weighs more than a big stuffed toy. Safety: the girl never lifts the
-// big rock, her dad sets it down with her feet well back, and the yard has no water, road or height; the boy's rock is far too big
+// loaf of bread holds it; a rock the size of a grown-up's fist weighs more than a fluffy toy as tall as a child's knee. Safety:
+// the girl pulls at the big rock only with her dad standing right beside her and never lifts it, her dad sets it down with her feet well back, and the yard has no water, road or height; the boy's rock is far too big
 // to go in a mouth, he lifts it with two hands over a rug with his mom beside him, and the balance is a toy on the floor with no
 // child on it. Each child is a one-off of their story alone (Katya and Conrad, names no early-years story or lesson uses), and no
 // core cast appears. Neither story is a picnic (Very first steps' two long stories are) or a request to fetch the bigger of two
@@ -9309,56 +9309,62 @@ STORIES['holds-more'] = {
 // can: her turn is that hard to lift is how she knows the rock is heavy. No story says left or right.
 STORIES['heavy-and-light'] = {
   about: 'a painting that will not stay on the grass in the wind, a leaf and a feather that blow away, and a big rock that a girl cannot lift',
-  more: [{ serial: 'S4433', after: 1, alt: 'The girl setting a leaf on her painting on the grass, a corner of the painting lifting in the wind, her dad watching from the back step' }, { serial: 'S4434', after: 3, alt: 'The girl with both arms around a big gray rock by the fence, pulling up as hard as she can, the rock not lifted, her dad getting up from the back step' }, { serial: 'S4435', after: 5, alt: 'The dad setting the big gray rock on a corner of the painting with both hands, the girl watching beside him with her hands on her knees' }, { serial: 'S4436', after: 6, alt: 'The girl sitting on the grass beside her painting with a big smile, the big gray rock on its corner and a leaf blowing past, her dad smiling beside her' }],
+  more: [{ serial: 'S4433', after: 1, alt: 'The girl setting a leaf on her painting on the grass, a corner of the painting lifting in the wind, her dad watching from the back step' }, { serial: 'S4434', after: 3, alt: 'The girl with both arms around a big gray rock by the fence, pulling up as hard as she can, the rock not lifted, her dad standing right beside her' }, { serial: 'S4435', after: 5, alt: 'The dad setting the big gray rock on a corner of the painting with both hands, the girl watching beside him with her hands on her knees' }, { serial: 'S4436', after: 6, alt: 'The girl sitting on the grass beside her painting with a big smile, the big gray rock on its corner and a leaf blowing past, her dad smiling beside her' }],
   title: 'Stay, painting, stay!', art: 'S4432', cast: [],
   alt: 'A small girl laying her painting of a big yellow sun on the grass in a backyard, her dad watching from the back step',
   words: [
-    'Katya laid her new painting on the grass to dry, and Dad watched from the back step. Whoosh! The wind slid it away.',
-    'Stay here! said Katya, and she put a leaf on top. The wind blew again, and off went the leaf and the painting too.',
+    'Katya laid her painting on the grass to dry, and Dad watched from the back step. Whoosh! The wind slid it away.',
+    'Katya ran and got it. Stay here! she said, and she put a leaf on top. The wind blew again, and off went the leaf and the painting too.',
     'Next she tried a feather from the grass. Whoosh! Away it flew. They are so easy to lift that the wind can lift them! said Katya. They are light!',
-    'So she looked for something the wind could not lift. By the fence sat a big gray rock. Katya put her arms around it and pulled hard, but it did not come up at all.',
+    'So she looked for something the wind could not lift. By the fence sat a big gray rock. Dad came and stood right beside her. Katya put her arms around the rock and pulled hard, but it did not come up.',
     'It is so hard to lift! she said. It is heavy, and that is what I need! Dad, will you help me?',
-    'Dad carried the rock over with both arms and set it on a corner of the painting. Whoosh! went the wind. The painting did not move.',
-    'The leaf was light, and the rock is heavy! said Katya. Then she sat by her painting and waited for it to dry.',
+    'Dad carried the rock over with both arms and set it on a corner of the painting. Whoosh! went the wind. The painting stayed.',
+    'The leaf is light, and the rock is heavy! said Katya. Then she sat by her painting to watch it dry.',
     'Heavy is hard to lift, and light is easy to lift.',
   ],
   audio: [
-    '[warmly] Katya laid her new painting on the grass to dry, and Dad watched from the back step. [surprised] Whoosh! The wind slid it away.',
-    '[in a small, sure voice, firmly] Stay here! said Katya, [calmly] and she put a leaf on top. [surprised] The wind blew again, and off went the leaf and the painting too.',
+    '[warmly] Katya laid her painting on the grass to dry, and Dad watched from the back step. [surprised] Whoosh! The wind slid it away.',
+    '[calmly] Katya ran and got it. [in a small, sure voice, firmly] Stay here! she said, [calmly] and she put a leaf on top. [surprised] The wind blew again, and off went the leaf and the painting too.',
     '[calmly] Next she tried a feather from the grass. [surprised] Whoosh! Away it flew. [in a small, sure voice, thoughtful] They are so easy to lift that the wind can lift them! said Katya. They are light!',
-    '[pause] [thoughtful] So she looked for something the wind could not lift. [calmly] By the fence sat a big gray rock. [slowly] Katya put her arms around it and pulled hard, but it did not come up at all.',
+    '[pause] [thoughtful] So she looked for something the wind could not lift. [calmly] By the fence sat a big gray rock. Dad came and stood right beside her. [slowly] Katya put her arms around the rock and pulled hard, but it did not come up.',
     '[in a small, sure voice, delighted] It is so hard to lift! she said. It is heavy, and that is what I need! Dad, will you help me?',
-    '[calmly] Dad carried the rock over with both arms and set it on a corner of the painting. [slowly] Whoosh! went the wind. [cheerful] The painting did not move.',
-    '[in a small, sure voice, proudly] The leaf was light, and the rock is heavy! said Katya. [warmly] Then she sat by her painting and waited for it to dry.',
+    '[calmly] Dad carried the rock over with both arms and set it on a corner of the painting. [slowly] Whoosh! went the wind. [cheerful] The painting stayed.',
+    '[in a small, sure voice, proudly] The leaf is light, and the rock is heavy! said Katya. [warmly] Then she sat by her painting to watch it dry.',
     '[slowly, warmly] Heavy is hard to lift, and light is easy to lift.',
   ],
 };
 STORIES['which-is-heavier'] = {
   about: 'a new balance, a big fluffy elephant that a boy calls the heaviest toy in the world, and a little rock from the garden',
-  more: [{ serial: 'S4438', after: 2, alt: 'The mom holding out a gray rock no bigger than her fist, the boy laughing and pointing at it, the big toy elephant still in its pan, down' }, { serial: 'S4439', after: 3, alt: 'The balance tipped the other way, the small gray rock in the pan that is down and the big toy elephant in the pan that is up, the boy staring with his mouth open, his mom smiling' }, { serial: 'S4440', after: 5, alt: 'The boy holding the gray rock low in both hands, his arms pulled straight down, the big toy elephant on the rug beside him, both pans of the balance with nothing in them and level, his mom beside him' }, { serial: 'S4441', after: 6, alt: 'The small gray rock in one pan, down, and the big toy elephant in the other pan, up high, the boy clapping and his mom smiling beside him' }],
+  more: [{ serial: 'S4438', after: 2, alt: 'The mom holding out a gray rock no bigger than her fist, the boy laughing and pointing at it, the big toy elephant still in its pan, down' }, { serial: 'S4439', after: 3, alt: 'The balance tipped the other way, the small gray rock in the pan that is down and the big toy elephant in the pan that is up, the boy staring with his mouth open, his mom smiling' }, { serial: 'S4440', after: 5, alt: 'The boy holding the gray rock tight in both hands, low in front of him, the big toy elephant on the rug beside him, both pans of the balance with nothing in them and level, his mom beside him' }, { serial: 'S4441', after: 6, alt: 'The small gray rock in one pan, down, and the big toy elephant in the other pan, up high, the boy clapping and his mom smiling beside him' }],
   title: 'Who can lift an elephant?', art: 'S4437', cast: [],
   alt: 'A small boy sitting his big fluffy toy elephant in one pan of a balance on a rug, that pan down and the other pan up with nothing in it, his mom sitting beside him',
   words: [
     'Conrad had a new balance, with a wide blue pan on each side. He sat his big fluffy elephant in one pan, and down it went, bump.',
-    'He is the heaviest toy in the world! said Conrad. Nothing can lift him!',
+    'My elephant is the heaviest toy in the world! said Conrad. Nothing can lift him!',
     'Mom held out a gray rock from the garden, no bigger than her fist. Could this lift him? she asked. Conrad laughed and shook his head at such a little rock. It is much too small! he said.',
     'He set the rock in the empty pan anyway. Clunk! The side with the rock went down, and up, up, up went the elephant.',
     'Conrad stared at the two pans. But my elephant is so much bigger! he said. So he lifted them himself, first the elephant and then the rock.',
-    'The elephant came up with one hand. The rock took two, and it pulled his arms right down. The rock is heavier! said Conrad. It is small, but it weighs more, and my big elephant weighs less!',
-    'He put them back in their pans to see it again. Down went the little rock, and the elephant rode up high.',
+    'The elephant came up in one hand. But the rock took both hands, and he had to hold on tight. The rock is heavier! said Conrad. It is small, but it weighs more, and my big elephant weighs less!',
+    'He put them back in their pans. Down went the little rock, and the elephant rode up high.',
     'The bigger thing is not always the heavier one.',
   ],
   audio: [
     '[warmly] Conrad had a new balance, with a wide blue pan on each side. [playful] He sat his big fluffy elephant in one pan, and down it went, bump.',
-    '[in a bright, bouncy voice, proudly] He is the heaviest toy in the world! said Conrad. Nothing can lift him!',
+    '[in a bright, bouncy voice, proudly] My elephant is the heaviest toy in the world! said Conrad. Nothing can lift him!',
     '[calmly] Mom held out a gray rock from the garden, no bigger than her fist. [in a soft, smiling voice, curious] Could this lift him? she asked. [calmly] Conrad laughed and shook his head at such a little rock. [in a bright, bouncy voice, laughing] It is much too small! he said.',
     '[calmly] He set the rock in the empty pan anyway. [surprised] Clunk! [slowly] The side with the rock went down, and up, up, up went the elephant.',
     '[pause] [calmly] Conrad stared at the two pans. [in a bright, bouncy voice, puzzled] But my elephant is so much bigger! he said. [thoughtful] So he lifted them himself, first the elephant and then the rock.',
-    '[calmly] The elephant came up with one hand. [slowly] The rock took two, and it pulled his arms right down. [in a bright, bouncy voice, delighted] The rock is heavier! said Conrad. It is small, but it weighs more, and my big elephant weighs less!',
-    '[cheerful] He put them back in their pans to see it again. [slowly] Down went the little rock, and the elephant rode up high.',
+    '[calmly] The elephant came up in one hand. [slowly] But the rock took both hands, and he had to hold on tight. [in a bright, bouncy voice, delighted] The rock is heavier! said Conrad. It is small, but it weighs more, and my big elephant weighs less!',
+    '[cheerful] He put them back in their pans. [slowly] Down went the little rock, and the elephant rode up high.',
     '[slowly, warmly] The bigger thing is not always the heavier one.',
   ],
 };
+// Pass OK, round one's fixes (fix writer FW). In plain terms: Katya fetches her painting in the words before she speaks to it; her dad
+// comes and stands right beside her before she pulls at the rock, as the lesson's own line says a grown-up helps lift anything heavy;
+// the painting stayed (a sheet held by one corner still flaps, so it is not said to be still), and the leaf is light, as the lesson's
+// things are always one or the other. Conrad says my elephant, so a listener with no quotation marks knows who speaks and who he is;
+// the elephant comes up in one hand and the rock takes both hands, held tight, which is what a rock the size of a fist does to a
+// four-year-old's arms. Every picture row keeps the elephant as tall as the boy's knee, since the rock outweighs only a toy that small.
 // End of pass OK (writer W).
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for

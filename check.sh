@@ -213,8 +213,9 @@ step "13g/13 every game on the narrowest phone, in a wider font, after a wrong t
 # bank draws over 300 seeds, in both themes (pass MR, the same answer of Mikey's): a word past its picture's edge, words on top of
 # each other, a line through a word, or a word too faint against what is under it fails, and so does a question's picture that shows
 # its own answer. About seven and a half minutes; the timeout is fifteen. It runs with tsx, since the lesson pictures are drawn from
-# the built file.
-step "13h/13 every word in every drawn picture, in both themes" /tmp/edu_words.txt && { run "the drawn pictures' words" 900 npx tsx tests/e2e/diagram-words.mjs 2>&1 | tail -1 | tee /tmp/edu_words.txt; grep -q " 0 failed" /tmp/edu_words.txt || failed; }
+# the built file. Since pass OJ's final run (646 of 900 seconds, past two thirds, with the next pass's work beside it), the limit is
+# 1,300 seconds, about twice its time (pass MT); a limit catches a hang, never a slow day.
+step "13h/13 every word in every drawn picture, in both themes" /tmp/edu_words.txt && { run "the drawn pictures' words" 1300 npx tsx tests/e2e/diagram-words.mjs 2>&1 | tail -1 | tee /tmp/edu_words.txt; grep -q " 0 failed" /tmp/edu_words.txt || failed; }
 # The reading lists' Details (pass MR, Mikey's books): every list's books in order, each with its Details button and a short rule
 # between every two; one book a list opens exactly its summary under its title and author, and Got it, the dimmed page and Escape
 # each close it; nothing runs past the screen's edge. Both themes, about forty seconds.

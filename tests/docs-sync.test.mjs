@@ -629,8 +629,9 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   // (its words before its first colon outside parentheses) and the code names and files it mentions, both ways, so a line moved without an
   // entry, or an entry with no line, fails; and four CLAUDE.md lines corrected in place (three on check.sh's time and when to run it, one on
   // CLAUDE.md's parts), their words as pass NK left them in a block of their own, RULES-AUDIT section 9's row naming the change. The three
-  // files together stay under 65,000 bytes (64,000 until pass OA, raised for build mode's two lines and the storage move's two, its reason in
-  // RULES-AUDIT section 9's row on CLAUDE.md lines), so the manual every session loads does not grow back into a history unnoticed: when a new line
+  // files together stay under 66,000 bytes (64,000 until pass OA, raised for build mode's two lines and the storage move's two, and 65,000
+  // until pass OJ, raised for Mikey's answer to Q156 and his choice of December 14 in two lines, each reason in RULES-AUDIT section 9's row on
+  // CLAUDE.md lines), so the manual every session loads does not grow back into a history unnoticed: when a new line
   // would pass it, move a feature's design record word for word to the history, as pass NL did, or raise the bound with its reason in
   // RULES-AUDIT section 9. Near misses: a word changed in the moved block, an entry left out of the index, a line put back in part three,
   // and a word changed in the corrections block. Since pass NX part three's line of pass NM, moved word for word to a block of its own
@@ -667,11 +668,11 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     const plants = [digest(moved.replace('one breath', 'one-breath')) !== MOVED_DIGEST && moved.includes('one breath'), !indexed(p3.replace(indexOf(p3)[4] + '\n', ''), everyMoved) && indexed(p3, everyMoved), !parts(p2, p3 + '\n' + movedLines[7] + '\n'), digest(fixed.replace('about ten', 'about twelve')) !== FIXED_DIGEST && fixed.includes('about ten'),
       (() => { const l = movedLines[2]; const h = ('- ' + headingOf(l)).length; const edited = l.slice(0, h) + l.slice(h).replace(' the ', ' a '); return edited !== l && !parts(p2 + '\n' + edited + '\n', p3); })(),   // a word changed after its heading
       !indexed(p3.replace((indexOf(p3)[23] || 'no pass NX entry') + '\n', ''), everyMoved) && indexed(p3, everyMoved), !parts(p2, p3 + '\n' + (allMovedLines[23] || 'no pass NX line') + '\n') && parts(p2, p3)];   // since pass NX: its entry left out, its line put back, each read unplanted too
-    ok(`CLAUDE-PART-2.md's and CLAUDE-PART-3.md's 23 lines added from pass MS to NK are kept word for word in docs/CLAUDE-HISTORY.md, part three's index names each both ways, and since pass NX the line of pass NM, kept in a block of its own, last, four CLAUDE.md lines corrected keep their old words, RULES-AUDIT section 9 names the change, and the three files stay under 65,000 bytes (pass NL; 64,000 until pass OA; ${size} bytes; seven near misses caught)`,
+    ok(`CLAUDE-PART-2.md's and CLAUDE-PART-3.md's 23 lines added from pass MS to NK are kept word for word in docs/CLAUDE-HISTORY.md, part three's index names each both ways, and since pass NX the line of pass NM, kept in a block of its own, last, four CLAUDE.md lines corrected keep their old words, RULES-AUDIT section 9 names the change, and the three files stay under 66,000 bytes (pass NL; 64,000 until pass OA and 65,000 until pass OJ; ${size} bytes; seven near misses caught)`,
       digest(moved) === MOVED_DIGEST && movedLines.length === 23 && moved.includes('## Lines added since pass NB\n') && moved.includes('## Lines added since pass MS\n') && moved.includes('## Lines added since pass NG\n')
       && indexed(p3, everyMoved) && parts(p2, p3) && digest(fixed) === FIXED_DIGEST && fixed.split('\n').filter((l) => l.trim()).length === 4
       && !/check\.sh takes about ten/.test(manual) && !/the whole of check\.sh takes about ten/.test(manual) && manual.includes('which holds an index of the lines added from pass MS to NK and the lines added since pass NL')
-      && row.includes("Corrected in pass NL, at Mikey's word") && size < 65000 && plants.every(Boolean), JSON.stringify({ moved: digest(moved).slice(0, 12), nx: digest(movedNX).slice(0, 12), fixed: digest(fixed).slice(0, 12), index: indexOf(p3).length, size, plants })); }
+      && row.includes("Corrected in pass NL, at Mikey's word") && size < 66000 && plants.every(Boolean), JSON.stringify({ moved: digest(moved).slice(0, 12), nx: digest(movedNX).slice(0, 12), fixed: digest(fixed).slice(0, 12), index: indexOf(p3).length, size, plants })); }
   // The line pass ND added to CLAUDE-PART-2.md, corrected in place in pass NE at Mikey's word (Q89): its words as pass ND wrote them kept the same way.
   { const o = '<!-- CLAUDE.md lines as pass ND wrote them, before pass NE corrected them, word for word: begin -->\n'; const ia = hist.indexOf(o); const ib = hist.indexOf('<!-- CLAUDE.md lines as pass ND wrote them, before pass NE corrected them, word for word: end -->');
     const kept = ia >= 0 && ib > ia ? hist.slice(ia + o.length, ib) : '';
@@ -2628,6 +2629,89 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   ];
   const plants = PLANTS.map(([want, a, h]) => { const f = judge(a, h); return f.some((x) => x.startsWith(want)) ? '' : `${want}: ${f.join(' | ') || 'no fault'}`; });
   ok("docs/RULES-AUDIT-HISTORY.md keeps pass OI's three blocks: Q155 answered, in full as it was asked (digest 201e2ae6) and in one line in section 11; section 3's row on who meets whom changed at Mikey's answer to Q155 as pass OH left it (digest b8655aef), the row carrying its note once and the rule's words; and the 11 lines pass OI corrected under Mikey's answer to Q85 as pass OH left them (digest 359fabe0), each changed in place, found by its first 60 characters and carrying its note once, the Q85 row naming them; section 5's row reading pass OI's lessons and the row on what pass OI learned, each once (a letter edited in each block, a row put back, its note, the naming, the rule's words and each new row taken out, and Q155's answer changed, planted, caught)",
+    live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live: live.slice(0, 6), plants: plants.filter(Boolean) })); }
+// Pass OJ's records (the records engineer, at the pass's end): Mikey's answer to Q156 ("Yes to the Fable read", December 15, 2026 at
+// 13:40 UTC, as pass OJ began, to the flow review's fifth recommendation, offered with no number in pass OI's delivery message), in one
+// line in section 11 and in full, as it was asked, in docs/RULES-AUDIT-HISTORY.md's pass OJ block for answered questions; the rows and
+// lines changed at his word, Q156 or his choice of December 14, 2026 (option A, "15 lessons after each reset, two waves"), their pass OI
+// words in the pass OJ block for his word, each found once by its first 60 characters, changed and carrying the note of each word it
+// was changed at, and no other row carrying one; the lines corrected under his answer to Q85 (section 2's lines on the Wonder questions
+// and on what pre-K teaches, section 6's rows on every pre-K answer derived again and on no one word telling a yes or no answer, section
+// 7's row on all four Wonder voices, section 8's row on every drawing on an answer tile, and section 9's rows on what pass MN's checks
+// learned, on a check that reads its banks from the lessons and on what pass OF learned), their pass OI words in the pass OJ block for
+// Q85, which the Q85 row names, each found once in file order, changed and carrying its note once; INDEPENDENT-CHECKS' How items 2 and 11,
+// their pass OI words in the pass OJ block for INDEPENDENT-CHECKS, each carrying its notes; part two's line Rules audit, its pass OI words
+// in docs/CLAUDE-HISTORY.md's pass OJ block, the old line in no CLAUDE file and the new one saying both words, CLAUDE.md's added line on
+// the Fable reader, and section 9's row on CLAUDE.md lines naming the change; section 5's row reading the pass's lessons and section 9's
+// row on the December 14 choice, each there once. One judge reads the live files and the plants: a letter edited in each block, a row of
+// each block put back, a note taken out, the Q85 row's naming and the CLAUDE naming taken out, each new row taken out, Q156's answer
+// changed, the old Rules audit line put back and CLAUDE.md's new line taken out.
+{ const { createHash } = await import('node:crypto');
+  const hist = readFileSync(new URL('../docs/RULES-AUDIT-HISTORY.md', import.meta.url), 'utf8'); const audit = readFileSync(new URL('../docs/RULES-AUDIT.md', import.meta.url), 'utf8');
+  const icNow = readFileSync(new URL('../docs/INDEPENDENT-CHECKS.md', import.meta.url), 'utf8'); const chist = readFileSync(new URL('../docs/CLAUDE-HISTORY.md', import.meta.url), 'utf8');
+  const claude = { manual: readFileSync(new URL('../CLAUDE.md', import.meta.url), 'utf8'), part2: readFileSync(new URL('../CLAUDE-PART-2.md', import.meta.url), 'utf8') };
+  const qName = "RULES-AUDIT section 11's answered questions in pass OJ, word for word";
+  const mName = "RULES-AUDIT rows as pass OI left them, before pass OJ changed them at Mikey's word, word for word";
+  const kName = "RULES-AUDIT rows as pass OI left them, before pass OJ corrected them under Q85, word for word";
+  const iName = "INDEPENDENT-CHECKS lines as pass OI left them, before pass OJ changed them, word for word";
+  const cName = "CLAUDE-PART-2.md's line Rules audit as pass OI left it, before pass OJ changed it, word for word";
+  const NOTE = "Corrected in place in pass OJ, under Mikey's answer to Q85, its pass OI words in docs/RULES-AUDIT-HISTORY.md's pass OJ block for Q85.";
+  const WORD = ["Changed in place in pass OJ, at Mikey's answer to Q156, its pass OI words in docs/RULES-AUDIT-HISTORY.md's pass OJ block for his word.",
+    "Changed in place in pass OJ, at Mikey's choice of December 14, 2026, its pass OI words in docs/RULES-AUDIT-HISTORY.md's pass OJ block for his word."];
+  const INOTES = ["Corrected in place in pass OJ, under Mikey's answer to Q85, its pass OI words in docs/RULES-AUDIT-HISTORY.md's pass OJ block for INDEPENDENT-CHECKS.",
+    "Changed in place in pass OJ, at Mikey's answer to Q156, its pass OI words in docs/RULES-AUDIT-HISTORY.md's pass OJ block for INDEPENDENT-CHECKS.",
+    "Changed in place in pass OJ, at Mikey's choice of December 14, 2026, its pass OI words in docs/RULES-AUDIT-HISTORY.md's pass OJ block for INDEPENDENT-CHECKS."];
+  const NAMED = "Corrected in pass OJ, under Mikey's answer to Q85, each saying so, their pass OI words in docs/RULES-AUDIT-HISTORY.md's pass OJ block for Q85:";
+  const CLAUDE_NAMED = "Changed in pass OJ, under Mikey's standing word of pass NG on CLAUDE.md, at his answer to Q156";
+  const NEW_ROWS = ["| **Domain V's capacity, read (pass OJ,", "| **Fifteen lessons after each reset, in two waves (Mikey's choice of December 14, 2026,"];
+  const ANSWER = '- Q156. Answered in pass OJ (Mikey: "Yes to the Fable read"';
+  const MANUAL_LINE = "Since Mikey's answer to Q156 (pass OJ) a Fable reader reads those sections whole at each pass's start and returns the rows that bind the pass, which the lead reads.";
+  const RULES_OPEN = '- Rules audit (2026-10-06, pass LD, Mikey): ';
+  const DIGESTS = { [qName]: '22517652', [mName]: '27520174', [kName]: '1abb08ed', [iName]: 'e4ed4c2f', [cName]: '17adce4d' };
+  const inside = (h, name) => { const a = h.indexOf(`<!-- ${name}: begin -->\n`); const b = h.indexOf(`\n<!-- ${name}: end -->`); return a < 0 || b < a ? '' : h.slice(a + `<!-- ${name}: begin -->\n`.length, b); };
+  const dig = (x) => createHash('sha256').update(x, 'utf8').digest('hex').slice(0, 8);
+  const count = (t, s) => t.split(s).length - 1;
+  // Each old line found once by its first 60 characters in the live file, in file order, changed, and carrying its notes (some of them).
+  const held = (faults, live, block, notes, tag, any) => { const lines = live.split('\n'); let last = -1;
+    for (const r of block.split('\n').filter(Boolean)) { const at = lines.map((l, i) => (l.startsWith(r.slice(0, 60)) ? i : -1)).filter((i) => i >= 0);
+      if (at.length !== 1) { faults.push(`${tag} found ${at.length}: ${r.slice(0, 40)}`); continue; }
+      const now = lines[at[0]]; if (at[0] < last) faults.push(`${tag} out of order: ${r.slice(0, 40)}`); last = at[0];
+      if (now === r) faults.push(`${tag} unchanged: ${r.slice(0, 40)}`);
+      const carried = notes.filter((n) => count(now, n) === 1); if (notes.some((n) => count(now, n) > 1) || (any ? carried.length === 0 : carried.length !== notes.length)) faults.push(`${tag} note: ${r.slice(0, 40)}`); } };
+  const judge = (a, h, ic, ch, cl) => { const faults = []; const lines = a.split('\n');
+    for (const name of [qName, mName, kName, iName]) if (dig(inside(h, name)) !== DIGESTS[name]) faults.push(`digest: ${name.slice(0, 40)}`);
+    if (dig(inside(ch, cName)) !== DIGESTS[cName]) faults.push('digest: CLAUDE');
+    held(faults, a, inside(h, kName), [NOTE], 'Q85', false);
+    if (count(a, NOTE) !== inside(h, kName).split('\n').filter(Boolean).length) faults.push('Q85 notes on rows the block does not hold');
+    held(faults, a, inside(h, mName), WORD, 'word', true);
+    const worded = lines.filter((l) => WORD.some((n) => l.includes(n))).length; if (worded !== inside(h, mName).split('\n').filter(Boolean).length) faults.push('word notes on rows the block does not hold');
+    held(faults, ic, inside(h, iName), INOTES, 'checks', true);
+    if (!a.includes(NAMED)) faults.push('named');
+    if (!a.includes(CLAUDE_NAMED)) faults.push('CLAUDE change not named');
+    for (const t of NEW_ROWS) if (lines.filter((l) => l.startsWith(t)).length !== 1) faults.push(`new row: ${t.slice(5, 45)}`);
+    if (!inside(h, qName).split('\n').some((l) => l.startsWith(ANSWER))) faults.push('the history has no full Q156');
+    if (!lines.some((l) => l.startsWith(ANSWER) && / Its rule lives in /.test(l))) faults.push('section 11 has no Q156 line in the form');
+    const oldRule = inside(ch, cName); const nowRule = cl.part2.split('\n').filter((l) => l.startsWith(RULES_OPEN));
+    if (cl.part2.split('\n').includes(oldRule) || cl.manual.split('\n').includes(oldRule) || nowRule.length !== 1 || !nowRule[0].includes('every other week at the reset') || !nowRule[0].includes('since Q156')) faults.push('CLAUDE part2 line');
+    if (cl.manual.split('\n').filter((l) => l === MANUAL_LINE).length !== 1) faults.push('CLAUDE manual line');
+    return faults; };
+  const live = judge(audit, hist, icNow, chist, claude);
+  const flip = (t, name) => { const b = inside(t, name); const at = Math.min(80, b.length - 1); return t.replace(b, b.slice(0, at) + (b[at] === 'x' ? 'y' : 'x') + b.slice(at + 1)); };
+  const firstOf = (name) => inside(hist, name).split('\n')[0] || '';
+  const back = (live, name) => live.split('\n').map((l) => (l.startsWith(firstOf(name).slice(0, 60)) ? firstOf(name) : l)).join('\n');
+  const rowOf = (t) => audit.split('\n').find((l) => l.startsWith(t)) || '\u0000';
+  const PLANTS = [
+    ...[qName, mName, kName, iName].map((n) => ['digest: ' + n.slice(0, 40), audit, flip(hist, n), icNow, chist, claude]), ['digest: CLAUDE', audit, hist, icNow, flip(chist, cName), claude],
+    ['Q85 unchanged', back(audit, kName), hist, icNow, chist, claude], ['word unchanged', back(audit, mName), hist, icNow, chist, claude], ['checks unchanged', audit, hist, back(icNow, iName), chist, claude],
+    ['Q85 note', audit.replace(' ' + NOTE, ''), hist, icNow, chist, claude], ['word note', audit.split('\n').map((l) => l.replace(' ' + WORD[0], '').replace(' ' + WORD[1], '')).join('\n'), hist, icNow, chist, claude],
+    ['named', audit.replace(NAMED, ''), hist, icNow, chist, claude], ['CLAUDE change not named', audit.replace(CLAUDE_NAMED, ''), hist, icNow, chist, claude],
+    ...NEW_ROWS.map((t) => ['new row: ' + t.slice(5, 45), audit.replace(rowOf(t) + '\n', ''), hist, icNow, chist, claude]),
+    ['section 11 has no Q156 line in the form', audit.replace(ANSWER, '- Q156. Answered in pass OJ (Mikey: "No to the Fable read"'), hist, icNow, chist, claude],
+    ['CLAUDE part2 line', audit, hist, icNow, chist, { ...claude, part2: claude.part2.split('\n').map((l) => (l.startsWith(RULES_OPEN) ? inside(chist, cName) : l)).join('\n') }],
+    ['CLAUDE manual line', audit, hist, icNow, chist, { ...claude, manual: claude.manual.replace(MANUAL_LINE, '') }],
+  ];
+  const plants = PLANTS.map(([want, a, h, ic, ch, cl]) => { const f = judge(a, h, ic, ch, cl); return f.some((x) => x.startsWith(want)) ? '' : `${want}: ${f.join(' | ') || 'no fault'}`; });
+  ok("docs/RULES-AUDIT-HISTORY.md keeps pass OJ's four blocks: Q156 answered, in full as it was asked (digest 22517652) and in one line in section 11; the 8 rows and lines changed at Mikey's answer to Q156 or his choice of December 14, 2026 as pass OI left them (digest 27520174), each carrying the note of each word it was changed at; the 9 lines corrected under his answer to Q85 as pass OI left them (digest 1abb08ed), each carrying its note once, the Q85 row naming them; and INDEPENDENT-CHECKS' How items 2 and 11 (digest e4ed4c2f), each with its notes; each changed line found once by its first 60 characters, in file order; part two's line Rules audit as pass OI left it in docs/CLAUDE-HISTORY.md (digest 17adce4d), the old line in no CLAUDE file, the new one saying both words and CLAUDE.md's added line on the Fable reader there once, section 9's row on CLAUDE.md lines naming the change; section 5's row reading pass OJ's lessons and section 9's row on the December 14 choice, each once (a letter edited in each block, a row of each block put back, its notes, the naming, each new row and CLAUDE.md's line taken out, the old CLAUDE line put back and Q156's answer changed, planted, caught)",
     live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live: live.slice(0, 6), plants: plants.filter(Boolean) })); }
 // No test or tool loads a package from a machine's own folder (pass OG): four browser tests required Playwright or sharp from
 // /home/claude/.npm-global, where the old chats kept npm's global folder, so check.sh's first full run in a thread failed five steps

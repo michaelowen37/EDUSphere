@@ -3067,7 +3067,9 @@ const OK1_INK = OH1_INK; const OK1_RIM = OH1_RIM;
 const OK1_BLOCK = { block: '#D9A066', redblock: '#D9534F', blueblock: '#4A7FC1' };
 const OK1_LABEL = { can: '#4C9A5B', redcan: '#D9534F', bluecan: '#4A7FC1' };
 // The two presents' wrapping, by color only, whatever is inside (a heavy present and a light one look just alike).
-const OK1_WRAP = { redpresenta: '#D9534F', redpresentb: '#D9534F', bluepresenta: '#4A7FC1', bluepresentb: '#4A7FC1' };
+// Keyed by the present's look (ok1Look in logic.mjs), never by its token, so the heavy and the light present of one color have one
+// drawing and cannot come apart (round two's Fable read, S2).
+const OK1_WRAP = { redpresent: '#D9534F', bluepresent: '#4A7FC1' };
 // The sponge's small uneven holes: where each sits and its two radii.
 const OK1_HOLES = [[22, 66, 2.6, 1.6], [34, 80, 1.8, 1.3], [47, 65, 2.9, 1.9], [60, 81, 2.3, 1.5], [72, 67, 1.8, 2.5], [81, 82, 2.2, 1.4], [27, 84, 1.5, 1.1], [57, 72, 1.4, 1.9], [39, 71, 1.6, 1.1], [83, 62, 1.3, 1.6]];
 function ok1ThingArt(t, e) {
@@ -3092,7 +3094,7 @@ function ok1ThingArt(t, e) {
   // The bucket's handle and the sand heaped in it are outlined in the theme's own line, so its top edge reads on a dark tile too (the tile edges check, pass OK).
   if (t === 'sand') return <g><path d="M14 34 Q50 4 86 34" fill="none" stroke={e} strokeWidth="3.4" strokeLinecap="round" /><path d="M16 40 Q50 20 84 40 Z" fill="#E2B864" stroke={e} strokeWidth="1.8" /><path d="M14 40 L86 40 L76 90 L24 90 Z" fill="#C9573E" {...line} /><ellipse cx="50" cy="40" rx="36" ry="5" fill="none" stroke={e} strokeWidth="1.8" />{[[34, 34], [44, 30], [56, 31], [66, 35], [40, 37], [60, 37]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="1.1" fill="#A87A2A" />)}</g>;
   // A present: a box wrapped in its color, its lid, a gold ribbon each way and a bow, the same whatever is inside.
-  if (OK1_WRAP[t]) return <g><path d="M50 32 C40 16 26 20 32 30 C36 35 45 34 50 32 Z M50 32 C60 16 74 20 68 30 C64 35 55 34 50 32 Z" fill="#F4C430" {...line} /><rect x="16" y="42" width="68" height="48" fill={OK1_WRAP[t]} {...line} /><rect x="12" y="32" width="76" height="12" rx="2" fill={OK1_WRAP[t]} {...line} /><rect x="45" y="32" width="10" height="58" fill="#F4C430" stroke={e} strokeWidth="1.4" /><rect x="16" y="61" width="68" height="9" fill="#F4C430" stroke={e} strokeWidth="1.4" /></g>;
+  if (OK1_WRAP[ok1Look(t)]) return <g><path d="M50 32 C40 16 26 20 32 30 C36 35 45 34 50 32 Z M50 32 C60 16 74 20 68 30 C64 35 55 34 50 32 Z" fill="#F4C430" {...line} /><rect x="16" y="42" width="68" height="48" fill={OK1_WRAP[ok1Look(t)]} {...line} /><rect x="12" y="32" width="76" height="12" rx="2" fill={OK1_WRAP[ok1Look(t)]} {...line} /><rect x="45" y="32" width="10" height="58" fill="#F4C430" stroke={e} strokeWidth="1.4" /><rect x="16" y="61" width="68" height="9" fill="#F4C430" stroke={e} strokeWidth="1.4" /></g>;
   return <circle cx="50" cy="50" r="30" fill="#9A9A94" />;
 }
 // One thing, or two or three side by side, each at its real size's step (weigh:rock on a tile; { kind: 'weigh', show: ['bigrock',

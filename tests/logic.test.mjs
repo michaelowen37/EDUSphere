@@ -2644,7 +2644,7 @@ const ok1tShapes = (l) => { const out = []; const rot = /rotate\((-?[\d.]+) ([\d
   return (x, y) => { const [u, v] = R(x, y); return out.some((f) => f(u, v)); }; };
 const ok1tAreaOfLine = (l) => { const inside = ok1tShapes(l); let n = 0; for (let y = 0.25; y < 100; y += 0.5) for (let x = 0.25; x < 100; x += 0.5) if (inside(x, y)) n += 1; return n / 4; };
 const ok1tDrawnOf = (UI, stepOf = L.ok1Step) => { const a = UI.indexOf('function ok1ThingArt('); const b = UI.indexOf('\n}\n', a); const art = a > 0 && b > a ? UI.slice(a, b) : '';
-  const lineOf = (t) => art.split('\n').find((l) => l.includes(`t === '${t}'`) || (/block$/.test(t) && l.includes('OK1_BLOCK[t]')) || (/can$/.test(t) && l.includes('OK1_LABEL[t]')) || (ok1tPresent(t) && l.includes('OK1_WRAP[t]')));
+  const lineOf = (t) => art.split('\n').find((l) => l.includes(`t === '${t}'`) || (/block$/.test(t) && l.includes('OK1_BLOCK[t]')) || (/can$/.test(t) && l.includes('OK1_LABEL[t]')) || (ok1tPresent(t) && l.includes('OK1_WRAP[ok1Look(t)]')));
   const memo = new Map(); return (t) => { if (!memo.has(t)) { const l = lineOf(t); memo.set(t, l ? ok1tAreaOfLine(l) * stepOf(t) ** 2 : NaN); } return memo.get(t); }; };
 // Two drawings a child sees as two sizes: the bigger one's filled area a quarter more or over (the pairs whose sizes differ are drawn a
 // half more or over apart; two drawings within a quarter, as the feather and the crayon, are alike, a guess).
@@ -2676,6 +2676,9 @@ const ok1tYesNo4 = (q) => { const on = ok1tOn(q); if (!on || q.story) return nul
   const g = OK1T_GRAMS; const yes = sm ? g[s] === g[o] : cm[2] === 'heavier' ? g[s] > g[o] : g[s] < g[o]; return yes ? 'Yes' : 'No'; };
 const ok1tDown4 = (q) => { const st = /^We put the ([a-z ]+) and the ([a-z ]+) on the balance\.$/.exec(q.story || ''); const m = /^Which one will go (down|up)\?$/.exec(q.prompt || ''); const ts = ok1tTwo(q);
   if (!st || !m || !ts || q.visual) return null; const a = ok1tOf(st[1], ts); const b = ok1tOf(st[2], ts); if (!a || !b || !ok1tSame([a, b], ts)) return null;
+  // A present asked with no balance drawn has no answer a child can see (round two's Fable read, S1): its weight is told by the
+  // balance alone, so the working out reads no hidden token and answers nothing, and derive fails on such a question.
+  if (ok1tPresent(a) || ok1tPresent(b)) return null;
   const down = ok1tDown(a, b); if (!down) return null; return `weigh:${m[1] === 'down' ? down : down === a ? b : a}`; };
 // What a told sentence says the balance does: the thing it says is heavier goes down, and two it says weigh the same stay level. A
 // sentence this test's grams say is false gives null, as an unread one does.
@@ -26220,7 +26223,7 @@ const ok1tLesson = async (cfg) => {
     for (const t of tt) if (!/\bgrown-up\b[^.]*\bright beside\b/.test(t)) out.push(`no grown-up right beside: ${t.slice(0, 40)}`);
     // A sentence that lifts, carries, picks up, holds up or raises a heavy thing, named or as "it" or "them" after a sentence that names one
     // (round one's Fable read, S5), with no grown-up or teacher in it.
-    const LIFTS = /(?<!\bto )\b(?:lift(?:s|ed|ing)?|carr(?:y|ies|ied|ying)|pick(?:s|ed|ing)? (?:(?:it|them|\w+) )?up|hold(?:s|ing)? (?:(?:it|them) )?up|rais(?:e|es|ed|ing))\b/i;
+    const LIFTS = /(?<!\b(?:hard|easy) to )\b(?:lift(?:s|ed|ing)?|carr(?:y|ies|ied|ying)|pick(?:s|ed|ing)? (?:(?:it|them|\w+) )?up|hold(?:s|ing)? (?:(?:it|them) )?up|rais(?:e|es|ed|ing))\b/i;
     const heavyIn = (t) => HEAVY_NAMES.some((nm) => new RegExp(`\\b${nm}\\b`, 'i').test(t));
     for (const text of [...ls, ...ps, ...tt]) { let lastHeavy = false; for (const t of sentencesOf(text)) { const names = heavyIn(t); const pron = /\b(?:it|them)\b/i.test(t);
       if (LIFTS.test(t) && (names || (pron && lastHeavy)) && !/\b(?:grown-up|teacher)\b/i.test(t) && !/\btoo heavy to lift\b/i.test(t)) out.push(`a heavy thing lifted with no grown-up: ${t.slice(0, 50)}`);
@@ -26233,6 +26236,8 @@ const ok1tLesson = async (cfg) => {
     && safeRead(['Roll a marble down the ramp.'], [], [], []).length > 0 && safeRead([], [], [], ['Which one can you lift?']).length > 0 && safeRead([`A bag of books is heavy, too heavy to lift all by yourself.`], [], [], []).length === 0
     // L15b and L15c: a heavy thing lifted as "it" after a sentence naming it, and carried, each alone.
     && safeRead([`But the ${heavyOne} is heavy. Lift it up high, all by yourself!`], [], [], []).length > 0 && safeRead([`Carry the ${heavyOne} all by yourself!`], [], [], []).length > 0
+    // Round two's Fable read, S5: a dare built on "to lift" or "to carry" is read as a lift; only "hard to" and "easy to" are excused.
+    && safeRead([`Try to lift the ${heavyOne} all by yourself!`], [], [], []).length > 0 && safeRead([`It is fun to carry the ${heavyOne} all by yourself!`], [], [], []).length > 0
     && safeRead(['The feather is light. Hold it up high with one hand.'], [], [], []).length === 0;
   // 9. Every picture drawn and named, at every place, at one size for a question.
   const shows = [...script.flatMap((s) => (s.show ? [s.show] : [])), mod.lesson.example, ...BANKS.flatMap((g) => q2000[g].slice(0, 400).map((q) => q.visual).filter(Boolean))];
@@ -26247,7 +26252,7 @@ const ok1tLesson = async (cfg) => {
   // enough (hang) that the tallest thing at its step stays two units or more under the beam's end. Each drawing's floor is read too: the
   // lowest filled point of every drawing on its floor line, give or take four units.
   const hangOf = (src) => +((/const hang = (\d+(?:\.\d+)?);/.exec(OK1_UI(src)) || [])[1]);
-  const tallest = Math.max(...Object.keys(G).map((t) => { const a = UI.indexOf('function ok1ThingArt('); const l = UI.slice(a, UI.indexOf('\n}\n', a)).split('\n').find((x) => x.includes(`t === '${t}'`) || (/block$/.test(t) && x.includes('OK1_BLOCK[t]')) || (/can$/.test(t) && x.includes('OK1_LABEL[t]')) || (ok1tPresent(t) && x.includes('OK1_WRAP[t]')));
+  const tallest = Math.max(...Object.keys(G).map((t) => { const a = UI.indexOf('function ok1ThingArt('); const l = UI.slice(a, UI.indexOf('\n}\n', a)).split('\n').find((x) => x.includes(`t === '${t}'`) || (/block$/.test(t) && x.includes('OK1_BLOCK[t]')) || (/can$/.test(t) && x.includes('OK1_LABEL[t]')) || (ok1tPresent(t) && x.includes('OK1_WRAP[ok1Look(t)]')));
     const inside = ok1tShapes(l || ''); let top = 100; let bottom = 0; for (let y = 0.25; y < 100; y += 0.5) for (let x = 0.25; x < 100; x += 0.5) if (inside(x, y)) { top = Math.min(top, y); bottom = Math.max(bottom, y); }
     if (Math.abs(bottom - 90) > 4) bad.floor = [...(bad.floor || []), `the ${ok1tSay(t)} stands at ${bottom}`]; return 0.44 * L.ok1Step(t) * (90 - top); }));
   bad.floor = bad.floor || []; const seated = (src) => hangOf(src) >= tallest + 2;

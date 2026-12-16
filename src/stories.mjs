@@ -9333,6 +9333,32 @@ STORIES['heavy-and-light'] = {
     '[slowly, warmly] Heavy is hard to lift, and light is easy to lift.',
   ],
 };
+STORIES['which-is-heavier'] = {
+  about: 'a new balance, a big fluffy elephant that a boy calls the heaviest toy in the world, and a little rock from the garden',
+  more: [{ serial: 'S4438', after: 2, alt: 'The mom holding out a gray rock no bigger than her fist, the boy laughing and pointing at it, the big toy elephant still in its pan, down' }, { serial: 'S4439', after: 3, alt: 'The balance tipped the other way, the small gray rock in the pan that is down and the big toy elephant in the pan that is up, the boy staring with his mouth open, his mom smiling' }, { serial: 'S4440', after: 5, alt: 'The boy holding the gray rock low in both hands, his arms pulled straight down, the big toy elephant on the rug beside him, both pans of the balance with nothing in them and level, his mom beside him' }, { serial: 'S4441', after: 6, alt: 'The small gray rock in one pan, down, and the big toy elephant in the other pan, up high, the boy clapping and his mom smiling beside him' }],
+  title: 'Who can lift an elephant?', art: 'S4437', cast: [],
+  alt: 'A small boy sitting his big fluffy toy elephant in one pan of a balance on a rug, that pan down and the other pan up with nothing in it, his mom sitting beside him',
+  words: [
+    'Conrad had a new balance, with a wide blue pan on each side. He sat his big fluffy elephant in one pan, and down it went, bump.',
+    'He is the heaviest toy in the world! said Conrad. Nothing can lift him!',
+    'Mom held out a gray rock from the garden, no bigger than her fist. Could this lift him? she asked. Conrad laughed and shook his head at such a little rock. It is much too small! he said.',
+    'He set the rock in the empty pan anyway. Clunk! The side with the rock went down, and up, up, up went the elephant.',
+    'Conrad stared at the two pans. But my elephant is so much bigger! he said. So he lifted them himself, first the elephant and then the rock.',
+    'The elephant came up with one hand. The rock took two, and it pulled his arms right down. The rock is heavier! said Conrad. It is small, but it weighs more, and my big elephant weighs less!',
+    'He put them back in their pans to see it again. Down went the little rock, and the elephant rode up high.',
+    'The bigger thing is not always the heavier one.',
+  ],
+  audio: [
+    '[warmly] Conrad had a new balance, with a wide blue pan on each side. [playful] He sat his big fluffy elephant in one pan, and down it went, bump.',
+    '[in a bright, bouncy voice, proudly] He is the heaviest toy in the world! said Conrad. Nothing can lift him!',
+    '[calmly] Mom held out a gray rock from the garden, no bigger than her fist. [in a soft, smiling voice, curious] Could this lift him? she asked. [calmly] Conrad laughed and shook his head at such a little rock. [in a bright, bouncy voice, laughing] It is much too small! he said.',
+    '[calmly] He set the rock in the empty pan anyway. [surprised] Clunk! [slowly] The side with the rock went down, and up, up, up went the elephant.',
+    '[pause] [calmly] Conrad stared at the two pans. [in a bright, bouncy voice, puzzled] But my elephant is so much bigger! he said. [thoughtful] So he lifted them himself, first the elephant and then the rock.',
+    '[calmly] The elephant came up with one hand. [slowly] The rock took two, and it pulled his arms right down. [in a bright, bouncy voice, delighted] The rock is heavier! said Conrad. It is small, but it weighs more, and my big elephant weighs less!',
+    '[cheerful] He put them back in their pans to see it again. [slowly] Down went the little rock, and the elephant rode up high.',
+    '[slowly, warmly] The bigger thing is not always the heavier one.',
+  ],
+};
 // End of pass OK (writer W).
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for

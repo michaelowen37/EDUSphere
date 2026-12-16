@@ -57577,8 +57577,8 @@ export const WONDER = [
   // People, each as docs/CHARACTERS.md gives them: the scientist's dad; the artist's mom; the grandparent's grandmother; the
   // skeptic's dad.
   // Round one's fixes (fix writer FW). In plain terms: the skeptic had said that light is hard to throw, which is untrue of the
-  // lesson's own beach ball and of his own socks, so he throws a feather now and finds that the air stops very light things, and
-  // his socks are light too, never heavy; the grandmother's psalm keeps its five words and loses the child's taking it for the
+  // lesson's own beach ball and of his own socks, so he throws a feather now and finds that very light things are hard to throw
+  // (round two's Opus read made his line say so, C2, a three-year-old not knowing what the air does), and his socks are light too, never heavy; the grandmother's psalm keeps its five words and loses the child's taking it for the
   // gate's rock, which the cup that never gets full had told already; the grandparent's short voice names nobody a three-year-old
   // has not heard of; the scientist's short voice says why one feather left the balance level, too light to show, since the lesson
   // beside it says level means the same weight; the skeptic's hanger hangs from a broom handle across two chairs, where its hook swings freely, and

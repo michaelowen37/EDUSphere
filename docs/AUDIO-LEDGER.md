@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-15 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 16777 clips, 2,367,334 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 325 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-15 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 16777 clips, 2,367,334 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 327 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -3133,6 +3133,28 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4427-6: [calmly] Then they tried the other way. [slowly] Dad filled the wide cup to the top. Oakley poured it into the tall one, until water spilled over.
 - S4427-7: [in a clear, quick voice, delighted] It spilled over! said Oakley. The wide cup holds more! [warmly] Then Dad filled it and drank his lake.
 - S4427-8: [slowly, warmly] A taller cup does not always hold more, so pour one into the other to find out.
+
+### Stay, painting, stay! (S4432, heavy-and-light)
+
+- S4432-1: [warmly] Katya laid her new painting on the grass to dry, and Dad watched from the back step. [surprised] Whoosh! The wind slid it away.
+- S4432-2: [in a small, sure voice, firmly] Stay here! said Katya, [calmly] and she put a leaf on top. [surprised] The wind blew again, and off went the leaf and the painting too.
+- S4432-3: [calmly] Next she tried a feather from the grass. [surprised] Whoosh! Away it flew. [in a small, sure voice, thoughtful] They are so easy to lift that the wind can lift them! said Katya. They are light!
+- S4432-4: [pause] [thoughtful] So she looked for something the wind could not lift. [calmly] By the fence sat a big gray rock. [slowly] Katya put her arms around it and pulled hard, but it did not come up at all.
+- S4432-5: [in a small, sure voice, delighted] It is so hard to lift! she said. It is heavy, and that is what I need! Dad, will you help me?
+- S4432-6: [calmly] Dad carried the rock over with both arms and set it on a corner of the painting. [slowly] Whoosh! went the wind. [cheerful] The painting did not move.
+- S4432-7: [in a small, sure voice, proudly] The leaf was light, and the rock is heavy! said Katya. [warmly] Then she sat by her painting and waited for it to dry.
+- S4432-8: [slowly, warmly] Heavy is hard to lift, and light is easy to lift.
+
+### Who can lift an elephant? (S4437, which-is-heavier)
+
+- S4437-1: [warmly] Conrad had a new balance, with a wide blue pan on each side. [playful] He sat his big fluffy elephant in one pan, and down it went, bump.
+- S4437-2: [in a bright, bouncy voice, proudly] He is the heaviest toy in the world! said Conrad. Nothing can lift him!
+- S4437-3: [calmly] Mom held out a gray rock from the garden, no bigger than her fist. [in a soft, smiling voice, curious] Could this lift him? she asked. [calmly] Conrad laughed and shook his head at such a little rock. [in a bright, bouncy voice, laughing] It is much too small! he said.
+- S4437-4: [calmly] He set the rock in the empty pan anyway. [surprised] Clunk! [slowly] The side with the rock went down, and up, up, up went the elephant.
+- S4437-5: [pause] [calmly] Conrad stared at the two pans. [in a bright, bouncy voice, puzzled] But my elephant is so much bigger! he said. [thoughtful] So he lifted them himself, first the elephant and then the rock.
+- S4437-6: [calmly] The elephant came up with one hand. [slowly] The rock took two, and it pulled his arms right down. [in a bright, bouncy voice, delighted] The rock is heavier! said Conrad. It is small, but it weighs more, and my big elephant weighs less!
+- S4437-7: [cheerful] He put them back in their pans to see it again. [slowly] Down went the little rock, and the elephant rode up high.
+- S4437-8: [slowly, warmly] The bigger thing is not always the heavier one.
 
 ### The glitter (S1226, washing-hands)
 

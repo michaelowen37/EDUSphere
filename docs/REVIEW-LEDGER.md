@@ -2,7 +2,7 @@
 
 Generated 2026-12-15 by tools/review-ledger.mjs. What Mikey wants from the review is in docs/FABLE-REVIEW.md; this file is the work list, in order. To mark an item reviewed, add its key to "reviewed" in docs/review-status.json with the pass that did it (keys look like module:saving-investing-and-risk, course-story:econ-9, game:dots-kite, wonder:w-grown-the-rumor), then run the tool again.
 
-Reviewed to the full standard so far: 285 of 1654 items; first pass only (accuracy, punctuation, audio tags): 0 (788 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 462 Wonder questions). Colons today: 2150 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
+Reviewed to the full standard so far: 285 of 1656 items; first pass only (accuracy, punctuation, audio tags): 0 (788 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 464 Wonder questions). Colons today: 2150 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
 
 ## 1. Every module, in review order (pre-K first, then up through college)
 
@@ -1654,6 +1654,8 @@ Reviewed to the full standard so far: 285 of 1654 items; first pass only (accura
 |  | `w-early-copied-it-wrong` | You copy a pattern. Red, blue, red, blue. Yours comes out red, red, blue, blue. Is it a mistake, or a new pattern? |
 |  | `w-early-my-cup-is-empty` | You drink all your milk. Now your cup is empty. Is an empty cup a sad thing? |
 |  | `w-early-never-gets-full` | A little cup gets full fast. A big bucket holds more. Is there anything that never gets full? |
+|  | `w-early-is-heavy-good` | Heavy things are hard to lift. Is it good that some things are heavy? |
+|  | `w-early-does-everything-weigh` | A rock weighs a lot. A feather weighs a little. Does everything weigh something? |
 |  | `w-growing-left-it-at-home` | You finished your homework and then left it at home. What would help next time? |
 |  | `w-growing-blamed-the-wrong-friend` | You blamed a friend for something, and then found out they did not do it. What now? |
 |  | `w-growing-one-small-lie` | You told a small lie to stay out of trouble, and now you have to keep remembering it. Was it worth it? |

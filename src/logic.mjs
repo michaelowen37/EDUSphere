@@ -57269,6 +57269,28 @@ export const WONDER = [
     closing: 'What is something heavy at your home that stays in its place?',
   },
   {
+    id: 'w-early-does-everything-weigh',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'A rock weighs a lot. A feather weighs a little. Does everything weigh something?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I weighed one feather. The balance stayed level! A bag of feathers pushed it down. Technically, tiny weights add up.' },
+      { voice: 'An artist says', says: 'My hand\'s shadow lay on Mom\'s balance. That side never went down! I think a shadow has a shape and no weight.' },
+      { voice: 'A grandparent of faith says', says: 'I whispered my prayer into my hands. They felt no heavier! Grandmother smiled. I believe a prayer is light so it can rise.' },
+      { voice: 'A skeptic says', says: 'Dad hung two paper plates from a hanger. Level! He cut a hole in one. It went up! I think holes weigh nothing.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad kept a balance on his desk, with two small pans, and he let me weigh things on it while he sat beside me. One day I found a white feather on the path, and I wanted to know what it weighed. I laid it in one pan, and I left the other pan empty. Nothing happened that I could see. The two pans stayed level, as if I had put nothing in at all. I told my dad that a feather weighs nothing. He asked me if I was sure, or if the feather was only too light for our balance to show. I did not know how to tell those two things apart. Then I had an idea. If one feather weighed nothing, a great many feathers would weigh nothing too. My dad had an old pillow with a split in its side, and it was stuffed with feathers. He filled a paper bag with them, and he set it in one pan. In the other pan we put an empty paper bag, to be fair to both sides. The pan with the feathers went down. It did not go far, but it went down every time we tried. Technically, each feather was pulling its pan down by a tiny bit, and my eyes could not see so small a pull. A great many tiny pulls made one that I could see. So I had been wrong about the first feather. It did weigh something, and it had only been too little for me to notice.' },
+      { voice: 'An artist', says: 'One morning the sun came in low through our kitchen window, and my mom\'s balance was sitting on the table in the light. She used it to weigh flour. Both of its pans were empty, and they hung level. I held my hand up in the sunshine, and the shadow of my hand fell right into one pan. It looked as if a dark gray hand were lying there. I waited for that side to go down. It did not go down at all. I spread my fingers to make the shadow wider, and still nothing moved. I called my mom, and she tried it with her hand, which is much bigger than mine. Her shadow filled the whole pan, and the pan stayed where it was. I could see my shadow as plainly as I could see a spoon. I could tell its shape, and I could count its fingers. But the balance could not feel it at all. I think that some things are there for our eyes and for nothing else. A shadow has a shape and a size, and it has no weight that I could find. After that, I tried to weigh a patch of sunshine, and the balance did not feel that either.' },
+      { voice: 'A grandparent of faith', says: 'At bedtime my grandmother knelt beside my bed with me, and we each said a prayer. Hers was long, and mine was short. One night I asked her where the prayers went when we had said them. She told me that they rise. I wanted to know how a thing made of words could go up through a ceiling. So the next night I cupped my two hands together, and I whispered my prayer down into them. I held very still, and I waited to feel it. My hands did not get any heavier. I opened them slowly, and there was nothing to see. I told my grandmother that my prayer weighed nothing at all. She smiled, and she said that she was glad of it. A stone stays where you drop it, she told me, and a feather only floats a little way. A prayer weighs less than either one, and so it can go as far as it needs to. I do not know how far that is. But I believe a prayer is light so that it can rise. I said mine into my hands for a long time after that, to give it a good start.' },
+      { voice: 'A skeptic', says: 'I had a sock with a hole in the toe, and I started to wonder about the hole. A sock weighs something, and I could feel that in my hand. Did the hole weigh something too? I could not pick the hole up to find out. So my dad and I made a test. He hung a coat hanger on a doorknob, and he clipped a paper plate to each end of it. The two plates were just the same, and the hanger hung level. Then my dad cut a big round hole out of the middle of one plate with his scissors, and he clipped that plate back on. Its end of the hanger went up, and the other end went down. For a moment I thought that a hole must weigh less than nothing! My dad did not say a word, and he let me think. Then I saw the round piece he had cut out, lying on the floor. My dad clipped it on beside the plate it had come from. The hanger hung level again. So the hole had not pulled anything up. The paper had taken its weight away when it left. I think a hole weighs nothing, since a hole is only the place where something is missing. But I am not all the way sure that a hole is a thing. Can there be a hole with no sock around it? I am still thinking about that one.' },
+    ],
+    closing: 'What would you like to weigh on a balance?',
+  },
+  {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',
     stage: 'growing',

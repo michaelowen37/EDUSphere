@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-16 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 16918 clips, 2,381,162 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 327 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-16 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 16918 clips, 2,381,163 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 327 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 12359 | 1,365,421 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 12359 | 1,365,422 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 12612 | 1,397,074 |
+| Pre-K to grade 2 | 12612 | 1,397,075 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -3136,8 +3136,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### Stay, painting, stay! (S4432, heavy-and-light)
 
-- S4432-1: [warmly] Katya laid her painting on the grass to dry, and Dad watched from the back step. [surprised] Whoosh! The wind slid it away.
-- S4432-2: [calmly] Katya ran and got it. [in a small, sure voice, firmly] Stay here! she said, [calmly] and she put a leaf on top. [surprised] The wind blew again, and off went the leaf and the painting too.
+- S4432-1: [warmly] Katya laid her painting on the grass to dry, and Dad watched from the back step. [surprised] Whoosh! The wind slid it away, [calmly] and Katya got it back.
+- S4432-2: [in a small, sure voice, firmly] Stay here! she said, [calmly] and she put a leaf on top. [surprised] The wind blew again, and off went the leaf and the painting too.
 - S4432-3: [calmly] Next she tried a feather from the grass. [surprised] Whoosh! Away it flew. [in a small, sure voice, thoughtful] They are so easy to lift that the wind can lift them! said Katya. They are light!
 - S4432-4: [pause] [thoughtful] So she looked for something the wind could not lift. [calmly] By the fence sat a big gray rock. Dad came and stood right beside her. [slowly] Katya put her arms around the rock and pulled hard, but it did not come up.
 - S4432-5: [in a small, sure voice, delighted] It is so hard to lift! she said. It is heavy, and that is what I need! Dad, will you help me?

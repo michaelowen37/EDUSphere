@@ -9288,6 +9288,52 @@ STORIES['holds-more'] = {
   ],
 };
 // End of pass OJ (writer W).
+// Pass OK (writer W): the short stories of the two pre-K lessons on weight (heavy and light at pre-K 3; which of two things is
+// heavier, found with a balance, at pre-K 4). In plain terms: each is a small story a child hears as the reward of a passed round,
+// and each carries its lesson's idea, so a child who heard it would answer the lesson's questions right. Stay, painting, stay!
+// (heavy-and-light): the wind slides a girl's painting across the grass; a leaf and a feather she puts on it blow away, and she
+// says why herself, that they are so easy to lift that the wind can lift them; so she looks for something the wind cannot lift,
+// pulls at a big rock that will not come up, and knows by that very thing that it is heavy and the one she needs. Her dad carries
+// it, since a grown-up helps with anything heavy, and the painting stays. Who can lift an elephant? (which-is-heavier): a boy sits
+// his big fluffy toy elephant in one pan of a balance, calls him the heaviest toy in the world and laughs at a little rock his mom
+// holds out; the rock's side goes down and the elephant's goes up, and he lifts the two himself to feel it. The balance and the lift
+// decide, never a look at the sizes. Weight cannot be painted, so each picture shows it by what a body or the balance does (arms
+// pulled straight, a rock that does not come up, a pan down and a pan up), and no row asks a painting for a number. Every heavy
+// thing is truly heavy and every light thing truly light: a leaf and a feather blow off a sheet of paper and a rock as big as a
+// loaf of bread holds it; a rock the size of a grown-up's fist weighs more than a big stuffed toy. Safety: the girl never lifts the
+// big rock, her dad sets it down with her feet well back, and the yard has no water, road or height; the boy's rock is far too big
+// to go in a mouth, he lifts it with two hands over a rug with his mom beside him, and the balance is a toy on the floor with no
+// child on it. Each child is a one-off of their story alone (Katya and Conrad, names no early-years story or lesson uses), and no
+// core cast appears. Neither story is a picnic (Very first steps' two long stories are) or a request to fetch the bigger of two
+// things (A lake for Dad, the lesson before), and the girl's call for help is not the story's turn, as it is in The heavy watering
+// can: her turn is that hard to lift is how she knows the rock is heavy. No story says left or right.
+STORIES['heavy-and-light'] = {
+  about: 'a painting that will not stay on the grass in the wind, a leaf and a feather that blow away, and a big rock that a girl cannot lift',
+  more: [{ serial: 'S4433', after: 1, alt: 'The girl setting a leaf on her painting on the grass, a corner of the painting lifting in the wind, her dad watching from the back step' }, { serial: 'S4434', after: 3, alt: 'The girl with both arms around a big gray rock by the fence, pulling up as hard as she can, the rock not lifted, her dad getting up from the back step' }, { serial: 'S4435', after: 5, alt: 'The dad setting the big gray rock on a corner of the painting with both hands, the girl watching beside him with her hands on her knees' }, { serial: 'S4436', after: 6, alt: 'The girl sitting on the grass beside her painting with a big smile, the big gray rock on its corner and a leaf blowing past, her dad smiling beside her' }],
+  title: 'Stay, painting, stay!', art: 'S4432', cast: [],
+  alt: 'A small girl laying her painting of a big yellow sun on the grass in a backyard, her dad watching from the back step',
+  words: [
+    'Katya laid her new painting on the grass to dry, and Dad watched from the back step. Whoosh! The wind slid it away.',
+    'Stay here! said Katya, and she put a leaf on top. The wind blew again, and off went the leaf and the painting too.',
+    'Next she tried a feather from the grass. Whoosh! Away it flew. They are so easy to lift that the wind can lift them! said Katya. They are light!',
+    'So she looked for something the wind could not lift. By the fence sat a big gray rock. Katya put her arms around it and pulled hard, but it did not come up at all.',
+    'It is so hard to lift! she said. It is heavy, and that is what I need! Dad, will you help me?',
+    'Dad carried the rock over with both arms and set it on a corner of the painting. Whoosh! went the wind. The painting did not move.',
+    'The leaf was light, and the rock is heavy! said Katya. Then she sat by her painting and waited for it to dry.',
+    'Heavy is hard to lift, and light is easy to lift.',
+  ],
+  audio: [
+    '[warmly] Katya laid her new painting on the grass to dry, and Dad watched from the back step. [surprised] Whoosh! The wind slid it away.',
+    '[in a small, sure voice, firmly] Stay here! said Katya, [calmly] and she put a leaf on top. [surprised] The wind blew again, and off went the leaf and the painting too.',
+    '[calmly] Next she tried a feather from the grass. [surprised] Whoosh! Away it flew. [in a small, sure voice, thoughtful] They are so easy to lift that the wind can lift them! said Katya. They are light!',
+    '[pause] [thoughtful] So she looked for something the wind could not lift. [calmly] By the fence sat a big gray rock. [slowly] Katya put her arms around it and pulled hard, but it did not come up at all.',
+    '[in a small, sure voice, delighted] It is so hard to lift! she said. It is heavy, and that is what I need! Dad, will you help me?',
+    '[calmly] Dad carried the rock over with both arms and set it on a corner of the painting. [slowly] Whoosh! went the wind. [cheerful] The painting did not move.',
+    '[in a small, sure voice, proudly] The leaf was light, and the rock is heavy! said Katya. [warmly] Then she sat by her painting and waited for it to dry.',
+    '[slowly, warmly] Heavy is hard to lift, and light is easy to lift.',
+  ],
+};
+// End of pass OK (writer W).
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

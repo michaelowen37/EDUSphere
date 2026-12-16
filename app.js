@@ -25737,7 +25737,7 @@ function PREK_MODULES() {
                     { say: 'Linus fills the jar to the top and pours it all into the bowl. The water spills over! The bowl cannot hold all of it, so the jar holds more, and the bowl holds less.', show: { kind: 'hold', pour: ['jar', 'bowl'] } },
                     { say: 'Now Bettina fills the bowl and pours it all into the jar. The jar is not full. It has room to spare, so the jar holds more than the bowl. Which holds less? The bowl!', show: { kind: 'hold', pour: ['bowl', 'jar'] } },
                     { say: 'Linus fills the tall glass and pours it all into the short, wide bowl. The water fills the bowl right to the top, and none spills. So the glass and the bowl hold the same amount! The glass is taller than the bowl, but it does not hold more. Taller does not always mean it holds more, so pour one into the other to find out!', show: { kind: 'hold', pour: ['glass', 'bowl'] } },
-                    { say: 'Here are a blue jar and an orange jar, both empty. Jars and cups come in many sizes, so we pour every time. We cannot tell which holds more just by looking.', show: { kind: 'hold', show: ['bluejara-empty', 'orangejara-empty'] } },
+                    { say: 'Here are a blue jar and an orange jar, both empty. Jars and cups come in many sizes, so we pour every time. We cannot always tell which holds more just by looking.', show: { kind: 'hold', show: ['bluejara-empty', 'orangejara-empty'] } },
                     { say: 'We fill the blue jar to the top and pour it all into the orange jar, and the water spills over. Which holds more? The blue jar!', show: { kind: 'hold', pour: ['bluejara', 'orangejara'] } },
                     { say: 'The vase is tall and thin, and the tub is short and wide. We fill the vase to the top and pour it all into the tub, and the tub is not full. Which holds more? The tub, the short one!', show: { kind: 'hold', pour: ['vase', 'tub'] } },
                     { say: 'We fill the pot to the top and pour it all into the bucket, and the bucket is not full. Which holds more? The bucket! This time, the taller one does hold more. Does the pot hold less than the bucket? Yes!', show: { kind: 'hold', pour: ['pot', 'bucket'] } },
@@ -91006,7 +91006,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-15 05:34 PM CST';
+const BUILD_STAMP = '2026-12-15 09:45 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,

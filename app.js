@@ -22877,7 +22877,7 @@ function PREK3_MODULES() {
                     'Try it with a grown-up right beside you. Lift a pillow, and say light. Then help your grown-up lift a bag of books, and say heavy. A grown-up helps lift anything heavy.'],
                 keyIdea: 'Heavy means hard to lift. Light means easy to lift.',
                 example: { kind: 'weigh', show: ['bigrock', 'feather'], caption: 'The big rock is heavy, and the feather is light.' },
-                pictures: [{ serial: 'P249', alt: 'Two small children in a sunny garden with their teacher, a girl with black hair tucked under a turquoise headwrap and deep brown skin in sunflower-yellow overalls holding up one white feather high in one hand, a boy with black hair cut in straight bangs and light tan skin in a sky-blue striped t-shirt watching beside her, his hands empty, and their teacher kneeling right beside them, a woman with black hair streaked with gray, pinned up in a neat bun, and light brown skin in a rust-red cardigan, the garden path holding nothing else, all three smiling', step: 0 }],
+                pictures: [{ serial: 'P249', alt: 'Two small children in a sunny garden with their teacher, a girl with black hair tucked under a turquoise headwrap and deep brown skin in sunflower-yellow overalls holding up one white feather high in one hand, a boy with curly sandy-blond hair and light tan skin in a pumpkin-orange t-shirt watching beside her, his hands empty, and their teacher kneeling right beside them, a woman with black hair streaked with gray, pinned up in a neat bun, and light brown skin in a rust-red cardigan, the garden path holding nothing else, all three smiling', step: 0 }],
                 script: [
                     { say: 'Fatou and Yasu are out in the garden, and their teacher is right beside them. Fatou picks up a feather. The feather is light! Light means it is easy to lift, so she holds it up high with one hand.', show: { kind: 'weigh', show: ['feather'] } },
                     { say: 'Then their teacher lifts a big rock, and it pulls her arms down. The big rock is heavy! Heavy means it is hard to lift, and a grown-up helps lift anything heavy.', show: { kind: 'weigh', show: ['bigrock'] } },
@@ -70390,7 +70390,7 @@ const WONDER = [
             { voice: 'A scientist says', says: 'Dad and I slid a leaf under his heaviest book. Days later, it was flat as paper! Technically, heavy things press down.' },
             { voice: 'An artist says', says: 'A leaf fell past our window, turning and turning. A rock would just drop. I think light things get to dance.' },
             { voice: 'A grandparent of faith says', says: 'Wind never moved the big rock by Grandmother\'s gate. We sat on it together! I believe it is good when some things stay.' },
-            { voice: 'A skeptic says', says: 'I threw a feather to Dad. It fell at my toes! My rolled-up socks flew. I think the air stops very light things.' },
+            { voice: 'A skeptic says', says: 'I threw a feather to Dad. It fell at my toes! My rolled-up socks flew. I think very light things are hard to throw.' },
         ],
         perspectives: [
             { voice: 'A scientist', says: 'One fall day, I found a red leaf in our yard, and I wanted to keep it. In a few days it had curled up at the edges, and it cracked when I touched it. I asked my dad how I could keep a leaf flat. He did not tell me. He asked me what I thought would hold it down. I put my toy car on a new leaf, and the edges curled up around the car. I put my shoe on the next one, and that was only a little better. Then my dad took down the heaviest book on his shelf. It was so heavy that I could not lift it, and he carried it to the table for me. We laid a fresh leaf between two sheets of paper, and he set the big book on top. Every day I asked to look, and every day he said, not yet. After a week and a few days more, he lifted the book, and I picked up my leaf. It was as flat as the paper, and it was dry, and it did not crack. Technically, the heavy book had pushed down on every part of the leaf at once, all day and all night, while the leaf dried. I had wished that the book were lighter, so that I could lift it myself. But a light book would not have done the job. We pressed nine more leaves that fall, and the heaviest book was always the best one.' },
@@ -70418,9 +70418,9 @@ const WONDER = [
             { voice: 'A scientist', says: 'My dad kept a balance on his desk, with two small pans, and he let me weigh things on it while he sat beside me. One day I found a white feather on the path, and I wanted to know what it weighed. I laid it in one pan, and I left the other pan empty. Nothing happened that I could see. The two pans stayed level, as if I had put nothing in at all. I told my dad that a feather weighs nothing. He asked me if I was sure, or if the feather was only too light for our balance to show. I did not know how to tell those two things apart. Then I had an idea. If one feather weighed nothing, a great many feathers would weigh nothing too. My dad had an old pillow with a split in its side, and it was stuffed with feathers. He filled a paper bag with them, and he set it in one pan. In the other pan we put an empty paper bag, to be fair to both sides. The pan with the feathers went down. It did not go far, but it went down every time we tried. Technically, each feather was pulling its pan down by a tiny bit, and my eyes could not see so small a pull. A great many tiny pulls made one that I could see. So I had been wrong about the first feather. It did weigh something, and it had only been too little for me to notice.' },
             { voice: 'An artist', says: 'One morning the sun came in low through our kitchen window, and my mom\'s balance was sitting on the table in the light. She used it to weigh flour. Both of its pans were empty, and they hung level. I held my hand up in the sunshine, and the shadow of my hand fell right into one pan. It looked as if a dark gray hand were lying there. I waited for that side to go down. It did not go down at all. I spread my fingers to make the shadow wider, and still nothing moved. I called my mom, and she tried it with her hand, which is much bigger than mine. Her shadow filled the whole pan, and the pan stayed where it was. I could see my shadow as plainly as I could see a spoon. I could tell its shape, and I could count its fingers. But the balance could not feel it at all. I think that some things are there for our eyes and for nothing else. A shadow has a shape and a size, and it has no weight that I could find. After that, I tried to weigh a patch of sunshine, and the balance did not feel that either.' },
             { voice: 'A grandparent of faith', says: 'At bedtime my grandmother knelt beside my bed with me, and we each said a prayer. Hers was long, and mine was short. One night I asked her where the prayers went when we had said them. She told me that they rise. I wanted to know how a thing made of words could go up through a ceiling. So the next night I cupped my two hands together, and I whispered my prayer down into them. I held very still, and I waited to feel it. My hands did not get any heavier. I opened them slowly, and there was nothing to see. I told my grandmother that my prayer weighed nothing at all. She smiled, and she said that she was glad of it. A stone stays where you drop it, she told me, and a feather only floats a little way. A prayer weighs less than either one, and so it can go as far as it needs to. I do not know how far that is. But I believe a prayer is light so that it can rise. I said mine into my hands for a long time after that, to give it a good start.' },
-            { voice: 'A skeptic', says: 'I had a sock with a hole in the toe, and I started to wonder about the hole. A sock weighs something, and I could feel that in my hand. Did the hole weigh something too? I could not pick the hole up to find out. So my dad and I made a test. He hung a coat hanger from the towel bar, where it could swing, and he clipped a paper plate to each end of it. The two plates were just the same, and the hanger hung level. Then my dad cut a big round hole out of the middle of one plate with his scissors, and he clipped that plate back on. Its end of the hanger went up, and the other end went down. For a moment I wondered where that plate\'s weight had gone. My dad did not say a word, and he let me think. Then I saw the round piece he had cut out, lying on the floor. My dad clipped it on beside the plate it had come from. The hanger hung level again. So the plate had only lost the paper that was cut away, and the paper had taken its weight along. I think a hole weighs nothing, since a hole is only the place where something is missing. But I am not all the way sure that a hole is a thing. Can there be a hole with no sock around it? I am still thinking about that one.' },
+            { voice: 'A skeptic', says: 'I had a sock with a hole in the toe, and I started to wonder about the hole. A sock weighs something, and I could feel that in my hand. Did the hole weigh something too? I could not pick the hole up to find out. So my dad and I made a test. He laid a broom across the backs of two chairs and hung a coat hanger from its handle, where it could swing, and he clipped a paper plate to each end of it. The two plates were just the same, and the hanger hung level. Then my dad cut a big round hole out of the middle of one plate with his scissors, and he clipped that plate back on. Its end of the hanger went up, and the other end went down. For a moment I wondered where that plate\'s weight had gone. My dad did not say a word, and he let me think. Then I saw the round piece he had cut out, lying on the floor. My dad clipped it on beside the plate it had come from. The hanger hung level again. So the plate had only lost the paper that was cut away, and the paper had taken its weight along. I think a hole weighs nothing, since a hole is only the place where something is missing. But I am not all the way sure that a hole is a thing. Can there be a hole with no sock around it? I am still thinking about that one.' },
         ],
-        closing: 'Can you think of something so light you can hardly feel it?',
+        closing: 'Can you think of something so light you almost cannot feel it?',
     },
     {
         id: 'w-growing-left-it-at-home',
@@ -87246,9 +87246,9 @@ STORIES['heavy-and-light'] = {
     title: 'Stay, painting, stay!', art: 'S4432', cast: [],
     alt: 'A small girl laying her painting of a big yellow sun on the grass in a backyard, her dad watching from the back step',
     words: [
-        'Katya laid her painting on the grass to dry, and Dad watched from the back step. Whoosh! The wind slid it away.',
-        'Katya ran and got it. Stay here! she said, and she put a leaf on top. The wind blew again, and off went the leaf and the painting too.',
-        'Next she tried a feather from the grass. Whoosh! Away it flew. They are so easy to lift that the wind can lift them! said Katya. They are light!',
+        'Katya laid her painting on the grass to dry, and Dad watched from the back step. Whoosh! The wind slid it away, and Katya got it back.',
+        'Stay here! she said, and put a leaf on top. The wind blew again. Off went the leaf, and off went the painting!',
+        'She got it back again and tried a feather. Whoosh! Away it flew. They are so easy to lift that the wind can lift them! said Katya. They are light!',
         'So she looked for something the wind could not lift. By the fence sat a big gray rock. Dad came and stood right beside her. Katya put her arms around the rock and pulled hard, but it did not come up.',
         'It is so hard to lift! she said. It is heavy, and that is what I need! Dad, will you help me?',
         'Dad carried the rock over with both arms and set it on a corner of the painting. Whoosh! went the wind. The painting stayed.',
@@ -87256,9 +87256,9 @@ STORIES['heavy-and-light'] = {
         'Heavy is hard to lift, and light is easy to lift.',
     ],
     audio: [
-        '[warmly] Katya laid her painting on the grass to dry, and Dad watched from the back step. [surprised] Whoosh! The wind slid it away.',
-        '[calmly] Katya ran and got it. [in a small, sure voice, firmly] Stay here! she said, [calmly] and she put a leaf on top. [surprised] The wind blew again, and off went the leaf and the painting too.',
-        '[calmly] Next she tried a feather from the grass. [surprised] Whoosh! Away it flew. [in a small, sure voice, thoughtful] They are so easy to lift that the wind can lift them! said Katya. They are light!',
+        '[warmly] Katya laid her painting on the grass to dry, and Dad watched from the back step. [surprised] Whoosh! The wind slid it away, [calmly] and Katya got it back.',
+        '[in a small, sure voice, firmly] Stay here! she said, [calmly] and put a leaf on top. [surprised] The wind blew again. Off went the leaf, and off went the painting!',
+        '[calmly] She got it back again and tried a feather. [surprised] Whoosh! Away it flew. [in a small, sure voice, thoughtful] They are so easy to lift that the wind can lift them! said Katya. They are light!',
         '[pause] [thoughtful] So she looked for something the wind could not lift. [calmly] By the fence sat a big gray rock. Dad came and stood right beside her. [slowly] Katya put her arms around the rock and pulled hard, but it did not come up.',
         '[in a small, sure voice, delighted] It is so hard to lift! she said. It is heavy, and that is what I need! Dad, will you help me?',
         '[calmly] Dad carried the rock over with both arms and set it on a corner of the painting. [slowly] Whoosh! went the wind. [cheerful] The painting stayed.',
@@ -91358,7 +91358,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-16 10:00 AM CST';
+const BUILD_STAMP = '2026-12-16 02:15 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -94833,11 +94833,12 @@ function ok1ThingArt(t, e) {
     if (t === 'watermelon')
         return react_1.default.createElement("g", null,
             react_1.default.createElement("ellipse", { cx: "50", cy: "57", rx: "42", ry: "33", fill: "#3E8E4A", ...line }),
-            [-24, -8, 8, 24].map((dx, i) => react_1.default.createElement("path", { key: i, d: `M${50 + dx} 25 Q${50 + dx * 1.3} 57 ${50 + dx} 89`, fill: "none", stroke: "#1F5C2A", strokeWidth: "4", strokeLinecap: "round" })),
+            [-24, -8, 8, 24].map((dx, i) => react_1.default.createElement("path", { key: i, d: `M${50 + dx} ${Math.abs(dx) > 10 ? 33 : 25} Q${50 + dx * 1.3} 57 ${50 + dx} ${Math.abs(dx) > 10 ? 81 : 89}`, fill: "none", stroke: "#1F5C2A", strokeWidth: "4", strokeLinecap: "round" })),
             react_1.default.createElement("ellipse", { cx: "50", cy: "57", rx: "42", ry: "33", fill: "none", ...line }),
             react_1.default.createElement("path", { d: "M50 24 q-2 -6 4 -10", fill: "none", stroke: "#6B4A2A", strokeWidth: "2.6", strokeLinecap: "round" }));
     if (t === 'books')
         return react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M26 46 Q26 12 50 12 Q74 12 74 46", fill: "none", stroke: e, strokeWidth: "6.6", strokeLinecap: "round" }),
             react_1.default.createElement("path", { d: "M26 46 Q26 12 50 12 Q74 12 74 46", fill: "none", stroke: "#6E4A28", strokeWidth: "4", strokeLinecap: "round" }),
             react_1.default.createElement("rect", { x: "24", y: "24", width: "14", height: "26", fill: "#D9534F", ...line }),
             react_1.default.createElement("rect", { x: "40", y: "20", width: "14", height: "30", fill: "#4A7FC1", ...line }),
@@ -94903,10 +94904,10 @@ function OK1Scale({ on = null, scales = null, size = 130, tile = false, paper = 
         : (scales || []).map((s) => ok1ScaleOf(`scale:${s}`)).filter(Boolean);
     if (!list.length)
         return null;
-    const one = (s, i) => react_1.default.createElement("svg", { key: i, viewBox: `0 ${OK1_VIEW.y} 160 ${OK1_VIEW.h}`, width: Math.round((size * 160) / OK1_VIEW.h), height: size, role: "img", "aria-label": Array.isArray(on) ? ok1Words({ on }) : ok1Said(`scale:${s.a}.${s.b}.${s.tilt}`), "data-scale": `${s.a}.${s.b}.${s.tilt}`, style: { display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto', overflow: 'visible' } }, ok1Balance(s.a, s.b, s.tilt, e, 's0'));
+    const one = (s, i, two = false) => react_1.default.createElement("svg", { key: i, viewBox: `0 ${OK1_VIEW.y} 160 ${OK1_VIEW.h}`, width: Math.round((size * 160) / OK1_VIEW.h), height: size, role: "img", "aria-label": Array.isArray(on) ? ok1Words({ on }) : ok1Said(`scale:${s.a}.${s.b}.${s.tilt}`), "data-scale": `${s.a}.${s.b}.${s.tilt}`, style: { display: 'block', margin: two ? 0 : '0 auto', maxWidth: two ? 'calc(50% - 6px)' : '100%', height: 'auto', overflow: 'visible' } }, ok1Balance(s.a, s.b, s.tilt, e, 's0'));
     if (list.length === 1)
         return one(list[0], 0);
-    return react_1.default.createElement("div", { "data-scales": list.map((s) => `${s.a}.${s.b}.${s.tilt}`).join(' '), style: { display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12 } }, list.map((s, i) => one(s, i)));
+    return react_1.default.createElement("div", { "data-scales": list.map((s) => `${s.a}.${s.b}.${s.tilt}`).join(' '), style: { display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12 } }, list.map((s, i) => one(s, i, true)));
 }
 function OE2_SpotGroup({ thing, at = [], box = null, size = 40 }) {
     const gap = Math.round(size * 0.2);

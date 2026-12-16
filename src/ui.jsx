@@ -3087,10 +3087,13 @@ function ok1ThingArt(t, e) {
   if (t === 'pillow') return <g><path d="M12 28 Q10 16 22 18 Q50 26 78 18 Q90 16 88 28 Q82 56 88 78 Q90 90 78 88 Q50 80 22 88 Q10 90 12 78 Q18 56 12 28 Z" fill="#CFE3F4" {...line} /><path d="M28 42 Q50 48 72 42 M28 66 Q50 60 72 66" fill="none" stroke="#8FB3D3" strokeWidth="1.6" strokeLinecap="round" /></g>;
   if (t === 'rock') return <g><path d="M10 90 L14 62 L28 42 L52 32 L76 38 L90 60 L90 90 Z" fill="#9A9A94" {...line} /><path d="M28 42 L42 62 L52 32 M42 62 L76 38 M42 62 L36 90" fill="none" stroke="#6E6E68" strokeWidth="1.8" strokeLinecap="round" /><path d="M60 42 L72 44 L66 52 Z" fill="#C8C8C2" /></g>;
   if (t === 'bigrock') return <g><path d="M8 90 L12 60 L28 36 L52 24 L76 32 L92 56 L92 90 Z" fill="#9A9A94" {...line} /><path d="M28 36 L42 58 L52 24 M42 58 L76 32 M42 58 L34 90" fill="none" stroke="#6E6E68" strokeWidth="1.8" strokeLinecap="round" /><path d="M60 36 L74 38 L66 48 Z" fill="#C8C8C2" /></g>;
-  if (t === 'watermelon') return <g><ellipse cx="50" cy="57" rx="42" ry="33" fill="#3E8E4A" {...line} />{[-24, -8, 8, 24].map((dx, i) => <path key={i} d={`M${50 + dx} 25 Q${50 + dx * 1.3} 57 ${50 + dx} 89`} fill="none" stroke="#1F5C2A" strokeWidth="4" strokeLinecap="round" />)}<ellipse cx="50" cy="57" rx="42" ry="33" fill="none" {...line} /><path d="M50 24 q-2 -6 4 -10" fill="none" stroke="#6B4A2A" strokeWidth="2.6" strokeLinecap="round" /></g>;
+  // The watermelon: its two outer stripes end inside the rind, where the ellipse is shorter, so no stripe's cap shows past the outline (the
+  // screen read after the fixes, its C2).
+  if (t === 'watermelon') return <g><ellipse cx="50" cy="57" rx="42" ry="33" fill="#3E8E4A" {...line} />{[-24, -8, 8, 24].map((dx, i) => <path key={i} d={`M${50 + dx} ${Math.abs(dx) > 10 ? 33 : 25} Q${50 + dx * 1.3} 57 ${50 + dx} ${Math.abs(dx) > 10 ? 81 : 89}`} fill="none" stroke="#1F5C2A" strokeWidth="4" strokeLinecap="round" />)}<ellipse cx="50" cy="57" rx="42" ry="33" fill="none" {...line} /><path d="M50 24 q-2 -6 4 -10" fill="none" stroke="#6B4A2A" strokeWidth="2.6" strokeLinecap="round" /></g>;
   // The bag of books: a cloth tote with straight sides, its back handle behind the books and its front handle over them, the books' tops
-  // standing out above it (round one's Opus read, C3: the old basket-like bag read as a basket).
-  if (t === 'books') return <g><path d="M26 46 Q26 12 50 12 Q74 12 74 46" fill="none" stroke="#6E4A28" strokeWidth="4" strokeLinecap="round" /><rect x="24" y="24" width="14" height="26" fill="#D9534F" {...line} /><rect x="40" y="20" width="14" height="30" fill="#4A7FC1" {...line} /><rect x="56" y="26" width="14" height="24" fill="#F4C430" {...line} /><path d="M14 44 L86 44 L86 90 L14 90 Z" fill="#C9A26B" {...line} /><path d="M32 50 Q32 22 50 22 Q68 22 68 50" fill="none" stroke="#8C6239" strokeWidth="4.4" strokeLinecap="round" /><path d="M14 54 L86 54" stroke="#9C7A48" strokeWidth="1.6" /></g>;
+  // standing out above it (round one's Opus read, C3: the old basket-like bag read as a basket). The back handle is edged in the theme's
+  // line, so its top reads on a dark tile (the tile edges check, pass OK: 86 percent of its edge read before).
+  if (t === 'books') return <g><path d="M26 46 Q26 12 50 12 Q74 12 74 46" fill="none" stroke={e} strokeWidth="6.6" strokeLinecap="round" /><path d="M26 46 Q26 12 50 12 Q74 12 74 46" fill="none" stroke="#6E4A28" strokeWidth="4" strokeLinecap="round" /><rect x="24" y="24" width="14" height="26" fill="#D9534F" {...line} /><rect x="40" y="20" width="14" height="30" fill="#4A7FC1" {...line} /><rect x="56" y="26" width="14" height="24" fill="#F4C430" {...line} /><path d="M14 44 L86 44 L86 90 L14 90 Z" fill="#C9A26B" {...line} /><path d="M32 50 Q32 22 50 22 Q68 22 68 50" fill="none" stroke="#8C6239" strokeWidth="4.4" strokeLinecap="round" /><path d="M14 54 L86 54" stroke="#9C7A48" strokeWidth="1.6" /></g>;
   // The bucket's handle and the sand heaped in it are outlined in the theme's own line, so its top edge reads on a dark tile too (the tile edges check, pass OK).
   if (t === 'sand') return <g><path d="M14 34 Q50 4 86 34" fill="none" stroke={e} strokeWidth="3.4" strokeLinecap="round" /><path d="M16 40 Q50 20 84 40 Z" fill="#E2B864" stroke={e} strokeWidth="1.8" /><path d="M14 40 L86 40 L76 90 L24 90 Z" fill="#C9573E" {...line} /><ellipse cx="50" cy="40" rx="36" ry="5" fill="none" stroke={e} strokeWidth="1.8" />{[[34, 34], [44, 30], [56, 31], [66, 35], [40, 37], [60, 37]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="1.1" fill="#A87A2A" />)}</g>;
   // A present: a box wrapped in its color, its lid, a gold ribbon each way and a bow, the same whatever is inside.
@@ -3138,8 +3141,9 @@ function ok1Balance(a, b, tilt, e, key, dx = 0) {
 // One balance (a picture: { kind: 'weigh', on: ['box', 'can'] }, tipped by ok1Tilt), or a line's three choices
 // ({ kind: 'weigh', scales: ['box.rock.left', 'box.rock.level', 'box.rock.right'] }), or one answer tile (scale:box.rock.right). Each
 // balance is cut to what it draws (from the high beam's end, y 26, to the stand's foot, y 122), so a balance fills its height. A line's
-// three balances are three pictures that wrap, a gap of 12 pixels between them, so on a phone two stand in a row and the third under them,
-// each about half the screen wide (round one's Opus read, S6: three in a row were about 85 pixels wide at 320 by 568), and on a wide
+// three balances are three pictures that wrap, a gap of 12 pixels between them, each at most half the row less half the gap, so on a phone
+// two stand in a row and the third under them in both themes (the screen read after the fixes, its SF1: at 133 pixels the dark theme's
+// narrower paper stood them one to a row), each about half the screen wide (round one's Opus read, S6: three in a row were about 85 pixels wide at 320 by 568), and on a wide
 // screen all three stand in one row.
 const OK1_VIEW = { y: 26, h: 96 };
 function OK1Scale({ on = null, scales = null, size = 130, tile = false, paper = false }) {
@@ -3147,9 +3151,9 @@ function OK1Scale({ on = null, scales = null, size = 130, tile = false, paper = 
   const list = Array.isArray(on) ? (ok1Tilt(on[0], on[1]) ? [{ a: on[0], b: on[1], tilt: ok1Tilt(on[0], on[1]) }] : [])
     : (scales || []).map((s) => ok1ScaleOf(`scale:${s}`)).filter(Boolean);
   if (!list.length) return null;
-  const one = (s, i) => <svg key={i} viewBox={`0 ${OK1_VIEW.y} 160 ${OK1_VIEW.h}`} width={Math.round((size * 160) / OK1_VIEW.h)} height={size} role="img" aria-label={Array.isArray(on) ? ok1Words({ on }) : ok1Said(`scale:${s.a}.${s.b}.${s.tilt}`)} data-scale={`${s.a}.${s.b}.${s.tilt}`} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto', overflow: 'visible' }}>{ok1Balance(s.a, s.b, s.tilt, e, 's0')}</svg>;
+  const one = (s, i, two = false) => <svg key={i} viewBox={`0 ${OK1_VIEW.y} 160 ${OK1_VIEW.h}`} width={Math.round((size * 160) / OK1_VIEW.h)} height={size} role="img" aria-label={Array.isArray(on) ? ok1Words({ on }) : ok1Said(`scale:${s.a}.${s.b}.${s.tilt}`)} data-scale={`${s.a}.${s.b}.${s.tilt}`} style={{ display: 'block', margin: two ? 0 : '0 auto', maxWidth: two ? 'calc(50% - 6px)' : '100%', height: 'auto', overflow: 'visible' }}>{ok1Balance(s.a, s.b, s.tilt, e, 's0')}</svg>;
   if (list.length === 1) return one(list[0], 0);
-  return <div data-scales={list.map((s) => `${s.a}.${s.b}.${s.tilt}`).join(' ')} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>{list.map((s, i) => one(s, i))}</div>;
+  return <div data-scales={list.map((s) => `${s.a}.${s.b}.${s.tilt}`).join(' ')} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>{list.map((s, i) => one(s, i, true))}</div>;
 }
 // A group of things in their places (pass OE, engineer E2): a quick look at balls, stars, hearts or kites set on a slant, in a row or here and
 // there, like a placed group of dots (at, in a box of cells, DotGroup above), each thing the app's own drawing of it (IconPic) at one size, so

@@ -3137,8 +3137,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 ### Stay, painting, stay! (S4432, heavy-and-light)
 
 - S4432-1: [warmly] Katya laid her painting on the grass to dry, and Dad watched from the back step. [surprised] Whoosh! The wind slid it away, [calmly] and Katya got it back.
-- S4432-2: [in a small, sure voice, firmly] Stay here! she said, [calmly] and she put a leaf on top. [surprised] The wind blew again, and off went the leaf and the painting too.
-- S4432-3: [calmly] Next she tried a feather from the grass. [surprised] Whoosh! Away it flew. [in a small, sure voice, thoughtful] They are so easy to lift that the wind can lift them! said Katya. They are light!
+- S4432-2: [in a small, sure voice, firmly] Stay here! she said, [calmly] and put a leaf on top. [surprised] The wind blew again. Off went the leaf, and off went the painting!
+- S4432-3: [calmly] She got it back again and tried a feather. [surprised] Whoosh! Away it flew. [in a small, sure voice, thoughtful] They are so easy to lift that the wind can lift them! said Katya. They are light!
 - S4432-4: [pause] [thoughtful] So she looked for something the wind could not lift. [calmly] By the fence sat a big gray rock. Dad came and stood right beside her. [slowly] Katya put her arms around the rock and pulled hard, but it did not come up.
 - S4432-5: [in a small, sure voice, delighted] It is so hard to lift! she said. It is heavy, and that is what I need! Dad, will you help me?
 - S4432-6: [calmly] Dad carried the rock over with both arms and set it on a corner of the painting. [slowly] Whoosh! went the wind. [cheerful] The painting stayed.

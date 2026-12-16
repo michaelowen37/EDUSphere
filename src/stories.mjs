@@ -9314,8 +9314,8 @@ STORIES['heavy-and-light'] = {
   alt: 'A small girl laying her painting of a big yellow sun on the grass in a backyard, her dad watching from the back step',
   words: [
     'Katya laid her painting on the grass to dry, and Dad watched from the back step. Whoosh! The wind slid it away, and Katya got it back.',
-    'Stay here! she said, and she put a leaf on top. The wind blew again, and off went the leaf and the painting too.',
-    'Next she tried a feather from the grass. Whoosh! Away it flew. They are so easy to lift that the wind can lift them! said Katya. They are light!',
+    'Stay here! she said, and put a leaf on top. The wind blew again. Off went the leaf, and off went the painting!',
+    'She got it back again and tried a feather. Whoosh! Away it flew. They are so easy to lift that the wind can lift them! said Katya. They are light!',
     'So she looked for something the wind could not lift. By the fence sat a big gray rock. Dad came and stood right beside her. Katya put her arms around the rock and pulled hard, but it did not come up.',
     'It is so hard to lift! she said. It is heavy, and that is what I need! Dad, will you help me?',
     'Dad carried the rock over with both arms and set it on a corner of the painting. Whoosh! went the wind. The painting stayed.',
@@ -9324,8 +9324,8 @@ STORIES['heavy-and-light'] = {
   ],
   audio: [
     '[warmly] Katya laid her painting on the grass to dry, and Dad watched from the back step. [surprised] Whoosh! The wind slid it away, [calmly] and Katya got it back.',
-    '[in a small, sure voice, firmly] Stay here! she said, [calmly] and she put a leaf on top. [surprised] The wind blew again, and off went the leaf and the painting too.',
-    '[calmly] Next she tried a feather from the grass. [surprised] Whoosh! Away it flew. [in a small, sure voice, thoughtful] They are so easy to lift that the wind can lift them! said Katya. They are light!',
+    '[in a small, sure voice, firmly] Stay here! she said, [calmly] and put a leaf on top. [surprised] The wind blew again. Off went the leaf, and off went the painting!',
+    '[calmly] She got it back again and tried a feather. [surprised] Whoosh! Away it flew. [in a small, sure voice, thoughtful] They are so easy to lift that the wind can lift them! said Katya. They are light!',
     '[pause] [thoughtful] So she looked for something the wind could not lift. [calmly] By the fence sat a big gray rock. Dad came and stood right beside her. [slowly] Katya put her arms around the rock and pulled hard, but it did not come up.',
     '[in a small, sure voice, delighted] It is so hard to lift! she said. It is heavy, and that is what I need! Dad, will you help me?',
     '[calmly] Dad carried the rock over with both arms and set it on a corner of the painting. [slowly] Whoosh! went the wind. [cheerful] The painting stayed.',

@@ -55466,7 +55466,7 @@ const OJ1_DRAWN = { fill: { full: 1, empty: 0, half: 0.5 }, hold: { full: 1, spi
 const oj1Bigger = new Set([...OJ1_PAIRS, ...OJ1_TWIN_PAIRS].map(([a, b]) => (oj1Cap(a) > oj1Cap(b) ? a : b)));
 const oj1HalfShare = (pot) => (oj1Bigger.has(pot) ? 0.5 : 1 / 3);
 const oj1DrawnLevel = (kind, pot, level) => (kind === 'hold' && level === 'half' ? (OJ1_POTS[pot] ? oj1LevelAt(pot, oj1HalfShare(pot)) : 0)
-    : kind === 'fill' && level === 'half' && Object.hasOwn(OJ1_DRAWN.fillHalf, pot) ? OJ1_DRAWN.fillHalf[pot] : (OJ1_DRAWN[kind] || {})[level] ?? 0);
+    : kind === 'fill' && level === 'half' && Object.prototype.hasOwnProperty.call(OJ1_DRAWN.fillHalf, pot) ? OJ1_DRAWN.fillHalf[pot] : (OJ1_DRAWN[kind] || {})[level] ?? 0);
 const OJ1_PK3 = { cup: 'water', bowl: 'water', jar: 'water', bucket: 'sand', box: 'blocks', basket: 'apples' };
 const OJ1_LEVELS3 = ['full', 'empty', 'half'];
 const OJ1_LEVELS4 = ['empty', 'half', 'full', 'spill'];
@@ -91006,7 +91006,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-15 09:45 PM CST';
+const BUILD_STAMP = '2026-12-16 09:34 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,

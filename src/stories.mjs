@@ -13063,6 +13063,12 @@ export const COLOR_PAGES = {
   // block, the glass and the bowl are plastic, and nothing carries a letter or a numeral.
   'full-and-empty': ['D366', 'Two big open toy boxes side by side on a classroom rug, one box full of big soft blocks right to the top and the other box empty with nothing in it, each block a plain soft cube with blank faces, as big as a child\'s hand'],
   'holds-more': ['D367', 'A tall thin plastic glass and a short wide plastic bowl side by side on a low classroom table, with a big plastic pitcher beside them, the glass, the bowl and the pitcher all empty, with nothing inside them'],
+  // Pass OK (engineer E1), the two lessons on weight: pre-K 3's whole watermelon and big beach ball side by side, about the same size, the
+  // lesson's own pair of a big heavy thing and a big light one, and pre-K 4's pan balance with both pans empty and its beam level, a big
+  // sponge and a rock beside it, since a page drawn in black lines claims no weight and an empty balance is level. The watermelon is
+  // whole and never cut, the ball a big beach ball, the rock as big as a child's fist, and nothing carries a letter or a numeral.
+  'heavy-and-light': ['D368', 'A whole round watermelon and a big beach ball side by side on a picnic blanket in a garden, the watermelon and the ball about the same size'],
+  'which-is-heavier': ['D369', 'A pan balance on a low classroom table, its two pans empty and its beam level, with a big kitchen sponge and a rock as big as a child\'s fist beside it on the table'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

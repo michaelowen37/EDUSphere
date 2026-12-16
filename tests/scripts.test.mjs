@@ -104,7 +104,11 @@ const PICTURE_NAMES = {
   // jar or the orange cup (oj1Nouns reads them from the picture). What the line says of each one's
   // fill, and that the picture shows it, the rules test's truth judge reads (oj1tLesson).
   fill: { every: true, unnamed: (h, said) => L.oj1Nouns(h).filter((n) => !new RegExp(`\\b${n}\\b`).test(said)).map((n) => `the ${n}`) },
-  hold: { every: true, unnamed: (h, said) => L.oj1Nouns(h).filter((n) => !new RegExp(`\\b${n}\\b`).test(said)).map((n) => `the ${n}`) },
+  hold: { every: true, unnamed: (h, said) => L.oj1Nouns(h).filter((n) => !new RegExp(`\\b${n}\\b`).test(said)).map((n) => `the ${n}`) },  // Pass OK (engineer E1): things to weigh side by side, a balance with two things on it, or a row of balances (Heavy and light, and Which
+  // is heavier?), named by every thing it shows, each as whole words (the bag of books, the beach ball, the red block), and a balance by the
+  // word balance as well (ok1Nouns reads the things from the picture). What the line says of each one's weight, and that the balance tips
+  // that way, the rules test's truth judge reads (ok1tLesson).
+  weigh: { every: true, unnamed: (h, said) => [...L.ok1Nouns(h).filter((n) => !new RegExp(`\\b${n}\\b`).test(said)).map((n) => `the ${n}`), ...((Array.isArray(h.on) || Array.isArray(h.scales)) && !/\bbalance\b/.test(said) ? ['the balance'] : [])] },
 };
 // Every other kind a lesson line shows, with its reason: none is a drawn thing a word names. A pair and a row are on neither list, since
 // they only hold other pictures, which the judge walks into.

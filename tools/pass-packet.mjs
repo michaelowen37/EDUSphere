@@ -21,8 +21,10 @@
 // and the words of its brief), with any --areas and --briefs it is given, and nothing every packet copies, no index and no screen rows
 // unless its --briefs takes the screen brief or, since pass NX, --screen-rows asks for the rows alone (the screen brief takes a task packet
 // past its size, so a lead told to drop --briefs had dropped the rows with it); such a packet holds about 40,000 bytes or less, so its
-// agent reads it whole, and its head says so when it holds more, so the lead narrows its words or splits the task. The lead reads RULES-AUDIT's sections 9 to 11 whole (the
-// process, the plan and the open questions) in place of searching one big packet, and opens any other row where its work needs it. Each
+// agent reads it whole, and its head says so when it holds more, so the lead narrows its words or splits the task. Since pass OJ (Mikey's answer to
+// Q156) a Fable reader reads RULES-AUDIT's sections 9 to 11 whole (the process, the plan and the open questions) at each pass's start
+// and returns the rows that bind the pass, which the lead reads (from pass NS until then the lead read them whole), in place of
+// searching one big packet, and the lead opens any other row where its work needs it. Each
 // pass's DECISIONS entry gives each agent's packet, its bytes, and the findings its packet left out and those it held and the agent
 // missed. A reader's brief is given beside its packet by its heading, since a brief alone holds about 40,000 to 51,000 bytes; --briefs
 // is for a task whose work is a brief's own rows. Since round one's code read of pass NS a task packet names, in its head and on the

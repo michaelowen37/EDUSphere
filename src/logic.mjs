@@ -57216,6 +57216,58 @@ export const WONDER = [
     ],
     closing: 'What is the biggest thing you have ever filled?',
   },
+  // Pass OK (writer W): two early Wonder questions written beside the two pre-K lessons on weight (Heavy and light at pre-K 3, Which
+  // is heavier? at pre-K 4). In plain terms: each names its lesson's course, so a child in that course meets it first in its theme
+  // (EARMARKS A151), and a pre-reader hears only the four short voices, one card each, and then the closing. Neither has a right answer.
+  // Is it good that some things are heavy? The scientist presses a leaf flat under his dad's heaviest book; the artist watches a leaf
+  // come down turning and says light things get to dance; the grandparent's rock by her grandmother's gate never moved for wind or
+  // rain, and a psalm her grandmother loved says "The LORD is my rock" (Psalm 18, verse 2, in the King James Version, the five words
+  // exact); the skeptic throws a leaf to his dad, which falls at his toes, and then his rolled-up socks, which fly. Does everything
+  // weigh something? The scientist's one feather leaves his dad's balance level and a bag of feathers pushes it down; the artist's
+  // shadow lies in a pan that never goes down; the grandparent whispers her prayer into her hands and feels no weight; the skeptic's
+  // dad cuts a hole in one of two paper plates on a coat hanger balance, and the plate with the hole goes up.
+  // What a child will see when it tries what a voice tried, each worked out before it stood: a leaf under a heavy book between two
+  // sheets of paper dries flat in a week or two, and one left out curls and cracks; a falling leaf tips and slides from side to
+  // side, since the air holds it up unevenly, and a rock falls straight; a thrown leaf stops within a step, since the air slows a
+  // thing that light at once, and a bundle of socks carries across a yard; one feather weighs too little to tip a home balance
+  // that a paper bag of feathers tips against an empty paper bag; a shadow and a patch of sunshine tip nothing; two paper plates
+  // that are the same hang level from the ends of a coat hanger on a doorknob, the one with a big hole cut out rises, and the
+  // cut-out piece clipped back on brings the hanger level again. The lessons' own words stand as the lessons say them: the
+  // scientist's dad carries the heavy book, since a grown-up helps with anything heavy; light is easy to lift in the skeptic's
+  // voice, which finds only that it is hard to throw; level means the same weight, and the scientist's feather is said to weigh
+  // something too small for that balance to show, never nothing.
+  // No voice tells an older early question's point again: the skeptic never asks good for what (Is bigger always better?, Are you
+  // big or small? and the ants and the elephant ask it), the grandparent's blessing is not carried to school in a pocket (the note
+  // in my pocket), her rock is not the place of her grandmother's morning prayers (playing by myself), and nobody finds that
+  // together does what one cannot (the circle that came out pointy). Safety: every thing is a big one or a harmless one (a leaf, a
+  // book, a rock nobody lifts, rolled-up socks, a feather, a paper bag of feathers that the dad fills and holds, paper plates, a
+  // coat hanger); the dad cuts with the scissors; no small ball, coin, bead, pebble or balloon is in any voice; nobody lifts
+  // anything heavy alone; and a grown-up is named beside the child wherever a child tries something. No study is told: every test
+  // is a child's own, and the one outside text is the psalm's line. No voice says left or right.
+  // People, each as docs/CHARACTERS.md gives them: the scientist's dad; the artist's mom; the grandparent's grandmother; the
+  // skeptic's dad.
+  {
+    id: 'w-early-is-heavy-good',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'Heavy things are hard to lift. Is it good that some things are heavy?',
+    options: ['Yes', 'No', 'Sometimes'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I slid a leaf under his heaviest book. Days later, it was flat as paper! Technically, heavy things press down.' },
+      { voice: 'An artist says', says: 'A leaf fell past Mom and me, turning and turning. A rock would just drop. I think light things get to dance.' },
+      { voice: 'A grandparent of faith says', says: 'Wind never moved the rock by Grandmother\'s gate. Her grandmother sat on it too! I believe it is good when some things stay.' },
+      { voice: 'A skeptic says', says: 'I threw a leaf to Dad. It fell at my toes! My rolled-up socks flew. I think light is hard to throw.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One fall day, I found a red leaf in our yard, and I wanted to keep it. In a few days it had curled up at the edges, and it cracked when I touched it. I asked my dad how I could keep a leaf flat. He did not tell me. He asked me what I thought would hold it down. I put my toy car on a new leaf, and the edges curled up around the car. I put my shoe on the next one, and that was only a little better. Then my dad took down the heaviest book on his shelf. It was so heavy that I could not lift it, and he carried it to the table for me. We laid a fresh leaf between two sheets of paper, and he set the big book on top. Every day I asked to look, and every day he said, not yet. After a week and a few days more, he lifted the book, and I picked up my leaf. It was as flat as the paper, and it was dry, and it did not crack. Technically, the heavy book had pushed down on every part of the leaf at once, all day and all night, while the leaf dried. I had wished that the book were lighter, so that I could lift it myself. But a light book would not have done the job. We pressed nine more leaves that fall, and the heaviest book was always the best one.' },
+      { voice: 'An artist', says: 'I was sitting at our front window with my mom on a windy morning, looking at the tree outside. A leaf let go of its branch while I watched. It did not fall straight down. It tipped one way and slid, and then it tipped the other way and slid back. It turned over twice, and I saw its pale side and then its dark side. I followed it with my finger on the glass, all the way to the grass. My mom said that a rock would have been on the ground before I could point at it. I thought about that for a while. A rock is heavy, so it only gets to go one way, and it gets there fast. A leaf is so light that the air can carry it around on the way. I think light things get to dance. That day I drew the leaf with a long curly line behind it, to show the way it had come. Then I drew a rock beside it with one short straight line. My mom looked at my page, and she said the rock looked very sure of itself. I think that is true too. The rock knows where it is going, and the leaf gets to see more on the way down.' },
+      { voice: 'A grandparent of faith', says: 'A gray rock sat beside my grandmother\'s gate, and it was as big as a sleeping dog. Nobody knew who had put it there. My grandmother said that it had been there when she was a girl. Her own grandmother used to sit on it to rest, and to watch the road. A psalm that my grandmother loved says, the Lord is my rock. For a long time, I thought it meant the one by her gate! One spring the wind blew her hat off, and it blew the washing off the line. A big rain washed half the path away. The rock did not move for any of it. I tried to push it myself, with both hands and then with my back, and I might as well have pushed the hill. My grandmother laughed, and she sat down on the rock and made room for me. She said that a good many things in life blow about, and that she was thankful for the few that stay. I believe she was right about that. When I sit on something heavy and still, I feel a little more still myself. We sat there together until the sun was over the gate.' },
+      { voice: 'A skeptic', says: 'I had heard that light things are easy, and I wanted to see if that was always so. A leaf is about the lightest thing I know, and it is easy to lift. So I asked my dad to stand at the far side of the yard, and I threw a leaf to him as hard as I could. It left my hand, and it wobbled, and it fell right by my toes. I tried three more leaves, and none of them got past my own shadow. My dad said to try something with a little more weight to it. I rolled my socks into a bundle, and I threw that. It flew the whole way across the yard, and he caught it against his chest! I had to change what I thought. Light is easy to lift, and that part is true. It is not easy to throw. The leaf was so light that the air stopped it, the way a hand would. My socks were heavy enough to push through. I do not know yet what else light things are bad at. I am keeping a list, and so far it has one thing on it.' },
+    ],
+    closing: 'What is something heavy at your home that stays in its place?',
+  },
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

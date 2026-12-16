@@ -269,7 +269,7 @@ const copiedOf = (opts) => checkPacket(T.packet(opts)).copied;
     if (!!said[3] !== (bytes > T.TASK_BYTES)) out.push(`its head says over ${!!said[3]}, at ${bytes} bytes`);
     const rows = Object.values(chosen).reduce((x, ls) => x + ls.filter((l) => l.copied && l.kind === 'row').length, 0); if (Number(said[1]) !== rows) out.push(`its head says ${said[1]} rows, it copies ${rows}`);
     return out; };
-  const TASKS = [{ match: 'pre-K lesson|yes or no bank|answer tile|say-along|read-along' }, { match: "grown-up's card|GROWN_UP_CARD", briefs: ['screen'] }, { match: 'pass packet|whole reads?|ripple read', briefs: ['code'] }, { areas: ['licensing'] }];
+  const TASKS = [{ match: 'pre-K lesson|yes or no bank|answer tile|say-along|read-along' }, { match: "grown-up's card|GROWN_UP_CARD", briefs: ['screen'] }, { match: 'pass packet|ripple read', briefs: ['code'] }, { areas: ['licensing'] }];
   const made = TASKS.map((o) => [o, T.packet({ ...o, task: true })]);
   const now = made.map(([o, t]) => [JSON.stringify(o), taskFaults(t, o)]).filter(([, f]) => f.length);
   ok(`a task packet copies its own rows alone, each its file's line byte for byte, every row its words name, nothing every packet copies that it did not choose and no index, and its head gives its own bytes, over or not as they are (pass NS, Q120 (a); ${made.map(([, t]) => Buffer.byteLength(t).toLocaleString('en-US')).join(', ')} bytes)`, now.length === 0, now.slice(0, 3));

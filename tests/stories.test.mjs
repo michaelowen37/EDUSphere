@@ -550,6 +550,8 @@ for (const [, cs, id] of LONG_ENTRIES) {
     'more-learning-words apple': 'a few whole apples beside a picnic basket, a child of pre-K 4 holding up a cup (D262), none bitten or cut into chunks; the AAP\'s line is 4 years of age or older, depending on the child (pass OD)',
     'not-the-same apple': 'whole apples in a row and in bowls on a kitchen counter, looked at and sorted by color and size with Dad, never eaten (the story, S149, S150, S1406, S1408, S3861, D42, P99) (pass OD)',
     'lesson:not-the-same apple': 'one red apple in a bowl of green apples, told apart by color, never eaten (pass OD)',
+    // Pass OJ (engineer E1): Full and empty's basket of apples, drawn full to the top or empty, a container to look at; no child holds or eats one.
+    'lesson:full-and-empty apple': 'whole apples in a basket, the basket full to the top or empty (lines 5 and 9, its questions and paragraph 3), a thing a basket holds, looked at and never eaten or handled by a child; the AAP lists raw fruit chunks, and the grown-up activity uses water, sand or big blocks (pass OJ)',
     'two-ideas-more carrot': 'a whole carrot a child holds out to a goat at a petting farm, the goat eating it and no child, the farmer beside her (the story, S3959 to S3962, D257) (pass OD)',
     'triangles-too cheese': 'cheese melted on a slice of pizza, a topping, not the chunks of cheese or string cheese the AAP lists (S1393, P15) (pass OD)',
     // Pass OF's fix round (round one's Fable read, its should consider 7), beside these reasons though no entry: yarn is no small part and

@@ -2391,6 +2391,200 @@ const oi1tTruths = (q, describe = L.describeChoice) => { const bad = []; let n =
     for (const d of (q.choices || []).filter((x) => x !== q.answer && x !== c && tileOf(x))) if (String(v.why).split(/(?<=[.!])\s+/).every((t) => sentence('fit', tileOf(d), t) === true)) bad.push(`reason for ${c} fits ${d} too: ${v.why}`); }
   for (const c of q.choices || []) if (oi1tRow(c)) { n += 1; if (describe(c) !== `the row ${oi1tRow(c).join(', ')}`) bad.push(`describeChoice of ${c}: ${describe(c)}`); }
   return { bad, n }; };
+// Pass OJ (engineer E1): Full and empty (pre-K 3) and Which holds more? (pre-K 4), every answer worked out again here by this test's own
+// reading, never the code's. At pre-K 3 a question is read by the container it names and the word it asks (full, empty, we can put more
+// in, no room for more, filled, emptied, or some put into the empty one). At pre-K 4 what each container holds comes from this test's
+// own sizes of its containers (OJ1T_SIZES: each a cup-shaped solid, its bottom radius, top radius and height, copied by hand from the
+// drawings), each one's volume worked out as a cone cut flat at the top, so a pour's outcome (spilling over, full to the top, or room to
+// spare) is this test's own and the code's oj1Cap and oj1Pour are only compared with it (oj1tLesson's capacities part). Since pass OJ's fix
+// round (fix engineer FA) eight twins join the seven: a blue jar and an orange jar, and a blue cup and an orange cup, each name worn by two
+// shapes (OJ1T_SAY, this test's own), so a question names a twin by its color and its kind and this test reads which shape it is from the
+// pour drawn, and pre-K 3's jar stands where the bathtub did.
+const OJ1T_STUFF = { cup: 'water', bowl: 'water', jar: 'water', bucket: 'sand', box: 'blocks', basket: 'apples' };
+const OJ1T_SIZES = { glass: [7.5, 8.5, 60], bowl: [12, 22, 12.93], jar: [13, 13, 45.5], pot: [21, 21, 17.44], vase: [10.5, 10.5, 69.75], bucket: [13, 17, 67.95], tub: [28, 32, 17.06],
+  bluejara: [11, 11, 63.55], orangejara: [14, 14, 19.62], bluejarb: [8, 8, 60.08], orangejarb: [18, 18, 23.73], orangecupa: [9, 12, 69.28], bluecupa: [11, 16, 20.86], orangecupb: [7, 9, 59.77], bluecupb: [14, 19, 28.03] };
+const OJ1T_SAY = { bluejara: 'blue jar', orangejara: 'orange jar', bluejarb: 'blue jar', orangejarb: 'orange jar', orangecupa: 'orange cup', bluecupa: 'blue cup', orangecupb: 'orange cup', bluecupb: 'blue cup' };
+const oj1tSay = (n) => OJ1T_SAY[n] || n;
+// A container's name as a sentence says it: one word, or a twin's color and its kind.
+const OJ1T_N = '((?:blue |orange )?[a-z]+)';
+// The container a name stands for in a question about a and b (a twin's name is worn by two shapes, so it is read from the pair), or,
+// with no pair, one of the seven by its own name.
+const oj1tKey = (nm, a = null, b = null) => (a && nm === oj1tSay(a) ? a : b && nm === oj1tSay(b) ? b : OJ1T_SIZES[nm] && !OJ1T_SAY[nm] ? nm : null);
+const oj1tVol = ([rb, rt, h]) => (Math.PI * h / 3) * (rb * rb + rb * rt + rt * rt);
+const oj1tCap = (n) => (OJ1T_SIZES[n] ? oj1tVol(OJ1T_SIZES[n]) / oj1tVol(OJ1T_SIZES.glass) : NaN);
+// What pouring a full one (a) into another (b) does: 'full' when they hold the same (within 2 percent), 'spill' when a holds more, and
+// 'room' when a holds less, the one poured into not full.
+const oj1tPour = (a, b) => { const r = oj1tCap(a) / oj1tCap(b); return !(r > 0) ? null : Math.abs(r - 1) < 0.02 ? 'full' : r > 1 ? 'spill' : 'room'; };
+// A tile or a drawn item read: fill:cup-full is a cup of water full to the top (pre-K 3), hold:jar-spill a jar spilling over (pre-K 4).
+const oj1tFill = (c) => { const m = /^fill:([a-z]+)-(full|empty|half)$/.exec(String(c)); return m && OJ1T_STUFF[m[1]] ? { pot: m[1], level: m[2] } : null; };
+const oj1tHold = (c) => { const m = /^hold:([a-z]+)-(full|empty|half|spill)$/.exec(String(c)); return m && OJ1T_SIZES[m[1]] ? { pot: m[1], level: m[2] } : null; };
+const oj1tOne = (q, want) => ((q.choices || []).filter((c) => String(c) === want).length === 1 ? want : null);
+// Three tiles of one container, each at its own level.
+const oj1tThree = (q, read, pot) => (q.choices || []).length === 3 && q.choices.every((c) => { const f = read(c); return !!f && f.pot === pot; }) && new Set(q.choices.map((c) => read(c).level)).size === 3;
+const oj1tYes = (q, so) => ((q.choices || []).map(String).sort().join('|') === 'No|Yes' ? (so ? 'Yes' : 'No') : null);
+// Pre-K 3. Which is full, which is empty, yes or no over one drawn container, which we can put more in, and what a fill, an empty or
+// some put in makes.
+const oj1tWhich3 = (q) => { const m = /^(?:Which ([a-z]+) is full\?|Tap the ([a-z]+) that is full\.)$/.exec(q.prompt || ''); const p = m && (m[1] || m[2]); return p && !q.visual && oj1tThree(q, oj1tFill, p) ? oj1tOne(q, `fill:${p}-full`) : null; };
+const oj1tEmpty3 = (q) => { const m = /^(?:Which ([a-z]+) is empty\?|Tap the ([a-z]+) that has nothing in it\.)$/.exec(q.prompt || ''); const p = m && (m[1] || m[2]); return p && !q.visual && oj1tThree(q, oj1tFill, p) ? oj1tOne(q, `fill:${p}-empty`) : null; };
+const oj1tYesNo3 = (q) => { const m = /^Is the ([a-z]+) (full|empty)\?$/.exec(q.prompt || ''); const v = q.visual; const f = v && v.kind === 'fill' && Array.isArray(v.show) && v.show.length === 1 ? oj1tFill(`fill:${v.show[0]}`) : null;
+  return m && f && f.pot === m[1] && f.level !== 'half' ? oj1tYes(q, f.level === m[2]) : null; };
+// We can put more in the one that is not full (the empty one, or one not full yet); the one with no room for more is the full one. Two
+// tiles of one container, one of them full.
+const oj1tMore3 = (q) => { const m = /^Which ([a-z]+) can we put more ([a-z]+) in\?$/.exec(q.prompt || ''); const n = /^Which ([a-z]+) has no room for more ([a-z]+)\?$/.exec(q.prompt || ''); const x = m || n;
+  if (!x || q.visual || OJ1T_STUFF[x[1]] !== x[2] || (q.choices || []).length !== 2 || !q.choices.every((c) => { const f = oj1tFill(c); return !!f && f.pot === x[1]; })) return null;
+  const lv = q.choices.map((c) => oj1tFill(c).level); if (!lv.includes('full') || lv[0] === lv[1]) return null;
+  return oj1tOne(q, m ? q.choices.find((c) => oj1tFill(c).level !== 'full') : `fill:${x[1]}-full`); };
+const oj1tAfter3 = (q) => { const m = /^Which picture shows the ([a-z]+) now\?$/.exec(q.prompt || ''); if (!m || q.visual || !oj1tThree(q, oj1tFill, m[1])) return null; const p = m[1]; const s = OJ1T_STUFF[p]; const st = q.story || ''; const pours = ['water', 'sand'].includes(s);
+  if (st === `We fill the ${p} with ${s} until it is full, right to the top.`) return oj1tOne(q, `fill:${p}-full`);
+  if (st === (pours ? `We pour some ${s} into the empty ${p}.` : `We put some ${s} into the empty ${p}.`)) return oj1tOne(q, `fill:${p}-half`);
+  if (st === (pours ? `We pour all the ${s} out of the ${p}.` : `We take all the ${s} out of the ${p}.`)) return oj1tOne(q, `fill:${p}-empty`); return null; };
+// Pre-K 4. The pour a question tells ("We fill the jar to the top and pour it all into the bowl." and what it did), read only when the
+// sentence after it is the one this test's own pour gives and the picture draws the same pour, each name the one its container wears.
+const OJ1T_TOLD = { spill: () => 'The water spills over!', room: (b) => `The ${b} is not full.`, full: (b) => `The water fills the ${b} right to the top, and none spills.` };
+const oj1tPoured = (q) => { const m = new RegExp(`^We fill the ${OJ1T_N} to the top and pour it all into the ${OJ1T_N}\\. (.+)$`).exec(q.story || ''); const v = q.visual; if (!m || !v || v.kind !== 'hold' || !Array.isArray(v.pour)) return null;
+  const [a, b] = v.pour; const r = oj1tPour(a, b); return r && m[1] === oj1tSay(a) && m[2] === oj1tSay(b) && m[3] === OJ1T_TOLD[r](oj1tSay(b)) ? { a, b, r } : null; };
+// Which holds more? Which holds less? over a pour of its own kind (want: spill or room), the two containers to tap, the bigger or the smaller.
+const oj1tMoreLess = (want) => (q) => { const p = oj1tPoured(q); const m = /^Which holds (more|less)\?$/.exec(q.prompt || '');
+  if (!p || !m || p.r !== want || (q.choices || []).length !== 2 || !q.choices.every((c) => { const h = oj1tHold(c); return !!h && h.level === 'empty' && [p.a, p.b].includes(h.pot); }) || q.choices[0] === q.choices[1]) return null;
+  const big = oj1tCap(p.a) > oj1tCap(p.b) ? p.a : p.b; const small = big === p.a ? p.b : p.a; return oj1tOne(q, `hold:${m[1] === 'more' ? big : small}-empty`); };
+// Do the a and the b hold the same amount? Does the a hold more (less) than the b? over the pour told and drawn, the question about either
+// container (since pass OJ's fix round it asks about the one poured into half the time).
+const oj1tYesNo4 = (q) => { const p = oj1tPoured(q); if (!p) return null; const { a, b, r } = p;
+  const s = new RegExp(`^Do the ${OJ1T_N} and the ${OJ1T_N} hold the same amount\\?$`).exec(q.prompt || ''); const c = new RegExp(`^Does the ${OJ1T_N} hold (more|less) than the ${OJ1T_N}\\?$`).exec(q.prompt || '');
+  if (s && [s[1], s[2]].sort().join('|') === [oj1tSay(a), oj1tSay(b)].sort().join('|') && s[1] !== s[2]) return oj1tYes(q, r === 'full');
+  if (c) { const x = oj1tKey(c[1], a, b); const y = oj1tKey(c[3], a, b); if (!x || !y || x === y) return null; const xMore = r !== 'full' && (r === 'spill') === (x === a); const xLess = r !== 'full' && !xMore; return oj1tYes(q, c[2] === 'more' ? xMore : xLess); }
+  return null; };
+// What each holds told, in either order, then a pour: which picture shows the one poured into? Read only when what is told is true by this
+// test's sizes, its outcome worked out from the told sentence alone. A pour with room to spare is drawn half full, since every such pair
+// holds one to two (the capacities part holds it).
+const oj1tTold = (q) => { const m = /^(?:The ([a-z]+) holds (more|less) than the ([a-z]+)|The ([a-z]+) and the ([a-z]+) hold the same amount)\. We fill the ([a-z]+) to the top and pour it all into the ([a-z]+)\.$/.exec(q.story || ''); if (!m) return null;
+  const a = m[6]; const b = m[7]; const same = (x, y) => [x, y].sort().join('|') === [a, b].sort().join('|') && x !== y;
+  const told = m[2] ? (same(m[1], m[3]) ? ((m[2] === 'more') === (m[1] === a) ? 'spill' : 'room') : null) : (same(m[4], m[5]) ? 'full' : null);
+  return told && OJ1T_SIZES[a] && OJ1T_SIZES[b] ? { a, b, r: oj1tPour(a, b), told } : null; };
+const oj1tWhat4 = (q) => { const t = oj1tTold(q); const n = /^Which picture shows the ([a-z]+) now\?$/.exec(q.prompt || '');
+  if (!t || !n || q.visual) return null; const { a, b, r, told } = t;
+  if (!r || told !== r || n[1] !== b || (q.choices || []).length !== 3 || !q.choices.every((c) => { const h = oj1tHold(c); return !!h && h.pot === b && h.level !== 'empty'; }) || new Set(q.choices).size !== 3) return null;
+  return oj1tOne(q, `hold:${b}-${r === 'room' ? 'half' : r}`); };
+const oj1tFull4 = (q) => { const m = /^Which ([a-z]+) is (full|empty)\?$/.exec(q.prompt || ''); return m && !q.visual && OJ1T_SIZES[m[1]] && !OJ1T_SAY[m[1]] && oj1tThree(q, oj1tHold, m[1]) && q.choices.every((c) => oj1tHold(c).level !== 'spill') ? oj1tOne(q, `hold:${m[1]}-${m[2]}`) : null; };
+// The truth judge (oj1tLesson's part 14): every explanation, every reason after a wrong tap and every tile's name read sentence by sentence,
+// each claim checked against the question's own containers. At pre-K 3 a claim is a level of the container a sentence is about: all it
+// can hold or right to the top (full), nothing in it (empty), room for more at the top or not full yet (half), some in it (not empty), and
+// so on; at pre-K 4 also what holds more, less or the same amount and what a pour does, by this test's sizes. A reason after a wrong tap
+// is about the tapped tile (or, at a yes or no, the picture): its "would mean" part must be false and its "but" part true. A sentence
+// with no claim this judge knows is named, so a new form of words is read before it ships. Returns { bad, n }: n sentences read.
+const OJ1T_LEVEL_SAID = { full: (p) => `The full ${p}`, empty: (p) => `The empty ${p}`, half: (p) => `The ${p} that is not full yet` };
+const OJ1T_LEVEL_SAID4 = { full: (p) => `The ${oj1tSay(p)} full to the top`, empty: (p) => `The empty ${oj1tSay(p)}`, half: (p) => `The ${oj1tSay(p)} with room to spare`, spill: (p) => `The ${oj1tSay(p)} spilling over` };
+// The claims of one sentence about one container at level L (full, empty, half; spill reads as full and more), each a check.
+const oj1tLevelClaims = (t, L, stuff) => { const x = String(t).toLowerCase(); const out = []; let m;
+  const said = (w) => !stuff || w === stuff;
+  if ((m = /\bholds all the ([a-z]+) it can\b/.exec(x))) out.push(L === 'full' && said(m[1]));
+  if (/\bright to the (?:very )?top\b/.test(x) && !/\bnot\b/.test(x.split('right to the')[0].slice(-12))) out.push(L === 'full');
+  if (/\bno room for more\b/.test(x)) out.push(L === 'full');
+  if (/\b(?:so it is|it is|is) full\b/.test(x) && !/\bnot full\b/.test(x)) out.push(L === 'full');
+  if (/\b(?:has )?nothing (?:is |left )?in (?:it|the [a-z]+)\b|\bnothing is in\b/.test(x)) out.push(L === 'empty');
+  if (/\b(?:so it is|it is|is) empty\b/.test(x)) out.push(L === 'empty');
+  if (/\blots of room for more\b/.test(x)) out.push(L === 'empty');
+  if ((m = /\b(?:still )?(?:has|have) room for (?:a little )?more ([a-z]+)(?: at the top)?\b/.exec(x)) && !/\blots of\b/.test(x)) out.push(L === 'half' && said(m[1]));
+  // Room for more with no stuff named after it, said of the empty one or the one not full yet; and we can put more in, the same.
+  if (/\b(?:has|is still|there is (?:still )?)room for more(?: at the top)?[.!]?$/.test(x) || /\bthere is (?:still )?room for more\b/.test(x)) out.push(L !== 'full');
+  if ((m = /\bwe can put more ([a-z]+) in\b/.exec(x))) out.push(L !== 'full' && said(m[1]));
+  if (/\bnot full yet\b/.test(x)) out.push(L === 'half');
+  if ((m = /\b(?:still )?has some ([a-z]+) in it\b/.exec(x))) out.push(L !== 'empty' && said(m[1]));
+  // Some water or sand is in it, some blocks or apples are (since pass OJ's second fix round: an undo-alone run found "Some blocks is in
+  // it" passed every check).
+  if ((m = /\bsome ([a-z]+) (is|are) in it\b/.exec(x))) out.push(L !== 'empty' && said(m[1]) && (m[2] === 'are') === /s$/.test(m[1]));
+  if (/\bnot empty\b/.test(x)) out.push(L !== 'empty');
+  if (/\b(?:empty, )?not full\b/.test(x) && !/\bnot full yet\b/.test(x)) out.push(L !== 'full');
+  if (/\bsomething is in\b/.test(x)) out.push(L !== 'empty');
+  if ((m = /^the (full|empty) [a-z]+$/.exec(x.replace(/[.!]$/, '')))) out.push(L === m[1]);
+  if (/^the [a-z]+ with nothing in it\.?$/.test(x)) out.push(L === 'empty');
+  return out; };
+// The claims of one pre-K 4 sentence about a pour of a into b (r its outcome), the tapped container c where a reason is about one; a name
+// stands for the container of the pair that wears it.
+const oj1tPourClaims = (t, a, b, r, c = null) => { const x = String(t).toLowerCase(); const out = []; let m; const cap = oj1tCap; const key = (nm) => oj1tKey(nm, a, b);
+  const re = new RegExp(`\\bthe ${OJ1T_N} holds (more|less)(?: than the ${OJ1T_N})?`, 'g');
+  while ((m = re.exec(x))) { const s = key(m[1]); const o = m[3] ? key(m[3]) : (s === a ? b : s === b ? a : null); out.push(!!s && !!o && (m[2] === 'more' ? cap(s) > cap(o) * 1.02 : cap(s) * 1.02 < cap(o))); }
+  if ((m = new RegExp(`\\bthe ${OJ1T_N} and the ${OJ1T_N} (?:do not )?hold the same amount\\b`).exec(x))) { const s = key(m[1]); const o = key(m[2]); out.push(!!s && !!o && (Math.abs(cap(s) / cap(o) - 1) < 0.02) === !/do not hold/.test(x)); }
+  if (/\bthey hold the same amount\b/.test(x)) out.push(r === 'full');
+  if (/\bthey do not hold the same amount\b/.test(x)) out.push(r !== 'full');
+  if (/\bthey hold different amounts\b/.test(x)) out.push(r !== 'full');
+  if (/\bone holds more\b/.test(x)) out.push(r !== 'full');
+  if ((m = new RegExp(`\\bthe ${OJ1T_N} does not hold (more|less)\\b`).exec(x))) { const s = key(m[1]); const o = s === a ? b : a; out.push(!!s && (m[2] === 'more' ? !(cap(s) > cap(o) * 1.02) : !(cap(s) * 1.02 < cap(o)))); }
+  if (/\bspills? over\b/.test(x)) out.push(r === 'spill');
+  if (/\bnone spills\b/.test(x)) out.push(r === 'full');
+  if (new RegExp(`\\bfull right to the top\\b|\\bfills (?:it|the ${OJ1T_N}) right to the top\\b`).test(x)) out.push(r === 'full');
+  if ((m = new RegExp(`\\bthe water fills the ${OJ1T_N}, and none spills\\b`).exec(x))) out.push(r === 'full' && key(m[1]) === b);
+  if ((m = new RegExp(`\\bthe ${OJ1T_N} is not full\\b`).exec(x))) out.push(r === 'room' && key(m[1]) === b);
+  if (/\b(?:it is not full|room to spare|does not fill it)\b/.test(x)) out.push(r === 'room');
+  if (/\bcannot hold all\b/.test(x)) out.push((!c || c === b) && r === 'spill');
+  if (c && /^it is not full\b/.test(x)) out.push(c === b);
+  return out; };
+const oj1tTruths = (q) => { const bad = []; let n = 0; const sents = (t) => String(t || '').split(L.SENTENCE_BREAK).map((s) => s.trim()).filter(Boolean);
+  const judge = (where, t, claims) => { n += 1; if (!claims.length) bad.push(`${where} read nothing: ${t}`); else if (claims.some((v) => !v)) bad.push(`${where} false: ${t}`); };
+  const fill = (q.choices || []).every((c) => oj1tFill(c)) || (q.visual && q.visual.kind === 'fill');
+  if (fill) { const drawn = q.visual && q.visual.kind === 'fill' ? oj1tFill(`fill:${q.visual.show[0]}`) : null; const ans = drawn || oj1tFill(q.answer); if (!ans) return { bad: ['unread'], n };
+    const stuff = OJ1T_STUFF[ans.pot];
+    for (const s of sents(q.explain)) { if (/^(?:Yes|No)\.$/.test(s)) { n += 1; if (s !== `${q.answer}.`) bad.push(`explain's answer word: ${s}`); continue; } judge('explain', s, oj1tLevelClaims(s, ans.level, stuff)); }
+    for (const [c, w] of Object.entries(q.whyNot || {})) { const tile = oj1tFill(c);
+      if (tile) { n += 1; if (w.name !== OJ1T_LEVEL_SAID[tile.level](tile.pot)) bad.push(`name of ${c}: ${w.name}`); for (const s of sents(w.why)) judge(`reason for ${c}`, s, oj1tLevelClaims(s, tile.level, stuff)); }
+      else { const mm = /^would mean (.+), but (.+)\.$/.exec(w.why); if (!mm || !drawn) { bad.push(`reason for ${c} unread: ${w.why}`); continue; }
+        n += 1; const said = oj1tLevelClaims(mm[1], drawn.level, stuff); const seen = oj1tLevelClaims(mm[2], drawn.level, stuff);
+        if (!said.length || !seen.length || !said.some((v) => !v) || seen.some((v) => !v)) bad.push(`reason for ${c} false: ${w.why}`); } }
+    return { bad, n }; }
+  // Pre-K 4.
+  const p = oj1tPoured(q); const told = oj1tTold(q);
+  const pour = p || (told ? { a: told.a, b: told.b, r: told.r } : null);
+  if (!pour) { const ans = oj1tHold(q.answer); if (!ans) return { bad: ['unread'], n };
+    for (const s of sents(q.explain)) judge('explain', s, oj1tLevelClaims(s, ans.level, 'water'));
+    for (const [c, w] of Object.entries(q.whyNot || {})) { const tile = oj1tHold(c); n += 1; if (!tile || w.name !== OJ1T_LEVEL_SAID4[tile.level](tile.pot)) bad.push(`name of ${c}: ${w.name}`); if (tile) for (const s of sents(w.why)) judge(`reason for ${c}`, s, oj1tLevelClaims(s, tile.level, 'water')); }
+    return { bad, n }; }
+  const { a, b, r } = pour;
+  for (const s of sents(q.explain)) { if (/^(?:Yes|No)\.$/.test(s)) { n += 1; if (s !== `${q.answer}.`) bad.push(`explain's answer word: ${s}`); continue; }
+    const named = new RegExp(`^The ${OJ1T_N}\\.$`).exec(s); if (named) { n += 1; if (`hold:${oj1tKey(named[1].toLowerCase(), a, b)}-empty` !== q.answer) bad.push(`explain names ${named[1]}`); continue; }
+    judge('explain', s, oj1tPourClaims(s, a, b, r)); }
+  for (const [c, w] of Object.entries(q.whyNot || {})) { const tile = oj1tHold(c);
+    if (tile && tile.level === 'empty') { n += 1; if (w.name !== `The ${oj1tSay(tile.pot)}`) bad.push(`name of ${c}: ${w.name}`); const ss = sents(`The ${oj1tSay(tile.pot)} ${w.why}`); ss.forEach((s, i) => judge(`reason for ${c}`, s, oj1tPourClaims(s, a, b, r, i ? tile.pot : null))); continue; }
+    if (tile) { n += 1; if (w.name !== OJ1T_LEVEL_SAID4[tile.level](tile.pot)) bad.push(`name of ${c}: ${w.name}`);
+      // What the tapped picture would mean, said of the two containers in either order: the pour it would be is the tapped picture's own
+      // level, and it is false by this test's sizes.
+      const mm = /^would mean the ([a-z]+) (?:holds (more|less) than|and) the ([a-z]+)(?: hold the same amount)?\.$/.exec(w.why); const want = { spill: 'spill', full: 'full', half: 'room' }[tile.level];
+      const two = mm && [mm[1], mm[3]].sort().join('|') === [a, b].sort().join('|') && mm[1] !== mm[3];
+      const means = !two ? null : !mm[2] ? 'full' : (mm[2] === 'more') === (mm[1] === a) ? 'spill' : 'room';
+      n += 1; if (!two || means !== want || means === r || oj1tPourClaims(w.why.replace(/^would mean /, ''), a, b, r).every(Boolean)) bad.push(`reason for ${c} false: ${w.why}`); continue; }
+    const mm = /^would mean (.+), but (.+)\.$/.exec(w.why); if (!mm) { bad.push(`reason for ${c} unread: ${w.why}`); continue; }
+    n += 1; const said = oj1tPourClaims(mm[1], a, b, r); const seen = oj1tPourClaims(mm[2], a, b, r);
+    if (!said.length || !seen.length || !said.some((v) => !v) || seen.some((v) => !v)) bad.push(`reason for ${c} false: ${w.why}`); }
+  return { bad, n }; };
+// Every pre-K 4 explanation and reason built again here in this test's own words and compared whole (since pass OJ's second fix round, fix
+// engineer FB; round two's lesson read, its S5: the judge above passes any sentence that holds one true claim it knows, so "the water
+// fills it, and none spills" and "It is too small, so the water spills over" each passed). Which container is which, what the pour does
+// and which holds more are this test's own (oj1tPour, oj1tCap, oj1tSay); a question it cannot read is named. Returns the differences.
+const oj1tRebuilt = (g, q) => { const v = q.visual; const out = []; const cap = oj1tCap; const say = oj1tSay;
+  const want = (what, got, exp) => { if (got !== exp) out.push(`${g} ${what}: ${got} | rebuilt: ${exp}`); };
+  if (g === 'p4-hold-spill' || g === 'p4-hold-room') { const [a, b] = v.pour; const r = oj1tPour(a, b); const A = say(a); const B = say(b); const more = /more/.test(q.prompt);
+    const big = cap(a) > cap(b) ? a : b; const small = big === a ? b : a; const ans = more ? big : small; const other = ans === a ? b : a; const spill = r === 'spill';
+    want('explain', q.explain, more ? (spill ? `The ${A}. When we pour it all into the ${B}, the water spills over, so the ${A} holds more.` : `The ${B}. The water from the ${A} does not fill it, so the ${B} holds more.`)
+      : (spill ? `The ${B}. It cannot hold all the water from the ${A}, so the ${B} holds less.` : `The ${A}. When we pour it all into the ${B}, there is room to spare, so the ${A} holds less.`));
+    const w = (q.whyNot || {})[`hold:${other}-empty`] || {}; want('reason name', w.name, `The ${say(other)}`);
+    want('reason', w.why, other === b ? (spill ? 'holds less. It cannot hold all the water, so the water spills over.' : 'holds more. It is not full, so it has room to spare.') : (spill ? 'holds more. When we pour it all in, the water spills over.' : 'holds less. When we pour it all in, there is room to spare.'));
+    return out; }
+  if (g === 'p4-hold-yesno') { const [a, b] = v.pour; const r = oj1tPour(a, b); const B = say(b);
+    const sm = new RegExp(`^Do the ${OJ1T_N} and the ${OJ1T_N} hold the same amount\\?$`).exec(q.prompt); const cm = new RegExp(`^Does the ${OJ1T_N} hold (more|less) than the ${OJ1T_N}\\?$`).exec(q.prompt);
+    if (!sm && !cm) return [`${g} unread: ${q.prompt}`]; const S = sm ? sm[1] : cm[1]; const O = sm ? sm[2] : cm[3]; const s = oj1tKey(S, a, b); const o = oj1tKey(O, a, b); if (!s || !o || s === o) return [`${g} unread names: ${q.prompt}`];
+    const form = sm ? 'same' : cm[2]; const yes = form === 'same' ? r === 'full' : r !== 'full' && (form === 'more' ? cap(s) > cap(o) : cap(s) < cap(o)); const ans = yes ? 'Yes' : 'No';
+    const seen = r === 'full' ? `The water fills the ${B} right to the top, and none spills` : r === 'spill' ? 'The water spills over' : `The ${B} is not full`;
+    want('explain', q.explain, r === 'full' ? `${ans}. ${seen}. They hold the same amount.` : `${ans}. ${seen}, so the ${S} holds ${cap(s) > cap(o) ? 'more' : 'less'} than the ${O}.`);
+    const wrong = yes ? 'No' : 'Yes'; const w = (q.whyNot || {})[wrong] || {}; const claim = form === 'same' ? 'they hold the same amount' : `the ${S} holds ${form}`; const notClaim = form === 'same' ? 'one holds more' : `the ${S} does not hold ${form}`;
+    const shown = r === 'full' ? `the water fills the ${B}, and none spills` : r === 'spill' ? 'the water spills over' : `the ${B} is not full`;
+    want('reason name', w.name, wrong); want('reason', w.why, `would mean ${wrong === 'Yes' ? claim : notClaim}, but ${shown}.`); return out; }
+  if (g === 'p4-hold-what') { const m = /^(?:The ([a-z]+) holds (?:more|less) than the ([a-z]+)|The ([a-z]+) and the ([a-z]+) hold the same amount)\. We fill the ([a-z]+) to the top and pour it all into the ([a-z]+)\.$/.exec(q.story || ''); if (!m) return [`${g} unread: ${q.story}`];
+    const a = m[5]; const b = m[6]; const r = oj1tPour(a, b); const flip = (m[1] || m[3]) !== a;
+    const rel = (x) => (x === 'full' ? (flip ? `the ${b} and the ${a} hold the same amount` : `the ${a} and the ${b} hold the same amount`) : flip ? `the ${b} holds ${x === 'spill' ? 'less' : 'more'} than the ${a}` : `the ${a} holds ${x === 'spill' ? 'more' : 'less'} than the ${b}`);
+    want('told', (q.story || '').split('. We fill')[0] + '.', `${rel(r).charAt(0).toUpperCase()}${rel(r).slice(1)}.`);
+    want('explain', q.explain, r === 'spill' ? `It spills over. The ${a} holds more, so the ${b} cannot hold all its water.` : r === 'full' ? 'It is full right to the top, and none spills. They hold the same amount.' : `It is not full. The ${a} holds less, so the ${b} has room to spare.`);
+    for (const lv of ['spill', 'full', 'half']) { if (`hold:${b}-${lv}` === q.answer) continue; const w = (q.whyNot || {})[`hold:${b}-${lv}`] || {}; want(`reason for ${lv}`, w.why, `would mean ${rel(lv === 'half' ? 'room' : lv)}.`); }
+    return out; }
+  return out; };
 const PREK_DERIVE = {
   // Learning words (pre-K 3): the one just like the picture shown; the one not like the two alike; whether the counted row holds the
   // number asked; the one in the group's color; and the shape the lesson says has those sides or corners.
@@ -2906,6 +3100,9 @@ const PREK_DERIVE = {
   // Pass OI (engineer E1): Copy the pattern and Copy it again, each worked out again by the OI1T readings above (the rows laid over each other).
   'p3-copy-which': (q) => oi1tWhich(q), 'p3-copy-gap': (q) => oi1tGap(q), 'p3-copy-yesno': (q) => oi1tYesNo(q), 'p3-copy-not': (q) => oi1tNot(q), 'p3-copy-hear': (q) => oi1tHear(q),
   'p4-copy-which': (q) => oi1tWhich(q), 'p4-copy-say': (q) => oi1tSay(q), 'p4-copy-gap': (q) => oi1tGap(q), 'p4-copy-yesno': (q) => oi1tYesNo(q), 'p4-copy-hear': (q) => oi1tHear(q),
+  // Pass OJ (engineer E1): Full and empty and Which holds more?, each worked out again by the OJ1T readings above (pre-K 4's by this test's own sizes).
+  'p3-full-which': (q) => oj1tWhich3(q), 'p3-full-empty': (q) => oj1tEmpty3(q), 'p3-full-yesno': (q) => oj1tYesNo3(q), 'p3-full-more': (q) => oj1tMore3(q), 'p3-full-after': (q) => oj1tAfter3(q),
+  'p4-hold-spill': (q) => oj1tMoreLess('spill')(q), 'p4-hold-room': (q) => oj1tMoreLess('room')(q), 'p4-hold-yesno': (q) => oj1tYesNo4(q), 'p4-hold-what': (q) => oj1tWhat4(q), 'p4-hold-full': (q) => oj1tFull4(q),
 };
 // The new banks' derivations read what a question shows as well as what it says (pass MY, round one's code check): a yes or no that
 // draws birdhouse under "Do dog and house make doghouse?", "Listen. Dog. Dog." over a dog and a banana, a counted word drawn as
@@ -6872,11 +7069,12 @@ const NZ_OLD_ROWS = {
   const prek = [...new Set(L.COURSES.filter((c) => ['PK3', 'PK4'].includes(c.grade)).flatMap((c) => c.modules.flatMap((m) => m.generators)))];
   // A bank is read whole only when one of its first 40 seeds asks yes or no, as the yes-or-no reason check finds its banks (all 92 found
   // so in pass NV, the same as every seed to 2,000 finds), so the other banks' questions are never made by the thousand; a bank that
-  // throws is named (round one's code read: both catches had passed a throw in silence), and the read holds the 137 the code has (92
+  // throws is named (round one's code read: both catches had passed a throw in silence), and the read holds the 139 the code has (92
   // through pass OC's records; pass OD's merge, the lead, set the code's count, 112 at pass OC's end and the eight lessons' eight; 130 since
   // pass OF, set to the code's count by its fix round, where 120 had stood since pass OD; 133 since pass OH, engineer E1's three yes or no
   // banks, p3-place-yesno, p4-spot-yesno and p4-line-yesno, the code's count on its copy; 137 since pass OI, engineer E1's four,
-  // p3-copy-yesno, p3-copy-hear, p4-copy-yesno and p4-copy-hear, the code's count on its copy).
+  // p3-copy-yesno, p3-copy-hear, p4-copy-yesno and p4-copy-hear, the code's count on its copy; 139 since pass OJ, engineer E1's two,
+  // p3-full-yesno and p4-hold-yesno, the code's count on its copy).
   const thrown = [];
   const probe = (g, into) => { for (let s = 1; s <= 40; s++) { let q; try { q = L.generateQuestion(g, s); } catch (e) { into.push(`${g} at seed ${s}`); return false; } if (yesNo(q)) return true; } return false; };
   const asksYesNo = (g) => probe(g, thrown);
@@ -6934,8 +7132,8 @@ const NZ_OLD_ROWS = {
   const unwaited = judge([oldClue], {}).over.some((x) => x.startsWith('p4-clue-check '));
   const show = (ids) => ids.map((g) => (readOf.has(g) ? `${g} ${pct(readOf.get(g)[0])} on ${readOf.get(g)[1]}` : `${g} not found`)).join(', ');
   const PASS_NZ = Object.keys(NZ_OLD_ROWS);
-  ok(`no one word tells the answer in any pre-K yes or no bank (${res.length} banks found by their choices, at least the 137 the code has, none throwing, seeds 1 to 2,000: no word in every Yes question and no No question, or the other way about), and the best one-word rule is right under 80 percent of the time in each but the ${Object.keys(ONE_WORD_WAITS).length} ONE_WORD_WAITS holds, each at or under its wait and within a point of it (pass NV's five: ${show(PASS_NV)}; pass NR's six: ${show(PASS_NR)}; since pass NZ the seven that waited, EARMARKS A178: ${show(PASS_NZ)}; waiting: ${Object.keys(ONE_WORD_WAITS).length ? show(Object.keys(ONE_WORD_WAITS)) : 'none'}). Planted, each judged by the same rule: the seven banks' rows as pass NY left them, each over the bound (${nzJudge.over.join(', ')}); Play with a plan's rows as round one of pass NR read them, every Yes row saying can, caught; the five older banks' rows as pass NU left them, each caught by its own words: ${nuJudge.marked.join(', ')}; round one's two only rows in place of the roof and new idea rows, ${pct(onlyRow[2])} on ${onlyRow[3]}, and Being a good friend's cannot said on its hurt friend's Yes row too, ${pct(cannotRow[2])} on ${cannotRow[3]}, each caught by the bound alone; a wait a point under its read, one two points over it, a wait for a bank under the bound and one for a bank there is not, and a waited bank with its wait taken away, and a bank made to throw while it is probed and while it is read whole, each caught`,
-    res.length >= 137 && thrown.length === 0 && [...PASS_NR, ...PASS_NV, ...PASS_NZ].every((g) => readOf.has(g)) && clean(live) && plant && nuPlant && nzPlant && onlyPlant && cannotPlant && lowered && loosened && stalePlant && unwaited && throwPlant && dealPlant,
+  ok(`no one word tells the answer in any pre-K yes or no bank (${res.length} banks found by their choices, at least the 139 the code has, none throwing, seeds 1 to 2,000: no word in every Yes question and no No question, or the other way about), and the best one-word rule is right under 80 percent of the time in each but the ${Object.keys(ONE_WORD_WAITS).length} ONE_WORD_WAITS holds, each at or under its wait and within a point of it (pass NV's five: ${show(PASS_NV)}; pass NR's six: ${show(PASS_NR)}; since pass NZ the seven that waited, EARMARKS A178: ${show(PASS_NZ)}; waiting: ${Object.keys(ONE_WORD_WAITS).length ? show(Object.keys(ONE_WORD_WAITS)) : 'none'}). Planted, each judged by the same rule: the seven banks' rows as pass NY left them, each over the bound (${nzJudge.over.join(', ')}); Play with a plan's rows as round one of pass NR read them, every Yes row saying can, caught; the five older banks' rows as pass NU left them, each caught by its own words: ${nuJudge.marked.join(', ')}; round one's two only rows in place of the roof and new idea rows, ${pct(onlyRow[2])} on ${onlyRow[3]}, and Being a good friend's cannot said on its hurt friend's Yes row too, ${pct(cannotRow[2])} on ${cannotRow[3]}, each caught by the bound alone; a wait a point under its read, one two points over it, a wait for a bank under the bound and one for a bank there is not, and a waited bank with its wait taken away, and a bank made to throw while it is probed and while it is read whole, each caught`,
+    res.length >= 139 && thrown.length === 0 && [...PASS_NR, ...PASS_NV, ...PASS_NZ].every((g) => readOf.has(g)) && clean(live) && plant && nuPlant && nzPlant && onlyPlant && cannotPlant && lowered && loosened && stalePlant && unwaited && throwPlant && dealPlant,
     JSON.stringify({ live, thrown, nu: nuJudge.marked, nz: nzJudge.over, only: onlyJ, cannot: cannotJ, lowered, loosened, stale: staleJ, unwaited, throwPlant, dealPlant })); })(); }
 // My voice tells more, Words for people and Two steps (pass NY, EARMARKS A181: the findings of pass NX's measured lesson reads in these
 // three lessons, each read against the project before it was fixed). In plain terms: each check below holds one thing the pass fixed,
@@ -8750,6 +8948,10 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     // A pattern and its copy (pass OI, engineer E1): one or two rows of four or six pieces OI1Copy draws (OI1_PIECES), the second row the
     // same length as the first, with at most one missing piece (?), and in the first row none.
     else if (q.visual && q.visual.kind === 'copy') { const rows = q.visual.rows; if (!(Array.isArray(rows) && rows.length >= 1 && rows.length <= 2 && rows.every((r) => Array.isArray(r) && [4, 6].includes(r.length) && r.length === rows[0].length && r.every((t) => L.OI1_PIECES.includes(t) || t === '?')) && !rows[0].includes('?') && rows.flat().filter((t) => t === '?').length <= 1)) problems.push('a pattern the screen cannot draw'); }
+    // A container drawn full, empty or not full yet (pass OJ, engineer E1): at pre-K 3 one to three of OJ1_PK3's containers each at one of
+    // its levels (fill), at pre-K 4 one to three of OJ1_POTS's at one of its levels, or a pour from one into another that oj1Pour can draw (hold).
+    else if (q.visual && q.visual.kind === 'fill') { if (!(Array.isArray(q.visual.show) && q.visual.show.length >= 1 && q.visual.show.length <= 3 && q.visual.show.every((s) => L.oj1FillOf(`fill:${s}`)))) problems.push('a container the screen cannot draw'); }
+    else if (q.visual && q.visual.kind === 'hold') { const v = q.visual; if (!(Array.isArray(v.pour) ? v.pour.length === 2 && v.pour.every((n) => Object.hasOwn(L.OJ1_POTS, n)) && !!L.oj1Pour(v.pour[0], v.pour[1]) : Array.isArray(v.show) && v.show.length >= 1 && v.show.length <= 3 && v.show.every((s) => L.oj1HoldOf(`hold:${s}`)))) problems.push('a container or a pour the screen cannot draw'); }
     else if (q.visual && q.visual.kind === 'things') { if (!(q.visual.name === 'block' && Number.isInteger(q.visual.count) && q.visual.count >= 1 && q.visual.count <= 10 && [undefined, 'big', 'little'].includes(q.visual.look))) problems.push('blocks out of range'); }
     else if (q.visual && !(q.visual.shaded >= 0 && q.visual.shaded <= q.visual.parts)) problems.push('visual out of range');
     // A face choice (pass MD) is one of the feelings FeelingFace draws (four, and since pass MN worried and embarrassed), and a
@@ -10021,7 +10223,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     for (const e of Object.values(q.whyNot || {})) if (!fits(q, e)) off.push(`${g}: "${q.prompt}" ${e.name} ${e.why}`); }
   const planted = !fits({ prompt: 'Are glad and happy opposites?' }, { why: 'would mean they do, but they do not.' }) && fits({ prompt: 'Is this the letter B?' }, { why: 'means it is B, but it has two round bumps.' })
     && !fits({ prompt: 'Do I say it right?' }, { why: 'would mean I got it wrong, but I did not.' });
-  ok(`a yes-or-no reason in every pre-K bank that asks yes or no names a word of its own question (pass MQ; since pass MX all ${banks.length} found by their choices; a reason naming nothing planted and caught, and one fitting only by the pronoun I)`, banks.length >= 137 && off.length === 0 && planted, [...new Set(off)].slice(0, 3).join(' | ')); })(); }
+  ok(`a yes-or-no reason in every pre-K bank that asks yes or no names a word of its own question (pass MQ; since pass MX all ${banks.length} found by their choices; a reason naming nothing planted and caught, and one fitting only by the pronoun I)`, banks.length >= 139 && off.length === 0 && planted, [...new Set(off)].slice(0, 3).join(' | ')); })(); }
 
 // Q83 (a), Mikey: "Q83 - A (I want the correct form and don't want to make it confusing)" (pass MX, round two's alignment read: no test
 // held it). Every wrong form a pre-K "Which one says it right?" question offers, and the form a No yes or no "Do we say, X?" asks
@@ -10279,7 +10481,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
 // run that read a tenth of the questions, or skipped most banks, still passed. Each is a named floor now, so the floor guard
 // (tests/floor-guard.test.mjs) fails a lowering that no Loosened item names; a change that adds banks or questions raises them to its
 // own count.
-const PREK_DERIVE_FLOORS = { banks: 772, questions: 34496 };   // since pass OI's round two fixes (fix engineer FB; lowered from 34,544): the code's own count on FB's copy (772 banks, 34,496 questions and 47,525 mutants, rules-block parts 81, 86 and 87), 48 fewer questions than fix engineer FA's, all of them Copy the pattern's, since round two's Fable read (its S1) took the row with the third thing in the first's place (c, b, c, b) out of pre-K 3's ways a row is not a copy (OI1_NOT_WAYS: start and second, one time in two each), so a child who looks only at how a row starts no longer passes 69 percent of rounds: p3-copy-yesno 72 questions to 54, p3-copy-not 54 to 36 and p3-copy-hear 48 to 36, keyed by questionKey over 20,000 seeds, every other copy bank the same; 772 and 34,544 since pass OI's fix round (fix engineer FA): the code's own count on FA's copy, from its whole run (772 banks, 34,544 questions and 47,573 mutants), 72 fewer questions than engineer E1's, all of them Copy it again's say kind (216 to 144), since the Fable read's S4 and the Opus read's S1 (item 6) took AB out as the other choice of an ABB row, where AB is the row's first two pieces (duck, pig, or duck, pig, pig over duck, pig, pig, 16 percent of seeds), so the pairs are AB with AAB and AAB with ABB (keys counted per bank on both copies, every other copy bank the same); 772 and 34,616 since pass OI (engineer E1): the code's own count on engineer E1's copy, from its whole run (772 banks, 34,616 questions and 47,627 mutants), the ten banks of Copy the pattern and Copy it again with their OI1T readings; 762 and 33,288 since pass OH (engineer E1): the code's own count on engineer E1's copy, from its whole run (762 banks, 33,288 questions and 46,243 mutants), the fifteen banks of In, on and under, Above, below, next to and between, and First, last, in front and behind with their OH1T readings; 747 and 31,684 since pass OF's fix round (the lead, from the whole run on round two's copy: 747 banks, 31,684 questions and 44,215 mutants, fix engineer FA's yes or no banks grown to eighteen rows); since pass OF (engineer E1): the code's own count on engineer E1's copy, run with the floors raised in a copy so the line printed (rules-block parts 81, 86 and 87): 747 banks, 31,670 questions and 44,201 mutants, Make a shape's and Build a shape's ten banks and 79 questions; since pass OE's merge (the lead): the code's own count on the merged tree, run with the floors raised in a copy so the line printed (rules-block parts 81, 86 and 87): 737 banks, 31,591 questions and 44,110 mutants, the four engineers' forty banks (each engineer's own count added up to the same, 1,640 questions); since pass OD's round one (fix engineer FA; R1-C MUST FIX 2): the code's own count, run on FA's finished copy with the banks floor raised so the line printed (rules-block parts 81, 86 and 87): 697 banks, 29,951 questions and 42,301 mutants, the 29,925 round one's code read ran on its copy and the 26 questions FA's yes or no rows add (the merge's 29,923 had been added up from the engineers' counts, never run); since pass OD's merge (the lead): the four engineers' forty banks; since pass OD (engineer E2): the code's own count with Draw about the story's and Draw and write about a story's ten banks (657 and 29,383 before, since pass OC)
+const PREK_DERIVE_FLOORS = { banks: 782, questions: 34866 };   // since pass OJ's second fix round (fix engineer FB; raised from 34,864): the code's own count on FB's copy, from its whole run (782 banks, 34,866 questions and 47,991 mutants), 2 more, both p3-full-after's, since some blocks or apples put into the empty box or basket joined the not-full-yet story (16 questions to 18, keyed by questionKey over 4,000 seeds); since pass OJ's fix round (fix engineer FA; raised from 34,686): the code's own count on FA's copy, from its whole run (782 banks, 34,864 questions and 47,987 mutants), 178 more, all of them Full and empty's and Which holds more?'s, since the twins, the questions asked the other way round and the little poured in grew those banks (questionKey); since pass OJ (engineer E1): the code's own count on engineer E1's copy, from its whole run (782 banks, 34,686 questions and 47,785 mutants), the ten banks of Full and empty and Which holds more? with their OJ1T readings, 190 questions (72 and 118, keyed by questionKey); 772 and 34,496 since pass OI's round two fixes (fix engineer FB; lowered from 34,544): the code's own count on FB's copy (772 banks, 34,496 questions and 47,525 mutants, rules-block parts 81, 86 and 87), 48 fewer questions than fix engineer FA's, all of them Copy the pattern's, since round two's Fable read (its S1) took the row with the third thing in the first's place (c, b, c, b) out of pre-K 3's ways a row is not a copy (OI1_NOT_WAYS: start and second, one time in two each), so a child who looks only at how a row starts no longer passes 69 percent of rounds: p3-copy-yesno 72 questions to 54, p3-copy-not 54 to 36 and p3-copy-hear 48 to 36, keyed by questionKey over 20,000 seeds, every other copy bank the same; 772 and 34,544 since pass OI's fix round (fix engineer FA): the code's own count on FA's copy, from its whole run (772 banks, 34,544 questions and 47,573 mutants), 72 fewer questions than engineer E1's, all of them Copy it again's say kind (216 to 144), since the Fable read's S4 and the Opus read's S1 (item 6) took AB out as the other choice of an ABB row, where AB is the row's first two pieces (duck, pig, or duck, pig, pig over duck, pig, pig, 16 percent of seeds), so the pairs are AB with AAB and AAB with ABB (keys counted per bank on both copies, every other copy bank the same); 772 and 34,616 since pass OI (engineer E1): the code's own count on engineer E1's copy, from its whole run (772 banks, 34,616 questions and 47,627 mutants), the ten banks of Copy the pattern and Copy it again with their OI1T readings; 762 and 33,288 since pass OH (engineer E1): the code's own count on engineer E1's copy, from its whole run (762 banks, 33,288 questions and 46,243 mutants), the fifteen banks of In, on and under, Above, below, next to and between, and First, last, in front and behind with their OH1T readings; 747 and 31,684 since pass OF's fix round (the lead, from the whole run on round two's copy: 747 banks, 31,684 questions and 44,215 mutants, fix engineer FA's yes or no banks grown to eighteen rows); since pass OF (engineer E1): the code's own count on engineer E1's copy, run with the floors raised in a copy so the line printed (rules-block parts 81, 86 and 87): 747 banks, 31,670 questions and 44,201 mutants, Make a shape's and Build a shape's ten banks and 79 questions; since pass OE's merge (the lead): the code's own count on the merged tree, run with the floors raised in a copy so the line printed (rules-block parts 81, 86 and 87): 737 banks, 31,591 questions and 44,110 mutants, the four engineers' forty banks (each engineer's own count added up to the same, 1,640 questions); since pass OD's round one (fix engineer FA; R1-C MUST FIX 2): the code's own count, run on FA's finished copy with the banks floor raised so the line printed (rules-block parts 81, 86 and 87): 697 banks, 29,951 questions and 42,301 mutants, the 29,925 round one's code read ran on its copy and the 26 questions FA's yes or no rows add (the merge's 29,923 had been added up from the engineers' counts, never run); since pass OD's merge (the lead): the four engineers' forty banks; since pass OD (engineer E2): the code's own count with Draw about the story's and Draw and write about a story's ten banks (657 and 29,383 before, since pass OC)
 ok(`every pre-K bank's answer is derived again: each of its questions keyed wrong is caught (${PREK_BANKS.size} banks, ${prekQuestions} questions, ${prekMutants} mutants; floors ${PREK_DERIVE_FLOORS.banks} and ${PREK_DERIVE_FLOORS.questions}, the code's own counts)`, PREK_UNCAUGHT.size === 0 && PREK_BANKS.size >= PREK_DERIVE_FLOORS.banks && prekQuestions >= PREK_DERIVE_FLOORS.questions, [...PREK_UNCAUGHT.entries()].map(([g, m]) => `${g} (${m.length}: ${m[0]})`).join(' | '));
 // Why each wrong answer does not fit (pass MH): the pre-K 3 checks above, on a line of their own, over every choice kind the
 // two pre-K 3 courses use (70 when pass MH wrote them; the two tracing kinds have no choices).
@@ -11558,7 +11760,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
   const yesShare = (g) => { const qs = gen(g).filter(yesNo); return qs.filter((q) => q.answer === 'Yes').length / qs.length; };
   const evenNow = Object.keys(R1_ABILITY).map((g) => [g, Math.round(1000 * yesShare(g)) / 10]);
   ok(`no pre-K yes or no question asks what a child can do (${ynBanks.length} banks found by their choices, seeds 1 to 2,000, none saying can you, could you, can we, could we, are you able or able to but in words it quotes after ask, say or tell), and the six banks whose rows were reworded answer Yes 40 to 60 percent of the time alone (${evenNow.map(([g, v]) => `${g} ${v}`).join(', ')}); planted, the twelve rows as round one read them (${r1Caught} caught) and a row in each other form, caught, and four near misses passed`,
-    ynBanks.length >= 137 && abilityNow.length === 0 && r1Caught === 12 && OTHER_FORMS.every(asksAbility) && !NEAR.some(asksAbility) && evenNow.every(([, v]) => v >= 40 && v <= 60), JSON.stringify({ abilityNow, r1Caught, evenNow }));
+    ynBanks.length >= 139 && abilityNow.length === 0 && r1Caught === 12 && OTHER_FORMS.every(asksAbility) && !NEAR.some(asksAbility) && evenNow.every(([, v]) => v >= 40 && v <= 60), JSON.stringify({ abilityNow, r1Caught, evenNow }));
 
   // 2. Every question the two banks kindergarten shares with pre-K 4 asks (the good choice and the which helper questions) is said on a
   //    line, and in the paragraphs an educator reads, of each lesson that deals it (round one's lesson read, its item 10: Rules and helpers'
@@ -11709,7 +11911,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
   const pizzaPlant = plantWith('p4-plan-yesno', swapPrompt('Do friends make plans for pretend play?', 'Do friends make plans for pretend play, like a pizza shop?'), () => endsIn('p4-plan-yesno').length);
   const littleWord = gen('p3-words-yesno', 400).some((q) => q.prompt === 'Does a little word, like the, count as a word?');
   ok(`no pre-K yes or no question gives an example of its own answer at its end (${yesNoBanks10.length} banks, seeds 1 to 400); planted, the card row as round one read it and the pizza shop row, each caught in its bank, and the little word row, whose example names its subject mid-question, passed`,
-    yesNoBanks10.length >= 137 && endsNow.length === 0 && cardPlant === 1 && pizzaPlant === 1 && littleWord, JSON.stringify({ endsNow, cardPlant, pizzaPlant, littleWord }));
+    yesNoBanks10.length >= 139 && endsNow.length === 0 && cardPlant === 1 && pizzaPlant === 1 && littleWord, JSON.stringify({ endsNow, cardPlant, pizzaPlant, littleWord }));
 
   // 11. (The lead, from fix engineer FA's report, its outside item 7.) Helpers all around's question on who helps everyone follow the
   //     rules, new in the pass, is told by no other question of the lesson: no explanation or more right answers line of its banks holds
@@ -16614,9 +16816,9 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   // Every First steps lesson, so the course is finished (since pass OA with its two Self-Concept lessons, and since pass OB with Our
   // classroom jobs, Take care of our things, Keeping a friend and Remember the rules, and since pass OE with Count to thirty, Quick look
   // to six, Show it to ten and Ways to make a number, and since pass OF with Build a shape, and since pass OH with Above, below, next to and
-  // between and First, last, in front and behind, and since pass OI with Copy it again; a lesson the course gains joins this list, or the course reads as unfinished and
+  // between and First, last, in front and behind, and since pass OI with Copy it again, and since pass OJ with Which holds more?; a lesson the course gains joins this list, or the course reads as unfinished and
   // nothing unlocks).
-  { const done = ['colours', 'same-and-different', 'match-the-vehicles', 'match-the-things', 'match-the-water-animals', 'match-the-land-animals', 'match-the-shapes', 'match-the-solids', 'more-and-fewer-5', 'bigger-and-smaller', 'patterns', 'count-to-3', 'first-strokes', 'connect-the-dots', 'draw-the-shapes', 'taking-turns', 'big-bigger-biggest', 'helpers-all-around', 'my-space-your-space', 'i-can-not-yet', 'when-it-is-hard', 'stay-with-it', 'our-classroom-jobs', 'take-care-of-things', 'feelings-show', 'how-friends-feel', 'good-friend', 'play-together', 'play-with-a-plan', 'say-it-to-fit', 'any-size-any-turn', 'keep-a-friend', 'remember-the-rules', 'count-to-thirty', 'quick-look-six', 'show-ten', 'ways-to-make', 'build-a-shape', 'above-below-between', 'first-and-last', 'copy-a-pattern'].map((id, i) => ({ type: 'attempt_completed', at: `u${i}`, startedAt: 'u', moduleId: id, seed: 1, core: [], review: null, coreCorrect: 5, coreTotal: 5 }));
+  { const done = ['colours', 'same-and-different', 'match-the-vehicles', 'match-the-things', 'match-the-water-animals', 'match-the-land-animals', 'match-the-shapes', 'match-the-solids', 'more-and-fewer-5', 'bigger-and-smaller', 'patterns', 'count-to-3', 'first-strokes', 'connect-the-dots', 'draw-the-shapes', 'taking-turns', 'big-bigger-biggest', 'helpers-all-around', 'my-space-your-space', 'i-can-not-yet', 'when-it-is-hard', 'stay-with-it', 'our-classroom-jobs', 'take-care-of-things', 'feelings-show', 'how-friends-feel', 'good-friend', 'play-together', 'play-with-a-plan', 'say-it-to-fit', 'any-size-any-turn', 'keep-a-friend', 'remember-the-rules', 'count-to-thirty', 'quick-look-six', 'show-ten', 'ways-to-make', 'build-a-shape', 'above-below-between', 'first-and-last', 'copy-a-pattern', 'holds-more'].map((id, i) => ({ type: 'attempt_completed', at: `u${i}`, startedAt: 'u', moduleId: id, seed: 1, core: [], review: null, coreCorrect: 5, coreTotal: 5 }));
     ok('finishing a course unlocks the next course up in that subject', JSON.stringify(L.coursesToUnlock([L.makeCoursesEnabledEvent(['first-steps-pk'], 't'), ...done])) === '["counting-k"]');
     ok('nothing unlocks while a course is unfinished', L.coursesToUnlock([L.makeCoursesEnabledEvent(['first-steps-pk'], 't'), ...done.slice(0, 2)]).length === 0); }
   // The cadence: one reflection after every two different lessons worked, rotating through the pool
@@ -16716,9 +16918,9 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
     const relabeled = planted(OC[1], (w) => { w.theme = 'failure'; }, () => PREK.some(hardFirst));
     const elsewhere = met('counting-k', 16).map((w) => w.id);
     const at = (id) => L.WONDER.findIndex((w) => w.id === id);
-    ok('in each pre-K course pass OC\'s two questions are met straight after pass OA\'s eight and pass OB\'s six following a hard round, the failure question first and the two themes by turns, 21 of the course\'s own in pre-K 3 and 19 in pre-K 4 since pass OI, pass OE\'s three and one, pass OF\'s one, in pre-K 3, and pass OI\'s one and one coming after them (EARMARKS A151; a course list emptied, one course named alone and the feelings question relabeled failure, each planted, caught; in a course neither names, neither is among the first sixteen met)',
+    ok('in each pre-K course pass OC\'s two questions are met straight after pass OA\'s eight and pass OB\'s six following a hard round, the failure question first and the two themes by turns, 22 of the course\'s own in pre-K 3 since pass OJ and 19 in pre-K 4 since pass OI, pass OE\'s three and one, pass OF\'s one, in pre-K 3, pass OI\'s one and one and pass OJ\'s one, in pre-K 3, coming after them (EARMARKS A151; a course list emptied, one course named alone and the feelings question relabeled failure, each planted, caught; in a course neither names, neither is among the first sixteen met)',
       OC.every((id) => L.WONDER.some((w) => w.id === id)) && find(OC[0]).theme === 'failure' && find(OC[1]).theme === 'feelings' && now && !noCourse && !oneCourse && !relabeled
-      && own('very-first-steps-pk3').length === 21 && own('first-steps-pk').length === 19 && elsewhere.length === 16 && !elsewhere.some((id) => OC.includes(id))
+      && own('very-first-steps-pk3').length === 22 && own('first-steps-pk').length === 19 && elsewhere.length === 16 && !elsewhere.some((id) => OC.includes(id))
       && at(OC[0]) > at(OB_HARD[OB_HARD.length - 1]) && at(OC[1]) === at(OC[0]) + 1,
       JSON.stringify({ now, noCourse, oneCourse, relabeled, pk3: met('very-first-steps-pk3', 16).map((w) => w.id), pk4: met('first-steps-pk', 17).map((w) => w.id), elsewhere })); }
   ok('nothing is due when every question is turned off', L.nextWonder(two, 'counting-k', L.setAllWonder(L.emptyWonderReview(), false)) === null && L.nextWonder(two, 'counting-k', L.emptyWonderReview()) !== null);
@@ -17038,7 +17240,7 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
       const oc = OC_IDS.map((id) => L.WONDER.find((w) => w.id === id)).filter(Boolean);
       const withShort = earlyAll.filter((w) => Array.isArray(w.simple));
       const shaped = oc.length === 2 && oc.every((w) => w.stage === 'early' && w.answerMode === 'pick' && w.options.length === 3 && w.courseIds.join() === 'very-first-steps-pk3,first-steps-pk' && Array.isArray(w.simple) && w.simple.length === 4 && w.perspectives.length === 4)
-        && oc[0].theme === 'failure' && oc[1].theme === 'feelings' && earlyAll.length === 190 && withShort.length === 188 && earlyAll.slice(-25, -23).map((w) => w.id).join() === OC_IDS.join();
+        && oc[0].theme === 'failure' && oc[1].theme === 'feelings' && earlyAll.length === 192 && withShort.length === 190 && earlyAll.slice(-27, -25).map((w) => w.id).join() === OC_IDS.join();
       const sameOpening = (lines) => { const seen = new Map(); const twice = []; for (const says of lines) { const k = says.toLowerCase().replace(/[^a-z\s-]/g, '').split(/\s+/).slice(0, 4).join(' '); if (seen.has(k)) twice.push(k); seen.set(k, true); } return twice; };
       const runsOf = (says) => { const ws = says.toLowerCase().replace(/[^a-z\s-]/g, '').split(/\s+/).filter(Boolean); return ws.slice(0, -3).map((_, i) => ws.slice(i, i + 4).join(' ')); };
       const heard = withShort.flatMap((w) => w.simple.map((v, at) => ({ id: w.id, at, says: v.says })));
@@ -17061,7 +17263,7 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
       const nearEchoes = [['w-early-did-not-like-my-book', 3, 'At page two, I said my book was no good.'], ['w-early-did-not-like-my-book', 2, 'No picking! She gave thanks for our full shelf.']];
       const twice = sameOpening(shorts); const echoes = oc.flatMap((w) => w.simple.flatMap((v, at) => echoOf(w.id, at, v.says)));
       const long = tooLong(shorts); const grown = [...shorts, ...longs].filter((t) => GROWN_TURN.test(t)); const yes = shorts.filter((t) => FRIEND_YES.test(t)); const off = apart(THINGS, oc);
-      ok('pass OC\'s two early questions keep their shape (the two before pass OD\'s eight, pass OE\'s eight, pass OF\'s two, pass OH\'s three and pass OI\'s two, of 190 since pass OI, a failure question and then a feelings question, both pre-K courses), no two of their short voices open on the same four words, none shares a run of four words with any other early short voice, none is longer than 150 characters, the feelings question has a short voice that says sad, none turns to its grown years, states an age or rests on a friend\'s yes, and each short voice\'s own thing is in its long voice (the first draft\'s lines, planted, caught; their near misses pass)',
+      ok('pass OC\'s two early questions keep their shape (the two before pass OD\'s eight, pass OE\'s eight, pass OF\'s two, pass OH\'s three, pass OI\'s two and pass OJ\'s two, of 192 since pass OJ, a failure question and then a feelings question, both pre-K courses), no two of their short voices open on the same four words, none shares a run of four words with any other early short voice, none is longer than 150 characters, the feelings question has a short voice that says sad, none turns to its grown years, states an age or rests on a friend\'s yes, and each short voice\'s own thing is in its long voice (the first draft\'s lines, planted, caught; their near misses pass)',
         shaped && twice.length === 0 && sameOpening(draftOpening).length === 1 && sameOpening(nearOpening).length === 0
         && echoes.length === 0 && draftEchoes.every(([id, at, says]) => echoOf(id, at, says).length >= 1) && nearEchoes.every(([id, at, says]) => echoOf(id, at, says).length === 0)
         && long.length === 0 && tooLong(['x'.repeat(151)]).length === 1 && tooLong(['x'.repeat(150)]).length === 0
@@ -18392,8 +18594,9 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   const STOP = new Set(['yes', 'no', 'true', 'false', 'same', 'different', 'more', 'fewer', 'less', 'bigger', 'smaller', 'both', 'neither', 'none', 'all']);
   // A picture is never a recall answer: since pass OF (engineer E1) the pieces of a shape too (sticks:made-square-long), and since pass OH
   // (engineer E1) a picture of where a thing is (where:cat-under-table), and since pass OI (engineer E1) a row of pieces in a pattern
-  // (row:red.blue.red.blue), as in the tool.
-  const wordy = (a) => typeof a === 'string' && !/\d/.test(a) && a.trim().split(/\s+/).length <= 3 && !STOP.has(a.toLowerCase().replace(/[.!]$/, '')) && !/^(dots|shape|item|pic|art|icon|swatch|letters|solid|face|sticks|where|row):/.test(a) && a.length > 1;
+  // (row:red.blue.red.blue), and since pass OJ (engineer E1) a container drawn full, empty or part full (fill:cup-full, hold:glass-spill),
+  // as in the tool.
+  const wordy = (a) => typeof a === 'string' && !/\d/.test(a) && a.trim().split(/\s+/).length <= 3 && !STOP.has(a.toLowerCase().replace(/[.!]$/, '')) && !/^(dots|shape|item|pic|art|icon|swatch|letters|solid|face|sticks|where|row|fill|hold):/.test(a) && a.length > 1;
   const untaught = (m) => { const ex = m.lesson.example || {}; const taught = [...m.lesson.paragraphs, m.lesson.keyIdea, ex.caption || '', ex.formula || '', ex.text || '', ...(m.lesson.script || []).map((x) => x.say)].join(' ').toLowerCase();
     for (const g of new Set(m.generators)) for (let seed = 1; seed <= 40; seed++) { const q = L.generateQuestion(g, seed); if (q.type !== 'choice' || !wordy(q.answer)) continue; const a = String(q.answer).toLowerCase().replace(/[.!]$/, ''); if (!taught.includes(a) && !`${q.story || ''} ${q.prompt || ''}`.toLowerCase().includes(a)) return true; } return false; };
   const flagged = L.MODULES.filter((m) => L.getCourse(m.courseId).subject !== 'Reading' && untaught(m)); const history = flagged.filter((m) => ['History', 'Science'].includes(L.getCourse(m.courseId).subject));
@@ -20182,7 +20385,7 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
   const otherPair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
   const otherPriv = await crypto.subtle.exportKey('jwk', otherPair.privateKey);
   ok('a code signed with any other key is refused', (await L.checkLicenseCode(await L.makeLicenseCode(otherPriv, { id: 'X', name: 'Y', year: '2026-27', until: '2027-07-31' }), new Date('2026-10-01'))).ok === false);
-  ok('pre-K 3, pre-K 4 and kindergarten courses are free, grade 1 and up are not', L.COURSES.filter(L.courseIsFree).length > 0 && L.COURSES.every((c) => L.courseIsFree(c) === ['PK3', 'PK4', 'K'].includes(c.grade)) && L.COURSES.filter(L.courseIsFree).reduce((n, c) => n + c.modules.length, 0) === 276)   // 276 since pass OI (engineer E1: Copy the pattern and Copy it again, counted by L.COURSES); 274 since pass OH (engineer E1: In, on and under, Above, below, next to and between, and First, last, in front and behind, counted by L.COURSES); 271 since pass OF (engineer E1: Make a shape and Build a shape, counted by L.COURSES); 269 since pass OE's merge (the lead: the eight Domain V lessons, counted by L.COURSES on the merged tree); 261 since pass OD's merge (the lead): the four engineers' eight lessons; 255 since pass OD: engineer E2's Draw about the story and Draw and write about a story; 253 since pass OC: engineer E's I like books! and Pick a book; 251 since pass OB: engineer A's Clean-up time, Classroom helpers, Our classroom jobs and Take care of our things, engineer B's Play beside, play with, My friends and Keeping a friend, and engineer R's Rules at school and Remember the rules; 242 since pass OA: engineer A's My body and my space, What I like and what I can do, My space and your space and I can, and I am learning, and engineer B's Try again, One thing at a time, When it is hard and Stay with it; 234 since pass NR's second wave, That is like me! and That reminds me!; 232 since pass NR's Words all around us and Print tells us something; 230 since pass NP's second wave, Hold a book and Which way we read; 228 since pass NP's What happens next?, Act it out, Story clues and Tell it again; 224 since pass NM's Listen to the story, Pictures and words and Questions about a story; 221 since pass NL's Almost the same and More small letters; 219 since pass NK's second wave, Small letters and End marks; 217 since pass NK's A, E and I, O and U, Any size, any turn and Rectangles; 213 since pass NI's Q, V and Y and Write your name; 211 since pass NF's Hear it in a word and Look and write; 209 since pass NE's two pre-K 4 lessons;   // 86 plus computer science (FS), economics (FV), art and music (GE), philosophy (GL), psychology (GP) and speech (GT), four modules each, plus the five kindergarten science modules of earmark E1 (pass KK) the two Counting modules of earmark E2 (pass KL) the seven Me and my community modules of earmark E3 (passes KM and KN) the seven Taking care of me modules of earmark E4 (passes KO and KP) the four Tell, show, step and repeat modules of earmark E5 (passes KQ and KR) and the five Letters tracing modules of earmark E6 (pass KS), plus the two Very First Steps feelings modules of earmark E12 (pass MD) and its One more and one fewer and Listen and Point's Words that rhyme (pass ME), plus Very First Steps' Can I play too? and First Steps' three feelings lessons of earmarks E12 and E13 (pass MN), plus First Steps' Let's play together of earmark E13 and Listen and Point's Two steps and Two ideas and First Sounds and Letters' Three steps of earmarks E12 and E13 (pass MO), plus Listen and Point's Learning words and People and events, Very First Steps' Talking with a friend, and First Sounds and Letters' More learning words and Words that go together of earmarks E12 and E13 (pass MQ), plus the nine second halves of Mikey's answer to Q70 (pass MR: four of pre-K 3's, five of pre-K 4's), plus Very First Steps' Say what you need and First Steps' Say it to fit and First Sounds and Letters' Things we do of earmarks E12 and E13 (pass MS), plus Very First Steps' A voice to fit the place, Listen and Point's My voice goes up and down and First Sounds and Letters' My voice tells more of earmarks E12 and E13 (pass MV), plus Listen and Point's Say it in a sentence and One cat, two cats and First Sounds and Letters' Longer sentences and Words that change of earmarks E12 and E13 (pass MW), plus First Sounds and Letters' She, he and they, the second half of Words that change by Mikey's Q70 at his answer to Q83, and Listen and Point's Words in a sentence and First Sounds and Letters' Count the words of earmarks E12 and E13 (pass MX), plus Listen and Point's Two words make one and First Sounds and Letters' Clap the beats of earmarks E12 and E13 (pass MY), plus Listen and Point's Cat or hat? and First Sounds and Letters' Same word or different? of earmarks E12 and E13 (pass MZ), plus Listen and Point's Sun and sock and First Sounds and Letters' Think of a word of earmarks E12 and E13 and Put the beats together, Clap the beats' second half by earmark A75 (pass NA), plus Listen and Point's Dog and frog and First Sounds and Letters' Star and spoon and Make a rhyme of earmarks E12 and E13 (pass NB), plus Listen and Point's Sounds in a word and Draw and tell and First Sounds and Letters' The very first sound, Sound by sound and Write to tell of earmarks E12 and E13 (pass NC)
+  ok('pre-K 3, pre-K 4 and kindergarten courses are free, grade 1 and up are not', L.COURSES.filter(L.courseIsFree).length > 0 && L.COURSES.every((c) => L.courseIsFree(c) === ['PK3', 'PK4', 'K'].includes(c.grade)) && L.COURSES.filter(L.courseIsFree).reduce((n, c) => n + c.modules.length, 0) === 278)   // 278 since pass OJ (engineer E1: Full and empty and Which holds more?, counted by L.COURSES); 276 since pass OI (engineer E1: Copy the pattern and Copy it again, counted by L.COURSES); 274 since pass OH (engineer E1: In, on and under, Above, below, next to and between, and First, last, in front and behind, counted by L.COURSES); 271 since pass OF (engineer E1: Make a shape and Build a shape, counted by L.COURSES); 269 since pass OE's merge (the lead: the eight Domain V lessons, counted by L.COURSES on the merged tree); 261 since pass OD's merge (the lead): the four engineers' eight lessons; 255 since pass OD: engineer E2's Draw about the story and Draw and write about a story; 253 since pass OC: engineer E's I like books! and Pick a book; 251 since pass OB: engineer A's Clean-up time, Classroom helpers, Our classroom jobs and Take care of our things, engineer B's Play beside, play with, My friends and Keeping a friend, and engineer R's Rules at school and Remember the rules; 242 since pass OA: engineer A's My body and my space, What I like and what I can do, My space and your space and I can, and I am learning, and engineer B's Try again, One thing at a time, When it is hard and Stay with it; 234 since pass NR's second wave, That is like me! and That reminds me!; 232 since pass NR's Words all around us and Print tells us something; 230 since pass NP's second wave, Hold a book and Which way we read; 228 since pass NP's What happens next?, Act it out, Story clues and Tell it again; 224 since pass NM's Listen to the story, Pictures and words and Questions about a story; 221 since pass NL's Almost the same and More small letters; 219 since pass NK's second wave, Small letters and End marks; 217 since pass NK's A, E and I, O and U, Any size, any turn and Rectangles; 213 since pass NI's Q, V and Y and Write your name; 211 since pass NF's Hear it in a word and Look and write; 209 since pass NE's two pre-K 4 lessons;   // 86 plus computer science (FS), economics (FV), art and music (GE), philosophy (GL), psychology (GP) and speech (GT), four modules each, plus the five kindergarten science modules of earmark E1 (pass KK) the two Counting modules of earmark E2 (pass KL) the seven Me and my community modules of earmark E3 (passes KM and KN) the seven Taking care of me modules of earmark E4 (passes KO and KP) the four Tell, show, step and repeat modules of earmark E5 (passes KQ and KR) and the five Letters tracing modules of earmark E6 (pass KS), plus the two Very First Steps feelings modules of earmark E12 (pass MD) and its One more and one fewer and Listen and Point's Words that rhyme (pass ME), plus Very First Steps' Can I play too? and First Steps' three feelings lessons of earmarks E12 and E13 (pass MN), plus First Steps' Let's play together of earmark E13 and Listen and Point's Two steps and Two ideas and First Sounds and Letters' Three steps of earmarks E12 and E13 (pass MO), plus Listen and Point's Learning words and People and events, Very First Steps' Talking with a friend, and First Sounds and Letters' More learning words and Words that go together of earmarks E12 and E13 (pass MQ), plus the nine second halves of Mikey's answer to Q70 (pass MR: four of pre-K 3's, five of pre-K 4's), plus Very First Steps' Say what you need and First Steps' Say it to fit and First Sounds and Letters' Things we do of earmarks E12 and E13 (pass MS), plus Very First Steps' A voice to fit the place, Listen and Point's My voice goes up and down and First Sounds and Letters' My voice tells more of earmarks E12 and E13 (pass MV), plus Listen and Point's Say it in a sentence and One cat, two cats and First Sounds and Letters' Longer sentences and Words that change of earmarks E12 and E13 (pass MW), plus First Sounds and Letters' She, he and they, the second half of Words that change by Mikey's Q70 at his answer to Q83, and Listen and Point's Words in a sentence and First Sounds and Letters' Count the words of earmarks E12 and E13 (pass MX), plus Listen and Point's Two words make one and First Sounds and Letters' Clap the beats of earmarks E12 and E13 (pass MY), plus Listen and Point's Cat or hat? and First Sounds and Letters' Same word or different? of earmarks E12 and E13 (pass MZ), plus Listen and Point's Sun and sock and First Sounds and Letters' Think of a word of earmarks E12 and E13 and Put the beats together, Clap the beats' second half by earmark A75 (pass NA), plus Listen and Point's Dog and frog and First Sounds and Letters' Star and spoon and Make a rhyme of earmarks E12 and E13 (pass NB), plus Listen and Point's Sounds in a word and Draw and tell and First Sounds and Letters' The very first sound, Sound by sound and Write to tell of earmarks E12 and E13 (pass NC)
   const mixed = ['counting-k', 'reading-3', 'letters-k'];
   ok('without a license only the free courses open; with one, all of them do', JSON.stringify(L.openCourseIds(mixed, false)) === JSON.stringify(['counting-k', 'letters-k']) && L.openCourseIds(mixed, true).length === 3);
   ok('the app carries a public key only, marked as the development key until launch', !('d' in L.LICENSE_PUBLIC_KEY) && L.LICENSE_KEY_IS_DEVELOPMENT === true);
@@ -24980,7 +25183,7 @@ const oi1tLesson = async (cfg) => {
     nears: (nearOf) => ({ which: nearOf('p3-copy-which', () => true, (q) => ({ ...q, visual: { kind: 'copy', rows: [['red', 'red', 'blue', 'blue']] } })), gap: nearOf('p3-copy-gap', () => true, (q) => ({ ...q, visual: { kind: 'copy', rows: [q.visual.rows[0], q.visual.rows[0]] } })),
       yesno: nearOf('p3-copy-yesno', (q) => q.answer === 'Yes', (q) => ({ ...q, visual: { kind: 'copy', rows: [q.visual.rows[0], [...q.visual.rows[0]].reverse()] } })), not: nearOf('p3-copy-not', () => true, (q) => ({ ...q, choices: q.choices.map(() => q.answer) })),
       hear: nearOf('p3-copy-hear', (q) => q.answer === 'Yes', (q) => ({ ...q, story: q.story.replace(/Now listen again: ([a-z]+), ([a-z]+),/, 'Now listen again: $2, $1,') })) }) });
-  ok(`Copy the pattern holds its rules (pass OI, engineer E1, and fix engineer FA): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice, of the bound) ${r.info.habits.join(', ')}; the tiles offered alone ${r.info.words.join(', ')} (its plant ${r.info.wordsPlant}); the question alone ${r.info.asked.join(', ')} (its plant, the which kind as first built, ${r.info.askedPlant}); the row alone ${r.info.row.join(', ')} (its plant ${r.info.rowPlant}); one word ${r.info.yesno.join(', ')}; ${r.info.nears} near misses; the echo ${r.info.echo} (keys made each bank's own, ${r.info.echoPlant}); since round one's fixes (fix engineer FA): ${r.info.truths} sentences and names read true of their rows (${r.info.truthPlants} false ones planted alone, and describeChoice saying a row backwards, each caught); the heard setup printed "${r.info.printed}"; ${r.info.order}; every row offered, under or heard of the lesson's kinds (its plants: ${r.info.kindPlants} questions off kind, each caught); since round two's fixes (fix engineer FB), each other kind's share of the rows of another kind ${r.info.shares} (its plants ${r.info.sharePlants}, each caught); every run of pieces a line says on its picture and every modeled answer its picture's (${r.info.linePlants} plants caught); every part's plant caught`,
+  ok(`Copy the pattern holds its rules (pass OI, engineer E1, and fix engineer FA): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice, of the bound) ${r.info.habits.join(', ')}; the tiles offered alone ${r.info.words.join(', ')} (its plant ${r.info.wordsPlant}); the question alone ${r.info.asked.join(', ')} (its plant, the which kind as first built, ${r.info.askedPlant}); the row alone ${r.info.row.join(', ')} (its plant ${r.info.rowPlant}); one word ${r.info.yesno.join(', ')}; ${r.info.nears} near misses; the echo ${r.info.echo} (keys made each bank's own, ${r.info.echoPlant}); since round one's fixes (fix engineer FA): ${r.info.truths} sentences and names read true of their rows (${r.info.truthPlants} false ones planted alone, and describeChoice saying a row backwards, each caught); the heard setup printed "${r.info.printed}"; ${r.info.order}; every row offered, under or heard of the lesson's kinds (its plants: ${r.info.kindPlants} questions off kind, each caught); since round two's fixes (fix engineer FB), each other kind's share of the rows of another kind ${r.info.shares} (its plants ${r.info.sharePlants}, each caught); every run of pieces a line says on its picture and every modeled answer its picture's (${r.info.linePlants} plants caught); every kind a bank draws (${r.info.named}) drawn and named on a line; every part's plant caught`,
     r.badNow.length === 0 && r.missed.length === 0, JSON.stringify({ bad: Object.fromEntries(r.badNow.map((k) => [k, r.bad[k]])), missed: r.missed }));
 })(); }
 { await (async () => { const r = await oi1tLesson({ mod: 'copy-a-pattern', names: ['Ulysses', 'Sunniva'], paint: 'P246', paintStep: 1, page: 'D365', pin: ['first-steps-pk', 3], requires: ['same-and-different'], before: ['patterns'], byPictureAt: 0.95,
@@ -25029,7 +25232,577 @@ const oi1tLesson = async (cfg) => {
       gap: nearOf('p4-copy-gap', () => true, (q) => ({ ...q, visual: { kind: 'copy', rows: [q.visual.rows[0], q.visual.rows[1].map((t) => (t === '?' ? q.visual.rows[0][0] : '?'))] } })),
       yesno: nearOf('p4-copy-yesno', (q) => q.answer === 'Yes', (q) => ({ ...q, visual: { kind: 'copy', rows: [q.visual.rows[0], [...q.visual.rows[0]].reverse()] } })),
       hear: nearOf('p4-copy-hear', (q) => q.answer === 'Yes', (q) => ({ ...q, story: q.story.replace(/Now listen again: [a-z]+, /, 'Now listen again: ') })) }) });
-  ok(`Copy it again holds its rules (pass OI, engineer E1, and fix engineer FA): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice, of the bound) ${r.info.habits.join(', ')}; the tiles offered alone ${r.info.words.join(', ')} (its plant ${r.info.wordsPlant}); the question alone ${r.info.asked.join(', ')} (its plant ${r.info.askedPlant}); the row alone ${r.info.row.join(', ')} (its plant ${r.info.rowPlant}); one word ${r.info.yesno.join(', ')}; ${r.info.nears} near misses; the echo ${r.info.echo} (keys made each bank's own, ${r.info.echoPlant}); since round one's fixes (fix engineer FA): ${r.info.truths} sentences and names read true of their rows (${r.info.truthPlants} false ones planted alone, and describeChoice saying a row backwards, each caught); the heard setup printed "${r.info.printed}"; ${r.info.order}; every row offered, under or heard of the lesson's kinds (its plants: ${r.info.kindPlants} questions off kind, each caught); since round two's fixes (fix engineer FB), each other kind's share of the rows of another kind ${r.info.shares} (its plants ${r.info.sharePlants}, each caught); every run of pieces a line says on its picture and every modeled answer its picture's (${r.info.linePlants} plants caught); every part's plant caught`,
+  ok(`Copy it again holds its rules (pass OI, engineer E1, and fix engineer FA): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice, of the bound) ${r.info.habits.join(', ')}; the tiles offered alone ${r.info.words.join(', ')} (its plant ${r.info.wordsPlant}); the question alone ${r.info.asked.join(', ')} (its plant ${r.info.askedPlant}); the row alone ${r.info.row.join(', ')} (its plant ${r.info.rowPlant}); one word ${r.info.yesno.join(', ')}; ${r.info.nears} near misses; the echo ${r.info.echo} (keys made each bank's own, ${r.info.echoPlant}); since round one's fixes (fix engineer FA): ${r.info.truths} sentences and names read true of their rows (${r.info.truthPlants} false ones planted alone, and describeChoice saying a row backwards, each caught); the heard setup printed "${r.info.printed}"; ${r.info.order}; every row offered, under or heard of the lesson's kinds (its plants: ${r.info.kindPlants} questions off kind, each caught); since round two's fixes (fix engineer FB), each other kind's share of the rows of another kind ${r.info.shares} (its plants ${r.info.sharePlants}, each caught); every run of pieces a line says on its picture and every modeled answer its picture's (${r.info.linePlants} plants caught); every kind a bank draws (${r.info.named}) drawn and named on a line; every part's plant caught`,
+    r.badNow.length === 0 && r.missed.length === 0, JSON.stringify({ bad: Object.fromEntries(r.badNow.map((k) => [k, r.bad[k]])), missed: r.missed }));
+})(); }
+// Pass OJ (engineer E1): Full and empty (pre-K 3) and Which holds more? (pre-K 4) hold their rules, read in parts as oi1tLesson reads the
+// pattern lessons, the parts that fit containers kept and the rest made for them. The parts, in plain terms:
+//   1. every question keyed for the echo rule, and every bank dealt in a round;
+//   2. the blind habits: the first button, one choice always, a yes or no's Yes share, and a picture that tells a yes or no or a which
+//      holds more by itself, each under its bound in the 2,000 and in the rounds as built;
+//   2b and 2c. the tiles offered alone and the question alone, read at every bank whose picture holds what the child must look at, each
+//      under its bound, and named where the question's own words are the lesson (cfg.askedIsLesson, with the reason);
+//   3. no one word of a yes or no's question or story tells its answer;
+//   4. every answer worked out again (PREK_DERIVE, this test's own reading), and the near misses give none;
+//   5. every wrong choice has a reason, about the tapped one, that never names the answer's own picture;
+//   6. every bank's question asked and answered on a lesson line, in its own words;
+//   7. the capacities: the code's sizes are this test's, every pair holds one to two and every same pair one to one, every pour the code
+//      draws is the one this test works out, the half full level drawn holds half, and the taller one and the bigger drawing hold more in
+//      exactly half the pairs, a plant (a size changed) caught;
+//   8. the turns and the try-it paragraph safe: water with a grown-up beside, nothing small enough to choke on, and every line at the
+//      water with a grown-up or the teacher in it;
+//   9. every picture drawn, at every place, at one scale for a question;
+//   10. the names, the painting and the coloring page; 11. the citations; 12. the lesson's place;
+//   13. the echo rule: no round shows one container (pre-K 3) or one pair (pre-K 4) twice, and a triple dose within its bound;
+//   14. the truth judge (oj1tTruths) on every explanation, reason and tile's name, with false sentences planted;
+//   15. the children who know part of the rule, each measured in rounds as built under a bound near its reading, each with a plant;
+//   16. every lesson line's words and its picture agree, both ways, and every modeled answer is the one its picture gives.
+const oj1tLesson = async (cfg) => {
+  const MOD = cfg.mod; const mod = L.getModule(MOD); const BANKS = [...new Set(mod.generators)]; const script = mod.lesson.script;
+  const gen = (g, n) => Array.from({ length: n }, (_, i) => ({ ...L.generateQuestion(g, i + 1), genId: g }));
+  const pct = (v) => Math.round(v * 1000) / 10; const sentencesOf = (t) => String(t).split(L.SENTENCE_BREAK).map((x) => x.trim()).filter(Boolean);
+  const { roundsOf: blindRounds } = await import('../tools/blind-read.mjs');
+  const RG = blindRounds(L, MOD, 1000); const played = [...RG.first, ...RG.later];
+  const q2000 = Object.fromEntries(BANKS.map((g) => [g, gen(g, 2000)])); const bad = {}; const plants = {}; const info = {};
+  const isYN = (g) => q2000[g][0].choices.includes('Yes');
+  const pk4 = /^p4-/.test(BANKS[0]); const tileOf = pk4 ? oj1tHold : oj1tFill;
+  // 1. Keyed, and every kind dealt.
+  const keyed = (q) => Array.isArray(q.aboutWords) && q.aboutWords.length > 0 && q.aboutWords.every((w) => typeof w === 'string' && w.trim().length > 0);
+  const kindShort = (RR) => RR.filter((r) => new Set(r.map((q) => q.genId)).size < BANKS.length).length / RR.length;
+  info.short = pct(kindShort(played));
+  bad.keys = [...BANKS.filter((g) => !q2000[g].slice(0, 400).every(keyed)), ...(kindShort(played) > 0.03 ? ['kinds handed on'] : [])];
+  plants.keys = !keyed({ ...q2000[BANKS[0]][0], aboutWords: [] }) && kindShort([played[0].filter((q) => q.genId !== BANKS[0])]) === 1;
+  // 2. The blind habits, in the 2,000 and in each group of the rounds as built (first, later, a triple dose, a Quick Review).
+  const groups = (g) => { const of = (RR) => RR.flatMap((r) => r.filter((q) => q.genId === g)); return [q2000[g], of(RG.first), of(RG.later), of(RG.dose), of(RG.review)].filter((qs) => qs.length >= 30); };
+  const limOf = (p, n) => p + Math.max(0.06, 3 * Math.sqrt((p * (1 - p)) / n));
+  const firstBtn = (qs) => qs.filter((q) => String(q.choices[0]) === String(q.answer)).length / qs.length;
+  const oneChoice = (qs) => { const all = [...new Set(qs.flatMap((q) => q.choices.map(String)))]; return Math.max(...all.map((w) => qs.reduce((n, q) => n + (q.choices.includes(w) ? (q.answer === w ? 1 : 0) : 1 / q.choices.length), 0) / qs.length)); };
+  const onlyBy = (key) => (qs) => { const t = {}; for (const q of qs) { const k = key(q); t[k] = t[k] || {}; t[k][q.answer] = (t[k][q.answer] || 0) + 1; }
+    return qs.reduce((n, q) => { const k = key(q); const score = (c) => (t[k][c] || 0) - (c === q.answer ? 1 : 0); const best = Math.max(...q.choices.map(score)); const tied = q.choices.filter((c) => score(c) === best); return n + (tied.includes(q.answer) ? 1 / tied.length : 0); }, 0) / qs.length; };
+  // The picture alone: what a question draws above its tiles (a container at pre-K 3's yes or no, a pour at pre-K 4), never the tiles, so a
+  // child who reads only the drawing (it spills, so tap the first one; it is full, so say Yes) is held to chance.
+  const pictureOnly = onlyBy((q) => JSON.stringify(q.visual));
+  const yesShare = (qs) => qs.filter((q) => q.answer === 'Yes').length / qs.length;
+  const habits = BANKS.map((g) => { const gs = groups(g); const p = 1 / q2000[g][0].choices.length; const drawn = q2000[g].some((q) => q.visual);
+    return { g, n: gs.length, lim: limOf(p, Math.min(...gs.map((qs) => qs.length))), first: Math.max(...gs.map(firstBtn)), one: Math.max(...gs.map(oneChoice)), yes: isYN(g) ? [Math.min(...gs.map(yesShare)), Math.max(...gs.map(yesShare))] : null, byPic: drawn ? Math.max(...gs.map(pictureOnly)) : null }; });
+  info.habits = habits.map((h) => `${h.g} ${pct(h.first)}/${pct(h.one)} of ${pct(h.lim)}${h.yes ? ` Yes ${pct(h.yes[0])} to ${pct(h.yes[1])}` : ''}${h.byPic !== null ? ` (the picture alone ${pct(h.byPic)})` : ''}`);
+  // One choice always is held at every bank but those in cfg.askedIsLesson (part 2c): which cup is full is answered by the full cup each
+  // time it is shown, so a child who always taps the full cup is right there by the lesson, and part 15's level children (full-only and
+  // empty-only at pre-K 3; full, spill and room to spare at pre-K 4) read that habit across the lesson's rounds and bank by bank instead.
+  // At pre-K 4 cfg.askedIsLesson covers every bank (since pass OJ's fix round said so here: round one's lesson read found the comment said
+  // "those whose question asks for a level by its word", which at pre-K 4 was no bank), each with its true reason in the config below.
+  bad.habits = habits.filter((h) => h.n < 4 || h.first >= h.lim || (h.one >= h.lim && !Object.hasOwn(cfg.askedIsLesson, h.g)) || (h.yes && (h.yes[0] < 0.4 || h.yes[1] > 0.6)) || (h.byPic !== null && h.byPic >= h.lim)).map((h) => h.g);
+  const picBank = BANKS.find((g) => q2000[g][0].visual);
+  const leaning = q2000[BANKS[1]].map((q) => ({ ...q, choices: [q.answer, ...q.choices.filter((c) => c !== q.answer)] }));
+  // Its plants: the first button leaned, and a picture bank whose picture tells its answer (each question asked only the one way its picture answers).
+  const told = q2000[picBank].filter((q) => (isYN(picBank) ? q.answer === 'Yes' : /more/.test(q.prompt)));
+  plants.habits = firstBtn(leaning) >= 0.9 && pictureOnly(told) >= limOf(1 / told[0].choices.length, told.length);
+  // 2b and 2c. The tiles offered alone (every bank but a yes or no), and the question alone (every bank), each at most its bound, a child
+  // who taps, of the set offered, or for the question asked, the one most often right across the bank. Where the question's own words
+  // are the lesson (cfg.askedIsLesson: which cup is full asks for the full one; which holds more names two containers whose sizes never
+  // change, so a child who has learned what each holds knows it), the reading is named and not held, with its reason.
+  const wordsOnly = onlyBy((q) => q.choices.map(String).sort().join('|'));
+  const askedOnly = onlyBy((q) => q.prompt);
+  const readOf = (fn, gs, p) => ({ v: Math.max(...gs.map(fn)), lim: limOf(p, Math.min(...gs.map((qs) => qs.length))) });
+  const held = (g) => !Object.hasOwn(cfg.askedIsLesson, g);
+  const words = BANKS.filter((g) => !isYN(g)).map((g) => ({ g, ...readOf(wordsOnly, groups(g), 1 / q2000[g][0].choices.length) }));
+  const asked = BANKS.map((g) => ({ g, ...readOf(askedOnly, groups(g), 1 / q2000[g][0].choices.length) }));
+  info.words = words.map((h) => `${h.g} ${pct(h.v)} of ${pct(h.lim)}${held(h.g) ? '' : ' (the lesson)'}`); info.asked = asked.map((h) => `${h.g} ${pct(h.v)} of ${pct(h.lim)}${held(h.g) ? '' : ' (the lesson)'}`);
+  bad.words = [...words, ...asked].filter((h) => held(h.g) && h.v >= h.lim).map((h) => h.g);
+  bad.askedIsLesson = Object.keys(cfg.askedIsLesson).filter((g) => !BANKS.includes(g) || !(cfg.askedIsLesson[g] || '').trim());
+  const heldBanks = BANKS.filter(held); const askPlant = q2000[heldBanks[0] || BANKS[0]].map((q) => ({ ...q, prompt: `${q.prompt} ${q.answer}` }));
+  info.askedPlant = pct(askedOnly(askPlant)); plants.words = askedOnly(askPlant) >= 0.9;
+  // 3. A yes or no told by one word of its question or story: for each word, the answer it most often has, under 60 percent over the
+  // bank's 2,000 questions, each word judged in 60 or more. Its plant: the No questions that say the bank's first container taken out.
+  const byWord = (qs, least = 60) => { const t = new Map(); for (const q of qs) for (const w of new Set(`${q.story || ''} ${q.prompt}`.toLowerCase().replace(/[?.,:!]/g, '').split(' ').filter(Boolean))) { if (!t.has(w)) t.set(w, { Yes: 0, No: 0 }); t.get(w)[q.answer] += 1; }
+    let worst = 0; let which = ''; for (const [w, v] of t) { const n = v.Yes + v.No; if (n < least) continue; const r = Math.max(v.Yes, v.No) / n; if (r > worst) { worst = r; which = w; } } return [worst, which]; };
+  const ynBank = BANKS.find(isYN);
+  info.yesno = BANKS.filter(isYN).map((g) => { const r = byWord(q2000[g]); return `${g} ${r[1]} ${pct(r[0])}`; });
+  bad.yesnoWords = BANKS.filter(isYN).filter((g) => byWord(q2000[g])[0] >= 0.6);
+  const firstPot = (tileOf(`${pk4 ? 'hold' : 'fill'}:${(q2000[ynBank][0].visual.show || q2000[ynBank][0].visual.pour)[0].split('-')[0]}-empty`) || {}).pot;
+  plants.yesnoWords = byWord(q2000[ynBank].filter((q) => !(q.answer === 'No' && `${q.story || ''} ${q.prompt}`.includes(pk4 ? oj1tSay(firstPot) : firstPot))))[0] >= 0.6;
+  // 4. Every answer worked out again, and the near misses give none.
+  const D = PREK_DERIVE; let read = 0; const wrongKey = [];
+  for (const g of BANKS) for (const q of q2000[g].slice(0, 600)) { read += 1; if (D[g](q) !== q.answer) wrongKey.push(`${g}: ${q.prompt}`); for (const c of q.choices) if (c !== q.answer && D[g]({ ...q, answer: c }) === c) wrongKey.push(`${g} keyed ${c}`); }
+  bad.derive = wrongKey.slice(0, 5);
+  const nearOf = (g, pickQ, change) => { const q = q2000[g].find(pickQ); return !!q && D[g](q) === q.answer && D[g](change(q)) !== q.answer; };
+  const nears = cfg.nears(nearOf); info.nears = Object.keys(nears).length; plants.derive = Object.values(nears).every(Boolean);
+  // 5. Every wrong choice has a reason, about the tapped one, and none points at the answer: never the answer's own name (the full cup, the
+  // tub), and never "the other one", "the empty one" or "the full one".
+  const POINT = /\bthe other one\b|\bthe (?:empty|full|first|second|bigger|smaller|taller) one\b/i;
+  const nameOf = (c) => (tileOf(c) ? (pk4 ? (tileOf(c).level === 'empty' ? `the ${oj1tSay(tileOf(c).pot)}` : OJ1T_LEVEL_SAID4[tileOf(c).level](tileOf(c).pot)) : OJ1T_LEVEL_SAID[tileOf(c).level](tileOf(c).pot)) : null);
+  const gives = (q) => Object.entries(q.whyNot || {}).filter(([c]) => c !== q.answer).some(([, v]) => { const why = String(v.why); const ans = nameOf(q.answer); return POINT.test(why) || (!!ans && new RegExp(`\\b${ans}\\b`, 'i').test(why)); });
+  const unexplained = (q) => q.choices.some((c) => c !== q.answer && !(q.whyNot || {})[c]);
+  bad.reasons = BANKS.flatMap((g) => q2000[g].slice(0, 600).filter((q) => gives(q) || unexplained(q)).map((q) => `${g}: ${q.prompt} ${q.answer}`)).slice(0, 5);
+  const one = q2000[BANKS[0]][0]; const other = one.choices.find((c) => c !== one.answer);
+  plants.reasons = gives({ ...one, whyNot: { ...one.whyNot, [other]: { name: 'That one', why: 'is not right. Look at the other one.' } } }) && unexplained({ ...one, whyNot: {} });
+  // 6. Every way of asking modeled on a line, in its bank's own words, its answer the next sentence (since pass OJ's fix round, fix engineer
+  // FA, each way, where until then a bank was modeled when any one of its ways was: round one's lesson read planted "Which holds less?"
+  // off its only line and this part raised nothing). A way (cfg.ways) is a prompt's pattern, and for a kind whose setup tells what
+  // happened (a fill, an empty or some put in; what each holds told), the setup's pattern too: every question a bank deals asks one
+  // of its ways, every way is dealt, and every way is asked and answered on a line, over a picture that bank's reading takes
+  // (cfg.lineQuestion gives undefined for a line of another kind: which holds more over a pour that spills is the spill kind's).
+  // Since pass OJ's second fix round (fix engineer FB; round two's lesson read, its S2: the banks asked about either container, the told
+  // pour and the yes or no each the other way round half the time, and no line did, and no part held it) a bank may have a second set of
+  // ways, cfg.dirWays: which container its question names first, the one poured from or the one poured into (a way's when reads the
+  // question and the story before it). Each set is read alone: every question asks one way of each set, and every way of each set is dealt
+  // and modeled on a line.
+  const lines = script.map((s) => s.say); const sents = lines.map(sentencesOf);
+  const SETS = [cfg.ways, cfg.dirWays || {}];
+  const fits = (w, prompt, story) => w.ask.test(prompt) && (!w.story || w.story.test(story)) && (!w.when || w.when(prompt, story));
+  const wayOf = (g, q, set = cfg.ways) => (set[g] || []).find((w) => fits(w, q.prompt, q.story || ''));
+  const modeledWay = (ls, g, w) => ls.some((l) => !!l.show && sentencesOf(l.say).some((s, i, ss) => !!ss[i + 1] && w.ans.test(ss[i + 1]) && fits(w, s, ss.slice(0, i).join(' ')) && cfg.lineQuestion(g, s, ss[i + 1], l.show, ss.slice(0, i).join(' ')) !== undefined));
+  const unasked = SETS.flatMap((set) => BANKS.filter((g) => (set[g] || []).length).flatMap((g) => q2000[g].slice(0, 600).filter((q) => !wayOf(g, q, set)).map((q) => `${g} asks no way: ${q.story || ''} ${q.prompt}`))).slice(0, 3);
+  const unmodeled = SETS.flatMap((set) => BANKS.flatMap((g) => (set[g] || []).filter((w) => !modeledWay(script, g, w)).map((w) => `${g} ${w.name} on no line`)));
+  const undealt = SETS.flatMap((set) => BANKS.flatMap((g) => (set[g] || []).filter((w) => !q2000[g].some((q) => wayOf(g, q, set) === w)).map((w) => `${g} ${w.name} never dealt`)));
+  bad.modeled = [...BANKS.filter((g) => !(cfg.ways[g] || []).length), ...unasked, ...unmodeled, ...undealt];
+  info.ways = SETS.reduce((n, set) => n + BANKS.reduce((m, g) => m + (set[g] || []).length, 0), 0);
+  // Its plants: every line's sentence that asks the first bank's first way taken out (that way then on no line), and cfg.wayPlant, a line
+  // of the lesson's own changed as round one planted it, caught by this part alone.
+  const w0 = cfg.ways[BANKS[0]][0];
+  const wp = cfg.wayPlant(script.map((l) => ({ ...l })));
+  plants.modeled = !modeledWay(script.map((l) => ({ ...l, say: sentencesOf(l.say).filter((t) => !w0.ask.test(t)).join(' ') })), BANKS[0], w0) && cfg.ways[wp[0]].some((w) => !modeledWay(wp[1], wp[0], w));
+  // 7. The capacities (pre-K 4's numbers, read at both ages since pre-K 3's bowl is the same drawing's shape): the code's sizes are this
+  // test's; every pair a which-holds-more asks holds one to two and every same pair one to one, within a percent; every pour the code draws
+  // (oj1Pour) is this test's (a pour with room to spare drawn half full); the half full level (oj1LevelAt) holds half, within a percent;
+  // and in the seven's pairs and in the twins' pairs alike, the taller one, the bigger drawing (its outline's area) and the wider one each
+  // hold more in exactly half, so no habit is right more often than a coin. Since pass OJ's fix round, the twins (OJ1T_SAY): each twin
+  // pair is two of one kind in two colors, each said by its color and its kind (oj1Name), the blue one holding more in exactly half of the
+  // pairs, so neither a name nor a color tells which holds more; the seven a child knows by name are OJ1_SEVEN. Its plants: the vase drawn
+  // taller, caught; and twin pairs whose blue one always holds more, caught.
+  const area = ([rb, rt, h]) => (rb + rt) * h; const wide = ([rb, rt]) => Math.max(rb, rt);
+  const capsRead = (sizes, twinPairs = L.OJ1_TWIN_PAIRS) => { const out = []; const pots = L.OJ1_POTS;
+    for (const [n, s] of Object.entries(sizes)) { const p = pots[n]; if (!p || p.rb !== s[0] || p.rt !== s[1] || p.h !== s[2]) out.push(`size of ${n}`); else if (Math.abs(L.oj1Cap(n) / oj1tCap(n) - 1) > 0.001) out.push(`holds of ${n}`); }
+    if (Object.keys(pots).length !== Object.keys(sizes).length) out.push('containers');
+    for (const [a, b] of [...L.OJ1_PAIRS, ...twinPairs]) { const r = Math.max(oj1tCap(a), oj1tCap(b)) / Math.min(oj1tCap(a), oj1tCap(b)); if (Math.abs(r - 2) > 0.02) out.push(`pair ${a} ${b} holds ${r.toFixed(3)} to one`); }
+    for (const [a, b] of [...L.OJ1_SAME, ...L.OJ1_TWIN_SAME]) if (Math.abs(oj1tCap(a) / oj1tCap(b) - 1) > 0.01) out.push(`same pair ${a} ${b}`);
+    for (const [a, b] of [...L.OJ1_PAIRS, ...twinPairs, ...L.OJ1_SAME, ...L.OJ1_TWIN_SAME].flatMap(([x, y]) => [[x, y], [y, x]])) { const want = { spill: 'spill', full: 'full', room: 'half' }[oj1tPour(a, b)]; if (L.oj1Pour(a, b) !== want) out.push(`pour ${a} into ${b}`); }
+    for (const n of Object.keys(sizes)) { const [rb, rt, h] = sizes[n]; const f = L.oj1LevelAt(n, 0.5); const rAt = rb + (rt - rb) * f; if (Math.abs(oj1tVol([rb, rAt, h * f]) / oj1tVol(sizes[n]) - 0.5) > 0.005) out.push(`half of ${n}`); }
+    for (const [list, what] of [[L.OJ1_PAIRS, 'pairs'], [twinPairs, 'twin pairs']]) for (const [habit, size] of [['taller', (n) => sizes[n][2]], ['bigger drawing', (n) => area(sizes[n])], ['wider', (n) => wide(sizes[n])]]) {
+      const more = list.filter(([a, b]) => (size(a) > size(b)) === (oj1tCap(a) > oj1tCap(b))).length; if (more * 2 !== list.length) out.push(`the ${habit} one holds more in ${more} of ${list.length} ${what}`); }
+    const colorOf = (n) => (OJ1T_SAY[n] || '').split(' ')[0]; const kindOf = (n) => (OJ1T_SAY[n] || '').split(' ')[1];
+    for (const [a, b] of [...twinPairs, ...L.OJ1_TWIN_SAME]) if (!OJ1T_SAY[a] || !OJ1T_SAY[b] || kindOf(a) !== kindOf(b) || colorOf(a) === colorOf(b)) out.push(`twins ${a} ${b}`);
+    const blueMore = twinPairs.filter(([a, b]) => colorOf(oj1tCap(a) > oj1tCap(b) ? a : b) === 'blue').length; if (blueMore * 2 !== twinPairs.length) out.push(`the blue one holds more in ${blueMore} of ${twinPairs.length} twin pairs`);
+    for (const n of Object.keys(sizes)) if (L.oj1Name(n) !== oj1tSay(n)) out.push(`name of ${n}`);
+    if (JSON.stringify(L.OJ1_SEVEN) !== JSON.stringify(Object.keys(sizes).filter((n) => !OJ1T_SAY[n]))) out.push('the seven');
+    return out; };
+  bad.caps = capsRead(OJ1T_SIZES);
+  plants.caps = capsRead({ ...OJ1T_SIZES, vase: [10.5, 10.5, 80] }).length > 0 && capsRead(OJ1T_SIZES, [['bluejara', 'orangejara'], ['orangejarb', 'bluejarb'], ['bluecupb', 'orangecupb'], ['bluecupb', 'orangecupb']]).some((x) => /blue one holds more/.test(x));
+  // 7c. Each twin name pair dealt holding more, less and the same (since pass OJ's second fix round, fix engineer FB; round two's lesson
+  // read, its S5: the twins' same pairs never dealt passed, and then "Do the blue jar and the orange jar hold the same amount?" was always
+  // No): over the comparing banks' dealt pours, the blue one of each pair of names holds more, less and the same amount, each at least
+  // once. Its plant: the same pairs taken out of what was dealt, caught.
+  const twinDeals = (qs) => { const t = {}; for (const q of qs) { const pr = q.visual && Array.isArray(q.visual.pour) ? q.visual.pour : null; if (!pr || !pr.every((n) => OJ1T_SAY[n])) continue;
+    const blue = pr.find((n) => /^blue/.test(OJ1T_SAY[n])); const orange = pr.find((n) => n !== blue); if (!blue || !orange) continue; const k = `${OJ1T_SAY[blue]} and ${OJ1T_SAY[orange]}`; const rr = oj1tCap(blue) / oj1tCap(orange);
+    (t[k] = t[k] || new Set()).add(Math.abs(rr - 1) < 0.02 ? 'same' : rr > 1 ? 'more' : 'less'); } return t; };
+  const twinShort = (t) => { const kinds = [...new Set(Object.values(OJ1T_SAY).map((x) => x.split(' ')[1]))]; return kinds.filter((kd) => { const k = `blue ${kd} and orange ${kd}`; return !t[k] || t[k].size < 3; }); };
+  const compared = pk4 ? BANKS.filter((g) => /^p4-hold-(?:spill|room|yesno)$/.test(g)).flatMap((g) => q2000[g]) : [];
+  if (pk4) { bad.caps.push(...twinShort(twinDeals(compared)).map((kd) => `the blue ${kd} and the orange ${kd} not dealt holding more, less and the same`));
+    plants.caps = plants.caps && twinShort(twinDeals(compared.filter((q) => !q.visual || !Array.isArray(q.visual.pour) || oj1tPour(q.visual.pour[0], q.visual.pour[1]) !== 'full'))).length > 0; }
+  info.caps = `${Object.keys(OJ1T_SIZES).length} containers (${L.OJ1_SEVEN.length} by name and ${Object.keys(OJ1T_SAY).length} twins), ${L.OJ1_PAIRS.length} pairs, ${L.OJ1_TWIN_PAIRS.length} twin pairs and ${L.OJ1_SAME.length + L.OJ1_TWIN_SAME.length} same pairs`;
+  // 7b. The levels drawn (since pass OJ's fix round, round one's lesson read: no check read how high a container was drawn, and a level
+  // written into the screen code was held by nothing). One table in logic.mjs says how high each level of each container is drawn
+  // (OJ1_DRAWN, read by oj1DrawnLevel), and the screen draws every level from it and writes none of its own (oj1Container, OJ1Fill and
+  // OJ1Hold read from src/ui.jsx). This test reads each level again by its own sizes: full and spilling over at the rim, empty at nothing,
+  // pre-K 3's not full yet at half its height (its bowl at a quarter), and pre-K 4's with room to spare holding half of what it holds where the container is the
+  // bigger one of some pair (a pour of the smaller one into it leaves it just there) and a third for the rest. Its plants: pre-K 3's not
+  // full yet drawn full, and pre-K 4's full drawn at six tenths (round one's P16 and P17), each in the table and each written into the screen.
+  // Pre-K 3's bowl, short and wider at the top, is drawn not full yet at a quarter of its height (since pass OJ's second fix round: at
+  // half, in a row of three on a 320-pixel phone, about 4 pixels of cream showed between its rim and its water).
+  const levelsRead = (D) => { const out = []; for (const p of Object.keys(OJ1T_STUFF)) for (const [lv, want] of [['full', 1], ['empty', 0], ['half', p === 'bowl' ? 0.25 : 0.5]]) if (Math.abs(D('fill', p, lv) - want) > 1e-6) out.push(`${p} ${lv} drawn at ${D('fill', p, lv)}`);
+    const bigger = new Set([...L.OJ1_PAIRS, ...L.OJ1_TWIN_PAIRS].map(([a, b]) => (oj1tCap(a) > oj1tCap(b) ? a : b)));
+    for (const p of Object.keys(OJ1T_SIZES)) { for (const [lv, want] of [['full', 1], ['spill', 1], ['empty', 0]]) if (Math.abs(D('hold', p, lv) - want) > 1e-6) out.push(`${p} ${lv} drawn at ${D('hold', p, lv)}`);
+      const f = D('hold', p, 'half'); const [rb, rt, h] = OJ1T_SIZES[p]; const share = oj1tVol([rb, rb + (rt - rb) * f, h * f]) / oj1tVol(OJ1T_SIZES[p]); if (Math.abs(share - (bigger.has(p) ? 0.5 : 1 / 3)) > 0.005) out.push(`${p} with room to spare holds ${share.toFixed(3)}`); }
+    return out; };
+  const UI = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8');
+  const OJ1_UI = (src) => { const a = src.indexOf('function oj1Container('); const b = src.indexOf('// A group of things in their places', a); return a > 0 && b > a ? src.slice(a, b) : ''; };
+  const levelWired = (src) => { const t = OJ1_UI(src); return t.includes("oj1DrawnLevel('fill', x.pot, x.level)") && t.includes("oj1DrawnLevel('hold', a, 'empty')") && t.includes("oj1DrawnLevel('hold', b, after)") && t.includes("oj1DrawnLevel('hold', x.pot, x.lv)")
+    && t.includes('const fillTo = Math.max(0, Math.min(1, top)) * h;') && !/\b(?:full|half|empty|spill)'?\s*:\s*-?[\d.]/.test(t) && !/'(?:full|half|empty|spill)'\s*\?\s*(?:0?\.\d+|[01])\b/.test(t) && !/oj1LevelAt\(|OJ1_TOP4/.test(t); };
+  bad.levels = [...levelsRead(L.oj1DrawnLevel), ...(levelWired(UI) ? [] : ['the screen draws a level of its own, or not from oj1DrawnLevel'])];
+  plants.levels = levelsRead((k, p, lv) => (k === 'fill' && lv === 'half' ? 1 : L.oj1DrawnLevel(k, p, lv))).length > 0 && levelsRead((k, p, lv) => (k === 'hold' && lv === 'full' ? 0.6 : L.oj1DrawnLevel(k, p, lv))).length > 0
+    && !levelWired(UI.replace("oj1DrawnLevel('fill', x.pot, x.level)", "({ full: 1, empty: 0, half: 1 })[x.level] ?? 0")) && !levelWired(UI.replace("oj1DrawnLevel('hold', x.pot, x.lv)", "(x.lv === 'full' ? 0.6 : oj1DrawnLevel('hold', x.pot, x.lv))"))
+    && !levelWired(UI.replace("oj1DrawnLevel('hold', x.pot, x.lv)", "({ full: 0.6, spill: 1, empty: 0 })[x.lv] ?? 0.5"));
+  // 8. The turns safe: water with a grown-up beside, nothing small enough to choke on (beans, rice, beads, marbles, buttons, coins, small
+  // blocks, AAP's list, r911 part 4 item 20). Since pass OJ's fix round (round one's lesson read, its C8: the rule read a place, a water
+  // table, a sink or a bath, and not water, so "Bram carries a bucket of water alone" passed) every line, every paragraph and every
+  // question's story and setup is read: a text in which someone fills, pours, carries, splashes or plays with water, or that names a place
+  // at water (a water table, a sink, a bath, a tub of water, a pool or a pond) with no water named, names a grown-up or the teacher, or says
+  // we (the grown-up's own voice beside the child), or is a lesson line after the one that puts the teacher right beside the children; and
+  // none says alone or on their own. The questions' words and the painting and the page are read for the small things too.
+  const SMALL = /\bbeans?\b|\brice\b|\bbeads?\b|\bmarbles?\b|\bbuttons?\b|\bcoins?\b|\bsmall blocks?\b|\blittle blocks?\b|\btiny\b|\bin (?:your|his|her) mouth\b/i;
+  const turns = script.filter((s) => s.show === null).map((s) => s.say); const tryIt = mod.lesson.paragraphs[mod.lesson.paragraphs.length - 1];
+  // Someone acting on water: a doing word and then water in one sentence (the water spilling over or filling a bowl is what water does).
+  const WATER_DO = /\b(?:fill|fills|filled|pour|pours|poured|carr(?:y|ies|ied)|splash(?:es)?|plays?|dips?|scoops?)\b[^.!?]*\bwater\b/i;
+  const WATER_PLACE = /\bwater table\b|\bsink\b|\bbath(?:tub)?\b|\bbath time\b|\bpool\b|\bpond\b/i;
+  const ALONE = /\balone\b|\bby (?:him|her|them|your)sel(?:f|ves)\b|\bon (?:his|her|their|your) own\b/i;
+  const BESIDE = /\b(?:grown-up|teacher)\b|\bwe\b/i;
+  const sceneAt = (ls) => ls.findIndex((t) => /\b(?:teacher|grown-up)\b[^.]*\bbeside\b|\bbeside\b[^.]*\b(?:teacher|grown-up)\b/i.test(t));
+  const qWords = BANKS.flatMap((g) => q2000[g].slice(0, 400).map((q) => `${q.story || ''} ${q.prompt} ${q.explain}`));
+  const qSetups = BANKS.flatMap((g) => q2000[g].slice(0, 400).map((q) => `${q.story || ''} ${q.prompt}`));
+  const pic = mod.lesson.pictures[0];
+  // Since pass OJ's second fix round (fix engineer FB; round two's lesson read, its S5: "We fill the bathtub right to the top." on a line
+  // after the scene's, a pond on pre-K 3's line 3 and a child carrying a tub of water to the sink each passed, since any line after the
+  // scene's was safe and we counted as a grown-up anywhere): the scene's grown-up covers only the scene's own place (the place its line
+  // names), so a line that names another water place (a sink, a bath, a bathtub, a pool or a pond) or has a child carry water needs its own
+  // grown-up or teacher; we counts as the grown-up's own voice only in a question's setup, and never beside a bath, a pool or a pond; and
+  // a line before the scene's, or a paragraph, needs its own grown-up or teacher.
+  const CARRY = /\bcarr(?:y|ies|ied|ying)\b/i; const DEEP = /\bbath(?:tub)?\b|\bbath time\b|\bpool\b|\bpond\b/i;
+  const waterRead = (ls, ps, qs) => { const at = sceneAt(ls); const out = []; const home = at >= 0 ? (WATER_PLACE.exec(ls[at]) || [''])[0].toLowerCase() : '';
+    const places = (t) => [...t.matchAll(new RegExp(WATER_PLACE.source, 'gi'))].map((m) => m[0].toLowerCase());
+    const read = (t, scene, setup) => { const wet = WATER_DO.test(t) || WATER_PLACE.test(t); if (!wet) return;
+      if (ALONE.test(t)) { out.push(`water alone: ${t.slice(0, 50)}`); return; }
+      const own = /\b(?:grown-up|teacher)\b/i.test(t) || (setup && /\bwe\b/i.test(t) && !DEEP.test(t));
+      const elsewhere = places(t).some((x) => x !== home) || CARRY.test(t);
+      if ((!scene || elsewhere) && !own) out.push(`water with no grown-up of its own: ${t.slice(0, 50)}`); };
+    ls.forEach((t, i) => read(t, at >= 0 && i >= at, false)); ps.forEach((t) => read(t, false, false)); qs.forEach((t) => read(t, false, true)); return out; };
+  // The turns and the try-it paragraph: a grown-up right beside the child (since pass OJ's second fix round; "a grown-up near" passed).
+  const safeRead = (tt, qw) => [...[...tt, ...qw, pic.alt].filter((t) => SMALL.test(t)).map((t) => t.slice(0, 50)), ...[...tt].filter((t) => !/\bgrown-up\b[^.]*\bright beside\b/.test(t)).map((t) => `no grown-up right beside: ${t.slice(0, 40)}`)];
+  bad.safe = [...safeRead([...turns, tryIt], qWords), ...waterRead(lines, mod.lesson.paragraphs, [...new Set(qSetups)])].slice(0, 5);
+  // Its plants: rice in a turn; a turn with a grown-up near; a line after the scene's that carries water alone (round one's C8); a line
+  // before it at the water table with no grown-up; a paragraph that names a sink and no water; a question's story that pours water with no
+  // one beside; and round two's: a line after the scene's that fills a bathtub with we, one that sends a child to a pond, and one where a
+  // child carries water to the sink, each with no grown-up of its own.
+  const after = (t) => [...lines.slice(0, Math.max(0, sceneAt(lines)) + 1), t, ...lines.slice(Math.max(0, sceneAt(lines)) + 1)];
+  plants.safe = safeRead(['Now pour some rice from a cup into a bowl, with a grown-up right beside you.'], []).length > 0 && safeRead(['Now you try, with a grown-up near. Fill a cup with water.'], []).length > 0
+    && waterRead(after(`${cfg.names[0]} carries a bucket of water alone.`), [], []).length > 0
+    && waterRead([`${cfg.names[0]} plays at the water table.`, ...lines], [], []).length > 0 && waterRead(lines, [`${cfg.names[1]} plays at the sink.`], []).length > 0 && waterRead(lines, [], [`${cfg.names[1]} pours the water into the bowl. Which picture shows the bowl now?`]).length > 0
+    && waterRead(after('We fill the bathtub right to the top. Here are two jars.'), [], []).length > 0 && waterRead(after(`${cfg.names[1]} can dip it in the pond for more.`), [], []).length > 0
+    && waterRead(after(`${cfg.names[1]} carries the tub of water to the sink.`), [], []).length > 0;
+  // 9. Every picture drawn and named, and drawn at every place, at one scale for a question.
+  const shows = [...script.flatMap((s) => (s.show ? [s.show] : [])), mod.lesson.example, ...BANKS.flatMap((g) => q2000[g].slice(0, 400).map((q) => q.visual).filter(Boolean))];
+  const drawable = (v) => (v.kind === 'fill' && !pk4 ? Array.isArray(v.show) && v.show.length >= 1 && v.show.length <= 3 && v.show.every((s) => !!oj1tFill(`fill:${s}`)) && v.show.every((s) => L.oj1FillOf(`fill:${s}`))
+    : v.kind === 'hold' && pk4 ? (Array.isArray(v.pour) ? v.pour.length === 2 && !!oj1tPour(v.pour[0], v.pour[1]) && !!L.oj1Pour(v.pour[0], v.pour[1]) : Array.isArray(v.show) && v.show.length >= 1 && v.show.length <= 3 && v.show.every((s) => !!oj1tHold(`hold:${s}`))) : false);
+  const tiles = [...new Set(BANKS.flatMap((g) => q2000[g].slice(0, 400).flatMap((q) => q.choices)).filter((c) => !['Yes', 'No'].includes(c)))];
+  bad.drawn = [...shows.filter((v) => !drawable(v)).map((v) => JSON.stringify(v).slice(0, 80)), ...tiles.filter((c) => !tileOf(c) || L.describeChoice(c) !== (pk4 ? OJ1T_LEVEL_SAID4 : OJ1T_LEVEL_SAID)[tileOf(c).level](tileOf(c).pot).replace(/^The /, 'the '))].slice(0, 5);
+  // Wired: the two drawings, the picture's two kinds, a tile's two kinds, each pre-K 4 drawing from the code's own sizes and pours, and a
+  // tile's container drawn at the scale of every container among its question's answers (sizeBy, the tiles themselves since pass OJ's fix
+  // round, so a tile spilling over gives every tile of its question the same room beside it), so no tile's size is its own. The level each
+  // is drawn at is part 7b's.
+  const wired = (src) => /function OJ1Fill\(/.test(src) && /function OJ1Hold\(/.test(src) && src.includes("if (visual.kind === 'fill') return") && src.includes("if (visual.kind === 'hold') return")
+    && src.includes(': /^fill:[a-z]+-[a-z]+$/.test(c) ? <OJ1Fill') && src.includes(' : /^hold:[a-z]+-[a-z]+$/.test(c) ? <OJ1Hold show={[c.slice(5)]} sizeBy={(q && Array.isArray(q.choices) ? q.choices : []).filter((x) => oj1HoldOf(x))}')
+    && src.includes('const after = oj1Pour(a, b); if (!after) return null;') && /'dots', 'fill', 'hold', 'swatch'/.test(src) && /\|fingers\|fill\|hold\|/.test(src);
+  bad.wired = wired(UI) ? [] : ['OJ1Fill or OJ1Hold not drawn at every place, or not at one scale'];
+  // 9b. Every named kind a bank draws is drawn and named on a line (since pass OJ's second fix round, fix engineer FB; round two's lesson
+  // read, its S1: the twin cups were the picture of about a quarter of the comparing questions and on no line, since this part held only
+  // that a bank's picture can be drawn). A kind is a container as a child hears it named, at pre-K 4 its name (oj1tSay: the glass, the
+  // blue jar), at pre-K 3 the container; a line names it when it says the name (one of the seven never inside a twin's, so "the blue jar"
+  // does not name the jar) and draws one that wears it, in a pour or a row. Its plant: cfg.namedPlant's line taken off (the twin cups'
+  // line at pre-K 4, the jars' at pre-K 3), caught.
+  const nameOfPot = (n) => (pk4 ? oj1tSay(n) : n);
+  const potsOf = (v) => (!v ? [] : Array.isArray(v.pour) ? v.pour : (v.show || []).map((t) => String(t).split('-')[0]));
+  const bankNames = [...new Set(BANKS.flatMap((g) => q2000[g].slice(0, 400).flatMap((q) => [...potsOf(q.visual), ...q.choices.map((c) => (tileOf(c) || {}).pot).filter(Boolean)])).map(nameOfPot))];
+  const namesOn = (ls) => new Set(ls.flatMap((l) => potsOf(l.show).map(nameOfPot).filter((nm) => new RegExp(`${/ /.test(nm) ? '' : '(?<!(?:blue|orange) )'}\\b${nm}(?:s|es)?\\b`, 'i').test(l.say))));
+  const onLines = namesOn(script);
+  bad.named = bankNames.filter((nm) => !onLines.has(nm)).map((nm) => `the ${nm} drawn and named on no line`);
+  info.named = bankNames.length;
+  const offLines = namesOn(script.filter((l) => !cfg.namedPlant.test(l.say)));
+  plants.named = bankNames.some((nm) => !offLines.has(nm));
+  plants.drawn = !drawable({ kind: pk4 ? 'hold' : 'fill', show: ['spoon-full'] }) && (!pk4 || !drawable({ kind: 'hold', pour: ['glass', 'tub'] })) && !wired(UI.replace("if (visual.kind === 'fill') return", "if (visual.kind === 'fill-') return"))
+    && !wired(UI.replace(' sizeBy={(q && Array.isArray(q.choices) ? q.choices : []).filter((x) => oj1HoldOf(x))}', ''));
+  // 10. The names, the painting and the page.
+  const elsewhere = L.MODULES.filter((m) => m.id !== MOD).filter((m) => cfg.names.some((n) => JSON.stringify(m.lesson).includes(n))).map((m) => m.id);
+  const LEDGER = readFileSync(new URL('../docs/ART-REQUESTS.md', import.meta.url), 'utf8');
+  const row = LEDGER.split('\n').find((l) => l.startsWith(`| ${cfg.paint} |`)) || ''; const scene = (row.split(' | ')[2] || '').replace(/ \(check: .*$/, '');
+  const { COLOR_PAGES } = await import('../src/stories.mjs'); const page = COLOR_PAGES[MOD];
+  bad.people = [...elsewhere, ...(pic.serial === cfg.paint && pic.step === cfg.paintStep && scene === pic.alt && row.split(' | ')[1] === MOD ? [] : ['painting']), ...(page && page[0] === cfg.page && LEDGER.includes(`| ${cfg.page} | lesson-${MOD} | ${page[1]} (check:`) ? [] : ['page']),
+    ...cfg.names.filter((n) => !lines[0].includes(n)), ...(SMALL.test(`${pic.alt} ${page ? page[1] : ''}`) ? ['something small in a picture'] : []), ...(/\bgrown-up\b|\bteacher\b/.test(pic.alt) ? [] : ['no grown-up in the painting'])];
+  plants.people = scene !== pic.alt + ' with a hat';
+  // 11. The citations: the 2027 outcome quoted whole and cited in part, with what waits; Head Start's goal and its progression quoted.
+  const src = mod.sources.join(' ');
+  const quoteOk = cfg.quotes.every((x) => src.includes(x)); const POINTER = /\bpass(?:es)? [A-Z]{2}\b|\bMikey\b|\bClaude\b|docs\/|\.(?:md|txt|mjs|json)\b|RULES-AUDIT|EARMARKS/;
+  bad.cites = [...(quoteOk ? [] : ['quote']), ...(POINTER.test(src) ? ['pointer'] : []), ...((src.match(/, in part, since/g) || []).length === 1 ? [] : ['in part']), ...(/are the child's own, which the app cannot see or hear/.test(src) ? [] : ['what waits'])];
+  plants.cites = POINTER.test(`${src} (EARMARKS E13)`) && !cfg.quotes.every((x) => src.replace(cfg.quotes[0], cfg.quotes[0].replace('capacity', 'size')).includes(x));
+  // 12. Its place.
+  const course = L.COURSES.find((c) => c.modules.some((m) => m.id === MOD));
+  bad.place = course.id === cfg.pin[0] && mod.order === cfg.pin[1] && JSON.stringify(mod.requires) === JSON.stringify(cfg.requires) && cfg.requires.every((r) => mod.requiresWhy.includes(L.getModule(r).title)) && mod.requiresWhy.includes(mod.title) && mod.skill === 'Sizes' && BANKS.length === 5 && L.moduleRules(MOD).questions === 5 && L.moduleRules(MOD).toMaster === 4 ? [] : ['place'];
+  // 13. The echo rule: what a question compares (its aboutWords: the container at pre-K 3, the pair at pre-K 4), so no first or later
+  // round shows one twice, at most the lesson's bound, and a triple dose read for repeats, missing banks and one question asked too often.
+  // What a question shows, read from the question itself, never its keys: at pre-K 3 the container, at pre-K 4 the pair a pour or a told
+  // pour names (in either order), by the names a child hears (since pass OJ's fix round: both twin pairs of jars are a blue jar and an
+  // orange jar), or the one container a which-is-full shows.
+  const keyOf = (q) => { const v = q.visual || {}; if (!pk4) { const f = oj1tFill(q.choices.find((c) => oj1tFill(c)) || `fill:${(v.show || [''])[0]}`); return f ? f.pot : null; }
+    const pr = Array.isArray(v.pour) ? v.pour : (/We fill the ([a-z]+) to the top and pour it all into the ([a-z]+)\./.exec(q.story || '') || []).slice(1, 3);
+    return pr.length === 2 ? [...pr].map(oj1tSay).sort().join(' ') : (oj1tHold(q.choices[0]) || {}).pot || null; };
+  const twice = (r) => r.some((q, j) => r.slice(0, j).some((p) => keyOf(p) === keyOf(q)));
+  const rate = (RR) => RR.filter(twice).length / RR.length;
+  const echoesIn = (r) => r.filter((q, j) => r.slice(0, j).some((p) => keyOf(p) === keyOf(q))).length;
+  const doseEchoes = (DD) => DD.reduce((n, r) => n + echoesIn(r), 0) / DD.length;
+  const lowest = (DD) => BANKS.map((g) => Math.min(...DD.map((r) => r.filter((q) => q.genId === g).length)));
+  const promptMost = (DD) => Math.max(...DD.map((r) => { const t = {}; for (const q of r) t[`${q.story || ''} ${q.prompt}`] = (t[`${q.story || ''} ${q.prompt}`] || 0) + 1; return Math.max(...Object.values(t)); }));
+  const RF = [...RG.first, ...RG.later]; const PROMPT_MAX = cfg.promptMax || 3;
+  info.echo = `${pct(rate(RG.first))} and ${pct(rate(RG.later))} percent of first and later rounds (bound ${pct(cfg.roundEcho)}); in a triple dose ${doseEchoes(RG.dose).toFixed(2)} questions showing one shown before (bound ${cfg.doseEcho}), each bank's lowest count ${BANKS.map((g, i) => `${g} ${lowest(RG.dose)[i]}`).join(', ')}, one question's words at most ${promptMost(RG.dose)} times (bound ${PROMPT_MAX})`;
+  bad.echo = [...(rate(RF) > cfg.roundEcho ? ['one shown twice in a round'] : []), ...(doseEchoes(RG.dose) > cfg.doseEcho ? ['shown again in a dose'] : []), ...(Math.min(...lowest(RG.dose)) < 1 ? ['a bank missing from a dose'] : []), ...(promptMost(RG.dose) > PROMPT_MAX ? ['one question asked too often in a dose'] : [])];
+  const withGens = (over, fn) => { const own = {}; for (const g of Object.keys(over)) { own[g] = L.GENERATORS[g]; L.GENERATORS[g] = over[g](own[g]); } try { return fn(); } finally { Object.assign(L.GENERATORS, own); } };
+  const R2 = withGens(Object.fromEntries(BANKS.map((g) => [g, (gn) => (rng) => { const q = gn(rng); return { ...q, aboutWords: (q.aboutWords || []).map((w) => `${g} ${w}`) }; }])), () => blindRounds(L, MOD, 300));
+  const R2F = [...R2.first, ...R2.later];
+  info.echoPlant = `${pct(rate(R2F))} of rounds, ${doseEchoes(R2.dose).toFixed(2)} in a dose`;
+  // A dose of fifteen at pre-K 3 holds six containers, so nine repeats are the fewest it can have (cfg.doseEcho, its floor): there the
+  // dose's plant reads nothing, and the round's plant and the prompt's plant are read.
+  plants.echo = rate(R2F) > Math.max(0.05, 3 * cfg.roundEcho) && (cfg.doseFloor || doseEchoes(R2.dose) > cfg.doseEcho) && promptMost(R2.dose.map((r) => [...r, ...Array(PROMPT_MAX).fill(r[0])])) > PROMPT_MAX;
+  // 14. The truth judge on every explanation, reason and tile's name (oj1tTruths), each sentence one it knows; its plants, false
+  // sentences each put alone in a real question, each caught.
+  const truthBad = []; let truthN = 0;
+  for (const g of BANKS) for (const q of q2000[g].slice(0, 600)) { const t = oj1tTruths(q); truthN += t.n; truthBad.push(...t.bad.map((b) => `${g}: ${b}`)); }
+  bad.truths = truthBad.slice(0, 5); info.truths = truthN;
+  const firstOf = (g, f = () => true) => (q2000[g] || []).find(f);
+  const truthPlants = cfg.truthPlants(firstOf); info.truthPlants = Object.keys(truthPlants).length;
+  plants.truths = Object.values(truthPlants).every((q) => q && oj1tTruths(q).bad.length > 0);
+  // 14b. At pre-K 4 every explanation and reason built again in this test's own words and compared whole (oj1tRebuilt, since pass OJ's
+  // second fix round); its plants: round two's, the spill kind's reason saying "It is too small" and the yes or no's "the water fills it",
+  // each inside an otherwise true sentence, caught.
+  const rebuilt = pk4 ? BANKS.flatMap((g) => q2000[g].slice(0, 600).flatMap((q) => oj1tRebuilt(g, q))) : [];
+  bad.rebuilt = rebuilt.slice(0, 5); info.rebuilt = pk4 ? BANKS.filter((g) => g !== 'p4-hold-full').length * 600 : 0;
+  if (pk4) { const sq = firstOf('p4-hold-spill', (x) => Object.values(x.whyNot)[0].why.startsWith('holds less. It cannot')); const yq = firstOf('p4-hold-yesno', (x) => /none spills\.$/.test(Object.values(x.whyNot)[0].why));
+    plants.rebuilt = !!sq && !!yq && oj1tRebuilt('p4-hold-spill', { ...sq, whyNot: Object.fromEntries(Object.entries(sq.whyNot).map(([k, w]) => [k, { ...w, why: 'holds less. It is too small, so the water spills over.' }])) }).length > 0
+      && oj1tRebuilt('p4-hold-yesno', { ...yq, whyNot: Object.fromEntries(Object.entries(yq.whyNot).map(([k, w]) => [k, { ...w, why: w.why.replace(/fills the [a-z ]+, and none spills/, 'fills it, and none spills') }])) }).length > 0; }
+  // 15. The children who know part of the rule, each read over the rounds as built (a round passed at four right of five), under a bound
+  // about three points over its reading (cfg.children), each with a plant that builds the rounds again in a way that child would pass.
+  // A child's score on a question is the chance it is right: 1, 0, or one over the tiles it would tap among. A bound may also hold a
+  // child's share right on one bank (cfg.children[k].banks), where a habit shows on that bank and is too small to move the rounds' pass
+  // rate (round one's lesson read: oj1What4 dealt spilling over three times in five, and which is full asked full eight times in ten, each
+  // passed every part).
+  const need = L.moduleRules(MOD).toMaster;
+  const atLeast = (ps, k) => { let d = [1]; for (const pr of ps) { const nx = Array(d.length + 1).fill(0); d.forEach((v, i) => { nx[i] += v * (1 - pr); nx[i + 1] += v * pr; }); d = nx; } return d.slice(k).reduce((x, y) => x + y, 0); };
+  const passBy = (RR, rd) => RR.reduce((n2, r) => n2 + atLeast(r.map(rd), need), 0) / RR.length;
+  const shareOn = (RR, rd, g) => { const qs = RR.flatMap((r) => r.filter((q) => q.genId === g)); return qs.length ? qs.reduce((n2, q) => n2 + rd(q), 0) / qs.length : 0; };
+  const hOf = (n) => OJ1T_SIZES[n][2]; const aOf = (n) => area(OJ1T_SIZES[n]); const wOf = (n) => wide(OJ1T_SIZES[n]);
+  // Which container a yes or no asks about, and the other: since pass OJ's fix round it may be the one poured into.
+  const ynAbout = (q) => { const [a, b] = q.visual.pour; const c = new RegExp(`^Does the ${OJ1T_N} hold (more|less) than the ${OJ1T_N}\\?$`).exec(q.prompt); if (!c) return null; const x = oj1tKey(c[1], a, b); return { x, y: x === a ? b : a, more: c[2] === 'more' }; };
+  // The child who reads size: taps the taller (the bigger drawing, the wider) for which holds more and the other for which holds less, says
+  // Yes to does the x hold more when the x is taller, and Yes to the same amount when the two are within a tenth; on the kinds that ask no
+  // comparison it is right, so its reading is the most it could pass.
+  const bySize = (size) => (q) => { const g = q.genId;
+    if (/^p4-hold-(?:spill|room)$/.test(g)) { const [x, y] = q.choices.map((c) => oj1tHold(c).pot); const big = size(x) > size(y) ? x : y; const small = big === x ? y : x; return `hold:${/more/.test(q.prompt) ? big : small}-empty` === q.answer ? 1 : 0; }
+    if (g === 'p4-hold-yesno') { const [a, b] = q.visual.pour; const s = ynAbout(q); const yes = s ? (s.more ? size(s.x) > size(s.y) : size(s.x) < size(s.y)) : Math.abs(size(a) / size(b) - 1) < 0.1; return (yes ? 'Yes' : 'No') === q.answer ? 1 : 0; }
+    return 1; };
+  // The child who knows only the seven's names (pre-K 4, round one's lesson read): has learned which of each pair of the seven holds more
+  // and is right on any question about them, and on the kinds that ask no comparison; on a twin pair, whose names never tell it, it guesses.
+  const twinQ = (q) => !!q.visual && Array.isArray(q.visual.pour) && q.visual.pour.some((n) => !!OJ1T_SAY[n]);
+  const byNames = (q) => (/^p4-hold-(?:spill|room|yesno)$/.test(q.genId) && twinQ(q) ? 0.5 : 1);
+  // The child who knows only one level (pre-K 3's full-only and empty-only; pre-K 4's full, spilling over and room to spare): always taps
+  // that level's tile where there is one, else guesses; at a yes or no says Yes when it sees that level (pre-K 4: when the pour ends there).
+  const byLevel = (lv) => (q) => { if (q.choices.includes('Yes')) { const d = oj1tFill(`fill:${q.visual.show[0]}`); return ((d.level === lv ? 'Yes' : 'No') === q.answer) ? 1 : 0; } const hit = q.choices.filter((c) => (oj1tFill(c) || {}).level === lv); return hit.length ? (hit.includes(q.answer) ? 1 / hit.length : 0) : 1 / q.choices.length; };
+  const ENDS = { spill: 'spill', full: 'full', room: 'half' };
+  const byLevel4 = (lv) => (q) => { if (q.choices.includes('Yes')) { const [a, b] = q.visual.pour; return ((ENDS[oj1tPour(a, b)] === lv ? 'Yes' : 'No') === q.answer) ? 1 : 0; } const hit = q.choices.filter((c) => (oj1tHold(c) || {}).level === lv); return hit.length ? (hit.includes(q.answer) ? 1 / hit.length : 0) : 1 / q.choices.length; };
+  // The child for whom full means something is in it (pre-K 3, round one's lesson read): the one not full yet is full to it, so it knows
+  // empty and takes full and not full yet for one; and the child who never taps the one in between and otherwise guesses (round one's
+  // lesson read, 18.8 percent of rounds when the one in between was never an answer but where there was no room for more).
+  const thinks = (c) => ((oj1tFill(c) || {}).level === 'empty' ? 'empty' : 'full');
+  const wantOf3 = (q) => (q.genId === 'p3-full-which' ? 'full' : q.genId === 'p3-full-empty' ? 'empty' : q.genId === 'p3-full-more' ? (/no room/.test(q.prompt) ? 'full' : 'empty') : /^We fill|\bsome\b/.test(q.story || '') ? 'full' : 'empty');
+  const bySomething = (q) => { if (q.choices.includes('Yes')) { const d = oj1tFill(`fill:${q.visual.show[0]}`); const seen = d.level === 'empty' ? 'empty' : 'full'; return (((/full\?$/.test(q.prompt) ? 'full' : 'empty') === seen ? 'Yes' : 'No') === q.answer) ? 1 : 0; }
+    const hit = q.choices.filter((c) => thinks(c) === wantOf3(q)); return hit.length ? (hit.includes(q.answer) ? 1 / hit.length : 0) : 1 / q.choices.length; };
+  const noMiddle = (q) => { if (q.choices.includes('Yes')) return 0.5; const ok = q.choices.filter((c) => (oj1tFill(c) || {}).level !== 'half'); return ok.includes(q.answer) ? 1 / ok.length : 0; };
+  const firstChild = (q) => (String(q.choices[0]) === String(q.answer) ? 1 : 0);
+  const levelOf = (c) => (oj1tFill(c) || oj1tHold(c) || {}).level;
+  // A plant's rounds: the named banks dealt so a share of their answers is one level (all of them when share is 1).
+  const weighted = (ids, lv, share = 1) => withGens(Object.fromEntries(ids.map((g) => [g, (gn) => (rng) => { const want = rng() < share; for (let k = 0; k < 60; k += 1) { const q = gn(rng); if ((levelOf(q.answer) === lv) === want) return q; } return gn(rng); }])), () => blindRounds(L, MOD, 300));
+  // A plant's rounds with no question in between at pre-K 3: no not-full-yet tile beside a full one where we can put more in or there is no
+  // room, and none with some put in.
+  const noHalf3 = () => withGens({ 'p3-full-more': (gn) => (rng) => { for (let k = 0; k < 60; k += 1) { const q = gn(rng); if (!q.choices.some((c) => levelOf(c) === 'half')) return q; } return gn(rng); },
+    'p3-full-after': (gn) => (rng) => { for (let k = 0; k < 60; k += 1) { const q = gn(rng); if (levelOf(q.answer) !== 'half') return q; } return gn(rng); } }, () => blindRounds(L, MOD, 300));
+  // A plant's rounds with the pairs a habit would pass (both lists, the seven's and the twins'), or with the twins made the seven's pairs.
+  const withLists = (lists, fn) => { const was = lists.map(([arr]) => [...arr]); lists.forEach(([arr, keep], i) => arr.splice(0, arr.length, ...keep(was[i]))); try { return fn(); } finally { lists.forEach(([arr], i) => arr.splice(0, arr.length, ...was[i])); } };
+  const pairsBy = (size) => () => { const keep = (xs) => xs.filter(([a, b]) => (size(a) > size(b)) === (oj1tCap(a) > oj1tCap(b))); return withLists([[L.OJ1_PAIRS, keep], [L.OJ1_TWIN_PAIRS, keep]], () => blindRounds(L, MOD, 300)); };
+  const twinsAsSeven = () => withLists([[L.OJ1_TWIN_PAIRS, () => [...L.OJ1_PAIRS]], [L.OJ1_TWIN_SAME, () => [...L.OJ1_SAME]]], () => blindRounds(L, MOD, 300));
+  const answerFirst = () => withGens(Object.fromEntries(BANKS.map((g) => [g, (gn) => (rng) => { const q = gn(rng); return { ...q, choices: [q.answer, ...q.choices.filter((c) => c !== q.answer)] }; }])), () => blindRounds(L, MOD, 300));
+  // The child who reads one word of what it is told or asked (pre-K 4, since pass OJ's second fix round, round two's lesson read, its S2):
+  // more means the water spills over and less means room to spare, whichever container the sentence names first; it knows the same amount
+  // and the kinds that ask no such word. Its plant: the told pour and the yes or no dealt only of the one poured from first (the fix
+  // round's other way round undone), its share then whole on both banks.
+  const byOneWord = (q) => { if (q.genId === 'p4-hold-what') { const m = /\bholds (more|less) than\b/.exec(q.story || ''); if (!m) return 1; const want = m[1] === 'more' ? 'spill' : 'half'; return q.answer === q.choices.find((c) => (oj1tHold(c) || {}).level === want) ? 1 : 0; }
+    if (q.genId === 'p4-hold-yesno') { const c = new RegExp(`^Does the ${OJ1T_N} hold (more|less) than the ${OJ1T_N}\\?$`).exec(q.prompt); if (!c) return 1; const [a, b] = q.visual.pour; const r = oj1tPour(a, b); return ((c[2] === 'more' ? r === 'spill' : r === 'room') ? 'Yes' : 'No') === q.answer ? 1 : 0; }
+    return 1; };
+  const fromFirst = (q) => { const st = q.story || ''; if (q.genId === 'p4-hold-what') { const m = /^The ([a-z]+) (?:holds (?:more|less) than|and) the [a-z]+(?: hold the same amount)?\. We fill the ([a-z]+) to the top/.exec(st); return !!m && m[1] === m[2]; }
+    const f = new RegExp(`^We fill the ${OJ1T_N} to the top`).exec(st); const x = new RegExp(`^(?:Do|Does) the ${OJ1T_N} `).exec(q.prompt); return !!f && !!x && f[1] === x[1]; };
+  const oneWay = () => withGens(Object.fromEntries(['p4-hold-what', 'p4-hold-yesno'].filter((g) => BANKS.includes(g)).map((g) => [g, (gn) => (rng) => { for (let k = 0; k < 60; k += 1) { const q = gn(rng); if (fromFirst({ ...q, genId: g })) return q; } return gn(rng); }])), () => blindRounds(L, MOD, 300));
+  const CHILDREN = pk4 ? { 'first-button': [firstChild, answerFirst], 'one-word': [byOneWord, oneWay], taller: [bySize(hOf), pairsBy(hOf)], 'bigger-drawing': [bySize(aOf), pairsBy(aOf)], wider: [bySize(wOf), pairsBy(wOf)], 'names-only': [byNames, twinsAsSeven],
+    'full-only': [byLevel4('full'), () => weighted(['p4-hold-full'], 'full', 0.8)], 'spill-only': [byLevel4('spill'), () => weighted(['p4-hold-what'], 'spill', 0.6)], 'room-only': [byLevel4('half'), () => weighted(['p4-hold-what'], 'half', 0.6)] }
+    : { 'first-button': [firstChild, answerFirst], 'full-only': [byLevel('full'), () => weighted(['p3-full-more', 'p3-full-after'], 'full')], 'empty-only': [byLevel('empty'), () => weighted(['p3-full-more', 'p3-full-after'], 'empty')],
+      'something-is-in-it': [bySomething, noHalf3], 'never-the-in-between': [noMiddle, noHalf3] };
+  const boundOf = (k) => (typeof cfg.children[k] === 'number' ? { pass: cfg.children[k], banks: {} } : cfg.children[k] || { pass: -1, banks: {} });
+  const over = (RR, rd, b) => passBy(RR, rd) > b.pass || Object.entries(b.banks || {}).some(([g, lim]) => shareOn(RR, rd, g) > lim);
+  const reads = Object.entries(CHILDREN).map(([k, [rd, plant]]) => { const b = boundOf(k); const R3 = plant(); const P3 = [...R3.first, ...R3.later];
+    return { k, b, now: passBy(played, rd), banksNow: Object.keys(b.banks || {}).map((g) => [g, shareOn(played, rd, g), shareOn(P3, rd, g)]), over: over(played, rd, b), planted: passBy(P3, rd), caught: over(P3, rd, b) }; });
+  info.children = reads.map((x) => `the ${x.k} child ${pct(x.now)} (bound ${pct(x.b.pass)}, planted ${pct(x.planted)}${x.banksNow.map(([g, v, pv]) => `; on ${g} ${pct(v)}, bound ${pct(x.b.banks[g])}, planted ${pct(pv)}`).join('')})`).join(', ');
+  bad.children = [...reads.filter((x) => x.over).map((x) => x.k), ...Object.keys(cfg.children).filter((k) => !CHILDREN[k])]; plants.children = reads.length >= 5 && reads.every((x) => x.caught);
+  // 16. A line's words and its picture, both ways: every level a line says (not a question's tiles) is drawn on that line, every level
+  // drawn is said (an empty one drawn plain beside a size compared is read for its size, cfg.plainEmpty), every container a level is said
+  // of is drawn at that level, every pour a line tells is the one drawn and is this test's own, every claim of more, less, the same or
+  // taller true by this test's sizes, and every modeled question's answer the one PREK_DERIVE gives over the line's own picture.
+  const lineFaults = (ls) => { const out = [];
+    ls.forEach((l, li) => { const v = l.show; if (!v) return; const ss = sentencesOf(l.say); const items = (v.show || []).map((s) => tileOf(`${pk4 ? 'hold' : 'fill'}:${s}`)).filter(Boolean);
+      const qAt = ss.map((s, i) => (/\?$/.test(s) || BANKS.some((g) => cfg.ways[g].some((w) => w.ask.test(s))) ? i : -1)).filter((i) => i >= 0); const answers = new Set(qAt.map((i) => i + 1));
+      const plain = ss.filter((s, i) => !/\?$/.test(s) && !answers.has(i)).join(' ').toLowerCase().replace(/not full yet/g, 'NOTFULLYET').replace(/\bnot full\b/g, 'NOTFULL');
+      const said = new Set([...(/\bfull\b|right to the top/.test(plain) ? ['full'] : []), ...(/\bempty\b|\bnothing\b/.test(plain) ? ['empty'] : []), ...(/NOTFULLYET|room for more/.test(plain) ? ['half'] : [])]);
+      if (Array.isArray(v.show)) { const drawn = new Set(items.map((x) => x.level));
+        for (const s of said) if (!drawn.has(s) && !(pk4 && Array.isArray(v.pour))) out.push(`line ${li + 1} says ${s} over ${v.show.join(' ')}`);
+        if (!qAt.length) for (const d of drawn) if (!said.has(d) && !(d === 'empty' && cfg.plainEmpty && /\btaller\b|\bholds? more\b/.test(plain))) out.push(`line ${li + 1} draws ${d} and never says it`);
+        // A level said of a named container: "the cup is full", "the bucket is full of sand", "the box is empty", "the cup is not full yet".
+        for (const m of l.say.toLowerCase().matchAll(/\bthe ([a-z]+) is (not full yet|full|empty)\b/g)) { const lv = { 'not full yet': 'half', full: 'full', empty: 'empty' }[m[2]]; if (!items.some((x) => x.pot === m[1] && x.level === lv)) out.push(`line ${li + 1} says the ${m[1]} is ${m[2]} over ${v.show.join(' ')}`); }
+        if (pk4 && items.length === 2) for (const t of ss) { const c = oj1tPourClaims(t, items[0].pot, items[1].pot, oj1tPour(items[0].pot, items[1].pot)).filter((x, i, arr) => /holds|same amount/.test(t)); if (c.some((x) => !x)) out.push(`line ${li + 1} says ${t}`); } }
+      if (Array.isArray(v.pour)) { const [a, b] = v.pour; const r = oj1tPour(a, b);
+        const fills = [...l.say.matchAll(new RegExp(`\\b(?:fills|fill) the (?:tall |short, wide )?${OJ1T_N}(?: to the top)? and (?:pours|pour) it all into the (?:short, wide )?${OJ1T_N}\\b`, 'g')), ...[...l.say.matchAll(/\bthe (?:tall )?([a-z]+) fills the (?:short, wide )?([a-z]+) right to the top\b/gi)].map((m) => [m[0], m[1].toLowerCase(), m[2]]).filter((m) => Object.hasOwn(OJ1T_SIZES, m[1]))];
+        // A pour told by the names a child hears, a twin's name read from the pair drawn.
+        if (!fills.length || fills.some((m) => oj1tKey(m[1], a, b) !== a || oj1tKey(m[2], a, b) !== b)) out.push(`line ${li + 1} tells a pour other than ${a} into ${b}`);
+        for (const t of ss.filter((s, i) => !/\?$/.test(s) && !answers.has(i))) { const c = oj1tPourClaims(t, a, b, r); if (c.some((x) => !x)) out.push(`line ${li + 1} says ${t} over ${a} into ${b}`); } }
+      // Taller, read on every line, a pour's too (since pass OJ's second fix round the glass taller than the bowl is said over their pour).
+      for (const m of l.say.toLowerCase().matchAll(/\bthe ([a-z]+) is taller than the ([a-z]+)\b/g)) if (!(OJ1T_SIZES[m[1]] && OJ1T_SIZES[m[2]] && OJ1T_SIZES[m[1]][2] > OJ1T_SIZES[m[2]][2])) out.push(`line ${li + 1} says the ${m[1]} is taller`);
+      if (pk4) for (const m of l.say.toLowerCase().matchAll(/\bthe ([a-z]+) holds (more|less) than the ([a-z]+)\b/g)) if (!(OJ1T_SIZES[m[1]] && OJ1T_SIZES[m[3]] && (m[2] === 'more' ? oj1tCap(m[1]) > oj1tCap(m[3]) * 1.02 : oj1tCap(m[1]) * 1.02 < oj1tCap(m[3])))) out.push(`line ${li + 1} says the ${m[1]} holds ${m[2]} than the ${m[3]}`);
+      // The modeled questions, each answered as PREK_DERIVE answers it over this line's own picture.
+      for (const g of BANKS) for (const w of cfg.ways[g]) ss.forEach((t, i) => { if (!w.ask.test(t) || !ss[i + 1] || !w.ans.test(ss[i + 1])) return; const said2 = ss[i + 1]; const q = cfg.lineQuestion(g, t, said2, v, ss.slice(0, i).join(' ')); if (q === undefined) return; if (!q || PREK_DERIVE[g](q) !== q.want) out.push(`line ${li + 1}'s ${g} answer ${said2} is not what its picture gives`); }); });
+    return out; };
+  bad.lines = lineFaults([...script, { show: mod.lesson.example, say: mod.lesson.example.caption }]).slice(0, 4);
+  const linePlants = cfg.linePlants(script.map((l) => ({ ...l }))); info.linePlants = Object.keys(linePlants).length;
+  plants.lines = Object.values(linePlants).every((ls) => lineFaults(ls).length > 0);
+  const badNow = Object.keys(bad).filter((k) => bad[k].length); const missed = Object.keys(plants).filter((k) => !plants[k]);
+  return { banks: BANKS.length, read, info, bad, badNow, missed };
+};
+{ await (async () => { const toks = (v, k) => (v.show || []).map((s) => `${k}:${s}`);
+  const r = await oj1tLesson({ mod: 'full-and-empty', names: ['Bram', 'Lumi'], paint: 'P247', paintStep: 0, page: 'D366', pin: ['very-first-steps-pk3', 38], requires: [],
+    quotes: ['V.C.2 (explores the capacity of containers through hands-on experiences with liquids and other materials and uses language including full or empty with support.)', 'P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 36 to 48 month progression reads "With adult support, begins to understand that attributes can be compared, such as one child can be taller than another child."'],
+    // Part 6's ways of asking, each a prompt's pattern (and, where a story tells what happened, the story's), each modeled on a line.
+    ways: { 'p3-full-which': [{ name: 'which is full', ask: /^Which [a-z]+ is full\?$/, ans: /^The (?:one with|full)\b/ }, { name: 'tap the one that is full', ask: /^Tap the [a-z]+ that is full\.$/, ans: /^The (?:one with|full)\b/ }],
+      'p3-full-empty': [{ name: 'which is empty', ask: /^Which [a-z]+ is empty\?$/, ans: /^The (?:empty|one with nothing)\b/ }, { name: 'tap the one with nothing in it', ask: /^Tap the [a-z]+ that has nothing in it\.$/, ans: /^The (?:empty|one with nothing)\b/ }],
+      'p3-full-yesno': [{ name: 'is it full', ask: /^Is the [a-z]+ full\?$/, ans: /^(?:Yes|No)!/ }, { name: 'is it empty', ask: /^Is the [a-z]+ empty\?$/, ans: /^(?:Yes|No)!/ }],
+      'p3-full-more': [{ name: 'which can we put more in', ask: /^Which [a-z]+ can we put more [a-z]+ in\?$/, ans: /^The (?:empty|full) one!/ }, { name: 'which has no room for more', ask: /^Which [a-z]+ has no room for more [a-z]+\?$/, ans: /^The (?:empty|full) one!/ }],
+      'p3-full-after': [{ name: 'filled', ask: /^Which picture shows the [a-z]+ now\?$/, story: /\bWe fill the [a-z]+ with [a-z]+ until it is full, right to the top\.$/, ans: /^The (?:full|empty) [a-z]+[!,]|^The [a-z]+ that is not full yet!/ },
+        { name: 'emptied', ask: /^Which picture shows the [a-z]+ now\?$/, story: /\bWe (?:pour|take) all the [a-z]+ out of the [a-z]+\.$/, ans: /^The (?:full|empty) [a-z]+[!,]|^The [a-z]+ that is not full yet!/ },
+        { name: 'some put in', ask: /^Which picture shows the [a-z]+ now\?$/, story: /\bWe (?:pour|put) some [a-z]+ into the empty [a-z]+\.$/, ans: /^The (?:full|empty) [a-z]+[!,]|^The [a-z]+ that is not full yet!/ }] },
+    // Part 6's own plant, round one's kind: line 8's tap the cup that is full taken off, its only line.
+    // Part 9b's plant: the jars' line taken off, the only line that draws and names a jar.
+    namedPlant: /^At the water table, a grown-up fills a plastic jar/,
+    wayPlant: (ls) => ['p3-full-which', ls.map((l) => (/^Here are three cups/.test(l.say) ? { ...l, say: l.say.replace('Tap the cup that is full. The full cup, right to the top! ', '') } : l))],
+    // The question's own words are the lesson at the kinds that ask for a level by its word with no picture above: which is full asks for
+    // the full one, which is empty for the empty one, which can hold more now for the empty one, and a fill or an empty told says which
+    // the container is now; a child who taps by the question's words knows the words full and empty, which is what V.C.2 asks. The yes or
+    // no is held to its bound, since its picture is what the child must look at.
+    askedIsLesson: { 'p3-full-which': 'asks for the full one by its word, beside one not full yet and an empty one', 'p3-full-empty': 'asks for the empty one by its word, beside one not full yet and a full one',
+      'p3-full-more': 'asks for the one we can put more in (the empty one, or the one not full yet) or the one with no room for more (the full one, beside an empty one or one not full yet) by what full and empty mean; the child for whom full means something is in it is part 15\'s, held to its bound',
+      'p3-full-after': 'tells a fill, an empty or some put in, and asks for the level it makes; the child who never taps the one in between is part 15\'s, held to its bound' },
+    roundEcho: 0.01, doseEcho: 9, doseFloor: true, promptMax: 3,
+    // Part 15's bounds, each about three points over what it reads (fix engineer FA's run, pass OJ's fix round; engineer E1's figures before
+    // it in brackets): the first-button child 8.7 (9.0), the full-only child 9.2 (12.5), the empty-only child 9.0 (11.0), the child for
+    // whom full means something is in it 71.6 (87.5, round one's figure; held on the kind where we can put more in, 75.0, as well), and
+    // the child who never taps the one in between and otherwise guesses 16.1 (18.8, round one's), held on what some put in
+    // makes too, 39.0 (where we can put more in it reads 50.2, a coin: it is wrong where the one in between is the answer, and right by
+    // never tapping it where there is no room for more).
+    // The something-is-in-it child passes most rounds because two kinds of five (which is empty, and the yes or no, which draws only full
+    // and empty) never set the one not full yet beside a full one, and four right of five passes: the price, recorded as it stands.
+    // Since pass OJ's second fix round (fix engineer FB; round two's lesson read, its C4, C5 and C8: some put into the empty one, for all
+    // six containers) the readings are 9.0, 8.2, 8.6, 70.4 (74.3 where we can put more in) and 14.7 (33.8 on what some put in makes); the
+    // never-the-in-between child's rounds bound is about two points over, 17, so its plant (18.8) is caught by the rounds as well as by
+    // the bank (it was 19, over the plant), and its bank bound 37, about three over.
+    children: { 'first-button': 0.12, 'full-only': 0.125, 'empty-only': 0.12, 'something-is-in-it': { pass: 0.75, banks: { 'p3-full-more': 0.8 } }, 'never-the-in-between': { pass: 0.17, banks: { 'p3-full-after': 0.37 } } },
+    lineQuestion: (g, t, said, v, before) => { const ts = toks(v, 'fill'); if (g === 'p3-full-yesno') return { prompt: t, visual: v, choices: ['Yes', 'No'], want: /^Yes/.test(said) ? 'Yes' : 'No' };
+      const lv = /\bnot full yet\b/i.test(said) ? 'half' : /\bempty\b|\bnothing\b/i.test(said) ? 'empty' : /\bfull\b|right to the (?:very )?top/i.test(said) ? 'full' : null; if (!lv) return null;
+      return { story: g === 'p3-full-after' ? before : null, prompt: t, visual: null, choices: ts, want: ts.find((c) => (oj1tFill(c) || {}).level === lv) || 'none' }; },
+    // Part 14's plants: an empty tile's reason saying it has room for more at the top; the empty kind's explanation saying it is full; a yes
+    // or no reason whose "but" says nothing is in a full container; a tile's name for another level; the which-can-hold-more reason swapped.
+    truthPlants: (first) => { const out = {}; let q;
+      q = first('p3-full-which'); { const c = Object.keys(q.whyNot).find((k) => /-empty$/.test(k)); const h = Object.keys(q.whyNot).find((k) => /-half$/.test(k)); out.emptyAsHalf = { ...q, whyNot: { ...q.whyNot, [c]: { ...q.whyNot[c], why: q.whyNot[h].why } } }; }
+      q = first('p3-full-empty'); out.explainFull = { ...q, explain: q.explain.replace('It is empty.', 'It is full.') };
+      q = first('p3-full-yesno', (x) => x.answer === 'No' && x.visual.show[0].endsWith('-full')); out.ynBut = { ...q, whyNot: { Yes: { ...q.whyNot.Yes, why: q.whyNot.Yes.why.replace(/, but .+$/, ', but nothing is in it.') } } };
+      q = first('p3-full-after'); { const c = Object.keys(q.whyNot)[0]; out.name = { ...q, whyNot: { ...q.whyNot, [c]: { ...q.whyNot[c], name: `The full ${oj1tFill(c).pot}` } } }; }
+      q = first('p3-full-more'); { const c = Object.keys(q.whyNot)[0]; out.more = { ...q, whyNot: { [c]: { ...q.whyNot[c], why: /-full$/.test(c) ? 'has nothing in it, so it has lots of room for more.' : 'holds all the water it can, so it has no room for more.' } } }; }
+      return out; },
+    // Part 16's plants: line 2's cup drawn empty under "the cup is full"; line 5's box drawn full under "the box is empty"; line 6 answered
+    // with the empty bowl; line 9's first answer No; line 3 drawing a part-full cup it never names; line 14 drawing the full cup alone.
+    linePlants: (ls) => { const swap = (i, f) => ls.map((l, j) => (j === i ? f({ ...l }) : l)); const at = (re) => ls.findIndex((l) => re.test(l.say));
+      return { drawn: swap(at(/^Now the cup is full!/), (l) => ({ ...l, show: { kind: 'fill', show: ['cup-empty'] } })), box: swap(at(/^Full and empty work for other things too/), (l) => ({ ...l, show: { kind: 'fill', show: ['bucket-full', 'basket-full', 'box-full'] } })),
+        which: swap(at(/^Here are three bowls/), (l) => ({ ...l, say: l.say.replace('The one with water right to the very top!', 'The one with nothing in it!') })), yesno: swap(at(/^Is the basket full\?/), (l) => ({ ...l, say: l.say.replace('Yes!', 'No!') })),
+        unsaid: swap(at(/^Lumi pours all the water out/), (l) => ({ ...l, show: { kind: 'fill', show: ['cup-empty', 'cup-half'] } })), half: swap(at(/^Full means it holds all it can, right to the top/), (l) => ({ ...l, show: { kind: 'fill', show: ['cup-full'] } })) }; },
+    nears: (nearOf) => ({ which: nearOf('p3-full-which', () => true, (q) => ({ ...q, choices: q.choices.map((c) => c.replace(/-full$/, '-half')) })), empty: nearOf('p3-full-empty', () => true, (q) => ({ ...q, prompt: q.prompt.replace(/^Which ([a-z]+) is empty\?$/, 'Which $1 is full?').replace(/^Tap the ([a-z]+) that has nothing in it\.$/, 'Tap the $1 that is full.') })),
+      yesno: nearOf('p3-full-yesno', (q) => q.answer === 'Yes', (q) => ({ ...q, visual: { kind: 'fill', show: [q.visual.show[0].replace(/-(full|empty)$/, (m, w) => (w === 'full' ? '-empty' : '-full'))] } })),
+      more: nearOf('p3-full-more', () => true, (q) => ({ ...q, prompt: /can we put more/.test(q.prompt) ? q.prompt.replace(/^Which ([a-z]+) can we put more ([a-z]+) in\?$/, 'Which $1 has no room for more $2?') : q.prompt.replace(/^Which ([a-z]+) has no room for more ([a-z]+)\?$/, 'Which $1 can we put more $2 in?') })),
+      after: nearOf('p3-full-after', (q) => /^We fill/.test(q.story), (q) => ({ ...q, story: q.story.replace(/^We fill the ([a-z]+) with ([a-z]+) until it is full, right to the top\.$/, (m, p, s) => (['water', 'sand'].includes(s) ? `We pour all the ${s} out of the ${p}.` : `We take all the ${s} out of the ${p}.`)) })),
+      little: nearOf('p3-full-after', (q) => /^We (?:pour|put) some/.test(q.story), (q) => ({ ...q, story: q.story.replace(/^We (?:pour|put) some ([a-z]+) into the empty ([a-z]+)\.$/, 'We fill the $2 with $1 until it is full, right to the top.') })),
+      stuff: nearOf('p3-full-more', () => true, (q) => ({ ...q, prompt: q.prompt.replace(/ (water|sand|blocks|apples)/, ' milk') })) }) });
+  ok(`Full and empty holds its rules (pass OJ, engineer E1): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice, of the bound) ${r.info.habits.join(', ')}; the tiles offered alone ${r.info.words.join(', ')}; the question alone ${r.info.asked.join(', ')} (its plant ${r.info.askedPlant}); one word ${r.info.yesno.join(', ')}; ${r.info.nears} near misses; the capacities ${r.info.caps}; the echo ${r.info.echo} (keys made each bank's own, ${r.info.echoPlant}); ${r.info.truths} sentences and names read true (${r.info.truthPlants} false ones planted alone, each caught); ${r.info.children}; every level a line says drawn and every level drawn said, and every modeled answer its picture's (${r.info.linePlants} plants caught); every kind a bank draws (${r.info.named}) drawn and named on a line; every part's plant caught`,
+    r.badNow.length === 0 && r.missed.length === 0, JSON.stringify({ bad: Object.fromEntries(r.badNow.map((k) => [k, r.bad[k]])), missed: r.missed }));
+})(); }
+{ await (async () => { const toks = (v, k) => (v.show || []).map((s) => `${k}:${s}`); const told = (a, b) => `We fill the ${oj1tSay(a)} to the top and pour it all into the ${oj1tSay(b)}. ${OJ1T_TOLD[oj1tPour(a, b)](oj1tSay(b))}`;
+  const r = await oj1tLesson({ mod: 'holds-more', names: ['Bettina', 'Linus'], paint: 'P248', paintStep: 0, page: 'D367', pin: ['first-steps-pk', 42], requires: ['bigger-and-smaller'], plainEmpty: true,
+    quotes: ['V.C.2 (recognizes and compares the capacity of containers through hands-on experiences with liquids and other materials and uses language including full, empty, more, less, or same amount.)', 'P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 48 to 60 month progression reads "With some adult support, uses measurable attributes to make comparisons, such as identifies objects as the same/different and more/less."'],
+    // Part 6's ways of asking, each a prompt's pattern (and for a told pour, the told sentence's), each modeled on a line.
+    ways: { 'p4-hold-spill': [{ name: 'which holds more', ask: /^Which holds more\?$/, ans: /^The (?:blue |orange )?[a-z]+[!,]/ }, { name: 'which holds less', ask: /^Which holds less\?$/, ans: /^The (?:blue |orange )?[a-z]+[!,]/ }],
+      'p4-hold-room': [{ name: 'which holds more', ask: /^Which holds more\?$/, ans: /^The (?:blue |orange )?[a-z]+[!,]/ }, { name: 'which holds less', ask: /^Which holds less\?$/, ans: /^The (?:blue |orange )?[a-z]+[!,]/ }],
+      'p4-hold-yesno': [{ name: 'the same amount', ask: /^Do the (?:blue |orange )?[a-z]+ and the (?:blue |orange )?[a-z]+ hold the same amount\?$/, ans: /^(?:Yes|No)!/ }, { name: 'more than', ask: /^Does the (?:blue |orange )?[a-z]+ hold more than the (?:blue |orange )?[a-z]+\?$/, ans: /^(?:Yes|No)!/ },
+        { name: 'less than', ask: /^Does the (?:blue |orange )?[a-z]+ hold less than the (?:blue |orange )?[a-z]+\?$/, ans: /^(?:Yes|No)!/ }],
+      'p4-hold-what': [{ name: 'told more', ask: /^Which picture shows the [a-z]+ now\?$/, story: /\bThe [a-z]+ holds more than the [a-z]+\. We fill the [a-z]+ to the top and pour it all into the [a-z]+\.$/, ans: /^The [a-z]+ (?:spilling over|full to the top|with room to spare)\b/ },
+        { name: 'told less', ask: /^Which picture shows the [a-z]+ now\?$/, story: /\bThe [a-z]+ holds less than the [a-z]+\. We fill the [a-z]+ to the top and pour it all into the [a-z]+\.$/, ans: /^The [a-z]+ (?:spilling over|full to the top|with room to spare)\b/ },
+        { name: 'told the same', ask: /^Which picture shows the [a-z]+ now\?$/, story: /\bThe [a-z]+ and the [a-z]+ hold the same amount\. We fill the [a-z]+ to the top and pour it all into the [a-z]+\.$/, ans: /^The [a-z]+ (?:spilling over|full to the top|with room to spare)\b/ }],
+      'p4-hold-full': [{ name: 'which is full', ask: /^Which [a-z]+ is full\?$/, ans: /^The one with\b/ }, { name: 'which is empty', ask: /^Which [a-z]+ is empty\?$/, ans: /^The one with\b/ }] },
+    // Part 6's second set of ways (since pass OJ's second fix round, round two's lesson read, its S2): which container the told pour or the
+    // yes or no names first, the one poured from or the one poured into, each dealt and modeled on a line (the told pour's into on lines 12
+    // and 14, its from on line 13; the yes or no's from on lines 9 and 11, its into on line 11).
+    dirWays: (() => { const ANS = /^The [a-z]+ (?:spilling over|full to the top|with room to spare)\b/; const ASK = /^Which picture shows the [a-z]+ now\?$/;
+      const poured = (st) => { const all = [...String(st).matchAll(new RegExp(`\\b(?:We fill|fills) the ${OJ1T_N} to the top and (?:pour|pours) it all into the ${OJ1T_N}\\b`, 'g'))]; const m = all[all.length - 1]; return m ? [m[1], m[2]] : [null, null]; };
+      const asked = (pr) => (new RegExp(`^(?:Do|Does) the ${OJ1T_N} `).exec(pr) || [])[1];
+      return { 'p4-hold-what': [{ name: 'told of the one poured from first', ask: ASK, ans: ANS, story: /\bThe ([a-z]+) (?:holds (?:more|less) than|and) the [a-z]+(?: hold the same amount)?\. We fill the \1 to the top and pour it all into the [a-z]+\.$/ },
+        { name: 'told of the one poured into first', ask: ASK, ans: ANS, story: /\bThe ([a-z]+) (?:holds (?:more|less) than|and) the ([a-z]+)(?: hold the same amount)?\. We fill the \2 to the top and pour it all into the \1\.$/ }],
+        'p4-hold-yesno': [{ name: 'about the one poured from', ask: /^(?:Do|Does) the /, ans: /^(?:Yes|No)!/, when: (pr, st) => !!asked(pr) && asked(pr) === poured(st)[0] },
+          { name: 'about the one poured into', ask: /^(?:Do|Does) the /, ans: /^(?:Yes|No)!/, when: (pr, st) => !!asked(pr) && asked(pr) === poured(st)[1] }] }; })(),
+    // Part 6's own plant, round one's P15: line 10's which holds less made to ask which holds more, so which holds less over a spill is on no
+    // line (line 10 pours the twin cups since pass OJ's second fix round).
+    wayPlant: (ls) => ['p4-hold-spill', ls.map((l) => (/^Here are an orange cup and a blue cup/.test(l.say) ? { ...l, say: l.say.replace('Which holds less? The blue cup!', 'Which holds more? The orange cup!') } : l))],
+    // Part 9b's plant: the twin cups' line taken off, the only line that draws and names them (round two's lesson read, its S1).
+    namedPlant: /^Here are an orange cup and a blue cup/,
+    // Every pre-K 4 bank is here, each with its true reason. The tiles of which holds more name the two containers by their drawings: each
+    // of the seven and each twin shape keeps its size, so a reading of the tiles alone (part 2c) is a child who knows what each drawn shape
+    // holds, which the pours teach. Since pass OJ's fix round half of the comparing questions are about a twin pair (a blue jar and an
+    // orange jar, a blue cup and an orange cup, each name worn by two shapes), whose names never tell which holds more: the child who knows
+    // only names is part 15's names-only child, and the child who reads a drawing's height, size or width part 15's taller, bigger-drawing
+    // and wider children, each held to its bound.
+    askedIsLesson: { 'p4-hold-spill': 'its tiles name two drawn containers whose sizes never change, and the pour, told and drawn, shows which holds more; a twin pair\'s names never tell it, so the names-only child (part 15) is held to its bound', 'p4-hold-room': 'its tiles name two drawn containers whose sizes never change, and the pour, told and drawn, shows which holds more; a twin pair\'s names never tell it, so the names-only child (part 15) is held to its bound',
+      'p4-hold-yesno': 'it names two containers whose sizes never change, about either one, and the pour shows whether the claim is so; a twin pair\'s names never tell it, so the names-only child (part 15) is held to its bound', 'p4-hold-what': 'it tells which holds more, either way round, and the picture it asks for is what that does in a pour; the child who taps one level is part 15\'s, held on this bank', 'p4-hold-full': 'it asks for the full one or the empty one by its word; the full-only child (part 15) is held on this bank' },
+    roundEcho: 0.01, doseEcho: 1, promptMax: 4,
+    // Part 15's bounds, each about three points over what it reads (fix engineer FA's run, pass OJ's fix round; engineer E1's and round
+    // one's figures before it in brackets): the first-button child 10.2 (10.7); the taller child 50.0 (48.2), the bigger-drawing child
+    // 48.3 (48.2) and the wider child 51.9 (49.7 to 51.9, round one's), right on the full and empty kind and on what a told pour does,
+    // and right half the time on each kind that compares, since each habit holds more in half the pairs and half the twin pairs (part 7);
+    // the child who knows only the seven's names 89.7 (100, round one's): half the comparing questions are a twin pair, whose names never
+    // tell it, and four right of five passes a round with one twin question wrong; and the three level children, each held on the bank
+    // where its habit shows (round one's P1 and P20 planted there): the full-only child 15.4, 50.7 on which is full; the spill-only child
+    // 11.4, 33.1 on what a told pour does; the room-to-spare child 4.2, 33.4 there. Since pass OJ's second fix round (round two's lesson
+    // read, its C5) the room-to-spare child's rounds bound is about two points over its reading, 6.5, so its plant (7.6) is caught by the
+    // rounds as well as by the bank; it was 7.5, a tenth under the plant.
+    // The one-word child (since pass OJ's second fix round, fix engineer FB; round two's lesson read, its S2): 91.6 percent of rounds, 65.9
+    // on what a told pour does and 76.3 on the yes or no (100 on both with the other way round undone, its plant), each bound about three
+    // points over: the rounds pass at four right of five, so a child wrong on a third of one kind's questions still passes most of them, and
+    // the two banks' bounds are the ones that hold the other way round.
+    children: { 'one-word': { pass: 0.945, banks: { 'p4-hold-what': 0.69, 'p4-hold-yesno': 0.795 } }, 'first-button': 0.135, taller: 0.53, 'bigger-drawing': 0.515, wider: 0.55, 'names-only': 0.93, 'full-only': { pass: 0.185, banks: { 'p4-hold-full': 0.56 } }, 'spill-only': { pass: 0.145, banks: { 'p4-hold-what': 0.4 } }, 'room-only': { pass: 0.065, banks: { 'p4-hold-what': 0.4 } } },
+    lineQuestion: (g, t, said, v, before) => {
+      if (/^p4-hold-(?:spill|room)$/.test(g)) { if (!Array.isArray(v.pour)) return undefined; const [a, b] = v.pour; if (oj1tPour(a, b) !== g.slice(8)) return undefined; const m = new RegExp(`^The ${OJ1T_N}[!,]`).exec(said); return { story: told(a, b), prompt: t, visual: v, choices: [`hold:${a}-empty`, `hold:${b}-empty`], want: m ? `hold:${oj1tKey(m[1].toLowerCase(), a, b)}-empty` : 'none' }; }
+      if (g === 'p4-hold-yesno') { if (!Array.isArray(v.pour)) return null; const [a, b] = v.pour; return { story: told(a, b), prompt: t, visual: v, choices: ['Yes', 'No'], want: /^Yes/.test(said) ? 'Yes' : 'No' }; }
+      const ts = toks(v, 'hold');
+      if (g === 'p4-hold-what') { const lv = /spilling over/.test(said) ? 'spill' : /full to the top/.test(said) ? 'full' : /not full|room to spare/.test(said) ? 'half' : null; return { story: before, prompt: t, visual: null, choices: ts, want: ts.find((c) => (oj1tHold(c) || {}).level === lv) || 'none' }; }
+      if (g === 'p4-hold-full') { const lv = /\bnothing\b/.test(said) ? 'empty' : /right to the top/.test(said) ? 'full' : null; return { prompt: t, visual: null, choices: ts, want: ts.find((c) => (oj1tHold(c) || {}).level === lv) || 'none' }; } },
+    // Part 14's plants: the spill kind's reason saying the tapped one holds the other way; the room kind's explanation with more and less
+    // swapped; a yes or no reason whose "but" says none spills over a pour that spills; the what kind's reason meaning less for spilling
+    // over; the full kind's explanation saying empty; and a what tile named as another level.
+    truthPlants: (first) => { const out = {}; let q; const flip = (s) => s.replace(/holds (more|less)/g, (m, w) => `holds ${w === 'more' ? 'less' : 'more'}`);
+      q = first('p4-hold-spill'); { const c = Object.keys(q.whyNot)[0]; out.spillWhy = { ...q, whyNot: { [c]: { ...q.whyNot[c], why: flip(q.whyNot[c].why) } } }; }
+      q = first('p4-hold-room'); out.roomExplain = { ...q, explain: flip(q.explain) };
+      q = first('p4-hold-yesno', (x) => /spills over!$/.test(x.story)); out.ynSeen = { ...q, whyNot: Object.fromEntries(Object.entries(q.whyNot).map(([k, v]) => [k, { ...v, why: v.why.replace(/, but .+$/, ', but none spills.') }])) };
+      q = first('p4-hold-what', (x) => /-spill$/.test(x.answer)); { const c = Object.keys(q.whyNot).find((k) => /-half$/.test(k)); out.whatMeans = { ...q, whyNot: { ...q.whyNot, [c]: { ...q.whyNot[c], why: flip(q.whyNot[c].why) } } }; }
+      q = first('p4-hold-full', (x) => /-full$/.test(x.answer)); out.fullExplain = { ...q, explain: q.explain.replace('so it is full', 'so it is empty') };
+      q = first('p4-hold-what'); { const c = Object.keys(q.whyNot)[0]; out.whatName = { ...q, whyNot: { ...q.whyNot, [c]: { ...q.whyNot[c], name: `The ${oj1tHold(c).pot} full to the top` } } }; if (/-full$/.test(c)) out.whatName.whyNot[c].name = `The ${oj1tHold(c).pot} spilling over`; }
+      return out; },
+    // Part 16's plants: line 3's pour drawn the other way; line 4's jar said to hold less; line 10's twin cups answered with the orange cup
+    // (the vase into the bowl until pass OJ's second fix round); line 11's first answer No; line 12 answered with the glass full to the top;
+    // line 5 saying the bowl is taller; line 1's empty jar drawn part full; and line 7's twins answered with the orange jar (pass OJ's fix
+    // round).
+    linePlants: (ls) => { const swap = (i, f) => ls.map((l, j) => (j === i ? f({ ...l }) : l)); const at = (re) => ls.findIndex((l) => re.test(l.say));
+      return { pour: swap(at(/^Linus fills the jar to the top/), (l) => ({ ...l, show: { kind: 'hold', pour: ['bowl', 'jar'] } })), less: swap(at(/^Now Bettina fills the bowl/), (l) => ({ ...l, say: l.say.replace('so the jar holds more than the bowl', 'so the jar holds less than the bowl') })),
+        spill: swap(at(/pour it all into the blue cup, and the water spills over/), (l) => ({ ...l, say: l.say.replace('The blue cup!', 'The orange cup!') })), yesno: swap(at(/^We fill the jar to the top and pour it all into the pot/), (l) => ({ ...l, say: l.say.replace('Yes!', 'No!') })),
+        what: swap(at(/Which picture shows the glass now\?/), (l) => ({ ...l, say: l.say.replace('The glass spilling over, since it cannot hold all the water!', 'The glass full to the top!') })), taller: swap(at(/is taller than the bowl/), (l) => ({ ...l, say: l.say.replace(/the glass is taller than the bowl/i, 'The bowl is taller than the glass') })),
+        half: swap(at(/^Bettina and Linus play/), (l) => ({ ...l, show: { kind: 'hold', show: ['jar-full', 'jar-half'] } })), twin: swap(at(/^We fill the blue jar to the top/), (l) => ({ ...l, say: l.say.replace('The blue jar!', 'The orange jar!') })) }; },
+    nears: (nearOf) => ({ spill: nearOf('p4-hold-spill', () => true, (q) => ({ ...q, visual: { kind: 'hold', pour: [...q.visual.pour].reverse() } })), room: nearOf('p4-hold-room', () => true, (q) => ({ ...q, story: q.story.replace(/ The ((?:blue |orange )?[a-z]+) is not full\.$/, ' The water spills over!') })),
+      yesno: nearOf('p4-hold-yesno', (q) => /^Does/.test(q.prompt), (q) => ({ ...q, prompt: q.prompt.replace(/^Does the ((?:blue |orange )?[a-z]+) hold (more|less) than the ((?:blue |orange )?[a-z]+)\?$/, 'Does the $3 hold $2 than the $1?') })),
+      // A twin pair drawn as the other pair that wears the same names, whose pour does the other thing.
+      twin: nearOf('p4-hold-spill', (q) => q.visual.pour.includes('bluejara'), (q) => ({ ...q, visual: { kind: 'hold', pour: q.visual.pour.map((n) => ({ bluejara: 'bluejarb', orangejara: 'orangejarb' })[n]) } })),
+      what: nearOf('p4-hold-what', (q) => /holds more than/.test(q.story), (q) => ({ ...q, story: q.story.replace('holds more than', 'holds less than') })), full: nearOf('p4-hold-full', () => true, (q) => ({ ...q, choices: q.choices.map((c) => c.replace(/-half$/, '-spill')) })) }) });
+  ok(`Which holds more? holds its rules (pass OJ, engineer E1): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice, of the bound) ${r.info.habits.join(', ')}; the tiles offered alone ${r.info.words.join(', ')}; the question alone ${r.info.asked.join(', ')} (its plant ${r.info.askedPlant}); one word ${r.info.yesno.join(', ')}; ${r.info.nears} near misses; the capacities ${r.info.caps}; the echo ${r.info.echo} (keys made each bank's own, ${r.info.echoPlant}); ${r.info.truths} sentences and names read true (${r.info.truthPlants} false ones planted alone, each caught); ${r.info.children}; every level a line says drawn and every level drawn said, every pour told the one drawn and every claim of more, less, the same or taller true by this test's sizes, and every modeled answer its picture's (${r.info.linePlants} plants caught); every kind a bank draws (${r.info.named}) drawn and named on a line; every part's plant caught`,
     r.badNow.length === 0 && r.missed.length === 0, JSON.stringify({ bad: Object.fromEntries(r.badNow.map((k) => [k, r.bad[k]])), missed: r.missed }));
 })(); }
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;

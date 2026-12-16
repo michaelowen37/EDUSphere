@@ -10465,9 +10465,10 @@ function PREK_MODULES() { return [
   // E1's words). In plain terms: heavy means hard to lift and light means easy to lift; heavier means it weighs more and lighter means it
   // weighs less. To find which of two is heavier, put one on each side of a pan balance: the heavier side goes down and the lighter side
   // goes up, and when it stays level, flat across, they weigh the same. A bigger thing is not always heavier: the big sponge is lighter than
-  // the rock and the can, and the big empty box is lighter than the can and the rock, while the sponge is heavier than the crayon and the
-  // feather, and the box too (OK1_PAIRS4, the bigger thing the lighter one in half of the pairs), so no bank can be answered by size, and
-  // every thing is drawn at one size (OK1Things in src/ui.jsx). Every balance a line or a bank draws is tipped by ok1Tilt, from the same
+  // the rock and the can, and the big empty box is lighter than the can and the rock, while the sponge and the box are each heavier than
+  // the crayon, and the can and the rock are each lighter than the brick (OK1_PAIRS4, the bigger thing the lighter one in half of the pairs
+  // whose sizes differ, and every thing but the feather and the brick the heavier one in one pair and the lighter one in another), so no
+  // bank can be answered by size or by one thing that always goes down, and every thing is drawn at one size (OK1Things in src/ui.jsx). Every balance a line or a bank draws is tipped by ok1Tilt, from the same
   // grams the answer comes from. The red and the blue block, and the red and the blue can, are two of one thing that differ only in color,
   // so they weigh the same and the balance stays level (OK1_SAME4). The lesson says every pair its questions show on a line, and models
   // each way its banks ask in the bank's own words with the answer in the next sentence: which is heavier and which is lighter, which
@@ -10508,7 +10509,7 @@ function PREK_MODULES() { return [
         // The which kind, both ways.
         { say: 'Here are an empty box and a can of beans on the balance. Which is heavier? The can, because its side goes down! Which is lighter? The box, which is bigger but lighter.', show: { kind: 'weigh', on: ['box', 'can'] } },
         // The more kind, both ways.
-        { say: 'Here are the feather and the box on the balance. Which weighs more? The box, because its side goes down! And which weighs less? The feather, since its side goes up.', show: { kind: 'weigh', on: ['feather', 'box'] } },
+        { say: 'Here are the can and a brick on the balance. Which weighs more? The brick, because its side goes down! And which weighs less? The can, since its side goes up.', show: { kind: 'weigh', on: ['can', 'brick'] } },
         // Level: the same weight.
         { say: 'The red block and the blue block are the same size, made the same way. On the balance, they stay level, flat across. So the red block and the blue block weigh the same.', show: { kind: 'weigh', on: ['redblock', 'blueblock'] } },
         // The yes or no kind: the same weight, then heavier asked about either thing.
@@ -10516,16 +10517,16 @@ function PREK_MODULES() { return [
         { say: 'Now the crayon and the box are on the balance, and the box goes down. Is the crayon heavier than the box? No! Is the box heavier than the crayon? Yes, because its side goes down, and the crayon\'s side goes up.', show: { kind: 'weigh', on: ['crayon', 'box'] } },
         // The down kind, both ways (and the yes or no's lighter).
         { say: 'We put the sponge and the can on the balance. Which one will go down? The can, because the can is heavier than the sponge!', show: { kind: 'weigh', on: ['sponge', 'can'] } },
-        { say: 'We put the feather and the sponge on the balance. Which one will go up? The feather, because it is lighter. Is the sponge lighter than the feather? No, the sponge is heavier, so its side goes down.', show: { kind: 'weigh', on: ['feather', 'sponge'] } },
+        { say: 'We put the feather and the crayon on the balance. Which one will go up? The feather, because it is lighter. Is the crayon lighter than the feather? No, the crayon is heavier, so its side goes down.', show: { kind: 'weigh', on: ['feather', 'crayon'] } },
         // The what kind: told heavier, told lighter, and told the same, each over three balances.
         { say: 'The rock is heavier than the box. We put them on the balance. Which picture shows the balance now? It is the one with the rock down, and the box up!', show: { kind: 'weigh', scales: ['box.rock.left', 'box.rock.level', 'box.rock.right'] } },
-        { say: 'The feather is lighter than the box. We put them on the balance. Which picture shows the balance now? The one with the box down, and the feather up high!', show: { kind: 'weigh', scales: ['feather.box.right', 'feather.box.left', 'feather.box.level'] } },
+        { say: 'The rock is lighter than the brick. We put them on the balance. Which picture shows the balance now? The one with the brick down, and the rock up high!', show: { kind: 'weigh', scales: ['rock.brick.right', 'rock.brick.left', 'rock.brick.level'] } },
         { say: 'The red block and the blue block weigh the same. We put them on the balance. Which picture shows the balance now? It is the level one, flat across, since they weigh the same!', show: { kind: 'weigh', scales: ['redblock.blueblock.left', 'redblock.blueblock.level', 'redblock.blueblock.right'] } },
         { say: 'Now you try, with your grown-up right beside you. Hold a crayon in one hand and a book in the other. Which one feels heavier? Then put them on a balance, and see which side goes down!', show: null },
         { say: 'The rock goes down, so the rock is heavier than the big sponge. The heavier side goes down, the lighter side goes up, and when the balance stays level, they weigh the same.', show: { kind: 'weigh', on: ['sponge', 'rock'] } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.3 (recognizes and compares the weights of objects through hands-on experiences using language including heavy, light, more, or less.), in part, since the lesson teaches heavy, hard to lift, and light, easy to lift, and compares the weights of two objects on a pan balance, the heavier side going down and the lighter side going up, heavier meaning it weighs more and lighter meaning it weighs less, and level meaning they weigh the same, with a feather, a crayon, a big sponge, an empty box, a can of beans and a rock, and red and blue blocks and cans, teaches that a bigger thing is not always heavier, and asks the child which is heavier, which is lighter, which weighs more, which weighs less, yes or no about the same weight, heavier and lighter, asked about either thing, which one will go down or up on a balance, and which picture shows the balance when we know which is heavier, which is lighter or that they weigh the same, with a turn of the child\'s own to hold a crayon and a book with a grown-up right beside them, say which feels heavier, and put them on a balance, while the child\'s own hands-on comparing of the weights of objects and the child\'s own use of the words heavy, light, more and less in talk are the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 48 to 60 month progression reads "With some adult support, uses measurable attributes to make comparisons, such as identifies objects as the same/different and more/less.", since the lesson compares weights, heavier and lighter, more and less, and the same weight, on a balance, the voice the adult support, and Head Start ELOF Goal P-SCI 3 (compares and categorizes observable phenomena), whose 48 to 60 month progression reads "With increasing independence, sorts objects into groups based on more complex attributes, such as weight, sound, or texture. Uses measurement tools to assess the properties of and compare observable phenomena.", in part, since the lesson teaches a pan balance, a measurement tool that compares the weights of two objects, and asks the child to read one, while the child\'s own use of a balance with real objects is the child\'s own, which the app cannot see, and its first sentence, sorting objects into groups, is taught in Match the vehicles and its two sisters, the groups sorted by weight, and with increasing independence, the child\'s own.'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.3 (recognizes and compares the weights of objects through hands-on experiences using language including heavy, light, more, or less.), in part, since the lesson teaches heavy, hard to lift, and light, easy to lift, and compares the weights of two objects on a pan balance, the heavier side going down and the lighter side going up, heavier meaning it weighs more and lighter meaning it weighs less, and level meaning they weigh the same, with a feather, a crayon, a big sponge, an empty box, a can of beans, a rock and a brick, and red and blue blocks and cans, teaches that a bigger thing is not always heavier, and asks the child which is heavier, which is lighter, which weighs more, which weighs less, yes or no about the same weight, heavier and lighter, asked about either thing, which one will go down or up on a balance, and which picture shows the balance when we know which is heavier, which is lighter or that they weigh the same, with a turn of the child\'s own to hold a crayon and a book with a grown-up right beside them, say which feels heavier, and put them on a balance, while the child\'s own hands-on comparing of the weights of objects and the child\'s own use of the words heavy, light, more and less in talk are the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 48 to 60 month progression reads "With some adult support, uses measurable attributes to make comparisons, such as identifies objects as the same/different and more/less.", since the lesson compares weights, heavier and lighter, more and less, and the same weight, on a balance, the voice the adult support, and Head Start ELOF Goal P-SCI 3 (compares and categorizes observable phenomena), whose 48 to 60 month progression reads "With increasing independence, sorts objects into groups based on more complex attributes, such as weight, sound, or texture. Uses measurement tools to assess the properties of and compare observable phenomena.", in part, since the lesson teaches a pan balance, a measurement tool that compares the weights of two objects, and asks the child to read one, while the child\'s own use of a balance with real objects is the child\'s own, which the app cannot see, and its first sentence, sorting objects into groups, is taught in Match the vehicles and its two sisters, the groups sorted by weight, and with increasing independence, the child\'s own.'],
     generators: ['p4-weigh-which', 'p4-weigh-more', 'p4-weigh-yesno', 'p4-weigh-down', 'p4-weigh-what'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
@@ -42050,23 +42051,26 @@ Object.assign(GENERATORS, {
 // ---- Heavy and light (pre-K 3) and Which is heavier? (pre-K 4) (pass OK, engineer E1; the lead's brief, engineer E1's words).
 // In plain terms: weight is how heavy a thing is. A heavy thing is hard to lift and pulls your arms down; a light thing is easy to lift.
 // A pan balance compares two things: the heavier side goes down, the lighter side goes up, and level, flat across, means the same weight.
-// Weight cannot be seen in a picture, so every thing a question shows is drawn at one size (OK1Thing in src/ui.jsx), and every answer is
+// Weight cannot be seen in a picture, so every thing a question shows is drawn at one size (OK1Things in src/ui.jsx), and every answer is
 // worked out here from each thing's weight in grams (OK1_THINGS), never from a drawing: which is heavy (pre-K 3), which is heavier or
 // weighs more, and which way a balance tips (ok1Tilt), so a balance is drawn from the very numbers the answer comes from.
 // The grams are typical weights, rounded (a big feather about a gram, a crayon about five, a big car-wash sponge about thirty, an empty
-// shoe box about one hundred fifty, a can of beans about four hundred eighty, a rock that fills a grown-up's hand about six hundred, a bag
-// of books about four kilograms); only their order is ever said, and every pair a lesson compares differs by three to one or more (the
+// shoe box about one hundred fifty, a can of beans about four hundred eighty, a rock that fills a grown-up's hand about six hundred, a
+// brick about two kilograms, a bag of books about four kilograms); only their order is ever said, and every pair a lesson compares differs by three to one or more (the
 // rules test holds it), so no claim leans on a close call. Pre-K 3 says heavy and light of each thing outright, heavy only of things a
 // three-year-old cannot lift alone (four kilograms or more: a big rock, a watermelon, a bag of books, a bucket of sand) and light only of
 // things a child lifts easily (half a kilogram or less: a feather, a leaf, a pillow, a beach ball), so a line never calls a shoe heavy.
 // The trap both lessons teach: a big thing is not always heavy (the beach ball and the pillow at pre-K 3, the big sponge and the empty box
 // at pre-K 4), and each lesson's pairs set the bigger thing as the lighter one in exactly half (the rules test reads it by its own sizes).
+// At pre-K 4 every thing but the lightest and the heaviest is the heavier one in some pair and the lighter one in another (the crayon is
+// heavier than the feather and lighter than the sponge; the rock heavier than the box and lighter than the brick), so a child who learns
+// that one thing always goes down is right only where the feather or the brick is shown, three pairs of nine (OK1_PAIRS4).
 // No small thing a child under four could put in its mouth is in either lesson: no marble, coin, bead, pebble, small ball or balloon (the
 // AAP's choking list); the rock is big, and a grown-up lifts anything heavy.
 export const OK1_THINGS = {
   feather: { say: 'feather', g: 1 }, leaf: { say: 'leaf', g: 2 }, crayon: { say: 'crayon', g: 5 }, sponge: { say: 'sponge', g: 30 },
   box: { say: 'box', g: 150 }, beachball: { say: 'beach ball', g: 200 }, redblock: { say: 'red block', g: 250 }, blueblock: { say: 'blue block', g: 250 },
-  can: { say: 'can', g: 480 }, redcan: { say: 'red can', g: 480 }, bluecan: { say: 'blue can', g: 480 }, pillow: { say: 'pillow', g: 500 }, rock: { say: 'rock', g: 600 },
+  can: { say: 'can', g: 480 }, brick: { say: 'brick', g: 2000 }, redcan: { say: 'red can', g: 480 }, bluecan: { say: 'blue can', g: 480 }, pillow: { say: 'pillow', g: 500 }, rock: { say: 'rock', g: 600 },
   books: { say: 'bag of books', g: 4000 }, watermelon: { say: 'watermelon', g: 5000 }, bigrock: { say: 'big rock', g: 6000 }, sand: { say: 'bucket of sand', g: 8000 },
 };
 // Pre-K 3's eight pairs, each a heavy thing and a light one, each said together on a lesson line (weight cannot be seen, so the lesson
@@ -42075,7 +42079,7 @@ export const OK1_THINGS = {
 export const OK1_PAIRS3 = [['bigrock', 'feather'], ['bigrock', 'pillow'], ['watermelon', 'leaf'], ['watermelon', 'beachball'], ['books', 'leaf'], ['books', 'pillow'], ['sand', 'feather'], ['sand', 'beachball']];
 // Pre-K 4's eight pairs of different weights, each said on a lesson line: the sponge and the box are each heavier in two and lighter in
 // two, and the bigger thing is the lighter one in four (the sponge beside the rock and the can, the box beside the can and the rock).
-export const OK1_PAIRS4 = [['crayon', 'sponge'], ['feather', 'sponge'], ['feather', 'box'], ['crayon', 'box'], ['sponge', 'rock'], ['sponge', 'can'], ['box', 'can'], ['box', 'rock']];
+export const OK1_PAIRS4 = [['feather', 'crayon'], ['crayon', 'sponge'], ['crayon', 'box'], ['sponge', 'rock'], ['sponge', 'can'], ['box', 'can'], ['box', 'rock'], ['can', 'brick'], ['rock', 'brick']];
 // And its two pairs of the same weight, two of one thing that differ only in color: the red and the blue block, the red and the blue can.
 export const OK1_SAME4 = [['redblock', 'blueblock'], ['redcan', 'bluecan']];
 export const OK1_PK3 = [...new Set(OK1_PAIRS3.flat())];
@@ -42104,7 +42108,9 @@ export const ok1Words = (v) => (!v ? '' : Array.isArray(v.on) ? ok1ScaleSaid({ a
 export const ok1Nouns = (v) => [...new Set(!v ? [] : Array.isArray(v.on) ? v.on : Array.isArray(v.scales) ? v.scales.flatMap((s) => s.split('.').slice(0, 2)) : (v.show || []))].map(ok1Name);
 // The echo rule's key: a round asks about each thing once while it can, so an explanation that says the rock is heavy never answers a
 // later question about the rock in the same round.
-const ok1Keys = (...ts) => ts.map((t) => `thing ${t}`);
+// The echo rule's keys (aboutWords): what a question compares, the pair of things it shows (in either order), or the one thing a yes or
+// no draws, so a round never compares one pair twice.
+const ok1Keys = (...ts) => (ts.length === 1 ? [`thing ${ts[0]}`] : [`pair ${[...ts].sort().join(' ')}`]);
 // Pre-K 3. Which one is heavy? Which one is light? Two things of a pair, drawn at one size, no picture above; each way half the time.
 function ok1Which3(rng) { const [a, b] = shuffle(rng, pick(rng, OK1_PAIRS3)); const h = ok1Heavy3(a) ? a : b; const l = h === a ? b : a; const heavy = rng() < 0.5;
   const ans = heavy ? h : l; const other = heavy ? l : h;
@@ -42138,7 +42144,7 @@ function ok1Scale3(rng) { const [a, b] = shuffle(rng, pick(rng, OK1_PAIRS3)); co
 // own kind; heavy and light each half the time.
 function ok1Too3(rng) { const t = pick(rng, OK1_PK3); const is = ok1Heavy3(t) ? 'heavy' : 'light'; const not = is === 'heavy' ? 'light' : 'heavy';
   const [a, b] = shuffle(rng, pick(rng, OK1_PAIRS3.filter((p) => !p.includes(t)))); const ans = (ok1Heavy3(a) ? 'heavy' : 'light') === is ? a : b; const other = ans === a ? b : a; const T = ok1Name(t);
-  return { type: 'choice', story: `The ${T} is ${is}.`, prompt: `Which one is ${is} too?`, choices: [`weigh:${a}`, `weigh:${b}`], answer: `weigh:${ans}`, aboutWords: ok1Keys(t, a, b),
+  return { type: 'choice', story: `The ${T} is ${is}.`, prompt: `Which one is ${is} too?`, choices: [`weigh:${a}`, `weigh:${b}`], answer: `weigh:${ans}`, aboutWords: ok1Keys(a, b),
     explain: `The ${ok1Name(ans)}. It is ${is}, like the ${T}.`, visual: { kind: 'weigh', show: [t] }, explainVisual: null,
     whyNot: { [`weigh:${other}`]: { name: `The ${ok1Name(other)}`, why: `is ${not}, not ${is} like the ${T}.` } }, alsoRight: [] }; }
 // Pre-K 4. A pair of different weights on a balance, either thing on either side, tipped by ok1Tilt; asked which is heavier or which is
@@ -42167,7 +42173,7 @@ function ok1YesNo4(rng) { const form = pick(rng, ['same', 'heavier', 'lighter'])
   const prompt = form === 'same' ? `Do the ${S} and the ${O} weigh the same?` : `Is the ${S} ${form} than the ${O}?`;
   const truth = got === 'same' ? 'The balance is level, so they weigh the same.' : got === 'more' ? `The ${S} goes down, so the ${S} is heavier than the ${O}.` : `The ${S} goes up, so the ${S} is lighter than the ${O}.`;
   const seen = got === 'same' ? 'the balance is level' : got === 'more' ? `the ${S} goes down` : `the ${S} goes up`;
-  const claim = form === 'same' ? 'they weigh the same' : `the ${S} is ${form}`; const notClaim = form === 'same' ? 'one is heavier' : `the ${S} is not ${form}`;
+  const claim = form === 'same' ? 'they weigh the same' : `the ${S} is ${form}`; const notClaim = form === 'same' ? 'they do not weigh the same' : `the ${S} is not ${form}`;
   const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
   return { type: 'choice', story: null, prompt, choices: yesNo(rng), answer, aboutWords: ok1Keys(s, o), explain: `${answer}. ${truth}`, visual: { kind: 'weigh', on: [a, b] }, explainVisual: null,
     whyNot: { [wrong]: { name: wrong, why: `would mean ${yes ? notClaim : claim}, but ${seen}.` } }, alsoRight: [] }; }

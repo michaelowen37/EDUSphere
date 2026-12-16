@@ -25811,20 +25811,20 @@ function PREK_MODULES() {
                     { say: 'Heavier means it weighs more, and lighter means it weighs less. Here is a balance, with a crayon on one side and a sponge on the other. The heavier side goes down, and the lighter side goes up. The sponge goes down, so the sponge is heavier, and the crayon goes up, so the crayon is lighter.', show: { kind: 'weigh', on: ['crayon', 'sponge'] } },
                     { say: 'Now the big sponge and a rock are on the balance. The sponge is bigger, but the rock goes down! So the rock is heavier, and the sponge is lighter. A bigger thing is not always heavier.', show: { kind: 'weigh', on: ['sponge', 'rock'] } },
                     { say: 'Here are an empty box and a can of beans on the balance. Which is heavier? The can, because its side goes down! Which is lighter? The box, which is bigger but lighter.', show: { kind: 'weigh', on: ['box', 'can'] } },
-                    { say: 'Here are the feather and the box on the balance. Which weighs more? The box, because its side goes down! And which weighs less? The feather, since its side goes up.', show: { kind: 'weigh', on: ['feather', 'box'] } },
+                    { say: 'Here are the can and a brick on the balance. Which weighs more? The brick, because its side goes down! And which weighs less? The can, since its side goes up.', show: { kind: 'weigh', on: ['can', 'brick'] } },
                     { say: 'The red block and the blue block are the same size, made the same way. On the balance, they stay level, flat across. So the red block and the blue block weigh the same.', show: { kind: 'weigh', on: ['redblock', 'blueblock'] } },
                     { say: 'Here are the red can and the blue can, two cans of beans just alike. Do the red can and the blue can weigh the same? Yes, because the balance is level!', show: { kind: 'weigh', on: ['redcan', 'bluecan'] } },
                     { say: 'Now the crayon and the box are on the balance, and the box goes down. Is the crayon heavier than the box? No! Is the box heavier than the crayon? Yes, because its side goes down, and the crayon\'s side goes up.', show: { kind: 'weigh', on: ['crayon', 'box'] } },
                     { say: 'We put the sponge and the can on the balance. Which one will go down? The can, because the can is heavier than the sponge!', show: { kind: 'weigh', on: ['sponge', 'can'] } },
-                    { say: 'We put the feather and the sponge on the balance. Which one will go up? The feather, because it is lighter. Is the sponge lighter than the feather? No, the sponge is heavier, so its side goes down.', show: { kind: 'weigh', on: ['feather', 'sponge'] } },
+                    { say: 'We put the feather and the crayon on the balance. Which one will go up? The feather, because it is lighter. Is the crayon lighter than the feather? No, the crayon is heavier, so its side goes down.', show: { kind: 'weigh', on: ['feather', 'crayon'] } },
                     { say: 'The rock is heavier than the box. We put them on the balance. Which picture shows the balance now? It is the one with the rock down, and the box up!', show: { kind: 'weigh', scales: ['box.rock.left', 'box.rock.level', 'box.rock.right'] } },
-                    { say: 'The feather is lighter than the box. We put them on the balance. Which picture shows the balance now? The one with the box down, and the feather up high!', show: { kind: 'weigh', scales: ['feather.box.right', 'feather.box.left', 'feather.box.level'] } },
+                    { say: 'The rock is lighter than the brick. We put them on the balance. Which picture shows the balance now? The one with the brick down, and the rock up high!', show: { kind: 'weigh', scales: ['rock.brick.right', 'rock.brick.left', 'rock.brick.level'] } },
                     { say: 'The red block and the blue block weigh the same. We put them on the balance. Which picture shows the balance now? It is the level one, flat across, since they weigh the same!', show: { kind: 'weigh', scales: ['redblock.blueblock.left', 'redblock.blueblock.level', 'redblock.blueblock.right'] } },
                     { say: 'Now you try, with your grown-up right beside you. Hold a crayon in one hand and a book in the other. Which one feels heavier? Then put them on a balance, and see which side goes down!', show: null },
                     { say: 'The rock goes down, so the rock is heavier than the big sponge. The heavier side goes down, the lighter side goes up, and when the balance stays level, they weigh the same.', show: { kind: 'weigh', on: ['sponge', 'rock'] } },
                 ],
             },
-            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.3 (recognizes and compares the weights of objects through hands-on experiences using language including heavy, light, more, or less.), in part, since the lesson teaches heavy, hard to lift, and light, easy to lift, and compares the weights of two objects on a pan balance, the heavier side going down and the lighter side going up, heavier meaning it weighs more and lighter meaning it weighs less, and level meaning they weigh the same, with a feather, a crayon, a big sponge, an empty box, a can of beans and a rock, and red and blue blocks and cans, teaches that a bigger thing is not always heavier, and asks the child which is heavier, which is lighter, which weighs more, which weighs less, yes or no about the same weight, heavier and lighter, asked about either thing, which one will go down or up on a balance, and which picture shows the balance when we know which is heavier, which is lighter or that they weigh the same, with a turn of the child\'s own to hold a crayon and a book with a grown-up right beside them, say which feels heavier, and put them on a balance, while the child\'s own hands-on comparing of the weights of objects and the child\'s own use of the words heavy, light, more and less in talk are the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 48 to 60 month progression reads "With some adult support, uses measurable attributes to make comparisons, such as identifies objects as the same/different and more/less.", since the lesson compares weights, heavier and lighter, more and less, and the same weight, on a balance, the voice the adult support, and Head Start ELOF Goal P-SCI 3 (compares and categorizes observable phenomena), whose 48 to 60 month progression reads "With increasing independence, sorts objects into groups based on more complex attributes, such as weight, sound, or texture. Uses measurement tools to assess the properties of and compare observable phenomena.", in part, since the lesson teaches a pan balance, a measurement tool that compares the weights of two objects, and asks the child to read one, while the child\'s own use of a balance with real objects is the child\'s own, which the app cannot see, and its first sentence, sorting objects into groups, is taught in Match the vehicles and its two sisters, the groups sorted by weight, and with increasing independence, the child\'s own.'],
+            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.3 (recognizes and compares the weights of objects through hands-on experiences using language including heavy, light, more, or less.), in part, since the lesson teaches heavy, hard to lift, and light, easy to lift, and compares the weights of two objects on a pan balance, the heavier side going down and the lighter side going up, heavier meaning it weighs more and lighter meaning it weighs less, and level meaning they weigh the same, with a feather, a crayon, a big sponge, an empty box, a can of beans, a rock and a brick, and red and blue blocks and cans, teaches that a bigger thing is not always heavier, and asks the child which is heavier, which is lighter, which weighs more, which weighs less, yes or no about the same weight, heavier and lighter, asked about either thing, which one will go down or up on a balance, and which picture shows the balance when we know which is heavier, which is lighter or that they weigh the same, with a turn of the child\'s own to hold a crayon and a book with a grown-up right beside them, say which feels heavier, and put them on a balance, while the child\'s own hands-on comparing of the weights of objects and the child\'s own use of the words heavy, light, more and less in talk are the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 48 to 60 month progression reads "With some adult support, uses measurable attributes to make comparisons, such as identifies objects as the same/different and more/less.", since the lesson compares weights, heavier and lighter, more and less, and the same weight, on a balance, the voice the adult support, and Head Start ELOF Goal P-SCI 3 (compares and categorizes observable phenomena), whose 48 to 60 month progression reads "With increasing independence, sorts objects into groups based on more complex attributes, such as weight, sound, or texture. Uses measurement tools to assess the properties of and compare observable phenomena.", in part, since the lesson teaches a pan balance, a measurement tool that compares the weights of two objects, and asks the child to read one, while the child\'s own use of a balance with real objects is the child\'s own, which the app cannot see, and its first sentence, sorting objects into groups, is taught in Match the vehicles and its two sisters, the groups sorted by weight, and with increasing independence, the child\'s own.'],
             generators: ['p4-weigh-which', 'p4-weigh-more', 'p4-weigh-yesno', 'p4-weigh-down', 'p4-weigh-what'],
         },
         {
@@ -55700,11 +55700,11 @@ Object.assign(GENERATORS, {
 const OK1_THINGS = {
     feather: { say: 'feather', g: 1 }, leaf: { say: 'leaf', g: 2 }, crayon: { say: 'crayon', g: 5 }, sponge: { say: 'sponge', g: 30 },
     box: { say: 'box', g: 150 }, beachball: { say: 'beach ball', g: 200 }, redblock: { say: 'red block', g: 250 }, blueblock: { say: 'blue block', g: 250 },
-    can: { say: 'can', g: 480 }, redcan: { say: 'red can', g: 480 }, bluecan: { say: 'blue can', g: 480 }, pillow: { say: 'pillow', g: 500 }, rock: { say: 'rock', g: 600 },
+    can: { say: 'can', g: 480 }, brick: { say: 'brick', g: 2000 }, redcan: { say: 'red can', g: 480 }, bluecan: { say: 'blue can', g: 480 }, pillow: { say: 'pillow', g: 500 }, rock: { say: 'rock', g: 600 },
     books: { say: 'bag of books', g: 4000 }, watermelon: { say: 'watermelon', g: 5000 }, bigrock: { say: 'big rock', g: 6000 }, sand: { say: 'bucket of sand', g: 8000 },
 };
 const OK1_PAIRS3 = [['bigrock', 'feather'], ['bigrock', 'pillow'], ['watermelon', 'leaf'], ['watermelon', 'beachball'], ['books', 'leaf'], ['books', 'pillow'], ['sand', 'feather'], ['sand', 'beachball']];
-const OK1_PAIRS4 = [['crayon', 'sponge'], ['feather', 'sponge'], ['feather', 'box'], ['crayon', 'box'], ['sponge', 'rock'], ['sponge', 'can'], ['box', 'can'], ['box', 'rock']];
+const OK1_PAIRS4 = [['feather', 'crayon'], ['crayon', 'sponge'], ['crayon', 'box'], ['sponge', 'rock'], ['sponge', 'can'], ['box', 'can'], ['box', 'rock'], ['can', 'brick'], ['rock', 'brick']];
 const OK1_SAME4 = [['redblock', 'blueblock'], ['redcan', 'bluecan']];
 const OK1_PK3 = [...new Set(OK1_PAIRS3.flat())];
 const OK1_PK4 = [...new Set([...OK1_PAIRS4, ...OK1_SAME4].flat())];
@@ -55721,7 +55721,7 @@ const ok1Said = (c) => { const t = ok1ThingOf(c); if (t)
 const ok1Words = (v) => (!v ? '' : Array.isArray(v.on) ? ok1ScaleSaid({ a: v.on[0], b: v.on[1], tilt: ok1Tilt(v.on[0], v.on[1]) })
     : Array.isArray(v.scales) ? v.scales.map((s) => ok1Said(`scale:${s}`)).join(', ') : (v.show || []).map((t) => `the ${ok1Name(t)}`).join(', '));
 const ok1Nouns = (v) => [...new Set(!v ? [] : Array.isArray(v.on) ? v.on : Array.isArray(v.scales) ? v.scales.flatMap((s) => s.split('.').slice(0, 2)) : (v.show || []))].map(ok1Name);
-const ok1Keys = (...ts) => ts.map((t) => `thing ${t}`);
+const ok1Keys = (...ts) => (ts.length === 1 ? [`thing ${ts[0]}`] : [`pair ${[...ts].sort().join(' ')}`]);
 function ok1Which3(rng) {
     const [a, b] = shuffle(rng, pick(rng, OK1_PAIRS3));
     const h = ok1Heavy3(a) ? a : b;
@@ -55777,7 +55777,7 @@ function ok1Too3(rng) {
     const ans = (ok1Heavy3(a) ? 'heavy' : 'light') === is ? a : b;
     const other = ans === a ? b : a;
     const T = ok1Name(t);
-    return { type: 'choice', story: `The ${T} is ${is}.`, prompt: `Which one is ${is} too?`, choices: [`weigh:${a}`, `weigh:${b}`], answer: `weigh:${ans}`, aboutWords: ok1Keys(t, a, b),
+    return { type: 'choice', story: `The ${T} is ${is}.`, prompt: `Which one is ${is} too?`, choices: [`weigh:${a}`, `weigh:${b}`], answer: `weigh:${ans}`, aboutWords: ok1Keys(a, b),
         explain: `The ${ok1Name(ans)}. It is ${is}, like the ${T}.`, visual: { kind: 'weigh', show: [t] }, explainVisual: null,
         whyNot: { [`weigh:${other}`]: { name: `The ${ok1Name(other)}`, why: `is ${not}, not ${is} like the ${T}.` } }, alsoRight: [] };
 }
@@ -55820,7 +55820,7 @@ function ok1YesNo4(rng) {
     const truth = got === 'same' ? 'The balance is level, so they weigh the same.' : got === 'more' ? `The ${S} goes down, so the ${S} is heavier than the ${O}.` : `The ${S} goes up, so the ${S} is lighter than the ${O}.`;
     const seen = got === 'same' ? 'the balance is level' : got === 'more' ? `the ${S} goes down` : `the ${S} goes up`;
     const claim = form === 'same' ? 'they weigh the same' : `the ${S} is ${form}`;
-    const notClaim = form === 'same' ? 'one is heavier' : `the ${S} is not ${form}`;
+    const notClaim = form === 'same' ? 'they do not weigh the same' : `the ${S} is not ${form}`;
     const answer = yes ? 'Yes' : 'No';
     const wrong = yes ? 'No' : 'Yes';
     return { type: 'choice', story: null, prompt, choices: yesNo(rng), answer, aboutWords: ok1Keys(s, o), explain: `${answer}. ${truth}`, visual: { kind: 'weigh', on: [a, b] }, explainVisual: null,
@@ -91249,7 +91249,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-15 10:54 PM CST';
+const BUILD_STAMP = '2026-12-15 11:22 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -94699,21 +94699,32 @@ function ok1ThingArt(t, e) {
             react_1.default.createElement("path", { d: "M28 36 L72 36 L72 70 L28 70 Z", fill: OK1_LABEL[t], stroke: e, strokeWidth: "1.8" }),
             react_1.default.createElement("ellipse", { cx: "50", cy: "22", rx: "22", ry: "7", fill: "#D4D9DF", ...line }),
             react_1.default.createElement("ellipse", { cx: "50", cy: "53", rx: "9", ry: "6", fill: "#F2E3C6", stroke: e, strokeWidth: "1.4" }));
+    if (t === 'brick')
+        return react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M14 40 L28 28 L86 28 L86 70 L72 82 L14 82 Z", fill: "#B5523B", ...line }),
+            react_1.default.createElement("path", { d: "M14 40 L72 40 L86 28 M72 40 L72 82", fill: "none", stroke: e, strokeWidth: "2", strokeLinejoin: "round" }),
+            react_1.default.createElement("path", { d: "M72 40 L86 28 L86 70 L72 82 Z", fill: "#000000", opacity: "0.18" }),
+            react_1.default.createElement("path", { d: "M14 61 L72 61 M43 40 L43 61 M28 61 L28 82 M58 61 L58 82", fill: "none", stroke: "#E8C9B5", strokeWidth: "2", strokeLinecap: "round" }));
     if (t === 'pillow')
         return react_1.default.createElement("g", null,
             react_1.default.createElement("path", { d: "M14 30 Q12 20 22 22 Q50 30 78 22 Q88 20 86 30 Q80 50 86 70 Q88 80 78 78 Q50 70 22 78 Q12 80 14 70 Q20 50 14 30 Z", fill: "#CFE3F4", ...line }),
             react_1.default.createElement("path", { d: "M30 40 Q50 46 70 40 M30 60 Q50 54 70 60", fill: "none", stroke: "#8FB3D3", strokeWidth: "1.6", strokeLinecap: "round" }));
-    if (t === 'rock' || t === 'bigrock')
+    if (t === 'rock')
         return react_1.default.createElement("g", null,
             react_1.default.createElement("path", { d: "M12 82 L16 58 L30 38 L52 28 L74 34 L88 54 L88 82 Z", fill: "#9A9A94", ...line }),
             react_1.default.createElement("path", { d: "M30 38 L42 56 L52 28 M42 56 L74 34 M42 56 L36 82", fill: "none", stroke: "#6E6E68", strokeWidth: "1.8", strokeLinecap: "round" }),
             react_1.default.createElement("path", { d: "M58 38 L70 40 L64 48 Z", fill: "#C8C8C2" }));
+    if (t === 'bigrock')
+        return react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M8 86 L12 56 L28 32 L52 20 L76 28 L92 52 L92 86 Z", fill: "#9A9A94", ...line }),
+            react_1.default.createElement("path", { d: "M28 32 L42 54 L52 20 M42 54 L76 28 M42 54 L34 86", fill: "none", stroke: "#6E6E68", strokeWidth: "1.8", strokeLinecap: "round" }),
+            react_1.default.createElement("path", { d: "M60 32 L74 34 L66 44 Z", fill: "#C8C8C2" }));
     if (t === 'watermelon')
         return react_1.default.createElement("g", null,
-            react_1.default.createElement("ellipse", { cx: "50", cy: "54", rx: "42", ry: "30", fill: "#3E8E4A", ...line }),
-            [-24, -8, 8, 24].map((dx, i) => react_1.default.createElement("path", { key: i, d: `M${50 + dx} 25 Q${50 + dx * 1.3} 54 ${50 + dx} 83`, fill: "none", stroke: "#1F5C2A", strokeWidth: "4", strokeLinecap: "round" })),
-            react_1.default.createElement("ellipse", { cx: "50", cy: "54", rx: "42", ry: "30", fill: "none", ...line }),
-            react_1.default.createElement("path", { d: "M50 24 q-2 -6 4 -10", fill: "none", stroke: "#6B4A2A", strokeWidth: "2.6", strokeLinecap: "round" }));
+            react_1.default.createElement("ellipse", { cx: "50", cy: "54", rx: "42", ry: "33", fill: "#3E8E4A", ...line }),
+            [-24, -8, 8, 24].map((dx, i) => react_1.default.createElement("path", { key: i, d: `M${50 + dx} 22 Q${50 + dx * 1.3} 54 ${50 + dx} 86`, fill: "none", stroke: "#1F5C2A", strokeWidth: "4", strokeLinecap: "round" })),
+            react_1.default.createElement("ellipse", { cx: "50", cy: "54", rx: "42", ry: "33", fill: "none", ...line }),
+            react_1.default.createElement("path", { d: "M50 21 q-2 -6 4 -10", fill: "none", stroke: "#6B4A2A", strokeWidth: "2.6", strokeLinecap: "round" }));
     if (t === 'books')
         return react_1.default.createElement("g", null,
             react_1.default.createElement("rect", { x: "28", y: "18", width: "12", height: "34", fill: "#D9534F", ...line }),

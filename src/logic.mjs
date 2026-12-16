@@ -10503,7 +10503,7 @@ function PREK_MODULES() { return [
       script: [
         { say: 'Florian and Yetunde lift things with their teacher, who is right beside them. A bag of books is heavy, so it is hard to lift, and their teacher helps. A feather is light. It is easy to lift with just one hand.', show: { kind: 'weigh', show: ['books', 'feather'] } },
         // The balance, the sponge on its right pan, down.
-        { say: 'Heavier means it weighs more, and lighter means it weighs less. Here is a balance, with a crayon on one side and a sponge on the other. The heavier side goes down, and the lighter side goes up. The sponge goes down, so the sponge is heavier, and the crayon goes up, so the crayon is lighter.', show: { kind: 'weigh', on: ['crayon', 'sponge'] } },
+        { say: 'Heavier means it weighs more, and lighter means it weighs less. Here is a balance. The heavier side goes down, and the lighter side goes up. So the sponge, which goes down, is heavier than the crayon, and the crayon is lighter.', show: { kind: 'weigh', on: ['crayon', 'sponge'] } },
         // The trap: the bigger thing lighter.
         { say: 'Now the big sponge and a rock are on the balance. The sponge is bigger, but the rock goes down! So the rock is heavier, and the sponge is lighter. A bigger thing is not always heavier.', show: { kind: 'weigh', on: ['sponge', 'rock'] } },
         // The which kind, both ways.

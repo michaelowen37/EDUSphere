@@ -25808,7 +25808,7 @@ function PREK_MODULES() {
                 pictures: [{ serial: 'P250', alt: 'Two small children at a low classroom table with their teacher, a boy with copper-red hair in a side-swept fringe and fair skin with freckles in a navy-blue sweater holding up one white feather in one hand, a girl with black hair in short finger coils and dark brown skin in a coral-pink t-shirt helping their teacher lift one cloth bag of books off the table, the teacher holding the bag by its straps in both hands, a man with black hair in a short buzz cut, a clean-shaven face and warm brown skin in a mustard-yellow sweater, the table holding nothing else, all three smiling', step: 0 }],
                 script: [
                     { say: 'Florian and Yetunde lift things with their teacher, who is right beside them. A bag of books is heavy, so it is hard to lift, and their teacher helps. A feather is light. It is easy to lift with just one hand.', show: { kind: 'weigh', show: ['books', 'feather'] } },
-                    { say: 'Heavier means it weighs more, and lighter means it weighs less. Here is a balance, with a crayon on one side and a sponge on the other. The heavier side goes down, and the lighter side goes up. The sponge goes down, so the sponge is heavier, and the crayon goes up, so the crayon is lighter.', show: { kind: 'weigh', on: ['crayon', 'sponge'] } },
+                    { say: 'Heavier means it weighs more, and lighter means it weighs less. Here is a balance. The heavier side goes down, and the lighter side goes up. So the sponge, which goes down, is heavier than the crayon, and the crayon is lighter.', show: { kind: 'weigh', on: ['crayon', 'sponge'] } },
                     { say: 'Now the big sponge and a rock are on the balance. The sponge is bigger, but the rock goes down! So the rock is heavier, and the sponge is lighter. A bigger thing is not always heavier.', show: { kind: 'weigh', on: ['sponge', 'rock'] } },
                     { say: 'Here are an empty box and a can of beans on the balance. Which is heavier? The can, because its side goes down! Which is lighter? The box, which is bigger but lighter.', show: { kind: 'weigh', on: ['box', 'can'] } },
                     { say: 'Here are the can and a brick on the balance. Which weighs more? The brick, because its side goes down! And which weighs less? The can, since its side goes up.', show: { kind: 'weigh', on: ['can', 'brick'] } },
@@ -91249,7 +91249,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-16 03:19 AM CST';
+const BUILD_STAMP = '2026-12-16 04:04 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,

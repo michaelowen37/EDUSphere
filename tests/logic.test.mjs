@@ -2588,18 +2588,25 @@ const oj1tRebuilt = (g, q) => { const v = q.visual; const out = []; const cap = 
 // Heavy and light and Which is heavier? (pass OK, engineer E1), read again by this test: PREK_DERIVE's ten entries and ok1tLesson's
 // parts read every question, reason and lesson line by this test's own tables, never the code's, so the code's OK1_THINGS, ok1Heavy3
 // and ok1Tilt are only compared with them. In plain terms: OK1T_GRAMS is each thing's weight in grams, copied by hand from the lesson's
-// design (a feather 1, a big rock 6,000); OK1T_SAY the name a child hears; OK1T_LITRES how much room each real thing takes, a child's
-// "bigger" (a beach ball 30 litres, a big rock about 2.3, from its weight over a rock's 2.6 grams a cubic centimeter, a brick 1.3, a feather and a crayon alike, so the size child guesses between them), which the
-// bigger-is-heavier child reads; and the drawn size of each thing is read from src/ui.jsx's own outline (ok1tDrawn), which the
-// bigger-drawing child reads. A pre-K 3 thing is heavy from 4,000 grams (a bag of books, too heavy to lift alone) and light to 500 (a
-// pillow), and nothing between is ever called either; a balance tips to the heavier thing, and stays level for two of one weight.
-const OK1T_GRAMS = { feather: 1, leaf: 2, crayon: 5, sponge: 30, box: 150, beachball: 200, redblock: 250, blueblock: 250, can: 480, brick: 2000, redcan: 480, bluecan: 480, pillow: 500, rock: 600, books: 4000, watermelon: 5000, bigrock: 6000, sand: 8000 };
-const OK1T_SAY = { beachball: 'beach ball', redblock: 'red block', blueblock: 'blue block', redcan: 'red can', bluecan: 'blue can', books: 'bag of books', bigrock: 'big rock', sand: 'bucket of sand' };
-const OK1T_LITRES = { feather: 0.01, leaf: 0.01, crayon: 0.01, sponge: 0.9, box: 6.5, beachball: 30, redblock: 0.2, blueblock: 0.2, can: 0.45, brick: 1.3, redcan: 0.45, bluecan: 0.45, pillow: 25, rock: 0.25, books: 5, watermelon: 5.5, bigrock: 2.3, sand: 6 };
+// design (a feather 1, a big rock 6,000; a present 900 with something heavy inside, a and 300 with something light, b); OK1T_SAY the name
+// a child hears (a red present whatever is inside it, so one name can be two things, and a name is read as the thing it names among
+// those a question or a line draws, ok1tOf's among). How much room each real thing takes, a child's "bigger", is the code's OK1_LITRES,
+// the one source the drawing and this test both read since round one's fixes (it was this test's own table, OK1T_LITRES, until then: the
+// lead's decision, so the drawing could be sized from it), which the bigger-is-heavier child reads; and the drawn size of each thing is
+// the filled area of its drawing, read from src/ui.jsx's own shapes at its step (ok1tDrawnOf), which the bigger-drawing child reads. A
+// pre-K 3 thing is heavy from 4,000 grams (a bag of books, too heavy to lift alone) and light to 500 (a pillow), and nothing between is
+// ever called either; a balance tips to the heavier thing, and stays level for two of one weight.
+const OK1T_GRAMS = { feather: 1, leaf: 2, crayon: 5, sponge: 30, box: 150, beachball: 200, redblock: 250, blueblock: 250, can: 480, brick: 2000, redcan: 480, bluecan: 480, pillow: 500, rock: 600, books: 4000, watermelon: 5000, bigrock: 6000, sand: 8000,
+  redpresenta: 900, redpresentb: 300, bluepresenta: 900, bluepresentb: 300 };
+const OK1T_SAY = { beachball: 'beach ball', redblock: 'red block', blueblock: 'blue block', redcan: 'red can', bluecan: 'blue can', books: 'bag of books', bigrock: 'big rock', sand: 'bucket of sand',
+  redpresenta: 'red present', redpresentb: 'red present', bluepresenta: 'blue present', bluepresentb: 'blue present' };
 const ok1tSay = (t) => OK1T_SAY[t] || t;
-const OK1T_NAME = Object.fromEntries(Object.keys(OK1T_GRAMS).map((t) => [ok1tSay(t), t]));
-// A name as said, with the words a line puts before it taken off (the heavy bag of books, the little green leaf, the big sponge).
-const ok1tOf = (nm) => { const n = String(nm || '').toLowerCase().trim(); return OK1T_NAME[n] || OK1T_NAME[n.replace(/^(?:heavy|light|little green|little|big empty|empty|big)\s+/, '')] || null; };
+// Each name a child hears, and the things it can name (two for a present).
+const OK1T_NAME = Object.keys(OK1T_GRAMS).reduce((m, t) => ({ ...m, [ok1tSay(t)]: [...(m[ok1tSay(t)] || []), t] }), {});
+// A name as said, with the words a line puts before it taken off (the heavy bag of books, the little green leaf, the big sponge), read as
+// the one thing it names, or, where it names two (a present), the one among those drawn (among), else none.
+const ok1tOf = (nm, among = null) => { const n = String(nm || '').toLowerCase().trim(); const ts = OK1T_NAME[n] || OK1T_NAME[n.replace(/^(?:heavy|light|little green|little|big empty|empty|big)\s+/, '')] || [];
+  if (ts.length === 1) return ts[0]; const hit = Array.isArray(among) ? ts.filter((t) => among.includes(t)) : []; return hit.length === 1 ? hit[0] : null; };
 const ok1tClass = (t) => (!OK1T_GRAMS[t] ? null : OK1T_GRAMS[t] >= 4000 ? 'heavy' : OK1T_GRAMS[t] <= 500 ? 'light' : null);
 const ok1tTilt = (a, b) => (!OK1T_GRAMS[a] || !OK1T_GRAMS[b] ? null : OK1T_GRAMS[a] === OK1T_GRAMS[b] ? 'level' : OK1T_GRAMS[a] > OK1T_GRAMS[b] ? 'left' : 'right');
 const ok1tThing = (c) => { const m = /^weigh:([a-z]+)$/.exec(String(c)); return m && OK1T_GRAMS[m[1]] ? m[1] : null; };
@@ -2607,17 +2614,41 @@ const ok1tScale = (c) => { const m = /^scale:([a-z]+)\.([a-z]+)\.(left|level|rig
 const ok1tTwo = (q) => { const ts = (q.choices || []).map(ok1tThing); return ts.length === 2 && ts.every(Boolean) && ts[0] !== ts[1] ? ts : null; };
 const ok1tSame = (x, y) => [...x].sort().join() === [...y].sort().join();
 const ok1tDown = (a, b) => { const t = ok1tTilt(a, b); return t === 'left' ? a : t === 'right' ? b : null; };
-// The drawn size of each thing: the box around its outlined shapes, read from its own line of ok1ThingArt in src/ui.jsx (each shape
-// that wears the outline, {...line}: a path's numbers, a rect, a circle or an ellipse, turned as the line turns it).
-const ok1tDrawnOf = (UI) => { const a = UI.indexOf('function ok1ThingArt('); const b = UI.indexOf('\n}\n', a); const art = a > 0 && b > a ? UI.slice(a, b) : '';
-  const lineOf = (t) => art.split('\n').find((l) => l.includes(`t === '${t}'`) || (/block$/.test(t) && l.includes('OK1_BLOCK[t]')) || (/can$/.test(t) && l.includes('OK1_LABEL[t]')));
-  return (t) => { const l = lineOf(t); if (!l) return NaN; const xs = []; const ys = []; const add = ([x, y]) => { xs.push(x); ys.push(y); };
-    const rot = /rotate\((-?[\d.]+) ([\d.]+) ([\d.]+)\)/.exec(l); const R = (x, y) => { if (!rot) return [x, y]; const r = (+rot[1] * Math.PI) / 180; const cx = +rot[2]; const cy = +rot[3]; return [cx + (x - cx) * Math.cos(r) - (y - cy) * Math.sin(r), cy + (x - cx) * Math.sin(r) + (y - cy) * Math.cos(r)]; };
-    for (const m of l.matchAll(/<path d="([^"]+)"[^>]*\{\.\.\.line\}/g)) { const n = m[1].match(/-?[\d.]+/g).map(Number); for (let i = 0; i + 1 < n.length; i += 2) add(R(n[i], n[i + 1])); }
-    for (const m of l.matchAll(/<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"[^>]*\{\.\.\.line\}/g)) { const [x, y, w, h] = m.slice(1).map(Number); for (const [p, q] of [[x, y], [x + w, y], [x, y + h], [x + w, y + h]]) add(R(p, q)); }
-    for (const m of l.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"[^>]*\{\.\.\.line\}/g)) { const [x, y, r] = m.slice(1).map(Number); add([x - r, y - r]); add([x + r, y + r]); }
-    for (const m of l.matchAll(/<ellipse cx="([\d.]+)" cy="([\d.]+)" rx="([\d.]+)" ry="([\d.]+)"[^>]*\{\.\.\.line\}/g)) { const [x, y, rx, ry] = m.slice(1).map(Number); add([x - rx, y - ry]); add([x + rx, y + ry]); }
-    return xs.length ? (Math.max(...xs) - Math.min(...xs)) * (Math.max(...ys) - Math.min(...ys)) : NaN; }; };
+// The two presents that look alike: each pair is a red present and a blue present, one heavy inside and one light.
+const ok1tPresent = (t) => /present/.test(ok1tSay(t));
+// The drawn size of each thing: the filled area of its drawing (round one's Opus read, S1: a box around a slanted feather or a tall leaf
+// counts it as big where a child sees a small thing), read from its own line of ok1ThingArt in src/ui.jsx at its step. Every shape of the
+// line that is filled (a path's outline flattened, a rect, a circle or an ellipse with numbers written in, never one placed by code, and
+// never one with fill="none") is laid on a grid of half units over the 100 by 100 square, and a point is filled when any shape covers it
+// (a path by its winding); the area is the points filled, at the step's square (ok1Step, the share of its square the code draws it at).
+const ok1tFlat = (d) => { const toks = d.match(/[MLHVCQZmlhvcqz]|-?\d*\.?\d+(?:e-?\d+)?/g) || []; const polys = []; let cur = []; let x = 0; let y = 0; let sx = 0; let sy = 0; let cmd = 'M'; let i = 0; const num = () => +toks[i++];
+  while (i < toks.length) { if (/[A-Za-z]/.test(toks[i])) cmd = toks[i++]; const rel = cmd === cmd.toLowerCase(); const C = cmd.toUpperCase(); const X = (v) => v + (rel ? x : 0); const Y = (v) => v + (rel ? y : 0);
+    if (C === 'Z') { if (cur.length) polys.push(cur); cur = []; x = sx; y = sy; continue; }
+    if (C === 'M') { if (cur.length) polys.push(cur); x = X(num()); y = Y(num()); sx = x; sy = y; cur = [[x, y]]; cmd = rel ? 'l' : 'L'; continue; }
+    if (C === 'L') { const nx = X(num()); y = Y(num()); x = nx; cur.push([x, y]); continue; }
+    if (C === 'H') { x = X(num()); cur.push([x, y]); continue; }
+    if (C === 'V') { y = Y(num()); cur.push([x, y]); continue; }
+    if (C === 'Q') { const x1 = X(num()); const y1 = Y(num()); const x2 = X(num()); const y2 = Y(num()); for (let k = 1; k <= 12; k += 1) { const t = k / 12; cur.push([(1 - t) ** 2 * x + 2 * (1 - t) * t * x1 + t * t * x2, (1 - t) ** 2 * y + 2 * (1 - t) * t * y1 + t * t * y2]); } x = x2; y = y2; continue; }
+    if (C === 'C') { const x1 = X(num()); const y1 = Y(num()); const x2 = X(num()); const y2 = Y(num()); const x3 = X(num()); const y3 = Y(num()); for (let k = 1; k <= 16; k += 1) { const t = k / 16; const u = 1 - t; cur.push([u ** 3 * x + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t ** 3 * x3, u ** 3 * y + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t ** 3 * y3]); } x = x3; y = y3; continue; }
+    i += 1; }
+  if (cur.length) polys.push(cur); return polys; };
+const ok1tWinds = (polys, px, py) => { let w = 0; for (const p of polys) for (let k = 0; k < p.length; k += 1) { const [x1, y1] = p[k]; const [x2, y2] = p[(k + 1) % p.length]; const side = (x2 - x1) * (py - y1) - (px - x1) * (y2 - y1); if (y1 <= py) { if (y2 > py && side > 0) w += 1; } else if (y2 <= py && side < 0) w -= 1; } return w !== 0; };
+const ok1tShapes = (l) => { const out = []; const rot = /rotate\((-?[\d.]+) ([\d.]+) ([\d.]+)\)/.exec(l);
+  for (const m of l.matchAll(/<(path|rect|circle|ellipse)\b([^>]*)\/>/g)) { const tag = m[2]; if (/fill="none"/.test(tag) || /\b(?:cx|cy|r|rx|ry|x|y|width|height|d)=\{/.test(tag) || !(/\bfill=/.test(tag) || tag.includes('{...line}'))) continue;
+    const at = (k) => { const r = new RegExp(`\\b${k}="(-?[\\d.]+)"`).exec(tag); return r ? +r[1] : 0; };
+    if (m[1] === 'path') { const d = /\bd="([^"]+)"/.exec(tag); if (d) { const ps = ok1tFlat(d[1]); out.push((x, y) => ok1tWinds(ps, x, y)); } }
+    if (m[1] === 'rect') { const x = at('x'); const y = at('y'); const w = at('width'); const h = at('height'); out.push((px, py) => px >= x && px <= x + w && py >= y && py <= y + h); }
+    if (m[1] === 'circle') { const cx = at('cx'); const cy = at('cy'); const r = at('r'); out.push((px, py) => (px - cx) ** 2 + (py - cy) ** 2 <= r * r); }
+    if (m[1] === 'ellipse') { const cx = at('cx'); const cy = at('cy'); const rx = at('rx'); const ry = at('ry'); out.push((px, py) => ((px - cx) / rx) ** 2 + ((py - cy) / ry) ** 2 <= 1); } }
+  const R = (x, y) => { if (!rot) return [x, y]; const r = (-rot[1] * Math.PI) / 180; const cx = +rot[2]; const cy = +rot[3]; return [cx + (x - cx) * Math.cos(r) - (y - cy) * Math.sin(r), cy + (x - cx) * Math.sin(r) + (y - cy) * Math.cos(r)]; };
+  return (x, y) => { const [u, v] = R(x, y); return out.some((f) => f(u, v)); }; };
+const ok1tAreaOfLine = (l) => { const inside = ok1tShapes(l); let n = 0; for (let y = 0.25; y < 100; y += 0.5) for (let x = 0.25; x < 100; x += 0.5) if (inside(x, y)) n += 1; return n / 4; };
+const ok1tDrawnOf = (UI, stepOf = L.ok1Step) => { const a = UI.indexOf('function ok1ThingArt('); const b = UI.indexOf('\n}\n', a); const art = a > 0 && b > a ? UI.slice(a, b) : '';
+  const lineOf = (t) => art.split('\n').find((l) => l.includes(`t === '${t}'`) || (/block$/.test(t) && l.includes('OK1_BLOCK[t]')) || (/can$/.test(t) && l.includes('OK1_LABEL[t]')) || (ok1tPresent(t) && l.includes('OK1_WRAP[t]')));
+  const memo = new Map(); return (t) => { if (!memo.has(t)) { const l = lineOf(t); memo.set(t, l ? ok1tAreaOfLine(l) * stepOf(t) ** 2 : NaN); } return memo.get(t); }; };
+// Two drawings a child sees as two sizes: the bigger one's filled area a quarter more or over (the pairs whose sizes differ are drawn a
+// half more or over apart; two drawings within a quarter, as the feather and the crayon, are alike, a guess).
+const ok1tBigger = (x, y) => x >= 1.25 * y;
 // The derivations (PREK_DERIVE's ten entries). Pre-K 3: which one is heavy or light (or hard or easy to lift), of a heavy thing and a
 // light one; is the thing drawn heavy or light; which one is heavy or light on the balance drawn, read by the side that goes down; and
 // which one is heavy too or light too, after a thing drawn is said to be so. Pre-K 4: which is heavier, lighter, weighs more or weighs
@@ -2641,10 +2672,10 @@ const OK1T_ASK4 = { which: { 'Which is heavier?': 'down', 'Which is lighter?': '
 const ok1tWhich4 = (kind) => (q) => { const w = OK1T_ASK4[kind][q.prompt]; const ts = ok1tTwo(q); const on = ok1tOn(q); if (!w || !ts || !on || q.story || !ok1tSame(on, ts)) return null;
   const down = ok1tDown(on[0], on[1]); if (!down) return null; return `weigh:${w === 'down' ? down : on.find((t) => t !== down)}`; };
 const ok1tYesNo4 = (q) => { const on = ok1tOn(q); if (!on || q.story) return null; const sm = /^Do the ([a-z ]+) and the ([a-z ]+) weigh the same\?$/.exec(q.prompt || ''); const cm = /^Is the ([a-z ]+) (heavier|lighter) than the ([a-z ]+)\?$/.exec(q.prompt || '');
-  if (!sm && !cm) return null; const s = ok1tOf(sm ? sm[1] : cm[1]); const o = ok1tOf(sm ? sm[2] : cm[3]); if (!s || !o || s === o || !ok1tSame([s, o], on)) return null;
+  if (!sm && !cm) return null; const s = ok1tOf(sm ? sm[1] : cm[1], on); const o = ok1tOf(sm ? sm[2] : cm[3], on); if (!s || !o || s === o || !ok1tSame([s, o], on)) return null;
   const g = OK1T_GRAMS; const yes = sm ? g[s] === g[o] : cm[2] === 'heavier' ? g[s] > g[o] : g[s] < g[o]; return yes ? 'Yes' : 'No'; };
 const ok1tDown4 = (q) => { const st = /^We put the ([a-z ]+) and the ([a-z ]+) on the balance\.$/.exec(q.story || ''); const m = /^Which one will go (down|up)\?$/.exec(q.prompt || ''); const ts = ok1tTwo(q);
-  if (!st || !m || !ts || q.visual) return null; const a = ok1tOf(st[1]); const b = ok1tOf(st[2]); if (!a || !b || !ok1tSame([a, b], ts)) return null;
+  if (!st || !m || !ts || q.visual) return null; const a = ok1tOf(st[1], ts); const b = ok1tOf(st[2], ts); if (!a || !b || !ok1tSame([a, b], ts)) return null;
   const down = ok1tDown(a, b); if (!down) return null; return `weigh:${m[1] === 'down' ? down : down === a ? b : a}`; };
 // What a told sentence says the balance does: the thing it says is heavier goes down, and two it says weigh the same stay level. A
 // sentence this test's grams say is false gives null, as an unread one does.
@@ -2673,7 +2704,7 @@ const ok1tRebuilt = (g, q) => { const out = []; const want = (what, got, exp) =>
     want('explain', q.explain, heavier ? (which ? `The ${S(ans)}. Its side goes down, so the ${S(ans)} is heavier.` : `The ${S(ans)}. Its side goes down, so it weighs more.`) : (which ? `The ${S(ans)}. Its side goes up, so the ${S(ans)} is lighter.` : `The ${S(ans)}. Its side goes up, so it weighs less.`));
     want('reason name', w.name, `The ${S(o)}`); want('reason', w.why, heavier ? `goes up, so it ${which ? 'is lighter' : 'weighs less'}.` : `goes down, so it ${which ? 'is heavier' : 'weighs more'}.`); return out; }
   if (g === 'p4-weigh-yesno') { const sm = /^Do the ([a-z ]+) and the ([a-z ]+) weigh the same\?$/.exec(q.prompt); const cm = /^Is the ([a-z ]+) (heavier|lighter) than the ([a-z ]+)\?$/.exec(q.prompt); if (!sm && !cm) return [`${g} unread: ${q.prompt}`];
-    const s = ok1tOf(sm ? sm[1] : cm[1]); const o = ok1tOf(sm ? sm[2] : cm[3]); const rel = G[s] === G[o] ? 'same' : G[s] > G[o] ? 'more' : 'less'; const form = sm ? 'same' : cm[2];
+    const s = ok1tOf(sm ? sm[1] : cm[1], q.visual.on); const o = ok1tOf(sm ? sm[2] : cm[3], q.visual.on); const rel = G[s] === G[o] ? 'same' : G[s] > G[o] ? 'more' : 'less'; const form = sm ? 'same' : cm[2];
     const yes = form === 'same' ? rel === 'same' : form === 'heavier' ? rel === 'more' : rel === 'less'; const A = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
     want('explain', q.explain, `${A}. ${rel === 'same' ? 'The balance is level, so they weigh the same.' : rel === 'more' ? `The ${S(s)} goes down, so the ${S(s)} is heavier than the ${S(o)}.` : `The ${S(s)} goes up, so the ${S(s)} is lighter than the ${S(o)}.`}`);
     const seen = rel === 'same' ? 'the balance is level' : `the ${S(s)} goes ${rel === 'more' ? 'down' : 'up'}`; const claim = form === 'same' ? 'they weigh the same' : `the ${S(s)} is ${form}`; const notClaim = form === 'same' ? 'they do not weigh the same' : `the ${S(s)} is not ${form}`;
@@ -2694,8 +2725,8 @@ const ok1tRebuilt = (g, q) => { const out = []; const want = (what, got, exp) =>
 // mean" names what the tapped choice would say, which must be false, and its "but" what is so, which must be true. A sentence that says
 // "when" is a rule, not a claim about the things drawn, and is passed. Returns { claims: [true or false, ...], read } where read is
 // false for a sentence that names weight and that the judge cannot read.
-const OK1T_THING = '((?:bag of books|bucket of sand|big rock|big sponge|big empty box|beach ball|red block|blue block|red can|blue can|feather|leaf|crayon|sponge|box|brick|can|pillow|rock|watermelon))';
-const ok1tClaims = (sentence, ctx = {}) => { const s = String(sentence).toLowerCase().replace(/[!?]/g, '.').replace(/\.$/, ''); const out = []; let read = false; const G = OK1T_GRAMS; const T = (n) => ok1tOf(n);
+const OK1T_THING = '((?:bag of books|bucket of sand|big rock|big sponge|big empty box|beach ball|red block|blue block|red can|blue can|red present|blue present|feather|leaf|crayon|sponge|box|brick|can|pillow|rock|watermelon))';
+const ok1tClaims = (sentence, ctx = {}) => { const s = String(sentence).toLowerCase().replace(/[!?]/g, '.').replace(/\.$/, ''); const out = []; let read = false; const G = OK1T_GRAMS; const T = (n) => ok1tOf(n, ctx.pair);
   if (/\bwhen\b/.test(s)) return { claims: [], read: true };
   const cls = (t, w) => (w === 'heavy' ? ok1tClass(t) === 'heavy' : ok1tClass(t) === 'light');
   const more = (x, y) => !!x && !!y && G[x] > G[y]; const other = (x) => (ctx.pair && ctx.pair.includes(x) ? ctx.pair.find((t) => t !== x) : ctx.other);
@@ -2705,6 +2736,18 @@ const ok1tClaims = (sentence, ctx = {}) => { const s = String(sentence).toLowerC
     for (m of part.matchAll(new RegExp(`\\bthe ${OK1T_THING} (?:is|are) (not )?(heavier|lighter)\\b(?! than)`, 'g'))) { const x = T(m[1]); const y = other(x); c.push((m[3] === 'heavier' ? more(x, y) : more(y, x)) !== !!m[2]); }
     for (m of part.matchAll(new RegExp(`\\bthe ${OK1T_THING} (?:goes|will go|go) (down|up)\\b`, 'g'))) { const x = T(m[1]); const y = other(x); c.push(m[2] === 'down' ? more(x, y) : more(y, x)); }
     for (m of part.matchAll(new RegExp(`\\bthe ${OK1T_THING} and the ${OK1T_THING} (do not )?weigh the same\\b`, 'g'))) c.push((G[T(m[1])] === G[T(m[2])]) !== !!m[3]);
+    // Size (round one's Fable read, M1): big, little and small of a thing, read by its real size (OK1_LITRES: big a litre's eight tenths or
+    // more, little or small under a tenth) and, on a lesson line, by its drawing (ctx.drawn: big 2,000 or more of its filled area, little
+    // under it); bigger and smaller than the other thing by both, the drawing a quarter bigger or over. "The big rock" is a name, not a claim.
+    const LT = L.OK1_LITRES; const sizeIs = (t, w) => (!t || !(LT[t] > 0) ? false : w === 'big' ? LT[t] >= 0.8 && (!ctx.drawn || ctx.drawn(t) >= 2000) : LT[t] < 0.1 && (!ctx.drawn || ctx.drawn(t) < 2000));
+    const biggerIs = (x, y) => !!x && !!y && LT[x] > LT[y] && (!ctx.drawn || ok1tBigger(ctx.drawn(x), ctx.drawn(y)));
+    const cmp = (x, y, w) => (w === 'bigger' ? biggerIs(x, y) : biggerIs(y, x));
+    for (m of part.matchAll(new RegExp(`\\b(?:the|a|an) (big|little|small)(?: green)? ${OK1T_THING}\\b`, 'g'))) { if (OK1T_NAME[`${m[1]} ${m[2]}`]) continue; c.push(sizeIs(T(m[2]), m[1] === 'big' ? 'big' : 'little')); }
+    for (m of part.matchAll(new RegExp(`\\bthe ${OK1T_THING} (?:is|are) (?:both )?(big|little|small)\\b`, 'g'))) c.push(sizeIs(T(m[1]), m[2] === 'big' ? 'big' : 'little'));
+    for (m of part.matchAll(new RegExp(`\\bthe ${OK1T_THING} and the ${OK1T_THING} are (?:both )?(big|little|small)\\b`, 'g'))) { c.push(sizeIs(T(m[1]), m[3] === 'big' ? 'big' : 'little')); c.push(sizeIs(T(m[2]), m[3] === 'big' ? 'big' : 'little')); }
+    for (m of part.matchAll(new RegExp(`\\bthe ${OK1T_THING} is (not )?(bigger|smaller) than the ${OK1T_THING}\\b`, 'g'))) c.push(cmp(T(m[1]), T(m[4]), m[3]) !== !!m[2]);
+    for (m of part.matchAll(new RegExp(`\\bthe ${OK1T_THING},? (?:is|which is) (not )?(bigger|smaller)\\b(?! than)`, 'g'))) { const x = T(m[1]); c.push(cmp(x, other(x), m[3]) !== !!m[2]); }
+    if (ctx.subj) for (m of part.matchAll(/(?:^|\bit |^which )is (not )?(bigger|smaller)\b(?! than)/g)) c.push(cmp(ctx.subj, other(ctx.subj), m[2]) !== !!m[1]);
     if (/\bthey weigh the same\b|\b(?:balance )?(?:is|stays?) level\b/.test(part) && ctx.pair) c.push(G[ctx.pair[0]] === G[ctx.pair[1]]);
     if (/\bone is heavier\b/.test(part) && ctx.pair) c.push(G[ctx.pair[0]] !== G[ctx.pair[1]]);
     if (/\bthey do not weigh the same\b/.test(part) && ctx.pair) c.push(G[ctx.pair[0]] !== G[ctx.pair[1]]);
@@ -2726,16 +2769,16 @@ const ok1tClaims = (sentence, ctx = {}) => { const s = String(sentence).toLowerC
 // question's other thing beside it. Returns { n, bad }.
 const ok1tTruths = (q) => { const bad = []; let n = 0; const sents = (t) => String(t || '').split(L.SENTENCE_BREAK).map((x) => x.trim()).filter(Boolean);
   const on = ok1tOn(q); const sc = ok1tScale(q.answer); const pair = on || (sc ? [sc.a, sc.b] : null) || ok1tTwo(q) || (q.visual && Array.isArray(q.visual.show) ? null : null);
-  const stPair = (() => { const m = /^We put the ([a-z ]+) and the ([a-z ]+) on the balance\.$/.exec(q.story || ''); if (m) return [ok1tOf(m[1]), ok1tOf(m[2])]; const p = /^Is the ([a-z ]+) (?:heavier|lighter) than the ([a-z ]+)\?$|^Do the ([a-z ]+) and the ([a-z ]+) weigh the same\?$/.exec(q.prompt || ''); return p ? [ok1tOf(p[1] || p[3]), ok1tOf(p[2] || p[4])] : null; })();
+  const stPair = (() => { const m = /^We put the ([a-z ]+) and the ([a-z ]+) on the balance\.$/.exec(q.story || ''); if (m) return [ok1tOf(m[1], ok1tTwo(q)), ok1tOf(m[2], ok1tTwo(q))]; const p = /^Is the ([a-z ]+) (?:heavier|lighter) than the ([a-z ]+)\?$|^Do the ([a-z ]+) and the ([a-z ]+) weigh the same\?$/.exec(q.prompt || ''); return p ? [ok1tOf(p[1] || p[3], on), ok1tOf(p[2] || p[4], on)] : null; })();
   const P = pair || stPair; const ansT = ok1tThing(q.answer) || (q.visual && Array.isArray(q.visual.show) && q.visual.show.length === 1 ? q.visual.show[0] : null);
   // The thing a sentence's it is about: the one the sentence or the one before it names last before its it (the explanation's first
   // sentence names the answer).
   const NAMED = new RegExp(`^the ${OK1T_THING}\\.$`); const NAMES = new RegExp(`\\bthe ${OK1T_THING}\\b`, 'g');
   const run = (text, subj0, what) => { let last = subj0; for (const s of sents(text)) { const low = s.toLowerCase(); const named = NAMED.exec(low);
-    if (named) { n += 1; if (ok1tOf(named[1]) !== ok1tThing(q.answer)) bad.push(`${what} names ${named[1]}`); last = ok1tOf(named[1]); continue; }
-    const head = low.split(/\bits?\b/)[0]; const before = [...head.matchAll(NAMES)]; const subj = subj0 || (before.length ? ok1tOf(before[before.length - 1][1]) : last);
+    if (named) { n += 1; if (ok1tOf(named[1], P) !== ok1tThing(q.answer)) bad.push(`${what} names ${named[1]}`); last = ok1tOf(named[1], P); continue; }
+    const head = low.split(/\bits?\b/)[0]; const before = [...head.matchAll(NAMES)]; const subj = subj0 || (before.length ? ok1tOf(before[before.length - 1][1], P) : last);
     const r = ok1tClaims(s, { subj, pair: P, other: P && subj ? P.find((t) => t !== subj) : null }); n += 1; if (!r.read) bad.push(`${what} unread: ${s}`); else if (r.claims.some((x) => !x)) bad.push(`${what} false: ${s}`);
-    const all = [...low.matchAll(NAMES)]; if (all.length) last = ok1tOf(all[all.length - 1][1]); } };
+    const all = [...low.matchAll(NAMES)]; if (all.length) last = ok1tOf(all[all.length - 1][1], P); } };
   run(q.explain, ansT, 'explain');
   for (const [c, w] of Object.entries(q.whyNot || {})) { const t = ok1tThing(c); const subj = t || (q.visual && Array.isArray(q.visual.show) && q.visual.show.length === 1 ? q.visual.show[0] : null);
     if (t) { n += 1; if (w.name !== `The ${ok1tSay(t)}`) bad.push(`name of ${c}: ${w.name}`); }
@@ -25976,31 +26019,39 @@ const oj1tLesson = async (cfg) => {
     r.badNow.length === 0 && r.missed.length === 0, JSON.stringify({ bad: Object.fromEntries(r.badNow.map((k) => [k, r.bad[k]])), missed: r.missed }));
 })(); }
 // Heavy and light (pre-K 3) and Which is heavier? (pre-K 4) hold their rules (pass OK, engineer E1; ok1tLesson, in pass OJ's form). In
-// plain terms, for each lesson, every part read by this test's own tables (OK1T_GRAMS, OK1T_SAY, OK1T_LITRES and the drawn sizes read
-// from src/ui.jsx), each part with a plant that must be caught:
+// plain terms, for each lesson, every part read by this test's own tables (OK1T_GRAMS and OK1T_SAY), the code's real sizes (OK1_LITRES,
+// the one source the drawing reads too) and the drawn sizes read from src/ui.jsx (each drawing's filled area at its step), each part with
+// a plant that must be caught (round one's fixes added the parts' later plants and readings named below):
 //   1. every question keyed for the echo rule, and every kind dealt in a round;
 //   2. the blind habits (the first button, one choice always, a yes or no's Yes share, the picture alone), in the 2,000 questions and in each
-//      group of the rounds as built; 2b and 2c the tiles offered alone and the question alone, where the question's words are not the lesson;
+//      group of the rounds as built, each choice read as a child sees it (a red present whatever is inside); 2b and 2c the tiles offered
+//      alone and the question alone, each waived only by its own table (askedIsLesson, tilesIsLesson, oneIsLesson with its own bound);
 //   3. a yes or no never told by one word of its question;
 //   4. every answer worked out again by PREK_DERIVE, and the near misses give none;
 //   5. every wrong choice has a reason, about the tapped one, never naming the answer;
 //   6. every way each bank asks modeled on a lesson line, in the bank's words, its answer the next sentence;
-//   7. the weights: the code's grams are this test's, every pair differs three to one or more, two of one weight are the same, pre-K 3's
-//      heavy things heavy and light things light, the bigger real thing and the bigger drawing each the heavier one in half of the pairs,
-//      and at pre-K 4 every thing but the lightest and the heaviest the heavier one in one pair and the lighter one in another; 7b the
-//      balance drawn: tipped from ok1Tilt by fifteen degrees, its pans about twenty-seven units apart at a tip, and flat when level;
-//   8. safety: nothing small enough to choke on, a grown-up right beside every turn, a grown-up with anything heavy lifted, and no
-//      question that asks what a child lifted or felt;
+//   7. the weights and sizes: the code's grams are this test's, every pair differs three to one or more, two of one weight are the same,
+//      the two presents alike to look at and three to one apart, pre-K 3's heavy things heavy and light things light, every pair whose
+//      real sizes differ drawn the same way round, every drawing filling its square about alike, the bigger real thing and the bigger
+//      drawing each the heavier one in half of the pairs, and at pre-K 4 every thing but the lightest and the heaviest the heavier one in
+//      one pair and the lighter one in another; 7b the balance drawn: tipped from ok1Tilt by fifteen degrees, its pans about twenty-seven
+//      units apart at a tip, flat when level, and every thing seated in its pan under the beam's end;
+//   8. safety: nothing small enough to choke on, a grown-up right beside every turn, a grown-up with anything heavy lifted, carried,
+//      picked up, held up or raised, by its name or as it or them after a sentence naming it, and no question that asks what a child
+//      lifted or felt;
 //   9. every picture drawn and named at every place; 9b every thing a bank draws drawn and named on a line;
 //   10. the names, the painting and the coloring page; 11. the citations; 12. the lesson's place;
 //   13. the echo rule: no round shows one pair twice, and a triple dose within its bound;
 //   14. the truth judge (ok1tTruths) on every explanation, reason and tile's name, and every one built again (ok1tRebuilt), with false
 //       sentences planted;
 //   15. the children who know part of the rule (the bigger-is-heavier child, the bigger-drawing child, the first-button child, the
-//       odd-one-out child, the child who taps the heavy one whatever is asked, and at pre-K 4 the child who knows only the lightest and the
-//       heaviest thing), each measured in rounds as built under a bound near its reading, each with a plant;
+//       odd-one-out child, the child who taps the heavy one whatever is asked, at pre-K 3 the listener child, who remembers what each
+//       question before said, and at pre-K 4 the child who knows only the lightest and the heaviest thing and the balance-blind child),
+//       each measured in rounds as built under a bound near its reading, each with a plant;
 //   16. every lesson line's words and its picture agree, both ways: every thing drawn is named, every thing a line points at is drawn,
-//       every claim about weight is true by this test's grams, and every modeled answer is the one its picture gives.
+//       every claim about weight is true by this test's grams, every claim about size (big, little, small, bigger, smaller) true by the
+//       real sizes and the drawings, every modeled answer is the one its picture gives, and every pair a bank deals is drawn and named
+//       together on a line.
 const ok1tLesson = async (cfg) => {
   const MOD = cfg.mod; const mod = L.getModule(MOD); const BANKS = [...new Set(mod.generators)]; const script = mod.lesson.script;
   const gen = (g, n) => Array.from({ length: n }, (_, i) => ({ ...L.generateQuestion(g, i + 1), genId: g }));
@@ -26021,21 +26072,33 @@ const ok1tLesson = async (cfg) => {
   const groups = (g) => { const of = (RR) => RR.flatMap((r) => r.filter((q) => q.genId === g)); return [q2000[g], of(RG.first), of(RG.later), of(RG.dose), of(RG.review)].filter((qs) => qs.length >= 30); };
   const limOf = (p, n) => p + Math.max(0.06, 3 * Math.sqrt((p * (1 - p)) / n));
   const firstBtn = (qs) => qs.filter((q) => String(q.choices[0]) === String(q.answer)).length / qs.length;
-  const oneChoice = (qs) => { const all = [...new Set(qs.flatMap((q) => q.choices.map(String)))]; return Math.max(...all.map((w) => qs.reduce((n, q) => n + (q.choices.includes(w) ? (q.answer === w ? 1 : 0) : 1 / q.choices.length), 0) / qs.length)); };
-  const onlyBy = (key) => (qs) => { const t = {}; for (const q of qs) { const k = key(q); t[k] = t[k] || {}; t[k][q.answer] = (t[k][q.answer] || 0) + 1; }
-    return qs.reduce((n, q) => { const k = key(q); const score = (c) => (t[k][c] || 0) - (c === q.answer ? 1 : 0); const best = Math.max(...q.choices.map(score)); const tied = q.choices.filter((c) => score(c) === best); return n + (tied.includes(q.answer) ? 1 / tied.length : 0); }, 0) / qs.length; };
+  // A choice as a child sees it (seen): a thing by its name, so the two presents are a red present and a blue present whatever is inside,
+  // and a reader of the tokens cannot learn which one is heavy (weigh:redpresenta is a red present, as weigh:redpresentb is).
+  const seen = (c) => (ok1tThing(c) ? `weigh:${ok1tSay(ok1tThing(c))}` : String(c));
+  const oneChoice = (qs) => { const all = [...new Set(qs.flatMap((q) => q.choices.map(seen)))]; return Math.max(...all.map((w) => qs.reduce((n, q) => n + (q.choices.some((c) => seen(c) === w) ? (seen(q.answer) === w ? 1 : 0) : 1 / q.choices.length), 0) / qs.length)); };
+  const onlyBy = (key) => (qs) => { const t = {}; for (const q of qs) { const k = key(q); t[k] = t[k] || {}; t[k][seen(q.answer)] = (t[k][seen(q.answer)] || 0) + 1; }
+    return qs.reduce((n, q) => { const k = key(q); const score = (c) => (t[k][seen(c)] || 0) - (c === q.answer ? 1 : 0); const best = Math.max(...q.choices.map(score)); const tied = q.choices.filter((c) => score(c) === best); return n + (tied.includes(q.answer) ? 1 / tied.length : 0); }, 0) / qs.length; };
   // The picture alone: what a question draws above its tiles (a thing at a yes or no, a balance at pre-K 4), never the tiles, so a child
   // who reads only the drawing (the balance tips left, so tap the first one; it is a big rock, so say Yes) is held to chance, but where the
   // picture is the lesson (cfg.pictureIsLesson: pre-K 3's which one is heavy too draws the thing it is said to be like).
+  // Each read is waived by its own table (round one's Fable read, S1: one table had switched off three reads at all ten banks): the
+  // question alone by cfg.askedIsLesson; one choice always and the tiles offered alone by cfg.oneIsLesson and cfg.tilesIsLesson, each
+  // entry naming what it excuses, one choice always held to a bound of its own near its reading (oneIsLesson's lim).
   const held = (g) => !Object.hasOwn(cfg.askedIsLesson, g);
-  const pictureOnly = onlyBy((q) => JSON.stringify(q.visual));
+  const oneHeld = (g) => !Object.hasOwn(cfg.oneIsLesson || {}, g); const tilesHeld = (g) => !Object.hasOwn(cfg.tilesIsLesson || {}, g);
+  // The picture as a child sees it: its things by their names, and a balance's tip.
+  const pictureOnly = onlyBy((q) => { const v = q.visual || {}; return Array.isArray(v.on) ? `${v.on.map(ok1tSay).join(' | ')} ${ok1tTilt(v.on[0], v.on[1])}` : JSON.stringify(v); });
   const yesShare = (qs) => qs.filter((q) => q.answer === 'Yes').length / qs.length;
   const habits = BANKS.map((g) => { const gs = groups(g); const p = 1 / q2000[g][0].choices.length; const drawn = q2000[g].some((q) => q.visual);
     return { g, n: gs.length, lim: limOf(p, Math.min(...gs.map((qs) => qs.length))), first: Math.max(...gs.map(firstBtn)), one: Math.max(...gs.map(oneChoice)), yes: isYN(g) ? [Math.min(...gs.map(yesShare)), Math.max(...gs.map(yesShare))] : null, byPic: drawn ? Math.max(...gs.map(pictureOnly)) : null }; });
   info.habits = habits.map((h) => `${h.g} ${pct(h.first)}/${pct(h.one)} of ${pct(h.lim)}${h.yes ? ` Yes ${pct(h.yes[0])} to ${pct(h.yes[1])}` : ''}${h.byPic !== null ? ` (the picture alone ${pct(h.byPic)}${Object.hasOwn(cfg.pictureIsLesson || {}, h.g) ? ', the lesson' : ''})` : ''}`);
-  // One choice always is held at every bank but those in cfg.askedIsLesson, where a tile right whenever it is offered is the lesson (two of
-  // one kind always weigh the same, so the level balance of the red block and the blue block is right whenever it is shown).
-  bad.habits = habits.filter((h) => h.n < 4 || h.first >= h.lim || (h.one >= h.lim && held(h.g)) || (h.yes && (h.yes[0] < 0.4 || h.yes[1] > 0.6)) || (h.byPic !== null && h.byPic >= h.lim && !Object.hasOwn(cfg.pictureIsLesson || {}, h.g))).map((h) => h.g);
+  // One choice always is held at every bank to the bound of chance, but those in cfg.oneIsLesson, where a tile right whenever it is
+  // offered is the lesson (two of one kind always weigh the same, so the level balance of the red block and the blue block is right
+  // whenever it is shown): that tile is named, it must be the best choice, and its share is held to the entry's own bound.
+  const bestOf = (qs) => { const all = [...new Set(qs.flatMap((q) => q.choices.map(seen)))]; const sh = (w) => qs.reduce((n, q) => n + (q.choices.some((c) => seen(c) === w) ? (seen(q.answer) === w ? 1 : 0) : 1 / q.choices.length), 0) / qs.length; return all.reduce((b, w) => (sh(w) > sh(b) ? w : b), all[0]); };
+  const oneOk = (h) => { if (oneHeld(h.g)) return h.one < h.lim; const w = cfg.oneIsLesson[h.g]; return h.one <= w.lim && groups(h.g).every((qs) => w.tile.test(bestOf(qs))) && !!(w.why || '').trim(); };
+  info.oneIsLesson = Object.entries(cfg.oneIsLesson || {}).map(([g, w]) => `${g} ${pct(habits.find((h) => h.g === g).one)} of its own ${pct(w.lim)} (its best tile ${bestOf(q2000[g])})`);
+  bad.habits = habits.filter((h) => h.n < 4 || h.first >= h.lim || !oneOk(h) || (h.yes && (h.yes[0] < 0.4 || h.yes[1] > 0.6)) || (h.byPic !== null && h.byPic >= h.lim && !Object.hasOwn(cfg.pictureIsLesson || {}, h.g))).map((h) => h.g);
   const picBank = BANKS.find((g) => q2000[g][0].visual && !Object.hasOwn(cfg.pictureIsLesson || {}, g));
   const leaning = q2000[BANKS[1]].map((q) => ({ ...q, choices: [q.answer, ...q.choices.filter((c) => c !== q.answer)] }));
   // Its plants: the first button leaned, and a picture bank asked only the one way its picture answers (heavy, or Yes).
@@ -26043,14 +26106,22 @@ const ok1tLesson = async (cfg) => {
   plants.habits = firstBtn(leaning) >= 0.9 && pictureOnly(told) >= limOf(1 / told[0].choices.length, told.length);
   // 2b and 2c. The tiles offered alone (every bank but a yes or no), and the question alone (every bank), each at most its bound, but
   // where the words are the lesson (cfg.askedIsLesson, each with its reason), which is named and not held.
-  const wordsOnly = onlyBy((q) => q.choices.map(String).sort().join('|'));
+  // The tiles alone, as a child sees them: each tile by its look (two presents are one look, whatever is inside).
+  const wordsOnly = onlyBy((q) => q.choices.map((c) => (ok1tThing(c) ? ok1tSay(ok1tThing(c)) : String(c))).sort().join('|'));
   const askedOnly = onlyBy((q) => `${q.story || ''} ${q.prompt}`);
   const readOf = (fn, gs, p) => ({ v: Math.max(...gs.map(fn)), lim: limOf(p, Math.min(...gs.map((qs) => qs.length))) });
   const words = BANKS.filter((g) => !isYN(g)).map((g) => ({ g, ...readOf(wordsOnly, groups(g), 1 / q2000[g][0].choices.length) }));
   const asked = BANKS.map((g) => ({ g, ...readOf(askedOnly, groups(g), 1 / q2000[g][0].choices.length) }));
-  info.words = words.map((h) => `${h.g} ${pct(h.v)} of ${pct(h.lim)}${held(h.g) ? '' : ' (the lesson)'}`); info.asked = asked.map((h) => `${h.g} ${pct(h.v)} of ${pct(h.lim)}${held(h.g) ? '' : ' (the lesson)'}`);
-  bad.words = [...words, ...asked].filter((h) => held(h.g) && h.v >= h.lim).map((h) => h.g);
-  bad.askedIsLesson = Object.keys(cfg.askedIsLesson).filter((g) => !BANKS.includes(g) || !(cfg.askedIsLesson[g] || '').trim());
+  info.words = words.map((h) => `${h.g} ${pct(h.v)} of ${pct(h.lim)}${tilesHeld(h.g) ? '' : ' (the lesson)'}`); info.asked = asked.map((h) => `${h.g} ${pct(h.v)} of ${pct(h.lim)}${held(h.g) ? '' : ' (the lesson)'}`);
+  bad.words = [...words.filter((h) => tilesHeld(h.g) && h.v >= h.lim), ...asked.filter((h) => held(h.g) && h.v >= h.lim)].map((h) => h.g);
+  bad.askedIsLesson = [...Object.keys(cfg.askedIsLesson).filter((g) => !BANKS.includes(g) || !(cfg.askedIsLesson[g] || '').trim()), ...Object.keys(cfg.tilesIsLesson || {}).filter((g) => !BANKS.includes(g) || !(cfg.tilesIsLesson[g] || '').trim()),
+    ...Object.keys(cfg.oneIsLesson || {}).filter((g) => !BANKS.includes(g))];
+  // Its plant (round one's Fable read, L7 at pre-K 3, L1 at pre-K 4): a two-tile bank dealt so one tile set tells its answer (cfg.tilePlant:
+  // pre-K 3's which kind asks for the light one wherever the pillow or the beach ball is shown, and for the heavy one elsewhere; pre-K 4's
+  // which kind has the sponge the answer wherever it is shown), caught by the tiles alone and by one choice always, both held there.
+  const [tpBank, tpOf] = cfg.tilePlant; const tp = q2000[tpBank].map(tpOf); const tpLim = limOf(1 / 2, tp.length);
+  info.tilePlant = `${tpBank} the tiles alone ${pct(wordsOnly(tp))} and one choice ${pct(oneChoice(tp))} of ${pct(tpLim)}`;
+  plants.tiles = tilesHeld(tpBank) && oneHeld(tpBank) && wordsOnly(tp) >= tpLim && oneChoice(tp) >= tpLim;
   const heldBanks = BANKS.filter(held); const askPlant = q2000[heldBanks[0] || BANKS[0]].map((q) => ({ ...q, prompt: `${q.prompt} ${q.answer}` }));
   info.askedPlant = pct(askedOnly(askPlant)); plants.words = askedOnly(askPlant) >= 0.9;
   // 3. A yes or no told by one word of its question: for each word, the answer it most often has, under 60 percent over the bank's 2,000
@@ -26090,17 +26161,27 @@ const ok1tLesson = async (cfg) => {
   info.ways = BANKS.reduce((m, g) => m + (cfg.ways[g] || []).length, 0);
   const w0 = cfg.ways[BANKS[0]][0]; const wp = cfg.wayPlant(script.map((l) => ({ ...l })));
   plants.modeled = !modeledWay(script.map((l) => ({ ...l, say: sentencesOf(l.say).filter((t) => !w0.ask.test(t)).join(' ') })), BANKS[0], w0) && cfg.ways[wp[0]].some((w) => !modeledWay(wp[1], wp[0], w));
-  // 7. The weights, read by this test's tables. The drawn size is the box around a thing's outline in src/ui.jsx (ok1tDrawnOf); the real
-  // size OK1T_LITRES. Each habit's count is over the pairs whose two sizes differ; a feather and a crayon, alike to a child, are a guess.
-  const weightsRead = (pairs, things, sizeOfDrawn = drawnOf) => { const out = []; const code = L.OK1_THINGS;
+  // 7. The weights, read by this test's tables, and the sizes. The real size is the code's OK1_LITRES and the drawn size the filled area of
+  // each drawing at its step (ok1tDrawnOf). Each habit's count is over the pairs whose two sizes differ (a drawing a quarter bigger or over);
+  // a feather and a crayon, alike to a child, are a guess. Every pair whose real sizes differ is drawn the same way round, a quarter apart
+  // or more, and two of one size alike (the drawing shows the size, round one's Fable read, M1); every drawing at its full size fills its
+  // square about alike (a quarter to a half of it), so its step is its size. The two presents are drawn alike, weigh three to one, and
+  // each color is the heavier in one of their two pairs.
+  const LT = L.OK1_LITRES; const baseOf = ok1tDrawnOf(UI, () => 1);
+  const weightsRead = (pairs, things, sizeOfDrawn = drawnOf, base = baseOf) => { const out = []; const code = L.OK1_THINGS;
     for (const [t, g] of Object.entries(G)) { if (!code[t] || code[t].g !== g) out.push(`grams of ${t}`); else if (code[t].say !== ok1tSay(t) || L.ok1Name(t) !== ok1tSay(t)) out.push(`name of ${t}`); }
     if (Object.keys(code).length !== Object.keys(G).length) out.push('things');
     for (const a of Object.keys(G)) for (const b of Object.keys(G)) if (L.ok1Tilt(a, b) !== ok1tTilt(a, b)) out.push(`tilt of ${a} and ${b}`);
     for (const t of Object.keys(G)) if (L.ok1Heavy3(t) !== (ok1tClass(t) === 'heavy')) out.push(`heavy of ${t}`);
     for (const [a, b] of pairs) { const r = Math.max(G[a], G[b]) / Math.min(G[a], G[b]); if (!(r >= 3)) out.push(`pair ${a} ${b} differs ${r.toFixed(2)} to one`); if (!pk4 && !(ok1tClass(a) && ok1tClass(b) && ok1tClass(a) !== ok1tClass(b))) out.push(`pair ${a} ${b} not one heavy and one light`); }
-    for (const [a, b] of L.OK1_SAME4) if (G[a] !== G[b] || drawnOf(a) !== drawnOf(b)) out.push(`same pair ${a} ${b}`);
-    for (const t of things) if (!pairs.some((p) => p.includes(t)) && !L.OK1_SAME4.some((p) => p.includes(t))) out.push(`${t} in no pair`);
-    for (const [habit, size] of [['bigger real thing', (t) => OK1T_LITRES[t]], ['bigger drawing', sizeOfDrawn]]) { const differ = pairs.filter(([a, b]) => size(a) !== size(b)); const more = differ.filter(([a, b]) => (size(a) > size(b)) === (G[a] > G[b])).length;
+    for (const [a, b] of L.OK1_SAME4) if (G[a] !== G[b] || sizeOfDrawn(a) !== sizeOfDrawn(b)) out.push(`same pair ${a} ${b}`);
+    for (const [a, b] of L.OK1_PRESENTS4) if (!(G[a] >= 3 * G[b]) || sizeOfDrawn(a) !== sizeOfDrawn(b) || LT[a] !== LT[b] || !ok1tPresent(a) || !ok1tPresent(b) || ok1tSay(a).split(' ')[0] === ok1tSay(b).split(' ')[0]) out.push(`presents ${a} ${b}`);
+    if (new Set(L.OK1_PRESENTS4.map(([a]) => ok1tSay(a))).size !== 2) out.push('each present the heavier in one pair');
+    for (const t of things) if (!pairs.some((p) => p.includes(t)) && !L.OK1_SAME4.some((p) => p.includes(t)) && !L.OK1_PRESENTS4.some((p) => p.includes(t))) out.push(`${t} in no pair`);
+    for (const t of things) { const f = base(t); if (!(f >= 2500 && f <= 5000)) out.push(`the drawing of the ${ok1tSay(t)} fills ${Math.round(f)} of its square`); }
+    for (const [a, b] of pairs) { const [x, y] = LT[a] >= LT[b] ? [a, b] : [b, a]; const ok = LT[x] === LT[y] ? !ok1tBigger(sizeOfDrawn(x), sizeOfDrawn(y)) && !ok1tBigger(sizeOfDrawn(y), sizeOfDrawn(x)) : ok1tBigger(sizeOfDrawn(x), sizeOfDrawn(y));
+      if (!ok) out.push(`the ${ok1tSay(x)} is ${LT[x] === LT[y] ? 'as big as' : 'bigger than'} the ${ok1tSay(y)} but not drawn so (${Math.round(sizeOfDrawn(x))} and ${Math.round(sizeOfDrawn(y))})`); }
+    for (const [habit, bigger] of [['bigger real thing', (x, y) => LT[x] > LT[y]], ['bigger drawing', (x, y) => ok1tBigger(sizeOfDrawn(x), sizeOfDrawn(y))]]) { const differ = pairs.filter(([a, b]) => bigger(a, b) || bigger(b, a)); const more = differ.filter(([a, b]) => bigger(a, b) === (G[a] > G[b])).length;
       if (Math.abs(more * 2 - differ.length) > (habit === 'bigger drawing' ? 1 : 0) || differ.length < pairs.length - 1) out.push(`the ${habit} is the heavier one in ${more} of ${differ.length} pairs`); }
     if (pk4) { const lo = Object.keys(G).filter((t) => pairs.some((p) => p.includes(t))).sort((x, y) => G[x] - G[y]); const ends = new Set([lo[0], lo[lo.length - 1]]);
       for (const t of lo) { if (ends.has(t)) continue; const heavierIn = pairs.filter((p) => p.includes(t) && G[t] > G[p.find((x) => x !== t)]).length; const lighterIn = pairs.filter((p) => p.includes(t) && G[t] < G[p.find((x) => x !== t)]).length; if (!heavierIn || !lighterIn) out.push(`the ${t} always ${heavierIn ? 'heavier' : 'lighter'}`); } }
@@ -26108,9 +26189,14 @@ const ok1tLesson = async (cfg) => {
   const things = pk4 ? L.OK1_PK4 : L.OK1_PK3;
   bad.weights = weightsRead(PAIRS, things);
   const swapPairs = pk4 ? PAIRS.filter(([a, b]) => !(['rock', 'brick'].includes(a) && ['rock', 'brick'].includes(b))) : PAIRS;
+  // Its plants: a pair that differs under three to one; the drawn size taken as the weight (the bigger drawing always the heavier); at
+  // pre-K 4 the rock left always heavier; every thing drawn at its full size (the steps taken away), so the pairs' sizes are not drawn; and
+  // the feather as it was drawn until round one's fixes, slim and slanted, filling under a sixth of its square.
+  const slimFeather = UI.replace(/  if \(t === 'feather'\) return .*\n/, "  if (t === 'feather') return <g><path d=\"M78 14 C56 18 36 38 30 62 C28 70 26 78 22 88 C36 76 48 68 60 56 C74 42 82 28 78 14 Z\" fill=\"#EEE7D6\" {...line} /></g>;\n");
   plants.weights = weightsRead(PAIRS.map(([a, b], i) => (i === 0 ? (pk4 ? ['rock', 'can'] : ['bigrock', 'sand']) : [a, b])), things).length > 0 && weightsRead(PAIRS, things, (t) => G[t]).some((x) => /bigger drawing/.test(x))
-    && (!pk4 || weightsRead(swapPairs, things).some((x) => /the rock always heavier/.test(x)));
-  info.weights = `${Object.keys(G).length} things, ${PAIRS.length} pairs and ${L.OK1_SAME4.length} same pairs`;
+    && (!pk4 || weightsRead(swapPairs, things).some((x) => /the rock always heavier/.test(x))) && weightsRead(PAIRS, things, ok1tDrawnOf(UI, () => 1)).some((x) => /but not drawn so/.test(x))
+    && slimFeather !== UI && weightsRead(PAIRS, things, drawnOf, ok1tDrawnOf(slimFeather, () => 1)).some((x) => /the drawing of the feather fills/.test(x));
+  info.weights = `${Object.keys(G).length} things, ${PAIRS.length} pairs, ${L.OK1_SAME4.length} same pairs and ${L.OK1_PRESENTS4.length} pairs of presents; drawn ${things.map((t) => `${ok1tSay(t)} ${Math.round(drawnOf(t))}`).filter((x, i, xs) => xs.indexOf(x) === i).join(', ')}`;
   // 7b. The balance drawn (src/ui.jsx's ok1Balance and OK1Scale): its tip from ok1Tilt for a picture, its beam turned fifteen degrees at a
   // tip (its pans about twenty-seven units apart, plain at a phone's size), and flat when level; a tile draws the tilt its token names.
   const OK1_UI = (src) => { const a = src.indexOf('const OK1_SWING'); const b = src.indexOf('// A group of things in their places', a); return a > 0 && b > a ? src.slice(a, b) : ''; };
@@ -26132,13 +26218,22 @@ const ok1tLesson = async (cfg) => {
   const safeRead = (ls, ps, tt, qs) => { const out = [];
     for (const t of [...ls, ...ps, ...tt, ...qs, pic.alt]) if (SMALL.test(t)) out.push(`small: ${t.slice(0, 50)}`);
     for (const t of tt) if (!/\bgrown-up\b[^.]*\bright beside\b/.test(t)) out.push(`no grown-up right beside: ${t.slice(0, 40)}`);
-    for (const t of [...ls, ...ps, ...tt].flatMap(sentencesOf)) if (/(?<!\bto )\blift(?:s|ed|ing)?\b/i.test(t) && HEAVY_NAMES.some((nm) => new RegExp(`\\b${nm}\\b`, 'i').test(t)) && !/\b(?:grown-up|teacher)\b/i.test(t) && !/\btoo heavy to lift\b/i.test(t)) out.push(`a heavy thing lifted with no grown-up: ${t.slice(0, 50)}`);
+    // A sentence that lifts, carries, picks up, holds up or raises a heavy thing, named or as "it" or "them" after a sentence that names one
+    // (round one's Fable read, S5), with no grown-up or teacher in it.
+    const LIFTS = /(?<!\bto )\b(?:lift(?:s|ed|ing)?|carr(?:y|ies|ied|ying)|pick(?:s|ed|ing)? (?:(?:it|them|\w+) )?up|hold(?:s|ing)? (?:(?:it|them) )?up|rais(?:e|es|ed|ing))\b/i;
+    const heavyIn = (t) => HEAVY_NAMES.some((nm) => new RegExp(`\\b${nm}\\b`, 'i').test(t));
+    for (const text of [...ls, ...ps, ...tt]) { let lastHeavy = false; for (const t of sentencesOf(text)) { const names = heavyIn(t); const pron = /\b(?:it|them)\b/i.test(t);
+      if (LIFTS.test(t) && (names || (pron && lastHeavy)) && !/\b(?:grown-up|teacher)\b/i.test(t) && !/\btoo heavy to lift\b/i.test(t)) out.push(`a heavy thing lifted with no grown-up: ${t.slice(0, 50)}`);
+      const said = [...t.matchAll(new RegExp(`\\b(?:the|a|an) (?:heavy |light |little green |little |big empty |empty )?${OK1T_THING}\\b`, 'gi'))]; if (said.length) lastHeavy = heavyIn(said[said.length - 1][0]); } }
     for (const t of qs) if (/\byou\b|\byour\b|\bfeels?\b|\bcan (?:you|we) lift\b/i.test(t)) out.push(`a question about the child: ${t.slice(0, 50)}`);
     return out; };
   bad.safe = safeRead(lines, mod.lesson.paragraphs, [...turns, tryIt], qTexts).slice(0, 5);
   const heavyOne = HEAVY_NAMES.find((nm) => lines.join(' ').includes(nm)) || HEAVY_NAMES[0];
   plants.safe = safeRead([`${cfg.names[0]} lifts the ${heavyOne} all alone.`], [], [], []).length > 0 && safeRead([], [], ['Now you try, with a grown-up near. Lift a pillow.'], []).length > 0
-    && safeRead(['Roll a marble down the ramp.'], [], [], []).length > 0 && safeRead([], [], [], ['Which one can you lift?']).length > 0 && safeRead([`A bag of books is heavy, too heavy to lift all by yourself.`], [], [], []).length === 0;
+    && safeRead(['Roll a marble down the ramp.'], [], [], []).length > 0 && safeRead([], [], [], ['Which one can you lift?']).length > 0 && safeRead([`A bag of books is heavy, too heavy to lift all by yourself.`], [], [], []).length === 0
+    // L15b and L15c: a heavy thing lifted as "it" after a sentence naming it, and carried, each alone.
+    && safeRead([`But the ${heavyOne} is heavy. Lift it up high, all by yourself!`], [], [], []).length > 0 && safeRead([`Carry the ${heavyOne} all by yourself!`], [], [], []).length > 0
+    && safeRead(['The feather is light. Hold it up high with one hand.'], [], [], []).length === 0;
   // 9. Every picture drawn and named, at every place, at one size for a question.
   const shows = [...script.flatMap((s) => (s.show ? [s.show] : [])), mod.lesson.example, ...BANKS.flatMap((g) => q2000[g].slice(0, 400).map((q) => q.visual).filter(Boolean))];
   const drawable = (v) => v.kind === 'weigh' && (Array.isArray(v.on) ? v.on.length === 2 && v.on.every((t) => G[t]) && !!L.ok1Tilt(v.on[0], v.on[1]) : Array.isArray(v.scales) ? v.scales.length === 3 && v.scales.every((s) => !!ok1tScale(`scale:${s}`) && !!L.ok1ScaleOf(`scale:${s}`)) : Array.isArray(v.show) && v.show.length >= 1 && v.show.length <= 3 && v.show.every((t) => G[t]));
@@ -26147,17 +26242,29 @@ const ok1tLesson = async (cfg) => {
     return d ? `the balance with the ${ok1tSay(d)} down and the ${ok1tSay(u)} up` : `the level balance with the ${ok1tSay(s.a)} and the ${ok1tSay(s.b)}`; };
   bad.drawn = [...shows.filter((v) => !drawable(v)).map((v) => JSON.stringify(v).slice(0, 80)), ...tiles.filter((c) => !tileName(c) || L.describeChoice(c) !== tileName(c))].slice(0, 5);
   const wired = (src) => /function OK1Things\(/.test(src) && /function OK1Scale\(/.test(src) && src.includes("if (visual.kind === 'weigh') return") && src.includes(': /^weigh:[a-z]+$/.test(c) ? <OK1Things') && src.includes(': /^scale:[a-z]+\\.[a-z]+\\.(?:left|level|right)$/.test(c) ? <OK1Scale')
-    && /\|hold\|weigh\|scale\|/.test(src) && src.includes('transform={`translate(${x - 22} ${y + hang - 42}) scale(0.44)`}') && src.includes('{items.map((t, i) => <g key={i} data-ok1-thing={t} transform={`translate(${110 * i + 5} 0)`}>{ok1ThingArt(t, e)}</g>)}');
-  bad.wired = wired(UI) ? [] : ['OK1Things or OK1Scale not drawn at every place, or a thing not at one size'];
-  plants.drawn = !drawable({ kind: 'weigh', show: ['marble'] }) && !drawable({ kind: 'weigh', on: ['rock'] }) && !wired(UI.replace("if (visual.kind === 'weigh') return", "if (visual.kind === 'weigh-') return")) && !wired(UI.replace('transform={`translate(${x - 22} ${y + hang - 42}) scale(0.44)`}', 'transform={`translate(${x - 22} ${y + hang - 42}) scale(${t === \'rock\' ? 0.6 : 0.44})`}'));
+    && /\|hold\|weigh\|scale\|/.test(src) && src.includes('transform={`translate(${x} ${y + hang}) scale(${0.44 * ok1Step(t)}) translate(-50 -90)`}') && src.includes('<g key={i} data-ok1-thing={t} transform={`translate(${110 * i + 5} 0)`}><g transform={`translate(50 90) scale(${ok1Step(t)}) translate(-50 -90)`}>{ok1ThingArt(t, e)}</g></g>');
+  // Every thing in a pan sits in it (round one's Opus read, C2): each drawing's floor line (y 90) on the pan's rim, and the strings long
+  // enough (hang) that the tallest thing at its step stays two units or more under the beam's end. Each drawing's floor is read too: the
+  // lowest filled point of every drawing on its floor line, give or take four units.
+  const hangOf = (src) => +((/const hang = (\d+(?:\.\d+)?);/.exec(OK1_UI(src)) || [])[1]);
+  const tallest = Math.max(...Object.keys(G).map((t) => { const a = UI.indexOf('function ok1ThingArt('); const l = UI.slice(a, UI.indexOf('\n}\n', a)).split('\n').find((x) => x.includes(`t === '${t}'`) || (/block$/.test(t) && x.includes('OK1_BLOCK[t]')) || (/can$/.test(t) && x.includes('OK1_LABEL[t]')) || (ok1tPresent(t) && x.includes('OK1_WRAP[t]')));
+    const inside = ok1tShapes(l || ''); let top = 100; let bottom = 0; for (let y = 0.25; y < 100; y += 0.5) for (let x = 0.25; x < 100; x += 0.5) if (inside(x, y)) { top = Math.min(top, y); bottom = Math.max(bottom, y); }
+    if (Math.abs(bottom - 90) > 4) bad.floor = [...(bad.floor || []), `the ${ok1tSay(t)} stands at ${bottom}`]; return 0.44 * L.ok1Step(t) * (90 - top); }));
+  bad.floor = bad.floor || []; const seated = (src) => hangOf(src) >= tallest + 2;
+  info.seated = `the strings ${hangOf(UI)} units, the tallest thing in a pan ${tallest.toFixed(1)}`;
+  bad.wired = wired(UI) && seated(UI) ? [] : ['OK1Things or OK1Scale not drawn at every place, a thing not at its size, or a thing over the beam\'s end'];
+  plants.drawn = !drawable({ kind: 'weigh', show: ['marble'] }) && !drawable({ kind: 'weigh', on: ['rock'] }) && !wired(UI.replace("if (visual.kind === 'weigh') return", "if (visual.kind === 'weigh-') return")) && !wired(UI.replace('scale(${0.44 * ok1Step(t)}) translate(-50 -90)', 'scale(0.44) translate(-50 -90)'))
+    && !seated(UI.replace('const hang = 44;', 'const hang = 26;'));
   // 9b. Every thing a bank draws is drawn and named on a line (a line names it when it says its name, the can never inside the red can's
   // or the blue can's, the rock never inside the big rock's, and draws it). Its plant: cfg.namedPlant's line taken off, caught.
   const thingsOf = (v) => (!v ? [] : Array.isArray(v.on) ? v.on : Array.isArray(v.scales) ? v.scales.flatMap((s) => s.split('.').slice(0, 2)) : v.show || []);
   const says = (text, t) => new RegExp(`${t === 'can' ? '(?<!(?:red|blue) )' : t === 'rock' ? '(?<!big )' : t === 'box' ? '' : ''}\\b${ok1tSay(t)}\\b`, 'i').test(text);
   const bankThings = [...new Set(BANKS.flatMap((g) => q2000[g].slice(0, 400).flatMap((q) => [...thingsOf(q.visual), ...q.choices.flatMap((c) => (ok1tThing(c) ? [ok1tThing(c)] : ok1tScale(c) ? [ok1tScale(c).a, ok1tScale(c).b] : []))])))];
-  const namesOn = (ls) => new Set(ls.flatMap((l) => thingsOf(l.show).filter((t) => says(l.say, t))));
-  const onLines = namesOn(script); bad.named = bankThings.filter((t) => !onLines.has(t)).map((t) => `the ${ok1tSay(t)} drawn and named on no line`); info.named = bankThings.length;
-  plants.named = bankThings.some((t) => !namesOn(script.filter((l) => !cfg.namedPlant.test(l.say))).has(t));
+  // A thing is known by its name, as a child sees and hears it (a red present drawn on a line is the red present a bank deals, whatever is
+  // inside it).
+  const namesOn = (ls) => new Set(ls.flatMap((l) => thingsOf(l.show).filter((t) => says(l.say, t)).map(ok1tSay)));
+  const onLines = namesOn(script); bad.named = [...new Set(bankThings.map(ok1tSay))].filter((n) => !onLines.has(n)).map((n) => `the ${n} drawn and named on no line`); info.named = new Set(bankThings.map(ok1tSay)).size;
+  plants.named = bankThings.some((t) => !namesOn(script.filter((l) => !cfg.namedPlant.test(l.say))).has(ok1tSay(t)));
   // 10. The names, the painting and the page.
   const elsewhere = L.MODULES.filter((m) => m.id !== MOD).filter((m) => cfg.names.some((n) => JSON.stringify(m.lesson).includes(n))).map((m) => m.id);
   const LEDGER = readFileSync(new URL('../docs/ART-REQUESTS.md', import.meta.url), 'utf8');
@@ -26178,7 +26285,8 @@ const ok1tLesson = async (cfg) => {
   // 13. The echo rule: what a question compares, read from the question itself (the pair it shows or names, or the one thing a yes or no
   // draws), so no first or later round shows one twice past its bound, and a triple dose read for repeats, missing banks and one question
   // asked too often.
-  const keyOf = (q) => { const sc = ok1tScale(q.choices[0]); if (sc) return [sc.a, sc.b].sort().join(' '); const two = ok1tTwo(q); if (two) return two.sort().join(' '); const v = q.visual || {}; return Array.isArray(v.on) ? [...v.on].sort().join(' ') : (v.show || []).join(' '); };
+  // By the things' names, as a child sees them, so the two presents are one pair whichever is the heavier.
+  const keyOf = (q) => { const sc = ok1tScale(q.choices[0]); const nm = (ts) => ts.map(ok1tSay).sort().join(' / '); if (sc) return nm([sc.a, sc.b]); const two = ok1tTwo(q); if (two) return nm(two); const v = q.visual || {}; return Array.isArray(v.on) ? nm(v.on) : nm(v.show || []); };
   const twice = (r) => r.some((q, j) => r.slice(0, j).some((p) => keyOf(p) === keyOf(q)));
   const rate = (RR) => RR.filter(twice).length / RR.length;
   const echoesIn = (r) => r.filter((q, j) => r.slice(0, j).some((p) => keyOf(p) === keyOf(q))).length;
@@ -26198,15 +26306,19 @@ const ok1tLesson = async (cfg) => {
   for (const g of BANKS) for (const q of q2000[g].slice(0, 600)) { const t = ok1tTruths(q); truthN += t.n; truthBad.push(...t.bad.map((b) => `${g}: ${b}`)); rebuilt.push(...ok1tRebuilt(g, q)); }
   bad.truths = truthBad.slice(0, 5); info.truths = truthN; bad.rebuilt = rebuilt.slice(0, 5); info.rebuilt = BANKS.length * 600;
   const firstOf = (g, f = () => true) => (q2000[g] || []).find(f);
-  const truthPlants = cfg.truthPlants(firstOf); info.truthPlants = Object.keys(truthPlants).length;
-  plants.truths = Object.values(truthPlants).every((q) => q && ok1tTruths(q).bad.length > 0 && ok1tRebuilt(q.genId, q).length > 0);
+  // A plant whose question is not found (a prompt changed, so first() finds none) is named as a failure of its own, never a TypeError that
+  // stops the run with no rule named (round one's Fable read, C8): the finder throws an error naming the bank, caught here and listed.
+  const truthPlants = (() => { try { return cfg.truthPlants((g, f) => { const q = firstOf(g, f); if (!q) throw new Error(`no ${g} question fits its truth plant (has a prompt changed?)`); return q; }); } catch (err) { bad.truthPlants = [String(err.message).slice(0, 120)]; return {}; } })();
+  info.truthPlants = Object.keys(truthPlants).length; bad.truthPlants = bad.truthPlants || [];
+  plants.truths = Object.keys(truthPlants).length > 0 && Object.values(truthPlants).every((q) => q && ok1tTruths(q).bad.length > 0 && ok1tRebuilt(q.genId, q).length > 0);
   // 15. The children who know part of the rule, each read over the rounds as built (a round passed at four right of five), under a bound
   // about three points over its reading (cfg.children), each with a plant that builds the rounds again in a way that child would pass.
   // A child's score on a question is the chance it is right: 1, 0, or one over the tiles it would tap among.
   const need = L.moduleRules(MOD).toMaster;
   const atLeast = (ps, k) => { let d = [1]; for (const pr of ps) { const nx = Array(d.length + 1).fill(0); d.forEach((v, i) => { nx[i] += v * (1 - pr); nx[i + 1] += v * pr; }); d = nx; } return d.slice(k).reduce((x, y) => x + y, 0); };
-  const passBy = (RR, rd) => RR.reduce((n2, r) => n2 + atLeast(r.map(rd), need), 0) / RR.length;
-  const shareOn = (RR, rd, g) => { const qs = RR.flatMap((r) => r.filter((q) => q.genId === g)); return qs.length ? qs.reduce((n2, q) => n2 + rd(q), 0) / qs.length : 0; };
+  // A child reads each question with its place in the round (j) and the round (r), so a child who remembers what it heard can be read.
+  const passBy = (RR, rd) => RR.reduce((n2, r) => n2 + atLeast(r.map((q, j) => rd(q, j, r)), need), 0) / RR.length;
+  const shareOn = (RR, rd, g) => { let n2 = 0; let k = 0; for (const r of RR) r.forEach((q, j) => { if (q.genId === g) { n2 += rd(q, j, r); k += 1; } }); return k ? n2 / k : 0; };
   const pickBy = (q, want) => { const hit = q.choices.filter(want); return hit.length ? (hit.includes(q.answer) ? 1 / hit.length : 0) : 1 / q.choices.length; };
   // Which way a question asks: for the heavier thing (heavy, hard to lift, heavier, weighs more, goes down) or the lighter.
   const asksHeavy = (q) => /\b(?:heavy|hard to lift|heavier|weighs more|go down)\b/.test(q.prompt) && !/\blight\b/.test(q.prompt);
@@ -26214,15 +26326,17 @@ const ok1tLesson = async (cfg) => {
   const pairOf = (q) => { const two = ok1tTwo(q); if (two) return two; const v = q.visual || {}; if (Array.isArray(v.on)) return v.on; const sc = ok1tScale(q.choices[0]); return sc ? [sc.a, sc.b] : null; };
   // A child who believes what size tells it (the bigger real thing, or the bigger drawing, is the heavier one): taps that one for the
   // heavier and the other for the lighter, ignoring the balance; says Yes to "is it heavy" for a big thing (pre-K 3: two litres or more,
-  // or a drawing over the middle size), to "is x heavier" when x is bigger, and to "the same" when the two are drawn alike; on the
-  // picture kind it taps the balance with the bigger one down, and the level one for two alike.
-  const bySize = (size) => (q) => { const g = q.genId; const pr = pairOf(q);
-    if (g === 'p3-heavy-yesno') { const t = q.visual.show[0]; const big = size(t) >= (size === OK1T_LITRES_OF ? 2 : 4700); const asked = /heavy\?$/.test(q.prompt) ? 'heavy' : 'light'; return ((big === (asked === 'heavy')) ? 'Yes' : 'No') === q.answer ? 1 : 0; }
-    if (g === 'p3-heavy-too') { const two = ok1tTwo(q); if (size(two[0]) === size(two[1])) return 0.5; const big = size(two[0]) > size(two[1]) ? two[0] : two[1]; const small = big === two[0] ? two[1] : two[0]; return `weigh:${/heavy too/.test(q.prompt) ? big : small}` === q.answer ? 1 : 0; }
-    if (g === 'p4-weigh-yesno') { const [a, b] = q.visual.on; const sm = /^Do the/.test(q.prompt); if (sm) return ((size(a) === size(b) ? 'Yes' : 'No') === q.answer) ? 1 : 0; const cm = /^Is the ([a-z ]+) (heavier|lighter) than the ([a-z ]+)\?$/.exec(q.prompt); const s = ok1tOf(cm[1]); const o = ok1tOf(cm[3]); if (size(s) === size(o)) return 0.5; const yes = cm[2] === 'heavier' ? size(s) > size(o) : size(s) < size(o); return ((yes ? 'Yes' : 'No') === q.answer) ? 1 : 0; }
-    if (g === 'p4-weigh-what') { const sc = ok1tScale(q.choices[0]); const want = size(sc.a) === size(sc.b) ? 'level' : size(sc.a) > size(sc.b) ? 'left' : 'right'; return pickBy(q, (c) => ok1tScale(c).tilt === want); }
-    if (!pr) return 0.5; const [a, b] = pr; if (size(a) === size(b)) return 0.5; const big = size(a) > size(b) ? a : b; const small = big === a ? b : a; return `weigh:${asksHeavy(q) ? big : small}` === q.answer ? 1 : 0; };
-  const OK1T_LITRES_OF = (t) => OK1T_LITRES[t];
+  // or a drawing of 2,000 or more of its filled area, the middle step and up), to "is x heavier" when x is bigger, and to "the same" when
+  // the two are alike; on the picture kind it taps the balance with the bigger one down, and the level one for two alike. Sizes are read
+  // as a child sees them (sizeBy: bigger(x, y) and big(t)): the real one by OK1_LITRES, the drawn one a quarter bigger or over.
+  const bySize = ({ bigger, big }) => (q) => { const g = q.genId; const pr = pairOf(q); const alike = (x, y) => !bigger(x, y) && !bigger(y, x);
+    if (g === 'p3-heavy-yesno') { const t = q.visual.show[0]; const asked = /heavy\?$/.test(q.prompt) ? 'heavy' : 'light'; return ((big(t) === (asked === 'heavy')) ? 'Yes' : 'No') === q.answer ? 1 : 0; }
+    if (g === 'p3-heavy-too') { const two = ok1tTwo(q); if (alike(two[0], two[1])) return 0.5; const bg = bigger(two[0], two[1]) ? two[0] : two[1]; const small = bg === two[0] ? two[1] : two[0]; return `weigh:${/heavy too/.test(q.prompt) ? bg : small}` === q.answer ? 1 : 0; }
+    if (g === 'p4-weigh-yesno') { const [a, b] = q.visual.on; const sm = /^Do the/.test(q.prompt); if (sm) return (((alike(a, b)) ? 'Yes' : 'No') === q.answer) ? 1 : 0; const cm = /^Is the ([a-z ]+) (heavier|lighter) than the ([a-z ]+)\?$/.exec(q.prompt); const s = ok1tOf(cm[1], q.visual.on); const o = ok1tOf(cm[3], q.visual.on); if (alike(s, o)) return 0.5; const yes = cm[2] === 'heavier' ? bigger(s, o) : bigger(o, s); return ((yes ? 'Yes' : 'No') === q.answer) ? 1 : 0; }
+    if (g === 'p4-weigh-what') { const sc = ok1tScale(q.choices[0]); const want = alike(sc.a, sc.b) ? 'level' : bigger(sc.a, sc.b) ? 'left' : 'right'; return pickBy(q, (c) => ok1tScale(c).tilt === want); }
+    if (!pr) return 0.5; const [a, b] = pr; if (alike(a, b)) return 0.5; const bg = bigger(a, b) ? a : b; const small = bg === a ? b : a; return `weigh:${asksHeavy(q) ? bg : small}` === q.answer ? 1 : 0; };
+  const REAL = { bigger: (x, y) => L.OK1_LITRES[x] > L.OK1_LITRES[y], big: (t) => L.OK1_LITRES[t] >= 2 };
+  const DRAWN = { bigger: (x, y) => ok1tBigger(drawnOf(x), drawnOf(y)), big: (t) => drawnOf(t) >= 2000 };
   // The first-button child, and its plant: every bank dealt with its answer first.
   const firstChild = (q) => (String(q.choices[0]) === String(q.answer) ? 1 : 0);
   const answerFirst = () => withGens(Object.fromEntries(BANKS.map((g) => [g, (gn) => (rng) => { const q = gn(rng); return { ...q, choices: [q.answer, ...q.choices.filter((c) => c !== q.answer)] }; }])), () => blindRounds(L, MOD, 300));
@@ -26230,7 +26344,7 @@ const ok1tLesson = async (cfg) => {
   // the thing asked about is the heavy one; on the picture kind it taps the balance with the heavier one down, which is right but where
   // they weigh the same. Its plant: every two-way bank dealt asking for the heavy one only.
   const heavyAlways = (q) => { const g = q.genId; if (g === 'p3-heavy-yesno') return ((ok1tClass(q.visual.show[0]) === 'heavy' ? 'Yes' : 'No') === q.answer) ? 1 : 0;
-    if (g === 'p4-weigh-yesno') { const m = /^(?:Is|Do) the ([a-z ]+?) (?:heavier|lighter|and)/.exec(q.prompt); const s = ok1tOf(m && m[1]); const o = q.visual.on.find((t) => t !== s); if (G[s] === G[o]) return 0.5; return (((G[s] > G[o]) ? 'Yes' : 'No') === q.answer) ? 1 : 0; }
+    if (g === 'p4-weigh-yesno') { const m = /^(?:Is|Do) the ([a-z ]+?) (?:heavier|lighter|and)/.exec(q.prompt); const s = ok1tOf(m && m[1], q.visual.on); const o = q.visual.on.find((t) => t !== s); if (G[s] === G[o]) return 0.5; return (((G[s] > G[o]) ? 'Yes' : 'No') === q.answer) ? 1 : 0; }
     if (g === 'p4-weigh-what') { const sc = ok1tScale(q.choices[0]); const down = ok1tDown(sc.a, sc.b); return down ? pickBy(q, (c) => ok1tScale(c).tilt === (down === sc.a ? 'left' : 'right')) : 1 / 3; }
     if (g === 'p3-heavy-too') return pickBy(q, (c) => ok1tClass(ok1tThing(c)) === 'heavy');
     const pr = pairOf(q); if (!pr) return 0.5; const h = G[pr[0]] > G[pr[1]] ? pr[0] : pr[1]; return q.answer === `weigh:${h}` ? 1 : 0; };
@@ -26249,9 +26363,29 @@ const ok1tLesson = async (cfg) => {
   const endsChild = (q) => { const pr = pairOf(q); return pr && pr.some((t) => ENDS.has(t)) ? 1 : 1 / q.choices.length; };
   const withLists = (lists, fn) => { const was = lists.map(([arr]) => [...arr]); lists.forEach(([arr, keep], i) => arr.splice(0, arr.length, ...keep(was[i]))); try { return fn(); } finally { lists.forEach(([arr], i) => arr.splice(0, arr.length, ...was[i])); } };
   const pairsBy = (keep) => () => withLists([[PAIRS, (xs) => xs.filter(keep)]], () => blindRounds(L, MOD, 300));
-  const sizeKeep = (size) => ([a, b]) => size(a) !== size(b) && (size(a) > size(b)) === (G[a] > G[b]);
-  const CHILDREN = { 'first-button': [firstChild, answerFirst], 'bigger-is-heavier': [bySize(OK1T_LITRES_OF), pairsBy(sizeKeep(OK1T_LITRES_OF))], 'bigger-drawing': [bySize(drawnOf), pairsBy(sizeKeep(drawnOf))],
-    'heavy-always': [heavyAlways, heavyOnly], 'odd-one-out': [oddChild, oddAlways], ...(pk4 ? { 'ends-only': [endsChild, pairsBy((p) => p.some((t) => ENDS.has(t)))] } : {}) };
+  const sizeKeep = ({ bigger }) => ([a, b]) => (bigger(a, b) || bigger(b, a)) && bigger(a, b) === (G[a] > G[b]);
+  // The balance-blind child (pre-K 4; round one's Fable read, S2): knows which of two things is heavier, and that two of one kind weigh the
+  // same, but not what a balance shows. Right on which, more and the yes or no where it knows the things, a guess on the two presents,
+  // which only the balance tells; a guess on which one will go down; on the picture kind the level balance for two alike, and a guess
+  // between the two tips. Its plant: the which, more and yes or no kinds dealt with no presents (as before round one's fixes, when this
+  // child passed 84 percent of rounds).
+  const PRESENT = (pr) => !!pr && pr.some(ok1tPresent);
+  const blindChild = (q) => { const g = q.genId; const pr = pairOf(q);
+    if (g === 'p4-weigh-down') return 0.5;
+    if (g === 'p4-weigh-what') { const sc = ok1tScale(q.choices[0]); return G[sc.a] === G[sc.b] ? pickBy(q, (c) => ok1tScale(c).tilt === 'level') : pickBy(q, (c) => ok1tScale(c).tilt !== 'level'); }
+    return PRESENT(pr) ? 0.5 : 1; };
+  const noPresents = () => withGens(Object.fromEntries(BANKS.filter((g) => /which$|more$|yesno$/.test(g)).map((g) => [g, (gn) => (rng) => { for (let k = 0; k < 60; k += 1) { const q = { ...gn(rng), genId: g }; if (!PRESENT(pairOf(q))) return q; } return gn(rng); }])), () => blindRounds(L, MOD, 300));
+  // The listener child (pre-K 3; round one's Fable read, S7): knows nothing when the round starts and cannot read a balance, but remembers
+  // what each question said before it (a which one is heavy too question's story, and every explanation, which says its answer is heavy or
+  // light, or the thing a yes or no draws): right where it has heard of a thing shown (one heavy and one light are always shown, so one
+  // known tells both), a guess elsewhere. A round cannot keep a thing to one question (eight things), so this is the echo rule's price at
+  // pre-K 3, held under its bound. Its plant: the pairs kept to the four of the big rock and the bag of books, so a later question shows a
+  // thing heard of more often.
+  const toldOf = (q) => { const g = q.genId; const out = []; if (g === 'p3-heavy-yesno') out.push(q.visual.show[0]); else { const t = ok1tThing(q.answer); if (t) out.push(t); }
+    if (g === 'p3-heavy-too') out.push(q.visual.show[0]); return out; };
+  const listener = (q, j, r) => { const known = new Set(r.slice(0, j).flatMap(toldOf)); if (q.genId === 'p3-heavy-yesno') return known.has(q.visual.show[0]) ? 1 : 0.5; const two = ok1tTwo(q); return two && two.some((t) => known.has(t)) ? 1 : 0.5; };
+  const CHILDREN = { 'first-button': [firstChild, answerFirst], 'bigger-is-heavier': [bySize(REAL), pairsBy(sizeKeep(REAL))], 'bigger-drawing': [bySize(DRAWN), pairsBy(sizeKeep(DRAWN))],
+    'heavy-always': [heavyAlways, heavyOnly], 'odd-one-out': [oddChild, oddAlways], ...(pk4 ? { 'ends-only': [endsChild, pairsBy((p) => p.some((t) => ENDS.has(t)))], 'balance-blind': [blindChild, noPresents] } : { listener: [listener, pairsBy((p) => p.includes('bigrock') || p.includes('books'))] }) };
   const boundOf = (k) => (typeof cfg.children[k] === 'number' ? { pass: cfg.children[k], banks: {} } : cfg.children[k] || { pass: -1, banks: {} });
   const over = (RR, rd, b) => passBy(RR, rd) > b.pass || Object.entries(b.banks || {}).some(([g, lim]) => shareOn(RR, rd, g) > lim);
   const reads = Object.entries(CHILDREN).map(([k, [rd, plant]]) => { const b = boundOf(k); const R3 = plant(); const P3 = [...R3.first, ...R3.later];
@@ -26266,18 +26400,31 @@ const ok1tLesson = async (cfg) => {
   const lineFaults = (ls) => { const out = [];
     ls.forEach((l, li) => { const v = l.show; if (!v) return; const drawn = thingsOf(v); const ss = sentencesOf(l.say); const pair = Array.isArray(v.on) ? v.on : Array.isArray(v.scales) ? drawn.slice(0, 2) : drawn.length === 2 ? drawn : null;
       for (const t of new Set(drawn)) if (!says(l.say, t)) out.push(`line ${li + 1} draws the ${ok1tSay(t)} and never names it`);
-      for (const s of ss) if (/^(?:Here (?:are|is)|Look at)\b|\bon the balance\b|\b(?:goes|go|will go) (?:down|up)\b/i.test(s)) for (const m of s.matchAll(ALL_NAMES)) { const t = ok1tOf(m[1]); if (t && !drawn.includes(t)) out.push(`line ${li + 1} points at the ${m[1]}, not drawn`); }
+      for (const s of ss) if (/^(?:Here (?:are|is)|Look at)\b|\bon the balance\b|\b(?:goes|go|will go) (?:down|up)\b/i.test(s)) for (const m of s.matchAll(ALL_NAMES)) { const t = ok1tOf(m[1], drawn); if (!t || !drawn.includes(t)) out.push(`line ${li + 1} points at the ${m[1]}, not drawn`); }
       if (Array.isArray(v.on)) { const lv = ok1tTilt(v.on[0], v.on[1]) === 'level'; const saysLevel = ss.some((s) => /\blevel\b/i.test(s) && !/\bwhen\b/i.test(s)); if (lv !== saysLevel) out.push(`line ${li + 1} ${lv ? 'draws a level balance and never says level' : 'says level over a balance that tips'}`); }
       let last = null; const NM = new RegExp(`\\bthe ${OK1T_THING}\\b`, 'gi');
-      ss.forEach((s, i) => { const low = s.toLowerCase(); const head = low.split(/\bits?\b/)[0]; const before = [...head.matchAll(NM)]; const subj = before.length ? ok1tOf(before[before.length - 1][1]) : last;
-        if (!/\?$/.test(s)) { const r = ok1tClaims(s, { subj, pair, other: pair && subj ? pair.find((t) => t !== subj) : null }); if (r.claims.some((x) => !x)) out.push(`line ${li + 1} says ${s}`); }
+      ss.forEach((s, i) => { const low = s.toLowerCase(); const head = low.split(/\bits?\b/)[0]; const before = [...head.matchAll(NM)]; const subj = before.length ? ok1tOf(before[before.length - 1][1], drawn) : last;
+        if (!/\?$/.test(s)) { const r = ok1tClaims(s, { subj, pair, other: pair && subj ? pair.find((t) => t !== subj) : null, drawn: drawnOf }); if (r.claims.some((x) => !x)) out.push(`line ${li + 1} says ${s}`); }
         // After a question, the thing it asks about (the first it names) is the one its answer's it and its mean.
-        const all = [...low.matchAll(NM)]; if (all.length) last = ok1tOf(all[/\?$/.test(s) ? 0 : all.length - 1][1]); });
+        const all = [...low.matchAll(NM)]; if (all.length) last = ok1tOf(all[/\?$/.test(s) ? 0 : all.length - 1][1], drawn); });
       for (const g of BANKS) for (const w of cfg.ways[g]) ss.forEach((t, i) => { if (!w.ask.test(t) || !ss[i + 1] || !w.ans.test(ss[i + 1])) return; const q = cfg.lineQuestion(g, t, ss[i + 1], v, ss.slice(0, i).join(' ')); if (q === undefined) return; if (!q || PREK_DERIVE[g](q) !== q.want) out.push(`line ${li + 1} models ${g} ${t} ${ss[i + 1]}`); }); });
     return out; };
   bad.lines = lineFaults([...script, { show: mod.lesson.example, say: mod.lesson.example.caption }]).slice(0, 4);
   const linePlants = cfg.linePlants(script.map((l) => ({ ...l }))); info.linePlants = Object.keys(linePlants).length;
-  plants.lines = Object.values(linePlants).every((ls) => lineFaults(ls).length > 0);
+  // L9 (round one's Fable read, M1): line 4's box "which is bigger" said "which is smaller", or pre-K 3's little green leaf said big.
+  const sizePlant = script.map((l) => ({ ...l, say: l.say.replace('which is bigger but lighter', 'which is smaller but lighter').replace('the little green leaf', 'the big green leaf') }));
+  plants.lines = Object.values(linePlants).every((ls) => lineFaults(ls).length > 0) && JSON.stringify(sizePlant) !== JSON.stringify(script) && lineFaults(sizePlant).some((x) => /bigger|smaller|big|little/.test(x));
+  // Every pair a bank deals is said together on a line (weight cannot be seen, so the lesson says every pair a question shows; round one's
+  // Fable read, S6): the two drawn on the line, as its things, its balance or one of its three balances, and both named on it, by their
+  // names as a child sees them (the two presents are one pair whichever is the heavier). Its plant (L3): pre-K 3's bucket of sand beside
+  // the leaf, or pre-K 4's box beside the brick, a pair on no line, caught.
+  const lineHas = (l, a, b) => { const v = l.show; if (!v) return false; const drawnPairs = Array.isArray(v.on) ? [v.on] : Array.isArray(v.scales) ? v.scales.map((x) => x.split('.').slice(0, 2)) : [v.show || []];
+    return drawnPairs.some((p) => p.map(ok1tSay).includes(ok1tSay(a)) && p.map(ok1tSay).includes(ok1tSay(b))) && says(l.say, a) && says(l.say, b); };
+  const dealt = [...new Map(BANKS.flatMap((g) => q2000[g].slice(0, 600).map(pairOf).filter((p) => p && p.length === 2)).map((p) => [p.map(ok1tSay).sort().join(' / '), p])).values()];
+  const unsaid = (pairs) => pairs.filter(([a, b]) => !script.some((l) => lineHas(l, a, b))).map(([a, b]) => `the ${ok1tSay(a)} and the ${ok1tSay(b)}`);
+  const allPairs = [...PAIRS, ...L.OK1_SAME4.filter(() => pk4), ...L.OK1_PRESENTS4.filter(() => pk4), ...dealt];
+  bad.pairsSaid = unsaid(allPairs); info.pairsSaid = new Set(allPairs.map((p) => p.map(ok1tSay).sort().join(' / '))).size;
+  plants.pairsSaid = unsaid([pk4 ? ['box', 'brick'] : ['sand', 'leaf']]).length === 1;
   const badNow = Object.keys(bad).filter((k) => bad[k].length); const missed = Object.keys(plants).filter((k) => !plants[k]);
   return { banks: BANKS.length, read, info, bad, badNow, missed };
 };
@@ -26305,13 +26452,19 @@ const ok1tLesson = async (cfg) => {
     askedIsLesson: { 'p3-heavy-which': 'asks which one is heavy or light of a heavy thing and a light one, the lesson\'s own things, each always heavy or always light; knowing which things are heavy is what V.C.3 asks a three-year-old to explore, and the tiles alone are a coin', 'p3-heavy-lift': 'asks which one is hard or easy to lift of a heavy thing and a light one; knowing which things are heavy is the lesson, and the tiles alone are a coin', 'p3-heavy-yesno': 'asks whether a thing the lesson names is heavy or light; knowing it is the lesson, and the picture alone is a coin (part 2)', 'p3-heavy-scale': 'asks which one is heavy or light of a heavy thing and a light one on the balance, its story always "Look at the balance."; a child who knows which things are heavy, the lesson, answers it without the balance, as on the which kind', 'p3-heavy-too': 'tells that a thing is heavy or light and asks for another like it, of a heavy thing and a light one; knowing which things are heavy is the lesson' },
     // The picture is the lesson where it is the thing a question says is heavy or light, and the tiles are a heavy thing and a light one.
     pictureIsLesson: { 'p3-heavy-too': 'draws the thing the story says is heavy or light, which tells which kind is asked for' },
+    // No bank waives one choice always or the tiles offered alone: every bank's tiles are a heavy thing and a light one, asked both ways,
+    // so each is held to chance. Part 2b's plant, L7: the which kind asking for the light one wherever the pillow or the beach ball is shown
+    // and for the heavy one elsewhere, so the two tiles alone tell every answer.
+    tilePlant: ['p3-heavy-which', (q) => { const two = ok1tTwo(q); const big = two.find((t) => t === 'pillow' || t === 'beachball'); return { ...q, prompt: big ? 'Which one is light?' : 'Which one is heavy?', answer: `weigh:${big || two.find((t) => ok1tClass(t) === 'heavy')}` }; }],
     // Part 13: no round shows one pair or one thing twice (0 of 1,000 first and later rounds as built), and a triple dose none (0.00); a
     // dose of fifteen leans on the yes or no, whose eight things are keys of their own beside the eight pairs (seven of fifteen at the most).
     roundEcho: 0.01, doseEcho: 0.5, promptMax: 3,
-    // Part 15's bounds, each about three points over what it reads (engineer E1's run): the first-button child 19.0, the bigger-is-heavier
-    // child 20.9, the bigger-drawing child 16.3, the heavy-always child 20.9 and the odd-one-out child 19.0, each near the 18.8 percent a
-    // guess passes four of five two-way questions; their plants read 100, 100, 100, 100 and 31.3.
-    children: { 'first-button': 0.22, 'bigger-is-heavier': 0.24, 'bigger-drawing': 0.195, 'heavy-always': 0.24, 'odd-one-out': 0.22 },
+    // Part 15's bounds, each about three points over what it reads (fix engineer FA's run, round one's fixes; engineer E1's readings before
+    // it in brackets): the listener child 46.5 (48.0 by round one's Fable read, over 4,000 rounds of its own; the echo rule's price at pre-K
+    // 3), the first-button child 19.0 (19.0), the bigger-is-heavier child 20.9 (20.9), the bigger-drawing child 20.9 (16.3; the drawings at
+    // their real sizes since round one's fixes), the heavy-always child 20.9 (20.9) and the odd-one-out child 14.6 (19.0), each but the
+    // listener near the 18.8 percent a guess passes four of five two-way questions; their plants read 57.1, 100, 100, 100, 100 and 31.3.
+    children: { listener: 0.495, 'first-button': 0.22, 'bigger-is-heavier': 0.24, 'bigger-drawing': 0.24, 'heavy-always': 0.24, 'odd-one-out': 0.175 },
     lineQuestion: (g, t, said, v, before) => { const P = ask(t); const pick = named(said);
       if (g === 'p3-heavy-which' || g === 'p3-heavy-lift') { if (Array.isArray(v.on) || (v.show || []).length !== 2) return undefined; return { story: null, prompt: P, visual: null, choices: toks(v), want: pick }; }
       if (g === 'p3-heavy-scale') { if (!Array.isArray(v.on)) return undefined; return { story: 'Look at the balance.', prompt: P, visual: v, choices: toks(v), want: pick }; }
@@ -26338,7 +26491,7 @@ const ok1tLesson = async (cfg) => {
       yesno: nearOf('p3-heavy-yesno', () => true, (q) => ({ ...q, visual: { kind: 'weigh', show: [q.visual.show[0] === 'feather' ? 'leaf' : 'feather'] } })),
       scale: nearOf('p3-heavy-scale', () => true, (q) => ({ ...q, visual: { kind: 'weigh', on: q.visual.on.includes('sand') ? ['bigrock', 'leaf'] : ['sand', 'beachball'] } })),
       too: nearOf('p3-heavy-too', () => true, (q) => ({ ...q, story: q.story.replace(/ is (heavy|light)\.$/, (m, w) => ` is ${w === 'heavy' ? 'light' : 'heavy'}.`) })) }) });
-  ok(`Heavy and light holds its rules (pass OK, engineer E1): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice, of the bound) ${r.info.habits.join(', ')}; the tiles offered alone ${r.info.words.join(', ')}; the question alone ${r.info.asked.join(', ')} (its plant ${r.info.askedPlant}); one word ${r.info.yesno.join(', ')}; ${r.info.nears} near misses; the weights ${r.info.weights}; the balance ${r.info.balance}; the echo ${r.info.echo} (keys made each bank's own, ${r.info.echoPlant}); ${r.info.truths} sentences and names read true and ${r.info.rebuilt} questions built again (${r.info.truthPlants} false ones planted alone, each caught); ${r.info.children}; every thing drawn named, every thing pointed at drawn, every claim true by this test's grams and every modeled answer its picture's (${r.info.linePlants} plants caught); every thing a bank draws (${r.info.named}) drawn and named on a line; every part's plant caught`,
+  ok(`Heavy and light holds its rules (pass OK, engineer E1): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice, of the bound) ${r.info.habits.join(', ')}; the tiles offered alone ${r.info.words.join(', ')}; the question alone ${r.info.asked.join(', ')} (its plant ${r.info.askedPlant}); ${r.info.oneIsLesson.length ? `one choice always waived only at ${r.info.oneIsLesson.join(', ')}; ` : ''}each read waived by its own table (its plant: ${r.info.tilePlant}); one word ${r.info.yesno.join(', ')}; ${r.info.nears} near misses; the weights ${r.info.weights}; the balance ${r.info.balance}, ${r.info.seated}; the echo ${r.info.echo} (keys made each bank's own, ${r.info.echoPlant}); ${r.info.truths} sentences and names read true and ${r.info.rebuilt} questions built again (${r.info.truthPlants} false ones planted alone, each caught); ${r.info.children}; every thing drawn named, every thing pointed at drawn, every claim true by this test's grams and every modeled answer its picture's (${r.info.linePlants} plants caught); every thing a bank draws (${r.info.named}) drawn and named on a line, and every pair a bank deals (${r.info.pairsSaid}) drawn and named together on one; every part's plant caught`,
     r.badNow.length === 0 && r.missed.length === 0, JSON.stringify({ bad: Object.fromEntries(r.badNow.map((k) => [k, r.bad[k]])), missed: r.missed }));
 })(); }
 { await (async () => { const toks = (v) => (Array.isArray(v.on) ? v.on : v.show || []).map((t) => `weigh:${t}`);
@@ -26366,14 +26519,24 @@ const ok1tLesson = async (cfg) => {
       'p4-weigh-yesno': 'names two things and asks whether they weigh the same, or whether one is heavier or lighter, about either one; knowing it is the lesson, and the picture alone and one word are each held (parts 2 and 3)',
       'p4-weigh-down': 'names two things and asks which will go down or up, with no balance drawn; knowing which of the two is heavier is V.C.3\'s comparing, and every thing but the feather and the brick is the heavier one in one pair and the lighter one in another, so the ends-only child (part 15) is held to its bound',
       'p4-weigh-what': 'tells which of two is heavier, or that they weigh the same, and asks for the balance that shows it; the tiles name the two things, whose weights never change, so knowing them answers it, and the odd-one-out child (part 15), who taps the level one, is held to its bound' },
-    // Part 13: no round shows one pair twice (0 of 1,000 first and later rounds as built); a triple dose of fifteen over nine pairs and two
-    // same pairs shows four again, the fewest it can (its floor).
-    roundEcho: 0.01, doseEcho: 4, doseFloor: true, promptMax: 3,
-    // Part 15's bounds, each about three points over what it reads (engineer E1's run): the first-button child 13.7, the bigger-is-heavier
-    // child 21.8, the bigger-drawing child 15.5, the heavy-always child 25.5 (right on every picture question but the level one, where the
-    // heavier one goes down), the odd-one-out child 15.7, and the child who knows only the feather and the brick 35.2 (three pairs of nine
-    // show one of them); their plants read 100, 100, 100, 100, 31.3 and 69.9.
-    children: { 'first-button': 0.17, 'bigger-is-heavier': 0.25, 'bigger-drawing': 0.19, 'heavy-always': 0.285, 'odd-one-out': 0.19, 'ends-only': 0.385 },
+    // Part 13: no round shows one pair twice (0 of 1,000 first and later rounds as built); a triple dose of fifteen over nine pairs, two
+    // same pairs and the presents shows three again, the fewest it can (its floor; four until round one's fixes added the presents).
+    // One choice always and the tiles offered alone are held at every bank but the picture kind's: there the level balance of two of one
+    // kind (the red and the blue block, or can) is right whenever it is offered, which is the lesson (two of one kind weigh the same), so
+    // it is the best tile and held to a bound of its own near its reading; and the tiles name the two things, whose weights never change,
+    // so knowing them answers it, which is the lesson. Part 2b's plant, L1: the which kind with the sponge the answer wherever it is shown.
+    oneIsLesson: { 'p4-weigh-what': { tile: /^scale:(?:red|blue)(?:block|can)\.(?:red|blue)(?:block|can)\.level$/, lim: 0.425, why: 'the level balance of two of one kind, the red and the blue block or can, is right whenever it is offered, since two of one kind weigh the same' } },
+    tilesIsLesson: { 'p4-weigh-what': 'the three tiles name the two things on the balance, whose weights never change, so a child who knows which is heavier answers it; knowing it is V.C.3\'s comparing' },
+    tilePlant: ['p4-weigh-which', (q) => (ok1tTwo(q).includes('sponge') ? { ...q, answer: 'weigh:sponge' } : q)],
+    roundEcho: 0.01, doseEcho: 3, doseFloor: true, promptMax: 3,
+    // Part 15's bounds, each about three points over what it reads (fix engineer FA's run, round one's fixes; engineer E1's readings before
+    // it in brackets): the balance-blind child 68.7 (84.4 by round one's Fable read, before the presents), the first-button child 14.3
+    // (13.7), the bigger-is-heavier child 22.1 (21.8), the bigger-drawing child 22.1 (15.5; the drawings at their real sizes since round
+    // one's fixes, so it is the bigger-is-heavier child), the heavy-always child 27.2 (25.5; right on every picture question but the level
+    // one, where the heavier one goes down), the odd-one-out child 15.0 (15.7), and the child who knows only the feather and the brick 39.7
+    // (35.2; four pairs of nine show one of them since the feather replaced the crayon beside the sponge); their plants read 84, 100, 96.4,
+    // 96.4, 100, 31.3 and 81.7.
+    children: { 'balance-blind': 0.72, 'first-button': 0.17, 'bigger-is-heavier': 0.25, 'bigger-drawing': 0.25, 'heavy-always': 0.3, 'odd-one-out': 0.18, 'ends-only': 0.43 },
     lineQuestion: (g, t, said, v, before) => { const P = ask(t);
       if (g === 'p4-weigh-which' || g === 'p4-weigh-more') { if (!Array.isArray(v.on)) return undefined; return { story: null, prompt: P, visual: v, choices: toks(v), want: named(said) }; }
       if (g === 'p4-weigh-yesno') { if (!Array.isArray(v.on)) return null; return { story: null, prompt: t, visual: v, choices: ['Yes', 'No'], want: /^Yes/.test(said) ? 'Yes' : 'No' }; }
@@ -26404,7 +26567,7 @@ const ok1tLesson = async (cfg) => {
       yesno: nearOf('p4-weigh-yesno', (q) => /^Is the/.test(q.prompt), (q) => ({ ...q, prompt: q.prompt.replace(/^Is the ([a-z ]+) (heavier|lighter) than the ([a-z ]+)\?$/, 'Is the $3 $2 than the $1?') })),
       down: nearOf('p4-weigh-down', () => true, (q) => ({ ...q, story: q.story.includes('brick') ? 'We put the feather and the crayon on the balance.' : 'We put the rock and the brick on the balance.' })),
       what: nearOf('p4-weigh-what', (q) => / is heavier than /.test(q.story), (q) => ({ ...q, story: q.story.replace(' is heavier than ', ' is lighter than ') })) }) });
-  ok(`Which is heavier? holds its rules (pass OK, engineer E1): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice, of the bound) ${r.info.habits.join(', ')}; the tiles offered alone ${r.info.words.join(', ')}; the question alone ${r.info.asked.join(', ')} (its plant ${r.info.askedPlant}); one word ${r.info.yesno.join(', ')}; ${r.info.nears} near misses; the weights ${r.info.weights}; the balance ${r.info.balance}; the echo ${r.info.echo} (keys made each bank's own, ${r.info.echoPlant}); ${r.info.truths} sentences and names read true and ${r.info.rebuilt} questions built again (${r.info.truthPlants} false ones planted alone, each caught); ${r.info.children}; every thing drawn named, every thing pointed at drawn, every claim true by this test's grams and every modeled answer its picture's (${r.info.linePlants} plants caught); every thing a bank draws (${r.info.named}) drawn and named on a line; every part's plant caught`,
+  ok(`Which is heavier? holds its rules (pass OK, engineer E1): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice, of the bound) ${r.info.habits.join(', ')}; the tiles offered alone ${r.info.words.join(', ')}; the question alone ${r.info.asked.join(', ')} (its plant ${r.info.askedPlant}); ${r.info.oneIsLesson.length ? `one choice always waived only at ${r.info.oneIsLesson.join(', ')}; ` : ''}each read waived by its own table (its plant: ${r.info.tilePlant}); one word ${r.info.yesno.join(', ')}; ${r.info.nears} near misses; the weights ${r.info.weights}; the balance ${r.info.balance}, ${r.info.seated}; the echo ${r.info.echo} (keys made each bank's own, ${r.info.echoPlant}); ${r.info.truths} sentences and names read true and ${r.info.rebuilt} questions built again (${r.info.truthPlants} false ones planted alone, each caught); ${r.info.children}; every thing drawn named, every thing pointed at drawn, every claim true by this test's grams and every modeled answer its picture's (${r.info.linePlants} plants caught); every thing a bank draws (${r.info.named}) drawn and named on a line, and every pair a bank deals (${r.info.pairsSaid}) drawn and named together on one; every part's plant caught`,
     r.badNow.length === 0 && r.missed.length === 0, JSON.stringify({ bad: Object.fromEntries(r.badNow.map((k) => [k, r.bad[k]])), missed: r.missed }));
 })(); }
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;

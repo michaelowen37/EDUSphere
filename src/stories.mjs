@@ -13139,7 +13139,7 @@ export const COLOR_PAGES = {
   // lesson's own pair of a big heavy thing and a big light one, and pre-K 4's pan balance with both pans empty and its beam level, a big
   // sponge and a rock beside it, since a page drawn in black lines claims no weight and an empty balance is level. The watermelon is
   // whole and never cut, the ball a big beach ball, the rock as big as a child's fist, and nothing carries a letter or a numeral.
-  'heavy-and-light': ['D368', 'A whole round watermelon and a big beach ball side by side on a picnic blanket in a garden, the watermelon and the ball about the same size'],
+  'heavy-and-light': ['D368', 'A whole round watermelon and a big beach ball side by side on a picnic blanket in a garden, the beach ball a little bigger than the watermelon'],
   'which-is-heavier': ['D369', 'A pan balance on a low classroom table, its two pans empty and its beam level, with a big kitchen sponge and a rock as big as a child\'s fist beside it on the table'],
 };
 

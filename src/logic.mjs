@@ -6604,7 +6604,7 @@ function PREK3_MODULES() { return [
       example: { kind: 'weigh', show: ['bigrock', 'feather'], caption: 'The big rock is heavy, and the feather is light.' },
       // P249 paints Fatou holding up a feather high in one hand and Yasu beside her in the garden, their teacher kneeling right beside them,
       // on the line that says so, the first (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the feather shows.
-      pictures: [{ serial: 'P249', alt: 'Two small children in a sunny garden with their teacher, a girl with black hair in bantu knots and deep brown skin in sunflower-yellow overalls holding up one white feather high in one hand, a boy with black hair in a flat-top and light tan skin in a forest-green t-shirt watching beside her, his hands empty, and their teacher kneeling right beside them, a woman with silver-gray hair in a short pixie cut and light brown skin in a plum-purple cardigan, the garden path holding nothing else, all three smiling', step: 0 }],
+      pictures: [{ serial: 'P249', alt: 'Two small children in a sunny garden with their teacher, a girl with black hair tucked under a turquoise headwrap and deep brown skin in sunflower-yellow overalls holding up one white feather high in one hand, a boy with black hair cut in straight bangs and light tan skin in a sky-blue striped t-shirt watching beside her, his hands empty, and their teacher kneeling right beside them, a woman with black hair streaked with gray, pinned up in a neat bun, and light brown skin in a rust-red cardigan, the garden path holding nothing else, all three smiling', step: 0 }],
       script: [
         { say: 'Fatou and Yasu are out in the garden, and their teacher is right beside them. Fatou picks up a feather. The feather is light! Light means it is easy to lift, so she holds it up high with one hand.', show: { kind: 'weigh', show: ['feather'] } },
         { say: 'Then their teacher lifts a big rock, and it pulls her arms down. The big rock is heavy! Heavy means it is hard to lift, and a grown-up helps lift anything heavy.', show: { kind: 'weigh', show: ['bigrock'] } },
@@ -10483,7 +10483,7 @@ function PREK_MODULES() { return [
   // have none, round one's Fable read, C9). The balance is a tool that
   // compares weights, so the lesson cites P-SCI 3's using measurement tools in part, and the three citations that said it waits
   // (Match the vehicles and its two pre-K 4 sisters) now name this lesson.
-  // Florian and Yetunde, new names read against every early-years name by their letters and their sound, lift things with their teacher in
+  // Fuad and Yetunde, new names read against every early-years name by their letters and their sound, lift things with their teacher in
   // its painting, P250, on its first line. Its idea builds on Bigger and smaller, whose bigger it sets beside heavier. Line 15, the turn,
   // shows no picture.
   {
@@ -10501,12 +10501,12 @@ function PREK_MODULES() { return [
         'Try it with a grown-up right beside you. Hold a crayon in one hand and a book in the other, and say which feels heavier. If you have a balance, put them on it, and see which side goes down.'],
       keyIdea: 'The heavier side of a balance goes down. A bigger thing is not always heavier.',
       example: { kind: 'weigh', on: ['sponge', 'rock'], caption: 'The rock goes down, so the rock is heavier than the big sponge.' },
-      // P250 paints Florian holding up a feather in one hand while Yetunde helps their teacher lift a bag of books, the teacher holding it,
+      // P250 paints Fuad holding up a feather in one hand while Yetunde helps their teacher lift a bag of books, the teacher holding it,
       // on the line that says so, the first (docs/ART-REQUESTS.md); no balance is painted, since a painted tilt could disagree with the
       // words. Until it is painted, the line's drawing of the bag of books and the feather shows.
-      pictures: [{ serial: 'P250', alt: 'Two small children at a low classroom table with their teacher, a boy with copper-red hair in a side-swept fringe and fair skin with freckles in a navy-blue sweater holding up one white feather in one hand, a girl with black hair in short finger coils and dark brown skin in a coral-pink t-shirt helping their teacher lift one cloth bag of books off the table, the teacher holding the bag by its straps in both hands, a man with black hair in a short buzz cut, a clean-shaven face and warm brown skin in a mustard-yellow sweater, the table holding nothing else, all three smiling', step: 0 }],
+      pictures: [{ serial: 'P250', alt: 'Two small children at a low classroom table with their teacher, a boy with sandy-brown hair in short twists and light tan skin in a tomato-red sweater holding up one white feather in one hand, a girl with black hair in short finger coils and dark brown skin in a lime-green t-shirt, her hands helping under one cloth bag full of books, and their teacher, a man with black hair tied back in a short ponytail, a clean-shaven face and warm brown skin in a cobalt-blue cardigan, lifting the bag off the table by its straps in both hands, his arms pulled straight down by its weight, the table holding nothing else, all three smiling', step: 0 }],
       script: [
-        { say: 'Florian and Yetunde lift things with their teacher, who is right beside them. A bag of books is heavy, so it is hard to lift, and their teacher helps. A feather is light. It is easy to lift with just one hand.', show: { kind: 'weigh', show: ['books', 'feather'] } },
+        { say: 'Fuad and Yetunde lift things with their teacher, who is right beside them. A bag of books is heavy, so it is hard to lift, and their teacher helps. A feather is light. It is easy to lift with just one hand.', show: { kind: 'weigh', show: ['books', 'feather'] } },
         // The balance, the sponge on its right pan, down (beside the feather since round one's fixes: a jumbo crayon could outweigh a dry
         // kitchen sponge on a real balance, round one's Fable read, M2).
         { say: 'Heavier means it weighs more, and lighter means it weighs less. Here is a balance. The heavier side goes down, and the lighter side goes up. So the sponge, which goes down, is heavier than the feather, and the feather is lighter.', show: { kind: 'weigh', on: ['feather', 'sponge'] } },

@@ -5,9 +5,10 @@ const text = (m) => { const ex = m.lesson.example || {}; return [...m.lesson.par
 // Only recall answers count: a few words, no digits, not a yes or a no, and never a picture (since pass OF, engineer E1, the pieces of a shape,
 // sticks:made-square-long, a drawing the lesson's lines show, as a dots: or a shape: choice is, and since pass OH, engineer E1, a picture of
 // where a thing is, where:cat-under-table, and since pass OI, engineer E1, a row of pieces in a pattern, row:red.blue.red.blue, and since pass OJ, engineer E1, a container drawn full,
-// empty or part full, fill:cup-full and hold:glass-spill). Computed answers (7 tens and 3 ones) are the rule at work, not a fact to have been told.
+// empty or part full, fill:cup-full and hold:glass-spill, and since pass OK, engineer E1, a thing to weigh or a balance with two
+// things on it, weigh:rock and scale:box.rock.right). Computed answers (7 tens and 3 ones) are the rule at work, not a fact to have been told.
 const STOP = new Set(['yes', 'no', 'true', 'false', 'same', 'different', 'more', 'fewer', 'less', 'bigger', 'smaller', 'both', 'neither', 'none', 'all']);
-const wordy = (a) => typeof a === 'string' && !/\d/.test(a) && a.trim().split(/\s+/).length <= 3 && !STOP.has(a.toLowerCase().replace(/[.!]$/, '')) && !/^(dots|shape|item|pic|art|icon|swatch|letters|solid|face|sticks|where|row|fill|hold):/.test(a) && a.length > 1;
+const wordy = (a) => typeof a === 'string' && !/\d/.test(a) && a.trim().split(/\s+/).length <= 3 && !STOP.has(a.toLowerCase().replace(/[.!]$/, '')) && !/^(dots|shape|item|pic|art|icon|swatch|letters|solid|face|sticks|where|row|fill|hold|weigh|scale):/.test(a) && a.length > 1;
 // Reading's decoding tasks (read this word, which has the sh sound) and vocabulary-from-context tasks teach in the question itself; they are not recall.
 const DECODING = new Set(['read-the-word', 'sh-ch-th', 'silent-e', 'read-the-sentence', 'what-happened', 'vowel-teams', 'two-syllable-words', 'word-meaning-from-context']);
 const rows = [];

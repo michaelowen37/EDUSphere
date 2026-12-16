@@ -91249,7 +91249,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-16 03:10 AM CST';
+const BUILD_STAMP = '2026-12-16 03:19 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -94735,8 +94735,8 @@ function ok1ThingArt(t, e) {
             react_1.default.createElement("path", { d: "M24 56 L76 56", stroke: "#9C7A48", strokeWidth: "1.6" }));
     if (t === 'sand')
         return react_1.default.createElement("g", null,
-            react_1.default.createElement("path", { d: "M18 30 Q50 6 82 30", fill: "none", stroke: "#6B706A", strokeWidth: "3.4", strokeLinecap: "round" }),
-            react_1.default.createElement("path", { d: "M20 38 Q50 22 80 38 Z", fill: "#E2B864", stroke: "#B98A33", strokeWidth: "1.8" }),
+            react_1.default.createElement("path", { d: "M18 30 Q50 6 82 30", fill: "none", stroke: e, strokeWidth: "3.4", strokeLinecap: "round" }),
+            react_1.default.createElement("path", { d: "M20 38 Q50 22 80 38 Z", fill: "#E2B864", stroke: e, strokeWidth: "1.8" }),
             react_1.default.createElement("path", { d: "M18 38 L82 38 L74 90 L26 90 Z", fill: "#C9573E", ...line }),
             react_1.default.createElement("ellipse", { cx: "50", cy: "38", rx: "32", ry: "5", fill: "none", stroke: e, strokeWidth: "1.8" }),
             [[36, 32], [46, 28], [56, 30], [64, 33], [42, 35], [58, 35]].map(([x, y], i) => react_1.default.createElement("circle", { key: i, cx: x, cy: y, r: "1.1", fill: "#A87A2A" })));

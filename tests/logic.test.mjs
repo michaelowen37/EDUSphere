@@ -26620,11 +26620,15 @@ const ok1tLesson = async (cfg) => {
   const fourStory = storyOf([{ type: 'courses_enabled', courseIds: [L.getModule('holds-more').courseId], at }, planted]);
   const two = L.makeAttemptEvent(base, base.core.map((q, i) => ({ genId: q.genId, correct: i < 2 })), null, at, at);
   const twoStory = storyOf([{ type: 'courses_enabled', courseIds: [L.getModule('holds-more').courseId], at }, two]);
+  // The screen read (pass OL): the summary says why a best round at the mark is not a pass, and says nothing more below the mark.
+  const enableEv = { type: 'courses_enabled', courseIds: [L.getModule('holds-more').courseId], at };
+  const sumFour = L.summaryParagraph(L.buildReport('Sam', [enableEv, planted])); const sumTwo = L.summaryParagraph(L.buildReport('Sam', [enableEv, two]));
   ok(`Every kind held, the Fable read's fixes (pass OL): the missed kind first in ${firstIsMissed} of ${seeds.length} rounds (${plainOrderFirst} with none handed on), two missed kinds in the first two places in ${twoFirst}; no re-ask after a skip; a round from before the rule keeps its pass; the story's sentences hold`,
     firstIsMissed === seeds.length && twoFirst === seeds.length && plainOrderFirst < seeds.length && skipFired === 0 && L.isMasteredAttempt(early)
-      && /4 out of 5 were answered correctly, but one kind of question was never answered right/.test(fourStory) && !/A round of 4 out of 5 passes/.test(fourStory) && /every kind of question answered right at least once/.test(fourStory)
-      && !/never answered right/.test(twoStory) && /2 out of 5 were answered correctly, which is not yet a pass/.test(twoStory),
-    { firstIsMissed, twoFirst, plainOrderFirst, skipFired, early: L.isMasteredAttempt(early), fourStory: fourStory.slice(0, 900), twoStory: twoStory.slice(0, 400) });
+      && /4 out of 5 were answered correctly, but one kind of question was never answered right on the first try/.test(fourStory) && !/A round of 4 out of 5 passes/.test(fourStory) && /every kind of question answered right on the first try at least once/.test(fourStory)
+      && !/never answered right/.test(twoStory) && /2 out of 5 were answered correctly, which is not yet a pass/.test(twoStory)
+      && /best attempt 4 out of 5, one kind not yet right on the first try/.test(sumFour) && !/one kind not yet/.test(sumTwo),
+    { firstIsMissed, twoFirst, plainOrderFirst, skipFired, early: L.isMasteredAttempt(early), sumFour: sumFour.slice(0, 600), fourStory: fourStory.slice(0, 900), twoStory: twoStory.slice(0, 400) });
   // The kind missed last is read since the lesson's own reset.
   const ev1 = play(3, (q) => q.genId !== 'p4-hold-room').ev; const lastMissed = L.kindsMissedLast([ev1], 'holds-more');
   const afterReset = L.kindsMissedLast([ev1, { type: 'module_reset', moduleId: 'holds-more', at: '2026-12-17T05:00:00.000Z' }], 'holds-more');

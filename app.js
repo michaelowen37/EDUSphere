@@ -73712,7 +73712,7 @@ const EXPLANATIONS = [
     },
     {
         term: 'Mastered',
-        plain: 'A module is passed once a student answers a pre-determined number of questions correctly (depending on the grade and subject matter) within a single session. One session, rather than patching several attempts together, because a student either has it or does not on the day. A pass opens the next module right away. Mastery, the star, takes a second pass on a different day, because doing it again after a gap is the real test of whether it stuck. Mastery is not the end of a module: its questions return later as memory checks, inside rounds from any course, so the record shows whether the learning held rather than only that it happened once.',
+        plain: 'A module is passed once a student answers a pre-determined number of questions correctly (depending on the grade and subject matter) within a single session. One session, rather than patching several attempts together, because a student either has it or does not on the day. A pass opens the next module right away. Mastery, the star, takes a second pass on a different day, because doing it again after a gap is the real test of whether it stuck. Mastery is not the end of a module: its questions return later as memory checks, inside rounds from any course, so the record shows whether the learning held rather than only that it happened once. In Which holds more?, tried since December 17, 2026, a pass also needs every kind of question the round asked answered right on the first try at least once.',
     },
     {
         term: 'Confidence, scored 1 to 5',
@@ -73863,7 +73863,7 @@ function moduleStory(learnerName, events, moduleId, now = new Date().toISOString
         if (passed)
             parts.push(`On ${which}, ${a.coreCorrect} out of ${a.coreTotal} ${were} answered correctly, which is a pass.`);
         else if (kindMissedWhole(a) && a.coreCorrect >= passMark(a))
-            parts.push(`On ${which}, ${a.coreCorrect} out of ${a.coreTotal} ${were} answered correctly, but one kind of question was never answered right, so it is not yet a pass, and the module stayed open for more practice.`);
+            parts.push(`On ${which}, ${a.coreCorrect} out of ${a.coreTotal} ${were} answered correctly, but one kind of question was never answered right on the first try, so it is not yet a pass, and the module stayed open for more practice.`);
         else
             parts.push(`On ${which}, ${a.coreCorrect} out of ${a.coreTotal} ${were} answered correctly, which is not yet a pass, so the module stayed open for more practice.`);
     });
@@ -73921,7 +73921,7 @@ function moduleStory(learnerName, events, moduleId, now = new Date().toISOString
         const enabled = enabledCourseIds(events);
         const status = new Map(moduleStatuses(progress, enabled).map((x) => [x.id, x.status]));
         const waiting = MODULES.filter((m) => enabled.includes(m.courseId) && status.get(m.id) === 'locked' && gatingPrerequisites(m.id, enabled).includes(moduleId));
-        const mark = `${rules.toMaster} out of ${rules.questions}${kindsHeld(moduleId) ? ', with every kind of question answered right at least once,' : ''}`;
+        const mark = `${rules.toMaster} out of ${rules.questions}${kindsHeld(moduleId) ? ', with every kind of question answered right on the first try at least once,' : ''}`;
         parts.push(waiting.length === 1 ? `Until ${mark} is reached, the lesson ${lessonInSentence(waiting[0].id, moduleId, enabled)} stays locked, and every new practice round brings a fresh set of questions.`
             : waiting.length ? `Until ${mark} is reached, the ${waiting.length} modules that need this one stay locked, and every new practice round brings a fresh set of questions.`
                 : `A round of ${mark} passes this one, and every new practice round brings a fresh set of questions.`);
@@ -74366,7 +74366,8 @@ function practiceLine(report, nameOf = (m) => titleCase(m.title)) {
     const passedRounds = report.passedRounds;
     const line = report.totalAttempts ? `Practice so far: ${report.totalAttempts} ${report.totalAttempts === 1 ? 'round' : 'rounds'}, ${passedRounds} passed.` : 'No practice rounds yet.';
     const subjectOf = (m) => { const c = getCourse(m.courseId); return c ? c.subject : ''; };
-    const tried = assigned.filter((m) => m.attempts > 0 && !m.passed && !m.mastered).map((m) => ({ id: m.id, title: nameOf(m), subject: subjectOf(m), detail: `best attempt ${outOf(m.bestScore)}, ${m.attempts} ${m.attempts === 1 ? 'try' : 'tries'}`, short: `best score ${outOf(m.bestScore)}, ${m.attempts} ${m.attempts === 1 ? 'attempt' : 'attempts'}` }));
+    const kindNote = (m) => (kindsHeld(m.id) && parseInt(String(m.bestScore), 10) >= moduleRules(m.id).toMaster ? ', one kind not yet right on the first try' : '');
+    const tried = assigned.filter((m) => m.attempts > 0 && !m.passed && !m.mastered).map((m) => ({ id: m.id, title: nameOf(m), subject: subjectOf(m), detail: `best attempt ${outOf(m.bestScore)}${kindNote(m)}, ${m.attempts} ${m.attempts === 1 ? 'try' : 'tries'}`, short: `best score ${outOf(m.bestScore)}${kindNote(m)}, ${m.attempts} ${m.attempts === 1 ? 'attempt' : 'attempts'}` }));
     for (const m of assigned.filter((m) => m.quickCheck && !m.quickCheck.passed && !m.passed && !m.mastered && !tried.some((t) => t.id === m.id))) {
         const d = `quick check ${m.quickCheck.right} out of ${m.quickCheck.total}${m.quickCheck.guessed ? ', too fast to count' : ''}`;
         tried.push({ id: m.id, title: nameOf(m), subject: subjectOf(m), detail: d, short: d });
@@ -74435,7 +74436,7 @@ function buildReport(learnerName, events) {
         },
         modules,
         definitions: [
-            `Mastered: the star, earned with passes on two different days. A pass is one practice set with at least its pass mark (${CONFIG.MASTERY_MIN_CORRECT} or more of ${CONFIG.CORE_QUESTIONS_PER_ATTEMPT} through grade 5, 7 of 8 in grades 6 to 8, 8 of 10 from grade 9, and at least the same share of a longer or shorter set), or a piece of writing the educator marks as meeting the bar. In Which holds more?, a trial since December 17, 2026, a set also needs every kind of question it asked answered right at least once. A placement or a quick check counts a module as passed but gives it no pass day. A module the educator moved past can also earn its star with a fresh-try practice review of ${LIGHT_REVIEW_CLEAR} or more of ${LIGHT_REVIEW_QUESTIONS} right. A pass made before ${niceDate(MASTERY_V2_FROM)}, when passes on two days began, earned the star on its own.`,
+            `Mastered: the star, earned with passes on two different days. A pass is one practice set with at least its pass mark (${CONFIG.MASTERY_MIN_CORRECT} or more of ${CONFIG.CORE_QUESTIONS_PER_ATTEMPT} through grade 5, 7 of 8 in grades 6 to 8, 8 of 10 from grade 9, and at least the same share of a longer or shorter set), or a piece of writing the educator marks as meeting the bar. In Which holds more?, a trial since December 17, 2026, a set also needs every kind of question it asked answered right on the first try at least once. A placement or a quick check counts a module as passed but gives it no pass day. A module the educator moved past can also earn its star with a fresh-try practice review of ${LIGHT_REVIEW_CLEAR} or more of ${LIGHT_REVIEW_QUESTIONS} right. A pass made before ${niceDate(MASTERY_V2_FROM)}, when passes on two days began, earned the star on its own.`,
             'Accuracy: correct core answers divided by all core questions answered, across every attempt.',
             'Retention: review questions come from modules passed earlier. They never affect mastery; they measure whether learning stuck.',
             'Attempts: completed practice sets. Only events after the most recent reset are counted.',
@@ -91401,7 +91402,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-16 10:41 PM CST';
+const BUILD_STAMP = '2026-12-16 11:02 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,

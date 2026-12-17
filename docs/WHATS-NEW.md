@@ -11,7 +11,7 @@ The newest block is what educators see once, in a pop-up on the classroom page, 
 
 ## December 17, 2026 (every kind of question in Which holds more?)
 
-- In Which holds more?, the pre-K 4 lesson about pouring, a practice round now passes only when your child gets every kind of question right at least once. Until now, four right out of five passed, so a child who always missed one kind, like the questions that pour into a container with room to spare, could still pass every round.
+- In Which holds more?, the pre-K 4 lesson about pouring, a practice round now passes only when your child gets every kind of question right on the first try at least once. Until now, four right out of five passed, so a child who always missed one kind, like the questions that pour into a container with room to spare, could still pass every round.
 - When your child misses a kind of question early in a round, the last question asks that kind again with a new question, so a round is still five questions. A child who knows the lesson and slips once early on still passes. A miss on the last question means the round does not pass, because no question is left to ask that kind again. A child with one idea left to learn meets that kind first in the next round. Your report on the lesson says why a round with four right answers was not a pass.
 - We are trying this on one lesson first, to see how it works for real children, before every pre-K lesson does the same.
 

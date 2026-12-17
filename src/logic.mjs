@@ -61720,7 +61720,7 @@ export const EXPLANATIONS = [
   },
   {
     term: 'Mastered',
-    plain: 'A module is passed once a student answers a pre-determined number of questions correctly (depending on the grade and subject matter) within a single session. One session, rather than patching several attempts together, because a student either has it or does not on the day. A pass opens the next module right away. Mastery, the star, takes a second pass on a different day, because doing it again after a gap is the real test of whether it stuck. Mastery is not the end of a module: its questions return later as memory checks, inside rounds from any course, so the record shows whether the learning held rather than only that it happened once.',
+    plain: 'A module is passed once a student answers a pre-determined number of questions correctly (depending on the grade and subject matter) within a single session. One session, rather than patching several attempts together, because a student either has it or does not on the day. A pass opens the next module right away. Mastery, the star, takes a second pass on a different day, because doing it again after a gap is the real test of whether it stuck. Mastery is not the end of a module: its questions return later as memory checks, inside rounds from any course, so the record shows whether the learning held rather than only that it happened once. In Which holds more?, tried since December 17, 2026, a pass also needs every kind of question the round asked answered right on the first try at least once.',
   },
   {
     term: 'Confidence, scored 1 to 5',
@@ -61888,7 +61888,7 @@ export function moduleStory(learnerName, events, moduleId, now = new Date().toIS
     if (passed) parts.push(`On ${which}, ${a.coreCorrect} out of ${a.coreTotal} ${were} answered correctly, which is a pass.`);
     // A round of enough right answers that missed one kind every time it was asked (kindMissedWhole, pass OL, Q157) says why it is not a pass.
     // Said only when the round met its mark (pass OL's Fable read, its M2), so a round below the mark keeps the usual sentence.
-    else if (kindMissedWhole(a) && a.coreCorrect >= passMark(a)) parts.push(`On ${which}, ${a.coreCorrect} out of ${a.coreTotal} ${were} answered correctly, but one kind of question was never answered right, so it is not yet a pass, and the module stayed open for more practice.`);
+    else if (kindMissedWhole(a) && a.coreCorrect >= passMark(a)) parts.push(`On ${which}, ${a.coreCorrect} out of ${a.coreTotal} ${were} answered correctly, but one kind of question was never answered right on the first try, so it is not yet a pass, and the module stayed open for more practice.`);
     else parts.push(`On ${which}, ${a.coreCorrect} out of ${a.coreTotal} ${were} answered correctly, which is not yet a pass, so the module stayed open for more practice.`);
   });
   const storyProgress = deriveProgress(events).perModule[moduleId];
@@ -61968,7 +61968,7 @@ export function moduleStory(learnerName, events, moduleId, now = new Date().toIS
     const waiting = MODULES.filter((m) => enabled.includes(m.courseId) && status.get(m.id) === 'locked' && gatingPrerequisites(m.id, enabled).includes(moduleId));
     // In a lesson that holds every kind (pass OL's Fable read, its M1) the mark names the kind rule too, so the story never says a round
     // of 4 out of 5 passes after telling of one that did not.
-    const mark = `${rules.toMaster} out of ${rules.questions}${kindsHeld(moduleId) ? ', with every kind of question answered right at least once,' : ''}`;
+    const mark = `${rules.toMaster} out of ${rules.questions}${kindsHeld(moduleId) ? ', with every kind of question answered right on the first try at least once,' : ''}`;
     // One lesson waiting is "the lesson picture graphs" (pass NQ, F4, after round three's code read): a lowercased plural title read with
     // its singular verb as a slip ("Until 4 out of 5 is reached, picture graphs stays locked"). Since pass NR its course follows when
     // another assigned lesson has its title: "the lesson Spanish and Mexican Texas from seventh grade history stays locked" (sharesTitle).
@@ -62494,7 +62494,9 @@ export function practiceLine(report, nameOf = (m) => titleCase(m.title)) {
   const passedRounds = report.passedRounds;
   const line = report.totalAttempts ? `Practice so far: ${report.totalAttempts} ${report.totalAttempts === 1 ? 'round' : 'rounds'}, ${passedRounds} passed.` : 'No practice rounds yet.';
   const subjectOf = (m) => { const c = getCourse(m.courseId); return c ? c.subject : ''; };
-  const tried = assigned.filter((m) => m.attempts > 0 && !m.passed && !m.mastered).map((m) => ({ id: m.id, title: nameOf(m), subject: subjectOf(m), detail: `best attempt ${outOf(m.bestScore)}, ${m.attempts} ${m.attempts === 1 ? 'try' : 'tries'}`, short: `best score ${outOf(m.bestScore)}, ${m.attempts} ${m.attempts === 1 ? 'attempt' : 'attempts'}` }));
+  // A best round at the mark that is still not a pass says why (pass OL's screen read: a lesson that holds every kind, kindsHeld).
+  const kindNote = (m) => (kindsHeld(m.id) && parseInt(String(m.bestScore), 10) >= moduleRules(m.id).toMaster ? ', one kind not yet right on the first try' : '');
+  const tried = assigned.filter((m) => m.attempts > 0 && !m.passed && !m.mastered).map((m) => ({ id: m.id, title: nameOf(m), subject: subjectOf(m), detail: `best attempt ${outOf(m.bestScore)}${kindNote(m)}, ${m.attempts} ${m.attempts === 1 ? 'try' : 'tries'}`, short: `best score ${outOf(m.bestScore)}${kindNote(m)}, ${m.attempts} ${m.attempts === 1 ? 'attempt' : 'attempts'}` }));
   // Quick checks too: a missed one is a try to skip that did not work, and a passed one is a module skipped.
   for (const m of assigned.filter((m) => m.quickCheck && !m.quickCheck.passed && !m.passed && !m.mastered && !tried.some((t) => t.id === m.id))) { const d = `quick check ${m.quickCheck.right} out of ${m.quickCheck.total}${m.quickCheck.guessed ? ', too fast to count' : ''}`; tried.push({ id: m.id, title: nameOf(m), subject: subjectOf(m), detail: d, short: d }); }
   const skipped = assigned.filter((m) => m.quickCheck && m.quickCheck.passed);
@@ -62570,7 +62572,7 @@ export function buildReport(learnerName, events) {
     // the code at it). Until pass NQ they said what a pass was before Mastery v2, when one pass of 4 of 5 earned the star, and that
     // memory checks come from mastered modules, where they come from modules passed.
     definitions: [
-      `Mastered: the star, earned with passes on two different days. A pass is one practice set with at least its pass mark (${CONFIG.MASTERY_MIN_CORRECT} or more of ${CONFIG.CORE_QUESTIONS_PER_ATTEMPT} through grade 5, 7 of 8 in grades 6 to 8, 8 of 10 from grade 9, and at least the same share of a longer or shorter set), or a piece of writing the educator marks as meeting the bar. In Which holds more?, a trial since December 17, 2026, a set also needs every kind of question it asked answered right at least once. A placement or a quick check counts a module as passed but gives it no pass day. A module the educator moved past can also earn its star with a fresh-try practice review of ${LIGHT_REVIEW_CLEAR} or more of ${LIGHT_REVIEW_QUESTIONS} right. A pass made before ${niceDate(MASTERY_V2_FROM)}, when passes on two days began, earned the star on its own.`,
+      `Mastered: the star, earned with passes on two different days. A pass is one practice set with at least its pass mark (${CONFIG.MASTERY_MIN_CORRECT} or more of ${CONFIG.CORE_QUESTIONS_PER_ATTEMPT} through grade 5, 7 of 8 in grades 6 to 8, 8 of 10 from grade 9, and at least the same share of a longer or shorter set), or a piece of writing the educator marks as meeting the bar. In Which holds more?, a trial since December 17, 2026, a set also needs every kind of question it asked answered right on the first try at least once. A placement or a quick check counts a module as passed but gives it no pass day. A module the educator moved past can also earn its star with a fresh-try practice review of ${LIGHT_REVIEW_CLEAR} or more of ${LIGHT_REVIEW_QUESTIONS} right. A pass made before ${niceDate(MASTERY_V2_FROM)}, when passes on two days began, earned the star on its own.`,
       'Accuracy: correct core answers divided by all core questions answered, across every attempt.',
       'Retention: review questions come from modules passed earlier. They never affect mastery; they measure whether learning stuck.',
       'Attempts: completed practice sets. Only events after the most recent reset are counted.',

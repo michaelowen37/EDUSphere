@@ -9,6 +9,12 @@ The newest block is what educators see once, in a pop-up on the classroom page, 
 
 
 
+## December 16, 2026 (two new pre-K lessons about heavy and light)
+
+- Two new pre-K lessons are about how heavy things are. Three-year-olds learn heavy and light in Heavy and light: a feather is light, so it is easy to lift, and a big rock is heavy, so it is hard to lift and pulls your arms down. Four-year-olds compare two things in Which is heavier?, and learn that heavier means it weighs more and lighter means it weighs less.
+- Both lessons use a balance: the heavier side goes down, and the lighter side goes up. In Which is heavier?, a balance that stays level means the two things weigh the same, and when a red present and a blue present are wrapped up tight, only the balance tells which is heavier. Your child also finds that a big thing is not always heavy: a big beach ball and a big pillow are light, and a rock is heavier than a bigger sponge. How big a thing looks in a picture never tells which is heavier.
+- Each lesson ends with something to do for real, with a grown-up right beside your child, who helps with anything heavy: lifting a pillow and saying light, or holding a crayon in one hand and a book in the other and saying which feels heavier. Each lesson also comes with a short story, and two new Wonder questions ask whether it is good that some things are heavy, and whether everything weighs something.
+
 ## December 15, 2026 (two new pre-K lessons about full, empty and which holds more)
 
 - Two new pre-K lessons are about how much a container holds. Three-year-olds learn full, empty and not full yet in Full and empty, with a cup of water, a bucket of sand, a basket of apples and a box of blocks. Four-year-olds learn to compare in Which holds more?, by pouring one container into another and watching what the water does.

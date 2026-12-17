@@ -2668,7 +2668,7 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   const ANSWER = '- Q156. Answered in pass OJ (Mikey: "Yes to the Fable read"';
   const MANUAL_LINE = "Since Mikey's answer to Q156 (pass OJ) a Fable reader reads those sections whole at each pass's start and returns the rows that bind the pass, which the lead reads.";
   const RULES_OPEN = '- Rules audit (2026-10-06, pass LD, Mikey): ';
-  const DIGESTS = { [qName]: '22517652', [mName]: '27520174', [kName]: '1abb08ed', [iName]: 'e4ed4c2f', [cName]: '17adce4d' };
+  const DIGESTS = { [qName]: '22517652', [mName]: '27520174', [kName]: 'ab2a8981', [iName]: 'e4ed4c2f', [cName]: '17adce4d' };
   const inside = (h, name) => { const a = h.indexOf(`<!-- ${name}: begin -->\n`); const b = h.indexOf(`\n<!-- ${name}: end -->`); return a < 0 || b < a ? '' : h.slice(a + `<!-- ${name}: begin -->\n`.length, b); };
   const dig = (x) => createHash('sha256').update(x, 'utf8').digest('hex').slice(0, 8);
   const count = (t, s) => t.split(s).length - 1;
@@ -2712,7 +2712,78 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     ['CLAUDE manual line', audit, hist, icNow, chist, { ...claude, manual: claude.manual.replace(MANUAL_LINE, '') }],
   ];
   const plants = PLANTS.map(([want, a, h, ic, ch, cl]) => { const f = judge(a, h, ic, ch, cl); return f.some((x) => x.startsWith(want)) ? '' : `${want}: ${f.join(' | ') || 'no fault'}`; });
-  ok("docs/RULES-AUDIT-HISTORY.md keeps pass OJ's four blocks: Q156 answered, in full as it was asked (digest 22517652) and in one line in section 11; the 8 rows and lines changed at Mikey's answer to Q156 or his choice of December 14, 2026 as pass OI left them (digest 27520174), each carrying the note of each word it was changed at; the 9 lines corrected under his answer to Q85 as pass OI left them (digest 1abb08ed), each carrying its note once, the Q85 row naming them; and INDEPENDENT-CHECKS' How items 2 and 11 (digest e4ed4c2f), each with its notes; each changed line found once by its first 60 characters, in file order; part two's line Rules audit as pass OI left it in docs/CLAUDE-HISTORY.md (digest 17adce4d), the old line in no CLAUDE file, the new one saying both words and CLAUDE.md's added line on the Fable reader there once, section 9's row on CLAUDE.md lines naming the change; section 5's row reading pass OJ's lessons, section 9's row on the December 14 choice and the row on what pass OJ learned, each once (a letter edited in each block, a row of each block put back, its notes, the naming, each new row and CLAUDE.md's line taken out, the old CLAUDE line put back and Q156's answer changed, planted, caught)",
+  ok("docs/RULES-AUDIT-HISTORY.md keeps pass OJ's four blocks: Q156 answered, in full as it was asked (digest 22517652) and in one line in section 11; the 8 rows and lines changed at Mikey's answer to Q156 or his choice of December 14, 2026 as pass OI left them (digest 27520174), each carrying the note of each word it was changed at; the 9 lines corrected under his answer to Q85 as pass OI left them (digest ab2a8981), each carrying its note once, the Q85 row naming them; and INDEPENDENT-CHECKS' How items 2 and 11 (digest e4ed4c2f), each with its notes; each changed line found once by its first 60 characters, in file order; part two's line Rules audit as pass OI left it in docs/CLAUDE-HISTORY.md (digest 17adce4d), the old line in no CLAUDE file, the new one saying both words and CLAUDE.md's added line on the Fable reader there once, section 9's row on CLAUDE.md lines naming the change; section 5's row reading pass OJ's lessons, section 9's row on the December 14 choice and the row on what pass OJ learned, each once (a letter edited in each block, a row of each block put back, its notes, the naming, each new row and CLAUDE.md's line taken out, the old CLAUDE line put back and Q156's answer changed, planted, caught)",
+    live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live: live.slice(0, 6), plants: plants.filter(Boolean) })); }
+// Pass OK's records (the records engineer, before the final read): the lines corrected under Mikey's answer to Q85 (section 2's lines
+// on the Wonder questions and on what pre-K teaches, section 6's rows on every pre-K answer derived again and on no one word telling a
+// yes or no answer, section 7's row on all four Wonder voices, and section 9's rows on a check that reads its banks from the lessons, on
+// which model a task runs on, on what pass NP learned, on the planted-defect set, on a blind read's by-design marks and on two session
+// hooks), their pass OJ words in docs/RULES-AUDIT-HISTORY.md's pass OK block for Q85, which the Q85 row names, each found once by its
+// first 60 characters, in file order, changed and carrying its note once; INDEPENDENT-CHECKS' When line on every fourth pass of build
+// mode, the lesson brief's line on its checklist form and the final read's line on build mode, their pass OJ words in the pass OK
+// block for INDEPENDENT-CHECKS, each carrying its note (since the final read, the Q85 block's first row as pass OJ left it, 462 and 192,
+// copied from git where it had been copied from the live file after the counts moved, its digest eef051a4, and pass OJ's own block's
+// row the same, ab2a8981); CLAUDE.md's model map line and part two's line
+// Rules audit, changed at reader CR's read (its S1, S5, C1 and C2), their pass OJ words in docs/CLAUDE-HISTORY.md's pass OK block, the
+// old lines in no CLAUDE file and the new ones saying the flow review every other week and the reset of the week's usage, section 9's row
+// on CLAUDE.md lines naming the change; and section 5's row on Domain V's weight and section 11's Q160, each there once. One judge reads
+// the live files and the plants: a letter edited in each block, a row of each block put back, a note taken out, the Q85 row's naming and
+// the CLAUDE naming taken out, each new row taken out, and each old CLAUDE line put back.
+{ const { createHash } = await import('node:crypto');
+  const hist = readFileSync(new URL('../docs/RULES-AUDIT-HISTORY.md', import.meta.url), 'utf8'); const audit = readFileSync(new URL('../docs/RULES-AUDIT.md', import.meta.url), 'utf8');
+  const icNow = readFileSync(new URL('../docs/INDEPENDENT-CHECKS.md', import.meta.url), 'utf8'); const chist = readFileSync(new URL('../docs/CLAUDE-HISTORY.md', import.meta.url), 'utf8');
+  const claude = { manual: readFileSync(new URL('../CLAUDE.md', import.meta.url), 'utf8'), part2: readFileSync(new URL('../CLAUDE-PART-2.md', import.meta.url), 'utf8') };
+  const kName = "RULES-AUDIT rows as pass OJ left them, before pass OK corrected them under Q85, word for word";
+  const iName = "INDEPENDENT-CHECKS lines as pass OJ left them, before pass OK changed them, word for word";
+  const cName = "CLAUDE.md's model map line and CLAUDE-PART-2.md's line Rules audit as pass OJ left them, before pass OK changed them, word for word";
+  const NOTE = "Corrected in place in pass OK, under Mikey's answer to Q85, its pass OJ words in docs/RULES-AUDIT-HISTORY.md's pass OK block for Q85.";
+  const INOTE = "Corrected in place in pass OK, under Mikey's answer to Q85, its pass OJ words in docs/RULES-AUDIT-HISTORY.md's pass OK block for INDEPENDENT-CHECKS.";
+  const NAMED = "Corrected in pass OK, under Mikey's answer to Q85, each saying so, their pass OJ words in docs/RULES-AUDIT-HISTORY.md's pass OK block for Q85:";
+  const CLAUDE_NAMED = "Changed in pass OK, under Mikey's standing word of pass NG on CLAUDE.md, at reader CR's read of pass OJ's CLAUDE changes";
+  const NEW_ROWS = ["| **Domain V's weight, read (pass OK,", '- Q160. Should the next pass start before you merge the last one'];
+  const MAP_OPEN = '- The model map (since pass NG;'; const RULES_OPEN = '- Rules audit (2026-10-06, pass LD, Mikey): ';
+  const DIGESTS = { [kName]: 'eef051a4', [iName]: '0db6483e', [cName]: 'eee72002' };
+  const inside = (h, name) => { const a = h.indexOf(`<!-- ${name}: begin -->\n`); const b = h.indexOf(`\n<!-- ${name}: end -->`); return a < 0 || b < a ? '' : h.slice(a + `<!-- ${name}: begin -->\n`.length, b); };
+  const dig = (x) => createHash('sha256').update(x, 'utf8').digest('hex').slice(0, 8);
+  const count = (t, s) => t.split(s).length - 1;
+  // Each old line found once by its first 60 characters in the live file, in file order, changed, and carrying its note once.
+  const held = (faults, live, block, note, tag) => { const lines = live.split('\n'); let last = -1;
+    for (const r of block.split('\n').filter(Boolean)) { const at = lines.map((l, i) => (l.startsWith(r.slice(0, 60)) ? i : -1)).filter((i) => i >= 0);
+      if (at.length !== 1) { faults.push(`${tag} found ${at.length}: ${r.slice(0, 40)}`); continue; }
+      const now = lines[at[0]]; if (at[0] < last) faults.push(`${tag} out of order: ${r.slice(0, 40)}`); last = at[0];
+      if (now === r) faults.push(`${tag} unchanged: ${r.slice(0, 40)}`);
+      if (count(now, note) !== 1) faults.push(`${tag} note: ${r.slice(0, 40)}`); } };
+  const judge = (a, h, ic, ch, cl) => { const faults = []; const lines = a.split('\n');
+    for (const name of [kName, iName]) if (dig(inside(h, name)) !== DIGESTS[name]) faults.push(`digest: ${name.slice(0, 40)}`);
+    if (dig(inside(ch, cName)) !== DIGESTS[cName]) faults.push('digest: CLAUDE');
+    held(faults, a, inside(h, kName), NOTE, 'Q85');
+    if (count(a, NOTE) !== inside(h, kName).split('\n').filter(Boolean).length) faults.push('Q85 notes on rows the block does not hold');
+    held(faults, ic, inside(h, iName), INOTE, 'checks');
+    if (!a.includes(NAMED)) faults.push('named');
+    if (!a.includes(CLAUDE_NAMED)) faults.push('CLAUDE change not named');
+    for (const t of NEW_ROWS) if (lines.filter((l) => l.startsWith(t)).length !== 1) faults.push(`new row: ${t.slice(2, 45)}`);
+    const [oldMap, oldRule] = inside(ch, cName).split('\n'); const both = [...cl.manual.split('\n'), ...cl.part2.split('\n')];
+    const nowMap = cl.manual.split('\n').filter((l) => l.startsWith(MAP_OPEN)); const nowRule = cl.part2.split('\n').filter((l) => l.startsWith(RULES_OPEN));
+    if (!oldMap || both.includes(oldMap) || nowMap.length !== 1 || !nowMap[0].includes('the flow review (every other week since pass OI)')) faults.push('CLAUDE model map line');
+    if (!oldRule || both.includes(oldRule) || nowRule.length !== 1 || !nowRule[0].includes("every other week at the reset of the week's usage") || !nowRule[0].includes('December 14, 2026')) faults.push('CLAUDE part2 line');
+    return faults; };
+  const live = judge(audit, hist, icNow, chist, claude);
+  const flip = (t, name) => { const b = inside(t, name); const at = Math.min(80, b.length - 1); return t.replace(b, b.slice(0, at) + (b[at] === 'x' ? 'y' : 'x') + b.slice(at + 1)); };
+  const firstOf = (name) => inside(hist, name).split('\n')[0] || '';
+  const back = (live, name) => live.split('\n').map((l) => (l.startsWith(firstOf(name).slice(0, 60)) ? firstOf(name) : l)).join('\n');
+  const rowOf = (t) => audit.split('\n').find((l) => l.startsWith(t)) || '\u0000';
+  const [oldMap, oldRule] = inside(chist, cName).split('\n');
+  const PLANTS = [
+    ...[kName, iName].map((n) => ['digest: ' + n.slice(0, 40), audit, flip(hist, n), icNow, chist, claude]), ['digest: CLAUDE', audit, hist, icNow, flip(chist, cName), claude],
+    ['Q85 unchanged', back(audit, kName), hist, icNow, chist, claude], ['checks unchanged', audit, hist, back(icNow, iName), chist, claude],
+    ['Q85 note', audit.replace(' ' + NOTE, ''), hist, icNow, chist, claude], ['checks note', audit, hist, icNow.replace(' ' + INOTE, ''), chist, claude],
+    ['named', audit.replace(NAMED, ''), hist, icNow, chist, claude], ['CLAUDE change not named', audit.replace(CLAUDE_NAMED, ''), hist, icNow, chist, claude],
+    ...NEW_ROWS.map((t) => ['new row: ' + t.slice(2, 45), audit.replace(rowOf(t) + '\n', ''), hist, icNow, chist, claude]),
+    ['CLAUDE model map line', audit, hist, icNow, chist, { ...claude, manual: claude.manual.split('\n').map((l) => (l.startsWith(MAP_OPEN) ? oldMap : l)).join('\n') }],
+    ['CLAUDE part2 line', audit, hist, icNow, chist, { ...claude, part2: claude.part2.split('\n').map((l) => (l.startsWith(RULES_OPEN) ? oldRule : l)).join('\n') }],
+  ];
+  const plants = PLANTS.map(([want, a, h, ic, ch, cl]) => { const f = judge(a, h, ic, ch, cl); return f.some((x) => x.startsWith(want)) ? '' : `${want}: ${f.join(' | ') || 'no fault'}`; });
+  ok("docs/RULES-AUDIT-HISTORY.md keeps pass OK's two blocks: the 12 lines corrected under Mikey's answer to Q85 as pass OJ left them (digest eef051a4), each carrying its note once, the Q85 row naming them, and INDEPENDENT-CHECKS' When line on every fourth pass of build mode, the lesson brief's checklist line and the final read's line on build mode (digest 0db6483e), each carrying its note; each changed line found once by its first 60 characters, in file order; CLAUDE.md's model map line and part two's line Rules audit as pass OJ left them in docs/CLAUDE-HISTORY.md (digest eee72002), the old lines in no CLAUDE file and the new ones saying the flow review every other week and the reset of the week's usage, section 9's row on CLAUDE.md lines naming the change; section 5's row on Domain V's weight and section 11's Q160, each once (a letter edited in each block, a row of each block put back, each note, the naming, each new row taken out, and each old CLAUDE line put back, planted, caught)",
     live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live: live.slice(0, 6), plants: plants.filter(Boolean) })); }
 // No test or tool loads a package from a machine's own folder (pass OG): four browser tests required Playwright or sharp from
 // /home/claude/.npm-global, where the old chats kept npm's global folder, so check.sh's first full run in a thread failed five steps

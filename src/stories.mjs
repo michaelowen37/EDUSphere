@@ -9288,6 +9288,84 @@ STORIES['holds-more'] = {
   ],
 };
 // End of pass OJ (writer W).
+// Pass OK (writer W): the short stories of the two pre-K lessons on weight (heavy and light at pre-K 3; which of two things is
+// heavier, found with a balance, at pre-K 4). In plain terms: each is a small story a child hears as the reward of a passed round,
+// and each carries its lesson's idea, so a child who heard it would answer the lesson's questions right. Stay, painting, stay!
+// (heavy-and-light): the wind slides a girl's painting across the grass; a leaf and a feather she puts on it blow away, and she
+// says why herself, that they are so easy to lift that the wind can lift them; so she looks for something the wind cannot lift,
+// pulls at a big rock that will not come up, and knows by that very thing that it is heavy and the one she needs. Her dad carries
+// it, since a grown-up helps with anything heavy, and the painting stays. Who can lift an elephant? (which-is-heavier): a boy sits
+// his big fluffy toy elephant in one pan of a balance, calls him the heaviest toy in the world and laughs at a little rock his mom
+// holds out; the rock's side goes down and the elephant's goes up, and he lifts the two himself to feel it. The balance and the lift
+// decide, never a look at the sizes. Weight cannot be painted, so each picture shows it by what a body or the balance does (arms
+// pulled straight, a rock that does not come up, a pan down and a pan up), and no row asks a painting for a number. Every heavy
+// thing is truly heavy and every light thing truly light: a leaf and a feather blow off a sheet of paper and a rock as big as a
+// loaf of bread holds it; a rock the size of a grown-up's fist weighs more than a fluffy toy as tall as a child's knee. Safety:
+// the girl pulls at the big rock only with her dad standing right beside her and never lifts it, her dad sets it down with her feet well back, and the yard has no water, road or height; the boy's rock is far too big
+// to go in a mouth, he lifts it with two hands over a rug with his mom beside him, and the balance is a toy on the floor with no
+// child on it. Each child is a one-off of their story alone (Katya and Conrad, names no early-years story or lesson uses), and no
+// core cast appears. Neither story is a picnic (Very first steps' two long stories are) or a request to fetch the bigger of two
+// things (A lake for Dad, the lesson before), and the girl's call for help is not the story's turn, as it is in The heavy watering
+// can: her turn is that hard to lift is how she knows the rock is heavy. No story says left or right.
+STORIES['heavy-and-light'] = {
+  about: 'a painting that will not stay on the grass in the wind, a leaf and a feather that blow away, and a big rock that a girl cannot lift',
+  more: [{ serial: 'S4433', after: 1, alt: 'The girl setting a leaf on her painting on the grass, a corner of the painting lifting in the wind, her dad watching from the back step' }, { serial: 'S4434', after: 3, alt: 'The girl with both arms around a big gray rock by the fence, pulling up as hard as she can, the rock not lifted, her dad standing right beside her' }, { serial: 'S4435', after: 5, alt: 'The dad setting the big gray rock on a corner of the painting with both hands, the girl watching beside him with her hands on her knees' }, { serial: 'S4436', after: 6, alt: 'The girl sitting on the grass beside her painting with a big smile, the big gray rock on its corner and a leaf blowing past, her dad smiling beside her' }],
+  title: 'Stay, painting, stay!', art: 'S4432', cast: [],
+  alt: 'A small girl laying her painting of a big yellow sun on the grass in a backyard, her dad watching from the back step',
+  words: [
+    'Katya laid her painting on the grass to dry, and Dad watched from the back step. Whoosh! The wind slid it away, and Katya got it back.',
+    'Stay here! she said, and put a leaf on top. The wind blew again. Off went the leaf, and off went the painting!',
+    'She got it back again and tried a feather. Whoosh! Away it flew. They are so easy to lift that the wind can lift them! said Katya. They are light!',
+    'So she looked for something the wind could not lift. By the fence sat a big gray rock. Dad came and stood right beside her. Katya put her arms around the rock and pulled hard, but it did not come up.',
+    'It is so hard to lift! she said. It is heavy, and that is what I need! Dad, will you help me?',
+    'Dad carried the rock over with both arms and set it on a corner of the painting. Whoosh! went the wind. The painting stayed.',
+    'The leaf is light, and the rock is heavy! said Katya. Then she sat by her painting to watch it dry.',
+    'Heavy is hard to lift, and light is easy to lift.',
+  ],
+  audio: [
+    '[warmly] Katya laid her painting on the grass to dry, and Dad watched from the back step. [surprised] Whoosh! The wind slid it away, [calmly] and Katya got it back.',
+    '[in a small, sure voice, firmly] Stay here! she said, [calmly] and put a leaf on top. [surprised] The wind blew again. Off went the leaf, and off went the painting!',
+    '[calmly] She got it back again and tried a feather. [surprised] Whoosh! Away it flew. [in a small, sure voice, thoughtful] They are so easy to lift that the wind can lift them! said Katya. They are light!',
+    '[pause] [thoughtful] So she looked for something the wind could not lift. [calmly] By the fence sat a big gray rock. Dad came and stood right beside her. [slowly] Katya put her arms around the rock and pulled hard, but it did not come up.',
+    '[in a small, sure voice, delighted] It is so hard to lift! she said. It is heavy, and that is what I need! Dad, will you help me?',
+    '[calmly] Dad carried the rock over with both arms and set it on a corner of the painting. [slowly] Whoosh! went the wind. [cheerful] The painting stayed.',
+    '[in a small, sure voice, proudly] The leaf is light, and the rock is heavy! said Katya. [warmly] Then she sat by her painting to watch it dry.',
+    '[slowly, warmly] Heavy is hard to lift, and light is easy to lift.',
+  ],
+};
+STORIES['which-is-heavier'] = {
+  about: 'a new balance, a big fluffy elephant that a boy calls the heaviest toy in the world, and a little rock from the garden',
+  more: [{ serial: 'S4438', after: 2, alt: 'The mom holding out a gray rock no bigger than her fist, the boy laughing and pointing at it, the big toy elephant still in its pan, down' }, { serial: 'S4439', after: 3, alt: 'The balance tipped the other way, the small gray rock in the pan that is down and the big toy elephant in the pan that is up, the boy staring with his mouth open, his mom smiling' }, { serial: 'S4440', after: 5, alt: 'The boy holding the gray rock tight in both hands, low in front of him, the big toy elephant on the rug beside him, both pans of the balance with nothing in them and level, his mom beside him' }, { serial: 'S4441', after: 6, alt: 'The small gray rock in one pan, down, and the big toy elephant in the other pan, up high, the boy clapping and his mom smiling beside him' }],
+  title: 'Who can lift an elephant?', art: 'S4437', cast: [],
+  alt: 'A small boy sitting his big fluffy toy elephant in one pan of a balance on a rug, that pan down and the other pan up with nothing in it, his mom sitting beside him',
+  words: [
+    'Conrad had a new balance, with a wide blue pan on each side. He sat his big fluffy elephant in one pan, and down it went, bump.',
+    'My elephant is the heaviest toy in the world! said Conrad. Nothing can lift him!',
+    'Mom held out a gray rock from the garden, no bigger than her fist. Could this lift him? she asked. Conrad laughed and shook his head at such a little rock. It is much too small! he said.',
+    'He set the rock in the empty pan anyway. Clunk! The side with the rock went down, and up, up, up went the elephant.',
+    'Conrad stared at the two pans. But my elephant is so much bigger! he said. So he lifted them himself, first the elephant and then the rock.',
+    'The elephant came up in one hand. But the rock took both hands, and he had to hold on tight. The rock is heavier! said Conrad. It is small, but it weighs more, and my big elephant weighs less!',
+    'He put them back in their pans. Down went the little rock, and the elephant rode up high.',
+    'The bigger thing is not always the heavier one.',
+  ],
+  audio: [
+    '[warmly] Conrad had a new balance, with a wide blue pan on each side. [playful] He sat his big fluffy elephant in one pan, and down it went, bump.',
+    '[in a bright, bouncy voice, proudly] My elephant is the heaviest toy in the world! said Conrad. Nothing can lift him!',
+    '[calmly] Mom held out a gray rock from the garden, no bigger than her fist. [in a soft, smiling voice, curious] Could this lift him? she asked. [calmly] Conrad laughed and shook his head at such a little rock. [in a bright, bouncy voice, laughing] It is much too small! he said.',
+    '[calmly] He set the rock in the empty pan anyway. [surprised] Clunk! [slowly] The side with the rock went down, and up, up, up went the elephant.',
+    '[pause] [calmly] Conrad stared at the two pans. [in a bright, bouncy voice, puzzled] But my elephant is so much bigger! he said. [thoughtful] So he lifted them himself, first the elephant and then the rock.',
+    '[calmly] The elephant came up in one hand. [slowly] But the rock took both hands, and he had to hold on tight. [in a bright, bouncy voice, delighted] The rock is heavier! said Conrad. It is small, but it weighs more, and my big elephant weighs less!',
+    '[cheerful] He put them back in their pans. [slowly] Down went the little rock, and the elephant rode up high.',
+    '[slowly, warmly] The bigger thing is not always the heavier one.',
+  ],
+};
+// Pass OK, round one's fixes (fix writer FW). In plain terms: Katya fetches her painting in the words before she speaks to it; her dad
+// comes and stands right beside her before she pulls at the rock, as the lesson's own line says a grown-up helps lift anything heavy;
+// the painting stayed (a sheet held by one corner still flaps, so it is not said to be still), and the leaf is light, as the lesson's
+// things are always one or the other. Conrad says my elephant, so a listener with no quotation marks knows who speaks and who he is;
+// the elephant comes up in one hand and the rock takes both hands, held tight, which is what a rock the size of a fist does to a
+// four-year-old's arms. Every picture row keeps the elephant as tall as the boy's knee, since the rock outweighs only a toy that small.
+// End of pass OK (writer W).
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.
@@ -13063,6 +13141,12 @@ export const COLOR_PAGES = {
   // block, the glass and the bowl are plastic, and nothing carries a letter or a numeral.
   'full-and-empty': ['D366', 'Two big open toy boxes side by side on a classroom rug, one box full of big soft blocks right to the top and the other box empty with nothing in it, each block a plain soft cube with blank faces, as big as a child\'s hand'],
   'holds-more': ['D367', 'A tall thin plastic glass and a short wide plastic bowl side by side on a low classroom table, with a big plastic pitcher beside them, the glass, the bowl and the pitcher all empty, with nothing inside them'],
+  // Pass OK (engineer E1), the two lessons on weight: pre-K 3's whole watermelon and big beach ball side by side, about the same size, the
+  // lesson's own pair of a big heavy thing and a big light one, and pre-K 4's pan balance with both pans empty and its beam level, a big
+  // sponge and a rock beside it, since a page drawn in black lines claims no weight and an empty balance is level. The watermelon is
+  // whole and never cut, the ball a big beach ball, the rock as big as a child's fist, and nothing carries a letter or a numeral.
+  'heavy-and-light': ['D368', 'A whole round watermelon and a big beach ball side by side on a picnic blanket in a garden, the beach ball a little bigger than the watermelon'],
+  'which-is-heavier': ['D369', 'A pan balance on a low classroom table, its two pans empty and its beam level, with a big kitchen sponge and a rock as big as a child\'s fist beside it on the table'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

@@ -69,7 +69,8 @@ const KINDS = ['icon', 'pic', 'face', 'faces', 'item', 'swatch', 'art', 'shape',
   'sticks',   // since pass OF (engineer E1): Make a shape's and Build a shape's sticks, loops of yarn and ring of play dough
   'where',   // since pass OH (engineer E1): In, on and under's, Above, below, next to and between's and First, last, in front and behind's places
   'copy',   // since pass OI (engineer E1): Copy the pattern's and Copy it again's pattern and its copy, a row of pieces over a row of pieces
-  'fill', 'hold'];   // since pass OJ (engineer E1): Full and empty's containers full, empty and not full yet, and Which holds more?'s containers and pours
+  'fill', 'hold',   // since pass OJ (engineer E1): Full and empty's containers full, empty and not full yet, and Which holds more?'s containers and pours
+  'weigh'];   // since pass OK (engineer E1): Heavy and light's and Which is heavier?'s things alone, two things side by side, a balance and three balances
 // The diagrams, charts, maps and number lines (pass NF, EARMARKS A98; until then left out by name): read as a group of their own, as a
 // drawing is read, except that a diagram's guides are hidden for the shot (GUIDED, below).
 const DIAGRAM_KINDS = ['numberline', 'openline', 'sets', 'pans', 'joined', 'measure', 'tally', 'bargraph', 'picto', 'daynight', 'flow', 'sign', 'flag', 'map', 'compass', 'growthbars', 'loop', 'twoway', 'stack', 'bar', 'plot', 'groups', 'tri', 'para', 'percentgrid', 'angles', 'cell', 'alleles', 'periodic', 'beaker', 'lightray'];
@@ -175,7 +176,7 @@ for (const c of L.COURSES) for (const m of c.modules) for (const g of [...new Se
 // More Info's boxes (pass NF, EARMARKS A98): every drawing a choice draws there (the kinds a tile draws, writing aside), at the first choice
 // question at seeds 1 to 80 whose sheet draws it in a box, a wrong choice with a reason of its own or the answer under why it fits
 // (choiceInsight, as the sheet reads it after the right answer is checked). A choice of a kind no list names fails here until it is placed.
-const BOX_KINDS = ['icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'shares', 'dots', 'look', 'bar', 'tower', 'tens', 'array', 'clock', 'digital', 'parts', 'fingers', 'things', 'sticks', 'where', 'row', 'fill', 'hold'];   // sticks since pass OF, where since pass OH, row since pass OI (a row of pieces offered), fill and hold since pass OJ (a container offered)
+const BOX_KINDS = ['icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'shares', 'dots', 'look', 'bar', 'tower', 'tens', 'array', 'clock', 'digital', 'parts', 'fingers', 'things', 'sticks', 'where', 'row', 'fill', 'hold', 'weigh', 'scale'];   // sticks since pass OF, where since pass OH, row since pass OI (a row of pieces offered), fill and hold since pass OJ (a container offered), weigh and scale since pass OK (a thing or a balance offered)
 const BOX_WRITING = ['print'];
 const boxPlanned = new Map(); const boxAsks = new Map(); const boxUnplaced = new Set();
 for (const c of L.COURSES) for (const m of c.modules) for (const g of [...new Set(m.generators || [])]) for (let s = 1; s <= 80; s++) {

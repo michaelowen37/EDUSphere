@@ -10771,7 +10771,8 @@ function PREK_MODULES() { return [
         // The tells kind: a sentence that says what the graph tells, more and the same.
         { say: 'What does the graph tell us about the dog and the fish? More friends like the dog best than the fish, since the dog row is longer, with three pictures. What does the graph tell us about the fish and the pig? The same number of friends like the fish and the pig best.', show: { kind: 'graph', show: 'fish2.pig2.dog3' } },
         // The join kind: Zeke's class graph again, and a new friend's picture put in, the graph that shows it on top.
-        { say: 'Back to Zeke\'s class. A new friend likes the pig best. Which graph shows the new picture put in? The graph with four dog pictures, two pig pictures and three bird pictures! The pig row gets one more picture, and the other graph puts it in the dog row.', show: { kind: 'pair', stack: true, a: { kind: 'graph', show: 'dog4.pig2.bird3' }, b: { kind: 'graph', show: 'dog5.pig1.bird3' } } },
+        { say: 'Back to Zeke\'s class graph, with its dog row, pig row and bird row. When a new friend tells, one more picture goes in the row of the animal that friend likes best.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
+        { say: 'A new friend likes the pig best. Which graph shows the new picture put in? The graph with four dog pictures, two pig pictures and three bird pictures!', show: { kind: 'pair', stack: true, a: { kind: 'graph', show: 'dog4.pig2.bird3' }, b: { kind: 'graph', show: 'dog5.pig1.bird3' } } },
         { say: 'Now you try. Ask a grown-up and a friend which animal they like best, and tell your grown-up what you find out.', show: null },
         { say: 'One picture for each friend. In Zeke\'s class graph, the dog row is the longest, so the most friends like the dog best. The pig row is the shortest, with the fewest, and the bird row has three.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
       ],

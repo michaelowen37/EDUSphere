@@ -61968,13 +61968,14 @@ export function moduleStory(learnerName, events, moduleId, now = new Date().toIS
     const waiting = MODULES.filter((m) => enabled.includes(m.courseId) && status.get(m.id) === 'locked' && gatingPrerequisites(m.id, enabled).includes(moduleId));
     // In a lesson that holds every kind (pass OL's Fable read, its M1) the mark names the kind rule too, so the story never says a round
     // of 4 out of 5 passes after telling of one that did not.
-    const mark = `${rules.toMaster} out of ${rules.questions}${kindsHeld(moduleId) ? ', with every kind of question answered right on the first try at least once,' : ''}`;
+    const mark = `${rules.toMaster} out of ${rules.questions}`;
+    const markSaid = kindsHeld(moduleId) ? `${mark}, with every kind of question answered right on the first try at least once,` : mark;
     // One lesson waiting is "the lesson picture graphs" (pass NQ, F4, after round three's code read): a lowercased plural title read with
     // its singular verb as a slip ("Until 4 out of 5 is reached, picture graphs stays locked"). Since pass NR its course follows when
     // another assigned lesson has its title: "the lesson Spanish and Mexican Texas from seventh grade history stays locked" (sharesTitle).
-    parts.push(waiting.length === 1 ? `Until ${mark} is reached, the lesson ${lessonInSentence(waiting[0].id, moduleId, enabled)} stays locked, and every new practice round brings a fresh set of questions.`
-      : waiting.length ? `Until ${mark} is reached, the ${waiting.length} modules that need this one stay locked, and every new practice round brings a fresh set of questions.`
-      : `A round of ${mark} passes this one, and every new practice round brings a fresh set of questions.`);
+    parts.push(waiting.length === 1 ? `Until ${markSaid} is reached, the lesson ${lessonInSentence(waiting[0].id, moduleId, enabled)} stays locked, and every new practice round brings a fresh set of questions.`
+      : waiting.length ? `Until ${markSaid} is reached, the ${waiting.length} modules that need this one stay locked, and every new practice round brings a fresh set of questions.`
+      : `A round of ${markSaid} passes this one, and every new practice round brings a fresh set of questions.`);
   }
   if (conf.score !== null) parts.push(`${name}'s confidence score in ${ownName(backId)} currently stands at ${conf.score} out of 5.`);
   if (p && refresherIds(events).includes(moduleId)) parts.push('A question from this module was missed in the last checkpoint, so a quick refresher round is suggested before moving on. The pass and the star are kept either way.');
@@ -62572,7 +62573,7 @@ export function buildReport(learnerName, events) {
     // the code at it). Until pass NQ they said what a pass was before Mastery v2, when one pass of 4 of 5 earned the star, and that
     // memory checks come from mastered modules, where they come from modules passed.
     definitions: [
-      `Mastered: the star, earned with passes on two different days. A pass is one practice set with at least its pass mark (${CONFIG.MASTERY_MIN_CORRECT} or more of ${CONFIG.CORE_QUESTIONS_PER_ATTEMPT} through grade 5, 7 of 8 in grades 6 to 8, 8 of 10 from grade 9, and at least the same share of a longer or shorter set), or a piece of writing the educator marks as meeting the bar. In Which holds more?, a trial since December 17, 2026, a set also needs every kind of question it asked answered right on the first try at least once. A placement or a quick check counts a module as passed but gives it no pass day. A module the educator moved past can also earn its star with a fresh-try practice review of ${LIGHT_REVIEW_CLEAR} or more of ${LIGHT_REVIEW_QUESTIONS} right. A pass made before ${niceDate(MASTERY_V2_FROM)}, when passes on two days began, earned the star on its own.`,
+      `Mastered: the star, earned with passes on two different days. A pass is one practice set with at least its pass mark (${CONFIG.MASTERY_MIN_CORRECT} or more of ${CONFIG.CORE_QUESTIONS_PER_ATTEMPT} through grade 5, 7 of 8 in grades 6 to 8, 8 of 10 from grade 9, and at least the same share of a longer or shorter set), or a piece of writing the educator marks as meeting the bar. A placement or a quick check counts a module as passed but gives it no pass day. A module the educator moved past can also earn its star with a fresh-try practice review of ${LIGHT_REVIEW_CLEAR} or more of ${LIGHT_REVIEW_QUESTIONS} right. A pass made before ${niceDate(MASTERY_V2_FROM)}, when passes on two days began, earned the star on its own. In Which holds more?, a trial since December 17, 2026, a set also needs every kind of question it asked answered right on the first try at least once.`,
       'Accuracy: correct core answers divided by all core questions answered, across every attempt.',
       'Retention: review questions come from modules passed earlier. They never affect mastery; they measure whether learning stuck.',
       'Attempts: completed practice sets. Only events after the most recent reset are counted.',

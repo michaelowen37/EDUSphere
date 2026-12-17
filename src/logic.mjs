@@ -42772,12 +42772,29 @@ function om2Make3(rng) { const [x, y] = shuffle(rng, OM2_THINGS3).slice(0, 2); l
   const r = other.findIndex(([t, n], i) => n !== told[i][1]); const [t, m] = other[r];
   return { type: 'choice', story: `Listen. ${om2Cap(om2Like(told[0][1], told[0][0]))}, and ${om2Like(told[1][1], told[1][0])}.`, prompt: 'Which graph shows that?', choices: shuffle(rng, [ans, off]), answer: ans, aboutWords: om2Key(told),
     explain: `${om2Cap(om2Said(ans))}. It has one picture for each friend, in the row of the animal that friend likes best.`, visual: null, explainVisual: null,
-    whyNot: { [off]: { name: om2Cap(om2Said(off)), why: `has ${om2Pics(m, t)}, but ${om2Like(told[r][1], t)}.` } }, alsoRight: [] }; }
-// Pre-K 4's graphs: three of the four animals in any order. OM2_TRIPLES holds every three counts from one to six, ten or fewer in all, in
-// every order; OM2_DISTINCT those whose three counts all differ, so a graph has one longest and one shortest row.
-const OM2_TRIPLES = (() => { const out = []; for (let a = 1; a <= 6; a += 1) for (let b = 1; b <= 6; b += 1) for (let c = 1; c <= 6; c += 1) if (a + b + c <= 10) out.push([a, b, c]); return out; })();
+    // The reason, said with the tile's name, stays within a spoken line's eighteen words: how many pictures too many or too few one row has.
+    whyNot: { [off]: { name: om2Cap(om2Said(off)), why: `has ${om2Pics(Math.abs(m - told[r][1]), t)} too ${m > told[r][1] ? 'many' : 'few'}.` } }, alsoRight: [] }; }
+// Pre-K 4's graphs: three of the four animals, their rows always in the table's order (dog, pig, fish, bird), as a class's graph keeps
+// its rows, so a graph is told by its counts alone and the banks stay small enough to read whole. OM2_TRIPLES holds every three counts
+// from one to five, nine or fewer in all, in every order; OM2_DISTINCT those whose three counts all differ, so a graph has one longest and
+// one shortest row.
+const OM2_TRIPLES = (() => { const out = []; for (let a = 1; a <= 5; a += 1) for (let b = 1; b <= 5; b += 1) for (let c = 1; c <= 5; c += 1) if (a + b + c <= 9) out.push([a, b, c]); return out; })();
 const OM2_DISTINCT = OM2_TRIPLES.filter(([a, b, c]) => a !== b && b !== c && a !== c);
-const om2Three4 = (rng, counts) => shuffle(rng, OM2_THINGS4).slice(0, 3).map((t, i) => [t, counts[i]]);
+const OM2_SETS4 = OM2_THINGS4.map((t) => OM2_THINGS4.filter((u) => u !== t));
+const om2Three4 = (rng, counts) => pick(rng, OM2_SETS4).map((t, i) => [t, counts[i]]);
+// A graph and two of its rows, the first named (A) and the second (B), chosen together from every graph and pair whose counts fit, so each
+// fits as often as another and the row named first is any of the three.
+const om2Pair4 = (rng, fit) => { const all = []; for (const c of OM2_TRIPLES) for (let i = 0; i < 3; i += 1) for (let j = 0; j < 3; j += 1) if (i !== j && fit(c[i], c[j])) all.push([c, i, j]);
+  const [c, i, j] = pick(rng, all); const rows = om2Three4(rng, c); return { rows, A: rows[i][0], nA: rows[i][1], B: rows[j][0], nB: rows[j][1] }; };
+// Two rows of a graph already chosen whose counts fit, the first named (A) and the second (B), each fitting pair as often as another, so a
+// graph asked about is asked each way as often, and the graph alone does not tell the answer.
+const om2PairIn = (rng, rows, fit) => { const ps = []; for (let i = 0; i < 3; i += 1) for (let j = 0; j < 3; j += 1) if (i !== j && fit(rows[i][1], rows[j][1])) ps.push([i, j]);
+  const [i, j] = pick(rng, ps); return { A: rows[i][0], nA: rows[i][1], B: rows[j][0], nB: rows[j][1] }; };
+// The counts with a pair one apart and a pair two apart (one, two and three, or two, four and one), for how many more; those with exactly
+// two counts the same, for the same number; and those not all the same, for more.
+const OM2_ONE_TWO = OM2_TRIPLES.filter((c) => [1, 2].every((d) => c.some((a) => c.some((b) => a - b === d))));
+const OM2_ONE_PAIR = OM2_TRIPLES.filter(([a, b, c]) => new Set([a, b, c]).size === 2);
+const OM2_NOT_ALL = OM2_TRIPLES.filter(([a, b, c]) => new Set([a, b, c]).size > 1);
 // Which row has the most? Which row has the fewest? (pre-K 4) Three rows of different lengths; the tiles are the three animals, in any
 // order, most and fewest each half the time.
 function om2Most4(rng) { const rows = om2Three4(rng, pick(rng, OM2_DISTINCT)); const most = rng() < 0.5; const sorted = [...rows].sort((p, q) => p[1] - q[1]); const [ans, n] = most ? sorted[2] : sorted[0];
@@ -42786,46 +42803,52 @@ function om2Most4(rng) { const rows = om2Three4(rng, pick(rng, OM2_DISTINCT)); c
     explain: `The ${ans}. The ${ans} row is the ${end}, with ${om2Pics(n, ans)}, so the ${word} friends like the ${ans} best.`, visual: { kind: 'graph', show: om2Token(rows) }, explainVisual: null,
     whyNot: Object.fromEntries(rows.filter(([t]) => t !== ans).map(([t, m]) => [`icon:${t}`, { name: `The ${t}`, why: `row has ${om2Pics(m, t)}, and another row is ${most ? 'longer' : 'shorter'}.` }])), alsoRight: [] }; }
 // How many friends like the bird best? How many more friends like the dog best than the pig? (pre-K 4) Three rows; half the time a row's
-// count, its number and two others from one to six offered in counting order, and half the time how many more one row has than another,
-// one more or two more, each half the time, the two numbers offered.
+// count, in a graph whose three counts differ, the three counts offered in counting order, so the child must find the row asked; and half
+// the time how many more one row has than another, in a graph with rows one apart and rows two apart, one more or two more each half the
+// time, the two numbers offered, so the graph alone tells neither.
 function om2Count4(rng) {
-  if (rng() < 0.5) { const rows = om2Three4(rng, pick(rng, OM2_TRIPLES)); const [t, n] = pick(rng, rows); const choices = om2Numbers(rng, n, 6);
+  if (rng() < 0.5) { const rows = om2Three4(rng, pick(rng, OM2_DISTINCT)); const [t, n] = pick(rng, rows); const choices = rows.map((r) => r[1]).sort((p, q) => p - q).map(String);
     return { type: 'choice', story: null, prompt: `How many friends like the ${t} best?`, choices, answer: String(n), aboutWords: om2Key(rows),
       explain: `${om2Cap(OM2_NUM[n])}. Count the ${t} pictures in their row: ${om2Counting(n)}.`, visual: { kind: 'graph', show: om2Token(rows) }, explainVisual: null,
       whyNot: Object.fromEntries(choices.filter((c) => c !== String(n)).map((c) => [c, { name: om2Cap(OM2_NUM[Number(c)]), why: om2CountWhy(Number(c), n, t) }])), alsoRight: [] }; }
-  const d = rng() < 0.5 ? 1 : 2; const fits = OM2_TRIPLES.filter(([a, b]) => a - b === d); const rows = om2Three4(rng, pick(rng, fits)); const [[A, nA], [B, nB]] = rows;
-  const e = 3 - d; const shown = shuffle(rng, rows);
+  const rows = om2Three4(rng, pick(rng, OM2_ONE_TWO)); const d = rng() < 0.5 ? 1 : 2; const { A, nA, B, nB } = om2PairIn(rng, rows, (a, b) => a - b === d);
+  const e = 3 - d; const shown = rows;
   return { type: 'choice', story: null, prompt: `How many more friends like the ${A} best than the ${B}?`, choices: ['1', '2'], answer: String(d), aboutWords: om2Key(rows),
     explain: `${om2Cap(OM2_NUM[d])}. ${om2Cap(OM2_NUM[nA])} is ${OM2_NUM[d]} more than ${OM2_NUM[nB]}, so ${OM2_NUM[d]} more friend${d === 1 ? ' likes' : 's like'} the ${A} best.`, visual: { kind: 'graph', show: om2Token(shown) }, explainVisual: null,
-    whyNot: { [String(e)]: { name: om2Cap(OM2_NUM[e]), why: `more than ${OM2_NUM[nB]} is ${OM2_NUM[nB + e]}, and the ${A} row has ${om2Pics(nA, A)}.` } }, alsoRight: [] }; }
+    // The reason names the tapped number and the two rows, never a row's count, which could be the answer's own word.
+    whyNot: { [String(e)]: { name: om2Cap(OM2_NUM[e]), why: e > d ? `is too many. The ${A} row is not ${OM2_NUM[e]} pictures longer than the ${B} row.` : `is too few. The ${A} row is more than ${OM2_NUM[e]} picture longer than the ${B} row.` } }, alsoRight: [] }; }
 // Do more friends like the dog best than the pig? Do the same number of friends like the dog and the pig best? (pre-K 4) Three rows, each
 // way half the time and each answer half the time: a Yes to more has the row asked first longer and a No shorter; a Yes to the same has
-// two rows just as long and a No two that differ, either one longer.
+// two rows just as long and a No two that differ, either one longer. The graph is chosen before the answer (for the same, a graph with
+// exactly two rows just as long), so a graph is asked Yes as often as No and the graph alone does not tell the answer.
 function om2YesNo4(rng) { const same = rng() < 0.5; const yes = rng() < 0.5;
-  const fits = OM2_TRIPLES.filter(([a, b]) => (same ? (a === b) === yes : yes ? a > b : a < b)); const rows = om2Three4(rng, pick(rng, fits)); const [[A, nA], [B, nB]] = rows;
-  const shown = shuffle(rng, rows); const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+  const rows = om2Three4(rng, pick(rng, same ? OM2_ONE_PAIR : OM2_NOT_ALL)); const { A, nA, B, nB } = om2PairIn(rng, rows, (a, b) => (same ? (a === b) === yes : yes ? a > b : a < b));
+  const shown = rows; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
   const prompt = same ? `Do the same number of friends like the ${A} and the ${B} best?` : `Do more friends like the ${A} best than the ${B}?`;
   const explain = same ? (yes ? `Yes. The ${A} row and the ${B} row are just as long, with ${OM2_NUM[nA]} pictures each.` : `No. The ${A} row has ${om2Pics(nA, A)}, and the ${B} row has ${om2Pics(nB, B)}.`)
     : (yes ? `Yes. The ${A} row is longer, with ${om2Pics(nA, A)}, so more friends like the ${A} best.` : `No. The ${A} row is shorter, with ${om2Pics(nA, A)}, so fewer friends like the ${A} best.`);
-  const why = same ? (yes ? `would mean the ${A} row and the ${B} row are not just as long, but they are.` : `would mean the ${A} row and the ${B} row are just as long, but they are not.`)
+  // A reason to a same question says the same, its question's own word, as every yes or no reason names a word of its question, and
+  // stays within a spoken line's eighteen words.
+  const why = same ? (yes ? `would mean the ${A} row and the ${B} row are not the same, but they are.` : `would mean the ${A} row and the ${B} row are the same, but they are not.`)
     : (yes ? `would mean the ${A} row is not longer than the ${B} row, but it is longer.` : `would mean more friends like the ${A} best, but the ${A} row is shorter.`);
   return { type: 'choice', story: null, prompt, choices: yesNo(rng), answer, aboutWords: om2Key(rows), explain, visual: { kind: 'graph', show: om2Token(shown) }, explainVisual: null,
     whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] }; }
 // A new friend likes the pig best. Which graph shows the new picture put in? (pre-K 4) The graph before is drawn above; the tiles are the
 // graph with one more picture in the row of the animal told and the graph with one more in another row, the two rows chosen first and then
 // which one is told, so each tile is the answer as often as the other.
-function om2Join4(rng) { const fits = OM2_TRIPLES.filter((c) => c.every((n) => n <= 5) && c[0] + c[1] + c[2] <= 9); const rows = om2Three4(rng, pick(rng, fits));
+function om2Join4(rng) { const rows = om2Three4(rng, pick(rng, OM2_TRIPLES));
   const [i, j] = shuffle(rng, [0, 1, 2]).slice(0, 2); const grow = (k) => rows.map(([t, n], h) => [t, h === k ? n + 1 : n]); const T = rows[i][0]; const U = rows[j][0];
   const ans = `graph:${om2Token(grow(i))}`; const off = `graph:${om2Token(grow(j))}`;
   return { type: 'choice', story: `A new friend likes the ${T} best.`, prompt: 'Which graph shows the new picture put in?', choices: shuffle(rng, [ans, off]), answer: ans, aboutWords: om2Key(rows),
     explain: `${om2Cap(om2Said(ans))}. The new friend likes the ${T} best, so the ${T} row gets one more picture.`, visual: { kind: 'graph', show: om2Token(rows) }, explainVisual: null,
-    whyNot: { [off]: { name: om2Cap(om2Said(off)), why: `puts the new picture in the ${U} row, and the new friend does not like the ${U} best.` } }, alsoRight: [] }; }
+    // The reason, said with the tile's name (thirteen words), stays within a spoken line's eighteen: the row the tile puts the picture in.
+    whyNot: { [off]: { name: om2Cap(om2Said(off)), why: `adds a ${U} picture.` } }, alsoRight: [] }; }
 // What does the graph tell us about the dog and the pig? (pre-K 4) Three rows; two named, the first longer, shorter or just as long, each a
 // third of the time; the three sentences offered are heard, not read (heardChoices), so no sentence's length on the screen tells it.
-function om2Tells4(rng) { const rel = pick(rng, ['more', 'less', 'same']); const fits = OM2_TRIPLES.filter(([a, b]) => (rel === 'more' ? a > b : rel === 'less' ? a < b : a === b));
-  const rows = om2Three4(rng, pick(rng, fits)); const [[A, nA], [B, nB]] = rows; const shown = shuffle(rng, rows);
+function om2Tells4(rng) { const rel = pick(rng, ['more', 'less', 'same']);
+  const { rows, A, nA, B, nB } = om2Pair4(rng, (a, b) => (rel === 'more' ? a > b : rel === 'less' ? a < b : a === b)); const shown = rows;
   const S = { more: `More friends like the ${A} best than the ${B}.`, less: `More friends like the ${B} best than the ${A}.`, same: `The same number of friends like the ${A} and the ${B} best.` };
-  const NEEDS = { more: `would need the ${A} row to be longer than the ${B} row, and it is not.`, less: `would need the ${B} row to be longer than the ${A} row, and it is not.`, same: `would need the ${A} row and the ${B} row to be just as long, and they are not.` };
+  const NEEDS = { more: `would need the ${A} row to be longer than the ${B} row, and it is not.`, less: `would need the ${B} row to be longer than the ${A} row, and it is not.`, same: 'would need the two rows to be just as long, and they are not.' };
   const answer = S[rel];
   return { type: 'choice', story: null, prompt: `What does the graph tell us about the ${A} and the ${B}?`, choices: shuffle(rng, [S.more, S.less, S.same]), answer, heardChoices: true, aboutWords: om2Key(rows),
     explain: `${answer} The ${A} row has ${om2Pics(nA, A)}, and the ${B} row has ${om2Pics(nB, B)}.`, visual: { kind: 'graph', show: om2Token(shown) }, explainVisual: null,

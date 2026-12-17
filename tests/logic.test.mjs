@@ -2857,6 +2857,63 @@ const om1tYesNo4 = (q) => { if (q.story) return null; const o = /^Is ([a-z ]+) (
   if (o) { const x = om1tKey(OM1T_SAY, o[1]); const y = om1tKey(OM1T_SAY, o[3]); const d = om1tDrawn(q, 2); if (!x || !y || x === y || !d || d[0] !== x || d[1] !== y) return null; const off = om1tOff(4, x, y); return (o[2] === 'before' ? off > 0 : off < 0) ? 'Yes' : 'No'; }
   if (p) { const t = om1tKey(OM1T_DO, p[1]); const d = om1tDrawn(q, 1); if (!t || !d || d[0] !== t || !OM1T_EDGE[OM1T_PART[t]]) return null; return OM1T_PART[t] === p[2] ? 'Yes' : 'No'; }
   return null; };
+// Our class graph and Reading a picture graph (pass OM, engineer E2), read again by this test: PREK_DERIVE's ten entries and om2tLesson's
+// parts read every question, reason and lesson line by this test's own tables, never the code's, so the code's OM2_THINGS3, OM2_THINGS4,
+// om2Rows and om2Said are only compared with them. In plain terms: OM2T_ANIMALS is each age's animals, copied by hand from the lessons'
+// design (a dog, a pig and a fish at pre-K 3, and a bird as well at pre-K 4); OM2T_NUM the number words by value; a graph is its rows, top
+// row first, each an animal and its count (dog3.pig2 is three dog pictures over two pig pictures), read from a question's picture or from
+// a tile (graph:dog3.pig2) by om2tRows, this test's own parser. Each derivation gives null for a question it cannot read, or whose
+// picture or tiles are not the ones its words name.
+const OM2T_ANIMALS = { 3: ['dog', 'pig', 'fish'], 4: ['dog', 'pig', 'fish', 'bird'] };
+const OM2T_ALL = ['dog', 'pig', 'fish', 'bird'];
+const OM2T_NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const om2tRows = (tok) => { const parts = String(tok == null ? '' : tok).split('.'); const rows = [];
+  for (const p of parts) { const m = /^(dog|pig|fish|bird)([1-6])$/.exec(p); if (!m) return null; rows.push([m[1], Number(m[2])]); }
+  return rows.length >= 1 && rows.length <= 4 && new Set(rows.map((r) => r[0])).size === rows.length ? rows : null; };
+const om2tTok = (rows) => rows.map(([t, n]) => `${t}${n}`).join('.');
+const om2tTile = (c) => { const m = /^graph:(.+)$/.exec(String(c)); return m ? om2tRows(m[1]) : null; };
+const om2tIcon = (c) => { const m = /^icon:(dog|pig|fish|bird)$/.exec(String(c)); return m ? m[1] : null; };
+const om2tShown = (q) => (q.visual && q.visual.kind === 'graph' ? om2tRows(q.visual.show) : null);
+const om2tN = (rows, t) => { const r = (rows || []).find((x) => x[0] === t); return r ? r[1] : null; };
+const om2tWord = (w) => OM2T_NUM.indexOf(String(w || '').toLowerCase());
+// A graph said in words, as a tile is said: the graph with three dog pictures and two pig pictures.
+const om2tSaid = (rows) => { const ps = rows.map(([t, n]) => `${OM2T_NUM[n]} ${t} picture${n === 1 ? '' : 's'}`); return `the graph with ${ps.length > 2 ? `${ps.slice(0, -1).join(', ')} and ${ps[ps.length - 1]}` : ps.join(' and ')}`; };
+// The tiles of a question that are the animals of its graph's rows, each once, or null.
+const om2tIcons = (q, rows) => { const ts = q.choices.map(om2tIcon); return ts.every(Boolean) && new Set(ts).size === ts.length && rows && ts.length === rows.length && ts.every((t) => om2tN(rows, t) !== null) ? ts : null; };
+// Which row has more, which animal do more friends like best (pre-K 3): two rows of different lengths, the longer row's animal.
+const om2tMore3 = (q) => { const rows = om2tShown(q); if (!rows || rows.length !== 2 || q.story || !['Which row has more?', 'Which animal do more friends like best?'].includes(q.prompt)) return null;
+  const ts = om2tIcons(q, rows); if (!ts || rows[0][1] === rows[1][1]) return null; return `icon:${rows[0][1] > rows[1][1] ? rows[0][0] : rows[1][0]}`; };
+// How many friends like the dog best (a row's count, offered), and how many more like one than another (the difference, more than none).
+const om2tCount = (age) => (q) => { const rows = om2tShown(q); if (!rows || rows.length !== (age === 3 ? 2 : 3) || q.story) return null;
+  const a = /^How many friends like the ([a-z]+) best\?$/.exec(q.prompt); const b = /^How many more friends like the ([a-z]+) best than the ([a-z]+)\?$/.exec(q.prompt);
+  let n = null; if (a) n = om2tN(rows, a[1]); else if (b && age === 4) { const x = om2tN(rows, b[1]); const y = om2tN(rows, b[2]); n = x !== null && y !== null && x > y ? x - y : null; }
+  return n !== null && q.choices.includes(String(n)) ? String(n) : null; };
+// Yes or no: is the dog row longer than the pig row, do more friends like the dog best than the pig, and (pre-K 4) do the same number of
+// friends like the dog and the pig best.
+const om2tYesNo = (age) => (q) => { const rows = om2tShown(q); if (!rows || rows.length !== (age === 3 ? 2 : 3) || q.story || JSON.stringify([...q.choices].sort()) !== '["No","Yes"]') return null;
+  const l = age === 3 ? /^Is the ([a-z]+) row longer than the ([a-z]+) row\?$/.exec(q.prompt) : null; const m = /^Do more friends like the ([a-z]+) best than the ([a-z]+)\?$/.exec(q.prompt); const s = age === 4 ? /^Do the same number of friends like the ([a-z]+) and the ([a-z]+) best\?$/.exec(q.prompt) : null;
+  const w = l || m || s; if (!w || w[1] === w[2]) return null; const x = om2tN(rows, w[1]); const y = om2tN(rows, w[2]); if (x === null || y === null) return null;
+  return (s ? x === y : x > y) ? 'Yes' : 'No'; };
+// A new friend likes the fish best: which row does the new picture go in (pre-K 3), the fish, a row of the graph.
+const om2tPut3 = (q) => { const st = /^A new friend likes the ([a-z]+) best\.$/.exec(q.story || ''); const rows = om2tShown(q); if (!st || !rows || rows.length !== 2 || q.prompt !== 'Which row does the new picture go in?') return null;
+  const ts = om2tIcons(q, rows); return ts && ts.includes(st[1]) ? `icon:${st[1]}` : null; };
+// Listen, two friends like the fish best and one the dog: which graph shows that (pre-K 3), the tile whose rows are the ones told, in order.
+const om2tMake3 = (q) => { const st = /^Listen\. ([A-Z][a-z]+) friends? likes? the ([a-z]+) best, and ([a-z]+) friends? likes? the ([a-z]+) best\.$/.exec(q.story || ''); if (!st || q.visual || q.prompt !== 'Which graph shows that?') return null;
+  const want = om2tTok([[st[2], om2tWord(st[1])], [st[4], om2tWord(st[3])]]); const ts = q.choices.map(om2tTile); if (!ts.every(Boolean)) return null;
+  const hit = q.choices.filter((c, i) => om2tTok(ts[i]) === want); return hit.length === 1 ? hit[0] : null; };
+// Which row has the most, the fewest (pre-K 4): three rows, the one longest or shortest row's animal.
+const om2tMost4 = (q) => { const rows = om2tShown(q); const m = /^Which row has the (most|fewest)\?$/.exec(q.prompt); if (!rows || rows.length !== 3 || !m || q.story) return null; const ts = om2tIcons(q, rows); if (!ts) return null;
+  const best = m[1] === 'most' ? Math.max(...rows.map((r) => r[1])) : Math.min(...rows.map((r) => r[1])); const hit = rows.filter((r) => r[1] === best); return hit.length === 1 ? `icon:${hit[0][0]}` : null; };
+// A new friend likes the pig best: which graph shows the new picture put in (pre-K 4), the tile that is the graph above with one more
+// picture in the pig row and every other row as it was.
+const om2tJoin4 = (q) => { const st = /^A new friend likes the ([a-z]+) best\.$/.exec(q.story || ''); const rows = om2tShown(q); if (!st || !rows || rows.length !== 3 || q.prompt !== 'Which graph shows the new picture put in?' || om2tN(rows, st[1]) === null) return null;
+  const want = om2tTok(rows.map(([t, n]) => [t, t === st[1] ? n + 1 : n])); const ts = q.choices.map(om2tTile); if (!ts.every(Boolean)) return null; const hit = q.choices.filter((c, i) => om2tTok(ts[i]) === want); return hit.length === 1 ? hit[0] : null; };
+// What does the graph tell us about the dog and the fish (pre-K 4): the one sentence of the three that is so by the graph, each read by
+// this test's words (more friends like the X best than the Y; the same number of friends like the X and the Y best), each about the two asked.
+const om2tSays = (sent, rows, A, B) => { const m = /^More friends like the ([a-z]+) best than the ([a-z]+)\.$/.exec(sent); const s = /^The same number of friends like the ([a-z]+) and the ([a-z]+) best\.$/.exec(sent);
+  const w = m || s; if (!w || !new Set([A, B]).has(w[1]) || !new Set([A, B]).has(w[2]) || w[1] === w[2]) return null; const x = om2tN(rows, w[1]); const y = om2tN(rows, w[2]); if (x === null || y === null) return null; return m ? x > y : x === y; };
+const om2tTells4 = (q) => { const rows = om2tShown(q); const m = /^What does the graph tell us about the ([a-z]+) and the ([a-z]+)\?$/.exec(q.prompt); if (!rows || rows.length !== 3 || !m || q.story || q.choices.length !== 3) return null;
+  const read = q.choices.map((c) => om2tSays(c, rows, m[1], m[2])); if (read.some((x) => x === null)) return null; const hit = q.choices.filter((c, i) => read[i]); return hit.length === 1 ? hit[0] : null; };
 const PREK_DERIVE = {
   // Learning words (pre-K 3): the one just like the picture shown; the one not like the two alike; whether the counted row holds the
   // number asked; the one in the group's color; and the shape the lesson says has those sides or corners.
@@ -3381,6 +3438,9 @@ const PREK_DERIVE = {
   // Pass OM (engineer E1): Now, next and later and Morning and afternoon, each worked out again by the OM1T readings above (by this test's own days).
   'p3-day-next': (q) => om1tNext(3)(q), 'p3-day-later': (q) => om1tNext(3)(q), 'p3-day-when': (q) => om1tWhen3(q), 'p3-day-yesno': (q) => om1tYesNo3(q), 'p3-day-told': (q) => om1tTold3(q),
   'p4-day-part': (q) => om1tPart4(q), 'p4-day-sky': (q) => om1tSky4(q), 'p4-day-before': (q) => om1tBefore4(q), 'p4-day-yesno': (q) => om1tYesNo4(q), 'p4-day-next': (q) => om1tNext(4)(q),
+  // Pass OM (engineer E2): Our class graph and Reading a picture graph, each worked out again by the OM2T readings above (by this test's own rows).
+  'p3-graph-more': (q) => om2tMore3(q), 'p3-graph-count': (q) => om2tCount(3)(q), 'p3-graph-yesno': (q) => om2tYesNo(3)(q), 'p3-graph-put': (q) => om2tPut3(q), 'p3-graph-make': (q) => om2tMake3(q),
+  'p4-graph-most': (q) => om2tMost4(q), 'p4-graph-count': (q) => om2tCount(4)(q), 'p4-graph-yesno': (q) => om2tYesNo(4)(q), 'p4-graph-join': (q) => om2tJoin4(q), 'p4-graph-tells': (q) => om2tTells4(q),
 };
 // The new banks' derivations read what a question shows as well as what it says (pass MY, round one's code check): a yes or no that
 // draws birdhouse under "Do dog and house make doghouse?", "Listen. Dog. Dog." over a dog and a banana, a counted word drawn as
@@ -7353,7 +7413,8 @@ const NZ_OLD_ROWS = {
   // banks, p3-place-yesno, p4-spot-yesno and p4-line-yesno, the code's count on its copy; 137 since pass OI, engineer E1's four,
   // p3-copy-yesno, p3-copy-hear, p4-copy-yesno and p4-copy-hear, the code's count on its copy; 139 since pass OJ, engineer E1's two,
   // p3-full-yesno and p4-hold-yesno, the code's count on its copy; 141 since pass OK, engineer E1's two, p3-heavy-yesno and
-  // p4-weigh-yesno, the code's count on its copy).
+  // p4-weigh-yesno, the code's count on its copy; 145 since pass OM, engineer E1's two, p3-day-yesno and p4-day-yesno, and engineer E2's
+  // two, p3-graph-yesno and p4-graph-yesno, the code's count on E2's copy).
   const thrown = [];
   const probe = (g, into) => { for (let s = 1; s <= 40; s++) { let q; try { q = L.generateQuestion(g, s); } catch (e) { into.push(`${g} at seed ${s}`); return false; } if (yesNo(q)) return true; } return false; };
   const asksYesNo = (g) => probe(g, thrown);
@@ -7411,8 +7472,8 @@ const NZ_OLD_ROWS = {
   const unwaited = judge([oldClue], {}).over.some((x) => x.startsWith('p4-clue-check '));
   const show = (ids) => ids.map((g) => (readOf.has(g) ? `${g} ${pct(readOf.get(g)[0])} on ${readOf.get(g)[1]}` : `${g} not found`)).join(', ');
   const PASS_NZ = Object.keys(NZ_OLD_ROWS);
-  ok(`no one word tells the answer in any pre-K yes or no bank (${res.length} banks found by their choices, at least the 141 the code has, none throwing, seeds 1 to 2,000: no word in every Yes question and no No question, or the other way about), and the best one-word rule is right under 80 percent of the time in each but the ${Object.keys(ONE_WORD_WAITS).length} ONE_WORD_WAITS holds, each at or under its wait and within a point of it (pass NV's five: ${show(PASS_NV)}; pass NR's six: ${show(PASS_NR)}; since pass NZ the seven that waited, EARMARKS A178: ${show(PASS_NZ)}; waiting: ${Object.keys(ONE_WORD_WAITS).length ? show(Object.keys(ONE_WORD_WAITS)) : 'none'}). Planted, each judged by the same rule: the seven banks' rows as pass NY left them, each over the bound (${nzJudge.over.join(', ')}); Play with a plan's rows as round one of pass NR read them, every Yes row saying can, caught; the five older banks' rows as pass NU left them, each caught by its own words: ${nuJudge.marked.join(', ')}; round one's two only rows in place of the roof and new idea rows, ${pct(onlyRow[2])} on ${onlyRow[3]}, and Being a good friend's cannot said on its hurt friend's Yes row too, ${pct(cannotRow[2])} on ${cannotRow[3]}, each caught by the bound alone; a wait a point under its read, one two points over it, a wait for a bank under the bound and one for a bank there is not, and a waited bank with its wait taken away, and a bank made to throw while it is probed and while it is read whole, each caught`,
-    res.length >= 141 && thrown.length === 0 && [...PASS_NR, ...PASS_NV, ...PASS_NZ].every((g) => readOf.has(g)) && clean(live) && plant && nuPlant && nzPlant && onlyPlant && cannotPlant && lowered && loosened && stalePlant && unwaited && throwPlant && dealPlant,
+  ok(`no one word tells the answer in any pre-K yes or no bank (${res.length} banks found by their choices, at least the 145 the code has, none throwing, seeds 1 to 2,000: no word in every Yes question and no No question, or the other way about), and the best one-word rule is right under 80 percent of the time in each but the ${Object.keys(ONE_WORD_WAITS).length} ONE_WORD_WAITS holds, each at or under its wait and within a point of it (pass NV's five: ${show(PASS_NV)}; pass NR's six: ${show(PASS_NR)}; since pass NZ the seven that waited, EARMARKS A178: ${show(PASS_NZ)}; waiting: ${Object.keys(ONE_WORD_WAITS).length ? show(Object.keys(ONE_WORD_WAITS)) : 'none'}). Planted, each judged by the same rule: the seven banks' rows as pass NY left them, each over the bound (${nzJudge.over.join(', ')}); Play with a plan's rows as round one of pass NR read them, every Yes row saying can, caught; the five older banks' rows as pass NU left them, each caught by its own words: ${nuJudge.marked.join(', ')}; round one's two only rows in place of the roof and new idea rows, ${pct(onlyRow[2])} on ${onlyRow[3]}, and Being a good friend's cannot said on its hurt friend's Yes row too, ${pct(cannotRow[2])} on ${cannotRow[3]}, each caught by the bound alone; a wait a point under its read, one two points over it, a wait for a bank under the bound and one for a bank there is not, and a waited bank with its wait taken away, and a bank made to throw while it is probed and while it is read whole, each caught`,
+    res.length >= 145 && thrown.length === 0 && [...PASS_NR, ...PASS_NV, ...PASS_NZ].every((g) => readOf.has(g)) && clean(live) && plant && nuPlant && nzPlant && onlyPlant && cannotPlant && lowered && loosened && stalePlant && unwaited && throwPlant && dealPlant,
     JSON.stringify({ live, thrown, nu: nuJudge.marked, nz: nzJudge.over, only: onlyJ, cannot: cannotJ, lowered, loosened, stale: staleJ, unwaited, throwPlant, dealPlant })); })(); }
 // My voice tells more, Words for people and Two steps (pass NY, EARMARKS A181: the findings of pass NX's measured lesson reads in these
 // three lessons, each read against the project before it was fixed). In plain terms: each check below holds one thing the pass fixed,
@@ -10511,7 +10572,9 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     for (const e of Object.values(q.whyNot || {})) if (!fits(q, e)) off.push(`${g}: "${q.prompt}" ${e.name} ${e.why}`); }
   const planted = !fits({ prompt: 'Are glad and happy opposites?' }, { why: 'would mean they do, but they do not.' }) && fits({ prompt: 'Is this the letter B?' }, { why: 'means it is B, but it has two round bumps.' })
     && !fits({ prompt: 'Do I say it right?' }, { why: 'would mean I got it wrong, but I did not.' });
-  ok(`a yes-or-no reason in every pre-K bank that asks yes or no names a word of its own question (pass MQ; since pass MX all ${banks.length} found by their choices; a reason naming nothing planted and caught, and one fitting only by the pronoun I)`, banks.length >= 141 && off.length === 0 && planted, [...new Set(off)].slice(0, 3).join(' | ')); })(); }
+  // Its floor is the code's count of yes or no banks (145 since pass OM, engineer E2's copy: E1's p3-day-yesno and p4-day-yesno and E2's
+  // p3-graph-yesno and p4-graph-yesno joined the 141 of pass OK).
+  ok(`a yes-or-no reason in every pre-K bank that asks yes or no names a word of its own question (pass MQ; since pass MX all ${banks.length} found by their choices; a reason naming nothing planted and caught, and one fitting only by the pronoun I)`, banks.length >= 145 && off.length === 0 && planted, [...new Set(off)].slice(0, 3).join(' | ')); })(); }
 
 // Q83 (a), Mikey: "Q83 - A (I want the correct form and don't want to make it confusing)" (pass MX, round two's alignment read: no test
 // held it). Every wrong form a pre-K "Which one says it right?" question offers, and the form a No yes or no "Do we say, X?" asks
@@ -10769,7 +10832,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
 // run that read a tenth of the questions, or skipped most banks, still passed. Each is a named floor now, so the floor guard
 // (tests/floor-guard.test.mjs) fails a lowering that no Loosened item names; a change that adds banks or questions raises them to its
 // own count.
-const PREK_DERIVE_FLOORS = { banks: 802, questions: 35580 };   // since pass OM (engineer E1; raised from 792 and 35,274): the code's own count on E1's copy, from the block run alone with its generator loop (802 banks, 35,580 questions and 48,765 mutants), the ten banks of Now, next and later and Morning and afternoon and their 306 questions; since pass OK's round one fixes (fix engineer FA; raised from 35,234): the code's own count on FA's copy, from the block run alone with its generator loop (792 banks, 35,274 questions and 48,439 mutants), 40 more, all of them Which is heavier?'s (which and more 36 to 44 each, yes or no 132 to 156), since the two presents only the balance tells joined those three banks (keyed by questionKey); since pass OK (engineer E1; raised from 782 and 34,866): the code's own count on E1's copy, from the block run alone with its generator loop (792 banks, 35,234 questions and 48,399 mutants), the ten banks of Heavy and light and Which is heavier? and their 368 questions; since pass OJ's second fix round (fix engineer FB; raised from 34,864): the code's own count on FB's copy, from its whole run (782 banks, 34,866 questions and 47,991 mutants), 2 more, both p3-full-after's, since some blocks or apples put into the empty box or basket joined the not-full-yet story (16 questions to 18, keyed by questionKey over 4,000 seeds); since pass OJ's fix round (fix engineer FA; raised from 34,686): the code's own count on FA's copy, from its whole run (782 banks, 34,864 questions and 47,987 mutants), 178 more, all of them Full and empty's and Which holds more?'s, since the twins, the questions asked the other way round and the little poured in grew those banks (questionKey); since pass OJ (engineer E1): the code's own count on engineer E1's copy, from its whole run (782 banks, 34,686 questions and 47,785 mutants), the ten banks of Full and empty and Which holds more? with their OJ1T readings, 190 questions (72 and 118, keyed by questionKey); 772 and 34,496 since pass OI's round two fixes (fix engineer FB; lowered from 34,544): the code's own count on FB's copy (772 banks, 34,496 questions and 47,525 mutants, rules-block parts 81, 86 and 87), 48 fewer questions than fix engineer FA's, all of them Copy the pattern's, since round two's Fable read (its S1) took the row with the third thing in the first's place (c, b, c, b) out of pre-K 3's ways a row is not a copy (OI1_NOT_WAYS: start and second, one time in two each), so a child who looks only at how a row starts no longer passes 69 percent of rounds: p3-copy-yesno 72 questions to 54, p3-copy-not 54 to 36 and p3-copy-hear 48 to 36, keyed by questionKey over 20,000 seeds, every other copy bank the same; 772 and 34,544 since pass OI's fix round (fix engineer FA): the code's own count on FA's copy, from its whole run (772 banks, 34,544 questions and 47,573 mutants), 72 fewer questions than engineer E1's, all of them Copy it again's say kind (216 to 144), since the Fable read's S4 and the Opus read's S1 (item 6) took AB out as the other choice of an ABB row, where AB is the row's first two pieces (duck, pig, or duck, pig, pig over duck, pig, pig, 16 percent of seeds), so the pairs are AB with AAB and AAB with ABB (keys counted per bank on both copies, every other copy bank the same); 772 and 34,616 since pass OI (engineer E1): the code's own count on engineer E1's copy, from its whole run (772 banks, 34,616 questions and 47,627 mutants), the ten banks of Copy the pattern and Copy it again with their OI1T readings; 762 and 33,288 since pass OH (engineer E1): the code's own count on engineer E1's copy, from its whole run (762 banks, 33,288 questions and 46,243 mutants), the fifteen banks of In, on and under, Above, below, next to and between, and First, last, in front and behind with their OH1T readings; 747 and 31,684 since pass OF's fix round (the lead, from the whole run on round two's copy: 747 banks, 31,684 questions and 44,215 mutants, fix engineer FA's yes or no banks grown to eighteen rows); since pass OF (engineer E1): the code's own count on engineer E1's copy, run with the floors raised in a copy so the line printed (rules-block parts 81, 86 and 87): 747 banks, 31,670 questions and 44,201 mutants, Make a shape's and Build a shape's ten banks and 79 questions; since pass OE's merge (the lead): the code's own count on the merged tree, run with the floors raised in a copy so the line printed (rules-block parts 81, 86 and 87): 737 banks, 31,591 questions and 44,110 mutants, the four engineers' forty banks (each engineer's own count added up to the same, 1,640 questions); since pass OD's round one (fix engineer FA; R1-C MUST FIX 2): the code's own count, run on FA's finished copy with the banks floor raised so the line printed (rules-block parts 81, 86 and 87): 697 banks, 29,951 questions and 42,301 mutants, the 29,925 round one's code read ran on its copy and the 26 questions FA's yes or no rows add (the merge's 29,923 had been added up from the engineers' counts, never run); since pass OD's merge (the lead): the four engineers' forty banks; since pass OD (engineer E2): the code's own count with Draw about the story's and Draw and write about a story's ten banks (657 and 29,383 before, since pass OC)
+const PREK_DERIVE_FLOORS = { banks: 812, questions: 42583 };   // since pass OM (engineer E2; raised from 802 and 35,580): the code's own count on E2's copy, from the block run alone with its generator loop (812 banks, 42,583 questions and 58,508 mutants), the ten banks of Our class graph and Reading a picture graph and their 7,001 questions (pre-K 3's 1,265 and pre-K 4's 5,736, keyed by questionKey over the loop's seeds, pre-K 4's graphs three rows of one to five in the table's order), the other banks 35,582, two over E1's floor, none of them changed here; since pass OM (engineer E1; raised from 792 and 35,274): the code's own count on E1's copy, from the block run alone with its generator loop (802 banks, 35,580 questions and 48,765 mutants), the ten banks of Now, next and later and Morning and afternoon and their 306 questions; since pass OK's round one fixes (fix engineer FA; raised from 35,234): the code's own count on FA's copy, from the block run alone with its generator loop (792 banks, 35,274 questions and 48,439 mutants), 40 more, all of them Which is heavier?'s (which and more 36 to 44 each, yes or no 132 to 156), since the two presents only the balance tells joined those three banks (keyed by questionKey); since pass OK (engineer E1; raised from 782 and 34,866): the code's own count on E1's copy, from the block run alone with its generator loop (792 banks, 35,234 questions and 48,399 mutants), the ten banks of Heavy and light and Which is heavier? and their 368 questions; since pass OJ's second fix round (fix engineer FB; raised from 34,864): the code's own count on FB's copy, from its whole run (782 banks, 34,866 questions and 47,991 mutants), 2 more, both p3-full-after's, since some blocks or apples put into the empty box or basket joined the not-full-yet story (16 questions to 18, keyed by questionKey over 4,000 seeds); since pass OJ's fix round (fix engineer FA; raised from 34,686): the code's own count on FA's copy, from its whole run (782 banks, 34,864 questions and 47,987 mutants), 178 more, all of them Full and empty's and Which holds more?'s, since the twins, the questions asked the other way round and the little poured in grew those banks (questionKey); since pass OJ (engineer E1): the code's own count on engineer E1's copy, from its whole run (782 banks, 34,686 questions and 47,785 mutants), the ten banks of Full and empty and Which holds more? with their OJ1T readings, 190 questions (72 and 118, keyed by questionKey); 772 and 34,496 since pass OI's round two fixes (fix engineer FB; lowered from 34,544): the code's own count on FB's copy (772 banks, 34,496 questions and 47,525 mutants, rules-block parts 81, 86 and 87), 48 fewer questions than fix engineer FA's, all of them Copy the pattern's, since round two's Fable read (its S1) took the row with the third thing in the first's place (c, b, c, b) out of pre-K 3's ways a row is not a copy (OI1_NOT_WAYS: start and second, one time in two each), so a child who looks only at how a row starts no longer passes 69 percent of rounds: p3-copy-yesno 72 questions to 54, p3-copy-not 54 to 36 and p3-copy-hear 48 to 36, keyed by questionKey over 20,000 seeds, every other copy bank the same; 772 and 34,544 since pass OI's fix round (fix engineer FA): the code's own count on FA's copy, from its whole run (772 banks, 34,544 questions and 47,573 mutants), 72 fewer questions than engineer E1's, all of them Copy it again's say kind (216 to 144), since the Fable read's S4 and the Opus read's S1 (item 6) took AB out as the other choice of an ABB row, where AB is the row's first two pieces (duck, pig, or duck, pig, pig over duck, pig, pig, 16 percent of seeds), so the pairs are AB with AAB and AAB with ABB (keys counted per bank on both copies, every other copy bank the same); 772 and 34,616 since pass OI (engineer E1): the code's own count on engineer E1's copy, from its whole run (772 banks, 34,616 questions and 47,627 mutants), the ten banks of Copy the pattern and Copy it again with their OI1T readings; 762 and 33,288 since pass OH (engineer E1): the code's own count on engineer E1's copy, from its whole run (762 banks, 33,288 questions and 46,243 mutants), the fifteen banks of In, on and under, Above, below, next to and between, and First, last, in front and behind with their OH1T readings; 747 and 31,684 since pass OF's fix round (the lead, from the whole run on round two's copy: 747 banks, 31,684 questions and 44,215 mutants, fix engineer FA's yes or no banks grown to eighteen rows); since pass OF (engineer E1): the code's own count on engineer E1's copy, run with the floors raised in a copy so the line printed (rules-block parts 81, 86 and 87): 747 banks, 31,670 questions and 44,201 mutants, Make a shape's and Build a shape's ten banks and 79 questions; since pass OE's merge (the lead): the code's own count on the merged tree, run with the floors raised in a copy so the line printed (rules-block parts 81, 86 and 87): 737 banks, 31,591 questions and 44,110 mutants, the four engineers' forty banks (each engineer's own count added up to the same, 1,640 questions); since pass OD's round one (fix engineer FA; R1-C MUST FIX 2): the code's own count, run on FA's finished copy with the banks floor raised so the line printed (rules-block parts 81, 86 and 87): 697 banks, 29,951 questions and 42,301 mutants, the 29,925 round one's code read ran on its copy and the 26 questions FA's yes or no rows add (the merge's 29,923 had been added up from the engineers' counts, never run); since pass OD's merge (the lead): the four engineers' forty banks; since pass OD (engineer E2): the code's own count with Draw about the story's and Draw and write about a story's ten banks (657 and 29,383 before, since pass OC)
 ok(`every pre-K bank's answer is derived again: each of its questions keyed wrong is caught (${PREK_BANKS.size} banks, ${prekQuestions} questions, ${prekMutants} mutants; floors ${PREK_DERIVE_FLOORS.banks} and ${PREK_DERIVE_FLOORS.questions}, the code's own counts)`, PREK_UNCAUGHT.size === 0 && PREK_BANKS.size >= PREK_DERIVE_FLOORS.banks && prekQuestions >= PREK_DERIVE_FLOORS.questions, [...PREK_UNCAUGHT.entries()].map(([g, m]) => `${g} (${m.length}: ${m[0]})`).join(' | '));
 // Why each wrong answer does not fit (pass MH): the pre-K 3 checks above, on a line of their own, over every choice kind the
 // two pre-K 3 courses use (70 when pass MH wrote them; the two tracing kinds have no choices).
@@ -12049,7 +12112,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
   const yesShare = (g) => { const qs = gen(g).filter(yesNo); return qs.filter((q) => q.answer === 'Yes').length / qs.length; };
   const evenNow = Object.keys(R1_ABILITY).map((g) => [g, Math.round(1000 * yesShare(g)) / 10]);
   ok(`no pre-K yes or no question asks what a child can do (${ynBanks.length} banks found by their choices, seeds 1 to 2,000, none saying can you, could you, can we, could we, are you able or able to but in words it quotes after ask, say or tell), and the six banks whose rows were reworded answer Yes 40 to 60 percent of the time alone (${evenNow.map(([g, v]) => `${g} ${v}`).join(', ')}); planted, the twelve rows as round one read them (${r1Caught} caught) and a row in each other form, caught, and four near misses passed`,
-    ynBanks.length >= 141 && abilityNow.length === 0 && r1Caught === 12 && OTHER_FORMS.every(asksAbility) && !NEAR.some(asksAbility) && evenNow.every(([, v]) => v >= 40 && v <= 60), JSON.stringify({ abilityNow, r1Caught, evenNow }));
+    ynBanks.length >= 145 && abilityNow.length === 0 && r1Caught === 12 && OTHER_FORMS.every(asksAbility) && !NEAR.some(asksAbility) && evenNow.every(([, v]) => v >= 40 && v <= 60), JSON.stringify({ abilityNow, r1Caught, evenNow }));
 
   // 2. Every question the two banks kindergarten shares with pre-K 4 asks (the good choice and the which helper questions) is said on a
   //    line, and in the paragraphs an educator reads, of each lesson that deals it (round one's lesson read, its item 10: Rules and helpers'
@@ -12200,7 +12263,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
   const pizzaPlant = plantWith('p4-plan-yesno', swapPrompt('Do friends make plans for pretend play?', 'Do friends make plans for pretend play, like a pizza shop?'), () => endsIn('p4-plan-yesno').length);
   const littleWord = gen('p3-words-yesno', 400).some((q) => q.prompt === 'Does a little word, like the, count as a word?');
   ok(`no pre-K yes or no question gives an example of its own answer at its end (${yesNoBanks10.length} banks, seeds 1 to 400); planted, the card row as round one read it and the pizza shop row, each caught in its bank, and the little word row, whose example names its subject mid-question, passed`,
-    yesNoBanks10.length >= 141 && endsNow.length === 0 && cardPlant === 1 && pizzaPlant === 1 && littleWord, JSON.stringify({ endsNow, cardPlant, pizzaPlant, littleWord }));
+    yesNoBanks10.length >= 145 && endsNow.length === 0 && cardPlant === 1 && pizzaPlant === 1 && littleWord, JSON.stringify({ endsNow, cardPlant, pizzaPlant, littleWord }));
 
   // 11. (The lead, from fix engineer FA's report, its outside item 7.) Helpers all around's question on who helps everyone follow the
   //     rules, new in the pass, is told by no other question of the lesson: no explanation or more right answers line of its banks holds
@@ -17105,9 +17168,9 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   // Every First steps lesson, so the course is finished (since pass OA with its two Self-Concept lessons, and since pass OB with Our
   // classroom jobs, Take care of our things, Keeping a friend and Remember the rules, and since pass OE with Count to thirty, Quick look
   // to six, Show it to ten and Ways to make a number, and since pass OF with Build a shape, and since pass OH with Above, below, next to and
-  // between and First, last, in front and behind, and since pass OI with Copy it again, and since pass OJ with Which holds more?, and since pass OK with Which is heavier?, and since pass OM with Morning and afternoon; a lesson the course gains joins this list, or the course reads as unfinished and
+  // between and First, last, in front and behind, and since pass OI with Copy it again, and since pass OJ with Which holds more?, and since pass OK with Which is heavier?, and since pass OM with Morning and afternoon and Reading a picture graph; a lesson the course gains joins this list, or the course reads as unfinished and
   // nothing unlocks).
-  { const done = ['colours', 'same-and-different', 'match-the-vehicles', 'match-the-things', 'match-the-water-animals', 'match-the-land-animals', 'match-the-shapes', 'match-the-solids', 'more-and-fewer-5', 'bigger-and-smaller', 'patterns', 'count-to-3', 'first-strokes', 'connect-the-dots', 'draw-the-shapes', 'taking-turns', 'big-bigger-biggest', 'helpers-all-around', 'my-space-your-space', 'i-can-not-yet', 'when-it-is-hard', 'stay-with-it', 'our-classroom-jobs', 'take-care-of-things', 'feelings-show', 'how-friends-feel', 'good-friend', 'play-together', 'play-with-a-plan', 'say-it-to-fit', 'any-size-any-turn', 'keep-a-friend', 'remember-the-rules', 'count-to-thirty', 'quick-look-six', 'show-ten', 'ways-to-make', 'build-a-shape', 'above-below-between', 'first-and-last', 'copy-a-pattern', 'holds-more', 'which-is-heavier', 'morning-and-afternoon'].map((id, i) => ({ type: 'attempt_completed', at: `u${i}`, startedAt: 'u', moduleId: id, seed: 1, core: [], review: null, coreCorrect: 5, coreTotal: 5 }));
+  { const done = ['colours', 'same-and-different', 'match-the-vehicles', 'match-the-things', 'match-the-water-animals', 'match-the-land-animals', 'match-the-shapes', 'match-the-solids', 'more-and-fewer-5', 'bigger-and-smaller', 'patterns', 'count-to-3', 'first-strokes', 'connect-the-dots', 'draw-the-shapes', 'taking-turns', 'big-bigger-biggest', 'helpers-all-around', 'my-space-your-space', 'i-can-not-yet', 'when-it-is-hard', 'stay-with-it', 'our-classroom-jobs', 'take-care-of-things', 'feelings-show', 'how-friends-feel', 'good-friend', 'play-together', 'play-with-a-plan', 'say-it-to-fit', 'any-size-any-turn', 'keep-a-friend', 'remember-the-rules', 'count-to-thirty', 'quick-look-six', 'show-ten', 'ways-to-make', 'build-a-shape', 'above-below-between', 'first-and-last', 'copy-a-pattern', 'holds-more', 'which-is-heavier', 'morning-and-afternoon', 'reading-a-picture-graph'].map((id, i) => ({ type: 'attempt_completed', at: `u${i}`, startedAt: 'u', moduleId: id, seed: 1, core: [], review: null, coreCorrect: 5, coreTotal: 5 }));
     ok('finishing a course unlocks the next course up in that subject', JSON.stringify(L.coursesToUnlock([L.makeCoursesEnabledEvent(['first-steps-pk'], 't'), ...done])) === '["counting-k"]');
     ok('nothing unlocks while a course is unfinished', L.coursesToUnlock([L.makeCoursesEnabledEvent(['first-steps-pk'], 't'), ...done.slice(0, 2)]).length === 0); }
   // The cadence: one reflection after every two different lessons worked, rotating through the pool
@@ -20675,7 +20738,7 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
   const otherPair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
   const otherPriv = await crypto.subtle.exportKey('jwk', otherPair.privateKey);
   ok('a code signed with any other key is refused', (await L.checkLicenseCode(await L.makeLicenseCode(otherPriv, { id: 'X', name: 'Y', year: '2026-27', until: '2027-07-31' }), new Date('2026-10-01'))).ok === false);
-  ok('pre-K 3, pre-K 4 and kindergarten courses are free, grade 1 and up are not', L.COURSES.filter(L.courseIsFree).length > 0 && L.COURSES.every((c) => L.courseIsFree(c) === ['PK3', 'PK4', 'K'].includes(c.grade)) && L.COURSES.filter(L.courseIsFree).reduce((n, c) => n + c.modules.length, 0) === 282)   // 282 since pass OM (engineer E1: Now, next and later and Morning and afternoon, counted by L.COURSES); 280 since pass OK (engineer E1: Heavy and light and Which is heavier?, counted by L.COURSES); 278 since pass OJ (engineer E1: Full and empty and Which holds more?, counted by L.COURSES); 276 since pass OI (engineer E1: Copy the pattern and Copy it again, counted by L.COURSES); 274 since pass OH (engineer E1: In, on and under, Above, below, next to and between, and First, last, in front and behind, counted by L.COURSES); 271 since pass OF (engineer E1: Make a shape and Build a shape, counted by L.COURSES); 269 since pass OE's merge (the lead: the eight Domain V lessons, counted by L.COURSES on the merged tree); 261 since pass OD's merge (the lead): the four engineers' eight lessons; 255 since pass OD: engineer E2's Draw about the story and Draw and write about a story; 253 since pass OC: engineer E's I like books! and Pick a book; 251 since pass OB: engineer A's Clean-up time, Classroom helpers, Our classroom jobs and Take care of our things, engineer B's Play beside, play with, My friends and Keeping a friend, and engineer R's Rules at school and Remember the rules; 242 since pass OA: engineer A's My body and my space, What I like and what I can do, My space and your space and I can, and I am learning, and engineer B's Try again, One thing at a time, When it is hard and Stay with it; 234 since pass NR's second wave, That is like me! and That reminds me!; 232 since pass NR's Words all around us and Print tells us something; 230 since pass NP's second wave, Hold a book and Which way we read; 228 since pass NP's What happens next?, Act it out, Story clues and Tell it again; 224 since pass NM's Listen to the story, Pictures and words and Questions about a story; 221 since pass NL's Almost the same and More small letters; 219 since pass NK's second wave, Small letters and End marks; 217 since pass NK's A, E and I, O and U, Any size, any turn and Rectangles; 213 since pass NI's Q, V and Y and Write your name; 211 since pass NF's Hear it in a word and Look and write; 209 since pass NE's two pre-K 4 lessons;   // 86 plus computer science (FS), economics (FV), art and music (GE), philosophy (GL), psychology (GP) and speech (GT), four modules each, plus the five kindergarten science modules of earmark E1 (pass KK) the two Counting modules of earmark E2 (pass KL) the seven Me and my community modules of earmark E3 (passes KM and KN) the seven Taking care of me modules of earmark E4 (passes KO and KP) the four Tell, show, step and repeat modules of earmark E5 (passes KQ and KR) and the five Letters tracing modules of earmark E6 (pass KS), plus the two Very First Steps feelings modules of earmark E12 (pass MD) and its One more and one fewer and Listen and Point's Words that rhyme (pass ME), plus Very First Steps' Can I play too? and First Steps' three feelings lessons of earmarks E12 and E13 (pass MN), plus First Steps' Let's play together of earmark E13 and Listen and Point's Two steps and Two ideas and First Sounds and Letters' Three steps of earmarks E12 and E13 (pass MO), plus Listen and Point's Learning words and People and events, Very First Steps' Talking with a friend, and First Sounds and Letters' More learning words and Words that go together of earmarks E12 and E13 (pass MQ), plus the nine second halves of Mikey's answer to Q70 (pass MR: four of pre-K 3's, five of pre-K 4's), plus Very First Steps' Say what you need and First Steps' Say it to fit and First Sounds and Letters' Things we do of earmarks E12 and E13 (pass MS), plus Very First Steps' A voice to fit the place, Listen and Point's My voice goes up and down and First Sounds and Letters' My voice tells more of earmarks E12 and E13 (pass MV), plus Listen and Point's Say it in a sentence and One cat, two cats and First Sounds and Letters' Longer sentences and Words that change of earmarks E12 and E13 (pass MW), plus First Sounds and Letters' She, he and they, the second half of Words that change by Mikey's Q70 at his answer to Q83, and Listen and Point's Words in a sentence and First Sounds and Letters' Count the words of earmarks E12 and E13 (pass MX), plus Listen and Point's Two words make one and First Sounds and Letters' Clap the beats of earmarks E12 and E13 (pass MY), plus Listen and Point's Cat or hat? and First Sounds and Letters' Same word or different? of earmarks E12 and E13 (pass MZ), plus Listen and Point's Sun and sock and First Sounds and Letters' Think of a word of earmarks E12 and E13 and Put the beats together, Clap the beats' second half by earmark A75 (pass NA), plus Listen and Point's Dog and frog and First Sounds and Letters' Star and spoon and Make a rhyme of earmarks E12 and E13 (pass NB), plus Listen and Point's Sounds in a word and Draw and tell and First Sounds and Letters' The very first sound, Sound by sound and Write to tell of earmarks E12 and E13 (pass NC)
+  ok('pre-K 3, pre-K 4 and kindergarten courses are free, grade 1 and up are not', L.COURSES.filter(L.courseIsFree).length > 0 && L.COURSES.every((c) => L.courseIsFree(c) === ['PK3', 'PK4', 'K'].includes(c.grade)) && L.COURSES.filter(L.courseIsFree).reduce((n, c) => n + c.modules.length, 0) === 284)   // 284 since pass OM (engineer E2: Our class graph and Reading a picture graph, counted by L.COURSES); 282 since pass OM (engineer E1: Now, next and later and Morning and afternoon, counted by L.COURSES); 280 since pass OK (engineer E1: Heavy and light and Which is heavier?, counted by L.COURSES); 278 since pass OJ (engineer E1: Full and empty and Which holds more?, counted by L.COURSES); 276 since pass OI (engineer E1: Copy the pattern and Copy it again, counted by L.COURSES); 274 since pass OH (engineer E1: In, on and under, Above, below, next to and between, and First, last, in front and behind, counted by L.COURSES); 271 since pass OF (engineer E1: Make a shape and Build a shape, counted by L.COURSES); 269 since pass OE's merge (the lead: the eight Domain V lessons, counted by L.COURSES on the merged tree); 261 since pass OD's merge (the lead): the four engineers' eight lessons; 255 since pass OD: engineer E2's Draw about the story and Draw and write about a story; 253 since pass OC: engineer E's I like books! and Pick a book; 251 since pass OB: engineer A's Clean-up time, Classroom helpers, Our classroom jobs and Take care of our things, engineer B's Play beside, play with, My friends and Keeping a friend, and engineer R's Rules at school and Remember the rules; 242 since pass OA: engineer A's My body and my space, What I like and what I can do, My space and your space and I can, and I am learning, and engineer B's Try again, One thing at a time, When it is hard and Stay with it; 234 since pass NR's second wave, That is like me! and That reminds me!; 232 since pass NR's Words all around us and Print tells us something; 230 since pass NP's second wave, Hold a book and Which way we read; 228 since pass NP's What happens next?, Act it out, Story clues and Tell it again; 224 since pass NM's Listen to the story, Pictures and words and Questions about a story; 221 since pass NL's Almost the same and More small letters; 219 since pass NK's second wave, Small letters and End marks; 217 since pass NK's A, E and I, O and U, Any size, any turn and Rectangles; 213 since pass NI's Q, V and Y and Write your name; 211 since pass NF's Hear it in a word and Look and write; 209 since pass NE's two pre-K 4 lessons;   // 86 plus computer science (FS), economics (FV), art and music (GE), philosophy (GL), psychology (GP) and speech (GT), four modules each, plus the five kindergarten science modules of earmark E1 (pass KK) the two Counting modules of earmark E2 (pass KL) the seven Me and my community modules of earmark E3 (passes KM and KN) the seven Taking care of me modules of earmark E4 (passes KO and KP) the four Tell, show, step and repeat modules of earmark E5 (passes KQ and KR) and the five Letters tracing modules of earmark E6 (pass KS), plus the two Very First Steps feelings modules of earmark E12 (pass MD) and its One more and one fewer and Listen and Point's Words that rhyme (pass ME), plus Very First Steps' Can I play too? and First Steps' three feelings lessons of earmarks E12 and E13 (pass MN), plus First Steps' Let's play together of earmark E13 and Listen and Point's Two steps and Two ideas and First Sounds and Letters' Three steps of earmarks E12 and E13 (pass MO), plus Listen and Point's Learning words and People and events, Very First Steps' Talking with a friend, and First Sounds and Letters' More learning words and Words that go together of earmarks E12 and E13 (pass MQ), plus the nine second halves of Mikey's answer to Q70 (pass MR: four of pre-K 3's, five of pre-K 4's), plus Very First Steps' Say what you need and First Steps' Say it to fit and First Sounds and Letters' Things we do of earmarks E12 and E13 (pass MS), plus Very First Steps' A voice to fit the place, Listen and Point's My voice goes up and down and First Sounds and Letters' My voice tells more of earmarks E12 and E13 (pass MV), plus Listen and Point's Say it in a sentence and One cat, two cats and First Sounds and Letters' Longer sentences and Words that change of earmarks E12 and E13 (pass MW), plus First Sounds and Letters' She, he and they, the second half of Words that change by Mikey's Q70 at his answer to Q83, and Listen and Point's Words in a sentence and First Sounds and Letters' Count the words of earmarks E12 and E13 (pass MX), plus Listen and Point's Two words make one and First Sounds and Letters' Clap the beats of earmarks E12 and E13 (pass MY), plus Listen and Point's Cat or hat? and First Sounds and Letters' Same word or different? of earmarks E12 and E13 (pass MZ), plus Listen and Point's Sun and sock and First Sounds and Letters' Think of a word of earmarks E12 and E13 and Put the beats together, Clap the beats' second half by earmark A75 (pass NA), plus Listen and Point's Dog and frog and First Sounds and Letters' Star and spoon and Make a rhyme of earmarks E12 and E13 (pass NB), plus Listen and Point's Sounds in a word and Draw and tell and First Sounds and Letters' The very first sound, Sound by sound and Write to tell of earmarks E12 and E13 (pass NC)
   const mixed = ['counting-k', 'reading-3', 'letters-k'];
   ok('without a license only the free courses open; with one, all of them do', JSON.stringify(L.openCourseIds(mixed, false)) === JSON.stringify(['counting-k', 'letters-k']) && L.openCourseIds(mixed, true).length === 3);
   ok('the app carries a public key only, marked as the development key until launch', !('d' in L.LICENSE_PUBLIC_KEY) && L.LICENSE_KEY_IS_DEVELOPMENT === true);
@@ -27112,6 +27175,463 @@ const om1tLineQ = (age) => (g, s, ans, drawn, ctx, before) => { const D = OM1T_D
         before: { ...bf, whyNot: { [bfOther]: { ...bf.whyNot[bfOther], why: bf.whyNot[bfOther].why.replace(/^comes (before|after) ([a-z ]+), not (before|after)\.$/, (m, a, p, b) => `comes ${b} ${p}, not ${a}.`) } } },
         yesno: { ...yn, explain: yn.explain.replace(' comes before ', ' comes after ') }, next: { ...nx, explain: nx.explain.replace(/right after [a-z ]+\.$/, nx.explain.includes('right after bedtime') ? 'right after waking up.' : 'right after bedtime.') } }; } });
   ok(`Morning and afternoon holds its rules (pass OM, engineer E1): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice, of the bound) ${r.info.habits.join(', ')}; the tiles offered alone ${r.info.words.join(', ')}; the question alone ${r.info.asked.join(', ')} (its plant ${r.info.askedPlant}); one word ${r.info.yesno.join(', ')}; ${r.info.nears} near misses; the skies ${r.info.sky}; the echo ${r.info.echo} (${r.info.echoPlant}); ${r.info.truths} sentences and names read true (${r.info.truthPlants} planted false ones caught${r.info.truthPlantsMissed.length ? `, missed ${r.info.truthPlantsMissed.join(' ')}` : ''}); ${r.info.ways} ways of asking modeled; ${r.info.named} things drawn and named on a line; the children ${r.info.children}; ${r.info.linePlants} line plants`,
+    r.badNow.length === 0 && r.missed.length === 0, JSON.stringify({ bad: Object.fromEntries(r.badNow.map((k) => [k, r.bad[k]])), missed: r.missed }));
+})(); }
+// Our class graph (pre-K 3) and Reading a picture graph (pre-K 4) hold their rules (pass OM, engineer E2; om2tLesson, in pass OK's
+// form). In plain terms, for each lesson, every part read by this test's own tables (OM2T_ANIMALS, OM2T_NUM, om2tRows, om2tSaid), each
+// part with a plant that must be caught:
+//   1. every question keyed for the echo rule, and every kind dealt in a round;
+//   2. the blind habits (the first button, one choice always, a yes or no's Yes share, the picture alone), in the 2,000 questions and in
+//      each group of the rounds as built; 2b and 2c the tiles offered alone and the question alone, each waived only by its own table
+//      with its reason (askedIsLesson, pictureIsLesson, tilesIsLesson);
+//   3. a yes or no never told by one word of its question;
+//   4. every answer worked out again by PREK_DERIVE, and the near misses give none;
+//   5. every wrong choice has a reason, about the tapped one, never naming the answer;
+//   6. every way each bank asks modeled on a lesson line, in the bank's words, its answer the next sentence and the one PREK_DERIVE gives
+//      over the line's own graph;
+//   7. the graphs: the code's animals are this test's, om2Rows reads every graph as this test does, every tile is said as this test says
+//      it, and OM2Graph draws one square of one size for each picture, every row from one edge and every graph OM2_COLS squares wide;
+//   8. safety: no food named or drawn, nothing on the choking list, a grown-up in the turn and the try-it paragraph, and no question about
+//      the child's own likes;
+//   9. every picture drawn and named, at every place; 9b every animal a bank draws or offers drawn and named on a line;
+//   10. the names, the painting and the coloring page; 11. the citations; 12. the lesson's place;
+//   13. the echo rule: no round of one kind tells one graph twice while another can be found, under its bounds;
+//   14. the truth judge (om2tJudge) on every explanation, reason and tile's name, with false sentences planted;
+//   15. the children who know part of the rule (the first-button child, the top-row child who taps what the graph's top row shows and
+//       says Yes when the top row is the one asked about, the always-yes child, at pre-K 3 the longer-row child who sees which row is longer
+//       but cannot count, and at pre-K 4 the longer-row child who sees which row is longer and can count but knows nothing of fewest, the
+//       same number or how many more), each measured in rounds as built under a bound near its reading, each with a plant;
+//   16. every lesson line's claims true by this test's rows and the graph it shows, and every modeled question's answer the one its
+//       line's graph gives.
+// A sentence in the judge's words (om2tNorm): small letters, each number word as its digits, the end mark gone. A graph said by its rows
+// (the graph with three dog pictures and two pig pictures) is read first and taken out, so its counts are never read as the shown
+// graph's. ctx holds the rows shown (rows), a pair of graphs on a line (pair), the graph a tile's reason is about (tile), the graph before
+// a new picture (before), the animal a new friend likes (newLikes), the counts told by a Listen story (told), the row a sentence is about
+// (subj) and the row it is compared with (vs).
+const om2tNorm = (s) => String(s).toLowerCase().replace(/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten)\b/g, (w) => String(om2tWord(w))).replace(/[.!]+$/, '').trim();
+const om2tSaidRows = (words) => { const ps = words.split(/, and |, | and /).map((p) => /^(\d+) (dog|pig|fish|bird) pictures?$/.exec(p.trim())); return ps.every(Boolean) ? ps.map((m) => [m[2], Number(m[1])]) : null; };
+const OM2T_GENERAL = [/^(?:it has )?1 picture for each friend(?:, in (?:its row|the row of the animal that friend likes best))?$/, /^every picture is the same size, and every row starts at the same side(?:, so (?:we can see which row is longer|a longer row has more pictures))?$/,
+  /^each friend (?:tells|gets 1 picture)/, /^(?:our|zeke's) class asks every friend a question$/, /^(?:here is|back to)\b/, /^now you try\b/, /^listen$/, /^let's count each row$/, /^try it with a grown-up\b/];
+const om2tSentence = (s0, ctx) => { let s = om2tNorm(s0); const out = []; let read = false; const subj0 = ctx.subj; const claim = (v) => { read = true; out.push(!!v); };
+  const R = ctx.rows || []; const n = (t) => om2tN(R, t); const others = (t) => R.filter((r) => r[0] !== t);
+  const other2 = (t) => (ctx.vs && ctx.vs !== t ? ctx.vs : R.length === 2 ? (others(t)[0] || [])[0] : null);
+  // A question names what its answer is about: its first animal the subject, a second one what it is compared with.
+  if (/\?$/.test(s)) { const two = /the (dog|pig|fish|bird)\b.*\bthe (dog|pig|fish|bird)\b/.exec(s); const one = /the (dog|pig|fish|bird)\b/.exec(s); ctx.subj = one ? one[1] : null; ctx.vs = two ? two[2] : null; return { claims: out, read: true }; }
+  // A Listen story tells the counts of a graph to find; a new friend's like is told, not claimed.
+  const told = /^(?:listen\. )?(\d+) friends? likes? the ([a-z]+) best, and (\d+) friends? likes? the ([a-z]+) best$/.exec(s);
+  if (s === 'listen') { ctx.listen = true; return { claims: out, read: true }; }
+  if ((/^listen\./.test(s) || ctx.listen) && told) { ctx.told = [[told[2], +told[1]], [told[4], +told[3]]]; ctx.listen = false; return { claims: out, read: true }; }
+  ctx.listen = false;
+  const nl = /^a new friend likes the ([a-z]+) best$/.exec(s); if (nl) { ctx.newLikes = nl[1]; return { claims: out, read: true }; }
+  // A name's like (Hattie likes the dog best, so one dog picture goes in the dog row; Zeke likes the bird best, so one of the bird pictures
+  // is his): the row that picture is in has one or more.
+  const nm = /^(?:hattie|zeke|the next friend) likes the ([a-z]+) best, so (?:1 \1 picture goes in the \1 row|1 of the \1 pictures is his)(?:, under the ([a-z]+) row)?/.exec(s);
+  if (nm) { claim(n(nm[1]) >= 1); if (nm[2]) claim(R.findIndex((r) => r[0] === nm[1]) === R.findIndex((r) => r[0] === nm[2]) + 1); s = s.slice(nm[0].length).replace(/^[,.] ?/, ''); if (!s) return { claims: out, read }; }
+  // An answer alone (the dog, yes, 2) names the subject; a graph said alone names a tile.
+  const lone = /^(?:the )?(dog|pig|fish|bird)$/.exec(s); if (lone) { ctx.subj = lone[1]; return { claims: out, read: true }; }
+  if (/^(?:yes|no|\d+)$/.test(s)) return { claims: out, read: true };
+  // A graph said by its rows: the tile a reason is about, one of the line's pair, or the graph a question's answer names; taken out.
+  s = s.replace(/\bthe graph with ((?:\d+ [a-z]+ pictures?(?:, and |, | and )?)+)/g, (m, w) => { const rows = om2tSaidRows(w); const tok = rows && om2tTok(rows);
+    const pool = [...(ctx.pair || []), ...(ctx.tile ? [ctx.tile] : []), ...(ctx.graphs || [])].map(om2tTok); claim(!!tok && pool.includes(tok)); if (rows) ctx.said = rows; return 'the graph'; }).trim();
+  if (s === 'the graph') return { claims: out, read };
+  if (OM2T_GENERAL.some((re) => re.test(s))) return { claims: out, read: true };
+  // The subject: a sentence that starts with a row or it.
+  const lead = /^(?:so )?(?:the )?(dog|pig|fish|bird) row\b/.exec(s); if (lead) ctx.subj = lead[1];
+  const T = (x) => (x === 'it' ? ctx.subj : x);
+  const all = (re, f) => { for (const m of s.matchAll(re)) f(m); };
+  // Longer and shorter: than a row named, or than the row it is compared with.
+  all(/\b(?:the (dog|pig|fish|bird) row|(it)) is (longer|shorter)(?: than the (dog|pig|fish|bird) row)?\b/g, (m) => { const x = T(m[1] || m[2]); const y = m[4] || other2(x); if (!x || !y || n(x) === null || n(y) === null) { read = true; out.push(false); return; } claim(m[3] === 'longer' ? n(x) > n(y) : n(x) < n(y)); });
+  all(/\b(?:the (dog|pig|fish|bird) row|(it)) is the (longest|shortest)(?: row)?\b/g, (m) => { const x = T(m[1] || m[2]); const c = R.map((r) => r[1]); const best = m[3] === 'longest' ? Math.max(...c) : Math.min(...c); claim(n(x) === best && c.filter((v) => v === best).length === 1); });
+  all(/\bthe (dog|pig|fish|bird) row and the (dog|pig|fish|bird) row are (longer|shorter)\b/g, (m) => { const x = subj0; claim([m[1], m[2]].every((y) => y !== x && (m[3] === 'longer' ? n(y) > n(x) : n(y) < n(x)))); });
+  all(/\band another row is (longer|shorter)\b/g, (m) => { const x = ctx.subj; claim(others(x).some((r) => (m[1] === 'longer' ? r[1] > n(x) : r[1] < n(x)))); });
+  // With a count: the subject row has that many pictures (with three pictures; with three dog pictures).
+  all(/\bwith (\d+) (?:(dog|pig|fish|bird) )?pictures?\b(?! each)/g, (m) => { const x = m[2] || ctx.subj; claim(n(x) === +m[1] && (!m[2] || !ctx.subj || m[2] === ctx.subj || /\bthe (?:dog|pig|fish|bird) row has\b/.test(s))); });
+  // A row has a count: the dog row has three dog pictures; the dog row, above it, has three pictures; and the pig row has one.
+  all(/\bthe (dog|pig|fish|bird) row(, above it,)? has (\d+)(?: (?:(dog|pig|fish|bird) )?pictures?)?\b/g, (m) => { claim(n(m[1]) === +m[3] && (!m[4] || m[4] === m[1])); if (m[2]) { const below = R.findIndex((r) => r[0] === m[1]) + 1; claim(R[below] && R[below][0] === subj0); } });
+  // The graph grows to some pictures of each row: the graph shown has those rows.
+  all(/^more friends tell, and the graph grows to ((?:\d+ [a-z]+ pictures?(?: and )?)+)$/g, (m) => { const rows = om2tSaidRows(m[1]); claim(!!rows && om2tTok(rows) === om2tTok(R)); });
+  all(/\bthe (dog|pig|fish|bird) row has (more|fewer) pictures than (\d+)\b/g, (m) => claim(m[2] === 'more' ? n(m[1]) > +m[3] : n(m[1]) < +m[3]));
+  // Counting a row: count the dog pictures in their row: one, two, three; and one, two, three, four dog pictures, and one pig picture.
+  all(/\bcount the (dog|pig|fish|bird) pictures in their row: ([\d, ]+)$/g, (m) => { const xs = m[2].split(', ').map(Number); claim(xs.every((v, i) => v === i + 1) && n(m[1]) === xs.length); });
+  all(/(?:^|, and |, |: )((?:\d+, )*\d+) (dog|pig|fish|bird) pictures?\b/g, (m) => { if (/\bwith $|\bhas $|\bthan $/.test(s.slice(0, m.index + (m[0].length - m[0].trimStart().length)))) return; const xs = m[1].split(', ').map(Number); const k = xs.length > 1 ? (xs.every((v, i) => v === i + 1) ? xs.length : -1) : xs[0]; claim(n(m[2]) === k); });
+  // Friends who like an animal best: a count told of the graph, more, fewer, the most, the fewest and the same number.
+  all(/(?:^|, and |, so |so |, )(\d+) friends? likes? the (dog|pig|fish|bird) best\b/g, (m) => { if (/\bmore$/.test(s.slice(0, m.index).trim())) return; claim(n(m[2]) === +m[1]); });
+  all(/\bmore friends like the (dog|pig|fish|bird) best than the (dog|pig|fish|bird)\b/g, (m) => claim(n(m[1]) > n(m[2])));
+  all(/\b(?<!the )(more|fewer) friends like the (dog|pig|fish|bird) best\b(?! than)/g, (m) => { const y = other2(m[2]); claim(!!y && (m[1] === 'more' ? n(m[2]) > n(y) : n(m[2]) < n(y))); });
+  all(/\bthe (most|fewest) friends like the (dog|pig|fish|bird) best\b/g, (m) => { const c = R.map((r) => r[1]); const best = m[1] === 'most' ? Math.max(...c) : Math.min(...c); claim(n(m[2]) === best && c.filter((v) => v === best).length === 1); });
+  all(/\bthe same number of friends like the (dog|pig|fish|bird) and the (dog|pig|fish|bird) best\b/g, (m) => claim(n(m[1]) !== null && n(m[1]) === n(m[2])));
+  all(/\b(only )?the (dog|pig|fish|bird) row and the (dog|pig|fish|bird) row are just as long(?:, with (\d+) pictures each)?\b/g, (m) => { claim(n(m[2]) !== null && n(m[2]) === n(m[3]) && (!m[4] || n(m[2]) === +m[4])); if (m[1]) claim(R.every((a, i) => R.every((b, j) => i >= j || a[1] !== b[1] || new Set([a[0], b[0]]).size === new Set([a[0], b[0], m[2], m[3]]).size))); });
+  // How many more: four is one more than three, and so one more friend likes the dog best (than the row it is compared with).
+  all(/\b(\d+) is (\d+) more than (\d+)\b/g, (m) => claim(+m[1] === +m[2] + +m[3] && n(ctx.subj) === +m[1] && (!ctx.vs || n(ctx.vs) === +m[3])));
+  all(/\bso (\d+) more friends? likes? the (dog|pig|fish|bird) best\b/g, (m) => claim(!!ctx.vs && n(m[2]) - n(ctx.vs) === +m[1]));
+  // A new picture: the row it goes in is the one the new friend likes; the graph it is put in has one more there and nothing else changed.
+  all(/\bso the new picture goes in the (dog|pig|fish|bird) row$/g, (m) => claim(m[1] === ctx.newLikes && n(m[1]) !== null));
+  all(/^the new friend likes the (dog|pig|fish|bird) best\b/g, (m) => claim(m[1] === ctx.newLikes));
+  all(/\bthe (dog|pig|fish|bird) row gets 1 more picture\b/g, (m) => { const b = ctx.before; const a = ctx.said || ctx.after; claim(m[1] === ctx.newLikes && !!b && !!a && b.every(([t, k]) => om2tN(a, t) === (t === m[1] ? k + 1 : k))); });
+  all(/\b(?:the other graph )?puts (?:the new picture|it) in the (dog|pig|fish|bird) row(?:, and the new friend does not like the \1 best)?\b/g, (m) => { const b = ctx.before; const a = ctx.tile || (ctx.pair || []).find((g) => om2tTok(g) !== om2tTok(ctx.said || [])); claim(m[1] !== ctx.newLikes && !!b && !!a && b.every(([t, k]) => om2tN(a, t) === (t === m[1] ? k + 1 : k))); });
+  all(/\bthe (dog|pig|fish|bird) row is for friends who like the (dog|pig|fish|bird) best\b/g, (m) => claim(m[1] === m[2] && n(m[1]) !== null));
+  // A tile's reason in a Listen question: it has some pictures of a row, but the story told another count.
+  all(/^has (\d+) (dog|pig|fish|bird) pictures?, but (\d+) friends? likes? the \2 best$/g, (m) => { const t = ctx.told || []; claim(om2tN(ctx.tile, m[2]) === +m[1] && om2tN(t, m[2]) === +m[3] && +m[1] !== +m[3]); });
+  // A made graph's reason: it has so many pictures too many, or too few, in one row, against the counts told.
+  all(/^has (\d+) (dog|pig|fish|bird) pictures? too (many|few)$/g, (m) => { const t = ctx.told || []; const d = om2tN(ctx.tile, m[2]) - om2tN(t, m[2]); claim(m[3] === 'many' ? d === +m[1] : -d === +m[1]); });
+  // A new picture put in the wrong row: the tile adds a picture of an animal the new friend does not like best, to the graph before.
+  all(/^adds an? (dog|pig|fish|bird) picture$/g, (m) => { const b = ctx.before; const a = ctx.tile; claim(m[1] !== ctx.newLikes && !!b && !!a && b.every(([t, k]) => om2tN(a, t) === (t === m[1] ? k + 1 : k))); });
+  // The other graph has one fish picture and two dog pictures (the line's pair).
+  all(/\bthe other graph has ((?:\d+ [a-z]+ pictures?(?: and )?)+)$/g, (m) => { const rows = om2tSaidRows(m[1]); claim(!!rows && (ctx.pair || []).some((g) => om2tTok(g) === om2tTok(rows) && om2tTok(g) !== om2tTok(ctx.said || []))); });
+  return { claims: out, read }; };
+// A text read by the judge, sentence by sentence (SENTENCE_BREAK). Returns { n, bad }.
+const om2tJudge = (text, ctx, what, { strict = true } = {}) => { const bad = []; let n = 0;
+  for (const s of String(text || '').split(L.SENTENCE_BREAK).map((x) => x.trim()).filter(Boolean)) { const r = om2tSentence(s, ctx); n += r.claims.length;
+    if (r.claims.some((x) => !x)) bad.push(`${what} false: ${s}`); else if (strict && !r.read) bad.push(`${what} unread: ${s}`); }
+  return { n, bad }; };
+// A question's context for the judge: its graph, its story, and what its prompt is about.
+const om2tCtx = (q) => { const ctx = { rows: om2tShown(q) || [], subj: null, vs: null, before: om2tShown(q) }; om2tSentence(q.story || '', ctx); om2tSentence(q.prompt || '', ctx);
+  const tiles = q.choices.map(om2tTile).filter(Boolean); ctx.graphs = tiles; return ctx; };
+// A reason after a wrong tap, read by the judge: a word's (Yes, No, a number) says what the word would mean, which must be false, and
+// what is so, which must be true; a tile's is read with its name first, about the tapped tile.
+const om2tReason = (q, c, w) => { const bad = []; let n = 0; const ctx = om2tCtx(q); const ic = om2tIcon(c); const gt = om2tTile(c);
+  if (ic) { n += 1; if (w.name !== `The ${ic}`) bad.push(`name of ${c}: ${w.name}`); ctx.subj = ic; const r = om2tJudge(`The ${ic} ${w.why}`, ctx, `reason for ${c}`); return { n: n + r.n, bad: [...bad, ...r.bad] }; }
+  if (gt) { n += 1; const nm = om2tSaid(gt); if (w.name !== nm.replace(/^./, (x) => x.toUpperCase())) bad.push(`name of ${c}: ${w.name}`); ctx.tile = gt; const r = om2tJudge(w.why, ctx, `reason for ${c}`); return { n: n + r.n, bad: [...bad, ...r.bad] }; }
+  if (/^\d+$/.test(c)) { n += 1; if (w.name !== OM2T_NUM[+c].replace(/^./, (x) => x.toUpperCase())) bad.push(`name of ${c}: ${w.name}`);
+    const few = /^is too (few|many)\. (.+)$/.exec(w.why); const ask = /^How many friends like the ([a-z]+) best\?$/.exec(q.prompt);
+    if (few && ask) { n += 1; const k = om2tN(ctx.rows, ask[1]); if (!(few[1] === 'few' ? +c < k : +c > k)) bad.push(`reason for ${c} false: ${w.why}`); const r = om2tJudge(few[2], ctx, `reason for ${c}`); return { n: n + r.n, bad: [...bad, ...r.bad] }; }
+    // How many more: too many, the row is not that many pictures longer; too few, it is more than that many longer.
+    const more = /^is too (few|many)\. the ([a-z]+) row is (not|more than) (\d+) pictures? longer than the ([a-z]+) row$/.exec(om2tNorm(w.why)); const ask2 = /^How many more friends like the ([a-z]+) best than the ([a-z]+)\?$/.exec(q.prompt);
+    if (more && ask2) { n += 3; const diff = om2tN(ctx.rows, ask2[1]) - om2tN(ctx.rows, ask2[2]); const many = more[1] === 'many';
+      if (!(more[2] === ask2[1] && more[5] === ask2[2] && +more[4] === +c && (many ? +c > diff && more[3] === 'not' : +c < diff && more[3] === 'more than'))) bad.push(`reason for ${c} false: ${w.why}`); return { n, bad }; }
+    bad.push(`reason for ${c} unread: ${w.why}`); return { n, bad }; }
+  // A sentence's reason: That sentence would need what the tapped sentence says, and it is not so.
+  if (w.name === 'That sentence') { n += 1; const m = /^would need the ([a-z]+) row to be longer than the ([a-z]+) row, and it is not\.$/.exec(w.why); const s = /^would need the two rows to be just as long, and they are not\.$/.test(w.why);
+    const said = /^More friends like the ([a-z]+) best than the ([a-z]+)\.$/.exec(c); const same = /^The same number of friends like the ([a-z]+) and the ([a-z]+) best\.$/.exec(c);
+    const okNeed = m ? !!said && said[1] === m[1] && said[2] === m[2] && !(om2tN(ctx.rows, m[1]) > om2tN(ctx.rows, m[2])) : s ? !!same && om2tN(ctx.rows, same[1]) !== om2tN(ctx.rows, same[2]) : false;
+    if (!okNeed) bad.push(`reason for ${c} false or unread: ${w.why}`); return { n, bad }; }
+  // A yes or no: would mean H, but R. H is judged as a sentence and must be false (a not in it turned over); R must be true.
+  n += 1; if (w.name !== c) bad.push(`name of ${c}: ${w.name}`);
+  const m = /^would mean (.+?), but (.+)\.$/.exec(w.why); if (!m) { bad.push(`reason for ${c} unread: ${w.why}`); return { n, bad }; }
+  let hyp = m[1]; let neg = false; if (/ is not longer\b/.test(hyp)) { hyp = hyp.replace(/ is not longer\b/, ' is longer'); neg = true; } if (/ are not just as long/.test(hyp)) { hyp = hyp.replace(' are not just as long', ' are just as long'); neg = true; } if (/ are not the same$/.test(hyp)) { hyp = hyp.replace(/ are not the same$/, ' are just as long'); neg = true; } else if (/ are the same$/.test(hyp)) hyp = hyp.replace(/ are the same$/, ' are just as long');
+  const hc = { ...ctx }; const h = om2tSentence(hyp, hc); n += 1; if (!h.claims.length) bad.push(`reason for ${c} unread: ${w.why}`); else if ((neg ? !h.claims.every(Boolean) : h.claims.every(Boolean))) bad.push(`reason for ${c} would be so: ${w.why}`);
+  // What is so: it is the row the hypothesis is about, and they are (not) is the two rows it names, just as long or not.
+  const subjRow = /^the ([a-z]+) row/.exec(hyp); const pairRow = /^the ([a-z]+) row and the ([a-z]+) row/.exec(hyp); const real = m[2].replace(/^it /, subjRow ? `the ${subjRow[1]} row ` : 'it ');
+  const r = /^they are( not)?(?: the same)?$/.test(m[2]) && pairRow ? { claims: [(om2tN(ctx.rows, pairRow[1]) === om2tN(ctx.rows, pairRow[2])) === !/\bnot\b/.test(m[2])], read: true } : om2tSentence(real, { ...ctx });
+  n += r.claims.length; if (!r.claims.length || r.claims.some((x) => !x)) bad.push(`reason for ${c} false or unread: ${w.why}`);
+  return { n, bad }; };
+// A question read by the judge: the explanation (its first sentence names the answer), each reason, and each tile's name.
+const om2tTruths = (q) => { const bad = []; let n = 0; const ctx = om2tCtx(q); const first = String(q.explain).split(L.SENTENCE_BREAK)[0].trim();
+  const ic = om2tIcon(q.answer); const gt = om2tTile(q.answer); n += 1;
+  const want = ic ? `The ${ic}.` : gt ? `${om2tSaid(gt).replace(/^./, (x) => x.toUpperCase())}.` : /^\d+$/.test(q.answer) ? `${OM2T_NUM[+q.answer].replace(/^./, (x) => x.toUpperCase())}.` : /^(?:Yes|No)$/.test(q.answer) ? `${q.answer}.` : q.answer;
+  if (first !== want) bad.push(`explain names ${first} for ${q.answer}`);
+  if (gt) { ctx.after = gt; ctx.said = gt; } if (ic) ctx.subj = ic;
+  const r = om2tJudge(q.explain, ctx, 'explain'); n += r.n; bad.push(...r.bad); if (!r.n) bad.push(`explain says nothing it can be read by: ${q.explain}`);
+  for (const c of q.choices) { if (c === q.answer) continue; const w = (q.whyNot || {})[c]; if (!w) { bad.push(`no reason for ${c}`); continue; } const rr = om2tReason(q, c, w); n += rr.n; bad.push(...rr.bad); }
+  for (const c of q.choices) { const t = om2tTile(c); const k = om2tIcon(c); if (t || k) { n += 1; const nm = t ? om2tSaid(t) : `the ${k}`; if (L.describeChoice(c) !== nm) bad.push(`tile ${c} said ${L.describeChoice(c)}`); } }
+  return { n, bad }; };
+const om2tLesson = async (cfg) => {
+  const MOD = cfg.mod; const mod = L.getModule(MOD); const BANKS = [...new Set(mod.generators)]; const script = mod.lesson.script; const age = cfg.age;
+  const gen = (g, n) => Array.from({ length: n }, (_, i) => ({ ...L.generateQuestion(g, i + 1), genId: g }));
+  const pct = (v) => Math.round(v * 1000) / 10; const sentencesOf = (t) => String(t).split(L.SENTENCE_BREAK).map((x) => x.trim()).filter(Boolean);
+  const { roundsOf: blindRounds } = await import('../tools/blind-read.mjs');
+  const RG = blindRounds(L, MOD, 1000); const played = [...RG.first, ...RG.later];
+  const q2000 = Object.fromEntries(BANKS.map((g) => [g, gen(g, 2000)])); const bad = {}; const plants = {}; const info = {};
+  const isYN = (g) => q2000[g][0].choices.includes('Yes');
+  const UI = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8');
+  const withGens = (over, fn) => { const own = {}; for (const g of Object.keys(over)) { own[g] = L.GENERATORS[g]; L.GENERATORS[g] = over[g](own[g]); } try { return fn(); } finally { Object.assign(L.GENERATORS, own); } };
+  // 1. Keyed, and every kind dealt.
+  const keyed = (q) => Array.isArray(q.aboutWords) && q.aboutWords.length > 0 && q.aboutWords.every((w) => typeof w === 'string' && w.trim().length > 0);
+  const kindShort = (RR) => RR.filter((r) => new Set(r.map((q) => q.genId)).size < BANKS.length).length / RR.length;
+  info.short = pct(kindShort(played));
+  bad.keys = [...BANKS.filter((g) => !q2000[g].slice(0, 400).every(keyed)), ...(kindShort(played) > 0.03 ? ['kinds handed on'] : [])];
+  plants.keys = !keyed({ ...q2000[BANKS[0]][0], aboutWords: [] }) && kindShort([played[0].filter((q) => q.genId !== BANKS[0])]) === 1;
+  // 2. The blind habits, in the 2,000 and in each group of the rounds as built (first, later, a triple dose, a Quick Review).
+  const groups = (g) => { const of = (RR) => RR.flatMap((r) => r.filter((q) => q.genId === g)); return [q2000[g], of(RG.first), of(RG.later), of(RG.dose), of(RG.review)].filter((qs) => qs.length >= 30); };
+  const limOf = (p, n) => p + Math.max(0.06, 3 * Math.sqrt((p * (1 - p)) / n));
+  const firstBtn = (qs) => qs.filter((q) => String(q.choices[0]) === String(q.answer)).length / qs.length;
+  const shareOf = (qs, w) => qs.reduce((n, q) => n + (q.choices.includes(w) ? (q.answer === w ? 1 : 0) : 1 / q.choices.length), 0) / qs.length;
+  const oneChoice = (qs) => { const all = [...new Set(qs.flatMap((q) => q.choices))]; return Math.max(...all.map((w) => shareOf(qs, w))); };
+  const onlyBy = (key) => (qs) => { const t = {}; for (const q of qs) { const k = key(q); t[k] = t[k] || {}; t[k][q.answer] = (t[k][q.answer] || 0) + 1; }
+    return qs.reduce((n, q) => { const k = key(q); const score = (c) => (t[k][c] || 0) - (c === q.answer ? 1 : 0); const best = Math.max(...q.choices.map(score)); const tied = q.choices.filter((c) => score(c) === best); return n + (tied.includes(q.answer) ? 1 / tied.length : 0); }, 0) / qs.length; };
+  const has = (tab, g) => Object.prototype.hasOwnProperty.call(tab || {}, g);
+  const pictureOnly = onlyBy((q) => JSON.stringify(q.visual || null));
+  const yesShare = (qs) => qs.filter((q) => q.answer === 'Yes').length / qs.length;
+  const habits = BANKS.map((g) => { const gs = groups(g); const p = 1 / q2000[g][0].choices.length; const drawn = q2000[g].some((q) => q.visual);
+    return { g, n: gs.length, lim: limOf(p, Math.min(...gs.map((qs) => qs.length))), first: Math.max(...gs.map(firstBtn)), one: Math.max(...gs.map(oneChoice)), yes: isYN(g) ? [Math.min(...gs.map(yesShare)), Math.max(...gs.map(yesShare))] : null, byPic: drawn ? Math.max(...gs.map(pictureOnly)) : null }; });
+  info.habits = habits.map((h) => `${h.g} ${pct(h.first)}/${pct(h.one)} of ${pct(h.lim)}${h.yes ? ` Yes ${pct(h.yes[0])} to ${pct(h.yes[1])}` : ''}${h.byPic !== null ? ` (the picture alone ${pct(h.byPic)}${has(cfg.pictureIsLesson, h.g) ? ', the lesson' : ''})` : ''}`);
+  bad.habits = habits.filter((h) => h.n < 4 || h.first >= h.lim || h.one >= h.lim || (h.yes && (h.yes[0] < 0.4 || h.yes[1] > 0.6)) || (h.byPic !== null && h.byPic >= h.lim && !has(cfg.pictureIsLesson, h.g))).map((h) => h.g);
+  bad.waivers = [...Object.keys(cfg.pictureIsLesson || {}), ...Object.keys(cfg.askedIsLesson || {}), ...Object.keys(cfg.tilesIsLesson || {})].filter((g) => !BANKS.includes(g));
+  bad.waivers.push(...[cfg.pictureIsLesson, cfg.askedIsLesson, cfg.tilesIsLesson].flatMap((tab) => Object.entries(tab || {}).filter(([, why]) => !String(why || '').trim()).map(([g]) => `${g} waived with no reason`)));
+  const picBank = BANKS.find((g) => q2000[g][0].visual && !has(cfg.pictureIsLesson, g)) || BANKS.find((g) => q2000[g][0].visual);
+  const leaning = q2000[BANKS[1]].map((q) => ({ ...q, choices: [q.answer, ...q.choices.filter((c) => c !== q.answer)] }));
+  // Its plants: the first button leaned, and a picture bank whose picture always goes with one answer.
+  const byPicMost = (qs) => { const t = {}; for (const q of qs) { const k = JSON.stringify(q.visual); t[k] = t[k] || {}; t[k][q.answer] = (t[k][q.answer] || 0) + 1; } return qs.filter((q) => { const k = JSON.stringify(q.visual); return Object.entries(t[k]).sort((a, b) => b[1] - a[1])[0][0] === q.answer; }); };
+  const told = byPicMost(q2000[picBank]);
+  plants.habits = firstBtn(leaning) >= 0.9 && pictureOnly(told) >= limOf(1 / told[0].choices.length, told.length);
+  // 2b and 2c. The tiles offered alone (every bank but a yes or no), and the question alone (every bank), each at most its bound, but
+  // where the words are the lesson (cfg.askedIsLesson, cfg.tilesIsLesson, each with its reason).
+  const wordsOnly = onlyBy((q) => [...q.choices].sort().join('|')); const askedOnly = onlyBy((q) => `${q.story || ''} ${q.prompt}`);
+  const readOf = (fn, gs, p) => ({ v: Math.max(...gs.map(fn)), lim: limOf(p, Math.min(...gs.map((qs) => qs.length))) });
+  const words = BANKS.filter((g) => !isYN(g)).map((g) => ({ g, ...readOf(wordsOnly, groups(g), 1 / q2000[g][0].choices.length) }));
+  const asked = BANKS.map((g) => ({ g, ...readOf(askedOnly, groups(g), 1 / q2000[g][0].choices.length) }));
+  info.words = words.map((h) => `${h.g} ${pct(h.v)} of ${pct(h.lim)}${has(cfg.tilesIsLesson, h.g) ? ' (the lesson)' : ''}`); info.asked = asked.map((h) => `${h.g} ${pct(h.v)} of ${pct(h.lim)}${has(cfg.askedIsLesson, h.g) ? ' (the lesson)' : ''}`);
+  bad.words = [...words.filter((h) => !has(cfg.tilesIsLesson, h.g) && h.v >= h.lim), ...asked.filter((h) => !has(cfg.askedIsLesson, h.g) && h.v >= h.lim)].map((h) => h.g);
+  const heldAsk = BANKS.filter((g) => !has(cfg.askedIsLesson, g)); const askPlant = q2000[heldAsk[0] || BANKS[0]].map((q) => ({ ...q, prompt: `${q.prompt} ${q.answer}` }));
+  const heldTiles = words.filter((h) => !has(cfg.tilesIsLesson, h.g)).map((h) => h.g); const tq = q2000[heldTiles[0]]; const tileLean = tq.map((q) => ({ ...q, choices: q.choices.map((c) => (c === q.answer ? `${c}#` : c)), answer: `${q.answer}#` }));
+  info.askedPlant = pct(askedOnly(askPlant)); plants.words = askedOnly(askPlant) >= 0.9 && wordsOnly(tileLean) >= 0.9;
+  // 3. A yes or no told by one word of its question: for each word, the answer it most often has, under 60 percent over the bank's 2,000
+  // questions, each word judged in 60 or more. Its plant: the No questions that name the dog taken out, so the dog says Yes.
+  const byWord = (qs, least = 60) => { const t = new Map(); for (const q of qs) for (const w of new Set(`${q.story || ''} ${q.prompt}`.toLowerCase().replace(/[?.,:!]/g, '').split(' ').filter(Boolean))) { if (!t.has(w)) t.set(w, { Yes: 0, No: 0 }); t.get(w)[q.answer] += 1; }
+    let worst = 0; let which = ''; for (const [w, v] of t) { const n = v.Yes + v.No; if (n < least) continue; const r = Math.max(v.Yes, v.No) / n; if (r > worst) { worst = r; which = w; } } return [worst, which]; };
+  const ynBank = BANKS.find(isYN);
+  info.yesno = BANKS.filter(isYN).map((g) => { const r = byWord(q2000[g]); return `${g} ${r[1]} ${pct(r[0])}`; });
+  bad.yesnoWords = BANKS.filter(isYN).filter((g) => byWord(q2000[g])[0] >= 0.6);
+  plants.yesnoWords = byWord(q2000[ynBank].filter((q) => !(q.answer === 'No' && /\bdog\b/.test(q.prompt))))[0] >= 0.6;
+  // 4. Every answer worked out again, and the near misses give none.
+  const D = PREK_DERIVE; let read = 0; const wrongKey = [];
+  for (const g of BANKS) for (const q of q2000[g].slice(0, 600)) { read += 1; if (D[g](q) !== q.answer) wrongKey.push(`${g}: ${q.story || ''} ${q.prompt}`); for (const c of q.choices) if (c !== q.answer && D[g]({ ...q, answer: c }) === c) wrongKey.push(`${g} keyed ${c}`); }
+  bad.derive = wrongKey.slice(0, 5);
+  const nearOf = (g, pickQ, change) => { const q = q2000[g].find(pickQ); return !!q && D[g](q) === q.answer && D[g](change(q)) !== q.answer; };
+  const nears = cfg.nears(nearOf); info.nears = Object.keys(nears).length; plants.derive = Object.values(nears).every(Boolean);
+  // 5. Every wrong choice has a reason, about the tapped one, and none points at the answer: never the answer's own name (an animal, a
+  // number word, a graph said by its rows, the answer sentence), never Yes or No, and never "the other one".
+  const POINT = /\bthe other one\b|\bthe (?:first|second|top|bottom) one\b/i;
+  const ansWords = (q) => { const t = om2tIcon(q.answer); const gt = om2tTile(q.answer); if (t) return [`the ${t}`, `${t} best`]; if (gt) return [om2tSaid(gt)]; if (/^\d+$/.test(q.answer)) return [OM2T_NUM[+q.answer]]; if (/^(?:Yes|No)$/.test(q.answer)) return ['yes', 'no']; return [q.answer.toLowerCase().replace(/\.$/, '')]; };
+  const gives = (q) => Object.entries(q.whyNot || {}).filter(([c]) => c !== q.answer).some(([c, v]) => { const why = String(v.why).toLowerCase(); const own = om2tIcon(c);
+    return POINT.test(why) || ansWords(q).some((w) => new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(why) && !(own && w === `the ${own}`)); });
+  const unexplained = (q) => q.choices.some((c) => c !== q.answer && !(q.whyNot || {})[c]);
+  bad.reasons = BANKS.flatMap((g) => q2000[g].slice(0, 600).filter((q) => gives(q) || unexplained(q)).map((q) => `${g}: ${q.prompt} ${q.answer}`)).slice(0, 5);
+  const one = q2000[BANKS[0]][0]; const other = one.choices.find((c) => c !== one.answer);
+  plants.reasons = gives({ ...one, whyNot: { ...one.whyNot, [other]: { name: 'That one', why: `is not it. Tap ${ansWords(one)[0]}.` } } }) && unexplained({ ...one, whyNot: {} });
+  // 6 and 16. The lines: every way of asking modeled on a line, in its bank's words, its answer the next sentence, and that answer the one
+  // PREK_DERIVE gives over the question the line's own graph makes (om2tLineQ); every claim of every line true by the judge, read line by
+  // line with the line's graph (a pair's two graphs, and the graph before a new picture, the one less than each); the paragraphs and the
+  // key idea by the example's graph.
+  const fits = (w, prompt) => w.ask.test(prompt);
+  const wayOf = (g, q) => (cfg.ways[g] || []).find((w) => fits(w, q.prompt));
+  const lineFaults = (ls) => { const out = []; const modeled = new Set();
+    ls.forEach((l, li) => { const ss = sentencesOf(l.say); const v = l.show || null; const one = v && v.kind === 'graph' ? om2tRows(v.show) : null;
+      const pair = v && v.kind === 'pair' && v.a.kind === 'graph' && v.b.kind === 'graph' ? [om2tRows(v.a.show), om2tRows(v.b.show)] : null;
+      const before = pair && pair.every(Boolean) ? pair[0].map(([t, k]) => [t, Math.min(k, om2tN(pair[1], t))]) : one;
+      const ctx = { rows: one || [], pair, before, subj: null, vs: null };
+      ss.forEach((s, i) => { const r = om2tSentence(s, ctx); if (r.claims.some((x) => !x)) out.push(`line ${li + 1} says ${s}`);
+        if (!/\?$/.test(s)) return;
+        for (const g of BANKS) for (const w of cfg.ways[g] || []) { if (!fits(w, s) || !ss[i + 1]) continue; const q = om2tLineQ(age)(g, s, ss[i + 1], { one, pair, before }, ss.slice(0, i).join(' ')); if (q === undefined) continue;
+          if (!q || D[g](q) !== q.want) out.push(`line ${li + 1} models ${g} ${s} ${ss[i + 1]} (${q ? `derived ${D[g](q)}, said ${q.want}` : 'unread'})`); else modeled.add(`${g} ${w.name}`); } }); });
+    return { out, modeled }; };
+  const L0 = lineFaults(script);
+  const unasked = BANKS.flatMap((g) => q2000[g].slice(0, 600).filter((q) => !wayOf(g, q)).map((q) => `${g} asks no way: ${q.prompt}`)).slice(0, 3);
+  const unmodeled = BANKS.flatMap((g) => (cfg.ways[g] || []).filter((w) => !L0.modeled.has(`${g} ${w.name}`)).map((w) => `${g} ${w.name} on no line`));
+  const undealt = BANKS.flatMap((g) => (cfg.ways[g] || []).filter((w) => !q2000[g].some((q) => wayOf(g, q) === w)).map((w) => `${g} ${w.name} never dealt`));
+  bad.modeled = [...BANKS.filter((g) => !(cfg.ways[g] || []).length), ...unasked, ...unmodeled, ...undealt];
+  info.ways = BANKS.reduce((m, g) => m + (cfg.ways[g] || []).length, 0);
+  bad.lines = [...L0.out, ...lineFaults([{ show: mod.lesson.example, say: mod.lesson.example.caption }]).out].slice(0, 5);
+  const linePlants = cfg.linePlants(script.map((l) => ({ ...l }))); info.linePlants = Object.keys(linePlants).length;
+  info.linePlantsMissed = Object.entries(linePlants).filter(([, ls]) => !lineFaults(ls).out.length).map(([k]) => k);
+  plants.lines = info.linePlants >= 4 && info.linePlantsMissed.length === 0;
+  const wp = cfg.wayPlant(script.map((l) => ({ ...l }))); plants.modeled = !lineFaults(wp[1]).modeled.has(wp[0]);
+  const exRows = om2tRows(mod.lesson.example.show); const paraCtx = { rows: exRows || [], subj: null, vs: null };
+  bad.paragraphs = [...mod.lesson.paragraphs, mod.lesson.keyIdea].flatMap((p) => sentencesOf(p).filter((s) => om2tSentence(s, paraCtx).claims.some((x) => !x)).map((s) => `paragraph says ${s}`));
+  // 7. The graphs: the code's animals are this test's, om2Rows reads every graph as this test does (and refuses what this test refuses),
+  // every tile is said as this test says it, and OM2Graph draws a square for each picture and a dashed one for each empty place, one size,
+  // from one edge, OM2_COLS wide, which is at least every count a bank or a line draws.
+  const drawnCounts = [...BANKS.flatMap((g) => q2000[g].slice(0, 600).flatMap((q) => [q.visual && q.visual.show, ...q.choices.map((c) => (om2tTile(c) ? c.slice(6) : null))])), ...script.flatMap((l) => (l.show ? [l.show.show, l.show.a && l.show.a.show, l.show.b && l.show.b.show] : []))].filter(Boolean);
+  const graphRead = (src) => { const out = []; if (JSON.stringify(age === 3 ? L.OM2_THINGS3 : L.OM2_THINGS4) !== JSON.stringify(OM2T_ANIMALS[age])) out.push('the animals');
+    for (const tok of [...new Set(drawnCounts)]) { const a = om2tRows(tok); const b = L.om2Rows(tok); if (!a || JSON.stringify(a) !== JSON.stringify(b)) out.push(`om2Rows ${tok}`); if (a && a.some((r) => r[1] > L.OM2_COLS)) out.push(`${tok} wider than the graph`); }
+    for (const tok of ['dog7.pig1', 'cat2.dog1', 'dog2.dog1', 'dog0.pig1', 'dog2pig1']) if (L.om2Rows(tok) !== null) out.push(`om2Rows reads ${tok}`);
+    const f = /function OM2Graph\([\s\S]*?\n\}\n/.exec(src); const body = f ? f[0] : '';
+    if (!/Array\.from\(\{ length: OM2_COLS \}/.test(body) || !/k < n\s*\?/.test(body) || !/<IconPic name=\{t\}/.test(body) || !/width=\{OM2_CELL\} height=\{OM2_CELL\}/.test(body) || !/const x = OM2_LEFT \+ k \* step;/.test(body) || !/strokeDasharray/.test(body) || !/aria-label=\{om2Said\(`graph:\$\{show\}`\)\}/.test(body)) out.push('OM2Graph does not draw one square of one size for each picture, every row from one edge');
+    return out; };
+  bad.graph = graphRead(UI); info.graphs = new Set(drawnCounts).size;
+  plants.graph = graphRead(UI.replace(/k < n(\s*)\?/, 'k <= n$1?')).length > 0 && graphRead(UI.replace('const x = OM2_LEFT + k * step', 'const x = OM2_LEFT + k * step + r * 4')).length > 0;
+  // 8. Safety: no food named or drawn (so nothing to choke on), a grown-up in the turn and the try-it paragraph, and no question about the
+  // child's own likes (a question never says you or your).
+  const FOOD = /\b(?:cereal|milk|toast|eggs?|pancakes?|apples?|bananas?|grapes?|nuts?|popcorn|hot dogs?|candy|carrots?|sandwich(?:es)?|cookies?|crackers?|cheese|juice|soup|rice|pasta|pizza|fruit|food|snacks?|treats?)\b/i;
+  const turns = script.filter((s) => s.show === null).map((s) => s.say); const tryIt = mod.lesson.paragraphs[mod.lesson.paragraphs.length - 1];
+  const pic = mod.lesson.pictures[0]; const qTexts = BANKS.flatMap((g) => q2000[g].slice(0, 400).map((q) => `${q.story || ''} ${q.prompt} ${q.explain} ${q.choices.join(' ')} ${Object.values(q.whyNot || {}).map((w) => w.why).join(' ')}`));
+  const { COLOR_PAGES } = await import('../src/stories.mjs'); const page = COLOR_PAGES[MOD];
+  const safeRead = (ls, ps, tt, qs, painted) => { const out = [];
+    for (const t of [...ls, ...ps, ...tt, ...qs, ...painted]) if (FOOD.test(t)) out.push(`food: ${t.slice(0, 50)}`);
+    if (!tt.length) out.push('no turn'); for (const t of tt) if (!/\bgrown-up\b/.test(t)) out.push(`no grown-up: ${t.slice(0, 40)}`);
+    for (const t of qs) if (/\byou\b|\byour\b/i.test(t)) out.push(`a question about the child: ${t.slice(0, 50)}`);
+    return out; };
+  const lines = script.map((s) => s.say);
+  bad.safe = safeRead(lines, mod.lesson.paragraphs, [...turns, tryIt], qTexts, [pic.alt, page ? page[1] : '']).slice(0, 5);
+  plants.safe = safeRead([...lines, 'A new friend likes the apples best.'], mod.lesson.paragraphs, [...turns, tryIt], [], [pic.alt]).length > 0 && safeRead(lines, mod.lesson.paragraphs, ['Now you try.'], [], [pic.alt]).length > 0
+    && safeRead(lines, mod.lesson.paragraphs, [...turns, tryIt], ['Which animal do you like best?'], [pic.alt]).length > 0;
+  // 9. Every picture drawn and named, at every place.
+  const shows = [...script.flatMap((s) => (s.show ? (s.show.kind === 'pair' ? [s.show.a, s.show.b] : [s.show]) : [])), mod.lesson.example, ...BANKS.flatMap((g) => q2000[g].slice(0, 400).map((q) => q.visual).filter(Boolean))];
+  const drawable = (v) => (v.kind === 'graph' ? !!om2tRows(v.show) && om2tRows(v.show).every(([t]) => OM2T_ANIMALS[age].includes(t)) : v.kind === 'icon' ? OM2T_ANIMALS[age].includes(v.name) : false);
+  const tiles = [...new Set(BANKS.flatMap((g) => q2000[g].slice(0, 400).flatMap((q) => q.choices)).filter((c) => om2tTile(c) || om2tIcon(c)))];
+  bad.drawn = [...shows.filter((v) => !drawable(v)).map((v) => JSON.stringify(v).slice(0, 80)), ...tiles.filter((c) => L.describeChoice(c) !== (om2tTile(c) ? om2tSaid(om2tTile(c)) : `the ${om2tIcon(c)}`))].slice(0, 5);
+  const wired = (src) => /function OM2Graph\(/.test(src) && src.includes("if (visual.kind === 'graph') return") && src.includes(': /^graph:[a-z0-9.]+$/.test(c) ? <OM2Graph') && src.includes('|day|graph|') && src.includes("'day', 'graph'");
+  bad.wired = wired(UI) ? [] : ['OM2Graph not drawn at every place'];
+  plants.drawn = !drawable({ kind: 'graph', show: 'cat2.dog1' }) && !drawable({ kind: 'graph', show: 'dog2.dog1' }) && !wired(UI.replace("if (visual.kind === 'graph') return", "if (visual.kind === 'graph-') return"));
+  // 9b. Every animal a bank draws or offers is drawn and named on a line (a line that shows it names it).
+  const bankThings = [...new Set(BANKS.flatMap((g) => q2000[g].slice(0, 600).flatMap((q) => [...(om2tShown(q) || []).map((r) => r[0]), ...q.choices.flatMap((c) => (om2tTile(c) || []).map((r) => r[0])), ...q.choices.map(om2tIcon).filter(Boolean)])))];
+  const namesOn = (ls) => new Set(ls.flatMap((l) => { const v = l.show; const vs = !v ? [] : v.kind === 'pair' ? [v.a, v.b] : [v]; return vs.flatMap((h) => (h.kind === 'graph' ? (om2tRows(h.show) || []).map((r) => r[0]) : h.kind === 'icon' ? [h.name] : [])).filter((t) => new RegExp(`\\b${t}\\b`).test(l.say)); }));
+  const onLines = namesOn(script); bad.named = bankThings.filter((t) => !onLines.has(t)).map((t) => `${t} drawn and named on no line`); info.named = bankThings.length;
+  plants.named = bankThings.some((t) => !namesOn(script.filter((l) => !cfg.namedPlant.test(l.say))).has(t));
+  // 10. The names, the painting and the page.
+  const elsewhere = L.MODULES.filter((m) => m.id !== MOD).filter((m) => cfg.names.some((n) => new RegExp(`\\b${n}\\b`).test(JSON.stringify(m.lesson)))).map((m) => m.id);
+  const LEDGER = readFileSync(new URL('../docs/ART-REQUESTS.md', import.meta.url), 'utf8');
+  const row = LEDGER.split('\n').find((l) => l.startsWith(`| ${cfg.paint} |`)) || ''; const scene = (row.split(' | ')[2] || '').replace(/ \(check: .*$/, '');
+  bad.people = [...elsewhere, ...(pic.serial === cfg.paint && pic.step === cfg.paintStep && scene === pic.alt && row.split(' | ')[1] === MOD ? [] : ['painting']), ...(page && page[0] === cfg.page && LEDGER.includes(`| ${cfg.page} | lesson-${MOD} | ${page[1]} (check:`) ? [] : ['page']),
+    ...cfg.names.filter((n) => !lines[cfg.nameLine].includes(n)), ...(FOOD.test(`${pic.alt} ${page ? page[1] : ''}`) ? ['food in a picture'] : []), ...(/\bcrew cut\b|\bbuzz cut\b|\bshaved\b/i.test(pic.alt) ? ['a crew or buzz cut'] : []), ...(/\bright beside\b/.test(pic.alt) ? [] : ['no grown-up right beside'])];
+  plants.people = scene !== `${pic.alt} with a hat` && !(/\bcrew cut\b|\bbuzz cut\b/i.test(pic.alt)) && cfg.names.every((n) => !lines[cfg.nameLine].replace(n, 'Sam').includes(n));
+  // 11. The citations: the 2027 outcome quoted whole, with its final period, and cited in part, with what waits; Head Start's P-SCI 6
+  // quoted with its progression for the age, in part; no pointer to a record.
+  const src = mod.sources.join(' ');
+  const quoteOk = cfg.quotes.every((x) => src.includes(x)); const POINTER = /\bpass(?:es)? [A-Z]{2}\b|\bMikey\b|\bClaude\b|docs\/|\.(?:md|txt|mjs|json)\b|RULES-AUDIT/;
+  bad.cites = [...(quoteOk ? [] : ['quote']), ...(POINTER.test(src) ? ['pointer'] : []), ...((src.match(/, in part, since/g) || []).length === cfg.inPart ? [] : ['in part']), ...(/is the child's own, which the app cannot see or hear/.test(src) ? [] : ['what waits'])];
+  plants.cites = POINTER.test(`${src} (docs/EARMARKS.md)`) && !cfg.quotes.every((x) => src.replace(cfg.quotes[0], cfg.quotes[0].replace('collecting data', 'counting data')).includes(x));
+  // 12. Its place: its course and order, its requires and why, its skill, five banks, five questions a round with four to pass, and not
+  // marked to hold every kind (Q157: these lessons are not kindsHeld).
+  const course = L.COURSES.find((c) => c.modules.some((m) => m.id === MOD));
+  bad.place = course.id === cfg.pin[0] && mod.order === cfg.pin[1] && JSON.stringify(mod.requires || []) === JSON.stringify(cfg.requires) && mod.requiresWhy.includes(mod.title) && cfg.requires.every((r) => mod.requiresWhy.includes(L.getModule(r).title)) && mod.skill === 'Comparing' && BANKS.length === 5 && L.moduleRules(MOD).questions === 5 && L.moduleRules(MOD).toMaster === 4 && !mod.kindsHeld ? [] : ['place'];
+  // 13. The echo rule: within a kind, no round tells one graph twice while another can be found (first and later rounds, and a triple
+  // dose, under their bounds).
+  const twice = (r) => r.some((q, j) => r.slice(0, j).some((p) => p.genId === q.genId && p.aboutWords[0] === q.aboutWords[0]));
+  const rate = (RR) => RR.filter(twice).length / RR.length; const RF = [...RG.first, ...RG.later];
+  info.echo = `one kind's graph twice in ${pct(rate(RF))} percent of first and later rounds (bound ${pct(cfg.roundEcho)}) and ${pct(rate(RG.dose))} of triple doses (bound ${pct(cfg.doseEcho)})`;
+  bad.echo = [...(rate(RF) > cfg.roundEcho ? ['one key twice in a round'] : []), ...(rate(RG.dose) > cfg.doseEcho ? ['one key twice in a dose'] : [])];
+  const R2 = withGens(Object.fromEntries(BANKS.map((g) => [g, (gn) => (rng) => { const q = gn(rng); return { ...q, om2Key: q.aboutWords[0], aboutWords: [`${g} ${Math.floor(rng() * 1e9)}`] }; }])), () => blindRounds(L, MOD, 300));
+  const twiceKept = (r) => r.some((q, j) => r.slice(0, j).some((p) => p.genId === q.genId && p.om2Key === q.om2Key));
+  const plantRate = R2.dose.filter(twiceKept).length / R2.dose.length; info.echoPlant = `${pct(plantRate)} of doses with keys taken away`;
+  // Its margin (cfg.echoPlantOver, 5 points unless a lesson says why less): how far over the rule's own rate the doses with keys taken away
+  // must come.
+  plants.echo = plantRate > rate(RG.dose) + (cfg.echoPlantOver || 0.05);
+  // 14. The truth judge on every explanation, reason and tile's name; its plants, false sentences each put alone in a real question.
+  const truthBad = []; let truthN = 0;
+  for (const g of BANKS) for (const q of q2000[g].slice(0, 600)) { const t = om2tTruths(q); truthN += t.n; truthBad.push(...t.bad.map((b) => `${g}: ${b}`)); }
+  bad.truths = truthBad.slice(0, 5); info.truths = truthN;
+  const firstOf = (g, f = () => true) => (q2000[g] || []).find(f);
+  const truthPlants = (() => { try { return cfg.truthPlants((g, f) => { const q = firstOf(g, f); if (!q) throw new Error(`no ${g} question fits its truth plant (has a prompt changed?)`); return q; }); } catch (err) { bad.truthPlants = [String(err.message).slice(0, 120)]; return {}; } })();
+  info.truthPlants = Object.keys(truthPlants).length; bad.truthPlants = bad.truthPlants || [];
+  info.truthPlantsMissed = Object.entries(truthPlants).filter(([, q]) => !q || !om2tTruths(q).bad.length).map(([k]) => k);
+  plants.truths = info.truthPlants >= 5 && info.truthPlantsMissed.length === 0;
+  // 15. The children who know part of the rule, each read over the rounds as built (a round passed at four right of five), under a bound
+  // about three points over its reading (cfg.children), each with a plant that builds the rounds again in a way that child would pass.
+  const need = L.moduleRules(MOD).toMaster;
+  const atLeast = (ps, k) => { let d = [1]; for (const pr of ps) { const nx = Array(d.length + 1).fill(0); d.forEach((v, i) => { nx[i] += v * (1 - pr); nx[i + 1] += v * pr; }); d = nx; } return d.slice(k).reduce((x, y) => x + y, 0); };
+  const passBy = (RR, rd) => RR.reduce((n2, r) => n2 + atLeast(r.map((q) => rd(q)), need), 0) / RR.length;
+  const pickBy = (q, want) => { const hit = q.choices.filter(want); return hit.length ? (hit.includes(q.answer) ? 1 / hit.length : 0) : 1 / q.choices.length; };
+  const firstChild = (q) => (String(q.choices[0]) === String(q.answer) ? 1 : 0);
+  // The top-row child: reads the graph's top row as the answer: taps its animal, says its count, says Yes when the row asked first is
+  // the top row and No when it is not, picks a sentence that names the top row's animal first, and taps the first graph of two.
+  const topChild = (q) => { const rows = om2tShown(q); const top = rows ? rows[0][0] : null;
+    if (isYN(q.genId)) { const m = /the ([a-z]+)\b/.exec(q.prompt); return top && m ? ((m[1] === top ? 'Yes' : 'No') === q.answer ? 1 : 0) : 0.5; }
+    if (q.choices.every((c) => om2tTile(c))) return firstChild(q);
+    if (q.choices.every((c) => /^\d+$/.test(c))) return pickBy(q, (c) => rows && +c === rows[0][1]);
+    if (q.choices.every((c) => om2tIcon(c))) return pickBy(q, (c) => om2tIcon(c) === top);
+    return pickBy(q, (c) => top && new RegExp(`^More friends like the ${top}\\b`).test(c)); };
+  const yesChild = (q) => (isYN(q.genId) ? (q.answer === 'Yes' ? 1 : 0) : 1 / q.choices.length);
+  // The longer-row child: sees which of two rows is longer and taps or says it (more, longer, a new picture's row by its animal, and at
+  // pre-K 4 the most and a row's count, which it can count), but at pre-K 3 cannot count (a count, and a graph told by counts, a guess),
+  // and at pre-K 4 knows nothing of the fewest (it taps the longest), the same number (a guess), how many more (a guess) or a new
+  // picture put in (a guess); of what a graph tells it picks a more sentence about the longer row, never the same.
+  const longerChild = (q) => { const g = q.genId; const rows = om2tShown(q);
+    if (/-(?:more|put)$/.test(g)) return 1;
+    if (g === 'p3-graph-yesno') return 1; if (g === 'p3-graph-make') return 1 / q.choices.length;
+    // At pre-K 3 a count it cannot make, but one picture alone it sees is one.
+    if (g === 'p3-graph-count') return om2tN(rows, /the ([a-z]+) best/.exec(q.prompt)[1]) === 1 ? pickBy(q, (c) => c === '1') : 1 / q.choices.length;
+    if (g === 'p4-graph-most') return /most\?$/.test(q.prompt) ? 1 : 0;
+    if (g === 'p4-graph-count') return /^How many friends/.test(q.prompt) ? 1 : 0.5;
+    if (g === 'p4-graph-yesno') return /^Do more/.test(q.prompt) ? 1 : 0.5;
+    if (g === 'p4-graph-join') return 0.5;
+    if (g === 'p4-graph-tells') { const m = /about the ([a-z]+) and the ([a-z]+)\?$/.exec(q.prompt); const a = om2tN(rows, m[1]); const b = om2tN(rows, m[2]); if (a === b) return 0.5; const lg = a > b ? m[1] : m[2]; return pickBy(q, (c) => new RegExp(`^More friends like the ${lg}\\b`).test(c)); }
+    return 0.5; };
+  const CHILDREN = { first: firstChild, top: topChild, yes: yesChild, longer: longerChild };
+  const dealtFor = (rd, banks = BANKS) => withGens(Object.fromEntries(banks.map((g) => [g, (gn) => (rng) => { for (let k = 0; k < 60; k += 1) { const q = { ...gn(rng), genId: g }; if (rd(q) === 1) return q; } return gn(rng); }])), () => blindRounds(L, MOD, 300).first);
+  const reads = Object.entries(cfg.children).map(([k, b]) => { const rd = CHILDREN[k]; const now = passBy(played, rd); const P = dealtFor(rd); return { k, b, now, planted: passBy(P, rd) }; });
+  info.children = reads.map((x) => `the ${x.k} child ${pct(x.now)} (bound ${pct(x.b)}, planted ${pct(x.planted)})`).join(', ');
+  bad.children = [...reads.filter((x) => x.now > x.b).map((x) => x.k), ...Object.keys(cfg.children).filter((k) => !CHILDREN[k])];
+  plants.children = reads.length >= 4 && reads.every((x) => x.planted > x.b);
+  const badNow = Object.keys(bad).filter((k) => bad[k].length); const missed = Object.keys(plants).filter((k) => !plants[k]);
+  return { banks: BANKS.length, read, info, bad, badNow, missed };
+};
+// A line's question as a bank would ask it (part 6), from the line's own graph: the graph it shows as the question's picture, the
+// animals of its rows as the tiles, the numbers one to five or six as a count's choices, a pair's two graphs as the tiles of a Listen
+// question (with the counts told before it) or of a new picture put in (with the graph before it, one less than each, as the picture),
+// and the answer the next sentence gives (an animal, a number word, Yes or No, a graph said by its rows, or a sentence). Undefined for a
+// line of another kind.
+const om2tLineQ = (age) => (g, s, ans, drawn, before) => { const na = om2tNorm(ans); const rows = drawn.one; const animal = (/^(?:the )?(dog|pig|fish|bird)\b/.exec(na) || [])[1];
+  const num = (/^(\d+)\b/.exec(na) || [])[1]; const yn = (/^(yes|no)\b/.exec(na) || [])[1];
+  const vis = rows ? { kind: 'graph', show: om2tTok(rows) } : null; const icons = rows ? rows.map(([t]) => `icon:${t}`) : [];
+  if (/-(?:more|most)$/.test(g)) return rows && animal ? { story: null, prompt: s, choices: icons, visual: vis, want: `icon:${animal}` } : null;
+  if (g === 'p3-graph-put') { const st = /A new friend likes the ([a-z]+) best\./.exec(before); return rows && animal && st ? { story: st[0], prompt: s, choices: icons, visual: { kind: 'graph', show: om2tTok(rows.map(([t, k]) => [t, t === st[1] && k > 1 ? k - 1 : k])) }, want: `icon:${animal}` } : null; }
+  if (/-count$/.test(g)) return rows && num ? { story: null, prompt: s, choices: Array.from({ length: age === 3 ? 5 : 6 }, (_, i) => String(i + 1)), visual: vis, want: String(num) } : null;
+  if (/-yesno$/.test(g)) return rows && yn ? { story: null, prompt: s, choices: ['Yes', 'No'], visual: vis, want: yn === 'yes' ? 'Yes' : 'No' } : null;
+  if (g === 'p3-graph-make') { const st = /Listen\. ([A-Z][^.!?]*)\./.exec(before); const said = /^the graph with ((?:\d+ [a-z]+ pictures?(?:, and |, | and )?)+)$/.exec(na); if (!st || !said || !drawn.pair) return null;
+    return { story: `Listen. ${st[1]}.`, prompt: s, choices: drawn.pair.map((r) => `graph:${om2tTok(r)}`), visual: null, want: `graph:${om2tTok(om2tSaidRows(said[1]) || [])}` }; }
+  if (g === 'p4-graph-join') { const st = /A new friend likes the ([a-z]+) best\./.exec(before); const said = /^the graph with ((?:\d+ [a-z]+ pictures?(?:, and |, | and )?)+)$/.exec(na); if (!st || !said || !drawn.pair || !drawn.before) return null;
+    return { story: st[0], prompt: s, choices: drawn.pair.map((r) => `graph:${om2tTok(r)}`), visual: { kind: 'graph', show: om2tTok(drawn.before) }, want: `graph:${om2tTok(om2tSaidRows(said[1]) || [])}` }; }
+  if (g === 'p4-graph-tells') { const m = /^What does the graph tell us about the ([a-z]+) and the ([a-z]+)\?$/.exec(s); if (!rows || !m) return null; const A = m[1]; const B = m[2];
+    return { story: null, prompt: s, choices: [`More friends like the ${A} best than the ${B}.`, `More friends like the ${B} best than the ${A}.`, `The same number of friends like the ${A} and the ${B} best.`], visual: vis, want: `${ans.replace(/, since .*$/, '').replace(/[.!]$/, '')}.` }; }
+  return undefined; };
+{ await (async () => {
+  const swap = (ls, re, f) => ls.map((l) => (re.test(l.say) ? f({ ...l }) : l));
+  const r = await om2tLesson({ mod: 'our-class-graph', age: 3, names: ['Hattie'], nameLine: 1, paint: 'P253', paintStep: 1, page: 'D372', pin: ['very-first-steps-pk3', 41], requires: ['show-how-many'], inPart: 2,
+    quotes: ['V.D.4 (participates in group activities of collecting data and contributing to creating a simple graph or chart with adult support.)', 'P-SCI 6 (analyzes results, draws conclusions, and communicates results), whose 36 to 48 month progression reads "With adult assistance, analyzes and interprets data. Draws conclusions and provides simple descriptions of results.'],
+    ways: { 'p3-graph-put': [{ name: 'put', ask: /^Which row does the new picture go in\?$/ }], 'p3-graph-make': [{ name: 'make', ask: /^Which graph shows that\?$/ }],
+      'p3-graph-more': [{ name: 'row', ask: /^Which row has more\?$/ }, { name: 'animal', ask: /^Which animal do more friends like best\?$/ }],
+      'p3-graph-count': [{ name: 'count', ask: /^How many friends like the [a-z]+ best\?$/ }],
+      'p3-graph-yesno': [{ name: 'longer', ask: /^Is the [a-z]+ row longer than the [a-z]+ row\?$/ }, { name: 'more', ask: /^Do more friends like the [a-z]+ best than the [a-z]+\?$/ }] },
+    // Where the graph tells the answer to a child who reads it, which is the lesson: the longer row is the row with more, and a row's
+    // count is its pictures.
+    pictureIsLesson: { 'p3-graph-more': 'the longer row is the row with more, which a child who reads the graph sees in it, and that is the lesson', 'p3-graph-count': 'a row\'s count is its pictures, counted in the graph, which is the lesson' },
+    // Where the words told tell the answer to a child who knows the rule, which is the lesson: one picture in the row of the animal a
+    // friend likes, and a graph made from the counts said.
+    askedIsLesson: { 'p3-graph-put': 'the friend\'s animal told, its row is the answer, since one picture goes in the row of the animal that friend likes best, which is the lesson', 'p3-graph-make': 'the counts told, the graph with those pictures is the answer, which is the lesson' }, tilesIsLesson: {},
+    roundEcho: 0.02, doseEcho: 0.05, children: { first: 0.17, top: 0.25, yes: 0.18, longer: 0.77 },
+    namedPlant: /\bfish\b/,
+    wayPlant: (ls) => ['p3-graph-yesno longer', ls.map((l) => ({ ...l, say: l.say.replace('Is the pig row longer than the dog row? No! Is the dog row longer than the pig row? Yes!', 'The pig row is not longer than the dog row.') }))],
+    linePlants: (ls) => ({ count: swap(ls, /^Here is our class graph/, (l) => ({ ...l, say: l.say.replace('one, two, three. Three friends', 'one, two. Two friends') })), longer: swap(ls, /^The pig row is shorter/, (l) => ({ ...l, say: l.say.replace('The pig row is shorter', 'The pig row is longer') })),
+      grows: swap(ls, /^More friends tell/, (l) => ({ ...l, show: { kind: 'graph', show: 'dog2.pig3' } })), make: swap(ls, /^Listen\./, (l) => ({ ...l, say: l.say.replace('The graph with two fish pictures and one dog picture!', 'The graph with one fish picture and two dog pictures!') })),
+      under: swap(ls, /^The next friend/, (l) => ({ ...l, show: { kind: 'graph', show: 'pig1.dog1' } })), more: swap(ls, /^Here is a graph with a fish row/, (l) => ({ ...l, say: l.say.replace('Do more friends like the pig best than the fish? No!', 'Do more friends like the pig best than the fish? Yes!') })) }),
+    nears: (nearOf) => ({ more: nearOf('p3-graph-more', () => true, (q) => ({ ...q, visual: { kind: 'graph', show: om2tTok(om2tShown(q).map(([t, k], i) => [t, om2tShown(q)[1 - i][1]])) } })),
+      count: nearOf('p3-graph-count', (q) => om2tShown(q)[0][1] !== om2tShown(q)[1][1], (q) => ({ ...q, prompt: q.prompt.replace(/the ([a-z]+) best/, (m, t) => `the ${om2tShown(q).find((x) => x[0] !== t)[0]} best`) })),
+      yesno: nearOf('p3-graph-yesno', () => true, (q) => ({ ...q, visual: { kind: 'graph', show: om2tTok(om2tShown(q).map(([t, k], i) => [t, om2tShown(q)[1 - i][1]])) } })),
+      put: nearOf('p3-graph-put', () => true, (q) => ({ ...q, story: q.story.replace(/the ([a-z]+) best/, (m, t) => `the ${om2tShown(q).find((x) => x[0] !== t)[0]} best`) })),
+      make: nearOf('p3-graph-make', (q) => { const m = /^Listen\. (\w+) .*, and (\w+) /.exec(q.story); return !!m && m[1].toLowerCase() !== m[2].toLowerCase(); }, (q) => ({ ...q, story: q.story.replace(/^Listen\. ([A-Z][a-z]+) (friends? likes?) the ([a-z]+) best, and ([a-z]+) (friends? likes?) the ([a-z]+) best\.$/, (m, a, f1, x, b, f2, y) => `Listen. ${b.replace(/^./, (c) => c.toUpperCase())} ${f2} the ${x} best, and ${a.toLowerCase()} ${f1} the ${y} best.`) })) }),
+    truthPlants: (first) => { const mo = first('p3-graph-more'); const co = first('p3-graph-count'); const yn = first('p3-graph-yesno', (q) => q.answer === 'Yes' && /^Is the/.test(q.prompt)); const pu = first('p3-graph-put'); const mk = first('p3-graph-make');
+      const moO = mo.choices.find((c) => c !== mo.answer); const coO = co.choices.find((c) => c !== co.answer); const mkO = mk.choices.find((c) => c !== mk.answer);
+      return { more: { ...mo, explain: mo.explain.replace(' is longer,', ' is shorter,') }, count: { ...co, explain: co.explain.replace(/: ([a-z, ]+)\.$/, ': one, two, three, four, five, six.') },
+        countWhy: { ...co, whyNot: { ...co.whyNot, [coO]: { ...co.whyNot[coO], why: co.whyNot[coO].why.replace(/too (few|many)/, (m, w) => `too ${w === 'few' ? 'many' : 'few'}`) } } },
+        yesno: { ...yn, whyNot: { No: { name: 'No', why: yn.whyNot.No.why.replace(', but it is longer than', ', but it is shorter than') } } }, put: { ...pu, explain: pu.explain.replace(/goes in the ([a-z]+) row\.$/, (m, t) => `goes in the ${om2tShown(pu).find((x) => x[0] !== t)[0]} row.`) },
+        moreWhy: { ...mo, whyNot: { [moO]: { ...mo.whyNot[moO], why: mo.whyNot[moO].why.replace('is shorter', 'is longer') } } }, make: { ...mk, whyNot: { [mkO]: { ...mk.whyNot[mkO], why: mk.whyNot[mkO].why.replace(/^has (\w+)/, 'has six') } } } }; } });
+  ok(`Our class graph holds its rules (pass OM, engineer E2): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice, of the bound) ${r.info.habits.join(', ')}; the tiles offered alone ${r.info.words.join(', ')}; the question alone ${r.info.asked.join(', ')} (its plant ${r.info.askedPlant}); one word ${r.info.yesno.join(', ')}; ${r.info.nears} near misses; ${r.info.graphs} graphs read as this test reads them; the echo ${r.info.echo} (${r.info.echoPlant}); ${r.info.truths} sentences and names read true (${r.info.truthPlants} planted false ones caught${r.info.truthPlantsMissed.length ? `, missed ${r.info.truthPlantsMissed.join(' ')}` : ''}); ${r.info.ways} ways of asking modeled; ${r.info.named} animals drawn and named on a line; the children ${r.info.children}; ${r.info.linePlants} line plants${r.info.linePlantsMissed.length ? ` (missed ${r.info.linePlantsMissed.join(' ')})` : ''}`,
+    r.badNow.length === 0 && r.missed.length === 0, JSON.stringify({ bad: Object.fromEntries(r.badNow.map((k) => [k, r.bad[k]])), missed: r.missed }));
+})(); }
+{ await (async () => {
+  const swap = (ls, re, f) => ls.map((l) => (re.test(l.say) ? f({ ...l }) : l));
+  const r = await om2tLesson({ mod: 'reading-a-picture-graph', age: 4, names: ['Zeke'], nameLine: 0, paint: 'P254', paintStep: 0, page: 'D373', pin: ['first-steps-pk', 45], requires: ['more-and-fewer-5', 'show-ten'], inPart: 2,
+    quotes: ['V.D.4 (participates in group activities of collecting data, contributing to creating a simple graph or chart, and describing the results with adult support.)', 'P-SCI 6 (analyzes results, draws conclusions, and communicates results), whose 48 to 60 month progression reads "With increasing independence, analyzes and interprets data and draws conclusions.'],
+    ways: { 'p4-graph-most': [{ name: 'most', ask: /^Which row has the most\?$/ }, { name: 'fewest', ask: /^Which row has the fewest\?$/ }],
+      'p4-graph-count': [{ name: 'count', ask: /^How many friends like the [a-z]+ best\?$/ }, { name: 'more', ask: /^How many more friends like the [a-z]+ best than the [a-z]+\?$/ }],
+      'p4-graph-yesno': [{ name: 'more', ask: /^Do more friends like the [a-z]+ best than the [a-z]+\?$/ }, { name: 'same', ask: /^Do the same number of friends like the [a-z]+ and the [a-z]+ best\?$/ }],
+      'p4-graph-join': [{ name: 'join', ask: /^Which graph shows the new picture put in\?$/ }], 'p4-graph-tells': [{ name: 'tells', ask: /^What does the graph tell us about the [a-z]+ and the [a-z]+\?$/ }] },
+    // Where the graph tells the answer to a child who reads it, which is the lesson: the longest or the shortest row, and which of two
+    // rows is longer or whether they are just as long.
+    pictureIsLesson: { 'p4-graph-most': 'the longest or the shortest row is the answer, which a child who reads the graph sees in it, and that is the lesson', 'p4-graph-tells': 'which of two rows is longer, or that they are just as long, is the answer, read in the graph, which is the lesson' },
+    // Where the words told tell the answer to a child who knows the rule: the friend's animal told, the graph with one more picture in its
+    // row.
+    askedIsLesson: { 'p4-graph-join': 'the new friend\'s animal told, the graph with one more picture in that row is the answer, which is the lesson' }, tilesIsLesson: {},
+    roundEcho: 0.02, doseEcho: 0.05, children: { first: 0.13, top: 0.14, yes: 0.13, longer: 0.5 },
+    namedPlant: /\bbird\b/,
+    wayPlant: (ls) => ['p4-graph-yesno same', ls.map((l) => ({ ...l, say: l.say.replace('Do the same number of friends like the fish and the pig best? Yes!', 'The fish row and the pig row match.').replace('Do the same number of friends like the dog and the pig best? No!', 'The dog row and the pig row do not match.') }))],
+    linePlants: (ls) => ({ most: swap(ls, /^Which row has the most\?/, (l) => ({ ...l, say: l.say.replace('with four dog pictures', 'with three dog pictures') })), fewest: swap(ls, /^Which row has the fewest\?/, (l) => ({ ...l, show: { kind: 'graph', show: 'dog4.pig3.bird1' } })),
+      howMany: swap(ls, /^How many more friends like the dog/, (l) => ({ ...l, say: l.say.replace('so one more friend likes the dog best', 'so two more friends like the dog best') })), same: swap(ls, /^Do the same number of friends like the dog/, (l) => ({ ...l, show: { kind: 'graph', show: 'fish2.pig2.dog2' } })),
+      tells: swap(ls, /^What does the graph tell us/, (l) => ({ ...l, say: l.say.replace('More friends like the dog best than the fish, since', 'More friends like the fish best than the dog, since') })), join: swap(ls, /^Back to Zeke/, (l) => ({ ...l, say: l.say.replace('The pig row gets one more picture', 'The bird row gets one more picture') })) }),
+    nears: (nearOf) => ({ most: nearOf('p4-graph-most', () => true, (q) => ({ ...q, prompt: q.prompt.includes('most') ? 'Which row has the fewest?' : 'Which row has the most?' })),
+      count: nearOf('p4-graph-count', (q) => /^How many friends/.test(q.prompt) && new Set(om2tShown(q).map((x) => x[1])).size > 1, (q) => ({ ...q, prompt: q.prompt.replace(/the ([a-z]+) best/, (m, t) => `the ${om2tShown(q).find((x) => x[1] !== om2tN(om2tShown(q), t))[0]} best`) })),
+      more: nearOf('p4-graph-count', (q) => /^How many more/.test(q.prompt), (q) => ({ ...q, visual: { kind: 'graph', show: om2tTok(om2tShown(q).map(([t, k]) => [t, t === /like the ([a-z]+) best/.exec(q.prompt)[1] ? k + 1 : k])) } })),
+      yesno: nearOf('p4-graph-yesno', (q) => { const m = /^Do more friends like the ([a-z]+) best than the ([a-z]+)\?$/.exec(q.prompt); return !!m && om2tN(om2tShown(q), m[1]) !== om2tN(om2tShown(q), m[2]); }, (q) => ({ ...q, prompt: q.prompt.replace(/^Do more friends like the ([a-z]+) best than the ([a-z]+)\?$/, 'Do more friends like the $2 best than the $1?') })),
+      join: nearOf('p4-graph-join', () => true, (q) => ({ ...q, visual: { kind: 'graph', show: om2tTok(om2tShown(q).map(([t, k]) => [t, t === /the ([a-z]+) best/.exec(q.story)[1] ? k + 1 : k])) } })),
+      tells: nearOf('p4-graph-tells', (q) => !/same/i.test(q.answer), (q) => ({ ...q, visual: { kind: 'graph', show: om2tTok(om2tShown(q).map(([t, k]) => [t, t === /about the ([a-z]+)/.exec(q.prompt)[1] ? om2tN(om2tShown(q), /and the ([a-z]+)\?$/.exec(q.prompt)[1]) : k])) } })) }),
+    truthPlants: (first) => { const mo = first('p4-graph-most', (q) => /most/.test(q.prompt)); const hm = first('p4-graph-count', (q) => /^How many more/.test(q.prompt)); const sm = first('p4-graph-yesno', (q) => /same/.test(q.prompt) && q.answer === 'Yes'); const jn = first('p4-graph-join'); const tl = first('p4-graph-tells');
+      const moO = mo.choices.find((c) => c !== mo.answer); const jnO = jn.choices.find((c) => c !== jn.answer); const tlO = tl.choices.find((c) => c !== tl.answer);
+      return { most: { ...mo, explain: mo.explain.replace('is the longest', 'is the shortest') }, mostWhy: { ...mo, whyNot: { ...mo.whyNot, [moO]: { ...mo.whyNot[moO], why: mo.whyNot[moO].why.replace('another row is longer', 'no row is longer') .replace(/row has (\w+)/, 'row has six') } } },
+        howMany: { ...hm, explain: hm.explain.replace(/ is (\w+) more than /, (m, w) => ` is ${w === 'one' ? 'two' : 'one'} more than `) }, same: { ...sm, explain: sm.explain.replace(/with (\w+) pictures each/, (m, w) => `with ${w === 'six' ? 'five' : 'six'} pictures each`) },
+        join: { ...jn, whyNot: { [jnO]: { ...jn.whyNot[jnO], why: jn.whyNot[jnO].why.replace(/adds a ([a-z]+) picture/, `adds a ${/the ([a-z]+) best/.exec(jn.story)[1]} picture`) } } },
+        tells: { ...tl, whyNot: { ...tl.whyNot, [tlO]: { ...tl.whyNot[tlO], why: tl.whyNot[tlO].why.replace(', and it is not.', ', and it is.').replace(', and they are not.', ', and they are.') } } } }; } });
+  ok(`Reading a picture graph holds its rules (pass OM, engineer E2): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice, of the bound) ${r.info.habits.join(', ')}; the tiles offered alone ${r.info.words.join(', ')}; the question alone ${r.info.asked.join(', ')} (its plant ${r.info.askedPlant}); one word ${r.info.yesno.join(', ')}; ${r.info.nears} near misses; ${r.info.graphs} graphs read as this test reads them; the echo ${r.info.echo} (${r.info.echoPlant}); ${r.info.truths} sentences and names read true (${r.info.truthPlants} planted false ones caught${r.info.truthPlantsMissed.length ? `, missed ${r.info.truthPlantsMissed.join(' ')}` : ''}); ${r.info.ways} ways of asking modeled; ${r.info.named} animals drawn and named on a line; the children ${r.info.children}; ${r.info.linePlants} line plants${r.info.linePlantsMissed.length ? ` (missed ${r.info.linePlantsMissed.join(' ')})` : ''}`,
     r.badNow.length === 0 && r.missed.length === 0, JSON.stringify({ bad: Object.fromEntries(r.badNow.map((k) => [k, r.bad[k]])), missed: r.missed }));
 })(); }
 // Every kind held (pass OL, Mikey's answer to Q157, "Q157 - B", tried on Which holds more? first). In plain terms: a round of a lesson

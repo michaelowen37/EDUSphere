@@ -25789,6 +25789,7 @@ function PREK_MODULES() {
             },
             sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.2 (recognizes and compares the capacity of containers through hands-on experiences with liquids and other materials and uses language including full, empty, more, less, or same amount.), in part, since the lesson teaches full and empty, and compares how much two containers hold by filling one right to the top and pouring it all into the other, the one whose water spills over holding more and the other less, and two that fill each other right to the top holding the same amount, with a glass, a bowl, a jar, a pot, a vase, a bucket and a tub of water, and with blue and orange jars and cups, named only by their colors, each name on two shapes, so only the pour tells, teaches that a taller container does not always hold more, and asks the child which holds more, which holds less, yes or no about the same amount, more and less, asked about either container, what a pour does when we know which holds more, which holds less or that they hold the same amount, and which one is full or empty, with a turn of the child\'s own to pour water or sand with a grown-up right beside them, say which holds more, and help pour it all out, while the child\'s own hands-on comparing with liquids and other materials and the child\'s own use of the words full, empty, more, less and same amount in talk are the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 48 to 60 month progression reads "With some adult support, uses measurable attributes to make comparisons, such as identifies objects as the same/different and more/less.", since the lesson compares how much containers hold, more, less or the same amount, by pouring one into the other, the voice the adult support.'],
             generators: ['p4-hold-spill', 'p4-hold-room', 'p4-hold-yesno', 'p4-hold-what', 'p4-hold-full'],
+            kindsHeld: true,
         },
         {
             id: 'which-is-heavier',
@@ -71707,7 +71708,9 @@ function buildAttempt(moduleId, seed, passedIds, options = {}) {
     if (!mod)
         throw new Error(`Unknown module: ${moduleId}`);
     const rng = makeRng(seed);
-    const order = shuffle(rng, mod.generators);
+    const shuffled = shuffle(rng, mod.generators);
+    const firstKinds = mod.kindsHeld ? (options.missedKinds || []).filter((g) => shuffled.includes(g)) : [];
+    const order = [...shuffled.filter((g) => firstKinds.includes(g)), ...shuffled.filter((g) => !firstKinds.includes(g))];
     const core = [];
     const howMany = moduleRules(moduleId).questions * dose;
     const taken = (q, list) => { const k = questionKey(q); return list.some((c) => questionKey(c) === k); };
@@ -71772,7 +71775,16 @@ function buildAttempt(moduleId, seed, passedIds, options = {}) {
             review2 = { moduleId: rm2.id, question: fresh(pick(rng, rm2.generators), [], rm2.id) };
         }
     }
-    return { moduleId, seed, core, review, review2, dose };
+    let spares = null;
+    if (mod.kindsHeld && dose === 1 && !options.quickCheck && core.length === moduleRules(moduleId).questions) {
+        spares = {};
+        for (const g of banks) {
+            const s = fresh(g, core);
+            if (!same(s, core) && !echoes(s, core))
+                spares[g] = s;
+        }
+    }
+    return { moduleId, seed, core, review, review2, dose, ...(spares ? { spares } : {}) };
 }
 function recentMisses(events, days = 30) {
     const since = Date.now() - days * 24 * 3600 * 1000;
@@ -71863,7 +71875,30 @@ function isMasteredAttempt(event) {
         return false;
     const rules = moduleRules(event.moduleId);
     const need = event.coreTotal && event.coreTotal !== rules.questions ? Math.ceil(rules.toMaster * event.coreTotal / rules.questions) : rules.toMaster;
-    return event.coreCorrect >= need;
+    return event.coreCorrect >= need && !kindMissedWhole(event);
+}
+function kindsHeld(moduleId) { const mod = getModule(moduleId); return !!(mod && mod.kindsHeld); }
+function kindsMissedIn(results) {
+    const right = new Set((results || []).filter((r) => r && r.correct).map((r) => r.genId));
+    return [...new Set((results || []).filter((r) => r && r.genId && !right.has(r.genId)).map((r) => r.genId))];
+}
+function kindMissedWhole(event) {
+    return !!(event && event.type === 'attempt_completed' && kindsHeld(event.moduleId) && kindsMissedIn(event.core).length > 0);
+}
+function kindsMissedLast(events, moduleId) {
+    if (!kindsHeld(moduleId))
+        return [];
+    const resets = lessonResetTimes(activeEvents(events || []));
+    const last = activeEvents(events || []).filter((e) => e && e.type === 'attempt_completed' && e.moduleId === moduleId && !e.quickCheck && !clearedByLessonReset(resets, moduleId, e.at)).pop();
+    return last ? kindsMissedIn(last.core) : [];
+}
+function reaskSlot(attempt, coreResults) {
+    if (!attempt || !attempt.spares || attempt.reasked || !Array.isArray(attempt.core) || (coreResults || []).length !== attempt.core.length - 1)
+        return attempt;
+    const kind = kindsMissedIn(coreResults).find((g) => attempt.spares[g]);
+    if (!kind)
+        return attempt;
+    return { ...attempt, core: [...attempt.core.slice(0, -1), attempt.spares[kind]], reasked: kind };
 }
 function makeWritingEvent(moduleId, prompt, text, checklist, startedAt, finishedAt) {
     return { type: 'writing_submitted', at: finishedAt, startedAt, moduleId, prompt, text: String(text || ''), checklist: checklist || [], words: String(text || '').trim().split(/\s+/).filter(Boolean).length };
@@ -73821,6 +73856,8 @@ function moduleStory(learnerName, events, moduleId, now = new Date().toISOString
         const were = a.coreCorrect === 1 ? 'was' : 'were';
         if (passed)
             parts.push(`On ${which}, ${a.coreCorrect} out of ${a.coreTotal} ${were} answered correctly, which is a pass.`);
+        else if (kindMissedWhole(a))
+            parts.push(`On ${which}, ${a.coreCorrect} out of ${a.coreTotal} ${were} answered correctly, but every question of one kind was missed, so it is not yet a pass, and the module stayed open for more practice.`);
         else
             parts.push(`On ${which}, ${a.coreCorrect} out of ${a.coreTotal} ${were} answered correctly, which is not yet a pass, so the module stayed open for more practice.`);
     });
@@ -91358,7 +91395,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-16 07:20 PM CST';
+const BUILD_STAMP = '2026-12-16 09:50 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -108227,7 +108264,7 @@ function EduSphereScreens() {
         const dose = boostModuleId === moduleId ? 3 : 1;
         if (dose > 1)
             setBoostModuleId(null);
-        setAttempt(buildAttempt(moduleId, seed, progress.passedIds, { dose, avoid: recentPrompts(record ? record.events : [], moduleId, 2), missed: recentMisses(record ? record.events : []), probe: probeIds(record ? record.events : []) }));
+        setAttempt(buildAttempt(moduleId, seed, progress.passedIds, { dose, avoid: recentPrompts(record ? record.events : [], moduleId, 2), missed: recentMisses(record ? record.events : []), probe: probeIds(record ? record.events : []), missedKinds: kindsMissedLast(record ? record.events : [], moduleId) }));
         setQIndex(0);
         setGiven('');
         setChecked(false);
@@ -108300,8 +108337,13 @@ function EduSphereScreens() {
             setReviewResult({ moduleId: attempt.review.moduleId, ...result });
         else if (isReviewQ)
             setReview2Result({ moduleId: attempt.review2.moduleId, ...result });
-        else
-            setCoreResults((r) => [...r, result]);
+        else {
+            const nextResults = [...coreResults, result];
+            setCoreResults(nextResults);
+            const again = reaskSlot(attempt, nextResults);
+            if (again !== attempt)
+                setAttempt(again);
+        }
         setWasCorrect(correct);
         setChecked(true);
         setWrongWay(false);

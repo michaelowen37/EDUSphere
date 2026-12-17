@@ -2791,6 +2791,72 @@ const ok1tTruths = (q) => { const bad = []; let n = 0; const sents = (t) => Stri
       if (!r.read || r.claims.some((x) => !x) || meant !== false || !(new RegExp(d ? `the ${ok1tSay(d)} is heavier` : 'they weigh the same').test(w.why))) bad.push(`reason for ${c}: ${w.why}`); continue; }
     run(w.why, subj, `reason for ${c}`); }
   return { n, bad }; };
+// Now, next and later and Morning and afternoon (pass OM, engineer E1), read again by this test: PREK_DERIVE's ten entries and
+// om1tLesson's parts read every question, reason and lesson line by this test's own tables, never the code's, so the code's OM1_DAY3,
+// OM1_DAY4, OM1_MOMENTS and om1When are only compared with them. In plain terms: OM1T_DAY is each child's day in order, copied by hand from
+// the lessons' design (Gustavo's six things at pre-K 3, Valeria's eight at pre-K 4); OM1T_SAY each thing's name as a child hears it,
+// OM1T_DOES and OM1T_DO the words a sentence says it by (Gustavo eats lunch, does Valeria eat lunch); OM1T_PART each thing's part of the
+// day (the morning before lunch, the afternoon after it, until supper). A sky's part is read from the drawing itself, src/ui.jsx's
+// OM1_SUN_AT and its hill: a sun low on the left, just up over the hill, is the morning, and a sun on the right, clear of the hill, the
+// afternoon, so a drawing that puts a sun in the wrong place answers nothing. Next is the thing right after now, later two or more after,
+// and done already any before now.
+const OM1T_DAY = { 3: ['wake', 'breakfast', 'blocks', 'lunch', 'park', 'bed'], 4: ['wake', 'breakfast', 'blocks', 'lunch', 'rest', 'park', 'supper', 'bed'] };
+const OM1T_WHO = { 3: 'Gustavo', 4: 'Valeria' };
+const OM1T_SAY = { wake: 'waking up', breakfast: 'breakfast', blocks: 'playing with blocks', lunch: 'lunch', rest: 'rest time', park: 'the park', supper: 'supper', bed: 'bedtime' };
+const OM1T_DOES = { wake: 'wakes up', breakfast: 'eats breakfast', blocks: 'plays with blocks', lunch: 'eats lunch', rest: 'has rest time', park: 'plays at the park', supper: 'eats supper', bed: 'goes to bed' };
+const OM1T_DO = { wake: 'wake up', breakfast: 'eat breakfast', blocks: 'play with blocks', lunch: 'eat lunch', rest: 'rest', park: 'play at the park', supper: 'eat supper', bed: 'go to bed' };
+const OM1T_PART = { wake: 'morning', breakfast: 'morning', blocks: 'morning', lunch: 'midday', rest: 'afternoon', park: 'afternoon', supper: 'evening', bed: 'night' };
+const OM1T_EDGE = { morning: 'before', afternoon: 'after' };
+const OM1T_SUN_SAID = { morning: 'the sun low on one side, just up over the hill', afternoon: 'the sun on the other side of the sky, going down' };
+const om1tKey = (tab, s) => Object.keys(tab).find((k) => tab[k] === String(s || '').toLowerCase()) || null;
+// A sky's part from the drawing (src/ui.jsx): the sun's place (OM1_SUN_AT) and the hill's top at the sun's x (the sky's hill path, two
+// curves whose middle points sit halfway across, so x runs evenly along each). The morning: the sun in the left two fifths of the sky's
+// box, its lowest point no more than four units over the hill (just up over it, or half behind it); the afternoon: the sun in the right
+// two fifths, its lowest point four units or more clear of the hill. Anything else is neither, and answers nothing.
+const om1tSkyRead = (UI) => { const at = /const OM1_SUN_AT = \{([^}]*)\}/.exec(UI); const hill = /<path d="M4 (\d+) Q(\d+) (\d+) (\d+) (\d+) Q(\d+) (\d+) (\d+) (\d+) L96 82[^"]*" fill=\{OM1_HILL\} \/>/.exec(UI);
+  const r = +((/\{om1Sun\(x, y, (\d+)\)\}/.exec(UI) || [])[1]); const out = {}; if (!at || !hill || !r) return out;
+  const [y0, cx1, cy1, x2, y2, cx2, cy2, x3, y3] = hill.slice(1).map(Number);
+  const q = (a, c, b, t) => (1 - t) ** 2 * a + 2 * (1 - t) * t * c + t * t * b;
+  const hillY = (x) => (x <= x2 ? q(y0, cy1, y2, (x - 4) / (x2 - 4)) : q(y2, cy2, y3, (x - x2) / (x3 - x2)));
+  for (const m of at[1].matchAll(/([a-z0-9]+): \[(\d+), (\d+)\]/g)) { const x = +m[2]; const y = +m[3]; const rel = (x - 4) / 92; const gap = hillY(x) - (y + r);
+    out[m[1]] = rel < 0.4 && gap <= 4 ? 'morning' : rel > 0.6 && gap >= 4 ? 'afternoon' : null; }
+  return out; };
+const OM1T_SKY = om1tSkyRead(readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'));
+const om1tTile = (c) => { const m = /^day:([a-z0-9]+)$/.exec(String(c)); return m && (OM1T_SAY[m[1]] || Object.hasOwn(OM1T_SKY, m[1])) ? m[1] : null; };
+const om1tTiles = (q) => { const ts = (q.choices || []).map(om1tTile); return ts.length === 2 && ts.every(Boolean) && ts[0] !== ts[1] ? ts : null; };
+const om1tOff = (age, a, b) => { const d = OM1T_DAY[age]; return d.includes(a) && d.includes(b) ? d.indexOf(b) - d.indexOf(a) : null; };
+const om1tDrawn = (q, n) => { const v = q.visual || {}; return v.kind === 'day' && Array.isArray(v.show) && v.show.length === n && v.show.every((t) => OM1T_SAY[t]) ? v.show : null; };
+// Now, from the story (Now Gustavo eats lunch.), and it must be the one thing drawn above the question.
+const om1tNowOf = (q, age) => { const m = new RegExp(`^Now ${OM1T_WHO[age]} ([a-z ]+)\\.$`).exec(q.story || ''); const t = m && om1tKey(OM1T_DOES, m[1]); const d = om1tDrawn(q, 1); return t && d && d[0] === t && OM1T_DAY[age].includes(t) ? t : null; };
+// The derivations (PREK_DERIVE's ten entries). What comes next (the tile right after now), which comes later (the one tile two or more
+// after now, beside one done already), is a thing now, next or later, does a thing come next or later, and what a child does now, next
+// or later after two things are told (pre-K 3); which one is in the morning or the afternoon, which picture shows the morning or the
+// afternoon (by the sun drawn), what comes before or after a thing, and yes or no about before, after, the morning and the afternoon (pre-K
+// 4). Each gives null for a question it cannot read, or whose picture is not the one its words name.
+const om1tNext = (age) => (q) => { const now = om1tNowOf(q, age); const ts = om1tTiles(q); if (!now || !ts || ts.includes(now) || !ts.every((t) => OM1T_DAY[age].includes(t))) return null;
+  if (q.prompt === 'What comes next?') { const hit = ts.filter((t) => om1tOff(age, now, t) === 1); return hit.length === 1 ? `day:${hit[0]}` : null; }
+  // Later is two or more after now, some time from now; the other tile is the thing right after now, which comes next, or one done
+  // already, so exactly one tile is two or more after now.
+  if (q.prompt === 'Which comes later?') { const offs = ts.map((t) => om1tOff(age, now, t)); const hit = ts.filter((t, i) => offs[i] >= 2); return hit.length === 1 && offs.every((o) => o !== null && o !== 0) ? `day:${hit[0]}` : null; }
+  return null; };
+const om1tWhen3 = (q) => { const m = /^Is ([a-z ]+) now, next or later\?$/.exec(q.prompt || ''); const now = om1tNowOf(q, 3); const t = m && om1tKey(OM1T_SAY, m[1]);
+  if (!now || !t || JSON.stringify(q.choices) !== JSON.stringify(['Now', 'Next', 'Later'])) return null; const o = om1tOff(3, now, t); return o === 0 ? 'Now' : o === 1 ? 'Next' : o >= 2 ? 'Later' : null; };
+const om1tYesNo3 = (q) => { const m = /^Does ([a-z ]+) come (next|later)\?$/.exec(q.prompt || ''); const now = om1tNowOf(q, 3); const t = m && om1tKey(OM1T_SAY, m[1]); if (!now || !t || t === now) return null; const o = om1tOff(3, now, t);
+  if (m[2] === 'next') return o === 1 ? 'Yes' : 'No'; return o === 1 ? null : o >= 2 ? 'Yes' : 'No'; };
+const om1tTold3 = (q) => { const st = /^Listen\. Gustavo ([a-z ]+) now, and (next|later) he ([a-z ]+)\.$/.exec(q.story || ''); const m = /^What does Gustavo do (now|next|later)\?$/.exec(q.prompt || '') || (q.prompt === 'What is Gustavo doing now?' ? [q.prompt, 'now'] : null); const ts = om1tTiles(q);
+  if (!st || !m || !ts || q.visual) return null; const a = om1tKey(OM1T_DOES, st[1]); const b = om1tKey(OM1T_DOES, st[3]); if (!a || !b || !ts.includes(a) || !ts.includes(b)) return null;
+  const o = om1tOff(3, a, b); if (!(st[2] === 'next' ? o === 1 : o >= 2)) return null; return m[1] === 'now' ? `day:${a}` : m[1] === st[2] ? `day:${b}` : null; };
+const om1tPart4 = (q) => { const m = /^Which one (?:does Valeria do|comes) in the (morning|afternoon)\?$/.exec(q.prompt || ''); const ts = om1tTiles(q); if (!m || !ts || q.visual || q.story) return null;
+  const parts = ts.map((t) => OM1T_PART[t]); if (!parts.includes('morning') || !parts.includes('afternoon')) return null; return `day:${ts[parts.indexOf(m[1])]}`; };
+const om1tSky4 = (q) => { const m = /^Which picture shows the (morning|afternoon)\?$/.exec(q.prompt || ''); const ts = om1tTiles(q); if (!m || !ts || q.visual || q.story) return null;
+  const parts = ts.map((t) => OM1T_SKY[t] || null); if (!parts.includes('morning') || !parts.includes('afternoon')) return null; return `day:${ts[parts.indexOf(m[1])]}`; };
+const om1tBefore4 = (q) => { const m = /^What does Valeria do (before|after) ([a-z ]+)\?$/.exec(q.prompt || ''); const p = m && om1tKey(OM1T_SAY, m[2]); const d = om1tDrawn(q, 1); const ts = om1tTiles(q);
+  if (!p || !d || d[0] !== p || !ts || ts.includes(p) || q.story) return null; const offs = ts.map((t) => om1tOff(4, p, t)); if (offs.some((x) => x === null)) return null; const side = offs.map(Math.sign); if (side[0] === side[1]) return null;
+  return `day:${ts[side.indexOf(m[1] === 'before' ? -1 : 1)]}`; };
+const om1tYesNo4 = (q) => { if (q.story) return null; const o = /^Is ([a-z ]+) (before|after) ([a-z ]+)\?$/.exec(q.prompt || ''); const p = /^Does Valeria ([a-z ]+) in the (morning|afternoon)\?$/.exec(q.prompt || '');
+  if (o) { const x = om1tKey(OM1T_SAY, o[1]); const y = om1tKey(OM1T_SAY, o[3]); const d = om1tDrawn(q, 2); if (!x || !y || x === y || !d || d[0] !== x || d[1] !== y) return null; const off = om1tOff(4, x, y); return (o[2] === 'before' ? off > 0 : off < 0) ? 'Yes' : 'No'; }
+  if (p) { const t = om1tKey(OM1T_DO, p[1]); const d = om1tDrawn(q, 1); if (!t || !d || d[0] !== t || !OM1T_EDGE[OM1T_PART[t]]) return null; return OM1T_PART[t] === p[2] ? 'Yes' : 'No'; }
+  return null; };
 const PREK_DERIVE = {
   // Learning words (pre-K 3): the one just like the picture shown; the one not like the two alike; whether the counted row holds the
   // number asked; the one in the group's color; and the shape the lesson says has those sides or corners.
@@ -3312,6 +3378,9 @@ const PREK_DERIVE = {
   // Pass OK (engineer E1): Heavy and light and Which is heavier?, each worked out again by the OK1T readings above (by this test's own grams).
   'p3-heavy-which': (q) => ok1tWhich3(q), 'p3-heavy-lift': (q) => ok1tLift3(q), 'p3-heavy-yesno': (q) => ok1tYesNo3(q), 'p3-heavy-scale': (q) => ok1tScale3(q), 'p3-heavy-too': (q) => ok1tToo3(q),
   'p4-weigh-which': (q) => ok1tWhich4('which')(q), 'p4-weigh-more': (q) => ok1tWhich4('more')(q), 'p4-weigh-yesno': (q) => ok1tYesNo4(q), 'p4-weigh-down': (q) => ok1tDown4(q), 'p4-weigh-what': (q) => ok1tWhat4(q),
+  // Pass OM (engineer E1): Now, next and later and Morning and afternoon, each worked out again by the OM1T readings above (by this test's own days).
+  'p3-day-next': (q) => om1tNext(3)(q), 'p3-day-later': (q) => om1tNext(3)(q), 'p3-day-when': (q) => om1tWhen3(q), 'p3-day-yesno': (q) => om1tYesNo3(q), 'p3-day-told': (q) => om1tTold3(q),
+  'p4-day-part': (q) => om1tPart4(q), 'p4-day-sky': (q) => om1tSky4(q), 'p4-day-before': (q) => om1tBefore4(q), 'p4-day-yesno': (q) => om1tYesNo4(q), 'p4-day-next': (q) => om1tNext(4)(q),
 };
 // The new banks' derivations read what a question shows as well as what it says (pass MY, round one's code check): a yes or no that
 // draws birdhouse under "Do dog and house make doghouse?", "Listen. Dog. Dog." over a dog and a banana, a counted word drawn as
@@ -10698,7 +10767,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
 // run that read a tenth of the questions, or skipped most banks, still passed. Each is a named floor now, so the floor guard
 // (tests/floor-guard.test.mjs) fails a lowering that no Loosened item names; a change that adds banks or questions raises them to its
 // own count.
-const PREK_DERIVE_FLOORS = { banks: 792, questions: 35274 };   // since pass OK's round one fixes (fix engineer FA; raised from 35,234): the code's own count on FA's copy, from the block run alone with its generator loop (792 banks, 35,274 questions and 48,439 mutants), 40 more, all of them Which is heavier?'s (which and more 36 to 44 each, yes or no 132 to 156), since the two presents only the balance tells joined those three banks (keyed by questionKey); since pass OK (engineer E1; raised from 782 and 34,866): the code's own count on E1's copy, from the block run alone with its generator loop (792 banks, 35,234 questions and 48,399 mutants), the ten banks of Heavy and light and Which is heavier? and their 368 questions; since pass OJ's second fix round (fix engineer FB; raised from 34,864): the code's own count on FB's copy, from its whole run (782 banks, 34,866 questions and 47,991 mutants), 2 more, both p3-full-after's, since some blocks or apples put into the empty box or basket joined the not-full-yet story (16 questions to 18, keyed by questionKey over 4,000 seeds); since pass OJ's fix round (fix engineer FA; raised from 34,686): the code's own count on FA's copy, from its whole run (782 banks, 34,864 questions and 47,987 mutants), 178 more, all of them Full and empty's and Which holds more?'s, since the twins, the questions asked the other way round and the little poured in grew those banks (questionKey); since pass OJ (engineer E1): the code's own count on engineer E1's copy, from its whole run (782 banks, 34,686 questions and 47,785 mutants), the ten banks of Full and empty and Which holds more? with their OJ1T readings, 190 questions (72 and 118, keyed by questionKey); 772 and 34,496 since pass OI's round two fixes (fix engineer FB; lowered from 34,544): the code's own count on FB's copy (772 banks, 34,496 questions and 47,525 mutants, rules-block parts 81, 86 and 87), 48 fewer questions than fix engineer FA's, all of them Copy the pattern's, since round two's Fable read (its S1) took the row with the third thing in the first's place (c, b, c, b) out of pre-K 3's ways a row is not a copy (OI1_NOT_WAYS: start and second, one time in two each), so a child who looks only at how a row starts no longer passes 69 percent of rounds: p3-copy-yesno 72 questions to 54, p3-copy-not 54 to 36 and p3-copy-hear 48 to 36, keyed by questionKey over 20,000 seeds, every other copy bank the same; 772 and 34,544 since pass OI's fix round (fix engineer FA): the code's own count on FA's copy, from its whole run (772 banks, 34,544 questions and 47,573 mutants), 72 fewer questions than engineer E1's, all of them Copy it again's say kind (216 to 144), since the Fable read's S4 and the Opus read's S1 (item 6) took AB out as the other choice of an ABB row, where AB is the row's first two pieces (duck, pig, or duck, pig, pig over duck, pig, pig, 16 percent of seeds), so the pairs are AB with AAB and AAB with ABB (keys counted per bank on both copies, every other copy bank the same); 772 and 34,616 since pass OI (engineer E1): the code's own count on engineer E1's copy, from its whole run (772 banks, 34,616 questions and 47,627 mutants), the ten banks of Copy the pattern and Copy it again with their OI1T readings; 762 and 33,288 since pass OH (engineer E1): the code's own count on engineer E1's copy, from its whole run (762 banks, 33,288 questions and 46,243 mutants), the fifteen banks of In, on and under, Above, below, next to and between, and First, last, in front and behind with their OH1T readings; 747 and 31,684 since pass OF's fix round (the lead, from the whole run on round two's copy: 747 banks, 31,684 questions and 44,215 mutants, fix engineer FA's yes or no banks grown to eighteen rows); since pass OF (engineer E1): the code's own count on engineer E1's copy, run with the floors raised in a copy so the line printed (rules-block parts 81, 86 and 87): 747 banks, 31,670 questions and 44,201 mutants, Make a shape's and Build a shape's ten banks and 79 questions; since pass OE's merge (the lead): the code's own count on the merged tree, run with the floors raised in a copy so the line printed (rules-block parts 81, 86 and 87): 737 banks, 31,591 questions and 44,110 mutants, the four engineers' forty banks (each engineer's own count added up to the same, 1,640 questions); since pass OD's round one (fix engineer FA; R1-C MUST FIX 2): the code's own count, run on FA's finished copy with the banks floor raised so the line printed (rules-block parts 81, 86 and 87): 697 banks, 29,951 questions and 42,301 mutants, the 29,925 round one's code read ran on its copy and the 26 questions FA's yes or no rows add (the merge's 29,923 had been added up from the engineers' counts, never run); since pass OD's merge (the lead): the four engineers' forty banks; since pass OD (engineer E2): the code's own count with Draw about the story's and Draw and write about a story's ten banks (657 and 29,383 before, since pass OC)
+const PREK_DERIVE_FLOORS = { banks: 802, questions: 35580 };   // since pass OM (engineer E1; raised from 792 and 35,274): the code's own count on E1's copy, from the block run alone with its generator loop (802 banks, 35,580 questions and 48,765 mutants), the ten banks of Now, next and later and Morning and afternoon and their 306 questions; since pass OK's round one fixes (fix engineer FA; raised from 35,234): the code's own count on FA's copy, from the block run alone with its generator loop (792 banks, 35,274 questions and 48,439 mutants), 40 more, all of them Which is heavier?'s (which and more 36 to 44 each, yes or no 132 to 156), since the two presents only the balance tells joined those three banks (keyed by questionKey); since pass OK (engineer E1; raised from 782 and 34,866): the code's own count on E1's copy, from the block run alone with its generator loop (792 banks, 35,234 questions and 48,399 mutants), the ten banks of Heavy and light and Which is heavier? and their 368 questions; since pass OJ's second fix round (fix engineer FB; raised from 34,864): the code's own count on FB's copy, from its whole run (782 banks, 34,866 questions and 47,991 mutants), 2 more, both p3-full-after's, since some blocks or apples put into the empty box or basket joined the not-full-yet story (16 questions to 18, keyed by questionKey over 4,000 seeds); since pass OJ's fix round (fix engineer FA; raised from 34,686): the code's own count on FA's copy, from its whole run (782 banks, 34,864 questions and 47,987 mutants), 178 more, all of them Full and empty's and Which holds more?'s, since the twins, the questions asked the other way round and the little poured in grew those banks (questionKey); since pass OJ (engineer E1): the code's own count on engineer E1's copy, from its whole run (782 banks, 34,686 questions and 47,785 mutants), the ten banks of Full and empty and Which holds more? with their OJ1T readings, 190 questions (72 and 118, keyed by questionKey); 772 and 34,496 since pass OI's round two fixes (fix engineer FB; lowered from 34,544): the code's own count on FB's copy (772 banks, 34,496 questions and 47,525 mutants, rules-block parts 81, 86 and 87), 48 fewer questions than fix engineer FA's, all of them Copy the pattern's, since round two's Fable read (its S1) took the row with the third thing in the first's place (c, b, c, b) out of pre-K 3's ways a row is not a copy (OI1_NOT_WAYS: start and second, one time in two each), so a child who looks only at how a row starts no longer passes 69 percent of rounds: p3-copy-yesno 72 questions to 54, p3-copy-not 54 to 36 and p3-copy-hear 48 to 36, keyed by questionKey over 20,000 seeds, every other copy bank the same; 772 and 34,544 since pass OI's fix round (fix engineer FA): the code's own count on FA's copy, from its whole run (772 banks, 34,544 questions and 47,573 mutants), 72 fewer questions than engineer E1's, all of them Copy it again's say kind (216 to 144), since the Fable read's S4 and the Opus read's S1 (item 6) took AB out as the other choice of an ABB row, where AB is the row's first two pieces (duck, pig, or duck, pig, pig over duck, pig, pig, 16 percent of seeds), so the pairs are AB with AAB and AAB with ABB (keys counted per bank on both copies, every other copy bank the same); 772 and 34,616 since pass OI (engineer E1): the code's own count on engineer E1's copy, from its whole run (772 banks, 34,616 questions and 47,627 mutants), the ten banks of Copy the pattern and Copy it again with their OI1T readings; 762 and 33,288 since pass OH (engineer E1): the code's own count on engineer E1's copy, from its whole run (762 banks, 33,288 questions and 46,243 mutants), the fifteen banks of In, on and under, Above, below, next to and between, and First, last, in front and behind with their OH1T readings; 747 and 31,684 since pass OF's fix round (the lead, from the whole run on round two's copy: 747 banks, 31,684 questions and 44,215 mutants, fix engineer FA's yes or no banks grown to eighteen rows); since pass OF (engineer E1): the code's own count on engineer E1's copy, run with the floors raised in a copy so the line printed (rules-block parts 81, 86 and 87): 747 banks, 31,670 questions and 44,201 mutants, Make a shape's and Build a shape's ten banks and 79 questions; since pass OE's merge (the lead): the code's own count on the merged tree, run with the floors raised in a copy so the line printed (rules-block parts 81, 86 and 87): 737 banks, 31,591 questions and 44,110 mutants, the four engineers' forty banks (each engineer's own count added up to the same, 1,640 questions); since pass OD's round one (fix engineer FA; R1-C MUST FIX 2): the code's own count, run on FA's finished copy with the banks floor raised so the line printed (rules-block parts 81, 86 and 87): 697 banks, 29,951 questions and 42,301 mutants, the 29,925 round one's code read ran on its copy and the 26 questions FA's yes or no rows add (the merge's 29,923 had been added up from the engineers' counts, never run); since pass OD's merge (the lead): the four engineers' forty banks; since pass OD (engineer E2): the code's own count with Draw about the story's and Draw and write about a story's ten banks (657 and 29,383 before, since pass OC)
 ok(`every pre-K bank's answer is derived again: each of its questions keyed wrong is caught (${PREK_BANKS.size} banks, ${prekQuestions} questions, ${prekMutants} mutants; floors ${PREK_DERIVE_FLOORS.banks} and ${PREK_DERIVE_FLOORS.questions}, the code's own counts)`, PREK_UNCAUGHT.size === 0 && PREK_BANKS.size >= PREK_DERIVE_FLOORS.banks && prekQuestions >= PREK_DERIVE_FLOORS.questions, [...PREK_UNCAUGHT.entries()].map(([g, m]) => `${g} (${m.length}: ${m[0]})`).join(' | '));
 // Why each wrong answer does not fit (pass MH): the pre-K 3 checks above, on a line of their own, over every choice kind the
 // two pre-K 3 courses use (70 when pass MH wrote them; the two tracing kinds have no choices).
@@ -17034,9 +17103,9 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   // Every First steps lesson, so the course is finished (since pass OA with its two Self-Concept lessons, and since pass OB with Our
   // classroom jobs, Take care of our things, Keeping a friend and Remember the rules, and since pass OE with Count to thirty, Quick look
   // to six, Show it to ten and Ways to make a number, and since pass OF with Build a shape, and since pass OH with Above, below, next to and
-  // between and First, last, in front and behind, and since pass OI with Copy it again, and since pass OJ with Which holds more?, and since pass OK with Which is heavier?; a lesson the course gains joins this list, or the course reads as unfinished and
+  // between and First, last, in front and behind, and since pass OI with Copy it again, and since pass OJ with Which holds more?, and since pass OK with Which is heavier?, and since pass OM with Morning and afternoon; a lesson the course gains joins this list, or the course reads as unfinished and
   // nothing unlocks).
-  { const done = ['colours', 'same-and-different', 'match-the-vehicles', 'match-the-things', 'match-the-water-animals', 'match-the-land-animals', 'match-the-shapes', 'match-the-solids', 'more-and-fewer-5', 'bigger-and-smaller', 'patterns', 'count-to-3', 'first-strokes', 'connect-the-dots', 'draw-the-shapes', 'taking-turns', 'big-bigger-biggest', 'helpers-all-around', 'my-space-your-space', 'i-can-not-yet', 'when-it-is-hard', 'stay-with-it', 'our-classroom-jobs', 'take-care-of-things', 'feelings-show', 'how-friends-feel', 'good-friend', 'play-together', 'play-with-a-plan', 'say-it-to-fit', 'any-size-any-turn', 'keep-a-friend', 'remember-the-rules', 'count-to-thirty', 'quick-look-six', 'show-ten', 'ways-to-make', 'build-a-shape', 'above-below-between', 'first-and-last', 'copy-a-pattern', 'holds-more', 'which-is-heavier'].map((id, i) => ({ type: 'attempt_completed', at: `u${i}`, startedAt: 'u', moduleId: id, seed: 1, core: [], review: null, coreCorrect: 5, coreTotal: 5 }));
+  { const done = ['colours', 'same-and-different', 'match-the-vehicles', 'match-the-things', 'match-the-water-animals', 'match-the-land-animals', 'match-the-shapes', 'match-the-solids', 'more-and-fewer-5', 'bigger-and-smaller', 'patterns', 'count-to-3', 'first-strokes', 'connect-the-dots', 'draw-the-shapes', 'taking-turns', 'big-bigger-biggest', 'helpers-all-around', 'my-space-your-space', 'i-can-not-yet', 'when-it-is-hard', 'stay-with-it', 'our-classroom-jobs', 'take-care-of-things', 'feelings-show', 'how-friends-feel', 'good-friend', 'play-together', 'play-with-a-plan', 'say-it-to-fit', 'any-size-any-turn', 'keep-a-friend', 'remember-the-rules', 'count-to-thirty', 'quick-look-six', 'show-ten', 'ways-to-make', 'build-a-shape', 'above-below-between', 'first-and-last', 'copy-a-pattern', 'holds-more', 'which-is-heavier', 'morning-and-afternoon'].map((id, i) => ({ type: 'attempt_completed', at: `u${i}`, startedAt: 'u', moduleId: id, seed: 1, core: [], review: null, coreCorrect: 5, coreTotal: 5 }));
     ok('finishing a course unlocks the next course up in that subject', JSON.stringify(L.coursesToUnlock([L.makeCoursesEnabledEvent(['first-steps-pk'], 't'), ...done])) === '["counting-k"]');
     ok('nothing unlocks while a course is unfinished', L.coursesToUnlock([L.makeCoursesEnabledEvent(['first-steps-pk'], 't'), ...done.slice(0, 2)]).length === 0); }
   // The cadence: one reflection after every two different lessons worked, rotating through the pool
@@ -20604,7 +20673,7 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
   const otherPair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
   const otherPriv = await crypto.subtle.exportKey('jwk', otherPair.privateKey);
   ok('a code signed with any other key is refused', (await L.checkLicenseCode(await L.makeLicenseCode(otherPriv, { id: 'X', name: 'Y', year: '2026-27', until: '2027-07-31' }), new Date('2026-10-01'))).ok === false);
-  ok('pre-K 3, pre-K 4 and kindergarten courses are free, grade 1 and up are not', L.COURSES.filter(L.courseIsFree).length > 0 && L.COURSES.every((c) => L.courseIsFree(c) === ['PK3', 'PK4', 'K'].includes(c.grade)) && L.COURSES.filter(L.courseIsFree).reduce((n, c) => n + c.modules.length, 0) === 280)   // 280 since pass OK (engineer E1: Heavy and light and Which is heavier?, counted by L.COURSES); 278 since pass OJ (engineer E1: Full and empty and Which holds more?, counted by L.COURSES); 276 since pass OI (engineer E1: Copy the pattern and Copy it again, counted by L.COURSES); 274 since pass OH (engineer E1: In, on and under, Above, below, next to and between, and First, last, in front and behind, counted by L.COURSES); 271 since pass OF (engineer E1: Make a shape and Build a shape, counted by L.COURSES); 269 since pass OE's merge (the lead: the eight Domain V lessons, counted by L.COURSES on the merged tree); 261 since pass OD's merge (the lead): the four engineers' eight lessons; 255 since pass OD: engineer E2's Draw about the story and Draw and write about a story; 253 since pass OC: engineer E's I like books! and Pick a book; 251 since pass OB: engineer A's Clean-up time, Classroom helpers, Our classroom jobs and Take care of our things, engineer B's Play beside, play with, My friends and Keeping a friend, and engineer R's Rules at school and Remember the rules; 242 since pass OA: engineer A's My body and my space, What I like and what I can do, My space and your space and I can, and I am learning, and engineer B's Try again, One thing at a time, When it is hard and Stay with it; 234 since pass NR's second wave, That is like me! and That reminds me!; 232 since pass NR's Words all around us and Print tells us something; 230 since pass NP's second wave, Hold a book and Which way we read; 228 since pass NP's What happens next?, Act it out, Story clues and Tell it again; 224 since pass NM's Listen to the story, Pictures and words and Questions about a story; 221 since pass NL's Almost the same and More small letters; 219 since pass NK's second wave, Small letters and End marks; 217 since pass NK's A, E and I, O and U, Any size, any turn and Rectangles; 213 since pass NI's Q, V and Y and Write your name; 211 since pass NF's Hear it in a word and Look and write; 209 since pass NE's two pre-K 4 lessons;   // 86 plus computer science (FS), economics (FV), art and music (GE), philosophy (GL), psychology (GP) and speech (GT), four modules each, plus the five kindergarten science modules of earmark E1 (pass KK) the two Counting modules of earmark E2 (pass KL) the seven Me and my community modules of earmark E3 (passes KM and KN) the seven Taking care of me modules of earmark E4 (passes KO and KP) the four Tell, show, step and repeat modules of earmark E5 (passes KQ and KR) and the five Letters tracing modules of earmark E6 (pass KS), plus the two Very First Steps feelings modules of earmark E12 (pass MD) and its One more and one fewer and Listen and Point's Words that rhyme (pass ME), plus Very First Steps' Can I play too? and First Steps' three feelings lessons of earmarks E12 and E13 (pass MN), plus First Steps' Let's play together of earmark E13 and Listen and Point's Two steps and Two ideas and First Sounds and Letters' Three steps of earmarks E12 and E13 (pass MO), plus Listen and Point's Learning words and People and events, Very First Steps' Talking with a friend, and First Sounds and Letters' More learning words and Words that go together of earmarks E12 and E13 (pass MQ), plus the nine second halves of Mikey's answer to Q70 (pass MR: four of pre-K 3's, five of pre-K 4's), plus Very First Steps' Say what you need and First Steps' Say it to fit and First Sounds and Letters' Things we do of earmarks E12 and E13 (pass MS), plus Very First Steps' A voice to fit the place, Listen and Point's My voice goes up and down and First Sounds and Letters' My voice tells more of earmarks E12 and E13 (pass MV), plus Listen and Point's Say it in a sentence and One cat, two cats and First Sounds and Letters' Longer sentences and Words that change of earmarks E12 and E13 (pass MW), plus First Sounds and Letters' She, he and they, the second half of Words that change by Mikey's Q70 at his answer to Q83, and Listen and Point's Words in a sentence and First Sounds and Letters' Count the words of earmarks E12 and E13 (pass MX), plus Listen and Point's Two words make one and First Sounds and Letters' Clap the beats of earmarks E12 and E13 (pass MY), plus Listen and Point's Cat or hat? and First Sounds and Letters' Same word or different? of earmarks E12 and E13 (pass MZ), plus Listen and Point's Sun and sock and First Sounds and Letters' Think of a word of earmarks E12 and E13 and Put the beats together, Clap the beats' second half by earmark A75 (pass NA), plus Listen and Point's Dog and frog and First Sounds and Letters' Star and spoon and Make a rhyme of earmarks E12 and E13 (pass NB), plus Listen and Point's Sounds in a word and Draw and tell and First Sounds and Letters' The very first sound, Sound by sound and Write to tell of earmarks E12 and E13 (pass NC)
+  ok('pre-K 3, pre-K 4 and kindergarten courses are free, grade 1 and up are not', L.COURSES.filter(L.courseIsFree).length > 0 && L.COURSES.every((c) => L.courseIsFree(c) === ['PK3', 'PK4', 'K'].includes(c.grade)) && L.COURSES.filter(L.courseIsFree).reduce((n, c) => n + c.modules.length, 0) === 282)   // 282 since pass OM (engineer E1: Now, next and later and Morning and afternoon, counted by L.COURSES); 280 since pass OK (engineer E1: Heavy and light and Which is heavier?, counted by L.COURSES); 278 since pass OJ (engineer E1: Full and empty and Which holds more?, counted by L.COURSES); 276 since pass OI (engineer E1: Copy the pattern and Copy it again, counted by L.COURSES); 274 since pass OH (engineer E1: In, on and under, Above, below, next to and between, and First, last, in front and behind, counted by L.COURSES); 271 since pass OF (engineer E1: Make a shape and Build a shape, counted by L.COURSES); 269 since pass OE's merge (the lead: the eight Domain V lessons, counted by L.COURSES on the merged tree); 261 since pass OD's merge (the lead): the four engineers' eight lessons; 255 since pass OD: engineer E2's Draw about the story and Draw and write about a story; 253 since pass OC: engineer E's I like books! and Pick a book; 251 since pass OB: engineer A's Clean-up time, Classroom helpers, Our classroom jobs and Take care of our things, engineer B's Play beside, play with, My friends and Keeping a friend, and engineer R's Rules at school and Remember the rules; 242 since pass OA: engineer A's My body and my space, What I like and what I can do, My space and your space and I can, and I am learning, and engineer B's Try again, One thing at a time, When it is hard and Stay with it; 234 since pass NR's second wave, That is like me! and That reminds me!; 232 since pass NR's Words all around us and Print tells us something; 230 since pass NP's second wave, Hold a book and Which way we read; 228 since pass NP's What happens next?, Act it out, Story clues and Tell it again; 224 since pass NM's Listen to the story, Pictures and words and Questions about a story; 221 since pass NL's Almost the same and More small letters; 219 since pass NK's second wave, Small letters and End marks; 217 since pass NK's A, E and I, O and U, Any size, any turn and Rectangles; 213 since pass NI's Q, V and Y and Write your name; 211 since pass NF's Hear it in a word and Look and write; 209 since pass NE's two pre-K 4 lessons;   // 86 plus computer science (FS), economics (FV), art and music (GE), philosophy (GL), psychology (GP) and speech (GT), four modules each, plus the five kindergarten science modules of earmark E1 (pass KK) the two Counting modules of earmark E2 (pass KL) the seven Me and my community modules of earmark E3 (passes KM and KN) the seven Taking care of me modules of earmark E4 (passes KO and KP) the four Tell, show, step and repeat modules of earmark E5 (passes KQ and KR) and the five Letters tracing modules of earmark E6 (pass KS), plus the two Very First Steps feelings modules of earmark E12 (pass MD) and its One more and one fewer and Listen and Point's Words that rhyme (pass ME), plus Very First Steps' Can I play too? and First Steps' three feelings lessons of earmarks E12 and E13 (pass MN), plus First Steps' Let's play together of earmark E13 and Listen and Point's Two steps and Two ideas and First Sounds and Letters' Three steps of earmarks E12 and E13 (pass MO), plus Listen and Point's Learning words and People and events, Very First Steps' Talking with a friend, and First Sounds and Letters' More learning words and Words that go together of earmarks E12 and E13 (pass MQ), plus the nine second halves of Mikey's answer to Q70 (pass MR: four of pre-K 3's, five of pre-K 4's), plus Very First Steps' Say what you need and First Steps' Say it to fit and First Sounds and Letters' Things we do of earmarks E12 and E13 (pass MS), plus Very First Steps' A voice to fit the place, Listen and Point's My voice goes up and down and First Sounds and Letters' My voice tells more of earmarks E12 and E13 (pass MV), plus Listen and Point's Say it in a sentence and One cat, two cats and First Sounds and Letters' Longer sentences and Words that change of earmarks E12 and E13 (pass MW), plus First Sounds and Letters' She, he and they, the second half of Words that change by Mikey's Q70 at his answer to Q83, and Listen and Point's Words in a sentence and First Sounds and Letters' Count the words of earmarks E12 and E13 (pass MX), plus Listen and Point's Two words make one and First Sounds and Letters' Clap the beats of earmarks E12 and E13 (pass MY), plus Listen and Point's Cat or hat? and First Sounds and Letters' Same word or different? of earmarks E12 and E13 (pass MZ), plus Listen and Point's Sun and sock and First Sounds and Letters' Think of a word of earmarks E12 and E13 and Put the beats together, Clap the beats' second half by earmark A75 (pass NA), plus Listen and Point's Dog and frog and First Sounds and Letters' Star and spoon and Make a rhyme of earmarks E12 and E13 (pass NB), plus Listen and Point's Sounds in a word and Draw and tell and First Sounds and Letters' The very first sound, Sound by sound and Write to tell of earmarks E12 and E13 (pass NC)
   const mixed = ['counting-k', 'reading-3', 'letters-k'];
   ok('without a license only the free courses open; with one, all of them do', JSON.stringify(L.openCourseIds(mixed, false)) === JSON.stringify(['counting-k', 'letters-k']) && L.openCourseIds(mixed, true).length === 3);
   ok('the app carries a public key only, marked as the development key until launch', !('d' in L.LICENSE_PUBLIC_KEY) && L.LICENSE_KEY_IS_DEVELOPMENT === true);
@@ -26576,6 +26645,471 @@ const ok1tLesson = async (cfg) => {
       down: nearOf('p4-weigh-down', () => true, (q) => ({ ...q, story: q.story.includes('brick') ? 'We put the feather and the crayon on the balance.' : 'We put the rock and the brick on the balance.' })),
       what: nearOf('p4-weigh-what', (q) => / is heavier than /.test(q.story), (q) => ({ ...q, story: q.story.replace(' is heavier than ', ' is lighter than ') })) }) });
   ok(`Which is heavier? holds its rules (pass OK, engineer E1): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice, of the bound) ${r.info.habits.join(', ')}; the tiles offered alone ${r.info.words.join(', ')}; the question alone ${r.info.asked.join(', ')} (its plant ${r.info.askedPlant}); ${r.info.oneIsLesson.length ? `one choice always waived only at ${r.info.oneIsLesson.join(', ')}; ` : ''}each read waived by its own table (its plant: ${r.info.tilePlant}); one word ${r.info.yesno.join(', ')}; ${r.info.nears} near misses; the weights ${r.info.weights}; the balance ${r.info.balance}, ${r.info.seated}; the echo ${r.info.echo} (keys made each bank's own, ${r.info.echoPlant}); ${r.info.truths} sentences and names read true and ${r.info.rebuilt} questions built again (${r.info.truthPlants} false ones planted alone, each caught); ${r.info.children}; every thing drawn named, every thing pointed at drawn, every claim true by this test's grams and every modeled answer its picture's (${r.info.linePlants} plants caught); every thing a bank draws (${r.info.named}) drawn and named on a line, and every pair a bank deals (${r.info.pairsSaid}) drawn and named together on one; every part's plant caught`,
+    r.badNow.length === 0 && r.missed.length === 0, JSON.stringify({ bad: Object.fromEntries(r.badNow.map((k) => [k, r.bad[k]])), missed: r.missed }));
+})(); }
+// Now, next and later (pre-K 3) and Morning and afternoon (pre-K 4) hold their rules (pass OM, engineer E1; om1tLesson, in pass OK's
+// form). In plain terms, for each lesson, every part read by this test's own tables (OM1T_DAY, OM1T_SAY, OM1T_DOES, OM1T_DO, OM1T_PART)
+// and the skies read from src/ui.jsx (OM1T_SKY), each part with a plant that must be caught:
+//   1. every question keyed for the echo rule, and every kind dealt in a round;
+//   2. the blind habits (the first button, one choice always, a yes or no's Yes share, the picture alone), in the 2,000 questions and in
+//      each group of the rounds as built; 2b and 2c the tiles offered alone and the question alone, each waived only by its own table
+//      with its reason (askedIsLesson, tilesIsLesson, pictureIsLesson, oneIsLesson with its own bound);
+//   3. a yes or no never told by one word of its question;
+//   4. every answer worked out again by PREK_DERIVE, and the near misses give none;
+//   5. every wrong choice has a reason, about the tapped one, never naming the answer;
+//   6. every way each bank asks modeled on a lesson line, in the bank's words, its answer the next sentence and the one PREK_DERIVE gives
+//      over the line's own day;
+//   7. the day: the code's tables are this test's, om1When agrees on every pair, every sky drawn reads as the part of the day its name
+//      says (the sun low on the left, just up over the hill, in the morning; on the right, clear of the hill, in the afternoon), and the
+//      sun in waking up's window low on its left, the moon in bedtime's;
+//   8. safety: no food named or drawn (so nothing to choke on), no bath and no nap, a grown-up in the turn, every family's day said to be
+//      a little different, no question about the child's own day, at pre-K 4 the sun never looked at, said on the first line that draws
+//      a sky, and the park painted with a grown-up right beside;
+//   9. every picture drawn and named, at every place; 9b every thing a bank draws or offers drawn and named on a line;
+//   10. the names, the painting and the coloring page; 11. the citations; 12. the lesson's place;
+//   13. the echo rule: no round of one kind tells one key twice, and how often two kinds in a round tell one now, under its bound;
+//   14. the truth judge (om1tJudge) on every explanation, reason and tile's name, with false sentences planted;
+//   15. the children who know part of the rule (the first-button child, the picture-order child who reads the left picture as the earlier,
+//       the always-yes child, at pre-K 3 the after-now child who knows what comes after now but not next from later, and at pre-K 4 the
+//       parts child who knows each thing's part of the day but not the order inside a part, nor the sky), each measured in rounds as built
+//       under a bound near its reading, each with a plant;
+//   16. every lesson line's claims true by this test's day and its picture, both ways where a line points (here are), and every modeled
+//       question's answer the one its line's day gives.
+// A sentence in the judge's words: small letters, Gustavo, Valeria, he and she as w, and each thing of a day, by any words a line or a
+// question says it, as @ and its token (eats his lunch is @lunch, the park and plays at the park are @park).
+const OM1T_WORDS = [['wake', 'wak(?:e|es|ing) up'], ['breakfast', '(?:eats |eat |eating )?breakfast'], ['blocks', '(?:(?:plays|play|playing) with )?blocks'],
+  ['lunch', '(?:(?:is )?eating |eats |eat )?(?:his |her )?lunch'], ['rest', '(?:has |have )?rest time|rest(?= in the (?:morning|afternoon))'], ['park', '(?:(?:plays|play|playing) at )?the park'],
+  ['supper', '(?:eats |eat )?supper'], ['bed', 'goes to bed|go to bed|bedtime']];
+const om1tNorm = (s) => OM1T_WORDS.reduce((t, [k, re]) => t.replace(new RegExp(`\\b(?:${re})\\b`, 'g'), `@${k}`), String(s).toLowerCase().replace(/\b(?:gustavo|valeria|he|she)\b/g, 'w'));
+// The judge: each sentence's claims about the day, read by this test's tables, each true or false. ctx holds the age, now (set by the
+// first sentence that tells it, then held), the thing an it is about (subj), the thing named last (prev), and the line's drawn things.
+// Returns { claims, read } for one sentence; a question is never judged.
+const om1tSentence = (s0, ctx) => { const s = om1tNorm(s0).replace(/[!.]+$/, '').trim(); const out = []; let read = false; const D = OM1T_DAY[ctx.age];
+  // A question names the thing its answer's it is about (Is lunch now, next or later?); a sentence that begins with a thing is about it.
+  if (/\?$/.test(s)) { const qa = /^(?:and )?(?:is|does) @(\w+)/.exec(s); if (qa) ctx.subj = qa[1]; const qp = /\bshows the (morning|afternoon)\?$/.exec(s); ctx.askedPart = qp ? qp[1] : null; return { claims: out, read: true }; }
+  const lead = /^(?:and )?@(\w+)/.exec(s); if (lead) ctx.subj = lead[1];
+  const T = (x) => (x === 'it' ? ctx.subj : x && x.startsWith('@') ? x.slice(1) : x); const off = (a, b) => (D.includes(a) && D.includes(b) ? D.indexOf(b) - D.indexOf(a) : null);
+  const claim = (v) => { read = true; out.push(!!v); }; const all = (re, f) => { for (const m of s.matchAll(re)) f(m); };
+  // A claim from now is judged only once now is told (a paragraph's general words, "it is not next", tell no now and are not judged).
+  const fromNow = (f) => { if (ctx.now) claim(f()); };
+  const toks = [...s.matchAll(/@(\w+)/g)].map((m) => ({ t: m[1], at: m.index, edge: /\b(?:before|after|until) $/.test(s.slice(0, m.index)) }));
+  // Now: told once, then held.
+  all(/(?:^|, |and )now w @(\w+)|\bw (?:is )?@(\w+),? (?:right )?now\b|^w @(\w+) now/g, (m) => { const x = m[1] || m[2] || m[3]; if (ctx.now == null || ctx.fresh) { ctx.now = x; ctx.fresh = false; read = true; } else claim(ctx.now === x); });
+  all(/(@\w+|\bit) is now\b/g, (m) => fromNow(() => T(m[1]) === ctx.now));
+  // Right after: x comes (next,) right after y; right after y, w x; y now, and next w x; x comes right after y.
+  all(/(@\w+|\bit),? (?:which )?comes (?:next, )?right after (?:w )?@(\w+)/g, (m) => claim(off(m[2], T(m[1])) === 1));
+  all(/right after @(\w+),? w @(\w+)/g, (m) => claim(off(m[1], m[2]) === 1));
+  all(/@(\w+)(?: now)?, and next w @(\w+)/g, (m) => claim(off(m[1], m[2]) === 1));
+  all(/@(\w+)(?: now)?, and later w @(\w+)/g, (m) => claim(off(m[1], m[2]) >= 2));
+  all(/(@\w+|\bit) (?:comes|is) next\b(?!, right after)/g, (m) => fromNow(() => off(ctx.now, T(m[1])) === 1));
+  all(/(@\w+|\bit) (?:comes|is) later, not next\b|(@\w+|\bit) (?:comes|is) not next\b/g, (m) => fromNow(() => off(ctx.now, T(m[1] || m[2])) !== 1));
+  all(/(@\w+|\bit) comes later, not right after @(\w+)/g, (m) => claim(off(m[2], T(m[1])) >= 2));
+  all(/^next, w @(\w+)|^then comes @(\w+)/g, (m) => claim(off(ctx.prev, m[1] || m[2]) === 1));
+  // Later and done already, from now.
+  all(/(@\w+|\bit) comes (?:later|some time from now)\b/g, (m) => fromNow(() => off(ctx.now, T(m[1])) >= 2));
+  all(/(@\w+|\bit) is done already/g, (m) => fromNow(() => off(ctx.now, T(m[1])) < 0));
+  all(/\bit came earlier\b/g, () => fromNow(() => off(ctx.now, ctx.subj) < 0));
+  // Before and after: x comes (later,) before or after y (, z and w); and after y too; all of that comes before y.
+  all(/(@\w+|\bit) comes (?:later, )?(before|after) (@\w+(?:(?:,|, and| and) @\w+)*)/g, (m) => { const x = T(m[1]); for (const y of m[3].match(/@\w+/g)) { const o = off(x, y.slice(1)); claim(m[2] === 'before' ? o > 0 : o < 0); } });
+  all(/, and (before|after) @(\w+) too/g, () => {}); for (const m of s.matchAll(/^(@\w+) comes (?:before|after) @\w+, and (before|after) @(\w+) too/g)) { const o = off(m[1].slice(1), m[3]); claim(m[2] === 'before' ? o > 0 : o < 0); }
+  all(/all of that comes before @(\w+)/g, (m) => claim((ctx.drawn || []).length > 0 && ctx.drawn.every((t) => off(t, m[1]) > 0)));
+  // First and last of all.
+  all(/\bfirst, w @(\w+)/g, (m) => claim(D[0] === m[1])); all(/last of all,? (?:comes )?@(\w+)/g, (m) => claim(D[D.length - 1] === m[1]));
+  // A list of three or more in a row (w @wake, @breakfast, and then @blocks): each right after the one before.
+  { const run = []; let best = []; toks.forEach((k, i) => { const gap = i ? s.slice(toks[i - 1].at + toks[i - 1].t.length + 1, k.at) : null; if (i && /^,? (?:and )?(?:then )?(?:w |it is )?$/.test(gap)) run.push(k.t); else { if (run.length > best.length) best = [...run]; run.splice(0, run.length, k.t); } }); if (run.length > best.length) best = [...run];
+    if (best.length >= 3) claim(best.every((t, i) => !i || off(best[i - 1], t) === 1)); }
+  // Parts of the day: a thing in the morning or the afternoon (but one said after before, after or until), the edge at lunch, lunch in
+  // the middle of the day, and the sun and the moon.
+  all(/\bin the (morning|afternoon)\b/g, (m) => { const named = toks.filter((k) => !k.edge).map((k) => k.t); const who = named.length ? named : /^(?:it|w|and it) /.test(s) || /^@?\w* ?it /.test(s) ? [ctx.subj] : [];
+    for (const t of who) claim(OM1T_PART[t] === m[1]); if (!who.length) read = true; });
+  all(/\bin the (morning|afternoon)\b[^.]*?\b(before|after) @lunch\b/g, (m) => claim(OM1T_EDGE[m[1]] === m[2]));
+  all(/\b(before|after) @lunch\b[^.]*? is the (morning|afternoon)\b/g, (m) => claim(OM1T_EDGE[m[2]] === m[1]));
+  all(/\b(morning|afternoon) comes (before|after) @lunch\b/g, (m) => claim(OM1T_EDGE[m[1]] === m[2]));
+  all(/@lunch comes in the middle of the day/g, () => claim(OM1T_PART.lunch === 'midday'));
+  // The sun and the moon: said of the thing named last before the words (or the thing an it is about), not one after before or after.
+  const nearest = (at) => { const k = toks.filter((x) => x.at < at && !x.edge).pop(); return k ? k.t : ctx.subj; };
+  all(/\b(?:when|as) the sun (?:comes up|is low)\b/g, (m) => claim(OM1T_PART[nearest(m.index)] === 'morning'));
+  all(/\bthe sun (?:starts to go down|is going down)\b/g, (m) => claim(OM1T_PART[nearest(m.index)] === 'afternoon'));
+  all(/\bwhen the moon is out\b/g, (m) => claim(nearest(m.index) === 'bed'));
+  // Where the sun is: low, just up over the hill, in the morning; on the other side of the sky, going down, in the afternoon (said of a
+  // part of the day, of a sky an it is about, or of the sky a question asked for).
+  const SUN_IS = { morning: /\blow\b.*\bjust up over the hill\b/, afternoon: /\bon the other side of the sky\b.*\bgoing down\b/ };
+  const sunSays = (part, words) => SUN_IS[part].test(words) && !SUN_IS[part === 'morning' ? 'afternoon' : 'morning'].test(words);
+  all(/\bin the (morning|afternoon), the sun is ([a-z ,]+?)$/g, (m) => claim(sunSays(m[1], m[2])));
+  all(/\b(?:it has|has|the one with) the sun ([a-z ,]+?)$/g, (m) => { const part = OM1T_SKY[ctx.subj] || ctx.askedPart; claim(!!part && sunSays(part, m[1])); });
+  all(/\bit is in the (morning|afternoon), (before|after) @lunch$/g, () => {});
+  // The thing named last, for a line that goes on with next or then: never one said after before, after or until (right after lunch).
+  const told = toks.filter((k) => !k.edge); if (told.length) ctx.prev = told[told.length - 1].t;
+  return { claims: out, read }; };
+// A text read by the judge, sentence by sentence (SENTENCE_BREAK); an answer sentence alone (a thing, a word, Yes or No, the morning)
+// names the thing an it is about. Returns { n, bad }.
+const om1tJudge = (text, ctx, what, { strict = true } = {}) => { const bad = []; let n = 0;
+  for (const s of String(text || '').split(L.SENTENCE_BREAK).map((x) => x.trim()).filter(Boolean)) { const ns = om1tNorm(s).replace(/[!.]+$/, '').trim();
+    const one = /^@(\w+)$/.exec(ns) || /^the (morning|afternoon)$/.exec(ns); if (one) { ctx.subj = /^@/.test(ns) ? one[1] : ctx.subj; continue; }
+    if (/^(?:yes|no|now|next|later)$/.test(ns)) continue;
+    const r = om1tSentence(s, ctx); n += r.claims.length; if (r.claims.some((x) => !x)) bad.push(`${what} false: ${s}`); else if (strict && !r.claims.length && !/\?$/.test(s)) bad.push(`${what} unread: ${s}`); }
+  return { n, bad }; };
+// A reason after a wrong tap, read by the judge. A reason of a tile is about the tapped thing (its name first); a reason of a word
+// (Yes, No, Now, Next or Later) says what the word would mean, which must be false, and then what is so, which must be true.
+const om1tReason = (q, c, w, age) => { const bad = []; let n = 0; const ctx = { age, now: null, subj: null }; const t = om1tTile(c);
+  // Now from the question's story (Now Gustavo eats lunch. or Listen. Gustavo eats lunch now, and ...).
+  om1tSentence(String(q.story || '').replace(/^Listen\. /, ''), ctx); const st = /, and (next|later) w @(\w+)/.exec(om1tNorm(q.story || ''));
+  if (t) { n += 1; const nm = OM1T_SAY[t] ? OM1T_SAY[t].replace(/^./, (x) => x.toUpperCase()) : `The ${OM1T_SKY[t]}`; if (w.name !== nm) bad.push(`name of ${c}: ${w.name}`);
+    ctx.subj = t; const r = om1tJudge(`${OM1T_SAY[t] || `It`} ${w.why}`, ctx, `reason for ${c}`); n += r.n; bad.push(...r.bad); return { n, bad }; }
+  // A word's reason: "would mean X, but Y" or "would mean X, and that is Y".
+  n += 1; if (w.name !== c) bad.push(`name of ${c}: ${w.name}`);
+  const m = /^would mean (.+?)(?:, (but|and that is) (.+))?\.$/.exec(w.why); if (!m) { bad.push(`reason for ${c} unread: ${w.why}`); return { n, bad }; }
+  const asked = /^(?:Is|Does) ([a-z ]+?) (?:now, next or later|come (?:next|later)|(?:before|after) [a-z ]+)\?$/.exec(q.prompt || ''); const pt = /^Does Valeria ([a-z ]+) in the (morning|afternoon)\?$/.exec(q.prompt || '');
+  const subj = asked ? om1tKey(OM1T_SAY, asked[1]) : pt ? om1tKey(OM1T_DO, pt[1]) : null; ctx.subj = subj;
+  // The hypothesis, in the judge's words: "@t does not come next" is judged as "@t comes next" and turned over.
+  let hyp = m[1]; let neg = false; if (/ does not come /.test(hyp)) { hyp = hyp.replace(' does not come ', ' comes '); neg = true; } if (/^she does not /.test(hyp)) { hyp = hyp.replace(/^she does not /, 'she '); neg = true; }
+  const said = () => { const nh = om1tNorm(hyp); const sk = { ...ctx };
+    if (/^w @(\w+) in the (morning|afternoon)$/.test(nh)) { const k = /^w @(\w+) in the (morning|afternoon)$/.exec(nh); return OM1T_PART[k[1]] === k[2]; }
+    if (/^@(\w+) is happening now$/.test(nh)) return /^@(\w+)/.exec(nh)[1] === ctx.now;
+    if (/^right after @(\w+)$/.test(nh)) return om1tOff(age, ctx.now, subj) === 1;
+    if (/^some time from now, not right after @(\w+)$/.test(nh)) return om1tOff(age, ctx.now, subj) >= 2;
+    const r = om1tSentence(hyp, sk); return r.claims.length ? r.claims.every(Boolean) : null; };
+  const h = said(); n += 1; if (h === null) bad.push(`reason for ${c} unread: ${w.why}`); else if ((neg ? !h : h)) bad.push(`reason for ${c} would be so: ${w.why}`);
+  // What is so: judged true, with it as the thing asked (a reason that says only what its word would mean has none).
+  if (!m[2]) return { n, bad };
+  let real = m[3]; if (m[2] === 'and that is') real = `${real} comes right after ${OM1T_SAY[ctx.now] || ''}`; if (real === 'it does') { real = hyp; }
+  if (/^she does, (before|after) lunch$/.test(real)) { const e = /^she does, (before|after) lunch$/.exec(real)[1]; n += 1; if (!pt || OM1T_EDGE[pt[2]] !== e || OM1T_PART[subj] !== pt[2]) bad.push(`reason for ${c} false: ${w.why}`); return { n, bad }; }
+  if (/^it is in the (morning|afternoon)$/.test(real)) { n += 1; if (OM1T_PART[subj] !== /(morning|afternoon)/.exec(real)[1]) bad.push(`reason for ${c} false: ${w.why}`); return { n, bad }; }
+  if (/^now [A-Z]?\w+ /.test(real) || /^now w /.test(om1tNorm(real))) { const r = om1tSentence(real, ctx); n += r.claims.length; if (!r.claims.length || r.claims.some((x) => !x)) bad.push(`reason for ${c} false: ${w.why}`); return { n, bad }; }
+  const r = om1tJudge(real.replace(/^it /, `${OM1T_SAY[subj] || 'it'} `), { ...ctx }, `reason for ${c}`); n += r.n; bad.push(...r.bad); if (!r.n) bad.push(`reason for ${c} unread: ${w.why}`); void st;
+  return { n, bad }; };
+// A question read by the judge: the explanation (its first sentence names the answer), each reason, and each tile's name.
+const om1tTruths = (q, age) => { const bad = []; let n = 0; const ctx = { age, now: null, subj: null };
+  om1tSentence(String(q.story || '').replace(/^Listen\. /, ''), ctx); const t = om1tTile(q.answer);
+  if (t) { const first = String(q.explain).split(L.SENTENCE_BREAK)[0].trim(); n += 1; const want = OM1T_SAY[t] ? `${OM1T_SAY[t].replace(/^./, (x) => x.toUpperCase())}.` : `The ${OM1T_SKY[t]}.`; if (first !== want) bad.push(`explain names ${first} for ${q.answer}`); ctx.subj = t; }
+  else { n += 1; if (!String(q.explain).startsWith(`${q.answer}.`)) bad.push(`explain does not start with ${q.answer}`);
+    const asked = /^(?:Is|Does) ([a-z ]+?) (?:now, next or later|come (?:next|later)|(?:before|after) [a-z ]+)\?$/.exec(q.prompt || ''); ctx.subj = asked ? om1tKey(OM1T_SAY, asked[1]) : null; }
+  const r = om1tJudge(q.explain, ctx, 'explain'); n += r.n; bad.push(...r.bad);
+  // A yes or no's explanation tells what is so, which must agree with its answer: Yes when what it says is what the question asked.
+  for (const c of q.choices) { if (c === q.answer) continue; const w = (q.whyNot || {})[c]; if (!w) { bad.push(`no reason for ${c}`); continue; } const rr = om1tReason(q, c, w, age); n += rr.n; bad.push(...rr.bad); }
+  for (const c of q.choices) { const k = om1tTile(c); if (k) { n += 1; const nm = OM1T_SAY[k] || `the ${OM1T_SKY[k]}`; if (L.describeChoice(c) !== nm) bad.push(`tile ${c} said ${L.describeChoice(c)}`); } }
+  return { n, bad }; };
+const om1tLesson = async (cfg) => {
+  const MOD = cfg.mod; const mod = L.getModule(MOD); const BANKS = [...new Set(mod.generators)]; const script = mod.lesson.script; const age = cfg.age; const DAY = OM1T_DAY[age];
+  const gen = (g, n) => Array.from({ length: n }, (_, i) => ({ ...L.generateQuestion(g, i + 1), genId: g }));
+  const pct = (v) => Math.round(v * 1000) / 10; const sentencesOf = (t) => String(t).split(L.SENTENCE_BREAK).map((x) => x.trim()).filter(Boolean);
+  const { roundsOf: blindRounds } = await import('../tools/blind-read.mjs');
+  const RG = blindRounds(L, MOD, 1000); const played = [...RG.first, ...RG.later];
+  const q2000 = Object.fromEntries(BANKS.map((g) => [g, gen(g, 2000)])); const bad = {}; const plants = {}; const info = {};
+  const isYN = (g) => q2000[g][0].choices.includes('Yes');
+  const UI = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8');
+  const withGens = (over, fn) => { const own = {}; for (const g of Object.keys(over)) { own[g] = L.GENERATORS[g]; L.GENERATORS[g] = over[g](own[g]); } try { return fn(); } finally { Object.assign(L.GENERATORS, own); } };
+  // 1. Keyed, and every kind dealt.
+  const keyed = (q) => Array.isArray(q.aboutWords) && q.aboutWords.length > 0 && q.aboutWords.every((w) => typeof w === 'string' && w.trim().length > 0);
+  const kindShort = (RR) => RR.filter((r) => new Set(r.map((q) => q.genId)).size < BANKS.length).length / RR.length;
+  info.short = pct(kindShort(played));
+  bad.keys = [...BANKS.filter((g) => !q2000[g].slice(0, 400).every(keyed)), ...(kindShort(played) > 0.03 ? ['kinds handed on'] : [])];
+  plants.keys = !keyed({ ...q2000[BANKS[0]][0], aboutWords: [] }) && kindShort([played[0].filter((q) => q.genId !== BANKS[0])]) === 1;
+  // 2. The blind habits, in the 2,000 and in each group of the rounds as built (first, later, a triple dose, a Quick Review).
+  const groups = (g) => { const of = (RR) => RR.flatMap((r) => r.filter((q) => q.genId === g)); return [q2000[g], of(RG.first), of(RG.later), of(RG.dose), of(RG.review)].filter((qs) => qs.length >= 30); };
+  const limOf = (p, n) => p + Math.max(0.06, 3 * Math.sqrt((p * (1 - p)) / n));
+  const firstBtn = (qs) => qs.filter((q) => String(q.choices[0]) === String(q.answer)).length / qs.length;
+  const shareOf = (qs, w) => qs.reduce((n, q) => n + (q.choices.includes(w) ? (q.answer === w ? 1 : 0) : 1 / q.choices.length), 0) / qs.length;
+  const oneChoice = (qs) => { const all = [...new Set(qs.flatMap((q) => q.choices))]; return Math.max(...all.map((w) => shareOf(qs, w))); };
+  const bestOf = (qs) => { const all = [...new Set(qs.flatMap((q) => q.choices))]; return all.reduce((b, w) => (shareOf(qs, w) > shareOf(qs, b) ? w : b), all[0]); };
+  const onlyBy = (key) => (qs) => { const t = {}; for (const q of qs) { const k = key(q); t[k] = t[k] || {}; t[k][q.answer] = (t[k][q.answer] || 0) + 1; }
+    return qs.reduce((n, q) => { const k = key(q); const score = (c) => (t[k][c] || 0) - (c === q.answer ? 1 : 0); const best = Math.max(...q.choices.map(score)); const tied = q.choices.filter((c) => score(c) === best); return n + (tied.includes(q.answer) ? 1 / tied.length : 0); }, 0) / qs.length; };
+  const has = (tab, g) => Object.prototype.hasOwnProperty.call(tab || {}, g);
+  const pictureOnly = onlyBy((q) => JSON.stringify(q.visual || null));
+  const yesShare = (qs) => qs.filter((q) => q.answer === 'Yes').length / qs.length;
+  const habits = BANKS.map((g) => { const gs = groups(g); const p = 1 / q2000[g][0].choices.length; const drawn = q2000[g].some((q) => q.visual);
+    return { g, n: gs.length, lim: limOf(p, Math.min(...gs.map((qs) => qs.length))), first: Math.max(...gs.map(firstBtn)), one: Math.max(...gs.map(oneChoice)), yes: isYN(g) ? [Math.min(...gs.map(yesShare)), Math.max(...gs.map(yesShare))] : null, byPic: drawn ? Math.max(...gs.map(pictureOnly)) : null }; });
+  info.habits = habits.map((h) => `${h.g} ${pct(h.first)}/${pct(h.one)} of ${pct(h.lim)}${h.yes ? ` Yes ${pct(h.yes[0])} to ${pct(h.yes[1])}` : ''}${h.byPic !== null ? ` (the picture alone ${pct(h.byPic)}${has(cfg.pictureIsLesson, h.g) ? ', the lesson' : ''})` : ''}`);
+  // One choice always is held at every bank to the bound of chance but those in cfg.oneIsLesson, where a tile right whenever it is
+  // offered is the lesson (bedtime is later from every now a question tells): that tile is named, it is never a wrong choice, and the
+  // bank's one choice always is held to the entry's own bound.
+  const oneOk = (h) => { if (!has(cfg.oneIsLesson, h.g)) return h.one < h.lim; const w = cfg.oneIsLesson[h.g]; return h.one <= w.lim && groups(h.g).every((qs) => !qs.some((q) => q.choices.includes(w.tile) && q.answer !== w.tile)) && !!(w.why || '').trim(); };
+  info.oneIsLesson = Object.entries(cfg.oneIsLesson || {}).map(([g, w]) => `${g} ${pct(habits.find((h) => h.g === g).one)} of its own ${pct(w.lim)} (its tile ${w.tile})`);
+  bad.habits = habits.filter((h) => h.n < 4 || h.first >= h.lim || !oneOk(h) || (h.yes && (h.yes[0] < 0.4 || h.yes[1] > 0.6)) || (h.byPic !== null && h.byPic >= h.lim && !has(cfg.pictureIsLesson, h.g))).map((h) => h.g);
+  bad.waivers = [...Object.keys(cfg.pictureIsLesson || {}), ...Object.keys(cfg.askedIsLesson || {}), ...Object.keys(cfg.tilesIsLesson || {}), ...Object.keys(cfg.oneIsLesson || {})].filter((g) => !BANKS.includes(g));
+  bad.waivers.push(...[cfg.pictureIsLesson, cfg.askedIsLesson, cfg.tilesIsLesson].flatMap((tab) => Object.entries(tab || {}).filter(([, why]) => !String(why || '').trim()).map(([g]) => `${g} waived with no reason`)));
+  const picBank = BANKS.find((g) => q2000[g][0].visual && !has(cfg.pictureIsLesson, g)) || BANKS.find((g) => q2000[g][0].visual);
+  const leaning = q2000[BANKS[1]].map((q) => ({ ...q, choices: [q.answer, ...q.choices.filter((c) => c !== q.answer)] }));
+  // Its plants: the first button leaned, and a picture bank whose picture always goes with one answer (its questions kept to those whose
+  // answer is the one most often right for their picture).
+  const byPicMost = (qs) => { const t = {}; for (const q of qs) { const k = JSON.stringify(q.visual); t[k] = t[k] || {}; t[k][q.answer] = (t[k][q.answer] || 0) + 1; } return qs.filter((q) => { const k = JSON.stringify(q.visual); return Object.entries(t[k]).sort((a, b) => b[1] - a[1])[0][0] === q.answer; }); };
+  const told = byPicMost(q2000[picBank]);
+  plants.habits = firstBtn(leaning) >= 0.9 && pictureOnly(told) >= limOf(1 / told[0].choices.length, told.length);
+  // 2b and 2c. The tiles offered alone (every bank but a yes or no), and the question alone (every bank), each at most its bound, but
+  // where the words are the lesson (cfg.askedIsLesson, cfg.tilesIsLesson, each with its reason).
+  const wordsOnly = onlyBy((q) => [...q.choices].sort().join('|')); const askedOnly = onlyBy((q) => `${q.story || ''} ${q.prompt}`);
+  const readOf = (fn, gs, p) => ({ v: Math.max(...gs.map(fn)), lim: limOf(p, Math.min(...gs.map((qs) => qs.length))) });
+  const words = BANKS.filter((g) => !isYN(g) && !/^Now$/.test(q2000[g][0].choices[0])).map((g) => ({ g, ...readOf(wordsOnly, groups(g), 1 / q2000[g][0].choices.length) }));
+  const asked = BANKS.map((g) => ({ g, ...readOf(askedOnly, groups(g), 1 / q2000[g][0].choices.length) }));
+  info.words = words.map((h) => `${h.g} ${pct(h.v)} of ${pct(h.lim)}${has(cfg.tilesIsLesson, h.g) ? ' (the lesson)' : ''}`); info.asked = asked.map((h) => `${h.g} ${pct(h.v)} of ${pct(h.lim)}${has(cfg.askedIsLesson, h.g) ? ' (the lesson)' : ''}`);
+  bad.words = [...words.filter((h) => !has(cfg.tilesIsLesson, h.g) && h.v >= h.lim), ...asked.filter((h) => !has(cfg.askedIsLesson, h.g) && h.v >= h.lim)].map((h) => h.g);
+  const heldAsk = BANKS.filter((g) => !has(cfg.askedIsLesson, g)); const askPlant = q2000[heldAsk[0] || BANKS[0]].map((q) => ({ ...q, prompt: `${q.prompt} ${q.answer}` }));
+  const heldTiles = words.filter((h) => !has(cfg.tilesIsLesson, h.g)).map((h) => h.g); const tilePlant = q2000[heldTiles[0]].map((q) => ({ ...q, choices: [...q.choices].sort((a, b) => (a === q.answer ? -1 : b === q.answer ? 1 : 0)).map((c, i) => (i === 0 ? `${c}` : c)) })).filter((q) => q.answer === bestOf(q2000[heldTiles[0]]) || !q.choices.includes(bestOf(q2000[heldTiles[0]])));
+  info.askedPlant = pct(askedOnly(askPlant)); plants.words = askedOnly(askPlant) >= 0.9 && wordsOnly(tilePlant) > wordsOnly(q2000[heldTiles[0]]);
+  // 3. A yes or no told by one word of its question: for each word, the answer it most often has, under 60 percent over the bank's 2,000
+  // questions, each word judged in 60 or more. Its plant: the No questions about the first thing named taken out.
+  const byWord = (qs, least = 60) => { const t = new Map(); for (const q of qs) for (const w of new Set(`${q.story || ''} ${q.prompt}`.toLowerCase().replace(/[?.,:!]/g, '').split(' ').filter(Boolean))) { if (!t.has(w)) t.set(w, { Yes: 0, No: 0 }); t.get(w)[q.answer] += 1; }
+    let worst = 0; let which = ''; for (const [w, v] of t) { const n = v.Yes + v.No; if (n < least) continue; const r = Math.max(v.Yes, v.No) / n; if (r > worst) { worst = r; which = w; } } return [worst, which]; };
+  const ynBank = BANKS.find(isYN);
+  info.yesno = BANKS.filter(isYN).map((g) => { const r = byWord(q2000[g]); return `${g} ${r[1]} ${pct(r[0])}`; });
+  bad.yesnoWords = BANKS.filter(isYN).filter((g) => byWord(q2000[g])[0] >= 0.6);
+  // Its plant: the No questions taken out of those whose prompt ends as the first question's does (come next?, before lunch?), caught.
+  const lastWord = q2000[ynBank][0].prompt.toLowerCase().replace(/[?.]/g, '').split(' ').pop();
+  plants.yesnoWords = byWord(q2000[ynBank].filter((q) => !(q.answer === 'No' && q.prompt.toLowerCase().replace(/[?.]/g, '').split(' ').pop() === lastWord)))[0] >= 0.6;
+  // 4. Every answer worked out again, and the near misses give none.
+  const D = PREK_DERIVE; let read = 0; const wrongKey = [];
+  for (const g of BANKS) for (const q of q2000[g].slice(0, 600)) { read += 1; if (D[g](q) !== q.answer) wrongKey.push(`${g}: ${q.story || ''} ${q.prompt}`); for (const c of q.choices) if (c !== q.answer && D[g]({ ...q, answer: c }) === c) wrongKey.push(`${g} keyed ${c}`); }
+  bad.derive = wrongKey.slice(0, 5);
+  const nearOf = (g, pickQ, change) => { const q = q2000[g].find(pickQ); return !!q && D[g](q) === q.answer && D[g](change(q)) !== q.answer; };
+  const nears = cfg.nears(nearOf); info.nears = Object.keys(nears).length; plants.derive = Object.values(nears).every(Boolean);
+  // 5. Every wrong choice has a reason, about the tapped one, and none points at the answer: never the answer's own name (a thing, or a
+  // sky's part), never the answer's own word (is next, comes later), never Yes or No, and never "the other one".
+  const POINT = /\bthe other one\b|\bthe (?:first|second|earlier|later) one\b/i;
+  const ansWords = (q) => { const t = om1tTile(q.answer); if (t) return OM1T_SAY[t] ? [OM1T_SAY[t]] : [`the ${OM1T_SKY[t]}`]; if (/^(?:Now|Next|Later)$/.test(q.answer)) return [`is ${q.answer.toLowerCase()}`, `comes ${q.answer.toLowerCase()}`, `it is ${q.answer.toLowerCase()}`]; return ['yes', 'no']; };
+  const gives = (q) => Object.entries(q.whyNot || {}).filter(([c]) => c !== q.answer).some(([, v]) => { const why = String(v.why).toLowerCase(); return POINT.test(why) || ansWords(q).some((w) => new RegExp(`\\b${w}\\b`).test(why)); });
+  const unexplained = (q) => q.choices.some((c) => c !== q.answer && !(q.whyNot || {})[c]);
+  bad.reasons = BANKS.flatMap((g) => q2000[g].slice(0, 600).filter((q) => gives(q) || unexplained(q)).map((q) => `${g}: ${q.prompt} ${q.answer}`)).slice(0, 5);
+  const one = q2000[BANKS[0]][0]; const other = one.choices.find((c) => c !== one.answer);
+  plants.reasons = gives({ ...one, whyNot: { ...one.whyNot, [other]: { name: 'That one', why: `is not it. Tap ${ansWords(one)[0]}.` } } }) && unexplained({ ...one, whyNot: {} });
+  // 6 and 16. The lines: every way of asking modeled on a line, in its bank's words, its answer the next sentence, and that answer the one
+  // PREK_DERIVE gives over the question the line's own day makes (cfg.lineQuestion); every claim of every line true by the judge, read
+  // line by line with now and the thing named last carried on (a line that tells now again starts it afresh); a line that says here are
+  // draws what it names.
+  const fits = (w, prompt) => w.ask.test(prompt);
+  const wayOf = (g, q) => (cfg.ways[g] || []).find((w) => fits(w, q.prompt));
+  const lineFaults = (ls) => { const out = []; const modeled = new Set(); const ctx = { age, now: null, subj: null, prev: null };
+    // Each line may tell now afresh (its first sentence that tells now sets it); until it does, the line before's now holds.
+    ls.forEach((l, li) => { const ss = sentencesOf(l.say); const drawn = l.show && Array.isArray(l.show.show) ? l.show.show : []; ctx.drawn = drawn; ctx.fresh = true;
+      ss.forEach((s, i) => { const r = om1tSentence(s, ctx); if (r.claims.some((x) => !x)) out.push(`line ${li + 1} says ${s}`);
+        const here = /^.*\bhere (?:are|is) (.+)$/i.exec(s.replace(/[.!]$/, '')); if (here) for (const m of om1tNorm(here[1]).matchAll(/@(\w+)/g)) if (!drawn.includes(m[1])) out.push(`line ${li + 1} points at ${m[1]}, not drawn`);
+        if (!/\?$/.test(s)) return;
+        for (const g of BANKS) for (const w of cfg.ways[g] || []) { if (!fits(w, s) || !ss[i + 1]) continue; const q = cfg.lineQuestion(g, s, ss[i + 1], drawn, { ...ctx }, ss.slice(0, i).join(' ')); if (q === undefined) continue;
+          if (!q || D[g](q) !== q.want) out.push(`line ${li + 1} models ${g} ${s} ${ss[i + 1]} (${q ? `derived ${D[g](q)}, said ${q.want}` : 'unread'})`); else modeled.add(`${g} ${w.name}`); } }); });
+    return { out, modeled }; };
+  const L0 = lineFaults(script);
+  const unasked = BANKS.flatMap((g) => q2000[g].slice(0, 600).filter((q) => !wayOf(g, q)).map((q) => `${g} asks no way: ${q.prompt}`)).slice(0, 3);
+  const unmodeled = BANKS.flatMap((g) => (cfg.ways[g] || []).filter((w) => !L0.modeled.has(`${g} ${w.name}`)).map((w) => `${g} ${w.name} on no line`));
+  const undealt = BANKS.flatMap((g) => (cfg.ways[g] || []).filter((w) => !q2000[g].some((q) => wayOf(g, q) === w)).map((w) => `${g} ${w.name} never dealt`));
+  bad.modeled = [...BANKS.filter((g) => !(cfg.ways[g] || []).length), ...unasked, ...unmodeled, ...undealt];
+  info.ways = BANKS.reduce((m, g) => m + (cfg.ways[g] || []).length, 0);
+  bad.lines = [...L0.out, ...lineFaults([{ show: mod.lesson.example, say: mod.lesson.example.caption }]).out].slice(0, 5);
+  const linePlants = cfg.linePlants(script.map((l) => ({ ...l }))); info.linePlants = Object.keys(linePlants).length;
+  plants.lines = Object.values(linePlants).every((ls) => lineFaults(ls).out.length > 0);
+  const wp = cfg.wayPlant(script.map((l) => ({ ...l }))); plants.modeled = !lineFaults(wp[1]).modeled.has(wp[0]);
+  // The paragraphs and the key idea read by the judge too, each sentence that makes a claim true.
+  const paraCtx = { age, now: null, subj: null, prev: null }; bad.paragraphs = [...mod.lesson.paragraphs, mod.lesson.keyIdea].flatMap((p) => sentencesOf(p).filter((s) => om1tSentence(s, paraCtx).claims.some((x) => !x)).map((s) => `paragraph says ${s}`));
+  // 7. The day: the code's tables are this test's, om1When agrees on every pair, and the skies drawn read as their names.
+  const dayRead = (sky) => { const out = []; const code = age === 3 ? L.OM1_DAY3 : L.OM1_DAY4; if (JSON.stringify(code) !== JSON.stringify(DAY)) out.push('the day');
+    for (const t of DAY) { const m = L.OM1_MOMENTS[t]; if (!m || m.name !== OM1T_SAY[t] || m.does !== OM1T_DOES[t] || m.do !== OM1T_DO[t] || m.part !== OM1T_PART[t]) out.push(`the words of ${t}`); }
+    for (const a of DAY) for (const b of DAY) { const o = om1tOff(age, a, b); if (L.om1When(DAY, a, b) !== (o === 0 ? 'now' : o === 1 ? 'next' : o >= 2 ? 'later' : 'done')) out.push(`om1When ${a} ${b}`); }
+    if (age === 4) { for (const [k, part] of Object.entries(L.OM1_SKIES)) if (sky[k] !== part) out.push(`the ${k} sky drawn as ${sky[k] || 'neither'}`); if (Object.keys(sky).length !== 4) out.push('skies'); }
+    return out; };
+  // The window in the drawings of waking up and bedtime (om1Bed): the sun low on the window's left, its lowest point under the hill's
+  // top, for waking up; the moon for bedtime.
+  const windowRead = (src) => { const b = /const om1Bed = [\s\S]*?\n<\/g>;/.exec(src); const t = b ? b[0] : ''; const w = /<rect x="(\d+)" y="(\d+)" width="(\d+)" height="(\d+)" rx="3" fill=\{night/.exec(t); const sun = /\{om1Sun\((\d+), (\d+), (\d+)\)\}/.exec(t);
+    if (!w || !sun) return ['the window']; const [x, , wd, ] = w.slice(1).map(Number); const [sx, sy, r] = sun.slice(1).map(Number); const hill = /<path d="M\d+ (\d+) Q\d+ (\d+) \d+ \d+/.exec(t);
+    return [...((sx - x) / wd < 0.4 ? [] : ['the sun of waking up not on the window\'s left']), ...(hill && sy + r >= Math.min(+hill[1], +hill[2]) ? [] : ['the sun of waking up not just up over the hill']), ...(/night \? <g><path d="M78 13 A9 9/.test(t) ? [] : ['no moon at bedtime'])]; };
+  bad.day = [...dayRead(OM1T_SKY), ...windowRead(UI)];
+  const movedSun = UI.replace(/morning1: \[\d+, \d+\]/, 'morning1: [72, 30]'); const movedWake = UI.replace('{om1Sun(68, 31, 6)}', '{om1Sun(88, 12, 6)}');
+  info.sky = Object.entries(OM1T_SKY).map(([k, v]) => `${k} ${v}`).join(', ');
+  plants.day = (age === 3 || dayRead(om1tSkyRead(movedSun)).length > 0) && windowRead(movedWake).length > 0 && movedSun !== UI && movedWake !== UI;
+  // 8. Safety: no food named (so nothing to choke on), no bath and no nap, a grown-up in the turn and the try-it paragraph, every
+  // family's day a little different on a line and in a paragraph, no question about the child's own day, at pre-K 4 the sun never looked
+  // at, said on the first line that draws a sky, and the park painted with a grown-up right beside.
+  const FOOD = /\b(?:cereal|milk|toast|eggs?|pancakes?|apples?|bananas?|grapes?|nuts?|popcorn|hot dogs?|candy|carrots?|sandwich(?:es)?|cookies?|crackers?|cheese|juice|soup|rice|pasta|pizza|fruit|food|snacks?)\b/i;
+  const NOT = /\bbath\b|\bnaps?\b|\bnapping\b/i;
+  const turns = script.filter((s) => s.show === null).map((s) => s.say); const tryIt = mod.lesson.paragraphs[mod.lesson.paragraphs.length - 1];
+  const pic = mod.lesson.pictures[0]; const qTexts = BANKS.flatMap((g) => q2000[g].slice(0, 400).map((q) => `${q.story || ''} ${q.prompt} ${q.explain} ${Object.values(q.whyNot || {}).map((w) => w.why).join(' ')}`));
+  const { COLOR_PAGES } = await import('../src/stories.mjs'); const page = COLOR_PAGES[MOD];
+  const safeRead = (ls, ps, tt, qs, painted) => { const out = [];
+    for (const t of [...ls, ...ps, ...tt, ...qs, ...painted]) { if (FOOD.test(t)) out.push(`food: ${t.slice(0, 50)}`); if (NOT.test(t)) out.push(`bath or nap: ${t.slice(0, 50)}`); }
+    for (const t of tt) if (!/\bgrown-up\b/.test(t)) out.push(`no grown-up: ${t.slice(0, 40)}`);
+    if (!ls.some((t) => /Every family's day is a little different, and that is okay\./.test(t)) || !ps.some((t) => /Every family's day is a little different, and that is okay\./.test(t))) out.push('no line and paragraph saying every family\'s day is a little different');
+    for (const t of qs) if (/\byou\b|\byour\b|\byou do\b/i.test(t)) out.push(`a question about the child: ${t.slice(0, 50)}`);
+    if (age === 4) { const firstSky = script.find((l) => l.show && (l.show.show || []).some((t) => L.OM1_SKIES[t])); if (!firstSky || !/\bWe never look right at the sun\b/.test(firstSky.say)) out.push('the first line that draws a sky does not say never look right at the sun');
+      if (!/\bteacher standing right beside\b/.test(painted[0] || '')) out.push('no grown-up right beside at the park'); }
+    return out; };
+  const lines = script.map((s) => s.say);
+  bad.safe = safeRead(lines, mod.lesson.paragraphs, [...turns, tryIt], qTexts, [pic.alt, page ? page[1] : '']).slice(0, 5);
+  plants.safe = safeRead([...lines, 'Gustavo eats a bowl of cereal.'], mod.lesson.paragraphs, [...turns, tryIt], [], [pic.alt]).length > 0 && safeRead(lines, mod.lesson.paragraphs, ['Now you try.'], [], [pic.alt]).length > 0
+    && safeRead(lines.map((l) => l.replace("Every family's day is a little different, and that is okay.", '')), mod.lesson.paragraphs, [...turns, tryIt], [], [pic.alt]).length > 0 && safeRead(lines, mod.lesson.paragraphs, [...turns, tryIt], ['What do you do next?'], [pic.alt]).length > 0
+    && safeRead([...lines, 'Then it is time for a nap.'], mod.lesson.paragraphs, [...turns, tryIt], [], [pic.alt]).length > 0;
+  // 9. Every picture drawn and named, at every place.
+  const shows = [...script.flatMap((s) => (s.show ? [s.show] : [])), mod.lesson.example, ...BANKS.flatMap((g) => q2000[g].slice(0, 400).map((q) => q.visual).filter(Boolean))];
+  const drawable = (v) => v.kind === 'day' && Array.isArray(v.show) && v.show.length >= 1 && v.show.length <= 3 && v.show.every((t) => !!om1tTile(`day:${t}`)) && new Set(v.show).size === v.show.length;
+  const tiles = [...new Set(BANKS.flatMap((g) => q2000[g].slice(0, 400).flatMap((q) => q.choices)).filter((c) => om1tTile(c)))];
+  bad.drawn = [...shows.filter((v) => !drawable(v)).map((v) => JSON.stringify(v).slice(0, 80)), ...tiles.filter((c) => L.describeChoice(c) !== (OM1T_SAY[om1tTile(c)] || `the ${OM1T_SKY[om1tTile(c)]}`))].slice(0, 5);
+  const wired = (src) => /function OM1Day\(/.test(src) && src.includes("if (visual.kind === 'day') return") && src.includes(': /^day:[a-z0-9]+$/.test(c) ? <OM1Day') && src.includes('|weigh|scale|day|') && src.includes("'weigh', 'day'");
+  bad.wired = wired(UI) ? [] : ['OM1Day not drawn at every place'];
+  plants.drawn = !drawable({ kind: 'day', show: ['nap'] }) && !drawable({ kind: 'day', show: ['lunch', 'lunch'] }) && !wired(UI.replace("if (visual.kind === 'day') return", "if (visual.kind === 'day-') return"));
+  // 9b. Every thing a bank draws or offers is drawn and named on a line (a line names it by any of the words the judge reads it by).
+  const bankThings = [...new Set(BANKS.flatMap((g) => q2000[g].slice(0, 600).flatMap((q) => [...((q.visual && q.visual.show) || []), ...q.choices.map(om1tTile).filter(Boolean)])))];
+  const namesOn = (ls) => new Set(ls.flatMap((l) => (l.show && l.show.show ? l.show.show : []).filter((t) => (OM1T_SAY[t] ? om1tNorm(l.say).includes(`@${t}`) : new RegExp(`\\b${OM1T_SKY[t]}\\b`, 'i').test(l.say)))));
+  const onLines = namesOn(script); bad.named = bankThings.filter((t) => !onLines.has(t)).map((t) => `${t} drawn and named on no line`); info.named = bankThings.length;
+  plants.named = bankThings.some((t) => !namesOn(script.filter((l) => !cfg.namedPlant.test(l.say))).has(t));
+  // 10. The names, the painting and the page.
+  const elsewhere = L.MODULES.filter((m) => m.id !== MOD).filter((m) => cfg.names.some((n) => JSON.stringify(m.lesson).includes(n))).map((m) => m.id);
+  const LEDGER = readFileSync(new URL('../docs/ART-REQUESTS.md', import.meta.url), 'utf8');
+  const row = LEDGER.split('\n').find((l) => l.startsWith(`| ${cfg.paint} |`)) || ''; const scene = (row.split(' | ')[2] || '').replace(/ \(check: .*$/, '');
+  bad.people = [...elsewhere, ...(pic.serial === cfg.paint && pic.step === cfg.paintStep && scene === pic.alt && row.split(' | ')[1] === MOD ? [] : ['painting']), ...(page && page[0] === cfg.page && LEDGER.includes(`| ${cfg.page} | lesson-${MOD} | ${page[1]} (check:`) ? [] : ['page']),
+    ...cfg.names.filter((n) => !lines[0].includes(n)), ...(FOOD.test(`${pic.alt} ${page ? page[1] : ''}`) ? ['food in a picture'] : []), ...(/\bcrew cut\b|\bbuzz cut\b/i.test(pic.alt) ? ['a crew or buzz cut'] : [])];
+  plants.people = scene !== `${pic.alt} with a hat` && !(/\bcrew cut\b|\bbuzz cut\b/i.test(pic.alt));
+  // 11. The citations: the 2027 outcome quoted whole, with its final period, and cited in part, with what waits; no pointer to a record.
+  const src = mod.sources.join(' ');
+  const quoteOk = cfg.quotes.every((x) => src.includes(x)); const POINTER = /\bpass(?:es)? [A-Z]{2}\b|\bMikey\b|\bClaude\b|docs\/|\.(?:md|txt|mjs|json)\b|RULES-AUDIT/;
+  bad.cites = [...(quoteOk ? [] : ['quote']), ...(POINTER.test(src) ? ['pointer'] : []), ...((src.match(/\), in part, since/g) || []).length === cfg.inPart ? [] : ['in part']), ...(/is the child's own, which the app cannot hear/.test(src) ? [] : ['what waits'])];
+  plants.cites = POINTER.test(`${src} (docs/EARMARKS.md)`) && !cfg.quotes.every((x) => src.replace(cfg.quotes[0], cfg.quotes[0].replace('within a day', 'in a week')).includes(x));
+  // 12. Its place: its course and order, no lesson first, its skill, five banks, five questions a round with four to pass, and not
+  // marked to hold every kind (Q157: these lessons are not kindsHeld).
+  const course = L.COURSES.find((c) => c.modules.some((m) => m.id === MOD));
+  bad.place = course.id === cfg.pin[0] && mod.order === cfg.pin[1] && JSON.stringify(mod.requires || []) === '[]' && mod.requiresWhy.includes(mod.title) && mod.skill === 'Time' && BANKS.length === 5 && L.moduleRules(MOD).questions === 5 && L.moduleRules(MOD).toMaster === 4 && !mod.kindsHeld ? [] : ['place'];
+  // 13. The echo rule: within a kind, no round tells one key twice while another can be found (first and later rounds, and a triple
+  // dose, under their bounds); across kinds, how often two questions of one round tell one now, under its bound (cfg.nowShared).
+  const nowOf = (q) => { const ctx = { age, now: null }; om1tSentence(String(q.story || '').replace(/^Listen\. /, ''), ctx); return ctx.now; };
+  const twice = (r) => r.some((q, j) => r.slice(0, j).some((p) => p.genId === q.genId && p.aboutWords[0] === q.aboutWords[0]));
+  const rate = (RR) => RR.filter(twice).length / RR.length;
+  const shared = (RR) => RR.filter((r) => r.some((q, j) => nowOf(q) && r.slice(0, j).some((p) => p.genId !== q.genId && nowOf(p) === nowOf(q)))).length / RR.length;
+  const RF = [...RG.first, ...RG.later];
+  info.echo = `one kind's key twice in ${pct(rate(RF))} percent of first and later rounds (bound ${pct(cfg.roundEcho)}) and ${pct(rate(RG.dose))} of triple doses (bound ${pct(cfg.doseEcho)}); one now told by two kinds in ${pct(shared(RF))} percent of rounds (bound ${pct(cfg.nowShared)})`;
+  bad.echo = [...(rate(RF) > cfg.roundEcho ? ['one key twice in a round'] : []), ...(rate(RG.dose) > cfg.doseEcho ? ['one key twice in a dose'] : []), ...(shared(RF) > cfg.nowShared ? ['one now told by two kinds'] : [])];
+  // Its plant: keys that never meet (each question its own, its real key kept aside), so a triple dose tells one key twice, read by the
+  // real keys.
+  const R2 = withGens(Object.fromEntries(BANKS.map((g) => [g, (gn) => (rng) => { const q = gn(rng); return { ...q, om1Key: q.aboutWords[0], aboutWords: [`${g} ${Math.floor(rng() * 1e9)}`] }; }])), () => blindRounds(L, MOD, 300));
+  const twiceKept = (r) => r.some((q, j) => r.slice(0, j).some((p) => p.genId === q.genId && p.om1Key === q.om1Key));
+  const plantRate = R2.dose.filter(twiceKept).length / R2.dose.length; info.echoPlant = `${pct(plantRate)} of doses with keys taken away`;
+  plants.echo = plantRate > rate(RG.dose) + 0.05;
+  // 14. The truth judge on every explanation, reason and tile's name; its plants, false sentences each put alone in a real question.
+  const truthBad = []; let truthN = 0;
+  for (const g of BANKS) for (const q of q2000[g].slice(0, 600)) { const t = om1tTruths(q, age); truthN += t.n; truthBad.push(...t.bad.map((b) => `${g}: ${b}`)); }
+  bad.truths = truthBad.slice(0, 5); info.truths = truthN;
+  const firstOf = (g, f = () => true) => (q2000[g] || []).find(f);
+  const truthPlants = (() => { try { return cfg.truthPlants((g, f) => { const q = firstOf(g, f); if (!q) throw new Error(`no ${g} question fits its truth plant (has a prompt changed?)`); return q; }); } catch (err) { bad.truthPlants = [String(err.message).slice(0, 120)]; return {}; } })();
+  info.truthPlants = Object.keys(truthPlants).length; bad.truthPlants = bad.truthPlants || [];
+  plants.truths = Object.keys(truthPlants).length > 0 && Object.entries(truthPlants).every(([, q]) => q && om1tTruths(q, age).bad.length > 0);
+  info.truthPlantsMissed = Object.entries(truthPlants).filter(([, q]) => !q || !om1tTruths(q, age).bad.length).map(([k]) => k);
+  // 15. The children who know part of the rule, each read over the rounds as built (a round passed at four right of five), under a bound
+  // about three points over its reading (cfg.children), each with a plant that builds the rounds again in a way that child would pass.
+  const need = L.moduleRules(MOD).toMaster;
+  const atLeast = (ps, k) => { let d = [1]; for (const pr of ps) { const nx = Array(d.length + 1).fill(0); d.forEach((v, i) => { nx[i] += v * (1 - pr); nx[i + 1] += v * pr; }); d = nx; } return d.slice(k).reduce((x, y) => x + y, 0); };
+  const passBy = (RR, rd) => RR.reduce((n2, r) => n2 + atLeast(r.map((q) => rd(q)), need), 0) / RR.length;
+  const pickBy = (q, want) => { const hit = q.choices.filter(want); return hit.length ? (hit.includes(q.answer) ? 1 / hit.length : 0) : 1 / q.choices.length; };
+  const firstChild = (q) => (String(q.choices[0]) === String(q.answer) ? 1 : 0);
+  // The picture-order child: taps the leftmost tile, and on a yes or no that draws two things reads the left one as the earlier.
+  const leftChild = (q) => { if (!isYN(q.genId)) return firstChild(q); const v = q.visual || {}; const m = /^Is [a-z ]+ (before|after) [a-z ]+\?$/.exec(q.prompt || '');
+    if (m && Array.isArray(v.show) && v.show.length === 2) return ((m[1] === 'before' ? 'Yes' : 'No') === q.answer) ? 1 : 0; return 0.5; };
+  const yesChild = (q) => (isYN(q.genId) ? (q.answer === 'Yes' ? 1 : 0) : 1 / q.choices.length);
+  // The after-now child (pre-K 3): knows what comes after now and what is done already, but not next from later: taps a tile after now
+  // (a guess between two), says Now right and guesses between Next and Later for a thing after now, says Yes to come next or come later
+  // for any thing after now, and knows which of two told things is now.
+  const afterNow = (q) => { const now = nowOf(q); const g = q.genId; const off = (t) => om1tOff(age, now, t);
+    if (/-(?:next|later)$/.test(g)) return pickBy(q, (c) => off(om1tTile(c)) >= 1);
+    if (g === 'p3-day-when') { const t = om1tKey(OM1T_SAY, /^Is ([a-z ]+) now/.exec(q.prompt)[1]); return off(t) === 0 ? (q.answer === 'Now' ? 1 : 0) : (q.answer === 'Now' ? 0 : 0.5); }
+    if (g === 'p3-day-yesno') { const t = om1tKey(OM1T_SAY, /^Does ([a-z ]+) come/.exec(q.prompt)[1]); return ((off(t) >= 1 ? 'Yes' : 'No') === q.answer) ? 1 : 0; }
+    if (g === 'p3-day-told') return 1; return 0.5; };
+  // The parts child (pre-K 4): knows each thing's part of the day (the morning, lunch in the middle, the afternoon, supper in the evening,
+  // bedtime at night) and that the parts go in that order, but not the order inside a part, nor what the sun shows.
+  const RANK = { morning: 0, midday: 1, afternoon: 2, evening: 3, night: 4 }; const rk = (t) => RANK[OM1T_PART[t]];
+  const partsChild = (q) => { const g = q.genId; const ts = om1tTiles(q);
+    if (g === 'p4-day-part') return 1; if (g === 'p4-day-sky') return 0.5;
+    // Before or after a thing: a tile whose part is on the other side is ruled out, and of what is left one is tapped.
+    if (g === 'p4-day-before') { const m = /^What does Valeria do (before|after) ([a-z ]+)\?$/.exec(q.prompt); const p = om1tKey(OM1T_SAY, m[2]); const side = (t) => Math.sign(rk(t) - rk(p)); const want = m[1] === 'before' ? -1 : 1; return pickBy(q, (c) => side(om1tTile(c)) !== -want); }
+    if (g === 'p4-day-yesno') { const o = /^Is ([a-z ]+) (before|after) ([a-z ]+)\?$/.exec(q.prompt); if (!o) return 1; const x = om1tKey(OM1T_SAY, o[1]); const y = om1tKey(OM1T_SAY, o[3]); if (rk(x) === rk(y)) return 0.5; return (((o[2] === 'before' ? rk(x) < rk(y) : rk(x) > rk(y)) ? 'Yes' : 'No') === q.answer) ? 1 : 0; }
+    if (g === 'p4-day-next') { const now = nowOf(q); const known = (t) => rk(t) < rk(now) || (q.prompt === 'What comes next?' && rk(t) > rk(now) + 1); return pickBy(q, (c) => !known(om1tTile(c))); }
+    return 0.5; };
+  const CHILDREN = { first: firstChild, left: leftChild, yes: yesChild, afterNow, parts: partsChild };
+  // The plants: each child's rounds built again from questions it would get right (sixty tries each, else as dealt).
+  const dealtFor = (rd, banks = BANKS) => withGens(Object.fromEntries(banks.map((g) => [g, (gn) => (rng) => { for (let k = 0; k < 60; k += 1) { const q = { ...gn(rng), genId: g }; if (rd(q) === 1) return q; } return gn(rng); }])), () => blindRounds(L, MOD, 300).first);
+  const reads = Object.entries(cfg.children).map(([k, b]) => { const rd = CHILDREN[k]; const now = passBy(played, rd); const P = dealtFor(rd); return { k, b, now, planted: passBy(P, rd) }; });
+  info.children = reads.map((x) => `the ${x.k} child ${pct(x.now)} (bound ${pct(x.b)}, planted ${pct(x.planted)})`).join(', ');
+  bad.children = [...reads.filter((x) => x.now > x.b).map((x) => x.k), ...Object.keys(cfg.children).filter((k) => !CHILDREN[k])];
+  plants.children = reads.length >= 4 && reads.every((x) => x.planted > x.b);
+  const badNow = Object.keys(bad).filter((k) => bad[k].length); const missed = Object.keys(plants).filter((k) => !plants[k]);
+  return { banks: BANKS.length, read, info, bad, badNow, missed };
+};
+// A line's question as a bank would ask it (part 6), from the line's own day: now as the sentences before it tell it, the two things it
+// draws as the tiles (with the first thing of the day that is neither now nor the answer beside the one it draws, where it draws now as
+// well), and the answer the next sentence gives (a thing, the word it says first, or Yes or No). Undefined for a line of another kind.
+const om1tLineQ = (age) => (g, s, ans, drawn, ctx, before) => { const D = OM1T_DAY[age]; const W = OM1T_WHO[age]; const na = om1tNorm(ans); const first = (/@(\w+)/.exec(na) || [])[1];
+  const word = (/^(?:it is |)(yes|no|now|next|later)\b/i.exec(ans.replace(/^It is /, '')) || [])[1]; const yn = (/^(yes|no)\b/i.exec(ans) || [])[1];
+  const nowQ = (now) => ({ story: `Now ${W} ${OM1T_DOES[now]}.`, visual: { kind: 'day', show: [now] } });
+  const tilesWith = (now, want) => { const ts = drawn.filter((t) => t !== now && OM1T_SAY[t]); if (ts.length === 1) { const fill = D.find((t) => t !== now && t !== ts[0] && t !== 'wake' && om1tOff(age, now, t) !== 1); ts.push(fill); } return ts.map((t) => `day:${t}`); void want; };
+  if (/-(?:next|later)$/.test(g)) { if (!ctx.now || !first) return null; return { ...nowQ(ctx.now), prompt: s, choices: tilesWith(ctx.now), want: `day:${first}`, aboutWords: [] }; }
+  if (g === 'p3-day-when') { const w = /(?:^|\bit is |^)(now|next|later)\b/i.exec(ans); return ctx.now && w ? { ...nowQ(ctx.now), prompt: s, choices: ['Now', 'Next', 'Later'], want: w[1].replace(/^./, (x) => x.toUpperCase()) } : null; }
+  if (g === 'p3-day-yesno') return ctx.now && yn ? { ...nowQ(ctx.now), prompt: s, choices: ['Yes', 'No'], want: yn.replace(/^./, (x) => x.toUpperCase()) } : null;
+  if (g === 'p3-day-told') { const st = /Listen\. [^.!?]*\./.exec(before); if (!st || !first) return null; const k = /, and (?:next|later) w @(\w+)/.exec(om1tNorm(st[0])); const n0 = /^listen\. w @(\w+)/.exec(om1tNorm(st[0]));
+    return k && n0 ? { story: st[0], prompt: s, choices: [`day:${n0[1]}`, `day:${k[1]}`], visual: null, want: `day:${first}` } : null; }
+  if (g === 'p4-day-part') return first ? { story: null, prompt: s.replace(/^And which/, 'Which'), choices: drawn.map((t) => `day:${t}`), visual: null, want: `day:${first}` } : null;
+  if (g === 'p4-day-sky') { const m = /^the one with (the sun [a-z ,]+?)[!.]?$/i.exec(ans); const hit = m && drawn.filter((t) => OM1T_SKY[t] && OM1T_SUN_SAID[OM1T_SKY[t]] === m[1].toLowerCase()); return hit && hit.length === 1 ? { story: null, prompt: s, choices: drawn.map((t) => `day:${t}`), visual: null, want: `day:${hit[0]}` } : null; }
+  if (g === 'p4-day-before') { const m = /^(?:And w|W)hat does Valeria do (?:before|after) ([a-z ]+?)(?:, [a-z ,]+)?\?$/.exec(s); const p = m && om1tKey(OM1T_SAY, m[1]); return p && first ? { story: null, prompt: s.replace(/^And what/, 'What').replace(/, [a-z ,]+\?$/, '?'), choices: drawn.map((t) => `day:${t}`), visual: { kind: 'day', show: [p] }, want: `day:${first}` } : null; }
+  if (g === 'p4-day-yesno') { const o = /^Is ([a-z ]+) (?:before|after) ([a-z ]+)\?$/.exec(s); const p = /^Does Valeria ([a-z ]+) in the (?:morning|afternoon)\?$/.exec(s);
+    const show = o ? [om1tKey(OM1T_SAY, o[1]), om1tKey(OM1T_SAY, o[2])] : p ? [om1tKey(OM1T_DO, p[1])] : null; return show && yn ? { story: null, prompt: s, choices: ['Yes', 'No'], visual: { kind: 'day', show }, want: yn.replace(/^./, (x) => x.toUpperCase()) } : null; }
+  return undefined; };
+{ await (async () => {
+  const swap = (ls, re, f) => ls.map((l) => (re.test(l.say) ? f({ ...l }) : l));
+  const r = await om1tLesson({ mod: 'now-next-later', age: 3, names: ['Gustavo'], paint: 'P251', paintStep: 0, page: 'D370', pin: ['very-first-steps-pk3', 40], inPart: 1,
+    quotes: ['V.C.4 (recognizes the passage of time within a day using language including now, next, or later with support.)'],
+    ways: { 'p3-day-next': [{ name: 'next', ask: /^What comes next\?$/ }], 'p3-day-later': [{ name: 'later', ask: /^Which comes later\?$/ }], 'p3-day-when': [{ name: 'when', ask: /^Is [a-z ]+ now, next or later\?$/ }],
+      'p3-day-yesno': [{ name: 'next', ask: /^Does [a-z ]+ come next\?$/ }, { name: 'later', ask: /^Does [a-z ]+ come later\?$/ }],
+      'p3-day-told': [{ name: 'now', ask: /^What does Gustavo do now\?$/ }, { name: 'now2', ask: /^What is Gustavo doing now\?$/ }, { name: 'next', ask: /^What does Gustavo do next\?$/ }, { name: 'later', ask: /^What does Gustavo do later\?$/ }] },
+    lineQuestion: om1tLineQ(3),
+    // Where the picture of now tells the answer to a child who knows the day, which is the lesson: what comes right after now, and what
+    // comes some time from now, are each one thing for each now.
+    pictureIsLesson: { 'p3-day-next': 'the thing right after now is one thing for each now, so a child who knows the day reads it from the picture of now', 'p3-day-later': 'the later tile is the one after now, which the picture of now tells a child who knows the day' },
+    askedIsLesson: { 'p3-day-next': 'now told, the thing right after it is the answer, which is the lesson', 'p3-day-later': 'now told, the thing some time from now is the answer, which is the lesson', 'p3-day-when': 'now and the thing asked told, now, next or later is the answer, which is the lesson',
+      'p3-day-yesno': 'now and the thing asked told, whether it comes next or later is the answer, which is the lesson', 'p3-day-told': 'the story tells what is now and what is next or later, and listening to it is the lesson' },
+    tilesIsLesson: { 'p3-day-later': 'the later tile is always the one later in the day, since the other is done already: a child who knows the order of the day knows which is later' },
+    oneIsLesson: { 'p3-day-later': { tile: 'day:bed', lim: 0.73, why: 'bedtime is later from every now a question tells, as lines 4 and 5 say (last of all, a long time from now); the answer is chosen first, so bedtime is a third of the answers' } },
+    roundEcho: 0.02, doseEcho: 0.05, nowShared: 1,
+    children: { first: 0.17, left: 0.17, yes: 0.18, afterNow: 0.66 },
+    namedPlant: /wakes up in the morning|here are waking up/,
+    wayPlant: (ls) => ['p3-day-told now', ls.map((l) => ({ ...l, say: l.say.replace('What does Gustavo do now? He eats his lunch, sitting at the table at school! ', '') }))],
+    linePlants: (ls) => ({ claim: swap(ls, /^Next means it comes right after now/, (l) => ({ ...l, say: l.say.replace('Right after breakfast, Gustavo plays with blocks', 'Right after breakfast, Gustavo eats lunch') })),
+      model: swap(ls, /^Now Gustavo eats lunch\. What comes next\?/, (l) => ({ ...l, say: l.say.replace('The park, which comes next', 'Bedtime, which comes next') })), when: swap(ls, /Is bedtime now, next or later\? Later!/, (l) => ({ ...l, say: l.say.replace('Later!', 'Next!') })),
+      yesno: swap(ls, /Does breakfast come next\? Yes!/, (l) => ({ ...l, say: l.say.replace('Does breakfast come next? Yes!', 'Does breakfast come next? No!') })), here: swap(ls, /here are breakfast and bedtime/, (l) => ({ ...l, show: { kind: 'day', show: ['breakfast', 'lunch'] } })),
+      done: swap(ls, /Waking up is done already/, (l) => ({ ...l, say: l.say.replace('Waking up is done already', 'Bedtime is done already') })) }),
+    nears: (nearOf) => ({ next: nearOf('p3-day-next', (q) => !/lunch/.test(q.story), (q) => ({ ...q, visual: { kind: 'day', show: ['lunch'] } })), later: nearOf('p3-day-later', () => true, (q) => ({ ...q, prompt: 'Which comes next?' })),
+      when: nearOf('p3-day-when', () => true, (q) => ({ ...q, choices: ['Next', 'Now', 'Later'] })), yesno: nearOf('p3-day-yesno', () => true, (q) => { const t = om1tKey(OM1T_SAY, /^Does ([a-z ]+) come/.exec(q.prompt)[1]); return { ...q, story: `Now Gustavo ${OM1T_DOES[t]}.`, visual: { kind: 'day', show: [t] } }; }),
+      told: nearOf('p3-day-told', (q) => /and next/.test(q.story), (q) => ({ ...q, story: q.story.replace('and next he', 'and later he') })) }),
+    truthPlants: (first) => { const nx = first('p3-day-next'); const lt = first('p3-day-later'); const wn = first('p3-day-when', (q) => q.answer === 'Next'); const yn = first('p3-day-yesno', (q) => q.answer === 'Yes' && /next/.test(q.prompt)); const tl = first('p3-day-told', (q) => /next\?$/.test(q.prompt));
+      const ltOther = lt.choices.find((c) => c !== lt.answer); const tlOther = tl.choices.find((c) => c !== tl.answer);
+      return { next: { ...nx, explain: nx.explain.replace(/It comes next, right after [a-z ]+\./, 'It comes later, some time from now.') }, later: { ...lt, whyNot: { [ltOther]: { ...lt.whyNot[ltOther], why: 'comes later, some time from now.' } } },
+        when: { ...wn, explain: wn.explain.replace(/right after [a-z ]+\.$/, wn.explain.includes('right after bedtime') ? 'right after waking up.' : 'right after bedtime.') }, yesno: { ...yn, explain: `Yes. ${yn.explain.split('. ')[1].replace(/ comes next, right after [a-z ]+\./, ' is done already.')}` },
+        told: { ...tl, explain: tl.explain.replace(/^[A-Z][a-z ]+\./, `${OM1T_SAY[om1tTile(tlOther)].replace(/^./, (x) => x.toUpperCase())}.`) } }; } });
+  ok(`Now, next and later holds its rules (pass OM, engineer E1): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice, of the bound) ${r.info.habits.join(', ')}; the tiles offered alone ${r.info.words.join(', ')}; the question alone ${r.info.asked.join(', ')} (its plant ${r.info.askedPlant}); one choice always waived only at ${r.info.oneIsLesson.join(', ')}; one word ${r.info.yesno.join(', ')}; ${r.info.nears} near misses; the skies ${r.info.sky}; the echo ${r.info.echo} (${r.info.echoPlant}); ${r.info.truths} sentences and names read true (${r.info.truthPlants} planted false ones caught${r.info.truthPlantsMissed.length ? `, missed ${r.info.truthPlantsMissed.join(' ')}` : ''}); ${r.info.ways} ways of asking modeled; ${r.info.named} things drawn and named on a line; the children ${r.info.children}; ${r.info.linePlants} line plants`,
+    r.badNow.length === 0 && r.missed.length === 0, JSON.stringify({ bad: Object.fromEntries(r.badNow.map((k) => [k, r.bad[k]])), missed: r.missed }));
+})(); }
+{ await (async () => {
+  const swap = (ls, re, f) => ls.map((l) => (re.test(l.say) ? f({ ...l }) : l));
+  const r = await om1tLesson({ mod: 'morning-and-afternoon', age: 4, names: ['Valeria'], paint: 'P252', paintStep: 4, page: 'D371', pin: ['first-steps-pk', 44], inPart: 1,
+    quotes: ['V.C.4 (describes concepts associated with the passing of time within a day using language including now, next, later, before, after, morning, or afternoon.)'],
+    ways: { 'p4-day-part': [{ name: 'morning', ask: /^Which one does Valeria do in the morning\?$/ }, { name: 'afternoon', ask: /^Which one does Valeria do in the afternoon\?$/ }, { name: 'comes morning', ask: /^(?:And w|W)hich one comes in the morning\?$/ }, { name: 'comes afternoon', ask: /^Which one comes in the afternoon\?$/ }],
+      'p4-day-sky': [{ name: 'morning', ask: /^Which picture shows the morning\?$/ }, { name: 'afternoon', ask: /^Which picture shows the afternoon\?$/ }],
+      'p4-day-before': [{ name: 'before', ask: /^(?:And w|W)hat does Valeria do before [a-z ]+(?:, [a-z ,]+)?\?$/ }, { name: 'after', ask: /^(?:And w|W)hat does Valeria do after [a-z ]+(?:, [a-z ,]+)?\?$/ }],
+      'p4-day-yesno': [{ name: 'before', ask: /^Is [a-z ]+ before [a-z ]+\?$/ }, { name: 'after', ask: /^Is [a-z ]+ after [a-z ]+\?$/ }, { name: 'morning', ask: /^Does Valeria [a-z ]+ in the morning\?$/ }, { name: 'afternoon', ask: /^Does Valeria [a-z ]+ in the afternoon\?$/ }],
+      'p4-day-next': [{ name: 'next', ask: /^What comes next\?$/ }, { name: 'later', ask: /^Which comes later\?$/ }] },
+    lineQuestion: om1tLineQ(4),
+    pictureIsLesson: { 'p4-day-next': 'the thing right after now is one thing for each now, so a child who knows the day reads it from the picture of now' },
+    askedIsLesson: { 'p4-day-part': 'the part of the day asked, a child who knows which things are in the morning and which in the afternoon taps the one asked, which is the lesson', 'p4-day-sky': 'the part of the day asked, a child who knows where the sun is in the morning and in the afternoon taps the one asked, which is the lesson',
+      'p4-day-yesno': 'the two things and before or after, or the thing and the part of the day, told, the answer is the order of the day, which is the lesson', 'p4-day-next': 'now told, the thing right after it or some time from now is the answer, which is the lesson',
+      'p4-day-before': 'the thing told and before or after, the answer is the side of it a thing is on, which is the lesson' },
+    tilesIsLesson: { 'p4-day-next': 'on its which comes later questions (one in three), the later tile is always the one later in the day, since the other is next or done already; its what comes next questions are each answered by either tile half the time' }, oneIsLesson: {},
+    roundEcho: 0.02, doseEcho: 0.05, nowShared: 1,
+    children: { first: 0.23, left: 0.23, yes: 0.23, parts: 0.75 },
+    namedPlant: /sun|Morning comes before lunch/,
+    wayPlant: (ls) => ['p4-day-yesno after', ls.map((l) => ({ ...l, say: l.say.replace('Is waking up after the park? No, waking up comes before the park, not after.', 'Waking up comes before the park, not after.') }))],
+    linePlants: (ls) => ({ all: swap(ls, /^In the morning, Valeria wakes up/, (l) => ({ ...l, show: { kind: 'day', show: ['wake', 'breakfast', 'park'] } })), edge: swap(ls, /^Lunch comes in the middle/, (l) => ({ ...l, say: l.say.replace('Before lunch is the morning', 'Before lunch is the afternoon') })),
+      part: swap(ls, /^Which one does Valeria do in the morning\? Breakfast!/, (l) => ({ ...l, say: l.say.replace('Breakfast! It is in the morning', 'The park! It is in the morning') })), yesno: swap(ls, /Is supper before lunch\? No/, (l) => ({ ...l, say: l.say.replace('Is supper before lunch? No', 'Is supper before lunch? Yes') })),
+      sun: swap(ls, /^We never look right at the sun/, (l) => ({ ...l, say: l.say.replace('In the morning, the sun is low on one side, just up over the hill.', 'In the morning, the sun is on the other side of the sky, going down.') })),
+      park: swap(ls, /^Does Valeria play at the park in the morning\? No!/, (l) => ({ ...l, say: l.say.replace('She plays at the park in the afternoon', 'She plays at the park in the morning') })) }),
+    nears: (nearOf) => ({ part: nearOf('p4-day-part', () => true, (q) => ({ ...q, prompt: 'Which one does Valeria do in the evening?' })), sky: nearOf('p4-day-sky', () => true, (q) => ({ ...q, choices: ['day:morning1', 'day:morning2'] })),
+      before: nearOf('p4-day-before', (q) => !q.visual.show.includes('lunch'), (q) => ({ ...q, visual: { kind: 'day', show: ['lunch'] } })), yesno: nearOf('p4-day-yesno', (q) => q.visual.show.length === 2, (q) => ({ ...q, visual: { kind: 'day', show: [...q.visual.show].reverse() } })),
+      next: nearOf('p4-day-next', (q) => q.prompt === 'What comes next?', (q) => ({ ...q, choices: [q.answer, `day:${q.visual.show[0]}`] })) }),
+    truthPlants: (first) => { const pt = first('p4-day-part', (q) => /morning/.test(q.prompt)); const sk = first('p4-day-sky', (q) => /morning/.test(q.prompt)); const bf = first('p4-day-before'); const yn = first('p4-day-yesno', (q) => /^Is [a-z ]+ before/.test(q.prompt) && q.answer === 'Yes'); const nx = first('p4-day-next', (q) => q.prompt === 'What comes next?');
+      const bfOther = bf.choices.find((c) => c !== bf.answer);
+      return { part: { ...pt, explain: pt.explain.replace('It is in the morning, before lunch.', 'It is in the afternoon, after lunch.') }, sky: { ...sk, explain: sk.explain.replace(OM1T_SUN_SAID.morning, OM1T_SUN_SAID.afternoon) },
+        before: { ...bf, whyNot: { [bfOther]: { ...bf.whyNot[bfOther], why: bf.whyNot[bfOther].why.replace(/^comes (before|after) ([a-z ]+), not (before|after)\.$/, (m, a, p, b) => `comes ${b} ${p}, not ${a}.`) } } },
+        yesno: { ...yn, explain: yn.explain.replace(' comes before ', ' comes after ') }, next: { ...nx, explain: nx.explain.replace(/right after [a-z ]+\.$/, nx.explain.includes('right after bedtime') ? 'right after waking up.' : 'right after bedtime.') } }; } });
+  ok(`Morning and afternoon holds its rules (pass OM, engineer E1): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice, of the bound) ${r.info.habits.join(', ')}; the tiles offered alone ${r.info.words.join(', ')}; the question alone ${r.info.asked.join(', ')} (its plant ${r.info.askedPlant}); one word ${r.info.yesno.join(', ')}; ${r.info.nears} near misses; the skies ${r.info.sky}; the echo ${r.info.echo} (${r.info.echoPlant}); ${r.info.truths} sentences and names read true (${r.info.truthPlants} planted false ones caught${r.info.truthPlantsMissed.length ? `, missed ${r.info.truthPlantsMissed.join(' ')}` : ''}); ${r.info.ways} ways of asking modeled; ${r.info.named} things drawn and named on a line; the children ${r.info.children}; ${r.info.linePlants} line plants`,
     r.badNow.length === 0 && r.missed.length === 0, JSON.stringify({ bad: Object.fromEntries(r.badNow.map((k) => [k, r.bad[k]])), missed: r.missed }));
 })(); }
 // Every kind held (pass OL, Mikey's answer to Q157, "Q157 - B", tried on Which holds more? first). In plain terms: a round of a lesson

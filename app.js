@@ -26003,7 +26003,7 @@ function PREK_MODULES() {
                     { say: 'One duck swims in the pond. Three more ducks come. How many ducks are there in all? Four! In all means all of them together, one, two, three, four.', show: { kind: 'sum', show: 'duck1.in3' } },
                     { say: 'Which picture shows two ducks and one more duck? The picture of two ducks and one more coming! In the other picture, one duck swims in the pond, and two more come.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck2.in1' }, b: { kind: 'sum', show: 'duck1.in2' } } },
                     { say: 'Which story matches this picture? Two birds sit on the branch, and two more birds come! Two and two more make four.', show: { kind: 'sum', show: 'bird2.in2' } },
-                    { say: 'Listen. One duck swims in the pond, and three more ducks come. Which picture shows the ducks now? The picture of four ducks! The picture of one duck only shows the duck that was there at first.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck4' }, b: { kind: 'sum', show: 'duck1' } } },
+                    { say: 'Listen. One duck swims in the pond, and three more ducks come. Which picture shows the ducks now? The picture of four ducks! The picture of three ducks only shows the ducks that came.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck4' }, b: { kind: 'sum', show: 'duck3' } } },
                     { say: 'Three ducks swim in the pond, and one more duck comes along. Are there four ducks now? Yes! Is three and one more five? No, three and one more make four, not five.', show: { kind: 'sum', show: 'duck3.in1' } },
                     { say: 'Now you try. With a grown-up, put two big blocks on the table, and then one more. Count them all to find how many there are now!', show: null },
                     { say: 'When more birds come to the branch, count them all to find how many there are now. Adding to makes more.', show: { kind: 'sum', show: 'bird3.in2' } },
@@ -26022,7 +26022,7 @@ function PREK_MODULES() {
             tagline: 'Some go away, so there are fewer',
             lesson: {
                 paragraphs: ['Four birds sit on the branch, and then one bird flies away. Now three birds are left. Count the birds still on the branch, one, two, three, and you find that four take away one leaves three.',
-                    'In a picture, the birds that are left are on the branch, and the bird that flies away is beside it. The arrow points away from the branch, so we know it is going away. When the arrow points to the branch, more are coming.',
+                    'In a picture, the birds that are left are on the branch, and the bird that flies away is beside it. The arrow points away from the branch, so we know it is flying away. When the arrow points to the branch, more are coming.',
                     'When some go away, there are fewer. Taking away makes fewer. To find how many are left, count only the ones that are still there.',
                     'Try it with a grown-up. Put five big blocks on the table, take two away, and count the blocks that are left.'],
                 keyIdea: 'When some go away, count only the ones that are left. Taking away makes fewer.',
@@ -26031,7 +26031,7 @@ function PREK_MODULES() {
                 script: [
                     { say: 'Kinsley and her teacher look up at the birds on the branch of a tree in the schoolyard.', show: { kind: 'sum', show: 'bird4' } },
                     { say: 'Count the four birds that sit on the branch, one, two, three, four.', show: { kind: 'sum', show: 'bird4' } },
-                    { say: 'One bird flies away! The arrow points away from the branch, so we know the bird is going away.', show: { kind: 'sum', show: 'bird4.out1' } },
+                    { say: 'One bird flies away! The arrow points away from the branch, so we know the bird is flying away.', show: { kind: 'sum', show: 'bird4.out1' } },
                     { say: 'Four take away one leaves three. Count the birds still on the branch, one, two, three. Three birds are left!', show: { kind: 'sum', show: 'bird4.out1' } },
                     { say: 'When some go away, there are fewer. Taking away makes fewer. Three birds on the branch are fewer than four birds.', show: { kind: 'sum', show: 'bird3' } },
                     { say: 'Five ducks swim in the pond, and then two ducks go away. How many ducks are left? Three! Count the ducks still in the pond, one, two, three.', show: { kind: 'sum', show: 'duck5.out2' } },
@@ -56571,27 +56571,40 @@ const OM3_OUTS = (() => { const out = []; for (let a = 2; a <= 5; a += 1)
     for (let k = 1; k < a; k += 1)
         out.push([a, k]); return out; })();
 const om3Thing = (rng) => pick(rng, Object.keys(OM3_THINGS));
-const om3Numbers = (rng, n, first) => { const rest = [1, 2, 3, 4, 5].filter((v) => v !== n && v !== first); return [n, first, pick(rng, rest)].sort((p, q) => p - q).map(String); };
+const OM3_LEAN = { in: [1.15, 1.05, 0.95, 0.85], out: [0.85, 0.95, 1.05, 1.15] };
+const om3Pair = (rng, move, lean = true) => {
+    const ws = lean ? OM3_LEAN[move] : [1, 1, 1, 1];
+    let r = rng() * ws.reduce((x, y) => x + y, 0);
+    let i = 0;
+    while (i < ws.length - 1 && r >= ws[i]) {
+        r -= ws[i];
+        i += 1;
+    }
+    const n = om3Counts(move)[i];
+    return pick(rng, (move === 'in' ? OM3_INS : OM3_OUTS).filter(([a, k]) => (move === 'in' ? om3Now(a, k) : om3Left(a, k)) === n));
+};
+const om3Counts = (move) => (move === 'in' ? [2, 3, 4, 5] : [1, 2, 3, 4]);
+const om3Numbers = (move) => om3Counts(move).map(String);
 const om3Counting = (n) => OM3_NUM.slice(1, n + 1).join(', ');
 const om3CountWhy = (t, m, n, first, move) => (m === first ? (move === 'in' ? `is how many ${om3Noun(t, 2)} were there at first, before more came.` : `is how many ${om3Noun(t, 2)} were there at first, before some went away.`)
     : m < n ? `is too few ${om3Noun(t, 2)}.` : `is too many ${om3Noun(t, 2)}.`);
 const om3NearIns = (a, k) => [[k, a], [a + 1, k], [a - 1, k], [a, k + 1], [a, k - 1]].filter(([x, y]) => x >= 1 && y >= 1 && x + y <= 5 && !(x === a && y === k));
 const om3NearOuts = (a, k) => [[a + 1, k], [a - 1, k], [a, k + 1], [a, k - 1]].filter(([x, y]) => x <= 5 && y >= 1 && y < x && !(x === a && y === k));
 function om3AddNow(rng) {
-    const [a, k] = pick(rng, OM3_INS);
+    const [a, k] = om3Pair(rng, 'in');
     const t = om3Thing(rng);
     const n = om3Now(a, k);
-    const choices = om3Numbers(rng, n, a);
+    const choices = om3Numbers('in');
     const prompt = pick(rng, [`How many ${om3Noun(t, 2)} are there now?`, `How many ${om3Noun(t, 2)} are there in all?`]);
     return { type: 'choice', story: om3Story(t, a, 'in', k), prompt, choices, answer: String(n), aboutWords: om3Key(a, 'in', k),
         explain: `${om3Cap(OM3_NUM[n])}. ${om3Cap(OM3_NUM[a])} and ${OM3_NUM[k]} more make ${OM3_NUM[n]}. Count them all, ${om3Counting(n)}.`, visual: { kind: 'sum', show: om3Tok(t, a, 'in', k) }, explainVisual: null,
         whyNot: Object.fromEntries(choices.filter((c) => c !== String(n)).map((c) => [c, { name: om3Cap(OM3_NUM[Number(c)]), why: om3CountWhy(t, Number(c), n, a, 'in') }])), alsoRight: [] };
 }
 function om3TakeLeft(rng) {
-    const [a, k] = pick(rng, OM3_OUTS);
+    const [a, k] = om3Pair(rng, 'out');
     const t = om3Thing(rng);
     const n = om3Left(a, k);
-    const choices = om3Numbers(rng, n, a);
+    const choices = om3Numbers('out');
     const prompt = pick(rng, [`How many ${om3Noun(t, 2)} are left?`, `${om3Cap(OM3_NUM[a])} take away ${OM3_NUM[k]} leaves how many?`]);
     return { type: 'choice', story: om3Story(t, a, 'out', k), prompt, choices, answer: String(n), aboutWords: om3Key(a, 'out', k),
         explain: `${om3Cap(OM3_NUM[n])}. ${om3Cap(OM3_NUM[a])} take away ${OM3_NUM[k]} leaves ${OM3_NUM[n]}. Count the ${om3Noun(t, 2)} still ${OM3_THINGS[t].on}, ${om3Counting(n)}.`, visual: { kind: 'sum', show: om3Tok(t, a, 'out', k) }, explainVisual: null,
@@ -56631,57 +56644,57 @@ function om3TakeWhich(rng) {
     const prompt = mv === 'out' ? `Which picture shows ${om3Count(t, a)}, and ${OM3_NUM[k]} ${OM3_THINGS[t].go[k === 1 ? 0 : 1]}?` : `Which picture shows ${om3Count(t, a)}, and ${om3Comes(t, k)}?`;
     const why = mo !== mv ? (mo === 'in' ? `shows ${OM3_NUM[fk]} more coming, not ${OM3_THINGS[t].going}.` : `shows ${OM3_NUM[fk]} ${OM3_THINGS[t].going}, not coming.`)
         : fa !== a ? `has ${om3Count(t, fa)} in all, not ${OM3_NUM[a]}.` : `shows ${OM3_NUM[fk]} ${OM3_THINGS[t].going}, not ${OM3_NUM[k]}.`;
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [ans, off]), answer: ans, aboutWords: om3Key(a, mv, k),
+    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [ans, off]), answer: ans, aboutWords: [...om3Key(a, mv, k), ...om3Key(fa, mo, fk)],
         explain: [`${om3Cap(om3Said(ans))}.`, mv === 'out' ? `The arrow points away from the ${OM3_THINGS[t].place}, so ${k === 1 ? 'it is' : 'they are'} ${OM3_THINGS[t].going}.` : `The arrow points to the ${OM3_THINGS[t].place}, so more are coming.`].join(' '), visual: null, explainVisual: null,
         whyNot: { [off]: { name: om3Cap(om3Said(off)), why } }, alsoRight: [] };
 }
 function om3YesNo(rng, move) {
-    const [a, k] = pick(rng, move === 'in' ? OM3_INS : OM3_OUTS);
+    const yes = rng() < 0.5;
+    const [a, k] = om3Pair(rng, move, false);
     const t = om3Thing(rng);
     const n = move === 'in' ? om3Now(a, k) : om3Left(a, k);
-    const yes = rng() < 0.5;
-    const offs = [a, n - 1, n + 1].filter((v) => v >= 1 && v <= 5 && v !== n && (move === 'in' || v <= a));
-    const m = yes ? n : pick(rng, offs);
+    const m = yes ? n : pick(rng, om3Counts(move).filter((v) => v !== n));
     const T = om3Noun(t, 2);
     const words = rng() < 0.5;
     const answer = yes ? 'Yes' : 'No';
     const wrong = yes ? 'No' : 'Yes';
     const sum = move === 'in' ? `${OM3_NUM[a]} and ${OM3_NUM[k]} more` : `${OM3_NUM[a]} take away ${OM3_NUM[k]}`;
-    const prompt = words ? `Is ${sum} ${OM3_NUM[m]}?` : move === 'in' ? `Are there ${om3Count(t, m)} now?` : `${m === 1 ? 'Is' : 'Are'} ${om3Count(t, m)} left?`;
+    const prompt = words ? `Is ${sum} ${OM3_NUM[m]}?` : move === 'in' ? `${m === 1 ? 'Is there' : 'Are there'} ${om3Count(t, m)} now?` : `${m === 1 ? 'Is' : 'Are'} ${om3Count(t, m)} left?`;
     const made = move === 'in' ? `${om3Cap(sum)} make ${OM3_NUM[n]}.` : `${om3Cap(sum)} leaves ${OM3_NUM[n]}.`;
     const explain = yes ? `Yes. ${made}` : `No. ${made.replace(/\.$/, '')}, not ${OM3_NUM[m]}.`;
     const why = words ? (yes ? `would mean ${sum} is not ${OM3_NUM[m]}, but it is.` : `would mean ${sum} is ${OM3_NUM[m]}, but it is ${OM3_NUM[n]}.`)
-        : move === 'in' ? (yes ? `would mean there are not ${om3Count(t, m)} now, but there are.` : `would mean there are ${om3Count(t, m)} now, but there are ${OM3_NUM[n]}.`)
+        : move === 'in' ? (yes ? `would mean there are not ${om3Count(t, m)} now, but there are.` : `would mean there ${m === 1 ? 'is' : 'are'} ${om3Count(t, m)} now, but there are ${OM3_NUM[n]}.`)
             : (yes ? `would mean ${om3Count(t, m)} ${m === 1 ? 'is' : 'are'} not left, but ${m === 1 ? 'it is' : 'they are'}.` : `would mean ${om3Count(t, m)} ${m === 1 ? 'is' : 'are'} left, but ${OM3_NUM[n]} ${n === 1 ? 'is' : 'are'} left.`);
     return { type: 'choice', story: om3Story(t, a, move, k), prompt, choices: yesNo(rng), answer, aboutWords: om3Key(a, move, k), explain, visual: { kind: 'sum', show: om3Tok(t, a, move, k) }, explainVisual: null,
         whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
 }
 function om3StoryQ(rng, move) {
     const t = om3Thing(rng);
-    const [a, k] = pick(rng, move === 'in' ? OM3_INS : OM3_OUTS);
-    const near = move === 'in' ? shuffle(rng, om3NearIns(a, k)).slice(0, 2).map(([x, y]) => ['in', x, y]) : [['in', a - k, k], ['out', ...pick(rng, om3NearOuts(a, k))]];
+    const [a0, k0] = pick(rng, move === 'in' ? OM3_INS : OM3_OUTS);
+    const set = [[move, a0, k0], ...(move === 'in' ? shuffle(rng, om3NearIns(a0, k0)).slice(0, 2).map(([x, y]) => ['in', x, y]) : [['in', a0 - k0, k0], ['out', ...pick(rng, om3NearOuts(a0, k0))]])];
+    const [mvA, a, k] = pick(rng, set);
     const S = ([mv, x, y]) => om3StoryOne(t, x, mv, y);
-    const answer = S([move, a, k]);
+    const answer = S([mvA, a, k]);
+    const near = set.filter(([mv, x, y]) => !(mv === mvA && x === a && y === k));
     const P = OM3_THINGS[t].place;
-    const whyOf = ([mv, x, y]) => (mv !== move ? `would need the arrow to point to the ${P}, with more coming, and it points away.`
+    const whyOf = ([mv, x, y]) => (mv !== mvA ? (mvA === 'out' ? `would need the arrow to point to the ${P}, and it points away.` : `would need the arrow to point away from the ${P}, and it points to it.`)
         : x !== a ? `would need ${om3Count(t, x)} at first, and the picture has another number.` : `would need ${OM3_NUM[y]} ${mv === 'in' ? 'more coming' : OM3_THINGS[t].going}, and the picture has another number.`);
-    return { type: 'choice', story: null, prompt: 'Which story matches this picture?', choices: shuffle(rng, [answer, ...near.map(S)]), answer, heardChoices: true, aboutWords: om3Key(a, move, k),
-        explain: [answer, move === 'in' ? `${om3Cap(OM3_NUM[a])} and ${OM3_NUM[k]} more make ${OM3_NUM[om3Now(a, k)]}.` : `${om3Cap(OM3_NUM[a])} take away ${OM3_NUM[k]} leaves ${OM3_NUM[om3Left(a, k)]}.`].join(' '), visual: { kind: 'sum', show: om3Tok(t, a, move, k) }, explainVisual: null,
+    return { type: 'choice', story: null, prompt: 'Which story matches this picture?', choices: shuffle(rng, [answer, ...near.map(S)]), answer, heardChoices: true, aboutWords: move === 'in' ? om3Key(a, mvA, k) : [...om3Key(a, mvA, k), ...near.flatMap(([mv, x, y]) => om3Key(x, mv, y))],
+        explain: [answer, mvA === 'in' ? `${om3Cap(OM3_NUM[a])} and ${OM3_NUM[k]} more make ${OM3_NUM[om3Now(a, k)]}.` : `${om3Cap(OM3_NUM[a])} take away ${OM3_NUM[k]} leaves ${OM3_NUM[om3Left(a, k)]}.`].join(' '), visual: { kind: 'sum', show: om3Tok(t, a, mvA, k) }, explainVisual: null,
         whyNot: Object.fromEntries(near.map((s) => [S(s), { name: 'That story', why: whyOf(s) }])), alsoRight: [] };
 }
 function om3Make(rng, move) {
     const t = om3Thing(rng);
-    const [a, k] = pick(rng, move === 'in' ? OM3_INS : OM3_OUTS);
+    const [a, k] = om3Pair(rng, move);
     const n = move === 'in' ? om3Now(a, k) : om3Left(a, k);
-    const third = k !== n && k !== a ? k : pick(rng, [1, 2, 3, 4, 5].filter((v) => v !== n && v !== a));
     const tile = (v) => `sum:${om3Tok(t, v)}`;
     const T = om3Noun(t, 2);
     const ans = tile(n);
     const whyOf = (v) => (v === a ? `shows the ${T} there at first, before ${move === 'in' ? 'more came' : 'some went away'}.` : v === k ? `shows only the ${T} that ${move === 'in' ? 'came' : 'went away'}.` : v < n ? `has too few ${T}.` : `has too many ${T}.`);
     return { type: 'choice', story: `Listen. ${om3Story(t, a, move, k)}`, prompt: move === 'in' ? `Which picture shows the ${T} now?` : `Which picture shows the ${T} that are left?`,
-        choices: shuffle(rng, [ans, tile(a), tile(third)]), answer: ans, aboutWords: om3Key(a, move, k),
+        choices: om3Counts(move).map(tile), answer: ans, aboutWords: om3Key(a, move, k),
         explain: [`${om3Cap(om3Said(ans))}.`, move === 'in' ? `${om3Cap(OM3_NUM[a])} and ${OM3_NUM[k]} more make ${OM3_NUM[n]}.` : `${om3Cap(OM3_NUM[a])} take away ${OM3_NUM[k]} leaves ${OM3_NUM[n]}.`].join(' '), visual: null, explainVisual: null,
-        whyNot: Object.fromEntries([a, third].map((v) => [tile(v), { name: om3Cap(om3Said(tile(v))), why: whyOf(v) }])), alsoRight: [] };
+        whyNot: Object.fromEntries(om3Counts(move).filter((v) => v !== n).map((v) => [tile(v), { name: om3Cap(om3Said(tile(v))), why: whyOf(v) }])), alsoRight: [] };
 }
 Object.assign(GENERATORS, {
     'p4-add-now': (rng) => om3AddNow(rng), 'p4-add-which': (rng) => om3AddWhich(rng), 'p4-add-yesno': (rng) => om3YesNo(rng, 'in'), 'p4-add-story': (rng) => om3StoryQ(rng, 'in'), 'p4-add-make': (rng) => om3Make(rng, 'in'),
@@ -92240,7 +92253,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-17 03:51 PM CST';
+const BUILD_STAMP = '2026-12-17 04:25 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,

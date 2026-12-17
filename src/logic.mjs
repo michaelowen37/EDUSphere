@@ -10461,6 +10461,10 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.2 (recognizes and compares the capacity of containers through hands-on experiences with liquids and other materials and uses language including full, empty, more, less, or same amount.), in part, since the lesson teaches full and empty, and compares how much two containers hold by filling one right to the top and pouring it all into the other, the one whose water spills over holding more and the other less, and two that fill each other right to the top holding the same amount, with a glass, a bowl, a jar, a pot, a vase, a bucket and a tub of water, and with blue and orange jars and cups, named only by their colors, each name on two shapes, so only the pour tells, teaches that a taller container does not always hold more, and asks the child which holds more, which holds less, yes or no about the same amount, more and less, asked about either container, what a pour does when we know which holds more, which holds less or that they hold the same amount, and which one is full or empty, with a turn of the child\'s own to pour water or sand with a grown-up right beside them, say which holds more, and help pour it all out, while the child\'s own hands-on comparing with liquids and other materials and the child\'s own use of the words full, empty, more, less and same amount in talk are the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 48 to 60 month progression reads "With some adult support, uses measurable attributes to make comparisons, such as identifies objects as the same/different and more/less.", since the lesson compares how much containers hold, more, less or the same amount, by pouring one into the other, the voice the adult support.'],
     generators: ['p4-hold-spill', 'p4-hold-room', 'p4-hold-yesno', 'p4-hold-what', 'p4-hold-full'],
+    // Every kind held (pass OL, Mikey's answer to Q157, "Q157 - B", tried on this lesson first): a round passes only when each kind it
+    // asked was answered right at least once, and a kind missed in the round's first four is asked again in its last place (kindsHeld,
+    // reaskSlot, isMasteredAttempt), so a child wrong on one whole kind, as on p4-hold-room, does not pass.
+    kindsHeld: true,
   },
   // Which is heavier? (pass OK, engineer E1, PK4 V.C.3 in part with Head Start's P-MATH 8, and P-SCI 3 in part; the lead's brief, engineer
   // E1's words). In plain terms: heavy means hard to lift and light means easy to lift; heavier means it weighs more and lighter means it
@@ -59183,7 +59187,11 @@ export function buildAttempt(moduleId, seed, passedIds, options = {}) {
   const mod = getModule(moduleId);
   if (!mod) throw new Error(`Unknown module: ${moduleId}`);
   const rng = makeRng(seed);
-  const order = shuffle(rng, mod.generators);
+  // In a lesson that holds every kind (kindsHeld, pass OL), the kinds missed in its last round (options.missedKinds) are asked first, in
+  // the order the shuffle gave them, so a re-ask never has to leave one of them out; the shuffle itself draws as before.
+  const shuffled = shuffle(rng, mod.generators);
+  const firstKinds = mod.kindsHeld ? (options.missedKinds || []).filter((g) => shuffled.includes(g)) : [];
+  const order = [...shuffled.filter((g) => firstKinds.includes(g)), ...shuffled.filter((g) => !firstKinds.includes(g))];
   const core = [];
   const howMany = moduleRules(moduleId).questions * dose;
   // A repeated question gives its answer away, so a round never repeats one (same, below). Tracing and dot-to-dot tasks are motor
@@ -59279,7 +59287,14 @@ export function buildAttempt(moduleId, seed, passedIds, options = {}) {
       review2 = { moduleId: rm2.id, question: fresh(pick(rng, rm2.generators), [], rm2.id) };
     }
   }
-  return { moduleId, seed, core, review, review2, dose };
+  // The spares (pass OL): in a lesson that holds every kind, a round of one dose carries one more question of each kind, none the round
+  // asks or echoes, made after everything above so every other draw stays as it was; reaskSlot puts a missed kind's spare in the last place.
+  let spares = null;
+  if (mod.kindsHeld && dose === 1 && !options.quickCheck && core.length === moduleRules(moduleId).questions) {
+    spares = {};
+    for (const g of banks) { const s = fresh(g, core); if (!same(s, core) && !echoes(s, core)) spares[g] = s; }
+  }
+  return { moduleId, seed, core, review, review2, dose, ...(spares ? { spares } : {}) };
 }
 
 // The prompts a student met in their last rounds on a module (and, for memory checks, on any module).
@@ -59386,7 +59401,41 @@ export function isMasteredAttempt(event) {
   const rules = moduleRules(event.moduleId);
   // A triple dose holds the same bar, scaled: 4 of 5 becomes 12 of 15.
   const need = event.coreTotal && event.coreTotal !== rules.questions ? Math.ceil(rules.toMaster * event.coreTotal / rules.questions) : rules.toMaster;
-  return event.coreCorrect >= need;
+  return event.coreCorrect >= need && !kindMissedWhole(event);
+}
+
+// Every kind held (pass OL, Mikey's answer to Q157, "Q157 - B"; Claude's design within his choice, tried on Which holds more? first).
+// In plain terms: a pre-K round asks one question of each of a lesson's five kinds, and four right of five passes, so a child wrong on
+// one whole kind every time passed every round. In a lesson marked kindsHeld, a round passes only when every kind it asked was answered
+// right at least once (kindMissedWhole, read from the round's own results, so the event log stays the one source of truth), and a kind
+// missed in the round's first four places is asked again, a different question of the same kind, in its last place (reaskSlot), so a
+// child who knows the lesson and slips once still passes four of five, while a child wrong on a whole kind misses it twice and does not.
+// A kind the child missed in the lesson's last round is asked first in the next (kindsMissedLast, buildAttempt's missedKinds), so it is
+// never the one a re-ask leaves out. A round of more than one dose asks each kind several times and needs no re-ask; the rule still holds.
+export function kindsHeld(moduleId) { const mod = getModule(moduleId); return !!(mod && mod.kindsHeld); }
+// The kinds a round asked and never once answered right (by each result's genId, the bank that made it).
+export function kindsMissedIn(results) {
+  const right = new Set((results || []).filter((r) => r && r.correct).map((r) => r.genId));
+  return [...new Set((results || []).filter((r) => r && r.genId && !right.has(r.genId)).map((r) => r.genId))];
+}
+export function kindMissedWhole(event) {
+  return !!(event && event.type === 'attempt_completed' && kindsHeld(event.moduleId) && kindsMissedIn(event.core).length > 0);
+}
+// The kinds missed in a lesson's latest round since its last reset, for the next round to ask first.
+export function kindsMissedLast(events, moduleId) {
+  if (!kindsHeld(moduleId)) return [];
+  const resets = lessonResetTimes(activeEvents(events || []));
+  const last = activeEvents(events || []).filter((e) => e && e.type === 'attempt_completed' && e.moduleId === moduleId && !e.quickCheck && !clearedByLessonReset(resets, moduleId, e.at)).pop();
+  return last ? kindsMissedIn(last.core) : [];
+}
+// The round's last place, once its first four are answered: when a kind asked so far has no right answer, its spare question (made by
+// buildAttempt, never one the round asked) takes the last place, and the attempt records which kind came again. Otherwise the attempt
+// is handed back as it was. The screen calls this; it decides nothing itself.
+export function reaskSlot(attempt, coreResults) {
+  if (!attempt || !attempt.spares || attempt.reasked || !Array.isArray(attempt.core) || (coreResults || []).length !== attempt.core.length - 1) return attempt;
+  const kind = kindsMissedIn(coreResults).find((g) => attempt.spares[g]);
+  if (!kind) return attempt;
+  return { ...attempt, core: [...attempt.core.slice(0, -1), attempt.spares[kind]], reasked: kind };
 }
 // Writing: the submission event, the mark event, and what is waiting for an educator.
 export function makeWritingEvent(moduleId, prompt, text, checklist, startedAt, finishedAt) {
@@ -61825,6 +61874,8 @@ export function moduleStory(learnerName, events, moduleId, now = new Date().toIS
     const which = attempts.length === 1 ? 'the single practice attempt' : i === 0 ? 'the first attempt' : i === attempts.length - 1 ? 'the most recent attempt' : `attempt ${i + 1}`;
     const were = a.coreCorrect === 1 ? 'was' : 'were';
     if (passed) parts.push(`On ${which}, ${a.coreCorrect} out of ${a.coreTotal} ${were} answered correctly, which is a pass.`);
+    // A round of enough right answers that missed one kind every time it was asked (kindMissedWhole, pass OL, Q157) says why it is not a pass.
+    else if (kindMissedWhole(a)) parts.push(`On ${which}, ${a.coreCorrect} out of ${a.coreTotal} ${were} answered correctly, but every question of one kind was missed, so it is not yet a pass, and the module stayed open for more practice.`);
     else parts.push(`On ${which}, ${a.coreCorrect} out of ${a.coreTotal} ${were} answered correctly, which is not yet a pass, so the module stayed open for more practice.`);
   });
   const storyProgress = deriveProgress(events).perModule[moduleId];

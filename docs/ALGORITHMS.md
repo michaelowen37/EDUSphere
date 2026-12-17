@@ -50,6 +50,22 @@ For pre-reader courses, a student retries a wrong answer until right, and `corre
 records whether they were right first time, so retrying does not inflate a pass. (Until
 pass MZ this section said a round "counts as mastered", from before Mastery v2.)
 
+Every kind held (pass OL, Mikey's answer to Q157, "Q157 - B"; tried on one lesson first,
+Which holds more?, the one module marked `kindsHeld`). A pre-K round asks one question of
+each of a lesson's five kinds, so under four right of five a child wrong on one whole kind
+every time passed every round. In a `kindsHeld` lesson a round passes only when it has
+enough right answers and every kind it asked was answered right at least once
+(`kindMissedWhole`, read from the round's own results). A kind missed in the round's first
+four places is asked again, a different question of the same kind, in the last place
+(`reaskSlot`, from the spare questions `buildAttempt` makes), so the round stays five
+questions. The kinds missed in the lesson's last round are asked first in the next
+(`kindsMissedLast`). Read on 300 seeds by the rules test: a child who knows the lesson
+passes every round; a child wrong on one whole kind passes none, where four right of five
+passed every one; a child who slips once passes when the slip is in the first four places
+and does not when it is the last question, since a kind asked once and missed cannot be
+told from a kind not known. That last-place cost is the trial's price, and what the trial
+is meant to show before every pre-K lesson takes the rule.
+
 ## What is open
 
 A module is open when every gating prerequisite is passed once or moved past

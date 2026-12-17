@@ -2336,6 +2336,24 @@ const ponder = () => page.evaluate(() => {
   console.log(`INFO - the read-along's faint, by place (theme, width, place, opacity, worst contrast): ${figures.join('; ')}`);
   ok(`the read-along sentence by sentence on a question, a heard question's printed frame, the card after a right answer, a pre-reader's Wonder question and cards, a reader's Wonder question and voices, and the whole book: mid-read the words ahead faint at 4.5 to 1 or better on their own ground, the rest at full ink with no box, no look fading and no word moved; nothing faint once the voice stops by its end, Stop reading, a tapped answer or leaving, nor with no voice; a named Wonder choice keeps its green and grow; the whole book's page follows the paragraph being read, holds for a reader who scrolled away and follows again once they scroll to the voice; and since pass NQ (Mikey's answer to Q112, "Q112 - C") the reason after a wrong tap, a reason and one printed in other words, at full ink with no mark on its clay strip while each of its sentences is said (pass NP; ${combos} theme and size pairs; a read sentence marked faint, a faint at 0.3, a fade, a mark left behind, a choice without its green and a 0.97 faint on the clay strip, planted, caught)`,
     faults.length === 0 && combos === 4 && plants.before === true && plants.pale === true && plants.fade === true && plants.left === true && plants.green === true && plants.clay === true, { faults: faults.slice(0, 12), plants }); }
+// 21. Every kind held (pass OL, Mikey's answer to Q157, tried on Which holds more?): a real round on the screen, its first question
+//     missed once and then tapped right, the next three right; the round's last place must ask the missed kind again, a question the
+//     round has not asked (reaskSlot in logic, called by checkCurrent). The rules test reads the rule; this reads the screen's one call.
+{ await walk('Walk through early years');
+  await page.evaluate(() => window.__eduTest.openModule('holds-more')); await page.waitForTimeout(900);
+  for (let i = 0; i < 40 && (await screen()) !== 'practice'; i++) { let hit = false; for (const n of ['Practice', 'Start practice', 'Next']) if (await tapIf(n)) { hit = true; break; } if (!hit) { const nx = page.getByLabel('Next', { exact: true }); if (await nx.count()) await nx.first().click({ force: true }); } await page.waitForTimeout(300); }
+  const asked = [];
+  for (let k = 0; k < 5 && (await screen()) === 'practice'; k++) {
+    await page.waitForTimeout(700);
+    const q = await page.evaluate(() => window.__eduTest.question); if (!q) break; asked.push({ genId: q.genId, prompt: q.prompt, answer: q.answer });
+    if (k === 0) { const wrong = (await page.locator('button[data-choice]').evaluateAll((bs) => bs.map((b) => b.getAttribute('data-choice')))).find((b) => b !== q.answer);
+      await page.locator(`button[data-choice="${wrong}"]`).first().click({ force: true }); await page.waitForTimeout(300); await tapIf('Check answer'); await page.waitForTimeout(600); await tapIf('Try again'); await page.waitForTimeout(400); }
+    await page.locator(`button[data-choice="${q.answer}"]`).first().click({ force: true }); await page.waitForTimeout(300); await tapIf('Check answer'); await page.waitForTimeout(900);
+    await tapIf('Next');
+  }
+  const last = asked[4]; const key = (x) => `${x.genId}|${x.prompt}|${x.answer}`;
+  ok('Which holds more? asks the kind missed first again in its last place, a question the round had not asked (pass OL, Q157)',
+    asked.length === 5 && !!last && last.genId === asked[0].genId && !asked.slice(0, 4).some((x) => key(x) === key(last)), asked.map((x) => `${x.genId}: ${x.prompt}`)); }
 ok('no page errors along the way', errors.length === 0, errors);
 await browser.close();
 console.log(`\n${passed} passed, ${failed} failed`);

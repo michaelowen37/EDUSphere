@@ -14483,7 +14483,7 @@ function EduSphereScreens() {
     // A module opened from Practice the missed ones gets a triple dose; every round avoids the prompts of the last two.
     const dose = boostModuleId === moduleId ? 3 : 1;
     if (dose > 1) setBoostModuleId(null);   // one triple dose per visit from Practice the missed ones
-    setAttempt(buildAttempt(moduleId, seed, progress.passedIds, { dose, avoid: recentPrompts(record ? record.events : [], moduleId, 2), missed: recentMisses(record ? record.events : []), probe: probeIds(record ? record.events : []) }));
+    setAttempt(buildAttempt(moduleId, seed, progress.passedIds, { dose, avoid: recentPrompts(record ? record.events : [], moduleId, 2), missed: recentMisses(record ? record.events : []), probe: probeIds(record ? record.events : []), missedKinds: kindsMissedLast(record ? record.events : [], moduleId) }));
     setQIndex(0); setGiven(''); setChecked(false); setMisses(0); setCoreResults([]); setOrderPicked([]); setReviewResult(null); setReview2Result(null);
     setStartedAt(new Date().toISOString());
     setQShownAt(Date.now());
@@ -14548,7 +14548,14 @@ function EduSphereScreens() {
     const result = { genId: q.genId, seed: q.seed, prompt: q.prompt, answer: q.answer, given: kept, correct: readAloud ? firstTry : correct, timeMs: Date.now() - qShownAt, retries: misses, ...(missedNow.length ? { missed: missedNow } : {}) };
     if (isReviewQ && qIndex === attempt.core.length) setReviewResult({ moduleId: attempt.review.moduleId, ...result });
     else if (isReviewQ) setReview2Result({ moduleId: attempt.review2.moduleId, ...result });
-    else setCoreResults((r) => [...r, result]);
+    else {
+      // Every kind held (pass OL, Q157): once the round's first four are answered, reaskSlot (logic) may put a missed kind's spare in the
+      // last place; it hands the attempt back unchanged in every other lesson and round.
+      const nextResults = [...coreResults, result];
+      setCoreResults(nextResults);
+      const again = reaskSlot(attempt, nextResults);
+      if (again !== attempt) setAttempt(again);
+    }
     setWasCorrect(correct); setChecked(true); setWrongWay(false);
     // A reader's wrong answer opens More Info by itself (Mikey: "It could be cool to have the popup show up automatically when a
     // wrong answer is selected too"), once there is something it can add; a placement check never does.

@@ -25977,6 +25977,79 @@ function PREK_MODULES() {
             generators: ['p4-graph-most', 'p4-graph-count', 'p4-graph-yesno', 'p4-graph-join', 'p4-graph-tells'],
         },
         {
+            id: 'adding-to-5',
+            skill: 'Counting',
+            order: 46,
+            requires: ['ways-to-make'],
+            requiresWhy: 'Adding to counts the ones there at first and the ones that come, all of them together, up to five, so it builds on Ways to make a number, which puts two groups together and counts them all.',
+            title: 'Adding to',
+            tagline: 'More come, so there are more',
+            lesson: {
+                paragraphs: ['Two ducks swim in the pond, and then one more duck comes swimming over to join them. Now there are three ducks! Count them all, one, two, three. Two and one more make three, since we counted every one of them.',
+                    'A picture can show a story. The ducks there at first are in the pond, and the duck that comes is beside it. The arrow points to the pond, so we know it is coming.',
+                    'When more come, there are more. Adding to makes more. To find how many there are now, or in all, count them all, the ones there at first and the ones that came.',
+                    'Try it with a grown-up. Put two big blocks on the table, then put one more beside them, and count them all.'],
+                keyIdea: 'When more come, count them all to find how many there are now. Adding to makes more.',
+                example: { kind: 'sum', show: 'duck2.in1', caption: 'Two ducks and one more duck make three ducks.' },
+                pictures: [{ serial: 'P255', alt: 'A small boy with dark brown hair in a little high-top and deep brown skin in a tangerine-orange rain jacket, standing on a park path well back from a pond and pointing at two ducks swimming in it, his grandpa standing right beside him and holding his other hand, a man with short silver hair and round glasses and light tan skin in a maroon sweater vest, both smiling', step: 0 }],
+                script: [
+                    { say: 'Jabari and his grandpa watch the ducks at the pond, from the path. Grandpa stays right beside him.', show: { kind: 'sum', show: 'duck2' } },
+                    { say: 'Look, two ducks are swimming in the pond together, one, two.', show: { kind: 'sum', show: 'duck2' } },
+                    { say: 'Here comes one more duck! The arrow shows which way it goes, to the pond.', show: { kind: 'sum', show: 'duck2.in1' } },
+                    { say: 'Two and one more make three. Count them all, the ducks in the pond and the duck that comes, one, two, three. Now there are three ducks!', show: { kind: 'sum', show: 'duck2.in1' } },
+                    { say: 'A picture can show a story. The ducks there at first are in the pond, and the duck that comes is beside it, with the arrow.', show: { kind: 'sum', show: 'duck2.in1' } },
+                    { say: 'Three birds sit on the branch, and then two more birds come flying in. How many birds are there now? Five! Count them all, one, two, three, four, five.', show: { kind: 'sum', show: 'bird3.in2' } },
+                    { say: 'When more come, there are more. Adding to makes more. Five birds on the branch are more than three birds.', show: { kind: 'sum', show: 'bird5' } },
+                    { say: 'One duck swims in the pond. Three more ducks come. How many ducks are there in all? Four! In all means all of them together, one, two, three, four.', show: { kind: 'sum', show: 'duck1.in3' } },
+                    { say: 'Which picture shows two ducks and one more duck? The picture of two ducks and one more coming! In the other picture, one duck swims in the pond, and two more come.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck2.in1' }, b: { kind: 'sum', show: 'duck1.in2' } } },
+                    { say: 'Which story matches this picture? Two birds sit on the branch, and two more birds come! Two and two more make four.', show: { kind: 'sum', show: 'bird2.in2' } },
+                    { say: 'Listen. One duck swims in the pond, and three more ducks come. Which picture shows the ducks now? The picture of four ducks! The picture of one duck only shows the duck that was there at first.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck4' }, b: { kind: 'sum', show: 'duck1' } } },
+                    { say: 'Three ducks swim in the pond, and one more duck comes along. Are there four ducks now? Yes! Is three and one more five? No, three and one more make four, not five.', show: { kind: 'sum', show: 'duck3.in1' } },
+                    { say: 'Now you try. With a grown-up, put two big blocks on the table, and then one more. Count them all to find how many there are now!', show: null },
+                    { say: 'When more birds come to the branch, count them all to find how many there are now. Adding to makes more.', show: { kind: 'sum', show: 'bird3.in2' } },
+                ],
+            },
+            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.9 (uses objects or pictorial models to represent real-world addition problems up to 5.), in part, since the lesson represents real-world addition problems up to five, ducks that swim in a pond and birds that sit on a branch, some there at first and then more that come, each in a pictorial model, the ones there at first in their place and the ones that come beside it, past an arrow that points into the place, and asks the child how many there are now or in all, which picture shows a story, which story matches a picture, which picture shows how many there are now, and yes or no about how many there are now, every story within five in all and counted all together, with words in place of signs (and, one more, in all), and a turn of the child\'s own to put two big blocks and one more on a table with a grown-up and count them all, while the child\'s own use of objects or of a drawing to represent an addition problem, making the model with the child\'s own hands, is the child\'s own, which the app cannot see or hear (EARMARKS E13), and Head Start ELOF Goal P-MATH 6 (understands addition as adding to and understands subtraction as taking away from), whose 48 to 60 month progression reads "Solves addition problems by joining objects together and subtraction problems by separating, using manipulatives and fingers to represent objects.", in part, since the lesson solves addition problems by joining, the ones that come counted together with the ones there at first, in pictures, while subtraction by separating is taught in Taking away, and the child\'s own use of manipulatives and fingers to represent the objects is the child\'s own, which the app cannot see or hear (EARMARKS E13).'],
+            generators: ['p4-add-now', 'p4-add-which', 'p4-add-yesno', 'p4-add-story', 'p4-add-make'],
+        },
+        {
+            id: 'taking-from-5',
+            skill: 'Counting',
+            order: 47,
+            requires: ['adding-to-5'],
+            requiresWhy: 'Taking away reads the same pictures as Adding to, with the arrow pointing away, and counts the ones left, so it builds on Adding to, which teaches the pictures, their arrow, and counting them all when more come.',
+            title: 'Taking away',
+            tagline: 'Some go away, so there are fewer',
+            lesson: {
+                paragraphs: ['Four birds sit on the branch, and then one bird flies away. Now three birds are left. Count the birds still on the branch, one, two, three, and you find that four take away one leaves three.',
+                    'In a picture, the birds that are left are on the branch, and the bird that flies away is beside it. The arrow points away from the branch, so we know it is going away. When the arrow points to the branch, more are coming.',
+                    'When some go away, there are fewer. Taking away makes fewer. To find how many are left, count only the ones that are still there.',
+                    'Try it with a grown-up. Put five big blocks on the table, take two away, and count the blocks that are left.'],
+                keyIdea: 'When some go away, count only the ones that are left. Taking away makes fewer.',
+                example: { kind: 'sum', show: 'bird4.out1', caption: 'Four birds, and one flies away. Three birds are left.' },
+                pictures: [{ serial: 'P256', alt: 'A small girl with strawberry-blond hair in two little knots and fair skin with freckles in a lavender hoodie, standing in a schoolyard and pointing up at four birds sitting in a row on a low branch of a tree, her teacher standing right beside her, a woman with black hair in a sleek low knot and medium brown skin in an olive-green cardigan, both smiling', step: 0 }],
+                script: [
+                    { say: 'Kinsley and her teacher look up at the birds on the branch of a tree in the schoolyard.', show: { kind: 'sum', show: 'bird4' } },
+                    { say: 'Count the four birds that sit on the branch, one, two, three, four.', show: { kind: 'sum', show: 'bird4' } },
+                    { say: 'One bird flies away! The arrow points away from the branch, so we know the bird is going away.', show: { kind: 'sum', show: 'bird4.out1' } },
+                    { say: 'Four take away one leaves three. Count the birds still on the branch, one, two, three. Three birds are left!', show: { kind: 'sum', show: 'bird4.out1' } },
+                    { say: 'When some go away, there are fewer. Taking away makes fewer. Three birds on the branch are fewer than four birds.', show: { kind: 'sum', show: 'bird3' } },
+                    { say: 'Five ducks swim in the pond, and then two ducks go away. How many ducks are left? Three! Count the ducks still in the pond, one, two, three.', show: { kind: 'sum', show: 'duck5.out2' } },
+                    { say: 'Three birds sit on the branch. Two birds fly away. Three take away two leaves how many? One! One bird is still on the branch.', show: { kind: 'sum', show: 'bird3.out2' } },
+                    { say: 'Look at the arrows. In one picture, two more ducks are coming to the pond, so its arrow points to the pond, and in the other, two ducks are going away, so its arrow points away.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck3.in2' }, b: { kind: 'sum', show: 'duck5.out2' } } },
+                    { say: 'Which picture shows five ducks, and two go away? The picture of three ducks and two going away! Its arrow points away from the pond, so those two ducks are leaving it.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck3.in2' }, b: { kind: 'sum', show: 'duck5.out2' } } },
+                    { say: 'Which picture shows three ducks, and two more ducks come? The picture of three ducks and two more coming! Its arrow points to the pond.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck5.out2' }, b: { kind: 'sum', show: 'duck3.in2' } } },
+                    { say: 'Which story matches this picture? Three birds sit on the branch, and one bird flies away! Three take away one leaves two.', show: { kind: 'sum', show: 'bird3.out1' } },
+                    { say: 'Listen. Four ducks swim in the pond, and three ducks go away. Which picture shows the ducks that are left? The picture of one duck! The picture of four ducks shows all the ducks that were there at first.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck1' }, b: { kind: 'sum', show: 'duck4' } } },
+                    { say: 'Five birds sit on the branch, and then one bird flies away. Are four birds left? Yes! Is five take away one three? No, five take away one leaves four, not three.', show: { kind: 'sum', show: 'bird5.out1' } },
+                    { say: 'Now you try. With a grown-up, put five big blocks on the table, and take two away. Count the blocks that are left!', show: null },
+                    { say: 'When some birds fly away from the branch, count only the ones that are left. Taking away makes fewer.', show: { kind: 'sum', show: 'bird4.out1' } },
+                ],
+            },
+            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.10 (uses objects or pictorial models to represent real-world subtraction problems from a set of 5.), in part, since the lesson represents real-world subtraction problems from a set of five or fewer, birds that sit on a branch and ducks that swim in a pond, some there at first and then some that go away, each in a pictorial model, the ones left in their place and the ones that go away beside it, past an arrow that points away from the place, and asks the child how many are left, what a number take away another leaves, which picture shows a story, the arrow the only difference between some going away and more coming, which story matches a picture, which picture shows the ones left, and yes or no about how many are left, every story starting from two to five and four of its ten from five, with words in place of signs (take away, left), and a turn of the child\'s own to take two big blocks away from five on a table with a grown-up and count the ones left, while the child\'s own use of objects or of a drawing to represent a subtraction problem, making the model with the child\'s own hands, is the child\'s own, which the app cannot see or hear (EARMARKS E13), and Head Start ELOF Goal P-MATH 6 (understands addition as adding to and understands subtraction as taking away from), whose 48 to 60 month progression reads "Solves addition problems by joining objects together and subtraction problems by separating, using manipulatives and fingers to represent objects.", in part, since the lesson solves subtraction problems by separating, the ones that go away set apart from the ones left, in pictures, while addition by joining is taught in Adding to, and the child\'s own use of manipulatives and fingers to represent the objects is the child\'s own, which the app cannot see or hear (EARMARKS E13).'],
+            generators: ['p4-take-left', 'p4-take-which', 'p4-take-yesno', 'p4-take-story', 'p4-take-make'],
+        },
+        {
             id: 'count-to-thirty',
             skill: 'Counting',
             order: 34,
@@ -56449,6 +56522,171 @@ Object.assign(GENERATORS, {
     'p3-graph-more': (rng) => om2More3(rng), 'p3-graph-count': (rng) => om2Count3(rng), 'p3-graph-yesno': (rng) => om2YesNo3(rng), 'p3-graph-put': (rng) => om2Put3(rng), 'p3-graph-make': (rng) => om2Make3(rng),
     'p4-graph-most': (rng) => om2Most4(rng), 'p4-graph-count': (rng) => om2Count4(rng), 'p4-graph-yesno': (rng) => om2YesNo4(rng), 'p4-graph-join': (rng) => om2Join4(rng), 'p4-graph-tells': (rng) => om2Tells4(rng),
 });
+const OM3_THINGS = {
+    duck: { one: 'duck', many: 'ducks', place: 'pond', on: 'in the pond', be: ['swims in the pond', 'swim in the pond'], go: ['goes away', 'go away'], going: 'going away' },
+    bird: { one: 'bird', many: 'birds', place: 'branch', on: 'on the branch', be: ['sits on the branch', 'sit on the branch'], go: ['flies away', 'fly away'], going: 'flying away' },
+};
+const OM3_NUM = ['zero', 'one', 'two', 'three', 'four', 'five'];
+const om3Parse = (tok) => {
+    const m = /^(duck|bird)([1-5])(?:\.(in|out)([1-4]))?$/.exec(String(tok == null ? '' : tok));
+    if (!m)
+        return null;
+    const first = Number(m[2]);
+    const move = m[3] || null;
+    const k = move ? Number(m[4]) : 0;
+    if (move === 'in' && first + k > 5)
+        return null;
+    if (move === 'out' && k >= first)
+        return null;
+    return { t: m[1], first, move, k, there: move === 'out' ? first - k : first, all: move === 'in' ? first + k : first };
+};
+const om3Tok = (t, first, move = null, k = 0) => (move ? [t + first, move + k].join('.') : t + first);
+const om3Of = (c) => { const m = /^sum:([a-z0-9.]+)$/.exec(String(c)); return m ? om3Parse(m[1]) : null; };
+const om3Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const om3Noun = (t, n) => (n === 1 ? OM3_THINGS[t].one : OM3_THINGS[t].many);
+const om3Count = (t, n) => `${OM3_NUM[n]} ${om3Noun(t, n)}`;
+const om3Now = (first, k) => first + k;
+const om3Left = (first, k) => first - k;
+const om3Said = (c) => {
+    const s = om3Of(c);
+    if (!s)
+        return null;
+    const T = OM3_THINGS[s.t];
+    if (!s.move)
+        return `the picture of ${om3Count(s.t, s.there)}`;
+    return s.move === 'in' ? `the picture of ${om3Count(s.t, s.there)} and ${OM3_NUM[s.k]} more coming` : `the picture of ${om3Count(s.t, s.there)} and ${OM3_NUM[s.k]} ${T.going}`;
+};
+const om3Nouns = (v) => { const s = v && v.kind === 'sum' ? om3Parse(v.show) : null; return s ? [s.t, OM3_THINGS[s.t].place] : []; };
+const om3At = (t, n) => `${om3Cap(om3Count(t, n))} ${OM3_THINGS[t].be[n === 1 ? 0 : 1]}`;
+const om3Comes = (t, k) => `${OM3_NUM[k]} more ${om3Noun(t, k)} ${k === 1 ? 'comes' : 'come'}`;
+const om3Goes = (t, k) => `${om3Count(t, k)} ${OM3_THINGS[t].go[k === 1 ? 0 : 1]}`;
+const om3Move = (t, move, k) => (move === 'in' ? om3Comes(t, k) : om3Goes(t, k));
+const om3Story = (t, first, move, k) => `${om3At(t, first)}. ${om3Cap(om3Move(t, move, k))}.`;
+const om3StoryOne = (t, first, move, k) => `${om3At(t, first)}, and ${om3Move(t, move, k)}.`;
+const om3Key = (first, move, k) => [`sum ${move} ${first} ${k}`];
+const OM3_INS = (() => { const out = []; for (let a = 1; a <= 4; a += 1)
+    for (let k = 1; a + k <= 5; k += 1)
+        out.push([a, k]); return out; })();
+const OM3_OUTS = (() => { const out = []; for (let a = 2; a <= 5; a += 1)
+    for (let k = 1; k < a; k += 1)
+        out.push([a, k]); return out; })();
+const om3Thing = (rng) => pick(rng, Object.keys(OM3_THINGS));
+const om3Numbers = (rng, n, first) => { const rest = [1, 2, 3, 4, 5].filter((v) => v !== n && v !== first); return [n, first, pick(rng, rest)].sort((p, q) => p - q).map(String); };
+const om3Counting = (n) => OM3_NUM.slice(1, n + 1).join(', ');
+const om3CountWhy = (t, m, n, first, move) => (m === first ? (move === 'in' ? `is how many ${om3Noun(t, 2)} were there at first, before more came.` : `is how many ${om3Noun(t, 2)} were there at first, before some went away.`)
+    : m < n ? `is too few ${om3Noun(t, 2)}.` : `is too many ${om3Noun(t, 2)}.`);
+const om3NearIns = (a, k) => [[k, a], [a + 1, k], [a - 1, k], [a, k + 1], [a, k - 1]].filter(([x, y]) => x >= 1 && y >= 1 && x + y <= 5 && !(x === a && y === k));
+const om3NearOuts = (a, k) => [[a + 1, k], [a - 1, k], [a, k + 1], [a, k - 1]].filter(([x, y]) => x <= 5 && y >= 1 && y < x && !(x === a && y === k));
+function om3AddNow(rng) {
+    const [a, k] = pick(rng, OM3_INS);
+    const t = om3Thing(rng);
+    const n = om3Now(a, k);
+    const choices = om3Numbers(rng, n, a);
+    const prompt = pick(rng, [`How many ${om3Noun(t, 2)} are there now?`, `How many ${om3Noun(t, 2)} are there in all?`]);
+    return { type: 'choice', story: om3Story(t, a, 'in', k), prompt, choices, answer: String(n), aboutWords: om3Key(a, 'in', k),
+        explain: `${om3Cap(OM3_NUM[n])}. ${om3Cap(OM3_NUM[a])} and ${OM3_NUM[k]} more make ${OM3_NUM[n]}. Count them all, ${om3Counting(n)}.`, visual: { kind: 'sum', show: om3Tok(t, a, 'in', k) }, explainVisual: null,
+        whyNot: Object.fromEntries(choices.filter((c) => c !== String(n)).map((c) => [c, { name: om3Cap(OM3_NUM[Number(c)]), why: om3CountWhy(t, Number(c), n, a, 'in') }])), alsoRight: [] };
+}
+function om3TakeLeft(rng) {
+    const [a, k] = pick(rng, OM3_OUTS);
+    const t = om3Thing(rng);
+    const n = om3Left(a, k);
+    const choices = om3Numbers(rng, n, a);
+    const prompt = pick(rng, [`How many ${om3Noun(t, 2)} are left?`, `${om3Cap(OM3_NUM[a])} take away ${OM3_NUM[k]} leaves how many?`]);
+    return { type: 'choice', story: om3Story(t, a, 'out', k), prompt, choices, answer: String(n), aboutWords: om3Key(a, 'out', k),
+        explain: `${om3Cap(OM3_NUM[n])}. ${om3Cap(OM3_NUM[a])} take away ${OM3_NUM[k]} leaves ${OM3_NUM[n]}. Count the ${om3Noun(t, 2)} still ${OM3_THINGS[t].on}, ${om3Counting(n)}.`, visual: { kind: 'sum', show: om3Tok(t, a, 'out', k) }, explainVisual: null,
+        whyNot: Object.fromEntries(choices.filter((c) => c !== String(n)).map((c) => [c, { name: om3Cap(OM3_NUM[Number(c)]), why: om3CountWhy(t, Number(c), n, a, 'out') }])), alsoRight: [] };
+}
+function om3AddWhich(rng) {
+    const t = om3Thing(rng);
+    const [a0, k0] = pick(rng, OM3_INS);
+    const [a1, k1] = pick(rng, om3NearIns(a0, k0));
+    const [[a, k], [fa, fk]] = rng() < 0.5 ? [[a0, k0], [a1, k1]] : [[a1, k1], [a0, k0]];
+    const ans = `sum:${om3Tok(t, a, 'in', k)}`;
+    const off = `sum:${om3Tok(t, fa, 'in', fk)}`;
+    const why = fa !== a ? `has ${om3Count(t, fa)} at first, not ${OM3_NUM[a]}.` : `has ${OM3_NUM[fk]} more coming, not ${OM3_NUM[k]}.`;
+    return { type: 'choice', story: null, prompt: `Which picture shows ${om3Count(t, a)} and ${OM3_NUM[k]} more ${om3Noun(t, k)}?`, choices: shuffle(rng, [ans, off]), answer: ans, aboutWords: om3Key(a, 'in', k),
+        explain: `${om3Cap(om3Said(ans))}. ${om3Cap(om3Count(t, a))} ${OM3_THINGS[t].be[a === 1 ? 0 : 1]}, and ${om3Comes(t, k)}.`, visual: null, explainVisual: null,
+        whyNot: { [off]: { name: om3Cap(om3Said(off)), why } }, alsoRight: [] };
+}
+function om3TakeWhich(rng) {
+    const t = om3Thing(rng);
+    const [a0, k0] = pick(rng, OM3_OUTS);
+    let p;
+    let q;
+    if (rng() < 0.5) {
+        p = ['out', a0, k0];
+        q = ['in', a0 - k0, k0];
+    }
+    else {
+        const [a1, k1] = pick(rng, om3NearOuts(a0, k0));
+        p = ['out', a0, k0];
+        q = ['out', a1, k1];
+    }
+    const [told, other] = rng() < 0.5 ? [p, q] : [q, p];
+    const [mv, a, k] = told;
+    const [mo, fa, fk] = other;
+    const ans = `sum:${om3Tok(t, a, mv, k)}`;
+    const off = `sum:${om3Tok(t, fa, mo, fk)}`;
+    const prompt = mv === 'out' ? `Which picture shows ${om3Count(t, a)}, and ${OM3_NUM[k]} ${OM3_THINGS[t].go[k === 1 ? 0 : 1]}?` : `Which picture shows ${om3Count(t, a)}, and ${om3Comes(t, k)}?`;
+    const why = mo !== mv ? (mo === 'in' ? `shows ${OM3_NUM[fk]} more coming, not ${OM3_THINGS[t].going}.` : `shows ${OM3_NUM[fk]} ${OM3_THINGS[t].going}, not coming.`)
+        : fa !== a ? `has ${om3Count(t, fa)} in all, not ${OM3_NUM[a]}.` : `shows ${OM3_NUM[fk]} ${OM3_THINGS[t].going}, not ${OM3_NUM[k]}.`;
+    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [ans, off]), answer: ans, aboutWords: om3Key(a, mv, k),
+        explain: [`${om3Cap(om3Said(ans))}.`, mv === 'out' ? `The arrow points away from the ${OM3_THINGS[t].place}, so ${k === 1 ? 'it is' : 'they are'} ${OM3_THINGS[t].going}.` : `The arrow points to the ${OM3_THINGS[t].place}, so more are coming.`].join(' '), visual: null, explainVisual: null,
+        whyNot: { [off]: { name: om3Cap(om3Said(off)), why } }, alsoRight: [] };
+}
+function om3YesNo(rng, move) {
+    const [a, k] = pick(rng, move === 'in' ? OM3_INS : OM3_OUTS);
+    const t = om3Thing(rng);
+    const n = move === 'in' ? om3Now(a, k) : om3Left(a, k);
+    const yes = rng() < 0.5;
+    const offs = [a, n - 1, n + 1].filter((v) => v >= 1 && v <= 5 && v !== n && (move === 'in' || v <= a));
+    const m = yes ? n : pick(rng, offs);
+    const T = om3Noun(t, 2);
+    const words = rng() < 0.5;
+    const answer = yes ? 'Yes' : 'No';
+    const wrong = yes ? 'No' : 'Yes';
+    const sum = move === 'in' ? `${OM3_NUM[a]} and ${OM3_NUM[k]} more` : `${OM3_NUM[a]} take away ${OM3_NUM[k]}`;
+    const prompt = words ? `Is ${sum} ${OM3_NUM[m]}?` : move === 'in' ? `Are there ${om3Count(t, m)} now?` : `${m === 1 ? 'Is' : 'Are'} ${om3Count(t, m)} left?`;
+    const made = move === 'in' ? `${om3Cap(sum)} make ${OM3_NUM[n]}.` : `${om3Cap(sum)} leaves ${OM3_NUM[n]}.`;
+    const explain = yes ? `Yes. ${made}` : `No. ${made.replace(/\.$/, '')}, not ${OM3_NUM[m]}.`;
+    const why = words ? (yes ? `would mean ${sum} is not ${OM3_NUM[m]}, but it is.` : `would mean ${sum} is ${OM3_NUM[m]}, but it is ${OM3_NUM[n]}.`)
+        : move === 'in' ? (yes ? `would mean there are not ${om3Count(t, m)} now, but there are.` : `would mean there are ${om3Count(t, m)} now, but there are ${OM3_NUM[n]}.`)
+            : (yes ? `would mean ${om3Count(t, m)} ${m === 1 ? 'is' : 'are'} not left, but ${m === 1 ? 'it is' : 'they are'}.` : `would mean ${om3Count(t, m)} ${m === 1 ? 'is' : 'are'} left, but ${OM3_NUM[n]} ${n === 1 ? 'is' : 'are'} left.`);
+    return { type: 'choice', story: om3Story(t, a, move, k), prompt, choices: yesNo(rng), answer, aboutWords: om3Key(a, move, k), explain, visual: { kind: 'sum', show: om3Tok(t, a, move, k) }, explainVisual: null,
+        whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
+}
+function om3StoryQ(rng, move) {
+    const t = om3Thing(rng);
+    const [a, k] = pick(rng, move === 'in' ? OM3_INS : OM3_OUTS);
+    const near = move === 'in' ? shuffle(rng, om3NearIns(a, k)).slice(0, 2).map(([x, y]) => ['in', x, y]) : [['in', a - k, k], ['out', ...pick(rng, om3NearOuts(a, k))]];
+    const S = ([mv, x, y]) => om3StoryOne(t, x, mv, y);
+    const answer = S([move, a, k]);
+    const P = OM3_THINGS[t].place;
+    const whyOf = ([mv, x, y]) => (mv !== move ? `would need the arrow to point to the ${P}, with more coming, and it points away.`
+        : x !== a ? `would need ${om3Count(t, x)} at first, and the picture has another number.` : `would need ${OM3_NUM[y]} ${mv === 'in' ? 'more coming' : OM3_THINGS[t].going}, and the picture has another number.`);
+    return { type: 'choice', story: null, prompt: 'Which story matches this picture?', choices: shuffle(rng, [answer, ...near.map(S)]), answer, heardChoices: true, aboutWords: om3Key(a, move, k),
+        explain: [answer, move === 'in' ? `${om3Cap(OM3_NUM[a])} and ${OM3_NUM[k]} more make ${OM3_NUM[om3Now(a, k)]}.` : `${om3Cap(OM3_NUM[a])} take away ${OM3_NUM[k]} leaves ${OM3_NUM[om3Left(a, k)]}.`].join(' '), visual: { kind: 'sum', show: om3Tok(t, a, move, k) }, explainVisual: null,
+        whyNot: Object.fromEntries(near.map((s) => [S(s), { name: 'That story', why: whyOf(s) }])), alsoRight: [] };
+}
+function om3Make(rng, move) {
+    const t = om3Thing(rng);
+    const [a, k] = pick(rng, move === 'in' ? OM3_INS : OM3_OUTS);
+    const n = move === 'in' ? om3Now(a, k) : om3Left(a, k);
+    const third = k !== n && k !== a ? k : pick(rng, [1, 2, 3, 4, 5].filter((v) => v !== n && v !== a));
+    const tile = (v) => `sum:${om3Tok(t, v)}`;
+    const T = om3Noun(t, 2);
+    const ans = tile(n);
+    const whyOf = (v) => (v === a ? `shows the ${T} there at first, before ${move === 'in' ? 'more came' : 'some went away'}.` : v === k ? `shows only the ${T} that ${move === 'in' ? 'came' : 'went away'}.` : v < n ? `has too few ${T}.` : `has too many ${T}.`);
+    return { type: 'choice', story: `Listen. ${om3Story(t, a, move, k)}`, prompt: move === 'in' ? `Which picture shows the ${T} now?` : `Which picture shows the ${T} that are left?`,
+        choices: shuffle(rng, [ans, tile(a), tile(third)]), answer: ans, aboutWords: om3Key(a, move, k),
+        explain: [`${om3Cap(om3Said(ans))}.`, move === 'in' ? `${om3Cap(OM3_NUM[a])} and ${OM3_NUM[k]} more make ${OM3_NUM[n]}.` : `${om3Cap(OM3_NUM[a])} take away ${OM3_NUM[k]} leaves ${OM3_NUM[n]}.`].join(' '), visual: null, explainVisual: null,
+        whyNot: Object.fromEntries([a, third].map((v) => [tile(v), { name: om3Cap(om3Said(tile(v))), why: whyOf(v) }])), alsoRight: [] };
+}
+Object.assign(GENERATORS, {
+    'p4-add-now': (rng) => om3AddNow(rng), 'p4-add-which': (rng) => om3AddWhich(rng), 'p4-add-yesno': (rng) => om3YesNo(rng, 'in'), 'p4-add-story': (rng) => om3StoryQ(rng, 'in'), 'p4-add-make': (rng) => om3Make(rng, 'in'),
+    'p4-take-left': (rng) => om3TakeLeft(rng), 'p4-take-which': (rng) => om3TakeWhich(rng), 'p4-take-yesno': (rng) => om3YesNo(rng, 'out'), 'p4-take-story': (rng) => om3StoryQ(rng, 'out'), 'p4-take-make': (rng) => om3Make(rng, 'out'),
+});
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
 const CONTINENTS7 = ['Africa', 'Antarctica', 'Asia', 'Australia', 'Europe', 'North America', 'South America'];
 const WORLD_FEATURES = [['The Sahara', 'Africa', 'Desert'], ['The Nile', 'Africa', 'River'], ['The Himalayas', 'Asia', 'Mountain range'], ['The Gobi', 'Asia', 'Desert'], ['The Alps', 'Europe', 'Mountain range'], ['The Rocky Mountains', 'North America', 'Mountain range'], ['The Mississippi', 'North America', 'River'], ['The Amazon rainforest', 'South America', 'Rainforest'], ['The Andes', 'South America', 'Mountain range'], ['The Great Barrier Reef', 'Australia', 'Reef']];
@@ -62301,6 +62539,9 @@ function describeChoice(choice, q = null) {
     const graphSaid = om2Said(raw);
     if (graphSaid)
         return graphSaid;
+    const sumSaid = om3Said(raw);
+    if (sumSaid)
+        return sumSaid;
     const m = /^dots:(\d+)$/.exec(raw);
     if (m)
         return `the group with ${m[1]}`;
@@ -75929,6 +76170,8 @@ const PREK_TAUGHT = [
             { framework: 'TEKS', code: 'PK4.V.A.5', text: 'Child names numerals 0-10.', moduleIds: ['count-to-3', 'connect-the-dots'] },
             { framework: 'TEKS', code: 'PK4.V.A.8', text: 'Child compares two sets of up to 10 objects in each set using comparative language (e.g., greater/more than, less/fewer than, equal to/same number of).', moduleIds: ['count-to-3', 'more-and-fewer-5'] },
             { framework: 'TEKS', code: 'PK4.V.A.7', text: 'Child uses objects to represent how sets up to 10 can be composed and decomposed in at least two different compositions.', moduleIds: ['ways-to-make'] },
+            { framework: 'TEKS', code: 'PK4.V.A.9', text: 'Child uses objects or pictorial models to represent real-world addition problems up to 5.', moduleIds: ['adding-to-5'] },
+            { framework: 'TEKS', code: 'PK4.V.A.10', text: 'Child uses objects or pictorial models to represent real-world subtraction problems from a set of 5.', moduleIds: ['taking-from-5'] },
             { framework: 'TEKS', code: 'PK4.V.B.1', text: 'Child names two-dimensional shapes including circles, squares, rectangles, triangles, ovals, and rhombi regardless of size and orientation.', moduleIds: ['match-the-shapes', 'draw-the-shapes', 'any-size-any-turn'] },
             { framework: 'TEKS', code: 'PK4.V.B.3', text: 'Child creates shapes including circles, squares, rectangles, triangles, ovals, and rhombi using materials and/or manipulatives.', moduleIds: ['build-a-shape'] },
             { framework: 'TEKS', code: 'PK4.V.B.4', text: 'Child uses positional words including first, last, above, below, front, behind, next to, and between.', moduleIds: ['above-below-between', 'first-and-last'] },
@@ -75945,6 +76188,7 @@ const PREK_TAUGHT = [
             { framework: 'CCSS', code: 'ELOF.P-MATH.3', text: 'Understands the relationship between numbers and quantities.', moduleIds: ['count-to-3', 'more-and-fewer-5', 'show-ten'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.4', text: 'Compares numbers.', moduleIds: ['more-and-fewer-5', 'which-came-first', 'which-came-second'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.5', text: 'Associates a quantity with written numerals up to 5 and begins to write numbers.', moduleIds: ['count-to-3'] },
+            { framework: 'CCSS', code: 'ELOF.P-MATH.6', text: 'Understands addition as adding to and understands subtraction as taking away from.', moduleIds: ['adding-to-5', 'taking-from-5'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.7', text: 'Understands simple patterns.', moduleIds: ['copy-a-pattern', 'patterns'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.8', text: 'Measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.', moduleIds: ['same-and-different', 'match-the-water-animals', 'bigger-and-smaller', 'big-bigger-biggest', 'holds-more', 'which-is-heavier'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.9', text: 'Identifies, describes, compares, and composes shapes.', moduleIds: ['match-the-shapes', 'match-the-solids', 'draw-the-shapes', 'any-size-any-turn', 'build-a-shape'] },
@@ -91554,6 +91798,8 @@ const COLOR_PAGES = {
     'morning-and-afternoon': ['D371', 'A breakfast table with one bowl, one spoon and one cup on it, and a window behind it with the sun coming up over a round hill'],
     'our-class-graph': ['D372', 'A big sheet of paper on an easel in a classroom, a picture graph with a row of dog pictures and a shorter row of pig pictures, each picture in its own square, every square one size, both rows starting at the left side'],
     'reading-a-picture-graph': ['D373', 'A picture graph on a classroom wall with a row of dog pictures, a row of pig pictures and a row of bird pictures, each picture in its own square, every square one size, every row starting at the left side, and a small round rug on the floor in front of it'],
+    'adding-to-5': ['D374', 'A pond in a park with three ducks swimming in it and one more duck swimming over to join them, cattail reeds at one side of the pond and a bench on the grass nearby'],
+    'taking-from-5': ['D375', 'A big tree in a schoolyard with three birds sitting on its low branch and one bird flying away from it, a bird house hanging from another branch and a fence behind'],
 };
 STORIES["red-and-blue"].audio = ["[cheerful] Mia had a bucket of red balls, red like a strawberry. [playful] Sam had a bucket of blue balls, blue like the sky.", "[excited] They tipped both buckets out on the grass, and the balls rolled together into one jumble.", "[warmly] Time to tidy up, said Mia's mom. [puzzled] Mia looked at the jumble and scratched her head. Which balls are mine? she asked.", "[thoughtful] She picked up one ball and felt it, and then another. [slowly] They were the same size and the same shape, and they felt the same.", "[gently] Colors help us tell things apart, said Mia's mom. [curious] Mia looked again, [delighted] and she grinned. Mine are the red ones! she said.", "[proud] Mia put the red ones together in her bucket, and Sam put the blue ones together in his.", "[slowly, warmly] Red and blue are colors. Colors help us tell things apart and sort them into groups."];
 STORIES["find-the-match"].audio = ["[excited] Snow! Leo wanted to go out, so he needed his mittens. [curious] He found one, and it was red.", "[worried] One mitten, but two hands, so one hand would be cold. [whispering] Where was the other one?", "[rushed] Leo tipped the basket over, and out came mittens and gloves of every kind. [amazed] Blue ones, black ones and striped ones.", "[thoughtful] He held up a blue mitten, the same shape as his, but not the same color. [curious] Then he found a red glove with fingers. [disappointed] Same color, but not the same shape!", "[gasps] At last he saw it, a red mitten, just like the first. He put them side by side, the same shape and the same color. [delighted] A match!", "[happy] Two red mittens meant two warm hands, and Leo ran out to play in the snow with Dad.", "[slowly, warmly] The same means just alike, the same shape and the same color."];
@@ -91994,7 +92240,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-17 01:01 PM CST';
+const BUILD_STAMP = '2026-12-17 03:51 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -95684,6 +95930,53 @@ function OM2Graph({ show = '', size = 230, tile = false, paper = false }) {
                 : react_1.default.createElement("rect", { key: k, x: x + 0.9, y: y + 0.9, width: OM2_CELL - 1.8, height: OM2_CELL - 1.8, rx: "4", fill: "none", stroke: e, strokeWidth: "1.3", strokeDasharray: "3 3", opacity: "0.75" });
         })))));
 }
+const OM3_CELL = 30;
+const OM3_GAP = 4;
+const OM3_PAD = 6;
+const OM3_ARROW = 40;
+const OM3_GROW_UI = { duck: [1.08, 50], bird: [1.3, 54] };
+const OM3_POND = '#BFE3F5';
+const OM3_POND_EDGE = '#2F6F95';
+const OM3_BRANCH = '#8B5A2B';
+const OM3_BRANCH_EDGE = '#5A3A1A';
+function OM3Sum({ show = '', size = 240, tile = false, paper = false }) {
+    const s = om3Parse(show);
+    if (!s)
+        return null;
+    const e = tile && C.mode === 'dark' && !paper ? OM1_RIM : OM1_INK;
+    const step = OM3_CELL + OM3_GAP;
+    const placeW = 5 * step - OM3_GAP + 2 * OM3_PAD;
+    const h = 2 * step - OM3_GAP + 2 * OM3_PAD;
+    const fullW = placeW + OM3_ARROW + 2 * step - OM3_GAP + 4;
+    const w = s.move ? fullW : placeW + 2;
+    const placeY = Math.round((h - (OM3_CELL + 2 * OM3_PAD)) / 2);
+    const one = (x, y, key) => react_1.default.createElement("g", { key: key, transform: `translate(${x} ${y})` },
+        react_1.default.createElement(IconPic, { name: s.t, size: OM3_CELL, grow: OM3_GROW_UI[s.t] || null, tile: tile && !paper }));
+    const place = s.t === 'duck'
+        ? react_1.default.createElement("rect", { x: "1", y: placeY, width: placeW, height: OM3_CELL + 2 * OM3_PAD, rx: (OM3_CELL + 2 * OM3_PAD) / 2, fill: OM3_POND, stroke: tile && C.mode === 'dark' && !paper ? OM1_RIM : OM3_POND_EDGE, strokeWidth: "2.4" })
+        : react_1.default.createElement("g", null,
+            react_1.default.createElement("rect", { x: "1", y: placeY + OM3_PAD + OM3_CELL - 3, width: placeW, height: "8", rx: "4", fill: OM3_BRANCH, stroke: tile && C.mode === 'dark' && !paper ? OM1_RIM : OM3_BRANCH_EDGE, strokeWidth: "1.8" }),
+            react_1.default.createElement("path", { d: `M${placeW - 26} ${placeY + OM3_PAD + OM3_CELL + 1} q8 8 18 6`, fill: "none", stroke: OM3_BRANCH, strokeWidth: "4", strokeLinecap: "round" }));
+    const inPlace = Array.from({ length: s.there }, (_, i) => one(1 + OM3_PAD + i * step, placeY + OM3_PAD, `p${i}`));
+    const mx = placeW + OM3_ARROW + 2;
+    const rows = s.k > 2 ? 2 : 1;
+    const movers = Array.from({ length: s.k }, (_, i) => one(mx + (i % 2) * step, (rows === 1 ? Math.round((h - OM3_CELL) / 2) : OM3_PAD) + Math.floor(i / 2) * step, `m${i}`));
+    const ax0 = placeW + 8;
+    const ax1 = placeW + OM3_ARROW - 6;
+    const ay = h / 2;
+    const arrow = s.move === 'in'
+        ? react_1.default.createElement("g", { "data-sum-arrow": "in" },
+            react_1.default.createElement("path", { d: `M${ax1} ${ay} L${ax0 + 4} ${ay}`, stroke: e, strokeWidth: "3.4", strokeLinecap: "round" }),
+            react_1.default.createElement("path", { d: `M${ax0 + 11} ${ay - 7} L${ax0} ${ay} L${ax0 + 11} ${ay + 7}`, fill: "none", stroke: e, strokeWidth: "3.4", strokeLinecap: "round", strokeLinejoin: "round" }))
+        : react_1.default.createElement("g", { "data-sum-arrow": "out" },
+            react_1.default.createElement("path", { d: `M${ax0} ${ay} L${ax1 - 4} ${ay}`, stroke: e, strokeWidth: "3.4", strokeLinecap: "round" }),
+            react_1.default.createElement("path", { d: `M${ax1 - 11} ${ay - 7} L${ax1} ${ay} L${ax1 - 11} ${ay + 7}`, fill: "none", stroke: e, strokeWidth: "3.4", strokeLinecap: "round", strokeLinejoin: "round" }));
+    return (react_1.default.createElement("svg", { viewBox: `0 0 ${w} ${h}`, width: Math.round((size * w) / fullW), height: Math.round((size * h) / fullW), role: "img", "aria-label": om3Said(`sum:${show}`), "data-sum": show, "data-sum-there": s.there, "data-sum-movers": s.k, style: { display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' } },
+        place,
+        inPlace,
+        s.move ? arrow : null,
+        movers));
+}
 function OE2_SpotGroup({ thing, at = [], box = null, size = 40 }) {
     const gap = Math.round(size * 0.2);
     const cell = size + gap;
@@ -95969,7 +96262,7 @@ function Picture(props) {
     const noted = note === true || (note !== false && visualStandIn(props.visual));
     const drawing = noted ? react_1.default.createElement(NotedDrawing, { animKey: props.animKey },
         react_1.default.createElement(PictureInner, { ...rest })) : react_1.default.createElement(PictureInner, { ...rest });
-    const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'weigh', 'day', 'graph', 'dots', 'fill', 'hold', 'swatch', 'copy', 'item', 'spots', 'fingers', 'things', 'sticks', 'where'].includes(v.kind) && !(v.kind === 'pattern' && v.size);
+    const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'weigh', 'day', 'graph', 'sum', 'dots', 'fill', 'hold', 'swatch', 'copy', 'item', 'spots', 'fingers', 'things', 'sticks', 'where'].includes(v.kind) && !(v.kind === 'pattern' && v.size);
     const snug = snugKind(props.visual) || (props.visual.kind === 'pair' && !props.visual.stack && snugKind(props.visual.a) && snugKind(props.visual.b));
     const side = ['pattern', 'copy'].includes(props.visual.kind) ? 12 : 22;
     return C.mode === 'dark' && !bare ? react_1.default.createElement("div", { className: "edu-paper-picture", style: { background: C.paperBoard, borderRadius: 12, padding: snug ? `4px ${side}px` : '4px 10px', color: B.ink, ...(snug ? { width: 'fit-content', maxWidth: '100%', margin: '0 auto', boxSizing: 'border-box' } : {}) } }, drawing) : drawing;
@@ -96006,7 +96299,7 @@ function shortPhone() {
     }
     return SHORT_PHONE_SEEN.short;
 }
-const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fingers|fill|hold|weigh|scale|day|graph|sticks|where):/;
+const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fingers|fill|hold|weigh|scale|day|graph|sum|sticks|where):/;
 const LETTER_TILE = 56;
 const loneLetterAmongPictures = (choices) => Array.isArray(choices) && choices.every((c) => ONE_PICTURE_CHOICE.test(String(c)) || /^[A-Za-z]$/.test(String(c))) && choices.some((c) => ONE_PICTURE_CHOICE.test(String(c))) && choices.some((c) => /^[A-Za-z]$/.test(String(c)));
 const PICTURE_COLUMN = 420;
@@ -96046,6 +96339,9 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     if (visual.kind === 'graph')
         return react_1.default.createElement("div", { style: { padding: '6px 0' } },
             react_1.default.createElement(OM2Graph, { show: visual.show || '', size: at(typeof visual.size === 'number' ? visual.size : 260), paper: true }));
+    if (visual.kind === 'sum')
+        return react_1.default.createElement("div", { style: { padding: '6px 0' } },
+            react_1.default.createElement(OM3Sum, { show: visual.show || '', size: at(typeof visual.size === 'number' ? visual.size : 280), paper: true }));
     if (visual.kind === 'weigh')
         return react_1.default.createElement("div", { style: { padding: '6px 0' } }, Array.isArray(visual.on) || Array.isArray(visual.scales) ? react_1.default.createElement(OK1Scale, { on: visual.on || null, scales: visual.scales || null, size: at(typeof visual.size === 'number' ? visual.size : (visual.scales ? 80 : 150)), paper: true }) : react_1.default.createElement(OK1Things, { show: visual.show || [], size: at(typeof visual.size === 'number' ? visual.size : 100), paper: true }));
     if (visual.kind === 'trace')
@@ -110789,7 +111085,7 @@ function EduSphereScreens() {
         const printTiles = q.type === 'choice' && Array.isArray(q.choices) && q.choices.some((c) => /^icon:/.test(String(c)) && !!DRAWN_WORDS[String(c).slice(5)]);
         const partsDrawnApart = !!q && (!!q.partsApart || (q.choices || []).filter((x) => /^parts:\d+-\d+$/.test(String(x))).every((x) => String(x).slice(6).split('-').reduce((s, v) => s + Number(v), 0) <= 5));
         const holdPair = !!q && q.type === 'choice' && Array.isArray(q.choices) && q.choices.length === 2 && q.choices.every((c) => /^hold:[a-z]+-[a-z]+$/.test(String(c)));
-        const choiceFace = (c, k = 1, paper = false) => (/^look:/.test(c) ? react_1.default.createElement(LookGroup, { token: c, k: k, tile: !paper }) : /^sticks:[a-z0-9-]+$/.test(c) ? react_1.default.createElement(OF1_Sticks, { show: c.slice(7), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^where:[a-z.-]+$/.test(c) ? react_1.default.createElement(WhereScene, { show: c.slice(6), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^fill:[a-z]+-[a-z]+$/.test(c) ? react_1.default.createElement(OJ1Fill, { show: [c.slice(5)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^hold:[a-z]+-[a-z]+$/.test(c) ? react_1.default.createElement(OJ1Hold, { show: [c.slice(5)], sizeBy: (q && Array.isArray(q.choices) ? q.choices : []).filter((x) => oj1HoldOf(x)), size: Math.round((holdPair && !paper ? 112 : 84) * k), tile: !paper, paper: paper }) : /^weigh:[a-z]+$/.test(c) ? react_1.default.createElement(OK1Things, { show: [c.slice(6)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^day:[a-z0-9]+$/.test(c) ? react_1.default.createElement(OM1Day, { show: [c.slice(4)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^graph:[a-z0-9.]+$/.test(c) ? react_1.default.createElement(OM2Graph, { show: c.slice(6), size: Math.round(190 * k), tile: !paper, paper: paper }) : /^scale:[a-z]+\.[a-z]+\.(?:left|level|right)$/.test(c) ? react_1.default.createElement(OK1Scale, { scales: [c.slice(6)], size: Math.round(90 * k), tile: !paper, paper: paper }) : /^row:[a-z.]+$/.test(c) ? react_1.default.createElement(OI1Row, { items: c.slice(4).split('.'), size: Math.round((c.split('.').length > 4 ? 42 : 52) * (paper ? 1 : k)), tile: !paper, label: true }) : /^fingers:\d+$/.test(c) ? react_1.default.createElement(OE3Fingers, { count: Number(c.split(':')[1]), size: Math.round(84 * k), tile: !paper }) : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? react_1.default.createElement(OE3Things, { count: Number(c.split('-')[1]), name: c.slice(7).split('-')[0], cell: Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k), tile: !paper }) : /^dots:(\d+)$/.test(c) ? react_1.default.createElement(DotGroup, { count: Number(c.split(':')[1]), size: Math.round(28 * k), frame: dotFrame || 5, snap: dotFrame > 0, tile: !paper, paper: paper }) : /^parts:\d+-\d+$/.test(c) ? react_1.default.createElement(PartsGroup, { a: Number(c.slice(6).split('-')[0]), b: Number(c.slice(6).split('-')[1]), apart: partsDrawnApart, size: Math.round(28 * k), tile: !paper, paper: paper }) : /^shape:/.test(c) ? react_1.default.createElement(ShapePic, { name: c.split(':')[1], color: paper ? B.green : undefined, size: Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k) }) : /^tens:(\d+)$/.test(c) ? react_1.default.createElement(TensGroup, { count: Number(c.split(':')[1]), size: Math.round(14 * k), paper: paper }) : /^bar:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), size: Math.round(18 * k), tile: !paper }) : /^tower:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), vertical: true, size: Math.round(14 * k), tile: !paper }) : /^solid:/.test(c) ? react_1.default.createElement(SolidPic, { name: c.slice(6).split('#')[0], color: paper ? B.green : undefined, size: Math.round(64 * k), tile: !paper }) : /^shares:/.test(c) ? react_1.default.createElement(SharesPic, { shape: c.split(':')[1], cut: c.split(':')[2], shaded: Number(c.split(':')[3] || 0), size: Math.round(72 * k) }) : /^dice:/.test(c) ? react_1.default.createElement(DicePic, { pips: Number(c.split(':')[1].split('#')[0]), size: Math.round(64 * k) }) : /^pic:/.test(c) ? react_1.default.createElement("span", { style: { display: 'flex', justifyContent: 'center' } },
+        const choiceFace = (c, k = 1, paper = false) => (/^look:/.test(c) ? react_1.default.createElement(LookGroup, { token: c, k: k, tile: !paper }) : /^sticks:[a-z0-9-]+$/.test(c) ? react_1.default.createElement(OF1_Sticks, { show: c.slice(7), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^where:[a-z.-]+$/.test(c) ? react_1.default.createElement(WhereScene, { show: c.slice(6), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^fill:[a-z]+-[a-z]+$/.test(c) ? react_1.default.createElement(OJ1Fill, { show: [c.slice(5)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^hold:[a-z]+-[a-z]+$/.test(c) ? react_1.default.createElement(OJ1Hold, { show: [c.slice(5)], sizeBy: (q && Array.isArray(q.choices) ? q.choices : []).filter((x) => oj1HoldOf(x)), size: Math.round((holdPair && !paper ? 112 : 84) * k), tile: !paper, paper: paper }) : /^weigh:[a-z]+$/.test(c) ? react_1.default.createElement(OK1Things, { show: [c.slice(6)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^day:[a-z0-9]+$/.test(c) ? react_1.default.createElement(OM1Day, { show: [c.slice(4)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^graph:[a-z0-9.]+$/.test(c) ? react_1.default.createElement(OM2Graph, { show: c.slice(6), size: Math.round(190 * k), tile: !paper, paper: paper }) : /^sum:[a-z0-9.]+$/.test(c) ? react_1.default.createElement(OM3Sum, { show: c.slice(4), size: Math.round(200 * k), tile: !paper, paper: paper }) : /^scale:[a-z]+\.[a-z]+\.(?:left|level|right)$/.test(c) ? react_1.default.createElement(OK1Scale, { scales: [c.slice(6)], size: Math.round(90 * k), tile: !paper, paper: paper }) : /^row:[a-z.]+$/.test(c) ? react_1.default.createElement(OI1Row, { items: c.slice(4).split('.'), size: Math.round((c.split('.').length > 4 ? 42 : 52) * (paper ? 1 : k)), tile: !paper, label: true }) : /^fingers:\d+$/.test(c) ? react_1.default.createElement(OE3Fingers, { count: Number(c.split(':')[1]), size: Math.round(84 * k), tile: !paper }) : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? react_1.default.createElement(OE3Things, { count: Number(c.split('-')[1]), name: c.slice(7).split('-')[0], cell: Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k), tile: !paper }) : /^dots:(\d+)$/.test(c) ? react_1.default.createElement(DotGroup, { count: Number(c.split(':')[1]), size: Math.round(28 * k), frame: dotFrame || 5, snap: dotFrame > 0, tile: !paper, paper: paper }) : /^parts:\d+-\d+$/.test(c) ? react_1.default.createElement(PartsGroup, { a: Number(c.slice(6).split('-')[0]), b: Number(c.slice(6).split('-')[1]), apart: partsDrawnApart, size: Math.round(28 * k), tile: !paper, paper: paper }) : /^shape:/.test(c) ? react_1.default.createElement(ShapePic, { name: c.split(':')[1], color: paper ? B.green : undefined, size: Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k) }) : /^tens:(\d+)$/.test(c) ? react_1.default.createElement(TensGroup, { count: Number(c.split(':')[1]), size: Math.round(14 * k), paper: paper }) : /^bar:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), size: Math.round(18 * k), tile: !paper }) : /^tower:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), vertical: true, size: Math.round(14 * k), tile: !paper }) : /^solid:/.test(c) ? react_1.default.createElement(SolidPic, { name: c.slice(6).split('#')[0], color: paper ? B.green : undefined, size: Math.round(64 * k), tile: !paper }) : /^shares:/.test(c) ? react_1.default.createElement(SharesPic, { shape: c.split(':')[1], cut: c.split(':')[2], shaded: Number(c.split(':')[3] || 0), size: Math.round(72 * k) }) : /^dice:/.test(c) ? react_1.default.createElement(DicePic, { pips: Number(c.split(':')[1].split('#')[0]), size: Math.round(64 * k) }) : /^pic:/.test(c) ? react_1.default.createElement("span", { style: { display: 'flex', justifyContent: 'center' } },
             react_1.default.createElement(StudentPicture, { name: c.slice(4).split('#')[0], size: Math.round(72 * k), tile: !paper })) : /^art:/.test(c) ? react_1.default.createElement("span", { style: { display: 'flex', justifyContent: 'center' } },
             react_1.default.createElement(ColorThumb, { picture: c.slice(4).split('#')[0], size: Math.round(84 * k), thing: true })) : /^icon:drawing~/.test(c) || (printTiles && /^icon:/.test(c)) ? react_1.default.createElement(IconPic, { name: c.slice(5), size: Math.round(84 * k), grow: printTiles ? PRINT_TILE_GROW[c.slice(5)] || null : null, tile: !paper }) : /^icon:/.test(c) ? react_1.default.createElement(IconPic, { name: c.slice(5), size: Math.round(64 * k), tile: !paper, grow: q.visual && q.visual.kind === 'copy' ? OI1_ICON_GROW[c.slice(5)] || null : null }) : /^face:/.test(c) ? react_1.default.createElement(FeelingFace, { feeling: c.slice(5).split('#')[0], size: Math.round(84 * k) }) : /^swatch:/.test(c) ? react_1.default.createElement(Swatch, { colour: c.slice(7), size: Math.round(64 * k), tile: !paper }) : /^item:/.test(c) ? react_1.default.createElement(Item, { spec: c.slice(5), size: Math.round(64 * k), tile: !paper }) : /^clock:/.test(c) ? react_1.default.createElement(ClockPic, { hour: Number(c.split(':')[1]), minute: Number(c.split(':')[2]), size: Math.round(80 * k), paper: paper }) : /^digital:/.test(c) ? react_1.default.createElement(DigitalPic, { hour: Number(c.split(':')[1]), minute: Number(c.split(':')[2]), size: Math.round(96 * k), tile: !paper }) : /^array:/.test(c) ? react_1.default.createElement(ArrayPic, { rows: Number(c.slice(6).split('x')[0]), cols: Number(c.slice(6).split('x')[1]), size: Math.round(12 * k), paper: paper }) : /^print:/.test(c) ? react_1.default.createElement(PrintWords, { text: c.slice(6), size: Math.round(22 * k), paper: paper }) : sentenceWritings(q.choices) ? react_1.default.createElement(FitText, { size: Math.round(26 * k), min: 14, style: { fontWeight: 700 } }, c) : /^[A-Za-z]$/.test(c) && loneLetterAmongPictures(q.choices) ? react_1.default.createElement("span", { "data-tile-letter": "", style: { display: 'block', fontSize: Math.round(LETTER_TILE * k), fontWeight: 700, lineHeight: 1.1 } }, c) : c);
         const pickedNow = checked ? (readAloud ? [...wrongPicks, ...(wasCorrect ? [] : [String(given)])] : (wasCorrect ? [] : [String(given)])) : [];

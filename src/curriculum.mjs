@@ -743,6 +743,15 @@ const PREK_TAUGHT = [
       // Pass OE (engineer E4): sets up to ten composed and decomposed in at least two ways, in Ways to make a number, in part since pass OE's
       // fix round (the child's own use of objects is the child's own, RULES-AUDIT section 5's row on an outcome's two halves).
       { framework: 'TEKS', code: 'PK4.V.A.7', text: 'Child uses objects to represent how sets up to 10 can be composed and decomposed in at least two different compositions.', moduleIds: ['ways-to-make'] },
+      // Pass OM (engineer E3): Adding to, real-world stories of ducks that swim in a pond or birds that sit on a branch and more that come,
+      // shown as pictorial models the child reads and picks among, the ones there at first in their place and the ones that come beside it
+      // past an arrow that points into the place, every story within five in all and counted all together, in part (the child's own use of
+      // objects or of a drawing to represent an addition problem is the child's own, EARMARKS E13), and joins the P-MATH 6 row below.
+      { framework: 'TEKS', code: 'PK4.V.A.9', text: 'Child uses objects or pictorial models to represent real-world addition problems up to 5.', moduleIds: ['adding-to-5'] },
+      // Pass OM (engineer E3): Taking away, the same pictures with the arrow pointing away from the place, stories that start from a set of
+      // two to five and leave at least one, the ones left counted, in part (the child's own use of objects or of a drawing to represent a
+      // subtraction problem is the child's own, EARMARKS E13), and joins the P-MATH 6 row below.
+      { framework: 'TEKS', code: 'PK4.V.A.10', text: 'Child uses objects or pictorial models to represent real-world subtraction problems from a set of 5.', moduleIds: ['taking-from-5'] },
       { framework: 'TEKS', code: 'PK4.V.B.1', text: 'Child names two-dimensional shapes including circles, squares, rectangles, triangles, ovals, and rhombi regardless of size and orientation.', moduleIds: ['match-the-shapes', 'draw-the-shapes', 'any-size-any-turn'] },
       // Pass OF (engineer E1): Build a shape, the six shapes made from their sides with craft sticks, straws and yarn, in part (the child's own
       // making with real materials, with a grown-up, is the child's own), and joins the P-MATH 9 row below.
@@ -779,6 +788,10 @@ const PREK_TAUGHT = [
       { framework: 'CCSS', code: 'ELOF.P-MATH.3', text: 'Understands the relationship between numbers and quantities.', moduleIds: ['count-to-3', 'more-and-fewer-5', 'show-ten'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.4', text: 'Compares numbers.', moduleIds: ['more-and-fewer-5', 'which-came-first', 'which-came-second'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.5', text: 'Associates a quantity with written numerals up to 5 and begins to write numbers.', moduleIds: ['count-to-3'] },
+      // Pass OM (engineer E3): Adding to solves addition problems by joining and Taking away subtraction problems by separating, in pictures,
+      // each in part (its 48 to 60 month progression; the child's own use of manipulatives and fingers to represent the objects is the
+      // child's own, EARMARKS E13).
+      { framework: 'CCSS', code: 'ELOF.P-MATH.6', text: 'Understands addition as adding to and understands subtraction as taking away from.', moduleIds: ['adding-to-5', 'taking-from-5'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.7', text: 'Understands simple patterns.', moduleIds: ['copy-a-pattern', 'patterns'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.8', text: 'Measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.', moduleIds: ['same-and-different', 'match-the-water-animals', 'bigger-and-smaller', 'big-bigger-biggest', 'holds-more', 'which-is-heavier'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.9', text: 'Identifies, describes, compares, and composes shapes.', moduleIds: ['match-the-shapes', 'match-the-solids', 'draw-the-shapes', 'any-size-any-turn', 'build-a-shape'] },

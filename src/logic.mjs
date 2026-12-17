@@ -10274,9 +10274,9 @@ function PREK_MODULES() { return [
   // drawn in green and yellow dots in rows of five, as a ten frame shows it (PartsGroup), apart or put together, and on the child's
   // fingers, five on one hand and two on the other, every count said in words and every dot there to count. A part of none is not taught,
   // and no line says a number has only the ways it shows. Nothing is a written sum or a word problem (V.A.9 and V.A.10, joining and
-  // taking away, wait for a later lesson, EARMARKS E13). Head Start's P-MATH 6 is not cited: its goal is addition as adding to and
-  // subtraction as taking away from, and its 48 to 60 month progression solves addition and subtraction problems, which that later lesson
-  // teaches, where this one shows parts and wholes. Chioma and Spencer, new names read against every early-years name by their letters and
+  // taking away, waited for a later lesson, EARMARKS E13: since pass OM, engineer E3, Adding to and Taking away, which build on this one).
+  // Head Start's P-MATH 6 is not cited: its goal is addition as adding to and subtraction as taking away from, and its 48 to 60 month
+  // progression solves addition and subtraction problems, which those two lessons teach, where this one shows parts and wholes. Chioma and Spencer, new names read against every early-years name by their letters and
   // their sound, build with blocks of two colors in its painting and its first line. It builds on Show it to ten, which counts out a group
   // up to ten one thing at a time, the last number telling how many (since pass OE's merge, the lead, at engineer E4's suggestion; Mikey's
   // answer to Q84), and V.A.3 and V.A.4's six to ten are taught there now (Show it to ten cites them whole). Since pass OE's fix round (fix
@@ -10779,6 +10779,127 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.D.4 (participates in group activities of collecting data, contributing to creating a simple graph or chart, and describing the results with adult support.), in part, since the lesson teaches collecting data as a class, every friend asked which animal they like best and a grown-up keeping track, and a picture graph made from the answers, one picture for each friend in the row of the animal that friend likes best, every picture the same size and every row starting at the same side, and describing the results, the longest row the most, the shortest the fewest, rows just as long the same number, how many more one row has than another, and a sentence that tells what the graph shows, and asks the child which row has the most or the fewest, how many friends like an animal best, how many more like one than another, yes or no about more and about the same number, which graph shows a new friend\'s picture put in, and what the graph tells about two animals, the grown-up who keeps track and the voice the support, with a turn of the child\'s own to ask a grown-up and a friend which animal they like best and tell a grown-up what they find out, while the child\'s own taking part in a group activity of collecting data, making a graph and describing the results with the class is the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-SCI 6 (analyzes results, draws conclusions, and communicates results), whose 48 to 60 month progression reads "With increasing independence, analyzes and interprets data and draws conclusions. With adult support, compares results to initial prediction and generates new questions or designs. For example, after putting multiple magnets together to create one magnet that is not strong enough to lift 10 paperclips, builds another and tries again. Communicates results, solutions, and conclusions in increasingly complex ways through multiple methods.", in part, since the lesson reads a graph\'s data and draws conclusions from it, which row has the most, the fewest and the same number, and how many more, and communicates a result in a sentence, while comparing results to a prediction, generating new questions or designs, and the child\'s own communicating of results in increasingly complex ways are the child\'s own.'],
     generators: ['p4-graph-most', 'p4-graph-count', 'p4-graph-yesno', 'p4-graph-join', 'p4-graph-tells'],
+  },
+  // Adding to (pass OM, engineer E3, PK4 V.A.9 in part with Head Start's P-MATH 6 in part; the lead's design, engineer E3's words). In
+  // plain terms: a real-world story of adding to, some ducks or birds there at first and then more come, is shown in a picture, the ones
+  // there at first in their place (the pond, the branch) and the ones that come beside it, past an arrow that points into the place, so a
+  // picture can show a story; we count them all to find how many there are now, and adding to makes more. Every story stays within five
+  // in all, and every count is worked out from the story's own numbers (om3Now). The lesson models each way its banks ask in the bank's
+  // own words with the answer next: how many are there now, or in all, which picture shows a story, which story matches a picture, which
+  // picture shows them now, and yes or no about how many there are now, asked both ways. No sign is shown or said (no plus and no equals),
+  // since pre-K 4 says it in words: and, one more, and in all. V.A.9's objects are the child's own: the turn has the child put big blocks
+  // on a table with a grown-up and count them all. It agrees with pre-K 3's One more and one fewer (adding one makes more) and Put together,
+  // take apart (two small groups make one bigger group), and with kindergarten's Joining and taking away (count them all together), and
+  // takes none of their lines. Jabari, a new name read against every early-years name by its letters and its sound, watches the ducks with
+  // his grandpa right beside him in its painting, P255, on its first line, the two of them on the path, back from the water. It builds on
+  // Ways to make a number, which puts two groups together and counts them all (Mikey's answer to Q84). Line 13, the turn, shows no
+  // picture; every other line shows the ducks or the birds it names, drawn by OM3Sum in src/ui.jsx.
+  {
+    id: 'adding-to-5',
+    skill: 'Counting',
+    order: 46,
+    requires: ['ways-to-make'],
+    requiresWhy: 'Adding to counts the ones there at first and the ones that come, all of them together, up to five, so it builds on Ways to make a number, which puts two groups together and counts them all.',
+    title: 'Adding to',
+    tagline: 'More come, so there are more',
+    lesson: {
+      paragraphs: ['Two ducks swim in the pond, and then one more duck comes swimming over to join them. Now there are three ducks! Count them all, one, two, three. Two and one more make three, since we counted every one of them.',
+        'A picture can show a story. The ducks there at first are in the pond, and the duck that comes is beside it. The arrow points to the pond, so we know it is coming.',
+        'When more come, there are more. Adding to makes more. To find how many there are now, or in all, count them all, the ones there at first and the ones that came.',
+        'Try it with a grown-up. Put two big blocks on the table, then put one more beside them, and count them all.'],
+      keyIdea: 'When more come, count them all to find how many there are now. Adding to makes more.',
+      example: { kind: 'sum', show: 'duck2.in1', caption: 'Two ducks and one more duck make three ducks.' },
+      // P255 paints Jabari and his grandpa on the path, well back from the pond, watching two ducks swim, on the line that names them, the
+      // first (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the two ducks in the pond shows.
+      pictures: [{ serial: 'P255', alt: 'A small boy with dark brown hair in a little high-top and deep brown skin in a tangerine-orange rain jacket, standing on a park path well back from a pond and pointing at two ducks swimming in it, his grandpa standing right beside him and holding his other hand, a man with short silver hair and round glasses and light tan skin in a maroon sweater vest, both smiling', step: 0 }],
+      script: [
+        { say: 'Jabari and his grandpa watch the ducks at the pond, from the path. Grandpa stays right beside him.', show: { kind: 'sum', show: 'duck2' } },
+        { say: 'Look, two ducks are swimming in the pond together, one, two.', show: { kind: 'sum', show: 'duck2' } },
+        // The arrow, the one way every picture shows which way they go.
+        { say: 'Here comes one more duck! The arrow shows which way it goes, to the pond.', show: { kind: 'sum', show: 'duck2.in1' } },
+        { say: 'Two and one more make three. Count them all, the ducks in the pond and the duck that comes, one, two, three. Now there are three ducks!', show: { kind: 'sum', show: 'duck2.in1' } },
+        { say: 'A picture can show a story. The ducks there at first are in the pond, and the duck that comes is beside it, with the arrow.', show: { kind: 'sum', show: 'duck2.in1' } },
+        // The now kind, in its bank's own words with its answer next.
+        { say: 'Three birds sit on the branch, and then two more birds come flying in. How many birds are there now? Five! Count them all, one, two, three, four, five.', show: { kind: 'sum', show: 'bird3.in2' } },
+        { say: 'When more come, there are more. Adding to makes more. Five birds on the branch are more than three birds.', show: { kind: 'sum', show: 'bird5' } },
+        // The now kind's other way, in all.
+        { say: 'One duck swims in the pond. Three more ducks come. How many ducks are there in all? Four! In all means all of them together, one, two, three, four.', show: { kind: 'sum', show: 'duck1.in3' } },
+        // The which kind, and the picture beside it with the parts swapped.
+        { say: 'Which picture shows two ducks and one more duck? The picture of two ducks and one more coming! In the other picture, one duck swims in the pond, and two more come.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck2.in1' }, b: { kind: 'sum', show: 'duck1.in2' } } },
+        // The story kind.
+        { say: 'Which story matches this picture? Two birds sit on the branch, and two more birds come! Two and two more make four.', show: { kind: 'sum', show: 'bird2.in2' } },
+        // The make kind: a story heard, and the picture of them now among the pictures of how many were there at first.
+        { say: 'Listen. One duck swims in the pond, and three more ducks come. Which picture shows the ducks now? The picture of four ducks! The picture of one duck only shows the duck that was there at first.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck4' }, b: { kind: 'sum', show: 'duck1' } } },
+        // The yes or no kind, both ways.
+        { say: 'Three ducks swim in the pond, and one more duck comes along. Are there four ducks now? Yes! Is three and one more five? No, three and one more make four, not five.', show: { kind: 'sum', show: 'duck3.in1' } },
+        { say: 'Now you try. With a grown-up, put two big blocks on the table, and then one more. Count them all to find how many there are now!', show: null },
+        { say: 'When more birds come to the branch, count them all to find how many there are now. Adding to makes more.', show: { kind: 'sum', show: 'bird3.in2' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.9 (uses objects or pictorial models to represent real-world addition problems up to 5.), in part, since the lesson represents real-world addition problems up to five, ducks that swim in a pond and birds that sit on a branch, some there at first and then more that come, each in a pictorial model, the ones there at first in their place and the ones that come beside it, past an arrow that points into the place, and asks the child how many there are now or in all, which picture shows a story, which story matches a picture, which picture shows how many there are now, and yes or no about how many there are now, every story within five in all and counted all together, with words in place of signs (and, one more, in all), and a turn of the child\'s own to put two big blocks and one more on a table with a grown-up and count them all, while the child\'s own use of objects or of a drawing to represent an addition problem, making the model with the child\'s own hands, is the child\'s own, which the app cannot see or hear (EARMARKS E13), and Head Start ELOF Goal P-MATH 6 (understands addition as adding to and understands subtraction as taking away from), whose 48 to 60 month progression reads "Solves addition problems by joining objects together and subtraction problems by separating, using manipulatives and fingers to represent objects.", in part, since the lesson solves addition problems by joining, the ones that come counted together with the ones there at first, in pictures, while subtraction by separating is taught in Taking away, and the child\'s own use of manipulatives and fingers to represent the objects is the child\'s own, which the app cannot see or hear (EARMARKS E13).'],
+    generators: ['p4-add-now', 'p4-add-which', 'p4-add-yesno', 'p4-add-story', 'p4-add-make'],
+  },
+  // Taking away (pass OM, engineer E3, PK4 V.A.10 in part with Head Start's P-MATH 6 in part; the lead's design, engineer E3's words). In
+  // plain terms: a real-world story of taking away, some birds or ducks there at first and then some go away, is shown in a picture, the
+  // ones left still in their place (the branch, the pond) and the ones that go away beside it, past an arrow that points away from the
+  // place, the same picture as Adding to's with the arrow the other way; we count only the ones that are left, and taking away makes
+  // fewer. Every story starts from a set of two to five, four of its ten stories from five, and leaves at least one, every count worked
+  // out from the story's own numbers (om3Left). The lesson models each way its banks ask in the bank's own words with the answer next: how
+  // many are left, or what a number take away another leaves, which picture shows a story, of some going away or of more coming, the arrow
+  // its only difference, which story matches a picture, which picture shows the ones left, and yes or no about how many are left, asked both
+  // ways. No sign is shown or said (no minus and no equals), since pre-K 4 says it in words: take away and left. V.A.10's objects are the
+  // child's own: the turn has the child take two big blocks away from five with a grown-up and count the ones left. It agrees with pre-K
+  // 3's One more and one fewer (taking one away makes fewer) and kindergarten's Joining and taking away (count only what is left), and takes
+  // none of their lines. Kinsley, a new name read against every early-years name by its letters and its sound, watches the birds in the
+  // schoolyard with her teacher right beside her in its painting, P256, on its first line. It builds on Adding to, which teaches the
+  // pictures and their arrow and the words more and in all, so taking away is read as the other way. Line 14, the turn, shows no picture;
+  // every other line shows the birds or the ducks it names, drawn by OM3Sum in src/ui.jsx.
+  {
+    id: 'taking-from-5',
+    skill: 'Counting',
+    order: 47,
+    requires: ['adding-to-5'],
+    requiresWhy: 'Taking away reads the same pictures as Adding to, with the arrow pointing away, and counts the ones left, so it builds on Adding to, which teaches the pictures, their arrow, and counting them all when more come.',
+    title: 'Taking away',
+    tagline: 'Some go away, so there are fewer',
+    lesson: {
+      paragraphs: ['Four birds sit on the branch, and then one bird flies away. Now three birds are left. Count the birds still on the branch, one, two, three, and you find that four take away one leaves three.',
+        'In a picture, the birds that are left are on the branch, and the bird that flies away is beside it. The arrow points away from the branch, so we know it is going away. When the arrow points to the branch, more are coming.',
+        'When some go away, there are fewer. Taking away makes fewer. To find how many are left, count only the ones that are still there.',
+        'Try it with a grown-up. Put five big blocks on the table, take two away, and count the blocks that are left.'],
+      keyIdea: 'When some go away, count only the ones that are left. Taking away makes fewer.',
+      example: { kind: 'sum', show: 'bird4.out1', caption: 'Four birds, and one flies away. Three birds are left.' },
+      // P256 paints Kinsley and her teacher in the schoolyard, under a tree whose low branch holds four birds in a row, on the line that
+      // names them, the first (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the four birds shows.
+      pictures: [{ serial: 'P256', alt: 'A small girl with strawberry-blond hair in two little knots and fair skin with freckles in a lavender hoodie, standing in a schoolyard and pointing up at four birds sitting in a row on a low branch of a tree, her teacher standing right beside her, a woman with black hair in a sleek low knot and medium brown skin in an olive-green cardigan, both smiling', step: 0 }],
+      script: [
+        { say: 'Kinsley and her teacher look up at the birds on the branch of a tree in the schoolyard.', show: { kind: 'sum', show: 'bird4' } },
+        { say: 'Count the four birds that sit on the branch, one, two, three, four.', show: { kind: 'sum', show: 'bird4' } },
+        // The arrow, pointing away this time.
+        { say: 'One bird flies away! The arrow points away from the branch, so we know the bird is going away.', show: { kind: 'sum', show: 'bird4.out1' } },
+        { say: 'Four take away one leaves three. Count the birds still on the branch, one, two, three. Three birds are left!', show: { kind: 'sum', show: 'bird4.out1' } },
+        { say: 'When some go away, there are fewer. Taking away makes fewer. Three birds on the branch are fewer than four birds.', show: { kind: 'sum', show: 'bird3' } },
+        // The left kind, in its bank's own words with its answer next, from a set of five.
+        { say: 'Five ducks swim in the pond, and then two ducks go away. How many ducks are left? Three! Count the ducks still in the pond, one, two, three.', show: { kind: 'sum', show: 'duck5.out2' } },
+        // The left kind's other way, take away.
+        { say: 'Three birds sit on the branch. Two birds fly away. Three take away two leaves how many? One! One bird is still on the branch.', show: { kind: 'sum', show: 'bird3.out2' } },
+        // The arrow both ways: the same ducks, three in the pond and two beside it.
+        { say: 'Look at the arrows. In one picture, two more ducks are coming to the pond, so its arrow points to the pond, and in the other, two ducks are going away, so its arrow points away.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck3.in2' }, b: { kind: 'sum', show: 'duck5.out2' } } },
+        // The which kind, both ways.
+        { say: 'Which picture shows five ducks, and two go away? The picture of three ducks and two going away! Its arrow points away from the pond, so those two ducks are leaving it.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck3.in2' }, b: { kind: 'sum', show: 'duck5.out2' } } },
+        { say: 'Which picture shows three ducks, and two more ducks come? The picture of three ducks and two more coming! Its arrow points to the pond.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck5.out2' }, b: { kind: 'sum', show: 'duck3.in2' } } },
+        // The story kind.
+        { say: 'Which story matches this picture? Three birds sit on the branch, and one bird flies away! Three take away one leaves two.', show: { kind: 'sum', show: 'bird3.out1' } },
+        // The make kind: a story heard, and the picture of the ones left among the picture of how many were there at first.
+        { say: 'Listen. Four ducks swim in the pond, and three ducks go away. Which picture shows the ducks that are left? The picture of one duck! The picture of four ducks shows all the ducks that were there at first.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck1' }, b: { kind: 'sum', show: 'duck4' } } },
+        // The yes or no kind, both ways, from a set of five.
+        { say: 'Five birds sit on the branch, and then one bird flies away. Are four birds left? Yes! Is five take away one three? No, five take away one leaves four, not three.', show: { kind: 'sum', show: 'bird5.out1' } },
+        { say: 'Now you try. With a grown-up, put five big blocks on the table, and take two away. Count the blocks that are left!', show: null },
+        { say: 'When some birds fly away from the branch, count only the ones that are left. Taking away makes fewer.', show: { kind: 'sum', show: 'bird4.out1' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.10 (uses objects or pictorial models to represent real-world subtraction problems from a set of 5.), in part, since the lesson represents real-world subtraction problems from a set of five or fewer, birds that sit on a branch and ducks that swim in a pond, some there at first and then some that go away, each in a pictorial model, the ones left in their place and the ones that go away beside it, past an arrow that points away from the place, and asks the child how many are left, what a number take away another leaves, which picture shows a story, the arrow the only difference between some going away and more coming, which story matches a picture, which picture shows the ones left, and yes or no about how many are left, every story starting from two to five and four of its ten from five, with words in place of signs (take away, left), and a turn of the child\'s own to take two big blocks away from five on a table with a grown-up and count the ones left, while the child\'s own use of objects or of a drawing to represent a subtraction problem, making the model with the child\'s own hands, is the child\'s own, which the app cannot see or hear (EARMARKS E13), and Head Start ELOF Goal P-MATH 6 (understands addition as adding to and understands subtraction as taking away from), whose 48 to 60 month progression reads "Solves addition problems by joining objects together and subtraction problems by separating, using manipulatives and fingers to represent objects.", in part, since the lesson solves subtraction problems by separating, the ones that go away set apart from the ones left, in pictures, while addition by joining is taught in Adding to, and the child\'s own use of manipulatives and fingers to represent the objects is the child\'s own, which the app cannot see or hear (EARMARKS E13).'],
+    generators: ['p4-take-left', 'p4-take-which', 'p4-take-yesno', 'p4-take-story', 'p4-take-make'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -41200,8 +41321,8 @@ Object.assign(GENERATORS, {
 // group apart and it makes two small groups (decomposing); and the same number can be made in different ways (six is five and one, four
 // and two, or three and three). Every part has at least one dot: a part of none is not taught (the lessons' choice, said in their
 // comments), so no question offers one, and no line says a number has only the ways it shows. Nothing here is a written sum: no plus or
-// minus sign, no numeral and no word problem (joining and taking away, V.A.9 and V.A.10, are One more and one fewer's at pre-K 3 and a
-// later lesson's at pre-K 4). Every count is said in words and drawn in dots, the first part green and the second yellow (PartsGroup in
+// minus sign, no numeral and no word problem (joining and taking away, V.A.9 and V.A.10, are One more and one fewer's at pre-K 3 and, since
+// pass OM, engineer E3, Adding to's and Taking away's at pre-K 4). Every count is said in words and drawn in dots, the first part green and the second yellow (PartsGroup in
 // ui.jsx), so a child can count the parts and the whole. The design follows Clements and Sarama's learning trajectory for composing
 // number (LearningTrajectories.org, 2021): at three to four a child knows a whole is bigger than its parts but may not count it exactly
 // (Inexact Part-Whole Recognizer), so pre-K 3 puts groups up to five together and takes them apart with every dot shown to count; at four
@@ -42860,6 +42981,159 @@ function om2Tells4(rng) { const rel = pick(rng, ['more', 'less', 'same']);
 Object.assign(GENERATORS, {
   'p3-graph-more': (rng) => om2More3(rng), 'p3-graph-count': (rng) => om2Count3(rng), 'p3-graph-yesno': (rng) => om2YesNo3(rng), 'p3-graph-put': (rng) => om2Put3(rng), 'p3-graph-make': (rng) => om2Make3(rng),
   'p4-graph-most': (rng) => om2Most4(rng), 'p4-graph-count': (rng) => om2Count4(rng), 'p4-graph-yesno': (rng) => om2YesNo4(rng), 'p4-graph-join': (rng) => om2Join4(rng), 'p4-graph-tells': (rng) => om2Tells4(rng),
+});
+// Adding to and Taking away (pass OM, engineer E3; PK4 V.A.9 and V.A.10 in part, the lead's design, engineer E3's words). In plain terms:
+// a story from the real world, ducks that swim in the pond or birds that sit on the branch, some there at first, and then more come (adding
+// to) or some go away (taking away). Every story is drawn by OM3Sum in src/ui.jsx from its own numbers (om3Parse): the ducks or birds there
+// at first in their place (the pond, the branch), and the ones that come or go beside it, past an arrow that points into the place when
+// more come and away from it when some go away, the one way every picture shows which way they go. Every total, part and answer is
+// worked out from the story's own numbers (om3Now, om3Left), never written by hand, and every story stays within five: at most five in
+// all when more come, and five or fewer at first when some go away, with at least one left. No sign (no plus, no minus, no equals) is
+// shown or said, since pre-K 4 says it in words: and, one more, take away, left and in all. Nothing to eat and nothing small enough to
+// choke on is drawn or named, and no child is at the water: the ducks are in the pond, and a child who watches them stands back with a
+// grown-up right beside.
+export const OM3_THINGS = {
+  duck: { one: 'duck', many: 'ducks', place: 'pond', on: 'in the pond', be: ['swims in the pond', 'swim in the pond'], go: ['goes away', 'go away'], going: 'going away' },
+  bird: { one: 'bird', many: 'birds', place: 'branch', on: 'on the branch', be: ['sits on the branch', 'sit on the branch'], go: ['flies away', 'fly away'], going: 'flying away' },
+};
+// The number words by value (OM3_NUM[3] is three), for the counts a sentence says.
+export const OM3_NUM = ['zero', 'one', 'two', 'three', 'four', 'five'];
+// A story picture's token read back to its numbers, or null: duck2.in1 is two ducks in the pond and one more coming; bird4.out1 is four
+// birds on the branch at first and one flying away, so three are left on it; duck3 is three ducks in the pond and nothing moving. first is
+// how many are there at first, move is in or out (or null), k how many come or go, there how many the picture draws in the place, and
+// all how many it draws in all. A story of more coming has at most five in all, and a story of some going away has two to five at first
+// and at least one left.
+export const om3Parse = (tok) => { const m = /^(duck|bird)([1-5])(?:\.(in|out)([1-4]))?$/.exec(String(tok == null ? '' : tok)); if (!m) return null;
+  const first = Number(m[2]); const move = m[3] || null; const k = move ? Number(m[4]) : 0;
+  if (move === 'in' && first + k > 5) return null; if (move === 'out' && k >= first) return null;
+  return { t: m[1], first, move, k, there: move === 'out' ? first - k : first, all: move === 'in' ? first + k : first }; };
+export const om3Tok = (t, first, move = null, k = 0) => (move ? [t + first, move + k].join('.') : t + first);
+// A story picture on a tile (sum:duck2.in1) read back to its numbers, or null.
+export const om3Of = (c) => { const m = /^sum:([a-z0-9.]+)$/.exec(String(c)); return m ? om3Parse(m[1]) : null; };
+const om3Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const om3Noun = (t, n) => (n === 1 ? OM3_THINGS[t].one : OM3_THINGS[t].many);
+const om3Count = (t, n) => `${OM3_NUM[n]} ${om3Noun(t, n)}`;
+// How many there are now when more come, and how many are left when some go away: the story's own numbers, worked out.
+export const om3Now = (first, k) => first + k;
+export const om3Left = (first, k) => first - k;
+// A story picture said as a screen reader and More Info say it: "the picture of two ducks and one more coming", "the picture of three
+// birds and one flying away", "the picture of three ducks".
+export const om3Said = (c) => { const s = om3Of(c); if (!s) return null; const T = OM3_THINGS[s.t];
+  if (!s.move) return `the picture of ${om3Count(s.t, s.there)}`;
+  return s.move === 'in' ? `the picture of ${om3Count(s.t, s.there)} and ${OM3_NUM[s.k]} more coming` : `the picture of ${om3Count(s.t, s.there)} and ${OM3_NUM[s.k]} ${T.going}`; };
+// The things a picture shows, for the scripts test's rule that a line names every picture it shows: the ducks and the pond, or the birds
+// and the branch.
+export const om3Nouns = (v) => { const s = v && v.kind === 'sum' ? om3Parse(v.show) : null; return s ? [s.t, OM3_THINGS[s.t].place] : []; };
+// A story's sentences: "Two ducks swim in the pond.", "One more duck comes.", "One bird flies away.", and the two said as one ("Two ducks
+// swim in the pond, and one more duck comes."), as a story a child hears among others.
+const om3At = (t, n) => `${om3Cap(om3Count(t, n))} ${OM3_THINGS[t].be[n === 1 ? 0 : 1]}`;
+const om3Comes = (t, k) => `${OM3_NUM[k]} more ${om3Noun(t, k)} ${k === 1 ? 'comes' : 'come'}`;
+const om3Goes = (t, k) => `${om3Count(t, k)} ${OM3_THINGS[t].go[k === 1 ? 0 : 1]}`;
+const om3Move = (t, move, k) => (move === 'in' ? om3Comes(t, k) : om3Goes(t, k));
+export const om3Story = (t, first, move, k) => `${om3At(t, first)}. ${om3Cap(om3Move(t, move, k))}.`;
+export const om3StoryOne = (t, first, move, k) => `${om3At(t, first)}, and ${om3Move(t, move, k)}.`;
+// The echo rule's key (aboutWords): the story's numbers and which way they go, across the lesson's kinds, so a round tells each story once
+// while it can and an explanation that counts a story never answers the next question.
+const om3Key = (first, move, k) => [`sum ${move} ${first} ${k}`];
+// Every story of more coming (first and k, at most five in all) and every story of some going away (two to five at first, at least one
+// left), ten of each.
+const OM3_INS = (() => { const out = []; for (let a = 1; a <= 4; a += 1) for (let k = 1; a + k <= 5; k += 1) out.push([a, k]); return out; })();
+const OM3_OUTS = (() => { const out = []; for (let a = 2; a <= 5; a += 1) for (let k = 1; k < a; k += 1) out.push([a, k]); return out; })();
+const om3Thing = (rng) => pick(rng, Object.keys(OM3_THINGS));
+// A count asked: the answer, the number there at first (the count a child who forgets the change gives), and one more number from one to
+// five, in counting order, so the answer stands first, second or third.
+const om3Numbers = (rng, n, first) => { const rest = [1, 2, 3, 4, 5].filter((v) => v !== n && v !== first); return [n, first, pick(rng, rest)].sort((p, q) => p - q).map(String); };
+// The counting a sentence says: "one, two, three".
+const om3Counting = (n) => OM3_NUM.slice(1, n + 1).join(', ');
+// A wrong count's reason, which never says the right count while two numbers are still open.
+const om3CountWhy = (t, m, n, first, move) => (m === first ? (move === 'in' ? `is how many ${om3Noun(t, 2)} were there at first, before more came.` : `is how many ${om3Noun(t, 2)} were there at first, before some went away.`)
+  : m < n ? `is too few ${om3Noun(t, 2)}.` : `is too many ${om3Noun(t, 2)}.`);
+// The stories near a story of more coming, for a picture or a story set beside it: the parts swapped, or one part one more or one fewer,
+// each still at most five in all.
+const om3NearIns = (a, k) => [[k, a], [a + 1, k], [a - 1, k], [a, k + 1], [a, k - 1]].filter(([x, y]) => x >= 1 && y >= 1 && x + y <= 5 && !(x === a && y === k));
+// The stories near a story of some going away: one more or one fewer at first, or going away, each with at least one left.
+const om3NearOuts = (a, k) => [[a + 1, k], [a - 1, k], [a, k + 1], [a, k - 1]].filter(([x, y]) => x <= 5 && y >= 1 && y < x && !(x === a && y === k));
+
+// How many ducks are there now? How many ducks are there in all? (Adding to) Two ducks swim in the pond, and one more duck comes, told and
+// drawn; the numbers offered are the answer, how many were there at first, and one more.
+function om3AddNow(rng) { const [a, k] = pick(rng, OM3_INS); const t = om3Thing(rng); const n = om3Now(a, k); const choices = om3Numbers(rng, n, a);
+  const prompt = pick(rng, [`How many ${om3Noun(t, 2)} are there now?`, `How many ${om3Noun(t, 2)} are there in all?`]);
+  return { type: 'choice', story: om3Story(t, a, 'in', k), prompt, choices, answer: String(n), aboutWords: om3Key(a, 'in', k),
+    explain: `${om3Cap(OM3_NUM[n])}. ${om3Cap(OM3_NUM[a])} and ${OM3_NUM[k]} more make ${OM3_NUM[n]}. Count them all, ${om3Counting(n)}.`, visual: { kind: 'sum', show: om3Tok(t, a, 'in', k) }, explainVisual: null,
+    whyNot: Object.fromEntries(choices.filter((c) => c !== String(n)).map((c) => [c, { name: om3Cap(OM3_NUM[Number(c)]), why: om3CountWhy(t, Number(c), n, a, 'in') }])), alsoRight: [] }; }
+// How many birds are left? (Taking away) Four birds sit on the branch, and one bird flies away, told and drawn; the numbers offered are
+// the answer, how many were there at first, and one more.
+function om3TakeLeft(rng) { const [a, k] = pick(rng, OM3_OUTS); const t = om3Thing(rng); const n = om3Left(a, k); const choices = om3Numbers(rng, n, a);
+  const prompt = pick(rng, [`How many ${om3Noun(t, 2)} are left?`, `${om3Cap(OM3_NUM[a])} take away ${OM3_NUM[k]} leaves how many?`]);
+  return { type: 'choice', story: om3Story(t, a, 'out', k), prompt, choices, answer: String(n), aboutWords: om3Key(a, 'out', k),
+    explain: `${om3Cap(OM3_NUM[n])}. ${om3Cap(OM3_NUM[a])} take away ${OM3_NUM[k]} leaves ${OM3_NUM[n]}. Count the ${om3Noun(t, 2)} still ${OM3_THINGS[t].on}, ${om3Counting(n)}.`, visual: { kind: 'sum', show: om3Tok(t, a, 'out', k) }, explainVisual: null,
+    whyNot: Object.fromEntries(choices.filter((c) => c !== String(n)).map((c) => [c, { name: om3Cap(OM3_NUM[Number(c)]), why: om3CountWhy(t, Number(c), n, a, 'out') }])), alsoRight: [] }; }
+// Which picture shows two ducks and one more duck? (Adding to) Two pictures, the story told and one near it (its parts swapped, or one part
+// one more or one fewer); the pair is chosen first and then which of the two is told, so each picture of a pair is the answer as often as
+// the other and the tiles alone tell nothing.
+function om3AddWhich(rng) { const t = om3Thing(rng); const [a0, k0] = pick(rng, OM3_INS); const [a1, k1] = pick(rng, om3NearIns(a0, k0));
+  const [[a, k], [fa, fk]] = rng() < 0.5 ? [[a0, k0], [a1, k1]] : [[a1, k1], [a0, k0]];
+  const ans = `sum:${om3Tok(t, a, 'in', k)}`; const off = `sum:${om3Tok(t, fa, 'in', fk)}`;
+  const why = fa !== a ? `has ${om3Count(t, fa)} at first, not ${OM3_NUM[a]}.` : `has ${OM3_NUM[fk]} more coming, not ${OM3_NUM[k]}.`;
+  return { type: 'choice', story: null, prompt: `Which picture shows ${om3Count(t, a)} and ${OM3_NUM[k]} more ${om3Noun(t, k)}?`, choices: shuffle(rng, [ans, off]), answer: ans, aboutWords: om3Key(a, 'in', k),
+    explain: `${om3Cap(om3Said(ans))}. ${om3Cap(om3Count(t, a))} ${OM3_THINGS[t].be[a === 1 ? 0 : 1]}, and ${om3Comes(t, k)}.`, visual: null, explainVisual: null,
+    whyNot: { [off]: { name: om3Cap(om3Said(off)), why } }, alsoRight: [] }; }
+// Which picture shows five birds, and two fly away? Which picture shows three birds, and two more come? (Taking away) Two pictures: half
+// the time the same birds drawn with the arrow either way (three on the branch and two flying away, or three on the branch and two more
+// coming), so only the arrow tells them apart, and half the time two stories of some going away near each other; the pair is chosen
+// first and then which one is told.
+function om3TakeWhich(rng) { const t = om3Thing(rng); const [a0, k0] = pick(rng, OM3_OUTS); let p; let q;
+  if (rng() < 0.5) { p = ['out', a0, k0]; q = ['in', a0 - k0, k0]; } else { const [a1, k1] = pick(rng, om3NearOuts(a0, k0)); p = ['out', a0, k0]; q = ['out', a1, k1]; }
+  const [told, other] = rng() < 0.5 ? [p, q] : [q, p]; const [mv, a, k] = told; const [mo, fa, fk] = other;
+  const ans = `sum:${om3Tok(t, a, mv, k)}`; const off = `sum:${om3Tok(t, fa, mo, fk)}`;
+  const prompt = mv === 'out' ? `Which picture shows ${om3Count(t, a)}, and ${OM3_NUM[k]} ${OM3_THINGS[t].go[k === 1 ? 0 : 1]}?` : `Which picture shows ${om3Count(t, a)}, and ${om3Comes(t, k)}?`;
+  const why = mo !== mv ? (mo === 'in' ? `shows ${OM3_NUM[fk]} more coming, not ${OM3_THINGS[t].going}.` : `shows ${OM3_NUM[fk]} ${OM3_THINGS[t].going}, not coming.`)
+    : fa !== a ? `has ${om3Count(t, fa)} in all, not ${OM3_NUM[a]}.` : `shows ${OM3_NUM[fk]} ${OM3_THINGS[t].going}, not ${OM3_NUM[k]}.`;
+  return { type: 'choice', story: null, prompt, choices: shuffle(rng, [ans, off]), answer: ans, aboutWords: om3Key(a, mv, k),
+    explain: [`${om3Cap(om3Said(ans))}.`, mv === 'out' ? `The arrow points away from the ${OM3_THINGS[t].place}, so ${k === 1 ? 'it is' : 'they are'} ${OM3_THINGS[t].going}.` : `The arrow points to the ${OM3_THINGS[t].place}, so more are coming.`].join(' '), visual: null, explainVisual: null,
+    whyNot: { [off]: { name: om3Cap(om3Said(off)), why } }, alsoRight: [] }; }
+// Are there four ducks now? Is three and one more four? (Adding to) Are three birds left? Is four take away one three? (Taking away) The
+// story told and drawn; each answered Yes half the time, a No asking how many were there at first or one more or one fewer than the
+// answer, within one to five.
+function om3YesNo(rng, move) { const [a, k] = pick(rng, move === 'in' ? OM3_INS : OM3_OUTS); const t = om3Thing(rng); const n = move === 'in' ? om3Now(a, k) : om3Left(a, k);
+  const yes = rng() < 0.5; const offs = [a, n - 1, n + 1].filter((v) => v >= 1 && v <= 5 && v !== n && (move === 'in' || v <= a)); const m = yes ? n : pick(rng, offs);
+  const T = om3Noun(t, 2); const words = rng() < 0.5; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+  const sum = move === 'in' ? `${OM3_NUM[a]} and ${OM3_NUM[k]} more` : `${OM3_NUM[a]} take away ${OM3_NUM[k]}`;
+  const prompt = words ? `Is ${sum} ${OM3_NUM[m]}?` : move === 'in' ? `Are there ${om3Count(t, m)} now?` : `${m === 1 ? 'Is' : 'Are'} ${om3Count(t, m)} left?`;
+  const made = move === 'in' ? `${om3Cap(sum)} make ${OM3_NUM[n]}.` : `${om3Cap(sum)} leaves ${OM3_NUM[n]}.`;
+  const explain = yes ? `Yes. ${made}` : `No. ${made.replace(/\.$/, '')}, not ${OM3_NUM[m]}.`;
+  const why = words ? (yes ? `would mean ${sum} is not ${OM3_NUM[m]}, but it is.` : `would mean ${sum} is ${OM3_NUM[m]}, but it is ${OM3_NUM[n]}.`)
+    : move === 'in' ? (yes ? `would mean there are not ${om3Count(t, m)} now, but there are.` : `would mean there are ${om3Count(t, m)} now, but there are ${OM3_NUM[n]}.`)
+      : (yes ? `would mean ${om3Count(t, m)} ${m === 1 ? 'is' : 'are'} not left, but ${m === 1 ? 'it is' : 'they are'}.` : `would mean ${om3Count(t, m)} ${m === 1 ? 'is' : 'are'} left, but ${OM3_NUM[n]} ${n === 1 ? 'is' : 'are'} left.`);
+  return { type: 'choice', story: om3Story(t, a, move, k), prompt, choices: yesNo(rng), answer, aboutWords: om3Key(a, move, k), explain, visual: { kind: 'sum', show: om3Tok(t, a, move, k) }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] }; }
+// Which story matches this picture? (both lessons) The picture drawn; three stories heard, not read (heardChoices): the picture's own and
+// two near it, at Adding to two stories of more coming, and at Taking away one with the arrow the other way (the same birds there and the
+// same number moving, but coming) and one of some going away near it.
+function om3StoryQ(rng, move) { const t = om3Thing(rng); const [a, k] = pick(rng, move === 'in' ? OM3_INS : OM3_OUTS);
+  const near = move === 'in' ? shuffle(rng, om3NearIns(a, k)).slice(0, 2).map(([x, y]) => ['in', x, y]) : [['in', a - k, k], ['out', ...pick(rng, om3NearOuts(a, k))]];
+  const S = ([mv, x, y]) => om3StoryOne(t, x, mv, y); const answer = S([move, a, k]);
+  const P = OM3_THINGS[t].place;
+  const whyOf = ([mv, x, y]) => (mv !== move ? `would need the arrow to point to the ${P}, with more coming, and it points away.`
+    : x !== a ? `would need ${om3Count(t, x)} at first, and the picture has another number.` : `would need ${OM3_NUM[y]} ${mv === 'in' ? 'more coming' : OM3_THINGS[t].going}, and the picture has another number.`);
+  return { type: 'choice', story: null, prompt: 'Which story matches this picture?', choices: shuffle(rng, [answer, ...near.map(S)]), answer, heardChoices: true, aboutWords: om3Key(a, move, k),
+    explain: [answer, move === 'in' ? `${om3Cap(OM3_NUM[a])} and ${OM3_NUM[k]} more make ${OM3_NUM[om3Now(a, k)]}.` : `${om3Cap(OM3_NUM[a])} take away ${OM3_NUM[k]} leaves ${OM3_NUM[om3Left(a, k)]}.`].join(' '), visual: { kind: 'sum', show: om3Tok(t, a, move, k) }, explainVisual: null,
+    whyNot: Object.fromEntries(near.map((s) => [S(s), { name: 'That story', why: whyOf(s) }])), alsoRight: [] }; }
+// Listen. Three birds sit on the branch. Two more birds come. Which picture shows the birds now? (Adding to) Listen. Five ducks swim in the
+// pond. Two ducks go away. Which picture shows the ducks that are left? (Taking away) Heard, with no picture above; the tiles are three
+// groups in their place with nothing moving: the answer, how many were there at first, and how many came or went (or, where that is the
+// answer's own number, another), in any order.
+function om3Make(rng, move) { const t = om3Thing(rng); const [a, k] = pick(rng, move === 'in' ? OM3_INS : OM3_OUTS); const n = move === 'in' ? om3Now(a, k) : om3Left(a, k);
+  const third = k !== n && k !== a ? k : pick(rng, [1, 2, 3, 4, 5].filter((v) => v !== n && v !== a)); const tile = (v) => `sum:${om3Tok(t, v)}`;
+  const T = om3Noun(t, 2); const ans = tile(n);
+  const whyOf = (v) => (v === a ? `shows the ${T} there at first, before ${move === 'in' ? 'more came' : 'some went away'}.` : v === k ? `shows only the ${T} that ${move === 'in' ? 'came' : 'went away'}.` : v < n ? `has too few ${T}.` : `has too many ${T}.`);
+  return { type: 'choice', story: `Listen. ${om3Story(t, a, move, k)}`, prompt: move === 'in' ? `Which picture shows the ${T} now?` : `Which picture shows the ${T} that are left?`,
+    choices: shuffle(rng, [ans, tile(a), tile(third)]), answer: ans, aboutWords: om3Key(a, move, k),
+    explain: [`${om3Cap(om3Said(ans))}.`, move === 'in' ? `${om3Cap(OM3_NUM[a])} and ${OM3_NUM[k]} more make ${OM3_NUM[n]}.` : `${om3Cap(OM3_NUM[a])} take away ${OM3_NUM[k]} leaves ${OM3_NUM[n]}.`].join(' '), visual: null, explainVisual: null,
+    whyNot: Object.fromEntries([a, third].map((v) => [tile(v), { name: om3Cap(om3Said(tile(v))), why: whyOf(v) }])), alsoRight: [] }; }
+Object.assign(GENERATORS, {
+  'p4-add-now': (rng) => om3AddNow(rng), 'p4-add-which': (rng) => om3AddWhich(rng), 'p4-add-yesno': (rng) => om3YesNo(rng, 'in'), 'p4-add-story': (rng) => om3StoryQ(rng, 'in'), 'p4-add-make': (rng) => om3Make(rng, 'in'),
+  'p4-take-left': (rng) => om3TakeLeft(rng), 'p4-take-which': (rng) => om3TakeWhich(rng), 'p4-take-yesno': (rng) => om3YesNo(rng, 'out'), 'p4-take-story': (rng) => om3StoryQ(rng, 'out'), 'p4-take-make': (rng) => om3Make(rng, 'out'),
 });
 // ---- Grade 6 world cultures, grade 7 Texas history and grade 9 world geography generators.
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
@@ -48694,6 +48968,9 @@ export function describeChoice(choice, q = null) {
   // A picture graph on a tile (pass OM, engineer E2: Our class graph and Reading a picture graph), said by its rows (om2Said): the graph
   // with three dog pictures and two cat pictures.
   const graphSaid = om2Said(raw); if (graphSaid) return graphSaid;
+  // A story picture on a tile (pass OM, engineer E3: Adding to and Taking away), said by what it draws (om3Said): the picture of two ducks
+  // and one more coming.
+  const sumSaid = om3Said(raw); if (sumSaid) return sumSaid;
   const m = /^dots:(\d+)$/.exec(raw);
   if (m) return `the group with ${m[1]}`;
   // A group of two parts (pass OE, engineer E4), named by both parts' counts and colors, as its picture draws them.

@@ -40,7 +40,8 @@ const KINDS = ['icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid',
   'fill', 'hold',   // since pass OJ (engineer E1): a container full, empty, not full yet or spilling over, on an answer tile
   'weigh', 'scale',   // since pass OK (engineer E1): a thing to lift, or a balance tipped one way or level, on an answer tile
   'day',   // since pass OM (engineer E1): a thing in a day, or the sky in the morning or the afternoon, on an answer tile
-  'graph'];   // since pass OM (engineer E2): a picture graph, two or three rows of animals in squares, on an answer tile
+  'graph',   // since pass OM (engineer E2): a picture graph, two or three rows of animals in squares, on an answer tile
+  'sum'];   // since pass OM (engineer E3): a story picture, ducks in a pond or birds on a branch and the ones that come or go, on an answer tile
 const BAR = 0.95;
 // Each theme's resting, right and wrong tiles, read from the page itself (round one's screen read: typed into the test, a changed greenSoft
 // or claySoft would have been measured against the old color and passed): a resting tile's background, then a wrong tap and Check answer,

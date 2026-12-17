@@ -118,6 +118,10 @@ const PICTURE_NAMES = {
   // the dog, the pig, the fish, the bird). What the line says of each row's count and length, and that the graph shows it, the rules test's
   // truth judge reads (om2tLesson).
   graph: { every: true, unnamed: (h, said) => L.om2Nouns(h).filter((t) => !new RegExp(`\\b${t}\\b`, 'i').test(said)).map((t) => `the ${t}`) },
+  // Pass OM (engineer E3): a story picture (Adding to and Taking away), named by its things and their place (om3Nouns: the ducks and the
+  // pond, the birds and the branch), duck or ducks, bird or birds. What the line says of how many are there, come, go or are left, and that
+  // the picture shows it, the rules test's truth judge reads (om3tLesson).
+  sum: { every: true, unnamed: (h, said) => L.om3Nouns(h).filter((t) => !new RegExp(`\\b${t}s?\\b`, 'i').test(said)).map((t) => `the ${t}`) },
 };
 // Every other kind a lesson line shows, with its reason: none is a drawn thing a word names. A pair and a row are on neither list, since
 // they only hold other pictures, which the judge walks into.

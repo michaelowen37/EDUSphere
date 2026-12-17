@@ -13157,6 +13157,10 @@ export const COLOR_PAGES = {
   // Neither page states a count, and nothing carries a letter or a numeral.
   'our-class-graph': ['D372', 'A big sheet of paper on an easel in a classroom, a picture graph with a row of dog pictures and a shorter row of pig pictures, each picture in its own square, every square one size, both rows starting at the left side'],
   'reading-a-picture-graph': ['D373', 'A picture graph on a classroom wall with a row of dog pictures, a row of pig pictures and a row of bird pictures, each picture in its own square, every square one size, every row starting at the left side, and a small round rug on the floor in front of it'],
+  // Pass OM (engineer E3), the two lessons on adding to and taking away: pre-K 4's pond, three ducks and one more swimming over, and its
+  // schoolyard tree, three birds on a low branch and one flying away, the joining and the leaving each lesson tells, with nothing to eat.
+  'adding-to-5': ['D374', 'A pond in a park with three ducks swimming in it and one more duck swimming over to join them, cattail reeds at one side of the pond and a bench on the grass nearby'],
+  'taking-from-5': ['D375', 'A big tree in a schoolyard with three birds sitting on its low branch and one bird flying away from it, a bird house hanging from another branch and a fence behind'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

@@ -2349,7 +2349,7 @@ const ponder = () => page.evaluate(() => {
     if (k === 0) { const wrong = (await page.locator('button[data-choice]').evaluateAll((bs) => bs.map((b) => b.getAttribute('data-choice')))).find((b) => b !== q.answer);
       await page.locator(`button[data-choice="${wrong}"]`).first().click({ force: true }); await page.waitForTimeout(300); await tapIf('Check answer'); await page.waitForTimeout(600); await tapIf('Try again'); await page.waitForTimeout(400); }
     await page.locator(`button[data-choice="${q.answer}"]`).first().click({ force: true }); await page.waitForTimeout(300); await tapIf('Check answer'); await page.waitForTimeout(900);
-    await tapIf('Next');
+    if (!(await tapIf('Next question'))) await tapIf('Next');
   }
   const last = asked[4]; const key = (x) => `${x.genId}|${x.prompt}|${x.answer}`;
   ok('Which holds more? asks the kind missed first again in its last place, a question the round had not asked (pass OL, Q157)',

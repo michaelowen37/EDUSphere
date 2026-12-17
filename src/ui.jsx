@@ -14553,7 +14553,7 @@ function EduSphereScreens() {
       // last place; it hands the attempt back unchanged in every other lesson and round.
       const nextResults = [...coreResults, result];
       setCoreResults(nextResults);
-      const again = reaskSlot(attempt, nextResults);
+      const again = reaskSlot(attempt, nextResults, qIndex);
       if (again !== attempt) setAttempt(again);
     }
     setWasCorrect(correct); setChecked(true); setWrongWay(false);

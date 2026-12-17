@@ -71873,27 +71873,33 @@ function isMasteredAttempt(event) {
         return event.meets === true;
     if (event.type !== 'attempt_completed')
         return false;
+    return event.coreCorrect >= passMark(event) && !kindMissedWhole(event);
+}
+function passMark(event) {
     const rules = moduleRules(event.moduleId);
-    const need = event.coreTotal && event.coreTotal !== rules.questions ? Math.ceil(rules.toMaster * event.coreTotal / rules.questions) : rules.toMaster;
-    return event.coreCorrect >= need && !kindMissedWhole(event);
+    return event.coreTotal && event.coreTotal !== rules.questions ? Math.ceil(rules.toMaster * event.coreTotal / rules.questions) : rules.toMaster;
 }
 function kindsHeld(moduleId) { const mod = getModule(moduleId); return !!(mod && mod.kindsHeld); }
 function kindsMissedIn(results) {
     const right = new Set((results || []).filter((r) => r && r.correct).map((r) => r.genId));
     return [...new Set((results || []).filter((r) => r && r.genId && !right.has(r.genId)).map((r) => r.genId))];
 }
+const KINDS_HELD_FROM = '2026-12-17';
 function kindMissedWhole(event) {
-    return !!(event && event.type === 'attempt_completed' && kindsHeld(event.moduleId) && kindsMissedIn(event.core).length > 0);
+    return !!(event && event.type === 'attempt_completed' && kindsHeld(event.moduleId) && String(event.at || '') >= KINDS_HELD_FROM && kindsMissedIn(event.core).length > 0);
 }
 function kindsMissedLast(events, moduleId) {
     if (!kindsHeld(moduleId))
         return [];
     const resets = lessonResetTimes(activeEvents(events || []));
     const last = activeEvents(events || []).filter((e) => e && e.type === 'attempt_completed' && e.moduleId === moduleId && !e.quickCheck && !clearedByLessonReset(resets, moduleId, e.at)).pop();
-    return last ? kindsMissedIn(last.core) : [];
+    if (!last)
+        return [];
+    const asked = new Set((last.core || []).map((r) => r && r.genId));
+    return [...kindsMissedIn(last.core), ...getModule(moduleId).generators.filter((g) => !asked.has(g))];
 }
-function reaskSlot(attempt, coreResults) {
-    if (!attempt || !attempt.spares || attempt.reasked || !Array.isArray(attempt.core) || (coreResults || []).length !== attempt.core.length - 1)
+function reaskSlot(attempt, coreResults, answeredAt) {
+    if (!attempt || !attempt.spares || attempt.reasked || !Array.isArray(attempt.core) || answeredAt !== attempt.core.length - 2)
         return attempt;
     const kind = kindsMissedIn(coreResults).find((g) => attempt.spares[g]);
     if (!kind)
@@ -73856,8 +73862,8 @@ function moduleStory(learnerName, events, moduleId, now = new Date().toISOString
         const were = a.coreCorrect === 1 ? 'was' : 'were';
         if (passed)
             parts.push(`On ${which}, ${a.coreCorrect} out of ${a.coreTotal} ${were} answered correctly, which is a pass.`);
-        else if (kindMissedWhole(a))
-            parts.push(`On ${which}, ${a.coreCorrect} out of ${a.coreTotal} ${were} answered correctly, but every question of one kind was missed, so it is not yet a pass, and the module stayed open for more practice.`);
+        else if (kindMissedWhole(a) && a.coreCorrect >= passMark(a))
+            parts.push(`On ${which}, ${a.coreCorrect} out of ${a.coreTotal} ${were} answered correctly, but one kind of question was never answered right, so it is not yet a pass, and the module stayed open for more practice.`);
         else
             parts.push(`On ${which}, ${a.coreCorrect} out of ${a.coreTotal} ${were} answered correctly, which is not yet a pass, so the module stayed open for more practice.`);
     });
@@ -73915,7 +73921,7 @@ function moduleStory(learnerName, events, moduleId, now = new Date().toISOString
         const enabled = enabledCourseIds(events);
         const status = new Map(moduleStatuses(progress, enabled).map((x) => [x.id, x.status]));
         const waiting = MODULES.filter((m) => enabled.includes(m.courseId) && status.get(m.id) === 'locked' && gatingPrerequisites(m.id, enabled).includes(moduleId));
-        const mark = `${rules.toMaster} out of ${rules.questions}`;
+        const mark = `${rules.toMaster} out of ${rules.questions}${kindsHeld(moduleId) ? ', with every kind of question answered right at least once,' : ''}`;
         parts.push(waiting.length === 1 ? `Until ${mark} is reached, the lesson ${lessonInSentence(waiting[0].id, moduleId, enabled)} stays locked, and every new practice round brings a fresh set of questions.`
             : waiting.length ? `Until ${mark} is reached, the ${waiting.length} modules that need this one stay locked, and every new practice round brings a fresh set of questions.`
                 : `A round of ${mark} passes this one, and every new practice round brings a fresh set of questions.`);
@@ -74429,7 +74435,7 @@ function buildReport(learnerName, events) {
         },
         modules,
         definitions: [
-            `Mastered: the star, earned with passes on two different days. A pass is one practice set with at least its pass mark (${CONFIG.MASTERY_MIN_CORRECT} or more of ${CONFIG.CORE_QUESTIONS_PER_ATTEMPT} through grade 5, 7 of 8 in grades 6 to 8, 8 of 10 from grade 9, and at least the same share of a longer or shorter set), or a piece of writing the educator marks as meeting the bar. A placement or a quick check counts a module as passed but gives it no pass day. A module the educator moved past can also earn its star with a fresh-try practice review of ${LIGHT_REVIEW_CLEAR} or more of ${LIGHT_REVIEW_QUESTIONS} right. A pass made before ${niceDate(MASTERY_V2_FROM)}, when passes on two days began, earned the star on its own.`,
+            `Mastered: the star, earned with passes on two different days. A pass is one practice set with at least its pass mark (${CONFIG.MASTERY_MIN_CORRECT} or more of ${CONFIG.CORE_QUESTIONS_PER_ATTEMPT} through grade 5, 7 of 8 in grades 6 to 8, 8 of 10 from grade 9, and at least the same share of a longer or shorter set), or a piece of writing the educator marks as meeting the bar. In Which holds more?, a trial since December 17, 2026, a set also needs every kind of question it asked answered right at least once. A placement or a quick check counts a module as passed but gives it no pass day. A module the educator moved past can also earn its star with a fresh-try practice review of ${LIGHT_REVIEW_CLEAR} or more of ${LIGHT_REVIEW_QUESTIONS} right. A pass made before ${niceDate(MASTERY_V2_FROM)}, when passes on two days began, earned the star on its own.`,
             'Accuracy: correct core answers divided by all core questions answered, across every attempt.',
             'Retention: review questions come from modules passed earlier. They never affect mastery; they measure whether learning stuck.',
             'Attempts: completed practice sets. Only events after the most recent reset are counted.',
@@ -91395,7 +91401,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-16 09:50 PM CST';
+const BUILD_STAMP = '2026-12-16 10:41 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -108340,7 +108346,7 @@ function EduSphereScreens() {
         else {
             const nextResults = [...coreResults, result];
             setCoreResults(nextResults);
-            const again = reaskSlot(attempt, nextResults);
+            const again = reaskSlot(attempt, nextResults, qIndex);
             if (again !== attempt)
                 setAttempt(again);
         }

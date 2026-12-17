@@ -64,7 +64,16 @@ passes every round; a child wrong on one whole kind passes none, where four righ
 passed every one; a child who slips once passes when the slip is in the first four places
 and does not when it is the last question, since a kind asked once and missed cannot be
 told from a kind not known. That last-place cost is the trial's price, and what the trial
-is meant to show before every pre-K lesson takes the rule.
+is meant to show before every pre-K lesson takes the rule. By pass OL's Fable read (3,000
+rounds each), a child who knows the lesson and slips 5, 10 or 20 percent of the time passes
+93.6, 85.6 or 66.3 percent of rounds, against 97.6, 92.1 or 74.4 by four of five alone. A
+child wrong on one kind who also slips elsewhere can still pass a first round now and then,
+when the re-ask takes the place that kind would have had (5.0 to 7.1 percent of first rounds
+by the same read, against 23.9 to 65.3 by four of five alone); the next round asks the
+missed kinds first and then the kinds the last round never asked (`kindsMissedLast`). The
+rule holds rounds from December 17, 2026 (`KINDS_HELD_FROM`): a round finished before it
+keeps the pass it earned. The educator's story says why a round at the mark was not a pass,
+and the report's definition of a pass names the trial lesson.
 
 ## What is open
 

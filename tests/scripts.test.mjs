@@ -109,6 +109,11 @@ const PICTURE_NAMES = {
   // word balance as well (ok1Nouns reads the things from the picture). What the line says of each one's weight, and that the balance tips
   // that way, the rules test's truth judge reads (ok1tLesson).
   weigh: { every: true, unnamed: (h, said) => [...L.ok1Nouns(h).filter((n) => !new RegExp(`\\b${n}\\b`).test(said)).map((n) => `the ${n}`), ...((Array.isArray(h.on) || Array.isArray(h.scales)) && !/\bbalance\b/.test(said) ? ['the balance'] : [])] },
+  // Pass OM (engineer E1): things of a day or skies side by side (Now, next and later, and Morning and afternoon), named by every one it
+  // shows: waking up by wake, wakes or waking up, bedtime by bed or bedtime, each other thing by its own word (breakfast, blocks, lunch,
+  // rest, park, supper), and a sky by morning or afternoon (om1Heard). What the line says of each one's place in the day, and that the
+  // picture shows it, the rules test's truth judge reads (om1tLesson).
+  day: { every: true, unnamed: (h, said) => L.om1Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.om1Heard(t)})\\b`, 'i').test(said)).map((t) => L.om1Name(t)) },
 };
 // Every other kind a lesson line shows, with its reason: none is a drawn thing a word names. A pair and a row are on neither list, since
 // they only hold other pictures, which the judge walks into.

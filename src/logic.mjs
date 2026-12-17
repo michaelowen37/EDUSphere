@@ -4487,7 +4487,7 @@ export function dotsTooClose(points, gap = DOT_GAP) {
 }
 // A pre-K screen is grouped by the skill being practised rather than by subject: a three-year-old
 // knows what colors are, not what mathematics is. Every other grade groups by subject as before.
-export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
+export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
 // The experiments that belong under a lesson: those marked with its module id.
 export function experimentsForModule(moduleId) { return Object.values(EXPERIMENTS).flat().filter((e) => e.moduleId === moduleId); }
 // The play clock by age, the one place its numbers live: a coloring page or a game runs for playSecondsFor and then rests for
@@ -6631,6 +6631,63 @@ function PREK3_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.3 (explores the weights of objects through hands-on experiences using language including heavy or light with support.), in part, since the lesson teaches heavy, a thing that is hard to lift and pulls your arms down, and light, a thing that is easy to lift, with a big rock, a watermelon, a bag of books and a bucket of sand, which are heavy, and a feather, a leaf, a pillow and a beach ball, which are light, teaches that a big thing is not always heavy, shows a balance whose heavy side goes down and whose light side goes up, and asks the child which one is heavy, which one is light, which one is hard or easy to lift, yes or no about heavy and light, which one is heavy or light on a balance, and which one is heavy or light too, the voice and a grown-up near the support, with a turn of the child\'s own to lift a pillow and say light and to help a grown-up lift a bag of books and say heavy, while the child\'s own hands-on exploring of the weights of objects and the child\'s own use of the words heavy and light in talk are the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 36 to 48 month progression reads "With adult support, begins to understand that attributes can be compared, such as one child can be taller than another child.", since the lesson compares two things by their weight, the heavy one and the light one, by lifting and on a balance, the voice the adult support.'],
     generators: ['p3-heavy-which', 'p3-heavy-lift', 'p3-heavy-yesno', 'p3-heavy-scale', 'p3-heavy-too'],
+  },
+  // Now, next and later (pass OM, engineer E1, PK3 V.C.4 in part; the lead's design, engineer E1's words). In plain terms: now is what we
+  // are doing right now, next comes right after now, and later is after that, some time from now; a thing that came earlier is done
+  // already, so it is neither next nor later. The lesson tells one child's day in order, Gustavo's (OM1_DAY3: waking up, breakfast,
+  // playing with blocks, lunch, the park and bedtime), saying every step of it on a line, so every order a question asks about is said
+  // first, and says that every family's day is a little different, and that is okay, so no child's day is called wrong. It models each
+  // way its banks ask in the bank's own words with the answer next: what comes next, which comes later, whether a thing is now, next or
+  // later, yes or no about next and later, and what Gustavo does now, next or later when two things are told. V.C.4's "with support" is
+  // the voice and a grown-up near; the child's own use of the words about the child's own day is the child's own, which the app cannot
+  // hear, so the turn has the child tell a grown-up what the child is doing now and what comes next. No Head Start goal is cited: the
+  // preschool goals name no time within a day (P-MATH 8 measures the attributes of objects, and P-ATL 2's routines are the child's own to
+  // follow). Gustavo, a new name read against every early-years name by its letters and its sound, wakes up in its painting, P251, on its
+  // first line. It builds on no lesson, since it says every word its questions use in its own lines. Line 14, the turn, shows no picture;
+  // every other line shows things of the day it names, drawn by OM1Day in src/ui.jsx.
+  {
+    id: 'now-next-later',
+    skill: 'Time',
+    order: 40,
+    requiresWhy: 'Now, next and later is the first lesson about the order of a day, and it says every thing of the day and every word its questions use in its own lines, so it needs no lesson first.',
+    title: 'Now, next and later',
+    tagline: 'The order of a day',
+    lesson: {
+      paragraphs: ['Now is what we are doing right now. Next comes right after now. Later is after that, some time from now, maybe after lunch or at bedtime.',
+        'Gustavo\'s day goes in order. He wakes up, eats breakfast, plays with blocks, eats lunch, plays at the park, and then it is bedtime. Every family\'s day is a little different, and that is okay.',
+        'A thing that came earlier is done already. It is not next, and it is not later.',
+        'Try it with a grown-up. Say what you are doing now, and what you will do next.'],
+      keyIdea: 'Now is what we do right now. Next comes right after. Later is some time from now.',
+      example: { kind: 'day', show: ['breakfast', 'blocks', 'bed'], caption: 'Breakfast now, playing with blocks next, and bedtime later.' },
+      // P251 paints Gustavo sitting up in his bed and stretching as the sun comes up, on the line that says so, the first
+      // (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of waking up shows.
+      pictures: [{ serial: 'P251', alt: 'A small boy with black hair in a little pompadour and light brown skin in sky-blue pajamas, sitting up in his bed and stretching both arms up high with a sleepy smile, a sunflower-yellow blanket over his legs, morning sunlight coming in through the window beside him, the sun low over a green hill outside, the room holding nothing else', step: 0 }],
+      script: [
+        { say: 'Here is Gustavo\'s day. First, Gustavo wakes up in the morning, when the sun comes up.', show: { kind: 'day', show: ['wake'] } },
+        { say: 'Now Gustavo eats breakfast. Now means what we are doing right now, at this very moment. Gustavo eats breakfast now!', show: { kind: 'day', show: ['breakfast'] } },
+        { say: 'Next means it comes right after now. Right after breakfast, Gustavo plays with blocks, so playing with blocks comes next!', show: { kind: 'day', show: ['breakfast', 'blocks'] } },
+        // The rest of the day in order, so every order a question asks about is said.
+        { say: 'Right after blocks, Gustavo eats lunch, and next he plays at the park. Last of all comes bedtime, when the moon is out.', show: { kind: 'day', show: ['lunch', 'park', 'bed'] } },
+        { say: 'Later means after that, some time from now. Gustavo eats breakfast now, and bedtime comes later, a long time from now.', show: { kind: 'day', show: ['breakfast', 'bed'] } },
+        // The next kind, in its bank's own words with its answer next, and with a thing done already beside it.
+        { say: 'Now Gustavo eats lunch. What comes next? The park, which comes next, right after Gustavo eats his lunch!', show: { kind: 'day', show: ['lunch', 'park'] } },
+        { say: 'Now Gustavo plays at the park, and here are breakfast and bedtime. What comes next? Bedtime! Breakfast is done already, because it came earlier, so it is not next.', show: { kind: 'day', show: ['breakfast', 'bed'] } },
+        // The later kind.
+        { say: 'Now Gustavo plays with blocks, and here are waking up and bedtime. Which comes later? Bedtime comes later, some time from now. Waking up is done already, since it came earlier in the day.', show: { kind: 'day', show: ['wake', 'bed'] } },
+        // The now, next or later kind, each word an answer.
+        { say: 'Now Gustavo eats breakfast. Is playing with blocks now, next or later? It is next, because it comes right after breakfast!', show: { kind: 'day', show: ['breakfast', 'blocks'] } },
+        { say: 'Gustavo eats his lunch now, at the table with his friends. Is bedtime now, next or later? Later! And is lunch now, next or later? It is now, since Gustavo is eating his lunch right now.', show: { kind: 'day', show: ['lunch', 'bed'] } },
+        // The yes or no kind, next both ways.
+        { say: 'Gustavo wakes up now, as the sun comes up over the hill. Does breakfast come next? Yes! Does the park come next? No, the park comes later, after breakfast, blocks and lunch.', show: { kind: 'day', show: ['breakfast', 'park'] } },
+        // The told kind, now and next, and then now and later with the yes or no kind's later.
+        { say: 'Listen. Gustavo eats lunch now, and next he plays at the park. What does Gustavo do now? He eats his lunch, sitting at the table at school! What does Gustavo do next? He plays at the park.', show: { kind: 'day', show: ['lunch', 'park'] } },
+        { say: 'Listen. Gustavo eats breakfast now, and later he goes to bed. What does Gustavo do later? He goes to bed, a long time from now! Does bedtime come later? Yes, it comes some time from now.', show: { kind: 'day', show: ['breakfast', 'bed'] } },
+        { say: 'Now you try. Tell your grown-up what you are doing now, and what you will do next. Every family\'s day is a little different, and that is okay.', show: null },
+        { say: 'Now is what we do right now, like breakfast. Next comes right after, like playing with blocks. And later is after that, some time from now, like bedtime at night.', show: { kind: 'day', show: ['breakfast', 'blocks', 'bed'] } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.4 (recognizes the passage of time within a day using language including now, next, or later with support.), in part, since the lesson teaches now, what we are doing right now, next, what comes right after now, and later, what comes some time from now, with one child\'s day in order, waking up, breakfast, playing with blocks, lunch, the park and bedtime, says that a thing that came earlier is done already, and asks the child what comes next, which comes later, whether a thing of the day is now, next or later, yes or no about what comes next and what comes later, and which of two things told is now, next or later, the voice and a grown-up near the support, with a turn of the child\'s own to tell a grown-up what the child is doing now and what the child will do next, while the child\'s own use of the words now, next and later in talk about the child\'s own day is the child\'s own, which the app cannot hear (EARMARKS E12).'],
+    generators: ['p3-day-next', 'p3-day-later', 'p3-day-when', 'p3-day-yesno', 'p3-day-told'],
   },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
   // terms: counting by rote is saying the numbers in order from memory, starting with one, each number its own word (P-MATH 1's 36 to 48
@@ -10541,6 +10598,70 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.3 (recognizes and compares the weights of objects through hands-on experiences using language including heavy, light, more, or less.), in part, since the lesson teaches heavy, hard to lift, and light, easy to lift, and compares the weights of two objects on a pan balance, the heavier side going down and the lighter side going up, heavier meaning it weighs more and lighter meaning it weighs less, and level meaning they weigh the same, with a feather, a crayon, a big sponge, an empty box, a can of beans, a rock and a brick, red and blue blocks and cans, and a red and a blue present of one size, wrapped up, either one the heavier, teaches that a bigger thing is not always heavier, and asks the child which is heavier, which is lighter, which weighs more, which weighs less, yes or no about the same weight, heavier and lighter, asked about either thing, which one will go down or up on a balance, and which picture shows the balance when we know which is heavier, which is lighter or that they weigh the same, with a turn of the child\'s own to hold a crayon and a book with a grown-up right beside them, say which feels heavier, and put them on a balance if there is one, while the child\'s own hands-on comparing of the weights of objects and the child\'s own use of the words heavy, light, more and less in talk are the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 48 to 60 month progression reads "With some adult support, uses measurable attributes to make comparisons, such as identifies objects as the same/different and more/less.", since the lesson compares weights, heavier and lighter, more and less, and the same weight, on a balance, the voice the adult support, and Head Start ELOF Goal P-SCI 3 (compares and categorizes observable phenomena), whose 48 to 60 month progression reads "With increasing independence, sorts objects into groups based on more complex attributes, such as weight, sound, or texture. Uses measurement tools to assess the properties of and compare observable phenomena.", in part, since the lesson teaches a pan balance, a measurement tool that compares the weights of two objects, and asks the child to read one, two wrapped presents whose weights only the balance tells, while the child\'s own use of a balance with real objects is the child\'s own, which the app cannot see, and its first sentence is not this lesson\'s: Match the vehicles and its two sisters sort objects into groups by their parts and by where they go, and sorting objects by weight with increasing independence is the child\'s own.'],
     generators: ['p4-weigh-which', 'p4-weigh-more', 'p4-weigh-yesno', 'p4-weigh-down', 'p4-weigh-what'],
+  },
+  // Morning and afternoon (pass OM, engineer E1, PK4 V.C.4 in part; the lead's design, engineer E1's words). In plain terms: the morning
+  // is the start of the day, from waking up until lunch, and the afternoon comes after lunch and before supper; before means it comes
+  // earlier, and after means it comes later; now is what we are doing, next comes right after, and later is some time from now. In a
+  // picture, the sun in the morning is low on one side, just up over the hill, and in the afternoon it is on the other side of the sky,
+  // going down (OM1_SKIES, one sky color in all four skies, so only the sun's place tells them apart; line 7 says we never look right at
+  // the sun). The lesson tells one child's day in order, Valeria's (OM1_DAY4: waking up, breakfast, playing with blocks, lunch, rest time,
+  // the park, supper and bedtime), saying every step of it on a line, so every order a question asks about is said first, and says that
+  // every family's day is a little different, and that is okay. It models each way its banks ask in the bank's own words with the answer
+  // next: which one Valeria does in the morning or the afternoon, which picture shows the morning or the afternoon, what Valeria does
+  // before or after a thing of her day, yes or no about before, after, the morning and the afternoon, and what comes next or later. The
+  // child's own describing of the passing of time about the child's own day is the child's own, which the app cannot hear, so the turn
+  // has the child tell a grown-up one thing the child does in the morning and one in the afternoon. No Head Start goal is cited, as at
+  // pre-K 3 (Now, next and later's comment). Valeria, a new name read against every early-years name by its letters and its sound, plays
+  // at the park with her teacher right beside her in its painting, P252, on its fifth line. It builds on no lesson, since it says every
+  // word its questions use in its own lines. Line 16, the turn, shows no picture; every other line shows things of the day or skies it
+  // names, drawn by OM1Day in src/ui.jsx.
+  {
+    id: 'morning-and-afternoon',
+    skill: 'Time',
+    order: 44,
+    requiresWhy: 'Morning and afternoon is the first pre-K 4 lesson about the order of a day, and it says every thing of the day and every word its questions use in its own lines, so it needs no lesson first.',
+    title: 'Morning and afternoon',
+    tagline: 'Before lunch, and after',
+    lesson: {
+      paragraphs: ['The morning is the start of the day, from when we wake up until lunch. In the morning, the sun is low on one side of the sky, just up over the hill.',
+        'The afternoon comes after lunch and before supper. In the afternoon, the sun is on the other side of the sky, going down. We never look right at the sun, but a picture can show where it is.',
+        'Before means it comes earlier, and after means it comes later. Now is what we are doing right now, next comes right after, and later is some time from now.',
+        'Valeria\'s day goes in order: waking up, breakfast, playing with blocks, lunch, rest time, the park, supper and bedtime. Every family\'s day is a little different, and that is okay.',
+        'Try it with a grown-up. Tell one thing you do in the morning, and one thing you do in the afternoon.'],
+      keyIdea: 'Morning comes before lunch, and afternoon comes after lunch. Before means earlier, and after means later.',
+      example: { kind: 'day', show: ['morning1', 'afternoon1'], caption: 'In the morning, the sun is low, just up over the hill. In the afternoon, it is on the other side of the sky, going down.' },
+      // P252 paints Valeria coming down a slide at the park in the afternoon, her teacher standing right beside it, on the line that says
+      // so, the fifth (docs/ART-REQUESTS.md); the sun is painted on the right side of the sky, a little way down from its top, as line 7
+      // says the afternoon sun is, on the other side of the sky, going down. Until it is painted, the line's drawing of the park shows.
+      pictures: [{ serial: 'P252', alt: 'A small girl with dark brown hair in a side part, tucked behind her ears, and tan skin in a lavender t-shirt and blue jeans, coming down a low green slide at a park with her arms out and a big smile, her teacher standing right beside the slide with one hand out to her, a woman with white hair in a short bob and deep brown skin in a mustard-yellow cardigan, the afternoon sun on the right side of the sky, a little way down from its top, green grass and one tree, nothing on the ground', step: 4 }],
+      script: [
+        { say: 'This is Valeria\'s day. It starts in the morning, when Valeria wakes up and the sun comes up.', show: { kind: 'day', show: ['wake'] } },
+        { say: 'In the morning, Valeria wakes up, eats breakfast, and then plays with blocks. All of that comes before lunch.', show: { kind: 'day', show: ['wake', 'breakfast', 'blocks'] } },
+        { say: 'Lunch comes in the middle of the day. Before lunch is the morning, and after lunch, all the way until supper, is the afternoon.', show: { kind: 'day', show: ['lunch'] } },
+        { say: 'In the afternoon, after lunch, Valeria has rest time, lying down quietly on her mat.', show: { kind: 'day', show: ['rest'] } },
+        { say: 'Next, Valeria plays at the park, with her teacher right beside her, while the sun starts to go down.', show: { kind: 'day', show: ['park'] } },
+        { say: 'Then comes supper, and last of all, bedtime, when the moon is out. Every family\'s day is a little different, and that is okay.', show: { kind: 'day', show: ['supper', 'bed'] } },
+        // The skies: what the sun's place says, and that we never look right at the sun.
+        { say: 'We never look right at the sun, but a picture can show where it is. In the morning, the sun is low on one side, just up over the hill. In the afternoon, the sun is on the other side of the sky, going down.', show: { kind: 'day', show: ['morning1', 'afternoon1'] } },
+        // The sky kind, both ways, the two skies the other way round from the line before.
+        { say: 'Which picture shows the morning? The one with the sun low on one side, just up over the hill! Which picture shows the afternoon? The one with the sun on the other side of the sky, going down!', show: { kind: 'day', show: ['afternoon2', 'morning2'] } },
+        // The part kind, both ways.
+        { say: 'Which one does Valeria do in the morning? Breakfast! It is in the morning, before lunch. Which one does Valeria do in the afternoon? The park! It is in the afternoon, after lunch.', show: { kind: 'day', show: ['park', 'breakfast'] } },
+        // The before and after kind, both ways and about another thing of the day.
+        { say: 'Before means it comes earlier, and after means it comes later. What does Valeria do before lunch? She plays with blocks, in the morning! And what does Valeria do after lunch? She has rest time, lying down quietly on her mat.', show: { kind: 'day', show: ['blocks', 'rest'] } },
+        { say: 'And what does Valeria do after the park, when the sun is going down? She eats supper! Waking up comes before the park, not after.', show: { kind: 'day', show: ['supper', 'wake'] } },
+        // The yes or no kind, before and after, then the morning and the afternoon.
+        { say: 'Is breakfast before lunch? Yes! Breakfast comes before lunch, in the morning, when the sun is low. Is supper before lunch? No, supper comes after lunch, and after the park too.', show: { kind: 'day', show: ['breakfast', 'supper'] } },
+        { say: 'Does Valeria play at the park in the morning? No! She plays at the park in the afternoon, after lunch. Does Valeria eat breakfast in the morning? Yes, she eats breakfast in the morning, before lunch, when the sun is low.', show: { kind: 'day', show: ['park', 'breakfast'] } },
+        // The next and later kind.
+        { say: 'Now means what we are doing right now. Now Valeria has rest time, lying on her mat. What comes next? The park, which comes right after rest time, in the afternoon!', show: { kind: 'day', show: ['rest', 'park'] } },
+        { say: 'Now Valeria eats lunch. Which comes later? Bedtime! It comes later, some time from now, when the moon is out. Breakfast is done already, because it came earlier, in the morning.', show: { kind: 'day', show: ['breakfast', 'bed'] } },
+        { say: 'Now you try. Tell your grown-up one thing you do in the morning, and one thing you do in the afternoon.', show: null },
+        { say: 'Morning comes before lunch, and afternoon comes after lunch. Before means earlier, and after means later.', show: { kind: 'day', show: ['morning1', 'afternoon1'] } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.4 (describes concepts associated with the passing of time within a day using language including now, next, later, before, after, morning, or afternoon.), in part, since the lesson teaches the morning, from waking up until lunch, when the sun is low on one side, just up over the hill, and the afternoon, after lunch and before supper, when the sun is on the other side of the sky, going down, before as earlier and after as later, and now, next and later, with one child\'s day in order, waking up, breakfast, playing with blocks, lunch, rest time, the park, supper and bedtime, and asks the child which thing of the day is in the morning or the afternoon, which picture shows the morning or the afternoon, what comes before or after a thing of the day, yes or no about before, after, the morning and the afternoon, and what comes next or later, with a turn of the child\'s own to tell a grown-up one thing the child does in the morning and one in the afternoon, while the child\'s own describing of the passing of time in talk about the child\'s own day is the child\'s own, which the app cannot hear (EARMARKS E13).'],
+    generators: ['p4-day-part', 'p4-day-sky', 'p4-day-before', 'p4-day-yesno', 'p4-day-next'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -42250,6 +42371,145 @@ Object.assign(GENERATORS, {
   'p3-heavy-which': (rng) => ok1Which3(rng), 'p3-heavy-lift': (rng) => ok1Lift3(rng), 'p3-heavy-yesno': (rng) => ok1YesNo3(rng), 'p3-heavy-scale': (rng) => ok1Scale3(rng), 'p3-heavy-too': (rng) => ok1Too3(rng),
   'p4-weigh-which': (rng) => ok1Which4(rng, 'which'), 'p4-weigh-more': (rng) => ok1Which4(rng, 'more'), 'p4-weigh-yesno': (rng) => ok1YesNo4(rng), 'p4-weigh-down': (rng) => ok1Down4(rng), 'p4-weigh-what': (rng) => ok1What4(rng),
 });
+// Now, next and later (pre-K 3) and Morning and afternoon (pre-K 4) (pass OM, engineer E1; PK3 and PK4 V.C.4 in part, the lead's design,
+// engineer E1's words). In plain terms: a day goes in order, and each lesson tells one child's day, Gustavo's at pre-K 3 and Valeria's at
+// pre-K 4, never a claim that every family's day must go this way (a line of each says every family's day is a little different, and that
+// is okay). Now is what we are doing; next comes right after; later is after that, some time from now; a thing before now is done already;
+// before means it comes earlier, and after means it comes later; the morning is from waking up until lunch, and the afternoon is after
+// lunch, before supper. Every answer is worked out from the day's own list (OM1_DAY3, OM1_DAY4), never written by hand: next is the one
+// right after now, later two or more after now, done already any before now (om1When). No moment is a food on the AAP's choking list:
+// breakfast is a bowl, a spoon and a cup, lunch a lunch box, supper a plate, a spoon and a cup, and no food is named; there is no bath (not
+// every child has one every night) and no nap (rest time, lying down quietly), and the sun is a place in a picture, never something to look
+// right at (pre-K 4's line 7 says so).
+export const OM1_MOMENTS = {
+  wake: { name: 'waking up', does: 'wakes up', do: 'wake up', part: 'morning' },
+  breakfast: { name: 'breakfast', does: 'eats breakfast', do: 'eat breakfast', part: 'morning' },
+  blocks: { name: 'playing with blocks', does: 'plays with blocks', do: 'play with blocks', part: 'morning' },
+  lunch: { name: 'lunch', does: 'eats lunch', do: 'eat lunch', part: 'midday' },
+  rest: { name: 'rest time', does: 'has rest time', do: 'have rest time', part: 'afternoon' },
+  park: { name: 'the park', does: 'plays at the park', do: 'play at the park', part: 'afternoon' },
+  supper: { name: 'supper', does: 'eats supper', do: 'eat supper', part: 'evening' },
+  bed: { name: 'bedtime', does: 'goes to bed', do: 'go to bed', part: 'night' },
+};
+// Gustavo's day (pre-K 3, six things) and Valeria's (pre-K 4, eight: rest time after lunch and supper before bed as well), in order.
+export const OM1_DAY3 = ['wake', 'breakfast', 'blocks', 'lunch', 'park', 'bed'];
+export const OM1_DAY4 = ['wake', 'breakfast', 'blocks', 'lunch', 'rest', 'park', 'supper', 'bed'];
+// The skies of pre-K 4's picture kind: the sun low on one side, just up over the hill (the morning), or on the other side of the sky,
+// going down (the afternoon), two of each, the sun a little higher in the morning's second and a little lower in the afternoon's second,
+// one sky color in all four, so only the sun's place tells them apart.
+export const OM1_SKIES = { morning1: 'morning', morning2: 'morning', afternoon1: 'afternoon', afternoon2: 'afternoon' };
+// An own key of the two tables, never one an object has by its kind (Object.prototype.hasOwnProperty.call, as ok1Has).
+const om1Has = (t) => typeof t === 'string' && (Object.prototype.hasOwnProperty.call(OM1_MOMENTS, t) || Object.prototype.hasOwnProperty.call(OM1_SKIES, t));
+export const om1IsSky = (t) => om1Has(t) && Object.prototype.hasOwnProperty.call(OM1_SKIES, t);
+// A moment's name as a child hears it (breakfast, the park, rest time), and a sky's (the morning, the afternoon).
+export const om1Name = (t) => (!om1Has(t) ? t : om1IsSky(t) ? `the ${OM1_SKIES[t]}` : OM1_MOMENTS[t].name);
+const om1Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+// A tile read: day:lunch is the lunch drawing, day:morning1 a morning sky.
+export const om1Of = (c) => { const m = /^day:([a-z0-9]+)$/.exec(String(c)); return m && om1Has(m[1]) ? m[1] : null; };
+export const om1Said = (c) => { const t = om1Of(c); return t ? om1Name(t) : null; };
+// The words a lesson line may name a drawing by, for the scripts test's rule that a line names every picture it shows: waking up by
+// wake, wakes or waking up, bedtime by bed or bedtime, each other moment by its own word, and a sky by morning or afternoon.
+const OM1_HEARD = { wake: 'wak(?:e|es|ing) up', breakfast: 'breakfast', blocks: 'blocks', lunch: 'lunch', rest: 'rest', park: 'park', supper: 'supper', bed: 'bed(?:time)?' };
+export const om1Heard = (t) => (om1IsSky(t) ? OM1_SKIES[t] : OM1_HEARD[t] || null);
+export const om1Nouns = (v) => [...new Set((v && Array.isArray(v.show) ? v.show : []).filter(om1Has))];
+// Where a thing of a day is beside now: 'now', 'next' (right after), 'later' (two or more after) or 'done' (before now, done already).
+export const om1When = (day, now, t) => { const d = day.indexOf(t) - day.indexOf(now); return d === 0 ? 'now' : d === 1 ? 'next' : d >= 2 ? 'later' : 'done'; };
+const OM1_KID = { 3: { day: OM1_DAY3, who: 'Gustavo', he: 'he' }, 4: { day: OM1_DAY4, who: 'Valeria', he: 'she' } };
+const om1Does = (t) => OM1_MOMENTS[t].does;
+// The echo rule's keys (aboutWords): the order of two things of a day a question rests on, in either order (a round asks about each pair
+// once while it can), a thing's part of the day, or a pair of skies.
+const om1Keys = (...ts) => [`day ${[...ts].sort().join(' ')}`];
+// What comes next? (both ages) Now is told and drawn; the two tiles are the thing right after it and another thing of the day, done
+// already or later, either one first.
+function om1Next(rng, age) { const { day, who } = OM1_KID[age]; const i = Math.floor(rng() * (day.length - 1)); const now = day[i]; const ans = day[i + 1];
+  const other = pick(rng, day.filter((t, j) => j !== i && j !== i + 1)); const done = om1When(day, now, other) === 'done';
+  return { type: 'choice', story: `Now ${who} ${om1Does(now)}.`, prompt: 'What comes next?', choices: shuffle(rng, [`day:${ans}`, `day:${other}`]), answer: `day:${ans}`, aboutWords: om1Keys(now, ans),
+    explain: `${om1Cap(om1Name(ans))}. It comes next, right after ${om1Name(now)}.`, visual: { kind: 'day', show: [now] }, explainVisual: null,
+    whyNot: { [`day:${other}`]: { name: om1Cap(om1Name(other)), why: done ? 'is done already. It came earlier, so it is not next.' : `comes later, not right after ${om1Name(now)}.` } }, alsoRight: [] }; }
+// Which comes later? (both ages) Now is told and drawn, never the first thing or the last two; the tiles are one thing two or more after
+// it, later, and one done already, either one first.
+function om1Later(rng, age) { const { day, who } = OM1_KID[age]; const i = 1 + Math.floor(rng() * (day.length - 3)); const now = day[i];
+  const ans = pick(rng, day.slice(i + 2)); const other = pick(rng, day.slice(0, i));
+  return { type: 'choice', story: `Now ${who} ${om1Does(now)}.`, prompt: 'Which comes later?', choices: shuffle(rng, [`day:${ans}`, `day:${other}`]), answer: `day:${ans}`, aboutWords: om1Keys(now, ans),
+    explain: `${om1Cap(om1Name(ans))}. It comes later, some time from now.`, visual: { kind: 'day', show: [now] }, explainVisual: null,
+    whyNot: { [`day:${other}`]: { name: om1Cap(om1Name(other)), why: 'is done already. It came earlier, not later.' } }, alsoRight: [] }; }
+// Is bedtime now, next or later? (pre-K 3) Now is told and drawn, and the words are offered in the order of a day: now a third of the
+// time, next a third and later a third. Each reason says what its word would mean, never which word is right.
+function om1When3(rng) { const day = OM1_DAY3; const want = pick(rng, ['now', 'next', 'later']); const i = Math.floor(rng() * (day.length - (want === 'later' ? 2 : 1)));
+  const now = day[i]; const t = want === 'now' ? now : want === 'next' ? day[i + 1] : pick(rng, day.slice(i + 2)); const nx = day[i + 1]; const T = om1Name(t);
+  const answer = om1Cap(want);
+  const explain = want === 'now' ? `Now. Gustavo ${om1Does(now)} now.` : want === 'next' ? `Next. ${om1Cap(T)} comes right after ${om1Name(now)}.` : `Later. ${om1Cap(T)} comes some time from now.`;
+  const why = { Now: `would mean ${T} is happening now, but now Gustavo ${om1Does(now)}.`, Next: `would mean right after ${om1Name(now)}, and that is ${om1Name(nx)}.`, Later: `would mean some time from now, after ${om1Name(nx)}.` };
+  return { type: 'choice', story: `Now Gustavo ${om1Does(now)}.`, prompt: `Is ${T} now, next or later?`, choices: ['Now', 'Next', 'Later'], answer, aboutWords: om1Keys(now, t),
+    explain, visual: { kind: 'day', show: [now] }, explainVisual: null,
+    whyNot: Object.fromEntries(['Now', 'Next', 'Later'].filter((w) => w !== answer).map((w) => [w, { name: w, why: why[w] }])), alsoRight: [] }; }
+// Does the park come next? Does bedtime come later? (pre-K 3) Now is told and drawn; each way half the time, Yes half the time. A next
+// question's No is a thing later or done already, and a later question's No a thing done already, never the thing right after now, which
+// is later too in everyday talk.
+function om1YesNo3(rng) { const day = OM1_DAY3; const form = pick(rng, ['next', 'later']); const yes = rng() < 0.5; let i; let t;
+  if (form === 'next') { i = Math.floor(rng() * (day.length - 1)); t = yes ? day[i + 1] : pick(rng, day.filter((x, j) => j !== i && j !== i + 1)); }
+  else if (yes) { i = Math.floor(rng() * (day.length - 2)); t = pick(rng, day.slice(i + 2)); } else { i = 1 + Math.floor(rng() * (day.length - 1)); t = pick(rng, day.slice(0, i)); }
+  const now = day[i]; const T = om1Name(t); const is = om1When(day, now, t); const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+  const truth = is === 'next' ? `${om1Cap(T)} comes next, right after ${om1Name(now)}.` : is === 'later' ? (form === 'next' ? `${om1Cap(T)} comes later, not next.` : `${om1Cap(T)} comes later, some time from now.`) : `${om1Cap(T)} is done already. It came earlier.`;
+  const seen = is === 'next' ? `it comes right after ${om1Name(now)}` : is === 'later' ? (form === 'next' ? 'it comes later' : 'it comes some time from now') : 'it is done already';
+  const why = yes ? `would mean ${T} does not come ${form}, but ${seen}.` : `would mean ${T} comes ${form}, but ${seen}.`;
+  return { type: 'choice', story: `Now Gustavo ${om1Does(now)}.`, prompt: `Does ${T} come ${form}?`, choices: yesNo(rng), answer, aboutWords: om1Keys(now, t), explain: `${answer}. ${truth}`,
+    visual: { kind: 'day', show: [now] }, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] }; }
+// Gustavo eats lunch now, and next he plays at the park. What does Gustavo do next? (pre-K 3) Two things told, now and next or now and
+// later, and the child picks the one the question's word names; the tiles are the two told, either one first, now asked half the time.
+// Nothing is drawn above, since the words tell it.
+function om1Told3(rng) { const day = OM1_DAY3; const rel = pick(rng, ['next', 'later']); const i = Math.floor(rng() * (day.length - (rel === 'next' ? 1 : 2)));
+  const now = day[i]; const then = rel === 'next' ? day[i + 1] : pick(rng, day.slice(i + 2)); const askNow = rng() < 0.5; const ans = askNow ? now : then; const other = askNow ? then : now;
+  const told = rel === 'next' ? 'It comes next, right after ' + om1Name(now) + '.' : 'It comes later, some time from now.';
+  const explain = askNow ? `${om1Cap(om1Name(now))}. Gustavo ${om1Does(now)} now.` : `${om1Cap(om1Name(then))}. ${told}`;
+  return { type: 'choice', story: `Listen. Gustavo ${om1Does(now)} now, and ${rel} he ${om1Does(then)}.`, prompt: askNow ? 'What does Gustavo do now?' : `What does Gustavo do ${rel}?`,
+    choices: shuffle(rng, [`day:${now}`, `day:${then}`]), answer: `day:${ans}`, aboutWords: om1Keys(now, then), explain, visual: null, explainVisual: null,
+    whyNot: { [`day:${other}`]: { name: om1Cap(om1Name(other)), why: askNow ? `comes ${rel}, not now.` : `is now, not ${rel}.` } }, alsoRight: [] }; }
+// Pre-K 4. Which one does Valeria do in the morning? In the afternoon? A thing of her morning beside a thing of her afternoon, either one
+// first, each way half the time; nothing is drawn above.
+const OM1_PART4 = { morning: OM1_DAY4.filter((t) => OM1_MOMENTS[t].part === 'morning'), afternoon: OM1_DAY4.filter((t) => OM1_MOMENTS[t].part === 'afternoon') };
+const OM1_EDGE = { morning: 'before', afternoon: 'after' };
+function om1Part4(rng) { const m = pick(rng, OM1_PART4.morning); const a = pick(rng, OM1_PART4.afternoon); const part = pick(rng, ['morning', 'afternoon']); const ans = part === 'morning' ? m : a; const other = ans === m ? a : m;
+  const op = part === 'morning' ? 'afternoon' : 'morning';
+  return { type: 'choice', story: null, prompt: `Which one does Valeria do in the ${part}?`, choices: shuffle(rng, [`day:${m}`, `day:${a}`]), answer: `day:${ans}`, aboutWords: om1Keys(m, a),
+    explain: `${om1Cap(om1Name(ans))}. It is in the ${part}, ${OM1_EDGE[part]} lunch.`, visual: null, explainVisual: null,
+    whyNot: { [`day:${other}`]: { name: om1Cap(om1Name(other)), why: `is in the ${op}, ${OM1_EDGE[op]} lunch.` } }, alsoRight: [] }; }
+// Which picture shows the morning? The afternoon? (pre-K 4) A morning sky beside an afternoon sky, either one first, each way half the
+// time: the sun low on one side, just up over the hill, is the morning; the sun on the other side of the sky, going down, the afternoon.
+const OM1_SUN = { morning: 'the sun low on one side, just up over the hill', afternoon: 'the sun on the other side of the sky, going down' };
+function om1Sky4(rng) { const m = pick(rng, ['morning1', 'morning2']); const a = pick(rng, ['afternoon1', 'afternoon2']); const part = pick(rng, ['morning', 'afternoon']); const ans = part === 'morning' ? m : a; const other = ans === m ? a : m;
+  const op = part === 'morning' ? 'afternoon' : 'morning';
+  return { type: 'choice', story: null, prompt: `Which picture shows the ${part}?`, choices: shuffle(rng, [`day:${m}`, `day:${a}`]), answer: `day:${ans}`, aboutWords: om1Keys(m, a),
+    explain: `The ${part}. It has ${OM1_SUN[part]}.`, visual: null, explainVisual: null,
+    whyNot: { [`day:${other}`]: { name: `The ${op}`, why: `has ${OM1_SUN[op]}.` } }, alsoRight: [] }; }
+// What does Valeria do before lunch? After the park? (pre-K 4) A thing of her day drawn and named, never the first or the last; the tiles
+// are a thing on the asked side of it and a thing on the other side, either one first, before and after each half the time.
+function om1Before4(rng) { const day = OM1_DAY4; const i = 1 + Math.floor(rng() * (day.length - 2)); const pivot = day[i]; const rel = pick(rng, ['before', 'after']); const op = rel === 'before' ? 'after' : 'before';
+  const ans = pick(rng, rel === 'before' ? day.slice(0, i) : day.slice(i + 1)); const other = pick(rng, rel === 'before' ? day.slice(i + 1) : day.slice(0, i)); const P = om1Name(pivot);
+  return { type: 'choice', story: null, prompt: `What does Valeria do ${rel} ${P}?`, choices: shuffle(rng, [`day:${ans}`, `day:${other}`]), answer: `day:${ans}`, aboutWords: om1Keys(pivot, ans),
+    explain: `${om1Cap(om1Name(ans))}. It comes ${rel} ${P}.`, visual: { kind: 'day', show: [pivot] }, explainVisual: null,
+    whyNot: { [`day:${other}`]: { name: om1Cap(om1Name(other)), why: `comes ${op} ${P}, not ${rel}.` } }, alsoRight: [] }; }
+// Is breakfast before lunch? Is the park after rest time? Does Valeria eat breakfast in the morning? (pre-K 4) Four ways of asking, a
+// quarter of the time each, each answered Yes half the time. Two things are drawn in the order the question names them, so a child who
+// reads the left one as the earlier is right half the time; one thing is drawn for a morning or afternoon question, asked of a thing of
+// her morning or afternoon.
+function om1YesNo4(rng) { const day = OM1_DAY4; const form = pick(rng, ['before', 'after', 'morning', 'afternoon']); const yes = rng() < 0.5; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+  if (form === 'before' || form === 'after') {
+    let [x, y] = shuffle(rng, day).slice(0, 2); const rel = (a, b) => (day.indexOf(a) < day.indexOf(b) ? 'before' : 'after'); if ((rel(x, y) === form) !== yes) [x, y] = [y, x];
+    const X = om1Name(x); const Y = om1Name(y); const truth = rel(x, y);
+    return { type: 'choice', story: null, prompt: `Is ${X} ${form} ${Y}?`, choices: yesNo(rng), answer, aboutWords: om1Keys(x, y), explain: `${answer}. ${om1Cap(X)} comes ${truth} ${Y}.`,
+      visual: { kind: 'day', show: [x, y] }, explainVisual: null,
+      whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${X} does not come ${form} ${Y}, but it comes ${form} ${Y}.` : `would mean ${X} comes ${form} ${Y}, but it comes ${truth} ${Y}.` } }, alsoRight: [] };
+  }
+  const t = pick(rng, yes ? OM1_PART4[form] : OM1_PART4[form === 'morning' ? 'afternoon' : 'morning']); const part = OM1_MOMENTS[t].part; const M = OM1_MOMENTS[t];
+  return { type: 'choice', story: null, prompt: `Does Valeria ${M.do} in the ${form}?`, choices: yesNo(rng), answer, aboutWords: [`part ${t}`], explain: `${answer}. Valeria ${M.does} in the ${part}, ${OM1_EDGE[part]} lunch.`,
+    visual: { kind: 'day', show: [t] }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why: yes ? `would mean she does not ${M.do} in the ${form}, but she does, ${OM1_EDGE[part]} lunch.` : `would mean she ${M.does} in the ${form}, but she ${M.does} in the ${part}.` } }, alsoRight: [] }; }
+Object.assign(GENERATORS, {
+  'p3-day-next': (rng) => om1Next(rng, 3), 'p3-day-later': (rng) => om1Later(rng, 3), 'p3-day-when': (rng) => om1When3(rng), 'p3-day-yesno': (rng) => om1YesNo3(rng), 'p3-day-told': (rng) => om1Told3(rng),
+  'p4-day-part': (rng) => om1Part4(rng), 'p4-day-sky': (rng) => om1Sky4(rng), 'p4-day-before': (rng) => om1Before4(rng), 'p4-day-yesno': (rng) => om1YesNo4(rng),
+  'p4-day-next': (rng) => (rng() < 0.5 ? om1Next(rng, 4) : om1Later(rng, 4)),
+});
 // ---- Grade 6 world cultures, grade 7 Texas history and grade 9 world geography generators.
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
 const CONTINENTS7 = ['Africa', 'Antarctica', 'Asia', 'Australia', 'Europe', 'North America', 'South America'];
@@ -48077,6 +48337,9 @@ export function describeChoice(choice, q = null) {
   // say it (ok1Said): the feather, the bag of books; the balance with the rock down and the box up, the level balance with the red block
   // and the blue block.
   const weighSaid = ok1Said(raw); if (weighSaid) return weighSaid;
+  // A thing of a day or a sky (pass OM, engineer E1: Now, next and later, and Morning and afternoon), said as its lines say it (om1Said):
+  // breakfast, playing with blocks, the park, bedtime; the morning, the afternoon.
+  const daySaid = om1Said(raw); if (daySaid) return daySaid;
   const m = /^dots:(\d+)$/.exec(raw);
   if (m) return `the group with ${m[1]}`;
   // A group of two parts (pass OE, engineer E4), named by both parts' counts and colors, as its picture draws them.

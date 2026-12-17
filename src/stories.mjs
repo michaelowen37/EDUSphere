@@ -13147,6 +13147,11 @@ export const COLOR_PAGES = {
   // whole and never cut, the ball a big beach ball, the rock as big as a child's fist, and nothing carries a letter or a numeral.
   'heavy-and-light': ['D368', 'A whole round watermelon and a big beach ball side by side on a picnic blanket in a garden, the beach ball a little bigger than the watermelon'],
   'which-is-heavier': ['D369', 'A pan balance on a low classroom table, its two pans empty and its beam level, with a big kitchen sponge and a rock as big as a child\'s fist beside it on the table'],
+  // Pass OM (engineer E1), the two lessons on the order of a day: pre-K 3's small bed under a window with the moon and two stars, bedtime,
+  // the later of Gustavo's day, and pre-K 4's breakfast table under a window with the sun coming up, the morning, each a page drawn in
+  // black lines that claims no clock time. The bowl, the spoon and the cup hold no food, and nothing carries a letter or a numeral.
+  'now-next-later': ['D370', 'A small bed with a pillow and a blanket under a window, a round moon and two stars outside the window'],
+  'morning-and-afternoon': ['D371', 'A breakfast table with one bowl, one spoon and one cup on it, and a window behind it with the sun coming up over a round hill'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

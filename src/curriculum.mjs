@@ -484,6 +484,11 @@ const PREK_TAUGHT = [
       // side goes down, in part (the child's own hands-on lifting, with a grown-up beside who helps lift anything heavy, and the child's own
       // use of the words in talk are the child's own), and joins the P-MATH 8 row above.
       { framework: 'TEKS', code: 'PK3.V.C.3', text: 'Child explores the weights of objects through hands-on experiences using language including heavy or light with support.', moduleIds: ['heavy-and-light'] },
+      // Pass OM (engineer E1): Now, next and later, now as what we are doing right now, next as what comes right after and later as some time
+      // from now, with Gustavo's day in order (waking up, breakfast, playing with blocks, lunch, the park and bedtime), a thing that came
+      // earlier done already, in part (the child's own use of the words about the child's own day is the child's own). No Head Start row:
+      // the preschool goals name no time within a day.
+      { framework: 'TEKS', code: 'PK3.V.C.4', text: 'Child recognizes the passage of time within a day using language including now, next, or later with support.', moduleIds: ['now-next-later'] },
       // Pass MR (round one's standards check): I.C.1's list is joined by "or", any of its ways, so its kind words (Please and thank you)
       // and its nonverbal skills (Talking with a friend) teach it between them, each in part; I.A.1's personal boundaries, a friend's
       // personal space, are Talking with a friend's, while where one's own body is in space as it moves waited (EARMARKS E12) until pass
@@ -748,6 +753,11 @@ const PREK_TAUGHT = [
       // child's own hands-on hefting and weighing, with a grown-up beside, and the child's own use of the words in talk are the child's own),
       // and joins the P-MATH 8 row below and, for the balance as a measurement tool, the P-SCI 3 row below.
       { framework: 'TEKS', code: 'PK4.V.C.3', text: 'Child recognizes and compares the weights of objects through hands-on experiences using language including heavy, light, more, or less.', moduleIds: ['which-is-heavier'] },
+      // Pass OM (engineer E1): Morning and afternoon, the morning from waking up until lunch and the afternoon after lunch and before supper,
+      // each told by the sun's place in a picture, before as earlier and after as later, and now, next and later, with Valeria's day in order
+      // (waking up, breakfast, playing with blocks, lunch, rest time, the park, supper and bedtime), in part (the child's own describing of
+      // the passing of time about the child's own day is the child's own). No Head Start row, as at pre-K 3.
+      { framework: 'TEKS', code: 'PK4.V.C.4', text: 'Child describes concepts associated with the passing of time within a day using language including now, next, later, before, after, morning, or afternoon.', moduleIds: ['morning-and-afternoon'] },
       { framework: 'TEKS', code: 'PK4.V.D.1', text: 'Child sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different.', moduleIds: ['colours', 'same-and-different', 'match-the-vehicles', 'match-the-things', 'match-the-water-animals', 'match-the-land-animals', 'match-the-shapes', 'match-the-solids'] },
       // Pass OI (engineer E1): Copy it again, AB, AAB and ABB patterns copied with colors, shapes and animals, and heard as claps, stomps and
       // animal sounds, in part (the child's own copying with real things, with hands and with voice, is the child's own), and joins the P-MATH 7 row below.

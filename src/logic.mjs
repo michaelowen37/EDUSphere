@@ -6728,7 +6728,7 @@ function PREK3_MODULES() { return [
         { say: 'The next friend likes the pig best, so one pig picture goes in the pig row, under the dog row. One picture for each friend, in the row of the animal that friend likes best.', show: { kind: 'graph', show: 'dog1.pig1' } },
         // The put kind, in its bank's words with its answer next.
         { say: 'A new friend likes the dog best. Which row does the new picture go in? The dog! Now the dog row has two pictures, and the pig row has one.', show: { kind: 'graph', show: 'dog2.pig1' } },
-        { say: 'More friends tell, and the graph grows to three dog pictures and two pig pictures. Every picture is the same size, and every row starts at the same side, so we can see which row is longer.', show: { kind: 'graph', show: 'dog3.pig2' } },
+        { say: 'More friends tell, and the graph grows, until the dog row has three pictures and the pig row has two. Every picture is the same size, and every row starts at the same side, so we can see which row is longer.', show: { kind: 'graph', show: 'dog3.pig2' } },
         // The count kind: counting a row, one picture at a time, and its question with the answer next.
         { say: 'Here is our class graph, with a dog row and a pig row. Count the dog pictures in their row: one, two, three. Three friends like the dog best!', show: { kind: 'graph', show: 'dog3.pig2' } },
         { say: 'How many friends like the pig best? Two! Count the pig pictures in their row: one, two. The dog row, above it, has three pictures.', show: { kind: 'graph', show: 'dog3.pig2' } },
@@ -6738,7 +6738,7 @@ function PREK3_MODULES() { return [
         // Another graph, a fish row and a pig row: the more kind's second way and the yes or no kind's second way.
         { say: 'Here is a graph with a fish row and a pig row. Which animal do more friends like best? The fish! The fish row is longer, with four pictures, and the pig row has one. Do more friends like the pig best than the fish? No!', show: { kind: 'graph', show: 'fish4.pig1' } },
         // The make kind: two graphs, one above the other, the one told on top.
-        { say: 'Listen. Two friends like the fish best, and one friend likes the dog best. Which graph shows that? The graph with two fish pictures and one dog picture! The other graph has one fish picture and two dog pictures.', show: { kind: 'pair', stack: true, a: { kind: 'graph', show: 'fish2.dog1' }, b: { kind: 'graph', show: 'fish1.dog2' } } },
+        { say: 'Listen. Two friends like the fish best, and one friend likes the pig best. Which graph shows what the friends like best? The graph with two fish pictures and one pig picture! The other graph has one fish picture and two pig pictures.', show: { kind: 'pair', stack: true, a: { kind: 'graph', show: 'fish2.pig1' }, b: { kind: 'graph', show: 'fish1.pig2' } } },
         { say: 'Now you try. Ask your grown-up which animal they like best, and tell which row their picture goes in.', show: null },
         { say: 'One picture for each friend, in the row of the animal that friend likes best. The dog row is longer than the pig row, so more friends like the dog best.', show: { kind: 'graph', show: 'dog3.pig2' } },
       ],
@@ -10766,8 +10766,8 @@ function PREK_MODULES() { return [
         { say: 'How many more friends like the dog best than the bird? One! Four is one more than three, so one more friend likes the dog best. How many more friends like the bird best than the pig? Two! Three is two more than one, so two more friends like the bird best.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
         // Another graph, where two rows are just as long: the yes or no kind's two ways, each both ways.
         { say: 'Here is another class\'s graph, with a fish row, a pig row and a dog row. Do the same number of friends like the fish and the pig best? Yes! The fish row and the pig row are just as long, with two pictures each.', show: { kind: 'graph', show: 'fish2.pig2.dog3' } },
-        { say: 'Do the same number of friends like the dog and the pig best? No! The dog row has three dog pictures, and the pig row has two pig pictures. Only the fish row and the pig row are just as long.', show: { kind: 'graph', show: 'fish2.pig2.dog3' } },
-        { say: 'Do more friends like the dog best than the fish? Yes! The dog row is longer, with three dog pictures, so more friends like the dog best. Do more friends like the pig best than the dog? No! The pig row is shorter, with two pig pictures, so fewer friends like the pig best.', show: { kind: 'graph', show: 'fish2.pig2.dog3' } },
+        { say: 'Do the same number of friends like the dog and the pig best? No! The dog row has three pictures, and the pig row has two. Only the fish row and the pig row are just as long.', show: { kind: 'graph', show: 'fish2.pig2.dog3' } },
+        { say: 'Do more friends like the dog best than the fish? Yes! The dog row is longer, with three pictures, so more friends like the dog best. Do more friends like the pig best than the dog? No! The pig row is shorter, with two pig pictures, so fewer friends like the pig best.', show: { kind: 'graph', show: 'fish2.pig2.dog3' } },
         // The tells kind: a sentence that says what the graph tells, more and the same.
         { say: 'What does the graph tell us about the dog and the fish? More friends like the dog best than the fish, since the dog row is longer, with three pictures. What does the graph tell us about the fish and the pig? The same number of friends like the fish and the pig best.', show: { kind: 'graph', show: 'fish2.pig2.dog3' } },
         // The join kind: Zeke's class graph again, and a new friend's picture put in, the graph that shows it on top.
@@ -42732,6 +42732,9 @@ const om2Two3 = (rng, a, b) => { const [x, y] = shuffle(rng, OM2_THINGS3).slice(
 // another and the answer stands first, second or third about as often (three numbers next to each other put one first every time it
 // was the answer, and one was right whenever it was offered).
 const om2Numbers = (rng, n, top) => [n, ...shuffle(rng, Array.from({ length: top }, (_, i) => i + 1).filter((v) => v !== n)).slice(0, 2)].sort((p, q) => p - q).map(String);
+// A count's explanation, in whole sentences with no colon, as every More Info row is: "Two. Count the pig pictures in their row, one,
+// two.", and for one, "One. The pig row has one pig picture."
+const om2CountSaid = (n, t) => (n === 1 ? `One. The ${t} row has one ${t} picture.` : `${om2Cap(OM2_NUM[n])}. Count the ${t} pictures in their row, ${om2Counting(n)}.`);
 // A wrong count's reason, which never says the right count while two numbers are still open: too few, or too many, for the row.
 const om2CountWhy = (m, n, t) => (m < n ? `is too few. The ${t} row has more pictures than ${OM2_NUM[m]}.` : `is too many. The ${t} row has fewer pictures than ${OM2_NUM[m]}.`);
 // Which row has more? Which animal do more friends like best? (pre-K 3) Two rows of different lengths; the tiles are the two animals,
@@ -42744,7 +42747,7 @@ function om2More3(rng) { const [a, b] = om2Diff(rng, 5); const rows = om2Two3(rn
 // How many friends like the pig best? (pre-K 3) Two rows of one to five; the row asked is either one.
 function om2Count3(rng) { const rows = om2Two3(rng, 1 + Math.floor(rng() * 5), 1 + Math.floor(rng() * 5)); const [t, n] = pick(rng, rows); const choices = om2Numbers(rng, n, 5);
   return { type: 'choice', story: null, prompt: `How many friends like the ${t} best?`, choices, answer: String(n), aboutWords: om2Key(rows),
-    explain: `${om2Cap(OM2_NUM[n])}. Count the ${t} pictures in their row: ${om2Counting(n)}.`, visual: { kind: 'graph', show: om2Token(rows) }, explainVisual: null,
+    explain: om2CountSaid(n, t), visual: { kind: 'graph', show: om2Token(rows) }, explainVisual: null,
     whyNot: Object.fromEntries(choices.filter((c) => c !== String(n)).map((c) => [c, { name: om2Cap(OM2_NUM[Number(c)]), why: om2CountWhy(Number(c), n, t) }])), alsoRight: [] }; }
 // Is the dog row longer than the pig row? Do more friends like the dog best than the pig? (pre-K 3) Two rows of different lengths; the row
 // asked about is the longer one for Yes and the shorter for No, Yes half the time, so the graph alone does not tell the answer.
@@ -42762,7 +42765,7 @@ function om2Put3(rng) { const rows = om2Two3(rng, 1 + Math.floor(rng() * 4), 1 +
   return { type: 'choice', story: `A new friend likes the ${t} best.`, prompt: 'Which row does the new picture go in?', choices: shuffle(rng, [`icon:${x}`, `icon:${y}`]), answer: `icon:${t}`, aboutWords: om2Key(rows),
     explain: `The ${t}. One picture for each friend goes in the row of the animal that friend likes best, so the new picture goes in the ${t} row.`, visual: { kind: 'graph', show: om2Token(rows) }, explainVisual: null,
     whyNot: { [`icon:${other}`]: { name: `The ${other}`, why: `row is for friends who like the ${other} best.` } }, alsoRight: [] }; }
-// Listen. Two friends like the fish best, and one friend likes the dog best. Which graph shows that? (pre-K 3) Two graphs of the same two
+// Listen. Two friends like the fish best, and one friend likes the dog best. Which graph shows what the friends like best? (pre-K 3) Two graphs of the same two
 // animals in the same order, the one told and one that swaps the two counts or has one more or one fewer in one row; the pair is chosen
 // first and then which of the two is told, so each graph of a pair is the answer as often as the other and the tiles alone tell nothing.
 function om2Make3(rng) { const [x, y] = shuffle(rng, OM2_THINGS3).slice(0, 2); let p; let q;
@@ -42770,7 +42773,7 @@ function om2Make3(rng) { const [x, y] = shuffle(rng, OM2_THINGS3).slice(0, 2); l
   else { const a = 1 + Math.floor(rng() * 3); const b = 1 + Math.floor(rng() * 2); const top = rng() < 0.5; p = top ? [[x, b], [y, a]] : [[x, a], [y, b]]; q = top ? [[x, b + 1], [y, a]] : [[x, a], [y, b + 1]]; }
   const [told, other] = rng() < 0.5 ? [p, q] : [q, p]; const ans = `graph:${om2Token(told)}`; const off = `graph:${om2Token(other)}`;
   const r = other.findIndex(([t, n], i) => n !== told[i][1]); const [t, m] = other[r];
-  return { type: 'choice', story: `Listen. ${om2Cap(om2Like(told[0][1], told[0][0]))}, and ${om2Like(told[1][1], told[1][0])}.`, prompt: 'Which graph shows that?', choices: shuffle(rng, [ans, off]), answer: ans, aboutWords: om2Key(told),
+  return { type: 'choice', story: `Listen. ${om2Cap(om2Like(told[0][1], told[0][0]))}, and ${om2Like(told[1][1], told[1][0])}.`, prompt: 'Which graph shows what the friends like best?', choices: shuffle(rng, [ans, off]), answer: ans, aboutWords: om2Key(told),
     explain: `${om2Cap(om2Said(ans))}. It has one picture for each friend, in the row of the animal that friend likes best.`, visual: null, explainVisual: null,
     // The reason, said with the tile's name, stays within a spoken line's eighteen words: how many pictures too many or too few one row has.
     whyNot: { [off]: { name: om2Cap(om2Said(off)), why: `has ${om2Pics(Math.abs(m - told[r][1]), t)} too ${m > told[r][1] ? 'many' : 'few'}.` } }, alsoRight: [] }; }
@@ -42809,7 +42812,7 @@ function om2Most4(rng) { const rows = om2Three4(rng, pick(rng, OM2_DISTINCT)); c
 function om2Count4(rng) {
   if (rng() < 0.5) { const rows = om2Three4(rng, pick(rng, OM2_DISTINCT)); const [t, n] = pick(rng, rows); const choices = rows.map((r) => r[1]).sort((p, q) => p - q).map(String);
     return { type: 'choice', story: null, prompt: `How many friends like the ${t} best?`, choices, answer: String(n), aboutWords: om2Key(rows),
-      explain: `${om2Cap(OM2_NUM[n])}. Count the ${t} pictures in their row: ${om2Counting(n)}.`, visual: { kind: 'graph', show: om2Token(rows) }, explainVisual: null,
+      explain: om2CountSaid(n, t), visual: { kind: 'graph', show: om2Token(rows) }, explainVisual: null,
       whyNot: Object.fromEntries(choices.filter((c) => c !== String(n)).map((c) => [c, { name: om2Cap(OM2_NUM[Number(c)]), why: om2CountWhy(Number(c), n, t) }])), alsoRight: [] }; }
   const rows = om2Three4(rng, pick(rng, OM2_ONE_TWO)); const d = rng() < 0.5 ? 1 : 2; const { A, nA, B, nB } = om2PairIn(rng, rows, (a, b) => a - b === d);
   const e = 3 - d; const shown = rows;

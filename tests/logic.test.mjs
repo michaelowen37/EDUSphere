@@ -2898,7 +2898,7 @@ const om2tYesNo = (age) => (q) => { const rows = om2tShown(q); if (!rows || rows
 const om2tPut3 = (q) => { const st = /^A new friend likes the ([a-z]+) best\.$/.exec(q.story || ''); const rows = om2tShown(q); if (!st || !rows || rows.length !== 2 || q.prompt !== 'Which row does the new picture go in?') return null;
   const ts = om2tIcons(q, rows); return ts && ts.includes(st[1]) ? `icon:${st[1]}` : null; };
 // Listen, two friends like the fish best and one the dog: which graph shows that (pre-K 3), the tile whose rows are the ones told, in order.
-const om2tMake3 = (q) => { const st = /^Listen\. ([A-Z][a-z]+) friends? likes? the ([a-z]+) best, and ([a-z]+) friends? likes? the ([a-z]+) best\.$/.exec(q.story || ''); if (!st || q.visual || q.prompt !== 'Which graph shows that?') return null;
+const om2tMake3 = (q) => { const st = /^Listen\. ([A-Z][a-z]+) friends? likes? the ([a-z]+) best, and ([a-z]+) friends? likes? the ([a-z]+) best\.$/.exec(q.story || ''); if (!st || q.visual || q.prompt !== 'Which graph shows what the friends like best?') return null;
   const want = om2tTok([[st[2], om2tWord(st[1])], [st[4], om2tWord(st[3])]]); const ts = q.choices.map(om2tTile); if (!ts.every(Boolean)) return null;
   const hit = q.choices.filter((c, i) => om2tTok(ts[i]) === want); return hit.length === 1 ? hit[0] : null; };
 // Which row has the most, the fewest (pre-K 4): three rows, the one longest or shortest row's animal.
@@ -27252,7 +27252,7 @@ const om2tSentence = (s0, ctx) => { let s = om2tNorm(s0); const out = []; let re
   all(/^more friends tell, and the graph grows to ((?:\d+ [a-z]+ pictures?(?: and )?)+)$/g, (m) => { const rows = om2tSaidRows(m[1]); claim(!!rows && om2tTok(rows) === om2tTok(R)); });
   all(/\bthe (dog|pig|fish|bird) row has (more|fewer) pictures than (\d+)\b/g, (m) => claim(m[2] === 'more' ? n(m[1]) > +m[3] : n(m[1]) < +m[3]));
   // Counting a row: count the dog pictures in their row: one, two, three; and one, two, three, four dog pictures, and one pig picture.
-  all(/\bcount the (dog|pig|fish|bird) pictures in their row: ([\d, ]+)$/g, (m) => { const xs = m[2].split(', ').map(Number); claim(xs.every((v, i) => v === i + 1) && n(m[1]) === xs.length); });
+  all(/\bcount the (dog|pig|fish|bird) pictures in their row[:,] ([\d, ]+)$/g, (m) => { const xs = m[2].split(', ').map(Number); claim(xs.every((v, i) => v === i + 1) && n(m[1]) === xs.length); });
   all(/(?:^|, and |, |: )((?:\d+, )*\d+) (dog|pig|fish|bird) pictures?\b/g, (m) => { if (/\bwith $|\bhas $|\bthan $/.test(s.slice(0, m.index + (m[0].length - m[0].trimStart().length)))) return; const xs = m[1].split(', ').map(Number); const k = xs.length > 1 ? (xs.every((v, i) => v === i + 1) ? xs.length : -1) : xs[0]; claim(n(m[2]) === k); });
   // Friends who like an animal best: a count told of the graph, more, fewer, the most, the fewest and the same number.
   all(/(?:^|, and |, so |so |, )(\d+) friends? likes? the (dog|pig|fish|bird) best\b/g, (m) => { if (/\bmore$/.test(s.slice(0, m.index).trim())) return; claim(n(m[2]) === +m[1]); });
@@ -27569,7 +27569,7 @@ const om2tLineQ = (age) => (g, s, ans, drawn, before) => { const na = om2tNorm(a
   const swap = (ls, re, f) => ls.map((l) => (re.test(l.say) ? f({ ...l }) : l));
   const r = await om2tLesson({ mod: 'our-class-graph', age: 3, names: ['Hattie'], nameLine: 1, paint: 'P253', paintStep: 1, page: 'D372', pin: ['very-first-steps-pk3', 41], requires: ['show-how-many'], inPart: 2,
     quotes: ['V.D.4 (participates in group activities of collecting data and contributing to creating a simple graph or chart with adult support.)', 'P-SCI 6 (analyzes results, draws conclusions, and communicates results), whose 36 to 48 month progression reads "With adult assistance, analyzes and interprets data. Draws conclusions and provides simple descriptions of results.'],
-    ways: { 'p3-graph-put': [{ name: 'put', ask: /^Which row does the new picture go in\?$/ }], 'p3-graph-make': [{ name: 'make', ask: /^Which graph shows that\?$/ }],
+    ways: { 'p3-graph-put': [{ name: 'put', ask: /^Which row does the new picture go in\?$/ }], 'p3-graph-make': [{ name: 'make', ask: /^Which graph shows what the friends like best\?$/ }],
       'p3-graph-more': [{ name: 'row', ask: /^Which row has more\?$/ }, { name: 'animal', ask: /^Which animal do more friends like best\?$/ }],
       'p3-graph-count': [{ name: 'count', ask: /^How many friends like the [a-z]+ best\?$/ }],
       'p3-graph-yesno': [{ name: 'longer', ask: /^Is the [a-z]+ row longer than the [a-z]+ row\?$/ }, { name: 'more', ask: /^Do more friends like the [a-z]+ best than the [a-z]+\?$/ }] },
@@ -27583,7 +27583,7 @@ const om2tLineQ = (age) => (g, s, ans, drawn, before) => { const na = om2tNorm(a
     namedPlant: /\bfish\b/,
     wayPlant: (ls) => ['p3-graph-yesno longer', ls.map((l) => ({ ...l, say: l.say.replace('Is the pig row longer than the dog row? No! Is the dog row longer than the pig row? Yes!', 'The pig row is not longer than the dog row.') }))],
     linePlants: (ls) => ({ count: swap(ls, /^Here is our class graph/, (l) => ({ ...l, say: l.say.replace('one, two, three. Three friends', 'one, two. Two friends') })), longer: swap(ls, /^The pig row is shorter/, (l) => ({ ...l, say: l.say.replace('The pig row is shorter', 'The pig row is longer') })),
-      grows: swap(ls, /^More friends tell/, (l) => ({ ...l, show: { kind: 'graph', show: 'dog2.pig3' } })), make: swap(ls, /^Listen\./, (l) => ({ ...l, say: l.say.replace('The graph with two fish pictures and one dog picture!', 'The graph with one fish picture and two dog pictures!') })),
+      grows: swap(ls, /^More friends tell/, (l) => ({ ...l, show: { kind: 'graph', show: 'dog2.pig3' } })), make: swap(ls, /^Listen\./, (l) => ({ ...l, say: l.say.replace('The graph with two fish pictures and one pig picture!', 'The graph with one fish picture and two pig pictures!') })),
       under: swap(ls, /^The next friend/, (l) => ({ ...l, show: { kind: 'graph', show: 'pig1.dog1' } })), more: swap(ls, /^Here is a graph with a fish row/, (l) => ({ ...l, say: l.say.replace('Do more friends like the pig best than the fish? No!', 'Do more friends like the pig best than the fish? Yes!') })) }),
     nears: (nearOf) => ({ more: nearOf('p3-graph-more', () => true, (q) => ({ ...q, visual: { kind: 'graph', show: om2tTok(om2tShown(q).map(([t, k], i) => [t, om2tShown(q)[1 - i][1]])) } })),
       count: nearOf('p3-graph-count', (q) => om2tShown(q)[0][1] !== om2tShown(q)[1][1], (q) => ({ ...q, prompt: q.prompt.replace(/the ([a-z]+) best/, (m, t) => `the ${om2tShown(q).find((x) => x[0] !== t)[0]} best`) })),
@@ -27592,7 +27592,7 @@ const om2tLineQ = (age) => (g, s, ans, drawn, before) => { const na = om2tNorm(a
       make: nearOf('p3-graph-make', (q) => { const m = /^Listen\. (\w+) .*, and (\w+) /.exec(q.story); return !!m && m[1].toLowerCase() !== m[2].toLowerCase(); }, (q) => ({ ...q, story: q.story.replace(/^Listen\. ([A-Z][a-z]+) (friends? likes?) the ([a-z]+) best, and ([a-z]+) (friends? likes?) the ([a-z]+) best\.$/, (m, a, f1, x, b, f2, y) => `Listen. ${b.replace(/^./, (c) => c.toUpperCase())} ${f2} the ${x} best, and ${a.toLowerCase()} ${f1} the ${y} best.`) })) }),
     truthPlants: (first) => { const mo = first('p3-graph-more'); const co = first('p3-graph-count'); const yn = first('p3-graph-yesno', (q) => q.answer === 'Yes' && /^Is the/.test(q.prompt)); const pu = first('p3-graph-put'); const mk = first('p3-graph-make');
       const moO = mo.choices.find((c) => c !== mo.answer); const coO = co.choices.find((c) => c !== co.answer); const mkO = mk.choices.find((c) => c !== mk.answer);
-      return { more: { ...mo, explain: mo.explain.replace(' is longer,', ' is shorter,') }, count: { ...co, explain: co.explain.replace(/: ([a-z, ]+)\.$/, ': one, two, three, four, five, six.') },
+      return { more: { ...mo, explain: mo.explain.replace(' is longer,', ' is shorter,') }, count: { ...co, explain: co.explain.replace(/ row(?:, ([a-z, ]+)| has one [a-z]+ picture)\.$/, ' row, one, two, three, four, five, six.') },
         countWhy: { ...co, whyNot: { ...co.whyNot, [coO]: { ...co.whyNot[coO], why: co.whyNot[coO].why.replace(/too (few|many)/, (m, w) => `too ${w === 'few' ? 'many' : 'few'}`) } } },
         yesno: { ...yn, whyNot: { No: { name: 'No', why: yn.whyNot.No.why.replace(', but it is longer than', ', but it is shorter than') } } }, put: { ...pu, explain: pu.explain.replace(/goes in the ([a-z]+) row\.$/, (m, t) => `goes in the ${om2tShown(pu).find((x) => x[0] !== t)[0]} row.`) },
         moreWhy: { ...mo, whyNot: { [moO]: { ...mo.whyNot[moO], why: mo.whyNot[moO].why.replace('is shorter', 'is longer') } } }, make: { ...mk, whyNot: { [mkO]: { ...mk.whyNot[mkO], why: mk.whyNot[mkO].why.replace(/^has (\w+)/, 'has six') } } } }; } });

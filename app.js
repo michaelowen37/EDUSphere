@@ -22948,21 +22948,21 @@ function PREK3_MODULES() {
                     'Try it with a grown-up. Ask which animal they like best, and tell which row their picture goes in.'],
                 keyIdea: 'One picture for each friend, in its row. The longer row has more.',
                 example: { kind: 'graph', show: 'dog3.pig2', caption: 'Three friends like the dog best, and two friends like the pig best. The dog row is longer, so more friends like the dog best.' },
-                pictures: [{ serial: 'P253', alt: 'A teacher and three small children at a big sheet of paper on a classroom wall, the paper a picture graph with a row of dog pictures and a row of pig pictures, each picture the same size in its own square and both rows starting at the left side, a girl with copper-red hair in two puff buns and light brown skin in a teal overall dress pressing one more dog picture into the dog row, a boy with wavy black hair to his chin and tan skin in a coral t-shirt and a boy with short brown curls and fair skin in a navy sweatshirt watching beside her, and their teacher kneeling right beside them, a man with short silver hair, a trimmed silver beard and deep brown skin in a forest-green cardigan', step: 0 }],
+                pictures: [{ serial: 'P253', alt: 'A small girl with golden hair in a topknot and medium brown skin in a teal overall dress, pressing one more dog picture into the dog row of a picture graph on a big sheet of paper on a classroom wall, the graph a row of dog pictures and a row of pig pictures, each picture the same size in its own square and both rows starting at the left side, and her teacher kneeling right beside her, a man with dark-brown hair in a short fade and medium brown skin in a forest-green cardigan, both smiling', step: 1 }],
                 script: [
                     { say: 'Our class asks every friend a question. Which animal do you like best, the dog or the pig?', show: { kind: 'pair', a: { kind: 'icon', name: 'dog' }, b: { kind: 'icon', name: 'pig' } } },
-                    { say: 'Each friend tells, and a grown-up keeps track. Hattie likes the dog best, so the grown-up puts one dog picture in the dog row.', show: { kind: 'graph', show: 'dog1' } },
-                    { say: 'The next friend likes the pig best, so one pig picture goes in the pig row. One picture for each friend, in the row of the animal that friend likes best.', show: { kind: 'graph', show: 'dog1.pig1' } },
-                    { say: 'A new friend likes the dog best. Which row does the new picture go in? The dog row! Now the dog row has two pictures.', show: { kind: 'graph', show: 'dog2.pig1' } },
-                    { say: 'More friends tell, and the graph grows. Every picture is the same size, and every row starts at the same side, so we can see which row is longer.', show: { kind: 'graph', show: 'dog3.pig2' } },
-                    { say: 'Here is our class graph. Count the dog pictures in their row: one, two, three. Three friends like the dog best!', show: { kind: 'graph', show: 'dog3.pig2' } },
-                    { say: 'How many friends like the pig best? Two! Count the pig pictures in their row: one, two.', show: { kind: 'graph', show: 'dog3.pig2' } },
-                    { say: 'Which row has more? The dog row! It is longer, with three pictures, so more friends like the dog best.', show: { kind: 'graph', show: 'dog3.pig2' } },
+                    { say: 'Each friend tells, and a grown-up keeps track in a picture graph. Hattie likes the dog best, so one dog picture goes in the dog row.', show: { kind: 'graph', show: 'dog1' } },
+                    { say: 'The next friend likes the pig best, so one pig picture goes in the pig row, under the dog row. One picture for each friend, in the row of the animal that friend likes best.', show: { kind: 'graph', show: 'dog1.pig1' } },
+                    { say: 'A new friend likes the dog best. Which row does the new picture go in? The dog! Now the dog row has two pictures, and the pig row has one.', show: { kind: 'graph', show: 'dog2.pig1' } },
+                    { say: 'More friends tell, and the graph grows, until the dog row has three pictures and the pig row has two. Every picture is the same size, and every row starts at the same side, so we can see which row is longer.', show: { kind: 'graph', show: 'dog3.pig2' } },
+                    { say: 'Here is our class graph, with a dog row and a pig row. Count the dog pictures in their row: one, two, three. Three friends like the dog best!', show: { kind: 'graph', show: 'dog3.pig2' } },
+                    { say: 'How many friends like the pig best? Two! Count the pig pictures in their row: one, two. The dog row, above it, has three pictures.', show: { kind: 'graph', show: 'dog3.pig2' } },
+                    { say: 'Which row has more? The dog! It is longer than the pig row, with three pictures, so more friends like the dog best.', show: { kind: 'graph', show: 'dog3.pig2' } },
                     { say: 'The pig row is shorter, so fewer friends like the pig best. Is the pig row longer than the dog row? No! Is the dog row longer than the pig row? Yes!', show: { kind: 'graph', show: 'dog3.pig2' } },
                     { say: 'Here is a graph with a fish row and a pig row. Which animal do more friends like best? The fish! The fish row is longer, with four pictures, and the pig row has one. Do more friends like the pig best than the fish? No!', show: { kind: 'graph', show: 'fish4.pig1' } },
-                    { say: 'Listen. Two friends like the fish best, and one friend likes the dog best. Which graph shows that? The graph with two fish pictures and one dog picture! The other graph has one fish picture and two dog pictures.', show: { kind: 'pair', a: { kind: 'graph', show: 'fish2.dog1' }, b: { kind: 'graph', show: 'fish1.dog2' } } },
+                    { say: 'Listen. Two friends like the fish best, and one friend likes the pig best. Which graph shows what the friends like best? The graph with two fish pictures and one pig picture! The other graph has one fish picture and two pig pictures.', show: { kind: 'pair', stack: true, a: { kind: 'graph', show: 'fish2.pig1' }, b: { kind: 'graph', show: 'fish1.pig2' } } },
                     { say: 'Now you try. Ask your grown-up which animal they like best, and tell which row their picture goes in.', show: null },
-                    { say: 'One picture for each friend, in the row of the animal that friend likes best. The longer row has more, so more friends like the dog best.', show: { kind: 'graph', show: 'dog3.pig2' } },
+                    { say: 'One picture for each friend, in the row of the animal that friend likes best. The dog row is longer than the pig row, so more friends like the dog best.', show: { kind: 'graph', show: 'dog3.pig2' } },
                 ],
             },
             sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.D.4 (participates in group activities of collecting data and contributing to creating a simple graph or chart with adult support.), in part, since the lesson teaches collecting data as a class, every friend asked which animal they like best and a grown-up keeping track, and a picture graph made from the answers, one picture for each friend in the row of the animal that friend likes best, every picture the same size and every row starting at the same side, so the longer row has more and counting a row tells how many, and asks the child which row a new friend\'s picture goes in, which graph shows what friends told, which row has more, how many friends like an animal best, and yes or no about which row is longer, the grown-up who keeps track and the voice the support, with a turn of the child\'s own to ask a grown-up which animal they like best and tell which row their picture goes in, while the child\'s own taking part in a group activity of collecting data and making a graph with the class is the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-SCI 6 (analyzes results, draws conclusions, and communicates results), whose 36 to 48 month progression reads "With adult assistance, analyzes and interprets data. Draws conclusions and provides simple descriptions of results. For example, an adult suggests counting how many dolls can be supported by a bridge before it breaks and along with the children counts, "One, two, three dolls. What happened when we put on the next doll?" A child says, "The bridge broke!"", in part, since the lesson reads a graph\'s data with the voice as the adult assistance, counting a row and finding which row has more, the conclusion that more friends like that animal best, while the child\'s own simple descriptions of results in talk, and results of an investigation such as the bridge, are the child\'s own.'],
@@ -25955,22 +25955,21 @@ function PREK_MODULES() {
                     'Then we tell what the graph shows, like more friends like the dog best than the bird. Try it with a grown-up. Ask a grown-up and a friend which animal they like best, and tell what you find out.'],
                 keyIdea: 'One picture for each friend. The longest row has the most, the shortest row has the fewest, and rows just as long have the same number.',
                 example: { kind: 'graph', show: 'dog4.pig1.bird3', caption: 'Four friends like the dog best, one friend likes the pig best, and three friends like the bird best. The dog row is the longest, so the most friends like the dog best.' },
-                pictures: [{ serial: 'P254', alt: 'A teacher and three small children sitting on a rug in front of a big picture graph on an easel, the graph a row of dog pictures, a row of pig pictures and a row of bird pictures, each picture the same size in its own square and every row starting at the left side, a boy with curly dark brown hair in a short high top and medium brown skin in a mustard-yellow t-shirt pointing at the bird row, a girl with long straight black hair in one low ponytail and light tan skin in a plum sweater and a girl with sandy-blond hair in two short braids and fair skin in a sky-blue dress watching beside him, and their teacher sitting right beside them on a low chair, a woman with gray hair in short locs and dark brown skin in a coral cardigan', step: 0 }],
+                pictures: [{ serial: 'P254', alt: 'A small boy with black hair in a short mohawk and medium brown skin in a mustard-yellow t-shirt, sitting on a rug and pointing at the bird row of a big picture graph on an easel, the graph a row of dog pictures, a row of pig pictures and a row of bird pictures, each picture the same size in its own square and every row starting at the left side, and his teacher sitting right beside him on a low chair, a woman with silver hair in a topknot and dark brown skin in a coral cardigan, both smiling', step: 0 }],
                 script: [
                     { say: 'Zeke\'s class asks every friend a question. Which animal do you like best, the dog, the pig or the bird? Each friend tells, and a grown-up keeps track in a picture graph.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
-                    { say: 'Each friend gets one picture, in the row of the animal that friend likes best. Zeke likes the bird best, so one of the bird pictures is his. Every picture is the same size, and every row starts at the same side.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
-                    { say: 'Count each row. One, two, three, four dog pictures. One pig picture. How many friends like the bird best? Three! Count the bird pictures in their row: one, two, three.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
-                    { say: 'Which row has the most? The dog! The dog row is the longest, with four dog pictures, so the most friends like the dog best.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
-                    { say: 'Which row has the fewest? The pig! The pig row is the shortest, with one pig picture, so the fewest friends like the pig best.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
-                    { say: 'How many more friends like the dog best than the bird? One! Four is one more than three, so one more friend likes the dog best.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
-                    { say: 'How many more friends like the bird best than the pig? Two! Three is two more than one, so two more friends like the bird best.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
+                    { say: 'Each friend gets one picture, in the row of the animal that friend likes best: a dog row, a pig row and a bird row. Zeke likes the bird best, so one of the bird pictures is his. Every picture is the same size, and every row starts at the same side.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
+                    { say: 'Let\'s count each row. One, two, three, four dog pictures, and one pig picture. How many friends like the bird best? Three! Count the bird pictures in their row: one, two, three.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
+                    { say: 'Which row has the most? The dog! It is the longest row, with four dog pictures, so the most friends like the dog best. The pig row and the bird row are shorter.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
+                    { say: 'Which row has the fewest? The pig! It is the shortest row, with one pig picture, so the fewest friends like the pig best. The dog row and the bird row are longer.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
+                    { say: 'How many more friends like the dog best than the bird? One! Four is one more than three, so one more friend likes the dog best. How many more friends like the bird best than the pig? Two! Three is two more than one, so two more friends like the bird best.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
                     { say: 'Here is another class\'s graph, with a fish row, a pig row and a dog row. Do the same number of friends like the fish and the pig best? Yes! The fish row and the pig row are just as long, with two pictures each.', show: { kind: 'graph', show: 'fish2.pig2.dog3' } },
-                    { say: 'Do the same number of friends like the dog and the pig best? No! The dog row has three dog pictures, and the pig row has two pig pictures.', show: { kind: 'graph', show: 'fish2.pig2.dog3' } },
-                    { say: 'Do more friends like the dog best than the fish? Yes! The dog row is longer, with three dog pictures, so more friends like the dog best. Do more friends like the fish best than the dog? No! The fish row is shorter, with two fish pictures, so fewer friends like the fish best.', show: { kind: 'graph', show: 'fish2.pig2.dog3' } },
-                    { say: 'What does the graph tell us about the dog and the fish? More friends like the dog best than the fish. What does the graph tell us about the fish and the pig? The same number of friends like the fish and the pig best.', show: { kind: 'graph', show: 'fish2.pig2.dog3' } },
-                    { say: 'Back to Zeke\'s class. A new friend likes the pig best. Which graph shows the new picture put in? The graph with four dog pictures, two pig pictures and three bird pictures! The pig row gets one more picture. The other graph puts the new picture in the dog row.', show: { kind: 'pair', a: { kind: 'graph', show: 'dog4.pig2.bird3' }, b: { kind: 'graph', show: 'dog5.pig1.bird3' } } },
+                    { say: 'Do the same number of friends like the dog and the pig best? No! The dog row has three pictures, and the pig row has two. Only the fish row and the pig row are just as long.', show: { kind: 'graph', show: 'fish2.pig2.dog3' } },
+                    { say: 'Do more friends like the dog best than the fish? Yes! The dog row is longer, with three pictures, so more friends like the dog best. Do more friends like the pig best than the dog? No! The pig row is shorter, with two pig pictures, so fewer friends like the pig best.', show: { kind: 'graph', show: 'fish2.pig2.dog3' } },
+                    { say: 'What does the graph tell us about the dog and the fish? More friends like the dog best than the fish, since the dog row is longer, with three pictures. What does the graph tell us about the fish and the pig? The same number of friends like the fish and the pig best.', show: { kind: 'graph', show: 'fish2.pig2.dog3' } },
+                    { say: 'Back to Zeke\'s class. A new friend likes the pig best. Which graph shows the new picture put in? The graph with four dog pictures, two pig pictures and three bird pictures! The pig row gets one more picture, and the other graph puts it in the dog row.', show: { kind: 'pair', stack: true, a: { kind: 'graph', show: 'dog4.pig2.bird3' }, b: { kind: 'graph', show: 'dog5.pig1.bird3' } } },
                     { say: 'Now you try. Ask a grown-up and a friend which animal they like best, and tell your grown-up what you find out.', show: null },
-                    { say: 'One picture for each friend. The longest row has the most, the shortest row has the fewest, and rows just as long have the same number.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
+                    { say: 'One picture for each friend. In Zeke\'s class graph, the dog row is the longest, so the most friends like the dog best. The pig row is the shortest, with the fewest, and the bird row has three.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
                 ],
             },
             sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.D.4 (participates in group activities of collecting data, contributing to creating a simple graph or chart, and describing the results with adult support.), in part, since the lesson teaches collecting data as a class, every friend asked which animal they like best and a grown-up keeping track, and a picture graph made from the answers, one picture for each friend in the row of the animal that friend likes best, every picture the same size and every row starting at the same side, and describing the results, the longest row the most, the shortest the fewest, rows just as long the same number, how many more one row has than another, and a sentence that tells what the graph shows, and asks the child which row has the most or the fewest, how many friends like an animal best, how many more like one than another, yes or no about more and about the same number, which graph shows a new friend\'s picture put in, and what the graph tells about two animals, the grown-up who keeps track and the voice the support, with a turn of the child\'s own to ask a grown-up and a friend which animal they like best and tell a grown-up what they find out, while the child\'s own taking part in a group activity of collecting data, making a graph and describing the results with the class is the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-SCI 6 (analyzes results, draws conclusions, and communicates results), whose 48 to 60 month progression reads "With increasing independence, analyzes and interprets data and draws conclusions. With adult support, compares results to initial prediction and generates new questions or designs. For example, after putting multiple magnets together to create one magnet that is not strong enough to lift 10 paperclips, builds another and tries again. Communicates results, solutions, and conclusions in increasingly complex ways through multiple methods.", in part, since the lesson reads a graph\'s data and draws conclusions from it, which row has the most, the fewest and the same number, and how many more, and communicates a result in a sentence, while comparing results to a prediction, generating new questions or designs, and the child\'s own communicating of results in increasingly complex ways are the child\'s own.'],
@@ -56273,6 +56272,7 @@ const om2Diff = (rng, top) => { const a = 1 + Math.floor(rng() * top); let b = 1
     b += 1; return [a, b]; };
 const om2Two3 = (rng, a, b) => { const [x, y] = shuffle(rng, OM2_THINGS3).slice(0, 2); return [[x, a], [y, b]]; };
 const om2Numbers = (rng, n, top) => [n, ...shuffle(rng, Array.from({ length: top }, (_, i) => i + 1).filter((v) => v !== n)).slice(0, 2)].sort((p, q) => p - q).map(String);
+const om2CountSaid = (n, t) => (n === 1 ? `One. The ${t} row has one ${t} picture.` : `${om2Cap(OM2_NUM[n])}. Count the ${t} pictures in their row, ${om2Counting(n)}.`);
 const om2CountWhy = (m, n, t) => (m < n ? `is too few. The ${t} row has more pictures than ${OM2_NUM[m]}.` : `is too many. The ${t} row has fewer pictures than ${OM2_NUM[m]}.`);
 function om2More3(rng) {
     const [a, b] = om2Diff(rng, 5);
@@ -56292,7 +56292,7 @@ function om2Count3(rng) {
     const [t, n] = pick(rng, rows);
     const choices = om2Numbers(rng, n, 5);
     return { type: 'choice', story: null, prompt: `How many friends like the ${t} best?`, choices, answer: String(n), aboutWords: om2Key(rows),
-        explain: `${om2Cap(OM2_NUM[n])}. Count the ${t} pictures in their row: ${om2Counting(n)}.`, visual: { kind: 'graph', show: om2Token(rows) }, explainVisual: null,
+        explain: om2CountSaid(n, t), visual: { kind: 'graph', show: om2Token(rows) }, explainVisual: null,
         whyNot: Object.fromEntries(choices.filter((c) => c !== String(n)).map((c) => [c, { name: om2Cap(OM2_NUM[Number(c)]), why: om2CountWhy(Number(c), n, t) }])), alsoRight: [] };
 }
 function om2YesNo3(rng) {
@@ -56341,17 +56341,41 @@ function om2Make3(rng) {
     const off = `graph:${om2Token(other)}`;
     const r = other.findIndex(([t, n], i) => n !== told[i][1]);
     const [t, m] = other[r];
-    return { type: 'choice', story: `Listen. ${om2Cap(om2Like(told[0][1], told[0][0]))}, and ${om2Like(told[1][1], told[1][0])}.`, prompt: 'Which graph shows that?', choices: shuffle(rng, [ans, off]), answer: ans, aboutWords: om2Key(told),
+    return { type: 'choice', story: `Listen. ${om2Cap(om2Like(told[0][1], told[0][0]))}, and ${om2Like(told[1][1], told[1][0])}.`, prompt: 'Which graph shows what the friends like best?', choices: shuffle(rng, [ans, off]), answer: ans, aboutWords: om2Key(told),
         explain: `${om2Cap(om2Said(ans))}. It has one picture for each friend, in the row of the animal that friend likes best.`, visual: null, explainVisual: null,
-        whyNot: { [off]: { name: om2Cap(om2Said(off)), why: `has ${om2Pics(m, t)}, but ${om2Like(told[r][1], t)}.` } }, alsoRight: [] };
+        whyNot: { [off]: { name: om2Cap(om2Said(off)), why: `has ${om2Pics(Math.abs(m - told[r][1]), t)} too ${m > told[r][1] ? 'many' : 'few'}.` } }, alsoRight: [] };
 }
-const OM2_TRIPLES = (() => { const out = []; for (let a = 1; a <= 6; a += 1)
-    for (let b = 1; b <= 6; b += 1)
-        for (let c = 1; c <= 6; c += 1)
-            if (a + b + c <= 10)
+const OM2_TRIPLES = (() => { const out = []; for (let a = 1; a <= 5; a += 1)
+    for (let b = 1; b <= 5; b += 1)
+        for (let c = 1; c <= 5; c += 1)
+            if (a + b + c <= 9)
                 out.push([a, b, c]); return out; })();
 const OM2_DISTINCT = OM2_TRIPLES.filter(([a, b, c]) => a !== b && b !== c && a !== c);
-const om2Three4 = (rng, counts) => shuffle(rng, OM2_THINGS4).slice(0, 3).map((t, i) => [t, counts[i]]);
+const OM2_SETS4 = OM2_THINGS4.map((t) => OM2_THINGS4.filter((u) => u !== t));
+const om2Three4 = (rng, counts) => pick(rng, OM2_SETS4).map((t, i) => [t, counts[i]]);
+const om2Pair4 = (rng, fit) => {
+    const all = [];
+    for (const c of OM2_TRIPLES)
+        for (let i = 0; i < 3; i += 1)
+            for (let j = 0; j < 3; j += 1)
+                if (i !== j && fit(c[i], c[j]))
+                    all.push([c, i, j]);
+    const [c, i, j] = pick(rng, all);
+    const rows = om2Three4(rng, c);
+    return { rows, A: rows[i][0], nA: rows[i][1], B: rows[j][0], nB: rows[j][1] };
+};
+const om2PairIn = (rng, rows, fit) => {
+    const ps = [];
+    for (let i = 0; i < 3; i += 1)
+        for (let j = 0; j < 3; j += 1)
+            if (i !== j && fit(rows[i][1], rows[j][1]))
+                ps.push([i, j]);
+    const [i, j] = pick(rng, ps);
+    return { A: rows[i][0], nA: rows[i][1], B: rows[j][0], nB: rows[j][1] };
+};
+const OM2_ONE_TWO = OM2_TRIPLES.filter((c) => [1, 2].every((d) => c.some((a) => c.some((b) => a - b === d))));
+const OM2_ONE_PAIR = OM2_TRIPLES.filter(([a, b, c]) => new Set([a, b, c]).size === 2);
+const OM2_NOT_ALL = OM2_TRIPLES.filter(([a, b, c]) => new Set([a, b, c]).size > 1);
 function om2Most4(rng) {
     const rows = om2Three4(rng, pick(rng, OM2_DISTINCT));
     const most = rng() < 0.5;
@@ -56365,43 +56389,40 @@ function om2Most4(rng) {
 }
 function om2Count4(rng) {
     if (rng() < 0.5) {
-        const rows = om2Three4(rng, pick(rng, OM2_TRIPLES));
+        const rows = om2Three4(rng, pick(rng, OM2_DISTINCT));
         const [t, n] = pick(rng, rows);
-        const choices = om2Numbers(rng, n, 6);
+        const choices = rows.map((r) => r[1]).sort((p, q) => p - q).map(String);
         return { type: 'choice', story: null, prompt: `How many friends like the ${t} best?`, choices, answer: String(n), aboutWords: om2Key(rows),
-            explain: `${om2Cap(OM2_NUM[n])}. Count the ${t} pictures in their row: ${om2Counting(n)}.`, visual: { kind: 'graph', show: om2Token(rows) }, explainVisual: null,
+            explain: om2CountSaid(n, t), visual: { kind: 'graph', show: om2Token(rows) }, explainVisual: null,
             whyNot: Object.fromEntries(choices.filter((c) => c !== String(n)).map((c) => [c, { name: om2Cap(OM2_NUM[Number(c)]), why: om2CountWhy(Number(c), n, t) }])), alsoRight: [] };
     }
+    const rows = om2Three4(rng, pick(rng, OM2_ONE_TWO));
     const d = rng() < 0.5 ? 1 : 2;
-    const fits = OM2_TRIPLES.filter(([a, b]) => a - b === d);
-    const rows = om2Three4(rng, pick(rng, fits));
-    const [[A, nA], [B, nB]] = rows;
+    const { A, nA, B, nB } = om2PairIn(rng, rows, (a, b) => a - b === d);
     const e = 3 - d;
-    const shown = shuffle(rng, rows);
+    const shown = rows;
     return { type: 'choice', story: null, prompt: `How many more friends like the ${A} best than the ${B}?`, choices: ['1', '2'], answer: String(d), aboutWords: om2Key(rows),
         explain: `${om2Cap(OM2_NUM[d])}. ${om2Cap(OM2_NUM[nA])} is ${OM2_NUM[d]} more than ${OM2_NUM[nB]}, so ${OM2_NUM[d]} more friend${d === 1 ? ' likes' : 's like'} the ${A} best.`, visual: { kind: 'graph', show: om2Token(shown) }, explainVisual: null,
-        whyNot: { [String(e)]: { name: om2Cap(OM2_NUM[e]), why: `more than ${OM2_NUM[nB]} is ${OM2_NUM[nB + e]}, and the ${A} row has ${om2Pics(nA, A)}.` } }, alsoRight: [] };
+        whyNot: { [String(e)]: { name: om2Cap(OM2_NUM[e]), why: e > d ? `is too many. The ${A} row is not ${OM2_NUM[e]} pictures longer than the ${B} row.` : `is too few. The ${A} row is more than ${OM2_NUM[e]} picture longer than the ${B} row.` } }, alsoRight: [] };
 }
 function om2YesNo4(rng) {
     const same = rng() < 0.5;
     const yes = rng() < 0.5;
-    const fits = OM2_TRIPLES.filter(([a, b]) => (same ? (a === b) === yes : yes ? a > b : a < b));
-    const rows = om2Three4(rng, pick(rng, fits));
-    const [[A, nA], [B, nB]] = rows;
-    const shown = shuffle(rng, rows);
+    const rows = om2Three4(rng, pick(rng, same ? OM2_ONE_PAIR : OM2_NOT_ALL));
+    const { A, nA, B, nB } = om2PairIn(rng, rows, (a, b) => (same ? (a === b) === yes : yes ? a > b : a < b));
+    const shown = rows;
     const answer = yes ? 'Yes' : 'No';
     const wrong = yes ? 'No' : 'Yes';
     const prompt = same ? `Do the same number of friends like the ${A} and the ${B} best?` : `Do more friends like the ${A} best than the ${B}?`;
     const explain = same ? (yes ? `Yes. The ${A} row and the ${B} row are just as long, with ${OM2_NUM[nA]} pictures each.` : `No. The ${A} row has ${om2Pics(nA, A)}, and the ${B} row has ${om2Pics(nB, B)}.`)
         : (yes ? `Yes. The ${A} row is longer, with ${om2Pics(nA, A)}, so more friends like the ${A} best.` : `No. The ${A} row is shorter, with ${om2Pics(nA, A)}, so fewer friends like the ${A} best.`);
-    const why = same ? (yes ? `would mean the ${A} row and the ${B} row are not just as long, but they are.` : `would mean the ${A} row and the ${B} row are just as long, but they are not.`)
+    const why = same ? (yes ? `would mean the ${A} row and the ${B} row are not the same, but they are.` : `would mean the ${A} row and the ${B} row are the same, but they are not.`)
         : (yes ? `would mean the ${A} row is not longer than the ${B} row, but it is longer.` : `would mean more friends like the ${A} best, but the ${A} row is shorter.`);
     return { type: 'choice', story: null, prompt, choices: yesNo(rng), answer, aboutWords: om2Key(rows), explain, visual: { kind: 'graph', show: om2Token(shown) }, explainVisual: null,
         whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
 }
 function om2Join4(rng) {
-    const fits = OM2_TRIPLES.filter((c) => c.every((n) => n <= 5) && c[0] + c[1] + c[2] <= 9);
-    const rows = om2Three4(rng, pick(rng, fits));
+    const rows = om2Three4(rng, pick(rng, OM2_TRIPLES));
     const [i, j] = shuffle(rng, [0, 1, 2]).slice(0, 2);
     const grow = (k) => rows.map(([t, n], h) => [t, h === k ? n + 1 : n]);
     const T = rows[i][0];
@@ -56410,16 +56431,14 @@ function om2Join4(rng) {
     const off = `graph:${om2Token(grow(j))}`;
     return { type: 'choice', story: `A new friend likes the ${T} best.`, prompt: 'Which graph shows the new picture put in?', choices: shuffle(rng, [ans, off]), answer: ans, aboutWords: om2Key(rows),
         explain: `${om2Cap(om2Said(ans))}. The new friend likes the ${T} best, so the ${T} row gets one more picture.`, visual: { kind: 'graph', show: om2Token(rows) }, explainVisual: null,
-        whyNot: { [off]: { name: om2Cap(om2Said(off)), why: `puts the new picture in the ${U} row, and the new friend does not like the ${U} best.` } }, alsoRight: [] };
+        whyNot: { [off]: { name: om2Cap(om2Said(off)), why: `adds a ${U} picture.` } }, alsoRight: [] };
 }
 function om2Tells4(rng) {
     const rel = pick(rng, ['more', 'less', 'same']);
-    const fits = OM2_TRIPLES.filter(([a, b]) => (rel === 'more' ? a > b : rel === 'less' ? a < b : a === b));
-    const rows = om2Three4(rng, pick(rng, fits));
-    const [[A, nA], [B, nB]] = rows;
-    const shown = shuffle(rng, rows);
+    const { rows, A, nA, B, nB } = om2Pair4(rng, (a, b) => (rel === 'more' ? a > b : rel === 'less' ? a < b : a === b));
+    const shown = rows;
     const S = { more: `More friends like the ${A} best than the ${B}.`, less: `More friends like the ${B} best than the ${A}.`, same: `The same number of friends like the ${A} and the ${B} best.` };
-    const NEEDS = { more: `would need the ${A} row to be longer than the ${B} row, and it is not.`, less: `would need the ${B} row to be longer than the ${A} row, and it is not.`, same: `would need the ${A} row and the ${B} row to be just as long, and they are not.` };
+    const NEEDS = { more: `would need the ${A} row to be longer than the ${B} row, and it is not.`, less: `would need the ${B} row to be longer than the ${A} row, and it is not.`, same: 'would need the two rows to be just as long, and they are not.' };
     const answer = S[rel];
     return { type: 'choice', story: null, prompt: `What does the graph tell us about the ${A} and the ${B}?`, choices: shuffle(rng, [S.more, S.less, S.same]), answer, heardChoices: true, aboutWords: om2Key(rows),
         explain: `${answer} The ${A} row has ${om2Pics(nA, A)}, and the ${B} row has ${om2Pics(nB, B)}.`, visual: { kind: 'graph', show: om2Token(shown) }, explainVisual: null,
@@ -75758,6 +75777,7 @@ const PREK_TAUGHT = [
             { framework: 'CCSS', code: 'ELOF.P-MATH.6', text: 'Understands addition as adding to and understands subtraction as taking away from.', moduleIds: ['one-more-one-fewer'] },
             { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['red-and-blue', 'yellow-and-green'] },
             { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['red-and-blue', 'yellow-and-green', 'find-the-match', 'match-the-animals'] },
+            { framework: 'CCSS', code: 'ELOF.P-SCI.6', text: 'Analyzes results, draws conclusions, and communicates results.', moduleIds: ['our-class-graph'] },
             { framework: 'TEKS', code: 'PK3.IX.B.1', text: 'Child participates in activities that develop small muscle strength and coordination with adult support.', moduleIds: ['first-marks', 'three-dots'] },
             { framework: 'TEKS', code: 'PK3.IX.B.2', text: 'Child participates in activities that require eye-hand Coordination with adult support.', moduleIds: ['first-marks', 'three-dots'] },
             { framework: 'TEKS', code: 'PK3.IV.C.4', text: 'Child demonstrates emerging directionality (e.g., top to bottom, left to right), though placement may be inconsistent.', moduleIds: ['first-marks'] },
@@ -75771,6 +75791,7 @@ const PREK_TAUGHT = [
             { framework: 'TEKS', code: 'PK3.V.C.2', text: 'Child explores the capacity of containers through hands-on experiences with liquids and other materials and uses language including full or empty with support.', moduleIds: ['full-and-empty'] },
             { framework: 'TEKS', code: 'PK3.V.C.3', text: 'Child explores the weights of objects through hands-on experiences using language including heavy or light with support.', moduleIds: ['heavy-and-light'] },
             { framework: 'TEKS', code: 'PK3.V.C.4', text: 'Child recognizes the passage of time within a day using language including now, next, or later with support.', moduleIds: ['now-next-later'] },
+            { framework: 'TEKS', code: 'PK3.V.D.4', text: 'Child participates in group activities of collecting data and contributing to creating a simple graph or chart with adult support.', moduleIds: ['our-class-graph'] },
             { framework: 'TEKS', code: 'PK3.I.C.1', text: 'Child begins to use effective verbal and nonverbal communication skills, home language, assistive communication, or other preferred methods to develop positive relationships with adults and peers.', moduleIds: ['please-and-thank-you', 'talk-with-a-friend'] },
             { framework: 'TEKS', code: 'PK3.I.A.1', text: 'Child is building awareness of where own body is in space and an understanding of personal boundaries.', moduleIds: ['talk-with-a-friend', 'my-body-my-space'] },
             { framework: 'TEKS', code: 'PK3.I.A.2', text: 'Child can identify some of their own physical attributes and indicate some personal preferences when prompted.', moduleIds: ['my-body-my-space', 'like-and-can-do'] },
@@ -75918,6 +75939,7 @@ const PREK_TAUGHT = [
             { framework: 'TEKS', code: 'PK4.V.D.1', text: 'Child sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different.', moduleIds: ['colours', 'same-and-different', 'match-the-vehicles', 'match-the-things', 'match-the-water-animals', 'match-the-land-animals', 'match-the-shapes', 'match-the-solids'] },
             { framework: 'TEKS', code: 'PK4.V.D.2', text: 'Child duplicates simple repeating AB AAB, and ABB patterns using objects, actions, or sounds.', moduleIds: ['copy-a-pattern'] },
             { framework: 'TEKS', code: 'PK4.V.D.3', text: 'Child extends and creates simple repeating AB, AAB, or ABB patterns using objects, actions, or sounds with support.', moduleIds: ['patterns'] },
+            { framework: 'TEKS', code: 'PK4.V.D.4', text: 'Child participates in group activities of collecting data, contributing to creating a simple graph or chart, and describing the results with adult support.', moduleIds: ['reading-a-picture-graph'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.1', text: 'Knows number names and the count sequence.', moduleIds: ['count-to-3', 'connect-the-dots', 'count-to-thirty'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.3', text: 'Understands the relationship between numbers and quantities.', moduleIds: ['count-to-3', 'more-and-fewer-5', 'show-ten'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.4', text: 'Compares numbers.', moduleIds: ['more-and-fewer-5', 'which-came-first', 'which-came-second'] },
@@ -75933,6 +75955,7 @@ const PREK_TAUGHT = [
             { framework: 'TEKS', code: 'PK4.VI.C.1', text: 'Child describes the characteristics of living organisms.', moduleIds: ['match-the-water-animals', 'match-the-land-animals'] },
             { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['colours'] },
             { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['match-the-vehicles', 'match-the-things', 'match-the-land-animals', 'which-is-heavier'] },
+            { framework: 'CCSS', code: 'ELOF.P-SCI.6', text: 'Analyzes results, draws conclusions, and communicates results.', moduleIds: ['reading-a-picture-graph'] },
             { framework: 'TEKS', code: 'PK4.I.B.1.a', text: 'Child follows classroom expectations (rules, routines and procedures) with occasional reminders.', moduleIds: ['taking-turns', 'remember-the-rules'] },
             { framework: 'TEKS', code: 'PK4.I.B.2.c', text: 'Child uses calming strategies to regulate emotions with decreasing adult assistance', moduleIds: ['taking-turns', 'feelings-show'] },
             { framework: 'TEKS', code: 'PK4.I.C.5', text: 'Child uses simple problem-solving strategies when experiencing conflicts with others and seeks adult support when necessary.', moduleIds: ['taking-turns', 'good-friend'] },
@@ -91528,6 +91551,8 @@ const COLOR_PAGES = {
     'which-is-heavier': ['D369', 'A pan balance on a low classroom table, its two pans empty and its beam level, with a big kitchen sponge and a rock as big as a child\'s fist beside it on the table'],
     'now-next-later': ['D370', 'A small bed with a pillow and a blanket under a window, a round moon and two stars outside the window'],
     'morning-and-afternoon': ['D371', 'A breakfast table with one bowl, one spoon and one cup on it, and a window behind it with the sun coming up over a round hill'],
+    'our-class-graph': ['D372', 'A big sheet of paper on an easel in a classroom, a picture graph with a row of dog pictures and a shorter row of pig pictures, each picture in its own square, every square one size, both rows starting at the left side'],
+    'reading-a-picture-graph': ['D373', 'A picture graph on a classroom wall with a row of dog pictures, a row of pig pictures and a row of bird pictures, each picture in its own square, every square one size, every row starting at the left side, and a small round rug on the floor in front of it'],
 };
 STORIES["red-and-blue"].audio = ["[cheerful] Mia had a bucket of red balls, red like a strawberry. [playful] Sam had a bucket of blue balls, blue like the sky.", "[excited] They tipped both buckets out on the grass, and the balls rolled together into one jumble.", "[warmly] Time to tidy up, said Mia's mom. [puzzled] Mia looked at the jumble and scratched her head. Which balls are mine? she asked.", "[thoughtful] She picked up one ball and felt it, and then another. [slowly] They were the same size and the same shape, and they felt the same.", "[gently] Colors help us tell things apart, said Mia's mom. [curious] Mia looked again, [delighted] and she grinned. Mine are the red ones! she said.", "[proud] Mia put the red ones together in her bucket, and Sam put the blue ones together in his.", "[slowly, warmly] Red and blue are colors. Colors help us tell things apart and sort them into groups."];
 STORIES["find-the-match"].audio = ["[excited] Snow! Leo wanted to go out, so he needed his mittens. [curious] He found one, and it was red.", "[worried] One mitten, but two hands, so one hand would be cold. [whispering] Where was the other one?", "[rushed] Leo tipped the basket over, and out came mittens and gloves of every kind. [amazed] Blue ones, black ones and striped ones.", "[thoughtful] He held up a blue mitten, the same shape as his, but not the same color. [curious] Then he found a red glove with fingers. [disappointed] Same color, but not the same shape!", "[gasps] At last he saw it, a red mitten, just like the first. He put them side by side, the same shape and the same color. [delighted] A match!", "[happy] Two red mittens meant two warm hands, and Leo ran out to play in the snow with Dad.", "[slowly, warmly] The same means just alike, the same shape and the same color."];
@@ -91968,7 +91993,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-17 10:39 AM CST';
+const BUILD_STAMP = '2026-12-17 11:55 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -95636,6 +95661,7 @@ function OM1Day({ show = [], size = 110, tile = false, paper = false }) {
 const OM2_CELL = 30;
 const OM2_GAP = 5;
 const OM2_LEFT = 11;
+const OM2_GROW = { dog: [1.12, 52], pig: [1.12, 52], fish: [1.4, 50], bird: [1.3, 54] };
 function OM2Graph({ show = '', size = 230, tile = false, paper = false }) {
     const rows = om2Rows(show);
     if (!rows)
@@ -95653,7 +95679,7 @@ function OM2Graph({ show = '', size = 230, tile = false, paper = false }) {
                 ? react_1.default.createElement("g", { key: k },
                     react_1.default.createElement("rect", { x: x, y: y, width: OM2_CELL, height: OM2_CELL, rx: "4", fill: "#FFFFFF", stroke: e, strokeWidth: "1.8" }),
                     react_1.default.createElement("g", { transform: `translate(${x + 2} ${y + 2})` },
-                        react_1.default.createElement(IconPic, { name: t, size: OM2_CELL - 4 })))
+                        react_1.default.createElement(IconPic, { name: t, size: OM2_CELL - 4, grow: OM2_GROW[t] || null })))
                 : react_1.default.createElement("rect", { key: k, x: x + 0.9, y: y + 0.9, width: OM2_CELL - 1.8, height: OM2_CELL - 1.8, rx: "4", fill: "none", stroke: e, strokeWidth: "1.3", strokeDasharray: "3 3", opacity: "0.75" });
         })))));
 }
@@ -96018,7 +96044,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
             react_1.default.createElement(OM1Day, { show: visual.show || [], size: at(typeof visual.size === 'number' ? visual.size : 110), paper: true }));
     if (visual.kind === 'graph')
         return react_1.default.createElement("div", { style: { padding: '6px 0' } },
-            react_1.default.createElement(OM2Graph, { show: visual.show || '', size: at(typeof visual.size === 'number' ? visual.size : 230), paper: true }));
+            react_1.default.createElement(OM2Graph, { show: visual.show || '', size: at(typeof visual.size === 'number' ? visual.size : 260), paper: true }));
     if (visual.kind === 'weigh')
         return react_1.default.createElement("div", { style: { padding: '6px 0' } }, Array.isArray(visual.on) || Array.isArray(visual.scales) ? react_1.default.createElement(OK1Scale, { on: visual.on || null, scales: visual.scales || null, size: at(typeof visual.size === 'number' ? visual.size : (visual.scales ? 80 : 150)), paper: true }) : react_1.default.createElement(OK1Things, { show: visual.show || [], size: at(typeof visual.size === 'number' ? visual.size : 100), paper: true }));
     if (visual.kind === 'trace')

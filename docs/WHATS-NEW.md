@@ -9,6 +9,12 @@ The newest block is what educators see once, in a pop-up on the classroom page, 
 
 
 
+## December 17, 2026 (every kind of question in Which holds more?)
+
+- In Which holds more?, the pre-K 4 lesson about pouring, a practice round now passes only when your child gets every kind of question right at least once. Until now, four right out of five passed, so a child who always missed one kind, like the questions that pour into a container with room to spare, could still pass every round.
+- When your child misses a kind of question early in a round, the last question asks that kind again with a new question, so a round is still five questions. A child who knows the lesson and slips once early on still passes, and a child with one idea left to learn meets that kind first in the next round. Your report on the lesson says why a round with four right answers was not a pass.
+- We are trying this on one lesson first, to see how it works for real children, before every pre-K lesson does the same.
+
 ## December 16, 2026 (two new pre-K lessons about heavy and light)
 
 - Two new pre-K lessons are about how heavy things are. Three-year-olds learn heavy and light in Heavy and light: a feather is light, so it is easy to lift, and a big rock is heavy, so it is hard to lift and pulls your arms down. Four-year-olds compare two things in Which is heavier?, and learn that heavier means it weighs more and lighter means it weighs less.

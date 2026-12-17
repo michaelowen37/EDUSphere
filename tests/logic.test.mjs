@@ -2975,13 +2975,13 @@ const om3tWhich = (move) => (q) => { if (q.story || q.visual) return null; const
   const hit = q.choices.filter((c, i) => om3tSame(ts[i], want)); return hit.length === 1 ? hit[0] : null; };
 // Yes or no (both lessons): are there four ducks now, is three and one more four; are three birds left, is four take away one three.
 const om3tYesNo = (move) => (q) => { const s = om3tTold(q, move); if (!s || JSON.stringify([...q.choices].sort()) !== '["No","Yes"]') return null; const n = om3tEnd(s); let m = null;
-  const sum = move === 'in' ? /^Is ([a-z]+) and ([a-z]+) more ([a-z]+)\?$/.exec(q.prompt) : /^Is ([a-z]+) take away ([a-z]+) ([a-z]+)\?$/.exec(q.prompt);
+  const sum = move === 'in' ? /^Is ([a-z]+) and ([a-z]+) more ([a-z]+)\?$/.exec(q.prompt) : /^Does ([a-z]+) take away ([a-z]+) leave ([a-z]+)\?$/.exec(q.prompt);
   const now = move === 'in' ? /^(?:Is|Are) there ([a-z]+) (ducks?|birds?) now\?$/.exec(q.prompt) : /^(?:Is|Are) ([a-z]+) (ducks?|birds?) left\?$/.exec(q.prompt);
   if (sum && om3tWord(sum[1]) === s.first && om3tWord(sum[2]) === s.k) m = om3tWord(sum[3]);
   else if (now && om3tThing(now[2])[0] === s.t) m = om3tWord(now[1]);
   return m >= 1 ? (m === n ? 'Yes' : 'No') : null; };
-// Which story matches this picture (both lessons): the one story of the three that is the picture's own, by this test's reading.
-const om3tStoryOf = (q) => { const v = om3tShown(q); if (!v || !v.move || q.story || q.prompt !== 'Which story matches this picture?' || q.choices.length !== 3) return null;
+// Which story goes with this picture (both lessons): the one story of the three that is the picture's own, by this test's reading.
+const om3tStoryOf = (q) => { const v = om3tShown(q); if (!v || !v.move || q.story || q.prompt !== 'Which story goes with this picture?' || q.choices.length !== 3) return null;
   const read = q.choices.map(om3tStory); if (!read.every(Boolean)) return null; const hit = q.choices.filter((c, i) => om3tSame(read[i], v)); return hit.length === 1 ? hit[0] : null; };
 // Listen, a story, which picture shows the ducks now, or the ducks that are left (both lessons): the tile of the count the story ends on,
 // among a tile of every count of its kind.
@@ -27851,7 +27851,7 @@ const om3tReason = (q, c, w) => { const bad = []; let n = 1; const ctx = om3tCtx
   if (w.name !== c) bad.push(`name of ${c}: ${w.name}`); n += 1; let r = null; const all = S ? S.all : null; const left = S ? S.there : null;
   const truth = (v) => { if (!v) fail('false'); };
   if ((r = /^would mean (\d) and (\d) more is (not )?(\d), but it is( \d)?$/.exec(why))) truth(S && S.move === 'in' && S.first === +r[1] && S.k === +r[2] && (r[3] ? end === +r[4] : end !== +r[4]) && (r[5] ? end === +r[5] : !!r[3]));
-  else if ((r = /^would mean (\d) take away (\d) is (not )?(\d), but it is( \d)?$/.exec(why))) truth(S && S.move === 'out' && S.first === +r[1] && S.k === +r[2] && (r[3] ? end === +r[4] : end !== +r[4]) && (r[5] ? end === +r[5] : !!r[3]));
+  else if ((r = /^would mean (\d) take away (\d) (does not leave|leaves) (\d), but it (does|leaves \d)$/.exec(why))) truth(S && S.move === 'out' && S.first === +r[1] && S.k === +r[2] && (r[3] === 'does not leave' ? end === +r[4] && r[5] === 'does' : end !== +r[4] && r[5] === `leaves ${end}`));
   else if ((r = /^would mean there are not (\d) (ducks?|birds?) now, but there are$/.exec(why))) truth(S && S.move === 'in' && all === +r[1]);
   else if ((r = /^would mean there (?:is|are) (\d) (ducks?|birds?) now, but there are (\d)$/.exec(why))) truth(S && S.move === 'in' && all !== +r[1] && all === +r[3]);
   else if ((r = /^would mean (\d) (ducks?|birds?) (?:is|are) not left, but (?:it is|they are)$/.exec(why))) truth(S && S.move === 'out' && left === +r[1]);
@@ -28139,7 +28139,7 @@ const om3tLesson = async (cfg) => {
     ways: { 'p4-add-now': [{ name: 'now', ask: /^How many (?:ducks|birds) are there now\?$/ }, { name: 'all', ask: /^How many (?:ducks|birds) are there in all\?$/ }],
       'p4-add-which': [{ name: 'which', ask: /^Which picture shows [a-z]+ (?:ducks?|birds?) and [a-z]+ more (?:ducks?|birds?)\?$/ }],
       'p4-add-yesno': [{ name: 'now', ask: /^(?:Is|Are) there [a-z]+ (?:ducks?|birds?) now\?$/ }, { name: 'words', ask: /^Is [a-z]+ and [a-z]+ more [a-z]+\?$/ }],
-      'p4-add-story': [{ name: 'story', ask: /^Which story matches this picture\?$/ }], 'p4-add-make': [{ name: 'make', ask: /^Which picture shows the (?:ducks|birds) now\?$/ }] },
+      'p4-add-story': [{ name: 'story', ask: /^Which story goes with this picture\?$/ }], 'p4-add-make': [{ name: 'make', ask: /^Which picture shows the (?:ducks|birds) now\?$/ }] },
     // Where the picture tells the answer to a child who reads it, which is the lesson: the ones there and the ones coming counted all
     // together, and the story the picture draws.
     pictureIsLesson: { 'p4-add-now': 'the ones there at first and the ones coming, drawn, counted all together, is the lesson', 'p4-add-story': 'the story a picture draws, read from it, is the lesson' },
@@ -28155,7 +28155,7 @@ const om3tLesson = async (cfg) => {
     linePlants: (ls) => ({ now: swap(ls, /^Two and one more make three\. Count them all/, (l) => ({ ...l, say: l.say.replace('Now there are three ducks!', 'Now there are four ducks!') })),
       make: swap(ls, /^Two and one more make three\. Count/, (l) => ({ ...l, say: l.say.replace('Two and one more make three.', 'Two and one more make four.') })),
       arrow: swap(ls, /^Here comes one more duck/, (l) => ({ ...l, show: { kind: 'sum', show: 'duck3.out1' } })),
-      story: swap(ls, /^Which story matches this picture\?/, (l) => ({ ...l, show: { kind: 'sum', show: 'bird3.in2' } })),
+      story: swap(ls, /^Which story goes with this picture\?/, (l) => ({ ...l, show: { kind: 'sum', show: 'bird3.in2' } })),
       heard: swap(ls, /^Listen\./, (l) => ({ ...l, say: l.say.replace('The picture of four ducks!', 'The picture of five ducks!') })),
       came: swap(ls, /^Listen\./, (l) => ({ ...l, show: { ...l.show, b: { kind: 'sum', show: 'duck2' } } })) }),
     nears: (nearOf) => ({ now: nearOf('p4-add-now', () => true, (q) => ({ ...q, visual: { kind: 'sum', show: q.visual.show.replace(/in(\d)/, (m, d) => `in${+d === 1 ? 2 : 1}`) } })),
@@ -28177,8 +28177,8 @@ const om3tLesson = async (cfg) => {
     quotes: ['V.A.10 (uses objects or pictorial models to represent real-world subtraction problems from a set of 5.)', 'P-MATH 6 (understands addition as adding to and understands subtraction as taking away from), whose 48 to 60 month progression reads "Solves addition problems by joining objects together and subtraction problems by separating, using manipulatives and fingers to represent objects."'],
     ways: { 'p4-take-left': [{ name: 'left', ask: /^How many (?:ducks|birds) are left\?$/ }, { name: 'away', ask: /^[A-Z][a-z]+ take away [a-z]+ leaves how many\?$/ }],
       'p4-take-which': [{ name: 'away', ask: /^Which picture shows [a-z]+ (?:ducks?|birds?), and [a-z]+ (?:goes away|go away|flies away|fly away)\?$/ }, { name: 'more', ask: /^Which picture shows [a-z]+ (?:ducks?|birds?), and [a-z]+ more (?:ducks?|birds?) comes?\?$/ }],
-      'p4-take-yesno': [{ name: 'left', ask: /^(?:Is|Are) [a-z]+ (?:ducks?|birds?) left\?$/ }, { name: 'words', ask: /^Is [a-z]+ take away [a-z]+ [a-z]+\?$/ }],
-      'p4-take-story': [{ name: 'story', ask: /^Which story matches this picture\?$/ }], 'p4-take-make': [{ name: 'make', ask: /^Which picture shows the (?:ducks|birds) that are left\?$/ }] },
+      'p4-take-yesno': [{ name: 'left', ask: /^(?:Is|Are) [a-z]+ (?:ducks?|birds?) left\?$/ }, { name: 'words', ask: /^Does [a-z]+ take away [a-z]+ leave [a-z]+\?$/ }],
+      'p4-take-story': [{ name: 'story', ask: /^Which story goes with this picture\?$/ }], 'p4-take-make': [{ name: 'make', ask: /^Which picture shows the (?:ducks|birds) that are left\?$/ }] },
     pictureIsLesson: { 'p4-take-left': 'the ones still in their place, drawn, counted, is the lesson', 'p4-take-story': 'the story a picture draws, its arrow read, is the lesson' },
     askedIsLesson: { 'p4-take-left': 'the story told is the problem, its count worked out from its numbers, which is the lesson', 'p4-take-which': 'the story asked for is the picture to find, its arrow the way they go, which is the lesson',
       'p4-take-yesno': 'the story told and the count asked, worked out from its numbers, is the lesson', 'p4-take-make': 'the story heard is the problem, the picture of the ones left the answer, which is the lesson' }, tilesIsLesson: {},
@@ -28194,12 +28194,12 @@ const om3tLesson = async (cfg) => {
       leaves: swap(ls, /^Four take away one leaves three\. Count/, (l) => ({ ...l, say: l.say.replace('Four take away one leaves three.', 'Four take away one leaves two.') })),
       arrow: swap(ls, /^One bird flies away!/, (l) => ({ ...l, show: { kind: 'sum', show: 'bird3.in1' } })),
       arrows: swap(ls, /^Look at the arrows\./, (l) => ({ ...l, show: { ...l.show, b: { kind: 'sum', show: 'duck3.in2' } } })),
-      story: swap(ls, /^Which story matches this picture\?/, (l) => ({ ...l, show: { kind: 'sum', show: 'bird4.out1' } })),
+      story: swap(ls, /^Which story goes with this picture\?/, (l) => ({ ...l, show: { kind: 'sum', show: 'bird4.out1' } })),
       heard: swap(ls, /^Listen\./, (l) => ({ ...l, say: l.say.replace('The picture of one duck!', 'The picture of four ducks!') })) }),
     nears: (nearOf) => ({ left: nearOf('p4-take-left', () => true, (q) => ({ ...q, visual: { kind: 'sum', show: q.visual.show.replace(/(\d)\.out(\d)/, (m, a, k) => `${+a === 5 ? 4 : +a + 1}.out${k}`) } })),
       which: nearOf('p4-take-which', (q) => /, and \w+ (?:go|goes|fly|flies) away\?$/.test(q.prompt), (q) => { const m = /^Which picture shows (\w+) (\w+), and (\w+) \w+ away\?$/.exec(q.prompt); const t = om3tThing(m[2])[0]; const k2 = om3tWord(m[3]) === 1 ? 2 : 1;
         return { ...q, prompt: `Which picture shows ${m[1]} ${m[2]}, and ${OM3T_NUM[k2]} ${OM3T_THINGS[t].go[k2 === 1 ? 0 : 1]}?` }; }),
-      yesno: nearOf('p4-take-yesno', (q) => /^Is \w+ take away/.test(q.prompt) && q.answer === 'Yes', (q) => ({ ...q, prompt: q.prompt.replace(/ (\w+)\?$/, (m, w) => ` ${OM3T_NUM[(om3tWord(w) % 4) + 1]}?`) })),
+      yesno: nearOf('p4-take-yesno', (q) => /^Does \w+ take away/.test(q.prompt) && q.answer === 'Yes', (q) => ({ ...q, prompt: q.prompt.replace(/ (\w+)\?$/, (m, w) => ` ${OM3T_NUM[(om3tWord(w) % 4) + 1]}?`) })),
       story: nearOf('p4-take-story', () => true, (q) => ({ ...q, visual: { kind: 'sum', show: om3tTok(om3tStory(q.choices.find((c) => c !== q.answer))) } })),
       make: nearOf('p4-take-make', (q) => { const t = om3tStory(q.story.slice(8)); return t.k > 1; }, (q) => { const t = om3tStory(q.story.slice(8)); return { ...q, story: `Listen. ${om3tStoryText(om3tParse(`${t.t}${t.first}.out${t.k - 1}`))}` }; }) }),
     truthPlants: (first) => { const le = first('p4-take-left'); const wh = first('p4-take-which', (q) => { const o = q.choices.find((c) => c !== q.answer); return om3tTile(o).move !== om3tTile(q.answer).move; }); const yn = first('p4-take-yesno', (q) => q.answer === 'No' && /^(?:Is|Are) \w+ \w+ left/.test(q.prompt)); const st = first('p4-take-story', (q) => om3tShown(q).move === 'out'); const mk = first('p4-take-make', (q) => Object.values(q.whyNot).some((w) => /at first/.test(w.why)));

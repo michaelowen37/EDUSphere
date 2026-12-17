@@ -9238,6 +9238,8 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
       : Array.isArray(v.show) && v.show.length >= 1 && v.show.length <= 2 && v.show.every(thing))) problems.push('a thing or a balance the screen cannot draw'); }
     // A thing of a day or a sky (pass OM, engineer E1): one to three of OM1_MOMENTS's things or OM1_SKIES's skies, each one OM1Day draws.
     else if (q.visual && q.visual.kind === 'day') { const v = q.visual; if (!(Array.isArray(v.show) && v.show.length >= 1 && v.show.length <= 3 && v.show.every((t) => !!L.om1Of(`day:${t}`)))) problems.push('a thing of a day or a sky the screen cannot draw'); }
+    // A picture graph (pass OM, engineer E2): two to three rows, each an animal OM2Graph draws, one to six pictures (om2Rows).
+    else if (q.visual && q.visual.kind === 'graph') { const rows = L.om2Rows(q.visual.show); if (!(rows && rows.length >= 2 && rows.length <= 3)) problems.push('a picture graph the screen cannot draw'); }
     else if (q.visual && q.visual.kind === 'things') { if (!(q.visual.name === 'block' && Number.isInteger(q.visual.count) && q.visual.count >= 1 && q.visual.count <= 10 && [undefined, 'big', 'little'].includes(q.visual.look))) problems.push('blocks out of range'); }
     else if (q.visual && !(q.visual.shaded >= 0 && q.visual.shaded <= q.visual.parts)) problems.push('visual out of range');
     // A face choice (pass MD) is one of the feelings FeelingFace draws (four, and since pass MN worried and embarrassed), and a
@@ -18883,8 +18885,8 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   // (engineer E1) a picture of where a thing is (where:cat-under-table), and since pass OI (engineer E1) a row of pieces in a pattern
   // (row:red.blue.red.blue), and since pass OJ (engineer E1) a container drawn full, empty or part full (fill:cup-full, hold:glass-spill),
   // and since pass OK (engineer E1) a thing to weigh or a balance with two things on it (weigh:rock, scale:box.rock.right), and since pass OM
-  // (engineer E1) a thing of a day or a sky (day:lunch, day:morning1), as in the tool.
-  const wordy = (a) => typeof a === 'string' && !/\d/.test(a) && a.trim().split(/\s+/).length <= 3 && !STOP.has(a.toLowerCase().replace(/[.!]$/, '')) && !/^(dots|shape|item|pic|art|icon|swatch|letters|solid|face|sticks|where|row|fill|hold|weigh|scale|day):/.test(a) && a.length > 1;
+  // (engineer E1) a thing of a day or a sky (day:lunch, day:morning1), and since pass OM (engineer E2) a picture graph (graph:dog3.pig2), as in the tool.
+  const wordy = (a) => typeof a === 'string' && !/\d/.test(a) && a.trim().split(/\s+/).length <= 3 && !STOP.has(a.toLowerCase().replace(/[.!]$/, '')) && !/^(dots|shape|item|pic|art|icon|swatch|letters|solid|face|sticks|where|row|fill|hold|weigh|scale|day|graph):/.test(a) && a.length > 1;
   const untaught = (m) => { const ex = m.lesson.example || {}; const taught = [...m.lesson.paragraphs, m.lesson.keyIdea, ex.caption || '', ex.formula || '', ex.text || '', ...(m.lesson.script || []).map((x) => x.say)].join(' ').toLowerCase();
     for (const g of new Set(m.generators)) for (let seed = 1; seed <= 40; seed++) { const q = L.generateQuestion(g, seed); if (q.type !== 'choice' || !wordy(q.answer)) continue; const a = String(q.answer).toLowerCase().replace(/[.!]$/, ''); if (!taught.includes(a) && !`${q.story || ''} ${q.prompt || ''}`.toLowerCase().includes(a)) return true; } return false; };
   const flagged = L.MODULES.filter((m) => L.getCourse(m.courseId).subject !== 'Reading' && untaught(m)); const history = flagged.filter((m) => ['History', 'Science'].includes(L.getCourse(m.courseId).subject));

@@ -114,6 +114,10 @@ const PICTURE_NAMES = {
   // rest, park, supper), and a sky by morning or afternoon (om1Heard). What the line says of each one's place in the day, and that the
   // picture shows it, the rules test's truth judge reads (om1tLesson).
   day: { every: true, unnamed: (h, said) => L.om1Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.om1Heard(t)})\\b`, 'i').test(said)).map((t) => L.om1Name(t)) },
+  // Pass OM (engineer E2): a picture graph (Our class graph and Reading a picture graph), named by every animal it has a row of (om2Nouns:
+  // the dog, the pig, the fish, the bird). What the line says of each row's count and length, and that the graph shows it, the rules test's
+  // truth judge reads (om2tLesson).
+  graph: { every: true, unnamed: (h, said) => L.om2Nouns(h).filter((t) => !new RegExp(`\\b${t}\\b`, 'i').test(said)).map((t) => `the ${t}`) },
 };
 // Every other kind a lesson line shows, with its reason: none is a drawn thing a word names. A pair and a row are on neither list, since
 // they only hold other pictures, which the judge walks into.

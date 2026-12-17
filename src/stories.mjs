@@ -13152,6 +13152,11 @@ export const COLOR_PAGES = {
   // black lines that claims no clock time. The bowl, the spoon and the cup hold no food, and nothing carries a letter or a numeral.
   'now-next-later': ['D370', 'A small bed with a pillow and a blanket under a window, a round moon and two stars outside the window'],
   'morning-and-afternoon': ['D371', 'A breakfast table with one bowl, one spoon and one cup on it, and a window behind it with the sun coming up over a round hill'],
+  // Pass OM (engineer E2), the two lessons on a picture graph: pre-K 3's easel with a dog row and a shorter pig row, and pre-K 4's wall
+  // graph with dog, pig and bird rows, each picture in a square of one size and every row from the left side, as the lessons draw them.
+  // Neither page states a count, and nothing carries a letter or a numeral.
+  'our-class-graph': ['D372', 'A big sheet of paper on an easel in a classroom, a picture graph with a row of dog pictures and a shorter row of pig pictures, each picture in its own square, every square one size, both rows starting at the left side'],
+  'reading-a-picture-graph': ['D373', 'A picture graph on a classroom wall with a row of dog pictures, a row of pig pictures and a row of bird pictures, each picture in its own square, every square one size, every row starting at the left side, and a small round rug on the floor in front of it'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

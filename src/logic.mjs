@@ -6689,6 +6689,63 @@ function PREK3_MODULES() { return [
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.4 (recognizes the passage of time within a day using language including now, next, or later with support.), in part, since the lesson teaches now, what we are doing right now, next, what comes right after now, and later, what comes some time from now, with one child\'s day in order, waking up, breakfast, playing with blocks, lunch, the park and bedtime, says that a thing that came earlier is done already, and asks the child what comes next, which comes later, whether a thing of the day is now, next or later, yes or no about what comes next and what comes later, and which of two things told is now, next or later, the voice and a grown-up near the support, with a turn of the child\'s own to tell a grown-up what the child is doing now and what the child will do next, while the child\'s own use of the words now, next and later in talk about the child\'s own day is the child\'s own, which the app cannot hear (EARMARKS E12).'],
     generators: ['p3-day-next', 'p3-day-later', 'p3-day-when', 'p3-day-yesno', 'p3-day-told'],
   },
+  // Our class graph (pass OM, engineer E2, PK3 V.D.4 in part, with Head Start's P-SCI 6 in part; the lead's design, engineer E2's words). In
+  // plain terms: a class collects answers by asking every friend a question, which animal do you like best, and a grown-up keeps track in a
+  // picture graph, one picture for each friend in the row of the animal that friend likes best. Every picture is the same size and every row
+  // starts at the same side, so the longer row has more, and counting a row's pictures tells how many friends like that animal best
+  // (kindergarten's Picture graphs says the same of one thing in each same-size space). The lesson builds one class's graph line by line,
+  // three friends who like the dog best and two who like the pig best, says every count and every word its questions use, and models each
+  // way its banks ask in the bank's own words with the answer next: which row a new friend's picture goes in, which graph shows what friends
+  // told, which row has more, how many friends like an animal best, and yes or no about which row is longer. V.D.4's "with adult support" is
+  // the grown-up who keeps track and the voice; the child's own taking part in a class's collecting and graph making is the child's own,
+  // which the app cannot see, so the turn has the child ask a grown-up which animal they like best and tell which row their picture goes in.
+  // Hattie, a new name read against every early-years name by its letters and its sound, likes the dog best on the second line; the class
+  // and its teacher make the graph in its painting, P253, on its first line. It builds on Show how many, which counts groups of up to five,
+  // and on More and fewer before it. Line 12, the turn, shows no picture; every other line shows the animals or the graphs it names, the
+  // graphs drawn by OM2Graph in src/ui.jsx.
+  {
+    id: 'our-class-graph',
+    skill: 'Comparing',
+    order: 41,
+    requires: ['show-how-many'],
+    requiresWhy: 'Our class graph counts the pictures in a row, up to five, and finds which row has more, so it builds on Show how many, which counts groups of up to five one thing at a time, after More and fewer.',
+    title: 'Our class graph',
+    tagline: 'One picture for each friend',
+    lesson: {
+      paragraphs: ['A class can ask every friend a question, like which animal do you like best. Each friend tells, and a grown-up keeps track.',
+        'In a picture graph, each friend gets one picture, in the row of the animal that friend likes best. Every picture is the same size, and every row starts at the same side.',
+        'The longer row has more pictures, so more friends like that animal best. The shorter row has fewer. Count the pictures in a row to find how many friends like that animal best.',
+        'Try it with a grown-up. Ask which animal they like best, and tell which row their picture goes in.'],
+      keyIdea: 'One picture for each friend, in its row. The longer row has more.',
+      example: { kind: 'graph', show: 'dog3.pig2', caption: 'Three friends like the dog best, and two friends like the pig best. The dog row is longer, so more friends like the dog best.' },
+      // P253 paints Hattie putting her dog picture in the dog row with the teacher beside, on the second line, which says it
+      // (docs/ART-REQUESTS.md). Until it is painted, the line's graph shows.
+      pictures: [{ serial: 'P253', alt: 'A small girl with golden hair in a topknot and medium brown skin in a teal overall dress, pressing one more dog picture into the dog row of a picture graph on a big sheet of paper on a classroom wall, the graph a row of dog pictures and a row of pig pictures, each picture the same size in its own square and both rows starting at the left side, and her teacher kneeling right beside her, a man with dark-brown hair in a short fade and medium brown skin in a forest-green cardigan, both smiling', step: 1 }],
+      script: [
+        { say: 'Our class asks every friend a question. Which animal do you like best, the dog or the pig?', show: { kind: 'pair', a: { kind: 'icon', name: 'dog' }, b: { kind: 'icon', name: 'pig' } } },
+        // Collecting the answers: one picture for each friend, in that animal's row, the grown-up keeping track (P253 paints it).
+        { say: 'Each friend tells, and a grown-up keeps track in a picture graph. Hattie likes the dog best, so one dog picture goes in the dog row.', show: { kind: 'graph', show: 'dog1' } },
+        { say: 'The next friend likes the pig best, so one pig picture goes in the pig row, under the dog row. One picture for each friend, in the row of the animal that friend likes best.', show: { kind: 'graph', show: 'dog1.pig1' } },
+        // The put kind, in its bank's words with its answer next.
+        { say: 'A new friend likes the dog best. Which row does the new picture go in? The dog! Now the dog row has two pictures, and the pig row has one.', show: { kind: 'graph', show: 'dog2.pig1' } },
+        { say: 'More friends tell, and the graph grows to three dog pictures and two pig pictures. Every picture is the same size, and every row starts at the same side, so we can see which row is longer.', show: { kind: 'graph', show: 'dog3.pig2' } },
+        // The count kind: counting a row, one picture at a time, and its question with the answer next.
+        { say: 'Here is our class graph, with a dog row and a pig row. Count the dog pictures in their row: one, two, three. Three friends like the dog best!', show: { kind: 'graph', show: 'dog3.pig2' } },
+        { say: 'How many friends like the pig best? Two! Count the pig pictures in their row: one, two. The dog row, above it, has three pictures.', show: { kind: 'graph', show: 'dog3.pig2' } },
+        // The more kind, its first way, and then shorter and fewer, with the yes or no kind's first way both ways.
+        { say: 'Which row has more? The dog! It is longer than the pig row, with three pictures, so more friends like the dog best.', show: { kind: 'graph', show: 'dog3.pig2' } },
+        { say: 'The pig row is shorter, so fewer friends like the pig best. Is the pig row longer than the dog row? No! Is the dog row longer than the pig row? Yes!', show: { kind: 'graph', show: 'dog3.pig2' } },
+        // Another graph, a fish row and a pig row: the more kind's second way and the yes or no kind's second way.
+        { say: 'Here is a graph with a fish row and a pig row. Which animal do more friends like best? The fish! The fish row is longer, with four pictures, and the pig row has one. Do more friends like the pig best than the fish? No!', show: { kind: 'graph', show: 'fish4.pig1' } },
+        // The make kind: two graphs, one above the other, the one told on top.
+        { say: 'Listen. Two friends like the fish best, and one friend likes the dog best. Which graph shows that? The graph with two fish pictures and one dog picture! The other graph has one fish picture and two dog pictures.', show: { kind: 'pair', stack: true, a: { kind: 'graph', show: 'fish2.dog1' }, b: { kind: 'graph', show: 'fish1.dog2' } } },
+        { say: 'Now you try. Ask your grown-up which animal they like best, and tell which row their picture goes in.', show: null },
+        { say: 'One picture for each friend, in the row of the animal that friend likes best. The dog row is longer than the pig row, so more friends like the dog best.', show: { kind: 'graph', show: 'dog3.pig2' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.D.4 (participates in group activities of collecting data and contributing to creating a simple graph or chart with adult support.), in part, since the lesson teaches collecting data as a class, every friend asked which animal they like best and a grown-up keeping track, and a picture graph made from the answers, one picture for each friend in the row of the animal that friend likes best, every picture the same size and every row starting at the same side, so the longer row has more and counting a row tells how many, and asks the child which row a new friend\'s picture goes in, which graph shows what friends told, which row has more, how many friends like an animal best, and yes or no about which row is longer, the grown-up who keeps track and the voice the support, with a turn of the child\'s own to ask a grown-up which animal they like best and tell which row their picture goes in, while the child\'s own taking part in a group activity of collecting data and making a graph with the class is the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-SCI 6 (analyzes results, draws conclusions, and communicates results), whose 36 to 48 month progression reads "With adult assistance, analyzes and interprets data. Draws conclusions and provides simple descriptions of results. For example, an adult suggests counting how many dolls can be supported by a bridge before it breaks and along with the children counts, "One, two, three dolls. What happened when we put on the next doll?" A child says, "The bridge broke!"", in part, since the lesson reads a graph\'s data with the voice as the adult assistance, counting a row and finding which row has more, the conclusion that more friends like that animal best, while the child\'s own simple descriptions of results in talk, and results of an investigation such as the bridge, are the child\'s own.'],
+    generators: ['p3-graph-put', 'p3-graph-make', 'p3-graph-more', 'p3-graph-count', 'p3-graph-yesno'],
+  },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
   // terms: counting by rote is saying the numbers in order from memory, starting with one, each number its own word (P-MATH 1's 36 to 48
   // month progression), the same order every time (the stable-order principle, Ian Thompson's The principal counting principles). The
@@ -10663,6 +10720,64 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.4 (describes concepts associated with the passing of time within a day using language including now, next, later, before, after, morning, or afternoon.), in part, since the lesson teaches the morning, from waking up until lunch, when the sun is low on one side, just up over the hill, and the afternoon, after lunch and before supper, when the sun is on the other side of the sky, going down, before as earlier and after as later, and now, next and later, with one child\'s day in order, waking up, breakfast, playing with blocks, lunch, rest time, the park, supper and bedtime, and asks the child which thing of the day is in the morning or the afternoon, which picture shows the morning or the afternoon, what comes before or after a thing of the day, yes or no about before, after, the morning and the afternoon, and what comes next or later, with a turn of the child\'s own to tell a grown-up one thing the child does in the morning and one in the afternoon, while the child\'s own describing of the passing of time in talk about the child\'s own day is the child\'s own, which the app cannot hear (EARMARKS E13).'],
     generators: ['p4-day-part', 'p4-day-sky', 'p4-day-before', 'p4-day-yesno', 'p4-day-next'],
+  },
+  // Reading a picture graph (pass OM, engineer E2, PK4 V.D.4 in part, with Head Start's P-SCI 6 in part; the lead's design, engineer E2's
+  // words). In plain terms: Zeke's class asks every friend which animal they like best, a dog, a pig or a bird, and a grown-up keeps track
+  // in a picture graph, one picture for each friend in the row of the animal that friend likes best, every picture the same size and every
+  // row starting at the same side. Then the class reads what the graph tells: the longest row has the most and the shortest the fewest,
+  // two rows just as long have the same number, counting two rows finds how many more one has, a new friend's picture goes in one row and
+  // that row gets one more, and a sentence says what the graph tells about two animals. The lesson builds the class's graph, four friends
+  // who like the dog best, one the pig and three the bird, says every count and every word its questions use, and models each way its banks
+  // ask in the bank's own words with the answer next, on a second graph too, fish, pig and dog, where two rows are just as long. V.D.4's
+  // "with adult support" is the grown-up who keeps track and the voice; the child's own taking part in a class's collecting, graph making
+  // and describing of results is the child's own, which the app cannot see or hear, so the turn has the child ask a grown-up and a friend
+  // which animal they like best and tell a grown-up what they found. Zeke, a new name read against every early-years name by its letters
+  // and its sound, likes the bird best; the class and its teacher read the graph in its painting, P254, on its first line. It builds on
+  // More and fewer, which compares groups by counting each one, and on Show it to ten, which counts a group one thing at a time. Line 13,
+  // the turn, shows no picture; every other line shows the graphs it names, drawn by OM2Graph in src/ui.jsx.
+  {
+    id: 'reading-a-picture-graph',
+    skill: 'Comparing',
+    order: 45,
+    requires: ['more-and-fewer-5', 'show-ten'],
+    requiresWhy: 'Reading a picture graph counts the pictures in each row, up to six, and compares the rows, the most, the fewest, the same and how many more, so it builds on More and fewer, which compares groups by counting each one, and on Show it to ten, which counts a group one thing at a time.',
+    title: 'Reading a picture graph',
+    tagline: 'What does the graph tell us?',
+    lesson: {
+      paragraphs: ['A class can collect answers by asking every friend one question, like which animal do you like best. Each friend tells, and a grown-up keeps track in a picture graph.',
+        'Each friend gets one picture, in the row of the animal that friend likes best. Every picture is the same size, and every row starts at the same side, so a longer row has more pictures.',
+        'The longest row has the most, and the shortest row has the fewest. Two rows that are just as long have the same number. Count two rows to find how many more one row has than the other.',
+        'Then we tell what the graph shows, like more friends like the dog best than the bird. Try it with a grown-up. Ask a grown-up and a friend which animal they like best, and tell what you find out.'],
+      keyIdea: 'One picture for each friend. The longest row has the most, the shortest row has the fewest, and rows just as long have the same number.',
+      example: { kind: 'graph', show: 'dog4.pig1.bird3', caption: 'Four friends like the dog best, one friend likes the pig best, and three friends like the bird best. The dog row is the longest, so the most friends like the dog best.' },
+      // P254 paints Zeke pointing at the bird row of his class's graph with his teacher beside, on the first line, which says the
+      // class asks every friend (docs/ART-REQUESTS.md). Until it is painted, the line's graph shows.
+      pictures: [{ serial: 'P254', alt: 'A small boy with black hair in a short mohawk and medium brown skin in a mustard-yellow t-shirt, sitting on a rug and pointing at the bird row of a big picture graph on an easel, the graph a row of dog pictures, a row of pig pictures and a row of bird pictures, each picture the same size in its own square and every row starting at the left side, and his teacher sitting right beside him on a low chair, a woman with silver hair in a topknot and dark brown skin in a coral cardigan, both smiling', step: 0 }],
+      script: [
+        { say: 'Zeke\'s class asks every friend a question. Which animal do you like best, the dog, the pig or the bird? Each friend tells, and a grown-up keeps track in a picture graph.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
+        // One picture for each friend, in its row, the pictures one size and the rows starting at one side.
+        { say: 'Each friend gets one picture, in the row of the animal that friend likes best: a dog row, a pig row and a bird row. Zeke likes the bird best, so one of the bird pictures is his. Every picture is the same size, and every row starts at the same side.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
+        // The count kind's first way, and the counting of every row.
+        { say: 'Let\'s count each row. One, two, three, four dog pictures, and one pig picture. How many friends like the bird best? Three! Count the bird pictures in their row: one, two, three.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
+        // The most kind, both ways.
+        { say: 'Which row has the most? The dog! It is the longest row, with four dog pictures, so the most friends like the dog best. The pig row and the bird row are shorter.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
+        { say: 'Which row has the fewest? The pig! It is the shortest row, with one pig picture, so the fewest friends like the pig best. The dog row and the bird row are longer.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
+        // The count kind's second way, how many more, by one and by two.
+        { say: 'How many more friends like the dog best than the bird? One! Four is one more than three, so one more friend likes the dog best. How many more friends like the bird best than the pig? Two! Three is two more than one, so two more friends like the bird best.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
+        // Another graph, where two rows are just as long: the yes or no kind's two ways, each both ways.
+        { say: 'Here is another class\'s graph, with a fish row, a pig row and a dog row. Do the same number of friends like the fish and the pig best? Yes! The fish row and the pig row are just as long, with two pictures each.', show: { kind: 'graph', show: 'fish2.pig2.dog3' } },
+        { say: 'Do the same number of friends like the dog and the pig best? No! The dog row has three dog pictures, and the pig row has two pig pictures. Only the fish row and the pig row are just as long.', show: { kind: 'graph', show: 'fish2.pig2.dog3' } },
+        { say: 'Do more friends like the dog best than the fish? Yes! The dog row is longer, with three dog pictures, so more friends like the dog best. Do more friends like the pig best than the dog? No! The pig row is shorter, with two pig pictures, so fewer friends like the pig best.', show: { kind: 'graph', show: 'fish2.pig2.dog3' } },
+        // The tells kind: a sentence that says what the graph tells, more and the same.
+        { say: 'What does the graph tell us about the dog and the fish? More friends like the dog best than the fish, since the dog row is longer, with three pictures. What does the graph tell us about the fish and the pig? The same number of friends like the fish and the pig best.', show: { kind: 'graph', show: 'fish2.pig2.dog3' } },
+        // The join kind: Zeke's class graph again, and a new friend's picture put in, the graph that shows it on top.
+        { say: 'Back to Zeke\'s class. A new friend likes the pig best. Which graph shows the new picture put in? The graph with four dog pictures, two pig pictures and three bird pictures! The pig row gets one more picture, and the other graph puts it in the dog row.', show: { kind: 'pair', stack: true, a: { kind: 'graph', show: 'dog4.pig2.bird3' }, b: { kind: 'graph', show: 'dog5.pig1.bird3' } } },
+        { say: 'Now you try. Ask a grown-up and a friend which animal they like best, and tell your grown-up what you find out.', show: null },
+        { say: 'One picture for each friend. In Zeke\'s class graph, the dog row is the longest, so the most friends like the dog best. The pig row is the shortest, with the fewest, and the bird row has three.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.D.4 (participates in group activities of collecting data, contributing to creating a simple graph or chart, and describing the results with adult support.), in part, since the lesson teaches collecting data as a class, every friend asked which animal they like best and a grown-up keeping track, and a picture graph made from the answers, one picture for each friend in the row of the animal that friend likes best, every picture the same size and every row starting at the same side, and describing the results, the longest row the most, the shortest the fewest, rows just as long the same number, how many more one row has than another, and a sentence that tells what the graph shows, and asks the child which row has the most or the fewest, how many friends like an animal best, how many more like one than another, yes or no about more and about the same number, which graph shows a new friend\'s picture put in, and what the graph tells about two animals, the grown-up who keeps track and the voice the support, with a turn of the child\'s own to ask a grown-up and a friend which animal they like best and tell a grown-up what they find out, while the child\'s own taking part in a group activity of collecting data, making a graph and describing the results with the class is the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-SCI 6 (analyzes results, draws conclusions, and communicates results), whose 48 to 60 month progression reads "With increasing independence, analyzes and interprets data and draws conclusions. With adult support, compares results to initial prediction and generates new questions or designs. For example, after putting multiple magnets together to create one magnet that is not strong enough to lift 10 paperclips, builds another and tries again. Communicates results, solutions, and conclusions in increasingly complex ways through multiple methods.", in part, since the lesson reads a graph\'s data and draws conclusions from it, which row has the most, the fewest and the same number, and how many more, and communicates a result in a sentence, while comparing results to a prediction, generating new questions or designs, and the child\'s own communicating of results in increasingly complex ways are the child\'s own.'],
+    generators: ['p4-graph-most', 'p4-graph-count', 'p4-graph-yesno', 'p4-graph-join', 'p4-graph-tells'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -42571,6 +42686,154 @@ Object.assign(GENERATORS, {
   // thing late in the day is right on every later question; at half and half, bedtime as one choice read 56.5 percent in later rounds).
   'p4-day-next': (rng) => (rng() < 2 / 3 ? om1Next(rng, 4) : om1Later(rng, 4)),
 });
+// Our class graph (pre-K 3) and Reading a picture graph (pre-K 4) (pass OM, engineer E2; PK3 and PK4 V.D.4 in part, the lead's design,
+// engineer E2's words). In plain terms: a class collects answers by asking every friend which animal they like best, and a grown-up keeps
+// track in a picture graph: one picture for each friend, in the row of the animal that friend likes best, every picture the same size and
+// every row starting at the same side, so the longer row has more and a row's pictures can be counted to find how many friends like that
+// animal best. Every count, comparison and sentence a question says is worked out from the graph's own rows (om2Rows), never written by
+// hand, and every graph on a line, above a question or on a tile is drawn from the same rows by OM2Graph in src/ui.jsx, each picture in
+// its own square of one size, so what the eye sees and what the count says agree. The animals are a dog, a pig and a fish at pre-K 3,
+// and a bird as well at pre-K 4; nothing small enough to choke on is drawn or named, and no question asks about the child's own likes.
+export const OM2_THINGS = { dog: 'dog', pig: 'pig', fish: 'fish', bird: 'bird' };
+export const OM2_THINGS3 = ['dog', 'pig', 'fish'];
+export const OM2_THINGS4 = ['dog', 'pig', 'fish', 'bird'];
+// The number words by value (OM2_NUM[3] is three), for the counts a sentence says.
+export const OM2_NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+// How many squares wide every graph is drawn (no row is longer than six), so two graphs side by side are drawn at one size.
+export const OM2_COLS = 6;
+// A graph's rows from its token, top row first (dog3.pig2: three dog pictures in the top row and two pig pictures under it), or null for
+// anything else: one to four rows, each an animal of the table at most once, with one to six pictures.
+const om2Has = (t) => Object.prototype.hasOwnProperty.call(OM2_THINGS, t);
+export const om2Rows = (tok) => { const s = String(tok == null ? '' : tok); if (!/^[a-z]+\d(?:\.[a-z]+\d){0,3}$/.test(s)) return null;
+  const rows = s.split('.').map((p) => { const m = /^([a-z]+)(\d)$/.exec(p); return [m[1], Number(m[2])]; });
+  return rows.every(([t, n]) => om2Has(t) && n >= 1 && n <= OM2_COLS) && new Set(rows.map((r) => r[0])).size === rows.length ? rows : null; };
+export const om2Token = (rows) => rows.map(([t, n]) => `${t}${n}`).join('.');
+// A graph on a tile (graph:dog2.pig1) read back to its rows, or null.
+export const om2GraphOf = (c) => { const m = /^graph:([a-z0-9.]+)$/.exec(String(c)); return m ? om2Rows(m[1]) : null; };
+const om2Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+// The words a sentence says a count by: "two friends like the dog best" (one friend likes), "three dog pictures" (one dog picture).
+const om2Like = (n, t) => `${OM2_NUM[n]} friend${n === 1 ? ' likes' : 's like'} the ${t} best`;
+const om2Pics = (n, t) => `${OM2_NUM[n]} ${t} picture${n === 1 ? '' : 's'}`;
+const om2List = (xs) => (xs.length > 2 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs.join(' and '));
+// A graph tile said as a screen reader and More Info say it: "the graph with three dog pictures and two pig pictures".
+export const om2Said = (c) => { const rows = om2GraphOf(c); return rows ? `the graph with ${om2List(rows.map(([t, n]) => om2Pics(n, t)))}` : null; };
+// The animals a picture shows, for the scripts test's rule that a line names every picture it shows.
+export const om2Nouns = (v) => { const rows = v && v.kind === 'graph' ? om2Rows(v.show) : null; return rows ? rows.map(([t]) => t) : []; };
+// The echo rule's key (aboutWords): the graph a question rests on, its rows in any order, across the lesson's kinds, so a round shows each
+// graph once while it can and an explanation that counts a graph's rows never answers the next question.
+const om2Key = (rows) => [`graph ${rows.map(([t, n]) => `${t}${n}`).sort().join(' ')}`];
+// The counting a sentence says: "one, two, three".
+const om2Counting = (n) => OM2_NUM.slice(1, n + 1).join(', ');
+// Two different counts from one to top, each ordered pair as often as another.
+const om2Diff = (rng, top) => { const a = 1 + Math.floor(rng() * top); let b = 1 + Math.floor(rng() * (top - 1)); if (b >= a) b += 1; return [a, b]; };
+// A pre-K 3 graph: two of the three animals in either order, with the counts given.
+const om2Two3 = (rng, a, b) => { const [x, y] = shuffle(rng, OM2_THINGS3).slice(0, 2); return [[x, a], [y, b]]; };
+// A count asked: the number itself and two others from one to top, in counting order, so each number is offered about as often as
+// another and the answer stands first, second or third about as often (three numbers next to each other put one first every time it
+// was the answer, and one was right whenever it was offered).
+const om2Numbers = (rng, n, top) => [n, ...shuffle(rng, Array.from({ length: top }, (_, i) => i + 1).filter((v) => v !== n)).slice(0, 2)].sort((p, q) => p - q).map(String);
+// A wrong count's reason, which never says the right count while two numbers are still open: too few, or too many, for the row.
+const om2CountWhy = (m, n, t) => (m < n ? `is too few. The ${t} row has more pictures than ${OM2_NUM[m]}.` : `is too many. The ${t} row has fewer pictures than ${OM2_NUM[m]}.`);
+// Which row has more? Which animal do more friends like best? (pre-K 3) Two rows of different lengths; the tiles are the two animals,
+// either one first, each the answer as often as the other.
+function om2More3(rng) { const [a, b] = om2Diff(rng, 5); const rows = om2Two3(rng, a, b); const [[x, nx], [y, ny]] = rows; const ans = nx > ny ? x : y; const other = ans === x ? y : x;
+  const big = Math.max(nx, ny); const small = Math.min(nx, ny); const prompt = pick(rng, ['Which row has more?', 'Which animal do more friends like best?']);
+  return { type: 'choice', story: null, prompt, choices: shuffle(rng, [`icon:${x}`, `icon:${y}`]), answer: `icon:${ans}`, aboutWords: om2Key(rows),
+    explain: `The ${ans}. The ${ans} row is longer, with ${OM2_NUM[big]} pictures, so more friends like the ${ans} best.`, visual: { kind: 'graph', show: om2Token(rows) }, explainVisual: null,
+    whyNot: { [`icon:${other}`]: { name: `The ${other}`, why: `row is shorter, with ${om2Pics(small, other)}, so fewer friends like the ${other} best.` } }, alsoRight: [] }; }
+// How many friends like the pig best? (pre-K 3) Two rows of one to five; the row asked is either one.
+function om2Count3(rng) { const rows = om2Two3(rng, 1 + Math.floor(rng() * 5), 1 + Math.floor(rng() * 5)); const [t, n] = pick(rng, rows); const choices = om2Numbers(rng, n, 5);
+  return { type: 'choice', story: null, prompt: `How many friends like the ${t} best?`, choices, answer: String(n), aboutWords: om2Key(rows),
+    explain: `${om2Cap(OM2_NUM[n])}. Count the ${t} pictures in their row: ${om2Counting(n)}.`, visual: { kind: 'graph', show: om2Token(rows) }, explainVisual: null,
+    whyNot: Object.fromEntries(choices.filter((c) => c !== String(n)).map((c) => [c, { name: om2Cap(OM2_NUM[Number(c)]), why: om2CountWhy(Number(c), n, t) }])), alsoRight: [] }; }
+// Is the dog row longer than the pig row? Do more friends like the dog best than the pig? (pre-K 3) Two rows of different lengths; the row
+// asked about is the longer one for Yes and the shorter for No, Yes half the time, so the graph alone does not tell the answer.
+function om2YesNo3(rng) { const [a, b] = om2Diff(rng, 5); const rows = om2Two3(rng, a, b); const yes = rng() < 0.5; const [[x, nx], [y, ny]] = rows;
+  const [A, nA, B, nB] = (nx > ny) === yes ? [x, nx, y, ny] : [y, ny, x, nx]; const row = rng() < 0.5;
+  const prompt = row ? `Is the ${A} row longer than the ${B} row?` : `Do more friends like the ${A} best than the ${B}?`; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+  const explain = yes ? `Yes. The ${A} row is longer, with ${om2Pics(nA, A)}, so more friends like the ${A} best.` : `No. The ${A} row is shorter, with ${om2Pics(nA, A)}, so fewer friends like the ${A} best.`;
+  const why = row ? (yes ? `would mean the ${A} row is not longer, but it is longer than the ${B} row.` : `would mean the ${A} row is longer, but it is shorter than the ${B} row.`)
+    : (yes ? `would mean the ${A} row is not longer than the ${B} row, but it is longer.` : `would mean more friends like the ${A} best, but the ${A} row is shorter.`);
+  return { type: 'choice', story: null, prompt, choices: yesNo(rng), answer, aboutWords: om2Key(rows), explain, visual: { kind: 'graph', show: om2Token(rows) }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] }; }
+// A new friend likes the fish best. Which row does the new picture go in? (pre-K 3) Two rows of one to four; the new friend likes either
+// one's animal, and the tiles are the two animals, either one first.
+function om2Put3(rng) { const rows = om2Two3(rng, 1 + Math.floor(rng() * 4), 1 + Math.floor(rng() * 4)); const [[x], [y]] = rows; const t = pick(rng, [x, y]); const other = t === x ? y : x;
+  return { type: 'choice', story: `A new friend likes the ${t} best.`, prompt: 'Which row does the new picture go in?', choices: shuffle(rng, [`icon:${x}`, `icon:${y}`]), answer: `icon:${t}`, aboutWords: om2Key(rows),
+    explain: `The ${t}. One picture for each friend goes in the row of the animal that friend likes best, so the new picture goes in the ${t} row.`, visual: { kind: 'graph', show: om2Token(rows) }, explainVisual: null,
+    whyNot: { [`icon:${other}`]: { name: `The ${other}`, why: `row is for friends who like the ${other} best.` } }, alsoRight: [] }; }
+// Listen. Two friends like the fish best, and one friend likes the dog best. Which graph shows that? (pre-K 3) Two graphs of the same two
+// animals in the same order, the one told and one that swaps the two counts or has one more or one fewer in one row; the pair is chosen
+// first and then which of the two is told, so each graph of a pair is the answer as often as the other and the tiles alone tell nothing.
+function om2Make3(rng) { const [x, y] = shuffle(rng, OM2_THINGS3).slice(0, 2); let p; let q;
+  if (rng() < 0.5) { const [a, b] = om2Diff(rng, 3); p = [[x, a], [y, b]]; q = [[x, b], [y, a]]; }
+  else { const a = 1 + Math.floor(rng() * 3); const b = 1 + Math.floor(rng() * 2); const top = rng() < 0.5; p = top ? [[x, b], [y, a]] : [[x, a], [y, b]]; q = top ? [[x, b + 1], [y, a]] : [[x, a], [y, b + 1]]; }
+  const [told, other] = rng() < 0.5 ? [p, q] : [q, p]; const ans = `graph:${om2Token(told)}`; const off = `graph:${om2Token(other)}`;
+  const r = other.findIndex(([t, n], i) => n !== told[i][1]); const [t, m] = other[r];
+  return { type: 'choice', story: `Listen. ${om2Cap(om2Like(told[0][1], told[0][0]))}, and ${om2Like(told[1][1], told[1][0])}.`, prompt: 'Which graph shows that?', choices: shuffle(rng, [ans, off]), answer: ans, aboutWords: om2Key(told),
+    explain: `${om2Cap(om2Said(ans))}. It has one picture for each friend, in the row of the animal that friend likes best.`, visual: null, explainVisual: null,
+    whyNot: { [off]: { name: om2Cap(om2Said(off)), why: `has ${om2Pics(m, t)}, but ${om2Like(told[r][1], t)}.` } }, alsoRight: [] }; }
+// Pre-K 4's graphs: three of the four animals in any order. OM2_TRIPLES holds every three counts from one to six, ten or fewer in all, in
+// every order; OM2_DISTINCT those whose three counts all differ, so a graph has one longest and one shortest row.
+const OM2_TRIPLES = (() => { const out = []; for (let a = 1; a <= 6; a += 1) for (let b = 1; b <= 6; b += 1) for (let c = 1; c <= 6; c += 1) if (a + b + c <= 10) out.push([a, b, c]); return out; })();
+const OM2_DISTINCT = OM2_TRIPLES.filter(([a, b, c]) => a !== b && b !== c && a !== c);
+const om2Three4 = (rng, counts) => shuffle(rng, OM2_THINGS4).slice(0, 3).map((t, i) => [t, counts[i]]);
+// Which row has the most? Which row has the fewest? (pre-K 4) Three rows of different lengths; the tiles are the three animals, in any
+// order, most and fewest each half the time.
+function om2Most4(rng) { const rows = om2Three4(rng, pick(rng, OM2_DISTINCT)); const most = rng() < 0.5; const sorted = [...rows].sort((p, q) => p[1] - q[1]); const [ans, n] = most ? sorted[2] : sorted[0];
+  const word = most ? 'most' : 'fewest'; const end = most ? 'longest' : 'shortest';
+  return { type: 'choice', story: null, prompt: `Which row has the ${word}?`, choices: shuffle(rng, rows.map(([t]) => `icon:${t}`)), answer: `icon:${ans}`, aboutWords: om2Key(rows),
+    explain: `The ${ans}. The ${ans} row is the ${end}, with ${om2Pics(n, ans)}, so the ${word} friends like the ${ans} best.`, visual: { kind: 'graph', show: om2Token(rows) }, explainVisual: null,
+    whyNot: Object.fromEntries(rows.filter(([t]) => t !== ans).map(([t, m]) => [`icon:${t}`, { name: `The ${t}`, why: `row has ${om2Pics(m, t)}, and another row is ${most ? 'longer' : 'shorter'}.` }])), alsoRight: [] }; }
+// How many friends like the bird best? How many more friends like the dog best than the pig? (pre-K 4) Three rows; half the time a row's
+// count, its number and two others from one to six offered in counting order, and half the time how many more one row has than another,
+// one more or two more, each half the time, the two numbers offered.
+function om2Count4(rng) {
+  if (rng() < 0.5) { const rows = om2Three4(rng, pick(rng, OM2_TRIPLES)); const [t, n] = pick(rng, rows); const choices = om2Numbers(rng, n, 6);
+    return { type: 'choice', story: null, prompt: `How many friends like the ${t} best?`, choices, answer: String(n), aboutWords: om2Key(rows),
+      explain: `${om2Cap(OM2_NUM[n])}. Count the ${t} pictures in their row: ${om2Counting(n)}.`, visual: { kind: 'graph', show: om2Token(rows) }, explainVisual: null,
+      whyNot: Object.fromEntries(choices.filter((c) => c !== String(n)).map((c) => [c, { name: om2Cap(OM2_NUM[Number(c)]), why: om2CountWhy(Number(c), n, t) }])), alsoRight: [] }; }
+  const d = rng() < 0.5 ? 1 : 2; const fits = OM2_TRIPLES.filter(([a, b]) => a - b === d); const rows = om2Three4(rng, pick(rng, fits)); const [[A, nA], [B, nB]] = rows;
+  const e = 3 - d; const shown = shuffle(rng, rows);
+  return { type: 'choice', story: null, prompt: `How many more friends like the ${A} best than the ${B}?`, choices: ['1', '2'], answer: String(d), aboutWords: om2Key(rows),
+    explain: `${om2Cap(OM2_NUM[d])}. ${om2Cap(OM2_NUM[nA])} is ${OM2_NUM[d]} more than ${OM2_NUM[nB]}, so ${OM2_NUM[d]} more friend${d === 1 ? ' likes' : 's like'} the ${A} best.`, visual: { kind: 'graph', show: om2Token(shown) }, explainVisual: null,
+    whyNot: { [String(e)]: { name: om2Cap(OM2_NUM[e]), why: `more than ${OM2_NUM[nB]} is ${OM2_NUM[nB + e]}, and the ${A} row has ${om2Pics(nA, A)}.` } }, alsoRight: [] }; }
+// Do more friends like the dog best than the pig? Do the same number of friends like the dog and the pig best? (pre-K 4) Three rows, each
+// way half the time and each answer half the time: a Yes to more has the row asked first longer and a No shorter; a Yes to the same has
+// two rows just as long and a No two that differ, either one longer.
+function om2YesNo4(rng) { const same = rng() < 0.5; const yes = rng() < 0.5;
+  const fits = OM2_TRIPLES.filter(([a, b]) => (same ? (a === b) === yes : yes ? a > b : a < b)); const rows = om2Three4(rng, pick(rng, fits)); const [[A, nA], [B, nB]] = rows;
+  const shown = shuffle(rng, rows); const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+  const prompt = same ? `Do the same number of friends like the ${A} and the ${B} best?` : `Do more friends like the ${A} best than the ${B}?`;
+  const explain = same ? (yes ? `Yes. The ${A} row and the ${B} row are just as long, with ${OM2_NUM[nA]} pictures each.` : `No. The ${A} row has ${om2Pics(nA, A)}, and the ${B} row has ${om2Pics(nB, B)}.`)
+    : (yes ? `Yes. The ${A} row is longer, with ${om2Pics(nA, A)}, so more friends like the ${A} best.` : `No. The ${A} row is shorter, with ${om2Pics(nA, A)}, so fewer friends like the ${A} best.`);
+  const why = same ? (yes ? `would mean the ${A} row and the ${B} row are not just as long, but they are.` : `would mean the ${A} row and the ${B} row are just as long, but they are not.`)
+    : (yes ? `would mean the ${A} row is not longer than the ${B} row, but it is longer.` : `would mean more friends like the ${A} best, but the ${A} row is shorter.`);
+  return { type: 'choice', story: null, prompt, choices: yesNo(rng), answer, aboutWords: om2Key(rows), explain, visual: { kind: 'graph', show: om2Token(shown) }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] }; }
+// A new friend likes the pig best. Which graph shows the new picture put in? (pre-K 4) The graph before is drawn above; the tiles are the
+// graph with one more picture in the row of the animal told and the graph with one more in another row, the two rows chosen first and then
+// which one is told, so each tile is the answer as often as the other.
+function om2Join4(rng) { const fits = OM2_TRIPLES.filter((c) => c.every((n) => n <= 5) && c[0] + c[1] + c[2] <= 9); const rows = om2Three4(rng, pick(rng, fits));
+  const [i, j] = shuffle(rng, [0, 1, 2]).slice(0, 2); const grow = (k) => rows.map(([t, n], h) => [t, h === k ? n + 1 : n]); const T = rows[i][0]; const U = rows[j][0];
+  const ans = `graph:${om2Token(grow(i))}`; const off = `graph:${om2Token(grow(j))}`;
+  return { type: 'choice', story: `A new friend likes the ${T} best.`, prompt: 'Which graph shows the new picture put in?', choices: shuffle(rng, [ans, off]), answer: ans, aboutWords: om2Key(rows),
+    explain: `${om2Cap(om2Said(ans))}. The new friend likes the ${T} best, so the ${T} row gets one more picture.`, visual: { kind: 'graph', show: om2Token(rows) }, explainVisual: null,
+    whyNot: { [off]: { name: om2Cap(om2Said(off)), why: `puts the new picture in the ${U} row, and the new friend does not like the ${U} best.` } }, alsoRight: [] }; }
+// What does the graph tell us about the dog and the pig? (pre-K 4) Three rows; two named, the first longer, shorter or just as long, each a
+// third of the time; the three sentences offered are heard, not read (heardChoices), so no sentence's length on the screen tells it.
+function om2Tells4(rng) { const rel = pick(rng, ['more', 'less', 'same']); const fits = OM2_TRIPLES.filter(([a, b]) => (rel === 'more' ? a > b : rel === 'less' ? a < b : a === b));
+  const rows = om2Three4(rng, pick(rng, fits)); const [[A, nA], [B, nB]] = rows; const shown = shuffle(rng, rows);
+  const S = { more: `More friends like the ${A} best than the ${B}.`, less: `More friends like the ${B} best than the ${A}.`, same: `The same number of friends like the ${A} and the ${B} best.` };
+  const NEEDS = { more: `would need the ${A} row to be longer than the ${B} row, and it is not.`, less: `would need the ${B} row to be longer than the ${A} row, and it is not.`, same: `would need the ${A} row and the ${B} row to be just as long, and they are not.` };
+  const answer = S[rel];
+  return { type: 'choice', story: null, prompt: `What does the graph tell us about the ${A} and the ${B}?`, choices: shuffle(rng, [S.more, S.less, S.same]), answer, heardChoices: true, aboutWords: om2Key(rows),
+    explain: `${answer} The ${A} row has ${om2Pics(nA, A)}, and the ${B} row has ${om2Pics(nB, B)}.`, visual: { kind: 'graph', show: om2Token(shown) }, explainVisual: null,
+    whyNot: Object.fromEntries(['more', 'less', 'same'].filter((k) => k !== rel).map((k) => [S[k], { name: 'That sentence', why: NEEDS[k] }])), alsoRight: [] }; }
+Object.assign(GENERATORS, {
+  'p3-graph-more': (rng) => om2More3(rng), 'p3-graph-count': (rng) => om2Count3(rng), 'p3-graph-yesno': (rng) => om2YesNo3(rng), 'p3-graph-put': (rng) => om2Put3(rng), 'p3-graph-make': (rng) => om2Make3(rng),
+  'p4-graph-most': (rng) => om2Most4(rng), 'p4-graph-count': (rng) => om2Count4(rng), 'p4-graph-yesno': (rng) => om2YesNo4(rng), 'p4-graph-join': (rng) => om2Join4(rng), 'p4-graph-tells': (rng) => om2Tells4(rng),
+});
 // ---- Grade 6 world cultures, grade 7 Texas history and grade 9 world geography generators.
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
 const CONTINENTS7 = ['Africa', 'Antarctica', 'Asia', 'Australia', 'Europe', 'North America', 'South America'];
@@ -48401,6 +48664,9 @@ export function describeChoice(choice, q = null) {
   // A thing of a day or a sky (pass OM, engineer E1: Now, next and later, and Morning and afternoon), said as its lines say it (om1Said):
   // breakfast, playing with blocks, the park, bedtime; the morning, the afternoon.
   const daySaid = om1Said(raw); if (daySaid) return daySaid;
+  // A picture graph on a tile (pass OM, engineer E2: Our class graph and Reading a picture graph), said by its rows (om2Said): the graph
+  // with three dog pictures and two cat pictures.
+  const graphSaid = om2Said(raw); if (graphSaid) return graphSaid;
   const m = /^dots:(\d+)$/.exec(raw);
   if (m) return `the group with ${m[1]}`;
   // A group of two parts (pass OE, engineer E4), named by both parts' counts and colors, as its picture draws them.

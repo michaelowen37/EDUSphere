@@ -457,6 +457,9 @@ const PREK_TAUGHT = [
       { framework: 'CCSS', code: 'ELOF.P-MATH.6', text: 'Understands addition as adding to and understands subtraction as taking away from.', moduleIds: ['one-more-one-fewer'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['red-and-blue', 'yellow-and-green'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['red-and-blue', 'yellow-and-green', 'find-the-match', 'match-the-animals'] },
+      // Pass OM (engineer E2): Our class graph reads a picture graph's data with the voice as the adult assistance and draws a conclusion,
+      // which row has more, in part (its 36 to 48 month progression; the child's own simple descriptions of results in talk are the child's own).
+      { framework: 'CCSS', code: 'ELOF.P-SCI.6', text: 'Analyzes results, draws conclusions, and communicates results.', moduleIds: ['our-class-graph'] },
       { framework: 'TEKS', code: 'PK3.IX.B.1', text: 'Child participates in activities that develop small muscle strength and coordination with adult support.', moduleIds: ['first-marks', 'three-dots'] },
       { framework: 'TEKS', code: 'PK3.IX.B.2', text: 'Child participates in activities that require eye-hand Coordination with adult support.', moduleIds: ['first-marks', 'three-dots'] },
       { framework: 'TEKS', code: 'PK3.IV.C.4', text: 'Child demonstrates emerging directionality (e.g., top to bottom, left to right), though placement may be inconsistent.', moduleIds: ['first-marks'] },
@@ -489,6 +492,11 @@ const PREK_TAUGHT = [
       // earlier done already, in part (the child's own use of the words about the child's own day is the child's own). No Head Start row:
       // the preschool goals name no time within a day.
       { framework: 'TEKS', code: 'PK3.V.C.4', text: 'Child recognizes the passage of time within a day using language including now, next, or later with support.', moduleIds: ['now-next-later'] },
+      // Pass OM (engineer E2): Our class graph, a class collecting data, every friend asked which animal they like best and a grown-up keeping
+      // track, and a picture graph made from the answers, one picture for each friend in its row, every picture one size and every row from
+      // one side, the longer row the more, counted to five, in part (the child's own taking part in a class's collecting and graph making is
+      // the child's own), and joins the P-SCI 6 row above.
+      { framework: 'TEKS', code: 'PK3.V.D.4', text: 'Child participates in group activities of collecting data and contributing to creating a simple graph or chart with adult support.', moduleIds: ['our-class-graph'] },
       // Pass MR (round one's standards check): I.C.1's list is joined by "or", any of its ways, so its kind words (Please and thank you)
       // and its nonverbal skills (Talking with a friend) teach it between them, each in part; I.A.1's personal boundaries, a friend's
       // personal space, are Talking with a friend's, while where one's own body is in space as it moves waited (EARMARKS E12) until pass
@@ -763,6 +771,10 @@ const PREK_TAUGHT = [
       // animal sounds, in part (the child's own copying with real things, with hands and with voice, is the child's own), and joins the P-MATH 7 row below.
       { framework: 'TEKS', code: 'PK4.V.D.2', text: 'Child duplicates simple repeating AB AAB, and ABB patterns using objects, actions, or sounds.', moduleIds: ['copy-a-pattern'] },
       { framework: 'TEKS', code: 'PK4.V.D.3', text: 'Child extends and creates simple repeating AB, AAB, or ABB patterns using objects, actions, or sounds with support.', moduleIds: ['patterns'] },
+      // Pass OM (engineer E2): Reading a picture graph, a class collecting data and a picture graph made from it, and describing the results,
+      // the most, the fewest, the same, how many more, and a sentence that tells what the graph shows, in part (the child's own taking part in a
+      // class's collecting, graph making and describing is the child's own), and joins the P-SCI 6 row below.
+      { framework: 'TEKS', code: 'PK4.V.D.4', text: 'Child participates in group activities of collecting data, contributing to creating a simple graph or chart, and describing the results with adult support.', moduleIds: ['reading-a-picture-graph'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.1', text: 'Knows number names and the count sequence.', moduleIds: ['count-to-3', 'connect-the-dots', 'count-to-thirty'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.3', text: 'Understands the relationship between numbers and quantities.', moduleIds: ['count-to-3', 'more-and-fewer-5', 'show-ten'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.4', text: 'Compares numbers.', moduleIds: ['more-and-fewer-5', 'which-came-first', 'which-came-second'] },
@@ -778,6 +790,9 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK4.VI.C.1', text: 'Child describes the characteristics of living organisms.', moduleIds: ['match-the-water-animals', 'match-the-land-animals'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['colours'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['match-the-vehicles', 'match-the-things', 'match-the-land-animals', 'which-is-heavier'] },
+      // Pass OM (engineer E2): Reading a picture graph reads a graph's data, draws conclusions and communicates a result in a sentence, in part
+      // (its 48 to 60 month progression; comparing results to a prediction, new questions or designs, and the child's own communicating wait).
+      { framework: 'CCSS', code: 'ELOF.P-SCI.6', text: 'Analyzes results, draws conclusions, and communicates results.', moduleIds: ['reading-a-picture-graph'] },
       // Since pass OB (engineer R) Remember the rules teaches PK4 I.B.1.a too, in part, beyond Taking turns' two routines (its sources say how).
       { framework: 'TEKS', code: 'PK4.I.B.1.a', text: 'Child follows classroom expectations (rules, routines and procedures) with occasional reminders.', moduleIds: ['taking-turns', 'remember-the-rules'] },
       { framework: 'TEKS', code: 'PK4.I.B.2.c', text: 'Child uses calming strategies to regulate emotions with decreasing adult assistance', moduleIds: ['taking-turns', 'feelings-show'] },

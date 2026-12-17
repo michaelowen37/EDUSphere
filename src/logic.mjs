@@ -10827,7 +10827,7 @@ function PREK_MODULES() { return [
         // The which kind, and the picture beside it with the parts swapped.
         { say: 'Which picture shows two ducks and one more duck? The picture of two ducks and one more coming! In the other picture, one duck swims in the pond, and two more come.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck2.in1' }, b: { kind: 'sum', show: 'duck1.in2' } } },
         // The story kind.
-        { say: 'Which story goes with this picture? Two birds sit on the branch, and two more birds come! Two and two more make four.', show: { kind: 'sum', show: 'bird2.in2' } },
+        { say: 'Which story does this picture tell? Two birds sit on the branch, and two more birds come! Two and two more make four.', show: { kind: 'sum', show: 'bird2.in2' } },
         // The make kind: a story heard, and the picture of them now beside the picture of the ones that came.
         { say: 'Listen. One duck swims in the pond, and three more ducks come. Which picture shows the ducks now? The picture of four ducks! The picture of three ducks only shows the ducks that came.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck4' }, b: { kind: 'sum', show: 'duck3' } } },
         // The yes or no kind, both ways.
@@ -10889,7 +10889,7 @@ function PREK_MODULES() { return [
         { say: 'Which picture shows five ducks, and two go away? The picture of three ducks and two going away! Its arrow points away from the pond, so those two ducks are leaving it.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck3.in2' }, b: { kind: 'sum', show: 'duck5.out2' } } },
         { say: 'Which picture shows three ducks, and two more ducks come? The picture of three ducks and two more coming! Its arrow points to the pond.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck5.out2' }, b: { kind: 'sum', show: 'duck3.in2' } } },
         // The story kind.
-        { say: 'Which story goes with this picture? Three birds sit on the branch, and one bird flies away! Three take away one leaves two.', show: { kind: 'sum', show: 'bird3.out1' } },
+        { say: 'Which story does this picture tell? Three birds sit on the branch, and one bird flies away! Three take away one leaves two.', show: { kind: 'sum', show: 'bird3.out1' } },
         // The make kind: a story heard, and the picture of the ones left among the picture of how many were there at first.
         { say: 'Listen. Four ducks swim in the pond, and three ducks go away. Which picture shows the ducks that are left? The picture of one duck! The picture of four ducks shows all the ducks that were there at first.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck1' }, b: { kind: 'sum', show: 'duck4' } } },
         // The yes or no kind, both ways, from a set of five.
@@ -43120,7 +43120,7 @@ function om3YesNo(rng, move) { const yes = rng() < 0.5; const [a, k] = om3Pair(r
       : (yes ? `would mean ${om3Count(t, m)} ${m === 1 ? 'is' : 'are'} not left, but ${m === 1 ? 'it is' : 'they are'}.` : `would mean ${om3Count(t, m)} ${m === 1 ? 'is' : 'are'} left, but ${OM3_NUM[n]} ${n === 1 ? 'is' : 'are'} left.`);
   return { type: 'choice', story: om3Story(t, a, move, k), prompt, choices: yesNo(rng), answer, aboutWords: om3Key(a, move, k), explain, visual: { kind: 'sum', show: om3Tok(t, a, move, k) }, explainVisual: null,
     whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] }; }
-// Which story goes with this picture? (both lessons) The picture drawn; three stories heard, not read (heardChoices): a story and two near it,
+// Which story does this picture tell? (both lessons) The picture drawn; three stories heard, not read (heardChoices): a story and two near it,
 // at Adding to two stories of more coming (its parts swapped, or one part one more or one fewer), and at Taking away one with the arrow the
 // other way (the same birds there and the same number moving, but coming) and one of some going away near it. The three are chosen first
 // and then which of them the picture draws, so the stories alone never tell which one it is. At Taking away it is keyed by all three
@@ -43132,7 +43132,7 @@ function om3StoryQ(rng, move) { const t = om3Thing(rng); const [a0, k0] = pick(r
   const P = OM3_THINGS[t].place;
   const whyOf = ([mv, x, y]) => (mv !== mvA ? (mvA === 'out' ? `would need the arrow to point to the ${P}, and it points away.` : `would need the arrow to point away from the ${P}, and it points to it.`)
     : x !== a ? `would need ${om3Count(t, x)} at first, and the picture has another number.` : `would need ${OM3_NUM[y]} ${mv === 'in' ? 'more coming' : OM3_THINGS[t].going}, and the picture has another number.`);
-  return { type: 'choice', story: null, prompt: 'Which story goes with this picture?', choices: shuffle(rng, [answer, ...near.map(S)]), answer, heardChoices: true, aboutWords: move === 'in' ? om3Key(a, mvA, k) : [...om3Key(a, mvA, k), ...near.flatMap(([mv, x, y]) => om3Key(x, mv, y))],
+  return { type: 'choice', story: null, prompt: 'Which story does this picture tell?', choices: shuffle(rng, [answer, ...near.map(S)]), answer, heardChoices: true, aboutWords: move === 'in' ? om3Key(a, mvA, k) : [...om3Key(a, mvA, k), ...near.flatMap(([mv, x, y]) => om3Key(x, mv, y))],
     explain: [answer, mvA === 'in' ? `${om3Cap(OM3_NUM[a])} and ${OM3_NUM[k]} more make ${OM3_NUM[om3Now(a, k)]}.` : `${om3Cap(OM3_NUM[a])} take away ${OM3_NUM[k]} leaves ${OM3_NUM[om3Left(a, k)]}.`].join(' '), visual: { kind: 'sum', show: om3Tok(t, a, mvA, k) }, explainVisual: null,
     whyNot: Object.fromEntries(near.map((s) => [S(s), { name: 'That story', why: whyOf(s) }])), alsoRight: [] }; }
 // Listen. Three birds sit on the branch. Two more birds come. Which picture shows the birds now? (Adding to) Listen. Five ducks swim in the

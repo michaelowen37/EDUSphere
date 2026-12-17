@@ -21231,7 +21231,7 @@ function dotsTooClose(points, gap = DOT_GAP) {
         }
     return bad;
 }
-const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];
+const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];
 function experimentsForModule(moduleId) { return Object.values(EXPERIMENTS).flat().filter((e) => e.moduleId === moduleId); }
 function playSecondsFor(topGrade) { const at = GRADES.indexOf(topGrade); return at <= GRADES.indexOf('2') ? 180 : at <= GRADES.indexOf('5') ? 150 : at <= GRADES.indexOf('8') ? 120 : 90; }
 function restMinutesFor(topGrade) { const at = GRADES.indexOf(topGrade); return at <= GRADES.indexOf('2') ? 15 : at <= GRADES.indexOf('5') ? 30 : at <= GRADES.indexOf('8') ? 45 : 60; }
@@ -22896,6 +22896,42 @@ function PREK3_MODULES() {
             },
             sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.3 (explores the weights of objects through hands-on experiences using language including heavy or light with support.), in part, since the lesson teaches heavy, a thing that is hard to lift and pulls your arms down, and light, a thing that is easy to lift, with a big rock, a watermelon, a bag of books and a bucket of sand, which are heavy, and a feather, a leaf, a pillow and a beach ball, which are light, teaches that a big thing is not always heavy, shows a balance whose heavy side goes down and whose light side goes up, and asks the child which one is heavy, which one is light, which one is hard or easy to lift, yes or no about heavy and light, which one is heavy or light on a balance, and which one is heavy or light too, the voice and a grown-up near the support, with a turn of the child\'s own to lift a pillow and say light and to help a grown-up lift a bag of books and say heavy, while the child\'s own hands-on exploring of the weights of objects and the child\'s own use of the words heavy and light in talk are the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 36 to 48 month progression reads "With adult support, begins to understand that attributes can be compared, such as one child can be taller than another child.", since the lesson compares two things by their weight, the heavy one and the light one, by lifting and on a balance, the voice the adult support.'],
             generators: ['p3-heavy-which', 'p3-heavy-lift', 'p3-heavy-yesno', 'p3-heavy-scale', 'p3-heavy-too'],
+        },
+        {
+            id: 'now-next-later',
+            skill: 'Time',
+            order: 40,
+            requiresWhy: 'Now, next and later is the first lesson about the order of a day, and it says every thing of the day and every word its questions use in its own lines, so it needs no lesson first.',
+            title: 'Now, next and later',
+            tagline: 'The order of a day',
+            lesson: {
+                paragraphs: ['Now is what we are doing right now. Next comes right after now. Later is after that, some time from now, maybe after lunch or at bedtime.',
+                    'Gustavo\'s day goes in order. He wakes up, eats breakfast, plays with blocks, eats lunch, plays at the park, and then it is bedtime. Every family\'s day is a little different, and that is okay.',
+                    'A thing that came earlier is done already. It is not next, and it is not later.',
+                    'Try it with a grown-up. Say what you are doing now, and what you will do next.'],
+                keyIdea: 'Now is what we do right now. Next comes right after. Later is some time from now.',
+                example: { kind: 'day', show: ['breakfast', 'blocks', 'bed'], caption: 'Breakfast now, playing with blocks next, and bedtime later.' },
+                pictures: [{ serial: 'P251', alt: 'A small boy with black hair in a little pompadour and light brown skin in sky-blue pajamas, sitting up in his bed and stretching both arms up high with a sleepy smile, a sunflower-yellow blanket over his legs, morning sunlight coming in through the window beside him, the sun low over a green hill outside, the room holding nothing else', step: 0 }],
+                script: [
+                    { say: 'Here is Gustavo\'s day. First, Gustavo wakes up in the morning, when the sun comes up.', show: { kind: 'day', show: ['wake'] } },
+                    { say: 'Now Gustavo eats breakfast. Now means what we are doing right now, at this very moment. Gustavo eats breakfast now!', show: { kind: 'day', show: ['breakfast'] } },
+                    { say: 'Next means it comes right after now. Right after breakfast, Gustavo plays with blocks, so playing with blocks comes next!', show: { kind: 'day', show: ['breakfast', 'blocks'] } },
+                    { say: 'Right after blocks, Gustavo eats lunch, and next he plays at the park. Last of all comes bedtime, when the moon is out.', show: { kind: 'day', show: ['lunch', 'park', 'bed'] } },
+                    { say: 'Later means after that, some time from now. Gustavo eats breakfast now, and bedtime comes later, a long time from now.', show: { kind: 'day', show: ['breakfast', 'bed'] } },
+                    { say: 'Now Gustavo eats lunch. What comes next? The park, which comes next, right after Gustavo eats his lunch!', show: { kind: 'day', show: ['lunch', 'park'] } },
+                    { say: 'Now Gustavo plays at the park, and here are breakfast and bedtime. What comes next? Bedtime! Breakfast is done already, because it came earlier, so it is not next.', show: { kind: 'day', show: ['breakfast', 'bed'] } },
+                    { say: 'Now Gustavo plays with blocks, and here are waking up and bedtime. Which comes later? Bedtime comes later, some time from now. Waking up is done already, since it came earlier in the day.', show: { kind: 'day', show: ['wake', 'bed'] } },
+                    { say: 'Now Gustavo eats breakfast. Is playing with blocks now, next or later? It is next, because it comes right after breakfast!', show: { kind: 'day', show: ['breakfast', 'blocks'] } },
+                    { say: 'Gustavo eats his lunch now, at the table with his friends. Is bedtime now, next or later? Later! And is lunch now, next or later? It is now, since Gustavo is eating his lunch right now.', show: { kind: 'day', show: ['lunch', 'bed'] } },
+                    { say: 'Gustavo wakes up now, as the sun comes up over the hill. Does breakfast come next? Yes! Does the park come next? No, the park comes later, after breakfast, blocks and lunch.', show: { kind: 'day', show: ['breakfast', 'park'] } },
+                    { say: 'Listen. Gustavo eats lunch now, and next he plays at the park. What does Gustavo do now? He eats his lunch, sitting at the table at school! What does Gustavo do next? He plays at the park.', show: { kind: 'day', show: ['lunch', 'park'] } },
+                    { say: 'Listen. Gustavo eats breakfast now, and later he goes to bed. What is Gustavo doing now? He is eating his breakfast, with a spoon and a bowl! What does Gustavo do later? He goes to bed, a long time from now. Does bedtime come later? Yes, it comes some time from now.', show: { kind: 'day', show: ['breakfast', 'bed'] } },
+                    { say: 'Now you try. Tell your grown-up what you are doing now, and what you will do next. Every family\'s day is a little different, and that is okay.', show: null },
+                    { say: 'Now is what we do right now, like breakfast. Next comes right after, like playing with blocks. And later is after that, some time from now, like bedtime at night.', show: { kind: 'day', show: ['breakfast', 'blocks', 'bed'] } },
+                ],
+            },
+            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.4 (recognizes the passage of time within a day using language including now, next, or later with support.), in part, since the lesson teaches now, what we are doing right now, next, what comes right after now, and later, what comes some time from now, with one child\'s day in order, waking up, breakfast, playing with blocks, lunch, the park and bedtime, says that a thing that came earlier is done already, and asks the child what comes next, which comes later, whether a thing of the day is now, next or later, yes or no about what comes next and what comes later, and which of two things told is now, next or later, the voice and a grown-up near the support, with a turn of the child\'s own to tell a grown-up what the child is doing now and what the child will do next, while the child\'s own use of the words now, next and later in talk about the child\'s own day is the child\'s own, which the app cannot hear (EARMARKS E12).'],
+            generators: ['p3-day-next', 'p3-day-later', 'p3-day-when', 'p3-day-yesno', 'p3-day-told'],
         },
         {
             id: 'count-to-ten',
@@ -25828,6 +25864,46 @@ function PREK_MODULES() {
             },
             sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.3 (recognizes and compares the weights of objects through hands-on experiences using language including heavy, light, more, or less.), in part, since the lesson teaches heavy, hard to lift, and light, easy to lift, and compares the weights of two objects on a pan balance, the heavier side going down and the lighter side going up, heavier meaning it weighs more and lighter meaning it weighs less, and level meaning they weigh the same, with a feather, a crayon, a big sponge, an empty box, a can of beans, a rock and a brick, red and blue blocks and cans, and a red and a blue present of one size, wrapped up, either one the heavier, teaches that a bigger thing is not always heavier, and asks the child which is heavier, which is lighter, which weighs more, which weighs less, yes or no about the same weight, heavier and lighter, asked about either thing, which one will go down or up on a balance, and which picture shows the balance when we know which is heavier, which is lighter or that they weigh the same, with a turn of the child\'s own to hold a crayon and a book with a grown-up right beside them, say which feels heavier, and put them on a balance if there is one, while the child\'s own hands-on comparing of the weights of objects and the child\'s own use of the words heavy, light, more and less in talk are the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 48 to 60 month progression reads "With some adult support, uses measurable attributes to make comparisons, such as identifies objects as the same/different and more/less.", since the lesson compares weights, heavier and lighter, more and less, and the same weight, on a balance, the voice the adult support, and Head Start ELOF Goal P-SCI 3 (compares and categorizes observable phenomena), whose 48 to 60 month progression reads "With increasing independence, sorts objects into groups based on more complex attributes, such as weight, sound, or texture. Uses measurement tools to assess the properties of and compare observable phenomena.", in part, since the lesson teaches a pan balance, a measurement tool that compares the weights of two objects, and asks the child to read one, two wrapped presents whose weights only the balance tells, while the child\'s own use of a balance with real objects is the child\'s own, which the app cannot see, and its first sentence is not this lesson\'s: Match the vehicles and its two sisters sort objects into groups by their parts and by where they go, and sorting objects by weight with increasing independence is the child\'s own.'],
             generators: ['p4-weigh-which', 'p4-weigh-more', 'p4-weigh-yesno', 'p4-weigh-down', 'p4-weigh-what'],
+        },
+        {
+            id: 'morning-and-afternoon',
+            skill: 'Time',
+            order: 44,
+            requiresWhy: 'Morning and afternoon is the first pre-K 4 lesson about the order of a day, and it says every thing of the day and every word its questions use in its own lines, so it needs no lesson first.',
+            title: 'Morning and afternoon',
+            tagline: 'Before lunch, and after',
+            lesson: {
+                paragraphs: ['The morning is the start of the day, from when we wake up until lunch. In the morning, the sun is low on one side of the sky, just up over the hill.',
+                    'The afternoon comes after lunch and before supper. In the afternoon, the sun is on the other side of the sky, going down. We never look right at the sun, but a picture can show where it is.',
+                    'Before means it comes earlier, and after means it comes later. Now is what we are doing right now, next comes right after, and later is some time from now.',
+                    'Valeria\'s day goes in order: waking up, breakfast, playing with blocks, lunch, rest time, the park, supper and bedtime. Every family\'s day is a little different, and that is okay.',
+                    'Try it with a grown-up. Tell one thing you do in the morning, and one thing you do in the afternoon.'],
+                keyIdea: 'Morning comes before lunch, and afternoon comes after lunch. Before means earlier, and after means later.',
+                example: { kind: 'day', show: ['morning1', 'afternoon1'], caption: 'In the morning, the sun is low, just up over the hill. In the afternoon, it is on the other side of the sky, going down.' },
+                pictures: [{ serial: 'P252', alt: 'A small girl with dark brown hair in a side part, tucked behind her ears, and tan skin in a lavender t-shirt and blue jeans, coming down a low green slide at a park with her arms out and a big smile, her teacher standing right beside the slide with one hand out to her, a woman with white hair in a short bob and deep brown skin in a mustard-yellow cardigan, the afternoon sun on the right side of the sky, a little way down from its top, green grass and one tree, nothing on the ground', step: 4 }],
+                script: [
+                    { say: 'This is Valeria\'s day. It starts in the morning, when Valeria wakes up and the sun comes up.', show: { kind: 'day', show: ['wake'] } },
+                    { say: 'In the morning, Valeria wakes up, eats breakfast, and then plays with blocks. All of that comes before lunch.', show: { kind: 'day', show: ['wake', 'breakfast', 'blocks'] } },
+                    { say: 'Lunch comes in the middle of the day. Before lunch is the morning, and after lunch, all the way until supper, is the afternoon.', show: { kind: 'day', show: ['lunch'] } },
+                    { say: 'In the afternoon, after lunch, Valeria has rest time, lying down quietly on her mat. Does Valeria rest in the afternoon? Yes, right after lunch!', show: { kind: 'day', show: ['rest'] } },
+                    { say: 'Next, Valeria plays at the park, with her teacher right beside her, while the sun starts to go down.', show: { kind: 'day', show: ['park'] } },
+                    { say: 'Then comes supper, and last of all, bedtime, when the moon is out. Every family\'s day is a little different, and that is okay.', show: { kind: 'day', show: ['supper', 'bed'] } },
+                    { say: 'We never look right at the sun, but a picture can show where it is. In the morning, the sun is low on one side, just up over the hill. In the afternoon, the sun is on the other side of the sky, going down.', show: { kind: 'day', show: ['morning1', 'afternoon1'] } },
+                    { say: 'Which picture shows the morning? The one with the sun low on one side, just up over the hill! Which picture shows the afternoon? The one with the sun on the other side of the sky, going down!', show: { kind: 'day', show: ['afternoon2', 'morning2'] } },
+                    { say: 'Which one does Valeria do in the morning? Breakfast! It is in the morning, before lunch. Which one does Valeria do in the afternoon? The park! It is in the afternoon, after lunch.', show: { kind: 'day', show: ['park', 'breakfast'] } },
+                    { say: 'Which one comes in the afternoon? The park! It comes after lunch, while the sun starts to go down. And which one comes in the morning? Waking up, when the sun comes up.', show: { kind: 'day', show: ['park', 'wake'] } },
+                    { say: 'Before means it comes earlier, and after means it comes later. What does Valeria do before lunch? She plays with blocks, in the morning! And what does Valeria do after lunch? She has rest time, lying down quietly on her mat.', show: { kind: 'day', show: ['blocks', 'rest'] } },
+                    { say: 'And what does Valeria do after the park, when the sun is going down? She eats supper! Is waking up after the park? No, waking up comes before the park, not after.', show: { kind: 'day', show: ['supper', 'wake'] } },
+                    { say: 'Is breakfast before lunch? Yes! Breakfast comes before lunch, in the morning, when the sun is low. Is supper before lunch? No, supper comes after lunch, and after the park too.', show: { kind: 'day', show: ['breakfast', 'supper'] } },
+                    { say: 'Does Valeria play at the park in the morning? No! She plays at the park in the afternoon, after lunch. Does Valeria eat breakfast in the morning? Yes, she eats breakfast in the morning, before lunch, when the sun is low.', show: { kind: 'day', show: ['park', 'breakfast'] } },
+                    { say: 'Now means what we are doing right now. Now Valeria has rest time, lying on her mat. What comes next? The park, which comes right after rest time, in the afternoon!', show: { kind: 'day', show: ['rest', 'park'] } },
+                    { say: 'Now Valeria eats lunch. Which comes later? Bedtime! It comes later, some time from now, when the moon is out. Breakfast is done already, because it came earlier, in the morning.', show: { kind: 'day', show: ['breakfast', 'bed'] } },
+                    { say: 'Now you try. Tell your grown-up one thing you do in the morning, and one thing you do in the afternoon.', show: null },
+                    { say: 'Morning comes before lunch, and afternoon comes after lunch. Before means earlier, and after means later.', show: { kind: 'day', show: ['morning1', 'afternoon1'] } },
+                ],
+            },
+            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.4 (describes concepts associated with the passing of time within a day using language including now, next, later, before, after, morning, or afternoon.), in part, since the lesson teaches the morning, from waking up until lunch, when the sun is low on one side, just up over the hill, and the afternoon, after lunch and before supper, when the sun is on the other side of the sky, going down, before as earlier and after as later, and now, next and later, with one child\'s day in order, waking up, breakfast, playing with blocks, lunch, rest time, the park, supper and bedtime, and asks the child which thing of the day is in the morning or the afternoon, which picture shows the morning or the afternoon, what comes before or after a thing of the day, yes or no about before, after, the morning and the afternoon, and what comes next or later, with a turn of the child\'s own to tell a grown-up one thing the child does in the morning and one in the afternoon, while the child\'s own describing of the passing of time in talk about the child\'s own day is the child\'s own, which the app cannot hear (EARMARKS E13).'],
+            generators: ['p4-day-part', 'p4-day-sky', 'p4-day-before', 'p4-day-yesno', 'p4-day-next'],
         },
         {
             id: 'count-to-thirty',
@@ -55874,6 +55950,231 @@ Object.assign(GENERATORS, {
     'p3-heavy-which': (rng) => ok1Which3(rng), 'p3-heavy-lift': (rng) => ok1Lift3(rng), 'p3-heavy-yesno': (rng) => ok1YesNo3(rng), 'p3-heavy-scale': (rng) => ok1Scale3(rng), 'p3-heavy-too': (rng) => ok1Too3(rng),
     'p4-weigh-which': (rng) => ok1Which4(rng, 'which'), 'p4-weigh-more': (rng) => ok1Which4(rng, 'more'), 'p4-weigh-yesno': (rng) => ok1YesNo4(rng), 'p4-weigh-down': (rng) => ok1Down4(rng), 'p4-weigh-what': (rng) => ok1What4(rng),
 });
+const OM1_MOMENTS = {
+    wake: { name: 'waking up', does: 'wakes up', do: 'wake up', part: 'morning' },
+    breakfast: { name: 'breakfast', does: 'eats breakfast', do: 'eat breakfast', part: 'morning' },
+    blocks: { name: 'playing with blocks', does: 'plays with blocks', do: 'play with blocks', part: 'morning' },
+    lunch: { name: 'lunch', does: 'eats lunch', do: 'eat lunch', part: 'midday' },
+    rest: { name: 'rest time', does: 'has rest time', do: 'rest', part: 'afternoon' },
+    park: { name: 'the park', does: 'plays at the park', do: 'play at the park', part: 'afternoon' },
+    supper: { name: 'supper', does: 'eats supper', do: 'eat supper', part: 'evening' },
+    bed: { name: 'bedtime', does: 'goes to bed', do: 'go to bed', part: 'night' },
+};
+const OM1_DAY3 = ['wake', 'breakfast', 'blocks', 'lunch', 'park', 'bed'];
+const OM1_DAY4 = ['wake', 'breakfast', 'blocks', 'lunch', 'rest', 'park', 'supper', 'bed'];
+const OM1_SKIES = { morning1: 'morning', morning2: 'morning', afternoon1: 'afternoon', afternoon2: 'afternoon' };
+const om1Has = (t) => typeof t === 'string' && (Object.prototype.hasOwnProperty.call(OM1_MOMENTS, t) || Object.prototype.hasOwnProperty.call(OM1_SKIES, t));
+const om1IsSky = (t) => om1Has(t) && Object.prototype.hasOwnProperty.call(OM1_SKIES, t);
+const om1Name = (t) => (!om1Has(t) ? t : om1IsSky(t) ? `the ${OM1_SKIES[t]}` : OM1_MOMENTS[t].name);
+const om1Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const om1Of = (c) => { const m = /^day:([a-z0-9]+)$/.exec(String(c)); return m && om1Has(m[1]) ? m[1] : null; };
+const om1Said = (c) => { const t = om1Of(c); return t ? om1Name(t) : null; };
+const OM1_HEARD = { wake: 'wak(?:e|es|ing) up', breakfast: 'breakfast', blocks: 'blocks', lunch: 'lunch', rest: 'rest', park: 'park', supper: 'supper', bed: 'bed(?:time)?' };
+const om1Heard = (t) => (om1IsSky(t) ? OM1_SKIES[t] : OM1_HEARD[t] || null);
+const om1Nouns = (v) => [...new Set((v && Array.isArray(v.show) ? v.show : []).filter(om1Has))];
+const om1When = (day, now, t) => { const d = day.indexOf(t) - day.indexOf(now); return d === 0 ? 'now' : d === 1 ? 'next' : d >= 2 ? 'later' : 'done'; };
+const OM1_KID = { 3: { day: OM1_DAY3, who: 'Gustavo', he: 'he' }, 4: { day: OM1_DAY4, who: 'Valeria', he: 'she' } };
+const om1Does = (t) => OM1_MOMENTS[t].does;
+const om1Keys = (...ts) => [`day ${[...ts].sort().join(' ')}`];
+const om1KindKey = (kind, ...ts) => [`day ${kind} ${ts.join(' ')}`];
+const om1NextPairs = (day) => day.flatMap((x, a) => day.slice(a + 2).map((y) => [x, y])).filter(([x]) => x !== 'wake');
+function om1Next(rng, age) {
+    const { day, who } = OM1_KID[age];
+    const [x, y] = pick(rng, om1NextPairs(day));
+    const ans = rng() < 0.5 ? x : y;
+    const other = ans === x ? y : x;
+    const i = day.indexOf(ans) - 1;
+    const now = day[i];
+    const done = om1When(day, now, other) === 'done';
+    return { type: 'choice', story: `Now ${who} ${om1Does(now)}.`, prompt: 'What comes next?', choices: shuffle(rng, [`day:${ans}`, `day:${other}`]), answer: `day:${ans}`, aboutWords: om1KindKey('next', now),
+        explain: `${om1Cap(om1Name(ans))}. It comes next, right after ${om1Name(now)}.`, visual: { kind: 'day', show: [now] }, explainVisual: null,
+        whyNot: { [`day:${other}`]: { name: om1Cap(om1Name(other)), why: done ? 'is done already. It came earlier, so it is not next.' : `comes later, not right after ${om1Name(now)}.` } }, alsoRight: [] };
+}
+function om1Later(rng, age) {
+    const { day, who } = OM1_KID[age];
+    const ans = pick(rng, day.slice(2));
+    const at = day.indexOf(ans);
+    const i = Math.floor(rng() * (at - 1));
+    const now = day[i];
+    const before = day.slice(0, i);
+    const doneOnes = before.length > 1 ? before.filter((t) => t !== 'wake') : before;
+    const other = !doneOnes.length || rng() < 2 / 3 ? day[i + 1] : pick(rng, doneOnes);
+    const done = other !== day[i + 1];
+    return { type: 'choice', story: `Now ${who} ${om1Does(now)}.`, prompt: 'Which comes later?', choices: shuffle(rng, [`day:${ans}`, `day:${other}`]), answer: `day:${ans}`, aboutWords: om1KindKey('later', now, ans),
+        explain: `${om1Cap(om1Name(ans))}. It comes later, some time from now.`, visual: { kind: 'day', show: [now] }, explainVisual: null,
+        whyNot: { [`day:${other}`]: { name: om1Cap(om1Name(other)), why: done ? 'is done already. It came earlier, not later.' : `comes next, right after ${om1Name(now)}, not some time from now.` } }, alsoRight: [] };
+}
+function om1When3(rng) {
+    const day = OM1_DAY3;
+    const i = 1 + Math.floor(rng() * 3);
+    const want = pick(rng, ['now', 'next', 'later']);
+    const t = want === 'now' ? day[i] : want === 'next' ? day[i + 1] : pick(rng, day.slice(i + 2));
+    const now = day[i];
+    const nx = day[i + 1];
+    const T = om1Name(t);
+    const answer = om1Cap(want);
+    const explain = want === 'now' ? `Now. Gustavo ${om1Does(now)} now.` : want === 'next' ? `Next. ${om1Cap(T)} comes right after ${om1Name(now)}.` : `Later. ${om1Cap(T)} comes some time from now.`;
+    const why = { Now: `would mean ${T} is happening now, but now Gustavo ${om1Does(now)}.`, Next: `would mean right after ${om1Name(now)}, and that is ${om1Name(nx)}.`, Later: `would mean some time from now, not right after ${om1Name(now)}.` };
+    return { type: 'choice', story: `Now Gustavo ${om1Does(now)}.`, prompt: `Is ${T} now, next or later?`, choices: ['Now', 'Next', 'Later'], answer, aboutWords: om1KindKey('when', now),
+        explain, visual: { kind: 'day', show: [now] }, explainVisual: null,
+        whyNot: Object.fromEntries(['Now', 'Next', 'Later'].filter((w) => w !== answer).map((w) => [w, { name: w, why: why[w] }])), alsoRight: [] };
+}
+const OM1_YESNO3_ROWS = ['next', 'later'].flatMap((form) => OM1_DAY3.flatMap((now, i) => OM1_DAY3.map((t, j) => ({ form, i, j, now, t, d: j - i }))))
+    .filter((r) => r.d !== 0 && r.t !== 'wake' && (r.form === 'next' ? r.i < OM1_DAY3.length - 1 : r.d !== 1)).map((r) => ({ ...r, yes: r.form === 'next' ? r.d === 1 : r.d >= 2 }));
+const OM1_YESNO3_WEIGHTS = (() => {
+    const rows = OM1_YESNO3_ROWS;
+    const w = rows.map(() => 1);
+    const keysOf = (r) => [`now ${r.now}`, `thing ${r.now}`, `thing ${r.t}`, `asks ${r.form} ${r.t}`, `way ${r.form}`];
+    const keys = [...new Set(rows.flatMap(keysOf))];
+    for (let changed = true; changed;) {
+        changed = false;
+        for (const key of keys) {
+            const g = rows.map((r, k) => k).filter((k) => w[k] > 0 && keysOf(rows[k]).includes(key));
+            if (g.length && (g.every((k) => rows[k].yes) || g.every((k) => !rows[k].yes)) && /^(?:now|thing) /.test(key)) {
+                for (const k of g)
+                    w[k] = 0;
+                changed = true;
+            }
+        }
+    }
+    const groups = keys.map((key) => rows.map((r, k) => k).filter((k) => keysOf(rows[k]).includes(key)));
+    for (let turn = 0; turn < 200; turn += 1)
+        for (const g of groups) {
+            const Y = g.filter((k) => rows[k].yes).reduce((a, k) => a + w[k], 0);
+            const N = g.filter((k) => !rows[k].yes).reduce((a, k) => a + w[k], 0);
+            if (Y > 0 && N > 0)
+                for (const k of g)
+                    w[k] *= rows[k].yes ? (Y + N) / (2 * Y) : (Y + N) / (2 * N);
+        }
+    for (let turn = 0; turn < 200; turn += 1) {
+        for (const g of groups) {
+            const Y = g.filter((k) => rows[k].yes).reduce((a, k) => a + w[k], 0);
+            const N = g.filter((k) => !rows[k].yes).reduce((a, k) => a + w[k], 0);
+            if (Y > 0 && N > 0)
+                for (const k of g)
+                    w[k] *= rows[k].yes ? (Y + N) / (2 * Y) : (Y + N) / (2 * N);
+        }
+        const tot = (f) => rows.reduce((a, r, k) => a + (r.form === f ? w[k] : 0), 0);
+        const nx = tot('next');
+        const lt = tot('later');
+        rows.forEach((r, k) => { w[k] *= r.form === 'next' ? (nx + lt) / (2 * nx) : (nx + lt) / (2 * lt); });
+    }
+    return w;
+})();
+function om1YesNo3(rng) {
+    const day = OM1_DAY3;
+    const ks = OM1_YESNO3_ROWS.map((r, k) => k);
+    const total = ks.reduce((a, k) => a + OM1_YESNO3_WEIGHTS[k], 0);
+    let x = rng() * total;
+    let k = ks[ks.length - 1];
+    for (const c of ks) {
+        x -= OM1_YESNO3_WEIGHTS[c];
+        if (x < 0) {
+            k = c;
+            break;
+        }
+    }
+    const { form } = OM1_YESNO3_ROWS[k];
+    const { i, t, yes } = OM1_YESNO3_ROWS[k];
+    const now = day[i];
+    const T = om1Name(t);
+    const is = om1When(day, now, t);
+    const answer = yes ? 'Yes' : 'No';
+    const wrong = yes ? 'No' : 'Yes';
+    const truth = is === 'next' ? `${om1Cap(T)} comes next, right after ${om1Name(now)}.` : is === 'later' ? (form === 'next' ? `${om1Cap(T)} comes later, not next.` : `${om1Cap(T)} comes later, some time from now.`) : `${om1Cap(T)} is done already. It came earlier.`;
+    const seen = is === 'next' ? `it comes right after ${om1Name(now)}` : is === 'later' ? (form === 'next' ? 'it comes later' : 'it comes some time from now') : 'it is done already';
+    const why = yes ? `would mean ${T} does not come ${form}, but ${seen}.` : `would mean ${T} comes ${form}, but ${seen}.`;
+    return { type: 'choice', story: `Now Gustavo ${om1Does(now)}.`, prompt: `Does ${T} come ${form}?`, choices: yesNo(rng), answer, aboutWords: om1KindKey('yesno', now), explain: `${answer}. ${truth}`,
+        visual: { kind: 'day', show: [now] }, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
+}
+function om1Told3(rng) {
+    const day = OM1_DAY3;
+    const rel = pick(rng, ['next', 'later']);
+    const i = Math.floor(rng() * (day.length - (rel === 'next' ? 1 : 2)));
+    const now = day[i];
+    const then = rel === 'next' ? day[i + 1] : pick(rng, day.slice(i + 2));
+    const askNow = rng() < 0.5;
+    const ans = askNow ? now : then;
+    const other = askNow ? then : now;
+    const told = rel === 'next' ? 'It comes next, right after ' + om1Name(now) + '.' : 'It comes later, some time from now.';
+    const explain = askNow ? `${om1Cap(om1Name(now))}. Gustavo ${om1Does(now)} now.` : `${om1Cap(om1Name(then))}. ${told}`;
+    const askedNow = askNow ? pick(rng, ['What does Gustavo do now?', 'What is Gustavo doing now?']) : null;
+    return { type: 'choice', story: `Listen. Gustavo ${om1Does(now)} now, and ${rel} he ${om1Does(then)}.`, prompt: askNow ? askedNow : `What does Gustavo do ${rel}?`,
+        choices: shuffle(rng, [`day:${now}`, `day:${then}`]), answer: `day:${ans}`, aboutWords: om1KindKey('told', now, then), explain, visual: null, explainVisual: null,
+        whyNot: { [`day:${other}`]: { name: om1Cap(om1Name(other)), why: askNow ? `comes ${rel}, not now.` : `is now, not ${rel}.` } }, alsoRight: [] };
+}
+const OM1_PART4 = { morning: OM1_DAY4.filter((t) => OM1_MOMENTS[t].part === 'morning'), afternoon: OM1_DAY4.filter((t) => OM1_MOMENTS[t].part === 'afternoon') };
+const OM1_EDGE = { morning: 'before', afternoon: 'after' };
+function om1Part4(rng) {
+    const part = pick(rng, ['morning', 'afternoon']);
+    const m = pick(rng, OM1_PART4.morning);
+    const a = pick(rng, OM1_PART4.afternoon);
+    const ans = part === 'morning' ? m : a;
+    const other = ans === m ? a : m;
+    const op = part === 'morning' ? 'afternoon' : 'morning';
+    const ask = pick(rng, [`Which one does Valeria do in the ${part}?`, `Which one comes in the ${part}?`]);
+    return { type: 'choice', story: null, prompt: ask, choices: shuffle(rng, [`day:${m}`, `day:${a}`]), answer: `day:${ans}`, aboutWords: om1KindKey('part', m, a),
+        explain: `${om1Cap(om1Name(ans))}. It is in the ${part}, ${OM1_EDGE[part]} lunch.`, visual: null, explainVisual: null,
+        whyNot: { [`day:${other}`]: { name: om1Cap(om1Name(other)), why: `is in the ${op}, ${OM1_EDGE[op]} lunch.` } }, alsoRight: [] };
+}
+const OM1_SUN = { morning: 'the sun low on one side, just up over the hill', afternoon: 'the sun on the other side of the sky, going down' };
+function om1Sky4(rng) {
+    const m = pick(rng, ['morning1', 'morning2']);
+    const a = pick(rng, ['afternoon1', 'afternoon2']);
+    const part = pick(rng, ['morning', 'afternoon']);
+    const ans = part === 'morning' ? m : a;
+    const other = ans === m ? a : m;
+    const op = part === 'morning' ? 'afternoon' : 'morning';
+    return { type: 'choice', story: null, prompt: `Which picture shows the ${part}?`, choices: shuffle(rng, [`day:${m}`, `day:${a}`]), answer: `day:${ans}`, aboutWords: om1Keys(m, a),
+        explain: `The ${part}. It has ${OM1_SUN[part]}.`, visual: null, explainVisual: null,
+        whyNot: { [`day:${other}`]: { name: `The ${op}`, why: `has ${OM1_SUN[op]}.` } }, alsoRight: [] };
+}
+function om1Before4(rng) {
+    const day = OM1_DAY4;
+    const inPart = rng() < 1 / 3;
+    const i = inPart ? 1 : 1 + Math.floor(rng() * (day.length - 2));
+    const pivot = day[i];
+    const rel = pick(rng, ['before', 'after']);
+    const op = rel === 'before' ? 'after' : 'before';
+    const side = (r) => (r === 'before' ? day.slice(0, i) : day.slice(i + 1)).filter((t) => !inPart || OM1_MOMENTS[t].part === 'morning');
+    const ans = pick(rng, side(rel));
+    const other = pick(rng, side(op));
+    const P = om1Name(pivot);
+    return { type: 'choice', story: null, prompt: `What does Valeria do ${rel} ${P}?`, choices: shuffle(rng, [`day:${ans}`, `day:${other}`]), answer: `day:${ans}`, aboutWords: om1Keys(pivot, ans),
+        explain: `${om1Cap(om1Name(ans))}. It comes ${rel} ${P}.`, visual: { kind: 'day', show: [pivot] }, explainVisual: null,
+        whyNot: { [`day:${other}`]: { name: om1Cap(om1Name(other)), why: `comes ${op} ${P}, not ${rel}.` } }, alsoRight: [] };
+}
+function om1YesNo4(rng) {
+    const day = OM1_DAY4;
+    const form = pick(rng, ['before', 'after', 'morning', 'afternoon']);
+    const yes = rng() < 0.5;
+    const answer = yes ? 'Yes' : 'No';
+    const wrong = yes ? 'No' : 'Yes';
+    if (form === 'before' || form === 'after') {
+        const same = rng() < 1 / 2;
+        let [x, y] = same ? shuffle(rng, pick(rng, [OM1_PART4.morning, OM1_PART4.afternoon])).slice(0, 2) : shuffle(rng, day).slice(0, 2);
+        const rel = (a, b) => (day.indexOf(a) < day.indexOf(b) ? 'before' : 'after');
+        if ((rel(x, y) === form) !== yes)
+            [x, y] = [y, x];
+        const X = om1Name(x);
+        const Y = om1Name(y);
+        const truth = rel(x, y);
+        return { type: 'choice', story: null, prompt: `Is ${X} ${form} ${Y}?`, choices: yesNo(rng), answer, aboutWords: om1Keys(x, y), explain: `${answer}. ${om1Cap(X)} comes ${truth} ${Y}.`,
+            visual: { kind: 'day', show: [x, y] }, explainVisual: null,
+            whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${X} does not come ${form} ${Y}, but it does.` : `would mean ${X} comes ${form} ${Y}, but it comes ${truth} ${Y}.` } }, alsoRight: [] };
+    }
+    const t = pick(rng, yes ? OM1_PART4[form] : OM1_PART4[form === 'morning' ? 'afternoon' : 'morning']);
+    const part = OM1_MOMENTS[t].part;
+    const M = OM1_MOMENTS[t];
+    return { type: 'choice', story: null, prompt: `Does Valeria ${M.do} in the ${form}?`, choices: yesNo(rng), answer, aboutWords: [`part ${t}`], explain: `${answer}. Valeria ${M.does} in the ${part}, ${OM1_EDGE[part]} lunch.`,
+        visual: { kind: 'day', show: [t] }, explainVisual: null,
+        whyNot: { [wrong]: { name: wrong, why: yes ? `would mean she does not ${M.do} in the ${form}, but she does, ${OM1_EDGE[part]} lunch.` : `would mean she ${M.does} in the ${form}, but it is in the ${part}.` } }, alsoRight: [] };
+}
+Object.assign(GENERATORS, {
+    'p3-day-next': (rng) => om1Next(rng, 3), 'p3-day-later': (rng) => om1Later(rng, 3), 'p3-day-when': (rng) => om1When3(rng), 'p3-day-yesno': (rng) => om1YesNo3(rng), 'p3-day-told': (rng) => om1Told3(rng),
+    'p4-day-part': (rng) => om1Part4(rng), 'p4-day-sky': (rng) => om1Sky4(rng), 'p4-day-before': (rng) => om1Before4(rng), 'p4-day-yesno': (rng) => om1YesNo4(rng),
+    'p4-day-next': (rng) => (rng() < 2 / 3 ? om1Next(rng, 4) : om1Later(rng, 4)),
+});
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
 const CONTINENTS7 = ['Africa', 'Antarctica', 'Asia', 'Australia', 'Europe', 'North America', 'South America'];
 const WORLD_FEATURES = [['The Sahara', 'Africa', 'Desert'], ['The Nile', 'Africa', 'River'], ['The Himalayas', 'Asia', 'Mountain range'], ['The Gobi', 'Asia', 'Desert'], ['The Alps', 'Europe', 'Mountain range'], ['The Rocky Mountains', 'North America', 'Mountain range'], ['The Mississippi', 'North America', 'River'], ['The Amazon rainforest', 'South America', 'Rainforest'], ['The Andes', 'South America', 'Mountain range'], ['The Great Barrier Reef', 'Australia', 'Reef']];
@@ -61720,6 +62021,9 @@ function describeChoice(choice, q = null) {
     const weighSaid = ok1Said(raw);
     if (weighSaid)
         return weighSaid;
+    const daySaid = om1Said(raw);
+    if (daySaid)
+        return daySaid;
     const m = /^dots:(\d+)$/.exec(raw);
     if (m)
         return `the group with ${m[1]}`;
@@ -75209,6 +75513,7 @@ const PREK_TAUGHT = [
             { framework: 'TEKS', code: 'PK3.V.C.1', text: 'Child explores the heights or lengths of people or objects and uses language including bigger, smaller, longer, shorter, or taller with support.', moduleIds: ['big-and-small'] },
             { framework: 'TEKS', code: 'PK3.V.C.2', text: 'Child explores the capacity of containers through hands-on experiences with liquids and other materials and uses language including full or empty with support.', moduleIds: ['full-and-empty'] },
             { framework: 'TEKS', code: 'PK3.V.C.3', text: 'Child explores the weights of objects through hands-on experiences using language including heavy or light with support.', moduleIds: ['heavy-and-light'] },
+            { framework: 'TEKS', code: 'PK3.V.C.4', text: 'Child recognizes the passage of time within a day using language including now, next, or later with support.', moduleIds: ['now-next-later'] },
             { framework: 'TEKS', code: 'PK3.I.C.1', text: 'Child begins to use effective verbal and nonverbal communication skills, home language, assistive communication, or other preferred methods to develop positive relationships with adults and peers.', moduleIds: ['please-and-thank-you', 'talk-with-a-friend'] },
             { framework: 'TEKS', code: 'PK3.I.A.1', text: 'Child is building awareness of where own body is in space and an understanding of personal boundaries.', moduleIds: ['talk-with-a-friend', 'my-body-my-space'] },
             { framework: 'TEKS', code: 'PK3.I.A.2', text: 'Child can identify some of their own physical attributes and indicate some personal preferences when prompted.', moduleIds: ['my-body-my-space', 'like-and-can-do'] },
@@ -75352,6 +75657,7 @@ const PREK_TAUGHT = [
             { framework: 'TEKS', code: 'PK4.V.C.1', text: 'Child recognizes and compares the attributes of heights or lengths of people or objects using language including longer, shorter, taller, higher, lower or same.', moduleIds: ['bigger-and-smaller'] },
             { framework: 'TEKS', code: 'PK4.V.C.2', text: 'Child recognizes and compares the capacity of containers through hands-on experiences with liquids and other materials and uses language including full, empty, more, less, or same amount.', moduleIds: ['holds-more'] },
             { framework: 'TEKS', code: 'PK4.V.C.3', text: 'Child recognizes and compares the weights of objects through hands-on experiences using language including heavy, light, more, or less.', moduleIds: ['which-is-heavier'] },
+            { framework: 'TEKS', code: 'PK4.V.C.4', text: 'Child describes concepts associated with the passing of time within a day using language including now, next, later, before, after, morning, or afternoon.', moduleIds: ['morning-and-afternoon'] },
             { framework: 'TEKS', code: 'PK4.V.D.1', text: 'Child sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different.', moduleIds: ['colours', 'same-and-different', 'match-the-vehicles', 'match-the-things', 'match-the-water-animals', 'match-the-land-animals', 'match-the-shapes', 'match-the-solids'] },
             { framework: 'TEKS', code: 'PK4.V.D.2', text: 'Child duplicates simple repeating AB AAB, and ABB patterns using objects, actions, or sounds.', moduleIds: ['copy-a-pattern'] },
             { framework: 'TEKS', code: 'PK4.V.D.3', text: 'Child extends and creates simple repeating AB, AAB, or ABB patterns using objects, actions, or sounds with support.', moduleIds: ['patterns'] },
@@ -90963,6 +91269,8 @@ const COLOR_PAGES = {
     'holds-more': ['D367', 'A tall thin plastic glass and a short wide plastic bowl side by side on a low classroom table, with a big plastic pitcher beside them, the glass, the bowl and the pitcher all empty, with nothing inside them'],
     'heavy-and-light': ['D368', 'A whole round watermelon and a big beach ball side by side on a picnic blanket in a garden, the beach ball a little bigger than the watermelon'],
     'which-is-heavier': ['D369', 'A pan balance on a low classroom table, its two pans empty and its beam level, with a big kitchen sponge and a rock as big as a child\'s fist beside it on the table'],
+    'now-next-later': ['D370', 'A small bed with a pillow and a blanket under a window, a round moon and two stars outside the window'],
+    'morning-and-afternoon': ['D371', 'A breakfast table with one bowl, one spoon and one cup on it, and a window behind it with the sun coming up over a round hill'],
 };
 STORIES["red-and-blue"].audio = ["[cheerful] Mia had a bucket of red balls, red like a strawberry. [playful] Sam had a bucket of blue balls, blue like the sky.", "[excited] They tipped both buckets out on the grass, and the balls rolled together into one jumble.", "[warmly] Time to tidy up, said Mia's mom. [puzzled] Mia looked at the jumble and scratched her head. Which balls are mine? she asked.", "[thoughtful] She picked up one ball and felt it, and then another. [slowly] They were the same size and the same shape, and they felt the same.", "[gently] Colors help us tell things apart, said Mia's mom. [curious] Mia looked again, [delighted] and she grinned. Mine are the red ones! she said.", "[proud] Mia put the red ones together in her bucket, and Sam put the blue ones together in his.", "[slowly, warmly] Red and blue are colors. Colors help us tell things apart and sort them into groups."];
 STORIES["find-the-match"].audio = ["[excited] Snow! Leo wanted to go out, so he needed his mittens. [curious] He found one, and it was red.", "[worried] One mitten, but two hands, so one hand would be cold. [whispering] Where was the other one?", "[rushed] Leo tipped the basket over, and out came mittens and gloves of every kind. [amazed] Blue ones, black ones and striped ones.", "[thoughtful] He held up a blue mitten, the same shape as his, but not the same color. [curious] Then he found a red glove with fingers. [disappointed] Same color, but not the same shape!", "[gasps] At last he saw it, a red mitten, just like the first. He put them side by side, the same shape and the same color. [delighted] A match!", "[happy] Two red mittens meant two warm hands, and Leo ran out to play in the snow with Dad.", "[slowly, warmly] The same means just alike, the same shape and the same color."];
@@ -91403,7 +91711,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-17 01:05 AM CST';
+const BUILD_STAMP = '2026-12-17 06:09 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -94954,6 +95262,120 @@ function OK1Scale({ on = null, scales = null, size = 130, tile = false, paper = 
         return one(list[0], 0);
     return react_1.default.createElement("div", { "data-scales": list.map((s) => `${s.a}.${s.b}.${s.tilt}`).join(' '), style: { display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12 } }, list.map((s, i) => one(s, i, true)));
 }
+const OM1_INK = OH1_INK;
+const OM1_RIM = OH1_RIM;
+const OM1_SKIN = '#B5835A';
+const OM1_HAIR = '#3A2A1E';
+const OM1_SKY = '#CFE8F7';
+const OM1_HILL = '#7DBB6A';
+const OM1_SUN_FILL = '#F7C948';
+const OM1_SUN_AT = { morning1: [24, 68], morning2: [26, 52], afternoon1: [68, 26], afternoon2: [76, 40] };
+const om1Sun = (x, y, r = 8) => react_1.default.createElement("g", { "data-om1-sun": `${x} ${y}` },
+    [0, 45, 90, 135, 180, 225, 270, 315].map((a) => { const c = Math.cos((a * Math.PI) / 180); const s = Math.sin((a * Math.PI) / 180); return react_1.default.createElement("path", { key: a, d: `M${x + c * (r + 3)} ${y + s * (r + 3)} L${x + c * (r + 7)} ${y + s * (r + 7)}`, stroke: "#D9930F", strokeWidth: "2.4", strokeLinecap: "round" }); }),
+    react_1.default.createElement("circle", { cx: x, cy: y, r: r, fill: OM1_SUN_FILL, stroke: "#B9770E", strokeWidth: "1.8" }));
+const om1Bed = (e, line, night) => react_1.default.createElement("g", null,
+    react_1.default.createElement("rect", { x: "56", y: "6", width: "38", height: "32", rx: "3", fill: night ? '#24305E' : OM1_SKY, ...line }),
+    night ? react_1.default.createElement("g", null,
+        react_1.default.createElement("path", { d: "M78 13 A9 9 0 1 0 86 29 A7 7 0 1 1 78 13 Z", fill: "#F4E3A1", stroke: "#C9B26A", strokeWidth: "1.4" }),
+        react_1.default.createElement("circle", { cx: "64", cy: "14", r: "1.8", fill: "#F4E3A1" }),
+        react_1.default.createElement("circle", { cx: "88", cy: "33", r: "1.6", fill: "#F4E3A1" }),
+        react_1.default.createElement("circle", { cx: "66", cy: "30", r: "1.4", fill: "#F4E3A1" }))
+        : react_1.default.createElement("g", null,
+            om1Sun(68, 31, 6),
+            react_1.default.createElement("path", { d: "M56 32 Q68 24 78 30 Q86 34 94 29 L94 38 L56 38 Z", fill: OM1_HILL }),
+            react_1.default.createElement("rect", { x: "56", y: "6", width: "38", height: "32", rx: "3", fill: "none", ...line })),
+    react_1.default.createElement("rect", { x: "6", y: "44", width: "12", height: "44", rx: "3", fill: "#A0673A", ...line }),
+    react_1.default.createElement("rect", { x: "10", y: "76", width: "6", height: "12", fill: "#A0673A", ...line }),
+    react_1.default.createElement("rect", { x: "86", y: "76", width: "6", height: "12", fill: "#A0673A", ...line }),
+    react_1.default.createElement("rect", { x: "6", y: "66", width: "88", height: "12", rx: "3", fill: "#FFFFFF", ...line }));
+const om1Art = (t, e) => {
+    const w = 2.6;
+    const line = { stroke: e, strokeWidth: w, strokeLinejoin: 'round', strokeLinecap: 'round' };
+    if (t === 'wake')
+        return react_1.default.createElement("g", null,
+            om1Bed(e, line, false),
+            react_1.default.createElement("path", { d: "M30 54 L20 34 M40 54 L50 34", stroke: OM1_SKIN, strokeWidth: "5", strokeLinecap: "round" }),
+            react_1.default.createElement("path", { d: "M30 54 L20 34 M40 54 L50 34", stroke: e, strokeWidth: "1.2", strokeLinecap: "round", fill: "none", opacity: "0.5" }),
+            react_1.default.createElement("rect", { x: "27", y: "50", width: "16", height: "16", rx: "5", fill: "#7FB3E0", ...line }),
+            react_1.default.createElement("circle", { cx: "35", cy: "42", r: "8", fill: OM1_SKIN, ...line }),
+            react_1.default.createElement("path", { d: "M27 40 Q29 32 35 32 Q42 32 43 40 Q38 36 35 37 Q31 36 27 40 Z", fill: OM1_HAIR }),
+            react_1.default.createElement("circle", { cx: "32", cy: "43", r: "1.3", fill: "#2E2218" }),
+            react_1.default.createElement("circle", { cx: "38", cy: "43", r: "1.3", fill: "#2E2218" }),
+            react_1.default.createElement("path", { d: "M32 47 Q35 49.5 38 47", fill: "none", stroke: "#2E2218", strokeWidth: "1.4", strokeLinecap: "round" }),
+            react_1.default.createElement("path", { d: "M22 62 Q56 56 92 62 L92 72 Q56 70 22 72 Z", fill: "#F4C430", ...line }));
+    if (t === 'bed')
+        return react_1.default.createElement("g", null,
+            om1Bed(e, line, true),
+            react_1.default.createElement("ellipse", { cx: "27", cy: "61", rx: "11", ry: "6", fill: "#FFFFFF", ...line }),
+            react_1.default.createElement("circle", { cx: "29", cy: "57", r: "8", fill: OM1_SKIN, ...line }),
+            react_1.default.createElement("path", { d: "M21 55 Q23 47 29 47 Q36 47 37 55 Q32 51 29 52 Q25 51 21 55 Z", fill: OM1_HAIR }),
+            react_1.default.createElement("path", { d: "M25 58 Q26.5 59.5 28 58 M31 58 Q32.5 59.5 34 58", fill: "none", stroke: "#2E2218", strokeWidth: "1.3", strokeLinecap: "round" }),
+            react_1.default.createElement("path", { d: "M36 60 Q62 54 92 60 L92 72 Q62 70 36 72 Z", fill: "#F4C430", ...line }));
+    if (t === 'rest')
+        return react_1.default.createElement("g", null,
+            react_1.default.createElement("rect", { x: "4", y: "72", width: "92", height: "12", rx: "6", fill: "#4FA36B", ...line }),
+            react_1.default.createElement("ellipse", { cx: "20", cy: "68", rx: "11", ry: "5", fill: "#FFFFFF", ...line }),
+            react_1.default.createElement("circle", { cx: "22", cy: "63", r: "8", fill: OM1_SKIN, ...line }),
+            react_1.default.createElement("path", { d: "M14 61 Q16 53 22 53 Q29 53 30 61 Q25 57 22 58 Q18 57 14 61 Z", fill: OM1_HAIR }),
+            react_1.default.createElement("path", { d: "M18 64 Q19.5 65.5 21 64 M24 64 Q25.5 65.5 27 64", fill: "none", stroke: "#2E2218", strokeWidth: "1.3", strokeLinecap: "round" }),
+            react_1.default.createElement("path", { d: "M30 66 Q60 60 94 68 L94 76 Q60 74 30 76 Z", fill: "#A98BD9", ...line }));
+    if (t === 'breakfast' || t === 'supper')
+        return react_1.default.createElement("g", null,
+            react_1.default.createElement("rect", { x: "4", y: "70", width: "92", height: "7", rx: "2", fill: "#C99A6B", ...line }),
+            react_1.default.createElement("rect", { x: "12", y: "77", width: "6", height: "15", fill: "#C99A6B", ...line }),
+            react_1.default.createElement("rect", { x: "82", y: "77", width: "6", height: "15", fill: "#C99A6B", ...line }),
+            t === 'breakfast'
+                ? react_1.default.createElement("g", null,
+                    react_1.default.createElement("path", { d: "M52 50 L64 28", stroke: e, strokeWidth: "6", strokeLinecap: "round" }),
+                    react_1.default.createElement("path", { d: "M52 50 L64 28", stroke: "#C9D1D9", strokeWidth: "3", strokeLinecap: "round" }),
+                    react_1.default.createElement("path", { d: "M14 46 L62 46 Q60 70 38 70 Q16 70 14 46 Z", fill: "#4FA3D9", ...line }),
+                    react_1.default.createElement("path", { d: "M18 52 L58 52", stroke: "#FFFFFF", strokeWidth: "2.4", strokeLinecap: "round", opacity: "0.8" }),
+                    react_1.default.createElement("rect", { x: "68", y: "44", width: "18", height: "26", rx: "2", fill: "#F28C8C", ...line }),
+                    react_1.default.createElement("path", { d: "M86 50 Q95 56 86 64", fill: "none", ...line }))
+                : react_1.default.createElement("g", null,
+                    react_1.default.createElement("ellipse", { cx: "38", cy: "65", rx: "32", ry: "6", fill: "#FFFFFF", ...line }),
+                    react_1.default.createElement("ellipse", { cx: "38", cy: "64", rx: "20", ry: "3.2", fill: "none", stroke: "#B8BEC6", strokeWidth: "1.6" }),
+                    react_1.default.createElement("path", { d: "M58 58 L88 52", stroke: e, strokeWidth: "5.4", strokeLinecap: "round" }),
+                    react_1.default.createElement("path", { d: "M58 58 L88 52", stroke: "#C9D1D9", strokeWidth: "2.6", strokeLinecap: "round" }),
+                    react_1.default.createElement("ellipse", { cx: "56", cy: "58.6", rx: "5", ry: "3", fill: "#C9D1D9", stroke: e, strokeWidth: "1.6" }),
+                    react_1.default.createElement("rect", { x: "74", y: "28", width: "16", height: "22", rx: "2", fill: "#7FB77E", ...line }),
+                    react_1.default.createElement("path", { d: "M90 33 Q98 38 90 45", fill: "none", ...line })));
+    if (t === 'blocks')
+        return react_1.default.createElement("g", null,
+            react_1.default.createElement("rect", { x: "16", y: "62", width: "30", height: "28", rx: "2", fill: "#D9534F", ...line }),
+            react_1.default.createElement("rect", { x: "50", y: "62", width: "30", height: "28", rx: "2", fill: "#4A7FC1", ...line }),
+            react_1.default.createElement("rect", { x: "32", y: "32", width: "30", height: "28", rx: "2", fill: "#F4C430", ...line }),
+            react_1.default.createElement("path", { d: "M24 70 L38 70 M58 70 L72 70 M40 40 L54 40", stroke: "#FFFFFF", strokeWidth: "2.4", strokeLinecap: "round", opacity: "0.7" }));
+    if (t === 'lunch')
+        return react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M36 40 L36 28 Q50 18 64 28 L64 40", fill: "none", stroke: e, strokeWidth: "6", strokeLinecap: "round", strokeLinejoin: "round" }),
+            react_1.default.createElement("path", { d: "M36 40 L36 28 Q50 18 64 28 L64 40", fill: "none", stroke: "#7A8590", strokeWidth: "3", strokeLinecap: "round", strokeLinejoin: "round" }),
+            react_1.default.createElement("rect", { x: "12", y: "38", width: "76", height: "50", rx: "8", fill: "#E4473B", ...line }),
+            react_1.default.createElement("path", { d: "M12 54 L88 54", stroke: e, strokeWidth: "2" }),
+            react_1.default.createElement("rect", { x: "44", y: "49", width: "12", height: "10", rx: "2", fill: "#F4C430", ...line }));
+    if (t === 'park')
+        return react_1.default.createElement("g", null,
+            react_1.default.createElement("rect", { x: "2", y: "86", width: "96", height: "10", rx: "3", fill: OM1_HILL, ...line }),
+            react_1.default.createElement("path", { d: "M18 86 L26 34 M34 86 L42 34", stroke: e, strokeWidth: "3.4", strokeLinecap: "round" }),
+            react_1.default.createElement("path", { d: "M20 74 L36 74 M22 62 L38 62 M24 50 L40 50", stroke: e, strokeWidth: "2.6", strokeLinecap: "round" }),
+            react_1.default.createElement("path", { d: "M24 34 L48 34 Q62 48 92 80 L92 86 L84 86 Q62 60 44 42 L24 42 Z", fill: "#F28C38", ...line }));
+    if (OM1_SUN_AT[t]) {
+        const [x, y] = OM1_SUN_AT[t];
+        return react_1.default.createElement("g", null,
+            react_1.default.createElement("rect", { x: "4", y: "6", width: "92", height: "86", rx: "10", fill: OM1_SKY, ...line }),
+            om1Sun(x, y, 9),
+            react_1.default.createElement("path", { d: "M4 72 Q28 56 52 70 Q74 60 96 68 L96 82 Q96 92 86 92 L14 92 Q4 92 4 82 Z", fill: OM1_HILL }),
+            react_1.default.createElement("rect", { x: "4", y: "6", width: "92", height: "86", rx: "10", fill: "none", ...line }));
+    }
+    return react_1.default.createElement("circle", { cx: "50", cy: "50", r: "30", fill: "#9A9A94" });
+};
+function OM1Day({ show = [], size = 110, tile = false, paper = false }) {
+    const e = tile && C.mode === 'dark' && !paper ? OM1_RIM : OM1_INK;
+    const items = show.filter((t) => om1Of(`day:${t}`));
+    if (!items.length)
+        return null;
+    return (react_1.default.createElement("svg", { viewBox: `0 0 ${110 * items.length} 100`, width: Math.round(size * 1.1 * items.length), height: size, role: "img", "aria-label": items.map((t) => describeChoice(`day:${t}`)).join(', '), "data-day": items.join(' '), style: { display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' } }, items.map((t, i) => react_1.default.createElement("g", { key: i, "data-om1-day": t, transform: `translate(${110 * i + 5} 0)` }, om1Art(t, e)))));
+}
 function OE2_SpotGroup({ thing, at = [], box = null, size = 40 }) {
     const gap = Math.round(size * 0.2);
     const cell = size + gap;
@@ -95239,7 +95661,7 @@ function Picture(props) {
     const noted = note === true || (note !== false && visualStandIn(props.visual));
     const drawing = noted ? react_1.default.createElement(NotedDrawing, { animKey: props.animKey },
         react_1.default.createElement(PictureInner, { ...rest })) : react_1.default.createElement(PictureInner, { ...rest });
-    const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'weigh', 'dots', 'fill', 'hold', 'swatch', 'copy', 'item', 'spots', 'fingers', 'things', 'sticks', 'where'].includes(v.kind) && !(v.kind === 'pattern' && v.size);
+    const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'weigh', 'day', 'dots', 'fill', 'hold', 'swatch', 'copy', 'item', 'spots', 'fingers', 'things', 'sticks', 'where'].includes(v.kind) && !(v.kind === 'pattern' && v.size);
     const snug = snugKind(props.visual) || (props.visual.kind === 'pair' && !props.visual.stack && snugKind(props.visual.a) && snugKind(props.visual.b));
     const side = ['pattern', 'copy'].includes(props.visual.kind) ? 12 : 22;
     return C.mode === 'dark' && !bare ? react_1.default.createElement("div", { className: "edu-paper-picture", style: { background: C.paperBoard, borderRadius: 12, padding: snug ? `4px ${side}px` : '4px 10px', color: B.ink, ...(snug ? { width: 'fit-content', maxWidth: '100%', margin: '0 auto', boxSizing: 'border-box' } : {}) } }, drawing) : drawing;
@@ -95276,7 +95698,7 @@ function shortPhone() {
     }
     return SHORT_PHONE_SEEN.short;
 }
-const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fingers|fill|hold|weigh|scale|sticks|where):/;
+const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fingers|fill|hold|weigh|scale|day|sticks|where):/;
 const LETTER_TILE = 56;
 const loneLetterAmongPictures = (choices) => Array.isArray(choices) && choices.every((c) => ONE_PICTURE_CHOICE.test(String(c)) || /^[A-Za-z]$/.test(String(c))) && choices.some((c) => ONE_PICTURE_CHOICE.test(String(c))) && choices.some((c) => /^[A-Za-z]$/.test(String(c)));
 const PICTURE_COLUMN = 420;
@@ -95310,6 +95732,9 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     if (visual.kind === 'hold')
         return react_1.default.createElement("div", { style: { padding: '6px 0' } },
             react_1.default.createElement(OJ1Hold, { show: visual.show || null, pour: visual.pour || null, size: at(typeof visual.size === 'number' ? visual.size : 130), paper: true }));
+    if (visual.kind === 'day')
+        return react_1.default.createElement("div", { style: { padding: '6px 0' } },
+            react_1.default.createElement(OM1Day, { show: visual.show || [], size: at(typeof visual.size === 'number' ? visual.size : 110), paper: true }));
     if (visual.kind === 'weigh')
         return react_1.default.createElement("div", { style: { padding: '6px 0' } }, Array.isArray(visual.on) || Array.isArray(visual.scales) ? react_1.default.createElement(OK1Scale, { on: visual.on || null, scales: visual.scales || null, size: at(typeof visual.size === 'number' ? visual.size : (visual.scales ? 80 : 150)), paper: true }) : react_1.default.createElement(OK1Things, { show: visual.show || [], size: at(typeof visual.size === 'number' ? visual.size : 100), paper: true }));
     if (visual.kind === 'trace')
@@ -110053,7 +110478,7 @@ function EduSphereScreens() {
         const printTiles = q.type === 'choice' && Array.isArray(q.choices) && q.choices.some((c) => /^icon:/.test(String(c)) && !!DRAWN_WORDS[String(c).slice(5)]);
         const partsDrawnApart = !!q && (!!q.partsApart || (q.choices || []).filter((x) => /^parts:\d+-\d+$/.test(String(x))).every((x) => String(x).slice(6).split('-').reduce((s, v) => s + Number(v), 0) <= 5));
         const holdPair = !!q && q.type === 'choice' && Array.isArray(q.choices) && q.choices.length === 2 && q.choices.every((c) => /^hold:[a-z]+-[a-z]+$/.test(String(c)));
-        const choiceFace = (c, k = 1, paper = false) => (/^look:/.test(c) ? react_1.default.createElement(LookGroup, { token: c, k: k, tile: !paper }) : /^sticks:[a-z0-9-]+$/.test(c) ? react_1.default.createElement(OF1_Sticks, { show: c.slice(7), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^where:[a-z.-]+$/.test(c) ? react_1.default.createElement(WhereScene, { show: c.slice(6), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^fill:[a-z]+-[a-z]+$/.test(c) ? react_1.default.createElement(OJ1Fill, { show: [c.slice(5)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^hold:[a-z]+-[a-z]+$/.test(c) ? react_1.default.createElement(OJ1Hold, { show: [c.slice(5)], sizeBy: (q && Array.isArray(q.choices) ? q.choices : []).filter((x) => oj1HoldOf(x)), size: Math.round((holdPair && !paper ? 112 : 84) * k), tile: !paper, paper: paper }) : /^weigh:[a-z]+$/.test(c) ? react_1.default.createElement(OK1Things, { show: [c.slice(6)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^scale:[a-z]+\.[a-z]+\.(?:left|level|right)$/.test(c) ? react_1.default.createElement(OK1Scale, { scales: [c.slice(6)], size: Math.round(90 * k), tile: !paper, paper: paper }) : /^row:[a-z.]+$/.test(c) ? react_1.default.createElement(OI1Row, { items: c.slice(4).split('.'), size: Math.round((c.split('.').length > 4 ? 42 : 52) * (paper ? 1 : k)), tile: !paper, label: true }) : /^fingers:\d+$/.test(c) ? react_1.default.createElement(OE3Fingers, { count: Number(c.split(':')[1]), size: Math.round(84 * k), tile: !paper }) : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? react_1.default.createElement(OE3Things, { count: Number(c.split('-')[1]), name: c.slice(7).split('-')[0], cell: Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k), tile: !paper }) : /^dots:(\d+)$/.test(c) ? react_1.default.createElement(DotGroup, { count: Number(c.split(':')[1]), size: Math.round(28 * k), frame: dotFrame || 5, snap: dotFrame > 0, tile: !paper, paper: paper }) : /^parts:\d+-\d+$/.test(c) ? react_1.default.createElement(PartsGroup, { a: Number(c.slice(6).split('-')[0]), b: Number(c.slice(6).split('-')[1]), apart: partsDrawnApart, size: Math.round(28 * k), tile: !paper, paper: paper }) : /^shape:/.test(c) ? react_1.default.createElement(ShapePic, { name: c.split(':')[1], color: paper ? B.green : undefined, size: Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k) }) : /^tens:(\d+)$/.test(c) ? react_1.default.createElement(TensGroup, { count: Number(c.split(':')[1]), size: Math.round(14 * k), paper: paper }) : /^bar:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), size: Math.round(18 * k), tile: !paper }) : /^tower:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), vertical: true, size: Math.round(14 * k), tile: !paper }) : /^solid:/.test(c) ? react_1.default.createElement(SolidPic, { name: c.slice(6).split('#')[0], color: paper ? B.green : undefined, size: Math.round(64 * k), tile: !paper }) : /^shares:/.test(c) ? react_1.default.createElement(SharesPic, { shape: c.split(':')[1], cut: c.split(':')[2], shaded: Number(c.split(':')[3] || 0), size: Math.round(72 * k) }) : /^dice:/.test(c) ? react_1.default.createElement(DicePic, { pips: Number(c.split(':')[1].split('#')[0]), size: Math.round(64 * k) }) : /^pic:/.test(c) ? react_1.default.createElement("span", { style: { display: 'flex', justifyContent: 'center' } },
+        const choiceFace = (c, k = 1, paper = false) => (/^look:/.test(c) ? react_1.default.createElement(LookGroup, { token: c, k: k, tile: !paper }) : /^sticks:[a-z0-9-]+$/.test(c) ? react_1.default.createElement(OF1_Sticks, { show: c.slice(7), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^where:[a-z.-]+$/.test(c) ? react_1.default.createElement(WhereScene, { show: c.slice(6), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^fill:[a-z]+-[a-z]+$/.test(c) ? react_1.default.createElement(OJ1Fill, { show: [c.slice(5)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^hold:[a-z]+-[a-z]+$/.test(c) ? react_1.default.createElement(OJ1Hold, { show: [c.slice(5)], sizeBy: (q && Array.isArray(q.choices) ? q.choices : []).filter((x) => oj1HoldOf(x)), size: Math.round((holdPair && !paper ? 112 : 84) * k), tile: !paper, paper: paper }) : /^weigh:[a-z]+$/.test(c) ? react_1.default.createElement(OK1Things, { show: [c.slice(6)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^day:[a-z0-9]+$/.test(c) ? react_1.default.createElement(OM1Day, { show: [c.slice(4)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^scale:[a-z]+\.[a-z]+\.(?:left|level|right)$/.test(c) ? react_1.default.createElement(OK1Scale, { scales: [c.slice(6)], size: Math.round(90 * k), tile: !paper, paper: paper }) : /^row:[a-z.]+$/.test(c) ? react_1.default.createElement(OI1Row, { items: c.slice(4).split('.'), size: Math.round((c.split('.').length > 4 ? 42 : 52) * (paper ? 1 : k)), tile: !paper, label: true }) : /^fingers:\d+$/.test(c) ? react_1.default.createElement(OE3Fingers, { count: Number(c.split(':')[1]), size: Math.round(84 * k), tile: !paper }) : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? react_1.default.createElement(OE3Things, { count: Number(c.split('-')[1]), name: c.slice(7).split('-')[0], cell: Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k), tile: !paper }) : /^dots:(\d+)$/.test(c) ? react_1.default.createElement(DotGroup, { count: Number(c.split(':')[1]), size: Math.round(28 * k), frame: dotFrame || 5, snap: dotFrame > 0, tile: !paper, paper: paper }) : /^parts:\d+-\d+$/.test(c) ? react_1.default.createElement(PartsGroup, { a: Number(c.slice(6).split('-')[0]), b: Number(c.slice(6).split('-')[1]), apart: partsDrawnApart, size: Math.round(28 * k), tile: !paper, paper: paper }) : /^shape:/.test(c) ? react_1.default.createElement(ShapePic, { name: c.split(':')[1], color: paper ? B.green : undefined, size: Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k) }) : /^tens:(\d+)$/.test(c) ? react_1.default.createElement(TensGroup, { count: Number(c.split(':')[1]), size: Math.round(14 * k), paper: paper }) : /^bar:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), size: Math.round(18 * k), tile: !paper }) : /^tower:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), vertical: true, size: Math.round(14 * k), tile: !paper }) : /^solid:/.test(c) ? react_1.default.createElement(SolidPic, { name: c.slice(6).split('#')[0], color: paper ? B.green : undefined, size: Math.round(64 * k), tile: !paper }) : /^shares:/.test(c) ? react_1.default.createElement(SharesPic, { shape: c.split(':')[1], cut: c.split(':')[2], shaded: Number(c.split(':')[3] || 0), size: Math.round(72 * k) }) : /^dice:/.test(c) ? react_1.default.createElement(DicePic, { pips: Number(c.split(':')[1].split('#')[0]), size: Math.round(64 * k) }) : /^pic:/.test(c) ? react_1.default.createElement("span", { style: { display: 'flex', justifyContent: 'center' } },
             react_1.default.createElement(StudentPicture, { name: c.slice(4).split('#')[0], size: Math.round(72 * k), tile: !paper })) : /^art:/.test(c) ? react_1.default.createElement("span", { style: { display: 'flex', justifyContent: 'center' } },
             react_1.default.createElement(ColorThumb, { picture: c.slice(4).split('#')[0], size: Math.round(84 * k), thing: true })) : /^icon:drawing~/.test(c) || (printTiles && /^icon:/.test(c)) ? react_1.default.createElement(IconPic, { name: c.slice(5), size: Math.round(84 * k), grow: printTiles ? PRINT_TILE_GROW[c.slice(5)] || null : null, tile: !paper }) : /^icon:/.test(c) ? react_1.default.createElement(IconPic, { name: c.slice(5), size: Math.round(64 * k), tile: !paper, grow: q.visual && q.visual.kind === 'copy' ? OI1_ICON_GROW[c.slice(5)] || null : null }) : /^face:/.test(c) ? react_1.default.createElement(FeelingFace, { feeling: c.slice(5).split('#')[0], size: Math.round(84 * k) }) : /^swatch:/.test(c) ? react_1.default.createElement(Swatch, { colour: c.slice(7), size: Math.round(64 * k), tile: !paper }) : /^item:/.test(c) ? react_1.default.createElement(Item, { spec: c.slice(5), size: Math.round(64 * k), tile: !paper }) : /^clock:/.test(c) ? react_1.default.createElement(ClockPic, { hour: Number(c.split(':')[1]), minute: Number(c.split(':')[2]), size: Math.round(80 * k), paper: paper }) : /^digital:/.test(c) ? react_1.default.createElement(DigitalPic, { hour: Number(c.split(':')[1]), minute: Number(c.split(':')[2]), size: Math.round(96 * k), tile: !paper }) : /^array:/.test(c) ? react_1.default.createElement(ArrayPic, { rows: Number(c.slice(6).split('x')[0]), cols: Number(c.slice(6).split('x')[1]), size: Math.round(12 * k), paper: paper }) : /^print:/.test(c) ? react_1.default.createElement(PrintWords, { text: c.slice(6), size: Math.round(22 * k), paper: paper }) : sentenceWritings(q.choices) ? react_1.default.createElement(FitText, { size: Math.round(26 * k), min: 14, style: { fontWeight: 700 } }, c) : /^[A-Za-z]$/.test(c) && loneLetterAmongPictures(q.choices) ? react_1.default.createElement("span", { "data-tile-letter": "", style: { display: 'block', fontSize: Math.round(LETTER_TILE * k), fontWeight: 700, lineHeight: 1.1 } }, c) : c);
         const pickedNow = checked ? (readAloud ? [...wrongPicks, ...(wasCorrect ? [] : [String(given)])] : (wasCorrect ? [] : [String(given)])) : [];

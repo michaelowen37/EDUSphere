@@ -3164,11 +3164,11 @@ function OK1Scale({ on = null, scales = null, size = 130, tile = false, paper = 
 // all four, its sun low on one side and just up over the hill in the morning (half behind the hill in morning1), or on the other side of
 // the sky, going down, in the afternoon, so only the sun's place tells a morning from an afternoon (OM1_SKIES in logic.mjs).
 const OM1_INK = OH1_INK; const OM1_RIM = OH1_RIM;
-const OM1_SKIN = '#B5835A'; const OM1_HAIR = '#3A2A1E'; const OM1_SKY = '#CFE8F7'; const OM1_HILL = '#7DBB6A'; const OM1_SUN = '#F7C948';
+const OM1_SKIN = '#B5835A'; const OM1_HAIR = '#3A2A1E'; const OM1_SKY = '#CFE8F7'; const OM1_HILL = '#7DBB6A'; const OM1_SUN_FILL = '#F7C948';
 // Where each sky's sun sits in its box: low on the left over the hill in the morning, on the right in the afternoon.
 const OM1_SUN_AT = { morning1: [24, 68], morning2: [26, 52], afternoon1: [68, 26], afternoon2: [76, 40] };
 // A sun with eight short rays, at x, y.
-const om1Sun = (x, y, r = 8) => <g data-om1-sun={`${x} ${y}`}>{[0, 45, 90, 135, 180, 225, 270, 315].map((a) => { const c = Math.cos((a * Math.PI) / 180); const s = Math.sin((a * Math.PI) / 180); return <path key={a} d={`M${x + c * (r + 3)} ${y + s * (r + 3)} L${x + c * (r + 7)} ${y + s * (r + 7)}`} stroke="#D9930F" strokeWidth="2.4" strokeLinecap="round" />; })}<circle cx={x} cy={y} r={r} fill={OM1_SUN} stroke="#B9770E" strokeWidth="1.8" /></g>;
+const om1Sun = (x, y, r = 8) => <g data-om1-sun={`${x} ${y}`}>{[0, 45, 90, 135, 180, 225, 270, 315].map((a) => { const c = Math.cos((a * Math.PI) / 180); const s = Math.sin((a * Math.PI) / 180); return <path key={a} d={`M${x + c * (r + 3)} ${y + s * (r + 3)} L${x + c * (r + 7)} ${y + s * (r + 7)}`} stroke="#D9930F" strokeWidth="2.4" strokeLinecap="round" />; })}<circle cx={x} cy={y} r={r} fill={OM1_SUN_FILL} stroke="#B9770E" strokeWidth="1.8" /></g>;
 // A bed with its headboard, legs and pillow, and a window above it: the sun coming up over a hill (day), or the moon and two stars (night).
 const om1Bed = (e, line, night) => <g>
   <rect x="56" y="6" width="38" height="32" rx="3" fill={night ? '#24305E' : OM1_SKY} {...line} />

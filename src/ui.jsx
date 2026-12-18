@@ -3412,22 +3412,28 @@ const om6uiMoon = (x, y, r, shape, lit) => { const s = lit === 'right' ? 1 : 0; 
   return `M${top} A${r} ${r} 0 0 ${s} ${bottom} A${(r * 0.6).toFixed(2)} ${r} 0 0 ${1 - s} ${top} Z`; };
 // A cloud's puffs around its middle at size k: each drawn once with its outline, then again without, so only the outer edge shows.
 const OM6UI_PUFFS = [[-24, 6, 13], [-8, -6, 18], [12, -3, 16], [27, 7, 11], [0, 9, 14]];
-const om6uiPieces = (sc, e) => sc.pieces.map((p, i) => {
-  if (p.what === 'backdrop') return <rect key={i} data-om6="backdrop" data-om6-time={p.time} x="0" y="0" width={sc.w} height={sc.h} fill={OM6UI_FILL[p.time]} />;
+// sw is the outline's width in drawing units, about two screen pixels at the size drawn (pass OM, engineer E6, after paper-edges read a
+// sun's light rays and a row's thin outlines at 50 to 80 percent against the dark theme's light paper): the sun's rays wear an outline
+// under their color, and the sun, the moon, a cloud and the stars alone wear it round their edge. A sky's backdrop sits inside its frame,
+// rounded as the frame is, so no corner of a bright day sky shows outside it.
+const om6uiPieces = (sc, e, sw = 1, fw = 0) => sc.pieces.map((p, i) => {
+  if (p.what === 'backdrop') return <rect key={i} data-om6="backdrop" data-om6-time={p.time} x={fw / 2} y={fw / 2} width={sc.w - fw} height={sc.h - fw} rx={fw ? 3 : 0} fill={OM6UI_FILL[p.time]} />;
   if (p.what === 'sun') { const [x, y] = p.at; const rays = [0, 45, 90, 135, 180, 225, 270, 315]; const w = Math.max(1.6, p.r / 9);
-    return <g key={i} data-om6="sun">{rays.map((a) => { const r = (a * Math.PI) / 180; return <path key={a} d={`M${x + (p.r + 3) * Math.cos(r)} ${y + (p.r + 3) * Math.sin(r)} L${x + (p.r * 1.45 + 3) * Math.cos(r)} ${y + (p.r * 1.45 + 3) * Math.sin(r)}`} stroke={OM6UI_FILL.ray} strokeWidth={w} strokeLinecap="round" />; })}
-      <circle cx={x} cy={y} r={p.r} fill={OM6UI_FILL.sun} stroke={e} strokeWidth="1" /></g>; }
+    const ray = (a) => { const r = (a * Math.PI) / 180; return `M${x + (p.r + 3) * Math.cos(r)} ${y + (p.r + 3) * Math.sin(r)} L${x + (p.r * 1.45 + 3) * Math.cos(r)} ${y + (p.r * 1.45 + 3) * Math.sin(r)}`; };
+    return <g key={i} data-om6="sun">{rays.map((a) => <path key={`e${a}`} d={ray(a)} stroke={e} strokeWidth={w + 2 * sw} strokeLinecap="round" />)}
+      {rays.map((a) => <path key={a} d={ray(a)} stroke={OM6UI_FILL.ray} strokeWidth={w} strokeLinecap="round" />)}
+      <circle cx={x} cy={y} r={p.r} fill={OM6UI_FILL.sun} stroke={e} strokeWidth={sw} /></g>; }
   if (p.what === 'moon') { const [x, y] = p.at; const fill = p.pale ? OM6UI_FILL.paleMoon : OM6UI_FILL.moon;
     return <g key={i} data-om6="moon" data-om6-shape={p.shape} data-om6-lit={p.lit} opacity={p.pale ? 0.9 : 1}>
-      {p.shape === 'full' ? <circle cx={x} cy={y} r={p.r} fill={fill} stroke={e} strokeWidth="1" /> : <path d={om6uiMoon(x, y, p.r, p.shape, p.lit)} fill={fill} stroke={e} strokeWidth="1" strokeLinejoin="round" />}
+      {p.shape === 'full' ? <circle cx={x} cy={y} r={p.r} fill={fill} stroke={e} strokeWidth={sw} /> : <path d={om6uiMoon(x, y, p.r, p.shape, p.lit)} fill={fill} stroke={e} strokeWidth={sw} strokeLinejoin="round" />}
       {p.shape === 'full' && !p.pale ? [[-0.3, -0.25, 0.18], [0.28, 0.12, 0.13], [-0.08, 0.38, 0.1]].map(([dx, dy, dr], j) => <circle key={j} cx={x + dx * p.r} cy={y + dy * p.r} r={dr * p.r} fill={OM6UI_FILL.crater} />) : null}</g>; }
   if (p.what === 'cloud') { const [x, y] = p.at; const k = p.k; const fill = p.rain ? OM6UI_FILL.rainCloud : OM6UI_FILL.cloud;
     return <g key={i} data-om6="cloud" data-om6-rain={p.rain ? 'yes' : 'no'}>
       {p.rain ? [-20, -6, 8, 22].map((dx, j) => { const dy = 30 + (j % 2) * 10; const cx = x + dx * k; const cy = y + dy * k;
-        return <path key={`d${j}`} data-om6="drop" d={`M${cx} ${cy - 6 * k} Q${cx + 4 * k} ${cy} ${cx} ${cy + 3 * k} Q${cx - 4 * k} ${cy} ${cx} ${cy - 6 * k} Z`} fill={OM6UI_FILL.drop} stroke={e} strokeWidth="0.7" />; }) : null}
-      {OM6UI_PUFFS.map(([dx, dy, r], j) => <circle key={`o${j}`} cx={x + dx * k} cy={y + dy * k} r={r * k} fill={fill} stroke={e} strokeWidth="2" />)}
+        return <path key={`d${j}`} data-om6="drop" d={`M${cx} ${cy - 6 * k} Q${cx + 4 * k} ${cy} ${cx} ${cy + 3 * k} Q${cx - 4 * k} ${cy} ${cx} ${cy - 6 * k} Z`} fill={OM6UI_FILL.drop} stroke={e} strokeWidth={Math.max(0.7, sw * 0.8)} />; }) : null}
+      {OM6UI_PUFFS.map(([dx, dy, r], j) => <circle key={`o${j}`} cx={x + dx * k} cy={y + dy * k} r={r * k} fill={fill} stroke={e} strokeWidth={Math.max(2, 2 * sw)} />)}
       {OM6UI_PUFFS.map(([dx, dy, r], j) => <circle key={`f${j}`} cx={x + dx * k} cy={y + dy * k} r={r * k} fill={fill} />)}</g>; }
-  if (p.what === 'star') { const [x, y] = p.at; return <path key={i} data-om6="star" d={om6uiStar(x, y, p.r)} fill={OM6UI_FILL.star} stroke={e} strokeWidth={p.r > 8 ? 1 : 0.6} strokeLinejoin="round" />; }
+  if (p.what === 'star') { const [x, y] = p.at; return <path key={i} data-om6="star" d={om6uiStar(x, y, p.r)} fill={OM6UI_FILL.star} stroke={e} strokeWidth={fw ? (p.r > 8 ? 1 : 0.6) : sw} strokeLinejoin="round" />; }
   return null; });
 // One picture (sky:night-full on a line, sky:moon-thin on a tile), at size pixels wide. A sky fills its box and wears a frame at least
 // about two screen pixels wide at any size, so on a small tile in a More Info box its edge still reads against the box (as OM5Shade's).
@@ -3437,7 +3443,7 @@ function OM6Sky({ show = '', size = 110, tile = false, paper = false }) {
   const backdrop = sc.pieces.some((p) => p.what === 'backdrop'); const fw = Math.max(1.5, (2.2 * sc.w) / Math.max(1, size));
   return (
     <svg viewBox={`0 0 ${sc.w} ${sc.h}`} width={size} height={Math.round((size * sc.h) / sc.w)} role="img" aria-label={describeChoice(`sky:${show}`)} data-sky={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
-      {om6uiPieces(sc, e)}
+      {om6uiPieces(sc, e, Math.max(1, (2.2 * sc.w) / Math.max(1, size)), backdrop ? fw : 0)}
       {backdrop ? <rect x={fw / 2} y={fw / 2} width={sc.w - fw} height={sc.h - fw} rx="3" fill="none" stroke={e} strokeWidth={fw} /> : null}
     </svg>
   );
@@ -4917,7 +4923,9 @@ function MoreInfoSheet({ insight, face, onClose, visual = null, young = false })
   // 64-pixel box its ducks drew at six pixels and their edges read 39 to 76 percent at 3 to 1 on the dark theme's paper
   // (tests/e2e/paper-edges.mjs).
   // Since pass OM (engineer E5) a toy and its shadow on the floor or the grass (shade:cast.), a picture twice as wide as it is tall, does too.
-  const wide = (c) => /^(look|print|row|sum):|^shade:cast\./.test(String(c));
+  // Since pass OM (engineer E6) a day or night sky (sky:day, sky:night-full, ...) does too, drawn at 200, since in a 64-pixel box a day
+  // sky drew 52 pixels wide, its frame under a pixel, and its edge read 74 percent at 3 to 1 on the dark theme's paper (paper-edges).
+  const wide = (c) => /^(look|print|row|sum):|^shade:cast\.|^sky:(?:day|night)/.test(String(c));
   const row = (c) => ({ display: 'grid', gridTemplateColumns: drawn(c) && !wide(c) ? '64px 1fr' : '1fr', gap: wide(c) ? 6 : 12, alignItems: 'center', padding: '10px 0', borderTop: `1px solid ${C.line}` });
   useEffect(() => {
     const back = typeof document !== 'undefined' ? document.activeElement : null;

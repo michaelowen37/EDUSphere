@@ -93265,7 +93265,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-18 11:11 AM CST';
+const BUILD_STAMP = '2026-12-18 01:19 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -97151,22 +97151,24 @@ const om6uiMoon = (x, y, r, shape, lit) => {
     return `M${top} A${r} ${r} 0 0 ${s} ${bottom} A${(r * 0.6).toFixed(2)} ${r} 0 0 ${1 - s} ${top} Z`;
 };
 const OM6UI_PUFFS = [[-24, 6, 13], [-8, -6, 18], [12, -3, 16], [27, 7, 11], [0, 9, 14]];
-const om6uiPieces = (sc, e) => sc.pieces.map((p, i) => {
+const om6uiPieces = (sc, e, sw = 1, fw = 0) => sc.pieces.map((p, i) => {
     if (p.what === 'backdrop')
-        return react_1.default.createElement("rect", { key: i, "data-om6": "backdrop", "data-om6-time": p.time, x: "0", y: "0", width: sc.w, height: sc.h, fill: OM6UI_FILL[p.time] });
+        return react_1.default.createElement("rect", { key: i, "data-om6": "backdrop", "data-om6-time": p.time, x: fw / 2, y: fw / 2, width: sc.w - fw, height: sc.h - fw, rx: fw ? 3 : 0, fill: OM6UI_FILL[p.time] });
     if (p.what === 'sun') {
         const [x, y] = p.at;
         const rays = [0, 45, 90, 135, 180, 225, 270, 315];
         const w = Math.max(1.6, p.r / 9);
+        const ray = (a) => { const r = (a * Math.PI) / 180; return `M${x + (p.r + 3) * Math.cos(r)} ${y + (p.r + 3) * Math.sin(r)} L${x + (p.r * 1.45 + 3) * Math.cos(r)} ${y + (p.r * 1.45 + 3) * Math.sin(r)}`; };
         return react_1.default.createElement("g", { key: i, "data-om6": "sun" },
-            rays.map((a) => { const r = (a * Math.PI) / 180; return react_1.default.createElement("path", { key: a, d: `M${x + (p.r + 3) * Math.cos(r)} ${y + (p.r + 3) * Math.sin(r)} L${x + (p.r * 1.45 + 3) * Math.cos(r)} ${y + (p.r * 1.45 + 3) * Math.sin(r)}`, stroke: OM6UI_FILL.ray, strokeWidth: w, strokeLinecap: "round" }); }),
-            react_1.default.createElement("circle", { cx: x, cy: y, r: p.r, fill: OM6UI_FILL.sun, stroke: e, strokeWidth: "1" }));
+            rays.map((a) => react_1.default.createElement("path", { key: `e${a}`, d: ray(a), stroke: e, strokeWidth: w + 2 * sw, strokeLinecap: "round" })),
+            rays.map((a) => react_1.default.createElement("path", { key: a, d: ray(a), stroke: OM6UI_FILL.ray, strokeWidth: w, strokeLinecap: "round" })),
+            react_1.default.createElement("circle", { cx: x, cy: y, r: p.r, fill: OM6UI_FILL.sun, stroke: e, strokeWidth: sw }));
     }
     if (p.what === 'moon') {
         const [x, y] = p.at;
         const fill = p.pale ? OM6UI_FILL.paleMoon : OM6UI_FILL.moon;
         return react_1.default.createElement("g", { key: i, "data-om6": "moon", "data-om6-shape": p.shape, "data-om6-lit": p.lit, opacity: p.pale ? 0.9 : 1 },
-            p.shape === 'full' ? react_1.default.createElement("circle", { cx: x, cy: y, r: p.r, fill: fill, stroke: e, strokeWidth: "1" }) : react_1.default.createElement("path", { d: om6uiMoon(x, y, p.r, p.shape, p.lit), fill: fill, stroke: e, strokeWidth: "1", strokeLinejoin: "round" }),
+            p.shape === 'full' ? react_1.default.createElement("circle", { cx: x, cy: y, r: p.r, fill: fill, stroke: e, strokeWidth: sw }) : react_1.default.createElement("path", { d: om6uiMoon(x, y, p.r, p.shape, p.lit), fill: fill, stroke: e, strokeWidth: sw, strokeLinejoin: "round" }),
             p.shape === 'full' && !p.pale ? [[-0.3, -0.25, 0.18], [0.28, 0.12, 0.13], [-0.08, 0.38, 0.1]].map(([dx, dy, dr], j) => react_1.default.createElement("circle", { key: j, cx: x + dx * p.r, cy: y + dy * p.r, r: dr * p.r, fill: OM6UI_FILL.crater })) : null);
     }
     if (p.what === 'cloud') {
@@ -97178,14 +97180,14 @@ const om6uiPieces = (sc, e) => sc.pieces.map((p, i) => {
                 const dy = 30 + (j % 2) * 10;
                 const cx = x + dx * k;
                 const cy = y + dy * k;
-                return react_1.default.createElement("path", { key: `d${j}`, "data-om6": "drop", d: `M${cx} ${cy - 6 * k} Q${cx + 4 * k} ${cy} ${cx} ${cy + 3 * k} Q${cx - 4 * k} ${cy} ${cx} ${cy - 6 * k} Z`, fill: OM6UI_FILL.drop, stroke: e, strokeWidth: "0.7" });
+                return react_1.default.createElement("path", { key: `d${j}`, "data-om6": "drop", d: `M${cx} ${cy - 6 * k} Q${cx + 4 * k} ${cy} ${cx} ${cy + 3 * k} Q${cx - 4 * k} ${cy} ${cx} ${cy - 6 * k} Z`, fill: OM6UI_FILL.drop, stroke: e, strokeWidth: Math.max(0.7, sw * 0.8) });
             }) : null,
-            OM6UI_PUFFS.map(([dx, dy, r], j) => react_1.default.createElement("circle", { key: `o${j}`, cx: x + dx * k, cy: y + dy * k, r: r * k, fill: fill, stroke: e, strokeWidth: "2" })),
+            OM6UI_PUFFS.map(([dx, dy, r], j) => react_1.default.createElement("circle", { key: `o${j}`, cx: x + dx * k, cy: y + dy * k, r: r * k, fill: fill, stroke: e, strokeWidth: Math.max(2, 2 * sw) })),
             OM6UI_PUFFS.map(([dx, dy, r], j) => react_1.default.createElement("circle", { key: `f${j}`, cx: x + dx * k, cy: y + dy * k, r: r * k, fill: fill })));
     }
     if (p.what === 'star') {
         const [x, y] = p.at;
-        return react_1.default.createElement("path", { key: i, "data-om6": "star", d: om6uiStar(x, y, p.r), fill: OM6UI_FILL.star, stroke: e, strokeWidth: p.r > 8 ? 1 : 0.6, strokeLinejoin: "round" });
+        return react_1.default.createElement("path", { key: i, "data-om6": "star", d: om6uiStar(x, y, p.r), fill: OM6UI_FILL.star, stroke: e, strokeWidth: fw ? (p.r > 8 ? 1 : 0.6) : sw, strokeLinejoin: "round" });
     }
     return null;
 });
@@ -97197,7 +97199,7 @@ function OM6Sky({ show = '', size = 110, tile = false, paper = false }) {
     const backdrop = sc.pieces.some((p) => p.what === 'backdrop');
     const fw = Math.max(1.5, (2.2 * sc.w) / Math.max(1, size));
     return (react_1.default.createElement("svg", { viewBox: `0 0 ${sc.w} ${sc.h}`, width: size, height: Math.round((size * sc.h) / sc.w), role: "img", "aria-label": describeChoice(`sky:${show}`), "data-sky": show, style: { display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' } },
-        om6uiPieces(sc, e),
+        om6uiPieces(sc, e, Math.max(1, (2.2 * sc.w) / Math.max(1, size)), backdrop ? fw : 0),
         backdrop ? react_1.default.createElement("rect", { x: fw / 2, y: fw / 2, width: sc.w - fw, height: sc.h - fw, rx: "3", fill: "none", stroke: e, strokeWidth: fw }) : null));
 }
 function OE2_SpotGroup({ thing, at = [], box = null, size = 40 }) {
@@ -98565,7 +98567,7 @@ function MoreInfoSheet({ insight, face, onClose, visual = null, young = false })
     const litAt = (i) => (lit && lit.i === i ? lit.s : null);
     const worded = [insight.answer, ...insight.wrong.map((w) => w.choice)].some((c) => typeof face(c) === 'string' && String(c).length > 3 && !Object.prototype.hasOwnProperty.call(VOICE_SOUNDS, String(c)));
     const drawn = (c) => typeof face(c) !== 'string' || !worded;
-    const wide = (c) => /^(look|print|row|sum):|^shade:cast\./.test(String(c));
+    const wide = (c) => /^(look|print|row|sum):|^shade:cast\.|^sky:(?:day|night)/.test(String(c));
     const row = (c) => ({ display: 'grid', gridTemplateColumns: drawn(c) && !wide(c) ? '64px 1fr' : '1fr', gap: wide(c) ? 6 : 12, alignItems: 'center', padding: '10px 0', borderTop: `1px solid ${C.line}` });
     (0, react_1.useEffect)(() => {
         const back = typeof document !== 'undefined' ? document.activeElement : null;

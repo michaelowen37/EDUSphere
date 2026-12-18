@@ -11183,8 +11183,9 @@ function PREK_MODULES() { return [
   // sun; a moon is a real shape of the moon, round, half or a thin curve, lit on the side toward the sun when the sun is in the picture,
   // and no star is drawn in front of it. It models each way its banks ask in the bank's own words with the answer next: which one is the
   // sun, the moon or a cloud and which one shows the stars, which one gives us daylight, is the star closest to us, is made of tiny drops of
-  // water, can bring rain, looks different from night to night or shows stars far, far away, which of these we see at night or in the
-  // day, which picture shows the moon heard tonight, and yes or no about a thing and about the sun and the moon. VI.D.2's identifying is
+  // water, can bring rain, looks different from night to night, is a big ball of rock, shows stars far, far away or looks like tiny dots
+  // of light, which of these we see at night or in the day, which picture shows the moon heard tonight, and yes or no about a thing and
+  // about the sun and the moon, each a star or a big ball of rock or not. VI.D.2's identifying is
   // taught and asked by a tap; the turn has the child look up at the real sky with a grown-up, in the day and at night, never right at the
   // sun. Idris, a new name read against every early-years name by its letters and its sound, looks up with his mom in its painting, P261,
   // on its first line. It builds on no lesson, since it says every word its questions use in its own lines. Line 19, the turn, shows no

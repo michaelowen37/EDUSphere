@@ -3045,7 +3045,7 @@ const om5tWall = (c) => { const m = /^shade:onwall\.(cat|duck|bunny|bear|none)(?
 const om5tCast = (c) => { const m = /^shade:cast\.(cat|duck|bunny|bear|tree)\.(left|right)\.(lamp|low|high)$/.exec(String(c)); return m ? { t: m[1], side: m[2], how: m[3] } : null; };
 // What a question's picture shows: a wall lit or dark with a toy before it, a lamp beside a toy, the sky, a toy, or a shadow on a wall.
 const om5tShown = (q) => { const v = q.visual; if (!v || v.kind !== 'shade' || typeof v.show !== 'string') return null; let m;
-  if ((m = /^wall\.(cat|duck|bunny|bear)\.mid\.(on|off)$/.exec(v.show))) return { kind: 'wall', t: m[1], on: m[2] === 'on' };
+  if ((m = /^wall\.(cat|duck|bunny|bear)\.mid\.(on|off)(?:\.(?:left|right))?$/.exec(v.show))) return { kind: 'wall', t: m[1], on: m[2] === 'on' };
   if ((m = /^lamp\.(cat|duck|bunny|bear)\.(left|right)\.(on|off)$/.exec(v.show))) return { kind: 'lamp', t: m[1], lamp: m[2], on: m[3] === 'on' };
   if ((m = /^sky\.(low|high)\.(left|right)$/.exec(v.show))) return { kind: 'sky', el: m[1], sun: m[2] };
   if ((m = /^toy\.(cat|duck|bunny|bear)$/.exec(v.show))) return { kind: 'toy', t: m[1] };
@@ -3081,7 +3081,7 @@ const OM5T_YN_LIGHT = { 'Is there a shadow when the flashlight is on?': 'Yes', '
 const om5tYesNo3 = (q) => { if (JSON.stringify([...q.choices].sort()) !== '["No","Yes"]') return null; const v = om5tShown(q);
   if (!q.story && !q.visual && om5tOwn(OM5T_YN_LIGHT, q.prompt)) return OM5T_YN_LIGHT[q.prompt];
   const m = /^Is this the (.+)'s shadow\?$/.exec(q.prompt || ''); if (m && v && v.kind === 'onwall' && q.story === 'Look at this shadow.') { const t = om5tByName(m[1]); return t && om5tOwn(OM5T_TOYS, t) ? (t === v.t ? 'Yes' : 'No') : null; }
-  const mv = /^Rania moves her (.+)\.$/.exec(q.story || ''); const st = /^Rania's (.+) stays still\.$/.exec(q.story || ''); const said = mv || st; if (!said || !v || v.kind !== 'wall' || !v.on || om5tByToy(said[1]) !== v.t) return null;
+  const mv = /^Rania moves her (.+)\.$/.exec(q.story || ''); const st = /^Rania's (.+) stays put\.$/.exec(q.story || ''); const said = mv || st; if (!said || !v || v.kind !== 'wall' || !v.on || om5tByToy(said[1]) !== v.t) return null;
   if (q.prompt === 'Does its shadow move?') return mv ? 'Yes' : 'No'; if (q.prompt === 'Does its shadow stay still?') return mv ? 'No' : 'Yes'; return null; };
 // What Rania sees on the wall, told: with the flashlight shining on a toy, that toy's shadow; with it off, the empty wall.
 const om5tTold = (q) => { if (q.visual || q.prompt !== 'What does Rania see on the wall?') return null; const on = /^Listen\. Rania shines the flashlight on her (.+)\.$/.exec(q.story || ''); const off = /^Listen\. Rania turns the flashlight off, and her (.+) sits in the dark\.$/.exec(q.story || '');
@@ -3112,7 +3112,7 @@ const om5tYesNo4 = (q) => { if (JSON.stringify([...q.choices].sort()) !== '["No"
   const told = om5tSizeTold(q.story); if (v.kind === 'wall' && v.on && told && told[0] !== 'stays' && om5tByName(told[1]) === v.t) {
     if (q.prompt === 'Does its shadow on the wall get bigger?') return told[0] === 'close' ? 'Yes' : 'No'; if (q.prompt === 'Does its shadow on the wall get smaller?') return told[0] === 'far' ? 'Yes' : 'No'; return null; }
   if (v.kind === 'lamp' && v.on && om5tOwn(OM5T_MOVE, q.story)) { const moved = OM5T_MOVE[q.story];
-    if (q.prompt === 'Does the shadow move to the other side?') return moved ? 'Yes' : 'No'; if (q.prompt === 'Does the shadow stay on the same side?') return moved ? 'No' : 'Yes'; return null; }
+    if (q.prompt === 'Does the shadow change sides?') return moved ? 'Yes' : 'No'; if (q.prompt === 'Does the shadow stay put?') return moved ? 'No' : 'Yes'; return null; }
   if (v.kind === 'sky' && (m = /^The sun is (low|high) in the sky\.$/.exec(q.story || '')) && m[1] === v.el) { const a = /^Is the (.+)'s shadow (long|short)\?$/.exec(q.prompt || ''); if (!a || !om5tByName(a[1])) return null;
     return (a[2] === 'long') === (v.el === 'low') ? 'Yes' : 'No'; }
   return null; };
@@ -7626,7 +7626,8 @@ const NZ_OLD_ROWS = {
   // p3-full-yesno and p4-hold-yesno, the code's count on its copy; 141 since pass OK, engineer E1's two, p3-heavy-yesno and
   // p4-weigh-yesno, the code's count on its copy; 145 since pass OM, engineer E1's two, p3-day-yesno and p4-day-yesno, and engineer E2's
   // two, p3-graph-yesno and p4-graph-yesno, the code's count on E2's copy; 147 since pass OM, engineer E3's two, p4-add-yesno and
-  // p4-take-yesno, the code's count on E3's copy; 148 since pass OM, engineer E4's one, p3-solid-yesno, the code's count on E4's copy).
+  // p4-take-yesno, the code's count on E3's copy; 148 since pass OM, engineer E4's one, p3-solid-yesno, the code's count on E4's copy;
+  // 150 since pass OM, engineer E5's two, p3-shade-yesno and p4-shade-yesno, the code's count on E5's copy).
   const thrown = [];
   const probe = (g, into) => { for (let s = 1; s <= 40; s++) { let q; try { q = L.generateQuestion(g, s); } catch (e) { into.push(`${g} at seed ${s}`); return false; } if (yesNo(q)) return true; } return false; };
   const asksYesNo = (g) => probe(g, thrown);
@@ -7684,8 +7685,8 @@ const NZ_OLD_ROWS = {
   const unwaited = judge([oldClue], {}).over.some((x) => x.startsWith('p4-clue-check '));
   const show = (ids) => ids.map((g) => (readOf.has(g) ? `${g} ${pct(readOf.get(g)[0])} on ${readOf.get(g)[1]}` : `${g} not found`)).join(', ');
   const PASS_NZ = Object.keys(NZ_OLD_ROWS);
-  ok(`no one word tells the answer in any pre-K yes or no bank (${res.length} banks found by their choices, at least the 148 the code has, none throwing, seeds 1 to 2,000: no word in every Yes question and no No question, or the other way about), and the best one-word rule is right under 80 percent of the time in each but the ${Object.keys(ONE_WORD_WAITS).length} ONE_WORD_WAITS holds, each at or under its wait and within a point of it (pass NV's five: ${show(PASS_NV)}; pass NR's six: ${show(PASS_NR)}; since pass NZ the seven that waited, EARMARKS A178: ${show(PASS_NZ)}; waiting: ${Object.keys(ONE_WORD_WAITS).length ? show(Object.keys(ONE_WORD_WAITS)) : 'none'}). Planted, each judged by the same rule: the seven banks' rows as pass NY left them, each over the bound (${nzJudge.over.join(', ')}); Play with a plan's rows as round one of pass NR read them, every Yes row saying can, caught; the five older banks' rows as pass NU left them, each caught by its own words: ${nuJudge.marked.join(', ')}; round one's two only rows in place of the roof and new idea rows, ${pct(onlyRow[2])} on ${onlyRow[3]}, and Being a good friend's cannot said on its hurt friend's Yes row too, ${pct(cannotRow[2])} on ${cannotRow[3]}, each caught by the bound alone; a wait a point under its read, one two points over it, a wait for a bank under the bound and one for a bank there is not, and a waited bank with its wait taken away, and a bank made to throw while it is probed and while it is read whole, each caught`,
-    res.length >= 148 && thrown.length === 0 && [...PASS_NR, ...PASS_NV, ...PASS_NZ].every((g) => readOf.has(g)) && clean(live) && plant && nuPlant && nzPlant && onlyPlant && cannotPlant && lowered && loosened && stalePlant && unwaited && throwPlant && dealPlant,
+  ok(`no one word tells the answer in any pre-K yes or no bank (${res.length} banks found by their choices, at least the 150 the code has, none throwing, seeds 1 to 2,000: no word in every Yes question and no No question, or the other way about), and the best one-word rule is right under 80 percent of the time in each but the ${Object.keys(ONE_WORD_WAITS).length} ONE_WORD_WAITS holds, each at or under its wait and within a point of it (pass NV's five: ${show(PASS_NV)}; pass NR's six: ${show(PASS_NR)}; since pass NZ the seven that waited, EARMARKS A178: ${show(PASS_NZ)}; waiting: ${Object.keys(ONE_WORD_WAITS).length ? show(Object.keys(ONE_WORD_WAITS)) : 'none'}). Planted, each judged by the same rule: the seven banks' rows as pass NY left them, each over the bound (${nzJudge.over.join(', ')}); Play with a plan's rows as round one of pass NR read them, every Yes row saying can, caught; the five older banks' rows as pass NU left them, each caught by its own words: ${nuJudge.marked.join(', ')}; round one's two only rows in place of the roof and new idea rows, ${pct(onlyRow[2])} on ${onlyRow[3]}, and Being a good friend's cannot said on its hurt friend's Yes row too, ${pct(cannotRow[2])} on ${cannotRow[3]}, each caught by the bound alone; a wait a point under its read, one two points over it, a wait for a bank under the bound and one for a bank there is not, and a waited bank with its wait taken away, and a bank made to throw while it is probed and while it is read whole, each caught`,
+    res.length >= 150 && thrown.length === 0 && [...PASS_NR, ...PASS_NV, ...PASS_NZ].every((g) => readOf.has(g)) && clean(live) && plant && nuPlant && nzPlant && onlyPlant && cannotPlant && lowered && loosened && stalePlant && unwaited && throwPlant && dealPlant,
     JSON.stringify({ live, thrown, nu: nuJudge.marked, nz: nzJudge.over, only: onlyJ, cannot: cannotJ, lowered, loosened, stale: staleJ, unwaited, throwPlant, dealPlant })); })(); }
 // My voice tells more, Words for people and Two steps (pass NY, EARMARKS A181: the findings of pass NX's measured lesson reads in these
 // three lessons, each read against the project before it was fixed). In plain terms: each check below holds one thing the pass fixed,
@@ -10792,11 +10793,12 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     for (const e of Object.values(q.whyNot || {})) if (!fits(q, e)) off.push(`${g}: "${q.prompt}" ${e.name} ${e.why}`); }
   const planted = !fits({ prompt: 'Are glad and happy opposites?' }, { why: 'would mean they do, but they do not.' }) && fits({ prompt: 'Is this the letter B?' }, { why: 'means it is B, but it has two round bumps.' })
     && !fits({ prompt: 'Do I say it right?' }, { why: 'would mean I got it wrong, but I did not.' });
-  // Its floor is the code's count of yes or no banks (148 since pass OM, engineer E4's copy: E4's p3-solid-yesno joined the 147 of E3's
+  // Its floor is the code's count of yes or no banks (150 since pass OM, engineer E5's copy: E5's p3-shade-yesno and p4-shade-yesno joined
+  // the 148 of E4's copy; 148 since pass OM, engineer E4's copy: E4's p3-solid-yesno joined the 147 of E3's
   // copy; 147 since pass OM, engineer E3's copy: E3's p4-add-yesno and p4-take-yesno joined
   // the 145 of E2's copy; 145 since pass OM, engineer E2's copy: E1's p3-day-yesno and p4-day-yesno and E2's p3-graph-yesno and
   // p4-graph-yesno joined the 141 of pass OK).
-  ok(`a yes-or-no reason in every pre-K bank that asks yes or no names a word of its own question (pass MQ; since pass MX all ${banks.length} found by their choices; a reason naming nothing planted and caught, and one fitting only by the pronoun I)`, banks.length >= 148 && off.length === 0 && planted, [...new Set(off)].slice(0, 3).join(' | ')); })(); }
+  ok(`a yes-or-no reason in every pre-K bank that asks yes or no names a word of its own question (pass MQ; since pass MX all ${banks.length} found by their choices; a reason naming nothing planted and caught, and one fitting only by the pronoun I)`, banks.length >= 150 && off.length === 0 && planted, [...new Set(off)].slice(0, 3).join(' | ')); })(); }
 
 // Q83 (a), Mikey: "Q83 - A (I want the correct form and don't want to make it confusing)" (pass MX, round two's alignment read: no test
 // held it). Every wrong form a pre-K "Which one says it right?" question offers, and the form a No yes or no "Do we say, X?" asks
@@ -12334,7 +12336,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
   const yesShare = (g) => { const qs = gen(g).filter(yesNo); return qs.filter((q) => q.answer === 'Yes').length / qs.length; };
   const evenNow = Object.keys(R1_ABILITY).map((g) => [g, Math.round(1000 * yesShare(g)) / 10]);
   ok(`no pre-K yes or no question asks what a child can do (${ynBanks.length} banks found by their choices, seeds 1 to 2,000, none saying can you, could you, can we, could we, are you able or able to but in words it quotes after ask, say or tell), and the six banks whose rows were reworded answer Yes 40 to 60 percent of the time alone (${evenNow.map(([g, v]) => `${g} ${v}`).join(', ')}); planted, the twelve rows as round one read them (${r1Caught} caught) and a row in each other form, caught, and four near misses passed`,
-    ynBanks.length >= 148 && abilityNow.length === 0 && r1Caught === 12 && OTHER_FORMS.every(asksAbility) && !NEAR.some(asksAbility) && evenNow.every(([, v]) => v >= 40 && v <= 60), JSON.stringify({ abilityNow, r1Caught, evenNow }));
+    ynBanks.length >= 150 && abilityNow.length === 0 && r1Caught === 12 && OTHER_FORMS.every(asksAbility) && !NEAR.some(asksAbility) && evenNow.every(([, v]) => v >= 40 && v <= 60), JSON.stringify({ abilityNow, r1Caught, evenNow }));
 
   // 2. Every question the two banks kindergarten shares with pre-K 4 asks (the good choice and the which helper questions) is said on a
   //    line, and in the paragraphs an educator reads, of each lesson that deals it (round one's lesson read, its item 10: Rules and helpers'
@@ -12485,7 +12487,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
   const pizzaPlant = plantWith('p4-plan-yesno', swapPrompt('Do friends make plans for pretend play?', 'Do friends make plans for pretend play, like a pizza shop?'), () => endsIn('p4-plan-yesno').length);
   const littleWord = gen('p3-words-yesno', 400).some((q) => q.prompt === 'Does a little word, like the, count as a word?');
   ok(`no pre-K yes or no question gives an example of its own answer at its end (${yesNoBanks10.length} banks, seeds 1 to 400); planted, the card row as round one read it and the pizza shop row, each caught in its bank, and the little word row, whose example names its subject mid-question, passed`,
-    yesNoBanks10.length >= 148 && endsNow.length === 0 && cardPlant === 1 && pizzaPlant === 1 && littleWord, JSON.stringify({ endsNow, cardPlant, pizzaPlant, littleWord }));
+    yesNoBanks10.length >= 150 && endsNow.length === 0 && cardPlant === 1 && pizzaPlant === 1 && littleWord, JSON.stringify({ endsNow, cardPlant, pizzaPlant, littleWord }));
 
   // 11. (The lead, from fix engineer FA's report, its outside item 7.) Helpers all around's question on who helps everyone follow the
   //     rules, new in the pass, is told by no other question of the lesson: no explanation or more right answers line of its banks holds
@@ -20960,7 +20962,7 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
   const otherPair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
   const otherPriv = await crypto.subtle.exportKey('jwk', otherPair.privateKey);
   ok('a code signed with any other key is refused', (await L.checkLicenseCode(await L.makeLicenseCode(otherPriv, { id: 'X', name: 'Y', year: '2026-27', until: '2027-07-31' }), new Date('2026-10-01'))).ok === false);
-  ok('pre-K 3, pre-K 4 and kindergarten courses are free, grade 1 and up are not', L.COURSES.filter(L.courseIsFree).length > 0 && L.COURSES.every((c) => L.courseIsFree(c) === ['PK3', 'PK4', 'K'].includes(c.grade)) && L.COURSES.filter(L.courseIsFree).reduce((n, c) => n + c.modules.length, 0) === 287)   // 287 since pass OM (engineer E4: Balls, blocks, cans and cones, counted by L.COURSES); 286 since pass OM (engineer E3: Adding to and Taking away, counted by L.COURSES); 284 since pass OM (engineer E2: Our class graph and Reading a picture graph, counted by L.COURSES); 282 since pass OM (engineer E1: Now, next and later and Morning and afternoon, counted by L.COURSES); 280 since pass OK (engineer E1: Heavy and light and Which is heavier?, counted by L.COURSES); 278 since pass OJ (engineer E1: Full and empty and Which holds more?, counted by L.COURSES); 276 since pass OI (engineer E1: Copy the pattern and Copy it again, counted by L.COURSES); 274 since pass OH (engineer E1: In, on and under, Above, below, next to and between, and First, last, in front and behind, counted by L.COURSES); 271 since pass OF (engineer E1: Make a shape and Build a shape, counted by L.COURSES); 269 since pass OE's merge (the lead: the eight Domain V lessons, counted by L.COURSES on the merged tree); 261 since pass OD's merge (the lead): the four engineers' eight lessons; 255 since pass OD: engineer E2's Draw about the story and Draw and write about a story; 253 since pass OC: engineer E's I like books! and Pick a book; 251 since pass OB: engineer A's Clean-up time, Classroom helpers, Our classroom jobs and Take care of our things, engineer B's Play beside, play with, My friends and Keeping a friend, and engineer R's Rules at school and Remember the rules; 242 since pass OA: engineer A's My body and my space, What I like and what I can do, My space and your space and I can, and I am learning, and engineer B's Try again, One thing at a time, When it is hard and Stay with it; 234 since pass NR's second wave, That is like me! and That reminds me!; 232 since pass NR's Words all around us and Print tells us something; 230 since pass NP's second wave, Hold a book and Which way we read; 228 since pass NP's What happens next?, Act it out, Story clues and Tell it again; 224 since pass NM's Listen to the story, Pictures and words and Questions about a story; 221 since pass NL's Almost the same and More small letters; 219 since pass NK's second wave, Small letters and End marks; 217 since pass NK's A, E and I, O and U, Any size, any turn and Rectangles; 213 since pass NI's Q, V and Y and Write your name; 211 since pass NF's Hear it in a word and Look and write; 209 since pass NE's two pre-K 4 lessons;   // 86 plus computer science (FS), economics (FV), art and music (GE), philosophy (GL), psychology (GP) and speech (GT), four modules each, plus the five kindergarten science modules of earmark E1 (pass KK) the two Counting modules of earmark E2 (pass KL) the seven Me and my community modules of earmark E3 (passes KM and KN) the seven Taking care of me modules of earmark E4 (passes KO and KP) the four Tell, show, step and repeat modules of earmark E5 (passes KQ and KR) and the five Letters tracing modules of earmark E6 (pass KS), plus the two Very First Steps feelings modules of earmark E12 (pass MD) and its One more and one fewer and Listen and Point's Words that rhyme (pass ME), plus Very First Steps' Can I play too? and First Steps' three feelings lessons of earmarks E12 and E13 (pass MN), plus First Steps' Let's play together of earmark E13 and Listen and Point's Two steps and Two ideas and First Sounds and Letters' Three steps of earmarks E12 and E13 (pass MO), plus Listen and Point's Learning words and People and events, Very First Steps' Talking with a friend, and First Sounds and Letters' More learning words and Words that go together of earmarks E12 and E13 (pass MQ), plus the nine second halves of Mikey's answer to Q70 (pass MR: four of pre-K 3's, five of pre-K 4's), plus Very First Steps' Say what you need and First Steps' Say it to fit and First Sounds and Letters' Things we do of earmarks E12 and E13 (pass MS), plus Very First Steps' A voice to fit the place, Listen and Point's My voice goes up and down and First Sounds and Letters' My voice tells more of earmarks E12 and E13 (pass MV), plus Listen and Point's Say it in a sentence and One cat, two cats and First Sounds and Letters' Longer sentences and Words that change of earmarks E12 and E13 (pass MW), plus First Sounds and Letters' She, he and they, the second half of Words that change by Mikey's Q70 at his answer to Q83, and Listen and Point's Words in a sentence and First Sounds and Letters' Count the words of earmarks E12 and E13 (pass MX), plus Listen and Point's Two words make one and First Sounds and Letters' Clap the beats of earmarks E12 and E13 (pass MY), plus Listen and Point's Cat or hat? and First Sounds and Letters' Same word or different? of earmarks E12 and E13 (pass MZ), plus Listen and Point's Sun and sock and First Sounds and Letters' Think of a word of earmarks E12 and E13 and Put the beats together, Clap the beats' second half by earmark A75 (pass NA), plus Listen and Point's Dog and frog and First Sounds and Letters' Star and spoon and Make a rhyme of earmarks E12 and E13 (pass NB), plus Listen and Point's Sounds in a word and Draw and tell and First Sounds and Letters' The very first sound, Sound by sound and Write to tell of earmarks E12 and E13 (pass NC)
+  ok('pre-K 3, pre-K 4 and kindergarten courses are free, grade 1 and up are not', L.COURSES.filter(L.courseIsFree).length > 0 && L.COURSES.every((c) => L.courseIsFree(c) === ['PK3', 'PK4', 'K'].includes(c.grade)) && L.COURSES.filter(L.courseIsFree).reduce((n, c) => n + c.modules.length, 0) === 289)   // 289 since pass OM (engineer E5: Shadow play and Where shadows fall, counted by L.COURSES); 287 since pass OM (engineer E4: Balls, blocks, cans and cones, counted by L.COURSES); 286 since pass OM (engineer E3: Adding to and Taking away, counted by L.COURSES); 284 since pass OM (engineer E2: Our class graph and Reading a picture graph, counted by L.COURSES); 282 since pass OM (engineer E1: Now, next and later and Morning and afternoon, counted by L.COURSES); 280 since pass OK (engineer E1: Heavy and light and Which is heavier?, counted by L.COURSES); 278 since pass OJ (engineer E1: Full and empty and Which holds more?, counted by L.COURSES); 276 since pass OI (engineer E1: Copy the pattern and Copy it again, counted by L.COURSES); 274 since pass OH (engineer E1: In, on and under, Above, below, next to and between, and First, last, in front and behind, counted by L.COURSES); 271 since pass OF (engineer E1: Make a shape and Build a shape, counted by L.COURSES); 269 since pass OE's merge (the lead: the eight Domain V lessons, counted by L.COURSES on the merged tree); 261 since pass OD's merge (the lead): the four engineers' eight lessons; 255 since pass OD: engineer E2's Draw about the story and Draw and write about a story; 253 since pass OC: engineer E's I like books! and Pick a book; 251 since pass OB: engineer A's Clean-up time, Classroom helpers, Our classroom jobs and Take care of our things, engineer B's Play beside, play with, My friends and Keeping a friend, and engineer R's Rules at school and Remember the rules; 242 since pass OA: engineer A's My body and my space, What I like and what I can do, My space and your space and I can, and I am learning, and engineer B's Try again, One thing at a time, When it is hard and Stay with it; 234 since pass NR's second wave, That is like me! and That reminds me!; 232 since pass NR's Words all around us and Print tells us something; 230 since pass NP's second wave, Hold a book and Which way we read; 228 since pass NP's What happens next?, Act it out, Story clues and Tell it again; 224 since pass NM's Listen to the story, Pictures and words and Questions about a story; 221 since pass NL's Almost the same and More small letters; 219 since pass NK's second wave, Small letters and End marks; 217 since pass NK's A, E and I, O and U, Any size, any turn and Rectangles; 213 since pass NI's Q, V and Y and Write your name; 211 since pass NF's Hear it in a word and Look and write; 209 since pass NE's two pre-K 4 lessons;   // 86 plus computer science (FS), economics (FV), art and music (GE), philosophy (GL), psychology (GP) and speech (GT), four modules each, plus the five kindergarten science modules of earmark E1 (pass KK) the two Counting modules of earmark E2 (pass KL) the seven Me and my community modules of earmark E3 (passes KM and KN) the seven Taking care of me modules of earmark E4 (passes KO and KP) the four Tell, show, step and repeat modules of earmark E5 (passes KQ and KR) and the five Letters tracing modules of earmark E6 (pass KS), plus the two Very First Steps feelings modules of earmark E12 (pass MD) and its One more and one fewer and Listen and Point's Words that rhyme (pass ME), plus Very First Steps' Can I play too? and First Steps' three feelings lessons of earmarks E12 and E13 (pass MN), plus First Steps' Let's play together of earmark E13 and Listen and Point's Two steps and Two ideas and First Sounds and Letters' Three steps of earmarks E12 and E13 (pass MO), plus Listen and Point's Learning words and People and events, Very First Steps' Talking with a friend, and First Sounds and Letters' More learning words and Words that go together of earmarks E12 and E13 (pass MQ), plus the nine second halves of Mikey's answer to Q70 (pass MR: four of pre-K 3's, five of pre-K 4's), plus Very First Steps' Say what you need and First Steps' Say it to fit and First Sounds and Letters' Things we do of earmarks E12 and E13 (pass MS), plus Very First Steps' A voice to fit the place, Listen and Point's My voice goes up and down and First Sounds and Letters' My voice tells more of earmarks E12 and E13 (pass MV), plus Listen and Point's Say it in a sentence and One cat, two cats and First Sounds and Letters' Longer sentences and Words that change of earmarks E12 and E13 (pass MW), plus First Sounds and Letters' She, he and they, the second half of Words that change by Mikey's Q70 at his answer to Q83, and Listen and Point's Words in a sentence and First Sounds and Letters' Count the words of earmarks E12 and E13 (pass MX), plus Listen and Point's Two words make one and First Sounds and Letters' Clap the beats of earmarks E12 and E13 (pass MY), plus Listen and Point's Cat or hat? and First Sounds and Letters' Same word or different? of earmarks E12 and E13 (pass MZ), plus Listen and Point's Sun and sock and First Sounds and Letters' Think of a word of earmarks E12 and E13 and Put the beats together, Clap the beats' second half by earmark A75 (pass NA), plus Listen and Point's Dog and frog and First Sounds and Letters' Star and spoon and Make a rhyme of earmarks E12 and E13 (pass NB), plus Listen and Point's Sounds in a word and Draw and tell and First Sounds and Letters' The very first sound, Sound by sound and Write to tell of earmarks E12 and E13 (pass NC)
   const mixed = ['counting-k', 'reading-3', 'letters-k'];
   ok('without a license only the free courses open; with one, all of them do', JSON.stringify(L.openCourseIds(mixed, false)) === JSON.stringify(['counting-k', 'letters-k']) && L.openCourseIds(mixed, true).length === 3);
   ok('the app carries a public key only, marked as the development key until launch', !('d' in L.LICENSE_PUBLIC_KEY) && L.LICENSE_KEY_IS_DEVELOPMENT === true);
@@ -28587,6 +28589,423 @@ const om4tTruths = (q) => { const bad = []; let n = 0; const shown = q.visual &&
   const badNow = Object.keys(bad).filter((k) => bad[k].length); const missed = Object.keys(plants).filter((k) => !plants[k]);
   ok(`Balls, blocks, cans and cones holds its rules (pass OM, engineer E4): ${BANKS.length} banks, ${all.length} questions read; every question keyed, kinds handed on in ${info.short} percent of rounds; the blind habits (first button / one choice / the question alone, of the bound) ${info.habits.join(', ')}; a yes or no's words most told ${info.words.join(', ')}; every answer derived again and six near misses give none; every way asked modeled on a lesson line; the pictures as this test's tables; no food, nothing small, no road, a big ball and a grown-up near; Anouk and Osman, P257 and D376; V.B.2 and P-MATH 9 in part; its place after Rectangles; a triple dose's echo ${info.echo} percent; ${info.truths} claims judged true, ${info.truthPlants.length} false ones planted and caught; ${info.children}`,
     badNow.length === 0 && missed.length === 0, JSON.stringify({ bad: Object.fromEntries(badNow.map((k) => [k, bad[k]])), missed }));
+})(); }
+// Shadow play and Where shadows fall hold their rules (pass OM, engineer E5; om5tLesson's two blocks below, in om4tLesson's form, one
+// block a lesson). The judge, shared by both: every sentence of a question, a reason, a lesson line, a paragraph, the key idea and the
+// caption is read by this test's own patterns and tables (OM5T_TOYS, the OM5T readings above, and what each picture draws), never by
+// om5Facts. In plain terms, a sentence is one of: a sentence that claims nothing (who plays, a turn, never in anyone's eyes); a rule the
+// lesson teaches, said word for word (OM5T_TRUE); a story told (the flashlight turned off, the lamp moved, the toy moved close, the sun
+// low), which sets the state the next sentences are judged in; an answer to the question just asked, worked out again by the OM5T
+// readings over the line's own picture; or a sentence whose phrases each claim something judged true or false against the state: a toy's
+// look, whose shadow it is, the light on or off, a shadow's size, side or length, each measured on the drawing where the drawing shows
+// it. A sentence none of these reads is flagged as unread, so a new sentence must be read before it passes.
+const OM5T_TOY_WORD = 'toy cat|toy duck|toy bunny|teddy bear|cat|duck|bunny|tree';
+const OM5T_LOOK = Object.fromEntries(Object.entries(OM5T_TOYS).map(([t, v]) => [v[2], t]));
+const OM5T_LOOK_WORD = Object.keys(OM5T_LOOK).join('|');
+const om5tKey = (w) => { const x = String(w).replace(/^toy /, ''); return x === 'teddy bear' ? 'bear' : om5tOwn(OM5T_NAMES, x) ? x : null; };
+// The rules the lessons teach, said word for word: each true.
+const OM5T_TRUE = new Set(['A flashlight makes light.', 'A shadow is the dark shape behind a thing that blocks the light, where the light cannot reach.', 'A shadow is the dark shape behind a thing that blocks the light.',
+  'Every shadow has the same shape as the thing that makes it.', 'A shadow has the same shape as the thing that makes it.', 'A shadow moves when the thing moves.', 'With no light, there is no shadow, so when the flashlight is off, the shadow is gone.',
+  'It has the thing\'s shape, and with no light, there is no shadow.', 'That dark shape is a shadow.', 'A thing in the light makes a shadow.', 'With no light, there is no shadow.', 'A lamp, a flashlight and the sun all make light.',
+  'Every shadow falls on the side away from the light.', 'A shadow falls on the side away from the light.', 'Move the lamp to the other side, and the shadow moves to the other side too.', 'The sun makes shadows outside.']);
+// Sentences that claim nothing: who plays, a turn, a safety rule, a look.
+const OM5T_GENERAL = [/^Rania plays with light and shadows with her teacher\.$/, /^Seth plays with light and shadows with his dad\.$/, /^She has a flashlight and her toys, a cat, a duck, a bunny and a teddy bear!$/,
+  /^Rania lays the flashlight on the floor, and it shines on the wall\.$/, /^Never shine a flashlight in anyone's eyes\.$/, /^Never look right at the sun(?:, because it can hurt your eyes)?\.$/, /^Look(?: at the wall)?!$/, /^Look at this shadow\.$/,
+  /^Listen\.$/, /^Click!$/, /^Try it with a grown-up\.$/, /^Now you try, with your grown-up\.$/, /^Shine a flashlight at a wall\.$/, /^Shine a flashlight at a wall, never in anyone's eyes, and make a shadow with your hand!?\.?$/,
+  /^Shine a flashlight at a toy, never in anyone's eyes, then move the light and (?:see|watch) where the shadow falls[.!]$/, /^Now Seth lays a flashlight on the floor and shines it at the wall\.$/];
+// The drawing of a shade token, measured: the side its shadow lies on, its height and its length (om5tSideDrawn, om5tHeight, om5tLength).
+const om5tTok = (x) => (x ? `shade:${String(x).replace(/^shade:/, '')}` : null);
+// The tile an answer's or a reason's name points to among the choices, read by its words and the drawing.
+const om5tNamedTile = (s, ctx, choices) => { let m; const cs = choices || [];
+  if (/^The empty wall\b/.test(s)) return cs.includes('shade:onwall.none') ? 'shade:onwall.none' : null;
+  if ((m = new RegExp(`^The dark shape on the wall is the (${OM5T_TOY_WORD})'s shadow`).exec(s))) return `shade:onwall.${om5tKey(m[1])}`;
+  if ((m = new RegExp(`^It is the (${OM5T_TOY_WORD})'s shadow`).exec(s)) && ctx.asked === 'Whose shadow is it?') return `shade:toy.${om5tKey(m[1])}`;
+  if ((m = /^The (big|middle-sized|small) shadow\b/.exec(s))) { const hs = cs.map(om5tHeight); if (!hs.every((h) => h > 0)) return null; const o = [...hs].sort((a, b) => b - a); return cs[hs.indexOf(o[{ big: 0, 'middle-sized': 1, small: 2 }[m[1]]])] || null; }
+  if ((m = /^The (long|short) shadow\b/.exec(s))) { const ls = cs.map(om5tLength); if (ls.length !== 2 || ls[0] === ls[1]) return null; const longer = ls[0] > ls[1] ? 0 : 1; return cs[m[1] === 'long' ? longer : 1 - longer]; }
+  if (/^The shadow on the side away from the lamp\b/.test(s)) return cs.find((c) => om5tSideDrawn(c) === om5tOther(ctx.lamp)) || null;
+  if (/^The shadow by the lamp\b/.test(s)) return cs.find((c) => om5tSideDrawn(c) === ctx.lamp) || null;
+  if (/^The shadow on the other side\b/.test(s)) return cs.find((c) => om5tSideDrawn(c) === ctx.lamp) || null;
+  if (/^The shadow on the same side\b/.test(s)) return cs.find((c) => om5tSideDrawn(c) === om5tOther(ctx.lamp)) || null;
+  if ((m = new RegExp(`^The (${OM5T_TOY_WORD})'s shadow`).exec(s))) return `shade:onwall.${om5tKey(m[1])}`;
+  if ((m = new RegExp(`^The (${OM5T_TOY_WORD})\\b`).exec(s))) return `shade:toy.${om5tKey(m[1])}`;
+  return null; };
+// A story's words as a bank says them: a leading Now cut, the sentence cut at its first comma, and a Click! or a Listen. said before it
+// kept in front, as the banks' stories have them.
+const om5tStoryOf = (s, before) => { const cut = s.replace(/^Now /, '').replace(/,.*([.!])$/, '$1'); return before === 'Click!' ? `Click! ${cut}` : before === 'Listen.' ? `Listen. ${cut}` : cut; };
+// The answer the OM5T readings give to the question just asked, over the line's own picture (a, the question's) and the tiles its bank
+// offers, built from the toy drawn; null when no reading reads it.
+const om5tLineAnswer = (ctx, ans) => { const A = ctx.asked; const T = ctx.toy || ctx.drawn; const v = ctx.qpic ? { kind: 'shade', show: String(ctx.qpic).replace(/^sun\.[a-z]+\.(low|high)\.(left|right)$/, 'sky.$1.$2') } : null;
+  const toys = Object.keys(OM5T_TOYS); const tries = [];
+  if (T && T !== 'tree') { tries.push([om5tWhich, { story: null, visual: null, prompt: A, choices: [`shade:toy.${T}`, `shade:onwall.${T}`] }]);
+    tries.push([om5tWhose, { story: 'Look at this shadow.', visual: { kind: 'shade', show: `onwall.${T}` }, prompt: A, choices: toys.map((t) => `shade:toy.${t}`) }]);
+    tries.push([om5tWhose, { story: `Look at Rania's ${OM5T_TOYS[T][0]}.`, visual: { kind: 'shade', show: `toy.${T}` }, prompt: A, choices: toys.map((t) => `shade:onwall.${t}`) }]);
+    tries.push([om5tLight, { story: ctx.story, visual: v, prompt: A, choices: [`shade:onwall.${T}`, 'shade:onwall.none'] }]);
+    tries.push([om5tTold, { story: ctx.story, visual: null, prompt: A, choices: [`shade:onwall.${T}`, `shade:onwall.${toys.find((t) => t !== T)}`, 'shade:onwall.none'] }]);
+    tries.push([om5tSide, { story: ctx.story, visual: v, prompt: A, choices: ['left', 'right'].map((d) => `shade:cast.${T}.${d}.lamp`) }]);
+    tries.push([om5tMove, { story: ctx.story, visual: v, prompt: A, choices: ['left', 'right'].map((d) => `shade:cast.${T}.${d}.lamp`) }]);
+    tries.push([om5tSize, { story: ctx.story, visual: v, prompt: A, choices: ['near', 'mid', 'far'].map((d) => `shade:onwall.${T}.${d}`) }]); }
+  if (T && ctx.el) tries.push([om5tSun, { story: ctx.story, visual: v, prompt: A, choices: ['low', 'high'].map((e) => `shade:cast.${T}.${om5tOther(ctx.sun)}.${e}`) }]);
+  for (const [visual, story] of [[v, ctx.story], [null, null], [v, 'Look at this shadow.']]) { tries.push([om5tYesNo3, { story, visual, prompt: A, choices: ['Yes', 'No'] }]); tries.push([om5tYesNo4, { story, visual, prompt: A, choices: ['Yes', 'No'] }]); }
+  for (const [rd, q] of tries) { const got = rd(q); if (got !== null) return { got, choices: q.choices, ans }; }
+  return null; };
+// One sentence judged: its claims, and whether anything read it. ctx holds the state: on (the light), drawn (the toy whose shadow shows),
+// toy (the toy in the picture), moves (the toy moved or kept still), moved (the lamp moved or left), lamp (the lamp's side), to (close,
+// far or stays), el (the sun low or high), sun (the sun's side), subject (the toy a phrase is about), tile (the tile a reason is for),
+// asked (the question just asked), story (the last story told, as a bank says it), pics (the line's pictures, a then b), before (the last
+// sentence).
+const om5tSentence = (s0, ctx) => { const s = String(s0).trim(); const out = []; let read = false; const claim = (v) => { read = true; out.push(!!v); }; let m;
+  const done = () => { ctx.before = s; return { claims: out, read }; };
+  const cap = s.charAt(0).toUpperCase() + s.slice(1); if (OM5T_TRUE.has(cap) || OM5T_TRUE.has(`${cap}.`)) { claim(true); return done(); }
+  if (OM5T_GENERAL.some((re) => re.test(s))) { read = true; return done(); }
+  const TW = OM5T_TOY_WORD; const LW = OM5T_LOOK_WORD;
+  if (/\?$/.test(s)) { ctx.asked = s; const ts = [...s.matchAll(new RegExp(`\\b(${TW})\\b`, 'g'))]; if (ts.length) ctx.subject = om5tKey(ts[ts.length - 1][1]); const on = /when the flashlight is (on|off)\?$/.exec(s); if (on) ctx.on = on[1] === 'on'; read = true; return done(); }
+  // A story told: it sets the state, and says nothing to judge beyond it (a toy named in its picture, the light as it is).
+  const story = () => { ctx.story = om5tStoryOf(s, ctx.before); read = true; };
+  if ((m = /^Rania turns the flashlight (on|off)\b/.exec(s))) { story(); ctx.on = m[1] === 'on'; }
+  else if ((m = /^Seth turns the lamp (on|off)\.$/.exec(s))) { story(); ctx.on = m[1] === 'on'; }
+  else if ((m = /^Rania keeps the flashlight (on|off)\.$/.exec(s))) { story(); claim(ctx.on === (m[1] === 'on')); }
+  else if ((m = new RegExp(`^Rania shines the flashlight on her (${TW})\\.$`).exec(s))) { story(); ctx.on = true; ctx.drawn = om5tKey(m[1]); ctx.toy = ctx.drawn; }
+  else if ((m = new RegExp(`^Rania sets her (${TW}) in front of the flashlight\\.$`).exec(s))) { read = true; ctx.toy = om5tKey(m[1]); ctx.drawn = ctx.toy; ctx.subject = ctx.toy; }
+  else if ((m = new RegExp(`^Rania moves her (${TW})\\.$`).exec(s))) { story(); ctx.moves = true; ctx.subject = om5tKey(m[1]); }
+  else if ((m = new RegExp(`^(?:Now )?Rania's (${TW}) stays put\\b`).exec(s))) { story(); ctx.moves = false; ctx.subject = om5tKey(m[1]); }
+  else if (/^Seth moves the lamp to the other side\b/.test(s)) { story(); ctx.moved = true; }
+  else if (/^Seth leaves the lamp where it is\b/.test(s)) { story(); ctx.moved = false; }
+  else if ((m = new RegExp(`^Seth moves the (${TW}) (close to|far from) the flashlight\\b`).exec(s))) { story(); ctx.to = m[2] === 'close to' ? 'close' : 'far'; ctx.subject = om5tKey(m[1]); }
+  else if ((m = new RegExp(`^Seth leaves the (${TW}) where it is\\b`).exec(s))) { story(); ctx.to = 'stays'; ctx.subject = om5tKey(m[1]); }
+  else if ((m = /^(?:(?:Early in the morning and late in the day|In the middle of the day), )?the sun is (low|high) in the sky\b/i.exec(s)) && !/shadows are/.test(s)) { story(); ctx.el = m[1]; }
+  else if ((m = new RegExp(`^Look at Rania's (${TW})\\b`).exec(s))) { story(); ctx.subject = om5tKey(m[1]); }
+  else if ((m = new RegExp(`^Here are (?:a lamp|the lamp), (?:his|the) (${TW}) and (?:the (?:${TW})'s|its) shadow\\b`).exec(s))) { read = true; ctx.subject = om5tKey(m[1]); claim(ctx.on !== false && ctx.toy === ctx.subject); }
+  else if ((m = new RegExp(`^Here are the (${TW}) and the (${TW})'s shadow, side by side\\.$`).exec(s))) { read = true; ctx.subject = om5tKey(m[1]); claim(om5tKey(m[1]) === om5tKey(m[2]) && (ctx.pics || []).includes(`toy.${om5tKey(m[1])}`)); }
+  // An answer to the question just asked: Yes or No, or a tile named, worked out again over the line's own picture.
+  const nameAns = /^(?:The |It is the )/.test(s) && ctx.asked && !/^The (?:flashlight|lamp|sun) is\b/.test(s);
+  if (ctx.asked && ((m = /^(Yes|No)\b/.exec(s)) || nameAns)) { const r = om5tLineAnswer(ctx, m ? m[1] : null);
+    if (m) claim(!!r && r.got === m[1]); else { const named = r ? om5tNamedTile(s, ctx, r.choices) : null; const b = ctx.pics && ctx.pics.length > 1 && r && !r.choices.includes(om5tTok(ctx.pics[0])) ? om5tTok(ctx.pics[1]) : null; claim(!!r && named === r.got && (!b || b === r.got)); }
+    ctx.asked = null; if (m) ctx.subject = ctx.drawn || ctx.toy || ctx.subject; }
+  // A reason after a wrong yes or no: what would be so, false, and what is, true.
+  if ((m = /^(?:Yes |No )?would mean (.+), but (.+?)[.!]?$/.exec(s))) { const a = om5tSentence(m[1], { ...ctx, asked: null }); const b = om5tSentence(m[2], { ...ctx, asked: null });
+    claim(a.claims.length > 0 && a.claims.every((x) => !x) && b.claims.length > 0 && b.claims.every(Boolean)); return done(); }
+  // The phrases, each masked once read, a longer one first.
+  let rest = s; const named = [...s.matchAll(new RegExp(`\\b(${TW})\\b`, 'g'))].map((x) => [x.index, om5tKey(x[1])]);
+  const subjectAt = (i) => { const b4 = named.filter(([j]) => j < i); return b4.length ? b4[b4.length - 1][1] : ctx.subject; };
+  const tileT = (c) => { const w = om5tWall(c); const t = om5tToy(c); const k = om5tCast(c); return w ? w.t : t || (k ? k.t : null); };
+  const P = [
+    // Light: the flashlight or the lamp on or off, a toy in the dark, its shadow on the wall or back, a reason's need for the light.
+    [/^The (?:flashlight|lamp) is (on|off)(?=[,.])/g, (x) => ctx.on === (x[1] === 'on')],
+    [new RegExp(`would need the flashlight (on|off), and (?:it is (on|off)|Rania shines it)`, 'g'), (x) => { const actual = x[2] || 'on'; const t = tileT(ctx.tile); return x[1] === (t && t !== 'none' ? 'on' : 'off') && actual === (ctx.on ? 'on' : 'off') && x[1] !== actual; }],
+    [new RegExp(`the (${TW}) sits in the dark`, 'g'), (x) => ctx.on === false],
+    [new RegExp(`the (${TW})'s shadow comes back`, 'g'), (x) => ctx.on === true && om5tKey(x[1]) === ctx.drawn],
+    [new RegExp(`(?:the )?(${TW})'s shadow is on the wall`, 'gi'), (x) => ctx.on !== false && om5tKey(x[1]) === ctx.drawn],
+    [new RegExp(`there is a dark shape behind the (${TW})`, 'gi'), (x) => ctx.on === true && om5tKey(x[1]) === ctx.drawn],
+    [new RegExp(`the (${TW}) blocks (?:its|the flashlight's|the lamp's) light`, 'gi'), (x) => ctx.on !== false && om5tKey(x[1]) === (ctx.drawn || ctx.toy)],
+    [/the light cannot reach the wall behind it/g, () => ctx.on === true], [/(?:since )?the light still shines/g, () => ctx.on === true],
+    [new RegExp(`the (${TW}) makes a shadow on the wall`, 'g'), (x) => ctx.on === true && om5tKey(x[1]) === ctx.drawn], [/^it is gone$/gi, () => ctx.on === false],
+    [/\bno shadow with the flashlight on\b|\ba shadow with the flashlight off\b|\bthe shadow stays with the flashlight off\b/g, () => false],
+    [/\bthe flashlight is on, and it shines on the (?:toy cat|toy duck|toy bunny|teddy bear|cat|duck|bunny)\b/gi, () => ctx.on === true],
+    // Moving and keeping still (pre-K 3).
+    [new RegExp(`the (${TW}) moves, so its shadow moves too`, 'gi'), () => ctx.moves === true], [new RegExp(`the (${TW}) stays put, so its shadow stays still too`, 'gi'), () => ctx.moves === false],
+    [/^it stays still too\b/gi, () => ctx.moves === false], [/^the shadow moves$/g, () => ctx.moves === true], [/^the shadow stays still$/g, () => ctx.moves === false],
+    // Size on the wall (pre-K 4): close bigger, far smaller, measured on a pair of walls where the line shows one.
+    [/close to the flashlight,(?: and)? (?:a|its) shadow(?: on the wall)? gets (bigger|smaller)/gi, (x) => x[1] === 'bigger'], [/far from the flashlight,(?: and)? (?:a|its) shadow(?: on the wall)? gets (bigger|smaller)/gi, (x) => x[1] === 'smaller'],
+    [/^(?:its shadow on the wall|it) gets (bigger|smaller)/gi, (x) => (ctx.to === 'close') === (x[1] === 'bigger') && ctx.to !== 'stays' && om5tPairGrows(ctx, x[1])],
+    [/^its shadow (does not )?gets? (bigger|smaller)$/g, (x) => ((ctx.to === 'close') === (x[2] === 'bigger')) === !x[1] && ctx.to !== 'stays'],
+    [/its shadow stays the same size|the same size as before/g, () => ctx.to === 'stays'], [/would need the (?:toy cat|toy duck|toy bunny|teddy bear|cat|duck|bunny) (close to the flashlight|far from the flashlight|to stay put), and (?:Seth moved it (close|far)|it stays where it is)/g,
+      (x) => { const need = { 'close to the flashlight': 'close', 'far from the flashlight': 'far', 'to stay put': 'stays' }[x[1]]; const actual = x[2] || 'stays'; const sib = ['near', 'mid', 'far'].map((d) => `shade:onwall.${tileT(ctx.tile)}.${d}`);
+        const rank = om5tNamedTile(`The ${{ close: 'big', stays: 'middle-sized', far: 'small' }[need]} shadow.`, ctx, sib); return rank === ctx.tile && actual === ctx.to && need !== actual; }],
+    // Side (pre-K 4): away from the light, measured on the line's lamp; the lamp moved or left.
+    [/so its shadow falls on the other side|the shadow falls on the other side too, away from the lamp|like the (?:teddy bear|toy cat|toy duck|toy bunny|cat|duck|bunny)'s shadow, away from the lamp/g, () => om5tLampPic(ctx)],
+    [/the lamp moved to the other side, so the shadow moved to the other side too/gi, () => ctx.moved === true], [/the lamp stays where it is, so the shadow stays on the same side/gi, () => ctx.moved === false],
+    [/since the lamp did not move/g, () => ctx.moved === false], [/^the lamp stays where it is$/g, () => ctx.moved === false], [/^the lamp moved to the other side$/g, () => ctx.moved === true],
+    [/^the shadow moves to the other side$/g, () => ctx.moved === true], [/^the shadow stays on the same side$/g, () => ctx.moved === false],
+    [/is on the lamp's side, but a shadow falls away from the light/g, () => om5tSideDrawn(ctx.tile) === ctx.lamp], [/^away from the (?:light|lamp)$/g, () => true],
+    [/would need the lamp (moved|to stay put), and Seth (left it where it is|moved it)/g, (x) => { const shown = om5tSideDrawn(ctx.tile); const now = om5tOther(ctx.lamp); return (x[1] === 'moved') === (shown !== now) && (x[2] === 'moved it') === (ctx.moved === true) && (x[1] === 'moved') !== (ctx.moved === true); }],
+    // Length (pre-K 4): low and long, high and short, the sun low early and late and high in the middle of the day.
+    [/early in the morning and late in the day, the sun is (low|high)/gi, (x) => x[1] === 'low'], [/in the middle of the day, the sun is (low|high)/gi, (x) => x[1] === 'high'], [/a shadow falls on the side away from the light/gi, () => true],
+    [/(?:when )?the sun is (low|high)(?: in the sky)?, (?:and )?shadows are (long|short)/gi, (x) => (x[1] === 'low') === (x[2] === 'long')], [/a (low|high) sun makes (long|short) shadows/g, (x) => (x[1] === 'low') === (x[2] === 'long')],
+    [/^Shadows are (long|short)\b/g, (x) => (ctx.el === 'low') === (x[1] === 'long')], [/^it is (short|long), because the sun is (high|low)/gi, (x) => ctx.el === x[2] && (x[2] === 'low') === (x[1] === 'long')],
+    [/^a (short|long) shadow$/g, (x) => (ctx.el === 'low') === (x[1] === 'long')],
+    [/would need the sun (low|high) in the sky, and it is (high|low)/g, (x) => { const k = om5tCast(ctx.tile); if (!k) return false; const sib = ['low', 'high'].map((e) => `shade:cast.${k.t}.${k.side}.${e}`); return om5tNamedTile(`The ${x[1] === 'low' ? 'long' : 'short'} shadow.`, ctx, sib) === ctx.tile && x[2] === ctx.el && x[1] !== x[2]; }]];
+  P.push(...[
+    // Which and whose: a toy itself, a shadow, whose shadow it is, a toy's look and shape.
+    [/is the toy itself, with its colors, not a dark shape/g, () => !!om5tToy(ctx.tile)], [/is a shadow, the dark shape on the wall/g, () => !!om5tWall(ctx.tile)],
+    [/^It is the toy itself, with its colors/g, () => !!om5tToy(ctx.tile)], [/^It is the dark shape on the wall/g, () => !!om5tWall(ctx.tile)], [/but only one has colors/g, () => true],
+    [new RegExp(`\\b(?:it )?is (not )?the (${TW})'s shadow\\b`, 'gi'), (x, i) => (om5tKey(x[2]) === ctx.drawn) === !x[1]],
+    [new RegExp(`\\b(${LW})\\b`, 'g'), (x, i) => { const S = subjectAt(i); return !!S && om5tOwn(OM5T_TOYS, S) && OM5T_TOYS[S][2] === x[1]; }],
+    [new RegExp(`\\b(?:the shape of|just like|like) the (${TW})\\b`, 'g'), (x, i) => { const S = subjectAt(i); return !!S && S === om5tKey(x[1]); }],
+  ]);
+  for (const [re, f] of P) { rest = rest.replace(re, (...args) => { const i = args[args.length - 2]; claim(f(args, i)); return ' '.repeat(args[0].length); }); }
+  if (named.length) ctx.subject = named[named.length - 1][1];
+  return done(); };
+// A pair of walls (a toy's shadow before and after) grows or shrinks as the line says, measured; true where the line shows no such pair.
+const om5tPairGrows = (ctx, way) => { const ws = (ctx.pics || []).filter((p) => /^wall\.[a-z]+\.(?:near|mid|far)\.on$/.test(p) || /^onwall\.[a-z]+\.(?:near|mid|far)$/.test(p)); if (ws.length < 2) return true;
+  const [a, b] = ws.map((p) => om5tHeight(`shade:${p}`)); return way === 'bigger' ? b > a : b < a; };
+// A line's lamp picture, its shadow drawn on the side away from the lamp (the last lamp picture the line shows, lit).
+const om5tLampPic = (ctx) => { const ls = (ctx.pics || []).filter((p) => /^lamp\.[a-z]+\.(left|right)\.on$/.test(p)); if (!ls.length) return false; const p = ls[ls.length - 1]; return om5tSideDrawn(`shade:${p}`) === om5tOther(p.split('.')[2]); };
+// A text read sentence by sentence (SENTENCE_BREAK), its state carried. Returns { n, bad }.
+const om5tJudge = (text, ctx, what) => { const bad = []; let n = 0;
+  for (const s of String(text || '').split(L.SENTENCE_BREAK).map((x) => x.trim()).filter(Boolean)) { const r = om5tSentence(s, ctx); n += r.claims.length;
+    if (r.claims.some((x) => !x)) bad.push(`${what} false: ${s}`); else if (!r.read) bad.push(`${what} unread: ${s}`); }
+  return { n, bad }; };
+// The state a picture shows: the light, the toy and whose shadow, the lamp's side, the sun.
+const om5tPicState = (shows) => { const ctx = { pics: shows }; for (const p of shows) { let m;
+  if ((m = /^wall\.([a-z]+)\.(?:near|mid|far)\.(on|off)/.exec(p))) { ctx.toy = m[1]; ctx.drawn = m[1]; ctx.on = m[2] === 'on'; }
+  else if ((m = /^wall\.none\.(on|off)$/.exec(p))) ctx.on = m[1] === 'on';
+  else if ((m = /^lamp\.([a-z]+)\.(left|right)\.(on|off)$/.exec(p))) { ctx.toy = m[1]; ctx.lamp = m[2]; ctx.on = m[3] === 'on'; }
+  else if ((m = /^(?:sky|sun\.[a-z]+)\.(low|high)\.(left|right)$/.exec(p))) { ctx.el = m[1]; ctx.sun = m[2]; const t = /^sun\.([a-z]+)\./.exec(p); if (t) { ctx.toy = t[1]; ctx.subject = t[1]; } }
+  else if ((m = /^onwall\.([a-z]+)$/.exec(p)) && m[1] !== 'none' && !ctx.drawn) { ctx.drawn = m[1]; ctx.on = ctx.on === undefined ? true : ctx.on; }
+  else if ((m = /^toy\.([a-z]+)$/.exec(p))) ctx.toy = ctx.toy || m[1];
+  else if ((m = /^cast\.([a-z]+)\./.exec(p))) ctx.toy = ctx.toy || m[1]; }
+  if (!ctx.subject) ctx.subject = ctx.toy || ctx.drawn; ctx.qpic = shows[0] || null; return ctx; };
+const om5tShows = (show) => { if (!show) return []; if (show.kind === 'pair') return [show.a, show.b].filter((x) => x && x.kind === 'shade').map((x) => x.show); return show.kind === 'shade' ? [show.show] : []; };
+// A question's state: its picture's, then its story told and its question asked, as a line's would be.
+const om5tQState = (q) => { const ctx = om5tPicState(q.visual && q.visual.kind === 'shade' ? [q.visual.show] : []); if (q.story) om5tJudge(q.story, ctx, 'story'); ctx.asked = null;
+  const on = /when the flashlight is (on|off)\?$/.exec(q.prompt || ''); if (on) ctx.on = on[1] === 'on';
+  const told = /^Listen\. Rania (shines|turns)/.exec(q.story || ''); if (told) ctx.on = told[1] === 'shines';
+  const ts = q.choices.map((c) => om5tToy(c) || (om5tWall(c) || {}).t).filter((t) => t && t !== 'none'); if (!ctx.drawn && !q.story && !q.visual && ts.length) ctx.drawn = ts[0];
+  return ctx; };
+// A question judged: the explanation's first sentence names the answer (The empty wall. Yes.), the rest true; each reason, said after
+// its name, names the tapped tile, is true of it and never names the answer; each tile said as describeChoice says it.
+const om5tTruths = (q) => { const bad = []; let n = 0; const base = om5tQState(q); const yn = q.choices.includes('Yes');
+  const first = String(q.explain).split(L.SENTENCE_BREAK)[0].trim(); n += 1;
+  if (yn ? first !== `${q.answer}.` : om5tNamedTile(first, { ...base, asked: q.prompt }, q.choices) !== q.answer) bad.push(`explain names ${first} for ${q.answer}`);
+  const at = yn ? null : q.answer; const subj = at ? (om5tToy(at) || (om5tWall(at) || {}).t || (om5tCast(at) || {}).t) : base.drawn || base.subject;
+  const rest = String(q.explain).slice(first.length).trim(); const r = om5tJudge(rest, { ...base, tile: at, subject: subj && subj !== 'none' ? subj : base.subject }, 'explain'); n += r.n; bad.push(...r.bad); if (r.n < 1) bad.push(`explain says too little: ${q.explain}`);
+  const ansWord = (c) => { const tn = (x) => om5tToy(x) || (om5tWall(x) || {}).t || (om5tCast(x) || {}).t; if (yn) return null; if (tn(c) !== tn(q.answer)) return OM5T_NAMES[tn(q.answer)] || null; return first.replace(/^The |\.$/g, ''); };
+  for (const c of q.choices) { if (c === q.answer) continue; const w = (q.whyNot || {})[c]; if (!w) { bad.push(`no reason for ${c}`); continue; }
+    if (!yn && om5tNamedTile(`${w.name}.`, { ...base, asked: q.prompt }, q.choices) !== c) bad.push(`name of ${c}: ${w.name}`); if (yn && w.name !== c) bad.push(`name of ${c}: ${w.name}`);
+    const aw = ansWord(c); if (aw && new RegExp(`\\b${aw}\\b`).test(w.why)) bad.push(`reason for ${c} names the answer: ${w.why}`);
+    const t = om5tToy(c) || (om5tWall(c) || {}).t || (om5tCast(c) || {}).t; const rr = om5tJudge(yn ? `${w.name} ${w.why}` : w.why, { ...base, tile: c, subject: t && t !== 'none' ? t : base.subject }, `reason for ${c}`); n += rr.n; bad.push(...rr.bad); if (!rr.n) bad.push(`reason for ${c} says nothing read: ${w.why}`); }
+  for (const c of q.choices) if (/^shade:/.test(c)) { n += 1; if (L.describeChoice(c) !== om5tSaid(c)) bad.push(`tile ${c} said ${L.describeChoice(c)}`); }
+  return { n, bad }; };
+// Each tile as this test says it (the lesson's own words), for describeChoice to match.
+const om5tSaid = (c) => { const w = om5tWall(c); const t = om5tToy(c); const k = om5tCast(c);
+  if (t) return `the ${OM5T_TOYS[t][0]}`; if (w && w.t === 'none') return 'the empty wall'; if (w) return `the ${OM5T_NAMES[w.t]}'s ${w.d ? `${{ near: 'big', mid: 'middle-sized', far: 'small' }[w.d]} ` : ''}shadow`;
+  if (k) return k.how === 'lamp' ? `the ${OM5T_NAMES[k.t]} with its shadow on the ${k.side}` : `the ${OM5T_NAMES[k.t]} with its ${k.how === 'low' ? 'long' : 'short'} shadow`; return null; };
+// The lines of a lesson judged, each over its own pictures, the state carried line to line only where a line shows none.
+const om5tLines = (ls) => { let n = 0; const b = []; ls.forEach((l, i) => { const ctx = om5tPicState(om5tShows(l.show)); const r = om5tJudge(l.say, ctx, `line ${i + 1}`); n += r.n; b.push(...r.bad); }); return { n, bad: b }; };
+// The parts each lesson's block reads (om5tLesson, one call a lesson, below), each with a plant that must be caught:
+//   1. every question keyed for the echo rule, and every kind dealt in a round;
+//   2. the blind habits (the first button, one choice always, a yes or no's Yes share, the picture alone, the question alone), in the
+//      2,000 questions and in each group of the rounds as built, waived only where the block names why the picture or the words told
+//      are the lesson (pictureIsLesson, askedIsLesson);
+//   3. a yes or no never told by one word of its question;
+//   4. every answer worked out again by PREK_DERIVE, and the near misses give none;
+//   5. every wrong choice has a reason;
+//   6. every way each bank asks modeled on a lesson line, in the bank's words;
+//   7. the pictures: the code's toys are this test's, every tile said as this test says it, a token the grammar lacks refused, every toy
+//      colored by OM5Shade, and every drawing measured against the lessons' rules (a lamp's shadow away from it, the wall's shadow biggest
+//      close and smallest far, the low sun's shadow longer than the high sun's, no shadow with the light off);
+//   8. safety: no food, nothing small, no road, no candle or fire, the turn and the try-it paragraph with a grown-up and never in anyone's
+//      eyes, and the sun never looked at;
+//   9. the names, on the first line, in no other lesson, story or picture row, the painting and the coloring page;
+//  10. the citations, VI.B.3 read so IV.B.3 and the 2022 VI.B.3 never match, and P-SCI 1 with its progression, each in part;
+//  11. the lesson's place; 12. the echo rule in a triple dose, under its bound;
+//  13. the truth judge (om5tJudge) on every question, lesson line, paragraph, key idea and caption, with false sentences planted;
+//  14. the children who know part of the rule, each measured in rounds as built under a bound near its reading, each with a plant.
+const om5tLesson = async (cfg) => {
+  const MOD = cfg.mod; const mod = L.getModule(MOD); const BANKS = [...new Set(mod.generators)]; const script = mod.lesson.script;
+  const gen = (g, n) => Array.from({ length: n }, (_, i) => ({ ...L.generateQuestion(g, i + 1), genId: g }));
+  const pct = (v) => Math.round(v * 1000) / 10; const bad = {}; const plants = {}; const info = {};
+  const { roundsOf: blindRounds } = await import('../tools/blind-read.mjs');
+  const RG = blindRounds(L, MOD, 1000); const played = [...RG.first, ...RG.later];
+  const q2000 = Object.fromEntries(BANKS.map((g) => [g, gen(g, 2000)])); const all = Object.values(q2000).flat();
+  const withGens = (over, fn) => { const own = {}; for (const g of Object.keys(over)) { own[g] = L.GENERATORS[g]; L.GENERATORS[g] = over[g](own[g]); } try { return fn(); } finally { Object.assign(L.GENERATORS, own); } };
+  // 1. Keyed, and every kind dealt in a round.
+  const keyed = (q) => Array.isArray(q.aboutWords) && q.aboutWords.length > 0 && q.aboutWords.every((w) => typeof w === 'string' && w.trim().length > 0);
+  const kindShort = (RR) => RR.filter((r) => new Set(r.map((q) => q.genId)).size < BANKS.length).length / RR.length;
+  info.short = pct(kindShort(played));
+  bad.keys = [...BANKS.filter((g) => !q2000[g].slice(0, 400).every(keyed)), ...(kindShort(played) > 0.03 ? ['kinds handed on'] : [])];
+  plants.keys = !keyed({ ...q2000[BANKS[0]][0], aboutWords: [] }) && kindShort([played[0].filter((q) => q.genId !== BANKS[0])]) === 1;
+  // 2. The blind habits, in the 2,000 and in each group of the rounds as built (first, later, a triple dose, a Quick Review).
+  const groups = (g) => { const of = (RR) => RR.flatMap((r) => r.filter((q) => q.genId === g)); return [q2000[g], of(RG.first), of(RG.later), of(RG.dose), of(RG.review)].filter((qs) => qs.length >= 30); };
+  const limOf = (p, n) => p + Math.max(0.06, 3 * Math.sqrt((p * (1 - p)) / n));
+  const firstBtn = (qs) => qs.filter((q) => q.choices[0] === q.answer).length / qs.length;
+  const shareOf = (qs, w) => qs.reduce((n, q) => n + (q.choices.includes(w) ? (q.answer === w ? 1 : 0) : 1 / q.choices.length), 0) / qs.length;
+  const oneChoice = (qs) => Math.max(...[...new Set(qs.flatMap((q) => q.choices))].map((w) => shareOf(qs, w)));
+  const onlyBy = (key) => (qs) => { const t = {}; for (const q of qs) { const k = key(q); t[k] = t[k] || {}; t[k][q.answer] = (t[k][q.answer] || 0) + 1; }
+    return qs.reduce((n, q) => { const k = key(q); const score = (c) => (t[k][c] || 0) - (c === q.answer ? 1 : 0); const best = Math.max(...q.choices.map(score)); const tied = q.choices.filter((c) => score(c) === best); return n + (tied.includes(q.answer) ? 1 / tied.length : 0); }, 0) / qs.length; };
+  const byPic = onlyBy((q) => JSON.stringify(q.visual || null)); const byAsk = onlyBy((q) => `${q.story || ''}|${q.prompt}`);
+  const yesShare = (qs) => qs.filter((q) => q.answer === 'Yes').length / qs.length;
+  const habits = BANKS.map((g) => { const gs = groups(g); const p = 1 / q2000[g][0].choices.length; const yn = q2000[g][0].choices.includes('Yes'); const drawn = q2000[g].some((q) => q.visual);
+    return { g, n: gs.length, lim: limOf(p, Math.min(...gs.map((qs) => qs.length))), first: Math.max(...gs.map(firstBtn)), one: Math.max(...gs.map(oneChoice)), yes: yn ? [Math.min(...gs.map(yesShare)), Math.max(...gs.map(yesShare))] : null,
+      pic: drawn ? Math.max(...gs.map(byPic)) : null, ask: Math.max(...gs.map(byAsk)) }; });
+  info.habits = habits.map((h) => `${h.g} ${pct(h.first)}/${pct(h.one)}/${pct(h.ask)}${cfg.askedIsLesson[h.g] ? ' (the words, the lesson)' : ''} of ${pct(h.lim)}${h.yes ? ` Yes ${pct(h.yes[0])} to ${pct(h.yes[1])}` : ''}${h.pic !== null ? ` (the picture alone ${pct(h.pic)}${cfg.pictureIsLesson[h.g] ? ', the lesson' : ''})` : ''}`);
+  bad.habits = habits.filter((h) => h.n < 5 || h.first >= h.lim || h.one >= h.lim || (h.ask >= h.lim && !cfg.askedIsLesson[h.g]) || (h.yes && (h.yes[0] < 0.4 || h.yes[1] > 0.6)) || (h.pic !== null && h.pic >= h.lim && !cfg.pictureIsLesson[h.g])).map((h) => h.g);
+  const g0 = BANKS.find((g) => !q2000[g][0].choices.includes('Yes')); const leanFirst = q2000[g0].map((q) => ({ ...q, choices: [q.answer, ...q.choices.filter((c) => c !== q.answer)] }));
+  const gy = BANKS.find((g) => q2000[g][0].choices.includes('Yes'));
+  plants.habits = firstBtn(leanFirst) >= limOf(1 / q2000[g0][0].choices.length, 2000) && yesShare(q2000[gy].map((q) => ({ ...q, answer: 'Yes' }))) > 0.6 && byAsk(q2000[g0].map((q) => ({ ...q, prompt: `${q.prompt} ${q.answer}` }))) >= limOf(0.5, 2000);
+  // 3. A yes or no is never told by one word of its question: each word in 30 questions or more is Yes 35 to 65 percent of the time.
+  const YN = q2000[gy]; const words = {}; for (const q of YN) for (const w of new Set(`${q.story || ''} ${q.prompt}`.toLowerCase().match(/[a-z]+/g))) { words[w] = words[w] || [0, 0]; words[w][0] += 1; if (q.answer === 'Yes') words[w][1] += 1; }
+  const tells = (W) => Object.entries(W).filter(([, [n, y]]) => n >= 30 && (y / n < 0.35 || y / n > 0.65)).map(([w, [n, y]]) => `${w} ${pct(y / n)}`);
+  info.words = Object.entries(words).filter(([, [n]]) => n >= 30).map(([w, [n, y]]) => [w, y / n]).sort((a, b) => Math.abs(b[1] - 0.5) - Math.abs(a[1] - 0.5)).slice(0, 3).map(([w, v]) => `${w} ${pct(v)}`);
+  bad.words = tells(words); plants.words = tells({ ...words, shadow: [100, 90] }).length === 1;
+  // 4. PREK_DERIVE gives each answer, and none for a near miss.
+  bad.derive = all.filter((q) => PREK_DERIVE[q.genId](q) !== q.answer).slice(0, 3).map((q) => `${q.genId}: ${q.prompt}`);
+  const nears = cfg.nearMisses(q2000); info.nears = nears.length; plants.derive = nears.length >= 5 && nears.every(([g, q]) => PREK_DERIVE[g](q) === null);
+  // 5. Every wrong choice has a reason (part 13 reads each, its name and its truth).
+  bad.reasons = all.filter((q) => q.choices.some((c) => c !== q.answer && !(q.whyNot || {})[c])).slice(0, 3).map((q) => q.prompt);
+  // 6. Every way each bank asks, modeled on a lesson line in the bank's words (the judge in part 13 holds its answer).
+  const asked = script.flatMap((l) => String(l.say).split(L.SENTENCE_BREAK).map((x) => x.trim()).filter((x) => /\?$/.test(x)));
+  const waysOff = (A) => Object.entries(cfg.ways).flatMap(([g, ws]) => ws.filter((w) => !A.some((a) => w.test(a))).map((w) => `${g} ${w}`));
+  const unmodeled = [...new Set(all.map((q) => q.prompt))].filter((p) => !Object.values(cfg.ways).flat().some((w) => w.test(p)));
+  bad.ways = [...waysOff(asked), ...unmodeled]; plants.ways = waysOff(asked.filter((a) => !Object.values(cfg.ways)[0][0].test(a))).length >= 1;
+  // 7. The pictures: the toys as this test's table, every tile said as this test says it, tokens the grammar lacks refused, every toy and
+  // the tree colored by OM5Shade, and every drawing the lessons' rules: a lamp's shadow away from it, the wall's biggest close and smallest
+  // far, the low sun's longer than the high sun's, no shadow with the light off or on the empty wall.
+  const UI = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const colors = (UI.match(/const OM5UI_COLORS = \{[\s\S]*?\n\};/) || [''])[0];
+  const toysMatch = (T) => JSON.stringify(L.OM5_TOYS) === JSON.stringify(Object.keys(OM5T_TOYS)) && Object.keys(OM5T_TOYS).every((t) => T[t] && T[t].toy === OM5T_TOYS[t][0] && T[t].name === OM5T_NAMES[t] && T[t].looks === OM5T_TOYS[t][2]);
+  const tiles = [...new Set(all.flatMap((q) => q.choices.filter((c) => /^shade:/.test(c))))];
+  const drawnOff = [];
+  for (const t of Object.keys(OM5T_NAMES)) { if (t !== 'tree') { for (const s of ['left', 'right']) { if (om5tSideDrawn(`shade:lamp.${t}.${s}.on`) !== om5tOther(s) || om5tSideDrawn(`shade:cast.${t}.${s}.lamp`) !== s) drawnOff.push(`${t} lamp ${s}`); }
+      const [n, m, f] = ['near', 'mid', 'far'].map((d) => om5tHeight(`shade:onwall.${t}.${d}`)); if (!(n > m && m > f)) drawnOff.push(`${t} wall sizes`);
+      const [wn, wm, wf] = ['near', 'mid', 'far'].map((d) => om5tHeight(`shade:wall.${t}.${d}.on`)); if (!(wn > wm && wm > wf)) drawnOff.push(`${t} wall scene sizes`);
+      if (om5tHeight(`shade:wall.${t}.mid.off`) !== null || om5tHeight(`shade:lamp.${t}.left.off`) !== null) drawnOff.push(`${t} a shadow with the light off`); }
+    if (t === 'tree' || t === 'bear') for (const s of ['left', 'right']) { if (!(om5tLength(`shade:cast.${t}.${s}.low`) > om5tLength(`shade:cast.${t}.${s}.high`)) || om5tSideDrawn(`shade:cast.${t}.${s}.low`) !== s) drawnOff.push(`${t} sun ${s}`);
+      if (!(om5tLength(`shade:sun.${t}.low.${s}`) > om5tLength(`shade:sun.${t}.high.${s}`)) || om5tSideDrawn(`shade:sun.${t}.low.${s}`) !== om5tOther(s)) drawnOff.push(`${t} sun scene ${s}`); } }
+  if (om5tHeight('shade:onwall.none') !== null) drawnOff.push('the empty wall');
+  bad.pictures = [...(toysMatch(L.OM5_THINGS) ? [] : ['toys']), ...tiles.filter((c) => L.describeChoice(c) !== om5tSaid(c)), ...Object.keys(OM5T_NAMES).filter((t) => !colors.includes(`${t}: {`)),
+    ...['shade:pizza', 'shade:toy.Cat', 'shade:onwall.tree', 'shade:cast.tree.left.lamp', 'shade:wall.cat.big.on', 'shade:toy.constructor'].filter((c) => L.om5Said(c) !== null), ...drawnOff,
+    ...all.filter((q) => q.visual && !(q.visual.kind === 'shade' && L.om5Of(`shade:${q.visual.show}`))).slice(0, 2).map((q) => q.prompt)];
+  plants.pictures = !toysMatch({ ...L.OM5_THINGS, cat: { ...L.OM5_THINGS.cat, looks: 'long ears' } }) && om5tSideDrawn('shade:cast.cat.left.lamp') !== 'right' && L.describeChoice('shade:pizza') !== 'the pizza';
+  // 8. Safety: no food, nothing small, no road, no candle or fire; a flashlight never shone in anyone's eyes and the sun never looked at;
+  // a grown-up in the turn and the try-it paragraph.
+  const FOOD = /\b(?:ice cream|cookies?|cand(?:y|ies)|grapes?|popcorn|nuts?|hot dogs?|marshmallows?|gum|snacks?|food|eat(?:s|ing)?|cherr(?:y|ies)|berr(?:y|ies)|peas?)\b/i;
+  const SMALL = /\b(?:marbles?|beads?|buttons?|coins?|bottle caps?|small balls?|little balls?|tiny|batter(?:y|ies)|magnets?)\b/i; const ROAD = /\b(?:roads?|streets?|traffic|cars?|parking)\b/i; const FIRE = /\b(?:candles?|fires?|flames?|matches|lighters?|campfires?)\b/i;
+  const { COLOR_PAGES } = await import('../src/stories.mjs'); const page = COLOR_PAGES[MOD] || []; const pic = (mod.lesson.pictures || [])[0] || {};
+  const lessonText = [mod.title, mod.tagline, ...mod.lesson.paragraphs, mod.lesson.keyIdea, mod.lesson.example.caption, ...script.map((l) => l.say), pic.alt, page[1]].join(' ');
+  const qText = all.map((q) => [q.story, q.prompt, q.explain, ...Object.values(q.whyNot || {}).map((w) => w.why)].join(' ')).join(' ');
+  const unsafe = (t) => [FOOD, SMALL, ROAD, FIRE].filter((re) => re.test(t)).map(String);
+  // Every sentence that shines a flashlight says never in anyone's eyes, or is on the floor shining at the wall; the sun is never looked at.
+  const shines = (t) => String(t).split(L.SENTENCE_BREAK).filter((s) => /\bshine\b/i.test(s) && !/never in anyone's eyes/.test(s) && !/^Never shine a flashlight in anyone's eyes\.$/.test(s.trim()) && !/^Shine a flashlight at a wall\.$/.test(s.trim()));
+  const sunLook = (t) => String(t).split(L.SENTENCE_BREAK).filter((s) => /\blook\b[^.]*\bsun\b/i.test(s) && !/^Never look right at the sun\b/.test(s.trim()));
+  const turn = script.find((l) => !l.show && /^Now you try/.test(l.say)); const tryIt = mod.lesson.paragraphs.find((p) => /^Try it/.test(p)) || '';
+  const grownUp = (t) => /\bgrown-up\b/.test(t) && /never in anyone's eyes/.test(t);
+  bad.safety = [...unsafe(lessonText), ...unsafe(qText), ...shines(lessonText), ...sunLook(lessonText + qText), ...(turn && grownUp(turn.say) ? [] : ['the turn']), ...(grownUp(tryIt) ? [] : ['the try-it paragraph']),
+    ...(cfg.sun ? (/Never look right at the sun/.test(script.map((l) => l.say).join(' ')) && /Never look right at the sun/.test(mod.lesson.paragraphs.join(' ')) ? [] : ['the sun warning']) : [])];
+  plants.safety = unsafe('a candle on the table').length === 1 && unsafe('the marbles roll').length === 1 && shines('Shine the flashlight at your friend.').length === 1 && sunLook('Look at the sun!').length === 1 && !grownUp('Now you try!');
+  // 9. The names (on their line, in no other lesson, story or picture row), the painting (its serial at its step, its alt the ledger's
+  // scene, a grown-up right beside, the child's own hair never a crew, buzz or shaved cut) and the coloring page (the ledger's row).
+  const { STORIES, COURSE_STORIES } = await import('../src/stories.mjs'); const LEDGER = readFileSync(new URL('../docs/ART-REQUESTS.md', import.meta.url), 'utf8');
+  const others = JSON.stringify([L.COURSES.flatMap((c) => c.modules).filter((m) => m.id !== MOD).map((m) => m.lesson), STORIES, COURSE_STORIES]);
+  const ledgerOthers = LEDGER.split('\n').filter((l) => !l.startsWith(`| ${cfg.paint} |`) && !l.startsWith(`| ${cfg.page} |`)).join('\n');
+  const nameUsed = (n) => new RegExp(`\\b${n}\\b`).test(others) || new RegExp(`\\b${n}\\b`).test(ledgerOthers);
+  const row = LEDGER.split('\n').find((l) => l.startsWith(`| ${cfg.paint} |`)) || ''; const scene = (row.split(' | ')[2] || '').replace(/ \(check: .*$/, '');
+  const childLook = String(pic.alt || '').split(/, (?:her|his) (?:teacher|dad|mom)\b/)[0];
+  bad.people = [...cfg.names.filter((n) => nameUsed(n) || !script[cfg.nameLine].say.includes(n)), ...(pic.serial === cfg.paint && pic.step === cfg.nameLine && scene === pic.alt && row.split(' | ')[1] === MOD ? [] : ['painting']),
+    ...(page[0] === cfg.page && LEDGER.includes(`| ${cfg.page} | lesson-${MOD} | ${page[1]} (check:`) ? [] : ['page']), ...(/\bcrew cut\b|\bbuzz cut\b|\bshaved\b/i.test(childLook) ? ['a crew, buzz or shaved cut'] : []), ...(/\bright beside\b/.test(pic.alt || '') ? [] : ['no grown-up right beside'])];
+  plants.people = nameUsed('Jabari') && scene !== `${pic.alt} with a hat`;
+  // 10. The citations: VI.B.3 quoted whole from the 2027 recommendations, read so IV.B.3, a code ending in VI.B.3 and the 2022 VI.B.3 never
+  // match, and Head Start's P-SCI 1 with its progression, each in part, each quote the standard's own words.
+  const src = mod.sources.join(' '); const TEKS = readFileSync(new URL(`../docs/standards/${cfg.teksFile}`, import.meta.url), 'utf8'); const ELOF = readFileSync(new URL('../docs/standards/elof-preschool-math-sci-se.txt', import.meta.url), 'utf8');
+  const cites = (t) => /(?<![A-Z.])VI\.B\.3 \(/.test(t); const OLD_VIB3 = 'observes, investigates, describes, and discusses the relationship of organisms';
+  bad.citations = [...(cites(src) && src.includes(`VI.B.3 (${cfg.vib3})`) && TEKS.includes(`VI.B.3\t${cfg.vib3}`) && !src.includes(OLD_VIB3) ? [] : ['VI.B.3']),
+    ...(src.includes('P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events))') && src.includes(`"${cfg.prog}"`) && ELOF.replace(/\s+/g, ' ').includes(cfg.prog) ? [] : ['P-SCI 1']),
+    ...((src.match(/\bin part\b/g) || []).length >= 2 ? [] : ['in part']), ...(new RegExp(`\\bEARMARKS ${cfg.earmark}\\b`).test(src) ? [] : [cfg.earmark])];
+  plants.citations = !cites('IV.B.3 (makes it better)') && !cites('PK4.VI.B.3 (x)') && !cites('XVI.B.3 (x)') && cites('VI.B.3 (x)') && !src.replace(cfg.vib3, OLD_VIB3).includes(`VI.B.3 (${cfg.vib3})`);
+  // 11. Its place: its course and order, needing no lesson first and saying why in plain words, skill Light (in SKILL_ORDER), five banks,
+  // five questions a round with four to pass, and the plan's VI.B.3 row naming it.
+  const course = L.COURSES.find((c) => c.modules.some((m) => m.id === MOD)); const { CURRICULUM } = await import('../src/curriculum.mjs');
+  const planRow = JSON.stringify(CURRICULUM).match(new RegExp(`\\{[^{}]*"${cfg.planCode.replace(/\./g, '\\.')}"[^{}]*\\}`));
+  const placed = (m) => course.id === cfg.pin[0] && m.order === cfg.pin[1] && course.modules.filter((x) => x.order === cfg.pin[1]).length === 1 && !(m.requires || []).length && String(m.requiresWhy).includes(m.title) && /needs no lesson first/.test(String(m.requiresWhy))
+    && m.skill === 'Light' && L.SKILL_ORDER.includes('Light') && BANKS.length === 5 && L.moduleRules(MOD).questions === 5 && L.moduleRules(MOD).toMaster === 4;
+  bad.place = [...(placed(mod) ? [] : ['place']), ...(planRow && planRow[0].includes(MOD) ? [] : ['plan'])]; plants.place = !placed({ ...mod, requires: ['red-and-blue'] }) && !placed({ ...mod, skill: 'Colors' });
+  // 12. The echo rule in a triple dose: one kind tells one key twice in at most a bound of doses.
+  const echoes = (RR) => RR.filter((r) => BANKS.some((g) => { const ks = r.filter((q) => q.genId === g).map((q) => q.aboutWords[0]); return new Set(ks).size < ks.length; })).length / RR.length;
+  info.echo = pct(echoes(RG.dose)); bad.echo = echoes(RG.dose) > cfg.echoBound ? [`dose ${info.echo}`] : []; plants.echo = echoes([[...RG.dose[0], RG.dose[0][0]]]) === 1;
+  // 13. The truth judge on every question (explanation, reasons, tiles), every lesson line over its own pictures, the paragraphs, the key
+  // idea and the caption over the example's picture; every sentence read, every claim true, with false sentences planted.
+  let truthN = 0; const truthBad = []; const seen = new Set();
+  for (const q of all) { const k = `${q.genId}|${q.prompt}|${q.story}|${JSON.stringify(q.visual)}|${q.choices.join()}`; if (seen.has(k)) continue; seen.add(k); const r = om5tTruths(q); truthN += r.n; truthBad.push(...r.bad); }
+  const lines = om5tLines(script); truthN += lines.n; truthBad.push(...lines.bad);
+  for (const [t, what, ctx] of [[mod.lesson.paragraphs.join(' '), 'paragraphs', {}], [mod.lesson.keyIdea, 'key idea', {}], [mod.lesson.example.caption, 'caption', om5tPicState([mod.lesson.example.show])]]) { const r = om5tJudge(t, ctx, what); truthN += r.n; truthBad.push(...r.bad); }
+  info.truths = truthN; bad.truths = [...truthBad.slice(0, 5), ...(truthN < cfg.minClaims ? ['too few claims read'] : [])];
+  const swap = (re, from, to) => script.map((l) => (re.test(l.say) ? { ...l, say: l.say.replace(from, to) } : l));
+  const swapB = (re, b) => script.map((l) => (re.test(l.say) ? { ...l, show: { ...l.show, b: { kind: 'shade', show: b } } } : l));
+  const lp = cfg.linePlants(swap, swapB); const qp = cfg.questionPlants(q2000);
+  info.truthPlants = [...qp.map((q) => om5tTruths(q).bad.length > 0), ...lp.map((ls) => om5tLines(ls).bad.length > 0), om5tJudge('The cat likes the dark.', {}, 'plant').bad.length > 0];
+  plants.truths = info.truthPlants.every(Boolean) && lp.length >= 5 && qp.length >= 4;
+  // 14. The children who know part of the rule, read over the rounds as built (a round passed at four right of five), each under a bound
+  // about three points over its reading; a child's plant builds the rounds again with each question keyed to that child's first pick,
+  // which must come out over the bound.
+  const need = L.moduleRules(MOD).toMaster;
+  const atLeast = (ps, k) => { let d = [1]; for (const pr of ps) { const nx = Array(d.length + 1).fill(0); d.forEach((v, i) => { nx[i] += v * (1 - pr); nx[i + 1] += v * pr; }); d = nx; } return d.slice(k).reduce((x, y) => x + y, 0); };
+  const passBy = (RR, rd) => RR.reduce((n2, r) => n2 + atLeast(r.map((q) => rd(q)), need), 0) / RR.length;
+  const scoreOf = (pk) => (q) => { const p = pk(q); const ps = p === null || p === undefined ? null : [].concat(p).filter((c) => q.choices.includes(c)); return !ps || !ps.length ? 1 / q.choices.length : ps.includes(q.answer) ? 1 / ps.length : 0; };
+  const keyedTo = (pk) => withGens(Object.fromEntries(BANKS.map((g) => [g, (gn) => (rng) => { const q = { ...gn(rng), genId: g }; const p = pk(q); const ps = p === null || p === undefined ? [] : [].concat(p).filter((c) => q.choices.includes(c)); return ps.length ? { ...q, answer: ps[0] } : q; }])), () => blindRounds(L, MOD, 300).first);
+  const reads = Object.entries(cfg.bounds).map(([k, b]) => ({ k, b, now: passBy(played, scoreOf(cfg.children[k])), planted: passBy(keyedTo(cfg.children[k]), scoreOf(cfg.children[k])) }));
+  info.children = reads.map((x) => `the ${x.k} child ${pct(x.now)} (bound ${pct(x.b)}, planted ${pct(x.planted)})`).join(', ');
+  bad.children = reads.filter((x) => x.now > x.b).map((x) => x.k); plants.children = reads.every((x) => x.planted > x.b);
+  const badNow = Object.keys(bad).filter((k) => bad[k].length); const missed = Object.keys(plants).filter((k) => !plants[k]);
+  return { ok: badNow.length === 0 && missed.length === 0, info, BANKS, all, detail: JSON.stringify({ bad: Object.fromEntries(badNow.map((k) => [k, bad[k]])), missed }) };
+};
+{ await (async () => {
+  // Shadow play (pre-K 3, very-first-steps-pk3), its ways and its children (pass OM, engineer E5).
+  const T3 = '(?:toy cat|toy duck|toy bunny|teddy bear)';
+  const r = await om5tLesson({ mod: 'shadow-play', names: ['Rania'], nameLine: 0, paint: 'P258', page: 'D377', pin: ['very-first-steps-pk3', 43], planCode: 'PK3.VI.B.3', teksFile: 'tea-pk3-2027-recommended.txt',
+    vib3: 'explores light and shadows through play.', prog: 'Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.', earmark: 'E12', sun: false,
+    ways: { 'p3-shade-which': [/^Which one is the shadow\?$/, /^Which one is the toy\?$/, new RegExp(`^Which one is the ${T3}\\?$`)], 'p3-shade-whose': [/^Which one is its shadow\?$/, /^Whose shadow is it\?$/],
+      'p3-shade-light': [/^Which picture shows the wall now\?$/], 'p3-shade-yesno': [/^Is there a shadow when the flashlight is (?:on|off)\?$/, /^Is the shadow gone when the flashlight is (?:on|off)\?$/, /^Is this the (?:cat|duck|bunny|teddy bear)'s shadow\?$/, /^Does its shadow move\?$/, /^Does its shadow stay still\?$/],
+      'p3-shade-told': [/^What does Rania see on the wall\?$/] },
+    // Where the picture tells the answer to a child who reads it, which is the lesson: a shadow's shape is its toy's.
+    pictureIsLesson: { 'p3-shade-whose': 'the shape drawn, a toy or its shadow, is what the child matches, which is the lesson' },
+    // Where the words told tell the answer to a child who knows the rule, which is the lesson: the light turned on or off, a toy moved or
+    // kept still, and a story told of the light are each the problem the child solves.
+    askedIsLesson: { 'p3-shade-which': 'the word asked, a shadow or a toy, is the rule the child knows, which is the lesson', 'p3-shade-whose': 'the toy named, its shadow found by its shape, is the lesson', 'p3-shade-light': 'the light turned off or on, told, is the rule at work, which is the lesson',
+      'p3-shade-yesno': 'a shadow with the light on and none with it off, and a shadow moving with its toy, said, are the rules, which is the lesson', 'p3-shade-told': 'the story heard, the light on a toy or off, is the problem, which is the lesson' },
+    nearMisses: (Q) => { const lt = Q['p3-shade-light'].find((q) => /turns the flashlight off/.test(q.story)); const yn = Q['p3-shade-yesno'].find((q) => /^Rania moves/.test(q.story || '')); const td = Q['p3-shade-told'].find((q) => /shines/.test(q.story));
+      const tt = om5tKey(/her (.+)\.$/.exec(td.story)[1]);
+      return [['p3-shade-which', { story: null, visual: null, prompt: 'Which one is the shadow?', choices: ['shade:toy.cat', 'shade:onwall.duck'] }], ['p3-shade-whose', { story: 'Look at this shadow.', visual: { kind: 'shade', show: 'onwall.cat' }, prompt: 'Whose shadow is it?', choices: ['shade:toy.duck', 'shade:toy.bunny', 'shade:toy.bear'] }],
+        ['p3-shade-light', { ...lt, visual: { kind: 'shade', show: lt.visual.show.replace(/\.on$/, '.off') } }], ['p3-shade-yesno', { story: 'Look at this shadow.', visual: { kind: 'shade', show: 'onwall.cat' }, prompt: 'Is this the tree\'s shadow?', choices: ['Yes', 'No'] }],
+        ['p3-shade-yesno', { ...yn, visual: { kind: 'shade', show: `wall.${yn.visual.show.split('.')[1] === 'duck' ? 'cat' : 'duck'}.mid.on` } }], ['p3-shade-told', { ...td, choices: Object.keys(OM5T_TOYS).filter((t) => t !== tt).map((t) => `shade:onwall.${t}`).slice(0, 2).concat('shade:onwall.none') }]]; },
+    linePlants: (swap, swapB) => [swap(/^A shadow has the same shape/, 'The cat has pointy ears and a long tail', 'The cat has long ears'), swap(/^The flashlight is off, and the bunny/, 'off? No!', 'off? Yes!'), swap(/^Rania sets her toy cat/, 'That dark shape is a shadow.', 'The cat likes the dark.'),
+      swap(/^Look at this shadow\. Is this/, 'so it is the bunny', 'so it is the duck'), swap(/^Click! Rania turns the flashlight off/, 'The empty wall,', 'The duck\'s shadow,'), swapB(/^Look at Rania's teddy bear/, 'onwall.duck'), swap(/^Rania turns the flashlight on, and its light/, 'its shadow moves too', 'its shadow stays still too')],
+    questionPlants: (Q) => { const oth = (q) => q.choices.find((c) => c !== q.answer); const td = Q['p3-shade-told'].find((q) => /shines/.test(q.story)); const wh = Q['p3-shade-whose'].find((q) => /this shadow/.test(q.story)); const yn = Q['p3-shade-yesno'].find((q) => q.answer === 'No' && /^Is this/.test(q.prompt)); const lt = Q['p3-shade-light'][0];
+      return [{ ...td, explain: td.explain.replace(/its shadow has .*$/, 'its shadow has round ears and a beak.') }, { ...wh, whyNot: Object.fromEntries(Object.entries(wh.whyNot).map(([c, w]) => [c, { ...w, why: w.why.replace(/has (.+?), so/, 'has long ears, so') }])) },
+        { ...yn, explain: yn.explain.replace(/^No\./, 'Yes.') }, { ...lt, whyNot: { [oth(lt)]: { ...lt.whyNot[oth(lt)], name: lt.whyNot[oth(lt)].name === 'The empty wall' ? 'The cat\'s shadow' : 'The empty wall' } } }]; },
+    minClaims: 2500, echoBound: 0.03,
+    children: { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Yes') ? 'Yes' : null),
+      // The dark child knows a shadow is dark and nothing more: taps a toy's shadow wherever one is offered, and says yes.
+      dark: (q) => (q.choices.includes('Yes') ? 'Yes' : q.choices.filter((c) => { const w = om5tWall(c); return w && w.t !== 'none'; })),
+      // The cat child knows only the cat's shadow: taps the cat's tiles, says yes only of the cat.
+      cat: (q) => (q.choices.includes('Yes') ? (/\bcat\b/.test(`${q.story} ${q.prompt}`) || /\bcat\b/.test(JSON.stringify(q.visual)) ? 'Yes' : 'No') : q.choices.filter((c) => /\bcat\b/.test(c))) },
+    // Each bound about three points over its reading on engineer E5's copy (pass OM): the first child 11.2, the yes child 11.1, the dark
+    // child 9.3 and the cat child 10.7, near chance for five questions of two and three choices with four to pass.
+    bounds: { first: 0.14, yes: 0.14, dark: 0.12, cat: 0.14 } });
+  ok(`Shadow play holds its rules (pass OM, engineer E5): ${r.BANKS.length} banks, ${r.all.length} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice / the question alone, of the bound) ${r.info.habits.join(', ')}; a yes or no's words most told ${r.info.words.join(', ')}; every answer derived again and ${r.info.nears} near misses give none; every way asked modeled on a lesson line; the toys as this test's table and every drawing measured; no food, nothing small, no road, no fire, never in anyone's eyes, a grown-up in the turn; Rania, P258 and D377; VI.B.3 and P-SCI 1 in part; its place; a triple dose's echo ${r.info.echo} percent; ${r.info.truths} claims judged true, ${r.info.truthPlants.length} false ones planted and caught; ${r.info.children}`, r.ok, r.detail);
+})(); }
+{ await (async () => {
+  // Where shadows fall (pre-K 4, first-steps-pk), its ways and its children (pass OM, engineer E5).
+  const r = await om5tLesson({ mod: 'where-shadows-fall', names: ['Seth'], nameLine: 0, paint: 'P259', page: 'D378', pin: ['first-steps-pk', 48], planCode: 'PK4.VI.B.3', teksFile: 'tea-pk4-2027-recommended.txt',
+    vib3: 'describes how the position of a light source or object affects shadows.', prog: 'Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.', earmark: 'E13', sun: true,
+    ways: { 'p4-shade-side': [/^Which picture shows the (?:cat|duck|bunny|teddy bear)'s shadow\?$/], 'p4-shade-move': [/^Which picture shows the shadow now\?$/], 'p4-shade-size': [/^Which picture shows its shadow on the wall now\?$/],
+      'p4-shade-sun': [/^Which picture shows the (?:tree|teddy bear)'s shadow\?$/], 'p4-shade-yesno': [/^Does its shadow on the wall get (?:bigger|smaller)\?$/, /^Does the shadow change sides\?$/, /^Does the shadow stay put\?$/, /^Is the (?:tree|teddy bear)'s shadow (?:long|short)\?$/] },
+    // Where the picture tells the answer to a child who reads it, which is the lesson: the lamp's side drawn is where the shadow is not.
+    pictureIsLesson: { 'p4-shade-side': 'the lamp drawn on one side, its shadow away from it, is the rule at work, which is the lesson', 'p4-shade-sun': 'the sun drawn low or high, its shadows long or short, is the rule at work, which is the lesson' },
+    // Where the words told tell the answer to a child who knows the rule, which is the lesson.
+    askedIsLesson: { 'p4-shade-size': 'a toy moved close to the flashlight or far from it, told, is the rule at work, which is the lesson', 'p4-shade-sun': 'the sun low or high, told, is the rule at work, which is the lesson',
+      'p4-shade-yesno': 'the toy moved, the lamp moved or left and the sun low or high, told, are the rules at work, which is the lesson', 'p4-shade-move': 'the lamp moved or left, told, is the rule at work, which is the lesson' },
+    nearMisses: (Q) => { const sd = Q['p4-shade-side'][0]; const mv = Q['p4-shade-move'][0]; const sz = Q['p4-shade-size'][0]; const sn = Q['p4-shade-sun'][0]; const yn = Q['p4-shade-yesno'].find((q) => /^Seth moves the (?!lamp)/.test(q.story || ''));
+      const t = (q) => q.visual.show.split('.')[1]; const other = (x) => (x === 'cat' ? 'duck' : 'cat');
+      return [['p4-shade-side', { ...sd, visual: { kind: 'shade', show: sd.visual.show.replace(/\.off$/, '.on') } }], ['p4-shade-move', { ...mv, visual: { kind: 'shade', show: mv.visual.show.replace(/\.on$/, '.off') } }],
+        ['p4-shade-size', { ...sz, choices: sz.choices.map((c) => c.replace(`.${t(sz)}.`, `.${other(t(sz))}.`)) }], ['p4-shade-sun', { ...sn, choices: sn.choices.map((c) => c.replace(/\.(left|right)\./, (m, s) => `.${om5tOther(s)}.`)) }],
+        ['p4-shade-yesno', { ...yn, story: yn.story.replace(/ (?:close to|far from) the flashlight\.$/, ' where it is.').replace('moves', 'leaves') }]]; },
+    linePlants: (swap, swapB) => [swap(/^Seth moves the bunny close/, 'gets bigger, much', 'gets smaller, much'), swapB(/^Seth moves the bunny close/, 'wall.bunny.far.on'), swap(/^Early in the morning/, 'Shadows are long', 'Shadows are short'),
+      swapB(/^The lamp is off, beside/, 'cast.duck.right.lamp'), swap(/^Seth leaves the lamp where it is, beside/, 'The shadow on the same side', 'The shadow on the other side'), swap(/^The sun is low in the sky\. Which/, 'The long shadow', 'The short shadow'),
+      swap(/^Seth moves the lamp to the other side, around/, 'change sides? Yes!', 'change sides? No!')],
+    questionPlants: (Q) => { const oth = (q) => q.choices.find((c) => c !== q.answer); const sz = Q['p4-shade-size'].find((q) => /close/.test(q.story)); const sd = Q['p4-shade-side'][0]; const yn = Q['p4-shade-yesno'].find((q) => q.answer === 'No' && /sun/.test(q.story || '')); const sn = Q['p4-shade-sun'][0];
+      return [{ ...sz, explain: sz.explain.replace('gets bigger', 'gets smaller') }, { ...sd, whyNot: { [oth(sd)]: { ...sd.whyNot[oth(sd)], name: 'The shadow on the side away from the lamp' } } }, { ...yn, explain: yn.explain.replace(/^No\./, 'Yes.') },
+        { ...sn, explain: sn.explain.replace(/shadows are (long|short)/, (m, w) => `shadows are ${w === 'long' ? 'short' : 'long'}`) }, { ...sz, whyNot: Object.fromEntries(Object.entries(sz.whyNot).map(([c, w]) => [c, { ...w, why: `${w.why.replace(/\.$/, '')}, unlike the big shadow.` }])) }]; },
+    minClaims: 1000, echoBound: 0.03,
+    children: { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Yes') ? 'Yes' : null),
+      // The big child always taps the biggest or the longest shadow drawn, and says yes.
+      big: (q) => { if (q.choices.includes('Yes')) return 'Yes'; const by = q.choices.map((c) => (om5tCast(c) ? om5tLength(c) : om5tHeight(c)) || 0); const top = Math.max(...by); return q.choices.filter((c, i) => by[i] === top); },
+      // The away child knows only that a shadow falls away from a lamp drawn: taps the tile away from the lamp shown, whatever is told, and
+      // says yes.
+      away: (q) => { if (q.choices.includes('Yes')) return 'Yes'; const v = om5tShown(q); if (!v || v.kind !== 'lamp') return null; return q.choices.filter((c) => om5tSideDrawn(c) === om5tOther(v.lamp)); } },
+    // Each bound about three points over its reading on engineer E5's copy (pass OM): the first child 14.2, the yes child 14.4 and the big
+    // child 14.6, near chance; the away child 24.7, since it knows half the rule of two kinds (Which picture shows the duck's shadow? whole,
+    // and the shadow now when the lamp stays), and nothing of the wall, the sun or a yes or no.
+    bounds: { first: 0.17, yes: 0.17, big: 0.18, away: 0.28 } });
+  ok(`Where shadows fall holds its rules (pass OM, engineer E5): ${r.BANKS.length} banks, ${r.all.length} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice / the question alone, of the bound) ${r.info.habits.join(', ')}; a yes or no's words most told ${r.info.words.join(', ')}; every answer derived again and ${r.info.nears} near misses give none; every way asked modeled on a lesson line; the toys as this test's table and every drawing measured; no food, nothing small, no road, no fire, never in anyone's eyes, never looking at the sun, a grown-up in the turn; Seth, P259 and D378; VI.B.3 and P-SCI 1 in part; its place; a triple dose's echo ${r.info.echo} percent; ${r.info.truths} claims judged true, ${r.info.truthPlants.length} false ones planted and caught; ${r.info.children}`, r.ok, r.detail);
 })(); }
 // Every kind held (pass OL, Mikey's answer to Q157, "Q157 - B", tried on Which holds more? first). In plain terms: a round of a lesson
 // marked kindsHeld passes only when every kind it asked was answered right at least once, and a kind missed in the first four places is

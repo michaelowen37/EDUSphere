@@ -6863,14 +6863,14 @@ function PREK3_MODULES() { return [
         { say: 'Look at Rania\'s teddy bear, with its round ears. Which one is its shadow? The teddy bear\'s shadow, with round ears, just like the teddy bear!', show: { kind: 'pair', a: { kind: 'shade', show: 'toy.bear' }, b: { kind: 'shade', show: 'onwall.bear' } } },
         { say: 'Look at this shadow. Whose shadow is it? It is the toy cat\'s shadow, with pointy ears and a long tail, just like the cat.', show: { kind: 'shade', show: 'onwall.cat' } },
         // The light kind: off, then on, then kept as it is.
-        { say: 'Click! Rania turns the flashlight off, and the duck sits in the dark. Which picture shows the wall now? The empty wall! With no light, there is no shadow.', show: { kind: 'pair', a: { kind: 'shade', show: 'wall.duck.mid.off' }, b: { kind: 'shade', show: 'onwall.none' } } },
+        { say: 'Click! Rania turns the flashlight off, and the room goes dark. Which picture shows the wall now? The empty wall, since with no light, there is no shadow, and the duck sits in the dark.', show: { kind: 'pair', a: { kind: 'shade', show: 'wall.duck.mid.on' }, b: { kind: 'shade', show: 'onwall.none' } } },
         { say: 'Click! Rania turns the flashlight on, and the duck\'s shadow comes back. Rania keeps the flashlight on. Which picture shows the wall now? The duck\'s shadow, since the light still shines.', show: { kind: 'pair', a: { kind: 'shade', show: 'wall.duck.mid.on' }, b: { kind: 'shade', show: 'onwall.duck' } } },
         // The yes or no kind: the light, both ways.
         { say: 'The flashlight is off, and the bunny sits in the dark. Is there a shadow when the flashlight is off? No! Is the shadow gone when the flashlight is off? Yes, it is gone.', show: { kind: 'shade', show: 'wall.bunny.mid.off' } },
         { say: 'Now the flashlight is on, and it shines on the bunny. Is there a shadow when the flashlight is on? Yes! Is the shadow gone when the flashlight is on? No, the bunny\'s shadow is on the wall.', show: { kind: 'shade', show: 'wall.bunny.mid.on' } },
         // The yes or no kind: this shadow, and a toy that moves or stays still.
         { say: 'Look at this shadow. Is this the cat\'s shadow? No! It has long ears, so it is the bunny\'s shadow.', show: { kind: 'shade', show: 'onwall.bunny' } },
-        { say: 'Rania moves her teddy bear in the flashlight\'s light. Does its shadow move? Yes! The teddy bear moves, so its shadow moves too. Now Rania\'s teddy bear stays still, right where it is. Does its shadow stay still? Yes, it stays still too, just like the teddy bear.', show: { kind: 'pair', a: { kind: 'shade', show: 'wall.bear.mid.on.left' }, b: { kind: 'shade', show: 'wall.bear.mid.on.right' } } },
+        { say: 'Rania turns the flashlight on, and its light shines on the wall again. Rania moves her teddy bear. Does its shadow move? Yes! The teddy bear moves, so its shadow moves too. Now Rania\'s teddy bear stays put, right where it is. Does its shadow stay still? Yes, it stays still too, just like the teddy bear.', show: { kind: 'pair', a: { kind: 'shade', show: 'wall.bear.mid.on.left' }, b: { kind: 'shade', show: 'wall.bear.mid.on.right' } } },
         // The told kind: a story heard, with the wall it tells.
         { say: 'Listen. Rania shines the flashlight on her toy bunny. What does Rania see on the wall? The bunny\'s shadow, with its long ears, on the wall behind the bunny!', show: { kind: 'shade', show: 'onwall.bunny' } },
         { say: 'Now you try, with your grown-up. Shine a flashlight at a wall, never in anyone\'s eyes, and make a shadow with your hand!', show: null },
@@ -11094,8 +11094,8 @@ function PREK_MODULES() { return [
         // The sun kind.
         { say: 'The sun is low in the sky. Which picture shows the teddy bear\'s shadow? The long shadow, because when the sun is low, shadows are long!', show: { kind: 'pair', a: { kind: 'shade', show: 'sky.low.right' }, b: { kind: 'shade', show: 'cast.bear.left.low' } } },
         // The yes or no kind, each of its three both ways.
-        { say: 'Seth moves the cat close to the flashlight. Does its shadow on the wall get bigger? Yes! Does its shadow on the wall get smaller? No, it gets bigger.', show: { kind: 'shade', show: 'wall.cat.near.on' } },
-        { say: 'Seth moves the lamp to the other side of the duck. Does the shadow move to the other side? Yes! Does the shadow stay on the same side? No.', show: { kind: 'shade', show: 'lamp.duck.right.on' } },
+        { say: 'Seth moves the cat close to the flashlight. Does its shadow on the wall get bigger? Yes! Does its shadow on the wall get smaller? No, it gets bigger.', show: { kind: 'pair', a: { kind: 'shade', show: 'wall.cat.mid.on' }, b: { kind: 'shade', show: 'wall.cat.near.on' } } },
+        { say: 'Seth moves the lamp to the other side, around the duck. Does the shadow change sides? Yes! Does the shadow stay put? No, it moves to the other side.', show: { kind: 'shade', show: 'lamp.duck.right.on' } },
         { say: 'The sun is high in the sky, in the middle of the day. Is the tree\'s shadow short? Yes! Is the tree\'s shadow long? No, it is short, because the sun is high.', show: { kind: 'shade', show: 'sun.tree.high.right' } },
         { say: 'Now you try, with your grown-up. Shine a flashlight at a toy, never in anyone\'s eyes, then move the light and watch where the shadow falls!', show: null },
         { say: 'A shadow falls on the side away from the light, like the teddy bear\'s shadow, away from the lamp. Close to the flashlight, a shadow on the wall gets bigger, and a low sun makes long shadows.', show: { kind: 'shade', show: 'lamp.bear.right.on' } },
@@ -43639,9 +43639,9 @@ const om5Toy = (t) => OM5_THINGS[t].toy;
 // A row of a table picked by its weight (w, 1 when none), so a bank's rows come as often as its comment says.
 const om5Weighed = (rng, rows) => { const tot = rows.reduce((s, r) => s + (r.w || 1), 0); let x = rng() * tot; for (const r of rows) { x -= r.w || 1; if (x < 0) return r; } return rows[rows.length - 1]; };
 // Which one is the shadow? Which one is the toy? Which one is the toy cat? A toy and its own shadow on the wall, either order; the shadow is
-// asked for a third of the time and the toy two thirds (by the word toy or by its name), so a child who taps the dark one every time is
-// right a third of the time. Keyed by the toy.
-const OM5_WHICH_ASK = ['shadow', 'toy', 'named'];
+// asked for half the time and the toy half (by the word toy or by its name, a quarter each), so a child who taps the dark one every time,
+// or the toy every time, is right half the time, as by chance. Keyed by the toy.
+const OM5_WHICH_ASK = ['shadow', 'shadow', 'toy', 'named'];
 function om5Which(rng) { const t = pick(rng, OM5_TOYS); const ask = pick(rng, OM5_WHICH_ASK); const toy = `shade:toy.${t}`; const sh = `shade:onwall.${t}`; const T = om5Name(t);
   const answer = ask === 'shadow' ? sh : toy; const other = answer === sh ? toy : sh;
   return { type: 'choice', story: null, prompt: ask === 'shadow' ? 'Which one is the shadow?' : ask === 'toy' ? 'Which one is the toy?' : `Which one is the ${om5Toy(t)}?`, choices: shuffle(rng, [toy, sh]), answer, aboutWords: [`om5 which ${t}`],
@@ -43668,10 +43668,11 @@ function om5Light(rng) { const t = pick(rng, OM5_TOYS); const r = pick(rng, OM5_
     explain: r.now ? `The ${T}'s shadow. The flashlight is on, and the ${T} blocks its light.` : 'The empty wall. The flashlight is off, and with no light, there is no shadow.',
     visual: { kind: 'shade', show: `wall.${t}.mid.${r.before}` }, explainVisual: null,
     whyNot: { [other]: r.now ? { name: 'The empty wall', why: 'would need the flashlight off, and it is on.' } : { name: `The ${T}'s shadow`, why: 'would need the flashlight on, and it is off.' } }, alsoRight: [] }; }
-// Yes or no, three kinds a third of the time each: the light (is there a shadow, or is it gone, when the flashlight is on or off: Yes and No
-// a quarter each, no picture), this shadow (Is this the cat's shadow?, under a toy's shadow, the toy named the toy drawn half the time),
-// and moving (a toy moves or stays still; does its shadow move, or stay still: each a quarter). Every word of a question is Yes as often as
-// No, as near as the rows allow. Keyed by kind and toy.
+// Yes or no, three kinds: the light (is there a shadow, or is it gone, when the flashlight is on or off: Yes and No a quarter each, no
+// picture) and this shadow (Is this the cat's shadow?, under a toy's shadow, the toy named the toy drawn half the time), about 44 percent
+// of the time each, and moving (a toy moves or stays put; does its shadow move, or stay still: each a quarter), about 11 percent. The story
+// says stays put and the question stay still, so no word of the story is in the question: every word of a question is Yes as often as No.
+// Keyed by kind and toy.
 const OM5_YN3 = [
   ...[['Is there a shadow when the flashlight is on?', true, 'no shadow with the flashlight on', 'a thing in the light makes a shadow'],
     ['Is there a shadow when the flashlight is off?', false, 'a shadow with the flashlight off', 'with no light, there is no shadow'],
@@ -43686,8 +43687,8 @@ function om5YesNo3(rng) { const r = om5Weighed(rng, OM5_YN3); const answer = r.y
     return { type: 'choice', story: 'Look at this shadow.', prompt: `Is this the ${A}'s shadow?`, choices, answer, aboutWords: [`om5 yesno this ${r.drawn}`],
       explain: r.yes ? `Yes. It has ${has}, the shape of the ${D}.` : `No. It has ${has}, so it is the ${D}'s shadow.`, visual: { kind: 'shade', show: `onwall.${r.drawn}` }, explainVisual: null,
       whyNot: { [wrong]: { name: wrong, why: r.yes ? `would mean it is not the ${A}'s shadow, but it has ${has}.` : `would mean it is the ${A}'s shadow, but it has ${has}.` } }, alsoRight: [] }; }
-  const T = om5Toy(r.t); const rule = r.moves ? `the ${om5Name(r.t)} moves, so its shadow moves too` : `the ${om5Name(r.t)} stays still, so its shadow stays still too`;
-  return { type: 'choice', story: r.moves ? `Rania moves her ${T}.` : `Rania's ${T} stays still.`, prompt: r.askMove ? 'Does its shadow move?' : 'Does its shadow stay still?', choices, answer, aboutWords: [`om5 yesno move ${r.t}`],
+  const T = om5Toy(r.t); const rule = r.moves ? `the ${om5Name(r.t)} moves, so its shadow moves too` : `the ${om5Name(r.t)} stays put, so its shadow stays still too`;
+  return { type: 'choice', story: r.moves ? `Rania moves her ${T}.` : `Rania's ${T} stays put.`, prompt: r.askMove ? 'Does its shadow move?' : 'Does its shadow stay still?', choices, answer, aboutWords: [`om5 yesno move ${r.t}`],
     explain: `${answer}. ${om5Cap(rule)}.`, visual: { kind: 'shade', show: `wall.${r.t}.mid.on` }, explainVisual: null,
     whyNot: { [wrong]: { name: wrong, why: `would mean the shadow ${r.moves ? 'stays still' : 'moves'}, but ${rule}.` } }, alsoRight: [] }; }
 // Listen. Rania shines the flashlight on her toy cat (two thirds of the time), or turns it off, her toy in the dark (a third). What does
@@ -43740,8 +43741,8 @@ function om5Sun(rng) { const t = pick(rng, OM5_OUT); const side = pick(rng, OM5_
     whyNot: { [tile(other)]: { name: `The ${other === 'low' ? 'long' : 'short'} shadow`, why: `would need the sun ${other} in the sky, and it is ${el}.` } }, alsoRight: [] }; }
 // Yes or no, three kinds a third of the time each, each kind's four ways a quarter: the wall (a toy moved close to or far from the
 // flashlight; does its shadow on the wall get bigger, or smaller), the lamp (moved to the other side, or left where it is; does the shadow
-// move to the other side, or stay on the same side), and the sun (low or high; is the tree's or the teddy bear's shadow long, or short).
-// Every word of a question is Yes as often as No. Keyed by kind and thing.
+// change sides, or stay put), and the sun (low or high; is the tree's or the teddy bear's shadow long, or short). No word of a story is in
+// its question, so every word of a question is Yes as often as No. Keyed by kind and thing.
 const OM5_YN4 = [
   ...OM5_TOYS.flatMap((t) => [['close', 'bigger'], ['close', 'smaller'], ['far', 'smaller'], ['far', 'bigger']].map(([to, ask]) => ({ kind: 'size', t, to, ask, yes: (to === 'close') === (ask === 'bigger'), w: 1 }))),
   ...OM5_TOYS.flatMap((t) => [[true, true], [true, false], [false, false], [false, true]].map(([moved, askMove]) => ({ kind: 'side', t, moved, askMove, yes: moved === askMove, w: 1 }))),
@@ -43752,7 +43753,7 @@ function om5YesNo4(rng) { const r = om5Weighed(rng, OM5_YN4); const answer = r.y
       explain: `${answer}. ${om5Cap(rule)}.`, visual: { kind: 'shade', show: `wall.${r.t}.mid.on` }, explainVisual: null,
       whyNot: { [wrong]: { name: wrong, why: 'would mean its shadow ' + (r.yes ? 'does not get ' : 'gets ') + r.ask + ', but ' + (r.to === 'close' ? 'close to the flashlight, a shadow gets bigger' : 'far from the flashlight, a shadow gets smaller') + '.' } }, alsoRight: [] }; }
   if (r.kind === 'side') { const rule = r.moved ? 'the lamp moved to the other side, so the shadow moved to the other side too' : 'the lamp stays where it is, so the shadow stays on the same side';
-    return { type: 'choice', story: r.moved ? 'Seth moves the lamp to the other side.' : 'Seth leaves the lamp where it is.', prompt: r.askMove ? 'Does the shadow move to the other side?' : 'Does the shadow stay on the same side?', choices, answer, aboutWords: [`om5 yesno side ${r.t}`],
+    return { type: 'choice', story: r.moved ? 'Seth moves the lamp to the other side.' : 'Seth leaves the lamp where it is.', prompt: r.askMove ? 'Does the shadow change sides?' : 'Does the shadow stay put?', choices, answer, aboutWords: [`om5 yesno side ${r.t}`],
       explain: `${answer}. ${om5Cap(rule)}.`, visual: { kind: 'shade', show: `lamp.${r.t}.${side}.on` }, explainVisual: null,
       whyNot: { [wrong]: { name: wrong, why: `would mean the shadow ${r.askMove === r.yes ? 'stays on the same side' : 'moves to the other side'}, but ${r.moved ? 'the lamp moved to the other side' : 'the lamp stays where it is'}.` } }, alsoRight: [] }; }
   const rule = r.el === 'low' ? 'when the sun is low in the sky, shadows are long' : 'when the sun is high in the sky, shadows are short';

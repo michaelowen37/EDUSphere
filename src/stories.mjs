@@ -13169,6 +13169,11 @@ export const COLOR_PAGES = {
   // no fire, nothing small and nothing to eat, and nothing carries a letter or a numeral.
   'shadow-play': ['D377', 'A flashlight lying on a rug and shining at a plain wall, a toy cat sitting in its light, and the cat\'s big shadow on the wall, drawn as an outline to color, with pointy ears and a long tail'],
   'where-shadows-fall': ['D378', 'A big tree on a grassy hill early in the morning, the sun low in the sky on one side, and the tree\'s long shadow stretching across the grass on the other side, away from the sun, drawn as an outline to color'],
+  // Pass OM (engineer E6), Look up at the sky and Sun, moon, clouds and stars: pre-K 3's bright day sky, a sun, two clouds and a hill with a
+  // tree; pre-K 4's night sky over a little house, a thin curve of the moon, five stars well away from it and a cloud. No people, nothing
+  // small and nothing to eat, no star in front of the moon, and nothing carries a letter or a numeral.
+  'look-up-at-the-sky': ['D379', 'A big round sun with short straight rays in the top corner of a bright day sky, two puffy clouds floating beside it and a little grassy hill with one round tree below them, drawn as an outline to color'],
+  'sun-moon-clouds-stars': ['D380', 'A night sky over a little house with a pointed roof, a thin curve of the moon high on one side, five big stars spread out across the sky, well away from the moon, and one puffy cloud, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

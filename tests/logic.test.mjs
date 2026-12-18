@@ -22916,7 +22916,7 @@ const moreRightProblems = (L) => { const r = {};
   const passedOnce = [round(ID, at(2026, 9, 5), N)];
   const retentionHolds = memo(() => star(passedOnce).passed && !star(passedOnce).mastered && drawn(L.deriveProgress(passedOnce).passedIds).has(ID) && drawn([]).size === 0);
   const problems = (mastered, retention) => { const out = [];
-    const m = /^Mastered: the star, earned with passes on (\w+) different days\. A pass is one practice set with at least its pass mark \((\d+) or more of (\d+) through grade 5, (\d+) of (\d+) in grades 6 to 8, (\d+) of (\d+) from grade 9, and at least the same share of a longer or shorter set\), or a piece of writing the educator marks as meeting the bar\. A placement or a quick check counts a module as passed but gives it no pass day\. A module the educator moved past can also earn its star with a fresh-try practice review of (\d+) or more of (\d+) right\. A pass made before (\w+) (\d+), (\d{4}), when passes on two days began, earned the star on its own\.$/.exec(mastered);
+    const m = /^Mastered: the star, earned with passes on (\w+) different days\. A pass is one practice set with at least its pass mark \((\d+) or more of (\d+) through grade 5, (\d+) of (\d+) in grades 6 to 8, (\d+) of (\d+) from grade 9, and at least the same share of a longer or shorter set\), or a piece of writing the educator marks as meeting the bar\. A placement or a quick check counts a module as passed but gives it no pass day\. A module the educator moved past can also earn its star with a fresh-try practice review of (\d+) or more of (\d+) right\. A pass made before (\w+) (\d+), (\d{4}), when passes on two days began, earned the star on its own\. In Which holds more\?, a trial since December 17, 2026, a set also needs every kind of question it asked answered right on the first try at least once\.$/.exec(mastered);
     if (!m) return ['Mastered: its words'];
     if (!daysAt(num(m[1]))) out.push('Mastered: the days');
     if (!bandsAt(m.slice(2, 8).map(Number)) || !shareHolds()) out.push('Mastered: the pass marks');
@@ -26574,6 +26574,69 @@ const ok1tLesson = async (cfg) => {
       what: nearOf('p4-weigh-what', (q) => / is heavier than /.test(q.story), (q) => ({ ...q, story: q.story.replace(' is heavier than ', ' is lighter than ') })) }) });
   ok(`Which is heavier? holds its rules (pass OK, engineer E1): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice, of the bound) ${r.info.habits.join(', ')}; the tiles offered alone ${r.info.words.join(', ')}; the question alone ${r.info.asked.join(', ')} (its plant ${r.info.askedPlant}); ${r.info.oneIsLesson.length ? `one choice always waived only at ${r.info.oneIsLesson.join(', ')}; ` : ''}each read waived by its own table (its plant: ${r.info.tilePlant}); one word ${r.info.yesno.join(', ')}; ${r.info.nears} near misses; the weights ${r.info.weights}; the balance ${r.info.balance}, ${r.info.seated}; the echo ${r.info.echo} (keys made each bank's own, ${r.info.echoPlant}); ${r.info.truths} sentences and names read true and ${r.info.rebuilt} questions built again (${r.info.truthPlants} false ones planted alone, each caught); ${r.info.children}; every thing drawn named, every thing pointed at drawn, every claim true by this test's grams and every modeled answer its picture's (${r.info.linePlants} plants caught); every thing a bank draws (${r.info.named}) drawn and named on a line, and every pair a bank deals (${r.info.pairsSaid}) drawn and named together on one; every part's plant caught`,
     r.badNow.length === 0 && r.missed.length === 0, JSON.stringify({ bad: Object.fromEntries(r.badNow.map((k) => [k, r.bad[k]])), missed: r.missed }));
+})(); }
+// Every kind held (pass OL, Mikey's answer to Q157, "Q157 - B", tried on Which holds more? first). In plain terms: a round of a lesson
+// marked kindsHeld passes only when every kind it asked was answered right at least once, and a kind missed in the first four places is
+// asked again, a different question of its kind, in the last place. This block plays rounds the way the practice screen does (reaskSlot
+// after the fourth answer) for a child who knows the lesson, a child wrong on one whole kind, and a child who slips once, and holds every
+// other lesson's rounds to what they were.
+{ await (async () => {
+  const at = '2026-12-17T04:00:00.000Z';
+  const play = (seed, rightFor, missedKinds = []) => { let a = L.buildAttempt('holds-more', seed, [], { missedKinds }); const results = [];
+    for (let i = 0; i < a.core.length; i++) { if (i === a.core.length - 1) a = L.reaskSlot(a, results, i - 1); const q = a.core[i]; results.push({ genId: q.genId, seed: q.seed, prompt: q.prompt, answer: q.answer, given: '', correct: rightFor(q, i) }); }
+    return { a, ev: L.makeAttemptEvent(a, results, null, at, at) }; };
+  const kinds = L.getModule('holds-more').generators; const seeds = Array.from({ length: 300 }, (_, i) => i + 1);
+  const rate = (f) => Math.round(1000 * seeds.filter(f).length / seeds.length) / 10;
+  const knower = rate((sd) => L.isMasteredAttempt(play(sd, () => true).ev));
+  // A child wrong on one whole kind, each kind in turn, on a first round and on the round after it (its missed kinds asked first).
+  const gap = Object.fromEntries(kinds.map((k) => [k, rate((sd) => L.isMasteredAttempt(play(sd, (q) => q.genId !== k).ev))]));
+  const gapNext = Object.fromEntries(kinds.map((k) => [k, rate((sd) => { const first = play(sd, (q) => q.genId !== k).ev; return L.isMasteredAttempt(play(sd + 1000, (q) => q.genId !== k, L.kindsMissedIn(first.core)).ev); })]));
+  // A child who knows the lesson and slips once, at each place in turn.
+  const slip = [0, 1, 2, 3, 4].map((at0) => rate((sd) => L.isMasteredAttempt(play(sd, (q, i) => i !== at0).ev)));
+  // The old rule, four right of five with no re-ask, read on the same seeds: a child wrong on p4-hold-room passed every round (L56).
+  const oldRoom = rate((sd) => L.buildAttempt('holds-more', sd, []).core.filter((q) => q.genId !== 'p4-hold-room').length >= 4);
+  // The re-ask: never a question the round asked, always a different one of the missed kind, and none when nothing was missed.
+  let reaskBad = 0, spareShort = 0, unchanged = 0;
+  for (const sd of seeds) { const a = L.buildAttempt('holds-more', sd, []); if (!a.spares || Object.keys(a.spares).length !== kinds.length) spareShort++;
+    const ok4 = a.core.slice(0, 4).map((q) => ({ genId: q.genId, correct: true })); if (L.reaskSlot(a, ok4, 3) === a) unchanged++;
+    const miss = a.core.slice(0, 4).map((q, i) => ({ genId: q.genId, correct: i !== 1 })); const b = L.reaskSlot(a, miss, 3);
+    const last = b.core[4]; if (!(b.reasked === a.core[1].genId && last.genId === a.core[1].genId && !a.core.some((q) => L.questionKey(q) === L.questionKey(last)))) reaskBad++; }
+  // Plants: a round of four right whose one miss is a kind asked once must not pass; the same round in a lesson without the flag passes.
+  const base = L.buildAttempt('holds-more', 7, []); const planted = L.makeAttemptEvent(base, base.core.map((q, i) => ({ genId: q.genId, correct: i !== 4 })), null, at, at);
+  const otherMod = L.MODULES.find((m) => m.id !== 'holds-more' && L.isPreReader(m.courseId) && (m.generators || []).length === 5 && L.moduleRules(m.id).questions === 5);
+  const oa = L.buildAttempt(otherMod.id, 7, []); const otherEv = L.makeAttemptEvent(oa, oa.core.map((q, i) => ({ genId: q.genId, correct: i !== 4 })), null, at, at);
+  // Every other lesson: missedKinds changes nothing, no spares are made, and Which holds more?'s own round is as it was with none missed.
+  let otherChanged = 0; const sample = L.MODULES.filter((m, i) => i % 7 === 0 && m.id !== 'holds-more').slice(0, 120);
+  for (const m of sample) { try { const x = L.buildAttempt(m.id, 11, []); const y = L.buildAttempt(m.id, 11, [], { missedKinds: m.generators.slice(0, 2) }); if (y.spares || JSON.stringify(x.core.map(L.questionKey)) !== JSON.stringify(y.core.map(L.questionKey))) otherChanged++; } catch (e) { otherChanged++; } }
+  // Pass OL's Fable read: the missed kind is asked first in the next round (S2), and with it planted away the order is caught; a
+  // walk-through's Skip leaves four results at the last place, where no re-ask may fire (M3); a round finished before the rule began
+  // keeps its pass (S1); the educator's story says the kind sentence only at the mark and never that 4 out of 5 alone passes (M1, M2).
+  const firstIsMissed = seeds.filter((sd) => { const a = L.buildAttempt('holds-more', sd, [], { missedKinds: ['p4-hold-room'] }); return a.core[0].genId === 'p4-hold-room'; }).length;
+  const twoFirst = seeds.filter((sd) => { const a = L.buildAttempt('holds-more', sd, [], { missedKinds: ['p4-hold-what', 'p4-hold-spill'] }); return new Set(a.core.slice(0, 2).map((q) => q.genId)).size === 2 && a.core.slice(0, 2).every((q) => ['p4-hold-what', 'p4-hold-spill'].includes(q.genId)); }).length;
+  const plainOrderFirst = seeds.filter((sd) => L.buildAttempt('holds-more', sd, []).core[0].genId === 'p4-hold-room').length;
+  let skipFired = 0; for (const sd of seeds.slice(0, 100)) { const a = L.buildAttempt('holds-more', sd, []); const four = [0, 1, 2, 4].map((k, j) => ({ genId: a.core[k].genId, correct: j !== 1 })); if (L.reaskSlot(a, four, 4) !== a) skipFired++; }
+  const early = { ...planted, at: '2026-12-15T15:00:00.000Z' };
+  const storyOf = (evs) => L.moduleStory('Sam', evs, 'holds-more', at);
+  const fourStory = storyOf([{ type: 'courses_enabled', courseIds: [L.getModule('holds-more').courseId], at }, planted]);
+  const two = L.makeAttemptEvent(base, base.core.map((q, i) => ({ genId: q.genId, correct: i < 2 })), null, at, at);
+  const twoStory = storyOf([{ type: 'courses_enabled', courseIds: [L.getModule('holds-more').courseId], at }, two]);
+  // The screen read (pass OL): the summary says why a best round at the mark is not a pass, and says nothing more below the mark.
+  const enableEv = { type: 'courses_enabled', courseIds: [L.getModule('holds-more').courseId], at };
+  const sumFour = L.summaryParagraph(L.buildReport('Sam', [enableEv, planted])); const sumTwo = L.summaryParagraph(L.buildReport('Sam', [enableEv, two]));
+  ok(`Every kind held, the Fable read's fixes (pass OL): the missed kind first in ${firstIsMissed} of ${seeds.length} rounds (${plainOrderFirst} with none handed on), two missed kinds in the first two places in ${twoFirst}; no re-ask after a skip; a round from before the rule keeps its pass; the story's sentences hold`,
+    firstIsMissed === seeds.length && twoFirst === seeds.length && plainOrderFirst < seeds.length && skipFired === 0 && L.isMasteredAttempt(early)
+      && /4 out of 5 were answered correctly, but one kind of question was never answered right on the first try/.test(fourStory) && !/A round of 4 out of 5 passes/.test(fourStory) && /every kind of question answered right on the first try at least once/.test(fourStory)
+      && !/never answered right/.test(twoStory) && /2 out of 5 were answered correctly, which is not yet a pass/.test(twoStory)
+      && /best attempt 4 out of 5, one kind not yet right on the first try/.test(sumFour) && !/one kind not yet/.test(sumTwo),
+    { firstIsMissed, twoFirst, plainOrderFirst, skipFired, early: L.isMasteredAttempt(early), sumFour: sumFour.slice(0, 600), fourStory: fourStory.slice(0, 900), twoStory: twoStory.slice(0, 400) });
+  // The kind missed last is read since the lesson's own reset.
+  const ev1 = play(3, (q) => q.genId !== 'p4-hold-room').ev; const lastMissed = L.kindsMissedLast([ev1], 'holds-more');
+  const afterReset = L.kindsMissedLast([ev1, { type: 'module_reset', moduleId: 'holds-more', at: '2026-12-17T05:00:00.000Z' }], 'holds-more');
+  ok(`Every kind held on Which holds more? (pass OL, Q157): a child who knows it passes ${knower} percent of rounds; wrong on one whole kind, ${Object.values(gap).join(', ')} percent on a first round and ${Object.values(gapNext).join(', ')} on the next (the old rule passed ${oldRoom} percent on p4-hold-room); one slip at each place passes ${slip.join(', ')} percent; the re-ask kept in all ${seeds.length} rounds; ${sample.length} other lessons unchanged`,
+    knower === 100 && Object.values(gap).every((v) => v === 0) && Object.values(gapNext).every((v) => v === 0) && oldRoom === 100 && slip.slice(0, 4).every((v) => v === 100) && slip[4] === 0
+      && reaskBad === 0 && spareShort === 0 && unchanged === seeds.length && !L.isMasteredAttempt(planted) && L.isMasteredAttempt(otherEv) && otherChanged === 0
+      && lastMissed[0] === 'p4-hold-room' && lastMissed.length <= 2 && !lastMissed.slice(1).includes('p4-hold-room') && afterReset.length === 0 && L.kindsHeld('holds-more') && L.MODULES.filter((m) => m.kindsHeld).length === 1,
+    JSON.stringify({ knower, gap, gapNext, slip, oldRoom, reaskBad, spareShort, unchanged, otherChanged, otherMod: otherMod.id, lastMissed, afterReset }));
 })(); }
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;
   console.log(`memory: ${Math.round(process.resourceUsage().maxRSS / 1024)} MB held at the most (maxRSS), the highest heap read at a check ${Math.round(peakHeap / 1048576)} MB of its ${Math.round(limit / 1048576)} MB limit`); })(); }

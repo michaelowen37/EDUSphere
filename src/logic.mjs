@@ -10461,6 +10461,10 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.2 (recognizes and compares the capacity of containers through hands-on experiences with liquids and other materials and uses language including full, empty, more, less, or same amount.), in part, since the lesson teaches full and empty, and compares how much two containers hold by filling one right to the top and pouring it all into the other, the one whose water spills over holding more and the other less, and two that fill each other right to the top holding the same amount, with a glass, a bowl, a jar, a pot, a vase, a bucket and a tub of water, and with blue and orange jars and cups, named only by their colors, each name on two shapes, so only the pour tells, teaches that a taller container does not always hold more, and asks the child which holds more, which holds less, yes or no about the same amount, more and less, asked about either container, what a pour does when we know which holds more, which holds less or that they hold the same amount, and which one is full or empty, with a turn of the child\'s own to pour water or sand with a grown-up right beside them, say which holds more, and help pour it all out, while the child\'s own hands-on comparing with liquids and other materials and the child\'s own use of the words full, empty, more, less and same amount in talk are the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 48 to 60 month progression reads "With some adult support, uses measurable attributes to make comparisons, such as identifies objects as the same/different and more/less.", since the lesson compares how much containers hold, more, less or the same amount, by pouring one into the other, the voice the adult support.'],
     generators: ['p4-hold-spill', 'p4-hold-room', 'p4-hold-yesno', 'p4-hold-what', 'p4-hold-full'],
+    // Every kind held (pass OL, Mikey's answer to Q157, "Q157 - B", tried on this lesson first): a round passes only when each kind it
+    // asked was answered right at least once, and a kind missed in the round's first four is asked again in its last place (kindsHeld,
+    // reaskSlot, isMasteredAttempt), so a child wrong on one whole kind, as on p4-hold-room, does not pass.
+    kindsHeld: true,
   },
   // Which is heavier? (pass OK, engineer E1, PK4 V.C.3 in part with Head Start's P-MATH 8, and P-SCI 3 in part; the lead's brief, engineer
   // E1's words). In plain terms: heavy means hard to lift and light means easy to lift; heavier means it weighs more and lighter means it
@@ -59183,7 +59187,11 @@ export function buildAttempt(moduleId, seed, passedIds, options = {}) {
   const mod = getModule(moduleId);
   if (!mod) throw new Error(`Unknown module: ${moduleId}`);
   const rng = makeRng(seed);
-  const order = shuffle(rng, mod.generators);
+  // In a lesson that holds every kind (kindsHeld, pass OL), the kinds missed in its last round (options.missedKinds) are asked first, in
+  // the order the shuffle gave them, so a re-ask never has to leave one of them out; the shuffle itself draws as before.
+  const shuffled = shuffle(rng, mod.generators);
+  const firstKinds = mod.kindsHeld ? (options.missedKinds || []).filter((g) => shuffled.includes(g)) : [];
+  const order = [...shuffled.filter((g) => firstKinds.includes(g)), ...shuffled.filter((g) => !firstKinds.includes(g))];
   const core = [];
   const howMany = moduleRules(moduleId).questions * dose;
   // A repeated question gives its answer away, so a round never repeats one (same, below). Tracing and dot-to-dot tasks are motor
@@ -59279,7 +59287,14 @@ export function buildAttempt(moduleId, seed, passedIds, options = {}) {
       review2 = { moduleId: rm2.id, question: fresh(pick(rng, rm2.generators), [], rm2.id) };
     }
   }
-  return { moduleId, seed, core, review, review2, dose };
+  // The spares (pass OL): in a lesson that holds every kind, a round of one dose carries one more question of each kind, none the round
+  // asks or echoes, made after everything above so every other draw stays as it was; reaskSlot puts a missed kind's spare in the last place.
+  let spares = null;
+  if (mod.kindsHeld && dose === 1 && !options.quickCheck && core.length === moduleRules(moduleId).questions) {
+    spares = {};
+    for (const g of banks) { const s = fresh(g, core); if (!same(s, core) && !echoes(s, core)) spares[g] = s; }
+  }
+  return { moduleId, seed, core, review, review2, dose, ...(spares ? { spares } : {}) };
 }
 
 // The prompts a student met in their last rounds on a module (and, for memory checks, on any module).
@@ -59383,10 +59398,56 @@ export function clearedByLessonReset(resetTimes, moduleId, at) {
 export function isMasteredAttempt(event) {
   if (event.type === 'writing_marked') return event.meets === true;
   if (event.type !== 'attempt_completed') return false;
+  return event.coreCorrect >= passMark(event) && !kindMissedWhole(event);
+}
+// The right answers a round needs (pass OL, read by isMasteredAttempt and moduleStory alike). A triple dose holds the same bar, scaled:
+// 4 of 5 becomes 12 of 15.
+export function passMark(event) {
   const rules = moduleRules(event.moduleId);
-  // A triple dose holds the same bar, scaled: 4 of 5 becomes 12 of 15.
-  const need = event.coreTotal && event.coreTotal !== rules.questions ? Math.ceil(rules.toMaster * event.coreTotal / rules.questions) : rules.toMaster;
-  return event.coreCorrect >= need;
+  return event.coreTotal && event.coreTotal !== rules.questions ? Math.ceil(rules.toMaster * event.coreTotal / rules.questions) : rules.toMaster;
+}
+
+// Every kind held (pass OL, Mikey's answer to Q157, "Q157 - B"; Claude's design within his choice, tried on Which holds more? first).
+// In plain terms: a pre-K round asks one question of each of a lesson's five kinds, and four right of five passes, so a child wrong on
+// one whole kind every time passed every round. In a lesson marked kindsHeld, a round passes only when every kind it asked was answered
+// right at least once (kindMissedWhole, read from the round's own results, so the event log stays the one source of truth), and a kind
+// missed in the round's first four places is asked again, a different question of the same kind, in its last place (reaskSlot), so a
+// child who knows the lesson and slips once still passes four of five, while a child wrong on a whole kind misses it twice and does not.
+// A kind the child missed in the lesson's last round is asked first in the next (kindsMissedLast, buildAttempt's missedKinds), so it is
+// never the one a re-ask leaves out. A round of more than one dose asks each kind several times and needs no re-ask; the rule still holds.
+export function kindsHeld(moduleId) { const mod = getModule(moduleId); return !!(mod && mod.kindsHeld); }
+// The kinds a round asked and never once answered right (by each result's genId, the bank that made it).
+export function kindsMissedIn(results) {
+  const right = new Set((results || []).filter((r) => r && r.correct).map((r) => r.genId));
+  return [...new Set((results || []).filter((r) => r && r.genId && !right.has(r.genId)).map((r) => r.genId))];
+}
+// The rule holds rounds from the day it began (pass OL's Fable read, its S1): a round of Which holds more? finished before it, under four
+// right of five alone, keeps the pass it earned and what that pass opened, as isBeforeMasteryV2 keeps rounds from before Mastery v2.
+export const KINDS_HELD_FROM = '2026-12-17';
+export function kindMissedWhole(event) {
+  return !!(event && event.type === 'attempt_completed' && kindsHeld(event.moduleId) && String(event.at || '') >= KINDS_HELD_FROM && kindsMissedIn(event.core).length > 0);
+}
+// The kinds missed in a lesson's latest round since its last reset, for the next round to ask first.
+export function kindsMissedLast(events, moduleId) {
+  if (!kindsHeld(moduleId)) return [];
+  const resets = lessonResetTimes(activeEvents(events || []));
+  const last = activeEvents(events || []).filter((e) => e && e.type === 'attempt_completed' && e.moduleId === moduleId && !e.quickCheck && !clearedByLessonReset(resets, moduleId, e.at)).pop();
+  if (!last) return [];
+  // Then the kinds the last round never asked (pass OL's Fable read, its C1): a re-ask takes the last place, so that place's kind went
+  // unasked, and it is asked early in the next round rather than left last again.
+  const asked = new Set((last.core || []).map((r) => r && r.genId));
+  return [...kindsMissedIn(last.core), ...getModule(moduleId).generators.filter((g) => !asked.has(g))];
+}
+// The round's last place, once its first four are answered: when a kind asked so far has no right answer, its spare question (made by
+// buildAttempt, never one the round asked) takes the last place, and the attempt records which kind came again. Otherwise the attempt
+// is handed back as it was. The screen calls this; it decides nothing itself.
+// answeredAt is the place just answered: the re-ask fires only once the second to last place is answered (pass OL's Fable read, its M3:
+// in a walk-through, Skip moves on with no result, and a count of results alone once swapped the last question under its own answer).
+export function reaskSlot(attempt, coreResults, answeredAt) {
+  if (!attempt || !attempt.spares || attempt.reasked || !Array.isArray(attempt.core) || answeredAt !== attempt.core.length - 2) return attempt;
+  const kind = kindsMissedIn(coreResults).find((g) => attempt.spares[g]);
+  if (!kind) return attempt;
+  return { ...attempt, core: [...attempt.core.slice(0, -1), attempt.spares[kind]], reasked: kind };
 }
 // Writing: the submission event, the mark event, and what is waiting for an educator.
 export function makeWritingEvent(moduleId, prompt, text, checklist, startedAt, finishedAt) {
@@ -61659,7 +61720,7 @@ export const EXPLANATIONS = [
   },
   {
     term: 'Mastered',
-    plain: 'A module is passed once a student answers a pre-determined number of questions correctly (depending on the grade and subject matter) within a single session. One session, rather than patching several attempts together, because a student either has it or does not on the day. A pass opens the next module right away. Mastery, the star, takes a second pass on a different day, because doing it again after a gap is the real test of whether it stuck. Mastery is not the end of a module: its questions return later as memory checks, inside rounds from any course, so the record shows whether the learning held rather than only that it happened once.',
+    plain: 'A module is passed once a student answers a pre-determined number of questions correctly (depending on the grade and subject matter) within a single session. One session, rather than patching several attempts together, because a student either has it or does not on the day. A pass opens the next module right away. Mastery, the star, takes a second pass on a different day, because doing it again after a gap is the real test of whether it stuck. Mastery is not the end of a module: its questions return later as memory checks, inside rounds from any course, so the record shows whether the learning held rather than only that it happened once. In Which holds more?, tried since December 17, 2026, a pass also needs every kind of question the round asked answered right on the first try at least once.',
   },
   {
     term: 'Confidence, scored 1 to 5',
@@ -61825,6 +61886,9 @@ export function moduleStory(learnerName, events, moduleId, now = new Date().toIS
     const which = attempts.length === 1 ? 'the single practice attempt' : i === 0 ? 'the first attempt' : i === attempts.length - 1 ? 'the most recent attempt' : `attempt ${i + 1}`;
     const were = a.coreCorrect === 1 ? 'was' : 'were';
     if (passed) parts.push(`On ${which}, ${a.coreCorrect} out of ${a.coreTotal} ${were} answered correctly, which is a pass.`);
+    // A round of enough right answers that missed one kind every time it was asked (kindMissedWhole, pass OL, Q157) says why it is not a pass.
+    // Said only when the round met its mark (pass OL's Fable read, its M2), so a round below the mark keeps the usual sentence.
+    else if (kindMissedWhole(a) && a.coreCorrect >= passMark(a)) parts.push(`On ${which}, ${a.coreCorrect} out of ${a.coreTotal} ${were} answered correctly, but one kind of question was never answered right on the first try, so it is not yet a pass, and the module stayed open for more practice.`);
     else parts.push(`On ${which}, ${a.coreCorrect} out of ${a.coreTotal} ${were} answered correctly, which is not yet a pass, so the module stayed open for more practice.`);
   });
   const storyProgress = deriveProgress(events).perModule[moduleId];
@@ -61902,13 +61966,16 @@ export function moduleStory(learnerName, events, moduleId, now = new Date().toIS
   } else if (p && !p.passed && !p.movedPast) {
     const enabled = enabledCourseIds(events); const status = new Map(moduleStatuses(progress, enabled).map((x) => [x.id, x.status]));
     const waiting = MODULES.filter((m) => enabled.includes(m.courseId) && status.get(m.id) === 'locked' && gatingPrerequisites(m.id, enabled).includes(moduleId));
+    // In a lesson that holds every kind (pass OL's Fable read, its M1) the mark names the kind rule too, so the story never says a round
+    // of 4 out of 5 passes after telling of one that did not.
     const mark = `${rules.toMaster} out of ${rules.questions}`;
+    const markSaid = kindsHeld(moduleId) ? `${mark}, with every kind of question answered right on the first try at least once,` : mark;
     // One lesson waiting is "the lesson picture graphs" (pass NQ, F4, after round three's code read): a lowercased plural title read with
     // its singular verb as a slip ("Until 4 out of 5 is reached, picture graphs stays locked"). Since pass NR its course follows when
     // another assigned lesson has its title: "the lesson Spanish and Mexican Texas from seventh grade history stays locked" (sharesTitle).
-    parts.push(waiting.length === 1 ? `Until ${mark} is reached, the lesson ${lessonInSentence(waiting[0].id, moduleId, enabled)} stays locked, and every new practice round brings a fresh set of questions.`
-      : waiting.length ? `Until ${mark} is reached, the ${waiting.length} modules that need this one stay locked, and every new practice round brings a fresh set of questions.`
-      : `A round of ${mark} passes this one, and every new practice round brings a fresh set of questions.`);
+    parts.push(waiting.length === 1 ? `Until ${markSaid} is reached, the lesson ${lessonInSentence(waiting[0].id, moduleId, enabled)} stays locked, and every new practice round brings a fresh set of questions.`
+      : waiting.length ? `Until ${markSaid} is reached, the ${waiting.length} modules that need this one stay locked, and every new practice round brings a fresh set of questions.`
+      : `A round of ${markSaid} passes this one, and every new practice round brings a fresh set of questions.`);
   }
   if (conf.score !== null) parts.push(`${name}'s confidence score in ${ownName(backId)} currently stands at ${conf.score} out of 5.`);
   if (p && refresherIds(events).includes(moduleId)) parts.push('A question from this module was missed in the last checkpoint, so a quick refresher round is suggested before moving on. The pass and the star are kept either way.');
@@ -62428,7 +62495,9 @@ export function practiceLine(report, nameOf = (m) => titleCase(m.title)) {
   const passedRounds = report.passedRounds;
   const line = report.totalAttempts ? `Practice so far: ${report.totalAttempts} ${report.totalAttempts === 1 ? 'round' : 'rounds'}, ${passedRounds} passed.` : 'No practice rounds yet.';
   const subjectOf = (m) => { const c = getCourse(m.courseId); return c ? c.subject : ''; };
-  const tried = assigned.filter((m) => m.attempts > 0 && !m.passed && !m.mastered).map((m) => ({ id: m.id, title: nameOf(m), subject: subjectOf(m), detail: `best attempt ${outOf(m.bestScore)}, ${m.attempts} ${m.attempts === 1 ? 'try' : 'tries'}`, short: `best score ${outOf(m.bestScore)}, ${m.attempts} ${m.attempts === 1 ? 'attempt' : 'attempts'}` }));
+  // A best round at the mark that is still not a pass says why (pass OL's screen read: a lesson that holds every kind, kindsHeld).
+  const kindNote = (m) => (kindsHeld(m.id) && parseInt(String(m.bestScore), 10) >= moduleRules(m.id).toMaster ? ', one kind not yet right on the first try' : '');
+  const tried = assigned.filter((m) => m.attempts > 0 && !m.passed && !m.mastered).map((m) => ({ id: m.id, title: nameOf(m), subject: subjectOf(m), detail: `best attempt ${outOf(m.bestScore)}${kindNote(m)}, ${m.attempts} ${m.attempts === 1 ? 'try' : 'tries'}`, short: `best score ${outOf(m.bestScore)}${kindNote(m)}, ${m.attempts} ${m.attempts === 1 ? 'attempt' : 'attempts'}` }));
   // Quick checks too: a missed one is a try to skip that did not work, and a passed one is a module skipped.
   for (const m of assigned.filter((m) => m.quickCheck && !m.quickCheck.passed && !m.passed && !m.mastered && !tried.some((t) => t.id === m.id))) { const d = `quick check ${m.quickCheck.right} out of ${m.quickCheck.total}${m.quickCheck.guessed ? ', too fast to count' : ''}`; tried.push({ id: m.id, title: nameOf(m), subject: subjectOf(m), detail: d, short: d }); }
   const skipped = assigned.filter((m) => m.quickCheck && m.quickCheck.passed);
@@ -62504,7 +62573,7 @@ export function buildReport(learnerName, events) {
     // the code at it). Until pass NQ they said what a pass was before Mastery v2, when one pass of 4 of 5 earned the star, and that
     // memory checks come from mastered modules, where they come from modules passed.
     definitions: [
-      `Mastered: the star, earned with passes on two different days. A pass is one practice set with at least its pass mark (${CONFIG.MASTERY_MIN_CORRECT} or more of ${CONFIG.CORE_QUESTIONS_PER_ATTEMPT} through grade 5, 7 of 8 in grades 6 to 8, 8 of 10 from grade 9, and at least the same share of a longer or shorter set), or a piece of writing the educator marks as meeting the bar. A placement or a quick check counts a module as passed but gives it no pass day. A module the educator moved past can also earn its star with a fresh-try practice review of ${LIGHT_REVIEW_CLEAR} or more of ${LIGHT_REVIEW_QUESTIONS} right. A pass made before ${niceDate(MASTERY_V2_FROM)}, when passes on two days began, earned the star on its own.`,
+      `Mastered: the star, earned with passes on two different days. A pass is one practice set with at least its pass mark (${CONFIG.MASTERY_MIN_CORRECT} or more of ${CONFIG.CORE_QUESTIONS_PER_ATTEMPT} through grade 5, 7 of 8 in grades 6 to 8, 8 of 10 from grade 9, and at least the same share of a longer or shorter set), or a piece of writing the educator marks as meeting the bar. A placement or a quick check counts a module as passed but gives it no pass day. A module the educator moved past can also earn its star with a fresh-try practice review of ${LIGHT_REVIEW_CLEAR} or more of ${LIGHT_REVIEW_QUESTIONS} right. A pass made before ${niceDate(MASTERY_V2_FROM)}, when passes on two days began, earned the star on its own. In Which holds more?, a trial since December 17, 2026, a set also needs every kind of question it asked answered right on the first try at least once.`,
       'Accuracy: correct core answers divided by all core questions answered, across every attempt.',
       'Retention: review questions come from modules passed earlier. They never affect mastery; they measure whether learning stuck.',
       'Attempts: completed practice sets. Only events after the most recent reset are counted.',

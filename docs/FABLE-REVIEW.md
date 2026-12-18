@@ -684,7 +684,7 @@ Mikey's example: the pre-K 3 Triangles lesson says a slice of pizza is almost a 
 - A copy frozen for a read is built last, so the page a reader opens is the source it reads.
 - A welcome is read on a short screen for what its words name staying in view while they name it (the star of ten walks lay under the floating Skip), and a line that says to press something presses it (Shape the Sound said to check the line and pressed nothing).
 - A fold prints open only if it is drawn while closed: the report's Key Words printed without their definitions while every fold was said to print open; and words are read for lying over other words, not only for spilling out of their box.
-- check.sh runs whole once a pass's first build is in, not only at its end: a link added to every page, hidden at the page's end, broke a walk that taps the last button, and only check.sh runs that walk.
+- check.sh runs whole once a pass's first build is in, not only at its end: a link added to every page, hidden at the page's end, broke a walk that taps the last button, and only check.sh runs that walk. Since pass OL, at Mikey's answer to Q158 ("Q158 - A"), build mode runs the ten-minute pre-check (check.sh's steps 2 to 9 and the standalone page) after the first build in its place, and check.sh whole once, at the pass's end (RULES-AUDIT section 9's row on build mode).
 
 ## Learned in pass MR (Mikey's answers Q67 to Q72, the 2027 pre-K recommendations, the split lessons, the books' Details and the light theme)
 

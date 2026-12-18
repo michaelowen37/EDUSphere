@@ -25789,6 +25789,7 @@ function PREK_MODULES() {
             },
             sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.2 (recognizes and compares the capacity of containers through hands-on experiences with liquids and other materials and uses language including full, empty, more, less, or same amount.), in part, since the lesson teaches full and empty, and compares how much two containers hold by filling one right to the top and pouring it all into the other, the one whose water spills over holding more and the other less, and two that fill each other right to the top holding the same amount, with a glass, a bowl, a jar, a pot, a vase, a bucket and a tub of water, and with blue and orange jars and cups, named only by their colors, each name on two shapes, so only the pour tells, teaches that a taller container does not always hold more, and asks the child which holds more, which holds less, yes or no about the same amount, more and less, asked about either container, what a pour does when we know which holds more, which holds less or that they hold the same amount, and which one is full or empty, with a turn of the child\'s own to pour water or sand with a grown-up right beside them, say which holds more, and help pour it all out, while the child\'s own hands-on comparing with liquids and other materials and the child\'s own use of the words full, empty, more, less and same amount in talk are the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 48 to 60 month progression reads "With some adult support, uses measurable attributes to make comparisons, such as identifies objects as the same/different and more/less.", since the lesson compares how much containers hold, more, less or the same amount, by pouring one into the other, the voice the adult support.'],
             generators: ['p4-hold-spill', 'p4-hold-room', 'p4-hold-yesno', 'p4-hold-what', 'p4-hold-full'],
+            kindsHeld: true,
         },
         {
             id: 'which-is-heavier',
@@ -71707,7 +71708,9 @@ function buildAttempt(moduleId, seed, passedIds, options = {}) {
     if (!mod)
         throw new Error(`Unknown module: ${moduleId}`);
     const rng = makeRng(seed);
-    const order = shuffle(rng, mod.generators);
+    const shuffled = shuffle(rng, mod.generators);
+    const firstKinds = mod.kindsHeld ? (options.missedKinds || []).filter((g) => shuffled.includes(g)) : [];
+    const order = [...shuffled.filter((g) => firstKinds.includes(g)), ...shuffled.filter((g) => !firstKinds.includes(g))];
     const core = [];
     const howMany = moduleRules(moduleId).questions * dose;
     const taken = (q, list) => { const k = questionKey(q); return list.some((c) => questionKey(c) === k); };
@@ -71772,7 +71775,16 @@ function buildAttempt(moduleId, seed, passedIds, options = {}) {
             review2 = { moduleId: rm2.id, question: fresh(pick(rng, rm2.generators), [], rm2.id) };
         }
     }
-    return { moduleId, seed, core, review, review2, dose };
+    let spares = null;
+    if (mod.kindsHeld && dose === 1 && !options.quickCheck && core.length === moduleRules(moduleId).questions) {
+        spares = {};
+        for (const g of banks) {
+            const s = fresh(g, core);
+            if (!same(s, core) && !echoes(s, core))
+                spares[g] = s;
+        }
+    }
+    return { moduleId, seed, core, review, review2, dose, ...(spares ? { spares } : {}) };
 }
 function recentMisses(events, days = 30) {
     const since = Date.now() - days * 24 * 3600 * 1000;
@@ -71861,9 +71873,38 @@ function isMasteredAttempt(event) {
         return event.meets === true;
     if (event.type !== 'attempt_completed')
         return false;
+    return event.coreCorrect >= passMark(event) && !kindMissedWhole(event);
+}
+function passMark(event) {
     const rules = moduleRules(event.moduleId);
-    const need = event.coreTotal && event.coreTotal !== rules.questions ? Math.ceil(rules.toMaster * event.coreTotal / rules.questions) : rules.toMaster;
-    return event.coreCorrect >= need;
+    return event.coreTotal && event.coreTotal !== rules.questions ? Math.ceil(rules.toMaster * event.coreTotal / rules.questions) : rules.toMaster;
+}
+function kindsHeld(moduleId) { const mod = getModule(moduleId); return !!(mod && mod.kindsHeld); }
+function kindsMissedIn(results) {
+    const right = new Set((results || []).filter((r) => r && r.correct).map((r) => r.genId));
+    return [...new Set((results || []).filter((r) => r && r.genId && !right.has(r.genId)).map((r) => r.genId))];
+}
+const KINDS_HELD_FROM = '2026-12-17';
+function kindMissedWhole(event) {
+    return !!(event && event.type === 'attempt_completed' && kindsHeld(event.moduleId) && String(event.at || '') >= KINDS_HELD_FROM && kindsMissedIn(event.core).length > 0);
+}
+function kindsMissedLast(events, moduleId) {
+    if (!kindsHeld(moduleId))
+        return [];
+    const resets = lessonResetTimes(activeEvents(events || []));
+    const last = activeEvents(events || []).filter((e) => e && e.type === 'attempt_completed' && e.moduleId === moduleId && !e.quickCheck && !clearedByLessonReset(resets, moduleId, e.at)).pop();
+    if (!last)
+        return [];
+    const asked = new Set((last.core || []).map((r) => r && r.genId));
+    return [...kindsMissedIn(last.core), ...getModule(moduleId).generators.filter((g) => !asked.has(g))];
+}
+function reaskSlot(attempt, coreResults, answeredAt) {
+    if (!attempt || !attempt.spares || attempt.reasked || !Array.isArray(attempt.core) || answeredAt !== attempt.core.length - 2)
+        return attempt;
+    const kind = kindsMissedIn(coreResults).find((g) => attempt.spares[g]);
+    if (!kind)
+        return attempt;
+    return { ...attempt, core: [...attempt.core.slice(0, -1), attempt.spares[kind]], reasked: kind };
 }
 function makeWritingEvent(moduleId, prompt, text, checklist, startedAt, finishedAt) {
     return { type: 'writing_submitted', at: finishedAt, startedAt, moduleId, prompt, text: String(text || ''), checklist: checklist || [], words: String(text || '').trim().split(/\s+/).filter(Boolean).length };
@@ -73671,7 +73712,7 @@ const EXPLANATIONS = [
     },
     {
         term: 'Mastered',
-        plain: 'A module is passed once a student answers a pre-determined number of questions correctly (depending on the grade and subject matter) within a single session. One session, rather than patching several attempts together, because a student either has it or does not on the day. A pass opens the next module right away. Mastery, the star, takes a second pass on a different day, because doing it again after a gap is the real test of whether it stuck. Mastery is not the end of a module: its questions return later as memory checks, inside rounds from any course, so the record shows whether the learning held rather than only that it happened once.',
+        plain: 'A module is passed once a student answers a pre-determined number of questions correctly (depending on the grade and subject matter) within a single session. One session, rather than patching several attempts together, because a student either has it or does not on the day. A pass opens the next module right away. Mastery, the star, takes a second pass on a different day, because doing it again after a gap is the real test of whether it stuck. Mastery is not the end of a module: its questions return later as memory checks, inside rounds from any course, so the record shows whether the learning held rather than only that it happened once. In Which holds more?, tried since December 17, 2026, a pass also needs every kind of question the round asked answered right on the first try at least once.',
     },
     {
         term: 'Confidence, scored 1 to 5',
@@ -73821,6 +73862,8 @@ function moduleStory(learnerName, events, moduleId, now = new Date().toISOString
         const were = a.coreCorrect === 1 ? 'was' : 'were';
         if (passed)
             parts.push(`On ${which}, ${a.coreCorrect} out of ${a.coreTotal} ${were} answered correctly, which is a pass.`);
+        else if (kindMissedWhole(a) && a.coreCorrect >= passMark(a))
+            parts.push(`On ${which}, ${a.coreCorrect} out of ${a.coreTotal} ${were} answered correctly, but one kind of question was never answered right on the first try, so it is not yet a pass, and the module stayed open for more practice.`);
         else
             parts.push(`On ${which}, ${a.coreCorrect} out of ${a.coreTotal} ${were} answered correctly, which is not yet a pass, so the module stayed open for more practice.`);
     });
@@ -73879,9 +73922,10 @@ function moduleStory(learnerName, events, moduleId, now = new Date().toISOString
         const status = new Map(moduleStatuses(progress, enabled).map((x) => [x.id, x.status]));
         const waiting = MODULES.filter((m) => enabled.includes(m.courseId) && status.get(m.id) === 'locked' && gatingPrerequisites(m.id, enabled).includes(moduleId));
         const mark = `${rules.toMaster} out of ${rules.questions}`;
-        parts.push(waiting.length === 1 ? `Until ${mark} is reached, the lesson ${lessonInSentence(waiting[0].id, moduleId, enabled)} stays locked, and every new practice round brings a fresh set of questions.`
-            : waiting.length ? `Until ${mark} is reached, the ${waiting.length} modules that need this one stay locked, and every new practice round brings a fresh set of questions.`
-                : `A round of ${mark} passes this one, and every new practice round brings a fresh set of questions.`);
+        const markSaid = kindsHeld(moduleId) ? `${mark}, with every kind of question answered right on the first try at least once,` : mark;
+        parts.push(waiting.length === 1 ? `Until ${markSaid} is reached, the lesson ${lessonInSentence(waiting[0].id, moduleId, enabled)} stays locked, and every new practice round brings a fresh set of questions.`
+            : waiting.length ? `Until ${markSaid} is reached, the ${waiting.length} modules that need this one stay locked, and every new practice round brings a fresh set of questions.`
+                : `A round of ${markSaid} passes this one, and every new practice round brings a fresh set of questions.`);
     }
     if (conf.score !== null)
         parts.push(`${name}'s confidence score in ${ownName(backId)} currently stands at ${conf.score} out of 5.`);
@@ -74323,7 +74367,8 @@ function practiceLine(report, nameOf = (m) => titleCase(m.title)) {
     const passedRounds = report.passedRounds;
     const line = report.totalAttempts ? `Practice so far: ${report.totalAttempts} ${report.totalAttempts === 1 ? 'round' : 'rounds'}, ${passedRounds} passed.` : 'No practice rounds yet.';
     const subjectOf = (m) => { const c = getCourse(m.courseId); return c ? c.subject : ''; };
-    const tried = assigned.filter((m) => m.attempts > 0 && !m.passed && !m.mastered).map((m) => ({ id: m.id, title: nameOf(m), subject: subjectOf(m), detail: `best attempt ${outOf(m.bestScore)}, ${m.attempts} ${m.attempts === 1 ? 'try' : 'tries'}`, short: `best score ${outOf(m.bestScore)}, ${m.attempts} ${m.attempts === 1 ? 'attempt' : 'attempts'}` }));
+    const kindNote = (m) => (kindsHeld(m.id) && parseInt(String(m.bestScore), 10) >= moduleRules(m.id).toMaster ? ', one kind not yet right on the first try' : '');
+    const tried = assigned.filter((m) => m.attempts > 0 && !m.passed && !m.mastered).map((m) => ({ id: m.id, title: nameOf(m), subject: subjectOf(m), detail: `best attempt ${outOf(m.bestScore)}${kindNote(m)}, ${m.attempts} ${m.attempts === 1 ? 'try' : 'tries'}`, short: `best score ${outOf(m.bestScore)}${kindNote(m)}, ${m.attempts} ${m.attempts === 1 ? 'attempt' : 'attempts'}` }));
     for (const m of assigned.filter((m) => m.quickCheck && !m.quickCheck.passed && !m.passed && !m.mastered && !tried.some((t) => t.id === m.id))) {
         const d = `quick check ${m.quickCheck.right} out of ${m.quickCheck.total}${m.quickCheck.guessed ? ', too fast to count' : ''}`;
         tried.push({ id: m.id, title: nameOf(m), subject: subjectOf(m), detail: d, short: d });
@@ -74392,7 +74437,7 @@ function buildReport(learnerName, events) {
         },
         modules,
         definitions: [
-            `Mastered: the star, earned with passes on two different days. A pass is one practice set with at least its pass mark (${CONFIG.MASTERY_MIN_CORRECT} or more of ${CONFIG.CORE_QUESTIONS_PER_ATTEMPT} through grade 5, 7 of 8 in grades 6 to 8, 8 of 10 from grade 9, and at least the same share of a longer or shorter set), or a piece of writing the educator marks as meeting the bar. A placement or a quick check counts a module as passed but gives it no pass day. A module the educator moved past can also earn its star with a fresh-try practice review of ${LIGHT_REVIEW_CLEAR} or more of ${LIGHT_REVIEW_QUESTIONS} right. A pass made before ${niceDate(MASTERY_V2_FROM)}, when passes on two days began, earned the star on its own.`,
+            `Mastered: the star, earned with passes on two different days. A pass is one practice set with at least its pass mark (${CONFIG.MASTERY_MIN_CORRECT} or more of ${CONFIG.CORE_QUESTIONS_PER_ATTEMPT} through grade 5, 7 of 8 in grades 6 to 8, 8 of 10 from grade 9, and at least the same share of a longer or shorter set), or a piece of writing the educator marks as meeting the bar. A placement or a quick check counts a module as passed but gives it no pass day. A module the educator moved past can also earn its star with a fresh-try practice review of ${LIGHT_REVIEW_CLEAR} or more of ${LIGHT_REVIEW_QUESTIONS} right. A pass made before ${niceDate(MASTERY_V2_FROM)}, when passes on two days began, earned the star on its own. In Which holds more?, a trial since December 17, 2026, a set also needs every kind of question it asked answered right on the first try at least once.`,
             'Accuracy: correct core answers divided by all core questions answered, across every attempt.',
             'Retention: review questions come from modules passed earlier. They never affect mastery; they measure whether learning stuck.',
             'Attempts: completed practice sets. Only events after the most recent reset are counted.',
@@ -91358,7 +91403,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-16 07:20 PM CST';
+const BUILD_STAMP = '2026-12-17 03:27 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -108227,7 +108272,7 @@ function EduSphereScreens() {
         const dose = boostModuleId === moduleId ? 3 : 1;
         if (dose > 1)
             setBoostModuleId(null);
-        setAttempt(buildAttempt(moduleId, seed, progress.passedIds, { dose, avoid: recentPrompts(record ? record.events : [], moduleId, 2), missed: recentMisses(record ? record.events : []), probe: probeIds(record ? record.events : []) }));
+        setAttempt(buildAttempt(moduleId, seed, progress.passedIds, { dose, avoid: recentPrompts(record ? record.events : [], moduleId, 2), missed: recentMisses(record ? record.events : []), probe: probeIds(record ? record.events : []), missedKinds: kindsMissedLast(record ? record.events : [], moduleId) }));
         setQIndex(0);
         setGiven('');
         setChecked(false);
@@ -108300,8 +108345,13 @@ function EduSphereScreens() {
             setReviewResult({ moduleId: attempt.review.moduleId, ...result });
         else if (isReviewQ)
             setReview2Result({ moduleId: attempt.review2.moduleId, ...result });
-        else
-            setCoreResults((r) => [...r, result]);
+        else {
+            const nextResults = [...coreResults, result];
+            setCoreResults(nextResults);
+            const again = reaskSlot(attempt, nextResults, qIndex);
+            if (again !== attempt)
+                setAttempt(again);
+        }
         setWasCorrect(correct);
         setChecked(true);
         setWrongWay(false);

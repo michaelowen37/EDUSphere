@@ -50,6 +50,31 @@ For pre-reader courses, a student retries a wrong answer until right, and `corre
 records whether they were right first time, so retrying does not inflate a pass. (Until
 pass MZ this section said a round "counts as mastered", from before Mastery v2.)
 
+Every kind held (pass OL, Mikey's answer to Q157, "Q157 - B"; tried on one lesson first,
+Which holds more?, the one module marked `kindsHeld`). A pre-K round asks one question of
+each of a lesson's five kinds, so under four right of five a child wrong on one whole kind
+every time passed every round. In a `kindsHeld` lesson a round passes only when it has
+enough right answers and every kind it asked was answered right at least once
+(`kindMissedWhole`, read from the round's own results). A kind missed in the round's first
+four places is asked again, a different question of the same kind, in the last place
+(`reaskSlot`, from the spare questions `buildAttempt` makes), so the round stays five
+questions. The kinds missed in the lesson's last round are asked first in the next
+(`kindsMissedLast`). Read on 300 seeds by the rules test: a child who knows the lesson
+passes every round; a child wrong on one whole kind passes none, where four right of five
+passed every one; a child who slips once passes when the slip is in the first four places
+and does not when it is the last question, since a kind asked once and missed cannot be
+told from a kind not known. That last-place cost is the trial's price, and what the trial
+is meant to show before every pre-K lesson takes the rule. By pass OL's Fable read (3,000
+rounds each), a child who knows the lesson and slips 5, 10 or 20 percent of the time passes
+93.6, 85.6 or 66.3 percent of rounds, against 97.6, 92.1 or 74.4 by four of five alone. A
+child wrong on one kind who also slips elsewhere can still pass a first round now and then,
+when the re-ask takes the place that kind would have had (5.0 to 7.1 percent of first rounds
+by the same read, against 23.9 to 65.3 by four of five alone); the next round asks the
+missed kinds first and then the kinds the last round never asked (`kindsMissedLast`). The
+rule holds rounds from December 17, 2026 (`KINDS_HELD_FROM`): a round finished before it
+keeps the pass it earned. The educator's story says why a round at the mark was not a pass,
+and the report's definition of a pass names the trial lesson.
+
 ## What is open
 
 A module is open when every gating prerequisite is passed once or moved past

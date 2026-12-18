@@ -6932,8 +6932,8 @@ function PREK3_MODULES() { return [
         // The when kind, both ways.
         { say: 'Which one do we see when the sky is dark? The stars! Which one do we see in the day? The sun, shining bright.', show: { kind: 'pair', a: { kind: 'sky', show: 'stars' }, b: { kind: 'sky', show: 'sun' } } },
         // The yes or no kind: a thing, a sky, and what we see at night and in the day.
-        { say: 'Is this the moon? No, it is a cloud, floating high in the sky! Is this a cloud? Yes!', show: { kind: 'sky', show: 'cloud' } },
-        { say: 'Is this the night sky? Yes! The sky is dark, and we see the stars and the moon.', show: { kind: 'sky', show: 'night-full' } },
+        { say: 'Does this picture show the moon? No, it shows a cloud, floating high in the sky! Does this picture show a cloud? Yes!', show: { kind: 'sky', show: 'cloud' } },
+        { say: 'Is this the nighttime sky? Yes! The sky is dark, and we see the stars and the moon.', show: { kind: 'sky', show: 'night-full' } },
         { say: 'Do we see the sun shining at night? No! Do we see the sun shining in the day? Yes! The sun shines in the day, and its light makes the sky bright.', show: { kind: 'sky', show: 'sun' } },
         { say: 'Do we see the other stars in the day? No, the sun\'s bright light hides them. Do we see the other stars at night? Yes!', show: { kind: 'sky', show: 'stars' } },
         // The told kind: a sky heard, with the picture it tells.
@@ -11230,7 +11230,7 @@ function PREK_MODULES() { return [
         // The moon kind: a moon heard, with the picture it tells.
         { say: 'Listen. Tonight the moon looks like half a circle. Which picture shows the moon tonight? It is the half moon, the same moon, looking like half a circle tonight!', show: { kind: 'sky', show: 'row.moon-full.moon-half.moon-thin' } },
         // The yes or no kind: a thing, and the sun and the moon.
-        { say: 'Is this the moon? Yes! It is a thin curve, but it is still the moon. Is this the sun? No!', show: { kind: 'sky', show: 'moon-thin' } },
+        { say: 'Does this picture show the moon? Yes! It is a thin curve, but it is still the moon. Does this picture show the sun? No!', show: { kind: 'sky', show: 'moon-thin' } },
         { say: 'Is the sun a star? Yes, the sun is a star, the one closest to us, so it looks big and bright! Is the moon a star? No, the moon shines with light from the sun.', show: { kind: 'pair', a: { kind: 'sky', show: 'sun' }, b: { kind: 'sky', show: 'moon-full' } } },
         { say: 'Now you try, with your grown-up. Look up at the sky in the day and at night, but never right at the sun!', show: null },
         { say: 'The sun gives us daylight, and clouds can bring rain. At night, we see the stars and often the moon, the same moon in a different shape.', show: { kind: 'pair', a: { kind: 'sky', show: 'day' }, b: { kind: 'sky', show: 'night-thin' } } },
@@ -43929,7 +43929,7 @@ export const om6Of = (c) => { const m = /^sky:([a-z.-]+)$/.exec(String(c)); retu
 // brings rain) and the stars (each one's middle and size). A thing alone sits in a box 100 wide; a row is its things' boxes side by side;
 // a sky is 200 by 130. Every star of a night sky stands clear of the moon's whole round, lit or dark, by at least 8 more.
 const OM6_STARS = [[18, 22, 5], [46, 64, 4], [74, 20, 6], [30, 104, 5], [96, 46, 4], [118, 98, 6], [184, 20, 5], [178, 100, 4], [62, 112, 3.5], [104, 116, 4.5], [192, 66, 3.5], [10, 72, 3.5]];
-const OM6_MOON_AT = [150, 50, 22];
+const OM6_MOON_AT = [150, 52, 27];
 const om6Thing = (t, x0) => { const at = (dx, dy) => [x0 + dx, dy];
   if (t === 'sun') return [{ what: 'sun', at: at(50, 50), r: 24 }];
   if (/^moon-/.test(t)) return [{ what: 'moon', at: at(50, 50), r: 34, shape: t.slice(5), lit: 'right', pale: false }];
@@ -43942,7 +43942,7 @@ export const om6Scene = (token) => { const s = om6Read(token); if (!s) return nu
   const pieces = [{ what: 'backdrop', time: s.time }];
   if (s.time === 'day') { pieces.push({ what: 'sun', at: [40, 40], r: 18 }, { what: 'cloud', at: [104, 86], k: 0.8, rain: false });
     // The moon in a day sky: a half moon, pale, its lit half toward the sun, on the sun's side of it (the left).
-    if (s.moon) pieces.push({ what: 'moon', at: [164, 40], r: 15, shape: 'half', lit: 'left', pale: true }); }
+    if (s.moon) pieces.push({ what: 'moon', at: [162, 42], r: 19, shape: 'half', lit: 'left', pale: true }); }
   else { const [mx, my, mr] = OM6_MOON_AT;
     for (const [x, y, r] of OM6_STARS) if (!s.moon || Math.hypot(x - mx, y - my) > mr + r + 8) pieces.push({ what: 'star', at: [x, y], r });
     if (s.moon) pieces.push({ what: 'moon', at: [mx, my], r: mr, shape: s.moon.slice(5), lit: 'right', pale: false }); }
@@ -44008,32 +44008,35 @@ function om6When(rng, age) { const [at, night] = pick(rng, OM6_WHEN); const ans 
   return { type: 'choice', story: null, prompt: age === 3 ? `Which one do we see ${at}?` : `Which of these do we see ${at}?`, choices: shuffle(rng, [a, w]), answer: a, aboutWords: [`om6 when ${at}`],
     explain: OM6_WHEN_SAY[ans], visual: null, explainVisual: null,
     whyNot: { [w]: wrong === 'sun' ? { name: 'The sun', why: 'shines in the day, and we do not see it at night.' } : { name: 'The stars', why: 'shine at night, and we do not see them in the day.' } }, alsoRight: [] }; }
-// Yes or no (pre-K 3), three kinds a third of the time each. This thing: Is this the sun? the moon? a cloud? Are these stars? under one
+// Yes or no (pre-K 3), three kinds a third of the time each. This thing: Does this picture show the sun? the moon? a cloud? stars? under one
 // thing drawn, the thing named drawn three times in six (the sun's picture never asked about as stars), so a picture or a name alone tells
-// little. This sky: Is this the night sky? Is this the day sky? under a sky drawn, half the time each. What we see: the sun shining at night
-// or in the day, the other stars at night or in the day, a quarter of the time each. Keyed by kind and thing.
-const OM6_THIS_ASK = { sun: 'Is this the sun?', moon: 'Is this the moon?', cloud: 'Is this a cloud?', stars: 'Are these stars?' };
-const OM6_THIS_IS = { sun: 'it is the sun', moon: 'it is the moon', cloud: 'it is a cloud', stars: 'these are stars' };
-const OM6_THIS_NOT = { sun: 'it is not the sun', moon: 'it is not the moon', cloud: 'it is not a cloud', stars: 'these are not stars' };
-const OM6_SEE3 = [['Do we see the sun shining at night?', false, 'the sun shines in the day'], ['Do we see the sun shining in the day?', true, 'the sun shines in the day'],
-  ['Do we see the other stars at night?', true, 'at night, the sky is dark, and we see the other stars'], ['Do we see the other stars in the day?', false, 'the sun\'s bright light hides the other stars in the day']];
+// little. This sky: Is this the nighttime sky? Is this the daytime sky? under a sky drawn, half the time each. What we see: the sun shining at night
+// or in the day, the other stars at night or in the day, a quarter of the time each. Keyed by kind and thing. Each question names a word of four letters or more (picture, show,
+// daytime, nighttime), so a wrong answer's reason can name it back, and each reason stays within eighteen words.
+const OM6_THIS_THING = { sun: 'the sun', moon: 'the moon', cloud: 'a cloud', stars: 'stars' };
+const OM6_THIS_ASK = Object.fromEntries(Object.entries(OM6_THIS_THING).map(([k, t]) => [k, `Does this picture show ${t}?`]));
+const OM6_SEE3 = [['Do we see the sun shining at night?', false, 'the sun shines in the day', 'would mean the sun is shining at night, but the sun shines in the day.'],
+  ['Do we see the sun shining in the day?', true, 'the sun shines in the day', 'would mean the sun is not shining in the day, but the sun gives us daylight.'],
+  ['Do we see the other stars at night?', true, 'at night, the sky is dark, and we see the other stars', 'would mean the stars are hidden at night, but at night, we see the stars.'],
+  ['Do we see the other stars in the day?', false, 'the sun\'s bright light hides the other stars in the day', 'would mean we see the stars in the day, but the sun\'s bright light hides them.']];
 const OM6_YN3 = [
   ...['sun', 'moon', 'cloud', 'stars'].flatMap((a) => ['sun', 'moon', 'cloud', 'stars'].filter((b) => !(a === 'stars' && b === 'sun')).map((b) => ({ kind: 'this', named: a, drawn: b, yes: a === b, w: a === b ? 3 : 1 }))),
   ...['night', 'day'].flatMap((a) => ['night', 'day'].map((b) => ({ kind: 'sky', named: a, drawn: b, yes: a === b, w: 5.75 }))),
-  ...OM6_SEE3.map(([prompt, yes, rule]) => ({ kind: 'see', prompt, yes, rule, w: 5.75 }))];
-function om6ThisRow(rng, r, age) { const answer = r.yes ? 'Yes' : 'No'; const wrong = r.yes ? 'No' : 'Yes'; const pic = om6Tile(rng, r.drawn, age).slice(4); const said = OM6_THIS_IS[r.drawn];
+  ...OM6_SEE3.map(([prompt, yes, rule, why]) => ({ kind: 'see', prompt, yes, rule, why, w: 5.75 }))];
+function om6ThisRow(rng, r, age) { const answer = r.yes ? 'Yes' : 'No'; const wrong = r.yes ? 'No' : 'Yes'; const pic = om6Tile(rng, r.drawn, age).slice(4); const named = OM6_THIS_THING[r.named]; const drawn = OM6_THIS_THING[r.drawn];
   return { type: 'choice', story: null, prompt: OM6_THIS_ASK[r.named], choices: yesNo(rng), answer, aboutWords: [`om6 yesno this ${r.drawn}`],
-    explain: r.yes ? `Yes. ${om6Cap(said)}.` : `No. ${om6Cap(said)}.`, visual: { kind: 'sky', show: pic }, explainVisual: null,
-    whyNot: { [wrong]: { name: wrong, why: r.yes ? `would mean ${OM6_THIS_NOT[r.named]}, but ${said}.` : `would mean ${OM6_THIS_IS[r.named]}, but ${said}.` } }, alsoRight: [] }; }
+    explain: `${answer}. This picture shows ${drawn}.`, visual: { kind: 'sky', show: pic }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why: r.yes ? `would mean the picture does not show ${named}, but it shows ${named}.` : `would mean the picture shows ${named}, but it shows ${drawn}.` } }, alsoRight: [] }; }
 function om6YesNo3(rng) { const r = om6Weighed(rng, OM6_YN3); const answer = r.yes ? 'Yes' : 'No'; const wrong = r.yes ? 'No' : 'Yes';
   if (r.kind === 'this') return om6ThisRow(rng, r, 3);
-  if (r.kind === 'sky') { const pic = r.drawn === 'night' ? pick(rng, OM6_NIGHTS[3]) : pick(rng, ['day', 'day', 'day-moon']); const is = r.drawn === 'night' ? 'the sky is dark, so it is the night sky' : 'the sky is bright, and the sun shines, so it is the day sky';
-    return { type: 'choice', story: null, prompt: `Is this the ${r.named} sky?`, choices: yesNo(rng), answer, aboutWords: [`om6 yesno sky ${r.drawn}`],
+  if (r.kind === 'sky') { const pic = r.drawn === 'night' ? pick(rng, OM6_NIGHTS[3]) : pick(rng, ['day', 'day', 'day-moon']); const is = r.drawn === 'night' ? 'the sky is dark, so it is the nighttime sky' : 'the sky is bright, and the sun shines, so it is the daytime sky';
+    const how = r.drawn === 'night' ? 'the sky is dark' : 'the sky is bright';
+    return { type: 'choice', story: null, prompt: `Is this the ${r.named}time sky?`, choices: yesNo(rng), answer, aboutWords: [`om6 yesno sky ${r.drawn}`],
       explain: `${answer}. ${om6Cap(is)}.`, visual: { kind: 'sky', show: pic }, explainVisual: null,
-      whyNot: { [wrong]: { name: wrong, why: r.yes ? `would mean it is not the ${r.named} sky, but ${is}.` : `would mean it is the ${r.named} sky, but ${is}.` } }, alsoRight: [] }; }
+      whyNot: { [wrong]: { name: wrong, why: r.yes ? `would mean it is not the ${r.named}time sky, but ${how}.` : `would mean it is the ${r.named}time sky, but ${how}.` } }, alsoRight: [] }; }
   return { type: 'choice', story: null, prompt: r.prompt, choices: yesNo(rng), answer, aboutWords: [`om6 yesno see ${/sun/.test(r.prompt) ? 'sun' : 'stars'}`],
     explain: `${answer}. ${om6Cap(r.rule)}.`, visual: null, explainVisual: null,
-    whyNot: { [wrong]: { name: wrong, why: `would mean we ${r.yes ? 'do not see' : 'see'} ${/sun/.test(r.prompt) ? 'the sun shining' : 'the other stars'} then, but ${r.rule}.` } }, alsoRight: [] }; }
+    whyNot: { [wrong]: { name: wrong, why: r.why } }, alsoRight: [] }; }
 // Listen. The sky is dark (or bright), and Uma sees ... Which picture shows what Uma sees? Three skies of four sorts (the day sky, the day
 // sky with the moon, the night sky with only stars, the night sky with the moon and the stars), the one heard and two others, so the moon
 // told, or no moon told, and the dark or the bright told, each pick the one sky. Keyed by the sky heard.
@@ -44079,7 +44082,7 @@ function om6Moon(rng) { const want = pick(rng, OM6_MOONS[4]); const tiles = OM6_
   return { type: 'choice', story: OM6_TONIGHT[want], prompt: 'Which picture shows the moon tonight?', choices: shuffle(rng, tiles), answer: `sky:${want}`, aboutWords: [`om6 moon ${want}`],
     explain: `${OM6_TONIGHT_NAME[want]}. Tonight the moon looks ${om6Looks(want)}.`, visual: null, explainVisual: null,
     whyNot: Object.fromEntries(OM6_MOONS[4].filter((t) => t !== want).map((t) => [`sky:${t}`, { name: OM6_TONIGHT_NAME[t], why: `is the moon when it looks ${om6Looks(t)}.` }])), alsoRight: [] }; }
-// Yes or no (pre-K 4), two kinds. This thing (three times in four): Is this the sun? the moon? a cloud? Are these stars? under one thing
+// Yes or no (pre-K 4), two kinds. This thing (three times in four): Does this picture show the sun? the moon? a cloud? stars? under one thing
 // drawn, the moon in any of its three shapes, as pre-K 3's. What it is (once in four): Is the sun a star? (Yes) Is the moon a star? (No)
 // Is the moon a big ball of rock? (Yes) Is the sun a big ball of rock? (No), a quarter of that time each, so the sun and the moon are each
 // Yes as often as No. Keyed by kind and thing.
@@ -44090,9 +44093,11 @@ function om6YesNo4(rng) { const r = om6Weighed(rng, OM6_YN4); const answer = r.y
   if (r.kind === 'this') return om6ThisRow(rng, r, 4);
   const rule = r.is === 'sun' ? 'the sun is a star, the star closest to us' : r.kind === 'star' ? 'the moon is not a star, and it shines with light from the sun' : 'the moon is a big ball of rock';
   const what = r.kind === 'star' ? 'a star' : 'a big ball of rock';
+  // A wrong answer's reason, short enough to say in one breath (eighteen words at most): what it would mean, then what is so.
+  const so = r.is === 'sun' ? (r.kind === 'star' ? 'the sun is the star closest to us' : 'the sun is a star') : r.kind === 'star' ? 'the moon is a big ball of rock' : 'the moon is made of rock';
   return { type: 'choice', story: null, prompt: `Is the ${r.is} ${what}?`, choices: yesNo(rng), answer, aboutWords: [`om6 yesno ${r.kind} ${r.is}`],
     explain: `${answer}. ${om6Cap(rule)}.`, visual: null, explainVisual: null,
-    whyNot: { [wrong]: { name: wrong, why: `would mean the ${r.is} is ${r.yes ? 'not ' : ''}${what}, but ${rule}.` } }, alsoRight: [] }; }
+    whyNot: { [wrong]: { name: wrong, why: `would mean the ${r.is} is ${r.yes ? 'not ' : ''}${what}, but ${so}.` } }, alsoRight: [] }; }
 Object.assign(GENERATORS, {
   'p3-sky-which': (rng) => om6Which(rng, 3), 'p3-sky-night': (rng) => om6Night(rng, 3), 'p3-sky-when': (rng) => om6When(rng, 3), 'p3-sky-yesno': (rng) => om6YesNo3(rng), 'p3-sky-told': (rng) => om6Told(rng),
   'p4-sky-which': (rng) => om6Which(rng, 4), 'p4-sky-fact': (rng) => om6Fact(rng), 'p4-sky-when': (rng) => om6When(rng, 4), 'p4-sky-moon': (rng) => om6Moon(rng), 'p4-sky-yesno': (rng) => om6YesNo4(rng),

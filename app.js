@@ -21231,7 +21231,7 @@ function dotsTooClose(points, gap = DOT_GAP) {
         }
     return bad;
 }
-const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];
+const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];
 function experimentsForModule(moduleId) { return Object.values(EXPERIMENTS).flat().filter((e) => e.moduleId === moduleId); }
 function playSecondsFor(topGrade) { const at = GRADES.indexOf(topGrade); return at <= GRADES.indexOf('2') ? 180 : at <= GRADES.indexOf('5') ? 150 : at <= GRADES.indexOf('8') ? 120 : 90; }
 function restMinutesFor(topGrade) { const at = GRADES.indexOf(topGrade); return at <= GRADES.indexOf('2') ? 15 : at <= GRADES.indexOf('5') ? 30 : at <= GRADES.indexOf('8') ? 45 : 60; }
@@ -23051,6 +23051,49 @@ function PREK3_MODULES() {
             generators: ['p3-shade-which', 'p3-shade-whose', 'p3-shade-light', 'p3-shade-yesno', 'p3-shade-told'],
         },
         {
+            id: 'look-up-at-the-sky',
+            skill: 'Sky',
+            order: 44,
+            requiresWhy: 'Look up at the sky is the first lesson about the sky, and it says every thing and every word its questions use in its own lines, so it needs no lesson first.',
+            title: 'Look up at the sky',
+            tagline: 'The sun, the moon, the clouds and the stars',
+            lesson: {
+                paragraphs: ['In the day, the sun shines, and the sky is bright. We often see clouds too. The sun gives us light, and it keeps us warm.',
+                    'Clouds float high in the sky. The wind moves them, and they change shape as they go.',
+                    'At night, the sky is dark. We see the stars, and we often see the moon. Sometimes the moon looks round, and sometimes it looks like a thin curve. Sometimes, if we look up in the day, we see the moon in the bright sky too.',
+                    'The sun is a star too, the star closest to us. In the day, its bright light hides the other stars, but they are still up there.',
+                    'Look up at the sky with a grown-up. Never look right at the sun, not even with sunglasses on, because it can hurt your eyes.'],
+                keyIdea: 'In the day, we see the sun and often clouds. At night, we see the stars and often the moon.',
+                example: { kind: 'sky', show: 'night-full', caption: 'At night, the sky is dark, and we see the stars and the moon.' },
+                pictures: [{ serial: 'P260', alt: 'A small girl with black hair in bantu knots and deep brown skin in a lemon-yellow jacket, lying on her back on a picnic blanket on the grass and pointing up at a big white cloud in a bright blue sky, her grandpa lying right beside her, a man with a bald head and a neat white beard and light olive skin in a brick-red sweater, both smiling', step: 0 }],
+                script: [
+                    { say: 'Uma looks up at the sky with her grandpa. Up in the sky, we can see the sun, the moon, the clouds and the stars!', show: { kind: 'sky', show: 'row.sun.moon-full.cloud.stars' } },
+                    { say: 'This is the sun. The sun shines in the day. It gives us light, and it keeps us warm.', show: { kind: 'sky', show: 'sun' } },
+                    { say: 'Never look right at the sun, not even with sunglasses on, because it can hurt your eyes.', show: { kind: 'sky', show: 'sun' } },
+                    { say: 'This is a cloud. Clouds float high in the sky. The wind moves them, and they change shape as they go.', show: { kind: 'sky', show: 'cloud' } },
+                    { say: 'In the day, the sun shines, and the sky is bright. We often see clouds too.', show: { kind: 'sky', show: 'day' } },
+                    { say: 'This is the moon. We often see the moon at night. Sometimes it looks round, and sometimes it looks like a thin curve. It is the same moon!', show: { kind: 'pair', a: { kind: 'sky', show: 'moon-full' }, b: { kind: 'sky', show: 'moon-thin' } } },
+                    { say: 'These are stars. Stars look like tiny dots of light, because they are far, far away.', show: { kind: 'sky', show: 'stars' } },
+                    { say: 'At night, the sky is dark. We see the stars, and we often see the moon.', show: { kind: 'sky', show: 'night-full' } },
+                    { say: 'The sun is a star too, the star closest to us! In the day, its bright light hides the other stars. They are still up there.', show: { kind: 'sky', show: 'sun' } },
+                    { say: 'Sometimes we see the moon in the day sky too, with the sun and a cloud.', show: { kind: 'sky', show: 'day-moon' } },
+                    { say: 'Which one is the moon? The moon, round and bright, up in the sky! Which one is the sun? The sun, the one with rays all around it, shining bright. And which one is a cloud? It is the cloud, floating high in the sky, where the wind moves it along.', show: { kind: 'sky', show: 'row.sun.moon-full.cloud' } },
+                    { say: 'Which one shows the stars? Not the moon, and not the cloud. The stars, tiny dots of light, because they are far, far away!', show: { kind: 'sky', show: 'row.moon-thin.cloud.stars' } },
+                    { say: 'Which picture shows the night sky? The dark sky, with the moon and the stars! Which picture shows the day sky? It is the bright sky, where the sun shines, and a cloud floats by.', show: { kind: 'pair', a: { kind: 'sky', show: 'day' }, b: { kind: 'sky', show: 'night-thin' } } },
+                    { say: 'Which one do we see when the sky is dark? The stars! Which one do we see in the day? The sun, shining bright.', show: { kind: 'pair', a: { kind: 'sky', show: 'stars' }, b: { kind: 'sky', show: 'sun' } } },
+                    { say: 'Does this picture show the moon? No, it shows a cloud, floating high in the sky! Does this picture show a cloud? Yes!', show: { kind: 'sky', show: 'cloud' } },
+                    { say: 'Is this the nighttime sky? Yes! The sky is dark, and we see the stars and the moon.', show: { kind: 'sky', show: 'night-full' } },
+                    { say: 'Do we see the sun shining at night? No! Do we see the sun shining in the day? Yes! The sun shines in the day, and its light makes the sky bright.', show: { kind: 'sky', show: 'sun' } },
+                    { say: 'Do we see the other stars in the day? No, the sun\'s bright light hides them. Do we see the other stars at night? Yes!', show: { kind: 'sky', show: 'stars' } },
+                    { say: 'Listen. The sky is dark, and Uma sees the moon and the stars. Which picture shows what Uma sees? The dark sky, with the moon and the stars!', show: { kind: 'pair', a: { kind: 'sky', show: 'night-full' }, b: { kind: 'sky', show: 'night' } } },
+                    { say: 'Now you try, with your grown-up. Go outside and look up at the sky, but never right at the sun!', show: null },
+                    { say: 'In the day, we see the sun and often clouds. At night, we see the stars and often the moon.', show: { kind: 'pair', a: { kind: 'sky', show: 'day' }, b: { kind: 'sky', show: 'night-full' } } },
+                ],
+            },
+            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.2 (explores common objects in the sky such as Sun, Moon, clouds, and stars.), in part, since the lesson teaches the sun, the moon, the clouds and the stars by their looks and by when we see them, that in the day the sun shines, the sky is bright and we often see clouds, that the sun gives us light and keeps us warm, that clouds float high in the sky and the wind moves them, so they change shape, that at night the sky is dark and we see the stars and often the moon, which can look round or like a thin curve and is the same moon, and sometimes in the day sky too, and that the sun is a star, the star closest to us, whose bright light hides the other stars in the day, and asks the child which one is the sun, the moon or a cloud and which one shows the stars, which picture shows the night sky or the day sky, which one we see at night or in the day, yes or no about a thing, a sky and what we see, and which picture shows a sky heard, with a turn of the child\'s own to look up at the sky outside with a grown-up, never right at the sun, while the child\'s own exploring of the real sky is the child\'s own, which the app cannot see (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes the sun, the moon, the clouds and the stars, and the day sky and the night sky, by sight, while the other senses, the descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
+            generators: ['p3-sky-which', 'p3-sky-night', 'p3-sky-when', 'p3-sky-yesno', 'p3-sky-told'],
+        },
+        {
             id: 'count-to-ten',
             skill: 'Counting',
             order: 31,
@@ -23291,7 +23334,7 @@ function PREK3_READING_MODULES() {
                     { say: 'When you practice, listen to the word, then find its picture and tap it.', show: { kind: 'row', items: [{ kind: 'icon', name: 'cup' }, { kind: 'icon', name: 'bird' }, { kind: 'icon', name: 'flower' }] } },
                 ],
             },
-            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) II.A.1 (shows understanding of spoken communication by responding to adults and peers using verbal and nonverbal behaviors), in part, since the child shows understanding of a spoken word by responding without words, tapping its picture, while responding to peers, and responding in words, are the child\'s own, with the people around them (EARMARKS E12), II.D.1 (understands (receptive) and uses (expressive) words to label and describe common objects, people, places, actions, and events), in part, its receptive half for words for things, places and actions, while using them, its expressive half, is the child\'s own talk (EARMARKS E12), and VI.D.2 (explores common objects in the sky such as Sun, Moon, clouds, and stars), since the lesson teaches that the sun, the moon and the clouds are up in the sky, the sun shining in the day and the moon seen most often at night, and Head Start ELOF Goals P-LC 1 (attends to communication and language from others), whose 36 to 48 month progression reads "Shows acknowledgment of comments or questions and is able to attend to conversations, either spoken or signed.", in part, since the lesson teaches acknowledging a question by tapping its answer, while attending to conversations needs a partner to talk with, which the app cannot be (EARMARKS E12), and P-LC 6 (understands and uses a wide variety of words for a variety of purposes), whose 36 to 48 month progression reads "Shows a rapid increase in acquisition of new vocabulary words that describe actions, emotions, things, or ideas that are meaningful within the everyday environment. Uses new vocabulary words to describe relations among things or ideas. Shows repetition of new words offered by adults.", in part, since the lesson teaches new words for things and actions and offers ten of them for the child to say after the voice, sun, moon, fish, tree, flower, cup, cloud, rain, bird and pizza, each in silly voices, while using them to describe relations, and saying them, are the child\'s own talk (EARMARKS E12).'],
+            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) II.A.1 (shows understanding of spoken communication by responding to adults and peers using verbal and nonverbal behaviors), in part, since the child shows understanding of a spoken word by responding without words, tapping its picture, while responding to peers, and responding in words, are the child\'s own, with the people around them (EARMARKS E12), II.D.1 (understands (receptive) and uses (expressive) words to label and describe common objects, people, places, actions, and events), in part, its receptive half for words for things, places and actions, while using them, its expressive half, is the child\'s own talk (EARMARKS E12), and VI.D.2 (explores common objects in the sky such as Sun, Moon, clouds, and stars), in part, since the lesson teaches that the sun, the moon and the clouds are up in the sky, the sun shining in the day and the moon seen most often at night, while the stars are taught in Look up at the sky and exploring the real sky is the child\'s own (EARMARKS E12), and Head Start ELOF Goals P-LC 1 (attends to communication and language from others), whose 36 to 48 month progression reads "Shows acknowledgment of comments or questions and is able to attend to conversations, either spoken or signed.", in part, since the lesson teaches acknowledging a question by tapping its answer, while attending to conversations needs a partner to talk with, which the app cannot be (EARMARKS E12), and P-LC 6 (understands and uses a wide variety of words for a variety of purposes), whose 36 to 48 month progression reads "Shows a rapid increase in acquisition of new vocabulary words that describe actions, emotions, things, or ideas that are meaningful within the everyday environment. Uses new vocabulary words to describe relations among things or ideas. Shows repetition of new words offered by adults.", in part, since the lesson teaches new words for things and actions and offers ten of them for the child to say after the voice, sun, moon, fish, tree, flower, cup, cloud, rain, bird and pizza, each in silly voices, while using them to describe relations, and saying them, are the child\'s own talk (EARMARKS E12).'],
             generators: ['p3-tap-picture', 'p3-tap-by-clue', 'p3-tap-picture', 'p3-up-or-down', 'p3-tap-by-clue'],
         },
         {
@@ -26173,6 +26216,49 @@ function PREK_MODULES() {
             },
             sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.B.3 (describes how the position of a light source or object affects shadows.), in part, since the lesson teaches that a shadow falls on the side away from the light, so a lamp moved to the other side of a toy moves its shadow to the other side, that a toy moved close to a flashlight shining at a wall makes a bigger shadow on the wall and moved far from it a smaller one, and that the sun low in the sky makes long shadows and high in the sky short ones, and asks the child which picture shows a toy\'s shadow when a lamp goes on, which shows the shadow after the lamp moves or stays where it is, which shows a toy\'s shadow on the wall after it moves close, far or not at all, which shows a tree\'s or a teddy bear\'s shadow under a low or a high sun, and yes or no about each, with a turn of the child\'s own to shine a flashlight at a toy with a grown-up, never in anyone\'s eyes, move the light and watch where the shadow falls, while the child\'s own describing, which is the child\'s own talk, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes how a shadow changes as a light or a thing moves, by sight, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
             generators: ['p4-shade-side', 'p4-shade-move', 'p4-shade-size', 'p4-shade-sun', 'p4-shade-yesno'],
+        },
+        {
+            id: 'sun-moon-clouds-stars',
+            skill: 'Sky',
+            order: 49,
+            requiresWhy: 'Sun, moon, clouds and stars says what the sun, the moon, the clouds and the stars are, and every word its questions use, in its own lines, so it needs no lesson first.',
+            title: 'Sun, moon, clouds and stars',
+            tagline: 'The same moon, a star close by and clouds of water',
+            lesson: {
+                paragraphs: ['The sun is a star, the star closest to us. It looks so big and bright because it is so close, and it gives us daylight and keeps us warm.',
+                    'The other stars are far, far away, so they look like tiny dots of light. In the day, the sun\'s bright light hides them. At night, when the sky is dark, we see them.',
+                    'Clouds are made of tiny drops of water. When the drops join and get big and heavy, they fall as rain, so clouds can bring rain.',
+                    'The moon is a big ball of rock. It is not a star, and it does not make its own light. The moon shines with light from the sun. From night to night it looks a little different, round, half a circle or a thin curve, but it is always the same moon. We often see it at night, and sometimes in the day too.',
+                    'Look up at the sky with a grown-up, in the day and at night. Never look right at the sun, not even with sunglasses on, because it can hurt your eyes.'],
+                keyIdea: 'The sun is the star closest to us, and it gives us daylight. Clouds are made of tiny drops of water, and the moon looks different from night to night but is always the same moon.',
+                example: { kind: 'sky', show: 'row.moon-full.moon-half.moon-thin', caption: 'Round, half a circle and a thin curve: the same moon on different nights.' },
+                pictures: [{ serial: 'P261', alt: 'A small boy with black hair in a rounded high-top and dark brown skin in a cozy forest-green jacket, standing in his backyard at night and pointing up at a thin curve of the moon in a dark sky full of stars, his mom standing right beside him with her arm around him, a woman with dark brown hair in a short pixie cut and medium tan skin in a plum coat, both smiling', step: 0 }],
+                script: [
+                    { say: 'Idris looks up at the sky with his mom. The sun, the moon, the clouds and the stars are all up in the sky!', show: { kind: 'sky', show: 'row.sun.moon-half.cloud.stars' } },
+                    { say: 'This is the sun. The sun is a star, the star closest to us. It looks so big and bright because it is so close.', show: { kind: 'sky', show: 'sun' } },
+                    { say: 'The sun gives us daylight, and it keeps us warm. Never look right at the sun, not even with sunglasses on, because it can hurt your eyes.', show: { kind: 'sky', show: 'sun' } },
+                    { say: 'These are other stars. They are far, far away, so they look like tiny dots of light.', show: { kind: 'sky', show: 'stars' } },
+                    { say: 'In the day, the sun\'s bright light hides the other stars. At night, when the sky is dark, we see the stars.', show: { kind: 'pair', a: { kind: 'sky', show: 'sun' }, b: { kind: 'sky', show: 'night' } } },
+                    { say: 'This is a cloud. Clouds are made of tiny drops of water, high in the sky, and the wind moves them.', show: { kind: 'sky', show: 'cloud' } },
+                    { say: 'When a cloud\'s tiny drops join and get big and heavy, they fall as rain. Clouds can bring rain!', show: { kind: 'sky', show: 'rain' } },
+                    { say: 'This is the moon, a big ball of rock. The moon is not a star. It does not make its own light, and it shines with light from the sun.', show: { kind: 'sky', show: 'moon-full' } },
+                    { say: 'The moon looks a little different from night to night. Sometimes it is round, sometimes it is half a circle, and sometimes it is a thin curve. It is always the same moon!', show: { kind: 'sky', show: 'row.moon-full.moon-half.moon-thin' } },
+                    { say: 'We often see the moon at night, and sometimes in the day sky too, with the sun and a cloud.', show: { kind: 'sky', show: 'day-moon' } },
+                    { say: 'Which one is a cloud? The cloud, made of tiny drops of water! Which one is the moon? The moon, a thin curve tonight, but still the same moon. Which one is the sun? It is the sun, the star closest to us, so big and bright.', show: { kind: 'sky', show: 'row.sun.moon-thin.cloud' } },
+                    { say: 'Which one shows the stars? Not the moon, and not the cloud. The stars, tiny dots of light, because they are far, far away!', show: { kind: 'sky', show: 'row.moon-half.cloud.stars' } },
+                    { say: 'Which one gives us daylight? The sun! Which one is the star closest to us? The sun again. Which one shows stars far, far away? The stars, not the moon.', show: { kind: 'sky', show: 'row.sun.moon-full.stars' } },
+                    { say: 'Which one is made of tiny drops of water? The cloud, not the moon! Which one can bring rain? The cloud again, when its drops get big and heavy. And which one is a big ball of rock? The moon!', show: { kind: 'sky', show: 'row.moon-full.cloud' } },
+                    { say: 'Which one looks different from night to night? The moon, not the sun. We do not see the sun at night, only in the day.', show: { kind: 'pair', a: { kind: 'sky', show: 'sun' }, b: { kind: 'sky', show: 'moon-thin' } } },
+                    { say: 'Which of these do we see when the sky is dark? The stars! Which of these do we see in the day? The sun, shining bright.', show: { kind: 'pair', a: { kind: 'sky', show: 'stars' }, b: { kind: 'sky', show: 'sun' } } },
+                    { say: 'Listen. Tonight the moon looks like half a circle. Which picture shows the moon tonight? It is the half moon, the same moon, looking like half a circle tonight!', show: { kind: 'sky', show: 'row.moon-full.moon-half.moon-thin' } },
+                    { say: 'Does this picture show the moon? Yes! It is a thin curve, but it is still the moon. Does this picture show the sun? No!', show: { kind: 'sky', show: 'moon-thin' } },
+                    { say: 'Is the sun a star? Yes, the sun is a star, the one closest to us, so it looks big and bright! Is the moon a star? No, the moon shines with light from the sun.', show: { kind: 'pair', a: { kind: 'sky', show: 'sun' }, b: { kind: 'sky', show: 'moon-full' } } },
+                    { say: 'Now you try, with your grown-up. Look up at the sky in the day and at night, but never right at the sun!', show: null },
+                    { say: 'The sun gives us daylight, and clouds can bring rain. At night, we see the stars and often the moon, the same moon in a different shape.', show: { kind: 'pair', a: { kind: 'sky', show: 'day' }, b: { kind: 'sky', show: 'night-thin' } } },
+                ],
+            },
+            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.2 (identifies common objects in the sky such as Sun, Moon, clouds, and stars.), since the lesson teaches the child to identify the sun, the moon, the clouds and the stars by their looks, by when we see them and by what each is and does, that the sun is a star, the star closest to us, which is why it looks so big and bright, and gives us daylight and keeps us warm, that the other stars are far, far away, so they look like tiny dots of light, hidden in the day by the sun\'s bright light and seen at night, that clouds are made of tiny drops of water and can bring rain, and that the moon, a big ball of rock, is not a star and shines with light from the sun, looks a little different from night to night, round, half a circle or a thin curve, and is always the same moon, seen often at night and sometimes in the day, and asks the child which one is the sun, the moon or a cloud and which one shows the stars, which one gives us daylight, is the star closest to us, is made of tiny drops of water, can bring rain, looks different from night to night or shows stars far, far away, which of these we see at night or in the day, which picture shows the moon heard tonight, and yes or no about a thing and about the sun and the moon being stars, each identified by a tap, with a turn of the child\'s own to look up at the real sky with a grown-up, in the day and at night, never right at the sun (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes the sun, the moon in its shapes, the clouds and the stars, and the day sky and the night sky, by sight, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
+            generators: ['p4-sky-which', 'p4-sky-fact', 'p4-sky-when', 'p4-sky-moon', 'p4-sky-yesno'],
         },
         {
             id: 'count-to-thirty',
@@ -57365,6 +57451,248 @@ Object.assign(GENERATORS, {
     'p3-shade-which': (rng) => om5Which(rng), 'p3-shade-whose': (rng) => om5Whose(rng), 'p3-shade-light': (rng) => om5Light(rng), 'p3-shade-yesno': (rng) => om5YesNo3(rng), 'p3-shade-told': (rng) => om5Told(rng),
     'p4-shade-side': (rng) => om5Side(rng), 'p4-shade-move': (rng) => om5Move(rng), 'p4-shade-size': (rng) => om5Size(rng), 'p4-shade-sun': (rng) => om5Sun(rng), 'p4-shade-yesno': (rng) => om5YesNo4(rng),
 });
+const OM6_THINGS = ['sun', 'moon-full', 'moon-half', 'moon-thin', 'cloud', 'rain', 'stars'];
+const OM6_SKIES = ['day', 'day-moon', 'night', 'night-full', 'night-half', 'night-thin'];
+const om6Is = (t) => (/^moon-/.test(t) ? 'moon' : t === 'rain' ? 'cloud' : t);
+const OM6_SHAPE_WORDS = { 'moon-full': 'round', 'moon-half': 'half a circle', 'moon-thin': 'a thin curve' };
+const om6Has = (a, t) => Array.isArray(a) && a.includes(t);
+const om6Read = (token) => {
+    const s = String(token);
+    if (om6Has(OM6_THINGS, s))
+        return { kind: 'thing', t: s };
+    if (om6Has(OM6_SKIES, s)) {
+        const night = /^night/.test(s);
+        const moon = s === 'day-moon' ? 'moon-half' : /^night-/.test(s) ? `moon-${s.slice(6)}` : null;
+        return { kind: 'sky', time: night ? 'night' : 'day', moon, sun: !night, stars: night, cloud: !night };
+    }
+    const p = s.split('.');
+    if (p[0] === 'row' && p.length >= 3 && p.length <= 5 && p.slice(1).every((t) => om6Has(OM6_THINGS, t)) && new Set(p.slice(1)).size === p.length - 1)
+        return { kind: 'row', ts: p.slice(1) };
+    return null;
+};
+const om6Of = (c) => { const m = /^sky:([a-z.-]+)$/.exec(String(c)); return m && om6Read(m[1]) ? m[1] : null; };
+const OM6_STARS = [[18, 22, 5], [46, 64, 4], [74, 20, 6], [30, 104, 5], [96, 46, 4], [118, 98, 6], [184, 20, 5], [178, 100, 4], [62, 112, 3.5], [104, 116, 4.5], [192, 66, 3.5], [10, 72, 3.5]];
+const OM6_MOON_AT = [150, 52, 27];
+const om6Thing = (t, x0) => {
+    const at = (dx, dy) => [x0 + dx, dy];
+    if (t === 'sun')
+        return [{ what: 'sun', at: at(50, 50), r: 24 }];
+    if (/^moon-/.test(t))
+        return [{ what: 'moon', at: at(50, 50), r: 34, shape: t.slice(5), lit: 'right', pale: false }];
+    if (t === 'cloud')
+        return [{ what: 'cloud', at: at(50, 54), k: 1, rain: false }];
+    if (t === 'rain')
+        return [{ what: 'cloud', at: at(50, 40), k: 0.9, rain: true }];
+    return [[30, 34, 10], [70, 28, 13], [54, 72, 11]].map(([x, y, r]) => ({ what: 'star', at: at(x, y), r }));
+};
+const om6Scene = (token) => {
+    const s = om6Read(token);
+    if (!s)
+        return null;
+    if (s.kind === 'thing')
+        return { w: 100, h: 100, pieces: om6Thing(s.t, 0), token };
+    if (s.kind === 'row')
+        return { w: 100 * s.ts.length, h: 100, pieces: s.ts.flatMap((t, i) => om6Thing(t, 100 * i)), token };
+    const pieces = [{ what: 'backdrop', time: s.time }];
+    if (s.time === 'day') {
+        pieces.push({ what: 'sun', at: [40, 40], r: 18 }, { what: 'cloud', at: [104, 86], k: 0.8, rain: false });
+        if (s.moon)
+            pieces.push({ what: 'moon', at: [162, 42], r: 19, shape: 'half', lit: 'left', pale: true });
+    }
+    else {
+        const [mx, my, mr] = OM6_MOON_AT;
+        for (const [x, y, r] of OM6_STARS)
+            if (!s.moon || Math.hypot(x - mx, y - my) > mr + r + 8)
+                pieces.push({ what: 'star', at: [x, y], r });
+        if (s.moon)
+            pieces.push({ what: 'moon', at: [mx, my], r: mr, shape: s.moon.slice(5), lit: 'right', pale: false });
+    }
+    return { w: 200, h: 130, pieces, token };
+};
+const om6Facts = (token) => {
+    const s = om6Read(token);
+    if (!s)
+        return null;
+    if (s.kind === 'thing')
+        return { kind: 'thing', is: om6Is(s.t), shape: OM6_SHAPE_WORDS[s.t] || null, rain: s.t === 'rain' };
+    if (s.kind === 'row')
+        return { kind: 'row', is: s.ts.map(om6Is) };
+    return { kind: 'sky', time: s.time, sun: s.sun, moon: !!s.moon, stars: s.stars, cloud: s.cloud, shape: s.moon ? OM6_SHAPE_WORDS[s.moon] : null };
+};
+const OM6_SAID = { sun: 'the sun', 'moon-full': 'the round moon', 'moon-half': 'the half moon', 'moon-thin': 'the moon, a thin curve', cloud: 'the cloud', rain: 'a cloud with rain falling', stars: 'the stars',
+    day: 'the day sky, bright, with the sun and a cloud', 'day-moon': 'the day sky, bright, with the sun, a cloud and the moon', night: 'the night sky, dark, with the stars',
+    'night-full': 'the night sky, dark, with the stars and the round moon', 'night-half': 'the night sky, dark, with the stars and the half moon', 'night-thin': 'the night sky, dark, with the stars and the moon, a thin curve' };
+const om6Said = (c) => {
+    const tok = om6Of(c);
+    if (!tok)
+        return null;
+    const s = om6Read(tok);
+    return s.kind === 'row' ? s.ts.map((t) => OM6_SAID[t]).join(', ') : OM6_SAID[tok];
+};
+const OM6_HEARD = { sun: 'sun', moon: 'moons?', cloud: 'clouds?', rain: 'rain', stars: 'stars?' };
+const om6Heard = (w) => OM6_HEARD[w] || null;
+const om6Nouns = (v) => {
+    const s = v && typeof v.show === 'string' ? om6Read(v.show) : null;
+    if (!s)
+        return [];
+    const of = (t) => (t === 'rain' ? ['cloud', 'rain'] : [om6Is(t)]);
+    if (s.kind === 'thing')
+        return of(s.t);
+    if (s.kind === 'row')
+        return [...new Set(s.ts.flatMap(of))];
+    return [...(s.sun ? ['sun'] : []), ...(s.cloud ? ['cloud'] : []), ...(s.stars ? ['stars'] : []), ...(s.moon ? ['moon'] : [])];
+};
+const om6Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const om6Weighed = (rng, rows) => { const tot = rows.reduce((s, r) => s + (r.w || 1), 0); let x = rng() * tot; for (const r of rows) {
+    x -= r.w || 1;
+    if (x < 0)
+        return r;
+} return rows[rows.length - 1]; };
+const OM6_MOONS = { 3: ['moon-full', 'moon-thin'], 4: ['moon-full', 'moon-half', 'moon-thin'] };
+const om6Tile = (rng, is, age) => `sky:${is === 'moon' ? pick(rng, OM6_MOONS[age]) : is}`;
+const OM6_NAME = { sun: 'The sun', moon: 'The moon', cloud: 'The cloud', stars: 'The stars' };
+const OM6_IS = { sun: 'is the sun, and it shines in the day.', moon: 'is the moon, and we often see it at night.', cloud: 'is a cloud, floating high in the sky.', stars: 'are stars, tiny dots of light far, far away.' };
+const OM6_WHICH_ASK = { sun: 'Which one is the sun?', moon: 'Which one is the moon?', cloud: 'Which one is a cloud?', stars: 'Which one shows the stars?' };
+const OM6_WHICH_SAY = { sun: 'The sun. It shines in the day, and it keeps us warm.', moon: 'The moon. We often see the moon at night.', cloud: 'The cloud. Clouds float high in the sky.', stars: 'The stars. Stars look like tiny dots of light.' };
+function om6Which(rng, age) {
+    const ask = pick(rng, ['sun', 'moon', 'cloud', 'stars']);
+    const others = ask === 'stars' ? shuffle(rng, ['moon', 'cloud']) : ask === 'sun' ? shuffle(rng, ['moon', 'cloud', 'stars']).slice(0, 2) : ['sun', pick(rng, ['moon', 'cloud', 'stars'].filter((x) => x !== ask))];
+    const tiles = [ask, ...others].map((is) => [is, om6Tile(rng, is, age)]);
+    const answer = tiles[0][1];
+    return { type: 'choice', story: null, prompt: OM6_WHICH_ASK[ask], choices: shuffle(rng, tiles.map(([, c]) => c)), answer, aboutWords: [`om6 which ${ask}`],
+        explain: OM6_WHICH_SAY[ask], visual: null, explainVisual: null,
+        whyNot: Object.fromEntries(tiles.slice(1).map(([is, c]) => [c, { name: OM6_NAME[is], why: OM6_IS[is] }])), alsoRight: [] };
+}
+const OM6_NIGHTS = { 3: ['night', 'night-full', 'night-thin'], 4: ['night', 'night-full', 'night-half', 'night-thin'] };
+function om6Night(rng, age) {
+    const ask = pick(rng, ['night', 'day']);
+    const day = `sky:${pick(rng, ['day', 'day', 'day-moon'])}`;
+    const night = `sky:${pick(rng, OM6_NIGHTS[age])}`;
+    const answer = ask === 'night' ? night : day;
+    const other = answer === night ? day : night;
+    return { type: 'choice', story: null, prompt: `Which picture shows the ${ask} sky?`, choices: shuffle(rng, [day, night]), answer, aboutWords: [`om6 night ${ask}`],
+        explain: ask === 'night' ? 'The dark sky. At night, the sky is dark, and we see the stars.' : 'The bright sky. In the day, the sun shines, and the sky is bright.', visual: null, explainVisual: null,
+        whyNot: { [other]: other === day ? { name: 'The bright sky', why: 'has the sun in it, so it is the day sky.' } : { name: 'The dark sky', why: 'has the stars in it, so it is the night sky.' } }, alsoRight: [] };
+}
+const OM6_WHEN = [['at night', true], ['when the sky is dark', true], ['in the day', false], ['when the sky is bright', false]];
+const OM6_WHEN_SAY = { stars: 'The stars. At night, the sky is dark, and we see the stars.', sun: 'The sun. The sun shines in the day.' };
+function om6When(rng, age) {
+    const [at, night] = pick(rng, OM6_WHEN);
+    const ans = night ? 'stars' : 'sun';
+    const wrong = night ? 'sun' : 'stars';
+    const a = `sky:${ans}`;
+    const w = `sky:${wrong}`;
+    return { type: 'choice', story: null, prompt: age === 3 ? `Which one do we see ${at}?` : `Which of these do we see ${at}?`, choices: shuffle(rng, [a, w]), answer: a, aboutWords: [`om6 when ${at}`],
+        explain: OM6_WHEN_SAY[ans], visual: null, explainVisual: null,
+        whyNot: { [w]: wrong === 'sun' ? { name: 'The sun', why: 'shines in the day, and we do not see it at night.' } : { name: 'The stars', why: 'shine at night, and we do not see them in the day.' } }, alsoRight: [] };
+}
+const OM6_THIS_THING = { sun: 'the sun', moon: 'the moon', cloud: 'a cloud', stars: 'stars' };
+const OM6_THIS_ASK = Object.fromEntries(Object.entries(OM6_THIS_THING).map(([k, t]) => [k, `Does this picture show ${t}?`]));
+const OM6_SEE3 = [['Do we see the sun shining at night?', false, 'the sun shines in the day', 'would mean the sun is shining at night, but the sun shines in the day.'],
+    ['Do we see the sun shining in the day?', true, 'the sun shines in the day', 'would mean the sun is not shining in the day, but the sun gives us daylight.'],
+    ['Do we see the other stars at night?', true, 'at night, the sky is dark, and we see the other stars', 'would mean the stars are hidden at night, but at night, we see the stars.'],
+    ['Do we see the other stars in the day?', false, 'the sun\'s bright light hides the other stars in the day', 'would mean we see the stars in the day, but the sun\'s bright light hides them.']];
+const OM6_YN3 = [
+    ...['sun', 'moon', 'cloud', 'stars'].flatMap((a) => ['sun', 'moon', 'cloud', 'stars'].filter((b) => !(a === 'stars' && b === 'sun')).map((b) => ({ kind: 'this', named: a, drawn: b, yes: a === b, w: a === b ? 3 : 1 }))),
+    ...['night', 'day'].flatMap((a) => ['night', 'day'].map((b) => ({ kind: 'sky', named: a, drawn: b, yes: a === b, w: 5.75 }))),
+    ...OM6_SEE3.map(([prompt, yes, rule, why]) => ({ kind: 'see', prompt, yes, rule, why, w: 5.75 }))
+];
+function om6ThisRow(rng, r, age) {
+    const answer = r.yes ? 'Yes' : 'No';
+    const wrong = r.yes ? 'No' : 'Yes';
+    const pic = om6Tile(rng, r.drawn, age).slice(4);
+    const named = OM6_THIS_THING[r.named];
+    const drawn = OM6_THIS_THING[r.drawn];
+    return { type: 'choice', story: null, prompt: OM6_THIS_ASK[r.named], choices: yesNo(rng), answer, aboutWords: [`om6 yesno this ${r.drawn}`],
+        explain: `${answer}. This picture shows ${drawn}.`, visual: { kind: 'sky', show: pic }, explainVisual: null,
+        whyNot: { [wrong]: { name: wrong, why: r.yes ? `would mean the picture does not show ${named}, but it shows ${named}.` : `would mean the picture shows ${named}, but it shows ${drawn}.` } }, alsoRight: [] };
+}
+function om6YesNo3(rng) {
+    const r = om6Weighed(rng, OM6_YN3);
+    const answer = r.yes ? 'Yes' : 'No';
+    const wrong = r.yes ? 'No' : 'Yes';
+    if (r.kind === 'this')
+        return om6ThisRow(rng, r, 3);
+    if (r.kind === 'sky') {
+        const pic = r.drawn === 'night' ? pick(rng, OM6_NIGHTS[3]) : pick(rng, ['day', 'day', 'day-moon']);
+        const is = r.drawn === 'night' ? 'the sky is dark, so it is the nighttime sky' : 'the sky is bright, and the sun shines, so it is the daytime sky';
+        const how = r.drawn === 'night' ? 'the sky is dark' : 'the sky is bright';
+        return { type: 'choice', story: null, prompt: `Is this the ${r.named}time sky?`, choices: yesNo(rng), answer, aboutWords: [`om6 yesno sky ${r.drawn}`],
+            explain: `${answer}. ${om6Cap(is)}.`, visual: { kind: 'sky', show: pic }, explainVisual: null,
+            whyNot: { [wrong]: { name: wrong, why: r.yes ? `would mean it is not the ${r.named}time sky, but ${how}.` : `would mean it is the ${r.named}time sky, but ${how}.` } }, alsoRight: [] };
+    }
+    return { type: 'choice', story: null, prompt: r.prompt, choices: yesNo(rng), answer, aboutWords: [`om6 yesno see ${/sun/.test(r.prompt) ? 'sun' : 'stars'}`],
+        explain: `${answer}. ${om6Cap(r.rule)}.`, visual: null, explainVisual: null,
+        whyNot: { [wrong]: { name: wrong, why: r.why } }, alsoRight: [] };
+}
+const OM6_TOLD = { day: 'Listen. The sky is bright, and Uma sees the sun and a cloud, but no moon.', 'day-moon': 'Listen. The sky is bright, and Uma sees the sun, a cloud and the moon.',
+    night: 'Listen. The sky is dark, and Uma sees the stars, but no moon.', 'night-moon': 'Listen. The sky is dark, and Uma sees the moon and the stars.' };
+const OM6_TOLD_SAY = { day: 'The bright sky, with the sun and a cloud.', 'day-moon': 'The bright sky, with the sun, a cloud and the moon.', night: 'The dark sky, with only the stars.', 'night-moon': 'The dark sky, with the moon and the stars.' };
+const om6Sort = (tok) => (tok === 'day' || tok === 'day-moon' || tok === 'night' ? tok : 'night-moon');
+function om6Told(rng) {
+    const sorts = ['day', 'day-moon', 'night', 'night-moon'];
+    const heard = pick(rng, sorts);
+    const others = shuffle(rng, sorts.filter((x) => x !== heard)).slice(0, 2);
+    const tok = (x) => `sky:${x === 'night-moon' ? pick(rng, ['night-full', 'night-thin']) : x}`;
+    const tiles = [heard, ...others].map((x) => [x, tok(x)]);
+    const dark = (x) => /^night/.test(x);
+    const moon = (x) => /moon/.test(x);
+    const why = (x) => (dark(x) !== dark(heard) ? (dark(x) ? 'is a dark sky, and the sky Uma sees is bright.' : 'is a bright sky, and the sky Uma sees is dark.') : moon(x) ? 'has the moon in it, and Uma sees no moon.' : 'has no moon in it, and Uma sees the moon.');
+    const name = (x) => ({ day: 'The bright sky with no moon', 'day-moon': 'The bright sky with the moon', night: 'The dark sky with no moon', 'night-moon': 'The dark sky with the moon' }[x]);
+    return { type: 'choice', story: OM6_TOLD[heard], prompt: 'Which picture shows what Uma sees?', choices: shuffle(rng, tiles.map(([, c]) => c)), answer: tiles[0][1], aboutWords: [`om6 told ${heard}`],
+        explain: OM6_TOLD_SAY[heard], visual: null, explainVisual: null,
+        whyNot: Object.fromEntries(tiles.slice(1).map(([x, c]) => [c, { name: name(x), why: why(x) }])), alsoRight: [] };
+}
+const OM6_FACTS = [
+    { ask: 'Which one gives us daylight?', is: 'sun', not: ['moon', 'cloud', 'stars'], say: 'The sun. The sun gives us daylight.', why: { moon: 'does not make its own light.', cloud: 'is made of tiny drops of water.', stars: 'are far, far away, tiny dots of light.' } },
+    { ask: 'Which one is the star closest to us?', is: 'sun', not: ['moon', 'cloud', 'stars'], say: 'The sun. The sun is the star closest to us.', why: { moon: 'is not a star.', cloud: 'is not a star, and it is made of tiny drops of water.', stars: 'are far, far away.' } },
+    { ask: 'Which one is made of tiny drops of water?', is: 'cloud', not: ['sun', 'moon', 'stars'], say: 'The cloud. Clouds are made of tiny drops of water.', why: { sun: 'is a star, so big and bright.', moon: 'is a big ball of rock.', stars: 'are far, far away, tiny dots of light.' } },
+    { ask: 'Which one can bring rain?', is: 'cloud', not: ['sun', 'moon', 'stars'], say: 'The cloud. Clouds can bring rain.', why: { sun: 'gives us daylight, and it keeps us warm.', moon: 'is a big ball of rock.', stars: 'are far, far away, tiny dots of light.' } },
+    { ask: 'Which one looks different from night to night?', is: 'moon', not: ['sun', 'stars'], say: 'The moon. It looks different from night to night, and it is always the same moon.', why: { sun: 'shines in the day, and we do not see it at night.', stars: 'are far, far away, tiny dots of light.' } },
+    { ask: 'Which one is a big ball of rock?', is: 'moon', not: ['sun', 'cloud', 'stars'], say: 'The moon. The moon is a big ball of rock.', why: { sun: 'is a star, so big and bright.', cloud: 'is made of tiny drops of water.', stars: 'are far, far away, tiny dots of light.' } },
+    { ask: 'Which one shows stars far, far away?', is: 'stars', not: ['moon', 'cloud', 'sun'], say: 'The stars. The other stars are far, far away.', why: { moon: 'is a big ball of rock.', cloud: 'is made of tiny drops of water.', sun: 'is so close that it looks big and bright.' } },
+    { ask: 'Which one looks like tiny dots of light?', is: 'stars', not: ['sun', 'moon', 'cloud'], say: 'The stars. Stars look like tiny dots of light, because they are far, far away.', why: { sun: 'is so close that it looks big and bright.', moon: 'is a big ball of rock.', cloud: 'is made of tiny drops of water.' } },
+];
+function om6Fact(rng) {
+    const f = om6Weighed(rng, OM6_FACTS);
+    const others = shuffle(rng, f.not).slice(0, 2);
+    const tiles = [f.is, ...others].map((is) => [is, om6Tile(rng, is, 4)]);
+    return { type: 'choice', story: null, prompt: f.ask, choices: shuffle(rng, tiles.map(([, c]) => c)), answer: tiles[0][1], aboutWords: [`om6 fact ${OM6_FACTS.indexOf(f)}`],
+        explain: f.say, visual: null, explainVisual: null,
+        whyNot: Object.fromEntries(tiles.slice(1).map(([is, c]) => [c, { name: OM6_NAME[is], why: f.why[is] }])), alsoRight: [] };
+}
+const OM6_TONIGHT = { 'moon-full': 'Listen. Tonight the moon looks round.', 'moon-half': 'Listen. Tonight the moon looks like half a circle.', 'moon-thin': 'Listen. Tonight the moon looks like a thin curve.' };
+const OM6_TONIGHT_NAME = { 'moon-full': 'The round moon', 'moon-half': 'The half moon', 'moon-thin': 'The thin curve' };
+const OM6_LOOKS = { 'moon-full': 'round', 'moon-half': 'like half a circle', 'moon-thin': 'like a thin curve' };
+const om6Looks = (t) => OM6_LOOKS[t];
+function om6Moon(rng) {
+    const want = pick(rng, OM6_MOONS[4]);
+    const tiles = OM6_MOONS[4].map((t) => `sky:${t}`);
+    return { type: 'choice', story: OM6_TONIGHT[want], prompt: 'Which picture shows the moon tonight?', choices: shuffle(rng, tiles), answer: `sky:${want}`, aboutWords: [`om6 moon ${want}`],
+        explain: `${OM6_TONIGHT_NAME[want]}. Tonight the moon looks ${om6Looks(want)}.`, visual: null, explainVisual: null,
+        whyNot: Object.fromEntries(OM6_MOONS[4].filter((t) => t !== want).map((t) => [`sky:${t}`, { name: OM6_TONIGHT_NAME[t], why: `is the moon when it looks ${om6Looks(t)}.` }])), alsoRight: [] };
+}
+const OM6_YN4 = [
+    ...['sun', 'moon', 'cloud', 'stars'].flatMap((a) => ['sun', 'moon', 'cloud', 'stars'].filter((b) => !(a === 'stars' && b === 'sun')).map((b) => ({ kind: 'this', named: a, drawn: b, yes: a === b, w: a === b ? 3 : 1 }))),
+    { kind: 'star', is: 'sun', yes: true, w: 2.25 }, { kind: 'star', is: 'moon', yes: false, w: 2.25 }, { kind: 'rock', is: 'moon', yes: true, w: 2.25 }, { kind: 'rock', is: 'sun', yes: false, w: 2.25 }
+];
+function om6YesNo4(rng) {
+    const r = om6Weighed(rng, OM6_YN4);
+    const answer = r.yes ? 'Yes' : 'No';
+    const wrong = r.yes ? 'No' : 'Yes';
+    if (r.kind === 'this')
+        return om6ThisRow(rng, r, 4);
+    const rule = r.is === 'sun' ? 'the sun is a star, the star closest to us' : r.kind === 'star' ? 'the moon is not a star, and it shines with light from the sun' : 'the moon is a big ball of rock';
+    const what = r.kind === 'star' ? 'a star' : 'a big ball of rock';
+    const so = r.is === 'sun' ? (r.kind === 'star' ? 'the sun is the star closest to us' : 'the sun is a star') : r.kind === 'star' ? 'the moon is a big ball of rock' : 'the moon is made of rock';
+    return { type: 'choice', story: null, prompt: `Is the ${r.is} ${what}?`, choices: yesNo(rng), answer, aboutWords: [`om6 yesno ${r.kind} ${r.is}`],
+        explain: `${answer}. ${om6Cap(rule)}.`, visual: null, explainVisual: null,
+        whyNot: { [wrong]: { name: wrong, why: `would mean the ${r.is} is ${r.yes ? 'not ' : ''}${what}, but ${so}.` } }, alsoRight: [] };
+}
+Object.assign(GENERATORS, {
+    'p3-sky-which': (rng) => om6Which(rng, 3), 'p3-sky-night': (rng) => om6Night(rng, 3), 'p3-sky-when': (rng) => om6When(rng, 3), 'p3-sky-yesno': (rng) => om6YesNo3(rng), 'p3-sky-told': (rng) => om6Told(rng),
+    'p4-sky-which': (rng) => om6Which(rng, 4), 'p4-sky-fact': (rng) => om6Fact(rng), 'p4-sky-when': (rng) => om6When(rng, 4), 'p4-sky-moon': (rng) => om6Moon(rng), 'p4-sky-yesno': (rng) => om6YesNo4(rng),
+});
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
 const CONTINENTS7 = ['Africa', 'Antarctica', 'Asia', 'Australia', 'Europe', 'North America', 'South America'];
 const WORLD_FEATURES = [['The Sahara', 'Africa', 'Desert'], ['The Nile', 'Africa', 'River'], ['The Himalayas', 'Asia', 'Mountain range'], ['The Gobi', 'Asia', 'Desert'], ['The Alps', 'Europe', 'Mountain range'], ['The Rocky Mountains', 'North America', 'Mountain range'], ['The Mississippi', 'North America', 'River'], ['The Amazon rainforest', 'South America', 'Rainforest'], ['The Andes', 'South America', 'Mountain range'], ['The Great Barrier Reef', 'Australia', 'Reef']];
@@ -63226,6 +63554,9 @@ function describeChoice(choice, q = null) {
     const shadeSaid = om5Said(raw);
     if (shadeSaid)
         return shadeSaid;
+    const skySaid = om6Said(raw);
+    if (skySaid)
+        return skySaid;
     const m = /^dots:(\d+)$/.exec(raw);
     if (m)
         return `the group with ${m[1]}`;
@@ -76701,7 +77032,7 @@ const PREK_TAUGHT = [
             { framework: 'TEKS', code: 'PK3.V.A.9', text: 'Child uses objects or pictorial models to represent real world addition problems up to 5 with support.', moduleIds: ['one-more-one-fewer'] },
             { framework: 'TEKS', code: 'PK3.V.A.10', text: 'Child uses objects or pictorial models to represent real world subtraction problems up to 5 with support.', moduleIds: ['one-more-one-fewer'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.6', text: 'Understands addition as adding to and understands subtraction as taking away from.', moduleIds: ['one-more-one-fewer'] },
-            { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['red-and-blue', 'yellow-and-green', 'shadow-play'] },
+            { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['red-and-blue', 'yellow-and-green', 'shadow-play', 'look-up-at-the-sky'] },
             { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['red-and-blue', 'yellow-and-green', 'find-the-match', 'match-the-animals'] },
             { framework: 'CCSS', code: 'ELOF.P-SCI.6', text: 'Analyzes results, draws conclusions, and communicates results.', moduleIds: ['our-class-graph'] },
             { framework: 'TEKS', code: 'PK3.IX.B.1', text: 'Child participates in activities that develop small muscle strength and coordination with adult support.', moduleIds: ['first-marks', 'three-dots'] },
@@ -76795,7 +77126,7 @@ const PREK_TAUGHT = [
             { framework: 'TEKS', code: 'PK3.II.D.2', text: 'Child shows a steady increase in understanding (receptive) and using (expressive) instructional and academic vocabulary.', moduleIds: ['learning-words', 'count-and-sort-words'] },
             { framework: 'CCSS', code: 'ELOF.P-LC.7', text: 'Shows understanding of word categories and relationships among words.', moduleIds: ['people-and-events'] },
             { framework: 'TEKS', code: 'PK3.III.B.5', text: 'Child identifies rhyming words with adult assistance.', moduleIds: ['rhymes-with-pictures'] },
-            { framework: 'TEKS', code: 'PK3.VI.D.2', text: 'Child explores common objects in the sky such as Sun, Moon, clouds, and stars.', moduleIds: ['listen-and-tap-pictures'] },
+            { framework: 'TEKS', code: 'PK3.VI.D.2', text: 'Child explores common objects in the sky such as Sun, Moon, clouds, and stars.', moduleIds: ['listen-and-tap-pictures', 'look-up-at-the-sky'] },
             { framework: 'TEKS', code: 'PK3.VI.C.1', text: 'Child explores the characteristics of living organisms.', moduleIds: ['animal-sounds'] },
             { framework: 'TEKS', code: 'PK3.VII.B.3', text: 'Child identifies family, school, and community helpers.', moduleIds: ['people-and-events'] },
             { framework: 'TEKS', code: 'PK3.VII.A.3', text: 'Child shows awareness of daily events and routines such as daily visual schedule and morning and bedtime routines.', moduleIds: ['things-that-happen'] },
@@ -76885,7 +77216,8 @@ const PREK_TAUGHT = [
             { framework: 'TEKS', code: 'PK4.VI.B.1', text: 'Child identifies and compares observable properties of objects such as color, shape, texture, and size.', moduleIds: ['colours', 'same-and-different', 'match-the-things', 'match-the-solids', 'bigger-and-smaller', 'big-bigger-biggest'] },
             { framework: 'TEKS', code: 'PK4.VI.C.1', text: 'Child describes the characteristics of living organisms.', moduleIds: ['match-the-water-animals', 'match-the-land-animals'] },
             { framework: 'TEKS', code: 'PK4.VI.B.3', text: 'Child describes how the position of a light source or object affects shadows.', moduleIds: ['where-shadows-fall'] },
-            { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['colours', 'where-shadows-fall'] },
+            { framework: 'TEKS', code: 'PK4.VI.D.2', text: 'Child identifies common objects in the sky such as Sun, Moon, clouds, and stars.', moduleIds: ['sun-moon-clouds-stars'] },
+            { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['colours', 'where-shadows-fall', 'sun-moon-clouds-stars'] },
             { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['match-the-vehicles', 'match-the-things', 'match-the-land-animals', 'which-is-heavier'] },
             { framework: 'CCSS', code: 'ELOF.P-SCI.6', text: 'Analyzes results, draws conclusions, and communicates results.', moduleIds: ['reading-a-picture-graph'] },
             { framework: 'TEKS', code: 'PK4.I.B.1.a', text: 'Child follows classroom expectations (rules, routines and procedures) with occasional reminders.', moduleIds: ['taking-turns', 'remember-the-rules'] },
@@ -92490,6 +92822,8 @@ const COLOR_PAGES = {
     'balls-blocks-cans-cones': ['D376', 'A big ball, a toy block, a toy drum and a party hat on a round rug, side by side, the ball round all over, the block a cube with flat sides, the drum standing on its flat end and the party hat pointing up'],
     'shadow-play': ['D377', 'A flashlight lying on a rug and shining at a plain wall, a toy cat sitting in its light, and the cat\'s big shadow on the wall, drawn as an outline to color, with pointy ears and a long tail'],
     'where-shadows-fall': ['D378', 'A big tree on a grassy hill early in the morning, the sun low in the sky on one side, and the tree\'s long shadow stretching across the grass on the other side, away from the sun, drawn as an outline to color'],
+    'look-up-at-the-sky': ['D379', 'A big round sun with short straight rays in the top corner of a bright day sky, two puffy clouds floating beside it and a little grassy hill with one round tree below them, drawn as an outline to color'],
+    'sun-moon-clouds-stars': ['D380', 'A night sky over a little house with a pointed roof, a thin curve of the moon high on one side, five big stars spread out across the sky, well away from the moon, and one puffy cloud, drawn as an outline to color'],
 };
 STORIES["red-and-blue"].audio = ["[cheerful] Mia had a bucket of red balls, red like a strawberry. [playful] Sam had a bucket of blue balls, blue like the sky.", "[excited] They tipped both buckets out on the grass, and the balls rolled together into one jumble.", "[warmly] Time to tidy up, said Mia's mom. [puzzled] Mia looked at the jumble and scratched her head. Which balls are mine? she asked.", "[thoughtful] She picked up one ball and felt it, and then another. [slowly] They were the same size and the same shape, and they felt the same.", "[gently] Colors help us tell things apart, said Mia's mom. [curious] Mia looked again, [delighted] and she grinned. Mine are the red ones! she said.", "[proud] Mia put the red ones together in her bucket, and Sam put the blue ones together in his.", "[slowly, warmly] Red and blue are colors. Colors help us tell things apart and sort them into groups."];
 STORIES["find-the-match"].audio = ["[excited] Snow! Leo wanted to go out, so he needed his mittens. [curious] He found one, and it was red.", "[worried] One mitten, but two hands, so one hand would be cold. [whispering] Where was the other one?", "[rushed] Leo tipped the basket over, and out came mittens and gloves of every kind. [amazed] Blue ones, black ones and striped ones.", "[thoughtful] He held up a blue mitten, the same shape as his, but not the same color. [curious] Then he found a red glove with fingers. [disappointed] Same color, but not the same shape!", "[gasps] At last he saw it, a red mitten, just like the first. He put them side by side, the same shape and the same color. [delighted] A match!", "[happy] Two red mittens meant two warm hands, and Leo ran out to play in the snow with Dad.", "[slowly, warmly] The same means just alike, the same shape and the same color."];
@@ -92930,7 +93264,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-18 07:37 AM CST';
+const BUILD_STAMP = '2026-12-18 10:27 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -96803,6 +97137,68 @@ function OM5Shade({ show = '', size = 300, tile = false, paper = false }) {
         om5uiPieces(sc, e),
         backdrop ? react_1.default.createElement("rect", { x: fw / 2, y: fw / 2, width: sc.w - fw, height: sc.h - fw, rx: "3", fill: "none", stroke: e, strokeWidth: fw }) : null));
 }
+const OM6UI_INK = OH1_INK;
+const OM6UI_RIM = OH1_RIM;
+const OM6UI_FILL = { day: '#BFE3F7', night: '#1F2A4D', sun: '#F6C343', ray: '#E8A317', moon: '#F3E3A0', crater: '#E3CC7E', paleMoon: '#FBF8EC', cloud: '#FFFFFF', rainCloud: '#B9C3CD', drop: '#4A90D9', star: '#FFE066' };
+const om6uiStar = (x, y, r) => `M${Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5; const d = i % 2 ? r * 0.45 : r; return `${(x + d * Math.cos(a)).toFixed(2)} ${(y + d * Math.sin(a)).toFixed(2)}`; }).join(' L')} Z`;
+const om6uiMoon = (x, y, r, shape, lit) => {
+    const s = lit === 'right' ? 1 : 0;
+    const top = `${x} ${y - r}`;
+    const bottom = `${x} ${y + r}`;
+    if (shape === 'half')
+        return `M${top} A${r} ${r} 0 0 ${s} ${bottom} Z`;
+    return `M${top} A${r} ${r} 0 0 ${s} ${bottom} A${(r * 0.6).toFixed(2)} ${r} 0 0 ${1 - s} ${top} Z`;
+};
+const OM6UI_PUFFS = [[-24, 6, 13], [-8, -6, 18], [12, -3, 16], [27, 7, 11], [0, 9, 14]];
+const om6uiPieces = (sc, e) => sc.pieces.map((p, i) => {
+    if (p.what === 'backdrop')
+        return react_1.default.createElement("rect", { key: i, "data-om6": "backdrop", "data-om6-time": p.time, x: "0", y: "0", width: sc.w, height: sc.h, fill: OM6UI_FILL[p.time] });
+    if (p.what === 'sun') {
+        const [x, y] = p.at;
+        const rays = [0, 45, 90, 135, 180, 225, 270, 315];
+        const w = Math.max(1.6, p.r / 9);
+        return react_1.default.createElement("g", { key: i, "data-om6": "sun" },
+            rays.map((a) => { const r = (a * Math.PI) / 180; return react_1.default.createElement("path", { key: a, d: `M${x + (p.r + 3) * Math.cos(r)} ${y + (p.r + 3) * Math.sin(r)} L${x + (p.r * 1.45 + 3) * Math.cos(r)} ${y + (p.r * 1.45 + 3) * Math.sin(r)}`, stroke: OM6UI_FILL.ray, strokeWidth: w, strokeLinecap: "round" }); }),
+            react_1.default.createElement("circle", { cx: x, cy: y, r: p.r, fill: OM6UI_FILL.sun, stroke: e, strokeWidth: "1" }));
+    }
+    if (p.what === 'moon') {
+        const [x, y] = p.at;
+        const fill = p.pale ? OM6UI_FILL.paleMoon : OM6UI_FILL.moon;
+        return react_1.default.createElement("g", { key: i, "data-om6": "moon", "data-om6-shape": p.shape, "data-om6-lit": p.lit, opacity: p.pale ? 0.9 : 1 },
+            p.shape === 'full' ? react_1.default.createElement("circle", { cx: x, cy: y, r: p.r, fill: fill, stroke: e, strokeWidth: "1" }) : react_1.default.createElement("path", { d: om6uiMoon(x, y, p.r, p.shape, p.lit), fill: fill, stroke: e, strokeWidth: "1", strokeLinejoin: "round" }),
+            p.shape === 'full' && !p.pale ? [[-0.3, -0.25, 0.18], [0.28, 0.12, 0.13], [-0.08, 0.38, 0.1]].map(([dx, dy, dr], j) => react_1.default.createElement("circle", { key: j, cx: x + dx * p.r, cy: y + dy * p.r, r: dr * p.r, fill: OM6UI_FILL.crater })) : null);
+    }
+    if (p.what === 'cloud') {
+        const [x, y] = p.at;
+        const k = p.k;
+        const fill = p.rain ? OM6UI_FILL.rainCloud : OM6UI_FILL.cloud;
+        return react_1.default.createElement("g", { key: i, "data-om6": "cloud", "data-om6-rain": p.rain ? 'yes' : 'no' },
+            p.rain ? [-20, -6, 8, 22].map((dx, j) => {
+                const dy = 30 + (j % 2) * 10;
+                const cx = x + dx * k;
+                const cy = y + dy * k;
+                return react_1.default.createElement("path", { key: `d${j}`, "data-om6": "drop", d: `M${cx} ${cy - 6 * k} Q${cx + 4 * k} ${cy} ${cx} ${cy + 3 * k} Q${cx - 4 * k} ${cy} ${cx} ${cy - 6 * k} Z`, fill: OM6UI_FILL.drop, stroke: e, strokeWidth: "0.7" });
+            }) : null,
+            OM6UI_PUFFS.map(([dx, dy, r], j) => react_1.default.createElement("circle", { key: `o${j}`, cx: x + dx * k, cy: y + dy * k, r: r * k, fill: fill, stroke: e, strokeWidth: "2" })),
+            OM6UI_PUFFS.map(([dx, dy, r], j) => react_1.default.createElement("circle", { key: `f${j}`, cx: x + dx * k, cy: y + dy * k, r: r * k, fill: fill })));
+    }
+    if (p.what === 'star') {
+        const [x, y] = p.at;
+        return react_1.default.createElement("path", { key: i, "data-om6": "star", d: om6uiStar(x, y, p.r), fill: OM6UI_FILL.star, stroke: e, strokeWidth: p.r > 8 ? 1 : 0.6, strokeLinejoin: "round" });
+    }
+    return null;
+});
+function OM6Sky({ show = '', size = 110, tile = false, paper = false }) {
+    const e = tile && C.mode === 'dark' && !paper ? OM6UI_RIM : OM6UI_INK;
+    const sc = om6Of(`sky:${show}`) ? om6Scene(show) : null;
+    if (!sc)
+        return null;
+    const backdrop = sc.pieces.some((p) => p.what === 'backdrop');
+    const fw = Math.max(1.5, (2.2 * sc.w) / Math.max(1, size));
+    return (react_1.default.createElement("svg", { viewBox: `0 0 ${sc.w} ${sc.h}`, width: size, height: Math.round((size * sc.h) / sc.w), role: "img", "aria-label": describeChoice(`sky:${show}`), "data-sky": show, style: { display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' } },
+        om6uiPieces(sc, e),
+        backdrop ? react_1.default.createElement("rect", { x: fw / 2, y: fw / 2, width: sc.w - fw, height: sc.h - fw, rx: "3", fill: "none", stroke: e, strokeWidth: fw }) : null));
+}
 function OE2_SpotGroup({ thing, at = [], box = null, size = 40 }) {
     const gap = Math.round(size * 0.2);
     const cell = size + gap;
@@ -97088,7 +97484,7 @@ function Picture(props) {
     const noted = note === true || (note !== false && visualStandIn(props.visual));
     const drawing = noted ? react_1.default.createElement(NotedDrawing, { animKey: props.animKey },
         react_1.default.createElement(PictureInner, { ...rest })) : react_1.default.createElement(PictureInner, { ...rest });
-    const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'weigh', 'day', 'graph', 'sum', 'real', 'shade', 'dots', 'fill', 'hold', 'swatch', 'copy', 'item', 'spots', 'fingers', 'things', 'sticks', 'where'].includes(v.kind) && !(v.kind === 'pattern' && v.size);
+    const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'weigh', 'day', 'graph', 'sum', 'real', 'shade', 'sky', 'dots', 'fill', 'hold', 'swatch', 'copy', 'item', 'spots', 'fingers', 'things', 'sticks', 'where'].includes(v.kind) && !(v.kind === 'pattern' && v.size);
     const snug = snugKind(props.visual) || (props.visual.kind === 'pair' && !props.visual.stack && snugKind(props.visual.a) && snugKind(props.visual.b));
     const side = ['pattern', 'copy'].includes(props.visual.kind) ? 12 : 22;
     return C.mode === 'dark' && !bare ? react_1.default.createElement("div", { className: "edu-paper-picture", style: { background: C.paperBoard, borderRadius: 12, padding: snug ? `4px ${side}px` : '4px 10px', color: B.ink, ...(snug ? { width: 'fit-content', maxWidth: '100%', margin: '0 auto', boxSizing: 'border-box' } : {}) } }, drawing) : drawing;
@@ -97125,7 +97521,7 @@ function shortPhone() {
     }
     return SHORT_PHONE_SEEN.short;
 }
-const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fingers|fill|hold|weigh|scale|day|graph|sum|real|shade|sticks|where):/;
+const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fingers|fill|hold|weigh|scale|day|graph|sum|real|shade|sky|sticks|where):/;
 const LETTER_TILE = 56;
 const loneLetterAmongPictures = (choices) => Array.isArray(choices) && choices.every((c) => ONE_PICTURE_CHOICE.test(String(c)) || /^[A-Za-z]$/.test(String(c))) && choices.some((c) => ONE_PICTURE_CHOICE.test(String(c))) && choices.some((c) => /^[A-Za-z]$/.test(String(c)));
 const PICTURE_COLUMN = 420;
@@ -97171,6 +97567,9 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     if (visual.kind === 'shade')
         return react_1.default.createElement("div", { style: { padding: '6px 0' } },
             react_1.default.createElement(OM5Shade, { show: visual.show || '', size: at(typeof visual.size === 'number' ? visual.size : (/^toys?\./.test(visual.show || '') ? 150 : /^onwall\./.test(visual.show || '') ? 180 : 300)), paper: true }));
+    if (visual.kind === 'sky')
+        return react_1.default.createElement("div", { style: { padding: '6px 0' } },
+            react_1.default.createElement(OM6Sky, { show: visual.show || '', size: at(typeof visual.size === 'number' ? visual.size : (/^row\./.test(visual.show || '') ? 300 : /^(?:day|night)/.test(visual.show || '') ? 250 : 130)), paper: true }));
     if (visual.kind === 'real')
         return react_1.default.createElement("div", { style: { padding: '6px 0' } },
             react_1.default.createElement(OM4Thing, { show: visual.show || [], size: at(typeof visual.size === 'number' ? visual.size : 110), paper: true }));
@@ -111917,7 +112316,7 @@ function EduSphereScreens() {
         const printTiles = q.type === 'choice' && Array.isArray(q.choices) && q.choices.some((c) => /^icon:/.test(String(c)) && !!DRAWN_WORDS[String(c).slice(5)]);
         const partsDrawnApart = !!q && (!!q.partsApart || (q.choices || []).filter((x) => /^parts:\d+-\d+$/.test(String(x))).every((x) => String(x).slice(6).split('-').reduce((s, v) => s + Number(v), 0) <= 5));
         const holdPair = !!q && q.type === 'choice' && Array.isArray(q.choices) && q.choices.length === 2 && q.choices.every((c) => /^hold:[a-z]+-[a-z]+$/.test(String(c)));
-        const choiceFace = (c, k = 1, paper = false) => (/^look:/.test(c) ? react_1.default.createElement(LookGroup, { token: c, k: k, tile: !paper }) : /^sticks:[a-z0-9-]+$/.test(c) ? react_1.default.createElement(OF1_Sticks, { show: c.slice(7), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^where:[a-z.-]+$/.test(c) ? react_1.default.createElement(WhereScene, { show: c.slice(6), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^fill:[a-z]+-[a-z]+$/.test(c) ? react_1.default.createElement(OJ1Fill, { show: [c.slice(5)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^hold:[a-z]+-[a-z]+$/.test(c) ? react_1.default.createElement(OJ1Hold, { show: [c.slice(5)], sizeBy: (q && Array.isArray(q.choices) ? q.choices : []).filter((x) => oj1HoldOf(x)), size: Math.round((holdPair && !paper ? 112 : 84) * k), tile: !paper, paper: paper }) : /^weigh:[a-z]+$/.test(c) ? react_1.default.createElement(OK1Things, { show: [c.slice(6)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^day:[a-z0-9]+$/.test(c) ? react_1.default.createElement(OM1Day, { show: [c.slice(4)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^real:[a-z]+$/.test(c) ? react_1.default.createElement(OM4Thing, { show: [c.slice(5)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^shade:[a-z.]+$/.test(c) ? react_1.default.createElement(OM5Shade, { show: c.slice(6), size: paper && /^shade:cast\./.test(c) ? 240 : Math.round((/^shade:cast\./.test(c) ? 150 : /^shade:onwall\./.test(c) ? 96 : 84) * k), tile: !paper, paper: paper }) : /^graph:[a-z0-9.]+$/.test(c) ? react_1.default.createElement(OM2Graph, { show: c.slice(6), size: Math.round(190 * k), tile: !paper, paper: paper }) : /^sum:[a-z0-9.]+$/.test(c) ? react_1.default.createElement(OM3Sum, { show: c.slice(4), size: paper ? 330 : Math.round(245 * k), tile: !paper, paper: paper }) : /^scale:[a-z]+\.[a-z]+\.(?:left|level|right)$/.test(c) ? react_1.default.createElement(OK1Scale, { scales: [c.slice(6)], size: Math.round(90 * k), tile: !paper, paper: paper }) : /^row:[a-z.]+$/.test(c) ? react_1.default.createElement(OI1Row, { items: c.slice(4).split('.'), size: Math.round((c.split('.').length > 4 ? 42 : 52) * (paper ? 1 : k)), tile: !paper, label: true }) : /^fingers:\d+$/.test(c) ? react_1.default.createElement(OE3Fingers, { count: Number(c.split(':')[1]), size: Math.round(84 * k), tile: !paper }) : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? react_1.default.createElement(OE3Things, { count: Number(c.split('-')[1]), name: c.slice(7).split('-')[0], cell: Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k), tile: !paper }) : /^dots:(\d+)$/.test(c) ? react_1.default.createElement(DotGroup, { count: Number(c.split(':')[1]), size: Math.round(28 * k), frame: dotFrame || 5, snap: dotFrame > 0, tile: !paper, paper: paper }) : /^parts:\d+-\d+$/.test(c) ? react_1.default.createElement(PartsGroup, { a: Number(c.slice(6).split('-')[0]), b: Number(c.slice(6).split('-')[1]), apart: partsDrawnApart, size: Math.round(28 * k), tile: !paper, paper: paper }) : /^shape:/.test(c) ? react_1.default.createElement(ShapePic, { name: c.split(':')[1], color: paper ? B.green : undefined, size: Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k) }) : /^tens:(\d+)$/.test(c) ? react_1.default.createElement(TensGroup, { count: Number(c.split(':')[1]), size: Math.round(14 * k), paper: paper }) : /^bar:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), size: Math.round(18 * k), tile: !paper }) : /^tower:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), vertical: true, size: Math.round(14 * k), tile: !paper }) : /^solid:/.test(c) ? react_1.default.createElement(SolidPic, { name: c.slice(6).split('#')[0], color: paper ? B.green : undefined, size: Math.round(64 * k), tile: !paper }) : /^shares:/.test(c) ? react_1.default.createElement(SharesPic, { shape: c.split(':')[1], cut: c.split(':')[2], shaded: Number(c.split(':')[3] || 0), size: Math.round(72 * k) }) : /^dice:/.test(c) ? react_1.default.createElement(DicePic, { pips: Number(c.split(':')[1].split('#')[0]), size: Math.round(64 * k) }) : /^pic:/.test(c) ? react_1.default.createElement("span", { style: { display: 'flex', justifyContent: 'center' } },
+        const choiceFace = (c, k = 1, paper = false) => (/^look:/.test(c) ? react_1.default.createElement(LookGroup, { token: c, k: k, tile: !paper }) : /^sticks:[a-z0-9-]+$/.test(c) ? react_1.default.createElement(OF1_Sticks, { show: c.slice(7), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^where:[a-z.-]+$/.test(c) ? react_1.default.createElement(WhereScene, { show: c.slice(6), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^fill:[a-z]+-[a-z]+$/.test(c) ? react_1.default.createElement(OJ1Fill, { show: [c.slice(5)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^hold:[a-z]+-[a-z]+$/.test(c) ? react_1.default.createElement(OJ1Hold, { show: [c.slice(5)], sizeBy: (q && Array.isArray(q.choices) ? q.choices : []).filter((x) => oj1HoldOf(x)), size: Math.round((holdPair && !paper ? 112 : 84) * k), tile: !paper, paper: paper }) : /^weigh:[a-z]+$/.test(c) ? react_1.default.createElement(OK1Things, { show: [c.slice(6)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^day:[a-z0-9]+$/.test(c) ? react_1.default.createElement(OM1Day, { show: [c.slice(4)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^real:[a-z]+$/.test(c) ? react_1.default.createElement(OM4Thing, { show: [c.slice(5)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^shade:[a-z.]+$/.test(c) ? react_1.default.createElement(OM5Shade, { show: c.slice(6), size: paper && /^shade:cast\./.test(c) ? 240 : Math.round((/^shade:cast\./.test(c) ? 150 : /^shade:onwall\./.test(c) ? 96 : 84) * k), tile: !paper, paper: paper }) : /^sky:[a-z.-]+$/.test(c) ? react_1.default.createElement(OM6Sky, { show: c.slice(4), size: paper && /^sky:(?:day|night)/.test(c) ? 200 : Math.round((/^sky:(?:day|night)/.test(c) ? 120 : 84) * k), tile: !paper, paper: paper }) : /^graph:[a-z0-9.]+$/.test(c) ? react_1.default.createElement(OM2Graph, { show: c.slice(6), size: Math.round(190 * k), tile: !paper, paper: paper }) : /^sum:[a-z0-9.]+$/.test(c) ? react_1.default.createElement(OM3Sum, { show: c.slice(4), size: paper ? 330 : Math.round(245 * k), tile: !paper, paper: paper }) : /^scale:[a-z]+\.[a-z]+\.(?:left|level|right)$/.test(c) ? react_1.default.createElement(OK1Scale, { scales: [c.slice(6)], size: Math.round(90 * k), tile: !paper, paper: paper }) : /^row:[a-z.]+$/.test(c) ? react_1.default.createElement(OI1Row, { items: c.slice(4).split('.'), size: Math.round((c.split('.').length > 4 ? 42 : 52) * (paper ? 1 : k)), tile: !paper, label: true }) : /^fingers:\d+$/.test(c) ? react_1.default.createElement(OE3Fingers, { count: Number(c.split(':')[1]), size: Math.round(84 * k), tile: !paper }) : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? react_1.default.createElement(OE3Things, { count: Number(c.split('-')[1]), name: c.slice(7).split('-')[0], cell: Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k), tile: !paper }) : /^dots:(\d+)$/.test(c) ? react_1.default.createElement(DotGroup, { count: Number(c.split(':')[1]), size: Math.round(28 * k), frame: dotFrame || 5, snap: dotFrame > 0, tile: !paper, paper: paper }) : /^parts:\d+-\d+$/.test(c) ? react_1.default.createElement(PartsGroup, { a: Number(c.slice(6).split('-')[0]), b: Number(c.slice(6).split('-')[1]), apart: partsDrawnApart, size: Math.round(28 * k), tile: !paper, paper: paper }) : /^shape:/.test(c) ? react_1.default.createElement(ShapePic, { name: c.split(':')[1], color: paper ? B.green : undefined, size: Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k) }) : /^tens:(\d+)$/.test(c) ? react_1.default.createElement(TensGroup, { count: Number(c.split(':')[1]), size: Math.round(14 * k), paper: paper }) : /^bar:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), size: Math.round(18 * k), tile: !paper }) : /^tower:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), vertical: true, size: Math.round(14 * k), tile: !paper }) : /^solid:/.test(c) ? react_1.default.createElement(SolidPic, { name: c.slice(6).split('#')[0], color: paper ? B.green : undefined, size: Math.round(64 * k), tile: !paper }) : /^shares:/.test(c) ? react_1.default.createElement(SharesPic, { shape: c.split(':')[1], cut: c.split(':')[2], shaded: Number(c.split(':')[3] || 0), size: Math.round(72 * k) }) : /^dice:/.test(c) ? react_1.default.createElement(DicePic, { pips: Number(c.split(':')[1].split('#')[0]), size: Math.round(64 * k) }) : /^pic:/.test(c) ? react_1.default.createElement("span", { style: { display: 'flex', justifyContent: 'center' } },
             react_1.default.createElement(StudentPicture, { name: c.slice(4).split('#')[0], size: Math.round(72 * k), tile: !paper })) : /^art:/.test(c) ? react_1.default.createElement("span", { style: { display: 'flex', justifyContent: 'center' } },
             react_1.default.createElement(ColorThumb, { picture: c.slice(4).split('#')[0], size: Math.round(84 * k), thing: true })) : /^icon:drawing~/.test(c) || (printTiles && /^icon:/.test(c)) ? react_1.default.createElement(IconPic, { name: c.slice(5), size: Math.round(84 * k), grow: printTiles ? PRINT_TILE_GROW[c.slice(5)] || null : null, tile: !paper }) : /^icon:/.test(c) ? react_1.default.createElement(IconPic, { name: c.slice(5), size: Math.round(64 * k), tile: !paper, grow: q.visual && q.visual.kind === 'copy' ? OI1_ICON_GROW[c.slice(5)] || null : null }) : /^face:/.test(c) ? react_1.default.createElement(FeelingFace, { feeling: c.slice(5).split('#')[0], size: Math.round(84 * k) }) : /^swatch:/.test(c) ? react_1.default.createElement(Swatch, { colour: c.slice(7), size: Math.round(64 * k), tile: !paper }) : /^item:/.test(c) ? react_1.default.createElement(Item, { spec: c.slice(5), size: Math.round(64 * k), tile: !paper }) : /^clock:/.test(c) ? react_1.default.createElement(ClockPic, { hour: Number(c.split(':')[1]), minute: Number(c.split(':')[2]), size: Math.round(80 * k), paper: paper }) : /^digital:/.test(c) ? react_1.default.createElement(DigitalPic, { hour: Number(c.split(':')[1]), minute: Number(c.split(':')[2]), size: Math.round(96 * k), tile: !paper }) : /^array:/.test(c) ? react_1.default.createElement(ArrayPic, { rows: Number(c.slice(6).split('x')[0]), cols: Number(c.slice(6).split('x')[1]), size: Math.round(12 * k), paper: paper }) : /^print:/.test(c) ? react_1.default.createElement(PrintWords, { text: c.slice(6), size: Math.round(22 * k), paper: paper }) : sentenceWritings(q.choices) ? react_1.default.createElement(FitText, { size: Math.round(26 * k), min: 14, style: { fontWeight: 700 } }, c) : /^[A-Za-z]$/.test(c) && loneLetterAmongPictures(q.choices) ? react_1.default.createElement("span", { "data-tile-letter": "", style: { display: 'block', fontSize: Math.round(LETTER_TILE * k), fontWeight: 700, lineHeight: 1.1 } }, c) : c);
         const pickedNow = checked ? (readAloud ? [...wrongPicks, ...(wasCorrect ? [] : [String(given)])] : (wasCorrect ? [] : [String(given)])) : [];
@@ -111978,7 +112377,7 @@ function EduSphereScreens() {
                                         first.focus({ preventScroll: true });
                                 });
                         } })) : q.type === 'choice' ? (react_1.default.createElement(PrintGroupIf, { on: q.choices.filter((c) => /^print:/.test(String(c))).length >= 2 || sentenceWritings(q.choices) },
-                        react_1.default.createElement("div", { style: { display: 'grid', gap: shortPhone() ? 8 : 10, alignItems: q.choices.every((c) => /^tower:\d+$/.test(c)) ? 'end' : undefined, gridTemplateColumns: q.corners || holdPair ? 'repeat(2, minmax(0, 1fr))' : q.choices.every((c) => /^tower:\d+$/.test(c)) ? `repeat(${q.choices.length}, 1fr)` : q.choices.length <= 3 && q.choices.every((c) => /^shade:(?:onwall|toy|cast)\./.test(String(c))) ? `repeat(${q.choices.length}, minmax(0, 1fr))` : q.choices.length === 4 && lettersInBothSizes(q.choices) ? `repeat(${typeof window !== 'undefined' && window.innerWidth < 700 ? 2 : 4}, minmax(0, 1fr))` : q.choices.every((c) => /^(\d+|[A-Za-z]|[.?!])$/.test(c)) ? `repeat(auto-fit, minmax(${Math.max(70, Math.max(...q.choices.map((c) => c.length)) * 15 + 24)}px, 1fr))` : grownCard && grownCard.sounds ? 'repeat(auto-fit, minmax(70px, 1fr))' : '1fr', ...(q.corners ? { maxWidth: 360, margin: '0 auto' } : q.choices.every((c) => ONE_PICTURE_CHOICE.test(String(c)) || /^(?:dots:\d+$|parts:\d+-\d+$|things:)/.test(String(c)) || /^print:/.test(String(c))) || loneLetterAmongPictures(q.choices) ? { maxWidth: PICTURE_COLUMN, margin: '0 auto' } : null) } }, q.choices.map((c) => {
+                        react_1.default.createElement("div", { style: { display: 'grid', gap: shortPhone() ? 8 : 10, alignItems: q.choices.every((c) => /^tower:\d+$/.test(c)) ? 'end' : undefined, gridTemplateColumns: q.corners || holdPair ? 'repeat(2, minmax(0, 1fr))' : q.choices.every((c) => /^tower:\d+$/.test(c)) ? `repeat(${q.choices.length}, 1fr)` : q.choices.length <= 3 && q.choices.every((c) => /^shade:(?:onwall|toy|cast)\./.test(String(c))) ? `repeat(${q.choices.length}, minmax(0, 1fr))` : q.choices.length <= 3 && q.choices.every((c) => /^sky:/.test(String(c))) ? `repeat(${q.choices.length}, minmax(0, 1fr))` : q.choices.length === 4 && lettersInBothSizes(q.choices) ? `repeat(${typeof window !== 'undefined' && window.innerWidth < 700 ? 2 : 4}, minmax(0, 1fr))` : q.choices.every((c) => /^(\d+|[A-Za-z]|[.?!])$/.test(c)) ? `repeat(auto-fit, minmax(${Math.max(70, Math.max(...q.choices.map((c) => c.length)) * 15 + 24)}px, 1fr))` : grownCard && grownCard.sounds ? 'repeat(auto-fit, minmax(70px, 1fr))' : '1fr', ...(q.corners ? { maxWidth: 360, margin: '0 auto' } : q.choices.every((c) => ONE_PICTURE_CHOICE.test(String(c)) || /^(?:dots:\d+$|parts:\d+-\d+$|things:)/.test(String(c)) || /^print:/.test(String(c))) || loneLetterAmongPictures(q.choices) ? { maxWidth: PICTURE_COLUMN, margin: '0 auto' } : null) } }, q.choices.map((c) => {
                             const picked = given === c;
                             let bg = C.surface;
                             let border = C.line;

@@ -6930,7 +6930,7 @@ function PREK3_MODULES() { return [
         // The night kind, both ways.
         { say: 'Which picture shows the night sky? The dark sky, with the moon and the stars! Which picture shows the day sky? It is the bright sky, where the sun shines, and a cloud floats by.', show: { kind: 'pair', a: { kind: 'sky', show: 'day' }, b: { kind: 'sky', show: 'night-thin' } } },
         // The when kind, both ways.
-        { say: 'Which one do we see at night? The stars! Which one do we see in the day? The sun.', show: { kind: 'pair', a: { kind: 'sky', show: 'stars' }, b: { kind: 'sky', show: 'sun' } } },
+        { say: 'Which one do we see when the sky is dark? The stars! Which one do we see in the day? The sun, shining bright.', show: { kind: 'pair', a: { kind: 'sky', show: 'stars' }, b: { kind: 'sky', show: 'sun' } } },
         // The yes or no kind: a thing, a sky, and what we see at night and in the day.
         { say: 'Is this the moon? No, it is a cloud, floating high in the sky! Is this a cloud? Yes!', show: { kind: 'sky', show: 'cloud' } },
         { say: 'Is this the night sky? Yes! The sky is dark, and we see the stars and the moon.', show: { kind: 'sky', show: 'night-full' } },
@@ -11222,10 +11222,11 @@ function PREK_MODULES() { return [
         { say: 'Which one is a cloud? The cloud, made of tiny drops of water! Which one is the moon? The moon, a thin curve tonight, but still the same moon. Which one is the sun? It is the sun, the star closest to us, so big and bright.', show: { kind: 'sky', show: 'row.sun.moon-thin.cloud' } },
         { say: 'Which one shows the stars? Not the moon, and not the cloud. The stars, tiny dots of light, because they are far, far away!', show: { kind: 'sky', show: 'row.moon-half.cloud.stars' } },
         // The fact kind, its six ways, each with its answer next.
-        { say: 'Which one gives us daylight? The sun! Which one is the star closest to us? The sun again. Which one shows stars far, far away? The stars, not the cloud.', show: { kind: 'sky', show: 'row.sun.cloud.stars' } },
-        { say: 'Which one is made of tiny drops of water? The cloud! Which one can bring rain? The cloud again, when its drops get big and heavy. Which one looks different from night to night? The moon, not the sun.', show: { kind: 'sky', show: 'row.sun.moon-full.cloud' } },
+        { say: 'Which one gives us daylight? The sun! Which one is the star closest to us? The sun again. Which one shows stars far, far away? The stars, not the moon.', show: { kind: 'sky', show: 'row.sun.moon-full.stars' } },
+        { say: 'Which one is made of tiny drops of water? The cloud, not the moon! Which one can bring rain? The cloud again, when its drops get big and heavy. And which one is a big ball of rock? The moon!', show: { kind: 'sky', show: 'row.moon-full.cloud' } },
         // The when kind, both ways.
-        { say: 'Which of these do we see at night? The moon! We do not see the sun at night. Which of these do we see in the day? The sun.', show: { kind: 'pair', a: { kind: 'sky', show: 'sun' }, b: { kind: 'sky', show: 'moon-thin' } } },
+        { say: 'Which one looks different from night to night? The moon, not the sun. We do not see the sun at night, only in the day.', show: { kind: 'pair', a: { kind: 'sky', show: 'sun' }, b: { kind: 'sky', show: 'moon-thin' } } },
+        { say: 'Which of these do we see when the sky is dark? The stars! Which of these do we see in the day? The sun, shining bright.', show: { kind: 'pair', a: { kind: 'sky', show: 'stars' }, b: { kind: 'sky', show: 'sun' } } },
         // The moon kind: a moon heard, with the picture it tells.
         { say: 'Listen. Tonight the moon looks like half a circle. Which picture shows the moon tonight? It is the half moon, the same moon, looking like half a circle tonight!', show: { kind: 'sky', show: 'row.moon-full.moon-half.moon-thin' } },
         // The yes or no kind: a thing, and the sun and the moon.
@@ -43977,11 +43978,13 @@ const om6Tile = (rng, is, age) => `sky:${is === 'moon' ? pick(rng, OM6_MOONS[age
 const OM6_NAME = { sun: 'The sun', moon: 'The moon', cloud: 'The cloud', stars: 'The stars' };
 const OM6_IS = { sun: 'is the sun, and it shines in the day.', moon: 'is the moon, and we often see it at night.', cloud: 'is a cloud, floating high in the sky.', stars: 'are stars, tiny dots of light far, far away.' };
 // Which one is the sun? Which one is the moon? Which one is a cloud? Which one shows the stars? Three things, the one asked and two others,
-// a quarter of the time each; the sun is never a tile beside a question that asks for the stars, since the sun is a star too. Keyed by
+// a quarter of the time each; the sun is never a tile beside a question that asks for the stars, since the sun is a star too, and so it
+// stands beside the moon or a cloud every time either is asked, so that no tile is tapped right more often than another by habit. Keyed by
 // the thing asked.
 const OM6_WHICH_ASK = { sun: 'Which one is the sun?', moon: 'Which one is the moon?', cloud: 'Which one is a cloud?', stars: 'Which one shows the stars?' };
 const OM6_WHICH_SAY = { sun: 'The sun. It shines in the day, and it keeps us warm.', moon: 'The moon. We often see the moon at night.', cloud: 'The cloud. Clouds float high in the sky.', stars: 'The stars. Stars look like tiny dots of light.' };
-function om6Which(rng, age) { const ask = pick(rng, ['sun', 'moon', 'cloud', 'stars']); const others = shuffle(rng, ['sun', 'moon', 'cloud', 'stars'].filter((x) => x !== ask && !(ask === 'stars' && x === 'sun'))).slice(0, 2);
+function om6Which(rng, age) { const ask = pick(rng, ['sun', 'moon', 'cloud', 'stars']);
+  const others = ask === 'stars' ? shuffle(rng, ['moon', 'cloud']) : ask === 'sun' ? shuffle(rng, ['moon', 'cloud', 'stars']).slice(0, 2) : ['sun', pick(rng, ['moon', 'cloud', 'stars'].filter((x) => x !== ask))];
   const tiles = [ask, ...others].map((is) => [is, om6Tile(rng, is, age)]); const answer = tiles[0][1];
   return { type: 'choice', story: null, prompt: OM6_WHICH_ASK[ask], choices: shuffle(rng, tiles.map(([, c]) => c)), answer, aboutWords: [`om6 which ${ask}`],
     explain: OM6_WHICH_SAY[ask], visual: null, explainVisual: null,
@@ -43994,15 +43997,17 @@ function om6Night(rng, age) { const ask = pick(rng, ['night', 'day']); const day
   return { type: 'choice', story: null, prompt: `Which picture shows the ${ask} sky?`, choices: shuffle(rng, [day, night]), answer, aboutWords: [`om6 night ${ask}`],
     explain: ask === 'night' ? 'The dark sky. At night, the sky is dark, and we see the stars.' : 'The bright sky. In the day, the sun shines, and the sky is bright.', visual: null, explainVisual: null,
     whyNot: { [other]: other === day ? { name: 'The bright sky', why: 'has the sun in it, so it is the day sky.' } : { name: 'The dark sky', why: 'has the stars in it, so it is the night sky.' } }, alsoRight: [] }; }
-// Which one do we see at night? (the moon or the stars, beside the sun) Which one do we see in the day? (the sun or a cloud, beside the
-// stars). A cloud is never asked about at night, and the moon is never a wrong answer for the day, since we sometimes see it then too.
-// Keyed by the time and the thing.
-const OM6_WHEN_SAY = { moon: 'The moon. We often see the moon at night.', stars: 'The stars. At night, the sky is dark, and we see the stars.', sun: 'The sun. The sun shines in the day.', cloud: 'The cloud. In the day, we often see clouds.' };
-function om6When(rng, age) { const at = pick(rng, ['night', 'day']); const ans = at === 'night' ? pick(rng, ['moon', 'stars']) : pick(rng, ['sun', 'cloud']); const wrong = at === 'night' ? 'sun' : 'stars';
-  const a = om6Tile(rng, ans, age); const w = om6Tile(rng, wrong, age);
-  return { type: 'choice', story: null, prompt: age === 3 ? `Which one do we see ${at === 'night' ? 'at night' : 'in the day'}?` : `Which of these do we see ${at === 'night' ? 'at night' : 'in the day'}?`, choices: shuffle(rng, [a, w]), answer: a, aboutWords: [`om6 when ${at} ${ans}`],
+// Which one do we see at night? Which one do we see when the sky is dark? (the stars, beside the sun) Which one do we see in the day?
+// Which one do we see when the sky is bright? (the sun, beside the stars) A quarter of the time each. The moon and a cloud are left out:
+// we sometimes see the moon in the day and a cloud at night, so neither can be wrong here, and a tile that is only ever right would be
+// tapped right by habit; the day sky and the night sky with them are the told bank's. Keyed by the words asked.
+const OM6_WHEN = [['at night', true], ['when the sky is dark', true], ['in the day', false], ['when the sky is bright', false]];
+const OM6_WHEN_SAY = { stars: 'The stars. At night, the sky is dark, and we see the stars.', sun: 'The sun. The sun shines in the day.' };
+function om6When(rng, age) { const [at, night] = pick(rng, OM6_WHEN); const ans = night ? 'stars' : 'sun'; const wrong = night ? 'sun' : 'stars';
+  const a = `sky:${ans}`; const w = `sky:${wrong}`;
+  return { type: 'choice', story: null, prompt: age === 3 ? `Which one do we see ${at}?` : `Which of these do we see ${at}?`, choices: shuffle(rng, [a, w]), answer: a, aboutWords: [`om6 when ${at}`],
     explain: OM6_WHEN_SAY[ans], visual: null, explainVisual: null,
-    whyNot: { [w]: wrong === 'sun' ? { name: 'The sun', why: 'shines in the day, and we do not see it at night.' } : { name: 'The stars', why: 'are hidden by the sun\'s bright light in the day.' } }, alsoRight: [] }; }
+    whyNot: { [w]: wrong === 'sun' ? { name: 'The sun', why: 'shines in the day, and we do not see it at night.' } : { name: 'The stars', why: 'shine at night, and we do not see them in the day.' } }, alsoRight: [] }; }
 // Yes or no (pre-K 3), three kinds a third of the time each. This thing: Is this the sun? the moon? a cloud? Are these stars? under one
 // thing drawn, the thing named drawn three times in six (the sun's picture never asked about as stars), so a picture or a name alone tells
 // little. This sky: Is this the night sky? Is this the day sky? under a sky drawn, half the time each. What we see: the sun shining at night
@@ -44045,18 +44050,21 @@ function om6Told(rng) { const sorts = ['day', 'day-moon', 'night', 'night-moon']
     explain: OM6_TOLD_SAY[heard], visual: null, explainVisual: null,
     whyNot: Object.fromEntries(tiles.slice(1).map(([x, c]) => [c, { name: name(x), why: why(x) }])), alsoRight: [] }; }
 // Which one gives us daylight? Which one is the star closest to us? (the sun) Which one is made of tiny drops of water? Which one can bring
-// rain? (a cloud) Which one looks different from night to night? (the moon) Which one shows stars far, far away? (the stars) Three things,
-// the one asked and two the facts rule out (the sun is never beside the stars far away, a cloud never beside the moon's shapes, since
-// clouds change shape too), a sixth of the time each. Keyed by the fact.
+// rain? (a cloud) Which one looks different from night to night? Which one is a big ball of rock? (the moon) Which one shows stars far,
+// far away? Which one looks like tiny dots of light? (the stars) Two facts a thing, so each is the answer a quarter of the time. Three things,
+// the one asked and two the facts rule out (a cloud never beside the moon's shapes, since clouds change shape too; the sun, a star but the
+// closest one, may stand beside stars far, far away). Keyed by the fact.
 const OM6_FACTS = [
   { ask: 'Which one gives us daylight?', is: 'sun', not: ['moon', 'cloud', 'stars'], say: 'The sun. The sun gives us daylight.', why: { moon: 'does not make its own light.', cloud: 'is made of tiny drops of water.', stars: 'are far, far away, tiny dots of light.' } },
   { ask: 'Which one is the star closest to us?', is: 'sun', not: ['moon', 'cloud', 'stars'], say: 'The sun. The sun is the star closest to us.', why: { moon: 'is not a star.', cloud: 'is not a star, and it is made of tiny drops of water.', stars: 'are far, far away.' } },
   { ask: 'Which one is made of tiny drops of water?', is: 'cloud', not: ['sun', 'moon', 'stars'], say: 'The cloud. Clouds are made of tiny drops of water.', why: { sun: 'is a star, so big and bright.', moon: 'is a big ball of rock.', stars: 'are far, far away, tiny dots of light.' } },
   { ask: 'Which one can bring rain?', is: 'cloud', not: ['sun', 'moon', 'stars'], say: 'The cloud. Clouds can bring rain.', why: { sun: 'gives us daylight, and it keeps us warm.', moon: 'is a big ball of rock.', stars: 'are far, far away, tiny dots of light.' } },
   { ask: 'Which one looks different from night to night?', is: 'moon', not: ['sun', 'stars'], say: 'The moon. It looks different from night to night, and it is always the same moon.', why: { sun: 'shines in the day, and we do not see it at night.', stars: 'are far, far away, tiny dots of light.' } },
-  { ask: 'Which one shows stars far, far away?', is: 'stars', not: ['moon', 'cloud'], say: 'The stars. The other stars are far, far away.', why: { moon: 'is not a star.', cloud: 'is made of tiny drops of water.' } },
+  { ask: 'Which one is a big ball of rock?', is: 'moon', not: ['sun', 'cloud', 'stars'], say: 'The moon. The moon is a big ball of rock.', why: { sun: 'is a star, so big and bright.', cloud: 'is made of tiny drops of water.', stars: 'are far, far away, tiny dots of light.' } },
+  { ask: 'Which one shows stars far, far away?', is: 'stars', not: ['moon', 'cloud', 'sun'], say: 'The stars. The other stars are far, far away.', why: { moon: 'is a big ball of rock.', cloud: 'is made of tiny drops of water.', sun: 'is so close that it looks big and bright.' } },
+  { ask: 'Which one looks like tiny dots of light?', is: 'stars', not: ['sun', 'moon', 'cloud'], say: 'The stars. Stars look like tiny dots of light, because they are far, far away.', why: { sun: 'is so close that it looks big and bright.', moon: 'is a big ball of rock.', cloud: 'is made of tiny drops of water.' } },
 ];
-function om6Fact(rng) { const f = pick(rng, OM6_FACTS); const others = shuffle(rng, f.not).slice(0, 2); const tiles = [f.is, ...others].map((is) => [is, om6Tile(rng, is, 4)]);
+function om6Fact(rng) { const f = om6Weighed(rng, OM6_FACTS); const others = shuffle(rng, f.not).slice(0, 2); const tiles = [f.is, ...others].map((is) => [is, om6Tile(rng, is, 4)]);
   return { type: 'choice', story: null, prompt: f.ask, choices: shuffle(rng, tiles.map(([, c]) => c)), answer: tiles[0][1], aboutWords: [`om6 fact ${OM6_FACTS.indexOf(f)}`],
     explain: f.say, visual: null, explainVisual: null,
     whyNot: Object.fromEntries(tiles.slice(1).map(([is, c]) => [c, { name: OM6_NAME[is], why: f.why[is] }])), alsoRight: [] }; }
@@ -44072,17 +44080,19 @@ function om6Moon(rng) { const want = pick(rng, OM6_MOONS[4]); const tiles = OM6_
     explain: `${OM6_TONIGHT_NAME[want]}. Tonight the moon looks ${om6Looks(want)}.`, visual: null, explainVisual: null,
     whyNot: Object.fromEntries(OM6_MOONS[4].filter((t) => t !== want).map((t) => [`sky:${t}`, { name: OM6_TONIGHT_NAME[t], why: `is the moon when it looks ${om6Looks(t)}.` }])), alsoRight: [] }; }
 // Yes or no (pre-K 4), two kinds. This thing (three times in four): Is this the sun? the moon? a cloud? Are these stars? under one thing
-// drawn, the moon in any of its three shapes, as pre-K 3's. Star or not (once in four): Is the sun a star? (Yes) Is the moon a star? (No),
-// half the time each. Keyed by kind and thing.
+// drawn, the moon in any of its three shapes, as pre-K 3's. What it is (once in four): Is the sun a star? (Yes) Is the moon a star? (No)
+// Is the moon a big ball of rock? (Yes) Is the sun a big ball of rock? (No), a quarter of that time each, so the sun and the moon are each
+// Yes as often as No. Keyed by kind and thing.
 const OM6_YN4 = [
   ...['sun', 'moon', 'cloud', 'stars'].flatMap((a) => ['sun', 'moon', 'cloud', 'stars'].filter((b) => !(a === 'stars' && b === 'sun')).map((b) => ({ kind: 'this', named: a, drawn: b, yes: a === b, w: a === b ? 3 : 1 }))),
-  { kind: 'star', is: 'sun', yes: true, w: 4.5 }, { kind: 'star', is: 'moon', yes: false, w: 4.5 }];
+  { kind: 'star', is: 'sun', yes: true, w: 2.25 }, { kind: 'star', is: 'moon', yes: false, w: 2.25 }, { kind: 'rock', is: 'moon', yes: true, w: 2.25 }, { kind: 'rock', is: 'sun', yes: false, w: 2.25 }];
 function om6YesNo4(rng) { const r = om6Weighed(rng, OM6_YN4); const answer = r.yes ? 'Yes' : 'No'; const wrong = r.yes ? 'No' : 'Yes';
   if (r.kind === 'this') return om6ThisRow(rng, r, 4);
-  const rule = r.is === 'sun' ? 'the sun is a star, the star closest to us' : 'the moon is not a star, and it shines with light from the sun';
-  return { type: 'choice', story: null, prompt: `Is the ${r.is} a star?`, choices: yesNo(rng), answer, aboutWords: [`om6 yesno star ${r.is}`],
+  const rule = r.is === 'sun' ? 'the sun is a star, the star closest to us' : r.kind === 'star' ? 'the moon is not a star, and it shines with light from the sun' : 'the moon is a big ball of rock';
+  const what = r.kind === 'star' ? 'a star' : 'a big ball of rock';
+  return { type: 'choice', story: null, prompt: `Is the ${r.is} ${what}?`, choices: yesNo(rng), answer, aboutWords: [`om6 yesno ${r.kind} ${r.is}`],
     explain: `${answer}. ${om6Cap(rule)}.`, visual: null, explainVisual: null,
-    whyNot: { [wrong]: { name: wrong, why: `would mean the ${r.is} is ${r.yes ? 'not ' : ''}a star, but ${rule}.` } }, alsoRight: [] }; }
+    whyNot: { [wrong]: { name: wrong, why: `would mean the ${r.is} is ${r.yes ? 'not ' : ''}${what}, but ${rule}.` } }, alsoRight: [] }; }
 Object.assign(GENERATORS, {
   'p3-sky-which': (rng) => om6Which(rng, 3), 'p3-sky-night': (rng) => om6Night(rng, 3), 'p3-sky-when': (rng) => om6When(rng, 3), 'p3-sky-yesno': (rng) => om6YesNo3(rng), 'p3-sky-told': (rng) => om6Told(rng),
   'p4-sky-which': (rng) => om6Which(rng, 4), 'p4-sky-fact': (rng) => om6Fact(rng), 'p4-sky-when': (rng) => om6When(rng, 4), 'p4-sky-moon': (rng) => om6Moon(rng), 'p4-sky-yesno': (rng) => om6YesNo4(rng),

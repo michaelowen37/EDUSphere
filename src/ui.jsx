@@ -3386,11 +3386,14 @@ function OM5Shade({ show = '', size = 300, tile = false, paper = false }) {
   const e = tile && C.mode === 'dark' && !paper ? OM5UI_RIM : OM5UI_INK;
   const sc = om5Of(`shade:${show}`) ? om5Scene(show) : null; if (!sc) return null;
   const backdrop = !/^toys?\./.test(show); const room = /^(wall|lamp)\./.test(show);
+  // The frame is at least about two screen pixels wide at any size (1.5 drawing units on a big picture), so on a small tile in a More
+  // Info box its edge still reads against the box (paper-edges read a 96-pixel wall shadow's thinner frame at 84 percent).
+  const fw = Math.max(1.5, (2.2 * sc.w) / Math.max(1, size));
   return (
     <svg viewBox={`0 0 ${sc.w} ${sc.h}`} width={size} height={Math.round((size * sc.h) / sc.w)} role="img" aria-label={describeChoice(`shade:${show}`)} data-shade={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
       {room ? <rect x="0" y="0" width={sc.w} height={sc.h} fill="#E6DAC2" /> : null}
       {om5uiPieces(sc, e)}
-      {backdrop ? <rect x="0.75" y="0.75" width={sc.w - 1.5} height={sc.h - 1.5} rx="3" fill="none" stroke={e} strokeWidth="1.5" /> : null}
+      {backdrop ? <rect x={fw / 2} y={fw / 2} width={sc.w - fw} height={sc.h - fw} rx="3" fill="none" stroke={e} strokeWidth={fw} /> : null}
     </svg>
   );
 }

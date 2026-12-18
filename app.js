@@ -92930,7 +92930,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-18 05:02 AM CST';
+const BUILD_STAMP = '2026-12-18 07:37 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -96797,10 +96797,11 @@ function OM5Shade({ show = '', size = 300, tile = false, paper = false }) {
         return null;
     const backdrop = !/^toys?\./.test(show);
     const room = /^(wall|lamp)\./.test(show);
+    const fw = Math.max(1.5, (2.2 * sc.w) / Math.max(1, size));
     return (react_1.default.createElement("svg", { viewBox: `0 0 ${sc.w} ${sc.h}`, width: size, height: Math.round((size * sc.h) / sc.w), role: "img", "aria-label": describeChoice(`shade:${show}`), "data-shade": show, style: { display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' } },
         room ? react_1.default.createElement("rect", { x: "0", y: "0", width: sc.w, height: sc.h, fill: "#E6DAC2" }) : null,
         om5uiPieces(sc, e),
-        backdrop ? react_1.default.createElement("rect", { x: "0.75", y: "0.75", width: sc.w - 1.5, height: sc.h - 1.5, rx: "3", fill: "none", stroke: e, strokeWidth: "1.5" }) : null));
+        backdrop ? react_1.default.createElement("rect", { x: fw / 2, y: fw / 2, width: sc.w - fw, height: sc.h - fw, rx: "3", fill: "none", stroke: e, strokeWidth: fw }) : null));
 }
 function OE2_SpotGroup({ thing, at = [], box = null, size = 40 }) {
     const gap = Math.round(size * 0.2);

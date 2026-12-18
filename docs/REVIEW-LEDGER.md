@@ -2,7 +2,7 @@
 
 Generated 2026-12-17 by tools/review-ledger.mjs. What Mikey wants from the review is in docs/FABLE-REVIEW.md; this file is the work list, in order. To mark an item reviewed, add its key to "reviewed" in docs/review-status.json with the pass that did it (keys look like module:saving-investing-and-risk, course-story:econ-9, game:dots-kite, wonder:w-grown-the-rumor), then run the tool again.
 
-Reviewed to the full standard so far: 285 of 1664 items; first pass only (accuracy, punctuation, audio tags): 0 (796 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 464 Wonder questions). Colons today: 2155 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
+Reviewed to the full standard so far: 285 of 1665 items; first pass only (accuracy, punctuation, audio tags): 0 (797 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 464 Wonder questions). Colons today: 2155 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
 
 ## 1. Every module, in review order (pre-K first, then up through college)
 
@@ -46,6 +46,7 @@ Reviewed to the full standard so far: 285 of 1664 items; first pass only (accura
 |  | PK3 | Very first steps | Heavy and light (`heavy-and-light`) | 0 | Stay, painting, stay! (S4432) | 0 | p3-heavy-which, p3-heavy-lift, p3-heavy-yesno, p3-heavy-scale, p3-heavy-too |
 |  | PK3 | Very first steps | Now, next and later (`now-next-later`) | 0 | none |  | p3-day-next, p3-day-later, p3-day-when, p3-day-yesno, p3-day-told |
 |  | PK3 | Very first steps | Our class graph (`our-class-graph`) | 2 | none |  | p3-graph-put, p3-graph-make, p3-graph-more, p3-graph-count, p3-graph-yesno |
+|  | PK3 | Very first steps | Balls, blocks, cans and cones (`balls-blocks-cans-cones`) | 0 | none |  | p3-solid-same, p3-solid-do, p3-solid-part, p3-solid-yesno, p3-solid-feel |
 |  | PK3 | Very first steps | Count to ten (`count-to-ten`) | 0 | The basket car (S4347) | 0 | p3-ten-after, p3-ten-missing, p3-ten-right, p3-ten-who, p3-ten-yesno |
 |  | PK3 | Very first steps | Quick look (`quick-look`) | 1 | Before they melt (S4357) | 0 | p3-quick-dots, p3-quick-mixed, p3-quick-things, p3-quick-shapes, p3-quick-yesno |
 |  | PK3 | Very first steps | Show how many (`show-how-many`) | 1 | What his hand said (S4367) | 0 | p3-show-hand, p3-show-things, p3-show-same, p3-show-not, p3-show-yesno |

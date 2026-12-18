@@ -465,6 +465,10 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK3.IV.C.4', text: 'Child demonstrates emerging directionality (e.g., top to bottom, left to right), though placement may be inconsistent.', moduleIds: ['first-marks'] },
       { framework: 'CCSS', code: 'ELOF.P-PMP.3', text: 'Demonstrates increasing control, strength, and coordination of small muscles.', moduleIds: ['first-marks', 'three-dots'] },
       { framework: 'TEKS', code: 'PK3.V.B.1', text: 'Child recognizes two-dimensional shapes including circles, squares, rectangles, and triangles regardless of size and orientation.', moduleIds: ['triangles-too', 'rectangles-too'] },
+      // Pass OM (engineer E4): Balls, blocks, cans and cones, the sphere, the cube, the cylinder and the cone explored with real things a young
+      // child handles, a ball, a block, a drum and a party hat among them, and what hands find, rolling, stacking, flat sides, corners and a
+      // point, in part (the child's own hands-on experiences with real objects are the child's own), and joins the P-MATH 9 row below.
+      { framework: 'TEKS', code: 'PK3.V.B.2', text: 'Child explores three-dimensional shapes including spheres, cubes, cylinders, and cones through hands-on experiences with real objects.', moduleIds: ['balls-blocks-cans-cones'] },
       // Pass OF (engineer E1): Make a shape, the four shapes made from their sides with craft sticks, yarn and play dough, in part (the child's
       // own making with real materials, with a grown-up, is the child's own), and joins the P-MATH 9 row below.
       { framework: 'TEKS', code: 'PK3.V.B.3', text: 'Child creates shapes including circles, squares, rectangles, and triangles using materials and/or manipulatives with support.', moduleIds: ['make-a-shape'] },
@@ -547,7 +551,7 @@ const PREK_TAUGHT = [
       { framework: 'CCSS', code: 'ELOF.P-SE.6', text: 'Expresses a broad range of emotions and recognizes these emotions in self and others.', moduleIds: ['four-feelings', 'help-a-friend'] },
       { framework: 'CCSS', code: 'ELOF.P-SE.7', text: 'Expresses care and concern toward others.', moduleIds: ['help-a-friend'] },
       { framework: 'CCSS', code: 'ELOF.P-SE.8', text: 'Manages emotions with increasing independence.', moduleIds: ['four-feelings'] },
-      { framework: 'CCSS', code: 'ELOF.P-MATH.9', text: 'Identifies, describes, compares, and composes shapes.', moduleIds: ['triangles-too', 'rectangles-too', 'make-a-shape'] },
+      { framework: 'CCSS', code: 'ELOF.P-MATH.9', text: 'Identifies, describes, compares, and composes shapes.', moduleIds: ['triangles-too', 'rectangles-too', 'make-a-shape', 'balls-blocks-cans-cones'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.10', text: 'Explores the positions of objects in space.', moduleIds: ['in-on-under'] },
       // Pass MR (Mikey: "I think we should go ahead and implement the new recommendations from the 2027 Pre-K Guidelines Review
       // Committee."): 2027 outcomes the lessons already teach, cited since the requote (docs/standards/tea-pk3-2027-recommended.txt).

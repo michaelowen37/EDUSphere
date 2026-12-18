@@ -6746,6 +6746,76 @@ function PREK3_MODULES() { return [
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.D.4 (participates in group activities of collecting data and contributing to creating a simple graph or chart with adult support.), in part, since the lesson teaches collecting data as a class, every friend asked which animal they like best and a grown-up keeping track, and a picture graph made from the answers, one picture for each friend in the row of the animal that friend likes best, every picture the same size and every row starting at the same side, so the longer row has more and counting a row tells how many, and asks the child which row a new friend\'s picture goes in, which graph shows what friends told, which row has more, how many friends like an animal best, and yes or no about which row is longer, the grown-up who keeps track and the voice the support, with a turn of the child\'s own to ask a grown-up which animal they like best and tell which row their picture goes in, while the child\'s own taking part in a group activity of collecting data and making a graph with the class is the child\'s own, which the app cannot see or hear, and Head Start ELOF Goal P-SCI 6 (analyzes results, draws conclusions, and communicates results), whose 36 to 48 month progression reads "With adult assistance, analyzes and interprets data. Draws conclusions and provides simple descriptions of results. For example, an adult suggests counting how many dolls can be supported by a bridge before it breaks and along with the children counts, "One, two, three dolls. What happened when we put on the next doll?" A child says, "The bridge broke!"", in part, since the lesson reads a graph\'s data with the voice as the adult assistance, counting a row and finding which row has more, the conclusion that more friends like that animal best, while the child\'s own simple descriptions of results in talk, and results of an investigation such as the bridge, are the child\'s own.'],
     generators: ['p3-graph-put', 'p3-graph-make', 'p3-graph-more', 'p3-graph-count', 'p3-graph-yesno'],
   },
+  // Balls, blocks, cans and cones (pass OM, engineer E4, PK3 V.B.2 in part with Head Start's P-MATH 9 in part; the lead's brief, engineer
+  // E4's words). In plain terms: solid shapes are things we can hold, and our hands find what each one is like. A ball and a beach ball are
+  // spheres, round all over, so they roll every way and do not stack; a block and a present are cubes, with flat sides and corners, so they
+  // stack and do not roll, each flat side a square; a drum and a can are cylinders, which roll on their curved side, stand still on their
+  // flat end and stack, each flat end a circle; and a party hat and a play cone are cones, with a point at the top and a round bottom, which
+  // roll round and round in a circle on their side. The names sphere, cube, cylinder and cone are said beside the everyday words, as the
+  // outcome names them, but no question asks for a name alone: pre-K 3 explores the shapes (pre-K 4's Match the solids recognizes them by
+  // name), so every question asks by the look of a shape drawn beside the things, by what a thing does or by what it has. The lesson models
+  // each way its banks ask in the bank's own words with the answer next: which one has the same shape as a shape drawn, which one rolls or
+  // stacks and which one does not, which one has a point or corners and which one has none, which one is round all over, yes or no about
+  // what a thing does and has, and, from what a child feels with eyes shut, which one it is. A cone's bottom is said to be round, never flat, since a party hat and a play
+  // cone are open there; no question asks whether a cone stacks (play cones are stacked one inside another) or has corners, or whether a
+  // block has a point, since a child could fairly call a block's corner a point. The things are big and closed: a big ball and a beach ball,
+  // never a marble or a small ball, a closed, smooth can, a play cone in a gym or a yard, never at a road, and no food (no ice cream cone,
+  // which Match the solids uses at pre-K 4). V.B.2's hands-on experiences with real objects are the child's own, which the app cannot see,
+  // so the turn asks the child to roll a big ball, stack two blocks and feel their sides with a grown-up near. Anouk and Osman, new names
+  // read against every early-years name by their letters and their sound, play on the rug with their teacher in its painting, P257, and its
+  // first line. It builds on Rectangles, which tells the circle, the square and the other flat shapes apart by their corners and sides.
+  // Line 19, the turn, shows no picture; every other line shows the things it names, drawn by OM4Thing in src/ui.jsx, or a shape beside them.
+  {
+    id: 'balls-blocks-cans-cones',
+    skill: 'Shapes',
+    order: 42,
+    requires: ['rectangles-too'],
+    requiresWhy: 'Balls, blocks, cans and cones finds the square on a block\'s flat side and the circle on a can\'s flat end, and tells shapes apart by their corners, sides and points, so it builds on Rectangles, which tells the circle, the square, the triangle and the rectangle apart by their corners and sides.',
+    title: 'Balls, blocks, cans and cones',
+    tagline: 'Shapes we can hold',
+    lesson: {
+      paragraphs: ['Some shapes are things we can hold, like a ball, a block, a drum and a party hat. Our hands find what each shape is like.',
+        'A ball is a sphere, round all over, so it rolls every way. A block is a cube, with flat sides and corners, so it stacks and does not roll. Each flat side of a block is a square.',
+        'A drum or a can is a cylinder. It rolls on its curved side, and it stands still on its flat end, and each flat end is a circle. A party hat or a play cone is a cone, with a point at the top and a round bottom. On its side, a cone rolls round and round in a circle.',
+        'Try it with a grown-up near. Roll a big ball, stack two big blocks, and feel each shape with your hands.'],
+      keyIdea: 'A ball rolls every way, a block stacks, a can rolls and stacks, and a cone has a point.',
+      example: { kind: 'pair', a: { kind: 'real', show: ['ball'] }, b: { kind: 'solid', name: 'sphere' }, caption: 'A ball is shaped like a sphere, round all over.' },
+      // P257 paints Anouk rolling a big ball and Osman stacking two big blocks on the rug, their teacher beside them, on the first line, which
+      // names them (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the ball, the block, the drum and the party hat shows.
+      pictures: [{ serial: 'P257', alt: 'Two small children playing on a round classroom rug with their teacher, a girl with dark auburn hair in two puffs and medium brown skin in a coral-pink sweatshirt rolling one big red ball across the rug with both hands, a boy with sandy hair in a shaggy mop and light tan skin in a moss-green t-shirt setting one big wooden block on top of another, and their teacher kneeling right beside them, a woman with light brown hair in a loose braid over one shoulder and fair skin in a navy-blue cardigan, a toy drum and a party hat on the rug nearby, all three smiling', step: 0 }],
+      script: [
+        { say: 'Anouk and Osman play on the rug with their teacher. Here are a ball, a block, a drum and a party hat, shapes we hold in our hands!', show: { kind: 'real', show: ['ball', 'block', 'drum', 'hat'] } },
+        { say: 'Anouk rolls the ball across the rug. It is round all over, so it rolls every way, and it is shaped like a sphere.', show: { kind: 'pair', a: { kind: 'real', show: ['ball'] }, b: { kind: 'solid', name: 'sphere' } } },
+        { say: 'Here is a beach ball, round all over too. It is a sphere, just like the ball, so it rolls every way.', show: { kind: 'real', show: ['beachball', 'ball'] } },
+        // The square on a block's flat side, and the circle on a cylinder's flat end, the flat shapes of Rectangles (P-MATH 9's circle and square).
+        { say: 'Osman stacks the blocks. Each block has flat sides and corners, and it is shaped like a cube. Every flat side is a square!', show: { kind: 'pair', a: { kind: 'real', show: ['block'] }, b: { kind: 'solid', name: 'cube' } } },
+        { say: 'Because its flat sides and corners stop it, a block does not roll. Blocks stack, one on top of another, flat side on flat side.', show: { kind: 'real', show: ['block'] } },
+        { say: 'This present is a cube too, with flat sides and corners, just like the block. So the present stacks, and it does not roll.', show: { kind: 'real', show: ['present', 'block'] } },
+        { say: 'Now look at the drum, shaped like a cylinder. It has a curved side and two flat ends, and each flat end is a circle!', show: { kind: 'pair', a: { kind: 'real', show: ['drum'] }, b: { kind: 'solid', name: 'cylinder' } } },
+        { say: 'A cylinder rolls on its curved side, and it stands still on its flat end. The can is a cylinder too, so cans and drums stack, flat end on flat end.', show: { kind: 'real', show: ['can', 'drum'] } },
+        // A cone's bottom is round, never said to be flat: a party hat and a play cone are open there.
+        { say: 'Here is a party hat, shaped like a cone. A cone has a point at the top, and its bottom is round.', show: { kind: 'pair', a: { kind: 'real', show: ['hat'] }, b: { kind: 'solid', name: 'cone' } } },
+        { say: 'This play cone is a cone too, with a point at the top, like the party hat. When a cone lies on its side, it rolls round and round in a circle.', show: { kind: 'real', show: ['playcone', 'hat'] } },
+        // The same kind, in its bank's own words with its answer next: the shape drawn above, the things below.
+        { say: 'Look at this shape. Which one has the same shape? The can has the same shape, since it is a cylinder too. The ball is a sphere, and the block is a cube.', show: { kind: 'pair', stack: true, a: { kind: 'solid', name: 'cylinder' }, b: { kind: 'real', show: ['ball', 'can', 'block'] } } },
+        // The do kind, its four ways.
+        { say: 'Which one rolls? The ball rolls every way, because it is round all over. Which one does not roll? The block, since its flat sides and corners stop it.', show: { kind: 'real', show: ['ball', 'block'] } },
+        { say: 'Which one stacks? The drum stacks, standing on its flat end. Which one does not stack? The beach ball, because it is round all over and rolls off.', show: { kind: 'real', show: ['drum', 'beachball'] } },
+        // The part kind, its five ways.
+        { say: 'Which one has a point? The play cone has a point at the top. Which one has no point? The ball has no point, because it is round all over. Which one is round all over? The ball, with no point and no corners at all.', show: { kind: 'real', show: ['playcone', 'ball'] } },
+        { say: 'Which one has corners? The present has corners, with its flat sides. Which one has no corners? The drum, with its curved side and two flat ends.', show: { kind: 'real', show: ['present', 'drum'] } },
+        // The yes or no kind, its five ways, Yes and No each.
+        { say: 'Does the block roll? No, its flat sides and corners stop it. Does the can roll? Yes, it rolls on its curved side. Does the can stack? Yes, it stands still on its flat end, so cans stack.', show: { kind: 'real', show: ['block', 'can'] } },
+        { say: 'Is the party hat round all over? No, it has a point at the top. Does the party hat have a point? Yes! Does the ball have corners? No, because it is round all over.', show: { kind: 'real', show: ['hat', 'ball'] } },
+        // The feel kind: what hands find, heard, with the two things to tap.
+        { say: 'Listen. Osman shuts his eyes and feels something with his hands. It has flat sides and corners. Which one is it? The block, since the ball has no corners at all!', show: { kind: 'real', show: ['ball', 'block'] } },
+        { say: 'Now you try, with your grown-up near. Roll a big ball, stack two blocks, and feel their sides with your hands!', show: null },
+        { say: 'Balls, blocks, cans and cones are shapes we hold. A ball rolls every way, a block stacks, a can rolls and stacks, and a play cone has a point.', show: { kind: 'real', show: ['ball', 'block', 'can', 'playcone'] } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.2 (explores three-dimensional shapes including spheres, cubes, cylinders, and cones through hands-on experiences with real objects.), in part, since the lesson explores all four shapes with real objects a young child handles, a ball and a beach ball for the sphere, a block and a present for the cube, a drum and a can for the cylinder, and a party hat and a play cone for the cone, each drawn beside its shape and named with its everyday word, and teaches what hands find, a sphere round all over that rolls every way, a cube with flat sides and corners that stacks and does not roll, a cylinder that rolls on its curved side and stands still on its flat end, and a cone with a point at the top that rolls round in a circle, and asks the child which thing has the same shape as a shape drawn, which one rolls or stacks and which one does not, which one has a point or corners and which one has none, which one is round all over, yes or no about what a thing does and has, and which thing a child feels with eyes shut, with a turn of the child\'s own to roll a big ball, stack two blocks and feel their sides with a grown-up near, while the child\'s own hands-on experiences with real objects are the child\'s own, which the app cannot see (EARMARKS E12), and Head Start ELOF Goal P-MATH 9 (identifies, describes, compares, and composes shapes), whose 36 to 48 month progression reads "Recognizes and names typical circle, square, and sometimes a triangle. With adult support, matches some shapes that are different sizes and orientations.", in part, since the lesson identifies, describes and compares four solid shapes by what they do and what they have, and names the square on each flat side of a block and the circle on each flat end of a drum, the voice the adult support, while the triangle, and matching shapes of different sizes and orientations, are taught in Triangles and Rectangles, composing shapes is taught in Make a shape, and the child\'s own handling of real objects is the child\'s own (EARMARKS E12).'],
+    generators: ['p3-solid-same', 'p3-solid-do', 'p3-solid-part', 'p3-solid-yesno', 'p3-solid-feel'],
+  },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
   // terms: counting by rote is saying the numbers in order from memory, starting with one, each number its own word (P-MATH 1's 36 to 48
   // month progression), the same order every time (the stable-order principle, Ian Thompson's The principal counting principles). The
@@ -43151,6 +43221,119 @@ Object.assign(GENERATORS, {
   'p4-add-now': (rng) => om3AddNow(rng), 'p4-add-which': (rng) => om3AddWhich(rng), 'p4-add-yesno': (rng) => om3YesNo(rng, 'in'), 'p4-add-story': (rng) => om3StoryQ(rng, 'in'), 'p4-add-make': (rng) => om3Make(rng, 'in'),
   'p4-take-left': (rng) => om3TakeLeft(rng), 'p4-take-which': (rng) => om3TakeWhich(rng), 'p4-take-yesno': (rng) => om3YesNo(rng, 'out'), 'p4-take-story': (rng) => om3StoryQ(rng, 'out'), 'p4-take-make': (rng) => om3Make(rng, 'out'),
 });
+// Balls, blocks, cans and cones (pre-K 3) (pass OM, engineer E4; PK3 V.B.2 in part, the lead's brief, engineer E4's words). In plain
+// terms: eight real things a young child holds, two for each solid shape (OM4_THINGS), and what each shape does and has (OM4_SOLIDS): a
+// sphere rolls every way, is round all over and does not stack; a cube stacks, has flat sides and corners and does not roll; a cylinder
+// rolls on its curved side and stacks on its flat end; a cone has a point at the top and rolls round in a circle on its side. A fact a
+// child could fairly read either way is never asked (null): whether a cone stacks (play cones are stacked one inside another), whether a
+// cone has corners or a block has a point (a corner is pointy, and a cone's point is a corner to a mathematician). Every answer and every
+// reason is worked out from these two tables, never written by hand.
+export const OM4_THINGS = {
+  ball: { name: 'ball', solid: 'sphere' }, beachball: { name: 'beach ball', solid: 'sphere' },
+  block: { name: 'block', solid: 'cube' }, present: { name: 'present', solid: 'cube' },
+  drum: { name: 'drum', solid: 'cylinder' }, can: { name: 'can', solid: 'cylinder' },
+  hat: { name: 'party hat', solid: 'cone' }, playcone: { name: 'play cone', solid: 'cone' },
+};
+export const OM4_SOLIDS = {
+  sphere: { roll: true, stack: false, round: true, point: false, corners: false, with: 'round all over' },
+  cube: { roll: false, stack: true, round: false, point: null, corners: true, with: 'with flat sides and corners' },
+  cylinder: { roll: true, stack: true, round: false, point: false, corners: false, with: 'with a curved side and two flat ends' },
+  cone: { roll: true, stack: null, round: false, point: true, corners: null, with: 'with a point at the top' },
+};
+// An own key of the things table, never one an object has by its kind (as om1Has).
+const om4Has = (t) => typeof t === 'string' && Object.prototype.hasOwnProperty.call(OM4_THINGS, t);
+export const om4Name = (t) => (om4Has(t) ? OM4_THINGS[t].name : t);
+export const om4SolidOf = (t) => (om4Has(t) ? OM4_THINGS[t].solid : null);
+const om4Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const om4The = (t) => `the ${om4Name(t)}`;
+// A tile read: real:drum is the drum drawing.
+export const om4Of = (c) => { const m = /^real:([a-z]+)$/.exec(String(c)); return m && om4Has(m[1]) ? m[1] : null; };
+export const om4Said = (c) => { const t = om4Of(c); return t ? om4The(t) : null; };
+// The words a lesson line may name a drawing by, for the scripts test's rule that a line names every picture it shows: each thing by its
+// own word, the ball never by a beach ball's, a can never by the verb, which no line of the lesson says.
+const OM4_HEARD = { ball: '(?<!beach )balls?', beachball: 'beach balls?', block: 'blocks?', present: 'presents?', drum: 'drums?', can: 'cans?', hat: 'party hats?', playcone: 'play cones?' };
+export const om4Heard = (t) => OM4_HEARD[t] || null;
+export const om4Nouns = (v) => [...new Set((v && Array.isArray(v.show) ? v.show : []).filter(om4Has))];
+const om4Pick = (rng, s) => pick(rng, Object.keys(OM4_THINGS).filter((t) => OM4_THINGS[t].solid === s));
+// What a shape does, said of a thing (the block has flat sides, so it stacks), for the explanations and the reasons.
+const OM4_DOES = {
+  roll: { sphere: 'is round all over, so it rolls every way', cylinder: 'rolls on its curved side', cone: 'rolls round and round in a circle, on its side', cube: 'has flat sides and corners, so it does not roll' },
+  stack: { cube: 'has flat sides, so it stacks', cylinder: 'stands on its flat end, so it stacks', sphere: 'is round all over, so it rolls off and does not stack' },
+  round: { sphere: 'is round all over', cube: 'has flat sides and corners', cylinder: 'has two flat ends', cone: 'has a point at the top' },
+  point: { cone: 'has a point at the top', sphere: 'is round all over, with no point', cylinder: 'has a curved side and two flat ends, with no point' },
+  corners: { cube: 'has flat sides and corners', sphere: 'is round all over, with no corners', cylinder: 'has a curved side and two flat ends, with no corners' },
+};
+// Which one has the same shape? A shape drawn (the app's solid), and three things below, one of its shape and one each of two other shapes,
+// either order; the shape drawn is each of the four a quarter of the time and the thing of its shape either of its two, so the things alone
+// tell nothing. Each reason names only the tapped thing's own shape. Keyed by the shape drawn, within its kind.
+function om4Same(rng) { const s = pick(rng, Object.keys(OM4_SOLIDS)); const ans = om4Pick(rng, s); const others = shuffle(rng, Object.keys(OM4_SOLIDS).filter((x) => x !== s)).slice(0, 2).map((x) => om4Pick(rng, x));
+  const choices = shuffle(rng, [ans, ...others].map((t) => `real:${t}`));
+  return { type: 'choice', story: 'Look at this shape.', prompt: 'Which one has the same shape?', choices, answer: `real:${ans}`, aboutWords: [`om4 same ${s}`],
+    explain: `${om4Cap(om4The(ans))}. It is a ${s} too, ${OM4_SOLIDS[s].with}.`, visual: { kind: 'solid', name: s }, explainVisual: null,
+    whyNot: Object.fromEntries(others.map((t) => [`real:${t}`, { name: om4Cap(om4The(t)), why: `is a ${OM4_THINGS[t].solid}, ${OM4_SOLIDS[OM4_THINGS[t].solid].with}, not this shape.` }])), alsoRight: [] }; }
+// Which one rolls? Which one stacks? Which one does not roll? Which one does not stack? Two things of two shapes. The pair of shapes is
+// chosen first, a sphere and a cube, a cylinder and a cube, or a cylinder and a sphere, a third of the time each, and then a way of asking
+// it answers (a sphere and a cube all four, the others two), so each shape is the answer half the time it is shown and neither the pair nor
+// a thing alone tells the answer: a cylinder, which rolls and stacks, is the answer to rolls and stacks and wrong to does not roll and does
+// not stack. A cone is never here: whether a cone stacks is never asked.
+const OM4_DO_PAIRS = [[['sphere', 'cube'], ['roll', 'stack', 'noroll', 'nostack']], [['cylinder', 'cube'], ['roll', 'noroll']], [['cylinder', 'sphere'], ['stack', 'nostack']]];
+const OM4_DO_ASK = { roll: 'Which one rolls?', stack: 'Which one stacks?', noroll: 'Which one does not roll?', nostack: 'Which one does not stack?' };
+function om4Do(rng) { const [pair, ways] = pick(rng, OM4_DO_PAIRS); const way = pick(rng, ways); const fact = way.replace(/^no/, ''); const want = !way.startsWith('no');
+  const [sa] = pair.filter((s) => OM4_SOLIDS[s][fact] === want); const [so] = pair.filter((s) => s !== sa); const a = om4Pick(rng, sa); const o = om4Pick(rng, so);
+  return { type: 'choice', story: null, prompt: OM4_DO_ASK[way], choices: shuffle(rng, [`real:${a}`, `real:${o}`]), answer: `real:${a}`, aboutWords: [`om4 do ${[...pair].sort().join(' ')}`],
+    explain: `${om4Cap(om4The(a))}. It ${OM4_DOES[fact][sa]}.`, visual: null, explainVisual: null,
+    whyNot: { [`real:${o}`]: { name: om4Cap(om4The(o)), why: `${OM4_DOES[fact][so]}.` } }, alsoRight: [] }; }
+// Which one has a point? Which one has no point? Which one has corners? Which one has no corners? Which one is round all over? Two things,
+// a cone or a cube beside a sphere or a cylinder, a quarter of the time each pair, and then a way of asking the pair answers, the point or
+// the corners half the time, so each thing is the answer half the time it is shown and neither thing alone tells the answer: beside a
+// sphere, no point or no corners and round all over a quarter of the time each; beside a cylinder, no point or no corners. Never a cube
+// beside a cone (its corners and the cone's point), and a cylinder is never round all over.
+const OM4_PART_PAIRS = [[['cone', 'sphere'], [['point', 2], ['nopoint', 1], ['round', 1]]], [['cone', 'cylinder'], [['point', 1], ['nopoint', 1]]],
+  [['cube', 'sphere'], [['corners', 2], ['nocorners', 1], ['round', 1]]], [['cube', 'cylinder'], [['corners', 1], ['nocorners', 1]]]];
+const OM4_PART_ASK = { point: 'Which one has a point?', nopoint: 'Which one has no point?', corners: 'Which one has corners?', nocorners: 'Which one has no corners?', round: 'Which one is round all over?' };
+function om4Part(rng) { const [pair, ways] = pick(rng, OM4_PART_PAIRS); const way = pick(rng, ways.flatMap(([w, n]) => Array(n).fill(w))); const fact = way.replace(/^no/, ''); const want = !way.startsWith('no');
+  const [sa] = pair.filter((s) => OM4_SOLIDS[s][fact] === want); const [so] = pair.filter((s) => s !== sa); const a = om4Pick(rng, sa); const o = om4Pick(rng, so);
+  return { type: 'choice', story: null, prompt: OM4_PART_ASK[way], choices: shuffle(rng, [`real:${a}`, `real:${o}`]), answer: `real:${a}`, aboutWords: [`om4 part ${[...pair].sort().join(' ')}`],
+    explain: want ? `${om4Cap(om4The(a))}. It is a ${sa}, ${OM4_SOLIDS[sa].with}.` : `${om4Cap(om4The(a))}. It ${OM4_DOES[fact][sa]}.`, visual: null, explainVisual: null,
+    whyNot: { [`real:${o}`]: { name: om4Cap(om4The(o)), why: way === 'round' ? `${OM4_DOES.round[so]}, so it is not round all over.` : `${OM4_DOES[fact][so]}.` } }, alsoRight: [] }; }
+// Does the block roll? Does the can stack? Is the ball round all over? Does the party hat have a point? Does the present have corners? One
+// thing drawn and asked about. Every question the tables allow is listed (OM4_YESNO_ROWS: each thing and each fact, a fact asked only where
+// the table gives it), and each row is weighed (OM4_YESNO_WEIGHTS) so that the rows of each thing, each shape and each way of asking are Yes
+// half the time and No half the time, as near as the tables allow, and each way of asking comes as often as another: so neither the picture
+// nor a word of the question tells the answer. The weights are worked out once, here, by turns, as Now, next and later's are.
+const OM4_YESNO_ASK = { roll: (T) => `Does ${T} roll?`, stack: (T) => `Does ${T} stack?`, round: (T) => `Is ${T} round all over?`, point: (T) => `Does ${T} have a point?`, corners: (T) => `Does ${T} have corners?` };
+const OM4_YESNO_SAYS = { roll: ['rolls', 'does not roll', 'does'], stack: ['stacks', 'does not stack', 'does'], round: ['is round all over', 'is not round all over', 'is'], point: ['has a point', 'does not have a point', 'does'], corners: ['has corners', 'does not have corners', 'does'] };
+const OM4_YESNO_ROWS = Object.keys(OM4_THINGS).flatMap((t) => Object.keys(OM4_YESNO_ASK).filter((f) => OM4_SOLIDS[OM4_THINGS[t].solid][f] !== null).map((f) => ({ t, f, yes: OM4_SOLIDS[OM4_THINGS[t].solid][f] })));
+const OM4_YESNO_WEIGHTS = (() => { const rows = OM4_YESNO_ROWS; const w = rows.map(() => 1);
+  const keysOf = (r) => [`thing ${r.t}`, `shape ${OM4_THINGS[r.t].solid}`, `way ${r.f}`]; const keys = [...new Set(rows.flatMap(keysOf))];
+  const groups = keys.map((key) => rows.map((r, k) => k).filter((k) => keysOf(rows[k]).includes(key)));
+  for (let turn = 0; turn < 300; turn += 1) { for (const g of groups) { const Y = g.filter((k) => rows[k].yes).reduce((s, k) => s + w[k], 0); const N = g.filter((k) => !rows[k].yes).reduce((s, k) => s + w[k], 0);
+    if (Y > 0 && N > 0) for (const k of g) w[k] *= rows[k].yes ? (Y + N) / (2 * Y) : (Y + N) / (2 * N); }
+    const ways = Object.keys(OM4_YESNO_ASK); const tot = ways.map((f) => rows.reduce((s, r, k) => s + (r.f === f ? w[k] : 0), 0)); const mean = tot.reduce((s, x) => s + x, 0) / ways.length;
+    rows.forEach((r, k) => { w[k] *= mean / tot[ways.indexOf(r.f)]; }); }
+  return w; })();
+function om4YesNo(rng) { const ks = OM4_YESNO_ROWS.map((r, k) => k); const total = ks.reduce((s, k) => s + OM4_YESNO_WEIGHTS[k], 0); let x = rng() * total; let k = ks[ks.length - 1];
+  for (const c of ks) { x -= OM4_YESNO_WEIGHTS[c]; if (x < 0) { k = c; break; } }
+  const { t, f, yes } = OM4_YESNO_ROWS[k]; const s = OM4_THINGS[t].solid; const T = om4The(t); const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+  const [does, doesNot, short] = OM4_YESNO_SAYS[f];
+  return { type: 'choice', story: null, prompt: OM4_YESNO_ASK[f](T), choices: yesNo(rng), answer, aboutWords: [`om4 yesno ${t}`],
+    explain: `${answer}. ${om4Cap(T)} ${OM4_DOES[f][s]}.`, visual: { kind: 'real', show: [t] }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${T} ${doesNot}, but it ${short}.` : `would mean ${T} ${does}, but it ${doesNot}.` } }, alsoRight: [] }; }
+// Listen. Anouk shuts her eyes and feels something with her hands. It has a point at the top. Which one is it? (what hands find) Two things
+// to tap and nothing drawn above. The pair of shapes is chosen first, a sphere with a cube, a cylinder or a cone, or a cube with a cylinder,
+// a quarter of the time each, then which of the two is felt, half the time each, so neither thing alone tells the answer. Each clue fits
+// its own shape alone among the pair: a cylinder's two flat ends and its roll are never set beside a cone, which rolls too, and a cube's
+// corners never beside a cone's point.
+const OM4_FEEL_PAIRS = [['sphere', 'cube'], ['sphere', 'cylinder'], ['sphere', 'cone'], ['cube', 'cylinder']];
+const OM4_FEEL = { sphere: 'It is round all over, and it rolls every way.', cube: 'It has flat sides and corners.', cylinder: 'It has two flat ends, and it rolls on its curved side.', cone: 'It has a point at the top.' };
+const OM4_FEEL_KIDS = [['Anouk', 'her'], ['Osman', 'his']];
+function om4Feel(rng) { const pair = pick(rng, OM4_FEEL_PAIRS); const sa = pick(rng, pair); const [so] = pair.filter((s) => s !== sa); const a = om4Pick(rng, sa); const o = om4Pick(rng, so); const [who, her] = pick(rng, OM4_FEEL_KIDS);
+  return { type: 'choice', story: `Listen. ${who} shuts ${her} eyes and feels something with ${her} hands. ${OM4_FEEL[sa]}`, prompt: 'Which one is it?', choices: shuffle(rng, [`real:${a}`, `real:${o}`]), answer: `real:${a}`, aboutWords: [`om4 feel ${[...pair].sort().join(' ')}`],
+    explain: `${om4Cap(om4The(a))}. It is a ${sa}, ${OM4_SOLIDS[sa].with}.`, visual: null, explainVisual: null,
+    whyNot: { [`real:${o}`]: { name: om4Cap(om4The(o)), why: `is a ${so}, ${OM4_SOLIDS[so].with}.` } }, alsoRight: [] }; }
+Object.assign(GENERATORS, {
+  'p3-solid-same': (rng) => om4Same(rng), 'p3-solid-do': (rng) => om4Do(rng), 'p3-solid-part': (rng) => om4Part(rng), 'p3-solid-yesno': (rng) => om4YesNo(rng), 'p3-solid-feel': (rng) => om4Feel(rng),
+});
 // ---- Grade 6 world cultures, grade 7 Texas history and grade 9 world geography generators.
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
 const CONTINENTS7 = ['Africa', 'Antarctica', 'Asia', 'Australia', 'Europe', 'North America', 'South America'];
@@ -48987,6 +49170,9 @@ export function describeChoice(choice, q = null) {
   // A story picture on a tile (pass OM, engineer E3: Adding to and Taking away), said by what it draws (om3Said): the picture of two ducks
   // and one more coming.
   const sumSaid = om3Said(raw); if (sumSaid) return sumSaid;
+  // A real thing shaped like a solid (pass OM, engineer E4: Balls, blocks, cans and cones), said as its lines say it (om4Said): the ball,
+  // the beach ball, the block, the present, the drum, the can, the party hat, the play cone.
+  const realSaid = om4Said(raw); if (realSaid) return realSaid;
   const m = /^dots:(\d+)$/.exec(raw);
   if (m) return `the group with ${m[1]}`;
   // A group of two parts (pass OE, engineer E4), named by both parts' counts and colors, as its picture draws them.

@@ -23041,8 +23041,8 @@ function PREK3_MODULES() {
                     { say: 'The flashlight is off, and the bunny sits in the dark. Is there a shadow when the flashlight is off? No! Is the shadow gone when the flashlight is off? Yes, it is gone.', show: { kind: 'shade', show: 'wall.bunny.mid.off' } },
                     { say: 'Now the flashlight is on, and it shines on the bunny. Is there a shadow when the flashlight is on? Yes! Is the shadow gone when the flashlight is on? No, the bunny\'s shadow is on the wall.', show: { kind: 'shade', show: 'wall.bunny.mid.on' } },
                     { say: 'Look at this shadow. Is this the cat\'s shadow? No! It has long ears, so it is the bunny\'s shadow.', show: { kind: 'shade', show: 'onwall.bunny' } },
-                    { say: 'Rania turns the flashlight on, and its light shines on the wall again. Rania moves her teddy bear. Does its shadow move? Yes! The teddy bear moves, so its shadow moves too. Now Rania\'s teddy bear stays put, right where it is. Does its shadow stay still? Yes, it stays still too, just like the teddy bear.', show: { kind: 'pair', a: { kind: 'shade', show: 'wall.bear.mid.on.left' }, b: { kind: 'shade', show: 'wall.bear.mid.on.right' } } },
-                    { say: 'Listen. Rania shines the flashlight on her toy bunny. What does Rania see on the wall? The bunny\'s shadow, with its long ears, on the wall behind the bunny!', show: { kind: 'shade', show: 'onwall.bunny' } },
+                    { say: 'Rania turns the flashlight on, and it shines on the wall. Rania moves her teddy bear. Does its shadow move? Yes! The teddy bear moves, so its shadow moves too. Now Rania\'s teddy bear stays put, right where it is. Does its shadow stay still? Yes, it stays still too.', show: { kind: 'pair', a: { kind: 'shade', show: 'wall.bear.mid.on.left' }, b: { kind: 'shade', show: 'wall.bear.mid.on.right' } } },
+                    { say: 'Listen. Rania shines the flashlight on her toy bunny. What does Rania see on the wall? The bunny\'s shadow!', show: { kind: 'shade', show: 'onwall.bunny' } },
                     { say: 'Now you try, with your grown-up. Shine a flashlight at a wall, never in anyone\'s eyes, and make a shadow with your hand!', show: null },
                     { say: 'A shadow is the dark shape behind a thing that blocks the light. With the flashlight on, the cat makes a shadow on the wall, the shape of the cat. With no light, there is no shadow.', show: { kind: 'shade', show: 'wall.cat.mid.on' } },
                 ],
@@ -92930,7 +92930,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-18 03:21 AM CST';
+const BUILD_STAMP = '2026-12-18 05:02 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -97169,7 +97169,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
             react_1.default.createElement(OM3Sum, { show: visual.show || '', size: at(typeof visual.size === 'number' ? visual.size : 330), paper: true }));
     if (visual.kind === 'shade')
         return react_1.default.createElement("div", { style: { padding: '6px 0' } },
-            react_1.default.createElement(OM5Shade, { show: visual.show || '', size: at(typeof visual.size === 'number' ? visual.size : (/^toys?\./.test(visual.show || '') ? 150 : 300)), paper: true }));
+            react_1.default.createElement(OM5Shade, { show: visual.show || '', size: at(typeof visual.size === 'number' ? visual.size : (/^toys?\./.test(visual.show || '') ? 150 : /^onwall\./.test(visual.show || '') ? 180 : 300)), paper: true }));
     if (visual.kind === 'real')
         return react_1.default.createElement("div", { style: { padding: '6px 0' } },
             react_1.default.createElement(OM4Thing, { show: visual.show || [], size: at(typeof visual.size === 'number' ? visual.size : 110), paper: true }));
@@ -111977,7 +111977,7 @@ function EduSphereScreens() {
                                         first.focus({ preventScroll: true });
                                 });
                         } })) : q.type === 'choice' ? (react_1.default.createElement(PrintGroupIf, { on: q.choices.filter((c) => /^print:/.test(String(c))).length >= 2 || sentenceWritings(q.choices) },
-                        react_1.default.createElement("div", { style: { display: 'grid', gap: shortPhone() ? 8 : 10, alignItems: q.choices.every((c) => /^tower:\d+$/.test(c)) ? 'end' : undefined, gridTemplateColumns: q.corners || holdPair ? 'repeat(2, minmax(0, 1fr))' : q.choices.every((c) => /^tower:\d+$/.test(c)) ? `repeat(${q.choices.length}, 1fr)` : q.choices.length === 4 && lettersInBothSizes(q.choices) ? `repeat(${typeof window !== 'undefined' && window.innerWidth < 700 ? 2 : 4}, minmax(0, 1fr))` : q.choices.every((c) => /^(\d+|[A-Za-z]|[.?!])$/.test(c)) ? `repeat(auto-fit, minmax(${Math.max(70, Math.max(...q.choices.map((c) => c.length)) * 15 + 24)}px, 1fr))` : grownCard && grownCard.sounds ? 'repeat(auto-fit, minmax(70px, 1fr))' : '1fr', ...(q.corners ? { maxWidth: 360, margin: '0 auto' } : q.choices.every((c) => ONE_PICTURE_CHOICE.test(String(c)) || /^(?:dots:\d+$|parts:\d+-\d+$|things:)/.test(String(c)) || /^print:/.test(String(c))) || loneLetterAmongPictures(q.choices) ? { maxWidth: PICTURE_COLUMN, margin: '0 auto' } : null) } }, q.choices.map((c) => {
+                        react_1.default.createElement("div", { style: { display: 'grid', gap: shortPhone() ? 8 : 10, alignItems: q.choices.every((c) => /^tower:\d+$/.test(c)) ? 'end' : undefined, gridTemplateColumns: q.corners || holdPair ? 'repeat(2, minmax(0, 1fr))' : q.choices.every((c) => /^tower:\d+$/.test(c)) ? `repeat(${q.choices.length}, 1fr)` : q.choices.length <= 3 && q.choices.every((c) => /^shade:(?:onwall|toy|cast)\./.test(String(c))) ? `repeat(${q.choices.length}, minmax(0, 1fr))` : q.choices.length === 4 && lettersInBothSizes(q.choices) ? `repeat(${typeof window !== 'undefined' && window.innerWidth < 700 ? 2 : 4}, minmax(0, 1fr))` : q.choices.every((c) => /^(\d+|[A-Za-z]|[.?!])$/.test(c)) ? `repeat(auto-fit, minmax(${Math.max(70, Math.max(...q.choices.map((c) => c.length)) * 15 + 24)}px, 1fr))` : grownCard && grownCard.sounds ? 'repeat(auto-fit, minmax(70px, 1fr))' : '1fr', ...(q.corners ? { maxWidth: 360, margin: '0 auto' } : q.choices.every((c) => ONE_PICTURE_CHOICE.test(String(c)) || /^(?:dots:\d+$|parts:\d+-\d+$|things:)/.test(String(c)) || /^print:/.test(String(c))) || loneLetterAmongPictures(q.choices) ? { maxWidth: PICTURE_COLUMN, margin: '0 auto' } : null) } }, q.choices.map((c) => {
                             const picked = given === c;
                             let bg = C.surface;
                             let border = C.line;

@@ -3025,6 +3025,97 @@ const om4tYesNo = (q) => { const v = q.visual; if (q.story || !v || v.kind !== '
 // Listen. A friend feels something with eyes shut, and a clue says what the hands find: the one thing the clue fits.
 const om4tFeel = (q) => { const m = /^Listen\. (Anouk shuts her eyes and feels something with her hands|Osman shuts his eyes and feels something with his hands)\. (.+)$/.exec(q.story || '');
   if (!m || q.visual || q.prompt !== 'Which one is it?' || !om4tOwn(OM4T_CLUES, m[2]) || q.choices.length !== 2) return null; return om4tOne(q, OM4T_CLUES[m[2]]); };
+// Shadow play and Where shadows fall (pass OM, engineer E5), read again by this test: PREK_DERIVE's ten entries and om5tLesson's parts
+// read every question, reason and lesson line by this test's own tables and by what each picture draws, never by om5Facts. In plain terms:
+// OM5T_TOYS is each toy's words and the shape its shadow has, copied by hand from the lesson (the cat's pointy ears and long tail, the
+// duck's beak and little tail, the bunny's long ears, the teddy bear's round ears); a tile's or a picture's token is read by this test's
+// own patterns; and where a shadow falls, how big it is and how long it is are measured on the drawing om5Scene makes (the shadow's middle
+// against the thing's, its height, its length), then judged by the lesson's own rules: a shadow falls on the side away from the light,
+// gets bigger close to the flashlight and smaller far from it, and is long when the sun is low and short when it is high. Each derivation
+// gives null for a question it cannot read, or whose answer is not the one tile that fits.
+const OM5T_TOYS = { cat: ['toy cat', 'cat', 'pointy ears and a long tail'], duck: ['toy duck', 'duck', 'a beak and a little tail'], bunny: ['toy bunny', 'bunny', 'long ears'], bear: ['teddy bear', 'teddy bear', 'round ears'] };
+const OM5T_NAMES = { cat: 'cat', duck: 'duck', bunny: 'bunny', bear: 'teddy bear', tree: 'tree' };
+const om5tOwn = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
+const om5tByToy = (w) => Object.keys(OM5T_TOYS).find((t) => OM5T_TOYS[t][0] === w) || null;
+const om5tByName = (w) => Object.keys(OM5T_NAMES).find((t) => OM5T_NAMES[t] === w) || null;
+const om5tOther = (s) => (s === 'left' ? 'right' : s === 'right' ? 'left' : null);
+// A tile, read by its own pattern: a toy, a shadow on the wall (or the empty wall), or a thing and its shadow on the floor or the grass.
+const om5tToy = (c) => { const m = /^shade:toy\.(cat|duck|bunny|bear)$/.exec(String(c)); return m ? m[1] : null; };
+const om5tWall = (c) => { const m = /^shade:onwall\.(cat|duck|bunny|bear|none)(?:\.(near|mid|far))?$/.exec(String(c)); return m ? { t: m[1], d: m[2] || null } : null; };
+const om5tCast = (c) => { const m = /^shade:cast\.(cat|duck|bunny|bear|tree)\.(left|right)\.(lamp|low|high)$/.exec(String(c)); return m ? { t: m[1], side: m[2], how: m[3] } : null; };
+// What a question's picture shows: a wall lit or dark with a toy before it, a lamp beside a toy, the sky, a toy, or a shadow on a wall.
+const om5tShown = (q) => { const v = q.visual; if (!v || v.kind !== 'shade' || typeof v.show !== 'string') return null; let m;
+  if ((m = /^wall\.(cat|duck|bunny|bear)\.mid\.(on|off)$/.exec(v.show))) return { kind: 'wall', t: m[1], on: m[2] === 'on' };
+  if ((m = /^lamp\.(cat|duck|bunny|bear)\.(left|right)\.(on|off)$/.exec(v.show))) return { kind: 'lamp', t: m[1], lamp: m[2], on: m[3] === 'on' };
+  if ((m = /^sky\.(low|high)\.(left|right)$/.exec(v.show))) return { kind: 'sky', el: m[1], sun: m[2] };
+  if ((m = /^toy\.(cat|duck|bunny|bear)$/.exec(v.show))) return { kind: 'toy', t: m[1] };
+  if ((m = /^onwall\.(cat|duck|bunny|bear)$/.exec(v.show))) return { kind: 'onwall', t: m[1] };
+  return null; };
+// The drawing measured: every point of the shadow and of the thing in a scene om5Scene draws.
+const om5tPts = (sc, what) => sc.pieces.filter((p) => p.what === what).flatMap((p) => (p.polys ? p.polys.flat() : p.parts ? p.parts.flatMap((x) => x.pts) : []));
+const om5tBox = (pts) => { if (!pts.length) return null; const xs = pts.map(([x]) => x); const ys = pts.map(([, y]) => y); return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys), mx: xs.reduce((a, b) => a + b, 0) / xs.length }; };
+// The side a drawn shadow lies on, beside its thing: left or right of the thing's middle, by more than a twentieth of the thing's width.
+const om5tSideDrawn = (c) => { const sc = L.om5Scene(String(c).replace(/^shade:/, '')); if (!sc) return null; const s = om5tBox(om5tPts(sc, 'shadow')); const t = om5tBox(om5tPts(sc, 'thing')); if (!s || !t) return null;
+  const gap = s.mx - t.mx; const tol = (t.x1 - t.x0) / 20; return gap > tol ? 'right' : gap < -tol ? 'left' : null; };
+// A drawn shadow's height on the wall, and its length across the floor or the grass.
+const om5tHeight = (c) => { const sc = L.om5Scene(String(c).replace(/^shade:/, '')); const s = sc ? om5tBox(om5tPts(sc, 'shadow')) : null; return s ? s.y1 - s.y0 : null; };
+const om5tLength = (c) => { const sc = L.om5Scene(String(c).replace(/^shade:/, '')); const s = sc ? om5tBox(om5tPts(sc, 'shadow')) : null; return s ? s.x1 - s.x0 : null; };
+// The one tile of a list for which pred holds, every other tile read and not holding; else null.
+const om5tOne = (q, read, pred) => { const rs = q.choices.map(read); if (rs.length < 2 || !rs.every(Boolean)) return null; const hit = q.choices.filter((c, i) => pred(rs[i])); return hit.length === 1 ? hit[0] : null; };
+// Which one is the shadow, the toy, or the toy named: of a toy and its own shadow, with no story and no picture.
+const om5tWhich = (q) => { if (q.story || q.visual || q.choices.length !== 2) return null; const toy = q.choices.map(om5tToy).find(Boolean); const wall = q.choices.map(om5tWall).find(Boolean);
+  if (!toy || !wall || wall.t !== toy || wall.d) return null; const m = /^Which one is the (.+)\?$/.exec(q.prompt || ''); if (!m) return null;
+  if (m[1] === 'shadow') return `shade:onwall.${toy}`; if (m[1] === 'toy' || m[1] === OM5T_TOYS[toy][0]) return `shade:toy.${toy}`; return null; };
+// Whose shadow is it: a shadow shown and three toys, the one whose shape it has; or a toy shown and three shadows, the one with its shape.
+const om5tWhose = (q) => { const v = om5tShown(q); if (!v) return null; const toys = new Set(Object.keys(OM5T_TOYS));
+  if (v.kind === 'onwall' && q.story === 'Look at this shadow.' && q.prompt === 'Whose shadow is it?') return om5tOne(q, om5tToy, (t) => t === v.t);
+  const m = /^Look at Rania's (.+)\.$/.exec(q.story || ''); if (v.kind === 'toy' && m && om5tByToy(m[1]) === v.t && q.prompt === 'Which one is its shadow?') return om5tOne(q, (c) => { const w = om5tWall(c); return w && toys.has(w.t) && !w.d ? w.t : null; }, (t) => t === v.t);
+  return null; };
+// What the wall shows now: the light turned off or on, or kept as it was, from the wall shown; the toy's shadow with the light on, the
+// empty wall with it off. A turn that does not change the light shown (turned off when it is off) is not read.
+const OM5T_LIGHT = { 'Click! Rania turns the flashlight off.': [true, false], 'Click! Rania turns the flashlight on.': [false, true], 'Rania keeps the flashlight on.': [true, true], 'Rania keeps the flashlight off.': [false, false] };
+const om5tLight = (q) => { const v = om5tShown(q); if (!v || v.kind !== 'wall' || !om5tOwn(OM5T_LIGHT, q.story) || q.prompt !== 'Which picture shows the wall now?') return null; const [was, now] = OM5T_LIGHT[q.story]; if (v.on !== was) return null;
+  return om5tOne(q, (c) => { const w = om5tWall(c); return w && !w.d && (w.t === v.t || w.t === 'none') ? w.t : null; }, (t) => (now ? t === v.t : t === 'none')); };
+// Yes or no (pre-K 3): a shadow with the light on or off; whether a shadow shown is a named toy's; and whether a shadow moves or stays still.
+const OM5T_YN_LIGHT = { 'Is there a shadow when the flashlight is on?': 'Yes', 'Is there a shadow when the flashlight is off?': 'No', 'Is the shadow gone when the flashlight is off?': 'Yes', 'Is the shadow gone when the flashlight is on?': 'No' };
+const om5tYesNo3 = (q) => { if (JSON.stringify([...q.choices].sort()) !== '["No","Yes"]') return null; const v = om5tShown(q);
+  if (!q.story && !q.visual && om5tOwn(OM5T_YN_LIGHT, q.prompt)) return OM5T_YN_LIGHT[q.prompt];
+  const m = /^Is this the (.+)'s shadow\?$/.exec(q.prompt || ''); if (m && v && v.kind === 'onwall' && q.story === 'Look at this shadow.') { const t = om5tByName(m[1]); return t && om5tOwn(OM5T_TOYS, t) ? (t === v.t ? 'Yes' : 'No') : null; }
+  const mv = /^Rania moves her (.+)\.$/.exec(q.story || ''); const st = /^Rania's (.+) stays still\.$/.exec(q.story || ''); const said = mv || st; if (!said || !v || v.kind !== 'wall' || !v.on || om5tByToy(said[1]) !== v.t) return null;
+  if (q.prompt === 'Does its shadow move?') return mv ? 'Yes' : 'No'; if (q.prompt === 'Does its shadow stay still?') return mv ? 'No' : 'Yes'; return null; };
+// What Rania sees on the wall, told: with the flashlight shining on a toy, that toy's shadow; with it off, the empty wall.
+const om5tTold = (q) => { if (q.visual || q.prompt !== 'What does Rania see on the wall?') return null; const on = /^Listen\. Rania shines the flashlight on her (.+)\.$/.exec(q.story || ''); const off = /^Listen\. Rania turns the flashlight off, and her (.+) sits in the dark\.$/.exec(q.story || '');
+  const t = on ? om5tByToy(on[1]) : off ? om5tByToy(off[1]) : null; if (!t) return null; return om5tOne(q, (c) => { const w = om5tWall(c); return w && !w.d ? w.t : null; }, (x) => (on ? x === t : x === 'none')); };
+// Which picture shows the shadow, the lamp turned on beside a toy: the tile whose drawn shadow is on the side away from the lamp.
+const om5tSide = (q) => { const v = om5tShown(q); if (!v || v.kind !== 'lamp' || v.on || q.story !== 'Click! Seth turns the lamp on.' || q.prompt !== `Which picture shows the ${OM5T_NAMES[v.t]}'s shadow?`) return null;
+  return om5tOne(q, (c) => { const k = om5tCast(c); return k && k.t === v.t && k.how === 'lamp' ? om5tSideDrawn(c) : null; }, (s) => s === om5tOther(v.lamp)); };
+// The shadow now, the lamp moved to the other side or left where it is: the drawn shadow away from where the lamp is now.
+const OM5T_MOVE = { 'Seth moves the lamp to the other side.': true, 'Seth leaves the lamp where it is.': false };
+const om5tMove = (q) => { const v = om5tShown(q); if (!v || v.kind !== 'lamp' || !v.on || !om5tOwn(OM5T_MOVE, q.story) || q.prompt !== 'Which picture shows the shadow now?') return null; const lamp = OM5T_MOVE[q.story] ? om5tOther(v.lamp) : v.lamp;
+  return om5tOne(q, (c) => { const k = om5tCast(c); return k && k.t === v.t && k.how === 'lamp' ? om5tSideDrawn(c) : null; }, (s) => s === om5tOther(lamp)); };
+// Its shadow on the wall now, the toy moved close to the flashlight, far from it, or left where it is: the tallest drawn shadow, the
+// shortest, or the one between, of three of the toy's own.
+const om5tSizeTold = (story) => { let m; if ((m = /^Seth moves the (.+) close to the flashlight\.$/.exec(story || ''))) return ['close', m[1]]; if ((m = /^Seth moves the (.+) far from the flashlight\.$/.exec(story || ''))) return ['far', m[1]];
+  if ((m = /^Seth leaves the (.+) where it is\.$/.exec(story || ''))) return ['stays', m[1]]; return null; };
+const om5tSize = (q) => { const v = om5tShown(q); const told = om5tSizeTold(q.story); if (!v || v.kind !== 'wall' || !v.on || !told || om5tByName(told[1]) !== v.t || q.prompt !== 'Which picture shows its shadow on the wall now?' || q.choices.length !== 3) return null;
+  const hs = q.choices.map((c) => { const w = om5tWall(c); return w && w.t === v.t && w.d ? om5tHeight(c) : null; }); if (!hs.every((h) => h > 0) || new Set(hs).size !== 3) return null;
+  const order = [...hs].sort((a, b) => a - b); const want = told[0] === 'close' ? order[2] : told[0] === 'far' ? order[0] : order[1]; return q.choices[hs.indexOf(want)]; };
+// The thing's shadow under the sun shown: of two tiles of the same thing, both on the side away from the sun, the longer drawn shadow when
+// the sun is low and the shorter when it is high.
+const om5tSun = (q) => { const v = om5tShown(q); const m = /^The sun is (low|high) in the sky\.$/.exec(q.story || ''); if (!v || v.kind !== 'sky' || !m || m[1] !== v.el || q.choices.length !== 2) return null;
+  const ks = q.choices.map(om5tCast); if (!ks.every((k) => k && k.how !== 'lamp' && k.t === ks[0].t) || q.prompt !== `Which picture shows the ${OM5T_NAMES[ks[0].t]}'s shadow?`) return null;
+  if (!q.choices.every((c) => om5tSideDrawn(c) === om5tOther(v.sun))) return null; const ls = q.choices.map(om5tLength); if (ls[0] === ls[1]) return null;
+  const longer = ls[0] > ls[1] ? 0 : 1; return q.choices[v.el === 'low' ? longer : 1 - longer]; };
+// Yes or no (pre-K 4): a shadow on the wall bigger or smaller, the toy moved close or far; the shadow to the other side or on the same,
+// the lamp moved or left; a shadow long or short, the sun low or high.
+const om5tYesNo4 = (q) => { if (JSON.stringify([...q.choices].sort()) !== '["No","Yes"]') return null; const v = om5tShown(q); if (!v) return null; let m;
+  const told = om5tSizeTold(q.story); if (v.kind === 'wall' && v.on && told && told[0] !== 'stays' && om5tByName(told[1]) === v.t) {
+    if (q.prompt === 'Does its shadow on the wall get bigger?') return told[0] === 'close' ? 'Yes' : 'No'; if (q.prompt === 'Does its shadow on the wall get smaller?') return told[0] === 'far' ? 'Yes' : 'No'; return null; }
+  if (v.kind === 'lamp' && v.on && om5tOwn(OM5T_MOVE, q.story)) { const moved = OM5T_MOVE[q.story];
+    if (q.prompt === 'Does the shadow move to the other side?') return moved ? 'Yes' : 'No'; if (q.prompt === 'Does the shadow stay on the same side?') return moved ? 'No' : 'Yes'; return null; }
+  if (v.kind === 'sky' && (m = /^The sun is (low|high) in the sky\.$/.exec(q.story || '')) && m[1] === v.el) { const a = /^Is the (.+)'s shadow (long|short)\?$/.exec(q.prompt || ''); if (!a || !om5tByName(a[1])) return null;
+    return (a[2] === 'long') === (v.el === 'low') ? 'Yes' : 'No'; }
+  return null; };
 const PREK_DERIVE = {
   // Learning words (pre-K 3): the one just like the picture shown; the one not like the two alike; whether the counted row holds the
   // number asked; the one in the group's color; and the shape the lesson says has those sides or corners.
@@ -3557,6 +3648,10 @@ const PREK_DERIVE = {
   'p4-take-left': (q) => om3tLeft(q), 'p4-take-which': (q) => om3tWhich('out')(q), 'p4-take-yesno': (q) => om3tYesNo('out')(q), 'p4-take-story': (q) => om3tStoryOf(q), 'p4-take-make': (q) => om3tMake('out')(q),
   // Pass OM (engineer E4): Balls, blocks, cans and cones, each worked out again by the OM4T readings above (by this test's own tables).
   'p3-solid-same': (q) => om4tSame(q), 'p3-solid-do': (q) => om4tWhich(q), 'p3-solid-part': (q) => om4tWhich(q), 'p3-solid-yesno': (q) => om4tYesNo(q), 'p3-solid-feel': (q) => om4tFeel(q),
+  // Pass OM (engineer E5): Shadow play and Where shadows fall, each worked out again by the OM5T readings above (by this test's own tables
+  // and by what each picture draws).
+  'p3-shade-which': (q) => om5tWhich(q), 'p3-shade-whose': (q) => om5tWhose(q), 'p3-shade-light': (q) => om5tLight(q), 'p3-shade-yesno': (q) => om5tYesNo3(q), 'p3-shade-told': (q) => om5tTold(q),
+  'p4-shade-side': (q) => om5tSide(q), 'p4-shade-move': (q) => om5tMove(q), 'p4-shade-size': (q) => om5tSize(q), 'p4-shade-sun': (q) => om5tSun(q), 'p4-shade-yesno': (q) => om5tYesNo4(q),
 };
 // The new banks' derivations read what a question shows as well as what it says (pass MY, round one's code check): a yes or no that
 // draws birdhouse under "Do dog and house make doghouse?", "Listen. Dog. Dog." over a dog and a banana, a counted word drawn as
@@ -9422,6 +9517,9 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     else if (q.visual && q.visual.kind === 'sum') { if (!L.om3Parse(q.visual.show)) problems.push('a story picture the screen cannot draw'); }
     // A real thing (pass OM, engineer E4): one to four of OM4_THINGS's things, a ball, a block, a drum, a party hat and the rest, each one
     // OM4Thing draws (om4Of reads its tile), no thing twice.
+    // A light and shadows picture (pass OM, engineer E5): a toy, a shadow, a wall, a room with a lamp, the grass or the sky that OM5Shade
+    // draws (om5Of reads its token by om5Read's grammar).
+    else if (q.visual && q.visual.kind === 'shade') { if (!(typeof q.visual.show === 'string' && L.om5Of(`shade:${q.visual.show}`))) problems.push('a light and shadows picture the screen cannot draw'); }
     else if (q.visual && q.visual.kind === 'real') { const v = q.visual; if (!(Array.isArray(v.show) && v.show.length >= 1 && v.show.length <= 4 && new Set(v.show).size === v.show.length && v.show.every((t) => !!L.om4Of(`real:${t}`)))) problems.push('a real thing the screen cannot draw'); }
     else if (q.visual && q.visual.kind === 'things') { if (!(q.visual.name === 'block' && Number.isInteger(q.visual.count) && q.visual.count >= 1 && q.visual.count <= 10 && [undefined, 'big', 'little'].includes(q.visual.look))) problems.push('blocks out of range'); }
     else if (q.visual && !(q.visual.shaded >= 0 && q.visual.shaded <= q.visual.parts)) problems.push('visual out of range');
@@ -19073,7 +19171,7 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   // (row:red.blue.red.blue), and since pass OJ (engineer E1) a container drawn full, empty or part full (fill:cup-full, hold:glass-spill),
   // and since pass OK (engineer E1) a thing to weigh or a balance with two things on it (weigh:rock, scale:box.rock.right), and since pass OM
   // (engineer E1) a thing of a day or a sky (day:lunch, day:morning1), and since pass OM (engineer E2) a picture graph (graph:dog3.pig2), and (engineer E3) a story picture (sum:duck2.in1), as in the tool.
-  const wordy = (a) => typeof a === 'string' && !/\d/.test(a) && a.trim().split(/\s+/).length <= 3 && !STOP.has(a.toLowerCase().replace(/[.!]$/, '')) && !/^(dots|shape|item|pic|art|icon|swatch|letters|solid|face|sticks|where|row|fill|hold|weigh|scale|day|graph|sum|real):/.test(a) && a.length > 1;
+  const wordy = (a) => typeof a === 'string' && !/\d/.test(a) && a.trim().split(/\s+/).length <= 3 && !STOP.has(a.toLowerCase().replace(/[.!]$/, '')) && !/^(dots|shape|item|pic|art|icon|swatch|letters|solid|face|sticks|where|row|fill|hold|weigh|scale|day|graph|sum|real|shade):/.test(a) && a.length > 1;
   const untaught = (m) => { const ex = m.lesson.example || {}; const taught = [...m.lesson.paragraphs, m.lesson.keyIdea, ex.caption || '', ex.formula || '', ex.text || '', ...(m.lesson.script || []).map((x) => x.say)].join(' ').toLowerCase();
     for (const g of new Set(m.generators)) for (let seed = 1; seed <= 40; seed++) { const q = L.generateQuestion(g, seed); if (q.type !== 'choice' || !wordy(q.answer)) continue; const a = String(q.answer).toLowerCase().replace(/[.!]$/, ''); if (!taught.includes(a) && !`${q.story || ''} ${q.prompt || ''}`.toLowerCase().includes(a)) return true; } return false; };
   const flagged = L.MODULES.filter((m) => L.getCourse(m.courseId).subject !== 'Reading' && untaught(m)); const history = flagged.filter((m) => ['History', 'Science'].includes(L.getCourse(m.courseId).subject));

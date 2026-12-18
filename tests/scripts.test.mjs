@@ -126,6 +126,10 @@ const PICTURE_NAMES = {
   // word (om4Heard: ball, never by a beach ball's ball, beach ball, block, present, drum, can, party hat, play cone). What the line says of
   // each one's shape, what it does and what it has, the rules test's truth judge reads (om4tLesson).
   real: { every: true, unnamed: (h, said) => L.om4Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.om4Heard(t)})\\b`, 'i').test(said)).map((t) => L.om4Name(t)) },
+  // Pass OM (engineer E5): a toy, a tree, a wall, a flashlight, a lamp or the sun, and a shadow (Shadow play and Where shadows fall), named
+  // by every one it shows, each by its own word (om5Heard: cat, duck, bunny, teddy bear or bear, tree, flashlight, lamp, sun, shadow, wall).
+  // Where a shadow falls, how big it is and how long, the rules test's truth judge reads against om5Facts (om5tLesson).
+  shade: { every: true, unnamed: (h, said) => L.om5Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.om5Heard(t)})\\b`, 'i').test(said)).map((t) => `the ${t}`) },
 };
 // Every other kind a lesson line shows, with its reason: none is a drawn thing a word names. A pair and a row are on neither list, since
 // they only hold other pictures, which the judge walks into.

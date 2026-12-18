@@ -4487,7 +4487,7 @@ export function dotsTooClose(points, gap = DOT_GAP) {
 }
 // A pre-K screen is grouped by the skill being practised rather than by subject: a three-year-old
 // knows what colors are, not what mathematics is. Every other grade groups by subject as before.
-export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
+export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
 // The experiments that belong under a lesson: those marked with its module id.
 export function experimentsForModule(moduleId) { return Object.values(EXPERIMENTS).flat().filter((e) => e.moduleId === moduleId); }
 // The play clock by age, the one place its numbers live: a coloring page or a game runs for playSecondsFor and then rests for
@@ -6815,6 +6815,70 @@ function PREK3_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.2 (explores three-dimensional shapes including spheres, cubes, cylinders, and cones through hands-on experiences with real objects.), in part, since the lesson explores all four shapes with real objects a young child handles, a ball and a beach ball for the sphere, a block and a present for the cube, a drum and a can for the cylinder, and a party hat and a play cone for the cone, each drawn beside its shape and named with its everyday word, and teaches what hands find, a sphere round all over that rolls every way, a cube with flat sides and corners that stacks and does not roll, a cylinder that rolls on its curved side and stands still on its flat end, and a cone with a point at the top that rolls round in a circle, and asks the child which thing has the same shape as a shape drawn, which one rolls or stacks and which one does not, which one has a point or corners and which one has none, which one is round all over, yes or no about what a thing does and has, and which thing a child feels with eyes shut, with a turn of the child\'s own to roll a big ball, stack two blocks and feel their sides with a grown-up near, while the child\'s own hands-on experiences with real objects are the child\'s own, which the app cannot see (EARMARKS E12), and Head Start ELOF Goal P-MATH 9 (identifies, describes, compares, and composes shapes), whose 36 to 48 month progression reads "Recognizes and names typical circle, square, and sometimes a triangle. With adult support, matches some shapes that are different sizes and orientations.", in part, since the lesson identifies, describes and compares four solid shapes by what they do and what they have, and names the square on each flat side of a block and the circle on each flat end of a drum, the voice the adult support, while the triangle, and matching shapes of different sizes and orientations, are taught in Triangles and Rectangles, composing shapes is taught in Make a shape, and the child\'s own handling of real objects is the child\'s own (EARMARKS E12).'],
     generators: ['p3-solid-same', 'p3-solid-do', 'p3-solid-part', 'p3-solid-yesno', 'p3-solid-feel'],
+  },
+  // Shadow play (pass OM, engineer E5, PK3 VI.B.3 in part, with Head Start's P-SCI 1 in part; the lead's brief, engineer E5's words). In
+  // plain terms: a flashlight makes light, and a shadow is the dark shape behind a thing that blocks the light, where the light cannot reach;
+  // it has the shape of the thing that makes it, it moves when the thing moves, and with no light there is no shadow (kindergarten's Light
+  // and shadows says the same in its own words, and goes on to light that goes through a window). Rania lays a flashlight on the floor,
+  // shining at the wall, and sets her toys in its light, a cat, a duck, a bunny and a teddy bear, each told by its shape (pointy ears and a
+  // long tail, a beak and a little tail, long ears, round ears); every shadow a line or a question shows is the toy's own outline carried by
+  // the flashlight's light to the wall (om5Scene), so the drawing and the answer can never disagree. It models each way its banks ask in the
+  // bank's own words with the answer next: which one is the shadow and which the toy, whose shadow one is, what the wall shows when the
+  // flashlight goes off or on or stays as it is, yes or no about a shadow and the light, about a shadow's shape and about a toy that moves or
+  // stays still, and what Rania sees on the wall in a story heard. VI.B.3's exploring through play is the child's own, which the app cannot
+  // see, so the turn has the child shine a flashlight at a wall with a grown-up, never in anyone's eyes, and make a shadow with a hand. The
+  // light is a flashlight, never a candle or a fire, and nothing small is named or drawn. Rania, a new name read against every early-years
+  // name by its letters and its sound, plays with her teacher in its painting, P258, on its first line. It builds on no lesson, since it says
+  // every word its questions use in its own lines. Line 17, the turn, shows no picture; every other line shows what it names, drawn by
+  // OM5Shade in src/ui.jsx.
+  {
+    id: 'shadow-play',
+    skill: 'Light',
+    order: 43,
+    requiresWhy: 'Shadow play is the first lesson about light and shadows, and it says every thing and every word its questions use in its own lines, so it needs no lesson first.',
+    title: 'Shadow play',
+    tagline: 'A dark shape where the light cannot reach',
+    lesson: {
+      paragraphs: ['A flashlight makes light. A shadow is the dark shape behind a thing that blocks the light, where the light cannot reach.',
+        'Every shadow has the same shape as the thing that makes it. The cat\'s shadow has pointy ears and a long tail, and the bunny\'s shadow has long ears.',
+        'A shadow moves when the thing moves. With no light, there is no shadow, so when the flashlight is off, the shadow is gone.',
+        'Try it with a grown-up. Shine a flashlight at a wall, never in anyone\'s eyes, and make a shadow with your hand.'],
+      keyIdea: 'A shadow is the dark shape behind a thing that blocks the light. It has the thing\'s shape, and with no light, there is no shadow.',
+      example: { kind: 'shade', show: 'wall.cat.mid.on', caption: 'The flashlight is on, and the cat blocks its light, so the cat\'s shadow is on the wall.' },
+      // P258 paints Rania setting her toy cat on the rug in the flashlight's light, the cat's shadow on the wall and her teacher right beside
+      // her, on the first line, which names her (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of her four toys shows.
+      pictures: [{ serial: 'P258', alt: 'A small girl with black hair pinned back with two star barrettes and warm brown skin in a mint-green cardigan, kneeling on a classroom rug and setting her toy cat down in front of a flashlight that lies on the rug and shines at a plain cream wall, where the dark shadow of the cat shows, pointy ears and a long tail, her teacher kneeling right beside her, a woman with dark brown hair in a short bob and olive skin in a mustard-yellow cardigan, both smiling', step: 0 }],
+      script: [
+        { say: 'Rania plays with light and shadows with her teacher. She has a flashlight and her toys, a cat, a duck, a bunny and a teddy bear!', show: { kind: 'shade', show: 'toys.cat.duck.bunny.bear' } },
+        { say: 'A flashlight makes light. Rania lays the flashlight on the floor, and it shines on the wall. Never shine a flashlight in anyone\'s eyes.', show: { kind: 'shade', show: 'wall.none.on' } },
+        { say: 'Rania sets her toy cat in front of the flashlight. Look at the wall! There is a dark shape behind the cat. That dark shape is a shadow.', show: { kind: 'shade', show: 'wall.cat.mid.on' } },
+        { say: 'The cat blocks the flashlight\'s light, so the light cannot reach the wall behind it. A shadow is the dark shape behind a thing that blocks the light.', show: { kind: 'shade', show: 'wall.cat.mid.on' } },
+        // A shadow takes its thing's shape: each toy told by its own, the cat, the duck, the bunny and the teddy bear (OM5_THINGS' looks).
+        { say: 'A shadow has the same shape as the thing that makes it. Look! The cat has pointy ears and a long tail, and so does the cat\'s shadow!', show: { kind: 'pair', a: { kind: 'shade', show: 'toy.cat' }, b: { kind: 'shade', show: 'onwall.cat' } } },
+        { say: 'Here are the toy duck and the duck\'s shadow, side by side. Both have a beak and a little tail, but only one has colors. Which one is the toy duck? The toy duck, with its colors!', show: { kind: 'pair', a: { kind: 'shade', show: 'toy.duck' }, b: { kind: 'shade', show: 'onwall.duck' } } },
+        { say: 'The bunny\'s shadow has long ears, like the bunny. And the teddy bear\'s shadow? It has round ears, like the teddy bear.', show: { kind: 'pair', a: { kind: 'shade', show: 'onwall.bunny' }, b: { kind: 'shade', show: 'onwall.bear' } } },
+        // The which kind, its three ways in its bank's own words, each with its answer next.
+        { say: 'Which one is the shadow? The dark shape on the wall is the bunny\'s shadow! Which one is the toy? The toy bunny, with its colors.', show: { kind: 'pair', a: { kind: 'shade', show: 'toy.bunny' }, b: { kind: 'shade', show: 'onwall.bunny' } } },
+        // The whose kind, both ways.
+        { say: 'Look at Rania\'s teddy bear, with its round ears. Which one is its shadow? The teddy bear\'s shadow, with round ears, just like the teddy bear!', show: { kind: 'pair', a: { kind: 'shade', show: 'toy.bear' }, b: { kind: 'shade', show: 'onwall.bear' } } },
+        { say: 'Look at this shadow. Whose shadow is it? It is the toy cat\'s shadow, with pointy ears and a long tail, just like the cat.', show: { kind: 'shade', show: 'onwall.cat' } },
+        // The light kind: off, then on, then kept as it is.
+        { say: 'Click! Rania turns the flashlight off, and the duck sits in the dark. Which picture shows the wall now? The empty wall! With no light, there is no shadow.', show: { kind: 'pair', a: { kind: 'shade', show: 'wall.duck.mid.off' }, b: { kind: 'shade', show: 'onwall.none' } } },
+        { say: 'Click! Rania turns the flashlight on, and the duck\'s shadow comes back. Rania keeps the flashlight on. Which picture shows the wall now? The duck\'s shadow, since the light still shines.', show: { kind: 'pair', a: { kind: 'shade', show: 'wall.duck.mid.on' }, b: { kind: 'shade', show: 'onwall.duck' } } },
+        // The yes or no kind: the light, both ways.
+        { say: 'The flashlight is off, and the bunny sits in the dark. Is there a shadow when the flashlight is off? No! Is the shadow gone when the flashlight is off? Yes, it is gone.', show: { kind: 'shade', show: 'wall.bunny.mid.off' } },
+        { say: 'Now the flashlight is on, and it shines on the bunny. Is there a shadow when the flashlight is on? Yes! Is the shadow gone when the flashlight is on? No, the bunny\'s shadow is on the wall.', show: { kind: 'shade', show: 'wall.bunny.mid.on' } },
+        // The yes or no kind: this shadow, and a toy that moves or stays still.
+        { say: 'Look at this shadow. Is this the cat\'s shadow? No! It has long ears, so it is the bunny\'s shadow.', show: { kind: 'shade', show: 'onwall.bunny' } },
+        { say: 'Rania moves her teddy bear in the flashlight\'s light. Does its shadow move? Yes! The teddy bear moves, so its shadow moves too. Now Rania\'s teddy bear stays still, right where it is. Does its shadow stay still? Yes, it stays still too, just like the teddy bear.', show: { kind: 'pair', a: { kind: 'shade', show: 'wall.bear.mid.on.left' }, b: { kind: 'shade', show: 'wall.bear.mid.on.right' } } },
+        // The told kind: a story heard, with the wall it tells.
+        { say: 'Listen. Rania shines the flashlight on her toy bunny. What does Rania see on the wall? The bunny\'s shadow, with its long ears, on the wall behind the bunny!', show: { kind: 'shade', show: 'onwall.bunny' } },
+        { say: 'Now you try, with your grown-up. Shine a flashlight at a wall, never in anyone\'s eyes, and make a shadow with your hand!', show: null },
+        { say: 'A shadow is the dark shape behind a thing that blocks the light. With the flashlight on, the cat makes a shadow on the wall, the shape of the cat. With no light, there is no shadow.', show: { kind: 'shade', show: 'wall.cat.mid.on' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.B.3 (explores light and shadows through play.), in part, since the lesson teaches that a flashlight makes light, that a shadow is the dark shape behind a thing that blocks the light, that a shadow has the shape of the thing that makes it and moves when the thing moves, and that with no light there is no shadow, with a flashlight shining at a wall and four toys in its light, a cat, a duck, a bunny and a teddy bear, and asks the child which one is the shadow and which one is the toy, which shadow is a toy\'s and whose shadow one is, what the wall shows when the flashlight goes off or on or stays as it is, yes or no about a shadow and the light, a shadow\'s shape and a toy that moves or stays still, and what a child sees on the wall in a story heard, with a turn of the child\'s own to shine a flashlight at a wall with a grown-up, never in anyone\'s eyes, and make a shadow with a hand, while the child\'s own exploring of light and shadows through play is the child\'s own, which the app cannot see (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes shadows, and what makes them come and go, by sight, while the other senses, the descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
+    generators: ['p3-shade-which', 'p3-shade-whose', 'p3-shade-light', 'p3-shade-yesno', 'p3-shade-told'],
   },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
   // terms: counting by rote is saying the numbers in order from memory, starting with one, each number its own word (P-MATH 1's 36 to 48
@@ -10970,6 +11034,75 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.10 (uses objects or pictorial models to represent real-world subtraction problems from a set of 5.), in part, since the lesson represents real-world subtraction problems from a set of five or fewer, birds that sit on a branch and ducks that swim in a pond, some there at first and then some that go away, each in a pictorial model, the ones left in their place and the ones that go away beside it, past an arrow that points away from the place, and asks the child how many are left, what a number take away another leaves, which picture shows a story, the arrow the only difference between some going away and more coming, which story matches a picture, which picture shows the ones left, and yes or no about how many are left, every story starting from two to five and four of its ten from five, with words in place of signs (take away, left), and a turn of the child\'s own to take two big blocks away from five on a table with a grown-up and count the ones left, while the child\'s own use of objects or of a drawing to represent a subtraction problem, making the model with the child\'s own hands, is the child\'s own, which the app cannot see or hear (EARMARKS E13), and Head Start ELOF Goal P-MATH 6 (understands addition as adding to and understands subtraction as taking away from), whose 48 to 60 month progression reads "Solves addition problems by joining objects together and subtraction problems by separating, using manipulatives and fingers to represent objects.", in part, since the lesson solves subtraction problems by separating, the ones that go away set apart from the ones left, in pictures, while addition by joining is taught in Adding to, and the child\'s own use of manipulatives and fingers to represent the objects is the child\'s own, which the app cannot see or hear (EARMARKS E13).'],
     generators: ['p4-take-left', 'p4-take-which', 'p4-take-yesno', 'p4-take-story', 'p4-take-make'],
+  },
+  // Where shadows fall (pass OM, engineer E5, PK4 VI.B.3 in part, with Head Start's P-SCI 1 in part; the lead's brief, engineer E5's
+  // words). In plain terms: a shadow is the dark shape behind a thing that blocks the light, and where it falls depends on where the light
+  // and the thing are: a shadow falls on the side away from the light, so when a lamp moves to the other side of a toy, the shadow moves to
+  // the other side too (kindergarten's Light and shadows says the same of the sun in front of you and your shadow behind); a toy brought
+  // close to a flashlight that shines at a wall makes a bigger shadow on the wall, and moved far from it a smaller one; and the sun, low in
+  // the sky early in the morning and late in the day, makes long shadows, and high in the sky in the middle of the day, short ones (Now, next
+  // and later's and Morning and afternoon's low morning sun agrees). Every shadow is the thing's own outline carried along the light's rays
+  // by one geometry (om5Scene): the wall's shadow grows by the flashlight's distance to the wall over its distance to the toy, and a floor
+  // lamp's shadow is never said to grow or shrink, since under a raised lamp it gets shorter as a thing comes nearer, the other way from a
+  // wall's. It models each way its banks ask in the bank's own words with the answer next: which picture shows a toy's shadow when a lamp
+  // goes on, which shows the shadow after the lamp moves or stays, which shows a toy's shadow on the wall after it moves close, far or not
+  // at all, which shows a tree's or a teddy bear's shadow under a low or a high sun, and yes or no about each. VI.B.3's describing is the
+  // child's own talk, which the app cannot hear, so the turn has the child move a light with a grown-up and watch where the shadow falls.
+  // The lights are a lamp, a flashlight and the sun, never a candle or a fire; never look right at the sun, and never shine a flashlight in
+  // anyone's eyes. Seth, a new name read against every early-years name by its letters and its sound, plays with his dad in its painting,
+  // P259, on its first line. It builds on no lesson, since it says what a shadow is and every word its questions use in its own lines.
+  // Line 20, the turn, shows no picture; every other line shows what it names, drawn by OM5Shade in src/ui.jsx.
+  {
+    id: 'where-shadows-fall',
+    skill: 'Light',
+    order: 48,
+    requiresWhy: 'Where shadows fall says what a shadow is, and every thing and every word its questions use, in its own lines, so it needs no lesson first.',
+    title: 'Where shadows fall',
+    tagline: 'Move the light, and the shadow moves',
+    lesson: {
+      paragraphs: ['A shadow is the dark shape behind a thing that blocks the light. A lamp, a flashlight and the sun all make light.',
+        'Every shadow falls on the side away from the light. Move the lamp to the other side, and the shadow moves to the other side too.',
+        'Shine a flashlight at a wall. Move a toy close to the flashlight, and its shadow on the wall gets bigger. Move it far from the flashlight, and its shadow on the wall gets smaller.',
+        'Early in the morning and late in the day, the sun is low in the sky, and shadows are long. In the middle of the day, the sun is high, and shadows are short. Never look right at the sun.',
+        'Try it with a grown-up. Shine a flashlight at a toy, never in anyone\'s eyes, then move the light and see where the shadow falls.'],
+      keyIdea: 'A shadow falls on the side away from the light. Close to the flashlight, a shadow on the wall gets bigger, and a low sun makes long shadows.',
+      example: { kind: 'shade', show: 'lamp.bear.left.on', caption: 'The lamp is on one side of the teddy bear, so its shadow falls on the other side.' },
+      // P259 paints Seth pointing at his teddy bear's shadow on the floor, away from a floor lamp, his dad right beside him, on the first line,
+      // which names him (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the lamp, the teddy bear and its shadow shows.
+      pictures: [{ serial: 'P259', alt: 'A small boy with straight strawberry-blond hair cut across his forehead and fair skin with freckles in a cobalt-blue hoodie, kneeling on a living room rug and pointing at the dark shadow of his teddy bear on the floor, the teddy bear sitting between a lit floor lamp on one side and its shadow on the other side, his dad kneeling right beside him, a man with a shaved head and a trim gray beard and deep brown skin in a forest-green sweater, both smiling', step: 0 }],
+      script: [
+        { say: 'Seth plays with light and shadows with his dad. Here are a lamp, his teddy bear and the teddy bear\'s shadow on the floor!', show: { kind: 'shade', show: 'lamp.bear.left.on' } },
+        { say: 'A shadow is the dark shape behind a thing that blocks the light. The teddy bear blocks the lamp\'s light. A lamp, a flashlight and the sun all make light.', show: { kind: 'shade', show: 'lamp.bear.left.on' } },
+        { say: 'The lamp is on this side of the teddy bear, so its shadow falls on the other side. A shadow falls on the side away from the light.', show: { kind: 'shade', show: 'lamp.bear.left.on' } },
+        { say: 'Seth moves the lamp to the other side of the teddy bear. Now the shadow falls on the other side too, away from the lamp!', show: { kind: 'pair', a: { kind: 'shade', show: 'lamp.bear.left.on' }, b: { kind: 'shade', show: 'lamp.bear.right.on' } } },
+        // The side kind, in its bank's own words with its answer next.
+        { say: 'The lamp is off, beside the toy duck. Click! Seth turns the lamp on. Which picture shows the duck\'s shadow? The shadow on the side away from the lamp!', show: { kind: 'pair', a: { kind: 'shade', show: 'lamp.duck.right.off' }, b: { kind: 'shade', show: 'cast.duck.left.lamp' } } },
+        // The move kind, both ways.
+        { say: 'Here are the lamp, the toy cat and its shadow. Seth moves the lamp to the other side. Which picture shows the shadow now? The shadow on the other side, away from the lamp.', show: { kind: 'pair', a: { kind: 'shade', show: 'lamp.cat.left.on' }, b: { kind: 'shade', show: 'cast.cat.left.lamp' } } },
+        { say: 'Seth leaves the lamp where it is, beside the cat. Which picture shows the shadow now? The shadow on the same side, since the lamp did not move.', show: { kind: 'pair', a: { kind: 'shade', show: 'lamp.cat.left.on' }, b: { kind: 'shade', show: 'cast.cat.right.lamp' } } },
+        // The wall: close to the flashlight, a shadow on the wall gets bigger, and far from it smaller.
+        { say: 'Now Seth lays a flashlight on the floor and shines it at the wall. Never shine a flashlight in anyone\'s eyes. The bunny\'s shadow is on the wall.', show: { kind: 'shade', show: 'wall.bunny.mid.on' } },
+        { say: 'Seth moves the bunny close to the flashlight. Look! Its shadow on the wall gets bigger, much bigger than before!', show: { kind: 'pair', a: { kind: 'shade', show: 'wall.bunny.mid.on' }, b: { kind: 'shade', show: 'wall.bunny.near.on' } } },
+        { say: 'Seth moves the bunny far from the flashlight, over by the wall. Its shadow on the wall gets smaller.', show: { kind: 'pair', a: { kind: 'shade', show: 'wall.bunny.mid.on' }, b: { kind: 'shade', show: 'wall.bunny.far.on' } } },
+        // The size kind: close, and then where it is.
+        { say: 'Seth moves the teddy bear close to the flashlight. Which picture shows its shadow on the wall now? The big shadow, because close to the flashlight, a shadow on the wall gets bigger!', show: { kind: 'pair', a: { kind: 'shade', show: 'wall.bear.mid.on' }, b: { kind: 'shade', show: 'onwall.bear.near' } } },
+        { say: 'Seth leaves the teddy bear where it is, in the flashlight\'s light. Which picture shows its shadow on the wall now? The middle-sized shadow, the same size as before.', show: { kind: 'pair', a: { kind: 'shade', show: 'wall.bear.mid.on' }, b: { kind: 'shade', show: 'onwall.bear.mid' } } },
+        // The sun: low and long, high and short.
+        { say: 'The sun makes shadows outside. Never look right at the sun, because it can hurt your eyes.', show: { kind: 'shade', show: 'sky.high.left' } },
+        { say: 'Early in the morning and late in the day, the sun is low in the sky. Shadows are long, like the tree\'s shadow here.', show: { kind: 'shade', show: 'sun.tree.low.left' } },
+        { say: 'In the middle of the day, the sun is high in the sky. Shadows are short, like the tree\'s shadow now.', show: { kind: 'shade', show: 'sun.tree.high.left' } },
+        // The sun kind.
+        { say: 'The sun is low in the sky. Which picture shows the teddy bear\'s shadow? The long shadow, because when the sun is low, shadows are long!', show: { kind: 'pair', a: { kind: 'shade', show: 'sky.low.right' }, b: { kind: 'shade', show: 'cast.bear.left.low' } } },
+        // The yes or no kind, each of its three both ways.
+        { say: 'Seth moves the cat close to the flashlight. Does its shadow on the wall get bigger? Yes! Does its shadow on the wall get smaller? No, it gets bigger.', show: { kind: 'shade', show: 'wall.cat.near.on' } },
+        { say: 'Seth moves the lamp to the other side of the duck. Does the shadow move to the other side? Yes! Does the shadow stay on the same side? No.', show: { kind: 'shade', show: 'lamp.duck.right.on' } },
+        { say: 'The sun is high in the sky, in the middle of the day. Is the tree\'s shadow short? Yes! Is the tree\'s shadow long? No, it is short, because the sun is high.', show: { kind: 'shade', show: 'sun.tree.high.right' } },
+        { say: 'Now you try, with your grown-up. Shine a flashlight at a toy, never in anyone\'s eyes, then move the light and watch where the shadow falls!', show: null },
+        { say: 'A shadow falls on the side away from the light, like the teddy bear\'s shadow, away from the lamp. Close to the flashlight, a shadow on the wall gets bigger, and a low sun makes long shadows.', show: { kind: 'shade', show: 'lamp.bear.right.on' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.B.3 (describes how the position of a light source or object affects shadows.), in part, since the lesson teaches that a shadow falls on the side away from the light, so a lamp moved to the other side of a toy moves its shadow to the other side, that a toy moved close to a flashlight shining at a wall makes a bigger shadow on the wall and moved far from it a smaller one, and that the sun low in the sky makes long shadows and high in the sky short ones, and asks the child which picture shows a toy\'s shadow when a lamp goes on, which shows the shadow after the lamp moves or stays where it is, which shows a toy\'s shadow on the wall after it moves close, far or not at all, which shows a tree\'s or a teddy bear\'s shadow under a low or a high sun, and yes or no about each, with a turn of the child\'s own to shine a flashlight at a toy with a grown-up, never in anyone\'s eyes, move the light and watch where the shadow falls, while the child\'s own describing, which is the child\'s own talk, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes how a shadow changes as a light or a thing moves, by sight, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
+    generators: ['p4-shade-side', 'p4-shade-move', 'p4-shade-size', 'p4-shade-sun', 'p4-shade-yesno'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -43334,6 +43467,302 @@ function om4Feel(rng) { const pair = pick(rng, OM4_FEEL_PAIRS); const sa = pick(
 Object.assign(GENERATORS, {
   'p3-solid-same': (rng) => om4Same(rng), 'p3-solid-do': (rng) => om4Do(rng), 'p3-solid-part': (rng) => om4Part(rng), 'p3-solid-yesno': (rng) => om4YesNo(rng), 'p3-solid-feel': (rng) => om4Feel(rng),
 });
+// Shadow play (pre-K 3) and Where shadows fall (pre-K 4) (pass OM, engineer E5; PK3 and PK4 VI.B.3 in part, the lead's brief, engineer E5's
+// words). In plain terms: a shadow is the dark shape behind a thing that blocks the light. The lessons' toys (a cat, a duck, a bunny and a
+// teddy bear) and a tree are each drawn from parts (OM5_THINGS: ovals and corners, x across from the thing's middle and y up from the
+// ground), and every shadow the app draws is those same parts carried along the light's rays by one geometry (om5Scene), so the drawing
+// and the answer can never disagree:
+//   - a flashlight lying on the floor shines at a wall; a thing between them puts its shadow on the wall, its own shape made bigger by
+//     t = D / (D - z), the flashlight's distance to the wall over its distance to the thing, so the nearer the thing is to the flashlight,
+//     the bigger its shadow (near, about 2.9 times; in the middle, 1.9; far, 1.3); with the flashlight off there is no shadow;
+//   - a lamp on one side shines on a thing on the floor; each point of the thing is carried from the lamp's bulb down to the floor, so
+//     the shadow falls on the side away from the lamp, and moves to the other side when the lamp does (a lamp's floor shadow is never
+//     said to grow or shrink: under a raised lamp it gets SHORTER as the thing comes nearer, the other way from a wall's);
+//   - the sun shines from far away, every ray the same way, so a shadow is the thing's height times how low the sun is (one over the
+//     tangent of its height in the sky): low, 22 degrees, about two and a half times the thing's height, and high, 62 degrees, about half.
+// The world: X across, Y up, Z toward the one who looks; the wall stands at Z = 0 and the floor lies at Y = 0; a point is drawn at
+// (X - 0.3 Z, -Y + 0.3 Z) from the scene's corner, so the floor and the shadows on it are seen from a little above. Every answer is read
+// from om5Facts, the rule each scene follows, and the rules test checks the drawn shadow against it (its side, its size, its length).
+const OM5_S = 0.3;
+// Each thing's parts: a role, then an oval [cx, cy, rx, ry, turn in degrees] or a polygon of corners. The eyes, a nose, a muzzle, a wing
+// and the inside of a bunny's ears are marks inside the outline; every other part is the outline the shadow takes.
+export const OM5_THINGS = {
+  cat: { name: 'cat', toy: 'toy cat', looks: 'pointy ears and a long tail', parts: [
+    ['tail', [[-12, 4], [-22, 8], [-28, 20], [-28, 34], [-24, 46], [-18, 46], [-22, 34], [-22, 21], [-17, 12], [-10, 10]]],
+    ['body', [0, 20, 16, 20]], ['ear', [[-9, 55], [-8, 71], [1, 59]]], ['ear', [[5, 59], [14, 71], [15, 55]]], ['head', [3, 48, 13, 12]],
+    ['eye', [-2, 50, 1.8, 2.6]], ['eye', [8, 50, 1.8, 2.6]], ['nose', [[1, 45], [5, 45], [3, 43]]]] },
+  duck: { name: 'duck', toy: 'toy duck', looks: 'a beak and a little tail', parts: [
+    ['tail', [[-21, 14], [-33, 30], [-14, 25]]], ['body', [-2, 15, 24, 15]], ['wing', [-7, 17, 11, 6, -8]], ['head', [10, 38, 12, 12]],
+    ['beak', [[19, 42], [34, 37.5], [19, 33]]], ['eye', [13, 41, 2, 2.6]]] },
+  bunny: { name: 'bunny', toy: 'toy bunny', looks: 'long ears', parts: [
+    ['tail', [-15, 9, 5.5, 5.5]], ['ear', [-6, 66, 4.2, 13, -8]], ['ear', [6, 66, 4.2, 13, 8]], ['inner', [-6, 66, 1.8, 9, -8]], ['inner', [6, 66, 1.8, 9, 8]],
+    ['body', [0, 18, 16, 18]], ['head', [0, 44, 12, 11]], ['eye', [-4.5, 46, 1.8, 2.4]], ['eye', [4.5, 46, 1.8, 2.4]], ['nose', [0, 41.5, 1.8, 1.3]]] },
+  bear: { name: 'teddy bear', toy: 'teddy bear', looks: 'round ears', parts: [
+    ['arm', [-16, 24, 6, 10, 18]], ['arm', [16, 24, 6, 10, -18]], ['foot', [-9, 4, 7.5, 5]], ['foot', [9, 4, 7.5, 5]], ['body', [0, 20, 15, 19]],
+    ['ear', [-10, 60, 5.5, 5.5]], ['ear', [10, 60, 5.5, 5.5]], ['head', [0, 49, 13, 12]], ['muzzle', [0, 45, 5.5, 4.2]],
+    ['eye', [-4.5, 51, 1.8, 2.4]], ['eye', [4.5, 51, 1.8, 2.4]], ['nose', [0, 46.5, 2.2, 1.6]]] },
+  tree: { name: 'tree', toy: null, looks: 'a trunk and round leaves', parts: [
+    ['trunk', [[-4.5, 0], [4.5, 0], [3.2, 44], [-3.2, 44]]], ['leaves', [-14, 52, 12, 11]], ['leaves', [14, 52, 12, 11]], ['leaves', [0, 63, 19, 18]]] },
+};
+export const OM5_TOYS = ['cat', 'duck', 'bunny', 'bear'];
+const OM5_MARKS = new Set(['eye', 'nose', 'muzzle', 'wing', 'inner']);
+// An own key of the things table, never one an object has by its kind (as om4Has).
+const om5Has = (t) => typeof t === 'string' && Object.prototype.hasOwnProperty.call(OM5_THINGS, t);
+// A part as corners: an oval walked round at 32 points, turned by its angle; a polygon as it is.
+export const om5Corners = (shape) => { if (Array.isArray(shape[0])) return shape.map(([x, y]) => [x, y]);
+  const [cx, cy, rx, ry, turn = 0] = shape; const r = (turn * Math.PI) / 180; const out = [];
+  for (let i = 0; i < 32; i += 1) { const a = (2 * Math.PI * i) / 32; const x = rx * Math.cos(a); const y = ry * Math.sin(a); out.push([cx + x * Math.cos(r) - y * Math.sin(r), cy + x * Math.sin(r) + y * Math.cos(r)]); }
+  return out; };
+// The outline a thing's shadow takes: every part but the marks inside it, each as corners.
+export const om5Outline = (t) => (om5Has(t) ? OM5_THINGS[t].parts.filter(([role]) => !OM5_MARKS.has(role)).map(([, shape]) => om5Corners(shape)) : []);
+const om5Top = (t) => Math.max(...om5Outline(t).flat().map(([, y]) => y));
+const om5P = (X, Y, Z, o) => [X - OM5_S * Z + o[0], o[1] - Y + OM5_S * Z];
+const om5R = (v) => Math.round(v * 10) / 10;
+// The sizes on the wall: how far the thing stands from the flashlight's lens (95 from the wall), so t = 95 / (95 - z).
+export const OM5_WALL = { lens: 95, near: 62, mid: 45, far: 22 };
+export const om5Grow = (d) => (Object.prototype.hasOwnProperty.call(OM5_WALL, d) && d !== 'lens' ? OM5_WALL.lens / (OM5_WALL.lens - OM5_WALL[d]) : null);
+// The sun's height in the sky, in degrees, and the way its light goes along the ground (toward the side the shadow falls, and back).
+export const OM5_SUN = { low: 22, high: 62 };
+const OM5_SUN_WAY = [0.82, -0.57];
+const om5Other = (side) => (side === 'left' ? 'right' : side === 'right' ? 'left' : null);
+// A token read: its kind and parts, or null for one the scenes do not draw.
+//   toy.cat                      the toy alone
+//   toys.cat.duck.bunny.bear     toys side by side
+//   onwall.cat                   the cat's shadow on a lit wall (at the middle size); onwall.cat.near / .mid / .far, sized; onwall.none, an empty wall
+//   wall.cat.mid.on              a flashlight on the floor shining at a wall, the cat between (on or off; .left or .right moves the cat aside)
+//   wall.none.on                 the flashlight shining at the wall with nothing in its light
+//   lamp.cat.left.on             a lamp on one side of the cat on the floor (on or off)
+//   cast.cat.right.lamp          the cat and its shadow on the floor, falling to the right, from a lamp out of the picture (lamp), or
+//                                on the grass from the sun low (low) or high (high)
+//   sky.low.left                 the sky with the sun low (or high) on one side, over the grass
+//   sun.tree.low.left            the sun low (or high) on one side, and the tree with its shadow on the grass
+export const om5Read = (token) => { const p = String(token).split('.'); const [kind] = p; const side = (s) => s === 'left' || s === 'right'; const toy = (t) => OM5_TOYS.includes(t);
+  if (kind === 'toy' && p.length === 2 && toy(p[1])) return { kind, t: p[1] };
+  if (kind === 'toys' && p.length >= 3 && p.length <= 5 && p.slice(1).every(toy) && new Set(p.slice(1)).size === p.length - 1) return { kind, ts: p.slice(1) };
+  if (kind === 'onwall' && p.length === 2 && (toy(p[1]) || p[1] === 'none')) return { kind, t: p[1] === 'none' ? null : p[1], d: p[1] === 'none' ? null : 'mid', sized: false };
+  if (kind === 'onwall' && p.length === 3 && toy(p[1]) && ['near', 'mid', 'far'].includes(p[2])) return { kind, t: p[1], d: p[2], sized: true };
+  if (kind === 'wall' && p.length === 3 && p[1] === 'none' && ['on', 'off'].includes(p[2])) return { kind, t: null, d: null, on: p[2] === 'on', shift: null };
+  if (kind === 'wall' && (p.length === 4 || p.length === 5) && toy(p[1]) && ['near', 'mid', 'far'].includes(p[2]) && ['on', 'off'].includes(p[3]) && (p.length === 4 || (p[2] === 'mid' && side(p[4])))) return { kind, t: p[1], d: p[2], on: p[3] === 'on', shift: p[4] || null };
+  if (kind === 'lamp' && p.length === 4 && toy(p[1]) && side(p[2]) && ['on', 'off'].includes(p[3])) return { kind, t: p[1], side: p[2], on: p[3] === 'on' };
+  if (kind === 'cast' && p.length === 4 && (toy(p[1]) || (p[1] === 'tree' && p[3] !== 'lamp')) && side(p[2]) && ['lamp', 'low', 'high'].includes(p[3])) return { kind, t: p[1], side: p[2], how: p[3] };
+  if (kind === 'sky' && p.length === 3 && ['low', 'high'].includes(p[1]) && side(p[2])) return { kind, el: p[1], side: p[2] };
+  if (kind === 'sun' && p.length === 4 && (p[1] === 'tree' || toy(p[1])) && ['low', 'high'].includes(p[2]) && side(p[3])) return { kind, t: p[1], el: p[2], side: p[3] };
+  return null; };
+// The rule each scene follows, in words a lesson says: which light, whether it is on, where the light is and where the shadow falls, how big
+// the shadow on the wall is, and how long the shadow on the grass is. Every answer is read from here.
+export const om5Facts = (token) => { const s = om5Read(token); if (!s) return null;
+  if (s.kind === 'toy' || s.kind === 'toys') return { light: null, shadow: false };
+  if (s.kind === 'onwall') return { light: 'flashlight', on: !!s.t, shadow: !!s.t, t: s.t, size: s.sized ? s.d : null };
+  if (s.kind === 'wall') return { light: 'flashlight', on: s.on, shadow: s.on && !!s.t, t: s.t, size: s.on && s.t ? s.d : null };
+  if (s.kind === 'lamp') return { light: 'lamp', on: s.on, lightSide: s.side, shadow: s.on, t: s.t, shadowSide: s.on ? om5Other(s.side) : null };
+  if (s.kind === 'cast') return { light: s.how === 'lamp' ? 'lamp' : 'sun', on: true, lightSide: om5Other(s.side), shadow: true, t: s.t, shadowSide: s.side, length: s.how === 'low' ? 'long' : s.how === 'high' ? 'short' : null };
+  if (s.kind === 'sky') return { light: 'sun', on: true, lightSide: s.side, sun: s.el, shadow: false };
+  return { light: 'sun', on: true, lightSide: s.side, sun: s.el, shadow: true, t: s.t, shadowSide: om5Other(s.side), length: s.el === 'low' ? 'long' : 'short' }; };
+// A thing's parts placed in the picture: each part's corners (or its oval) carried to (at + k x, at - k y), with its role, for the screen to
+// color; the outline is what the shadow takes.
+const om5Placed = (t, at, k) => OM5_THINGS[t].parts.map(([role, shape]) => ({ role, pts: om5Corners(shape).map(([x, y]) => [om5R(at[0] + k * x), om5R(at[1] - k * y)]) }));
+// A shadow: every outline point of a thing standing at (X0, 0, Z0) at scale k, carried by a ray (a function of the world point giving the
+// world point it lands on), then drawn.
+const om5Cast = (t, X0, Z0, k, ray, o) => om5Outline(t).map((poly) => poly.map(([x, y]) => { const [X, Y, Z] = ray(X0 + k * x, k * y, Z0); return om5P(X, Y, Z, o).map(om5R); }));
+// The scenes. Each gives its width and height, its pieces in drawing order (the screen draws each by its what), and its facts.
+export const om5Scene = (token) => { const s = om5Read(token); if (!s) return null; const facts = om5Facts(token); const pieces = [];
+  if (s.kind === 'toy' || s.kind === 'toys') { const ts = s.kind === 'toy' ? [s.t] : s.ts;
+    ts.forEach((t, i) => pieces.push({ what: 'thing', t, parts: om5Placed(t, [50 + 100 * i, 86], 1) })); return { w: 100 * ts.length, h: 90, pieces, facts, token }; }
+  if (s.kind === 'onwall') { const k = 0.42; const w = 110; const h = 112; const base = 104;
+    pieces.push({ what: 'wall', pts: [[0, 0], [w, 0], [w, base], [0, base]] }, { what: 'floor', pts: [[0, base], [w, base], [w, h], [0, h]] });
+    if (s.t) { const g = om5Grow(s.d) * k; pieces.push({ what: 'glow', cx: 55, cy: 56, rx: 52, ry: 48 }, { what: 'shadow', polys: om5Outline(s.t).map((poly) => poly.map(([x, y]) => [om5R(55 + g * x), om5R(base - g * y)])) }); }
+    return { w, h, pieces, facts, token }; }
+  if (s.kind === 'wall') { const o = [30, 110]; const L = [100, 0, OM5_WALL.lens]; const k = 0.42;
+    // The floor runs on past the flashlight to the picture's foot (152), so the flashlight's body, lying toward the one who looks, sits on it.
+    pieces.push({ what: 'wall', pts: [om5P(0, 0, 0, o), om5P(200, 0, 0, o), om5P(200, 105, 0, o), om5P(0, 105, 0, o)] }, { what: 'floor', pts: [om5P(0, 0, 0, o), om5P(200, 0, 0, o), [230, 152], [0, 152], om5P(0, 0, 100, o)] });
+    const lens = om5P(L[0], 4, L[2], o).map(om5R);
+    if (s.on) pieces.push({ what: 'beam', pts: [lens, om5P(28, 96, 0, o).map(om5R), om5P(172, 96, 0, o).map(om5R), om5P(172, 2, 0, o).map(om5R)] }, { what: 'glow', cx: om5R(om5P(100, 50, 0, o)[0]), cy: om5R(om5P(100, 50, 0, o)[1]), rx: 74, ry: 48 });
+    if (s.t) { const z = OM5_WALL[s.d]; const X0 = 100 + (s.shift === 'left' ? -28 : s.shift === 'right' ? 28 : 0); const g = om5Grow(s.d);
+      if (s.on) pieces.push({ what: 'shadow', polys: om5Cast(s.t, X0, z, k, (X, Y) => [L[0] + g * (X - L[0]), g * Y, 0], o) });
+      pieces.push({ what: 'thing', t: s.t, parts: om5Placed(s.t, om5P(X0, 0, z, o).map(om5R), k) }); }
+    pieces.push({ what: 'flashlight', at: lens, on: s.on });
+    return { w: 230, h: 152, pieces, facts, token }; }
+  if (s.kind === 'lamp' || (s.kind === 'cast' && s.how === 'lamp')) { const lampSide = s.kind === 'lamp' ? s.side : om5Other(s.side); const on = s.kind === 'lamp' ? s.on : true;
+    const o = [30, 110]; const L = [lampSide === 'left' ? 40 : 160, 72, 62]; const X0 = 100; const Z0 = 40; const k = 0.45;
+    const ray = (X, Y, Z) => { const u = L[1] / (L[1] - Y); return [L[0] + u * (X - L[0]), 0, L[2] + u * (Z - L[2])]; };
+    const shadow = on ? { what: 'shadow', polys: om5Cast(s.t, X0, Z0, k, ray, o) } : null; const thing = { what: 'thing', t: s.t, parts: om5Placed(s.t, om5P(X0, 0, Z0, o).map(om5R), k) };
+    if (s.kind === 'cast') { const box = om5Frame([...shadow.polys.flat(), ...thing.parts.flatMap((p) => p.pts)], 150, 74);
+      return { w: 150, h: 74, pieces: [{ what: 'floor', pts: [[0, 0], [150, 0], [150, 74], [0, 74]] }, om5Shift(shadow, box), om5Shift(thing, box)], facts, token }; }
+    pieces.push({ what: 'backwall', pts: [om5P(0, 0, 0, o), om5P(200, 0, 0, o), om5P(200, 105, 0, o), om5P(0, 105, 0, o)] }, { what: 'floor', pts: [om5P(0, 0, 0, o), om5P(200, 0, 0, o), om5P(200, 0, 100, o), om5P(0, 0, 100, o)] });
+    if (shadow) pieces.push(shadow); pieces.push({ what: 'lamp', base: om5P(L[0], 0, L[2], o).map(om5R), head: om5P(L[0], L[1], L[2], o).map(om5R), on }, thing);
+    return { w: 230, h: 142, pieces, facts, token }; }
+  // The sun's scenes: every ray goes the same way, (0.82 toward the side the shadow falls, then back 0.57), dropping by the sun's height.
+  const el = s.kind === 'cast' ? s.how : s.el; const away = s.kind === 'cast' ? s.side : om5Other(s.side); const sg = away === 'right' ? 1 : -1;
+  const cot = 1 / Math.tan((OM5_SUN[el] * Math.PI) / 180); const sunRay = (X, Y, Z) => [X + sg * OM5_SUN_WAY[0] * cot * Y, 0, Z + OM5_SUN_WAY[1] * cot * Y];
+  if (s.kind === 'cast') { const o = [30, 110]; const k = 0.42; const X0 = 100; const Z0 = 60;
+    // The window is the one the low sun's long shadow needs, the same for the high sun's, so two tiles of one question line up.
+    const lowRay = (X, Y, Z) => { const c = 1 / Math.tan((OM5_SUN.low * Math.PI) / 180); return [X + sg * OM5_SUN_WAY[0] * c * Y, 0, Z + OM5_SUN_WAY[1] * c * Y]; };
+    const thing = { what: 'thing', t: s.t, parts: om5Placed(s.t, om5P(X0, 0, Z0, o).map(om5R), k) };
+    const box = om5Frame([...om5Cast(s.t, X0, Z0, k, lowRay, o).flat(), ...thing.parts.flatMap((p) => p.pts)], 150, 74);
+    return { w: 150, h: 74, pieces: [{ what: 'grass', pts: [[0, 0], [150, 0], [150, 74], [0, 74]] }, om5Shift({ what: 'shadow', polys: om5Cast(s.t, X0, Z0, k, sunRay, o) }, box), om5Shift(thing, box)], facts, token }; }
+  const w = 230; const h = s.kind === 'sky' ? 84 : 142; const horizon = s.kind === 'sky' ? 62 : 58;
+  const sun = { what: 'sun', at: [s.side === 'left' ? 30 : 200, el === 'low' ? horizon - 13 : 17], r: 11 };
+  pieces.push({ what: 'sky', pts: [[0, 0], [w, 0], [w, horizon], [0, horizon]] }, { what: 'grass', pts: [[0, horizon], [w, horizon], [w, h], [0, h]] }, sun);
+  if (s.kind === 'sun') { const o = [s.side === 'left' ? 76 : 166, 112]; const k = s.t === 'tree' ? 0.62 : 0.6; const Z0 = 40;
+    pieces.push({ what: 'shadow', polys: om5Cast(s.t, 0, Z0, k, sunRay, o) }, { what: 'thing', t: s.t, parts: om5Placed(s.t, om5P(0, 0, Z0, o).map(om5R), k) }); }
+  return { w, h, pieces, facts, token }; };
+// A window of w by h around the points, the points set in its middle, so a tile shows a thing and its shadow at one size whichever way
+// the shadow falls.
+const om5Frame = (pts, w, h) => { const xs = pts.map(([x]) => x); const ys = pts.map(([, y]) => y); return [om5R((Math.min(...xs) + Math.max(...xs)) / 2 - w / 2), om5R((Math.min(...ys) + Math.max(...ys)) / 2 - h / 2)]; };
+const om5Shift = (piece, [dx, dy]) => (piece.what === 'shadow' ? { ...piece, polys: piece.polys.map((poly) => poly.map(([x, y]) => [om5R(x - dx), om5R(y - dy)])) }
+  : { ...piece, parts: piece.parts.map((p) => ({ ...p, pts: p.pts.map(([x, y]) => [om5R(x - dx), om5R(y - dy)]) })) });
+// A tile or a picture said as its lines say it (describeChoice, and a screen reader): the toy cat; the cat's shadow; the cat's big,
+// middle-sized or small shadow; the empty wall; the cat with its shadow on the left; the tree with its long shadow; the sun low in the sky.
+const OM5_SIZE_SAID = { near: 'big', mid: 'middle-sized', far: 'small' };
+export const om5Name = (t) => (om5Has(t) ? OM5_THINGS[t].name : t);
+export const om5Of = (c) => { const m = /^shade:([a-z.]+)$/.exec(String(c)); return m && om5Read(m[1]) ? m[1] : null; };
+export const om5Said = (c) => { const tok = om5Of(c); if (!tok) return null; const s = om5Read(tok); const T = s.t ? om5Name(s.t) : null;
+  if (s.kind === 'toy') return `the ${OM5_THINGS[s.t].toy}`;
+  if (s.kind === 'toys') return `the ${s.ts.map((t) => OM5_THINGS[t].toy).join(', ')}`;
+  if (s.kind === 'onwall') return !s.t ? 'the empty wall' : s.sized ? `the ${T}'s ${OM5_SIZE_SAID[s.d]} shadow` : `the ${T}'s shadow`;
+  if (s.kind === 'wall') return `the flashlight ${s.on ? 'on' : 'off'}` + (s.t ? ` and the ${T}` : '');
+  if (s.kind === 'lamp') return `the lamp ${s.on ? 'on' : 'off'} beside the ${T}`;
+  if (s.kind === 'cast') return s.how === 'lamp' ? `the ${T} with its shadow on the ${s.side}` : `the ${T} with its ${s.how === 'low' ? 'long' : 'short'} shadow`;
+  if (s.kind === 'sky') return `the sun ${s.el} in the sky`;
+  return `the sun ${s.el} in the sky and the ${T} with its shadow`; };
+// The words a lesson line names a picture's things by (the scripts test's rule that a line names every picture it shows): each thing by its
+// own word (the teddy bear as bear), the light by its own (a flashlight, a lamp, the sun), and a shadow drawn alone as a shadow.
+const OM5_HEARD = { cat: 'cats?', duck: 'ducks?', bunny: 'bunn(?:y|ies)', bear: '(?:teddy )?bears?', tree: 'trees?', flashlight: 'flashlights?', lamp: 'lamps?', sun: 'sun', shadow: 'shadows?', wall: 'walls?' };
+export const om5Heard = (w) => OM5_HEARD[w] || null;
+export const om5Nouns = (v) => { const s = v && typeof v.show === 'string' ? om5Read(v.show) : null; if (!s) return [];
+  const ts = s.kind === 'toys' ? s.ts : s.t ? [s.t] : []; const light = { wall: 'flashlight', lamp: 'lamp', sky: 'sun', sun: 'sun' }[s.kind];
+  return [...ts, ...(light ? [light] : []), ...(s.kind === 'onwall' ? (s.t ? ['shadow'] : ['wall']) : [])]; };
+// The banks (pass OM, engineer E5). Every answer is read from om5Facts or from the things table, never written per question; every
+// reason after a wrong tap says why the tapped one does not fit, in the lesson's own words, and never names the answer.
+const om5Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const om5Toy = (t) => OM5_THINGS[t].toy;
+// A row of a table picked by its weight (w, 1 when none), so a bank's rows come as often as its comment says.
+const om5Weighed = (rng, rows) => { const tot = rows.reduce((s, r) => s + (r.w || 1), 0); let x = rng() * tot; for (const r of rows) { x -= r.w || 1; if (x < 0) return r; } return rows[rows.length - 1]; };
+// Which one is the shadow? Which one is the toy? Which one is the toy cat? A toy and its own shadow on the wall, either order; the shadow is
+// asked for a third of the time and the toy two thirds (by the word toy or by its name), so a child who taps the dark one every time is
+// right a third of the time. Keyed by the toy.
+const OM5_WHICH_ASK = ['shadow', 'toy', 'named'];
+function om5Which(rng) { const t = pick(rng, OM5_TOYS); const ask = pick(rng, OM5_WHICH_ASK); const toy = `shade:toy.${t}`; const sh = `shade:onwall.${t}`; const T = om5Name(t);
+  const answer = ask === 'shadow' ? sh : toy; const other = answer === sh ? toy : sh;
+  return { type: 'choice', story: null, prompt: ask === 'shadow' ? 'Which one is the shadow?' : ask === 'toy' ? 'Which one is the toy?' : `Which one is the ${om5Toy(t)}?`, choices: shuffle(rng, [toy, sh]), answer, aboutWords: [`om5 which ${t}`],
+    explain: answer === sh ? `The ${T}'s shadow. It is the dark shape on the wall, the shape of the ${T}.` : `The ${om5Toy(t)}. It is the toy itself, with its colors.`, visual: null, explainVisual: null,
+    whyNot: { [other]: other === sh ? { name: `The ${T}'s shadow`, why: 'is a shadow, the dark shape on the wall.' } : { name: `The ${om5Toy(t)}`, why: 'is the toy itself, with its colors, not a dark shape.' } }, alsoRight: [] }; }
+// Look at Rania's toy cat. Which one is its shadow? (the toy above, three shadows to tap) or Look at this shadow. Whose shadow is it? (a
+// shadow above, three toys to tap). Half the time each way; the toy is any of the four, a quarter of the time each, and the other two any two
+// of the rest, so neither the tiles nor their order tell the answer. Each reason names what the tapped one has (OM5_THINGS' looks).
+function om5Whose(rng) { const t = pick(rng, OM5_TOYS); const others = shuffle(rng, OM5_TOYS.filter((x) => x !== t)).slice(0, 2); const looks = (x) => OM5_THINGS[x].looks;
+  if (rng() < 0.5) return { type: 'choice', story: `Look at Rania's ${om5Toy(t)}.`, prompt: 'Which one is its shadow?', choices: shuffle(rng, [t, ...others].map((x) => `shade:onwall.${x}`)), answer: `shade:onwall.${t}`, aboutWords: [`om5 whose ${t}`],
+    explain: `The ${om5Name(t)}'s shadow. It has ${looks(t)}, just like the ${om5Toy(t)}.`, visual: { kind: 'shade', show: `toy.${t}` }, explainVisual: null,
+    whyNot: Object.fromEntries(others.map((x) => [`shade:onwall.${x}`, { name: `The ${om5Name(x)}'s shadow`, why: `has ${looks(x)}, the shape of the ${om5Toy(x)}.` }])), alsoRight: [] };
+  return { type: 'choice', story: 'Look at this shadow.', prompt: 'Whose shadow is it?', choices: shuffle(rng, [t, ...others].map((x) => `shade:toy.${x}`)), answer: `shade:toy.${t}`, aboutWords: [`om5 whose ${t}`],
+    explain: `The ${om5Toy(t)}. The shadow has ${looks(t)}, just like the ${om5Toy(t)}.`, visual: { kind: 'shade', show: `onwall.${t}` }, explainVisual: null,
+    whyNot: Object.fromEntries(others.map((x) => [`shade:toy.${x}`, { name: `The ${om5Toy(x)}`, why: `has ${looks(x)}, so its shadow does too.` }])), alsoRight: [] }; }
+// Click! Rania turns the flashlight off (or on), or Rania keeps it on (or off). Which picture shows the wall now? The picture above is the
+// flashlight and a toy before; the tiles are the wall with the toy's shadow and the empty wall. Each of the four ways comes a quarter of
+// the time, so the picture above tells nothing alone (on before is on now half the time), and the wall now follows the flashlight now.
+const OM5_LIGHT_ROWS = [{ before: 'on', now: false, say: 'Click! Rania turns the flashlight off.' }, { before: 'off', now: true, say: 'Click! Rania turns the flashlight on.' },
+  { before: 'on', now: true, say: 'Rania keeps the flashlight on.' }, { before: 'off', now: false, say: 'Rania keeps the flashlight off.' }];
+function om5Light(rng) { const t = pick(rng, OM5_TOYS); const r = pick(rng, OM5_LIGHT_ROWS); const sh = `shade:onwall.${t}`; const none = 'shade:onwall.none'; const T = om5Name(t);
+  const answer = r.now ? sh : none; const other = r.now ? none : sh;
+  return { type: 'choice', story: r.say, prompt: 'Which picture shows the wall now?', choices: shuffle(rng, [sh, none]), answer, aboutWords: [`om5 light ${t}`],
+    explain: r.now ? `The ${T}'s shadow. The flashlight is on, and the ${T} blocks its light.` : 'The empty wall. The flashlight is off, and with no light, there is no shadow.',
+    visual: { kind: 'shade', show: `wall.${t}.mid.${r.before}` }, explainVisual: null,
+    whyNot: { [other]: r.now ? { name: 'The empty wall', why: 'would need the flashlight off, and it is on.' } : { name: `The ${T}'s shadow`, why: 'would need the flashlight on, and it is off.' } }, alsoRight: [] }; }
+// Yes or no, three kinds a third of the time each: the light (is there a shadow, or is it gone, when the flashlight is on or off: Yes and No
+// a quarter each, no picture), this shadow (Is this the cat's shadow?, under a toy's shadow, the toy named the toy drawn half the time),
+// and moving (a toy moves or stays still; does its shadow move, or stay still: each a quarter). Every word of a question is Yes as often as
+// No, as near as the rows allow. Keyed by kind and toy.
+const OM5_YN3 = [
+  ...[['Is there a shadow when the flashlight is on?', true, 'no shadow with the flashlight on', 'a thing in the light makes a shadow'],
+    ['Is there a shadow when the flashlight is off?', false, 'a shadow with the flashlight off', 'with no light, there is no shadow'],
+    ['Is the shadow gone when the flashlight is off?', true, 'the shadow stays with the flashlight off', 'with no light, there is no shadow'],
+    ['Is the shadow gone when the flashlight is on?', false, 'no shadow with the flashlight on', 'a thing in the light makes a shadow']].map(([prompt, yes, wrong, rule]) => ({ kind: 'light', prompt, yes, wrong, rule, w: 6 })),
+  ...OM5_TOYS.flatMap((a) => OM5_TOYS.map((b) => ({ kind: 'this', named: a, drawn: b, yes: a === b, w: a === b ? 3 : 1 }))),
+  ...OM5_TOYS.flatMap((t) => [[true, true], [true, false], [false, false], [false, true]].map(([moves, askMove]) => ({ kind: 'move', t, moves, askMove, yes: moves === askMove, w: 1.5 })))];
+function om5YesNo3(rng) { const r = om5Weighed(rng, OM5_YN3); const answer = r.yes ? 'Yes' : 'No'; const wrong = r.yes ? 'No' : 'Yes'; const choices = yesNo(rng);
+  if (r.kind === 'light') return { type: 'choice', story: null, prompt: r.prompt, choices, answer, aboutWords: ['om5 yesno light'], explain: `${answer}. ${om5Cap(r.rule)}.`, visual: null, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why: `would mean ${r.wrong}, but ${r.rule}.` } }, alsoRight: [] };
+  if (r.kind === 'this') { const A = om5Name(r.named); const D = om5Name(r.drawn); const has = OM5_THINGS[r.drawn].looks;
+    return { type: 'choice', story: 'Look at this shadow.', prompt: `Is this the ${A}'s shadow?`, choices, answer, aboutWords: [`om5 yesno this ${r.drawn}`],
+      explain: r.yes ? `Yes. It has ${has}, the shape of the ${D}.` : `No. It has ${has}, so it is the ${D}'s shadow.`, visual: { kind: 'shade', show: `onwall.${r.drawn}` }, explainVisual: null,
+      whyNot: { [wrong]: { name: wrong, why: r.yes ? `would mean it is not the ${A}'s shadow, but it has ${has}.` : `would mean it is the ${A}'s shadow, but it has ${has}.` } }, alsoRight: [] }; }
+  const T = om5Toy(r.t); const rule = r.moves ? `the ${om5Name(r.t)} moves, so its shadow moves too` : `the ${om5Name(r.t)} stays still, so its shadow stays still too`;
+  return { type: 'choice', story: r.moves ? `Rania moves her ${T}.` : `Rania's ${T} stays still.`, prompt: r.askMove ? 'Does its shadow move?' : 'Does its shadow stay still?', choices, answer, aboutWords: [`om5 yesno move ${r.t}`],
+    explain: `${answer}. ${om5Cap(rule)}.`, visual: { kind: 'shade', show: `wall.${r.t}.mid.on` }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why: `would mean the shadow ${r.moves ? 'stays still' : 'moves'}, but ${rule}.` } }, alsoRight: [] }; }
+// Listen. Rania shines the flashlight on her toy cat (two thirds of the time), or turns it off, her toy in the dark (a third). What does
+// Rania see on the wall? Three walls: the toy's shadow, another toy's shadow and the empty wall, so the empty wall is the answer a third of
+// the time, as each of three would be by chance. Keyed by the toy.
+function om5Told(rng) { const t = pick(rng, OM5_TOYS); const o = pick(rng, OM5_TOYS.filter((x) => x !== t)); const on = rng() < 2 / 3; const T = om5Name(t);
+  const sh = `shade:onwall.${t}`; const sho = `shade:onwall.${o}`; const none = 'shade:onwall.none'; const answer = on ? sh : none;
+  const whyNot = { [sho]: { name: `The ${om5Name(o)}'s shadow`, why: `has ${OM5_THINGS[o].looks}, the shape of the ${om5Toy(o)}.` } };
+  if (on) whyNot[none] = { name: 'The empty wall', why: 'would need the flashlight off, and Rania shines it.' }; else whyNot[sh] = { name: `The ${T}'s shadow`, why: 'would need the flashlight on, and it is off.' };
+  return { type: 'choice', story: on ? `Listen. Rania shines the flashlight on her ${om5Toy(t)}.` : `Listen. Rania turns the flashlight off, and her ${om5Toy(t)} sits in the dark.`, prompt: 'What does Rania see on the wall?',
+    choices: shuffle(rng, [sh, sho, none]), answer, aboutWords: [`om5 told ${t}`],
+    explain: on ? `The ${T}'s shadow. The ${T} blocks the flashlight's light, and its shadow has ${OM5_THINGS[t].looks}.` : 'The empty wall. With no light, there is no shadow.', visual: null, explainVisual: null, whyNot, alsoRight: [] }; }
+// Click! Seth turns the lamp on. Which picture shows the duck's shadow? The lamp off on one side of a toy above; two tiles, the toy with its
+// shadow on one side or the other (om5Facts: the side away from the lamp). The lamp is on either side half the time. Keyed by the toy.
+const OM5_SIDES = ['left', 'right'];
+function om5Side(rng) { const t = pick(rng, OM5_TOYS); const side = pick(rng, OM5_SIDES); const away = om5Other(side); const T = om5Name(t);
+  const ans = `shade:cast.${t}.${away}.lamp`; const near = `shade:cast.${t}.${side}.lamp`;
+  return { type: 'choice', story: 'Click! Seth turns the lamp on.', prompt: `Which picture shows the ${T}'s shadow?`, choices: shuffle(rng, [ans, near]), answer: ans, aboutWords: [`om5 side ${t}`],
+    explain: `The shadow on the side away from the lamp. A shadow falls on the side away from the light.`, visual: { kind: 'shade', show: `lamp.${t}.${side}.off` }, explainVisual: null,
+    whyNot: { [near]: { name: 'The shadow by the lamp', why: 'is on the lamp\'s side, but a shadow falls away from the light.' } }, alsoRight: [] }; }
+// Seth moves the lamp to the other side (half the time), or leaves it where it is. Which picture shows the shadow now? The lamp on, the toy
+// and its shadow above; the two tiles as at Which picture shows the duck's shadow. Moved, the shadow is on the lamp's old side; left, it
+// stays where it is. The lamp is on either side half the time, so neither the picture nor the words alone tell the answer. Keyed by the toy.
+function om5Move(rng) { const t = pick(rng, OM5_TOYS); const side = pick(rng, OM5_SIDES); const moved = rng() < 0.5; const now = moved ? side : om5Other(side);
+  const ans = `shade:cast.${t}.${now}.lamp`; const other = `shade:cast.${t}.${om5Other(now)}.lamp`;
+  return { type: 'choice', story: moved ? 'Seth moves the lamp to the other side.' : 'Seth leaves the lamp where it is.', prompt: 'Which picture shows the shadow now?', choices: shuffle(rng, [ans, other]), answer: ans, aboutWords: [`om5 move ${t}`],
+    explain: moved ? 'The shadow on the other side. The lamp moved to the other side, so the shadow moved to the other side too, away from the light.' : 'The shadow on the same side. The lamp stays where it is, so the shadow stays on the same side.',
+    visual: { kind: 'shade', show: `lamp.${t}.${side}.on` }, explainVisual: null,
+    whyNot: { [other]: moved ? { name: 'The shadow on the same side', why: 'would need the lamp to stay put, and Seth moved it.' } : { name: 'The shadow on the other side', why: 'would need the lamp moved, and Seth left it where it is.' } }, alsoRight: [] }; }
+// Seth moves the toy close to the flashlight, or far from it, or leaves it where it is (a third of the time each). Which picture shows its
+// shadow on the wall now? The flashlight, the toy and its shadow at the middle size above; three walls, its big, middle-sized and small
+// shadows (om5Grow: near, middle, far). Keyed by the toy.
+const OM5_SIZE_ROWS = [{ d: 'near', say: (T) => `Seth moves the ${T} close to the flashlight.`, now: 'Seth moved it close' }, { d: 'far', say: (T) => `Seth moves the ${T} far from the flashlight.`, now: 'Seth moved it far' },
+  { d: 'mid', say: (T) => `Seth leaves the ${T} where it is.`, now: 'it stays where it is' }];
+const OM5_SIZE_NEED = { near: 'close to the flashlight', far: 'far from the flashlight', mid: 'to stay put' };
+function om5Size(rng) { const t = pick(rng, OM5_TOYS); const r = pick(rng, OM5_SIZE_ROWS); const T = om5Name(t); const tile = (d) => `shade:onwall.${t}.${d}`; const said = { near: 'big', mid: 'middle-sized', far: 'small' };
+  return { type: 'choice', story: r.say(T), prompt: 'Which picture shows its shadow on the wall now?', choices: shuffle(rng, ['near', 'mid', 'far'].map(tile)), answer: tile(r.d), aboutWords: [`om5 size ${t}`],
+    explain: r.d === 'near' ? `The big shadow. Close to the flashlight, a shadow on the wall gets bigger.` : r.d === 'far' ? `The small shadow. Far from the flashlight, a shadow on the wall gets smaller.` : `The middle-sized shadow. The ${T} stays where it is, so its shadow stays the same size.`,
+    visual: { kind: 'shade', show: `wall.${t}.mid.on` }, explainVisual: null,
+    whyNot: Object.fromEntries(['near', 'mid', 'far'].filter((d) => d !== r.d).map((d) => [tile(d), { name: `The ${said[d]} shadow`, why: `would need the ${T} ${OM5_SIZE_NEED[d]}, and ${r.now}.` }])), alsoRight: [] }; }
+// The sun is low (or high) in the sky. Which picture shows the tree's shadow? The sky above, its sun on one side; two tiles, the tree (or the
+// teddy bear on the grass) with its long or its short shadow, both falling away from the sun (om5Facts: a low sun's long, a high sun's
+// short). Low and high half the time each. Keyed by the thing.
+const OM5_OUT = ['tree', 'bear'];
+function om5Sun(rng) { const t = pick(rng, OM5_OUT); const side = pick(rng, OM5_SIDES); const el = pick(rng, ['low', 'high']); const away = om5Other(side); const T = om5Name(t);
+  const tile = (h) => `shade:cast.${t}.${away}.${h}`; const other = el === 'low' ? 'high' : 'low';
+  return { type: 'choice', story: `The sun is ${el} in the sky.`, prompt: `Which picture shows the ${T}'s shadow?`, choices: shuffle(rng, [tile('low'), tile('high')]), answer: tile(el), aboutWords: [`om5 sun ${t} ${el}`],
+    explain: el === 'low' ? 'The long shadow. When the sun is low in the sky, shadows are long.' : 'The short shadow. When the sun is high in the sky, shadows are short.',
+    visual: { kind: 'shade', show: `sky.${el}.${side}` }, explainVisual: null,
+    whyNot: { [tile(other)]: { name: `The ${other === 'low' ? 'long' : 'short'} shadow`, why: `would need the sun ${other} in the sky, and it is ${el}.` } }, alsoRight: [] }; }
+// Yes or no, three kinds a third of the time each, each kind's four ways a quarter: the wall (a toy moved close to or far from the
+// flashlight; does its shadow on the wall get bigger, or smaller), the lamp (moved to the other side, or left where it is; does the shadow
+// move to the other side, or stay on the same side), and the sun (low or high; is the tree's or the teddy bear's shadow long, or short).
+// Every word of a question is Yes as often as No. Keyed by kind and thing.
+const OM5_YN4 = [
+  ...OM5_TOYS.flatMap((t) => [['close', 'bigger'], ['close', 'smaller'], ['far', 'smaller'], ['far', 'bigger']].map(([to, ask]) => ({ kind: 'size', t, to, ask, yes: (to === 'close') === (ask === 'bigger'), w: 1 }))),
+  ...OM5_TOYS.flatMap((t) => [[true, true], [true, false], [false, false], [false, true]].map(([moved, askMove]) => ({ kind: 'side', t, moved, askMove, yes: moved === askMove, w: 1 }))),
+  ...OM5_OUT.flatMap((t) => [['low', 'long'], ['low', 'short'], ['high', 'short'], ['high', 'long']].map(([el, ask]) => ({ kind: 'sun', t, el, ask, yes: (el === 'low') === (ask === 'long'), w: 2 })))];
+function om5YesNo4(rng) { const r = om5Weighed(rng, OM5_YN4); const answer = r.yes ? 'Yes' : 'No'; const wrong = r.yes ? 'No' : 'Yes'; const choices = yesNo(rng); const side = pick(rng, OM5_SIDES); const T = om5Name(r.t);
+  if (r.kind === 'size') { const rule = r.to === 'close' ? 'close to the flashlight, a shadow on the wall gets bigger' : 'far from the flashlight, a shadow on the wall gets smaller';
+    return { type: 'choice', story: `Seth moves the ${T} ${r.to === 'close' ? 'close to' : 'far from'} the flashlight.`, prompt: `Does its shadow on the wall get ${r.ask}?`, choices, answer, aboutWords: [`om5 yesno size ${r.t}`],
+      explain: `${answer}. ${om5Cap(rule)}.`, visual: { kind: 'shade', show: `wall.${r.t}.mid.on` }, explainVisual: null,
+      whyNot: { [wrong]: { name: wrong, why: 'would mean its shadow ' + (r.yes ? 'does not get ' : 'gets ') + r.ask + ', but ' + (r.to === 'close' ? 'close to the flashlight, a shadow gets bigger' : 'far from the flashlight, a shadow gets smaller') + '.' } }, alsoRight: [] }; }
+  if (r.kind === 'side') { const rule = r.moved ? 'the lamp moved to the other side, so the shadow moved to the other side too' : 'the lamp stays where it is, so the shadow stays on the same side';
+    return { type: 'choice', story: r.moved ? 'Seth moves the lamp to the other side.' : 'Seth leaves the lamp where it is.', prompt: r.askMove ? 'Does the shadow move to the other side?' : 'Does the shadow stay on the same side?', choices, answer, aboutWords: [`om5 yesno side ${r.t}`],
+      explain: `${answer}. ${om5Cap(rule)}.`, visual: { kind: 'shade', show: `lamp.${r.t}.${side}.on` }, explainVisual: null,
+      whyNot: { [wrong]: { name: wrong, why: `would mean the shadow ${r.askMove === r.yes ? 'stays on the same side' : 'moves to the other side'}, but ${r.moved ? 'the lamp moved to the other side' : 'the lamp stays where it is'}.` } }, alsoRight: [] }; }
+  const rule = r.el === 'low' ? 'when the sun is low in the sky, shadows are long' : 'when the sun is high in the sky, shadows are short';
+  return { type: 'choice', story: `The sun is ${r.el} in the sky.`, prompt: `Is the ${T}'s shadow ${r.ask}?`, choices, answer, aboutWords: [`om5 yesno sun ${r.t}`],
+    explain: `${answer}. ${om5Cap(rule)}.`, visual: { kind: 'shade', show: `sky.${r.el}.${side}` }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why: `would mean a ${r.yes ? (r.ask === 'long' ? 'short' : 'long') : r.ask} shadow, but ${rule}.` } }, alsoRight: [] }; }
+Object.assign(GENERATORS, {
+  'p3-shade-which': (rng) => om5Which(rng), 'p3-shade-whose': (rng) => om5Whose(rng), 'p3-shade-light': (rng) => om5Light(rng), 'p3-shade-yesno': (rng) => om5YesNo3(rng), 'p3-shade-told': (rng) => om5Told(rng),
+  'p4-shade-side': (rng) => om5Side(rng), 'p4-shade-move': (rng) => om5Move(rng), 'p4-shade-size': (rng) => om5Size(rng), 'p4-shade-sun': (rng) => om5Sun(rng), 'p4-shade-yesno': (rng) => om5YesNo4(rng),
+});
 // ---- Grade 6 world cultures, grade 7 Texas history and grade 9 world geography generators.
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
 const CONTINENTS7 = ['Africa', 'Antarctica', 'Asia', 'Australia', 'Europe', 'North America', 'South America'];
@@ -49173,6 +49602,9 @@ export function describeChoice(choice, q = null) {
   // A real thing shaped like a solid (pass OM, engineer E4: Balls, blocks, cans and cones), said as its lines say it (om4Said): the ball,
   // the beach ball, the block, the present, the drum, the can, the party hat, the play cone.
   const realSaid = om4Said(raw); if (realSaid) return realSaid;
+  // A toy, a shadow, a wall or a scene of light and shadows (pass OM, engineer E5: Shadow play and Where shadows fall), said as its lines say it
+  // (om5Said): the toy cat, the cat's shadow, the cat's big shadow, the empty wall, the cat with its shadow on the left, the tree with its long shadow.
+  const shadeSaid = om5Said(raw); if (shadeSaid) return shadeSaid;
   const m = /^dots:(\d+)$/.exec(raw);
   if (m) return `the group with ${m[1]}`;
   // A group of two parts (pass OE, engineer E4), named by both parts' counts and colors, as its picture draws them.

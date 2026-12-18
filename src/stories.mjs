@@ -13164,6 +13164,11 @@ export const COLOR_PAGES = {
   // Pass OM (engineer E4), Balls, blocks, cans and cones: pre-K 3's rug with a big ball, a toy block, a toy drum and a party hat, a sphere, a
   // cube, a cylinder and a cone a child handles, each big, nothing small and nothing to eat, and nothing carries a letter or a numeral.
   'balls-blocks-cans-cones': ['D376', 'A big ball, a toy block, a toy drum and a party hat on a round rug, side by side, the ball round all over, the block a cube with flat sides, the drum standing on its flat end and the party hat pointing up'],
+  // Pass OM (engineer E5), Shadow play and Where shadows fall: pre-K 3's flashlight on a rug, a toy cat in its light and the cat's shadow on
+  // the wall; pre-K 4's tree early in the morning, the sun low on one side and the tree's long shadow on the other. No people, no candle and
+  // no fire, nothing small and nothing to eat, and nothing carries a letter or a numeral.
+  'shadow-play': ['D377', 'A flashlight lying on a rug and shining at a plain wall, a toy cat sitting in its light, and the cat\'s big shadow on the wall, drawn as an outline to color, with pointy ears and a long tail'],
+  'where-shadows-fall': ['D378', 'A big tree on a grassy hill early in the morning, the sun low in the sky on one side, and the tree\'s long shadow stretching across the grass on the other side, away from the sun, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

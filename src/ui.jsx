@@ -4755,8 +4755,8 @@ function MoreInfoSheet({ insight, face, onClose, visual = null, young = false })
   // width, so it never runs out of a 64-pixel box or breaks at its spaces (round one's code check), and since pass OI a row of pieces
   // (Copy the pattern's) keeps its own width, since six pieces in a 64-pixel box drew at ten pixels each (pass OI's paper read), and since
   // pass OM a story picture (Adding to's and Taking away's sum:) does too, drawn as wide as a lesson's (330, choiceFace), since in a
-  // 64-pixel box its ducks drew at six pixels and their edges read 39 to 76 percent at 3 to 1 on the dark theme's paper, and at a tile's
-  // 245 a row of three birds still read 70.8 (tests/e2e/paper-edges.mjs).
+  // 64-pixel box its ducks drew at six pixels and their edges read 39 to 76 percent at 3 to 1 on the dark theme's paper
+  // (tests/e2e/paper-edges.mjs).
   const wide = (c) => /^(look|print|row|sum):/.test(String(c));
   const row = (c) => ({ display: 'grid', gridTemplateColumns: drawn(c) && !wide(c) ? '64px 1fr' : '1fr', gap: wide(c) ? 6 : 12, alignItems: 'center', padding: '10px 0', borderTop: `1px solid ${C.line}` });
   useEffect(() => {

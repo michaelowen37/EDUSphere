@@ -231,10 +231,13 @@ const papersIn = (page, scope) => page.evaluate((sc) => {
 // The drawing on its paper, every background up its ancestors made clear and a step's number and a stand-in's note hidden (all put
 // back after the shot), shot alone at twice the size. Since pass NF a diagram's guides (data-guide) are hidden too, unless the shot asks
 // for them (guides: the guide plant's reading), and a drawing in More Info's sheet is shot with everything but it and its ancestors
-// hidden (alone), since the sheet floats over the practice screen, which would show through the cleared backgrounds.
+// hidden (alone), since the sheet floats over the practice screen, which would show through the cleared backgrounds. Since pass OM
+// (engineer E3) every ancestor's border and outline are cleared too, since the sheet sits inside the practice screen's question card,
+// whose top border crossed the first row's picture in its shot once a story picture (sum:) drew there full width, and read as part of
+// the drawing (a row of three birds read 68.2 percent with it, 100 without it; the birds' own edges unchanged).
 const shoot = async (page, i, plant = null, alone = false, guides = false) => {
   const handle = await page.evaluateHandle(([n, pl, al, gd]) => { const f = document.querySelector(`[data-edge-i="${n}"]`); if (!f) return null;
-    window.__edgeWas = []; for (let e = f.parentElement; e; e = e.parentElement) { window.__edgeWas.push([e, e.getAttribute('style')]); e.style.setProperty('background', 'transparent', 'important'); e.style.setProperty('box-shadow', 'none', 'important'); }
+    window.__edgeWas = []; for (let e = f.parentElement; e; e = e.parentElement) { window.__edgeWas.push([e, e.getAttribute('style')]); e.style.setProperty('background', 'transparent', 'important'); e.style.setProperty('box-shadow', 'none', 'important'); e.style.setProperty('border-color', 'transparent', 'important'); e.style.setProperty('outline', 'none', 'important'); }
     for (const b of document.querySelectorAll('[data-step-badge], [data-replace-note]')) { window.__edgeWas.push([b, b.getAttribute('style')]); b.style.setProperty('visibility', 'hidden', 'important'); }
     if (!gd) for (const g of f.querySelectorAll('[data-guide]')) { window.__edgeWas.push([g, g.getAttribute('style')]); g.style.setProperty('visibility', 'hidden', 'important'); }
     if (al) for (let e = f; e.parentElement; e = e.parentElement) for (const sib of e.parentElement.children) if (sib !== e) { window.__edgeWas.push([sib, sib.getAttribute('style')]); sib.style.setProperty('visibility', 'hidden', 'important'); }

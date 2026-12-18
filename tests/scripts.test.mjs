@@ -2233,5 +2233,18 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const byValue = [25, 29, 30].every((n) => rule({ count: n }, line).length === 0) && NUMBER_BY_VALUE.length === 31 && NUMBER_BY_VALUE[21] === 'twenty-one' && NUMBER_BY_VALUE[20] === 'twenty';
   const oldRead = [25, 29, 30].filter((n) => !(line.includes(NUMBER_WORDS[n]) || /count|one, two|more|less|fewer|away|left|dots|tap|group/.test(line))).length === 3;
   ok(`a count is read by its value to thirty, so twenty-five over 25 dots is named (pass OE's fix round, R1-C 8); the old reading by NUMBER_WORDS, which read 25 as seventy and 29 and 30 as nothing, planted, caught`, byValue && oldRead, JSON.stringify({ byValue, oldRead })); }
+// The build trap (pass OM, the early start's first engineer): build.sh pastes src/logic.mjs, src/curriculum.mjs,
+// src/stories.mjs and src/ui.jsx into one file, so a name declared at the top level of two of them (OM1_SUN, in both
+// logic.mjs and ui.jsx) breaks the build, and until this check no fast test saw it, only the build. This reads each
+// file's top-level declarations (a line that starts with const, let, var, function or class, after an optional
+// export) and fails on any name two files declare; a planted copy of a logic name in the ui text is caught.
+{ const files = ['src/logic.mjs', 'src/curriculum.mjs', 'src/stories.mjs', 'src/ui.jsx'];
+  const topNames = (text) => { const out = new Set(); for (const line of text.split('\n')) { const m = /^(?:export\s+)?(?:default\s+)?(?:async\s+)?(?:const|let|var|function\*?|class)\s+([A-Za-z_$][\w$]*)/.exec(line); if (m) out.add(m[1]); } return out; };
+  const texts = files.map((f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
+  const clashes = (list) => { const seen = new Map(); const bad = []; list.forEach((text, i) => { for (const name of topNames(text)) { if (seen.has(name)) bad.push(`${name} (${files[seen.get(name)]} and ${files[i]})`); else seen.set(name, i); } }); return bad; };
+  const found = clashes(texts);
+  const plantName = [...topNames(texts[0])][0];
+  const planted = clashes([texts[0], texts[1], texts[2], texts[3] + `\nconst ${plantName} = 1;\n`]);
+  ok('no top-level name is declared in two of the files build.sh joins into one (the build trap, pass OM); a logic name planted in the ui text, caught', found.length === 0 && planted.some((b) => b.startsWith(plantName + ' ')), found.join(', ') + ' | plant ' + plantName + ': ' + planted.length); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

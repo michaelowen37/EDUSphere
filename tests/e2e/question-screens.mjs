@@ -1660,6 +1660,17 @@ const ponder = () => page.evaluate(() => {
       if (plantWrap === null && b && b.fitsAt15) plantWrap = await plantSpan({ whiteSpace: 'normal', fontSize: '18px', width: '120px' });
       if (plantTall === null && b && !b.fitsAt15) plantTall = await plantSpan({ width: '60px' });
     }
+    // The wrap plant needs a title that fits at 15, long enough to wrap when let wrap at 18 pixels in 120. Since pass OM (engineer E6),
+    // when every one of the sixteen longest titles wraps (Sun, Moon, Clouds and Stars joined the eight longest pre-K titles and pushed out
+    // the last one that fit), it is planted on the next longest pre-K title that fits at 15, drawn by the screen the same way (at most
+    // six tried), so a long new title never leaves the plant unread. A title too short to wrap at all (Shapes) would never catch it.
+    const plantShown = plantWrap === null;
+    for (const m of [...prek].filter((x) => !drawnMods.includes(x)).sort((x, y) => L.titleCase(y.title).length - L.titleCase(x.title).length).slice(0, 6)) { if (plantWrap !== null) break;
+      await show(m.generators[0], 1, m.id); await page.waitForTimeout(300); const b = await titleBox();
+      if (b && !titleWrong(b) && b.fitsAt15) { await page.evaluate(() => { const sp = document.querySelector('[data-title-row] [data-fit-text]'); sp.dataset.plantWas = sp.getAttribute('style'); Object.assign(sp.style, { whiteSpace: 'normal', fontSize: '18px', width: '120px' }); });
+        plantWrap = titleWrong(await titleBox()); await page.evaluate(() => { const sp = document.querySelector('[data-title-row] [data-fit-text]'); sp.setAttribute('style', sp.dataset.plantWas); delete sp.dataset.plantWas; }); } }
+    // Back to the last long title, so every title is fitted in the row it was fitted in before the plant moved.
+    if (plantShown) { const last = drawnMods[drawnMods.length - 1]; await show(last.generators[0], 1, last.id); await page.waitForTimeout(300); }
     fitted.push({ w, ...(await fitAll(titles, false)) });
     if (plantOld === null) { const o = await fitAll(titles, true); plantOld = !!o && o.bad > 0 ? o.bad : false; }
   }

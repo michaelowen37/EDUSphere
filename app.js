@@ -22969,6 +22969,48 @@ function PREK3_MODULES() {
             generators: ['p3-graph-put', 'p3-graph-make', 'p3-graph-more', 'p3-graph-count', 'p3-graph-yesno'],
         },
         {
+            id: 'balls-blocks-cans-cones',
+            skill: 'Shapes',
+            order: 42,
+            requires: ['rectangles-too'],
+            requiresWhy: 'Balls, blocks, cans and cones finds the square on a block\'s flat side and the circle on a can\'s flat end, and tells shapes apart by their corners, sides and points, so it builds on Rectangles, which tells the circle, the square, the triangle and the rectangle apart by their corners and sides.',
+            title: 'Balls, blocks, cans and cones',
+            tagline: 'Shapes we can hold',
+            lesson: {
+                paragraphs: ['Some shapes are things we can hold, like a ball, a block, a drum and a party hat. Our hands find what each shape is like.',
+                    'A ball is a sphere, round all over, so it rolls every way. A block is a cube, with flat sides and corners, so it stacks and does not roll. Each flat side of a block is a square.',
+                    'A drum or a can is a cylinder. It rolls on its curved side, and it stands still on its flat end, and each flat end is a circle. A party hat or a play cone is a cone, with a point at the top and a round bottom. On its side, a cone rolls round and round in a circle.',
+                    'Try it with a grown-up near. Roll a big ball, stack two big blocks, and feel each shape with your hands.'],
+                keyIdea: 'A ball rolls every way, a block stacks, a can rolls and stacks, and a cone has a point.',
+                example: { kind: 'pair', a: { kind: 'real', show: ['ball'] }, b: { kind: 'solid', name: 'sphere' }, caption: 'A ball is shaped like a sphere, round all over.' },
+                pictures: [{ serial: 'P257', alt: 'Two small children playing on a round classroom rug with their teacher, a girl with dark auburn hair in two puffs and medium brown skin in a coral-pink sweatshirt rolling one big red ball across the rug with both hands, a boy with sandy hair in a shaggy mop and light tan skin in a moss-green t-shirt setting one big wooden block on top of another, and their teacher kneeling right beside them, a woman with light brown hair in a loose braid over one shoulder and fair skin in a navy-blue cardigan, a toy drum and a party hat on the rug nearby, all three smiling', step: 0 }],
+                script: [
+                    { say: 'Anouk and Osman play on the rug with their teacher. Here are a ball, a block, a drum and a party hat, shapes we hold in our hands!', show: { kind: 'real', show: ['ball', 'block', 'drum', 'hat'] } },
+                    { say: 'Anouk rolls the ball across the rug. It is round all over, so it rolls every way, and it is shaped like a sphere.', show: { kind: 'pair', a: { kind: 'real', show: ['ball'] }, b: { kind: 'solid', name: 'sphere' } } },
+                    { say: 'Here is a beach ball, round all over too. It is a sphere, just like the ball, so it rolls every way.', show: { kind: 'real', show: ['beachball', 'ball'] } },
+                    { say: 'Osman stacks the blocks. Each block has flat sides and corners, and it is shaped like a cube. Every flat side is a square!', show: { kind: 'pair', a: { kind: 'real', show: ['block'] }, b: { kind: 'solid', name: 'cube' } } },
+                    { say: 'Because its flat sides and corners stop it, a block does not roll. Blocks stack, one on top of another, flat side on flat side.', show: { kind: 'real', show: ['block'] } },
+                    { say: 'This present is a cube too, with flat sides and corners, just like the block. So the present stacks, and it does not roll.', show: { kind: 'real', show: ['present', 'block'] } },
+                    { say: 'Now look at the drum, shaped like a cylinder. It has a curved side and two flat ends, and each flat end is a circle!', show: { kind: 'pair', a: { kind: 'real', show: ['drum'] }, b: { kind: 'solid', name: 'cylinder' } } },
+                    { say: 'A cylinder rolls on its curved side, and it stands still on its flat end. The can is a cylinder too, so cans and drums stack, flat end on flat end.', show: { kind: 'real', show: ['can', 'drum'] } },
+                    { say: 'Here is a party hat, shaped like a cone. A cone has a point at the top, and its bottom is round.', show: { kind: 'pair', a: { kind: 'real', show: ['hat'] }, b: { kind: 'solid', name: 'cone' } } },
+                    { say: 'This play cone is a cone too, with a point at the top, like the party hat. When a cone lies on its side, it rolls round and round in a circle.', show: { kind: 'real', show: ['playcone', 'hat'] } },
+                    { say: 'Look at this shape. Which one has the same shape? The can has the same shape, since it is a cylinder too. The ball is a sphere, and the block is a cube.', show: { kind: 'pair', stack: true, a: { kind: 'solid', name: 'cylinder' }, b: { kind: 'real', show: ['ball', 'can', 'block'] } } },
+                    { say: 'Which one rolls? The ball rolls every way, because it is round all over. Which one does not roll? The block, since its flat sides and corners stop it.', show: { kind: 'real', show: ['ball', 'block'] } },
+                    { say: 'Which one stacks? The drum stacks, standing on its flat end. Which one does not stack? The beach ball, because it is round all over and rolls off.', show: { kind: 'real', show: ['drum', 'beachball'] } },
+                    { say: 'Which one has a point? The play cone has a point at the top. Which one has no point? The ball has no point, because it is round all over. Which one is round all over? The ball, with no point and no corners at all.', show: { kind: 'real', show: ['playcone', 'ball'] } },
+                    { say: 'Which one has corners? The present has corners, with its flat sides. Which one has no corners? The drum, with its curved side and two flat ends.', show: { kind: 'real', show: ['present', 'drum'] } },
+                    { say: 'Does the block roll? No, its flat sides and corners stop it. Does the can roll? Yes, it rolls on its curved side. Does the can stack? Yes, it stands still on its flat end, so cans stack.', show: { kind: 'real', show: ['block', 'can'] } },
+                    { say: 'Is the party hat round all over? No, it has a point at the top. Does the party hat have a point? Yes! Does the ball have corners? No, because it is round all over.', show: { kind: 'real', show: ['hat', 'ball'] } },
+                    { say: 'Listen. Osman shuts his eyes and feels something with his hands. It has flat sides and corners. Which one is it? The block, since the ball has no corners at all!', show: { kind: 'real', show: ['ball', 'block'] } },
+                    { say: 'Now you try, with your grown-up near. Roll a big ball, stack two blocks, and feel their sides with your hands!', show: null },
+                    { say: 'Balls, blocks, cans and cones are shapes we hold. A ball rolls every way, a block stacks, a can rolls and stacks, and a play cone has a point.', show: { kind: 'real', show: ['ball', 'block', 'can', 'playcone'] } },
+                ],
+            },
+            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.2 (explores three-dimensional shapes including spheres, cubes, cylinders, and cones through hands-on experiences with real objects.), in part, since the lesson explores all four shapes with real objects a young child handles, a ball and a beach ball for the sphere, a block and a present for the cube, a drum and a can for the cylinder, and a party hat and a play cone for the cone, each drawn beside its shape and named with its everyday word, and teaches what hands find, a sphere round all over that rolls every way, a cube with flat sides and corners that stacks and does not roll, a cylinder that rolls on its curved side and stands still on its flat end, and a cone with a point at the top that rolls round in a circle, and asks the child which thing has the same shape as a shape drawn, which one rolls or stacks and which one does not, which one has a point or corners and which one has none, which one is round all over, yes or no about what a thing does and has, and which thing a child feels with eyes shut, with a turn of the child\'s own to roll a big ball, stack two blocks and feel their sides with a grown-up near, while the child\'s own hands-on experiences with real objects are the child\'s own, which the app cannot see (EARMARKS E12), and Head Start ELOF Goal P-MATH 9 (identifies, describes, compares, and composes shapes), whose 36 to 48 month progression reads "Recognizes and names typical circle, square, and sometimes a triangle. With adult support, matches some shapes that are different sizes and orientations.", in part, since the lesson identifies, describes and compares four solid shapes by what they do and what they have, and names the square on each flat side of a block and the circle on each flat end of a drum, the voice the adult support, while the triangle, and matching shapes of different sizes and orientations, are taught in Triangles and Rectangles, composing shapes is taught in Make a shape, and the child\'s own handling of real objects is the child\'s own (EARMARKS E12).'],
+            generators: ['p3-solid-same', 'p3-solid-do', 'p3-solid-part', 'p3-solid-yesno', 'p3-solid-feel'],
+        },
+        {
             id: 'count-to-ten',
             skill: 'Counting',
             order: 31,
@@ -56701,6 +56743,139 @@ Object.assign(GENERATORS, {
     'p4-add-now': (rng) => om3AddNow(rng), 'p4-add-which': (rng) => om3AddWhich(rng), 'p4-add-yesno': (rng) => om3YesNo(rng, 'in'), 'p4-add-story': (rng) => om3StoryQ(rng, 'in'), 'p4-add-make': (rng) => om3Make(rng, 'in'),
     'p4-take-left': (rng) => om3TakeLeft(rng), 'p4-take-which': (rng) => om3TakeWhich(rng), 'p4-take-yesno': (rng) => om3YesNo(rng, 'out'), 'p4-take-story': (rng) => om3StoryQ(rng, 'out'), 'p4-take-make': (rng) => om3Make(rng, 'out'),
 });
+const OM4_THINGS = {
+    ball: { name: 'ball', solid: 'sphere' }, beachball: { name: 'beach ball', solid: 'sphere' },
+    block: { name: 'block', solid: 'cube' }, present: { name: 'present', solid: 'cube' },
+    drum: { name: 'drum', solid: 'cylinder' }, can: { name: 'can', solid: 'cylinder' },
+    hat: { name: 'party hat', solid: 'cone' }, playcone: { name: 'play cone', solid: 'cone' },
+};
+const OM4_SOLIDS = {
+    sphere: { roll: true, stack: false, round: true, point: false, corners: false, with: 'round all over' },
+    cube: { roll: false, stack: true, round: false, point: null, corners: true, with: 'with flat sides and corners' },
+    cylinder: { roll: true, stack: true, round: false, point: false, corners: false, with: 'with a curved side and two flat ends' },
+    cone: { roll: true, stack: null, round: false, point: true, corners: null, with: 'with a point at the top' },
+};
+const om4Has = (t) => typeof t === 'string' && Object.prototype.hasOwnProperty.call(OM4_THINGS, t);
+const om4Name = (t) => (om4Has(t) ? OM4_THINGS[t].name : t);
+const om4SolidOf = (t) => (om4Has(t) ? OM4_THINGS[t].solid : null);
+const om4Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const om4The = (t) => `the ${om4Name(t)}`;
+const om4Of = (c) => { const m = /^real:([a-z]+)$/.exec(String(c)); return m && om4Has(m[1]) ? m[1] : null; };
+const om4Said = (c) => { const t = om4Of(c); return t ? om4The(t) : null; };
+const OM4_HEARD = { ball: '(?<!beach )balls?', beachball: 'beach balls?', block: 'blocks?', present: 'presents?', drum: 'drums?', can: 'cans?', hat: 'party hats?', playcone: 'play cones?' };
+const om4Heard = (t) => OM4_HEARD[t] || null;
+const om4Nouns = (v) => [...new Set((v && Array.isArray(v.show) ? v.show : []).filter(om4Has))];
+const om4Pick = (rng, s) => pick(rng, Object.keys(OM4_THINGS).filter((t) => OM4_THINGS[t].solid === s));
+const OM4_DOES = {
+    roll: { sphere: 'is round all over, so it rolls every way', cylinder: 'rolls on its curved side', cone: 'rolls round and round in a circle, on its side', cube: 'has flat sides and corners, so it does not roll' },
+    stack: { cube: 'has flat sides, so it stacks', cylinder: 'stands on its flat end, so it stacks', sphere: 'is round all over, so it rolls off and does not stack' },
+    round: { sphere: 'is round all over', cube: 'has flat sides and corners', cylinder: 'has two flat ends', cone: 'has a point at the top' },
+    point: { cone: 'has a point at the top', sphere: 'is round all over, with no point', cylinder: 'has a curved side and two flat ends, with no point' },
+    corners: { cube: 'has flat sides and corners', sphere: 'is round all over, with no corners', cylinder: 'has a curved side and two flat ends, with no corners' },
+};
+function om4Same(rng) {
+    const s = pick(rng, Object.keys(OM4_SOLIDS));
+    const ans = om4Pick(rng, s);
+    const others = shuffle(rng, Object.keys(OM4_SOLIDS).filter((x) => x !== s)).slice(0, 2).map((x) => om4Pick(rng, x));
+    const choices = shuffle(rng, [ans, ...others].map((t) => `real:${t}`));
+    return { type: 'choice', story: 'Look at this shape.', prompt: 'Which one has the same shape?', choices, answer: `real:${ans}`, aboutWords: [`om4 same ${s}`],
+        explain: `${om4Cap(om4The(ans))}. It is a ${s} too, ${OM4_SOLIDS[s].with}.`, visual: { kind: 'solid', name: s }, explainVisual: null,
+        whyNot: Object.fromEntries(others.map((t) => [`real:${t}`, { name: om4Cap(om4The(t)), why: `is a ${OM4_THINGS[t].solid}, ${OM4_SOLIDS[OM4_THINGS[t].solid].with}, not this shape.` }])), alsoRight: [] };
+}
+const OM4_DO_PAIRS = [[['sphere', 'cube'], ['roll', 'stack', 'noroll', 'nostack']], [['cylinder', 'cube'], ['roll', 'noroll']], [['cylinder', 'sphere'], ['stack', 'nostack']]];
+const OM4_DO_ASK = { roll: 'Which one rolls?', stack: 'Which one stacks?', noroll: 'Which one does not roll?', nostack: 'Which one does not stack?' };
+function om4Do(rng) {
+    const [pair, ways] = pick(rng, OM4_DO_PAIRS);
+    const way = pick(rng, ways);
+    const fact = way.replace(/^no/, '');
+    const want = !way.startsWith('no');
+    const [sa] = pair.filter((s) => OM4_SOLIDS[s][fact] === want);
+    const [so] = pair.filter((s) => s !== sa);
+    const a = om4Pick(rng, sa);
+    const o = om4Pick(rng, so);
+    return { type: 'choice', story: null, prompt: OM4_DO_ASK[way], choices: shuffle(rng, [`real:${a}`, `real:${o}`]), answer: `real:${a}`, aboutWords: [`om4 do ${[...pair].sort().join(' ')}`],
+        explain: `${om4Cap(om4The(a))}. It ${OM4_DOES[fact][sa]}.`, visual: null, explainVisual: null,
+        whyNot: { [`real:${o}`]: { name: om4Cap(om4The(o)), why: `${OM4_DOES[fact][so]}.` } }, alsoRight: [] };
+}
+const OM4_PART_PAIRS = [[['cone', 'sphere'], [['point', 2], ['nopoint', 1], ['round', 1]]], [['cone', 'cylinder'], [['point', 1], ['nopoint', 1]]],
+    [['cube', 'sphere'], [['corners', 2], ['nocorners', 1], ['round', 1]]], [['cube', 'cylinder'], [['corners', 1], ['nocorners', 1]]]];
+const OM4_PART_ASK = { point: 'Which one has a point?', nopoint: 'Which one has no point?', corners: 'Which one has corners?', nocorners: 'Which one has no corners?', round: 'Which one is round all over?' };
+function om4Part(rng) {
+    const [pair, ways] = pick(rng, OM4_PART_PAIRS);
+    const way = pick(rng, ways.flatMap(([w, n]) => Array(n).fill(w)));
+    const fact = way.replace(/^no/, '');
+    const want = !way.startsWith('no');
+    const [sa] = pair.filter((s) => OM4_SOLIDS[s][fact] === want);
+    const [so] = pair.filter((s) => s !== sa);
+    const a = om4Pick(rng, sa);
+    const o = om4Pick(rng, so);
+    return { type: 'choice', story: null, prompt: OM4_PART_ASK[way], choices: shuffle(rng, [`real:${a}`, `real:${o}`]), answer: `real:${a}`, aboutWords: [`om4 part ${[...pair].sort().join(' ')}`],
+        explain: want ? `${om4Cap(om4The(a))}. It is a ${sa}, ${OM4_SOLIDS[sa].with}.` : `${om4Cap(om4The(a))}. It ${OM4_DOES[fact][sa]}.`, visual: null, explainVisual: null,
+        whyNot: { [`real:${o}`]: { name: om4Cap(om4The(o)), why: way === 'round' ? `${OM4_DOES.round[so]}, so it is not round all over.` : `${OM4_DOES[fact][so]}.` } }, alsoRight: [] };
+}
+const OM4_YESNO_ASK = { roll: (T) => `Does ${T} roll?`, stack: (T) => `Does ${T} stack?`, round: (T) => `Is ${T} round all over?`, point: (T) => `Does ${T} have a point?`, corners: (T) => `Does ${T} have corners?` };
+const OM4_YESNO_SAYS = { roll: ['rolls', 'does not roll', 'does'], stack: ['stacks', 'does not stack', 'does'], round: ['is round all over', 'is not round all over', 'is'], point: ['has a point', 'does not have a point', 'does'], corners: ['has corners', 'does not have corners', 'does'] };
+const OM4_YESNO_ROWS = Object.keys(OM4_THINGS).flatMap((t) => Object.keys(OM4_YESNO_ASK).filter((f) => OM4_SOLIDS[OM4_THINGS[t].solid][f] !== null).map((f) => ({ t, f, yes: OM4_SOLIDS[OM4_THINGS[t].solid][f] })));
+const OM4_YESNO_WEIGHTS = (() => {
+    const rows = OM4_YESNO_ROWS;
+    const w = rows.map(() => 1);
+    const keysOf = (r) => [`thing ${r.t}`, `shape ${OM4_THINGS[r.t].solid}`, `way ${r.f}`];
+    const keys = [...new Set(rows.flatMap(keysOf))];
+    const groups = keys.map((key) => rows.map((r, k) => k).filter((k) => keysOf(rows[k]).includes(key)));
+    for (let turn = 0; turn < 300; turn += 1) {
+        for (const g of groups) {
+            const Y = g.filter((k) => rows[k].yes).reduce((s, k) => s + w[k], 0);
+            const N = g.filter((k) => !rows[k].yes).reduce((s, k) => s + w[k], 0);
+            if (Y > 0 && N > 0)
+                for (const k of g)
+                    w[k] *= rows[k].yes ? (Y + N) / (2 * Y) : (Y + N) / (2 * N);
+        }
+        const ways = Object.keys(OM4_YESNO_ASK);
+        const tot = ways.map((f) => rows.reduce((s, r, k) => s + (r.f === f ? w[k] : 0), 0));
+        const mean = tot.reduce((s, x) => s + x, 0) / ways.length;
+        rows.forEach((r, k) => { w[k] *= mean / tot[ways.indexOf(r.f)]; });
+    }
+    return w;
+})();
+function om4YesNo(rng) {
+    const ks = OM4_YESNO_ROWS.map((r, k) => k);
+    const total = ks.reduce((s, k) => s + OM4_YESNO_WEIGHTS[k], 0);
+    let x = rng() * total;
+    let k = ks[ks.length - 1];
+    for (const c of ks) {
+        x -= OM4_YESNO_WEIGHTS[c];
+        if (x < 0) {
+            k = c;
+            break;
+        }
+    }
+    const { t, f, yes } = OM4_YESNO_ROWS[k];
+    const s = OM4_THINGS[t].solid;
+    const T = om4The(t);
+    const answer = yes ? 'Yes' : 'No';
+    const wrong = yes ? 'No' : 'Yes';
+    const [does, doesNot, short] = OM4_YESNO_SAYS[f];
+    return { type: 'choice', story: null, prompt: OM4_YESNO_ASK[f](T), choices: yesNo(rng), answer, aboutWords: [`om4 yesno ${t}`],
+        explain: `${answer}. ${om4Cap(T)} ${OM4_DOES[f][s]}.`, visual: { kind: 'real', show: [t] }, explainVisual: null,
+        whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${T} ${doesNot}, but it ${short}.` : `would mean ${T} ${does}, but it ${doesNot}.` } }, alsoRight: [] };
+}
+const OM4_FEEL_PAIRS = [['sphere', 'cube'], ['sphere', 'cylinder'], ['sphere', 'cone'], ['cube', 'cylinder']];
+const OM4_FEEL = { sphere: 'It is round all over, and it rolls every way.', cube: 'It has flat sides and corners.', cylinder: 'It has two flat ends, and it rolls on its curved side.', cone: 'It has a point at the top.' };
+const OM4_FEEL_KIDS = [['Anouk', 'her'], ['Osman', 'his']];
+function om4Feel(rng) {
+    const pair = pick(rng, OM4_FEEL_PAIRS);
+    const sa = pick(rng, pair);
+    const [so] = pair.filter((s) => s !== sa);
+    const a = om4Pick(rng, sa);
+    const o = om4Pick(rng, so);
+    const [who, her] = pick(rng, OM4_FEEL_KIDS);
+    return { type: 'choice', story: `Listen. ${who} shuts ${her} eyes and feels something with ${her} hands. ${OM4_FEEL[sa]}`, prompt: 'Which one is it?', choices: shuffle(rng, [`real:${a}`, `real:${o}`]), answer: `real:${a}`, aboutWords: [`om4 feel ${[...pair].sort().join(' ')}`],
+        explain: `${om4Cap(om4The(a))}. It is a ${sa}, ${OM4_SOLIDS[sa].with}.`, visual: null, explainVisual: null,
+        whyNot: { [`real:${o}`]: { name: om4Cap(om4The(o)), why: `is a ${so}, ${OM4_SOLIDS[so].with}.` } }, alsoRight: [] };
+}
+Object.assign(GENERATORS, {
+    'p3-solid-same': (rng) => om4Same(rng), 'p3-solid-do': (rng) => om4Do(rng), 'p3-solid-part': (rng) => om4Part(rng), 'p3-solid-yesno': (rng) => om4YesNo(rng), 'p3-solid-feel': (rng) => om4Feel(rng),
+});
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
 const CONTINENTS7 = ['Africa', 'Antarctica', 'Asia', 'Australia', 'Europe', 'North America', 'South America'];
 const WORLD_FEATURES = [['The Sahara', 'Africa', 'Desert'], ['The Nile', 'Africa', 'River'], ['The Himalayas', 'Asia', 'Mountain range'], ['The Gobi', 'Asia', 'Desert'], ['The Alps', 'Europe', 'Mountain range'], ['The Rocky Mountains', 'North America', 'Mountain range'], ['The Mississippi', 'North America', 'River'], ['The Amazon rainforest', 'South America', 'Rainforest'], ['The Andes', 'South America', 'Mountain range'], ['The Great Barrier Reef', 'Australia', 'Reef']];
@@ -62556,6 +62731,9 @@ function describeChoice(choice, q = null) {
     const sumSaid = om3Said(raw);
     if (sumSaid)
         return sumSaid;
+    const realSaid = om4Said(raw);
+    if (realSaid)
+        return realSaid;
     const m = /^dots:(\d+)$/.exec(raw);
     if (m)
         return `the group with ${m[1]}`;
@@ -76039,6 +76217,7 @@ const PREK_TAUGHT = [
             { framework: 'TEKS', code: 'PK3.IV.C.4', text: 'Child demonstrates emerging directionality (e.g., top to bottom, left to right), though placement may be inconsistent.', moduleIds: ['first-marks'] },
             { framework: 'CCSS', code: 'ELOF.P-PMP.3', text: 'Demonstrates increasing control, strength, and coordination of small muscles.', moduleIds: ['first-marks', 'three-dots'] },
             { framework: 'TEKS', code: 'PK3.V.B.1', text: 'Child recognizes two-dimensional shapes including circles, squares, rectangles, and triangles regardless of size and orientation.', moduleIds: ['triangles-too', 'rectangles-too'] },
+            { framework: 'TEKS', code: 'PK3.V.B.2', text: 'Child explores three-dimensional shapes including spheres, cubes, cylinders, and cones through hands-on experiences with real objects.', moduleIds: ['balls-blocks-cans-cones'] },
             { framework: 'TEKS', code: 'PK3.V.B.3', text: 'Child creates shapes including circles, squares, rectangles, and triangles using materials and/or manipulatives with support.', moduleIds: ['make-a-shape'] },
             { framework: 'TEKS', code: 'PK3.V.B.4', text: 'Child uses positional words including in, on, and under with support.', moduleIds: ['in-on-under'] },
             { framework: 'TEKS', code: 'PK3.V.D.2', text: 'Child duplicates simple repeating AB patterns using objects, actions, or sounds.', moduleIds: ['copy-the-pattern'] },
@@ -76075,7 +76254,7 @@ const PREK_TAUGHT = [
             { framework: 'CCSS', code: 'ELOF.P-SE.6', text: 'Expresses a broad range of emotions and recognizes these emotions in self and others.', moduleIds: ['four-feelings', 'help-a-friend'] },
             { framework: 'CCSS', code: 'ELOF.P-SE.7', text: 'Expresses care and concern toward others.', moduleIds: ['help-a-friend'] },
             { framework: 'CCSS', code: 'ELOF.P-SE.8', text: 'Manages emotions with increasing independence.', moduleIds: ['four-feelings'] },
-            { framework: 'CCSS', code: 'ELOF.P-MATH.9', text: 'Identifies, describes, compares, and composes shapes.', moduleIds: ['triangles-too', 'rectangles-too', 'make-a-shape'] },
+            { framework: 'CCSS', code: 'ELOF.P-MATH.9', text: 'Identifies, describes, compares, and composes shapes.', moduleIds: ['triangles-too', 'rectangles-too', 'make-a-shape', 'balls-blocks-cans-cones'] },
             { framework: 'CCSS', code: 'ELOF.P-MATH.10', text: 'Explores the positions of objects in space.', moduleIds: ['in-on-under'] },
             { framework: 'TEKS', code: 'PK3.VI.B.1', text: 'Child explores observable properties of objects and materials using senses.', moduleIds: ['red-and-blue', 'yellow-and-green', 'big-and-little'] },
             { framework: 'TEKS', code: 'PK3.I.A.4', text: 'Child shows initiative in trying new activities but may not persist when obstacles or challenges arise.', moduleIds: ['try-again'] },
@@ -91814,6 +91993,7 @@ const COLOR_PAGES = {
     'reading-a-picture-graph': ['D373', 'A picture graph on a classroom wall with a row of dog pictures, a row of pig pictures and a row of bird pictures, each picture in its own square, every square one size, every row starting at the left side, and a small round rug on the floor in front of it'],
     'adding-to-5': ['D374', 'A pond in a park with three ducks swimming in it and one more duck swimming over to join them, cattail reeds at one side of the pond and a bench on the grass nearby'],
     'taking-from-5': ['D375', 'A big tree in a schoolyard with three birds sitting on its low branch and one bird flying away from it, a bird house hanging from another branch and a fence behind'],
+    'balls-blocks-cans-cones': ['D376', 'A big ball, a toy block, a toy drum and a party hat on a round rug, side by side, the ball round all over, the block a cube with flat sides, the drum standing on its flat end and the party hat pointing up'],
 };
 STORIES["red-and-blue"].audio = ["[cheerful] Mia had a bucket of red balls, red like a strawberry. [playful] Sam had a bucket of blue balls, blue like the sky.", "[excited] They tipped both buckets out on the grass, and the balls rolled together into one jumble.", "[warmly] Time to tidy up, said Mia's mom. [puzzled] Mia looked at the jumble and scratched her head. Which balls are mine? she asked.", "[thoughtful] She picked up one ball and felt it, and then another. [slowly] They were the same size and the same shape, and they felt the same.", "[gently] Colors help us tell things apart, said Mia's mom. [curious] Mia looked again, [delighted] and she grinned. Mine are the red ones! she said.", "[proud] Mia put the red ones together in her bucket, and Sam put the blue ones together in his.", "[slowly, warmly] Red and blue are colors. Colors help us tell things apart and sort them into groups."];
 STORIES["find-the-match"].audio = ["[excited] Snow! Leo wanted to go out, so he needed his mittens. [curious] He found one, and it was red.", "[worried] One mitten, but two hands, so one hand would be cold. [whispering] Where was the other one?", "[rushed] Leo tipped the basket over, and out came mittens and gloves of every kind. [amazed] Blue ones, black ones and striped ones.", "[thoughtful] He held up a blue mitten, the same shape as his, but not the same color. [curious] Then he found a red glove with fingers. [disappointed] Same color, but not the same shape!", "[gasps] At last he saw it, a red mitten, just like the first. He put them side by side, the same shape and the same color. [delighted] A match!", "[happy] Two red mittens meant two warm hands, and Leo ran out to play in the snow with Dad.", "[slowly, warmly] The same means just alike, the same shape and the same color."];
@@ -92254,7 +92434,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-17 08:36 PM CST';
+const BUILD_STAMP = '2026-12-17 11:22 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -95991,6 +96171,77 @@ function OM3Sum({ show = '', size = 240, tile = false, paper = false }) {
         s.move ? arrow : null,
         movers));
 }
+const OM4_INK = OH1_INK;
+const OM4_RIM = OH1_RIM;
+const om4Art = (t, e) => {
+    const line = { stroke: e, strokeWidth: 2.6, strokeLinejoin: 'round', strokeLinecap: 'round' };
+    const cube = (top, left, right) => react_1.default.createElement("g", null,
+        react_1.default.createElement("path", { d: "M16 34 L50 22 L84 34 L50 46 Z", fill: top, ...line }),
+        react_1.default.createElement("path", { d: "M16 34 L50 46 L50 88 L16 76 Z", fill: left, ...line }),
+        react_1.default.createElement("path", { d: "M50 46 L84 34 L84 76 L50 88 Z", fill: right, ...line }));
+    if (t === 'ball')
+        return react_1.default.createElement("g", null,
+            react_1.default.createElement("circle", { cx: "50", cy: "52", r: "36", fill: "#E4473B", ...line }),
+            react_1.default.createElement("path", { d: "M17 40 Q50 58 83 40 L85 52 Q50 72 15 52 Z", fill: "#FFFFFF" }),
+            react_1.default.createElement("path", { d: "M17 40 Q50 58 83 40 M15 52 Q50 72 85 52", fill: "none", stroke: e, strokeWidth: "1.6" }),
+            react_1.default.createElement("ellipse", { cx: "36", cy: "32", rx: "8", ry: "5", fill: "#FFFFFF", opacity: "0.55" }),
+            react_1.default.createElement("circle", { cx: "50", cy: "52", r: "36", fill: "none", ...line }));
+    if (t === 'beachball')
+        return react_1.default.createElement("g", null,
+            react_1.default.createElement("circle", { cx: "50", cy: "52", r: "36", fill: "#E4473B" }),
+            react_1.default.createElement("ellipse", { cx: "50", cy: "52", rx: "24", ry: "36", fill: "#F4C430" }),
+            react_1.default.createElement("ellipse", { cx: "50", cy: "52", rx: "11", ry: "36", fill: "#4A86C5" }),
+            react_1.default.createElement("path", { d: "M50 16 Q26 52 50 88 M50 16 Q74 52 50 88 M50 16 Q39 52 50 88 M50 16 Q61 52 50 88", fill: "none", stroke: e, strokeWidth: "1.4", opacity: "0.7" }),
+            react_1.default.createElement("circle", { cx: "50", cy: "19", r: "5", fill: "#FFFFFF", stroke: e, strokeWidth: "1.4" }),
+            react_1.default.createElement("circle", { cx: "50", cy: "52", r: "36", fill: "none", ...line }));
+    if (t === 'block')
+        return react_1.default.createElement("g", null,
+            cube('#F2C98A', '#E0A458', '#C9853E'),
+            react_1.default.createElement("path", { d: "M24 48 Q34 52 44 50 M26 62 Q36 66 44 64 M58 50 Q68 46 78 44", fill: "none", stroke: "#8B5A2B", strokeWidth: "1.4", opacity: "0.6" }));
+    if (t === 'present')
+        return react_1.default.createElement("g", null,
+            cube('#9CC4EC', '#4A86C5', '#356BA3'),
+            react_1.default.createElement("path", { d: "M33 28 L67 40 M67 28 L33 40", stroke: "#F4C430", strokeWidth: "5", strokeLinecap: "round" }),
+            react_1.default.createElement("path", { d: "M33 40 L33 82 M67 40 L67 82", stroke: "#F4C430", strokeWidth: "5" }),
+            react_1.default.createElement("path", { d: "M50 34 Q40 20 36 28 Q38 36 50 34 Q60 20 64 28 Q62 36 50 34 Z", fill: "#F4C430", stroke: e, strokeWidth: "1.6", strokeLinejoin: "round" }),
+            react_1.default.createElement("path", { d: "M16 34 L50 46 L84 34 M50 46 L50 88", fill: "none", ...line }),
+            react_1.default.createElement("path", { d: "M16 34 L50 22 L84 34 L84 76 L50 88 L16 76 Z", fill: "none", ...line }));
+    if (t === 'drum')
+        return react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M22 34 L22 78 A28 10 0 0 0 78 78 L78 34 Z", fill: "#2F9C95", ...line }),
+            react_1.default.createElement("path", { d: "M22 44 L36 70 L50 44 L64 70 L78 44", fill: "none", stroke: "#FFFFFF", strokeWidth: "2.4", strokeLinejoin: "round" }),
+            react_1.default.createElement("path", { d: "M22 74 A28 10 0 0 0 78 74", fill: "none", stroke: "#F4C430", strokeWidth: "4" }),
+            react_1.default.createElement("ellipse", { cx: "50", cy: "34", rx: "28", ry: "10", fill: "#F6EBD3", ...line }),
+            react_1.default.createElement("ellipse", { cx: "50", cy: "34", rx: "24", ry: "8", fill: "none", stroke: "#C9B48A", strokeWidth: "1.4" }));
+    if (t === 'can')
+        return react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M30 26 L30 82 A20 7 0 0 0 70 82 L70 26 Z", fill: "#C3CBD3", ...line }),
+            react_1.default.createElement("path", { d: "M30 40 L70 40 L70 68 L30 68 Z", fill: "#6DBE6A" }),
+            react_1.default.createElement("path", { d: "M30 40 L70 40 M30 68 L70 68", stroke: e, strokeWidth: "1.6" }),
+            react_1.default.createElement("path", { d: "M38 50 Q50 46 62 50 Q50 58 38 50 Z", fill: "#FFFFFF", opacity: "0.85" }),
+            react_1.default.createElement("path", { d: "M30 26 L30 82 A20 7 0 0 0 70 82 L70 26", fill: "none", ...line }),
+            react_1.default.createElement("ellipse", { cx: "50", cy: "26", rx: "20", ry: "7", fill: "#DCE2E8", ...line }),
+            react_1.default.createElement("ellipse", { cx: "50", cy: "26", rx: "15", ry: "5", fill: "none", stroke: "#9AA3AD", strokeWidth: "1.4" }));
+    if (t === 'hat')
+        return react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M50 10 L26 80 Q50 92 74 80 Z", fill: "#F4C430", ...line }),
+            [[46, 30], [54, 44], [42, 52], [58, 62], [36, 70], [50, 74], [64, 76]].map(([x, y], i) => react_1.default.createElement("circle", { key: i, cx: x, cy: y, r: "3.4", fill: "#E86FA5" })),
+            react_1.default.createElement("path", { d: "M26 80 Q50 92 74 80", fill: "none", ...line }),
+            react_1.default.createElement("path", { d: "M50 10 L26 80 Q50 92 74 80 Z", fill: "none", ...line }));
+    if (t === 'playcone')
+        return react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M50 12 L22 82 Q50 94 78 82 Z", fill: "#F28C28", ...line }),
+            react_1.default.createElement("path", { d: "M39 40 L61 40 L65.2 50.5 L34.8 50.5 Z", fill: "#FFFFFF" }),
+            react_1.default.createElement("path", { d: "M50 12 L22 82 Q50 94 78 82 Z", fill: "none", ...line }));
+    return react_1.default.createElement("circle", { cx: "50", cy: "50", r: "30", fill: "#9A9A94" });
+};
+function OM4Thing({ show = [], size = 110, tile = false, paper = false }) {
+    const e = tile && C.mode === 'dark' && !paper ? OM4_RIM : OM4_INK;
+    const items = show.filter((t) => om4Of(`real:${t}`));
+    if (!items.length)
+        return null;
+    return (react_1.default.createElement("svg", { viewBox: `0 6 ${110 * items.length} 86`, width: Math.round(size * 1.1 * items.length), height: Math.round(size * 0.86), role: "img", "aria-label": items.map((t) => describeChoice(`real:${t}`)).join(', '), "data-real": items.join(' '), style: { display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' } }, items.map((t, i) => react_1.default.createElement("g", { key: i, "data-om4-real": t, transform: `translate(${110 * i + 5} 0)` }, om4Art(t, e)))));
+}
 function OE2_SpotGroup({ thing, at = [], box = null, size = 40 }) {
     const gap = Math.round(size * 0.2);
     const cell = size + gap;
@@ -96276,7 +96527,7 @@ function Picture(props) {
     const noted = note === true || (note !== false && visualStandIn(props.visual));
     const drawing = noted ? react_1.default.createElement(NotedDrawing, { animKey: props.animKey },
         react_1.default.createElement(PictureInner, { ...rest })) : react_1.default.createElement(PictureInner, { ...rest });
-    const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'weigh', 'day', 'graph', 'sum', 'dots', 'fill', 'hold', 'swatch', 'copy', 'item', 'spots', 'fingers', 'things', 'sticks', 'where'].includes(v.kind) && !(v.kind === 'pattern' && v.size);
+    const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'weigh', 'day', 'graph', 'sum', 'real', 'dots', 'fill', 'hold', 'swatch', 'copy', 'item', 'spots', 'fingers', 'things', 'sticks', 'where'].includes(v.kind) && !(v.kind === 'pattern' && v.size);
     const snug = snugKind(props.visual) || (props.visual.kind === 'pair' && !props.visual.stack && snugKind(props.visual.a) && snugKind(props.visual.b));
     const side = ['pattern', 'copy'].includes(props.visual.kind) ? 12 : 22;
     return C.mode === 'dark' && !bare ? react_1.default.createElement("div", { className: "edu-paper-picture", style: { background: C.paperBoard, borderRadius: 12, padding: snug ? `4px ${side}px` : '4px 10px', color: B.ink, ...(snug ? { width: 'fit-content', maxWidth: '100%', margin: '0 auto', boxSizing: 'border-box' } : {}) } }, drawing) : drawing;
@@ -96313,7 +96564,7 @@ function shortPhone() {
     }
     return SHORT_PHONE_SEEN.short;
 }
-const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fingers|fill|hold|weigh|scale|day|graph|sum|sticks|where):/;
+const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fingers|fill|hold|weigh|scale|day|graph|sum|real|sticks|where):/;
 const LETTER_TILE = 56;
 const loneLetterAmongPictures = (choices) => Array.isArray(choices) && choices.every((c) => ONE_PICTURE_CHOICE.test(String(c)) || /^[A-Za-z]$/.test(String(c))) && choices.some((c) => ONE_PICTURE_CHOICE.test(String(c))) && choices.some((c) => /^[A-Za-z]$/.test(String(c)));
 const PICTURE_COLUMN = 420;
@@ -96356,6 +96607,9 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     if (visual.kind === 'sum')
         return react_1.default.createElement("div", { style: { padding: '6px 0' } },
             react_1.default.createElement(OM3Sum, { show: visual.show || '', size: at(typeof visual.size === 'number' ? visual.size : 330), paper: true }));
+    if (visual.kind === 'real')
+        return react_1.default.createElement("div", { style: { padding: '6px 0' } },
+            react_1.default.createElement(OM4Thing, { show: visual.show || [], size: at(typeof visual.size === 'number' ? visual.size : 110), paper: true }));
     if (visual.kind === 'weigh')
         return react_1.default.createElement("div", { style: { padding: '6px 0' } }, Array.isArray(visual.on) || Array.isArray(visual.scales) ? react_1.default.createElement(OK1Scale, { on: visual.on || null, scales: visual.scales || null, size: at(typeof visual.size === 'number' ? visual.size : (visual.scales ? 80 : 150)), paper: true }) : react_1.default.createElement(OK1Things, { show: visual.show || [], size: at(typeof visual.size === 'number' ? visual.size : 100), paper: true }));
     if (visual.kind === 'trace')
@@ -111099,13 +111353,13 @@ function EduSphereScreens() {
         const printTiles = q.type === 'choice' && Array.isArray(q.choices) && q.choices.some((c) => /^icon:/.test(String(c)) && !!DRAWN_WORDS[String(c).slice(5)]);
         const partsDrawnApart = !!q && (!!q.partsApart || (q.choices || []).filter((x) => /^parts:\d+-\d+$/.test(String(x))).every((x) => String(x).slice(6).split('-').reduce((s, v) => s + Number(v), 0) <= 5));
         const holdPair = !!q && q.type === 'choice' && Array.isArray(q.choices) && q.choices.length === 2 && q.choices.every((c) => /^hold:[a-z]+-[a-z]+$/.test(String(c)));
-        const choiceFace = (c, k = 1, paper = false) => (/^look:/.test(c) ? react_1.default.createElement(LookGroup, { token: c, k: k, tile: !paper }) : /^sticks:[a-z0-9-]+$/.test(c) ? react_1.default.createElement(OF1_Sticks, { show: c.slice(7), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^where:[a-z.-]+$/.test(c) ? react_1.default.createElement(WhereScene, { show: c.slice(6), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^fill:[a-z]+-[a-z]+$/.test(c) ? react_1.default.createElement(OJ1Fill, { show: [c.slice(5)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^hold:[a-z]+-[a-z]+$/.test(c) ? react_1.default.createElement(OJ1Hold, { show: [c.slice(5)], sizeBy: (q && Array.isArray(q.choices) ? q.choices : []).filter((x) => oj1HoldOf(x)), size: Math.round((holdPair && !paper ? 112 : 84) * k), tile: !paper, paper: paper }) : /^weigh:[a-z]+$/.test(c) ? react_1.default.createElement(OK1Things, { show: [c.slice(6)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^day:[a-z0-9]+$/.test(c) ? react_1.default.createElement(OM1Day, { show: [c.slice(4)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^graph:[a-z0-9.]+$/.test(c) ? react_1.default.createElement(OM2Graph, { show: c.slice(6), size: Math.round(190 * k), tile: !paper, paper: paper }) : /^sum:[a-z0-9.]+$/.test(c) ? react_1.default.createElement(OM3Sum, { show: c.slice(4), size: paper ? 330 : Math.round(245 * k), tile: !paper, paper: paper }) : /^scale:[a-z]+\.[a-z]+\.(?:left|level|right)$/.test(c) ? react_1.default.createElement(OK1Scale, { scales: [c.slice(6)], size: Math.round(90 * k), tile: !paper, paper: paper }) : /^row:[a-z.]+$/.test(c) ? react_1.default.createElement(OI1Row, { items: c.slice(4).split('.'), size: Math.round((c.split('.').length > 4 ? 42 : 52) * (paper ? 1 : k)), tile: !paper, label: true }) : /^fingers:\d+$/.test(c) ? react_1.default.createElement(OE3Fingers, { count: Number(c.split(':')[1]), size: Math.round(84 * k), tile: !paper }) : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? react_1.default.createElement(OE3Things, { count: Number(c.split('-')[1]), name: c.slice(7).split('-')[0], cell: Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k), tile: !paper }) : /^dots:(\d+)$/.test(c) ? react_1.default.createElement(DotGroup, { count: Number(c.split(':')[1]), size: Math.round(28 * k), frame: dotFrame || 5, snap: dotFrame > 0, tile: !paper, paper: paper }) : /^parts:\d+-\d+$/.test(c) ? react_1.default.createElement(PartsGroup, { a: Number(c.slice(6).split('-')[0]), b: Number(c.slice(6).split('-')[1]), apart: partsDrawnApart, size: Math.round(28 * k), tile: !paper, paper: paper }) : /^shape:/.test(c) ? react_1.default.createElement(ShapePic, { name: c.split(':')[1], color: paper ? B.green : undefined, size: Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k) }) : /^tens:(\d+)$/.test(c) ? react_1.default.createElement(TensGroup, { count: Number(c.split(':')[1]), size: Math.round(14 * k), paper: paper }) : /^bar:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), size: Math.round(18 * k), tile: !paper }) : /^tower:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), vertical: true, size: Math.round(14 * k), tile: !paper }) : /^solid:/.test(c) ? react_1.default.createElement(SolidPic, { name: c.slice(6).split('#')[0], color: paper ? B.green : undefined, size: Math.round(64 * k), tile: !paper }) : /^shares:/.test(c) ? react_1.default.createElement(SharesPic, { shape: c.split(':')[1], cut: c.split(':')[2], shaded: Number(c.split(':')[3] || 0), size: Math.round(72 * k) }) : /^dice:/.test(c) ? react_1.default.createElement(DicePic, { pips: Number(c.split(':')[1].split('#')[0]), size: Math.round(64 * k) }) : /^pic:/.test(c) ? react_1.default.createElement("span", { style: { display: 'flex', justifyContent: 'center' } },
+        const choiceFace = (c, k = 1, paper = false) => (/^look:/.test(c) ? react_1.default.createElement(LookGroup, { token: c, k: k, tile: !paper }) : /^sticks:[a-z0-9-]+$/.test(c) ? react_1.default.createElement(OF1_Sticks, { show: c.slice(7), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^where:[a-z.-]+$/.test(c) ? react_1.default.createElement(WhereScene, { show: c.slice(6), size: Math.round(80 * k), tile: !paper, paper: paper }) : /^fill:[a-z]+-[a-z]+$/.test(c) ? react_1.default.createElement(OJ1Fill, { show: [c.slice(5)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^hold:[a-z]+-[a-z]+$/.test(c) ? react_1.default.createElement(OJ1Hold, { show: [c.slice(5)], sizeBy: (q && Array.isArray(q.choices) ? q.choices : []).filter((x) => oj1HoldOf(x)), size: Math.round((holdPair && !paper ? 112 : 84) * k), tile: !paper, paper: paper }) : /^weigh:[a-z]+$/.test(c) ? react_1.default.createElement(OK1Things, { show: [c.slice(6)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^day:[a-z0-9]+$/.test(c) ? react_1.default.createElement(OM1Day, { show: [c.slice(4)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^real:[a-z]+$/.test(c) ? react_1.default.createElement(OM4Thing, { show: [c.slice(5)], size: Math.round(80 * k), tile: !paper, paper: paper }) : /^graph:[a-z0-9.]+$/.test(c) ? react_1.default.createElement(OM2Graph, { show: c.slice(6), size: Math.round(190 * k), tile: !paper, paper: paper }) : /^sum:[a-z0-9.]+$/.test(c) ? react_1.default.createElement(OM3Sum, { show: c.slice(4), size: paper ? 330 : Math.round(245 * k), tile: !paper, paper: paper }) : /^scale:[a-z]+\.[a-z]+\.(?:left|level|right)$/.test(c) ? react_1.default.createElement(OK1Scale, { scales: [c.slice(6)], size: Math.round(90 * k), tile: !paper, paper: paper }) : /^row:[a-z.]+$/.test(c) ? react_1.default.createElement(OI1Row, { items: c.slice(4).split('.'), size: Math.round((c.split('.').length > 4 ? 42 : 52) * (paper ? 1 : k)), tile: !paper, label: true }) : /^fingers:\d+$/.test(c) ? react_1.default.createElement(OE3Fingers, { count: Number(c.split(':')[1]), size: Math.round(84 * k), tile: !paper }) : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? react_1.default.createElement(OE3Things, { count: Number(c.split('-')[1]), name: c.slice(7).split('-')[0], cell: Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k), tile: !paper }) : /^dots:(\d+)$/.test(c) ? react_1.default.createElement(DotGroup, { count: Number(c.split(':')[1]), size: Math.round(28 * k), frame: dotFrame || 5, snap: dotFrame > 0, tile: !paper, paper: paper }) : /^parts:\d+-\d+$/.test(c) ? react_1.default.createElement(PartsGroup, { a: Number(c.slice(6).split('-')[0]), b: Number(c.slice(6).split('-')[1]), apart: partsDrawnApart, size: Math.round(28 * k), tile: !paper, paper: paper }) : /^shape:/.test(c) ? react_1.default.createElement(ShapePic, { name: c.split(':')[1], color: paper ? B.green : undefined, size: Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k) }) : /^tens:(\d+)$/.test(c) ? react_1.default.createElement(TensGroup, { count: Number(c.split(':')[1]), size: Math.round(14 * k), paper: paper }) : /^bar:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), size: Math.round(18 * k), tile: !paper }) : /^tower:(\d+)$/.test(c) ? react_1.default.createElement(BarPic, { length: Number(c.split(':')[1]), vertical: true, size: Math.round(14 * k), tile: !paper }) : /^solid:/.test(c) ? react_1.default.createElement(SolidPic, { name: c.slice(6).split('#')[0], color: paper ? B.green : undefined, size: Math.round(64 * k), tile: !paper }) : /^shares:/.test(c) ? react_1.default.createElement(SharesPic, { shape: c.split(':')[1], cut: c.split(':')[2], shaded: Number(c.split(':')[3] || 0), size: Math.round(72 * k) }) : /^dice:/.test(c) ? react_1.default.createElement(DicePic, { pips: Number(c.split(':')[1].split('#')[0]), size: Math.round(64 * k) }) : /^pic:/.test(c) ? react_1.default.createElement("span", { style: { display: 'flex', justifyContent: 'center' } },
             react_1.default.createElement(StudentPicture, { name: c.slice(4).split('#')[0], size: Math.round(72 * k), tile: !paper })) : /^art:/.test(c) ? react_1.default.createElement("span", { style: { display: 'flex', justifyContent: 'center' } },
             react_1.default.createElement(ColorThumb, { picture: c.slice(4).split('#')[0], size: Math.round(84 * k), thing: true })) : /^icon:drawing~/.test(c) || (printTiles && /^icon:/.test(c)) ? react_1.default.createElement(IconPic, { name: c.slice(5), size: Math.round(84 * k), grow: printTiles ? PRINT_TILE_GROW[c.slice(5)] || null : null, tile: !paper }) : /^icon:/.test(c) ? react_1.default.createElement(IconPic, { name: c.slice(5), size: Math.round(64 * k), tile: !paper, grow: q.visual && q.visual.kind === 'copy' ? OI1_ICON_GROW[c.slice(5)] || null : null }) : /^face:/.test(c) ? react_1.default.createElement(FeelingFace, { feeling: c.slice(5).split('#')[0], size: Math.round(84 * k) }) : /^swatch:/.test(c) ? react_1.default.createElement(Swatch, { colour: c.slice(7), size: Math.round(64 * k), tile: !paper }) : /^item:/.test(c) ? react_1.default.createElement(Item, { spec: c.slice(5), size: Math.round(64 * k), tile: !paper }) : /^clock:/.test(c) ? react_1.default.createElement(ClockPic, { hour: Number(c.split(':')[1]), minute: Number(c.split(':')[2]), size: Math.round(80 * k), paper: paper }) : /^digital:/.test(c) ? react_1.default.createElement(DigitalPic, { hour: Number(c.split(':')[1]), minute: Number(c.split(':')[2]), size: Math.round(96 * k), tile: !paper }) : /^array:/.test(c) ? react_1.default.createElement(ArrayPic, { rows: Number(c.slice(6).split('x')[0]), cols: Number(c.slice(6).split('x')[1]), size: Math.round(12 * k), paper: paper }) : /^print:/.test(c) ? react_1.default.createElement(PrintWords, { text: c.slice(6), size: Math.round(22 * k), paper: paper }) : sentenceWritings(q.choices) ? react_1.default.createElement(FitText, { size: Math.round(26 * k), min: 14, style: { fontWeight: 700 } }, c) : /^[A-Za-z]$/.test(c) && loneLetterAmongPictures(q.choices) ? react_1.default.createElement("span", { "data-tile-letter": "", style: { display: 'block', fontSize: Math.round(LETTER_TILE * k), fontWeight: 700, lineHeight: 1.1 } }, c) : c);
         const pickedNow = checked ? (readAloud ? [...wrongPicks, ...(wasCorrect ? [] : [String(given)])] : (wasCorrect ? [] : [String(given)])) : [];
         const insight = q.type === 'choice' ? choiceInsight(q, pickedNow, qHistory) : null;
         const shortPictures = shortPhone() && q.type === 'choice' && Array.isArray(q.choices) && (q.choices.every((c) => ONE_PICTURE_CHOICE.test(String(c))) || q.choices.every((c) => /^row:/.test(String(c)))) && (!!q.visual || q.choices.length >= 3);
-        const itemAnswers = shortPictures && q.choices.every((c) => /^item:/.test(String(c)));
+        const itemAnswers = shortPictures && q.choices.every((c) => /^(?:item|real):/.test(String(c)));
         const grownCard = !canSpeak() ? grownUpCard(q) : null;
         const cardKey = [attempt ? attempt.moduleId + ':' + attempt.seed : '', qIndex, q.genId || '', q.seed === undefined ? '' : q.seed].join('|');
         const cardUp = !!grownCard && !checked && cardReady !== cardKey;

@@ -3327,12 +3327,13 @@ const om4Art = (t, e) => {
   return <circle cx="50" cy="50" r="30" fill="#9A9A94" />;
 };
 // One real thing, or two to four side by side (real:drum on a tile; { kind: 'real', show: ['ball', 'block'] } on a line), each in its own
-// square at one size.
+// square at one size, the square's empty top and bottom cut off (every drawing lies between 8 and 90 down), so three tiles and Check answer
+// fit a short phone.
 function OM4Thing({ show = [], size = 110, tile = false, paper = false }) {
   const e = tile && C.mode === 'dark' && !paper ? OM4_RIM : OM4_INK;
   const items = show.filter((t) => om4Of(`real:${t}`)); if (!items.length) return null;
   return (
-    <svg viewBox={`0 0 ${110 * items.length} 100`} width={Math.round(size * 1.1 * items.length)} height={size} role="img" aria-label={items.map((t) => describeChoice(`real:${t}`)).join(', ')} data-real={items.join(' ')} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+    <svg viewBox={`0 6 ${110 * items.length} 86`} width={Math.round(size * 1.1 * items.length)} height={Math.round(size * 0.86)} role="img" aria-label={items.map((t) => describeChoice(`real:${t}`)).join(', ')} data-real={items.join(' ')} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
       {items.map((t, i) => <g key={i} data-om4-real={t} transform={`translate(${110 * i + 5} 0)`}>{om4Art(t, e)}</g>)}
     </svg>
   );
@@ -16588,7 +16589,8 @@ function EduSphereScreens() {
     const shortPictures = shortPhone() && q.type === 'choice' && Array.isArray(q.choices) && (q.choices.every((c) => ONE_PICTURE_CHOICE.test(String(c))) || q.choices.every((c) => /^row:/.test(String(c)))) && (!!q.visual || q.choices.length >= 3);
     // Answers that are all shapes keep 2 pixels above and below there, not 6 (round one's screen read, pass NK: three big shapes on Rectangles'
     // same-shape question ended Check answer at 675 on a 375 by 667 phone in the dark theme, and four on Any size, any turn's at 669).
-    const itemAnswers = shortPictures && q.choices.every((c) => /^item:/.test(String(c)));
+    // Real things too since pass OM (engineer E4): Balls, blocks, cans and cones' shape over three real things ended Check answer at 705.
+    const itemAnswers = shortPictures && q.choices.every((c) => /^(?:item|real):/.test(String(c)));
     // The grown-up's card (Q91 (a), Mikey's answer in pass NG; grownUpCard in logic.mjs): with no voice, a question on the card's list (the
     // letters questions, and since pass NS Print tells us something's) whose whole words would print the sound or word to say shows, in the answers' place, a card with those words for the grown-up and a Ready
     // button, until Ready; what prints above the card and, after Ready, above the answers is cardQuestion's, what a device with a voice

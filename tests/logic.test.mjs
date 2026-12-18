@@ -29154,6 +29154,8 @@ const om6tClause = (c0, ctx) => { const c = String(c0).trim().replace(/[.!]$/, '
   if ((m = /^we (do not )?see (the sun shining|the other stars) then$/.exec(c))) { const t = /at night\?$/.test(ctx.asked || '') ? 'night' : /in the day\?$/.test(ctx.asked || '') ? 'day' : null; if (!t) return false; const seen = m[2] === 'the sun shining' ? t === 'day' : t === 'night'; return seen === !m[1]; }
   if ((m = /^the (sun|moon) is (not )?a star$/.exec(c))) return (m[1] === 'sun') === !m[2];
   if ((m = /^the (sun|moon) is (not )?(?:a big ball of rock|made of rock)$/.exec(c))) return (m[1] === 'moon') === !m[2];
+  // It is (not) a big ball of rock, said of the one the question asks about (Is the moon a big ball of rock?).
+  if ((m = /^it is (not )?(?:a big ball of rock|made of rock)$/.exec(c))) { const w = /^Is the (sun|moon) /.exec(ctx.asked || ''); return w ? (w[1] === 'moon') === !m[1] : false; }
   // When we see the sun shining and the other stars: the sun in the day, the stars at night, hidden in the day by the sun's light.
   if ((m = /^the sun is (not )?shining (at night|in the day)$/.exec(c))) return (m[2] === 'in the day') === !m[1];
   if ((m = /^we (do not )?see the (?:other )?stars (at night|in the day)$/.exec(c))) return (m[2] === 'at night') === !m[1];

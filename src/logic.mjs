@@ -44094,10 +44094,11 @@ function om6YesNo4(rng) { const r = om6Weighed(rng, OM6_YN4); const answer = r.y
   const rule = r.is === 'sun' ? 'the sun is a star, the star closest to us' : r.kind === 'star' ? 'the moon is not a star, and it shines with light from the sun' : 'the moon is a big ball of rock';
   const what = r.kind === 'star' ? 'a star' : 'a big ball of rock';
   // A wrong answer's reason, short enough to say in one breath (eighteen words at most): what it would mean, then what is so.
-  const so = r.is === 'sun' ? (r.kind === 'star' ? 'the sun is the star closest to us' : 'the sun is a star') : r.kind === 'star' ? 'the moon is a big ball of rock' : 'the moon is made of rock';
+  const so = r.is === 'sun' ? (r.kind === 'star' ? 'the sun is the star closest to us' : 'the sun is a star') : r.kind === 'rock' ? 'it is a big ball of rock' : 'the moon is a big ball of rock';
+  const would = r.kind === 'rock' && r.yes ? 'the moon is not made of rock' : `the ${r.is} is ${r.yes ? 'not ' : ''}${what}`;
   return { type: 'choice', story: null, prompt: `Is the ${r.is} ${what}?`, choices: yesNo(rng), answer, aboutWords: [`om6 yesno ${r.kind} ${r.is}`],
     explain: `${answer}. ${om6Cap(rule)}.`, visual: null, explainVisual: null,
-    whyNot: { [wrong]: { name: wrong, why: `would mean the ${r.is} is ${r.yes ? 'not ' : ''}${what}, but ${so}.` } }, alsoRight: [] }; }
+    whyNot: { [wrong]: { name: wrong, why: `would mean ${would}, but ${so}.` } }, alsoRight: [] }; }
 Object.assign(GENERATORS, {
   'p3-sky-which': (rng) => om6Which(rng, 3), 'p3-sky-night': (rng) => om6Night(rng, 3), 'p3-sky-when': (rng) => om6When(rng, 3), 'p3-sky-yesno': (rng) => om6YesNo3(rng), 'p3-sky-told': (rng) => om6Told(rng),
   'p4-sky-which': (rng) => om6Which(rng, 4), 'p4-sky-fact': (rng) => om6Fact(rng), 'p4-sky-when': (rng) => om6When(rng, 4), 'p4-sky-moon': (rng) => om6Moon(rng), 'p4-sky-yesno': (rng) => om6YesNo4(rng),

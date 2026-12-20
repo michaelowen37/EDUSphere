@@ -9404,6 +9404,42 @@ STORIES['balls-blocks-cans-cones'] = {
     '[slowly, warmly] A ball rolls every way, a block stacks, a drum rolls and stacks, and a party hat has a point.',
   ],
 };
+// No peeking, Dad! (shadow-play): in a dark room a dad lays a flashlight on the rug, shining at the wall, and sits by the wall
+// with his back to his daughter; she sets a toy in the light, and he names it every time without turning around. She looks where
+// he is looking and finds it herself: a dark shape on the wall with her cat's pointy ears and long tail, which wiggles when her
+// cat wiggles, so it is a shadow, with her cat's shape. Then she turns the flashlight off, and he cannot tell, since with no
+// light there is no shadow. Worked out before it stood: a toy set between a flashlight on the floor and a wall throws its
+// outline on the wall, where a person sitting to one side of the light, facing the wall, sees it with the toy behind him; and
+// with the flashlight off in a dark room the wall shows nothing. The picture under the paragraph that asks how he knew shows no
+// wall, so no shadow answers it early. It is neither the dark shape that frightens a child in bed (kindergarten's The shape on the
+// wall) nor a shadow taken for an animal (The shadow on the tent). Safety: the flashlight lies on the rug and shines at the wall,
+// away from everyone's eyes, the dad's back is to it, and he is in the room the whole time; the toys are big soft ones.
+STORIES['shadow-play'] = {
+  about: 'a guessing game in a dark room, a dad who names every toy with his back turned, and the dark shape on the wall that tells him',
+  more: [{ serial: 'S4478', after: 1, alt: 'The girl setting her toy bunny down on the rug in the bright light of the flashlight, one finger on her lips, her dad sitting with his back to her' }, { serial: 'S4479', after: 3, alt: 'The dark shadow of the toy cat on the wall, pointy ears and a long tail, the girl holding her toy cat in the light of the flashlight and staring at the wall, her dad sitting by the wall' }, { serial: 'S4480', after: 5, alt: 'The room dark and the wall bare, the flashlight off under the girl\'s hand, her toy duck on the rug in front of it, her dad by the wall scratching his head' }, { serial: 'S4481', after: 6, alt: 'The flashlight on again and the dark shadow of the toy duck on the wall, with its beak and little tail, the girl and her dad laughing' }],
+  title: 'No peeking, Dad!', art: 'S4477', cast: [],
+  alt: 'A dad laying a flashlight on the rug of a dark room, its light a bright patch on the wall, a small girl sitting on the rug behind it with a toy cat, a toy duck and a toy bunny in her lap',
+  words: [
+    'The room was dark. Dad laid a flashlight on the rug, shining at the wall. Lottie sat behind it with her cat, her duck and her bunny.',
+    'Dad sat by the wall with his back to her. No peeking, Dad! said Lottie. She set one toy in the light, and Dad guessed right away. Is it your bunny? he asked.',
+    'It was! Lottie tried her cat next, without a sound. Your cat! said Dad, and he never turned around. How did he know?',
+    'Lottie looked where Dad was looking. On the wall sat a dark shape with pointy ears and a long tail. She wiggled her cat, and the dark shape wiggled too.',
+    'It is a shadow! said Lottie. My cat blocks the light, and the shadow has my cat\'s shape. That is how you know!',
+    'She set down her duck, and click, off went the flashlight. Now guess! she said. Dad looked and looked at the dark wall, but he could not tell.',
+    'No light, no shadow! said Lottie. She turned the flashlight back on, and Dad said, Quack!',
+    'A shadow has the same shape as the thing that makes it. With no light, there is no shadow.',
+  ],
+  audio: [
+    '[warmly] The room was dark. [calmly] Dad laid a flashlight on the rug, shining at the wall. Lottie sat behind it with her cat, her duck and her bunny.',
+    '[calmly] Dad sat by the wall with his back to her. [in a small, giggly voice, firmly] No peeking, Dad! said Lottie. [calmly] She set one toy in the light, and Dad guessed right away. [in a deep, warm voice, playfully] Is it your bunny? he asked.',
+    '[surprised] It was! [calmly] Lottie tried her cat next, without a sound. [in a deep, warm voice, playfully] Your cat! said Dad, [puzzled] and he never turned around. How did he know?',
+    '[pause] [thoughtful] Lottie looked where Dad was looking. [slowly] On the wall sat a dark shape with pointy ears and a long tail. [calmly] She wiggled her cat, and the dark shape wiggled too.',
+    '[in a small, giggly voice, delighted] It is a shadow! said Lottie. My cat blocks the light, and the shadow has my cat\'s shape. That is how you know!',
+    '[playful] She set down her duck, and click, off went the flashlight. [in a small, giggly voice, playfully] Now guess! she said. [calmly] Dad looked and looked at the dark wall, but he could not tell.',
+    '[in a small, giggly voice, laughing] No light, no shadow! said Lottie. [calmly] She turned the flashlight back on, and Dad said, [in a deep, warm voice, laughing] Quack!',
+    '[slowly, warmly] A shadow has the same shape as the thing that makes it. With no light, there is no shadow.',
+  ],
+};
 // End of pass OM (writer WB).
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for

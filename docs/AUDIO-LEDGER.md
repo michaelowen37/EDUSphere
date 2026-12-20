@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-20 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 17569 clips, 2,436,704 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 328 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-20 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 17578 clips, 2,438,510 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 329 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 13010 | 1,420,963 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 13019 | 1,422,769 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 13263 | 1,452,616 |
+| Pre-K to grade 2 | 13272 | 1,454,422 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -102,8 +102,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 | Kind | Clips |
 |---|---|
-| story title | 791 |
-| story | 5359 |
+| story title | 792 |
+| story | 5367 |
 | lesson line | 10035 |
 | long story title | 106 |
 | long story | 858 |
@@ -3165,6 +3165,17 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4472-5: [calmly] Only the party hat was left, and Trudy felt the point at its top. [in a bright, busy voice, delighted] This can be the roof! she said, [calmly] and up it went.
 - S4472-6: [playful] And the ball? [calmly] Trudy rolled it to Grandpa. [in a bright, busy voice, proudly] My ball is for rolling! she said, [warmly] and Grandpa rolled it back.
 - S4472-7: [slowly, warmly] A ball rolls every way, a block stacks, a drum rolls and stacks, and a party hat has a point.
+
+### No peeking, Dad! (S4477, shadow-play)
+
+- S4477-1: [warmly] The room was dark. [calmly] Dad laid a flashlight on the rug, shining at the wall. Lottie sat behind it with her cat, her duck and her bunny.
+- S4477-2: [calmly] Dad sat by the wall with his back to her. [in a small, giggly voice, firmly] No peeking, Dad! said Lottie. [calmly] She set one toy in the light, and Dad guessed right away. [in a deep, warm voice, playfully] Is it your bunny? he asked.
+- S4477-3: [surprised] It was! [calmly] Lottie tried her cat next, without a sound. [in a deep, warm voice, playfully] Your cat! said Dad, [puzzled] and he never turned around. How did he know?
+- S4477-4: [pause] [thoughtful] Lottie looked where Dad was looking. [slowly] On the wall sat a dark shape with pointy ears and a long tail. [calmly] She wiggled her cat, and the dark shape wiggled too.
+- S4477-5: [in a small, giggly voice, delighted] It is a shadow! said Lottie. My cat blocks the light, and the shadow has my cat's shape. That is how you know!
+- S4477-6: [playful] She set down her duck, and click, off went the flashlight. [in a small, giggly voice, playfully] Now guess! she said. [calmly] Dad looked and looked at the dark wall, but he could not tell.
+- S4477-7: [in a small, giggly voice, laughing] No light, no shadow! said Lottie. [calmly] She turned the flashlight back on, and Dad said, [in a deep, warm voice, laughing] Quack!
+- S4477-8: [slowly, warmly] A shadow has the same shape as the thing that makes it. With no light, there is no shadow.
 
 ### The glitter (S1226, washing-hands)
 

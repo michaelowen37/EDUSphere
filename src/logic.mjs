@@ -6701,7 +6701,7 @@ function PREK3_MODULES() { return [
   // which the app cannot see, so the turn has the child ask a grown-up which animal they like best and tell which row their picture goes in.
   // Hattie, a new name read against every early-years name by its letters and its sound, likes the dog best on the second line; the class
   // and its teacher make the graph in its painting, P253, on its first line. It builds on Show how many, which counts groups of up to five,
-  // and on More and fewer before it. Line 12, the turn, shows no picture; every other line shows the animals or the graphs it names, the
+  // and on More and fewer before it. Line 13, the turn, shows no picture (line 8, added in pass OM's fix round, counts a row of five); every other line shows the animals or the graphs it names, the
   // graphs drawn by OM2Graph in src/ui.jsx.
   {
     id: 'our-class-graph',
@@ -6732,6 +6732,9 @@ function PREK3_MODULES() { return [
         // The count kind: counting a row, one picture at a time, and its question with the answer next.
         { say: 'Here is our class graph, with a dog row and a pig row. Count the dog pictures in their row: one, two, three. Three friends like the dog best!', show: { kind: 'graph', show: 'dog3.pig2' } },
         { say: 'How many friends like the pig best? Two! Count the pig pictures in their row: one, two. The dog row, above it, has three pictures.', show: { kind: 'graph', show: 'dog3.pig2' } },
+        // Five, counted one picture at a time with its question and answer next, since the count, more and yes or no banks draw and ask rows
+        // of up to five (pass OM, fix engineer FC, the cold pre-read's A-M2).
+        { say: 'Here is a graph with a dog row and a fish row. How many friends like the fish best? Five! Count the fish pictures in their row: one, two, three, four, five.', show: { kind: 'graph', show: 'dog2.fish5' } },
         // The more kind, its first way, and then shorter and fewer, with the yes or no kind's first way both ways.
         { say: 'Which row has more? The dog! It is longer than the pig row, with three pictures, so more friends like the dog best.', show: { kind: 'graph', show: 'dog3.pig2' } },
         { say: 'The pig row is shorter, so fewer friends like the pig best. Is the pig row longer than the dog row? No! Is the dog row longer than the pig row? Yes!', show: { kind: 'graph', show: 'dog3.pig2' } },
@@ -10936,8 +10939,8 @@ function PREK_MODULES() { return [
   // and describing of results is the child's own, which the app cannot see or hear, so the turn has the child ask a grown-up and a friend
   // which animal they like best and tell a grown-up what they found. Zeke, a new name read against every early-years name by its letters
   // and its sound, likes the bird best; the class and its teacher read the graph in its painting, P254, on its first line. It builds on
-  // More and fewer, which compares groups by counting each one, and on Show it to ten, which counts a group one thing at a time. Line 13,
-  // the turn, shows no picture; every other line shows the graphs it names, drawn by OM2Graph in src/ui.jsx.
+  // More and fewer, which compares groups by counting each one, and on Show it to ten, which counts a group one thing at a time. Line 15,
+  // the turn, shows no picture (lines 13 and 14, added in pass OM's fix round, count rows of five and six); every other line shows the graphs it names, drawn by OM2Graph in src/ui.jsx.
   {
     id: 'reading-a-picture-graph',
     skill: 'Comparing',
@@ -10976,6 +10979,10 @@ function PREK_MODULES() { return [
         // The join kind: Zeke's class graph again, and a new friend's picture put in, the graph that shows it on top.
         { say: 'Back to Zeke\'s class graph, with its dog row, pig row and bird row. When a new friend tells, one more picture goes in the row of the animal that friend likes best.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
         { say: 'A new friend likes the pig best. Which graph shows the new picture put in? The graph with four dog pictures, two pig pictures and three bird pictures!', show: { kind: 'pair', stack: true, a: { kind: 'graph', show: 'dog4.pig2.bird3' }, b: { kind: 'graph', show: 'dog5.pig1.bird3' } } },
+        // Five and six, each counted one picture at a time, since the count bank asks rows of up to five and the join bank grows a row of
+        // five to six (pass OM, fix engineer FC, the cold pre-read's A-M2).
+        { say: 'Here is another class\'s graph, with a dog row, a pig row and a bird row. How many friends like the bird best? Five! Count the bird pictures in their row: one, two, three, four, five.', show: { kind: 'graph', show: 'dog2.pig1.bird5' } },
+        { say: 'A new friend likes the bird best. One more picture goes in the bird row, and the dog row and the pig row stay the same. Now the bird row has six bird pictures: one, two, three, four, five, six!', show: { kind: 'graph', show: 'dog2.pig1.bird6' } },
         { say: 'Now you try. Ask a grown-up and a friend which animal they like best, and tell your grown-up what you find out.', show: null },
         { say: 'One picture for each friend. In Zeke\'s class graph, the dog row is the longest, so the most friends like the dog best. The pig row is the shortest, with the fewest, and the bird row has three.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
       ],

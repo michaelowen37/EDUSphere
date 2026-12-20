@@ -59668,6 +59668,28 @@ export const WONDER = [
     closing: 'With a grown-up, make a hand shadow. Can you make it go and come back?',
   },
   {
+    id: 'w-early-same-cloud',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'The wind moves a cloud, and the cloud changes shape. Is it still the same cloud?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I watched one cloud, far from the sun. It stretched long and thin. Technically, it never left, so it stayed one cloud.' },
+      { voice: 'An artist says', says: 'My cloud was a fish, a boat, then a feather. Mom watched me draw all three. I think one cloud is all its shapes.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother\'s bread dough was a ball, then three ropes, then a braid. Same dough! I believe kind hands shape the clouds, and me.' },
+      { voice: 'A skeptic says', says: 'My cloud broke in two! Dad saw it too. Which one was mine? I think same is an easy word for trucks, not clouds.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One windy afternoon my dad and I lay on a blanket in our yard, with the sun behind the house, where we could not look at it by mistake. I picked out one small cloud above the fence. It was round on top and flat underneath, like a loaf of bread. I wanted to know if it would still be my cloud after the wind had pushed it around. So I made a rule. I would not look away from it, not even to scratch my nose. My dad counted slowly for me, so that I did not have to. By twenty, the loaf had grown a bump on one side. By fifty, it had stretched out long and thin, and it had slid halfway to the big tree. By one hundred, it did not look like bread at all. But I had watched it the whole time, and there was never a moment when it went away and a new cloud came. Technically, that is how I knew it was the same cloud. It had only changed, a little at a time, while I watched. Then a bird flew by, and I looked at the bird. When I looked back, there were three long thin clouds by the tree. I could not tell which one was mine. So I can say a cloud is the same one for as long as I keep my eyes on it. After that, I can only guess.' },
+      { voice: 'An artist', says: 'My mom and I took a blanket to the field behind our house, and we lay down with the sun at our backs. I had my paper and my crayons. A fat white cloud was sailing over the trees, and it looked just like a fish. It had a round body and a tail with two points. I started to draw it. When I looked up again, the tail was gone, and the fish had a tall sail on its back. My cloud had turned into a boat! I felt a little mad, since my fish was only half done. I drew the boat beside it anyway. By the time the boat was finished, the cloud had pulled out long and thin, with a curl at one end, like a feather. So I drew the feather too. Now I had three pictures in a row on one page. My mom asked me which one was my cloud. I looked at the page for a while, and then I said, all of them. I think a cloud is not one shape. I think it is all its shapes, one after another, the way a song is all its sounds and not just one. If I had drawn only the fish, I would have left most of my cloud out.' },
+      { voice: 'A grandparent of faith', says: 'On baking day, my grandmother let me kneel on a chair beside her at the kitchen table. She tipped the bread dough out of its bowl, and it sat on the board in a soft round ball. Then her hands went to work. She cut the ball into three pieces, and she rolled each piece into a long rope. She laid the ropes side by side, and she crossed them over and under until they made a braid. I asked her if it was still the same dough. She said that it was, every bit of it, and that it had only been shaped. Through the window over the table, I could see the clouds going by on the wind. They were being pulled long, and puffed up, and pulled long again. My grandmother saw me looking. She said that the wind was shaping those clouds the way her hands shaped the bread. Then she told me that we are shaped too, she and I, a little every day, and that the hands that shape us are kind. I believe that she was right. I believe God\'s hands are on me the way hers were on the dough, gentle and sure. My grandmother put the braid into the oven, and it came out golden.' },
+      { voice: 'A skeptic', says: 'My dad was raking leaves in our yard, and I was lying on the grass beside his wheelbarrow, looking up. The sun was behind the roof, so I was not looking anywhere near it. I picked a cloud, and I told my dad that it was mine. It was a big one, shaped like a shoe. I watched my cloud, and the wind pulled at it. Then the toe of the shoe came right off! Now there was a big cloud and a little cloud, with blue sky in between. Which one of them was mine? I asked my dad, and he leaned on his rake and asked what I thought. I said the big one, since it had most of the shoe. But the little one had been my cloud too, a minute before. When I break a cracker, I have two pieces of one cracker, and both are mine. So maybe I had two pieces of one cloud. Then the little piece got thinner and thinner, and it was gone. The big piece ran into another cloud and stuck to it. Now my cloud was part of a cloud that had never been mine! I think same is an easy word for my truck. I am not sure it is the right word for a cloud. My truck never comes apart and joins up with somebody else\'s truck.' },
+    ],
+    closing: 'With a grown-up, find a cloud far from the sun. What shape is it now?',
+  },
+  {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',
     stage: 'growing',

@@ -11022,7 +11022,7 @@ function PREK_MODULES() { return [
         { say: 'A picture can show a story. The ducks there at first are in the pond, and the duck that comes is beside it, with the arrow.', show: { kind: 'sum', show: 'duck2.in1' } },
         // The now kind, in its bank's own words with its answer next.
         { say: 'Three birds sit on the branch, and then two more birds come flying in. How many birds are there now? Five! Count them all, one, two, three, four, five.', show: { kind: 'sum', show: 'bird3.in2' } },
-        { say: 'When more come, there are more. Adding to makes more. Five birds on the branch are more than three birds.', show: { kind: 'sum', show: 'bird5' } },
+        { say: 'When more come, there are more. Adding to makes more. Five birds on the branch are more than three birds.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'bird5' }, b: { kind: 'sum', show: 'bird3' } } },
         // The now kind's other way, in all.
         { say: 'One duck swims in the pond. Three more ducks come. How many ducks are there in all? Four! In all means all of them together, one, two, three, four.', show: { kind: 'sum', show: 'duck1.in3' } },
         // The which kind, and the picture beside it with the parts swapped.
@@ -11079,7 +11079,7 @@ function PREK_MODULES() { return [
         // The arrow, pointing away this time.
         { say: 'One bird flies away! The arrow points away from the branch, so we know the bird is flying away.', show: { kind: 'sum', show: 'bird4.out1' } },
         { say: 'Four take away one leaves three. Count the birds still on the branch, one, two, three. Three birds are left!', show: { kind: 'sum', show: 'bird4.out1' } },
-        { say: 'When some go away, there are fewer. Taking away makes fewer. Three birds on the branch are fewer than four birds.', show: { kind: 'sum', show: 'bird3' } },
+        { say: 'When some go away, there are fewer. Taking away makes fewer. Three birds on the branch are fewer than four birds.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'bird3' }, b: { kind: 'sum', show: 'bird4' } } },
         // The left kind, in its bank's own words with its answer next, from a set of five.
         { say: 'Five ducks swim in the pond, and then two ducks go away. How many ducks are left? Three! Count the ducks still in the pond, one, two, three.', show: { kind: 'sum', show: 'duck5.out2' } },
         // The left kind's other way, take away.

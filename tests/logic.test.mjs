@@ -28013,7 +28013,10 @@ const om3tSentence = (s0, ctx) => { let s = om3tNorm(s0); const out = []; let re
   all(/\bnow there (?:is|are) (\d) (ducks?|birds?)\b/g, (m) => claim(!!S && S.all === +m[1] && S.move === 'in'));
   all(/\b(?:now )?(\d) (ducks?|birds?) (?:is|are) left\b/g, (m) => claim(!!S && S.there === +m[1] && S.move === 'out'));
   all(/\b(\d) (ducks?|birds?) (?:is|are) still (?:in the pond|on the branch)\b/g, (m) => claim(!!S && S.there === +m[1] && S.move === 'out'));
-  all(/\b(\d) (ducks?|birds?) (?:in the pond|on the branch) (?:is|are) (more|fewer) than (\d) (?:ducks?|birds?)\b/g, (m) => claim(!!S && S.there === +m[1] && (m[3] === 'more' ? +m[1] > +m[4] : +m[1] < +m[4])));
+  // Since pass OM (the fix engineer, the screen read's A-S4) a line that compares two counts shows both, a pair of the place alone: the
+  // first picture the count said first, the second the count it is compared with, both of the thing named.
+  all(/\b(\d) (ducks?|birds?) (?:in the pond|on the branch) (?:is|are) (more|fewer) than (\d) (?:ducks?|birds?)\b/g, (m) => { const P = ctx.pair; const t = om3tT(m[2]);
+    claim((P ? P.length === 2 && P.every((p) => !p.move && p.t === t) && P[0].there === +m[1] && P[1].there === +m[4] : !!S && S.there === +m[1]) && (m[3] === 'more' ? +m[1] > +m[4] : +m[1] < +m[4])); });
   // The arrow: to the place when more come, away from it when some go away.
   all(/\b(?:the|its) arrow (?:points|shows which way it goes,) (to|away from) the (pond|branch)\b/g, (m) => claim(!!S && S.move === (m[1] === 'to' ? 'in' : 'out') && OM3T_THINGS[S.t].place === m[2]));
   all(/\bso (?:we know )?(?:it is|they are) (coming|going away|flying away)$|\bso more are coming$/g, (m) => claim(!!S && (m[1] ? (m[1] === 'coming' ? S.move === 'in' : S.move === 'out' && OM3T_THINGS[S.t].going === m[1] && (/they are/.test(m[0]) ? S.k > 1 : S.k === 1)) : S.move === 'in')));

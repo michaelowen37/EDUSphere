@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-20 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 17578 clips, 2,438,510 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 329 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-20 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 17603 clips, 2,443,465 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 332 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 13019 | 1,422,769 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 13044 | 1,427,724 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 13272 | 1,454,422 |
+| Pre-K to grade 2 | 13297 | 1,459,377 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -102,8 +102,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 | Kind | Clips |
 |---|---|
-| story title | 792 |
-| story | 5367 |
+| story title | 795 |
+| story | 5389 |
 | lesson line | 10035 |
 | long story title | 106 |
 | long story | 858 |
@@ -3176,6 +3176,37 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4477-6: [playful] She set down her duck, and click, off went the flashlight. [in a small, giggly voice, playfully] Now guess! she said. [calmly] Dad looked and looked at the dark wall, but he could not tell.
 - S4477-7: [in a small, giggly voice, laughing] No light, no shadow! said Lottie. [calmly] She turned the flashlight back on, and Dad said, [in a deep, warm voice, laughing] Quack!
 - S4477-8: [slowly, warmly] A shadow has the same shape as the thing that makes it. With no light, there is no shadow.
+
+### Where did the stars go? (S4487, look-up-at-the-sky)
+
+- S4487-1: [warmly] One night Parker sat on the back step with Mom and looked up at the dark sky. [slowly] It was full of stars. [calmly] He shone his little flashlight on the step and made a bright spot too.
+- S4487-2: [cheerful] In the morning the sun was shining, and the sky was bright. [calmly] Parker ran out to find his stars. [in a soft, steady voice, gently] Never look right at the sun, said Mom, [calmly] so he looked at the rest of the sky.
+- S4487-3: [calmly] There was not one star. [in a high, curious voice, puzzled] Where did they go? he asked, [calmly] and Mom asked what he thought.
+- S4487-4: [pause] [calmly] Parker did not know. [slowly] He clicked on his flashlight and pointed it at the step, but he could not see its spot. [in a high, curious voice, surprised] It is on, he said, but the sun is so bright that it hides my little light!
+- S4487-5: [calmly] Then his eyes went wide. [in a high, curious voice, excited] Is the sun hiding my stars too? [in a soft, steady voice, warmly] Yes, said Mom. The sun is a star too, and in the day its bright light hides the other stars. They are still up there.
+- S4487-6: [slowly] That night the sky grew dark, and out they came. [in a high, curious voice, delighted] You were there all day! [warmly] Parker told his stars.
+- S4487-7: [slowly, warmly] In the day, the sun's bright light hides the stars. They are still up there.
+
+### The giant dinosaur (S4482, where-shadows-fall)
+
+- S4482-1: [warmly] Trevor was putting on a shadow show for Dad. [calmly] A flashlight lay on the floor, shining at the wall, and Dad sat on the sofa to watch.
+- S4482-2: [in a big, bold voice, proudly] Here comes the giant dinosaur! said Trevor. [calmly] He set his toy dinosaur by the wall, and its shadow fell on the wall behind it, away from the light. [disappointed] But the shadow was no bigger than the toy.
+- S4482-3: [in a big, bold voice, grumbling] That is not a giant! said Trevor. I need a bigger dinosaur, but this is my biggest one!
+- S4482-4: [pause] [calmly] So he went to take it back. [slowly] As he slid it toward the flashlight, the shadow on the wall grew and grew. Trevor stopped. [thoughtful] He pushed the toy back toward the wall, and the shadow shrank.
+- S4482-5: [in a big, bold voice, delighted] Close to the flashlight, the shadow gets bigger! he said. [calmly] Down went his dinosaur, right in front of the flashlight.
+- S4482-6: [in a big, bold voice, playfully] Roar! said Trevor. [slowly] Now a giant dinosaur filled the whole wall, taller than Dad, [playful] and Dad hid behind a pillow.
+- S4482-7: [slowly, warmly] A shadow falls on the side away from the light. Close to the flashlight, a shadow on the wall gets bigger.
+
+### Only a cloud (S4492, sun-moon-clouds-stars)
+
+- S4492-1: [warmly] Natasha had made a house from a big box, out on the grass. [calmly] It had a door, a window and a soft blanket inside.
+- S4492-2: [slowly] A big gray cloud slid over the yard. [in a low, kind voice, curious] Shall we carry your house in? asked Mom. [calmly] Natasha laughed. [in a clear, merry voice, laughing] It is only a cloud! she said. Clouds are soft and fluffy!
+- S4492-3: [surprised] Plop! [calmly] Something cold landed right on the tip of her nose. [playful] Plop, plop! [calmly] More of it landed on the roof of her house.
+- S4492-4: [pause] [calmly] Natasha looked up at the gray cloud. [in a clear, merry voice, surprised] Water! she said. It is coming out of the cloud! Is the cloud made of water?
+- S4492-5: [in a low, kind voice, warmly] It is, said Mom. A cloud is made of tiny drops of water. When the drops join and get big and heavy, they fall as rain.
+- S4492-6: [in a clear, merry voice, excited] Then more drops are coming! said Natasha. Quick, my house! [calmly] She took one side and Mom took the other, and they carried it up onto the porch.
+- S4492-7: [slowly] Down came the rain, and the box house stayed dry. [warmly] Natasha sat inside it with Mom beside her and watched the puddles grow. [in a clear, merry voice, proudly] That cloud brought a lot of rain, she said.
+- S4492-8: [slowly, warmly] Clouds are made of tiny drops of water, and clouds can bring rain.
 
 ### The glitter (S1226, washing-hands)
 

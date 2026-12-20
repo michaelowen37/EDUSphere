@@ -6700,7 +6700,7 @@ function PREK3_MODULES() { return [
   // the grown-up who keeps track and the voice; the child's own taking part in a class's collecting and graph making is the child's own,
   // which the app cannot see, so the turn has the child ask a grown-up which animal they like best and tell which row their picture goes in.
   // Hattie, a new name read against every early-years name by its letters and its sound, likes the dog best on the second line; the class
-  // and its teacher make the graph in its painting, P253, on its first line. It builds on Show how many, which counts groups of up to five,
+  // and its teacher make the graph in its painting, P253, on its second line. It builds on Show how many, which counts groups of up to five,
   // and on More and fewer before it. Line 13, the turn, shows no picture (line 8, added in pass OM's fix round, counts a row of five); every other line shows the animals or the graphs it names, the
   // graphs drawn by OM2Graph in src/ui.jsx.
   {
@@ -6719,8 +6719,10 @@ function PREK3_MODULES() { return [
       keyIdea: 'One picture for each friend, in its row. The longer row has more.',
       example: { kind: 'graph', show: 'dog3.pig2', caption: 'Three friends like the dog best, and two friends like the pig best. The dog row is longer, so more friends like the dog best.' },
       // P253 paints Hattie putting her dog picture in the dog row with the teacher beside, on the second line, which says it
-      // (docs/ART-REQUESTS.md). Until it is painted, the line's graph shows.
-      pictures: [{ serial: 'P253', alt: 'A small girl with golden hair in a topknot and medium brown skin in a teal overall dress, pressing one more dog picture into the dog row of a picture graph on a big sheet of paper on a classroom wall, the graph a row of dog pictures and a row of pig pictures, each picture the same size in its own square and both rows starting at the left side, and her teacher kneeling right beside her, a man with dark-brown hair in a short fade and medium brown skin in a forest-green cardigan, both smiling', step: 1 }],
+      // (docs/ART-REQUESTS.md): the first picture into an empty graph, two rows of empty squares and her one dog picture, as the line's own
+      // graph, dog1, draws it (pass OM, fix engineer FC, the cold pre-read's A-M4; it painted a graph full of dogs and pigs, Hattie adding one
+      // more, over a line that says hers is the first picture in). Until it is painted, the line's graph shows.
+      pictures: [{ serial: 'P253', alt: 'A small girl with golden hair in a topknot and medium brown skin in a teal overall dress, pressing the first picture, one dog picture, into the first square of the top row of an empty picture graph on a big sheet of paper on a classroom wall, the graph two rows of empty squares, every square the same size and both rows starting at the left side, her dog picture the only picture on it, and her teacher kneeling right beside her, a man with dark-brown hair in a short fade and medium brown skin in a forest-green cardigan, both smiling', step: 1 }],
       script: [
         { say: 'Our class asks every friend a question. Which animal do you like best, the dog or the pig?', show: { kind: 'pair', a: { kind: 'icon', name: 'dog' }, b: { kind: 'icon', name: 'pig' } } },
         // Collecting the answers: one picture for each friend, in that animal's row, the grown-up keeping track (P253 paints it).

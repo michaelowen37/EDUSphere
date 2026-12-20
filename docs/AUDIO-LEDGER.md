@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-20 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 17561 clips, 2,435,019 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 327 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-20 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 17569 clips, 2,436,704 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 328 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 13002 | 1,419,278 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 13010 | 1,420,963 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 13255 | 1,450,931 |
+| Pre-K to grade 2 | 13263 | 1,452,616 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -102,8 +102,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 | Kind | Clips |
 |---|---|
-| story title | 790 |
-| story | 5352 |
+| story title | 791 |
+| story | 5359 |
 | lesson line | 10035 |
 | long story title | 106 |
 | long story | 858 |
@@ -3155,6 +3155,16 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4437-6: [calmly] The elephant came up in one hand. [slowly] But the rock took both hands, and he had to hold on tight. [in a bright, bouncy voice, delighted] The rock is heavier! said Conrad. It is small, but it weighs more, and my big elephant weighs less!
 - S4437-7: [cheerful] He put them back in their pans. [slowly] Down went the little rock, and the elephant rode up high.
 - S4437-8: [slowly, warmly] The bigger thing is not always the heavier one.
+
+### The biggest goes first! (S4472, balls-blocks-cans-cones)
+
+- S4472-1: [warmly] Trudy wanted to build a tall, tall tower. [calmly] On the rug beside Grandpa sat her big ball, two big blocks, her drum and a party hat.
+- S4472-2: [in a bright, busy voice, sure of herself] The biggest goes first! said Trudy. [calmly] So down went the big ball, with a block on top. [playful] Wobble, wobble, bump! [calmly] The block slid off, and the ball rolled away under the table.
+- S4472-3: [pause] [calmly] Grandpa rolled it back. [thoughtful] Trudy ran her hands all over the ball, and then over a block. [in a bright, busy voice, surprised] The ball is round all over, she said. But my block has flat sides!
+- S4472-4: [slowly] So she set one block on the next, flat side on flat side, and they stayed! [calmly] Then she laid her drum on top, and off it rolled. [in a bright, busy voice, delighted] It rolls on its curved side! said Trudy, [calmly] and she stood it up on its flat end.
+- S4472-5: [calmly] Only the party hat was left, and Trudy felt the point at its top. [in a bright, busy voice, delighted] This can be the roof! she said, [calmly] and up it went.
+- S4472-6: [playful] And the ball? [calmly] Trudy rolled it to Grandpa. [in a bright, busy voice, proudly] My ball is for rolling! she said, [warmly] and Grandpa rolled it back.
+- S4472-7: [slowly, warmly] A ball rolls every way, a block stacks, a drum rolls and stacks, and a party hat has a point.
 
 ### The glitter (S1226, washing-hands)
 

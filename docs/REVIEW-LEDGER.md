@@ -46,7 +46,7 @@ Reviewed to the full standard so far: 285 of 1669 items; first pass only (accura
 |  | PK3 | Very first steps | Heavy and light (`heavy-and-light`) | 0 | Stay, painting, stay! (S4432) | 0 | p3-heavy-which, p3-heavy-lift, p3-heavy-yesno, p3-heavy-scale, p3-heavy-too |
 |  | PK3 | Very first steps | Now, next and later (`now-next-later`) | 0 | none |  | p3-day-next, p3-day-later, p3-day-when, p3-day-yesno, p3-day-told |
 |  | PK3 | Very first steps | Our class graph (`our-class-graph`) | 3 | none |  | p3-graph-put, p3-graph-make, p3-graph-more, p3-graph-count, p3-graph-yesno |
-|  | PK3 | Very first steps | Balls, blocks, cans and cones (`balls-blocks-cans-cones`) | 0 | none |  | p3-solid-same, p3-solid-do, p3-solid-part, p3-solid-yesno, p3-solid-feel |
+|  | PK3 | Very first steps | Balls, blocks, cans and cones (`balls-blocks-cans-cones`) | 0 | The biggest goes first! (S4472) | 0 | p3-solid-same, p3-solid-do, p3-solid-part, p3-solid-yesno, p3-solid-feel |
 |  | PK3 | Very first steps | Shadow play (`shadow-play`) | 0 | none |  | p3-shade-which, p3-shade-whose, p3-shade-light, p3-shade-yesno, p3-shade-told |
 |  | PK3 | Very first steps | Look up at the sky (`look-up-at-the-sky`) | 0 | none |  | p3-sky-which, p3-sky-night, p3-sky-when, p3-sky-yesno, p3-sky-told |
 |  | PK3 | Very first steps | Count to ten (`count-to-ten`) | 0 | The basket car (S4347) | 0 | p3-ten-after, p3-ten-missing, p3-ten-right, p3-ten-who, p3-ten-yesno |

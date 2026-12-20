@@ -9366,6 +9366,45 @@ STORIES['which-is-heavier'] = {
 // the elephant comes up in one hand and the rock takes both hands, held tight, which is what a rock the size of a fist does to a
 // four-year-old's arms. Every picture row keeps the elephant as tall as the boy's knee, since the rock outweighs only a toy that small.
 // End of pass OK (writer W).
+// Pass OM (writer WB): the short stories of the five pre-K lessons on shapes we hold, shadows and the sky (Balls, blocks, cans and
+// cones, Shadow play and Look up at the sky at pre-K 3; Where shadows fall and Sun, moon, clouds and stars at pre-K 4). In plain
+// terms: each is a small story a child hears as the reward of a passed round, and each carries its lesson's idea, so a child who
+// heard it would answer the lesson's questions right. Each child is a one-off of their story alone (Trudy, Lottie, Parker, Trevor
+// and Natasha, names no early-years story or lesson uses), no core cast appears, and the narrator never solves the child's problem.
+// No story says left or right, no row asks a painting for a number a question depends on, and each story's comment says what it
+// teaches, what was worked out before it stood and how it is safe.
+// The biggest goes first! (balls-blocks-cans-cones): a girl wants a tall, tall tower and starts with her biggest thing, the big
+// ball; a block slides off it and the ball rolls away. Her own hands find why (the ball is round all over, and her block has flat
+// sides), so the blocks go flat side on flat side, the drum rolls off on its curved side and stands on its flat end, the party
+// hat, with its point, is the roof, and the ball is for rolling to Grandpa. Worked out before it stood: a block set on a big ball
+// slides off and the ball rolls; two big cube blocks, a toy drum no wider than a block and a party hat stack in that order. No
+// line says whether a cone stacks, as the lesson asks no question about it. Safety: every thing is big (a big ball, big blocks, a
+// toy drum with no sticks, a party hat), nothing is thrown or climbed, and her grandpa sits on the rug beside her the whole time.
+STORIES['balls-blocks-cans-cones'] = {
+  about: 'a tall, tall tower, a big ball that will not stay under a block, and a girl whose hands find which things stack',
+  more: [{ serial: 'S4473', after: 1, alt: 'A yellow block sliding off the top of the big blue ball as the ball rolls away across the rug toward a low table, the girl reaching after it, her grandpa watching' }, { serial: 'S4474', after: 2, alt: 'The girl with one hand on the big blue ball and the other hand on a flat side of a yellow block, looking from one to the other, her grandpa beside her' }, { serial: 'S4475', after: 3, alt: 'The two yellow blocks stacked one on top of the other, flat side on flat side, and the girl standing her red toy drum on its flat end on top of them, her grandpa watching' }, { serial: 'S4476', after: 5, alt: 'The tower done, the two yellow blocks, the red drum and the green party hat on top with its point up, and the girl rolling the big blue ball across the rug to her grandpa' }],
+  title: 'The biggest goes first!', art: 'S4472', cast: [],
+  alt: 'A small girl kneeling on a rug beside her big blue ball, two big yellow blocks, her red toy drum and a green party hat, her grandpa sitting on the rug beside her',
+  words: [
+    'Trudy wanted to build a tall, tall tower. On the rug beside Grandpa sat her big ball, two big blocks, her drum and a party hat.',
+    'The biggest goes first! said Trudy. So down went the big ball, with a block on top. Wobble, wobble, bump! The block slid off, and the ball rolled away under the table.',
+    'Grandpa rolled it back. Trudy ran her hands all over the ball, and then over a block. The ball is round all over, she said. But my block has flat sides!',
+    'So she set one block on the next, flat side on flat side, and they stayed! Then she laid her drum on top, and off it rolled. It rolls on its curved side! said Trudy, and she stood it up on its flat end.',
+    'Only the party hat was left, and Trudy felt the point at its top. This can be the roof! she said, and up it went.',
+    'And the ball? Trudy rolled it to Grandpa. My ball is for rolling! she said, and Grandpa rolled it back.',
+    'A ball rolls every way, a block stacks, a drum rolls and stacks, and a party hat has a point.',
+  ],
+  audio: [
+    '[warmly] Trudy wanted to build a tall, tall tower. [calmly] On the rug beside Grandpa sat her big ball, two big blocks, her drum and a party hat.',
+    '[in a bright, busy voice, sure of herself] The biggest goes first! said Trudy. [calmly] So down went the big ball, with a block on top. [playful] Wobble, wobble, bump! [calmly] The block slid off, and the ball rolled away under the table.',
+    '[pause] [calmly] Grandpa rolled it back. [thoughtful] Trudy ran her hands all over the ball, and then over a block. [in a bright, busy voice, surprised] The ball is round all over, she said. But my block has flat sides!',
+    '[slowly] So she set one block on the next, flat side on flat side, and they stayed! [calmly] Then she laid her drum on top, and off it rolled. [in a bright, busy voice, delighted] It rolls on its curved side! said Trudy, [calmly] and she stood it up on its flat end.',
+    '[calmly] Only the party hat was left, and Trudy felt the point at its top. [in a bright, busy voice, delighted] This can be the roof! she said, [calmly] and up it went.',
+    '[playful] And the ball? [calmly] Trudy rolled it to Grandpa. [in a bright, busy voice, proudly] My ball is for rolling! she said, [warmly] and Grandpa rolled it back.',
+    '[slowly, warmly] A ball rolls every way, a block stacks, a drum rolls and stacks, and a party hat has a point.',
+  ],
+};
+// End of pass OM (writer WB).
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

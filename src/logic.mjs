@@ -59572,6 +59572,79 @@ export const WONDER = [
     ],
     closing: 'Can you think of something so light you almost cannot feel it?',
   },
+  // Pass OM (writer WB): five early Wonder questions, one beside each of the five shape and science lessons that had none. In plain
+  // terms: each takes one thing its lesson teaches and asks a question about it that has no single right answer, and the four voices
+  // answer from four ways of thinking, each with one thing a small child could try or has seen.
+  //   Does a ball have a top? (beside Balls, blocks, cans and cones, pre-K 3: a party hat has a point at the top, and a ball is round
+  //     all over.) The scientist's red tape rolls under and a new spot is highest; the artist's rain hat gives the ball a top until it
+  //     rolls; the grandparent's ball of yarn has no top and a start hidden in its middle; the skeptic finds no way to set a ball
+  //     upside down, and then the spot where the air goes in.
+  //   Did the shadow go somewhere? (beside Shadow play, pre-K 3: with no light, there is no shadow.) The scientist's shadow is back
+  //     before he can blink, so it went nowhere; the artist's hands are still a bird with the flashlight off; the grandparent's lamp
+  //     goes out and her grandmother's hand stays; the skeptic asks where his lap goes when he stands up.
+  //   Is it still the same cloud? (beside Look up at the sky, pre-K 3: the wind moves clouds, and they change shape as they go.) The
+  //     scientist never looks away from one cloud; the artist draws its three shapes on one page; the grandparent's bread dough is
+  //     shaped by her grandmother's hands; the skeptic's cloud comes apart into two.
+  //   Which one is your real shadow? (beside Where shadows fall, pre-K 4: a low sun makes long shadows and a high sun short ones.) The
+  //     scientist stands at his pencil mark on the door, the same height morning and midday; the artist's sun draws her as she draws
+  //     the cat next door; the grandparent's grandmother holds the same hand both ways; the skeptic has two shadows under two lights.
+  //   Is moonlight the moon's light or the sun's light? (beside Sun, moon, clouds and stars, pre-K 4: the moon shines with light from
+  //     the sun.) The scientist sees his own shadow under a round moon; the artist can look at the moon and never at the sun; the
+  //     grandparent finds the sun's light on the gate with the sun out of sight; the skeptic's toy bear shows up when the lamp goes on.
+  // What a child will see when it tries what a voice tried, each worked out before it stood: tape on the highest spot of a big ball
+  // goes under as the ball rolls, and stops anywhere; a rain hat sits on a big ball at rest and slides off when it rolls; a ball
+  // looks the same turned any way, but for the spot where the air goes in; a flashlight's shadow is back the moment the light is,
+  // in the same spot while the toy and the flashlight stay put; hooked thumbs and spread fingers make a bird's shadow; a watched
+  // cloud stretches and changes within a count of one hundred, a small piece that comes off one fades, and clouds run together; a
+  // shadow early in the morning is several times as long as at midday in every season, and at a low sun it is longer than a grown
+  // woman is tall; a child's height does not change in a morning; a lamp at a child's height across a room makes a long shadow
+  // and a ceiling light nearer overhead a short one, both at once, each on the side away from its light; a round moon in a clear
+  // sky with the porch light off makes a pale shadow a child can see, on the side away from the moon; the moon can be looked at
+  // and the sun never; and by moonlight a yard's colors look gray. No voice gives a shadow's length as a number or says a midday
+  // shadow is shorter than the child, which a Texas winter makes untrue.
+  // The lessons' own words stand as the lessons say them: a ball is round all over and rolls every way, and a party hat has a point
+  // at the top; a shadow is the dark shape where a thing blocks the light, it has the thing's shape, and with no light there is no
+  // shadow; the wind moves the clouds and they change shape; a shadow falls on the side away from the light; the moon is a big
+  // ball of rock that does not make its own light and shines with light from the sun. The scientist's moonlight is the sun's
+  // light, as the lesson says; that it takes both is his own reading, and the artist's and the skeptic's are marked I think.
+  // No voice tells an older early question's point again: nobody traces a shadow or says why it is long or short by where the sun
+  // is alone (What is a shadow?), nobody's shadow has no weight (Does everything weigh something?), the moon follows nobody and is
+  // nobody's own gift (Is the moon following you?), no shape is kept as a print or a drawing after the thing is gone (the triangle
+  // taken apart, the balloon), nobody is still themselves after a hard day (the turned square), and the grandparent's light is
+  // not a gift handed on for others' good (the friend who can already).
+  // Safety: every ball is a big one, and the yarn ball is as big as an apple and stays with the grandmother; a grown-up is named
+  // beside the child in every short voice where a child tries something, and in every closing that sends a child to look; every
+  // voice that looks up has the sun behind a house, a roof or its back, and the artist says outright that she never looks at the
+  // sun; the flashlights shine at a wall and never at eyes; the lamps are turned on and off by a grown-up, but for the
+  // scientist's flashlight button, pressed with his dad beside him; the grandmother puts the bread into the oven; and there is
+  // no candle, no fire, no water and no small thing in any voice. The outside texts are two lines of scripture, each said in a
+  // child's words: Psalm 139, the dark and the light are both alike to God, and 1 Samuel 16, people look at the outside and the
+  // Lord looks at the heart.
+  // People, each as docs/CHARACTERS.md gives them: the scientist's dad; the artist's mom, her yellow rain hat, the field behind
+  // their house and the cat next door; the grandparent's grandmother, her mother who knit, her sister, her rag doll and the little
+  // room beside the kitchen; the skeptic's grandpa, his dad and his dad's wheelbarrow, and his little sister.
+  {
+    id: 'w-early-top-of-a-ball',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'A party hat has a point at the top. A ball is round all over. Does a ball have a top?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad taped a mark on top of our big ball. I rolled it. The mark went under! Technically, any spot can be the top.' },
+      { voice: 'An artist says', says: 'My rain hat sat on my big ball. It had a top! The ball rolled, and the hat fell. I think hats make tops.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother wound yarn into a ball. No top! She said its start hid in the middle. I believe my start is known to God.' },
+      { voice: 'A skeptic says', says: 'Can a ball be upside down? Grandpa and I turned mine every way. It looked right! I think a ball has no wrong way.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I wanted to find the top of our big ball, the blue one that my dad pumps up for the yard. A party hat has its point, and I can touch it. I looked all over the ball for a spot like that, and every spot was the same. So my dad tore off a piece of red tape, and we pressed it on the highest place, for a mark. Now the ball had a top that I could see. Then I gave the ball a push. The red tape rolled forward and down, and it went right under the ball. When the ball stopped, the tape was on the floor side, and a plain blue spot was the highest place. I rolled the ball again and again, and my dad sat on the rug and caught it. Sometimes the tape stopped at the side, and sometimes it stopped near the top again. I could never guess where it would stop. Technically, the top of a ball is only the spot that is highest right now. A ball is round all over, so any spot can take a turn at being the highest one. My party hat keeps its point wherever it goes. My ball trades its top every time it rolls. I left the red tape on, so that I could watch the top go around.' },
+      { voice: 'An artist', says: 'I had a yellow rain hat, and I liked to put it on things. I put it on my bear, and I put it on the back of a chair. One day I set it on my big ball, the one that is as high as my knees. The ball sat still on the rug, and the hat sat on the ball. I stepped back to look. All at once my ball had a top! It had a place where the hat went, the way my head does. It almost looked like somebody, a round somebody with no face. I called my mom to come and see, and she said good morning to my ball. Then I bumped it with my foot. The ball rolled, and the hat slid down its side and landed on the rug. My ball was round all over again, with no top that I could find. I think a ball does not have a top of its own. I think a top is something you can give it for a little while, with a hat. When I draw a ball now, I draw only a circle. When I want it to be somebody, I draw the hat.' },
+      { voice: 'A grandparent of faith', says: 'My mother knit our mittens, and one winter evening my grandmother helped her get the yarn ready. It came in a long red loop. I held the loop on my two hands, with my arms held wide, and my grandmother wound the yarn into a ball. She began with the end of the yarn, and she wrapped it around two of her fingers. Then she slipped it off, and she wound over it, round and round, turning the ball a little each time. The ball grew until it was as big as an apple. I asked her where the top of it was. She held it up and turned it about, and she said that she could not find one. But it has a start, she told me, and the start is deep in the middle, where I put it. I could not see the start any more, with all the rest of the yarn wrapped around it. My grandmother said that she did not need to see it. She knew that it was there, since she had put it there herself. I thought about that on my way to bed. I cannot see where I started, and I do not remember it. I believe that God knows where I start, the way my grandmother knew about the yarn. A ball has no top to hold it up. It has a middle, and everything else is wound around that.' },
+      { voice: 'A skeptic', says: 'My grandpa set my cup upside down on the shelf to dry, and that made me wonder. A cup can be upside down. So can a hat, and so can I, on the couch with my feet up the back. Can a ball be upside down? I got my big ball, and I asked my grandpa to watch with me, so that we would have two sets of eyes. I set the ball on the floor, and we looked at it. It looked just right to us. I turned it over, all the way, and we looked again. It still looked right to both of us. I turned it halfway, and sideways, and every way I could think of. My grandpa said that he could not tell one way from another. Then I tried my truck. On its back, with its wheels in the air, it looked wrong at once. My truck has a top and a bottom, and it has a front. My ball has none of those, as far as I could see. I think a ball has no upside down, since it is round all over. It is the only toy I have that cannot land the wrong way. But my ball has a little spot where the air goes in. If I look for that spot, I can tell which way the ball is turned. So I am not all the way sure. Maybe a ball has an upside down only when you know where to look.' },
+    ],
+    closing: 'With a grown-up, find a big ball. Where is its top right now?',
+  },
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

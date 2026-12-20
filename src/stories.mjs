@@ -9496,6 +9496,37 @@ STORIES['reading-a-picture-graph'] = {
     '[slowly, warmly] The longest row has the most, and the shortest row has the fewest.',
   ],
 };
+// Pass OM (writer WA), adding-to-5. A dot for each ladybug: Dinah draws one red dot for each of two ladybugs on a leaf; one more
+// comes, and her paper is not right any more, so she draws one more dot and counts them all, two and one more make three; two more
+// land, and she counts five. She says the lesson's line herself, more came, so now there are more, and Mom only reads back what
+// Dinah counted. The lesson's own sums (two and one more make three; three and two more make five) are the story's. The big
+// red dots carry each count on the paper, where a painting keeps a count plain, and Mom is beside Dinah and the watering can.
+STORIES['adding-to-5'] = {
+  about: 'two ladybugs on a leaf, a girl who draws a red dot for each one, and more ladybugs that keep coming',
+  more: [{ serial: 'S4463', after: 1, alt: 'The girl kneeling on the grass with a sheet of paper, drawing with a red crayon, two big red dots on the paper' }, { serial: 'S4464', after: 2, alt: 'The girl frowning at her paper with its two red dots, three ladybugs on the big green leaf beside her now, her mom beside her' }, { serial: 'S4465', after: 4, alt: 'The girl laughing with her head up as two ladybugs fly past her, her red crayon in her hand' }, { serial: 'S4466', after: 6, alt: 'The girl holding up her paper with five big red dots in a row for her mom to see, her mom smiling at it' }],
+  title: 'A dot for each ladybug', art: 'S4462', cast: [],
+  alt: 'A small girl crouching by a big green leaf with two red ladybugs on it, pointing at them, her mom beside her with a watering can',
+  words: [
+    'Dinah and Mom were watering the garden when Dinah saw two ladybugs on a big green leaf.',
+    'She ran for paper and a red crayon, and she drew two red dots, one for each ladybug.',
+    'But when she looked up, another ladybug was walking onto the leaf. That is not right, said Dinah, frowning at her paper. One more ladybug came!',
+    'So she drew one more dot, and then she counted them all. One, two, three, said Dinah. Two and one more make three!',
+    'Whirr! Two more ladybugs landed on the leaf. Dinah laughed out loud and drew two more dots.',
+    'She touched each dot as she counted. One, two, three, four, five, said Dinah, and three and two more make five!',
+    'More came, so now there are more, she told Mom. Mom looked at the leaf, and then at the paper. Five ladybugs and five dots, said Mom. You counted them all.',
+    'When more come, count them all to find how many there are now.',
+  ],
+  audio: [
+    '[warmly] Dinah and Mom were watering the garden when Dinah saw two ladybugs on a big green leaf.',
+    '[cheerful] She ran for paper and a red crayon, and she drew two red dots, one for each ladybug.',
+    '[slowly] But when she looked up, another ladybug was walking onto the leaf. [in a high, merry voice, puzzled] That is not right, said Dinah, frowning at her paper. [in a high, merry voice, surprised] One more ladybug came!',
+    '[pause] [calmly] So she drew one more dot, and then she counted them all. [in a high, merry voice, thoughtful] One, two, three, said Dinah. [in a high, merry voice, proudly] Two and one more make three!',
+    '[surprised] Whirr! [playful] Two more ladybugs landed on the leaf. Dinah laughed out loud and drew two more dots.',
+    '[calmly] She touched each dot as she counted. [in a high, merry voice, delighted] One, two, three, four, five, said Dinah, and three and two more make five!',
+    '[in a high, merry voice, proudly] More came, so now there are more, she told Mom. [calmly] Mom looked at the leaf, and then at the paper. [in a soft, smiling voice, warmly] Five ladybugs and five dots, said Mom. You counted them all.',
+    '[slowly, warmly] When more come, count them all to find how many there are now.',
+  ],
+};
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

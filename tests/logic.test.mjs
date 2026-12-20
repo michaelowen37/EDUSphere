@@ -29127,7 +29127,7 @@ const OM6T_OF = { 'It gives us light, and it keeps us warm.': 'sun', 'The sun\'s
   'The wind moves them, and they change shape as they go.': 'cloud', 'They are still up there.': 'stars', 'They are far, far away, so they look like tiny dots of light.': 'stars',
   'In the day, the sun\'s bright light hides them.': 'stars', 'At night, when the sky is dark, we see them.': 'stars' };
 // Sentences that claim nothing: who looks up, a turn, the safety rule, a listen.
-const OM6T_GENERAL = [/^Uma looks up at the sky with her grandpa\.$/, /^Idris looks up at the sky with his mom\.$/, /^Listen\.$/, /^Now you try, with your grown-up\.$/, /^Look up at the sky with a grown-up(?:, in the day and at night)?\.$/,
+const OM6T_GENERAL = [/^Uma looks up at the sky with her grandpa\.$/, /^Idris looks up at the sky with his mom\.$/, /^Uma and her grandpa lie on a blanket and look up at the bright sky\.$/, /^Idris and his mom look up at the night sky\.$/, /^Listen\.$/, /^Now you try, with your grown-up\.$/, /^Look up at the sky with a grown-up(?:, in the day and at night)?\.$/,
   /^Never look right at the sun, not even with sunglasses on, because it can hurt your eyes\.$/, /^Go outside and look up at the sky, but never right at the sun[.!]$/, /^Look up at the sky in the day and at night, but never right at the sun[.!]$/];
 // What a thing is called, and the thing it names (a moon's shape where the name says one).
 const OM6T_NAMES = { 'the sun': { is: 'sun' }, 'the moon': { is: 'moon' }, 'the cloud': { is: 'cloud' }, 'a cloud': { is: 'cloud' }, 'the stars': { is: 'stars' }, 'the round moon': { is: 'moon', shape: 'full' }, 'the half moon': { is: 'moon', shape: 'half' }, 'the thin curve': { is: 'moon', shape: 'thin' } };
@@ -29168,6 +29168,12 @@ const om6tClause = (c0, ctx) => { const c = String(c0).trim().replace(/[.!]$/, '
   if ((m = /^it is (not )?the (night|day)(?:time)? sky$/.exec(c))) { const k = om6tPicSky(ctx); return k ? (k.dark === (m[2] === 'night')) === !m[1] : false; }
   if ((m = /^the sky is (dark|bright)(, and the sun shines)?(?:, so it is the (night|day)(?:time)? sky)?$/i.exec(c))) { const k = om6tPicSky(ctx); return !!k && k.dark === (m[1] === 'dark') && (!m[2] || k.sun) && (!m[3] || (m[3] === 'night') === k.dark); }
   if ((m = /^we (do not )?see (the sun shining|the other stars) then$/.exec(c))) { const t = /at night\?$/.test(ctx.asked || '') ? 'night' : /in the day\?$/.test(ctx.asked || '') ? 'day' : null; if (!t) return false; const seen = m[2] === 'the sun shining' ? t === 'day' : t === 'night'; return seen === !m[1]; }
+  // What a child in a first line sees or points at (pass OM's fix round, B-M1: Uma points at a big white cloud; they see the moon, a
+  // thin curve, and many stars), each thing measured on the line's own picture: a thing drawn alone, or in a sky (dark for the night).
+  if ((m = /^(?:uma|idris|they) (?:points? at|sees?) (.+)$/i.exec(c))) { const items = m[1].split(/, and |, (?!a thin)| and /).map((x) => x.trim()); const d = om6tPicThing(ctx); const k = om6tPicSky(ctx);
+    const one = (x) => { let w; if ((w = /^(?:the moon|the moon, a thin curve|a thin curve)$/.exec(x))) { const thin = /thin curve/.test(x); return d ? d.is === 'moon' && (!thin || d.shape === 'thin') : !!k && k.moon && (!thin || k.shape === 'thin'); }
+      if (/^(?:a (?:big )?(?:white )?cloud|the clouds?)$/.test(x)) return d ? d.is === 'cloud' : !!k && k.cloud; if (/^(?:many |the )?stars$/.test(x)) return d ? d.is === 'stars' : !!k && k.stars; if (/^the sun$/.test(x)) return d ? d.is === 'sun' : !!k && k.sun; return false; };
+    return items.length > 0 && items.every(one) && (!k || !/^they see/i.test(c) || !/stars/.test(m[1]) || k.dark); }
   if ((m = /^the (sun|moon) is (not )?a star$/.exec(c))) return (m[1] === 'sun') === !m[2];
   if ((m = /^the (sun|moon) is (not )?(?:a big ball of rock|made of rock)$/.exec(c))) return (m[1] === 'moon') === !m[2];
   // It is (not) a big ball of rock, said of the one the question asks about (Is the moon a big ball of rock?).

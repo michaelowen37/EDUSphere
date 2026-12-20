@@ -6851,8 +6851,9 @@ function PREK3_MODULES() { return [
       keyIdea: 'A shadow is the dark shape behind a thing that blocks the light. It has the thing\'s shape, and with no light, there is no shadow.',
       example: { kind: 'shade', show: 'wall.cat.mid.on', caption: 'The flashlight is on, and the cat blocks its light, so the cat\'s shadow is on the wall.' },
       // P258 paints Rania setting her toy cat on the rug in the flashlight's light, the cat's shadow on the wall and her teacher right beside
-      // her, on the first line, which names her (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of her four toys shows.
-      pictures: [{ serial: 'P258', alt: 'A small girl with black hair pinned back with two star barrettes and warm brown skin in a mint-green cardigan, kneeling on a classroom rug and setting her toy cat down in front of a flashlight that lies on the rug and shines at a plain cream wall, where the dark shadow of the cat shows, pointy ears and a long tail, her teacher kneeling right beside her, a woman with dark brown hair in a short bob and olive skin in a mustard-yellow cardigan, both smiling', step: 0 }],
+      // her, her toy duck, bunny and teddy bear on the rug beside her, out of the light, on the first line, which names her and all four toys
+      // (docs/ART-REQUESTS.md; the duck, the bunny and the teddy bear added in pass OM's fix round, the cold pre-read's B-M1). Until it is painted, the line's drawing of her four toys shows.
+      pictures: [{ serial: 'P258', alt: 'A small girl with black hair pinned back with two star barrettes and warm brown skin in a mint-green cardigan, kneeling on a classroom rug and setting her toy cat down in front of a flashlight that lies on the rug and shines at a plain cream wall, where the dark shadow of the cat shows, pointy ears and a long tail, her toy duck, toy bunny and teddy bear sitting on the rug beside her, out of the light, her teacher kneeling right beside her, a woman with dark brown hair in a short bob and olive skin in a mustard-yellow cardigan, both smiling', step: 0 }],
       script: [
         { say: 'Rania plays with light and shadows with her teacher. She has a flashlight and her toys, a cat, a duck, a bunny and a teddy bear!', show: { kind: 'shade', show: 'toys.flashlight.cat.duck.bunny.bear' } },
         { say: 'A flashlight makes light. Rania lays the flashlight on the floor, and it shines on the wall. Never shine a flashlight in anyone\'s eyes.', show: { kind: 'shade', show: 'wall.none.on' } },
@@ -6918,10 +6919,13 @@ function PREK3_MODULES() { return [
       keyIdea: 'In the day, we see the sun and often clouds. At night, we see the stars and often the moon.',
       example: { kind: 'sky', show: 'night-full', caption: 'At night, the sky is dark, and we see the stars and the moon.' },
       // P260 paints Uma lying on a blanket on the grass with her grandpa, pointing up at a big cloud in a bright sky, the sun out of the
-      // picture, on the first line, which names her (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the four things shows.
+      // picture, on the first line, which names her and says what the painting shows (docs/ART-REQUESTS.md); the sun, the moon, the clouds
+      // and the stars are named over their row on the second line (pass OM, fix engineer FC, the cold pre-read's B-M1: the painting, shown in
+      // place of the line's drawing, held one cloud under words that named all four). Until it is painted, the line's drawing of a cloud shows.
       pictures: [{ serial: 'P260', alt: 'A small girl with black hair in bantu knots and deep brown skin in a lemon-yellow jacket, lying on her back on a picnic blanket on the grass and pointing up at a big white cloud in a bright blue sky, her grandpa lying right beside her, a man with a bald head and a neat white beard and light olive skin in a brick-red sweater, both smiling', step: 0 }],
       script: [
-        { say: 'Uma looks up at the sky with her grandpa. Up in the sky, we can see the sun, the moon, the clouds and the stars!', show: { kind: 'sky', show: 'row.sun.moon-full.cloud.stars' } },
+        { say: 'Uma and her grandpa lie on a blanket and look up at the bright sky. Uma points at a big white cloud!', show: { kind: 'sky', show: 'cloud' } },
+        { say: 'Up in the sky, we can see the sun, the moon, the clouds and the stars!', show: { kind: 'sky', show: 'row.sun.moon-full.cloud.stars' } },
         { say: 'This is the sun. The sun shines in the day. It gives us light, and it keeps us warm.', show: { kind: 'sky', show: 'sun' } },
         { say: 'Never look right at the sun, not even with sunglasses on, because it can hurt your eyes.', show: { kind: 'sky', show: 'sun' } },
         { say: 'This is a cloud. Clouds float high in the sky. The wind moves them, and they change shape as they go.', show: { kind: 'sky', show: 'cloud' } },
@@ -11221,10 +11225,13 @@ function PREK_MODULES() { return [
       keyIdea: 'The sun is the star closest to us, and it gives us daylight. Clouds are made of tiny drops of water, and the moon looks different from night to night but is always the same moon.',
       example: { kind: 'sky', show: 'row.moon-full.moon-half.moon-thin', caption: 'Round, half a circle and a thin curve: the same moon on different nights.' },
       // P261 paints Idris in his backyard at night with his mom, pointing up at a thin curve of the moon among the stars, on the first line,
-      // which names him (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the four things shows.
+      // which names him and says what the painting shows (docs/ART-REQUESTS.md); the sun, the moon, the clouds and the stars are named over
+      // their row on the second line (pass OM, fix engineer FC, the cold pre-read's B-M1: the night painting, shown in place of the line's
+      // drawing, stood under "the sun ... up in the sky"). Until it is painted, the line's drawing of the night sky shows.
       pictures: [{ serial: 'P261', alt: 'A small boy with black hair in a rounded high-top and dark brown skin in a cozy forest-green jacket, standing in his backyard at night and pointing up at a thin curve of the moon in a dark sky full of stars, his mom standing right beside him with her arm around him, a woman with dark brown hair in a short pixie cut and medium tan skin in a plum coat, both smiling', step: 0 }],
       script: [
-        { say: 'Idris looks up at the sky with his mom. The sun, the moon, the clouds and the stars are all up in the sky!', show: { kind: 'sky', show: 'row.sun.moon-half.cloud.stars' } },
+        { say: 'Idris and his mom look up at the night sky. They see the moon, a thin curve, and many stars!', show: { kind: 'sky', show: 'night-thin' } },
+        { say: 'The sun, the moon, the clouds and the stars are all up in the sky!', show: { kind: 'sky', show: 'row.sun.moon-half.cloud.stars' } },
         { say: 'This is the sun. The sun is a star, the star closest to us. It looks so big and bright because it is so close.', show: { kind: 'sky', show: 'sun' } },
         { say: 'The sun gives us daylight, and it keeps us warm. Never look right at the sun, not even with sunglasses on, because it can hurt your eyes.', show: { kind: 'sky', show: 'sun' } },
         { say: 'These are other stars. They are far, far away, so they look like tiny dots of light.', show: { kind: 'sky', show: 'stars' } },

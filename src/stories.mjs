@@ -9366,6 +9366,42 @@ STORIES['which-is-heavier'] = {
 // the elephant comes up in one hand and the rock takes both hands, held tight, which is what a rock the size of a fist does to a
 // four-year-old's arms. Every picture row keeps the elephant as tall as the boy's knee, since the rock outweighs only a toy that small.
 // End of pass OK (writer W).
+// Pass OM (writer WA), now-next-later. The short stories of the six pre-K math lessons pass OM built: Now, next and later and Our
+// class graph at pre-K 3, and Morning and afternoon, Reading a picture graph, Adding to and Taking away at pre-K 4. In plain terms:
+// each story carries its lesson's idea at its turn, the child finds it and says it, and a grown-up says only what the lesson says.
+// Each child is a one-off of their story alone (Carmen, Felipe, Dalton, Enid, Dinah and Ibrahim, names no early-years story or
+// lesson uses), and no core cast appears. No story says left or right, and no picture shows a count before its child has counted.
+// Spoon, hat, cup: Carmen cannot wait for Grandma, who comes later, so she sets three things in a row on the breakfast table, her
+// spoon for breakfast now, her sun hat for the park next and Grandma's blue cup for later, and says which is which herself; each
+// thing leaves the table as its part of the day is done, and the cup goes to Grandma. It is not Is it bedtime yet? (Listen and
+// point), where a boy asks one question all day and his sister answers: Carmen asks once and works the order out on the table.
+// Safety: the park is in the words only, with Dad; the window is shut and at the floor of a kitchen; the cup is empty.
+STORIES['now-next-later'] = {
+  about: 'a grandma who is coming later, a girl who cannot wait, and a spoon, a sun hat and a blue cup set in a row',
+  more: [{ serial: 'S4443', after: 2, alt: 'The girl standing at the kitchen window, looking out with both hands on the sill, her dad at the breakfast table behind her' }, { serial: 'S4444', after: 3, alt: 'The girl setting a blue cup at the end of a row on the table, a spoon first, then a yellow sun hat, then the blue cup, her dad watching' }, { serial: 'S4445', after: 5, alt: 'The girl at the table after lunch, pointing at the blue cup, the only thing left of her row, her sun hat on its hook by the door behind her, her dad beside her' }, { serial: 'S4446', after: 6, alt: 'The girl hugging her grandma at the open front door, her dad holding the door and smiling' }],
+  title: 'Spoon, hat, cup', art: 'S4442', cast: [],
+  alt: 'A small girl at the breakfast table with her spoon in her hand, turning to ask her dad a question, her dad sitting beside her',
+  words: [
+    'Grandma was coming today, and Carmen could not wait. At breakfast she asked Dad, Is Grandma here now?',
+    'Not yet, said Dad. Now we eat breakfast. Next we go to the park, and Grandma comes later, after lunch.',
+    'Carmen ate one bite and ran to the window. No Grandma! Later felt very far away.',
+    'So Carmen made a row on the table to help her think. Her spoon went first, for breakfast. Beside it went her sun hat, for the park, and last came Grandma\'s blue cup.',
+    'Carmen touched each one. Breakfast is now, the park is next, and Grandma is later, she told Dad. So Grandma is not next, said Carmen, and she ate her breakfast.',
+    'After breakfast, the spoon went into the sink. After the park with Dad, the sun hat went on its hook. Then came lunch, and only the blue cup was left.',
+    'Ding-dong! Carmen ran to the door with Dad, and there stood Grandma. You are here now, said Carmen, and she hugged her tight. Then she brought Grandma her blue cup.',
+    'Now is what we do right now, next comes right after, and later is some time from now.',
+  ],
+  audio: [
+    '[warmly] Grandma was coming today, and Carmen could not wait. [calmly] At breakfast she asked Dad, [in a small, bright voice, eager] Is Grandma here now?',
+    '[in a deep, kind voice, gently] Not yet, said Dad. Now we eat breakfast. Next we go to the park, and Grandma comes later, after lunch.',
+    '[playful] Carmen ate one bite and ran to the window. [disappointed] No Grandma! [slowly] Later felt very far away.',
+    '[pause] [thoughtful] So Carmen made a row on the table to help her think. [calmly] Her spoon went first, for breakfast. Beside it went her sun hat, for the park, and last came Grandma\'s blue cup.',
+    '[calmly] Carmen touched each one. [in a small, bright voice, thoughtful] Breakfast is now, the park is next, and Grandma is later, she told Dad. [in a small, bright voice, proudly] So Grandma is not next, said Carmen, [calmly] and she ate her breakfast.',
+    '[cheerful] After breakfast, the spoon went into the sink. After the park with Dad, the sun hat went on its hook. [slowly] Then came lunch, and only the blue cup was left.',
+    '[surprised] Ding-dong! [cheerful] Carmen ran to the door with Dad, and there stood Grandma. [in a small, bright voice, delighted] You are here now, said Carmen, [warmly] and she hugged her tight. Then she brought Grandma her blue cup.',
+    '[slowly, warmly] Now is what we do right now, next comes right after, and later is some time from now.',
+  ],
+};
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

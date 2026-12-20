@@ -3384,10 +3384,12 @@ const om5uiPieces = (sc, e) => sc.pieces.map((p, i) => {
   if (OM5UI_FILL[p.what]) return <path key={i} data-om5={p.what} d={om5uiPath(p.pts)} fill={OM5UI_FILL[p.what]} />;
   if (p.what === 'glow') return <ellipse key={i} data-om5="glow" cx={p.cx} cy={p.cy} rx={p.rx} ry={p.ry} fill="#FFF3B0" opacity="0.8" />;
   if (p.what === 'beam') return <path key={i} data-om5="beam" d={om5uiPath(p.pts)} fill="#FFF6C8" opacity="0.5" />;
+  // The dark of a room with the flashlight off (om5Scene's dark piece): one deep blue-gray over the wall, the floor and the room.
+  if (p.what === 'dark') return <path key={i} data-om5="dark" d={om5uiPath(p.pts)} fill="#1C2233" opacity="0.58" />;
   // The shadow: every outline part filled at once inside one group, so where two parts meet it is no darker.
   if (p.what === 'shadow') return <g key={i} data-om5="shadow" opacity="0.62">{p.polys.map((poly, j) => <path key={j} d={om5uiPath(poly)} fill="#2F2F33" />)}</g>;
   if (p.what === 'thing') { const look = OM5UI_COLORS[p.t] || {}; const w = p.t === 'tree' ? 1.1 : 0.9;
-    return <g key={i} data-om5="thing" data-om5-thing={p.t}>{p.parts.map((part, j) => <path key={j} d={om5uiPath(part.pts)} fill={look[part.role] || e} stroke={look[part.role] && part.role !== 'inner' && part.role !== 'wing' && part.role !== 'muzzle' ? e : 'none'} strokeWidth={w} strokeLinejoin="round" />)}</g>; }
+    return <g key={i} data-om5="thing" data-om5-thing={p.t} opacity={p.dim ? 0.85 : undefined}>{p.parts.map((part, j) => <path key={j} d={om5uiPath(part.pts)} fill={look[part.role] || e} stroke={look[part.role] && part.role !== 'inner' && part.role !== 'wing' && part.role !== 'muzzle' ? e : 'none'} strokeWidth={w} strokeLinejoin="round" />)}</g>; }
   // The flashlight lies on the floor, its lens toward the wall and its body toward the one who looks, its switch on top. In a row of toys
   // (since pass OM, the fix engineer) it lies on its side, lens to the left and switch on top (turn 0), drawn larger (size), its outlines
   // kept one unit wide.

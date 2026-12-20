@@ -29095,6 +29095,24 @@ const om5tLesson = async (cfg) => {
     bounds: { first: 0.17, yes: 0.17, big: 0.18, away: 0.28 } });
   ok(`Where shadows fall holds its rules (pass OM, engineer E5): ${r.BANKS.length} banks, ${r.all.length} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice / the question alone, of the bound) ${r.info.habits.join(', ')}; a yes or no's words most told ${r.info.words.join(', ')}; every answer derived again and ${r.info.nears} near misses give none; every way asked modeled on a lesson line; the toys as this test's table and every drawing measured; no food, nothing small, no road, no fire, never in anyone's eyes, never looking at the sun, a grown-up in the turn; Seth, P259 and D378; VI.B.3 and P-SCI 1 in part; its place; a triple dose's echo ${r.info.echo} percent; ${r.info.truths} claims judged true, ${r.info.truthPlants.length} false ones planted and caught; ${r.info.children}`, r.ok, r.detail);
 })(); }
+// Shadow play's flashlight-off scenes are drawn dark (pass OM, fix engineer FC, the cold pre-read's B-M3). In plain terms: every scene the
+// lesson and its banks show or offer whose facts say the flashlight is off (a room with it off, and the empty wall) carries om5Scene's dark
+// piece, and no scene with a light on does; the toy in a dark room is marked dim and keeps its parts; and ui.jsx draws the dark piece. Its
+// plants: an off scene with its dark piece taken out, and a lit scene given one, are each caught, and ui.jsx without the dark drawing.
+{ await (async () => {
+  const mod = L.getModule('shadow-play'); const toks = new Set(); const add = (v) => { if (!v) return; if (v.kind === 'pair') { add(v.a); add(v.b); return; } if (v.kind === 'shade' && typeof v.show === 'string') toks.add(v.show); };
+  for (const l of mod.lesson.script) add(l.show); add(mod.lesson.example);
+  for (const g of new Set(mod.generators)) for (let i = 1; i <= 600; i += 1) { const q = L.generateQuestion(g, i); add(q.visual); for (const c of q.choices) { const t = L.om5Of(c); if (t) toks.add(t); } }
+  const fault = (tok, sc) => { const f = L.om5Facts(tok); if (!f || !sc || f.light !== 'flashlight') return null; const dark = sc.pieces.some((p) => p.what === 'dark'); const thing = sc.pieces.find((p) => p.what === 'thing');
+    if (!f.on && !dark) return `${tok} off but not dark`; if (f.on && dark) return `${tok} lit but dark`; if (!f.on && thing && (!thing.dim || !thing.parts.length)) return `${tok} toy not dim`; return null; };
+  const read = [...toks].filter((t) => (L.om5Facts(t) || {}).light === 'flashlight'); const bad = read.map((t) => fault(t, L.om5Scene(t))).filter(Boolean);
+  const offs = read.filter((t) => !L.om5Facts(t).on); const ons = read.filter((t) => L.om5Facts(t).on);
+  const UI = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const drawsDark = (src) => /if \(p\.what === 'dark'\) return <path key=\{i\} data-om5="dark"/.test(src);
+  const plants = offs.length > 0 && ons.length > 0 && !!fault(offs[0], { ...L.om5Scene(offs[0]), pieces: L.om5Scene(offs[0]).pieces.filter((p) => p.what !== 'dark') })
+    && !!fault(ons[0], { ...L.om5Scene(ons[0]), pieces: [...L.om5Scene(ons[0]).pieces, { what: 'dark', pts: [] }] }) && !drawsDark(UI.replace("p.what === 'dark'", "p.what === 'dusk'"));
+  ok(`Shadow play's flashlight-off scenes are drawn dark (pass OM's fix round, B-M3): ${read.length} flashlight scenes read, ${offs.length} off (the empty wall and every room with the flashlight off) each with its dark piece and its toy dim, ${ons.length} lit with none; ui.jsx draws it; an off scene undarkened, a lit one darkened and the drawing renamed, planted, caught`,
+    bad.length === 0 && offs.length >= 2 && drawsDark(UI) && plants, JSON.stringify({ bad: bad.slice(0, 5), plants }));
+})(); }
 // Look up at the sky and Sun, moon, clouds and stars hold their rules (pass OM, engineer E6; om6tLesson's two blocks below, in
 // om5tLesson's form, one block a lesson). The judge, shared by both: every sentence of a question, a reason, a lesson line, a paragraph,
 // the key idea and the caption is read by this test's own patterns and tables (the OM6T readings above, the rules below and what each

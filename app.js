@@ -22948,7 +22948,7 @@ function PREK3_MODULES() {
                     'Try it with a grown-up. Ask which animal they like best, and tell which row their picture goes in.'],
                 keyIdea: 'One picture for each friend, in its row. The longer row has more.',
                 example: { kind: 'graph', show: 'dog3.pig2', caption: 'Three friends like the dog best, and two friends like the pig best. The dog row is longer, so more friends like the dog best.' },
-                pictures: [{ serial: 'P253', alt: 'A small girl with golden hair in a topknot and medium brown skin in a teal overall dress, pressing one more dog picture into the dog row of a picture graph on a big sheet of paper on a classroom wall, the graph a row of dog pictures and a row of pig pictures, each picture the same size in its own square and both rows starting at the left side, and her teacher kneeling right beside her, a man with dark-brown hair in a short fade and medium brown skin in a forest-green cardigan, both smiling', step: 1 }],
+                pictures: [{ serial: 'P253', alt: 'A small girl with golden hair in a topknot and medium brown skin in a teal overall dress, pressing the first picture, one dog picture, into the first square of the top row of an empty picture graph on a big sheet of paper on a classroom wall, the graph two rows of empty squares, every square the same size and both rows starting at the left side, her dog picture the only picture on it, and her teacher kneeling right beside her, a man with dark-brown hair in a short fade and medium brown skin in a forest-green cardigan, both smiling', step: 1 }],
                 script: [
                     { say: 'Our class asks every friend a question. Which animal do you like best, the dog or the pig?', show: { kind: 'pair', a: { kind: 'icon', name: 'dog' }, b: { kind: 'icon', name: 'pig' } } },
                     { say: 'Each friend tells, and a grown-up keeps track in a picture graph. Hattie likes the dog best, so one dog picture goes in the dog row.', show: { kind: 'graph', show: 'dog1' } },
@@ -22957,6 +22957,7 @@ function PREK3_MODULES() {
                     { say: 'More friends tell, and the graph grows, until the dog row has three pictures and the pig row has two. Every picture is the same size, and every row starts at the same side, so we can see which row is longer.', show: { kind: 'graph', show: 'dog3.pig2' } },
                     { say: 'Here is our class graph, with a dog row and a pig row. Count the dog pictures in their row: one, two, three. Three friends like the dog best!', show: { kind: 'graph', show: 'dog3.pig2' } },
                     { say: 'How many friends like the pig best? Two! Count the pig pictures in their row: one, two. The dog row, above it, has three pictures.', show: { kind: 'graph', show: 'dog3.pig2' } },
+                    { say: 'Here is a graph with a dog row and a fish row. How many friends like the fish best? Five! Count the fish pictures in their row: one, two, three, four, five.', show: { kind: 'graph', show: 'dog2.fish5' } },
                     { say: 'Which row has more? The dog! It is longer than the pig row, with three pictures, so more friends like the dog best.', show: { kind: 'graph', show: 'dog3.pig2' } },
                     { say: 'The pig row is shorter, so fewer friends like the pig best. Is the pig row longer than the dog row? No! Is the dog row longer than the pig row? Yes!', show: { kind: 'graph', show: 'dog3.pig2' } },
                     { say: 'Here is a graph with a fish row and a pig row. Which animal do more friends like best? The fish! The fish row is longer, with four pictures, and the pig row has one. Do more friends like the pig best than the fish? No!', show: { kind: 'graph', show: 'fish4.pig1' } },
@@ -22983,7 +22984,7 @@ function PREK3_MODULES() {
                     'Try it with a grown-up near. Roll a big ball, stack two big blocks, and feel each shape with your hands.'],
                 keyIdea: 'A ball rolls every way, a block stacks, a can rolls and stacks, and a cone has a point.',
                 example: { kind: 'pair', a: { kind: 'real', show: ['ball'] }, b: { kind: 'solid', name: 'sphere' }, caption: 'A ball is shaped like a sphere, round all over.' },
-                pictures: [{ serial: 'P257', alt: 'Two small children playing on a round classroom rug with their teacher, a girl with dark auburn hair in two puffs and medium brown skin in a coral-pink sweatshirt rolling one big red ball across the rug with both hands, a boy with sandy hair in a shaggy mop and light tan skin in a moss-green t-shirt setting one big wooden block on top of another, and their teacher kneeling right beside them, a woman with light brown hair in a loose braid over one shoulder and fair skin in a navy-blue cardigan, a toy drum and a party hat on the rug nearby, all three smiling', step: 0 }],
+                pictures: [{ serial: 'P257', alt: 'Two small children playing on a round classroom rug with their teacher, a girl with dark auburn hair in two puffs and medium brown skin in a coral-pink sweatshirt rolling one big red ball across the rug with both hands, a boy with sandy hair in a shaggy mop and light tan skin in a moss-green t-shirt setting one big wooden cube block on top of another, each block a cube with every side a square, and their teacher kneeling right beside them, a woman with light brown hair in a loose braid over one shoulder and fair skin in a navy-blue cardigan, a toy drum and a party hat on the rug nearby, all three smiling', step: 0 }],
                 script: [
                     { say: 'Anouk and Osman play on the rug with their teacher. Here are a ball, a block, a drum and a party hat, shapes we hold in our hands!', show: { kind: 'real', show: ['ball', 'block', 'drum', 'hat'] } },
                     { say: 'Anouk rolls the ball across the rug. It is round all over, so it rolls every way, and it is shaped like a sphere.', show: { kind: 'pair', a: { kind: 'real', show: ['ball'] }, b: { kind: 'solid', name: 'sphere' } } },
@@ -23024,7 +23025,7 @@ function PREK3_MODULES() {
                     'Try it with a grown-up. Shine a flashlight at a wall, never in anyone\'s eyes, and make a shadow with your hand.'],
                 keyIdea: 'A shadow is the dark shape behind a thing that blocks the light. It has the thing\'s shape, and with no light, there is no shadow.',
                 example: { kind: 'shade', show: 'wall.cat.mid.on', caption: 'The flashlight is on, and the cat blocks its light, so the cat\'s shadow is on the wall.' },
-                pictures: [{ serial: 'P258', alt: 'A small girl with black hair pinned back with two star barrettes and warm brown skin in a mint-green cardigan, kneeling on a classroom rug and setting her toy cat down in front of a flashlight that lies on the rug and shines at a plain cream wall, where the dark shadow of the cat shows, pointy ears and a long tail, her teacher kneeling right beside her, a woman with dark brown hair in a short bob and olive skin in a mustard-yellow cardigan, both smiling', step: 0 }],
+                pictures: [{ serial: 'P258', alt: 'A small girl with black hair pinned back with two star barrettes and warm brown skin in a mint-green cardigan, kneeling on a classroom rug and setting her toy cat down in front of a flashlight that lies on the rug and shines at a plain cream wall, where the dark shadow of the cat shows, pointy ears and a long tail, her toy duck, toy bunny and teddy bear sitting on the rug beside her, out of the light, her teacher kneeling right beside her, a woman with dark brown hair in a short bob and olive skin in a mustard-yellow cardigan, both smiling', step: 0 }],
                 script: [
                     { say: 'Rania plays with light and shadows with her teacher. She has a flashlight and her toys, a cat, a duck, a bunny and a teddy bear!', show: { kind: 'shade', show: 'toys.flashlight.cat.duck.bunny.bear' } },
                     { say: 'A flashlight makes light. Rania lays the flashlight on the floor, and it shines on the wall. Never shine a flashlight in anyone\'s eyes.', show: { kind: 'shade', show: 'wall.none.on' } },
@@ -23067,7 +23068,8 @@ function PREK3_MODULES() {
                 example: { kind: 'sky', show: 'night-full', caption: 'At night, the sky is dark, and we see the stars and the moon.' },
                 pictures: [{ serial: 'P260', alt: 'A small girl with black hair in bantu knots and deep brown skin in a lemon-yellow jacket, lying on her back on a picnic blanket on the grass and pointing up at a big white cloud in a bright blue sky, her grandpa lying right beside her, a man with a bald head and a neat white beard and light olive skin in a brick-red sweater, both smiling', step: 0 }],
                 script: [
-                    { say: 'Uma looks up at the sky with her grandpa. Up in the sky, we can see the sun, the moon, the clouds and the stars!', show: { kind: 'sky', show: 'row.sun.moon-full.cloud.stars' } },
+                    { say: 'Uma and her grandpa lie on a blanket and look up at the bright sky. Uma points at a big white cloud!', show: { kind: 'sky', show: 'cloud' } },
+                    { say: 'Up in the sky, we can see the sun, the moon, the clouds and the stars!', show: { kind: 'sky', show: 'row.sun.moon-full.cloud.stars' } },
                     { say: 'This is the sun. The sun shines in the day. It gives us light, and it keeps us warm.', show: { kind: 'sky', show: 'sun' } },
                     { say: 'Never look right at the sun, not even with sunglasses on, because it can hurt your eyes.', show: { kind: 'sky', show: 'sun' } },
                     { say: 'This is a cloud. Clouds float high in the sky. The wind moves them, and they change shape as they go.', show: { kind: 'sky', show: 'cloud' } },
@@ -26047,14 +26049,14 @@ function PREK_MODULES() {
                     { say: 'Lunch comes in the middle of the day. Before lunch is the morning, and after lunch, all the way until supper, is the afternoon.', show: { kind: 'day', show: ['lunch'] } },
                     { say: 'In the afternoon, after lunch, Valeria has rest time, lying down quietly on her mat. Does Valeria rest in the afternoon? Yes, right after lunch!', show: { kind: 'day', show: ['rest'] } },
                     { say: 'Next, Valeria plays at the park, with her teacher right beside her, while the sun starts to go down.', show: { kind: 'day', show: ['park'] } },
-                    { say: 'Then comes supper, and last of all, bedtime, when the moon is out. Every family\'s day is a little different, and that is okay.', show: { kind: 'day', show: ['supper', 'bed'] } },
+                    { say: 'Then comes supper, and last of all, bedtime, when the moon is out. Valeria\'s day ends at bedtime. Every family\'s day is a little different, and that is okay.', show: { kind: 'day', show: ['supper', 'bed'] } },
                     { say: 'We never look right at the sun, but a picture can show where it is. In the morning, the sun is low on one side, just up over the hill. In the afternoon, the sun is on the other side of the sky, going down.', show: { kind: 'day', show: ['morning1', 'afternoon1'] } },
                     { say: 'Which picture shows the morning? The one with the sun low on one side, just up over the hill! Which picture shows the afternoon? The one with the sun on the other side of the sky, going down!', show: { kind: 'day', show: ['afternoon2', 'morning2'] } },
                     { say: 'Which one does Valeria do in the morning? Breakfast! It is in the morning, before lunch. Which one does Valeria do in the afternoon? The park! It is in the afternoon, after lunch.', show: { kind: 'day', show: ['park', 'breakfast'] } },
-                    { say: 'Which one comes in the afternoon? The park! It comes after lunch, while the sun starts to go down. And which one comes in the morning? Waking up, when the sun comes up.', show: { kind: 'day', show: ['park', 'wake'] } },
-                    { say: 'Before means it comes earlier, and after means it comes later. What does Valeria do before lunch? She plays with blocks, in the morning! And what does Valeria do after lunch? She has rest time, lying down quietly on her mat.', show: { kind: 'day', show: ['blocks', 'rest'] } },
-                    { say: 'And what does Valeria do after the park, when the sun is going down? She eats supper! Is waking up after the park? No, waking up comes before the park, not after.', show: { kind: 'day', show: ['supper', 'wake'] } },
-                    { say: 'Is breakfast before lunch? Yes! Breakfast comes before lunch, in the morning, when the sun is low. Is supper before lunch? No, supper comes after lunch, and after the park too.', show: { kind: 'day', show: ['breakfast', 'supper'] } },
+                    { say: 'In Valeria\'s day, which one comes in the afternoon? The park! It comes after lunch, while the sun starts to go down. And in Valeria\'s day, which one comes in the morning? Waking up, when the sun comes up.', show: { kind: 'day', show: ['park', 'wake'] } },
+                    { say: 'Before means it comes earlier, and after means it comes later. In Valeria\'s day, what does she do before lunch? She plays with blocks, in the morning! And in Valeria\'s day, what does she do after lunch? She has rest time, lying down quietly on her mat, right after lunch.', show: { kind: 'day', show: ['blocks', 'rest'] } },
+                    { say: 'And in Valeria\'s day, what does she do after the park, when the sun is going down? She eats supper! In Valeria\'s day, is playing with blocks after the park? No, playing with blocks comes before the park, not after.', show: { kind: 'day', show: ['supper', 'blocks'] } },
+                    { say: 'In Valeria\'s day, is breakfast before lunch? Yes! Breakfast comes before lunch, in the morning, when the sun is low. In Valeria\'s day, is supper before lunch? No, supper comes after lunch, and after the park too.', show: { kind: 'day', show: ['breakfast', 'supper'] } },
                     { say: 'Does Valeria play at the park in the morning? No! She plays at the park in the afternoon, after lunch. Does Valeria eat breakfast in the morning? Yes, she eats breakfast in the morning, before lunch, when the sun is low.', show: { kind: 'day', show: ['park', 'breakfast'] } },
                     { say: 'Now means what we are doing right now. Now Valeria has rest time, lying on her mat. What comes next? The park, which comes right after rest time, in the afternoon!', show: { kind: 'day', show: ['rest', 'park'] } },
                     { say: 'Now Valeria eats lunch. Which comes later? Bedtime! It comes later, some time from now, when the moon is out. Breakfast is done already, because it came earlier, in the morning.', show: { kind: 'day', show: ['breakfast', 'bed'] } },
@@ -26094,6 +26096,8 @@ function PREK_MODULES() {
                     { say: 'What does the graph tell us about the dog and the fish? More friends like the dog best than the fish, since the dog row is longer, with three pictures. What does the graph tell us about the fish and the pig? The same number of friends like the fish and the pig best.', show: { kind: 'graph', show: 'fish2.pig2.dog3' } },
                     { say: 'Back to Zeke\'s class graph, with its dog row, pig row and bird row. When a new friend tells, one more picture goes in the row of the animal that friend likes best.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
                     { say: 'A new friend likes the pig best. Which graph shows the new picture put in? The graph with four dog pictures, two pig pictures and three bird pictures!', show: { kind: 'pair', stack: true, a: { kind: 'graph', show: 'dog4.pig2.bird3' }, b: { kind: 'graph', show: 'dog5.pig1.bird3' } } },
+                    { say: 'Here is another class\'s graph, with a dog row, a pig row and a bird row. How many friends like the bird best? Five! Count the bird pictures in their row: one, two, three, four, five.', show: { kind: 'graph', show: 'dog2.pig1.bird5' } },
+                    { say: 'A new friend likes the bird best. One more picture goes in the bird row, and the dog row and the pig row stay the same. Now the bird row has six bird pictures: one, two, three, four, five, six!', show: { kind: 'graph', show: 'dog2.pig1.bird6' } },
                     { say: 'Now you try. Ask a grown-up and a friend which animal they like best, and tell your grown-up what you find out.', show: null },
                     { say: 'One picture for each friend. In Zeke\'s class graph, the dog row is the longest, so the most friends like the dog best. The pig row is the shortest, with the fewest, and the bird row has three.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
                 ],
@@ -26128,7 +26132,7 @@ function PREK_MODULES() {
                     { say: 'One duck swims in the pond. Three more ducks come. How many ducks are there in all? Four! In all means all of them together, one, two, three, four.', show: { kind: 'sum', show: 'duck1.in3' } },
                     { say: 'Which picture shows two ducks and one more duck? The picture of two ducks and one more coming! In the other picture, one duck swims in the pond, and two more come.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck2.in1' }, b: { kind: 'sum', show: 'duck1.in2' } } },
                     { say: 'Which story does this picture tell? Two birds sit on the branch, and two more birds come! Two and two more make four.', show: { kind: 'sum', show: 'bird2.in2' } },
-                    { say: 'Listen. One duck swims in the pond, and three more ducks come. Which picture shows the ducks now? The picture of four ducks! The picture of three ducks only shows the ducks that came.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck4' }, b: { kind: 'sum', show: 'duck3' } } },
+                    { say: 'Listen. One duck swims in the pond, and three more ducks come. Which picture shows the ducks now? The picture of four ducks! The picture of three ducks has as many ducks as came, not all the ducks there now.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck4' }, b: { kind: 'sum', show: 'duck3' } } },
                     { say: 'Three ducks swim in the pond, and one more duck comes along. Are there four ducks now? Yes! Is three and one more five? No, three and one more make four, not five.', show: { kind: 'sum', show: 'duck3.in1' } },
                     { say: 'Now you try. With a grown-up, put two big blocks on the table, and then one more. Count them all to find how many there are now!', show: null },
                     { say: 'When more birds come to the branch, count them all to find how many there are now. Adding to makes more.', show: { kind: 'sum', show: 'bird3.in2' } },
@@ -26194,9 +26198,9 @@ function PREK_MODULES() {
                     { say: 'Seth plays with light and shadows with his dad. Here are a lamp, his teddy bear and the teddy bear\'s shadow on the floor!', show: { kind: 'shade', show: 'lamp.bear.left.on' } },
                     { say: 'A shadow is the dark shape behind a thing that blocks the light. The teddy bear blocks the lamp\'s light. A lamp, a flashlight and the sun all make light.', show: { kind: 'shade', show: 'lamp.bear.left.on' } },
                     { say: 'The lamp is on this side of the teddy bear, so its shadow falls on the other side. A shadow falls on the side away from the light.', show: { kind: 'shade', show: 'lamp.bear.left.on' } },
-                    { say: 'Seth moves the lamp to the other side of the teddy bear. Now the shadow falls on the other side too, away from the lamp!', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'lamp.bear.left.on', size: 170 }, b: { kind: 'shade', show: 'lamp.bear.right.on', size: 170 } } },
+                    { say: 'Seth and his dad move the lamp to the other side of the teddy bear. Now the shadow falls on the other side too, away from the lamp!', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'lamp.bear.left.on', size: 170 }, b: { kind: 'shade', show: 'lamp.bear.right.on', size: 170 } } },
                     { say: 'The lamp is off, beside the toy duck. Click! Seth turns the lamp on. Which picture shows the duck\'s shadow? The shadow on the side away from the lamp!', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'lamp.duck.right.off', size: 170 }, b: { kind: 'shade', show: 'cast.duck.left.lamp', size: 170 } } },
-                    { say: 'Here are the lamp, the toy cat and its shadow. Seth moves the lamp to the other side. Which picture shows the shadow now? The shadow on the other side, away from the lamp.', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'lamp.cat.left.on', size: 170 }, b: { kind: 'shade', show: 'cast.cat.left.lamp', size: 170 } } },
+                    { say: 'Here are the lamp, the toy cat and its shadow. Seth and his dad move the lamp to the other side. Which picture shows the shadow now? The shadow on the other side, away from the lamp.', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'lamp.cat.left.on', size: 170 }, b: { kind: 'shade', show: 'cast.cat.left.lamp', size: 170 } } },
                     { say: 'Seth leaves the lamp where it is, beside the cat. Which picture shows the shadow now? The shadow on the same side, since the lamp did not move.', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'lamp.cat.left.on', size: 170 }, b: { kind: 'shade', show: 'cast.cat.right.lamp', size: 170 } } },
                     { say: 'Now Seth lays a flashlight on the floor and shines it at the wall. Never shine a flashlight in anyone\'s eyes. The bunny\'s shadow is on the wall.', show: { kind: 'shade', show: 'wall.bunny.mid.on' } },
                     { say: 'Seth moves the bunny close to the flashlight. Look! Its shadow on the wall gets bigger, much bigger than before!', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'wall.bunny.mid.on', size: 170 }, b: { kind: 'shade', show: 'wall.bunny.near.on', size: 170 } } },
@@ -26208,7 +26212,7 @@ function PREK_MODULES() {
                     { say: 'In the middle of the day, the sun is high in the sky. Shadows are short, like the tree\'s shadow now.', show: { kind: 'shade', show: 'sun.tree.high.left' } },
                     { say: 'The sun is low in the sky. Which picture shows the teddy bear\'s shadow? The long shadow, because when the sun is low, shadows are long!', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'sky.low.right', size: 170 }, b: { kind: 'shade', show: 'cast.bear.left.low', size: 170 } } },
                     { say: 'Seth moves the cat close to the flashlight. Does its shadow on the wall get bigger? Yes! Does its shadow on the wall get smaller? No, it gets bigger.', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'wall.cat.mid.on', size: 170 }, b: { kind: 'shade', show: 'wall.cat.near.on', size: 170 } } },
-                    { say: 'Seth moves the lamp to the other side, around the duck. Does the shadow change sides? Yes! Does the shadow stay put? No, it moves to the other side.', show: { kind: 'shade', show: 'lamp.duck.right.on' } },
+                    { say: 'Seth and his dad move the lamp to the other side, around the duck. Does the shadow change sides? Yes! Does the shadow stay put? No, it moves to the other side.', show: { kind: 'shade', show: 'lamp.duck.right.on' } },
                     { say: 'The sun is high in the sky, in the middle of the day. Is the tree\'s shadow short? Yes! Is the tree\'s shadow long? No, it is short, because the sun is high.', show: { kind: 'shade', show: 'sun.tree.high.right' } },
                     { say: 'Now you try, with your grown-up. Shine a flashlight at a toy, never in anyone\'s eyes, then move the light and watch where the shadow falls!', show: null },
                     { say: 'A shadow falls on the side away from the light, like the teddy bear\'s shadow, away from the lamp. Close to the flashlight, a shadow on the wall gets bigger, and a low sun makes long shadows.', show: { kind: 'shade', show: 'lamp.bear.right.on' } },
@@ -26234,7 +26238,8 @@ function PREK_MODULES() {
                 example: { kind: 'sky', show: 'row.moon-full.moon-half.moon-thin', caption: 'Round, half a circle and a thin curve: the same moon on different nights.' },
                 pictures: [{ serial: 'P261', alt: 'A small boy with black hair in a rounded high-top and dark brown skin in a cozy forest-green jacket, standing in his backyard at night and pointing up at a thin curve of the moon in a dark sky full of stars, his mom standing right beside him with her arm around him, a woman with dark brown hair in a short pixie cut and medium tan skin in a plum coat, both smiling', step: 0 }],
                 script: [
-                    { say: 'Idris looks up at the sky with his mom. The sun, the moon, the clouds and the stars are all up in the sky!', show: { kind: 'sky', show: 'row.sun.moon-half.cloud.stars' } },
+                    { say: 'Idris and his mom look up at the night sky. They see the moon, a thin curve, and many stars!', show: { kind: 'sky', show: 'night-thin' } },
+                    { say: 'The sun, the moon, the clouds and the stars are all up in the sky!', show: { kind: 'sky', show: 'row.sun.moon-half.cloud.stars' } },
                     { say: 'This is the sun. The sun is a star, the star closest to us. It looks so big and bright because it is so close.', show: { kind: 'sky', show: 'sun' } },
                     { say: 'The sun gives us daylight, and it keeps us warm. Never look right at the sun, not even with sunglasses on, because it can hurt your eyes.', show: { kind: 'sky', show: 'sun' } },
                     { say: 'These are other stars. They are far, far away, so they look like tiny dots of light.', show: { kind: 'sky', show: 'stars' } },
@@ -56369,7 +56374,7 @@ function om1When3(rng) {
     const T = om1Name(t);
     const answer = om1Cap(want);
     const explain = want === 'now' ? `Now. Gustavo ${om1Does(now)} now.` : want === 'next' ? `Next. ${om1Cap(T)} comes right after ${om1Name(now)}.` : `Later. ${om1Cap(T)} comes some time from now.`;
-    const why = { Now: `would mean ${T} is happening now, but now Gustavo ${om1Does(now)}.`, Next: `would mean right after ${om1Name(now)}, and that is ${om1Name(nx)}.`, Later: `would mean some time from now, not right after ${om1Name(now)}.` };
+    const why = { Now: `would mean ${T} is happening now, but now Gustavo ${om1Does(now)}.`, Next: `would mean right after ${om1Name(now)}, and that is ${om1Name(nx)}.`, Later: want === 'now' ? `would mean some time from now, but now Gustavo ${om1Does(now)}.` : `would mean some time from now, not right after ${om1Name(now)}.` };
     return { type: 'choice', story: `Now Gustavo ${om1Does(now)}.`, prompt: `Is ${T} now, next or later?`, choices: ['Now', 'Next', 'Later'], answer, aboutWords: om1KindKey('when', now),
         explain, visual: { kind: 'day', show: [now] }, explainVisual: null,
         whyNot: Object.fromEntries(['Now', 'Next', 'Later'].filter((w) => w !== answer).map((w) => [w, { name: w, why: why[w] }])), alsoRight: [] };
@@ -56467,7 +56472,7 @@ function om1Part4(rng) {
     const ans = part === 'morning' ? m : a;
     const other = ans === m ? a : m;
     const op = part === 'morning' ? 'afternoon' : 'morning';
-    const ask = pick(rng, [`Which one does Valeria do in the ${part}?`, `Which one comes in the ${part}?`]);
+    const ask = pick(rng, [`Which one does Valeria do in the ${part}?`, `In Valeria's day, which one comes in the ${part}?`]);
     return { type: 'choice', story: null, prompt: ask, choices: shuffle(rng, [`day:${m}`, `day:${a}`]), answer: `day:${ans}`, aboutWords: om1KindKey('part', m, a),
         explain: `${om1Cap(om1Name(ans))}. It is in the ${part}, ${OM1_EDGE[part]} lunch.`, visual: null, explainVisual: null,
         whyNot: { [`day:${other}`]: { name: om1Cap(om1Name(other)), why: `is in the ${op}, ${OM1_EDGE[op]} lunch.` } }, alsoRight: [] };
@@ -56484,18 +56489,32 @@ function om1Sky4(rng) {
         explain: `The ${part}. It has ${OM1_SUN[part]}.`, visual: null, explainVisual: null,
         whyNot: { [`day:${other}`]: { name: `The ${op}`, why: `has ${OM1_SUN[op]}.` } }, alsoRight: [] };
 }
+const OM1_NIGHT = ['supper', 'bed'];
+const OM1_START = ['wake', 'breakfast'];
+const om1Wraps = (...ts) => ts.some((t) => OM1_NIGHT.includes(t)) && ts.some((t) => OM1_START.includes(t));
 function om1Before4(rng) {
     const day = OM1_DAY4;
-    const inPart = rng() < 1 / 3;
-    const i = inPart ? 1 : 1 + Math.floor(rng() * (day.length - 2));
-    const pivot = day[i];
-    const rel = pick(rng, ['before', 'after']);
-    const op = rel === 'before' ? 'after' : 'before';
-    const side = (r) => (r === 'before' ? day.slice(0, i) : day.slice(i + 1)).filter((t) => !inPart || OM1_MOMENTS[t].part === 'morning');
-    const ans = pick(rng, side(rel));
-    const other = pick(rng, side(op));
+    let inPart;
+    let i;
+    let pivot;
+    let rel;
+    let op;
+    let ans;
+    let other;
+    for (let k = 0; k < 100; k += 1) {
+        inPart = rng() < 1 / 3;
+        i = inPart ? 1 : 1 + Math.floor(rng() * (day.length - 2));
+        pivot = day[i];
+        rel = pick(rng, ['before', 'after']);
+        op = rel === 'before' ? 'after' : 'before';
+        const side = (r) => (r === 'before' ? day.slice(0, i) : day.slice(i + 1)).filter((t) => !inPart || OM1_MOMENTS[t].part === 'morning');
+        ans = pick(rng, side(rel));
+        other = pick(rng, side(op));
+        if (!om1Wraps(pivot, ans, other))
+            break;
+    }
     const P = om1Name(pivot);
-    return { type: 'choice', story: null, prompt: `What does Valeria do ${rel} ${P}?`, choices: shuffle(rng, [`day:${ans}`, `day:${other}`]), answer: `day:${ans}`, aboutWords: om1Keys(pivot, ans),
+    return { type: 'choice', story: null, prompt: `In Valeria's day, what does she do ${rel} ${P}?`, choices: shuffle(rng, [`day:${ans}`, `day:${other}`]), answer: `day:${ans}`, aboutWords: om1Keys(pivot, ans),
         explain: `${om1Cap(om1Name(ans))}. It comes ${rel} ${P}.`, visual: { kind: 'day', show: [pivot] }, explainVisual: null,
         whyNot: { [`day:${other}`]: { name: om1Cap(om1Name(other)), why: `comes ${op} ${P}, not ${rel}.` } }, alsoRight: [] };
 }
@@ -56508,13 +56527,15 @@ function om1YesNo4(rng) {
     if (form === 'before' || form === 'after') {
         const same = rng() < 1 / 2;
         let [x, y] = same ? shuffle(rng, pick(rng, [OM1_PART4.morning, OM1_PART4.afternoon])).slice(0, 2) : shuffle(rng, day).slice(0, 2);
+        for (let k = 0; !same && k < 100 && om1Wraps(x, y); k += 1)
+            [x, y] = shuffle(rng, day).slice(0, 2);
         const rel = (a, b) => (day.indexOf(a) < day.indexOf(b) ? 'before' : 'after');
         if ((rel(x, y) === form) !== yes)
             [x, y] = [y, x];
         const X = om1Name(x);
         const Y = om1Name(y);
         const truth = rel(x, y);
-        return { type: 'choice', story: null, prompt: `Is ${X} ${form} ${Y}?`, choices: yesNo(rng), answer, aboutWords: om1Keys(x, y), explain: `${answer}. ${om1Cap(X)} comes ${truth} ${Y}.`,
+        return { type: 'choice', story: null, prompt: `In Valeria's day, is ${X} ${form} ${Y}?`, choices: yesNo(rng), answer, aboutWords: om1Keys(x, y), explain: `${answer}. ${om1Cap(X)} comes ${truth} ${Y}.`,
             visual: { kind: 'day', show: [x, y] }, explainVisual: null,
             whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${X} does not come ${form} ${Y}, but it does.` : `would mean ${X} comes ${form} ${Y}, but it comes ${truth} ${Y}.` } }, alsoRight: [] };
     }
@@ -56734,8 +56755,8 @@ Object.assign(GENERATORS, {
     'p4-graph-most': (rng) => om2Most4(rng), 'p4-graph-count': (rng) => om2Count4(rng), 'p4-graph-yesno': (rng) => om2YesNo4(rng), 'p4-graph-join': (rng) => om2Join4(rng), 'p4-graph-tells': (rng) => om2Tells4(rng),
 });
 const OM3_THINGS = {
-    duck: { one: 'duck', many: 'ducks', place: 'pond', on: 'in the pond', be: ['swims in the pond', 'swim in the pond'], go: ['goes away', 'go away'], going: 'going away' },
-    bird: { one: 'bird', many: 'birds', place: 'branch', on: 'on the branch', be: ['sits on the branch', 'sit on the branch'], go: ['flies away', 'fly away'], going: 'flying away' },
+    duck: { one: 'duck', many: 'ducks', place: 'pond', on: 'in the pond', be: ['swims in the pond', 'swim in the pond'], go: ['goes away', 'go away'], going: 'going away', went: 'went away' },
+    bird: { one: 'bird', many: 'birds', place: 'branch', on: 'on the branch', be: ['sits on the branch', 'sit on the branch'], go: ['flies away', 'fly away'], going: 'flying away', went: 'flew away' },
 };
 const OM3_NUM = ['zero', 'one', 'two', 'three', 'four', 'five'];
 const om3Parse = (tok) => {
@@ -56902,7 +56923,7 @@ function om3Make(rng, move) {
     const tile = (v) => `sum:${om3Tok(t, v)}`;
     const T = om3Noun(t, 2);
     const ans = tile(n);
-    const whyOf = (v) => (v === a ? `shows the ${T} there at first, before ${move === 'in' ? 'more came' : 'some went away'}.` : v === k ? `shows only the ${T} that ${move === 'in' ? 'came' : 'went away'}.` : v < n ? `has too few ${T}.` : `has too many ${T}.`);
+    const whyOf = (v) => (v === a ? `shows the ${T} there at first, before ${move === 'in' ? 'more came' : 'some went away'}.` : v === k ? (move === 'in' ? `has as many ${T} as came, not all the ${T} there now.` : `has as many ${T} as ${OM3_THINGS[t].went}, not the ${T} that are left.`) : v < n ? `has too few ${T}.` : `has too many ${T}.`);
     return { type: 'choice', story: `Listen. ${om3Story(t, a, move, k)}`, prompt: move === 'in' ? `Which picture shows the ${T} now?` : `Which picture shows the ${T} that are left?`,
         choices: om3Counts(move).map(tile), answer: ans, aboutWords: om3Key(a, move, k),
         explain: [`${om3Cap(om3Said(ans))}.`, move === 'in' ? `${om3Cap(OM3_NUM[a])} and ${OM3_NUM[k]} more make ${OM3_NUM[n]}.` : `${om3Cap(OM3_NUM[a])} take away ${OM3_NUM[k]} leaves ${OM3_NUM[n]}.`].join(' '), visual: null, explainVisual: null,
@@ -57171,6 +57192,8 @@ const om5Scene = (token) => {
         const h = 112;
         const base = 104;
         pieces.push({ what: 'wall', pts: [[0, 0], [w, 0], [w, base], [0, base]] }, { what: 'floor', pts: [[0, base], [w, base], [w, h], [0, h]] });
+        if (!s.t)
+            pieces.push({ what: 'dark', pts: [[0, 0], [w, 0], [w, h], [0, h]] });
         if (s.t) {
             const g = om5Grow(s.d) * k;
             pieces.push({ what: 'glow', cx: 55, cy: 56, rx: 52, ry: 48 }, { what: 'shadow', polys: om5Outline(s.t).map((poly) => poly.map(([x, y]) => [om5R(55 + g * x), om5R(base - g * y)])) });
@@ -57183,6 +57206,8 @@ const om5Scene = (token) => {
         const k = 0.42;
         pieces.push({ what: 'wall', pts: [om5P(0, 0, 0, o), om5P(200, 0, 0, o), om5P(200, 105, 0, o), om5P(0, 105, 0, o)] }, { what: 'floor', pts: [om5P(0, 0, 0, o), om5P(200, 0, 0, o), [230, 152], [0, 152], om5P(0, 0, 100, o)] });
         const lens = om5P(L[0], 4, L[2], o).map(om5R);
+        if (!s.on)
+            pieces.push({ what: 'dark', pts: [[0, 0], [230, 0], [230, 152], [0, 152]] });
         if (s.on)
             pieces.push({ what: 'beam', pts: [lens, om5P(28, 96, 0, o).map(om5R), om5P(172, 96, 0, o).map(om5R), om5P(172, 2, 0, o).map(om5R)] }, { what: 'glow', cx: om5R(om5P(100, 50, 0, o)[0]), cy: om5R(om5P(100, 50, 0, o)[1]), rx: 74, ry: 48 });
         if (s.t) {
@@ -57191,7 +57216,7 @@ const om5Scene = (token) => {
             const g = om5Grow(s.d);
             if (s.on)
                 pieces.push({ what: 'shadow', polys: om5Cast(s.t, X0, z, k, (X, Y) => [L[0] + g * (X - L[0]), g * Y, 0], o) });
-            pieces.push({ what: 'thing', t: s.t, parts: om5Placed(s.t, om5P(X0, 0, z, o).map(om5R), k) });
+            pieces.push({ what: 'thing', t: s.t, parts: om5Placed(s.t, om5P(X0, 0, z, o).map(om5R), k), ...(s.on ? {} : { dim: true }) });
         }
         pieces.push({ what: 'flashlight', at: lens, on: s.on });
         return { w: 230, h: 152, pieces, facts, token };
@@ -57397,10 +57422,10 @@ function om5Move(rng) {
     const now = moved ? side : om5Other(side);
     const ans = `shade:cast.${t}.${now}.lamp`;
     const other = `shade:cast.${t}.${om5Other(now)}.lamp`;
-    return { type: 'choice', story: moved ? 'Seth moves the lamp to the other side.' : 'Seth leaves the lamp where it is.', prompt: 'Which picture shows the shadow now?', choices: shuffle(rng, [ans, other]), answer: ans, aboutWords: [`om5 move ${t}`],
+    return { type: 'choice', story: moved ? 'Seth and his dad move the lamp to the other side.' : 'Seth leaves the lamp where it is.', prompt: 'Which picture shows the shadow now?', choices: shuffle(rng, [ans, other]), answer: ans, aboutWords: [`om5 move ${t}`],
         explain: moved ? 'The shadow on the other side. The lamp moved to the other side, so the shadow moved to the other side too, away from the light.' : 'The shadow on the same side. The lamp stays where it is, so the shadow stays on the same side.',
         visual: { kind: 'shade', show: `lamp.${t}.${side}.on` }, explainVisual: null,
-        whyNot: { [other]: moved ? { name: 'The shadow on the same side', why: 'would need the lamp to stay put, and Seth moved it.' } : { name: 'The shadow on the other side', why: 'would need the lamp moved, and Seth left it where it is.' } }, alsoRight: [] };
+        whyNot: { [other]: moved ? { name: 'The shadow on the same side', why: 'would need the lamp to stay put, and Seth and his dad moved it.' } : { name: 'The shadow on the other side', why: 'would need the lamp moved, and Seth left it where it is.' } }, alsoRight: [] };
 }
 const OM5_SIZE_ROWS = [{ d: 'near', say: (T) => `Seth moves the ${T} close to the flashlight.`, now: 'Seth moved it close' }, { d: 'far', say: (T) => `Seth moves the ${T} far from the flashlight.`, now: 'Seth moved it far' },
     { d: 'mid', say: (T) => `Seth leaves the ${T} where it is.`, now: 'it stays where it is' }];
@@ -57450,7 +57475,7 @@ function om5YesNo4(rng) {
     }
     if (r.kind === 'side') {
         const rule = r.moved ? 'the lamp moved to the other side, so the shadow moved to the other side too' : 'the lamp stays where it is, so the shadow stays on the same side';
-        return { type: 'choice', story: r.moved ? 'Seth moves the lamp to the other side.' : 'Seth leaves the lamp where it is.', prompt: r.askMove ? 'Does the shadow change sides?' : 'Does the shadow stay put?', choices, answer, aboutWords: [`om5 yesno side ${r.t}`],
+        return { type: 'choice', story: r.moved ? 'Seth and his dad move the lamp to the other side.' : 'Seth leaves the lamp where it is.', prompt: r.askMove ? 'Does the shadow change sides?' : 'Does the shadow stay put?', choices, answer, aboutWords: [`om5 yesno side ${r.t}`],
             explain: `${answer}. ${om5Cap(rule)}.`, visual: { kind: 'shade', show: `lamp.${r.t}.${side}.on` }, explainVisual: null,
             whyNot: { [wrong]: { name: wrong, why: `would mean the shadow ${r.askMove === r.yes ? 'stays on the same side' : 'moves to the other side'}, but ${r.moved ? 'the lamp moved to the other side' : 'the lamp stays where it is'}.` } }, alsoRight: [] };
     }
@@ -93277,7 +93302,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-19 09:53 PM CST';
+const BUILD_STAMP = '2026-12-20 01:26 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -97119,12 +97144,14 @@ const om5uiPieces = (sc, e) => sc.pieces.map((p, i) => {
         return react_1.default.createElement("ellipse", { key: i, "data-om5": "glow", cx: p.cx, cy: p.cy, rx: p.rx, ry: p.ry, fill: "#FFF3B0", opacity: "0.8" });
     if (p.what === 'beam')
         return react_1.default.createElement("path", { key: i, "data-om5": "beam", d: om5uiPath(p.pts), fill: "#FFF6C8", opacity: "0.5" });
+    if (p.what === 'dark')
+        return react_1.default.createElement("path", { key: i, "data-om5": "dark", d: om5uiPath(p.pts), fill: "#1C2233", opacity: "0.58" });
     if (p.what === 'shadow')
         return react_1.default.createElement("g", { key: i, "data-om5": "shadow", opacity: "0.62" }, p.polys.map((poly, j) => react_1.default.createElement("path", { key: j, d: om5uiPath(poly), fill: "#2F2F33" })));
     if (p.what === 'thing') {
         const look = OM5UI_COLORS[p.t] || {};
         const w = p.t === 'tree' ? 1.1 : 0.9;
-        return react_1.default.createElement("g", { key: i, "data-om5": "thing", "data-om5-thing": p.t }, p.parts.map((part, j) => react_1.default.createElement("path", { key: j, d: om5uiPath(part.pts), fill: look[part.role] || e, stroke: look[part.role] && part.role !== 'inner' && part.role !== 'wing' && part.role !== 'muzzle' ? e : 'none', strokeWidth: w, strokeLinejoin: "round" })));
+        return react_1.default.createElement("g", { key: i, "data-om5": "thing", "data-om5-thing": p.t, opacity: p.dim ? 0.85 : undefined }, p.parts.map((part, j) => react_1.default.createElement("path", { key: j, d: om5uiPath(part.pts), fill: look[part.role] || e, stroke: look[part.role] && part.role !== 'inner' && part.role !== 'wing' && part.role !== 'muzzle' ? e : 'none', strokeWidth: w, strokeLinejoin: "round" })));
     }
     if (p.what === 'flashlight') {
         const [x, y] = p.at;

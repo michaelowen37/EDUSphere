@@ -43764,16 +43764,22 @@ export const om5Scene = (token) => { const s = om5Read(token); if (!s) return nu
     ts.forEach((t, i) => pieces.push({ what: 'thing', t, parts: om5Placed(t, [50 + 100 * (i + lead), 86], 1) })); return { w: 100 * (ts.length + lead), h: 90, pieces, facts, token }; }
   if (s.kind === 'onwall') { const k = 0.42; const w = 110; const h = 112; const base = 104;
     pieces.push({ what: 'wall', pts: [[0, 0], [w, 0], [w, base], [0, base]] }, { what: 'floor', pts: [[0, base], [w, base], [w, h], [0, h]] });
+    // The empty wall is the wall with the flashlight off (its facts: on only with a toy's shadow), so it is drawn dark, as its lines say
+    // (pass OM, fix engineer FC, the cold pre-read's B-M3: "the room goes dark" was drawn over a bright cream wall).
+    if (!s.t) pieces.push({ what: 'dark', pts: [[0, 0], [w, 0], [w, h], [0, h]] });
     if (s.t) { const g = om5Grow(s.d) * k; pieces.push({ what: 'glow', cx: 55, cy: 56, rx: 52, ry: 48 }, { what: 'shadow', polys: om5Outline(s.t).map((poly) => poly.map(([x, y]) => [om5R(55 + g * x), om5R(base - g * y)])) }); }
     return { w, h, pieces, facts, token }; }
   if (s.kind === 'wall') { const o = [30, 110]; const L = [100, 0, OM5_WALL.lens]; const k = 0.42;
     // The floor runs on past the flashlight to the picture's foot (152), so the flashlight's body, lying toward the one who looks, sits on it.
     pieces.push({ what: 'wall', pts: [om5P(0, 0, 0, o), om5P(200, 0, 0, o), om5P(200, 105, 0, o), om5P(0, 105, 0, o)] }, { what: 'floor', pts: [om5P(0, 0, 0, o), om5P(200, 0, 0, o), [230, 152], [0, 152], om5P(0, 0, 100, o)] });
     const lens = om5P(L[0], 4, L[2], o).map(om5R);
+    // With the flashlight off the room is dark (B-M3): the wall, the floor and the room behind them under one dark piece, the toy drawn
+    // over it a little dim (dim) but every edge kept, and the flashlight as it is.
+    if (!s.on) pieces.push({ what: 'dark', pts: [[0, 0], [230, 0], [230, 152], [0, 152]] });
     if (s.on) pieces.push({ what: 'beam', pts: [lens, om5P(28, 96, 0, o).map(om5R), om5P(172, 96, 0, o).map(om5R), om5P(172, 2, 0, o).map(om5R)] }, { what: 'glow', cx: om5R(om5P(100, 50, 0, o)[0]), cy: om5R(om5P(100, 50, 0, o)[1]), rx: 74, ry: 48 });
     if (s.t) { const z = OM5_WALL[s.d]; const X0 = 100 + (s.shift === 'left' ? -28 : s.shift === 'right' ? 28 : 0); const g = om5Grow(s.d);
       if (s.on) pieces.push({ what: 'shadow', polys: om5Cast(s.t, X0, z, k, (X, Y) => [L[0] + g * (X - L[0]), g * Y, 0], o) });
-      pieces.push({ what: 'thing', t: s.t, parts: om5Placed(s.t, om5P(X0, 0, z, o).map(om5R), k) }); }
+      pieces.push({ what: 'thing', t: s.t, parts: om5Placed(s.t, om5P(X0, 0, z, o).map(om5R), k), ...(s.on ? {} : { dim: true }) }); }
     pieces.push({ what: 'flashlight', at: lens, on: s.on });
     return { w: 230, h: 152, pieces, facts, token }; }
   if (s.kind === 'lamp' || (s.kind === 'cast' && s.how === 'lamp')) { const lampSide = s.kind === 'lamp' ? s.side : om5Other(s.side); const on = s.kind === 'lamp' ? s.on : true;

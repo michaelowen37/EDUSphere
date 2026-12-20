@@ -59676,6 +59676,28 @@ export const WONDER = [
     closing: 'What do you like to do in the morning?',
   },
   {
+    id: 'w-early-is-the-most-the-best',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'The most friends like the dog best. Does that make the dog the best animal?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Our class graph said dog. The class next door said fish! Technically, a graph tells about the friends it asked.' },
+      { voice: 'An artist says', says: 'Mine was the only bird picture, alone in its row. I think a short row is just as true as a long one.' },
+      { voice: 'A grandparent of faith says', says: 'Nobody would pick Grandmother\'s old brown hen. She gave us our breakfast eggs! I believe the one you care for is best to you.' },
+      { voice: 'A skeptic says', says: 'Three friends picked the dog. I asked them why. They all had a dog at home! I think friends pick what they know.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'The animal graph on our classroom wall had three rows, and the dog row was the longest. Four friends had put their pictures there. I went home sure that the dog was the best animal, since the graph had said so. The next week, my dad came to pick me up, and we walked past the room next door. That class had made a graph too, and it hung by their door. My dad stopped with me so that I could count it. Their dog row had two pictures. Their fish row had five, and it was the longest one by far! I did not understand it at all. The dog could not be the best animal in my room and not the best in theirs. My dad asked me who had made each graph. Then I saw what he meant. My class had made ours, and a different set of friends had made theirs. Technically, a graph only tells about the friends who were asked. Ours was true about my class, and theirs was true about their class. Neither one was a graph about dogs. If I wanted to know the best animal in the whole world, I would have to ask a great many more people, and I think they would not agree.' },
+      { voice: 'An artist', says: 'When my class made our animal graph, almost everybody chose the dog. A few chose the pig. I chose the bird, and I was the only one who did. Our teacher put my picture up, and it sat all by itself at the start of its row. The dog row went on and on above it. I looked at my one little bird, and my face got warm. I wondered if I had chosen wrong. Then I looked at it the way I look at a painting. The dog row was long, and it was a true thing about my friends. My bird row was short, and it was a true thing about me. I did love birds the best. I loved how they hop, and how a whole bird can sit on a twig that would not hold my shoe. A long row would not have made that any more true, and a short row did not make it any less. I think a short row is just as true as a long one. It is only a smaller piece of the picture. And our graph needed my piece, or it would have told a story with nobody in it who loved birds. After school I showed my mom which picture was mine.' },
+      { voice: 'A grandparent of faith', says: 'There were hens in my grandmother\'s yard, and most of them were white and plump and handsome. One of them was not. She was an old brown hen with a bare patch on her neck, and she walked with a hitch. If the whole town had been asked to choose the best hen in that yard, I do not think one person would have chosen her. I chose her every morning. She was the one who came when I called. She ate out of my hand, and she let me carry her about under my arm like a loaf of bread. My grandmother helped me look for her egg each day, and then we washed our hands at the pump. I told my grandmother once that mine was the best hen, and that I felt sorry no one else could see it. She said that she understood very well. This was how she had always thought God looked at people, she told me. He did not ask the town which of us was best. He knew each one, and each one was dear. I believe that best can mean two things. It can mean the one that the most people choose. It can also mean the one you care for with your own two hands. My brown hen never had the longest row, and she was the best hen to me.' },
+      { voice: 'A skeptic', says: 'Our class graph said that the dog was the animal the most friends liked best. I wanted to know why. The graph did not say why. It only said how many. So at snack I asked the three friends who sat near me, since all three had chosen the dog. The first one said that she had a dog at home, and that he slept on her bed. The second one had a dog too. The third one said that his grandma had a dog, and that he fed it on Saturdays. Then I asked the boy who had chosen the pig. He had been to a farm, and a pig had eaten corn out of his bucket. Nobody at my table had chosen an animal that they had never met. I think friends pick what they know. So maybe our graph was not telling us which animal was best. Maybe it was telling us which animals we had met. I asked my dad that night what animal he would pick if he had met every one of them. He said that he would need a much longer life to find out. I do not know which animal is best. I only know that the dog had a head start in my class.' },
+    ],
+    closing: 'Which animal do you like best, and why?',
+  },
+  {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',
     stage: 'growing',

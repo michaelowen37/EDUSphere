@@ -3090,7 +3090,7 @@ const om5tTold = (q) => { if (q.visual || q.prompt !== 'What does Rania see on t
 const om5tSide = (q) => { const v = om5tShown(q); if (!v || v.kind !== 'lamp' || v.on || q.story !== 'Click! Seth turns the lamp on.' || q.prompt !== `Which picture shows the ${OM5T_NAMES[v.t]}'s shadow?`) return null;
   return om5tOne(q, (c) => { const k = om5tCast(c); return k && k.t === v.t && k.how === 'lamp' ? om5tSideDrawn(c) : null; }, (s) => s === om5tOther(v.lamp)); };
 // The shadow now, the lamp moved to the other side or left where it is: the drawn shadow away from where the lamp is now.
-const OM5T_MOVE = { 'Seth moves the lamp to the other side.': true, 'Seth leaves the lamp where it is.': false };
+const OM5T_MOVE = { 'Seth and his dad move the lamp to the other side.': true, 'Seth leaves the lamp where it is.': false };
 const om5tMove = (q) => { const v = om5tShown(q); if (!v || v.kind !== 'lamp' || !v.on || !om5tOwn(OM5T_MOVE, q.story) || q.prompt !== 'Which picture shows the shadow now?') return null; const lamp = OM5T_MOVE[q.story] ? om5tOther(v.lamp) : v.lamp;
   return om5tOne(q, (c) => { const k = om5tCast(c); return k && k.t === v.t && k.how === 'lamp' ? om5tSideDrawn(c) : null; }, (s) => s === om5tOther(lamp)); };
 // Its shadow on the wall now, the toy moved close to the flashlight, far from it, or left where it is: the tallest drawn shadow, the
@@ -28756,7 +28756,7 @@ const om5tSentence = (s0, ctx) => { const s = String(s0).trim(); const out = [];
   else if ((m = new RegExp(`^Rania sets her (${TW}) in front of the flashlight\\.$`).exec(s))) { read = true; ctx.toy = om5tKey(m[1]); ctx.drawn = ctx.toy; ctx.subject = ctx.toy; }
   else if ((m = new RegExp(`^Rania moves her (${TW})\\.$`).exec(s))) { story(); ctx.moves = true; ctx.subject = om5tKey(m[1]); }
   else if ((m = new RegExp(`^(?:Now )?Rania's (${TW}) stays put\\b`).exec(s))) { story(); ctx.moves = false; ctx.subject = om5tKey(m[1]); }
-  else if (/^Seth moves the lamp to the other side\b/.test(s)) { story(); ctx.moved = true; }
+  else if (/^Seth and his dad move the lamp to the other side\b/.test(s)) { story(); ctx.moved = true; }
   else if (/^Seth leaves the lamp where it is\b/.test(s)) { story(); ctx.moved = false; }
   else if ((m = new RegExp(`^Seth moves the (${TW}) (close to|far from) the flashlight\\b`).exec(s))) { story(); ctx.to = m[2] === 'close to' ? 'close' : 'far'; ctx.subject = om5tKey(m[1]); }
   else if ((m = new RegExp(`^Seth leaves the (${TW}) where it is\\b`).exec(s))) { story(); ctx.to = 'stays'; ctx.subject = om5tKey(m[1]); }
@@ -28805,7 +28805,7 @@ const om5tSentence = (s0, ctx) => { const s = String(s0).trim(); const out = [];
     [/since the lamp did not move/g, () => ctx.moved === false], [/^the lamp stays where it is$/g, () => ctx.moved === false], [/^the lamp moved to the other side$/g, () => ctx.moved === true],
     [/^the shadow moves to the other side$/g, () => ctx.moved === true], [/^the shadow stays on the same side$/g, () => ctx.moved === false],
     [/is on the lamp's side, but a shadow falls away from the light/g, () => om5tSideDrawn(ctx.tile) === ctx.lamp], [/^away from the (?:light|lamp)$/g, () => true],
-    [/would need the lamp (moved|to stay put), and Seth (left it where it is|moved it)/g, (x) => { const shown = om5tSideDrawn(ctx.tile); const now = om5tOther(ctx.lamp); return (x[1] === 'moved') === (shown !== now) && (x[2] === 'moved it') === (ctx.moved === true) && (x[1] === 'moved') !== (ctx.moved === true); }],
+    [/would need the lamp (moved|to stay put), and Seth (left it where it is|and his dad moved it)/g, (x) => { const shown = om5tSideDrawn(ctx.tile); const now = om5tOther(ctx.lamp); return (x[1] === 'moved') === (shown !== now) && (x[2] === 'and his dad moved it') === (ctx.moved === true) && (x[1] === 'moved') !== (ctx.moved === true); }],
     // Length (pre-K 4): low and long, high and short, the sun low early and late and high in the middle of the day.
     [/early in the morning and late in the day, the sun is (low|high)/gi, (x) => x[1] === 'low'], [/in the middle of the day, the sun is (low|high)/gi, (x) => x[1] === 'high'], [/a shadow falls on the side away from the light/gi, () => true],
     [/(?:when )?the sun is (low|high)(?: in the sky)?, (?:and )?shadows are (long|short)/gi, (x) => (x[1] === 'low') === (x[2] === 'long')], [/a (low|high) sun makes (long|short) shadows/g, (x) => (x[1] === 'low') === (x[2] === 'long')],
@@ -29078,7 +29078,7 @@ const om5tLesson = async (cfg) => {
         ['p4-shade-yesno', { ...yn, story: yn.story.replace(/ (?:close to|far from) the flashlight\.$/, ' where it is.').replace('moves', 'leaves') }]]; },
     linePlants: (swap, swapB) => [swap(/^Seth moves the bunny close/, 'gets bigger, much', 'gets smaller, much'), swapB(/^Seth moves the bunny close/, 'wall.bunny.far.on'), swap(/^Early in the morning/, 'Shadows are long', 'Shadows are short'),
       swapB(/^The lamp is off, beside/, 'cast.duck.right.lamp'), swap(/^Seth leaves the lamp where it is, beside/, 'The shadow on the same side', 'The shadow on the other side'), swap(/^The sun is low in the sky\. Which/, 'The long shadow', 'The short shadow'),
-      swap(/^Seth moves the lamp to the other side, around/, 'change sides? Yes!', 'change sides? No!')],
+      swap(/^Seth and his dad move the lamp to the other side, around/, 'change sides? Yes!', 'change sides? No!')],
     questionPlants: (Q) => { const oth = (q) => q.choices.find((c) => c !== q.answer); const sz = Q['p4-shade-size'].find((q) => /close/.test(q.story)); const sd = Q['p4-shade-side'][0]; const yn = Q['p4-shade-yesno'].find((q) => q.answer === 'No' && /sun/.test(q.story || '')); const sn = Q['p4-shade-sun'][0];
       return [{ ...sz, explain: sz.explain.replace('gets bigger', 'gets smaller') }, { ...sd, whyNot: { [oth(sd)]: { ...sd.whyNot[oth(sd)], name: 'The shadow on the side away from the lamp' } } }, { ...yn, explain: yn.explain.replace(/^No\./, 'Yes.') },
         { ...sn, explain: sn.explain.replace(/shadows are (long|short)/, (m, w) => `shadows are ${w === 'long' ? 'short' : 'long'}`) }, { ...sz, whyNot: Object.fromEntries(Object.entries(sz.whyNot).map(([c, w]) => [c, { ...w, why: `${w.why.replace(/\.$/, '')}, unlike the big shadow.` }])) }]; },

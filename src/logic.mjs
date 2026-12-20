@@ -11159,11 +11159,11 @@ function PREK_MODULES() { return [
         // A pair with a room, a wall or the sky in it stands stacked, a scene 170 wide and a shadow on the wall alone 100 (pass OM, the fix
         // engineer, the screen read's B-S1: side by side each scene drew about 118 pixels on a 375 phone, its toy 10 to 12 pixels tall), so
         // Next stays above a 375 by 667 phone's fold.
-        { say: 'Seth moves the lamp to the other side of the teddy bear. Now the shadow falls on the other side too, away from the lamp!', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'lamp.bear.left.on', size: 170 }, b: { kind: 'shade', show: 'lamp.bear.right.on', size: 170 } } },
+        { say: 'Seth and his dad move the lamp to the other side of the teddy bear. Now the shadow falls on the other side too, away from the lamp!', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'lamp.bear.left.on', size: 170 }, b: { kind: 'shade', show: 'lamp.bear.right.on', size: 170 } } },
         // The side kind, in its bank's own words with its answer next.
         { say: 'The lamp is off, beside the toy duck. Click! Seth turns the lamp on. Which picture shows the duck\'s shadow? The shadow on the side away from the lamp!', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'lamp.duck.right.off', size: 170 }, b: { kind: 'shade', show: 'cast.duck.left.lamp', size: 170 } } },
         // The move kind, both ways.
-        { say: 'Here are the lamp, the toy cat and its shadow. Seth moves the lamp to the other side. Which picture shows the shadow now? The shadow on the other side, away from the lamp.', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'lamp.cat.left.on', size: 170 }, b: { kind: 'shade', show: 'cast.cat.left.lamp', size: 170 } } },
+        { say: 'Here are the lamp, the toy cat and its shadow. Seth and his dad move the lamp to the other side. Which picture shows the shadow now? The shadow on the other side, away from the lamp.', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'lamp.cat.left.on', size: 170 }, b: { kind: 'shade', show: 'cast.cat.left.lamp', size: 170 } } },
         { say: 'Seth leaves the lamp where it is, beside the cat. Which picture shows the shadow now? The shadow on the same side, since the lamp did not move.', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'lamp.cat.left.on', size: 170 }, b: { kind: 'shade', show: 'cast.cat.right.lamp', size: 170 } } },
         // The wall: close to the flashlight, a shadow on the wall gets bigger, and far from it smaller.
         { say: 'Now Seth lays a flashlight on the floor and shines it at the wall. Never shine a flashlight in anyone\'s eyes. The bunny\'s shadow is on the wall.', show: { kind: 'shade', show: 'wall.bunny.mid.on' } },
@@ -11180,7 +11180,7 @@ function PREK_MODULES() { return [
         { say: 'The sun is low in the sky. Which picture shows the teddy bear\'s shadow? The long shadow, because when the sun is low, shadows are long!', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'sky.low.right', size: 170 }, b: { kind: 'shade', show: 'cast.bear.left.low', size: 170 } } },
         // The yes or no kind, each of its three both ways.
         { say: 'Seth moves the cat close to the flashlight. Does its shadow on the wall get bigger? Yes! Does its shadow on the wall get smaller? No, it gets bigger.', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'wall.cat.mid.on', size: 170 }, b: { kind: 'shade', show: 'wall.cat.near.on', size: 170 } } },
-        { say: 'Seth moves the lamp to the other side, around the duck. Does the shadow change sides? Yes! Does the shadow stay put? No, it moves to the other side.', show: { kind: 'shade', show: 'lamp.duck.right.on' } },
+        { say: 'Seth and his dad move the lamp to the other side, around the duck. Does the shadow change sides? Yes! Does the shadow stay put? No, it moves to the other side.', show: { kind: 'shade', show: 'lamp.duck.right.on' } },
         { say: 'The sun is high in the sky, in the middle of the day. Is the tree\'s shadow short? Yes! Is the tree\'s shadow long? No, it is short, because the sun is high.', show: { kind: 'shade', show: 'sun.tree.high.right' } },
         { say: 'Now you try, with your grown-up. Shine a flashlight at a toy, never in anyone\'s eyes, then move the light and watch where the shadow falls!', show: null },
         { say: 'A shadow falls on the side away from the light, like the teddy bear\'s shadow, away from the lamp. Close to the flashlight, a shadow on the wall gets bigger, and a low sun makes long shadows.', show: { kind: 'shade', show: 'lamp.bear.right.on' } },
@@ -43905,15 +43905,16 @@ function om5Side(rng) { const t = pick(rng, OM5_TOYS); const side = pick(rng, OM
   return { type: 'choice', story: 'Click! Seth turns the lamp on.', prompt: `Which picture shows the ${T}'s shadow?`, choices: shuffle(rng, [ans, near]), answer: ans, aboutWords: [`om5 side ${t}`],
     explain: `The shadow on the side away from the lamp. A shadow falls on the side away from the light.`, visual: { kind: 'shade', show: `lamp.${t}.${side}.off` }, explainVisual: null,
     whyNot: { [near]: { name: 'The shadow by the lamp', why: 'is on the lamp\'s side, but a shadow falls away from the light.' } }, alsoRight: [] }; }
-// Seth moves the lamp to the other side (half the time), or leaves it where it is. Which picture shows the shadow now? The lamp on, the toy
+// Seth and his dad move the lamp to the other side (half the time; a lit floor lamp is a grown-up's to move, the cold pre-read's E1,
+// pass OM's fix round), or Seth leaves it where it is. Which picture shows the shadow now? The lamp on, the toy
 // and its shadow above; the two tiles as at Which picture shows the duck's shadow. Moved, the shadow is on the lamp's old side; left, it
 // stays where it is. The lamp is on either side half the time, so neither the picture nor the words alone tell the answer. Keyed by the toy.
 function om5Move(rng) { const t = pick(rng, OM5_TOYS); const side = pick(rng, OM5_SIDES); const moved = rng() < 0.5; const now = moved ? side : om5Other(side);
   const ans = `shade:cast.${t}.${now}.lamp`; const other = `shade:cast.${t}.${om5Other(now)}.lamp`;
-  return { type: 'choice', story: moved ? 'Seth moves the lamp to the other side.' : 'Seth leaves the lamp where it is.', prompt: 'Which picture shows the shadow now?', choices: shuffle(rng, [ans, other]), answer: ans, aboutWords: [`om5 move ${t}`],
+  return { type: 'choice', story: moved ? 'Seth and his dad move the lamp to the other side.' : 'Seth leaves the lamp where it is.', prompt: 'Which picture shows the shadow now?', choices: shuffle(rng, [ans, other]), answer: ans, aboutWords: [`om5 move ${t}`],
     explain: moved ? 'The shadow on the other side. The lamp moved to the other side, so the shadow moved to the other side too, away from the light.' : 'The shadow on the same side. The lamp stays where it is, so the shadow stays on the same side.',
     visual: { kind: 'shade', show: `lamp.${t}.${side}.on` }, explainVisual: null,
-    whyNot: { [other]: moved ? { name: 'The shadow on the same side', why: 'would need the lamp to stay put, and Seth moved it.' } : { name: 'The shadow on the other side', why: 'would need the lamp moved, and Seth left it where it is.' } }, alsoRight: [] }; }
+    whyNot: { [other]: moved ? { name: 'The shadow on the same side', why: 'would need the lamp to stay put, and Seth and his dad moved it.' } : { name: 'The shadow on the other side', why: 'would need the lamp moved, and Seth left it where it is.' } }, alsoRight: [] }; }
 // Seth moves the toy close to the flashlight, or far from it, or leaves it where it is (a third of the time each). Which picture shows its
 // shadow on the wall now? The flashlight, the toy and its shadow at the middle size above; three walls, its big, middle-sized and small
 // shadows (om5Grow: near, middle, far). Keyed by the toy.
@@ -43949,7 +43950,7 @@ function om5YesNo4(rng) { const r = om5Weighed(rng, OM5_YN4); const answer = r.y
       explain: `${answer}. ${om5Cap(rule)}.`, visual: { kind: 'shade', show: `wall.${r.t}.mid.on` }, explainVisual: null,
       whyNot: { [wrong]: { name: wrong, why: 'would mean its shadow ' + (r.yes ? 'does not get ' : 'gets ') + r.ask + ', but ' + (r.to === 'close' ? 'close to the flashlight, a shadow gets bigger' : 'far from the flashlight, a shadow gets smaller') + '.' } }, alsoRight: [] }; }
   if (r.kind === 'side') { const rule = r.moved ? 'the lamp moved to the other side, so the shadow moved to the other side too' : 'the lamp stays where it is, so the shadow stays on the same side';
-    return { type: 'choice', story: r.moved ? 'Seth moves the lamp to the other side.' : 'Seth leaves the lamp where it is.', prompt: r.askMove ? 'Does the shadow change sides?' : 'Does the shadow stay put?', choices, answer, aboutWords: [`om5 yesno side ${r.t}`],
+    return { type: 'choice', story: r.moved ? 'Seth and his dad move the lamp to the other side.' : 'Seth leaves the lamp where it is.', prompt: r.askMove ? 'Does the shadow change sides?' : 'Does the shadow stay put?', choices, answer, aboutWords: [`om5 yesno side ${r.t}`],
       explain: `${answer}. ${om5Cap(rule)}.`, visual: { kind: 'shade', show: `lamp.${r.t}.${side}.on` }, explainVisual: null,
       whyNot: { [wrong]: { name: wrong, why: `would mean the shadow ${r.askMove === r.yes ? 'stays on the same side' : 'moves to the other side'}, but ${r.moved ? 'the lamp moved to the other side' : 'the lamp stays where it is'}.` } }, alsoRight: [] }; }
   const rule = r.el === 'low' ? 'when the sun is low in the sky, shadows are long' : 'when the sun is high in the sky, shadows are short';

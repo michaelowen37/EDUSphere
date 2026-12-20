@@ -26257,7 +26257,7 @@ function PREK_MODULES() {
                     { say: 'The sun gives us daylight, and clouds can bring rain. At night, we see the stars and often the moon, the same moon in a different shape.', show: { kind: 'pair', a: { kind: 'sky', show: 'day' }, b: { kind: 'sky', show: 'night-thin' } } },
                 ],
             },
-            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.2 (identifies common objects in the sky such as Sun, Moon, clouds, and stars.), since the lesson teaches the child to identify the sun, the moon, the clouds and the stars by their looks, by when we see them and by what each is and does, that the sun is a star, the star closest to us, which is why it looks so big and bright, and gives us daylight and keeps us warm, that the other stars are far, far away, so they look like tiny dots of light, hidden in the day by the sun\'s bright light and seen at night, that clouds are made of tiny drops of water and can bring rain, and that the moon, a big ball of rock, is not a star and shines with light from the sun, looks a little different from night to night, round, half a circle or a thin curve, and is always the same moon, seen often at night and sometimes in the day, and asks the child which one is the sun, the moon or a cloud and which one shows the stars, which one gives us daylight, is the star closest to us, is made of tiny drops of water, can bring rain, looks different from night to night, is a big ball of rock, shows stars far, far away or looks like tiny dots of light, which of these we see at night or in the day, which picture shows the moon heard tonight, and yes or no about a thing, about the sun and the moon being stars and about either being a big ball of rock, each identified by a tap, with a turn of the child\'s own to look up at the real sky with a grown-up, in the day and at night, never right at the sun (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes the sun, the moon in its shapes, the clouds and the stars, and the day sky and the night sky, by sight, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
+            sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.2 (identifies common objects in the sky such as Sun, Moon, clouds, and stars.), in part, since the lesson teaches the child to identify the sun, the moon, the clouds and the stars by their looks, by when we see them and by what each is and does, that the sun is a star, the star closest to us, which is why it looks so big and bright, and gives us daylight and keeps us warm, that the other stars are far, far away, so they look like tiny dots of light, hidden in the day by the sun\'s bright light and seen at night, that clouds are made of tiny drops of water and can bring rain, and that the moon, a big ball of rock, is not a star and shines with light from the sun, looks a little different from night to night, round, half a circle or a thin curve, and is always the same moon, seen often at night and sometimes in the day, and asks the child which one is the sun, the moon or a cloud and which one shows the stars, which one gives us daylight, is the star closest to us, is made of tiny drops of water, can bring rain, looks different from night to night, is a big ball of rock, shows stars far, far away or looks like tiny dots of light, which of these we see at night or in the day, which picture shows the moon heard tonight, and yes or no about a thing, about the sun and the moon being stars and about either being a big ball of rock, each identified by a tap, with a turn of the child\'s own to look up at the real sky with a grown-up, in the day and at night, never right at the sun, while the child\'s own identifying of the real sun, moon, clouds and stars when looking up, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes the sun, the moon in its shapes, the clouds and the stars, and the day sky and the night sky, by sight, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
             generators: ['p4-sky-which', 'p4-sky-fact', 'p4-sky-when', 'p4-sky-moon', 'p4-sky-yesno'],
         },
         {
@@ -57093,7 +57093,6 @@ const om5R = (v) => Math.round(v * 10) / 10;
 const OM5_WALL = { lens: 95, near: 62, mid: 45, far: 22 };
 const om5Grow = (d) => (Object.prototype.hasOwnProperty.call(OM5_WALL, d) && d !== 'lens' ? OM5_WALL.lens / (OM5_WALL.lens - OM5_WALL[d]) : null);
 const OM5_SUN = { low: 22, high: 62 };
-const OM5_SUN_WAY = [0.82, -0.57];
 const om5Other = (side) => (side === 'left' ? 'right' : side === 'right' ? 'left' : null);
 const om5Read = (token) => {
     const p = String(token).split('.');
@@ -57142,6 +57141,11 @@ const om5Facts = (token) => {
 };
 const om5Placed = (t, at, k) => OM5_THINGS[t].parts.map(([role, shape]) => ({ role, pts: om5Corners(shape).map(([x, y]) => [om5R(at[0] + k * x), om5R(at[1] - k * y)]) }));
 const om5Cast = (t, X0, Z0, k, ray, o) => om5Outline(t).map((poly) => poly.map(([x, y]) => { const [X, Y, Z] = ray(X0 + k * x, k * y, Z0); return om5P(X, Y, Z, o).map(om5R); }));
+const OM5_FLOOR_DEEP = 0.6;
+const om5CastFloor = (t, X0, Z0, k, ray, o) => om5Outline(t).map((poly) => poly.map(([x, y]) => {
+    const [X, , Z] = ray(X0, k * y, Z0 + k * x);
+    return [om5R(o[0] + X - OM5_S * Z0), om5R(o[1] + OM5_S * Z0 + OM5_FLOOR_DEEP * (Z - Z0))];
+}));
 const om5Scene = (token) => {
     const s = om5Read(token);
     if (!s)
@@ -57188,12 +57192,12 @@ const om5Scene = (token) => {
         const lampSide = s.kind === 'lamp' ? s.side : om5Other(s.side);
         const on = s.kind === 'lamp' ? s.on : true;
         const o = [30, 110];
-        const L = [lampSide === 'left' ? 40 : 160, 72, 62];
         const X0 = 100;
         const Z0 = 40;
-        const k = 0.45;
+        const L = [lampSide === 'left' ? 40 : 160, 72, Z0];
+        const k = s.kind === 'cast' ? 0.6 : 0.45;
         const ray = (X, Y, Z) => { const u = L[1] / (L[1] - Y); return [L[0] + u * (X - L[0]), 0, L[2] + u * (Z - L[2])]; };
-        const shadow = on ? { what: 'shadow', polys: om5Cast(s.t, X0, Z0, k, ray, o) } : null;
+        const shadow = on ? { what: 'shadow', polys: om5CastFloor(s.t, X0, Z0, k, ray, o) } : null;
         const thing = { what: 'thing', t: s.t, parts: om5Placed(s.t, om5P(X0, 0, Z0, o).map(om5R), k) };
         if (s.kind === 'cast') {
             const box = om5Frame([...shadow.polys.flat(), ...thing.parts.flatMap((p) => p.pts)], 150, 74);
@@ -57209,27 +57213,27 @@ const om5Scene = (token) => {
     const away = s.kind === 'cast' ? s.side : om5Other(s.side);
     const sg = away === 'right' ? 1 : -1;
     const cot = 1 / Math.tan((OM5_SUN[el] * Math.PI) / 180);
-    const sunRay = (X, Y, Z) => [X + sg * OM5_SUN_WAY[0] * cot * Y, 0, Z + OM5_SUN_WAY[1] * cot * Y];
+    const sunRay = (X, Y, Z) => [X + sg * cot * Y, 0, Z];
     if (s.kind === 'cast') {
         const o = [30, 110];
-        const k = 0.42;
+        const k = 0.6;
         const X0 = 100;
         const Z0 = 60;
-        const lowRay = (X, Y, Z) => { const c = 1 / Math.tan((OM5_SUN.low * Math.PI) / 180); return [X + sg * OM5_SUN_WAY[0] * c * Y, 0, Z + OM5_SUN_WAY[1] * c * Y]; };
+        const lowRay = (X, Y, Z) => { const c = 1 / Math.tan((OM5_SUN.low * Math.PI) / 180); return [X + sg * c * Y, 0, Z]; };
         const thing = { what: 'thing', t: s.t, parts: om5Placed(s.t, om5P(X0, 0, Z0, o).map(om5R), k) };
-        const box = om5Frame([...om5Cast(s.t, X0, Z0, k, lowRay, o).flat(), ...thing.parts.flatMap((p) => p.pts)], 150, 74);
-        return { w: 150, h: 74, pieces: [{ what: 'grass', pts: [[0, 0], [150, 0], [150, 74], [0, 74]] }, om5Shift({ what: 'shadow', polys: om5Cast(s.t, X0, Z0, k, sunRay, o) }, box), om5Shift(thing, box)], facts, token };
+        const box = om5Frame([...om5CastFloor(s.t, X0, Z0, k, lowRay, o).flat(), ...thing.parts.flatMap((p) => p.pts)], 150, 74);
+        return { w: 150, h: 74, pieces: [{ what: 'grass', pts: [[0, 0], [150, 0], [150, 74], [0, 74]] }, om5Shift({ what: 'shadow', polys: om5CastFloor(s.t, X0, Z0, k, sunRay, o) }, box), om5Shift(thing, box)], facts, token };
     }
     const w = 230;
     const h = s.kind === 'sky' ? 84 : 142;
     const horizon = s.kind === 'sky' ? 62 : 58;
-    const sun = { what: 'sun', at: [s.side === 'left' ? 30 : 200, el === 'low' ? horizon - 13 : 17], r: 11 };
+    const sun = { what: 'sun', at: [s.side === 'left' ? 30 : 200, el === 'low' ? horizon - 13 : 22], r: 11 };
     pieces.push({ what: 'sky', pts: [[0, 0], [w, 0], [w, horizon], [0, horizon]] }, { what: 'grass', pts: [[0, horizon], [w, horizon], [w, h], [0, h]] }, sun);
     if (s.kind === 'sun') {
         const o = [s.side === 'left' ? 76 : 166, 112];
         const k = s.t === 'tree' ? 0.62 : 0.6;
         const Z0 = 40;
-        pieces.push({ what: 'shadow', polys: om5Cast(s.t, 0, Z0, k, sunRay, o) }, { what: 'thing', t: s.t, parts: om5Placed(s.t, om5P(0, 0, Z0, o).map(om5R), k) });
+        pieces.push({ what: 'shadow', polys: om5CastFloor(s.t, 0, Z0, k, sunRay, o) }, { what: 'thing', t: s.t, parts: om5Placed(s.t, om5P(0, 0, Z0, o).map(om5R), k) });
     }
     return { w, h, pieces, facts, token };
 };
@@ -93265,7 +93269,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-18 05:07 PM CST';
+const BUILD_STAMP = '2026-12-19 09:28 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,

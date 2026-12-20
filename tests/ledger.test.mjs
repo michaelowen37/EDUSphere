@@ -453,9 +453,9 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // the mastery stories' pictures dropping out of the read.
   // 4,936 since pass OK's two pre-K short stories brought 10 more (S4432 to S4441): with them the floor of 4,926 no longer caught
   // the mastery stories' pictures dropping out of the read.
-  // 4,941 since the first of pass OM's six pre-K math stories of writer WA brought 5 more (S4442 to S4446): the floor moves with the
-  // count the code reads, five for each story.
-  const ALT_FLOOR = 4961;
+  // 4,966 since pass OM's six pre-K math stories of writer WA brought 30 more (S4442 to S4471): the floor moves with the count the
+  // code reads, five for each story.
+  const ALT_FLOOR = 4966;
   const withoutMastery = [...Object.values(STORIES), ...Object.values(COURSE_STORIES)].flatMap((s) => [{ serial: s.art, alt: s.alt }, ...(s.more || [])]).length;
   ok(`a story picture's alt is its ledger scene word for word (${pics.length} read; ${STORY_ALT_WAITING.length} older ones wait by name and only fall)`, pics.length >= ALT_FLOOR && withoutMastery < ALT_FLOOR && unlisted.length === 0 && stale.length === 0 && !near('Elijah saying his name fast, one blur, his hands still and unsure') && !!s1562 && near(s1562.alt), `differ: ${unlisted.join(', ')}; listed but matching: ${stale.join(', ')}`);
 }
@@ -489,9 +489,9 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // exist, so in a tree without those lessons 1,444 pictures are read and this floor fails, as it should.
   // 1,534 since pass OF (the lead, at the merge): pass OE's 40 pictures and pass OF's 10 are read too, and with them the floor of
   // 1,484 no longer caught the mastery stories' pictures dropping out of the read.
-  // 1,539 since the first of pass OM's six pre-K math stories of writer WA (S4442 to S4446): with its 5 pictures the floor of 1,534 no
-  // longer caught the mastery stories' pictures dropping out of the read; it moves by five for each story.
-  const NAME_FLOOR = 1559; const hits = []; let read = 0; let readMastery = 0;
+  // 1,564 since pass OM's six pre-K math stories of writer WA (S4442 to S4471): with their 30 pictures the floor of 1,534 no longer
+  // caught the mastery stories' pictures dropping out of the read; it moves by five for each story.
+  const NAME_FLOOR = 1564; const hits = []; let read = 0; let readMastery = 0;
   for (const [id, st] of [...Object.entries(STORIES), ...Object.entries(COURSE_STORIES), ...Object.entries(MASTERY_STORIES)]) {
     if (!['PK3', 'PK4', 'K', '1'].includes(gradeOf(id))) continue; const names = namesIn(st.words || []);
     for (const serial of [st.art, ...(st.more || []).map((m) => m.serial)]) { read++; if (Object.hasOwn(MASTERY_STORIES, id)) readMastery++; const found = named(names, promptOf[serial] || ''); if (found.length) hits.push(`${serial} (${found.join(', ')})`); } }

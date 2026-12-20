@@ -9527,6 +9527,37 @@ STORIES['adding-to-5'] = {
     '[slowly, warmly] When more come, count them all to find how many there are now.',
   ],
 };
+// Pass OM (writer WA), taking-from-5. The little gray one: Ibrahim counts five kittens in the basket next door; two go to a new
+// home, and the next morning he says five without looking, then stops himself: some went away, so he must count the ones that are
+// still here. Five take away two leaves three, and later three take away two leaves one, both sums the lesson's own. Dad says
+// only that the last kitten is theirs. Each kitten is its own color (gray, orange, black, white and striped), so a painting keeps
+// each count plain; a grown-up is beside the basket in every picture, and the kittens stay in the basket or in a lap.
+STORIES['taking-from-5'] = {
+  about: 'five kittens in a basket next door, a boy who answers without looking, and the little gray one that is left',
+  more: [{ serial: 'S4468', after: 2, alt: 'The boy at the breakfast table with a slice of toast in his hand, answering his dad with a big easy smile, his eyes on his toast' }, { serial: 'S4469', after: 4, alt: 'The boy kneeling by the basket with three kittens in it now, one gray, one black and one striped, pointing at them and counting, his dad crouching beside him' }, { serial: 'S4470', after: 5, alt: 'The basket with one little gray kitten in it, looking up, the boy leaning over it with a soft smile, his dad and his neighbor behind him' }, { serial: 'S4471', after: 6, alt: 'The boy sitting on the porch floor with the little gray kitten curled in his lap, both his hands around it, his dad sitting beside him' }],
+  title: 'The little gray one', art: 'S4467', cast: [],
+  alt: 'A small boy kneeling by a wide basket of five kittens in a soft heap, one gray, one orange, one black, one white and one striped, his neighbor sitting beside the basket',
+  words: [
+    'Next door, the neighbor had a basket of kittens, all in one soft heap. Ibrahim counted the heads. One, two, three, four, five!',
+    'That day, a family came and took two kittens home.',
+    'The next morning, Dad asked, How many kittens are next door now? Five, said Ibrahim, and he did not even look.',
+    'Then he stopped. No, wait, said Ibrahim. Some went away, so there are fewer, and I have to count the ones that are still here!',
+    'He went to the basket with Dad and counted. One, two, three, said Ibrahim. Five take away two leaves three!',
+    'After lunch, two more kittens went to new homes, and Ibrahim looked again. Three take away two leaves one, he said, the little gray one.',
+    'Dad smiled. That one is coming home with us, he said. Ibrahim sat down, and he held the little gray kitten very gently in his lap.',
+    'When some go away, count only the ones that are left.',
+  ],
+  audio: [
+    '[warmly] Next door, the neighbor had a basket of kittens, all in one soft heap. [calmly] Ibrahim counted the heads. [in a clear, sunny voice, excited] One, two, three, four, five!',
+    '[calmly] That day, a family came and took two kittens home.',
+    '[calmly] The next morning, Dad asked, [in a deep, easy voice, curious] How many kittens are next door now? [in a clear, sunny voice, cheerful] Five, said Ibrahim, [playful] and he did not even look.',
+    '[pause] [slowly] Then he stopped. [in a clear, sunny voice, surprised] No, wait, said Ibrahim. [in a clear, sunny voice, thoughtful] Some went away, so there are fewer, and I have to count the ones that are still here!',
+    '[calmly] He went to the basket with Dad and counted. [in a clear, sunny voice, thoughtful] One, two, three, said Ibrahim. [in a clear, sunny voice, proudly] Five take away two leaves three!',
+    '[calmly] After lunch, two more kittens went to new homes, and Ibrahim looked again. [in a clear, sunny voice, gently] Three take away two leaves one, he said, the little gray one.',
+    '[warmly] Dad smiled. [in a deep, easy voice, warmly] That one is coming home with us, he said. [slowly] Ibrahim sat down, and he held the little gray kitten very gently in his lap.',
+    '[slowly, warmly] When some go away, count only the ones that are left.',
+  ],
+};
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

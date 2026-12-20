@@ -9433,6 +9433,37 @@ STORIES['morning-and-afternoon'] = {
     '[slowly, warmly] Morning comes before lunch, and afternoon comes after lunch.',
   ],
 };
+// Pass OM (writer WA), our-class-graph. A dog or a fish? Mom will paint a dog or a fish on the toy box, and Felipe asks the
+// family; the answers mix up in his head, so he lays down one picture card for each person, each card the same size, the dog row
+// and the fish row starting at the same edge of the rug, and he reads the longer row himself. Mom says only what she likes best.
+// The cards are picture cards as big as a hand; the paint and the brush stay with Mom. Three cards and one card are the
+// only counts a picture shows, after Felipe has counted them.
+STORIES['our-class-graph'] = {
+  about: 'a plain toy box waiting for its picture, a family whose answers get mixed up, and a boy who lays down one card for each person',
+  more: [{ serial: 'S4453', after: 1, alt: 'The boy standing by his grandpa\'s big armchair, asking him a question, the grandpa leaning down to answer with a smile' }, { serial: 'S4454', after: 2, alt: 'The boy kneeling on a rug, laying down one picture card with a dog on it at the edge of the rug, a small stack of cards in his other hand, his mom beside him' }, { serial: 'S4455', after: 5, alt: 'Two rows of cards on the rug, a row of three dog cards and under it a row of one fish card, both rows starting at the same edge, the boy pointing at the dog row, his mom beside him' }, { serial: 'S4456', after: 6, alt: 'The toy box with a big brown dog painted on its lid and one little fish in the corner, the boy hugging the box, his mom holding her paintbrush and his grandpa pointing at the little fish' }],
+  title: 'A dog or a fish?', art: 'S4452', cast: [],
+  alt: 'A mom kneeling by a plain wooden toy box with a paintbrush in her hand, asking her small boy a question, the boy standing beside the box',
+  words: [
+    'Mom had a paintbrush and a plain toy box. Should I paint a dog or a fish on the lid? she asked. Felipe, will you ask everybody?',
+    'Felipe asked Dad, and then he asked Grandpa. But when he ran back, the answers were all mixed up in his head. Was it dog, dog, fish, or fish, fish, dog?',
+    'So Felipe got his picture cards, all the same size. This time he laid down one card for each person.',
+    'I like the dog best, said Mom, so one dog card went on the rug. Dad liked the dog too, and his card went beside hers. Grandpa liked the fish, so his fish card started a new row, under the dog row.',
+    'Felipe liked the dog best himself, and in the dog row went his own card. Both rows started at the edge of the rug.',
+    'Felipe said, The dog row is longer! One, two, three dog cards, he said, and just one fish card for Grandpa.',
+    'So Mom painted a big brown dog on the lid. In the corner she painted one little fish, for Grandpa.',
+    'One picture for each person, in its row, and the longer row has more.',
+  ],
+  audio: [
+    '[warmly] Mom had a paintbrush and a plain toy box. [in a soft, smiling voice, curious] Should I paint a dog or a fish on the lid? she asked. Felipe, will you ask everybody?',
+    '[cheerful] Felipe asked Dad, and then he asked Grandpa. [slowly] But when he ran back, the answers were all mixed up in his head. [puzzled] Was it dog, dog, fish, or fish, fish, dog?',
+    '[pause] [thoughtful] So Felipe got his picture cards, all the same size. [calmly] This time he laid down one card for each person.',
+    '[in a soft, smiling voice, cheerful] I like the dog best, said Mom, [calmly] so one dog card went on the rug. Dad liked the dog too, and his card went beside hers. Grandpa liked the fish, so his fish card started a new row, under the dog row.',
+    '[warmly] Felipe liked the dog best himself, and in the dog row went his own card. [calmly] Both rows started at the edge of the rug.',
+    'Felipe said, [in a quick, bright voice, excited] The dog row is longer! [in a quick, bright voice, proudly] One, two, three dog cards, he said, and just one fish card for Grandpa.',
+    '[cheerful] So Mom painted a big brown dog on the lid. [warmly] In the corner she painted one little fish, for Grandpa.',
+    '[slowly, warmly] One picture for each person, in its row, and the longer row has more.',
+  ],
+};
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

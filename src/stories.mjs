@@ -9402,6 +9402,37 @@ STORIES['now-next-later'] = {
     '[slowly, warmly] Now is what we do right now, next comes right after, and later is some time from now.',
   ],
 };
+// Pass OM (writer WA), morning-and-afternoon. Where did the sunny spot go? Dalton sets his plant in a sunny spot by the kitchen
+// window in the morning, before lunch; after lunch the spot is gone, and he finds a new one by the front window, on the other side
+// of the house, and says himself that it is afternoon now and the sun is on this side. Grandma says only what the lesson says: in
+// the afternoon the sun is on the other side of the sky, going down, and we never look right at it. No picture shows the sun, only
+// a patch of sunlight on a floor, and nobody in a picture looks up at the sky. The pot is small and light, and has no water in it.
+STORIES['morning-and-afternoon'] = {
+  about: 'a little plant in a blue pot, a sunny spot on the kitchen floor that is gone after lunch, and a boy who finds where the sun went',
+  more: [{ serial: 'S4448', after: 1, alt: 'The boy kneeling on the kitchen floor, setting the blue pot down in a bright patch of sunlight under the kitchen window' }, { serial: 'S4449', after: 2, alt: 'The boy standing over the blue pot by the kitchen window, the floor all in shade now, his hands out and his mouth open in surprise' }, { serial: 'S4450', after: 3, alt: 'The boy in the front room with the blue pot in both hands, looking down at a bright patch of sunlight on the floor by the front window' }, { serial: 'S4451', after: 5, alt: 'The boy and his grandma sitting on the floor of the front room beside the blue pot, which stands in the patch of sunlight, the boy pointing at the bright floor' }],
+  title: 'Where did the sunny spot go?', art: 'S4447', cast: [],
+  alt: 'A small boy holding a little green plant in a blue pot in both hands, looking around the kitchen, his grandma beside him',
+  words: [
+    'Dalton had a little plant in a blue pot. A plant needs sunlight, Grandma had told him, so Dalton looked for some.',
+    'In the morning, before lunch, he found a sunny spot on the floor by the kitchen window. He set the pot right in it.',
+    'After lunch, Dalton came back to look. The sunny spot was gone! His little plant sat all alone in the shade.',
+    'Dalton said, Where did the sun go? He picked up the pot and walked through the house, looking. By the front window, on the other side of the house, a new sunny spot lay on the floor.',
+    'The sun was on the kitchen side in the morning, before lunch, he told Grandma. Now it is afternoon, and the sun is on this side!',
+    'Yes, said Grandma. In the afternoon, the sun is on the other side of the sky, going down. We never look right at it, but a sunny spot shows us which side it is on.',
+    'So the plant got two homes. It had a kitchen home for the morning, and after lunch Dalton carried it to its afternoon home.',
+    'Morning comes before lunch, and afternoon comes after lunch.',
+  ],
+  audio: [
+    '[warmly] Dalton had a little plant in a blue pot. [calmly] A plant needs sunlight, Grandma had told him, so Dalton looked for some.',
+    '[cheerful] In the morning, before lunch, he found a sunny spot on the floor by the kitchen window. [calmly] He set the pot right in it.',
+    '[calmly] After lunch, Dalton came back to look. [surprised] The sunny spot was gone! [slowly] His little plant sat all alone in the shade.',
+    '[pause] Dalton said, [in a light, quick voice, puzzled] Where did the sun go? [calmly] He picked up the pot and walked through the house, looking. [delighted] By the front window, on the other side of the house, a new sunny spot lay on the floor.',
+    '[in a light, quick voice, thoughtful] The sun was on the kitchen side in the morning, before lunch, he told Grandma. [in a light, quick voice, excited] Now it is afternoon, and the sun is on this side!',
+    '[in a low, warm voice, gently] Yes, said Grandma. In the afternoon, the sun is on the other side of the sky, going down. We never look right at it, but a sunny spot shows us which side it is on.',
+    '[cheerful] So the plant got two homes. [warmly] It had a kitchen home for the morning, and after lunch Dalton carried it to its afternoon home.',
+    '[slowly, warmly] Morning comes before lunch, and afternoon comes after lunch.',
+  ],
+};
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

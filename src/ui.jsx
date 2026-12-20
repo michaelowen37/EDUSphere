@@ -3364,11 +3364,13 @@ const om5uiPieces = (sc, e) => sc.pieces.map((p, i) => {
   if (p.what === 'shadow') return <g key={i} data-om5="shadow" opacity="0.62">{p.polys.map((poly, j) => <path key={j} d={om5uiPath(poly)} fill="#2F2F33" />)}</g>;
   if (p.what === 'thing') { const look = OM5UI_COLORS[p.t] || {}; const w = p.t === 'tree' ? 1.1 : 0.9;
     return <g key={i} data-om5="thing" data-om5-thing={p.t}>{p.parts.map((part, j) => <path key={j} d={om5uiPath(part.pts)} fill={look[part.role] || e} stroke={look[part.role] && part.role !== 'inner' && part.role !== 'wing' && part.role !== 'muzzle' ? e : 'none'} strokeWidth={w} strokeLinejoin="round" />)}</g>; }
-  // The flashlight lies on the floor, its lens toward the wall and its body toward the one who looks, its switch on top.
-  if (p.what === 'flashlight') { const [x, y] = p.at;
-    return <g key={i} data-om5="flashlight" transform={`translate(${x} ${y}) rotate(135)`}>
-      <rect x="4" y="-4" width="17" height="8" rx="2" fill="#4A86C5" stroke={e} strokeWidth="1" /><path d="M0 -6 L5 -4.5 L5 4.5 L0 6 Z" fill="#C3CBD3" stroke={e} strokeWidth="1" strokeLinejoin="round" />
-      <ellipse cx="0" cy="0" rx="1.6" ry="6" fill={p.on ? '#FFE680' : '#9AA3AD'} stroke={e} strokeWidth="0.8" /><rect x="11" y="-5.6" width="4" height="2" rx="0.8" fill={p.on ? '#E4473B' : '#6B7178'} /></g>; }
+  // The flashlight lies on the floor, its lens toward the wall and its body toward the one who looks, its switch on top. In a row of toys
+  // (since pass OM, the fix engineer) it lies on its side, lens to the left and switch on top (turn 0), drawn larger (size), its outlines
+  // kept one unit wide.
+  if (p.what === 'flashlight') { const [x, y] = p.at; const sc = p.size || 1; const sw = (n) => n / sc;
+    return <g key={i} data-om5="flashlight" transform={`translate(${x} ${y}) rotate(${typeof p.turn === 'number' ? p.turn : 135}) scale(${sc})`}>
+      <rect x="4" y="-4" width="17" height="8" rx="2" fill="#4A86C5" stroke={e} strokeWidth={sw(1)} /><path d="M0 -6 L5 -4.5 L5 4.5 L0 6 Z" fill="#C3CBD3" stroke={e} strokeWidth={sw(1)} strokeLinejoin="round" />
+      <ellipse cx="0" cy="0" rx="1.6" ry="6" fill={p.on ? '#FFE680' : '#9AA3AD'} stroke={e} strokeWidth={sw(0.8)} /><rect x="11" y="-5.6" width="4" height="2" rx="0.8" fill={p.on ? '#E4473B' : '#6B7178'} /></g>; }
   // The lamp stands on the floor: a round base, a pole, and a shade tipped toward the toy, its bulb lit when it is on.
   if (p.what === 'lamp') { const [bx, by] = p.base; const [hx, hy] = p.head;
     return <g key={i} data-om5="lamp">{p.on ? <circle cx={hx} cy={hy + 6} r="16" fill="#FFF3B0" opacity="0.75" /> : null}
@@ -3885,7 +3887,9 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   // Shadow play and Where shadows fall (pass OM, engineer E5): a toy, its shadow, a wall, a room with a lamp, the grass or the sky (OM5Shade).
   // A light and shadows picture (pass OM, engineer E5): a toy or a row of toys at 150, a shadow on the wall alone at 180 (so a yes or no
   // about it keeps Check answer above a 375 by 667 phone's fold), and a whole room, lamp or sky scene at 300.
-  if (visual.kind === 'shade') return <div style={{ padding: '6px 0' }}><OM5Shade show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : (/^toys?\./.test(visual.show || '') ? 150 : /^onwall\./.test(visual.show || '') ? 180 : 300))} paper /></div>;
+  // A row of toys draws at 300, as other first lines' rows of things do (since pass OM, the fix engineer, the screen read's B-S2: at 150
+  // each toy drew about 22 pixels); a toy alone at 150, a shadow on the wall alone at 180, a scene at 300.
+  if (visual.kind === 'shade') return <div style={{ padding: '6px 0' }}><OM5Shade show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : (/^toy\./.test(visual.show || '') ? 150 : /^toys\./.test(visual.show || '') ? 300 : /^onwall\./.test(visual.show || '') ? 180 : 300))} paper /></div>;
   // The sky (pass OM, engineer E6): the sun, the moon, a cloud or the stars alone at 130 (so a yes or no about one keeps Check answer above
   // a 375 by 667 phone's fold), a row of them at 300, and a whole day or night sky at 250 (OM6Sky).
   if (visual.kind === 'sky') return <div style={{ padding: '6px 0' }}><OM6Sky show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : (/^row\./.test(visual.show || '') ? 300 : /^(?:day|night)/.test(visual.show || '') ? 250 : 130))} paper /></div>;

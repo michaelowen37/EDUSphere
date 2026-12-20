@@ -6849,7 +6849,7 @@ function PREK3_MODULES() { return [
       // her, on the first line, which names her (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of her four toys shows.
       pictures: [{ serial: 'P258', alt: 'A small girl with black hair pinned back with two star barrettes and warm brown skin in a mint-green cardigan, kneeling on a classroom rug and setting her toy cat down in front of a flashlight that lies on the rug and shines at a plain cream wall, where the dark shadow of the cat shows, pointy ears and a long tail, her teacher kneeling right beside her, a woman with dark brown hair in a short bob and olive skin in a mustard-yellow cardigan, both smiling', step: 0 }],
       script: [
-        { say: 'Rania plays with light and shadows with her teacher. She has a flashlight and her toys, a cat, a duck, a bunny and a teddy bear!', show: { kind: 'shade', show: 'toys.cat.duck.bunny.bear' } },
+        { say: 'Rania plays with light and shadows with her teacher. She has a flashlight and her toys, a cat, a duck, a bunny and a teddy bear!', show: { kind: 'shade', show: 'toys.flashlight.cat.duck.bunny.bear' } },
         { say: 'A flashlight makes light. Rania lays the flashlight on the floor, and it shines on the wall. Never shine a flashlight in anyone\'s eyes.', show: { kind: 'shade', show: 'wall.none.on' } },
         { say: 'Rania sets her toy cat in front of the flashlight. Look at the wall! There is a dark shape behind the cat. That dark shape is a shadow.', show: { kind: 'shade', show: 'wall.cat.mid.on' } },
         { say: 'The cat blocks the flashlight\'s light, so the light cannot reach the wall behind it. A shadow is the dark shape behind a thing that blocks the light.', show: { kind: 'shade', show: 'wall.cat.mid.on' } },
@@ -43669,7 +43669,8 @@ export const OM5_SUN = { low: 22, high: 62 };
 const om5Other = (side) => (side === 'left' ? 'right' : side === 'right' ? 'left' : null);
 // A token read: its kind and parts, or null for one the scenes do not draw.
 //   toy.cat                      the toy alone
-//   toys.cat.duck.bunny.bear     toys side by side
+//   toys.cat.duck.bunny.bear     toys side by side; toys.flashlight.cat... with the flashlight first, lying down and off (since pass OM, the
+//                                fix engineer: Shadow play's first line names it, the screen read's B-S2)
 //   onwall.cat                   the cat's shadow on a lit wall (at the middle size); onwall.cat.near / .mid / .far, sized; onwall.none, an empty wall
 //   wall.cat.mid.on              a flashlight on the floor shining at a wall, the cat between (on or off; .left or .right moves the cat aside)
 //   wall.none.on                 the flashlight shining at the wall with nothing in its light
@@ -43680,7 +43681,8 @@ const om5Other = (side) => (side === 'left' ? 'right' : side === 'right' ? 'left
 //   sun.tree.low.left            the sun low (or high) on one side, and the tree with its shadow on the grass
 export const om5Read = (token) => { const p = String(token).split('.'); const [kind] = p; const side = (s) => s === 'left' || s === 'right'; const toy = (t) => OM5_TOYS.includes(t);
   if (kind === 'toy' && p.length === 2 && toy(p[1])) return { kind, t: p[1] };
-  if (kind === 'toys' && p.length >= 3 && p.length <= 5 && p.slice(1).every(toy) && new Set(p.slice(1)).size === p.length - 1) return { kind, ts: p.slice(1) };
+  if (kind === 'toys') { const light = p[1] === 'flashlight'; const ts = p.slice(light ? 2 : 1);
+    if (ts.length >= (light ? 1 : 2) && ts.length <= 4 && ts.every(toy) && new Set(ts).size === ts.length) return { kind, ts, light }; return null; }
   if (kind === 'onwall' && p.length === 2 && (toy(p[1]) || p[1] === 'none')) return { kind, t: p[1] === 'none' ? null : p[1], d: p[1] === 'none' ? null : 'mid', sized: false };
   if (kind === 'onwall' && p.length === 3 && toy(p[1]) && ['near', 'mid', 'far'].includes(p[2])) return { kind, t: p[1], d: p[2], sized: true };
   if (kind === 'wall' && p.length === 3 && p[1] === 'none' && ['on', 'off'].includes(p[2])) return { kind, t: null, d: null, on: p[2] === 'on', shift: null };
@@ -43715,8 +43717,11 @@ const om5CastFloor = (t, X0, Z0, k, ray, o) => om5Outline(t).map((poly) => poly.
   return [om5R(o[0] + X - OM5_S * Z0), om5R(o[1] + OM5_S * Z0 + OM5_FLOOR_DEEP * (Z - Z0))]; }));
 // The scenes. Each gives its width and height, its pieces in drawing order (the screen draws each by its what), and its facts.
 export const om5Scene = (token) => { const s = om5Read(token); if (!s) return null; const facts = om5Facts(token); const pieces = [];
-  if (s.kind === 'toy' || s.kind === 'toys') { const ts = s.kind === 'toy' ? [s.t] : s.ts;
-    ts.forEach((t, i) => pieces.push({ what: 'thing', t, parts: om5Placed(t, [50 + 100 * i, 86], 1) })); return { w: 100 * ts.length, h: 90, pieces, facts, token }; }
+  // A row of toys, each in a cell 100 wide, standing on the row's foot; the flashlight, when the row has it, lies in the first cell, off,
+  // drawn at 3.2 times its size in a scene so it is about as long as a toy is tall.
+  if (s.kind === 'toy' || s.kind === 'toys') { const ts = s.kind === 'toy' ? [s.t] : s.ts; const lead = s.light ? 1 : 0;
+    if (lead) pieces.push({ what: 'flashlight', at: [17, 64], on: false, size: 3.2, turn: 0 });
+    ts.forEach((t, i) => pieces.push({ what: 'thing', t, parts: om5Placed(t, [50 + 100 * (i + lead), 86], 1) })); return { w: 100 * (ts.length + lead), h: 90, pieces, facts, token }; }
   if (s.kind === 'onwall') { const k = 0.42; const w = 110; const h = 112; const base = 104;
     pieces.push({ what: 'wall', pts: [[0, 0], [w, 0], [w, base], [0, base]] }, { what: 'floor', pts: [[0, base], [w, base], [w, h], [0, h]] });
     if (s.t) { const g = om5Grow(s.d) * k; pieces.push({ what: 'glow', cx: 55, cy: 56, rx: 52, ry: 48 }, { what: 'shadow', polys: om5Outline(s.t).map((poly) => poly.map(([x, y]) => [om5R(55 + g * x), om5R(base - g * y)])) }); }
@@ -43769,7 +43774,7 @@ export const om5Name = (t) => (om5Has(t) ? OM5_THINGS[t].name : t);
 export const om5Of = (c) => { const m = /^shade:([a-z.]+)$/.exec(String(c)); return m && om5Read(m[1]) ? m[1] : null; };
 export const om5Said = (c) => { const tok = om5Of(c); if (!tok) return null; const s = om5Read(tok); const T = s.t ? om5Name(s.t) : null;
   if (s.kind === 'toy') return `the ${OM5_THINGS[s.t].toy}`;
-  if (s.kind === 'toys') return `the ${s.ts.map((t) => OM5_THINGS[t].toy).join(', ')}`;
+  if (s.kind === 'toys') return `the ${[...(s.light ? ['flashlight'] : []), ...s.ts.map((t) => OM5_THINGS[t].toy)].join(', ')}`;
   if (s.kind === 'onwall') return !s.t ? 'the empty wall' : s.sized ? `the ${T}'s ${OM5_SIZE_SAID[s.d]} shadow` : `the ${T}'s shadow`;
   if (s.kind === 'wall') return `the flashlight ${s.on ? 'on' : 'off'}` + (s.t ? ` and the ${T}` : '');
   if (s.kind === 'lamp') return `the lamp ${s.on ? 'on' : 'off'} beside the ${T}`;
@@ -43781,7 +43786,7 @@ export const om5Said = (c) => { const tok = om5Of(c); if (!tok) return null; con
 const OM5_HEARD = { cat: 'cats?', duck: 'ducks?', bunny: 'bunn(?:y|ies)', bear: '(?:teddy )?bears?', tree: 'trees?', flashlight: 'flashlights?', lamp: 'lamps?', sun: 'sun', shadow: 'shadows?', wall: 'walls?' };
 export const om5Heard = (w) => OM5_HEARD[w] || null;
 export const om5Nouns = (v) => { const s = v && typeof v.show === 'string' ? om5Read(v.show) : null; if (!s) return [];
-  const ts = s.kind === 'toys' ? s.ts : s.t ? [s.t] : []; const light = { wall: 'flashlight', lamp: 'lamp', sky: 'sun', sun: 'sun' }[s.kind];
+  const ts = s.kind === 'toys' ? s.ts : s.t ? [s.t] : []; const light = s.kind === 'toys' && s.light ? 'flashlight' : { wall: 'flashlight', lamp: 'lamp', sky: 'sun', sun: 'sun' }[s.kind];
   return [...ts, ...(light ? [light] : []), ...(s.kind === 'onwall' ? (s.t ? ['shadow'] : ['wall']) : [])]; };
 // The banks (pass OM, engineer E5). Every answer is read from om5Facts or from the things table, never written per question; every
 // reason after a wrong tap says why the tapped one does not fit, in the lesson's own words, and never names the answer.

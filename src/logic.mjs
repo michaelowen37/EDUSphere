@@ -59646,6 +59646,28 @@ export const WONDER = [
     closing: 'With a grown-up, find a big ball. Where is its top right now?',
   },
   {
+    id: 'w-early-where-the-shadow-went',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'Click! The flashlight goes off, and the shadow is gone. Did the shadow go somewhere?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad let me click the flashlight off and on, fast. My bear\'s shadow was never late! Technically, the light makes it new each time.' },
+      { voice: 'An artist says', says: 'My hands made a shadow bird for Mom. Click! No light, no bird. My hands were still a bird! I think hands keep shapes.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother turned off my lamp. Every shadow went. Her hand still held mine! I believe the dark takes only shadows.' },
+      { voice: 'A skeptic says', says: 'Where does my lap go when I stand up? Grandpa stood up, and his was gone too! I think shadows are like laps.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One evening my dad and I made shadows on the wall of my room, with his flashlight and my toy bear. We laid the flashlight on the floor, so that it shone at the wall and never at our eyes. I stood my bear in front of it, and the bear\'s shadow stood on the wall, with two round ears. Then my dad let me press the button. The light went off with a click, and the shadow was gone. I wanted to know where it had gone. Had it slid under my bed? Had it run out into the hall? I thought of a way to check. If a shadow goes away to some place, it needs time to get back. So I pressed the button again and watched the wall. The shadow was there before I could blink. It stood in the very same spot, with the very same ears. I pressed the button off and on ten times, as fast as my thumb could go. The shadow was never late, not even once. Nothing could run out to the hall and back that fast. Technically, a shadow is the dark shape where my bear blocks the light. With no light, there is nothing to block, so there is no shadow anywhere at all. It did not go to some place and wait. The light made a new one each time, right where the old one had been. My bear just stood there, ready.' },
+      { voice: 'An artist', says: 'My mom showed me how to make a bird with my hands. I hooked my two thumbs together, and I spread my fingers out for wings. She held the flashlight so that it shone at the wall, and I held my hands up in its light. A big dark bird sat on the wall! When I waved my fingers, its wings went up and down. Then my mom turned the flashlight off, and the bird was gone from the wall. I looked down at my hands. My thumbs were still hooked together, and my fingers were still spread out wide. I could only just see them in the dim room. My hands were still a bird, and only the wall had stopped showing it. I think the shape did not go anywhere. I think my hands kept it the whole time. I make the bird, and the light only carries its shape across to the wall. When my mom turned the flashlight on again, I did not have to make anything new. The bird flew back to the wall, since it had been in my hands all along. Now, when I am in bed with the light off, I sometimes hook my thumbs together. Nobody can see it, but I know there is a bird.' },
+      { voice: 'A grandparent of faith', says: 'At my grandmother\'s house I slept in the little room beside the kitchen. A lamp stood on the table by my bed, and it put shadows on the wall. There was the shadow of my rag doll, and the shadow of the chair, and the tall shadow of my grandmother when she came to hear my prayers. One night I asked her not to turn the lamp off. I did not want the shadows to go, and I did not know what else the dark might take. She sat down on my bed, and she took my hand. Then she reached over and turned off the lamp. The shadows went, every one of them. But her hand was still around mine, as warm as before. My doll was still under my arm, and the quilt was still on my knees. My grandmother told me a line from a psalm. It says that the dark and the light are both alike to God. She said that he could see the two of us just as well with the lamp off. I believe the dark takes only shadows. Everything that was really in my room stayed there all night. In the morning the sun came in, and the shadows came back to the wall, as if they had never been away.' },
+      { voice: 'A skeptic', says: 'I had a question about my lap. When I sit down, I have one, and my little sister can sit on it. When I stand up, it is gone. Where does my lap go? I looked behind me, and I looked on the chair. I asked my grandpa, and he said that he had never thought about it. So he stood up out of his chair, and we looked for his lap. His lap was gone too. Then he sat down, and there it was again, in the same place as always. I thought about that for a long time. My lap is not a thing like my shoe, which is somewhere even when I cannot find it. My lap is only there while my legs make it. I think a shadow is like a lap. A shadow is only there while a light and a toy make it together. Turn off the flashlight, and nothing is making it, so there is no shadow to go anywhere. I am not sure I have it all the way right. A lap is something a person can sit on, and nobody can sit on a shadow. But both of them come back the moment you make them again. Then I made a fist, and I opened my hand, and I wondered where my fist had gone.' },
+    ],
+    closing: 'With a grown-up, make a hand shadow. Can you make it go and come back?',
+  },
+  {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',
     stage: 'growing',

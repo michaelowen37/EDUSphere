@@ -10900,7 +10900,7 @@ function PREK_MODULES() { return [
         { say: 'Lunch comes in the middle of the day. Before lunch is the morning, and after lunch, all the way until supper, is the afternoon.', show: { kind: 'day', show: ['lunch'] } },
         { say: 'In the afternoon, after lunch, Valeria has rest time, lying down quietly on her mat. Does Valeria rest in the afternoon? Yes, right after lunch!', show: { kind: 'day', show: ['rest'] } },
         { say: 'Next, Valeria plays at the park, with her teacher right beside her, while the sun starts to go down.', show: { kind: 'day', show: ['park'] } },
-        { say: 'Then comes supper, and last of all, bedtime, when the moon is out. Every family\'s day is a little different, and that is okay.', show: { kind: 'day', show: ['supper', 'bed'] } },
+        { say: 'Then comes supper, and last of all, bedtime, when the moon is out. Valeria\'s day ends at bedtime. Every family\'s day is a little different, and that is okay.', show: { kind: 'day', show: ['supper', 'bed'] } },
         // The skies: what the sun's place says, and that we never look right at the sun.
         { say: 'We never look right at the sun, but a picture can show where it is. In the morning, the sun is low on one side, just up over the hill. In the afternoon, the sun is on the other side of the sky, going down.', show: { kind: 'day', show: ['morning1', 'afternoon1'] } },
         // The sky kind, both ways, the two skies the other way round from the line before.
@@ -10908,11 +10908,11 @@ function PREK_MODULES() { return [
         // The part kind, both ways.
         { say: 'Which one does Valeria do in the morning? Breakfast! It is in the morning, before lunch. Which one does Valeria do in the afternoon? The park! It is in the afternoon, after lunch.', show: { kind: 'day', show: ['park', 'breakfast'] } },
         // The before and after kind, both ways and about another thing of the day.
-        { say: 'Which one comes in the afternoon? The park! It comes after lunch, while the sun starts to go down. And which one comes in the morning? Waking up, when the sun comes up.', show: { kind: 'day', show: ['park', 'wake'] } },
-        { say: 'Before means it comes earlier, and after means it comes later. What does Valeria do before lunch? She plays with blocks, in the morning! And what does Valeria do after lunch? She has rest time, lying down quietly on her mat.', show: { kind: 'day', show: ['blocks', 'rest'] } },
-        { say: 'And what does Valeria do after the park, when the sun is going down? She eats supper! Is waking up after the park? No, waking up comes before the park, not after.', show: { kind: 'day', show: ['supper', 'wake'] } },
+        { say: 'In Valeria\'s day, which one comes in the afternoon? The park! It comes after lunch, while the sun starts to go down. And in Valeria\'s day, which one comes in the morning? Waking up, when the sun comes up.', show: { kind: 'day', show: ['park', 'wake'] } },
+        { say: 'Before means it comes earlier, and after means it comes later. In Valeria\'s day, what does she do before lunch? She plays with blocks, in the morning! And in Valeria\'s day, what does she do after lunch? She has rest time, lying down quietly on her mat, right after lunch.', show: { kind: 'day', show: ['blocks', 'rest'] } },
+        { say: 'And in Valeria\'s day, what does she do after the park, when the sun is going down? She eats supper! In Valeria\'s day, is playing with blocks after the park? No, playing with blocks comes before the park, not after.', show: { kind: 'day', show: ['supper', 'blocks'] } },
         // The yes or no kind, before and after, then the morning and the afternoon.
-        { say: 'Is breakfast before lunch? Yes! Breakfast comes before lunch, in the morning, when the sun is low. Is supper before lunch? No, supper comes after lunch, and after the park too.', show: { kind: 'day', show: ['breakfast', 'supper'] } },
+        { say: 'In Valeria\'s day, is breakfast before lunch? Yes! Breakfast comes before lunch, in the morning, when the sun is low. In Valeria\'s day, is supper before lunch? No, supper comes after lunch, and after the park too.', show: { kind: 'day', show: ['breakfast', 'supper'] } },
         { say: 'Does Valeria play at the park in the morning? No! She plays at the park in the afternoon, after lunch. Does Valeria eat breakfast in the morning? Yes, she eats breakfast in the morning, before lunch, when the sun is low.', show: { kind: 'day', show: ['park', 'breakfast'] } },
         // The next and later kind.
         { say: 'Now means what we are doing right now. Now Valeria has rest time, lying on her mat. What comes next? The park, which comes right after rest time, in the afternoon!', show: { kind: 'day', show: ['rest', 'park'] } },
@@ -43104,7 +43104,8 @@ function om1Part4(rng) { const part = pick(rng, ['morning', 'afternoon']); const
   // them a triple dose kept the pairs the other kinds had not used (the tiles-alone child, 56.9 percent in a dose).
   // Two ways of asking each part, so a round that avoids the last two rounds' ways still asks the morning about as often as the afternoon
   // (with one way each, a triple dose asked the morning 59 percent of the time, and the tiles alone read 57.7 percent).
-  const ask = pick(rng, [`Which one does Valeria do in the ${part}?`, `Which one comes in the ${part}?`]);
+  // Each way names Valeria, so the part of the day asked is hers, never the child's own (a class may go to the park in the morning).
+  const ask = pick(rng, [`Which one does Valeria do in the ${part}?`, `In Valeria's day, which one comes in the ${part}?`]);
   return { type: 'choice', story: null, prompt: ask, choices: shuffle(rng, [`day:${m}`, `day:${a}`]), answer: `day:${ans}`, aboutWords: om1KindKey('part', m, a),
     explain: `${om1Cap(om1Name(ans))}. It is in the ${part}, ${OM1_EDGE[part]} lunch.`, visual: null, explainVisual: null,
     whyNot: { [`day:${other}`]: { name: om1Cap(om1Name(other)), why: `is in the ${op}, ${OM1_EDGE[op]} lunch.` } }, alsoRight: [] }; }
@@ -43116,18 +43117,29 @@ function om1Sky4(rng) { const m = pick(rng, ['morning1', 'morning2']); const a =
   return { type: 'choice', story: null, prompt: `Which picture shows the ${part}?`, choices: shuffle(rng, [`day:${m}`, `day:${a}`]), answer: `day:${ans}`, aboutWords: om1Keys(m, a),
     explain: `The ${part}. It has ${OM1_SUN[part]}.`, visual: null, explainVisual: null,
     whyNot: { [`day:${other}`]: { name: `The ${op}`, why: `has ${OM1_SUN[op]}.` } }, alsoRight: [] }; }
-// What does Valeria do before lunch? After the park? (pre-K 4) A thing of her day drawn and named, never the first or the last; the tiles
+// The end of one day and the start of the next (pass OM, fix engineer FC, the cold pre-read's A-M1): a four-year-old lives a day as a
+// round, going to bed and then waking up and eating breakfast, so "Is waking up after bedtime?" or "What does Valeria do before
+// breakfast?" with bedtime offered is Yes, or bedtime, in the child's world, though the lesson's one day says otherwise. No pre-K 4 before
+// or after question sets supper or bedtime beside waking up or breakfast (the things drawn and offered, om1Wraps), and every before, after
+// and which-part question names Valeria's day, so the order asked is hers, from waking up to bedtime, as line 6 says.
+const OM1_NIGHT = ['supper', 'bed']; const OM1_START = ['wake', 'breakfast'];
+const om1Wraps = (...ts) => ts.some((t) => OM1_NIGHT.includes(t)) && ts.some((t) => OM1_START.includes(t));
+// In Valeria's day, what does she do before lunch? After the park? (pre-K 4) A thing of her day drawn and named, never the first or the last; the tiles
 // are a thing on the asked side of it and a thing on the other side, either one first, before and after each half the time. One time in
 // three the three are all of the morning (breakfast drawn, waking up and playing with blocks the tiles), so a child who knows only each
 // thing's part of the day, and not the order inside the morning, must guess (the rules test's parts child passed 79.6 percent of rounds
 // when the pivot was any thing of the day).
-function om1Before4(rng) { const day = OM1_DAY4; const inPart = rng() < 1 / 3; const i = inPart ? 1 : 1 + Math.floor(rng() * (day.length - 2)); const pivot = day[i]; const rel = pick(rng, ['before', 'after']); const op = rel === 'before' ? 'after' : 'before';
-  const side = (r) => (r === 'before' ? day.slice(0, i) : day.slice(i + 1)).filter((t) => !inPart || OM1_MOMENTS[t].part === 'morning');
-  const ans = pick(rng, side(rel)); const other = pick(rng, side(op)); const P = om1Name(pivot);
-  return { type: 'choice', story: null, prompt: `What does Valeria do ${rel} ${P}?`, choices: shuffle(rng, [`day:${ans}`, `day:${other}`]), answer: `day:${ans}`, aboutWords: om1Keys(pivot, ans),
+function om1Before4(rng) { const day = OM1_DAY4; let inPart; let i; let pivot; let rel; let op; let ans; let other;
+  // Drawn again until the three things (the one drawn and the two tiles) never set the end of a day beside the start of the next
+  // (om1Wraps): a child knows supper and bedtime come before tomorrow's waking up and breakfast.
+  for (let k = 0; k < 100; k += 1) { inPart = rng() < 1 / 3; i = inPart ? 1 : 1 + Math.floor(rng() * (day.length - 2)); pivot = day[i]; rel = pick(rng, ['before', 'after']); op = rel === 'before' ? 'after' : 'before';
+    const side = (r) => (r === 'before' ? day.slice(0, i) : day.slice(i + 1)).filter((t) => !inPart || OM1_MOMENTS[t].part === 'morning');
+    ans = pick(rng, side(rel)); other = pick(rng, side(op)); if (!om1Wraps(pivot, ans, other)) break; }
+  const P = om1Name(pivot);
+  return { type: 'choice', story: null, prompt: `In Valeria's day, what does she do ${rel} ${P}?`, choices: shuffle(rng, [`day:${ans}`, `day:${other}`]), answer: `day:${ans}`, aboutWords: om1Keys(pivot, ans),
     explain: `${om1Cap(om1Name(ans))}. It comes ${rel} ${P}.`, visual: { kind: 'day', show: [pivot] }, explainVisual: null,
     whyNot: { [`day:${other}`]: { name: om1Cap(om1Name(other)), why: `comes ${op} ${P}, not ${rel}.` } }, alsoRight: [] }; }
-// Is breakfast before lunch? Is the park after rest time? Does Valeria eat breakfast in the morning? (pre-K 4) Four ways of asking, a
+// In Valeria's day, is breakfast before lunch? Is the park after rest time? Does Valeria eat breakfast in the morning? (pre-K 4) Four ways of asking, a
 // quarter of the time each, each answered Yes half the time. Two things are drawn in the order the question names them, so a child who
 // reads the left one as the earlier is right half the time; one thing is drawn for a morning or afternoon question, asked of a thing of
 // her morning or afternoon.
@@ -43135,10 +43147,12 @@ function om1YesNo4(rng) { const day = OM1_DAY4; const form = pick(rng, ['before'
   if (form === 'before' || form === 'after') {
     // Half the time the two are of one part of the day (two of the morning, or rest time and the park), so the order inside a part is
     // asked as often as the order of the parts.
+    // Two things of different parts are drawn again until they never set the end of a day beside the start of the next (om1Wraps).
     const same = rng() < 1 / 2; let [x, y] = same ? shuffle(rng, pick(rng, [OM1_PART4.morning, OM1_PART4.afternoon])).slice(0, 2) : shuffle(rng, day).slice(0, 2);
+    for (let k = 0; !same && k < 100 && om1Wraps(x, y); k += 1) [x, y] = shuffle(rng, day).slice(0, 2);
     const rel = (a, b) => (day.indexOf(a) < day.indexOf(b) ? 'before' : 'after'); if ((rel(x, y) === form) !== yes) [x, y] = [y, x];
     const X = om1Name(x); const Y = om1Name(y); const truth = rel(x, y);
-    return { type: 'choice', story: null, prompt: `Is ${X} ${form} ${Y}?`, choices: yesNo(rng), answer, aboutWords: om1Keys(x, y), explain: `${answer}. ${om1Cap(X)} comes ${truth} ${Y}.`,
+    return { type: 'choice', story: null, prompt: `In Valeria's day, is ${X} ${form} ${Y}?`, choices: yesNo(rng), answer, aboutWords: om1Keys(x, y), explain: `${answer}. ${om1Cap(X)} comes ${truth} ${Y}.`,
       visual: { kind: 'day', show: [x, y] }, explainVisual: null,
       whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${X} does not come ${form} ${Y}, but it does.` : `would mean ${X} comes ${form} ${Y}, but it comes ${truth} ${Y}.` } }, alsoRight: [] };
   }

@@ -9369,7 +9369,7 @@ STORIES['which-is-heavier'] = {
 // Pass OM (writer WA), now-next-later. The short stories of the six pre-K math lessons pass OM built: Now, next and later and Our
 // class graph at pre-K 3, and Morning and afternoon, Reading a picture graph, Adding to and Taking away at pre-K 4. In plain terms:
 // each story carries its lesson's idea at its turn, the child finds it and says it, and a grown-up says only what the lesson says.
-// Each child is a one-off of their story alone (Carmen, Felipe, Dalton, Enid, Dinah and Ibrahim, names no early-years story or
+// Each child is a one-off of their story alone (Carmen, Cruz, Dalton, Fiona, Dinah and Ibrahim, names no early-years story or
 // lesson uses), and no core cast appears. No story says left or right, and no picture shows a count before its child has counted.
 // Spoon, hat, cup: Carmen cannot wait for Grandma, who comes later, so she sets three things in a row on the breakfast table, her
 // spoon for breakfast now, her sun hat for the park next and Grandma's blue cup for later, and says which is which herself; each
@@ -9433,41 +9433,41 @@ STORIES['morning-and-afternoon'] = {
     '[slowly, warmly] Morning comes before lunch, and afternoon comes after lunch.',
   ],
 };
-// Pass OM (writer WA), our-class-graph. A dog or a fish? Mom will paint a dog or a fish on the toy box, and Felipe asks the
+// Pass OM (writer WA), our-class-graph. A dog or a fish? Mom will paint a dog or a fish on the toy box, and Cruz asks the
 // family; the answers mix up in his head, so he lays down one picture card for each person, each card the same size, the dog row
 // and the fish row starting at the same edge of the rug, and he reads the longer row himself. Mom says only what she likes best.
 // The cards are picture cards as big as a hand; the paint and the brush stay with Mom. Three cards and one card are the
-// only counts a picture shows, after Felipe has counted them.
+// only counts a picture shows, after Cruz has counted them.
 STORIES['our-class-graph'] = {
   about: 'a plain toy box waiting for its picture, a family whose answers get mixed up, and a boy who lays down one card for each person',
   more: [{ serial: 'S4453', after: 1, alt: 'The boy standing by his grandpa\'s big armchair, asking him a question, the grandpa leaning down to answer with a smile' }, { serial: 'S4454', after: 2, alt: 'The boy kneeling on a rug, laying down one picture card with a dog on it at the edge of the rug, a small stack of cards in his other hand, his mom beside him' }, { serial: 'S4455', after: 5, alt: 'Two rows of cards on the rug, a row of three dog cards and under it a row of one fish card, both rows starting at the same edge, the boy pointing at the dog row, his mom beside him' }, { serial: 'S4456', after: 6, alt: 'The toy box with a big brown dog painted on its lid and one little fish in the corner, the boy hugging the box, his mom holding her paintbrush and his grandpa pointing at the little fish' }],
   title: 'A dog or a fish?', art: 'S4452', cast: [],
   alt: 'A mom kneeling by a plain wooden toy box with a paintbrush in her hand, asking her small boy a question, the boy standing beside the box',
   words: [
-    'Mom had a paintbrush and a plain toy box. Should I paint a dog or a fish on the lid? she asked. Felipe, will you ask everybody?',
-    'Felipe asked Dad, and he asked Grandpa. But when he ran back, the answers were all mixed up in his head. Was it dog, dog, fish, or fish, fish, dog?',
-    'So Felipe got his picture cards, all the same size. This time he laid down one card for each person.',
+    'Mom had a paintbrush and a plain toy box. Should I paint a dog or a fish on the lid? she asked. Cruz, will you ask everybody?',
+    'Cruz asked Dad, and he asked Grandpa. But when he ran back, the answers were all mixed up in his head. Was it dog, dog, fish, or fish, fish, dog?',
+    'So Cruz got his picture cards, all the same size. This time he laid down one card for each person.',
     'I like the dog best, said Mom, so one dog card went on the rug. Dad liked the dog too, and his card went beside hers. Grandpa liked the fish, so his fish card started a new row, under the dog row.',
-    'Felipe liked the dog best himself, and in the dog row went his own card. Both rows started at the edge of the rug.',
-    'Felipe said, The dog row is longer! One, two, three in the dog row, he said, and one fish card for Grandpa.',
+    'Cruz liked the dog best himself, and in the dog row went his own card. Both rows started at the edge of the rug.',
+    'Cruz said, The dog row is longer! One, two, three in the dog row, he said, and one fish card for Grandpa.',
     'So Mom painted a big brown dog on the lid. In the corner she painted one little fish, for Grandpa.',
     'One picture for each person, in its row, and the longer row has more.',
   ],
   audio: [
-    '[warmly] Mom had a paintbrush and a plain toy box. [in a soft, smiling voice, curious] Should I paint a dog or a fish on the lid? she asked. Felipe, will you ask everybody?',
-    '[cheerful] Felipe asked Dad, and he asked Grandpa. [slowly] But when he ran back, the answers were all mixed up in his head. [puzzled] Was it dog, dog, fish, or fish, fish, dog?',
-    '[pause] [thoughtful] So Felipe got his picture cards, all the same size. [calmly] This time he laid down one card for each person.',
+    '[warmly] Mom had a paintbrush and a plain toy box. [in a soft, smiling voice, curious] Should I paint a dog or a fish on the lid? she asked. Cruz, will you ask everybody?',
+    '[cheerful] Cruz asked Dad, and he asked Grandpa. [slowly] But when he ran back, the answers were all mixed up in his head. [puzzled] Was it dog, dog, fish, or fish, fish, dog?',
+    '[pause] [thoughtful] So Cruz got his picture cards, all the same size. [calmly] This time he laid down one card for each person.',
     '[in a soft, smiling voice, cheerful] I like the dog best, said Mom, [calmly] so one dog card went on the rug. Dad liked the dog too, and his card went beside hers. Grandpa liked the fish, so his fish card started a new row, under the dog row.',
-    '[warmly] Felipe liked the dog best himself, and in the dog row went his own card. [calmly] Both rows started at the edge of the rug.',
-    'Felipe said, [in a quick, bright voice, excited] The dog row is longer! [in a quick, bright voice, proudly] One, two, three in the dog row, he said, and one fish card for Grandpa.',
+    '[warmly] Cruz liked the dog best himself, and in the dog row went his own card. [calmly] Both rows started at the edge of the rug.',
+    'Cruz said, [in a quick, bright voice, excited] The dog row is longer! [in a quick, bright voice, proudly] One, two, three in the dog row, he said, and one fish card for Grandpa.',
     '[cheerful] So Mom painted a big brown dog on the lid. [warmly] In the corner she painted one little fish, for Grandpa.',
     '[slowly, warmly] One picture for each person, in its row, and the longer row has more.',
   ],
 };
-// Pass OM (writer WA), reading-a-picture-graph. One more bird: the class graph will choose the new puppet, and when Enid comes in
+// Pass OM (writer WA), reading-a-picture-graph. One more bird: the class graph will choose the new puppet, and when Fiona comes in
 // late the dog row and the bird row are just as long, two and two, and the pig row is the shortest, with one. She counts the rows
 // herself, sees that her own card gives one row one more, adds it and reads the longest row. Her teacher says only how the graph
-// was made. The graph hangs low, at a child's own height, and a picture shows its rows only after Enid has counted them. It is
+// was made. The graph hangs low, at a child's own height, and a picture shows its rows only after Fiona has counted them. It is
 // not The long row (More and fewer), where a spread-out row looks longer: here every card is the same size and each row starts at
 // the same side, as the lesson says.
 STORIES['reading-a-picture-graph'] = {
@@ -9476,23 +9476,23 @@ STORIES['reading-a-picture-graph'] = {
   title: 'One more bird', art: 'S4457', cast: [],
   alt: 'A small girl coming in at the classroom door, holding up a square card with a blue bird she has drawn on it, her teacher smiling at her',
   words: [
-    'Enid came to school late, holding the picture card she had made at home. On it was a bird.',
+    'Fiona came to school late, holding the picture card she had made at home. On it was a bird.',
     'The graph was up on the wall already. Each friend put one card in a row, said her teacher, for the dog, the pig or the bird. Our new class puppet will be the one the most friends like best.',
-    'Enid counted the rows. One, two in the dog row, she said, and one, two in the bird row. They are just as long! The pig row has only one, so it is the shortest.',
-    'Enid looked at the card in her hand. If I put mine in a row, she said slowly, that row gets one more!',
+    'Fiona counted the rows. One, two in the dog row, she said, and one, two in the bird row. They are just as long! The pig row has only one, so it is the shortest.',
+    'Fiona looked at the card in her hand. If I put mine in a row, she said slowly, that row gets one more!',
     'She pressed her bird at the end of the bird row and counted again. One, two, three!',
-    'Enid said, Now the bird row is the longest! Three is one more than two, so the most friends like the bird best.',
-    'So the new puppet was a bird, with soft blue wings. At story time it sat on Enid\'s knee.',
+    'Fiona said, Now the bird row is the longest! Three is one more than two, so the most friends like the bird best.',
+    'So the new puppet was a bird, with soft blue wings. At story time it sat on Fiona\'s knee.',
     'The longest row has the most, and the shortest row has the fewest.',
   ],
   audio: [
-    '[warmly] Enid came to school late, holding the picture card she had made at home. [calmly] On it was a bird.',
+    '[warmly] Fiona came to school late, holding the picture card she had made at home. [calmly] On it was a bird.',
     '[calmly] The graph was up on the wall already. [in a calm, friendly voice, gently] Each friend put one card in a row, said her teacher, for the dog, the pig or the bird. Our new class puppet will be the one the most friends like best.',
-    '[calmly] Enid counted the rows. [in a soft, clear voice, thoughtful] One, two in the dog row, she said, and one, two in the bird row. [in a soft, clear voice, surprised] They are just as long! The pig row has only one, so it is the shortest.',
-    '[pause] [slowly] Enid looked at the card in her hand. [in a soft, clear voice, thoughtful] If I put mine in a row, she said slowly, that row gets one more!',
+    '[calmly] Fiona counted the rows. [in a soft, clear voice, thoughtful] One, two in the dog row, she said, and one, two in the bird row. [in a soft, clear voice, surprised] They are just as long! The pig row has only one, so it is the shortest.',
+    '[pause] [slowly] Fiona looked at the card in her hand. [in a soft, clear voice, thoughtful] If I put mine in a row, she said slowly, that row gets one more!',
     '[calmly] She pressed her bird at the end of the bird row and counted again. [in a soft, clear voice, excited] One, two, three!',
-    'Enid said, [in a soft, clear voice, proudly] Now the bird row is the longest! Three is one more than two, so the most friends like the bird best.',
-    '[cheerful] So the new puppet was a bird, with soft blue wings. [warmly] At story time it sat on Enid\'s knee.',
+    'Fiona said, [in a soft, clear voice, proudly] Now the bird row is the longest! Three is one more than two, so the most friends like the bird best.',
+    '[cheerful] So the new puppet was a bird, with soft blue wings. [warmly] At story time it sat on Fiona\'s knee.',
     '[slowly, warmly] The longest row has the most, and the shortest row has the fewest.',
   ],
 };

@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-20 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 17615 clips, 2,445,054 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 333 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-20 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 17615 clips, 2,445,049 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 333 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 13056 | 1,429,313 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 13056 | 1,429,308 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 13309 | 1,460,966 |
+| Pre-K to grade 2 | 13309 | 1,460,961 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -3180,24 +3180,24 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### A dog or a fish? (S4452, our-class-graph)
 
-- S4452-1: [warmly] Mom had a paintbrush and a plain toy box. [in a soft, smiling voice, curious] Should I paint a dog or a fish on the lid? she asked. Felipe, will you ask everybody?
-- S4452-2: [cheerful] Felipe asked Dad, and he asked Grandpa. [slowly] But when he ran back, the answers were all mixed up in his head. [puzzled] Was it dog, dog, fish, or fish, fish, dog?
-- S4452-3: [pause] [thoughtful] So Felipe got his picture cards, all the same size. [calmly] This time he laid down one card for each person.
+- S4452-1: [warmly] Mom had a paintbrush and a plain toy box. [in a soft, smiling voice, curious] Should I paint a dog or a fish on the lid? she asked. Cruz, will you ask everybody?
+- S4452-2: [cheerful] Cruz asked Dad, and he asked Grandpa. [slowly] But when he ran back, the answers were all mixed up in his head. [puzzled] Was it dog, dog, fish, or fish, fish, dog?
+- S4452-3: [pause] [thoughtful] So Cruz got his picture cards, all the same size. [calmly] This time he laid down one card for each person.
 - S4452-4: [in a soft, smiling voice, cheerful] I like the dog best, said Mom, [calmly] so one dog card went on the rug. Dad liked the dog too, and his card went beside hers. Grandpa liked the fish, so his fish card started a new row, under the dog row.
-- S4452-5: [warmly] Felipe liked the dog best himself, and in the dog row went his own card. [calmly] Both rows started at the edge of the rug.
-- S4452-6: Felipe said, [in a quick, bright voice, excited] The dog row is longer! [in a quick, bright voice, proudly] One, two, three in the dog row, he said, and one fish card for Grandpa.
+- S4452-5: [warmly] Cruz liked the dog best himself, and in the dog row went his own card. [calmly] Both rows started at the edge of the rug.
+- S4452-6: Cruz said, [in a quick, bright voice, excited] The dog row is longer! [in a quick, bright voice, proudly] One, two, three in the dog row, he said, and one fish card for Grandpa.
 - S4452-7: [cheerful] So Mom painted a big brown dog on the lid. [warmly] In the corner she painted one little fish, for Grandpa.
 - S4452-8: [slowly, warmly] One picture for each person, in its row, and the longer row has more.
 
 ### One more bird (S4457, reading-a-picture-graph)
 
-- S4457-1: [warmly] Enid came to school late, holding the picture card she had made at home. [calmly] On it was a bird.
+- S4457-1: [warmly] Fiona came to school late, holding the picture card she had made at home. [calmly] On it was a bird.
 - S4457-2: [calmly] The graph was up on the wall already. [in a calm, friendly voice, gently] Each friend put one card in a row, said her teacher, for the dog, the pig or the bird. Our new class puppet will be the one the most friends like best.
-- S4457-3: [calmly] Enid counted the rows. [in a soft, clear voice, thoughtful] One, two in the dog row, she said, and one, two in the bird row. [in a soft, clear voice, surprised] They are just as long! The pig row has only one, so it is the shortest.
-- S4457-4: [pause] [slowly] Enid looked at the card in her hand. [in a soft, clear voice, thoughtful] If I put mine in a row, she said slowly, that row gets one more!
+- S4457-3: [calmly] Fiona counted the rows. [in a soft, clear voice, thoughtful] One, two in the dog row, she said, and one, two in the bird row. [in a soft, clear voice, surprised] They are just as long! The pig row has only one, so it is the shortest.
+- S4457-4: [pause] [slowly] Fiona looked at the card in her hand. [in a soft, clear voice, thoughtful] If I put mine in a row, she said slowly, that row gets one more!
 - S4457-5: [calmly] She pressed her bird at the end of the bird row and counted again. [in a soft, clear voice, excited] One, two, three!
-- S4457-6: Enid said, [in a soft, clear voice, proudly] Now the bird row is the longest! Three is one more than two, so the most friends like the bird best.
-- S4457-7: [cheerful] So the new puppet was a bird, with soft blue wings. [warmly] At story time it sat on Enid's knee.
+- S4457-6: Fiona said, [in a soft, clear voice, proudly] Now the bird row is the longest! Three is one more than two, so the most friends like the bird best.
+- S4457-7: [cheerful] So the new puppet was a bird, with soft blue wings. [warmly] At story time it sat on Fiona's knee.
 - S4457-8: [slowly, warmly] The longest row has the most, and the shortest row has the fewest.
 
 ### A dot for each ladybug (S4462, adding-to-5)

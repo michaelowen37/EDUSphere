@@ -43920,7 +43920,7 @@ function om5Move(rng) { const t = pick(rng, OM5_TOYS); const side = pick(rng, OM
   return { type: 'choice', story: moved ? 'Seth and his dad move the lamp to the other side.' : 'Seth leaves the lamp where it is.', prompt: 'Which picture shows the shadow now?', choices: shuffle(rng, [ans, other]), answer: ans, aboutWords: [`om5 move ${t}`],
     explain: moved ? 'The shadow on the other side. The lamp moved to the other side, so the shadow moved to the other side too, away from the light.' : 'The shadow on the same side. The lamp stays where it is, so the shadow stays on the same side.',
     visual: { kind: 'shade', show: `lamp.${t}.${side}.on` }, explainVisual: null,
-    whyNot: { [other]: moved ? { name: 'The shadow on the same side', why: 'would need the lamp to stay put, and Seth and his dad moved it.' } : { name: 'The shadow on the other side', why: 'would need the lamp moved, and Seth left it where it is.' } }, alsoRight: [] }; }
+    whyNot: { [other]: moved ? { name: 'The shadow on the same side', why: 'would need the lamp to stay put, and they moved it.' } : { name: 'The shadow on the other side', why: 'would need the lamp moved, and Seth left it where it is.' } }, alsoRight: [] }; }
 // Seth moves the toy close to the flashlight, or far from it, or leaves it where it is (a third of the time each). Which picture shows its
 // shadow on the wall now? The flashlight, the toy and its shadow at the middle size above; three walls, its big, middle-sized and small
 // shadows (om5Grow: near, middle, far). Keyed by the toy.

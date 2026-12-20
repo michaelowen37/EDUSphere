@@ -59572,6 +59572,65 @@ export const WONDER = [
     ],
     closing: 'Can you think of something so light you almost cannot feel it?',
   },
+  // Pass OM (writer WA): six early Wonder questions, written beside the six pre-K math lessons pass OM built (Now, next and later and
+  // Our class graph at pre-K 3; Morning and afternoon, Reading a picture graph, Adding to and Taking away at pre-K 4). In plain terms:
+  // each names its lesson's course, so a child in that course meets it first in its theme (EARMARKS A151), and a pre-reader hears only
+  // the four short voices, one card each, and then the closing. None has a right answer.
+  // Does later feel like a long time? The scientist counts a later in turns of a sand timer; the artist, told the park comes later,
+  // looks at now and finds sunlight in her cereal bowl; the grandparent plants tulip bulbs in the fall and waits through the winter;
+  // the skeptic puts his blocks off until later and finds them the same size at supper. Is it okay to pick just one? The scientist
+  // asks a new question at supper, who likes both; the artist draws a dog with a curly pig tail that fits no row; the grandparent's
+  // grandmother has one lap for three children; the skeptic's dad hides a toy dog and a toy pig, and he hunts for the pig first.
+  // Which is the best part of the day? The scientist does one puzzle before lunch and after it, four days running; the artist's
+  // kitchen has the morning sun and her room the afternoon sun; the grandparent's grandmother works all morning and rocks on the porch
+  // after lunch; the skeptic's neighbor, a baker, eats breakfast at supper time. Does the longest row make the dog the best animal?
+  // The scientist finds the class next door's longest row is the fish; the artist's one bird sits alone in its row; the grandparent
+  // loves an old brown hen nobody else would choose; the skeptic asks three friends why, and each has a dog at home. Is one more a
+  // little, or a lot? The scientist sees one duck join three and one join a flock; the artist's one pot of red brings orange and
+  // purple with it; the grandparent hears of the shepherd with a hundred sheep who looks for one (Luke 15, verses 4 to 6, retold and
+  // not quoted); the skeptic stops one step short of his grandpa's door. Is fewer ever a good thing? The scientist's dad thins half a
+  // row of radishes; the artist draws her fox alone on a page; the grandparent gives up sweets in the weeks before Easter; the
+  // skeptic's wagon loses a wheel, and his sandwich has lost its crusts.
+  // What a child will see when it tries what a voice tried, each worked out before it stood: a sand timer turned over runs the same
+  // time each turn, so turns can be counted; tulip bulbs set in the fall grow roots through the winter and flower in spring; a patch
+  // of sunlight from a window climbs a far wall as the sun goes down; radish seedlings left crowded make leaves and thin roots, and
+  // those thinned to a finger or two apart make round roots in about a month; yellow and blue paint make green, red and yellow make
+  // orange, and red and blue make purple; a wagon with one of its four wheels off rests on that corner and leans that way.
+  // The lessons' own words stand as the lessons say them: later is some time from now; one picture for each friend, in its row;
+  // morning comes before lunch and afternoon after it, the afternoon sun on the other side, and we never look right at the sun; a
+  // graph's longest row has the most; when more come there are more, and when some go away there are fewer.
+  // No voice tells an older early question's point again: the grandparent's lap is not love that never runs out (friends who play
+  // with someone else), her hen is not every creature mattering (the ants and the elephant), no voice says not now is not never
+  // (a grown-up said no) or that waiting is easier when you look away (so hard to wait), and nobody says a lost vote can be a good idea
+  // (losing the vote). Safety: Dad holds the scientist's hand on the path by the pond; Mom is at the park; the grandmother hands the
+  // tulip bulbs over one at a time and they wash their hands after the hen; the baker's ovens are in the words only; no small ball,
+  // coin, bead or balloon is in any voice, and no candle or fire. No study is told: every test is a child's own. No voice says left
+  // or right, and none turns to its grown years.
+  // People, each as docs/CHARACTERS.md gives them: the scientist's dad and mom; the artist's mom and a cousin; the grandparent's
+  // grandmother, sister and baby brother, and the little church school; the skeptic's dad and his grandpa, at whose house he stays
+  // after school.
+  {
+    id: 'w-early-is-later-long',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'Later means some time from now. Does later feel like a long time?',
+    options: ['Yes', 'No', 'Sometimes'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad said snack came later. I turned our sand timer two times, and snack came! Technically, later can be counted.' },
+      { voice: 'An artist says', says: 'Mom said the park came later. I looked at now. Sunshine sat in my cereal bowl! I think now is worth a good look.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother and I planted bulbs in cold dirt. Flowers come later, she said. In spring, tulips! I believe later is busy under the ground.' },
+      { voice: 'A skeptic says', says: 'I said I would pick up my blocks later. Later came. The blocks were still there! I think later does not do my jobs.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One morning I asked my dad for my snack, and he said that it would come later. I wanted to know how long later was. He told me that it was some time from now, and that did not help me much. On our kitchen shelf there was a little timer with sand in it, and my dad let me hold it. When I turned it over, the sand ran from the top to the bottom, and then it stopped. So I made a plan. I would turn the timer over each time the sand ran out, and I would count my turns until the snack came. I turned it once, and the sand ran down. I turned it again, and before the sand was gone, my dad set a plate of toast in front of me. That later had been two turns long. The next day I tried it with my bath, and that later took five turns. Technically, the word later did not tell me how long I would wait. It only told me that the thing was coming. But I had found a way to find out for myself. I could count a later while it went by, and a later that I was counting did not feel quite so long to me.' },
+      { voice: 'An artist', says: 'My mom told me at breakfast that we would go to the park later, after she had finished her work. I did not want later. I wanted the park now, and I pushed my cereal around with my spoon. Then something bright made me look down. The sun was coming in through the kitchen window, and a little piece of its light was sitting in my bowl. It lay on the milk like a tiny gold fish, and when I bumped the table, it shivered. I had eaten cereal at that table every morning, and I had never seen it before. I looked around to see what else I had missed. There was steam curling up from my mom\'s cup. There was a stripe of light across the floor, as straight as a ribbon. I got my crayons, and I drew the bowl with the light in it. I think that now is worth a good look. Later was going to come all by itself, and it did, and my mom and I had fun at the park. But the light was gone from my bowl by then. If I had spent the whole morning looking at later, I would have missed it.' },
+      { voice: 'A grandparent of faith', says: 'One cold day in the fall, my grandmother knelt by her front walk with a basket of tulip bulbs, and I knelt beside her. The bulbs were brown and dry, and they looked like little onions. She handed them to me one at a time. We dug a hole for each one, and we set it in with its point up, and we patted the dirt down on top. Then I asked where the flowers were. My grandmother said that they would come later. I asked her every day for a week. Then the snow came and covered the row, and I forgot to ask. It seemed to me that nothing at all was happening down there. That was the longest later I had ever waited through. In the spring, on our way out to church, I saw green tips poking up along the walk, as neat as a row of teeth. A few weeks after that, there were red tulips, one for every hole we had dug. My grandmother told me that the bulbs had not been idle. All winter, under the snow, they had been growing roots in the dark, where nobody could see. I believe that later is not an empty time. It is busy under the ground, and good things are getting ready in it, out of my sight. After that, when my grandmother said later, I thought of the tulips under the snow.' },
+      { voice: 'A skeptic', says: 'After school I stayed at my grandpa\'s house, and one day my blocks were all over his front room. He asked me to pick them up. I said that I would do it later. I liked the word, since it made the job go away. I went out to the porch, where he was sitting, and I played with my trucks, and I forgot all about the blocks. Then my grandpa called me in for supper. Later had come at last. The blocks were lying right where I had left them, every one, and now I had to pick them up while my supper got cold. I had thought that later might make the job smaller. So the next day I tested it. I left three blocks out on purpose, and I looked in on them before supper. All three were still there. Not one of them had moved toward the box. I think later is a fine place to put a thing that is coming to me, like a snack or a trip. It is not such a good place to put my own jobs. They wait there for me, and they are the same size as before. I do not know yet if that is true of every job. It was true of blocks.' },
+    ],
+    closing: 'What is something that comes later for you today?',
+  },
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

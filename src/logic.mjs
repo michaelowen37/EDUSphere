@@ -59654,6 +59654,28 @@ export const WONDER = [
     closing: 'Which two things do you like just the same?',
   },
   {
+    id: 'w-early-best-part-of-the-day',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'Morning comes before lunch. Afternoon comes after lunch. Which is the best part of the day?',
+    options: ['Morning', 'Afternoon', 'Both'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I did my bird puzzle before lunch and after lunch. Dad counted slowly. Morning was quicker! Technically, that was one day.' },
+      { voice: 'An artist says', says: 'Morning sun lit our kitchen. After lunch it lit my room, and my pictures glowed! I think the day takes turns with the rooms.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother scrubbed all morning. After lunch she rocked with me on the porch. I believe each part of the day has its gift.' },
+      { voice: 'A skeptic says', says: 'Our neighbor baked bread all night. He ate breakfast at my supper! I think best depends on whose day it is.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I had a wooden puzzle with a blue bird on it, and it had twelve big pieces. One day I wondered if I was better at it in the morning or in the afternoon. My dad said that we could find out. After breakfast I tipped the pieces onto the rug, and my dad counted slowly out loud while I put them together. He got as far as forty. After lunch we did the very same thing, with the same puzzle on the same rug. This time he got to sixty before the last piece went in. So the morning was quicker. I was ready to say that mornings are the best part of the day for puzzles. My dad asked me if one day was enough to be sure. I thought about what else had been different. In the afternoon I had been yawning, since it was close to my rest time. Also, rain had started on the window, and I kept looking at it. Technically, I had only found out about one morning and one afternoon. That is one try, and one try can fool you. We did it again on three more days. The morning won two times, and the afternoon won one time. I think my mornings are a little quicker. I would need many more days to say so about anybody else.' },
+      { voice: 'An artist', says: 'Our kitchen had a window over the table, and in the morning the sun came in there. It lay across my breakfast, and it made the butter shine. My room was on the other side of our house, and in the morning it was dim and cool and blue. After lunch, it was the other way around. The kitchen went quiet and gray, and the sun came into my room. I had taped my paintings to the wall beside my bed, and in the afternoon my pictures glowed, the reds most of all. I noticed it first on a day when I was meant to be resting. I lay on my bed, and I watched a square of light climb slowly up my wall, from one painting to the next. I told my mom that the sun liked the kitchen best in the morning and my room best in the afternoon. She said that we never look right at the sun, but we can always see where its light has landed. I think the day takes turns with the rooms. So I could not pick a best part. In the morning I wanted to paint in the kitchen, and in the afternoon I wanted to paint in my room. I followed the light around our house with my paper, the way a cat does.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother had a way of using her day, and it did not change. In the morning she worked. She scrubbed the kitchen floor, and she beat the rugs, and she had the wash on the line before the sun was high. I followed her about with a little broom of my own. If I asked her for a story in the morning, she said that mornings were for work. After lunch, the house was clean, and she was a different grandmother. She sat down in her rocking chair on the porch, and she took me up beside her. That was when the stories came. Some were about when she was a girl, and some were from her Bible. I asked her once which part of the day she liked best. She said that she could not have one without the other. The rest was sweet, she told me, since the work was done, and the work went quickly, since the rest was coming. She said that her Bible tells of a time for every purpose, and that she took it at its word. I believe each part of the day has its own gift. The morning gave me a grandmother to work beside. The afternoon gave me one to lean on.' },
+      { voice: 'A skeptic', says: 'I used to think that everybody had the same day. You got up in the morning, you ate lunch in the middle, and you went to bed at night. Then I found out about the man who lived next door to my grandpa. One evening my grandpa and I were eating supper, and I saw our neighbor through the window, sitting on his step with a bowl of cereal. I asked my grandpa why he was eating breakfast at supper time. My grandpa said that the man was a baker. He baked bread all through the night, so that the store would have it in the morning. He went to bed when I was getting up. I did not believe it, so I checked. The next morning, when my grandpa walked me to school, the man\'s curtains were shut tight. That evening he was on his step again with his bowl. So his day ran the other way from mine. My best part of the day was the afternoon, when I got to my grandpa\'s house. His might have been the middle of the night, with the bread coming out warm. I think the best part depends on whose day it is. I never asked him, and I wish I had. I only know that my afternoon was his sleeping time, and nobody had it wrong.' },
+    ],
+    closing: 'What do you like to do in the morning?',
+  },
+  {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',
     stage: 'growing',

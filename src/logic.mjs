@@ -11032,7 +11032,7 @@ function PREK_MODULES() { return [
         // The story kind.
         { say: 'Which story does this picture tell? Two birds sit on the branch, and two more birds come! Two and two more make four.', show: { kind: 'sum', show: 'bird2.in2' } },
         // The make kind: a story heard, and the picture of them now beside the picture of the ones that came.
-        { say: 'Listen. One duck swims in the pond, and three more ducks come. Which picture shows the ducks now? The picture of four ducks! The picture of three ducks only shows the ducks that came.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck4' }, b: { kind: 'sum', show: 'duck3' } } },
+        { say: 'Listen. One duck swims in the pond, and three more ducks come. Which picture shows the ducks now? The picture of four ducks! The picture of three ducks has as many ducks as came, not all the ducks there now.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck4' }, b: { kind: 'sum', show: 'duck3' } } },
         // The yes or no kind, both ways.
         { say: 'Three ducks swim in the pond, and one more duck comes along. Are there four ducks now? Yes! Is three and one more five? No, three and one more make four, not five.', show: { kind: 'sum', show: 'duck3.in1' } },
         { say: 'Now you try. With a grown-up, put two big blocks on the table, and then one more. Count them all to find how many there are now!', show: null },
@@ -43354,8 +43354,8 @@ Object.assign(GENERATORS, {
 // choke on is drawn or named, and no child is at the water: the ducks are in the pond, and a child who watches them stands back with a
 // grown-up right beside.
 export const OM3_THINGS = {
-  duck: { one: 'duck', many: 'ducks', place: 'pond', on: 'in the pond', be: ['swims in the pond', 'swim in the pond'], go: ['goes away', 'go away'], going: 'going away' },
-  bird: { one: 'bird', many: 'birds', place: 'branch', on: 'on the branch', be: ['sits on the branch', 'sit on the branch'], go: ['flies away', 'fly away'], going: 'flying away' },
+  duck: { one: 'duck', many: 'ducks', place: 'pond', on: 'in the pond', be: ['swims in the pond', 'swim in the pond'], go: ['goes away', 'go away'], going: 'going away', went: 'went away' },
+  bird: { one: 'bird', many: 'birds', place: 'branch', on: 'on the branch', be: ['sits on the branch', 'sit on the branch'], go: ['flies away', 'fly away'], going: 'flying away', went: 'flew away' },
 };
 // The number words by value (OM3_NUM[3] is three), for the counts a sentence says.
 export const OM3_NUM = ['zero', 'one', 'two', 'three', 'four', 'five'];
@@ -43503,7 +43503,10 @@ function om3StoryQ(rng, move) { const t = om3Thing(rng); const [a0, k0] = pick(r
 function om3Make(rng, move) { const t = om3Thing(rng); const [a, k] = om3Pair(rng, move); const n = move === 'in' ? om3Now(a, k) : om3Left(a, k);
   const tile = (v) => `sum:${om3Tok(t, v)}`;
   const T = om3Noun(t, 2); const ans = tile(n);
-  const whyOf = (v) => (v === a ? `shows the ${T} there at first, before ${move === 'in' ? 'more came' : 'some went away'}.` : v === k ? `shows only the ${T} that ${move === 'in' ? 'came' : 'went away'}.` : v < n ? `has too few ${T}.` : `has too many ${T}.`);
+  // The picture of as many as came or went draws them in the place (in the pond, on the branch), where the lesson keeps the ones there
+  // now or left, so its reason says the count it has, never that it shows the ones that came or went (pass OM, fix engineer FC, the
+  // cold pre-read's A-M5 and E-A1): "has as many birds as flew away, not the birds that are left."
+  const whyOf = (v) => (v === a ? `shows the ${T} there at first, before ${move === 'in' ? 'more came' : 'some went away'}.` : v === k ? (move === 'in' ? `has as many ${T} as came, not all the ${T} there now.` : `has as many ${T} as ${OM3_THINGS[t].went}, not the ${T} that are left.`) : v < n ? `has too few ${T}.` : `has too many ${T}.`);
   return { type: 'choice', story: `Listen. ${om3Story(t, a, move, k)}`, prompt: move === 'in' ? `Which picture shows the ${T} now?` : `Which picture shows the ${T} that are left?`,
     choices: om3Counts(move).map(tile), answer: ans, aboutWords: om3Key(a, move, k),
     explain: [`${om3Cap(om3Said(ans))}.`, move === 'in' ? `${om3Cap(OM3_NUM[a])} and ${OM3_NUM[k]} more make ${OM3_NUM[n]}.` : `${om3Cap(OM3_NUM[a])} take away ${OM3_NUM[k]} leaves ${OM3_NUM[n]}.`].join(' '), visual: null, explainVisual: null,

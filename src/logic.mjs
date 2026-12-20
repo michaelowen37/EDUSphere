@@ -43612,11 +43612,17 @@ Object.assign(GENERATORS, {
 //   - a flashlight lying on the floor shines at a wall; a thing between them puts its shadow on the wall, its own shape made bigger by
 //     t = D / (D - z), the flashlight's distance to the wall over its distance to the thing, so the nearer the thing is to the flashlight,
 //     the bigger its shadow (near, about 2.9 times; in the middle, 1.9; far, 1.3); with the flashlight off there is no shadow;
-//   - a lamp on one side shines on a thing on the floor; each point of the thing is carried from the lamp's bulb down to the floor, so
-//     the shadow falls on the side away from the lamp, and moves to the other side when the lamp does (a lamp's floor shadow is never
-//     said to grow or shrink: under a raised lamp it gets SHORTER as the thing comes nearer, the other way from a wall's);
-//   - the sun shines from far away, every ray the same way, so a shadow is the thing's height times how low the sun is (one over the
-//     tangent of its height in the sky): low, 22 degrees, about two and a half times the thing's height, and high, 62 degrees, about half.
+//   - a lamp beside a thing on the floor shines on it from the side; each point of the thing is carried from the lamp's bulb down to the
+//     floor, so the shadow falls on the side away from the lamp, and moves to the other side when the lamp does (a lamp's floor shadow is
+//     never said to grow or shrink: under a raised lamp it gets SHORTER as the thing comes nearer, the other way from a wall's);
+//   - the sun shines from far away, from one side, every ray the same way, so a shadow is the thing's height times how low the sun is
+//     (one over the tangent of its height in the sky): low, 22 degrees, about two and a half times the thing's height, and high, 62
+//     degrees, about half;
+//   - a shadow on the floor or the grass (pass OM, the fix engineer, after the screen read found it a hairline a child could not see on a
+//     tile): the toys and the tree are round, so the light from one side meets the same outline the one who looks sees, turned a quarter,
+//     its width across the light's path and its height along it; that outline is what is carried to the ground (om5CastFloor), and the
+//     ground under it is drawn as seen from higher than the room's slant (OM5_FLOOR_DEEP), so a shadow lies as a patch about a third of
+//     the thing's height deep, a long one a wide band and a short one a patch at the thing's feet, never a line.
 // The world: X across, Y up, Z toward the one who looks; the wall stands at Z = 0 and the floor lies at Y = 0; a point is drawn at
 // (X - 0.3 Z, -Y + 0.3 Z) from the scene's corner, so the floor and the shadows on it are seen from a little above. Every answer is read
 // from om5Facts, the rule each scene follows, and the rules test checks the drawn shadow against it (its side, its size, its length).
@@ -43660,7 +43666,6 @@ export const OM5_WALL = { lens: 95, near: 62, mid: 45, far: 22 };
 export const om5Grow = (d) => (Object.prototype.hasOwnProperty.call(OM5_WALL, d) && d !== 'lens' ? OM5_WALL.lens / (OM5_WALL.lens - OM5_WALL[d]) : null);
 // The sun's height in the sky, in degrees, and the way its light goes along the ground (toward the side the shadow falls, and back).
 export const OM5_SUN = { low: 22, high: 62 };
-const OM5_SUN_WAY = [0.82, -0.57];
 const om5Other = (side) => (side === 'left' ? 'right' : side === 'right' ? 'left' : null);
 // A token read: its kind and parts, or null for one the scenes do not draw.
 //   toy.cat                      the toy alone
@@ -43701,6 +43706,13 @@ const om5Placed = (t, at, k) => OM5_THINGS[t].parts.map(([role, shape]) => ({ ro
 // A shadow: every outline point of a thing standing at (X0, 0, Z0) at scale k, carried by a ray (a function of the world point giving the
 // world point it lands on), then drawn.
 const om5Cast = (t, X0, Z0, k, ray, o) => om5Outline(t).map((poly) => poly.map(([x, y]) => { const [X, Y, Z] = ray(X0 + k * x, k * y, Z0); return om5P(X, Y, Z, o).map(om5R); }));
+// A shadow on the floor or the grass: the thing's outline turned a quarter to face the light at its side (its width x running across the
+// floor, toward the one who looks, and its height y up), each point carried by the ray to the ground, then drawn with the ground's depth
+// at OM5_FLOOR_DEEP from the thing's foot, deeper than the room's own slant (OM5_S), so the patch can be seen at a tile's size. Where the
+// shadow falls across (its side and its length) is the ray's alone.
+const OM5_FLOOR_DEEP = 0.6;
+const om5CastFloor = (t, X0, Z0, k, ray, o) => om5Outline(t).map((poly) => poly.map(([x, y]) => { const [X, , Z] = ray(X0, k * y, Z0 + k * x);
+  return [om5R(o[0] + X - OM5_S * Z0), om5R(o[1] + OM5_S * Z0 + OM5_FLOOR_DEEP * (Z - Z0))]; }));
 // The scenes. Each gives its width and height, its pieces in drawing order (the screen draws each by its what), and its facts.
 export const om5Scene = (token) => { const s = om5Read(token); if (!s) return null; const facts = om5Facts(token); const pieces = [];
   if (s.kind === 'toy' || s.kind === 'toys') { const ts = s.kind === 'toy' ? [s.t] : s.ts;
@@ -43720,28 +43732,30 @@ export const om5Scene = (token) => { const s = om5Read(token); if (!s) return nu
     pieces.push({ what: 'flashlight', at: lens, on: s.on });
     return { w: 230, h: 152, pieces, facts, token }; }
   if (s.kind === 'lamp' || (s.kind === 'cast' && s.how === 'lamp')) { const lampSide = s.kind === 'lamp' ? s.side : om5Other(s.side); const on = s.kind === 'lamp' ? s.on : true;
-    const o = [30, 110]; const L = [lampSide === 'left' ? 40 : 160, 72, 62]; const X0 = 100; const Z0 = 40; const k = 0.45;
+    // The lamp stands beside the thing, at its depth, so its light comes from the side; a tile (cast) draws the thing larger (k).
+    const o = [30, 110]; const X0 = 100; const Z0 = 40; const L = [lampSide === 'left' ? 40 : 160, 72, Z0]; const k = s.kind === 'cast' ? 0.6 : 0.45;
     const ray = (X, Y, Z) => { const u = L[1] / (L[1] - Y); return [L[0] + u * (X - L[0]), 0, L[2] + u * (Z - L[2])]; };
-    const shadow = on ? { what: 'shadow', polys: om5Cast(s.t, X0, Z0, k, ray, o) } : null; const thing = { what: 'thing', t: s.t, parts: om5Placed(s.t, om5P(X0, 0, Z0, o).map(om5R), k) };
+    const shadow = on ? { what: 'shadow', polys: om5CastFloor(s.t, X0, Z0, k, ray, o) } : null; const thing = { what: 'thing', t: s.t, parts: om5Placed(s.t, om5P(X0, 0, Z0, o).map(om5R), k) };
     if (s.kind === 'cast') { const box = om5Frame([...shadow.polys.flat(), ...thing.parts.flatMap((p) => p.pts)], 150, 74);
       return { w: 150, h: 74, pieces: [{ what: 'floor', pts: [[0, 0], [150, 0], [150, 74], [0, 74]] }, om5Shift(shadow, box), om5Shift(thing, box)], facts, token }; }
     pieces.push({ what: 'backwall', pts: [om5P(0, 0, 0, o), om5P(200, 0, 0, o), om5P(200, 105, 0, o), om5P(0, 105, 0, o)] }, { what: 'floor', pts: [om5P(0, 0, 0, o), om5P(200, 0, 0, o), om5P(200, 0, 100, o), om5P(0, 0, 100, o)] });
     if (shadow) pieces.push(shadow); pieces.push({ what: 'lamp', base: om5P(L[0], 0, L[2], o).map(om5R), head: om5P(L[0], L[1], L[2], o).map(om5R), on }, thing);
     return { w: 230, h: 142, pieces, facts, token }; }
-  // The sun's scenes: every ray goes the same way, (0.82 toward the side the shadow falls, then back 0.57), dropping by the sun's height.
+  // The sun's scenes: every ray goes the same way, from the sun's side toward the side the shadow falls, dropping by the sun's height.
   const el = s.kind === 'cast' ? s.how : s.el; const away = s.kind === 'cast' ? s.side : om5Other(s.side); const sg = away === 'right' ? 1 : -1;
-  const cot = 1 / Math.tan((OM5_SUN[el] * Math.PI) / 180); const sunRay = (X, Y, Z) => [X + sg * OM5_SUN_WAY[0] * cot * Y, 0, Z + OM5_SUN_WAY[1] * cot * Y];
-  if (s.kind === 'cast') { const o = [30, 110]; const k = 0.42; const X0 = 100; const Z0 = 60;
+  const cot = 1 / Math.tan((OM5_SUN[el] * Math.PI) / 180); const sunRay = (X, Y, Z) => [X + sg * cot * Y, 0, Z];
+  if (s.kind === 'cast') { const o = [30, 110]; const k = 0.6; const X0 = 100; const Z0 = 60;
     // The window is the one the low sun's long shadow needs, the same for the high sun's, so two tiles of one question line up.
-    const lowRay = (X, Y, Z) => { const c = 1 / Math.tan((OM5_SUN.low * Math.PI) / 180); return [X + sg * OM5_SUN_WAY[0] * c * Y, 0, Z + OM5_SUN_WAY[1] * c * Y]; };
+    const lowRay = (X, Y, Z) => { const c = 1 / Math.tan((OM5_SUN.low * Math.PI) / 180); return [X + sg * c * Y, 0, Z]; };
     const thing = { what: 'thing', t: s.t, parts: om5Placed(s.t, om5P(X0, 0, Z0, o).map(om5R), k) };
-    const box = om5Frame([...om5Cast(s.t, X0, Z0, k, lowRay, o).flat(), ...thing.parts.flatMap((p) => p.pts)], 150, 74);
-    return { w: 150, h: 74, pieces: [{ what: 'grass', pts: [[0, 0], [150, 0], [150, 74], [0, 74]] }, om5Shift({ what: 'shadow', polys: om5Cast(s.t, X0, Z0, k, sunRay, o) }, box), om5Shift(thing, box)], facts, token }; }
+    const box = om5Frame([...om5CastFloor(s.t, X0, Z0, k, lowRay, o).flat(), ...thing.parts.flatMap((p) => p.pts)], 150, 74);
+    return { w: 150, h: 74, pieces: [{ what: 'grass', pts: [[0, 0], [150, 0], [150, 74], [0, 74]] }, om5Shift({ what: 'shadow', polys: om5CastFloor(s.t, X0, Z0, k, sunRay, o) }, box), om5Shift(thing, box)], facts, token }; }
   const w = 230; const h = s.kind === 'sky' ? 84 : 142; const horizon = s.kind === 'sky' ? 62 : 58;
-  const sun = { what: 'sun', at: [s.side === 'left' ? 30 : 200, el === 'low' ? horizon - 13 : 17], r: 11 };
+  // The high sun sits low enough that its rays (out to 8 past its edge) stay inside the frame (the screen read's C5).
+  const sun = { what: 'sun', at: [s.side === 'left' ? 30 : 200, el === 'low' ? horizon - 13 : 22], r: 11 };
   pieces.push({ what: 'sky', pts: [[0, 0], [w, 0], [w, horizon], [0, horizon]] }, { what: 'grass', pts: [[0, horizon], [w, horizon], [w, h], [0, h]] }, sun);
   if (s.kind === 'sun') { const o = [s.side === 'left' ? 76 : 166, 112]; const k = s.t === 'tree' ? 0.62 : 0.6; const Z0 = 40;
-    pieces.push({ what: 'shadow', polys: om5Cast(s.t, 0, Z0, k, sunRay, o) }, { what: 'thing', t: s.t, parts: om5Placed(s.t, om5P(0, 0, Z0, o).map(om5R), k) }); }
+    pieces.push({ what: 'shadow', polys: om5CastFloor(s.t, 0, Z0, k, sunRay, o) }, { what: 'thing', t: s.t, parts: om5Placed(s.t, om5P(0, 0, Z0, o).map(om5R), k) }); }
   return { w, h, pieces, facts, token }; };
 // A window of w by h around the points, the points set in its middle, so a tile shows a thing and its shadow at one size whichever way
 // the shadow falls.

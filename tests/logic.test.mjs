@@ -27129,6 +27129,7 @@ const om1tReason = (q, c, w, age) => { const bad = []; let n = 0; const ctx = { 
     if (/^@(\w+) is happening now$/.test(nh)) return /^@(\w+)/.exec(nh)[1] === ctx.now;
     if (/^right after @(\w+)$/.test(nh)) return om1tOff(age, ctx.now, subj) === 1;
     if (/^some time from now, not right after @(\w+)$/.test(nh)) return om1tOff(age, ctx.now, subj) >= 2;
+    if (nh === 'some time from now') return om1tOff(age, ctx.now, subj) >= 2;
     const r = om1tSentence(hyp, sk); return r.claims.length ? r.claims.every(Boolean) : null; };
   const h = said(); n += 1; if (h === null) bad.push(`reason for ${c} unread: ${w.why}`); else if ((neg ? !h : h)) bad.push(`reason for ${c} would be so: ${w.why}`);
   // What is so: judged true, with it as the thing asked (a reason that says only what its word would mean has none).

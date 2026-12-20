@@ -43039,11 +43039,13 @@ function om1Later(rng, age) { const { day, who } = OM1_KID[age]; const ans = pic
 // later a third of the time, so the picture of now alone tells nothing (the blind read's picture-alone child, 53.7 percent of three when
 // the thing asked was chosen first). The thing asked is now itself, the thing right after it, or one two or more after it. Each reason
 // says what its word would mean, never which word is right.
+// When the thing asked is now, Later's reason says what Gustavo does now, as Now's reason does the other way (pass OM, fix engineer FC,
+// the cold pre-read's A-M3): "not right after" set Later against Next, the other wrong word, and sent the child there.
 function om1When3(rng) { const day = OM1_DAY3; const i = 1 + Math.floor(rng() * 3); const want = pick(rng, ['now', 'next', 'later']);
   const t = want === 'now' ? day[i] : want === 'next' ? day[i + 1] : pick(rng, day.slice(i + 2)); const now = day[i]; const nx = day[i + 1]; const T = om1Name(t);
   const answer = om1Cap(want);
   const explain = want === 'now' ? `Now. Gustavo ${om1Does(now)} now.` : want === 'next' ? `Next. ${om1Cap(T)} comes right after ${om1Name(now)}.` : `Later. ${om1Cap(T)} comes some time from now.`;
-  const why = { Now: `would mean ${T} is happening now, but now Gustavo ${om1Does(now)}.`, Next: `would mean right after ${om1Name(now)}, and that is ${om1Name(nx)}.`, Later: `would mean some time from now, not right after ${om1Name(now)}.` };
+  const why = { Now: `would mean ${T} is happening now, but now Gustavo ${om1Does(now)}.`, Next: `would mean right after ${om1Name(now)}, and that is ${om1Name(nx)}.`, Later: want === 'now' ? `would mean some time from now, but now Gustavo ${om1Does(now)}.` : `would mean some time from now, not right after ${om1Name(now)}.` };
   return { type: 'choice', story: `Now Gustavo ${om1Does(now)}.`, prompt: `Is ${T} now, next or later?`, choices: ['Now', 'Next', 'Later'], answer, aboutWords: om1KindKey('when', now),
     explain, visual: { kind: 'day', show: [now] }, explainVisual: null,
     whyNot: Object.fromEntries(['Now', 'Next', 'Later'].filter((w) => w !== answer).map((w) => [w, { name: w, why: why[w] }])), alsoRight: [] }; }

@@ -2,7 +2,7 @@
 
 Generated 2026-12-20 by tools/review-ledger.mjs. What Mikey wants from the review is in docs/FABLE-REVIEW.md; this file is the work list, in order. To mark an item reviewed, add its key to "reviewed" in docs/review-status.json with the pass that did it (keys look like module:saving-investing-and-risk, course-story:econ-9, game:dots-kite, wonder:w-grown-the-rumor), then run the tool again.
 
-Reviewed to the full standard so far: 285 of 1669 items; first pass only (accuracy, punctuation, audio tags): 0 (801 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 464 Wonder questions). Colons today: 2159 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
+Reviewed to the full standard so far: 285 of 1675 items; first pass only (accuracy, punctuation, audio tags): 0 (801 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 470 Wonder questions). Colons today: 2159 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
 
 ## 1. Every module, in review order (pre-K first, then up through college)
 
@@ -44,8 +44,8 @@ Reviewed to the full standard so far: 285 of 1669 items; first pass only (accura
 |  | PK3 | Very first steps | Copy the pattern (`copy-the-pattern`) | 15 | The little table (S4412) | 0 | p3-copy-which, p3-copy-gap, p3-copy-yesno, p3-copy-not, p3-copy-hear |
 |  | PK3 | Very first steps | Full and empty (`full-and-empty`) | 0 | Tap, tap, lift! (S4422) | 0 | p3-full-which, p3-full-empty, p3-full-yesno, p3-full-more, p3-full-after |
 |  | PK3 | Very first steps | Heavy and light (`heavy-and-light`) | 0 | Stay, painting, stay! (S4432) | 0 | p3-heavy-which, p3-heavy-lift, p3-heavy-yesno, p3-heavy-scale, p3-heavy-too |
-|  | PK3 | Very first steps | Now, next and later (`now-next-later`) | 0 | none |  | p3-day-next, p3-day-later, p3-day-when, p3-day-yesno, p3-day-told |
-|  | PK3 | Very first steps | Our class graph (`our-class-graph`) | 3 | none |  | p3-graph-put, p3-graph-make, p3-graph-more, p3-graph-count, p3-graph-yesno |
+|  | PK3 | Very first steps | Now, next and later (`now-next-later`) | 0 | Spoon, hat, cup (S4442) | 0 | p3-day-next, p3-day-later, p3-day-when, p3-day-yesno, p3-day-told |
+|  | PK3 | Very first steps | Our class graph (`our-class-graph`) | 3 | A dog or a fish? (S4452) | 0 | p3-graph-put, p3-graph-make, p3-graph-more, p3-graph-count, p3-graph-yesno |
 |  | PK3 | Very first steps | Balls, blocks, cans and cones (`balls-blocks-cans-cones`) | 0 | none |  | p3-solid-same, p3-solid-do, p3-solid-part, p3-solid-yesno, p3-solid-feel |
 |  | PK3 | Very first steps | Shadow play (`shadow-play`) | 0 | none |  | p3-shade-which, p3-shade-whose, p3-shade-light, p3-shade-yesno, p3-shade-told |
 |  | PK3 | Very first steps | Look up at the sky (`look-up-at-the-sky`) | 0 | none |  | p3-sky-which, p3-sky-night, p3-sky-when, p3-sky-yesno, p3-sky-told |
@@ -131,10 +131,10 @@ Reviewed to the full standard so far: 285 of 1669 items; first pass only (accura
 |  | PK4 | First steps | First, last, in front and behind (`first-and-last`) | 0 | The toy parade (S4407) | 0 | p4-line-who, p4-line-word, p4-line-where, p4-line-tap, p4-line-yesno |
 |  | PK4 | First steps | Which holds more? (`holds-more`) | 0 | A lake for Dad (S4427) | 0 | p4-hold-spill, p4-hold-room, p4-hold-yesno, p4-hold-what, p4-hold-full |
 |  | PK4 | First steps | Which is heavier? (`which-is-heavier`) | 0 | Who can lift an elephant? (S4437) | 0 | p4-weigh-which, p4-weigh-more, p4-weigh-yesno, p4-weigh-down, p4-weigh-what |
-|  | PK4 | First steps | Morning and afternoon (`morning-and-afternoon`) | 1 | none |  | p4-day-part, p4-day-sky, p4-day-before, p4-day-yesno, p4-day-next |
-|  | PK4 | First steps | Reading a picture graph (`reading-a-picture-graph`) | 4 | none |  | p4-graph-most, p4-graph-count, p4-graph-yesno, p4-graph-join, p4-graph-tells |
-|  | PK4 | First steps | Adding to (`adding-to-5`) | 0 | none |  | p4-add-now, p4-add-which, p4-add-yesno, p4-add-story, p4-add-make |
-|  | PK4 | First steps | Taking away (`taking-from-5`) | 0 | none |  | p4-take-left, p4-take-which, p4-take-yesno, p4-take-story, p4-take-make |
+|  | PK4 | First steps | Morning and afternoon (`morning-and-afternoon`) | 1 | Where did the sunny spot go? (S4447) | 0 | p4-day-part, p4-day-sky, p4-day-before, p4-day-yesno, p4-day-next |
+|  | PK4 | First steps | Reading a picture graph (`reading-a-picture-graph`) | 4 | One more bird (S4457) | 0 | p4-graph-most, p4-graph-count, p4-graph-yesno, p4-graph-join, p4-graph-tells |
+|  | PK4 | First steps | Adding to (`adding-to-5`) | 0 | A dot for each ladybug (S4462) | 0 | p4-add-now, p4-add-which, p4-add-yesno, p4-add-story, p4-add-make |
+|  | PK4 | First steps | Taking away (`taking-from-5`) | 0 | The little gray one (S4467) | 0 | p4-take-left, p4-take-which, p4-take-yesno, p4-take-story, p4-take-make |
 |  | PK4 | First steps | Where shadows fall (`where-shadows-fall`) | 0 | none |  | p4-shade-side, p4-shade-move, p4-shade-size, p4-shade-sun, p4-shade-yesno |
 |  | PK4 | First steps | Sun, moon, clouds and stars (`sun-moon-clouds-stars`) | 1 | none |  | p4-sky-which, p4-sky-fact, p4-sky-when, p4-sky-moon, p4-sky-yesno |
 |  | PK4 | First steps | Count to thirty (`count-to-thirty`) | 0 | The wobbly flamingo (S4352) | 0 | p4-thirty-next, p4-thirty-after, p4-thirty-missing, p4-thirty-right, p4-thirty-yesno |
@@ -1669,6 +1669,12 @@ Reviewed to the full standard so far: 285 of 1669 items; first pass only (accura
 |  | `w-early-never-gets-full` | A little cup gets full fast. A big bucket holds more. Is there anything that never gets full? |
 |  | `w-early-is-heavy-good` | Heavy things are hard to lift. Is it good that some things are heavy? |
 |  | `w-early-does-everything-weigh` | A rock weighs a lot. A feather weighs a little. Does everything weigh something? |
+|  | `w-early-is-later-long` | Later means some time from now. Does later feel like a long time? |
+|  | `w-early-like-them-both` | You like the dog and the pig just the same. But you get one picture for the graph. Is it okay to pick just one? |
+|  | `w-early-best-part-of-the-day` | Morning comes before lunch. Afternoon comes after lunch. Which is the best part of the day? |
+|  | `w-early-is-the-most-the-best` | The most friends like the dog best. Does that make the dog the best animal? |
+|  | `w-early-is-one-more-a-lot` | Three ducks swim in a pond. One more duck comes. Is one more a little, or a lot? |
+|  | `w-early-is-fewer-ever-good` | Five birds sat on a branch. Two flew away. Now there are fewer. Is fewer ever a good thing? |
 |  | `w-growing-left-it-at-home` | You finished your homework and then left it at home. What would help next time? |
 |  | `w-growing-blamed-the-wrong-friend` | You blamed a friend for something, and then found out they did not do it. What now? |
 |  | `w-growing-one-small-lie` | You told a small lie to stay out of trouble, and now you have to keep remembering it. Was it worth it? |

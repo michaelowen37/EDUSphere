@@ -6789,13 +6789,13 @@ function PREK3_MODULES() { return [
         { say: 'Here is a beach ball, round all over too. It is a sphere, just like the ball, so it rolls every way.', show: { kind: 'real', show: ['beachball', 'ball'] } },
         // The square on a block's flat side, and the circle on a cylinder's flat end, the flat shapes of Rectangles (P-MATH 9's circle and square).
         { say: 'Osman stacks the blocks. Each block has flat sides and corners, and it is shaped like a cube. Every flat side is a square!', show: { kind: 'pair', a: { kind: 'real', show: ['block'] }, b: { kind: 'solid', name: 'cube' } } },
-        { say: 'Because its flat sides and corners stop it, a block does not roll. Blocks stack, one on top of another, flat side on flat side.', show: { kind: 'real', show: ['block'] } },
+        { say: 'Because its flat sides and corners stop it, a block does not roll. Blocks stack, one on top of another, flat side on flat side.', show: { kind: 'real', show: ['block'], pose: 'stack' } },
         { say: 'This present is a cube too, with flat sides and corners, just like the block. So the present stacks, and it does not roll.', show: { kind: 'real', show: ['present', 'block'] } },
         { say: 'Now look at the drum, shaped like a cylinder. It has a curved side and two flat ends, and each flat end is a circle!', show: { kind: 'pair', a: { kind: 'real', show: ['drum'] }, b: { kind: 'solid', name: 'cylinder' } } },
-        { say: 'A cylinder rolls on its curved side, and it stands still on its flat end. The can is a cylinder too, so cans and drums stack, flat end on flat end.', show: { kind: 'real', show: ['can', 'drum'] } },
+        { say: 'A cylinder rolls on its curved side, and it stands still on its flat end. The can is a cylinder too, so cans and drums stack, flat end on flat end.', show: { kind: 'real', show: ['can', 'drum'], pose: 'stack' } },
         // A cone's bottom is round, never said to be flat: a party hat and a play cone are open there.
         { say: 'Here is a party hat, shaped like a cone. A cone has a point at the top, and its bottom is round.', show: { kind: 'pair', a: { kind: 'real', show: ['hat'] }, b: { kind: 'solid', name: 'cone' } } },
-        { say: 'This play cone is a cone too, with a point at the top, like the party hat. When a cone lies on its side, it rolls round and round in a circle.', show: { kind: 'real', show: ['playcone', 'hat'] } },
+        { say: 'This play cone is a cone too, with a point at the top, like the party hat. When a cone lies on its side, it rolls round and round in a circle.', show: { kind: 'real', show: ['playcone', 'hat'], pose: 'side' } },
         // The same kind, in its bank's own words with its answer next: the shape drawn above, the things below.
         { say: 'Look at this shape. Which one has the same shape? The can has the same shape, since it is a cylinder too. The ball is a sphere, and the block is a cube.', show: { kind: 'pair', stack: true, a: { kind: 'solid', name: 'cylinder' }, b: { kind: 'real', show: ['ball', 'can', 'block'] } } },
         // The do kind, its four ways.

@@ -3329,9 +3329,33 @@ const om4Art = (t, e) => {
 // One real thing, or two to four side by side (real:drum on a tile; { kind: 'real', show: ['ball', 'block'] } on a line), each in its own
 // square at one size, the square's empty top and bottom cut off (every drawing lies between 8 and 90 down), so three tiles and Check answer
 // fit a short phone.
-function OM4Thing({ show = [], size = 110, tile = false, paper = false }) {
+// A pose on a lesson line (pass OM, the fix engineer, the screen read's B-C1: three lines said a state their drawing did not show), each
+// built from the drawings above, moved, never drawn again by hand: stack draws its things one on top of another in one square, flat side
+// on flat side, the last thing at the bottom (a block on a block when there is one thing; a can standing on a drum's flat end), each
+// thing's flat top (OM4_TOP) under the next thing's flat foot (OM4_FOOT); side draws the first thing again at the end of the row, lying
+// on its side (a play cone, turned so its slanted side lies on the ground).
+const OM4_TOP = { block: 34, present: 34, drum: 34, can: 26 };
+const OM4_FOOT = { block: 76, present: 76, drum: 78, can: 82 };
+function OM4Thing({ show = [], size = 110, tile = false, paper = false, pose = null }) {
   const e = tile && C.mode === 'dark' && !paper ? OM4_RIM : OM4_INK;
   const items = show.filter((t) => om4Of(`real:${t}`)); if (!items.length) return null;
+  if (pose === 'stack' && items.every((t) => OM4_TOP[t] && OM4_FOOT[t])) {
+    const pile = (items.length === 1 ? [items[0], items[0]] : items).slice().reverse(); const lifts = [0];
+    pile.slice(1).forEach((t, i) => lifts.push(lifts[i] + OM4_TOP[pile[i]] - OM4_FOOT[t]));
+    const top = Math.min(...lifts); const h = 86 - top;
+    return (
+      <svg viewBox={`0 ${6 + top} 110 ${h}`} width={Math.round(size * 1.1)} height={Math.round((size * h) / 100)} role="img" aria-label={items.length === 1 ? `one ${om4Name(items[0])} on top of another` : `${items.map((t) => describeChoice(`real:${t}`)).join(' on top of ')}`} data-real={items.join(' ')} data-real-pose="stack" style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+        {pile.map((t, i) => <g key={i} data-om4-real={t} transform={`translate(5 ${lifts[i]})`}>{om4Art(t, e)}</g>)}
+      </svg>
+    );
+  }
+  const lying = pose === 'side' ? items[0] : null; const cells = items.length + (lying ? 1 : 0);
+  if (lying) return (
+    <svg viewBox={`0 6 ${110 * cells} 86`} width={Math.round(size * 1.1 * cells)} height={Math.round(size * 0.86)} role="img" aria-label={`${items.map((t) => describeChoice(`real:${t}`)).join(', ')}, and ${describeChoice(`real:${lying}`)} on its side`} data-real={items.join(' ')} data-real-pose="side" style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      {items.map((t, i) => <g key={i} data-om4-real={t} transform={`translate(${110 * i + 5} 0)`}>{om4Art(t, e)}</g>)}
+      <g data-om4-real={lying} data-om4-lying="" transform={`translate(${110 * items.length + 5} 24) rotate(-111.8 50 50)`}>{om4Art(lying, e)}</g>
+    </svg>
+  );
   return (
     <svg viewBox={`0 6 ${110 * items.length} 86`} width={Math.round(size * 1.1 * items.length)} height={Math.round(size * 0.86)} role="img" aria-label={items.map((t) => describeChoice(`real:${t}`)).join(', ')} data-real={items.join(' ')} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
       {items.map((t, i) => <g key={i} data-om4-real={t} transform={`translate(${110 * i + 5} 0)`}>{om4Art(t, e)}</g>)}
@@ -3893,7 +3917,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   // The sky (pass OM, engineer E6): the sun, the moon, a cloud or the stars alone at 130 (so a yes or no about one keeps Check answer above
   // a 375 by 667 phone's fold), a row of them at 300, and a whole day or night sky at 250 (OM6Sky).
   if (visual.kind === 'sky') return <div style={{ padding: '6px 0' }}><OM6Sky show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : (/^row\./.test(visual.show || '') ? 300 : /^(?:day|night)/.test(visual.show || '') ? 250 : 130))} paper /></div>;
-  if (visual.kind === 'real') return <div style={{ padding: '6px 0' }}><OM4Thing show={visual.show || []} size={at(typeof visual.size === 'number' ? visual.size : 110)} paper /></div>;
+  if (visual.kind === 'real') return <div style={{ padding: '6px 0' }}><OM4Thing show={visual.show || []} pose={visual.pose || null} size={at(typeof visual.size === 'number' ? visual.size : 110)} paper /></div>;
   if (visual.kind === 'weigh') return <div style={{ padding: '6px 0' }}>{Array.isArray(visual.on) || Array.isArray(visual.scales) ? <OK1Scale on={visual.on || null} scales={visual.scales || null} size={at(typeof visual.size === 'number' ? visual.size : (visual.scales ? 80 : 150))} paper /> : <OK1Things show={visual.show || []} size={at(typeof visual.size === 'number' ? visual.size : 100)} paper />}</div>;
   if (visual.kind === 'trace') return <div style={{ padding: '6px 0' }}><TraceDemo letter={visual.text} animKey={animKey} pace={visual.pace} nudge={nudge} /></div>;
   // Show how many and Show it to ten (pass OE, engineer E3): fingers held up, a group of blocks (big or little by its look), and one number

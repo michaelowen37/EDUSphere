@@ -9464,6 +9464,38 @@ STORIES['our-class-graph'] = {
     '[slowly, warmly] One picture for each person, in its row, and the longer row has more.',
   ],
 };
+// Pass OM (writer WA), reading-a-picture-graph. One more bird: the class graph will choose the new puppet, and when Enid comes in
+// late the dog row and the bird row are just as long, two and two, and the pig row is the shortest, with one. She counts the rows
+// herself, sees that her own card gives one row one more, adds it and reads the longest row. Her teacher says only how the graph
+// was made. The graph hangs low, at a child's own height, and a picture shows its rows only after Enid has counted them. It is
+// not The long row (More and fewer), where a spread-out row looks longer: here every card is the same size and each row starts at
+// the same side, as the lesson says.
+STORIES['reading-a-picture-graph'] = {
+  about: 'a class choosing a puppet, two rows just as long, and a girl who comes late with one more picture in her hand',
+  more: [{ serial: 'S4458', after: 2, alt: 'The girl in front of the low graph on the wall, pointing at the dog row, the dog row and the bird row two cards long each and the pig row one card long, her own bird card in her other hand' }, { serial: 'S4459', after: 3, alt: 'The girl looking down at the bird card in her two hands, her eyes wide with a new idea' }, { serial: 'S4460', after: 5, alt: 'The graph with the bird row three cards long now, the longest row, the dog row two cards long and the pig row one, the girl pointing at the end of the bird row with a proud smile, her teacher clapping' }, { serial: 'S4461', after: 6, alt: 'The girl sitting on the story rug with a soft bird puppet with blue wings on her knee, her teacher holding a picture book beside her' }],
+  title: 'One more bird', art: 'S4457', cast: [],
+  alt: 'A small girl coming in at the classroom door, holding up a square card with a blue bird she has drawn on it, her teacher smiling at her',
+  words: [
+    'Enid came to school late, holding the picture card she had made at home. On it was a bird.',
+    'The graph was up on the wall already. Each friend put one card in a row, said her teacher, for the dog, the pig or the bird. Our new class puppet will be the one the most friends like best.',
+    'Enid counted the rows. One, two in the dog row, she said, and one, two in the bird row. They are just as long! The pig row has only one, so it is the shortest.',
+    'Enid looked at the card in her hand. If I put mine in a row, she said slowly, that row gets one more!',
+    'She pressed her bird at the end of the bird row and counted again. One, two, three!',
+    'Enid said, Now the bird row is the longest! Three is one more than two, so the most friends like the bird best.',
+    'So the new puppet was a bird, with soft blue wings. At story time it sat on Enid\'s knee.',
+    'The longest row has the most, and the shortest row has the fewest.',
+  ],
+  audio: [
+    '[warmly] Enid came to school late, holding the picture card she had made at home. [calmly] On it was a bird.',
+    '[calmly] The graph was up on the wall already. [in a calm, friendly voice, gently] Each friend put one card in a row, said her teacher, for the dog, the pig or the bird. Our new class puppet will be the one the most friends like best.',
+    '[calmly] Enid counted the rows. [in a soft, clear voice, thoughtful] One, two in the dog row, she said, and one, two in the bird row. [in a soft, clear voice, surprised] They are just as long! The pig row has only one, so it is the shortest.',
+    '[pause] [slowly] Enid looked at the card in her hand. [in a soft, clear voice, thoughtful] If I put mine in a row, she said slowly, that row gets one more!',
+    '[calmly] She pressed her bird at the end of the bird row and counted again. [in a soft, clear voice, excited] One, two, three!',
+    'Enid said, [in a soft, clear voice, proudly] Now the bird row is the longest! Three is one more than two, so the most friends like the bird best.',
+    '[cheerful] So the new puppet was a bird, with soft blue wings. [warmly] At story time it sat on Enid\'s knee.',
+    '[slowly, warmly] The longest row has the most, and the shortest row has the fewest.',
+  ],
+};
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

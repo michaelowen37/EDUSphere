@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-21 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 17701 clips, 2,457,132 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 338 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-21 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 17701 clips, 2,457,116 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 338 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 13142 | 1,441,391 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 13142 | 1,441,375 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 13395 | 1,473,044 |
+| Pre-K to grade 2 | 13395 | 1,473,028 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -3241,7 +3241,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4477-5: [in a small, giggly voice, delighted] It is a shadow! said Lottie. My cat blocks the light, and the shadow has my cat's shape. That is how you know!
 - S4477-6: [playful] She set down her duck, and click, off went the flashlight. [in a small, giggly voice, playfully] Now guess! she said. [calmly] Dad looked and looked at the dark wall, but he could not tell.
 - S4477-7: [in a small, giggly voice, laughing] No light, no shadow! said Lottie. [calmly] She turned the flashlight back on, and Dad said, [in a deep, warm voice, laughing] Quack!
-- S4477-8: [slowly, warmly] A shadow has the same shape as the thing that makes it. With no light, there is no shadow.
+- S4477-8: [slowly, warmly] A shadow has the shape of the thing that makes it. With no light, there is no shadow.
 
 ### Where did the stars go? (S4487, look-up-at-the-sky)
 
@@ -3258,9 +3258,9 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4482-1: [warmly] Trevor was putting on a shadow show for Mom. [calmly] A flashlight lay on the floor, shining at the wall, and Mom sat on the sofa to watch.
 - S4482-2: [in a big, bold voice, proudly] Here comes the giant dinosaur! said Trevor. [calmly] He set his toy dinosaur by the wall. Its shadow fell on the wall behind it, away from the light. [disappointed] But the shadow was only as big as the toy.
 - S4482-3: [in a big, bold voice, grumbling] That is not a giant! said Trevor. I need a bigger dinosaur, but this is my biggest one!
-- S4482-4: [pause] [calmly] So Trevor gave up and slid his dinosaur back across the floor. [slowly] As it came close to the flashlight, the shadow on the wall grew and grew. Trevor stopped. [thoughtful] He pushed the toy back toward the wall, and the shadow got smaller.
+- S4482-4: [pause] [calmly] So Trevor gave up and slid his dinosaur across the floor. [slowly] As it came close to the flashlight, the shadow on the wall grew and grew. Trevor stopped. [thoughtful] He pushed the toy back toward the wall, and the shadow got smaller.
 - S4482-5: [in a big, bold voice, delighted] Close to the flashlight, the shadow gets bigger! he said. [calmly] So he set his dinosaur down near the flashlight.
-- S4482-6: [in a big, bold voice, playfully] Roar! said Trevor. [slowly] Now a giant dinosaur filled the whole wall, taller than Mom, [playful] and Mom hid behind a pillow.
+- S4482-6: [in a big, bold voice, playfully] Roar! said Trevor. [slowly] Now a giant dinosaur was on the wall, taller than Mom, [playful] and Mom hid behind a pillow.
 - S4482-7: [slowly, warmly] A shadow falls on the side away from the light. Close to the flashlight, a shadow on the wall gets bigger.
 
 ### Only a cloud (S4492, sun-moon-clouds-stars)

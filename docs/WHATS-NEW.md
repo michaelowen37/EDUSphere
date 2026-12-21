@@ -9,6 +9,12 @@ The newest block is what educators see once, in a pop-up on the classroom page, 
 
 
 
+## December 21, 2026 (eleven new pre-K lessons about time, graphs, adding, shapes, shadows and the sky)
+
+- Six new pre-K math lessons are here. Three-year-olds learn Now, next and later, and four-year-olds learn Morning and afternoon: morning comes before lunch, and afternoon comes after it. In Our class graph and Reading a picture graph, each friend gets one picture in the row of the animal they like best, and your child counts the rows to find which has the most. Four-year-olds also learn Adding to and Taking away with up to five ducks and birds, counting them all when more come and counting only the ones left when some go away.
+- Five new lessons look at the world. In Balls, blocks, cans and cones, three-year-olds find that a ball rolls every way and a block stacks. Shadow play and Where shadows fall show that a shadow is the dark shape behind a thing that blocks the light, and that it falls on the side away from the light. Look up at the sky and Sun, moon, clouds and stars name what we see up there, and both say never to look right at the sun.
+- Every lesson ends with something to try for real with a grown-up, like asking which animal you like best, stacking two blocks, or shining a flashlight at a toy, never in anyone's eyes. Some of what these lessons ask is done best in person, so that last part is worth the few minutes. Each lesson also comes with a short story, and eleven new Wonder questions ask things like whether a ball has a top.
+
 ## December 17, 2026 (every kind of question in Which holds more?)
 
 - In Which holds more?, the pre-K 4 lesson about pouring, a practice round now passes only when your child gets every kind of question right on the first try at least once. Until now, four right out of five passed, so a child who always missed one kind, like the questions that pour into a container with room to spare, could still pass every round.

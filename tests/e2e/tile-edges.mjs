@@ -104,10 +104,14 @@ const inkRead = {}; const inkPlant = {}; const inkWide = {};
 // Adding to's and Taking away's four make tiles, two by two (round one's OPA-SS1, pass OM, fix engineer FXA): each story picture of a place
 // alone (sum:bird3) as wide as its tile's inside allows, at each phone size. In plain terms: the child counts two to five birds or ducks on
 // these tiles, and at 320 by 568 the picture drew 99 pixels wide in a tile of 123 (its inside 119), the birds about 11 pixels each, since
-// the tile kept ten pixels of padding a side. Read: the picture's width over the tile's inside (its width less its border), at seeds 1 to
-// 6 of each bank, at least SUM_FILL. Its plant: the tile's old ten pixels a side put back in the page, which is the past mistake's own
-// drawing (99 at 320, 127 at 375), caught.
+// the tile kept ten pixels of padding a side. Read: the picture's width over the tile's inside (its width less its border), at the first
+// three seeds of each bank that draw birds and the first three that draw ducks (SUM_SEEDS; since round two's FA-C10, fix engineer FX2:
+// seeds 1 to 6, read until then, all drew birds, so no pond tile was read), at least SUM_FILL. Its plant: the tile's old ten pixels a
+// side put back in the page, which is the past mistake's own drawing (99 at 320, 127 at 375), at the first bird seed and the first duck
+// seed, caught.
 const SUM_BANKS = [['p4-add-make', 'adding-to-5'], ['p4-take-make', 'taking-from-5']]; const SUM_FILL = 0.92; const sumRead = []; const sumPlant = [];
+const sumThing = (g, s) => (/^sum:(bird|duck)/.exec(L.generateQuestion(g, s).choices[0]) || [])[1];
+const SUM_SEEDS = Object.fromEntries(SUM_BANKS.map(([g]) => { const by = { bird: [], duck: [] }; for (let s = 1; s <= 400 && (by.bird.length < 3 || by.duck.length < 3); s++) { const t = sumThing(g, s); if (t && by[t].length < 3) by[t].push(s); } return [g, [...by.bird, ...by.duck]]; }));
 const sumFill = (page) => page.evaluate(() => { const tiles = [...document.querySelectorAll('button[data-choice^="sum:"]')]; if (tiles.length !== 4) return null;
   return Math.min(...tiles.map((t) => { const svg = t.querySelector('svg[data-sum]'); return svg ? svg.getBoundingClientRect().width / t.clientWidth : 0; })); });
 // The width's plant and its near miss: how much wider the stop sign and the cubby are drawn, and as many times less tall (pass NX, above);
@@ -245,10 +249,10 @@ for (const theme of ['light', 'dark']) {
           inkWide[cfg].flat[c] = await readInk(page, await shootInk(page, c, { wide: [WIDE_PLANT, 1] })); } }
       if (!inkPlant[cfg] && q.choices.includes('icon:tree') && q.choices.includes('icon:dog~sit')) inkPlant[cfg] = { tree: await readInk(page, await shootInk(page, 'icon:tree', { ungrow: true })), dog: oldDog ? await readInk(page, await shootInk(page, 'icon:dog~sit', { markup: oldDog })) : null };
     }
-    for (const [g, m] of SUM_BANKS) for (let seed = 1; seed <= 6; seed++) {
+    for (const [g, m] of SUM_BANKS) for (const seed of SUM_SEEDS[g]) {
       if (!(await page.evaluate(([gen, sd, mid]) => window.__eduTest.showQuestion(gen, sd, mid), [g, seed, m]))) continue; await screenIs('practice'); await page.waitForTimeout(150);
-      const r = await sumFill(page); if (r !== null) sumRead.push([`${cfg} ${g} seed ${seed}`, r]);
-      if (seed === 1 && r !== null) { const tag = await page.addStyleTag({ content: 'button[data-choice^="sum:"] { padding-left: 10px !important; padding-right: 10px !important; }' }); await page.waitForTimeout(150);
+      const r = await sumFill(page); if (r !== null) sumRead.push([`${cfg} ${g} seed ${seed} ${sumThing(g, seed)}`, r]);
+      if ((seed === SUM_SEEDS[g][0] || seed === SUM_SEEDS[g][3]) && r !== null) { const tag = await page.addStyleTag({ content: 'button[data-choice^="sum:"] { padding-left: 10px !important; padding-right: 10px !important; }' }); await page.waitForTimeout(150);
         sumPlant.push([cfg, await sumFill(page)]); await tag.evaluate((n) => n.remove()); }
     }
   }
@@ -304,7 +308,7 @@ ok(`no answer of a print question stands out by its width either (pass NX, EARMA
   { wide: inkWideRates });
 const sumLow = sumRead.length ? Math.min(...sumRead.map((x) => x[1])) : 0;
 ok(`Adding to's and Taking away's four make tiles each draw their story picture at least ${Math.round(SUM_FILL * 100)} percent of the tile's inside wide, at 375 by 667 and 320 by 568 in both themes (round one's OPA-SS1, pass OM: ${sumRead.length} screens, the lowest ${sumLow.toFixed(3)}; the tile's old ten pixels a side put back, ${sumPlant.map((x) => `${x[0]} ${x[1] === null ? 'unread' : x[1].toFixed(3)}`).join(', ')}, caught)`,
-  sumRead.length >= 40 && sumLow >= SUM_FILL && sumPlant.length >= 8 && sumPlant.every((x) => x[1] !== null && x[1] < SUM_FILL), { low: sumRead.filter((x) => x[1] < SUM_FILL).slice(0, 6), plant: sumPlant });
+  sumRead.length >= 40 && sumLow >= SUM_FILL && ['bird', 'duck'].every((t) => sumRead.filter((x) => x[0].endsWith(` ${t}`)).length >= 20) && sumPlant.length >= 16 && sumPlant.every((x) => x[1] !== null && x[1] < SUM_FILL), { low: sumRead.filter((x) => x[1] < SUM_FILL).slice(0, 6), plant: sumPlant });
 ok('no page errors along the way', errors.length === 0, errors);
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exitCode = failed ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

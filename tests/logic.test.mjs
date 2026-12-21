@@ -2845,7 +2845,7 @@ const om1tYesNo3 = (q) => { const m = /^Does ([a-z ]+) come (next|later)\?$/.exe
   if (m[2] === 'next') return o === 1 ? 'Yes' : 'No'; return o === 1 ? null : o >= 2 ? 'Yes' : 'No'; };
 // Two things told (now, and next or later), or since round one's FA-S4 (pass OM, fix engineer FXA) three (now, next he does one thing,
 // and later another): the answer is the thing told for the question's word, and both tiles are things told.
-const om1tTold3 = (q) => { const m = /^What does Gustavo do (now|next|later)\?$/.exec(q.prompt || '') || (q.prompt === 'What is Gustavo doing now?' ? [q.prompt, 'now'] : null); const ts = om1tTiles(q);
+const om1tTold3 = (q) => { const m = /^What does Gustavo do (now|next|later)\?$/.exec(q.prompt || ''); const ts = om1tTiles(q);
   const three = /^Listen\. Gustavo ([a-z ]+) now, next he ([a-z ]+), and later he ([a-z ]+)\.$/.exec(q.story || '');
   if (three) { if (!m || !ts || q.visual) return null; const [a, b, c] = [three[1], three[2], three[3]].map((x) => om1tKey(OM1T_DOES, x)); if (!a || !b || !c || om1tOff(3, a, b) !== 1 || !(om1tOff(3, a, c) >= 2) || !ts.every((t) => [a, b, c].includes(t))) return null;
     const want = m[1] === 'now' ? a : m[1] === 'next' ? b : c; return ts.includes(want) ? `day:${want}` : null; }
@@ -27511,7 +27511,9 @@ const om1tLineQ = (age) => (g, s, ans, drawn, ctx, before) => { const D = OM1T_D
       wrap: swap(ls, /^Now Gustavo eats lunch, and here are playing with blocks and bedtime\./, (l) => ({ ...l, say: 'Now Gustavo plays with blocks, and here are waking up and bedtime. Which comes later? Bedtime comes later, some time from now. Waking up is done already, since it came earlier in the day.', show: { kind: 'day', show: ['wake', 'bed'] } })) }),
     nears: (nearOf) => ({ next: nearOf('p3-day-next', (q) => !/lunch/.test(q.story), (q) => ({ ...q, visual: { kind: 'day', show: ['lunch'] } })), later: nearOf('p3-day-later', () => true, (q) => ({ ...q, prompt: 'Which comes next?' })),
       when: nearOf('p3-day-when', () => true, (q) => ({ ...q, choices: ['Next', 'Now', 'Later'] })), yesno: nearOf('p3-day-yesno', () => true, (q) => { const t = om1tKey(OM1T_SAY, /^Does ([a-z ]+) come/.exec(q.prompt)[1]); return { ...q, story: `Now Gustavo ${OM1T_DOES[t]}.`, visual: { kind: 'day', show: [t] } }; }),
-      told: nearOf('p3-day-told', (q) => /and next/.test(q.story), (q) => ({ ...q, story: q.story.replace('and next he', 'and later he') })) }),
+      told: nearOf('p3-day-told', (q) => /and next/.test(q.story), (q) => ({ ...q, story: q.story.replace('and next he', 'and later he') })),
+      // Round two's FA-C7 (pass OM, fix engineer FX2): the now prompt retired in round one, "What is Gustavo doing now?", derives nothing.
+      toldOld: nearOf('p3-day-told', (q) => q.prompt === 'What does Gustavo do now?', (q) => ({ ...q, prompt: 'What is Gustavo doing now?' })) }),
     truthPlants: (first) => { const nx = first('p3-day-next'); const lt = first('p3-day-later'); const wn = first('p3-day-when', (q) => q.answer === 'Next'); const yn = first('p3-day-yesno', (q) => q.answer === 'Yes' && /next/.test(q.prompt)); const tl = first('p3-day-told', (q) => /next\?$/.test(q.prompt)); const wnNow = first('p3-day-when', (q) => q.answer === 'Now');
       const ltOther = lt.choices.find((c) => c !== lt.answer); const tlOther = tl.choices.find((c) => c !== tl.answer);
       return { next: { ...nx, explain: nx.explain.replace(/It comes next, right after [a-z ]+\./, 'It comes later, some time from now.') }, later: { ...lt, whyNot: { [ltOther]: { ...lt.whyNot[ltOther], why: 'comes later, some time from now.' } } },
@@ -29105,6 +29107,18 @@ const om5tLesson = async (cfg) => {
   const waysOff = (A) => Object.entries(cfg.ways).flatMap(([g, ws]) => ws.filter((w) => !A.some((a) => w.test(a))).map((w) => `${g} ${w}`));
   const unmodeled = [...new Set(all.map((q) => q.prompt))].filter((p) => !Object.values(cfg.ways).flat().some((w) => w.test(p)));
   bad.ways = [...waysOff(asked), ...unmodeled]; plants.ways = waysOff(asked.filter((a) => !Object.values(cfg.ways)[0][0].test(a))).length >= 1;
+  // 6b. Since round two's FB-S1 (pass OM, fix engineer FX2): each story the light bank tells (OM5T_LIGHT's four), over the wall as the bank
+  // draws it, lit or dark, is told on a line whose first picture is that wall, lit or dark, and asked there. Round one's fix drew both
+  // click lines over the wall after the click, so a child who answered as the lines showed, the tile that matches the scene, was wrong on
+  // every click question, half the bank, and no check saw it. Its plant: the two click lines' first pictures turned to the other light,
+  // the round-two tree's mistake, caught.
+  const lightOf = (show) => (/\.(on|off)(?:\.|$)/.exec(String(show || '')) || [])[1] || null;
+  const lightTold = (ls) => new Set(ls.flatMap((l) => { const v = l.show && (l.show.kind === 'pair' ? l.show.a : l.show); const at = lightOf(v && v.show); const say = String(l.say);
+    return Object.keys(OM5T_LIGHT).filter((st) => say.includes(st) && say.indexOf('Which picture shows the wall now?', say.indexOf(st)) > 0).map((st) => `${st} over ${at}`); }));
+  const lightDealt = BANKS.includes('p3-shade-light') ? [...new Set(q2000['p3-shade-light'].map((q) => `${q.story} over ${lightOf(q.visual && q.visual.show)}`))] : [];
+  bad.lightShown = lightDealt.filter((k) => !lightTold(script).has(k)).map((k) => `told on no line over its wall: ${k}`);
+  const lightPlant = script.map((l) => (/^(?:The flashlight is on, and the duck's|Now the duck sits)/.test(l.say) && l.show && l.show.kind === 'pair' ? { ...l, show: { ...l.show, a: { ...l.show.a, show: l.show.a.show.replace(/\.(on|off)$/, (m, w) => (w === 'on' ? '.off' : '.on')) } } } : l));
+  plants.lightShown = !lightDealt.length || (lightDealt.length === 4 && lightDealt.some((k) => !lightTold(lightPlant).has(k)));
   // 7. The pictures: the toys as this test's table, every tile said as this test says it, tokens the grammar lacks refused, every toy and
   // the tree colored by OM5Shade, and every drawing the lessons' rules: a lamp's shadow away from it, the wall's biggest close and smallest
   // far, the low sun's longer than the high sun's, no shadow with the light off or on the empty wall.
@@ -29227,7 +29241,7 @@ const om5tLesson = async (cfg) => {
         // The light asked bare, nothing in the light (FB-M1's question as first built): no answer derived.
         ['p3-shade-yesno', { story: null, visual: null, prompt: 'Is there a shadow when the flashlight is on?', choices: ['Yes', 'No'] }], ['p3-shade-told', { ...td, choices: Object.keys(OM5T_TOYS).filter((t) => t !== tt).map((t) => `shade:onwall.${t}`).slice(0, 2).concat('shade:onwall.none') }]]; },
     linePlants: (swap, swapB) => [swap(/^A shadow has the shape/, 'The cat has pointy ears and a long tail', 'The cat has long ears'), swap(/^The flashlight is off, and the bunny/, 'off? No!', 'off? Yes!'), swap(/^Rania sets her toy cat/, 'That dark shape is a shadow.', 'The cat likes the dark.'),
-      swap(/^Look at this shadow\. Is this/, 'so it is the bunny', 'so it is the duck'), swap(/^Click! Rania turns the flashlight off/, 'The empty wall,', 'The duck\'s shadow,'), swapB(/^Look at Rania's teddy bear/, 'onwall.duck'), swap(/^Rania turns the flashlight on, and it shines on the wall\. The flashlight stays right where it is, on the floor\. Rania moves/, 'its shadow moves too', 'its shadow stays still too')],
+      swap(/^Look at this shadow\. Is this/, 'so it is the bunny', 'so it is the duck'), swap(/^The flashlight is on, and the duck's shadow is on the wall\. Click!/, 'The empty wall,', 'The duck\'s shadow,'), swap(/^Now the duck sits in the dark\. Click!/, 'The duck\'s shadow, since', 'The empty wall, since'), swapB(/^Look at Rania's teddy bear/, 'onwall.duck'), swap(/^Rania turns the flashlight on, and it shines on the wall\. The flashlight stays right where it is, on the floor\. Rania moves/, 'its shadow moves too', 'its shadow stays still too')],
     questionPlants: (Q) => { const oth = (q) => q.choices.find((c) => c !== q.answer); const td = Q['p3-shade-told'].find((q) => /shines/.test(q.story)); const wh = Q['p3-shade-whose'].find((q) => /this shadow/.test(q.story)); const yn = Q['p3-shade-yesno'].find((q) => q.answer === 'No' && /^Is this/.test(q.prompt)); const lt = Q['p3-shade-light'][0];
       // FB-M1's question as first built: the light asked bare, nothing in the light, its reason "a thing in the light makes a shadow".
       const bare = Q['p3-shade-yesno'].find((q) => q.answer === 'Yes' && /when the flashlight is on\?$/.test(q.prompt));

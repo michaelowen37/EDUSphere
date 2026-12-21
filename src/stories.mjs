@@ -9508,7 +9508,7 @@ STORIES['reading-a-picture-graph'] = {
 // red dots carry each count on the paper, where a painting keeps a count plain, and Mom is beside Dinah and the watering can.
 STORIES['adding-to-5'] = {
   about: 'two ladybugs on a leaf, a girl who draws a red dot for each one, and more ladybugs that keep coming',
-  more: [{ serial: 'S4463', after: 1, alt: 'The girl kneeling on the grass with a sheet of paper, drawing with a red crayon, two big red dots on the paper' }, { serial: 'S4464', after: 2, alt: 'The girl frowning at her paper with its two red dots, one more ladybug walking up the stem onto the big green leaf beside her, her mom beside her' }, { serial: 'S4465', after: 4, alt: 'The girl laughing with her head up as two ladybugs fly past her, her red crayon in her hand' }, { serial: 'S4466', after: 6, alt: 'The girl holding up her paper with five big red dots in a row for her mom to see, her mom smiling at it' }],
+  more: [{ serial: 'S4463', after: 1, alt: 'The girl kneeling on the grass with a sheet of paper, drawing with a red crayon, two big red dots on the paper' }, { serial: 'S4464', after: 2, alt: 'The girl frowning at her paper with its two red dots, two ladybugs on the big green leaf beside her and one more walking up its stem, her mom beside her' }, { serial: 'S4465', after: 4, alt: 'The girl laughing with her head up as two ladybugs fly past her, her red crayon in her hand' }, { serial: 'S4466', after: 6, alt: 'The girl holding up her paper with five big red dots in a row for her mom to see, her mom smiling at it' }],
   title: 'A dot for each ladybug', art: 'S4462', cast: [],
   alt: 'A small girl crouching by a big green leaf with two red ladybugs on it, pointing at them, her mom beside her with a watering can',
   words: [
@@ -9673,39 +9673,42 @@ STORIES['look-up-at-the-sky'] = {
 };
 // The giant dinosaur (where-shadows-fall): a boy puts on a shadow show for his mom, and the shadow of his toy dinosaur, set by
 // the wall, falls on the wall behind it, away from the light, only as big as the toy. He wants a bigger dinosaur and has none.
-// He gives up and slides the toy back across the floor, sees its shadow grow as it comes close to the flashlight, pushes it
+// He gives up and slides the toy across the floor, sees its shadow grow as it comes close to the flashlight, pushes it
 // toward the wall and sees it get smaller, and says the rule himself: close to the flashlight, the shadow gets bigger. Worked
 // out before it stood: a toy by the wall, far from a flashlight on the floor, throws a shadow about its own size; halfway it
-// throws one only twice its size; a few hands from the flashlight one as tall as a kneeling child; and a hand or two from it a
+// throws one only twice its size; a few hands from the flashlight one as tall as a kneeling child; and about a hand from it a
 // shadow many times taller, taller than a grown-up on a sofa, by the flashlight's distance to the wall over its distance to
-// the toy (the lesson's own geometry). The toy is never set against the flashlight's glass, where a shadow blurs away. The low
+// the toy (the lesson's own geometry; at two hands the shadow is lower than her head, so the last picture says about one hand).
+// A shadow shows only where the flashlight lights the wall, so the words say a giant dinosaur on the wall, taller than Mom, never
+// one that fills the whole wall, and the last picture asks for the light spread wide. The toy is never set against the flashlight's glass, where a shadow blurs away. The low
 // and the high sun are the lesson's, and the story leaves them to it. It is not the snail whose shadow fooled the friends in the
 // tent (The shadow on the tent): here the child makes the big shadow on purpose. Since round one's fixes the grown-up is his
 // mom, since pre-K 3's No peeking, Dad! and this lesson's own Seth both have a dad beside a flashlight on the floor, and the
-// dinosaur stays by the wall in the pictures until the words slide it back. Safety: the flashlight lies on the floor and shines
+// dinosaur stays by the wall in the pictures until the words slide it away. Since round two's the boy is outside the beam in
+// every picture where a shadow shows, so the wall has one shadow, the toy's. Safety: the flashlight lies on the floor and shines
 // at the wall, the boy stays behind it or at the side of its beam, his mom is on the sofa the whole time, and the toy is too big
 // to go in a mouth.
 STORIES['where-shadows-fall'] = {
   about: 'a shadow show for Mom, a toy dinosaur whose shadow is much too small, and what happens when it comes close to the flashlight',
-  more: [{ serial: 'S4483', after: 1, alt: 'The toy dinosaur standing by the wall in the light of the flashlight, its dark shadow on the wall behind it only as big as the toy, the boy frowning at it, his mom watching from the sofa' }, { serial: 'S4484', after: 2, alt: 'The boy kneeling by the wall beside his toy dinosaur and its small shadow, his arms held wide to show how big, his toy basket behind the flashlight holding only a teddy bear and a toy truck, his mom watching from the sofa' }, { serial: 'S4485', after: 3, alt: 'The boy sliding the toy dinosaur along the floor toward the flashlight, its dark shadow on the wall grown as tall as the boy, his mouth open, his mom leaning forward on the sofa' }, { serial: 'S4486', after: 5, alt: 'The giant dark shadow of the toy dinosaur filling the wall, taller than the mom, the toy close to the flashlight, the boy roaring with his hands up, his mom peeking over a pillow on the sofa' }],
+  more: [{ serial: 'S4483', after: 1, alt: 'The toy dinosaur standing by the wall in the light of the flashlight, its dark shadow on the wall behind it only as big as the toy, the boy frowning at it, his mom watching from the sofa' }, { serial: 'S4484', after: 2, alt: 'The boy kneeling by the wall a little way from his toy dinosaur and its small shadow, outside the beam, his arms held wide to show how big, his toy basket behind the flashlight holding only a teddy bear and a toy truck, his mom watching from the sofa' }, { serial: 'S4485', after: 3, alt: 'The toy dinosaur standing on the floor near the flashlight, its dark shadow on the wall grown as tall as the boy, the boy kneeling beside the beam with his hands pulled back and his mouth open, his mom leaning forward on the sofa' }, { serial: 'S4486', after: 5, alt: 'The giant dark shadow of the toy dinosaur on the wall, reaching higher than his mom\'s head, the toy about one hand from the flashlight, the boy roaring with his hands up, his mom peeking over a pillow on the sofa' }],
   title: 'The giant dinosaur', art: 'S4482', cast: [],
   alt: 'A small boy kneeling behind a flashlight that lies on the living room floor and shines at the wall, a toy dinosaur in his hands, his mom sitting on the sofa to watch',
   words: [
     'Trevor was putting on a shadow show for Mom. A flashlight lay on the floor, shining at the wall, and Mom sat on the sofa to watch.',
     'Here comes the giant dinosaur! said Trevor. He set his toy dinosaur by the wall. Its shadow fell on the wall behind it, away from the light. But the shadow was only as big as the toy.',
     'That is not a giant! said Trevor. I need a bigger dinosaur, but this is my biggest one!',
-    'So Trevor gave up and slid his dinosaur back across the floor. As it came close to the flashlight, the shadow on the wall grew and grew. Trevor stopped. He pushed the toy back toward the wall, and the shadow got smaller.',
+    'So Trevor gave up and slid his dinosaur across the floor. As it came close to the flashlight, the shadow on the wall grew and grew. Trevor stopped. He pushed the toy back toward the wall, and the shadow got smaller.',
     'Close to the flashlight, the shadow gets bigger! he said. So he set his dinosaur down near the flashlight.',
-    'Roar! said Trevor. Now a giant dinosaur filled the whole wall, taller than Mom, and Mom hid behind a pillow.',
+    'Roar! said Trevor. Now a giant dinosaur was on the wall, taller than Mom, and Mom hid behind a pillow.',
     'A shadow falls on the side away from the light. Close to the flashlight, a shadow on the wall gets bigger.',
   ],
   audio: [
     '[warmly] Trevor was putting on a shadow show for Mom. [calmly] A flashlight lay on the floor, shining at the wall, and Mom sat on the sofa to watch.',
     '[in a big, bold voice, proudly] Here comes the giant dinosaur! said Trevor. [calmly] He set his toy dinosaur by the wall. Its shadow fell on the wall behind it, away from the light. [disappointed] But the shadow was only as big as the toy.',
     '[in a big, bold voice, grumbling] That is not a giant! said Trevor. I need a bigger dinosaur, but this is my biggest one!',
-    '[pause] [calmly] So Trevor gave up and slid his dinosaur back across the floor. [slowly] As it came close to the flashlight, the shadow on the wall grew and grew. Trevor stopped. [thoughtful] He pushed the toy back toward the wall, and the shadow got smaller.',
+    '[pause] [calmly] So Trevor gave up and slid his dinosaur across the floor. [slowly] As it came close to the flashlight, the shadow on the wall grew and grew. Trevor stopped. [thoughtful] He pushed the toy back toward the wall, and the shadow got smaller.',
     '[in a big, bold voice, delighted] Close to the flashlight, the shadow gets bigger! he said. [calmly] So he set his dinosaur down near the flashlight.',
-    '[in a big, bold voice, playfully] Roar! said Trevor. [slowly] Now a giant dinosaur filled the whole wall, taller than Mom, [playful] and Mom hid behind a pillow.',
+    '[in a big, bold voice, playfully] Roar! said Trevor. [slowly] Now a giant dinosaur was on the wall, taller than Mom, [playful] and Mom hid behind a pillow.',
     '[slowly, warmly] A shadow falls on the side away from the light. Close to the flashlight, a shadow on the wall gets bigger.',
   ],
 };
@@ -13532,7 +13535,7 @@ export const COLOR_PAGES = {
   'morning-and-afternoon': ['D371', 'A breakfast table with one bowl, one spoon and one cup on it, and a window behind it with the sun coming up over a round hill'],
   // Pass OM (engineer E2), the two lessons on a picture graph: pre-K 3's easel with a dog row and a shorter pig row, and pre-K 4's wall
   // graph with dog, pig and bird rows, each picture in a square of one size and every row from the left side, as the lessons draw them.
-  // Neither page states a count, and nothing carries a letter or a numeral.
+  // D372 names its rows' counts, three and two, for a page after the lesson; D373 states none. Nothing carries a letter or a numeral.
   'our-class-graph': ['D372', 'A big sheet of paper on an easel in a classroom, a picture graph with a row of three big dog pictures and a shorter row of two big pig pictures, each picture in its own big square, every square one size, both rows starting at the left side'],
   'reading-a-picture-graph': ['D373', 'A picture graph on a classroom wall with a row of dog pictures, a row of pig pictures and a row of bird pictures, each picture in its own square, every square one size, every row starting at the left side, and a small round rug on the floor in front of it'],
   // Pass OM (engineer E3), the two lessons on adding to and taking away: pre-K 4's pond, three ducks and one more swimming over, and its

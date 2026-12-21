@@ -818,8 +818,9 @@ const PREK_TAUGHT = [
       // joins the P-SCI 1 row below.
       { framework: 'TEKS', code: 'PK4.VI.B.3', text: 'Child describes how the position of a light source or object affects shadows.', moduleIds: ['where-shadows-fall'] },
       // Pass OM (engineer E6): Sun, moon, clouds and stars, the sun a star giving daylight and warmth, the other stars far away, clouds of tiny
-      // drops of water that can bring rain, the moon a ball of rock lit by the sun in its changing shapes, each identified by a tap, whole, and
-      // joins the P-SCI 1 row below.
+      // drops of water that can bring rain, the moon a ball of rock lit by the sun in its changing shapes, each identified by a tap, in part
+      // since Mikey's word of December 19 (the child's own identifying and describing of the real sky wait, EARMARKS E13), and joins the
+      // P-SCI 1 row below.
       { framework: 'TEKS', code: 'PK4.VI.D.2', text: 'Child identifies common objects in the sky such as Sun, Moon, clouds, and stars.', moduleIds: ['sun-moon-clouds-stars'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['colours', 'where-shadows-fall', 'sun-moon-clouds-stars'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['match-the-vehicles', 'match-the-things', 'match-the-land-animals', 'which-is-heavier'] },

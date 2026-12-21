@@ -29813,12 +29813,12 @@ const om6tKid = { sun: (q) => (q.choices.includes('Yes') ? (/\bsun\b/.test(q.pro
 // later's line 1 without "waking up", Taking away's line 4 without its at-first sentence, and Adding to's line 4 without its own.
 { await (async () => {
   const KNOWN = { 'now-next-later': 'but happening would', 'morning-and-afternoon': 'so would', 'our-class-graph': 'but few mean not too who would',
-    'reading-a-picture-graph': 'add be but few mean need not too would', 'adding-to-5': 'another but few need number too would',
+    'reading-a-picture-graph': 'add be but few mean need not sentence too would', 'adding-to-5': 'another but few need number too would',
     'taking-from-5': 'another but few mean need number they too would', 'balls-blocks-cans-cones': 'but her mean would', 'shadow-play': 'itself mean need not would',
-    'where-shadows-fall': 'but left mean moved need would', 'look-up-at-the-sky': 'has mean or seen so would', 'sun-moon-clouds-stars': 'mean seen that would' };
+    'where-shadows-fall': 'but left mean moved need would', 'look-up-at-the-sky': 'has mean only or seen so would', 'sun-moon-clouds-stars': 'mean seen that would' };
   const W = (t) => (String(t || '').toLowerCase().match(/[a-z']+/g) || []).map((w) => w.replace(/'s$/, '').replace(/^(.{3,}?)s$/, '$1'));
   const dealt = (mod) => { const out = new Set(); for (const g of new Set(mod.generators)) for (let s = 1; s <= 600; s++) { const q = L.generateQuestion(g, s);
-    for (const t of [q.story, q.prompt, q.explanation, ...Object.values(q.whyNot || {}).map((w) => (w && w.why) || '')]) for (const w of W(t)) out.add(w); } return out; };
+    for (const t of [q.story, q.prompt, q.explain, ...Object.values(q.whyNot || {}).flatMap((w) => [(w && w.name) || '', (w && w.why) || ''])]) for (const w of W(t)) out.add(w); } return out; };
   const unsaid = (words, lines, id) => { const said = new Set(lines.map((l) => l.say).flatMap(W)); const known = new Set(KNOWN[id].split(' ')); return [...words].filter((w) => !said.has(w) && !known.has(w)); };
   const words = {}; const found = []; let n = 0;
   for (const id of Object.keys(KNOWN)) { const mod = L.getModule(id); words[id] = dealt(mod); n += words[id].size; found.push(...unsaid(words[id], mod.lesson.script, id).map((w) => `${id}: ${w}`)); }
@@ -29827,8 +29827,12 @@ const om6tKid = { sun: (q) => (q.choices.includes('Yes') ? (/\bsun\b/.test(q.pro
   const plants = { waking: back('now-next-later', /^Here is Gustavo's day\./, 'First comes waking up. Gustavo wakes up', 'First, Gustavo wakes up'),
     takeAway: back('taking-from-5', /^Four take away one leaves three\./, ' Four birds were there at first, before a bird flew away.', ''),
     addTo: back('adding-to-5', /^Two and one more make three\./, ' Two ducks were there at first, before one more came.', '') };
-  const caught = plants.waking && plants.waking.includes('waking') && plants.takeAway && ['before', 'flew'].every((w) => plants.takeAway.includes(w)) && plants.addTo && ['before', 'were'].every((w) => plants.addTo.includes(w));
-  ok(`every word pass OM's eleven lessons' banks deal (story, prompt, explanation and reasons, seeds 1 to 600 of each bank) is said on a spoken line of its own lesson first, but the words each lesson names as read in place (pass OM, fix engineer FX2, round two's FA-S1 and FA-S2; ${n} words dealt; the three real past mistakes put back, Now, next and later's line 1 without waking up, and Taking away's and Adding to's line 4 without their at-first sentence, each caught)`,
+  // Since the final read (pass OM, its B-M1): the block read q.explanation, a field no question has, so explanations went unread; the
+  // explanation is q.explain, and each reason's name is read with its why (B-S2). The plant: Look up at the sky's "only", which only an
+  // explanation deals ("The dark sky, with only the stars."), taken off its list of words read in place, must be named.
+  const onlyKnown = KNOWN['look-up-at-the-sky']; KNOWN['look-up-at-the-sky'] = onlyKnown.replace('only ', ''); plants.explained = unsaid(words['look-up-at-the-sky'], L.getModule('look-up-at-the-sky').lesson.script, 'look-up-at-the-sky'); KNOWN['look-up-at-the-sky'] = onlyKnown;
+  const caught = plants.explained.includes('only') && plants.waking && plants.waking.includes('waking') && plants.takeAway && ['before', 'flew'].every((w) => plants.takeAway.includes(w)) && plants.addTo && ['before', 'were'].every((w) => plants.addTo.includes(w));
+  ok(`every word pass OM's eleven lessons' banks deal (story, prompt, explanation, and each reason's name and words, seeds 1 to 600 of each bank; an explanation's word planted, caught) is said on a spoken line of its own lesson first, but the words each lesson names as read in place (pass OM, fix engineer FX2, round two's FA-S1 and FA-S2; ${n} words dealt; the three real past mistakes put back, Now, next and later's line 1 without waking up, and Taking away's and Adding to's line 4 without their at-first sentence, each caught)`,
     found.length === 0 && !!caught, JSON.stringify({ found: found.slice(0, 8), plants }));
 })(); }
 // Taking away never words a question so it fits the wrong picture, or a wrong story so it fits the picture (pass OM, the cold sample read's

@@ -14,17 +14,24 @@ const COMPARE = /\b(?:just like|looks like|shaped like|like|almost)\s+(?:a|an|th
 // unrecorded, and twelve lines more in pass OM). In plain terms: each of these lines compares an idea to a real thing that the
 // app already draws on that very line (the ball beside the sphere, the full cup beside the empty one, the tree's long shadow), which
 // is what the rule asks (show the real thing beside the idea, as a drawn pair when the app can draw it). They are listed in a table
-// of their own, so none is hidden, and the tool stops if a listed line has no drawing of its own. Shadow play's lines 6 and 9 stay
+// of their own, so none is hidden, and the tool stops if a listed line has no drawing of its own, or no longer says the comparison its
+// entry names (since the final read, pass OM, its B-C4: a line put in above one would move its number onto a neighbor). Shadow play's lines 6 and 9 stay
 // candidates: they draw the shadows alone, not the toys the words compare them to.
 const DRAWN_HERE = new Map([
-  ['full-and-empty:13', 'the two cups'], ['heavy-and-light:12', 'the big rock and the feather'],
-  ['balls-blocks-cans-cones:1', 'the ball beside the sphere'], ['balls-blocks-cans-cones:2', 'the beach ball beside the ball'],
-  ['balls-blocks-cans-cones:3', 'the block beside the cube'], ['balls-blocks-cans-cones:5', 'the present beside the block'],
-  ['balls-blocks-cans-cones:6', 'the drum beside the cylinder'], ['balls-blocks-cans-cones:8', 'the party hat beside the cone'],
-  ['balls-blocks-cans-cones:9', 'the play cone beside the party hat'],
-  ['shadow-play:8', 'the teddy bear beside its shadow'],
-  ['look-up-at-the-sky:6', 'the round moon and the thin moon'],
-  ['where-shadows-fall:14', 'the tree\'s long shadow'], ['where-shadows-fall:15', 'the tree\'s short shadow'], ['where-shadows-fall:22', 'the teddy bear\'s shadow by the lamp'],
+  ['full-and-empty:13', { words: 'like the first cup', drawn: 'the two cups' }],
+  ['heavy-and-light:12', { words: 'like the big rock', drawn: 'the big rock and the feather' }],
+  ['balls-blocks-cans-cones:1', { words: 'shaped like a sphere', drawn: 'the ball beside the sphere' }],
+  ['balls-blocks-cans-cones:2', { words: 'just like the ball', drawn: 'the beach ball beside the ball' }],
+  ['balls-blocks-cans-cones:3', { words: 'shaped like a cube', drawn: 'the block beside the cube' }],
+  ['balls-blocks-cans-cones:5', { words: 'just like the block', drawn: 'the present beside the block' }],
+  ['balls-blocks-cans-cones:6', { words: 'shaped like a cylinder', drawn: 'the drum beside the cylinder' }],
+  ['balls-blocks-cans-cones:8', { words: 'shaped like a cone', drawn: 'the party hat beside the cone' }],
+  ['balls-blocks-cans-cones:9', { words: 'like the party hat', drawn: 'the play cone beside the party hat' }],
+  ['shadow-play:8', { words: 'just like the teddy bear', drawn: 'the teddy bear beside its shadow' }],
+  ['look-up-at-the-sky:6', { words: 'looks like a thin curve', drawn: 'the round moon and the thin moon' }],
+  ['where-shadows-fall:14', { words: 'like the tree', drawn: 'the tree\'s long shadow' }],
+  ['where-shadows-fall:15', { words: 'like the tree', drawn: 'the tree\'s short shadow' }],
+  ['where-shadows-fall:22', { words: 'like the teddy bear', drawn: 'the teddy bear\'s shadow by the lamp' }],
 ]);
 const rows = [];
 for (const c of L.COURSES.filter((x) => EARLY.includes(x.grade))) {
@@ -50,6 +57,7 @@ for (const c of L.COURSES.filter((x) => EARLY.includes(x.grade))) {
       const pictured = c.readAloud ? steps.has(i) : steps.size > 0;
       const drawn = DRAWN_HERE.get(m.id + ':' + i);
       if (drawn && !((m.lesson.script || [])[i] || {}).show) throw new Error(`DRAWN_HERE names ${m.id} line ${i}, which draws nothing of its own`);
+      if (drawn && !hits.some((h) => h.toLowerCase() === drawn.words)) throw new Error(`DRAWN_HERE names ${m.id} line ${i} for "${drawn.words}", which that line no longer says`);
       rows.push({ grade: c.grade, course: c.title, module: m.title, id: m.id, line: i, hits, text, pictured, drawn });
     });
   }
@@ -72,4 +80,4 @@ console.log('These lines compare an idea to a real thing that the app draws on t
 console.log('');
 console.log('| Grade | Module | Line | Comparison | Drawn |');
 console.log('|---|---|---|---|---|');
-for (const r of drawnRows) console.log(`| ${r.grade} | ${cell(r.module)}, ${r.id} | ${r.line} | ${cell(r.hits.join('; '))} | ${cell(r.drawn)} |`);
+for (const r of drawnRows) console.log(`| ${r.grade} | ${cell(r.module)}, ${r.id} | ${r.line} | ${cell(r.hits.join('; '))} | ${cell(r.drawn.drawn)} |`);

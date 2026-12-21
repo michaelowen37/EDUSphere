@@ -28305,12 +28305,18 @@ const om3tLesson = async (cfg) => {
     for (const tok of [...new Set(drawnToks)]) { const a = om3tParse(tok); const b = L.om3Parse(tok); if (!a || JSON.stringify(a) !== JSON.stringify(b)) out.push(`om3Parse ${tok}`); if (L.om3Said(`sum:${tok}`) !== om3tSaid(a || {})) out.push(`om3Said ${tok}`); }
     for (const tok of ['duck3.in3', 'bird1.out1', 'duck6', 'cat2', 'duck2.in0', 'bird5.out5', 'duck2in1', 'duck0']) if (L.om3Parse(tok) !== null) out.push(`om3Parse reads ${tok}`);
     const f = /function OM3Sum\([\s\S]*?\n\}\n/.exec(src); const body = f ? f[0] : '';
-    if (!/const inPlace = Array\.from\(\{ length: s\.there \}/.test(body) || !/const movers = Array\.from\(\{ length: s\.k \}/.test(body) || !/const arrow = s\.move === 'in'\s*\?\s*<g data-sum-arrow="in"><path d=\{`M\$\{ax1\} \$\{ay\} L\$\{ax0 \+ 4\} \$\{ay\}`\}/.test(body)
-      || !/: <g data-sum-arrow="out"><path d=\{`M\$\{ax0\} \$\{ay\} L\$\{ax1 - 4\} \$\{ay\}`\}/.test(body) || !/const mx = placeW \+ OM3_ARROW \+ 2;/.test(body) || !/width=\{Math\.round\(\(size \* w\) \/ fullW\)\}/.test(body) || !/aria-label=\{om3Said\(`sum:\$\{show\}`\)\}/.test(body) || !/const placeW = 5 \* step/.test(body))
+    // Each arrow's shaft and its head (round one's FA-S3, pass OM, fix engineer FXA: a shaft drawn from one end is the same line drawn
+    // from the other, so the head is what points; the in arrow's head at the place's end, ax0, and the out arrow's at the far end, ax1).
+    if (!/const inPlace = Array\.from\(\{ length: s\.there \}/.test(body) || !/const movers = Array\.from\(\{ length: s\.k \}/.test(body) || !/const arrow = s\.move === 'in'\s*\?\s*<g data-sum-arrow="in"><path d=\{`M\$\{ax1\} \$\{ay\} L\$\{ax0 \+ 4\} \$\{ay\}`\}[^>]*\/><path d=\{`M\$\{ax0 \+ 11\} \$\{ay - 7\} L\$\{ax0\} \$\{ay\} L\$\{ax0 \+ 11\} \$\{ay \+ 7\}`\}/.test(body)
+      || !/: <g data-sum-arrow="out"><path d=\{`M\$\{ax0\} \$\{ay\} L\$\{ax1 - 4\} \$\{ay\}`\}[^>]*\/><path d=\{`M\$\{ax1 - 11\} \$\{ay - 7\} L\$\{ax1\} \$\{ay\} L\$\{ax1 - 11\} \$\{ay \+ 7\}`\}/.test(body) || !/const mx = placeW \+ OM3_ARROW \+ 2;/.test(body) || !/width=\{Math\.round\(\(size \* w\) \/ fullW\)\}/.test(body) || !/aria-label=\{om3Said\(`sum:\$\{show\}`\)\}/.test(body) || !/const placeW = 5 \* step/.test(body))
       out.push('OM3Sum does not draw the ones there in their place, the ones that come or go beside it past an arrow to or away from the place, at one scale');
     return out; };
   bad.sum = sumRead(UI); info.pictures = new Set(drawnToks).size;
-  plants.sum = sumRead(UI.replace('length: s.there }', 'length: s.first }')).length > 0 && sumRead(UI.replace('<g data-sum-arrow="in"><path d={`M${ax1} ${ay} L${ax0 + 4} ${ay}`}', '<g data-sum-arrow="in"><path d={`M${ax0} ${ay} L${ax1 - 4} ${ay}`}')).length > 0;
+  plants.sum = sumRead(UI.replace('length: s.there }', 'length: s.first }')).length > 0 && sumRead(UI.replace('<g data-sum-arrow="in"><path d={`M${ax1} ${ay} L${ax0 + 4} ${ay}`}', '<g data-sum-arrow="in"><path d={`M${ax0} ${ay} L${ax1 - 4} ${ay}`}')).length > 0
+    // The heads moved (round one's FA-S3): the in arrow's head drawn at the far end, pointing away from the place while labeled in, and
+    // the out arrow's at the place's end.
+    && sumRead(UI.replace('<path d={`M${ax0 + 11} ${ay - 7} L${ax0} ${ay} L${ax0 + 11} ${ay + 7}`}', '<path d={`M${ax1 - 11} ${ay - 7} L${ax1} ${ay} L${ax1 - 11} ${ay + 7}`}')).length > 0
+    && sumRead(UI.replace(/(<g data-sum-arrow="out">[^\n]*?)<path d=\{`M\$\{ax1 - 11\} \$\{ay - 7\} L\$\{ax1\} \$\{ay\} L\$\{ax1 - 11\} \$\{ay \+ 7\}`\}/, '$1<path d={`M${ax0 + 11} ${ay - 7} L${ax0} ${ay} L${ax0 + 11} ${ay + 7}`}')).length > 0;
   // 8. Safety: no food named or drawn (so nothing to choke on), nothing small counted (coins, beads, marbles, buttons), a grown-up in the
   // turn and the try-it paragraph, a grown-up right beside a child near the water (a painting or a page that draws a person and the
   // water; a page of the pond alone draws no one), and no question about the child (no you or your).
@@ -28322,14 +28328,20 @@ const om3tLesson = async (cfg) => {
   const safeRead = (ls, ps, tt, qs, painted) => { const out = [];
     for (const t of [...ls, ...ps, ...tt, ...qs, ...painted]) { if (FOOD.test(t)) out.push(`food: ${t.slice(0, 50)}`); if (SMALL.test(t)) out.push(`a small thing: ${t.slice(0, 50)}`); }
     if (!tt.length) out.push('no turn'); for (const t of tt) if (!/\bgrown-up\b/.test(t) || !/\bbig blocks\b/.test(t)) out.push(`no grown-up or no big blocks: ${t.slice(0, 40)}`);
-    for (const t of painted) if (/\b(?:pond|water|lake)\b/.test(t) && /\b(?:boy|girl|child|kid|man|woman|grandpa|grandma|teacher|mom|dad)\b/i.test(t) && !/\bright beside\b/.test(t)) out.push(`a child at the water with no grown-up right beside: ${t.slice(0, 50)}`);
+    // A painting, a page, and since round one's FA-S3 (pass OM, fix engineer FXA) a spoken line, a paragraph and a question's words: each
+    // that names a person (a person's word, or the lesson's child by name) and the water says a grown-up is right beside.
+    const PERSON = new RegExp(`\\b(?:boy|girl|child|kid|man|woman|grandpa|grandma|teacher|mom|dad|${cfg.names.join('|')})\\b`, 'i');
+    for (const t of [...painted, ...ls, ...ps, ...qs]) if (/\b(?:pond|water|lake)\b/i.test(t) && PERSON.test(t) && !/\bright beside\b/.test(t)) out.push(`a child at the water with no grown-up right beside: ${t.slice(0, 50)}`);
     for (const t of qs) if (/\byou\b|\byour\b/i.test(t)) out.push(`a question about the child: ${t.slice(0, 50)}`);
     return out; };
   const lines = script.map((s) => s.say);
   bad.safe = safeRead(lines, mod.lesson.paragraphs, [...turns, tryIt], qTexts, [pic.alt, page ? page[1] : '']).slice(0, 5);
   plants.safe = safeRead([...lines, 'Three ducks eat the bread.'], mod.lesson.paragraphs, [...turns, tryIt], [], [pic.alt]).length > 0 && safeRead(lines, mod.lesson.paragraphs, ['Now you try.'], [], [pic.alt]).length > 0
     && safeRead(lines, mod.lesson.paragraphs, [...turns, tryIt], ['How many ducks do you see?'], [pic.alt]).length > 0 && safeRead(lines, mod.lesson.paragraphs, [...turns.map((t) => t.replace('big blocks', 'buttons')), tryIt], [], [pic.alt]).length > 0
-    && safeRead(lines, mod.lesson.paragraphs, [...turns, tryIt], [], ['A small boy standing at the edge of a pond, pointing at two ducks']).length > 0;
+    && safeRead(lines, mod.lesson.paragraphs, [...turns, tryIt], [], ['A small boy standing at the edge of a pond, pointing at two ducks']).length > 0
+    // Round one's FA-S3: a spoken line at the pond with the grown-up right beside taken out, and a question's words putting the child there.
+    && safeRead([...lines, `${cfg.names[0]} and a friend watch the ducks at the pond. They look at the water.`], mod.lesson.paragraphs, [...turns, tryIt], [], [pic.alt]).length > 0
+    && safeRead(lines, mod.lesson.paragraphs, [...turns, tryIt], [`${cfg.names[0]} walks to the pond. How many ducks are there?`], [pic.alt]).length > 0;
   // 9. Every picture drawn and named, at every place.
   const shows = [...script.flatMap((s) => (s.show ? (s.show.kind === 'pair' ? [s.show.a, s.show.b] : [s.show]) : [])), mod.lesson.example, ...BANKS.flatMap((g) => q2000[g].slice(0, 400).map((q) => q.visual).filter(Boolean))];
   const drawable = (v) => v.kind === 'sum' && !!om3tParse(v.show);

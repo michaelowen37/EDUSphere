@@ -27351,10 +27351,20 @@ const om1tLesson = async (cfg) => {
   // Since round one's OPA-PS3 (pass OM, fix engineer FXA) a painting with the sun on one side of the sky says the shadows fall to the
   // other side, away from it, as Where shadows fall teaches, and that the child looks at a grown-up, never toward the sun; its plants,
   // P252's old scene, the sun on the right and its shadows and the girl's eyes left to the painter, and the same with the shadows falling
-  // toward the sun, both caught.
-  const om1tSunFaults = (alt) => { const m = /\bsun on the (left|right) side of the sky\b/.exec(alt); if (!m) return [];
-    const away = m[1] === 'left' ? 'right' : 'left';
-    return [...(new RegExp(`\\bshadows on the [a-z]+ falling to the ${away}, away from the sun\\b`).test(alt) ? [] : ['the shadows\' side']), ...(/\blooking at (?:her|his) (?:teacher|grandpa|grandma|mom|dad)\b/.test(alt) ? [] : ['the child\'s eyes'])]; };
+  // toward the sun, both caught. Since round two's FA-S4 (pass OM, fix engineer FX2) it reads any painting of the two lessons that names
+  // the sun, in any words, not only "the sun on the left (or right) side of the sky": the sun's side named in its own clause; outdoors,
+  // the shadows falling to the other side (a sun seen outside, through a window, as P251's, casts no shadow the scene names); and the
+  // child's eyes on a grown-up or shut, never on the sun. A sun out of the frame is read by none of it. Its near misses, P252 with "the
+  // afternoon sun on the right, a little way down from the top of the sky" and its shadows and eyes dropped, P252 with its sun's side
+  // dropped, and P251 with its eyes open and looking out at the sun, each caught.
+  const om1tSunFaults = (alt) => { if (!/\bsun\b/.test(alt) || /\bsun\b[^,]*(?:,[^,]*)?\bout of the frame\b/.test(alt)) return [];
+    const m = /\bsun\b[^,]*?\b(left|right)\b/.exec(alt); const away = m && (m[1] === 'left' ? 'right' : 'left');
+    const inside = /\bthrough the window\b/.test(alt) && /\bsun\b[^,]*\boutside\b/.test(alt);
+    const shadows = !!m && new RegExp(`\\bshadows?\\b[^,]*?\\b(?:fall|falls|falling|lie|lies|lying|stretch|stretches|stretching) (?:to|toward|towards|on) the ${away}\\b`).test(alt);
+    const eyes = /\blooking at (?:her|his) (?:teacher|grandpa|grandma|mom|dad)\b|\beyes shut\b/.test(alt) && !/\b(?:looking|gazing|staring|peering|pointing)(?: up| out)? (?:at|toward|towards) the sun\b/.test(alt);
+    return [...(m ? [] : ['the sun\'s side']), ...(inside || shadows ? [] : ['the shadows\' side']), ...(eyes ? [] : ['the child\'s eyes'])]; };
+  const OM1T_P252_NEAR = 'A small girl coming down a low green slide at a park, her teacher standing right beside the slide, the afternoon sun on the right, a little way down from the top of the sky, green grass and one tree, nothing on the ground';
+  const OM1T_P251_NEAR = 'A small boy sitting up in his bed and stretching both arms up high, facing the window and looking out at the sun, morning sunlight coming in through the window beside him, the sun low on the left over a green hill outside';
   const OM1T_OLD_P252 = 'A small girl coming down a low green slide at a park, her teacher standing right beside the slide, the afternoon sun on the right side of the sky, a little way down from its top, green grass and one tree, nothing on the ground';
   const elsewhere = L.MODULES.filter((m) => m.id !== MOD).filter((m) => cfg.names.some((n) => JSON.stringify(m.lesson).includes(n))).map((m) => m.id);
   const LEDGER = readFileSync(new URL('../docs/ART-REQUESTS.md', import.meta.url), 'utf8');
@@ -27362,7 +27372,9 @@ const om1tLesson = async (cfg) => {
   bad.people = [...elsewhere, ...(pic.serial === cfg.paint && pic.step === cfg.paintStep && scene === pic.alt && row.split(' | ')[1] === MOD ? [] : ['painting']), ...(page && page[0] === cfg.page && LEDGER.includes(`| ${cfg.page} | lesson-${MOD} | ${page[1]} (check:`) ? [] : ['page']),
     ...cfg.names.filter((n) => !lines[0].includes(n)), ...(FOOD.test(`${pic.alt} ${page ? page[1] : ''}`) ? ['food in a picture'] : []), ...(/\bcrew cut\b|\bbuzz cut\b/i.test(pic.alt) ? ['a crew or buzz cut'] : []), ...om1tSunFaults(pic.alt)];
   plants.people = scene !== `${pic.alt} with a hat` && !(/\bcrew cut\b|\bbuzz cut\b/i.test(pic.alt)) && om1tSunFaults(OM1T_OLD_P252).length > 0
-    && om1tSunFaults(OM1T_OLD_P252.replace('green grass', 'the shadows on the grass falling to the right, away from the sun, the girl looking at her teacher, green grass')).length > 0;
+    && om1tSunFaults(OM1T_OLD_P252.replace('green grass', 'the shadows on the grass falling to the right, away from the sun, the girl looking at her teacher, green grass')).length > 0
+    && om1tSunFaults(OM1T_P252_NEAR).length === 2 && om1tSunFaults(OM1T_OLD_P252.replace(' on the right side of the sky,', ' high in the sky,').replace('green grass', 'the shadows on the grass falling to the left, the girl looking at her teacher, green grass')).includes('the sun\'s side')
+    && om1tSunFaults(OM1T_P251_NEAR).includes('the child\'s eyes');
   // 11. The citations: the 2027 outcome quoted whole, with its final period, and cited in part, with what waits; no pointer to a record.
   const src = mod.sources.join(' ');
   const quoteOk = cfg.quotes.every((x) => src.includes(x)); const POINTER = /\bpass(?:es)? [A-Z]{2}\b|\bMikey\b|\bClaude\b|docs\/|\.(?:md|txt|mjs|json)\b|RULES-AUDIT/;
@@ -27848,15 +27860,19 @@ const om2tLesson = async (cfg) => {
   // 10. The names, the painting and the page.
   // Since round one's OPA-PS1 (pass OM, fix engineer FXA) a painting paints the graph's start alone, never a row of the animal pictures
   // a line then counts, so no painted count comes before the child counts it and none can disagree with the drawn graph; its plant,
-  // P254's old scene, a row of dog pictures, a row of pig pictures and a row of bird pictures, caught.
-  const OM2T_ROW_PAINTED = /\brows? of (?:[a-z]+ )?(?:dog|pig|bird|animal) pictures\b/i;
+  // P254's old scene, a row of dog pictures, a row of pig pictures and a row of bird pictures, caught. Since round two's FA-S4 (pass OM,
+  // fix engineer FX2) its animals are the lesson's own (OM2T_ALL, fish among them), a row "of" or "with" them, up to four words between
+  // and one picture or many; its near misses, P253 with "a row of fish pictures over a row of empty squares" and P254 with "a row of four
+  // small dog pictures, a row with one pig picture and a row of three small bird pictures", both caught.
+  const OM2T_ROW_PAINTED = new RegExp(`\\brows? (?:of|with) (?:[a-z]+ ){0,4}(?:${[...OM2T_ALL, 'animal'].join('|')}) pictures?\\b`, 'i');
+  const OM2T_NEARS = ['A small girl pressing one dog picture into a picture graph, the graph a row of fish pictures over a row of empty squares', 'A small boy pointing at a big picture graph on an easel, the graph a row of four small dog pictures, a row with one pig picture and a row of three small bird pictures'];
   const OM2T_OLD_P254 = 'pointing at the bird row of a big picture graph on an easel, the graph a row of dog pictures, a row of pig pictures and a row of bird pictures';
   const elsewhere = L.MODULES.filter((m) => m.id !== MOD).filter((m) => cfg.names.some((n) => new RegExp(`\\b${n}\\b`).test(JSON.stringify(m.lesson)))).map((m) => m.id);
   const LEDGER = readFileSync(new URL('../docs/ART-REQUESTS.md', import.meta.url), 'utf8');
   const row = LEDGER.split('\n').find((l) => l.startsWith(`| ${cfg.paint} |`)) || ''; const scene = (row.split(' | ')[2] || '').replace(/ \(check: .*$/, '');
   bad.people = [...elsewhere, ...(pic.serial === cfg.paint && pic.step === cfg.paintStep && scene === pic.alt && row.split(' | ')[1] === MOD ? [] : ['painting']), ...(page && page[0] === cfg.page && LEDGER.includes(`| ${cfg.page} | lesson-${MOD} | ${page[1]} (check:`) ? [] : ['page']),
     ...cfg.names.filter((n) => !lines[cfg.nameLine].includes(n)), ...(FOOD.test(`${pic.alt} ${page ? page[1] : ''}`) ? ['food in a picture'] : []), ...(/\bcrew cut\b|\bbuzz cut\b|\bshaved\b/i.test(pic.alt) ? ['a crew or buzz cut'] : []), ...(/\bright beside\b/.test(pic.alt) ? [] : ['no grown-up right beside']), ...(OM2T_ROW_PAINTED.test(pic.alt) ? ['a row of the graph painted'] : [])];
-  plants.people = scene !== `${pic.alt} with a hat` && !(/\bcrew cut\b|\bbuzz cut\b/i.test(pic.alt)) && cfg.names.every((n) => !lines[cfg.nameLine].replace(n, 'Sam').includes(n)) && OM2T_ROW_PAINTED.test(OM2T_OLD_P254);
+  plants.people = scene !== `${pic.alt} with a hat` && !(/\bcrew cut\b|\bbuzz cut\b/i.test(pic.alt)) && cfg.names.every((n) => !lines[cfg.nameLine].replace(n, 'Sam').includes(n)) && OM2T_ROW_PAINTED.test(OM2T_OLD_P254) && OM2T_NEARS.every((t) => OM2T_ROW_PAINTED.test(t));
   // 11. The citations: the 2027 outcome quoted whole, with its final period, and cited in part, with what waits; Head Start's P-SCI 6
   // quoted with its progression for the age, in part; no pointer to a record.
   const src = mod.sources.join(' ');
@@ -28353,7 +28369,10 @@ const om3tLesson = async (cfg) => {
     if (!tt.length) out.push('no turn'); for (const t of tt) if (!/\bgrown-up\b/.test(t) || !/\bbig blocks\b/.test(t)) out.push(`no grown-up or no big blocks: ${t.slice(0, 40)}`);
     // A painting, a page, and since round one's FA-S3 (pass OM, fix engineer FXA) a spoken line, a paragraph and a question's words: each
     // that names a person (a person's word, or the lesson's child by name) and the water says a grown-up is right beside.
-    const PERSON = new RegExp(`\\b(?:boy|girl|child|kid|man|woman|grandpa|grandma|teacher|mom|dad|${cfg.names.join('|')})\\b`, 'i');
+    // Since round two's FA-S4 (pass OM, fix engineer FX2) a person is also children, kids, a friend, a brother, a sister, a baby, or he,
+    // she, him, her or his; never they or them, since a line's ducks are they. Its near misses, Adding to's line 2 with "He runs down to
+    // the edge of the water by himself to see them." and Taking away's "A little friend stands alone at the edge of the pond.", caught.
+    const PERSON = new RegExp(`\\b(?:boy|girl|child|children|kid|kids|man|woman|grandpa|grandma|teacher|mom|dad|friend|friends|brother|sister|baby|he|she|him|her|his|${cfg.names.join('|')})\\b`, 'i');
     for (const t of [...painted, ...ls, ...ps, ...qs]) if (/\b(?:pond|water|lake)\b/i.test(t) && PERSON.test(t) && !/\bright beside\b/.test(t)) out.push(`a child at the water with no grown-up right beside: ${t.slice(0, 50)}`);
     for (const t of qs) if (/\byou\b|\byour\b/i.test(t)) out.push(`a question about the child: ${t.slice(0, 50)}`);
     return out; };
@@ -28364,7 +28383,10 @@ const om3tLesson = async (cfg) => {
     && safeRead(lines, mod.lesson.paragraphs, [...turns, tryIt], [], ['A small boy standing at the edge of a pond, pointing at two ducks']).length > 0
     // Round one's FA-S3: a spoken line at the pond with the grown-up right beside taken out, and a question's words putting the child there.
     && safeRead([...lines, `${cfg.names[0]} and a friend watch the ducks at the pond. They look at the water.`], mod.lesson.paragraphs, [...turns, tryIt], [], [pic.alt]).length > 0
-    && safeRead(lines, mod.lesson.paragraphs, [...turns, tryIt], [`${cfg.names[0]} walks to the pond. How many ducks are there?`], [pic.alt]).length > 0;
+    && safeRead(lines, mod.lesson.paragraphs, [...turns, tryIt], [`${cfg.names[0]} walks to the pond. How many ducks are there?`], [pic.alt]).length > 0
+    // Round two's FA-S4: the near misses a person's word left out of the list once let through, a pronoun and a friend.
+    && safeRead([...lines, 'He runs down to the edge of the water by himself to see them.'], mod.lesson.paragraphs, [...turns, tryIt], [], [pic.alt]).length > 0
+    && safeRead([...lines, 'A little friend stands alone at the edge of the pond.'], mod.lesson.paragraphs, [...turns, tryIt], [], [pic.alt]).length > 0;
   // 9. Every picture drawn and named, at every place.
   const shows = [...script.flatMap((s) => (s.show ? (s.show.kind === 'pair' ? [s.show.a, s.show.b] : [s.show]) : [])), mod.lesson.example, ...BANKS.flatMap((g) => q2000[g].slice(0, 400).map((q) => q.visual).filter(Boolean))];
   const drawable = (v) => v.kind === 'sum' && !!om3tParse(v.show);
@@ -28382,14 +28404,22 @@ const om3tLesson = async (cfg) => {
   // Since round one's OPA-PS2 (pass OM, fix engineer FXA) a painting where the child points or looks up places the sun out of the
   // frame behind the viewer, so no child is painted looking toward the sun (Morning and afternoon: "We never look right at the sun"); its
   // plant, P256's old scene, a girl pointing up at four birds on a branch with the sky left to the painter, caught.
-  const om3tSunFaults = (alt) => (/\b(?:pointing|looking) up\b/.test(alt) && !/\bthe sun high behind the viewer, out of the frame\b/.test(alt) ? ['the sun where a child looks up'] : []);
+  // Since round two's FA-S4 (pass OM, fix engineer FX2) it reads any looking up (pointing, looking, gazing, staring or peering up, up at,
+  // gazing, toward the sky), and in such a scene every sun it names is out of the frame; its near misses, P256's old scene with "gazing up
+  // at" for "pointing up at", and with "the bright sun in the sky behind the branch" beside the sun's right place, both caught, and the
+  // old scene with the right place alone, quiet.
+  const om3tSunFaults = (alt) => { if (!/\b(?:pointing|looking|gazing|staring|peering) up\b|\bup at\b|\bgazing\b|\btowards? the sky\b/.test(alt)) return [];
+    const rest = alt.replace(/\bthe sun high behind the viewer, out of the frame\b/g, ''); const placed = rest !== alt && !/\bsun\b(?![^,]*\bout of the frame\b)/.test(rest);
+    return placed ? [] : ['the sun where a child looks up']; };
   const OM3T_OLD_P256 = 'A small girl standing in a schoolyard and pointing up at four birds sitting in a row on a low branch of a tree, her teacher standing right beside her';
   const elsewhere = L.MODULES.filter((m) => m.id !== MOD).filter((m) => cfg.names.some((n) => new RegExp(`\\b${n}\\b`).test(JSON.stringify(m.lesson)))).map((m) => m.id);
   const LEDGER = readFileSync(new URL('../docs/ART-REQUESTS.md', import.meta.url), 'utf8');
   const row = LEDGER.split('\n').find((l) => l.startsWith(`| ${cfg.paint} |`)) || ''; const scene = (row.split(' | ')[2] || '').replace(/ \(check: .*$/, '');
   bad.people = [...elsewhere, ...(pic.serial === cfg.paint && pic.step === cfg.paintStep && scene === pic.alt && row.split(' | ')[1] === MOD ? [] : ['painting']), ...(page && page[0] === cfg.page && LEDGER.includes(`| ${cfg.page} | lesson-${MOD} | ${page[1]} (check:`) ? [] : ['page']),
     ...cfg.names.filter((n) => !lines[cfg.nameLine].includes(n)), ...(FOOD.test(`${pic.alt} ${page ? page[1] : ''}`) ? ['food in a picture'] : []), ...(/\bcrew cut\b|\bbuzz cut\b|\bshaved\b/i.test(pic.alt) ? ['a crew or buzz cut'] : []), ...(/\bright beside\b/.test(pic.alt) ? [] : ['no grown-up right beside']), ...(om3tSunFaults(pic.alt).length ? om3tSunFaults(pic.alt) : [])];
-  plants.people = scene !== `${pic.alt} with a hat` && !(/\bcrew cut\b|\bbuzz cut\b/i.test(pic.alt)) && cfg.names.every((n) => !lines[cfg.nameLine].replace(n, 'Sam').includes(n)) && om3tSunFaults(OM3T_OLD_P256).length > 0;
+  plants.people = scene !== `${pic.alt} with a hat` && !(/\bcrew cut\b|\bbuzz cut\b/i.test(pic.alt)) && cfg.names.every((n) => !lines[cfg.nameLine].replace(n, 'Sam').includes(n)) && om3tSunFaults(OM3T_OLD_P256).length > 0
+    && om3tSunFaults(OM3T_OLD_P256.replace('pointing up at', 'gazing up at')).length > 0 && om3tSunFaults(`${OM3T_OLD_P256}, the bright sun in the sky behind the branch, the sun high behind the viewer, out of the frame`).length > 0
+    && om3tSunFaults(`${OM3T_OLD_P256}, the sun high behind the viewer, out of the frame`).length === 0;
   // 11. The citations: the 2027 outcome quoted whole, with its final period, and cited in part, with what waits; Head Start's P-MATH 6
   // quoted with its 48 to 60 month progression, in part; no sign named as taught; no pointer to a record.
   const src = mod.sources.join(' ');

@@ -3148,7 +3148,7 @@ const om6tSkyOf = (x) => { const k = om6tTok(x); if (!k || k.kind !== 'sky') ret
 const om6tOne = (q, read, pred) => { const rs = q.choices.map(read); if (rs.length < 2 || !rs.every((r) => r !== null && r !== undefined)) return null; const hit = q.choices.filter((c, i) => pred(rs[i])); return hit.length === 1 ? hit[0] : null; };
 const om6tYN = (q) => JSON.stringify([...q.choices].sort()) === '["No","Yes"]';
 // Which one is the sun, the moon, a cloud? Which one shows the stars? (never with the sun a tile, since the sun is a star too)
-const OM6T_WHICH = { 'Which one is the sun?': 'sun', 'Which one is the moon?': 'moon', 'Which one is a cloud?': 'cloud', 'Which one shows the stars?': 'stars' };
+const OM6T_WHICH = { 'Which one is the sun?': 'sun', 'Which one is the moon?': 'moon', 'Which one is a cloud?': 'cloud', 'Which one shows the stars?': 'stars', 'Which one shows the moon?': 'moon', 'Which one shows a cloud?': 'cloud' };
 const om6tWhich = (q) => { if (q.story || q.visual || !om6tOwn(OM6T_WHICH, q.prompt)) return null; const want = OM6T_WHICH[q.prompt]; if (want === 'stars' && q.choices.some((c) => om6tIs(c) === 'sun')) return null; return om6tOne(q, om6tIs, (t) => t === want); };
 // Which picture shows the night sky (the dark one), or the day sky (the bright one)?
 const om6tNight = (q) => { const m = /^Which picture shows the (night|day) sky\?$/.exec(q.prompt || ''); if (!m || q.story || q.visual) return null; return om6tOne(q, (c) => { const s = om6tSkyOf(c); return s ? s.dark : null; }, (d) => d === (m[1] === 'night')); };
@@ -3160,9 +3160,10 @@ const om6tWhen = (q) => { const m = /^Which (?:one|of these) do we see (at night
 const OM6T_THIS = { 'Does this picture show the sun?': 'sun', 'Does this picture show the moon?': 'moon', 'Does this picture show a cloud?': 'cloud', 'Does this picture show stars?': 'stars' };
 const om6tThis = (q) => { const v = q.visual; if (q.story || !v || v.kind !== 'sky' || !om6tOwn(OM6T_THIS, q.prompt)) return null; const t = om6tIs(v.show); const want = OM6T_THIS[q.prompt];
   if (!t || (want === 'stars' && t === 'sun')) return null; return t === want ? 'Yes' : 'No'; };
-// What we see, what is a star, and what is a big ball of rock: the lessons' rules, copied by hand.
+// What we see, what is a star, and what makes its own light: the lessons' rules, copied by hand (the light rows since pass OM's fix round,
+// FB-S4, in place of a big ball of rock, which no line said of the sun).
 const OM6T_SEE = { 'Do we see the sun shining at night?': 'No', 'Do we see the sun shining in the day?': 'Yes', 'Do we see the other stars at night?': 'Yes', 'Do we see the other stars in the day?': 'No' };
-const OM6T_STAR = { 'Is the sun a star?': 'Yes', 'Is the moon a star?': 'No', 'Is the moon a big ball of rock?': 'Yes', 'Is the sun a big ball of rock?': 'No' };
+const OM6T_STAR = { 'Is the sun a star?': 'Yes', 'Is the moon a star?': 'No', 'Does the sun make its own light?': 'Yes', 'Does the moon make its own light?': 'No' };
 const om6tYesNo3 = (q) => { if (!om6tYN(q)) return null; const v = q.visual; const sky = /^Is this the (night|day)time sky\?$/.exec(q.prompt || '');
   if (sky) { const s = v && v.kind === 'sky' && !q.story ? om6tSkyOf(v.show) : null; return s ? (s.dark === (sky[1] === 'night') ? 'Yes' : 'No') : null; }
   if (om6tOwn(OM6T_SEE, q.prompt)) return q.story || v ? null : OM6T_SEE[q.prompt]; return om6tThis(q); };
@@ -29171,14 +29172,15 @@ const OM6T_TRUE = new Set(['In the day, the sun shines, and the sky is bright.',
   'Clouds are made of tiny drops of water, high in the sky, and the wind moves them.', 'When a cloud\'s tiny drops join and get big and heavy, they fall as rain.', 'Clouds can bring rain.', 'The moon is not a star.', 'At night, we see the stars.', 'The moon looks a little different from night to night.',
   'We often see the moon at night, and sometimes in the day sky too, with the sun and a cloud.', 'We do not see the sun at night.', 'We do not see the sun at night, only in the day.', 'The sun gives us daylight, and clouds can bring rain.', 'At night, we see the stars and often the moon, the same moon in a different shape.',
   'The sun gives us daylight.', 'The sun is the star closest to us.', 'The other stars are far, far away.', 'The moon is not a star, and it shines with light from the sun.', 'The sun is a star, the one closest to us, so it looks big and bright.',
-  'Round, half a circle and a thin curve: the same moon on different nights.']);
+  'Round, half a circle and a thin curve: the same moon on different nights.', 'The sun is a star, the star closest to us, and it makes its own light.', 'The sun is a star, and it makes its own light.',
+  'The sun makes its own light.', 'The moon does not make its own light, and it shines with light from the sun.']);
 // Sentences about one thing by it, its, they or them, each true only when that thing is the one just named (the subject).
 const OM6T_OF = { 'It gives us light, and it keeps us warm.': 'sun', 'The sun\'s bright light hides them.': 'stars', 'It shines in the day, and it keeps us warm.': 'sun', 'It looks so big and bright because it is so close.': 'sun',
   'It looks so big and bright because it is so close, and it gives us daylight and keeps us warm.': 'sun', 'In the day, its bright light hides the other stars.': ['sun', 'stars'], 'In the day, its bright light hides the other stars, but they are still up there.': 'sun',
   'It is the same moon.': 'moon', 'It is always the same moon.': 'moon', 'Sometimes it looks round, and sometimes it looks like a thin curve.': 'moon', 'It does not make its own light, and it shines with light from the sun.': 'moon',
   'It is not a star, and it does not make its own light.': 'moon', 'From night to night it looks a little different, round, half a circle or a thin curve, but it is always the same moon.': 'moon', 'We often see it at night, and sometimes in the day too.': 'moon',
   'Sometimes it is round, sometimes it is half a circle, and sometimes it is a thin curve.': 'moon', 'It looks different from night to night, and it is always the same moon.': 'moon',
-  'The wind moves them, and they change shape as they go.': 'cloud', 'They are still up there.': 'stars', 'They are far, far away, so they look like tiny dots of light.': 'stars',
+  'The wind moves them, and they change shape as they go.': 'cloud', 'They float high in the sky, and the wind moves them.': 'cloud', 'They are still up there.': 'stars', 'They are far, far away, so they look like tiny dots of light.': 'stars',
   'In the day, the sun\'s bright light hides them.': 'stars', 'At night, when the sky is dark, we see them.': 'stars' };
 // Sentences that claim nothing: who looks up, a turn, the safety rule, a listen.
 const OM6T_GENERAL = [/^Uma looks up at the sky with her grandpa\.$/, /^Idris looks up at the sky with his mom\.$/, /^Uma and her grandpa lie on a blanket and look up at the bright sky\.$/, /^Idris and his mom look up at the night sky\.$/, /^Listen\.$/, /^Now you try, with your grown-up\.$/, /^Look up at the sky with a grown-up(?:, in the day and at night)?\.$/,
@@ -29187,7 +29189,7 @@ const OM6T_GENERAL = [/^Uma looks up at the sky with her grandpa\.$/, /^Idris lo
 const OM6T_NAMES = { 'the sun': { is: 'sun' }, 'the moon': { is: 'moon' }, 'the cloud': { is: 'cloud' }, 'a cloud': { is: 'cloud' }, 'the stars': { is: 'stars' }, 'the round moon': { is: 'moon', shape: 'full' }, 'the half moon': { is: 'moon', shape: 'half' }, 'the thin curve': { is: 'moon', shape: 'thin' } };
 const OM6T_NAME_WORD = Object.keys(OM6T_NAMES).sort((a, b) => b.length - a.length).map((x) => x.replace(/ /g, ' ')).join('|');
 // What an answer adds about the thing it names, after a comma: each true of that thing (again, and not the one or not the other, read apart).
-const OM6T_ADDS = { sun: ['the one with rays all around it, shining bright', 'the star closest to us, so big and bright', 'shining bright'], moon: ['round and bright, up in the sky', 'a thin curve tonight, but still the same moon', 'the same moon'],
+const OM6T_ADDS = { sun: ['the one with rays all around it, shining bright', 'the star closest to us, so big and bright', 'shining bright'], moon: ['round and bright, up in the sky', 'a thin curve tonight, but still the same moon', 'half a circle tonight, but still the same moon', 'the same moon'],
   cloud: ['floating high in the sky, where the wind moves it along', 'made of tiny drops of water', 'when its drops get big and heavy', 'floating high in the sky'], stars: ['tiny dots of light, because they are far, far away'] };
 const om6tCap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const om6tNorm = (s) => om6tCap(String(s).trim().replace(/!$/, '.'));
@@ -29230,6 +29232,8 @@ const om6tClause = (c0, ctx) => { const c = String(c0).trim().replace(/[.!]$/, '
     return items.length > 0 && items.every(one) && (!k || !/^they see/i.test(c) || !/stars/.test(m[1]) || k.dark); }
   if ((m = /^the (sun|moon) is (not )?a star$/.exec(c))) return (m[1] === 'sun') === !m[2];
   if ((m = /^the (sun|moon) is (not )?(?:a big ball of rock|made of rock)$/.exec(c))) return (m[1] === 'moon') === !m[2];
+  // The sun makes its own light, and the moon does not (it shines with light from the sun).
+  if ((m = /^the (sun|moon) (makes|does not make) its own light$/.exec(c))) return (m[1] === 'sun') === (m[2] === 'makes');
   // It is (not) a big ball of rock, said of the one the question asks about (Is the moon a big ball of rock?).
   if ((m = /^it is (not )?(?:a big ball of rock|made of rock)$/.exec(c))) { const w = /^Is the (sun|moon) /.exec(ctx.asked || ''); return w ? (w[1] === 'moon') === !m[1] : false; }
   // When we see the sun shining and the other stars: the sun in the day, the stars at night, hidden in the day by the sun's light.
@@ -29240,10 +29244,12 @@ const om6tClause = (c0, ctx) => { const c = String(c0).trim().replace(/[.!]$/, '
   if (OM6T_TRUE.has(om6tNorm(`${c}.`))) return true;
   return null; };
 // What a tapped thing is or does (a reason after a wrong tap), each true of that thing; a sky's or a moon's reason judged by its drawing.
-const OM6T_WHY = { sun: ['is the sun, and it shines in the day.', 'shines in the day, and we do not see it at night.', 'is a star, so big and bright.', 'gives us daylight, and it keeps us warm.', 'is so close that it looks big and bright.'],
-  moon: ['is the moon, and we often see it at night.', 'does not make its own light.', 'is not a star.', 'is a big ball of rock.'],
-  cloud: ['is a cloud, floating high in the sky.', 'is made of tiny drops of water.', 'is not a star, and it is made of tiny drops of water.'],
-  stars: ['are stars, tiny dots of light far, far away.', 'are far, far away, tiny dots of light.', 'are far, far away.', 'shine at night, and we do not see them in the day.'] };
+// Since pass OM's fix round (FB-C6 and FB-C8) a which reason says what the thing does or is made of, never the thing again (The sun is the
+// sun), and the stars are seen at night, never said not to shine in the day.
+const OM6T_WHY = { sun: ['shines in the day, and it keeps us warm.', 'shines in the day, and we do not see it at night.', 'is a star, so big and bright.', 'gives us daylight, and it keeps us warm.', 'is so close that it looks big and bright.'],
+  moon: ['looks round, or like a thin curve, and we often see it at night.', 'is a big ball of rock, and we often see it at night.', 'does not make its own light.', 'is not a star.', 'is a big ball of rock.'],
+  cloud: ['floats high in the sky, and the wind moves it.', 'is made of tiny drops of water.', 'is not a star, and it is made of tiny drops of water.'],
+  stars: ['look like tiny dots of light, far, far away.', 'are far, far away, tiny dots of light.', 'are far, far away.', 'are seen at night, when the sky is dark.'] };
 const om6tWhyTrue = (why, tile, ctx) => { const d = om6tDrawn(tile); const k = om6tSkyOf(tile); let m;
   if (d && (OM6T_WHY[d.is] || []).includes(why)) return true;
   if (d && d.is === 'moon' && (m = /^is the moon when it looks (round|like half a circle|like a thin curve)\.$/.exec(why))) return { round: 'full', 'like half a circle': 'half', 'like a thin curve': 'thin' }[m[1]] === d.shape;
@@ -29283,7 +29289,7 @@ const om6tSentence = (s0, ctx) => { const s = String(s0).trim(); const out = [];
       if (tail && !k) for (const part of tail.split(/, (?=not |the same moon|looking |when |made |floating |round |tiny |a thin )/)) { let x;
         if (part === 'again') claim(true); else if ((x = new RegExp(`^not (${OM6T_NAME_WORD})$`).exec(part))) { const o = om6tNamedTile(x[1], r ? r.choices : []); claim(!!o && o !== named); }
         else if (part === 'the same moon') claim(!!d && d.is === 'moon'); else if ((x = /^looking like (half a circle|a thin curve) tonight$/.exec(part))) claim(!!d && d.is === 'moon' && d.shape === { 'half a circle': 'half', 'a thin curve': 'thin' }[x[1]] && ctx.story === `Listen. Tonight the moon looks like ${x[1]}.`);
-        else if ((x = /^(again, )?(.+)$/.exec(part)) && d && (OM6T_ADDS[d.is] || []).includes(x[2])) claim((!/thin curve/.test(x[2]) || d.shape === 'thin') && (!/^round/.test(x[2]) || d.shape === 'full')); else claim(false); }
+        else if ((x = /^(again, )?(.+)$/.exec(part)) && d && (OM6T_ADDS[d.is] || []).includes(x[2])) claim((!/thin curve/.test(x[2]) || d.shape === 'thin') && (!/half a circle/.test(x[2]) || d.shape === 'half') && (!/^round/.test(x[2]) || d.shape === 'full')); else claim(false); }
       return done(); }
     ctx.asked = A; }
   // A reason after a wrong yes or no: what would be so, false, and what is, true.
@@ -29345,7 +29351,7 @@ const om6tLines = (ls) => { let n = 0; const b = []; ls.forEach((l, i) => { cons
 //   8. safety: no food, nothing small, no road, no fire, the sun never looked at but never right at it, and a grown-up in the turn and the
 //      look-up paragraph;
 //   9. the names, on the first line, in no other lesson, story or picture row, the painting (no sun in it) and the coloring page;
-//  10. the citations, VI.D.2 read so II.D.2 and the 2022 VI.C.2 never match, in part at pre-K 3 and whole at pre-K 4, and P-SCI 1 with
+//  10. the citations, VI.D.2 read so II.D.2 and the 2022 VI.C.2 never match, in part at both ages (cfg.whole), and P-SCI 1 with
 //      its progression, in part;
 //  11. the lesson's place, skill Sky after Light; 12. the echo rule in a triple dose, under its bound;
 //  13. the truth judge (om6tJudge) on every question, lesson line, paragraph, key idea and caption, with false sentences planted;
@@ -29379,18 +29385,29 @@ const om6tLesson = async (cfg) => {
   const onlyBy = (key) => (qs) => { const t = {}; for (const q of qs) { const k = key(q); t[k] = t[k] || {}; t[k][q.answer] = (t[k][q.answer] || 0) + 1; }
     return qs.reduce((n, q) => { const k = key(q); const score = (c) => (t[k][c] || 0) - (c === q.answer ? 1 : 0); const best = Math.max(...q.choices.map(score)); const tied = q.choices.filter((c) => score(c) === best); return n + (tied.includes(q.answer) ? 1 / tied.length : 0); }, 0) / qs.length; };
   const byPic = onlyBy((q) => JSON.stringify(q.visual || null)); const byAsk = onlyBy((q) => `${q.story || ''}|${q.prompt}`);
+  // The tiles alone (pass OM's fix round, FB-S8): a child who never hears the question and goes by which things are on the screen, each
+  // moon read as one thing whatever its shape, tapping the thing most often right beside those same things in the other questions, and a
+  // tile of it at random. The one-choice habit reads one tile at a time, so it passed the which banks while the stars were the answer every
+  // time no sun stood beside them, which this child read right 63 percent of the time. Read for every bank whose choices are tiles.
+  const tileThing = (c) => (om6tDrawn(c) || {}).is || String(c); const tileSet = (q) => q.choices.map(tileThing).sort().join('|');
+  const byTiles = (qs) => { const t = {}; for (const q of qs) { const k = tileSet(q); const a = tileThing(q.answer); t[k] = t[k] || {}; t[k][a] = (t[k][a] || 0) + 1; }
+    return qs.reduce((n, q) => { const k = tileSet(q); const a = tileThing(q.answer); const things = [...new Set(q.choices.map(tileThing))]; const score = (x) => (t[k][x] || 0) - (x === a ? 1 : 0); const best = Math.max(...things.map(score));
+      const tied = things.filter((x) => score(x) === best); return n + (tied.includes(a) ? 1 / tied.length / q.choices.filter((c) => tileThing(c) === a).length : 0); }, 0) / qs.length; };
   const yesShare = (qs) => qs.filter((q) => q.answer === 'Yes').length / qs.length;
   const habits = BANKS.map((g) => { const gs = groups(g); const p = 1 / q2000[g][0].choices.length; const yn = q2000[g][0].choices.includes('Yes'); const drawn = q2000[g].some((q) => q.visual);
     return { g, n: gs.length, lim: limOf(p, Math.min(...gs.map((qs) => qs.length))), first: Math.max(...gs.map(firstBtn)), one: Math.max(...gs.map(oneChoice)), kind: Math.max(...gs.map(oneKind)), yes: yn ? [Math.min(...gs.map(yesShare)), Math.max(...gs.map(yesShare))] : null,
-      pic: drawn ? Math.max(...gs.map(byPic)) : null, ask: Math.max(...gs.map(byAsk)) }; });
-  info.habits = habits.map((h) => `${h.g} ${pct(h.first)}/${pct(h.one)}/${pct(h.ask)}${cfg.askedIsLesson[h.g] ? ' (the words, the lesson)' : ''} of ${pct(h.lim)}, one kind ${pct(h.kind)}${h.yes ? ` Yes ${pct(h.yes[0])} to ${pct(h.yes[1])}` : ''}${h.pic !== null ? ` (the picture alone ${pct(h.pic)}${cfg.pictureIsLesson[h.g] ? ', the lesson' : ''})` : ''}`);
-  bad.habits = habits.filter((h) => h.n < 5 || h.first >= h.lim || h.one >= h.lim || h.kind >= h.lim || (h.ask >= h.lim && !cfg.askedIsLesson[h.g]) || (h.yes && (h.yes[0] < 0.4 || h.yes[1] > 0.6)) || (h.pic !== null && h.pic >= h.lim && !cfg.pictureIsLesson[h.g])).map((h) => h.g);
+      pic: drawn ? Math.max(...gs.map(byPic)) : null, ask: Math.max(...gs.map(byAsk)), tiles: yn ? null : Math.max(...gs.map(byTiles)) }; });
+  info.habits = habits.map((h) => `${h.g} ${pct(h.first)}/${pct(h.one)}/${pct(h.ask)}${cfg.askedIsLesson[h.g] ? ' (the words, the lesson)' : ''} of ${pct(h.lim)}, one kind ${pct(h.kind)}${h.tiles !== null ? `, the tiles alone ${pct(h.tiles)}` : ''}${h.yes ? ` Yes ${pct(h.yes[0])} to ${pct(h.yes[1])}` : ''}${h.pic !== null ? ` (the picture alone ${pct(h.pic)}${cfg.pictureIsLesson[h.g] ? ', the lesson' : ''})` : ''}`);
+  bad.habits = habits.filter((h) => h.n < 5 || h.first >= h.lim || h.one >= h.lim || h.kind >= h.lim || (h.tiles !== null && h.tiles >= h.lim) || (h.ask >= h.lim && !cfg.askedIsLesson[h.g]) || (h.yes && (h.yes[0] < 0.4 || h.yes[1] > 0.6)) || (h.pic !== null && h.pic >= h.lim && !cfg.pictureIsLesson[h.g])).map((h) => h.g);
   const g0 = BANKS.find((g) => !q2000[g][0].choices.includes('Yes')); const leanFirst = q2000[g0].map((q) => ({ ...q, choices: [q.answer, ...q.choices.filter((c) => c !== q.answer)] }));
   const gy = BANKS.find((g) => q2000[g][0].choices.includes('Yes'));
   // The one-kind plant: the first bank's answer made the tile of one kind (the kind of its first question's first tile, a colored toy at
   // Shadow play) wherever one is offered, whichever toy it is, read as one kind and caught.
   const k0 = kindOfTile(q2000[g0][0].choices[0]); const kindAlways = q2000[g0].map((q) => { const t = q.choices.find((c) => kindOfTile(c) === k0); return t ? { ...q, answer: t } : q; });
-  plants.habits = oneKind(kindAlways) >= limOf(1 / q2000[g0][0].choices.length, 2000) && firstBtn(leanFirst) >= limOf(1 / q2000[g0][0].choices.length, 2000) && yesShare(q2000[gy].map((q) => ({ ...q, answer: 'Yes' }))) > 0.6 && byAsk(q2000[g0].map((q) => ({ ...q, prompt: `${q.prompt} ${q.answer}` }))) >= limOf(0.5, 2000);
+  // The tiles-alone plant, the which bank's own past mistake: the stars made the answer wherever they stand with no sun beside them.
+  const noSunStars = q2000[g0].map((q) => { const st = q.choices.find((c) => tileThing(c) === 'stars'); return st && !q.choices.some((c) => tileThing(c) === 'sun') ? { ...q, answer: st } : q; });
+  info.tilesPlant = pct(byTiles(noSunStars));
+  plants.habits = byTiles(noSunStars) >= limOf(1 / q2000[g0][0].choices.length, 2000) && oneKind(kindAlways) >= limOf(1 / q2000[g0][0].choices.length, 2000) && firstBtn(leanFirst) >= limOf(1 / q2000[g0][0].choices.length, 2000) && yesShare(q2000[gy].map((q) => ({ ...q, answer: 'Yes' }))) > 0.6 && byAsk(q2000[g0].map((q) => ({ ...q, prompt: `${q.prompt} ${q.answer}` }))) >= limOf(0.5, 2000);
   // 3. A yes or no is never told by one word of its question: each word in 30 questions or more is Yes 35 to 65 percent of the time.
   const YN = q2000[gy]; const words = {}; for (const q of YN) for (const w of new Set(`${q.story || ''} ${q.prompt}`.toLowerCase().match(/[a-z]+/g))) { words[w] = words[w] || [0, 0]; words[w][0] += 1; if (q.answer === 'Yes') words[w][1] += 1; }
   const tells = (W) => Object.entries(W).filter(([, [n, y]]) => n >= 30 && (y / n < 0.35 || y / n > 0.65)).map(([w, [n, y]]) => `${w} ${pct(y / n)}`);
@@ -29459,7 +29476,8 @@ const om6tLesson = async (cfg) => {
     ...(page[0] === cfg.page && LEDGER.includes(`| ${cfg.page} | lesson-${MOD} | ${page[1]} (check:`) ? [] : ['page']), ...(/\bcrew cut\b|\bbuzz cut\b|\bshaved\b/i.test(childLook) ? ['a crew, buzz or shaved cut'] : []), ...(new RegExp(`\\b(?:her|his) ${cfg.grownUp}\\b[^,]*\\bright beside\\b`).test(pic.alt || '') ? [] : ['no grown-up right beside']),
     ...(/\bno sun\b/.test(check) ? [] : ['the painting\'s check says no sun'])];
   plants.people = nameUsed('Jabari') && scene !== `${pic.alt} with a hat`;
-  // 10. The citations: VI.D.2 quoted from the 2027 recommendations (in part at pre-K 3, whole at pre-K 4), read so II.D.2, a code ending in
+  // 10. The citations: VI.D.2 quoted from the 2027 recommendations (in part at both ages since Mikey's word of December 19, 2026; whole
+  // where a block passes whole: true), read so II.D.2, a code ending in
   // VI.D.2 and the 2022 VI.C.2 never match, and Head Start's P-SCI 1 with its progression, in part, each quote the standard's own words.
   const src = mod.sources.join(' '); const TEKS = readFileSync(new URL(`../docs/standards/${cfg.teksFile}`, import.meta.url), 'utf8'); const ELOF = readFileSync(new URL('../docs/standards/elof-preschool-math-sci-se.txt', import.meta.url), 'utf8');
   const cites = (t) => /(?<![A-Z.])VI\.D\.2 \(/.test(t); const OLD_SKY = 'identifies, observes, describes, and discusses objects in the sky';
@@ -29515,7 +29533,7 @@ const om6tKid = { sun: (q) => (q.choices.includes('Yes') ? (/\bsun\b/.test(q.pro
   // Look up at the sky (pre-K 3, very-first-steps-pk3), its ways and its children (pass OM, engineer E6).
   const r = await om6tLesson({ mod: 'look-up-at-the-sky', names: ['Uma'], nameLine: 0, paint: 'P260', page: 'D379', grownUp: 'grandpa', pin: ['very-first-steps-pk3', 44], planCode: 'PK3.VI.D.2', teksFile: 'tea-pk3-2027-recommended.txt',
     d2: 'explores common objects in the sky such as Sun, Moon, clouds, and stars.', whole: false, prog: 'Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.', earmark: 'E12',
-    ways: { 'p3-sky-which': [/^Which one is (?:the sun|the moon|a cloud)\?$/, /^Which one shows the stars\?$/], 'p3-sky-night': [/^Which picture shows the (?:night|day) sky\?$/], 'p3-sky-when': [/^Which one do we see (?:at night|in the day)\?$/, /^Which one do we see when the sky is (?:dark|bright)\?$/],
+    ways: { 'p3-sky-which': [/^Which one is (?:the sun|the moon|a cloud)\?$/, /^Which one shows the stars\?$/, /^Which one shows the moon\?$/, /^Which one shows a cloud\?$/], 'p3-sky-night': [/^Which picture shows the (?:night|day) sky\?$/], 'p3-sky-when': [/^Which one do we see (?:at night|in the day)\?$/, /^Which one do we see when the sky is (?:dark|bright)\?$/],
       'p3-sky-yesno': [/^Does this picture show (?:the sun|the moon|a cloud|stars)\?$/, /^Is this the (?:night|day)time sky\?$/, /^Do we see the sun shining (?:at night|in the day)\?$/, /^Do we see the other stars (?:at night|in the day)\?$/],
       'p3-sky-told': [/^Which picture shows what Uma sees\?$/] },
     // Where the picture tells the answer to a child who reads it, which is the lesson: the thing or the sky drawn is what is asked about.
@@ -29527,7 +29545,8 @@ const om6tKid = { sun: (q) => (q.choices.includes('Yes') ? (/\bsun\b/.test(q.pro
       ['p3-sky-when', { story: null, visual: null, prompt: 'Which one do we see at night?', choices: ['sky:cloud', 'sky:sun'] }], ['p3-sky-yesno', { story: null, visual: { kind: 'sky', show: 'sun' }, prompt: 'Does this picture show stars?', choices: ['Yes', 'No'] }],
       ['p3-sky-yesno', { story: null, visual: { kind: 'sky', show: 'sun' }, prompt: 'Do we see the sun shining at night?', choices: ['Yes', 'No'] }], ['p3-sky-told', { story: 'Listen. The sky is dark, and Uma sees the moon and the stars.', visual: null, prompt: 'Which picture shows what Uma sees?', choices: ['sky:night-full', 'sky:night-thin', 'sky:day'] }]],
     linePlants: (swap, swapB) => [swap(/^This is the sun\. The sun shines/, 'It gives us light', 'It gives us rain'), swap(/^Does this picture show the moon\?/, 'No, it shows a cloud', 'Yes, it shows a cloud'), swap(/^Which one is the moon\?/, 'Which one is the sun? The sun,', 'Which one is the sun? The moon,'),
-      swapB(/^Which picture shows the night sky\?/, 'night'), swap(/^Do we see the other stars in the day\?/, 'No, the sun', 'Yes, the sun'), swap(/^These are stars\./, 'far, far away', 'close to us'), swapB(/^Is this the nighttime sky\?/, 'day')],
+      swapB(/^Which picture shows the night sky\?/, 'night'), swap(/^Do we see the other stars in the day\?/, 'No, the sun', 'Yes, the sun'), swap(/^These are stars\./, 'far, far away', 'close to us'), swapB(/^Is this the nighttime sky\?/, 'day'),
+      swap(/^Is this the nighttime sky\?/, 'Is this the daytime sky? No!', 'Is this the daytime sky? Yes!'), swap(/^Which one shows the stars\?/, 'The moon, a thin curve tonight', 'The cloud, a thin curve tonight')],
     questionPlants: (Q) => { const wh = Q['p3-sky-which'].find((q) => (om6tDrawn(q.answer) || {}).is === 'moon'); const yn = Q['p3-sky-yesno'].find((q) => q.visual && /^Does this picture/.test(q.prompt) && q.answer === 'No'); const td = Q['p3-sky-told'][0]; const wn = Q['p3-sky-when'].find((q) => (om6tDrawn(q.answer) || {}).is === 'sun');
       const oth = (q) => q.choices.find((c) => c !== q.answer);
       return [{ ...wh, explain: wh.explain.replace(/^The moon\./, 'The sun.') }, { ...yn, explain: yn.explain.replace(/^No\./, 'Yes.') }, { ...td, whyNot: Object.fromEntries(Object.entries(td.whyNot).map(([c, w]) => [c, { ...w, why: w.why === 'has the moon in it, and Uma sees no moon.' ? 'has no moon in it, and Uma sees the moon.' : 'has the moon in it, and Uma sees no moon.' }])) },
@@ -29538,22 +29557,25 @@ const om6tKid = { sun: (q) => (q.choices.includes('Yes') ? (/\bsun\b/.test(q.pro
     // Each bound about three points over its reading on engineer E6's copy (pass OM): the first child 11.9, the yes child 11.3, the sun
     // child 10 and the bright child 9.7, near chance for five questions of two and three choices with four to pass.
     bounds: { first: 0.15, yes: 0.14, sun: 0.13, bright: 0.13 } });
-  ok(`Look up at the sky holds its rules (pass OM, engineer E6): ${r.BANKS.length} banks, ${r.all.length} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice / the question alone, of the bound) ${r.info.habits.join(', ')}; a yes or no's words most told ${r.info.words.join(', ')}; every answer derived again and ${r.info.nears} near misses give none; every way asked modeled on a lesson line; every tile said as this test says it and every drawing measured; no food, nothing small, no road, no fire, never right at the sun, a grown-up in the turn; Uma, P260 and D379; VI.D.2 and P-SCI 1 in part; its place; a triple dose's echo ${r.info.echo} percent; ${r.info.truths} claims judged true, ${r.info.truthPlants.length} false ones planted and caught; ${r.info.children}`, r.ok, r.detail);
+  ok(`Look up at the sky holds its rules (pass OM, engineer E6): ${r.BANKS.length} banks, ${r.all.length} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice / the question alone, of the bound; the tiles alone, planted ${r.info.tilesPlant}) ${r.info.habits.join(', ')}; a yes or no's words most told ${r.info.words.join(', ')}; every answer derived again and ${r.info.nears} near misses give none; every way asked modeled on a lesson line; every tile said as this test says it and every drawing measured; no food, nothing small, no road, no fire, never right at the sun, a grown-up in the turn; Uma, P260 and D379; VI.D.2 and P-SCI 1 in part; its place; a triple dose's echo ${r.info.echo} percent; ${r.info.truths} claims judged true, ${r.info.truthPlants.length} false ones planted and caught; ${r.info.children}`, r.ok, r.detail);
 })(); }
 { await (async () => {
   // Sun, moon, clouds and stars (pre-K 4, first-steps-pk), its ways and its children (pass OM, engineer E6).
   const r = await om6tLesson({ mod: 'sun-moon-clouds-stars', names: ['Idris'], nameLine: 0, paint: 'P261', page: 'D380', grownUp: 'mom', pin: ['first-steps-pk', 49], planCode: 'PK4.VI.D.2', teksFile: 'tea-pk4-2027-recommended.txt',
     d2: 'identifies common objects in the sky such as Sun, Moon, clouds, and stars.', whole: false, prog: 'Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.', earmark: 'E13',
-    ways: { 'p4-sky-which': [/^Which one is (?:the sun|the moon|a cloud)\?$/, /^Which one shows the stars\?$/], 'p4-sky-fact': [/^Which one (?:gives us daylight|is the star closest to us|is made of tiny drops of water|can bring rain|looks different from night to night|is a big ball of rock|shows stars far, far away|looks like tiny dots of light)\?$/],
-      'p4-sky-when': [/^Which of these do we see (?:at night|in the day)\?$/, /^Which of these do we see when the sky is (?:dark|bright)\?$/], 'p4-sky-moon': [/^Which picture shows the moon tonight\?$/], 'p4-sky-yesno': [/^Does this picture show (?:the sun|the moon|a cloud|stars)\?$/, /^Is the (?:sun|moon) (?:a star|a big ball of rock)\?$/] },
+    ways: { 'p4-sky-which': [/^Which one is (?:the sun|the moon|a cloud)\?$/, /^Which one shows the stars\?$/, /^Which one shows the moon\?$/, /^Which one shows a cloud\?$/], 'p4-sky-fact': [/^Which one (?:gives us daylight|is the star closest to us|is made of tiny drops of water|can bring rain|looks different from night to night|is a big ball of rock|shows stars far, far away|looks like tiny dots of light)\?$/],
+      'p4-sky-when': [/^Which of these do we see (?:at night|in the day)\?$/, /^Which of these do we see when the sky is (?:dark|bright)\?$/], 'p4-sky-moon': [/^Which picture shows the moon tonight\?$/], 'p4-sky-yesno': [/^Does this picture show (?:the sun|the moon|a cloud|stars)\?$/, /^Is the (?:sun|moon) a star\?$/, /^Does the (?:sun|moon) make its own light\?$/] },
     pictureIsLesson: { 'p4-sky-yesno': 'the thing drawn, the sun, the moon in any of its shapes, a cloud or the stars, is what the child tells, which is the lesson' },
     askedIsLesson: { 'p4-sky-which': 'the thing asked for, found by its look, is the lesson', 'p4-sky-fact': 'what the sun, a cloud, the moon and the other stars are and do, asked, is the lesson', 'p4-sky-when': 'the night or the day asked about, and what we see then, is the rule, which is the lesson',
-      'p4-sky-moon': 'the moon\'s shape heard tonight, round, half a circle or a thin curve, is what the child finds, which is the lesson', 'p4-sky-yesno': 'whether the sun or the moon is a star or a big ball of rock, said, is the rule, which is the lesson' },
+      'p4-sky-moon': 'the moon\'s shape heard tonight, round, half a circle or a thin curve, is what the child finds, which is the lesson', 'p4-sky-yesno': 'whether the sun or the moon is a star or makes its own light, said, is the rule, which is the lesson' },
     nearMisses: () => [['p4-sky-which', { story: null, visual: null, prompt: 'Which one shows the stars?', choices: ['sky:stars', 'sky:sun', 'sky:moon-half'] }], ['p4-sky-fact', { story: null, visual: null, prompt: 'Which one looks different from night to night?', choices: ['sky:moon-full', 'sky:cloud', 'sky:sun'] }],
       ['p4-sky-when', { story: null, visual: null, prompt: 'Which of these do we see in the day?', choices: ['sky:sun', 'sky:moon-half'] }], ['p4-sky-moon', { story: 'Listen. Tonight the moon looks round.', visual: null, prompt: 'Which picture shows the moon tonight?', choices: ['sky:moon-half', 'sky:moon-thin', 'sky:sun'] }],
-      ['p4-sky-yesno', { story: null, visual: { kind: 'sky', show: 'moon-full' }, prompt: 'Is the moon a star?', choices: ['Yes', 'No'] }], ['p4-sky-fact', { story: null, visual: null, prompt: 'Which one is the star closest to us?', choices: ['sky:moon-full', 'sky:stars', 'sky:cloud'] }]],
+      ['p4-sky-yesno', { story: null, visual: { kind: 'sky', show: 'moon-full' }, prompt: 'Is the moon a star?', choices: ['Yes', 'No'] }], ['p4-sky-yesno', { story: 'Listen.', visual: null, prompt: 'Does the moon make its own light?', choices: ['Yes', 'No'] }],
+      ['p4-sky-yesno', { story: null, visual: null, prompt: 'Is the moon a big ball of rock?', choices: ['Yes', 'No'] }], ['p4-sky-fact', { story: null, visual: null, prompt: 'Which one is the star closest to us?', choices: ['sky:moon-full', 'sky:stars', 'sky:cloud'] }]],
     linePlants: (swap, swapB) => [swap(/^This is the moon, a big ball of rock/, 'The moon is not a star.', 'The moon is a star.'), swap(/^Listen\. Tonight the moon/, 'It is the half moon', 'It is the round moon'), swap(/^Which one is made of tiny drops/, 'The cloud, not the moon!', 'The moon, not the cloud!'),
-      swapB(/^Does this picture show the moon\? Yes!/, 'sun'), swap(/^Is the sun a star\?/, 'No, the moon shines', 'Yes, the moon shines'), swap(/^These are other stars\./, 'far, far away', 'very close')],
+      swapB(/^Does this picture show the moon\? Yes!/, 'sun'), swap(/^Is the sun a star\?/, 'No, the moon shines', 'Yes, the moon shines'), swap(/^These are other stars\./, 'far, far away', 'very close'),
+      swap(/^Is the sun a star\?/, 'Does the sun make its own light? Yes!', 'Does the sun make its own light? No!'), swap(/^This is the sun\./, 'and it makes its own light', 'and it does not make its own light'),
+      swap(/^Which one shows the stars\?/, 'The moon, half a circle tonight', 'The moon, a thin curve tonight')],
     questionPlants: (Q) => { const mn = Q['p4-sky-moon'].find((q) => q.answer === 'sky:moon-half'); const fc = Q['p4-sky-fact'].find((q) => q.choices.some((c) => (om6tDrawn(c) || {}).is === 'moon' && c !== q.answer)); const st = Q['p4-sky-yesno'].find((q) => /a star\?$/.test(q.prompt)); const wh = Q['p4-sky-which'].find((q) => (om6tDrawn(q.answer) || {}).is !== 'sun');
       const moonTile = (q) => q.choices.find((c) => (om6tDrawn(c) || {}).is === 'moon' && c !== q.answer); const other = (q) => q.choices.find((c) => c !== q.answer);
       return [{ ...mn, explain: mn.explain.replace(/^The half moon\./, 'The round moon.') }, { ...fc, whyNot: { ...fc.whyNot, [moonTile(fc)]: { name: 'The moon', why: 'is a star.' } } }, { ...st, explain: st.explain.replace(/^(Yes|No)\./, (x, a) => `${a === 'Yes' ? 'No' : 'Yes'}.`) },
@@ -29564,7 +29586,7 @@ const om6tKid = { sun: (q) => (q.choices.includes('Yes') ? (/\bsun\b/.test(q.pro
     // Each bound about three points over its reading on engineer E6's copy (pass OM): the first child 8.2, the yes child 8.4, the sun child
     // 7.8 and the round child 9, near chance for five questions of two and three choices with four to pass.
     bounds: { first: 0.11, yes: 0.11, sun: 0.11, round: 0.12 } });
-  ok(`Sun, moon, clouds and stars holds its rules (pass OM, engineer E6): ${r.BANKS.length} banks, ${r.all.length} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice / the question alone, of the bound) ${r.info.habits.join(', ')}; a yes or no's words most told ${r.info.words.join(', ')}; every answer derived again and ${r.info.nears} near misses give none; every way asked modeled on a lesson line; every tile said as this test says it and every drawing measured; no food, nothing small, no road, no fire, never right at the sun, a grown-up in the turn; Idris, P261 and D380; VI.D.2 in part (Mikey, December 19, 2026) and P-SCI 1 in part; its place; a triple dose's echo ${r.info.echo} percent; ${r.info.truths} claims judged true, ${r.info.truthPlants.length} false ones planted and caught; ${r.info.children}`, r.ok, r.detail);
+  ok(`Sun, moon, clouds and stars holds its rules (pass OM, engineer E6): ${r.BANKS.length} banks, ${r.all.length} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice / the question alone, of the bound; the tiles alone, planted ${r.info.tilesPlant}) ${r.info.habits.join(', ')}; a yes or no's words most told ${r.info.words.join(', ')}; every answer derived again and ${r.info.nears} near misses give none; every way asked modeled on a lesson line; every tile said as this test says it and every drawing measured; no food, nothing small, no road, no fire, never right at the sun, a grown-up in the turn; Idris, P261 and D380; VI.D.2 in part (Mikey, December 19, 2026) and P-SCI 1 in part; its place; a triple dose's echo ${r.info.echo} percent; ${r.info.truths} claims judged true, ${r.info.truthPlants.length} false ones planted and caught; ${r.info.children}`, r.ok, r.detail);
 })(); }
 // Every kind held (pass OL, Mikey's answer to Q157, "Q157 - B", tried on Which holds more? first). In plain terms: a round of a lesson
 // marked kindsHeld passes only when every kind it asked was answered right at least once, and a kind missed in the first four places is

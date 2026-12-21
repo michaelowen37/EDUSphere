@@ -43071,14 +43071,18 @@ function om1Later(rng, age) { const { day, who } = OM1_KID[age]; const ans = pic
     explain: `${om1Cap(om1Name(ans))}. It comes later, some time from now.`, visual: { kind: 'day', show: [now] }, explainVisual: null,
     whyNot: { [`day:${other}`]: { name: om1Cap(om1Name(other)), why: done ? 'is done already. It came earlier, not later.' : `comes next, right after ${om1Name(now)}, not some time from now.` } }, alsoRight: [] }; }
 // Is bedtime now, next or later? (pre-K 3) Now is told and drawn, and the words are offered in the order of a day. Now and the word are
-// chosen together, as one of the fourteen pairs the day allows, each as often as another (OM1_WHEN3_CELLS): now from waking up to the
-// park, and the word now, next or later, but later never from the park, which has only bedtime after it. The thing asked is now itself,
-// the thing right after it, or one two or more after it. So breakfast is Now or Next, bedtime Next or Later, the park any of the three,
-// and the thing asked alone does not tell the word (round one's FA-S4, pass OM, fix engineer FXA, measured over 20,000 seeds: a child
-// who hears only the thing asked is right 51.2 percent of the time against 33.3 by chance; until then now was only breakfast, playing
-// with blocks or lunch, "Is bedtime now, next or later?" was Later every time and "Is breakfast now, next or later?" Now every time, and
-// that child was right 64.9 percent). The picture of now alone is right 35.7 percent (two words only, at the park), and the answers are
-// Now and Next 35.7 percent each and Later 28.6. Each reason says what its word would mean, never which word is right.
+// chosen together, as one of the fourteen pairs the day allows (OM1_WHEN3_CELLS): now from waking up to the park, and the word now,
+// next or later, but later never from the park, which has only bedtime after it. Each pair weighs 1 but the park's two, Now and Next
+// at the park, which weigh a half each, thirteen in all: drawn as fourteen even pairs, the park, with two words only, came up as often
+// as any other now, and the child who sees only the picture of now read 39.6 percent in later rounds, over its block's bound of 39.3
+// (round one's FA-S4, pass OM, fix engineer FXA). The thing asked is now itself, the thing right after it, or one two or more after it.
+// So breakfast is Now or Next, bedtime Next or Later, the park any of the three, and the thing asked alone does not tell the word. By
+// the cells' own arithmetic (round two's FA-S5, fix engineer FX2): a child who hears only the thing asked is right 55.1 percent of the
+// time against 33.3 by chance (55.3 over 20,000 seeds; until FA-S4 now was only breakfast, playing with blocks or lunch, "Is bedtime
+// now, next or later?" was Later every time and "Is breakfast now, next or later?" Now every time, and that child was right 64.9
+// percent); the picture of now alone is right 34.6 percent; and the answers are Now and Next 34.6 percent each and Later 30.8 (dealt
+// 34.3, 34.9 and 30.8). Since the park can be now, "Is bedtime now, next or later?" is Next there, about one question in 27, and line 7
+// says so (round two's FA-S3). Each reason says what its word would mean, never which word is right.
 const OM1_WHEN3_CELLS = [0, 1, 2, 3, 4].flatMap((i) => ['now', 'next', 'later'].filter((w) => w !== 'later' || i < 4).map((w) => [i, w, i === 4 ? 0.5 : 1]));
 // When the thing asked is now, Later's reason says what Gustavo does now, as Now's reason does the other way (pass OM, fix engineer FC,
 // the cold pre-read's A-M3): "not right after" set Later against Next, the other wrong word, and sent the child there. When the thing

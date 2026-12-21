@@ -13522,7 +13522,7 @@ export const COLOR_PAGES = {
   // Pass OM (engineer E2), the two lessons on a picture graph: pre-K 3's easel with a dog row and a shorter pig row, and pre-K 4's wall
   // graph with dog, pig and bird rows, each picture in a square of one size and every row from the left side, as the lessons draw them.
   // Neither page states a count, and nothing carries a letter or a numeral.
-  'our-class-graph': ['D372', 'A big sheet of paper on an easel in a classroom, a picture graph with a row of dog pictures and a shorter row of pig pictures, each picture in its own square, every square one size, both rows starting at the left side'],
+  'our-class-graph': ['D372', 'A big sheet of paper on an easel in a classroom, a picture graph with a row of three big dog pictures and a shorter row of two big pig pictures, each picture in its own big square, every square one size, both rows starting at the left side'],
   'reading-a-picture-graph': ['D373', 'A picture graph on a classroom wall with a row of dog pictures, a row of pig pictures and a row of bird pictures, each picture in its own square, every square one size, every row starting at the left side, and a small round rug on the floor in front of it'],
   // Pass OM (engineer E3), the two lessons on adding to and taking away: pre-K 4's pond, three ducks and one more swimming over, and its
   // schoolyard tree, three birds on a low branch and one flying away, the joining and the leaving each lesson tells, with nothing to eat.

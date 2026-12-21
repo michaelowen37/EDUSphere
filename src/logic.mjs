@@ -6663,7 +6663,7 @@ function PREK3_MODULES() { return [
       example: { kind: 'day', show: ['breakfast', 'blocks', 'bed'], caption: 'Breakfast now, playing with blocks next, and bedtime later.' },
       // P251 paints Gustavo sitting up in his bed and stretching as the sun comes up, on the line that says so, the first
       // (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of waking up shows.
-      pictures: [{ serial: 'P251', alt: 'A small boy with black hair in a little pompadour and light brown skin in sky-blue pajamas, sitting up in his bed and stretching both arms up high with a sleepy smile, a sunflower-yellow blanket over his legs, morning sunlight coming in through the window beside him, the sun low over a green hill outside, the room holding nothing else', step: 0 }],
+      pictures: [{ serial: 'P251', alt: 'A small boy with black hair in a little pompadour and light brown skin in sky-blue pajamas, sitting up in his bed and stretching both arms up high, his eyes shut in a sleepy smile, facing into the room, a sunflower-yellow blanket over his legs, morning sunlight coming in through the window beside him, the sun low on the left over a green hill outside, the room holding nothing else', step: 0 }],
       script: [
         { say: 'Here is Gustavo\'s day. First, Gustavo wakes up in the morning, when the sun comes up.', show: { kind: 'day', show: ['wake'] } },
         { say: 'Now Gustavo eats breakfast. Now means what we are doing right now, at this very moment. Gustavo eats breakfast now!', show: { kind: 'day', show: ['breakfast'] } },
@@ -10904,7 +10904,7 @@ function PREK_MODULES() { return [
       // P252 paints Valeria coming down a slide at the park in the afternoon, her teacher standing right beside it, on the line that says
       // so, the fifth (docs/ART-REQUESTS.md); the sun is painted on the right side of the sky, a little way down from its top, as line 7
       // says the afternoon sun is, on the other side of the sky, going down. Until it is painted, the line's drawing of the park shows.
-      pictures: [{ serial: 'P252', alt: 'A small girl with dark brown hair in a side part, tucked behind her ears, and tan skin in a lavender t-shirt and blue jeans, coming down a low green slide at a park with her arms out and a big smile, her teacher standing right beside the slide with one hand out to her, a woman with white hair in a short bob and deep brown skin in a mustard-yellow cardigan, the afternoon sun on the right side of the sky, a little way down from its top, green grass and one tree, nothing on the ground', step: 4 }],
+      pictures: [{ serial: 'P252', alt: 'A small girl with dark brown hair in a side part, tucked behind her ears, and tan skin in a lavender t-shirt and blue jeans, coming down a low green slide at a park with her arms out and a big smile, her teacher standing right beside the slide with one hand out to her, a woman with white hair in a short bob and deep brown skin in a mustard-yellow cardigan, the afternoon sun on the right side of the sky, a little way down from its top, green grass and one tree, the girl\'s, the teacher\'s, the slide\'s and the tree\'s shadows on the grass falling to the left, away from the sun, the girl looking at her teacher, nothing on the ground', step: 4 }],
       script: [
         { say: 'This is Valeria\'s day. It starts in the morning, when Valeria wakes up and the sun comes up.', show: { kind: 'day', show: ['wake'] } },
         { say: 'In the morning, Valeria wakes up, eats breakfast, and then plays with blocks. All of that comes before lunch.', show: { kind: 'day', show: ['wake', 'breakfast', 'blocks'] } },
@@ -10964,9 +10964,11 @@ function PREK_MODULES() { return [
         'Then we tell what the graph shows, like more friends like the dog best than the bird. Try it with a grown-up. Ask a grown-up and a friend which animal they like best, and tell what you find out.'],
       keyIdea: 'One picture for each friend. The longest row has the most, the shortest row has the fewest, and rows just as long have the same number.',
       example: { kind: 'graph', show: 'dog4.pig1.bird3', caption: 'Four friends like the dog best, one friend likes the pig best, and three friends like the bird best. The dog row is the longest, so the most friends like the dog best.' },
-      // P254 paints Zeke pointing at the bird row of his class's graph with his teacher beside, on the first line, which says the
-      // class asks every friend (docs/ART-REQUESTS.md). Until it is painted, the line's graph shows.
-      pictures: [{ serial: 'P254', alt: 'A small boy with black hair in a short mohawk and medium brown skin in a mustard-yellow t-shirt, sitting on a rug and pointing at the bird row of a big picture graph on an easel, the graph a row of dog pictures, a row of pig pictures and a row of bird pictures, each picture the same size in its own square and every row starting at the left side, and his teacher sitting right beside him on a low chair, a woman with silver hair in a topknot and dark brown skin in a coral cardigan, both smiling', step: 0 }],
+      // P254 paints Zeke's teacher starting his class's graph, his bird picture the first and only picture on three rows of empty
+      // squares, with Zeke pointing and his teacher beside, on the first line, which says the class asks every friend and a grown-up
+      // keeps track (docs/ART-REQUESTS.md). The painting holds no row's count, since line 3 counts the drawn graph (since round one's
+      // OPA-PS1, pass OM). Until it is painted, the line's graph shows.
+      pictures: [{ serial: 'P254', alt: 'A small boy with black hair in a short mohawk and medium brown skin in a mustard-yellow t-shirt, sitting on a rug and pointing at a big picture graph on an easel, the graph three rows of empty squares, every square the same size and every row starting at the left side, his teacher sitting right beside him on a low chair and pressing one bird picture, his, into the first square of the bottom row, the only picture on the graph, a woman with silver hair in a topknot and dark brown skin in a coral cardigan, both smiling', step: 0 }],
       script: [
         { say: 'Zeke\'s class asks every friend a question. Which animal do you like best, the dog, the pig or the bird? Each friend tells, and a grown-up keeps track in a picture graph.', show: { kind: 'graph', show: 'dog4.pig1.bird3' } },
         // One picture for each friend, in its row, the pictures one size and the rows starting at one side.
@@ -11029,7 +11031,7 @@ function PREK_MODULES() { return [
       example: { kind: 'sum', show: 'duck2.in1', caption: 'Two ducks and one more duck make three ducks.' },
       // P255 paints Jabari and his grandpa on the path, well back from the pond, watching two ducks swim, on the line that names them, the
       // first (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the two ducks in the pond shows.
-      pictures: [{ serial: 'P255', alt: 'A small boy with dark brown hair in a little high-top and deep brown skin in a tangerine-orange rain jacket, standing on a park path well back from a pond and pointing at two ducks swimming in it, his grandpa standing right beside him and holding his other hand, a man with short silver hair and round glasses and light tan skin in a maroon sweater vest, both smiling', step: 0 }],
+      pictures: [{ serial: 'P255', alt: 'A small boy with dark brown hair in a little high-top and deep brown skin in a tangerine-orange rain jacket, standing on a park path well back from a pond and pointing at two white ducks swimming in it, his grandpa standing right beside him and holding his other hand, a man with short silver hair and round glasses and light tan skin in a maroon sweater vest, both smiling', step: 0 }],
       script: [
         { say: 'Jabari and his grandpa watch the ducks at the pond, from the path. Grandpa stays right beside him.', show: { kind: 'sum', show: 'duck2' } },
         { say: 'Look, two ducks are swimming in the pond together, one, two.', show: { kind: 'sum', show: 'duck2' } },
@@ -11091,7 +11093,7 @@ function PREK_MODULES() { return [
       example: { kind: 'sum', show: 'bird4.out1', caption: 'Four birds, and one flies away. Three birds are left.' },
       // P256 paints Kinsley and her teacher in the schoolyard, under a tree whose low branch holds four birds in a row, on the line that
       // names them, the first (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the four birds shows.
-      pictures: [{ serial: 'P256', alt: 'A small girl with strawberry-blond hair in two little knots and fair skin with freckles in a lavender hoodie, standing in a schoolyard and pointing up at four birds sitting in a row on a low branch of a tree, her teacher standing right beside her, a woman with black hair in a sleek low knot and medium brown skin in an olive-green cardigan, both smiling', step: 0 }],
+      pictures: [{ serial: 'P256', alt: 'A small girl with strawberry-blond hair in two little knots and fair skin with freckles in a lavender hoodie, standing in a schoolyard and pointing up at four small gray birds sitting in a row on a low branch of a tree, a soft blue sky with a few white clouds behind the branch, the sun high behind the viewer, out of the frame, her teacher standing right beside her, a woman with black hair in a sleek low knot and medium brown skin in an olive-green cardigan, both smiling', step: 0 }],
       script: [
         { say: 'Kinsley and her teacher look up at the birds on the branch of a tree in the schoolyard.', show: { kind: 'sum', show: 'bird4' } },
         { say: 'Count the four birds that sit on the branch, one, two, three, four.', show: { kind: 'sum', show: 'bird4' } },

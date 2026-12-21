@@ -43870,11 +43870,14 @@ function om5Light(rng) { const t = pick(rng, OM5_TOYS); const r = pick(rng, OM5_
     explain: r.now ? `The ${T}'s shadow. The flashlight is on, and the ${T} blocks its light.` : 'The empty wall. The flashlight is off, and with no light, there is no shadow.',
     visual: { kind: 'shade', show: `wall.${t}.mid.${r.before}` }, explainVisual: null,
     whyNot: { [other]: r.now ? { name: 'The empty wall', why: 'would need the flashlight off, and it is on.' } : { name: `The ${T}'s shadow`, why: 'would need the flashlight on, and it is off.' } }, alsoRight: [] }; }
-// Yes or no, three kinds: the light (is there a shadow, or is it gone, when the flashlight is on or off: Yes and No a quarter each, no
-// picture) and this shadow (Is this the cat's shadow?, under a toy's shadow, the toy named the toy drawn half the time), about 44 percent
-// of the time each, and moving (a toy moves or stays put; does its shadow move, or stay still: each a quarter), about 11 percent. The story
-// says stays put and the question stay still, so no word of the story is in the question: every word of a question is Yes as often as No.
-// Keyed by kind and toy.
+// Yes or no, three kinds, a third of the time each (the rows' weights add to 24 a kind; until the fix round this said about 44, 44 and
+// 11 percent, which the weights never dealt): the light (is there a shadow, or is it gone, when the flashlight is on or off: Yes and No a
+// quarter each, no picture; a story first sets one of Rania's toys in front of the flashlight, any of the four a quarter of the time, so
+// the question is about a thing in the light, as lines 3, 13 and 14 have it: asked bare, with nothing in the light, line 2's lit empty
+// wall would answer No to "Is there a shadow when the flashlight is on?", pass OM's round one, FB-M1), this shadow (Is this the cat's
+// shadow?, under a toy's shadow, the toy named the toy drawn half the time), and moving (a toy moves or stays put; does its shadow move,
+// or stay still: each a quarter). The story says stays put and the question stay still, so no word of the story is in the question:
+// every word of a question is Yes as often as No. Keyed by kind and toy.
 const OM5_YN3 = [
   ...[['Is there a shadow when the flashlight is on?', true, 'no shadow with the flashlight on', 'a thing in the light makes a shadow'],
     ['Is there a shadow when the flashlight is off?', false, 'a shadow with the flashlight off', 'with no light, there is no shadow'],
@@ -43883,7 +43886,7 @@ const OM5_YN3 = [
   ...OM5_TOYS.flatMap((a) => OM5_TOYS.map((b) => ({ kind: 'this', named: a, drawn: b, yes: a === b, w: a === b ? 3 : 1 }))),
   ...OM5_TOYS.flatMap((t) => [[true, true], [true, false], [false, false], [false, true]].map(([moves, askMove]) => ({ kind: 'move', t, moves, askMove, yes: moves === askMove, w: 1.5 })))];
 function om5YesNo3(rng) { const r = om5Weighed(rng, OM5_YN3); const answer = r.yes ? 'Yes' : 'No'; const wrong = r.yes ? 'No' : 'Yes'; const choices = yesNo(rng);
-  if (r.kind === 'light') return { type: 'choice', story: null, prompt: r.prompt, choices, answer, aboutWords: ['om5 yesno light'], explain: `${answer}. ${om5Cap(r.rule)}.`, visual: null, explainVisual: null,
+  if (r.kind === 'light') return { type: 'choice', story: `Rania sets her ${om5Toy(pick(rng, OM5_TOYS))} in front of the flashlight.`, prompt: r.prompt, choices, answer, aboutWords: ['om5 yesno light'], explain: `${answer}. ${om5Cap(r.rule)}.`, visual: null, explainVisual: null,
     whyNot: { [wrong]: { name: wrong, why: `would mean ${r.wrong}, but ${r.rule}.` } }, alsoRight: [] };
   if (r.kind === 'this') { const A = om5Name(r.named); const D = om5Name(r.drawn); const has = OM5_THINGS[r.drawn].looks;
     return { type: 'choice', story: 'Look at this shadow.', prompt: `Is this the ${A}'s shadow?`, choices, answer, aboutWords: [`om5 yesno this ${r.drawn}`],

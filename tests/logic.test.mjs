@@ -3079,7 +3079,10 @@ const om5tLight = (q) => { const v = om5tShown(q); if (!v || v.kind !== 'wall' |
 // Yes or no (pre-K 3): a shadow with the light on or off; whether a shadow shown is a named toy's; and whether a shadow moves or stays still.
 const OM5T_YN_LIGHT = { 'Is there a shadow when the flashlight is on?': 'Yes', 'Is there a shadow when the flashlight is off?': 'No', 'Is the shadow gone when the flashlight is off?': 'Yes', 'Is the shadow gone when the flashlight is on?': 'No' };
 const om5tYesNo3 = (q) => { if (JSON.stringify([...q.choices].sort()) !== '["No","Yes"]') return null; const v = om5tShown(q);
-  if (!q.story && !q.visual && om5tOwn(OM5T_YN_LIGHT, q.prompt)) return OM5T_YN_LIGHT[q.prompt];
+  // The light, asked of a thing in it (pass OM's fix round, FB-M1): a story that sets a toy in front of the flashlight and no picture, or
+  // a wall scene with a toy before it; asked bare, with nothing in the light, it has no one answer (a lit empty wall has no shadow).
+  const set = /^Rania sets her (.+) in front of the flashlight\.$/.exec(q.story || '');
+  if (om5tOwn(OM5T_YN_LIGHT, q.prompt)) return (set && om5tByToy(set[1]) && !q.visual) || (v && v.kind === 'wall' && v.t) ? OM5T_YN_LIGHT[q.prompt] : null;
   const m = /^Is this the (.+)'s shadow\?$/.exec(q.prompt || ''); if (m && v && v.kind === 'onwall' && q.story === 'Look at this shadow.') { const t = om5tByName(m[1]); return t && om5tOwn(OM5T_TOYS, t) ? (t === v.t ? 'Yes' : 'No') : null; }
   const mv = /^Rania moves her (.+)\.$/.exec(q.story || ''); const st = /^Rania's (.+) stays put\.$/.exec(q.story || ''); const said = mv || st; if (!said || !v || v.kind !== 'wall' || !v.on || om5tByToy(said[1]) !== v.t) return null;
   if (q.prompt === 'Does its shadow move?') return mv ? 'Yes' : 'No'; if (q.prompt === 'Does its shadow stay still?') return mv ? 'No' : 'Yes'; return null; };
@@ -28743,7 +28746,11 @@ const om5tLineAnswer = (ctx, ans) => { const A = ctx.asked; const T = ctx.toy ||
 // sentence).
 const om5tSentence = (s0, ctx) => { const s = String(s0).trim(); const out = []; let read = false; const claim = (v) => { read = true; out.push(!!v); }; let m;
   const done = () => { ctx.before = s; return { claims: out, read }; };
-  const cap = s.charAt(0).toUpperCase() + s.slice(1); if (OM5T_TRUE.has(cap) || OM5T_TRUE.has(`${cap}.`)) { claim(true); return done(); }
+  const cap = s.charAt(0).toUpperCase() + s.slice(1);
+  // A thing in the light makes a shadow: true only where a thing is in the light, a toy set before the flashlight or drawn in its scene
+  // (pass OM's fix round, FB-M1: said under a bare question, with nothing in the light, it was read true).
+  if (/^A thing in the light makes a shadow\.?$/.test(cap)) { claim(!!(ctx.toy || ctx.drawn)); return done(); }
+  if (OM5T_TRUE.has(cap) || OM5T_TRUE.has(`${cap}.`)) { claim(true); return done(); }
   if (OM5T_GENERAL.some((re) => re.test(s))) { read = true; return done(); }
   const TW = OM5T_TOY_WORD; const LW = OM5T_LOOK_WORD;
   if (/\?$/.test(s)) { ctx.asked = s; const ts = [...s.matchAll(new RegExp(`\\b(${TW})\\b`, 'g'))]; if (ts.length) ctx.subject = om5tKey(ts[ts.length - 1][1]); const on = /when the flashlight is (on|off)\?$/.exec(s); if (on) ctx.on = on[1] === 'on'; read = true; return done(); }
@@ -29043,11 +29050,15 @@ const om5tLesson = async (cfg) => {
       const tt = om5tKey(/her (.+)\.$/.exec(td.story)[1]);
       return [['p3-shade-which', { story: null, visual: null, prompt: 'Which one is the shadow?', choices: ['shade:toy.cat', 'shade:onwall.duck'] }], ['p3-shade-whose', { story: 'Look at this shadow.', visual: { kind: 'shade', show: 'onwall.cat' }, prompt: 'Whose shadow is it?', choices: ['shade:toy.duck', 'shade:toy.bunny', 'shade:toy.bear'] }],
         ['p3-shade-light', { ...lt, visual: { kind: 'shade', show: lt.visual.show.replace(/\.on$/, '.off') } }], ['p3-shade-yesno', { story: 'Look at this shadow.', visual: { kind: 'shade', show: 'onwall.cat' }, prompt: 'Is this the tree\'s shadow?', choices: ['Yes', 'No'] }],
-        ['p3-shade-yesno', { ...yn, visual: { kind: 'shade', show: `wall.${yn.visual.show.split('.')[1] === 'duck' ? 'cat' : 'duck'}.mid.on` } }], ['p3-shade-told', { ...td, choices: Object.keys(OM5T_TOYS).filter((t) => t !== tt).map((t) => `shade:onwall.${t}`).slice(0, 2).concat('shade:onwall.none') }]]; },
+        ['p3-shade-yesno', { ...yn, visual: { kind: 'shade', show: `wall.${yn.visual.show.split('.')[1] === 'duck' ? 'cat' : 'duck'}.mid.on` } }],
+        // The light asked bare, nothing in the light (FB-M1's question as first built): no answer derived.
+        ['p3-shade-yesno', { story: null, visual: null, prompt: 'Is there a shadow when the flashlight is on?', choices: ['Yes', 'No'] }], ['p3-shade-told', { ...td, choices: Object.keys(OM5T_TOYS).filter((t) => t !== tt).map((t) => `shade:onwall.${t}`).slice(0, 2).concat('shade:onwall.none') }]]; },
     linePlants: (swap, swapB) => [swap(/^A shadow has the same shape/, 'The cat has pointy ears and a long tail', 'The cat has long ears'), swap(/^The flashlight is off, and the bunny/, 'off? No!', 'off? Yes!'), swap(/^Rania sets her toy cat/, 'That dark shape is a shadow.', 'The cat likes the dark.'),
       swap(/^Look at this shadow\. Is this/, 'so it is the bunny', 'so it is the duck'), swap(/^Click! Rania turns the flashlight off/, 'The empty wall,', 'The duck\'s shadow,'), swapB(/^Look at Rania's teddy bear/, 'onwall.duck'), swap(/^Rania turns the flashlight on, and it shines on the wall\. Rania moves/, 'its shadow moves too', 'its shadow stays still too')],
     questionPlants: (Q) => { const oth = (q) => q.choices.find((c) => c !== q.answer); const td = Q['p3-shade-told'].find((q) => /shines/.test(q.story)); const wh = Q['p3-shade-whose'].find((q) => /this shadow/.test(q.story)); const yn = Q['p3-shade-yesno'].find((q) => q.answer === 'No' && /^Is this/.test(q.prompt)); const lt = Q['p3-shade-light'][0];
-      return [{ ...td, explain: td.explain.replace(/its shadow has .*$/, 'its shadow has round ears and a beak.') }, { ...wh, whyNot: Object.fromEntries(Object.entries(wh.whyNot).map(([c, w]) => [c, { ...w, why: w.why.replace(/has (.+?), so/, 'has long ears, so') }])) },
+      // FB-M1's question as first built: the light asked bare, nothing in the light, its reason "a thing in the light makes a shadow".
+      const bare = Q['p3-shade-yesno'].find((q) => q.answer === 'Yes' && /when the flashlight is on\?$/.test(q.prompt));
+      return [{ ...bare, story: null }, { ...td, explain: td.explain.replace(/its shadow has .*$/, 'its shadow has round ears and a beak.') }, { ...wh, whyNot: Object.fromEntries(Object.entries(wh.whyNot).map(([c, w]) => [c, { ...w, why: w.why.replace(/has (.+?), so/, 'has long ears, so') }])) },
         { ...yn, explain: yn.explain.replace(/^No\./, 'Yes.') }, { ...lt, whyNot: { [oth(lt)]: { ...lt.whyNot[oth(lt)], name: lt.whyNot[oth(lt)].name === 'The empty wall' ? 'The cat\'s shadow' : 'The empty wall' } } }]; },
     minClaims: 2500, echoBound: 0.03,
     children: { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Yes') ? 'Yes' : null),

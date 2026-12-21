@@ -3414,18 +3414,23 @@ const om5uiPieces = (sc, e) => sc.pieces.map((p, i) => {
 // One scene (shade:wall.cat.mid.on on a line, shade:onwall.cat.near on a tile), at size pixels wide; a scene with a backdrop (a room, a
 // wall, the floor, the grass or the sky) fills its box and has a frame in e, so its edge reads on any tile, and a lone toy stands on what
 // it sits on.
-function OM5Shade({ show = '', size = 300, tile = false, paper = false }) {
+// A scene may be drawn through a crop window, [x, y, width, height] in the scene's own units (round two's screen read S1, pass OM, fix
+// engineer FX2: Shadow play line 16's two wall scenes side by side drew the teddy bear about 8 pixels tall at 320 in the dark theme).
+// The window is the viewBox, the same for both scenes of a pair, so the flashlight and the wall stay one fixed place between them, and
+// the frame is drawn at the window's edge; nothing in the scene moves, so the drawing and the facts it is read by stay as they are.
+function OM5Shade({ show = '', size = 300, tile = false, paper = false, crop = null }) {
   const e = tile && C.mode === 'dark' && !paper ? OM5UI_RIM : OM5UI_INK;
   const sc = om5Of(`shade:${show}`) ? om5Scene(show) : null; if (!sc) return null;
   const backdrop = !/^toys?\./.test(show); const room = /^(wall|lamp)\./.test(show);
+  const [vx, vy, vw, vh] = Array.isArray(crop) && crop.length === 4 && crop.every((n) => typeof n === 'number') ? crop : [0, 0, sc.w, sc.h];
   // The frame is at least about two screen pixels wide at any size (1.5 drawing units on a big picture), so on a small tile in a More
   // Info box its edge still reads against the box (paper-edges read a 96-pixel wall shadow's thinner frame at 84 percent).
-  const fw = Math.max(1.5, (2.2 * sc.w) / Math.max(1, size));
+  const fw = Math.max(1.5, (2.2 * vw) / Math.max(1, size));
   return (
-    <svg viewBox={`0 0 ${sc.w} ${sc.h}`} width={size} height={Math.round((size * sc.h) / sc.w)} role="img" aria-label={describeChoice(`shade:${show}`)} data-shade={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+    <svg viewBox={`${vx} ${vy} ${vw} ${vh}`} width={size} height={Math.round((size * vh) / vw)} role="img" aria-label={describeChoice(`shade:${show}`)} data-shade={show} data-crop={crop ? `${vx} ${vy} ${vw} ${vh}` : undefined} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
       {room ? <rect x="0" y="0" width={sc.w} height={sc.h} fill="#E6DAC2" /> : null}
       {om5uiPieces(sc, e)}
-      {backdrop ? <rect x={fw / 2} y={fw / 2} width={sc.w - fw} height={sc.h - fw} rx="3" fill="none" stroke={e} strokeWidth={fw} /> : null}
+      {backdrop ? <rect x={vx + fw / 2} y={vy + fw / 2} width={vw - fw} height={vh - fw} rx="3" fill="none" stroke={e} strokeWidth={fw} /> : null}
     </svg>
   );
 }
@@ -3919,7 +3924,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   // about it keeps Check answer above a 375 by 667 phone's fold), and a whole room, lamp or sky scene at 300.
   // A row of toys draws at 300, as other first lines' rows of things do (since pass OM, the fix engineer, the screen read's B-S2: at 150
   // each toy drew about 22 pixels); a toy alone at 150, a shadow on the wall alone at 180, a scene at 300.
-  if (visual.kind === 'shade') return <div style={{ padding: '6px 0' }}><OM5Shade show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : (/^toy\./.test(visual.show || '') ? 150 : /^toys\./.test(visual.show || '') ? 300 : /^onwall\./.test(visual.show || '') ? 180 : 300))} paper /></div>;
+  if (visual.kind === 'shade') return <div style={{ padding: '6px 0' }}><OM5Shade show={visual.show || ''} crop={visual.crop || null} size={at(typeof visual.size === 'number' ? visual.size : (/^toy\./.test(visual.show || '') ? 150 : /^toys\./.test(visual.show || '') ? 300 : /^onwall\./.test(visual.show || '') ? 180 : 300))} paper /></div>;
   // The sky (pass OM, engineer E6): the sun, the moon, a cloud or the stars alone at 130 (so a yes or no about one keeps Check answer above
   // a 375 by 667 phone's fold), a row of them at 300, and a whole day or night sky at 250 (OM6Sky).
   if (visual.kind === 'sky') return <div style={{ padding: '6px 0' }}><OM6Sky show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : (/^row\./.test(visual.show || '') ? 300 : /^(?:day|night)/.test(visual.show || '') ? 250 : 130))} paper /></div>;

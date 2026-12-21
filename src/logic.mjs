@@ -6874,6 +6874,9 @@ function PREK3_MODULES() { return [
         // The light kind: off, then on, then kept as it is.
         // A pair with a wall scene in it stands stacked, the scene 170 wide (pass OM, the fix engineer, the screen read's B-S1); line 16's,
         // whose words are long, stands side by side across the whole card (full), since stacked its Next fell under a 375 by 667 phone's fold.
+        // Since round two's screen read S1 (fix engineer FX2) both of line 16's scenes are drawn through one crop window, x 51 to 208 and
+        // y 24 to 150 of the 230 by 152 scene (the flashlight whole, the bear, both shadows and the beam; the side wall and the glow's top
+        // cut), so each draws about 1.47 times larger in the same width, the bear about 12 pixels tall at 320 in the dark theme, not 8.
         // Line 11 keeps to about line 12's length: with "the room goes dark" as well, 40 words, its Next fell under the scroll cue on a
         // 375 by 667 phone (pass OM, fix engineer FXB, cue-words). Since round two's FB-S1 (fix engineer FX2) each of the bank's four
         // stories is told over the wall as the bank draws it, before the light changes: line 11 turns the light off over the lit wall,
@@ -6885,7 +6888,7 @@ function PREK3_MODULES() { return [
         { say: 'Now the flashlight is on, and it shines on the bunny. Rania keeps the flashlight on. Which picture shows the wall now? The bunny\'s shadow, since the light still shines. Is there a shadow when the flashlight is on? Yes! Is the shadow gone when the flashlight is on? No, the bunny\'s shadow is on the wall.', show: { kind: 'shade', show: 'wall.bunny.mid.on' } },
         // The yes or no kind: this shadow, and a toy that moves or stays still.
         { say: 'Look at this shadow. Is this the cat\'s shadow? No! It has long ears, so it is the bunny\'s shadow.', show: { kind: 'shade', show: 'onwall.bunny' } },
-        { say: 'Rania turns the flashlight on, and it shines on the wall. The flashlight stays right where it is, on the floor. Rania moves her teddy bear. Does its shadow move? Yes! The teddy bear moves, so its shadow moves too. Now Rania\'s teddy bear stays put, right where it is. Does its shadow stay still? Yes, it stays still too.', show: { kind: 'pair', full: true, a: { kind: 'shade', show: 'wall.bear.mid.on.left' }, b: { kind: 'shade', show: 'wall.bear.mid.on.right' } } },
+        { say: 'Rania turns the flashlight on, and it shines on the wall. The flashlight stays right where it is, on the floor. Rania moves her teddy bear. Does its shadow move? Yes! The teddy bear moves, so its shadow moves too. Now Rania\'s teddy bear stays put, right where it is. Does its shadow stay still? Yes, it stays still too.', show: { kind: 'pair', full: true, a: { kind: 'shade', show: 'wall.bear.mid.on.left', crop: [51, 24, 157, 126] }, b: { kind: 'shade', show: 'wall.bear.mid.on.right', crop: [51, 24, 157, 126] } } },
         // The told kind: a story heard, with the wall it tells.
         { say: 'Listen. Rania shines the flashlight on her toy bunny. What does Rania see on the wall? The bunny\'s shadow!', show: { kind: 'shade', show: 'onwall.bunny' } },
         { say: 'Now you try, with your grown-up. Shine a flashlight at a wall, never in anyone\'s eyes, and make a shadow with your hand!', show: null },

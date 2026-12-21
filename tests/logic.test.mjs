@@ -2843,7 +2843,13 @@ const om1tWhen3 = (q) => { const m = /^Is ([a-z ]+) now, next or later\?$/.exec(
   if (!now || !t || JSON.stringify(q.choices) !== JSON.stringify(['Now', 'Next', 'Later'])) return null; const o = om1tOff(3, now, t); return o === 0 ? 'Now' : o === 1 ? 'Next' : o >= 2 ? 'Later' : null; };
 const om1tYesNo3 = (q) => { const m = /^Does ([a-z ]+) come (next|later)\?$/.exec(q.prompt || ''); const now = om1tNowOf(q, 3); const t = m && om1tKey(OM1T_SAY, m[1]); if (!now || !t || t === now) return null; const o = om1tOff(3, now, t);
   if (m[2] === 'next') return o === 1 ? 'Yes' : 'No'; return o === 1 ? null : o >= 2 ? 'Yes' : 'No'; };
-const om1tTold3 = (q) => { const st = /^Listen\. Gustavo ([a-z ]+) now, and (next|later) he ([a-z ]+)\.$/.exec(q.story || ''); const m = /^What does Gustavo do (now|next|later)\?$/.exec(q.prompt || '') || (q.prompt === 'What is Gustavo doing now?' ? [q.prompt, 'now'] : null); const ts = om1tTiles(q);
+// Two things told (now, and next or later), or since round one's FA-S4 (pass OM, fix engineer FXA) three (now, next he does one thing,
+// and later another): the answer is the thing told for the question's word, and both tiles are things told.
+const om1tTold3 = (q) => { const m = /^What does Gustavo do (now|next|later)\?$/.exec(q.prompt || '') || (q.prompt === 'What is Gustavo doing now?' ? [q.prompt, 'now'] : null); const ts = om1tTiles(q);
+  const three = /^Listen\. Gustavo ([a-z ]+) now, next he ([a-z ]+), and later he ([a-z ]+)\.$/.exec(q.story || '');
+  if (three) { if (!m || !ts || q.visual) return null; const [a, b, c] = [three[1], three[2], three[3]].map((x) => om1tKey(OM1T_DOES, x)); if (!a || !b || !c || om1tOff(3, a, b) !== 1 || !(om1tOff(3, a, c) >= 2) || !ts.every((t) => [a, b, c].includes(t))) return null;
+    const want = m[1] === 'now' ? a : m[1] === 'next' ? b : c; return ts.includes(want) ? `day:${want}` : null; }
+  const st = /^Listen\. Gustavo ([a-z ]+) now, and (next|later) he ([a-z ]+)\.$/.exec(q.story || '');
   if (!st || !m || !ts || q.visual) return null; const a = om1tKey(OM1T_DOES, st[1]); const b = om1tKey(OM1T_DOES, st[3]); if (!a || !b || !ts.includes(a) || !ts.includes(b)) return null;
   const o = om1tOff(3, a, b); if (!(st[2] === 'next' ? o === 1 : o >= 2)) return null; return m[1] === 'now' ? `day:${a}` : m[1] === st[2] ? `day:${b}` : null; };
 const om1tPart4 = (q) => { const m = /^(?:Which one does Valeria do|In Valeria's day, which one comes) in the (morning|afternoon)\?$/.exec(q.prompt || ''); const ts = om1tTiles(q); if (!m || !ts || q.visual || q.story) return null;
@@ -27076,7 +27082,9 @@ const om1tSentence = (s0, ctx) => { const s = om1tNorm(s0).replace(/[!.]+$/, '')
   all(/(@\w+|\bit),? (?:which )?comes (?:next, )?right after (?:w )?@(\w+)/g, (m) => claim(off(m[2], T(m[1])) === 1));
   all(/right after @(\w+),? w @(\w+)/g, (m) => claim(off(m[1], m[2]) === 1));
   all(/@(\w+)(?: now)?, and next w @(\w+)/g, (m) => claim(off(m[1], m[2]) === 1));
-  all(/@(\w+)(?: now)?, and later w @(\w+)/g, (m) => claim(off(m[1], m[2]) >= 2));
+  all(/(?<!next w )@(\w+)(?: now)?, and later w @(\w+)/g, (m) => claim(off(m[1], m[2]) >= 2));
+  // Three things told (round one's FA-S4): x now, next w y, and later w z.
+  all(/@(\w+) now, next w @(\w+), and later w @(\w+)/g, (m) => { claim(off(m[1], m[2]) === 1); claim(off(m[1], m[3]) >= 2); });
   all(/(@\w+|\bit) (?:comes|is) next\b(?!, right after)/g, (m) => fromNow(() => off(ctx.now, T(m[1])) === 1));
   all(/(@\w+|\bit) (?:comes|is) later, not next\b|(@\w+|\bit) (?:comes|is) not next\b/g, (m) => fromNow(() => off(ctx.now, T(m[1] || m[2])) !== 1));
   all(/(@\w+|\bit) comes later, not right after @(\w+)/g, (m) => claim(off(m[2], T(m[1])) >= 2));
@@ -27400,7 +27408,9 @@ const om1tLesson = async (cfg) => {
     if (/-(?:next|later)$/.test(g)) return pickBy(q, (c) => off(om1tTile(c)) >= 1);
     if (g === 'p3-day-when') { const t = om1tKey(OM1T_SAY, /^Is ([a-z ]+) now/.exec(q.prompt)[1]); return off(t) === 0 ? (q.answer === 'Now' ? 1 : 0) : (q.answer === 'Now' ? 0 : 0.5); }
     if (g === 'p3-day-yesno') { const t = om1tKey(OM1T_SAY, /^Does ([a-z ]+) come/.exec(q.prompt)[1]); return ((off(t) >= 1 ? 'Yes' : 'No') === q.answer) ? 1 : 0; }
-    if (g === 'p3-day-told') return 1; return 0.5; };
+    // A told question: the child knows which of two told things is now, but of the next thing and the later one (three things told, round
+    // one's FA-S4) it guesses.
+    if (g === 'p3-day-told') { const ts = om1tTiles(q) || []; return ts.length === 2 && ts.every((t) => off(t) >= 1) ? 0.5 : 1; } return 0.5; };
   // The parts child (pre-K 4): knows each thing's part of the day (the morning, lunch in the middle, the afternoon, supper in the evening,
   // bedtime at night) and that the parts go in that order, but not the order inside a part, nor what the sun shows.
   const RANK = { morning: 0, midday: 1, afternoon: 2, evening: 3, night: 4 }; const rk = (t) => RANK[OM1T_PART[t]];
@@ -27432,6 +27442,9 @@ const om1tLineQ = (age) => (g, s, ans, drawn, ctx, before) => { const D = OM1T_D
   if (g === 'p3-day-when') { const w = /(?:^|\bit is |^)(now|next|later)\b/i.exec(ans); return ctx.now && w ? { ...nowQ(ctx.now), prompt: s, choices: ['Now', 'Next', 'Later'], want: w[1].replace(/^./, (x) => x.toUpperCase()) } : null; }
   if (g === 'p3-day-yesno') return ctx.now && yn ? { ...nowQ(ctx.now), prompt: s, choices: ['Yes', 'No'], want: yn.replace(/^./, (x) => x.toUpperCase()) } : null;
   if (g === 'p3-day-told') { const st = /Listen\. [^.!?]*\./.exec(before); if (!st || !first) return null; const k = /, and (?:next|later) w @(\w+)/.exec(om1tNorm(st[0])); const n0 = /^listen\. w @(\w+)/.exec(om1tNorm(st[0]));
+    // Three things told: a now question's tiles are now and next, a next or later question's the next thing and the later one, as the bank's.
+    const three = /^listen\. w @(\w+) now, next w @(\w+), and later w @(\w+)/.exec(om1tNorm(st[0]));
+    if (three) return { story: st[0], prompt: s, choices: /now\?$/.test(s) ? [`day:${three[1]}`, `day:${three[2]}`] : [`day:${three[2]}`, `day:${three[3]}`], visual: null, want: `day:${first}` };
     return k && n0 ? { story: st[0], prompt: s, choices: [`day:${n0[1]}`, `day:${k[1]}`], visual: null, want: `day:${first}` } : null; }
   if (g === 'p4-day-part') return first ? { story: null, prompt: s.replace(/^And which/, 'Which').replace(/^And in/, 'In'), choices: drawn.map((t) => `day:${t}`), visual: null, want: `day:${first}` } : null;
   if (g === 'p4-day-sky') { const m = /^the one with (the sun [a-z ,]+?)[!.]?$/i.exec(ans); const hit = m && drawn.filter((t) => OM1T_SKY[t] && OM1T_SUN_SAID[OM1T_SKY[t]] === m[1].toLowerCase()); return hit && hit.length === 1 ? { story: null, prompt: s, choices: drawn.map((t) => `day:${t}`), visual: null, want: `day:${hit[0]}` } : null; }
@@ -27445,19 +27458,21 @@ const om1tLineQ = (age) => (g, s, ans, drawn, ctx, before) => { const D = OM1T_D
     quotes: ['V.C.4 (recognizes the passage of time within a day using language including now, next, or later with support.)'],
     ways: { 'p3-day-next': [{ name: 'next', ask: /^What comes next\?$/ }], 'p3-day-later': [{ name: 'later', ask: /^Which comes later\?$/ }], 'p3-day-when': [{ name: 'when', ask: /^Is [a-z ]+ now, next or later\?$/ }],
       'p3-day-yesno': [{ name: 'next', ask: /^Does [a-z ]+ come next\?$/ }, { name: 'later', ask: /^Does [a-z ]+ come later\?$/ }],
-      'p3-day-told': [{ name: 'now', ask: /^What does Gustavo do now\?$/ }, { name: 'now2', ask: /^What is Gustavo doing now\?$/ }, { name: 'next', ask: /^What does Gustavo do next\?$/ }, { name: 'later', ask: /^What does Gustavo do later\?$/ }] },
+      'p3-day-told': [{ name: 'now', ask: /^What does Gustavo do now\?$/ }, { name: 'next', ask: /^What does Gustavo do next\?$/ }, { name: 'later', ask: /^What does Gustavo do later\?$/ }] },
     lineQuestion: om1tLineQ(3),
     // Where the picture of now tells the answer to a child who knows the day, which is the lesson: what comes right after now, and what
     // comes some time from now, are each one thing for each now.
     pictureIsLesson: { 'p3-day-next': 'the thing right after now is one thing for each now, so a child who knows the day reads it from the picture of now', 'p3-day-later': 'the later tile is the one after now, which the picture of now tells a child who knows the day' },
     askedIsLesson: { 'p3-day-next': 'now told, the thing right after it is the answer, which is the lesson', 'p3-day-later': 'now told, the thing some time from now is the answer, which is the lesson', 'p3-day-when': 'now and the thing asked told, now, next or later is the answer, which is the lesson',
       'p3-day-yesno': 'now and the thing asked told, whether it comes next or later is the answer, which is the lesson', 'p3-day-told': 'the story tells what is now and what is next or later, and listening to it is the lesson' },
-    tilesIsLesson: { 'p3-day-later': 'the later tile is always the one later in the day, since the other is done already: a child who knows the order of the day knows which is later' },
-    oneIsLesson: { 'p3-day-later': { tile: 'day:bed', lim: 0.73, why: 'bedtime is later from every now a question tells, as lines 4 and 5 say (last of all, a long time from now); the answer is chosen first, so bedtime is a third of the answers' } },
+    tilesIsLesson: { 'p3-day-later': 'the later tile is always the one later in the day, since the other is the thing right after now (88 percent of the questions) or one done already: a child who knows the order of the day knows which is later' },
+    oneIsLesson: { 'p3-day-later': { tile: 'day:bed', lim: 0.73, why: 'bedtime is later from every now a question tells, as lines 4 and 5 say (last of all, a long time from now); the answer is chosen first, each of the four things from playing with blocks on as often as another, so bedtime is a quarter of the answers' } },
     roundEcho: 0.02, doseEcho: 0.05, nowShared: 1,
-    children: { first: 0.17, left: 0.17, yes: 0.18, afterNow: 0.66 },
+    // The after-now child read 62.3 percent until round one's FA-S4 (pass OM, fix engineer FXA) told three things a third of the time in
+    // the told kind; 55.8 since, under a bound about three points over it.
+    children: { first: 0.17, left: 0.17, yes: 0.18, afterNow: 0.59 },
     namedPlant: /wakes up in the morning|here are waking up/,
-    wayPlant: (ls) => ['p3-day-told now', ls.map((l) => ({ ...l, say: l.say.replace('What does Gustavo do now? He eats his lunch, sitting at the table at school! ', '') }))],
+    wayPlant: (ls) => ['p3-day-told now', ls.map((l) => ({ ...l, say: l.say.replace('What does Gustavo do now? He eats his lunch, sitting at the table at school! ', '').replace('What does Gustavo do now? He eats his breakfast, with a spoon and a bowl! ', '') }))],
     linePlants: (ls) => ({ claim: swap(ls, /^Next means it comes right after now/, (l) => ({ ...l, say: l.say.replace('Right after breakfast, Gustavo plays with blocks', 'Right after breakfast, Gustavo eats lunch') })),
       model: swap(ls, /^Now Gustavo eats lunch\. What comes next\?/, (l) => ({ ...l, say: l.say.replace('The park, which comes next', 'Bedtime, which comes next') })), when: swap(ls, /Is bedtime now, next or later\? Later!/, (l) => ({ ...l, say: l.say.replace('Later!', 'Next!') })),
       yesno: swap(ls, /Does breakfast come next\? Yes!/, (l) => ({ ...l, say: l.say.replace('Does breakfast come next? Yes!', 'Does breakfast come next? No!') })), here: swap(ls, /here are breakfast and bedtime/, (l) => ({ ...l, show: { kind: 'day', show: ['breakfast', 'lunch'] } })),

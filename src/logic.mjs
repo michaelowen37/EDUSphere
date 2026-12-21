@@ -6679,9 +6679,9 @@ function PREK3_MODULES() { return [
         { say: 'Gustavo eats his lunch now, at the table with his friends. Is bedtime now, next or later? Later! And is lunch now, next or later? It is now, since Gustavo is eating his lunch right now.', show: { kind: 'day', show: ['lunch', 'bed'] } },
         // The yes or no kind, next both ways.
         { say: 'Gustavo wakes up now, as the sun comes up over the hill. Does breakfast come next? Yes! Does the park come next? No, the park comes later, after breakfast, blocks and lunch.', show: { kind: 'day', show: ['breakfast', 'park'] } },
-        // The told kind, now and next, and then now and later with the yes or no kind's later.
-        { say: 'Listen. Gustavo eats lunch now, and next he plays at the park. What does Gustavo do now? He eats his lunch, sitting at the table at school! What does Gustavo do next? He plays at the park.', show: { kind: 'day', show: ['lunch', 'park'] } },
-        { say: 'Listen. Gustavo eats breakfast now, and later he goes to bed. What is Gustavo doing now? He is eating his breakfast, with a spoon and a bowl! What does Gustavo do later? He goes to bed, a long time from now. Does bedtime come later? Yes, it comes some time from now.', show: { kind: 'day', show: ['breakfast', 'bed'] } },
+        // The told kind: now, next and later told and each asked (round one's FA-S4), then now and later with the yes or no kind's later.
+        { say: 'Listen. Gustavo eats lunch now, next he plays at the park, and later he goes to bed. What does Gustavo do now? He eats his lunch, sitting at the table at school! What does Gustavo do next? He plays at the park, which comes right after lunch! What does Gustavo do later? He goes to bed, some time from now, when the moon is out.', show: { kind: 'day', show: ['lunch', 'park', 'bed'] } },
+        { say: 'Listen. Gustavo eats breakfast now, and later he goes to bed. What does Gustavo do now? He eats his breakfast, with a spoon and a bowl! What does Gustavo do later? He goes to bed, a long time from now. Does bedtime come later? Yes, it comes some time from now.', show: { kind: 'day', show: ['breakfast', 'bed'] } },
         { say: 'Now you try. Tell your grown-up what you are doing now, and what you will do next. Every family\'s day is a little different, and that is okay.', show: null },
         { say: 'Now is what we do right now, like breakfast. Next comes right after, like playing with blocks. And later is after that, some time from now, like bedtime at night.', show: { kind: 'day', show: ['breakfast', 'blocks', 'bed'] } },
       ],
@@ -43054,18 +43054,25 @@ function om1Later(rng, age) { const { day, who } = OM1_KID[age]; const ans = pic
   return { type: 'choice', story: `Now ${who} ${om1Does(now)}.`, prompt: 'Which comes later?', choices: shuffle(rng, [`day:${ans}`, `day:${other}`]), answer: `day:${ans}`, aboutWords: om1KindKey('later', now, ans),
     explain: `${om1Cap(om1Name(ans))}. It comes later, some time from now.`, visual: { kind: 'day', show: [now] }, explainVisual: null,
     whyNot: { [`day:${other}`]: { name: om1Cap(om1Name(other)), why: done ? 'is done already. It came earlier, not later.' : `comes next, right after ${om1Name(now)}, not some time from now.` } }, alsoRight: [] }; }
-// Is bedtime now, next or later? (pre-K 3) Now is told and drawn, and the words are offered in the order of a day. Now is breakfast,
-// playing with blocks or lunch, the three that have a thing now, a thing next and a thing later, and for each the answer is now, next or
-// later a third of the time, so the picture of now alone tells nothing (the blind read's picture-alone child, 53.7 percent of three when
-// the thing asked was chosen first). The thing asked is now itself, the thing right after it, or one two or more after it. Each reason
-// says what its word would mean, never which word is right.
+// Is bedtime now, next or later? (pre-K 3) Now is told and drawn, and the words are offered in the order of a day. Now and the word are
+// chosen together, as one of the fourteen pairs the day allows, each as often as another (OM1_WHEN3_CELLS): now from waking up to the
+// park, and the word now, next or later, but later never from the park, which has only bedtime after it. The thing asked is now itself,
+// the thing right after it, or one two or more after it. So breakfast is Now or Next, bedtime Next or Later, the park any of the three,
+// and the thing asked alone does not tell the word (round one's FA-S4, pass OM, fix engineer FXA, measured over 20,000 seeds: a child
+// who hears only the thing asked is right 51.2 percent of the time against 33.3 by chance; until then now was only breakfast, playing
+// with blocks or lunch, "Is bedtime now, next or later?" was Later every time and "Is breakfast now, next or later?" Now every time, and
+// that child was right 64.9 percent). The picture of now alone is right 35.7 percent (two words only, at the park), and the answers are
+// Now and Next 35.7 percent each and Later 28.6. Each reason says what its word would mean, never which word is right.
+const OM1_WHEN3_CELLS = [0, 1, 2, 3, 4].flatMap((i) => ['now', 'next', 'later'].filter((w) => w !== 'later' || i < 4).map((w) => [i, w, i === 4 ? 0.5 : 1]));
 // When the thing asked is now, Later's reason says what Gustavo does now, as Now's reason does the other way (pass OM, fix engineer FC,
-// the cold pre-read's A-M3): "not right after" set Later against Next, the other wrong word, and sent the child there.
-function om1When3(rng) { const day = OM1_DAY3; const i = 1 + Math.floor(rng() * 3); const want = pick(rng, ['now', 'next', 'later']);
+// the cold pre-read's A-M3): "not right after" set Later against Next, the other wrong word, and sent the child there. When the thing
+// asked is next, Later's reason says that it comes right after now (round one's FA-C1, fix engineer FXA): "not right after breakfast",
+// said just after the child was told what Gustavo does after breakfast, could be heard as saying the thing is not right after breakfast.
+function om1When3(rng) { const day = OM1_DAY3; let x = rng() * OM1_WHEN3_CELLS.reduce((a, c) => a + c[2], 0); let k = 0; for (; k < OM1_WHEN3_CELLS.length - 1; k += 1) { x -= OM1_WHEN3_CELLS[k][2]; if (x < 0) break; } const [i, want] = OM1_WHEN3_CELLS[k];
   const t = want === 'now' ? day[i] : want === 'next' ? day[i + 1] : pick(rng, day.slice(i + 2)); const now = day[i]; const nx = day[i + 1]; const T = om1Name(t);
   const answer = om1Cap(want);
   const explain = want === 'now' ? `Now. Gustavo ${om1Does(now)} now.` : want === 'next' ? `Next. ${om1Cap(T)} comes right after ${om1Name(now)}.` : `Later. ${om1Cap(T)} comes some time from now.`;
-  const why = { Now: `would mean ${T} is happening now, but now Gustavo ${om1Does(now)}.`, Next: `would mean right after ${om1Name(now)}, and that is ${om1Name(nx)}.`, Later: want === 'now' ? `would mean some time from now, but now Gustavo ${om1Does(now)}.` : `would mean some time from now, not right after ${om1Name(now)}.` };
+  const why = { Now: `would mean ${T} is happening now, but now Gustavo ${om1Does(now)}.`, Next: `would mean right after ${om1Name(now)}, and that is ${om1Name(nx)}.`, Later: want === 'now' ? `would mean some time from now, but now Gustavo ${om1Does(now)}.` : `would mean some time from now, but ${T} comes right after ${om1Name(now)}.` };
   return { type: 'choice', story: `Now Gustavo ${om1Does(now)}.`, prompt: `Is ${T} now, next or later?`, choices: ['Now', 'Next', 'Later'], answer, aboutWords: om1KindKey('when', now),
     explain, visual: { kind: 'day', show: [now] }, explainVisual: null,
     whyNot: Object.fromEntries(['Now', 'Next', 'Later'].filter((w) => w !== answer).map((w) => [w, { name: w, why: why[w] }])), alsoRight: [] }; }
@@ -43104,15 +43111,27 @@ function om1YesNo3(rng) { const day = OM1_DAY3; const ks = OM1_YESNO3_ROWS.map((
     visual: { kind: 'day', show: [now] }, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] }; }
 // Gustavo eats lunch now, and next he plays at the park. What does Gustavo do next? (pre-K 3) Two things told, now and next or now and
 // later, and the child picks the one the question's word names; the tiles are the two told, either one first, now asked half the time.
-// Nothing is drawn above, since the words tell it.
-function om1Told3(rng) { const day = OM1_DAY3; const rel = pick(rng, ['next', 'later']); const i = Math.floor(rng() * (day.length - (rel === 'next' ? 1 : 2)));
+// Or, a third of the time, three things told, now, next and later, and the question asks next or later, half the time each, its tiles
+// the next thing and the later thing (round one's FA-S4, pass OM, fix engineer FXA): with two things told, a child who knew only which
+// thing was now, or only the order of the day, was right every time, and no told question asked next from later, the lesson's own key
+// idea. Line 12 tells three things and asks all three words. Nothing is drawn above, since the words tell it.
+function om1Told3(rng) { const day = OM1_DAY3; const rel = pick(rng, ['next', 'later', 'three']);
+  if (rel === 'three') { const j = Math.floor(rng() * (day.length - 2)); const now = day[j]; const nx = day[j + 1]; const lt = pick(rng, day.slice(j + 2)); const askNext = rng() < 0.5;
+    const ans = askNext ? nx : lt; const other = askNext ? lt : nx;
+    return { type: 'choice', story: `Listen. Gustavo ${om1Does(now)} now, next he ${om1Does(nx)}, and later he ${om1Does(lt)}.`, prompt: `What does Gustavo do ${askNext ? 'next' : 'later'}?`,
+      choices: shuffle(rng, [`day:${nx}`, `day:${lt}`]), answer: `day:${ans}`, aboutWords: om1KindKey('told', now, nx, lt),
+      explain: askNext ? `${om1Cap(om1Name(nx))}. It comes next, right after ${om1Name(now)}.` : `${om1Cap(om1Name(lt))}. It comes later, some time from now.`, visual: null, explainVisual: null,
+      whyNot: { [`day:${other}`]: { name: om1Cap(om1Name(other)), why: askNext ? `comes later, not right after ${om1Name(now)}.` : `comes next, right after ${om1Name(now)}, not some time from now.` } }, alsoRight: [] }; }
+  const i = Math.floor(rng() * (day.length - (rel === 'next' ? 1 : 2)));
   const now = day[i]; const then = rel === 'next' ? day[i + 1] : pick(rng, day.slice(i + 2)); const askNow = rng() < 0.5; const ans = askNow ? now : then; const other = askNow ? then : now;
   const told = rel === 'next' ? 'It comes next, right after ' + om1Name(now) + '.' : 'It comes later, some time from now.';
   const explain = askNow ? `${om1Cap(om1Name(now))}. Gustavo ${om1Does(now)} now.` : `${om1Cap(om1Name(then))}. ${told}`;
-  // Now is asked in two ways, so the four ways of asking come about as often as one another and a round that avoids the last two rounds'
-  // ways still asks now half the time (with one way, the later rounds asked now a third of the time, and a child who tapped the thing
-  // later in the day was right 65.4 percent).
-  const askedNow = askNow ? pick(rng, ['What does Gustavo do now?', 'What is Gustavo doing now?']) : null;
+  // Now is asked in one way (round one's FA-S4, fix engineer FXA). Until then, with two things always told and now asked half the time,
+  // now was asked in two ways (What does Gustavo do now? and What is Gustavo doing now?) so that the four ways came about as often as one
+  // another; with three things told a third of the time, asking next or later, now is asked a third of the time, next a third and later
+  // a third, so one way each keeps them even, and a round that avoids the last two rounds' ways leans to none (with the two ways kept, a
+  // child who read only the two tiles was right 59.1 percent of the time in later rounds, over the bound of 56).
+  const askedNow = askNow ? 'What does Gustavo do now?' : null;
   return { type: 'choice', story: `Listen. Gustavo ${om1Does(now)} now, and ${rel} he ${om1Does(then)}.`, prompt: askNow ? askedNow : `What does Gustavo do ${rel}?`,
     choices: shuffle(rng, [`day:${now}`, `day:${then}`]), answer: `day:${ans}`, aboutWords: om1KindKey('told', now, then), explain, visual: null, explainVisual: null,
     whyNot: { [`day:${other}`]: { name: om1Cap(om1Name(other)), why: askNow ? `comes ${rel}, not now.` : `is now, not ${rel}.` } }, alsoRight: [] }; }
@@ -43151,10 +43170,12 @@ const om1Wraps = (...ts) => ts.some((t) => OM1_NIGHT.includes(t)) && ts.some((t)
 // three the three are all of the morning (breakfast drawn, waking up and playing with blocks the tiles), so a child who knows only each
 // thing's part of the day, and not the order inside the morning, must guess (the rules test's parts child passed 79.6 percent of rounds
 // when the pivot was any thing of the day).
-function om1Before4(rng) { const day = OM1_DAY4; let inPart; let i; let pivot; let rel; let op; let ans; let other;
+function om1Before4(rng) { const day = OM1_DAY4; const inPart = rng() < 1 / 3; let i; let pivot; let rel; let op; let ans; let other;
   // Drawn again until the three things (the one drawn and the two tiles) never set the end of a day beside the start of the next
-  // (om1Wraps): a child knows supper and bedtime come before tomorrow's waking up and breakfast.
-  for (let k = 0; k < 100; k += 1) { inPart = rng() < 1 / 3; i = inPart ? 1 : 1 + Math.floor(rng() * (day.length - 2)); pivot = day[i]; rel = pick(rng, ['before', 'after']); op = rel === 'before' ? 'after' : 'before';
+  // (om1Wraps): a child knows supper and bedtime come before tomorrow's waking up and breakfast. Whether the three are all of the morning
+  // is drawn once, before the loop (round one's FA-S6, pass OM, fix engineer FXA): drawn inside it, the draws that wrap were thrown back
+  // and the morning's kind, which never wraps, grew to 46.4 percent of the questions where one in three was meant.
+  for (let k = 0; k < 100; k += 1) { i = inPart ? 1 : 1 + Math.floor(rng() * (day.length - 2)); pivot = day[i]; rel = pick(rng, ['before', 'after']); op = rel === 'before' ? 'after' : 'before';
     const side = (r) => (r === 'before' ? day.slice(0, i) : day.slice(i + 1)).filter((t) => !inPart || OM1_MOMENTS[t].part === 'morning');
     ans = pick(rng, side(rel)); other = pick(rng, side(op)); if (!om1Wraps(pivot, ans, other)) break; }
   const P = om1Name(pivot);

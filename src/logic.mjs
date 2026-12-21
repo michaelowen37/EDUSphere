@@ -11260,7 +11260,7 @@ function PREK_MODULES() { return [
         { say: 'This is the sun. The sun is a star, the star closest to us, and it makes its own light. It looks so big and bright because it is so close.', show: { kind: 'sky', show: 'sun' } },
         { say: 'The sun gives us daylight, and it keeps us warm. Never look right at the sun, not even with sunglasses on, because it can hurt your eyes.', show: { kind: 'sky', show: 'sun' } },
         { say: 'These are other stars. They are far, far away, so they look like tiny dots of light.', show: { kind: 'sky', show: 'stars' } },
-        { say: 'In the day, the sun\'s bright light hides the other stars. At night, when the sky is dark, we see the stars.', show: { kind: 'pair', a: { kind: 'sky', show: 'sun' }, b: { kind: 'sky', show: 'night' } } },
+        { say: 'In the day, the sky is bright, and the sun\'s bright light hides the other stars. At night, when the sky is dark, we see the stars.', show: { kind: 'pair', a: { kind: 'sky', show: 'sun' }, b: { kind: 'sky', show: 'night' } } },
         { say: 'This is a cloud. Clouds are made of tiny drops of water. They float high in the sky, and the wind moves them.', show: { kind: 'sky', show: 'cloud' } },
         { say: 'When a cloud\'s tiny drops join and get big and heavy, they fall as rain. Clouds can bring rain!', show: { kind: 'sky', show: 'rain' } },
         { say: 'This is the moon, a big ball of rock. The moon is not a star. It does not make its own light, and it shines with light from the sun.', show: { kind: 'sky', show: 'moon-full' } },
@@ -43498,7 +43498,13 @@ const om3CountWhy = (t, m, n, first, move, k) => (m === first ? (move === 'in' ?
 // each still at most five in all.
 const om3NearIns = (a, k) => [[k, a], [a + 1, k], [a - 1, k], [a, k + 1], [a, k - 1]].filter(([x, y]) => x >= 1 && y >= 1 && x + y <= 5 && !(x === a && y === k));
 // The stories near a story of some going away: one more or one fewer at first, or going away, each with at least one left.
-const om3NearOuts = (a, k) => [[a + 1, k], [a - 1, k], [a, k + 1], [a, k - 1]].filter(([x, y]) => x <= 5 && y >= 1 && y < x && !(x === a && y === k));
+// Never a story whose picture draws, in the place, as many as the other story has at first, with the same number moving (pass OM, the
+// cold sample read's M1): five birds with one flying away is drawn as four on the branch and one flying, so beside "four birds, and one
+// flies away" a child who matches the words to what is drawn would be marked wrong. That happens only when one goes away and the other
+// story has one more or one fewer at first, so those two are left out, and two birds with one flying away, which then has no near
+// story, takes three birds with two flying away (one on the branch either way, but two flying, not one).
+const om3NearOuts = (a, k) => { const near = [[a + 1, k], [a - 1, k], [a, k + 1], [a, k - 1]].filter(([x, y]) => x <= 5 && y >= 1 && y < x && !(x === a && y === k) && x - y !== a && a - k !== x);
+  return near.length ? near : [[a + 1, k + 1]]; };
 
 // How many ducks are there now? How many ducks are there in all? (Adding to) Two ducks swim in the pond, and one more duck comes, told and
 // drawn; the numbers offered are two to five (om3Numbers).

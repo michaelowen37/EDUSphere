@@ -29357,7 +29357,7 @@ const om5tLesson = async (cfg) => {
 // just asked, worked out again by the OM6T readings over the line's own pictures, with what it adds about the one it names (OM6T_ADDS);
 // or a reason, judged clause by clause. A sentence none of these reads is flagged as unread, so a new sentence must be read before it passes.
 // The rules the lessons teach, said word for word: each true (a trailing ! read as a period).
-const OM6T_TRUE = new Set(['In the day, the sun shines, and the sky is bright.', 'We often see clouds too.', 'The sun gives us light, and it keeps us warm.', 'Clouds float high in the sky.',
+const OM6T_TRUE = new Set(['In the day, the sun shines, and the sky is bright.', 'In the day, the sky is bright, and the sun\'s bright light hides the other stars.', 'We often see clouds too.', 'The sun gives us light, and it keeps us warm.', 'Clouds float high in the sky.',
   'At night, the sky is dark.', 'We see the stars, and we often see the moon.', 'Sometimes the moon looks round, and sometimes it looks like a thin curve.', 'Sometimes, if we look up in the day, we see the moon in the bright sky too.',
   'The sun is a star too, the star closest to us.', 'In the day, we see the sun and often clouds.', 'At night, we see the stars and often the moon.', 'At night, the sky is dark, and we see the stars and the moon.',
   'Up in the sky, we can see the sun, the moon, the clouds and the stars.', 'The sun shines in the day.', 'We often see the moon at night.', 'Stars look like tiny dots of light, because they are far, far away.',
@@ -29830,6 +29830,33 @@ const om6tKid = { sun: (q) => (q.choices.includes('Yes') ? (/\bsun\b/.test(q.pro
   const caught = plants.waking && plants.waking.includes('waking') && plants.takeAway && ['before', 'flew'].every((w) => plants.takeAway.includes(w)) && plants.addTo && ['before', 'were'].every((w) => plants.addTo.includes(w));
   ok(`every word pass OM's eleven lessons' banks deal (story, prompt, explanation and reasons, seeds 1 to 600 of each bank) is said on a spoken line of its own lesson first, but the words each lesson names as read in place (pass OM, fix engineer FX2, round two's FA-S1 and FA-S2; ${n} words dealt; the three real past mistakes put back, Now, next and later's line 1 without waking up, and Taking away's and Adding to's line 4 without their at-first sentence, each caught)`,
     found.length === 0 && !!caught, JSON.stringify({ found: found.slice(0, 8), plants }));
+})(); }
+// Taking away never words a question so it fits the wrong picture, or a wrong story so it fits the picture (pass OM, the cold sample read's
+// M1, on Fable). In plain terms: a story of some going away is drawn as the ones left in their place and the ones going away, so five birds
+// with one flying away is drawn as four birds on the branch and one flying. Beside "Which picture shows four birds, and one flies away?" that
+// picture is what the words say, and a child who matches the words to what is drawn was marked wrong; so was one who picked "Three birds sit
+// on the branch, and one bird flies away." for a picture of four birds with one flying. This reads both banks over seeds 1 to 3,000 for a
+// wrong tile or a wrong story whose drawn count in the place and number going away are the words of the question or the picture, with
+// the cold read's two examples planted (seed 20's of each bank, as it was), each caught.
+{ await (async () => {
+  const W = ['zero', 'one', 'two', 'three', 'four', 'five'];
+  const drawn = (tok) => { const m = /(\d)\.out(\d)/.exec(tok || ''); return m ? [+m[1] - +m[2], +m[2]] : null; };
+  const whichTrap = (q) => { if (/come/.test(q.prompt)) return false; const m = /shows (\w+) \w+, and (\w+) /.exec(q.prompt); if (!m) return false;
+    return q.choices.filter((c) => c !== q.answer).some((c) => { const d = drawn(c); return !!d && W[d[0]] === m[1] && W[d[1]] === m[2]; }); };
+  const storyTrap = (q) => { const d = drawn(q.visual && q.visual.show); if (!d) return false;
+    return q.choices.filter((c) => c !== q.answer).some((c) => { const m = /^(\w+) \w+ [^,]*, and (\w+) \w+ (?:fl(?:y|ies)|go(?:es)?) away/i.exec(c);
+      return !!m && W.indexOf(m[1].toLowerCase()) === d[0] && W.indexOf(m[2].toLowerCase()) === d[1]; }); };
+  let n = 0; const found = [];
+  for (let s = 1; s <= 3000; s++) {
+    const a = L.generateQuestion('p4-take-which', s); n++; if (whichTrap(a)) found.push(`p4-take-which ${s}`);
+    const b = L.generateQuestion('p4-take-story', s); n++; if (storyTrap(b)) found.push(`p4-take-story ${s}`);
+  }
+  const plantWhich = { prompt: 'Which picture shows four birds, and one flies away?', choices: ['sum:bird4.out1', 'sum:bird5.out1'], answer: 'sum:bird4.out1' };
+  const plantStory = { visual: { kind: 'sum', show: 'bird4.out1' }, answer: 'Four birds sit on the branch, and one bird flies away.',
+    choices: ['Four birds sit on the branch, and one bird flies away.', 'Three birds sit on the branch, and one bird flies away.', 'Four birds sit on the branch, and one more bird comes.'] };
+  const near = { visual: { kind: 'sum', show: 'bird4.out1' }, answer: plantStory.answer, choices: [plantStory.answer, 'Four birds sit on the branch, and two birds fly away.'] };
+  ok(`Taking away's Which picture and Which story never set beside the told story a picture drawing its words, or beside the picture a story telling what is drawn (pass OM, the cold sample read's M1; ${n} questions read, seeds 1 to 3,000 of both banks; the cold read's two examples planted, caught, and a near story with another number going away, passed)`,
+    found.length === 0 && whichTrap(plantWhich) && storyTrap(plantStory) && !storyTrap(near), JSON.stringify({ found: found.slice(0, 6), plants: [whichTrap(plantWhich), storyTrap(plantStory), storyTrap(near)] }));
 })(); }
 // Every kind held (pass OL, Mikey's answer to Q157, "Q157 - B", tried on Which holds more? first). In plain terms: a round of a lesson
 // marked kindsHeld passes only when every kind it asked was answered right at least once, and a kind missed in the first four places is

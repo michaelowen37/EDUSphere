@@ -4722,7 +4722,9 @@ const PREK_DERIVE = {
       // Since pass OD a button of words keeps room for the cue (data-cue-room and its right padding), as a block of words does: the cue
       // before a pick lay on What should we change?'s last word in Make it better at 320 by 568 (cue-words reads it in the page).
       choiceRoom: ["data-cue-room={wordsRoom ? '' : undefined} ", ''],
-      choicePad: ["${wordsRoom ? 'calc(10px + var(--cue-room, 0px))' : '10px'}", '10px'],
+      // Since pass OM's fix round (round one's OPA-SS1, fix engineer FXA) the four make tiles (sumFour) take three pixels a side, so the
+      // pin reads the branch beside the cue's room; its old text is still the cue's room taken out.
+      choicePad: ["${wordsRoom ? 'calc(10px + var(--cue-room, 0px))' : sumFour ? '3px' : '10px'}", "${sumFour ? '3px' : '10px'}"],
       cueKey: ['watch={`${questionKey}-${q.genId}-pick`} />}', 'watch={`${qIndex}-${q.genId}-pick`} />}'],
       lessonFont: ['}, [lineKey, style && style.fontSize, style && style.lineHeight]);', '}, [lineKey]);'],
       keys: ["(window.__eduSoundKeys = window.__eduSoundKeys || []).push(`${sound}${slow ? '-slow' : ''}${once ? '-once' : ''}`);", ''],

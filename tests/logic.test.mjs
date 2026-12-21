@@ -28550,10 +28550,10 @@ const om3tLesson = async (cfg) => {
     pictureIsLesson: { 'p4-take-left': 'the ones still in their place, drawn, counted, is the lesson', 'p4-take-story': 'the story a picture draws, its arrow read, is the lesson' },
     askedIsLesson: { 'p4-take-left': 'the story told is the problem, its count worked out from its numbers, which is the lesson', 'p4-take-which': 'the story asked for is the picture to find, its arrow the way they go, which is the lesson',
       'p4-take-yesno': 'the story told and the count asked, worked out from its numbers, is the lesson', 'p4-take-make': 'the story heard is the problem, the picture of the ones left the answer, which is the lesson' }, tilesIsLesson: {},
-    // Each bound about three points over its reading (pass OM): a triple dose's first ten tell one story of a kind twice in 17 percent,
+    // Each bound about three points over its reading (pass OM): a triple dose's first ten tell one story of a kind twice in 13.4 percent since the cold sample read's fix (14.8 on 9f6992c; 17 on engineer E3's copy),
     // since Which picture and Which story are keyed by every story they show and so use up a dose's ten stories of some going away
-    // sooner; its blind habits lean at most 10.6 points over chance (Taking away's left, once five take away one is told); the children
-    // 6.1, 5.7, 4.7 and 6.2.
+    // sooner; its blind habits lean at most 6.6 points over chance since that fix (10.6 before it; Taking away's left, once five take away one is
+    // told); the children 5.6, 5.7, 4.8 and 5.9 (6.1, 5.7, 4.7 and 6.2 before it).
     roundEcho: 0.02, doseEcho: 0.2, doseLean: 0.14, children: { first: 0.09, yes: 0.09, blind: 0.08, fewest: 0.09 },
     namedPlant: /\bducks?\b/,
     paragraphPlant: 'Four birds sit on the branch, and then one bird flies away. Now two birds are left.',

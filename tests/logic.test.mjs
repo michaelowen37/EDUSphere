@@ -29710,6 +29710,37 @@ const om6tKid = { sun: (q) => (q.choices.includes('Yes') ? (/\bsun\b/.test(q.pro
     bounds: { first: 0.11, yes: 0.11, sun: 0.11, round: 0.12 } });
   ok(`Sun, moon, clouds and stars holds its rules (pass OM, engineer E6): ${r.BANKS.length} banks, ${r.all.length} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice / the question alone, of the bound; the tiles alone, planted ${r.info.tilesPlant}) ${r.info.habits.join(', ')}; a yes or no's words most told ${r.info.words.join(', ')}; every answer derived again and ${r.info.nears} near misses give none; every way asked modeled on a lesson line; every tile said as this test says it and every drawing measured; no food, nothing small, no road, no fire, never right at the sun, a grown-up in the turn; Idris, P261 and D380; VI.D.2 in part (Mikey, December 19, 2026) and P-SCI 1 in part; its place; a triple dose's echo ${r.info.echo} percent; ${r.info.truths} claims judged true, ${r.info.truthPlants.length} false ones planted and caught; ${r.info.children}`, r.ok, r.detail);
 })(); }
+// Every word pass OM's banks deal is said on a spoken line of its own lesson first (pass OM, fix engineer FX2, round two's FA-S1 and
+// FA-S2). In plain terms: for a pre-reader the spoken script is the lesson (CLAUDE-PART-2, Spoken lessons), so every word a question's
+// story, prompt, explanation or wrong-tap reason says must be a word one of its lesson's lines says, read word by word with a plural or
+// a verb's s taken off (bird and birds, sit and sits are one). The check was made because one kind of mistake came twice in one pass:
+// round one found "flew away" on no Taking away line (FA-S7), and round two found "waking up" on no Now, next and later line once its
+// line 8 was rewritten, and "before" and "flew" on no Taking away line in the at-first reason (and the same "were" and "before" in
+// Adding to's twin reason, found by this check). The words a bank says on no line today are each read in place and named below with
+// why: the frame of a reason ("would mean ..., but ..."; "would need ..."; not, so, that, or, be, has, who, they, her, itself), a
+// tense of a word a line says (moved, left, seen, happening), and "too few", a reason's words that wait for a line (round one's
+// E-A2, left for the records). Any other word fails. The plants are the real past mistakes, each put back on its line: Now, next and
+// later's line 1 without "waking up", Taking away's line 4 without its at-first sentence, and Adding to's line 4 without its own.
+{ await (async () => {
+  const KNOWN = { 'now-next-later': 'but happening would', 'morning-and-afternoon': 'so would', 'our-class-graph': 'but few mean not too who would',
+    'reading-a-picture-graph': 'add be but few mean need not too would', 'adding-to-5': 'another but few need number too would',
+    'taking-from-5': 'another but few mean need number they too would', 'balls-blocks-cans-cones': 'but her mean would', 'shadow-play': 'itself mean need not would',
+    'where-shadows-fall': 'but left mean moved need would', 'look-up-at-the-sky': 'has mean or seen so would', 'sun-moon-clouds-stars': 'mean seen that would' };
+  const W = (t) => (String(t || '').toLowerCase().match(/[a-z']+/g) || []).map((w) => w.replace(/'s$/, '').replace(/^(.{3,}?)s$/, '$1'));
+  const dealt = (mod) => { const out = new Set(); for (const g of new Set(mod.generators)) for (let s = 1; s <= 600; s++) { const q = L.generateQuestion(g, s);
+    for (const t of [q.story, q.prompt, q.explanation, ...Object.values(q.whyNot || {}).map((w) => (w && w.why) || '')]) for (const w of W(t)) out.add(w); } return out; };
+  const unsaid = (words, lines, id) => { const said = new Set(lines.map((l) => l.say).flatMap(W)); const known = new Set(KNOWN[id].split(' ')); return [...words].filter((w) => !said.has(w) && !known.has(w)); };
+  const words = {}; const found = []; let n = 0;
+  for (const id of Object.keys(KNOWN)) { const mod = L.getModule(id); words[id] = dealt(mod); n += words[id].size; found.push(...unsaid(words[id], mod.lesson.script, id).map((w) => `${id}: ${w}`)); }
+  // The plants, each the real past mistake on its own line (the line found by its opening words, so a plant that finds no line fails).
+  const back = (id, re, from, to) => { const ls = L.getModule(id).lesson.script; const i = ls.findIndex((l) => re.test(l.say)); if (i < 0 || !ls[i].say.includes(from)) return null; return unsaid(words[id], ls.map((l, j) => (j === i ? { ...l, say: l.say.replace(from, to) } : l)), id); };
+  const plants = { waking: back('now-next-later', /^Here is Gustavo's day\./, 'First comes waking up. Gustavo wakes up', 'First, Gustavo wakes up'),
+    takeAway: back('taking-from-5', /^Four take away one leaves three\./, ' Four birds were there at first, before a bird flew away.', ''),
+    addTo: back('adding-to-5', /^Two and one more make three\./, ' Two ducks were there at first, before one more came.', '') };
+  const caught = plants.waking && plants.waking.includes('waking') && plants.takeAway && ['before', 'flew'].every((w) => plants.takeAway.includes(w)) && plants.addTo && ['before', 'were'].every((w) => plants.addTo.includes(w));
+  ok(`every word pass OM's eleven lessons' banks deal (story, prompt, explanation and reasons, seeds 1 to 600 of each bank) is said on a spoken line of its own lesson first, but the words each lesson names as read in place (pass OM, fix engineer FX2, round two's FA-S1 and FA-S2; ${n} words dealt; the three real past mistakes put back, Now, next and later's line 1 without waking up, and Taking away's and Adding to's line 4 without their at-first sentence, each caught)`,
+    found.length === 0 && !!caught, JSON.stringify({ found: found.slice(0, 8), plants }));
+})(); }
 // Every kind held (pass OL, Mikey's answer to Q157, "Q157 - B", tried on Which holds more? first). In plain terms: a round of a lesson
 // marked kindsHeld passes only when every kind it asked was answered right at least once, and a kind missed in the first four places is
 // asked again, a different question of its kind, in the last place. This block plays rounds the way the practice screen does (reaskSlot

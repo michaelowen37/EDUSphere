@@ -6665,7 +6665,7 @@ function PREK3_MODULES() { return [
       // (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of waking up shows.
       pictures: [{ serial: 'P251', alt: 'A small boy with black hair in a little pompadour and light brown skin in sky-blue pajamas, sitting up in his bed and stretching both arms up high, his eyes shut in a sleepy smile, facing into the room, a sunflower-yellow blanket over his legs, morning sunlight coming in through the window beside him, the sun low on the left over a green hill outside, the room holding nothing else', step: 0 }],
       script: [
-        { say: 'Here is Gustavo\'s day. First, Gustavo wakes up in the morning, when the sun comes up.', show: { kind: 'day', show: ['wake'] } },
+        { say: 'Here is Gustavo\'s day. First comes waking up. Gustavo wakes up in the morning, when the sun comes up.', show: { kind: 'day', show: ['wake'] } },
         { say: 'Now Gustavo eats breakfast. Now means what we are doing right now, at this very moment. Gustavo eats breakfast now!', show: { kind: 'day', show: ['breakfast'] } },
         { say: 'Next means it comes right after now. Right after breakfast, Gustavo plays with blocks, so playing with blocks comes next!', show: { kind: 'day', show: ['breakfast', 'blocks'] } },
         // The rest of the day in order, so every order a question asks about is said.
@@ -6673,7 +6673,7 @@ function PREK3_MODULES() { return [
         { say: 'Later means after that, some time from now. Gustavo eats breakfast now, and bedtime comes later, a long time from now.', show: { kind: 'day', show: ['breakfast', 'bed'] } },
         // The next kind, in its bank's own words with its answer next, and with a thing done already beside it.
         { say: 'Now Gustavo eats lunch. What comes next? The park, which comes next, right after Gustavo eats his lunch!', show: { kind: 'day', show: ['lunch', 'park'] } },
-        { say: 'Now Gustavo plays at the park, and here are breakfast and bedtime. What comes next? Bedtime! Breakfast is done already, because it came earlier, so it is not next.', show: { kind: 'day', show: ['breakfast', 'bed'] } },
+        { say: 'Now Gustavo plays at the park, and here are breakfast and bedtime. What comes next? Bedtime! Bedtime was later at breakfast, and now it comes next, right after the park. Breakfast is done already, because it came earlier, so it is not next.', show: { kind: 'day', show: ['breakfast', 'bed'] } },
         // The later kind.
         { say: 'Now Gustavo eats lunch, and here are playing with blocks and bedtime. Which comes later? Bedtime comes later, some time from now. Playing with blocks is done already, since it came earlier in the day.', show: { kind: 'day', show: ['blocks', 'bed'] } },
         // The now, next or later kind, each word an answer.
@@ -11040,7 +11040,7 @@ function PREK_MODULES() { return [
         { say: 'Look, two ducks are swimming in the pond together, one, two.', show: { kind: 'sum', show: 'duck2' } },
         // The arrow, the one way every picture shows which way they go.
         { say: 'Here comes one more duck! The arrow shows which way it goes, to the pond.', show: { kind: 'sum', show: 'duck2.in1' } },
-        { say: 'Two and one more make three. Count them all, the ducks in the pond and the duck that comes, one, two, three. Now there are three ducks!', show: { kind: 'sum', show: 'duck2.in1' } },
+        { say: 'Two and one more make three. Count them all, the ducks in the pond and the duck that comes, one, two, three. Now there are three ducks! Two ducks were there at first, before one more came.', show: { kind: 'sum', show: 'duck2.in1' } },
         { say: 'A picture can show a story. The ducks there at first are in the pond, and the duck that comes is beside it, with the arrow.', show: { kind: 'sum', show: 'duck2.in1' } },
         // The now kind, in its bank's own words with its answer next.
         { say: 'Three birds sit on the branch, and then two more birds come flying in. How many birds are there now? Five! Count them all, one, two, three, four, five.', show: { kind: 'sum', show: 'bird3.in2' } },
@@ -11102,7 +11102,7 @@ function PREK_MODULES() { return [
         { say: 'Count the four birds that sit on the branch, one, two, three, four.', show: { kind: 'sum', show: 'bird4' } },
         // The arrow, pointing away this time.
         { say: 'One bird flies away! The arrow points away from the branch, so we know the bird is flying away.', show: { kind: 'sum', show: 'bird4.out1' } },
-        { say: 'Four take away one leaves three. Count the birds still on the branch, one, two, three. Three birds are left!', show: { kind: 'sum', show: 'bird4.out1' } },
+        { say: 'Four take away one leaves three. Count the birds still on the branch, one, two, three. Three birds are left! Four birds were there at first, before a bird flew away.', show: { kind: 'sum', show: 'bird4.out1' } },
         { say: 'When some go away, there are fewer. Taking away makes fewer. Three birds on the branch are fewer than four birds.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'bird3' }, b: { kind: 'sum', show: 'bird4' } } },
         // The left kind, in its bank's own words with its answer next, from a set of five.
         { say: 'Five ducks swim in the pond, and then two ducks go away. How many ducks are left? Three! Count the ducks still in the pond, one, two, three.', show: { kind: 'sum', show: 'duck5.out2' } },

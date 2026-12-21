@@ -2233,18 +2233,64 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const byValue = [25, 29, 30].every((n) => rule({ count: n }, line).length === 0) && NUMBER_BY_VALUE.length === 31 && NUMBER_BY_VALUE[21] === 'twenty-one' && NUMBER_BY_VALUE[20] === 'twenty';
   const oldRead = [25, 29, 30].filter((n) => !(line.includes(NUMBER_WORDS[n]) || /count|one, two|more|less|fewer|away|left|dots|tap|group/.test(line))).length === 3;
   ok(`a count is read by its value to thirty, so twenty-five over 25 dots is named (pass OE's fix round, R1-C 8); the old reading by NUMBER_WORDS, which read 25 as seventy and 29 and 30 as nothing, planted, caught`, byValue && oldRead, JSON.stringify({ byValue, oldRead })); }
-// The build trap (pass OM, the early start's first engineer): build.sh pastes src/logic.mjs, src/curriculum.mjs,
-// src/stories.mjs and src/ui.jsx into one file, so a name declared at the top level of two of them (OM1_SUN, in both
-// logic.mjs and ui.jsx) breaks the build, and until this check no fast test saw it, only the build. This reads each
-// file's top-level declarations (a line that starts with const, let, var, function or class, after an optional
-// export) and fails on any name two files declare; a planted copy of a logic name in the ui text is caught.
-{ const files = ['src/logic.mjs', 'src/curriculum.mjs', 'src/stories.mjs', 'src/ui.jsx'];
-  const topNames = (text) => { const out = new Set(); for (const line of text.split('\n')) { const m = /^(?:export\s+)?(?:default\s+)?(?:async\s+)?(?:const|let|var|function\*?|class)\s+([A-Za-z_$][\w$]*)/.exec(line); if (m) out.add(m[1]); } return out; };
+// The build trap (pass OM, the early start's first engineer; read again by the TypeScript compiler since pass OM's fix round, fix
+// engineer FXB, after round one's code reads found the first version passed the very mistake it was written for). In plain terms:
+// build.sh pastes the source files it names into one file, under its own React import line, so a name declared at the top level of
+// two of those files, or a top-level name that is also one of the import line's names (useId), breaks the build, and no other fast test
+// sees it, only the build. The first version read one name from a line that starts with a declaration, so it passed src/ui.jsx's
+// OM1_SUN again (commit 93c32c6: the fifth const on its line, beside logic's own OM1_SUN), a name in a destructuring, a second name
+// after a comma and a clash with the import line. Now each file is read as the compiler reads it: every top-level statement's
+// declared names (each const, let and var, every name inside an object or array pattern and after a comma, every function and class),
+// the files and the import line taken from build.sh itself, so a new file joined there is read without a change here. Plants: the real
+// past mistake, and each near miss round one's readers found, must be caught; a name declared inside a function or used as a key
+// must not be.
+{ const { execSync } = await import('node:child_process'); const { createRequire } = await import('node:module');
+  const ts = createRequire(import.meta.url)(`${execSync('npm root -g').toString().trim()}/typescript`);
+  const BUILD = readFileSync(new URL('../build.sh', import.meta.url), 'utf8');
+  // The files build.sh joins, in its order: every src/ path a sed line reads (the echo lines only describe them).
+  const files = BUILD.split('\n').filter((l) => /^\s*sed\b/.test(l)).flatMap((l) => l.match(/\bsrc\/[\w./-]+\.(?:mjs|jsx|js)\b/g) || []);
+  // The names build.sh's own echoed import lines declare (React, useState, ... useId), read by the compiler from the quoted text.
+  const importLine = BUILD.split('\n').filter((l) => /^\s*echo\s+'import\b/.test(l)).map((l) => /^\s*echo\s+'(.*)'\s*$/.exec(l)[1]).join('\n');
+  // Every name a top-level statement declares, with the line it is on.
+  const topNames = (text, name) => { const sf = ts.createSourceFile(name, text, ts.ScriptTarget.Latest, true, /\.jsx$/.test(name) ? ts.ScriptKind.JSX : ts.ScriptKind.JS); const out = [];
+    const add = (id) => out.push([id.text, sf.getLineAndCharacterOfPosition(id.getStart(sf)).line + 1]);
+    const bind = (b) => { if (!b) return; if (ts.isIdentifier(b)) add(b); else if (ts.isObjectBindingPattern(b) || ts.isArrayBindingPattern(b)) b.elements.forEach((e) => { if (!ts.isOmittedExpression(e)) bind(e.name); }); };
+    for (const st of sf.statements) {
+      if (ts.isVariableStatement(st)) st.declarationList.declarations.forEach((d) => bind(d.name));
+      else if ((ts.isFunctionDeclaration(st) || ts.isClassDeclaration(st)) && st.name) add(st.name);
+      else if (ts.isImportDeclaration(st) && st.importClause) { const c = st.importClause; if (c.name) add(c.name); const nb = c.namedBindings; if (nb && ts.isNamespaceImport(nb)) add(nb.name); if (nb && ts.isNamedImports(nb)) nb.elements.forEach((e) => add(e.name)); } }
+    return out; };
   const texts = files.map((f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
-  const clashes = (list) => { const seen = new Map(); const bad = []; list.forEach((text, i) => { for (const name of topNames(text)) { if (seen.has(name)) bad.push(`${name} (${files[seen.get(name)]} and ${files[i]})`); else seen.set(name, i); } }); return bad; };
+  // Every name two of the joined texts declare (the import line counted as one more text), each with its two places.
+  const clashes = (list) => { const seen = new Map(); const bad = []; const all = [['build.sh import line', importLine], ...list.map((t, i) => [files[i], t])];
+    for (const [f, t] of all) for (const [n, line] of topNames(t, f)) { if (seen.has(n) && seen.get(n)[0] !== f) bad.push(`${n} (${seen.get(n).join(':')} and ${f}:${line})`); else if (!seen.has(n)) seen.set(n, [f, line]); }
+    return bad; };
+  const with_ = (i, text) => texts.map((t, k) => (k === i ? text : t));
+  const LOGIC = files.indexOf('src/logic.mjs'); const UI = files.indexOf('src/ui.jsx'); const STORIES = files.indexOf('src/stories.mjs'); const CURR = files.indexOf('src/curriculum.mjs');
   const found = clashes(texts);
-  const plantName = [...topNames(texts[0])][0];
-  const planted = clashes([texts[0], texts[1], texts[2], texts[3] + `\nconst ${plantName} = 1;\n`]);
-  ok('no top-level name is declared in two of the files build.sh joins into one (the build trap, pass OM); a logic name planted in the ui text, caught', found.length === 0 && planted.some((b) => b.startsWith(plantName + ' ')), found.join(', ') + ' | plant ' + plantName + ': ' + planted.length); }
+  // The old reader (one name from a line that starts with a declaration), kept here only to show it passed the real past mistake.
+  const oldNames = (text) => { const out = new Set(); for (const line of text.split('\n')) { const m = /^(?:export\s+)?(?:default\s+)?(?:async\s+)?(?:const|let|var|function\*?|class)\s+([A-Za-z_$][\w$]*)/.exec(line); if (m) out.add(m[1]); } return out; };
+  // A logic name that is second or later on its line, which the old reader never saw in logic.
+  const logicSecond = topNames(texts[LOGIC], files[LOGIC]).map(([n]) => n).find((n) => !oldNames(texts[LOGIC]).has(n));
+  const realPast = texts[UI].replace("const OM1_SUN_FILL = '#F7C948';", "const OM1_SUN = '#F7C948';");
+  const caught = (list, name) => clashes(list).some((b) => b.startsWith(`${name} (`));
+  const plants = {
+    'the real past mistake (ui.jsx OM1_SUN, the fifth const on its line, commit 93c32c6)': realPast !== texts[UI] && caught(with_(UI, realPast), 'OM1_SUN'),
+    'a const at a line\'s start in the ui text': caught(with_(UI, `${texts[UI]}\nconst OM5_S = 1;\n`), 'OM5_S'),
+    'a function': caught(with_(UI, `${texts[UI]}\nfunction om5Read() { return 1; }\n`), 'om5Read'),
+    'a class': caught(with_(UI, `${texts[UI]}\nclass OM5_TOYS {}\n`), 'OM5_TOYS'),
+    'a name in a destructuring': caught(with_(UI, `${texts[UI]}\nconst { zzA: OM5_S, zzB = 2 } = {};\n`), 'OM5_S'),
+    'an array pattern': caught(with_(UI, `${texts[UI]}\nconst [zzC, OM5_TOYS] = [];\n`), 'OM5_TOYS'),
+    'a second name after a comma': caught(with_(UI, `${texts[UI]}\nlet zzD = 1, om5Read = 2;\n`), 'om5Read'),
+    'a clash in stories, second on its line': caught(with_(STORIES, `${texts[STORIES]}\nconst zzE = 1; const OM5_S = 2;\n`), 'OM5_S'),
+    'a clash in curriculum, second on its line': caught(with_(CURR, `${texts[CURR]}\nconst zzF = 1; const OM5_S = 2;\n`), 'OM5_S'),
+    'a logic const named like the import line\'s useId': caught(with_(LOGIC, `${texts[LOGIC]}\nexport const useId = 1;\n`), 'useId'),
+    [`a logic name second on its line (${logicSecond}) declared again on a line of its own`]: !!logicSecond && caught(with_(UI, `${texts[UI]}\nconst ${logicSecond} = 1;\n`), logicSecond) };
+  // Near misses that are no clash: a logic name inside a function's own body, as an object's key and as a property read.
+  const quiet = clashes(with_(UI, `${texts[UI]}\nfunction zzG() { const OM5_S = 1; return { OM5_S, OM5_TOYS: 2 }.OM5_S; }\n`)).length === found.length;
+  const oldMissed = oldNames(texts[LOGIC]).has('OM1_SUN') && !oldNames(realPast).has('OM1_SUN');
+  const missed = Object.keys(plants).filter((k) => !plants[k]);
+  ok(`no top-level name is declared in two of the files build.sh joins into one, nor beside its own import line's names (the build trap, pass OM; read by the TypeScript compiler since the fix round): ${files.length} files from build.sh (${files.join(', ')}), ${topNames(importLine, 'import').length} import names; ${Object.keys(plants).length} plants, each caught, the real past mistake among them (which the first reader passed: ${oldMissed}); a name inside a function or as a key, quiet`,
+    files.length >= 4 && found.length === 0 && missed.length === 0 && quiet && oldMissed, JSON.stringify({ files, found, missed, quiet, oldMissed, logicSecond })); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

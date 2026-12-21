@@ -6768,7 +6768,8 @@ function PREK3_MODULES() { return [
   // block has a point, since a child could fairly call a block's corner a point. The things are big and closed: a big ball and a beach ball,
   // never a marble or a small ball, a closed, smooth can, a play cone in a gym or a yard, never at a road, and no food (no ice cream cone,
   // which Match the solids uses at pre-K 4). V.B.2's hands-on experiences with real objects are the child's own, which the app cannot see,
-  // so the turn asks the child to roll a big ball, stack two blocks and feel their sides with a grown-up near. Anouk and Osman, new names
+  // so the turn asks the child to roll a big ball, stack two big blocks and feel their sides with a grown-up near (big blocks since pass
+  // OM's fix round, FB-C10, as paragraph 4 says: no small part for a three-year-old). Anouk and Osman, new names
   // read against every early-years name by their letters and their sound, play on the rug with their teacher in its painting, P257, and its
   // first line. It builds on Rectangles, which tells the circle, the square and the other flat shapes apart by their corners and sides.
   // Line 19, the turn, shows no picture; every other line shows the things it names, drawn by OM4Thing in src/ui.jsx, or a shape beside them.
@@ -6789,7 +6790,7 @@ function PREK3_MODULES() { return [
       example: { kind: 'pair', a: { kind: 'real', show: ['ball'] }, b: { kind: 'solid', name: 'sphere' }, caption: 'A ball is shaped like a sphere, round all over.' },
       // P257 paints Anouk rolling a big ball and Osman stacking two big cube blocks on the rug (each a cube, every side a square, as line 4 says a block is; pass OM, fix engineer FC, B-M2), their teacher beside them, on the first line, which
       // names them (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the ball, the block, the drum and the party hat shows.
-      pictures: [{ serial: 'P257', alt: 'Two small children playing on a round classroom rug with their teacher, a girl with dark auburn hair in two puffs and medium brown skin in a coral-pink sweatshirt rolling one big red ball across the rug with both hands, a boy with sandy hair in a shaggy mop and light tan skin in a moss-green t-shirt setting one big wooden cube block on top of another, each block a cube with every side a square, and their teacher kneeling right beside them, a woman with light brown hair in a loose braid over one shoulder and fair skin in a navy-blue cardigan, a toy drum and a party hat on the rug nearby, all three smiling', step: 0 }],
+      pictures: [{ serial: 'P257', alt: 'Two small children playing on a round classroom rug with their teacher, a girl with dark auburn hair in two puffs and medium brown skin in a coral-pink sweatshirt rolling one big red ball across the rug with both hands, a boy with sandy hair in a shaggy mop and light tan skin in a lavender t-shirt holding up one big wooden cube block in both hands, the block a cube with every side a square, and their teacher kneeling right beside them, a woman with light brown hair in a loose braid over one shoulder and fair skin in a navy-blue cardigan, a toy drum and a party hat on the rug nearby, all three smiling', step: 0 }],
       script: [
         { say: 'Anouk and Osman play on the rug with their teacher. Here are a ball, a block, a drum and a party hat, shapes we hold in our hands!', show: { kind: 'real', show: ['ball', 'block', 'drum', 'hat'] } },
         { say: 'Anouk rolls the ball across the rug. It is round all over, so it rolls every way, and it is shaped like a sphere.', show: { kind: 'pair', a: { kind: 'real', show: ['ball'] }, b: { kind: 'solid', name: 'sphere' } } },
@@ -6802,7 +6803,7 @@ function PREK3_MODULES() { return [
         { say: 'A cylinder rolls on its curved side, and it stands still on its flat end. The can is a cylinder too, so cans and drums stack, flat end on flat end.', show: { kind: 'real', show: ['can', 'drum'], pose: 'stack' } },
         // A cone's bottom is round, never said to be flat: a party hat and a play cone are open there.
         { say: 'Here is a party hat, shaped like a cone. A cone has a point at the top, and its bottom is round.', show: { kind: 'pair', a: { kind: 'real', show: ['hat'] }, b: { kind: 'solid', name: 'cone' } } },
-        { say: 'This play cone is a cone too, with a point at the top, like the party hat. When a cone lies on its side, it rolls round and round in a circle.', show: { kind: 'real', show: ['playcone', 'hat'], pose: 'side' } },
+        { say: 'This play cone is a cone too, with a point at the top, like the party hat. Here the play cone lies on its side. When a cone lies on its side, it rolls round and round in a circle.', show: { kind: 'real', show: ['playcone', 'hat'], pose: 'side' } },
         // The same kind, in its bank's own words with its answer next: the shape drawn above, the things below.
         { say: 'Look at this shape. Which one has the same shape? The can has the same shape, since it is a cylinder too. The ball is a sphere, and the block is a cube.', show: { kind: 'pair', stack: true, a: { kind: 'solid', name: 'cylinder' }, b: { kind: 'real', show: ['ball', 'can', 'block'] } } },
         // The do kind, its four ways.
@@ -6816,11 +6817,11 @@ function PREK3_MODULES() { return [
         { say: 'Is the party hat round all over? No, it has a point at the top. Does the party hat have a point? Yes! Does the ball have corners? No, because it is round all over.', show: { kind: 'real', show: ['hat', 'ball'] } },
         // The feel kind: what hands find, heard, with the two things to tap.
         { say: 'Listen. Osman shuts his eyes and feels something with his hands. It has flat sides and corners. Which one is it? The block, since the ball has no corners at all!', show: { kind: 'real', show: ['ball', 'block'] } },
-        { say: 'Now you try, with your grown-up near. Roll a big ball, stack two blocks, and feel their sides with your hands!', show: null },
+        { say: 'Now you try, with your grown-up near. Roll a big ball, stack two big blocks, and feel their sides with your hands!', show: null },
         { say: 'Balls, blocks, cans and cones are shapes we hold. A ball rolls every way, a block stacks, a can rolls and stacks, and a play cone has a point.', show: { kind: 'real', show: ['ball', 'block', 'can', 'playcone'] } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.2 (explores three-dimensional shapes including spheres, cubes, cylinders, and cones through hands-on experiences with real objects.), in part, since the lesson explores all four shapes with real objects a young child handles, a ball and a beach ball for the sphere, a block and a present for the cube, a drum and a can for the cylinder, and a party hat and a play cone for the cone, each drawn beside its shape and named with its everyday word, and teaches what hands find, a sphere round all over that rolls every way, a cube with flat sides and corners that stacks and does not roll, a cylinder that rolls on its curved side and stands still on its flat end, and a cone with a point at the top that rolls round in a circle, and asks the child which thing has the same shape as a shape drawn, which one rolls or stacks and which one does not, which one has a point or corners and which one has none, which one is round all over, yes or no about what a thing does and has, and which thing a child feels with eyes shut, with a turn of the child\'s own to roll a big ball, stack two blocks and feel their sides with a grown-up near, while the child\'s own hands-on experiences with real objects are the child\'s own, which the app cannot see (EARMARKS E12), and Head Start ELOF Goal P-MATH 9 (identifies, describes, compares, and composes shapes), whose 36 to 48 month progression reads "Recognizes and names typical circle, square, and sometimes a triangle. With adult support, matches some shapes that are different sizes and orientations.", in part, since the lesson identifies, describes and compares four solid shapes by what they do and what they have, and names the square on each flat side of a block and the circle on each flat end of a drum, the voice the adult support, while the triangle, and matching shapes of different sizes and orientations, are taught in Triangles and Rectangles, composing shapes is taught in Make a shape, and the child\'s own handling of real objects is the child\'s own (EARMARKS E12).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.2 (explores three-dimensional shapes including spheres, cubes, cylinders, and cones through hands-on experiences with real objects.), in part, since the lesson explores all four shapes with real objects a young child handles, a ball and a beach ball for the sphere, a block and a present for the cube, a drum and a can for the cylinder, and a party hat and a play cone for the cone, each drawn beside its shape and named with its everyday word, and teaches what hands find, a sphere round all over that rolls every way, a cube with flat sides and corners that stacks and does not roll, a cylinder that rolls on its curved side and stands still on its flat end, and a cone with a point at the top that rolls round in a circle, and asks the child which thing has the same shape as a shape drawn, which one rolls or stacks and which one does not, which one has a point or corners and which one has none, which one is round all over, yes or no about what a thing does and has, and which thing a child feels with eyes shut, with a turn of the child\'s own to roll a big ball, stack two big blocks and feel their sides with a grown-up near, while the child\'s own hands-on experiences with real objects are the child\'s own, which the app cannot see (EARMARKS E12), and Head Start ELOF Goal P-MATH 9 (identifies, describes, compares, and composes shapes), whose 36 to 48 month progression reads "Recognizes and names typical circle, square, and sometimes a triangle. With adult support, matches some shapes that are different sizes and orientations.", in part, since the lesson identifies, describes and compares four solid shapes by what they do and what they have, and names the square on each flat side of a block and the circle on each flat end of a drum, the voice the adult support, while the triangle, and matching shapes of different sizes and orientations, are taught in Triangles and Rectangles, composing shapes is taught in Make a shape, and the child\'s own handling of real objects is the child\'s own (EARMARKS E12).'],
     generators: ['p3-solid-same', 'p3-solid-do', 'p3-solid-part', 'p3-solid-yesno', 'p3-solid-feel'],
   },
   // Shadow play (pass OM, engineer E5, PK3 VI.B.3 in part, with Head Start's P-SCI 1 in part; the lead's brief, engineer E5's words). In
@@ -6836,7 +6837,7 @@ function PREK3_MODULES() { return [
   // see, so the turn has the child shine a flashlight at a wall with a grown-up, never in anyone's eyes, and make a shadow with a hand. The
   // light is a flashlight, never a candle or a fire, and nothing small is named or drawn. Rania, a new name read against every early-years
   // name by its letters and its sound, plays with her teacher in its painting, P258, on its first line. It builds on no lesson, since it says
-  // every word its questions use in its own lines. Line 17, the turn, shows no picture; every other line shows what it names, drawn by
+  // every word its questions use in its own lines. Line 18, the turn, shows no picture; every other line shows what it names, drawn by
   // OM5Shade in src/ui.jsx.
   {
     id: 'shadow-play',
@@ -6847,7 +6848,7 @@ function PREK3_MODULES() { return [
     tagline: 'A dark shape where the light cannot reach',
     lesson: {
       paragraphs: ['A flashlight makes light. A shadow is the dark shape behind a thing that blocks the light, where the light cannot reach.',
-        'Every shadow has the same shape as the thing that makes it. The cat\'s shadow has pointy ears and a long tail, and the bunny\'s shadow has long ears.',
+        'The cat\'s shadow has pointy ears and a long tail, and the bunny\'s shadow has long ears. A shadow has the shape of the thing that makes it.',
         'A shadow moves when the thing moves. With no light, there is no shadow, so when the flashlight is off, the shadow is gone.',
         'Try it with a grown-up. Shine a flashlight at a wall, never in anyone\'s eyes, and make a shadow with your hand.'],
       keyIdea: 'A shadow is the dark shape behind a thing that blocks the light. It has the thing\'s shape, and with no light, there is no shadow.',
@@ -6855,15 +6856,15 @@ function PREK3_MODULES() { return [
       // P258 paints Rania setting her toy cat on the rug in the flashlight's light, the cat's shadow on the wall and her teacher right beside
       // her, her toy duck, bunny and teddy bear on the rug beside her, out of the light, on the first line, which names her and all four toys
       // (docs/ART-REQUESTS.md; the duck, the bunny and the teddy bear added in pass OM's fix round, the cold pre-read's B-M1). Until it is painted, the line's drawing of her four toys shows.
-      pictures: [{ serial: 'P258', alt: 'A small girl with black hair pinned back with two star barrettes and warm brown skin in a mint-green cardigan, kneeling on a classroom rug and setting her toy cat down in front of a flashlight that lies on the rug and shines at a plain cream wall, where the dark shadow of the cat shows, pointy ears and a long tail, her toy duck, toy bunny and teddy bear sitting on the rug beside her, out of the light, her teacher kneeling right beside her, a woman with dark brown hair in a short bob and olive skin in a mustard-yellow cardigan, both smiling', step: 0 }],
+      pictures: [{ serial: 'P258', alt: 'A small girl with black hair pinned back with two star barrettes and warm brown skin in a mint-green cardigan, kneeling on a classroom rug and setting her toy cat down in front of a flashlight that lies on the rug and shines at a plain cream wall, where the dark shadow of the cat shows, pointy ears and a long tail, her toy duck, toy bunny and teddy bear sitting on the rug beside her, out of the light, her teacher kneeling right beside her, a woman with dark brown hair in a short bob and olive skin in a mustard-yellow cardigan, both smiling, the classroom\'s lights off and its blinds shut, the flashlight the brightest light', step: 0 }],
       script: [
         { say: 'Rania plays with light and shadows with her teacher. She has a flashlight and her toys, a cat, a duck, a bunny and a teddy bear!', show: { kind: 'shade', show: 'toys.flashlight.cat.duck.bunny.bear' } },
         { say: 'A flashlight makes light. Rania lays the flashlight on the floor, and it shines on the wall. Never shine a flashlight in anyone\'s eyes.', show: { kind: 'shade', show: 'wall.none.on' } },
         { say: 'Rania sets her toy cat in front of the flashlight. Look at the wall! There is a dark shape behind the cat. That dark shape is a shadow.', show: { kind: 'shade', show: 'wall.cat.mid.on' } },
         { say: 'The cat blocks the flashlight\'s light, so the light cannot reach the wall behind it. A shadow is the dark shape behind a thing that blocks the light.', show: { kind: 'shade', show: 'wall.cat.mid.on' } },
         // A shadow takes its thing's shape: each toy told by its own, the cat, the duck, the bunny and the teddy bear (OM5_THINGS' looks).
-        { say: 'A shadow has the same shape as the thing that makes it. Look! The cat has pointy ears and a long tail, and so does the cat\'s shadow!', show: { kind: 'pair', a: { kind: 'shade', show: 'toy.cat' }, b: { kind: 'shade', show: 'onwall.cat' } } },
-        { say: 'Here are the toy duck and the duck\'s shadow, side by side. Both have a beak and a little tail, but only one has colors. Which one is the toy duck? The toy duck, with its colors!', show: { kind: 'pair', a: { kind: 'shade', show: 'toy.duck' }, b: { kind: 'shade', show: 'onwall.duck' } } },
+        { say: 'A shadow has the shape of the thing that makes it. Look! The cat has pointy ears and a long tail, and so does the cat\'s shadow!', show: { kind: 'pair', a: { kind: 'shade', show: 'toy.cat' }, b: { kind: 'shade', show: 'onwall.cat' } } },
+        { say: 'Here are the toy duck and the duck\'s shadow, side by side. Both have a beak and a little tail, but only one has colors. Which one is the toy duck? The toy duck, the one with its colors! Which one is the duck\'s shadow? The duck\'s shadow is the dark shape on the wall, with no colors at all.', show: { kind: 'pair', a: { kind: 'shade', show: 'toy.duck' }, b: { kind: 'shade', show: 'onwall.duck' } } },
         { say: 'The bunny\'s shadow has long ears, like the bunny. And the teddy bear\'s shadow? It has round ears, like the teddy bear.', show: { kind: 'pair', a: { kind: 'shade', show: 'onwall.bunny' }, b: { kind: 'shade', show: 'onwall.bear' } } },
         // The which kind, its three ways in its bank's own words, each with its answer next.
         { say: 'Which one is the shadow? The dark shape on the wall is the bunny\'s shadow! Which one is the toy? The toy bunny, with its colors.', show: { kind: 'pair', a: { kind: 'shade', show: 'toy.bunny' }, b: { kind: 'shade', show: 'onwall.bunny' } } },
@@ -6873,14 +6874,16 @@ function PREK3_MODULES() { return [
         // The light kind: off, then on, then kept as it is.
         // A pair with a wall scene in it stands stacked, the scene 170 wide (pass OM, the fix engineer, the screen read's B-S1); line 16's,
         // whose words are long, stands side by side across the whole card (full), since stacked its Next fell under a 375 by 667 phone's fold.
-        { say: 'Click! Rania turns the flashlight off, and the room goes dark. Which picture shows the wall now? The empty wall, since with no light, there is no shadow, and the duck sits in the dark.', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'wall.duck.mid.on', size: 170 }, b: { kind: 'shade', show: 'onwall.none', size: 100 } } },
+        // Line 11 keeps to line 12's length (33 words): with "the room goes dark" as well, 40 words, its Next fell under the scroll
+        // cue on a 375 by 667 phone (pass OM, fix engineer FXB, cue-words); the duck in the dark is named, since its scene draws it.
+        { say: 'Click! Rania turns the flashlight off, and the duck sits in the dark. Rania keeps the flashlight off. Which picture shows the wall now? The empty wall, since with no light, there is no shadow.', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'wall.duck.mid.off', size: 170 }, b: { kind: 'shade', show: 'onwall.none', size: 100 } } },
         { say: 'Click! Rania turns the flashlight on, and the duck\'s shadow comes back. Rania keeps the flashlight on. Which picture shows the wall now? The duck\'s shadow, since the light still shines.', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'wall.duck.mid.on', size: 170 }, b: { kind: 'shade', show: 'onwall.duck', size: 100 } } },
         // The yes or no kind: the light, both ways.
         { say: 'The flashlight is off, and the bunny sits in the dark. Is there a shadow when the flashlight is off? No! Is the shadow gone when the flashlight is off? Yes, it is gone.', show: { kind: 'shade', show: 'wall.bunny.mid.off' } },
         { say: 'Now the flashlight is on, and it shines on the bunny. Is there a shadow when the flashlight is on? Yes! Is the shadow gone when the flashlight is on? No, the bunny\'s shadow is on the wall.', show: { kind: 'shade', show: 'wall.bunny.mid.on' } },
         // The yes or no kind: this shadow, and a toy that moves or stays still.
         { say: 'Look at this shadow. Is this the cat\'s shadow? No! It has long ears, so it is the bunny\'s shadow.', show: { kind: 'shade', show: 'onwall.bunny' } },
-        { say: 'Rania turns the flashlight on, and it shines on the wall. Rania moves her teddy bear. Does its shadow move? Yes! The teddy bear moves, so its shadow moves too. Now Rania\'s teddy bear stays put, right where it is. Does its shadow stay still? Yes, it stays still too.', show: { kind: 'pair', full: true, a: { kind: 'shade', show: 'wall.bear.mid.on.left' }, b: { kind: 'shade', show: 'wall.bear.mid.on.right' } } },
+        { say: 'Rania turns the flashlight on, and it shines on the wall. The flashlight stays right where it is, on the floor. Rania moves her teddy bear. Does its shadow move? Yes! The teddy bear moves, so its shadow moves too. Now Rania\'s teddy bear stays put, right where it is. Does its shadow stay still? Yes, it stays still too.', show: { kind: 'pair', full: true, a: { kind: 'shade', show: 'wall.bear.mid.on.left' }, b: { kind: 'shade', show: 'wall.bear.mid.on.right' } } },
         // The told kind: a story heard, with the wall it tells.
         { say: 'Listen. Rania shines the flashlight on her toy bunny. What does Rania see on the wall? The bunny\'s shadow!', show: { kind: 'shade', show: 'onwall.bunny' } },
         { say: 'Now you try, with your grown-up. Shine a flashlight at a wall, never in anyone\'s eyes, and make a shadow with your hand!', show: null },
@@ -6903,7 +6906,7 @@ function PREK3_MODULES() { return [
   // or no about a thing, a sky and what we see, and which picture shows what Uma sees in a sky heard. VI.D.2's exploring is the child's
   // own, looking up at the real sky with a grown-up, which the app cannot see, so the turn asks for it, never looking right at the sun.
   // Uma, a new name read against every early-years name by its letters and its sound, looks up with her grandpa in its painting, P260, on
-  // its first line. It builds on no lesson, since it says every word its questions use in its own lines. Line 19, the turn, shows no
+  // its first line. It builds on no lesson, since it says every word its questions use in its own lines. Line 21, the turn, shows no
   // picture; every other line shows what it names, drawn by OM6Sky in src/ui.jsx.
   {
     id: 'look-up-at-the-sky',
@@ -6924,7 +6927,7 @@ function PREK3_MODULES() { return [
       // picture, on the first line, which names her and says what the painting shows (docs/ART-REQUESTS.md); the sun, the moon, the clouds
       // and the stars are named over their row on the second line (pass OM, fix engineer FC, the cold pre-read's B-M1: the painting, shown in
       // place of the line's drawing, held one cloud under words that named all four). Until it is painted, the line's drawing of a cloud shows.
-      pictures: [{ serial: 'P260', alt: 'A small girl with black hair in bantu knots and deep brown skin in a lemon-yellow jacket, lying on her back on a picnic blanket on the grass and pointing up at a big white cloud in a bright blue sky, her grandpa lying right beside her, a man with a bald head and a neat white beard and light olive skin in a brick-red sweater, both smiling', step: 0 }],
+      pictures: [{ serial: 'P260', alt: 'A small girl with black hair in bantu knots and deep brown skin in a lemon-yellow jacket, lying on her back on a picnic blanket on the grass and pointing up at a big white cloud in a bright blue sky, the sky holding only a few white clouds, the sun out of the picture, behind them, her grandpa lying right beside her, a man with white hair in a neat side part, a white mustache and light olive skin in a brick-red sweater, both smiling', step: 0 }],
       script: [
         { say: 'Uma and her grandpa lie on a blanket and look up at the bright sky. Uma points at a big white cloud!', show: { kind: 'sky', show: 'cloud' } },
         { say: 'Up in the sky, we can see the sun, the moon, the clouds and the stars!', show: { kind: 'sky', show: 'row.sun.moon-full.cloud.stars' } },
@@ -6939,14 +6942,14 @@ function PREK3_MODULES() { return [
         { say: 'Sometimes we see the moon in the day sky too, with the sun and a cloud.', show: { kind: 'sky', show: 'day-moon' } },
         // The which kind, its four ways in its bank's own words, each with its answer next.
         { say: 'Which one is the moon? The moon, round and bright, up in the sky! Which one is the sun? The sun, the one with rays all around it, shining bright. And which one is a cloud? It is the cloud, floating high in the sky, where the wind moves it along.', show: { kind: 'sky', show: 'row.sun.moon-full.cloud' } },
-        { say: 'Which one shows the stars? Not the moon, and not the cloud. The stars, tiny dots of light, because they are far, far away!', show: { kind: 'sky', show: 'row.moon-thin.cloud.stars' } },
+        { say: 'Which one shows the stars? Not the moon, and not the cloud. The stars, tiny dots of light, because they are far, far away! Which one shows the moon? The moon, a thin curve tonight, but still the same moon. Which one shows a cloud? It is the cloud, floating high in the sky, where the wind moves it along.', show: { kind: 'sky', show: 'row.moon-thin.cloud.stars' } },
         // The night kind, both ways.
         { say: 'Which picture shows the night sky? The dark sky, with the moon and the stars! Which picture shows the day sky? It is the bright sky, where the sun shines, and a cloud floats by.', show: { kind: 'pair', a: { kind: 'sky', show: 'day' }, b: { kind: 'sky', show: 'night-thin' } } },
         // The when kind, both ways.
         { say: 'Which one do we see when the sky is dark? The stars! Which one do we see in the day? The sun, shining bright.', show: { kind: 'pair', a: { kind: 'sky', show: 'stars' }, b: { kind: 'sky', show: 'sun' } } },
         // The yes or no kind: a thing, a sky, and what we see at night and in the day.
         { say: 'Does this picture show the moon? No, it shows a cloud, floating high in the sky! Does this picture show a cloud? Yes!', show: { kind: 'sky', show: 'cloud' } },
-        { say: 'Is this the nighttime sky? Yes! The sky is dark, and we see the stars and the moon.', show: { kind: 'sky', show: 'night-full' } },
+        { say: 'Is this the nighttime sky? Yes! The sky is dark, and we see the stars and the moon. Is this the daytime sky? No!', show: { kind: 'sky', show: 'night-full' } },
         { say: 'Do we see the sun shining at night? No! Do we see the sun shining in the day? Yes! The sun shines in the day, and its light makes the sky bright.', show: { kind: 'sky', show: 'sun' } },
         { say: 'Do we see the other stars in the day? No, the sun\'s bright light hides them. Do we see the other stars at night? Yes!', show: { kind: 'sky', show: 'stars' } },
         // The told kind: a sky heard, with the picture it tells.
@@ -11140,7 +11143,7 @@ function PREK_MODULES() { return [
   // The lights are a lamp, a flashlight and the sun, never a candle or a fire; never look right at the sun, and never shine a flashlight in
   // anyone's eyes. Seth, a new name read against every early-years name by its letters and its sound, plays with his dad in its painting,
   // P259, on its first line. It builds on no lesson, since it says what a shadow is and every word its questions use in its own lines.
-  // Line 20, the turn, shows no picture; every other line shows what it names, drawn by OM5Shade in src/ui.jsx.
+  // Line 22, the turn, shows no picture; every other line shows what it names, drawn by OM5Shade in src/ui.jsx.
   {
     id: 'where-shadows-fall',
     skill: 'Light',
@@ -11158,7 +11161,7 @@ function PREK_MODULES() { return [
       example: { kind: 'shade', show: 'lamp.bear.left.on', caption: 'The lamp is on one side of the teddy bear, so its shadow falls on the other side.' },
       // P259 paints Seth pointing at his teddy bear's shadow on the floor, away from a floor lamp, his dad right beside him, on the first line,
       // which names him (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the lamp, the teddy bear and its shadow shows.
-      pictures: [{ serial: 'P259', alt: 'A small boy with straight strawberry-blond hair cut across his forehead and fair skin with freckles in a cobalt-blue hoodie, kneeling on a living room rug and pointing at the dark shadow of his teddy bear on the floor, the teddy bear sitting between a lit floor lamp on one side and its shadow on the other side, his dad kneeling right beside him, a man with a shaved head and a trim gray beard and deep brown skin in a forest-green sweater, both smiling', step: 0 }],
+      pictures: [{ serial: 'P259', alt: 'A small boy with straight strawberry-blond hair cut across his forehead and fair skin with freckles in a cobalt-blue hoodie, kneeling on a living room rug and pointing at the dark shadow of his teddy bear on the floor, the teddy bear sitting between a lit floor lamp on one side and its shadow on the other side, his dad kneeling right beside him, a man with a shaved head and a trim gray beard and deep brown skin in a forest-green sweater, one hand on the lamp\'s pole, both smiling, a dim living room in the evening, the lamp the brightest light', step: 0 }],
       script: [
         { say: 'Seth plays with light and shadows with his dad. Here are a lamp, his teddy bear and the teddy bear\'s shadow on the floor!', show: { kind: 'shade', show: 'lamp.bear.left.on' } },
         { say: 'A shadow is the dark shape behind a thing that blocks the light. The teddy bear blocks the lamp\'s light. A lamp, a flashlight and the sun all make light.', show: { kind: 'shade', show: 'lamp.bear.left.on' } },
@@ -11166,11 +11169,11 @@ function PREK_MODULES() { return [
         // A pair with a room, a wall or the sky in it stands stacked, a scene 170 wide and a shadow on the wall alone 100 (pass OM, the fix
         // engineer, the screen read's B-S1: side by side each scene drew about 118 pixels on a 375 phone, its toy 10 to 12 pixels tall), so
         // Next stays above a 375 by 667 phone's fold.
-        { say: 'Seth and his dad move the lamp to the other side of the teddy bear. Now the shadow falls on the other side too, away from the lamp!', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'lamp.bear.left.on', size: 170 }, b: { kind: 'shade', show: 'lamp.bear.right.on', size: 170 } } },
+        { say: 'Seth\'s dad moves the lamp to the other side of the teddy bear. Now the shadow falls on the other side too, away from the lamp!', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'lamp.bear.left.on', size: 170 }, b: { kind: 'shade', show: 'lamp.bear.right.on', size: 170 } } },
         // The side kind, in its bank's own words with its answer next.
         { say: 'The lamp is off, beside the toy duck. Click! Seth turns the lamp on. Which picture shows the duck\'s shadow? The shadow on the side away from the lamp!', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'lamp.duck.right.off', size: 170 }, b: { kind: 'shade', show: 'cast.duck.left.lamp', size: 170 } } },
         // The move kind, both ways.
-        { say: 'Here are the lamp, the toy cat and its shadow. Seth and his dad move the lamp to the other side. Which picture shows the shadow now? The shadow on the other side, away from the lamp.', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'lamp.cat.left.on', size: 170 }, b: { kind: 'shade', show: 'cast.cat.left.lamp', size: 170 } } },
+        { say: 'Here are the lamp, the toy cat and its shadow. Seth\'s dad moves the lamp to the other side. Which picture shows the shadow now? The shadow on the other side, away from the lamp.', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'lamp.cat.left.on', size: 170 }, b: { kind: 'shade', show: 'cast.cat.left.lamp', size: 170 } } },
         { say: 'Seth leaves the lamp where it is, beside the cat. Which picture shows the shadow now? The shadow on the same side, since the lamp did not move.', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'lamp.cat.left.on', size: 170 }, b: { kind: 'shade', show: 'cast.cat.right.lamp', size: 170 } } },
         // The wall: close to the flashlight, a shadow on the wall gets bigger, and far from it smaller.
         { say: 'Now Seth lays a flashlight on the floor and shines it at the wall. Never shine a flashlight in anyone\'s eyes. The bunny\'s shadow is on the wall.', show: { kind: 'shade', show: 'wall.bunny.mid.on' } },
@@ -11179,15 +11182,19 @@ function PREK_MODULES() { return [
         // The size kind: close, and then where it is.
         { say: 'Seth moves the teddy bear close to the flashlight. Which picture shows its shadow on the wall now? The big shadow, because close to the flashlight, a shadow on the wall gets bigger!', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'wall.bear.mid.on', size: 170 }, b: { kind: 'shade', show: 'onwall.bear.near', size: 100 } } },
         { say: 'Seth leaves the teddy bear where it is, in the flashlight\'s light. Which picture shows its shadow on the wall now? The middle-sized shadow, the same size as before.', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'wall.bear.mid.on', size: 170 }, b: { kind: 'shade', show: 'onwall.bear.mid', size: 100 } } },
+        // The size kind's third way, far (pass OM's fix round, FB-S5: small was asked and never said).
+        { say: 'Seth moves the teddy bear far from the flashlight, over by the wall. Which picture shows its shadow on the wall now? The small shadow! Far from the flashlight, a shadow on the wall gets smaller.', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'wall.bear.mid.on', size: 170 }, b: { kind: 'shade', show: 'onwall.bear.far', size: 100 } } },
         // The sun: low and long, high and short.
         { say: 'The sun makes shadows outside. Never look right at the sun, because it can hurt your eyes.', show: { kind: 'shade', show: 'sky.high.left' } },
         { say: 'Early in the morning and late in the day, the sun is low in the sky. Shadows are long, like the tree\'s shadow here.', show: { kind: 'shade', show: 'sun.tree.low.left' } },
         { say: 'In the middle of the day, the sun is high in the sky. Shadows are short, like the tree\'s shadow now.', show: { kind: 'shade', show: 'sun.tree.high.left' } },
         // The sun kind.
         { say: 'The sun is low in the sky. Which picture shows the teddy bear\'s shadow? The long shadow, because when the sun is low, shadows are long!', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'sky.low.right', size: 170 }, b: { kind: 'shade', show: 'cast.bear.left.low', size: 170 } } },
+        // The sun kind, high (pass OM's fix round, FB-S5: the high sun was asked as a which question and modeled only as a yes or no).
+        { say: 'The sun is high in the sky. Which picture shows the tree\'s shadow? The short shadow, since when the sun is high, shadows are short.', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'sky.high.left', size: 170 }, b: { kind: 'shade', show: 'cast.tree.right.high', size: 170 } } },
         // The yes or no kind, each of its three both ways.
         { say: 'Seth moves the cat close to the flashlight. Does its shadow on the wall get bigger? Yes! Does its shadow on the wall get smaller? No, it gets bigger.', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'wall.cat.mid.on', size: 170 }, b: { kind: 'shade', show: 'wall.cat.near.on', size: 170 } } },
-        { say: 'Seth and his dad move the lamp to the other side, around the duck. Does the shadow change sides? Yes! Does the shadow stay put? No, it moves to the other side.', show: { kind: 'shade', show: 'lamp.duck.right.on' } },
+        { say: 'Seth\'s dad moves the lamp to the other side, around the duck. Does the shadow change sides? Yes! Does the shadow stay put? No, it moves to the other side.', show: { kind: 'shade', show: 'lamp.duck.right.on' } },
         { say: 'The sun is high in the sky, in the middle of the day. Is the tree\'s shadow short? Yes! Is the tree\'s shadow long? No, it is short, because the sun is high.', show: { kind: 'shade', show: 'sun.tree.high.right' } },
         { say: 'Now you try, with your grown-up. Shine a flashlight at a toy, never in anyone\'s eyes, then move the light and watch where the shadow falls!', show: null },
         { say: 'A shadow falls on the side away from the light, like the teddy bear\'s shadow, away from the lamp. Close to the flashlight, a shadow on the wall gets bigger, and a low sun makes long shadows.', show: { kind: 'shade', show: 'lamp.bear.right.on' } },
@@ -11197,8 +11204,8 @@ function PREK_MODULES() { return [
     generators: ['p4-shade-side', 'p4-shade-move', 'p4-shade-size', 'p4-shade-sun', 'p4-shade-yesno'],
   },
   // Sun, moon, clouds and stars (pass OM, engineer E6, PK4 VI.D.2 in part, with Head Start's P-SCI 1 in part; the lead's brief, engineer E6's
-  // words). In plain terms: the sun is a star, the star closest to us, which is why it looks so big and bright, and it gives us daylight
-  // and keeps us warm; the other stars are far, far away, so they look like tiny dots of light, hidden in the day by the sun's bright light
+  // words). In plain terms: the sun is a star, the star closest to us, which makes its own light and looks so big and bright because it is
+  // so close, and it gives us daylight and keeps us warm; the other stars are far, far away, so they look like tiny dots of light, hidden in the day by the sun's bright light
   // and seen at night, when the sky is dark; clouds are made of tiny drops of water, and when the drops join and get big and heavy they
   // fall as rain, so clouds can bring rain; and the moon, a big ball of rock, is not a star and makes no light of its own, shining with light
   // from the sun, and it looks a little different from night to night, round, half a circle or a thin curve, always the same moon, seen
@@ -11210,11 +11217,13 @@ function PREK_MODULES() { return [
   // sun, the moon or a cloud and which one shows the stars, which one gives us daylight, is the star closest to us, is made of tiny drops of
   // water, can bring rain, looks different from night to night, is a big ball of rock, shows stars far, far away or looks like tiny dots
   // of light, which of these we see at night or in the day, which picture shows the moon heard tonight, and yes or no about a thing and
-  // about the sun and the moon, each a star or a big ball of rock or not. VI.D.2's identifying is
+  // about the sun and the moon, each a star or not and each making its own light or not (pass OM's fix round, FB-S4: until then, each a
+  // big ball of rock or not, and no line said what the sun is made of). VI.D.2's identifying is
   // taught and asked by a tap, and cited in part since Mikey's word of December 19, 2026 ("partly taught is good on both"):
-  // the child's own identifying of the real sky, looking up, is the child's own, which the app cannot see (engineer E6 cited it whole); the turn has the child look up at the real sky with a grown-up, in the day and at night, never right at the
+  // the child's own identifying of the real sky, looking up, is the child's own, which the app cannot see (engineer E6 cited it whole), and
+  // so is the child's own describing of it, the cell's unmarked second line (pass OM's fix round, FB-S7); the turn has the child look up at the real sky with a grown-up, in the day and at night, never right at the
   // sun. Idris, a new name read against every early-years name by its letters and its sound, looks up with his mom in its painting, P261,
-  // on its first line. It builds on no lesson, since it says every word its questions use in its own lines. Line 19, the turn, shows no
+  // on its first line. It builds on no lesson, since it says every word its questions use in its own lines. Line 21, the turn, shows no
   // picture; every other line shows what it names, drawn by OM6Sky in src/ui.jsx.
   {
     id: 'sun-moon-clouds-stars',
@@ -11224,7 +11233,7 @@ function PREK_MODULES() { return [
     title: 'Sun, moon, clouds and stars',
     tagline: 'The same moon, a star close by and clouds of water',
     lesson: {
-      paragraphs: ['The sun is a star, the star closest to us. It looks so big and bright because it is so close, and it gives us daylight and keeps us warm.',
+      paragraphs: ['The sun is a star, the star closest to us, and it makes its own light. It looks so big and bright because it is so close, and it gives us daylight and keeps us warm.',
         'The other stars are far, far away, so they look like tiny dots of light. In the day, the sun\'s bright light hides them. At night, when the sky is dark, we see them.',
         'Clouds are made of tiny drops of water. When the drops join and get big and heavy, they fall as rain, so clouds can bring rain.',
         'The moon is a big ball of rock. It is not a star, and it does not make its own light. The moon shines with light from the sun. From night to night it looks a little different, round, half a circle or a thin curve, but it is always the same moon. We often see it at night, and sometimes in the day too.',
@@ -11235,22 +11244,22 @@ function PREK_MODULES() { return [
       // which names him and says what the painting shows (docs/ART-REQUESTS.md); the sun, the moon, the clouds and the stars are named over
       // their row on the second line (pass OM, fix engineer FC, the cold pre-read's B-M1: the night painting, shown in place of the line's
       // drawing, stood under "the sun ... up in the sky"). Until it is painted, the line's drawing of the night sky shows.
-      pictures: [{ serial: 'P261', alt: 'A small boy with black hair in a rounded high-top and dark brown skin in a cozy forest-green jacket, standing in his backyard at night and pointing up at a thin curve of the moon in a dark sky full of stars, his mom standing right beside him with her arm around him, a woman with dark brown hair in a short pixie cut and medium tan skin in a plum coat, both smiling', step: 0 }],
+      pictures: [{ serial: 'P261', alt: 'A small boy with black hair in a rounded high-top and dark brown skin in a cozy sky-blue jacket, standing in his backyard at night and pointing up at a thin curve of the moon, lit on one side, in a dark sky with many small stars, tiny dots of light, every star well away from the moon, the dark sky inside the moon\'s curve clear, his mom standing right beside him with her arm around him, a woman with dark brown hair in a short pixie cut and medium tan skin in a plum coat, both smiling', step: 0 }],
       script: [
         { say: 'Idris and his mom look up at the night sky. They see the moon, a thin curve, and many stars!', show: { kind: 'sky', show: 'night-thin' } },
         { say: 'The sun, the moon, the clouds and the stars are all up in the sky!', show: { kind: 'sky', show: 'row.sun.moon-half.cloud.stars' } },
-        { say: 'This is the sun. The sun is a star, the star closest to us. It looks so big and bright because it is so close.', show: { kind: 'sky', show: 'sun' } },
+        { say: 'This is the sun. The sun is a star, the star closest to us, and it makes its own light. It looks so big and bright because it is so close.', show: { kind: 'sky', show: 'sun' } },
         { say: 'The sun gives us daylight, and it keeps us warm. Never look right at the sun, not even with sunglasses on, because it can hurt your eyes.', show: { kind: 'sky', show: 'sun' } },
         { say: 'These are other stars. They are far, far away, so they look like tiny dots of light.', show: { kind: 'sky', show: 'stars' } },
         { say: 'In the day, the sun\'s bright light hides the other stars. At night, when the sky is dark, we see the stars.', show: { kind: 'pair', a: { kind: 'sky', show: 'sun' }, b: { kind: 'sky', show: 'night' } } },
-        { say: 'This is a cloud. Clouds are made of tiny drops of water, high in the sky, and the wind moves them.', show: { kind: 'sky', show: 'cloud' } },
+        { say: 'This is a cloud. Clouds are made of tiny drops of water. They float high in the sky, and the wind moves them.', show: { kind: 'sky', show: 'cloud' } },
         { say: 'When a cloud\'s tiny drops join and get big and heavy, they fall as rain. Clouds can bring rain!', show: { kind: 'sky', show: 'rain' } },
         { say: 'This is the moon, a big ball of rock. The moon is not a star. It does not make its own light, and it shines with light from the sun.', show: { kind: 'sky', show: 'moon-full' } },
         { say: 'The moon looks a little different from night to night. Sometimes it is round, sometimes it is half a circle, and sometimes it is a thin curve. It is always the same moon!', show: { kind: 'sky', show: 'row.moon-full.moon-half.moon-thin' } },
         { say: 'We often see the moon at night, and sometimes in the day sky too, with the sun and a cloud.', show: { kind: 'sky', show: 'day-moon' } },
         // The which kind, its four ways in its bank's own words, each with its answer next.
         { say: 'Which one is a cloud? The cloud, made of tiny drops of water! Which one is the moon? The moon, a thin curve tonight, but still the same moon. Which one is the sun? It is the sun, the star closest to us, so big and bright.', show: { kind: 'sky', show: 'row.sun.moon-thin.cloud' } },
-        { say: 'Which one shows the stars? Not the moon, and not the cloud. The stars, tiny dots of light, because they are far, far away!', show: { kind: 'sky', show: 'row.moon-half.cloud.stars' } },
+        { say: 'Which one shows the stars? Not the moon, and not the cloud. The stars, tiny dots of light, because they are far, far away! Which one shows the moon? The moon, half a circle tonight, but still the same moon. Which one shows a cloud? It is the cloud, made of tiny drops of water.', show: { kind: 'sky', show: 'row.moon-half.cloud.stars' } },
         // The fact kind, its six ways, each with its answer next.
         { say: 'Which one gives us daylight? The sun! Which one is the star closest to us? The sun again. Which one shows stars far, far away? The stars, not the moon.', show: { kind: 'sky', show: 'row.sun.moon-full.stars' } },
         { say: 'Which one is made of tiny drops of water? The cloud, not the moon! Which one can bring rain? The cloud again, when its drops get big and heavy. And which one is a big ball of rock? The moon!', show: { kind: 'sky', show: 'row.moon-full.cloud' } },
@@ -11261,12 +11270,12 @@ function PREK_MODULES() { return [
         { say: 'Listen. Tonight the moon looks like half a circle. Which picture shows the moon tonight? It is the half moon, the same moon, looking like half a circle tonight!', show: { kind: 'sky', show: 'row.moon-full.moon-half.moon-thin' } },
         // The yes or no kind: a thing, and the sun and the moon.
         { say: 'Does this picture show the moon? Yes! It is a thin curve, but it is still the moon. Does this picture show the sun? No!', show: { kind: 'sky', show: 'moon-thin' } },
-        { say: 'Is the sun a star? Yes, the sun is a star, the one closest to us, so it looks big and bright! Is the moon a star? No, the moon shines with light from the sun.', show: { kind: 'pair', a: { kind: 'sky', show: 'sun' }, b: { kind: 'sky', show: 'moon-full' } } },
+        { say: 'Is the sun a star? Yes, the sun is a star, the one closest to us, so it looks big and bright! Is the moon a star? No! Does the moon make its own light? No, the moon shines with light from the sun. Does the sun make its own light? Yes!', show: { kind: 'pair', a: { kind: 'sky', show: 'sun' }, b: { kind: 'sky', show: 'moon-full' } } },
         { say: 'Now you try, with your grown-up. Look up at the sky in the day and at night, but never right at the sun!', show: null },
         { say: 'The sun gives us daylight, and clouds can bring rain. At night, we see the stars and often the moon, the same moon in a different shape.', show: { kind: 'pair', a: { kind: 'sky', show: 'day' }, b: { kind: 'sky', show: 'night-thin' } } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.2 (identifies common objects in the sky such as Sun, Moon, clouds, and stars.), in part, since the lesson teaches the child to identify the sun, the moon, the clouds and the stars by their looks, by when we see them and by what each is and does, that the sun is a star, the star closest to us, which is why it looks so big and bright, and gives us daylight and keeps us warm, that the other stars are far, far away, so they look like tiny dots of light, hidden in the day by the sun\'s bright light and seen at night, that clouds are made of tiny drops of water and can bring rain, and that the moon, a big ball of rock, is not a star and shines with light from the sun, looks a little different from night to night, round, half a circle or a thin curve, and is always the same moon, seen often at night and sometimes in the day, and asks the child which one is the sun, the moon or a cloud and which one shows the stars, which one gives us daylight, is the star closest to us, is made of tiny drops of water, can bring rain, looks different from night to night, is a big ball of rock, shows stars far, far away or looks like tiny dots of light, which of these we see at night or in the day, which picture shows the moon heard tonight, and yes or no about a thing, about the sun and the moon being stars and about either being a big ball of rock, each identified by a tap, with a turn of the child\'s own to look up at the real sky with a grown-up, in the day and at night, never right at the sun, while the child\'s own identifying of the real sun, moon, clouds and stars when looking up, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes the sun, the moon in its shapes, the clouds and the stars, and the day sky and the night sky, by sight, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.2 (identifies common objects in the sky such as Sun, Moon, clouds, and stars.), in part, since the lesson teaches the child to identify the sun, the moon, the clouds and the stars by their looks, by when we see them and by what each is and does, that the sun is a star, the star closest to us, which makes its own light and looks so big and bright because it is so close, and gives us daylight and keeps us warm, that the other stars are far, far away, so they look like tiny dots of light, hidden in the day by the sun\'s bright light and seen at night, that clouds are made of tiny drops of water and can bring rain, and that the moon, a big ball of rock, is not a star, does not make its own light and shines with light from the sun, looks a little different from night to night, round, half a circle or a thin curve, and is always the same moon, seen often at night and sometimes in the day, and asks the child which one is the sun, the moon or a cloud and which one shows the stars, which one gives us daylight, is the star closest to us, is made of tiny drops of water, can bring rain, looks different from night to night, is a big ball of rock, shows stars far, far away or looks like tiny dots of light, which of these we see at night or in the day, which picture shows the moon heard tonight, and yes or no about a thing, about the sun and the moon being stars and about either making its own light, each identified by a tap, with a turn of the child\'s own to look up at the real sky with a grown-up, in the day and at night, never right at the sun, while the child\'s own identifying of the real sun, moon, clouds and stars when looking up, which the app cannot see, waits, and the child\'s own describing of them, which is the child\'s own talk, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes the sun, the moon in its shapes, the clouds and the stars, and the day sky and the night sky, by sight, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
     generators: ['p4-sky-which', 'p4-sky-fact', 'p4-sky-when', 'p4-sky-moon', 'p4-sky-yesno'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
@@ -43634,11 +43643,13 @@ function om4Do(rng) { const [pair, ways] = pick(rng, OM4_DO_PAIRS); const way = 
     explain: `${om4Cap(om4The(a))}. It ${OM4_DOES[fact][sa]}.`, visual: null, explainVisual: null,
     whyNot: { [`real:${o}`]: { name: om4Cap(om4The(o)), why: `${OM4_DOES[fact][so]}.` } }, alsoRight: [] }; }
 // Which one has a point? Which one has no point? Which one has corners? Which one has no corners? Which one is round all over? Two things,
-// a cone or a cube beside a sphere or a cylinder, a quarter of the time each pair, and then a way of asking the pair answers, the point or
+// a cone or a cube beside a sphere or a cylinder (the cone beside the cylinder twice as often as each other pair, since pass OM's fix round,
+// FB-S1: it is the one pair that needs both of the newer shapes, so a child who knows only the ball and the block must guess it), and
+// then a way of asking the pair answers, the point or
 // the corners half the time, so each thing is the answer half the time it is shown and neither thing alone tells the answer: beside a
 // sphere, no point or no corners and round all over a quarter of the time each; beside a cylinder, no point or no corners. Never a cube
 // beside a cone (its corners and the cone's point), and a cylinder is never round all over.
-const OM4_PART_PAIRS = [[['cone', 'sphere'], [['point', 2], ['nopoint', 1], ['round', 1]]], [['cone', 'cylinder'], [['point', 1], ['nopoint', 1]]],
+const OM4_PART_PAIRS = [[['cone', 'sphere'], [['point', 2], ['nopoint', 1], ['round', 1]]], [['cone', 'cylinder'], [['point', 1], ['nopoint', 1]]], [['cone', 'cylinder'], [['point', 1], ['nopoint', 1]]],
   [['cube', 'sphere'], [['corners', 2], ['nocorners', 1], ['round', 1]]], [['cube', 'cylinder'], [['corners', 1], ['nocorners', 1]]]];
 const OM4_PART_ASK = { point: 'Which one has a point?', nopoint: 'Which one has no point?', corners: 'Which one has corners?', nocorners: 'Which one has no corners?', round: 'Which one is round all over?' };
 function om4Part(rng) { const [pair, ways] = pick(rng, OM4_PART_PAIRS); const way = pick(rng, ways.flatMap(([w, n]) => Array(n).fill(w))); const fact = way.replace(/^no/, ''); const want = !way.startsWith('no');
@@ -43650,7 +43661,13 @@ function om4Part(rng) { const [pair, ways] = pick(rng, OM4_PART_PAIRS); const wa
 // thing drawn and asked about. Every question the tables allow is listed (OM4_YESNO_ROWS: each thing and each fact, a fact asked only where
 // the table gives it), and each row is weighed (OM4_YESNO_WEIGHTS) so that the rows of each thing, each shape and each way of asking are Yes
 // half the time and No half the time, as near as the tables allow, and each way of asking comes as often as another: so neither the picture
-// nor a word of the question tells the answer. The weights are worked out once, here, by turns, as Now, next and later's are.
+// nor a word of the question tells the answer. The weights are worked out once, here, by turns, as Now, next and later's are. Each row
+// keeps at least 0.15 of the average row's weight (pass OM's fix round, FB-C13): balancing alone took eight rows to nothing or next
+// to it, never dealt in 20,000 questions (Does the party hat roll? Does the play cone roll? Is the drum round all over? Is the can round
+// all over?) or 5 to 10 times (the block's and the present's stacking and round all over), so the cone's rolling, which line 10 shows,
+// was asked by no bank. With the floor each comes about 0.44 percent of the time (77 to 98 of 20,000), and each thing, shape and way of
+// asking is Yes 46.8 to 55.4 percent of the time (the play cone the most, since three of its four rows are Yes); a quarter put the play
+// cone at 58.6 and the picture alone over its limit, 56.4.
 const OM4_YESNO_ASK = { roll: (T) => `Does ${T} roll?`, stack: (T) => `Does ${T} stack?`, round: (T) => `Is ${T} round all over?`, point: (T) => `Does ${T} have a point?`, corners: (T) => `Does ${T} have corners?` };
 const OM4_YESNO_SAYS = { roll: ['rolls', 'does not roll', 'does'], stack: ['stacks', 'does not stack', 'does'], round: ['is round all over', 'is not round all over', 'is'], point: ['has a point', 'does not have a point', 'does'], corners: ['has corners', 'does not have corners', 'does'] };
 const OM4_YESNO_ROWS = Object.keys(OM4_THINGS).flatMap((t) => Object.keys(OM4_YESNO_ASK).filter((f) => OM4_SOLIDS[OM4_THINGS[t].solid][f] !== null).map((f) => ({ t, f, yes: OM4_SOLIDS[OM4_THINGS[t].solid][f] })));
@@ -43660,7 +43677,8 @@ const OM4_YESNO_WEIGHTS = (() => { const rows = OM4_YESNO_ROWS; const w = rows.m
   for (let turn = 0; turn < 300; turn += 1) { for (const g of groups) { const Y = g.filter((k) => rows[k].yes).reduce((s, k) => s + w[k], 0); const N = g.filter((k) => !rows[k].yes).reduce((s, k) => s + w[k], 0);
     if (Y > 0 && N > 0) for (const k of g) w[k] *= rows[k].yes ? (Y + N) / (2 * Y) : (Y + N) / (2 * N); }
     const ways = Object.keys(OM4_YESNO_ASK); const tot = ways.map((f) => rows.reduce((s, r, k) => s + (r.f === f ? w[k] : 0), 0)); const mean = tot.reduce((s, x) => s + x, 0) / ways.length;
-    rows.forEach((r, k) => { w[k] *= mean / tot[ways.indexOf(r.f)]; }); }
+    rows.forEach((r, k) => { w[k] *= mean / tot[ways.indexOf(r.f)]; });
+    const avg = w.reduce((s, x) => s + x, 0) / w.length; rows.forEach((r, k) => { if (w[k] < avg * 0.15) w[k] = avg * 0.15; }); }
   return w; })();
 function om4YesNo(rng) { const ks = OM4_YESNO_ROWS.map((r, k) => k); const total = ks.reduce((s, k) => s + OM4_YESNO_WEIGHTS[k], 0); let x = rng() * total; let k = ks[ks.length - 1];
   for (const c of ks) { x -= OM4_YESNO_WEIGHTS[c]; if (x < 0) { k = c; break; } }
@@ -43671,14 +43689,17 @@ function om4YesNo(rng) { const ks = OM4_YESNO_ROWS.map((r, k) => k); const total
     whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${T} ${doesNot}, but it ${short}.` : `would mean ${T} ${does}, but it ${doesNot}.` } }, alsoRight: [] }; }
 // Listen. Anouk shuts her eyes and feels something with her hands. It has a point at the top. Which one is it? (what hands find) Two things
 // to tap and nothing drawn above. The pair of shapes is chosen first, a sphere with a cube, a cylinder or a cone, or a cube with a cylinder,
-// a quarter of the time each, then which of the two is felt, half the time each, so neither thing alone tells the answer. Each clue fits
-// its own shape alone among the pair: a cylinder's two flat ends and its roll are never set beside a cone, which rolls too, and a cube's
-// corners never beside a cone's point.
-const OM4_FEEL_PAIRS = [['sphere', 'cube'], ['sphere', 'cylinder'], ['sphere', 'cone'], ['cube', 'cylinder']];
+// a sixth of the time each, or a cylinder with a cone, a third of the time, then which of the two is felt, half the time each, so neither
+// thing alone tells the answer. Each clue fits its own shape alone among the pair: beside a cone, which rolls too, a cylinder's clue is its
+// two flat ends alone (OM4_FEEL_BESIDE), never its roll, and a cube's corners are never set beside a cone's point. The cylinder and cone
+// pair since pass OM's fix round (FB-S1): every pair before it held a ball or a block, so a child who knew only those two found the
+// other by ruling the known one out.
+const OM4_FEEL_PAIRS = [['sphere', 'cube'], ['sphere', 'cylinder'], ['sphere', 'cone'], ['cube', 'cylinder'], ['cylinder', 'cone'], ['cylinder', 'cone']];
 const OM4_FEEL = { sphere: 'It is round all over, and it rolls every way.', cube: 'It has flat sides and corners.', cylinder: 'It has two flat ends, and it rolls on its curved side.', cone: 'It has a point at the top.' };
+const OM4_FEEL_BESIDE = { 'cylinder cone': 'It has two flat ends.' };
 const OM4_FEEL_KIDS = [['Anouk', 'her'], ['Osman', 'his']];
 function om4Feel(rng) { const pair = pick(rng, OM4_FEEL_PAIRS); const sa = pick(rng, pair); const [so] = pair.filter((s) => s !== sa); const a = om4Pick(rng, sa); const o = om4Pick(rng, so); const [who, her] = pick(rng, OM4_FEEL_KIDS);
-  return { type: 'choice', story: `Listen. ${who} shuts ${her} eyes and feels something with ${her} hands. ${OM4_FEEL[sa]}`, prompt: 'Which one is it?', choices: shuffle(rng, [`real:${a}`, `real:${o}`]), answer: `real:${a}`, aboutWords: [`om4 feel ${[...pair].sort().join(' ')}`],
+  return { type: 'choice', story: `Listen. ${who} shuts ${her} eyes and feels something with ${her} hands. ${OM4_FEEL_BESIDE[`${sa} ${so}`] || OM4_FEEL[sa]}`, prompt: 'Which one is it?', choices: shuffle(rng, [`real:${a}`, `real:${o}`]), answer: `real:${a}`, aboutWords: [`om4 feel ${[...pair].sort().join(' ')}`],
     explain: `${om4Cap(om4The(a))}. It is a ${sa}, ${OM4_SOLIDS[sa].with}.`, visual: null, explainVisual: null,
     whyNot: { [`real:${o}`]: { name: om4Cap(om4The(o)), why: `is a ${so}, ${OM4_SOLIDS[so].with}.` } }, alsoRight: [] }; }
 Object.assign(GENERATORS, {
@@ -43880,13 +43901,16 @@ const om5Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const om5Toy = (t) => OM5_THINGS[t].toy;
 // A row of a table picked by its weight (w, 1 when none), so a bank's rows come as often as its comment says.
 const om5Weighed = (rng, rows) => { const tot = rows.reduce((s, r) => s + (r.w || 1), 0); let x = rng() * tot; for (const r of rows) { x -= r.w || 1; if (x < 0) return r; } return rows[rows.length - 1]; };
-// Which one is the shadow? Which one is the toy? Which one is the toy cat? A toy and its own shadow on the wall, either order; the shadow is
-// asked for half the time and the toy half (by the word toy or by its name, a quarter each), so a child who taps the dark one every time,
-// or the toy every time, is right half the time, as by chance. Keyed by the toy.
-const OM5_WHICH_ASK = ['shadow', 'shadow', 'toy', 'named'];
+// Which one is the shadow? Which one is the cat's shadow? Which one is the toy? Which one is the toy cat? A toy and its own shadow on the
+// wall, either order; the shadow is asked for half the time and the toy half, each by its word or by the toy's name, a quarter each, so
+// each side has five prompts (until pass OM's fix round the shadow had one and the toy five, and a round, which passes over the prompts
+// of the last two rounds, left the toy's prompts the more often: the child who always taps the colored toy was right 70.7 percent of the
+// time in later rounds, round one's FB-S2), and a child who taps the dark one every time, or the toy every time, is right half the time,
+// as by chance. Keyed by the toy.
+const OM5_WHICH_ASK = ['shadow', 'shadowNamed', 'toy', 'named'];
 function om5Which(rng) { const t = pick(rng, OM5_TOYS); const ask = pick(rng, OM5_WHICH_ASK); const toy = `shade:toy.${t}`; const sh = `shade:onwall.${t}`; const T = om5Name(t);
-  const answer = ask === 'shadow' ? sh : toy; const other = answer === sh ? toy : sh;
-  return { type: 'choice', story: null, prompt: ask === 'shadow' ? 'Which one is the shadow?' : ask === 'toy' ? 'Which one is the toy?' : `Which one is the ${om5Toy(t)}?`, choices: shuffle(rng, [toy, sh]), answer, aboutWords: [`om5 which ${t}`],
+  const answer = ask === 'shadow' || ask === 'shadowNamed' ? sh : toy; const other = answer === sh ? toy : sh;
+  return { type: 'choice', story: null, prompt: ask === 'shadow' ? 'Which one is the shadow?' : ask === 'shadowNamed' ? `Which one is the ${T}'s shadow?` : ask === 'toy' ? 'Which one is the toy?' : `Which one is the ${om5Toy(t)}?`, choices: shuffle(rng, [toy, sh]), answer, aboutWords: [`om5 which ${t}`],
     explain: answer === sh ? `The ${T}'s shadow. It is the dark shape on the wall, the shape of the ${T}.` : `The ${om5Toy(t)}. It is the toy itself, with its colors.`, visual: null, explainVisual: null,
     whyNot: { [other]: other === sh ? { name: `The ${T}'s shadow`, why: 'is a shadow, the dark shape on the wall.' } : { name: `The ${om5Toy(t)}`, why: 'is the toy itself, with its colors, not a dark shape.' } }, alsoRight: [] }; }
 // Look at Rania's toy cat. Which one is its shadow? (the toy above, three shadows to tap) or Look at this shadow. Whose shadow is it? (a
@@ -43910,11 +43934,14 @@ function om5Light(rng) { const t = pick(rng, OM5_TOYS); const r = pick(rng, OM5_
     explain: r.now ? `The ${T}'s shadow. The flashlight is on, and the ${T} blocks its light.` : 'The empty wall. The flashlight is off, and with no light, there is no shadow.',
     visual: { kind: 'shade', show: `wall.${t}.mid.${r.before}` }, explainVisual: null,
     whyNot: { [other]: r.now ? { name: 'The empty wall', why: 'would need the flashlight off, and it is on.' } : { name: `The ${T}'s shadow`, why: 'would need the flashlight on, and it is off.' } }, alsoRight: [] }; }
-// Yes or no, three kinds: the light (is there a shadow, or is it gone, when the flashlight is on or off: Yes and No a quarter each, no
-// picture) and this shadow (Is this the cat's shadow?, under a toy's shadow, the toy named the toy drawn half the time), about 44 percent
-// of the time each, and moving (a toy moves or stays put; does its shadow move, or stay still: each a quarter), about 11 percent. The story
-// says stays put and the question stay still, so no word of the story is in the question: every word of a question is Yes as often as No.
-// Keyed by kind and toy.
+// Yes or no, three kinds, a third of the time each (the rows' weights add to 24 a kind; until the fix round this said about 44, 44 and
+// 11 percent, which the weights never dealt): the light (is there a shadow, or is it gone, when the flashlight is on or off: Yes and No a
+// quarter each, no picture; a story first sets one of Rania's toys in front of the flashlight, any of the four a quarter of the time, so
+// the question is about a thing in the light, as lines 3, 13 and 14 have it: asked bare, with nothing in the light, line 2's lit empty
+// wall would answer No to "Is there a shadow when the flashlight is on?", pass OM's round one, FB-M1), this shadow (Is this the cat's
+// shadow?, under a toy's shadow, the toy named the toy drawn half the time), and moving (a toy moves or stays put; does its shadow move,
+// or stay still: each a quarter). The story says stays put and the question stay still, so no word of the story is in the question:
+// every word of a question is Yes as often as No. Keyed by kind and toy.
 const OM5_YN3 = [
   ...[['Is there a shadow when the flashlight is on?', true, 'no shadow with the flashlight on', 'a thing in the light makes a shadow'],
     ['Is there a shadow when the flashlight is off?', false, 'a shadow with the flashlight off', 'with no light, there is no shadow'],
@@ -43923,7 +43950,7 @@ const OM5_YN3 = [
   ...OM5_TOYS.flatMap((a) => OM5_TOYS.map((b) => ({ kind: 'this', named: a, drawn: b, yes: a === b, w: a === b ? 3 : 1 }))),
   ...OM5_TOYS.flatMap((t) => [[true, true], [true, false], [false, false], [false, true]].map(([moves, askMove]) => ({ kind: 'move', t, moves, askMove, yes: moves === askMove, w: 1.5 })))];
 function om5YesNo3(rng) { const r = om5Weighed(rng, OM5_YN3); const answer = r.yes ? 'Yes' : 'No'; const wrong = r.yes ? 'No' : 'Yes'; const choices = yesNo(rng);
-  if (r.kind === 'light') return { type: 'choice', story: null, prompt: r.prompt, choices, answer, aboutWords: ['om5 yesno light'], explain: `${answer}. ${om5Cap(r.rule)}.`, visual: null, explainVisual: null,
+  if (r.kind === 'light') return { type: 'choice', story: `Rania sets her ${om5Toy(pick(rng, OM5_TOYS))} in front of the flashlight.`, prompt: r.prompt, choices, answer, aboutWords: ['om5 yesno light'], explain: `${answer}. ${om5Cap(r.rule)}.`, visual: null, explainVisual: null,
     whyNot: { [wrong]: { name: wrong, why: `would mean ${r.wrong}, but ${r.rule}.` } }, alsoRight: [] };
   if (r.kind === 'this') { const A = om5Name(r.named); const D = om5Name(r.drawn); const has = OM5_THINGS[r.drawn].looks;
     return { type: 'choice', story: 'Look at this shadow.', prompt: `Is this the ${A}'s shadow?`, choices, answer, aboutWords: [`om5 yesno this ${r.drawn}`],
@@ -43939,7 +43966,9 @@ function om5YesNo3(rng) { const r = om5Weighed(rng, OM5_YN3); const answer = r.y
 function om5Told(rng) { const t = pick(rng, OM5_TOYS); const o = pick(rng, OM5_TOYS.filter((x) => x !== t)); const on = rng() < 2 / 3; const T = om5Name(t);
   const sh = `shade:onwall.${t}`; const sho = `shade:onwall.${o}`; const none = 'shade:onwall.none'; const answer = on ? sh : none;
   const whyNot = { [sho]: { name: `The ${om5Name(o)}'s shadow`, why: `has ${OM5_THINGS[o].looks}, the shape of the ${om5Toy(o)}.` } };
-  if (on) whyNot[none] = { name: 'The empty wall', why: 'would need the flashlight off, and Rania shines it.' }; else whyNot[sh] = { name: `The ${T}'s shadow`, why: 'would need the flashlight on, and it is off.' };
+  // With the flashlight off, both shadows are wrong for the one reason that the light is off (pass OM's fix round, FB-C5: the other toy's
+  // shadow was told by its shape, true but not why it is wrong there).
+  if (on) whyNot[none] = { name: 'The empty wall', why: 'would need the flashlight off, and Rania shines it.' }; else { whyNot[sh] = { name: `The ${T}'s shadow`, why: 'would need the flashlight on, and it is off.' }; whyNot[sho] = { name: `The ${om5Name(o)}'s shadow`, why: 'would need the flashlight on, and it is off.' }; }
   return { type: 'choice', story: on ? `Listen. Rania shines the flashlight on her ${om5Toy(t)}.` : `Listen. Rania turns the flashlight off, and her ${om5Toy(t)} sits in the dark.`, prompt: 'What does Rania see on the wall?',
     choices: shuffle(rng, [sh, sho, none]), answer, aboutWords: [`om5 told ${t}`],
     explain: on ? `The ${T}'s shadow. The ${T} blocks the flashlight's light, and its shadow has ${OM5_THINGS[t].looks}.` : 'The empty wall. With no light, there is no shadow.', visual: null, explainVisual: null, whyNot, alsoRight: [] }; }
@@ -43951,16 +43980,16 @@ function om5Side(rng) { const t = pick(rng, OM5_TOYS); const side = pick(rng, OM
   return { type: 'choice', story: 'Click! Seth turns the lamp on.', prompt: `Which picture shows the ${T}'s shadow?`, choices: shuffle(rng, [ans, near]), answer: ans, aboutWords: [`om5 side ${t}`],
     explain: `The shadow on the side away from the lamp. A shadow falls on the side away from the light.`, visual: { kind: 'shade', show: `lamp.${t}.${side}.off` }, explainVisual: null,
     whyNot: { [near]: { name: 'The shadow by the lamp', why: 'is on the lamp\'s side, but a shadow falls away from the light.' } }, alsoRight: [] }; }
-// Seth and his dad move the lamp to the other side (half the time; a lit floor lamp is a grown-up's to move, the cold pre-read's E1,
-// pass OM's fix round), or Seth leaves it where it is. Which picture shows the shadow now? The lamp on, the toy
+// Seth's dad moves the lamp to the other side (half the time; a lit floor lamp is a grown-up's to move, the cold pre-read's E1, pass OM's
+// fix round, which had Seth and his dad move it, and round one's FB-C11, which takes the child's hands off it), or Seth leaves it where it is. Which picture shows the shadow now? The lamp on, the toy
 // and its shadow above; the two tiles as at Which picture shows the duck's shadow. Moved, the shadow is on the lamp's old side; left, it
 // stays where it is. The lamp is on either side half the time, so neither the picture nor the words alone tell the answer. Keyed by the toy.
 function om5Move(rng) { const t = pick(rng, OM5_TOYS); const side = pick(rng, OM5_SIDES); const moved = rng() < 0.5; const now = moved ? side : om5Other(side);
   const ans = `shade:cast.${t}.${now}.lamp`; const other = `shade:cast.${t}.${om5Other(now)}.lamp`;
-  return { type: 'choice', story: moved ? 'Seth and his dad move the lamp to the other side.' : 'Seth leaves the lamp where it is.', prompt: 'Which picture shows the shadow now?', choices: shuffle(rng, [ans, other]), answer: ans, aboutWords: [`om5 move ${t}`],
+  return { type: 'choice', story: moved ? 'Seth\'s dad moves the lamp to the other side.' : 'Seth leaves the lamp where it is.', prompt: 'Which picture shows the shadow now?', choices: shuffle(rng, [ans, other]), answer: ans, aboutWords: [`om5 move ${t}`],
     explain: moved ? 'The shadow on the other side. The lamp moved to the other side, so the shadow moved to the other side too, away from the light.' : 'The shadow on the same side. The lamp stays where it is, so the shadow stays on the same side.',
     visual: { kind: 'shade', show: `lamp.${t}.${side}.on` }, explainVisual: null,
-    whyNot: { [other]: moved ? { name: 'The shadow on the same side', why: 'would need the lamp to stay put, and they moved it.' } : { name: 'The shadow on the other side', why: 'would need the lamp moved, and Seth left it where it is.' } }, alsoRight: [] }; }
+    whyNot: { [other]: moved ? { name: 'The shadow on the same side', why: 'would need the lamp to stay put, and Seth\'s dad moved it.' } : { name: 'The shadow on the other side', why: 'would need the lamp moved, and Seth left it where it is.' } }, alsoRight: [] }; }
 // Seth moves the toy close to the flashlight, or far from it, or leaves it where it is (a third of the time each). Which picture shows its
 // shadow on the wall now? The flashlight, the toy and its shadow at the middle size above; three walls, its big, middle-sized and small
 // shadows (om5Grow: near, middle, far). Keyed by the toy.
@@ -43996,7 +44025,7 @@ function om5YesNo4(rng) { const r = om5Weighed(rng, OM5_YN4); const answer = r.y
       explain: `${answer}. ${om5Cap(rule)}.`, visual: { kind: 'shade', show: `wall.${r.t}.mid.on` }, explainVisual: null,
       whyNot: { [wrong]: { name: wrong, why: 'would mean its shadow ' + (r.yes ? 'does not get ' : 'gets ') + r.ask + ', but ' + (r.to === 'close' ? 'close to the flashlight, a shadow gets bigger' : 'far from the flashlight, a shadow gets smaller') + '.' } }, alsoRight: [] }; }
   if (r.kind === 'side') { const rule = r.moved ? 'the lamp moved to the other side, so the shadow moved to the other side too' : 'the lamp stays where it is, so the shadow stays on the same side';
-    return { type: 'choice', story: r.moved ? 'Seth and his dad move the lamp to the other side.' : 'Seth leaves the lamp where it is.', prompt: r.askMove ? 'Does the shadow change sides?' : 'Does the shadow stay put?', choices, answer, aboutWords: [`om5 yesno side ${r.t}`],
+    return { type: 'choice', story: r.moved ? 'Seth\'s dad moves the lamp to the other side.' : 'Seth leaves the lamp where it is.', prompt: r.askMove ? 'Does the shadow change sides?' : 'Does the shadow stay put?', choices, answer, aboutWords: [`om5 yesno side ${r.t}`],
       explain: `${answer}. ${om5Cap(rule)}.`, visual: { kind: 'shade', show: `lamp.${r.t}.${side}.on` }, explainVisual: null,
       whyNot: { [wrong]: { name: wrong, why: `would mean the shadow ${r.askMove === r.yes ? 'stays on the same side' : 'moves to the other side'}, but ${r.moved ? 'the lamp moved to the other side' : 'the lamp stays where it is'}.` } }, alsoRight: [] }; }
   const rule = r.el === 'low' ? 'when the sun is low in the sky, shadows are long' : 'when the sun is high in the sky, shadows are short';
@@ -44082,21 +44111,34 @@ const om6Weighed = (rng, rows) => { const tot = rows.reduce((s, r) => s + (r.w |
 // A thing's tile, the moon in one of the shapes its lesson draws (pre-K 3: round or a thin curve; pre-K 4: round, half or a thin curve).
 const OM6_MOONS = { 3: ['moon-full', 'moon-thin'], 4: ['moon-full', 'moon-half', 'moon-thin'] };
 const om6Tile = (rng, is, age) => `sky:${is === 'moon' ? pick(rng, OM6_MOONS[age]) : is}`;
-// Each thing's name on a reason, and what a reason says of it: what it is or does, in the lesson's words.
+// Each thing's name on a reason, and what a reason says of it: what it does or what it is made of, in each age's own lesson words, never
+// the thing named again (pass OM's fix round, FB-C6: "The sun is the sun" told a child nothing). Pre-K 3's lines say the sun shines in
+// the day and keeps us warm, and the moon looks round or like a thin curve; pre-K 4's say the sun gives us daylight and the moon is a big
+// ball of rock. Neither age's reason names another thing (the sun's light), since a reason never says the answer's word.
 const OM6_NAME = { sun: 'The sun', moon: 'The moon', cloud: 'The cloud', stars: 'The stars' };
-const OM6_IS = { sun: 'is the sun, and it shines in the day.', moon: 'is the moon, and we often see it at night.', cloud: 'is a cloud, floating high in the sky.', stars: 'are stars, tiny dots of light far, far away.' };
-// Which one is the sun? Which one is the moon? Which one is a cloud? Which one shows the stars? Three things, the one asked and two others,
-// a quarter of the time each; the sun is never a tile beside a question that asks for the stars, since the sun is a star too, and so it
-// stands beside the moon or a cloud every time either is asked, so that no tile is tapped right more often than another by habit. Keyed by
-// the thing asked.
+const OM6_IS = { 3: { sun: 'shines in the day, and it keeps us warm.', moon: 'looks round, or like a thin curve, and we often see it at night.', cloud: 'floats high in the sky, and the wind moves it.', stars: 'look like tiny dots of light, far, far away.' },
+  4: { sun: 'gives us daylight, and it keeps us warm.', moon: 'is a big ball of rock, and we often see it at night.', cloud: 'floats high in the sky, and the wind moves it.', stars: 'look like tiny dots of light, far, far away.' } };
+// Which one is the sun? Which one is the moon? Which one is a cloud? Which one shows the stars? Three things, dealt as one of two sets, half
+// the time each: the sun, the moon and a cloud, or the moon, a cloud and the stars; each tile of the set is asked a third of the time.
+// The sun is never a tile beside a question that asks for the stars, since the sun is a star too, so the sun and the stars never stand
+// side by side. Each set tells nothing on its own (pass OM's fix round, FB-S8): until then the stars were offered beside the moon and a
+// cloud only when they were asked, so a child who went by the tiles alone (no sun on the screen, so the stars) read 63 percent of the
+// rounds right. The price: the sun and the stars are each asked a sixth of the time, the moon and a cloud a third. Keyed by the set and
+// the thing asked, six keys, so a triple dose that never says one key twice still deals each set's three asks alike (keyed by the thing
+// asked alone, a dose's four which questions asked each thing once, and the sun was the answer of half of its set's questions). The set
+// with the stars asks in its own words, Which one shows the moon? Which one shows a cloud? Which one shows the stars?, and the set with
+// the sun asks Which one is ...?, so each of the six questions comes a sixth of the time: a later round passes over the last two rounds'
+// questions by their words, and with one Which one is the moon? for both sets, the sun's question, the rarer, came up most in later
+// rounds and was the answer in 41 percent of its set's.
 const OM6_WHICH_ASK = { sun: 'Which one is the sun?', moon: 'Which one is the moon?', cloud: 'Which one is a cloud?', stars: 'Which one shows the stars?' };
+const OM6_WHICH_SHOWS = { moon: 'Which one shows the moon?', cloud: 'Which one shows a cloud?', stars: 'Which one shows the stars?' };
 const OM6_WHICH_SAY = { sun: 'The sun. It shines in the day, and it keeps us warm.', moon: 'The moon. We often see the moon at night.', cloud: 'The cloud. Clouds float high in the sky.', stars: 'The stars. Stars look like tiny dots of light.' };
-function om6Which(rng, age) { const ask = pick(rng, ['sun', 'moon', 'cloud', 'stars']);
-  const others = ask === 'stars' ? shuffle(rng, ['moon', 'cloud']) : ask === 'sun' ? shuffle(rng, ['moon', 'cloud', 'stars']).slice(0, 2) : ['sun', pick(rng, ['moon', 'cloud', 'stars'].filter((x) => x !== ask))];
-  const tiles = [ask, ...others].map((is) => [is, om6Tile(rng, is, age)]); const answer = tiles[0][1];
-  return { type: 'choice', story: null, prompt: OM6_WHICH_ASK[ask], choices: shuffle(rng, tiles.map(([, c]) => c)), answer, aboutWords: [`om6 which ${ask}`],
+const OM6_WHICH_SETS = [['sun', 'moon', 'cloud'], ['moon', 'cloud', 'stars']];
+function om6Which(rng, age) { const set = pick(rng, OM6_WHICH_SETS); const ask = pick(rng, set);
+  const tiles = [ask, ...set.filter((x) => x !== ask)].map((is) => [is, om6Tile(rng, is, age)]); const answer = tiles[0][1];
+  return { type: 'choice', story: null, prompt: set.includes('sun') ? OM6_WHICH_ASK[ask] : OM6_WHICH_SHOWS[ask], choices: shuffle(rng, tiles.map(([, c]) => c)), answer, aboutWords: [`om6 which ${set.includes('sun') ? 'sun set' : 'stars set'} ${ask}`],
     explain: OM6_WHICH_SAY[ask], visual: null, explainVisual: null,
-    whyNot: Object.fromEntries(tiles.slice(1).map(([is, c]) => [c, { name: OM6_NAME[is], why: OM6_IS[is] }])), alsoRight: [] }; }
+    whyNot: Object.fromEntries(tiles.slice(1).map(([is, c]) => [c, { name: OM6_NAME[is], why: OM6_IS[age][is] }])), alsoRight: [] }; }
 // Which picture shows the night sky? Which picture shows the day sky? A day sky (with the moon a third of the time) and a night sky (with no
 // moon, or the moon in a shape its lesson draws), half the time each asked. Keyed by the sky asked.
 const OM6_NIGHTS = { 3: ['night', 'night-full', 'night-thin'], 4: ['night', 'night-full', 'night-half', 'night-thin'] };
@@ -44115,20 +44157,26 @@ function om6When(rng, age) { const [at, night] = pick(rng, OM6_WHEN); const ans 
   const a = `sky:${ans}`; const w = `sky:${wrong}`;
   return { type: 'choice', story: null, prompt: age === 3 ? `Which one do we see ${at}?` : `Which of these do we see ${at}?`, choices: shuffle(rng, [a, w]), answer: a, aboutWords: [`om6 when ${at}`],
     explain: OM6_WHEN_SAY[ans], visual: null, explainVisual: null,
-    whyNot: { [w]: wrong === 'sun' ? { name: 'The sun', why: 'shines in the day, and we do not see it at night.' } : { name: 'The stars', why: 'shine at night, and we do not see them in the day.' } }, alsoRight: [] }; }
+    whyNot: { [w]: wrong === 'sun' ? { name: 'The sun', why: 'shines in the day, and we do not see it at night.' } : { name: 'The stars', why: 'are seen at night, when the sky is dark.' } }, alsoRight: [] }; }
 // Yes or no (pre-K 3), three kinds a third of the time each. This thing: Does this picture show the sun? the moon? a cloud? stars? under one
-// thing drawn, the thing named drawn three times in six (the sun's picture never asked about as stars), so a picture or a name alone tells
-// little. This sky: Is this the nighttime sky? Is this the daytime sky? under a sky drawn, half the time each. What we see: the sun shining at night
+// thing drawn (the sun's picture never asked about as stars), weighed by OM6_THIS_W3 so that each thing named is Yes half the time and
+// each thing drawn is asked about by its own name half the time, so a picture or a name alone tells nothing (pass OM's fix round, FB-C7:
+// with the thing named drawn three times in six, stars, never asked over the sun, were Yes 59.5 percent of their askings, and the sun's
+// picture was asked by its own name 58.5 percent). This sky: Is this the nighttime sky? Is this the daytime sky? under a sky drawn, half the time each. What we see: the sun shining at night
 // or in the day, the other stars at night or in the day, a quarter of the time each. Keyed by kind and thing. Each question names a word of four letters or more (picture, show,
 // daytime, nighttime), so a wrong answer's reason can name it back, and each reason stays within eighteen words.
 const OM6_THIS_THING = { sun: 'the sun', moon: 'the moon', cloud: 'a cloud', stars: 'stars' };
 const OM6_THIS_ASK = Object.fromEntries(Object.entries(OM6_THIS_THING).map(([k, t]) => [k, `Does this picture show ${t}?`]));
 const OM6_SEE3 = [['Do we see the sun shining at night?', false, 'the sun shines in the day', 'would mean the sun is shining at night, but the sun shines in the day.'],
-  ['Do we see the sun shining in the day?', true, 'the sun shines in the day', 'would mean the sun is not shining in the day, but the sun gives us daylight.'],
-  ['Do we see the other stars at night?', true, 'at night, the sky is dark, and we see the other stars', 'would mean the stars are hidden at night, but at night, we see the stars.'],
+  ['Do we see the sun shining in the day?', true, 'the sun shines in the day', 'would mean the sun is not shining in the day, but the sun shines in the day.'],
+  ['Do we see the other stars at night?', true, 'at night, the sky is dark, and we see the other stars', 'would mean we do not see the stars at night, but at night, we see the stars.'],
   ['Do we see the other stars in the day?', false, 'the sun\'s bright light hides the other stars in the day', 'would mean we see the stars in the day, but the sun\'s bright light hides them.']];
+// The this-thing rows' weights, named then drawn (stars over the sun never asked): each row and each column holds as much Yes as No.
+// Pre-K 3's sum to 20 and are dealt times 1.15, so the kind's share stays 23 of 69, a third.
+const OM6_THIS_W3 = { sun: { sun: 2, moon: 0.8, cloud: 0.8, stars: 0.4 }, moon: { sun: 1, moon: 3, cloud: 1.2, stars: 0.8 }, cloud: { sun: 1, moon: 1.2, cloud: 3, stars: 0.8 }, stars: { moon: 1, cloud: 1, stars: 2 } };
+const om6ThisRows = (W, k) => Object.entries(W).flatMap(([a, row]) => Object.entries(row).map(([b, w]) => ({ kind: 'this', named: a, drawn: b, yes: a === b, w: w * k })));
 const OM6_YN3 = [
-  ...['sun', 'moon', 'cloud', 'stars'].flatMap((a) => ['sun', 'moon', 'cloud', 'stars'].filter((b) => !(a === 'stars' && b === 'sun')).map((b) => ({ kind: 'this', named: a, drawn: b, yes: a === b, w: a === b ? 3 : 1 }))),
+  ...om6ThisRows(OM6_THIS_W3, 1.15),
   ...['night', 'day'].flatMap((a) => ['night', 'day'].map((b) => ({ kind: 'sky', named: a, drawn: b, yes: a === b, w: 5.75 }))),
   ...OM6_SEE3.map(([prompt, yes, rule, why]) => ({ kind: 'see', prompt, yes, rule, why, w: 5.75 }))];
 function om6ThisRow(rng, r, age) { const answer = r.yes ? 'Yes' : 'No'; const wrong = r.yes ? 'No' : 'Yes'; const pic = om6Tile(rng, r.drawn, age).slice(4); const named = OM6_THIS_THING[r.named]; const drawn = OM6_THIS_THING[r.drawn];
@@ -44164,7 +44212,15 @@ function om6Told(rng) { const sorts = ['day', 'day-moon', 'night', 'night-moon']
 // rain? (a cloud) Which one looks different from night to night? Which one is a big ball of rock? (the moon) Which one shows stars far,
 // far away? Which one looks like tiny dots of light? (the stars) Two facts a thing, so each is the answer a quarter of the time. Three things,
 // the one asked and two the facts rule out (a cloud never beside the moon's shapes, since clouds change shape too; the sun, a star but the
-// closest one, may stand beside stars far, far away). Keyed by the fact.
+// closest one, may stand beside stars far, far away), the two dealt by OM6_FACT_PAIRS. Keyed by the fact.
+// The pairs (pass OM's fix round, FB-S8): the moon's changing shape is asked only beside the sun and the stars, so that set of three
+// held the moon as its answer 55 percent of the time, and a child who went by the tiles alone read 45 percent of the bank right. Now the
+// sun's and the stars' facts stand in that set half the time, the moon's big ball of rock never, and each other pair a quarter (a third
+// for a cloud's facts), so the sun, the moon and the stars are each that set's answer a third of the time. A cloud is in every other set,
+// and never in that one, so it is the answer there 40 percent of the time; the tiles alone read 37.5 percent, the least any deal of these
+// facts gives (each set's likeliest answer summed: a third in the moon's set, and a cloud's two facts' share in the others).
+const OM6_FACT_PAIRS = { sun: [[['moon', 'stars'], 2], [['moon', 'cloud'], 1], [['cloud', 'stars'], 1]], stars: [[['moon', 'sun'], 2], [['moon', 'cloud'], 1], [['cloud', 'sun'], 1]],
+  cloud: [[['moon', 'stars'], 1], [['sun', 'moon'], 1], [['sun', 'stars'], 1]], rock: [[['cloud', 'stars'], 1], [['sun', 'cloud'], 1]], night: [[['sun', 'stars'], 1]] };
 const OM6_FACTS = [
   { ask: 'Which one gives us daylight?', is: 'sun', not: ['moon', 'cloud', 'stars'], say: 'The sun. The sun gives us daylight.', why: { moon: 'does not make its own light.', cloud: 'is made of tiny drops of water.', stars: 'are far, far away, tiny dots of light.' } },
   { ask: 'Which one is the star closest to us?', is: 'sun', not: ['moon', 'cloud', 'stars'], say: 'The sun. The sun is the star closest to us.', why: { moon: 'is not a star.', cloud: 'is not a star, and it is made of tiny drops of water.', stars: 'are far, far away.' } },
@@ -44175,7 +44231,8 @@ const OM6_FACTS = [
   { ask: 'Which one shows stars far, far away?', is: 'stars', not: ['moon', 'cloud', 'sun'], say: 'The stars. The other stars are far, far away.', why: { moon: 'is a big ball of rock.', cloud: 'is made of tiny drops of water.', sun: 'is so close that it looks big and bright.' } },
   { ask: 'Which one looks like tiny dots of light?', is: 'stars', not: ['sun', 'moon', 'cloud'], say: 'The stars. Stars look like tiny dots of light, because they are far, far away.', why: { sun: 'is so close that it looks big and bright.', moon: 'is a big ball of rock.', cloud: 'is made of tiny drops of water.' } },
 ];
-function om6Fact(rng) { const f = om6Weighed(rng, OM6_FACTS); const others = shuffle(rng, f.not).slice(0, 2); const tiles = [f.is, ...others].map((is) => [is, om6Tile(rng, is, 4)]);
+function om6Fact(rng) { const f = om6Weighed(rng, OM6_FACTS); const pairs = OM6_FACT_PAIRS[f.is === 'moon' ? (/rock/.test(f.ask) ? 'rock' : 'night') : f.is];
+  const others = shuffle(rng, om6Weighed(rng, pairs.map(([pr, w]) => ({ pr, w }))).pr); const tiles = [f.is, ...others].map((is) => [is, om6Tile(rng, is, 4)]);
   return { type: 'choice', story: null, prompt: f.ask, choices: shuffle(rng, tiles.map(([, c]) => c)), answer: tiles[0][1], aboutWords: [`om6 fact ${OM6_FACTS.indexOf(f)}`],
     explain: f.say, visual: null, explainVisual: null,
     whyNot: Object.fromEntries(tiles.slice(1).map(([is, c]) => [c, { name: OM6_NAME[is], why: f.why[is] }])), alsoRight: [] }; }
@@ -44190,21 +44247,28 @@ function om6Moon(rng) { const want = pick(rng, OM6_MOONS[4]); const tiles = OM6_
   return { type: 'choice', story: OM6_TONIGHT[want], prompt: 'Which picture shows the moon tonight?', choices: shuffle(rng, tiles), answer: `sky:${want}`, aboutWords: [`om6 moon ${want}`],
     explain: `${OM6_TONIGHT_NAME[want]}. Tonight the moon looks ${om6Looks(want)}.`, visual: null, explainVisual: null,
     whyNot: Object.fromEntries(OM6_MOONS[4].filter((t) => t !== want).map((t) => [`sky:${t}`, { name: OM6_TONIGHT_NAME[t], why: `is the moon when it looks ${om6Looks(t)}.` }])), alsoRight: [] }; }
-// Yes or no (pre-K 4), two kinds. This thing (three times in four): Does this picture show the sun? the moon? a cloud? stars? under one thing
-// drawn, the moon in any of its three shapes, as pre-K 3's. What it is (once in four): Is the sun a star? (Yes) Is the moon a star? (No)
-// Is the moon a big ball of rock? (Yes) Is the sun a big ball of rock? (No), a quarter of that time each, so the sun and the moon are each
-// Yes as often as No. Keyed by kind and thing.
+// Yes or no (pre-K 4), two kinds. This thing (28 of 32): Does this picture show the sun? the moon? a cloud? stars? under one thing drawn,
+// the moon in any of its three shapes, weighed by OM6_THIS_W4 so that each thing named is Yes half the time and each thing drawn is asked
+// about by its own name half the time (FB-C7, as pre-K 3's). What it is (4 of 32): Is the sun a star? (Yes) Is the moon a star? (No)
+// Does the sun make its own light? (Yes) Does the moon make its own light? (No), a quarter of that time each, each said on a line (3, 9
+// and 20). Pass OM's fix round (FB-S4) put the light rows in place of Is the moon a big ball of rock? and Is the sun a big ball of rock?,
+// since no line says what the sun is made of; a rock row alone would leave rock a word only ever Yes, and the fact bank still asks which
+// one is a big ball of rock. Since the sun is Yes in both of its rows and the moon No in both, the this rows weigh the sun and the moon
+// named twice as much as a cloud and the stars, so the word sun is Yes 60 percent of its askings and moon 40, inside the yes or no's 35
+// to 65. Keyed by kind and thing.
+const OM6_THIS_W4 = { sun: { sun: 4, moon: 2, cloud: 0.5, stars: 1.5 }, moon: { sun: 2, moon: 4, cloud: 1, stars: 1 }, cloud: { sun: 2, moon: 0.5, cloud: 3, stars: 0.5 }, stars: { moon: 1.5, cloud: 1.5, stars: 3 } };
 const OM6_YN4 = [
-  ...['sun', 'moon', 'cloud', 'stars'].flatMap((a) => ['sun', 'moon', 'cloud', 'stars'].filter((b) => !(a === 'stars' && b === 'sun')).map((b) => ({ kind: 'this', named: a, drawn: b, yes: a === b, w: a === b ? 3 : 1 }))),
-  { kind: 'star', is: 'sun', yes: true, w: 2.25 }, { kind: 'star', is: 'moon', yes: false, w: 2.25 }, { kind: 'rock', is: 'moon', yes: true, w: 2.25 }, { kind: 'rock', is: 'sun', yes: false, w: 2.25 }];
+  ...om6ThisRows(OM6_THIS_W4, 1),
+  { kind: 'star', is: 'sun', yes: true, w: 1 }, { kind: 'star', is: 'moon', yes: false, w: 1 }, { kind: 'light', is: 'sun', yes: true, w: 1 }, { kind: 'light', is: 'moon', yes: false, w: 1 }];
 function om6YesNo4(rng) { const r = om6Weighed(rng, OM6_YN4); const answer = r.yes ? 'Yes' : 'No'; const wrong = r.yes ? 'No' : 'Yes';
   if (r.kind === 'this') return om6ThisRow(rng, r, 4);
-  const rule = r.is === 'sun' ? 'the sun is a star, the star closest to us' : r.kind === 'star' ? 'the moon is not a star, and it shines with light from the sun' : 'the moon is a big ball of rock';
-  const what = r.kind === 'star' ? 'a star' : 'a big ball of rock';
-  // A wrong answer's reason, short enough to say in one breath (eighteen words at most): what it would mean, then what is so.
-  const so = r.is === 'sun' ? (r.kind === 'star' ? 'the sun is the star closest to us' : 'the sun is a star') : r.kind === 'rock' ? 'it is a big ball of rock' : 'the moon is a big ball of rock';
-  const would = r.kind === 'rock' && r.yes ? 'the moon is not made of rock' : `the ${r.is} is ${r.yes ? 'not ' : ''}${what}`;
-  return { type: 'choice', story: null, prompt: `Is the ${r.is} ${what}?`, choices: yesNo(rng), answer, aboutWords: [`om6 yesno ${r.kind} ${r.is}`],
+  // The rule the explanation says, what a wrong answer would mean, and what is so, each in the lines' words, each reason short enough to say
+  // in one breath (eighteen words at most).
+  const sun = r.is === 'sun'; const star = r.kind === 'star';
+  const rule = star ? (sun ? 'the sun is a star, the star closest to us' : 'the moon is not a star, and it shines with light from the sun') : sun ? 'the sun is a star, and it makes its own light' : 'the moon does not make its own light, and it shines with light from the sun';
+  const so = star ? (sun ? 'the sun is the star closest to us' : 'the moon is a big ball of rock') : sun ? 'the sun makes its own light' : 'the moon shines with light from the sun';
+  const would = star ? `the ${r.is} is ${r.yes ? 'not ' : ''}a star` : `the ${r.is} ${r.yes ? 'does not make' : 'makes'} its own light`;
+  return { type: 'choice', story: null, prompt: star ? `Is the ${r.is} a star?` : `Does the ${r.is} make its own light?`, choices: yesNo(rng), answer, aboutWords: [`om6 yesno ${r.kind} ${r.is}`],
     explain: `${answer}. ${om6Cap(rule)}.`, visual: null, explainVisual: null,
     whyNot: { [wrong]: { name: wrong, why: `would mean ${would}, but ${so}.` } }, alsoRight: [] }; }
 Object.assign(GENERATORS, {

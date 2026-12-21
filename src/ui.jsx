@@ -3334,6 +3334,10 @@ const om4Art = (t, e) => {
 // on flat side, the last thing at the bottom (a block on a block when there is one thing; a can standing on a drum's flat end), each
 // thing's flat top (OM4_TOP) under the next thing's flat foot (OM4_FOOT); side draws the first thing again at the end of the row, lying
 // on its side (a play cone, turned so its slanted side lies on the ground).
+// A cone lying down shows its round open end as an ellipse (OM4_END, pass OM's fix round, the picture read's SC-1): drawn standing, the
+// bottom is one shallow curve, and turned on its side that curve read as a wedge or a slice, not a cone that rolls round in a circle. The
+// ellipse spans the bottom's two corners, a darker shade of the thing's own color for the inside seen through the opening.
+const OM4_END = { playcone: { cx: 50, cy: 84, rx: 28, ry: 9, fill: '#B65F14' }, hat: { cx: 50, cy: 83, rx: 24, ry: 8, fill: '#C79A1A' } };
 const OM4_TOP = { block: 34, present: 34, drum: 34, can: 26 };
 const OM4_FOOT = { block: 76, present: 76, drum: 78, can: 82 };
 function OM4Thing({ show = [], size = 110, tile = false, paper = false, pose = null }) {
@@ -3353,7 +3357,7 @@ function OM4Thing({ show = [], size = 110, tile = false, paper = false, pose = n
   if (lying) return (
     <svg viewBox={`0 6 ${110 * cells} 86`} width={Math.round(size * 1.1 * cells)} height={Math.round(size * 0.86)} role="img" aria-label={`${items.map((t) => describeChoice(`real:${t}`)).join(', ')}, and ${describeChoice(`real:${lying}`)} on its side`} data-real={items.join(' ')} data-real-pose="side" style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
       {items.map((t, i) => <g key={i} data-om4-real={t} transform={`translate(${110 * i + 5} 0)`}>{om4Art(t, e)}</g>)}
-      <g data-om4-real={lying} data-om4-lying="" transform={`translate(${110 * items.length + 5} 24) rotate(-111.8 50 50)`}>{om4Art(lying, e)}</g>
+      <g data-om4-real={lying} data-om4-lying="" transform={`translate(${110 * items.length + 5} 24) rotate(-111.8 50 50)`}>{om4Art(lying, e)}{OM4_END[lying] ? <ellipse data-om4-end="" {...OM4_END[lying]} stroke={e} strokeWidth="2.6" /> : null}</g>
     </svg>
   );
   return (

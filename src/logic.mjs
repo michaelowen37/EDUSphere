@@ -43268,8 +43268,11 @@ function om2More3(rng) { const [a, b] = om2Diff(rng, 5); const rows = om2Two3(rn
   return { type: 'choice', story: null, prompt, choices: shuffle(rng, [`icon:${x}`, `icon:${y}`]), answer: `icon:${ans}`, aboutWords: om2Key(rows),
     explain: `The ${ans}. The ${ans} row is longer, with ${OM2_NUM[big]} pictures, so more friends like the ${ans} best.`, visual: { kind: 'graph', show: om2Token(rows) }, explainVisual: null,
     whyNot: { [`icon:${other}`]: { name: `The ${other}`, why: `row is shorter, with ${om2Pics(small, other)}, so fewer friends like the ${other} best.` } }, alsoRight: [] }; }
-// How many friends like the pig best? (pre-K 3) Two rows of one to five; the row asked is either one.
-function om2Count3(rng) { const rows = om2Two3(rng, 1 + Math.floor(rng() * 5), 1 + Math.floor(rng() * 5)); const [t, n] = pick(rng, rows); const choices = om2Numbers(rng, n, 5);
+// How many friends like the pig best? (pre-K 3) Two rows of one to five; the row asked is either one. When the two rows differ, the other
+// row's count is always one of the three numbers (round one's FA-S5, pass OM, fix engineer FXA): offered on only half of those, a child
+// who counted the top row, whichever row was asked, was right 80.0 percent of the time over 20,000 seeds.
+function om2Count3(rng) { const rows = om2Two3(rng, 1 + Math.floor(rng() * 5), 1 + Math.floor(rng() * 5)); const [t, n] = pick(rng, rows); const m = rows.find(([u]) => u !== t)[1];
+  const choices = m === n ? om2Numbers(rng, n, 5) : [n, m, pick(rng, Array.from({ length: 5 }, (_, k) => k + 1).filter((v) => v !== n && v !== m))].sort((p, q) => p - q).map(String);
   return { type: 'choice', story: null, prompt: `How many friends like the ${t} best?`, choices, answer: String(n), aboutWords: om2Key(rows),
     explain: om2CountSaid(n, t), visual: { kind: 'graph', show: om2Token(rows) }, explainVisual: null,
     whyNot: Object.fromEntries(choices.filter((c) => c !== String(n)).map((c) => [c, { name: om2Cap(OM2_NUM[Number(c)]), why: om2CountWhy(Number(c), n, t) }])), alsoRight: [] }; }

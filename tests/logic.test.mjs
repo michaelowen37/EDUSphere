@@ -28974,9 +28974,20 @@ const om5tLesson = async (cfg) => {
   const sunLook = (t) => String(t).split(L.SENTENCE_BREAK).filter((s) => /\blook\b[^.]*\bsun\b/i.test(s) && !/^Never look right at the sun\b/.test(s.trim()));
   const turn = script.find((l) => !l.show && /^Now you try/.test(l.say)); const tryIt = mod.lesson.paragraphs.find((p) => /^Try it/.test(p)) || '';
   const grownUp = (t) => /\bgrown-up\b/.test(t) && /never in anyone's eyes/.test(t);
-  bad.safety = [...unsafe(lessonText), ...unsafe(qText), ...shines(lessonText), ...sunLook(lessonText + qText), ...(turn && grownUp(turn.say) ? [] : ['the turn']), ...(grownUp(tryIt) ? [] : ['the try-it paragraph']),
+  // The flashlight warning on the line where the flashlight first shines (pass OM's fix round, FB-S9): the first spoken line that names
+  // a flashlight and says shine or shines comes before the turn and says "Never shine a flashlight in anyone's eyes." itself, so a child
+  // hears it before the lesson plays with the light, not only in the turn at its end (the sentence check above reads shine, never
+  // shines, and passed a line 2 without the warning).
+  const warnedFirst = (ls) => { const i = ls.findIndex((l) => /\bshines?\b/i.test(l.say) && /\bflashlights?\b/i.test(l.say)); const ti = ls.findIndex((l) => !l.show && /^Now you try/.test(l.say));
+    return i >= 0 && i < ti && String(ls[i].say).split(L.SENTENCE_BREAK).map((x) => x.trim()).includes('Never shine a flashlight in anyone\'s eyes.'); };
+  bad.safety = [...unsafe(lessonText), ...unsafe(qText), ...shines(lessonText), ...sunLook(lessonText + qText), ...(turn && grownUp(turn.say) ? [] : ['the turn']), ...(grownUp(tryIt) ? [] : ['the try-it paragraph']), ...(warnedFirst(script) ? [] : ['the flashlight warning where it first shines']),
     ...(cfg.sun ? (/Never look right at the sun/.test(script.map((l) => l.say).join(' ')) && /Never look right at the sun/.test(mod.lesson.paragraphs.join(' ')) ? [] : ['the sun warning']) : [])];
-  plants.safety = unsafe('a candle on the table').length === 1 && unsafe('the marbles roll').length === 1 && shines('Shine the flashlight at your friend.').length === 1 && sunLook('Look at the sun!').length === 1 && !grownUp('Now you try!');
+  // The warning's plants: taken off the line where the flashlight first shines (round one's plant in both lessons), and moved to the line
+  // after it, each caught.
+  const wi = script.findIndex((l) => /\bshines?\b/i.test(l.say) && /\bflashlights?\b/i.test(l.say)); const strip = (t) => String(t).replace(/ ?Never shine a flashlight in anyone's eyes\./, '');
+  const warnOff = script.map((l, i) => (i === wi ? { ...l, say: strip(l.say) } : l)); const warnLate = script.map((l, i) => (i === wi ? { ...l, say: strip(l.say) } : i === wi + 1 ? { ...l, say: `${l.say} Never shine a flashlight in anyone's eyes.` } : l));
+  plants.safety = unsafe('a candle on the table').length === 1 && unsafe('the marbles roll').length === 1 && shines('Shine the flashlight at your friend.').length === 1 && sunLook('Look at the sun!').length === 1 && !grownUp('Now you try!')
+    && wi >= 0 && strip(script[wi].say) !== script[wi].say && !warnedFirst(warnOff) && !warnedFirst(warnLate);
   // 9. The names (on their line, in no other lesson, story or picture row), the painting (its serial at its step, its alt the ledger's
   // scene, a grown-up right beside, the child's own hair never a crew, buzz or shaved cut) and the coloring page (the ledger's row).
   const { STORIES, COURSE_STORIES } = await import('../src/stories.mjs'); const LEDGER = readFileSync(new URL('../docs/ART-REQUESTS.md', import.meta.url), 'utf8');

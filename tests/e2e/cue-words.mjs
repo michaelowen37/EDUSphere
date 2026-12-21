@@ -127,7 +127,9 @@ const FLOORS = {
   // rows deal other questions at these seeds, so the cue shows after a first wrong tap at light 375 by 667 on 139 (pass NY's 140) and
   // after the right tap at dark 320 by 568 on 756 (757), with no word under the cue on any; they follow the code down, with this reason,
   // named in DECISIONS' Loosened bullet for pass OA.
-  cueScreens: { wrong: { 'light 320 by 568': 952, 'light 375 by 667': 242, 'dark 320 by 568': 973, 'dark 375 by 667': 295 }, right: { 'light 320 by 568': 1128, 'light 375 by 667': 564, 'dark 320 by 568': 1134, 'dark 375 by 667': 597 } },
+  // Since pass OM the wrong tap's floor at light 375 by 667 is 241, read on pass OM's final tree (242 on fix engineer FX2's copy, before
+  // the cold sample read's fix dealt other Taking away questions at these seeds); still a raise from pass OL's 139.
+  cueScreens: { wrong: { 'light 320 by 568': 952, 'light 375 by 667': 241, 'dark 320 by 568': 973, 'dark 375 by 667': 295 }, right: { 'light 320 by 568': 1128, 'light 375 by 667': 564, 'dark 320 by 568': 1134, 'dark 375 by 667': 597 } },
   // Since pass NF: the cue before a pick, the strips that keep room for the cue, the story pages read and those where the cue shows.
   // Since pass OB the cue before a pick at light 320 by 568 reads 7 (pass NR's tree read 9), with no word under the cue on any: the pass's
   // 45 new banks move the older banks' seeds this check samples, and its fix round made its own tiles one or two lines high, so fewer

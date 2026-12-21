@@ -28696,12 +28696,12 @@ const OM5T_LOOK_WORD = Object.keys(OM5T_LOOK).join('|');
 const om5tKey = (w) => { const x = String(w).replace(/^toy /, ''); return x === 'teddy bear' ? 'bear' : om5tOwn(OM5T_NAMES, x) ? x : null; };
 // The rules the lessons teach, said word for word: each true.
 const OM5T_TRUE = new Set(['A flashlight makes light.', 'A shadow is the dark shape behind a thing that blocks the light, where the light cannot reach.', 'A shadow is the dark shape behind a thing that blocks the light.',
-  'Every shadow has the same shape as the thing that makes it.', 'A shadow has the same shape as the thing that makes it.', 'A shadow moves when the thing moves.', 'With no light, there is no shadow, so when the flashlight is off, the shadow is gone.',
+  'Every shadow has the same shape as the thing that makes it.', 'A shadow has the same shape as the thing that makes it.', 'A shadow has the shape of the thing that makes it.', 'A shadow moves when the thing moves.', 'With no light, there is no shadow, so when the flashlight is off, the shadow is gone.',
   'It has the thing\'s shape, and with no light, there is no shadow.', 'That dark shape is a shadow.', 'A thing in the light makes a shadow.', 'With no light, there is no shadow.', 'A lamp, a flashlight and the sun all make light.',
   'Every shadow falls on the side away from the light.', 'A shadow falls on the side away from the light.', 'Move the lamp to the other side, and the shadow moves to the other side too.', 'The sun makes shadows outside.']);
 // Sentences that claim nothing: who plays, a turn, a safety rule, a look.
 const OM5T_GENERAL = [/^Rania plays with light and shadows with her teacher\.$/, /^Seth plays with light and shadows with his dad\.$/, /^She has a flashlight and her toys, a cat, a duck, a bunny and a teddy bear!$/,
-  /^Rania lays the flashlight on the floor, and it shines on the wall\.$/, /^Never shine a flashlight in anyone's eyes\.$/, /^Never look right at the sun(?:, because it can hurt your eyes)?\.$/, /^Look(?: at the wall)?!$/, /^Look at this shadow\.$/,
+  /^Rania lays the flashlight on the floor, and it shines on the wall\.$/, /^The flashlight stays right where it is, on the floor\.$/, /^Never shine a flashlight in anyone's eyes\.$/, /^Never look right at the sun(?:, because it can hurt your eyes)?\.$/, /^Look(?: at the wall)?!$/, /^Look at this shadow\.$/,
   /^Listen\.$/, /^Click!$/, /^Try it with a grown-up\.$/, /^Now you try, with your grown-up\.$/, /^Shine a flashlight at a wall\.$/, /^Shine a flashlight at a wall, never in anyone's eyes, and make a shadow with your hand!?\.?$/,
   /^Shine a flashlight at a toy, never in anyone's eyes, then move the light and (?:see|watch) where the shadow falls[.!]$/, /^Now Seth lays a flashlight on the floor and shines it at the wall\.$/];
 // The drawing of a shade token, measured: the side its shadow lies on, its height and its length (om5tSideDrawn, om5tHeight, om5tLength).
@@ -28758,7 +28758,7 @@ const om5tSentence = (s0, ctx) => { const s = String(s0).trim(); const out = [];
   const story = () => { ctx.story = om5tStoryOf(s, ctx.before); read = true; };
   if ((m = /^Rania turns the flashlight (on|off)\b/.exec(s))) { story(); ctx.on = m[1] === 'on'; }
   else if ((m = /^Seth turns the lamp (on|off)\.$/.exec(s))) { story(); ctx.on = m[1] === 'on'; }
-  else if ((m = /^Rania keeps the flashlight (on|off)\.$/.exec(s))) { story(); claim(ctx.on === (m[1] === 'on')); }
+  else if ((m = /^Rania keeps the flashlight (on|off)(?:\.$|, )/.exec(s))) { story(); claim(ctx.on === (m[1] === 'on')); }
   else if ((m = new RegExp(`^Rania shines the flashlight on her (${TW})\\.$`).exec(s))) { story(); ctx.on = true; ctx.drawn = om5tKey(m[1]); ctx.toy = ctx.drawn; }
   else if ((m = new RegExp(`^Rania sets her (${TW}) in front of the flashlight\\.$`).exec(s))) { read = true; ctx.toy = om5tKey(m[1]); ctx.drawn = ctx.toy; ctx.subject = ctx.toy; }
   else if ((m = new RegExp(`^Rania moves her (${TW})\\.$`).exec(s))) { story(); ctx.moves = true; ctx.subject = om5tKey(m[1]); }
@@ -29073,8 +29073,8 @@ const om5tLesson = async (cfg) => {
         ['p3-shade-yesno', { ...yn, visual: { kind: 'shade', show: `wall.${yn.visual.show.split('.')[1] === 'duck' ? 'cat' : 'duck'}.mid.on` } }],
         // The light asked bare, nothing in the light (FB-M1's question as first built): no answer derived.
         ['p3-shade-yesno', { story: null, visual: null, prompt: 'Is there a shadow when the flashlight is on?', choices: ['Yes', 'No'] }], ['p3-shade-told', { ...td, choices: Object.keys(OM5T_TOYS).filter((t) => t !== tt).map((t) => `shade:onwall.${t}`).slice(0, 2).concat('shade:onwall.none') }]]; },
-    linePlants: (swap, swapB) => [swap(/^A shadow has the same shape/, 'The cat has pointy ears and a long tail', 'The cat has long ears'), swap(/^The flashlight is off, and the bunny/, 'off? No!', 'off? Yes!'), swap(/^Rania sets her toy cat/, 'That dark shape is a shadow.', 'The cat likes the dark.'),
-      swap(/^Look at this shadow\. Is this/, 'so it is the bunny', 'so it is the duck'), swap(/^Click! Rania turns the flashlight off/, 'The empty wall,', 'The duck\'s shadow,'), swapB(/^Look at Rania's teddy bear/, 'onwall.duck'), swap(/^Rania turns the flashlight on, and it shines on the wall\. Rania moves/, 'its shadow moves too', 'its shadow stays still too')],
+    linePlants: (swap, swapB) => [swap(/^A shadow has the shape/, 'The cat has pointy ears and a long tail', 'The cat has long ears'), swap(/^The flashlight is off, and the bunny/, 'off? No!', 'off? Yes!'), swap(/^Rania sets her toy cat/, 'That dark shape is a shadow.', 'The cat likes the dark.'),
+      swap(/^Look at this shadow\. Is this/, 'so it is the bunny', 'so it is the duck'), swap(/^Click! Rania turns the flashlight off/, 'The empty wall,', 'The duck\'s shadow,'), swapB(/^Look at Rania's teddy bear/, 'onwall.duck'), swap(/^Rania turns the flashlight on, and it shines on the wall\. The flashlight stays right where it is, on the floor\. Rania moves/, 'its shadow moves too', 'its shadow stays still too')],
     questionPlants: (Q) => { const oth = (q) => q.choices.find((c) => c !== q.answer); const td = Q['p3-shade-told'].find((q) => /shines/.test(q.story)); const wh = Q['p3-shade-whose'].find((q) => /this shadow/.test(q.story)); const yn = Q['p3-shade-yesno'].find((q) => q.answer === 'No' && /^Is this/.test(q.prompt)); const lt = Q['p3-shade-light'][0];
       // FB-M1's question as first built: the light asked bare, nothing in the light, its reason "a thing in the light makes a shadow".
       const bare = Q['p3-shade-yesno'].find((q) => q.answer === 'Yes' && /when the flashlight is on\?$/.test(q.prompt));

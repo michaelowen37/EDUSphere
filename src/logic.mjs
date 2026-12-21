@@ -6845,7 +6845,7 @@ function PREK3_MODULES() { return [
     tagline: 'A dark shape where the light cannot reach',
     lesson: {
       paragraphs: ['A flashlight makes light. A shadow is the dark shape behind a thing that blocks the light, where the light cannot reach.',
-        'Every shadow has the same shape as the thing that makes it. The cat\'s shadow has pointy ears and a long tail, and the bunny\'s shadow has long ears.',
+        'The cat\'s shadow has pointy ears and a long tail, and the bunny\'s shadow has long ears. A shadow has the shape of the thing that makes it.',
         'A shadow moves when the thing moves. With no light, there is no shadow, so when the flashlight is off, the shadow is gone.',
         'Try it with a grown-up. Shine a flashlight at a wall, never in anyone\'s eyes, and make a shadow with your hand.'],
       keyIdea: 'A shadow is the dark shape behind a thing that blocks the light. It has the thing\'s shape, and with no light, there is no shadow.',
@@ -6860,7 +6860,7 @@ function PREK3_MODULES() { return [
         { say: 'Rania sets her toy cat in front of the flashlight. Look at the wall! There is a dark shape behind the cat. That dark shape is a shadow.', show: { kind: 'shade', show: 'wall.cat.mid.on' } },
         { say: 'The cat blocks the flashlight\'s light, so the light cannot reach the wall behind it. A shadow is the dark shape behind a thing that blocks the light.', show: { kind: 'shade', show: 'wall.cat.mid.on' } },
         // A shadow takes its thing's shape: each toy told by its own, the cat, the duck, the bunny and the teddy bear (OM5_THINGS' looks).
-        { say: 'A shadow has the same shape as the thing that makes it. Look! The cat has pointy ears and a long tail, and so does the cat\'s shadow!', show: { kind: 'pair', a: { kind: 'shade', show: 'toy.cat' }, b: { kind: 'shade', show: 'onwall.cat' } } },
+        { say: 'A shadow has the shape of the thing that makes it. Look! The cat has pointy ears and a long tail, and so does the cat\'s shadow!', show: { kind: 'pair', a: { kind: 'shade', show: 'toy.cat' }, b: { kind: 'shade', show: 'onwall.cat' } } },
         { say: 'Here are the toy duck and the duck\'s shadow, side by side. Both have a beak and a little tail, but only one has colors. Which one is the toy duck? The toy duck, the one with its colors! Which one is the duck\'s shadow? The duck\'s shadow is the dark shape on the wall, with no colors at all.', show: { kind: 'pair', a: { kind: 'shade', show: 'toy.duck' }, b: { kind: 'shade', show: 'onwall.duck' } } },
         { say: 'The bunny\'s shadow has long ears, like the bunny. And the teddy bear\'s shadow? It has round ears, like the teddy bear.', show: { kind: 'pair', a: { kind: 'shade', show: 'onwall.bunny' }, b: { kind: 'shade', show: 'onwall.bear' } } },
         // The which kind, its three ways in its bank's own words, each with its answer next.
@@ -6871,14 +6871,14 @@ function PREK3_MODULES() { return [
         // The light kind: off, then on, then kept as it is.
         // A pair with a wall scene in it stands stacked, the scene 170 wide (pass OM, the fix engineer, the screen read's B-S1); line 16's,
         // whose words are long, stands side by side across the whole card (full), since stacked its Next fell under a 375 by 667 phone's fold.
-        { say: 'Click! Rania turns the flashlight off, and the room goes dark. Which picture shows the wall now? The empty wall, since with no light, there is no shadow, and the duck sits in the dark.', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'wall.duck.mid.on', size: 170 }, b: { kind: 'shade', show: 'onwall.none', size: 100 } } },
+        { say: 'Click! Rania turns the flashlight off, and the room goes dark. Rania keeps the flashlight off, and the duck sits in the dark. Which picture shows the wall now? The empty wall, since with no light, there is no shadow.', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'wall.duck.mid.off', size: 170 }, b: { kind: 'shade', show: 'onwall.none', size: 100 } } },
         { say: 'Click! Rania turns the flashlight on, and the duck\'s shadow comes back. Rania keeps the flashlight on. Which picture shows the wall now? The duck\'s shadow, since the light still shines.', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'wall.duck.mid.on', size: 170 }, b: { kind: 'shade', show: 'onwall.duck', size: 100 } } },
         // The yes or no kind: the light, both ways.
         { say: 'The flashlight is off, and the bunny sits in the dark. Is there a shadow when the flashlight is off? No! Is the shadow gone when the flashlight is off? Yes, it is gone.', show: { kind: 'shade', show: 'wall.bunny.mid.off' } },
         { say: 'Now the flashlight is on, and it shines on the bunny. Is there a shadow when the flashlight is on? Yes! Is the shadow gone when the flashlight is on? No, the bunny\'s shadow is on the wall.', show: { kind: 'shade', show: 'wall.bunny.mid.on' } },
         // The yes or no kind: this shadow, and a toy that moves or stays still.
         { say: 'Look at this shadow. Is this the cat\'s shadow? No! It has long ears, so it is the bunny\'s shadow.', show: { kind: 'shade', show: 'onwall.bunny' } },
-        { say: 'Rania turns the flashlight on, and it shines on the wall. Rania moves her teddy bear. Does its shadow move? Yes! The teddy bear moves, so its shadow moves too. Now Rania\'s teddy bear stays put, right where it is. Does its shadow stay still? Yes, it stays still too.', show: { kind: 'pair', full: true, a: { kind: 'shade', show: 'wall.bear.mid.on.left' }, b: { kind: 'shade', show: 'wall.bear.mid.on.right' } } },
+        { say: 'Rania turns the flashlight on, and it shines on the wall. The flashlight stays right where it is, on the floor. Rania moves her teddy bear. Does its shadow move? Yes! The teddy bear moves, so its shadow moves too. Now Rania\'s teddy bear stays put, right where it is. Does its shadow stay still? Yes, it stays still too.', show: { kind: 'pair', full: true, a: { kind: 'shade', show: 'wall.bear.mid.on.left' }, b: { kind: 'shade', show: 'wall.bear.mid.on.right' } } },
         // The told kind: a story heard, with the wall it tells.
         { say: 'Listen. Rania shines the flashlight on her toy bunny. What does Rania see on the wall? The bunny\'s shadow!', show: { kind: 'shade', show: 'onwall.bunny' } },
         { say: 'Now you try, with your grown-up. Shine a flashlight at a wall, never in anyone\'s eyes, and make a shadow with your hand!', show: null },
@@ -43905,7 +43905,9 @@ function om5YesNo3(rng) { const r = om5Weighed(rng, OM5_YN3); const answer = r.y
 function om5Told(rng) { const t = pick(rng, OM5_TOYS); const o = pick(rng, OM5_TOYS.filter((x) => x !== t)); const on = rng() < 2 / 3; const T = om5Name(t);
   const sh = `shade:onwall.${t}`; const sho = `shade:onwall.${o}`; const none = 'shade:onwall.none'; const answer = on ? sh : none;
   const whyNot = { [sho]: { name: `The ${om5Name(o)}'s shadow`, why: `has ${OM5_THINGS[o].looks}, the shape of the ${om5Toy(o)}.` } };
-  if (on) whyNot[none] = { name: 'The empty wall', why: 'would need the flashlight off, and Rania shines it.' }; else whyNot[sh] = { name: `The ${T}'s shadow`, why: 'would need the flashlight on, and it is off.' };
+  // With the flashlight off, both shadows are wrong for the one reason that the light is off (pass OM's fix round, FB-C5: the other toy's
+  // shadow was told by its shape, true but not why it is wrong there).
+  if (on) whyNot[none] = { name: 'The empty wall', why: 'would need the flashlight off, and Rania shines it.' }; else { whyNot[sh] = { name: `The ${T}'s shadow`, why: 'would need the flashlight on, and it is off.' }; whyNot[sho] = { name: `The ${om5Name(o)}'s shadow`, why: 'would need the flashlight on, and it is off.' }; }
   return { type: 'choice', story: on ? `Listen. Rania shines the flashlight on her ${om5Toy(t)}.` : `Listen. Rania turns the flashlight off, and her ${om5Toy(t)} sits in the dark.`, prompt: 'What does Rania see on the wall?',
     choices: shuffle(rng, [sh, sho, none]), answer, aboutWords: [`om5 told ${t}`],
     explain: on ? `The ${T}'s shadow. The ${T} blocks the flashlight's light, and its shadow has ${OM5_THINGS[t].looks}.` : 'The empty wall. With no light, there is no shadow.', visual: null, explainVisual: null, whyNot, alsoRight: [] }; }

@@ -131,10 +131,10 @@ Reviewed to the full standard so far: 285 of 1680 items; first pass only (accura
 |  | PK4 | First steps | First, last, in front and behind (`first-and-last`) | 0 | The toy parade (S4407) | 0 | p4-line-who, p4-line-word, p4-line-where, p4-line-tap, p4-line-yesno |
 |  | PK4 | First steps | Which holds more? (`holds-more`) | 0 | A lake for Dad (S4427) | 0 | p4-hold-spill, p4-hold-room, p4-hold-yesno, p4-hold-what, p4-hold-full |
 |  | PK4 | First steps | Which is heavier? (`which-is-heavier`) | 0 | Who can lift an elephant? (S4437) | 0 | p4-weigh-which, p4-weigh-more, p4-weigh-yesno, p4-weigh-down, p4-weigh-what |
-|  | PK4 | First steps | Morning and afternoon (`morning-and-afternoon`) | 1 | Where did the sunny spot go? (S4447) | 0 | p4-day-part, p4-day-sky, p4-day-before, p4-day-yesno, p4-day-next |
-|  | PK4 | First steps | Reading a picture graph (`reading-a-picture-graph`) | 4 | One more bird (S4457) | 0 | p4-graph-most, p4-graph-count, p4-graph-yesno, p4-graph-join, p4-graph-tells |
+|  | PK4 | First steps | Morning and afternoon (`morning-and-afternoon`) | 1 | The sunny spot (S4447) | 0 | p4-day-part, p4-day-sky, p4-day-before, p4-day-yesno, p4-day-next |
+|  | PK4 | First steps | Reading a picture graph (`reading-a-picture-graph`) | 4 | Fiona's card (S4457) | 0 | p4-graph-most, p4-graph-count, p4-graph-yesno, p4-graph-join, p4-graph-tells |
 |  | PK4 | First steps | Adding to (`adding-to-5`) | 0 | A dot for each ladybug (S4462) | 0 | p4-add-now, p4-add-which, p4-add-yesno, p4-add-story, p4-add-make |
-|  | PK4 | First steps | Taking away (`taking-from-5`) | 0 | The little gray one (S4467) | 0 | p4-take-left, p4-take-which, p4-take-yesno, p4-take-story, p4-take-make |
+|  | PK4 | First steps | Taking away (`taking-from-5`) | 0 | The kittens next door (S4467) | 0 | p4-take-left, p4-take-which, p4-take-yesno, p4-take-story, p4-take-make |
 |  | PK4 | First steps | Where shadows fall (`where-shadows-fall`) | 0 | The giant dinosaur (S4482) | 0 | p4-shade-side, p4-shade-move, p4-shade-size, p4-shade-sun, p4-shade-yesno |
 |  | PK4 | First steps | Sun, moon, clouds and stars (`sun-moon-clouds-stars`) | 1 | Only a cloud (S4492) | 0 | p4-sky-which, p4-sky-fact, p4-sky-when, p4-sky-moon, p4-sky-yesno |
 |  | PK4 | First steps | Count to thirty (`count-to-thirty`) | 0 | The wobbly flamingo (S4352) | 0 | p4-thirty-next, p4-thirty-after, p4-thirty-missing, p4-thirty-right, p4-thirty-yesno |
@@ -1670,7 +1670,7 @@ Reviewed to the full standard so far: 285 of 1680 items; first pass only (accura
 |  | `w-early-is-heavy-good` | Heavy things are hard to lift. Is it good that some things are heavy? |
 |  | `w-early-does-everything-weigh` | A rock weighs a lot. A feather weighs a little. Does everything weigh something? |
 |  | `w-early-is-later-long` | Later means some time from now. Does later feel like a long time? |
-|  | `w-early-like-them-both` | You like the dog and the pig just the same. But you get one picture for the graph. Is it okay to pick just one? |
+|  | `w-early-like-them-both` | You like the dog and the pig just the same. But your teacher asks you to pick the one you like best. Is it okay to pick just one? |
 |  | `w-early-best-part-of-the-day` | Morning comes before lunch. Afternoon comes after lunch. Which is the best part of the day? |
 |  | `w-early-is-the-most-the-best` | The most friends like the dog best. Does that make the dog the best animal? |
 |  | `w-early-is-one-more-a-lot` | Three ducks swim in a pond. One more duck comes. Is one more a little, or a lot? |

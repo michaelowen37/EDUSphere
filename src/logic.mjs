@@ -6872,7 +6872,9 @@ function PREK3_MODULES() { return [
         // The light kind: off, then on, then kept as it is.
         // A pair with a wall scene in it stands stacked, the scene 170 wide (pass OM, the fix engineer, the screen read's B-S1); line 16's,
         // whose words are long, stands side by side across the whole card (full), since stacked its Next fell under a 375 by 667 phone's fold.
-        { say: 'Click! Rania turns the flashlight off, and the room goes dark. Rania keeps the flashlight off, and the duck sits in the dark. Which picture shows the wall now? The empty wall, since with no light, there is no shadow.', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'wall.duck.mid.off', size: 170 }, b: { kind: 'shade', show: 'onwall.none', size: 100 } } },
+        // Line 11 keeps to line 12's length (33 words): with "the room goes dark" as well, 40 words, its Next fell under the scroll
+        // cue on a 375 by 667 phone (pass OM, fix engineer FXB, cue-words); the duck in the dark is named, since its scene draws it.
+        { say: 'Click! Rania turns the flashlight off, and the duck sits in the dark. Rania keeps the flashlight off. Which picture shows the wall now? The empty wall, since with no light, there is no shadow.', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'wall.duck.mid.off', size: 170 }, b: { kind: 'shade', show: 'onwall.none', size: 100 } } },
         { say: 'Click! Rania turns the flashlight on, and the duck\'s shadow comes back. Rania keeps the flashlight on. Which picture shows the wall now? The duck\'s shadow, since the light still shines.', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'wall.duck.mid.on', size: 170 }, b: { kind: 'shade', show: 'onwall.duck', size: 100 } } },
         // The yes or no kind: the light, both ways.
         { say: 'The flashlight is off, and the bunny sits in the dark. Is there a shadow when the flashlight is off? No! Is the shadow gone when the flashlight is off? Yes, it is gone.', show: { kind: 'shade', show: 'wall.bunny.mid.off' } },

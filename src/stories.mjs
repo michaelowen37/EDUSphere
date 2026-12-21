@@ -9386,7 +9386,7 @@ STORIES['now-next-later'] = {
     'Not yet, said Dad. Now we eat breakfast. Next we go to the park, and Grandma comes later, after lunch.',
     'Carmen ate one bite and ran to the window. No Grandma! Later felt very far away.',
     'So Carmen made a row on the table to help her think. Her spoon went first, for breakfast. Beside it went her sun hat, for the park, and last came Grandma\'s blue cup.',
-    'Carmen touched each one. Breakfast is now, the park is next, and Grandma is later, she told Dad. So Grandma is not next, said Carmen, and she ate her breakfast.',
+    'Carmen touched each one and told Dad, Breakfast is now, the park is next, and Grandma is later. So Grandma is not next! Then she ate her breakfast.',
     'After breakfast, the spoon went into the sink. After the park with Dad, the sun hat went on its hook. Then came lunch, and only the blue cup was left.',
     'Ding-dong! Carmen ran to the door with Dad, and there stood Grandma. You are here now, said Carmen, and she hugged her tight. Then she brought Grandma her blue cup.',
     'Now is what we do right now, next comes right after, and later is some time from now.',
@@ -9396,7 +9396,7 @@ STORIES['now-next-later'] = {
     '[in a deep, kind voice, gently] Not yet, said Dad. Now we eat breakfast. Next we go to the park, and Grandma comes later, after lunch.',
     '[playful] Carmen ate one bite and ran to the window. [disappointed] No Grandma! [slowly] Later felt very far away.',
     '[pause] [thoughtful] So Carmen made a row on the table to help her think. [calmly] Her spoon went first, for breakfast. Beside it went her sun hat, for the park, and last came Grandma\'s blue cup.',
-    '[calmly] Carmen touched each one. [in a small, bright voice, thoughtful] Breakfast is now, the park is next, and Grandma is later, she told Dad. [in a small, bright voice, proudly] So Grandma is not next, said Carmen, [calmly] and she ate her breakfast.',
+    '[calmly] Carmen touched each one and told Dad, [in a small, bright voice, thoughtful] Breakfast is now, the park is next, and Grandma is later. [in a small, bright voice, proudly] So Grandma is not next! [calmly] Then she ate her breakfast.',
     '[cheerful] After breakfast, the spoon went into the sink. After the park with Dad, the sun hat went on its hook. [slowly] Then came lunch, and only the blue cup was left.',
     '[surprised] Ding-dong! [cheerful] Carmen ran to the door with Dad, and there stood Grandma. [in a small, bright voice, delighted] You are here now, said Carmen, [warmly] and she hugged her tight. Then she brought Grandma her blue cup.',
     '[slowly, warmly] Now is what we do right now, next comes right after, and later is some time from now.',
@@ -9434,7 +9434,8 @@ STORIES['morning-and-afternoon'] = {
   ],
 };
 // Pass OM (writer WA), our-class-graph. A dog or a fish? Mom will paint a dog or a fish on the toy box, and Cruz asks the
-// family; the answers mix up in his head, so he lays down one picture card for each person, each card the same size, the dog row
+// family, Mom, Dad and Grandpa (since round one's fixes all three are asked in the words before he remembers three answers; he
+// had asked two); the answers mix up in his head, so he lays down one picture card for each person, each card the same size, the dog row
 // and the fish row starting at the same edge of the rug, and he reads the longer row himself. Mom says only what she likes best.
 // The cards are picture cards as big as a hand; the paint and the brush stay with Mom. Three cards and one card are the
 // only counts a picture shows, after Cruz has counted them.
@@ -9445,21 +9446,21 @@ STORIES['our-class-graph'] = {
   alt: 'A mom kneeling by a plain wooden toy box with a paintbrush in her hand, asking her small boy a question, the boy standing beside the box',
   words: [
     'Mom had a paintbrush and a plain toy box. Should I paint a dog or a fish on the lid? she asked. Cruz, will you ask everybody?',
-    'Cruz asked Dad, and he asked Grandpa. But when he ran back, the answers were all mixed up in his head. Was it dog, dog, fish, or fish, fish, dog?',
+    'Cruz asked Mom and Dad, and then Grandpa. But when he ran back, the answers were all mixed up in his head. Was it dog, dog, fish, or fish, fish, dog?',
     'So Cruz got his picture cards, all the same size. This time he laid down one card for each person.',
     'I like the dog best, said Mom, so one dog card went on the rug. Dad liked the dog too, and his card went beside hers. Grandpa liked the fish, so his fish card started a new row, under the dog row.',
     'Cruz liked the dog best himself, and in the dog row went his own card. Both rows started at the edge of the rug.',
-    'Cruz said, The dog row is longer! One, two, three in the dog row, he said, and one fish card for Grandpa.',
+    'Cruz said, The dog row is longer! One, two, three in the dog row, and one fish card for Grandpa.',
     'So Mom painted a big brown dog on the lid. In the corner she painted one little fish, for Grandpa.',
     'One picture for each person, in its row, and the longer row has more.',
   ],
   audio: [
     '[warmly] Mom had a paintbrush and a plain toy box. [in a soft, smiling voice, curious] Should I paint a dog or a fish on the lid? she asked. Cruz, will you ask everybody?',
-    '[cheerful] Cruz asked Dad, and he asked Grandpa. [slowly] But when he ran back, the answers were all mixed up in his head. [puzzled] Was it dog, dog, fish, or fish, fish, dog?',
+    '[cheerful] Cruz asked Mom and Dad, and then Grandpa. [slowly] But when he ran back, the answers were all mixed up in his head. [puzzled] Was it dog, dog, fish, or fish, fish, dog?',
     '[pause] [thoughtful] So Cruz got his picture cards, all the same size. [calmly] This time he laid down one card for each person.',
     '[in a soft, smiling voice, cheerful] I like the dog best, said Mom, [calmly] so one dog card went on the rug. Dad liked the dog too, and his card went beside hers. Grandpa liked the fish, so his fish card started a new row, under the dog row.',
     '[warmly] Cruz liked the dog best himself, and in the dog row went his own card. [calmly] Both rows started at the edge of the rug.',
-    'Cruz said, [in a quick, bright voice, excited] The dog row is longer! [in a quick, bright voice, proudly] One, two, three in the dog row, he said, and one fish card for Grandpa.',
+    'Cruz said, [in a quick, bright voice, excited] The dog row is longer! [in a quick, bright voice, proudly] One, two, three in the dog row, and one fish card for Grandpa.',
     '[cheerful] So Mom painted a big brown dog on the lid. [warmly] In the corner she painted one little fish, for Grandpa.',
     '[slowly, warmly] One picture for each person, in its row, and the longer row has more.',
   ],
@@ -9519,7 +9520,7 @@ STORIES['adding-to-5'] = {
   audio: [
     '[warmly] Dinah and Mom were watering the garden when Dinah saw two ladybugs on a big green leaf.',
     '[cheerful] She ran for paper and a red crayon, and she drew two red dots, one for each ladybug.',
-    '[slowly] But when she looked up, another ladybug was walking onto the leaf. [in a high, merry voice, puzzled] That is not right, said Dinah, frowning at her paper. [in a high, merry voice, surprised] One more ladybug came!',
+    '[slowly] But when she looked up, another ladybug was walking onto the leaf. [in a high, merry voice, puzzled] That is not right, said Dinah, [calmly] frowning at her paper. [in a high, merry voice, surprised] One more ladybug came!',
     '[pause] [calmly] So she drew one more dot, and then she counted them all. [in a high, merry voice, thoughtful] One, two, three, said Dinah. [in a high, merry voice, proudly] Two and one more make three!',
     '[surprised] Whirr! [playful] Two more ladybugs landed on the leaf. Dinah laughed out loud and drew two more dots.',
     '[calmly] She touched each dot as she counted. [in a high, merry voice, delighted] One, two, three, four, five, said Dinah, and three and two more make five!',
@@ -9529,7 +9530,7 @@ STORIES['adding-to-5'] = {
 };
 // Pass OM (writer WA), taking-from-5. The little gray one: Ibrahim counts five kittens in the basket next door; two go to a new
 // home, and the next morning he says five without looking, then stops himself: some went away, so he must count the ones that are
-// still here. Five take away two leaves three, and later three take away two leaves one, both sums the lesson's own. Dad says
+// still there (the lesson's own word, and he is at his own breakfast table when he says it). Five take away two leaves three, and later three take away two leaves one, both sums the lesson's own. Dad says
 // only that the last kitten is theirs. Each kitten is its own color (gray, orange, black, white and striped), so a painting keeps
 // each count plain; a grown-up is beside the basket in every picture, and the kittens stay in the basket or in a lap.
 STORIES['taking-from-5'] = {
@@ -9538,20 +9539,20 @@ STORIES['taking-from-5'] = {
   title: 'The little gray one', art: 'S4467', cast: [],
   alt: 'A small boy kneeling by a wide basket of five kittens in a soft heap, one gray, one orange, one black, one white and one striped, his neighbor sitting beside the basket',
   words: [
-    'Next door, the neighbor had a basket of kittens, all in one soft heap. Ibrahim counted the heads. One, two, three, four, five!',
+    'Next door, the neighbor had a basket of kittens, all in one soft heap. They were big enough for new homes now. Ibrahim counted the heads. One, two, three, four, five!',
     'That day, a family came and took two kittens home.',
-    'The next morning, Dad asked, How many kittens are next door now? Five, said Ibrahim, and he did not even look.',
-    'Then he stopped. No, wait, said Ibrahim. Some went away, so there are fewer, and I have to count the ones that are still here!',
+    'The next morning, Dad asked, How many kittens are next door now? Five, said Ibrahim, and he did not even go and look.',
+    'Then he stopped. No, wait, said Ibrahim. Some went away, so there are fewer, and I have to count the ones that are still there!',
     'He went to the basket with Dad and counted. One, two, three, said Ibrahim. Five take away two leaves three!',
     'After lunch, two more kittens went to new homes, and Ibrahim looked again. Three take away two leaves one, he said, the little gray one.',
     'Dad smiled. That one is coming home with us, he said. Ibrahim sat down, and he held the little gray kitten very gently in his lap.',
     'When some go away, count only the ones that are left.',
   ],
   audio: [
-    '[warmly] Next door, the neighbor had a basket of kittens, all in one soft heap. [calmly] Ibrahim counted the heads. [in a clear, sunny voice, excited] One, two, three, four, five!',
+    '[warmly] Next door, the neighbor had a basket of kittens, all in one soft heap. They were big enough for new homes now. [calmly] Ibrahim counted the heads. [in a clear, sunny voice, excited] One, two, three, four, five!',
     '[calmly] That day, a family came and took two kittens home.',
-    '[calmly] The next morning, Dad asked, [in a deep, easy voice, curious] How many kittens are next door now? [in a clear, sunny voice, cheerful] Five, said Ibrahim, [playful] and he did not even look.',
-    '[pause] [slowly] Then he stopped. [in a clear, sunny voice, surprised] No, wait, said Ibrahim. [in a clear, sunny voice, thoughtful] Some went away, so there are fewer, and I have to count the ones that are still here!',
+    '[calmly] The next morning, Dad asked, [in a deep, easy voice, curious] How many kittens are next door now? [in a clear, sunny voice, cheerful] Five, said Ibrahim, [playful] and he did not even go and look.',
+    '[pause] [slowly] Then he stopped. [in a clear, sunny voice, surprised] No, wait, said Ibrahim. [in a clear, sunny voice, thoughtful] Some went away, so there are fewer, and I have to count the ones that are still there!',
     '[calmly] He went to the basket with Dad and counted. [in a clear, sunny voice, thoughtful] One, two, three, said Ibrahim. [in a clear, sunny voice, proudly] Five take away two leaves three!',
     '[calmly] After lunch, two more kittens went to new homes, and Ibrahim looked again. [in a clear, sunny voice, gently] Three take away two leaves one, he said, the little gray one.',
     '[warmly] Dad smiled. [in a deep, easy voice, warmly] That one is coming home with us, he said. [slowly] Ibrahim sat down, and he held the little gray kitten very gently in his lap.',

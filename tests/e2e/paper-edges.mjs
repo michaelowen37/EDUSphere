@@ -144,7 +144,12 @@ const DEEP_GOLD = ((/const paperGold = \(\) => \(C\.mode === 'dark' \? '(#[0-9A-
 // percent of rounds), so its yes or no, not-a-copy and heard banks have fewer different questions (54, 36 and 36, from 72, 54 and 48) and
 // seeds 1 to 80 first show 14 drawings fewer on the paper, all pre-K 3's copy pictures, since no other change of this round changes what
 // a bank deals.
-const FLOORS = { drawings: 2725, kinds: 29, diagrams: 2773, diagramKinds: 31, guides: 2377, boxes: 768, sheets: 471, palette: 99, where: 220 };
+// Since pass OM (its full records read, from fix engineer FX2's two runs alone, on commits 9f6992c and 2c1b877, December 21, 2026, which
+// read the same) the drawings, kinds, boxes and sheets floors are the counts read, where pass OI's had stood through passes OJ and OK:
+// 3,336 drawings of 38 kinds (fill and hold since pass OJ, weigh and scale since pass OK, and pass OM's own), 1,195 drawings in More
+// Info's boxes in 704 sheets; the diagrams (2,773 of 31 kinds), the guides (2,377), the palette (99) and the where pictures (220) read
+// as they were.
+const FLOORS = { drawings: 3336, kinds: 38, diagrams: 2773, diagramKinds: 31, guides: 2377, boxes: 1195, sheets: 704, palette: 99, where: 220 };
 // A picture's fields that only place or size it (a pair's frame, a step's number, a lesson's caption) are no part of its drawing, and a
 // name's #2 only tells two of one picture apart.
 const LAYOUT = ['size', 'step', 'frame', 'snap', 'gap', 'grow', 'tight', 'align', 'caption', 'another'];

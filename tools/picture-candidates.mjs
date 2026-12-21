@@ -11,7 +11,7 @@ const EARLY = ['PK3', 'PK4', 'K', '1', '2'];
 // "like a strawberry", "almost a triangle", "looks like the moon"; "like this" and "I like it" are not comparisons.
 const COMPARE = /\b(?:just like|looks like|shaped like|like|almost)\s+(?:a|an|the|two|some)\s+[a-z]+(?:\s+[a-z]+)?/gi;
 // Lines whose real thing is drawn on their own line (pass OM, the full records read's finding that the count grew in passes OJ and OK
-// unrecorded, and fourteen lines more in pass OM). In plain terms: each of these lines compares an idea to a real thing that the
+// unrecorded, and twelve lines more in pass OM). In plain terms: each of these lines compares an idea to a real thing that the
 // app already draws on that very line (the ball beside the sphere, the full cup beside the empty one, the tree's long shadow), which
 // is what the rule asks (show the real thing beside the idea, as a drawn pair when the app can draw it). They are listed in a table
 // of their own, so none is hidden, and the tool stops if a listed line has no drawing of its own. Shadow play's lines 6 and 9 stay

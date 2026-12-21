@@ -6861,7 +6861,7 @@ function PREK3_MODULES() { return [
         { say: 'The cat blocks the flashlight\'s light, so the light cannot reach the wall behind it. A shadow is the dark shape behind a thing that blocks the light.', show: { kind: 'shade', show: 'wall.cat.mid.on' } },
         // A shadow takes its thing's shape: each toy told by its own, the cat, the duck, the bunny and the teddy bear (OM5_THINGS' looks).
         { say: 'A shadow has the same shape as the thing that makes it. Look! The cat has pointy ears and a long tail, and so does the cat\'s shadow!', show: { kind: 'pair', a: { kind: 'shade', show: 'toy.cat' }, b: { kind: 'shade', show: 'onwall.cat' } } },
-        { say: 'Here are the toy duck and the duck\'s shadow, side by side. Both have a beak and a little tail, but only one has colors. Which one is the toy duck? The toy duck, with its colors!', show: { kind: 'pair', a: { kind: 'shade', show: 'toy.duck' }, b: { kind: 'shade', show: 'onwall.duck' } } },
+        { say: 'Here are the toy duck and the duck\'s shadow, side by side. Both have a beak and a little tail, but only one has colors. Which one is the toy duck? The toy duck, the one with its colors! Which one is the duck\'s shadow? The duck\'s shadow is the dark shape on the wall, with no colors at all.', show: { kind: 'pair', a: { kind: 'shade', show: 'toy.duck' }, b: { kind: 'shade', show: 'onwall.duck' } } },
         { say: 'The bunny\'s shadow has long ears, like the bunny. And the teddy bear\'s shadow? It has round ears, like the teddy bear.', show: { kind: 'pair', a: { kind: 'shade', show: 'onwall.bunny' }, b: { kind: 'shade', show: 'onwall.bear' } } },
         // The which kind, its three ways in its bank's own words, each with its answer next.
         { say: 'Which one is the shadow? The dark shape on the wall is the bunny\'s shadow! Which one is the toy? The toy bunny, with its colors.', show: { kind: 'pair', a: { kind: 'shade', show: 'toy.bunny' }, b: { kind: 'shade', show: 'onwall.bunny' } } },
@@ -43840,13 +43840,16 @@ const om5Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const om5Toy = (t) => OM5_THINGS[t].toy;
 // A row of a table picked by its weight (w, 1 when none), so a bank's rows come as often as its comment says.
 const om5Weighed = (rng, rows) => { const tot = rows.reduce((s, r) => s + (r.w || 1), 0); let x = rng() * tot; for (const r of rows) { x -= r.w || 1; if (x < 0) return r; } return rows[rows.length - 1]; };
-// Which one is the shadow? Which one is the toy? Which one is the toy cat? A toy and its own shadow on the wall, either order; the shadow is
-// asked for half the time and the toy half (by the word toy or by its name, a quarter each), so a child who taps the dark one every time,
-// or the toy every time, is right half the time, as by chance. Keyed by the toy.
-const OM5_WHICH_ASK = ['shadow', 'shadow', 'toy', 'named'];
+// Which one is the shadow? Which one is the cat's shadow? Which one is the toy? Which one is the toy cat? A toy and its own shadow on the
+// wall, either order; the shadow is asked for half the time and the toy half, each by its word or by the toy's name, a quarter each, so
+// each side has five prompts (until pass OM's fix round the shadow had one and the toy five, and a round, which passes over the prompts
+// of the last two rounds, left the toy's prompts the more often: the child who always taps the colored toy was right 70.7 percent of the
+// time in later rounds, round one's FB-S2), and a child who taps the dark one every time, or the toy every time, is right half the time,
+// as by chance. Keyed by the toy.
+const OM5_WHICH_ASK = ['shadow', 'shadowNamed', 'toy', 'named'];
 function om5Which(rng) { const t = pick(rng, OM5_TOYS); const ask = pick(rng, OM5_WHICH_ASK); const toy = `shade:toy.${t}`; const sh = `shade:onwall.${t}`; const T = om5Name(t);
-  const answer = ask === 'shadow' ? sh : toy; const other = answer === sh ? toy : sh;
-  return { type: 'choice', story: null, prompt: ask === 'shadow' ? 'Which one is the shadow?' : ask === 'toy' ? 'Which one is the toy?' : `Which one is the ${om5Toy(t)}?`, choices: shuffle(rng, [toy, sh]), answer, aboutWords: [`om5 which ${t}`],
+  const answer = ask === 'shadow' || ask === 'shadowNamed' ? sh : toy; const other = answer === sh ? toy : sh;
+  return { type: 'choice', story: null, prompt: ask === 'shadow' ? 'Which one is the shadow?' : ask === 'shadowNamed' ? `Which one is the ${T}'s shadow?` : ask === 'toy' ? 'Which one is the toy?' : `Which one is the ${om5Toy(t)}?`, choices: shuffle(rng, [toy, sh]), answer, aboutWords: [`om5 which ${t}`],
     explain: answer === sh ? `The ${T}'s shadow. It is the dark shape on the wall, the shape of the ${T}.` : `The ${om5Toy(t)}. It is the toy itself, with its colors.`, visual: null, explainVisual: null,
     whyNot: { [other]: other === sh ? { name: `The ${T}'s shadow`, why: 'is a shadow, the dark shape on the wall.' } : { name: `The ${om5Toy(t)}`, why: 'is the toy itself, with its colors, not a dark shape.' } }, alsoRight: [] }; }
 // Look at Rania's toy cat. Which one is its shadow? (the toy above, three shadows to tap) or Look at this shadow. Whose shadow is it? (a

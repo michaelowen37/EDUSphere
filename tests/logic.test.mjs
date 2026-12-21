@@ -3065,7 +3065,7 @@ const om5tOne = (q, read, pred) => { const rs = q.choices.map(read); if (rs.leng
 // Which one is the shadow, the toy, or the toy named: of a toy and its own shadow, with no story and no picture.
 const om5tWhich = (q) => { if (q.story || q.visual || q.choices.length !== 2) return null; const toy = q.choices.map(om5tToy).find(Boolean); const wall = q.choices.map(om5tWall).find(Boolean);
   if (!toy || !wall || wall.t !== toy || wall.d) return null; const m = /^Which one is the (.+)\?$/.exec(q.prompt || ''); if (!m) return null;
-  if (m[1] === 'shadow') return `shade:onwall.${toy}`; if (m[1] === 'toy' || m[1] === OM5T_TOYS[toy][0]) return `shade:toy.${toy}`; return null; };
+  if (m[1] === 'shadow' || m[1] === `${OM5T_NAMES[toy]}'s shadow`) return `shade:onwall.${toy}`; if (m[1] === 'toy' || m[1] === OM5T_TOYS[toy][0]) return `shade:toy.${toy}`; return null; };
 // Whose shadow is it: a shadow shown and three toys, the one whose shape it has; or a toy shown and three shadows, the one with its shape.
 const om5tWhose = (q) => { const v = om5tShown(q); if (!v) return null; const toys = new Set(Object.keys(OM5T_TOYS));
   if (v.kind === 'onwall' && q.story === 'Look at this shadow.' && q.prompt === 'Whose shadow is it?') return om5tOne(q, om5tToy, (t) => t === v.t);
@@ -28916,18 +28916,27 @@ const om5tLesson = async (cfg) => {
   const firstBtn = (qs) => qs.filter((q) => q.choices[0] === q.answer).length / qs.length;
   const shareOf = (qs, w) => qs.reduce((n, q) => n + (q.choices.includes(w) ? (q.answer === w ? 1 : 0) : 1 / q.choices.length), 0) / qs.length;
   const oneChoice = (qs) => Math.max(...[...new Set(qs.flatMap((q) => q.choices))].map((w) => shareOf(qs, w)));
+  // One kind of tile always (pass OM's fix round, FB-S2): a child who taps any tile of one kind, the colored toy or a toy's shadow,
+  // whichever toy it is (a tile's kind is its token with the toy's name taken out), right as often as the tiles of that kind it taps
+  // hold the answer. The one-choice habit above reads one token at a time, so it read the toy tiles of Which one is the shadow? apart
+  // and passed the child who always taps the colored toy, right 70.7 percent of the time in later rounds.
+  const kindOfTile = (c) => String(c).replace(/\.(?:cat|duck|bunny|bear|tree)\b/g, '.X');
+  const oneKind = (qs) => Math.max(...[...new Set(qs.flatMap((q) => q.choices.map(kindOfTile)))].map((k) => qs.reduce((n, q) => { const of = q.choices.filter((c) => kindOfTile(c) === k); return n + (!of.length ? 1 / q.choices.length : of.includes(q.answer) ? 1 / of.length : 0); }, 0) / qs.length));
   const onlyBy = (key) => (qs) => { const t = {}; for (const q of qs) { const k = key(q); t[k] = t[k] || {}; t[k][q.answer] = (t[k][q.answer] || 0) + 1; }
     return qs.reduce((n, q) => { const k = key(q); const score = (c) => (t[k][c] || 0) - (c === q.answer ? 1 : 0); const best = Math.max(...q.choices.map(score)); const tied = q.choices.filter((c) => score(c) === best); return n + (tied.includes(q.answer) ? 1 / tied.length : 0); }, 0) / qs.length; };
   const byPic = onlyBy((q) => JSON.stringify(q.visual || null)); const byAsk = onlyBy((q) => `${q.story || ''}|${q.prompt}`);
   const yesShare = (qs) => qs.filter((q) => q.answer === 'Yes').length / qs.length;
   const habits = BANKS.map((g) => { const gs = groups(g); const p = 1 / q2000[g][0].choices.length; const yn = q2000[g][0].choices.includes('Yes'); const drawn = q2000[g].some((q) => q.visual);
-    return { g, n: gs.length, lim: limOf(p, Math.min(...gs.map((qs) => qs.length))), first: Math.max(...gs.map(firstBtn)), one: Math.max(...gs.map(oneChoice)), yes: yn ? [Math.min(...gs.map(yesShare)), Math.max(...gs.map(yesShare))] : null,
+    return { g, n: gs.length, lim: limOf(p, Math.min(...gs.map((qs) => qs.length))), first: Math.max(...gs.map(firstBtn)), one: Math.max(...gs.map(oneChoice)), kind: Math.max(...gs.map(oneKind)), yes: yn ? [Math.min(...gs.map(yesShare)), Math.max(...gs.map(yesShare))] : null,
       pic: drawn ? Math.max(...gs.map(byPic)) : null, ask: Math.max(...gs.map(byAsk)) }; });
-  info.habits = habits.map((h) => `${h.g} ${pct(h.first)}/${pct(h.one)}/${pct(h.ask)}${cfg.askedIsLesson[h.g] ? ' (the words, the lesson)' : ''} of ${pct(h.lim)}${h.yes ? ` Yes ${pct(h.yes[0])} to ${pct(h.yes[1])}` : ''}${h.pic !== null ? ` (the picture alone ${pct(h.pic)}${cfg.pictureIsLesson[h.g] ? ', the lesson' : ''})` : ''}`);
-  bad.habits = habits.filter((h) => h.n < 5 || h.first >= h.lim || h.one >= h.lim || (h.ask >= h.lim && !cfg.askedIsLesson[h.g]) || (h.yes && (h.yes[0] < 0.4 || h.yes[1] > 0.6)) || (h.pic !== null && h.pic >= h.lim && !cfg.pictureIsLesson[h.g])).map((h) => h.g);
+  info.habits = habits.map((h) => `${h.g} ${pct(h.first)}/${pct(h.one)}/${pct(h.ask)}${cfg.askedIsLesson[h.g] ? ' (the words, the lesson)' : ''} of ${pct(h.lim)}, one kind ${pct(h.kind)}${h.yes ? ` Yes ${pct(h.yes[0])} to ${pct(h.yes[1])}` : ''}${h.pic !== null ? ` (the picture alone ${pct(h.pic)}${cfg.pictureIsLesson[h.g] ? ', the lesson' : ''})` : ''}`);
+  bad.habits = habits.filter((h) => h.n < 5 || h.first >= h.lim || h.one >= h.lim || h.kind >= h.lim || (h.ask >= h.lim && !cfg.askedIsLesson[h.g]) || (h.yes && (h.yes[0] < 0.4 || h.yes[1] > 0.6)) || (h.pic !== null && h.pic >= h.lim && !cfg.pictureIsLesson[h.g])).map((h) => h.g);
   const g0 = BANKS.find((g) => !q2000[g][0].choices.includes('Yes')); const leanFirst = q2000[g0].map((q) => ({ ...q, choices: [q.answer, ...q.choices.filter((c) => c !== q.answer)] }));
   const gy = BANKS.find((g) => q2000[g][0].choices.includes('Yes'));
-  plants.habits = firstBtn(leanFirst) >= limOf(1 / q2000[g0][0].choices.length, 2000) && yesShare(q2000[gy].map((q) => ({ ...q, answer: 'Yes' }))) > 0.6 && byAsk(q2000[g0].map((q) => ({ ...q, prompt: `${q.prompt} ${q.answer}` }))) >= limOf(0.5, 2000);
+  // The one-kind plant: the first bank's answer made the tile of one kind (the kind of its first question's first tile, a colored toy at
+  // Shadow play) wherever one is offered, whichever toy it is, read as one kind and caught.
+  const k0 = kindOfTile(q2000[g0][0].choices[0]); const kindAlways = q2000[g0].map((q) => { const t = q.choices.find((c) => kindOfTile(c) === k0); return t ? { ...q, answer: t } : q; });
+  plants.habits = oneKind(kindAlways) >= limOf(1 / q2000[g0][0].choices.length, 2000) && firstBtn(leanFirst) >= limOf(1 / q2000[g0][0].choices.length, 2000) && yesShare(q2000[gy].map((q) => ({ ...q, answer: 'Yes' }))) > 0.6 && byAsk(q2000[g0].map((q) => ({ ...q, prompt: `${q.prompt} ${q.answer}` }))) >= limOf(0.5, 2000);
   // 3. A yes or no is never told by one word of its question: each word in 30 questions or more is Yes 35 to 65 percent of the time.
   const YN = q2000[gy]; const words = {}; for (const q of YN) for (const w of new Set(`${q.story || ''} ${q.prompt}`.toLowerCase().match(/[a-z]+/g))) { words[w] = words[w] || [0, 0]; words[w][0] += 1; if (q.answer === 'Yes') words[w][1] += 1; }
   const tells = (W) => Object.entries(W).filter(([, [n, y]]) => n >= 30 && (y / n < 0.35 || y / n > 0.65)).map(([w, [n, y]]) => `${w} ${pct(y / n)}`);
@@ -29048,7 +29057,7 @@ const om5tLesson = async (cfg) => {
   const T3 = '(?:toy cat|toy duck|toy bunny|teddy bear)';
   const r = await om5tLesson({ mod: 'shadow-play', names: ['Rania'], nameLine: 0, paint: 'P258', page: 'D377', pin: ['very-first-steps-pk3', 43], planCode: 'PK3.VI.B.3', teksFile: 'tea-pk3-2027-recommended.txt',
     vib3: 'explores light and shadows through play.', prog: 'Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.', earmark: 'E12', sun: false,
-    ways: { 'p3-shade-which': [/^Which one is the shadow\?$/, /^Which one is the toy\?$/, new RegExp(`^Which one is the ${T3}\\?$`)], 'p3-shade-whose': [/^Which one is its shadow\?$/, /^Whose shadow is it\?$/],
+    ways: { 'p3-shade-which': [/^Which one is the shadow\?$/, /^Which one is the (?:cat|duck|bunny|teddy bear)'s shadow\?$/, /^Which one is the toy\?$/, new RegExp(`^Which one is the ${T3}\\?$`)], 'p3-shade-whose': [/^Which one is its shadow\?$/, /^Whose shadow is it\?$/],
       'p3-shade-light': [/^Which picture shows the wall now\?$/], 'p3-shade-yesno': [/^Is there a shadow when the flashlight is (?:on|off)\?$/, /^Is the shadow gone when the flashlight is (?:on|off)\?$/, /^Is this the (?:cat|duck|bunny|teddy bear)'s shadow\?$/, /^Does its shadow move\?$/, /^Does its shadow stay still\?$/],
       'p3-shade-told': [/^What does Rania see on the wall\?$/] },
     // Where the picture tells the answer to a child who reads it, which is the lesson: a shadow's shape is its toy's.
@@ -29076,10 +29085,15 @@ const om5tLesson = async (cfg) => {
       // The dark child knows a shadow is dark and nothing more: taps a toy's shadow wherever one is offered, and says yes.
       dark: (q) => (q.choices.includes('Yes') ? 'Yes' : q.choices.filter((c) => { const w = om5tWall(c); return w && w.t !== 'none'; })),
       // The cat child knows only the cat's shadow: taps the cat's tiles, says yes only of the cat.
-      cat: (q) => (q.choices.includes('Yes') ? (/\bcat\b/.test(`${q.story} ${q.prompt}`) || /\bcat\b/.test(JSON.stringify(q.visual)) ? 'Yes' : 'No') : q.choices.filter((c) => /\bcat\b/.test(c))) },
+      cat: (q) => (q.choices.includes('Yes') ? (/\bcat\b/.test(`${q.story} ${q.prompt}`) || /\bcat\b/.test(JSON.stringify(q.visual)) ? 'Yes' : 'No') : q.choices.filter((c) => /\bcat\b/.test(c))),
+      // The toy child (pass OM's fix round, FB-S2) always taps the colored toy wherever one is offered, and guesses the rest.
+      toy: (q) => (q.choices.includes('Yes') ? null : q.choices.filter((c) => /^shade:toy\./.test(c))) },
     // Each bound about three points over its reading on engineer E5's copy (pass OM): the first child 11.2, the yes child 11.1, the dark
-    // child 9.3 and the cat child 10.7, near chance for five questions of two and three choices with four to pass.
-    bounds: { first: 0.14, yes: 0.14, dark: 0.12, cat: 0.14 } });
+    // child 9.3 and the cat child 10.7, near chance for five questions of two and three choices with four to pass; the toy child 11.0 on
+    // fix engineer FXB's copy (12.9 before the shadow's named prompts, its which bank 70.7 in later rounds, held by part 2's one kind).
+    // The dark child's bound raised from 12 to 15 in the fix round: it read 9.3 while later rounds asked the toy more often than the
+    // shadow (FB-S2), and reads 11.5 now that they ask each half the time, its which bank at chance.
+    bounds: { first: 0.14, yes: 0.14, dark: 0.15, cat: 0.14, toy: 0.14 } });
   ok(`Shadow play holds its rules (pass OM, engineer E5): ${r.BANKS.length} banks, ${r.all.length} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice / the question alone, of the bound) ${r.info.habits.join(', ')}; a yes or no's words most told ${r.info.words.join(', ')}; every answer derived again and ${r.info.nears} near misses give none; every way asked modeled on a lesson line; the toys as this test's table and every drawing measured; no food, nothing small, no road, no fire, never in anyone's eyes, a grown-up in the turn; Rania, P258 and D377; VI.B.3 and P-SCI 1 in part; its place; a triple dose's echo ${r.info.echo} percent; ${r.info.truths} claims judged true, ${r.info.truthPlants.length} false ones planted and caught; ${r.info.children}`, r.ok, r.detail);
 })(); }
 { await (async () => {
@@ -29356,18 +29370,27 @@ const om6tLesson = async (cfg) => {
   const firstBtn = (qs) => qs.filter((q) => q.choices[0] === q.answer).length / qs.length;
   const shareOf = (qs, w) => qs.reduce((n, q) => n + (q.choices.includes(w) ? (q.answer === w ? 1 : 0) : 1 / q.choices.length), 0) / qs.length;
   const oneChoice = (qs) => Math.max(...[...new Set(qs.flatMap((q) => q.choices))].map((w) => shareOf(qs, w)));
+  // One kind of tile always (pass OM's fix round, FB-S2): a child who taps any tile of one kind, the colored toy or a toy's shadow,
+  // whichever toy it is (a tile's kind is its token with the toy's name taken out), right as often as the tiles of that kind it taps
+  // hold the answer. The one-choice habit above reads one token at a time, so it read the toy tiles of Which one is the shadow? apart
+  // and passed the child who always taps the colored toy, right 70.7 percent of the time in later rounds.
+  const kindOfTile = (c) => String(c).replace(/\.(?:cat|duck|bunny|bear|tree)\b/g, '.X');
+  const oneKind = (qs) => Math.max(...[...new Set(qs.flatMap((q) => q.choices.map(kindOfTile)))].map((k) => qs.reduce((n, q) => { const of = q.choices.filter((c) => kindOfTile(c) === k); return n + (!of.length ? 1 / q.choices.length : of.includes(q.answer) ? 1 / of.length : 0); }, 0) / qs.length));
   const onlyBy = (key) => (qs) => { const t = {}; for (const q of qs) { const k = key(q); t[k] = t[k] || {}; t[k][q.answer] = (t[k][q.answer] || 0) + 1; }
     return qs.reduce((n, q) => { const k = key(q); const score = (c) => (t[k][c] || 0) - (c === q.answer ? 1 : 0); const best = Math.max(...q.choices.map(score)); const tied = q.choices.filter((c) => score(c) === best); return n + (tied.includes(q.answer) ? 1 / tied.length : 0); }, 0) / qs.length; };
   const byPic = onlyBy((q) => JSON.stringify(q.visual || null)); const byAsk = onlyBy((q) => `${q.story || ''}|${q.prompt}`);
   const yesShare = (qs) => qs.filter((q) => q.answer === 'Yes').length / qs.length;
   const habits = BANKS.map((g) => { const gs = groups(g); const p = 1 / q2000[g][0].choices.length; const yn = q2000[g][0].choices.includes('Yes'); const drawn = q2000[g].some((q) => q.visual);
-    return { g, n: gs.length, lim: limOf(p, Math.min(...gs.map((qs) => qs.length))), first: Math.max(...gs.map(firstBtn)), one: Math.max(...gs.map(oneChoice)), yes: yn ? [Math.min(...gs.map(yesShare)), Math.max(...gs.map(yesShare))] : null,
+    return { g, n: gs.length, lim: limOf(p, Math.min(...gs.map((qs) => qs.length))), first: Math.max(...gs.map(firstBtn)), one: Math.max(...gs.map(oneChoice)), kind: Math.max(...gs.map(oneKind)), yes: yn ? [Math.min(...gs.map(yesShare)), Math.max(...gs.map(yesShare))] : null,
       pic: drawn ? Math.max(...gs.map(byPic)) : null, ask: Math.max(...gs.map(byAsk)) }; });
-  info.habits = habits.map((h) => `${h.g} ${pct(h.first)}/${pct(h.one)}/${pct(h.ask)}${cfg.askedIsLesson[h.g] ? ' (the words, the lesson)' : ''} of ${pct(h.lim)}${h.yes ? ` Yes ${pct(h.yes[0])} to ${pct(h.yes[1])}` : ''}${h.pic !== null ? ` (the picture alone ${pct(h.pic)}${cfg.pictureIsLesson[h.g] ? ', the lesson' : ''})` : ''}`);
-  bad.habits = habits.filter((h) => h.n < 5 || h.first >= h.lim || h.one >= h.lim || (h.ask >= h.lim && !cfg.askedIsLesson[h.g]) || (h.yes && (h.yes[0] < 0.4 || h.yes[1] > 0.6)) || (h.pic !== null && h.pic >= h.lim && !cfg.pictureIsLesson[h.g])).map((h) => h.g);
+  info.habits = habits.map((h) => `${h.g} ${pct(h.first)}/${pct(h.one)}/${pct(h.ask)}${cfg.askedIsLesson[h.g] ? ' (the words, the lesson)' : ''} of ${pct(h.lim)}, one kind ${pct(h.kind)}${h.yes ? ` Yes ${pct(h.yes[0])} to ${pct(h.yes[1])}` : ''}${h.pic !== null ? ` (the picture alone ${pct(h.pic)}${cfg.pictureIsLesson[h.g] ? ', the lesson' : ''})` : ''}`);
+  bad.habits = habits.filter((h) => h.n < 5 || h.first >= h.lim || h.one >= h.lim || h.kind >= h.lim || (h.ask >= h.lim && !cfg.askedIsLesson[h.g]) || (h.yes && (h.yes[0] < 0.4 || h.yes[1] > 0.6)) || (h.pic !== null && h.pic >= h.lim && !cfg.pictureIsLesson[h.g])).map((h) => h.g);
   const g0 = BANKS.find((g) => !q2000[g][0].choices.includes('Yes')); const leanFirst = q2000[g0].map((q) => ({ ...q, choices: [q.answer, ...q.choices.filter((c) => c !== q.answer)] }));
   const gy = BANKS.find((g) => q2000[g][0].choices.includes('Yes'));
-  plants.habits = firstBtn(leanFirst) >= limOf(1 / q2000[g0][0].choices.length, 2000) && yesShare(q2000[gy].map((q) => ({ ...q, answer: 'Yes' }))) > 0.6 && byAsk(q2000[g0].map((q) => ({ ...q, prompt: `${q.prompt} ${q.answer}` }))) >= limOf(0.5, 2000);
+  // The one-kind plant: the first bank's answer made the tile of one kind (the kind of its first question's first tile, a colored toy at
+  // Shadow play) wherever one is offered, whichever toy it is, read as one kind and caught.
+  const k0 = kindOfTile(q2000[g0][0].choices[0]); const kindAlways = q2000[g0].map((q) => { const t = q.choices.find((c) => kindOfTile(c) === k0); return t ? { ...q, answer: t } : q; });
+  plants.habits = oneKind(kindAlways) >= limOf(1 / q2000[g0][0].choices.length, 2000) && firstBtn(leanFirst) >= limOf(1 / q2000[g0][0].choices.length, 2000) && yesShare(q2000[gy].map((q) => ({ ...q, answer: 'Yes' }))) > 0.6 && byAsk(q2000[g0].map((q) => ({ ...q, prompt: `${q.prompt} ${q.answer}` }))) >= limOf(0.5, 2000);
   // 3. A yes or no is never told by one word of its question: each word in 30 questions or more is Yes 35 to 65 percent of the time.
   const YN = q2000[gy]; const words = {}; for (const q of YN) for (const w of new Set(`${q.story || ''} ${q.prompt}`.toLowerCase().match(/[a-z]+/g))) { words[w] = words[w] || [0, 0]; words[w][0] += 1; if (q.answer === 'Yes') words[w][1] += 1; }
   const tells = (W) => Object.entries(W).filter(([, [n, y]]) => n >= 30 && (y / n < 0.35 || y / n > 0.65)).map(([w, [n, y]]) => `${w} ${pct(y / n)}`);

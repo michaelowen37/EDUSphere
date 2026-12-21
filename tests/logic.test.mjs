@@ -2857,6 +2857,21 @@ const om1tYesNo4 = (q) => { if (q.story) return null; const o = /^In Valeria's d
   if (o) { const x = om1tKey(OM1T_SAY, o[1]); const y = om1tKey(OM1T_SAY, o[3]); const d = om1tDrawn(q, 2); if (!x || !y || x === y || !d || d[0] !== x || d[1] !== y) return null; const off = om1tOff(4, x, y); return (o[2] === 'before' ? off > 0 : off < 0) ? 'Yes' : 'No'; }
   if (p) { const t = om1tKey(OM1T_DO, p[1]); const d = om1tDrawn(q, 1); if (!t || !d || d[0] !== t || !OM1T_EDGE[OM1T_PART[t]]) return null; return OM1T_PART[t] === p[2] ? 'Yes' : 'No'; }
   return null; };
+// The end of one day set beside the start of the next (pass OM, fix engineer FXA, round one's FA-M1 and FA-S1). A child lives a day as
+// a round: after supper and bedtime come waking up and breakfast again, tomorrow. So a question that sets supper or bedtime against a
+// waking up or a breakfast the lesson calls done already, or before, can be heard the other way round. om1tWrapped finds such a question:
+// a which comes later question whose tiles hold supper or bedtime and a waking up or breakfast before now; a before or after question
+// whose thing drawn and two tiles hold one of each; a before or after yes or no whose two things do; and a pre-K 3 yes or no whose now is
+// bedtime and whose thing asked is waking up or breakfast. A what comes next question, a now, next or later question and a told one
+// never ask the order back past now, so they are never read as wrapped.
+const OM1T_NIGHT = ['supper', 'bed']; const OM1T_START = ['wake', 'breakfast'];
+const om1tWrapsAll = (ts) => ts.some((t) => OM1T_NIGHT.includes(t)) && ts.some((t) => OM1T_START.includes(t));
+const om1tWrapped = (q, age) => { const ts = om1tTiles(q) || []; const drawn = (q.visual && Array.isArray(q.visual.show) && q.visual.show) || [];
+  if (q.prompt === 'Which comes later?') { const now = drawn[0]; return om1tWrapsAll(ts) && ts.some((t) => OM1T_START.includes(t) && om1tOff(age, now, t) < 0); }
+  if (/^In Valeria's day, what does she do (?:before|after) /.test(q.prompt || '')) return om1tWrapsAll([...drawn, ...ts]);
+  if (/^In Valeria's day, is [a-z ]+ (?:before|after) [a-z ]+\?$/.test(q.prompt || '')) return om1tWrapsAll(drawn);
+  const yn = /^Does ([a-z ]+) come (?:next|later)\?$/.exec(q.prompt || ''); if (yn) return drawn.length === 1 && OM1T_NIGHT.includes(drawn[0]) && OM1T_START.includes(om1tKey(OM1T_SAY, yn[1]));
+  return false; };
 // Our class graph and Reading a picture graph (pass OM, engineer E2), read again by this test: PREK_DERIVE's ten entries and om2tLesson's
 // parts read every question, reason and lesson line by this test's own tables, never the code's, so the code's OM2_THINGS3, OM2_THINGS4,
 // om2Rows and om2Said are only compared with them. In plain terms: OM2T_ANIMALS is each age's animals, copied by hand from the lessons'
@@ -27123,6 +27138,10 @@ const om1tReason = (q, c, w, age) => { const bad = []; let n = 0; const ctx = { 
   const asked = /^(?:Is|Does|In Valeria's day, is) ([a-z ]+?) (?:now, next or later|come (?:next|later)|(?:before|after) [a-z ]+)\?$/.exec(q.prompt || ''); const pt = /^Does Valeria ([a-z ]+) in the (morning|afternoon)\?$/.exec(q.prompt || '');
   const subj = asked ? om1tKey(OM1T_SAY, asked[1]) : pt ? om1tKey(OM1T_DO, pt[1]) : null; ctx.subj = subj;
   // The hypothesis, in the judge's words: "@t does not come next" is judged as "@t comes next" and turned over.
+  // Later's reason read whole (pass OM, fix engineer FXA, round one's FA-S1): "some time from now, not right after breakfast" also says
+  // that the thing asked comes right after breakfast, so it is true only on a question whose answer is Next (on a Now question, the cold
+  // pre-read's A-M3, it set Later against Next and sent the child there).
+  const notRight = /^some time from now, not right after ([a-z ]+)$/.exec(m[1]); if (notRight) { n += 1; const x = om1tKey(OM1T_SAY, notRight[1]); if (!x || om1tOff(age, x, subj) !== 1) bad.push(`reason for ${c} false: ${w.why}`); }
   let hyp = m[1]; let neg = false; if (/ does not come /.test(hyp)) { hyp = hyp.replace(' does not come ', ' comes '); neg = true; } if (/^she does not /.test(hyp)) { hyp = hyp.replace(/^she does not /, 'she '); neg = true; }
   const said = () => { const nh = om1tNorm(hyp); const sk = { ...ctx };
     if (/^w @(\w+) in the (morning|afternoon)$/.test(nh)) { const k = /^w @(\w+) in the (morning|afternoon)$/.exec(nh); return OM1T_PART[k[1]] === k[2]; }
@@ -27246,7 +27265,9 @@ const om1tLesson = async (cfg) => {
         const here = /^.*\bhere (?:are|is) (.+)$/i.exec(s.replace(/[.!]$/, '')); if (here) for (const m of om1tNorm(here[1]).matchAll(/@(\w+)/g)) if (!drawn.includes(m[1])) out.push(`line ${li + 1} points at ${m[1]}, not drawn`);
         if (!/\?$/.test(s)) return;
         for (const g of BANKS) for (const w of cfg.ways[g] || []) { if (!fits(w, s) || !ss[i + 1]) continue; const q = cfg.lineQuestion(g, s, ss[i + 1], drawn, { ...ctx }, ss.slice(0, i).join(' ')); if (q === undefined) continue;
-          if (!q || D[g](q) !== q.want) out.push(`line ${li + 1} models ${g} ${s} ${ss[i + 1]} (${q ? `derived ${D[g](q)}, said ${q.want}` : 'unread'})`); else modeled.add(`${g} ${w.name}`); } }); });
+          if (!q || D[g](q) !== q.want) out.push(`line ${li + 1} models ${g} ${s} ${ss[i + 1]} (${q ? `derived ${D[g](q)}, said ${q.want}` : 'unread'})`); else modeled.add(`${g} ${w.name}`);
+          // Part 17 on a line: a line never models a question that sets the end of a day beside the start of the next.
+          if (q && om1tWrapped(q, age)) out.push(`line ${li + 1} models ${g} over the end of a day beside the start of the next: ${s} ${ss[i + 1]}`); } }); });
     return { out, modeled }; };
   const L0 = lineFaults(script);
   const unasked = BANKS.flatMap((g) => q2000[g].slice(0, 600).filter((q) => !wayOf(g, q)).map((q) => `${g} asks no way: ${q.prompt}`)).slice(0, 3);
@@ -27349,6 +27370,18 @@ const om1tLesson = async (cfg) => {
   info.truthPlants = Object.keys(truthPlants).length; bad.truthPlants = bad.truthPlants || [];
   plants.truths = Object.keys(truthPlants).length > 0 && Object.entries(truthPlants).every(([, q]) => q && om1tTruths(q, age).bad.length > 0);
   info.truthPlantsMissed = Object.entries(truthPlants).filter(([, q]) => !q || !om1tTruths(q, age).bad.length).map(([k]) => k);
+  // 17. The end of a day never beside the start of the next (pass OM, fix engineer FXA, round one's FA-S1: FC's fix of the cold
+  // pre-read's A-M1 had no check that failed when it was taken out). No question of the 2,000 of each bank, of the rounds as built, or
+  // that a line models (part 6) sets supper or bedtime against a waking up or breakfast done already or before (om1tWrapped). Its plants:
+  // a which comes later question given the tiles bedtime and waking up over a now after breakfast, and, at pre-K 4, a before question over
+  // bedtime with breakfast offered, each caught; the line plants (cfg.linePlants, wrap) put back the line that modeled such a question.
+  const wrapsOf = (qs) => qs.filter((q) => om1tWrapped(q, age)).map((q) => `${q.genId}: ${q.story || ''} ${q.prompt} ${q.choices.join(' ')}`);
+  bad.wraps = [...BANKS.flatMap((g) => wrapsOf(q2000[g])), ...wrapsOf(played.flat())].slice(0, 5);
+  const laterQ = BANKS.flatMap((g) => q2000[g]).find((q) => q.prompt === 'Which comes later?' && om1tOff(age, 'breakfast', q.visual.show[0]) > 0);
+  const beforeQ = BANKS.flatMap((g) => q2000[g]).find((q) => /^In Valeria's day, what does she do before /.test(q.prompt));
+  const wrapPlants = [laterQ && { ...laterQ, choices: ['day:bed', 'day:wake'], answer: 'day:bed' }, beforeQ && { ...beforeQ, visual: { kind: 'day', show: ['bed'] }, choices: ['day:supper', 'day:breakfast'] }].filter(Boolean);
+  info.wraps = `${BANKS.reduce((n, g) => n + q2000[g].length, 0) + played.flat().length} questions read for the end of a day beside the start of the next (${wrapPlants.length} planted, caught)`;
+  plants.wraps = wrapPlants.length === (age === 4 ? 2 : 1) && wrapPlants.every((q) => wrapsOf([{ genId: 'plant', ...q }]).length === 1);
   // 15. The children who know part of the rule, each read over the rounds as built (a round passed at four right of five), under a bound
   // about three points over its reading (cfg.children), each with a plant that builds the rounds again in a way that child would pass.
   const need = L.moduleRules(MOD).toMaster;
@@ -27428,16 +27461,20 @@ const om1tLineQ = (age) => (g, s, ans, drawn, ctx, before) => { const D = OM1T_D
     linePlants: (ls) => ({ claim: swap(ls, /^Next means it comes right after now/, (l) => ({ ...l, say: l.say.replace('Right after breakfast, Gustavo plays with blocks', 'Right after breakfast, Gustavo eats lunch') })),
       model: swap(ls, /^Now Gustavo eats lunch\. What comes next\?/, (l) => ({ ...l, say: l.say.replace('The park, which comes next', 'Bedtime, which comes next') })), when: swap(ls, /Is bedtime now, next or later\? Later!/, (l) => ({ ...l, say: l.say.replace('Later!', 'Next!') })),
       yesno: swap(ls, /Does breakfast come next\? Yes!/, (l) => ({ ...l, say: l.say.replace('Does breakfast come next? Yes!', 'Does breakfast come next? No!') })), here: swap(ls, /here are breakfast and bedtime/, (l) => ({ ...l, show: { kind: 'day', show: ['breakfast', 'lunch'] } })),
-      done: swap(ls, /Waking up is done already/, (l) => ({ ...l, say: l.say.replace('Waking up is done already', 'Bedtime is done already') })) }),
+      done: swap(ls, /Playing with blocks is done already, since/, (l) => ({ ...l, say: l.say.replace('Playing with blocks is done already', 'Bedtime is done already') })),
+      // Part 17's line plant: the line as it stood before round one's FA-M1, bedtime beside a waking up done already.
+      wrap: swap(ls, /^Now Gustavo eats lunch, and here are playing with blocks and bedtime\./, (l) => ({ ...l, say: 'Now Gustavo plays with blocks, and here are waking up and bedtime. Which comes later? Bedtime comes later, some time from now. Waking up is done already, since it came earlier in the day.', show: { kind: 'day', show: ['wake', 'bed'] } })) }),
     nears: (nearOf) => ({ next: nearOf('p3-day-next', (q) => !/lunch/.test(q.story), (q) => ({ ...q, visual: { kind: 'day', show: ['lunch'] } })), later: nearOf('p3-day-later', () => true, (q) => ({ ...q, prompt: 'Which comes next?' })),
       when: nearOf('p3-day-when', () => true, (q) => ({ ...q, choices: ['Next', 'Now', 'Later'] })), yesno: nearOf('p3-day-yesno', () => true, (q) => { const t = om1tKey(OM1T_SAY, /^Does ([a-z ]+) come/.exec(q.prompt)[1]); return { ...q, story: `Now Gustavo ${OM1T_DOES[t]}.`, visual: { kind: 'day', show: [t] } }; }),
       told: nearOf('p3-day-told', (q) => /and next/.test(q.story), (q) => ({ ...q, story: q.story.replace('and next he', 'and later he') })) }),
-    truthPlants: (first) => { const nx = first('p3-day-next'); const lt = first('p3-day-later'); const wn = first('p3-day-when', (q) => q.answer === 'Next'); const yn = first('p3-day-yesno', (q) => q.answer === 'Yes' && /next/.test(q.prompt)); const tl = first('p3-day-told', (q) => /next\?$/.test(q.prompt));
+    truthPlants: (first) => { const nx = first('p3-day-next'); const lt = first('p3-day-later'); const wn = first('p3-day-when', (q) => q.answer === 'Next'); const yn = first('p3-day-yesno', (q) => q.answer === 'Yes' && /next/.test(q.prompt)); const tl = first('p3-day-told', (q) => /next\?$/.test(q.prompt)); const wnNow = first('p3-day-when', (q) => q.answer === 'Now');
       const ltOther = lt.choices.find((c) => c !== lt.answer); const tlOther = tl.choices.find((c) => c !== tl.answer);
       return { next: { ...nx, explain: nx.explain.replace(/It comes next, right after [a-z ]+\./, 'It comes later, some time from now.') }, later: { ...lt, whyNot: { [ltOther]: { ...lt.whyNot[ltOther], why: 'comes later, some time from now.' } } },
         when: { ...wn, explain: wn.explain.replace(/right after [a-z ]+\.$/, wn.explain.includes('right after bedtime') ? 'right after waking up.' : 'right after bedtime.') }, yesno: { ...yn, explain: `Yes. ${yn.explain.split('. ')[1].replace(/ comes next, right after [a-z ]+\./, ' is done already.')}` },
-        told: { ...tl, explain: tl.explain.replace(/^[A-Z][a-z ]+\./, `${OM1T_SAY[om1tTile(tlOther)].replace(/^./, (x) => x.toUpperCase())}.`) } }; } });
-  ok(`Now, next and later holds its rules (pass OM, engineer E1): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice, of the bound) ${r.info.habits.join(', ')}; the tiles offered alone ${r.info.words.join(', ')}; the question alone ${r.info.asked.join(', ')} (its plant ${r.info.askedPlant}); one choice always waived only at ${r.info.oneIsLesson.join(', ')}; one word ${r.info.yesno.join(', ')}; ${r.info.nears} near misses; the skies ${r.info.sky}; the echo ${r.info.echo} (${r.info.echoPlant}); ${r.info.truths} sentences and names read true (${r.info.truthPlants} planted false ones caught${r.info.truthPlantsMissed.length ? `, missed ${r.info.truthPlantsMissed.join(' ')}` : ''}); ${r.info.ways} ways of asking modeled; ${r.info.named} things drawn and named on a line; the children ${r.info.children}; ${r.info.linePlants} line plants`,
+        told: { ...tl, explain: tl.explain.replace(/^[A-Z][a-z ]+\./, `${OM1T_SAY[om1tTile(tlOther)].replace(/^./, (x) => x.toUpperCase())}.`) },
+        // Round one's FA-S1: Later's reason on a Now question as it stood before FC's fix of the cold pre-read's A-M3.
+        laterOnNow: { ...wnNow, whyNot: { ...wnNow.whyNot, Later: { ...wnNow.whyNot.Later, why: `would mean some time from now, not right after ${OM1T_SAY[om1tNowOf(wnNow, 3)]}.` } } } }; } });
+  ok(`Now, next and later holds its rules (pass OM, engineer E1): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice, of the bound) ${r.info.habits.join(', ')}; the tiles offered alone ${r.info.words.join(', ')}; the question alone ${r.info.asked.join(', ')} (its plant ${r.info.askedPlant}); one choice always waived only at ${r.info.oneIsLesson.join(', ')}; one word ${r.info.yesno.join(', ')}; ${r.info.nears} near misses; the skies ${r.info.sky}; the echo ${r.info.echo} (${r.info.echoPlant}); ${r.info.truths} sentences and names read true (${r.info.truthPlants} planted false ones caught${r.info.truthPlantsMissed.length ? `, missed ${r.info.truthPlantsMissed.join(' ')}` : ''}); ${r.info.ways} ways of asking modeled; ${r.info.named} things drawn and named on a line; the children ${r.info.children}; ${r.info.linePlants} line plants; ${r.info.wraps}`,
     r.badNow.length === 0 && r.missed.length === 0, JSON.stringify({ bad: Object.fromEntries(r.badNow.map((k) => [k, r.bad[k]])), missed: r.missed }));
 })(); }
 { await (async () => {
@@ -27462,7 +27499,9 @@ const om1tLineQ = (age) => (g, s, ans, drawn, ctx, before) => { const D = OM1T_D
     linePlants: (ls) => ({ all: swap(ls, /^In the morning, Valeria wakes up/, (l) => ({ ...l, show: { kind: 'day', show: ['wake', 'breakfast', 'park'] } })), edge: swap(ls, /^Lunch comes in the middle/, (l) => ({ ...l, say: l.say.replace('Before lunch is the morning', 'Before lunch is the afternoon') })),
       part: swap(ls, /^Which one does Valeria do in the morning\? Breakfast!/, (l) => ({ ...l, say: l.say.replace('Breakfast! It is in the morning', 'The park! It is in the morning') })), yesno: swap(ls, /is supper before lunch\? No/, (l) => ({ ...l, say: l.say.replace('is supper before lunch? No', 'is supper before lunch? Yes') })),
       sun: swap(ls, /^We never look right at the sun/, (l) => ({ ...l, say: l.say.replace('In the morning, the sun is low on one side, just up over the hill.', 'In the morning, the sun is on the other side of the sky, going down.') })),
-      park: swap(ls, /^Does Valeria play at the park in the morning\? No!/, (l) => ({ ...l, say: l.say.replace('She plays at the park in the afternoon', 'She plays at the park in the morning') })) }),
+      park: swap(ls, /^Does Valeria play at the park in the morning\? No!/, (l) => ({ ...l, say: l.say.replace('She plays at the park in the afternoon', 'She plays at the park in the morning') })),
+      // Part 17's line plant: the line as it stood before round one's FA-M1, bedtime beside a breakfast done already.
+      wrap: swap(ls, /^Now Valeria eats lunch\. Which comes later\?/, (l) => ({ ...l, say: l.say.replace('Playing with blocks is done already', 'Breakfast is done already'), show: { kind: 'day', show: ['breakfast', 'bed'] } })) }),
     nears: (nearOf) => ({ part: nearOf('p4-day-part', () => true, (q) => ({ ...q, prompt: 'Which one does Valeria do in the evening?' })), sky: nearOf('p4-day-sky', () => true, (q) => ({ ...q, choices: ['day:morning1', 'day:morning2'] })),
       before: nearOf('p4-day-before', (q) => !q.visual.show.includes('lunch'), (q) => ({ ...q, visual: { kind: 'day', show: ['lunch'] } })), yesno: nearOf('p4-day-yesno', (q) => q.visual.show.length === 2, (q) => ({ ...q, visual: { kind: 'day', show: [...q.visual.show].reverse() } })),
       next: nearOf('p4-day-next', (q) => q.prompt === 'What comes next?', (q) => ({ ...q, choices: [q.answer, `day:${q.visual.show[0]}`] })) }),
@@ -27471,7 +27510,7 @@ const om1tLineQ = (age) => (g, s, ans, drawn, ctx, before) => { const D = OM1T_D
       return { part: { ...pt, explain: pt.explain.replace('It is in the morning, before lunch.', 'It is in the afternoon, after lunch.') }, sky: { ...sk, explain: sk.explain.replace(OM1T_SUN_SAID.morning, OM1T_SUN_SAID.afternoon) },
         before: { ...bf, whyNot: { [bfOther]: { ...bf.whyNot[bfOther], why: bf.whyNot[bfOther].why.replace(/^comes (before|after) ([a-z ]+), not (before|after)\.$/, (m, a, p, b) => `comes ${b} ${p}, not ${a}.`) } } },
         yesno: { ...yn, explain: yn.explain.replace(' comes before ', ' comes after ') }, next: { ...nx, explain: nx.explain.replace(/right after [a-z ]+\.$/, nx.explain.includes('right after bedtime') ? 'right after waking up.' : 'right after bedtime.') } }; } });
-  ok(`Morning and afternoon holds its rules (pass OM, engineer E1): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice, of the bound) ${r.info.habits.join(', ')}; the tiles offered alone ${r.info.words.join(', ')}; the question alone ${r.info.asked.join(', ')} (its plant ${r.info.askedPlant}); one word ${r.info.yesno.join(', ')}; ${r.info.nears} near misses; the skies ${r.info.sky}; the echo ${r.info.echo} (${r.info.echoPlant}); ${r.info.truths} sentences and names read true (${r.info.truthPlants} planted false ones caught${r.info.truthPlantsMissed.length ? `, missed ${r.info.truthPlantsMissed.join(' ')}` : ''}); ${r.info.ways} ways of asking modeled; ${r.info.named} things drawn and named on a line; the children ${r.info.children}; ${r.info.linePlants} line plants`,
+  ok(`Morning and afternoon holds its rules (pass OM, engineer E1): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice, of the bound) ${r.info.habits.join(', ')}; the tiles offered alone ${r.info.words.join(', ')}; the question alone ${r.info.asked.join(', ')} (its plant ${r.info.askedPlant}); one word ${r.info.yesno.join(', ')}; ${r.info.nears} near misses; the skies ${r.info.sky}; the echo ${r.info.echo} (${r.info.echoPlant}); ${r.info.truths} sentences and names read true (${r.info.truthPlants} planted false ones caught${r.info.truthPlantsMissed.length ? `, missed ${r.info.truthPlantsMissed.join(' ')}` : ''}); ${r.info.ways} ways of asking modeled; ${r.info.named} things drawn and named on a line; the children ${r.info.children}; ${r.info.linePlants} line plants; ${r.info.wraps}`,
     r.badNow.length === 0 && r.missed.length === 0, JSON.stringify({ bad: Object.fromEntries(r.badNow.map((k) => [k, r.bad[k]])), missed: r.missed }));
 })(); }
 // Our class graph (pre-K 3) and Reading a picture graph (pre-K 4) hold their rules (pass OM, engineer E2; om2tLesson, in pass OK's

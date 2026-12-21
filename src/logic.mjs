@@ -6673,7 +6673,7 @@ function PREK3_MODULES() { return [
         { say: 'Now Gustavo eats lunch. What comes next? The park, which comes next, right after Gustavo eats his lunch!', show: { kind: 'day', show: ['lunch', 'park'] } },
         { say: 'Now Gustavo plays at the park, and here are breakfast and bedtime. What comes next? Bedtime! Breakfast is done already, because it came earlier, so it is not next.', show: { kind: 'day', show: ['breakfast', 'bed'] } },
         // The later kind.
-        { say: 'Now Gustavo plays with blocks, and here are waking up and bedtime. Which comes later? Bedtime comes later, some time from now. Waking up is done already, since it came earlier in the day.', show: { kind: 'day', show: ['wake', 'bed'] } },
+        { say: 'Now Gustavo eats lunch, and here are playing with blocks and bedtime. Which comes later? Bedtime comes later, some time from now. Playing with blocks is done already, since it came earlier in the day.', show: { kind: 'day', show: ['blocks', 'bed'] } },
         // The now, next or later kind, each word an answer.
         { say: 'Now Gustavo eats breakfast. Is playing with blocks now, next or later? It is next, because it comes right after breakfast!', show: { kind: 'day', show: ['breakfast', 'blocks'] } },
         { say: 'Gustavo eats his lunch now, at the table with his friends. Is bedtime now, next or later? Later! And is lunch now, next or later? It is now, since Gustavo is eating his lunch right now.', show: { kind: 'day', show: ['lunch', 'bed'] } },
@@ -10925,7 +10925,7 @@ function PREK_MODULES() { return [
         { say: 'Does Valeria play at the park in the morning? No! She plays at the park in the afternoon, after lunch. Does Valeria eat breakfast in the morning? Yes, she eats breakfast in the morning, before lunch, when the sun is low.', show: { kind: 'day', show: ['park', 'breakfast'] } },
         // The next and later kind.
         { say: 'Now means what we are doing right now. Now Valeria has rest time, lying on her mat. What comes next? The park, which comes right after rest time, in the afternoon!', show: { kind: 'day', show: ['rest', 'park'] } },
-        { say: 'Now Valeria eats lunch. Which comes later? Bedtime! It comes later, some time from now, when the moon is out. Breakfast is done already, because it came earlier, in the morning.', show: { kind: 'day', show: ['breakfast', 'bed'] } },
+        { say: 'Now Valeria eats lunch. Which comes later? Bedtime! It comes later, some time from now, when the moon is out. Playing with blocks is done already, because it came earlier, in the morning.', show: { kind: 'day', show: ['blocks', 'bed'] } },
         { say: 'Now you try. Tell your grown-up one thing you do in the morning, and one thing you do in the afternoon.', show: null },
         { say: 'Morning comes before lunch, and afternoon comes after lunch. Before means earlier, and after means later.', show: { kind: 'day', show: ['morning1', 'afternoon1'] } },
       ],
@@ -43044,8 +43044,12 @@ function om1Next(rng, age) { const { day, who } = OM1_KID[age]; const [x, y] = p
 // or more before it, then the other tile. Later is always the one later in the day, so a thing late in the day is right whenever it is
 // offered; choosing the answer first keeps bedtime from being the answer most of the time (it was 61 percent of the answers when now was
 // chosen first, and the blind read's one-choice child right 80.6 percent).
+// A thing done already is never waking up or breakfast beside supper or bedtime as the answer (pass OM, fix engineer FXA, round one's
+// FA-M1): a child lives a day as a round, so from breakfast now, waking up comes again after bedtime, tomorrow, and of bedtime and waking
+// up the child may hear waking up as the later one. Those done ones are left out (om1Wraps), and when none is left the other tile is the
+// thing right after now.
 function om1Later(rng, age) { const { day, who } = OM1_KID[age]; const ans = pick(rng, day.slice(2)); const at = day.indexOf(ans);
-  const i = Math.floor(rng() * (at - 1)); const now = day[i]; const before = day.slice(0, i); const doneOnes = before.length > 1 ? before.filter((t) => t !== 'wake') : before;
+  const i = Math.floor(rng() * (at - 1)); const now = day[i]; const before = day.slice(0, i); const doneOnes = (before.length > 1 ? before.filter((t) => t !== 'wake') : before).filter((t) => !om1Wraps(ans, t));
   const other = !doneOnes.length || rng() < 2 / 3 ? day[i + 1] : pick(rng, doneOnes); const done = other !== day[i + 1];
   return { type: 'choice', story: `Now ${who} ${om1Does(now)}.`, prompt: 'Which comes later?', choices: shuffle(rng, [`day:${ans}`, `day:${other}`]), answer: `day:${ans}`, aboutWords: om1KindKey('later', now, ans),
     explain: `${om1Cap(om1Name(ans))}. It comes later, some time from now.`, visual: { kind: 'day', show: [now] }, explainVisual: null,

@@ -28718,6 +28718,20 @@ const om4tTruths = (q) => { const bad = []; let n = 0; const shown = q.visual &&
     PREK_DERIVE['p3-solid-yesno']({ ...ym, prompt: 'Does the block have a point?', visual: { kind: 'real', show: ['block'] } }), PREK_DERIVE['p3-solid-part']({ ...dm, choices: ['real:block', 'real:hat'], prompt: 'Which one has corners?' }),
     PREK_DERIVE['p3-solid-feel']({ ...fm, story: fm.story.replace(/\. It .*$/, '. It rolls.') })];
   plants.derive = nears.every((x) => x === null);
+  // 4b. Since round two's FB-S2 (pass OM, fix engineer FX2): no property a feel clue names is one the other tile has too, by OM4T_HAS
+  // (round one's FB-S1 fix: beside a cone, the can's clue says "It has two flat ends." with no roll in it, since a cone rolls on its side too ("On its side, a cone rolls round and round in a circle."),
+  // OM4_FEEL_BESIDE; the derivation alone passed the old clue, since "two flat ends" rules the cone out). Its plant: the can's old clue
+  // beside a cone, caught; and on the tree, OM4_FEEL_BESIDE emptied, this part fails.
+  const feelClue = (q) => OM4T_CLUES[(/^Listen\. .+? with (?:her|his) hands\. (.+)$/.exec(q.story || '') || [])[1]] || null;
+  // A roll is read by its way: "rolls every way" is a sphere's alone, and "rolls on its curved side" a cylinder's and a cone's both, so a
+  // ball's clue beside a can, or a can's beside a ball, names nothing the other has, and a can's roll beside a cone does.
+  const ROLL_WAY = { 'rolls every way': ['sphere'], 'rolls on its curved side': ['cylinder', 'cone'] };
+  const feelShared = (q) => { const clue = feelClue(q); const t = om4tTile(q.choices.find((c) => c !== q.answer)); if (!clue || !t) return [];
+    const said = (/^Listen\. .+? with (?:her|his) hands\. (.+)$/.exec(q.story || '') || [])[1] || ''; const way = Object.keys(ROLL_WAY).find((w) => said.includes(w));
+    return Object.keys(clue).filter((f) => clue[f] === 1 && (f === 'roll' ? !way || ROLL_WAY[way].includes(om4tSolid(t)) : om4tFact(t, f) === 1)); };
+  bad.feelShared = q2000['p3-solid-feel'].filter((q) => feelShared(q).length).slice(0, 3).map((q) => `${q.story} ${q.choices.join(' ')}: ${feelShared(q).join(', ')}`);
+  plants.feelShared = feelShared({ story: 'Listen. Osman shuts his eyes and feels something with his hands. It has two flat ends, and it rolls on its curved side.', choices: ['real:can', 'real:playcone'], answer: 'real:can' }).includes('roll')
+    && feelShared({ story: 'Listen. Osman shuts his eyes and feels something with his hands. It has two flat ends.', choices: ['real:can', 'real:playcone'], answer: 'real:can' }).length === 0;
   // 5. Every wrong choice has a reason, named as the tapped one; never the answer named in it (part 13 reads both).
   bad.reasons = all.filter((q) => q.choices.some((c) => c !== q.answer && !(q.whyNot || {})[c])).slice(0, 3).map((q) => q.prompt);
   // 6. Every way each bank asks, modeled on a lesson line in the bank's words, its answer the next sentence's and the one PREK_DERIVE gives
@@ -28849,9 +28863,12 @@ const OM5T_TOY_WORD = 'toy cat|toy duck|toy bunny|teddy bear|cat|duck|bunny|tree
 const OM5T_LOOK = Object.fromEntries(Object.entries(OM5T_TOYS).map(([t, v]) => [v[2], t]));
 const OM5T_LOOK_WORD = Object.keys(OM5T_LOOK).join('|');
 const om5tKey = (w) => { const x = String(w).replace(/^toy /, ''); return x === 'teddy bear' ? 'bear' : om5tOwn(OM5T_NAMES, x) ? x : null; };
-// The rules the lessons teach, said word for word: each true.
+// The rules the lessons teach, said word for word: each true. Since round two's FB-S3 (pass OM, fix engineer FX2) round one's retired
+// claim, that a shadow has the same shape as the thing that makes it (FB-C3: a shadow is the thing's outline, not its same shape), is
+// no longer read as true, so it cannot come back unseen; the old paragraph 2 is a planted near miss in Shadow play's block.
+const OM5T_RETIRED = ['Every shadow has the same shape as the thing that makes it.', 'A shadow has the same shape as the thing that makes it.'];
 const OM5T_TRUE = new Set(['A flashlight makes light.', 'A shadow is the dark shape behind a thing that blocks the light, where the light cannot reach.', 'A shadow is the dark shape behind a thing that blocks the light.',
-  'Every shadow has the same shape as the thing that makes it.', 'A shadow has the same shape as the thing that makes it.', 'A shadow has the shape of the thing that makes it.', 'A shadow moves when the thing moves.', 'With no light, there is no shadow, so when the flashlight is off, the shadow is gone.',
+  'A shadow has the shape of the thing that makes it.', 'A shadow moves when the thing moves.', 'With no light, there is no shadow, so when the flashlight is off, the shadow is gone.',
   'It has the thing\'s shape, and with no light, there is no shadow.', 'That dark shape is a shadow.', 'A thing in the light makes a shadow.', 'With no light, there is no shadow.', 'A lamp, a flashlight and the sun all make light.',
   'Every shadow falls on the side away from the light.', 'A shadow falls on the side away from the light.', 'Move the lamp to the other side, and the shadow moves to the other side too.', 'The sun makes shadows outside.']);
 // Sentences that claim nothing: who plays, a turn, a safety rule, a look.
@@ -29117,6 +29134,15 @@ const om5tLesson = async (cfg) => {
     return Object.keys(OM5T_LIGHT).filter((st) => say.includes(st) && say.indexOf('Which picture shows the wall now?', say.indexOf(st)) > 0).map((st) => `${st} over ${at}`); }));
   const lightDealt = BANKS.includes('p3-shade-light') ? [...new Set(q2000['p3-shade-light'].map((q) => `${q.story} over ${lightOf(q.visual && q.visual.show)}`))] : [];
   bad.lightShown = lightDealt.filter((k) => !lightTold(script).has(k)).map((k) => `told on no line over its wall: ${k}`);
+  // 6c. Since round two's FB-S2 (pass OM, fix engineer FX2): with the flashlight off in a story heard, every wrong tile is wrong for the
+  // one reason that the light is off, and its reason says so (round one's FB-C5 fix: the other toy's shadow was told by its shape, true
+  // but not why it is wrong there). Its plant: the other toy's shadow given its shape reason back, caught.
+  const OFF_WHY = 'would need the flashlight on, and it is off.';
+  const offWrong = (q) => /turns the flashlight off/.test(q.story || '') && q.choices.some((c) => c !== q.answer && ((q.whyNot || {})[c] || {}).why !== OFF_WHY);
+  const toldOff = BANKS.includes('p3-shade-told') ? q2000['p3-shade-told'].filter((q) => /turns the flashlight off/.test(q.story || '')) : [];
+  bad.offReason = toldOff.filter(offWrong).slice(0, 3).map((q) => `${q.story} ${JSON.stringify(q.whyNot)}`);
+  const offPlant = toldOff[0] && { ...toldOff[0], whyNot: Object.fromEntries(Object.entries(toldOff[0].whyNot).map(([c, w], i) => [c, i === 0 ? { ...w, why: 'has pointy ears and a long tail, the shape of the toy cat.' } : w])) };
+  plants.offReason = !BANKS.includes('p3-shade-told') || (toldOff.length > 300 && !!offPlant && offWrong(offPlant));
   const lightPlant = script.map((l) => (/^(?:The flashlight is on, and the duck's|Now the duck sits)/.test(l.say) && l.show && l.show.kind === 'pair' ? { ...l, show: { ...l.show, a: { ...l.show.a, show: l.show.a.show.replace(/\.(on|off)$/, (m, w) => (w === 'on' ? '.off' : '.on')) } } } : l));
   plants.lightShown = !lightDealt.length || (lightDealt.length === 4 && lightDealt.some((k) => !lightTold(lightPlant).has(k)));
   // 7. The pictures: the toys as this test's table, every tile said as this test says it, tokens the grammar lacks refused, every toy and
@@ -29203,7 +29229,10 @@ const om5tLesson = async (cfg) => {
   const swap = (re, from, to) => script.map((l) => (re.test(l.say) ? { ...l, say: l.say.replace(from, to) } : l));
   const swapB = (re, b) => script.map((l) => (re.test(l.say) ? { ...l, show: { ...l.show, b: { kind: 'shade', show: b } } } : l));
   const lp = cfg.linePlants(swap, swapB); const qp = cfg.questionPlants(q2000);
-  info.truthPlants = [...qp.map((q) => om5tTruths(q).bad.length > 0), ...lp.map((ls) => om5tLines(ls).bad.length > 0), om5tJudge('The cat likes the dark.', {}, 'plant').bad.length > 0];
+  info.truthPlants = [...qp.map((q) => om5tTruths(q).bad.length > 0), ...lp.map((ls) => om5tLines(ls).bad.length > 0), om5tJudge('The cat likes the dark.', {}, 'plant').bad.length > 0,
+    // Round two's FB-S3: Shadow play's paragraph 2 as round one had it, the retired claim first, caught; and each retired sentence alone.
+    om5tJudge('Every shadow has the same shape as the thing that makes it. The cat\'s shadow has pointy ears and a long tail, and the bunny\'s shadow has long ears.', {}, 'plant').bad.length > 0,
+    ...OM5T_RETIRED.map((t) => om5tJudge(t, {}, 'plant').bad.length > 0)];
   plants.truths = info.truthPlants.every(Boolean) && lp.length >= 5 && qp.length >= 4;
   // 14. The children who know part of the rule, read over the rounds as built (a round passed at four right of five), each under a bound
   // about three points over its reading; a child's plant builds the rounds again with each question keyed to that child's first pick,
@@ -29589,6 +29618,20 @@ const om6tLesson = async (cfg) => {
   const waysOff = (A) => Object.entries(cfg.ways).flatMap(([g, ws]) => ws.filter((w) => !A.some((a) => w.test(a))).map((w) => `${g} ${w}`));
   const unmodeled = [...new Set(all.map((q) => q.prompt))].filter((p) => !Object.values(cfg.ways).flat().some((w) => w.test(p)));
   bad.ways = [...waysOff(asked), ...unmodeled]; plants.ways = waysOff(asked.filter((a) => !Object.values(cfg.ways)[0][0].test(a))).length >= 1;
+  // 6b. Since round two's FB-S2 (pass OM, fix engineer FX2): the this-thing yes or no rows ("Does this picture show stars?") are Yes about
+  // half the time by the thing named and by the thing drawn, each 45 to 55 percent over seeds 1 to 20,000 of the bank (round one's FB-C7
+  // fix, OM6_THIS_W3 and OM6_THIS_W4: stars, never asked over the sun, were Yes 59.5 percent of their askings, and the sun's picture was
+  // asked by its own name 58.5 percent). Read over 20,000 seeds, since a share over 2,000 moves by several points by chance. Its plant: the
+  // bank's own questions with half the No questions about stars taken out, caught.
+  const ynG = BANKS.find((g) => q2000[g][0].choices.includes('Yes') && q2000[g].some((q) => /^Does this picture show /.test(q.prompt)));
+  const thisQs = ynG ? Array.from({ length: 20000 }, (_, k) => L.generateQuestion(ynG, k + 1)).filter((q) => /^Does this picture show /.test(q.prompt)) : [];
+  const thisShares = (qs) => { const by = {}; for (const q of qs) for (const k of [`named ${q.prompt.slice(23, -1)}`, `drawn ${String(q.visual && q.visual.show).replace(/-.*$/, '')}`]) { by[k] = by[k] || [0, 0]; by[k][0] += q.answer === 'Yes' ? 1 : 0; by[k][1] += 1; }
+    return Object.entries(by).map(([k, [y, n]]) => [k, y / n, n]); };
+  const thisOff = (qs) => thisShares(qs).filter(([, r, n]) => n < 300 || r < 0.45 || r > 0.55);
+  info.thisShares = thisShares(thisQs).map(([k, r]) => `${k} ${pct(r)}`);
+  bad.thisShares = ynG ? thisOff(thisQs).map(([k, r, n]) => `${k} Yes ${pct(r)} of ${n}`) : ['no this-thing yes or no bank'];
+  let dropNo = 0; const thisPlant = thisQs.filter((q) => !(q.prompt === 'Does this picture show stars?' && q.answer === 'No' && (dropNo += 1) % 2 === 0));
+  plants.thisShares = thisQs.length > 3000 && thisOff(thisPlant).some(([k]) => k === 'named stars');
   // 7. The pictures: every tile and picture a token this test's grammar reads, said as this test says it (OM6T_SAID), a token the grammar
   // lacks refused, and every drawing measured against the lessons' rules: a day sky bright, with the sun and a cloud and never a star; a
   // night sky dark, with stars and never the sun; no star in front of the moon or inside its round, by at least 8 more than both sizes; the

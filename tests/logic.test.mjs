@@ -2998,8 +2998,11 @@ const om3tMake = (move) => (q) => { const st = /^Listen\. (.+)$/.exec(q.story ||
 // answer is not the one thing that fits, with the other plainly not fitting.
 const OM4T_THINGS = { ball: ['ball', 'sphere'], beachball: ['beach ball', 'sphere'], block: ['block', 'cube'], present: ['present', 'cube'], drum: ['drum', 'cylinder'], can: ['can', 'cylinder'], hat: ['party hat', 'cone'], playcone: ['play cone', 'cone'] };
 const OM4T_HAS = { sphere: { roll: 1, stack: 0, round: 1, point: 0, corners: 0, ends: 0 }, cube: { roll: 0, stack: 1, round: 0, point: null, corners: 1, ends: null },
-  cylinder: { roll: 1, stack: 1, round: 0, point: 0, corners: 0, ends: 1 }, cone: { roll: 1, stack: null, round: 0, point: 1, corners: null, ends: null } };
-const OM4T_CLUES = { 'It is round all over, and it rolls every way.': { round: 1, roll: 1 }, 'It has flat sides and corners.': { corners: 1 }, 'It has two flat ends, and it rolls on its curved side.': { ends: 1, roll: 1 }, 'It has a point at the top.': { point: 1 } };
+  cylinder: { roll: 1, stack: 1, round: 0, point: 0, corners: 0, ends: 1 }, cone: { roll: 1, stack: null, round: 0, point: 1, corners: null, ends: 0 } };
+// A cone's two flat ends: 0 since pass OM's fix round (FB-S1), when the feel bank set "It has two flat ends." beside a cone; the lesson says
+// a cone has a point at the top and its bottom is round, so it has one flat end, never two (the judge's phrase for two flat ends was
+// already the cylinder's alone).
+const OM4T_CLUES = { 'It is round all over, and it rolls every way.': { round: 1, roll: 1 }, 'It has flat sides and corners.': { corners: 1 }, 'It has two flat ends, and it rolls on its curved side.': { ends: 1, roll: 1 }, 'It has two flat ends.': { ends: 1 }, 'It has a point at the top.': { point: 1 } };
 const om4tOwn = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
 const om4tTile = (c) => { const m = /^real:([a-z]+)$/.exec(String(c)); return m && om4tOwn(OM4T_THINGS, m[1]) ? m[1] : null; };
 const om4tSolid = (t) => (om4tOwn(OM4T_THINGS, t) ? OM4T_THINGS[t][1] : null);
@@ -28469,7 +28472,8 @@ const om3tLesson = async (cfg) => {
 //   12. the echo rule in a triple dose, under its bound;
 //   13. the truth judge (om4tJudge) on every explanation, reason, lesson line, paragraph, key idea and caption, with false sentences planted;
 //   14. the children who know part of the rule (the first-button child, the always-yes child, the child who taps the things in one order
-//       of liking, and the child who knows only the ball, tapping a ball whenever one is there and saying yes only of one), each measured
+//       of liking, the child who knows only the ball, tapping a ball whenever one is there and saying yes only of one, and since pass OM's
+//       fix round the child who knows the ball and the block and rules them out), each measured
 //       in rounds as built under a bound near its reading, each with a plant.
 // The judge's phrases: each a pattern and what it says of the thing it is about (the nearest thing or shape named before it in the
 // sentence, else the sentence's subject carried from the last one), true by OM4T_HAS. A phrase is masked once read, so a longer one is read
@@ -28497,6 +28501,8 @@ const om4tSentence = (s0, ctx) => { const s = String(s0).trim(); const out = [];
   if (OM4T_GENERAL.some((re) => re.test(s))) return { claims: out, read: true };
   if (/\?$/.test(s)) { ctx.asked = s; const m = [...s.toLowerCase().matchAll(OM4T_NAMED)]; if (m.length) ctx.subject = om4tNamedSolid(m[m.length - 1][1]); return { claims: out, read: true }; }
   if (OM4T_CLUES[s] && ctx.feeling) { ctx.clue = s; return { claims: out, read: true }; }
+  // The thing drawn lying down (pass OM's fix round, FB SC-1): true only on a line whose picture lies that thing on its side.
+  { const m = /^Here the ([a-z ]+) lies on its side\.$/.exec(s); if (m) { claim(ctx.pose === 'side' && (ctx.pic || [])[0] === om4tByName(m[1])); ctx.subject = om4tSolid(om4tByName(m[1])); return { claims: out, read }; } }
   // An answer to the question just asked over the line's own picture: Yes or No, or The <thing>, checked by PREK_DERIVE's own readers.
   const ans = /^(Yes|No)\b|^The ([a-z ]+?)(?=[,.!]| has| is| rolls| stacks)/.exec(s);
   if (ans && ctx.asked && ctx.pic) { const A = ctx.asked; let want; const tiles = ctx.pic.map((t) => `real:${t}`);
@@ -28601,7 +28607,7 @@ const om4tTruths = (q) => { const bad = []; let n = 0; const shown = q.visual &&
     ...Object.keys(OM4T_HAS).filter((s) => !solidPic.includes(s)), ...['real:pizza', 'real:constructor', 'real:Ball'].filter((c) => L.om4Said(c) !== null),
     ...all.filter((q) => q.visual && !(q.visual.kind === 'solid' ? q.genId === 'p3-solid-same' : q.visual.kind === 'real' && q.visual.show.length === 1 && q.prompt.includes(`the ${om4tName(q.visual.show[0])} `))).slice(0, 2).map((q) => q.prompt)];
   plants.pictures = !tablesMatch({ ...L.OM4_THINGS, can: { name: 'can', solid: 'cone' } }) && L.describeChoice('real:pizza') !== 'the pizza';
-  // 8. Safety: no food, nothing small, no road; a big ball and a grown-up near in the turn and the try-it paragraph.
+  // 8. Safety: no food, nothing small, no road; a big ball, two big blocks and a grown-up near in the turn and the try-it paragraph.
   const FOOD = /\b(?:ice cream|cookies?|cand(?:y|ies)|grapes?|popcorn|nuts?|hot dogs?|marshmallows?|gum|snacks?|food|eat(?:s|ing)?|cherr(?:y|ies)|berr(?:y|ies)|peas?)\b/i;
   const SMALL = /\b(?:marbles?|beads?|buttons?|coins?|bottle caps?|small balls?|little balls?|tiny|batter(?:y|ies)|magnets?)\b/i; const ROAD = /\b(?:roads?|streets?|traffic|cars?|parking)\b/i;
   const { COLOR_PAGES } = await import('../src/stories.mjs'); const page = COLOR_PAGES[MOD] || []; const pic = (mod.lesson.pictures || [])[0] || {};
@@ -28609,8 +28615,11 @@ const om4tTruths = (q) => { const bad = []; let n = 0; const shown = q.visual &&
   const qText = all.map((q) => [q.story, q.prompt, q.explain, ...Object.values(q.whyNot || {}).map((w) => w.why)].join(' ')).join(' ');
   const unsafe = (t) => [FOOD, SMALL, ROAD].filter((re) => re.test(t)).map(String);
   const turn = script.find((l) => !l.show && /^Now you try/.test(l.say)); const tryIt = mod.lesson.paragraphs.find((p) => /^Try it/.test(p)) || '';
-  bad.safety = [...unsafe(lessonText), ...unsafe(qText), ...(turn && /grown-up near/.test(turn.say) && /\bbig ball\b/.test(turn.say) ? [] : ['the turn']), ...(/grown-up near/.test(tryIt) && /\bbig ball\b/.test(tryIt) ? [] : ['the try-it paragraph'])];
-  plants.safety = unsafe('a cone of ice cream').length === 1 && unsafe('roll the marbles').length === 1 && unsafe('a play cone on the road').length === 1;
+  // The blocks big too, wherever the child is asked to stack them (pass OM's fix round, FB-C10: the spoken turn said two blocks while
+  // paragraph 4 said two big blocks), and the turn and the try-it paragraph each held to it, planted with the turn's old words.
+  const bigThings = (t) => /grown-up near/.test(t) && /\bbig ball\b/.test(t) && /\bstack two big blocks\b/.test(t) && !/\bstack two blocks\b/.test(t);
+  bad.safety = [...unsafe(lessonText), ...unsafe(qText), ...(turn && bigThings(turn.say) ? [] : ['the turn']), ...(bigThings(tryIt) ? [] : ['the try-it paragraph'])];
+  plants.safety = unsafe('a cone of ice cream').length === 1 && unsafe('roll the marbles').length === 1 && unsafe('a play cone on the road').length === 1 && !bigThings('Now you try, with your grown-up near. Roll a big ball, stack two blocks, and feel their sides with your hands!');
   // 9. The names (on the first line, in no other lesson, story or picture row), the painting (P257 at step 0, its alt the ledger's
   // scene, a grown-up right beside, no crew or buzz cut) and the coloring page (D376, the ledger's row).
   const { STORIES, COURSE_STORIES } = await import('../src/stories.mjs'); const LEDGER = readFileSync(new URL('../docs/ART-REQUESTS.md', import.meta.url), 'utf8');
@@ -28644,7 +28653,7 @@ const om4tTruths = (q) => { const bad = []; let n = 0; const shown = q.visual &&
   let truthN = 0; const truthBad = []; const seen = new Set();
   for (const q of all) { const k = `${q.genId}|${q.prompt}|${q.story}|${JSON.stringify(q.visual)}|${q.choices.join()}`; if (seen.has(k)) continue; seen.add(k); const r = om4tTruths(q); truthN += r.n; truthBad.push(...r.bad); }
   const lineCtx = (l) => { const sh = l.show || {}; const real = [sh, sh.a, sh.b].filter((x) => x && x.kind === 'real').flatMap((x) => x.show); const solid = [sh, sh.a, sh.b].find((x) => x && x.kind === 'solid');
-    return { pic: real, shown: solid ? solid.name : null, subject: real.length ? om4tSolid(real[0]) : solid ? solid.name : null }; };
+    return { pic: real, pose: sh.pose || null, shown: solid ? solid.name : null, subject: real.length ? om4tSolid(real[0]) : solid ? solid.name : null }; };
   const judgeLines = (ls) => { let n = 0; const b = []; ls.forEach((l, i) => { const r = om4tJudge(l.say, lineCtx(l), `line ${i}`); n += r.n; b.push(...r.bad); }); return { n, bad: b }; };
   const lines = judgeLines(script); truthN += lines.n; truthBad.push(...lines.bad);
   for (const [t, what] of [[mod.lesson.paragraphs.join(' '), 'paragraphs'], [mod.lesson.keyIdea, 'key idea'], [mod.lesson.example.caption, 'caption']]) { const r = om4tJudge(t, { subject: null }, what); truthN += r.n; truthBad.push(...r.bad); }
@@ -28657,7 +28666,8 @@ const om4tTruths = (q) => { const bad = []; let n = 0; const shown = q.visual &&
     { ...ff, whyNot: { [oth(ff)]: { ...ff.whyNot[oth(ff)], why: `is a ${om4tSolid(om4tTile(ff.answer))}.` } } }, { ...fy, whyNot: { Yes: { name: 'Yes', why: fy.whyNot.Yes.why.replace(/, but .*$/, ', but it is a ball.') } } }];
   const linePlants = [swapSay(/^Because its flat sides/, 'a block does not roll', 'a block rolls'), swapSay(/^Does the block roll\?/, 'Does the can roll? Yes', 'Does the can roll? No'),
     swapSay(/^Which one stacks\?/, 'The drum stacks', 'The beach ball stacks'), script.map((l) => (/^Look at this shape\./.test(l.say) ? { ...l, show: { ...l.show, a: { kind: 'solid', name: 'cone' } } } : l)),
-    swapSay(/^Here is a party hat/, 'its bottom is round.', 'its bottom is round. It is our best hat.')];
+    swapSay(/^Here is a party hat/, 'its bottom is round.', 'its bottom is round. It is our best hat.'), swapSay(/^This play cone is a cone too/, 'Here the play cone lies', 'Here the party hat lies'),
+    script.map((l) => (/^This play cone is a cone too/.test(l.say) ? { ...l, show: { ...l.show, pose: null } } : l))];
   info.truthPlants = [...truthPlants.map((q) => om4tTruths(q).bad.length > 0), ...linePlants.map((ls) => judgeLines(ls).bad.length > 0)];
   plants.truths = info.truthPlants.every(Boolean);
   // 14. The children who know part of the rule, read over the rounds as built (a round passed at four right of five), each under a bound
@@ -28670,12 +28680,25 @@ const om4tTruths = (q) => { const bad = []; let n = 0; const shown = q.visual &&
   const ORDER = ['ball', 'block', 'drum', 'hat', 'beachball', 'present', 'can', 'playcone'];
   const CHILDREN = { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Yes') ? 'Yes' : null),
     liked: (q) => (q.choices.includes('Yes') ? 'Yes' : [...q.choices].sort((a, b) => ORDER.indexOf(om4tTile(a)) - ORDER.indexOf(om4tTile(b)))[0]),
-    ball: (q) => (q.choices.includes('Yes') ? (om4tSolid(q.visual.show[0]) === 'sphere' ? 'Yes' : 'No') : q.choices.filter((c) => om4tSolid(om4tTile(c)) === 'sphere')) };
+    ball: (q) => (q.choices.includes('Yes') ? (om4tSolid(q.visual.show[0]) === 'sphere' ? 'Yes' : 'No') : q.choices.filter((c) => om4tSolid(om4tTile(c)) === 'sphere')),
+    // The ball-and-block child (pass OM's fix round, FB-S1): knows everything about a sphere and a cube and nothing about a cylinder or a
+    // cone. A yes or no about a ball or a block it answers right, and any other it guesses; among tiles it taps a ball or a block that is
+    // the answer, and otherwise rules out each ball or block and guesses among the rest.
+    known: (q) => { const knows = (c) => ['sphere', 'cube'].includes(om4tSolid(om4tTile(c))); if (q.choices.includes('Yes')) return ['sphere', 'cube'].includes(om4tSolid(q.visual.show[0])) ? q.answer : null;
+      return knows(q.answer) ? q.answer : q.choices.filter((c) => !knows(c)); } };
   // Each bound about three points over its reading on engineer E4's copy (pass OM): the first child 14.8, the yes child 14.9, the liked
-  // child 15.1 and the ball child 14.2, near chance for five questions of two and three choices with four to pass (about 14.6).
-  const BOUNDS = { first: 0.18, yes: 0.18, liked: 0.18, ball: 0.17 };
+  // child 15.1 and the ball child 14.2, near chance for five questions of two and three choices with four to pass (about 14.6). The
+  // ball-and-block child's (pass OM's fix round, FB-S1) about three points over its reading, 83.8: it read 92 before the fix, when every
+  // pair but one held a ball or a block, and it passes most rounds still, since half the shapes and half the yes or no questions are a
+  // ball's or a block's and every pair Which one rolls or stacks can ask holds one; the bound keeps it from climbing back. Its plant is its
+  // own past mistake, not the first pick keyed (which reads near its reading, since it already knows most answers): the rounds dealt
+  // again with every two-thing question holding a ball or a block, as before the fix.
+  const BOUNDS = { first: 0.18, yes: 0.18, liked: 0.18, ball: 0.17, known: 0.87 };
   const keyedTo = (pk) => withGens(Object.fromEntries(BANKS.map((g) => [g, (gn) => (rng) => { const q = { ...gn(rng), genId: g }; const p = pk(q); const ps = p === null || p === undefined ? [] : [].concat(p).filter((c) => q.choices.includes(c)); return ps.length ? { ...q, answer: ps[0] } : q; }])), () => blindRounds(L, MOD, 300).first);
-  const reads = Object.entries(BOUNDS).map(([k, b]) => ({ k, b, now: passBy(played, scoreOf(CHILDREN[k])), planted: passBy(keyedTo(CHILDREN[k]), scoreOf(CHILDREN[k])) }));
+  const knownTile = (c) => ['sphere', 'cube'].includes(om4tSolid(om4tTile(c)));
+  const oldDeal = () => withGens(Object.fromEntries(['p3-solid-feel', 'p3-solid-part'].map((g) => [g, (gn) => (rng) => { let q = gn(rng); for (let i = 0; i < 50 && !q.choices.some(knownTile); i += 1) q = gn(rng); return q; }])), () => blindRounds(L, MOD, 300).first);
+  const plantedRounds = (k) => (k === 'known' ? oldDeal() : keyedTo(CHILDREN[k]));
+  const reads = Object.entries(BOUNDS).map(([k, b]) => ({ k, b, now: passBy(played, scoreOf(CHILDREN[k])), planted: passBy(plantedRounds(k), scoreOf(CHILDREN[k])) }));
   info.children = reads.map((x) => `the ${x.k} child ${pct(x.now)} (bound ${pct(x.b)}, planted ${pct(x.planted)})`).join(', ');
   bad.children = reads.filter((x) => x.now > x.b).map((x) => x.k); plants.children = reads.every((x) => x.planted > x.b);
   const badNow = Object.keys(bad).filter((k) => bad[k].length); const missed = Object.keys(plants).filter((k) => !plants[k]);

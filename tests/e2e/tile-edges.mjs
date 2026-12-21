@@ -101,6 +101,15 @@ const INK_BANK = 'p3-around-has'; const INK_MODULE = 'words-all-around'; const I
 const inkKey = (q) => `${q.choices.slice().sort().join(',')}>${q.answer}`;
 const INK_SEEDS = (() => { const first = new Map(); for (let s = 1; s <= 2000; s++) { const k = inkKey(L.generateQuestion(INK_BANK, s)); if (!first.has(k)) first.set(k, s); } return [...first.values()]; })();
 const inkRead = {}; const inkPlant = {}; const inkWide = {};
+// Adding to's and Taking away's four make tiles, two by two (round one's OPA-SS1, pass OM, fix engineer FXA): each story picture of a place
+// alone (sum:bird3) as wide as its tile's inside allows, at each phone size. In plain terms: the child counts two to five birds or ducks on
+// these tiles, and at 320 by 568 the picture drew 99 pixels wide in a tile of 123 (its inside 119), the birds about 11 pixels each, since
+// the tile kept ten pixels of padding a side. Read: the picture's width over the tile's inside (its width less its border), at seeds 1 to
+// 6 of each bank, at least SUM_FILL. Its plant: the tile's old ten pixels a side put back in the page, which is the past mistake's own
+// drawing (99 at 320, 127 at 375), caught.
+const SUM_BANKS = [['p4-add-make', 'adding-to-5'], ['p4-take-make', 'taking-from-5']]; const SUM_FILL = 0.92; const sumRead = []; const sumPlant = [];
+const sumFill = (page) => page.evaluate(() => { const tiles = [...document.querySelectorAll('button[data-choice^="sum:"]')]; if (tiles.length !== 4) return null;
+  return Math.min(...tiles.map((t) => { const svg = t.querySelector('svg[data-sum]'); return svg ? svg.getBoundingClientRect().width / t.clientWidth : 0; })); });
 // The width's plant and its near miss: how much wider the stop sign and the cubby are drawn, and as many times less tall (pass NX, above);
 // drawn WIDE_PLANT times as wide at their own height, they are the plant that is not the width's alone.
 const WIDE_PLANT = 1.2; const WIDE_NEAR = 1.05; const WIDE_TILES = ['icon:sign~stop', 'icon:cubby~name'];
@@ -236,6 +245,12 @@ for (const theme of ['light', 'dark']) {
           inkWide[cfg].flat[c] = await readInk(page, await shootInk(page, c, { wide: [WIDE_PLANT, 1] })); } }
       if (!inkPlant[cfg] && q.choices.includes('icon:tree') && q.choices.includes('icon:dog~sit')) inkPlant[cfg] = { tree: await readInk(page, await shootInk(page, 'icon:tree', { ungrow: true })), dog: oldDog ? await readInk(page, await shootInk(page, 'icon:dog~sit', { markup: oldDog })) : null };
     }
+    for (const [g, m] of SUM_BANKS) for (let seed = 1; seed <= 6; seed++) {
+      if (!(await page.evaluate(([gen, sd, mid]) => window.__eduTest.showQuestion(gen, sd, mid), [g, seed, m]))) continue; await screenIs('practice'); await page.waitForTimeout(150);
+      const r = await sumFill(page); if (r !== null) sumRead.push([`${cfg} ${g} seed ${seed}`, r]);
+      if (seed === 1 && r !== null) { const tag = await page.addStyleTag({ content: 'button[data-choice^="sum:"] { padding-left: 10px !important; padding-right: 10px !important; }' }); await page.waitForTimeout(150);
+        sumPlant.push([cfg, await sumFill(page)]); await tag.evaluate((n) => n.remove()); }
+    }
   }
   await ctx.close();
 }
@@ -287,6 +302,9 @@ const wideList = (k) => inkCfgs.map((c) => c + ': ' + (inkWideRates[c] ? wideWor
 ok(`no answer of a print question stands out by its width either (pass NX, EARMARKS L35): the ink check holds each drawing's width at the same ${Math.round(INK_BOUND * 100)} percent, and the stop sign and the cubby drawn ${WIDE_PLANT} times as wide and as many times less tall, their painted area and their box's area as they were, are caught by the width alone in every size and theme (${wideList('plant')}), and drawn ${WIDE_NEAR} times as wide, passed (${wideList('near')}); drawn ${WIDE_PLANT} times as wide at their own height they are caught, and not by the width alone, so that plant would prove nothing of its own (${wideList('flat')})`,
   inkCfgs.every((c) => inkWideRates[c] && ['plant', 'near', 'flat'].every((k) => inkWideRates[c][k].n === 2000) && widthAlone(inkWideRates[c].plant) && inkWorst(inkWideRates[c].near) <= INK_BOUND && inkWorst(inkWideRates[c].flat) > INK_BOUND && !widthAlone(inkWideRates[c].flat)),
   { wide: inkWideRates });
+const sumLow = sumRead.length ? Math.min(...sumRead.map((x) => x[1])) : 0;
+ok(`Adding to's and Taking away's four make tiles each draw their story picture at least ${Math.round(SUM_FILL * 100)} percent of the tile's inside wide, at 375 by 667 and 320 by 568 in both themes (round one's OPA-SS1, pass OM: ${sumRead.length} screens, the lowest ${sumLow.toFixed(3)}; the tile's old ten pixels a side put back, ${sumPlant.map((x) => `${x[0]} ${x[1] === null ? 'unread' : x[1].toFixed(3)}`).join(', ')}, caught)`,
+  sumRead.length >= 40 && sumLow >= SUM_FILL && sumPlant.length >= 8 && sumPlant.every((x) => x[1] !== null && x[1] < SUM_FILL), { low: sumRead.filter((x) => x[1] < SUM_FILL).slice(0, 6), plant: sumPlant });
 ok('no page errors along the way', errors.length === 0, errors);
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exitCode = failed ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

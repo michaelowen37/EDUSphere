@@ -11068,8 +11068,10 @@ function PREK_MODULES() { return [
   // 3's One more and one fewer (taking one away makes fewer) and kindergarten's Joining and taking away (count only what is left), and takes
   // none of their lines. Kinsley, a new name read against every early-years name by its letters and its sound, watches the birds in the
   // schoolyard with her teacher right beside her in its painting, P256, on its first line. It builds on Adding to, which teaches the
-  // pictures and their arrow and the words more and in all, so taking away is read as the other way. Line 14, the turn, shows no picture;
-  // every other line shows the birds or the ducks it names, drawn by OM3Sum in src/ui.jsx.
+  // pictures and their arrow and the words more and in all, so taking away is read as the other way. Line 15, the turn, shows no picture;
+  // every other line shows the birds or the ducks it names, drawn by OM3Sum in src/ui.jsx. Line 13 (round one's FA-S7, pass OM, fix
+  // engineer FXA) says the make kind's other reason, "has as many ducks as went away, not the ducks that are left.", over its own two
+  // pictures, so every mistake the bank explains is said on a line first, as Adding to's line 11 says its twin.
   {
     id: 'taking-from-5',
     skill: 'Counting',
@@ -11108,6 +11110,7 @@ function PREK_MODULES() { return [
         { say: 'Which story does this picture tell? Three birds sit on the branch, and one bird flies away! Three take away one leaves two.', show: { kind: 'sum', show: 'bird3.out1' } },
         // The make kind: a story heard, and the picture of the ones left among the picture of how many were there at first.
         { say: 'Listen. Four ducks swim in the pond, and three ducks go away. Which picture shows the ducks that are left? The picture of one duck! The picture of four ducks shows all the ducks that were there at first.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck1' }, b: { kind: 'sum', show: 'duck4' } } },
+        { say: 'Listen. Four ducks swim in the pond, and one duck goes away. Which picture shows the ducks that are left? The picture of three ducks! The picture of one duck has as many ducks as went away, not the ducks that are left.', show: { kind: 'pair', stack: true, a: { kind: 'sum', show: 'duck3' }, b: { kind: 'sum', show: 'duck1' } } },
         // The yes or no kind, both ways, from a set of five.
         { say: 'Five birds sit on the branch, and then one bird flies away. Are four birds left? Yes! Does five take away one leave three? No, five take away one leaves four, not three.', show: { kind: 'sum', show: 'bird5.out1' } },
         { say: 'Now you try. With a grown-up, put five big blocks on the table, and take two away. Count the blocks that are left!', show: null },
@@ -43460,7 +43463,10 @@ const om3Numbers = (move) => om3Counts(move).map(String);
 // The counting a sentence says: "one, two, three".
 const om3Counting = (n) => OM3_NUM.slice(1, n + 1).join(', ');
 // A wrong count's reason, which never says the right count while two numbers are still open.
-const om3CountWhy = (t, m, n, first, move) => (m === first ? (move === 'in' ? `is how many ${om3Noun(t, 2)} were there at first, before more came.` : `is how many ${om3Noun(t, 2)} were there at first, before some went away.`)
+// When one went away, the reasons say a bird flew away, or a duck went away, not some (round one's FA-C7, pass OM, fix engineer FXA):
+// "before some went away" was said when one bird flew away. "A", not "one", so a reason never says the number one where one is the answer.
+const om3Gone = (t, k) => (k === 1 ? `a ${OM3_THINGS[t].one} ${OM3_THINGS[t].went}` : 'some went away');
+const om3CountWhy = (t, m, n, first, move, k) => (m === first ? (move === 'in' ? `is how many ${om3Noun(t, 2)} were there at first, before more came.` : `is how many ${om3Noun(t, 2)} were there at first, before ${om3Gone(t, k)}.`)
   : m < n ? `is too few ${om3Noun(t, 2)}.` : `is too many ${om3Noun(t, 2)}.`);
 // The stories near a story of more coming, for a picture or a story set beside it: the parts swapped, or one part one more or one fewer,
 // each still at most five in all.
@@ -43479,9 +43485,11 @@ function om3AddNow(rng) { const [a, k] = om3Pair(rng, 'in'); const t = om3Thing(
 // one to four (om3Numbers).
 function om3TakeLeft(rng) { const [a, k] = om3Pair(rng, 'out'); const t = om3Thing(rng); const n = om3Left(a, k); const choices = om3Numbers('out');
   const prompt = pick(rng, [`How many ${om3Noun(t, 2)} are left?`, `${om3Cap(OM3_NUM[a])} take away ${OM3_NUM[k]} leaves how many?`]);
+  // One left is said as one still there, not counted (round one's FA-C7): "Count the birds still on the branch, one." read oddly aloud.
+  const still = n === 1 ? `One ${om3Noun(t, 1)} is still ${OM3_THINGS[t].on}.` : `Count the ${om3Noun(t, 2)} still ${OM3_THINGS[t].on}, ${om3Counting(n)}.`;
   return { type: 'choice', story: om3Story(t, a, 'out', k), prompt, choices, answer: String(n), aboutWords: om3Key(a, 'out', k),
-    explain: `${om3Cap(OM3_NUM[n])}. ${om3Cap(OM3_NUM[a])} take away ${OM3_NUM[k]} leaves ${OM3_NUM[n]}. Count the ${om3Noun(t, 2)} still ${OM3_THINGS[t].on}, ${om3Counting(n)}.`, visual: { kind: 'sum', show: om3Tok(t, a, 'out', k) }, explainVisual: null,
-    whyNot: Object.fromEntries(choices.filter((c) => c !== String(n)).map((c) => [c, { name: om3Cap(OM3_NUM[Number(c)]), why: om3CountWhy(t, Number(c), n, a, 'out') }])), alsoRight: [] }; }
+    explain: `${om3Cap(OM3_NUM[n])}. ${om3Cap(OM3_NUM[a])} take away ${OM3_NUM[k]} leaves ${OM3_NUM[n]}. ${still}`, visual: { kind: 'sum', show: om3Tok(t, a, 'out', k) }, explainVisual: null,
+    whyNot: Object.fromEntries(choices.filter((c) => c !== String(n)).map((c) => [c, { name: om3Cap(OM3_NUM[Number(c)]), why: om3CountWhy(t, Number(c), n, a, 'out', k) }])), alsoRight: [] }; }
 // Which picture shows two ducks and one more duck? (Adding to) Two pictures, the story told and one near it (its parts swapped, or one part
 // one more or one fewer); the pair is chosen first and then which of the two is told, so each picture of a pair is the answer as often as
 // the other and the tiles alone tell nothing.
@@ -43550,7 +43558,7 @@ function om3Make(rng, move) { const t = om3Thing(rng); const [a, k] = om3Pair(rn
   // The picture of as many as came or went draws them in the place (in the pond, on the branch), where the lesson keeps the ones there
   // now or left, so its reason says the count it has, never that it shows the ones that came or went (pass OM, fix engineer FC, the
   // cold pre-read's A-M5 and E-A1): "has as many birds as flew away, not the birds that are left."
-  const whyOf = (v) => (v === a ? `shows the ${T} there at first, before ${move === 'in' ? 'more came' : 'some went away'}.` : v === k ? (move === 'in' ? `has as many ${T} as came, not all the ${T} there now.` : `has as many ${T} as ${OM3_THINGS[t].went}, not the ${T} that are left.`) : v < n ? `has too few ${T}.` : `has too many ${T}.`);
+  const whyOf = (v) => (v === a ? `shows the ${T} there at first, before ${move === 'in' ? 'more came' : om3Gone(t, k)}.` : v === k ? (move === 'in' ? `has as many ${T} as came, not all the ${T} there now.` : `has as many ${T} as ${OM3_THINGS[t].went}, not the ${T} that are left.`) : v < n ? `has too few ${T}.` : `has too many ${T}.`);
   return { type: 'choice', story: `Listen. ${om3Story(t, a, move, k)}`, prompt: move === 'in' ? `Which picture shows the ${T} now?` : `Which picture shows the ${T} that are left?`,
     choices: om3Counts(move).map(tile), answer: ans, aboutWords: om3Key(a, move, k),
     explain: [`${om3Cap(om3Said(ans))}.`, move === 'in' ? `${om3Cap(OM3_NUM[a])} and ${OM3_NUM[k]} more make ${OM3_NUM[n]}.` : `${om3Cap(OM3_NUM[a])} take away ${OM3_NUM[k]} leaves ${OM3_NUM[n]}.`].join(' '), visual: null, explainVisual: null,

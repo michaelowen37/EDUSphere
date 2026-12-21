@@ -28104,8 +28104,10 @@ const om3tCtx = (q) => { const ctx = { pic: om3tShown(q), told: null, tiles: q.c
 const om3tReason = (q, c, w) => { const bad = []; let n = 1; const ctx = om3tCtx(q); const S = ctx.told || ctx.pic; const why = om3tNorm(w.why); const end = S ? om3tEnd(S) : null;
   const fail = (x) => bad.push(`reason for ${c} ${x}: ${w.why}`);
   if (/^\d$/.test(c)) { if (w.name !== om3tCap(OM3T_NUM[+c])) bad.push(`name of ${c}: ${w.name}`);
-    const first = /^is how many (ducks|birds) were there at first, before (more came|some went away)$/.exec(why); const few = /^is too (few|many) (ducks|birds)$/.exec(why);
-    if (first) { if (!(S && +c === S.first && om3tT(first[1]) === S.t && (first[2] === 'more came') === (S.move === 'in'))) fail('false'); }
+    // Since round one's FA-C7 (pass OM, fix engineer FXA): before a duck went away, or a bird flew away, when one went; before some went
+    // away when more did.
+    const first = /^is how many (ducks|birds) were there at first, before (more came|some went away|a duck went away|a bird flew away)$/.exec(why); const few = /^is too (few|many) (ducks|birds)$/.exec(why);
+    if (first) { if (!(S && +c === S.first && om3tT(first[1]) === S.t && (first[2] === 'more came') === (S.move === 'in') && (S.move === 'in' || (first[2] === 'some went away' ? S.k > 1 : S.k === 1 && first[2].includes(OM3T_THINGS[S.t].went))))) fail('false'); }
     else if (few) { if (!(S && om3tT(few[2]) === S.t && (few[1] === 'few' ? +c < end : +c > end) && +c !== S.first)) fail('false'); } else fail('unread');
     return { n, bad }; }
   const tile = om3tTile(c);
@@ -28117,7 +28119,7 @@ const om3tReason = (q, c, w) => { const bad = []; let n = 1; const ctx = om3tCtx
     else if ((r = /^shows (\d) (going away|flying away), not coming$/.exec(why))) { if (!(A && tile.move === 'out' && A.move === 'in' && tile.k === +r[1] && OM3T_THINGS[tile.t].going === r[2])) fail('false'); }
     else if ((r = /^has (\d) (ducks?|birds?) in all, not (\d)$/.exec(why))) { if (!(A && tile.all === +r[1] && A.first === +r[3] && +r[1] !== +r[3])) fail('false'); }
     else if ((r = /^shows (\d) (going away|flying away), not (\d)$/.exec(why))) { if (!(A && tile.move === 'out' && tile.k === +r[1] && A.k === +r[3] && A.first === tile.first && +r[1] !== +r[3])) fail('false'); }
-    else if ((r = /^shows the (ducks|birds) there at first, before (more came|some went away)$/.exec(why))) { if (!(T && !tile.move && tile.there === T.first && (r[2] === 'more came') === (T.move === 'in'))) fail('false'); }
+    else if ((r = /^shows the (ducks|birds) there at first, before (more came|some went away|a duck went away|a bird flew away)$/.exec(why))) { if (!(T && !tile.move && tile.there === T.first && (r[2] === 'more came') === (T.move === 'in') && (T.move === 'in' || (r[2] === 'some went away' ? T.k > 1 : T.k === 1 && r[2].includes(OM3T_THINGS[T.t].went))))) fail('false'); }
     else if ((r = /^shows only the (ducks|birds) that (came|went away)$/.exec(why))) { if (!(T && !tile.move && tile.there === T.k && (r[2] === 'came') === (T.move === 'in') && tile.there !== T.first)) fail('false'); }
     else if ((r = /^has as many (ducks|birds) as (came|went away|flew away), not (all the (?:ducks|birds) there now|the (?:ducks|birds) that are left)$/.exec(why))) { if (!(T && !tile.move && tile.there === T.k && om3tT(r[1]) === T.t && (r[2] === 'came') === (T.move === 'in') && (r[2] === 'came' || OM3T_THINGS[T.t].went === r[2]) && /there now/.test(r[3]) === (T.move === 'in') && tile.there !== T.first)) fail('false'); }
     else if ((r = /^has too (few|many) (ducks|birds)$/.exec(why))) { if (!(T && !tile.move && (r[1] === 'few' ? tile.there < om3tEnd(T) : tile.there > om3tEnd(T)) && tile.there !== T.first && tile.there !== T.k)) fail('false'); }
@@ -28277,6 +28279,16 @@ const om3tLesson = async (cfg) => {
   info.ways = BANKS.reduce((m, g) => m + (cfg.ways[g] || []).length, 0);
   bad.lines = [...L0.out, ...lineFaults([{ show: mod.lesson.example, say: mod.lesson.example.caption }]).out].slice(0, 5);
   const linePlants = cfg.linePlants(script.map((l) => ({ ...l }))); info.linePlants = Object.keys(linePlants).length;
+  // 6c. Every as-many reason a bank deals said first on a line, in its own words, the thing and the going away read as one (round one's
+  // FA-S7, pass OM, fix engineer FXA: Taking away's make reason, "has as many birds as flew away, not the birds that are left.", was said
+  // on no line of Taking away, where Adding to's line 11 says its twin). Its plant: the lines with every such sentence taken out, caught.
+  const AS_MANY = /\bhas as many (?:ducks|birds) as (?:came|went away|flew away), not (?:all the (?:ducks|birds) there now|the (?:ducks|birds) that are left)\b/;
+  const asManyForm = (t) => { const m = AS_MANY.exec(t); return m ? m[0].replace(/\b(?:ducks|birds)\b/g, 'T').replace(/\b(?:went|flew) away\b/, 'gone') : null; };
+  const asManyDealt = [...new Set(BANKS.flatMap((g) => q2000[g].slice(0, 600).flatMap((q) => Object.values(q.whyNot || {}).map((w) => asManyForm(w.why)).filter(Boolean))))];
+  const asManySaid = (ls) => new Set(ls.flatMap((l) => sentencesOf(l.say).map(asManyForm).filter(Boolean)));
+  bad.asMany = asManyDealt.filter((f) => !asManySaid(script).has(f)).map((f) => `a reason said on no line: ${f}`);
+  info.asMany = asManyDealt.length;
+  plants.asMany = asManyDealt.length > 0 && asManyDealt.some((f) => !asManySaid(script.map((l) => ({ ...l, say: sentencesOf(l.say).filter((x) => !AS_MANY.test(x)).join(' ') }))).has(f));
   info.linePlantsMissed = Object.entries(linePlants).filter(([, ls]) => !lineFaults(ls).out.length).map(([k]) => k);
   plants.lines = info.linePlants >= 4 && info.linePlantsMissed.length === 0;
   const wp = cfg.wayPlant(script.map((l) => ({ ...l }))); plants.modeled = !lineFaults(wp[1]).modeled.has(wp[0]);
@@ -28494,7 +28506,7 @@ const om3tLesson = async (cfg) => {
         yesno: { ...yn, whyNot: { Yes: { ...yn.whyNot.Yes, why: yn.whyNot.Yes.why.replace(/, but (\w+) (is|are) left\./, (m, w) => `, but ${w === 'one' ? 'two' : 'one'} are left.`) } } },
         story: { ...st, whyNot: { ...st.whyNot, [stO]: { ...st.whyNot[stO], why: 'would need four birds at first, and the picture has another number.' } } },
         make: { ...mk, whyNot: { ...mk.whyNot, [mkO]: { ...mk.whyNot[mkO], why: mk.whyNot[mkO].why.replace('there at first', 'that went away') } } },
-        makeAs: { ...mk, whyNot: { ...mk.whyNot, [mkO]: { ...mk.whyNot[mkO], why: mk.whyNot[mkO].why.replace(/^shows the (\w+) there at first, before some went away\.$/, (x, w) => `has as many ${w} as ${w === 'ducks' ? 'went' : 'flew'} away, not the ${w} that are left.`) } } } }; } });
+        makeAs: { ...mk, whyNot: { ...mk.whyNot, [mkO]: { ...mk.whyNot[mkO], why: mk.whyNot[mkO].why.replace(/^shows the (\w+) there at first, before (?:some went|a duck went|a bird flew) away\.$/, (x, w) => `has as many ${w} as ${w === 'ducks' ? 'went' : 'flew'} away, not the ${w} that are left.`) } } } }; } });
   ok(`Taking away holds its rules (pass OM, engineer E3): ${r.banks} banks, ${r.read} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice, of the bound) ${r.info.habits.join(', ')}; in a triple dose, the blind habits over chance ${r.info.dose}; the tiles offered alone ${r.info.words.join(', ')}; the question alone ${r.info.asked.join(', ')} (its plant ${r.info.askedPlant}); one word ${r.info.yesno.join(', ')}; ${r.info.nears} near misses; ${r.info.pictures} pictures read as this test reads them; the echo ${r.info.echo} (${r.info.echoPlant}); ${r.info.truths} sentences and names read true (${r.info.truthPlants} planted false ones caught${r.info.truthPlantsMissed.length ? `, missed ${r.info.truthPlantsMissed.join(' ')}` : ''}); ${r.info.ways} ways of asking modeled; ${r.info.named} things drawn and named on a line; the children ${r.info.children}; ${r.info.linePlants} line plants${r.info.linePlantsMissed.length ? ` (missed ${r.info.linePlantsMissed.join(' ')})` : ''}`,
     r.badNow.length === 0 && r.missed.length === 0, JSON.stringify({ bad: Object.fromEntries(r.badNow.map((k) => [k, r.bad[k]])), missed: r.missed }));
 })(); }

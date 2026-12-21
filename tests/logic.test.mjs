@@ -3021,8 +3021,8 @@ const OM4T_THINGS = { ball: ['ball', 'sphere'], beachball: ['beach ball', 'spher
 const OM4T_HAS = { sphere: { roll: 1, stack: 0, round: 1, point: 0, corners: 0, ends: 0 }, cube: { roll: 0, stack: 1, round: 0, point: null, corners: 1, ends: null },
   cylinder: { roll: 1, stack: 1, round: 0, point: 0, corners: 0, ends: 1 }, cone: { roll: 1, stack: null, round: 0, point: 1, corners: null, ends: 0 } };
 // A cone's two flat ends: 0 since pass OM's fix round (FB-S1), when the feel bank set "It has two flat ends." beside a cone; the lesson says
-// a cone has a point at the top and its bottom is round, so it has one flat end, never two (the judge's phrase for two flat ends was
-// already the cylinder's alone).
+// a cone has a point at the top and its bottom is round, never said to be flat (a party hat and a play cone are open there), so it never
+// has two flat ends (the judge's phrase for two flat ends was already the cylinder's alone).
 const OM4T_CLUES = { 'It is round all over, and it rolls every way.': { round: 1, roll: 1 }, 'It has flat sides and corners.': { corners: 1 }, 'It has two flat ends, and it rolls on its curved side.': { ends: 1, roll: 1 }, 'It has two flat ends.': { ends: 1 }, 'It has a point at the top.': { point: 1 } };
 const om4tOwn = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
 const om4tTile = (c) => { const m = /^real:([a-z]+)$/.exec(String(c)); return m && om4tOwn(OM4T_THINGS, m[1]) ? m[1] : null; };
@@ -28799,7 +28799,7 @@ const om4tTruths = (q) => { const bad = []; let n = 0; const shown = q.visual &&
   for (const q of all) { const k = `${q.genId}|${q.prompt}|${q.story}|${JSON.stringify(q.visual)}|${q.choices.join()}`; if (seen.has(k)) continue; seen.add(k); const r = om4tTruths(q); truthN += r.n; truthBad.push(...r.bad); }
   const lineCtx = (l) => { const sh = l.show || {}; const real = [sh, sh.a, sh.b].filter((x) => x && x.kind === 'real').flatMap((x) => x.show); const solid = [sh, sh.a, sh.b].find((x) => x && x.kind === 'solid');
     return { pic: real, pose: sh.pose || null, shown: solid ? solid.name : null, subject: real.length ? om4tSolid(real[0]) : solid ? solid.name : null }; };
-  const judgeLines = (ls) => { let n = 0; const b = []; ls.forEach((l, i) => { const r = om4tJudge(l.say, lineCtx(l), `line ${i}`); n += r.n; b.push(...r.bad); }); return { n, bad: b }; };
+  const judgeLines = (ls) => { let n = 0; const b = []; ls.forEach((l, i) => { const r = om4tJudge(l.say, lineCtx(l), `line ${i + 1}`); n += r.n; b.push(...r.bad); }); return { n, bad: b }; };
   const lines = judgeLines(script); truthN += lines.n; truthBad.push(...lines.bad);
   for (const [t, what] of [[mod.lesson.paragraphs.join(' '), 'paragraphs'], [mod.lesson.keyIdea, 'key idea'], [mod.lesson.example.caption, 'caption']]) { const r = om4tJudge(t, { subject: null }, what); truthN += r.n; truthBad.push(...r.bad); }
   info.truths = truthN; bad.truths = [...truthBad.slice(0, 5), ...(truthN < 400 ? ['too few claims read'] : [])];
@@ -29286,7 +29286,9 @@ const om5tLesson = async (cfg) => {
       toy: (q) => (q.choices.includes('Yes') ? null : q.choices.filter((c) => /^shade:toy\./.test(c))) },
     // Each bound about three points over its reading on engineer E5's copy (pass OM): the first child 11.2, the yes child 11.1, the dark
     // child 9.3 and the cat child 10.7, near chance for five questions of two and three choices with four to pass; the toy child 11.0 on
-    // fix engineer FXB's copy (12.9 before the shadow's named prompts, its which bank 70.7 in later rounds, held by part 2's one kind).
+    // fix engineer FXB's copy (12.9 before the shadow's named prompts, its which bank 70.7 in later rounds). The toy child's bound of 14
+    // does not catch the old asks, which read 12.8 to 12.9 under it (round two's FB-C4): part 2's one-kind habit holds them, and fails
+    // with the old asks planted; the child's bound holds a child who passes whole rounds by the toy alone.
     // The dark child's bound raised from 12 to 15 in the fix round: it read 9.3 while later rounds asked the toy more often than the
     // shadow (FB-S2), and reads 11.5 now that they ask each half the time, its which bank at chance.
     bounds: { first: 0.14, yes: 0.14, dark: 0.15, cat: 0.14, toy: 0.14 } });
@@ -29571,11 +29573,12 @@ const om6tLesson = async (cfg) => {
   const firstBtn = (qs) => qs.filter((q) => q.choices[0] === q.answer).length / qs.length;
   const shareOf = (qs, w) => qs.reduce((n, q) => n + (q.choices.includes(w) ? (q.answer === w ? 1 : 0) : 1 / q.choices.length), 0) / qs.length;
   const oneChoice = (qs) => Math.max(...[...new Set(qs.flatMap((q) => q.choices))].map((w) => shareOf(qs, w)));
-  // One kind of tile always (pass OM's fix round, FB-S2): a child who taps any tile of one kind, the colored toy or a toy's shadow,
-  // whichever toy it is (a tile's kind is its token with the toy's name taken out), right as often as the tiles of that kind it taps
-  // hold the answer. The one-choice habit above reads one token at a time, so it read the toy tiles of Which one is the shadow? apart
-  // and passed the child who always taps the colored toy, right 70.7 percent of the time in later rounds.
-  const kindOfTile = (c) => String(c).replace(/\.(?:cat|duck|bunny|bear|tree)\b/g, '.X');
+  // One kind of tile always (pass OM's fix round, FB-S2, read first in Shadow play's block): a child who taps any tile of one kind, right
+  // as often as the tiles of that kind it taps hold the answer. Here a sky tile's kind is the thing it shows, whatever its shape or its
+  // sky (round two's FB-C2, fix engineer FX2: the toy names this habit was written for are on no sky tile, so a kind was the tile
+  // itself and the habit read what the one-choice habit reads): every moon one kind (thin, half or full), every daytime sky one kind,
+  // and every nighttime sky one kind.
+  const kindOfTile = (c) => { const m = /^sky:(moon|day|night)(?:-[a-z]+)?$/.exec(String(c)); return m ? `sky:${m[1]}` : String(c); };
   const oneKind = (qs) => Math.max(...[...new Set(qs.flatMap((q) => q.choices.map(kindOfTile)))].map((k) => qs.reduce((n, q) => { const of = q.choices.filter((c) => kindOfTile(c) === k); return n + (!of.length ? 1 / q.choices.length : of.includes(q.answer) ? 1 / of.length : 0); }, 0) / qs.length));
   const onlyBy = (key) => (qs) => { const t = {}; for (const q of qs) { const k = key(q); t[k] = t[k] || {}; t[k][q.answer] = (t[k][q.answer] || 0) + 1; }
     return qs.reduce((n, q) => { const k = key(q); const score = (c) => (t[k][c] || 0) - (c === q.answer ? 1 : 0); const best = Math.max(...q.choices.map(score)); const tied = q.choices.filter((c) => score(c) === best); return n + (tied.includes(q.answer) ? 1 / tied.length : 0); }, 0) / qs.length; };

@@ -2249,13 +2249,21 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const BUILD = readFileSync(new URL('../build.sh', import.meta.url), 'utf8');
   // The files build.sh joins, in its order: every src/ path a sed line reads (the echo lines only describe them).
   const files = BUILD.split('\n').filter((l) => /^\s*sed\b/.test(l)).flatMap((l) => l.match(/\bsrc\/[\w./-]+\.(?:mjs|jsx|js)\b/g) || []);
+  // Since round two's FB-C7 (pass OM, fix engineer FX2): a src/ file build.sh names on any other line that runs (a cat, a here-document,
+  // anything but a sed line, an echo or a comment) is a file joined that this reader would not read, so it fails by name.
+  const unreadIn = (sh) => sh.split('\n').filter((l) => !/^\s*(?:sed\b|echo\b|#)/.test(l)).flatMap((l) => l.match(/\bsrc\/[\w./-]+\.(?:mjs|jsx|js)\b/g) || []);
   // The names build.sh's own echoed import lines declare (React, useState, ... useId), read by the compiler from the quoted text.
   const importLine = BUILD.split('\n').filter((l) => /^\s*echo\s+'import\b/.test(l)).map((l) => /^\s*echo\s+'(.*)'\s*$/.exec(l)[1]).join('\n');
   // Every name a top-level statement declares, with the line it is on.
   const topNames = (text, name) => { const sf = ts.createSourceFile(name, text, ts.ScriptTarget.Latest, true, /\.jsx$/.test(name) ? ts.ScriptKind.JSX : ts.ScriptKind.JS); const out = [];
     const add = (id) => out.push([id.text, sf.getLineAndCharacterOfPosition(id.getStart(sf)).line + 1]);
     const bind = (b) => { if (!b) return; if (ts.isIdentifier(b)) add(b); else if (ts.isObjectBindingPattern(b) || ts.isArrayBindingPattern(b)) b.elements.forEach((e) => { if (!ts.isOmittedExpression(e)) bind(e.name); }); };
+    // Since round two's FB-C7: a var inside a top-level block, if, loop, switch or try is hoisted to the top of the joined file, so it is
+    // read too, down to the first function or class, whose own vars stay inside it.
+    const isVar = (dl) => ts.isVariableDeclarationList(dl) && !(dl.flags & (ts.NodeFlags.Let | ts.NodeFlags.Const));
+    const hoisted = (n) => { if (ts.isFunctionLike(n) || ts.isClassLike(n)) return; if (ts.isVariableDeclarationList(n) && isVar(n)) n.declarations.forEach((d) => bind(d.name)); ts.forEachChild(n, hoisted); };
     for (const st of sf.statements) {
+      if (!ts.isVariableStatement(st) && !ts.isFunctionDeclaration(st) && !ts.isClassDeclaration(st) && !ts.isImportDeclaration(st)) ts.forEachChild(st, hoisted);
       if (ts.isVariableStatement(st)) st.declarationList.declarations.forEach((d) => bind(d.name));
       else if ((ts.isFunctionDeclaration(st) || ts.isClassDeclaration(st)) && st.name) add(st.name);
       else if (ts.isImportDeclaration(st) && st.importClause) { const c = st.importClause; if (c.name) add(c.name); const nb = c.namedBindings; if (nb && ts.isNamespaceImport(nb)) add(nb.name); if (nb && ts.isNamedImports(nb)) nb.elements.forEach((e) => add(e.name)); } }
@@ -2285,12 +2293,18 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
     'a clash in stories, second on its line': caught(with_(STORIES, `${texts[STORIES]}\nconst zzE = 1; const OM5_S = 2;\n`), 'OM5_S'),
     'a clash in curriculum, second on its line': caught(with_(CURR, `${texts[CURR]}\nconst zzF = 1; const OM5_S = 2;\n`), 'OM5_S'),
     'a logic const named like the import line\'s useId': caught(with_(LOGIC, `${texts[LOGIC]}\nexport const useId = 1;\n`), 'useId'),
-    [`a logic name second on its line (${logicSecond}) declared again on a line of its own`]: !!logicSecond && caught(with_(UI, `${texts[UI]}\nconst ${logicSecond} = 1;\n`), logicSecond) };
+    [`a logic name second on its line (${logicSecond}) declared again on a line of its own`]: !!logicSecond && caught(with_(UI, `${texts[UI]}\nconst ${logicSecond} = 1;\n`), logicSecond),
+    // Round two's FB-C7, the two near misses the fix round's reader passed: a var inside a top-level block (and inside an if), and a
+    // fifth file joined by cat with the sed lines as they are.
+    'a var inside a top-level block': caught(with_(UI, `${texts[UI]}\n{ var OM5_S = 1; }\n`), 'OM5_S'),
+    'a var inside a top-level if': caught(with_(UI, `${texts[UI]}\nif (typeof window !== 'undefined') { var OM5_TOYS = 1; }\n`), 'OM5_TOYS'),
+    'a file joined by cat': unreadIn(BUILD.replace("sed 's/^export //' src/stories.mjs", "sed 's/^export //' src/stories.mjs\n  cat src/extra.mjs")).includes('src/extra.mjs') };
   // Near misses that are no clash: a logic name inside a function's own body, as an object's key and as a property read.
-  const quiet = clashes(with_(UI, `${texts[UI]}\nfunction zzG() { const OM5_S = 1; return { OM5_S, OM5_TOYS: 2 }.OM5_S; }\n`)).length === found.length;
+  const quiet = clashes(with_(UI, `${texts[UI]}\nfunction zzG() { const OM5_S = 1; var OM5_TOYS = 2; return { OM5_S, OM5_TOYS: 2 }.OM5_S; }\nconst zzH = () => { var OM5_S = 3; return OM5_S; };\n{ let OM5_S = 4; }\n`)).length === found.length;
+  const unread = unreadIn(BUILD);
   const oldMissed = oldNames(texts[LOGIC]).has('OM1_SUN') && !oldNames(realPast).has('OM1_SUN');
   const missed = Object.keys(plants).filter((k) => !plants[k]);
   ok(`no top-level name is declared in two of the files build.sh joins into one, nor beside its own import line's names (the build trap, pass OM; read by the TypeScript compiler since the fix round): ${files.length} files from build.sh (${files.join(', ')}), ${topNames(importLine, 'import').length} import names; ${Object.keys(plants).length} plants, each caught, the real past mistake among them (which the first reader passed: ${oldMissed}); a name inside a function or as a key, quiet`,
-    files.length >= 4 && found.length === 0 && missed.length === 0 && quiet && oldMissed, JSON.stringify({ files, found, missed, quiet, oldMissed, logicSecond })); }
+    files.length >= 4 && found.length === 0 && unread.length === 0 && missed.length === 0 && quiet && oldMissed, JSON.stringify({ files, found, unread, missed, quiet, oldMissed, logicSecond })); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

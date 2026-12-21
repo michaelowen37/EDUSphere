@@ -9583,18 +9583,18 @@ STORIES['balls-blocks-cans-cones'] = {
     'The biggest goes first! said Trudy. So down went the big ball, with a block on top. Wobble, wobble, bump! The block slid off, and the ball rolled away under the table.',
     'Grandpa rolled it back. Trudy ran her hands all over the ball, and then over a block. The ball is round all over, she said. But my block has flat sides!',
     'So she set one block on the next, flat side on flat side, and they stayed! Then she laid her drum on top, and off it rolled. It rolls on its curved side! said Trudy, and she stood it up on its flat end.',
-    'Only the party hat was left, and Trudy felt the point at its top. This can be the roof! she said, and up it went.',
-    'And the ball? Trudy rolled it to Grandpa. My ball is for rolling! she said, and Grandpa rolled it back.',
-    'A ball rolls every way, a block stacks, a drum rolls and stacks, and a party hat has a point.',
+    'Only the party hat was left, and Trudy felt the point at its top. Up it went, and she said, This can be the roof!',
+    'And the ball? Trudy rolled it to Grandpa and said, My ball is for rolling! So Grandpa rolled it back.',
+    'A ball rolls every way, and a block stacks. A drum rolls and stacks, and a party hat has a point.',
   ],
   audio: [
     '[warmly] Trudy wanted to build a tall, tall tower. [calmly] On the rug beside Grandpa sat her big ball, two big blocks, her drum and a party hat.',
     '[in a bright, busy voice, sure of herself] The biggest goes first! said Trudy. [calmly] So down went the big ball, with a block on top. [playful] Wobble, wobble, bump! [calmly] The block slid off, and the ball rolled away under the table.',
     '[pause] [calmly] Grandpa rolled it back. [thoughtful] Trudy ran her hands all over the ball, and then over a block. [in a bright, busy voice, surprised] The ball is round all over, she said. But my block has flat sides!',
     '[slowly] So she set one block on the next, flat side on flat side, and they stayed! [calmly] Then she laid her drum on top, and off it rolled. [in a bright, busy voice, delighted] It rolls on its curved side! said Trudy, [calmly] and she stood it up on its flat end.',
-    '[calmly] Only the party hat was left, and Trudy felt the point at its top. [in a bright, busy voice, delighted] This can be the roof! she said, [calmly] and up it went.',
-    '[playful] And the ball? [calmly] Trudy rolled it to Grandpa. [in a bright, busy voice, proudly] My ball is for rolling! she said, [warmly] and Grandpa rolled it back.',
-    '[slowly, warmly] A ball rolls every way, a block stacks, a drum rolls and stacks, and a party hat has a point.',
+    '[calmly] Only the party hat was left, and Trudy felt the point at its top. Up it went, and she said, [in a bright, busy voice, delighted] This can be the roof!',
+    '[playful] And the ball? [calmly] Trudy rolled it to Grandpa and said, [in a bright, busy voice, proudly] My ball is for rolling! [warmly] So Grandpa rolled it back.',
+    '[slowly, warmly] A ball rolls every way, and a block stacks. A drum rolls and stacks, and a party hat has a point.',
   ],
 };
 // No peeking, Dad! (shadow-play): in a dark room a dad lays a flashlight on the rug, shining at the wall, and sits by the wall
@@ -9603,8 +9603,9 @@ STORIES['balls-blocks-cans-cones'] = {
 // cat wiggles, so it is a shadow, with her cat's shape. Then she turns the flashlight off, and he cannot tell, since with no
 // light there is no shadow. Worked out before it stood: a toy set between a flashlight on the floor and a wall throws its
 // outline on the wall, where a person sitting to one side of the light, facing the wall, sees it with the toy behind him; and
-// with the flashlight off in a dark room the wall shows nothing. The picture under the paragraph that asks how he knew shows no
-// wall, so no shadow answers it early. It is neither the dark shape that frightens a child in bed (kindergarten's The shape on the
+// with the flashlight off in a dark room the wall shows nothing. The picture before the paragraph that asks how he knew (S4478,
+// under paragraph two) shows no wall, so no shadow answers it early. Since round one's fixes the first paragraph says toy cat, the
+// lesson's own words, so no listener hears a pet cat, a duck and a bunny, and S4478's beam runs to the side of the picture. It is neither the dark shape that frightens a child in bed (kindergarten's The shape on the
 // wall) nor a shadow taken for an animal (The shadow on the tent). Safety: the flashlight lies on the rug and shines at the wall,
 // away from everyone's eyes, the dad's back is to it, and he is in the room the whole time; the toys are big soft ones.
 STORIES['shadow-play'] = {
@@ -9613,7 +9614,7 @@ STORIES['shadow-play'] = {
   title: 'No peeking, Dad!', art: 'S4477', cast: [],
   alt: 'A dad laying a flashlight on the rug of a dark room, its light a bright patch on the wall, a small girl sitting on the rug behind it with a toy cat, a toy duck and a toy bunny in her lap',
   words: [
-    'The room was dark. Dad laid a flashlight on the rug, shining at the wall. Lottie sat behind it with her cat, her duck and her bunny.',
+    'The room was dark. Dad laid a flashlight on the rug, shining at the wall. Lottie sat behind it with her toy cat, duck and bunny.',
     'Dad sat by the wall with his back to her. No peeking, Dad! said Lottie. She set one toy in the light, and Dad guessed right away. Is it your bunny? he asked.',
     'It was! Lottie tried her cat next, without a sound. Your cat! said Dad, and he never turned around. How did he know?',
     'Lottie looked where Dad was looking. On the wall sat a dark shape with pointy ears and a long tail. She wiggled her cat, and the dark shape wiggled too.',
@@ -9623,7 +9624,7 @@ STORIES['shadow-play'] = {
     'A shadow has the same shape as the thing that makes it. With no light, there is no shadow.',
   ],
   audio: [
-    '[warmly] The room was dark. [calmly] Dad laid a flashlight on the rug, shining at the wall. Lottie sat behind it with her cat, her duck and her bunny.',
+    '[warmly] The room was dark. [calmly] Dad laid a flashlight on the rug, shining at the wall. Lottie sat behind it with her toy cat, duck and bunny.',
     '[calmly] Dad sat by the wall with his back to her. [in a small, giggly voice, firmly] No peeking, Dad! said Lottie. [calmly] She set one toy in the light, and Dad guessed right away. [in a deep, warm voice, playfully] Is it your bunny? he asked.',
     '[surprised] It was! [calmly] Lottie tried her cat next, without a sound. [in a deep, warm voice, playfully] Your cat! said Dad, [puzzled] and he never turned around. How did he know?',
     '[pause] [thoughtful] Lottie looked where Dad was looking. [slowly] On the wall sat a dark shape with pointy ears and a long tail. [calmly] She wiggled her cat, and the dark shape wiggled too.',
@@ -9647,55 +9648,59 @@ STORIES['look-up-at-the-sky'] = {
   title: 'Where did the stars go?', art: 'S4487', cast: [],
   alt: 'A small boy and his mom sitting on the back step at night, looking up at a dark sky full of stars, the boy\'s little flashlight making a bright spot on the step',
   words: [
-    'One night Parker sat on the back step with Mom and looked up at the dark sky. It was full of stars. He shone his little flashlight on the step and made a bright spot too.',
+    'One night Parker sat on the back step with Mom and looked up at the dark sky. It was full of stars. His little flashlight made a bright spot on the step too.',
     'In the morning the sun was shining, and the sky was bright. Parker ran out to find his stars. Never look right at the sun, said Mom, so he looked at the rest of the sky.',
     'There was not one star. Where did they go? he asked, and Mom asked what he thought.',
     'Parker did not know. He clicked on his flashlight and pointed it at the step, but he could not see its spot. It is on, he said, but the sun is so bright that it hides my little light!',
-    'Then his eyes went wide. Is the sun hiding my stars too? Yes, said Mom. The sun is a star too, and in the day its bright light hides the other stars. They are still up there.',
+    'Then his eyes went wide. Is the sun hiding my stars too? he asked. Yes, said Mom. The sun is a star too, and in the day its bright light hides the other stars. They are still up there.',
     'That night the sky grew dark, and out they came. You were there all day! Parker told his stars.',
-    'In the day, the sun\'s bright light hides the stars. They are still up there.',
+    'In the day, the sun\'s bright light hides the other stars. They are still up there.',
   ],
   audio: [
-    '[warmly] One night Parker sat on the back step with Mom and looked up at the dark sky. [slowly] It was full of stars. [calmly] He shone his little flashlight on the step and made a bright spot too.',
+    '[warmly] One night Parker sat on the back step with Mom and looked up at the dark sky. [slowly] It was full of stars. [calmly] His little flashlight made a bright spot on the step too.',
     '[cheerful] In the morning the sun was shining, and the sky was bright. [calmly] Parker ran out to find his stars. [in a soft, steady voice, gently] Never look right at the sun, said Mom, [calmly] so he looked at the rest of the sky.',
     '[calmly] There was not one star. [in a high, curious voice, puzzled] Where did they go? he asked, [calmly] and Mom asked what he thought.',
     '[pause] [calmly] Parker did not know. [slowly] He clicked on his flashlight and pointed it at the step, but he could not see its spot. [in a high, curious voice, surprised] It is on, he said, but the sun is so bright that it hides my little light!',
-    '[calmly] Then his eyes went wide. [in a high, curious voice, excited] Is the sun hiding my stars too? [in a soft, steady voice, warmly] Yes, said Mom. The sun is a star too, and in the day its bright light hides the other stars. They are still up there.',
+    '[calmly] Then his eyes went wide. [in a high, curious voice, excited] Is the sun hiding my stars too? he asked. [in a soft, steady voice, warmly] Yes, said Mom. The sun is a star too, and in the day its bright light hides the other stars. They are still up there.',
     '[slowly] That night the sky grew dark, and out they came. [in a high, curious voice, delighted] You were there all day! [warmly] Parker told his stars.',
-    '[slowly, warmly] In the day, the sun\'s bright light hides the stars. They are still up there.',
+    '[slowly, warmly] In the day, the sun\'s bright light hides the other stars. They are still up there.',
   ],
 };
-// The giant dinosaur (where-shadows-fall): a boy puts on a shadow show for his dad, and the shadow of his toy dinosaur, set by
-// the wall, falls on the wall behind it, away from the light, no bigger than the toy. He wants a bigger dinosaur and has none.
-// Sliding the toy back toward the flashlight, he sees its shadow grow, pushes it toward the wall and sees it shrink, and says the
-// rule himself: close to the flashlight, the shadow gets bigger. Worked out before it stood: a toy by the wall, far from a
-// flashlight on the floor, throws a shadow about its own size, and one right in front of the flashlight a shadow many times
-// taller, taller than a grown-up on a sofa, by the flashlight's distance to the wall over its distance to the toy (the lesson's own
-// geometry). The low and the high sun are the lesson's, and the story leaves them to it. It is not the snail whose shadow fooled
-// the friends in the tent (The shadow on the tent): here the child makes the big shadow on purpose. Safety: the flashlight lies on
-// the floor and shines at the wall, the boy stays behind it or at the side of its beam, facing the wall, his dad is on the sofa
-// the whole time, and the toy is too big to go in a mouth.
+// The giant dinosaur (where-shadows-fall): a boy puts on a shadow show for his mom, and the shadow of his toy dinosaur, set by
+// the wall, falls on the wall behind it, away from the light, only as big as the toy. He wants a bigger dinosaur and has none.
+// He gives up and slides the toy back across the floor, sees its shadow grow as it comes close to the flashlight, pushes it
+// toward the wall and sees it get smaller, and says the rule himself: close to the flashlight, the shadow gets bigger. Worked
+// out before it stood: a toy by the wall, far from a flashlight on the floor, throws a shadow about its own size; halfway it
+// throws one only twice its size; a few hands from the flashlight one as tall as a kneeling child; and a hand or two from it a
+// shadow many times taller, taller than a grown-up on a sofa, by the flashlight's distance to the wall over its distance to
+// the toy (the lesson's own geometry). The toy is never set against the flashlight's glass, where a shadow blurs away. The low
+// and the high sun are the lesson's, and the story leaves them to it. It is not the snail whose shadow fooled the friends in the
+// tent (The shadow on the tent): here the child makes the big shadow on purpose. Since round one's fixes the grown-up is his
+// mom, since pre-K 3's No peeking, Dad! and this lesson's own Seth both have a dad beside a flashlight on the floor, and the
+// dinosaur stays by the wall in the pictures until the words slide it back. Safety: the flashlight lies on the floor and shines
+// at the wall, the boy stays behind it or at the side of its beam, his mom is on the sofa the whole time, and the toy is too big
+// to go in a mouth.
 STORIES['where-shadows-fall'] = {
-  about: 'a shadow show for Dad, a toy dinosaur whose shadow is much too small, and what happens when it comes close to the flashlight',
-  more: [{ serial: 'S4483', after: 1, alt: 'The toy dinosaur standing by the wall in the light of the flashlight, its dark shadow on the wall behind it no bigger than the toy, the boy frowning at it, his dad watching from the sofa' }, { serial: 'S4484', after: 2, alt: 'The boy holding his toy dinosaur up in both hands beside his toy basket, which holds only a teddy bear and a toy truck, his dad watching from the sofa' }, { serial: 'S4485', after: 3, alt: 'The boy sliding the toy dinosaur along the floor toward the flashlight, its dark shadow on the wall grown as tall as the boy, his mouth open, his dad leaning forward on the sofa' }, { serial: 'S4486', after: 5, alt: 'The giant dark shadow of the toy dinosaur filling the wall, taller than the dad, the toy right in front of the flashlight, the boy roaring with his hands up, his dad peeking over a pillow on the sofa' }],
+  about: 'a shadow show for Mom, a toy dinosaur whose shadow is much too small, and what happens when it comes close to the flashlight',
+  more: [{ serial: 'S4483', after: 1, alt: 'The toy dinosaur standing by the wall in the light of the flashlight, its dark shadow on the wall behind it only as big as the toy, the boy frowning at it, his mom watching from the sofa' }, { serial: 'S4484', after: 2, alt: 'The boy kneeling by the wall beside his toy dinosaur and its small shadow, his arms held wide to show how big, his toy basket behind the flashlight holding only a teddy bear and a toy truck, his mom watching from the sofa' }, { serial: 'S4485', after: 3, alt: 'The boy sliding the toy dinosaur along the floor toward the flashlight, its dark shadow on the wall grown as tall as the boy, his mouth open, his mom leaning forward on the sofa' }, { serial: 'S4486', after: 5, alt: 'The giant dark shadow of the toy dinosaur filling the wall, taller than the mom, the toy close to the flashlight, the boy roaring with his hands up, his mom peeking over a pillow on the sofa' }],
   title: 'The giant dinosaur', art: 'S4482', cast: [],
-  alt: 'A small boy kneeling behind a flashlight that lies on the living room floor and shines at the wall, a toy dinosaur in his hands, his dad sitting on the sofa to watch',
+  alt: 'A small boy kneeling behind a flashlight that lies on the living room floor and shines at the wall, a toy dinosaur in his hands, his mom sitting on the sofa to watch',
   words: [
-    'Trevor was putting on a shadow show for Dad. A flashlight lay on the floor, shining at the wall, and Dad sat on the sofa to watch.',
-    'Here comes the giant dinosaur! said Trevor. He set his toy dinosaur by the wall, and its shadow fell on the wall behind it, away from the light. But the shadow was no bigger than the toy.',
+    'Trevor was putting on a shadow show for Mom. A flashlight lay on the floor, shining at the wall, and Mom sat on the sofa to watch.',
+    'Here comes the giant dinosaur! said Trevor. He set his toy dinosaur by the wall. Its shadow fell on the wall behind it, away from the light. But the shadow was only as big as the toy.',
     'That is not a giant! said Trevor. I need a bigger dinosaur, but this is my biggest one!',
-    'So he went to take it back. As he slid it toward the flashlight, the shadow on the wall grew and grew. Trevor stopped. He pushed the toy back toward the wall, and the shadow shrank.',
-    'Close to the flashlight, the shadow gets bigger! he said. Down went his dinosaur, right in front of the flashlight.',
-    'Roar! said Trevor. Now a giant dinosaur filled the whole wall, taller than Dad, and Dad hid behind a pillow.',
+    'So Trevor gave up and slid his dinosaur back across the floor. As it came close to the flashlight, the shadow on the wall grew and grew. Trevor stopped. He pushed the toy back toward the wall, and the shadow got smaller.',
+    'Close to the flashlight, the shadow gets bigger! he said. So he set his dinosaur down near the flashlight.',
+    'Roar! said Trevor. Now a giant dinosaur filled the whole wall, taller than Mom, and Mom hid behind a pillow.',
     'A shadow falls on the side away from the light. Close to the flashlight, a shadow on the wall gets bigger.',
   ],
   audio: [
-    '[warmly] Trevor was putting on a shadow show for Dad. [calmly] A flashlight lay on the floor, shining at the wall, and Dad sat on the sofa to watch.',
-    '[in a big, bold voice, proudly] Here comes the giant dinosaur! said Trevor. [calmly] He set his toy dinosaur by the wall, and its shadow fell on the wall behind it, away from the light. [disappointed] But the shadow was no bigger than the toy.',
+    '[warmly] Trevor was putting on a shadow show for Mom. [calmly] A flashlight lay on the floor, shining at the wall, and Mom sat on the sofa to watch.',
+    '[in a big, bold voice, proudly] Here comes the giant dinosaur! said Trevor. [calmly] He set his toy dinosaur by the wall. Its shadow fell on the wall behind it, away from the light. [disappointed] But the shadow was only as big as the toy.',
     '[in a big, bold voice, grumbling] That is not a giant! said Trevor. I need a bigger dinosaur, but this is my biggest one!',
-    '[pause] [calmly] So he went to take it back. [slowly] As he slid it toward the flashlight, the shadow on the wall grew and grew. Trevor stopped. [thoughtful] He pushed the toy back toward the wall, and the shadow shrank.',
-    '[in a big, bold voice, delighted] Close to the flashlight, the shadow gets bigger! he said. [calmly] Down went his dinosaur, right in front of the flashlight.',
-    '[in a big, bold voice, playfully] Roar! said Trevor. [slowly] Now a giant dinosaur filled the whole wall, taller than Dad, [playful] and Dad hid behind a pillow.',
+    '[pause] [calmly] So Trevor gave up and slid his dinosaur back across the floor. [slowly] As it came close to the flashlight, the shadow on the wall grew and grew. Trevor stopped. [thoughtful] He pushed the toy back toward the wall, and the shadow got smaller.',
+    '[in a big, bold voice, delighted] Close to the flashlight, the shadow gets bigger! he said. [calmly] So he set his dinosaur down near the flashlight.',
+    '[in a big, bold voice, playfully] Roar! said Trevor. [slowly] Now a giant dinosaur filled the whole wall, taller than Mom, [playful] and Mom hid behind a pillow.',
     '[slowly, warmly] A shadow falls on the side away from the light. Close to the flashlight, a shadow on the wall gets bigger.',
   ],
 };
@@ -9714,7 +9719,7 @@ STORIES['sun-moon-clouds-stars'] = {
   alt: 'A small girl kneeling on the grass beside a house made from a big cardboard box, with a door and a window cut in it and a blanket inside, her mom kneeling beside her',
   words: [
     'Natasha had made a house from a big box, out on the grass. It had a door, a window and a soft blanket inside.',
-    'A big gray cloud slid over the yard. Shall we carry your house in? asked Mom. Natasha laughed. It is only a cloud! she said. Clouds are soft and fluffy!',
+    'A big gray cloud slid slowly over the yard, and Mom asked, Should we carry your house in? Natasha laughed and said, It is only a cloud! Clouds are soft and fluffy!',
     'Plop! Something cold landed right on the tip of her nose. Plop, plop! More of it landed on the roof of her house.',
     'Natasha looked up at the gray cloud. Water! she said. It is coming out of the cloud! Is the cloud made of water?',
     'It is, said Mom. A cloud is made of tiny drops of water. When the drops join and get big and heavy, they fall as rain.',
@@ -9724,7 +9729,7 @@ STORIES['sun-moon-clouds-stars'] = {
   ],
   audio: [
     '[warmly] Natasha had made a house from a big box, out on the grass. [calmly] It had a door, a window and a soft blanket inside.',
-    '[slowly] A big gray cloud slid over the yard. [in a low, kind voice, curious] Shall we carry your house in? asked Mom. [calmly] Natasha laughed. [in a clear, merry voice, laughing] It is only a cloud! she said. Clouds are soft and fluffy!',
+    '[slowly] A big gray cloud slid slowly over the yard, and Mom asked, [in a low, kind voice, curious] Should we carry your house in? [calmly] Natasha laughed and said, [in a clear, merry voice, laughing] It is only a cloud! Clouds are soft and fluffy!',
     '[surprised] Plop! [calmly] Something cold landed right on the tip of her nose. [playful] Plop, plop! [calmly] More of it landed on the roof of her house.',
     '[pause] [calmly] Natasha looked up at the gray cloud. [in a clear, merry voice, surprised] Water! she said. It is coming out of the cloud! Is the cloud made of water?',
     '[in a low, kind voice, warmly] It is, said Mom. A cloud is made of tiny drops of water. When the drops join and get big and heavy, they fall as rain.',

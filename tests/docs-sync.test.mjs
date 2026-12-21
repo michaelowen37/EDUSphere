@@ -2885,7 +2885,9 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   const INOTE = "Corrected in place in pass OM's full records read, under Mikey's answer to Q85, its pass OL words in docs/RULES-AUDIT-HISTORY.md's pass OM block for the full records read, with INDEPENDENT-CHECKS' lines.";
   const NAMED = "Corrected in pass OM's full records read, under Mikey's answer to Q85, each saying so, their pass OL words in docs/RULES-AUDIT-HISTORY.md's pass OM block for the full records read:";
   const NEW_ROWS = ["| **What pass OK learned (Claude's, from the build and the reads; added by pass OM's full records read", "| **What pass OL learned (Claude's, from the build and the reads; added by pass OM's full records read"];
-  const DIGESTS = { [kName]: '00916a22', [iName]: '4228ae05' };
+  // 00916a22 to 58e849dd at the final read (records engineer REC-C, final-a.md's S4): section 6's row on every pre-K answer derived
+  // again and section 9's row on a check reading its banks from the lessons joined the block, 57 rows to 59.
+  const DIGESTS = { [kName]: '58e849dd', [iName]: '4228ae05' };
   const inside = (h, name) => { const a = h.indexOf(`<!-- ${name}: begin -->\n`); const b = h.indexOf(`\n<!-- ${name}: end -->`); return a < 0 || b < a ? '' : h.slice(a + `<!-- ${name}: begin -->\n`.length, b); };
   const dig = (x) => createHash('sha256').update(x, 'utf8').digest('hex').slice(0, 8);
   const count = (t, s) => t.split(s).length - 1;
@@ -2919,7 +2921,7 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     ...NEW_ROWS.map((t) => ['new row: ' + t.slice(5, 45), audit.replace(rowOf(t) + '\n', ''), hist, icNow]),
   ];
   const plants = PLANTS.map(([want, a, h, ic]) => { const f = judge(a, h, ic); return f.some((x) => x.startsWith(want)) ? '' : `${want}: ${f.join(' | ') || 'no fault'}`; });
-  ok(`docs/RULES-AUDIT-HISTORY.md keeps pass OM's full records read's block: the ${inside(hist, kName).split('\n').filter(Boolean).length} rows and lines of RULES-AUDIT it corrected under Mikey's answer to Q85 as pass OL left them (digest 00916a22), each carrying its note once, the Q85 row naming them, and the ${inside(hist, iName).split('\n').filter(Boolean).length} lines of INDEPENDENT-CHECKS (digest 4228ae05), each with its note; each changed line found once by its first 100 characters, in file order; and section 9's rows on what passes OK and OL learned, each once (a letter edited in each block, a row of each block put back, each note, the naming and each new row taken out, planted, caught)`,
+  ok(`docs/RULES-AUDIT-HISTORY.md keeps pass OM's full records read's block: the ${inside(hist, kName).split('\n').filter(Boolean).length} rows and lines of RULES-AUDIT it corrected under Mikey's answer to Q85 as pass OL left them (digest 58e849dd), each carrying its note once, the Q85 row naming them, and the ${inside(hist, iName).split('\n').filter(Boolean).length} lines of INDEPENDENT-CHECKS (digest 4228ae05), each with its note; each changed line found once by its first 100 characters, in file order; and section 9's rows on what passes OK and OL learned, each once (a letter edited in each block, a row of each block put back, each note, the naming and each new row taken out, planted, caught)`,
     live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live: live.slice(0, 6), plants: plants.filter(Boolean) }));
 })(); }
 // No test or tool loads a package from a machine's own folder (pass OG): four browser tests required Playwright or sharp from

@@ -9402,7 +9402,9 @@ STORIES['now-next-later'] = {
     '[slowly, warmly] Now is what we do right now, next comes right after, and later is some time from now.',
   ],
 };
-// Pass OM (writer WA), morning-and-afternoon. Where did the sunny spot go? Dalton sets his plant in a sunny spot by the kitchen
+// Pass OM (writer WA), morning-and-afternoon. The sunny spot (Where did the sunny spot go? until round one's fixes, a title in
+// the frame of pre-K 3's Where did the stars go?; and he comes back after lunch and a rest, when the sun has had time to cross
+// to the other side of the house). Dalton sets his plant in a sunny spot by the kitchen
 // window in the morning, before lunch; after lunch the spot is gone, and he finds a new one by the front window, on the other side
 // of the house, and says himself that it is afternoon now and the sun is on this side. Grandma says only what the lesson says: in
 // the afternoon the sun is on the other side of the sky, going down, and we never look right at it. No picture shows the sun, only
@@ -9410,12 +9412,12 @@ STORIES['now-next-later'] = {
 STORIES['morning-and-afternoon'] = {
   about: 'a little plant in a blue pot, a sunny spot on the kitchen floor that is gone after lunch, and a boy who finds where the sun went',
   more: [{ serial: 'S4448', after: 1, alt: 'The boy kneeling on the kitchen floor, setting the blue pot down in a bright patch of sunlight under the kitchen window' }, { serial: 'S4449', after: 2, alt: 'The boy standing over the blue pot by the kitchen window, the floor all in shade now, his hands out and his mouth open in surprise' }, { serial: 'S4450', after: 3, alt: 'The boy in the front room with the blue pot in both hands, looking down at a bright patch of sunlight on the floor by the front window' }, { serial: 'S4451', after: 5, alt: 'The boy and his grandma sitting on the floor of the front room beside the blue pot, which stands in the patch of sunlight, the boy pointing at the bright floor' }],
-  title: 'Where did the sunny spot go?', art: 'S4447', cast: [],
+  title: 'The sunny spot', art: 'S4447', cast: [],
   alt: 'A small boy holding a little green plant in a blue pot in both hands, looking around the kitchen, his grandma beside him',
   words: [
     'Dalton had a little plant in a blue pot. A plant needs sunlight, Grandma had told him, so Dalton looked for some.',
     'In the morning, before lunch, he found a sunny spot on the floor by the kitchen window. He set the pot right in it.',
-    'After lunch, Dalton came back to look. The sunny spot was gone! His little plant sat all alone in the shade.',
+    'After lunch and a rest, Dalton came back to look. The sunny spot was gone! His little plant sat alone in the shade.',
     'Dalton said, Where did the sun go? He picked up the pot and walked through the house, looking. By the front window, on the other side of the house, a new sunny spot lay on the floor.',
     'The sun was on the kitchen side in the morning, before lunch, he told Grandma. Now it is afternoon, and the sun is on this side!',
     'Yes, said Grandma. In the afternoon, the sun is on the other side of the sky, going down. We never look right at it, but a sunny spot shows us which side it is on.',
@@ -9425,7 +9427,7 @@ STORIES['morning-and-afternoon'] = {
   audio: [
     '[warmly] Dalton had a little plant in a blue pot. [calmly] A plant needs sunlight, Grandma had told him, so Dalton looked for some.',
     '[cheerful] In the morning, before lunch, he found a sunny spot on the floor by the kitchen window. [calmly] He set the pot right in it.',
-    '[calmly] After lunch, Dalton came back to look. [surprised] The sunny spot was gone! [slowly] His little plant sat all alone in the shade.',
+    '[calmly] After lunch and a rest, Dalton came back to look. [surprised] The sunny spot was gone! [slowly] His little plant sat alone in the shade.',
     '[pause] Dalton said, [in a light, quick voice, puzzled] Where did the sun go? [calmly] He picked up the pot and walked through the house, looking. [delighted] By the front window, on the other side of the house, a new sunny spot lay on the floor.',
     '[in a light, quick voice, thoughtful] The sun was on the kitchen side in the morning, before lunch, he told Grandma. [in a light, quick voice, excited] Now it is afternoon, and the sun is on this side!',
     '[in a low, warm voice, gently] Yes, said Grandma. In the afternoon, the sun is on the other side of the sky, going down. We never look right at it, but a sunny spot shows us which side it is on.',
@@ -9465,7 +9467,9 @@ STORIES['our-class-graph'] = {
     '[slowly, warmly] One picture for each person, in its row, and the longer row has more.',
   ],
 };
-// Pass OM (writer WA), reading-a-picture-graph. One more bird: the class graph will choose the new puppet, and when Fiona comes in
+// Pass OM (writer WA), reading-a-picture-graph. Fiona's card (One more bird until round one's fixes, a title that named the
+// turn; the words now say the bird is the animal she likes best, so her card goes in its own row and never in a row to win, and
+// the two rows just as long are the problem she says aloud): the class graph will choose the new puppet, and when Fiona comes in
 // late the dog row and the bird row are just as long, two and two, and the pig row is the shortest, with one. She counts the rows
 // herself, sees that her own card gives one row one more, adds it and reads the longest row. Her teacher says only how the graph
 // was made. The graph hangs low, at a child's own height, and a picture shows its rows only after Fiona has counted them. It is
@@ -9474,24 +9478,24 @@ STORIES['our-class-graph'] = {
 STORIES['reading-a-picture-graph'] = {
   about: 'a class choosing a puppet, two rows just as long, and a girl who comes late with one more picture in her hand',
   more: [{ serial: 'S4458', after: 2, alt: 'The girl in front of the low graph on the wall, pointing at the dog row, the dog row and the bird row two cards long each and the pig row one card long, her own bird card in her other hand' }, { serial: 'S4459', after: 3, alt: 'The girl looking down at the bird card in her two hands, her eyes wide with a new idea' }, { serial: 'S4460', after: 5, alt: 'The graph with the bird row three cards long now, the longest row, the dog row two cards long and the pig row one, the girl pointing at the end of the bird row with a proud smile, her teacher clapping' }, { serial: 'S4461', after: 6, alt: 'The girl sitting on the story rug with a soft bird puppet with blue wings on her knee, her teacher holding a picture book beside her' }],
-  title: 'One more bird', art: 'S4457', cast: [],
+  title: 'Fiona\'s card', art: 'S4457', cast: [],
   alt: 'A small girl coming in at the classroom door, holding up a square card with a blue bird she has drawn on it, her teacher smiling at her',
   words: [
-    'Fiona came to school late, holding the picture card she had made at home. On it was a bird.',
-    'The graph was up on the wall already. Each friend put one card in a row, said her teacher, for the dog, the pig or the bird. Our new class puppet will be the one the most friends like best.',
-    'Fiona counted the rows. One, two in the dog row, she said, and one, two in the bird row. They are just as long! The pig row has only one, so it is the shortest.',
-    'Fiona looked at the card in her hand. If I put mine in a row, she said slowly, that row gets one more!',
-    'She pressed her bird at the end of the bird row and counted again. One, two, three!',
+    'Fiona came to school late, holding the card she had made at home. On it was a bird, the animal she liked best.',
+    'The graph was up on the wall. Each friend put one card in a row, said her teacher, for the dog, the pig or the bird. Our new class puppet will be the animal the most friends like best.',
+    'Fiona counted the rows. The pig row has only one, so it is the shortest, she said. One, two in the dog row, and one, two in the bird row. They are just as long! Which puppet will it be?',
+    'Fiona looked at the card in her hand. If I put mine in the bird row, she said slowly, that row gets one more!',
+    'She put her bird card at the end of the bird row and counted again. One, two, three!',
     'Fiona said, Now the bird row is the longest! Three is one more than two, so the most friends like the bird best.',
     'So the new puppet was a bird, with soft blue wings. At story time it sat on Fiona\'s knee.',
     'The longest row has the most, and the shortest row has the fewest.',
   ],
   audio: [
-    '[warmly] Fiona came to school late, holding the picture card she had made at home. [calmly] On it was a bird.',
-    '[calmly] The graph was up on the wall already. [in a calm, friendly voice, gently] Each friend put one card in a row, said her teacher, for the dog, the pig or the bird. Our new class puppet will be the one the most friends like best.',
-    '[calmly] Fiona counted the rows. [in a soft, clear voice, thoughtful] One, two in the dog row, she said, and one, two in the bird row. [in a soft, clear voice, surprised] They are just as long! The pig row has only one, so it is the shortest.',
-    '[pause] [slowly] Fiona looked at the card in her hand. [in a soft, clear voice, thoughtful] If I put mine in a row, she said slowly, that row gets one more!',
-    '[calmly] She pressed her bird at the end of the bird row and counted again. [in a soft, clear voice, excited] One, two, three!',
+    '[warmly] Fiona came to school late, holding the card she had made at home. [calmly] On it was a bird, the animal she liked best.',
+    '[calmly] The graph was up on the wall. [in a calm, friendly voice, gently] Each friend put one card in a row, said her teacher, for the dog, the pig or the bird. Our new class puppet will be the animal the most friends like best.',
+    '[calmly] Fiona counted the rows. [in a soft, clear voice, thoughtful] The pig row has only one, so it is the shortest, she said. One, two in the dog row, and one, two in the bird row. [in a soft, clear voice, surprised] They are just as long! Which puppet will it be?',
+    '[pause] [slowly] Fiona looked at the card in her hand. [in a soft, clear voice, thoughtful] If I put mine in the bird row, she said slowly, that row gets one more!',
+    '[calmly] She put her bird card at the end of the bird row and counted again. [in a soft, clear voice, excited] One, two, three!',
     'Fiona said, [in a soft, clear voice, proudly] Now the bird row is the longest! Three is one more than two, so the most friends like the bird best.',
     '[cheerful] So the new puppet was a bird, with soft blue wings. [warmly] At story time it sat on Fiona\'s knee.',
     '[slowly, warmly] The longest row has the most, and the shortest row has the fewest.',
@@ -9504,7 +9508,7 @@ STORIES['reading-a-picture-graph'] = {
 // red dots carry each count on the paper, where a painting keeps a count plain, and Mom is beside Dinah and the watering can.
 STORIES['adding-to-5'] = {
   about: 'two ladybugs on a leaf, a girl who draws a red dot for each one, and more ladybugs that keep coming',
-  more: [{ serial: 'S4463', after: 1, alt: 'The girl kneeling on the grass with a sheet of paper, drawing with a red crayon, two big red dots on the paper' }, { serial: 'S4464', after: 2, alt: 'The girl frowning at her paper with its two red dots, three ladybugs on the big green leaf beside her now, her mom beside her' }, { serial: 'S4465', after: 4, alt: 'The girl laughing with her head up as two ladybugs fly past her, her red crayon in her hand' }, { serial: 'S4466', after: 6, alt: 'The girl holding up her paper with five big red dots in a row for her mom to see, her mom smiling at it' }],
+  more: [{ serial: 'S4463', after: 1, alt: 'The girl kneeling on the grass with a sheet of paper, drawing with a red crayon, two big red dots on the paper' }, { serial: 'S4464', after: 2, alt: 'The girl frowning at her paper with its two red dots, one more ladybug walking up the stem onto the big green leaf beside her, her mom beside her' }, { serial: 'S4465', after: 4, alt: 'The girl laughing with her head up as two ladybugs fly past her, her red crayon in her hand' }, { serial: 'S4466', after: 6, alt: 'The girl holding up her paper with five big red dots in a row for her mom to see, her mom smiling at it' }],
   title: 'A dot for each ladybug', art: 'S4462', cast: [],
   alt: 'A small girl crouching by a big green leaf with two red ladybugs on it, pointing at them, her mom beside her with a watering can',
   words: [
@@ -9528,7 +9532,8 @@ STORIES['adding-to-5'] = {
     '[slowly, warmly] When more come, count them all to find how many there are now.',
   ],
 };
-// Pass OM (writer WA), taking-from-5. The little gray one: Ibrahim counts five kittens in the basket next door; two go to a new
+// Pass OM (writer WA), taking-from-5. The kittens next door (The little gray one until round one's fixes, a title that named
+// the one kitten left before he counts it): Ibrahim counts five kittens in the basket next door; two go to a new
 // home, and the next morning he says five without looking, then stops himself: some went away, so he must count the ones that are
 // still there (the lesson's own word, and he is at his own breakfast table when he says it). Five take away two leaves three, and later three take away two leaves one, both sums the lesson's own. Dad says
 // only that the last kitten is theirs. Each kitten is its own color (gray, orange, black, white and striped), so a painting keeps
@@ -9536,7 +9541,7 @@ STORIES['adding-to-5'] = {
 STORIES['taking-from-5'] = {
   about: 'five kittens in a basket next door, a boy who answers without looking, and the little gray one that is left',
   more: [{ serial: 'S4468', after: 2, alt: 'The boy at the breakfast table with a slice of toast in his hand, answering his dad with a big easy smile, his eyes on his toast' }, { serial: 'S4469', after: 4, alt: 'The boy kneeling by the basket with three kittens in it now, one gray, one black and one striped, pointing at them and counting, his dad crouching beside him' }, { serial: 'S4470', after: 5, alt: 'The basket with one little gray kitten in it, looking up, the boy leaning over it with a soft smile, his dad and his neighbor behind him' }, { serial: 'S4471', after: 6, alt: 'The boy sitting on the porch floor with the little gray kitten curled in his lap, both his hands around it, his dad sitting beside him' }],
-  title: 'The little gray one', art: 'S4467', cast: [],
+  title: 'The kittens next door', art: 'S4467', cast: [],
   alt: 'A small boy kneeling by a wide basket of five kittens in a soft heap, one gray, one orange, one black, one white and one striped, his neighbor sitting beside the basket',
   words: [
     'Next door, the neighbor had a basket of kittens, all in one soft heap. They were big enough for new homes now. Ibrahim counted the heads. One, two, three, four, five!',

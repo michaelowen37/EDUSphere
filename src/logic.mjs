@@ -60504,7 +60504,7 @@ export const WONDER = [
     prompt: 'You roll a ball across the grass. Nobody stops it, but it slows down and stops. What stopped the ball?',
     options: ['The grass', 'The ball got tired', 'Not sure'],
     simple: [
-      { voice: 'A scientist says', says: 'On our thick rug, my ball stopped short. On the smooth floor, it rolled past Dad! Technically, the bumpy rug slowed it.' },
+      { voice: 'A scientist says', says: 'On our thick rug, my ball stopped short. On the smooth floor, Dad watched it roll much farther! Technically, the bumpy rug slowed it.' },
       { voice: 'An artist says', says: 'My ball left a stripe of bent grass behind it, and Mom saw it too. I think every blade pushed back a bit.' },
       { voice: 'A grandparent of faith says', says: 'My ball ran down the garden path. Grandmother and I found it by the gate! I believe things stop so we can catch up.' },
       { voice: 'A skeptic says', says: 'I said my ball got tired. Dad counted ten rolls. The last went as far as the first! I think tired was my word.' },

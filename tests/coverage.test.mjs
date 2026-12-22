@@ -438,6 +438,29 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   const qNow = quotesOff((L.MODULES.find((m) => m.id === 'sequence-and-cause').sources || []).join(' '), 'ELAR', ['3.9D.iii']);
   ok('the quote check catches 3.9D.iii\'s "chronological order" and 5.8A\'s "textevidence", as they stood, and passes sequence-and-cause\'s quote now', qNear.every((q) => q.length === 1) && qNow.length === 0, JSON.stringify(qNear));
 }
+// A lesson's sources name its NGSS and CSTA rows (pass ON's second fix round; the accuracy read A2's MUST 1 and S8). Every lesson
+// in a row of a plan filed under NGSS or CSTA names that row's code in its sources line, so row and line cannot say two different
+// standards. Until this round nothing held it: states-of-matter's row gave NGSS 5-PS1-3 while its line was read for 2-PS1-1, and
+// fair-examples sat in the CSTA 2-DA-09 row with a line that cites only 2-IC-21. NGSS_UNCITED lists the five rows on this tree
+// whose lessons' lines name another NGSS code (each waits for the next citations read: cite it, in part where it is, or take the
+// lesson off the row); the list may only shrink. Planted: states-of-matter's row as it stood, and fair-examples back in 2-DA-09,
+// each caught; the rows as they stand, passed.
+{
+  const lineOf = new Map(L.MODULES.map((m) => [m.id, (m.sources || []).join(' ')]));
+  const NGSS_UNCITED = ['9 Science NGSS HS-LS1-3 protein-synthesis', '10 Science NGSS HS-PS3-2 reaction-types', '11 Science NGSS HS-PS3-3 work-and-power',
+    '11 Science NGSS HS-PS4-5 light-and-optics', '12 Science NGSS HS-ESS1-2 scale-of-the-universe'];
+  // The lessons of one row whose lines leave its code out: "NGSS 2-PS1-1" is named as 2-PS1-1, "CSTA 2-IC-21" as 2-IC-21.
+  const uncited = (p, row) => (/^(NGSS|CSTA) /.test(row.code) ? row.moduleIds.filter((id) => lineOf.has(id) && !new RegExp(`(?<![\\w-])${row.code.split(' ')[1].replace(/[.]/g, '\\.')}(?![\\w-])`).test(lineOf.get(id))).map((id) => `${p.grade} ${p.subject} ${row.code} ${id}`) : []);
+  const found = CURRICULUM.flatMap((p) => p.standards.flatMap((row) => uncited(p, row)));
+  const off = found.filter((k) => !NGSS_UNCITED.includes(k)); const shrunk = NGSS_UNCITED.filter((k) => !found.includes(k));
+  const rows = CURRICULUM.flatMap((p) => p.standards.filter((r) => /^(NGSS|CSTA) /.test(r.code)));
+  ok(`every lesson in an NGSS or CSTA row names that row's code in its sources, but ${NGSS_UNCITED.length} listed rows that may only shrink (pass ON's second fix round; ${rows.length} rows)`,
+    off.length === 0 && shrunk.length === 0 && rows.length >= 100, [...off, ...shrunk.map((k) => `${k} is cited now: take it off NGSS_UNCITED`)].slice(0, 6).join(' | '));
+  const g3 = { grade: '3', subject: 'Science' }; const t6 = { grade: '6', subject: 'Technology' };
+  const near = [uncited(g3, { code: 'NGSS 5-PS1-3', moduleIds: ['states-of-matter'] }), uncited(t6, { code: 'CSTA 2-DA-09', moduleIds: ['learning-from-examples', 'fair-examples'] })];
+  const fine = [uncited(g3, { code: 'NGSS 2-PS1-1', moduleIds: ['states-of-matter'] }), uncited(t6, { code: 'CSTA 2-DA-09', moduleIds: ['learning-from-examples'] })];
+  ok('the NGSS and CSTA row check catches states-of-matter\'s row as it stood (5-PS1-3) and fair-examples back in CSTA 2-DA-09, and passes the rows as they stand', near.every((d) => d.length === 1) && fine.every((d) => d.length === 0), JSON.stringify([near, fine]));
+}
 // The standards map's rows, keyed and named by logic's planRowName (pass MS: round three's screen read found grade 3's two Art plans,
 // and grade 6's and grade 9's health beside their electives, sharing one key and one name, so a tap opened both; round four's code
 // read moved the rule from the screen to logic, where this test reads it). Every framework's plan is read as one list, the most any

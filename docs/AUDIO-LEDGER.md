@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-22 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 17845 clips, 2,468,875 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 338 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-22 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 17862 clips, 2,472,073 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 340 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 13286 | 1,453,134 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 13303 | 1,456,332 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 13539 | 1,484,787 |
+| Pre-K to grade 2 | 13556 | 1,487,985 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -102,8 +102,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 | Kind | Clips |
 |---|---|
-| story title | 801 |
-| story | 5437 |
+| story title | 803 |
+| story | 5452 |
 | lesson line | 10223 |
 | long story title | 106 |
 | long story | 858 |
@@ -3273,6 +3273,27 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4492-6: [in a clear, merry voice, excited] Then more drops are coming! said Natasha. Quick, my house! [calmly] She took one side and Mom took the other, and they carried it up onto the porch.
 - S4492-7: [slowly] Down came the rain, and the box house stayed dry. [warmly] Natasha sat inside it with Mom beside her and watched the puddles grow. [in a clear, merry voice, proudly] That cloud brought a lot of rain, she said.
 - S4492-8: [slowly, warmly] Clouds are made of tiny drops of water, and clouds can bring rain.
+
+### Wait for me, wagon! (S4497, push-and-pull)
+
+- S4497-1: [warmly] Posy was taking her bear for a ride. [calmly] Bear sat in the little red wagon, and Mom watched from the sofa.
+- S4497-2: [in a light, chirpy voice, cheerful] Let's go, wagon! said Posy. [calmly] But the wagon stayed right where it was. [in a light, chirpy voice, puzzled] It will not go by itself! she said.
+- S4497-3: [calmly] So Posy went behind the wagon and gave it a push. [surprised] Away it rolled! It rolled all the way across the rug, and it left Posy behind.
+- S4497-4: [in a light, chirpy voice, calling out] Wait for me, wagon! said Posy. [calmly] She caught up and pushed again, and away it rolled again. [in a light, chirpy voice, thoughtful] When I push you, you go away from me! she said.
+- S4497-5: [pause] [thoughtful] Then Posy looked at the long handle. [slowly] She took it in her hand and pulled, and the wagon came toward her.
+- S4497-6: [in a light, chirpy voice, delighted] A pull brings you to me! said Posy. [calmly] She walked to the window and back, and the wagon rolled along right behind her. [warmly] Bear had a lovely ride, and Mom waved as they went by.
+- S4497-7: [slowly, warmly] A push moves a thing away from you. A pull brings it toward you.
+
+### Go to bed, ball! (S4502, start-stop-turn)
+
+- S4502-1: [warmly] It was bedtime for the toys. [calmly] The ball's bed was a little blue mat at the end of the hall, right by the wall.
+- S4502-2: [calmly] Anders sat down at the other end, and Grandma sat beside him. [in a clear, steady voice, firmly] Go to bed, ball! he said, [calmly] and he gave it a hard push.
+- S4502-3: [calmly] The ball started to roll, fast and far, down the hall. [surprised] Bump! [calmly] It hit the wall and bounced back, and Anders stopped it with both hands.
+- S4502-4: [in a clear, steady voice, firmly] You need a bigger push! said Anders, [calmly] and he pushed as hard as he could. [surprised] Bump! [playful] This time the ball rolled right back past him, and Grandma caught it.
+- S4502-5: [pause] [thoughtful] Anders held the ball and thought. [in a clear, steady voice, thoughtful] A hard push sends you far, he said. Too far! You hit the wall, and back you come.
+- S4502-6: [calmly] So he gave the ball a gentle push. [slowly] It rolled only a little way, and it stopped in the middle of the hall.
+- S4502-7: [calmly] Anders walked up and gave it one more gentle push. [slowly] The ball rolled slowly onto the blue mat and stayed. [in a clear, steady voice, whispering] Good night, ball, whispered Anders, [softly] and Grandma whispered it too.
+- S4502-8: [slowly, warmly] A hard push sends a thing far, and a gentle push sends it only a little way.
 
 ### The glitter (S1226, washing-hands)
 

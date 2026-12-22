@@ -9747,6 +9747,75 @@ STORIES['sun-moon-clouds-stars'] = {
   ],
 };
 // End of pass OM (writer WB).
+// Pass ON (writer W). Four pre-K short stories, each with five picture rows, for pass ON's four science lessons.
+// Wait for me, wagon! (push-and-pull): a girl is taking her bear for a ride in a little red wagon across the living room rug. She
+// tells the wagon to go, and it stays where it is, since nobody pushes or pulls it. She goes behind it and pushes, and it rolls away
+// from her and leaves her behind, twice, which she says herself: when I push you, you go away from me. Then she takes the long handle
+// and pulls, and the wagon comes toward her and rolls along behind her. Worked out before it stood: a wagon pushed from behind and a
+// wagon pulled by its handle both roll front first, so it faces the way it moves in every picture; what changes is where the child
+// is, behind it as it leaves her or ahead of it as it comes to her. It is not First Steps' toy parade (who is first and last) nor a
+// hiding game with a wagon (Bear hides). Safety: a toy wagon on a rug indoors, her mom in the room in every scene, nobody rides in
+// the wagon but a teddy bear, she pulls it walking forward, and nobody pushes or pulls a friend. Posy is a one-off of this story.
+STORIES['push-and-pull'] = {
+  about: 'a ride for a teddy bear, a little red wagon that rolls away from the girl who pushes it, and the long handle at its front',
+  more: [{ serial: 'S4498', after: 1, alt: 'The girl pointing across the rug with one arm, the little red wagon standing still beside her with the teddy bear in it, her mom watching from the sofa' }, { serial: 'S4499', after: 2, alt: 'The little red wagon rolling away from the girl across the rug, her two hands still held out behind it, the teddy bear riding in it, her mom watching from the sofa' }, { serial: 'S4500', after: 4, alt: 'The girl holding the long handle of the little red wagon in one hand and pulling, the wagon rolling toward her with the teddy bear in it, her mom smiling on the sofa' }, { serial: 'S4501', after: 5, alt: 'The girl walking past the window with the handle in her hand, the little red wagon rolling along right behind her with the teddy bear in it, her mom waving from the sofa' }],
+  title: 'Wait for me, wagon!', art: 'S4497', cast: [],
+  alt: 'A small girl setting her teddy bear in a little red wagon on a living room rug, her mom watching from the sofa',
+  words: [
+    'Posy was taking her bear for a ride. Bear sat in the little red wagon, and Mom watched from the sofa.',
+    'Let\'s go, wagon! said Posy. But the wagon stayed right where it was. It will not go by itself! she said.',
+    'So Posy went behind the wagon and gave it a push. Away it rolled! It rolled all the way across the rug, and it left Posy behind.',
+    'Wait for me, wagon! said Posy. She caught up and pushed again, and away it rolled again. When I push you, you go away from me! she said.',
+    'Then Posy looked at the long handle. She took it in her hand and pulled, and the wagon came toward her.',
+    'A pull brings you to me! said Posy. She walked to the window and back, and the wagon rolled along right behind her. Bear had a lovely ride, and Mom waved as they went by.',
+    'A push moves a thing away from you. A pull brings it toward you.',
+  ],
+  audio: [
+    '[warmly] Posy was taking her bear for a ride. [calmly] Bear sat in the little red wagon, and Mom watched from the sofa.',
+    '[in a light, chirpy voice, cheerful] Let\'s go, wagon! said Posy. [calmly] But the wagon stayed right where it was. [in a light, chirpy voice, puzzled] It will not go by itself! she said.',
+    '[calmly] So Posy went behind the wagon and gave it a push. [surprised] Away it rolled! It rolled all the way across the rug, and it left Posy behind.',
+    '[in a light, chirpy voice, calling out] Wait for me, wagon! said Posy. [calmly] She caught up and pushed again, and away it rolled again. [in a light, chirpy voice, thoughtful] When I push you, you go away from me! she said.',
+    '[pause] [thoughtful] Then Posy looked at the long handle. [slowly] She took it in her hand and pulled, and the wagon came toward her.',
+    '[in a light, chirpy voice, delighted] A pull brings you to me! said Posy. [calmly] She walked to the window and back, and the wagon rolled along right behind her. [warmly] Bear had a lovely ride, and Mom waved as they went by.',
+    '[slowly, warmly] A push moves a thing away from you. A pull brings it toward you.',
+  ],
+};
+// Go to bed, ball! (start-stop-turn): it is bedtime for the toys, and the ball's bed is a little blue mat at the end of the hall,
+// right by the wall. A boy sits at the other end beside his grandma and gives the ball a hard push: it starts to roll, goes far,
+// hits the wall and bounces back, and he stops it with both hands. He thinks it needs a bigger push, and the harder push only brings
+// it back past him. Then he says the turn himself: a hard push sends it far, too far, so it hits the wall and back it comes. He
+// gives it a gentle push, which sends it only a little way, to the middle of the hall, so he walks up and gives it one more, and it
+// rolls onto the mat and stays. Worked out before it stood: a ball rolled hard at a wall comes back, and faster in is farther back;
+// a gentle push from the far end of a hall stops short of the mat, so the story has him give a second one from where it stopped.
+// The lesson says nothing of what a thing that bumps another does next, and neither does the story, whose only bump is a wall. It
+// is not Not a ball (a party game of catch and a lost ball). Safety: a big soft ball rolled along the floor indoors, never thrown
+// and never at anyone, his grandma beside him in every scene, and a hall with no stairs. Anders is a one-off of this story.
+STORIES['start-stop-turn'] = {
+  about: 'bedtime for the toys, a ball that keeps bouncing back from the wall beside its bed, and a push that is not hard at all',
+  more: [{ serial: 'S4503', after: 2, alt: 'The big yellow ball rolling back from the wall toward the boy, the boy holding both hands open on the floor to stop it, his grandma beside him' }, { serial: 'S4504', after: 3, alt: 'The big yellow ball rolling past the boy, away from the wall, the boy twisting around to watch it go, his grandma holding out both hands to catch it' }, { serial: 'S4505', after: 5, alt: 'The big yellow ball stopped in the middle of the hall, halfway between the boy and the little blue mat, the boy on his knees pointing at it, his grandma beside him' }, { serial: 'S4506', after: 6, alt: 'The big yellow ball resting on the little blue mat by the wall, the boy kneeling beside it with one finger on his lips, his grandma kneeling beside him and smiling' }],
+  title: 'Go to bed, ball!', art: 'S4502', cast: [],
+  alt: 'A small boy sitting on the floor at one end of a hall with a big yellow ball between his hands, his grandma sitting beside him, a little blue mat by the wall at the far end',
+  words: [
+    'It was bedtime for the toys. The ball\'s bed was a little blue mat at the end of the hall, right by the wall.',
+    'Anders sat down at the other end, and Grandma sat beside him. Go to bed, ball! he said, and he gave it a hard push.',
+    'The ball started to roll, fast and far, down the hall. Bump! It hit the wall and bounced back, and Anders stopped it with both hands.',
+    'You need a bigger push! said Anders, and he pushed as hard as he could. Bump! This time the ball rolled right back past him, and Grandma caught it.',
+    'Anders held the ball and thought. A hard push sends you far, he said. Too far! You hit the wall, and back you come.',
+    'So he gave the ball a gentle push. It rolled only a little way, and it stopped in the middle of the hall.',
+    'Anders walked up and gave it one more gentle push. The ball rolled slowly onto the blue mat and stayed. Good night, ball, whispered Anders, and Grandma whispered it too.',
+    'A hard push sends a thing far, and a gentle push sends it only a little way.',
+  ],
+  audio: [
+    '[warmly] It was bedtime for the toys. [calmly] The ball\'s bed was a little blue mat at the end of the hall, right by the wall.',
+    '[calmly] Anders sat down at the other end, and Grandma sat beside him. [in a clear, steady voice, firmly] Go to bed, ball! he said, [calmly] and he gave it a hard push.',
+    '[calmly] The ball started to roll, fast and far, down the hall. [surprised] Bump! [calmly] It hit the wall and bounced back, and Anders stopped it with both hands.',
+    '[in a clear, steady voice, firmly] You need a bigger push! said Anders, [calmly] and he pushed as hard as he could. [surprised] Bump! [playful] This time the ball rolled right back past him, and Grandma caught it.',
+    '[pause] [thoughtful] Anders held the ball and thought. [in a clear, steady voice, thoughtful] A hard push sends you far, he said. Too far! You hit the wall, and back you come.',
+    '[calmly] So he gave the ball a gentle push. [slowly] It rolled only a little way, and it stopped in the middle of the hall.',
+    '[calmly] Anders walked up and gave it one more gentle push. [slowly] The ball rolled slowly onto the blue mat and stayed. [in a clear, steady voice, whispering] Good night, ball, whispered Anders, [softly] and Grandma whispered it too.',
+    '[slowly, warmly] A hard push sends a thing far, and a gentle push sends it only a little way.',
+  ],
+};
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

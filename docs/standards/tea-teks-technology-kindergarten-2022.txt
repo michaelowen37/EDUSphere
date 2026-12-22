@@ -1,0 +1,34 @@
+# Source: Texas Essential Knowledge and Skills for Technology Applications, Kindergarten (19 TAC §126.1)
+# URL: https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch126a.pdf
+# Publisher: Texas Education Agency (the rules the State Board of Education adopts), Texas Administrative Code, Title 19, Part 2
+# Edition: Adopted 2022 (its title); in classrooms from 2024-2025
+# Read: 2026-12-22
+# Notes: (1) How it was read: every section's knowledge and skills was read by a script from the Texas Education Agency's own chapter PDF (pdftotext, its layout mode; running headers and footers dropped, wrapped lines joined, curly quotes read as straight), each code built by following the section's designators in order, (1), (A), (i); no word was typed by hand. (2) A line is a code, a tab and the words as printed, its closing punctuation (";", "; and", ".") kept. A knowledge and skills statement is a heading line, "## ", its code and its words; where the statement is one expectation with no letters, its words after "The student is expected to" are also a code line under its number alone. (3) Read a second way: the same sections were downloaded whole from Cornell Law School's Legal Information Institute (www.law.cornell.edu/regulations/texas/), parsed by its page's own markup, and compared line by line: every line agrees word for word but one (126.1(c)(3)(B), "story boarding" on the mirror, "storyboarding" in TEA's text). (4) tools/teks-pdf-check.mjs finds every line here in TEA's PDF and every stretch of each section's knowledge and skills in some line here. (5) The knowledge and skills are subsection (c).
+# Section: 19 Tex. Admin. Code § 126.1 - Technology Applications, Kindergarten, Adopted 2022 (The provisions of this §126.1 adopted to be effective August 7, 2022, 47 TexReg 4518)
+## § 126.1 - Technology Applications, Kindergarten, Adopted 2022
+## 126.1(c)(1) Computational thinking--foundations. The student explores the core concepts of computational thinking, a set of problem-solving processes that involve decomposition, pattern recognition, abstraction, and algorithms. The student is expected to:
+126.1(c)(1)(A)	identify a problem or task such as making a sandwich and break it down (decompose) into smaller pieces;
+126.1(c)(1)(B)	identify simple patterns and make predictions based on the patterns; and
+126.1(c)(1)(C)	identify algorithms (step-by-step instructions) using a sequential process such as first, next, then, and last.
+## 126.1(c)(2) Computational thinking--applications. The student, with guidance from an educator, applies the fundamentals of computer science. The student is expected to create a sequence of code with or without technology such as solving a maze using drag-and-drop programming or creating step-by-step directions for student movement to a specific location.
+126.1(c)(2)	create a sequence of code with or without technology such as solving a maze using drag-and-drop programming or creating step-by-step directions for student movement to a specific location.
+## 126.1(c)(3) Creativity and innovation--innovative design process. The student takes an active role in learning by using a design process to solve authentic problems for a local or global audience, using a variety of technologies. The student is expected to:
+126.1(c)(3)(A)	practice personal skills, including following directions, needed to successfully implement design processes; and
+126.1(c)(3)(B)	use a design process with components such as asking questions, brainstorming, or storyboarding to identify and solve authentic problems with adult assistance.
+## 126.1(c)(4) Data literacy, management, and representation--collect data. The student defines data and explains how data can be found and collected. The student is expected to:
+126.1(c)(4)(A)	communicate an understanding that data is information collected about people, events, or objects such as computer searches and weather patterns; and
+126.1(c)(4)(B)	communicate with adult assistance the idea that digital devices can search for and retrieve information.
+## 126.1(c)(5) Digital citizenship--social interactions. The student identifies appropriate ways to communicate in various digital environments. The student is expected to identify and demonstrate responsible behavior within a digital environment.
+126.1(c)(5)	identify and demonstrate responsible behavior within a digital environment.
+## 126.1(c)(6) Digital citizenship--ethics and laws. The student recognizes and practices responsible, legal, and ethical behavior while using digital tools and resources. The student is expected to:
+126.1(c)(6)(A)	demonstrate acceptable use of digital resources and devices as outlined in local policies or acceptable use policy (AUP); and
+126.1(c)(6)(B)	communicate an understanding that all digital content has owners.
+## 126.1(c)(7) Digital citizenship--privacy, safety, and security. The student practices safe, legal, and ethical digital behaviors to become a socially responsible digital citizen. The student is expected to:
+126.1(c)(7)(A)	identify ways to keep a user account safe, including not sharing login information and logging off accounts and devices; and
+126.1(c)(7)(B)	identify and discuss what information is safe to share online such as hobbies and likes and dislikes and what information is unsafe such as identifying information.
+## 126.1(c)(8) Practical technology concepts--skills and tools. The student demonstrates knowledge and appropriate use of technology systems, concepts, and operations. The student is expected to:
+126.1(c)(8)(A)	use a variety of applications, devices, and online learning environments to engage with content;
+126.1(c)(8)(B)	identify basic computer hardware, including a variety of input and output devices, and software using accurate terminology;
+126.1(c)(8)(C)	perform software application functions such as opening an application and modifying, printing, and saving digital artifacts using a variety of developmentally appropriate digital tools and resources;
+126.1(c)(8)(D)	practice ergonomically correct keyboarding techniques and developmentally appropriate hand and body positions; and
+126.1(c)(8)(E)	identify, locate, and practice using keys on the keyboard, including letters, numbers, and special keys such as space bar and backspace.

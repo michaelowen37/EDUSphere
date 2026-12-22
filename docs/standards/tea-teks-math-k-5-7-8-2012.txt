@@ -1,0 +1,495 @@
+# Source: Texas Essential Knowledge and Skills for Mathematics, kindergarten to grade 5, grade 7 and grade 8 (19 TAC §§111.2 to 111.7, 111.27 and 111.28); grade 6 (§111.26) is in tea-teks-math-grade-6-precalculus-2012.txt
+# URL: https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111a.pdf; https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111b.pdf
+# Publisher: Texas Education Agency (the rules the State Board of Education adopts), Texas Administrative Code, Title 19, Part 2
+# Edition: Adopted 2012 (each section's title); no newer edition adopted
+# Read: 2026-12-22
+# Notes: (1) How it was read: every section's knowledge and skills was read by a script from the Texas Education Agency's own chapter PDF (pdftotext, its layout mode; running headers and footers dropped, wrapped lines joined, curly quotes read as straight), each code built by following the section's designators in order, (1), (A), (i); no word was typed by hand. (2) A line is a code, a tab and the words as printed, its closing punctuation (";", "; and", ".") kept. A knowledge and skills statement is a heading line, "## ", its code and its words; where the statement is one expectation with no letters, its words after "The student is expected to" are also a code line under its number alone. (3) Read a second way: the same sections were downloaded whole from Cornell Law School's Legal Information Institute (www.law.cornell.edu/regulations/texas/), parsed by its page's own markup, and compared line by line: every line agrees word for word but ten, each the mirror's printing (4.7B "n /360", 5.4G "h,V", 5.8A, 8.4C and 8.10C "x- axis" and the like, 7.5B and 8.2B "[PI]" for "π", 8.4A's spaces, 8.5B "is not equal to 0" and 8.5F "b 0" for "b ≠ 0"). (4) tools/teks-pdf-check.mjs finds every line here in TEA's PDF and every stretch of each section's knowledge and skills in some line here. (5) 8.4A's lowered digits, which a PDF's text flattens to "y2 - y1", are written as TEA prints them, y₂ - y₁.
+# Section: 19 Tex. Admin. Code § 111.2 - Kindergarten, Adopted 2012 (The provisions of this §111.2 adopted to be effective September 10, 2012, 37 TexReg 7109)
+# Section: 19 Tex. Admin. Code § 111.3 - Grade 1, Adopted 2012 (The provisions of this §111.3 adopted to be effective September 10, 2012, 37 TexReg 7109)
+# Section: 19 Tex. Admin. Code § 111.4 - Grade 2, Adopted 2012 (The provisions of this §111.4 adopted to be effective September 10, 2012, 37 TexReg 7109)
+# Section: 19 Tex. Admin. Code § 111.5 - Grade 3, Adopted 2012 (The provisions of this §111.5 adopted to be effective September 10, 2012, 37 TexReg 7109; amended to be effective October 15, 2013, 38 TexReg 7112)
+# Section: 19 Tex. Admin. Code § 111.6 - Grade 4, Adopted 2012 (The provisions of this §111.6 adopted to be effective September 10, 2012, 37 TexReg 7109)
+# Section: 19 Tex. Admin. Code § 111.7 - Grade 5, Adopted 2012 (The provisions of this §111.7 adopted to be effective September 10, 2012, 37 TexReg 7109)
+# Section: 19 Tex. Admin. Code § 111.27 - Grade 7, Adopted 2012 (The provisions of this §111.27 adopted to be effective September 10, 2012, 37 TexReg 7109)
+# Section: 19 Tex. Admin. Code § 111.28 - Grade 8, Adopted 2012 (The provisions of this §111.28 adopted to be effective September 10, 2012, 37 TexReg 7109)
+## § 111.2 - Kindergarten, Adopted 2012
+## K.1 Mathematical process standards. The student uses mathematical processes to acquire and demonstrate mathematical understanding. The student is expected to:
+K.1A	apply mathematics to problems arising in everyday life, society, and the workplace;
+K.1B	use a problem-solving model that incorporates analyzing given information, formulating a plan or strategy, determining a solution, justifying the solution, and evaluating the problem-solving process and the reasonableness of the solution;
+K.1C	select tools, including real objects, manipulatives, paper and pencil, and technology as appropriate, and techniques, including mental math, estimation, and number sense as appropriate, to solve problems;
+K.1D	communicate mathematical ideas, reasoning, and their implications using multiple representations, including symbols, diagrams, graphs, and language as appropriate;
+K.1E	create and use representations to organize, record, and communicate mathematical ideas;
+K.1F	analyze mathematical relationships to connect and communicate mathematical ideas; and
+K.1G	display, explain, and justify mathematical ideas and arguments using precise mathematical language in written or oral communication.
+## K.2 Number and operations. The student applies mathematical process standards to understand how to represent and compare whole numbers, the relative position and magnitude of whole numbers, and relationships within the numeration system. The student is expected to:
+K.2A	count forward and backward to at least 20 with and without objects;
+K.2B	read, write, and represent whole numbers from 0 to at least 20 with and without objects or pictures;
+K.2C	count a set of objects up to at least 20 and demonstrate that the last number said tells the number of objects in the set regardless of their arrangement or order;
+K.2D	recognize instantly the quantity of a small group of objects in organized and random arrangements;
+K.2E	generate a set using concrete and pictorial models that represents a number that is more than, less than, and equal to a given number up to 20;
+K.2F	generate a number that is one more than or one less than another number up to at least 20;
+K.2G	compare sets of objects up to at least 20 in each set using comparative language;
+K.2H	use comparative language to describe two numbers up to 20 presented as written numerals; and
+K.2I	compose and decompose numbers up to 10 with objects and pictures.
+## K.3 Number and operations. The student applies mathematical process standards to develop an understanding of addition and subtraction situations in order to solve problems. The student is expected to:
+K.3A	model the action of joining to represent addition and the action of separating to represent subtraction;
+K.3B	solve word problems using objects and drawings to find sums up to 10 and differences within 10; and
+K.3C	explain the strategies used to solve problems involving adding and subtracting within 10 using spoken words, concrete and pictorial models, and number sentences.
+## K.4 Number and operations. The student applies mathematical process standards to identify coins in order to recognize the need for monetary transactions. The student is expected to identify U.S. coins by name, including pennies, nickels, dimes, and quarters.
+K.4	identify U.S. coins by name, including pennies, nickels, dimes, and quarters.
+## K.5 Algebraic reasoning. The student applies mathematical process standards to identify the pattern in the number word list. The student is expected to recite numbers up to at least 100 by ones and tens beginning with any given number.
+K.5	recite numbers up to at least 100 by ones and tens beginning with any given number.
+## K.6 Geometry and measurement. The student applies mathematical process standards to analyze attributes of two-dimensional shapes and three-dimensional solids to develop generalizations about their properties. The student is expected to:
+K.6A	identify two-dimensional shapes, including circles, triangles, rectangles, and squares as special rectangles;
+K.6B	identify three-dimensional solids, including cylinders, cones, spheres, and cubes, in the real world;
+K.6C	identify two-dimensional components of three-dimensional objects;
+K.6D	identify attributes of two-dimensional shapes using informal and formal geometric language interchangeably;
+K.6E	classify and sort a variety of regular and irregular two- and three-dimensional figures regardless of orientation or size; and
+K.6F	create two-dimensional shapes using a variety of materials and drawings.
+## K.7 Geometry and measurement. The student applies mathematical process standards to directly compare measurable attributes. The student is expected to:
+K.7A	give an example of a measurable attribute of a given object, including length, capacity, and weight; and
+K.7B	compare two objects with a common measurable attribute to see which object has more of/less of the attribute and describe the difference.
+## K.8 Data analysis. The student applies mathematical process standards to collect and organize data to make it useful for interpreting information. The student is expected to:
+K.8A	collect, sort, and organize data into two or three categories;
+K.8B	use data to create real-object and picture graphs; and
+K.8C	draw conclusions from real-object and picture graphs.
+## K.9 Personal financial literacy. The student applies mathematical process standards to manage one's financial resources effectively for lifetime financial security. The student is expected to:
+K.9A	identify ways to earn income;
+K.9B	differentiate between money received as income and money received as gifts;
+K.9C	list simple skills required for jobs; and
+K.9D	distinguish between wants and needs and identify income as a source to meet one's wants and needs.
+## § 111.3 - Grade 1, Adopted 2012
+## 1.1 Mathematical process standards. The student uses mathematical processes to acquire and demonstrate mathematical understanding. The student is expected to:
+1.1A	apply mathematics to problems arising in everyday life, society, and the workplace;
+1.1B	use a problem-solving model that incorporates analyzing given information, formulating a plan or strategy, determining a solution, justifying the solution, and evaluating the problem-solving process and the reasonableness of the solution;
+1.1C	select tools, including real objects, manipulatives, paper and pencil, and technology as appropriate, and techniques, including mental math, estimation, and number sense as appropriate, to solve problems;
+1.1D	communicate mathematical ideas, reasoning, and their implications using multiple representations, including symbols, diagrams, graphs, and language as appropriate;
+1.1E	create and use representations to organize, record, and communicate mathematical ideas;
+1.1F	analyze mathematical relationships to connect and communicate mathematical ideas; and
+1.1G	display, explain, and justify mathematical ideas and arguments using precise mathematical language in written or oral communication.
+## 1.2 Number and operations. The student applies mathematical process standards to represent and compare whole numbers, the relative position and magnitude of whole numbers, and relationships within the numeration system related to place value. The student is expected to:
+1.2A	recognize instantly the quantity of structured arrangements;
+1.2B	use concrete and pictorial models to compose and decompose numbers up to 120 in more than one way as so many hundreds, so many tens, and so many ones;
+1.2C	use objects, pictures, and expanded and standard forms to represent numbers up to 120;
+1.2D	generate a number that is greater than or less than a given whole number up to 120;
+1.2E	use place value to compare whole numbers up to 120 using comparative language;
+1.2F	order whole numbers up to 120 using place value and open number lines; and
+1.2G	represent the comparison of two numbers to 100 using the symbols >, <, or =.
+## 1.3 Number and operations. The student applies mathematical process standards to develop and use strategies for whole number addition and subtraction computations in order to solve problems. The student is expected to:
+1.3A	use concrete and pictorial models to determine the sum of a multiple of 10 and a one-digit number in problems up to 99;
+1.3B	use objects and pictorial models to solve word problems involving joining, separating, and comparing sets within 20 and unknowns as any one of the terms in the problem such as 2 + 4 = [ ]; 3 + [ ] = 7; and 5 = [ ] - 3;
+1.3C	compose 10 with two or more addends with and without concrete objects;
+1.3D	apply basic fact strategies to add and subtract within 20, including making 10 and decomposing a number leading to a 10;
+1.3E	explain strategies used to solve addition and subtraction problems up to 20 using spoken words, objects, pictorial models, and number sentences; and
+1.3F	generate and solve problem situations when given a number sentence involving addition or subtraction of numbers within 20.
+## 1.4 Number and operations. The student applies mathematical process standards to identify coins, their values, and the relationships among them in order to recognize the need for monetary transactions. The student is expected to:
+1.4A	identify U.S. coins, including pennies, nickels, dimes, and quarters, by value and describe the relationships among them;
+1.4B	write a number with the cent symbol to describe the value of a coin; and
+1.4C	use relationships to count by twos, fives, and tens to determine the value of a collection of pennies, nickels, and/or dimes.
+## 1.5 Algebraic reasoning. The student applies mathematical process standards to identify and apply number patterns within properties of numbers and operations in order to describe relationships. The student is expected to:
+1.5A	recite numbers forward and backward from any given number between 1 and 120;
+1.5B	skip count by twos, fives, and tens to determine the total number of objects up to 120 in a set;
+1.5C	use relationships to determine the number that is 10 more and 10 less than a given number up to 120;
+1.5D	represent word problems involving addition and subtraction of whole numbers up to 20 using concrete and pictorial models and number sentences;
+1.5E	understand that the equal sign represents a relationship where expressions on each side of the equal sign represent the same value(s);
+1.5F	determine the unknown whole number in an addition or subtraction equation when the unknown may be any one of the three or four terms in the equation; and
+1.5G	apply properties of operations to add and subtract two or three numbers.
+## 1.6 Geometry and measurement. The student applies mathematical process standards to analyze attributes of two-dimensional shapes and three-dimensional solids to develop generalizations about their properties. The student is expected to:
+1.6A	classify and sort regular and irregular two-dimensional shapes based on attributes using informal geometric language;
+1.6B	distinguish between attributes that define a two-dimensional or three-dimensional figure and attributes that do not define the shape;
+1.6C	create two-dimensional figures, including circles, triangles, rectangles, and squares, as special rectangles, rhombuses, and hexagons;
+1.6D	identify two-dimensional shapes, including circles, triangles, rectangles, and squares, as special rectangles, rhombuses, and hexagons and describe their attributes using formal geometric language;
+1.6E	identify three-dimensional solids, including spheres, cones, cylinders, rectangular prisms (including cubes), and triangular prisms, and describe their attributes using formal geometric language;
+1.6F	compose two-dimensional shapes by joining two, three, or four figures to produce a target shape in more than one way if possible;
+1.6G	partition two-dimensional figures into two and four fair shares or equal parts and describe the parts using words; and
+1.6H	identify examples and non-examples of halves and fourths.
+## 1.7 Geometry and measurement. The student applies mathematical process standards to select and use units to describe length and time. The student is expected to:
+1.7A	use measuring tools to measure the length of objects to reinforce the continuous nature of linear measurement;
+1.7B	illustrate that the length of an object is the number of same-size units of length that, when laid end-to-end with no gaps or overlaps, reach from one end of the object to the other;
+1.7C	measure the same object/distance with units of two different lengths and describe how and why the measurements differ;
+1.7D	describe a length to the nearest whole unit using a number and a unit; and
+1.7E	tell time to the hour and half hour using analog and digital clocks.
+## 1.8 Data analysis. The student applies mathematical process standards to organize data to make it useful for interpreting information and solving problems. The student is expected to:
+1.8A	collect, sort, and organize data in up to three categories using models/representations such as tally marks or T-charts;
+1.8B	use data to create picture and bar-type graphs; and
+1.8C	draw conclusions and generate and answer questions using information from picture and bar-type graphs.
+## 1.9 Personal financial literacy. The student applies mathematical process standards to manage one's financial resources effectively for lifetime financial security. The student is expected to:
+1.9A	define money earned as income;
+1.9B	identify income as a means of obtaining goods and services, oftentimes making choices between wants and needs;
+1.9C	distinguish between spending and saving; and
+1.9D	consider charitable giving.
+## § 111.4 - Grade 2, Adopted 2012
+## 2.1 Mathematical process standards. The student uses mathematical processes to acquire and demonstrate mathematical understanding. The student is expected to:
+2.1A	apply mathematics to problems arising in everyday life, society, and the workplace;
+2.1B	use a problem-solving model that incorporates analyzing given information, formulating a plan or strategy, determining a solution, justifying the solution, and evaluating the problem-solving process and the reasonableness of the solution;
+2.1C	select tools, including real objects, manipulatives, paper and pencil, and technology as appropriate, and techniques, including mental math, estimation, and number sense as appropriate, to solve problems;
+2.1D	communicate mathematical ideas, reasoning, and their implications using multiple representations, including symbols, diagrams, graphs, and language as appropriate;
+2.1E	create and use representations to organize, record, and communicate mathematical ideas;
+2.1F	analyze mathematical relationships to connect and communicate mathematical ideas; and
+2.1G	display, explain, and justify mathematical ideas and arguments using precise mathematical language in written or oral communication.
+## 2.2 Number and operations. The student applies mathematical process standards to understand how to represent and compare whole numbers, the relative position and magnitude of whole numbers, and relationships within the numeration system related to place value. The student is expected to:
+2.2A	use concrete and pictorial models to compose and decompose numbers up to 1,200 in more than one way as a sum of so many thousands, hundreds, tens, and ones;
+2.2B	use standard, word, and expanded forms to represent numbers up to 1,200;
+2.2C	generate a number that is greater than or less than a given whole number up to 1,200;
+2.2D	use place value to compare and order whole numbers up to 1,200 using comparative language, numbers, and symbols (>, <, or =);
+2.2E	locate the position of a given whole number on an open number line; and
+2.2F	name the whole number that corresponds to a specific point on a number line.
+## 2.3 Number and operations. The student applies mathematical process standards to recognize and represent fractional units and communicates how they are used to name parts of a whole. The student is expected to:
+2.3A	partition objects into equal parts and name the parts, including halves, fourths, and eighths, using words;
+2.3B	explain that the more fractional parts used to make a whole, the smaller the part; and the fewer the fractional parts, the larger the part;
+2.3C	use concrete models to count fractional parts beyond one whole using words and recognize how many parts it takes to equal one whole; and
+2.3D	identify examples and non-examples of halves, fourths, and eighths.
+## 2.4 Number and operations. The student applies mathematical process standards to develop and use strategies and methods for whole number computations in order to solve addition and subtraction problems with efficiency and accuracy. The student is expected to:
+2.4A	recall basic facts to add and subtract within 20 with automaticity;
+2.4B	add up to four two-digit numbers and subtract two-digit numbers using mental strategies and algorithms based on knowledge of place value and properties of operations;
+2.4C	solve one-step and multi-step word problems involving addition and subtraction within 1,000 using a variety of strategies based on place value, including algorithms; and
+2.4D	generate and solve problem situations for a given mathematical number sentence involving addition and subtraction of whole numbers within 1,000.
+## 2.5 Number and operations. The student applies mathematical process standards to determine the value of coins in order to solve monetary transactions. The student is expected to:
+2.5A	determine the value of a collection of coins up to one dollar; and
+2.5B	use the cent symbol, dollar sign, and the decimal point to name the value of a collection of coins.
+## 2.6 Number and operations. The student applies mathematical process standards to connect repeated addition and subtraction to multiplication and division situations that involve equal groupings and shares. The student is expected to:
+2.6A	model, create, and describe contextual multiplication situations in which equivalent sets of concrete objects are joined; and
+2.6B	model, create, and describe contextual division situations in which a set of concrete objects is separated into equivalent sets.
+## 2.7 Algebraic reasoning. The student applies mathematical process standards to identify and apply number patterns within properties of numbers and operations in order to describe relationships. The student is expected to:
+2.7A	determine whether a number up to 40 is even or odd using pairings of objects to represent the number;
+2.7B	use an understanding of place value to determine the number that is 10 or 100 more or less than a given number up to 1,200; and
+2.7C	represent and solve addition and subtraction word problems where unknowns may be any one of the terms in the problem.
+## 2.8 Geometry and measurement. The student applies mathematical process standards to analyze attributes of two-dimensional shapes and three-dimensional solids to develop generalizations about their properties. The student is expected to:
+2.8A	create two-dimensional shapes based on given attributes, including number of sides and vertices;
+2.8B	classify and sort three-dimensional solids, including spheres, cones, cylinders, rectangular prisms (including cubes as special rectangular prisms), and triangular prisms, based on attributes using formal geometric language;
+2.8C	classify and sort polygons with 12 or fewer sides according to attributes, including identifying the number of sides and number of vertices;
+2.8D	compose two-dimensional shapes and three-dimensional solids with given properties or attributes; and
+2.8E	decompose two-dimensional shapes such as cutting out a square from a rectangle, dividing a shape in half, or partitioning a rectangle into identical triangles and identify the resulting geometric parts.
+## 2.9 Geometry and measurement. The student applies mathematical process standards to select and use units to describe length, area, and time. The student is expected to:
+2.9A	find the length of objects using concrete models for standard units of length;
+2.9B	describe the inverse relationship between the size of the unit and the number of units needed to equal the length of an object;
+2.9C	represent whole numbers as distances from any given location on a number line;
+2.9D	determine the length of an object to the nearest marked unit using rulers, yardsticks, meter sticks, or measuring tapes;
+2.9E	determine a solution to a problem involving length, including estimating lengths;
+2.9F	use concrete models of square units to find the area of a rectangle by covering it with no gaps or overlaps, counting to find the total number of square units, and describing the measurement using a number and the unit; and
+2.9G	read and write time to the nearest one-minute increment using analog and digital clocks and distinguish between a.m. and p.m.
+## 2.10 Data analysis. The student applies mathematical process standards to organize data to make it useful for interpreting information and solving problems. The student is expected to:
+2.10A	explain that the length of a bar in a bar graph or the number of pictures in a pictograph represents the number of data points for a given category;
+2.10B	organize a collection of data with up to four categories using pictographs and bar graphs with intervals of one or more;
+2.10C	write and solve one-step word problems involving addition or subtraction using data represented within pictographs and bar graphs with intervals of one; and
+2.10D	draw conclusions and make predictions from information in a graph.
+## 2.11 Personal financial literacy. The student applies mathematical process standards to manage one's financial resources effectively for lifetime financial security. The student is expected to:
+2.11A	calculate how money saved can accumulate into a larger amount over time;
+2.11B	explain that saving is an alternative to spending;
+2.11C	distinguish between a deposit and a withdrawal;
+2.11D	identify examples of borrowing and distinguish between responsible and irresponsible borrowing;
+2.11E	identify examples of lending and use concepts of benefits and costs to evaluate lending decisions; and
+2.11F	differentiate between producers and consumers and calculate the cost to produce a simple item.
+## § 111.5 - Grade 3, Adopted 2012
+## 3.1 Mathematical process standards. The student uses mathematical processes to acquire and demonstrate mathematical understanding. The student is expected to:
+3.1A	apply mathematics to problems arising in everyday life, society, and the workplace;
+3.1B	use a problem-solving model that incorporates analyzing given information, formulating a plan or strategy, determining a solution, justifying the solution, and evaluating the problem-solving process and the reasonableness of the solution;
+3.1C	select tools, including real objects, manipulatives, paper and pencil, and technology as appropriate, and techniques, including mental math, estimation, and number sense as appropriate, to solve problems;
+3.1D	communicate mathematical ideas, reasoning, and their implications using multiple representations, including symbols, diagrams, graphs, and language as appropriate;
+3.1E	create and use representations to organize, record, and communicate mathematical ideas;
+3.1F	analyze mathematical relationships to connect and communicate mathematical ideas; and
+3.1G	display, explain, and justify mathematical ideas and arguments using precise mathematical language in written or oral communication.
+## 3.2 Number and operations. The student applies mathematical process standards to represent and compare whole numbers and understand relationships related to place value. The student is expected to:
+3.2A	compose and decompose numbers up to 100,000 as a sum of so many ten thousands, so many thousands, so many hundreds, so many tens, and so many ones using objects, pictorial models, and numbers, including expanded notation as appropriate;
+3.2B	describe the mathematical relationships found in the base-10 place value system through the hundred thousands place;
+3.2C	represent a number on a number line as being between two consecutive multiples of 10; 100; 1,000; or 10,000 and use words to describe relative size of numbers in order to round whole numbers; and
+3.2D	compare and order whole numbers up to 100,000 and represent comparisons using the symbols >, <, or =.
+## 3.3 Number and operations. The student applies mathematical process standards to represent and explain fractional units. The student is expected to:
+3.3A	represent fractions greater than zero and less than or equal to one with denominators of 2, 3, 4, 6, and 8 using concrete objects and pictorial models, including strip diagrams and number lines;
+3.3B	determine the corresponding fraction greater than zero and less than or equal to one with denominators of 2, 3, 4, 6, and 8 given a specified point on a number line;
+3.3C	explain that the unit fraction 1/b represents the quantity formed by one part of a whole that has been partitioned into b equal parts where b is a non-zero whole number;
+3.3D	compose and decompose a fraction a/b with a numerator greater than zero and less than or equal to b as a sum of parts 1/b;
+3.3E	solve problems involving partitioning an object or a set of objects among two or more recipients using pictorial representations of fractions with denominators of 2, 3, 4, 6, and 8;
+3.3F	represent equivalent fractions with denominators of 2, 3, 4, 6, and 8 using a variety of objects and pictorial models, including number lines;
+3.3G	explain that two fractions are equivalent if and only if they are both represented by the same point on the number line or represent the same portion of a same size whole for an area model; and
+3.3H	compare two fractions having the same numerator or denominator in problems by reasoning about their sizes and justifying the conclusion using symbols, words, objects, and pictorial models.
+## 3.4 Number and operations. The student applies mathematical process standards to develop and use strategies and methods for whole number computations in order to solve problems with efficiency and accuracy. The student is expected to:
+3.4A	solve with fluency one-step and two-step problems involving addition and subtraction within 1,000 using strategies based on place value, properties of operations, and the relationship between addition and subtraction;
+3.4B	round to the nearest 10 or 100 or use compatible numbers to estimate solutions to addition and subtraction problems;
+3.4C	determine the value of a collection of coins and bills;
+3.4D	determine the total number of objects when equally-sized groups of objects are combined or arranged in arrays up to 10 by 10;
+3.4E	represent multiplication facts by using a variety of approaches such as repeated addition, equal-sized groups, arrays, area models, equal jumps on a number line, and skip counting;
+3.4F	recall facts to multiply up to 10 by 10 with automaticity and recall the corresponding division facts;
+3.4G	use strategies and algorithms, including the standard algorithm, to multiply a two-digit number by a one-digit number. Strategies may include mental math, partial products, and the commutative, associative, and distributive properties;
+3.4H	determine the number of objects in each group when a set of objects is partitioned into equal shares or a set of objects is shared equally;
+3.4I	determine if a number is even or odd using divisibility rules;
+3.4J	determine a quotient using the relationship between multiplication and division; and
+3.4K	solve one-step and two-step problems involving multiplication and division within 100 using strategies based on objects; pictorial models, including arrays, area models, and equal groups; properties of operations; or recall of facts.
+## 3.5 Algebraic reasoning. The student applies mathematical process standards to analyze and create patterns and relationships. The student is expected to:
+3.5A	represent one- and two-step problems involving addition and subtraction of whole numbers to 1,000 using pictorial models, number lines, and equations;
+3.5B	represent and solve one- and two-step multiplication and division problems within 100 using arrays, strip diagrams, and equations;
+3.5C	describe a multiplication expression as a comparison such as 3 x 24 represents 3 times as much as 24;
+3.5D	determine the unknown whole number in a multiplication or division equation relating three whole numbers when the unknown is either a missing factor or product; and
+3.5E	represent real-world relationships using number pairs in a table and verbal descriptions.
+## 3.6 Geometry and measurement. The student applies mathematical process standards to analyze attributes of two-dimensional geometric figures to develop generalizations about their properties. The student is expected to:
+3.6A	classify and sort two- and three-dimensional figures, including cones, cylinders, spheres, triangular and rectangular prisms, and cubes, based on attributes using formal geometric language;
+3.6B	use attributes to recognize rhombuses, parallelograms, trapezoids, rectangles, and squares as examples of quadrilaterals and draw examples of quadrilaterals that do not belong to any of these subcategories;
+3.6C	determine the area of rectangles with whole number side lengths in problems using multiplication related to the number of rows times the number of unit squares in each row;
+3.6D	decompose composite figures formed by rectangles into non-overlapping rectangles to determine the area of the original figure using the additive property of area; and
+3.6E	decompose two congruent two-dimensional figures into parts with equal areas and express the area of each part as a unit fraction of the whole and recognize that equal shares of identical wholes need not have the same shape.
+## 3.7 Geometry and measurement. The student applies mathematical process standards to select appropriate units, strategies, and tools to solve problems involving customary and metric measurement. The student is expected to:
+3.7A	represent fractions of halves, fourths, and eighths as distances from zero on a number line;
+3.7B	determine the perimeter of a polygon or a missing length when given perimeter and remaining side lengths in problems;
+3.7C	determine the solutions to problems involving addition and subtraction of time intervals in minutes using pictorial models or tools such as a 15-minute event plus a 30-minute event equals 45 minutes;
+3.7D	determine when it is appropriate to use measurements of liquid volume (capacity) or weight; and
+3.7E	determine liquid volume (capacity) or weight using appropriate units and tools.
+## 3.8 Data analysis. The student applies mathematical process standards to solve problems by collecting, organizing, displaying, and interpreting data. The student is expected to:
+3.8A	summarize a data set with multiple categories using a frequency table, dot plot, pictograph, or bar graph with scaled intervals; and
+3.8B	solve one- and two-step problems using categorical data represented with a frequency table, dot plot, pictograph, or bar graph with scaled intervals.
+## 3.9 Personal financial literacy. The student applies mathematical process standards to manage one's financial resources effectively for lifetime financial security. The student is expected to:
+3.9A	explain the connection between human capital/labor and income;
+3.9B	describe the relationship between the availability or scarcity of resources and how that impacts cost;
+3.9C	identify the costs and benefits of planned and unplanned spending decisions;
+3.9D	explain that credit is used when wants or needs exceed the ability to pay and that it is the borrower's responsibility to pay it back to the lender, usually with interest;
+3.9E	list reasons to save and explain the benefit of a savings plan, including for college; and
+3.9F	identify decisions involving income, spending, saving, credit, and charitable giving.
+## § 111.6 - Grade 4, Adopted 2012
+## 4.1 Mathematical process standards. The student uses mathematical processes to acquire and demonstrate mathematical understanding. The student is expected to:
+4.1A	apply mathematics to problems arising in everyday life, society, and the workplace;
+4.1B	use a problem-solving model that incorporates analyzing given information, formulating a plan or strategy, determining a solution, justifying the solution, and evaluating the problem-solving process and the reasonableness of the solution;
+4.1C	select tools, including real objects, manipulatives, paper and pencil, and technology as appropriate, and techniques, including mental math, estimation, and number sense as appropriate, to solve problems;
+4.1D	communicate mathematical ideas, reasoning, and their implications using multiple representations, including symbols, diagrams, graphs, and language as appropriate;
+4.1E	create and use representations to organize, record, and communicate mathematical ideas;
+4.1F	analyze mathematical relationships to connect and communicate mathematical ideas; and
+4.1G	display, explain, and justify mathematical ideas and arguments using precise mathematical language in written or oral communication.
+## 4.2 Number and operations. The student applies mathematical process standards to represent, compare, and order whole numbers and decimals and understand relationships related to place value. The student is expected to:
+4.2A	interpret the value of each place-value position as 10 times the position to the right and as one-tenth of the value of the place to its left;
+4.2B	represent the value of the digit in whole numbers through 1,000,000,000 and decimals to the hundredths using expanded notation and numerals;
+4.2C	compare and order whole numbers to 1,000,000,000 and represent comparisons using the symbols >, <, or =;
+4.2D	round whole numbers to a given place value through the hundred thousands place;
+4.2E	represent decimals, including tenths and hundredths, using concrete and visual models and money;
+4.2F	compare and order decimals using concrete and visual models to the hundredths;
+4.2G	relate decimals to fractions that name tenths and hundredths; and
+4.2H	determine the corresponding decimal to the tenths or hundredths place of a specified point on a number line.
+## 4.3 Number and operations. The student applies mathematical process standards to represent and generate fractions to solve problems. The student is expected to:
+4.3A	represent a fraction a/b as a sum of fractions 1/b, where a and b are whole numbers and b > 0, including when a > b;
+4.3B	decompose a fraction in more than one way into a sum of fractions with the same denominator using concrete and pictorial models and recording results with symbolic representations;
+4.3C	determine if two given fractions are equivalent using a variety of methods;
+4.3D	compare two fractions with different numerators and different denominators and represent the comparison using the symbols >, =, or <;
+4.3E	represent and solve addition and subtraction of fractions with equal denominators using objects and pictorial models that build to the number line and properties of operations;
+4.3F	evaluate the reasonableness of sums and differences of fractions using benchmark fractions 0, 1/4, 1/2, 3/4, and 1, referring to the same whole; and
+4.3G	represent fractions and decimals to the tenths or hundredths as distances from zero on a number line.
+## 4.4 Number and operations. The student applies mathematical process standards to develop and use strategies and methods for whole number computations and decimal sums and differences in order to solve problems with efficiency and accuracy. The student is expected to:
+4.4A	add and subtract whole numbers and decimals to the hundredths place using the standard algorithm;
+4.4B	determine products of a number and 10 or 100 using properties of operations and place value understandings;
+4.4C	represent the product of 2 two-digit numbers using arrays, area models, or equations, including perfect squares through 15 by 15;
+4.4D	use strategies and algorithms, including the standard algorithm, to multiply up to a four-digit number by a one-digit number and to multiply a two-digit number by a two-digit number. Strategies may include mental math, partial products, and the commutative, associative, and distributive properties;
+4.4E	represent the quotient of up to a four-digit whole number divided by a one-digit whole number using arrays, area models, or equations;
+4.4F	use strategies and algorithms, including the standard algorithm, to divide up to a four-digit dividend by a one-digit divisor;
+4.4G	round to the nearest 10, 100, or 1,000 or use compatible numbers to estimate solutions involving whole numbers; and
+4.4H	solve with fluency one- and two-step problems involving multiplication and division, including interpreting remainders.
+## 4.5 Algebraic reasoning. The student applies mathematical process standards to develop concepts of expressions and equations. The student is expected to:
+4.5A	represent multi-step problems involving the four operations with whole numbers using strip diagrams and equations with a letter standing for the unknown quantity;
+4.5B	represent problems using an input-output table and numerical expressions to generate a number pattern that follows a given rule representing the relationship of the values in the resulting sequence and their position in the sequence;
+4.5C	use models to determine the formulas for the perimeter of a rectangle (l + w + l + w or 2l + 2w), including the special form for perimeter of a square (4s) and the area of a rectangle (l x w); and
+4.5D	solve problems related to perimeter and area of rectangles where dimensions are whole numbers.
+## 4.6 Geometry and measurement. The student applies mathematical process standards to analyze geometric attributes in order to develop generalizations about their properties. The student is expected to:
+4.6A	identify points, lines, line segments, rays, angles, and perpendicular and parallel lines;
+4.6B	identify and draw one or more lines of symmetry, if they exist, for a two-dimensional figure;
+4.6C	apply knowledge of right angles to identify acute, right, and obtuse triangles; and
+4.6D	classify two-dimensional figures based on the presence or absence of parallel or perpendicular lines or the presence or absence of angles of a specified size.
+## 4.7 Geometry and measurement. The student applies mathematical process standards to solve problems involving angles less than or equal to 180 degrees. The student is expected to:
+4.7A	illustrate the measure of an angle as the part of a circle whose center is at the vertex of the angle that is "cut out" by the rays of the angle. Angle measures are limited to whole numbers;
+4.7B	illustrate degrees as the units used to measure an angle, where 1/360 of any circle is one degree and an angle that "cuts" n/360 out of any circle whose center is at the angle's vertex has a measure of n degrees. Angle measures are limited to whole numbers;
+4.7C	determine the approximate measures of angles in degrees to the nearest whole number using a protractor;
+4.7D	draw an angle with a given measure; and
+4.7E	determine the measure of an unknown angle formed by two non-overlapping adjacent angles given one or both angle measures.
+## 4.8 Geometry and measurement. The student applies mathematical process standards to select appropriate customary and metric units, strategies, and tools to solve problems involving measurement. The student is expected to:
+4.8A	identify relative sizes of measurement units within the customary and metric systems;
+4.8B	convert measurements within the same measurement system, customary or metric, from a smaller unit into a larger unit or a larger unit into a smaller unit when given other equivalent measures represented in a table; and
+4.8C	solve problems that deal with measurements of length, intervals of time, liquid volumes, mass, and money using addition, subtraction, multiplication, or division as appropriate.
+## 4.9 Data analysis. The student applies mathematical process standards to solve problems by collecting, organizing, displaying, and interpreting data. The student is expected to:
+4.9A	represent data on a frequency table, dot plot, or stem-and-leaf plot marked with whole numbers and fractions; and
+4.9B	solve one- and two-step problems using data in whole number, decimal, and fraction form in a frequency table, dot plot, or stem-and-leaf plot.
+## 4.10 Personal financial literacy. The student applies mathematical process standards to manage one's financial resources effectively for lifetime financial security. The student is expected to:
+4.10A	distinguish between fixed and variable expenses;
+4.10B	calculate profit in a given situation;
+4.10C	compare the advantages and disadvantages of various savings options;
+4.10D	describe how to allocate a weekly allowance among spending; saving, including for college; and sharing; and
+4.10E	describe the basic purpose of financial institutions, including keeping money safe, borrowing money, and lending.
+## § 111.7 - Grade 5, Adopted 2012
+## 5.1 Mathematical process standards. The student uses mathematical processes to acquire and demonstrate mathematical understanding. The student is expected to:
+5.1A	apply mathematics to problems arising in everyday life, society, and the workplace;
+5.1B	use a problem-solving model that incorporates analyzing given information, formulating a plan or strategy, determining a solution, justifying the solution, and evaluating the problem-solving process and the reasonableness of the solution;
+5.1C	select tools, including real objects, manipulatives, paper and pencil, and technology as appropriate, and techniques, including mental math, estimation, and number sense as appropriate, to solve problems;
+5.1D	communicate mathematical ideas, reasoning, and their implications using multiple representations, including symbols, diagrams, graphs, and language as appropriate;
+5.1E	create and use representations to organize, record, and communicate mathematical ideas;
+5.1F	analyze mathematical relationships to connect and communicate mathematical ideas; and
+5.1G	display, explain, and justify mathematical ideas and arguments using precise mathematical language in written or oral communication.
+## 5.2 Number and operations. The student applies mathematical process standards to represent, compare, and order positive rational numbers and understand relationships as related to place value. The student is expected to:
+5.2A	represent the value of the digit in decimals through the thousandths using expanded notation and numerals;
+5.2B	compare and order two decimals to thousandths and represent comparisons using the symbols >, <, or =; and
+5.2C	round decimals to tenths or hundredths.
+## 5.3 Number and operations. The student applies mathematical process standards to develop and use strategies and methods for positive rational number computations in order to solve problems with efficiency and accuracy. The student is expected to:
+5.3A	estimate to determine solutions to mathematical and real-world problems involving addition, subtraction, multiplication, or division;
+5.3B	multiply with fluency a three-digit number by a two-digit number using the standard algorithm;
+5.3C	solve with proficiency for quotients of up to a four-digit dividend by a two-digit divisor using strategies and the standard algorithm;
+5.3D	represent multiplication of decimals with products to the hundredths using objects and pictorial models, including area models;
+5.3E	solve for products of decimals to the hundredths, including situations involving money, using strategies based on place-value understandings, properties of operations, and the relationship to the multiplication of whole numbers;
+5.3F	represent quotients of decimals to the hundredths, up to four-digit dividends and two-digit whole number divisors, using objects and pictorial models, including area models;
+5.3G	solve for quotients of decimals to the hundredths, up to four-digit dividends and two-digit whole number divisors, using strategies and algorithms, including the standard algorithm;
+5.3H	represent and solve addition and subtraction of fractions with unequal denominators referring to the same whole using objects and pictorial models and properties of operations;
+5.3I	represent and solve multiplication of a whole number and a fraction that refers to the same whole using objects and pictorial models, including area models;
+5.3J	represent division of a unit fraction by a whole number and the division of a whole number by a unit fraction such as 1/3 ÷ 7 and 7 ÷ 1/3 using objects and pictorial models, including area models;
+5.3K	add and subtract positive rational numbers fluently; and
+5.3L	divide whole numbers by unit fractions and unit fractions by whole numbers.
+## 5.4 Algebraic reasoning. The student applies mathematical process standards to develop concepts of expressions and equations. The student is expected to:
+5.4A	identify prime and composite numbers;
+5.4B	represent and solve multi-step problems involving the four operations with whole numbers using equations with a letter standing for the unknown quantity;
+5.4C	generate a numerical pattern when given a rule in the form y = ax or y = x + a and graph;
+5.4D	recognize the difference between additive and multiplicative numerical patterns given in a table or graph;
+5.4E	describe the meaning of parentheses and brackets in a numeric expression;
+5.4F	simplify numerical expressions that do not involve exponents, including up to two levels of grouping;
+5.4G	use concrete objects and pictorial models to develop the formulas for the volume of a rectangular prism, including the special form for a cube (V = l x w x h, V = s x s x s, and V = Bh); and
+5.4H	represent and solve problems related to perimeter and/or area and related to volume.
+## 5.5 Geometry and measurement. The student applies mathematical process standards to classify two-dimensional figures by attributes and properties. The student is expected to classify two-dimensional figures in a hierarchy of sets and subsets using graphic organizers based on their attributes and properties.
+5.5	classify two-dimensional figures in a hierarchy of sets and subsets using graphic organizers based on their attributes and properties.
+## 5.6 Geometry and measurement. The student applies mathematical process standards to understand, recognize, and quantify volume. The student is expected to:
+5.6A	recognize a cube with side length of one unit as a unit cube having one cubic unit of volume and the volume of a three-dimensional figure as the number of unit cubes (n cubic units) needed to fill it with no gaps or overlaps if possible; and
+5.6B	determine the volume of a rectangular prism with whole number side lengths in problems related to the number of layers times the number of unit cubes in the area of the base.
+## 5.7 Geometry and measurement. The student applies mathematical process standards to select appropriate units, strategies, and tools to solve problems involving measurement. The student is expected to solve problems by calculating conversions within a measurement system, customary or metric.
+5.7	solve problems by calculating conversions within a measurement system, customary or metric.
+## 5.8 Geometry and measurement. The student applies mathematical process standards to identify locations on a coordinate plane. The student is expected to:
+5.8A	describe the key attributes of the coordinate plane, including perpendicular number lines (axes) where the intersection (origin) of the two lines coincides with zero on each number line and the given point (0, 0); the x-coordinate, the first number in an ordered pair, indicates movement parallel to the x-axis starting at the origin; and the y-coordinate, the second number, indicates movement parallel to the y-axis starting at the origin;
+5.8B	describe the process for graphing ordered pairs of numbers in the first quadrant of the coordinate plane; and
+5.8C	graph in the first quadrant of the coordinate plane ordered pairs of numbers arising from mathematical and real-world problems, including those generated by number patterns or found in an input-output table.
+## 5.9 Data analysis. The student applies mathematical process standards to solve problems by collecting, organizing, displaying, and interpreting data. The student is expected to:
+5.9A	represent categorical data with bar graphs or frequency tables and numerical data, including data sets of measurements in fractions or decimals, with dot plots or stem-and-leaf plots;
+5.9B	represent discrete paired data on a scatterplot; and
+5.9C	solve one- and two-step problems using data from a frequency table, dot plot, bar graph, stem-and-leaf plot, or scatterplot.
+## 5.10 Personal financial literacy. The student applies mathematical process standards to manage one's financial resources effectively for lifetime financial security. The student is expected to:
+5.10A	define income tax, payroll tax, sales tax, and property tax;
+5.10B	explain the difference between gross income and net income;
+5.10C	identify the advantages and disadvantages of different methods of payment, including check, credit card, debit card, and electronic payments;
+5.10D	develop a system for keeping and using financial records;
+5.10E	describe actions that might be taken to balance a budget when expenses exceed income; and
+5.10F	balance a simple budget.
+## § 111.27 - Grade 7, Adopted 2012
+## 7.1 Mathematical process standards. The student uses mathematical processes to acquire and demonstrate mathematical understanding. The student is expected to:
+7.1A	apply mathematics to problems arising in everyday life, society, and the workplace;
+7.1B	use a problem-solving model that incorporates analyzing given information, formulating a plan or strategy, determining a solution, justifying the solution, and evaluating the problem-solving process and the reasonableness of the solution;
+7.1C	select tools, including real objects, manipulatives, paper and pencil, and technology as appropriate, and techniques, including mental math, estimation, and number sense as appropriate, to solve problems;
+7.1D	communicate mathematical ideas, reasoning, and their implications using multiple representations, including symbols, diagrams, graphs, and language as appropriate;
+7.1E	create and use representations to organize, record, and communicate mathematical ideas;
+7.1F	analyze mathematical relationships to connect and communicate mathematical ideas; and
+7.1G	display, explain, and justify mathematical ideas and arguments using precise mathematical language in written or oral communication.
+## 7.2 Number and operations. The student applies mathematical process standards to represent and use rational numbers in a variety of forms. The student is expected to extend previous knowledge of sets and subsets using a visual representation to describe relationships between sets of rational numbers.
+7.2	extend previous knowledge of sets and subsets using a visual representation to describe relationships between sets of rational numbers.
+## 7.3 Number and operations. The student applies mathematical process standards to add, subtract, multiply, and divide while solving problems and justifying solutions. The student is expected to:
+7.3A	add, subtract, multiply, and divide rational numbers fluently; and
+7.3B	apply and extend previous understandings of operations to solve problems using addition, subtraction, multiplication, and division of rational numbers.
+## 7.4 Proportionality. The student applies mathematical process standards to represent and solve problems involving proportional relationships. The student is expected to:
+7.4A	represent constant rates of change in mathematical and real-world problems given pictorial, tabular, verbal, numeric, graphical, and algebraic representations, including d = rt;
+7.4B	calculate unit rates from rates in mathematical and real-world problems;
+7.4C	determine the constant of proportionality (k = y/x) within mathematical and real-world problems;
+7.4D	solve problems involving ratios, rates, and percents, including multi-step problems involving percent increase and percent decrease, and financial literacy problems; and
+7.4E	convert between measurement systems, including the use of proportions and the use of unit rates.
+## 7.5 Proportionality. The student applies mathematical process standards to use geometry to describe or solve problems involving proportional relationships. The student is expected to:
+7.5A	generalize the critical attributes of similarity, including ratios within and between similar shapes;
+7.5B	describe π as the ratio of the circumference of a circle to its diameter; and
+7.5C	solve mathematical and real-world problems involving similar shape and scale drawings.
+## 7.6 Proportionality. The student applies mathematical process standards to use probability and statistics to describe or solve problems involving proportional relationships. The student is expected to:
+7.6A	represent sample spaces for simple and compound events using lists and tree diagrams;
+7.6B	select and use different simulations to represent simple and compound events with and without technology;
+7.6C	make predictions and determine solutions using experimental data for simple and compound events;
+7.6D	make predictions and determine solutions using theoretical probability for simple and compound events;
+7.6E	find the probabilities of a simple event and its complement and describe the relationship between the two;
+7.6F	use data from a random sample to make inferences about a population;
+7.6G	solve problems using data represented in bar graphs, dot plots, and circle graphs, including part-to-whole and part-to-part comparisons and equivalents;
+7.6H	solve problems using qualitative and quantitative predictions and comparisons from simple experiments; and
+7.6I	determine experimental and theoretical probabilities related to simple and compound events using data and sample spaces.
+## 7.7 Expressions, equations, and relationships. The student applies mathematical process standards to represent linear relationships using multiple representations. The student is expected to represent linear relationships using verbal descriptions, tables, graphs, and equations that simplify to the form y = mx + b.
+7.7	represent linear relationships using verbal descriptions, tables, graphs, and equations that simplify to the form y = mx + b.
+## 7.8 Expressions, equations, and relationships. The student applies mathematical process standards to develop geometric relationships with volume. The student is expected to:
+7.8A	model the relationship between the volume of a rectangular prism and a rectangular pyramid having both congruent bases and heights and connect that relationship to the formulas;
+7.8B	explain verbally and symbolically the relationship between the volume of a triangular prism and a triangular pyramid having both congruent bases and heights and connect that relationship to the formulas; and
+7.8C	use models to determine the approximate formulas for the circumference and area of a circle and connect the models to the actual formulas.
+## 7.9 Expressions, equations, and relationships. The student applies mathematical process standards to solve geometric problems. The student is expected to:
+7.9A	solve problems involving the volume of rectangular prisms, triangular prisms, rectangular pyramids, and triangular pyramids;
+7.9B	determine the circumference and area of circles;
+7.9C	determine the area of composite figures containing combinations of rectangles, squares, parallelograms, trapezoids, triangles, semicircles, and quarter circles; and
+7.9D	solve problems involving the lateral and total surface area of a rectangular prism, rectangular pyramid, triangular prism, and triangular pyramid by determining the area of the shape's net.
+## 7.10 Expressions, equations, and relationships. The student applies mathematical process standards to use one-variable equations and inequalities to represent situations. The student is expected to:
+7.10A	write one-variable, two-step equations and inequalities to represent constraints or conditions within problems;
+7.10B	represent solutions for one-variable, two-step equations and inequalities on number lines; and
+7.10C	write a corresponding real-world problem given a one-variable, two-step equation or inequality.
+## 7.11 Expressions, equations, and relationships. The student applies mathematical process standards to solve one-variable equations and inequalities. The student is expected to:
+7.11A	model and solve one-variable, two-step equations and inequalities;
+7.11B	determine if the given value(s) make(s) one-variable, two-step equations and inequalities true; and
+7.11C	write and solve equations using geometry concepts, including the sum of the angles in a triangle, and angle relationships.
+## 7.12 Measurement and data. The student applies mathematical process standards to use statistical representations to analyze data. The student is expected to:
+7.12A	compare two groups of numeric data using comparative dot plots or box plots by comparing their shapes, centers, and spreads;
+7.12B	use data from a random sample to make inferences about a population; and
+7.12C	compare two populations based on data in random samples from these populations, including informal comparative inferences about differences between the two populations.
+## 7.13 Personal financial literacy. The student applies mathematical process standards to develop an economic way of thinking and problem solving useful in one's life as a knowledgeable consumer and investor. The student is expected to:
+7.13A	calculate the sales tax for a given purchase and calculate income tax for earned wages;
+7.13B	identify the components of a personal budget, including income; planned savings for college, retirement, and emergencies; taxes; and fixed and variable expenses, and calculate what percentage each category comprises of the total budget;
+7.13C	create and organize a financial assets and liabilities record and construct a net worth statement;
+7.13D	use a family budget estimator to determine the minimum household budget and average hourly wage needed for a family to meet its basic needs in the student's city or another large city nearby;
+7.13E	calculate and compare simple interest and compound interest earnings; and
+7.13F	analyze and compare monetary incentives, including sales, rebates, and coupons.
+## § 111.28 - Grade 8, Adopted 2012
+## 8.1 Mathematical process standards. The student uses mathematical processes to acquire and demonstrate mathematical understanding. The student is expected to:
+8.1A	apply mathematics to problems arising in everyday life, society, and the workplace;
+8.1B	use a problem-solving model that incorporates analyzing given information, formulating a plan or strategy, determining a solution, justifying the solution, and evaluating the problem-solving process and the reasonableness of the solution;
+8.1C	select tools, including real objects, manipulatives, paper and pencil, and technology as appropriate, and techniques, including mental math, estimation, and number sense as appropriate, to solve problems;
+8.1D	communicate mathematical ideas, reasoning, and their implications using multiple representations, including symbols, diagrams, graphs, and language as appropriate;
+8.1E	create and use representations to organize, record, and communicate mathematical ideas;
+8.1F	analyze mathematical relationships to connect and communicate mathematical ideas; and
+8.1G	display, explain, and justify mathematical ideas and arguments using precise mathematical language in written or oral communication.
+## 8.2 Number and operations. The student applies mathematical process standards to represent and use real numbers in a variety of forms. The student is expected to:
+8.2A	extend previous knowledge of sets and subsets using a visual representation to describe relationships between sets of real numbers;
+8.2B	approximate the value of an irrational number, including π and square roots of numbers less than 225, and locate that rational number approximation on a number line;
+8.2C	convert between standard decimal notation and scientific notation; and
+8.2D	order a set of real numbers arising from mathematical and real-world contexts.
+## 8.3 Proportionality. The student applies mathematical process standards to use proportional relationships to describe dilations. The student is expected to:
+8.3A	generalize that the ratio of corresponding sides of similar shapes are proportional, including a shape and its dilation;
+8.3B	compare and contrast the attributes of a shape and its dilation(s) on a coordinate plane; and
+8.3C	use an algebraic representation to explain the effect of a given positive rational scale factor applied to two-dimensional figures on a coordinate plane with the origin as the center of dilation.
+## 8.4 Proportionality. The student applies mathematical process standards to explain proportional and non-proportional relationships involving slope. The student is expected to:
+8.4A	use similar right triangles to develop an understanding that slope, m, given as the rate comparing the change in y-values to the change in x-values, (y₂ - y₁)/ (x₂ - x₁), is the same for any two points (x₁, y₁) and (x₂, y₂) on the same line;
+8.4B	graph proportional relationships, interpreting the unit rate as the slope of the line that models the relationship; and
+8.4C	use data from a table or graph to determine the rate of change or slope and y-intercept in mathematical and real-world problems.
+## 8.5 Proportionality. The student applies mathematical process standards to use proportional and non-proportional relationships to develop foundational concepts of functions. The student is expected to:
+8.5A	represent linear proportional situations with tables, graphs, and equations in the form of y = kx;
+8.5B	represent linear non-proportional situations with tables, graphs, and equations in the form of y = mx + b, where b ≠ 0;
+8.5C	contrast bivariate sets of data that suggest a linear relationship with bivariate sets of data that do not suggest a linear relationship from a graphical representation;
+8.5D	use a trend line that approximates the linear relationship between bivariate sets of data to make predictions;
+8.5E	solve problems involving direct variation;
+8.5F	distinguish between proportional and non-proportional situations using tables, graphs, and equations in the form y = kx or y = mx + b, where b ≠ 0;
+8.5G	identify functions using sets of ordered pairs, tables, mappings, and graphs;
+8.5H	identify examples of proportional and non-proportional functions that arise from mathematical and real-world problems; and
+8.5I	write an equation in the form y = mx + b to model a linear relationship between two quantities using verbal, numerical, tabular, and graphical representations.
+## 8.6 Expressions, equations, and relationships. The student applies mathematical process standards to develop mathematical relationships and make connections to geometric formulas. The student is expected to:
+8.6A	describe the volume formula V = Bh of a cylinder in terms of its base area and its height;
+8.6B	model the relationship between the volume of a cylinder and a cone having both congruent bases and heights and connect that relationship to the formulas; and
+8.6C	use models and diagrams to explain the Pythagorean theorem.
+## 8.7 Expressions, equations, and relationships. The student applies mathematical process standards to use geometry to solve problems. The student is expected to:
+8.7A	solve problems involving the volume of cylinders, cones, and spheres;
+8.7B	use previous knowledge of surface area to make connections to the formulas for lateral and total surface area and determine solutions for problems involving rectangular prisms, triangular prisms, and cylinders;
+8.7C	use the Pythagorean Theorem and its converse to solve problems; and
+8.7D	determine the distance between two points on a coordinate plane using the Pythagorean Theorem.
+## 8.8 Expressions, equations, and relationships. The student applies mathematical process standards to use one-variable equations or inequalities in problem situations. The student is expected to:
+8.8A	write one-variable equations or inequalities with variables on both sides that represent problems using rational number coefficients and constants;
+8.8B	write a corresponding real-world problem when given a one-variable equation or inequality with variables on both sides of the equal sign using rational number coefficients and constants;
+8.8C	model and solve one-variable equations with variables on both sides of the equal sign that represent mathematical and real-world problems using rational number coefficients and constants; and
+8.8D	use informal arguments to establish facts about the angle sum and exterior angle of triangles, the angles created when parallel lines are cut by a transversal, and the angle-angle criterion for similarity of triangles.
+## 8.9 Expressions, equations, and relationships. The student applies mathematical process standards to use multiple representations to develop foundational concepts of simultaneous linear equations. The student is expected to identify and verify the values of x and y that simultaneously satisfy two linear equations in the form y = mx + b from the intersections of the graphed equations.
+8.9	identify and verify the values of x and y that simultaneously satisfy two linear equations in the form y = mx + b from the intersections of the graphed equations.
+## 8.10 Two-dimensional shapes. The student applies mathematical process standards to develop transformational geometry concepts. The student is expected to:
+8.10A	generalize the properties of orientation and congruence of rotations, reflections, translations, and dilations of two-dimensional shapes on a coordinate plane;
+8.10B	differentiate between transformations that preserve congruence and those that do not;
+8.10C	explain the effect of translations, reflections over the x- or y-axis, and rotations limited to 90°, 180°, 270°, and 360° as applied to two-dimensional shapes on a coordinate plane using an algebraic representation; and
+8.10D	model the effect on linear and area measurements of dilated two-dimensional shapes.
+## 8.11 Measurement and data. The student applies mathematical process standards to use statistical procedures to describe data. The student is expected to:
+8.11A	construct a scatterplot and describe the observed data to address questions of association such as linear, non-linear, and no association between bivariate data;
+8.11B	determine the mean absolute deviation and use this quantity as a measure of the average distance data are from the mean using a data set of no more than 10 data points; and
+8.11C	simulate generating random samples of the same size from a population with known characteristics to develop the notion of a random sample being representative of the population from which it was selected.
+## 8.12 Personal financial literacy. The student applies mathematical process standards to develop an economic way of thinking and problem solving useful in one's life as a knowledgeable consumer and investor. The student is expected to:
+8.12A	solve real-world problems comparing how interest rate and loan length affect the cost of credit;
+8.12B	calculate the total cost of repaying a loan, including credit cards and easy access loans, under various rates of interest and over different periods using an online calculator;
+8.12C	explain how small amounts of money invested regularly, including money saved for college and retirement, grow over time;
+8.12D	calculate and compare simple interest and compound interest earnings;
+8.12E	identify and explain the advantages and disadvantages of different payment methods;
+8.12F	analyze situations to determine if they represent financially responsible decisions and identify the benefits of financial responsibility and the costs of financial irresponsibility; and
+8.12G	estimate the cost of a two-year and four-year college education, including family contribution, and devise a periodic savings plan for accumulating the money needed to contribute to the total cost of attendance for at least the first year of college.

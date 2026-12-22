@@ -31,9 +31,17 @@ export const WORDS_FILE = 'tea-teks-pdf-words.txt';
 export const plainText = (t) => String(t).replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\u00a0/g, ' ')
   .replace(/\u2013/g, '-').replace(/\u2014/g, '--').replace(/\s+/g, ' ').trim();
 
+// A formula's raised and lowered characters. TEA prints ax² and ab^x with the 2 and the x raised, and a PDF's text layer flattens them
+// to "ax2" and "abx", which a reader of the map would misread; so a saved line writes a raised or lowered digit as itself (², ₁), a
+// raised letter after a caret (ab^x) and a lowered one after an underline (log_b). Before a line is looked for in the PDF its marks
+// are flattened the same way, and the spaces round = and +, which the PDF drops beside a raised digit, are left out on both sides.
+const FLAT = { '²': '2', '³': '3', '⁻': '-', '¹': '1', '₁': '1', '₂': '2' };
+export const flatFormula = (t) => plainText(t).replace(/[²³⁻¹₁₂]/g, (c) => FLAT[c]).replace(/\^(?=\w)|(?<=log)_(?=\w)/g, '');
+const pressed = (t) => flatFormula(t).replace(/\s*([=+])\s*/g, '$1');
+
 // The words of a text, as the word list holds them: split at spaces and at a double hyphen, each word's leading and trailing marks
 // taken off (letters, digits and the marks inside a word such as "a/b" and "multi-paragraph" stay), lower case.
-export const wordsOf = (t) => plainText(t).split(/\s+|--/).map((w) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '').toLowerCase()).filter(Boolean);
+export const wordsOf = (t) => flatFormula(t).split(/\s+|--/).map((w) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '').toLowerCase()).filter(Boolean);
 
 // A saved file read into its sections: each "## § 110.2 - ..." heading starts a section; every other "## code words" heading and
 // every "code<TAB>words" line is one of its lines.
@@ -47,12 +55,15 @@ export const savedSections = (text) => { const out = new Map(); let cur = null;
 // The saved files this tool holds, and whether each holds its sections whole (so the second check reads them).
 export const SAVED_TEKS = () => readdirSync(STANDARDS).filter((f) => /^tea-teks-.*\.txt$/.test(f) && f !== WORDS_FILE);
 const WHOLE = new Set(['tea-teks-elar-k-8-2017.txt', 'tea-teks-science-k-8-2021.txt', 'tea-teks-elar-english-i-iv-2017.txt', 'tea-teks-science-high-school.txt',
-  'tea-teks-math-grade-6-precalculus-2012.txt', 'tea-teks-health-grade-4-2020.txt', 'tea-teks-music-grade-4-2013.txt', 'tea-teks-technology-applications-grades-3-7-2022.txt']);
+  'tea-teks-math-grade-6-precalculus-2012.txt', 'tea-teks-health-grade-4-2020.txt', 'tea-teks-music-grade-4-2013.txt', 'tea-teks-technology-applications-grades-3-7-2022.txt',
+  // Read in pass ON's second half, when every kindergarten to grade 12 plan but social studies was listed whole.
+  'tea-teks-math-k-5-7-8-2012.txt', 'tea-teks-math-algebra-geometry-2012.txt', 'tea-teks-health-k-3-6-health-i-2020.txt', 'tea-teks-fine-arts-2013.txt',
+  'tea-teks-technology-kindergarten-2022.txt', 'tea-teks-career-courses.txt', 'tea-teks-communication-applications.txt']);
 
 // One PDF's sections: the layout text cut at each section heading, page headers and footers dropped, wrapped lines joined.
 const pdfSections = (pdf) => { const lay = execFileSync('pdftotext', ['-layout', pdf, '-'], { encoding: 'utf8', maxBuffer: 1 << 28 });
   const kept = lay.replace(/\f/g, '\n').split('\n').map((l) => l.trim()).filter((s) => !/^(\w+ \d{4} Update|Page \d+( of \d+)?)(\s+(Page \d+( of \d+)?|\w+ \d{4} Update))?$/.test(s)
-    && !(/^§\d+\.[A-Z]\.\s+\S/.test(s) && s.split(/\s+/).length <= 4) && !/^(Elementary|Middle School|High School)\s+§\d+\.[A-Z]\.$/.test(s));
+    && !/\S\s{8,}§\d+\.[A-Z]\.$/.test(s) && !(/^§\d+\.[A-Z]\.\s+\S/.test(s) && s.split(/\s+/).length <= 4) && !/^(Elementary|Middle School|High School)\s+§\d+\.[A-Z]\.$/.test(s));
   const secs = new Map(); let cur = null; let buf = [];
   const close = () => { if (cur && buf.length > (secs.get(cur) || []).length) secs.set(cur, buf); };
   for (const s of kept) { const m = s.match(/^§(\d+\.\d+)\.\s/); if (m) { close(); cur = m[1]; buf = []; } if (cur) buf.push(s); }
@@ -64,11 +75,12 @@ if (process.argv[1] && process.argv[1].endsWith('teks-pdf-check.mjs')) {
   const pdfText = new Map(); for (const f of readdirSync(folder).filter((f) => /^ch\d+[a-z]\.pdf$/.test(f))) for (const [k, v] of pdfSections(`${folder}/${f}`)) if (!pdfText.has(k) || v.length > pdfText.get(k).length) pdfText.set(k, v);
   let lines = 0; const differ = []; const missing = []; const words = new Set();
   for (const f of SAVED_TEKS()) { const secs = savedSections(readFileSync(new URL(f, STANDARDS), 'utf8'));
-    for (const [sec, rows] of secs) { const t = pdfText.get(sec); if (!t) { differ.push(`${f}: §${sec} is in no PDF given`); continue; }
+    for (const [sec, rows] of secs) { const printed = pdfText.get(sec); if (!printed) { differ.push(`${f}: §${sec} is in no PDF given`); continue; }
+      const t = pressed(printed); const from = printed.indexOf('Knowledge and skills.'); const to = printed.indexOf('Source:', from);
+      wordsOf(printed.slice(from, to < 0 ? printed.length : to)).forEach((w) => words.add(w));
       const ks = t.indexOf('Knowledge and skills.'); const end = t.indexOf('Source:', ks) < 0 ? t.length : t.indexOf('Source:', ks);
-      wordsOf(t.slice(ks, end)).forEach((w) => words.add(w));
       const covered = new Uint8Array(t.length);
-      for (const r of rows) { lines += 1; const w = plainText(r.words); const at = t.indexOf(w, ks); if (at < 0) differ.push(`${f} ${r.code}: "${w.slice(0, 160)}" is not TEA's text`); else covered.fill(1, at, at + w.length); }
+      for (const r of rows) { lines += 1; const w = pressed(r.words); const at = t.indexOf(w, ks); if (at < 0) differ.push(`${f} ${r.code}: "${w.slice(0, 160)}" is not TEA's text`); else covered.fill(1, at, at + w.length); }
       if (WHOLE.has(f)) { let run = ''; const gaps = []; for (let i = ks + 'Knowledge and skills.'.length; i <= end; i++) { if (i < end && !covered[i]) run += t[i]; else { if (run.trim() && !/^(\([0-9a-zA-Z]+\)\s*)+$/.test(run.trim())) gaps.push(run.trim()); run = ''; } }
         gaps.forEach((g) => missing.push(`${f} §${sec}: "${g.slice(0, 160)}" is in no saved line`)); } } }
   console.log(`${lines} saved lines read against ${pdfText.size} sections of TEA's PDFs: ${differ.length} differ, ${missing.length} stretches of TEA's text in no saved line.`);

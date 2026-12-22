@@ -4487,7 +4487,7 @@ export function dotsTooClose(points, gap = DOT_GAP) {
 }
 // A pre-K screen is grouped by the skill being practised rather than by subject: a three-year-old
 // knows what colors are, not what mathematics is. Every other grade groups by subject as before.
-export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
+export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
 // The experiments that belong under a lesson: those marked with its module id.
 export function experimentsForModule(moduleId) { return Object.values(EXPERIMENTS).flat().filter((e) => e.moduleId === moduleId); }
 // The play clock by age, the one place its numbers live: a coloring page or a game runs for playSecondsFor and then rests for
@@ -6969,6 +6969,70 @@ function PREK3_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.2 (explores common objects in the sky such as Sun, Moon, clouds, and stars.), in part, since the lesson teaches the sun, the moon, the clouds and the stars by their looks and by when we see them, that in the day the sun shines, the sky is bright and we often see clouds, that the sun gives us light and keeps us warm, that clouds float high in the sky and the wind moves them, so they change shape, that at night the sky is dark and we see the stars and often the moon, which can look round or like a thin curve and is the same moon, and sometimes in the day sky too, and that the sun is a star, the star closest to us, whose bright light hides the other stars in the day, and asks the child which one is the sun, the moon or a cloud and which one shows the stars, which picture shows the night sky or the day sky, which one we see at night or in the day, yes or no about a thing, a sky and what we see, and which picture shows a sky heard, with a turn of the child\'s own to look up at the sky outside with a grown-up, never right at the sun, while the child\'s own exploring of the real sky is the child\'s own, which the app cannot see (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes the sun, the moon, the clouds and the stars, and the day sky and the night sky, by sight, while the other senses, the descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
     generators: ['p3-sky-which', 'p3-sky-night', 'p3-sky-when', 'p3-sky-yesno', 'p3-sky-told'],
+  },
+  // Push and pull (pass ON, engineer E1, PK3 VI.B.2 in part, with Head Start's P-SCI 1 in part; the lead's brief, engineer E1's words).
+  // In plain terms: things move when something pushes or pulls them; a push moves a thing away from you, a pull brings it toward you, a
+  // kick is a push with your foot, and a thing that nobody pushes or pulls stays still (grade 3's Pushes and pulls says the same in its own
+  // words: a push moves something away from you and a pull brings it toward you, and nothing starts moving without one; kindergarten's
+  // Magnets says a magnet can push and pull too, so nothing here says a push needs a hand). Every picture is one scene from the side laid
+  // out by on1Scene from on1Way's rule, so the arrow drawn and the answer given agree: a hand flat on a thing pushes it to the other side,
+  // a hand holding its rope, its handle or its string pulls it to the hand's side, and a toy car and a wagon face the way they move. It
+  // models each way its banks ask in the bank's own words with the answer next: which picture shows a push or a pull, which way a thing
+  // pushed, kicked or pulled will go, whether a thing is pushed or pulled, yes or no about a thing that moves or stays still and about a
+  // picture, and which picture shows a thing in a story heard. VI.B.2's exploring is the child's own, which the app cannot see, so the turn
+  // asks for it, with a grown-up: push a ball, and pull a wagon by its handle. We push and pull toys, never a friend. Dalia, a new name read
+  // against every early-years name by its letters and its sound, plays with her teacher in its painting, P262, on its first line. It
+  // builds on no lesson, since it says every word its questions use in its own lines. Line 20, the turn, shows no picture; every other
+  // line shows what it names, drawn by ON1Move in src/ui.jsx.
+  {
+    id: 'push-and-pull',
+    skill: 'Moving',
+    order: 45,
+    requiresWhy: 'Push and pull is the first lesson about how things move, and it says every thing and every word its questions use in its own lines, so it needs no lesson first.',
+    title: 'Push and pull',
+    tagline: 'Away from you, or toward you',
+    lesson: {
+      paragraphs: ['Things move when something pushes or pulls them. A push moves a thing away from you, and a pull brings a thing toward you.',
+        'When you push a ball, it rolls away, and a kick is a push with your foot. Pull a wagon by its handle, and it comes toward you.',
+        'A thing that nobody pushes or pulls stays still.',
+        'Try it with a grown-up. Push a ball, pull a wagon by its handle, and watch which way each one goes. We push and pull toys, never a friend.'],
+      keyIdea: 'A push moves a thing away from you. A pull brings it toward you.',
+      example: { kind: 'move', show: 'push.box.left', caption: 'Dalia pushes the box, and it moves away from her hand.' },
+      // P262 paints Dalia pulling her wagon by its handle across a classroom rug, her ball, her box and her toy car on the rug beside her and
+      // her teacher right beside her, on the first line, which names her and all four things (docs/ART-REQUESTS.md). Until it is painted,
+      // the line's drawing of her four things shows.
+      pictures: [{ serial: 'P262', alt: 'A small girl with copper-red hair in two little space buns and light olive skin in a tomato-red sweater, pulling a little red wagon by its long handle across a classroom rug, a ball, a cardboard box and a toy car on the rug behind her, her teacher kneeling right beside her, a man with curly salt-and-pepper hair, round glasses and light brown skin in a rust-orange vest, both smiling', step: 0 }],
+      script: [
+        { say: 'Dalia plays with her teacher. She has a ball, a box, a wagon and a toy car to push and pull!', show: { kind: 'move', show: 'row.ball.box.wagon.car' } },
+        { say: 'Things move when something pushes them or pulls them. Dalia puts her hand on the box and pushes, and the box moves away from her hand. A push moves a thing away from you!', show: { kind: 'move', show: 'push.box.left' } },
+        { say: 'Now Dalia holds the rope tied to the box, and she pulls. The box comes toward her hand. A pull brings a thing toward you!', show: { kind: 'move', show: 'pull.box.left' } },
+        { say: 'Dalia pushes the ball with her hand, and it rolls away from her hand.', show: { kind: 'move', show: 'push.ball.left' } },
+        { say: 'A kick is a push with your foot. Dalia kicks the ball, and it rolls away from her foot.', show: { kind: 'move', show: 'kick.ball.left' } },
+        { say: 'Dalia pulls her wagon by its handle, and the wagon comes toward her hand.', show: { kind: 'move', show: 'pull.wagon.right' } },
+        { say: 'She pushes her toy car, and away it rolls! Then she pulls it by its string, and the car comes back toward her hand.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'push.car.left' }, b: { kind: 'move', show: 'pull.car.left' } } },
+        { say: 'A thing that nobody pushes or pulls stays still. Nobody pushes or pulls the box, so it stays right where it is.', show: { kind: 'move', show: 'thing.box' } },
+        // The which kind, both ways, in its bank's own words, each with its answer next.
+        { say: 'Which picture shows a push? The push, where the hand moves the box away! Which picture shows a pull? The pull, where the hand brings the box toward it.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'push.box.left' }, b: { kind: 'move', show: 'pull.box.right' } } },
+        // The way kind: a push, a pull and a kick, the picture before it moves, then the way it goes.
+        { say: 'Dalia pushes the ball. Which way will it go? It rolls away from her hand, since a push moves a thing away from you!', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'hand.ball.left' }, b: { kind: 'move', show: 'go.ball.right' } } },
+        { say: 'Dalia pulls the box by its rope. Which way will it go? Toward her hand, since a pull brings a thing toward you.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'grip.box.right' }, b: { kind: 'move', show: 'go.box.right' } } },
+        { say: 'Dalia kicks the ball. Which way will it go? Away from her foot, since a kick is a push with your foot.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'foot.ball.right' }, b: { kind: 'move', show: 'go.ball.left' } } },
+        // The name kind, both answers.
+        { say: 'Dalia moves her wagon. Is it a push or a pull? Pull! Her hand brings the wagon toward it, so it is a pull.', show: { kind: 'move', show: 'pull.wagon.left' } },
+        { say: 'Dalia moves her toy car. Is it a push or a pull? Push! Her hand moves the toy car away from her, so it is a push.', show: { kind: 'move', show: 'push.car.right' } },
+        // The yes or no kind: a thing still or moving, and this picture.
+        { say: 'Look, nobody pushes or pulls the ball. Will it stay still? Yes! Will it move? No, it does not move at all, since nobody pushes it or pulls it.', show: { kind: 'move', show: 'thing.ball' } },
+        { say: 'Dalia puts her hand on the box, and she pushes. Will it move? Yes, a push moves the box away from her hand! Will it stay still? No!', show: { kind: 'move', show: 'hand.box.left' } },
+        { say: 'Look at the hand and the wagon. Is this a push? No! Is this a pull? Yes, the hand brings the wagon toward it, so it is a pull.', show: { kind: 'move', show: 'pull.wagon.right' } },
+        // The told kind: a story heard, with the picture it tells.
+        { say: 'Listen. Nobody pushes or pulls the wagon. Which picture shows the wagon now? The wagon standing still, right where it is, since nobody moves it!', show: { kind: 'move', show: 'thing.wagon' } },
+        { say: 'We push and pull our toys, the ball, the box, the wagon and the toy car. We never push or pull a friend.', show: { kind: 'move', show: 'row.ball.box.wagon.car' } },
+        { say: 'Now you try, with your grown-up. Push a ball, and pull a wagon by its handle. Which way does each one go?', show: null },
+        { say: 'A push moves the box away from the hand, and a pull brings the box toward the hand. When nobody pushes or pulls a thing, it stays still.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'push.box.left' }, b: { kind: 'move', show: 'pull.box.left' } } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.B.2 (explores the movement of objects.), in part, since the lesson teaches that things move when something pushes or pulls them, that a push moves a thing away from you and a pull brings a thing toward you, that a ball rolls away when it is pushed, that a kick is a push with the foot, that a wagon comes toward you when you pull its handle, and that a thing that nobody pushes or pulls stays still, with a ball, a box, a wagon and a toy car, and asks the child which picture shows a push or a pull, which way a thing pushed, kicked or pulled will go, whether a thing is pushed or pulled, yes or no about a thing that moves or stays still and about a picture, and which picture shows a thing in a story heard, with a turn of the child\'s own to push a ball and pull a wagon with a grown-up, while the child\'s own exploring of how things move is the child\'s own, which the app cannot see (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes things moving when they are pushed or pulled, by sight, while the other senses, the descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
+    generators: ['p3-push-which', 'p3-push-way', 'p3-push-name', 'p3-push-yesno', 'p3-push-told'],
   },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
   // terms: counting by rote is saying the numbers in order from memory, starting with one, each number its own word (P-MATH 1's 36 to 48
@@ -11286,6 +11350,75 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.2 (identifies common objects in the sky such as Sun, Moon, clouds, and stars.), in part, since the lesson teaches the child to identify the sun, the moon, the clouds and the stars by their looks, by when we see them and by what each is and does, that the sun is a star, the star closest to us, which makes its own light and looks so big and bright because it is so close, and gives us daylight and keeps us warm, that the other stars are far, far away, so they look like tiny dots of light, hidden in the day by the sun\'s bright light and seen at night, that clouds are made of tiny drops of water and can bring rain, and that the moon, a big ball of rock, is not a star, does not make its own light and shines with light from the sun, looks a little different from night to night, round, half a circle or a thin curve, and is always the same moon, seen often at night and sometimes in the day, and asks the child which one is the sun, the moon or a cloud and which one shows the stars, which one gives us daylight, is the star closest to us, is made of tiny drops of water, can bring rain, looks different from night to night, is a big ball of rock, shows stars far, far away or looks like tiny dots of light, which of these we see at night or in the day, which picture shows the moon heard tonight, and yes or no about a thing, about the sun and the moon being stars and about either making its own light, each identified by a tap, with a turn of the child\'s own to look up at the real sky with a grown-up, in the day and at night, never right at the sun, while the child\'s own identifying of the real sun, moon, clouds and stars when looking up, which the app cannot see, waits, and the child\'s own describing of them, which is the child\'s own talk, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes the sun, the moon in its shapes, the clouds and the stars, and the day sky and the night sky, by sight, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
     generators: ['p4-sky-which', 'p4-sky-fact', 'p4-sky-when', 'p4-sky-moon', 'p4-sky-yesno'],
+  },
+  // Start, stop and turn (pass ON, engineer E1, PK4 VI.B.2 in part, with Head Start's P-SCI 1 in part; the lead's brief, engineer E1's
+  // words). In plain terms: a push moves a thing away from you and a pull brings it toward you, and a push or a pull can make a still thing
+  // start to move, make a moving thing stop, or make it change direction, going a new way; a thing that nobody pushes or pulls stays
+  // still, and a rolling ball that nothing stops or turns rolls on the same way; when two things bump, a collision, the one that is hit
+  // starts to move the way the bump goes, and a ball that rolls into a wall bounces back the other way; and a hard push sends a thing far,
+  // a gentle one only a little way (grade 3's Pushes and pulls says it in its own words: nothing starts moving, stops moving, or changes
+  // direction without a push or a pull). Every picture is one scene from the side laid out by on1Scene from on1Way's and on1After's rules,
+  // so the arrow drawn and the answer given agree, and the toy car faces the way it moves. It models each way its banks ask in the bank's
+  // own words with the answer next: which picture shows a still thing after a push, a pull or nothing, the rolling ball after a catch, a
+  // kick or nothing, the thing hit after a bump, and where a hard or a gentle push stops it, and yes or no about each. VI.B.2's
+  // investigating is the child's own, which the app cannot see, so the turn asks for it with a grown-up: roll a ball to each other, and stop
+  // it, kick it back or let it roll; a child stops a rolling ball with hands or feet, and never steps in front of a moving swing. Hiro, a
+  // new name read against every early-years name by its letters and its sound, plays ball with his mom in its painting, P263, on its first
+  // line. It builds on no lesson, since it says every word its questions use in its own lines. Line 19, the turn, shows no picture; every
+  // other line shows what it names, drawn by ON1Move in src/ui.jsx.
+  {
+    id: 'start-stop-turn',
+    skill: 'Moving',
+    order: 50,
+    requiresWhy: 'Start, stop and turn says what a push and a pull are, and every thing and every word its questions use, in its own lines, so it needs no lesson first.',
+    title: 'Start, stop and turn',
+    tagline: 'A push or a pull changes how a thing moves',
+    lesson: {
+      paragraphs: ['A push moves a thing away from you, and a pull brings it toward you. Pushes and pulls can make a thing start to move, stop, or change direction and go a new way.',
+        'A thing that nobody pushes or pulls stays still, and a rolling ball that nothing stops or turns keeps on rolling the same way.',
+        'When two things bump, that is a collision. The thing that is hit starts to move the way the bump goes, and a ball that rolls into a wall bounces back the other way.',
+        'A hard push sends a thing far. A gentle push sends it only a little way.',
+        'Try it with a grown-up. Roll a ball to each other, then stop it with your hands, kick it back, or let it roll. Never step in front of a moving swing.'],
+      keyIdea: 'A push or a pull can make a thing start, stop or change direction. So can a bump.',
+      example: { kind: 'move', show: 'kick.ball.left', caption: 'Hiro kicks the ball, and it rolls away from his foot.' },
+      // P263 paints Hiro on the grass of a park, kicking a big ball back to his mom, who has just rolled it to him and stands a few steps
+      // away, on the first line, which names them both and the ball, the box and the toy car beside him (docs/ART-REQUESTS.md). Until it is
+      // painted, the line's drawing of the ball, the box and the toy car shows.
+      pictures: [{ serial: 'P263', alt: 'A small boy with straight black hair sticking up in a little tuft and warm tan skin in a tangerine hoodie, standing on the grass of a sunny park and kicking a big red ball back across the grass, a cardboard box and a toy car on the grass beside him, his mom right beside him, a few steps away, a woman with honey-blond hair pinned up with a big clip and fair skin in a teal jacket, her hands held out to catch, both smiling', step: 0 }],
+      script: [
+        { say: 'Hiro plays ball with his mom in the park. He has a ball, a box and a toy car too, for pushing and pulling!', show: { kind: 'move', show: 'row.ball.box.car' } },
+        { say: 'A push moves a thing away from you, and a pull brings it toward you. The box is still. Hiro pushes it, and it starts to move, away from his hand.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'hand.box.left' }, b: { kind: 'move', show: 'push.box.left' } } },
+        { say: 'Now the box is still again, and Hiro pulls it by its rope. Which picture shows the box now? The box moving toward his hand, since a pull brings a thing toward you!', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'grip.box.left' }, b: { kind: 'move', show: 'go.box.left' } } },
+        { say: 'The ball is still, and then Hiro pushes it. Which picture shows the ball now? The ball moving away from his hand, since a push moves a thing away! Will it start to move? Yes! Will it stay still? No, the push makes the ball start to move away from his hand.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'hand.ball.right' }, b: { kind: 'move', show: 'go.ball.left' } } },
+        { say: 'A thing that nobody pushes or pulls stays still. The box is still, and nobody pushes or pulls it. Which picture shows the box now? The box standing still, right where it was. It is not going to the left or to the right!', show: { kind: 'move', show: 'thing.box' } },
+        // A push can stop a moving thing: the catch, in the change bank's words.
+        { say: 'A push can stop a moving thing too. The ball rolls toward Hiro, and he catches it with his hands. Which picture shows the ball now? The ball standing still, since his hands push against it until it stops!', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'meet.ball.right.hands' }, b: { kind: 'move', show: 'thing.ball' } } },
+        // A push can make a moving thing change direction: the kick.
+        { say: 'A push can make a moving thing change direction, and go a new way. The ball rolls toward Hiro, and this time he kicks it. Which picture shows the ball now? The ball rolling back the other way, away from his foot!', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'meet.ball.left.foot' }, b: { kind: 'move', show: 'go.ball.right' } } },
+        { say: 'The ball rolls toward Hiro, and he steps out of its way. Which picture shows the ball now? The ball rolling on the same way, since nothing stops it or turns it.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'meet.ball.right.none' }, b: { kind: 'move', show: 'go.ball.right' } } },
+        { say: 'Once more, the ball rolls toward Hiro, and he catches it with his hands. Does it stop? Yes! Does it change direction? No, his hands stop it, so it does not go a new way.', show: { kind: 'move', show: 'meet.ball.left.hands' } },
+        // A collision: the thing that is hit starts to move the way the bump goes, and a wall sends a ball back.
+        { say: 'When two things bump, that is a collision. The ball rolls into the blue ball. Does the blue ball start to roll? Yes! Does the blue ball stay still? No, the thing that is hit starts to move the way the bump goes.', show: { kind: 'move', show: 'bump.ball.blue.right' } },
+        // Nothing bumps the blue ball, the story the yes or no bank tells beside the bump, modeled first (pass ON, so no word of its
+        // question tells its answer; the lesson brief's item 9).
+        { say: 'Now the blue ball is still, and nothing bumps it. Does the blue ball start to roll? No! It stays still, since nothing bumps it.', show: { kind: 'move', show: 'thing.blue' } },
+        { say: 'The ball rolls into the blue ball. Which picture shows the blue ball now? The blue ball rolling the same way, since the ball bumps it!', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'bump.ball.blue.right' }, b: { kind: 'move', show: 'go.blue.right' } } },
+        { say: 'The toy car rolls into the ball. Which picture shows the ball now? The ball rolling the same way, since the car bumps it.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'bump.car.ball.left' }, b: { kind: 'move', show: 'go.ball.left' } } },
+        { say: 'The ball rolls into the wall. Which picture shows the ball now? The ball rolling back the other way, since it bumps the wall and bounces back!', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'bump.ball.wall.right' }, b: { kind: 'move', show: 'go.ball.left' } } },
+        { say: 'The ball rolls into the wall. Does it bounce back? Yes! Does it keep rolling the same way? No, the wall is in its way, so it bounces back.', show: { kind: 'move', show: 'bump.ball.wall.left' } },
+        // Nothing in the ball's way, the story the yes or no bank tells beside the wall, modeled first (pass ON, as above).
+        { say: 'Now the ball rolls, and nothing is in its way. Does it bounce back? No, it keeps on rolling the same way!', show: { kind: 'move', show: 'meet.ball.right.none' } },
+        // How far: a hard push and a gentle push, where each one stops.
+        { say: 'A hard push sends a thing far, and a gentle push sends it only a little way. Hiro gives the ball a hard push. Which picture shows where it stops? The ball far from his hand, since a hard push sends it far!', show: { kind: 'move', show: 'rest.ball.left.far' } },
+        { say: 'Hiro gives the box a gentle push. Which picture shows where it stops? The box close to his hand, since a gentle push sends it only a little way.', show: { kind: 'move', show: 'rest.box.right.near' } },
+        { say: 'Hiro puts his hand on the ball and gives it a gentle push. Will it go far? No! Will it stop close by? Yes, a gentle push sends the ball only a little way.', show: { kind: 'move', show: 'hand.ball.right' } },
+        { say: 'Stop a rolling ball with your hands or your feet. Never step in front of a moving swing, and roll the ball to a friend, never at one.', show: { kind: 'move', show: 'meet.ball.right.hands' } },
+        { say: 'Now you try, with your grown-up. Roll a ball to each other, then stop it, kick it back, or let it roll!', show: null },
+        { say: 'A push or a pull can make a thing start, stop or change direction. A kick sends the ball away from the foot, and a ball that bumps a wall bounces back.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'kick.ball.left' }, b: { kind: 'move', show: 'bump.ball.wall.right' } } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.B.2 (investigates cause and effect of push/pull/collision that makes objects start, stop, and change direction and position.), in part, since the lesson teaches that a push moves a thing away from you and a pull brings it toward you, that a push or a pull can make a still thing start to move, make a rolling ball stop or change direction, that a thing nobody pushes or pulls stays still and a rolling ball that nothing stops rolls on the same way, that in a collision the thing that is hit starts to move the way the bump goes and a ball that rolls into a wall bounces back, and that a hard push sends a thing farther than a gentle one, so it changes where the thing ends up, with a ball, a box and a toy car, and asks the child which picture shows a still thing after a push, a pull or nothing, a rolling ball after a catch, a kick or nothing, the thing that is hit after a bump, and where a hard or a gentle push stops a thing, and yes or no about each, with a turn of the child\'s own to roll a ball with a grown-up and stop it, kick it back or let it roll, while the child\'s own investigating of these causes and effects is the child\'s own, which the app cannot see (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes, by sight, how a push, a pull or a bump changes the way a thing moves, while the detailed descriptions, which are the child\'s own talk, and the pictures wait (EARMARKS E13).'],
+    generators: ['p4-move-start', 'p4-move-change', 'p4-move-bump', 'p4-move-far', 'p4-move-yesno'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -44297,6 +44430,293 @@ Object.assign(GENERATORS, {
   'p3-sky-which': (rng) => om6Which(rng, 3), 'p3-sky-night': (rng) => om6Night(rng, 3), 'p3-sky-when': (rng) => om6When(rng, 3), 'p3-sky-yesno': (rng) => om6YesNo3(rng), 'p3-sky-told': (rng) => om6Told(rng),
   'p4-sky-which': (rng) => om6Which(rng, 4), 'p4-sky-fact': (rng) => om6Fact(rng), 'p4-sky-when': (rng) => om6When(rng, 4), 'p4-sky-moon': (rng) => om6Moon(rng), 'p4-sky-yesno': (rng) => om6YesNo4(rng),
 });
+// Push and pull (pre-K 3) and Start, stop and turn (pre-K 4) (pass ON, engineer E1; PK3 and PK4 VI.B.2 in part, the lead's brief, engineer
+// E1's words). In plain terms: a push moves a thing away from you, a pull brings it toward you, and a thing that nobody pushes or pulls
+// stays still; at pre-K 4 a push or a pull can also stop a moving thing or send it back the other way, a thing that is bumped starts to
+// move the way the bump goes, a ball that rolls into a wall bounces back, and a harder push sends a thing farther. Every picture the two
+// lessons show is one scene seen from the side (a floor, the thing, a hand or a foot, an arrow), laid out by one function (on1Scene) from
+// one rule (on1Way and on1After), so the way the drawing's arrow points and the answer a question gives can never disagree:
+//   - a push (a hand flat on the thing, or a kick, a push with the foot) sends the thing away from the hand or the foot: the other side;
+//   - a pull (a hand holding the thing's rope, its handle or its string) brings the thing toward the hand: the hand's own side;
+//   - nobody pushes or pulls: a still thing stays still, and a rolling ball rolls on the same way, for now;
+//   - a catch (two hands in the rolling ball's way) stops it: the hands push against the ball until it is still;
+//   - a kick in the rolling ball's way sends it back the other way;
+//   - a bump: a rolling thing runs into a still ball, and the ball it hits starts to roll the same way (nothing is said or drawn of what
+//     the one that bumps does next, since that depends on the two things);
+//   - a wall: a rolling ball runs into a wall and bounces back the other way;
+//   - a hard push sends the thing farther than a gentle one, on the same floor (ON1_REST: far 86 and close 40 from where it began).
+// A thing with a front (the toy car, and the wagon, whose handle is at its front) always faces the way it moves (EARMARKS A267: a mover
+// faces its arrow), and a still one faces right; a ball and a box have no front, so nothing but the arrow tells the way. The hand is
+// drawn in the feeling faces' yellow on a blue sleeve, as Show how many's hands are, so no child's own skin is the one drawn.
+// The world: x across the scene, the floor at y = ON1_FLOOR, every thing standing on it; the screen (ON1Move in src/ui.jsx) draws each
+// piece by its what and says nothing the facts do not say.
+export const ON1_THINGS = {
+  ball: { name: 'ball', w: 30, h: 30, front: false, held: null, roll: true },
+  blue: { name: 'blue ball', w: 30, h: 30, front: false, held: null, roll: true },
+  box: { name: 'box', w: 36, h: 30, front: false, held: 'rope', roll: false },
+  wagon: { name: 'wagon', w: 48, h: 30, front: true, held: 'handle', roll: true },
+  car: { name: 'toy car', w: 48, h: 26, front: true, held: 'string', roll: true },
+};
+export const ON1_FLOOR = 96;
+const ON1_SIDES = ['left', 'right'];
+const on1Has = (t) => typeof t === 'string' && Object.prototype.hasOwnProperty.call(ON1_THINGS, t);
+const on1Other = (s) => (s === 'left' ? 'right' : s === 'right' ? 'left' : null);
+const on1Side = (s) => s === 'left' || s === 'right';
+// The rule: which way a push or a pull sends a thing, from the side the hand or the foot is on.
+export const on1Way = (act, side) => (!on1Side(side) ? null : act === 'push' || act === 'kick' ? on1Other(side) : act === 'pull' ? side : null);
+// What a rolling thing does next (dir, the way it rolls): who meets it (hands catch it, a foot kicks it, nobody lets it roll), or what it
+// runs into (a still ball starts to roll the same way; a wall sends it back). Returns the way it moves after, or null for still.
+export const on1After = (what, dir) => (!on1Side(dir) ? null : what === 'hands' ? null : what === 'foot' || what === 'wall' ? on1Other(dir) : what === 'none' || what === 'ball' || what === 'blue' ? dir : null);
+// How far a pushed thing goes before it stops, from where it began: a hard push far, a gentle one close.
+export const ON1_REST = { far: 86, near: 40 };
+// Every scene but the row is one size, ON1_W wide, and shown from ON1_TOP down (nothing is drawn above it but a leg going up), so the
+// tiles of a question and the two pictures of a line are one shape and the things in them one size.
+export const ON1_W = 150;
+export const ON1_TOP = 26;
+// A token read: its kind and parts, or null for one the scenes do not draw.
+//   row.ball.box.wagon.car     the things side by side, still
+//   thing.box                  the box alone, still (nobody pushes or pulls it)
+//   go.box.left                the box moving to the left (its arrow), nobody drawn
+//   push.box.left              a hand on the box's left pushes it: it moves away, to the right (box, wagon, car or ball)
+//   pull.box.left              a hand on the left holds the box's rope and pulls: it moves toward the hand, to the left (box, wagon, car)
+//   kick.ball.left             a foot on the ball's left kicks it: it rolls away, to the right
+//   hand.box.left              a hand flat on the box's left, about to push; nothing moves yet (box or ball)
+//   grip.box.left              a hand on the left holding the box's rope, about to pull; nothing moves yet (box)
+//   foot.ball.left             a foot by the ball's left, about to kick; nothing moves yet
+//   meet.ball.right.hands      the ball rolling to the right, toward two hands in its way (hands, foot, or none: nobody in its way)
+//   bump.ball.blue.right       the ball rolling to the right, toward the still blue ball (ball.blue, car.ball, ball.wall)
+//   rest.ball.left.far         a hand on the left pushed the ball, and the ball has stopped far from it (far or near; ball or box)
+const ON1_PUSHED = ['ball', 'box', 'wagon', 'car']; const ON1_PULLED = ['box', 'wagon', 'car'];
+const ON1_BUMPS = { 'ball.blue': true, 'car.ball': true, 'ball.wall': true };
+export const on1Read = (token) => { const p = String(token).split('.'); const [kind] = p;
+  if (kind === 'row' && p.length >= 3 && p.length <= 5 && p.slice(1).every((t) => on1Has(t) && t !== 'blue') && new Set(p.slice(1)).size === p.length - 1) return { kind, ts: p.slice(1) };
+  if (kind === 'thing' && p.length === 2 && on1Has(p[1])) return { kind, t: p[1] };
+  if (kind === 'go' && p.length === 3 && on1Has(p[1]) && on1Side(p[2])) return { kind, t: p[1], dir: p[2] };
+  if ((kind === 'push' && ON1_PUSHED.includes(p[1])) || (kind === 'pull' && ON1_PULLED.includes(p[1])) || (kind === 'kick' && p[1] === 'ball')) { if (p.length === 3 && on1Side(p[2])) return { kind, t: p[1], side: p[2] }; return null; }
+  if ((kind === 'hand' && ['ball', 'box'].includes(p[1])) || (kind === 'grip' && p[1] === 'box') || (kind === 'foot' && p[1] === 'ball')) { if (p.length === 3 && on1Side(p[2])) return { kind, t: p[1], side: p[2] }; return null; }
+  if (kind === 'meet' && p.length === 4 && p[1] === 'ball' && on1Side(p[2]) && ['hands', 'foot', 'none'].includes(p[3])) return { kind, t: 'ball', dir: p[2], who: p[3] };
+  if (kind === 'bump' && p.length === 4 && ON1_BUMPS[`${p[1]}.${p[2]}`] === true && on1Side(p[3])) return { kind, t: p[1], hit: p[2], dir: p[3] };
+  if (kind === 'rest' && p.length === 4 && ['ball', 'box'].includes(p[1]) && on1Side(p[2]) && ['far', 'near'].includes(p[3])) return { kind, t: p[1], side: p[2], far: p[3] === 'far' };
+  return null; };
+// The rule each scene follows, in the words a lesson says: who acts and from which side, whether the thing moves and which way, what it
+// meets or runs into, and how far it went. Every answer is read from here.
+export const on1Facts = (token) => { const s = on1Read(token); if (!s) return null;
+  if (s.kind === 'row') return { kind: s.kind, ts: s.ts, moving: false, dir: null };
+  if (s.kind === 'thing') return { kind: s.kind, t: s.t, act: 'none', moving: false, dir: null };
+  if (s.kind === 'go') return { kind: s.kind, t: s.t, moving: true, dir: s.dir };
+  if (s.kind === 'push' || s.kind === 'pull' || s.kind === 'kick') { const dir = on1Way(s.kind, s.side); return { kind: s.kind, t: s.t, act: s.kind, side: s.side, moving: true, dir }; }
+  if (s.kind === 'hand' || s.kind === 'grip' || s.kind === 'foot') return { kind: s.kind, t: s.t, act: { hand: 'push', grip: 'pull', foot: 'kick' }[s.kind], side: s.side, moving: false, dir: null, next: on1Way({ hand: 'push', grip: 'pull', foot: 'kick' }[s.kind], s.side) };
+  if (s.kind === 'meet') return { kind: s.kind, t: 'ball', who: s.who, moving: true, dir: s.dir, next: on1After(s.who, s.dir) };
+  if (s.kind === 'bump') return { kind: s.kind, t: s.t, hit: s.hit, moving: true, dir: s.dir, next: on1After(s.hit, s.dir), moves: s.hit === 'wall' ? s.t : s.hit };
+  return { kind: s.kind, t: s.t, act: 'push', side: s.side, moving: false, dir: null, went: on1Other(s.side), far: s.far, gap: s.far ? ON1_REST.far : ON1_REST.near }; };
+// The scenes. Each gives its width and height, its pieces in drawing order (the screen draws each by its what) and its facts. A thing
+// stands with its middle at x and its foot on the floor; face is the way its front points (a thing with no front has face null).
+const on1R = (v) => Math.round(v * 10) / 10;
+const on1Thing = (t, x, face = null) => ({ what: 'thing', t, x: on1R(x), y: ON1_FLOOR, w: ON1_THINGS[t].w, h: ON1_THINGS[t].h, face: ON1_THINGS[t].front ? face || 'right' : null });
+const on1Edge = (t, x, side) => on1R(x + (side === 'left' ? -1 : 1) * (ON1_THINGS[t].w / 2));
+// An arrow over a moving thing (over the wagon's raised handle too), from a little behind its middle to past its front, the way it moves,
+// with three short lines trailing behind it; a push or a kick has the hand or the foot there instead, so it draws no trail (alone).
+const on1Arrow = (t, x, dir, alone = true) => { const g = dir === 'right' ? 1 : -1; const y = ON1_FLOOR - (t === 'wagon' ? 38 : ON1_THINGS[t].h) - 12; const x0 = x - g * 14; const x1 = x + g * (ON1_THINGS[t].w / 2 + 16);
+  return [{ what: 'arrow', x0: on1R(x0), x1: on1R(x1), y, dir }, ...(alone ? [{ what: 'trail', x: on1R(x - g * (ON1_THINGS[t].w / 2 + 4)), y: ON1_FLOOR - ON1_THINGS[t].h / 2, dir }] : [])]; };
+export const on1Scene = (token) => { const s = on1Read(token); if (!s) return null; const facts = on1Facts(token); const pieces = [];
+  const floor = (w) => ({ what: 'floor', y: ON1_FLOOR, w });
+  if (s.kind === 'row') { const w = 70 * s.ts.length; pieces.push(floor(w)); s.ts.forEach((t, i) => pieces.push(on1Thing(t, 35 + 70 * i))); return { w, h: 110, pieces, facts, token }; }
+  // The thing alone in the middle, still or moving (its arrow and its trail).
+  const mid = ON1_W / 2; const w = ON1_W;
+  if (s.kind === 'thing' || s.kind === 'go') { const x = mid; pieces.push(floor(w), on1Thing(s.t, x, s.kind === 'go' ? s.dir : null)); if (s.kind === 'go') pieces.push(...on1Arrow(s.t, x, s.dir)); return { w, h: 110, pieces, facts, token }; }
+  // A hand, a grip or a foot on one side of the thing, the thing near the middle; the hand on the floor's level for a box, at the ball's
+  // middle for a ball, and at the end of the rope, the handle or the string for a pull, which runs from the thing's side to the hand.
+  if (['push', 'pull', 'kick', 'hand', 'grip', 'foot'].includes(s.kind)) { const g = s.side === 'left' ? -1 : 1; const T = ON1_THINGS[s.t]; const moving = facts.moving;
+    const pull = s.kind === 'pull' || s.kind === 'grip'; const x = mid - g * (pull ? 26 : 8); const face = T.front ? (moving ? facts.dir : pull ? s.side : on1Other(s.side)) : null;
+    pieces.push(floor(w), on1Thing(s.t, x, face)); const edge = on1Edge(s.t, x, s.side);
+    if (pull) { const reach = 52; const hx = on1R(edge + g * reach); const hy = ON1_FLOOR - (s.t === 'wagon' ? 34 : s.t === 'car' ? 14 : 18);
+      pieces.push({ what: T.held, from: [edge, ON1_FLOOR - (s.t === 'wagon' ? 16 : s.t === 'car' ? 12 : 16)], to: [hx, hy] }, { what: 'fist', x: hx, y: hy, side: s.side }); }
+    else if (s.kind === 'kick' || s.kind === 'foot') pieces.push({ what: 'foot', x: edge, y: ON1_FLOOR, side: s.side });
+    else pieces.push({ what: 'palm', x: edge, y: on1R(ON1_FLOOR - T.h / 2), side: s.side });
+    if (moving) pieces.push(...on1Arrow(s.t, x, facts.dir, pull));
+    return { w, h: 110, pieces, facts, token }; }
+  // A rolling ball and who is in its way: two hands, a foot, or nobody, on the side it rolls toward.
+  if (s.kind === 'meet') { const g = s.dir === 'right' ? 1 : -1; const x = mid - g * 38; pieces.push(floor(w), on1Thing('ball', x), ...on1Arrow('ball', x, s.dir));
+    const at = on1R(mid + g * 45); if (s.who === 'hands') pieces.push({ what: 'palms', x: at, y: ON1_FLOOR - 15, side: s.dir }); if (s.who === 'foot') pieces.push({ what: 'foot', x: at, y: ON1_FLOOR, side: s.dir });
+    return { w, h: 110, pieces, facts, token }; }
+  // A rolling thing and what it runs into, ahead of it: a still ball, or a wall at the scene's edge.
+  if (s.kind === 'bump') { const g = s.dir === 'right' ? 1 : -1; const x = mid - g * 32; pieces.push(floor(w), on1Thing(s.t, x, s.dir), ...on1Arrow(s.t, x, s.dir));
+    if (s.hit === 'wall') pieces.push({ what: 'wall', x: s.dir === 'right' ? w - 24 : 0, w: 24 }); else pieces.push(on1Thing(s.hit, on1R(mid + g * 40)));
+    return { w, h: 110, pieces, facts, token }; }
+  // Where a pushed thing stopped: the hand at one edge, a dashed mark where the thing was, and the thing, still, far or close.
+  const g = s.side === 'left' ? 1 : -1; const T = ON1_THINGS[s.t]; const hand = s.side === 'left' ? 20 : w - 20; const start = on1R(hand + g * (T.w / 2));
+  const x = on1R(start + g * (s.far ? ON1_REST.far : ON1_REST.near)); pieces.push(floor(w), { what: 'mark', x: start, w: T.w }, { what: 'palm', x: hand, y: on1R(ON1_FLOOR - T.h / 2), side: s.side }, on1Thing(s.t, x));
+  return { w, h: 110, pieces, facts, token }; };
+// A tile or a picture said as its lines say it (describeChoice, and a screen reader): the box, still; the box going to the left; a push,
+// the hand moving the box away; a pull, the hand bringing the box toward it; the ball rolling to the right, toward two hands.
+export const on1Name = (t) => (on1Has(t) ? ON1_THINGS[t].name : t);
+export const on1Of = (c) => { const m = /^move:([a-z.]+)$/.exec(String(c)); return m && on1Read(m[1]) ? m[1] : null; };
+export const on1Said = (c) => { const tok = on1Of(c); if (!tok) return null; const s = on1Read(tok); const T = s.t ? on1Name(s.t) : null;
+  if (s.kind === 'row') { const ns = s.ts.map((t) => `the ${on1Name(t)}`); return `${ns.slice(0, -1).join(', ')} and ${ns[ns.length - 1]}`; }
+  if (s.kind === 'thing') return `the ${T}, still`;
+  if (s.kind === 'go') return `the ${T} going to the ${s.dir}`;
+  if (s.kind === 'push') return `a push, the hand moving the ${T} away`;
+  if (s.kind === 'pull') return `a pull, the hand bringing the ${T} toward it`;
+  if (s.kind === 'kick') return 'a kick, the foot moving the ball away';
+  if (s.kind === 'hand') return `a hand on the ${T}`;
+  if (s.kind === 'grip') return `a hand holding the ${T}'s ${ON1_THINGS[s.t].held}`;
+  if (s.kind === 'foot') return 'a foot by the ball';
+  if (s.kind === 'meet') return `the ball rolling to the ${s.dir}${s.who === 'hands' ? ', toward two hands' : s.who === 'foot' ? ', toward a foot' : ''}`;
+  if (s.kind === 'bump') return `the ${T} rolling to the ${s.dir}, into the ${on1Name(s.hit)}`;
+  return `the ${T}, stopped ${s.far ? 'far from' : 'close to'} the hand`; };
+// The words a lesson line names a picture's things by (the scripts test's rule that a line names every picture it shows): each thing by
+// its own word, the hand, the foot and the wall by theirs.
+const ON1_HEARD = { ball: 'balls?', blue: 'blue ball', box: 'box(?:es)?', wagon: 'wagons?', car: '(?:toy )?cars?', hand: 'hands?', foot: 'foot|feet|kicks?', wall: 'walls?' };
+export const on1Heard = (w) => ON1_HEARD[w] || null;
+export const on1Nouns = (v) => { const s = v && typeof v.show === 'string' ? on1Read(v.show) : null; if (!s) return [];
+  const ts = s.kind === 'row' ? s.ts : [s.t, ...(s.kind === 'bump' ? [s.hit] : [])];
+  const by = ['push', 'pull', 'hand', 'grip', 'rest'].includes(s.kind) || (s.kind === 'meet' && s.who === 'hands') ? ['hand'] : s.kind === 'kick' || s.kind === 'foot' || (s.kind === 'meet' && s.who === 'foot') ? ['foot'] : [];
+  return [...ts, ...by]; };
+// The banks (pass ON, engineer E1). Every answer is read from on1Facts, never written per question; every reason after a wrong tap says
+// why the tapped one does not fit, in the lesson's own words, and never names the answer by what it means.
+const on1Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const on1Weighed = (rng, rows) => { const tot = rows.reduce((s, r) => s + (r.w || 1), 0); let x = rng() * tot; for (const r of rows) { x -= r.w || 1; if (x < 0) return r; } return rows[rows.length - 1]; };
+const ON1_HOW = { box: 'by its rope', wagon: 'by its handle', car: 'by its string' };
+// Which picture shows a push? Which picture shows a pull? The same thing pushed in one picture and pulled in the other, each hand on a side
+// picked by itself, so the side of the hand never tells; asked for the push half the time. Keyed by the thing.
+function on1Which(rng) { const t = pick(rng, ON1_PULLED); const T = on1Name(t); const ask = rng() < 0.5 ? 'push' : 'pull'; const ps = `move:push.${t}.${pick(rng, ON1_SIDES)}`; const pl = `move:pull.${t}.${pick(rng, ON1_SIDES)}`;
+  const answer = ask === 'push' ? ps : pl; const other = ask === 'push' ? pl : ps;
+  return { type: 'choice', story: null, prompt: `Which picture shows a ${ask}?`, choices: shuffle(rng, [ps, pl]), answer, aboutWords: [`on1 which ${t}`],
+    explain: ask === 'push' ? `The push. The hand moves the ${T} away, and a push moves a thing away from you.` : `The pull. The hand brings the ${T} toward it, and a pull brings a thing toward you.`, visual: null, explainVisual: null,
+    whyNot: { [other]: ask === 'push' ? { name: 'The pull', why: `brings the ${T} toward the hand, so it is a pull.` } : { name: 'The push', why: `moves the ${T} away from the hand, so it is a push.` } }, alsoRight: [] }; }
+// Dalia pushes the ball (or the box), kicks the ball, or pulls the box by its rope. Which way will it go? The picture above is the hand or
+// the foot on the thing, before it moves; the two tiles are the thing going to the left and to the right. A push or a kick half the
+// time and a pull half, the hand's side picked by itself, so the picture's side alone tells half; a ball and a box only, which have no
+// front to face the way they will go. Keyed by the thing and the act.
+const ON1_WAY_ROWS = [{ t: 'ball', act: 'push', w: 1 }, { t: 'box', act: 'push', w: 1 }, { t: 'ball', act: 'kick', w: 1 }, { t: 'box', act: 'pull', w: 3 }];
+const ON1_DID = { push: (T) => `pushes the ${T}`, kick: (T) => `kicks the ${T}`, pull: (T) => `pulls the ${T} by its rope` };
+const ON1_BY = { push: 'hand', kick: 'foot', pull: 'hand' };
+function on1Way3(rng) { const r = on1Weighed(rng, ON1_WAY_ROWS); const side = pick(rng, ON1_SIDES); const T = on1Name(r.t); const goes = on1Way(r.act, side); const by = ON1_BY[r.act];
+  const answer = `move:go.${r.t}.${goes}`; const other = `move:go.${r.t}.${on1Other(goes)}`; const pic = `${{ push: 'hand', kick: 'foot', pull: 'grip' }[r.act]}.${r.t}.${side}`;
+  return { type: 'choice', story: `Dalia ${ON1_DID[r.act](T)}.`, prompt: 'Which way will it go?', choices: shuffle(rng, [answer, other]), answer, aboutWords: [`on1 way ${r.t} ${r.act}`],
+    explain: r.act === 'pull' ? `Toward her hand. A pull brings a thing toward you.` : `Away from her ${by}. ${r.act === 'kick' ? 'A kick is a push with your foot, and a push' : 'A push'} moves a thing away from you.`,
+    visual: { kind: 'move', show: pic }, explainVisual: null,
+    whyNot: { [other]: { name: r.act === 'pull' ? `Away from her hand` : `Toward her ${by}`, why: r.act === 'pull' ? 'is the way a push goes, and a pull brings a thing toward you.' : `is the way a pull goes, and a ${r.act} moves a thing away.` } }, alsoRight: [] }; }
+// Dalia moves her wagon (her toy car, the box). Is it a push or a pull? The picture is the hand pushing it or pulling it, half the time
+// each, the hand on a side picked by itself; the words Push and Pull are the choices. Keyed by the thing.
+function on1Name3(rng) { const t = pick(rng, ON1_PULLED); const T = on1Name(t); const act = rng() < 0.5 ? 'push' : 'pull'; const answer = on1Cap(act); const wrong = act === 'push' ? 'Pull' : 'Push';
+  return { type: 'choice', story: `Dalia moves ${t === 'box' ? 'the' : 'her'} ${T}.`, prompt: 'Is it a push or a pull?', choices: shuffle(rng, ['Push', 'Pull']), answer, aboutWords: [`on1 name ${t}`],
+    explain: act === 'push' ? `Push. Her hand moves the ${T} away, and a push moves a thing away from you.` : `Pull. Her hand brings the ${T} toward it, and a pull brings a thing toward you.`,
+    visual: { kind: 'move', show: `${act}.${t}.${pick(rng, ON1_SIDES)}` }, explainVisual: null,
+    whyNot: { [wrong]: act === 'push' ? { name: 'Pull', why: `brings a thing toward you, and the ${T} is not coming toward her hand.` } : { name: 'Push', why: `moves a thing away from you, and the ${T} is not moving away from her hand.` } }, alsoRight: [] }; }
+// Yes or no, two kinds, half the time each. Still or moving: nobody pushes or pulls the box (or the ball), or Dalia pushes the box (the
+// ball) or pulls the box; will it move, or will it stay still? Each of the six stories with each question, so every word is Yes as often
+// as No. This picture: is this a push, or is this a pull, under a hand pushing or pulling the box, the wagon or the toy car. Keyed by
+// kind and thing.
+const ON1_YN3 = [
+  ...[['ball', 'none'], ['box', 'none'], ['ball', 'push'], ['box', 'push'], ['box', 'pull'], ['box', 'none']].flatMap(([t, act]) => [true, false].map((askMove) => ({ kind: 'still', t, act, askMove, yes: (act !== 'none') === askMove, w: 1 }))),
+  ...ON1_PULLED.flatMap((t) => ['push', 'pull'].flatMap((act) => ['push', 'pull'].map((ask) => ({ kind: 'this', t, act, ask, yes: act === ask, w: 1 }))))];
+function on1YesNo3(rng) { const kind = rng() < 0.5 ? 'still' : 'this'; const r = on1Weighed(rng, ON1_YN3.filter((x) => x.kind === kind)); const answer = r.yes ? 'Yes' : 'No'; const wrong = r.yes ? 'No' : 'Yes'; const T = on1Name(r.t);
+  if (r.kind === 'still') { const moves = r.act !== 'none'; const rule = moves ? `a ${r.act} moves the ${T}` : `nobody pushes or pulls the ${T}, so it stays still`;
+    return { type: 'choice', story: r.act === 'none' ? `Nobody pushes or pulls the ${T}.` : `Dalia ${ON1_DID[r.act](T).replace(' by its rope', '')}.`, prompt: r.askMove ? 'Will it move?' : 'Will it stay still?', choices: yesNo(rng), answer, aboutWords: [`on1 yesno still ${r.t}`],
+      explain: `${answer}. ${on1Cap(rule)}.`, visual: { kind: 'move', show: r.act === 'none' ? `thing.${r.t}` : `${r.act === 'push' ? 'hand' : 'grip'}.${r.t}.${pick(rng, ON1_SIDES)}` }, explainVisual: null,
+      whyNot: { [wrong]: { name: wrong, why: `would mean the ${T} ${r.yes ? 'will not' : 'will'} ${r.askMove ? 'move' : 'stay still'}, but ${moves ? rule : 'nobody pushes or pulls it'}.` } }, alsoRight: [] }; }
+  const is = r.act === 'push' ? `the hand moves the ${T} away` : `the hand brings the ${T} toward it`;
+  return { type: 'choice', story: null, prompt: `Is this a ${r.ask}?`, choices: yesNo(rng), answer, aboutWords: [`on1 yesno this ${r.t}`],
+    explain: `${answer}. ${on1Cap(is)}, so it is a ${r.act}.`, visual: { kind: 'move', show: `${r.act}.${r.t}.${pick(rng, ON1_SIDES)}` }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why: `would mean it is ${r.yes ? 'not ' : ''}a ${r.ask}, but ${is}.` } }, alsoRight: [] }; }
+// Listen. Dalia pushes the wagon (pulls it by its handle), or nobody pushes or pulls it. Which picture shows it? Three tiles: the thing
+// pushed, the thing pulled and the thing still, a third of the time each the answer. Keyed by the thing.
+function on1Told(rng) { const t = pick(rng, ON1_PULLED); const T = on1Name(t); const act = pick(rng, ['push', 'pull', 'none']);
+  const tiles = { push: `move:push.${t}.${pick(rng, ON1_SIDES)}`, pull: `move:pull.${t}.${pick(rng, ON1_SIDES)}`, none: `move:thing.${t}` }; const answer = tiles[act];
+  const say = act === 'push' ? `Listen. Dalia pushes the ${T}.` : act === 'pull' ? `Listen. Dalia pulls the ${T} ${ON1_HOW[t]}.` : `Listen. Nobody pushes or pulls the ${T}.`;
+  const named = { push: 'The push', pull: 'The pull', none: `The ${T} standing still` }; const why = { push: `moves the ${T} away from the hand, and that is a push.`, pull: `brings the ${T} toward the hand, and that is a pull.`, none: 'stays still, since nobody pushes or pulls it.' };
+  return { type: 'choice', story: say, prompt: `Which picture shows the ${T} now?`, choices: shuffle(rng, Object.values(tiles)), answer, aboutWords: [`on1 told ${t}`],
+    explain: act === 'none' ? `The ${T} standing still. Nobody pushes or pulls it, so it stays still.` : act === 'push' ? `The push. The hand moves the ${T} away.` : `The pull. The hand brings the ${T} toward it.`, visual: null, explainVisual: null,
+    whyNot: Object.fromEntries(Object.keys(tiles).filter((k) => k !== act).map((k) => [tiles[k], { name: named[k], why: why[k] }])), alsoRight: [] }; }
+// Pre-K 4 (Start, stop and turn): the boy is Hiro, and his mom rolls the ball to him.
+// The ball (or the box) is still. Hiro pushes it, kicks the ball, pulls the box by its rope, or nobody pushes or pulls it. Which picture
+// shows it now? Three tiles: the thing going to the left, to the right, and still. Each thing a push, a kick or a pull, or nobody, a third
+// of the time each (the ball is kicked where the box is pulled, since a ball has no rope), so each thing's still tile is the answer a
+// third of the time and each going tile a third, the hand or the foot on a side picked by itself. Keyed by the thing and the act.
+const ON1_START_ROWS = [{ t: 'ball', act: 'push', w: 1 }, { t: 'ball', act: 'kick', w: 1 }, { t: 'ball', act: 'none', w: 1 }, { t: 'box', act: 'push', w: 1 }, { t: 'box', act: 'pull', w: 1 }, { t: 'box', act: 'none', w: 1 }];
+const ON1_DOES = { push: 'pushes', pull: 'pulls', kick: 'kicks' };
+function on1Start(rng) { const r = on1Weighed(rng, ON1_START_ROWS); const side = pick(rng, ON1_SIDES); const T = on1Name(r.t); const goes = r.act === 'none' ? null : on1Way(r.act, side);
+  const tiles = { left: `move:go.${r.t}.left`, right: `move:go.${r.t}.right`, still: `move:thing.${r.t}` }; const answer = goes ? tiles[goes] : tiles.still;
+  const story = r.act === 'none' ? `The ${T} is still, and nobody pushes or pulls it.` : `The ${T} is still. Hiro ${{ push: 'pushes it', kick: 'kicks it', pull: 'pulls it by its rope' }[r.act]}.`;
+  const pic = r.act === 'none' ? `thing.${r.t}` : `${{ push: 'hand', kick: 'foot', pull: 'grip' }[r.act]}.${r.t}.${side}`;
+  const goesAway = r.act !== 'pull'; const tool = r.act === 'kick' ? 'foot' : 'hand';
+  const name = (k) => (k === 'still' ? `The ${T} standing still` : r.act === 'none' ? `The ${T} going to the ${k}` : `The ${T} moving ${(k === goes) === goesAway ? 'away from' : 'toward'} his ${tool}`);
+  const why = (k) => (r.act === 'none' ? (k === 'still' ? '' : 'needs a push or a pull to start.') : k === 'still' ? `would need nobody to push or pull it, and Hiro ${ON1_DOES[r.act]} it.` : `is the way a ${goesAway ? 'pull' : 'push'} goes, and Hiro ${ON1_DOES[r.act]} it.`);
+  const rule = { none: 'A thing that nobody pushes or pulls stays still.', push: 'A push makes it start to move, away from his hand.', kick: 'A kick makes it start to move, away from his foot.', pull: 'A pull makes it start to move, toward his hand.' }[r.act];
+  return { type: 'choice', story, prompt: `Which picture shows the ${T} now?`, choices: shuffle(rng, Object.values(tiles)), answer, aboutWords: [`on1 start ${r.t} ${r.act}`],
+    explain: `${goes ? name(goes) : name('still')}. ${rule}`, visual: { kind: 'move', show: pic }, explainVisual: null,
+    whyNot: Object.fromEntries(Object.entries(tiles).filter(([, c]) => c !== answer).map(([k, c]) => [c, { name: name(k), why: why(k) }])), alsoRight: [] }; }
+// The ball rolls toward Hiro. He catches it with his hands, kicks it, or steps out of its way. Which picture shows the ball now? Three
+// tiles: the ball still, rolling on the same way and rolling back the other way, a third of the time each the answer; the way it rolls
+// picked by itself. Keyed by who meets it.
+const ON1_MEET = { hands: 'He catches it with his hands.', foot: 'He kicks it.', none: 'He steps out of its way.' };
+function on1Change(rng) { const dir = pick(rng, ON1_SIDES); const who = pick(rng, ['hands', 'foot', 'none']); const after = on1After(who, dir);
+  const tiles = { same: `move:go.ball.${dir}`, back: `move:go.ball.${on1Other(dir)}`, still: 'move:thing.ball' }; const k = after === null ? 'still' : after === dir ? 'same' : 'back'; const answer = tiles[k];
+  const name = { same: 'The ball rolling on the same way', back: 'The ball rolling back the other way', still: 'The ball standing still' };
+  const did = { hands: 'his hands stop it', foot: 'his kick sends it back the other way', none: 'nothing stops it or turns it, so it rolls on' };
+  // A reason says what Hiro does in a few words, since a reason is read in one breath (eighteen words at most, the rules test's limit).
+  const does = { hands: 'his hands stop it', foot: 'he kicks it', none: 'he steps out of its way' };
+  const why = { same: who === 'none' ? '' : `would need nothing in its way, but ${does[who]}.`, back: `would need a kick, but ${does[who]}.`, still: `would need hands to stop it, but ${does[who]}.` };
+  return { type: 'choice', story: `The ball rolls toward Hiro. ${ON1_MEET[who]}`, prompt: 'Which picture shows the ball now?', choices: shuffle(rng, Object.values(tiles)), answer, aboutWords: [`on1 change ${who}`],
+    explain: `${name[k]}. ${on1Cap(did[who])}.`, visual: { kind: 'move', show: `meet.ball.${dir}.${who}` }, explainVisual: null,
+    whyNot: Object.fromEntries(Object.entries(tiles).filter(([x]) => x !== k).map(([x, c]) => [c, { name: name[x], why: why[x] }])), alsoRight: [] }; }
+// The ball rolls into the blue ball, the toy car rolls into the ball, or the ball rolls into the wall. Which picture shows the blue ball (the
+// ball) now? Two tiles of the one that moves after: rolling the same way as the bump and rolling back; a third of the time each row, the
+// way picked by itself, so each tile is the answer half the time. (A third tile, the thing still, was never the answer, and with it a
+// child who always tapped one side's tile was right more than half the time; this test's first run caught it.) Keyed by the row.
+const ON1_BUMP_ROWS = [{ by: 'ball', hit: 'blue' }, { by: 'car', hit: 'ball' }, { by: 'ball', hit: 'wall' }];
+function on1Bump(rng) { const r = pick(rng, ON1_BUMP_ROWS); const dir = pick(rng, ON1_SIDES); const after = on1After(r.hit, dir); const m = r.hit === 'wall' ? 'ball' : r.hit; const M = on1Name(m);
+  const tiles = { same: `move:go.${m}.${dir}`, back: `move:go.${m}.${on1Other(dir)}` }; const k = after === dir ? 'same' : 'back'; const answer = tiles[k];
+  const name = { same: `The ${M} rolling the same way`, back: `The ${M} rolling back the other way` };
+  const rule = r.hit === 'wall' ? 'The ball bumps the wall and bounces back the other way.' : `The ${on1Name(r.by)} bumps the ${M}, so the ${M} starts to roll the same way.`;
+  const why = r.hit === 'wall' ? { same: 'would need no wall in its way.' } : { back: 'would need a bump the other way.' };
+  return { type: 'choice', story: `The ${on1Name(r.by)} rolls into the ${on1Name(r.hit)}.`, prompt: `Which picture shows the ${M} now?`, choices: shuffle(rng, Object.values(tiles)), answer, aboutWords: [`on1 bump ${r.by} ${r.hit}`],
+    explain: `${name[k]}. ${rule}`, visual: { kind: 'move', show: `bump.${r.by}.${r.hit}.${dir}` }, explainVisual: null,
+    whyNot: Object.fromEntries(Object.entries(tiles).filter(([x]) => x !== k).map(([x, c]) => [c, { name: name[x], why: why[x] }])), alsoRight: [] }; }
+// Hiro gives the ball (the box) a hard push, or a gentle push. Which picture shows where it stops? Two tiles: the thing stopped far from
+// his hand and close to it, the hand on a side picked by itself; hard and gentle half the time each. Keyed by the thing.
+function on1Far(rng) { const t = pick(rng, ['ball', 'box']); const T = on1Name(t); const side = pick(rng, ON1_SIDES); const hard = rng() < 0.5;
+  const far = `move:rest.${t}.${side}.far`; const near = `move:rest.${t}.${side}.near`; const answer = hard ? far : near; const other = hard ? near : far;
+  return { type: 'choice', story: `Hiro gives the ${T} a ${hard ? 'hard' : 'gentle'} push.`, prompt: 'Which picture shows where it stops?', choices: shuffle(rng, [far, near]), answer, aboutWords: [`on1 far ${t}`],
+    explain: hard ? `The ${T} far from his hand. A hard push sends a thing far.` : `The ${T} close to his hand. A gentle push sends a thing only a little way.`, visual: { kind: 'move', show: `hand.${t}.${side}` }, explainVisual: null,
+    whyNot: { [other]: hard ? { name: `The ${T} close to his hand`, why: 'would need a gentle push, and Hiro gives it a hard push.' } : { name: `The ${T} far from his hand`, why: 'would need a hard push, and Hiro gives it a gentle push.' } }, alsoRight: [] }; }
+// Yes or no, four kinds, a quarter of the time each, every story asked both ways so every word is Yes as often as No. Start: nobody
+// pushes or pulls the still ball (box), or Hiro pushes it; will it start to move, or stay still? Stop: Hiro catches or kicks the rolling
+// ball; does it stop, or does it change direction? Bump: the ball rolls into the blue ball, or nothing bumps the still blue ball (does
+// the blue ball start to roll, or stay still?); the ball rolls into the wall, or rolls with nothing in its way (does it bounce back, or
+// keep rolling the same way?), each story half the time, so no word of a question tells its answer (this test's first run found
+// bounce, back and roll told it every time when every bump story had a bump). Far: a hard or a gentle push; will it go far, or stop
+// close by? Keyed by kind and row.
+const ON1_YN4 = [
+  ...[['ball', 'none'], ['box', 'none'], ['ball', 'push'], ['box', 'push']].flatMap(([t, act]) => [true, false].map((ask) => ({ kind: 'start', t, act, ask, yes: (act === 'push') === ask }))),
+  ...['hands', 'foot'].flatMap((who) => [true, false].map((ask) => ({ kind: 'stop', who, ask, yes: (who === 'hands') === ask }))),
+  ...['blue', 'still', 'wall', 'open'].flatMap((hit) => [true, false].map((ask) => ({ kind: 'bump', hit, ask, yes: hit === 'blue' || hit === 'wall' ? ask : !ask }))),
+  ...[true, false].flatMap((hard) => [true, false].map((ask) => ({ kind: 'far', hard, ask, yes: hard === ask })))];
+function on1YesNo4(rng) { const kind = pick(rng, ['start', 'stop', 'bump', 'far']); const r = pick(rng, ON1_YN4.filter((x) => x.kind === kind)); const answer = r.yes ? 'Yes' : 'No'; const wrong = r.yes ? 'No' : 'Yes'; const choices = yesNo(rng); const side = pick(rng, ON1_SIDES);
+  // A reason says first what the tapped word would mean, in the question's own words (a No to "Does it stop?" is the ball does not
+  // stop), then what is so in a few words (but); the explanation says the whole rule, since a reason is read in one breath (eighteen
+  // words at most, the rules test's limit).
+  const q = (story, prompt, rule, would, show, key, but) => ({ type: 'choice', story, prompt, choices, answer, aboutWords: [`on1 yesno ${key}`], explain: `${answer}. ${on1Cap(rule)}.`, visual: { kind: 'move', show }, explainVisual: null, whyNot: { [wrong]: { name: wrong, why: `would mean ${would}, but ${but}.` } }, alsoRight: [] });
+  if (kind === 'start') { const T = on1Name(r.t); const rule = r.act === 'push' ? `a push makes the ${T} start to move` : `nobody pushes or pulls the ${T}, so it stays still`;
+    return q(r.act === 'push' ? `The ${T} is still. Hiro pushes it.` : `The ${T} is still, and nobody pushes or pulls it.`, r.ask ? 'Will it start to move?' : 'Will it stay still?', rule, `the ${T} will ${r.yes ? 'not ' : ''}${r.ask ? 'start to move' : 'stay still'}`, r.act === 'push' ? `hand.${r.t}.${side}` : `thing.${r.t}`, `start ${r.t}`,
+      r.act === 'push' ? 'Hiro pushes it' : 'nobody pushes or pulls it'); }
+  if (kind === 'stop') { const rule = r.who === 'hands' ? 'his hands stop the rolling ball' : 'his kick sends the ball back the other way';
+    return q(`The ball rolls toward Hiro. ${ON1_MEET[r.who]}`, r.ask ? 'Does it stop?' : 'Does it change direction?', rule, r.ask ? (r.yes ? 'the ball does not stop' : 'the ball stops') : r.yes ? 'the ball does not change direction' : 'the ball changes direction', `meet.ball.${side}.${r.who}`, `stop ${r.who}`,
+      r.who === 'hands' ? 'his hands stop it' : 'he kicks it'); }
+  if (kind === 'bump') { const wall = r.hit === 'wall' || r.hit === 'open'; const B = { blue: ['The ball rolls into the blue ball.', 'the ball bumps the blue ball, so the blue ball starts to roll', `bump.ball.blue.${side}`, 'the ball bumps it'],
+      still: ['The blue ball is still, and nothing bumps it.', 'nothing bumps the blue ball, so it stays still', 'thing.blue', 'nothing bumps it'],
+      wall: ['The ball rolls into the wall.', 'the ball bumps the wall and bounces back the other way', `bump.ball.wall.${side}`, 'the wall is in its way'],
+      open: ['The ball rolls, and nothing is in its way.', 'nothing is in its way, so it keeps rolling the same way', `meet.ball.${side}.none`, 'nothing is in its way'] }[r.hit];
+    const says = wall ? (r.ask ? ['bounces back', 'bounce back'] : ['keeps rolling the same way', 'keep rolling the same way']) : r.ask ? ['starts to roll', 'start to roll'] : ['stays still', 'stay still'];
+    const what = wall ? 'the ball' : 'the blue ball';
+    return q(B[0], wall ? (r.ask ? 'Does it bounce back?' : 'Does it keep rolling the same way?') : (r.ask ? 'Does the blue ball start to roll?' : 'Does the blue ball stay still?'), B[1], r.yes ? `${what} does not ${says[1]}` : `${what} ${says[0]}`, B[2], `bump ${r.hit}`, B[3]); }
+  const rule = r.hard ? 'a hard push sends the ball far' : 'a gentle push sends the ball only a little way';
+  return q(`Hiro gives the ball a ${r.hard ? 'hard' : 'gentle'} push.`, r.ask ? 'Will it go far?' : 'Will it stop close by?', rule, `the ball will ${r.yes ? 'not ' : ''}${r.ask ? 'go far' : 'stop close by'}`, `hand.ball.${side}`, 'far', `the push is ${r.hard ? 'hard' : 'gentle'}`); }
+Object.assign(GENERATORS, {
+  'p3-push-which': (rng) => on1Which(rng), 'p3-push-way': (rng) => on1Way3(rng), 'p3-push-name': (rng) => on1Name3(rng), 'p3-push-yesno': (rng) => on1YesNo3(rng), 'p3-push-told': (rng) => on1Told(rng),
+  'p4-move-start': (rng) => on1Start(rng), 'p4-move-change': (rng) => on1Change(rng), 'p4-move-bump': (rng) => on1Bump(rng), 'p4-move-far': (rng) => on1Far(rng), 'p4-move-yesno': (rng) => on1YesNo4(rng),
+});
 // ---- Grade 6 world cultures, grade 7 Texas history and grade 9 world geography generators.
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
 const CONTINENTS7 = ['Africa', 'Antarctica', 'Asia', 'Australia', 'Europe', 'North America', 'South America'];
@@ -50142,6 +50562,9 @@ export function describeChoice(choice, q = null) {
   // The sun, the moon, a cloud, the stars, or a day or night sky (pass OM, engineer E6: Look up at the sky and Sun, moon, clouds and stars),
   // said as its lines say it (om6Said): the sun, the round moon, the moon, a thin curve, the night sky, dark, with the stars.
   const skySaid = om6Said(raw); if (skySaid) return skySaid;
+  // A picture of a thing pushed, pulled, kicked, rolling or still (pass ON, engineer E1: Push and pull and Start, stop and turn), said as its
+  // lines say it (on1Said): the box, still; the ball going to the left; a push, the hand moving the box away; the ball, stopped far from the hand.
+  const moveSaid = on1Said(raw); if (moveSaid) return moveSaid;
   const m = /^dots:(\d+)$/.exec(raw);
   if (m) return `the group with ${m[1]}`;
   // A group of two parts (pass OE, engineer E4), named by both parts' counts and colors, as its picture draws them.

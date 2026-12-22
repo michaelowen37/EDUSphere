@@ -9816,6 +9816,81 @@ STORIES['start-stop-turn'] = {
     '[slowly, warmly] A hard push sends a thing far, and a gentle push sends it only a little way.',
   ],
 };
+// Pass ON (writer W). Fly, kite! (what-is-the-weather): a boy takes the yellow kite he has to the park with his dad on a sunny day
+// with no wind, and the kite only hangs. His dad says the lesson's fact (a general fact is a grown-up's): a kite needs wind to fly.
+// Gray clouds cover the sky, rain falls, and they walk home under the big umbrella. At the window the boy says the day over, sunny,
+// then cloudy, now rainy, and sees for himself that the weather keeps changing, so he keeps watching; the rain stops, the leaves on
+// the tree shake, and he is the one who reads them: he cannot see the wind, but he can see it blow the leaves, so it is windy now.
+// They go back, and the kite flies. Every weather has the look its lesson gives it and the thing its lesson gives it (the umbrella
+// in the rain, the kite in the wind), in the lesson's own order of a day (sunny, cloudy, rainy, then windy once the rain stops).
+// It is not Tell me about your kite (a red kite on the playground and a question that goes unanswered) nor Why the umbrella? (a
+// story's clues read). Safety: his dad is beside him in every scene, the rain has no thunder or lightning, they walk on the park
+// path, the kite flies over open grass far from trees, wires and roads with his dad holding the string too, and the sun is out of
+// every picture. No line says whose yard or coat, and Emil is a one-off of this story.
+STORIES['what-is-the-weather'] = {
+  about: 'a yellow kite that only hangs on a sunny day, a walk home under the big umbrella, and the leaves that begin to shake outside the window',
+  more: [{ serial: 'S4508', after: 1, alt: 'The boy holding the yellow kite up high in both hands, the kite hanging still with its tail straight down, his dad kneeling beside him and pointing at the still leaves of a tree' }, { serial: 'S4509', after: 2, alt: 'The dad holding the big umbrella over himself and the boy as they walk along the park path, rain falling from gray clouds, the boy hugging his yellow kite' }, { serial: 'S4510', after: 4, alt: 'The boy kneeling at a window with the yellow kite on his lap, pointing out at a tree whose leaves blow to one side, the rain stopped, his dad standing behind him' }, { serial: 'S4511', after: 6, alt: 'The yellow kite flying high above the grass of the park, its long tail streaming out in the wind, the boy and his dad holding the string together' }],
+  title: 'Fly, kite!', art: 'S4507', cast: [],
+  alt: 'A small boy hugging a yellow kite with a long tail as he walks into a sunny park, his dad walking beside him',
+  words: [
+    'Emil had a yellow kite with a long tail, and Papa took him to the park to fly it. The sun was shining in a blue sky.',
+    'Fly, kite! said Emil, and he held it up high. But the kite only hung there. A kite needs wind to fly, said Papa, and today not one leaf is moving.',
+    'Then gray clouds came and covered the sky. Plip, plop! Rain began to fall, so Papa opened the big umbrella, and they walked home under it.',
+    'Emil sat at the window with his kite on his lap. First it was sunny, he said. Then it was cloudy, and now it is rainy. The weather keeps changing!',
+    'So he kept watching. Soon the rain stopped, and the leaves on the tree began to shake and flap.',
+    'I cannot see the wind, said Emil, but I can see it blow the leaves. It is windy now, Papa, and the weather changed again!',
+    'Back to the park they went. Emil held the kite up, and whoosh! The wind lifted it high above the grass, and Papa helped him hold the string.',
+    'The weather can change in one day.',
+  ],
+  audio: [
+    '[warmly] Emil had a yellow kite with a long tail, and Papa took him to the park to fly it. [calmly] The sun was shining in a blue sky.',
+    '[in a bright, eager voice, cheerful] Fly, kite! said Emil, [calmly] and he held it up high. [disappointed] But the kite only hung there. [in a deep, easy voice, kindly] A kite needs wind to fly, said Papa, and today not one leaf is moving.',
+    '[slowly] Then gray clouds came and covered the sky. [playful] Plip, plop! [calmly] Rain began to fall, so Papa opened the big umbrella, and they walked home under it.',
+    '[calmly] Emil sat at the window with his kite on his lap. [in a bright, eager voice, thoughtful] First it was sunny, he said. Then it was cloudy, and now it is rainy. The weather keeps changing!',
+    '[pause] [thoughtful] So he kept watching. [slowly] Soon the rain stopped, and the leaves on the tree began to shake and flap.',
+    '[in a bright, eager voice, delighted] I cannot see the wind, said Emil, but I can see it blow the leaves. It is windy now, Papa, and the weather changed again!',
+    '[cheerful] Back to the park they went. [surprised] Emil held the kite up, and whoosh! [warmly] The wind lifted it high above the grass, and Papa helped him hold the string.',
+    '[slowly, warmly] The weather can change in one day.',
+  ],
+};
+// Pass ON (writer W). Come back, leaves! (day-night-seasons): a girl's favorite tree in the park is losing its orange and red leaves
+// in fall. She tries to put one back on a branch, and it flutters down, and she asks her grandpa if her tree is broken. He says the
+// lesson's facts for where they live (a general fact is a grown-up's, and Here keeps it to their place, since seasons are not the
+// same everywhere): it is fall, winter comes next, and the tree will be bare, which leaves her holding her red leaf tight. The sun
+// goes down and comes up again, and under the tree the next morning she makes the turn herself: day and night take turns, and the
+// day comes back again and again, so do the leaves come back too? They do, the seasons take turns too, and she waits through a bare
+// winter to the new leaves of spring and names it a pattern, the lesson's own word and First Steps' Patterns' before it. It is
+// neither the paper tree whose leaves slide in glue (The slippery leaf) nor the bucket of leaves that carries a number (A bucket of
+// leaves). Safety: her grandpa is beside her in every scene, she reaches a low branch on her tiptoes and never climbs, no picture
+// shows a road, the sun is out of every picture, and no line says snow or whose coat. Mirabel is a one-off of this story.
+STORIES['day-night-seasons'] = {
+  about: 'a favorite tree whose orange and red leaves will not go back on, a sun that comes up again in the morning, and tiny new leaves',
+  more: [{ serial: 'S4513', after: 1, alt: 'The girl on her tiptoes holding a red leaf up to a low branch of the big tree, her grandpa watching beside her' }, { serial: 'S4514', after: 4, alt: 'The girl standing under the big tree in the bright morning, pointing up at the blue sky with her red leaf in her other hand, her grandpa beside her' }, { serial: 'S4515', after: 6, alt: 'The big tree standing bare in winter, with no leaves on its branches, the girl and her grandpa standing under it in the cold' }, { serial: 'S4516', after: 7, alt: 'Tiny new green leaves on every branch of the big tree in spring, the girl pointing up at them with a big smile, her grandpa smiling beside her' }],
+  title: 'Come back, leaves!', art: 'S4512', cast: [],
+  alt: 'A small girl looking up at a big tree in a park on a fall day, orange and red leaves falling around her, her grandpa standing beside her',
+  words: [
+    'The big tree in the park was Mirabel\'s favorite. One cool fall day, its leaves had turned orange and red, and they were falling.',
+    'Come back, leaves! said Mirabel. She held one up to a low branch, but it fluttered down again. Is my tree broken, Grandpa? she asked.',
+    'It is fall, said Grandpa. Here, winter comes next, and the tree will be bare. Mirabel held her red leaf tight all the way home.',
+    'The sun went down, and the night came. In the morning the sun came up again, the way it did every day, and they walked back to the park.',
+    'Mirabel stopped under the tree. Day and night take turns, she said, and the day comes back again and again. Grandpa, do the leaves come back too?',
+    'They do, said Grandpa. Here, the seasons take turns too. Spring, summer, fall and winter come, and then spring comes again.',
+    'So Mirabel waited. Winter came with cold days, and the tree stood bare.',
+    'Then one spring day, tiny new leaves sat on every branch. Spring came back! said Mirabel. It is a pattern!',
+    'A pattern is something that comes again and again, in the same order.',
+  ],
+  audio: [
+    '[warmly] The big tree in the park was Mirabel\'s favorite. [calmly] One cool fall day, its leaves had turned orange and red, and they were falling.',
+    '[in a soft, wondering voice, calling out] Come back, leaves! said Mirabel. [calmly] She held one up to a low branch, but it fluttered down again. [in a soft, wondering voice, worried] Is my tree broken, Grandpa? she asked.',
+    '[in a slow, gentle voice, kindly] It is fall, said Grandpa. Here, winter comes next, and the tree will be bare. [calmly] Mirabel held her red leaf tight all the way home.',
+    '[slowly] The sun went down, and the night came. [warmly] In the morning the sun came up again, the way it did every day, and they walked back to the park.',
+    '[pause] [calmly] Mirabel stopped under the tree. [in a soft, wondering voice, thoughtful] Day and night take turns, she said, and the day comes back again and again. [in a soft, wondering voice, hopeful] Grandpa, do the leaves come back too?',
+    '[in a slow, gentle voice, warmly] They do, said Grandpa. Here, the seasons take turns too. Spring, summer, fall and winter come, and then spring comes again.',
+    '[calmly] So Mirabel waited. [slowly] Winter came with cold days, and the tree stood bare.',
+    '[warmly] Then one spring day, tiny new leaves sat on every branch. [in a soft, wondering voice, delighted] Spring came back! said Mirabel. It is a pattern!',
+    '[slowly, warmly] A pattern is something that comes again and again, in the same order.',
+  ],
+};
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

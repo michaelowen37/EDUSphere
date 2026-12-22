@@ -2,7 +2,7 @@
 
 Generated 2026-12-22 by tools/review-ledger.mjs. What Mikey wants from the review is in docs/FABLE-REVIEW.md; this file is the work list, in order. To mark an item reviewed, add its key to "reviewed" in docs/review-status.json with the pass that did it (keys look like module:saving-investing-and-risk, course-story:econ-9, game:dots-kite, wonder:w-grown-the-rumor), then run the tool again.
 
-Reviewed to the full standard so far: 285 of 1683 items; first pass only (accuracy, punctuation, audio tags): 0 (803 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 476 Wonder questions). Colons today: 2159 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
+Reviewed to the full standard so far: 285 of 1684 items; first pass only (accuracy, punctuation, audio tags): 0 (803 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 477 Wonder questions). Colons today: 2159 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
 
 ## 1. Every module, in review order (pre-K first, then up through college)
 
@@ -1683,6 +1683,7 @@ Reviewed to the full standard so far: 285 of 1683 items; first pass only (accura
 |  | `w-early-which-shadow-is-real` | In the morning, your shadow is long. In the middle of the day, it is short. Which one is your real shadow? |
 |  | `w-early-whose-moonlight` | The moon shines with light from the sun. Is moonlight the moon's light or the sun's light? |
 |  | `w-early-push-without-touching` | You push a ball with your hand, and it rolls away. Can you push a thing without touching it? |
+|  | `w-early-what-stopped-the-ball` | You roll a ball across the grass. Nobody stops it, but it slows down and stops. What stopped the ball? |
 |  | `w-growing-left-it-at-home` | You finished your homework and then left it at home. What would help next time? |
 |  | `w-growing-blamed-the-wrong-friend` | You blamed a friend for something, and then found out they did not do it. What now? |
 |  | `w-growing-one-small-lie` | You told a small lie to stay out of trouble, and now you have to keep remembering it. Was it worth it? |

@@ -60491,6 +60491,32 @@ export const WONDER = [
     ],
     closing: 'With a grown-up, lay a paper cup on its side and blow. Which way does it go?',
   },
+  // Pass ON (writer W), beside Start, stop and turn (start-stop-turn), whose line says a rolling ball that nothing stops keeps on
+  // rolling: so what stops a ball that nobody stops? Each voice was tried before it stood: a ball rolls farther on a smooth floor
+  // than on a thick rug; a ball rolled through long wet grass leaves a stripe of bent blades; a ball rolled ten times with the same
+  // push stops in about the same place each time, so it does not tire. No voice says left or right, and each names its grown-up.
+  {
+    id: 'w-early-what-stopped-the-ball',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'You roll a ball across the grass. Nobody stops it, but it slows down and stops. What stopped the ball?',
+    options: ['The grass', 'The ball got tired', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'On our thick rug, my ball stopped short. On the smooth floor, it rolled past Dad! Technically, the bumpy rug slowed it.' },
+      { voice: 'An artist says', says: 'My ball left a stripe of bent grass behind it, and Mom saw it too. I think every blade pushed back a bit.' },
+      { voice: 'A grandparent of faith says', says: 'My ball ran down the garden path. Grandmother and I found it by the gate! I believe things stop so we can catch up.' },
+      { voice: 'A skeptic says', says: 'I said my ball got tired. Dad counted ten rolls. The last went as far as the first! I think tired was my word.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad and I rolled a ball back and forth in our front room, where there was a thick rug. I sat at one end of the rug, and he sat at the other. I began to notice that my ball never got very far. It set off quickly, and then it slowed down, and it stopped before it reached him. I asked him what was stopping it. He said that we could find out, and he asked me where else we could roll it. So we went into the kitchen, where the floor was smooth. I gave the ball the same kind of push, as near as I could. It rolled the whole way across the kitchen and bumped the cupboard door! We went back to the rug, and it stopped short again. We tried it five times in each room, and the smooth floor won every time. Then I put my hand on the rug, and I felt how bumpy it was. Technically, the rug rubbed against the ball the whole way, and each little rub took away some of its roll. The smooth floor rubbed too, only much less. I had thought that nothing was touching my ball after it left my hand. The floor was touching it the whole time.' },
+      { voice: 'An artist', says: 'There was a field of long grass behind our house, and my mom and I took my ball out there in the evening, when the grass was wet. I rolled the ball as hard as I could, and it did not go far. But when it stopped, I saw that it had drawn a line! There was a dark stripe through the grass, from my feet to the ball, where every blade was bent over and the wet had been wiped off. I walked along the stripe, and I looked closely. Each blade of grass had been standing up in my ball\'s way. The ball had to push each one down to get by, and there were more blades than I could count. I think that is where the roll went. My ball gave a little of it to every blade it bent, until it had none left. My mom rolled the ball next, over my stripe, and the two stripes met in the middle. We made stripes until the whole field looked like a drawing, and my shoes were soaked. A ball in wet grass leaves a mark wherever it goes. I think the mark and the stopping are one thing, seen two ways.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother gave me a blue ball when I was small, and I took it everywhere. One day we were walking down the garden path together, and the ball slipped out of my arms. The path ran downhill a little, and my ball rolled away ahead of us, faster than I could run. I began to cry, since I was sure that it would roll on and on, out of the garden and out of the world, and that I would never see it again. My grandmother did not hurry. She took my hand, and we walked. The ball rolled slower in the long grass at the bottom, and it came to a stop against the gate, and there it sat, as if it were waiting for us. I picked it up, and I held it tight. My grandmother said that the world was made that way. Things that run off do not run forever, she told me. They slow down, and that gives us time to come and find them. I believe that this is a kindness, and that it was meant. That night I asked her if she would always come and find me, and she said that she would.' },
+      { voice: 'A skeptic', says: 'For a while, I was sure that my ball stopped because it got tired. That is what happened to me! When I ran across the yard and back, I slowed down, and then I had to sit. So I thought that a ball must be the same. My dad asked me how we could check, and I thought about it. If a ball could get tired, then it should get more tired every time it rolled, the way I did. Its tenth roll should be much shorter than its first. So we tried it in the hall. I rolled the ball, and my dad put a sock on the floor where it stopped. I rolled it nine more times, with as close to the same push as I could make, and my dad counted the rolls. The ball stopped near the sock every time. Some rolls were a little short, and some were a little long, and the last one went past the sock. The ball was not getting tired at all. I was the one getting tired, from all that rolling! So tired was my word, and I had put it on the ball. I still did not know what stopped it. But I had one answer that I could put away, and I think that counts.' },
+    ],
+    closing: 'With a grown-up, roll a ball on a rug and then on a smooth floor. Where does it go farther?',
+  },
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

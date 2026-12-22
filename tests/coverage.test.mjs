@@ -357,6 +357,44 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   const inForm = judge(tech6, { framework: 'TEKS', code: '126.17(c)(8)(A)', text: 'Identify the impact of a digital footprint.' });
   ok('the other plans\' row check fails a code naming another standard (Phys.5D as momentum had it), a Technology row under subsection (b) and a TEKS code filed under another framework, and passes a row in the form', Boolean(near[0] && near[0].off && near[1] && near[1].off && near[2] && near[2].relabeled) && inForm === null, JSON.stringify(near));
 }
+// A lesson's sources cite exactly its plan rows (pass ON's fix round; CLAUDE-PART-2: a citation is taught, not only quoted). In every
+// plan whose TEKS text is saved, the TEKS codes of the lesson's own grade or course that its sources line names are exactly the codes
+// of its TEKS rows in that plan, and a code of that grade's shape that the saved TEKS lack (7.9D.i, which has no parts) is named too.
+// A code of another grade may be named in passing ("Texas teaches the Sun and the Moon in grade 2, 2.9A"). Until pass ON's fix round
+// nothing held this: on the tree the accuracy read A1 read, it names 27 lessons, among them the kindergarten lines that wrote K.2.A.i
+// for the plans' K.2A.i, read-the-sentence (its row 1.2B.i not cited), series-and-parallel (Phys.5F, no row and the wrong standard),
+// point-of-view (5.8B), hot-and-cold (K.5B), text-structures-7 (7.9D.i) and grade 6 Technology's (b) codes.
+{
+  const read = (f) => readFileSync(new URL(`../docs/standards/${f}`, import.meta.url), 'utf8');
+  const saved = (f) => new Set(read(f).split('\n').filter((l) => l && !l.startsWith('#') && l.includes('\t')).map((l) => l.slice(0, l.indexOf('\t'))));
+  const FILE = { ELAR: saved('tea-teks-elar-k-8-2017.txt'), SCI: saved('tea-teks-science-k-8-2021.txt'), ENG: saved('tea-teks-elar-english-i-iv-2017.txt'), HSS: saved('tea-teks-science-high-school.txt'),
+    MATH: saved('tea-teks-math-grade-6-precalculus-2012.txt'), HEALTH: saved('tea-teks-health-grade-4-2020.txt'), MUSIC: saved('tea-teks-music-grade-4-2013.txt'), TECH: saved('tea-teks-technology-applications-grades-3-7-2022.txt') };
+  // Which saved file a plan quotes, and the start every code of its own grade or course has there.
+  const fileOf = (p) => { const g = p.grade; const s = p.subject; const k8 = /^(K|[1-8])$/.test(g); const hs = /^(9|10|11|12)$/.test(g);
+    if (k8 && /^(Reading|Writing)$/.test(s)) return ['ELAR', `${g}.`]; if (k8 && s === 'Science') return ['SCI', `${g}.`];
+    if (hs && /^(Reading|Writing)$/.test(s)) return ['ENG', `E${+g - 8}.`]; if (hs && s === 'Science') return ['HSS', { 9: 'Bio.', 10: 'Chem.', 11: 'Phys.', 12: 'ESS.' }[g]];
+    if (s === 'Math' && (g === '6' || g === '12')) return ['MATH', g === '6' ? '6.' : 'P.']; if (g === '4' && s === 'Health') return ['HEALTH', '4.']; if (g === '4' && s === 'Music') return ['MUSIC', '117.115('];
+    if (s === 'Technology' && /^(3|5|6|7)$/.test(g)) return ['TECH', { 3: '126.8(', 5: '126.10(', 6: '126.17(', 7: '126.18(' }[g]]; return null; };
+  const esc = (c) => c.replace(/[.()]/g, (x) => '\\' + x);
+  // The codes of its own grade a sources line names: every saved code with that start found as a whole code, and any other code of
+  // the lettered shape with that start (a code the TEKS lack).
+  const citedIn = (src, file, start) => { const known = [...FILE[file]].filter((c) => c.startsWith(start) && new RegExp(`(?<![\\w.])${esc(c)}(?![\\w(]|\\.\\w)`).test(src));
+    const shaped = /\($/.test(start) ? [] : [...src.matchAll(new RegExp(`(?<![\\w.])${esc(start)}\\d{1,2}[A-Z](?:\\.[ivx]+)?(?![\\w(]|\\.\\w)`, 'g'))].map((m) => m[0]).filter((c) => !FILE[file].has(c));
+    return { known: new Set(known), unknown: [...new Set(shaped)] }; };
+  const judge = (src, file, start, rows) => { const { known, unknown } = citedIn(src, file, start);
+    return [...[...rows].filter((c) => !known.has(c)).map((c) => `row ${c} not cited`), ...[...known].filter((c) => !rows.has(c)).map((c) => `cites ${c}, no row`), ...unknown.map((c) => `cites ${c}, no such code`)]; };
+  const lessons = new Map();
+  for (const p of CURRICULUM) { const fs = fileOf(p); if (!fs) continue; for (const r of p.standards) for (const id of r.moduleIds) { const k = `${p.grade} ${p.subject} ${id}`; if (!lessons.has(k)) lessons.set(k, { fs, id, rows: new Set() }); if (r.framework === 'TEKS') lessons.get(k).rows.add(r.code); } }
+  const off = []; for (const [k, { fs, id, rows }] of lessons) { const d = judge((L.MODULES.find((m) => m.id === id).sources || []).join(' '), fs[0], fs[1], rows); if (d.length) off.push(`${k}: ${d.join(', ')}`); }
+  ok(`every lesson in a plan whose TEKS text is saved cites exactly its TEKS rows' codes of its own grade, and no code the TEKS lack (pass ON's fix round; ${lessons.size} lessons)`, off.length === 0 && lessons.size >= 230, off.slice(0, 6).join(' | '));
+  if (off.length) console.log(off.join('\n'));
+  // Near misses, three lines as they stood on A1's tree, each caught, and the line as it reads now, passed.
+  const near = [judge('Aligned with TEKS 7.9D.i (analyze characteristics and structural elements of informational text, including organizational patterns) and CCSS RI.7.5.', 'ELAR', '7.', new Set()),
+    judge('Aligned with Texas TEKS Phys.5F (design, construct, and calculate) and NGSS HS-PS3-5.', 'HSS', 'Phys.', new Set(['Phys.6E'])),
+    judge('Aligned with Texas TEKS 1.4 (use appropriate fluency) and 1.6I (monitor comprehension), and Common Core RF.1.1.a.', 'ELAR', '1.', new Set(['1.2B.i', '1.4', '1.6I']))];
+  const now = judge((L.MODULES.find((m) => m.id === 'read-the-sentence').sources || []).join(' '), 'ELAR', '1.', new Set(['1.2B.i', '1.4', '1.6I']));
+  ok('the citation check catches a code the TEKS lack (7.9D.i), a code with no row (Phys.5F) and a row the line leaves out (1.2B.i), each as it stood, and passes read-the-sentence\'s line now', near.every((d) => d.length >= 1) && now.length === 0, JSON.stringify(near));
+}
 // The standards map's rows, keyed and named by logic's planRowName (pass MS: round three's screen read found grade 3's two Art plans,
 // and grade 6's and grade 9's health beside their electives, sharing one key and one name, so a tap opened both; round four's code
 // read moved the rule from the screen to logic, where this test reads it). Every framework's plan is read as one list, the most any

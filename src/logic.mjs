@@ -44471,7 +44471,8 @@ export const on1After = (what, dir) => (!on1Side(dir) ? null : what === 'hands' 
 export const ON1_REST = { far: 86, near: 40 };
 // Every scene but the row is one size, ON1_W wide, and shown from ON1_TOP down (nothing is drawn above it but a leg going up), so the
 // tiles of a question and the two pictures of a line are one shape and the things in them one size.
-export const ON1_W = 150; export const ON1_TOP = 26;
+export const ON1_W = 150;
+export const ON1_TOP = 26;
 // A token read: its kind and parts, or null for one the scenes do not draw.
 //   row.ball.box.wagon.car     the things side by side, still
 //   thing.box                  the box alone, still (nobody pushes or pulls it)

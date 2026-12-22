@@ -3491,8 +3491,8 @@ function OM6Sky({ show = '', size = 110, tile = false, paper = false }) {
 // rope, handle or string for a pull, a foot for a kick, two hands in a rolling ball's way for a catch, a brick wall, a dashed mark where a
 // pushed thing began, and a green arrow over a thing that moves, pointing the way it goes, with three short lines trailing behind it. The
 // hand is the feeling faces' yellow on a blue sleeve, as Show how many's hands are (OE3_HAND_YELLOW, OE3_SLEEVE), so no child's own skin
-// is the one drawn. Every outline is e (dark ink, or a light rim on a dark answer tile), and a scene has a frame in e, so its edge reads
-// on any tile.
+// is the one drawn. The room behind them is pale in both themes, so everything in it is outlined in dark
+// ink (a light rim there lost the wagon's handle on a dark tile), and only the scene's frame, e, turns light on a dark answer tile.
 const ON1UI_INK = OH1_INK; const ON1UI_RIM = OH1_RIM;
 const ON1UI_FILL = { room: '#F3EDE1', floor: '#E2CFA6', ball: '#E4473B', stripe: '#FFFFFF', blue: '#3D7DD8', box: '#C9975A', tape: '#E9C98E', wagon: '#D9473B', wheel: '#3B3B3B', hub: '#C9CED3',
   car: '#2F9E8F', glass: '#BFE3F7', rope: '#8B5A2B', arrow: '#2E8B57', trail: '#6B7280', brick: '#B5543C', mortar: '#E8D9C4', mark: '#8A7F6E', shoe: '#E4473B', sole: '#FFFFFF', pants: '#3E5C99' };
@@ -3553,7 +3553,7 @@ function ON1Move({ show = '', size = 230, tile = false, paper = false }) {
   return (
     <svg viewBox={`0 ${ON1_TOP} ${sc.w} ${sc.h - ON1_TOP}`} width={size} height={Math.round((size * (sc.h - ON1_TOP)) / sc.w)} role="img" aria-label={describeChoice(`move:${show}`)} data-move={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
       <rect x="0" y="0" width={sc.w} height={sc.h} fill={ON1UI_FILL.room} />
-      {on1uiPieces(sc, e, sw)}
+      {on1uiPieces(sc, ON1UI_INK, sw)}
       <rect x={fw / 2} y={ON1_TOP + fw / 2} width={sc.w - fw} height={sc.h - ON1_TOP - fw} rx="3" fill="none" stroke={e} strokeWidth={fw} />
     </svg>
   );

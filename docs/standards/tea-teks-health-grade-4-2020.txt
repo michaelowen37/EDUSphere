@@ -1,0 +1,85 @@
+# Source: Texas Essential Knowledge and Skills for Health Education, Grade 4 (19 TAC §115.16)
+# URL: https://www.law.cornell.edu/regulations/texas/19-Tex-Admin-Code-SS-115-16
+# Publisher: Texas Education Agency (the rules the State Board of Education adopts), as published in the Texas Administrative Code, Title 19, Part 2, and printed by Cornell Law School's Legal Information Institute
+# Edition: Adopted 2020 (its title); in classrooms from 2022-2023
+# Read: 2026-12-22
+# Notes: (1) How it was read: each section's page was downloaded whole by a script (curl through the session's proxy) from Cornell's Legal Information Institute, which prints the Texas Administrative Code as the Texas Secretary of State publishes it, and parsed by its own markup (each paragraph is a block with its designator, (b) or (c), (1), (A), (i)), never through a summarizing reader; no word was typed by hand. (2) A line is a code, a tab and the words as printed, its closing punctuation (";", "; and", ".") kept. A lettered student expectation with numbered parts is printed whole on its own line, its parts' designators kept as printed, and each part again on a line of its own, its code ending in the part's numeral (K.2A.i). A knowledge and skills statement is a heading line, "## ", its code and its words; where the statement is one expectation with no letters (ELAR K.4), its words after "The student is expected to" are also a code line under its number alone. (3) Checked a second way: every line was found again, in order, in the page's text read by a plain strip of its markup; and three sections (110.5, 110.24, 112.5) were downloaded again and matched the first download byte for byte. (4) No working copy of this section was kept, so the second reading is note (3)'s alone.
+# Section: 19 Tex. Admin. Code § 115.16 - Health Education, Grade 4, Adopted 2020 (Adopted by Texas Register, Volume 46, Number 17, April 23, 2021, TexReg 2773, eff. 8/1/2022)
+## § 115.16 - Health Education, Grade 4, Adopted 2020
+## 4.1 Physical health and hygiene--body systems. The student examines the structure, function, and relationships of body systems and their relevance to personal health. The student is expected to name, locate, and describe the primary function and major components of the body systems, including the nervous, immune, digestive, and integumentary systems.
+4.1	name, locate, and describe the primary function and major components of the body systems, including the nervous, immune, digestive, and integumentary systems.
+## 4.2 Physical health and hygiene--personal health and hygiene. The student understands health literacy, preventative health behaviors, and how to access and evaluate health care information to make informed decisions. The student is expected to:
+4.2A	explain the importance of health information and how it can be used;
+4.2B	describe how health care decision making is influenced by external factors such as cost and access;
+4.2C	explain strategies for maintaining personal hygiene and health habits;
+4.2D	distinguish between communicable and noncommunicable illnesses;
+4.2E	explain actions to take when illness occurs, including asthma, diabetes, and epilepsy; and
+4.2F	define vector-borne illnesses and describe how to reduce their risk.
+## 4.3 Mental health and wellness--social and emotional health. The student identifies and applies strategies to develop socio-emotional health, self-regulation, and healthy relationships. The student is expected to:
+4.3A	analyze how thoughts and emotions influence behaviors;
+4.3B	describe the importance of identifying and reframing thoughts and applying calming and self-management strategies when dealing with strong emotions, including anger;
+4.3C	discuss and explain how the brain develops during childhood and the role the brain plays in behavior;
+4.3D	identify positive and negative characteristics of social groups;
+4.3E	explain the importance of being a positive role model;
+4.3F	explain the importance of demonstrating consideration when communicating with individuals who use diverse methods to communicate such as different languages or adaptive methods;
+4.3G	identify verbal, physical, and situational cues that indicate how others may feel; and
+4.3H	explain the difference between assertive behavior and aggressive behavior.
+## 4.4 Mental health and wellness--developing a healthy self-concept. The student develops the capacity for self-assessment and evaluation, goal setting, and decision making in order to develop a healthy self-concept. The student is expected to:
+4.4A	discuss ways to help build self-esteem of self, friends, and others, including areas for one's personal growth and ways to gather constructive feedback;
+4.4B	explain the advantages of setting short- and long-term goals; and
+4.4C	explain the importance of time management with respect to a goal.
+## 4.5 Mental health and wellness--identifying and managing mental health and wellness concerns. The student develops and uses appropriate skills to identify and manage conditions related to mental health and wellness. The student is expected to:
+4.5A	describe methods for managing concerns related to long-term health conditions for self and others;
+4.5B	differentiate between positive and negative stress;
+4.5C	define sources of stress, including trauma, loss, and grief;
+4.5D	discuss ways to promote a healthy body image; and
+4.5E	identify ways to express and manage overwhelming emotions without harming oneself, others, or property such as calming strategies or talking to a parent or another trusted adult.
+## 4.6 Healthy eating and physical activity--food and beverage daily recommendations. The student identifies and explains healthy eating strategies for enhancing and maintaining personal health throughout the lifespan. The student is expected to:
+4.6A	explain why the body needs each of the six major nutrients contained in foods;
+4.6B	identify nutritional information on menus and food labels;
+4.6C	determine appropriate portion sizes when eating out, including at fast food restaurants;
+4.6D	identify the recommended guidelines for added sugar consumption and explain how excess sugar consumption can impact health, including causing dental cavities and obesity; and
+4.6E	identify healthy fast food choices such as ordering smaller serving sizes and substituting salads for fries and grilled foods for fried foods and their associated impacts on health.
+## 4.7 Healthy eating and physical activity--physical activity. The student identifies, analyzes, and applies strategies for enhancing and maintaining optimal personal physical fitness throughout the lifespan. The student is expected to identify the physical, mental, and social benefits of physical fitness.
+4.7	identify the physical, mental, and social benefits of physical fitness.
+## 4.8 Healthy eating and physical activity--nutrition and physical activity literacy. The student obtains, processes, and understands basic physical activity and nutrition information needed to make health-promoting decisions. The student is expected to:
+4.8A	describe the importance of goal setting and set a goal for making healthy food choices; and
+4.8B	gather data from a variety of credible sources to help make informed nutritional and physical activity choices.
+## 4.9 Healthy eating and physical activity--risk and protective factors. The student identifies and explains risk and protective factors related to healthy eating and physical activity. The student is expected to:
+4.9A	describe the connection between physical activity and the prevention of obesity, heart disease, and diabetes; and
+4.9B	differentiate between healthy and unhealthy eating habits and demonstrate refusal skills in dealing with unhealthy eating situations.
+## 4.10 Injury and violence prevention and safety--safety skills and unintentional injury. The student identifies and demonstrates safety and first aid knowledge to prevent and treat injuries. The student is expected to identify and demonstrate strategies for preventing and responding to injuries.
+4.10	identify and demonstrate strategies for preventing and responding to injuries.
+## 4.11 Injury and violence prevention and safety--healthy relationships and conflict-resolution skills. The student differentiates between healthy and unhealthy relationships and demonstrates effective strategies to address conflict. The student is expected to explain the importance of using refusal skills such as saying "no" when privacy, personal boundaries, or personal space are not respected.
+4.11	explain the importance of using refusal skills such as saying "no" when privacy, personal boundaries, or personal space are not respected.
+## 4.12 Injury and violence prevention and safety--healthy home, school, and community climate. The student understands that individual actions and awareness can impact safety, community, and environment. The student is expected to:
+4.12A	identify strategies for avoiding violence, gangs, and weapons;
+4.12B	identify characteristics of gang behavior;
+4.12C	identify strategies that can be used to promote safety in homes, schools, and communities; and
+4.12D	create a personal safety plan.
+## 4.13 Injury and violence prevention and safety--digital citizenship and media. The student understands how to be a safe and responsible citizen in digital and online environments. The student is expected to:
+4.13A	differentiate between appropriate and inappropriate ways to communicate in digital and online environments;
+4.13B	explain what information is appropriate to share and who it is appropriate to share information with in digital and online environments; and
+4.13C	discuss the consequences of cyberbullying and inappropriate digital and online communication in relation to home and school environments.
+## 4.14 Injury and violence prevention and safety--interpersonal violence. The student understands the impact of interpersonal violence and the importance of seeking guidance and help to maintain personal safety. The student is expected to:
+4.14A	analyze distinguishing characteristics of cyberbullying;
+4.14B	describe the negative impact bullying, including cyberbullying, has on both the victim and the bully;
+4.14C	explain the importance of seeking guidance from parents and other trusted adults on critical personal safety issues; and
+4.14D	identify types of abuse and neglect and ways to seek help from a parent or another trusted adult.
+## 4.15 Alcohol, tobacco, and other drugs--use, misuse, and physiological effects. The student understands the difference between the use and misuse of different substances and how the use and misuse of substances impacts health. The student is expected to:
+4.15A	explain why some drugs require a prescription; and
+4.15B	identify the differences between prescription drugs, over-the-counter drugs, other drugs, and dangerous substances, including inhalants, vaping products, and household products.
+## 4.16 Alcohol, tobacco, and other drugs--short- and long-term impacts. The student identifies and analyzes the short- and long-term impacts of use and misuse of alcohol; tobacco; drugs, including prescription drugs; and other substances. The student is expected to:
+4.16A	describe the short- and long-term harmful effects of alcohol, tobacco, other drugs, and dangerous substances such as inhalants and household products on mental and social health; and
+4.16B	describe the legal consequences of the misuse of alcohol, tobacco, other drugs, and dangerous substances.
+## 4.17 Alcohol, tobacco, and other drugs--treatment. The student understands how to seek emergency help for self and others in poisoning and overdose situations. The student is expected to describe the signs of poisoning or overdose and identify how to respond, including who to contact for help.
+4.17	describe the signs of poisoning or overdose and identify how to respond, including who to contact for help.
+## 4.18 Alcohol, tobacco, and other drugs--risk and protective factors. The student understands how various factors can influence decisions regarding substance use and the resources available for help. The student is expected to:
+4.18A	distinguish between positive and negative peer influences and their effects on a person's decision to use or not use alcohol or drugs; and
+4.18B	identify methods available to report unsafe situations related to alcohol, tobacco, and other drugs.
+## 4.19 Alcohol, tobacco, and other drugs--prevention. The student demonstrates refusal skills to avoid substance use and misuse. The student is expected to:
+4.19A	demonstrate refusal skills using assertive communication related to alcohol, tobacco, and other drugs; and
+4.19B	identify ways to avoid drugs and discuss healthy alternative activities to the use of drugs and other substances.
+## 4.20 Reproductive and sexual health--anatomy, puberty, and reproduction. The student identifies adolescent development. The student is expected to:
+4.20A	explain changes that occur in males and females during puberty and adolescent development; and
+4.20B	define the menstrual cycle.

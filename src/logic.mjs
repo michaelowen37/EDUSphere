@@ -15023,7 +15023,7 @@ function GRADE2_READING_MODULES() { return [
         "Look for the pair in the middle of the word. Say the first vowel's name, then read the rest.\n[[ai says A, ee says E, ea says E, oa says O]]",
       ],
       keyIdea: 'Two vowels together often make one long sound.\nThe first one does the talking.',
-      example: { kind: 'letters', text: 'rain boat feet', caption: 'Rain. Boat. Feet.' , another: 'When two vowels go walking, the first one does the talking. In boat, the o says its name and the a is silent. In rain, the a speaks and the i keeps quiet.'},
+      example: { kind: 'letters', text: 'rain boat feet leaf', caption: 'Rain. Boat. Feet. Leaf.' , another: 'When two vowels go walking, the first one does the talking. In boat, the o says its name and the a is silent. In rain, the a speaks and the i keeps quiet.'},
     },
     sources: ['Aligned with Texas TEKS 2.2B.i in part (decoding words with short, long, or variant vowels, trigraphs, and blends; this lesson teaches decoding words with long vowels spelled by vowel teams (ai, ee, ea, oa), and leaves out short and variant vowels, trigraphs and blends) and Common Core RF.2.3.B.'],
     generators: ['r2-team-sound', 'r2-which-team', 'r2-team-word', 'r2-same-team', 'r2-odd-team'],
@@ -15272,7 +15272,7 @@ function GRADE4_READING_MODULES() { return [
           { text: 'Guide words are the first and last houses on a street. If your address falls between them, you are on the right street.', visual: { kind: 'sign', text: 'cabin to candle' } },
           'When you look up a word and cannot find it, check the second letter. Nine misses out of ten are second-letter misses.'] },
     },
-    sources: ['Aligned with CCSS L.4.4c.'],
+    sources: ['Aligned with CCSS L.4.4c in part (consult reference materials, both print and digital, to find the pronunciation and determine or clarify the precise meaning of key words and phrases; this lesson teaches finding a word in a print dictionary by alphabetical order and guide words, and leaves out finding its pronunciation and meaning).'],
     generators: ['r4-alpha-first', 'r4-same-letter-order', 'r4-guide-words', 'r4-alpha-first', 'r4-guide-words'],
   },
   {
@@ -15339,7 +15339,7 @@ function GRADE5_READING_MODULES() { return [
       keyIdea: 'I and we mean first person.\nHe, she and they mean third person.\nThe point of view decides what the narrator can know.',
       example: { kind: 'letters', text: 'I she', caption: 'First person, then third person.' , another: ["First person is the camera strapped to one character's head: I saw. Third person is a camera on a tripod in the corner: she saw. The camera decides what you are allowed to know.", { text: 'Two cameras, two views: I on one side of the arrow, she on the other. Change the pronoun and you have moved the camera.', visual: { kind: 'twoway', a: 'first person: I saw', b: 'third person: she saw', top: 'camera on my head', bottom: 'camera in the corner' } }]},
     },
-    sources: ['Aligned with Texas TEKS 5.10E (identify and understand the use of literary devices, including first- or third-person point of view), and Common Core RL.5.6 (describe how a narrator\'s point of view influences how events are described).'],
+    sources: ['Aligned with Texas TEKS 5.10E (identify and understand the use of literary devices, including first- or third-person point of view) and Common Core RL.5.6 (describe how a narrator\'s point of view influences how events are described).'],
     generators: ['r5-pov', 'r5-pov-clue', 'r5-pov', 'r5-pov-clue', 'r5-pov'],
   },
   {
@@ -16942,7 +16942,7 @@ function GRADE3_SCIENCE_MODULES() { return [
       keyIdea: 'A solid keeps its shape, a liquid takes the shape of its container, and a gas fills its space.\nHeating and cooling move matter between them.\nSteam, water vapor, air, wind, your breath, the helium in a balloon and the oxygen you breathe are gases. Ice, rock, sand and wood are solids. Milk, juice, rain and honey are liquids.',
       example: { kind: 'states', caption: 'The same water: packed and still as ice, sliding as water, flying apart as steam.' , formula: 'ice, water, steam', another: { text: 'Picture children in a room. Solid: standing in rows, holding hands, only wiggling. Liquid: walking around but staying in the room. Gas: running everywhere and out the door.', visual: { kind: 'states' } }},
     },
-    sources: ['Aligned with Texas TEKS 3.6B (describe and classify samples of matter as solids, liquids, and gases and demonstrate that solids have a definite shape and that liquids and gases take the shape of their container) and NGSS 5-PS1-3 (make observations and measurements to identify materials based on their properties).'],
+    sources: ['Aligned with Texas TEKS 3.6B (describe and classify samples of matter as solids, liquids, and gases and demonstrate that solids have a definite shape and that liquids and gases take the shape of their container) and NGSS 2-PS1-1 in part (plan and conduct an investigation to describe and classify different kinds of materials by their observable properties; this lesson teaches describing and classifying matter as solid, liquid or gas, and leaves out planning and conducting an investigation).'],
     generators: ['s3-which-state', 's3-state-change', 's3-which-state', 's3-state-change', 's3-state-property'],
   },
   {
@@ -17574,7 +17574,7 @@ function GRADE8_SCIENCE_MODULES() { return [
       keyIdea: 'Things keep doing what they are doing until a force acts.\nForce equals mass times acceleration.\nEvery push has an equal push back.',
       example: { kind: 'forces', caption: 'The same push moves the light cart faster than the heavy one: force equals mass times acceleration.' , formula: 'F = m × a', another: [{ text: 'Three sentences:\n• **First law:** things keep doing what they are doing until something pushes them.\n• **Second law:** a bigger push, or a lighter thing, means a bigger speed-up: F = m × a.\n• **Third law:** every push gets an equal push back.', visual: { kind: 'forces' } }, 'Ride in a car. When it brakes, you keep going forward: first law. A heavy truck needs a bigger engine for the same speed-up: second law. Push a wall and the wall pushes back: third law.']},
     },
-    sources: ['Aligned with Texas TEKS 8.7A in part (calculate and analyze how the acceleration of an object is dependent upon the net force acting on the object and the mass of the object using Newton\'s Second Law of Motion; this lesson teaches calculating and analyzing acceleration from force and mass with force = mass x acceleration, and leaves out the net force, the sum of the forces on an object) and 8.7B in part (investigate and describe how Newton\'s three laws of motion act simultaneously within systems such as in vehicle restraints, sports activities, amusement park rides, Earth\'s tectonic activities, and rocket launches; this lesson describes the three laws at work together in one system, a car, and leaves out investigating them), and NGSS MS-PS2-2 (plan an investigation to provide evidence that the change in an object\'s motion depends on the sum of the forces and the mass).'],
+    sources: ['Aligned with Texas TEKS 8.7A in part (calculate and analyze how the acceleration of an object is dependent upon the net force acting on the object and the mass of the object using Newton\'s Second Law of Motion; this lesson teaches calculating force from mass and acceleration with force = mass x acceleration and how acceleration changes with force and mass, and leaves out calculating acceleration and the net force, the sum of the forces on an object) and 8.7B in part (investigate and describe how Newton\'s three laws of motion act simultaneously within systems such as in vehicle restraints, sports activities, amusement park rides, Earth\'s tectonic activities, and rocket launches; this lesson describes each of the three laws in one system, a car, one at a time, and leaves out how the three act at the same moment), and NGSS MS-PS2-2 (plan an investigation to provide evidence that the change in an object\'s motion depends on the sum of the forces and the mass).'],
     generators: ['s8-which-law', 's8-f-equals-ma', 's8-which-law', 's8-f-equals-ma', 's8-more-mass'],
   },
   {
@@ -19800,7 +19800,7 @@ function HEALTH4_MODULES() { return [
           { text: 'Count your pulse for ten seconds sitting still, then after a minute of jumping jacks, then again each minute after. The numbers tell the story.', visual: { kind: 'flow', steps: ['rest: 12', 'after: 25', 'one minute: 18', 'two minutes: 13'] } },
           'An hour does not have to be one hour. Ten minutes of tag at recess, twenty on a bike, thirty at practice: it adds up.'] },
     },
-    sources: ['Aligned with TEKS Health Education 4.7 in part (identify the physical, mental, and social benefits of physical fitness; this lesson teaches one physical benefit of fitness, a fit heart that settles quickly after work, with why the pulse rises and an hour of active play a day, and leaves out the mental and social benefits and the other physical ones) and CDC physical activity guidelines for children.'],
+    sources: ['Aligned with TEKS Health Education 4.7 in part (identify the physical, mental, and social benefits of physical fitness; this lesson teaches why the pulse rises with work, that a fit heart settles quickly afterward, the sign of fitness, and an hour of active play a day, and leaves out naming the physical, mental and social benefits) and CDC physical activity guidelines for children.'],
     generators: ['h4-heart', 'h4-heart', 'h4-heart', 'h4-heart', 'h4-heart'],
   },
   {

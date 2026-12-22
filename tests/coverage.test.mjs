@@ -264,10 +264,19 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
     if (row.text !== rowForm(words)) return `${where} ${row.code} reads "${row.text}" where the TEKS print "${words}"`;
     return null; };
   const k8 = CURRICULUM.filter((p) => /^(K|[1-8])$/.test(p.grade) && /^(Reading|Writing|Science)$/.test(p.subject));
+  // Every row is read, whatever its framework label (pass ON's second fix round, the accuracy read A2's S7): a TEKS row must be in
+  // the form, and a row filed under another framework whose code is a code of the saved TEKS fails, so a TEKS row cannot leave the
+  // check by its label. The floor is the 134 TEKS rows that stand.
+  const relabeledRow = (where, subject, row) => ((subject === 'Science' ? SCI : ELAR).has(row.code) ? `${where} ${row.code} carries a TEKS code under ${row.framework}` : null);
+  const judgeRow = (where, subject, row) => (row.framework === 'TEKS' ? offRow(where, subject, row) : relabeledRow(where, subject, row));
   const off = []; let held = 0;
-  for (const p of k8) for (const row of p.standards.filter((r) => r.framework === 'TEKS')) { held += 1; const o = offRow(`${p.grade} ${p.subject}:`, p.subject, row); if (o) off.push(o); }
-  ok(`every TEKS row of the kindergarten to grade 8 Reading, Writing and Science plans is its code's words as the Texas Administrative Code prints them, in the row form (pass ON; ${held} rows in ${k8.length} plans, ${ELAR.size} ELAR and ${SCI.size} science lines saved)`, off.length === 0 && held >= 132 && k8.length === 25 && ELAR.size === 809 && SCI.size === 408);
+  for (const p of k8) for (const row of p.standards) { if (row.framework === 'TEKS') held += 1; const o = judgeRow(`${p.grade} ${p.subject}:`, p.subject, row); if (o) off.push(o); }
+  ok(`every TEKS row of the kindergarten to grade 8 Reading, Writing and Science plans is its code's words as the Texas Administrative Code prints them, in the row form, and no row there files a TEKS code under another framework (pass ON; ${held} rows in ${k8.length} plans, ${ELAR.size} ELAR and ${SCI.size} science lines saved)`, off.length === 0 && held >= 134 && k8.length === 25 && ELAR.size === 809 && SCI.size === 408);
   if (off.length) console.log(off.join('\n'));
+  // Planted: 3 Science's 3.6B row filed under CCSS, caught; the CCSS row NGSS 2-PS1-1, passed.
+  const relabelPlant = judgeRow('plant:', 'Science', { framework: 'CCSS', code: '3.6B', text: 'Describe and classify samples of matter as solids, liquids, and gases and demonstrate that solids have a definite shape and that liquids and gases take the shape of their container.' });
+  const ccssFine = judgeRow('plant:', 'Science', { framework: 'CCSS', code: 'NGSS 2-PS1-1', text: 'Plan and conduct an investigation to describe and classify different kinds of materials by their observable properties.' });
+  ok('the kindergarten to grade 8 row check fails a TEKS code filed under CCSS (3.6B, planted) and passes a CCSS row', Boolean(relabelPlant) && ccssFine === null, `${relabelPlant} | ${ccssFine}`);
   // Near misses it must fail: a row one word off, a code that names another standard, a numbered part quoting the words that lead
   // into its parts, and two rows as they stood before pass ON; and a row in the form, which it must pass.
   const plant = (subject, row) => offRow('plant:', subject, row);
@@ -303,16 +312,18 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   const planted = [notTea('infer multiple themes within a text using textevidence;'), notTea('using a clear central idea andgenre characteristics and craft;'), notTea('such as pas de deux, status quo, dÃ©jÃ vu, avant-garde')];
   ok('the TEA words check catches the mirror\'s slips ("textevidence", "andgenre", "dÃ©jÃ"), planted, and passes "text evidence"', planted.every((b) => b.length === 1) && notTea('infer multiple themes within a text using text evidence;').length === 0, JSON.stringify(planted));
   // The digests of the files as they were last held to TEA's PDFs (pass ON, December 22, 2026). A change here goes with a new read.
+  // (FP2, the same day: five files' notes corrected, note (6) and the math file's section line; no code line changed, and the
+  // PDF check read all 2,477 lines again, 0 differing.)
   const HELD = {
     'tea-teks-elar-english-i-iv-2017.txt': '3a041694cfa5ad293d5eac82d0ab8b49df1488b595b1b2dbd29515c765f9ab9f',
     'tea-teks-elar-k-8-2017.txt': '0356404288dedc4c26d1a9f9f09b2596cbd881f138580b8434fced192cd3a259',
-    'tea-teks-health-grade-4-2020.txt': '277a04b3f8ba8716d5997828853fd8f4b355708e2fa219902399c4cbe5cdc1d6',
-    'tea-teks-math-grade-6-precalculus-2012.txt': '2dff851ac25436085d4fc654344eaf390b63a51e126cfcc21f47c8c4b9a02111',
-    'tea-teks-music-grade-4-2013.txt': '61ef25b35f99bb20dc7a6bf985b7424a5ec76592dcaa99ad0b96856499827fd8',
+    'tea-teks-health-grade-4-2020.txt': '49c5675853e824afdad8a4712a1e8fe0c53d660860c52f0ccbfd230b87b1e8df',
+    'tea-teks-math-grade-6-precalculus-2012.txt': 'b0b57d0f31f509b110666a7c596afd85de14cc7daca8500a775bf7348ed7c726',
+    'tea-teks-music-grade-4-2013.txt': '610751186682e781d3cae23676558622db3bf1ce88bd8e28d72e7f8d604ac66a',
     'tea-teks-pdf-words.txt': '99f8de07470ee5bb7126f3bc1a6f3262cc7d64f3758af3edf5ca634e2b84443d',
     'tea-teks-science-high-school.txt': 'cea0cbba0ed6900c93f8dac3d1e0a818ebcfcd8daefcae11070b6f0fdf1eb56b',
-    'tea-teks-science-k-8-2021.txt': '0e2503e4971c32bceb94f04fa20fd62a9fbd8317928b6449e95e3e24e2dd1634',
-    'tea-teks-technology-applications-grades-3-7-2022.txt': 'e8cd11f6e9d75b4ed9ddb540b99c4ee3e6c537d0cc227dc671b7972b073f2b1e',
+    'tea-teks-science-k-8-2021.txt': '7bf3a4898ea139a269ab014388b7984334a04459a4560dac9304f66d971e936e',
+    'tea-teks-technology-applications-grades-3-7-2022.txt': 'e2d540d49301f453f72c868039f6e2303a96f4cb9806ef532dce158aa2d96897',
   };
   const drift = [...SAVED_TEKS(), WORDS_FILE].filter((f) => HELD[f] !== createHash('sha256').update(readFileSync(at(f))).digest('hex'));
   ok('each saved TEKS file and the TEA word list is byte for byte the copy last held to TEA\'s PDFs (pass ON; a change is read against the PDFs again with tools/teks-pdf-check.mjs, then its digest is changed here)', drift.length === 0 && Object.keys(HELD).length === SAVED_TEKS().length + 1, drift.join(', '));

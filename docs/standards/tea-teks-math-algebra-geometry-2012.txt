@@ -1,0 +1,205 @@
+# Source: Texas Essential Knowledge and Skills for Mathematics: Algebra I, Algebra II and Geometry (19 TAC §§111.39, 111.40 and 111.41)
+# URL: https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch111c.pdf
+# Publisher: Texas Education Agency (the rules the State Board of Education adopts), Texas Administrative Code, Title 19, Part 2
+# Edition: Adopted 2012 (each section's title); no newer edition adopted
+# Read: 2026-12-22
+# Notes: (1) How it was read: every section's knowledge and skills was read by a script from the Texas Education Agency's own chapter PDF (pdftotext, its layout mode; running headers and footers dropped, wrapped lines joined, curly quotes read as straight), each code built by following the section's designators in order, (1), (A), (i); no word was typed by hand. (2) A line is a code, a tab and the words as printed, its closing punctuation (";", "; and", ".") kept. A knowledge and skills statement is a heading line, "## ", its code and its words; where the statement is one expectation with no letters, its words after "The student is expected to" are also a code line under its number alone. (3) Read a second way: the same sections were downloaded whole from Cornell Law School's Legal Information Institute (www.law.cornell.edu/regulations/texas/), parsed by its page's own markup, and compared line by line: every line agrees word for word but eight, each the mirror's printing ("x- intercept" in A.3C, A.7A and A.9D, "[SQRT]" for "√" in 2A.2A, 2A.4C and 2A.6A, and spaces in A.6B and G.12E). (4) tools/teks-pdf-check.mjs finds every line here in TEA's PDF and every stretch of each section's knowledge and skills in some line here. (5) Raised and lowered characters, which a PDF's text layer flattens ("ax2", "abx", "logb"), were read from each character's own size in the PDF and are written so a reader sees them: a digit as its raised or lowered digit (ax², y₁, f ⁻¹ (x), ³√x), a raised letter after a caret (ab^x) and a lowered letter after an underline (log_b). They stand in A.2B, A.3A, A.6B, A.7C, A.9A to A.9C, A.10E, 2A.2A, 2A.2B, 2A.4D, 2A.5A, 2A.5D, 2A.6A and G.12E.
+# Section: 19 Tex. Admin. Code § 111.39 - Algebra I, Adopted 2012 (One Credit) (The provisions of this §111.39 adopted to be effective September 10, 2012, 37 TexReg 7109)
+# Section: 19 Tex. Admin. Code § 111.40 - Algebra II, Adopted 2012 (One-Half to One Credit) (The provisions of this §111.40 adopted to be effective September 10, 2012, 37 TexReg 7109)
+# Section: 19 Tex. Admin. Code § 111.41 - Geometry, Adopted 2012 (One Credit) (The provisions of this §111.41 adopted to be effective September 10, 2012, 37 TexReg 7109)
+## § 111.39 - Algebra I, Adopted 2012 (One Credit)
+## A.1 Mathematical process standards. The student uses mathematical processes to acquire and demonstrate mathematical understanding. The student is expected to:
+A.1A	apply mathematics to problems arising in everyday life, society, and the workplace;
+A.1B	use a problem-solving model that incorporates analyzing given information, formulating a plan or strategy, determining a solution, justifying the solution, and evaluating the problem-solving process and the reasonableness of the solution;
+A.1C	select tools, including real objects, manipulatives, paper and pencil, and technology as appropriate, and techniques, including mental math, estimation, and number sense as appropriate, to solve problems;
+A.1D	communicate mathematical ideas, reasoning, and their implications using multiple representations, including symbols, diagrams, graphs, and language as appropriate;
+A.1E	create and use representations to organize, record, and communicate mathematical ideas;
+A.1F	analyze mathematical relationships to connect and communicate mathematical ideas; and
+A.1G	display, explain, and justify mathematical ideas and arguments using precise mathematical language in written or oral communication.
+## A.2 Linear functions, equations, and inequalities. The student applies the mathematical process standards when using properties of linear functions to write and represent in multiple ways, with and without technology, linear equations, inequalities, and systems of equations. The student is expected to:
+A.2A	determine the domain and range of a linear function in mathematical problems; determine reasonable domain and range values for real-world situations, both continuous and discrete; and represent domain and range using inequalities;
+A.2B	write linear equations in two variables in various forms, including y = mx + b, Ax + By = C, and y - y₁ = m(x - x₁), given one point and the slope and given two points;
+A.2C	write linear equations in two variables given a table of values, a graph, and a verbal description;
+A.2D	write and solve equations involving direct variation;
+A.2E	write the equation of a line that contains a given point and is parallel to a given line;
+A.2F	write the equation of a line that contains a given point and is perpendicular to a given line;
+A.2G	write an equation of a line that is parallel or perpendicular to the X or Y axis and determine whether the slope of the line is zero or undefined;
+A.2H	write linear inequalities in two variables given a table of values, a graph, and a verbal description; and
+A.2I	write systems of two linear equations given a table of values, a graph, and a verbal description.
+## A.3 Linear functions, equations, and inequalities. The student applies the mathematical process standards when using graphs of linear functions, key features, and related transformations to represent in multiple ways and solve, with and without technology, equations, inequalities, and systems of equations. The student is expected to:
+A.3A	determine the slope of a line given a table of values, a graph, two points on the line, and an equation written in various forms, including y = mx + b, Ax + By = C, and y - y₁ = m(x - x₁);
+A.3B	calculate the rate of change of a linear function represented tabularly, graphically, or algebraically in context of mathematical and real-world problems;
+A.3C	graph linear functions on the coordinate plane and identify key features, including x-intercept, y-intercept, zeros, and slope, in mathematical and real-world problems;
+A.3D	graph the solution set of linear inequalities in two variables on the coordinate plane;
+A.3E	determine the effects on the graph of the parent function f(x) = x when f(x) is replaced by af(x), f(x) + d, f(x - c), f(bx) for specific values of a, b, c, and d;
+A.3F	graph systems of two linear equations in two variables on the coordinate plane and determine the solutions if they exist;
+A.3G	estimate graphically the solutions to systems of two linear equations with two variables in real-world problems; and
+A.3H	graph the solution set of systems of two linear inequalities in two variables on the coordinate plane.
+## A.4 Linear functions, equations, and inequalities. The student applies the mathematical process standards to formulate statistical relationships and evaluate their reasonableness based on real-world data. The student is expected to:
+A.4A	calculate, using technology, the correlation coefficient between two quantitative variables and interpret this quantity as a measure of the strength of the linear association;
+A.4B	compare and contrast association and causation in real-world problems; and
+A.4C	write, with and without technology, linear functions that provide a reasonable fit to data to estimate solutions and make predictions for real-world problems.
+## A.5 Linear functions, equations, and inequalities. The student applies the mathematical process standards to solve, with and without technology, linear equations and evaluate the reasonableness of their solutions. The student is expected to:
+A.5A	solve linear equations in one variable, including those for which the application of the distributive property is necessary and for which variables are included on both sides;
+A.5B	solve linear inequalities in one variable, including those for which the application of the distributive property is necessary and for which variables are included on both sides; and
+A.5C	solve systems of two linear equations with two variables for mathematical and real-world problems.
+## A.6 Quadratic functions and equations. The student applies the mathematical process standards when using properties of quadratic functions to write and represent in multiple ways, with and without technology, quadratic equations. The student is expected to:
+A.6A	determine the domain and range of quadratic functions and represent the domain and range using inequalities;
+A.6B	write equations of quadratic functions given the vertex and another point on the graph, write the equation in vertex form (f(x) = a(x - h)² + k), and rewrite the equation from vertex form to standard form (f(x) = ax² + bx + c); and
+A.6C	write quadratic functions when given real solutions and graphs of their related equations.
+## A.7 Quadratic functions and equations. The student applies the mathematical process standards when using graphs of quadratic functions and their related transformations to represent in multiple ways and determine, with and without technology, the solutions to equations. The student is expected to:
+A.7A	graph quadratic functions on the coordinate plane and use the graph to identify key attributes, if possible, including x-intercept, y-intercept, zeros, maximum value, minimum values, vertex, and the equation of the axis of symmetry;
+A.7B	describe the relationship between the linear factors of quadratic expressions and the zeros of their associated quadratic functions; and
+A.7C	determine the effects on the graph of the parent function f(x) = x² when f(x) is replaced by af(x), f(x) + d, f(x - c), f(bx) for specific values of a, b, c, and d.
+## A.8 Quadratic functions and equations. The student applies the mathematical process standards to solve, with and without technology, quadratic equations and evaluate the reasonableness of their solutions. The student formulates statistical relationships and evaluates their reasonableness based on real-world data. The student is expected to:
+A.8A	solve quadratic equations having real solutions by factoring, taking square roots, completing the square, and applying the quadratic formula; and
+A.8B	write, using technology, quadratic functions that provide a reasonable fit to data to estimate solutions and make predictions for real-world problems.
+## A.9 Exponential functions and equations. The student applies the mathematical process standards when using properties of exponential functions and their related transformations to write, graph, and represent in multiple ways exponential equations and evaluate, with and without technology, the reasonableness of their solutions. The student formulates statistical relationships and evaluates their reasonableness based on real-world data. The student is expected to:
+A.9A	determine the domain and range of exponential functions of the form f(x) = ab^x and represent the domain and range using inequalities;
+A.9B	interpret the meaning of the values of a and b in exponential functions of the form f(x) = ab^x in real-world problems;
+A.9C	write exponential functions in the form f(x) = ab^x (where b is a rational number) to describe problems arising from mathematical and real-world situations, including growth and decay;
+A.9D	graph exponential functions that model growth and decay and identify key features, including y-intercept and asymptote, in mathematical and real-world problems; and
+A.9E	write, using technology, exponential functions that provide a reasonable fit to data and make predictions for real-world problems.
+## A.10 Number and algebraic methods. The student applies the mathematical process standards and algebraic methods to rewrite in equivalent forms and perform operations on polynomial expressions. The student is expected to:
+A.10A	add and subtract polynomials of degree one and degree two;
+A.10B	multiply polynomials of degree one and degree two;
+A.10C	determine the quotient of a polynomial of degree one and polynomial of degree two when divided by a polynomial of degree one and polynomial of degree two when the degree of the divisor does not exceed the degree of the dividend;
+A.10D	rewrite polynomial expressions of degree one and degree two in equivalent forms using the distributive property;
+A.10E	factor, if possible, trinomials with real factors in the form ax² + bx + c, including perfect square trinomials of degree two; and
+A.10F	decide if a binomial can be written as the difference of two squares and, if possible, use the structure of a difference of two squares to rewrite the binomial.
+## A.11 Number and algebraic methods. The student applies the mathematical process standards and algebraic methods to rewrite algebraic expressions into equivalent forms. The student is expected to:
+A.11A	simplify numerical radical expressions involving square roots; and
+A.11B	simplify numeric and algebraic expressions using the laws of exponents, including integral and rational exponents.
+## A.12 Number and algebraic methods. The student applies the mathematical process standards and algebraic methods to write, solve, analyze, and evaluate equations, relations, and functions. The student is expected to:
+A.12A	decide whether relations represented verbally, tabularly, graphically, and symbolically define a function;
+A.12B	evaluate functions, expressed in function notation, given one or more elements in their domains;
+A.12C	identify terms of arithmetic and geometric sequences when the sequences are given in function form using recursive processes;
+A.12D	write a formula for the nth term of arithmetic and geometric sequences, given the value of several of their terms; and
+A.12E	solve mathematic and scientific formulas, and other literal equations, for a specified variable.
+## § 111.40 - Algebra II, Adopted 2012 (One-Half to One Credit)
+## 2A.1 Mathematical process standards. The student uses mathematical processes to acquire and demonstrate mathematical understanding. The student is expected to:
+2A.1A	apply mathematics to problems arising in everyday life, society, and the workplace;
+2A.1B	use a problem-solving model that incorporates analyzing given information, formulating a plan or strategy, determining a solution, justifying the solution, and evaluating the problem-solving process and the reasonableness of the solution;
+2A.1C	select tools, including real objects, manipulatives, paper and pencil, and technology as appropriate, and techniques, including mental math, estimation, and number sense as appropriate, to solve problems;
+2A.1D	communicate mathematical ideas, reasoning, and their implications using multiple representations, including symbols, diagrams, graphs, and language as appropriate;
+2A.1E	create and use representations to organize, record, and communicate mathematical ideas;
+2A.1F	analyze mathematical relationships to connect and communicate mathematical ideas; and
+2A.1G	display, explain, or justify mathematical ideas and arguments using precise mathematical language in written or oral communication.
+## 2A.2 Attributes of functions and their inverses. The student applies mathematical processes to understand that functions have distinct key attributes and understand the relationship between a function and its inverse. The student is expected to:
+2A.2A	graph the functions f(x)=√x, f(x)=1/x, f(x)=x³, f(x)= ³√x, f(x)=b^x, f(x)=|x|, and f(x)=log_b (x) where b is 2, 10, and e, and, when applicable, analyze the key attributes such as domain, range, intercepts, symmetries, asymptotic behavior, and maximum and minimum given an interval;
+2A.2B	graph and write the inverse of a function using notation such as f ⁻¹ (x);
+2A.2C	describe and analyze the relationship between a function and its inverse (quadratic and square root, logarithmic and exponential), including the restriction(s) on domain, which will restrict its range; and
+2A.2D	use the composition of two functions, including the necessary restrictions on the domain, to determine if the functions are inverses of each other.
+## 2A.3 Systems of equations and inequalities. The student applies mathematical processes to formulate systems of equations and inequalities, use a variety of methods to solve, and analyze reasonableness of solutions. The student is expected to:
+2A.3A	formulate systems of equations, including systems consisting of three linear equations in three variables and systems consisting of two equations, the first linear and the second quadratic;
+2A.3B	solve systems of three linear equations in three variables by using Gaussian elimination, technology with matrices, and substitution;
+2A.3C	solve, algebraically, systems of two equations in two variables consisting of a linear equation and a quadratic equation;
+2A.3D	determine the reasonableness of solutions to systems of a linear equation and a quadratic equation in two variables;
+2A.3E	formulate systems of at least two linear inequalities in two variables;
+2A.3F	solve systems of two or more linear inequalities in two variables; and
+2A.3G	determine possible solutions in the solution set of systems of two or more linear inequalities in two variables.
+## 2A.4 Quadratic and square root functions, equations, and inequalities. The student applies mathematical processes to understand that quadratic and square root functions, equations, and quadratic inequalities can be used to model situations, solve problems, and make predictions. The student is expected to:
+2A.4A	write the quadratic function given three specified points in the plane;
+2A.4B	write the equation of a parabola using given attributes, including vertex, focus, directrix, axis of symmetry, and direction of opening;
+2A.4C	determine the effect on the graph of f(x) = √x when f(x) is replaced by af(x), f(x) + d, f(bx), and f(x - c) for specific positive and negative values of a, b, c, and d;
+2A.4D	transform a quadratic function f(x) = ax² + bx + c to the form f(x) = a(x - h)² + k to identify the different attributes of f(x);
+2A.4E	formulate quadratic and square root equations using technology given a table of data;
+2A.4F	solve quadratic and square root equations;
+2A.4G	identify extraneous solutions of square root equations; and
+2A.4H	solve quadratic inequalities.
+## 2A.5 Exponential and logarithmic functions and equations. The student applies mathematical processes to understand that exponential and logarithmic functions can be used to model situations and solve problems. The student is expected to:
+2A.5A	determine the effects on the key attributes on the graphs of f(x) = b^x and f(x) = log_b (x) where b is 2, 10, and e when f(x) is replaced by af(x), f(x) + d, and f(x - c) for specific positive and negative real values of a, c, and d;
+2A.5B	formulate exponential and logarithmic equations that model real-world situations, including exponential relationships written in recursive notation;
+2A.5C	rewrite exponential equations as their corresponding logarithmic equations and logarithmic equations as their corresponding exponential equations;
+2A.5D	solve exponential equations of the form y = ab^x where a is a nonzero real number and b is greater than zero and not equal to one and single logarithmic equations having real solutions; and
+2A.5E	determine the reasonableness of a solution to a logarithmic equation.
+## 2A.6 Cubic, cube root, absolute value and rational functions, equations, and inequalities. The student applies mathematical processes to understand that cubic, cube root, absolute value and rational functions, equations, and inequalities can be used to model situations, solve problems, and make predictions. The student is expected to:
+2A.6A	analyze the effect on the graphs of f(x) = x³ and f(x) = ³√x when f(x) is replaced by af(x), f(bx), f(x - c), and f(x) + d for specific positive and negative real values of a, b, c, and d;
+2A.6B	solve cube root equations that have real roots;
+2A.6C	analyze the effect on the graphs of f(x) = |x| when f(x) is replaced by af(x), f(bx), f(x-c), and f(x) + d for specific positive and negative real values of a, b, c, and d;
+2A.6D	formulate absolute value linear equations;
+2A.6E	solve absolute value linear equations;
+2A.6F	solve absolute value linear inequalities;
+2A.6G	analyze the effect on the graphs of f(x) = 1/x when f(x) is replaced by af(x), f(bx), f(x-c), and f(x) + d for specific positive and negative real values of a, b, c, and d;
+2A.6H	formulate rational equations that model real-world situations;
+2A.6I	solve rational equations that have real solutions;
+2A.6J	determine the reasonableness of a solution to a rational equation;
+2A.6K	determine the asymptotic restrictions on the domain of a rational function and represent domain and range using interval notation, inequalities, and set notation; and
+2A.6L	formulate and solve equations involving inverse variation.
+## 2A.7 Number and algebraic methods. The student applies mathematical processes to simplify and perform operations on expressions and to solve equations. The student is expected to:
+2A.7A	add, subtract, and multiply complex numbers;
+2A.7B	add, subtract, and multiply polynomials;
+2A.7C	determine the quotient of a polynomial of degree three and of degree four when divided by a polynomial of degree one and of degree two;
+2A.7D	determine the linear factors of a polynomial function of degree three and of degree four using algebraic methods;
+2A.7E	determine linear and quadratic factors of a polynomial expression of degree three and of degree four, including factoring the sum and difference of two cubes and factoring by grouping;
+2A.7F	determine the sum, difference, product, and quotient of rational expressions with integral exponents of degree one and of degree two;
+2A.7G	rewrite radical expressions that contain variables to equivalent forms;
+2A.7H	solve equations involving rational exponents; and
+2A.7I	write the domain and range of a function in interval notation, inequalities, and set notation.
+## 2A.8 Data. The student applies mathematical processes to analyze data, select appropriate models, write corresponding functions, and make predictions. The student is expected to:
+2A.8A	analyze data to select the appropriate model from among linear, quadratic, and exponential models;
+2A.8B	use regression methods available through technology to write a linear function, a quadratic function, and an exponential function from a given set of data; and
+2A.8C	predict and make decisions and critical judgments from a given set of data using linear, quadratic, and exponential models.
+## § 111.41 - Geometry, Adopted 2012 (One Credit)
+## G.1 Mathematical process standards. The student uses mathematical processes to acquire and demonstrate mathematical understanding. The student is expected to:
+G.1A	apply mathematics to problems arising in everyday life, society, and the workplace;
+G.1B	use a problem-solving model that incorporates analyzing given information, formulating a plan or strategy, determining a solution, justifying the solution, and evaluating the problem-solving process and the reasonableness of the solution;
+G.1C	select tools, including real objects, manipulatives, paper and pencil, and technology as appropriate, and techniques, including mental math, estimation, and number sense as appropriate, to solve problems;
+G.1D	communicate mathematical ideas, reasoning, and their implications using multiple representations, including symbols, diagrams, graphs, and language as appropriate;
+G.1E	create and use representations to organize, record, and communicate mathematical ideas;
+G.1F	analyze mathematical relationships to connect and communicate mathematical ideas; and
+G.1G	display, explain, and justify mathematical ideas and arguments using precise mathematical language in written or oral communication.
+## G.2 Coordinate and transformational geometry. The student uses the process skills to understand the connections between algebra and geometry and uses the one- and two-dimensional coordinate systems to verify geometric conjectures. The student is expected to:
+G.2A	determine the coordinates of a point that is a given fractional distance less than one from one end of a line segment to the other in one- and two-dimensional coordinate systems, including finding the midpoint;
+G.2B	derive and use the distance, slope, and midpoint formulas to verify geometric relationships, including congruence of segments and parallelism or perpendicularity of pairs of lines; and
+G.2C	determine an equation of a line parallel or perpendicular to a given line that passes through a given point.
+## G.3 Coordinate and transformational geometry. The student uses the process skills to generate and describe rigid transformations (translation, reflection, and rotation) and non-rigid transformations (dilations that preserve similarity and reductions and enlargements that do not preserve similarity). The student is expected to:
+G.3A	describe and perform transformations of figures in a plane using coordinate notation;
+G.3B	determine the image or pre-image of a given two-dimensional figure under a composition of rigid transformations, a composition of non-rigid transformations, and a composition of both, including dilations where the center can be any point in the plane;
+G.3C	identify the sequence of transformations that will carry a given pre-image onto an image on and off the coordinate plane; and
+G.3D	identify and distinguish between reflectional and rotational symmetry in a plane figure.
+## G.4 Logical argument and constructions. The student uses the process skills with deductive reasoning to understand geometric relationships. The student is expected to:
+G.4A	distinguish between undefined terms, definitions, postulates, conjectures, and theorems;
+G.4B	identify and determine the validity of the converse, inverse, and contrapositive of a conditional statement and recognize the connection between a biconditional statement and a true conditional statement with a true converse;
+G.4C	verify that a conjecture is false using a counterexample; and
+G.4D	compare geometric relationships between Euclidean and spherical geometries, including parallel lines and the sum of the angles in a triangle.
+## G.5 Logical argument and constructions. The student uses constructions to validate conjectures about geometric figures. The student is expected to:
+G.5A	investigate patterns to make conjectures about geometric relationships, including angles formed by parallel lines cut by a transversal, criteria required for triangle congruence, special segments of triangles, diagonals of quadrilaterals, interior and exterior angles of polygons, and special segments and angles of circles choosing from a variety of tools;
+G.5B	construct congruent segments, congruent angles, a segment bisector, an angle bisector, perpendicular lines, the perpendicular bisector of a line segment, and a line parallel to a given line through a point not on a line using a compass and a straightedge;
+G.5C	use the constructions of congruent segments, congruent angles, angle bisectors, and perpendicular bisectors to make conjectures about geometric relationships; and
+G.5D	verify the Triangle Inequality theorem using constructions and apply the theorem to solve problems.
+## G.6 Proof and congruence. The student uses the process skills with deductive reasoning to prove and apply theorems by using a variety of methods such as coordinate, transformational, and axiomatic and formats such as two-column, paragraph, and flow chart. The student is expected to:
+G.6A	verify theorems about angles formed by the intersection of lines and line segments, including vertical angles, and angles formed by parallel lines cut by a transversal and prove equidistance between the endpoints of a segment and points on its perpendicular bisector and apply these relationships to solve problems;
+G.6B	prove two triangles are congruent by applying the Side-Angle-Side, Angle-Side-Angle, Side-Side-Side, Angle-Angle-Side, and Hypotenuse-Leg congruence conditions;
+G.6C	apply the definition of congruence, in terms of rigid transformations, to identify congruent figures and their corresponding sides and angles;
+G.6D	verify theorems about the relationships in triangles, including proof of the Pythagorean Theorem, the sum of interior angles, base angles of isosceles triangles, midsegments, and medians, and apply these relationships to solve problems; and
+G.6E	prove a quadrilateral is a parallelogram, rectangle, square, or rhombus using opposite sides, opposite angles, or diagonals and apply these relationships to solve problems.
+## G.7 Similarity, proof, and trigonometry. The student uses the process skills in applying similarity to solve problems. The student is expected to:
+G.7A	apply the definition of similarity in terms of a dilation to identify similar figures and their proportional sides and the congruent corresponding angles; and
+G.7B	apply the Angle-Angle criterion to verify similar triangles and apply the proportionality of the corresponding sides to solve problems.
+## G.8 Similarity, proof, and trigonometry. The student uses the process skills with deductive reasoning to prove and apply theorems by using a variety of methods such as coordinate, transformational, and axiomatic and formats such as two-column, paragraph, and flow chart. The student is expected to:
+G.8A	prove theorems about similar triangles, including the Triangle Proportionality theorem, and apply these theorems to solve problems; and
+G.8B	identify and apply the relationships that exist when an altitude is drawn to the hypotenuse of a right triangle, including the geometric mean, to solve problems.
+## G.9 Similarity, proof, and trigonometry. The student uses the process skills to understand and apply relationships in right triangles. The student is expected to:
+G.9A	determine the lengths of sides and measures of angles in a right triangle by applying the trigonometric ratios sine, cosine, and tangent to solve problems; and
+G.9B	apply the relationships in special right triangles 30°-60°-90° and 45°-45°-90° and the Pythagorean theorem, including Pythagorean triples, to solve problems.
+## G.10 Two-dimensional and three-dimensional figures. The student uses the process skills to recognize characteristics and dimensional changes of two- and three-dimensional figures. The student is expected to:
+G.10A	identify the shapes of two-dimensional cross-sections of prisms, pyramids, cylinders, cones, and spheres and identify three-dimensional objects generated by rotations of two-dimensional shapes; and
+G.10B	determine and describe how changes in the linear dimensions of a shape affect its perimeter, area, surface area, or volume, including proportional and non-proportional dimensional change.
+## G.11 Two-dimensional and three-dimensional figures. The student uses the process skills in the application of formulas to determine measures of two- and three-dimensional figures. The student is expected to:
+G.11A	apply the formula for the area of regular polygons to solve problems using appropriate units of measure;
+G.11B	determine the area of composite two-dimensional figures comprised of a combination of triangles, parallelograms, trapezoids, kites, regular polygons, or sectors of circles to solve problems using appropriate units of measure;
+G.11C	apply the formulas for the total and lateral surface area of three-dimensional figures, including prisms, pyramids, cones, cylinders, spheres, and composite figures, to solve problems using appropriate units of measure; and
+G.11D	apply the formulas for the volume of three-dimensional figures, including prisms, pyramids, cones, cylinders, spheres, and composite figures, to solve problems using appropriate units of measure.
+## G.12 Circles. The student uses the process skills to understand geometric relationships and apply theorems and equations about circles. The student is expected to:
+G.12A	apply theorems about circles, including relationships among angles, radii, chords, tangents, and secants, to solve non-contextual problems;
+G.12B	apply the proportional relationship between the measure of an arc length of a circle and the circumference of the circle to solve problems;
+G.12C	apply the proportional relationship between the measure of the area of a sector of a circle and the area of the circle to solve problems;
+G.12D	describe radian measure of an angle as the ratio of the length of an arc intercepted by a central angle and the radius of the circle; and
+G.12E	show that the equation of a circle with center at the origin and radius r is x² + y² = r² and determine the equation for the graph of a circle with radius r and center (h, k), (x - h)² + (y - k)² = r².
+## G.13 Probability. The student uses the process skills to understand probability in real-world situations and how to apply independence and dependence of events. The student is expected to:
+G.13A	develop strategies to use permutations and combinations to solve contextual problems;
+G.13B	determine probabilities based on area to solve contextual problems;
+G.13C	identify whether two events are independent and compute the probability of the two events occurring together with or without replacement;
+G.13D	apply conditional probability in contextual problems; and
+G.13E	apply independence in contextual problems.

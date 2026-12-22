@@ -15865,7 +15865,7 @@ function GRADE7_MATH_MODULES() { return [
       keyIdea: 'Probability is wanted outcomes over all outcomes, from 0 (impossible) to 1 (certain).',
       example: { kind: 'bar', parts: 4, shaded: 3, caption: 'Three red marbles out of four: the chance of red is 3 out of 4.', another: ['A probability is a fraction with a story. The bottom is everything that could happen; the top is the part you are rooting for.', { text: 'Flip a coin a hundred times and tally. You will not get exactly fifty heads, but you will be close, and the more flips the closer. That is what half the time means.', visual: { kind: 'twoway', a: 'ten flips', b: 'a thousand flips', top: 'anywhere near half', bottom: 'very near half' } }, 'A one in six chance does not mean every sixth roll. It means sixes arrive at that rate on average, with streaks and droughts along the way.'] },
     },
-    sources: ['Aligned with TEKS 7.6C (make predictions and determine solutions using theoretical probability for simple events) and CCSS 7.SP.C.5.'],
+    sources: ['Aligned with TEKS 7.6D in part (make predictions and determine solutions using theoretical probability for simple and compound events; this lesson teaches simple events, and leaves out compound events) and CCSS 7.SP.C.5.'],
     generators: ['m7-probability', 'm7-probability', 'm7-probability', 'm7-probability', 'm7-probability'],
   },
   {
@@ -16636,7 +16636,7 @@ function GRADE11_MATH_MODULES() { return [
       keyIdea: 'Absolute value is distance from zero.\nSplit into a positive case and a negative case, solve both, check both.',
       example: { kind: 'numberline', from: -3, to: 9, marks: [-1, 7], caption: 'Four steps from 3 in either direction: -1 and 7.' , formula: '|x − 3| = 4', another: 'Absolute value is distance, and distance has no direction. |x - 3| = 4 asks which numbers are 4 steps from 3. Four steps right is 7, four steps left is -1. Two answers, always.'},
     },
-    sources: ['Aligned with Texas TEKS 2A.6D (solve absolute value linear equations) and Common Core A-CED.A.1 (create equations in one variable and use them to solve problems).'],
+    sources: ['Aligned with Texas TEKS 2A.6E (solve absolute value linear equations) and Common Core A-CED.A.1 (create equations in one variable and use them to solve problems).'],
     generators: ['g11-absolute-solve', 'g11-absolute-value-of', 'g11-absolute-solve', 'g11-absolute-none', 'g11-absolute-solve'],
   },
 ]; }
@@ -20160,7 +20160,7 @@ function TECHK_MODULES() { return [
     requires: ['first-next-then-last'],
     lesson: {
       // Earmark E5 part two, pass KR (TEKS 126.1(c)(3)(B), a design process with components such as asking questions,
-      // brainstorming or story boarding to identify and solve authentic problems with adult assistance, and (3)(A), personal
+      // brainstorming or storyboarding to identify and solve authentic problems with adult assistance, and (3)(A), personal
       // skills including following directions). The plan-build-test-fix loop is the one the section's introduction names.
       paragraphs: ['When something is not working, you can fix it the way a designer does. First, ask questions. The water bowl keeps tipping over, so why does it tip? What could hold it still? Next, think of lots of ideas, which is called brainstorming. A heavier bowl, a box around it, tape on the bottom. No idea is silly while you are brainstorming, because a silly idea can lead to a good one.', 'Then pick an idea and draw the plan in boxes, one step in each box. That is a story board, and it shows what to do first, next, then and last. Now build it with a grown-up, and test it. Does the bowl still tip? If it does, that is not a failure. It is information. Change the plan and try again. Designers call that fixing, and they do it over and over until it works.', 'A design needs directions too, so follow them. Listen to all the steps before you start, do them in order, and ask when you are not sure. A step done out of order can make the whole build fall down.', 'Ask, brainstorm, draw the plan, build it with a grown-up, test it and fix it. That is a design process, and it works for a tipping bowl, a tower of blocks and a problem you have not met yet.'],
       keyIdea: 'Ask questions, brainstorm lots of ideas, draw the plan in boxes, build it with a grown-up, test it and fix it. Follow the directions in order.',
@@ -20178,7 +20178,7 @@ function TECHK_MODULES() { return [
       ],
       pictures: [{ serial: 'P77', step: 1, alt: 'Children around a table calling out ideas while a teacher writes them on a chart, a water bowl in the middle' }, { serial: 'P78', step: 3, alt: 'A story board of four boxes drawn in crayon, a bowl, a box, tape and a hamster drinking' }],
     },
-    sources: ['Aligned with Texas TEKS Technology Applications 126.1(c)(3)(A) (practice personal skills, including following directions, needed to successfully implement design processes) and 126.1(c)(3)(B) (use a design process with components such as asking questions, brainstorming, or story boarding to identify and solve authentic problems with adult assistance), and CSTA K-12 CS Standards 1A-AP-12 (develop plans that describe a program\'s sequence of events, goals, and expected outcomes) and 1A-AP-14 (debug (identify and fix) errors in an algorithm or program that includes sequences and simple loops).'],
+    sources: ['Aligned with Texas TEKS Technology Applications 126.1(c)(3)(A) (practice personal skills, including following directions, needed to successfully implement design processes) and 126.1(c)(3)(B) (use a design process with components such as asking questions, brainstorming, or storyboarding to identify and solve authentic problems with adult assistance), and CSTA K-12 CS Standards 1A-AP-12 (develop plans that describe a program\'s sequence of events, goals, and expected outcomes) and 1A-AP-14 (debug (identify and fix) errors in an algorithm or program that includes sequences and simple loops).'],
     generators: ['tk-design', 'tk-directions', 'tk-design', 'tk-tap-design', 'tk-design'],
   },
 ]; }
@@ -20255,7 +20255,7 @@ function TECH6_MODULES() { return [
   },
 ]; }
 // Computer science for the 9 to 12 band (2026-09-29, pass FU), at grade 9: the parts of a machine, binary, the parts of a
-// program, and the working habits. Texas codes from §127.788, Fundamentals of Computer Science (the high school technology
+// program, and the working habits. Texas codes from §127.672, Fundamentals of Computer Science (numbered §127.788 until August 1, 2025; the high school technology
 // applications courses live in the career and technical education chapter since 2020); national codes CSTA level 3A.
 function TECH9_MODULES() { return [
   {
@@ -20272,7 +20272,7 @@ function TECH9_MODULES() { return [
           { text: 'The operating system is the building manager and the applications are the tenants. A tenant asks for water and power; nobody runs their own pipe to the street.', visual: { kind: 'flow', steps: ['application asks', 'operating system grants', 'hardware does it'] } },
           'Memory is fast because it is electric switches; a drive is slower because it has to keep its bits without power. That is the whole reason both exist.'] },
     },
-    sources: ['Aligned with TEKS Fundamentals of Computer Science 127.788(d)(6)(A) (identify and explain the function of basic computer components, including a CPU, storage and peripheral devices), 127.788(d)(6)(D) (describe the differences between an application and an operating system) and 127.788(d)(6)(E) (use input, processing, output and primary and secondary storage devices), and CSTA K-12 CS Standards 3A-CS-02.'],
+    sources: ['Aligned with TEKS Fundamentals of Computer Science 127.672(d)(6)(A) (identify and explain the function of basic computer components, including a CPU, storage and peripheral devices), 127.672(d)(6)(D) (describe the differences between an application and an operating system) and 127.672(d)(6)(E) (use input, processing, output and primary and secondary storage devices), and CSTA K-12 CS Standards 3A-CS-02.'],
     generators: ['t9-machine', 't9-machine', 't9-machine', 't9-machine', 't9-machine'],
   },
   {
@@ -20289,7 +20289,7 @@ function TECH9_MODULES() { return [
           { text: 'To write 22 in binary, ask each place from the largest: does 16 fit? Yes, 6 left. 8? No. 4? Yes, 2 left. 2? Yes, 0 left. 1? No. So 22 is 10110.', visual: { kind: 'flow', steps: ['16: yes', '8: no', '4: yes', '2: yes', '1: no'] } },
           'With n bits you can count to 2 to the n minus 1: four bits reach 15, eight reach 255, sixteen reach 65,535. Every extra bit doubles the range.'] },
     },
-    sources: ['Aligned with TEKS Fundamentals of Computer Science 127.788(d)(4)(B) (communicate an understanding of binary representation of data, perform conversions between decimal and binary number systems, and count in binary) and CSTA K-12 CS Standards 3A-DA-09.'],
+    sources: ['Aligned with TEKS Fundamentals of Computer Science 127.672(d)(4)(B) (communicate an understanding of binary representation of data, perform conversions between decimal and binary number systems, and count in binary) and CSTA K-12 CS Standards 3A-DA-09.'],
     generators: ['t9-binary', 't9-binary', 't9-binary', 't9-binary', 't9-binary'],
   },
   {
@@ -20306,7 +20306,7 @@ function TECH9_MODULES() { return [
           { text: 'Modulus is the clock: 15 hours after 10 is 1, because (10 + 15) % 12 is 1. Anything that wraps around is a modulus.', visual: { kind: 'flow', steps: ['10 + 15 = 25', '25 % 12', '1 o\'clock'] } },
           'The best tests are the edges: zero lives, an empty name, the highest score a byte can hold. Programs break at the edges, so that is where you look first.'] },
     },
-    sources: ['Aligned with TEKS Fundamentals of Computer Science 127.788(d)(4)(E) (identify and use the appropriate data type), 127.788(d)(4)(G) (use arithmetic operators, including integer division and modulus division), 127.788(d)(4)(I) (use conditional statements), 127.788(d)(4)(J) (use iteration) and 127.788(d)(4)(L) (test program solutions by investigating intended outcomes), and CSTA K-12 CS Standards 3A-AP-13 and 3A-AP-15.'],
+    sources: ['Aligned with TEKS Fundamentals of Computer Science 127.672(d)(4)(E) (identify and use the appropriate data type), 127.672(d)(4)(G) (use arithmetic operators, including integer division and modulus division), 127.672(d)(4)(I) (use conditional statements), 127.672(d)(4)(J) (use iteration) and 127.672(d)(4)(L) (test program solutions by investigating intended outcomes), and CSTA K-12 CS Standards 3A-AP-13 and 3A-AP-15.'],
     generators: ['t9-program', 't9-program', 't9-program', 't9-program', 't9-program'],
   },
   {
@@ -20323,7 +20323,7 @@ function TECH9_MODULES() { return [
           { text: 'Licenses are the rules on the box. Open source: use it, change it, share it under the same rules. Freeware: use it, do not change it. Public domain: no rules at all.', visual: { kind: 'flow', steps: ['open source', 'freeware', 'public domain'] } },
           'Twelve random characters take longer to guess than the universe has existed; a word and a birthday take a lunch break. Length beats cleverness.'] },
     },
-    sources: ['Aligned with TEKS Fundamentals of Computer Science 127.788(d)(3)(B) (debug and solve problems using reference materials and effective strategies), 127.788(d)(5)(A) (discuss privacy and copyright laws and cite sources), 127.788(d)(5)(B) (compare non-copyright asset sharing options such as open source, freeware and public domain), 127.788(d)(5)(D) (explain the value of strong passwords and virus detection) and 127.788(d)(5)(F) (analyze how electronic media can affect reliability of information), and CSTA K-12 CS Standards 3A-AP-20, 3A-NI-05 and 3A-IC-29.'],
+    sources: ['Aligned with TEKS Fundamentals of Computer Science 127.672(d)(3)(B) (debug and solve problems using reference materials and effective strategies), 127.672(d)(5)(A) (discuss privacy and copyright laws and cite sources), 127.672(d)(5)(B) (compare non-copyright asset sharing options such as open source, freeware and public domain), 127.672(d)(5)(D) (explain the value of strong passwords and virus detection) and 127.672(d)(5)(F) (analyze how electronic media can affect reliability of information), and CSTA K-12 CS Standards 3A-AP-20, 3A-NI-05 and 3A-IC-29.'],
     generators: ['t9-craft', 't9-craft', 't9-craft', 't9-craft', 't9-craft'],
   },
 ]; }

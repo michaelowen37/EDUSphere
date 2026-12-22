@@ -136,6 +136,8 @@ const PICTURE_NAMES = {
   // Pass ON (engineer E1): a ball, a blue ball, a box, a wagon and a toy car, and the hand, the foot or the wall with them (Push and pull and
   // Start, stop and turn): a line names every thing its picture shows, each by its own word (on1Heard, on1Nouns).
   move: { every: true, unnamed: (h, said) => L.on1Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.on1Heard(t)})\\b`, 'i').test(said)).map((t) => `the ${t}`) },
+  // The weather (pass ON, engineer E2): a line showing a day's weather, a season or a thing names it (rain or rainy, fall, the umbrella).
+  weather: { every: true, unnamed: (h, said) => L.on2Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.on2Heard(t)})\\b`, 'i').test(said)).map((t) => `the ${t}`) },
 };
 // Every other kind a lesson line shows, with its reason: none is a drawn thing a word names. A pair and a row are on neither list, since
 // they only hold other pictures, which the judge walks into.

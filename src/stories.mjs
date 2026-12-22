@@ -13559,6 +13559,8 @@ export const COLOR_PAGES = {
   // the grass toward a little brick wall, a toy car nearby. No people, nothing small, no rope or string, no road, and no letter or numeral.
   'push-and-pull': ['D381', 'A little red wagon with a long handle, a big ball and a cardboard box sitting together on a rug, drawn as an outline to color'],
   'start-stop-turn': ['D382', 'A big ball rolling across the grass toward a little brick wall, three short lines behind it to show it rolling, and a toy car on the grass nearby, drawn as an outline to color'],
+  'what-is-the-weather': ['D383', 'A little house with a pointed roof beside a round tree, two puffy clouds with big raindrops falling from them, and an open umbrella standing on the grass beside a puddle, drawn as an outline to color'],
+  'day-night-seasons': ['D384', 'A big tree in fall with four big leaves falling from it, a little pile of leaves on the grass under it, a bench beside it and one puffy cloud above, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

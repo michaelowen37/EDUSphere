@@ -7009,14 +7009,14 @@ function PREK3_MODULES() { return [
         { say: 'Dalia pushes the ball with her hand, and it rolls away from her hand.', show: { kind: 'move', show: 'push.ball.left' } },
         { say: 'A kick is a push with your foot. Dalia kicks the ball, and it rolls away from her foot.', show: { kind: 'move', show: 'kick.ball.left' } },
         { say: 'Dalia pulls her wagon by its handle, and the wagon comes toward her hand.', show: { kind: 'move', show: 'pull.wagon.right' } },
-        { say: 'She pushes her toy car, and away it rolls! Then she pulls it by its string, and the car comes back toward her hand.', show: { kind: 'pair', a: { kind: 'move', show: 'push.car.left' }, b: { kind: 'move', show: 'pull.car.left' } } },
+        { say: 'She pushes her toy car, and away it rolls! Then she pulls it by its string, and the car comes back toward her hand.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'push.car.left' }, b: { kind: 'move', show: 'pull.car.left' } } },
         { say: 'A thing that nobody pushes or pulls stays still. Nobody pushes or pulls the box, so it stays right where it is.', show: { kind: 'move', show: 'thing.box' } },
         // The which kind, both ways, in its bank's own words, each with its answer next.
-        { say: 'Which picture shows a push? The push, where the hand moves the box away! Which picture shows a pull? The pull, where the hand brings the box toward it.', show: { kind: 'pair', a: { kind: 'move', show: 'push.box.left' }, b: { kind: 'move', show: 'pull.box.right' } } },
+        { say: 'Which picture shows a push? The push, where the hand moves the box away! Which picture shows a pull? The pull, where the hand brings the box toward it.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'push.box.left' }, b: { kind: 'move', show: 'pull.box.right' } } },
         // The way kind: a push, a pull and a kick, the picture before it moves, then the way it goes.
-        { say: 'Dalia pushes the ball. Which way will it go? It rolls away from her hand, since a push moves a thing away from you!', show: { kind: 'pair', a: { kind: 'move', show: 'hand.ball.left' }, b: { kind: 'move', show: 'go.ball.right' } } },
-        { say: 'Dalia pulls the box by its rope. Which way will it go? Toward her hand, since a pull brings a thing toward you.', show: { kind: 'pair', a: { kind: 'move', show: 'grip.box.right' }, b: { kind: 'move', show: 'go.box.right' } } },
-        { say: 'Dalia kicks the ball. Which way will it go? Away from her foot, since a kick is a push with your foot.', show: { kind: 'pair', a: { kind: 'move', show: 'foot.ball.right' }, b: { kind: 'move', show: 'go.ball.left' } } },
+        { say: 'Dalia pushes the ball. Which way will it go? It rolls away from her hand, since a push moves a thing away from you!', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'hand.ball.left' }, b: { kind: 'move', show: 'go.ball.right' } } },
+        { say: 'Dalia pulls the box by its rope. Which way will it go? Toward her hand, since a pull brings a thing toward you.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'grip.box.right' }, b: { kind: 'move', show: 'go.box.right' } } },
+        { say: 'Dalia kicks the ball. Which way will it go? Away from her foot, since a kick is a push with your foot.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'foot.ball.right' }, b: { kind: 'move', show: 'go.ball.left' } } },
         // The name kind, both answers.
         { say: 'Dalia moves her wagon. Is it a push or a pull? Pull! Her hand brings the wagon toward it, so it is a pull.', show: { kind: 'move', show: 'pull.wagon.left' } },
         { say: 'Dalia moves her toy car. Is it a push or a pull? Push! Her hand moves the toy car away from her, so it is a push.', show: { kind: 'move', show: 'push.car.right' } },
@@ -7028,7 +7028,7 @@ function PREK3_MODULES() { return [
         { say: 'Listen. Nobody pushes or pulls the wagon. Which picture shows the wagon now? The wagon standing still, right where it is, since nobody moves it!', show: { kind: 'move', show: 'thing.wagon' } },
         { say: 'We push and pull our toys, the ball, the box, the wagon and the toy car. We never push or pull a friend.', show: { kind: 'move', show: 'row.ball.box.wagon.car' } },
         { say: 'Now you try, with your grown-up. Push a ball, and pull a wagon by its handle. Which way does each one go?', show: null },
-        { say: 'A push moves the box away from the hand, and a pull brings the box toward the hand. When nobody pushes or pulls a thing, it stays still.', show: { kind: 'pair', a: { kind: 'move', show: 'push.box.left' }, b: { kind: 'move', show: 'pull.box.left' } } },
+        { say: 'A push moves the box away from the hand, and a pull brings the box toward the hand. When nobody pushes or pulls a thing, it stays still.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'push.box.left' }, b: { kind: 'move', show: 'pull.box.left' } } },
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.B.2 (explores the movement of objects.), in part, since the lesson teaches that things move when something pushes or pulls them, that a push moves a thing away from you and a pull brings a thing toward you, that a ball rolls away when it is pushed, that a kick is a push with the foot, that a wagon comes toward you when you pull its handle, and that a thing that nobody pushes or pulls stays still, with a ball, a box, a wagon and a toy car, and asks the child which picture shows a push or a pull, which way a thing pushed, kicked or pulled will go, whether a thing is pushed or pulled, yes or no about a thing that moves or stays still and about a picture, and which picture shows a thing in a story heard, with a turn of the child\'s own to push a ball and pull a wagon with a grown-up, while the child\'s own exploring of how things move is the child\'s own, which the app cannot see (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes things moving when they are pushed or pulled, by sight, while the other senses, the descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
@@ -11387,34 +11387,34 @@ function PREK_MODULES() { return [
       pictures: [{ serial: 'P263', alt: 'A small boy with straight black hair sticking up in a little tuft and warm tan skin in a tangerine hoodie, standing on the grass of a sunny park and kicking a big red ball back across the grass, a cardboard box and a toy car on the grass beside him, his mom right beside him, a few steps away, a woman with honey-blond hair pinned up with a big clip and fair skin in a teal jacket, her hands held out to catch, both smiling', step: 0 }],
       script: [
         { say: 'Hiro plays ball with his mom in the park. He has a ball, a box and a toy car too, for pushing and pulling!', show: { kind: 'move', show: 'row.ball.box.car' } },
-        { say: 'A push moves a thing away from you, and a pull brings it toward you. The box is still. Hiro pushes it, and it starts to move, away from his hand.', show: { kind: 'pair', a: { kind: 'move', show: 'hand.box.left' }, b: { kind: 'move', show: 'push.box.left' } } },
-        { say: 'Now the box is still again, and Hiro pulls it by its rope. Which picture shows the box now? The box moving toward his hand, since a pull brings a thing toward you!', show: { kind: 'pair', a: { kind: 'move', show: 'grip.box.left' }, b: { kind: 'move', show: 'go.box.left' } } },
-        { say: 'The ball is still, and then Hiro pushes it. Which picture shows the ball now? The ball moving away from his hand, since a push moves a thing away! Will it start to move? Yes! Will it stay still? No, the push makes the ball start to move away from his hand.', show: { kind: 'pair', a: { kind: 'move', show: 'hand.ball.right' }, b: { kind: 'move', show: 'go.ball.left' } } },
+        { say: 'A push moves a thing away from you, and a pull brings it toward you. The box is still. Hiro pushes it, and it starts to move, away from his hand.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'hand.box.left' }, b: { kind: 'move', show: 'push.box.left' } } },
+        { say: 'Now the box is still again, and Hiro pulls it by its rope. Which picture shows the box now? The box moving toward his hand, since a pull brings a thing toward you!', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'grip.box.left' }, b: { kind: 'move', show: 'go.box.left' } } },
+        { say: 'The ball is still, and then Hiro pushes it. Which picture shows the ball now? The ball moving away from his hand, since a push moves a thing away! Will it start to move? Yes! Will it stay still? No, the push makes the ball start to move away from his hand.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'hand.ball.right' }, b: { kind: 'move', show: 'go.ball.left' } } },
         { say: 'A thing that nobody pushes or pulls stays still. The box is still, and nobody pushes or pulls it. Which picture shows the box now? The box standing still, right where it was. It is not going to the left or to the right!', show: { kind: 'move', show: 'thing.box' } },
         // A push can stop a moving thing: the catch, in the change bank's words.
-        { say: 'A push can stop a moving thing too. The ball rolls toward Hiro, and he catches it with his hands. Which picture shows the ball now? The ball standing still, since his hands push against it until it stops!', show: { kind: 'pair', a: { kind: 'move', show: 'meet.ball.right.hands' }, b: { kind: 'move', show: 'thing.ball' } } },
+        { say: 'A push can stop a moving thing too. The ball rolls toward Hiro, and he catches it with his hands. Which picture shows the ball now? The ball standing still, since his hands push against it until it stops!', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'meet.ball.right.hands' }, b: { kind: 'move', show: 'thing.ball' } } },
         // A push can make a moving thing change direction: the kick.
-        { say: 'A push can make a moving thing change direction, and go a new way. The ball rolls toward Hiro, and this time he kicks it. Which picture shows the ball now? The ball rolling back the other way, away from his foot!', show: { kind: 'pair', a: { kind: 'move', show: 'meet.ball.left.foot' }, b: { kind: 'move', show: 'go.ball.right' } } },
-        { say: 'The ball rolls toward Hiro, and he steps out of its way. Which picture shows the ball now? The ball rolling on the same way, since nothing stops it or turns it.', show: { kind: 'pair', a: { kind: 'move', show: 'meet.ball.right.none' }, b: { kind: 'move', show: 'go.ball.right' } } },
+        { say: 'A push can make a moving thing change direction, and go a new way. The ball rolls toward Hiro, and this time he kicks it. Which picture shows the ball now? The ball rolling back the other way, away from his foot!', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'meet.ball.left.foot' }, b: { kind: 'move', show: 'go.ball.right' } } },
+        { say: 'The ball rolls toward Hiro, and he steps out of its way. Which picture shows the ball now? The ball rolling on the same way, since nothing stops it or turns it.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'meet.ball.right.none' }, b: { kind: 'move', show: 'go.ball.right' } } },
         { say: 'Once more, the ball rolls toward Hiro, and he catches it with his hands. Does it stop? Yes! Does it change direction? No, his hands stop it, so it does not go a new way.', show: { kind: 'move', show: 'meet.ball.left.hands' } },
         // A collision: the thing that is hit starts to move the way the bump goes, and a wall sends a ball back.
         { say: 'When two things bump, that is a collision. The ball rolls into the blue ball. Does the blue ball start to roll? Yes! Does the blue ball stay still? No, the thing that is hit starts to move the way the bump goes.', show: { kind: 'move', show: 'bump.ball.blue.right' } },
         // Nothing bumps the blue ball, the story the yes or no bank tells beside the bump, modeled first (pass ON, so no word of its
         // question tells its answer; the lesson brief's item 9).
         { say: 'Now the blue ball is still, and nothing bumps it. Does the blue ball start to roll? No! It stays still, since nothing bumps it.', show: { kind: 'move', show: 'thing.blue' } },
-        { say: 'The ball rolls into the blue ball. Which picture shows the blue ball now? The blue ball rolling the same way, since the ball bumps it!', show: { kind: 'pair', a: { kind: 'move', show: 'bump.ball.blue.right' }, b: { kind: 'move', show: 'go.blue.right' } } },
-        { say: 'The toy car rolls into the ball. Which picture shows the ball now? The ball rolling the same way, since the car bumps it.', show: { kind: 'pair', a: { kind: 'move', show: 'bump.car.ball.left' }, b: { kind: 'move', show: 'go.ball.left' } } },
-        { say: 'The ball rolls into the wall. Which picture shows the ball now? The ball rolling back the other way, since it bumps the wall and bounces back!', show: { kind: 'pair', a: { kind: 'move', show: 'bump.ball.wall.right' }, b: { kind: 'move', show: 'go.ball.left' } } },
+        { say: 'The ball rolls into the blue ball. Which picture shows the blue ball now? The blue ball rolling the same way, since the ball bumps it!', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'bump.ball.blue.right' }, b: { kind: 'move', show: 'go.blue.right' } } },
+        { say: 'The toy car rolls into the ball. Which picture shows the ball now? The ball rolling the same way, since the car bumps it.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'bump.car.ball.left' }, b: { kind: 'move', show: 'go.ball.left' } } },
+        { say: 'The ball rolls into the wall. Which picture shows the ball now? The ball rolling back the other way, since it bumps the wall and bounces back!', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'bump.ball.wall.right' }, b: { kind: 'move', show: 'go.ball.left' } } },
         { say: 'The ball rolls into the wall. Does it bounce back? Yes! Does it keep rolling the same way? No, the wall is in its way, so it bounces back.', show: { kind: 'move', show: 'bump.ball.wall.left' } },
         // Nothing in the ball's way, the story the yes or no bank tells beside the wall, modeled first (pass ON, as above).
         { say: 'Now the ball rolls, and nothing is in its way. Does it bounce back? No, it keeps on rolling the same way!', show: { kind: 'move', show: 'meet.ball.right.none' } },
         // How far: a hard push and a gentle push, where each one stops.
-        { say: 'A hard push sends a thing far, and a gentle push sends it only a little way. Hiro gives the ball a hard push. Which picture shows where it stops? The ball far from his hand, since a hard push sends it far!', show: { kind: 'pair', a: { kind: 'move', show: 'hand.ball.left' }, b: { kind: 'move', show: 'rest.ball.left.far' } } },
-        { say: 'Hiro gives the box a gentle push. Which picture shows where it stops? The box close to his hand, since a gentle push sends it only a little way.', show: { kind: 'pair', a: { kind: 'move', show: 'hand.box.right' }, b: { kind: 'move', show: 'rest.box.right.near' } } },
+        { say: 'A hard push sends a thing far, and a gentle push sends it only a little way. Hiro gives the ball a hard push. Which picture shows where it stops? The ball far from his hand, since a hard push sends it far!', show: { kind: 'move', show: 'rest.ball.left.far' } },
+        { say: 'Hiro gives the box a gentle push. Which picture shows where it stops? The box close to his hand, since a gentle push sends it only a little way.', show: { kind: 'move', show: 'rest.box.right.near' } },
         { say: 'Hiro puts his hand on the ball and gives it a gentle push. Will it go far? No! Will it stop close by? Yes, a gentle push sends the ball only a little way.', show: { kind: 'move', show: 'hand.ball.right' } },
         { say: 'Stop a rolling ball with your hands or your feet. Never step in front of a moving swing, and roll the ball to a friend, never at one.', show: { kind: 'move', show: 'meet.ball.right.hands' } },
         { say: 'Now you try, with your grown-up. Roll a ball to each other, then stop it, kick it back, or let it roll!', show: null },
-        { say: 'A push or a pull can make a thing start, stop or change direction. A kick sends the ball away from the foot, and a ball that bumps a wall bounces back.', show: { kind: 'pair', a: { kind: 'move', show: 'kick.ball.left' }, b: { kind: 'move', show: 'bump.ball.wall.right' } } },
+        { say: 'A push or a pull can make a thing start, stop or change direction. A kick sends the ball away from the foot, and a ball that bumps a wall bounces back.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'kick.ball.left' }, b: { kind: 'move', show: 'bump.ball.wall.right' } } },
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.B.2 (investigates cause and effect of push/pull/collision that makes objects start, stop, and change direction and position.), in part, since the lesson teaches that a push moves a thing away from you and a pull brings it toward you, that a push or a pull can make a still thing start to move, make a rolling ball stop or change direction, that a thing nobody pushes or pulls stays still and a rolling ball that nothing stops rolls on the same way, that in a collision the thing that is hit starts to move the way the bump goes and a ball that rolls into a wall bounces back, and that a hard push sends a thing farther than a gentle one, so it changes where the thing ends up, with a ball, a box and a toy car, and asks the child which picture shows a still thing after a push, a pull or nothing, a rolling ball after a catch, a kick or nothing, the thing that is hit after a bump, and where a hard or a gentle push stops a thing, and yes or no about each, with a turn of the child\'s own to roll a ball with a grown-up and stop it, kick it back or let it roll, while the child\'s own investigating of these causes and effects is the child\'s own, which the app cannot see (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes, by sight, how a push, a pull or a bump changes the way a thing moves, while the detailed descriptions, which are the child\'s own talk, and the pictures wait (EARMARKS E13).'],
@@ -44444,7 +44444,7 @@ Object.assign(GENERATORS, {
 //   - a bump: a rolling thing runs into a still ball, and the ball it hits starts to roll the same way (nothing is said or drawn of what
 //     the one that bumps does next, since that depends on the two things);
 //   - a wall: a rolling ball runs into a wall and bounces back the other way;
-//   - a hard push sends the thing farther than a gentle one, on the same floor (ON1_REST: far 104 and close 50 from the hand's edge).
+//   - a hard push sends the thing farther than a gentle one, on the same floor (ON1_REST: far 86 and close 40 from where it began).
 // A thing with a front (the toy car, and the wagon, whose handle is at its front) always faces the way it moves (EARMARKS A267: a mover
 // faces its arrow), and a still one faces right; a ball and a box have no front, so nothing but the arrow tells the way. The hand is
 // drawn in the feeling faces' yellow on a blue sleeve, as Show how many's hands are, so no child's own skin is the one drawn.
@@ -44467,8 +44467,11 @@ export const on1Way = (act, side) => (!on1Side(side) ? null : act === 'push' || 
 // What a rolling thing does next (dir, the way it rolls): who meets it (hands catch it, a foot kicks it, nobody lets it roll), or what it
 // runs into (a still ball starts to roll the same way; a wall sends it back). Returns the way it moves after, or null for still.
 export const on1After = (what, dir) => (!on1Side(dir) ? null : what === 'hands' ? null : what === 'foot' || what === 'wall' ? on1Other(dir) : what === 'none' || what === 'ball' || what === 'blue' ? dir : null);
-// How far from the hand a pushed thing stops, from the edge of the hand: a hard push far, a gentle one close.
-export const ON1_REST = { far: 104, near: 50 };
+// How far a pushed thing goes before it stops, from where it began: a hard push far, a gentle one close.
+export const ON1_REST = { far: 86, near: 40 };
+// Every scene but the row is one size, ON1_W wide, and shown from ON1_TOP down (nothing is drawn above it but a leg going up), so the
+// tiles of a question and the two pictures of a line are one shape and the things in them one size.
+export const ON1_W = 150; export const ON1_TOP = 26;
 // A token read: its kind and parts, or null for one the scenes do not draw.
 //   row.ball.box.wagon.car     the things side by side, still
 //   thing.box                  the box alone, still (nobody pushes or pulls it)
@@ -44510,37 +44513,39 @@ export const on1Facts = (token) => { const s = on1Read(token); if (!s) return nu
 const on1R = (v) => Math.round(v * 10) / 10;
 const on1Thing = (t, x, face = null) => ({ what: 'thing', t, x: on1R(x), y: ON1_FLOOR, w: ON1_THINGS[t].w, h: ON1_THINGS[t].h, face: ON1_THINGS[t].front ? face || 'right' : null });
 const on1Edge = (t, x, side) => on1R(x + (side === 'left' ? -1 : 1) * (ON1_THINGS[t].w / 2));
-// An arrow over a moving thing, from a little behind its middle to past its front, the way it moves, with three short lines trailing.
-const on1Arrow = (t, x, dir) => { const g = dir === 'right' ? 1 : -1; const y = ON1_FLOOR - ON1_THINGS[t].h - 14; const x0 = x - g * 14; const x1 = x + g * (ON1_THINGS[t].w / 2 + 16);
-  return [{ what: 'arrow', x0: on1R(x0), x1: on1R(x1), y, dir }, { what: 'trail', x: on1R(x - g * (ON1_THINGS[t].w / 2 + 4)), y: ON1_FLOOR - ON1_THINGS[t].h / 2, dir }]; };
+// An arrow over a moving thing (over the wagon's raised handle too), from a little behind its middle to past its front, the way it moves,
+// with three short lines trailing behind it; a push or a kick has the hand or the foot there instead, so it draws no trail (alone).
+const on1Arrow = (t, x, dir, alone = true) => { const g = dir === 'right' ? 1 : -1; const y = ON1_FLOOR - (t === 'wagon' ? 38 : ON1_THINGS[t].h) - 12; const x0 = x - g * 14; const x1 = x + g * (ON1_THINGS[t].w / 2 + 16);
+  return [{ what: 'arrow', x0: on1R(x0), x1: on1R(x1), y, dir }, ...(alone ? [{ what: 'trail', x: on1R(x - g * (ON1_THINGS[t].w / 2 + 4)), y: ON1_FLOOR - ON1_THINGS[t].h / 2, dir }] : [])]; };
 export const on1Scene = (token) => { const s = on1Read(token); if (!s) return null; const facts = on1Facts(token); const pieces = [];
   const floor = (w) => ({ what: 'floor', y: ON1_FLOOR, w });
   if (s.kind === 'row') { const w = 70 * s.ts.length; pieces.push(floor(w)); s.ts.forEach((t, i) => pieces.push(on1Thing(t, 35 + 70 * i))); return { w, h: 110, pieces, facts, token }; }
-  // A tile: the thing alone in the middle, still or moving (its arrow and its trail), 150 wide.
-  if (s.kind === 'thing' || s.kind === 'go') { const x = 75; pieces.push(floor(150), on1Thing(s.t, x, s.kind === 'go' ? s.dir : null)); if (s.kind === 'go') pieces.push(...on1Arrow(s.t, x, s.dir)); return { w: 150, h: 110, pieces, facts, token }; }
+  // The thing alone in the middle, still or moving (its arrow and its trail).
+  const mid = ON1_W / 2; const w = ON1_W;
+  if (s.kind === 'thing' || s.kind === 'go') { const x = mid; pieces.push(floor(w), on1Thing(s.t, x, s.kind === 'go' ? s.dir : null)); if (s.kind === 'go') pieces.push(...on1Arrow(s.t, x, s.dir)); return { w, h: 110, pieces, facts, token }; }
   // A hand, a grip or a foot on one side of the thing, the thing near the middle; the hand on the floor's level for a box, at the ball's
   // middle for a ball, and at the end of the rope, the handle or the string for a pull, which runs from the thing's side to the hand.
   if (['push', 'pull', 'kick', 'hand', 'grip', 'foot'].includes(s.kind)) { const g = s.side === 'left' ? -1 : 1; const T = ON1_THINGS[s.t]; const moving = facts.moving;
-    const pull = s.kind === 'pull' || s.kind === 'grip'; const x = 115 - g * (pull ? 22 : 12); const face = T.front ? (moving ? facts.dir : pull ? s.side : on1Other(s.side)) : null;
-    pieces.push(floor(230), on1Thing(s.t, x, face)); const edge = on1Edge(s.t, x, s.side);
+    const pull = s.kind === 'pull' || s.kind === 'grip'; const x = mid - g * (pull ? 26 : 8); const face = T.front ? (moving ? facts.dir : pull ? s.side : on1Other(s.side)) : null;
+    pieces.push(floor(w), on1Thing(s.t, x, face)); const edge = on1Edge(s.t, x, s.side);
     if (pull) { const reach = 52; const hx = on1R(edge + g * reach); const hy = ON1_FLOOR - (s.t === 'wagon' ? 34 : s.t === 'car' ? 14 : 18);
       pieces.push({ what: T.held, from: [edge, ON1_FLOOR - (s.t === 'wagon' ? 16 : s.t === 'car' ? 12 : 16)], to: [hx, hy] }, { what: 'fist', x: hx, y: hy, side: s.side }); }
     else if (s.kind === 'kick' || s.kind === 'foot') pieces.push({ what: 'foot', x: edge, y: ON1_FLOOR, side: s.side });
     else pieces.push({ what: 'palm', x: edge, y: on1R(ON1_FLOOR - T.h / 2), side: s.side });
-    if (moving) pieces.push(...on1Arrow(s.t, x, facts.dir));
-    return { w: 230, h: 110, pieces, facts, token }; }
+    if (moving) pieces.push(...on1Arrow(s.t, x, facts.dir, pull));
+    return { w, h: 110, pieces, facts, token }; }
   // A rolling ball and who is in its way: two hands, a foot, or nobody, on the side it rolls toward.
-  if (s.kind === 'meet') { const g = s.dir === 'right' ? 1 : -1; const x = 115 - g * 40; pieces.push(floor(230), on1Thing('ball', x), ...on1Arrow('ball', x, s.dir));
-    const at = on1R(115 + g * 62); if (s.who === 'hands') pieces.push({ what: 'palms', x: at, y: ON1_FLOOR - 15, side: s.dir }); if (s.who === 'foot') pieces.push({ what: 'foot', x: at, y: ON1_FLOOR, side: s.dir });
-    return { w: 230, h: 110, pieces, facts, token }; }
+  if (s.kind === 'meet') { const g = s.dir === 'right' ? 1 : -1; const x = mid - g * 38; pieces.push(floor(w), on1Thing('ball', x), ...on1Arrow('ball', x, s.dir));
+    const at = on1R(mid + g * 45); if (s.who === 'hands') pieces.push({ what: 'palms', x: at, y: ON1_FLOOR - 15, side: s.dir }); if (s.who === 'foot') pieces.push({ what: 'foot', x: at, y: ON1_FLOOR, side: s.dir });
+    return { w, h: 110, pieces, facts, token }; }
   // A rolling thing and what it runs into, ahead of it: a still ball, or a wall at the scene's edge.
-  if (s.kind === 'bump') { const g = s.dir === 'right' ? 1 : -1; const x = 115 - g * 44; pieces.push(floor(230), on1Thing(s.t, x, s.dir), ...on1Arrow(s.t, x, s.dir));
-    if (s.hit === 'wall') pieces.push({ what: 'wall', x: s.dir === 'right' ? 206 : 0, w: 24 }); else pieces.push(on1Thing(s.hit, on1R(115 + g * 52)));
-    return { w: 230, h: 110, pieces, facts, token }; }
+  if (s.kind === 'bump') { const g = s.dir === 'right' ? 1 : -1; const x = mid - g * 32; pieces.push(floor(w), on1Thing(s.t, x, s.dir), ...on1Arrow(s.t, x, s.dir));
+    if (s.hit === 'wall') pieces.push({ what: 'wall', x: s.dir === 'right' ? w - 24 : 0, w: 24 }); else pieces.push(on1Thing(s.hit, on1R(mid + g * 40)));
+    return { w, h: 110, pieces, facts, token }; }
   // Where a pushed thing stopped: the hand at one edge, a dashed mark where the thing was, and the thing, still, far or close.
-  const g = s.side === 'left' ? 1 : -1; const T = ON1_THINGS[s.t]; const hand = s.side === 'left' ? 20 : 210; const start = on1R(hand + g * (T.w / 2));
-  const x = on1R(start + g * (s.far ? ON1_REST.far : ON1_REST.near)); pieces.push(floor(230), { what: 'mark', x: start, w: T.w }, { what: 'palm', x: hand, y: on1R(ON1_FLOOR - T.h / 2), side: s.side }, on1Thing(s.t, x));
-  return { w: 230, h: 110, pieces, facts, token }; };
+  const g = s.side === 'left' ? 1 : -1; const T = ON1_THINGS[s.t]; const hand = s.side === 'left' ? 20 : w - 20; const start = on1R(hand + g * (T.w / 2));
+  const x = on1R(start + g * (s.far ? ON1_REST.far : ON1_REST.near)); pieces.push(floor(w), { what: 'mark', x: start, w: T.w }, { what: 'palm', x: hand, y: on1R(ON1_FLOOR - T.h / 2), side: s.side }, on1Thing(s.t, x));
+  return { w, h: 110, pieces, facts, token }; };
 // A tile or a picture said as its lines say it (describeChoice, and a screen reader): the box, still; the box going to the left; a push,
 // the hand moving the box away; a pull, the hand bringing the box toward it; the ball rolling to the right, toward two hands.
 export const on1Name = (t) => (on1Has(t) ? ON1_THINGS[t].name : t);

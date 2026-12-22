@@ -283,6 +283,80 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   ok('the TEKS row check fails a word changed, a code naming another standard, a numbered part quoting its stem, an ending left unchanged and two rows as they stood before pass ON (6.10D quoting 6.9D, 3.10D.iv no code), and passes a row in the form', nearMisses.every(Boolean) && inForm === null);
   if (!nearMisses.every(Boolean) || inForm) console.log(nearMisses.map((x, i) => `near miss ${i + 1}: ${x || 'PASSED'}`).join('\n'), '\nrow in form:', inForm || 'passes');
 }
+// The saved TEKS held to the agency's own words, offline (pass ON, the accuracy read A1). Pass ON first read the TEKS from Cornell's
+// mirror, which joined words TEA prints apart ("textevidence", "andgenre", "contrastingideas", "andtheories"), broke accented letters
+// ("dÃ©jÃ vu") and wrote two symbols as words; three plan rows quoted the slips, and the row check above then required them. The
+// files were held line by line to TEA's chapter PDFs (tools/teks-pdf-check.mjs, which needs the PDFs and the network), and that
+// tool wrote docs/standards/tea-teks-pdf-words.txt, every word TEA prints in the saved sections' knowledge and skills. Here, with no
+// network: every word of every saved line is in that list, and each saved file and the list are held by a digest, so a saved line
+// cannot change, nor a word be added to the list, unless the PDFs are read again (the README says how) and the digests changed with
+// it. Planted: "textevidence", "andgenre" and the broken "dÃ©jÃ", each caught; "text evidence", passed.
+{
+  const { createHash } = await import('node:crypto');
+  const { wordsOf, savedSections, SAVED_TEKS, WORDS_FILE } = await import('../tools/teks-pdf-check.mjs');
+  const at = (f) => new URL(`../docs/standards/${f}`, import.meta.url);
+  const TEA_WORDS = new Set(readFileSync(at(WORDS_FILE), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')));
+  const notTea = (words) => wordsOf(words).filter((w) => !TEA_WORDS.has(w));
+  const off = []; let lines = 0;
+  for (const f of SAVED_TEKS()) for (const [, rows] of savedSections(readFileSync(at(f), 'utf8'))) for (const r of rows) { lines += 1; const bad = notTea(r.words); if (bad.length) off.push(`${f} ${r.code}: ${bad.join(', ')}`); }
+  ok(`every word of every saved TEKS line is a word TEA's own PDFs print (pass ON; ${lines} lines in ${SAVED_TEKS().length} files, ${TEA_WORDS.size} words)`, off.length === 0 && lines >= 2477 && SAVED_TEKS().length === 8 && TEA_WORDS.size >= 3500, off.slice(0, 6).join(' | '));
+  const planted = [notTea('infer multiple themes within a text using textevidence;'), notTea('using a clear central idea andgenre characteristics and craft;'), notTea('such as pas de deux, status quo, dÃ©jÃ vu, avant-garde')];
+  ok('the TEA words check catches the mirror\'s slips ("textevidence", "andgenre", "dÃ©jÃ"), planted, and passes "text evidence"', planted.every((b) => b.length === 1) && notTea('infer multiple themes within a text using text evidence;').length === 0, JSON.stringify(planted));
+  // The digests of the files as they were last held to TEA's PDFs (pass ON, December 22, 2026). A change here goes with a new read.
+  const HELD = {
+    'tea-teks-elar-english-i-iv-2017.txt': '3a041694cfa5ad293d5eac82d0ab8b49df1488b595b1b2dbd29515c765f9ab9f',
+    'tea-teks-elar-k-8-2017.txt': '0356404288dedc4c26d1a9f9f09b2596cbd881f138580b8434fced192cd3a259',
+    'tea-teks-health-grade-4-2020.txt': '277a04b3f8ba8716d5997828853fd8f4b355708e2fa219902399c4cbe5cdc1d6',
+    'tea-teks-math-grade-6-precalculus-2012.txt': '2dff851ac25436085d4fc654344eaf390b63a51e126cfcc21f47c8c4b9a02111',
+    'tea-teks-music-grade-4-2013.txt': '61ef25b35f99bb20dc7a6bf985b7424a5ec76592dcaa99ad0b96856499827fd8',
+    'tea-teks-pdf-words.txt': '99f8de07470ee5bb7126f3bc1a6f3262cc7d64f3758af3edf5ca634e2b84443d',
+    'tea-teks-science-high-school.txt': 'cea0cbba0ed6900c93f8dac3d1e0a818ebcfcd8daefcae11070b6f0fdf1eb56b',
+    'tea-teks-science-k-8-2021.txt': '0e2503e4971c32bceb94f04fa20fd62a9fbd8317928b6449e95e3e24e2dd1634',
+    'tea-teks-technology-applications-grades-3-7-2022.txt': 'e8cd11f6e9d75b4ed9ddb540b99c4ee3e6c537d0cc227dc671b7972b073f2b1e',
+  };
+  const drift = [...SAVED_TEKS(), WORDS_FILE].filter((f) => HELD[f] !== createHash('sha256').update(readFileSync(at(f))).digest('hex'));
+  ok('each saved TEKS file and the TEA word list is byte for byte the copy last held to TEA\'s PDFs (pass ON; a change is read against the PDFs again with tools/teks-pdf-check.mjs, then its digest is changed here)', drift.length === 0 && Object.keys(HELD).length === SAVED_TEKS().length + 1, drift.join(', '));
+}
+// Every other plan whose TEKS text is saved (pass ON, the accuracy read A1): the high school Reading, Writing and Science plans,
+// grade 6 and Precalculus math, grade 4 health and music, and grades 3, 5, 6 and 7 Technology Applications. Each TEKS row is its
+// code's saved words in the row form, as the kindergarten to grade 8 check above holds its plans, except the rows named in
+// STILL_SHORT, which still paraphrase or cut their standard short and wait for a read of their lessons. That list may only shrink:
+// a listed row now in the form fails until it is taken off the list, and any other row out of the form fails. A row in these plans
+// filed under another framework with a code of the saved TEKS fails too, so a TEKS row cannot leave the check by its label. Proven on
+// the plans as A1 read them, with the files held to TEA's text: eleven rows outside the list failed (momentum's Phys.5D, satire's
+// E3.8D, music's (b)(1)(D), grade 6 Technology's six (b) rows, grade 3's 126.8(b)(1)(A), no standard, and grade 6 math's 6.2E,
+// which wrote the mirror's "is not equal to" for TEA's sign).
+{
+  const read = (f) => readFileSync(new URL(`../docs/standards/${f}`, import.meta.url), 'utf8');
+  const saved = (f) => new Map(read(f).split('\n').filter((l) => l && !l.startsWith('#') && l.includes('\t')).map((l) => [l.slice(0, l.indexOf('\t')), l.slice(l.indexOf('\t') + 1)]));
+  const FILE = { ENG: saved('tea-teks-elar-english-i-iv-2017.txt'), HSS: saved('tea-teks-science-high-school.txt'), MATH: saved('tea-teks-math-grade-6-precalculus-2012.txt'),
+    HEALTH: saved('tea-teks-health-grade-4-2020.txt'), MUSIC: saved('tea-teks-music-grade-4-2013.txt'), TECH: saved('tea-teks-technology-applications-grades-3-7-2022.txt') };
+  // Which saved file a plan's TEKS rows quote, by its grade and subject.
+  const fileOf = (p) => (/^(9|10|11|12)$/.test(p.grade) && /^(Reading|Writing)$/.test(p.subject) ? 'ENG' : /^(9|10|11|12)$/.test(p.grade) && p.subject === 'Science' ? 'HSS'
+    : (p.grade === '6' || p.grade === '12') && p.subject === 'Math' ? 'MATH' : p.grade === '4' && p.subject === 'Health' ? 'HEALTH' : p.grade === '4' && p.subject === 'Music' ? 'MUSIC'
+      : /^(3|5|6|7)$/.test(p.grade) && p.subject === 'Technology' ? 'TECH' : null);
+  const rowForm = (w) => { let t = w.trim(); for (let m; (m = t.match(/(;\s*and|;|,|\.)$/)); ) t = t.slice(0, -m[0].length).trimEnd(); return t.charAt(0).toUpperCase() + t.slice(1) + '.'; };
+  const STILL_SHORT = ['6 Math 6.8D', '6 Math 6.10A', '6 Math 6.12C', '12 Math P.2G', '12 Math P.2I', '12 Math P.4A', '10 Science Chem.5A', '10 Science Chem.8A'];
+  const offRow = (key, map, row) => { const words = map.get(row.code); return words === undefined ? `${key} is no code of the saved TEKS ("${row.text}")` : row.text !== rowForm(words) ? `${key} reads "${row.text}" where the TEKS print "${words}"` : null; };
+  // One row judged: a TEKS code under another framework, a TEKS row out of the form (listed or not), or null for a row in order.
+  const judge = (p, row) => { const key = `${p.grade} ${p.subject} ${row.code}`; const map = FILE[fileOf(p)];
+    if (row.framework !== 'TEKS') return map.has(row.code) ? { relabeled: `${key} (${row.framework})` } : null;
+    const o = offRow(key, map, row); return o ? (STILL_SHORT.includes(key) ? { short: key } : { off: o }) : null; };
+  const plans = CURRICULUM.filter(fileOf); const off = []; const shortNow = []; const relabeled = []; let held = 0;
+  for (const p of plans) for (const row of p.standards) { if (row.framework === 'TEKS') held += 1; const j = judge(p, row);
+    if (j && j.off) off.push(j.off); if (j && j.short) shortNow.push(j.short); if (j && j.relabeled) relabeled.push(j.relabeled); }
+  const shrunk = STILL_SHORT.filter((k) => !shortNow.includes(k));
+  ok(`every TEKS row of the other plans whose text is saved is its code's words in the row form, but ${STILL_SHORT.length} listed rows that may only shrink (pass ON; ${held} rows in ${plans.length} plans)`,
+    off.length === 0 && shrunk.length === 0 && relabeled.length === 0 && held >= 120 && plans.length === 20, [...off, ...shrunk.map((k) => `${k} is in the form now: take it off STILL_SHORT`), ...relabeled.map((k) => `${k} carries a TEKS code under another framework`)].join(' | '));
+  // Near misses it must fail: the momentum row as it stood (a code naming another standard), a grade 6 Technology row under (b), the
+  // introduction, and a row filed under the other framework with a TEKS code; and a row in the form, which it must pass.
+  const physics = { grade: '11', subject: 'Science' }; const tech6 = { grade: '6', subject: 'Technology' };
+  const near = [judge(physics, { framework: 'TEKS', code: 'Phys.5D', text: 'Calculate and describe the conservation of momentum in one dimension.' }),
+    judge(tech6, { framework: 'TEKS', code: '126.17(b)(8)(A)', text: 'Identify the impact of a digital footprint.' }),
+    judge(tech6, { framework: 'CCSS', code: '126.17(c)(8)(A)', text: 'Identify the impact of a digital footprint.' })];
+  const inForm = judge(tech6, { framework: 'TEKS', code: '126.17(c)(8)(A)', text: 'Identify the impact of a digital footprint.' });
+  ok('the other plans\' row check fails a code naming another standard (Phys.5D as momentum had it), a Technology row under subsection (b) and a TEKS code filed under another framework, and passes a row in the form', Boolean(near[0] && near[0].off && near[1] && near[1].off && near[2] && near[2].relabeled) && inForm === null, JSON.stringify(near));
+}
 // The standards map's rows, keyed and named by logic's planRowName (pass MS: round three's screen read found grade 3's two Art plans,
 // and grade 6's and grade 9's health beside their electives, sharing one key and one name, so a tap opened both; round four's code
 // read moved the rule from the screen to logic, where this test reads it). Every framework's plan is read as one list, the most any

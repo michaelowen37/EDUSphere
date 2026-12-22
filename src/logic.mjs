@@ -33226,7 +33226,9 @@ Object.assign(GENERATORS, {
   },
   'g12-half-life-left': (rng) => {
     const start = pick(rng, [80, 160, 320, 640]); const hl = pick(rng, [2, 3, 4, 5, 6]); const n = randInt(rng, 1, 4); const t = hl * n; const right = start / 2 ** n; // every start divides by sixteen, so the answer is whole
-    const wrongs = [start / 2, start / (2 * n), right * 2].filter((v) => v !== right);
+    // The wrong choices are the usual slips: halving once, dividing by twice the count (rounded to a whole number, as every other
+    // amount here is, since 160 divided by 6 would print 26.666666666666668), and halving one time too few.
+    const wrongs = [start / 2, Math.round(start / (2 * n)), right * 2].filter((v) => v !== right);
     return { type: 'choice', story: `${start} milligrams of a medicine have a half-life of ${hl} hours.`, prompt: `How much is left after ${t} hours?`, choices: shuffle(rng, [right, ...[...new Set(wrongs)].slice(0, 3)].map((v) => `${v} milligrams`)), answer: `${right} milligrams`,
       explain: `First, count the half-lives: ${t} ÷ ${hl} = **${n}**.\nThen, halve ${n} times: ${start} x (1/2)^${n} = **${right}**.`, visual: null, explainVisual: null };
   },

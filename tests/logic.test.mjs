@@ -29925,6 +29925,20 @@ const om6tKid = { sun: (q) => (q.choices.includes('Yes') ? (/\bsun\b/.test(q.pro
       && lastMissed[0] === 'p4-hold-room' && lastMissed.length <= 2 && !lastMissed.slice(1).includes('p4-hold-room') && afterReset.length === 0 && L.kindsHeld('holds-more') && L.MODULES.filter((m) => m.kindsHeld).length === 1,
     JSON.stringify({ knower, gap, gapNext, slip, oldRoom, reaskBad, spareShort, unchanged, otherChanged, otherMod: otherMod.id, lastMissed, afterReset }));
 })(); }
+// Numbers a person would write (pass ON, the accuracy read A1): every question of every bank, 100 seeds each, prints no number with
+// more than four decimal places in its choices, its answer, its prompt, its story or its reason. A machine's leftover digits read as
+// nonsense to a learner: g12-half-life-left offered "53.333333333333336 milligrams" as a wrong choice (160 divided by 6 left unrounded)
+// until this pass; on that tree this check names it and nothing else. Planted: that very choice, caught; a choice of 2.5, passed.
+{ await (async () => {
+  const LONG_DECIMAL = /\d\.\d{5,}/;
+  const longIn = (q) => [...(q.choices || []).map(String), String(q.answer), q.prompt || '', q.story || '', q.explain || ''].filter((t) => LONG_DECIMAL.test(t));
+  const found = []; let asked = 0;
+  for (const g of Object.keys(L.GENERATORS)) for (let s = 1; s <= 100; s += 1) { let q; try { q = L.generateQuestion(g, s); } catch (e) { break; } asked += 1; const bad = longIn(q); if (bad.length) { found.push(`${g} seed ${s}: ${bad[0].slice(0, 80)}`); break; } }
+  const planted = longIn({ choices: ['32 milligrams', '53.333333333333336 milligrams', '80 milligrams'], answer: '20 milligrams', prompt: 'How much is left after 6 hours?' });
+  const fine = longIn({ choices: ['2.5 liters', '5 liters'], answer: '2.5 liters', prompt: 'How much is left?' });
+  ok(`no bank prints a number with more than four decimal places in a choice, an answer, a prompt, a story or a reason (pass ON; ${asked} questions from ${Object.keys(L.GENERATORS).length} banks; the half-life slip planted, caught; 2.5 passed)`,
+    found.length === 0 && asked > 100000 && planted.length === 1 && fine.length === 0, found.slice(0, 8).join(' | '));
+})(); }
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;
   console.log(`memory: ${Math.round(process.resourceUsage().maxRSS / 1024)} MB held at the most (maxRSS), the highest heap read at a check ${Math.round(peakHeap / 1048576)} MB of its ${Math.round(limit / 1048576)} MB limit`); })(); }
 console.log(`\n${pass} passed, ${fail} failed`);

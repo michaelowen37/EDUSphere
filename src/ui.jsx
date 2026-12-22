@@ -3631,7 +3631,9 @@ const on2uiPieces = (sc, e, sw = 1, fw = 0) => sc.pieces.map((p, i) => {
   if (ON2_ITEMS.includes(p.what)) return on2uiItem(i, p.what, e);
   return null; });
 // One picture (weather:rainy on a line, weather:umbrella on a tile), at size pixels wide. A scene fills its box and wears a frame at least
-// about two screen pixels wide at any size; a thing stands alone, its own edge in e.
+// about two screen pixels wide at any size; a thing stands alone, its own edge in e. Since pass ON's merge (engineer M1) what is inside a
+// scene keeps dark outlines on a dark tile too, as a pushes and pulls scene does (ON1Move): the light ones broke winter's bare tree into
+// pieces against its pale sky; only the frame, which meets the dark tile, turns light.
 function ON2Weather({ show = '', size = 110, tile = false, paper = false }) {
   const e = tile && C.mode === 'dark' && !paper ? OH1_RIM : OH1_INK;
   const sc = on2Of(`weather:${show}`) ? on2Scene(show) : null; if (!sc) return null;
@@ -3639,7 +3641,7 @@ function ON2Weather({ show = '', size = 110, tile = false, paper = false }) {
   return (
     <svg viewBox={`0 0 ${sc.w} ${sc.h}`} width={size} height={Math.round((size * sc.h) / sc.w)} role="img" aria-label={describeChoice(`weather:${show}`)} data-weather={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
       {backdrop ? <clipPath id={`on2clip-${show}-${size}`}><rect x={fw / 2} y={fw / 2} width={sc.w - fw} height={sc.h - fw} rx="3" /></clipPath> : null}
-      <g clipPath={backdrop ? `url(#on2clip-${show}-${size})` : undefined}>{on2uiPieces(sc, e, Math.max(1, (2.2 * sc.w) / Math.max(1, size)), backdrop ? fw : 0)}</g>
+      <g clipPath={backdrop ? `url(#on2clip-${show}-${size})` : undefined}>{on2uiPieces(sc, backdrop ? OH1_INK : e, Math.max(1, (2.2 * sc.w) / Math.max(1, size)), backdrop ? fw : 0)}</g>
       {backdrop ? <rect x={fw / 2} y={fw / 2} width={sc.w - fw} height={sc.h - fw} rx="3" fill="none" stroke={e} strokeWidth={fw} /> : null}
     </svg>
   );

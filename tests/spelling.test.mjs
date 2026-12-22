@@ -43,7 +43,7 @@ for (const file of ['src/logic.mjs', 'src/ui.jsx']) {
   const src = readFileSync(file, 'utf8');
   // Comments are for developers and may quote anything; strip them so only prose is checked.
   // Identifiers are code, not prose: strip id fields, module id lists and requires lists before scanning.
-  const code = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1').replace(/\b(id|courseId|moduleId|toModuleId): '[^']*'/g, '').replace(/\b(requires|moduleIds|courseIds|generators): \[[^\]]*\]/g, '').replace(/\bSAY_ALONG_(?:LESSONS|WAITS) = \[[^\]]*\]/g, '').replace(LETTER_RUN, '').replace(QUOTED_AS_PRINTED, '');   // the standards' two phrases (pass ON), the say-along's module id lists (pass MT), and a run of letters (pass NE)
+  const code = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1').replace(/\b(id|courseId|moduleId|toModuleId): '[^']*'/g, '').replace(/\b(requires|moduleIds|courseIds|generators): \[[^\]]*\]/g, '').replace(/\bSAY_ALONG_(?:LESSONS|WAITS) = \[[^\]]*\]/g, '').replace(LETTER_RUN, '').replace(QUOTED_AS_PRINTED, 'the words as printed');   // the standards' two phrases (pass ON), the say-along's module id lists (pass MT), and a run of letters (pass NE)
   const strings = proseStrings(code);
   for (const [pattern, american, detect] of BRITISH) {
     const hits = strings.filter((t) => detect.test(t.replace(/\$\{[^}]*\}/g, 'X'))).slice(0, 3);
@@ -57,7 +57,7 @@ for (const file of ['src/logic.mjs', 'src/ui.jsx']) {
   ok(`${file}: no space before punctuation`, !strings.some((t) => spaced(t) && !/\.\.\./.test(t)), strings.filter((t) => spaced(t) && !/\.\.\./.test(t)).slice(0, 2).map((t) => JSON.stringify(t.slice(0, 60))).join(' | '));
 }
 ok('the two phrases quoted as Texas prints them are set aside whole, and the same slips in other words are not (pass ON, planted)',
-  /defence/.test('the common defence of the town'.replace(QUOTED_AS_PRINTED, '')) && / !/.test('Look at the Alamo !'.replace(QUOTED_AS_PRINTED, '')) && !/defence| !/.test('"provide for the common defence, promote the general Welfare" and "Remember the Alamo !"'.replace(QUOTED_AS_PRINTED, '')));
+  /defence/.test('the common defence of the town'.replace(QUOTED_AS_PRINTED, 'the words as printed')) && / !/.test('Look at the Alamo !'.replace(QUOTED_AS_PRINTED, 'the words as printed')) && !/defence| !/.test('"provide for the common defence, promote the general Welfare" and "Remember the Alamo !"'.replace(QUOTED_AS_PRINTED, 'the words as printed')));
 { const sample = "{ say: 'Four  letters.', show: { kind: 'letters', text: 'P  D  N  X' } }"; const left = proseStrings(sample.replace(LETTER_RUN, ''));
   ok('a run of single letters spaced two apart is layout, set aside, while a double space in the sentence beside it is still caught (pass NE; the sentence planted beside P  D  N  X)', left.length === 1 && /\S  \S/.test(left[0]) && !left.some((t) => t.includes('P  D'))); }
 // Since pass NE (pass ND's delivery found What's new's line on the dark theme's ruled-out answer saying grey, while this test read only

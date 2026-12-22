@@ -13555,6 +13555,8 @@ export const COLOR_PAGES = {
   // small and nothing to eat, no star in front of the moon, and nothing carries a letter or a numeral.
   'look-up-at-the-sky': ['D379', 'A big round sun with short straight rays in the top corner of a bright day sky, two puffy clouds floating beside it and a little grassy hill with one round tree below them, drawn as an outline to color'],
   'sun-moon-clouds-stars': ['D380', 'A night sky over a little house with a pointed roof, a thin curve of the moon high on one side, five big stars spread out across the sky, well away from the moon, and one puffy cloud, drawn as an outline to color'],
+  'what-is-the-weather': ['D383', 'A little house with a pointed roof beside a round tree, two puffy clouds with big raindrops falling from them, and an open umbrella standing on the grass beside a puddle, drawn as an outline to color'],
+  'day-night-seasons': ['D384', 'A big tree in fall with four big leaves falling from it, a little pile of leaves on the grass under it, a bench beside it and one puffy cloud above, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

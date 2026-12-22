@@ -245,6 +245,44 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   ok('under the 2027 label the check fails a renumbered 2022 code, a deleted outcome and a quote missing the committee\'s words, and passes the 2027 words', fails27 === 3 && off.length === fine27, `${fails27} near misses failed`);
   off.length = before;
 }
+// TEKS rows quoted as published (pass ON). Kindergarten to grade 8's English language arts and science TEKS are kept word for word
+// in docs/standards/ (tea-teks-elar-k-8-2017.txt and tea-teks-science-k-8-2021.txt, read from the Texas Administrative Code; the
+// README says how), and every TEKS row of the Reading, Writing and Science plans of those grades is its code's words there in the
+// row form written above grade 2 Science's plan: the words as printed, the first letter a capital and the ending ("; and", ";",
+// ",", ".") made one period. A row at a numbered part (2.2B.iii) is that part's words, a row at a lettered standard (5.9E) the whole
+// standard. Proven on the plans as they stood before pass ON: 103 of their 147 rows fail it, 55 that the lists of codes to recheck
+// named (6 Reading's 6.10D quoted 6.9D's words, and 3 Reading's 3.10D.iv is no code) and 48 more, three of those codes that do
+// not exist; those two past rows are held below as they stood. Every failing row is named.
+{
+  const read = (f) => readFileSync(new URL(`../docs/standards/${f}`, import.meta.url), 'utf8');
+  const saved = (f) => new Map(read(f).split('\n').filter((l) => l && !l.startsWith('#') && l.includes('\t')).map((l) => [l.slice(0, l.indexOf('\t')), l.slice(l.indexOf('\t') + 1)]));
+  const ELAR = saved('tea-teks-elar-k-8-2017.txt'); const SCI = saved('tea-teks-science-k-8-2021.txt');
+  // The row form of a standard's printed words: first letter a capital, the ending made one period.
+  const rowForm = (w) => { let t = w.trim(); for (let m; (m = t.match(/(;\s*and|;|,|\.)$/)); ) t = t.slice(0, -m[0].length).trimEnd(); return t.charAt(0).toUpperCase() + t.slice(1) + '.'; };
+  const offRow = (where, subject, row) => { const words = (subject === 'Science' ? SCI : ELAR).get(row.code);
+    if (words === undefined) return `${where} ${row.code} is no code of the saved TEKS ("${row.text}")`;
+    if (row.text !== rowForm(words)) return `${where} ${row.code} reads "${row.text}" where the TEKS print "${words}"`;
+    return null; };
+  const k8 = CURRICULUM.filter((p) => /^(K|[1-8])$/.test(p.grade) && /^(Reading|Writing|Science)$/.test(p.subject));
+  const off = []; let held = 0;
+  for (const p of k8) for (const row of p.standards.filter((r) => r.framework === 'TEKS')) { held += 1; const o = offRow(`${p.grade} ${p.subject}:`, p.subject, row); if (o) off.push(o); }
+  ok(`every TEKS row of the kindergarten to grade 8 Reading, Writing and Science plans is its code's words as the Texas Administrative Code prints them, in the row form (pass ON; ${held} rows in ${k8.length} plans, ${ELAR.size} ELAR and ${SCI.size} science lines saved)`, off.length === 0 && held >= 132 && k8.length === 25 && ELAR.size === 809 && SCI.size === 408);
+  if (off.length) console.log(off.join('\n'));
+  // Near misses it must fail: a row one word off, a code that names another standard, a numbered part quoting the words that lead
+  // into its parts, and two rows as they stood before pass ON; and a row in the form, which it must pass.
+  const plant = (subject, row) => offRow('plant:', subject, row);
+  const nearMisses = [
+    plant('Reading', { code: '2.2B.ii', text: 'Decoding words with silent letters such as knife and gate.' }),
+    plant('Reading', { code: '2.2B.ii', text: 'Decoding words with short, long, or variant vowels, trigraphs, and blends.' }),
+    plant('Reading', { code: '5.9E.i', text: 'Recognize characteristics and structures of argumentative text by.' }),
+    plant('Science', { code: '2.6A', text: 'Classify matter by observable physical properties, including texture, flexibility, and relative temperature, and identify whether a material is a solid or liquid;' }),
+    plant('Reading', { code: '6.10D', text: "Describe how the author's use of imagery, literal and figurative language, and sound devices achieves specific purposes." }),
+    plant('Reading', { code: '3.10D.iv', text: 'Recognize characteristics of persuasive text, including distinguishing facts from opinion.' }),
+  ];
+  const inForm = plant('Reading', { code: '2.2B.ii', text: 'Decoding words with silent letters such as knife and gnat.' });
+  ok('the TEKS row check fails a word changed, a code naming another standard, a numbered part quoting its stem, an ending left unchanged and two rows as they stood before pass ON (6.10D quoting 6.9D, 3.10D.iv no code), and passes a row in the form', nearMisses.every(Boolean) && inForm === null);
+  if (!nearMisses.every(Boolean) || inForm) console.log(nearMisses.map((x, i) => `near miss ${i + 1}: ${x || 'PASSED'}`).join('\n'), '\nrow in form:', inForm || 'passes');
+}
 // The standards map's rows, keyed and named by logic's planRowName (pass MS: round three's screen read found grade 3's two Art plans,
 // and grade 6's and grade 9's health beside their electives, sharing one key and one name, so a tap opened both; round four's code
 // read moved the rule from the screen to logic, where this test reads it). Every framework's plan is read as one list, the most any

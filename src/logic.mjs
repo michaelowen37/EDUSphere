@@ -228,102 +228,102 @@ const WRITING_LADDER = {
       checks: ['I set the scene.', 'One moment is told slowly with details.', 'I said what changed.'] },
   ],
   6: [
-    { id: 'argument-with-evidence', another: 'A claim, then reasons, then evidence for each reason. A reason without evidence is just a louder opinion.', title: 'An argument with evidence', tagline: 'Reasons backed by facts', teks: '6.12C', ccss: 'W.6.1', words: 220,
+    { id: 'argument-with-evidence', another: 'A claim, then reasons, then evidence for each reason. A reason without evidence is just a louder opinion.', title: 'An argument with evidence', tagline: 'Reasons backed by facts', teks: '6.11C', ccss: 'W.6.1', words: 220,
       lines: ["An argument is essentially an **opinion essay** with some kind of **evidence**.", "Arguments are underpinned by **reasons**, and reasons need **facts** to support them, **examples** to demonstrate them, and **quotations** to show what an expert or a witness actually said.", "A reason without evidence is merely a feeling.\n[[Recess helps kids focus. (**reason**)]]\n[[A study found students paid better attention after recess. (**evidence**)]]\nThe first sentence tells the reader what you think. The second one gives them a way to check.", "So an argument is built in layers.\n[[Your claim: the one thing you are arguing for.]]\n[[Your reasons: why the claim is true.]]\n[[Your evidence: a fact, an example or a quotation under every reason.]]\nWrite the claim. Give two or three reasons. Then, under each reason, put the evidence that backs it up."],
       key: 'A claim, reasons, and evidence for each reason.\nA reason without evidence is only a feeling.',
       prompts: ['Argue for or against a later school start, with evidence for each reason.', 'Argue for or against phones in class, with evidence for each reason.', 'Argue for or against year-round school, with evidence for each reason.', 'Argue for or against a four-day school week, with evidence for each reason.', 'Argue for or against a school garden, with evidence for each reason.'],
       checks: ['My claim is clear.', 'Each reason has evidence behind it.', 'I said where the evidence came from.'] },
-    { id: 'compare-and-contrast', another: 'Two columns in your head: alike, different. Write the alike, write the different, then say what the comparison shows.', title: 'Compare and contrast', tagline: 'Alike, different, so what', teks: '6.12B', ccss: 'W.6.2', words: 200,
+    { id: 'compare-and-contrast', another: 'Two columns in your head: alike, different. Write the alike, write the different, then say what the comparison shows.', title: 'Compare and contrast', tagline: 'Alike, different, so what', teks: '6.11B', ccss: 'W.6.2', words: 200,
       lines: ["To compare two things, say how they are **alike**, how they **differ**, and what the comparison **shows**.\n[[Alike.]]\n[[Different.]]\n[[So what.]]", "Let's look at one.\nSoccer and basketball are alike: both are team games with a ball and a goal. (**alike**)\nThey differ: soccer uses feet on a huge field, basketball uses hands on a small court. (**different**)\nSo what: the size of the field changes everything about how each game feels. (**what it shows**)", "Do not stop at the list. The point is the last part: what does the comparison tell a reader that they did not know before?\nA comparison without a so-what is a table. A comparison with one is an essay."],
       key: 'How they are alike, how they differ, and what that shows.',
       prompts: ['Compare two sports, then say what the comparison shows.', 'Compare a book and its movie, then say what the comparison shows.', 'Compare two places you have lived or visited, then say what the comparison shows.', 'Compare two places you have lived or visited, then say what the comparison shows.', 'Compare two ways of getting to school, then say what the comparison shows.'],
       checks: ['I said how they are alike.', 'I said how they differ.', 'I said what the comparison shows.'] },
-    { id: 'narrative-with-dialogue', another: 'Let people talk. Dialogue moves the story and shows who someone is. Quotation marks around the words, a new line for each speaker.', title: 'A narrative with dialogue', tagline: 'Let the characters speak', teks: '6.12A', ccss: 'W.6.3', words: 220,
+    { id: 'narrative-with-dialogue', another: 'Let people talk. Dialogue moves the story and shows who someone is. Quotation marks around the words, a new line for each speaker.', title: 'A narrative with dialogue', tagline: 'Let the characters speak', teks: '6.11A', ccss: 'W.6.3', words: 220,
       lines: ["Dialogue is people **speaking** in a story. It moves the story and shows who people are.\n[[\"We should go back,\" Sam said.]]\nQuotation marks around the words. A comma before the tag.", "Let's look at what dialogue does.\n[[Sam was scared.]] (**telling**)\n[[\"We should go back,\" Sam said, looking at the dark trail.]] (**showing**)\nThe second one lets the reader hear Sam and see him. The first one just reports.", "Use dialogue for the moments that matter and skip the small talk.\nEvery line someone says should tell the reader something new: what a person wants, what they fear, what they are about to do.\nIf a line does none of those, cut it."],
       key: 'Dialogue moves the story and shows character.\nQuotation marks around the words, a comma before the tag.',
       prompts: ['Write a story in which two people disagree, with dialogue.', 'Write a story about a lost thing being found, with dialogue.', 'Write a story about a first meeting, with dialogue.', 'Write a story about a surprise gift, with dialogue that shows how each person feels.', 'Write a story in which someone has to admit a mistake, with dialogue.'],
       checks: ['My story has dialogue.', 'Quotation marks and commas are in the right places.', 'Each line of dialogue tells the reader something.'] },
   ],
   7: [
-    { id: 'summary-and-response', another: 'First, say fairly what it said, with no opinion. Then respond. A reader should not be able to tell your view from the summary alone.', title: 'A summary and a response', tagline: 'What it said, then what you think', teks: '7.12B', ccss: 'W.7.2', words: 250,
+    { id: 'summary-and-response', another: 'First, say fairly what it said, with no opinion. Then respond. A reader should not be able to tell your view from the summary alone.', title: 'A summary and a response', tagline: 'What it said, then what you think', teks: '7.11B', ccss: 'W.7.2', words: 250,
       lines: ["Half of school writing starts with something you read.\n[[First, say what it said, fairly and briefly. (**summary**)]]\n[[Then, say what you think of it. (**response**)]]", "Let's look at a summary of an article about later school starts.\nThe article argues that schools should start later because teenagers need more sleep, and it gives three districts that tried it. (**summary, in your own words, no opinion**)\nThen the response.\nI find the argument convincing, mostly because of the three districts, though I would want to know what happened to after-school sports. (**what you think, and why**)", "The summary is **not** the place for opinion. Save it.\nA reader who sees a fair summary trusts the response that follows. A reader who sees your opinion sneaking into the summary stops trusting both."],
       key: 'Summarize fairly first, then respond.\nKeep your opinion out of the summary.',
       prompts: ['Summarize an article your teacher assigns in one paragraph, then respond to it in a second.', 'Summarize a chapter you read this week, then say what you think of it.', 'Summarize a speech or a talk, then respond to its main point.', 'Summarize a video your teacher assigns in one paragraph, then respond to it in a second.', 'Summarize a news story from this week in one paragraph, then respond to it in a second.'],
       checks: ['My summary is fair and in my own words.', 'My opinion stays out of the summary.', 'My response says what I think and why.'] },
-    { id: 'argument-with-a-counterclaim', another: "Say the other side's best point out loud, then answer it. A reader who thought of the objection trusts you more when you got there first.", title: 'An argument with a counterclaim', tagline: 'Answer the other side', teks: '7.12C', ccss: 'W.7.1', words: 300,
+    { id: 'argument-with-a-counterclaim', another: "Say the other side's best point out loud, then answer it. A reader who thought of the objection trusts you more when you got there first.", title: 'An argument with a counterclaim', tagline: 'Answer the other side', teks: '7.11C', ccss: 'W.7.1', words: 300,
       lines: ["An argument gets **stronger** when it names the best objection and answers it.\n[[Claim.]]\n[[Reasons, with evidence.]]\n[[The counterclaim: what a thoughtful opponent would say.]]\n[[Your answer to it.]]", "Let's look at one.\nClaim: phones should stay in lockers during class.\nReason: students learn more without them, and a study of ten schools found grades rose after phone bans. (**reason with evidence**)\nCounterclaim: some say phones are needed for emergencies. (**the best objection, stated fairly**)\nAnswer: the school office can reach any student in a minute, so the emergency case is covered without phones in pockets. (**your answer**)", "Answering the other side is not the same as insulting it.\nSay what a thoughtful opponent would say, in words they would accept. Then say why you still hold your claim.\nAn argument that never mentions the other side looks like it is hiding something."],
       key: 'Name the best objection and answer it.\nA fair counterclaim makes your argument stronger, not weaker.',
       prompts: ['Argue a position on a school rule, including the best objection and your answer to it.', 'Argue a position on screen time, including the best objection and your answer to it.', 'Argue a position on a change your town should make, including the best objection and your answer.', 'Argue a position on homework, including the best objection and your answer to it.', 'Argue a position on school uniforms, including the best objection and your answer to it.'],
       checks: ['My claim and reasons are clear.', 'I stated the best objection fairly.', 'I answered the objection.'] },
-    { id: 'explanatory-essay', another: 'Start where the reader is and add one idea at a time. Define each new word when it appears. Never assume what you did not say.', title: 'An explanatory essay', tagline: 'Make something complicated clear', teks: '7.12B', ccss: 'W.7.2', words: 300,
+    { id: 'explanatory-essay', another: 'Start where the reader is and add one idea at a time. Define each new word when it appears. Never assume what you did not say.', title: 'An explanatory essay', tagline: 'Make something complicated clear', teks: '7.11B', ccss: 'W.7.2', words: 300,
       lines: ["An explanatory essay makes something complicated **clear**. It works by order: what the reader needs first, then what builds on it.\n[[Start where the reader is.]]\n[[Add one idea at a time.]]", "Let's look at explaining how a bill becomes a law.\nStart where the reader is: a bill is a written idea for a new law. (**the first thing**)\nThen one idea: a member of Congress introduces it. (**next**)\nThen the next: a committee studies it and votes. (**next**)\nAnd so on, one step at a time, to the president's signature.", "Define every word the reader might not know, the first time you use it.\nGive an example for every idea.\nThe test is whether someone who knew nothing could follow it from the first sentence to the last."],
       key: 'Start where the reader is and add one idea at a time.\nDefine new words and give an example for every idea.',
       prompts: ['Explain how something works to a reader who has never heard of it.', 'Explain a process from science or history in order.', 'Explain a game, a hobby or a skill to a complete beginner.', 'Explain how a game you know is played, to a reader who has never seen it.', 'Explain how to prepare for a test, one idea at a time.'],
       checks: ['I started where a beginner is.', 'Ideas come one at a time, in order.', 'I defined new words and gave examples.'] },
   ],
   9: [
-    { id: 'analysis-paragraph', another: 'Claim, quotation, then a sentence that says what the quotation shows. The quotation never speaks for itself; you must say what it proves.', title: 'An analysis paragraph', tagline: 'Quote it, then explain it', teks: 'E1.11B', ccss: 'W.9-10.9', words: 200,
+    { id: 'analysis-paragraph', another: 'Claim, quotation, then a sentence that says what the quotation shows. The quotation never speaks for itself; you must say what it proves.', title: 'An analysis paragraph', tagline: 'Quote it, then explain it', teks: 'E1.5C', ccss: 'W.9-10.9', words: 200,
       lines: ["When you write about a text, every quotation needs a sentence after it that says **what the quotation shows**.\n[[Claim.]]\n[[Quotation.]]\n[[What it shows.]]", "Let's look at one.\nClaim: the narrator is more frightened than he admits. (**claim**)\nQuotation: he says the house was \"perfectly ordinary,\" three times in one page. (**quotation, only the words that matter**)\nWhat it shows: nobody insists something is ordinary three times unless they are trying to convince themselves. (**the sentence that does the work**)", "Quote only the words that matter, a phrase or a sentence, not a paragraph.\nThen explain. A quotation left alone proves nothing. The sentence after it is where the thinking lives."],
       key: 'Claim, quotation, then a sentence saying what it shows.\nA quotation alone proves nothing.',
       prompts: ['Write one analysis paragraph about a character in a story your teacher assigns, with two quotations.', 'Write one analysis paragraph about the mood of a passage, with two quotations.', 'Write one analysis paragraph about a poem\'s central image, with two quotations.', 'Write one analysis paragraph about the setting of a story your teacher assigns, with two quotations.', 'Write one analysis paragraph about a poem\'s opening lines, with two quotations.'],
       checks: ['My first sentence is a claim about the text.', 'I quoted only the words that matter.', 'After each quotation I said what it shows.'] },
-    { id: 'narrative-with-a-turn', another: 'Build toward the turn, the moment when things change. Slow down there. Let the ending show what the turn changed, without announcing it.', title: 'A narrative with a turn', tagline: 'The moment everything changed', teks: 'E1.12A', ccss: 'W.9-10.3', words: 350,
+    { id: 'narrative-with-a-turn', another: 'Build toward the turn, the moment when things change. Slow down there. Let the ending show what the turn changed, without announcing it.', title: 'A narrative with a turn', tagline: 'The moment everything changed', teks: 'E1.10A', ccss: 'W.9-10.3', words: 350,
       lines: ["A strong narrative has a **turn**: a moment after which things are different.\n[[Build toward it.]]\n[[Slow down at it.]]\n[[Let the ending show what changed.]]", "Let's look at the shape.\nBuild: the ordinary morning, the errand, the ride. (**getting closer**)\nThe turn: the sentence someone said, the door that was open, the decision made in a second. (**told slowly**)\nAftermath: the same street looked different on the way home. (**what changed**)", "The turn does not have to be dramatic. What matters is that the reader feels the before and the after.\nIf a reader cannot say what changed, there was no turn, and you have an anecdote instead of a story."],
       key: 'Build toward a turn, slow down at it, and let the ending show what changed.',
       prompts: ['Write a narrative, true or invented, with a moment after which things were different.', 'Write a narrative about a decision made in a second.', 'Write a narrative about a conversation that changed something.', 'Write a narrative about a conversation that changed something, slowing down at the turn.', 'Write a narrative about an ordinary day that stopped being ordinary.'],
       checks: ['My narrative builds toward a turn.', 'I slowed down at the turn with details.', 'The ending shows what changed.'] },
-    { id: 'rhetorical-analysis', another: 'Ask three questions of a speech: what does it argue, which appeals does it use, and do those appeals fit the claim. Then write your answers.', title: 'A rhetorical analysis', tagline: 'How a speech works on you', teks: 'E1.9E', ccss: 'W.9-10.2', words: 350,
+    { id: 'rhetorical-analysis', another: 'Ask three questions of a speech: what does it argue, which appeals does it use, and do those appeals fit the claim. Then write your answers.', title: 'A rhetorical analysis', tagline: 'How a speech works on you', teks: 'E1.7E.i in part (clear arguable claim, appeals, and convincing conclusion; this lesson teaches the claim and the appeals, and leaves out the convincing conclusion)', ccss: 'W.9-10.2', words: 350,
       lines: ["A rhetorical analysis explains **how a piece of persuasion works**: which appeals it uses, where, and to what effect.\n[[What it argues.]]\n[[Which appeals it uses.]]\n[[Whether they fit.]]", "Let's look at a speech asking a town to build a park.\nWhat it argues: the town needs a park. (**the claim**)\nAn appeal to feeling: the speaker describes children with nowhere to play. (**pathos**)\nAn appeal to reason: a survey shows most residents want one. (**logos**)\nAn appeal to trust: the speaker has lived in the town forty years. (**ethos**)\nDo they fit? A park is a community feeling as much as a budget line, so the appeal to feeling fits here.", "Judge the fit, not the cause.\nA speech you disagree with can be brilliantly made, and one you agree with can be a mess.\nThe analysis is about the making."],
       key: 'What it argues, which appeals it uses, and whether they fit the claim.\nJudge the making, not whether you agree.',
       prompts: ['Analyze a speech your teacher assigns: its claim, its appeals and their fit.', 'Analyze an advertisement: what it argues and how.', 'Analyze an editorial: its claim, its appeals and their fit.', 'Analyze a campaign flyer or poster: its claim, its appeals and their fit.', 'Analyze a commencement speech: its claim, its appeals and their fit.'],
       checks: ['I named what the piece argues.', 'I named the appeals and where they appear.', 'I judged whether each appeal fits the claim.'] },
   ],
   11: [
-    { id: 'synthesis-essay', another: 'Organize by your reasons, not by your sources. Each paragraph pulls from whichever sources support that reason. Where sources disagree, say so.', title: 'A synthesis essay', tagline: 'Several sources, one argument', teks: 'E3.12C', ccss: 'W.11-12.1', words: 600,
+    { id: 'synthesis-essay', another: 'Organize by your reasons, not by your sources. Each paragraph pulls from whichever sources support that reason. Where sources disagree, say so.', title: 'A synthesis essay', tagline: 'Several sources, one argument', teks: 'E3.10C', ccss: 'W.11-12.1', words: 600,
       lines: ["A synthesis essay builds **one argument out of several sources**.\n[[The sources do not each get a paragraph.]]\n[[The reasons do, and the sources appear where they help.]]", "Let's look at the shape.\nYour claim: the town should build the park.\nReason one: the town needs green space, and here is what source A and source C say about that. (**a reason, then the sources that support it**)\nReason two: the cost is manageable, and here is what source B says, with source D's objection. (**another reason, sources on both sides**)\nYour judgment: source B's numbers are more recent than D's, so I find them stronger.", "Where sources disagree, say so, and say which you find stronger and **why**.\nThat judgment is the part that is yours. Without it, the essay is a report on what other people think."],
       key: 'Organize by your reasons, not by your sources.\nWhere sources disagree, judge between them.',
       prompts: ['Write a synthesis essay on a question your teacher assigns, using at least three sources.', 'Write a synthesis essay on a local issue, using at least three sources that do not all agree.', 'Write a synthesis essay on a question from science or history, using at least three sources.', 'Write a synthesis essay on whether cities should ban cars downtown, using three sources.', 'Write a synthesis essay on the value of learning a second language, using three sources.'],
       checks: ['My essay is organized by my reasons.', 'I used at least three sources and cited each.', 'Where sources disagreed, I judged between them.', 'My conclusion is my own argument.'] },
-    { id: 'literary-argument', another: 'A claim about the whole work that someone could dispute, with evidence pulled from beginning, middle and end. One scene proves a moment; three prove a pattern.', title: 'A literary argument', tagline: 'A claim about a whole work', teks: 'E3.11B', ccss: 'W.11-12.9', words: 700,
+    { id: 'literary-argument', another: 'A claim about the whole work that someone could dispute, with evidence pulled from beginning, middle and end. One scene proves a moment; three prove a pattern.', title: 'A literary argument', tagline: 'A claim about a whole work', teks: 'E3.10E', ccss: 'W.11-12.9', words: 700,
       lines: ["A literary argument makes a claim about a **whole work** and proves it across the work, not from one scene.\n[[A claim about the whole.]]\n[[Evidence from the beginning, the middle and the end.]]", "Let's look at the shape.\nClaim: the novel treats money as a kind of weather that nobody controls.\nFrom the beginning: the first chapter's storm arrives the same day as the inheritance. (**evidence**)\nFrom the middle: the fortune is lost in a paragraph about clouds. (**evidence**)\nFrom the end: the last line is about the sky clearing, and the money is gone. (**evidence**)\nThe strongest reading against mine: that the weather is just weather. My answer: it appears at every turn of the money and nowhere else.", "The best claims are ones a smart reader could dispute. If nobody would argue, it is a summary.\nAnticipate the strongest reading against yours and answer it, because a good reader will think of it whether you mention it or not."],
       key: 'A disputable claim about the whole work, with evidence from across it.\nAnswer the strongest reading against yours.',
       prompts: ['Write a literary argument about a novel or play your class read, with evidence from across the work.', 'Write a literary argument about how a work changes its reader\'s view of a character.', 'Write a literary argument about what a work says about its central theme.', 'Write a literary argument about how a setting shapes the characters in a work your class read.', 'Write a literary argument about a minor character who matters more than they seem.'],
       checks: ['My claim is about the whole work and could be disputed.', 'My evidence comes from the beginning, middle and end.', 'I answered the strongest reading against mine.'] },
-    { id: 'op-ed', another: 'You have a reader who gives you thirty seconds. Hook them in the first line, state your position, back it, and end with one specific ask.', title: 'An op-ed', tagline: 'Persuade the public in 600 words', teks: 'E3.12C', ccss: 'W.11-12.1', words: 600,
+    { id: 'op-ed', another: 'You have a reader who gives you thirty seconds. Hook them in the first line, state your position, back it, and end with one specific ask.', title: 'An op-ed', tagline: 'Persuade the public in 600 words', teks: 'E3.10C', ccss: 'W.11-12.1', words: 600,
       lines: ["An op-ed is an argument **for the public**: one clear position, a hook in the first lines, evidence a general reader can follow, and an ending that asks for something.\n[[Hook.]]\n[[Position.]]\n[[Evidence.]]\n[[Ask.]]", "Let's look at the shape.\nHook: last Tuesday, forty kids played soccer in a parking lot. (**a picture, in one sentence**)\nPosition: our town needs a park, and it needs one this year. (**clear by the end of the first paragraph**)\nEvidence: the nearest park is four miles away; three nearby towns built one for less than a fire truck costs. (**things a stranger can check**)\nAsk: come to the council meeting on the twelfth and say so. (**one specific thing**)", "Write for the reader who will give you thirty seconds.\nIf the position is not clear by the end of the first paragraph, they are gone, and no amount of evidence after that will bring them back."],
       key: 'Hook, position, evidence, ask, all for a reader who gives you thirty seconds.',
       prompts: ['Write an op-ed for a local paper on an issue you care about.', 'Write an op-ed responding to a recent news story.', 'Write an op-ed arguing for one specific change at your school or in your town.', 'Write an op-ed about a rule at your school that should change.', 'Write an op-ed making the case for a place in your town that deserves more attention.'],
       checks: ['My position is clear by the end of the first paragraph.', 'A general reader can follow my evidence.', 'I asked for something specific at the end.', 'It is about 600 words.'] },
   ],
   10: [
-    { id: 'literary-analysis', another: 'A thesis about the text, quotations as evidence, and a sentence after each quotation saying what it shows. Analysis is the sentence after the quote.', title: 'A literary analysis', tagline: 'What a text does and how', teks: 'E2.11B', ccss: 'W.9-10.2', words: 400,
+    { id: 'literary-analysis', another: 'A thesis about the text, quotations as evidence, and a sentence after each quotation saying what it shows. Analysis is the sentence after the quote.', title: 'A literary analysis', tagline: 'What a text does and how', teks: 'E2.5C', ccss: 'W.9-10.2', words: 400,
       lines: ["A literary analysis argues something about a text and proves it with the text's **own words**.\n[[A thesis about the text.]]\n[[Quotations.]]\n[[What each quotation shows.]]", "The thesis is **not** a summary.\n[[The story is about a boy and a dog.]] (**a summary; nobody would argue**)\n[[The story uses the dog to show what the boy cannot say.]] (**a thesis; a reader could push back**)\nEvery quotation you pick should serve the thesis, and every quotation needs the sentence after it that says what it shows.", "Let's look at one body paragraph.\nClaim: the dog says what the boy cannot.\nQuotation: when the boy's father leaves, the dog \"would not stop howling.\" (**the text's own words**)\nWhat it shows: the boy never cries in the whole story; the dog does it for him. (**the thinking**)\nThree quotations like that, and a conclusion that says why the claim matters, and you have an analysis."],
       key: 'A thesis about the text, quotations as evidence, and what each one shows.\nThe thesis is a claim, not a summary.',
       prompts: ['Write a literary analysis of a story your teacher assigns, with a thesis and three quotations.', 'Write a literary analysis of a poem, with a thesis and three quotations.', 'Write a literary analysis of a character, with a thesis and three quotations.', 'Write a literary analysis of a poem, with a thesis and three quotations.', 'Write a literary analysis of a short story\'s ending, with a thesis and three quotations.'],
       checks: ['My thesis makes a claim, not a summary.', 'I used three quotations.', 'After each quotation I said what it shows.', 'My conclusion says why the claim matters.'] },
-    { id: 'sourced-argument', another: 'Every piece of evidence names where it came from. That is what separates an argument from an opinion with confidence.', title: 'An argument with sources', tagline: 'Evidence you can point to', teks: 'E2.12C', ccss: 'W.9-10.1', words: 450,
+    { id: 'sourced-argument', another: 'Every piece of evidence names where it came from. That is what separates an argument from an opinion with confidence.', title: 'An argument with sources', tagline: 'Evidence you can point to', teks: 'E2.10C', ccss: 'W.9-10.1', words: 450,
       lines: ["A sourced argument names **where every piece of evidence came from**, so a reader can check it.\n[[Claim.]]\n[[Evidence.]]\n[[Source.]]\n[[Warrant: why the evidence counts.]]", "Let's look at one paragraph.\nClaim: later school starts improve attendance.\nEvidence: attendance rose four percent in the year after the change. (**a fact**)\nSource: the district's own report, published the following spring. (**where it came from**)\nWarrant: since nothing else about the schedule changed that year, the later start is the likeliest cause. (**why it counts**)", "Naming the source is not decoration. It is what separates an argument from an opinion.\nAuthor, title, year, in whatever form your teacher asks for. And answer the best objection, because a sourced argument that ignores the other side has only done half the work."],
       key: 'Every piece of evidence names its source.\nThat is what separates an argument from an opinion.',
       prompts: ['Argue a position on a local issue, with three sources named.', 'Argue a position on a school policy, with three sources named.', 'Argue a position on a question from science or history, with three sources named.', 'Argue a position on a science question in the news, with three sources named.', 'Argue a position on a change to public transit, with three sources named.'],
       checks: ['My claim is clear.', 'Every piece of evidence names its source.', 'I explained why each piece of evidence counts.', 'I answered the best objection.'] },
-    { id: 'reflective-essay', another: 'Tell what happened, then what it meant. What did you believe before? What do you believe now? The gap between them is the essay.', title: 'A reflective essay', tagline: 'What an experience meant', teks: 'E2.12A', ccss: 'W.9-10.3', words: 400,
+    { id: 'reflective-essay', another: 'Tell what happened, then what it meant. What did you believe before? What do you believe now? The gap between them is the essay.', title: 'A reflective essay', tagline: 'What an experience meant', teks: 'E2.10B', ccss: 'W.9-10.3', words: 400,
       lines: ["A reflective essay tells an experience and then **thinks about it**.\n[[Half is what happened.]]\n[[Half is what it meant, and what you understand now that you did not then.]]", "Let's look at the shape.\nWhat happened: the week I was sure I was right, and the day I found out I was not. (**told with details**)\nWhat I believed before: that being right mattered more than anything. (**the old belief**)\nWhat I believe now: that being willing to be wrong is what lets you learn. (**the new one**)\nWhat changed it: one conversation, which I can quote almost word for word. (**the hinge**)", "The second half is the hard part and the point.\nAsk three questions: what did I believe before, what do I believe now, and what changed it?\nIf you can answer all three, the essay is already written; you only have to put it in order."],
       key: 'Tell what happened, then what it meant.\nWhat did you believe before, and what changed it?',
       prompts: ['Write a reflective essay about a time you changed your mind.', 'Write a reflective essay about a failure that taught you something.', 'Write a reflective essay about a person who changed how you see things.', 'Write a reflective essay about a skill that took longer to learn than you expected.', 'Write a reflective essay about a piece of advice you ignored and later understood.'],
       checks: ['I told what happened with details.', 'I said what it meant.', 'I said what I believed before and what changed.'] },
   ],
   12: [
-    { id: 'research-paper', another: 'Start with a question. Report what the sources say. Then build your own answer on top of them, saying which sources hold which part.', title: 'A research paper', tagline: 'A question, sources, and an answer', teks: 'E4.12H', ccss: 'W.11-12.7', words: 900,
+    { id: 'research-paper', another: 'Start with a question. Report what the sources say. Then build your own answer on top of them, saying which sources hold which part.', title: 'A research paper', tagline: 'A question, sources, and an answer', teks: 'E4.11F', ccss: 'W.11-12.7', words: 900,
       lines: ["A research paper begins with a **question**, gathers what sources say, and ends with the writer's **own answer**, built on them.\n[[Question.]]\n[[Sources.]]\n[[Your answer.]]", "Let's look at the shape.\nThe question: why did the town's river flood more often after 1990?\nWhat the sources say: a county report on new pavement, a university study of rainfall, a newspaper series on the old levee. (**each one doing a job**)\nWhere they disagree: the report blames pavement; the study blames rain. (**you notice, and you judge**)\nYour answer: both, and the levee made each worse, which is what the sources together show and none of them says alone.", "The paper is not a pile of quotations.\nEvery source is there to help answer the question, and the writer says how.\nCite every source in the form your teacher asks for, so a reader could walk the same path you did."],
       key: 'A question, what the sources say, and your own answer built on them.\nEvery source cited, every source doing a job.',
       prompts: ['Write a research paper on a question you choose with your teacher, using at least five sources.', 'Write a research paper on a question from history or science, using at least five sources.', 'Write a research paper on a local issue, using at least five sources.', 'Write a research paper on how one technology changed a job, using at least five sources.', 'Write a research paper on a local history question, using at least five sources.'],
       checks: ['My paper answers one clear question.', 'I used at least five sources and cited each one.', 'I said how each source helps answer the question.', 'My conclusion is my own answer, built on the sources.'] },
-    { id: 'personal-essay', another: 'One story, told well, that shows who you are. A small true moment beats a big vague one.', title: 'A personal essay', tagline: 'Who you are, in a page', teks: 'E4.12A', ccss: 'W.11-12.3', words: 650,
+    { id: 'personal-essay', another: 'One story, told well, that shows who you are. A small true moment beats a big vague one.', title: 'A personal essay', tagline: 'Who you are, in a page', teks: 'E4.10B', ccss: 'W.11-12.3', words: 650,
       lines: ["A personal essay, the kind a college or an employer asks for, shows **who you are** through one story told well, rather than by listing your qualities.\n[[One story.]]\n[[Told well.]]\n[[That shows rather than tells.]]", "Pick a small moment over a big one.\n[[I am hardworking and I never give up.]] (**telling; every essay says this**)\n[[The chain came off my bike two miles from home, and I spent an hour in the rain putting it back with a stick and a bandana.]] (**showing; only you can say this**)\nThe reader learns more from the bike than from a list of trophies.", "End with what you carry forward.\nNot a moral, and not a promise to work hard in college. One sentence about what that small moment left in you that is still there.\nThat sentence is the essay's reason for existing."],
       key: 'One story, told well, that shows who you are.\nA small moment beats a list of achievements.',
       prompts: ['Write a personal essay for a college application, in about 650 words.', 'Write a personal essay about a moment that shaped how you think.', 'Write a personal essay about something you built, fixed or started.', 'Write a personal essay about a place that made you who you are, in about 650 words.', 'Write a personal essay about a small habit that says something large about you, in about 650 words.'],
       checks: ['I told one story rather than listing qualities.', 'The story shows something about me.', 'I ended with what I carry forward.', 'It is about 650 words.'] },
-    { id: 'letter-to-an-editor', another: 'One point, backed by evidence, and one specific ask. Keep it to a page; a busy stranger is reading.', title: 'A letter to an editor', tagline: 'Persuade a stranger in a page', teks: 'E4.12C', ccss: 'W.11-12.1', words: 350,
+    { id: 'letter-to-an-editor', another: 'One point, backed by evidence, and one specific ask. Keep it to a page; a busy stranger is reading.', title: 'A letter to an editor', tagline: 'Persuade a stranger in a page', teks: 'E4.10C', ccss: 'W.11-12.1', words: 350,
       lines: ["A letter to an editor or an official makes **one point**, backs it, and asks for **one thing**, all in a page a busy stranger will read.\n[[Who you are.]]\n[[Your point.]]\n[[The strongest evidence.]]\n[[One specific ask.]]", "Let's look at the shape.\nWho you are: I am a senior at the high school and I ride the number 4 bus. (**one sentence**)\nYour point: the bus should run until six, not five. (**the next sentence**)\nEvidence: forty students in after-school programs have no way home; three of us counted them last week. (**the strongest thing you have**)\nThe ask: add one bus at six, starting in January. (**specific**)\nSign it.", "Long letters are not read.\nSay who you are in a sentence. Say the point in the next. Give the strongest evidence. Ask for something specific. Sign it.\nThat is a page, and a page gets read."],
       key: 'One point, backed by evidence, and one specific ask.\nA page a busy stranger will read.',
       prompts: ['Write a letter to your local paper about a change your town should make.', 'Write a letter to a school official about a policy you want changed.', 'Write a letter to a company about a product or a practice, asking for one change.', 'Write a letter to your local paper in support of something your town did well.', 'Write a letter to a company about a product that could be better, with one specific ask.'],
@@ -9095,7 +9095,7 @@ function GRADE2_SCIENCE_MODULES() { return [
         { say: 'Ice is cold and hard.', show: { kind: 'icon', name: 'ice' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 2.5A (classify matter by physical properties) and NGSS 2-PS1-1 (describe and classify different kinds of materials by their observable properties).'],
+    sources: ['Aligned with Texas TEKS 2.6A in part (classify matter by observable physical properties, including texture, flexibility, and relative temperature, and identify whether a material is a solid or liquid; this lesson teaches describing things by two observable properties, hard or soft and wet or dry, and leaves out texture, flexibility, relative temperature and whether a material is a solid or liquid) and NGSS 2-PS1-1 (describe and classify different kinds of materials by their observable properties).'],
     generators: ['s2-hard-or-soft', 's2-tap-hard', 's2-wet-or-dry', 's2-tap-wet', 's2-hard-or-soft'],
   },
   {
@@ -9115,7 +9115,7 @@ function GRADE2_SCIENCE_MODULES() { return [
         { say: 'A magnet does not pull a flower.', show: { kind: 'icon', name: 'flower' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 2.6B (observe and identify how magnets are used in everyday life) and NGSS 3-PS2-3 (ask questions about magnetic interactions between two objects not in contact).'],
+    sources: ['Aligned with NGSS 3-PS2-3 (ask questions about magnetic interactions between two objects not in contact).'],
     generators: ['s2-magnet-pulls', 's2-tap-not-pulled', 's2-magnet-pulls', 's2-tap-magnet', 's2-magnet-pulls'],
   },
   {
@@ -9134,7 +9134,7 @@ function GRADE2_SCIENCE_MODULES() { return [
         { say: 'A flower grows in the sun and the rain.', show: { kind: 'icon', name: 'flower' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 2.9A (identify the basic needs of plants and animals and how a habitat meets them) and NGSS 2-LS4-1 (make observations of plants and animals to compare the diversity of life in different habitats).'],
+    sources: ['Aligned with Texas TEKS 2.12A in part (describe how the physical characteristics of environments, including the amount of rainfall, support plants and animals within an ecosystem; this lesson teaches that a habitat is where an animal lives and gives it what it needs, and leaves out how rainfall and an environment\'s other physical characteristics support plants and animals) and NGSS 2-LS4-1 (make observations of plants and animals to compare the diversity of life in different habitats).'],
     generators: ['s2-habitat-of', 's2-tap-habitat', 's2-habitat-of', 's2-tap-habitat', 's2-who-lives-there'],
   },
 ]; }
@@ -15025,7 +15025,7 @@ function GRADE2_READING_MODULES() { return [
       keyIdea: 'Two vowels together often make one long sound.\nThe first one does the talking.',
       example: { kind: 'letters', text: 'rain boat feet', caption: 'Rain. Boat. Feet.' , another: 'When two vowels go walking, the first one does the talking. In boat, the o says its name and the a is silent. In rain, the a speaks and the i keeps quiet.'},
     },
-    sources: ['Aligned with Texas TEKS 2.2B.ii (decode words with vowel teams) and Common Core RF.2.3.B.'],
+    sources: ['Aligned with Texas TEKS 2.2B.i in part (decoding words with short, long, or variant vowels, trigraphs, and blends; this lesson teaches decoding words with long vowels spelled by vowel teams (ai, ee, oa), and leaves out short and variant vowels, trigraphs and blends) and Common Core RF.2.3.B.'],
     generators: ['r2-team-sound', 'r2-which-team', 'r2-team-word', 'r2-same-team', 'r2-odd-team'],
   },
   {
@@ -15043,7 +15043,7 @@ function GRADE2_READING_MODULES() { return [
       keyIdea: 'Long words are short parts joined together.\nSplit between the two middle consonants.\nRead each part, then push them together.',
       example: { kind: 'letters', text: 'gar den', caption: 'Rab. Bit. Rabbit.' , another: 'Clap the word. Rab-bit is two claps, so it splits into two parts. Read each clap on its own, then push them together.'},
     },
-    sources: ['Aligned with Texas TEKS 2.2B.iii and 2.2B.vi (decode multisyllabic words and compound words) and Common Core RF.2.3.C.'],
+    sources: ['Aligned with Texas TEKS 2.2B.iii in part (decoding multisyllabic words with closed syllables; open syllables; VCe syllables; vowel teams, including digraphs and diphthongs; r-controlled syllables; and final stable syllables; this lesson teaches decoding multisyllabic words by splitting between two middle consonants into closed syllables (rab + bit), and leaves out open, VCe, vowel team, r-controlled and final stable syllables) and 2.2B.iv in part (decoding compound words, contractions, and common abbreviations; this lesson teaches decoding compound words, and leaves out contractions and common abbreviations), and Common Core RF.2.3.C.'],
     generators: ['r2-split-word', 'r2-join-parts', 'r2-compound', 'r2-compound-parts', 'r2-count-parts'],
   },
   {
@@ -15061,7 +15061,7 @@ function GRADE2_READING_MODULES() { return [
       keyIdea: 'Keep track of who, where, what and why.\nA why question wants a reason.\nA first question wants the order.',
       example: { kind: 'letters', text: 'first, then, last', caption: 'First. Then. Last.' , another: 'Read like a detective. Who is in the story? Where are they? What happened? Why did it happen? If you can answer those four, you understood it.'},
     },
-    sources: ['Aligned with Texas TEKS 2.6 and 2.7C (comprehension; describe the order of events) and Common Core RL.2.1 and RL.2.3.'],
+    sources: ['Aligned with Texas TEKS 2.7C (use text evidence to support an appropriate response) and Common Core RL.2.1 and RL.2.3.'],
     generators: ['r2-why', 'r2-first', 'r2-last', 'r2-who-did', 'r2-how-felt'],
   },
   {
@@ -15135,7 +15135,7 @@ function GRADE3_READING_MODULES() { return [
       keyIdea: 'A fact can be checked.\nAn opinion is what someone thinks or feels.\nWords like best and boring are opinion clues.',
       example: { kind: 'letters', text: 'fact | opinion', caption: 'Can it be checked, or is it what someone thinks?' , another: ['A fact you can check: the dog weighs thirty pounds. An opinion you can only argue: the dog is the best dog. Words like best, should and I think are opinion flags.', { text: 'Two signs on two roads: one says CHECK IT, the other says ARGUE IT. A fact takes the first road; an opinion the second.', visual: { kind: 'sign', text: 'CHECK IT' } }]},
     },
-    sources: ['Aligned with Texas TEKS 3.10D.iv (recognize characteristics of persuasive text: fact and opinion) and Common Core RI.3.6.'],
+    sources: ['Aligned with Texas TEKS 3.9E.ii (distinguishing facts from opinion) and Common Core RI.3.6.'],
     generators: ['r3-fact-opinion', 'r3-fact-opinion', 'r3-which-is-fact', 'r3-which-is-opinion', 'r3-clue-word'],
   },
   {
@@ -15255,7 +15255,7 @@ function GRADE4_READING_MODULES() { return [
       keyIdea: 'Signal words tell you how a text is organized.\nBecause means cause and effect. First means sequence. However means comparing.',
       example: { kind: 'letters', text: 'because', caption: 'A word that points to a cause and its effect.' , another: ['Signal words are road signs. First, next, then: a sequence. Because and so: cause and effect. But and however: a comparison. Read the signs and you know the shape of the road.', { text: 'Follow the arrows a text lays down. First, next, then is a road with stops. Because and so is a road with a reason at one end and a result at the other.', visual: { kind: 'flow', steps: ['first', 'next', 'then', 'last'] } }]},
     },
-    sources: ['Aligned with Texas TEKS 4.9D.iii (recognize organizational patterns such as compare and contrast, cause and effect, and problem and solution) and Common Core RI.4.5 (describe the overall structure of a text).'],
+    sources: ['Aligned with Texas TEKS 4.9D.iii (organizational patterns such as compare and contrast) and Common Core RI.4.5 (describe the overall structure of a text).'],
     generators: ['r4-structure', 'r4-signal-word', 'r4-structure', 'r4-signal-word', 'r4-structure'],
   },
   {
@@ -15272,7 +15272,7 @@ function GRADE4_READING_MODULES() { return [
           { text: 'Guide words are the first and last houses on a street. If your address falls between them, you are on the right street.', visual: { kind: 'sign', text: 'cabin to candle' } },
           'When you look up a word and cannot find it, check the second letter. Nine misses out of ten are second-letter misses.'] },
     },
-    sources: ['Aligned with TEKS 4.3A (use print or digital resources to determine meaning, syllabication, pronunciation, word origin, and part of speech) and CCSS L.4.4c.'],
+    sources: ['Aligned with TEKS 4.3A in part (use print or digital resources to determine meaning, syllabication, and pronunciation; this lesson teaches finding a word in a print dictionary by alphabetical order and guide words, and leaves out using it to determine meaning, syllabication and pronunciation) and CCSS L.4.4c.'],
     generators: ['r4-alpha-first', 'r4-same-letter-order', 'r4-guide-words', 'r4-alpha-first', 'r4-guide-words'],
   },
   {
@@ -15286,7 +15286,7 @@ function GRADE4_READING_MODULES() { return [
       keyIdea: 'A cause makes something happen and an effect is what happened; because points back, so points forward.',
       example: { kind: 'flow', steps: ['icy road', 'late bus'], caption: 'Cause, then effect: the road came first and made the bus late.', another: ['Dominoes: the first one falling is the cause, and every domino after it is an effect. Some causes tip one domino; some tip a whole row.', { text: 'Try the sentence both ways. The bus was late because the road was icy. The road was icy, so the bus was late. Same two events, two signal words, same cause.', visual: { kind: 'twoway', a: 'because', b: 'so', top: 'points back at the cause', bottom: 'points forward to the effect' } }, 'Not every then is a because. The rooster crowed and then the sun rose, but the rooster did not cause the morning.'] },
     },
-    sources: ['Aligned with TEKS 4.7C (use text evidence to support an appropriate response; cause and effect relationships) and CCSS RI.4.5.'],
+    sources: ['Aligned with TEKS 4.9D.iii in part (organizational patterns such as compare and contrast; this lesson teaches cause and effect, an organizational pattern, and leaves out compare and contrast) and CCSS RI.4.5.'],
     generators: ['r4-cause-effect', 'r4-cause-effect', 'r4-cause-effect', 'r4-cause-effect', 'r4-cause-effect'],
   },
   {
@@ -15300,7 +15300,7 @@ function GRADE4_READING_MODULES() { return [
       keyIdea: 'Headings, bold words and captions guide you through a page; the contents, index and glossary guide you through the book.',
       example: { kind: 'stack', levels: ['heading', 'bold term', 'caption'], caption: 'Three signposts on one page, each doing a different job.', another: ['A textbook is a building with signs: the table of contents is the directory by the door, the headings are the room names, the bold words are what is written on the whiteboard, the index is the map on the wall.', { text: 'Before you read a chapter, read only the headings and the captions. In two minutes you know the shape of the chapter and the pictures it wants you to remember.', visual: { kind: 'flow', steps: ['headings', 'captions', 'bold words', 'then the text'] } }, 'Looking something up is a skill: index for where, glossary for what, contents for the order.'] },
     },
-    sources: ['Aligned with TEKS 4.9D.ii (recognize characteristics and structures of informational text, including features such as headings and captions) and CCSS RI.4.7.'],
+    sources: ['Aligned with TEKS 4.9D.ii (features such as pronunciation guides and diagrams to support understanding) and CCSS RI.4.7.'],
     generators: ['r4-text-features', 'r4-text-features', 'r4-text-features', 'r4-text-features', 'r4-text-features'],
   },
 ]; }
@@ -15403,7 +15403,7 @@ function GRADE5_READING_MODULES() { return [
       keyIdea: 'A claim is held up by reasons and reasons by evidence; without evidence an argument is only an opinion.',
       example: { kind: 'stack', levels: ['claim', 'reasons', 'evidence'], caption: 'An argument stacks: the claim on top, held up by reasons, held up by evidence.', another: ['An argument is a table. The claim is the top, the reasons are the legs, and the evidence is the floor the legs stand on. A missing leg wobbles; a missing floor falls.', { text: 'Weigh the evidence by asking two questions: could I check this, and how many cases is it? A study of thousands outweighs a cousin.', visual: { kind: 'twoway', a: 'one cousin', b: 'a study of thousands', top: 'an example', bottom: 'evidence' } }, 'Circle the should sentences. Every one is the author\'s opinion, and the rest of the text is the case for it.'] },
     },
-    sources: ['Aligned with TEKS 5.9E.iii (identify the claim and the evidence in argumentative text) and CCSS RI.5.8.'],
+    sources: ['Aligned with TEKS 5.9E in part (recognize characteristics and structures of argumentative text by: (i) identifying the claim; (ii) explaining how the author has used facts for or against an argument; and (iii) identifying the intended audience or reader; this lesson teaches identifying the claim and how reasons and evidence hold it up, and leaves out the intended audience or reader) and CCSS RI.5.8.'],
     generators: ['r5-argument', 'r5-argument', 'r5-argument', 'r5-argument', 'r5-argument'],
   },
 ]; }
@@ -15522,7 +15522,7 @@ function GRADE6_MATH_MODULES() { return [
       keyIdea: 'Positive across is right, negative is left; positive up, negative down; quadrants count counterclockwise from top right.',
       example: { kind: 'plot', fn: 'point', px: 3, py: 2, caption: '(3, 2) sits in the first quadrant: right and up. Flip the signs and it moves to the other quadrants.', another: ['A city with streets numbered from a center: east is positive, west is negative, north is positive, south is negative. Every address is a point, and the four neighborhoods are the quadrants.', { text: 'A mirror across the y-axis flips the sign of x; a mirror across the x-axis flips the sign of y. (3, 2), (-3, 2), (-3, -2), (3, -2): the same point reflected into all four quadrants.', visual: { kind: 'flow', steps: ['(3, 2) I', '(-3, 2) II', '(-3, -2) III', '(3, -2) IV'] } }, 'Say the signs out loud before you plot: right or left, up or down. The word comes first, then the number.'] },
     },
-    sources: ['Aligned with TEKS 6.11A (graph points in all four quadrants using ordered pairs of rational numbers) and CCSS 6.NS.C.6b.'],
+    sources: ['Aligned with TEKS 6.11 (graph points in all four quadrants using ordered pairs of rational numbers) and CCSS 6.NS.C.6b.'],
     generators: ['m6-quadrants', 'm6-quadrants', 'm6-quadrants', 'm6-quadrants', 'm6-quadrants'],
   },
 ]; }
@@ -15544,7 +15544,7 @@ function GRADE6_READING_MODULES() { return [
       keyIdea: 'Find the claim first.\nThen test whether each reason really supports it.',
       example: { kind: 'letters', text: 'claim reason', caption: 'The point, and the support for it.' , another: ['A claim is the thing being argued: we should have longer recess. A reason is the because. Test each reason: does it really hold the claim up, or is it just nearby?', { text: 'Draw the claim as the trunk and each reason as a branch. A branch that does not join the trunk is not holding anything up.', visual: { kind: 'stack', levels: ['claim', 'reason', 'reason', 'reason'] } }]},
     },
-    sources: ['Aligned with Texas TEKS 6.9E.i (identify the claim in an argumentative text) and Common Core RI.6.8 (trace and evaluate the argument and specific claims in a text).'],
+    sources: ['Aligned with Texas TEKS 6.8E.i (identifying the claim) and Common Core RI.6.8 (trace and evaluate the argument and specific claims in a text).'],
     generators: ['r6-find-claim', 'r6-supports-claim', 'r6-find-claim', 'r6-weak-reason', 'r6-supports-claim'],
   },
   {
@@ -15561,7 +15561,7 @@ function GRADE6_READING_MODULES() { return [
       keyIdea: "Tone is the writer's attitude.\nMood is the feeling you get.\nWords create both, so point to the words.",
       example: { kind: 'letters', text: 'crouched', caption: 'One word that makes a house feel uneasy.' , another: "Tone is the writer's voice: sarcastic, warm, angry. Mood is what you feel reading: uneasy, cozy. The writer chooses words for tone; the words make your mood."},
     },
-    sources: ['Aligned with Texas TEKS 6.10D (describe how the author\'s use of imagery, literal and figurative language, and sound devices achieves specific purposes) and Common Core RL.6.4 (determine the meaning of words and phrases, including the impact of a specific word choice on meaning and tone).'],
+    sources: ['Aligned with Texas TEKS 6.9F in part (analyze how the author\'s use of language contributes to mood and voice; this lesson teaches how word choice makes mood and tone, and leaves out voice) and Common Core RL.6.4 (determine the meaning of words and phrases, including the impact of a specific word choice on meaning and tone).'],
     generators: ['r6-mood', 'r6-mood-word', 'r6-mood', 'r6-tone', 'r6-mood-word'],
   },
   {
@@ -15597,7 +15597,7 @@ function GRADE6_READING_MODULES() { return [
       keyIdea: 'The central idea is what every paragraph is helping to say.\nA detail from one paragraph is never the central idea.',
       example: { kind: 'letters', text: 'central', caption: 'The idea the whole text is built around.' , another: ['Every paragraph is a worker on the same job. The central idea is the job. A detail that fits helps the job along; one that does not is a distraction.', { text: 'Every paragraph is an arrow pointing at the same box. If one points somewhere else, it is a distraction, not a detail.', visual: { kind: 'flow', steps: ['paragraph 1', 'paragraph 2', 'paragraph 3', 'central idea'] } }]},
     },
-    sources: ['Aligned with Texas TEKS 6.9D.i (recognize the central idea with supporting evidence) and Common Core RI.6.2 (determine a central idea of a text and how it is conveyed through particular details).'],
+    sources: ['Aligned with Texas TEKS 6.8D.i (the controlling idea or thesis with supporting evidence) and Common Core RI.6.2 (determine a central idea of a text and how it is conveyed through particular details).'],
     generators: ['r6-central-idea', 'r6-detail-not-central', 'r6-central-idea', 'r6-detail-not-central', 'r6-central-idea'],
   },
   {
@@ -15611,7 +15611,7 @@ function GRADE6_READING_MODULES() { return [
       keyIdea: 'A plot rises from exposition through conflict to a climax and settles in the resolution.',
       example: { kind: 'flow', steps: ['exposition', 'rising action', 'climax', 'resolution'], caption: 'The shape of a plot: set the stage, raise the stakes, peak, settle.', another: ['A plot is a hill. You start at the bottom with the introductions, climb through the trouble, reach the top where everything is at stake, and come down the other side to the ending.', { text: 'Ask who or what the character is up against. A storm: nature. A rival: character. A rule: society. A fear: self.', visual: { kind: 'stack', levels: ['versus nature', 'versus self', 'versus character', 'versus society'] } }, 'The climax is the page you cannot put down. If you can find that page, you have found the shape of the whole book.'] },
     },
-    sources: ['Aligned with TEKS 6.8C (analyze plot elements, including rising action, climax, falling action, and resolution) and CCSS RL.6.3.'],
+    sources: ['Aligned with TEKS 6.7C in part (analyze plot elements, including rising action, climax, falling action, resolution, and non-linear elements such as flashback; this lesson teaches rising action, climax and resolution, and leaves out falling action and non-linear elements such as flashback) and CCSS RL.6.3.'],
     generators: ['r6-plot', 'r6-plot', 'r6-plot', 'r6-plot', 'r6-plot'],
   },
   {
@@ -15625,7 +15625,7 @@ function GRADE6_READING_MODULES() { return [
       keyIdea: 'Stanzas are a poem\'s paragraphs; rhyme matches endings, rhythm is the beat, and free verse keeps neither.',
       example: { kind: 'letters', text: 'cat hat', caption: 'A rhyme: the endings match.', another: ['A poem is a song with the music taken out. The rhythm is the drum, the rhyme is the chorus, the stanzas are the verses.', { text: 'Clap the beat of a nursery rhyme and you have found its rhythm. Now clap a paragraph from a textbook: nothing. That difference is what a poem is.', visual: { kind: 'flow', steps: ['clap', 'clap', 'clap', 'clap'] } }, 'Free verse is not lazy. It gives up rhyme and beat so every line break can do work instead.'] },
     },
-    sources: ['Aligned with TEKS 6.8B (analyze the effect of rhyme scheme, meter, and graphical elements in poems) and CCSS RL.6.5.'],
+    sources: ['Aligned with TEKS 6.8B in part (analyze the effect of meter and structural elements such as line breaks in poems across a variety of poetic forms; this lesson teaches meter, a poem\'s beat, and stanzas, a structural element, and leaves out line breaks and analyzing their effect across poetic forms) and CCSS RL.6.5.'],
     generators: ['r6-poetry', 'r6-poetry', 'r6-poetry', 'r6-poetry', 'r6-poetry'],
   },
 ]; }
@@ -15768,7 +15768,7 @@ function GRADE7_READING_MODULES() { return [
       keyIdea: 'Inform, persuade or entertain.\nThe shape of the writing tells you which.\nThe purpose tells you how to read.',
       example: { kind: 'letters', text: 'should', caption: 'One word that usually means a writer is persuading.' , another: ['Why was this written? To inform: facts and dates. To persuade: should, must, best. To entertain: characters and a plot. The shape gives it away.', { text: 'Three roads out of the same sentence, and the signpost says which one the writer took: inform, persuade, entertain.', visual: { kind: 'flow', steps: ['inform: facts', 'persuade: should', 'entertain: a plot'] } }]},
     },
-    sources: ['Aligned with Texas TEKS 7.9D.i (explain the author\'s purpose and message within a text) and Common Core RI.7.6 (determine an author\'s point of view or purpose in a text).'],
+    sources: ['Aligned with Texas TEKS 7.9A in part (explain the author\'s purpose and message within a text; this lesson teaches the author\'s purpose (to inform, persuade or entertain), and leaves out the message) and Common Core RI.7.6 (determine an author\'s point of view or purpose in a text).'],
     generators: ['r7-purpose', 'r7-purpose-clue', 'r7-purpose', 'r7-purpose-clue', 'r7-purpose'],
   },
   {
@@ -15785,7 +15785,7 @@ function GRADE7_READING_MODULES() { return [
       keyIdea: 'Many cases from a checkable source beat one story or a feeling.\nWeak evidence does not make a claim false. It leaves it unproven.',
       example: { kind: 'letters', text: 'one vs many', caption: 'A single story is weak. A thousand cases are strong.' , another: 'One story from a friend is a data point. A study of ten thousand people is evidence. Strong evidence is many cases from a source you can check.'},
     },
-    sources: ['Aligned with Texas TEKS 7.9E.ii (explain how the author uses various types of evidence to support the argument) and Common Core RI.7.8 (assess whether the reasoning is sound and the evidence is relevant and sufficient).'],
+    sources: ['Aligned with Texas TEKS 7.8E.ii in part (explaining how the author uses various types of evidence and consideration of alternatives to support the argument; this lesson teaches how strong and weak evidence support an argument, and leaves out consideration of alternatives) and Common Core RI.7.8 (assess whether the reasoning is sound and the evidence is relevant and sufficient).'],
     generators: ['r7-strong-evidence', 'r7-why-weak', 'r7-strong-evidence', 'r7-why-weak', 'r7-strong-evidence'],
   },
   {
@@ -15803,7 +15803,7 @@ function GRADE7_READING_MODULES() { return [
       keyIdea: 'Connotation is the feeling a word carries beyond its meaning.\nSwap the word for a plainer one and notice what changes.',
       example: { kind: 'letters', text: 'thrifty cheap', caption: 'Same meaning, opposite flavor.' , another: 'Slim, thin and skinny all mean the same thing on a scale. They feel different. That feeling, on top of the meaning, is connotation.'},
     },
-    sources: ['Aligned with Texas TEKS 7.10D (describe how the author\'s use of figurative language such as metaphor and personification achieves specific purposes) and Common Core L.7.5c (distinguish among the connotations of words with similar denotations).'],
+    sources: ['Aligned with Texas TEKS 7.9F in part (analyze how the author\'s use of language contributes to mood, voice, and tone; this lesson teaches how a word\'s connotation carries the writer\'s judgment, the tone, and leaves out mood and voice) and Common Core L.7.5c (distinguish among the connotations of words with similar denotations).'],
     generators: ['r7-connotation', 'r7-positive-word', 'r7-connotation', 'r7-positive-word', 'r7-connotation'],
   },
   {
@@ -15835,7 +15835,7 @@ function GRADE7_READING_MODULES() { return [
       keyIdea: 'Similes compare with like or as, metaphors say one thing is another, personification gives human actions, hyperbole exaggerates.',
       example: { kind: 'stack', levels: ['simile: like the wind', 'metaphor: was sunshine', 'personification: the wind whispered', 'hyperbole: a million times'], caption: 'Four figures of speech, one line each.', another: ['A figure of speech is a shortcut to a feeling. Her smile was sunshine tells you in four words what a paragraph of description would fumble.', { text: 'Test a metaphor by adding like: her smile was like sunshine is a simile and still true. Test personification by asking whether the thing could really do that: clocks do not glare.', visual: { kind: 'twoway', a: 'was sunshine', b: 'like sunshine', top: 'metaphor', bottom: 'simile' } }, 'Hyperbole is a wink. Nobody has been told a million times, and the writer knows you know.'] },
     },
-    sources: ['Aligned with TEKS 7.9F (explain the use of figurative language, including similes, metaphors, personification, and hyperbole) and CCSS L.7.5a.'],
+    sources: ['Aligned with TEKS 7.9D (describe how the author\'s use of figurative language such as metaphor and personification achieves specific purposes) and CCSS L.7.5a.'],
     generators: ['r7-figurative', 'r7-figurative', 'r7-figurative', 'r7-figurative', 'r7-figurative'],
   },
   {
@@ -15991,7 +15991,7 @@ function GRADE8_READING_MODULES() { return [
       keyIdea: 'Overgeneralizing, false cause, attacking the person, false choice.\nName the flaw and the argument loses its grip.',
       example: { kind: 'letters', text: 'either or', caption: 'A false choice hides the third option.' , another: 'All dogs I met bite, so all dogs bite: overgeneralizing. It rained after I washed the car, so washing causes rain: false cause. Learn the names and the tricks stop working on you.'},
     },
-    sources: ['Aligned with Texas TEKS 8.9E.iii (identify the use of logical fallacies in an argumentative text) and Common Core RI.8.8 (delineate and evaluate the argument, assessing whether the reasoning is sound).'],
+    sources: ['Aligned with Texas TEKS 8.9G in part (explain the purpose of rhetorical devices such as analogy and juxtaposition and of logical fallacies such as bandwagon appeals and circular reasoning; this lesson teaches four logical fallacies (overgeneralizing, false cause, attacking the person, false choice) and what they do to an argument, and leaves out rhetorical devices and the fallacies the standard names) and Common Core RI.8.8 (delineate and evaluate the argument, assessing whether the reasoning is sound).'],
     generators: ['r8-name-flaw', 'r8-which-flawed', 'r8-name-flaw', 'r8-which-flawed', 'r8-name-flaw'],
   },
   {
@@ -16027,7 +16027,7 @@ function GRADE8_READING_MODULES() { return [
       keyIdea: 'An allusion borrows a whole story in a few words.\nKnow where it points and you know what the writer meant.',
       example: { kind: 'letters', text: 'Achilles heel', caption: 'A weak spot, from the hero who had only one.' , another: 'An allusion is a shortcut: call someone a Scrooge and you have said a whole story in one word. It only works if the reader knows the story.'},
     },
-    sources: ['Aligned with Texas TEKS 8.10D (describe how the author\'s use of figurative language such as allusion achieves specific purposes) and Common Core L.8.5a (interpret figures of speech, including literary, biblical, and mythological allusions).'],
+    sources: ['Aligned with Texas TEKS 8.9D in part (describe how the author\'s use of figurative language such as extended metaphor achieves specific purposes; this lesson teaches allusion, and leaves out extended metaphor, the figure the standard names) and Common Core L.8.5a (interpret figures of speech, including literary, biblical, and mythological allusions).'],
     generators: ['r8-allusion-meaning', 'r8-allusion-source', 'r8-allusion-meaning', 'r8-allusion-source', 'r8-allusion-meaning'],
   },
   {
@@ -16045,7 +16045,7 @@ function GRADE8_READING_MODULES() { return [
       keyIdea: 'Say what the text says, in neutral words.\nLeave your opinion out, and watch for the single words that let it back in.',
       example: { kind: 'letters', text: 'argues vs whines', caption: 'One reports. The other judges.' , another: ['An objective summary is a mirror, not a review. Say what the text says, in flat words, and leave out whether you liked it.', { text: 'The text on one side of the arrow, your summary on the other, and nothing added on the way across. If the arrow picks anything up, it is a review.', visual: { kind: 'twoway', a: 'what the text says', b: 'your summary', top: 'carried across', bottom: 'nothing added' } }]},
     },
-    sources: ['Aligned with Texas TEKS 8.7D (paraphrase and summarize texts in ways that maintain meaning and logical order) and Common Core RI.8.2 (provide an objective summary of the text).'],
+    sources: ['Aligned with Texas TEKS 8.6D in part (paraphrase and summarize texts in ways that maintain meaning and logical order; this lesson teaches summarizing a text in neutral words that keep its meaning, and leaves out paraphrasing and logical order) and Common Core RI.8.2 (provide an objective summary of the text).'],
     generators: ['r8-objective-summary', 'r8-loaded-word', 'r8-objective-summary', 'r8-loaded-word', 'r8-objective-summary'],
   },
   {
@@ -16059,7 +16059,7 @@ function GRADE8_READING_MODULES() { return [
       keyIdea: 'Every text has a purpose, and a bias is a lean you can see in what a text leaves out.',
       example: { kind: 'twoway', a: 'what it says', b: 'what it leaves out', top: 'the purpose', bottom: 'the lean', caption: 'Read both columns: what is there and what is missing.', another: ['A photograph is true and still has a frame. Bias is the frame: everything outside it is left out on purpose or by habit, and a good reader asks what was just outside the edge.', { text: 'Three purposes, three shapes: to inform has facts and dates; to persuade has should and must; to entertain has a plot.', visual: { kind: 'stack', levels: ['inform: facts', 'persuade: should', 'entertain: a plot'] } }, 'Two honest accounts can disagree. Who wrote each, and what they wanted from you, explains most of the gap.'] },
     },
-    sources: ['Aligned with TEKS 8.9E.i (identify the claim and analyze the argument, including the author\'s purpose) and CCSS RI.8.6.'],
+    sources: ['Aligned with TEKS 8.9A in part (explain the author\'s purpose and message within a text; this lesson teaches the author\'s purpose (to inform, persuade or entertain), and leaves out the message) and CCSS RI.8.6.'],
     generators: ['r8-author-purpose', 'r8-author-purpose', 'r8-author-purpose', 'r8-author-purpose', 'r8-author-purpose'],
   },
   {
@@ -16073,7 +16073,7 @@ function GRADE8_READING_MODULES() { return [
       keyIdea: 'A theme is a sentence about what a story says; different texts can share one, and a fable states it as a moral.',
       example: { kind: 'twoway', a: 'topic', b: 'theme', top: 'honesty', bottom: 'honesty costs something but is worth it', caption: 'The topic is a word; the theme is a sentence.', another: ['A theme is a song that many stories can sing. The words of each story differ; the tune underneath is the same.', { text: 'Follow the character from the first page to the last and write one sentence about what changed. That sentence is usually the theme, and it will fit another story too.', visual: { kind: 'flow', steps: ['first page', 'what changes', 'last page', 'the theme'] } }, 'Fables cheat kindly: they say their theme out loud. Novels make you earn it.'] },
     },
-    sources: ['Aligned with TEKS 8.7A (infer multiple themes within and across texts using text evidence) and CCSS RL.8.2.'],
+    sources: ['Aligned with TEKS 8.7A in part (analyze how themes are developed through the interaction of characters and events; this lesson teaches stating a theme as a sentence and finding it in what changes for a character, and leaves out how the interaction of characters and events develops it) and CCSS RL.8.2.'],
     generators: ['r8-theme-across', 'r8-theme-across', 'r8-theme-across', 'r8-theme-across', 'r8-theme-across'],
   },
 ]; }
@@ -16187,7 +16187,7 @@ function GRADE9_READING_MODULES() { return [
       keyIdea: 'Ethos is credibility, pathos is feeling, logos is reasoning.\nAsk whether the appeal fits the claim.',
       example: { kind: 'letters', text: 'ethos pathos logos', caption: 'Trust, feeling, reason.' , another: ['Three ways to convince:\n• **Ethos:** trust me, I am a doctor.\n• **Pathos:** think of the children.\n• **Logos:** here are the numbers.\n\nGood arguments use the one that fits.', { text: 'Three branches from one claim: ethos leans on trust, pathos on feeling, logos on numbers. A speech usually leans on one more than the others.', visual: { kind: 'flow', steps: ['ethos: trust', 'pathos: feeling', 'logos: reason'] } }]},
     },
-    sources: ['Aligned with Texas TEKS E1.9E.ii (analyze the use of rhetorical devices, such as appeals to ethos, pathos, and logos) and Common Core RI.9-10.6 (determine an author\'s point of view or purpose and analyze how an author uses rhetoric to advance it).'],
+    sources: ['Aligned with Texas TEKS E1.7E.i in part (clear arguable claim, appeals, and convincing conclusion; this lesson teaches the appeals, ethos, pathos and logos, and leaves out the clear arguable claim and the convincing conclusion) and Common Core RI.9-10.6 (determine an author\'s point of view or purpose and analyze how an author uses rhetoric to advance it).'],
     generators: ['r9-which-appeal', 'r9-appeal-fits', 'r9-which-appeal', 'r9-appeal-fits', 'r9-which-appeal'],
   },
   {
@@ -16205,7 +16205,7 @@ function GRADE9_READING_MODULES() { return [
       keyIdea: 'A theme grows through a text.\nTrack what changes between the beginning and the end.',
       example: { kind: 'letters', text: 'begins ends', caption: 'The change between them is the theme.' , another: 'A theme is a seed at the start and a tree by the end. Track what the character believes on page one and on the last page; the change is the theme growing.'},
     },
-    sources: ['Aligned with Texas TEKS E1.7A (analyze how themes are developed through characterization and plot) and Common Core RL.9-10.2 (determine a theme and analyze in detail its development over the course of the text).'],
+    sources: ['Aligned with Texas TEKS E1.6A (analyze how themes are developed through characterization and plot in a variety of literary texts) and Common Core RL.9-10.2 (determine a theme and analyze in detail its development over the course of the text).'],
     generators: ['r9-theme-from-arc', 'r9-theme-shift', 'r9-theme-from-arc', 'r9-theme-shift', 'r9-theme-from-arc'],
   },
   {
@@ -16223,7 +16223,7 @@ function GRADE9_READING_MODULES() { return [
       keyIdea: 'Swap the word for a plainer one.\nWhat is lost is what the word was doing.',
       example: { kind: 'letters', text: 'dispersed scattered', caption: 'Calm, then afraid. Same event.' , another: "Swap the fancy word for a plain one. She sprinted becomes she ran. Whatever you lost in the swap is what the writer's word was doing."},
     },
-    sources: ['Aligned with Texas TEKS E1.9F (analyze how the author\'s diction and syntax contribute to the mood, voice, and tone) and Common Core RL.9-10.4 (analyze the cumulative impact of specific word choices on meaning and tone).'],
+    sources: ['Aligned with Texas TEKS E1.8F in part (analyze how the author\'s diction and syntax contribute to the mood, voice, and tone of a text; this lesson teaches how diction, the choice of a word, shapes mood and tone, and leaves out syntax and voice) and Common Core RL.9-10.4 (analyze the cumulative impact of specific word choices on meaning and tone).'],
     generators: ['r9-word-effect', 'r9-stronger-word', 'r9-word-effect', 'r9-stronger-word', 'r9-word-effect'],
   },
   {
@@ -16241,7 +16241,7 @@ function GRADE9_READING_MODULES() { return [
       keyIdea: 'A credible source shows its work: an author, a date, evidence you can follow, and a reason to know.\nThen ask who benefits.',
       example: { kind: 'letters', text: 'who how why', caption: 'Who says so, how they know, and who benefits.' , another: "A credible source shows its homework: an author's name, a date, evidence you can follow. No author, no date, no sources is a rumor with a website."},
     },
-    sources: ['Aligned with Texas TEKS E1.12C (refine the major research question, if necessary, guided by the answers to a secondary set of questions) and E1.12D (evaluate sources for credibility) and Common Core W.9-10.8 (assess the usefulness of each source).'],
+    sources: ['Aligned with Texas TEKS E1.11G.i in part (credibility and bias, including omission; this lesson teaches judging a source\'s credibility and asking who benefits, its bias, and leaves out omission) and Common Core W.9-10.8 (assess the usefulness of each source).'],
     generators: ['r9-more-credible', 'r9-credibility-flag', 'r9-more-credible', 'r9-credibility-flag', 'r9-more-credible', 'r9-credibility-check', 'r9-credibility-check'],
   },
 ]; }
@@ -16355,7 +16355,7 @@ function GRADE10_READING_MODULES() { return [
       keyIdea: 'Bias is a lean, not a lie.\nLook for missing facts, charged words and missing voices.',
       example: { kind: 'letters', text: 'rammed vs voted', caption: 'The same vote, told two ways.' , another: 'Bias is a lean, not a lie. The facts are true but the missing ones would change the picture. Look for what is left out and for loaded words.'},
     },
-    sources: ['Aligned with Texas TEKS E2.9E.iii (identify and analyze the use of rhetorical devices and logical fallacies, including bias) and Common Core RI.9-10.8 (delineate and evaluate the argument and specific claims in a text).'],
+    sources: ['Aligned with Texas TEKS E2.11G.i in part (credibility and bias, including omission; this lesson teaches spotting bias, omission among it, and leaves out credibility) and Common Core RI.9-10.8 (delineate and evaluate the argument and specific claims in a text).'],
     generators: ['r10-which-leans', 'r10-charged-word', 'r10-which-leans', 'r10-bias-move', 'r10-charged-word'],
   },
   {
@@ -16373,7 +16373,7 @@ function GRADE10_READING_MODULES() { return [
       keyIdea: 'A paraphrase keeps every fact and adds none.\nCheck yours against the original, fact by fact.',
       example: { kind: 'letters', text: 'same meaning', caption: 'Different words, nothing lost.' , another: 'A paraphrase is the same cargo in a different truck. Every fact rides along; nothing new climbs in. Check yours against the original line by line.'},
     },
-    sources: ['Aligned with Texas TEKS E2.7D (paraphrase and summarize texts in ways that maintain meaning and logical order) and Common Core RI.9-10.2 (provide an objective summary of the text).'],
+    sources: ['Aligned with Texas TEKS E2.5D in part (paraphrase and summarize texts in ways that maintain meaning and logical order; this lesson teaches paraphrasing that keeps a text\'s meaning, and leaves out summarizing and logical order) and Common Core RI.9-10.2 (provide an objective summary of the text).'],
     generators: ['r10-best-paraphrase', 'r10-what-was-lost', 'r10-best-paraphrase', 'r10-what-was-lost', 'r10-best-paraphrase'],
   },
   {
@@ -16391,7 +16391,7 @@ function GRADE10_READING_MODULES() { return [
       keyIdea: 'A complex character wants two things that pull against each other.\nName both, then watch which wins in each scene.',
       example: { kind: 'letters', text: 'torn', caption: 'Two real wants, pulling opposite ways.' , another: 'A flat character wants one thing. A complex character wants two things that fight: to be honest and to be liked, to leave and to stay. The fight is the story.'},
     },
-    sources: ['Aligned with Texas TEKS E2.7B (analyze how characters\' motivations and behaviors influence events and resolution of the conflict) and Common Core RL.9-10.3 (analyze how complex characters develop over the course of a text).'],
+    sources: ['Aligned with Texas TEKS E2.6B in part (analyze how authors develop complex yet believable characters, including archetypes, through historical and cultural settings and events; this lesson teaches complex characters, torn between two wants, and leaves out archetypes and the historical and cultural settings and events that develop them) and Common Core RL.9-10.3 (analyze how complex characters develop over the course of a text).'],
     generators: ['r10-two-wants', 'r10-which-won', 'r10-two-wants', 'r10-which-won', 'r10-two-wants', 'r10-complex-facts', 'r10-complex-facts'],
   },
   {
@@ -16525,7 +16525,7 @@ function GRADE11_READING_MODULES() { return [
       keyIdea: 'Name the best objection, then answer it.\nA rebuttal weighs the objection; it does not pretend it away.',
       example: { kind: 'letters', text: 'claim counterclaim rebuttal', caption: 'The three moves of a fair argument.' , another: ["Say the other side's best point out loud, then answer it. An argument that hides the objection loses to the reader who thought of it.", { text: 'Two arrows facing each other: the objection coming in, your answer going back. An argument with only one arrow is a monologue.', visual: { kind: 'twoway', a: 'their best objection', b: 'your answer', top: 'said out loud', bottom: 'answered' } }]},
     },
-    sources: ['Aligned with Texas TEKS E3.9E.ii (analyze the counterarguments and how the author addresses them) and Common Core RI.11-12.6 (determine an author\'s point of view or purpose in a text in which the rhetoric is particularly effective).'],
+    sources: ['Aligned with Texas TEKS E3.7E.ii in part (various types of evidence and treatment of counterarguments, including concessions and rebuttals; this lesson teaches the treatment of counterarguments, the counterclaim and the rebuttal, and leaves out the various types of evidence) and Common Core RI.11-12.6 (determine an author\'s point of view or purpose in a text in which the rhetoric is particularly effective).'],
     generators: ['r11-which-part', 'r11-best-rebuttal', 'r11-which-part', 'r11-best-rebuttal', 'r11-which-part'],
   },
   {
@@ -16561,7 +16561,7 @@ function GRADE11_READING_MODULES() { return [
       keyIdea: 'Long sentences flow and build. Short sentences stop and hit.\nAsk what the shape does to your reading.',
       example: { kind: 'letters', text: 'Then the phone rang.', caption: 'A short sentence after a long one.' , another: 'A long sentence carries you along, adding one thing to the next until you arrive. A short one stops. Writers switch between them on purpose.'},
     },
-    sources: ['Aligned with Texas TEKS E3.9F (analyze how the author\'s diction and syntax contribute to the mood, voice, and tone of a text) and Common Core L.11-12.3a (vary syntax for effect).'],
+    sources: ['Aligned with Texas TEKS E3.8F in part (evaluate how the author\'s diction and syntax contribute to the mood, voice, and tone of a text; this lesson teaches how syntax, the length and shape of sentences, shapes a reading, and leaves out diction) and Common Core L.11-12.3a (vary syntax for effect).'],
     generators: ['r11-structure-effect', 'r11-short-for-impact', 'r11-structure-effect', 'r11-short-for-impact', 'r11-structure-effect', 'r11-structure-facts', 'r11-structure-facts'],
   },
   {
@@ -16579,7 +16579,7 @@ function GRADE11_READING_MODULES() { return [
       keyIdea: 'Relevant and sufficient are two different questions.\nThe bigger the claim, the more evidence it needs.',
       example: { kind: 'letters', text: 'relevant sufficient', caption: 'Ask both, separately.' , another: 'Relevant asks whether the evidence is about the claim. Sufficient asks whether there is enough of it. A big claim needs a big pile.'},
     },
-    sources: ['Aligned with Texas TEKS E3.9E.iii (identify and analyze the use of rhetorical devices and logical fallacies) and Common Core RI.11-12.8 (evaluate the reasoning in seminal texts, assessing whether the evidence is relevant and sufficient).'],
+    sources: ['Aligned with Texas TEKS E3.7E.ii in part (various types of evidence and treatment of counterarguments, including concessions and rebuttals; this lesson teaches judging whether evidence is relevant and sufficient for a claim, and leaves out the treatment of counterarguments) and Common Core RI.11-12.8 (evaluate the reasoning in seminal texts, assessing whether the evidence is relevant and sufficient).'],
     generators: ['r11-relevant-or-sufficient', 'r11-what-would-suffice', 'r11-relevant-or-sufficient', 'r11-what-would-suffice', 'r11-relevant-or-sufficient'],
   },
 ]; }
@@ -16655,7 +16655,7 @@ function GRADE12_MATH_MODULES() { return [
       keyIdea: 'Count the half-lives, then halve that many times.\nAmount left is the start times one half to the power of the number of half-lives.',
       example: { kind: 'plot', fn: 'decay', caption: 'Halving each step: 80, 40, 20, 10, and never quite zero.' , formula: '80, 40, 20, 10', another: 'A half-life is a halving clock. Start with 80 grams. One tick: 40. Two ticks: 20. Three ticks: 10. Count the ticks that fit in the time, then halve that many times.'},
     },
-    sources: ['Aligned with Texas TEKS P.5I (determine the value of a sequence or series and apply exponential models) and Common Core F-LE.A.2 (construct exponential functions, including from a description of a relationship).'],
+    sources: ['Aligned with Texas TEKS P.2N in part (analyze situations modeled by functions, including exponential, logarithmic, rational, polynomial, and power functions, to solve real-world problems; this lesson teaches a situation modeled by an exponential function, half-life, to solve a real-world problem, and leaves out logarithmic, rational, polynomial and power functions) and Common Core F-LE.A.2 (construct exponential functions, including from a description of a relationship).'],
     generators: ['g12-half-life-left', 'g12-half-lives-count', 'g12-half-life-left', 'g12-half-lives-count', 'g12-half-life-left'],
   },
   {
@@ -16695,7 +16695,7 @@ function GRADE12_READING_MODULES() { return [
       keyIdea: 'Hold both sources in mind.\nAsk where they agree, where they differ, and what each adds.\nA difference is often two views of one thing.',
       example: { kind: 'letters', text: 'agree differ add', caption: 'Three questions for two sources.' , another: 'Two witnesses to the same event. Where do they agree? Where do they differ? What does one mention that the other skips? The differences are where the thinking starts.'},
     },
-    sources: ['Aligned with Texas TEKS E4.6H (respond using acquired content and academic vocabulary as appropriate, synthesizing information from multiple sources) and Common Core RI.11-12.7 (integrate and evaluate multiple sources of information presented in different media or formats).'],
+    sources: ['Aligned with Texas TEKS E4.11F (synthesize information from a variety of sources) and Common Core RI.11-12.7 (integrate and evaluate multiple sources of information presented in different media or formats).'],
     generators: ['r12-agree-or-differ', 'r12-what-added', 'r12-agree-or-differ', 'r12-what-added', 'r12-together-they-say'],
   },
   {
@@ -16713,7 +16713,7 @@ function GRADE12_READING_MODULES() { return [
       keyIdea: 'An assumption is the step the writer skipped.\nAsk what would have to be true for the reason to support the claim.',
       example: { kind: 'letters', text: 'the skipped step', caption: 'What must be true for the reason to work.' , another: 'An assumption is the step the writer skipped because it seemed obvious. Ask what would have to be true for the argument to work. That unspoken thing is the assumption.'},
     },
-    sources: ['Aligned with Texas TEKS E4.9E.ii (analyze the counterarguments and how the author addresses them, including underlying assumptions) and Common Core RI.11-12.8 (evaluate the reasoning in seminal texts, including the application of principles and the premises, purposes, and arguments).'],
+    sources: ['Aligned with Common Core RI.11-12.8 (evaluate the reasoning in seminal texts, including the application of principles and the premises, purposes, and arguments).'],
     generators: ['r12-find-assumption', 'r12-assumption-test', 'r12-find-assumption', 'r12-assumption-test', 'r12-find-assumption'],
   },
   {
@@ -16731,7 +16731,7 @@ function GRADE12_READING_MODULES() { return [
       keyIdea: 'Near-synonyms name slightly different things.\nThe precise word names exactly what happened.',
       example: { kind: 'letters', text: 'said estimated claimed', caption: 'Three words, three different sentences.' , another: 'Walk, stroll, march, trudge: all walking, none the same. The precise word is the one that names exactly this walk and no other.'},
     },
-    sources: ['Aligned with Texas TEKS E4.10D (analyze how the author\'s use of language achieves specific purposes, including precise diction) and Common Core L.11-12.6 (acquire and use accurately general academic and domain-specific words and phrases).'],
+    sources: ['Aligned with Texas TEKS E4.8F in part (evaluate how the author\'s diction and syntax contribute to the effectiveness of a text; this lesson teaches diction, the precise word, and leaves out syntax) and Common Core L.11-12.6 (acquire and use accurately general academic and domain-specific words and phrases).'],
     generators: ['r12-precise-word', 'r12-word-implies', 'r12-precise-word', 'r12-word-implies', 'r12-precise-word'],
   },
   {
@@ -16749,7 +16749,7 @@ function GRADE12_READING_MODULES() { return [
       keyIdea: 'Where a story begins, where it ends, and the order of its parts all shape its meaning.\nAsk what it would mean if the choice had been different.',
       example: { kind: 'letters', text: 'begin end order', caption: 'Three choices every author makes.' , another: 'A story could have started anywhere. Ask why it starts here, why it ends there, why this scene comes before that one. Every choice shapes what you feel.'},
     },
-    sources: ['Aligned with Texas TEKS E4.7C (analyze how the author uses structure to achieve specific purposes) and Common Core RL.11-12.5 (analyze how an author\'s choices concerning how to structure specific parts of a text contribute to its overall structure and meaning).'],
+    sources: ['Aligned with Texas TEKS E4.8B (evaluate use of text structure to achieve the author\'s purpose) and Common Core RL.11-12.5 (analyze how an author\'s choices concerning how to structure specific parts of a text contribute to its overall structure and meaning).'],
     generators: ['r12-structure-choice', 'r12-if-it-began', 'r12-structure-choice', 'r12-if-it-began', 'r12-structure-choice', 'r12-choice-facts', 'r12-choice-facts'],
   },
 ]; }
@@ -16942,7 +16942,7 @@ function GRADE3_SCIENCE_MODULES() { return [
       keyIdea: 'A solid keeps its shape, a liquid takes the shape of its container, and a gas fills its space.\nHeating and cooling move matter between them.\nSteam, water vapor, air, wind, your breath, the helium in a balloon and the oxygen you breathe are gases. Ice, rock, sand and wood are solids. Milk, juice, rain and honey are liquids.',
       example: { kind: 'states', caption: 'The same water: packed and still as ice, sliding as water, flying apart as steam.' , formula: 'ice, water, steam', another: { text: 'Picture children in a room. Solid: standing in rows, holding hands, only wiggling. Liquid: walking around but staying in the room. Gas: running everywhere and out the door.', visual: { kind: 'states' } }},
     },
-    sources: ['Aligned with Texas TEKS 3.5B (describe and classify samples of matter as solids, liquids, and gases) and NGSS 2-PS1-1 and 5-PS1-3 (observe and describe properties of matter).'],
+    sources: ['Aligned with Texas TEKS 3.6B (describe and classify samples of matter as solids, liquids, and gases and demonstrate that solids have a definite shape and that liquids and gases take the shape of their container) and NGSS 2-PS1-1 and 5-PS1-3 (observe and describe properties of matter).'],
     generators: ['s3-which-state', 's3-state-change', 's3-which-state', 's3-state-change', 's3-state-property'],
   },
   {
@@ -16959,7 +16959,7 @@ function GRADE3_SCIENCE_MODULES() { return [
       keyIdea: 'A force is a push or a pull.\nFriction slows moving things. Gravity pulls things down.',
       example: { kind: 'letters', text: 'push pull', caption: 'The two kinds of force.' , another: 'A ball on the floor does nothing until you push it. Push harder and it goes faster. Friction with the carpet slows it; gravity pulls it down a ramp.'},
     },
-    sources: ['Aligned with Texas TEKS 3.6B (demonstrate and observe how position and motion can be changed by pushing and pulling objects) and NGSS 3-PS2-1 (investigate the effects of balanced and unbalanced forces on the motion of an object).'],
+    sources: ['Aligned with Texas TEKS 3.7A (demonstrate and describe forces acting on an object in contact or at a distance, including magnetism, gravity, and pushes and pulls) and NGSS 3-PS2-1 (investigate the effects of balanced and unbalanced forces on the motion of an object).'],
     generators: ['s3-push-or-pull', 's3-which-force', 's3-push-or-pull', 's3-which-force', 's3-what-stops-it'],
   },
   {
@@ -16977,7 +16977,7 @@ function GRADE3_SCIENCE_MODULES() { return [
       keyIdea: 'A life cycle is the circle of stages a living thing goes through.\nEach stage leads to the next, and the last one makes the first one again.',
       example: { kind: 'loop', steps: ['egg', 'tadpole', 'frog'], caption: 'Egg, tadpole, frog, and the frog lays eggs: a life cycle goes around.' , formula: 'egg → tadpole → frog', another: 'The circle:\n• **Egg**, then\n• **tadpole**, then\n• **frog**, and the frog lays eggs.\n\nThe circle has no start and no end, and every animal in it will be replaced by its own children.'},
     },
-    sources: ['Aligned with Texas TEKS 3.10C (investigate and compare how animals and plants undergo a series of orderly changes in their diverse life cycles) and NGSS 3-LS1-1 (develop models to describe that organisms have unique and diverse life cycles).'],
+    sources: ['Aligned with Texas TEKS 3.13B (explore, illustrate, and compare life cycles in organisms such as beetles, crickets, radishes, or lima beans) and NGSS 3-LS1-1 (develop models to describe that organisms have unique and diverse life cycles).'],
     generators: ['s3-next-stage', 's3-what-a-seed-needs', 'ord-life-cycle', 's3-first-stage', 's3-what-a-seed-needs'],
   },
   {
@@ -16994,7 +16994,7 @@ function GRADE3_SCIENCE_MODULES() { return [
       keyIdea: 'Weather is what the sky is doing today, measured with tools.\nSeasons are the yearly pattern, and they always come back in order.',
       example: { kind: 'thermometer', c: 30, caption: 'A thermometer reads the air: thirty degrees Celsius is a hot day.' , formula: 'thermometer', another: "Weather is today: rain or sun, hot or cold, measured with a thermometer and a rain gauge. Seasons are the year's slow pattern, coming from the Earth's tilt as it circles the sun."},
     },
-    sources: ['Aligned with Texas TEKS 3.8A (observe, measure, record, and compare day-to-day weather changes) and NGSS 3-ESS2-1 (represent data in tables and graphs to describe typical weather conditions during a season).'],
+    sources: ['Aligned with Texas TEKS 3.10A in part (compare and describe day-to-day weather in different locations at the same time, including air temperature, wind direction, and precipitation; this lesson teaches day-to-day weather and the tools that measure its temperature, rain and wind direction, and leaves out comparing the weather in different locations at the same time) and NGSS 3-ESS2-1 (represent data in tables and graphs to describe typical weather conditions during a season).'],
     generators: ['s3-which-tool', 's3-next-season', 's3-which-tool', 's3-next-season', 's3-weather-or-season'],
   },
   {
@@ -17011,7 +17011,7 @@ function GRADE3_SCIENCE_MODULES() { return [
           'Put your ear on the table and tap the far end. The tap comes through the wood, louder than through the air. Sound travels through solids well.',
           { text: 'Three questions about any sound: what is vibrating, how big is the vibration, how fast. The answers are the source, the loudness and the pitch.', visual: { kind: 'flow', steps: ['something vibrates', 'the air shakes', 'your ear hears'] } }] },
     },
-    sources: ['Aligned with TEKS 3.6A (explore different forms of energy, including mechanical, light, sound, and thermal) and NGSS 1-PS4-1.'],
+    sources: ['Aligned with NGSS 1-PS4-1.'],
     generators: ['sc3-sound', 'sc3-sound', 'sc3-sound', 'sc3-sound', 'sc3-sound'],
   },
   {
@@ -17025,7 +17025,7 @@ function GRADE3_SCIENCE_MODULES() { return [
       keyIdea: 'Soil is broken rock and rotted life; clay holds water, sand drains, loam is the mix gardens love.',
       example: { kind: 'stack', levels: ['dark rotted material', 'silt', 'sand'], caption: 'A jar of soil after it settles: sand at the bottom, silt above, the dark rotted material on top.', another: ['Soil is a very slow recipe: a mountain crumbles for a million years, leaves rot for a hundred, and the two mix into the ground you dig in.', { text: 'Squeeze a wet handful. Clay makes a ball that holds. Sand falls apart. Loam holds a little and crumbles a little: the one you want.', visual: { kind: 'twoway', a: 'clay', b: 'sand', top: 'holds water', bottom: 'drains fast' } }, 'Roots are rock breakers too. A tree growing in a crack pushes it wider every year, and the flakes become soil.'] },
     },
-    sources: ['Aligned with TEKS 3.10A (compare and describe properties of soils, including color, texture, and capacity to retain water) and NGSS 4-ESS2-1.'],
+    sources: ['Aligned with TEKS 3.10B (investigate and explain how soils such as sand and clay are formed by weathering of rock and by decomposition of plant and animal remains) and NGSS 4-ESS2-1.'],
     generators: ['sc3-soil', 'sc3-soil', 'sc3-soil', 'sc3-soil', 'sc3-soil'],
   },
   {
@@ -17039,7 +17039,7 @@ function GRADE3_SCIENCE_MODULES() { return [
       keyIdea: 'Producers catch sunlight, consumers eat, decomposers recycle; every link depends on the one below.',
       example: { kind: 'flow', steps: ['sun', 'grass', 'grasshopper', 'bird', 'hawk'], caption: 'Energy passes up the chain from the sun; the hawk sits at the top.', another: ['A food chain is a line of people passing a bucket of water. The sun fills the bucket, the grass hands it on, and by the hawk only a splash is left; that is why hawks are rare.', { text: 'Decomposers close the loop: the hawk dies, the fungi take it apart, the soil feeds the grass. The chain is really a circle.', visual: { kind: 'loop', steps: ['grass', 'rabbit', 'fox', 'decomposers'] } }, 'Pull one card out of a food chain and count who loses a meal. In a real meadow it is everyone.'] },
     },
-    sources: ['Aligned with TEKS 3.9B (identify and describe the flow of energy in a food chain) and NGSS 5-LS2-1.'],
+    sources: ['Aligned with TEKS 3.12B (identify and describe the flow of energy in a food chain and predict how changes in a food chain such as removal of frogs from a pond or bees from a field affect the ecosystem) and NGSS 5-LS2-1.'],
     generators: ['sc3-food-chain', 'sc3-food-chain', 'sc3-food-chain', 'sc3-food-chain', 'sc3-food-chain'],
   },
 ]; }
@@ -17060,7 +17060,7 @@ function GRADE6_SCIENCE_MODULES() { return [
       keyIdea: 'An element is one kind of atom. A compound is two or more kinds joined.\nRead the formula: the letters name the kinds, the small numbers count them.\nGold, oxygen, iron, helium, carbon, sodium, copper, neon, silver and zinc are elements; water, salt, sugar, rust, ammonia, methane, glucose, quartz, chalk and ethanol are compounds.',
       example: { kind: 'molecule', formulaText: 'H₂O', caption: 'Two hydrogen atoms bonded to one oxygen atom: a compound, water.' , formula: 'H₂O', another: 'Letters and words. An element is a single letter, like H or O. A compound is a word spelled from letters, like H₂O. You cannot make a new letter, but you can spell endless words.'},
     },
-    sources: ['Aligned with Texas TEKS 6.5A (know that an element is a pure substance represented by a chemical symbol and that a compound is a pure substance represented by a chemical formula) and NGSS MS-PS1-1 (develop models to describe the atomic composition of simple molecules).'],
+    sources: ['Aligned with NGSS MS-PS1-1 (develop models to describe the atomic composition of simple molecules).'],
     generators: ['s6-element-or-compound', 's6-count-kinds', 's6-element-or-compound', 's6-count-kinds', 's6-element-or-compound'],
   },
   {
@@ -17077,7 +17077,7 @@ function GRADE6_SCIENCE_MODULES() { return [
       keyIdea: 'Heat moves from warmer to cooler.\nConduction is by touch, convection is by a moving liquid or gas, radiation is by rays.',
       example: { kind: 'heat', caption: 'Touch (conduction), flow (convection), rays (radiation): three ways heat moves.' , formula: 'touch, flow, rays', another: { text: 'Three ways heat travels:\n• **Conduction:** touch a hot pan.\n• **Convection:** soup swirls as hot broth rises.\n• **Radiation:** stand near a fire and feel it on your face.', visual: { kind: 'heat' } }},
     },
-    sources: ['Aligned with Texas TEKS 6.9A (investigate methods of thermal energy transfer, including conduction, convection, and radiation) and NGSS MS-PS3-3 (apply scientific principles to design a device that minimizes or maximizes thermal energy transfer).'],
+    sources: ['Aligned with NGSS MS-PS3-3 (apply scientific principles to design a device that minimizes or maximizes thermal energy transfer).'],
     generators: ['s6-which-transfer', 's6-transfer-example', 's6-which-transfer', 's6-transfer-example', 's6-warm-to-cool'],
   },
   {
@@ -17095,7 +17095,7 @@ function GRADE6_SCIENCE_MODULES() { return [
       keyIdea: 'The Earth\'s shell is plates that move.\nPushing together makes mountains, pulling apart makes new floor, sliding past makes earthquakes.',
       example: { kind: 'plates', caption: 'Plates push together, pull apart, or slide past: mountains, rifts, earthquakes.' , formula: 'push, pull, slide', another: [{ text: "The Earth's crust is a cracked eggshell floating on hot rock. Where pieces push together, they crumple into mountains. Where they pull apart, the ground splits. Where they scrape past, the ground shakes.", visual: { kind: 'plates' } }, 'Push two rugs toward each other and they buckle: mountains. Pull them apart and the floor shows: a rift. Slide them past each other and they catch and jerk: an earthquake.']},
     },
-    sources: ['Aligned with Texas TEKS 6.10D (describe how plate tectonics causes major geological events such as ocean basin formation, earthquakes, volcanic eruptions, and mountain building) and NGSS MS-ESS2-2 (construct an explanation for how geoscience processes have changed Earth\'s surface).'],
+    sources: ['Aligned with NGSS MS-ESS2-2 (construct an explanation for how geoscience processes have changed Earth\'s surface).'],
     generators: ['s6-boundary-result', 's6-which-boundary', 's6-boundary-result', 's6-which-boundary', 's6-where-quakes'],
   },
   {
@@ -17113,7 +17113,7 @@ function GRADE6_SCIENCE_MODULES() { return [
       keyIdea: 'Every cell has a nucleus, a membrane and mitochondria.\nPlant cells add a wall and chloroplasts, which is why plants stand up and make their own food.',
       example: { kind: 'cell', caption: 'A cell: the membrane around it, the nucleus holding the instructions, and, in a plant cell, chloroplasts.' , formula: 'the nucleus holds the instructions', another: [{ text: 'Think of a cell as a tiny town. The wall and membrane are its edge. The nucleus is town hall, holding the plans. Chloroplasts are the farms making food from sunlight. Mitochondria are the power plants.', visual: { kind: 'cell' } }, 'Zoom in on a leaf and it is a brick wall. Each brick is a cell with the same parts inside; together the bricks make the leaf, and the leaf is part of the tree.', 'The cell is the smallest thing that is alive on its own. Everything alive is made of them, and nothing smaller than a cell counts as alive. That is why a cell is called the unit of life.']},
     },
-    sources: ['Aligned with Texas TEKS 6.12B (recognize that the presence of a nucleus is a key factor used to determine whether a cell is prokaryotic or eukaryotic) and 6.12A, and NGSS MS-LS1-2 (develop and use a model to describe the function of a cell as a whole and ways parts of cells contribute to the function).'],
+    sources: ['Aligned with Texas TEKS 6.13A in part (describe the historical development of cell theory and explain how organisms are composed of one or more cells, which come from pre-existing cells and are the basic unit of structure and function; this lesson teaches that organisms are made of cells, the basic unit of structure and function, with parts that have jobs, and leaves out the historical development of cell theory and that cells come from pre-existing cells) and NGSS MS-LS1-2 (develop and use a model to describe the function of a cell as a whole and ways parts of cells contribute to the function).'],
     generators: ['s6-cell-part-job', 's6-plant-or-both', 's6-cell-part-job', 's6-plant-or-both', 's6-cell-part-job'],
   },
   {
@@ -17132,7 +17132,7 @@ function GRADE6_SCIENCE_MODULES() { return [
       keyIdea: 'Producers make food, consumers eat, decomposers break things down.\nEnergy flows from the sun through the chain and back to the soil.',
       example: { kind: 'flow', steps: ['grass', 'grasshopper', 'bird'], caption: 'Energy passes along a food chain: grass to grasshopper to bird.' , formula: 'grass → grasshopper → bird', another: { text: 'Follow the energy. Grass makes food from sunlight. A grasshopper eats the grass. A bird eats the grasshopper. Take away the grass and the whole chain goes hungry.', visual: { kind: 'flow', steps: ['grass', 'grasshopper', 'bird'] } }},
     },
-    sources: ['Aligned with Texas TEKS 6.12C (identify the roles of producers, consumers, and decomposers in ecosystems) and NGSS MS-LS2-3 (develop a model to describe the cycling of matter and flow of energy among living and nonliving parts of an ecosystem).'],
+    sources: ['Aligned with NGSS MS-LS2-3 (develop a model to describe the cycling of matter and flow of energy among living and nonliving parts of an ecosystem).'],
     generators: ['s6-which-role', 's6-chain-order', 's6-which-role', 's6-chain-order', 's6-remove-a-link'],
   },
   {
@@ -17150,7 +17150,7 @@ function GRADE6_SCIENCE_MODULES() { return [
       keyIdea: 'Density is mass divided by volume.\nDenser than water sinks; less dense floats, whatever the size.',
       example: { kind: 'densitypic', caption: 'Same size, more packed in: the denser block has more mass in the same space.' , formula: 'D = m ÷ V', another: { text: 'Two boxes the same size: one full of feathers, one full of rocks. Same space, different mass. The rock box is denser. Denser than water sinks; lighter floats.', visual: { kind: 'densitypic' } }},
     },
-    sources: ['Aligned with Texas TEKS 6.6B (calculate density to identify an unknown substance) and NGSS MS-PS1-2 (analyze and interpret data on the properties of substances).'],
+    sources: ['Aligned with Texas TEKS 6.6D in part (compare the density of substances relative to various fluids; this lesson teaches density and comparing it with water\'s, to tell what sinks and what floats, and leaves out other fluids) and NGSS MS-PS1-2 (analyze and interpret data on the properties of substances).'],
     generators: ['s6-density', 's6-float-or-sink', 's6-density', 's6-float-or-sink', 's6-why-ship-floats'],
   },
   {
@@ -17167,7 +17167,7 @@ function GRADE6_SCIENCE_MODULES() { return [
           'Focusing is like adjusting binoculars: the lens moves until the blur becomes an edge. Coarse gets close; fine gets sharp.',
           { text: 'Hooke saw cork as rows of tiny rooms and borrowed the word for a monk\'s room: cell. Every cell you will ever study wears the name he gave a piece of cork.', visual: { kind: 'cell' } }] },
     },
-    sources: ['Aligned with TEKS 6.1A (demonstrate safe practices and use of laboratory equipment, including microscopes) and NGSS MS-LS1-1.'],
+    sources: ['Aligned with TEKS 6.1D in part (use appropriate tools such as graduated cylinders, metric rulers, periodic tables, balances, scales, thermometers, temperature probes, laboratory ware, timing devices, pH indicators, hot plates, models, microscopes, slides, life science models, petri dishes, dissecting kits, magnets, spring scales or force sensors, tools that model wave behavior, satellite images, hand lenses, and lab notebooks or journals; this lesson teaches the microscope, one of the tools the standard names, and leaves out the others) and NGSS MS-LS1-1.'],
     generators: ['sc6-microscope', 'sc6-microscope', 'sc6-microscope', 'sc6-microscope', 'sc6-microscope'],
   },
 ]; }
@@ -17247,7 +17247,7 @@ function GRADE4_SCIENCE_MODULES() { return [
       keyIdea: 'An adaptation solves a problem of the place a living thing lives.\nAsk what the problem is and how the part or habit solves it.',
       example: { kind: 'pic', name: 'duck', caption: 'Webbed feet push water: a duck is built for the pond.' , formula: 'webbed feet', another: "A duck's webbed feet are paddles; a cactus's spines are a fence. Each is a tool that fits the place. Living things do not choose their tools; the ones with the right tools survive."},
     },
-    sources: ['Aligned with Texas TEKS 4.13A (explore and explain how structures and functions of plants and animals allow them to survive in a particular environment) and NGSS 4-LS1-1 (construct an argument that plants and animals have internal and external structures that function to support survival).'],
+    sources: ['Aligned with Texas TEKS 4.13A (explore and explain how structures and functions of plants such as waxy leaves and deep roots enable them to survive in their environment) and NGSS 4-LS1-1 (construct an argument that plants and animals have internal and external structures that function to support survival).'],
     generators: ['s4-what-it-is-for', 's4-which-adaptation', 's4-what-it-is-for', 's4-which-adaptation', 's4-what-problem'],
   },
   {
@@ -17264,7 +17264,7 @@ function GRADE4_SCIENCE_MODULES() { return [
           { text: 'A seesaw can balance a grown-up and a child when the grown-up sits near the middle and the child sits far out on the other end. The long arm trades distance for force: the child\'s end moves far, and the grown-up\'s end moves a little.', visual: { kind: 'seesaw' } },
           'Every complicated machine is simple machines in a row: a bicycle is wheels, levers (the brakes) and a screw (the seat post).'] },
     },
-    sources: ['Aligned with TEKS 4.6D (design an experiment that tests the effect of force on an object) and NGSS 4-PS3-4 (energy and simple machines).'],
+    sources: ['Aligned with NGSS 4-PS3-4 (energy and simple machines).'],
     generators: ['sc4-which-machine', 'sc4-machine-trade', 'sc4-which-machine', 'sc4-machine-trade', 'sc4-which-machine'],
   },
   {
@@ -17278,7 +17278,7 @@ function GRADE4_SCIENCE_MODULES() { return [
       keyIdea: 'Matter has properties you can measure, like mass and temperature, and properties you test, like conducting, floating, magnetism and dissolving.',
       example: { kind: 'stack', levels: ['measure: mass, volume, temperature', 'test: conducts heat', 'test: floats or sinks', 'test: magnetic', 'test: dissolves'], caption: 'Five ways to describe any object on the table.', another: ['Give a child a box of objects and four tests, a magnet, a bowl of water, a cup of hot water, a cup of cold water, and they will sort the world into properties in ten minutes.', { text: 'A property is a question with a testable answer. Does it float? Does a magnet grab it? Does it disappear in water? Yes or no, every time, for that material.', visual: { kind: 'flow', steps: ['pick an object', 'run a test', 'record yes or no'] } }, 'Properties belong to the material, not the size. A steel nail and a steel ship both sink as lumps; the ship floats only because of its shape and the air inside.'] },
     },
-    sources: ['Aligned with TEKS 4.6A (compare and contrast a variety of mixtures and the physical properties of matter) and NGSS 5-PS1-3.'],
+    sources: ['Aligned with TEKS 4.6A in part (classify and describe matter using observable physical properties, including temperature, mass, magnetism, relative density (the ability to sink or float in water), and physical state (solid, liquid, gas); this lesson teaches describing matter by its temperature, mass, magnetism and relative density (sinking or floating in water), and leaves out classifying it by physical state) and NGSS 5-PS1-3.'],
     generators: ['sc4-matter', 'sc4-matter', 'sc4-matter', 'sc4-matter', 'sc4-matter'],
   },
   {
@@ -17292,7 +17292,7 @@ function GRADE4_SCIENCE_MODULES() { return [
       keyIdea: 'A food web links many chains; arrows run from the eaten to the eater, plants sit at the base, and a web bends where a chain would break.',
       example: { kind: 'flow', steps: ['grass', 'mouse', 'hawk'], caption: 'One chain inside the web; the same hawk has another chain through the snake.', another: ['Write every animal in a meadow on a card and connect them with string, eater to eaten. The strings cross everywhere. Pull one card and watch how many strings sag.', { text: 'A chain has one road from grass to hawk; a web has many. Close one road and the traffic finds another, until too many roads close at once.', visual: { kind: 'twoway', a: 'a chain', b: 'a web', top: 'one road', bottom: 'many roads' } }, 'The arrows point the way the energy travels, which is toward the mouth. Get the direction right and the web reads itself.'] },
     },
-    sources: ['Aligned with TEKS 4.9B (describe the flow of energy through food webs) and NGSS 5-LS2-1.'],
+    sources: ['Aligned with TEKS 4.12B in part (describe the cycling of matter and flow of energy through food webs, including the roles of the Sun, producers, consumers, and decomposers; this lesson teaches the flow of energy and the cycling of matter through food webs and the roles of producers, consumers and decomposers, and leaves out the Sun\'s) and NGSS 5-LS2-1.'],
     generators: ['sc4-food-webs', 'sc4-food-webs', 'sc4-food-webs', 'sc4-food-webs', 'sc4-food-webs'],
   },
 ]; }
@@ -17315,7 +17315,7 @@ function GRADE5_SCIENCE_MODULES() { return [
       keyIdea: 'A mixture keeps the properties of its parts and can be separated.\nA solution is a mixture where one part dissolves into the other.',
       example: { kind: 'mixture', caption: 'Sand in water settles: a mixture. Salt in water disappears into it: a solution.' , formula: 'salt in water', another: { text: 'Sand in water sinks; you can pour off the water. Salt in water vanishes; you cannot pick it out, but it is still there and you can taste it. Mixture, then solution.', visual: { kind: 'mixture' } }},
     },
-    sources: ['Aligned with Texas TEKS 5.6B (investigate and describe that matter can be made of mixtures and solutions) and NGSS 5-PS1-4 (conduct an investigation to determine whether the mixing of two or more substances results in new substances).'],
+    sources: ['Aligned with Texas TEKS 5.6B (demonstrate and explain that some mixtures maintain physical properties of their substances such as iron filings and sand or sand and water) and 5.6C in part (compare the properties of substances before and after they are combined into a solution and demonstrate that matter is conserved in solutions; this lesson teaches that matter is conserved in a solution, and leaves out comparing the substances\' properties before and after), and NGSS 5-PS1-4 (conduct an investigation to determine whether the mixing of two or more substances results in new substances).'],
     generators: ['s5-mixture-or-solution', 's5-how-to-separate', 's5-mixture-or-solution', 's5-how-to-separate', 's5-still-there'],
   },
   {
@@ -17333,7 +17333,7 @@ function GRADE5_SCIENCE_MODULES() { return [
       keyIdea: 'The Earth spins for day and night, circles the sun for the year, and the moon circles the Earth for its phases.\nThe moon shines by reflected sunlight.',
       example: { kind: 'orbits', caption: 'The Earth spins once a day and circles the sun once a year; the moon circles the Earth about once a month.' , formula: 'spin, circle, circle', another: { text: 'The Earth is a spinning top circling a lamp. One spin is a day. One lap around the lamp is a year. The moon is a marble circling the top, once a month.', visual: { kind: 'orbits' } }},
     },
-    sources: ['Aligned with Texas TEKS 5.9A (analyze the cyclical relationship between the Sun, Earth, and Moon and describe the patterns of day, night, seasons, and phases) and NGSS 5-ESS1-2 (represent data to reveal patterns of daily changes and seasonal appearance of stars).'],
+    sources: ['Aligned with Texas TEKS 5.9 in part (demonstrate that Earth rotates on its axis once approximately every 24 hours and explain how that causes the day/night cycle and the appearance of the Sun moving across the sky, resulting in changes in shadow positions and shapes; this lesson teaches Earth\'s turning once a day as the cause of day and night and of the Sun\'s seeming to move across the sky, and leaves out the changes in shadow positions and shapes) and NGSS 5-ESS1-2 (represent data to reveal patterns of daily changes and seasonal appearance of stars).'],
     generators: ['s5-which-motion', 's5-moon-phase', 's5-which-motion', 's5-moon-phase', 's5-moon-light'],
   },
   {
@@ -17351,7 +17351,7 @@ function GRADE5_SCIENCE_MODULES() { return [
       keyIdea: 'Evaporation up, condensation into clouds, precipitation down, collection, and around again.\nEach step is a change of state.',
       example: { kind: 'cycle', caption: 'Up as vapor, over as cloud, down as rain, and back to the lake. The trip every drop makes.' , formula: 'up, over, down', another: ['Follow one drop. Sun warms it in the lake and it rises as vapor. High up it cools into a cloud. It falls as rain, runs into a river, and is back in the lake. Up, over, down, around, forever.', { text: 'Boil a pot with a lid. Steam rises, hits the cold lid, turns back to drops and rains into the pot. The Earth is the pot and the sky is the lid.', visual: { kind: 'cycle' } }, 'Where does the puddle go? Nowhere far. It rises into the air a molecule at a time, joins a cloud, and comes back down as rain somewhere else. The same water has been going around for billions of years.']},
     },
-    sources: ['Aligned with Texas TEKS 5.10A (explain the interactions of the water cycle including evaporation, condensation, and precipitation) and NGSS 5-ESS2-1 (develop a model to describe ways the geosphere, biosphere, hydrosphere, and atmosphere interact).'],
+    sources: ['Aligned with Texas TEKS 5.10A in part (explain how the Sun and the ocean interact in the water cycle and affect weather; this lesson teaches how the Sun\'s warmth drives the water cycle through evaporation, condensation and precipitation, and leaves out the ocean\'s part and how the cycle affects weather) and NGSS 5-ESS2-1 (develop a model to describe ways the geosphere, biosphere, hydrosphere, and atmosphere interact).'],
     generators: ['s5-which-stage', 's5-next-stage', 's5-which-stage', 's5-next-stage', 's5-state-change-in-cycle'],
   },
   {
@@ -17370,7 +17370,7 @@ function GRADE5_SCIENCE_MODULES() { return [
       keyIdea: 'Inherited traits come from parents. Learned traits come from practice or experience.\nAsk: could it have been born with this?',
       example: { kind: 'pair', a: { kind: 'pic', name: 'fox' }, b: { kind: 'pic', name: 'cat' }, caption: 'Fur color is inherited. Coming when called is learned.' , formula: 'born with it, or learned', another: 'You got your eye color from your parents: inherited. You learned to ride a bike: learned. A puppy is born with floppy ears but must be taught to sit.'},
     },
-    sources: ['Aligned with Texas TEKS 5.13A (analyze and describe how inherited traits are passed from parents to offspring and how learned behaviors are acquired) and NGSS 3-LS3-1 (analyze and interpret data to provide evidence that plants and animals have traits inherited from parents).'],
+    sources: ['Aligned with Texas TEKS 5.13B in part (explain how instinctual behavioral traits such as turtle hatchlings returning to the sea and learned behavioral traits such as orcas hunting in packs increase chances of survival; this lesson teaches telling inborn traits and behaviors from learned ones, and leaves out how each kind of behavior increases chances of survival) and NGSS 3-LS3-1 (analyze and interpret data to provide evidence that plants and animals have traits inherited from parents).'],
     generators: ['s5-inherited-or-learned', 's5-which-is-inherited', 's5-inherited-or-learned', 's5-which-is-learned', 's5-inherited-or-learned'],
   },
   {
@@ -17384,7 +17384,7 @@ function GRADE5_SCIENCE_MODULES() { return [
       keyIdea: 'A force is a push or pull that changes motion; balanced forces cancel, unbalanced forces change motion.',
       example: { kind: 'twoway', a: 'balanced', b: 'unbalanced', top: 'the box stays still', bottom: 'the box moves', caption: 'Equal pushes cancel; a bigger push on one side wins.', another: ['Tug of war is the whole lesson: two teams pulling equally and the rope does not move; one team pulls harder and it does.', { text: 'A rolling ball would roll forever on a floor with no friction. The grass is what stops it, and the rougher the grass the sooner.', visual: { kind: 'flow', steps: ['push', 'rolling', 'friction', 'stopped'] } }, 'A shopping cart is a force meter: empty, a fingertip moves it; full, you lean into it. More mass, more push for the same change.'] },
     },
-    sources: ['Aligned with TEKS 5.6D (design a simple experimental investigation that tests the effect of force on an object) and NGSS 3-PS2-1.'],
+    sources: ['Aligned with TEKS 5.7A in part (investigate and explain how equal and unequal forces acting on an object cause patterns of motion and transfer of energy; this lesson teaches how equal and unequal forces change an object\'s motion, and leaves out the transfer of energy) and NGSS 3-PS2-1.'],
     generators: ['sc5-forces', 'sc5-forces', 'sc5-forces', 'sc5-forces', 'sc5-forces'],
   },
   {
@@ -17398,7 +17398,7 @@ function GRADE5_SCIENCE_MODULES() { return [
       keyIdea: 'Fossils are traces kept in layered rock: deeper is older, and each one says what the place was like.',
       example: { kind: 'stack', levels: ['newest layer', 'middle layer', 'oldest layer: a shell'], caption: 'Rock layers stack like laundry: the shell at the bottom went in first.', another: ['A fossil is a letter from a place to itself, mailed millions of years ago. The address is the layer; the news is what lived there.', { text: 'Reading a cliff top to bottom is reading forward in time backward: the top is yesterday\'s beach, the bottom is a sea nobody saw.', visual: { kind: 'flow', steps: ['top: newest', 'middle', 'bottom: oldest'] } }, 'Footprints are the liveliest fossils: no bones, but a stride, a direction, sometimes a hurry.'] },
     },
-    sources: ['Aligned with TEKS 5.7D (identify fossils as evidence of past living organisms and the nature of the environments at the time) and NGSS 3-LS4-1.'],
+    sources: ['Aligned with NGSS 3-LS4-1.'],
     generators: ['sc5-fossils', 'sc5-fossils', 'sc5-fossils', 'sc5-fossils', 'sc5-fossils'],
   },
 ]; }
@@ -17422,7 +17422,7 @@ function GRADE7_SCIENCE_MODULES() { return [
       keyIdea: 'Each body system is a team of organs with one main job.\nThe systems depend on each other, and one bite of food uses several at once.',
       example: { kind: 'loop', steps: ['heart', 'lungs', 'heart', 'body'], caption: 'Blood loops: heart to lungs for oxygen, back to the heart, out to the body, and home.' , formula: 'heart and blood', another: 'The body is a city. The heart and vessels are the roads and trucks. The lungs are the air supply. The stomach and intestines are the kitchen. The brain and nerves are the phone lines.'},
     },
-    sources: ['Aligned with Texas TEKS 7.12B (identify the main functions of the systems of the human organism) and NGSS MS-LS1-3 (use argument supported by evidence for how the body is a system of interacting subsystems).'],
+    sources: ['Aligned with Texas TEKS 7.13A in part (identify and model the main functions of the systems of the human organism, including the circulatory, respiratory, skeletal, muscular, digestive, urinary, reproductive, integumentary, nervous, immune, and endocrine systems; this lesson teaches the main functions of the digestive, circulatory, respiratory, nervous, muscular and skeletal systems, and leaves out the urinary, reproductive, integumentary, immune and endocrine systems) and NGSS MS-LS1-3 (use argument supported by evidence for how the body is a system of interacting subsystems).'],
     generators: ['s7-which-system', 's7-system-job', 's7-which-system', 's7-system-job', 's7-organ-belongs'],
   },
   {
@@ -17442,7 +17442,7 @@ function GRADE7_SCIENCE_MODULES() { return [
       keyIdea: 'Sunlight, water and carbon dioxide in; sugar and oxygen out.\nIt happens in the chloroplasts, and it feeds nearly everything.',
       example: { kind: 'leaf', caption: 'In: sunlight, water and carbon dioxide. Out: sugar and oxygen.' , formula: 'light + water + CO₂ → sugar + O₂', another: [{ text: 'Think of a leaf as a kitchen. The ingredients come in: water from the roots, carbon dioxide from the air. Sunlight is the stove. The meal is sugar, and oxygen is what comes out the window.', visual: { kind: 'leaf' } }, { text: 'Write it as a trade. In: light, water, carbon dioxide. Out: sugar, oxygen. The plant keeps the sugar and gives the oxygen away, which is the air you breathe.', visual: { kind: 'twoway', a: 'light, water, CO₂', b: 'sugar, O₂', top: 'in', bottom: 'out' } }, 'Three ins, two outs:\n• **In:** light, water, carbon dioxide.\n• **Out:** sugar and oxygen.\n\nIf any of the three ins is missing, the leaf stops.']},
     },
-    sources: ['Aligned with Texas TEKS 7.5A (recognize that radiant energy from the Sun is transformed into chemical energy through the process of photosynthesis) and NGSS MS-LS1-6 (construct an explanation for the role of photosynthesis in the cycling of matter and flow of energy).'],
+    sources: ['Aligned with NGSS MS-LS1-6 (construct an explanation for the role of photosynthesis in the cycling of matter and flow of energy).'],
     generators: ['s7-in-or-out', 's7-photo-missing', 's7-in-or-out', 's7-photo-missing', 's7-where-it-happens'],
   },
   {
@@ -17460,7 +17460,7 @@ function GRADE7_SCIENCE_MODULES() { return [
       keyIdea: 'Warm air rises and cool air sinks; wind blows from high pressure to low.\nA front is where two air masses meet, and fronts bring the change.',
       example: { kind: 'flow', steps: ['high pressure', 'wind', 'low pressure'], caption: 'Air moves from high pressure to low. That movement is wind.' , formula: 'high to low', another: 'Air behaves like water on a slope. Heavy, cool air piles up as high pressure and slides toward light, warm air, low pressure. That slide is wind.'},
     },
-    sources: ['Aligned with Texas TEKS 7.8A (describe how energy from the Sun drives convection in the atmosphere and produces weather) and NGSS MS-ESS2-5 (collect data to provide evidence for how the motions and complex interactions of air masses result in changes in weather conditions).'],
+    sources: ['Aligned with NGSS MS-ESS2-5 (collect data to provide evidence for how the motions and complex interactions of air masses result in changes in weather conditions).'],
     generators: ['s7-front-result', 's7-pressure-sky', 's7-front-result', 's7-pressure-sky', 's7-air-rule', 's7-weather-facts', 's7-weather-facts'],
   },
   {
@@ -17479,7 +17479,7 @@ function GRADE7_SCIENCE_MODULES() { return [
       keyIdea: 'Variation, survival and inheritance: helpful differences get passed on more, and over generations the group changes.\nNobody chooses; the environment selects.',
       example: { kind: 'moths', caption: 'On a soot-dark trunk the pale moth is seen and eaten; the dark moth survives and breeds.' , formula: 'pale moth, dark moth', another: { text: 'Pale moths on a sooty tree are easy to spot and get eaten; dark moths hide and have dark children. No moth changes color. The population changes because of who survives.', visual: { kind: 'moths' } }},
     },
-    sources: ['Aligned with Texas TEKS 7.11C (identify some changes in genetic traits that have occurred over several generations through natural selection) and NGSS MS-LS4-4 (construct an explanation for how genetic variations of traits in a population increase some individuals\' probability of surviving and reproducing).'],
+    sources: ['Aligned with Texas TEKS 7.13D in part (describe and give examples of how natural and artificial selection change the occurrence of traits in a population over generations; this lesson teaches how natural selection changes the occurrence of traits over generations, with examples, and leaves out artificial selection) and NGSS MS-LS4-4 (construct an explanation for how genetic variations of traits in a population increase some individuals\' probability of surviving and reproducing).'],
     generators: ['s7-what-selected', 's7-selection-parts', 's7-what-selected', 's7-selection-parts', 's7-selection-order'],
   },
   {
@@ -17497,7 +17497,7 @@ function GRADE7_SCIENCE_MODULES() { return [
       keyIdea: 'Traits come from genes, half from each parent.\nA dominant version shows with one copy; a recessive version needs two.',
       example: { kind: 'punnett', caption: 'Two brown-eyed parents who each carry a blue version: three squares show brown, one shows blue.' , formula: 'dominant or recessive', another: { text: 'You carry two cards for each trait, one from each parent. A brown-eyes card beats a blue-eyes card, so you show brown even holding one blue. Two blue cards, and blue shows.', visual: { kind: 'punnett' } }},
     },
-    sources: ['Aligned with Texas TEKS 7.14C (recognize that inherited traits of individuals are governed in the genetic material found in the genes within chromosomes in the nucleus) and NGSS MS-LS3-2 (develop and use a model to describe why asexual reproduction results in offspring with identical genetic information and sexual reproduction results in offspring with genetic variation).'],
+    sources: ['Aligned with NGSS MS-LS3-2 (develop and use a model to describe why asexual reproduction results in offspring with identical genetic information and sexual reproduction results in offspring with genetic variation).'],
     generators: ['s7-dominant-or-recessive', 's7-which-shows', 's7-dominant-or-recessive', 's7-which-shows', 's7-why-blue-child', 's7-genes-facts', 's7-genes-facts'],
   },
   {
@@ -17516,7 +17516,7 @@ function GRADE7_SCIENCE_MODULES() { return [
       keyIdea: 'Only about a tenth of the energy passes to the next level of a food chain.\nThat is why there is much grass and few top predators.\nGrass, oak trees, algae, seaweed, moss, cactus, corn and clover are producers; rabbits, hawks, deer, frogs, snakes, foxes, cows and sharks are consumers.',
       example: { kind: 'pyramid', levels: [1000, 100, 10, 1], caption: 'About a tenth passes up each level: 1,000 units of grass feed 100 of grasshopper, 10 of bird, 1 of hawk.' , formula: '1,000, 100, 10, 1', another: { text: 'Energy leaks at every step. A thousand units of grass feed a hundred of grasshopper, ten of bird, one of hawk. That is why there are far more blades of grass than hawks.', visual: { kind: 'pyramid', levels: [1000, 100, 10, 1] } }},
     },
-    sources: ['Aligned with Texas TEKS 7.5C (diagram the flow of energy through living systems, including food chains, food webs, and energy pyramids) and NGSS MS-LS2-3 (develop a model to describe the cycling of matter and flow of energy among living and nonliving parts of an ecosystem).'],
+    sources: ['Aligned with Texas TEKS 7.12A (diagram the flow of energy within trophic levels and describe how the available energy decreases in successive trophic levels in energy pyramids) and NGSS MS-LS2-3 (develop a model to describe the cycling of matter and flow of energy among living and nonliving parts of an ecosystem).'],
     generators: ['s7-tenth-rule', 's7-pyramid-level', 's7-tenth-rule', 's7-pyramid-level', 's7-why-few-lions'],
   },
   {
@@ -17533,7 +17533,7 @@ function GRADE7_SCIENCE_MODULES() { return [
           { text: 'Picture the land as a roof. Each slope sends its rain to a different gutter. The ridge between two slopes is the divide between two watersheds.', visual: { kind: 'stack', levels: ['ridge: the divide', 'slope: rain runs down', 'creek: the gutter'] } },
           'Pour a cup of water on a crumpled paper bag and watch where it goes. The creases are ridges; the low folds are creeks. That is a watershed in your hands.'] },
     },
-    sources: ['Aligned with TEKS 7.8B (analyze the effects of weathering, erosion, and deposition on the environment in ecoregions of Texas) and NGSS MS-ESS2-4.'],
+    sources: ['Aligned with TEKS 7.11A in part (analyze the beneficial and harmful influences of human activity on groundwater and surface water in a watershed; this lesson teaches what a watershed is and how what people do upstream reaches the water downstream, and leaves out groundwater and the beneficial influences) and NGSS MS-ESS2-4.'],
     generators: ['sc7-watershed', 'sc7-watershed', 'sc7-watershed', 'sc7-watershed', 'sc7-watershed'],
   },
 ]; }
@@ -17556,7 +17556,7 @@ function GRADE8_SCIENCE_MODULES() { return [
       keyIdea: 'Protons and neutrons in the nucleus, electrons in the cloud.\nThe number of protons is the atomic number, and it decides the element.',
       example: { kind: 'atom', caption: 'A carbon atom: six protons and six neutrons packed in the nucleus, six electrons in shells around it.' , formula: 'protons, neutrons, electrons', another: ['An atom is a stadium with a marble at the center. The marble is the nucleus, protons and neutrons packed tight. The electrons are a faint blur out in the seats.', { text: 'Three parts, three jobs:\n• **Protons:** say which element it is.\n• **Neutrons:** keep the middle from flying apart.\n• **Electrons:** do the chemistry, all of it, at the edge.', visual: { kind: 'atom' } }]},
     },
-    sources: ['Aligned with Texas TEKS 8.5A (describe the structure of atoms, including the masses, electrical charges, and locations of protons and neutrons in the nucleus and electrons in the electron cloud) and NGSS MS-PS1-1.'],
+    sources: ['Aligned with NGSS MS-PS1-1.'],
     generators: ['s8-particle-charge', 's8-particle-where', 's8-atomic-number', 's8-particle-charge', 's8-atomic-number'],
   },
   {
@@ -17574,7 +17574,7 @@ function GRADE8_SCIENCE_MODULES() { return [
       keyIdea: 'Things keep doing what they are doing until a force acts.\nForce equals mass times acceleration.\nEvery push has an equal push back.',
       example: { kind: 'forces', caption: 'The same push moves the light cart faster than the heavy one: force equals mass times acceleration.' , formula: 'F = m × a', another: [{ text: 'Three sentences:\n• **First law:** things keep doing what they are doing until something pushes them.\n• **Second law:** a bigger push, or a lighter thing, means a bigger speed-up: F = m × a.\n• **Third law:** every push gets an equal push back.', visual: { kind: 'forces' } }, 'Ride in a car. When it brakes, you keep going forward: first law. A heavy truck needs a bigger engine for the same speed-up: second law. Push a wall and the wall pushes back: third law.']},
     },
-    sources: ['Aligned with Texas TEKS 8.6C (investigate and describe applications of Newton\'s three laws of motion) and NGSS MS-PS2-2 (plan an investigation to provide evidence that the change in an object\'s motion depends on the sum of the forces and the mass).'],
+    sources: ['Aligned with Texas TEKS 8.7B (investigate and describe how Newton\'s three laws of motion act simultaneously within systems such as in vehicle restraints, sports activities, amusement park rides, Earth\'s tectonic activities, and rocket launches) and NGSS MS-PS2-2 (plan an investigation to provide evidence that the change in an object\'s motion depends on the sum of the forces and the mass).'],
     generators: ['s8-which-law', 's8-f-equals-ma', 's8-which-law', 's8-f-equals-ma', 's8-more-mass'],
   },
   {
@@ -17592,7 +17592,7 @@ function GRADE8_SCIENCE_MODULES() { return [
       keyIdea: 'A chemical change makes a new substance; a physical change does not.\nAtoms are rearranged, never created or destroyed.',
       example: { kind: 'reaction', left: ['wood', 'oxygen'], right: ['ash', 'smoke', 'heat'], caption: 'Burning: wood and oxygen become ash, smoke and heat. New substances, not a change of shape.' , formula: 'burning', another: 'Fold a paper and it is still paper: physical change. Burn it and you get ash and smoke, new things you cannot fold back: chemical change.'},
     },
-    sources: ['Aligned with Texas TEKS 8.5E (investigate how evidence of chemical reactions indicates that new substances with different properties are formed) and NGSS MS-PS1-2 and MS-PS1-5 (analyze data to determine if a chemical reaction has occurred; the law of conservation of mass).'],
+    sources: ['Aligned with Texas TEKS 8.6E in part (investigate how mass is conserved in chemical reactions and relate conservation of mass to the rearrangement of atoms using chemical equations, including photosynthesis; this lesson teaches that mass is conserved in a chemical reaction because its atoms are rearranged, and leaves out chemical equations, photosynthesis\'s among them) and NGSS MS-PS1-2 and MS-PS1-5 (analyze data to determine if a chemical reaction has occurred; the law of conservation of mass).'],
     generators: ['s8-physical-or-chemical', 's8-reaction-sign', 's8-physical-or-chemical', 's8-reaction-sign', 's8-mass-conserved'],
   },
   {
@@ -17610,7 +17610,7 @@ function GRADE8_SCIENCE_MODULES() { return [
       keyIdea: 'Moon, planet, solar system, galaxy, universe: each layer is inside the next.\nDistances are measured in light-years, so looking far is looking back in time.',
       example: { kind: 'flow', steps: ['Sun', '8 light minutes', 'Earth'], caption: 'Sunlight takes eight minutes to reach us. You see the sun as it was eight minutes ago.' , formula: '8 light minutes', another: 'Nesting boxes. The moon circles the Earth; the Earth circles the sun; the sun is one star in the galaxy; the galaxy is one of billions. Each box is unimaginably bigger than the last.'},
     },
-    sources: ['Aligned with Texas TEKS 8.8A (describe components of the universe, including stars, nebulae, and galaxies) and NGSS MS-ESS1-2 (develop and use a model to describe the role of gravity in the motions within galaxies and the solar system).'],
+    sources: ['Aligned with Texas TEKS 8.9B in part (categorize galaxies as spiral, elliptical, and irregular and locate Earth\'s solar system within the Milky Way galaxy; this lesson teaches where Earth\'s solar system sits within the Milky Way galaxy, and leaves out categorizing galaxies as spiral, elliptical and irregular) and NGSS MS-ESS1-2 (develop and use a model to describe the role of gravity in the motions within galaxies and the solar system).'],
     generators: ['s8-inside-which', 's8-light-time', 's8-inside-which', 's8-light-time', 's8-biggest-of'],
   },
   {
@@ -17629,7 +17629,7 @@ function GRADE8_SCIENCE_MODULES() { return [
       keyIdea: 'On a distance-time graph, flat is still, sloped is moving, steeper is faster.\nThe slope is the speed, and average speed is total distance over total time.',
       example: { kind: 'plot', fn: 'steeper', caption: 'On a distance-time graph the steeper line covers more distance in the same time: it is faster.' , formula: 'steeper is faster', another: { text: 'A distance-time graph is a diary of a walk. A flat line means you stopped. A gentle slope means strolling. A steep slope means running: more distance in the same minute.', visual: { kind: 'plot', fn: 'steeper' } }},
     },
-    sources: ['Aligned with Texas TEKS 8.6B (differentiate between speed, velocity, and acceleration; represent motion on a distance-time graph) and NGSS MS-PS2-2 (plan an investigation to provide evidence that the change in an object\'s motion depends on the sum of the forces on the object and the mass of the object).'],
+    sources: ['Aligned with NGSS MS-PS2-2 (plan an investigation to provide evidence that the change in an object\'s motion depends on the sum of the forces on the object and the mass of the object).'],
     generators: ['s8-read-slope', 's8-line-means', 's8-read-slope', 's8-line-means', 's8-average-speed'],
   },
   {
@@ -17647,7 +17647,7 @@ function GRADE8_SCIENCE_MODULES() { return [
       keyIdea: 'Layers pile up over time, so deeper is older.\nFossils and the layers around them tell what a place was like and when.',
       example: { kind: 'layers', caption: 'Layers pile up over time, so deeper is older; a fossil in a deep layer is an old one.' , formula: 'deeper is older', another: { text: 'A pile of laundry: the shirt at the bottom went in first. Rock layers pile up the same way, so a fossil buried deep is older than one near the top.', visual: { kind: 'layers' } }},
     },
-    sources: ['Aligned with Texas TEKS 8.9A (describe the historical development of evidence that supports plate tectonic theory) and 8.9C, and NGSS MS-ESS1-4 (construct a scientific explanation based on evidence from rock strata for how the geologic time scale is used to organize Earth\'s history).'],
+    sources: ['Aligned with NGSS MS-ESS1-4 (construct a scientific explanation based on evidence from rock strata for how the geologic time scale is used to organize Earth\'s history).'],
     generators: ['s8-which-older', 's8-layer-tells', 's8-which-older', 's8-layer-tells', 's8-tilted-layers'],
   },
 ]; }
@@ -17669,7 +17669,7 @@ function GRADE9_SCIENCE_MODULES() { return [
       keyIdea: 'DNA is a code in four letters, and A pairs with T, C pairs with G.\nA gene is one instruction; a chromosome carries many genes.',
       example: { kind: 'basepairs', caption: 'The rungs of the ladder: A always pairs with T, C always with G.' , formula: 'A–T, C–G', another: { text: 'DNA is a twisted ladder. Each rung is a pair of letters, and the pairs never change partners: A with T, C with G. Read the rungs down one side and you have the recipe for a protein.', visual: { kind: 'basepairs' } }},
     },
-    sources: ['Aligned with Texas TEKS Bio.6A (identify components of DNA, describe how information for specifying the traits of an organism is carried in the DNA) and NGSS HS-LS1-1 (construct an explanation for how the structure of DNA determines the structure of proteins).'],
+    sources: ['Aligned with Texas TEKS Bio.7A in part (identify components of DNA, explain how the nucleotide sequence specifies some traits of an organism, and examine scientific explanations for the origin of DNA; this lesson teaches the components of DNA and how its sequence carries the instructions for traits, and leaves out scientific explanations for the origin of DNA) and NGSS HS-LS1-1 (construct an explanation for how the structure of DNA determines the structure of proteins).'],
     generators: ['s9-pair-letter', 's9-complement', 's9-pair-letter', 's9-complement', 's9-gene-or-chromosome'],
   },
   {
@@ -17687,7 +17687,7 @@ function GRADE9_SCIENCE_MODULES() { return [
       keyIdea: 'Two alleles each; capital is dominant, small is recessive.\nA Punnett square gives the odds for each child, not a promise.',
       example: { kind: 'punnett', p1: 'Bb', p2: 'bb', caption: 'One parent carries a blue version, the other has two: half the squares show blue.' , formula: 'Bb × bb', another: 'A Punnett square is a raffle with four tickets. Each parent gives one card at random. Two Bb parents: three tickets show brown, one shows blue, so each child has a one in four chance of blue.'},
     },
-    sources: ['Aligned with Texas TEKS Bio.6F (predict possible outcomes of various genetic combinations such as monohybrid crosses) and NGSS HS-LS3-3 (apply concepts of statistics and probability to explain the variation of expressed traits in a population).'],
+    sources: ['Aligned with Texas TEKS Bio.8B in part (predict possible outcomes of various genetic combinations using monohybrid and dihybrid crosses, including non-Mendelian traits of incomplete dominance, codominance, sex-linked traits, and multiple alleles; this lesson teaches monohybrid crosses, and leaves out dihybrid crosses and the non-Mendelian traits) and NGSS HS-LS3-3 (apply concepts of statistics and probability to explain the variation of expressed traits in a population).'],
     generators: ['s9-shows-trait', 's9-cross-odds', 's9-shows-trait', 's9-cross-odds', 's9-which-boxes', 's9-genetics-facts', 's9-genetics-facts'],
   },
   {
@@ -17707,7 +17707,7 @@ function GRADE9_SCIENCE_MODULES() { return [
       keyIdea: 'Photosynthesis makes sugar and oxygen from carbon dioxide, water and light.\nRespiration burns sugar with oxygen for energy and gives the carbon dioxide and water back.',
       example: { kind: 'twoway', a: 'sugar + O₂', b: 'CO₂ + water', top: 'respiration', bottom: 'photosynthesis', caption: 'Photosynthesis builds sugar from carbon dioxide and water; respiration burns it back. Each feeds the other.' , formula: 'sugar + O₂', another: { text: 'A leaf and a lung, running in opposite directions. The leaf takes carbon dioxide and water and makes sugar and oxygen. Your cells take that sugar and oxygen and give back carbon dioxide and water.', visual: { kind: 'twoway', a: 'sugar + O₂', b: 'CO₂ + water', top: 'respiration', bottom: 'photosynthesis' } }},
     },
-    sources: ['Aligned with Texas TEKS Bio.9B (compare the reactants and products of photosynthesis and cellular respiration in terms of energy, matter, and organization) and NGSS HS-LS1-7 (use a model to illustrate that cellular respiration is a chemical process).'],
+    sources: ['Aligned with Texas TEKS Bio.11A in part (explain how matter is conserved and energy is transferred during photosynthesis and cellular respiration using models, including the chemical equations for these processes; this lesson teaches photosynthesis and cellular respiration as each other\'s reverse, in word equations, with the energy each takes in or gives out, and leaves out how matter is conserved in them) and NGSS HS-LS1-7 (use a model to illustrate that cellular respiration is a chemical process).'],
     generators: ['s9-which-process', 's9-reactant-or-product', 's9-which-process', 's9-reactant-or-product', 's9-where-process'],
   },
   {
@@ -17726,7 +17726,7 @@ function GRADE9_SCIENCE_MODULES() { return [
       keyIdea: 'Fossils, homologous structures and DNA are separate lines of evidence.\nThey were gathered different ways and they agree, which is why the case is strong.',
       example: { kind: 'homology', caption: 'An arm, a flipper, a wing: the same bones in the same order, shaped for different lives.' , formula: 'arm, flipper, wing', another: { text: 'Three witnesses telling the same story. Fossils show older forms. An arm, a flipper and a wing share one bone plan. DNA shows closer relatives share more letters.', visual: { kind: 'homology' } }},
     },
-    sources: ['Aligned with Texas TEKS Bio.7A (analyze and evaluate how evidence of common ancestry among groups is provided by the fossil record, biogeography, and homologies) and NGSS HS-LS4-1 (communicate scientific information that common ancestry and biological evolution are supported by multiple lines of empirical evidence).'],
+    sources: ['Aligned with Texas TEKS Bio.9A in part (analyze and evaluate how evidence of common ancestry among groups is provided by the fossil record, biogeography, and homologies, including anatomical, molecular, and developmental; this lesson teaches the fossil record and anatomical and molecular homologies as evidence of common ancestry, and leaves out biogeography and developmental homologies) and NGSS HS-LS4-1 (communicate scientific information that common ancestry and biological evolution are supported by multiple lines of empirical evidence).'],
     generators: ['s9-which-evidence', 's9-closer-relative', 's9-which-evidence', 's9-closer-relative', 's9-older-layer'],
   },
   {
@@ -17744,7 +17744,7 @@ function GRADE9_SCIENCE_MODULES() { return [
       keyIdea: 'Mitosis makes two identical cells for growth and repair.\nMeiosis makes four cells with half the chromosomes, for egg and sperm.\nHealing a cut and making new skin cells use mitosis. Meiosis shuffles the chromosomes, so no two sex cells are alike.',
       example: { kind: 'celldiv', caption: 'One cell with 46 chromosomes divides; for sex cells the count halves to 23.' , formula: '46 to 23', another: { text: 'Copying a recipe book. Mitosis photocopies all 46 pages for a new cell just like the old one. Meiosis makes a half-book of 23, so two half-books from two parents make a whole.', visual: { kind: 'celldiv' } }},
     },
-    sources: ['Aligned with Texas TEKS Bio.5A (describe the stages of the cell cycle, including DNA replication and mitosis, and the importance of the cell cycle to the growth of organisms) and NGSS HS-LS1-4 (use a model to illustrate the role of cellular division and differentiation in producing and maintaining complex organisms).'],
+    sources: ['Aligned with Texas TEKS Bio.6A in part (explain the importance of the cell cycle to the growth of organisms, including an overview of the stages of the cell cycle and deoxyribonucleic acid (DNA) replication models; this lesson teaches why cells divide by mitosis, for growth and repair, and leaves out the stages of the cell cycle and DNA replication models) and Bio.8A in part (analyze the significance of chromosome reduction, independent assortment, and crossing-over during meiosis in increasing diversity in populations of organisms that reproduce sexually; this lesson teaches meiosis\'s halving of the chromosomes and its shuffling of them, which make every egg and sperm different, and leaves out crossing-over), and NGSS HS-LS1-4 (use a model to illustrate the role of cellular division and differentiation in producing and maintaining complex organisms).'],
     generators: ['s9-mitosis-or-meiosis', 's9-chromosome-count', 's9-mitosis-or-meiosis', 's9-chromosome-count', 's9-why-half'],
   },
   {
@@ -17762,7 +17762,7 @@ function GRADE9_SCIENCE_MODULES() { return [
       keyIdea: 'Transcription copies a gene into RNA; translation reads the RNA three letters at a time to build a protein.\nThree letters name one amino acid.',
       example: { kind: 'flow', steps: ['DNA', 'RNA', 'protein'], caption: 'The recipe is copied to RNA, and the copy is read to build a protein.' , formula: 'DNA → RNA → protein', another: 'The recipe stays in the library. DNA is the book that never leaves the nucleus; RNA is a photocopy of one recipe; the ribosome reads the copy and cooks the protein.'},
     },
-    sources: ['Aligned with Texas TEKS Bio.6C (explain the purpose and process of transcription and translation using models of DNA and RNA) and NGSS HS-LS1-1 (the structure of DNA determines the structure of proteins).'],
+    sources: ['Aligned with Texas TEKS Bio.7B (describe the significance of gene expression and explain the process of protein synthesis using models of DNA and ribonucleic acid (RNA)) and NGSS HS-LS1-1 (the structure of DNA determines the structure of proteins).'],
     generators: ['s9-transcription-or-translation', 's9-codon-count', 's9-transcription-or-translation', 's9-codon-count', 's9-rna-letter'],
   },
   {
@@ -17780,7 +17780,7 @@ function GRADE9_SCIENCE_MODULES() { return [
       keyIdea: 'Carbon and nitrogen circle between air, soil, water and living things.\nPlants take carbon from the air; bacteria make nitrogen usable.',
       example: { kind: 'loop', steps: ['air', 'leaf', 'rabbit'], caption: 'Carbon goes around: from the air into a leaf, into the rabbit that eats it, and back to the air when it breathes.' , formula: 'air, leaf, rabbit, air', another: 'Carbon is a passenger that never leaves the bus. It rides in the air, gets picked up by a leaf, is eaten by a rabbit, and is breathed back into the air. Nitrogen rides a similar loop through soil, roots and animals.'},
     },
-    sources: ['Aligned with Texas TEKS Bio.12D (describe the flow of matter through the carbon and nitrogen cycles and explain the consequences of disrupting these cycles) and NGSS HS-LS2-5 (develop a model to illustrate the role of photosynthesis and cellular respiration in the cycling of carbon).'],
+    sources: ['Aligned with Texas TEKS Bio.13C in part (explain the significance of the carbon and nitrogen cycles to ecosystem stability and analyze the consequences of disrupting these cycles; this lesson teaches how carbon and nitrogen cycle between the air, the soil, the water and living things, and leaves out the cycles\' significance to ecosystem stability and the consequences of disrupting them) and NGSS HS-LS2-5 (develop a model to illustrate the role of photosynthesis and cellular respiration in the cycling of carbon).'],
     generators: ['s9-which-cycle', 's9-cycle-step', 's9-which-cycle', 's9-cycle-step', 's9-who-fixes-nitrogen', 's9-cycles-facts', 's9-cycles-facts'],
   },
   {
@@ -17798,7 +17798,7 @@ function GRADE9_SCIENCE_MODULES() { return [
       keyIdea: 'Homeostasis keeps the inside steady by negative feedback: sense a change, act to undo it.\nTemperature and blood sugar both work this way.',
       example: { kind: 'loop', steps: ['too hot', 'sweat', 'cooler', 'stop'], caption: 'Sense a change, then undo it: the body holds steady by loops.' , formula: 'sense, then undo', another: 'Your body is a thermostat. Too hot: sweat, and the sweat cools you. Too cold: shiver, and the shivering warms you. Sense the change, undo the change, then stop. That loop is homeostasis.'},
     },
-    sources: ['Aligned with Texas TEKS Bio.10A (describe the interactions that occur among systems that perform the functions of regulation, nutrient absorption, reproduction, and defense) and NGSS HS-LS1-3 (plan and conduct an investigation to provide evidence that feedback mechanisms maintain homeostasis).'],
+    sources: ['Aligned with Texas TEKS Bio.12A in part (analyze the interactions that occur among systems that perform the functions of regulation, nutrient absorption, reproduction, and defense from injury or illness in animals; this lesson teaches regulation, the body keeping its inside steady by negative feedback, and leaves out nutrient absorption, reproduction and defense from injury or illness) and NGSS HS-LS1-3 (plan and conduct an investigation to provide evidence that feedback mechanisms maintain homeostasis).'],
     generators: ['s9-feedback-response', 's9-too-hot-or-cold', 's9-feedback-response', 's9-blood-sugar', 's9-negative-feedback'],
   },
 ]; }
@@ -17838,7 +17838,7 @@ function GRADE10_SCIENCE_MODULES() { return [
       keyIdea: 'Ionic bonds give electrons; covalent bonds share them.\nMetal plus nonmetal is ionic; nonmetal plus nonmetal is covalent.',
       example: { kind: 'bonds', caption: 'Sodium gives an electron to chlorine: ionic. Two hydrogens share with oxygen: covalent.' , formula: 'NaCl vs H₂O', another: 'Two ways to share a toy. Sodium hands its electron over to chlorine and they stick because opposites attract: ionic. Two hydrogens and an oxygen hold their electrons together in the middle: covalent.'},
     },
-    sources: ['Aligned with Texas TEKS Chem.6A (differentiate between ionic and covalent bonds) and NGSS HS-PS1-2 (construct and revise an explanation for the outcome of a simple chemical reaction based on the outermost electron states of atoms).'],
+    sources: ['Aligned with Texas TEKS Chem.7A in part (construct an argument to support how periodic trends such as electronegativity can predict bonding between elements; this lesson teaches predicting whether two elements bond ionically or covalently from where they sit on the periodic table, and leaves out electronegativity and constructing an argument) and NGSS HS-PS1-2 (construct and revise an explanation for the outcome of a simple chemical reaction based on the outermost electron states of atoms).'],
     generators: ['s10-ionic-or-covalent', 's10-gives-or-shares', 's10-ionic-or-covalent', 's10-gives-or-shares', 's10-bond-property'],
   },
   {
@@ -17856,7 +17856,7 @@ function GRADE10_SCIENCE_MODULES() { return [
       keyIdea: 'Balanced means every atom counted the same on both sides.\nChange the big numbers in front, never the small numbers inside a formula.',
       example: { kind: 'reaction', left: ['2 H₂', 'O₂'], right: ['2 H₂O'], caption: 'Four hydrogens and two oxygens in, four hydrogens and two oxygens out: atoms are never lost.' , formula: '2H₂ + O₂ → 2H₂O', another: 'Atoms are Lego bricks: a reaction rearranges them, never makes or loses any. Two H₂ and one O₂ bring four hydrogens and two oxygens; two H₂O carries exactly the same bricks out.'},
     },
-    sources: ['Aligned with Texas TEKS Chem.7C (write and balance chemical equations using the law of conservation of mass) and NGSS HS-PS1-7 (use mathematical representations to support the claim that atoms, and therefore mass, are conserved during a chemical reaction).'],
+    sources: ['Aligned with Texas TEKS Chem.9A in part (interpret, write, and balance chemical equations, including synthesis, decomposition, single replacement, double replacement, and combustion reactions using the law of conservation of mass; this lesson teaches writing and balancing chemical equations by the law of conservation of mass, and leaves out the five kinds of reaction) and NGSS HS-PS1-7 (use mathematical representations to support the claim that atoms, and therefore mass, are conserved during a chemical reaction).'],
     generators: ['s10-count-atoms', 's10-is-balanced', 's10-count-atoms', 's10-is-balanced', 's10-which-number-changes'],
   },
   {
@@ -17874,7 +17874,7 @@ function GRADE10_SCIENCE_MODULES() { return [
       keyIdea: 'Below 7 is acid, 7 is neutral, above 7 is base.\nEach step is ten times, and an acid and a base cancel toward 7.',
       example: { kind: 'phscale', caption: 'Zero to fourteen: acids below seven, bases above, pure water right at seven.' , formula: 'pH 7 = neutral', another: { text: 'Lemon juice bites, soap feels slippery, water is neither. The pH scale puts them on a line from 0 to 14: acids below 7, bases above, and pure water at 7 in the middle.', visual: { kind: 'phscale' } }},
     },
-    sources: ['Aligned with Texas TEKS Chem.10I (define pH and calculate the pH of a solution) and NGSS HS-PS1-2 (explain the outcome of a simple chemical reaction based on the outermost electron states of atoms).'],
+    sources: ['Aligned with Texas TEKS Chem.12E in part (define pH and calculate the pH of a solution using the hydrogen ion concentration; this lesson defines pH, the scale and its steps of ten, and leaves out calculating pH from the hydrogen ion concentration) and NGSS HS-PS1-2 (explain the outcome of a simple chemical reaction based on the outermost electron states of atoms).'],
     generators: ['s10-acid-or-base', 's10-more-acidic', 's10-acid-or-base', 's10-how-many-times', 's10-neutralize'],
   },
   {
@@ -17910,7 +17910,7 @@ function GRADE10_SCIENCE_MODULES() { return [
       keyIdea: 'Synthesis joins, decomposition splits, replacements swap, combustion burns with oxygen.\nCount what goes in and comes out and watch who ends up with whom.',
       example: { kind: 'reaction', left: ['A', 'B'], right: ['AB'], caption: 'Synthesis: two things join into one. Decomposition runs the arrow the other way.' , formula: 'A + B → AB', another: 'Synthesis is building: two pieces snap into one, A + B → AB. Decomposition is the same picture run backward: one piece splits into two.'},
     },
-    sources: ['Aligned with Texas TEKS Chem.7B (classify reactions as synthesis, decomposition, single replacement, double replacement, and combustion) and NGSS HS-PS1-2 (construct and revise an explanation for the outcome of a simple chemical reaction).'],
+    sources: ['Aligned with Texas TEKS Chem.9A in part (interpret, write, and balance chemical equations, including synthesis, decomposition, single replacement, double replacement, and combustion reactions using the law of conservation of mass; this lesson teaches interpreting chemical equations as synthesis, decomposition, single replacement, double replacement and combustion, and leaves out balancing them) and NGSS HS-PS1-2 (construct and revise an explanation for the outcome of a simple chemical reaction).'],
     generators: ['s10-reaction-type', 's10-type-example', 's10-reaction-type', 's10-type-example', 's10-reaction-type'],
   },
   {
@@ -17929,7 +17929,7 @@ function GRADE10_SCIENCE_MODULES() { return [
       keyIdea: 'Squeeze a gas and its pressure rises; pressure times volume stays the same.\nHeat a gas and it expands or its pressure rises.',
       example: { kind: 'gaslaw', caption: 'Squeeze the same gas into half the space and the pressure doubles.' , formula: 'P₁V₁ = P₂V₂', another: { text: 'Squeeze a balloon and it pushes back harder. Halve the space the gas has and its pressure doubles, because the same particles now hit the walls twice as often.', visual: { kind: 'gaslaw' } }},
     },
-    sources: ['Aligned with Texas TEKS Chem.9A (describe and calculate the relations between volume, pressure, number of moles, and temperature for an ideal gas) and NGSS HS-PS3-2 (develop and use models to illustrate that energy at the macroscopic scale can be accounted for as motions of particles).'],
+    sources: ['Aligned with Texas TEKS Chem.10B in part (describe and calculate the relationships among volume, pressure, number of moles, and temperature for an ideal gas; this lesson teaches the relationships among volume, pressure and temperature, calculating pressure and volume, and leaves out the number of moles) and NGSS HS-PS3-2 (develop and use models to illustrate that energy at the macroscopic scale can be accounted for as motions of particles).'],
     generators: ['s10-boyle', 's10-heat-a-gas', 's10-boyle', 's10-heat-a-gas', 's10-squeeze'],
   },
   {
@@ -17947,7 +17947,7 @@ function GRADE10_SCIENCE_MODULES() { return [
       keyIdea: 'Molarity is moles of solute divided by liters of solution.\nAdding solvent lowers the concentration; the solute is unchanged.',
       example: { kind: 'beaker', moles: 4, liters: 2, caption: 'Four moles in two liters: two moles per liter.' , formula: 'M = mol ÷ L', another: 'Concentration is how strong the lemonade is. Four spoons of sugar in two glasses is two spoons per glass. Moles per liter is the same idea: how much stuff in how much water.'},
     },
-    sources: ['Aligned with Texas TEKS Chem.10C (calculate the concentration of solutions in units of molarity) and NGSS HS-PS1-5 (apply scientific principles and evidence to provide an explanation about the effects of changing the temperature or concentration of the reacting particles).'],
+    sources: ['Aligned with Texas TEKS Chem.11E (calculate the concentration of solutions in units of molarity) and NGSS HS-PS1-5 (apply scientific principles and evidence to provide an explanation about the effects of changing the temperature or concentration of the reacting particles).'],
     generators: ['s10-molarity', 's10-dilute', 's10-molarity', 's10-dilute', 's10-solute-or-solvent'],
   },
 ]; }
@@ -17969,7 +17969,7 @@ function GRADE11_SCIENCE_MODULES() { return [
       keyIdea: 'Speed is distance over time. Acceleration is change in speed over time.\nSteady speed means zero acceleration.',
       example: { kind: 'plot', fn: 'accel', caption: 'A speed-time graph: a rising line means speeding up, a flat line means steady.' , formula: 'v = d ÷ t', another: 'Speed is how fast; acceleration is how fast the speed is changing. A bike coasting at a steady 10 has speed but no acceleration. Rolling down a hill, its speed climbs every second: that climb is acceleration.'},
     },
-    sources: ['Aligned with Texas TEKS Phys.4A (generate and interpret graphs and charts describing different types of motion, including the use of real-time technology) and NGSS HS-PS2-1 (analyze data to support the claim that the net force on an object is proportional to its acceleration).'],
+    sources: ['Aligned with Texas TEKS Phys.5C in part (describe and analyze motion in one dimension using equations with the concepts of distance, displacement, speed, velocity, frames of reference, and acceleration; this lesson teaches describing motion in one dimension with the equations for speed and acceleration, and leaves out displacement, velocity and frames of reference) and NGSS HS-PS2-1 (analyze data to support the claim that the net force on an object is proportional to its acceleration).'],
     generators: ['s11-speed', 's11-acceleration', 's11-speed', 's11-acceleration', 's11-steady-speed'],
   },
   {
@@ -17987,7 +17987,7 @@ function GRADE11_SCIENCE_MODULES() { return [
       keyIdea: 'Kinetic is energy of motion; potential is energy of position.\nOne turns into the other, and nothing is lost.',
       example: { kind: 'growthbars', values: [1, 4, 9, 16], labels: ['v = 1', 'v = 2', 'v = 3', 'v = 4'], caption: 'Double the speed and the kinetic energy quadruples, because speed is squared.' , formula: 'KE = ½ m v²', another: 'A ball held high has stored energy, potential, like a wound spring. Drop it and the stored energy becomes moving energy, kinetic. Double the speed and the kinetic energy quadruples, because speed is squared.'},
     },
-    sources: ['Aligned with Texas TEKS Phys.6A (investigate and calculate quantities using the work-energy theorem, kinetic energy, and potential energy) and NGSS HS-PS3-1 (create a computational model to calculate the change in the energy of one component in a system).'],
+    sources: ['Aligned with Texas TEKS Phys.7B (investigate and calculate mechanical, kinetic, and potential energy of a system) and NGSS HS-PS3-1 (create a computational model to calculate the change in the energy of one component in a system).'],
     generators: ['s11-potential', 's11-kinetic', 's11-potential', 's11-kinetic', 's11-which-energy'],
   },
   {
@@ -18005,7 +18005,7 @@ function GRADE11_SCIENCE_MODULES() { return [
       keyIdea: 'Speed equals wavelength times frequency.\nAt a fixed speed, higher frequency means shorter waves.',
       example: { kind: 'wave', caption: 'Wavelength is crest to crest; amplitude is how tall. Speed is wavelength times frequency.' , formula: 'v = λ × f', another: { text: 'Shake a rope. The bumps that travel along it are waves. Crest to crest is the wavelength; how tall the bump is, the amplitude; how many bumps per second, the frequency.', visual: { kind: 'wave', wavelength: 40, amplitude: 14 } }},
     },
-    sources: ['Aligned with Texas TEKS Phys.7A (examine and describe oscillatory motion and wave propagation in various types of media) and NGSS HS-PS4-1 (use mathematical representations to support a claim regarding relationships among the frequency, wavelength, and speed of waves).'],
+    sources: ['Aligned with Texas TEKS Phys.8C in part (investigate and analyze characteristics of waves, including velocity, frequency, amplitude, and wavelength, and calculate using the relationships between wave speed, frequency, and wavelength; this lesson teaches a wave\'s velocity, frequency and wavelength and calculating with the relationship among them, and leaves out amplitude) and NGSS HS-PS4-1 (use mathematical representations to support a claim regarding relationships among the frequency, wavelength, and speed of waves).'],
     generators: ['s11-wave-speed', 's11-wavelength-from', 's11-wave-speed', 's11-wavelength-from', 's11-higher-pitch'],
   },
   {
@@ -18024,7 +18024,7 @@ function GRADE11_SCIENCE_MODULES() { return [
       keyIdea: 'Voltage equals current times resistance.\nMore push means more flow; more resistance means less.',
       example: { kind: 'circuit', mode: 'single', labels: true, caption: 'Voltage pushes, resistance resists, and the current is what flows: V = I × R.' , formula: 'V = I × R', another: { text: "A water pipe. Voltage is the pump's push. Resistance is how narrow the pipe is. Current is how much water flows. Push harder or widen the pipe and more flows: V = I × R.", visual: { kind: 'circuit', mode: 'single', labels: true } }},
     },
-    sources: ['Aligned with Texas TEKS Phys.5F (design, construct, and calculate in terms of current through, potential difference across, resistance of, and power used by electric circuit elements connected in both series and parallel combinations) and NGSS HS-PS3-5 (develop and use a model of two objects interacting through electric or magnetic fields).'],
+    sources: ['Aligned with Texas TEKS Phys.6E in part (calculate current through, potential difference across, resistance of, and power used by electric circuit elements connected in both series and parallel circuits using Ohm\'s law; this lesson teaches calculating current, potential difference and resistance by Ohm\'s law, and leaves out power and circuits in series and in parallel) and NGSS HS-PS3-5 (develop and use a model of two objects interacting through electric or magnetic fields).'],
     generators: ['s11-current', 's11-resistance', 's11-current', 's11-voltage', 's11-more-resistance'],
   },
   {
@@ -18060,7 +18060,7 @@ function GRADE11_SCIENCE_MODULES() { return [
       keyIdea: 'Work is force times distance, and it is how energy gets into a thing.\nPower is work divided by time, in watts.',
       example: { kind: 'work', caption: 'Push with a force through a distance and you have done work; do it faster and that is power.' , formula: 'W = F × d', another: 'Carry a box up the stairs: that is work, force through a distance. Run up the stairs with the same box: the same work, done faster, is more power.'},
     },
-    sources: ['Aligned with Texas TEKS Phys.6B (investigate examples of kinetic and potential energy and their transformations; calculate work and power) and NGSS HS-PS3-1.'],
+    sources: ['Aligned with Texas TEKS Phys.7A (calculate and explain work and power in one dimension and identify when work is and is not being done by or on a system) and NGSS HS-PS3-1.'],
     generators: ['s11-work', 's11-power', 's11-work', 's11-power', 's11-no-work'],
   },
   {
@@ -18078,7 +18078,7 @@ function GRADE11_SCIENCE_MODULES() { return [
       keyIdea: 'Reflection bounces light with the angle out equal to the angle in.\nRefraction bends light where it changes speed, which is how lenses work.',
       example: { kind: 'lightray', angle: 40, caption: 'Reflection: the ray leaves the mirror at the same angle it arrived, measured from the straight-in line.' , formula: 'bounce or bend', another: { text: 'A pool at noon is a window: light passes in and bends, so the straw looks broken. The same pool at sunset is a mirror: light bounces off, and you see the sky. Bend or bounce, depending on the angle.', visual: { kind: 'lightray', angle: 40 } }},
     },
-    sources: ['Aligned with Texas TEKS Phys.7D (investigate behaviors of waves, including reflection, refraction, diffraction, interference, resonance, and the Doppler effect) and NGSS HS-PS4-1.'],
+    sources: ['Aligned with Texas TEKS Phys.8D in part (investigate behaviors of waves, including reflection, refraction, diffraction, interference, standing wave, the Doppler effect and polarization and superposition; this lesson teaches reflection and refraction, and leaves out diffraction, interference, standing waves, the Doppler effect, polarization and superposition) and NGSS HS-PS4-1.'],
     generators: ['s11-reflect-or-refract', 's11-angle-out', 's11-reflect-or-refract', 's11-angle-out', 's11-why-straw-bends'],
   },
   {
@@ -18120,7 +18120,7 @@ function GRADE12_SCIENCE_MODULES() { return [
       keyIdea: 'Igneous cooled from a melt, sedimentary was pressed from pieces, metamorphic was changed by heat and pressure.\nEach kind can become the others.\nGranite, basalt, obsidian and pumice are igneous; sandstone, limestone, shale, chalk and coal are sedimentary.',
       example: { kind: 'loop', steps: ['magma', 'igneous', 'sediment', 'sedimentary', 'metamorphic'], caption: 'Melt, cool, break, press, squeeze: rock keeps turning into other rock.' , formula: 'melt, press, squeeze', another: 'Rock is never finished. Lava cools into igneous rock. Rain grinds it into sand that presses into sedimentary rock. Heat and squeezing turn that into metamorphic rock. Melt it, and around it goes again.'},
     },
-    sources: ['Aligned with Texas TEKS ESS.10B (analyze the interactions among Earth\'s spheres, including the rock cycle) and NGSS HS-ESS2-1 (develop a model to illustrate how Earth\'s internal and surface processes operate at different spatial and temporal scales).'],
+    sources: ['Aligned with NGSS HS-ESS2-1 (develop a model to illustrate how Earth\'s internal and surface processes operate at different spatial and temporal scales).'],
     generators: ['s12-rock-kind', 's12-how-formed', 's12-rock-kind', 's12-how-formed', 's12-rock-next'],
   },
   {
@@ -18138,7 +18138,7 @@ function GRADE12_SCIENCE_MODULES() { return [
       keyIdea: 'Weather is today; climate is decades of average.\nA single day, hot or cold, tells you nothing about climate.',
       example: { kind: 'growthbars', values: [72, 65, 80, 58, 75], labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], caption: 'Weather is this week, up and down. Climate is the average over decades.' , formula: 'day vs decades', another: 'Weather is your mood today. Climate is your personality. One rainy Tuesday tells you nothing about a place; thirty years of Tuesdays does.'},
     },
-    sources: ['Aligned with Texas TEKS ESS.14B (investigate how the greenhouse effect and other factors influence climate) and NGSS HS-ESS3-5 (analyze geoscience data and the results from global climate models to make an evidence-based forecast of the current rate of global or regional climate change).'],
+    sources: ['Aligned with Texas TEKS ESS.11A in part (analyze how energy transfer through Milankovitch cycles, albedo, and differences in atmospheric and surface absorption are mechanisms of climate; this lesson teaches that climate is moved by how much sunlight the Earth gets and how much heat its atmosphere holds, and leaves out Milankovitch cycles and albedo) and NGSS HS-ESS3-5 (analyze geoscience data and the results from global climate models to make an evidence-based forecast of the current rate of global or regional climate change).'],
     generators: ['s12-weather-or-climate', 's12-climate-driver', 's12-weather-or-climate', 's12-climate-driver', 's12-single-day'],
   },
   {
@@ -18156,7 +18156,7 @@ function GRADE12_SCIENCE_MODULES() { return [
       keyIdea: 'A star fuses hydrogen into helium while it lasts.\nA sun-like star ends as a white dwarf; a heavy star explodes and leaves a neutron star or a black hole.',
       example: { kind: 'flow', steps: ['cloud', 'star', 'red giant', 'white dwarf'], caption: 'A star like the sun: born from a cloud, steady for billions of years, swollen, then a fading ember. Mass decides the ending.' , formula: 'mass decides', another: 'A star is a campfire that lasts billions of years. It lights from a collapsing cloud, burns steadily, swells as the fuel runs low, then fades to an ember. The biggest fires end in an explosion instead.'},
     },
-    sources: ['Aligned with Texas TEKS ESS.5B (explain the stages of stellar evolution and their relationship to the mass of a star) and NGSS HS-ESS1-3 (communicate scientific ideas about the way stars, over their life cycle, produce elements).'],
+    sources: ['Aligned with NGSS HS-ESS1-3 (communicate scientific ideas about the way stars, over their life cycle, produce elements).'],
     generators: ['s12-star-ending', 's12-star-stage', 's12-star-ending', 's12-star-stage', 's12-where-elements'],
   },
   {
@@ -18174,7 +18174,7 @@ function GRADE12_SCIENCE_MODULES() { return [
       keyIdea: 'People change the Earth in measurable ways with measurable causes.\nMeasure the change, find the cause, act on the cause. The ozone layer shows it can work.',
       example: { kind: 'flow', steps: ['measure', 'cause', 'act'], caption: 'Measure what changed, find what caused it, then act on the cause.' , formula: 'measure, cause, act', another: 'Fix a problem the way a doctor does. Measure it, so you know it is real. Find the cause, so you know what to change. Then act on the cause, not the symptom.'},
     },
-    sources: ['Aligned with Texas TEKS ESS.14C (analyze the contribution of human activities to climate and other changes) and NGSS HS-ESS3-4 (evaluate or refine a technological solution that reduces impacts of human activities on natural systems).'],
+    sources: ['Aligned with Texas TEKS ESS.12E in part (predict how human use of Texas\'s naturally occurring resources such as fossil fuels, minerals, soil, solar energy, and wind energy directly and indirectly changes the cycling of matter and energy through Earth\'s systems; this lesson teaches how people\'s use of fossil fuels, forests and fertilizer changes the cycling of matter and energy through Earth\'s systems, and leaves out predicting it for Texas\'s resources, minerals, soil, solar energy and wind energy) and NGSS HS-ESS3-4 (evaluate or refine a technological solution that reduces impacts of human activities on natural systems).'],
     generators: ['s12-cause-of', 's12-what-fixed', 's12-cause-of', 's12-what-fixed', 's12-fix-pattern'],
   },
   {
@@ -18192,7 +18192,7 @@ function GRADE12_SCIENCE_MODULES() { return [
       keyIdea: 'Crust, mantle, outer core, inner core.\nEarthquake waves mapped the layers; the plates ride the mantle; the liquid core makes the magnetic field.',
       example: { kind: 'earthlayers', caption: 'A thin crust, a thick hot mantle, and a metal core, liquid outside and solid inside.' , formula: 'crust, mantle, core', another: { text: 'A peach. The thin skin is the crust. The thick flesh is the hot mantle. The pit is the core, with a liquid outer layer around a solid center.', visual: { kind: 'earthlayers' } }},
     },
-    sources: ['Aligned with Texas TEKS ESS.10A (investigate how new conceptual interpretations of data and innovative geophysical technologies led to the current theory of plate tectonics) and NGSS HS-ESS2-3 (develop a model based on evidence of Earth\'s interior to describe the cycling of matter by thermal convection).'],
+    sources: ['Aligned with Texas TEKS ESS.8B in part (develop a model of the physical, mechanical, and chemical composition of Earth\'s layers using evidence from Earth\'s magnetic field, the composition of meteorites, and seismic waves; this lesson teaches Earth\'s layers and their make-up, from the evidence of seismic waves, and leaves out the evidence of Earth\'s magnetic field and of meteorites) and NGSS HS-ESS2-3 (develop a model based on evidence of Earth\'s interior to describe the cycling of matter by thermal convection).'],
     generators: ['s12-which-layer', 's12-layer-order', 's12-which-layer', 's12-how-we-know', 's12-layer-order', 's12-layer-facts', 's12-layer-facts'],
   },
   {
@@ -18211,7 +18211,7 @@ function GRADE12_SCIENCE_MODULES() { return [
       keyIdea: 'Wind drives surface currents; cold salty water sinks and drives deep ones.\nCurrents carry heat, which is why coasts have the climates they do.',
       example: { kind: 'ocean', caption: 'Cold, salty water is heavy and sinks; it slides along the bottom while warm water flows back on top.' , formula: 'cold and salty sinks', another: { text: 'Cold, salty water is heavy, so it sinks and creeps along the sea floor. Warm water is light, so it flows back along the top. The ocean is a slow conveyor belt driven by weight.', visual: { kind: 'ocean' } }},
     },
-    sources: ['Aligned with Texas TEKS ESS.12A (investigate how the atmosphere and ocean interact to influence weather and climate, including ocean currents) and NGSS HS-ESS2-4 (use a model to describe how variations in the flow of energy into and out of Earth\'s systems result in changes in climate).'],
+    sources: ['Aligned with Texas TEKS ESS.10C in part (analyze how global surface ocean circulation is the result of wind, tides, the Coriolis effect, water density differences, and the shape of the ocean basins; this lesson teaches surface currents as the result of wind and density differences, and leaves out tides, the Coriolis effect and the shape of the ocean basins) and ESS.10A in part (describe how the composition and structure of the oceans leads to thermohaline circulation and its periodicity; this lesson teaches how cold, salty water sinks and drives thermohaline circulation, and leaves out its periodicity), and NGSS HS-ESS2-4 (use a model to describe how variations in the flow of energy into and out of Earth\'s systems result in changes in climate).'],
     generators: ['s12-current-driver', 's12-why-mild', 's12-current-driver', 's12-sinks-or-rises', 's12-why-mild', 's12-ocean-facts', 's12-ocean-facts'],
   },
   {
@@ -18229,7 +18229,7 @@ function GRADE12_SCIENCE_MODULES() { return [
       keyIdea: 'Renewable comes back on a human timescale; nonrenewable does not.\nFor forests and water, the rate of use decides which side of the line they fall on.',
       example: { kind: 'growthbars', values: [100, 80, 60, 40], labels: ['now', '+10 yr', '+20 yr', '+30 yr'], caption: 'Used faster than it regrows, a resource shrinks year by year.' , formula: 'faster than it regrows', another: 'A forest cut slower than it grows lasts forever: renewable. Oil is a bank account with no deposits: every barrel burned is gone. Renewable means it comes back in a human lifetime.'},
     },
-    sources: ['Aligned with Texas TEKS ESS.11B (analyze how the use of renewable and nonrenewable resources affects Earth\'s systems) and NGSS HS-ESS3-2 (evaluate competing design solutions for developing, managing, and utilizing energy and mineral resources).'],
+    sources: ['Aligned with NGSS HS-ESS3-2 (evaluate competing design solutions for developing, managing, and utilizing energy and mineral resources).'],
     generators: ['s12-renewable-or-not', 's12-rate-decides', 's12-renewable-or-not', 's12-rate-decides', 's12-old-sunlight'],
   },
   {
@@ -18248,7 +18248,7 @@ function GRADE12_SCIENCE_MODULES() { return [
       keyIdea: 'Galaxies recede faster the farther they are; a faint glow fills the sky; the mix of elements matches.\nThree lines of evidence for a beginning about 13.8 billion years ago.',
       example: { kind: 'plot', fn: 'hubble', caption: 'The farther a galaxy is, the faster it moves away: everything was once together.' , formula: 'farther means faster', another: 'Raisins in rising bread dough. Every raisin sees every other raisin moving away, and the far ones move away fastest. Run the film backward and all the raisins were once together.'},
     },
-    sources: ['Aligned with Texas TEKS ESS.4A (research and describe the use of evidence to support the Big Bang theory) and NGSS HS-ESS1-2 (construct an explanation of the Big Bang theory based on astronomical evidence of light spectra, motion of distant galaxies, and composition of matter).'],
+    sources: ['Aligned with NGSS HS-ESS1-2 (construct an explanation of the Big Bang theory based on astronomical evidence of light spectra, motion of distant galaxies, and composition of matter).'],
     generators: ['s12-big-bang-evidence', 's12-redshift', 's12-big-bang-evidence', 's12-redshift', 's12-no-center'],
   },
 ]; }
@@ -18327,7 +18327,7 @@ function GRADE8_WRITING_MODULES() { return [
       keyIdea: 'Write the thesis first, then list the reasons.\nA good thesis is one someone could disagree with.',
       example: { kind: 'letters', text: 'thesis + 3 reasons', caption: 'An outline.' , another: "Write the thesis first, then list the reasons under it. If a reason does not hold the thesis up, it is not a reason. The outline is the essay's skeleton."},
     },
-    sources: ['Aligned with Texas TEKS 8.11B (develop drafts into a focused, structured, and coherent piece of writing by organizing with purposeful structure, including an introduction, transitions, and a conclusion) and Common Core W.8.1a (introduce claims and organize the reasons and evidence logically).'],
+    sources: ['Aligned with Texas TEKS 8.10B.i in part (organizing with purposeful structure, including an introduction, transitions, coherence within and across paragraphs, and a conclusion; this lesson teaches organizing an essay around a thesis with one paragraph for each reason, and leaves out transitions, coherence within and across paragraphs, and the conclusion) and Common Core W.8.1a (introduce claims and organize the reasons and evidence logically).'],
     generators: ['wr8-thesis-outline'],
   },
   {
@@ -18345,7 +18345,7 @@ function GRADE8_WRITING_MODULES() { return [
       keyIdea: 'Claim, evidence, warrant.\nThe warrant says why the evidence counts, and it is the sentence most often missing.',
       example: { kind: 'letters', text: 'claim, evidence, warrant', caption: 'One body paragraph.' , another: ['Claim, evidence, warrant. The warrant is the sentence most writers skip: it says why the evidence counts.', { text: 'Three stacked boxes: the claim on top, the evidence under it, the warrant at the bottom holding both up.', visual: { kind: 'stack', levels: ['claim', 'evidence', 'warrant: why it counts'] } }]},
     },
-    sources: ['Aligned with Texas TEKS 8.12C (compose multi-paragraph argumentative texts using genre characteristics and craft) and Common Core W.8.1b (support claims with logical reasoning and relevant evidence).'],
+    sources: ['Aligned with Texas TEKS 8.11C (compose multi-paragraph argumentative texts using genre characteristics and craft) and Common Core W.8.1b (support claims with logical reasoning and relevant evidence).'],
     generators: ['wr8-evidence-paragraph'],
   },
   {
@@ -18363,7 +18363,7 @@ function GRADE8_WRITING_MODULES() { return [
       keyIdea: 'Introduction with the thesis, three body paragraphs, a conclusion that looks back.\nWrite the body first, then the introduction, then cut what does not defend the thesis.',
       example: { kind: 'letters', text: 'intro, 3 bodies, conclusion', caption: 'Five paragraphs.' , another: 'Introduction with the thesis, three body paragraphs each with one reason, and a conclusion that says the thesis again in the light of what you showed.'},
     },
-    sources: ['Aligned with Texas TEKS 8.12C (compose multi-paragraph argumentative texts) and Common Core W.8.1 (write arguments to support claims with clear reasons and relevant evidence).'],
+    sources: ['Aligned with Texas TEKS 8.11C (compose multi-paragraph argumentative texts using genre characteristics and craft) and Common Core W.8.1 (write arguments to support claims with clear reasons and relevant evidence).'],
     generators: ['wr8-full-essay'],
   },
 ]; }
@@ -19394,7 +19394,7 @@ function MUSIC4_MODULES() { return [
           { text: 'Clap it: a long clap and hold for a whole note, two claps for two half notes, four for quarters, and eight quick ones for eighths, all in the same four beats.', visual: { kind: 'flow', steps: ['1 whole', '2 halves', '4 quarters', '8 eighths'] } },
           'Count out loud: one, two, three, four for the whole note; one-two, three-four for halves; one, two, three, four for quarters; one-and-two-and for eighths.'] },
     },
-    sources: ['Aligned with TEKS Fine Arts, Music, Grade 4, 117.115(b)(1)(B) (identify and read whole, half, quarter and eighth notes) and National Core Arts Standards MU:Pr4.2.4a.'],
+    sources: ['Aligned with TEKS Fine Arts, Music, Grade 4, 117.115(b)(2)(A) in part (read, write, and reproduce rhythmic patterns using standard notation, including separated eighth notes, eighth- and sixteenth-note combinations, dotted half note, and previously learned note values in 2/4, 4/4, and 3/4 meters as appropriate; this lesson teaches reading the values of whole, half, quarter and eighth notes, and leaves out writing and reproducing rhythmic patterns, sixteenth notes, the dotted half note and the meters) and National Core Arts Standards MU:Pr4.2.4a.'],
     generators: ['mu4-lengths', 'mu4-lengths', 'mu4-lengths', 'mu4-lengths', 'mu4-lengths'],
   },
   {
@@ -19411,7 +19411,7 @@ function MUSIC4_MODULES() { return [
           { text: 'Say the two sayings while you point: Every Good Boy Does Fine up the lines, then FACE up the spaces. After a week you will not need the sayings.', visual: { kind: 'twoway', a: 'lines', b: 'spaces', top: 'E G B D F', bottom: 'F A C E' } },
           'The letters go A to G and start over, so the note above G is A again. The staff is that alphabet, climbing.'] },
     },
-    sources: ['Aligned with TEKS Fine Arts, Music, Grade 4, 117.115(b)(1)(C) (identify and read notes on the treble staff) and National Core Arts Standards MU:Pr4.2.4b.'],
+    sources: ['Aligned with TEKS Fine Arts, Music, Grade 4, 117.115(b)(2)(B) in part (read, write, and reproduce extended pentatonic melodic patterns using standard staff notation; this lesson teaches reading the notes on the treble staff, and leaves out writing and reproducing extended pentatonic melodic patterns) and National Core Arts Standards MU:Pr4.2.4b.'],
     generators: ['mu4-staff', 'mu4-staff', 'mu4-staff', 'mu4-staff', 'mu4-staff'],
   },
   {
@@ -19766,7 +19766,7 @@ function HEALTH4_MODULES() { return [
           { text: 'A bright screen is a small sun. Hold it up at ten at night and your brain thinks it is noon. Dim the sun and the night comes back.', visual: { kind: 'twoway', a: 'screen on', b: 'screen off', top: 'brain thinks day', bottom: 'brain gets sleepy' } },
           'Test it yourself: study a list of ten words at night and check it in the morning after a full sleep, then try a short sleep. Count what stayed.'] },
     },
-    sources: ['Aligned with TEKS Health Education 4.1A (describe the importance of sleep) and CDC sleep guidance for school-age children.'],
+    sources: ['Aligned with TEKS Health Education 4.2C in part (explain strategies for maintaining personal hygiene and health habits; this lesson teaches sleep as a health habit, how much a child needs and why, and leaves out personal hygiene and the other health habits) and CDC sleep guidance for school-age children.'],
     generators: ['h4-sleep', 'h4-sleep', 'h4-sleep', 'h4-sleep', 'h4-sleep'],
   },
   {
@@ -19783,7 +19783,7 @@ function HEALTH4_MODULES() { return [
           { text: 'The ingredient list is a race result: first place is the most of anything in the box. If sugar wins, that is what you are eating.', visual: { kind: 'stack', levels: ['1st: whole oats', '2nd: sugar', '3rd: salt'] } },
           'Compare two cereals at the store using only serving size and sugar. The lower sugar per real bowl wins.'] },
     },
-    sources: ['Aligned with TEKS Health Education 4.1B (identify information on food labels) and FDA Nutrition Facts label guidance.'],
+    sources: ['Aligned with TEKS Health Education 4.6B in part (identify nutritional information on menus and food labels; this lesson teaches reading the nutritional information on a food label, and leaves out menus) and FDA Nutrition Facts label guidance.'],
     generators: ['h4-label', 'h4-label', 'h4-label', 'h4-label', 'h4-label'],
   },
   {
@@ -19800,7 +19800,7 @@ function HEALTH4_MODULES() { return [
           { text: 'Count your pulse for ten seconds sitting still, then after a minute of jumping jacks, then again each minute after. The numbers tell the story.', visual: { kind: 'flow', steps: ['rest: 12', 'after: 25', 'one minute: 18', 'two minutes: 13'] } },
           'An hour does not have to be one hour. Ten minutes of tag at recess, twenty on a bike, thirty at practice: it adds up.'] },
     },
-    sources: ['Aligned with TEKS Health Education 4.1C (describe the benefits of physical activity) and CDC physical activity guidelines for children.'],
+    sources: ['Aligned with TEKS Health Education 4.7 in part (identify the physical, mental, and social benefits of physical fitness; this lesson teaches the physical benefits of physical fitness, for the heart and body, and leaves out the mental and social ones) and CDC physical activity guidelines for children.'],
     generators: ['h4-heart', 'h4-heart', 'h4-heart', 'h4-heart', 'h4-heart'],
   },
   {
@@ -19817,7 +19817,7 @@ function HEALTH4_MODULES() { return [
           { text: 'A photo online is a letter you cannot get back from the mailbox. Decide before you post, with someone you trust, not after.', visual: { kind: 'sign', text: 'DECIDE BEFORE' } },
           'Make the last hour before bed a screen-free hour and see what happens to falling asleep in a week.'] },
     },
-    sources: ['Aligned with TEKS Health Education 4.6A (explain the importance of balancing screen time and physical activity) and American Academy of Pediatrics media guidance.'],
+    sources: ['Aligned with TEKS Health Education 4.13B (explain what information is appropriate to share and who it is appropriate to share information with in digital and online environments) and American Academy of Pediatrics media guidance.'],
     generators: ['h4-screens', 'h4-screens', 'h4-screens', 'h4-screens', 'h4-screens'],
   },
 ]; }
@@ -20083,7 +20083,7 @@ function TECH6_MODULES() { return [
           { text: 'A confident tone is the easiest thing to learn from a pile of writing, because almost everything in it was written with confidence. So the tone tells you nothing about the facts.', visual: { kind: 'flow', steps: ['sounds sure', 'is it true?', 'look it up'] } },
           'The habit that protects you is small: for anything you will repeat, act on or hand in, find where it came from first.'] },
     },
-    sources: ['Aligned with TEKS Technology Applications 126.17(b)(6)(A) (use digital tools to transform data in order to identify and discuss trends and make inferences) and 126.17(b)(9)(D) (describe how information can be exaggerated or misrepresented online), and CSTA K-12 CS Standards 2-DA-08.'],
+    sources: ['Aligned with TEKS Technology Applications 126.17(c)(9)(D) (describe how information can be exaggerated or misrepresented online) and CSTA K-12 CS Standards 2-DA-08.'],
     generators: ['t6-sure', 't6-sure', 't6-sure', 't6-sure', 't6-sure'],
   },
   {
@@ -23471,7 +23471,7 @@ function TECH3_MODULES() { return [
           { text: 'A recipe card is an algorithm on paper: ingredients first, then numbered steps, and you never do step 4 before step 3.', visual: { kind: 'flow', steps: ['ingredients', 'step 1', 'step 2', 'step 3'] } },
           'Directions to a friend\'s house are an algorithm too: left, then right, then the blue door. Say them in the wrong order and you end up somewhere else.'] },
     },
-    sources: ['Aligned with TEKS Technology Applications 126.8(b)(4)(A) (create and follow step-by-step directions) and CSTA 1B-AP-08.'],
+    sources: ['Aligned with TEKS Technology Applications 126.8(c)(2)(B) in part (use a design process to create programs that include sequences, loops, and conditionals to express ideas or address a problem; this lesson teaches sequences, steps in an order that matters, and leaves out loops, conditionals and creating programs by a design process) and CSTA 1B-AP-08.'],
     generators: ['t3-steps', 't3-steps', 't3-steps', 't3-steps', 't3-steps'],
   },
   {
@@ -23488,7 +23488,7 @@ function TECH3_MODULES() { return [
           { text: 'Stairs are a loop of the same step. Nobody describes a staircase step by step; they say twelve steps, and you know what to do.', visual: { kind: 'loop', steps: ['step up', 'step up', 'step up'] } },
           'Ask what changes and what stays the same. What stays the same goes inside the loop; what changes is how many times.'] },
     },
-    sources: ['Aligned with TEKS Technology Applications 126.8(b)(4)(B) (use loops in an algorithm) and CSTA 1B-AP-10.'],
+    sources: ['Aligned with TEKS Technology Applications 126.8(c)(2)(B) in part (use a design process to create programs that include sequences, loops, and conditionals to express ideas or address a problem; this lesson teaches loops, and leaves out sequences, conditionals and creating programs by a design process) and CSTA 1B-AP-10.'],
     generators: ['t3-loops', 't3-loops', 't3-loops', 't3-loops', 't3-loops'],
   },
 ]; }
@@ -23507,7 +23507,7 @@ function TECH5_MODULES() { return [
           { text: 'A scoreboard at a game is a set of variables: home, away, quarter, time. Each has a name and a value that changes as the game goes on.', visual: { kind: 'stack', levels: ['home: 21', 'away: 14', 'quarter: 3'] } },
           'When a program says score = score + 5, it means: take what is in the score box, add 5, and put the answer back in the same box.'] },
     },
-    sources: ['Aligned with TEKS Technology Applications 126.10(b)(4)(C) (use variables) and CSTA 1B-AP-09.'],
+    sources: ['Aligned with TEKS Technology Applications 126.10(c)(2)(A) (use variables within a program to store and modify data) and CSTA 1B-AP-09.'],
     generators: ['t5-variables', 't5-variables', 't5-variables', 't5-variables', 't5-variables'],
   },
   {
@@ -23524,7 +23524,7 @@ function TECH5_MODULES() { return [
           { text: 'A thermostat is an if-then that never sleeps: IF the room is colder than 68 THEN heat on, ELSE heat off.', visual: { kind: 'twoway', a: 'colder than 68', b: 'warm enough', top: 'heat on', bottom: 'heat off' } },
           'The condition is a yes-or-no question. If you cannot answer it yes or no, it is not a condition yet.'] },
     },
-    sources: ['Aligned with TEKS Technology Applications 126.10(b)(4)(B) (use conditional statements) and CSTA 1B-AP-10.'],
+    sources: ['Aligned with TEKS Technology Applications 126.10(c)(2)(B) in part (use a design process to create block-based programs that include sequences, loops, conditionals, and events to solve an everyday problem; this lesson teaches conditionals, and leaves out sequences, loops, events and creating block-based programs by a design process) and CSTA 1B-AP-10.'],
     generators: ['t5-if-then', 't5-if-then', 't5-if-then', 't5-if-then', 't5-if-then'],
   },
   {
@@ -23541,7 +23541,7 @@ function TECH5_MODULES() { return [
           'Say what should happen, then what did happen. The gap between the two sentences is where to look.',
           { text: 'Detectives and coders work the same way: the evidence is the output, the suspects are the steps, and you question them one at a time.', visual: { kind: 'flow', steps: ['read a step', 'check it', 'next step', 'found it'] } }] },
     },
-    sources: ['Aligned with TEKS Technology Applications 126.10(b)(4)(E) (debug and revise an algorithm) and CSTA 1B-AP-15.'],
+    sources: ['Aligned with CSTA 1B-AP-15.'],
     generators: ['t5-debug', 't5-debug', 't5-debug', 't5-debug', 't5-debug'],
   },
 ]; }
@@ -23560,7 +23560,7 @@ function TECH7_MODULES() { return [
           'Our usual numbers use ten symbols and places worth 1, 10, 100. Binary uses two symbols and places worth 1, 2, 4, 8. Same idea, smaller alphabet.',
           { text: 'A hand can count to 31 in binary: each finger is a place, thumb 1, up to 16 on the pinky. Five fingers, thirty-two patterns.', visual: { kind: 'stack', levels: ['16', '8', '4', '2', '1'] } }] },
     },
-    sources: ['Aligned with TEKS Technology Applications 126.18(b)(6)(A) (explain how binary represents data) and CSTA 2-DA-07.'],
+    sources: ['Aligned with TEKS Technology Applications 126.18(c)(5)(A) (demonstrate how data can be represented in a binary number systems) and CSTA 2-DA-07.'],
     generators: ['t7-binary', 't7-binary', 't7-binary', 't7-binary', 't7-binary'],
   },
   {
@@ -23577,7 +23577,7 @@ function TECH7_MODULES() { return [
           { text: 'DNS is the phone book: you know the name of the pizza place, the book gives you the number, and the number is what actually connects.', visual: { kind: 'twoway', a: 'school.edu', b: '93.184.216.34', top: 'DNS looks it up', bottom: 'the address that connects' } },
           'A road network with no single road: if one route is blocked, the packets take another. That is why the internet is hard to break.'] },
     },
-    sources: ['Aligned with TEKS Technology Applications 126.18(b)(5)(A) (explain how information is transmitted across networks) and CSTA 2-NI-04.'],
+    sources: ['Aligned with CSTA 2-NI-04.'],
     generators: ['t7-internet', 't7-internet', 't7-internet', 't7-internet', 't7-internet'],
   },
   {
@@ -23594,7 +23594,7 @@ function TECH7_MODULES() { return [
           { text: 'Two-step sign-in is a door with a key and a doorbell: even with the key, someone still has to be let in by the phone in your pocket.', visual: { kind: 'flow', steps: ['password', 'code on your phone', 'in'] } },
           'Urgent, secret, now: those three words in one message are the fingerprint of a scam. Real accounts do not rush you.'] },
     },
-    sources: ['Aligned with TEKS Technology Applications 126.18(b)(3)(B) (practice safe and ethical behavior online) and CSTA 2-NI-05.'],
+    sources: ['Aligned with TEKS Technology Applications 126.18(c)(10)(A) (describe and model ways to protect oneself from real-world cybersecurity attacks) and CSTA 2-NI-05.'],
     generators: ['t7-safety', 't7-safety', 't7-safety', 't7-safety', 't7-safety'],
   },
 ]; }

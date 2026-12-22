@@ -3516,7 +3516,9 @@ const on2uiTree = (key, p, e, sw) => { const [x, g] = p.at; const lean = p.bent 
     : p.look === 'fall' ? [[-12, -8, 'red'], [10, -12, 'yellow'], [-4, 8, 'yellow'], [14, 6, 'red'], [-16, 8, 'red'], [2, -18, 'yellow']] : [];
   return <g key={key} data-on2="tree" data-on2-look={p.look}>{trunk}
     <ellipse cx={cx} cy={cy} rx={r} ry={r * 0.9} fill={crown} stroke={e} strokeWidth={sw} />
-    {dots.map(([dx, dy, f], j) => <circle key={`d${j}`} cx={cx + dx} cy={cy + dy} r={3.6} fill={ON2UI_FILL[f]} stroke={e} strokeWidth={Math.max(0.6, sw * 0.5)} />)}</g>; };
+    {/* Fall's red and yellow leaves are drawn as leaves, each its own way round (as round spots they read as fruit); spring's blossoms as round spots. */}
+    {dots.map(([dx, dy, f], j) => (p.look === 'fall' ? on2uiLeaf(`d${j}`, cx + dx, cy + dy, ON2UI_FILL[f], j * 55 - 60, e, Math.max(0.6, sw * 0.6))
+      : <circle key={`d${j}`} cx={cx + dx} cy={cy + dy} r={3.6} fill={ON2UI_FILL[f]} stroke={e} strokeWidth={Math.max(0.6, sw * 0.5)} />))}</g>; };
 // The four things alone, each in a box 100 wide: a sun hat (a wide straw brim, a round top and a band), an umbrella, a kite on its tail
 // and a warm coat, the umbrella, the kite and the coat as the app's own icons draw them, with their outer edge in e.
 const on2uiItem = (key, what, e) => {

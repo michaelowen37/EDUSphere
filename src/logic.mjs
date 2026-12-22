@@ -44457,7 +44457,7 @@ Object.assign(GENERATORS, {
 export const ON2_WEATHERS = ['sunny', 'cloudy', 'rainy', 'windy', 'snowy'];
 export const ON2_SEASONS = ['spring', 'summer', 'fall', 'winter'];
 export const ON2_ITEMS = ['sunhat', 'umbrella', 'kite', 'coat'];
-const ON2_SCENES = [...ON2_WEATHERS, ...ON2_SEASONS, 'winter-snow'];
+const ON2_SCENES = [...ON2_WEATHERS, 'windy-leaves', ...ON2_SEASONS, 'winter-snow'];
 // What each scene shows: its sky (blue, gray, dark or pale), the sun, clouds (white, gray or dark), rain, snow falling, the wind, the
 // ground (grass, snow, or bare and brown), the tree (green, bent by the wind, bare with snow, with blossoms, full, in fall's colors, or
 // bare), flowers, and leaves falling; and, for a season, which season it is.
@@ -44465,7 +44465,10 @@ export const ON2_LOOK = {
   sunny: { sky: 'blue', sun: true, clouds: 'none', rain: false, snow: false, wind: false, ground: 'grass', tree: 'green', flowers: false, leaves: false },
   cloudy: { sky: 'gray', sun: false, clouds: 'gray', rain: false, snow: false, wind: false, ground: 'grass', tree: 'green', flowers: false, leaves: false },
   rainy: { sky: 'dark', sun: false, clouds: 'dark', rain: true, snow: false, wind: false, ground: 'grass', tree: 'green', flowers: false, leaves: false },
-  windy: { sky: 'blue', sun: false, clouds: 'none', rain: false, snow: false, wind: true, ground: 'grass', tree: 'bent', flowers: false, leaves: true },
+  windy: { sky: 'blue', sun: false, clouds: 'none', rain: false, snow: false, wind: true, ground: 'grass', tree: 'bent', flowers: false, leaves: true, kite: true },
+  // The windy day with no kite in it, for every question that asks which thing is right for a day: with the kite drawn in the sky, a
+  // child could match the two kites and never think of the wind.
+  'windy-leaves': { weather: 'windy', sky: 'blue', sun: false, clouds: 'none', rain: false, snow: false, wind: true, ground: 'grass', tree: 'bent', flowers: false, leaves: true },
   snowy: { sky: 'pale', sun: false, clouds: 'gray', rain: false, snow: true, wind: false, ground: 'snow', tree: 'snowy', flowers: false, leaves: false },
   spring: { season: 'spring', sky: 'blue', sun: false, clouds: 'white', rain: false, snow: false, wind: false, ground: 'grass', tree: 'blossom', flowers: true, leaves: false },
   summer: { season: 'summer', sky: 'blue', sun: true, clouds: 'none', rain: false, snow: false, wind: false, ground: 'grass', tree: 'full', flowers: false, leaves: false },
@@ -44493,7 +44496,7 @@ export const on2Of = (c) => { const m = /^weather:([a-z-]+)$/.exec(String(c)); r
 // thing in it, or a thing's name.
 export const on2Facts = (token) => { const s = on2Read(token); if (!s) return null;
   if (s.kind === 'item') return { kind: 'item', is: s.t, goes: on2ItemFor(s.t) };
-  return { kind: 'scene', weather: on2Has(ON2_WEATHERS, s.t) ? s.t : null, season: s.season || null, sun: s.sun, clouds: s.clouds, rain: s.rain, snow: s.snow, wind: s.wind, ground: s.ground, tree: s.tree, flowers: s.flowers, leaves: s.leaves }; };
+  return { kind: 'scene', weather: s.weather || (on2Has(ON2_WEATHERS, s.t) ? s.t : null), season: s.season || null, sun: s.sun, clouds: s.clouds, rain: s.rain, snow: s.snow, wind: s.wind, kite: !!s.kite, ground: s.ground, tree: s.tree, flowers: s.flowers, leaves: s.leaves }; };
 // The pieces of a picture, in drawing order, each with its place in the box: the sky's color, the ground, the sun (its middle and size),
 // each cloud (its middle, size and tone), the rain drops, the snowflakes, a puddle, the wind's lines, the tree (where its trunk stands,
 // its look, and whether the wind bends it), the flowers, the leaves in the air and on the ground, and a kite on its string; or one thing
@@ -44510,19 +44513,20 @@ const on2SceneThings = (s) => { const L = ON2_LOOK[s]; const pieces = [{ what: '
   if (L.clouds === 'white') pieces.push({ what: 'cloud', at: [62, 30], k: 0.75, tone: 'white' });
   if (L.clouds === 'gray') pieces.push({ what: 'cloud', at: [40, 26], k: 0.8, tone: 'gray' }, { what: 'cloud', at: [104, 22], k: 0.95, tone: 'gray' }, { what: 'cloud', at: [170, 26], k: 0.8, tone: 'gray' });
   if (L.clouds === 'dark') pieces.push({ what: 'cloud', at: [44, 24], k: 0.9, tone: 'dark' }, { what: 'cloud', at: [112, 20], k: 1, tone: 'dark' }, { what: 'cloud', at: [176, 26], k: 0.8, tone: 'dark' });
-  if (L.wind) pieces.push({ what: 'wind', lines: [[10, 30, 90], [30, 48, 120], [6, 66, 70]] }, { what: 'kite', at: [62, 22], string: [20, ON2_GROUND_Y] });
+  if (L.wind) pieces.push({ what: 'wind', lines: [[10, 30, 90], [30, 48, 120], [6, 66, 70]] });
+  if (L.kite) pieces.push({ what: 'kite', at: [62, 22], string: [20, ON2_GROUND_Y] });
   pieces.push({ what: 'tree', at: [ON2_TREE_X, ON2_GROUND_Y], look: L.tree, bent: L.wind });
   if (L.rain) { pieces.push({ what: 'puddle', at: [70, 116], rx: 24, ry: 5 }); for (const [x, y] of ON2_DROPS) pieces.push({ what: 'drop', at: [x, y] }); }
   if (L.snow) for (const [x, y, r] of ON2_FLAKES) pieces.push({ what: 'flake', at: [x, y], r });
   if (L.flowers) for (const [x, c] of [[30, 'pink'], [56, 'yellow'], [84, 'pink'], [110, 'yellow']]) pieces.push({ what: 'flower', at: [x, ON2_GROUND_Y + 8], color: c });
   if (s === 'fall') { for (const [x, y, c, a] of ON2_FALLING) pieces.push({ what: 'leaf', at: [x, y], color: c, turn: a, air: true }); for (const [x, y, c] of ON2_ON_GROUND) pieces.push({ what: 'leaf', at: [x, y], color: c, turn: 0, air: false }); }
-  if (s === 'windy') for (const [x, y, c, a] of ON2_BLOWN) pieces.push({ what: 'leaf', at: [x, y], color: c, turn: a, air: true });
+  if (L.wind) for (const [x, y, c, a] of ON2_BLOWN) pieces.push({ what: 'leaf', at: [x, y], color: c, turn: a, air: true });
   return pieces; };
 export const on2Scene = (token) => { const s = on2Read(token); if (!s) return null;
   if (s.kind === 'item') return { w: 100, h: 100, pieces: [{ what: s.t, at: [50, 50] }], token };
   return { w: 200, h: 130, pieces: on2SceneThings(s.t), token }; };
 // A tile or a picture said as its lines say it (describeChoice, and a screen reader).
-const ON2_SAID = { sunny: 'the sunny day', cloudy: 'the cloudy day', rainy: 'the rainy day', windy: 'the windy day', snowy: 'the snowy day',
+const ON2_SAID = { sunny: 'the sunny day', cloudy: 'the cloudy day', rainy: 'the rainy day', windy: 'the windy day', 'windy-leaves': 'the windy day', snowy: 'the snowy day',
   spring: 'spring, with flowers and new leaves', summer: 'summer, with the sun and a tree full of green leaves', fall: 'fall, with orange and red leaves falling', winter: 'winter, with a bare tree', 'winter-snow': 'winter, with a bare tree and snow',
   sunhat: 'the sun hat', umbrella: 'the umbrella', kite: 'the kite', coat: 'the warm coat' };
 export const on2Said = (c) => { const tok = on2Of(c); return tok ? ON2_SAID[tok] : null; };
@@ -44531,7 +44535,7 @@ export const on2Said = (c) => { const tok = on2Of(c); return tok ? ON2_SAID[tok]
 const ON2_HEARD = { sun: 'sun|sunny', cloud: 'clouds?|cloudy', rain: 'rain|rainy|raining', wind: 'wind|windy', snow: 'snow|snowy|snowing', spring: 'spring', summer: 'summer', fall: 'fall', winter: 'winter',
   'sun hat': 'sun hats?', umbrella: 'umbrellas?', kite: 'kites?', coat: 'coats?' };
 export const on2Heard = (w) => ON2_HEARD[w] || null;
-const ON2_NOUNS = { sunny: ['sun'], cloudy: ['cloud'], rainy: ['rain'], windy: ['wind'], snowy: ['snow'], spring: ['spring'], summer: ['summer'], fall: ['fall'], winter: ['winter'], 'winter-snow': ['winter', 'snow'],
+const ON2_NOUNS = { sunny: ['sun'], cloudy: ['cloud'], rainy: ['rain'], windy: ['wind'], 'windy-leaves': ['wind'], snowy: ['snow'], spring: ['spring'], summer: ['summer'], fall: ['fall'], winter: ['winter'], 'winter-snow': ['winter', 'snow'],
   sunhat: ['sun hat'], umbrella: ['umbrella'], kite: ['kite'], coat: ['coat'] };
 export const on2Nouns = (v) => { const s = v && typeof v.show === 'string' ? on2Read(v.show) : null; return s ? ON2_NOUNS[s.t] : []; };
 
@@ -44555,12 +44559,14 @@ const ON2_DOES = { sunhat: 'keeps the sun off our face on a sunny day', umbrella
 // and the weather, so a round never asks one pair twice.
 const ON2_NOT_DAY = { umbrella: 'has wind but no rain, and an umbrella keeps us dry in the rain.', kite: 'has rain and no wind, and a kite needs wind to fly.',
   coat: 'is warm and sunny, and a warm coat is for a cold day.', sunhat: 'is cold and snowy, and a sun hat does not keep us warm.' };
+// A day's picture where a thing is asked about: the windy day drawn with no kite, so no picture holds the thing (ON2_LOOK).
+const on2DayBare = (w) => (w === 'windy' ? 'windy-leaves' : w);
 function on2Wear(rng) { const w = pick(rng, Object.keys(ON2_GOES)); const right = ON2_GOES[w]; const wrong = ON2_NOT_FOR[w];
   if (rng() < 0.5) { const a = `weather:${right}`; const b = `weather:${wrong}`;
     return { type: 'choice', story: null, prompt: 'Which one is just right for this weather?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`on2 wear ${w}`],
-      explain: `${ON2_NAME[right]}. ${on2Cap(ON2_A[right])} ${ON2_DOES[right]}.`, visual: { kind: 'weather', show: w }, explainVisual: null,
+      explain: `${ON2_NAME[right]}. ${on2Cap(ON2_A[right])} ${ON2_DOES[right]}.`, visual: { kind: 'weather', show: on2DayBare(w) }, explainVisual: null,
       whyNot: { [b]: { name: ON2_NAME[wrong], why: `${ON2_DOES[wrong]}, and this day is ${w}.` } }, alsoRight: [] }; }
-  const item = right; const day = w; const notDay = on2ItemNotFor(item); const a = `weather:${day}`; const b = `weather:${notDay}`;
+  const item = right; const day = w; const notDay = on2ItemNotFor(item); const a = `weather:${on2DayBare(day)}`; const b = `weather:${on2DayBare(notDay)}`;
   return { type: 'choice', story: null, prompt: `Which day is just right for ${ON2_A[item]}?`, choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`on2 wear ${item}`],
     explain: `${ON2_NAME[day]}. ${on2Cap(ON2_A[item])} ${ON2_DOES[item]}.`, visual: { kind: 'weather', show: item }, explainVisual: null,
     whyNot: { [b]: { name: ON2_NAME[notDay], why: ON2_NOT_DAY[item] } }, alsoRight: [] }; }
@@ -44638,7 +44644,7 @@ function on2YesNoSky(rng) { const ask = pick(rng, ['day', 'night']); const yes =
     whyNot: { [wrong]: { name: wrong, why: yes ? `would mean it is not ${ask} in the picture, but ${how}.` : `would mean it is ${ask} in the picture, but ${how}.` } }, alsoRight: [] }; }
 function on2YesNoThing(rng) { const item = pick(rng, ON2_ITEMS); const yes = rng() < 0.5; const day = yes ? on2ItemFor(item) : on2ItemNotFor(item); const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
   return { type: 'choice', story: null, prompt: `Is ${ON2_A[item]} just right for this weather?`, choices: yesNo(rng), answer, aboutWords: [`on2 yesno thing ${item}`],
-    explain: yes ? `Yes. ${on2Cap(ON2_A[item])} ${ON2_DOES[item]}.` : `No. ${on2Cap(ON2_A[item])} ${ON2_DOES[item]}, and this day is ${day}.`, visual: { kind: 'weather', show: day }, explainVisual: null,
+    explain: yes ? `Yes. ${on2Cap(ON2_A[item])} ${ON2_DOES[item]}.` : `No. ${on2Cap(ON2_A[item])} ${ON2_DOES[item]}, and this day is ${day}.`, visual: { kind: 'weather', show: on2DayBare(day) }, explainVisual: null,
     whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${ON2_A[item]} is not just right for this weather, but it is.` : `would mean ${ON2_A[item]} is just right for this weather, but this day is ${day}.` } }, alsoRight: [] }; }
 function on2YesNo3(rng) { const k = rng(); return k < 1 / 3 ? on2YesNoWeather(rng) : k < 2 / 3 ? on2YesNoSky(rng) : on2YesNoThing(rng); }
 // A season's tile: winter drawn with or without snow, half the time each (many places have snow in winter, and some hardly ever do).

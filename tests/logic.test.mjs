@@ -3217,21 +3217,21 @@ const om6tMoon = (q) => { if (q.visual || q.prompt !== 'Which picture shows the 
 // here by hand: what each weather brings, the thing that goes with each weather, the seasons in order and round again, day and night
 // taking turns, what each season often brings, and the ways the weather changes in one day. Each derivation gives null for a question
 // it cannot read, or whose answer is not the one tile that fits.
-const ON2T_DAYS = ['sunny', 'cloudy', 'rainy', 'windy', 'snowy']; const ON2T_SEASON_TOK = /^(spring|summer|fall|winter|winter-snow)$/; const ON2T_ITEMS = ['sunhat', 'umbrella', 'kite', 'coat'];
+const ON2T_DAYS = ['sunny', 'cloudy', 'rainy', 'windy', 'snowy']; const ON2T_SEASON_TOK = /^(spring|summer|fall|winter|winter-snow)$/; const ON2T_ITEMS = ['sunhat', 'umbrella', 'kite', 'coat']; const ON2T_NO_KITE = 'windy-leaves';
 const ON2T_ORDER = ['spring', 'summer', 'fall', 'winter'];
 const on2tNext = (s) => ON2T_ORDER[(ON2T_ORDER.indexOf(s) + 1) % 4]; const on2tPrev = (s) => ON2T_ORDER[(ON2T_ORDER.indexOf(s) + 3) % 4];
 const on2tOwn = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
 // What one weather picture's drawing shows, measured on on2Scene's pieces; null for a token this test's grammar does not read.
-const on2tLook = (tok) => { const t = String(tok || '').replace(/^weather:/, ''); if (!(ON2T_DAYS.includes(t) || ON2T_SEASON_TOK.test(t) || ON2T_ITEMS.includes(t))) return null;
+const on2tLook = (tok) => { const t = String(tok || '').replace(/^weather:/, ''); if (!(ON2T_DAYS.includes(t) || t === ON2T_NO_KITE || ON2T_SEASON_TOK.test(t) || ON2T_ITEMS.includes(t))) return null;
   const sc = L.on2Scene(t); if (!sc) return null; const of = (w) => sc.pieces.filter((p) => p.what === w); const tree = of('tree')[0]; const clouds = of('cloud');
   if (!of('backdrop').length) { const w = [...new Set(sc.pieces.map((p) => p.what))]; return w.length === 1 && ON2T_ITEMS.includes(w[0]) ? { item: w[0] } : null; }
   return { sun: of('sun').length > 0, cloud: clouds.length > 0, dark: clouds.some((c) => c.tone === 'dark'), rain: of('drop').length >= 5, puddle: of('puddle').length > 0, snow: of('flake').length >= 5,
     wind: of('wind').length > 0, kite: of('kite').some((k) => Array.isArray(k.string)), tree: tree ? tree.look : null, bent: !!(tree && tree.bent), ground: (of('ground')[0] || {}).look || null, flowers: of('flower').length >= 3,
     falling: of('leaf').filter((l) => l.air && ['orange', 'red', 'yellow'].includes(l.color)).length >= 2, blown: of('leaf').filter((l) => l.air && l.color === 'green').length >= 2, sky: (of('backdrop')[0] || {}).sky || null }; };
-// The weather a day's picture shows, by the lessons' rules: rain falling is rainy, snow falling snowy, the wind with a kite windy, the sun
+// The weather a day's picture shows, by the lessons' rules: rain falling is rainy, snow falling snowy, the wind blowing leaves windy, the sun
 // with no cloud sunny, and clouds with no sun, rain or snow cloudy. Only a day's token is read for its weather.
-const on2tWeather = (tok) => { const t = String(tok || '').replace(/^weather:/, ''); if (!ON2T_DAYS.includes(t)) return null; const k = on2tLook(t); if (!k || k.item) return null;
-  const hits = [k.rain && k.dark && 'rainy', k.snow && k.ground === 'snow' && 'snowy', k.wind && k.kite && !k.sun && 'windy', k.sun && !k.cloud && !k.rain && !k.snow && !k.wind && 'sunny', k.cloud && !k.sun && !k.rain && !k.snow && !k.wind && 'cloudy'].filter(Boolean);
+const on2tWeather = (tok) => { const t = String(tok || '').replace(/^weather:/, ''); if (!ON2T_DAYS.includes(t) && t !== ON2T_NO_KITE) return null; const k = on2tLook(t); if (!k || k.item) return null;
+  const hits = [k.rain && k.dark && 'rainy', k.snow && k.ground === 'snow' && 'snowy', k.wind && k.blown && !k.sun && 'windy', k.sun && !k.cloud && !k.rain && !k.snow && !k.wind && 'sunny', k.cloud && !k.sun && !k.rain && !k.snow && !k.wind && 'cloudy'].filter(Boolean);
   return hits.length === 1 ? hits[0] : null; };
 // The season a season's picture shows, by its one tree: blossoms with flowers spring, full and green under the sun summer, orange with
 // leaves falling fall, and bare (or bare with snow on it) winter.
@@ -30042,7 +30042,7 @@ const on2tWhyTrue = (why, tile, ctx) => { const v = on2tVal(tile); let m; if (!v
   if ((m = /^(.+), and this day is (sunny|cloudy|rainy|windy|snowy)\.$/.exec(why)) && v.k === 'item') return ON2T_DOES[v.v] === m[1] && on2tClause(`this day is ${m[2]}`, ctx) === true && ON2T_GOES[v.v] !== m[2];
   return null; };
 // Each tile as this test says it (the lesson's own words), for describeChoice to match.
-const ON2T_SAID = { sunny: 'the sunny day', cloudy: 'the cloudy day', rainy: 'the rainy day', windy: 'the windy day', snowy: 'the snowy day', spring: 'spring, with flowers and new leaves', summer: 'summer, with the sun and a tree full of green leaves',
+const ON2T_SAID = { sunny: 'the sunny day', cloudy: 'the cloudy day', rainy: 'the rainy day', windy: 'the windy day', 'windy-leaves': 'the windy day', snowy: 'the snowy day', spring: 'spring, with flowers and new leaves', summer: 'summer, with the sun and a tree full of green leaves',
   fall: 'fall, with orange and red leaves falling', winter: 'winter, with a bare tree', 'winter-snow': 'winter, with a bare tree and snow', sunhat: 'the sun hat', umbrella: 'the umbrella', kite: 'the kite', coat: 'the warm coat' };
 const on2tSaid = (c) => { const t = String(c).replace(/^weather:/, ''); return /^weather:/.test(String(c)) && om6tOwn(ON2T_SAID, t) ? ON2T_SAID[t] : /^sky:/.test(String(c)) ? om6tSaid(c) : null; };
 // A question judged: the explanation's first sentence names the answer, the rest true of it; each reason, said after its name, names
@@ -30170,15 +30170,21 @@ const on2tLesson = async (cfg) => {
   const tiles = [...new Set(all.flatMap((q) => q.choices.filter((c) => /^(?:weather|sky):/.test(c))))];
   const shows = [...new Set([...all.filter((q) => q.visual).map((q) => `${q.visual.kind}:${q.visual.show}`), ...script.flatMap((l) => on2tShows(l.show)), ...on2tShows(mod.lesson.example)])];
   const drawnOff = [...ON2T_DAYS.filter((d) => on2tWeather(d) !== d).map((d) => `${d} not drawn as ${d}`), ...['spring', 'summer', 'fall', 'winter', 'winter-snow'].filter((s) => on2tSeason(s) !== s.replace('-snow', '')).map((s) => `${s} not drawn as its season`),
-    ...ON2T_ITEMS.filter((t) => on2tItem(t) !== t).map((t) => `${t} not drawn alone`), ...(on2tLook('winter-snow').snow && !on2tLook('winter').snow ? [] : ['winter with and without snow'])];
+    ...ON2T_ITEMS.filter((t) => on2tItem(t) !== t).map((t) => `${t} not drawn alone`), ...(on2tLook('winter-snow').snow && !on2tLook('winter').snow ? [] : ['winter with and without snow']),
+    ...(on2tLook('windy').kite && !on2tLook(ON2T_NO_KITE).kite && on2tWeather(ON2T_NO_KITE) === 'windy' ? [] : ['the windy day with and without its kite'])];
+  // A question about which thing is right for a day never draws the thing in the day: with a kite in the windy sky, a child could match
+  // the two kites and never think of the wind (found on this lesson's own question screens, pass ON).
+  const kiteTold = (q) => /\bjust right for\b/.test(q.prompt) && [...(q.visual && q.visual.kind === 'weather' ? [`weather:${q.visual.show}`] : []), ...q.choices].some((c) => { const k = on2tLook(c); return !!k && !k.item && k.kite; });
   const SIGNS = ['sun', 'cloud', 'rain', 'snow', 'wind', 'kite', 'flowers', 'falling'];
   const signsOf = (c) => { const k = on2tLookAny(c); return k && !k.item && !k.isSky ? SIGNS.filter((s) => k[s]) : null; };
   const holds = (q) => q.choices.some((a) => q.choices.some((b) => { if (a === b) return false; const sa = signsOf(a); const sb = signsOf(b); return !!sa && !!sb && sb.length > 0 && sb.every((x) => sa.includes(x)); }));
-  const held = all.filter(holds).slice(0, 2).map((q) => `${q.prompt} ${q.choices.join(' ')}`);
+  const held = all.filter((q) => holds(q) || kiteTold(q)).slice(0, 2).map((q) => `${q.prompt} ${q.choices.join(' ')}`);
   const inkOn = ['blue', 'gray', 'dark', 'pale', 'paleblue'].filter((k) => contrast(hex(k), '2E2218') < 4.5);
   bad.pictures = [...tiles.filter((c) => L.describeChoice(c) !== on2tSaid(c)), ...shows.filter((x) => !(/^sky:/.test(x) ? om6tSkyOf(x) : on2tLook(x))), ...['weather:pizza', 'weather:Sunny', 'weather:sunny.rainy', 'weather:constructor', 'weather:winter-rain'].filter((c) => L.on2Of(c) !== null || L.on2Said(c) !== null),
     ...drawnOff, ...held, ...inkOn.map((k) => `the ${k} sky under the dark edge`), ...all.filter((q) => q.visual && !((q.visual.kind === 'weather' && L.on2Of(`weather:${q.visual.show}`)) || (q.visual.kind === 'sky' && L.om6Of(`sky:${q.visual.show}`)))).slice(0, 2).map((q) => q.prompt)];
-  plants.pictures = holds({ choices: ['weather:cloudy', 'weather:rainy'] }) && holds({ choices: ['weather:snowy', 'weather:cloudy', 'weather:sunny'] }) && !holds({ choices: ['weather:sunny', 'weather:windy'] }) && on2tLook('weather:pizza') === null && contrast('5A6470', '2E2218') < 4.5;
+  plants.pictures = kiteTold({ prompt: 'Which one is just right for this weather?', visual: { kind: 'weather', show: 'windy' }, choices: ['weather:kite', 'weather:umbrella'] })
+    && kiteTold({ prompt: 'Which day is just right for a kite?', visual: null, choices: ['weather:windy', 'weather:rainy'] }) && !kiteTold({ prompt: 'Which day is just right for a kite?', visual: null, choices: ['weather:windy-leaves', 'weather:rainy'] })
+    && holds({ choices: ['weather:cloudy', 'weather:rainy'] }) && holds({ choices: ['weather:snowy', 'weather:cloudy', 'weather:sunny'] }) && !holds({ choices: ['weather:sunny', 'weather:windy'] }) && on2tLook('weather:pizza') === null && contrast('5A6470', '2E2218') < 4.5;
   // 8. Safety (the brief's care lines, pass ON): no food, nothing small a child could hold, no road, no candle or fire; the sun never
   // looked at but in a sentence that says never right at it; thunder or lightning means inside with a grown-up, in a line and in a
   // paragraph, and no sentence sends a child out into a storm; snow said of many places and never of every winter (in some places it
@@ -30213,7 +30219,8 @@ const on2tLesson = async (cfg) => {
     ...(page[0] === cfg.page && LEDGER.includes(`| ${cfg.page} | lesson-${MOD} | ${page[1]} (check:`) ? [] : ['page']), ...(/\bcrew cut\b|\bbuzz cut\b|\bshaved\b/i.test(childLook) ? ['a crew, buzz or shaved cut'] : []), ...(new RegExp(`\\b(?:her|his) ${cfg.grownUp}\\b[^,]*\\bright beside\\b`).test(pic.alt || '') ? [] : ['no grown-up right beside']),
     ...(/\bno sun\b/.test(check) ? [] : ['the painting\'s check says no sun'])];
   plants.people = nameUsed('Uma') && scene !== `${pic.alt} with a hat`;
-  // 10. The citations: VI.D.3 quoted from the 2027 recommendations, in part at both ages (Mikey's word of December 19, 2026), read so
+  // 10. The citations: VI.D.3 quoted from the 2027 recommendations, in part at both ages (Claude's reading, as VI.D.2 is in part since
+  // Mikey's word of December 19, 2026, which was about VI.D.2 alone), read so
   // II.D.3, a code ending in VI.D.3, and the 2022 VI.C.3 (pre-K 4's changes in the earth and sky, the old outcome this one replaced)
   // never match; and Head Start's P-SCI 1 with its progression, in part, each quote the standard's own words.
   const src = mod.sources.join(' '); const TEKS = readFileSync(new URL(`../docs/standards/${cfg.teksFile}`, import.meta.url), 'utf8'); const ELOF = readFileSync(new URL('../docs/standards/elof-preschool-math-sci-se.txt', import.meta.url), 'utf8');
@@ -30333,7 +30340,7 @@ const on2tKid = { sunny: (q) => (q.choices.includes('Yes') ? (/\bsun\b|\bday\b|\
     // Each bound about three points over its reading on engineer E2's copy (pass ON): the first child 11, the yes child 11, the sunny
     // child 10.7 and the named child 6.1.
     bounds: { first: 0.14, yes: 0.14, sunny: 0.14, named: 0.09 } });
-  ok(`Day, night and the seasons holds its rules (pass ON, engineer E2): ${r.BANKS.length} banks, ${r.all.length} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice / the question alone, of the bound; the tiles alone, planted ${r.info.tilesPlant}) ${r.info.habits.join(', ')}; a yes or no's words most told ${r.info.words.join(', ')}, each thing it names Yes ${r.info.shares.join(', ')}; every answer derived again and ${r.info.nears} near misses give none; every way asked modeled on a lesson line; every tile said as this test says it and every drawing measured; no food, nothing small, no road, no fire, never right at the sun, inside with a grown-up in a storm, snow in many places and hardly ever in some, a grown-up in the turn; Ozzie, P265 and D384; VI.D.3 in part (Mikey, December 19, 2026) and P-SCI 1 in part; its place after Sun, moon, clouds and stars; a triple dose's echo ${r.info.echo} percent; ${r.info.truths} claims judged true, ${r.info.truthPlants.length} false ones planted and caught; ${r.info.children}`, r.ok, r.detail);
+  ok(`Day, night and the seasons holds its rules (pass ON, engineer E2): ${r.BANKS.length} banks, ${r.all.length} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice / the question alone, of the bound; the tiles alone, planted ${r.info.tilesPlant}) ${r.info.habits.join(', ')}; a yes or no's words most told ${r.info.words.join(', ')}, each thing it names Yes ${r.info.shares.join(', ')}; every answer derived again and ${r.info.nears} near misses give none; every way asked modeled on a lesson line; every tile said as this test says it and every drawing measured; no food, nothing small, no road, no fire, never right at the sun, inside with a grown-up in a storm, snow in many places and hardly ever in some, a grown-up in the turn; Ozzie, P265 and D384; VI.D.3 and P-SCI 1 in part; its place after Sun, moon, clouds and stars; a triple dose's echo ${r.info.echo} percent; ${r.info.truths} claims judged true, ${r.info.truthPlants.length} false ones planted and caught; ${r.info.children}`, r.ok, r.detail);
 })(); }
 // Every word pass OM's banks deal is said on a spoken line of its own lesson first (pass OM, fix engineer FX2, round two's FA-S1 and
 // FA-S2). In plain terms: for a pre-reader the spoken script is the lesson (CLAUDE-PART-2, Spoken lessons), so every word a question's

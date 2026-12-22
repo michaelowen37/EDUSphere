@@ -366,7 +366,7 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
 // point-of-view (5.8B), hot-and-cold (K.5B), text-structures-7 (7.9D.i) and grade 6 Technology's (b) codes.
 {
   const read = (f) => readFileSync(new URL(`../docs/standards/${f}`, import.meta.url), 'utf8');
-  const saved = (f) => new Set(read(f).split('\n').filter((l) => l && !l.startsWith('#') && l.includes('\t')).map((l) => l.slice(0, l.indexOf('\t'))));
+  const saved = (f) => new Map(read(f).split('\n').filter((l) => l && !l.startsWith('#') && l.includes('\t')).map((l) => [l.slice(0, l.indexOf('\t')), l.slice(l.indexOf('\t') + 1)]));
   const FILE = { ELAR: saved('tea-teks-elar-k-8-2017.txt'), SCI: saved('tea-teks-science-k-8-2021.txt'), ENG: saved('tea-teks-elar-english-i-iv-2017.txt'), HSS: saved('tea-teks-science-high-school.txt'),
     MATH: saved('tea-teks-math-grade-6-precalculus-2012.txt'), HEALTH: saved('tea-teks-health-grade-4-2020.txt'), MUSIC: saved('tea-teks-music-grade-4-2013.txt'), TECH: saved('tea-teks-technology-applications-grades-3-7-2022.txt') };
   // Which saved file a plan quotes, and the start every code of its own grade or course has there.
@@ -377,23 +377,51 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
     if (s === 'Technology' && /^(3|5|6|7)$/.test(g)) return ['TECH', { 3: '126.8(', 5: '126.10(', 6: '126.17(', 7: '126.18(' }[g]]; return null; };
   const esc = (c) => c.replace(/[.()]/g, (x) => '\\' + x);
   // The codes of its own grade a sources line names: every saved code with that start found as a whole code, and any other code of
-  // the lettered shape with that start (a code the TEKS lack).
-  const citedIn = (src, file, start) => { const known = [...FILE[file]].filter((c) => c.startsWith(start) && new RegExp(`(?<![\\w.])${esc(c)}(?![\\w(]|\\.\\w)`).test(src));
-    const shaped = /\($/.test(start) ? [] : [...src.matchAll(new RegExp(`(?<![\\w.])${esc(start)}\\d{1,2}[A-Z](?:\\.[ivx]+)?(?![\\w(]|\\.\\w)`, 'g'))].map((m) => m[0]).filter((c) => !FILE[file].has(c));
+  // that start's shape (a lettered code, 7.9D.i, or a paragraph code, 126.17(b)(9)(A)) that the TEKS lack.
+  const citedIn = (src, file, start) => { const known = [...FILE[file].keys()].filter((c) => c.startsWith(start) && new RegExp(`(?<![\\w.])${esc(c)}(?![\\w(]|\\.\\w)`).test(src));
+    const shape = /\($/.test(start) ? `${esc(start)}[a-d]\\)(?:\\(\\w+\\))+` : `${esc(start)}\\d{1,2}[A-Z](?:\\.[ivx]+)?(?![\\w(]|\\.\\w)`;
+    const shaped = [...src.matchAll(new RegExp(`(?<![\\w.])${shape}`, 'g'))].map((m) => m[0]).filter((c) => !FILE[file].has(c));
     return { known: new Set(known), unknown: [...new Set(shaped)] }; };
+  // A quote after a cited code, "5.8A (infer ...)" or "5.8A in part (infer ...; this lesson teaches ...)", is the code's saved words,
+  // its first letter and its ending aside. A code cited bare (the writing ladder's whole citations) has no quote to hold.
+  const bare = (w) => { let t = String(w).replace(/\s+/g, ' ').trim(); for (let m; (m = t.match(/(;\s*and|;|,|\.)$/)); ) t = t.slice(0, -m[0].length).trimEnd(); return t.charAt(0).toLowerCase() + t.slice(1); };
+  const balanced = (t, i) => { let d = 0; for (let k = i; k < t.length; k += 1) { if (t[k] === '(') d += 1; else if (t[k] === ')') { d -= 1; if (d === 0) return t.slice(i + 1, k); } } return null; };
+  const quotesOff = (src, file, codes) => [...codes].flatMap((c) => { const m = new RegExp(`(?<![\\w.])${esc(c)}( in part)? \\(`).exec(src); if (!m) return [];
+    const q = balanced(src, m.index + m[0].length - 1); const quote = (q || '').split('; this lesson')[0];
+    return bare(quote) === bare(FILE[file].get(c)) ? [] : [`${c} quotes "${quote.slice(0, 90)}" where the TEKS print "${FILE[file].get(c).slice(0, 90)}"`]; });
   const judge = (src, file, start, rows) => { const { known, unknown } = citedIn(src, file, start);
     return [...[...rows].filter((c) => !known.has(c)).map((c) => `row ${c} not cited`), ...[...known].filter((c) => !rows.has(c)).map((c) => `cites ${c}, no row`), ...unknown.map((c) => `cites ${c}, no such code`)]; };
+  // The quotes still in an older form or cut short, which wait for a read of their lessons, keyed lesson and code. The list may only
+  // shrink: grade 1's lines that add a note after the standard's words in place of "in part" ("the VCe syllable is taught here and
+  // the rest are earmarked"), and the math and chemistry lines whose rows are on STILL_SHORT above (and 6.2D, cut in its line alone).
+  const OLDER_QUOTES = ['silent-e 1.2B.iii', 'read-the-word 1.2B.iii', 'read-the-sentence 1.4', 'sh-ch-th 1.2B.ii', 'tracing-more-small-letters 1.2F', 'trace-small-letters-3 1.2F',
+    'trace-small-letters-4 1.2F', 'trace-small-letters-5 1.2F', 'what-happened 1.8B', 'what-happened 1.8C', 'sun-moon-patterns 1.5A', 'negative-numbers 6.2D', 'area-of-triangles 6.8D',
+    'one-step-equations 6.10A', 'mean-median-mode-6 6.12C', 'function-shifts P.2G', 'unit-circle P.4A', 'end-behavior P.2I', 'periodic-table Chem.5A', 'moles-and-molar-mass Chem.8A'];
   const lessons = new Map();
   for (const p of CURRICULUM) { const fs = fileOf(p); if (!fs) continue; for (const r of p.standards) for (const id of r.moduleIds) { const k = `${p.grade} ${p.subject} ${id}`; if (!lessons.has(k)) lessons.set(k, { fs, id, rows: new Set() }); if (r.framework === 'TEKS') lessons.get(k).rows.add(r.code); } }
-  const off = []; for (const [k, { fs, id, rows }] of lessons) { const d = judge((L.MODULES.find((m) => m.id === id).sources || []).join(' '), fs[0], fs[1], rows); if (d.length) off.push(`${k}: ${d.join(', ')}`); }
+  const off = []; const misquoted = []; const olderNow = new Set(); let quotes = 0;
+  for (const [k, { fs, id, rows }] of lessons) { const src = (L.MODULES.find((m) => m.id === id).sources || []).join(' '); const d = judge(src, fs[0], fs[1], rows); if (d.length) off.push(`${k}: ${d.join(', ')}`);
+    for (const c of rows) { if (!new RegExp(`(?<![\\w.])${esc(c)}( in part)? \\(`).test(src)) continue; quotes += 1; const q = quotesOff(src, fs[0], [c]);
+      if (q.length && OLDER_QUOTES.includes(`${id} ${c}`)) olderNow.add(`${id} ${c}`); else if (q.length) misquoted.push(`${k}: ${q[0]}`); } }
+  const olderFixed = OLDER_QUOTES.filter((k) => !olderNow.has(k));
   ok(`every lesson in a plan whose TEKS text is saved cites exactly its TEKS rows' codes of its own grade, and no code the TEKS lack (pass ON's fix round; ${lessons.size} lessons)`, off.length === 0 && lessons.size >= 230, off.slice(0, 6).join(' | '));
   if (off.length) console.log(off.join('\n'));
+  ok(`every quote after a TEKS code in those lessons' sources is the code's saved words, but ${OLDER_QUOTES.length} listed quotes that may only shrink (pass ON's fix round; ${quotes} quotes)`, misquoted.length === 0 && olderFixed.length === 0 && quotes >= 150,
+    [...misquoted, ...olderFixed.map((k) => `${k} quotes the TEKS now: take it off OLDER_QUOTES`)].slice(0, 6).join(' | '));
+  if (misquoted.length) console.log(misquoted.join('\n'));
   // Near misses, three lines as they stood on A1's tree, each caught, and the line as it reads now, passed.
   const near = [judge('Aligned with TEKS 7.9D.i (analyze characteristics and structural elements of informational text, including organizational patterns) and CCSS RI.7.5.', 'ELAR', '7.', new Set()),
     judge('Aligned with Texas TEKS Phys.5F (design, construct, and calculate) and NGSS HS-PS3-5.', 'HSS', 'Phys.', new Set(['Phys.6E'])),
     judge('Aligned with Texas TEKS 1.4 (use appropriate fluency) and 1.6I (monitor comprehension), and Common Core RF.1.1.a.', 'ELAR', '1.', new Set(['1.2B.i', '1.4', '1.6I']))];
+  near.push(judge('Aligned with TEKS Technology Applications 126.17(b)(9)(A) (practice safe, ethical, and positive online behaviors) and CSTA K-12 CS Standards 2-IC-21.', 'TECH', '126.17(', new Set()));
   const now = judge((L.MODULES.find((m) => m.id === 'read-the-sentence').sources || []).join(' '), 'ELAR', '1.', new Set(['1.2B.i', '1.4', '1.6I']));
-  ok('the citation check catches a code the TEKS lack (7.9D.i), a code with no row (Phys.5F) and a row the line leaves out (1.2B.i), each as it stood, and passes read-the-sentence\'s line now', near.every((d) => d.length >= 1) && now.length === 0, JSON.stringify(near));
+  ok('the citation check catches a code the TEKS lack (7.9D.i), a code with no row (Phys.5F), a row the line leaves out (1.2B.i) and a subsection (b) code (fair-examples\' 126.17(b)(9)(A)), each as it stood, and passes read-the-sentence\'s line now', near.every((d) => d.length >= 1) && now.length === 0, JSON.stringify(near));
+  // The quote check's near misses: sequence-and-cause's and theme's quotes as they stood (words Texas does not print, and the mirror's
+  // joined word), each caught; the quote as it reads now, passed.
+  const qNear = [quotesOff('Aligned with Texas TEKS 3.9D.iii (organizational patterns such as cause and effect and chronological order) and Common Core RI.3.3.', 'ELAR', ['3.9D.iii']),
+    quotesOff('Aligned with Texas TEKS 5.8A (infer multiple themes within a text using textevidence) and Common Core RL.5.2.', 'ELAR', ['5.8A'])];
+  const qNow = quotesOff((L.MODULES.find((m) => m.id === 'sequence-and-cause').sources || []).join(' '), 'ELAR', ['3.9D.iii']);
+  ok('the quote check catches 3.9D.iii\'s "chronological order" and 5.8A\'s "textevidence", as they stood, and passes sequence-and-cause\'s quote now', qNear.every((q) => q.length === 1) && qNow.length === 0, JSON.stringify(qNear));
 }
 // The standards map's rows, keyed and named by logic's planRowName (pass MS: round three's screen read found grade 3's two Art plans,
 // and grade 6's and grade 9's health beside their electives, sharing one key and one name, so a tap opened both; round four's code

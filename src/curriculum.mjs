@@ -455,7 +455,7 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK3.V.A.9', text: 'Child uses objects or pictorial models to represent real world addition problems up to 5 with support.', moduleIds: ['one-more-one-fewer'] },
       { framework: 'TEKS', code: 'PK3.V.A.10', text: 'Child uses objects or pictorial models to represent real world subtraction problems up to 5 with support.', moduleIds: ['one-more-one-fewer'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.6', text: 'Understands addition as adding to and understands subtraction as taking away from.', moduleIds: ['one-more-one-fewer'] },
-      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['red-and-blue', 'yellow-and-green', 'shadow-play', 'look-up-at-the-sky'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['red-and-blue', 'yellow-and-green', 'shadow-play', 'look-up-at-the-sky', 'push-and-pull'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['red-and-blue', 'yellow-and-green', 'find-the-match', 'match-the-animals'] },
       // Pass OM (engineer E2): Our class graph reads a picture graph's data with the voice as the adult assistance and draws a conclusion,
       // which row has more, in part (its 36 to 48 month progression; the child's own simple descriptions of results in talk are the child's own).
@@ -559,6 +559,10 @@ const PREK_TAUGHT = [
       // Pass OM (engineer E5): Shadow play, a shadow as the dark shape behind a thing that blocks a flashlight's light, its shape the thing's,
       // moving when the thing moves and gone with no light, in part (the child's own exploring of light and shadows through play is the
       // child's own, which the turn asks for with a grown-up), and joins the P-SCI 1 row above.
+      // Pass ON (engineer E1): Push and pull, a push moving a thing away from the hand and a pull bringing it toward the hand, a kick a
+      // push with the foot, and a thing nobody pushes or pulls staying still, in part (the child's own exploring of how things move is
+      // the child's own, which the turn asks for with a grown-up), and joins the P-SCI 1 row above.
+      { framework: 'TEKS', code: 'PK3.VI.B.2', text: 'Child explores the movement of objects.', moduleIds: ['push-and-pull'] },
       { framework: 'TEKS', code: 'PK3.VI.B.3', text: 'Child explores light and shadows through play.', moduleIds: ['shadow-play'] },
       // Pass OA (engineer B): Try again and One thing at a time, PK3 I.A.4, I.B.3.a and I.B.3.b, and Head Start's P-ATL 6, P-ATL 7 and
       // P-ATL 9 with their 36 to 48 month progressions (EARMARKS E12 and the 2027 map's row I), each held word for word to docs/standards.
@@ -816,13 +820,18 @@ const PREK_TAUGHT = [
       // from a lamp, moving to the other side when the lamp moves, bigger on the wall close to a flashlight and smaller far from it, long
       // under a low sun and short under a high one), in part (describing is the child's own talk; the child taps what is described), and
       // joins the P-SCI 1 row below.
+      // Pass ON (engineer E1): Start, stop and turn, a push, a pull or a kick making a still thing start to move the way it goes, hands
+      // stopping a rolling ball and a kick sending it back, a collision starting the thing that is hit and a wall sending a ball back, and
+      // a hard push sending a thing farther than a gentle one, in part (investigating is the child's own trying, which the turn asks for
+      // with a grown-up, and the lesson's things move along one line on the floor), and joins the P-SCI 1 row below.
+      { framework: 'TEKS', code: 'PK4.VI.B.2', text: 'Child investigates cause and effect of push/pull/collision that makes objects start, stop, and change direction and position.', moduleIds: ['start-stop-turn'] },
       { framework: 'TEKS', code: 'PK4.VI.B.3', text: 'Child describes how the position of a light source or object affects shadows.', moduleIds: ['where-shadows-fall'] },
       // Pass OM (engineer E6): Sun, moon, clouds and stars, the sun a star giving daylight and warmth, the other stars far away, clouds of tiny
       // drops of water that can bring rain, the moon a ball of rock lit by the sun in its changing shapes, each identified by a tap, in part
       // since Mikey's word of December 19 (the child's own identifying and describing of the real sky wait, EARMARKS E13), and joins the
       // P-SCI 1 row below.
       { framework: 'TEKS', code: 'PK4.VI.D.2', text: 'Child identifies common objects in the sky such as Sun, Moon, clouds, and stars.', moduleIds: ['sun-moon-clouds-stars'] },
-      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['colours', 'where-shadows-fall', 'sun-moon-clouds-stars'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['colours', 'where-shadows-fall', 'sun-moon-clouds-stars', 'start-stop-turn'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['match-the-vehicles', 'match-the-things', 'match-the-land-animals', 'which-is-heavier'] },
       // Pass OM (engineer E2): Reading a picture graph reads a graph's data, draws conclusions and communicates a result in a sentence, in part
       // (its 48 to 60 month progression; comparing results to a prediction, new questions or designs, and the child's own communicating wait).

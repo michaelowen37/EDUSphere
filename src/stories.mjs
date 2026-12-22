@@ -13555,6 +13555,10 @@ export const COLOR_PAGES = {
   // small and nothing to eat, no star in front of the moon, and nothing carries a letter or a numeral.
   'look-up-at-the-sky': ['D379', 'A big round sun with short straight rays in the top corner of a bright day sky, two puffy clouds floating beside it and a little grassy hill with one round tree below them, drawn as an outline to color'],
   'sun-moon-clouds-stars': ['D380', 'A night sky over a little house with a pointed roof, a thin curve of the moon high on one side, five big stars spread out across the sky, well away from the moon, and one puffy cloud, drawn as an outline to color'],
+  // Pass ON (engineer E1), Push and pull and Start, stop and turn: pre-K 3's wagon, ball and box on a rug, and pre-K 4's ball rolling across
+  // the grass toward a little brick wall, a toy car nearby. No people, nothing small, no rope or string, no road, and no letter or numeral.
+  'push-and-pull': ['D381', 'A little red wagon with a long handle, a big ball and a cardboard box sitting together on a rug, drawn as an outline to color'],
+  'start-stop-turn': ['D382', 'A big ball rolling across the grass toward a little brick wall, three short lines behind it to show it rolling, and a toy car on the grass nearby, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

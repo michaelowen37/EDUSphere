@@ -135,7 +135,10 @@ const FLOORS = {
   // 45 new banks move the older banks' seeds this check samples, and its fix round made its own tiles one or two lines high, so fewer
   // questions open taller than the screen; the floor follows the code down, with this reason, named in DECISIONS' Loosened bullet for
   // pass OB (read in the lead's run of every content-counting browser test alone, on a copy frozen at 12:02 PM on December 1).
-  pick: { 'light 320 by 568': 27, 'light 375 by 667': 0, 'dark 320 by 568': 45, 'dark 375 by 667': 0 },
+  // Since pass ON (engineer E2's copy, its whole run on 5889386) the cue before a pick at dark 320 by 568 reads 40 (pass OM's final tree
+  // read 45), with no word under the cue on any: the ten banks of What is the weather? and Day, night and the seasons move the older
+  // banks' places in the list, which choose the seeds each size reads (sampled). The floor follows the code down, with this reason.
+  pick: { 'light 320 by 568': 27, 'light 375 by 667': 0, 'dark 320 by 568': 40, 'dark 375 by 667': 0 },
   strips: { 'light 320 by 568': 9, 'light 375 by 667': 0, 'dark 320 by 568': 11, 'dark 375 by 667': 0 },
   // 275 on the merged copy, pass NF's two new lessons' stories with them (273 on the engineer's copy).
   // Since pass OB the pre-K lines and the story pages are pass OB's counts (its nine lessons and stories): 1692 and 315.
@@ -172,7 +175,9 @@ const zeroOr = (n, f) => (f === 0 ? n === 0 : n >= f);
 // Since pass OM (its full records read) they are the counts of fix engineer FX2's two whole runs on 9f6992c and 2c1b877, the same in both:
 // 138 pre-K lines in each theme, 1,265 questions after a first wrong tap and 897 after the right one in the four, and 240 and 144 story
 // pages in each theme; the other courses' lines (64 and 81) and the say-along words (8 and 10) unchanged.
-const PLANT_FLOORS = { lines: { 'light 320 by 568': 138, 'dark 320 by 568': 138 }, restLines: { 'light 320 by 568': 64, 'dark 320 by 568': 81 }, wrong: 1265, right: 897, words: { 'light 320 by 568': 8, 'dark 320 by 568': 10 }, stories: { 'light 320 by 568': 240, 'light 375 by 667': 144, 'dark 320 by 568': 240, 'dark 375 by 667': 144 } };
+// Since pass ON (engineer E2's copy, the same run) 1,239 after a first wrong tap and 894 after the right one, for the same reason as the
+// cue before a pick above: the ten new banks move the seeds the older banks are read at.
+const PLANT_FLOORS = { lines: { 'light 320 by 568': 138, 'dark 320 by 568': 138 }, restLines: { 'light 320 by 568': 64, 'dark 320 by 568': 81 }, wrong: 1239, right: 894, words: { 'light 320 by 568': 8, 'dark 320 by 568': 10 }, stories: { 'light 320 by 568': 240, 'light 375 by 667': 144, 'dark 320 by 568': 240, 'dark 375 by 667': 144 } };
 // CUE_WORDS_ONLY=<lesson ids, comma-separated> reads only those lessons and their banks, for a focused look; it pins no floor.
 const ONLY = (process.env.CUE_WORDS_ONLY || '').split(',').map((x) => x.trim()).filter(Boolean);
 const early = L.COURSES.filter((c) => (c.grade === 'PK3' || c.grade === 'PK4') && c.readAloud);

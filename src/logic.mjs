@@ -44587,17 +44587,17 @@ function on2Which(rng) { const three = pick(rng, ON2_THREES); const ask = pick(r
 export const ON2_WAS = { sunny: 'the sun was shining', cloudy: 'gray clouds covered the sky', rainy: 'rain was falling', windy: 'the wind was blowing the leaves' };
 export const ON2_NOW = { sunny: 'the sun is shining', cloudy: 'gray clouds cover the sky', rainy: 'rain is falling', windy: 'the wind is blowing the leaves' };
 export const ON2_CHANGES = [
-  { from: 'sunny', to: 'rainy', then: 'dark clouds came, and rain began to fall', ages: [3, 4] },
-  { from: 'rainy', to: 'sunny', then: 'the rain stopped, and the sun came out', ages: [3, 4] },
-  { from: 'sunny', to: 'cloudy', then: 'gray clouds came and covered the sky', ages: [3, 4] },
-  { from: 'cloudy', to: 'sunny', then: 'the clouds went away, and the sun came out', ages: [3, 4] },
-  { from: 'rainy', to: 'windy', then: 'the rain stopped, and the wind blew the clouds away', ages: [3, 4] },
-  { from: 'windy', to: 'sunny', then: 'the wind stopped, and the sun came out', ages: [3, 4] },
-  { from: 'windy', to: 'rainy', then: 'the wind stopped, and rain began to fall', ages: [3, 4] },
-  { from: 'sunny', to: 'windy', then: 'the wind came and blew the leaves', ages: [3, 4] },
+  { from: 'sunny', to: 'rainy', then: 'dark clouds came, and rain began to fall' },
+  { from: 'rainy', to: 'sunny', then: 'the rain stopped, and the sun came out' },
+  { from: 'sunny', to: 'cloudy', then: 'gray clouds came and covered the sky' },
+  { from: 'cloudy', to: 'sunny', then: 'the clouds went away, and the sun came out' },
+  { from: 'rainy', to: 'windy', then: 'the rain stopped, and the wind blew the clouds away' },
+  { from: 'windy', to: 'sunny', then: 'the wind stopped, and the sun came out' },
+  { from: 'windy', to: 'rainy', then: 'the wind stopped, and rain began to fall' },
+  { from: 'sunny', to: 'windy', then: 'the wind came and blew the leaves' },
 ];
 export const on2ChangeStory = (r) => `Listen. This morning, ${ON2_WAS[r.from]}. Then ${r.then}.`;
-function on2Change(rng, age) { const r = pick(rng, ON2_CHANGES.filter((x) => x.ages.includes(age))); const now = rng() < 0.5;
+function on2Change(rng) { const r = pick(rng, ON2_CHANGES); const now = rng() < 0.5;
   const ans = now ? r.to : r.from; const other = now ? r.from : r.to; const a = `weather:${ans}`; const b = `weather:${other}`;
   return { type: 'choice', story: on2ChangeStory(r), prompt: now ? 'Which picture shows the weather now?' : 'Which picture shows the weather this morning?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`on2 change ${r.from} ${r.to}`],
     explain: now ? `${ON2_NAME[ans]}. Now ${ON2_NOW[ans]}.` : `${ON2_NAME[ans]}. This morning, ${ON2_WAS[ans]}.`, visual: null, explainVisual: null,
@@ -44694,8 +44694,8 @@ function on2YesNo4(rng) { if (rng() < 0.5) { const r = on2Weighed(rng, ON2_ORDER
     explain: `${answer}. This picture shows ${drawn}.`, visual: { kind: 'weather', show: pic }, explainVisual: null,
     whyNot: { [wrong]: { name: wrong, why: yes ? `would mean the picture does not show ${s}, but it does.` : `would mean the picture shows ${s}, but it shows ${drawn}.` } }, alsoRight: [] }; }
 Object.assign(GENERATORS, {
-  'p3-wx-which': (rng) => on2Which(rng), 'p3-wx-wear': (rng) => on2Wear(rng), 'p3-wx-change': (rng) => on2Change(rng, 3), 'p3-wx-day': (rng) => on2Day3(rng), 'p3-wx-yesno': (rng) => on2YesNo3(rng),
-  'p4-wx-next': (rng) => on2NextSeason(rng), 'p4-wx-season': (rng) => on2Season(rng), 'p4-wx-day': (rng) => on2Day4(rng), 'p4-wx-change': (rng) => on2Change(rng, 4), 'p4-wx-yesno': (rng) => on2YesNo4(rng),
+  'p3-wx-which': (rng) => on2Which(rng), 'p3-wx-wear': (rng) => on2Wear(rng), 'p3-wx-change': (rng) => on2Change(rng), 'p3-wx-day': (rng) => on2Day3(rng), 'p3-wx-yesno': (rng) => on2YesNo3(rng),
+  'p4-wx-next': (rng) => on2NextSeason(rng), 'p4-wx-season': (rng) => on2Season(rng), 'p4-wx-day': (rng) => on2Day4(rng), 'p4-wx-change': (rng) => on2Change(rng), 'p4-wx-yesno': (rng) => on2YesNo4(rng),
 });
 // ---- Grade 6 world cultures, grade 7 Texas history and grade 9 world geography generators.
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];

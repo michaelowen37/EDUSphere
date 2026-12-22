@@ -3248,8 +3248,7 @@ const ON2T_ITEM_WORD = { 'a sun hat': 'sunhat', 'an umbrella': 'umbrella', 'a ki
 // The weather this morning and after the change, by the words of the story (the lessons' own words, the banks' and the lines').
 const ON2T_WAS = { 'the sun was shining': 'sunny', 'gray clouds covered the sky': 'cloudy', 'rain was falling': 'rainy', 'the wind was blowing the leaves': 'windy' };
 const ON2T_THEN = { 'dark clouds came, and rain began to fall': 'rainy', 'dark clouds came, and soon rain began to fall on the grass': 'rainy', 'the rain stopped, and the sun came out': 'sunny', 'gray clouds came and covered the sky': 'cloudy',
-  'the clouds went away, and the sun came out': 'sunny', 'the rain stopped, and the wind blew the clouds away': 'windy', 'the wind stopped, and the sun came out': 'sunny', 'the wind stopped, and rain began to fall': 'rainy', 'the wind came and blew the leaves': 'windy',
-  'the rain stopped, the clouds rolled away, and the sun came out to shine': 'sunny' };
+  'the clouds went away, and the sun came out': 'sunny', 'the rain stopped, and the wind blew the clouds away': 'windy', 'the wind stopped, and the sun came out': 'sunny', 'the wind stopped, and rain began to fall': 'rainy', 'the wind came and blew the leaves': 'windy' };
 const on2tChange = (story) => { const m = /^(?:Listen\. )?This morning, (.+?)\. Then (.+?)[.!]$/.exec(String(story || '')); if (!m || !on2tOwn(ON2T_WAS, m[1]) || !on2tOwn(ON2T_THEN, m[2])) return null; const r = { from: ON2T_WAS[m[1]], to: ON2T_THEN[m[2]] }; return r.from !== r.to ? r : null; };
 // The day or the night a story ends in; the season a clue tells (winter's two clues, snow falling and bare trees).
 const ON2T_DAY_STORY = { 'The sun went down, and the sky got dark.': 'night', 'The sun came up, and the sky got light.': 'day', 'The stars came out, and the moon is shining.': 'night', 'The night is over, and the sun is shining.': 'day' };
@@ -29940,7 +29939,7 @@ const ON2T_TRUE_OF = { sunhat: [ON2T_DOES.sunhat, 'keeps the sun off our face', 
 // A change whose words say what the weather was before it (the rain stopped: it was raining), copied by hand; a change not named here
 // says only that the weather was other than what it brought.
 const ON2T_THEN_FROM = { 'the rain stopped, and the sun came out': 'rainy', 'the clouds went away, and the sun came out': 'cloudy', 'the rain stopped, and the wind blew the clouds away': 'rainy', 'the wind stopped, and the sun came out': 'windy',
-  'the wind stopped, and rain began to fall': 'windy', 'the rain stopped, the clouds rolled away, and the sun came out to shine': 'rainy' };
+  'the wind stopped, and rain began to fall': 'windy' };
 // What an answer adds after its name, each true of that one (and measured on its drawing where a line shows it).
 const ON2T_TAIL = { sunny: ['with the sun shining in a blue sky'], cloudy: ['with gray clouds all over the sky'], rainy: ['with rain falling from dark clouds'], snowy: ['where snow falls and covers the ground in white'], windy: ['with the wind blowing the leaves'],
   spring: ['when the flowers bloom and the trees get new leaves', 'is the one with flowers and new leaves'], fall: ['is the one with orange and red leaves falling from the tree'], winter: ['comes next, after the leaves have fallen'], day: ['with the sun and a cloud', 'comes, with the sun and a cloud'],

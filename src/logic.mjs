@@ -7013,30 +7013,31 @@ function PREK3_MODULES() { return [
         { say: 'On a cloudy day, gray clouds cover the sky, and we cannot see the sun. Which picture shows a cloudy day? The cloudy day, with gray clouds all over the sky!', show: { kind: 'pair', a: { kind: 'weather', show: 'sunny' }, b: { kind: 'weather', show: 'cloudy' } } },
         { say: 'On a rainy day, rain falls from dark clouds. An umbrella keeps us dry on a rainy day.', show: { kind: 'pair', a: { kind: 'weather', show: 'rainy' }, b: { kind: 'weather', show: 'umbrella' } } },
         { say: 'When rain comes with thunder or lightning, go inside with a grown-up, right away.', show: { kind: 'weather', show: 'rainy' } },
-        { say: 'On a windy day, we cannot see the wind, but we see it blow the leaves. A kite flies high on a windy day.', show: { kind: 'pair', a: { kind: 'weather', show: 'windy' }, b: { kind: 'weather', show: 'kite' } } },
+        { say: 'On a windy day, we cannot see the wind, but we see it blow the leaves. A kite needs wind to fly, and it flies high.', show: { kind: 'pair', a: { kind: 'weather', show: 'windy' }, b: { kind: 'weather', show: 'kite' } } },
         { say: 'On a snowy day, it is cold, and snow falls on the ground. A warm coat keeps us warm on a cold, snowy day.', show: { kind: 'pair', a: { kind: 'weather', show: 'snowy' }, b: { kind: 'weather', show: 'coat' } } },
         { say: 'Snow falls only when it is very cold, so in some places, it hardly ever snows.', show: { kind: 'weather', show: 'snowy' } },
         { say: 'Day is light. The sun shines, and a cloud floats by. Night is dark. We see the moon and the stars.', show: { kind: 'pair', a: { kind: 'sky', show: 'day' }, b: { kind: 'sky', show: 'night-full' } } },
         { say: 'The weather can change in one day. This morning, the sun was shining. Then dark clouds came, and soon rain began to fall on the grass!', show: { kind: 'pair', a: { kind: 'weather', show: 'sunny' }, b: { kind: 'weather', show: 'rainy' } } },
+        { say: 'Later, the rain stopped, and the wind blew the clouds away. Now it is windy!', show: { kind: 'pair', a: { kind: 'weather', show: 'rainy' }, b: { kind: 'weather', show: 'windy' } } },
         // The which kind, its five ways in its bank's own words, each with its answer next (cloudy is on line 4).
-        { say: 'Which picture shows a rainy day? The rainy day, with rain falling from dark clouds! And which one shows snow? The snowy day, where snow falls and covers the ground in white!', show: { kind: 'pair', a: { kind: 'weather', show: 'rainy' }, b: { kind: 'weather', show: 'snowy' } } },
+        { say: 'Which picture shows a rainy day? The rainy day, with rain falling from dark clouds! And which picture shows a snowy day? The snowy day, where snow falls and covers the ground in white!', show: { kind: 'pair', a: { kind: 'weather', show: 'rainy' }, b: { kind: 'weather', show: 'snowy' } } },
         { say: 'Which picture shows a windy day? The windy day! The wind blows the leaves, and the kite flies high. Which picture shows a sunny day? The sunny day, with the sun shining in a blue sky!', show: { kind: 'pair', a: { kind: 'weather', show: 'windy' }, b: { kind: 'weather', show: 'sunny' } } },
         // The wear kind, both ways.
-        { say: 'Look at the snowy day. Which one is just right for this weather? The warm coat! A sun hat keeps the sun off our face on a sunny day.', show: { kind: 'pair', a: { kind: 'weather', show: 'coat' }, b: { kind: 'weather', show: 'sunhat' } } },
+        { say: 'Look at the snowy day. Which one is just right for this weather? The warm coat! A sun hat keeps the sun off our face, but it does not keep us warm.', show: { kind: 'pair', a: { kind: 'weather', show: 'coat' }, b: { kind: 'weather', show: 'sunhat' } } },
         { say: 'Which day is just right for an umbrella? The rainy day! The windy day has wind but no rain.', show: { kind: 'pair', a: { kind: 'weather', show: 'rainy' }, b: { kind: 'weather', show: 'windy' } } },
         // The change kind, both ways.
-        { say: 'Listen. This morning, the sun was shining. Then gray clouds came and covered the sky. Which picture shows the weather now? The cloudy day! Which picture shows the weather this morning? The sunny day!', show: { kind: 'pair', a: { kind: 'weather', show: 'sunny' }, b: { kind: 'weather', show: 'cloudy' } } },
+        { say: 'Listen. This morning, the sun was shining. Then gray clouds came and covered the sky. Which picture shows the weather now, after it changed? The cloudy day! Which picture shows the weather this morning, before it changed? The sunny day!', show: { kind: 'pair', a: { kind: 'weather', show: 'sunny' }, b: { kind: 'weather', show: 'cloudy' } } },
         // The day kind: a sky heard changing, with the picture it ends with.
         { say: 'Listen. The sun went down, and the sky got dark. Which picture shows the sky now? The night sky, with the stars! The day sky had the sun shining, and a white cloud floating by.', show: { kind: 'pair', a: { kind: 'sky', show: 'day' }, b: { kind: 'sky', show: 'night' } } },
         // The yes or no kind: the weather, the sky and the thing that goes with it.
         { say: 'Is it raining in this picture? Yes! The rain falls from dark clouds, and it makes a puddle on the grass. Is it snowing in this picture? No! Is an umbrella just right for this weather? Yes!', show: { kind: 'weather', show: 'rainy' } },
-        { say: 'Is the sun shining in this picture? No! The wind blows the leaves, and it lifts the kite up high. Is it windy in this picture? Yes!', show: { kind: 'weather', show: 'windy' } },
+        { say: 'Is the sun shining in this picture? No! The wind is blowing the leaves, and the kite is flying up high. Is it windy in this picture? Yes!', show: { kind: 'weather', show: 'windy' } },
         { say: 'Is it night in this picture? Yes! The sky is dark, and we see the moon and the stars. Is it day in this picture? No!', show: { kind: 'sky', show: 'night-full' } },
         { say: 'Now you try, with your grown-up. Look out of a window, and tell what the weather is today!', show: null },
         { say: 'The weather can be sunny or rainy, windy or snowy, and it can change in one day.', show: { kind: 'pair', a: { kind: 'weather', show: 'sunny' }, b: { kind: 'weather', show: 'snowy' } } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.3 (observes changes in weather, day and night, and seasons with support.), in part, since the lesson teaches the weather by what each kind looks like, a sunny day with the sun shining in a blue sky, a cloudy day with gray clouds all over the sky, a rainy day with rain falling from dark clouds, a windy day with the wind blowing the leaves and a kite flying, and a snowy day with snow falling on white ground, and the thing that goes with each, a sun hat, an umbrella, a kite and a warm coat, that day is light and night is dark, the night coming after the day and the day after the night, and that the weather can change in one day, and asks the child which picture shows each kind of day, which thing is just right for a day\'s weather and which day is just right for a thing, which picture shows the weather now or this morning after a change heard, which picture shows the sky now after the sun went down or came up, and yes or no about the weather, the day or the night and a thing in a picture, the voice the support, with a turn of the child\'s own to look out of a window with a grown-up and tell what the weather is, while the seasons, which pre-K 4\'s Day, night and the seasons teaches, and the child\'s own observing of the real weather and its changes, which the app cannot see, wait (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes the weather, the day sky and the night sky by sight, while the other senses, the simple descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.3 (observes changes in weather, day and night, and seasons with support.), in part, since the lesson teaches the weather by what each kind looks like, a sunny day with the sun shining in a blue sky, a cloudy day with gray clouds all over the sky, a rainy day with rain falling from dark clouds, a windy day with the wind blowing the leaves and a kite flying, and a snowy day with snow falling on white ground, and the thing that goes with each, a sun hat, an umbrella, a kite and a warm coat, that day is light and night is dark, the night coming after the day and the day after the night, and that the weather can change in one day, and asks the child which picture shows a sunny, rainy, windy or snowy day, which thing is just right for a day\'s weather and which day is just right for a thing, which picture shows the weather now or this morning after a change heard, which picture shows the sky now after the sun went down or came up, and yes or no about the weather, the day or the night and a thing in a picture, the voice the support, with a turn of the child\'s own to look out of a window with a grown-up and tell what the weather is, while the seasons, which pre-K 4\'s Day, night and the seasons teaches, and the child\'s own observing of the real weather and its changes, which the app cannot see, wait (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes the weather, the day sky and the night sky by sight, while the other senses, the simple descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
     generators: ['p3-wx-which', 'p3-wx-wear', 'p3-wx-change', 'p3-wx-day', 'p3-wx-yesno'],
   },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
@@ -11399,23 +11400,25 @@ function PREK_MODULES() { return [
         { say: 'A pattern is something that comes again and again, in the same order. Day and night are a pattern: the sun and a cloud by day, the stars by night.', show: { kind: 'pair', a: { kind: 'sky', show: 'day' }, b: { kind: 'sky', show: 'night' } }, },
         { say: 'In the day, the sun shines, and a cloud floats by. Then the sun goes down, and the night comes, with the stars. After the night, the sun comes up, and the day comes again.', show: { kind: 'pair', a: { kind: 'sky', show: 'day' }, b: { kind: 'sky', show: 'night' } } },
         { say: 'The seasons are a pattern too. In many places, the year has four seasons: spring, summer, fall and winter.', show: { kind: 'pair', a: { kind: 'weather', show: 'spring' }, b: { kind: 'weather', show: 'summer' } } },
-        { say: 'In spring, the days get warmer. Flowers bloom, and the trees get new leaves.', show: { kind: 'weather', show: 'spring' } },
+        { say: 'In spring, the days get warmer. Flowers bloom, and the trees get blossoms and new leaves.', show: { kind: 'weather', show: 'spring' } },
         { say: 'Next comes summer. In many places, summer brings hot days, and the trees are full of green leaves.', show: { kind: 'weather', show: 'summer' } },
         { say: 'Next comes fall. The days get cooler, and the leaves on many trees turn orange and red, and they fall.', show: { kind: 'weather', show: 'fall' } },
         { say: 'Next comes winter. Winter brings cold days, and many trees are bare, with no leaves.', show: { kind: 'weather', show: 'winter' } },
         { say: 'In many places, snow falls in winter. In some places, winter is cool, and it hardly ever snows.', show: { kind: 'weather', show: 'winter-snow' } },
         { say: 'After winter, spring comes again! Spring, summer, fall and winter come round, again and again, year after year.', show: { kind: 'pair', a: { kind: 'weather', show: 'winter' }, b: { kind: 'weather', show: 'spring' } } },
-        { say: 'The weather can change in one day too. This morning, rain was falling. Then the rain stopped, the clouds rolled away, and the sun came out to shine!', show: { kind: 'pair', a: { kind: 'weather', show: 'rainy' }, b: { kind: 'weather', show: 'sunny' } } },
+        { say: 'The weather can change in one day too. This morning, the sun was shining. Then gray clouds came and covered the sky. Now gray clouds cover the sky, and it is cloudy!', show: { kind: 'pair', a: { kind: 'weather', show: 'sunny' }, b: { kind: 'weather', show: 'cloudy' } } },
+        { say: 'Later, the clouds went away, and the sun came out. Now it is sunny!', show: { kind: 'pair', a: { kind: 'weather', show: 'cloudy' }, b: { kind: 'weather', show: 'sunny' } } },
+        { say: 'Later, dark clouds came, and rain began to fall. At last, the rain stopped, and the wind blew the clouds away!', show: { kind: 'pair', a: { kind: 'weather', show: 'rainy' }, b: { kind: 'weather', show: 'windy' } } },
         // The next kind, its three ways in its bank's own words, each with its answer next.
-        { say: 'Which season comes after summer? Fall! And which season comes just before summer, when the flowers bloom? Spring!', show: { kind: 'pair', a: { kind: 'weather', show: 'spring' }, b: { kind: 'weather', show: 'fall' } } },
-        { say: 'Listen. Spring, then summer, then fall. Which season comes next, after the leaves have fallen? Winter!', show: { kind: 'weather', show: 'winter' } },
+        { say: 'Which season comes after summer? Fall! And which season comes before summer? Spring, when the flowers bloom and the trees get new leaves!', show: { kind: 'pair', a: { kind: 'weather', show: 'spring' }, b: { kind: 'weather', show: 'fall' } } },
+        { say: 'Listen. Spring comes first, then summer, and then fall. Which season comes next? Winter comes next, after the leaves have fallen!', show: { kind: 'weather', show: 'winter' } },
         // The season kind, both ways: by its picture, and by what it often brings.
         { say: 'Which picture shows spring? Spring is the one with flowers and new leaves! And fall is the one with orange and red leaves falling from the tree.', show: { kind: 'pair', a: { kind: 'weather', show: 'spring' }, b: { kind: 'weather', show: 'fall' } } },
         { say: 'Listen. It is cold, and snow is falling. Which season is it most likely? Winter!', show: { kind: 'weather', show: 'winter-snow' } },
         // The day kind, both ways.
         { say: 'What comes after the night? The day comes, with the sun and a cloud! Listen. Day, then night, then day again. What comes next? The night comes back, with the stars twinkling!', show: { kind: 'pair', a: { kind: 'sky', show: 'day' }, b: { kind: 'sky', show: 'night' } } },
         // The change kind, both ways.
-        { say: 'Listen. This morning, the wind was blowing the leaves. Then the wind stopped, and the sun came out. Which picture shows the weather now? The sunny day! Which picture shows the weather this morning? The windy day, with the wind blowing the leaves!', show: { kind: 'pair', a: { kind: 'weather', show: 'windy' }, b: { kind: 'weather', show: 'sunny' } } },
+        { say: 'Listen. This morning, the wind was blowing the leaves. Then the wind stopped, and rain began to fall. Which picture shows the weather now, after it changed? The rainy day! Which picture shows the weather this morning, before it changed? The windy day, with the wind blowing the leaves!', show: { kind: 'pair', a: { kind: 'weather', show: 'windy' }, b: { kind: 'weather', show: 'rainy' } } },
         // The yes or no kind: the order, and a season's picture.
         { say: 'Does fall come after summer? Yes! Does winter come after summer? No! Fall comes after summer, and winter comes after fall.', show: { kind: 'weather', show: 'fall' } },
         { say: 'Does this picture show winter? Yes! The tree is bare, with no leaves. Does this picture show summer? No!', show: { kind: 'weather', show: 'winter' } },
@@ -44551,7 +44554,7 @@ const ON2_DOES = { sunhat: 'keeps the sun off our face on a sunny day', umbrella
 // or, the other way round, which day is just right for a thing, the weather it goes with beside the one it does not. Keyed by the thing
 // and the weather, so a round never asks one pair twice.
 const ON2_NOT_DAY = { umbrella: 'has wind but no rain, and an umbrella keeps us dry in the rain.', kite: 'has rain and no wind, and a kite needs wind to fly.',
-  coat: 'is warm and sunny, and a warm coat is for a cold day.', sunhat: 'is cold and snowy, and a sun hat is for a sunny day.' };
+  coat: 'is warm and sunny, and a warm coat is for a cold day.', sunhat: 'is cold and snowy, and a sun hat does not keep us warm.' };
 function on2Wear(rng) { const w = pick(rng, Object.keys(ON2_GOES)); const right = ON2_GOES[w]; const wrong = ON2_NOT_FOR[w];
   if (rng() < 0.5) { const a = `weather:${right}`; const b = `weather:${wrong}`;
     return { type: 'choice', story: null, prompt: 'Which one is just right for this weather?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`on2 wear ${w}`],
@@ -44561,20 +44564,26 @@ function on2Wear(rng) { const w = pick(rng, Object.keys(ON2_GOES)); const right 
   return { type: 'choice', story: null, prompt: `Which day is just right for ${ON2_A[item]}?`, choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`on2 wear ${item}`],
     explain: `${ON2_NAME[day]}. ${on2Cap(ON2_A[item])} ${ON2_DOES[item]}.`, visual: { kind: 'weather', show: item }, explainVisual: null,
     whyNot: { [b]: { name: ON2_NAME[notDay], why: ON2_NOT_DAY[item] } }, alsoRight: [] }; }
-// Which picture shows a sunny (cloudy, rainy, windy, snowy) day? Three days: the one asked and two others, never the cloudy day beside the
-// rainy or the snowy day (whose clouds it holds). Each weather asked a fifth of the time. Keyed by the weather asked.
+// Which picture shows a sunny (rainy, windy, snowy) day? Three of those four days, any of the four threes, and any of its three asked, so
+// every day is the answer a third of the times it is offered and no day wins by being on the screen. The cloudy day is not offered here:
+// its gray clouds are in the rainy and the snowy day too (a rainy day is a cloudy day as well), and a drawing that holds another's is never
+// set beside it (pass NP), while a three that kept it apart from both could never offer it a third of the time once a round's questions
+// are all different. The lesson's own line asks for it beside the sunny day, and the change and yes or no banks show it. Keyed by the
+// weather asked.
 const ON2_APART = (a, b) => !((a === 'cloudy' && (b === 'rainy' || b === 'snowy')) || (b === 'cloudy' && (a === 'rainy' || a === 'snowy')));
 export const on2Fits = (ws) => ws.every((a, i) => ws.every((b, j) => i === j || ON2_APART(a, b)));
-function on2Which(rng) { const ask = pick(rng, ON2_WEATHERS);
-  const pairs = []; const rest = ON2_WEATHERS.filter((x) => x !== ask); for (let i = 0; i < rest.length; i += 1) for (let j = i + 1; j < rest.length; j += 1) if (on2Fits([ask, rest[i], rest[j]])) pairs.push([rest[i], rest[j]]);
-  const others = pick(rng, pairs); const tiles = [ask, ...others].map((x) => [x, `weather:${x}`]);
+const ON2_WHICH = ['sunny', 'rainy', 'windy', 'snowy'];
+const ON2_THREES = ON2_WHICH.map((x) => ON2_WHICH.filter((y) => y !== x)).filter(on2Fits);
+function on2Which(rng) { const three = pick(rng, ON2_THREES); const ask = pick(rng, three); const tiles = [ask, ...three.filter((x) => x !== ask)].map((x) => [x, `weather:${x}`]);
   return { type: 'choice', story: null, prompt: `Which picture shows a ${ask} day?`, choices: shuffle(rng, tiles.map(([, c]) => c)), answer: tiles[0][1], aboutWords: [`on2 which ${ask}`],
     explain: `${ON2_NAME[ask]}. ${ON2_SAY[ask]}`, visual: null, explainVisual: null,
     whyNot: Object.fromEntries(tiles.slice(1).map(([x, c]) => [c, { name: ON2_NAME[x], why: `has ${ON2_HAS[x]}.` }])), alsoRight: [] }; }
 // The weather can change in one day. Listen. This morning, the sun was shining. Then dark clouds came, and rain began to fall. Which
 // picture shows the weather now? (or this morning) The two days, the one before the change and the one after, half the time each asked,
 // so each day is the answer half the times it is shown. The cloudy day changes only to the sunny day and back (never beside the rainy
-// day). Pre-K 4 hears one more change, the wind stopping and the rain coming. Keyed by the change.
+// day). Every change has its way back (sunny to windy and windy to sunny, and so on), so a child who hears only the question, now or
+// this morning, and never the story, finds no day that is more often the weather now: since pass ON's blind read found 59.9 percent in
+// pre-K 3's later rounds when the windy day only ever came after rain and only ever gave way to sun. Keyed by the change.
 export const ON2_WAS = { sunny: 'the sun was shining', cloudy: 'gray clouds covered the sky', rainy: 'rain was falling', windy: 'the wind was blowing the leaves' };
 export const ON2_NOW = { sunny: 'the sun is shining', cloudy: 'gray clouds cover the sky', rainy: 'rain is falling', windy: 'the wind is blowing the leaves' };
 export const ON2_CHANGES = [
@@ -44584,7 +44593,8 @@ export const ON2_CHANGES = [
   { from: 'cloudy', to: 'sunny', then: 'the clouds went away, and the sun came out', ages: [3, 4] },
   { from: 'rainy', to: 'windy', then: 'the rain stopped, and the wind blew the clouds away', ages: [3, 4] },
   { from: 'windy', to: 'sunny', then: 'the wind stopped, and the sun came out', ages: [3, 4] },
-  { from: 'windy', to: 'rainy', then: 'the wind stopped, and dark clouds brought rain', ages: [4] },
+  { from: 'windy', to: 'rainy', then: 'the wind stopped, and rain began to fall', ages: [3, 4] },
+  { from: 'sunny', to: 'windy', then: 'the wind came and blew the leaves', ages: [3, 4] },
 ];
 export const on2ChangeStory = (r) => `Listen. This morning, ${ON2_WAS[r.from]}. Then ${r.then}.`;
 function on2Change(rng, age) { const r = pick(rng, ON2_CHANGES.filter((x) => x.ages.includes(age))); const now = rng() < 0.5;
@@ -44629,7 +44639,7 @@ function on2YesNoSky(rng) { const ask = pick(rng, ['day', 'night']); const yes =
 function on2YesNoThing(rng) { const item = pick(rng, ON2_ITEMS); const yes = rng() < 0.5; const day = yes ? on2ItemFor(item) : on2ItemNotFor(item); const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
   return { type: 'choice', story: null, prompt: `Is ${ON2_A[item]} just right for this weather?`, choices: yesNo(rng), answer, aboutWords: [`on2 yesno thing ${item}`],
     explain: yes ? `Yes. ${on2Cap(ON2_A[item])} ${ON2_DOES[item]}.` : `No. ${on2Cap(ON2_A[item])} ${ON2_DOES[item]}, and this day is ${day}.`, visual: { kind: 'weather', show: day }, explainVisual: null,
-    whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${ON2_A[item]} is not just right for this weather, but it ${ON2_DOES[item]}.` : `would mean ${ON2_A[item]} is just right for this weather, but this day is ${day}.` } }, alsoRight: [] }; }
+    whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${ON2_A[item]} is not just right for this weather, but it is.` : `would mean ${ON2_A[item]} is just right for this weather, but this day is ${day}.` } }, alsoRight: [] }; }
 function on2YesNo3(rng) { const k = rng(); return k < 1 / 3 ? on2YesNoWeather(rng) : k < 2 / 3 ? on2YesNoSky(rng) : on2YesNoThing(rng); }
 // A season's tile: winter drawn with or without snow, half the time each (many places have snow in winter, and some hardly ever do).
 const on2SeasonTile = (rng, s) => `weather:${s === 'winter' ? pick(rng, ['winter', 'winter-snow']) : s}`;
@@ -44667,7 +44677,7 @@ export const ON2_DAY4 = [
   { story: 'Listen. Night, then day, then night.', prompt: 'What comes next?', now: 'day' },
 ];
 const ON2_DAY4_SAY = { day: 'The day sky. After the night, the sun comes up, and the day comes again.', night: 'The night sky. After the day, the sun goes down, and the night comes.' };
-const ON2_DAY4_WHY = { day: { name: 'The day sky', why: 'comes after the night, when the sun comes up.' }, night: { name: 'The night sky', why: 'comes after the day, when the sun goes down.' } };
+const ON2_DAY4_WHY = { day: { name: 'The day sky', why: 'comes when the sun comes up.' }, night: { name: 'The night sky', why: 'comes when the sun goes down.' } };
 function on2Day4(rng) { const i = Math.floor(rng() * ON2_DAY4.length); const r = ON2_DAY4[i]; const k = on2Skies(rng, r); const other = r.now === 'day' ? 'night' : 'day';
   return { type: 'choice', story: r.story, prompt: r.prompt, choices: shuffle(rng, [k.day, k.night]), answer: k[r.now], aboutWords: [`on2 day4 ${i}`],
     explain: ON2_DAY4_SAY[r.now], visual: null, explainVisual: null, whyNot: { [k[other]]: ON2_DAY4_WHY[other] }, alsoRight: [] }; }

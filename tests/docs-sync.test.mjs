@@ -2941,5 +2941,20 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   ok(`no test or tool loads a package by a machine's own folder (${files.length} scripts read; a planted require caught, a comment and npm root's path passed)`,
     found.length === 0 && planted.length === 1, JSON.stringify(found.slice(0, 5)));
 })(); }
+// Part two's line Accuracy first, then new material, changed in pass ON under Mikey's standing word of pass NG on CLAUDE.md, when the
+// social studies plans moved to the TEKS Adopted 2026: its pass OM words stay in docs/CLAUDE-HISTORY.md under a digest, they are in no
+// CLAUDE file any more, and the new line names the 2026 sections. The sections themselves are held to the plans by the coverage test's
+// table of editions. Plants: a letter edited in the block, the old line put back, and the new line naming the 2022 sections.
+{ await (async () => { const { createHash } = await import('node:crypto'); const readAt = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+  const name = 'CLAUDE-PART-2.md line as pass OM left it, before pass ON changed it, word for word'; const chist = readAt('docs/CLAUDE-HISTORY.md'); const part2 = readAt('CLAUDE-PART-2.md'); const others = readAt('CLAUDE.md') + readAt('CLAUDE-PART-3.md');
+  const inside = (h) => { const a = h.indexOf(`<!-- ${name}: begin -->\n`); const b = h.indexOf(`\n<!-- ${name}: end -->`); return a < 0 || b < a ? '' : h.slice(a + `<!-- ${name}: begin -->\n`.length, b); };
+  const judge = (h, p2) => { const faults = []; const old = inside(h); if (createHash('sha256').update(old, 'utf8').digest('hex').slice(0, 8) !== 'e1a745f2') faults.push('digest');
+    if (`${p2}\n${others}`.split('\n').includes(old)) faults.push('the old line is still in a CLAUDE file');
+    const now = p2.split('\n').filter((l) => l.startsWith(old.slice(0, 60) || '?')); if (now.length !== 1 || !now[0].includes('cite the TEKS Adopted 2026') || /113\.11 to 113\.20/.test(now[0])) faults.push('the new line does not name the 2026 edition');
+    return faults; };
+  const live = judge(chist, part2); const old = inside(chist); const now = part2.split('\n').find((l) => l.startsWith(old.slice(0, 60)));
+  const plants = [judge(chist.replace(old, old.replace('comes', 'came')), part2), judge(chist, `${part2}${old}\n`), judge(chist, part2.replace(now, now.replace('Adopted 2026', 'Adopted 2022')))];
+  ok('docs/CLAUDE-HISTORY.md keeps part two\'s line Accuracy first, then new material as pass OM left it, and the line now names the social studies TEKS Adopted 2026 (pass ON; three plants caught)', live.length === 0 && plants.every((f) => f.length >= 1), live.join('; '));
+})(); }
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exitCode = failed ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (CLAUDE.md, 2026-09-23)

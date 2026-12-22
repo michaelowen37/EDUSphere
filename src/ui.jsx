@@ -17861,10 +17861,8 @@ function EduSphereScreens() {
             gone, so the only toggle on the page is core or elective. The list grows by itself, because it is read from the plan. */}
         {(() => {
           const subjectOrder = sortSubjects(plan.map((entry) => entry.subject));
-          // A plan is an elective when every module it names sits in an elective course.
-          const electiveEntry = (entry) => { const ids = [...new Set(entry.standards.flatMap((st) => st.moduleIds))]; return ids.length > 0 && ids.every((id) => { const m = getModule(id); const c = m && getCourse(m.courseId); return !!(c && c.elective); }); };
-          const anyElectives = plan.some(electiveEntry);
-          const shown = mapOrder === 'grade' && anyElectives ? plan.filter((entry) => (mapKind === 'electives' ? electiveEntry(entry) : !electiveEntry(entry))) : plan;
+          const anyElectives = plan.some(planIsElective);
+          const shown = mapOrder === 'grade' && anyElectives ? plan.filter((entry) => (mapKind === 'electives' ? planIsElective(entry) : !planIsElective(entry))) : plan;
           // Pre-K's plans (pass MS, Q76 (c)) are its frameworks' domains, kept in each framework's own order (order), the rest by subject.
           const sorted = [...shown].sort((a, b) => GRADES.indexOf(a.grade) - GRADES.indexOf(b.grade) || (a.order !== undefined && b.order !== undefined ? a.order - b.order : subjectOrder.indexOf(a.subject) - subjectOrder.indexOf(b.subject)));
           const groups = mapOrder === 'grade'
@@ -17917,7 +17915,7 @@ function EduSphereScreens() {
                         <div key={st.code} style={{ padding: '8px 0', borderTop: `1px solid ${C.line}` }}>
                           <p style={{ margin: 0, fontSize: 15 }}><strong>{st.code}</strong> {st.text}</p>
                           <p style={{ margin: '4px 0 0', fontSize: 14, color: st.moduleIds.length ? C.green : C.clayInk }}>
-                            {st.moduleIds.length ? `Covered by: ${st.moduleIds.map((id) => (getModule(id) ? titleCase(getModule(id).title) : id)).join(', ')}` : 'Not yet covered'}
+                            {st.moduleIds.length ? coveredByWords(entry, st.moduleIds) : 'Not yet covered'}
                           </p>
                         </div>
                       ))}
@@ -18323,6 +18321,8 @@ function EduSphereScreens() {
     };
     // The codes one mastered module satisfies, in the state's framework, for the line under its title.
     const codesForModule = (moduleId) => { const fw = frameworkForState(stateCode || 'CA'); return [...new Set(CURRICULUM.flatMap((entry) => entry.standards.filter((st) => st.framework === fw && st.moduleIds.includes(moduleId)).map((st) => st.code)))]; };
+    // The lessons whose codes a course's card prints: the mastered ones, which are every one of them once the course is complete.
+    const editionNoteFor = (c) => newerEditionNote(frameworkForState(stateCode || 'CA'), c.modules.filter((m) => m.mastered).map((m) => m.id));
     const section = (title, list) => (
       <div style={{ marginBottom: 18 }}>
         {title && <h2 style={{ fontSize: 18, margin: '0 0 10px', textAlign: 'center' }}>{title}</h2>}
@@ -18354,6 +18354,8 @@ function EduSphereScreens() {
                 ))}
               </tbody>
             </table>
+            {/* Where a code printed above is from an edition Texas classrooms have not started using, the card says so under its list. */}
+            {editionNoteFor(c) && <p data-edition-note="" style={{ margin: '10px 0 0', fontSize: 12, color: C.muted }}>{editionNoteFor(c)}</p>}
           </div>
         ))}
       </div>
@@ -19289,7 +19291,8 @@ function EduSphereScreens() {
     const fw = frameworkForState(stateCode || 'CA');
     const standardsFor = (moduleId) => CURRICULUM.flatMap((e) => e.standards).filter((st) => st.framework === fw && (st.moduleIds || []).includes(moduleId));
     const standardRows = chapters.map(({ m, st }, i) => ({ i, m, list: standardsFor(m.id) })).filter((r) => r.list.length);
-    const standardSheets = standardsSheets(standardRows);   // as many sheets as the list needs (pass MA)
+    const editionNote = newerEditionNote(fw, standardRows.map((r) => r.m.id));   // said once, on the first of these sheets
+    const standardSheets = standardsSheets(standardRows, editionNote);   // as many sheets as the list needs (pass MA)
     const leftOut = standardRows.length < chapters.length;
     const pageTotal = 1 + groups.length + csParts.length + msParts.length + standardSheets.length;
     // Every painting loads before the printer sees the page (2026-09-24): pictures load lazily on screen, and a lazy one
@@ -19344,7 +19347,7 @@ function EduSphereScreens() {
             <div key={`std-${k}`} className="edu-book-group edu-book-standards">
               <div style={{ ...card, marginTop: 18 }}>
                 <p style={{ margin: '0 0 4px', fontSize: 18, fontWeight: 700, textAlign: 'center' }}>{k === 0 ? 'What these stories teach' : 'What these stories teach, continued'}</p>
-                {k === 0 && <p style={{ margin: '0 0 12px', fontSize: 13, color: C.muted, textAlign: 'center' }}>{fw} standards served by each story{leftOut ? '. A story with none is left out.' : ''}</p>}
+                {k === 0 && <p style={{ margin: '0 0 12px', fontSize: 13, color: C.muted, textAlign: 'center' }}>{fw} standards served by each story{leftOut || editionNote ? '.' : ''}{leftOut ? ' A story with none is left out.' : ''}{editionNote && <><br /><span data-edition-note="">{editionNote}</span></>}</p>}
                 {sheet.rows.map((r) => (
                   <div key={r.m.id} style={{ marginBottom: 10 }}>
                     <p style={{ margin: 0, fontSize: 14, fontWeight: 600, textAlign: 'center' }}>Story {r.i + 1}. {titleCase(r.m.title)}</p>
@@ -20026,6 +20029,8 @@ function EduSphereScreens() {
                       </div>
                     );
                   })}
+                  {/* As the transcript says it: codes above from an edition Texas classrooms have not started using are named so, once a course. */}
+                  {(() => { const note = newerEditionNote(frameworkForState(stateCode || 'CA'), rows.filter((m) => m.mastered).map((m) => m.id)); return note ? <p data-edition-note="" style={{ margin: '12px 0 0', fontSize: 12, color: C.muted }}>{note}</p> : null; })()}
               </div>
             </div>
           );

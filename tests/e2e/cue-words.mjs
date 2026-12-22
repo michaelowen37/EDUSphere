@@ -113,14 +113,16 @@ const VOICED_ROOM = ['hear-it-in-a-word', 'look-and-write'];
 const FLOORS = {
   // Since pass OM (its full records read, from fix engineer FX2's two whole runs alone, on commits 9f6992c and 2c1b877, December 21,
   // 2026, the lower where they differ) every floor below is the count read, where passes NR to OC's had stood (passes OC to OM's lessons).
-  lines: { preK: 2290, rest: 1160 },
+  // Since pass ON (engineer M1, whole runs alone on the merged tree of the pass's four science lessons, December 22, 2026, the lower where
+  // they differ) every floor below is the count read there: pass OM's counts rose, but the cue before a pick at dark 320 by 568 (below).
+  lines: { preK: 2379, rest: 1160 },
   // Pre-K at 375 by 667 none, a ceiling as well as a floor (round one's code read: a verdict that read no line could not fail).
   // Since round two's code read (pass NF) the states the reach reads in each theme are the counts the code has (they were held only above
   // 1,000; 2,895 in the light theme on round two's copy, 2,896 since round two's fixes), and the held stories read for the put-back are the
   // five lesson stories held at light 320 by 568.
-  reach: { light: 5332, dark: 5493 }, putBacks: 6,
-  cueLines: { preK: { 'light 320 by 568': 203, 'light 375 by 667': 0, 'dark 320 by 568': 227, 'dark 375 by 667': 0 }, rest: { 'light 320 by 568': 92, 'light 375 by 667': 0, 'dark 320 by 568': 106, 'dark 375 by 667': 0 } },
-  screens: { 'light 320 by 568': 1258, 'light 375 by 667': 1257, 'dark 320 by 568': 1259, 'dark 375 by 667': 1260 },
+  reach: { light: 5444, dark: 5607 }, putBacks: 6,
+  cueLines: { preK: { 'light 320 by 568': 207, 'light 375 by 667': 0, 'dark 320 by 568': 233, 'dark 375 by 667': 0 }, rest: { 'light 320 by 568': 92, 'light 375 by 667': 0, 'dark 320 by 568': 106, 'dark 375 by 667': 0 } },
+  screens: { 'light 320 by 568': 1287, 'light 375 by 667': 1286, 'dark 320 by 568': 1290, 'dark 375 by 667': 1291 },
   // The cue after a first wrong tap at 320 by 568 in the light theme was on 477 questions in one whole run of pass NF's copy and 479 in
   // three, so its floor is the lower.
   // Since pass OA two are pass NZ's counts, read in check.sh's whole run on pass NZ's delivered tree and again alone: its reworded pre-K
@@ -129,16 +131,17 @@ const FLOORS = {
   // named in DECISIONS' Loosened bullet for pass OA.
   // Since pass OM the wrong tap's floor at light 375 by 667 is 241, read on pass OM's final tree (242 on fix engineer FX2's copy, before
   // the cold sample read's fix dealt other Taking away questions at these seeds); still a raise from pass OL's 139.
-  cueScreens: { wrong: { 'light 320 by 568': 952, 'light 375 by 667': 241, 'dark 320 by 568': 973, 'dark 375 by 667': 295 }, right: { 'light 320 by 568': 1128, 'light 375 by 667': 564, 'dark 320 by 568': 1134, 'dark 375 by 667': 597 } },
+  cueScreens: { wrong: { 'light 320 by 568': 978, 'light 375 by 667': 250, 'dark 320 by 568': 995, 'dark 375 by 667': 299 }, right: { 'light 320 by 568': 1162, 'light 375 by 667': 583, 'dark 320 by 568': 1156, 'dark 375 by 667': 600 } },
   // Since pass NF: the cue before a pick, the strips that keep room for the cue, the story pages read and those where the cue shows.
   // Since pass OB the cue before a pick at light 320 by 568 reads 7 (pass NR's tree read 9), with no word under the cue on any: the pass's
   // 45 new banks move the older banks' seeds this check samples, and its fix round made its own tiles one or two lines high, so fewer
   // questions open taller than the screen; the floor follows the code down, with this reason, named in DECISIONS' Loosened bullet for
   // pass OB (read in the lead's run of every content-counting browser test alone, on a copy frozen at 12:02 PM on December 1).
-  // Since pass ON (engineer E2's copy, its whole run on 5889386) the cue before a pick at dark 320 by 568 reads 40 (pass OM's final tree
-  // read 45), with no word under the cue on any: the ten banks of What is the weather? and Day, night and the seasons move the older
-  // banks' places in the list, which choose the seeds each size reads (sampled). The floor follows the code down, with this reason.
-  pick: { 'light 320 by 568': 27, 'light 375 by 667': 0, 'dark 320 by 568': 40, 'dark 375 by 667': 0 },
+  // Since pass ON the cue before a pick at dark 320 by 568 reads 44 on the merged tree (pass OM's final tree read 45), with no word under
+  // the cue on any: the twenty banks of the pass's four science lessons move the older banks' places in the list, which choose the seeds
+  // each size reads (sampled; engineers E1's and E2's own copies, ten banks each, both read 40). The floor follows the code down, with
+  // this reason, named in DECISIONS' Loosened bullet for pass ON; the light theme's rose to 29.
+  pick: { 'light 320 by 568': 29, 'light 375 by 667': 0, 'dark 320 by 568': 44, 'dark 375 by 667': 0 },
   strips: { 'light 320 by 568': 9, 'light 375 by 667': 0, 'dark 320 by 568': 11, 'dark 375 by 667': 0 },
   // 275 on the merged copy, pass NF's two new lessons' stories with them (273 on the engineer's copy).
   // Since pass OB the pre-K lines and the story pages are pass OB's counts (its nine lessons and stories): 1692 and 315.
@@ -175,9 +178,9 @@ const zeroOr = (n, f) => (f === 0 ? n === 0 : n >= f);
 // Since pass OM (its full records read) they are the counts of fix engineer FX2's two whole runs on 9f6992c and 2c1b877, the same in both:
 // 138 pre-K lines in each theme, 1,265 questions after a first wrong tap and 897 after the right one in the four, and 240 and 144 story
 // pages in each theme; the other courses' lines (64 and 81) and the say-along words (8 and 10) unchanged.
-// Since pass ON (engineer E2's copy, the same run) 1,239 after a first wrong tap and 894 after the right one, for the same reason as the
-// cue before a pick above: the ten new banks move the seeds the older banks are read at.
-const PLANT_FLOORS = { lines: { 'light 320 by 568': 138, 'dark 320 by 568': 138 }, restLines: { 'light 320 by 568': 64, 'dark 320 by 568': 81 }, wrong: 1239, right: 894, words: { 'light 320 by 568': 8, 'dark 320 by 568': 10 }, stories: { 'light 320 by 568': 240, 'light 375 by 667': 144, 'dark 320 by 568': 240, 'dark 375 by 667': 144 } };
+// Since pass ON's merged tree (engineer M1, the runs named above) 140 pre-K lines in the light theme and 141 in the dark, 1,295 questions
+// after a first wrong tap and 906 after the right one; the rest unchanged.
+const PLANT_FLOORS = { lines: { 'light 320 by 568': 140, 'dark 320 by 568': 141 }, restLines: { 'light 320 by 568': 64, 'dark 320 by 568': 81 }, wrong: 1295, right: 906, words: { 'light 320 by 568': 8, 'dark 320 by 568': 10 }, stories: { 'light 320 by 568': 240, 'light 375 by 667': 144, 'dark 320 by 568': 240, 'dark 375 by 667': 144 } };
 // CUE_WORDS_ONLY=<lesson ids, comma-separated> reads only those lessons and their banks, for a focused look; it pins no floor.
 const ONLY = (process.env.CUE_WORDS_ONLY || '').split(',').map((x) => x.trim()).filter(Boolean);
 const early = L.COURSES.filter((c) => (c.grade === 'PK3' || c.grade === 'PK4') && c.readAloud);

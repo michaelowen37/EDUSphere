@@ -9813,7 +9813,7 @@ STORIES['day-night-seasons'] = {
   audio: [
     '[warmly] The big tree in the park was Mirabel\'s favorite. [calmly] One cool fall day, its leaves had turned orange and red, and they were falling.',
     '[in a soft, wondering voice, calling out] Come back, leaves! said Mirabel. [calmly] She held one up to a low branch, but it fluttered down again. [in a soft, wondering voice, worried] Is my tree broken, Grandpa? she asked.',
-    '[in a slow, gentle voice, kindly] It is fall, said Grandpa. Here, winter comes next, and the tree will be bare. [softly] Mirabel held her red leaf tight all the way home.',
+    '[in a slow, gentle voice, kindly] It is fall, said Grandpa. Here, winter comes next, and the tree will be bare. [calmly] Mirabel held her red leaf tight all the way home.',
     '[slowly] The sun went down, and the night came. [warmly] In the morning the sun came up again, the way it did every day, and they walked back to the park.',
     '[pause] [calmly] Mirabel stopped under the tree. [in a soft, wondering voice, thoughtful] Day and night take turns, she said, and the day comes back again and again. [in a soft, wondering voice, hopeful] Grandpa, do the leaves come back too?',
     '[in a slow, gentle voice, warmly] They do, said Grandpa. Here, the seasons take turns too. Spring, summer, fall and winter come, and then spring comes again.',

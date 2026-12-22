@@ -308,7 +308,7 @@ K.12E	use an appropriate mode of delivery, whether written, oral, or multimodal,
 2.11B.i	organizing with structure; and
 2.11B.ii	developing an idea with specific and relevant details;
 2.11C	revise drafts by adding, deleting, or rearranging words, phrases, or sentences;
-2.11D	edit drafts using standard English conventions, including: (i) complete sentences with subject-verb agreement; (ii) past, present, and future verb tense; (iii) singular, plural, common, and proper nouns; (iv) adjectives, including articles; (v) adverbs that convey time and adverbs that convey place; (vi) prepositions and prepositional phrases; (vii) pronouns, including subjective, objective, and possessive cases; (viii) coordinating conjunctions to form compound subjects and predicates; (ix) capitalization of months, days of the week, and the salutation and conclusion of a letter; (x) end punctuation, apostrophes in contractions, and commas with items in a series and in dates;and (xi) correct spelling of words with grade-appropriate orthographic patterns and rules and high-frequency words; and
+2.11D	edit drafts using standard English conventions, including: (i) complete sentences with subject-verb agreement; (ii) past, present, and future verb tense; (iii) singular, plural, common, and proper nouns; (iv) adjectives, including articles; (v) adverbs that convey time and adverbs that convey place; (vi) prepositions and prepositional phrases; (vii) pronouns, including subjective, objective, and possessive cases; (viii) coordinating conjunctions to form compound subjects and predicates; (ix) capitalization of months, days of the week, and the salutation and conclusion of a letter; (x) end punctuation, apostrophes in contractions, and commas with items in a series and in dates; and (xi) correct spelling of words with grade-appropriate orthographic patterns and rules and high-frequency words; and
 2.11D.i	complete sentences with subject-verb agreement;
 2.11D.ii	past, present, and future verb tense;
 2.11D.iii	singular, plural, common, and proper nouns;
@@ -318,7 +318,7 @@ K.12E	use an appropriate mode of delivery, whether written, oral, or multimodal,
 2.11D.vii	pronouns, including subjective, objective, and possessive cases;
 2.11D.viii	coordinating conjunctions to form compound subjects and predicates;
 2.11D.ix	capitalization of months, days of the week, and the salutation and conclusion of a letter;
-2.11D.x	end punctuation, apostrophes in contractions, and commas with items in a series and in dates;and
+2.11D.x	end punctuation, apostrophes in contractions, and commas with items in a series and in dates; and
 2.11D.xi	correct spelling of words with grade-appropriate orthographic patterns and rules and high-frequency words; and
 2.11E	publish and share writing.
 ## 2.12 Composition: listening, speaking, reading, writing, and thinking using multiple texts--genres. The student uses genre characteristics and craft to compose multiple texts that are meaningful. The student is expected to:
@@ -433,7 +433,7 @@ K.12E	use an appropriate mode of delivery, whether written, oral, or multimodal,
 3.11E	publish written work for appropriate audiences.
 ## 3.12 Composition: listening, speaking, reading, writing, and thinking using multiple texts--genres. The student uses genre characteristics and craft to compose multiple texts that are meaningful. The student is expected to:
 3.12A	compose literary texts, including personal narratives and poetry, using genre characteristics and craft;
-3.12B	compose informational texts, including brief compositions that convey information about a topic, using a clear central idea andgenre characteristics and craft;
+3.12B	compose informational texts, including brief compositions that convey information about a topic, using a clear central idea and genre characteristics and craft;
 3.12C	compose argumentative texts, including opinion essays, using genre characteristics and craft; and
 3.12D	compose correspondence such as thank you notes or letters.
 ## 3.13 Inquiry and research: listening, speaking, reading, writing, and thinking using multiple texts. The student engages in both short-term and sustained recursive inquiry processes for a variety of purposes. The student is expected to:
@@ -488,7 +488,7 @@ K.12E	use an appropriate mode of delivery, whether written, oral, or multimodal,
 4.6I	monitor comprehension and make adjustments such as re-reading, using background knowledge, asking questions, and annotating when understanding breaks down.
 ## 4.7 Response skills: listening, speaking, reading, writing, and thinking using multiple texts. The student responds to an increasingly challenging variety of sources that are read, heard, or viewed. The student is expected to:
 4.7A	describe personal connections to a variety of sources, including self-selected texts;
-4.7B	write responses that demonstrate understanding of texts, including comparing and contrastingideas across a variety of sources;
+4.7B	write responses that demonstrate understanding of texts, including comparing and contrasting ideas across a variety of sources;
 4.7C	use text evidence to support an appropriate response;
 4.7D	retell, paraphrase, or summarize texts in ways that maintain meaning and logical order;
 4.7E	interact with sources in meaningful ways such as notetaking, annotating, freewriting, or illustrating;
@@ -595,14 +595,14 @@ K.12E	use an appropriate mode of delivery, whether written, oral, or multimodal,
 5.6I	monitor comprehension and make adjustments such as re-reading, using background knowledge, asking questions, and annotating when understanding breaks down.
 ## 5.7 Response skills: listening, speaking, reading, writing, and thinking using multiple texts. The student responds to an increasingly challenging variety of sources that are read, heard, or viewed. The student is expected to:
 5.7A	describe personal connections to a variety of sources, including self-selected texts;
-5.7B	write responses that demonstrate understanding of texts, including comparing and contrastingideas across a variety of sources;
+5.7B	write responses that demonstrate understanding of texts, including comparing and contrasting ideas across a variety of sources;
 5.7C	use text evidence to support an appropriate response;
 5.7D	retell, paraphrase, or summarize texts in ways that maintain meaning and logical order;
 5.7E	interact with sources in meaningful ways such as notetaking, annotating, freewriting, or illustrating;
 5.7F	respond using newly acquired vocabulary as appropriate; and
 5.7G	discuss specific ideas in the text that are important to the meaning.
 ## 5.8 Multiple genres: listening, speaking, reading, writing, and thinking using multiple texts--literary elements. The student recognizes and analyzes literary elements within and across increasingly complex traditional, contemporary, classical, and diverse literary texts. The student is expected to:
-5.8A	infer multiple themes within a text using textevidence;
+5.8A	infer multiple themes within a text using text evidence;
 5.8B	analyze the relationships of and conflicts among the characters;
 5.8C	analyze plot elements, including rising action, climax, falling action, and resolution; and
 5.8D	analyze the influence of the setting, including historical and cultural settings, on the plot.
@@ -711,7 +711,7 @@ K.12E	use an appropriate mode of delivery, whether written, oral, or multimodal,
 6.8E.i	identifying the claim;
 6.8E.ii	explaining how the author uses various types of evidence to support the argument; and
 6.8E.iii	identifying the intended audience or reader; and
-6.8F	analyze characteristics of multimodal and digital texts.
+6.8F	analyze characteristics of multimodal and digital texts.; and
 ## 6.9 Author's purpose and craft: listening, speaking, reading, writing, and thinking using multiple texts. The student uses critical inquiry to analyze the authors' choices and how they influence and communicate meaning within a variety of texts. The student analyzes and applies author's craft purposefully in order to develop his or her own products and performances. The student is expected to:
 6.9A	explain the author's purpose and message within a text;
 6.9B	analyze how the use of text structure contributes to the author's purpose;
@@ -806,7 +806,7 @@ K.12E	use an appropriate mode of delivery, whether written, oral, or multimodal,
 7.8E.i	identifying the claim;
 7.8E.ii	explaining how the author uses various types of evidence and consideration of alternatives to support the argument; and
 7.8E.iii	identifying the intended audience or reader; and
-7.8F	analyze characteristics of multimodal and digital texts.
+7.8F	analyze characteristics of multimodal and digital texts.; and
 ## 7.9 Author's purpose and craft: listening, speaking, reading, writing, and thinking using multiple texts. The student uses critical inquiry to analyze the authors' choices and how they influence and communicate meaning within a variety of texts. The student analyzes and applies author's craft purposefully in order to develop his or her own products and performances. The student is expected to:
 7.9A	explain the author's purpose and message within a text;
 7.9B	analyze how the use of text structure contributes to the author's purpose;

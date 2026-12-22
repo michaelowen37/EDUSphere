@@ -177,34 +177,34 @@ export function reviewCardNames(ids, enabledIds = []) {
 // a word target that grows with the grade, and a checklist a student can point to on the page.
 const WRITING_LADDER = {
   2: [
-    { id: 'complete-sentences', another: 'A sentence needs a who and a did. The dog barked. Take away the who or the did and it is only a piece.', title: 'Complete sentences', tagline: 'A who and a what', teks: '2.11D', ccss: 'L.2.1f', words: 15,
+    { id: 'complete-sentences', another: 'A sentence needs a who and a did. The dog barked. Take away the who or the did and it is only a piece.', title: 'Complete sentences', tagline: 'A who and a what', teks: '2.11D in part (edit drafts using standard English conventions, including: (i) complete sentences with subject-verb agreement; (ii) past, present, and future verb tense; (iii) singular, plural, common, and proper nouns; (iv) adjectives, including articles; (v) adverbs that convey time and adverbs that convey place; (vi) prepositions and prepositional phrases; (vii) pronouns, including subjective, objective, and possessive cases; (viii) coordinating conjunctions to form compound subjects and predicates; (ix) capitalization of months, days of the week, and the salutation and conclusion of a letter; (x) end punctuation, apostrophes in contractions, and commas with items in a series and in dates; and (xi) correct spelling of words with grade-appropriate orthographic patterns and rules and high-frequency words; this lesson teaches part (i)\'s complete sentences, each with a who and a what, and part (x)\'s end punctuation, the period, and leaves out subject-verb agreement, the rest of part (x) and the other parts)', ccss: 'L.2.1f', words: 15,
       lines: ["A sentence has a **who** and a **what**.\n[[The dog ran.]]\nThe dog is the **who**. Ran is the **what**.", "Sentences also start with a **capital letter** and end with a **period**.", "Let's try to fix an example that is not a sentence.\n[[ran to the park]]\nWho was it that ran?\nLet's add a who:\n[[My sister ran to the park.]]\nNow that there is a who and a what, a capital letter at the beginning and a period at the end, it is a **complete sentence**."],
       key: 'Complete sentences require a who and a what.',
       prompts: ['Write three sentences about what you did this morning.', 'Write three sentences about your favorite animal.', 'Write three sentences about a game you like.', 'Write three sentences about someone in your family.', 'Write three sentences about what you would do with a free afternoon.'],
       checks: ['Each sentence has a who and a what.', 'Each one starts with a capital letter.', 'Each one ends with a period.'] },
-    { id: 'describing-sentences', another: 'The dog ran is a report. The muddy dog ran fast is a picture. Add words that say what it was like and how it happened.', title: 'Sentences that describe', tagline: 'Add a word that paints', teks: '2.11D', ccss: 'W.2.3', words: 25,
+    { id: 'describing-sentences', another: 'The dog ran is a report. The muddy dog ran fast is a picture. Add words that say what it was like and how it happened.', title: 'Sentences that describe', tagline: 'Add a word that paints', teks: '2.11D in part (edit drafts using standard English conventions, including: (i) complete sentences with subject-verb agreement; (ii) past, present, and future verb tense; (iii) singular, plural, common, and proper nouns; (iv) adjectives, including articles; (v) adverbs that convey time and adverbs that convey place; (vi) prepositions and prepositional phrases; (vii) pronouns, including subjective, objective, and possessive cases; (viii) coordinating conjunctions to form compound subjects and predicates; (ix) capitalization of months, days of the week, and the salutation and conclusion of a letter; (x) end punctuation, apostrophes in contractions, and commas with items in a series and in dates; and (xi) correct spelling of words with grade-appropriate orthographic patterns and rules and high-frequency words; this lesson teaches part (iv)\'s adjectives, words that tell what a thing was like, and leaves out articles and the other parts)', ccss: 'W.2.3', words: 25,
       lines: ["A describing word paints a picture in the reader's mind.\n[[The dog ran.]]\n[[The muddy dog ran fast.]]\n**Muddy** tells what the dog was like. **Fast** tells how it ran.", "Ask two questions of any sentence.\n[[What was it like?]]\n[[How did it happen?]]\nEach answer is a describing word you can add.", "Let's try one.\n[[The cat sat.]]\nWhat was the cat like? Fluffy.\nHow did it sit? Quietly.\n[[The fluffy cat sat quietly.]]\nSame cat, same sitting, and now the reader can see it."],
       key: 'Add words that say what it was like and how it happened.',
       prompts: ['Write four sentences about the weather today, with a describing word in each.', 'Write four sentences about your lunch, with a describing word in each.', 'Write four sentences about a pet or a toy, with a describing word in each.', 'Write four sentences about your bedroom, with a describing word in each.', 'Write four sentences about a pet or an animal you have watched, with a describing word in each.'],
       checks: ['Each sentence has a describing word.', 'Each one is a complete sentence.', 'I wrote four sentences.'] },
-    { id: 'tell-a-story-2', another: 'First, next, last. Tell it the way it happened, in order, so the reader arrives where you did.', title: 'Tell what happened', tagline: 'First, next, last', teks: '2.12A', ccss: 'W.2.3', words: 40,
+    { id: 'tell-a-story-2', another: 'First, next, last. Tell it the way it happened, in order, so the reader arrives where you did.', title: 'Tell what happened', tagline: 'First, next, last', teks: '2.12A in part (compose literary texts, including personal narratives and poetry; this lesson teaches composing a personal narrative, what happened in order, and leaves out poetry)', ccss: 'W.2.3', words: 40,
       lines: ["A story tells what happened **in order**.\n[[First, I woke up.]]\n[[Next, I ate breakfast.]]\n[[Last, I walked to school.]]", "The words **first**, **next** and **last** keep it in order. They tell the reader where they are in the story.", "Write what happened first.\nThen write what happened next.\nThen write how it ended.\nThree parts, in order, and a reader can follow you the whole way."],
       key: 'First, next, last.\nTell what happened in order.',
       prompts: ['Tell what happened yesterday after school, in order.', 'Tell what happened the last time you played outside, in order.', 'Tell what happened on a trip you took, in order.', 'Tell what happened the last time you helped cook or make something, in order.', 'Tell what happened on your last birthday, in order.'],
       checks: ['I used first, next and last.', 'The story is in order.', 'Every sentence is complete.'] },
   ],
   3: [
-    { id: 'paragraph-shape', another: 'One idea per paragraph. The first sentence names it. The rest add details. A new idea means a new paragraph.', title: 'The shape of a paragraph', tagline: 'One idea, several sentences', teks: '3.11B', ccss: 'W.3.2a', words: 50,
+    { id: 'paragraph-shape', another: 'One idea per paragraph. The first sentence names it. The rest add details. A new idea means a new paragraph.', title: 'The shape of a paragraph', tagline: 'One idea, several sentences', teks: '3.11B in part (develop drafts into a focused, structured, and coherent piece of writing by: (i) organizing with purposeful structure, including an introduction and a conclusion; and (ii) developing an engaging idea with relevant details; this lesson teaches organizing a paragraph around one idea, a first sentence that says it and details about it, and leaves out a conclusion)', ccss: 'W.3.2a', words: 50,
       lines: ["A paragraph is a group of sentences about **one idea**.\n[[The first sentence says the idea.]]\n[[The other sentences give details about it.]]", "Let's look at one.\n[[Fall is my favorite season.]]\nThat is the idea.\nThe leaves turn red and gold. (**detail**)\nThe air is cool. (**detail**)\nWe carve pumpkins. (**detail**)\nThree details, one idea, one paragraph.", "Here is the test for every sentence you add: is it about the same idea?\nIf a sentence is about winter, it does not belong in a paragraph about fall. Start a new paragraph for a new idea."],
       key: 'One idea in the first sentence.\nDetails in the sentences after it.',
       prompts: ['Write a paragraph about your favorite season with three details.', 'Write a paragraph about a place you know well with three details.', 'Write a paragraph about something you are good at with three details.', 'Write a paragraph about a person you admire with three details.', 'Write a paragraph about the best meal you have eaten with three details.'],
       checks: ['My first sentence says the idea.', 'I gave three details.', 'Every sentence is about the same idea.'] },
-    { id: 'explain-how', another: 'Explain like a recipe. What you need, then the steps in the order you do them. If a reader could follow it and end up with the thing, you explained it.', title: 'Explain how to do something', tagline: 'Steps a reader can follow', teks: '3.12B', ccss: 'W.3.2', words: 60,
+    { id: 'explain-how', another: 'Explain like a recipe. What you need, then the steps in the order you do them. If a reader could follow it and end up with the thing, you explained it.', title: 'Explain how to do something', tagline: 'Steps a reader can follow', teks: '3.12B in part (compose informational texts, including brief compositions that convey information about a topic, using a clear central idea and genre characteristics and craft; this lesson teaches composing a brief informational text that explains how to do something, what is needed and then the steps in order, and leaves out a clear central idea)', ccss: 'W.3.2', words: 60,
       lines: ["To explain how to do something, give the **steps in order**, and say what is needed **first**.\n[[What you need.]]\n[[Step one.]]\n[[Step two.]]\n[[Step three.]]", "Let's look at one.\nTo make a paper airplane you need one sheet of paper. (**what you need**)\nFirst, fold it in half the long way. (**step one**)\nNext, fold the top corners to the middle. (**step two**)\nThen fold the wings down. (**step three**)", "The test is simple: could someone who has never done it follow your steps and end up with the thing?\nIf a step is missing, they get stuck. If the steps are out of order, they get a mess. Read your steps back and picture a stranger doing them."],
       key: 'Say what is needed, then give the steps in order.',
       prompts: ['Explain how to make your favorite snack, step by step.', 'Explain how to play a game you know, step by step.', 'Explain how to get ready for school, step by step.', 'Explain how to get from your classroom to the office, step by step.', 'Explain how to take care of a plant or a pet, step by step.'],
       checks: ['I said what is needed.', 'The steps are in order.', 'Someone could follow my steps.'] },
-    { id: 'give-a-reason', another: 'I think, because. Then a second because. Then say what you think once more. Two reasons make an opinion sturdier than one.', title: 'Give a reason', tagline: 'What you think, and because', teks: '3.12C', ccss: 'W.3.1', words: 60,
+    { id: 'give-a-reason', another: 'I think, because. Then a second because. Then say what you think once more. Two reasons make an opinion sturdier than one.', title: 'Give a reason', tagline: 'What you think, and because', teks: '3.12C in part (compose argumentative texts, including opinion essays, using genre characteristics and craft; this lesson teaches composing a short opinion piece, an opinion, two reasons with because and a closing that says it again, and leaves out the opinion essay of several paragraphs)', ccss: 'W.3.1', words: 60,
       lines: ["When you say what you think, say **why**.\n[[I think dogs are the best pets.]]\n[[I think dogs are the best pets **because** they are loyal.]]\nThe word **because** turns an opinion into a reason.", "One opinion, two reasons, and a last sentence that says the opinion again.\n[[Opinion: I think dogs are the best pets.]]\n[[Reason one: because they are loyal.]]\n[[Reason two: because they love to play.]]\n[[Closing: That is why a dog is the pet I would choose.]]", "Say the opinion at the start. Give two reasons with because. Say the opinion again at the end, in new words. That is the whole shape, and it works for any opinion you will ever have."],
       key: 'Say what you think, then say because.\nTwo reasons, then say it again at the end.',
       prompts: ['What is the best thing to do on a rainy day? Say why, with two reasons.', 'Should your class have a pet? Say why, with two reasons.', 'What is the best month of the year? Say why, with two reasons.', 'What is the best animal to have as a class helper? Say why, with two reasons.', 'Should recess be longer? Say why, with two reasons.'],
@@ -221,7 +221,7 @@ const WRITING_LADDER = {
       key: 'Introduction with the opinion, one paragraph per reason, a conclusion.\nLinking words carry the reader along.',
       prompts: ['Should students have homework on weekends? Write an opinion essay with three reasons.', 'Should your school have a longer lunch? Write an opinion essay with three reasons.', 'Is it better to grow up in a city or the country? Write an opinion essay with three reasons.', 'Should every student learn an instrument? Write an opinion essay with three reasons.', 'Should your town build more bike lanes? Write an opinion essay with three reasons.'],
       checks: ['My introduction states the opinion.', 'Each reason has its own paragraph.', 'I used linking words.', 'My conclusion restates the opinion.'] },
-    { id: 'personal-narrative-5', another: 'Set the scene fast. Build toward the moment that mattered. Slow down there and show it. End by saying what changed in you.', title: 'A personal narrative', tagline: 'A true story, told well', teks: '5.12A', ccss: 'W.5.3', words: 180,
+    { id: 'personal-narrative-5', another: 'Set the scene fast. Build toward the moment that mattered. Slow down there and show it. End by saying what changed in you.', title: 'A personal narrative', tagline: 'A true story, told well', teks: '5.12A in part (compose literary texts such as personal narratives, fiction, and poetry using genre characteristics and craft; this lesson teaches composing a personal narrative with a beginning, a middle and an end and one moment told slowly, and leaves out fiction and poetry)', ccss: 'W.5.3', words: 180,
       lines: ["A personal narrative is a **true story about you**, with a beginning, a middle and an end, and **one moment that mattered**.\n[[Set the scene.]]\n[[Build to the moment.]]\n[[Say what changed.]]", "Let's look at the shape.\nSet the scene: where you were, who was there, what was normal. (**beginning**)\nBuild to the moment: what happened, step by step, getting closer. (**middle**)\nThe moment itself: told slowly, with what you saw, heard and felt.\nSay what changed: what you knew after that you did not know before. (**end**)", "Slow down at the moment that mattered. Give it details a reader can see and hear.\nRush the parts that do not matter. Nobody needs the whole car ride.\nThat is the whole craft of telling a story: slow where it counts, fast where it does not."],
       key: 'Set the scene, build to the moment, say what changed.\nSlow down at the moment that mattered.',
       prompts: ['Write about a time you were braver than you expected.', 'Write about a time something went wrong and what you learned.', 'Write about a day you will not forget.', 'Write about a time you helped someone and what it was like.', 'Write about the first day of something new, and what you noticed.'],
@@ -4705,7 +4705,7 @@ function LETTER_MODULES() { return [
         { say: 'A word is letters in a row. Jam has three letters, and it starts with J.', show: { kind: 'letters', text: 'JAM' } },
       ],
     },
-    sources: ['Aligned with Common Core RF.K.1.d (recognize and name all upper- and lowercase letters of the alphabet) and Texas TEKS K.2.D.v (identifying all uppercase and lowercase letters).'],
+    sources: ['Aligned with Common Core RF.K.1.d (recognize and name all upper- and lowercase letters of the alphabet) and Texas TEKS K.2D.v (identifying all uppercase and lowercase letters).'],
     generators: ['r-tap-letter', 'r-after', 'r-before', 'r-first-letter', 'r-count-letters'],
   },
   {
@@ -4724,7 +4724,7 @@ function LETTER_MODULES() { return [
         { say: 'Big letters start names, like the M in Mia. Small letters are most of the letters we read.', show: { kind: 'letters', text: 'Mia' } },
       ],
     },
-    sources: ['Aligned with Common Core RF.K.1.d (recognize and name all upper- and lowercase letters of the alphabet) and Texas TEKS K.2.D.v (identifying all uppercase and lowercase letters).'],
+    sources: ['Aligned with Common Core RF.K.1.d (recognize and name all upper- and lowercase letters of the alphabet) and Texas TEKS K.2D.v (identifying all uppercase and lowercase letters).'],
     generators: ['r-match-small', 'r-match-big', 'r-tap-letter', 'r-first-letter', 'r-count-letters'],
   },
   {
@@ -4745,7 +4745,7 @@ function LETTER_MODULES() { return [
         { say: 'Say a word slowly, like moon. The first sound you hear usually tells you the first letter.', show: { kind: 'letters', text: 'moon', highlight: 'm' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2B.i (identify and match the common sounds that letters represent) and Common Core RF.K.3.A.'],
+    sources: ['Aligned with Texas TEKS K.2B.i (identifying and matching the common sounds that letters represent) and Common Core RF.K.3.A.'],
     generators: ['rs-word-starts', 'rs-letter-for-sound', 'rs-pick-word', 'rs-same-start', 'rs-odd-start'],
   },
   {
@@ -4768,7 +4768,7 @@ function LETTER_MODULES() { return [
         { say: 'When you hear a letter, think of its sound. Then find the picture whose name starts with that sound.', show: null },
       ],
     },
-    sources: ['Aligned with TEKS K.2.B.i (identifying and matching the common sounds that letters represent) and K.2.A.ii (recognizing spoken alliteration or groups of words that begin with the same spoken onset or initial sound) and CCSS RF.K.3.a.'],
+    sources: ['Aligned with TEKS K.2B.i (identifying and matching the common sounds that letters represent) and K.2A.ii (recognizing spoken alliteration or groups of words that begin with the same spoken onset or initial sound) and CCSS RF.K.3.a.'],
     generators: ['sk-first-sound', 'sk-first-sound', 'sk-first-sound', 'sk-first-sound', 'sk-first-sound'],
   },
   {
@@ -4790,7 +4790,7 @@ function LETTER_MODULES() { return [
         { say: 'The first sound starts a word, and the last sound ends it. Say a word slowly, like cat, to hear both.', show: { kind: 'letters', text: 'cat' } },
       ],
     },
-    sources: ['Aligned with TEKS K.2.A.x (segmenting spoken one-syllable words into individual phonemes) and CCSS RF.K.2.d.'],
+    sources: ['Aligned with TEKS K.2A.x (segmenting spoken one-syllable words into individual phonemes) and CCSS RF.K.2.d.'],
     generators: ['sk-last-sound', 'sk-last-sound', 'sk-last-sound', 'sk-last-sound', 'sk-last-sound'],
   },
   {
@@ -4812,7 +4812,7 @@ function LETTER_MODULES() { return [
         { say: 'Say both words out loud and listen to the end of each one. If the ends match, the words rhyme.', show: { kind: 'letters', text: 'hat bat', highlight: 'at' } },
       ],
     },
-    sources: ['Aligned with TEKS K.2.A.i (identifying and producing rhyming words) and CCSS RF.K.2.A.'],
+    sources: ['Aligned with TEKS K.2A.i (identifying and producing rhyming words) and CCSS RF.K.2.A.'],
     generators: ['rr-does-rhyme', 'rr-pick-rhyme', 'rr-odd-rhyme', 'rr-same-end', 'rr-which-two'],
   },
   {
@@ -4838,7 +4838,7 @@ function LETTER_MODULES() { return [
         { say: 'Start at the dot every time, so your letters come out the same way again and again.', show: null },
       ],
     },
-    sources: ['Aligned with TEKS K.2.E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
+    sources: ['Aligned with TEKS K.2E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
     generators: ['rt-trace-easy', 'rt-trace-easy', 'rt-trace-round', 'rt-trace-first', 'rt-trace-first'],
   },
   {
@@ -4865,7 +4865,7 @@ function LETTER_MODULES() { return [
         { say: 'Start at the dot, follow the arrow, and keep the short letters low on the line.', show: null },
       ],
     },
-    sources: ['Aligned with TEKS K.2.E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
+    sources: ['Aligned with TEKS K.2E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
     generators: ['rt-trace-small-easy', 'rt-trace-small-easy', 'rt-trace-small-round', 'rt-trace-small-round', 'rt-trace-small-any'],
   },
   {
@@ -4889,7 +4889,7 @@ function LETTER_MODULES() { return [
         { say: 'Lift your finger between lines, and start each new line at its own dot.', show: null },
       ],
     },
-    sources: ['Aligned with TEKS K.2.E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
+    sources: ['Aligned with TEKS K.2E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
     generators: ['rt-trace-more', 'rt-trace-more', 'rt-trace-mixed', 'rt-trace-more', 'rt-trace-mixed'],
   },
   {
@@ -4912,7 +4912,7 @@ function LETTER_MODULES() { return [
         { say: 'Say the word slowly and clap once for each beat.', show: null },
       ],
     },
-    sources: ['Aligned with TEKS K.2.A.iv (identifying syllables in spoken words) and K.2.A.vi (segmenting multisyllabic words into syllables) and CCSS RF.K.2.B.'],
+    sources: ['Aligned with TEKS K.2A.iv (identifying syllables in spoken words) and K.2A.vi (segmenting multisyllabic words into syllables) and CCSS RF.K.2.B.'],
     generators: ['ry-how-many-claps', 'ry-pick-two', 'ry-pick-one', 'ry-more-claps', 'ry-same-claps'],
   },
   {
@@ -4938,7 +4938,7 @@ function LETTER_MODULES() { return [
         { say: 'Say each letter sound in order. Then say the sounds fast together to hear the word.', show: null },
       ],
     },
-    sources: ['Aligned with TEKS K.2.B.ii (using letter-sound relationships to decode, including VC, CVC, CCVC, and CVCC words) and K.2.A.viii (blending spoken phonemes to form one-syllable words) and CCSS RF.K.3 and RF.K.2.D.'],
+    sources: ['Aligned with TEKS K.2B.ii (using letter-sound relationships to decode, including VC, CVC, CCVC, and CVCC words) and K.2A.viii (blending spoken phonemes to form one-syllable words) and CCSS RF.K.3 and RF.K.2.D.'],
     generators: ['rd-blend', 'rd-first-sound', 'rd-last-sound', 'rd-middle-sound', 'rd-which-word'],
   },
   {
@@ -4961,7 +4961,7 @@ function LETTER_MODULES() { return [
         { say: 'Start on the left, go right, then go back to the left and down to the next line.', show: null },
       ],
     },
-    sources: ['Aligned with TEKS K.2.D.ii (holding a book right side up, turning pages correctly, and knowing that reading moves from top to bottom and left to right with return sweep) and K.2.D.iii (recognizing that sentences are comprised of words separated by spaces and recognizing word boundaries) and CCSS RF.K.1.A.'],
+    sources: ['Aligned with TEKS K.2D.ii (holding a book right side up, turning pages correctly, and knowing that reading moves from top to bottom and left to right with return sweep) and K.2D.iii (recognizing that sentences are comprised of words separated by spaces and recognizing word boundaries) and CCSS RF.K.1.A.'],
     generators: ['rw-first', 'rw-last', 'rw-next', 'rw-count-words', 'rw-which-way'],
   },
   {
@@ -4987,7 +4987,7 @@ function LETTER_MODULES() { return [
         { say: 'Read the word, look at the picture, and check that they name the same thing.', show: null },
       ],
     },
-    sources: ['Aligned with TEKS K.3.B (use illustrations and texts the student is able to read or hear to learn or clarify word meanings) and K.3.C (identify and use words that name actions; directions; positions; sequences; categories such as colors, shapes, and textures; and locations) and CCSS RI.K.7.'],
+    sources: ['Aligned with TEKS K.3B (use illustrations and texts the student is able to read or hear to learn or clarify word meanings) and K.3C (identify and use words that name actions; directions; positions; sequences; categories such as colors, shapes, and textures; and locations) and CCSS RI.K.7.'],
     generators: ['rm-match-picture', 'rm-pick-word', 'rm-does-match', 'rm-count-word', 'rm-shape-word'],
   },
   {
@@ -5008,7 +5008,7 @@ function LETTER_MODULES() { return [
         { say: 'Start at the dot and follow each slant the way the arrow points.', show: null },
       ],
     },
-    sources: ['Aligned with TEKS K.2.E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
+    sources: ['Aligned with TEKS K.2E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
     generators: ['pk-trace-van', 'pk-trace-van', 'pk-trace-van', 'pk-trace-van', 'pk-trace-van'],
   },
   {
@@ -5031,7 +5031,7 @@ function LETTER_MODULES() { return [
         { say: 'Line down first, lift your finger, then go back to the top dot for the bump. Start at the dot and follow the arrow.', show: null },
       ],
     },
-    sources: ['Aligned with TEKS K.2.E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
+    sources: ['Aligned with TEKS K.2E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
     generators: ['rt-trace-bumps', 'rt-trace-bumps', 'rt-trace-bumps', 'rt-trace-bumps', 'rt-trace-bumps'],
   },
   {
@@ -5055,7 +5055,7 @@ function LETTER_MODULES() { return [
         { say: 'A curve has no corners, so keep your finger moving smoothly. Start at the dot and follow the arrow.', show: null },
       ],
     },
-    sources: ['Aligned with TEKS K.2.E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
+    sources: ['Aligned with TEKS K.2E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
     generators: ['rt-trace-curves', 'rt-trace-curves', 'rt-trace-curves', 'rt-trace-curves', 'rt-trace-curves'],
   },
   {
@@ -5078,7 +5078,7 @@ function LETTER_MODULES() { return [
         { say: 'Circle first, starting near the top and going around to the left. Lift your finger, then make the line. Start at the dot and follow the arrow.', show: null },
       ],
     },
-    sources: ['Aligned with TEKS K.2.E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
+    sources: ['Aligned with TEKS K.2E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
     generators: ['rt-trace-small-circles', 'rt-trace-small-circles', 'rt-trace-small-circles', 'rt-trace-small-circles', 'rt-trace-small-circles'],
   },
   {
@@ -5101,7 +5101,7 @@ function LETTER_MODULES() { return [
         { say: 'Line first, lift, then the bump. For e, the short line comes first, and for f, the curl comes first. Start at the dot and follow the arrow.', show: null },
       ],
     },
-    sources: ['Aligned with TEKS K.2.E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
+    sources: ['Aligned with TEKS K.2E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
     generators: ['rt-trace-small-bumps', 'rt-trace-small-bumps', 'rt-trace-small-bumps', 'rt-trace-small-bumps', 'rt-trace-small-bumps'],
   },
   {
@@ -5123,7 +5123,7 @@ function LETTER_MODULES() { return [
         { say: 'With these three, you can trace every letter, big and small. Start at the dot and follow the arrow.', show: null },
       ],
     },
-    sources: ['Aligned with TEKS K.2.E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
+    sources: ['Aligned with TEKS K.2E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
     generators: ['rt-trace-small-curls', 'rt-trace-small-curls', 'rt-trace-small-curls', 'rt-trace-small-curls', 'rt-trace-small-curls'],
   },
 ]; }
@@ -8826,7 +8826,7 @@ function K_SCIENCE_MODULES() { return [
         { say: 'On a cold, snowy day we wear a warm coat. On a hot, sunny day we find some shade and drink water.', show: { kind: 'pair', a: { kind: 'icon', name: 'snow' }, b: { kind: 'icon', name: 'sun' } } },
       ],
     },
-    sources: ["Aligned with Texas TEKS K.5B (investigate and predict cause-and-effect relationships in science) and K.5G (describe how factors or conditions can cause objects, organisms, and systems to either change or stay the same), since the 2021 kindergarten standards no longer name temperature, and NGSS K-PS3-1 (make observations to determine the effect of sunlight on Earth's surface)."],
+    sources: ['Aligned with Texas TEKS K.5G (describe how factors or conditions can cause objects, organisms, and systems to either change or stay the same), since the 2021 kindergarten standards no longer name temperature, and NGSS K-PS3-1 (make observations to determine the effect of sunlight on Earth\'s surface).'],
     generators: ['sk-hot-or-cold', 'sk-tap-hot', 'sk-hot-or-cold', 'sk-tap-hot', 'sk-hot-or-cold'],
   },
   {
@@ -9134,7 +9134,7 @@ function GRADE2_SCIENCE_MODULES() { return [
         { say: 'A flower grows in the sun and the rain.', show: { kind: 'icon', name: 'flower' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 2.12A in part (describe how the physical characteristics of environments, including the amount of rainfall, support plants and animals within an ecosystem; this lesson teaches that a habitat is where an animal lives and gives it what it needs, and leaves out how rainfall and an environment\'s other physical characteristics support plants and animals) and NGSS 2-LS4-1 (make observations of plants and animals to compare the diversity of life in different habitats).'],
+    sources: ['Aligned with Texas TEKS 2.12A in part (describe how the physical characteristics of environments, including the amount of rainfall, support plants and animals within an ecosystem; this lesson teaches that a habitat is where a living thing lives and gives it what it needs, and leaves out how rainfall and an environment\'s other physical characteristics support plants and animals) and NGSS 2-LS4-1 (make observations of plants and animals to compare the diversity of life in different habitats).'],
     generators: ['s2-habitat-of', 's2-tap-habitat', 's2-habitat-of', 's2-tap-habitat', 's2-who-lives-there'],
   },
 ]; }
@@ -14745,7 +14745,7 @@ function GRADE1_READING_MODULES() { return [
         { say: 'Read it the way you talk. A sentence starts with a capital letter and ends with a period, a question mark or an exclamation point.', show: { kind: 'letters', text: 'The circle is red.' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 1.4 (use appropriate fluency (rate, accuracy, and prosody) when reading grade-level text; the app shows the sentence and a grown-up listens to the reading) and 1.6I (monitor comprehension and make adjustments such as re-reading, using background knowledge, checking for visual cues, and asking questions when understanding breaks down), and Common Core RF.1.1.a (recognize the distinguishing features of a sentence (e.g., first word, capitalization, ending punctuation)), RF.1.4.a (read grade-level text with purpose and understanding) and RF.1.4.c (use context to confirm or self-correct word recognition and understanding, rereading as necessary).'],
+    sources: ['Aligned with Texas TEKS 1.2B.i in part (decoding words in isolation and in context by applying common letter sound correspondences; this lesson teaches decoding words in context, in a sentence, and leaves out decoding them in isolation), 1.4 (use appropriate fluency (rate, accuracy, and prosody) when reading grade-level text; the app shows the sentence and a grown-up listens to the reading) and 1.6I (monitor comprehension and make adjustments such as re-reading, using background knowledge, checking for visual cues, and asking questions when understanding breaks down), and Common Core RF.1.1.a (recognize the distinguishing features of a sentence (e.g., first word, capitalization, ending punctuation)), RF.1.4.a (read grade-level text with purpose and understanding) and RF.1.4.c (use context to confirm or self-correct word recognition and understanding, rereading as necessary).'],
     generators: ['r1-sentence-picture', 'r1-sentence-which', 'r1-sentence-colour', 'r1-sentence-count', 'r1-sentence-yes-no', 'r1-end-mark'],
   },
   {
@@ -15020,12 +15020,12 @@ function GRADE2_READING_MODULES() { return [
       paragraphs: [
         "Two vowels together often make one long sound.\n[[rain]]\nThe **ai** in rain says A, the letter's own name.\n[[boat]]\nThe **oa** in boat says O.",
         'A good rule for many of them:\n[[When two vowels go walking, the first one does the talking.]]\nThe first vowel says its name, and the second one stays quiet.',
-        "Look for the pair in the middle of the word. Say the first vowel's name, then read the rest.\n[[ai says A, ee says E, oa says O]]",
+        "Look for the pair in the middle of the word. Say the first vowel's name, then read the rest.\n[[ai says A, ee says E, ea says E, oa says O]]",
       ],
       keyIdea: 'Two vowels together often make one long sound.\nThe first one does the talking.',
       example: { kind: 'letters', text: 'rain boat feet', caption: 'Rain. Boat. Feet.' , another: 'When two vowels go walking, the first one does the talking. In boat, the o says its name and the a is silent. In rain, the a speaks and the i keeps quiet.'},
     },
-    sources: ['Aligned with Texas TEKS 2.2B.i in part (decoding words with short, long, or variant vowels, trigraphs, and blends; this lesson teaches decoding words with long vowels spelled by vowel teams (ai, ee, oa), and leaves out short and variant vowels, trigraphs and blends) and Common Core RF.2.3.B.'],
+    sources: ['Aligned with Texas TEKS 2.2B.i in part (decoding words with short, long, or variant vowels, trigraphs, and blends; this lesson teaches decoding words with long vowels spelled by vowel teams (ai, ee, ea, oa), and leaves out short and variant vowels, trigraphs and blends) and Common Core RF.2.3.B.'],
     generators: ['r2-team-sound', 'r2-which-team', 'r2-team-word', 'r2-same-team', 'r2-odd-team'],
   },
   {
@@ -15043,7 +15043,7 @@ function GRADE2_READING_MODULES() { return [
       keyIdea: 'Long words are short parts joined together.\nSplit between the two middle consonants.\nRead each part, then push them together.',
       example: { kind: 'letters', text: 'gar den', caption: 'Rab. Bit. Rabbit.' , another: 'Clap the word. Rab-bit is two claps, so it splits into two parts. Read each clap on its own, then push them together.'},
     },
-    sources: ['Aligned with Texas TEKS 2.2B.iii in part (decoding multisyllabic words with closed syllables; open syllables; VCe syllables; vowel teams, including digraphs and diphthongs; r-controlled syllables; and final stable syllables; this lesson teaches decoding multisyllabic words by splitting between two middle consonants into closed syllables (rab + bit), and leaves out open, VCe, vowel team, r-controlled and final stable syllables) and 2.2B.iv in part (decoding compound words, contractions, and common abbreviations; this lesson teaches decoding compound words, and leaves out contractions and common abbreviations), and Common Core RF.2.3.C.'],
+    sources: ['Aligned with Texas TEKS 2.2B.iii in part (decoding multisyllabic words with closed syllables; open syllables; VCe syllables; vowel teams, including digraphs and diphthongs; r-controlled syllables; and final stable syllables; this lesson teaches decoding two-syllable words such as rabbit and basket, each part a short vowel closed by a consonant, and leaves out open, VCe, vowel team, r-controlled and final stable syllables), 2.2B.iv in part (decoding compound words, contractions, and common abbreviations; this lesson teaches decoding compound words, and leaves out contractions and common abbreviations) and 2.2B.v in part (decoding words using knowledge of syllable division patterns such as VCCV, VCV, and VCCCV; this lesson teaches splitting a word between its two middle consonants, the VCCV pattern, and leaves out VCV and VCCCV), and Common Core RF.2.3.C.'],
     generators: ['r2-split-word', 'r2-join-parts', 'r2-compound', 'r2-compound-parts', 'r2-count-parts'],
   },
   {
@@ -15100,7 +15100,7 @@ function GRADE3_READING_MODULES() { return [
       keyIdea: 'Ask what the whole paragraph is about. Details support it.',
       example: { kind: 'letters', text: 'main idea', caption: 'The big thing the details add up to.' , another: ['If you could keep only one sentence from the paragraph, which would it be? That is the main idea. The others are helpers.', 'Cover the paragraph and say what it was about in five words. If you can, that is the main idea. If you cannot, read it again looking for the sentence the others lean on.', { text: 'One sentence at the top and the rest stacked under it, holding it up. If a sentence would not hold the top one, it belongs in another stack.', visual: { kind: 'stack', levels: ['main idea', 'detail', 'detail', 'detail'] } }]},
     },
-    sources: ['Aligned with Texas TEKS 3.9D.i (recognize central idea and supporting evidence) and Common Core RI.3.2.'],
+    sources: ['Aligned with Texas TEKS 3.9D.i (the central idea with supporting evidence) and Common Core RI.3.2.'],
     generators: ['r3-main-idea', 'r3-detail', 'r3-not-in-passage', 'r3-best-title', 'r3-main-idea'],
   },
   {
@@ -15118,7 +15118,7 @@ function GRADE3_READING_MODULES() { return [
       keyIdea: 'A prefix changes the front of a word.\nA suffix changes the end.\nTake it off and find the smaller word inside.',
       example: { kind: 'letters', text: 'un + happy', caption: 'Un means not. Unhappy: not happy.' , another: 'Un- and re- snap onto the front: unhappy, redo. -ful and -less snap onto the end: hopeful, hopeless. Take the snap-ons off and the base word is what is left.'},
     },
-    sources: ['Aligned with Texas TEKS 3.3C (identify the meaning of and use words with affixes) and Common Core L.3.4.B.'],
+    sources: ['Aligned with Texas TEKS 3.3C in part (identify the meaning of and use words with affixes such as im- (into), non-, dis-, in- (not, non), pre-, -ness, -y, and -ful; this lesson teaches the meaning of words with the affixes un-, re-, -ful and -less, and leaves out im-, non-, dis-, in-, pre-, -ness and -y) and Common Core L.3.4.B.'],
     generators: ['r3-prefix-meaning', 'r3-suffix-meaning', 'r3-build-word', 'r3-which-affix', 'r3-take-affix'],
   },
   {
@@ -15152,7 +15152,7 @@ function GRADE3_READING_MODULES() { return [
       keyIdea: 'A cause is why. An effect is what happened.\nBecause and so point to a cause. First and then point to an order.',
       example: { kind: 'letters', text: 'cause → effect', caption: 'It rained, so the game was canceled.' , another: ['Because points backward to the reason. So points forward to the result. Then just says what came next.', { text: 'Two boxes and an arrow: the cause in the first, the effect in the second. Because reads the arrow backward; so reads it forward.', visual: { kind: 'flow', steps: ['cause', 'effect'] } }]},
     },
-    sources: ['Aligned with Texas TEKS 3.9D.iii (organizational patterns such as cause and effect and chronological order) and Common Core RI.3.3.'],
+    sources: ['Aligned with Texas TEKS 3.9D.iii in part (organizational patterns such as cause and effect and problem and solution; this lesson teaches cause and effect and the order of events, and leaves out problem and solution) and Common Core RI.3.3.'],
     generators: ['r3-cause', 'r3-effect', 'ord-story-steps', 'r3-signal-word', 'r3-what-next'],
   },
   {
@@ -15166,7 +15166,7 @@ function GRADE3_READING_MODULES() { return [
       keyIdea: 'The words around a new word often say what it means; when they do not, the dictionary does.',
       example: { kind: 'letters', text: 'frigid: shiver', caption: 'The word next door, shiver, tells you frigid is cold.', another: ['A new word is a stranger at a party. You do not know them, but you know who they came with. The words beside a new word are the friends it came with, and they tell you what it is like.', { text: 'Four kinds of clue: a definition after or; an example; a word that means the same nearby; a word that means the opposite nearby.', visual: { kind: 'stack', levels: ['a definition', 'an example', 'a twin word', 'an opposite'] } }, 'Cover the word with a finger and read the sentence. Whatever word you would put in the gap is close to what the word means.'] },
     },
-    sources: ['Aligned with TEKS 3.3B (use context within and beyond a sentence to determine the meaning of unfamiliar words) and CCSS L.3.4a.'],
+    sources: ['Aligned with TEKS 3.3B in part (use context within and beyond a sentence to determine the meaning of unfamiliar words and multiple-meaning words; this lesson teaches using context to determine the meaning of unfamiliar words, and leaves out multiple-meaning words) and CCSS L.3.4a.'],
     generators: ['r3-context', 'r3-context', 'r3-context', 'r3-context', 'r3-context'],
   },
   {
@@ -15203,7 +15203,7 @@ function GRADE4_READING_MODULES() { return [
       keyIdea: 'Keep the big events.\nDrop the small details.\nStay in order, and leave your opinion out.',
       example: { kind: 'letters', text: 'summary', caption: 'The important parts, in a few words of your own.' , another: ['Retell the story to a friend who has one minute. Keep what happened, in order. Drop the color of the car and what everyone ate.', { text: 'Keep the boxes, drop the footnotes: three big events in a row, in order, and nothing in between.', visual: { kind: 'flow', steps: ['lost the map', 'crossed the desert', 'found the city'] } }]},
     },
-    sources: ['Aligned with Texas TEKS 4.7D (retell, paraphrase, or summarize texts) and Common Core RL.4.2 (summarize the text).'],
+    sources: ['Aligned with Texas TEKS 4.7D (retell, paraphrase, or summarize texts in ways that maintain meaning and logical order) and Common Core RL.4.2 (summarize the text).'],
     generators: ['r4-best-summary', 'r4-not-important', 'r4-best-summary', 'r4-summary-order', 'r4-not-important'],
   },
   {
@@ -15237,7 +15237,7 @@ function GRADE4_READING_MODULES() { return [
       keyIdea: 'Like or as makes a simile.\nSaying one thing is another makes a metaphor.\nNeither is meant literally.',
       example: { kind: 'letters', text: 'like as', caption: 'The two little words that mark a simile.' , another: 'A simile keeps the word like: brave as a lion. A metaphor drops it and says it straight: she is a lion. Both compare; one is honest about it.'},
     },
-    sources: ['Aligned with Texas TEKS 4.10D (describe how the author uses simile and metaphor) and Common Core L.4.5a (explain the meaning of simple similes and metaphors).'],
+    sources: ['Aligned with Texas TEKS 4.10D in part (describe how the author\'s use of imagery, literal and figurative language such as simile and metaphor, and sound devices such as alliteration and assonance achieves specific purposes; this lesson teaches how simile and metaphor work and what a writer means by them, and leaves out imagery, literal language and sound devices such as alliteration and assonance) and Common Core L.4.5a (explain the meaning of simple similes and metaphors).'],
     generators: ['r4-simile-or-metaphor', 'r4-find-figurative', 'r4-figurative-meaning', 'r4-simile-or-metaphor', 'r4-find-figurative'],
   },
   {
@@ -15272,7 +15272,7 @@ function GRADE4_READING_MODULES() { return [
           { text: 'Guide words are the first and last houses on a street. If your address falls between them, you are on the right street.', visual: { kind: 'sign', text: 'cabin to candle' } },
           'When you look up a word and cannot find it, check the second letter. Nine misses out of ten are second-letter misses.'] },
     },
-    sources: ['Aligned with TEKS 4.3A in part (use print or digital resources to determine meaning, syllabication, and pronunciation; this lesson teaches finding a word in a print dictionary by alphabetical order and guide words, and leaves out using it to determine meaning, syllabication and pronunciation) and CCSS L.4.4c.'],
+    sources: ['Aligned with CCSS L.4.4c.'],
     generators: ['r4-alpha-first', 'r4-same-letter-order', 'r4-guide-words', 'r4-alpha-first', 'r4-guide-words'],
   },
   {
@@ -15300,7 +15300,7 @@ function GRADE4_READING_MODULES() { return [
       keyIdea: 'Headings, bold words and captions guide you through a page; the contents, index and glossary guide you through the book.',
       example: { kind: 'stack', levels: ['heading', 'bold term', 'caption'], caption: 'Three signposts on one page, each doing a different job.', another: ['A textbook is a building with signs: the table of contents is the directory by the door, the headings are the room names, the bold words are what is written on the whiteboard, the index is the map on the wall.', { text: 'Before you read a chapter, read only the headings and the captions. In two minutes you know the shape of the chapter and the pictures it wants you to remember.', visual: { kind: 'flow', steps: ['headings', 'captions', 'bold words', 'then the text'] } }, 'Looking something up is a skill: index for where, glossary for what, contents for the order.'] },
     },
-    sources: ['Aligned with TEKS 4.9D.ii (features such as pronunciation guides and diagrams to support understanding) and CCSS RI.4.7.'],
+    sources: ['Aligned with TEKS 4.9D.ii in part (features such as pronunciation guides and diagrams to support understanding; this lesson teaches headings, bold words, captions, the contents, the index and the glossary as features that support understanding, and leaves out pronunciation guides and diagrams, the features the standard names) and CCSS RI.4.7.'],
     generators: ['r4-text-features', 'r4-text-features', 'r4-text-features', 'r4-text-features', 'r4-text-features'],
   },
 ]; }
@@ -15322,7 +15322,7 @@ function GRADE5_READING_MODULES() { return [
       keyIdea: 'The topic is what the story is about.\nThe theme is what it says about life.\nLook at what changed by the end.',
       example: { kind: 'letters', text: 'theme', caption: 'The big idea underneath the events.' , another: ['The topic is what the story is about: two friends. The theme is what the story says about it: friendship survives a fight. The topic is a word; the theme is a sentence.', { text: 'Stack them: the topic on the bottom, one word; the theme on top, one sentence the whole story built.', visual: { kind: 'stack', levels: ['theme: friendship survives a fight', 'topic: two friends'] } }]},
     },
-    sources: ['Aligned with Texas TEKS 5.8A (infer multiple themes within a text using text evidence) and Common Core RL.5.2 (determine a theme of a story from details in the text).'],
+    sources: ['Aligned with Texas TEKS 5.8A in part (infer multiple themes within a text using text evidence; this lesson teaches inferring a theme from what changes in a story, and leaves out inferring multiple themes within one text) and Common Core RL.5.2 (determine a theme of a story from details in the text).'],
     generators: ['r5-theme', 'r5-topic-or-theme', 'r5-theme', 'r5-topic-or-theme', 'r5-theme'],
   },
   {
@@ -15339,7 +15339,7 @@ function GRADE5_READING_MODULES() { return [
       keyIdea: 'I and we mean first person.\nHe, she and they mean third person.\nThe point of view decides what the narrator can know.',
       example: { kind: 'letters', text: 'I she', caption: 'First person, then third person.' , another: ["First person is the camera strapped to one character's head: I saw. Third person is a camera on a tripod in the corner: she saw. The camera decides what you are allowed to know.", { text: 'Two cameras, two views: I on one side of the arrow, she on the other. Change the pronoun and you have moved the camera.', visual: { kind: 'twoway', a: 'first person: I saw', b: 'third person: she saw', top: 'camera on my head', bottom: 'camera in the corner' } }]},
     },
-    sources: ['Aligned with Texas TEKS 5.8B (analyze the relationships of and conflicts among the characters) and 5.10E (identify and understand the use of literary devices, including first- or third-person point of view), and Common Core RL.5.6 (describe how a narrator\'s point of view influences how events are described).'],
+    sources: ['Aligned with Texas TEKS 5.10E (identify and understand the use of literary devices, including first- or third-person point of view), and Common Core RL.5.6 (describe how a narrator\'s point of view influences how events are described).'],
     generators: ['r5-pov', 'r5-pov-clue', 'r5-pov', 'r5-pov-clue', 'r5-pov'],
   },
   {
@@ -15357,7 +15357,7 @@ function GRADE5_READING_MODULES() { return [
       keyIdea: 'An idiom means something its words do not say.\nYou learn it by meeting it, the way you learn a name.',
       example: { kind: 'letters', text: 'break a leg', caption: 'Good luck, with no leg in danger.' , another: "Break a leg does not mean break a leg. An idiom is a phrase whose meaning you cannot build from its words; you learn it the way you learn a friend's nickname."},
     },
-    sources: ['Aligned with Texas TEKS 5.10D (describe how the author\'s use of imagery, literal and figurative language such as simile and metaphor, and sound devices achieves specific purposes) and Common Core L.5.5b (recognize and explain the meaning of common idioms, adages, and proverbs).'],
+    sources: ['Aligned with Texas TEKS 5.10D in part (describe how the author\'s use of imagery, literal and figurative language such as simile and metaphor, and sound devices achieves specific purposes; this lesson teaches idioms and sayings, figurative language whose meaning is not the literal sum of its words, and leaves out imagery, simile and metaphor, and sound devices) and Common Core L.5.5b (recognize and explain the meaning of common idioms, adages, and proverbs).'],
     generators: ['r5-idiom-meaning', 'r5-idiom-use', 'r5-idiom-meaning', 'r5-literal-or-idiom', 'r5-idiom-meaning'],
   },
   {
@@ -15389,7 +15389,7 @@ function GRADE5_READING_MODULES() { return [
       keyIdea: 'Compare texts by what they share, how they differ, and what the difference shows; a third source breaks a tie.',
       example: { kind: 'twoway', a: 'the poem', b: 'the article', top: 'images and feeling', bottom: 'facts and numbers', caption: 'One storm, two texts, two purposes.', another: ['Two friends describing the same party will tell you different things, and the differences tell you about the friends. Two texts work the same way.', { text: 'Draw two columns, alike and different, and fill them before you write a sentence. The comparison is already there; you only have to read it off.', visual: { kind: 'stack', levels: ['alike', 'different', 'what it shows'] } }, 'When sources disagree on a fact, neither is automatically right. A third source, and the one that shows its work, wins.'] },
     },
-    sources: ['Aligned with TEKS 5.6H (synthesize information to create new understanding across texts) and CCSS RI.5.9.'],
+    sources: ['Aligned with TEKS 5.6H (synthesize information to create new understanding) and CCSS RI.5.9.'],
     generators: ['r5-compare-texts', 'r5-compare-texts', 'r5-compare-texts', 'r5-compare-texts', 'r5-compare-texts'],
   },
   {
@@ -15579,7 +15579,7 @@ function GRADE6_READING_MODULES() { return [
       keyIdea: 'A root you know unlocks every word built on it.\nLook for the part you already know.',
       example: { kind: 'letters', text: 'tele scope', caption: 'Far plus see: a thing for seeing far.' , another: 'A root is a Lego brick that shows up in many words. Port means carry: transport, import, portable. Know one brick and you can read every word built on it.'},
     },
-    sources: ['Aligned with Texas TEKS 6.2A (use print or digital resources to determine the meaning, syllabication, pronunciation, word origin, and part of speech) and Common Core L.6.4b (use common Greek or Latin affixes and roots as clues to the meaning of a word).'],
+    sources: ['Aligned with Texas TEKS 6.2C in part (determine the meaning and usage of grade-level academic English words derived from Greek and Latin roots such as mis/mit, bene, man, vac, scrib/script, and jur/jus; this lesson teaches determining the meaning of words from Greek and Latin roots such as tele, bio, port, micro, dict and graph, and leaves out their usage and the roots the standard names) and Common Core L.6.4b (use common Greek or Latin affixes and roots as clues to the meaning of a word).'],
     generators: ['r6-root-meaning', 'r6-word-from-root', 'r6-root-meaning', 'r6-word-from-root', 'r6-root-meaning'],
   },
   {
@@ -15625,7 +15625,7 @@ function GRADE6_READING_MODULES() { return [
       keyIdea: 'Stanzas are a poem\'s paragraphs; rhyme matches endings, rhythm is the beat, and free verse keeps neither.',
       example: { kind: 'letters', text: 'cat hat', caption: 'A rhyme: the endings match.', another: ['A poem is a song with the music taken out. The rhythm is the drum, the rhyme is the chorus, the stanzas are the verses.', { text: 'Clap the beat of a nursery rhyme and you have found its rhythm. Now clap a paragraph from a textbook: nothing. That difference is what a poem is.', visual: { kind: 'flow', steps: ['clap', 'clap', 'clap', 'clap'] } }, 'Free verse is not lazy. It gives up rhyme and beat so every line break can do work instead.'] },
     },
-    sources: ['Aligned with TEKS 6.8B in part (analyze the effect of meter and structural elements such as line breaks in poems across a variety of poetic forms; this lesson teaches meter, a poem\'s beat, and stanzas, a structural element, and leaves out line breaks and analyzing their effect across poetic forms) and CCSS RL.6.5.'],
+    sources: ['Aligned with TEKS 6.8B in part (analyze the effect of meter and structural elements such as line breaks in poems across a variety of poetic forms; this lesson teaches rhythm, the beat a reader can tap, which meter names, and stanzas, a structural element, and leaves out meter by name, line breaks and analyzing their effect across poetic forms) and CCSS RL.6.5.'],
     generators: ['r6-poetry', 'r6-poetry', 'r6-poetry', 'r6-poetry', 'r6-poetry'],
   },
 ]; }
@@ -15849,7 +15849,7 @@ function GRADE7_READING_MODULES() { return [
       keyIdea: 'A text has a structure, and its signal words tell you which one: time order, comparison, problem and solution, cause and effect.',
       example: { kind: 'flow', steps: ['spot the signal words', 'name the structure', 'know what comes next'], caption: 'Signal words first; the structure follows; the next idea is where you expect it.', another: ['Structure is the floor plan of a text. Walk into a compare-and-contrast piece and you know there are two rooms; walk into a problem-and-solution piece and you know there is a door at the end.', { text: 'Four structures, four sets of signals: first and then; however and similarly; the trouble was and one answer; because and so.', visual: { kind: 'stack', levels: ['first, then: sequence', 'however: compare', 'the trouble was: problem', 'because: cause'] } }, 'Writers pick a structure on purpose. If an article about a flood is organized by cause and effect instead of time, the author wants you to think about why, not when.'] },
     },
-    sources: ['Aligned with TEKS 7.9D.i (analyze characteristics and structural elements of informational text, including organizational patterns) and CCSS RI.7.5.'],
+    sources: ['Aligned with CCSS RI.7.5.'],
     generators: ['r7-structure', 'r7-structure', 'r7-structure', 'r7-structure', 'r7-structure'],
   },
 ]; }
@@ -16059,7 +16059,7 @@ function GRADE8_READING_MODULES() { return [
       keyIdea: 'Every text has a purpose, and a bias is a lean you can see in what a text leaves out.',
       example: { kind: 'twoway', a: 'what it says', b: 'what it leaves out', top: 'the purpose', bottom: 'the lean', caption: 'Read both columns: what is there and what is missing.', another: ['A photograph is true and still has a frame. Bias is the frame: everything outside it is left out on purpose or by habit, and a good reader asks what was just outside the edge.', { text: 'Three purposes, three shapes: to inform has facts and dates; to persuade has should and must; to entertain has a plot.', visual: { kind: 'stack', levels: ['inform: facts', 'persuade: should', 'entertain: a plot'] } }, 'Two honest accounts can disagree. Who wrote each, and what they wanted from you, explains most of the gap.'] },
     },
-    sources: ['Aligned with TEKS 8.9A in part (explain the author\'s purpose and message within a text; this lesson teaches the author\'s purpose (to inform, persuade or entertain), and leaves out the message) and CCSS RI.8.6.'],
+    sources: ['Aligned with TEKS 8.9A in part (explain the author\'s purpose and message within a text; this lesson teaches the author\'s purpose (to inform, persuade or entertain), and leaves out the message) and 8.12H.i in part (reliability, credibility, and bias, including omission; this lesson teaches bias, including omission, a text leaning by what it leaves out, and leaves out reliability and credibility), and CCSS RI.8.6.'],
     generators: ['r8-author-purpose', 'r8-author-purpose', 'r8-author-purpose', 'r8-author-purpose', 'r8-author-purpose'],
   },
   {
@@ -16543,7 +16543,7 @@ function GRADE11_READING_MODULES() { return [
       keyIdea: 'Satire criticizes by exaggerating in a straight face.\nFind what is exaggerated, then find the real target.',
       example: { kind: 'letters', text: 'satire', caption: 'A calm voice describing an absurd thing.' , another: 'Satire says the opposite with a straight face and exaggerates until you see the point. Find what is exaggerated and you have found what is being criticized.'},
     },
-    sources: ['Aligned with Texas TEKS E3.8D (analyze how the author\'s use of language achieves specific purposes, including satire) and Common Core RL.11-12.6 (analyze a case in which grasping a point of view requires distinguishing what is directly stated from what is really meant, including satire, sarcasm, irony, or understatement).'],
+    sources: ['Aligned with Texas TEKS E3.8E in part (evaluate the use of literary devices such as paradox, satire, and allegory to achieve specific purposes; this lesson teaches satire and the criticism it carries, and leaves out paradox and allegory) and Common Core RL.11-12.6 (analyze a case in which grasping a point of view requires distinguishing what is directly stated from what is really meant, including satire, sarcasm, irony, or understatement).'],
     generators: ['r11-satire-target', 'r11-is-satire', 'r11-satire-target', 'r11-is-satire', 'r11-satire-target'],
   },
   {
@@ -16942,7 +16942,7 @@ function GRADE3_SCIENCE_MODULES() { return [
       keyIdea: 'A solid keeps its shape, a liquid takes the shape of its container, and a gas fills its space.\nHeating and cooling move matter between them.\nSteam, water vapor, air, wind, your breath, the helium in a balloon and the oxygen you breathe are gases. Ice, rock, sand and wood are solids. Milk, juice, rain and honey are liquids.',
       example: { kind: 'states', caption: 'The same water: packed and still as ice, sliding as water, flying apart as steam.' , formula: 'ice, water, steam', another: { text: 'Picture children in a room. Solid: standing in rows, holding hands, only wiggling. Liquid: walking around but staying in the room. Gas: running everywhere and out the door.', visual: { kind: 'states' } }},
     },
-    sources: ['Aligned with Texas TEKS 3.6B (describe and classify samples of matter as solids, liquids, and gases and demonstrate that solids have a definite shape and that liquids and gases take the shape of their container) and NGSS 2-PS1-1 and 5-PS1-3 (observe and describe properties of matter).'],
+    sources: ['Aligned with Texas TEKS 3.6B (describe and classify samples of matter as solids, liquids, and gases and demonstrate that solids have a definite shape and that liquids and gases take the shape of their container) and NGSS 5-PS1-3 (make observations and measurements to identify materials based on their properties).'],
     generators: ['s3-which-state', 's3-state-change', 's3-which-state', 's3-state-change', 's3-state-property'],
   },
   {
@@ -17210,7 +17210,7 @@ function GRADE4_SCIENCE_MODULES() { return [
       keyIdea: 'Electricity flows only around a complete loop.\nConductors let it through; insulators stop it.',
       example: { kind: 'circuit', mode: 'single', caption: 'A complete loop: battery, wire, bulb, and back to the battery. Break it anywhere and the light goes out.' , formula: 'complete loop', another: { text: 'Electricity is a runner on a track. The track must be a complete loop from the battery, through the bulb, and back. Cut the track anywhere and the runner stops.', visual: { kind: 'circuit', mode: 'single' } }},
     },
-    sources: ['Aligned with Texas TEKS 4.8C (demonstrate and describe how electrical energy travels in a closed path) and NGSS 4-PS3-4 (apply scientific ideas to design a device that converts energy from one form to another).'],
+    sources: ['Aligned with Texas TEKS 4.8C in part (demonstrate and describe how electrical energy travels in a closed path that can produce light and thermal energy; this lesson teaches how electrical energy travels only around a closed path, lighting a bulb, and leaves out thermal energy) and NGSS 4-PS3-4 (apply scientific ideas to design a device that converts energy from one form to another).'],
     generators: ['s4-conductor-or-insulator', 's4-will-it-light', 's4-conductor-or-insulator', 's4-will-it-light', 's4-find-the-break'],
   },
   {
@@ -17227,7 +17227,7 @@ function GRADE4_SCIENCE_MODULES() { return [
       keyIdea: 'Weathering breaks rock. Erosion carries it. Deposition drops it.\nWater, wind, ice and roots all do the work, slowly.',
       example: { kind: 'flow', steps: ['break', 'carry', 'drop'], caption: 'Weathering breaks rock, erosion carries it, deposition drops it somewhere new.' , formula: 'break, carry, drop', another: 'Rain breaks a rock into sand over years: weathering. A river carries the sand away: erosion. The river slows and drops it at the mouth: deposition. Break, carry, drop.'},
     },
-    sources: ['Aligned with Texas TEKS 4.10B (model and describe slow changes to Earth\'s surface caused by weathering, erosion, and deposition) and NGSS 4-ESS2-1 (make observations to provide evidence of the effects of weathering or the rate of erosion).'],
+    sources: ['Aligned with Texas TEKS 4.10B (model and describe slow changes to Earth\'s surface caused by weathering, erosion, and deposition from water, wind, and ice) and NGSS 4-ESS2-1 (make observations to provide evidence of the effects of weathering or the rate of erosion).'],
     generators: ['s4-which-step', 's4-what-caused', 's4-which-step', 's4-what-caused', 's4-order-steps'],
   },
   {
@@ -17292,7 +17292,7 @@ function GRADE4_SCIENCE_MODULES() { return [
       keyIdea: 'A food web links many chains; arrows run from the eaten to the eater, plants sit at the base, and a web bends where a chain would break.',
       example: { kind: 'flow', steps: ['grass', 'mouse', 'hawk'], caption: 'One chain inside the web; the same hawk has another chain through the snake.', another: ['Write every animal in a meadow on a card and connect them with string, eater to eaten. The strings cross everywhere. Pull one card and watch how many strings sag.', { text: 'A chain has one road from grass to hawk; a web has many. Close one road and the traffic finds another, until too many roads close at once.', visual: { kind: 'twoway', a: 'a chain', b: 'a web', top: 'one road', bottom: 'many roads' } }, 'The arrows point the way the energy travels, which is toward the mouth. Get the direction right and the web reads itself.'] },
     },
-    sources: ['Aligned with TEKS 4.12B in part (describe the cycling of matter and flow of energy through food webs, including the roles of the Sun, producers, consumers, and decomposers; this lesson teaches the flow of energy and the cycling of matter through food webs and the roles of producers, consumers and decomposers, and leaves out the Sun\'s) and NGSS 5-LS2-1.'],
+    sources: ['Aligned with TEKS 4.12B in part (describe the cycling of matter and flow of energy through food webs, including the roles of the Sun, producers, consumers, and decomposers; this lesson teaches the flow of energy through food webs, from the eaten to the eater, and the cycling of matter, with plants at the base and decomposers returning dead matter to the soil, and leaves out the roles of the Sun, producers and consumers) and NGSS 5-LS2-1.'],
     generators: ['sc4-food-webs', 'sc4-food-webs', 'sc4-food-webs', 'sc4-food-webs', 'sc4-food-webs'],
   },
 ]; }
@@ -17574,7 +17574,7 @@ function GRADE8_SCIENCE_MODULES() { return [
       keyIdea: 'Things keep doing what they are doing until a force acts.\nForce equals mass times acceleration.\nEvery push has an equal push back.',
       example: { kind: 'forces', caption: 'The same push moves the light cart faster than the heavy one: force equals mass times acceleration.' , formula: 'F = m × a', another: [{ text: 'Three sentences:\n• **First law:** things keep doing what they are doing until something pushes them.\n• **Second law:** a bigger push, or a lighter thing, means a bigger speed-up: F = m × a.\n• **Third law:** every push gets an equal push back.', visual: { kind: 'forces' } }, 'Ride in a car. When it brakes, you keep going forward: first law. A heavy truck needs a bigger engine for the same speed-up: second law. Push a wall and the wall pushes back: third law.']},
     },
-    sources: ['Aligned with Texas TEKS 8.7B (investigate and describe how Newton\'s three laws of motion act simultaneously within systems such as in vehicle restraints, sports activities, amusement park rides, Earth\'s tectonic activities, and rocket launches) and NGSS MS-PS2-2 (plan an investigation to provide evidence that the change in an object\'s motion depends on the sum of the forces and the mass).'],
+    sources: ['Aligned with Texas TEKS 8.7A in part (calculate and analyze how the acceleration of an object is dependent upon the net force acting on the object and the mass of the object using Newton\'s Second Law of Motion; this lesson teaches calculating and analyzing acceleration from force and mass with force = mass x acceleration, and leaves out the net force, the sum of the forces on an object) and 8.7B in part (investigate and describe how Newton\'s three laws of motion act simultaneously within systems such as in vehicle restraints, sports activities, amusement park rides, Earth\'s tectonic activities, and rocket launches; this lesson describes the three laws at work together in one system, a car, and leaves out investigating them), and NGSS MS-PS2-2 (plan an investigation to provide evidence that the change in an object\'s motion depends on the sum of the forces and the mass).'],
     generators: ['s8-which-law', 's8-f-equals-ma', 's8-which-law', 's8-f-equals-ma', 's8-more-mass'],
   },
   {
@@ -17610,7 +17610,7 @@ function GRADE8_SCIENCE_MODULES() { return [
       keyIdea: 'Moon, planet, solar system, galaxy, universe: each layer is inside the next.\nDistances are measured in light-years, so looking far is looking back in time.',
       example: { kind: 'flow', steps: ['Sun', '8 light minutes', 'Earth'], caption: 'Sunlight takes eight minutes to reach us. You see the sun as it was eight minutes ago.' , formula: '8 light minutes', another: 'Nesting boxes. The moon circles the Earth; the Earth circles the sun; the sun is one star in the galaxy; the galaxy is one of billions. Each box is unimaginably bigger than the last.'},
     },
-    sources: ['Aligned with Texas TEKS 8.9B in part (categorize galaxies as spiral, elliptical, and irregular and locate Earth\'s solar system within the Milky Way galaxy; this lesson teaches where Earth\'s solar system sits within the Milky Way galaxy, and leaves out categorizing galaxies as spiral, elliptical and irregular) and NGSS MS-ESS1-2 (develop and use a model to describe the role of gravity in the motions within galaxies and the solar system).'],
+    sources: ['Aligned with Texas TEKS 8.9B in part (categorize galaxies as spiral, elliptical, and irregular and locate Earth\'s solar system within the Milky Way galaxy; this lesson teaches that the Sun is one of hundreds of billions of stars in the Milky Way, our galaxy, and leaves out categorizing galaxies as spiral, elliptical and irregular and where in the Milky Way the solar system sits) and NGSS MS-ESS1-2 (develop and use a model to describe the role of gravity in the motions within galaxies and the solar system).'],
     generators: ['s8-inside-which', 's8-light-time', 's8-inside-which', 's8-light-time', 's8-biggest-of'],
   },
   {
@@ -17987,7 +17987,7 @@ function GRADE11_SCIENCE_MODULES() { return [
       keyIdea: 'Kinetic is energy of motion; potential is energy of position.\nOne turns into the other, and nothing is lost.',
       example: { kind: 'growthbars', values: [1, 4, 9, 16], labels: ['v = 1', 'v = 2', 'v = 3', 'v = 4'], caption: 'Double the speed and the kinetic energy quadruples, because speed is squared.' , formula: 'KE = ½ m v²', another: 'A ball held high has stored energy, potential, like a wound spring. Drop it and the stored energy becomes moving energy, kinetic. Double the speed and the kinetic energy quadruples, because speed is squared.'},
     },
-    sources: ['Aligned with Texas TEKS Phys.7B (investigate and calculate mechanical, kinetic, and potential energy of a system) and NGSS HS-PS3-1 (create a computational model to calculate the change in the energy of one component in a system).'],
+    sources: ['Aligned with Texas TEKS Phys.7B in part (investigate and calculate mechanical, kinetic, and potential energy of a system; this lesson teaches calculating kinetic and potential energy and how one turns into the other, and leaves out mechanical energy, their sum) and NGSS HS-PS3-1 (create a computational model to calculate the change in the energy of one component in a system).'],
     generators: ['s11-potential', 's11-kinetic', 's11-potential', 's11-kinetic', 's11-which-energy'],
   },
   {
@@ -18042,7 +18042,7 @@ function GRADE11_SCIENCE_MODULES() { return [
       keyIdea: 'Momentum is mass times velocity.\nIn a collision, total momentum before equals total momentum after.',
       example: { kind: 'momentum', caption: 'Same speed, more mass, more momentum: the truck is harder to stop than the bike.' , formula: 'p = m × v', another: { text: 'Momentum is how hard something is to stop. A bike and a truck at the same speed: the truck has far more mass, so far more momentum, and it takes far more to stop it.', visual: { kind: 'momentum' } }},
     },
-    sources: ['Aligned with Texas TEKS Phys.5D (calculate and describe the conservation of momentum in one dimension) and NGSS HS-PS2-2 (use mathematical representations to support the claim that the total momentum of a system is conserved when there is no net force).'],
+    sources: ['Aligned with Texas TEKS Phys.7D in part (calculate and describe the impulse and momentum of objects in physical systems such as automobile safety features, athletics, and rockets; this lesson teaches calculating and describing momentum, mass times velocity, in collisions and in a rocket, and leaves out impulse) and Phys.7E in part (analyze the conservation of momentum qualitatively in inelastic and elastic collisions in one dimension using models, diagrams, and simulations; this lesson teaches that total momentum is conserved in a collision in one dimension, and leaves out telling inelastic from elastic collisions), and NGSS HS-PS2-2 (use mathematical representations to support the claim that the total momentum of a system is conserved when there is no net force).'],
     generators: ['s11-momentum', 's11-after-collision', 's11-momentum', 's11-after-collision', 's11-same-momentum'],
   },
   {
@@ -18097,7 +18097,7 @@ function GRADE11_SCIENCE_MODULES() { return [
       keyIdea: 'Series is one path, so one break darkens everything and resistances add.\nParallel is separate paths, so the rest stay lit and the flow is easier.',
       example: { kind: 'circuit', mode: 'both', caption: 'Series: one path, and one broken bulb darkens all. Parallel: many paths, and the rest stay lit.' , formula: 'one path or many', another: { text: 'Christmas lights. In an old string, one dead bulb darkened the whole line: series, one path. In a new string, one bulb can die and the rest stay lit: parallel, many paths.', visual: { kind: 'circuit', mode: 'both' } }},
     },
-    sources: ['Aligned with Texas TEKS Phys.5F (design, construct, and calculate in terms of current through, potential difference across, resistance of, and power used by electric circuit elements connected in both series and parallel combinations) and NGSS HS-PS3-5.'],
+    sources: ['Aligned with Texas TEKS Phys.6E in part (calculate current through, potential difference across, resistance of, and power used by electric circuit elements connected in both series and parallel circuits using Ohm\'s law; this lesson teaches circuits in series and in parallel and calculating the resistance of elements in series, and leaves out calculating current, potential difference and power, and Ohm\'s law) and NGSS HS-PS3-5.'],
     generators: ['s11-series-or-parallel', 's11-bulb-burns-out', 's11-series-or-parallel', 's11-series-resistance', 's11-bulb-burns-out'],
   },
 ]; }
@@ -18211,7 +18211,7 @@ function GRADE12_SCIENCE_MODULES() { return [
       keyIdea: 'Wind drives surface currents; cold salty water sinks and drives deep ones.\nCurrents carry heat, which is why coasts have the climates they do.',
       example: { kind: 'ocean', caption: 'Cold, salty water is heavy and sinks; it slides along the bottom while warm water flows back on top.' , formula: 'cold and salty sinks', another: { text: 'Cold, salty water is heavy, so it sinks and creeps along the sea floor. Warm water is light, so it flows back along the top. The ocean is a slow conveyor belt driven by weight.', visual: { kind: 'ocean' } }},
     },
-    sources: ['Aligned with Texas TEKS ESS.10C in part (analyze how global surface ocean circulation is the result of wind, tides, the Coriolis effect, water density differences, and the shape of the ocean basins; this lesson teaches surface currents as the result of wind and density differences, and leaves out tides, the Coriolis effect and the shape of the ocean basins) and ESS.10A in part (describe how the composition and structure of the oceans leads to thermohaline circulation and its periodicity; this lesson teaches how cold, salty water sinks and drives thermohaline circulation, and leaves out its periodicity), and NGSS HS-ESS2-4 (use a model to describe how variations in the flow of energy into and out of Earth\'s systems result in changes in climate).'],
+    sources: ['Aligned with Texas TEKS ESS.10C in part (analyze how global surface ocean circulation is the result of wind, tides, the Coriolis effect, water density differences, and the shape of the ocean basins; this lesson teaches surface currents as pushed by wind, and leaves out tides, the Coriolis effect, water density differences and the shape of the ocean basins) and ESS.10A in part (describe how the composition and structure of the oceans leads to thermohaline circulation and its periodicity; this lesson teaches how cold, salty water sinks and drives thermohaline circulation, and leaves out its periodicity), and NGSS HS-ESS2-4 (use a model to describe how variations in the flow of energy into and out of Earth\'s systems result in changes in climate).'],
     generators: ['s12-current-driver', 's12-why-mild', 's12-current-driver', 's12-sinks-or-rises', 's12-why-mild', 's12-ocean-facts', 's12-ocean-facts'],
   },
   {
@@ -18270,7 +18270,7 @@ function GRADE4_WRITING_MODULES() { return [
       keyIdea: 'The topic sentence says the big thing first.\nEvery sentence after it backs it up.',
       example: { kind: 'letters', text: 'big thing first', caption: 'Where the topic sentence goes.' , another: 'A topic sentence is the sign on the door. It says what is inside the room. Every sentence after it should belong in that room, or it goes in another paragraph.'},
     },
-    sources: ['Aligned with Texas TEKS 4.11B (develop drafts into a focused, structured piece of writing, including an introduction and a topic sentence) and Common Core W.4.2a (introduce a topic clearly and group related information in paragraphs).'],
+    sources: ['Aligned with Texas TEKS 4.11B in part (develop drafts into a focused, structured, and coherent piece of writing by: (i) organizing with purposeful structure, including an introduction, transitions, and a conclusion; and (ii) developing an engaging idea with relevant details; this lesson teaches organizing a paragraph around a topic sentence that introduces its one idea, with details that back it up, and leaves out transitions and a conclusion) and Common Core W.4.2a (introduce a topic clearly and group related information in paragraphs).'],
     generators: ['wr4-topic-paragraph'],
   },
   {
@@ -19428,7 +19428,7 @@ function MUSIC4_MODULES() { return [
           { text: 'Say the words with the feeling: FORTE big and loud, piano small and gentle, allegro quick and bright, a-da-gio slow and wide. The sound of the word teaches the meaning.', visual: { kind: 'flow', steps: ['adagio: slow', 'allegro: fast'] } },
           'A lullaby is piano and adagio. A parade march is forte and allegro. Try naming the dynamics and tempo of the next song you hear.'] },
     },
-    sources: ['Aligned with TEKS Fine Arts, Music, Grade 4, 117.115(b)(1)(D) (identify tempo and dynamic markings) and National Core Arts Standards MU:Re7.2.4a.'],
+    sources: ['Aligned with TEKS Fine Arts, Music, Grade 4, 117.115(b)(2)(C) in part (identify new and previously learned music symbols and terms referring to tempo; dynamics, including crescendo and decrescendo; and articulation, including staccato and legato; this lesson teaches the terms for tempo, allegro and adagio, and for dynamics, forte and piano, and leaves out their symbols, crescendo and decrescendo, and articulation, including staccato and legato) and National Core Arts Standards MU:Re7.2.4a.'],
     generators: ['mu4-words', 'mu4-words', 'mu4-words', 'mu4-words', 'mu4-words'],
   },
 ]; }
@@ -19800,7 +19800,7 @@ function HEALTH4_MODULES() { return [
           { text: 'Count your pulse for ten seconds sitting still, then after a minute of jumping jacks, then again each minute after. The numbers tell the story.', visual: { kind: 'flow', steps: ['rest: 12', 'after: 25', 'one minute: 18', 'two minutes: 13'] } },
           'An hour does not have to be one hour. Ten minutes of tag at recess, twenty on a bike, thirty at practice: it adds up.'] },
     },
-    sources: ['Aligned with TEKS Health Education 4.7 in part (identify the physical, mental, and social benefits of physical fitness; this lesson teaches the physical benefits of physical fitness, for the heart and body, and leaves out the mental and social ones) and CDC physical activity guidelines for children.'],
+    sources: ['Aligned with TEKS Health Education 4.7 in part (identify the physical, mental, and social benefits of physical fitness; this lesson teaches one physical benefit of fitness, a fit heart that settles quickly after work, with why the pulse rises and an hour of active play a day, and leaves out the mental and social benefits and the other physical ones) and CDC physical activity guidelines for children.'],
     generators: ['h4-heart', 'h4-heart', 'h4-heart', 'h4-heart', 'h4-heart'],
   },
   {
@@ -19817,7 +19817,7 @@ function HEALTH4_MODULES() { return [
           { text: 'A photo online is a letter you cannot get back from the mailbox. Decide before you post, with someone you trust, not after.', visual: { kind: 'sign', text: 'DECIDE BEFORE' } },
           'Make the last hour before bed a screen-free hour and see what happens to falling asleep in a week.'] },
     },
-    sources: ['Aligned with TEKS Health Education 4.13B (explain what information is appropriate to share and who it is appropriate to share information with in digital and online environments) and American Academy of Pediatrics media guidance.'],
+    sources: ['Aligned with TEKS Health Education 4.13B in part (explain what information is appropriate to share and who it is appropriate to share information with in digital and online environments; this lesson teaches what not to share online, an address or a school, and deciding what to share with a trusted adult\'s help, and leaves out who it is appropriate to share information with) and American Academy of Pediatrics media guidance.'],
     generators: ['h4-screens', 'h4-screens', 'h4-screens', 'h4-screens', 'h4-screens'],
   },
 ]; }
@@ -20066,7 +20066,7 @@ function TECH6_MODULES() { return [
           { text: 'A model is like a sieve that keeps the common shape and lets the details fall through. Whiskers stay; the sofa falls.', visual: { kind: 'flow', steps: ['many pictures', 'keep what is shared', 'drop what is particular', 'a pattern'] } },
           'Autocomplete on a phone is a small language model: it has seen which word usually follows the one you typed. A chatbot is the same idea grown enormous.'] },
     },
-    sources: ['Aligned with TEKS Technology Applications 126.17(b)(1)(B) (analyze the patterns and sequences found in visual representations of data) and 126.17(b)(1)(C) (define abstraction and distinguish between generalized information and specific information), and CSTA K-12 CS Standards 2-DA-09.'],
+    sources: ['Aligned with TEKS Technology Applications 126.17(c)(1)(B) in part (analyze the patterns and sequences found in visual representations such as learning maps, concept maps, or other representations of data; this lesson teaches how a program finds the patterns in many labeled examples, a representation of data, and leaves out analyzing the patterns and sequences in visual representations such as learning maps and concept maps) and 126.17(c)(1)(C) in part (define abstraction and distinguish between generalized information and specific information in the context of solving a problem or completing a task; this lesson teaches telling generalized information from specific information, a model keeping what its examples share and dropping what belongs to one picture, and leaves out defining abstraction by name), and CSTA K-12 CS Standards 2-DA-09.'],
     generators: ['t6-learn', 't6-learn', 't6-learn', 't6-learn', 't6-learn'],
   },
   {
@@ -20083,7 +20083,7 @@ function TECH6_MODULES() { return [
           { text: 'A confident tone is the easiest thing to learn from a pile of writing, because almost everything in it was written with confidence. So the tone tells you nothing about the facts.', visual: { kind: 'flow', steps: ['sounds sure', 'is it true?', 'look it up'] } },
           'The habit that protects you is small: for anything you will repeat, act on or hand in, find where it came from first.'] },
     },
-    sources: ['Aligned with TEKS Technology Applications 126.17(c)(9)(D) (describe how information can be exaggerated or misrepresented online) and CSTA K-12 CS Standards 2-DA-08.'],
+    sources: ['Aligned with TEKS Technology Applications 126.17(c)(9)(D) in part (describe how information can be exaggerated or misrepresented online; this lesson teaches how a model\'s answer can misrepresent the facts, a made-up date, name or quote that sounds sure, and leaves out the other ways information is exaggerated or misrepresented online) and CSTA K-12 CS Standards 2-DA-08.'],
     generators: ['t6-sure', 't6-sure', 't6-sure', 't6-sure', 't6-sure'],
   },
   {
@@ -20100,7 +20100,7 @@ function TECH6_MODULES() { return [
           { text: 'A speech tool trained on a few accents mishears the rest, and it will keep doing so until voices like theirs are in the pile. The fix is more examples, not a faster machine.', visual: { kind: 'bar', parts: 6, shaded: 1 } },
           'Being right on average hides who is wronged. Always ask: right for whom, and wrong for whom?'] },
     },
-    sources: ['Aligned with TEKS Technology Applications 126.17(b)(9)(A) (practice safe, ethical, and positive online behaviors) and CSTA K-12 CS Standards 2-IC-21 (discuss issues of bias and accessibility in the design of existing technologies).'],
+    sources: ['Aligned with CSTA K-12 CS Standards 2-IC-21 (discuss issues of bias and accessibility in the design of existing technologies).'],
     generators: ['t6-fair', 't6-fair', 't6-fair', 't6-fair', 't6-fair'],
   },
   {
@@ -20117,7 +20117,7 @@ function TECH6_MODULES() { return [
           { text: 'Ask the tool to quiz you, then close it and answer from your own head. The tool is a coach, and a coach does not run the race for you.', visual: { kind: 'flow', steps: ['ask for a quiz', 'close the tool', 'answer yourself', 'check'] } },
           'Every tool you meet after this one will be new. The questions stay the same: what is it doing, is it right, and who is deciding?'] },
     },
-    sources: ['Aligned with TEKS Technology Applications 126.17(b)(8)(A) (identify the impact of a digital footprint), 126.17(b)(9)(B) (discuss and define intellectual property and associated terms, including copyright law) and 126.17(b)(4)(C) (transfer current knowledge to the learning of newly encountered technologies), and CSTA K-12 CS Standards 2-IC-23 and 2-IC-20.'],
+    sources: ['Aligned with TEKS Technology Applications 126.17(c)(8)(A) (identify the impact of a digital footprint), 126.17(c)(9)(A) in part (adhere to local acceptable use policy (AUP) and practice safe, ethical, and positive online behaviors; this lesson teaches safe and ethical habits with an AI tool, typing nothing private and crediting the work inside, and leaves out the local acceptable use policy and other online behaviors), 126.17(c)(9)(B) in part (discuss and define intellectual property and associated terms, including copyright law, permission, fair use, creative commons, open source, and public domain; this lesson teaches intellectual property and copyright law, and leaves out permission, fair use, creative commons, open source and public domain) and 126.17(c)(4)(C) (transfer current knowledge to the learning of newly encountered technologies), and CSTA K-12 CS Standards 2-IC-23 and 2-IC-20.'],
     generators: ['t6-charge', 't6-charge', 't6-charge', 't6-charge', 't6-charge'],
   },
 ]; }
@@ -23454,7 +23454,7 @@ function TECH3_MODULES() { return [
           { text: 'Think of a vending machine: the buttons are inputs, the snack is the output, and the machine\'s rules in between are its program.', visual: { kind: 'flow', steps: ['press B4', 'the rules run', 'the snack drops'] } },
           'Your body works the same way: eyes and ears are inputs, your voice and hands are outputs, and your brain follows the steps in between.'] },
     },
-    sources: ['Aligned with TEKS Technology Applications 126.8(b)(1)(A) (identify and use components of a computer system) and CSTA K-12 CS Standards 1B-CS-01.'],
+    sources: ['Aligned with CSTA K-12 CS Standards 1B-CS-01.'],
     generators: ['t3-parts', 't3-parts', 't3-parts', 't3-parts', 't3-parts'],
   },
   {

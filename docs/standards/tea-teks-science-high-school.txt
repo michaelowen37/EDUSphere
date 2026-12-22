@@ -214,7 +214,7 @@ ESS.2B	analyze data by identifying significant statistical features, patterns, s
 ESS.2C	use mathematical calculations to assess quantitative relationships in data; and
 ESS.2D	evaluate experimental and engineering designs.
 ## ESS.3 Scientific and engineering practices. The student develops evidence-based explanations and communicates findings, conclusions, and proposed solutions. The student is expected to:
-ESS.3A	develop explanations and propose solutions supported by data and models consistent with scientific ideas, principles, andtheories;
+ESS.3A	develop explanations and propose solutions supported by data and models consistent with scientific ideas, principles, and theories;
 ESS.3B	communicate explanations and solutions individually and collaboratively in a variety of settings and formats; and
 ESS.3C	engage respectfully in scientific argumentation using applied scientific explanations and empirical evidence.
 ## ESS.4 Scientific and engineering practices. The student knows the contributions of scientists and recognizes the importance of scientific research and innovation on society. The student is expected to:

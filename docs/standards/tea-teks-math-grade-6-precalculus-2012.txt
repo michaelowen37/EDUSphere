@@ -20,7 +20,7 @@
 6.2B	identify a number, its opposite, and its absolute value;
 6.2C	locate, compare, and order integers and rational numbers using a number line;
 6.2D	order a set of rational numbers arising from mathematical and real-world contexts; and
-6.2E	extend representations for division to include fraction notation such as a/b represents the same number as a ÷ b where b is not equal to 0.
+6.2E	extend representations for division to include fraction notation such as a/b represents the same number as a ÷ b where b ≠ 0.
 ## 6.3 Number and operations. The student applies mathematical process standards to represent addition, subtraction, multiplication, and division while solving problems and justifying solutions. The student is expected to:
 6.3A	recognize that dividing by a rational number and multiplying by its reciprocal result in equivalent values;
 6.3B	determine, with and without computation, whether a quantity is increased or decreased when multiplied by a fraction, including values greater than or less than one;
@@ -101,7 +101,7 @@ P.2H	graph arcsin x and arccos x and describe the limitations on the domain;
 P.2I	determine and analyze the key features of exponential, logarithmic, rational, polynomial, power, trigonometric, inverse trigonometric, and piecewise defined functions, including step functions such as domain, range, symmetry, relative maximum, relative minimum, zeros, asymptotes, and intervals over which the function is increasing or decreasing;
 P.2J	analyze and describe end behavior of functions, including exponential, logarithmic, rational, polynomial, and power functions, using infinity notation to communicate this characteristic in mathematical and real-world problems;
 P.2K	analyze characteristics of rational functions and the behavior of the function around the asymptotes, including horizontal, vertical, and oblique asymptotes;
-P.2L	determine various types of discontinuities in the interval (-[infinity],[infinity]) as they relate to functions and explore the limitations of the graphing calculator as it relates to the behavior of the function around discontinuities;
+P.2L	determine various types of discontinuities in the interval (-∞, ∞) as they relate to functions and explore the limitations of the graphing calculator as it relates to the behavior of the function around discontinuities;
 P.2M	describe the left-sided behavior and the right-sided behavior of the graph of a function around discontinuities;
 P.2N	analyze situations modeled by functions, including exponential, logarithmic, rational, polynomial, and power functions, to solve real-world problems;
 P.2O	develop and use a sinusoidal function that models a situation in mathematical and real-world problems; and

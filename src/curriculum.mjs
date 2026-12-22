@@ -1390,6 +1390,7 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: '2.2B.i', text: 'Decoding words with short, long, or variant vowels, trigraphs, and blends.', moduleIds: ['vowel-teams'] },
       { framework: 'TEKS', code: '2.2B.iii', text: 'Decoding multisyllabic words with closed syllables; open syllables; VCe syllables; vowel teams, including digraphs and diphthongs; r-controlled syllables; and final stable syllables.', moduleIds: ['two-syllable-words'] },
       { framework: 'TEKS', code: '2.2B.iv', text: 'Decoding compound words, contractions, and common abbreviations.', moduleIds: ['two-syllable-words'] },
+      { framework: 'TEKS', code: '2.2B.v', text: 'Decoding words using knowledge of syllable division patterns such as VCCV, VCV, and VCCCV.', moduleIds: ['two-syllable-words'] },
       { framework: 'TEKS', code: '2.3B', text: 'Use context within and beyond a sentence to determine the meaning of unfamiliar words.', moduleIds: ['word-meaning-from-context'] },
       { framework: 'TEKS', code: '2.7C', text: 'Use text evidence to support an appropriate response.', moduleIds: ['reading-for-meaning'] },
       { framework: 'CCSS', code: 'RF.2.3.B', text: 'Know spelling-sound correspondences for additional common vowel teams.', moduleIds: ['vowel-teams'] },
@@ -1429,7 +1430,6 @@ export const CURRICULUM = [
       { framework: 'CCSS', code: 'RL.4.1', text: 'Refer to details and examples in a text when explaining what the text says explicitly and when drawing inferences.', moduleIds: ['making-inferences'] },
       { framework: 'CCSS', code: 'L.4.5a', text: 'Explain the meaning of simple similes and metaphors in context.', moduleIds: ['similes-and-metaphors'] },
       { framework: 'CCSS', code: 'RI.4.5', text: 'Describe the overall structure of events, ideas, concepts, or information in a text.', moduleIds: ['text-structure'] },
-      { framework: 'TEKS', code: '4.3A', text: 'Use print or digital resources to determine meaning, syllabication, and pronunciation.', moduleIds: ['dictionary-skills'] },
       { framework: 'CCSS', code: 'L.4.4c', text: 'Consult reference materials, both print and digital, to find the pronunciation and determine or clarify the precise meaning of key words and phrases.', moduleIds: ['dictionary-skills'] },
       { framework: 'TEKS', code: '4.9D.ii', text: 'Features such as pronunciation guides and diagrams to support understanding.', moduleIds: ['text-features'] },
       { framework: 'CCSS', code: 'RI.4.7', text: 'Interpret information presented visually, orally, or quantitatively and explain how it contributes to an understanding of the text.', moduleIds: ['text-features'] },
@@ -1491,7 +1491,7 @@ export const CURRICULUM = [
     grade: '5', subject: 'Reading', status: 'ready',
     source: 'Texas Essential Knowledge and Skills, English Language Arts and Reading, Grade 5 (2017); Common Core State Standards, ELA Grade 5',
     standards: [
-      { framework: 'TEKS', code: '5.8A', text: 'Infer multiple themes within a text using textevidence.', moduleIds: ['theme'] },
+      { framework: 'TEKS', code: '5.8A', text: 'Infer multiple themes within a text using text evidence.', moduleIds: ['theme'] },
       { framework: 'TEKS', code: '5.10E', text: 'Identify and understand the use of literary devices, including first- or third-person point of view.', moduleIds: ['point-of-view'] },
       { framework: 'TEKS', code: '5.10D', text: 'Describe how the author\'s use of imagery, literal and figurative language such as simile and metaphor, and sound devices achieves specific purposes.', moduleIds: ['idioms'] },
       { framework: 'TEKS', code: '5.6F', text: 'Make inferences and use evidence to support understanding.', moduleIds: ['text-evidence'] },
@@ -1529,7 +1529,7 @@ export const CURRICULUM = [
       // grade 1's plan; a money code a money course's plan already lists stays there. The plan is planned until every row has a lesson.
       { framework: 'TEKS', code: '6.2A', text: 'Classify whole numbers, integers, and rational numbers using a visual representation such as a Venn diagram to describe relationships between sets of numbers.', moduleIds: [] },
       { framework: 'TEKS', code: '6.2C', text: 'Locate, compare, and order integers and rational numbers using a number line.', moduleIds: [] },
-      { framework: 'TEKS', code: '6.2E', text: 'Extend representations for division to include fraction notation such as a/b represents the same number as a ÷ b where b is not equal to 0.', moduleIds: [] },
+      { framework: 'TEKS', code: '6.2E', text: 'Extend representations for division to include fraction notation such as a/b represents the same number as a ÷ b where b ≠ 0.', moduleIds: [] },
       { framework: 'TEKS', code: '6.3A', text: 'Recognize that dividing by a rational number and multiplying by its reciprocal result in equivalent values.', moduleIds: [] },
       { framework: 'TEKS', code: '6.3B', text: 'Determine, with and without computation, whether a quantity is increased or decreased when multiplied by a fraction, including values greater than or less than one.', moduleIds: [] },
       { framework: 'TEKS', code: '6.3C', text: 'Represent integer operations with concrete models and connect the actions with the models to standardized algorithms.', moduleIds: [] },
@@ -1573,7 +1573,7 @@ export const CURRICULUM = [
     standards: [
       { framework: 'TEKS', code: '6.8E.i', text: 'Identifying the claim.', moduleIds: ['claims-and-reasons'] },
       { framework: 'TEKS', code: '6.9F', text: 'Analyze how the author\'s use of language contributes to mood and voice.', moduleIds: ['tone-and-mood'] },
-      { framework: 'TEKS', code: '6.2A', text: 'Use print or digital resources to determine the meaning, syllabication, pronunciation, word origin, and part of speech.', moduleIds: ['word-roots'] },
+      { framework: 'TEKS', code: '6.2C', text: 'Determine the meaning and usage of grade-level academic English words derived from Greek and Latin roots such as mis/mit, bene, man, vac, scrib/script, and jur/jus.', moduleIds: ['word-roots'] },
       { framework: 'TEKS', code: '6.8D.i', text: 'The controlling idea or thesis with supporting evidence.', moduleIds: ['central-idea'] },
       { framework: 'CCSS', code: 'RI.6.8', text: 'Trace and evaluate the argument and specific claims in a text.', moduleIds: ['claims-and-reasons'] },
       { framework: 'CCSS', code: 'RL.6.4', text: 'Determine the meaning of words and phrases as they are used in a text, including the impact of a specific word choice on meaning and tone.', moduleIds: ['tone-and-mood'] },
@@ -1726,6 +1726,7 @@ export const CURRICULUM = [
       { framework: 'CCSS', code: 'L.8.5a', text: 'Interpret figures of speech, including literary, biblical, and mythological allusions, in context.', moduleIds: ['allusions'] },
       { framework: 'CCSS', code: 'RI.8.2', text: 'Determine a central idea of a text and provide an objective summary of the text.', moduleIds: ['objective-summary'] },
       { framework: 'TEKS', code: '8.9A', text: 'Explain the author\'s purpose and message within a text.', moduleIds: ['purpose-and-bias'] },
+      { framework: 'TEKS', code: '8.12H.i', text: 'Reliability, credibility, and bias, including omission.', moduleIds: ['purpose-and-bias'] },
       { framework: 'TEKS', code: '8.7A', text: 'Analyze how themes are developed through the interaction of characters and events.', moduleIds: ['theme-across-texts'] },
       { framework: 'CCSS', code: 'RI.8.6', text: 'Determine an author\'s point of view or purpose in a text.', moduleIds: ['purpose-and-bias'] },
       { framework: 'CCSS', code: 'RL.8.2', text: 'Determine a theme or central idea of a text and analyze its development.', moduleIds: ['theme-across-texts'] },
@@ -1812,7 +1813,7 @@ export const CURRICULUM = [
     source: 'Texas Essential Knowledge and Skills, English III (2017); Common Core State Standards, ELA Grades 11-12',
     standards: [
       { framework: 'TEKS', code: 'E3.7E.ii', text: 'Various types of evidence and treatment of counterarguments, including concessions and rebuttals.', moduleIds: ['counterclaims', 'enough-evidence'] },
-      { framework: 'TEKS', code: 'E3.8D', text: 'Analyze how the author\'s use of language achieves specific purposes, including satire.', moduleIds: ['satire'] },
+      { framework: 'TEKS', code: 'E3.8E', text: 'Evaluate the use of literary devices such as paradox, satire, and allegory to achieve specific purposes.', moduleIds: ['satire'] },
       { framework: 'TEKS', code: 'E3.8F', text: 'Evaluate how the author\'s diction and syntax contribute to the mood, voice, and tone of a text.', moduleIds: ['sentence-structure'] },
       { framework: 'CCSS', code: 'RI.11-12.6', text: 'Determine an author\'s point of view or purpose in a text in which the rhetoric is particularly effective.', moduleIds: ['counterclaims'] },
       { framework: 'CCSS', code: 'RL.11-12.6', text: 'Analyze a case in which grasping a point of view requires distinguishing what is directly stated from what is really meant (satire, sarcasm, irony, understatement).', moduleIds: ['satire'] },
@@ -1982,6 +1983,7 @@ export const CURRICULUM = [
     grade: '8', subject: 'Science', status: 'ready',
     source: 'Texas Essential Knowledge and Skills, Science, Grade 8 (2021); Next Generation Science Standards, Middle School',
     standards: [
+      { framework: 'TEKS', code: '8.7A', text: 'Calculate and analyze how the acceleration of an object is dependent upon the net force acting on the object and the mass of the object using Newton\'s Second Law of Motion.', moduleIds: ['newtons-laws'] },
       { framework: 'TEKS', code: '8.7B', text: 'Investigate and describe how Newton\'s three laws of motion act simultaneously within systems such as in vehicle restraints, sports activities, amusement park rides, Earth\'s tectonic activities, and rocket launches.', moduleIds: ['newtons-laws'] },
       { framework: 'TEKS', code: '8.6E', text: 'Investigate how mass is conserved in chemical reactions and relate conservation of mass to the rearrangement of atoms using chemical equations, including photosynthesis.', moduleIds: ['chemical-reactions'] },
       { framework: 'TEKS', code: '8.9B', text: 'Categorize galaxies as spiral, elliptical, and irregular and locate Earth\'s solar system within the Milky Way galaxy.', moduleIds: ['scale-of-the-universe'] },
@@ -1994,7 +1996,7 @@ export const CURRICULUM = [
   },
   {
     grade: '9', subject: 'Science', status: 'ready',
-    source: 'Texas Essential Knowledge and Skills, Biology (2021); Next Generation Science Standards, High School Life Science',
+    source: 'Texas Essential Knowledge and Skills, Biology (§112.42, Adopted 2020); Next Generation Science Standards, High School Life Science',
     standards: [
       { framework: 'TEKS', code: 'Bio.7A', text: 'Identify components of DNA, explain how the nucleotide sequence specifies some traits of an organism, and examine scientific explanations for the origin of DNA.', moduleIds: ['dna-and-genes'] },
       { framework: 'TEKS', code: 'Bio.8B', text: 'Predict possible outcomes of various genetic combinations using monohybrid and dihybrid crosses, including non-Mendelian traits of incomplete dominance, codominance, sex-linked traits, and multiple alleles.', moduleIds: ['punnett-squares'] },
@@ -2016,7 +2018,7 @@ export const CURRICULUM = [
   },
   {
     grade: '10', subject: 'Science', status: 'ready',
-    source: 'Texas Essential Knowledge and Skills, Chemistry (2021); Next Generation Science Standards, High School Physical Science',
+    source: 'Texas Essential Knowledge and Skills, Chemistry (§112.43, Adopted 2020); Next Generation Science Standards, High School Physical Science',
     standards: [
       { framework: 'TEKS', code: 'Chem.5A', text: 'Explain the use of chemical and physical properties in the historical development of the periodic table.', moduleIds: ['periodic-table'] },
       { framework: 'TEKS', code: 'Chem.7A', text: 'Construct an argument to support how periodic trends such as electronegativity can predict bonding between elements.', moduleIds: ['ionic-and-covalent'] },
@@ -2034,17 +2036,18 @@ export const CURRICULUM = [
   },
   {
     grade: '11', subject: 'Science', status: 'ready',
-    source: 'Texas Essential Knowledge and Skills, Physics (2021); Next Generation Science Standards, High School Physical Science',
+    source: 'Texas Essential Knowledge and Skills, Physics (§112.45, Adopted 2020); Next Generation Science Standards, High School Physical Science',
     standards: [
       { framework: 'TEKS', code: 'Phys.5C', text: 'Describe and analyze motion in one dimension using equations with the concepts of distance, displacement, speed, velocity, frames of reference, and acceleration.', moduleIds: ['speed-and-acceleration'] },
       { framework: 'TEKS', code: 'Phys.7B', text: 'Investigate and calculate mechanical, kinetic, and potential energy of a system.', moduleIds: ['energy-kinds'] },
       { framework: 'TEKS', code: 'Phys.8C', text: 'Investigate and analyze characteristics of waves, including velocity, frequency, amplitude, and wavelength, and calculate using the relationships between wave speed, frequency, and wavelength.', moduleIds: ['waves'] },
-      { framework: 'TEKS', code: 'Phys.6E', text: 'Calculate current through, potential difference across, resistance of, and power used by electric circuit elements connected in both series and parallel circuits using Ohm\'s law.', moduleIds: ['electricity'] },
+      { framework: 'TEKS', code: 'Phys.6E', text: 'Calculate current through, potential difference across, resistance of, and power used by electric circuit elements connected in both series and parallel circuits using Ohm\'s law.', moduleIds: ['electricity', 'series-and-parallel'] },
       { framework: 'CCSS', code: 'NGSS HS-PS2-1', text: 'Analyze data to support the claim that the net force on an object is proportional to its acceleration.', moduleIds: ['speed-and-acceleration'] },
       { framework: 'CCSS', code: 'NGSS HS-PS3-1', text: 'Create a computational model to calculate the change in the energy of one component in a system.', moduleIds: ['energy-kinds'] },
       { framework: 'CCSS', code: 'NGSS HS-PS4-1', text: 'Use mathematical representations to support a claim regarding relationships among the frequency, wavelength, and speed of waves.', moduleIds: ['waves'] },
       { framework: 'CCSS', code: 'NGSS HS-PS3-5', text: 'Develop and use a model of two objects interacting through electric or magnetic fields.', moduleIds: ['electricity', 'series-and-parallel'] },
-      { framework: 'TEKS', code: 'Phys.5D', text: 'Calculate and describe the conservation of momentum in one dimension.', moduleIds: ['momentum'] },
+      { framework: 'TEKS', code: 'Phys.7D', text: 'Calculate and describe the impulse and momentum of objects in physical systems such as automobile safety features, athletics, and rockets.', moduleIds: ['momentum'] },
+      { framework: 'TEKS', code: 'Phys.7E', text: 'Analyze the conservation of momentum qualitatively in inelastic and elastic collisions in one dimension using models, diagrams, and simulations.', moduleIds: ['momentum'] },
       { framework: 'TEKS', code: 'Phys.7A', text: 'Calculate and explain work and power in one dimension and identify when work is and is not being done by or on a system.', moduleIds: ['work-and-power'] },
       { framework: 'TEKS', code: 'Phys.8D', text: 'Investigate behaviors of waves, including reflection, refraction, diffraction, interference, standing wave, the Doppler effect and polarization and superposition.', moduleIds: ['light-and-optics'] },
       { framework: 'CCSS', code: 'NGSS HS-PS2-2', text: 'Use mathematical representations to support the claim that the total momentum of a system of objects is conserved when there is no net force on the system.', moduleIds: ['momentum'] },
@@ -2054,7 +2057,7 @@ export const CURRICULUM = [
   },
   {
     grade: '12', subject: 'Science', status: 'ready',
-    source: 'Texas Essential Knowledge and Skills, Earth and Space Science (2021); Next Generation Science Standards, High School Earth and Space Science',
+    source: 'Texas Essential Knowledge and Skills, Earth Systems Science (§112.49, Adopted 2021); Next Generation Science Standards, High School Earth and Space Science',
     standards: [
       { framework: 'TEKS', code: 'ESS.11A', text: 'Analyze how energy transfer through Milankovitch cycles, albedo, and differences in atmospheric and surface absorption are mechanisms of climate.', moduleIds: ['climate-and-weather'] },
       { framework: 'TEKS', code: 'ESS.12E', text: 'Predict how human use of Texas\'s naturally occurring resources such as fossil fuels, minerals, soil, solar energy, and wind energy directly and indirectly changes the cycling of matter and energy through Earth\'s systems.', moduleIds: ['human-impact'] },
@@ -2098,7 +2101,7 @@ export const CURRICULUM = [
     grade: '2', subject: 'Writing', status: 'ready',
     source: 'Texas Essential Knowledge and Skills, English Language Arts and Reading, Grade 2 (2017); Common Core State Standards, Grade 2',
     standards: [
-      { framework: 'TEKS', code: '2.11D', text: 'Edit drafts using standard English conventions, including: (i) complete sentences with subject-verb agreement; (ii) past, present, and future verb tense; (iii) singular, plural, common, and proper nouns; (iv) adjectives, including articles; (v) adverbs that convey time and adverbs that convey place; (vi) prepositions and prepositional phrases; (vii) pronouns, including subjective, objective, and possessive cases; (viii) coordinating conjunctions to form compound subjects and predicates; (ix) capitalization of months, days of the week, and the salutation and conclusion of a letter; (x) end punctuation, apostrophes in contractions, and commas with items in a series and in dates;and (xi) correct spelling of words with grade-appropriate orthographic patterns and rules and high-frequency words.', moduleIds: ['complete-sentences', 'describing-sentences'] },
+      { framework: 'TEKS', code: '2.11D', text: 'Edit drafts using standard English conventions, including: (i) complete sentences with subject-verb agreement; (ii) past, present, and future verb tense; (iii) singular, plural, common, and proper nouns; (iv) adjectives, including articles; (v) adverbs that convey time and adverbs that convey place; (vi) prepositions and prepositional phrases; (vii) pronouns, including subjective, objective, and possessive cases; (viii) coordinating conjunctions to form compound subjects and predicates; (ix) capitalization of months, days of the week, and the salutation and conclusion of a letter; (x) end punctuation, apostrophes in contractions, and commas with items in a series and in dates; and (xi) correct spelling of words with grade-appropriate orthographic patterns and rules and high-frequency words.', moduleIds: ['complete-sentences', 'describing-sentences'] },
       { framework: 'TEKS', code: '2.12A', text: 'Compose literary texts, including personal narratives and poetry.', moduleIds: ['tell-a-story-2'] },
       { framework: 'CCSS', code: 'L.2.1f', text: 'Produce, expand, and rearrange complete simple and compound sentences.', moduleIds: ['complete-sentences'] },
       { framework: 'CCSS', code: 'W.2.3', text: 'Write narratives in which they recount a well-elaborated event or short sequence of events.', moduleIds: ['describing-sentences', 'tell-a-story-2'] },
@@ -2109,7 +2112,7 @@ export const CURRICULUM = [
     source: 'Texas Essential Knowledge and Skills, English Language Arts and Reading, Grade 3 (2017); Common Core State Standards, Grade 3',
     standards: [
       { framework: 'TEKS', code: '3.11B', text: 'Develop drafts into a focused, structured, and coherent piece of writing by: (i) organizing with purposeful structure, including an introduction and a conclusion; and (ii) developing an engaging idea with relevant details.', moduleIds: ['paragraph-shape'] },
-      { framework: 'TEKS', code: '3.12B', text: 'Compose informational texts, including brief compositions that convey information about a topic, using a clear central idea andgenre characteristics and craft.', moduleIds: ['explain-how'] },
+      { framework: 'TEKS', code: '3.12B', text: 'Compose informational texts, including brief compositions that convey information about a topic, using a clear central idea and genre characteristics and craft.', moduleIds: ['explain-how'] },
       { framework: 'TEKS', code: '3.12C', text: 'Compose argumentative texts, including opinion essays, using genre characteristics and craft.', moduleIds: ['give-a-reason'] },
       { framework: 'CCSS', code: 'W.3.2a', text: 'Introduce a topic and group related information together.', moduleIds: ['paragraph-shape'] },
       { framework: 'CCSS', code: 'W.3.2', text: 'Write informative or explanatory texts to examine a topic and convey ideas and information clearly.', moduleIds: ['explain-how'] },
@@ -2395,7 +2398,7 @@ export const CURRICULUM = [
     standards: [
       { framework: 'TEKS', code: '117.115(b)(2)(A)', text: 'Read, write, and reproduce rhythmic patterns using standard notation, including separated eighth notes, eighth- and sixteenth-note combinations, dotted half note, and previously learned note values in 2/4, 4/4, and 3/4 meters as appropriate.', moduleIds: ['note-lengths'] },
       { framework: 'TEKS', code: '117.115(b)(2)(B)', text: 'Read, write, and reproduce extended pentatonic melodic patterns using standard staff notation.', moduleIds: ['the-staff'] },
-      { framework: 'TEKS', code: '117.115(b)(1)(D)', text: 'Identify tempo and dynamic markings.', moduleIds: ['tempo-and-dynamics'] },
+      { framework: 'TEKS', code: '117.115(b)(2)(C)', text: 'Identify new and previously learned music symbols and terms referring to tempo; dynamics, including crescendo and decrescendo; and articulation, including staccato and legato.', moduleIds: ['tempo-and-dynamics'] },
       { framework: 'CCSS', code: 'NCAS MU:Pr4.2.4a', text: 'Demonstrate understanding of the structure and the elements of music in music selected for performance.', moduleIds: ['note-lengths'] },
       { framework: 'CCSS', code: 'NCAS MU:Pr4.2.4b', text: 'When analyzing selected music, read and perform using iconic and standard notation.', moduleIds: ['the-staff'] },
       { framework: 'CCSS', code: 'NCAS MU:Re7.2.4a', text: 'Demonstrate and explain how responses to music are informed by the structure and the elements of music.', moduleIds: ['tempo-and-dynamics'] },
@@ -2865,7 +2868,6 @@ export const CURRICULUM = [
     grade: '3', subject: 'Technology', status: 'ready',
     source: 'Texas Essential Knowledge and Skills, Technology Applications, Grade 3 (§126.8, Adopted 2022); CSTA K-12 Computer Science Standards, Level 1B (grades 3 to 5), the national framework, shown in the Common Core column.',
     standards: [
-      { framework: 'TEKS', code: '126.8(b)(1)(A)', text: 'Identify and use components of a computer system.', moduleIds: ['inputs-and-outputs'] },
       { framework: 'TEKS', code: '126.8(c)(2)(B)', text: 'Use a design process to create programs that include sequences, loops, and conditionals to express ideas or address a problem.', moduleIds: ['steps-in-order', 'patterns-and-loops'] },
       { framework: 'CCSS', code: 'CSTA 1B-CS-01', text: 'Describe how internal and external parts of computing devices function to form a system.', moduleIds: ['inputs-and-outputs'] },
       { framework: 'CCSS', code: 'CSTA 1B-AP-08', text: 'Compare and refine multiple algorithms for the same task.', moduleIds: ['steps-in-order'] },
@@ -3527,13 +3529,13 @@ export const CURRICULUM = [
     grade: '6', subject: 'Technology', status: 'ready',
     source: 'Texas Essential Knowledge and Skills, Technology Applications, Grade 6 (§126.17, Adopted 2022, in force from 2024-2025), the plain AI course for the 6 to 8 band; CSTA K-12 Computer Science Standards, Level 2 (grades 6 to 8), the national framework, shown in the Common Core column.',
     standards: [
-      { framework: 'TEKS', code: '126.17(b)(1)(B)', text: 'Analyze the patterns and sequences found in visual representations such as learning maps, concept maps, or other representations of data.', moduleIds: ['learning-from-examples'] },
-      { framework: 'TEKS', code: '126.17(b)(1)(C)', text: 'Define abstraction and distinguish between generalized information and specific information in the context of solving a problem or completing a task.', moduleIds: ['learning-from-examples'] },
+      { framework: 'TEKS', code: '126.17(c)(1)(B)', text: 'Analyze the patterns and sequences found in visual representations such as learning maps, concept maps, or other representations of data.', moduleIds: ['learning-from-examples'] },
+      { framework: 'TEKS', code: '126.17(c)(1)(C)', text: 'Define abstraction and distinguish between generalized information and specific information in the context of solving a problem or completing a task.', moduleIds: ['learning-from-examples'] },
       { framework: 'TEKS', code: '126.17(c)(9)(D)', text: 'Describe how information can be exaggerated or misrepresented online.', moduleIds: ['wrong-and-sure'] },
-      { framework: 'TEKS', code: '126.17(b)(9)(A)', text: 'Adhere to local acceptable use policy (AUP) and practice safe, ethical, and positive online behaviors.', moduleIds: ['fair-examples', 'staying-in-charge'] },
-      { framework: 'TEKS', code: '126.17(b)(8)(A)', text: 'Identify the impact of a digital footprint.', moduleIds: ['staying-in-charge'] },
-      { framework: 'TEKS', code: '126.17(b)(9)(B)', text: 'Discuss and define intellectual property and associated terms, including copyright law, permission, fair use, creative commons, open source, and public domain.', moduleIds: ['staying-in-charge'] },
-      { framework: 'TEKS', code: '126.17(b)(4)(C)', text: 'Transfer current knowledge to the learning of newly encountered technologies.', moduleIds: ['staying-in-charge'] },
+      { framework: 'TEKS', code: '126.17(c)(9)(A)', text: 'Adhere to local acceptable use policy (AUP) and practice safe, ethical, and positive online behaviors.', moduleIds: ['staying-in-charge'] },
+      { framework: 'TEKS', code: '126.17(c)(8)(A)', text: 'Identify the impact of a digital footprint.', moduleIds: ['staying-in-charge'] },
+      { framework: 'TEKS', code: '126.17(c)(9)(B)', text: 'Discuss and define intellectual property and associated terms, including copyright law, permission, fair use, creative commons, open source, and public domain.', moduleIds: ['staying-in-charge'] },
+      { framework: 'TEKS', code: '126.17(c)(4)(C)', text: 'Transfer current knowledge to the learning of newly encountered technologies.', moduleIds: ['staying-in-charge'] },
       { framework: 'CCSS', code: 'CSTA 2-DA-09', text: 'Refine computational models based on the data they have generated.', moduleIds: ['learning-from-examples', 'fair-examples'] },
       { framework: 'CCSS', code: 'CSTA 2-DA-08', text: 'Collect data using computational tools and transform the data to make it more useful and reliable.', moduleIds: ['wrong-and-sure'] },
       { framework: 'CCSS', code: 'CSTA 2-IC-21', text: 'Discuss issues of bias and accessibility in the design of existing technologies.', moduleIds: ['fair-examples'] },

@@ -17,7 +17,7 @@ E1.1D	participate collaboratively, building on the ideas of others, contributing
 ## E1.2 Developing and sustaining foundational language skills: listening, speaking, reading, writing, and thinking--vocabulary. The student uses newly acquired vocabulary expressively. The student is expected to:
 E1.2A	use print or digital resources such as glossaries or technical dictionaries to clarify and validate understanding of the precise and appropriate meaning of technical or discipline-based vocabulary;
 E1.2B	analyze context to distinguish between the denotative and connotative meanings of words; and
-E1.2C	determine the meaning of foreign words or phrases used frequently in English such as bona fide, caveat, carte blanche, tête-à -tête, bon appétit, and quid pro quo.
+E1.2C	determine the meaning of foreign words or phrases used frequently in English such as bona fide, caveat, carte blanche, tête-à-tête, bon appétit, and quid pro quo.
 ## E1.3 Developing and sustaining foundational language skills: listening, speaking, reading, writing, and thinking--self-sustained reading. The student reads grade-appropriate texts independently. The student is expected to self-select text and read independently for a sustained period of time.
 E1.3	self-select text and read independently for a sustained period of time.
 ## E1.4 Comprehension skills: listening, speaking, reading, writing, and thinking using multiple texts. The student uses metacognitive skills to both develop and deepen comprehension of increasingly complex texts. The student is expected to:
@@ -106,7 +106,7 @@ E2.1D	participate collaboratively, building on the ideas of others, contributing
 ## E2.2 Developing and sustaining foundational language skills: listening, speaking, reading, writing, and thinking--vocabulary. The student uses newly acquired vocabulary expressively. The student is expected to:
 E2.2A	use print or digital resources such as glossaries or technical dictionaries to clarify and validate understanding of the precise and appropriate meaning of technical or discipline-based vocabulary;
 E2.2B	analyze context to distinguish among denotative, connotative, and figurative meanings of words; and
-E2.2C	determine the meaning of foreign words or phrases used frequently in English such as pas de deux, status quo, dÃ©jÃ vu, avant-garde, and coup d'Ã©tat.
+E2.2C	determine the meaning of foreign words or phrases used frequently in English such as pas de deux, status quo, déjà vu, avant-garde, and coup d'état.
 ## E2.3 Developing and sustaining foundational language skills: listening, speaking, reading, writing, and thinking--self-sustained reading. The student reads grade-appropriate texts independently. The student is expected to self-select text and read independently for a sustained period of time.
 E2.3	self-select text and read independently for a sustained period of time.
 ## E2.4 Comprehension skills: listening, speaking, reading, writing, and thinking using multiple texts. The student uses metacognitive skills to both develop and deepen comprehension of increasingly complex texts. The student is expected to:
@@ -154,7 +154,7 @@ E2.8C	evaluate the author's use of print and graphic features to achieve specifi
 E2.8D	analyze how the author's use of language informs and shapes the perception of readers;
 E2.8E	analyze the use of literary devices such as irony, sarcasm, and motif to achieve specific purposes;
 E2.8F	analyze how the author's diction and syntax contribute to the mood, voice, and tone of a text; and
-E2.8G	analyze the purpose of rhetorical devices such as appeals, antithesis, parallelism, and shifts and the effects of logical fallacies.; and
+E2.8G	analyze the purpose of rhetorical devices such as appeals, antithesis, parallelism, and shifts and the effects of logical fallacies.
 ## E2.9 Composition: listening, speaking, reading, writing, and thinking using multiple texts--writing process. The student uses the writing process recursively to compose multiple texts that are legible and use appropriate conventions. The student is expected to:
 E2.9A	plan a piece of writing appropriate for various purposes and audiences by generating ideas through a range of strategies such as brainstorming, journaling, reading, or discussing;
 E2.9B	develop drafts into a focused, structured, and coherent piece of writing in timed and open-ended situations by: (i) using an organizing structure appropriate to purpose, audience, topic, and context; and (ii) developing an engaging idea reflecting depth of thought with specific details, examples, and commentary;

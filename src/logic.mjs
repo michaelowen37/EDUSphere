@@ -60465,6 +60465,32 @@ export const WONDER = [
     ],
     closing: 'With a grown-up, look for the moon at night. Some nights you will not find it. Is it out tonight?',
   },
+  // Pass ON (writer W), beside Push and pull (push-and-pull): can a push work with no hand on the thing? Each voice was tried before it
+  // stood: a paper cup on its side rolls away from a breath and a spoon does not; a wave made by a hand in a bath nudges a floating
+  // toy away; two wooden train cars with magnets in their ends push apart one way round and click together the other (kindergarten's
+  // Magnets says a magnet can push and pull). No voice pushes or pulls a person; the grandmother does neither, by name.
+  {
+    id: 'w-early-push-without-touching',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'You push a ball with your hand, and it rolls away. Can you push a thing without touching it?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'A paper cup lay on its side. I blew, and it rolled away from me! Dad tried too. Technically, my breath was the push.' },
+      { voice: 'An artist says', says: 'In the bath, with Mom beside me, I pushed the water. A wave carried my duck away! I think my push rode the water.' },
+      { voice: 'A grandparent of faith says', says: 'My feet stopped at the classroom door. Grandmother said, I will be right here. In I went! I believe love moves us without hands.' },
+      { voice: 'A skeptic says', says: 'My blue train car scooted away before my red one touched it! Grandpa and I found no string. I think something hid inside.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One afternoon I was helping my dad put the picnic things away, and a paper cup fell over on the kitchen table. It lay on its side. I bent down to look at it, and I must have puffed out a breath, since the cup rolled a little way from my face. I had not touched it! I told my dad that the cup had moved by itself. He said that things do not move by themselves, and he asked me what I had been doing. So we made a test. I put my hands behind my back, where they could not help. I blew on the cup, and it rolled away from me. I held my breath, and it stayed still. I went around to the other side of the table and blew, and it rolled back the other way. Every time, the cup went away from my mouth, the same way a ball went away from my hand when I pushed it. Technically, I was touching the cup after all, only not with my hand. My breath is air, and the air ran into the cup and pushed it. My dad tried it too, and his cup rolled right off the table. After that, I blew on a spoon. It did not move at all, and I wanted to know why.' },
+      { voice: 'An artist', says: 'I had a yellow duck for the bath, and my mom always sat on the stool beside the tub. One night my duck floated down to the far end, where I could not reach it. I did not want to stand up in the slippery tub. So I put my hand flat in the water, and I gave the water a push. A little round wave rolled away from my hand. It went all the way down the tub, and when it got to my duck, the duck bobbed up and slid away from me. I had pushed the water, and the water had pushed my duck! I did it again, to watch. The wave was like a wrinkle sliding along a blanket. It was there, and then it was past, and the water behind it lay flat again. My mom said that I was making waves, and I liked that. I think my push did not stay in my hand. It rode along on the water like a rider on a horse, and it got off at the duck. I never did get my duck back that way, since every wave sent it farther off. My mom reached over and got it for me.' },
+      { voice: 'A grandparent of faith', says: 'On my first morning at school, my grandmother walked me there, and I held her hand the whole way. At the door of the classroom, my feet stopped. The room was full of children I did not know, and I could not make myself go in. I thought that my grandmother would give me a little push from behind, the way I pushed my doll\'s carriage. She did not do that, and she did not pull me in by the hand, either. She bent down, and she said, I will be right here on this bench when you come out, and I will be asking God to keep you the whole time. Then she let go of my hand, and she waited. Nobody touched me at all. I stood there a little longer, and then my own feet took me through the door. I looked back one time, and she was sitting on the bench, just as she had said. I believe there is a kind of moving that hands cannot do. A promise can do it, and so can love. I believe that I was moved that morning, and that nobody had to push. When I came out at noon, my grandmother was on the bench.' },
+      { voice: 'A skeptic', says: 'My grandpa kept a few wooden train cars at his house, and I played with them after school. Each car had a little round end at the front and at the back, and the cars were supposed to stick together into a train. One day two of my cars would not stick. I slid the red car up to the blue car, and before they touched, the blue car scooted away! I had not bumped it. I tried it again, slowly, with my grandpa watching. The blue car scooted away again. I thought that there must be a trick, so we looked for one. We looked for a string, and there was no string. I looked underneath, and there were only wheels. Then my grandpa turned the red car around, back to front. This time the blue car jumped toward the red one, and they stuck with a click. So the red car could push without touching, and it could pull without touching too. My grandpa said that there was a magnet inside each end. I could not see one. I think something in there was doing the pushing, and I was not sure that I knew what a magnet does. I turned every car around, one by one, to find out which ends pushed.' },
+    ],
+    closing: 'With a grown-up, lay a paper cup on its side and blow. Which way does it go?',
+  },
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

@@ -299,12 +299,13 @@ for (const [, cs, id] of LONG_ENTRIES) {
   // standards never split from its title, and no sheet is fuller than the room above its footer. Checked for every course in
   // both frameworks, since an educator's state picks which list prints. Before pass MA the list was one sheet, and pre-K 4
   // First Steps' list ran past its bottom.
-  const { CURRICULUM } = await import('../src/curriculum.mjs');
+  // The first sheet's note on codes ahead of the classroom (pass ON, newerEditionNote) is counted in as the book draws it.
+  const { CURRICULUM, newerEditionNote } = await import('../src/curriculum.mjs');
   const overfull = []; let sheetsCounted = 0;
   for (const c of L.COURSES) for (const fw of ['TEKS', 'CCSS']) {
     const rows = c.modules.filter((m) => STORIES[m.id]).map((m, i) => ({ i, m, list: CURRICULUM.flatMap((e) => e.standards).filter((st) => st.framework === fw && (st.moduleIds || []).includes(m.id)) })).filter((r) => r.list.length);
     if (!rows.length) continue;
-    const sheets = L.standardsSheets(rows); sheetsCounted += sheets.length;
+    const sheets = L.standardsSheets(rows, newerEditionNote(fw, rows.map((r) => r.m.id))); sheetsCounted += sheets.length;
     const placed = sheets.flatMap((sh) => sh.rows.map((r) => r.m.id));
     if (placed.join(',') !== rows.map((r) => r.m.id).join(',')) overfull.push(`${c.id} ${fw}: stories out of place`);
     sheets.forEach((sh, k) => { if (sh.used > L.STANDARDS_PAGE.room + 0.001) overfull.push(`${c.id} ${fw} sheet ${k + 1}: ${sh.used} inches of ${L.STANDARDS_PAGE.room}`); });

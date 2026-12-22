@@ -15041,7 +15041,7 @@ function GRADE2_READING_MODULES() { return [
         'Compound words are two whole words stuck together:\n[[sun + set = sunset]]\n[[cup + cake = cupcake]]\nIf you can read each little word, you can read the big one.',
       ],
       keyIdea: 'Long words are short parts joined together.\nSplit between the two middle consonants.\nRead each part, then push them together.',
-      example: { kind: 'letters', text: 'gar den', caption: 'Rab. Bit. Rabbit.' , another: 'Clap the word. Rab-bit is two claps, so it splits into two parts. Read each clap on its own, then push them together.'},
+      example: { kind: 'letters', text: 'rab bit', caption: 'Rab. Bit. Rabbit.' , another: 'Clap the word. Rab-bit is two claps, so it splits into two parts. Read each clap on its own, then push them together.'},
     },
     sources: ['Aligned with Texas TEKS 2.2B.iii in part (decoding multisyllabic words with closed syllables; open syllables; VCe syllables; vowel teams, including digraphs and diphthongs; r-controlled syllables; and final stable syllables; this lesson teaches decoding two-syllable words such as rabbit and basket, each part a short vowel closed by a consonant, and leaves out open, VCe, vowel team, r-controlled and final stable syllables), 2.2B.iv in part (decoding compound words, contractions, and common abbreviations; this lesson teaches decoding compound words, and leaves out contractions and common abbreviations) and 2.2B.v in part (decoding words using knowledge of syllable division patterns such as VCCV, VCV, and VCCCV; this lesson teaches splitting a word between its two middle consonants, the VCCV pattern, and leaves out VCV and VCCCV), and Common Core RF.2.3.C.'],
     generators: ['r2-split-word', 'r2-join-parts', 'r2-compound', 'r2-compound-parts', 'r2-count-parts'],
@@ -15459,7 +15459,7 @@ function GRADE6_MATH_MODULES() { return [
       keyIdea: 'Negatives sit to the left of zero.\nFarther left is smaller.\nThe opposite of a number is the same distance from zero on the other side.',
       example: { kind: 'numberline', from: -5, to: 5, mark: -3, caption: 'Zero in the middle. Minus three sits three steps to the left of it.' , formula: '−3 is three below zero', another: [{ text: 'Think of a thermometer. Zero is freezing. Three degrees below zero is -3, and it is colder than -1, even though 3 is bigger than 1. Below zero, the bigger the number, the further you are from zero and the colder it is.', visual: { kind: 'thermometer', c: -3 } }, 'Money owed is negative. Owing three dollars is -3; owing one is -1. You would rather owe one, which is why -1 is bigger than -3.']},
     },
-    sources: ['Aligned with Texas TEKS 6.2B (identify a number, its opposite, and its absolute value) and 6.2D (order a set of rational numbers), and Common Core 6.NS.C.6 (understand a rational number as a point on the number line) and 6.NS.C.7 (order rational numbers).'],
+    sources: ['Aligned with Texas TEKS 6.2B in part (identify a number, its opposite, and its absolute value; this lesson teaches a number and its opposite, the same distance from zero on the other side, and leaves out absolute value by name) and 6.2D in part (order a set of rational numbers arising from mathematical and real-world contexts; this lesson teaches ordering integers, with temperatures and money owed as its real-world cases, and leaves out fractions and decimals), and Common Core 6.NS.C.6 (understand a rational number as a point on the number line) and 6.NS.C.7 (order rational numbers).'],
     generators: ['g6-compare-negatives', 'g6-opposite', 'g6-order-negatives', 'g6-compare-negatives', 'g6-temperature'],
   },
   {
@@ -15476,7 +15476,7 @@ function GRADE6_MATH_MODULES() { return [
       keyIdea: 'Parallelogram: base times height.\nTriangle: half of that.\nUse only the straight-up height.',
       example: { kind: 'tri', base: 6, height: 4, caption: 'Base 6, height 4: half of the 6 by 4 rectangle, so 12.' , formula: '6 × 4 ÷ 2 = 12', another: ['Any triangle is half of a rectangle. Draw the rectangle that just fits around it: base 6, height 4, area 24. The triangle is exactly half, 12. That is why the formula halves base times height.', { text: "Cut a triangle along its height and slide the piece over; you get a rectangle half as wide. Half of base times height, every time, whatever the triangle's shape.", visual: { kind: 'tri', base: 6, height: 4 } }]},
     },
-    sources: ['Aligned with Texas TEKS 6.8D (determine solutions for problems involving the area of rectangles, parallelograms, trapezoids, and triangles) and Common Core 6.G.A.1 (find the area of triangles, special quadrilaterals, and polygons).'],
+    sources: ['Aligned with Texas TEKS 6.8D in part (determine solutions for problems involving the area of rectangles, parallelograms, trapezoids, and triangles and volume of right rectangular prisms where dimensions are positive rational numbers; this lesson teaches the area of parallelograms and triangles, and a triangle\'s height from its area, with whole-number sides, and leaves out trapezoids, the volume of right rectangular prisms and sides that are fractions or decimals) and 6.8B in part (model area formulas for parallelograms, trapezoids, and triangles by decomposing and rearranging parts of these shapes; this lesson teaches a parallelogram as a rectangle pushed over and a triangle as half of a parallelogram, cut along its height and rearranged, and leaves out trapezoids), and Common Core 6.G.A.1 (find the area of triangles, special quadrilaterals, and polygons).'],
     generators: ['g6-triangle-area', 'g6-parallelogram-area', 'g6-triangle-area', 'g6-missing-height', 'g6-parallelogram-area'],
   },
   {
@@ -15494,7 +15494,7 @@ function GRADE6_MATH_MODULES() { return [
       keyIdea: 'Do the same thing to both sides.\nUndo adding by subtracting, and undo multiplying by dividing.\nCheck by putting the answer back in.',
       example: { kind: 'balance', left: 'x + 5', right: '12', caption: 'A balanced scale: take 5 from both pans and x is alone with 7.' , formula: 'x + 5 = 12', another: [{ text: 'An equation is a balance with a mystery box on one side. x + 5 = 12 says the box and five weights balance twelve. Take five off both pans and the box alone balances seven.', visual: { kind: 'balance', left: 'x + 5', right: '12' } }, 'Read it as a question. x + 5 = 12 asks: what number plus five is twelve? Seven. The algebra is just a tidy way to write the question down.']},
     },
-    sources: ['Aligned with Texas TEKS 6.10A (model and solve one-variable, one-step equations and inequalities) and Common Core 6.EE.B.7 (solve real-world and mathematical problems by writing and solving equations of the form x + p = q and px = q).'],
+    sources: ['Aligned with Texas TEKS 6.10A in part (model and solve one-variable, one-step equations and inequalities that represent problems, including geometric concepts; this lesson teaches modeling an equation on a balance and solving x + p = q and px = q, and leaves out inequalities and equations that represent problems, geometric ones included) and 6.10B in part (determine if the given value(s) make(s) one-variable, one-step equations or inequalities true; this lesson teaches checking whether a value makes a one-step equation true, and leaves out inequalities), and Common Core 6.EE.B.7 (solve real-world and mathematical problems by writing and solving equations of the form x + p = q and px = q).'],
     generators: ['g6-solve-add', 'g6-solve-multiply', 'g6-solve-add', 'g6-solve-multiply', 'g6-check-solution'],
   },
   {
@@ -15508,7 +15508,7 @@ function GRADE6_MATH_MODULES() { return [
       keyIdea: 'Mean: add and share. Median: the middle. Mode: most common. Range: highest minus lowest.',
       example: { kind: 'stack', levels: ['mean: add and share', 'median: the middle', 'mode: most common', 'range: high minus low'], caption: 'Four numbers that each describe a set a different way.', another: ['Six friends and their allowances. The mean pretends everyone gets the same. The median is the friend in the middle of the line. The mode is the amount most of them get. The range is the gap between the richest and the poorest.', { text: 'A rich friend joins: the mean jumps, the median barely moves. That is why house prices are reported as medians.', visual: { kind: 'twoway', a: 'one huge value', b: 'the rest', top: 'mean jumps', bottom: 'median stays' } }, 'Line the numbers up before anything: the median and the range fall out of an ordered list, and the mode is easy to spot.'] },
     },
-    sources: ['Aligned with TEKS 6.12C (summarize numeric data with numerical summaries, including the mean and median) and CCSS 6.SP.B.5c.'],
+    sources: ['Aligned with TEKS 6.12C in part (summarize numeric data with numerical summaries, including the mean and median (measures of center) and the range and interquartile range (IQR) (measures of spread), and use these summaries to describe the center, spread, and shape of the data distribution; this lesson teaches the mean, the median, the mode and the range, and leaves out the interquartile range and describing the center, spread and shape of a distribution) and CCSS 6.SP.B.5c.'],
     generators: ['m6-mean', 'm6-mean', 'm6-mean', 'm6-mean', 'm6-mean'],
   },
   {
@@ -16601,7 +16601,7 @@ function GRADE12_MATH_MODULES() { return [
       keyIdea: 'Outside the parentheses moves up or down.\nInside the parentheses moves sideways, and minus goes right.',
       example: { kind: 'plot', fn: 'shift', caption: 'The same curve, moved 2 right and 3 up.' , formula: '(x − 2)² + 3', another: 'Shifting a graph is like moving a picture on a wall. Adding outside the parentheses lifts it up; subtracting inside the parentheses slides it right. (x - 2)² + 3 is x² moved 2 right and 3 up.'},
     },
-    sources: ['Aligned with Texas TEKS P.2G (graph functions, including transformations) and Common Core F-BF.B.3 (identify the effect on the graph of replacing f(x) by f(x) + k, k f(x), f(kx), and f(x + k)).'],
+    sources: ['Aligned with Texas TEKS P.2G in part (graph functions, including exponential, logarithmic, sine, cosine, rational, polynomial, and power functions and their transformations, including af(x), f(x) + d, f(x - c), f(bx) for specific values of a, b, c, and d, in mathematical and real-world problems; this lesson teaches the transformations f(x) + d and f(x - c), moving a graph up, down, left or right, shown on a parabola, and leaves out af(x) and f(bx), the exponential, logarithmic, sine, cosine and rational functions, and real-world problems) and Common Core F-BF.B.3 (identify the effect on the graph of replacing f(x) by f(x) + k, k f(x), f(kx), and f(x + k)).'],
     generators: ['g12-shift-direction', 'g12-shifted-point', 'g12-shift-direction', 'g12-shifted-point', 'g12-write-shift'],
   },
   {
@@ -16637,7 +16637,7 @@ function GRADE12_MATH_MODULES() { return [
       keyIdea: 'On the unit circle, x is cosine and y is sine.\nKnow 0, 30, 45, 60 and 90 degrees, and let the quarter set the signs.\nSine is positive in the first two quarters, from 0 to 180 degrees, and negative in the last two.',
       example: { kind: 'unitcircle', deg: 45, caption: 'On the unit circle, cosine is how far across and sine is how far up.' , formula: '(cos θ, sin θ)', another: 'Walk around a circle of radius 1. However far you have turned, your position across is the cosine and your position up is the sine. At 45 degrees you are equally across and up.'},
     },
-    sources: ['Aligned with Texas TEKS P.4A (determine the relationship between the unit circle and the definition of a periodic function) and Common Core F-TF.A.2 (explain how the unit circle enables the extension of trigonometric functions to all real numbers).'],
+    sources: ['Aligned with Texas TEKS P.4A in part (determine the relationship between the unit circle and the definition of a periodic function to evaluate trigonometric functions in mathematical and real-world problems; this lesson teaches the x coordinate on the unit circle as the cosine and the y coordinate as the sine, and evaluating them, and leaves out the definition of a periodic function, the other trigonometric functions and real-world problems) and P.2P in part (determine the values of the trigonometric functions at the special angles and relate them in mathematical and real-world problems; this lesson teaches the sine and cosine of 0, 30, 45, 60 and 90 degrees and their signs past 90 degrees, and leaves out the other trigonometric functions and real-world problems), and Common Core F-TF.A.2 (explain how the unit circle enables the extension of trigonometric functions to all real numbers).'],
     generators: ['g12-unit-value', 'g12-quadrant-sign', 'g12-unit-value', 'g12-quadrant-sign', 'g12-unit-value'],
   },
   {
@@ -16673,7 +16673,7 @@ function GRADE12_MATH_MODULES() { return [
       keyIdea: 'The highest power rules the ends.\nEven or odd, positive or negative: those two facts settle the shape.',
       example: { kind: 'plot', fn: 'cubeneg', caption: 'Far to the right the curve dives; far to the left it climbs. The sign and the highest power decide.' , formula: '−2x³', another: 'Far from the middle, only the biggest power matters. -2x³ is negative for big x, so the right end dives; for big negative x it is positive, so the left end climbs. Odd power, opposite ends.'},
     },
-    sources: ['Aligned with Texas TEKS P.2I (determine and analyze the key features of polynomial functions, including end behavior) and Common Core F-IF.C.7c (graph polynomial functions, showing end behavior).'],
+    sources: ['Aligned with Texas TEKS P.2J in part (analyze and describe end behavior of functions, including exponential, logarithmic, rational, polynomial, and power functions, using infinity notation to communicate this characteristic in mathematical and real-world problems; this lesson teaches the end behavior of polynomial functions from the leading term, and leaves out the other functions, infinity notation and real-world problems) and Common Core F-IF.C.7c (graph polynomial functions, showing end behavior).'],
     generators: ['g12-end-behavior', 'g12-leading-term', 'g12-end-behavior', 'g12-leading-term', 'g12-end-behavior'],
   },
 ]; }
@@ -17820,7 +17820,7 @@ function GRADE10_SCIENCE_MODULES() { return [
       keyIdea: 'Rows are periods, columns are groups, and a group shares its outer electrons and its behavior.\nMetals left and middle, nonmetals upper right, noble gases far right.',
       example: { kind: 'periodic', group: 1, caption: 'One column, the alkali metals: same outer electron, same behavior.' , another: [{ text: 'Read it like a calendar. Each row is a week: one more proton with every step to the right. Each column is a weekday: the same number of outer electrons every time it comes around, so lithium, sodium and potassium all act alike.', visual: { kind: 'periodic', group: 1 } }, 'Read across a row: one more proton each step, like house numbers on a street. Read down a column: the same outer electrons, like the same house on parallel streets.']},
     },
-    sources: ['Aligned with Texas TEKS Chem.5A (explain the use of chemical and physical properties in the historical development of the periodic table) and NGSS HS-PS1-1 (use the periodic table as a model to predict the relative properties of elements based on the patterns of electrons in the outermost energy level).'],
+    sources: ['Aligned with Texas TEKS Chem.5B in part (predict the properties of elements in chemical families, including alkali metals, alkaline earth metals, halogens, noble gases, and transition metals, based on valence electrons patterns using the Periodic Table; this lesson teaches the alkali metals, the halogens and the noble gases, each by its outer electrons, and leaves out the alkaline earth metals and the transition metals) and NGSS HS-PS1-1 (use the periodic table as a model to predict the relative properties of elements based on the patterns of electrons in the outermost energy level).'],
     generators: ['s10-row-or-column', 's10-which-group', 's10-metal-or-not', 's10-which-group', 's10-row-or-column'],
   },
   {
@@ -17892,7 +17892,7 @@ function GRADE10_SCIENCE_MODULES() { return [
       keyIdea: 'A mole is a fixed count, and molar mass is the grams in one mole.\nAdd up the atoms in the formula, each times its mass.',
       example: { kind: 'molecule', formulaText: 'H₂O', masses: true, caption: 'Two hydrogens at 1 each and one oxygen at 16: a mole of water weighs 18 grams.' , formula: 'H₂O = 18 g/mol', another: 'A mole is a dozen for chemists, just a much bigger number. A dozen eggs weighs more than a dozen grapes; a mole of water, 18 grams, weighs more than a mole of hydrogen, 2 grams.'},
     },
-    sources: ['Aligned with Texas TEKS Chem.8A (define and use the concept of a mole) and NGSS HS-PS1-7 (use mathematical representations to support the claim that atoms, and therefore mass, are conserved during a chemical reaction).'],
+    sources: ['Aligned with Texas TEKS Chem.8A in part (define mole and apply the concept of molar mass to convert between moles and grams; this lesson teaches a mole as a fixed count of particles and converting between moles and grams by molar mass, and leaves out the count itself, Avogadro\'s number) and NGSS HS-PS1-7 (use mathematical representations to support the claim that atoms, and therefore mass, are conserved during a chemical reaction).'],
     generators: ['s10-molar-mass', 's10-grams-in-moles', 's10-molar-mass', 's10-moles-from-grams', 's10-molar-mass'],
   },
   {
@@ -28491,7 +28491,8 @@ Object.assign(GENERATORS, {
     const sorted = [...nums].sort((x, y) => x - y); const right = sorted.join(', ');
     const wrongs = [[...nums].sort((x, y) => y - x).join(', '), [...nums].sort((x, y) => Math.abs(x) - Math.abs(y)).join(', ')].filter((x) => x !== right);
     return { type: 'choice', story: `${nums.join(', ')}`, prompt: 'Put these in order from smallest to largest.', choices: shuffle(rng, [right, ...[...new Set(wrongs)]]), answer: right,
-      explain: 'Farther left on the number line is smaller, so the biggest negative comes first.', visual: { kind: 'numberline', from: -12, to: 12, marks: nums }, explainVisual: null };
+      // The reason names the number that comes first: the negative farthest below zero, never "the biggest" (pass ON's second fix round).
+      explain: `Farther left on the number line is smaller. ${sorted[0]} is farthest below zero, so it comes first.`, visual: { kind: 'numberline', from: -12, to: 12, marks: nums }, explainVisual: null };
   },
   'g6-temperature': (rng) => {
     const start = randInt(rng, -8, 5); const drop = randInt(rng, 3, 12); const right = start - drop;

@@ -29926,18 +29926,71 @@ const om6tKid = { sun: (q) => (q.choices.includes('Yes') ? (/\bsun\b/.test(q.pro
     JSON.stringify({ knower, gap, gapNext, slip, oldRoom, reaskBad, spareShort, unchanged, otherChanged, otherMod: otherMod.id, lastMissed, afterReset }));
 })(); }
 // Numbers a person would write (pass ON, the accuracy read A1): every question of every bank, 100 seeds each, prints no number with
-// more than four decimal places in its choices, its answer, its prompt, its story or its reason. A machine's leftover digits read as
-// nonsense to a learner: g12-half-life-left offered "53.333333333333336 milligrams" as a wrong choice (160 divided by 6 left unrounded)
-// until this pass; on that tree this check names it and nothing else. Planted: that very choice, caught; a choice of 2.5, passed.
+// more than four decimal places in any field a learner can see. A machine's leftover digits read as nonsense to a learner:
+// g12-half-life-left offered "53.333333333333336 milligrams" as a wrong choice (160 divided by 6 left unrounded) until this pass; on
+// that tree this check names it and nothing else. Since the second fix round (the accuracy read A2's S6) it reads every field of the
+// question, not only the choices, the answer, the prompt, the story and the reason: the reasons after a wrong tap (whyNot, on about a
+// third of the questions), choiceNotes, items, printed, printedStory, heardChoices, the picture's words and numbers, and any field
+// added later. Only seed and genId, which name the question and are never shown, are left out. Planted: the half-life choice, a long
+// decimal in a whyNot, in a choiceNote and in a picture's label, each caught; a choice of 2.5, passed.
 { await (async () => {
   const LONG_DECIMAL = /\d\.\d{5,}/;
-  const longIn = (q) => [...(q.choices || []).map(String), String(q.answer), q.prompt || '', q.story || '', q.explain || ''].filter((t) => LONG_DECIMAL.test(t));
+  // Every string and number in a question, at any depth, but its seed and genId, each with the path where it sits.
+  const printedIn = (q) => { const out = []; const walk = (v, path) => { if (v == null) return;
+    if (typeof v === 'string' || typeof v === 'number') { out.push([path, String(v)]); return; }
+    if (Array.isArray(v)) { v.forEach((x, i) => walk(x, `${path}[${i}]`)); return; }
+    if (typeof v === 'object') for (const [k, x] of Object.entries(v)) if (!(path === '' && (k === 'seed' || k === 'genId'))) walk(x, path ? `${path}.${k}` : k); };
+    walk(q, ''); return out; };
+  const longIn = (q) => printedIn(q).filter(([, t]) => LONG_DECIMAL.test(t)).map(([path, t]) => `${path}: ${t}`);
   const found = []; let asked = 0;
   for (const g of Object.keys(L.GENERATORS)) for (let s = 1; s <= 100; s += 1) { let q; try { q = L.generateQuestion(g, s); } catch (e) { break; } asked += 1; const bad = longIn(q); if (bad.length) { found.push(`${g} seed ${s}: ${bad[0].slice(0, 80)}`); break; } }
-  const planted = longIn({ choices: ['32 milligrams', '53.333333333333336 milligrams', '80 milligrams'], answer: '20 milligrams', prompt: 'How much is left after 6 hours?' });
-  const fine = longIn({ choices: ['2.5 liters', '5 liters'], answer: '2.5 liters', prompt: 'How much is left?' });
-  ok(`no bank prints a number with more than four decimal places in a choice, an answer, a prompt, a story or a reason (pass ON; ${asked} questions from ${Object.keys(L.GENERATORS).length} banks; the half-life slip planted, caught; 2.5 passed)`,
-    found.length === 0 && asked > 100000 && planted.length === 1 && fine.length === 0, found.slice(0, 8).join(' | '));
+  const base = { choices: ['32 milligrams', '20 milligrams', '80 milligrams'], answer: '20 milligrams', prompt: 'How much is left after 6 hours?', seed: 7, genId: 'g12-half-life-left' };
+  const planted = [longIn({ ...base, choices: ['32 milligrams', '53.333333333333336 milligrams', '80 milligrams'] }),
+    longIn({ ...base, whyNot: { '32 milligrams': 'That is 0.333333 of the dose.' } }),
+    longIn({ ...base, choiceNotes: ['about 1.414213 grams'] }),
+    longIn({ ...base, visual: { kind: 'bar', labels: ['2.718281'] } })];
+  const fine = longIn({ choices: ['2.5 liters', '5 liters'], answer: '2.5 liters', prompt: 'How much is left?', seed: 123456789, genId: 'g4-liters-1.234567' });
+  ok(`no bank prints a number with more than four decimal places in any field a learner can see (pass ON; ${asked} questions from ${Object.keys(L.GENERATORS).length} banks; the half-life slip and long decimals in a whyNot, a choiceNote and a picture's label planted, each caught; 2.5 passed)`,
+    found.length === 0 && asked > 100000 && planted.every((b) => b.length === 1) && fine.length === 0, [...found.slice(0, 8), JSON.stringify(planted.map((b) => b.length))].join(' | '));
+})(); }
+// An example card and its words name the same word (pass ON's second fix round; the accuracy read A2 found two-syllable-words'
+// card showing "gar den" over the caption "Rab. Bit. Rabbit."). In every lesson of pre-K 3 to grade 2, a letters card of the
+// example, or of one of its "another" pictures, that shows lowercase words shows only words its own caption says: a child reads
+// the card and its caption together. Listed apart, a list that may only shrink: sh-ch-th, whose caption names each pair's anchor
+// word ("Shell, chair, thumb.", pass KU's design: the pair's sound said by a word that starts with it) under "ship chip thin".
+// Planted: the card as it stood, caught; "rab bit" under the same caption, passed.
+{ await (async () => {
+  const EARLY = new Set(['PK3', 'PK4', 'K', '1', '2']); const gradeOf = new Map(L.COURSES.map((c) => [c.id, c.grade]));
+  const ANCHOR_CAPTIONS = ['sh-ch-th example'];
+  const wordsIn = (t) => new Set(String(t || '').toLowerCase().match(/[a-z]+/g) || []);
+  // The words a card shows, when it shows lowercase words only (a card of signs, digits or capitals is read another way).
+  const cardWords = (v) => (v && v.kind === 'letters' && /^[a-z]+( +[a-z]+)*$/.test(String(v.text || '').trim()) ? String(v.text).trim().split(/ +/) : null);
+  const unsaid = (v, said) => { const cw = cardWords(v); if (!cw) return null; const sw = wordsIn(said); return cw.filter((w) => !sw.has(w)); };
+  const off = []; const listedNow = []; let cards = 0;
+  for (const m of L.MODULES) { if (!EARLY.has(gradeOf.get(m.courseId)) || !m.lesson || !m.lesson.example) continue; const ex = m.lesson.example;
+    const pairs = [[ex, ex.caption, `${m.id} example`], ...[].concat(ex.another || []).map((a, i) => (a && typeof a === 'object' ? [a.visual, a.text, `${m.id} another ${i + 1}`] : [null]))];
+    for (const [v, said, where] of pairs) { const miss = unsaid(v, said); if (miss === null) continue; cards += 1;
+      if (miss.length && ANCHOR_CAPTIONS.includes(where)) listedNow.push(where); else if (miss.length) off.push(`${where}: the card shows "${v.text}" and its words "${String(said).slice(0, 60)}" do not say ${miss.join(', ')}`); } }
+  const shrunk = ANCHOR_CAPTIONS.filter((k) => !listedNow.includes(k));
+  const plant = unsaid({ kind: 'letters', text: 'gar den' }, 'Rab. Bit. Rabbit.'); const fine = unsaid({ kind: 'letters', text: 'rab bit' }, 'Rab. Bit. Rabbit.');
+  ok(`every early lesson's example card of lowercase words shows only words its caption says, but ${ANCHOR_CAPTIONS.length} listed card that may only shrink (pass ON; ${cards} cards; "gar den" under "Rab. Bit. Rabbit." planted, caught; "rab bit" passed)`,
+    off.length === 0 && shrunk.length === 0 && cards >= 10 && plant.length === 2 && fine.length === 0, [...off, ...shrunk.map((k) => `${k} says its card's words now: take it off ANCHOR_CAPTIONS`)].slice(0, 6).join(' | '));
+})(); }
+// The smallest number is never called the biggest (pass ON's second fix round; the accuracy read A2 found g6-order-negatives'
+// reason saying "the biggest negative comes first" for the smallest number, which is the one farthest below zero). No question
+// of any bank, at 100 seeds, and no lesson calls a negative number bigger, biggest, larger or largest: on a number line those
+// words mean farther right. ("For big negative x", a size far from zero in a high school curve's end behavior, is left alone.)
+// Planted: the reason as it stood, caught; the reason now, passed.
+{ await (async () => {
+  const BIG_NEGATIVE = /\b(bigger|biggest|larger|largest) negative/i;
+  const textOf = (v) => (v == null ? '' : typeof v === 'string' ? v : typeof v === 'object' ? Object.values(v).map(textOf).join(' ') : '');
+  const found = []; let asked = 0;
+  for (const g of Object.keys(L.GENERATORS)) for (let s = 1; s <= 100; s += 1) { let q; try { q = L.generateQuestion(g, s); } catch (e) { break; } asked += 1; if (BIG_NEGATIVE.test(textOf(q))) { found.push(`${g} seed ${s}`); break; } }
+  for (const m of L.MODULES) if (BIG_NEGATIVE.test(textOf(m.lesson))) found.push(`${m.id} lesson`);
+  const plant = BIG_NEGATIVE.test('Farther left on the number line is smaller, so the biggest negative comes first.');
+  const now = L.generateQuestion('g6-order-negatives', 1); const first = now.answer.split(', ')[0];
+  ok(`no question or lesson calls a negative number bigger or biggest (pass ON; ${asked} questions; the old order-negatives reason planted, caught), and g6-order-negatives' reason names the number that comes first`,
+    found.length === 0 && plant && !BIG_NEGATIVE.test(now.explain) && now.explain.includes(`${first} is farthest below zero`), found.slice(0, 6).join(' | '));
 })(); }
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;
   console.log(`memory: ${Math.round(process.resourceUsage().maxRSS / 1024)} MB held at the most (maxRSS), the highest heap read at a check ${Math.round(peakHeap / 1048576)} MB of its ${Math.round(limit / 1048576)} MB limit`); })(); }

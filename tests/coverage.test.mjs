@@ -331,7 +331,8 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
 // Every other plan whose TEKS text is saved (pass ON, the accuracy read A1): the high school Reading, Writing and Science plans,
 // grade 6 and Precalculus math, grade 4 health and music, and grades 3, 5, 6 and 7 Technology Applications. Each TEKS row is its
 // code's saved words in the row form, as the kindergarten to grade 8 check above holds its plans, except the rows named in
-// STILL_SHORT, which still paraphrase or cut their standard short and wait for a read of their lessons. That list may only shrink:
+// STILL_SHORT, which still paraphrase or cut their standard short and wait for a read of their lessons (empty since pass ON's second
+// fix round). That list may only shrink:
 // a listed row now in the form fails until it is taken off the list, and any other row out of the form fails. A row in these plans
 // filed under another framework with a code of the saved TEKS fails too, so a TEKS row cannot leave the check by its label. Proven on
 // the plans as A1 read them, with the files held to TEA's text: eleven rows outside the list failed (momentum's Phys.5D, satire's
@@ -347,7 +348,9 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
     : (p.grade === '6' || p.grade === '12') && p.subject === 'Math' ? 'MATH' : p.grade === '4' && p.subject === 'Health' ? 'HEALTH' : p.grade === '4' && p.subject === 'Music' ? 'MUSIC'
       : /^(3|5|6|7)$/.test(p.grade) && p.subject === 'Technology' ? 'TECH' : null);
   const rowForm = (w) => { let t = w.trim(); for (let m; (m = t.match(/(;\s*and|;|,|\.)$/)); ) t = t.slice(0, -m[0].length).trimEnd(); return t.charAt(0).toUpperCase() + t.slice(1) + '.'; };
-  const STILL_SHORT = ['6 Math 6.8D', '6 Math 6.10A', '6 Math 6.12C', '12 Math P.2G', '12 Math P.2I', '12 Math P.4A', '10 Science Chem.5A', '10 Science Chem.8A'];
+  // Emptied in pass ON's second fix round: each of its eight rows was read against its lesson and requoted whole (P.2I became P.2J
+  // and Chem.5A became Chem.5B, the codes the lessons teach). It stays, empty, so a row cut short can never be listed again.
+  const STILL_SHORT = [];
   const offRow = (key, map, row) => { const words = map.get(row.code); return words === undefined ? `${key} is no code of the saved TEKS ("${row.text}")` : row.text !== rowForm(words) ? `${key} reads "${row.text}" where the TEKS print "${words}"` : null; };
   // One row judged: a TEKS code under another framework, a TEKS row out of the form (listed or not), or null for a row in order.
   const judge = (p, row) => { const key = `${p.grade} ${p.subject} ${row.code}`; const map = FILE[fileOf(p)];
@@ -404,10 +407,11 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
     return [...[...rows].filter((c) => !known.has(c)).map((c) => `row ${c} not cited`), ...[...known].filter((c) => !rows.has(c)).map((c) => `cites ${c}, no row`), ...unknown.map((c) => `cites ${c}, no such code`)]; };
   // The quotes still in an older form or cut short, which wait for a read of their lessons, keyed lesson and code. The list may only
   // shrink: grade 1's lines that add a note after the standard's words in place of "in part" ("the VCe syllable is taught here and
-  // the rest are earmarked"), and the math and chemistry lines whose rows are on STILL_SHORT above (and 6.2D, cut in its line alone).
+  // the rest are earmarked"); the math and chemistry lines that stood here with their rows on STILL_SHORT came off in pass ON's second
+  // fix round.
+  // (Pass ON's second fix round took off the nine math and chemistry quotes, each now its code's words with what the lesson leaves out.)
   const OLDER_QUOTES = ['silent-e 1.2B.iii', 'read-the-word 1.2B.iii', 'read-the-sentence 1.4', 'sh-ch-th 1.2B.ii', 'tracing-more-small-letters 1.2F', 'trace-small-letters-3 1.2F',
-    'trace-small-letters-4 1.2F', 'trace-small-letters-5 1.2F', 'what-happened 1.8B', 'what-happened 1.8C', 'sun-moon-patterns 1.5A', 'negative-numbers 6.2D', 'area-of-triangles 6.8D',
-    'one-step-equations 6.10A', 'mean-median-mode-6 6.12C', 'function-shifts P.2G', 'unit-circle P.4A', 'end-behavior P.2I', 'periodic-table Chem.5A', 'moles-and-molar-mass Chem.8A'];
+    'trace-small-letters-4 1.2F', 'trace-small-letters-5 1.2F', 'what-happened 1.8B', 'what-happened 1.8C', 'sun-moon-patterns 1.5A'];
   const lessons = new Map();
   for (const p of CURRICULUM) { const fs = fileOf(p); if (!fs) continue; for (const r of p.standards) for (const id of r.moduleIds) { const k = `${p.grade} ${p.subject} ${id}`; if (!lessons.has(k)) lessons.set(k, { fs, id, rows: new Set() }); if (r.framework === 'TEKS') lessons.get(k).rows.add(r.code); } }
   const off = []; const misquoted = []; const olderNow = new Set(); let quotes = 0;

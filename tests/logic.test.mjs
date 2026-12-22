@@ -3269,7 +3269,7 @@ const on2tWant = ({ story = null, prompt = '', vis = null }) => { const P = Stri
   if (P === 'Which picture shows the sky now?') { const h = on2tHeard(story); return on2tOwn(ON2T_DAY_STORY, h) ? { k: 'sky', v: ON2T_DAY_STORY[h] } : null; }
   if ((m = /^What comes after the (night|day)\?$/.exec(P))) return story ? null : { k: 'sky', v: m[1] === 'night' ? 'day' : 'night' };
   if (P === 'What comes next?') { const n = on2tDayRun(story); return n ? { k: 'sky', v: n } : null; }
-  if ((m = /^Which season comes (after|before) (spring|summer|fall|winter)\?$/.exec(P))) return story ? null : { k: 'season', v: m[1] === 'after' ? on2tNext(m[2]) : on2tPrev(m[2]) };
+  if ((m = /^Which season comes right (after|before) (spring|summer|fall|winter)\?$/.exec(P))) return story ? null : { k: 'season', v: m[1] === 'after' ? on2tNext(m[2]) : on2tPrev(m[2]) };
   if (P === 'Which season comes next?') { const n = on2tSeasonRun(story); return n ? { k: 'season', v: n } : null; }
   if ((m = /^Which picture shows (spring|summer|fall|winter)\?$/.exec(P))) return story ? null : { k: 'season', v: m[1] };
   if (P === 'Which season is it most likely?') { const h = on2tHeard(story); return on2tOwn(ON2T_CLUE, h) ? { k: 'season', v: ON2T_CLUE[h] } : null; }
@@ -3278,7 +3278,7 @@ const on2tWant = ({ story = null, prompt = '', vis = null }) => { const P = Stri
   if (P === 'Is the sun shining in this picture?') { const k = vis ? on2tLook(vis) : null; return k && visW && !story ? yn(k.sun) : null; }
   if ((m = /^Is it (day|night) in this picture\?$/.exec(P))) return visK && !story ? yn(visK.dark === (m[1] === 'night')) : null;
   if ((m = /^Is (a sun hat|an umbrella|a kite|a warm coat) just right for this weather\?$/.exec(P))) return visW && !story ? yn(ON2T_GOES[ON2T_ITEM_WORD[m[1]]] === visW) : null;
-  if ((m = /^Does (spring|summer|fall|winter) come after (spring|summer|fall|winter)\?$/.exec(P))) return story || vis || m[1] === m[2] ? null : yn(on2tNext(m[2]) === m[1]);
+  if ((m = /^Does (spring|summer|fall|winter) come right after (spring|summer|fall|winter)\?$/.exec(P))) return story || vis || m[1] === m[2] ? null : yn(on2tNext(m[2]) === m[1]);
   if ((m = /^Does this picture show (spring|summer|fall|winter)\?$/.exec(P))) return visS && !story ? yn(visS === m[1]) : null;
   return null; };
 // A question read: Yes or No, or the one tile whose value is the one asked for (every tile read, none twice the answer).
@@ -29961,13 +29961,13 @@ const on2tClause = (c0, ctx) => { const c = String(c0).trim().replace(/[.!]$/, '
   if ((m = /^the sun is (not )?shining in the picture$/.exec(c))) return k && visW ? k.sun === !m[1] : false;
   if ((m = /^it is (not )?(day|night) in the picture$/.exec(c))) return visK ? (visK.dark === (m[2] === 'night')) === !m[1] : false;
   if ((m = /^(a sun hat|an umbrella|a kite|a warm coat) is (not )?just right for this weather$/.exec(c))) return visW ? (ON2T_GOES[ON2T_ITEM_WORD[m[1]]] === visW) === !m[2] : false;
-  if ((m = /^(spring|summer|fall|winter) (does not come|comes) after (spring|summer|fall|winter)$/.exec(c))) return (on2tNext(m[3]) === m[1]) === (m[2] === 'comes');
+  if ((m = /^(spring|summer|fall|winter) (does not come|comes) right after (spring|summer|fall|winter)$/.exec(c))) return (on2tNext(m[3]) === m[1]) === (m[2] === 'comes');
   if ((m = /^the picture (does not show|shows) (spring|summer|fall|winter)$/.exec(c))) return visS ? (visS === m[2]) === (m[1] === 'shows') : false;
   if (om6tOwn(ON2T_IS, c)) return visW === ON2T_IS[c];
   if ((m = /^the sky is (light|dark)$/.exec(c))) return visK ? visK.dark === (m[1] === 'dark') : false;
   if ((m = /^this day is (sunny|cloudy|rainy|windy|snowy)$/.exec(c))) return visW === m[1];
   if ((m = /^it (.+)$/.exec(c)) && Object.values(ON2T_DOES).includes(m[1])) { const w = /^Is (a sun hat|an umbrella|a kite|a warm coat) /.exec(ctx.asked || ''); return w ? ON2T_DOES[ON2T_ITEM_WORD[w[1]]] === m[1] : false; }
-  if ((m = /^after (spring|summer|fall|winter) comes (spring|summer|fall|winter)$/.exec(c))) return on2tNext(m[1]) === m[2];
+  if ((m = /^right after (spring|summer|fall|winter) comes (spring|summer|fall|winter)$/.exec(c))) return on2tNext(m[1]) === m[2];
   if (c === 'it does') { const w = /^Does this picture show (spring|summer|fall|winter)\?$/.exec(ctx.asked || ''); return !!w && visS === w[1]; }
   if (c === 'it is') { const w = /^Is (a sun hat|an umbrella|a kite|a warm coat) just right for this weather\?$/.exec(ctx.asked || ''); return !!w && ON2T_GOES[ON2T_ITEM_WORD[w[1]]] === visW; }
   if ((m = /^it shows (spring|summer|fall|winter)$/.exec(c))) return visS === m[1];
@@ -29994,12 +29994,12 @@ const on2tSentence = (s0, ctx) => { const s = String(s0).trim(); const out = [];
   if ((m = /^Now (.+?)[.!]$/.exec(s)) && !ctx.explain && ctx.lastTo) { for (const p of m[1].split(/, and /)) claim((om6tOwn(ON2T_NOW, p) && ON2T_NOW[p] === ctx.lastTo) || (om6tOwn(ON2T_IS, p) && ON2T_IS[p] === ctx.lastTo)); return done(); }
   if (ctx.before === 'Listen.' && (om6tOwn(ON2T_DAY_STORY, s) || om6tOwn(ON2T_CLUE, s) || on2tDayRun(s) || on2tSeasonRun(s))) { ctx.story = `Listen. ${s}`; claim(true); return done(); }
   // The order of the seasons: Next comes winter (after the season the line before showed), After winter, spring comes again, After
-  // summer comes fall, Fall comes before winter, Fall comes after summer (and so on, joined by and).
+  // summer comes fall, Fall comes right before winter, Fall comes right after summer (and so on, joined by and).
   if ((m = /^Next comes (spring|summer|fall|winter)\.$/.exec(s))) { claim(!!ctx.prev && on2tNext(ctx.prev) === m[1] && pics.some((p) => on2tSeason(p) === m[1])); return done(); }
   if ((m = /^After (spring|summer|fall|winter), (spring|summer|fall|winter) comes again[.!]$/.exec(s))) { claim(on2tNext(m[1]) === m[2]); return done(); }
-  if ((m = /^After (spring|summer|fall|winter) comes (spring|summer|fall|winter)\.$/.exec(s))) { claim(on2tNext(m[1]) === m[2]); return done(); }
-  if ((m = /^(Spring|Summer|Fall|Winter) comes before (spring|summer|fall|winter)\.$/.exec(s))) { claim(on2tNext(m[1].toLowerCase()) === m[2]); return done(); }
-  if (/^(?:(?:Spring|Summer|Fall|Winter) comes after (?:spring|summer|fall|winter))(?:, and (?:spring|summer|fall|winter) comes after (?:spring|summer|fall|winter))*\.$/.test(s)) { for (const x of s.matchAll(/(spring|summer|fall|winter) comes after (spring|summer|fall|winter)/gi)) claim(on2tNext(x[2]) === x[1].toLowerCase()); return done(); }
+  if ((m = /^Right after (spring|summer|fall|winter) comes (spring|summer|fall|winter)\.$/.exec(s))) { claim(on2tNext(m[1]) === m[2]); return done(); }
+  if ((m = /^(Spring|Summer|Fall|Winter) comes right before (spring|summer|fall|winter)\.$/.exec(s))) { claim(on2tNext(m[1].toLowerCase()) === m[2]); return done(); }
+  if (/^(?:(?:Spring|Summer|Fall|Winter) comes right after (?:spring|summer|fall|winter))(?:, and (?:spring|summer|fall|winter) comes right after (?:spring|summer|fall|winter))*\.$/.test(s)) { for (const x of s.matchAll(/(spring|summer|fall|winter) comes right after (spring|summer|fall|winter)/gi)) claim(on2tNext(x[2]) === x[1].toLowerCase()); return done(); }
   // What a thing does, said of it (A kite flies high on a windy day, and this day is rainy).
   if ((m = /^(A sun hat|An umbrella|A kite|A warm coat) (.+?)(?:, and this day is (sunny|cloudy|rainy|windy|snowy))?\.$/.exec(s))) { const it = ON2T_ITEM_WORD[m[1].toLowerCase()]; claim(m[2].split(/, (?:and|but) it /).every((x) => ON2T_TRUE_OF[it].includes(x))); if (m[3]) claim(on2tClause(`this day is ${m[3]}`, ctx) === true && ON2T_GOES[it] !== m[3]); return done(); }
   // An explanation's sentences about its answer (the subject).
@@ -30038,7 +30038,7 @@ const on2tWhyTrue = (why, tile, ctx) => { const v = on2tVal(tile); let m; if (!v
   if ((m = /^is the weather (now, after|this morning, before) it changed\.$/.exec(why))) { const c = on2tChange(ctx.story); return !!c && v.k === 'weather' && v.v === (m[1] === 'now, after' ? c.to : c.from); }
   if ((m = /^is (light|dark), with the (sun|stars) shining\.$/.exec(why))) return v.k === 'sky' && v.v === (m[1] === 'light' ? 'day' : 'night') && on2tFits(tile, `the ${m[2]}`);
   if ((m = /^comes when the sun (comes up|goes down)\.$/.exec(why))) return v.k === 'sky' && v.v === (m[1] === 'comes up' ? 'day' : 'night');
-  if ((m = /^comes (after|before) (spring|summer|fall|winter)\.$/.exec(why))) return v.k === 'season' && (m[1] === 'after' ? on2tPrev(v.v) === m[2] : on2tNext(v.v) === m[2]);
+  if ((m = /^comes right (after|before) (spring|summer|fall|winter)\.$/.exec(why))) return v.k === 'season' && (m[1] === 'after' ? on2tPrev(v.v) === m[2] : on2tNext(v.v) === m[2]);
   if ((m = /^(.+), and this day is (sunny|cloudy|rainy|windy|snowy)\.$/.exec(why)) && v.k === 'item') return ON2T_DOES[v.v] === m[1] && on2tClause(`this day is ${m[2]}`, ctx) === true && ON2T_GOES[v.v] !== m[2];
   return null; };
 // Each tile as this test says it (the lesson's own words), for describeChoice to match.
@@ -30253,7 +30253,7 @@ const on2tLesson = async (cfg) => {
   const swap = (re, from, to) => script.map((l) => (re.test(l.say) ? { ...l, say: l.say.replace(from, to) } : l));
   const swapB = (re, b) => script.map((l) => (re.test(l.say) ? { ...l, show: l.show.kind === 'pair' ? { ...l.show, b: { kind: 'weather', show: b } } : { kind: 'weather', show: b } } : l));
   const lp = cfg.linePlants(swap, swapB); const qp = cfg.questionPlants(q2000);
-  info.truthPlants = [...qp.map((q) => on2tTruths(q).bad.length > 0), ...lp.map((ls) => on2tLines(ls).bad.length > 0), on2tJudge('A kite keeps us dry on a rainy day.', {}, 'plant').bad.length > 0, on2tJudge('After summer comes spring.', {}, 'plant').bad.length > 0,
+  info.truthPlants = [...qp.map((q) => on2tTruths(q).bad.length > 0), ...lp.map((ls) => on2tLines(ls).bad.length > 0), on2tJudge('A kite keeps us dry on a rainy day.', {}, 'plant').bad.length > 0, on2tJudge('Right after summer comes spring.', {}, 'plant').bad.length > 0,
     // Since part 255 reached these lessons (pass ON): a day's story going on from weather it never came to (the rain stopped after sun),
     // the weather it came to misnamed, a story going on with none before it, and a thing's need misnamed, each caught.
     ...[[['This morning, the sun was shining. Then gray clouds came and covered the sky.', 'sunny', 'cloudy'], ['Later, the rain stopped, and the wind blew the clouds away.', 'rainy', 'windy']],
@@ -30276,7 +30276,7 @@ const on2tLesson = async (cfg) => {
 };
 // The children who know part of the rule, shared by both blocks: the sunny child likes the sun, tapping the sunny day, summer, the sun
 // hat or the day sky wherever one is offered and saying yes only where the sun is named or drawn; the named child taps the one the
-// question or its story names (summer when asked what comes after summer, the sunny day when the story says the sun was shining) and
+// question or its story names (summer when asked what comes right after summer, the sunny day when the story says the sun was shining) and
 // guesses a yes or no.
 const on2tKid = { sunny: (q) => (q.choices.includes('Yes') ? (/\bsun\b|\bday\b|\bsummer\b/.test(q.prompt) || (q.visual && /^(?:sunny|summer|day)/.test(q.visual.show)) ? 'Yes' : 'No') : q.choices.filter((c) => { const v = on2tVal(c); return !!v && ['sunny', 'summer', 'sunhat', 'day'].includes(v.v); })),
   named: (q) => (q.choices.includes('Yes') ? null : q.choices.filter((c) => { const v = on2tVal(c); return !!v && new RegExp(`\\b${v.v === 'sunhat' ? 'sun hat' : v.v === 'coat' ? 'warm coat' : v.v}\\b`).test(`${q.story || ''} ${q.prompt}`); })) };
@@ -30318,19 +30318,21 @@ const on2tKid = { sunny: (q) => (q.choices.includes('Yes') ? (/\bsun\b|\bday\b|\
   const r = await on2tLesson({ mod: 'day-night-seasons', names: ['Ozzie'], nameLine: 0, paint: 'P265', page: 'D384', grownUp: 'aunt', pin: ['first-steps-pk', 51], requires: 'sun-moon-clouds-stars', planCode: 'PK4.VI.D.3', teksFile: 'tea-pk4-2027-recommended.txt',
     d3: 'recognizes patterns and changes in weather, day and night, and seasons.', prog: 'Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.', earmark: 'E13',
     turnSun: true, snowCare: 'In some places, winter is cool, and it hardly ever snows',
-    ways: { 'p4-wx-next': [/^Which season comes (?:after|before) (?:spring|summer|fall|winter)\?$/, /^Which season comes next\?$/], 'p4-wx-season': [/^Which picture shows (?:spring|summer|fall|winter)\?$/, /^Which season is it most likely\?$/],
+    ways: { 'p4-wx-next': [/^Which season comes right (?:after|before) (?:spring|summer|fall|winter)\?$/, /^Which season comes next\?$/], 'p4-wx-season': [/^Which picture shows (?:spring|summer|fall|winter)\?$/, /^Which season is it most likely\?$/],
       'p4-wx-day': [/^What comes after the (?:night|day)\?$/, /^What comes next\?$/], 'p4-wx-change': [/^Which picture shows the weather (?:now|this morning)\?$/],
-      'p4-wx-yesno': [/^Does (?:spring|summer|fall|winter) come after (?:spring|summer|fall|winter)\?$/, /^Does this picture show (?:spring|summer|fall|winter)\?$/] },
+      'p4-wx-yesno': [/^Does (?:spring|summer|fall|winter) come right after (?:spring|summer|fall|winter)\?$/, /^Does this picture show (?:spring|summer|fall|winter)\?$/] },
     pictureIsLesson: { 'p4-wx-yesno': 'the season drawn, its tree and what it brings, is what the child tells, which is the lesson' },
     askedIsLesson: { 'p4-wx-next': 'the season named, and the order the seasons come in, is the rule, which is the lesson', 'p4-wx-season': 'the season asked for, or what it brings, heard, is the lesson', 'p4-wx-day': 'day and night taking turns, heard, is the rule, which is the lesson',
       'p4-wx-change': 'the weather heard, this morning and now, is the problem, which is the lesson', 'p4-wx-yesno': 'the order of two seasons, asked, is the rule, which is the lesson' },
-    nearMisses: () => [['p4-wx-next', { story: null, visual: null, prompt: 'Which season comes after summer?', choices: ['weather:winter', 'weather:spring', 'weather:summer'] }], ['p4-wx-next', { story: 'Listen. Spring, then fall, then summer.', visual: null, prompt: 'Which season comes next?', choices: ['weather:fall', 'weather:winter', 'weather:spring'] }],
+    nearMisses: () => [['p4-wx-next', { story: null, visual: null, prompt: 'Which season comes right after summer?', choices: ['weather:winter', 'weather:spring', 'weather:summer'] }], ['p4-wx-next', { story: 'Listen. Spring, then fall, then summer.', visual: null, prompt: 'Which season comes next?', choices: ['weather:fall', 'weather:winter', 'weather:spring'] }],
       ['p4-wx-season', { story: 'Listen. It is cold, and it is windy.', visual: null, prompt: 'Which season is it most likely?', choices: ['weather:winter', 'weather:spring', 'weather:fall'] }], ['p4-wx-season', { story: null, visual: null, prompt: 'Which picture shows winter?', choices: ['weather:winter', 'weather:winter-snow', 'weather:spring'] }],
-      ['p4-wx-day', { story: 'Listen. Day, then day, then night.', visual: null, prompt: 'What comes next?', choices: ['sky:day', 'sky:night'] }], ['p4-wx-yesno', { story: null, visual: null, prompt: 'Does summer come after summer?', choices: ['Yes', 'No'] }],
+      ['p4-wx-day', { story: 'Listen. Day, then day, then night.', visual: null, prompt: 'What comes next?', choices: ['sky:day', 'sky:night'] }], ['p4-wx-yesno', { story: null, visual: null, prompt: 'Does summer come right after summer?', choices: ['Yes', 'No'] }],
+      // Winter does come after summer, later on, so a question that leaves out right has no one answer and is not read.
+      ['p4-wx-yesno', { story: null, visual: null, prompt: 'Does winter come after summer?', choices: ['Yes', 'No'] }],
       ['p4-wx-yesno', { story: null, visual: { kind: 'weather', show: 'rainy' }, prompt: 'Does this picture show spring?', choices: ['Yes', 'No'] }], ['p4-wx-change', { story: 'Listen. This morning, the wind was blowing the leaves. Then the wind kept blowing.', visual: null, prompt: 'Which picture shows the weather now?', choices: ['weather:windy', 'weather:sunny'] }]],
-    linePlants: (swap, swapB) => [swap(/^Which season comes after summer\?/, 'Fall!', 'Winter!'), swap(/^Does fall come after summer\?/, 'Does winter come after summer? No!', 'Does winter come after summer? Yes!'), swapB(/^Does this picture show winter\?/, 'summer'),
+    linePlants: (swap, swapB) => [swap(/^Which season comes right after summer\?/, 'Fall!', 'Winter!'), swap(/^Does fall come right after summer\?/, 'Does winter come right after summer? No!', 'Does winter come right after summer? Yes!'), swapB(/^Does this picture show winter\?/, 'summer'),
       swap(/^Listen\. Spring comes first/, 'Winter comes next', 'Spring comes next'), swap(/^What comes after the night\?/, 'The day comes, with the sun', 'The night comes, with the sun'), swap(/^Next comes fall\./, 'Next comes fall.', 'Next comes winter.'), swapB(/^Ozzie and his aunt/, 'spring')],
-    questionPlants: (Q) => { const nx = Q['p4-wx-next'].find((q) => q.answer !== 'weather:spring'); const se = Q['p4-wx-season'].find((q) => q.choices.some((c) => c !== q.answer && /winter/.test(c))); const yn = Q['p4-wx-yesno'].find((q) => /come after/.test(q.prompt)); const dy = Q['p4-wx-day'][0]; const ch = Q['p4-wx-change'].find((q) => /now\?$/.test(q.prompt));
+    questionPlants: (Q) => { const nx = Q['p4-wx-next'].find((q) => q.answer !== 'weather:spring'); const se = Q['p4-wx-season'].find((q) => q.choices.some((c) => c !== q.answer && /winter/.test(c))); const yn = Q['p4-wx-yesno'].find((q) => /come right after/.test(q.prompt)); const dy = Q['p4-wx-day'][0]; const ch = Q['p4-wx-change'].find((q) => /now\?$/.test(q.prompt));
       const wt = (q) => q.choices.find((c) => c !== q.answer && /winter/.test(c)); const oth = (q) => q.choices.find((c) => c !== q.answer);
       return [{ ...nx, explain: nx.explain.replace(/^\w+\./, 'Spring.') }, { ...se, whyNot: { ...se.whyNot, [wt(se)]: { ...se.whyNot[wt(se)], why: 'has the sun, and a tree full of green leaves.' } } }, { ...yn, explain: yn.explain.replace(/^(Yes|No)\./, (x, a) => `${a === 'Yes' ? 'No' : 'Yes'}.`) },
         { ...dy, whyNot: { [oth(dy)]: { ...dy.whyNot[oth(dy)], why: dy.whyNot[oth(dy)].why === 'comes when the sun comes up.' ? 'comes when the sun goes down.' : 'comes when the sun comes up.' } } }, { ...ch, explain: ch.explain.replace(/\. Now .*$/, '. Now rain is falling and the wind is blowing.') }]; },

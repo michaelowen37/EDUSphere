@@ -15270,7 +15270,7 @@ function GRADE4_READING_MODULES() { return [
       example: { kind: 'flow', steps: ['bat', 'bed', 'bin'], caption: 'Three words that start with b, in order by their second letter: a, e, i.',
         another: ['Think of a hallway of doors labeled A to Z. Behind the B door is another hallway of doors, A to Z again. Bat is in room A of the B hallway; bin is in room I.',
           { text: 'Guide words are the first and last houses on a street. If your address falls between them, you are on the right street.', visual: { kind: 'sign', text: 'cabin to candle' } },
-          'When you look up a word and cannot find it, check the second letter. Nine misses out of ten are second-letter misses.'] },
+          'When you look up a word and cannot find it, check the second letter, then the third. Words that start the same way are sorted letter by letter.'] },
     },
     sources: ['Aligned with CCSS L.4.4c in part (consult reference materials, both print and digital, to find the pronunciation and determine or clarify the precise meaning of key words and phrases; this lesson teaches finding a word in a print dictionary by alphabetical order and guide words, and leaves out finding its pronunciation and meaning).'],
     generators: ['r4-alpha-first', 'r4-same-letter-order', 'r4-guide-words', 'r4-alpha-first', 'r4-guide-words'],

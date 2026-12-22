@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-22 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 17846 clips, 2,468,694 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 338 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-22 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 17865 clips, 2,472,229 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 340 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 13287 | 1,452,953 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 13306 | 1,456,488 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 13540 | 1,484,606 |
+| Pre-K to grade 2 | 13559 | 1,488,141 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -102,8 +102,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 | Kind | Clips |
 |---|---|
-| story title | 801 |
-| story | 5437 |
+| story title | 803 |
+| story | 5454 |
 | lesson line | 10224 |
 | long story title | 106 |
 | long story | 858 |
@@ -3273,6 +3273,29 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4492-6: [in a clear, merry voice, excited] Then more drops are coming! said Natasha. Quick, my house! [calmly] She took one side and Mom took the other, and they carried it up onto the porch.
 - S4492-7: [slowly] Down came the rain, and the box house stayed dry. [warmly] Natasha sat inside it with Mom beside her and watched the puddles grow. [in a clear, merry voice, proudly] That cloud brought a lot of rain, she said.
 - S4492-8: [slowly, warmly] Clouds are made of tiny drops of water, and clouds can bring rain.
+
+### Fly, kite! (S4507, what-is-the-weather)
+
+- S4507-1: [warmly] Emil had a yellow kite with a long tail, and Papa took him to the park to fly it. [calmly] The sun was shining in a blue sky.
+- S4507-2: [in a bright, eager voice, cheerful] Fly, kite! said Emil, [calmly] and he held it up high. [disappointed] But the kite only hung there. [in a deep, easy voice, kindly] A kite needs wind to fly, said Papa, and today not one leaf is moving.
+- S4507-3: [slowly] Then gray clouds came and covered the sky. [playful] Plip, plop! [calmly] Rain began to fall, so Papa opened the big umbrella, and they walked home under it.
+- S4507-4: [calmly] Emil sat at the window with his kite on his lap. [in a bright, eager voice, thoughtful] First it was sunny, he said. Then it was cloudy, and now it is rainy. The weather keeps changing!
+- S4507-5: [pause] [thoughtful] So he kept watching. [slowly] Soon the rain stopped, and the leaves on the tree began to shake and flap.
+- S4507-6: [in a bright, eager voice, delighted] I cannot see the wind, said Emil, but I can see it blow the leaves. It is windy now, Papa, and the weather changed again!
+- S4507-7: [cheerful] Back to the park they went. [surprised] Emil held the kite up, and whoosh! [warmly] The wind lifted it high above the grass, and Papa helped him hold the string.
+- S4507-8: [slowly, warmly] The weather can change in one day.
+
+### Come back, leaves! (S4512, day-night-seasons)
+
+- S4512-1: [warmly] The big tree in the park was Mirabel's favorite. [calmly] One cool fall day, its leaves had turned orange and red, and they were falling.
+- S4512-2: [in a soft, wondering voice, calling out] Come back, leaves! said Mirabel. [calmly] She held one up to a low branch, but it fluttered down again. [in a soft, wondering voice, worried] Is my tree broken, Grandpa? she asked.
+- S4512-3: [in a slow, gentle voice, kindly] It is fall, said Grandpa. Here, winter comes next, and the tree will be bare. [softly] Mirabel held her red leaf tight all the way home.
+- S4512-4: [slowly] The sun went down, and the night came. [warmly] In the morning the sun came up again, the way it did every day, and they walked back to the park.
+- S4512-5: [pause] [calmly] Mirabel stopped under the tree. [in a soft, wondering voice, thoughtful] Day and night take turns, she said, and the day comes back again and again. [in a soft, wondering voice, hopeful] Grandpa, do the leaves come back too?
+- S4512-6: [in a slow, gentle voice, warmly] They do, said Grandpa. Here, the seasons take turns too. Spring, summer, fall and winter come, and then spring comes again.
+- S4512-7: [calmly] So Mirabel waited. [slowly] Winter came with cold days, and the tree stood bare.
+- S4512-8: [warmly] Then one spring day, tiny new leaves sat on every branch. [in a soft, wondering voice, delighted] Spring came back! said Mirabel. It is a pattern!
+- S4512-9: [slowly, warmly] A pattern is something that comes again and again, in the same order.
 
 ### The glitter (S1226, washing-hands)
 

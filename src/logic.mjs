@@ -11399,10 +11399,15 @@ function PREK_MODULES() { return [
         { say: 'Once more, the ball rolls toward Hiro, and he catches it with his hands. Does it stop? Yes! Does it change direction? No, his hands stop it, so it does not go a new way.', show: { kind: 'move', show: 'meet.ball.left.hands' } },
         // A collision: the thing that is hit starts to move the way the bump goes, and a wall sends a ball back.
         { say: 'When two things bump, that is a collision. The ball rolls into the blue ball. Does the blue ball start to roll? Yes! Does the blue ball stay still? No, the thing that is hit starts to move the way the bump goes.', show: { kind: 'move', show: 'bump.ball.blue.right' } },
+        // Nothing bumps the blue ball, the story the yes or no bank tells beside the bump, modeled first (pass ON, so no word of its
+        // question tells its answer; the lesson brief's item 9).
+        { say: 'Now the blue ball is still, and nothing bumps it. Does the blue ball start to roll? No! It stays still, since nothing bumps it.', show: { kind: 'move', show: 'thing.blue' } },
         { say: 'The ball rolls into the blue ball. Which picture shows the blue ball now? The blue ball rolling the same way, since the ball bumps it!', show: { kind: 'pair', a: { kind: 'move', show: 'bump.ball.blue.right' }, b: { kind: 'move', show: 'go.blue.right' } } },
         { say: 'The toy car rolls into the ball. Which picture shows the ball now? The ball rolling the same way, since the car bumps it.', show: { kind: 'pair', a: { kind: 'move', show: 'bump.car.ball.left' }, b: { kind: 'move', show: 'go.ball.left' } } },
         { say: 'The ball rolls into the wall. Which picture shows the ball now? The ball rolling back the other way, since it bumps the wall and bounces back!', show: { kind: 'pair', a: { kind: 'move', show: 'bump.ball.wall.right' }, b: { kind: 'move', show: 'go.ball.left' } } },
         { say: 'The ball rolls into the wall. Does it bounce back? Yes! Does it keep rolling the same way? No, the wall is in its way, so it bounces back.', show: { kind: 'move', show: 'bump.ball.wall.left' } },
+        // Nothing in the ball's way, the story the yes or no bank tells beside the wall, modeled first (pass ON, as above).
+        { say: 'Now the ball rolls, and nothing is in its way. Does it bounce back? No, it keeps on rolling the same way!', show: { kind: 'move', show: 'meet.ball.right.none' } },
         // How far: a hard push and a gentle push, where each one stops.
         { say: 'A hard push sends a thing far, and a gentle push sends it only a little way. Hiro gives the ball a hard push. Which picture shows where it stops? The ball far from his hand, since a hard push sends it far!', show: { kind: 'pair', a: { kind: 'move', show: 'hand.ball.left' }, b: { kind: 'move', show: 'rest.ball.left.far' } } },
         { say: 'Hiro gives the box a gentle push. Which picture shows where it stops? The box close to his hand, since a gentle push sends it only a little way.', show: { kind: 'pair', a: { kind: 'move', show: 'hand.box.right' }, b: { kind: 'move', show: 'rest.box.right.near' } } },
@@ -44604,7 +44609,7 @@ function on1YesNo3(rng) { const kind = rng() < 0.5 ? 'still' : 'this'; const r =
   if (r.kind === 'still') { const moves = r.act !== 'none'; const rule = moves ? `a ${r.act} moves the ${T}` : `nobody pushes or pulls the ${T}, so it stays still`;
     return { type: 'choice', story: r.act === 'none' ? `Nobody pushes or pulls the ${T}.` : `Dalia ${ON1_DID[r.act](T).replace(' by its rope', '')}.`, prompt: r.askMove ? 'Will it move?' : 'Will it stay still?', choices: yesNo(rng), answer, aboutWords: [`on1 yesno still ${r.t}`],
       explain: `${answer}. ${on1Cap(rule)}.`, visual: { kind: 'move', show: r.act === 'none' ? `thing.${r.t}` : `${r.act === 'push' ? 'hand' : 'grip'}.${r.t}.${pick(rng, ON1_SIDES)}` }, explainVisual: null,
-      whyNot: { [wrong]: { name: wrong, why: `would mean the ${T} ${moves ? 'stays still' : 'moves'}, but ${rule}.` } }, alsoRight: [] }; }
+      whyNot: { [wrong]: { name: wrong, why: `would mean the ${T} ${r.yes ? 'will not' : 'will'} ${r.askMove ? 'move' : 'stay still'}, but ${moves ? rule : 'nobody pushes or pulls it'}.` } }, alsoRight: [] }; }
   const is = r.act === 'push' ? `the hand moves the ${T} away` : `the hand brings the ${T} toward it`;
   return { type: 'choice', story: null, prompt: `Is this a ${r.ask}?`, choices: yesNo(rng), answer, aboutWords: [`on1 yesno this ${r.t}`],
     explain: `${answer}. ${on1Cap(is)}, so it is a ${r.act}.`, visual: { kind: 'move', show: `${r.act}.${r.t}.${pick(rng, ON1_SIDES)}` }, explainVisual: null,
@@ -44683,22 +44688,25 @@ const ON1_YN4 = [
   ...['blue', 'still', 'wall', 'open'].flatMap((hit) => [true, false].map((ask) => ({ kind: 'bump', hit, ask, yes: hit === 'blue' || hit === 'wall' ? ask : !ask }))),
   ...[true, false].flatMap((hard) => [true, false].map((ask) => ({ kind: 'far', hard, ask, yes: hard === ask })))];
 function on1YesNo4(rng) { const kind = pick(rng, ['start', 'stop', 'bump', 'far']); const r = pick(rng, ON1_YN4.filter((x) => x.kind === kind)); const answer = r.yes ? 'Yes' : 'No'; const wrong = r.yes ? 'No' : 'Yes'; const choices = yesNo(rng); const side = pick(rng, ON1_SIDES);
-  // A reason says what is so in a few words (but), the explanation the whole rule, since a reason is read in one breath (eighteen words
-  // at most, the rules test's limit).
-  const q = (story, prompt, rule, would, show, key, but = rule) => ({ type: 'choice', story, prompt, choices, answer, aboutWords: [`on1 yesno ${key}`], explain: `${answer}. ${on1Cap(rule)}.`, visual: { kind: 'move', show }, explainVisual: null, whyNot: { [wrong]: { name: wrong, why: `would mean ${would}, but ${but}.` } }, alsoRight: [] });
+  // A reason says first what the tapped word would mean, in the question's own words (a No to "Does it stop?" is the ball does not
+  // stop), then what is so in a few words (but); the explanation says the whole rule, since a reason is read in one breath (eighteen
+  // words at most, the rules test's limit).
+  const q = (story, prompt, rule, would, show, key, but) => ({ type: 'choice', story, prompt, choices, answer, aboutWords: [`on1 yesno ${key}`], explain: `${answer}. ${on1Cap(rule)}.`, visual: { kind: 'move', show }, explainVisual: null, whyNot: { [wrong]: { name: wrong, why: `would mean ${would}, but ${but}.` } }, alsoRight: [] });
   if (kind === 'start') { const T = on1Name(r.t); const rule = r.act === 'push' ? `a push makes the ${T} start to move` : `nobody pushes or pulls the ${T}, so it stays still`;
-    return q(r.act === 'push' ? `The ${T} is still. Hiro pushes it.` : `The ${T} is still, and nobody pushes or pulls it.`, r.ask ? 'Will it start to move?' : 'Will it stay still?', rule, `the ${T} ${r.act === 'push' ? 'stays still' : 'starts to move'}`, r.act === 'push' ? `hand.${r.t}.${side}` : `thing.${r.t}`, `start ${r.t}`,
+    return q(r.act === 'push' ? `The ${T} is still. Hiro pushes it.` : `The ${T} is still, and nobody pushes or pulls it.`, r.ask ? 'Will it start to move?' : 'Will it stay still?', rule, `the ${T} will ${r.yes ? 'not ' : ''}${r.ask ? 'start to move' : 'stay still'}`, r.act === 'push' ? `hand.${r.t}.${side}` : `thing.${r.t}`, `start ${r.t}`,
       r.act === 'push' ? 'Hiro pushes it' : 'nobody pushes or pulls it'); }
   if (kind === 'stop') { const rule = r.who === 'hands' ? 'his hands stop the rolling ball' : 'his kick sends the ball back the other way';
-    return q(`The ball rolls toward Hiro. ${ON1_MEET[r.who]}`, r.ask ? 'Does it stop?' : 'Does it change direction?', rule, r.who === 'hands' ? (r.ask ? 'the ball rolls on' : 'the ball changes direction') : (r.ask ? 'the ball stops' : 'the ball keeps rolling the same way'), `meet.ball.${side}.${r.who}`, `stop ${r.who}`,
+    return q(`The ball rolls toward Hiro. ${ON1_MEET[r.who]}`, r.ask ? 'Does it stop?' : 'Does it change direction?', rule, r.ask ? (r.yes ? 'the ball does not stop' : 'the ball stops') : r.yes ? 'the ball does not change direction' : 'the ball changes direction', `meet.ball.${side}.${r.who}`, `stop ${r.who}`,
       r.who === 'hands' ? 'his hands stop it' : 'he kicks it'); }
-  if (kind === 'bump') { const wall = r.hit === 'wall' || r.hit === 'open'; const B = { blue: ['The ball rolls into the blue ball.', 'the ball bumps the blue ball, so the blue ball starts to roll', 'the blue ball stays still', `bump.ball.blue.${side}`, 'the ball bumps it'],
-      still: ['The blue ball is still, and nothing bumps it.', 'nothing bumps the blue ball, so it stays still', 'the blue ball starts to roll', 'thing.blue', 'nothing bumps it'],
-      wall: ['The ball rolls into the wall.', 'the ball bumps the wall and bounces back the other way', 'the ball keeps rolling the same way', `bump.ball.wall.${side}`, 'the wall is in its way'],
-      open: ['The ball rolls, and nothing is in its way.', 'nothing is in its way, so it keeps rolling the same way', 'the ball bounces back', `meet.ball.${side}.none`, 'nothing is in its way'] }[r.hit];
-    return q(B[0], wall ? (r.ask ? 'Does it bounce back?' : 'Does it keep rolling the same way?') : (r.ask ? 'Does the blue ball start to roll?' : 'Does the blue ball stay still?'), B[1], B[2], B[3], `bump ${r.hit}`, B[4]); }
+  if (kind === 'bump') { const wall = r.hit === 'wall' || r.hit === 'open'; const B = { blue: ['The ball rolls into the blue ball.', 'the ball bumps the blue ball, so the blue ball starts to roll', `bump.ball.blue.${side}`, 'the ball bumps it'],
+      still: ['The blue ball is still, and nothing bumps it.', 'nothing bumps the blue ball, so it stays still', 'thing.blue', 'nothing bumps it'],
+      wall: ['The ball rolls into the wall.', 'the ball bumps the wall and bounces back the other way', `bump.ball.wall.${side}`, 'the wall is in its way'],
+      open: ['The ball rolls, and nothing is in its way.', 'nothing is in its way, so it keeps rolling the same way', `meet.ball.${side}.none`, 'nothing is in its way'] }[r.hit];
+    const says = wall ? (r.ask ? ['bounces back', 'bounce back'] : ['keeps rolling the same way', 'keep rolling the same way']) : r.ask ? ['starts to roll', 'start to roll'] : ['stays still', 'stay still'];
+    const what = wall ? 'the ball' : 'the blue ball';
+    return q(B[0], wall ? (r.ask ? 'Does it bounce back?' : 'Does it keep rolling the same way?') : (r.ask ? 'Does the blue ball start to roll?' : 'Does the blue ball stay still?'), B[1], r.yes ? `${what} does not ${says[1]}` : `${what} ${says[0]}`, B[2], `bump ${r.hit}`, B[3]); }
   const rule = r.hard ? 'a hard push sends the ball far' : 'a gentle push sends the ball only a little way';
-  return q(`Hiro gives the ball a ${r.hard ? 'hard' : 'gentle'} push.`, r.ask ? 'Will it go far?' : 'Will it stop close by?', rule, r.hard ? 'the ball stops close by' : 'the ball goes far', `hand.ball.${side}`, 'far', `the push is ${r.hard ? 'hard' : 'gentle'}`); }
+  return q(`Hiro gives the ball a ${r.hard ? 'hard' : 'gentle'} push.`, r.ask ? 'Will it go far?' : 'Will it stop close by?', rule, `the ball will ${r.yes ? 'not ' : ''}${r.ask ? 'go far' : 'stop close by'}`, `hand.ball.${side}`, 'far', `the push is ${r.hard ? 'hard' : 'gentle'}`); }
 Object.assign(GENERATORS, {
   'p3-push-which': (rng) => on1Which(rng), 'p3-push-way': (rng) => on1Way3(rng), 'p3-push-name': (rng) => on1Name3(rng), 'p3-push-yesno': (rng) => on1YesNo3(rng), 'p3-push-told': (rng) => on1Told(rng),
   'p4-move-start': (rng) => on1Start(rng), 'p4-move-change': (rng) => on1Change(rng), 'p4-move-bump': (rng) => on1Bump(rng), 'p4-move-far': (rng) => on1Far(rng), 'p4-move-yesno': (rng) => on1YesNo4(rng),

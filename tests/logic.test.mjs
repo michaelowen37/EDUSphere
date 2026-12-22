@@ -29983,6 +29983,9 @@ const on1tLineAnswer = (ctx) => { const A = ctx.asked; const p = (ctx.pics || []
     tries.push([on1tChange, { story: st, visual: v, prompt: A, choices: go('ball') }]); tries.push([on1tYesNo4, { story: st, visual: v, prompt: A, choices: ['Yes', 'No'] }]); }
   if (ctx.hit && ctx.hit !== 'none') { const st = `The ${ON1T_THINGS[ctx.by]} rolls into the ${ctx.hit === 'wall' ? 'wall' : ON1T_THINGS[ctx.hit]}.`; const mv = ctx.hit === 'wall' ? ctx.by : ctx.hit;
     tries.push([on1tBump, { story: st, visual: v, prompt: A, choices: go(mv) }]); tries.push([on1tYesNo4, { story: st, visual: v, prompt: A, choices: ['Yes', 'No'] }]); }
+  // The two open stories, told where nothing meets the ball: the blue ball nothing bumps, and the ball nothing stops.
+  if (ctx.hit === 'none') tries.push([on1tYesNo4, { story: 'The blue ball is still, and nothing bumps it.', visual: v, prompt: A, choices: ['Yes', 'No'] }]);
+  if (ctx.who === 'none') tries.push([on1tYesNo4, { story: 'The ball rolls, and nothing is in its way.', visual: v, prompt: A, choices: ['Yes', 'No'] }]);
   if (ctx.force && t) { const st = `Hiro gives the ${T} a ${ctx.force} push.`; const s = ctx.side;
     tries.push([on1tFar, { story: st, visual: v, prompt: A, choices: s ? ['far', 'near'].map((f) => `move:rest.${t}.${s}.${f}`) : [] }]); tries.push([on1tYesNo4, { story: st, visual: v, prompt: A, choices: ['Yes', 'No'] }]); }
   for (const [rd, q] of tries) { const got = q.choices.length ? rd(q) : null; if (got !== null) return { got, choices: q.choices }; }
@@ -30007,7 +30010,7 @@ const on1tSentence = (s0, ctx) => { const s = String(s0).trim(); const out = [];
   const met = (who) => { read = true; ctx.t = 'ball'; ctx.who = who; const d = ctx.pics && ctx.pics[0] ? on1tDrawn(`move:${ctx.pics[0]}`) : null;
     claim(!!d && !!d.way && (who === 'none' ? !d.by : !!d.by && d.by.what === (who === 'hands' ? 'palms' : 'foot') && d.by.side === d.way)); if (d) { ctx.dir = d.way; if (d.by) ctx.side = d.by.side; } };
   const MEET = { 'catches it with his hands': 'hands', 'kicks it': 'foot', 'steps out of its way': 'none' };
-  if ((m = cut(/^The blue ball is still, and nothing bumps it\b/))) { read = true; ctx.t = 'blue'; ctx.hit = 'none'; claim(drawnStill()); }
+  if ((m = cut(/^(?:Now )?[Tt]he blue ball is still, and nothing bumps it\b/))) { read = true; ctx.t = 'blue'; ctx.hit = 'none'; claim(drawnStill()); }
   else if ((m = cut(new RegExp(`^(?:Now )?Dalia puts her hand on the ${W},? and(?: she)? pushes\\b`)))) tell('push', on1tByName(m[1]));
   else if ((m = cut(/^(?:Now )?Dalia holds the rope tied to the box, and she pulls\b/))) tell('pull', 'box');
   else if ((m = cut(new RegExp(`^(?:Dalia|She) pushes (?:the|her) ${W}(?: with her hand)?\\b`)))) tell('push', on1tByName(m[1]));
@@ -30018,7 +30021,7 @@ const on1tSentence = (s0, ctx) => { const s = String(s0).trim(); const out = [];
   else if ((m = cut(/^Look at the hand and the (wagon|box|toy car)\.$/))) { read = true; const d = ctx.pics && ctx.pics[0] ? on1tDrawn(`move:${ctx.pics[0]}`) : null; claim(!!d && !!d.by && d.t === on1tByName(m[1])); }
   else if ((m = cut(new RegExp(`^(?:Now )?[Tt]he ${W} is still(?: again)?(?:, and (?:then )?Hiro (pushes|pulls) it(?: by its rope)?|, and nobody pushes or pulls it)?`)))) { ctx.t = on1tByName(m[1]); claim(drawnStill()); if (m[2]) tell(m[2] === 'pushes' ? 'push' : 'pull', ctx.t); else if (/nobody/.test(m[0])) tell('none', ctx.t); }
   else if ((m = cut(/^Hiro (pushes|pulls|kicks) it(?: by its rope)?\b/))) tell({ pushes: 'push', pulls: 'pull', kicks: 'kick' }[m[1]], ctx.t);
-  else if ((m = cut(/^The ball rolls, and nothing is in its way\b/))) { read = true; ctx.t = 'ball'; ctx.who = 'none'; const d = ctx.pics && ctx.pics[0] ? on1tDrawn(`move:${ctx.pics[0]}`) : null; claim(!!d && !!d.way && !d.by && !d.wall && !d.hit); if (d) ctx.dir = d.way; }
+  else if ((m = cut(/^(?:Now )?[Tt]he ball rolls, and nothing is in its way\b/))) { read = true; ctx.t = 'ball'; ctx.who = 'none'; const d = ctx.pics && ctx.pics[0] ? on1tDrawn(`move:${ctx.pics[0]}`) : null; claim(!!d && !!d.way && !d.by && !d.wall && !d.hit); if (d) ctx.dir = d.way; }
   else if ((m = cut(/^(?:Once more, )?[Tt]he ball rolls toward Hiro,? and (?:this time )?he (catches it with his hands|kicks it|steps out of its way)\b/))) met(MEET[m[1]]);
   else if ((m = cut(/^The ball rolls toward Hiro\.$/))) { read = true; ctx.t = 'ball'; ctx.rolling = true; }
   else if (ctx.rolling && (m = cut(/^He (catches it with his hands|kicks it|steps out of its way)\.$/))) met(MEET[m[1]]);
@@ -30033,7 +30036,9 @@ const on1tSentence = (s0, ctx) => { const s = String(s0).trim(); const out = [];
       claim(!!r && named !== null && named === r.got && (!b || b === r.got)); if (r && /^move:/.test(String(named))) ctx.focus = String(named).replace(/^move:/, ''); cut(/^[^,!.]+/); }
     ctx.asked = null; }
   // A reason after a wrong yes or no: what would be so, false, and what is, true.
-  if ((m = /^(?:Yes |No )?would mean (.+), but (.+?)[.!]?$/.exec(rest.trim()))) { const a = on1tSentence(m[1], { ...ctx, asked: null }); const b = on1tSentence(m[2], { ...ctx, asked: null });
+  if ((m = /^(?:Yes |No )?would mean (.+), but (.+?)[.!]?$/.exec(rest.trim()))) { const no = /\b(?:will|does) not (?=\w)/.test(m[1]);
+    // "The ball does not stop" is judged as "the ball stops", its truth turned round; "will stop close by" as "stops close by".
+    const plain = m[1].replace(/\b(?:will not|does not|will) (\w+)/, (x, v) => (v === 'go' ? 'goes' : `${v}s`)); const a0 = on1tSentence(plain, { ...ctx, asked: null }); const a = no ? { ...a0, claims: a0.claims.map((x) => !x) } : a0; const b = on1tSentence(m[2], { ...ctx, asked: null });
     claim(a.claims.length > 0 && a.claims.every((x) => !x) && a.read && b.claims.length > 0 && b.claims.every(Boolean) && b.read); return done(''); }
   const tileWay = () => (ctx.tile ? on1tGoes((on1tRead(ctx.tile) || {}).t)(ctx.tile) : null); const F = () => (ctx.tile ? ctx.tile : ctx.focus ? `move:${ctx.focus}` : null);
   const gapRank = () => { const r = on1tRead(ctx.tile || ''); if (!r || r.kind !== 'rest') return null; const sib = ['far', 'near'].map((f) => `move:rest.${r.t}.${r.side}.${f}`); return on1tNamedTile(`The ${ON1T_THINGS[r.t]} far from his hand`, ctx, sib) === ctx.tile ? 'far' : 'near'; };
@@ -30065,8 +30070,8 @@ const on1tSentence = (s0, ctx) => { const s = String(s0).trim(); const out = [];
     [new RegExp(`\\ba (push|pull) moves the ${W}`, 'i'), (x) => ctx.act === x[1] && ctx.t === on1tByName(x[2])],
     // Still: nobody pushes or pulls the thing (or the tile shows no hand), so it stays still.
     [new RegExp(`\\b(?:since )?nobody (?:pushes or pulls (?:it|the ${W})|pushes it or pulls it|moves it)`, 'i'), () => (ctx.tile ? !on1tDrawn(ctx.tile).by && tileWay() === 'still' : ctx.act === 'none')],
-    [new RegExp(`\\b(?:it|the ${W}) (?:stays (?:still|right where it is)|does not move at all)|\\bright where it (?:is|was)|^(?:stays still)`, 'i'), () => (ctx.tile ? tileWay() === 'still' : ctx.act === 'none')],
-    [new RegExp(`\\bthe ${W} (moves|stays still|starts to move)\\b`, 'i'), (x) => ctx.t === on1tByName(x[1]) && (x[2] === 'stays still' ? ctx.act === 'none' : ctx.act && ctx.act !== 'none')],
+    [new RegExp(`\\b(?:it|the ${W}) (?:stays (?:still|right where it is)|does not move at all)|\\bright where it (?:is|was)|^(?:stays still)`, 'i'), () => (ctx.tile ? tileWay() === 'still' : ctx.act === 'none' || ctx.hit === 'none')],
+    [new RegExp(`\\bthe ${W} (moves|stays still|starts to move)\\b`, 'i'), (x) => ctx.t === on1tByName(x[1]) && (x[2] === 'stays still' ? ctx.act === 'none' || ctx.hit === 'none' : ctx.act && ctx.act !== 'none')],
     // A picture or a tile: the hand moving the thing away or bringing it toward it, so it is a push or a pull; the thing not moving so.
     [new RegExp(`\\b(?:(?:her|the) hand )?(moves|brings) the ${W} (away|toward)(?: from (?:her|the hand)| it| the hand)?`, 'i'), (x) => { const f = F(); return !!f && (on1tRead(f) || {}).t === on1tByName(x[2]) && (x[1] === 'moves') === (x[3] === 'away') && on1tHow(f) === x[3]; }],
     [/\b(?:so it is|that is) a (push|pull)\b/i, (x) => { const f = F(); return !!f && on1tHow(f) === (x[1] === 'push' ? 'away' : 'toward'); }],
@@ -30076,7 +30081,7 @@ const on1tSentence = (s0, ctx) => { const s = String(s0).trim(); const out = [];
     // A rolling ball met: hands stop it, a kick sends it back, nobody lets it roll on.
     [/\bhis hands (?:stop (?:it|the rolling ball)|push against it until it stops)/i, () => ctx.who === 'hands'], [/\bso it does not go a new way\b/i, () => ctx.who === 'hands'],
     [/\bhis kick sends (?:it|the ball) back the other way/i, () => ctx.who === 'foot'], [/,? away from his foot\b/i, () => ctx.who === 'foot' && (!ctx.focus || on1tDrawn(`move:${ctx.focus}`).way === on1tOther(ctx.side))],
-    [/\bhe kicks it\b/i, () => ctx.who === 'foot'], [/\bhe steps out of its way\b/i, () => ctx.who === 'none'], [/\bnothing bumps it\b/i, () => ctx.hit === 'none'], [/\bnothing is in its way\b(?!, so)/i, () => ctx.who === 'none' && !ctx.hit],
+    [/\bhe kicks it\b/i, () => ctx.who === 'foot'], [/\bhe steps out of its way\b/i, () => ctx.who === 'none'], [/\bnothing bumps it\b/i, () => ctx.hit === 'none'], [/\bnothing is in its way\b(?!, so)/i, () => ctx.who === 'none' && !ctx.hit], [/\bit keeps on rolling the same way\b/i, () => ctx.who === 'none' && !ctx.hit],
     [/\bthe wall is in its way\b(?!, so)/i, () => ctx.hit === 'wall'], [/\bthe push is (hard|gentle)\b/i, (x) => ctx.force === x[1]], [/\bit is not going to the left or to the right\b/i, () => (ctx.tile ? tileWay() === 'still' : ctx.act === 'none')], [/\bnothing stops it or turns it(?:, so it rolls on)?/i, () => ctx.who === 'none'], [/\bthe ball rolls on\b/i, () => ctx.who === 'none'], [/\bthe ball changes direction\b/i, () => ctx.who === 'foot'],
     [/\bthe ball stops\b(?! close)/i, () => ctx.who === 'hands'], [/\bthe ball keeps rolling the same way\b/i, () => (ctx.who ? ctx.who === 'none' : ctx.hit ? ctx.hit !== 'wall' : false)],
     // A bump: the thing hit starts to roll the same way; a wall sends the ball back.
@@ -30101,11 +30106,11 @@ const on1tSaid = (c) => { const r = on1tRead(c); if (!r) return null; const T = 
   if (r.kind === 'rest') return `the ${T}, stopped ${r.far ? 'far from' : 'close to'} the hand`; return null; };
 // What a tapped Yes or No says, by the question asked: a reason's "would mean ..." must say it (a Yes to "Does it keep rolling the same
 // way?" means it keeps rolling, never that it bounces back), as well as be false where the answer is right.
-const ON1T_MEANS = { 'Will it move?': [/moves$/, /stays still$/], 'Will it stay still?': [/stays still$/, /(?:moves|starts to move)$/], 'Is this a push?': [/^it is a push$/, /^it is not a push$/], 'Is this a pull?': [/^it is a pull$/, /^it is not a pull$/],
-  'Will it start to move?': [/starts to move$/, /stays still$/], 'Does it stop?': [/stops$/, /rolls on$/], 'Does it change direction?': [/changes direction$/, /keeps rolling the same way$/],
-  'Does the blue ball start to roll?': [/starts to roll$/, /stays still$/], 'Does the blue ball stay still?': [/stays still$/, /starts to roll$/], 'Does it bounce back?': [/bounces back$/, /keeps rolling the same way$/],
-  'Does it keep rolling the same way?': [/keeps rolling the same way$/, /bounces back$/], 'Will it go far?': [/goes far$/, /stops close by$/], 'Will it stop close by?': [/stops close by$/, /goes far$/] };
-const on1tMeans = (prompt, word, why) => { const m = /^would mean (.+?), but /.exec(String(why)); return !!m && on1tOwn(ON1T_MEANS, prompt) && ON1T_MEANS[prompt][word === 'Yes' ? 0 : 1].test(m[1]); };
+const on1tMeans = (prompt, word, why) => { const w = /^would mean (.+?), but /.exec(String(why)); if (!w) return false; let m;
+  if ((m = /^Is this a (push|pull)\?$/.exec(prompt))) return w[1] === `it is ${word === 'Yes' ? '' : 'not '}a ${m[1]}`;
+  if (!(m = /^(Will|Does) (?:it|the blue ball) (.+)\?$/.exec(prompt))) return false; const said = new RegExp(`^the ${ON1T_W} (.+)$`).exec(w[1]); if (!said) return false;
+  const third = m[2].replace(/^\w+/, (v) => (v === 'go' ? 'goes' : `${v}s`));
+  return said[2] === (m[1] === 'Will' ? `will ${word === 'Yes' ? '' : 'not '}${m[2]}` : word === 'Yes' ? third : `does not ${m[2]}`); };
 // A question judged: the explanation's first sentence names the answer (Yes. Push. The push.), the rest true; each reason, said after
 // its name, names the tapped tile, is true of it and never names the answer; each tile said as describeChoice says it.
 const on1tTruths = (q) => { const bad = []; let n = 0; const base = on1tQState(q); const yn = q.choices.includes('Yes'); const words = yn || q.choices.includes('Push');

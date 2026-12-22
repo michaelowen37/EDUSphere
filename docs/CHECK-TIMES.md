@@ -6,6 +6,64 @@ tools/check-times.mjs reads it and prints, step by step, its seconds over the ru
 
 A step whose seconds say not recorded was not measured: the oldest run, pass NP's final run, was written here in pass NQ from its DECISIONS entry, with the counts that entry lists and the limits check.sh had then.
 
+## Run of 2026-12-21 21:31 UTC
+
+Began 2026-12-21 21:31 UTC and ended 2026-12-22 02:11 UTC, 280 minutes in all. Verdict: ALL CHECKS PASSED.
+
+| Step | Seconds | Limit | Share of limit | Status | Summary line |
+|---|---|---|---|---|---|
+| 1/13 rules tests | 1761 |  |  | passed | 3858 passed, 0 failed |
+| 2/13 curriculum coverage | 0 |  |  | passed | 387 passed, 0 failed |
+| 3/13 spelling and style | 1 |  |  | passed | 80 passed, 0 failed |
+| 3b/13 the rules audit and algorithms match the code | 45 |  |  | passed | 160 passed, 0 failed |
+| 3c/13 the pass packet copies its rows word for word | 2 |  |  | passed | 56 passed, 0 failed |
+| 3d/13 no floor, count, wait or limit loosened without its DECISIONS line | 5 |  |  | passed | 24 passed, 0 failed |
+| 3e/13 the rules test's block runner proves itself | 7 | 60 | 12% | passed | 13 passed, 0 failed |
+| 3f/13 the blind read proves itself | 8 | 60 | 13% | passed | 28 passed, 0 failed |
+| 3g/13 the planted-defect set builds, leaks nothing and scores as it must | 192 | 420 | 46% | passed | 41 passed, 0 failed |
+| 3h/13 the undo-alone tool proves itself | 9 | 60 | 15% | passed | 33 passed, 0 failed |
+| 3i/13 the ripple read's manifest proves itself | 4 | 60 | 7% | passed | 67 passed, 0 failed (3 seconds) |
+| 3j/13 the usage count by model proves itself | 0 | 60 | 0% | passed | 27 passed, 0 failed |
+| 3k/13 the scoreboard proves itself | 1 | 60 | 2% | passed | 11 passed, 0 failed |
+| 3l/13 the Stop hook's check proves itself | 4 | 60 | 7% | passed | 17 passed, 0 failed |
+| 4/13 lesson lines and pictures | 40 |  |  | passed | 107 passed, 0 failed |
+| 5/13 stories | 2 |  |  | passed | 7494 passed, 0 failed |
+| 5b/11 art ledger | 11 |  |  | passed | 57 passed, 0 failed |
+| 5c/11 pictures | 0 |  |  | passed | 2 passed, 0 failed |
+| 6/13 old backups still restore | 1 |  |  | passed | 38 passed, 0 failed |
+| 6b/13 updating a folder from a delivered zip | 0 |  |  | passed | 25 passed, 0 failed |
+| 7/13 build | 18 |  |  | passed | no summary line |
+| 8/13 render smoke | 5 |  |  | passed | PASS - artifact loads and renders its first screen (63687 chars of HTML) |
+| 9/13 syntax | 13 |  |  | passed | no summary line |
+| 10/13 browser click-through (about twelve minutes) | 550 | 1500 | 37% | passed | 374 passed, 0 failed |
+| 10/13 license codes in the browser | 9 | 120 | 8% | passed | 7 passed, 0 failed |
+| 10/13 dragging with a desktop mouse | 30 | 150 | 20% | passed | 14 passed, 0 failed |
+| 10/13 changing the educator PIN | 19 | 120 | 16% | passed | 13 passed, 0 failed |
+| 10/13 the first week tour, card by card, and pages that open at the top | 200 | 420 | 48% | passed | 130 passed, 0 failed |
+| 11/13 back button from every screen, and the words in their boxes on every screen it lands on | 32 | 200 | 16% | passed | 25 passed, 0 failed |
+| 12/13 dark theme: every word readable, paper screens light | 53 | 200 | 27% | passed | 86 passed, 0 failed |
+| 13/13 standalone page keeps its data | 104 | 240 | 43% | passed | 36 passed, 0 failed |
+| 13b/13 the scroll cue on a phone lesson | 170 | 350 | 49% | passed | 22 passed, 0 failed |
+| 13c/13 the quick look back and Action Items, walked as a student and an educator | 78 | 240 | 33% | passed | 18 passed, 0 failed |
+| 13d/13 game breaks, elective stories and Let's Read, walked as a student and an educator | 307 | 600 | 51% | passed | 96 passed, 0 failed |
+| 13e/13 question pictures, More Info, the Wonder pictures and the read-along | 2982 | 5400 | 55% | passed | 162 passed, 0 failed |
+| 13f/13 a game's welcome and its demonstration | 790 | 1800 | 44% | passed | 79 passed, 0 failed |
+| 13g/13 every game on the narrowest phone, in a wider font, after a wrong tap | 200 | 600 | 33% | passed | 160 games at 1 sizes (160 opened, wide font, 43 read after a wrong tap): 0 problems |
+| 13h/13 every word in every drawn picture, in both themes | 502 | 1300 | 39% | passed | 9 passed, 0 failed |
+| 13i/13 the reading lists' Details, in both themes | 35 | 240 | 15% | passed | 10 passed, 0 failed |
+| 13j/13 every pre-K line and question on a short phone, in both themes | 3562 | 6800 | 52% | passed | 34 passed, 0 failed |
+| 13k/13 every drawing on an answer tile, at its edge, in both themes | 564 | 900 | 63% | passed | 7 passed, 0 failed |
+| 13l/13 every drawing on the dark theme's lesson paper, at its edge | 1001 | 1600 | 63% | passed | 9 passed, 0 failed |
+| 13m/13 no word under the scroll cue on a short phone, in both themes | 656 | 1570 | 42% | passed | 49 passed, 0 failed |
+| 13n/13 the grown-up's card on a device with no voice, in both themes | 1736 | 3650 | 48% | passed | 79 passed, 0 failed |
+| 13o/13 a browser too old for the app sees a note, and the page uses nothing newer than it names | 186 | 420 | 44% | passed | 37 passed, 0 failed |
+| 13p/13 a student signed out after fifteen quiet minutes | 92 | 240 | 38% | passed | 15 passed, 0 failed |
+| 13q/13 a lesson's look proves itself, screen by screen | 37 | 90 | 41% | passed | 12 passed, 0 failed |
+| 13r/13 a question's printed words keep a hyphenated word whole | 204 | 420 | 49% | passed | 4 passed, 0 failed |
+| 13s/13 a print question's drawings: each word inside its outline and each picture at its size, in both themes | 143 | 300 | 48% | passed | 3 passed, 0 failed |
+| 13t/13 each record kept in IndexedDB, moved once from localStorage, and the Home Screen note | 213 | 480 | 44% | passed | 100 passed, 0 failed |
+| 13u/13 a quick look's cover, as a child meets it | 192 | 430 | 45% | passed | 11 passed, 0 failed |
+
 ## Run of 2026-12-17 06:33 UTC
 
 Began 2026-12-17 06:33 UTC and ended 2026-12-17 10:56 UTC, 263 minutes in all. Verdict: ALL CHECKS PASSED.
@@ -643,116 +701,59 @@ Began 2026-12-07 07:47 CST and ended 2026-12-07 12:05 CST, 258 minutes in all. V
 | 13s/13 a print question's drawings: each word inside its outline and each picture at its size, in both themes | 144 | 300 | 48% | passed | 3 passed, 0 failed |
 | 13t/13 each record kept in IndexedDB, moved once from localStorage, and the Home Screen note | 226 | 480 | 47% | passed | 100 passed, 0 failed |
 
-## Run of 2026-12-02 10:39 CST
-
-Began 2026-12-02 10:39 CST and ended 2026-12-02 14:43 CST, 244 minutes in all. Verdict: ALL CHECKS PASSED.
-
-| Step | Seconds | Limit | Share of limit | Status | Summary line |
-|---|---|---|---|---|---|
-| 1/13 rules tests | 1754 |  |  | passed | 3571 passed, 0 failed |
-| 2/13 curriculum coverage | 0 |  |  | passed | 388 passed, 0 failed |
-| 3/13 spelling and style | 2 |  |  | passed | 80 passed, 0 failed |
-| 3b/13 the rules audit and algorithms match the code | 39 |  |  | passed | 148 passed, 0 failed |
-| 3c/13 the pass packet copies its rows word for word | 2 |  |  | passed | 56 passed, 0 failed |
-| 3d/13 no floor, count, wait or limit loosened without its DECISIONS line | 6 |  |  | passed | 24 passed, 0 failed |
-| 3e/13 the rules test's block runner proves itself | 6 | 60 | 10% | passed | 12 passed, 0 failed |
-| 3f/13 the blind read proves itself | 11 | 60 | 18% | passed | 28 passed, 0 failed |
-| 3g/13 the planted-defect set builds, leaks nothing and scores as it must | 156 | 300 | 52% | passed | 41 passed, 0 failed |
-| 3h/13 the undo-alone tool proves itself | 10 | 60 | 17% | passed | 33 passed, 0 failed |
-| 3i/13 the ripple read's manifest proves itself | 5 | 60 | 8% | passed | 67 passed, 0 failed (5 seconds) |
-| 3j/13 the usage count by model proves itself | 1 | 60 | 2% | passed | 27 passed, 0 failed |
-| 3k/13 the scoreboard proves itself | 0 | 60 | 0% | passed | 11 passed, 0 failed |
-| 3l/13 the Stop hook's check proves itself | 4 | 60 | 7% | passed | 17 passed, 0 failed |
-| 4/13 lesson lines and pictures | 28 |  |  | passed | 105 passed, 0 failed |
-| 5/13 stories | 2 |  |  | passed | 7152 passed, 0 failed |
-| 5b/11 art ledger | 10 |  |  | passed | 55 passed, 0 failed |
-| 5c/11 pictures | 0 |  |  | passed | 2 passed, 0 failed |
-| 6/13 old backups still restore | 1 |  |  | passed | 38 passed, 0 failed |
-| 6b/13 updating a folder from a delivered zip | 0 |  |  | passed | 25 passed, 0 failed |
-| 7/13 build | 6 |  |  | passed | no summary line |
-| 8/13 render smoke | 5 |  |  | passed | PASS - artifact loads and renders its first screen (63687 chars of HTML) |
-| 9/13 syntax | 4 |  |  | passed | no summary line |
-| 10/13 browser click-through (about twelve minutes) | 546 | 1500 | 36% | passed | 374 passed, 0 failed |
-| 10/13 license codes in the browser | 9 | 120 | 8% | passed | 7 passed, 0 failed |
-| 10/13 dragging with a desktop mouse | 32 | 150 | 21% | passed | 14 passed, 0 failed |
-| 10/13 changing the educator PIN | 20 | 120 | 17% | passed | 13 passed, 0 failed |
-| 10/13 the first week tour, card by card, and pages that open at the top | 202 | 420 | 48% | passed | 130 passed, 0 failed |
-| 11/13 back button from every screen, and the words in their boxes on every screen it lands on | 32 | 200 | 16% | passed | 25 passed, 0 failed |
-| 12/13 dark theme: every word readable, paper screens light | 54 | 200 | 27% | passed | 86 passed, 0 failed |
-| 13/13 standalone page keeps its data | 109 | 240 | 45% | passed | 30 passed, 0 failed |
-| 13b/13 the scroll cue on a phone lesson | 172 | 350 | 49% | passed | 22 passed, 0 failed |
-| 13c/13 the quick look back and Action Items, walked as a student and an educator | 79 | 240 | 33% | passed | 18 passed, 0 failed |
-| 13d/13 game breaks, elective stories and Let's Read, walked as a student and an educator | 284 | 600 | 47% | passed | 96 passed, 0 failed |
-| 13e/13 question pictures, More Info, the Wonder pictures and the read-along | 2810 | 5400 | 52% | passed | 160 passed, 0 failed |
-| 13f/13 a game's welcome and its demonstration | 794 | 1800 | 44% | passed | 79 passed, 0 failed |
-| 13g/13 every game on the narrowest phone, in a wider font, after a wrong tap | 201 | 600 | 34% | passed | 160 games at 1 sizes (160 opened, wide font, 43 read after a wrong tap): 0 problems |
-| 13h/13 every word in every drawn picture, in both themes | 351 | 900 | 39% | passed | 9 passed, 0 failed |
-| 13i/13 the reading lists' Details, in both themes | 36 | 240 | 15% | passed | 10 passed, 0 failed |
-| 13j/13 every pre-K line and question on a short phone, in both themes | 2745 | 5000 | 55% | passed | 33 passed, 0 failed |
-| 13k/13 every drawing on an answer tile, at its edge, in both themes | 324 | 660 | 49% | passed | 5 passed, 0 failed |
-| 13l/13 every drawing on the dark theme's lesson paper, at its edge | 611 | 1030 | 59% | passed | 8 passed, 0 failed |
-| 13m/13 no word under the scroll cue on a short phone, in both themes | 570 | 1020 | 56% | passed | 49 passed, 0 failed |
-| 13n/13 the grown-up's card on a device with no voice, in both themes | 1706 | 2620 | 65% | passed | 79 passed, 0 failed |
-| 13o/13 a browser too old for the app sees a note, and the page uses nothing newer than it names | 192 | 420 | 46% | passed | 36 passed, 0 failed |
-| 13p/13 a student signed out after fifteen quiet minutes | 91 | 240 | 38% | passed | 15 passed, 0 failed |
-| 13q/13 a lesson's look proves itself, screen by screen | 39 | 90 | 43% | passed | 12 passed, 0 failed |
-| 13r/13 a question's printed words keep a hyphenated word whole | 188 | 300 | 63% | passed | 4 passed, 0 failed |
-| 13s/13 a print question's drawings: each word inside its outline and each picture at its size, in both themes | 148 | 300 | 49% | passed | 3 passed, 0 failed |
-| 13t/13 each record kept in IndexedDB, moved once from localStorage, and the Home Screen note | 229 | 480 | 48% | passed | 100 passed, 0 failed |
-
 ## Older runs, folded
 
-13 runs folded, which began from 2026-11-16 02:14 CST to 2026-12-01 16:51 CST; each step's median seconds over the folded runs that timed it, and those seconds, oldest first, so the median stays exact as more runs fold in (the 12 newest runs are above, whole).
+14 runs folded, which began from 2026-11-16 02:14 CST to 2026-12-02 10:39 CST; each step's median seconds over the folded runs that timed it, and those seconds, oldest first, so the median stays exact as more runs fold in (the 12 newest runs are above, whole).
 
 | Step | Runs | Median seconds | Seconds, oldest first |
 |---|---|---|---|
-| 1/13 rules tests | 12 | 1003 | 853, 1022, 900, 892, 1125, 1260, 998, 961, 1027, 1001, 1004, 1581 |
-| 2/13 curriculum coverage | 12 | 0 | 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0 |
-| 3/13 spelling and style | 12 | 1 | 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1 |
-| 3b/13 the rules audit and algorithms match the code | 12 | 28 | 22, 25, 26, 25, 29, 34, 30, 28, 30, 28, 26, 36 |
-| 3c/13 the pass packet copies its rows word for word | 12 | 1 | 1, 1, 1, 1, 2, 1, 2, 2, 1, 1, 1, 2 |
-| 4/13 lesson lines and pictures | 12 | 19 | 17, 21, 20, 18, 20, 24, 19, 18, 19, 17, 18, 26 |
-| 5/13 stories | 12 | 1 | 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1 |
-| 5b/11 art ledger | 12 | 3 | 3, 2, 2, 2, 2, 3, 3, 8, 8, 8, 8, 9 |
-| 5c/11 pictures | 12 | 0 | 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0 |
-| 6/13 old backups still restore | 12 | 0 | 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1 |
-| 6b/13 updating a folder from a delivered zip | 12 | 0 | 0, 0, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0 |
-| 7/13 build | 12 | 5 | 5, 6, 5, 5, 5, 6, 5, 4, 5, 4, 5, 5 |
-| 8/13 render smoke | 12 | 4 | 4, 4, 3, 4, 3, 5, 4, 4, 3, 3, 3, 4 |
-| 9/13 syntax | 12 | 4 | 3, 4, 4, 3, 4, 4, 4, 3, 4, 3, 3, 4 |
-| 10/13 browser click-through (about twelve minutes) | 12 | 535 | 526, 539, 533, 533, 537, 541, 535, 535, 536, 534, 533, 542 |
-| 10/13 license codes in the browser | 12 | 9 | 9, 9, 9, 8, 9, 9, 9, 8, 8, 9, 8, 9 |
-| 10/13 dragging with a desktop mouse | 12 | 31 | 31, 31, 31, 30, 31, 31, 33, 32, 31, 29, 30, 31 |
-| 10/13 changing the educator PIN | 12 | 19 | 8, 19, 18, 19, 18, 20, 19, 19, 18, 18, 18, 19 |
-| 10/13 the first week tour, card by card, and pages that open at the top | 12 | 200 | 200, 203, 200, 197, 201, 203, 201, 199, 200, 198, 197, 201 |
-| 11/13 back button from every screen, and the words in their boxes on every screen it lands on | 12 | 32 | 33, 32, 32, 32, 32, 32, 32, 31, 32, 32, 32, 32 |
-| 12/13 dark theme: every word readable, paper screens light | 12 | 53 | 52, 52, 51, 53, 54, 55, 54, 54, 53, 53, 53, 54 |
-| 13/13 standalone page keeps its data | 12 | 94 | 79, 78, 79, 80, 82, 84, 108, 105, 105, 105, 104, 107 |
-| 13b/13 the scroll cue on a phone lesson | 12 | 41 | 40, 41, 41, 40, 40, 41, 40, 129, 128, 158, 170, 172 |
-| 13c/13 the quick look back and Action Items, walked as a student and an educator | 12 | 51 | 24, 24, 24, 23, 24, 24, 78, 78, 78, 77, 77, 77 |
-| 13d/13 game breaks, elective stories and Let's Read, walked as a student and an educator | 12 | 255 | 249, 252, 247, 249, 254, 256, 250, 276, 277, 274, 276, 283 |
-| 13e/13 question pictures, More Info, the Wonder pictures and the read-along | 12 | 2649 | 2647, 2628, 2611, 2591, 2629, 2624, 2656, 2651, 2664, 2651, 2674, 2798 |
-| 13f/13 a game's welcome and its demonstration | 12 | 794 | 797, 794, 791, 796, 796, 796, 795, 792, 793, 790, 788, 794 |
-| 13g/13 every game on the narrowest phone, in a wider font, after a wrong tap | 12 | 201 | 203, 202, 201, 201, 202, 201, 200, 200, 201, 199, 199, 201 |
-| 13h/13 every word in every drawn picture, in both themes | 12 | 331 | 361, 343, 259, 334, 356, 331, 334, 290, 315, 254, 254, 330 |
-| 13i/13 the reading lists' Details, in both themes | 12 | 35 | 35, 36, 35, 36, 36, 35, 35, 35, 36, 35, 35, 35 |
-| 13j/13 every pre-K line and question on a short phone, in both themes | 12 | 1864 | 1848, 1866, 1858, 1872, 1860, 1857, 1861, 1858, 1872, 1868, 2473, 2690 |
-| 13k/13 every drawing on an answer tile, at its edge, in both themes | 12 | 320 | 276, 319, 322, 323, 324, 317, 320, 319, 325, 317, 318, 322 |
-| 13l/13 every drawing on the dark theme's lesson paper, at its edge | 12 | 608 | 661, 623, 608, 611, 631, 595, 584, 588, 622, 580, 608, 587 |
-| 13m/13 no word under the scroll cue on a short phone, in both themes | 12 | 517 | 545, 519, 496, 514, 531, 504, 501, 500, 528, 475, 535, 532 |
-| 13n/13 the grown-up's card on a device with no voice, in both themes | 12 | 1707 | 1489, 1480, 1491, 1709, 1721, 1706, 1694, 1728, 1721, 1682, 1719, 1707 |
-| 13o/13 a browser too old for the app sees a note, and the page uses nothing newer than it names | 12 | 191 | 190, 192, 189, 192, 194, 191, 191, 188, 191, 185, 193, 189 |
-| 13p/13 a student signed out after fifteen quiet minutes | 12 | 91 | 91, 92, 91, 91, 92, 92, 92, 90, 91, 90, 92, 91 |
-| 3d/13 no floor, count, wait or limit loosened without its DECISIONS line | 12 | 4 | 7, 2, 4, 4, 4, 5, 4, 4, 4, 4, 4, 5 |
-| 3e/13 the rules test's block runner proves itself | 12 | 5 | 2, 4, 4, 3, 5, 5, 5, 4, 5, 5, 4, 6 |
-| 3f/13 the blind read proves itself | 12 | 5 | 2, 2, 2, 2, 2, 3, 8, 8, 8, 7, 6, 9 |
-| 3g/13 the planted-defect set builds, leaks nothing and scores as it must | 12 | 119 | 85, 110, 102, 87, 98, 108, 130, 128, 136, 127, 133, 149 |
-| 13q/13 a lesson's look proves itself, screen by screen | 12 | 30 | 30, 29, 29, 30, 31, 30, 31, 30, 30, 30, 31, 37 |
-| 13r/13 a question's printed words keep a hyphenated word whole | 8 | 158 | 158, 156, 157, 157, 158, 151, 162, 168 |
-| 3h/13 the undo-alone tool proves itself | 6 | 9 | 9, 9, 9, 9, 8, 10 |
-| 3i/13 the ripple read's manifest proves itself | 6 | 4 | 4, 4, 4, 4, 3, 5 |
-| 3j/13 the usage count by model proves itself | 6 | 1 | 1, 1, 1, 0, 1, 0 |
-| 13s/13 a print question's drawings: each word inside its outline and each picture at its size, in both themes | 6 | 137 | 137, 134, 137, 134, 141, 140 |
-| 3k/13 the scoreboard proves itself | 2 | 1 | 0, 1 |
-| 3l/13 the Stop hook's check proves itself | 2 | 4 | 4, 4 |
-| 13t/13 each record kept in IndexedDB, moved once from localStorage, and the Home Screen note | 2 | 195 | 169, 221 |
+| 1/13 rules tests | 13 | 1004 | 853, 1022, 900, 892, 1125, 1260, 998, 961, 1027, 1001, 1004, 1581, 1754 |
+| 2/13 curriculum coverage | 13 | 0 | 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0 |
+| 3/13 spelling and style | 13 | 1 | 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 2 |
+| 3b/13 the rules audit and algorithms match the code | 13 | 28 | 22, 25, 26, 25, 29, 34, 30, 28, 30, 28, 26, 36, 39 |
+| 3c/13 the pass packet copies its rows word for word | 13 | 1 | 1, 1, 1, 1, 2, 1, 2, 2, 1, 1, 1, 2, 2 |
+| 4/13 lesson lines and pictures | 13 | 19 | 17, 21, 20, 18, 20, 24, 19, 18, 19, 17, 18, 26, 28 |
+| 5/13 stories | 13 | 1 | 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2 |
+| 5b/11 art ledger | 13 | 3 | 3, 2, 2, 2, 2, 3, 3, 8, 8, 8, 8, 9, 10 |
+| 5c/11 pictures | 13 | 0 | 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0 |
+| 6/13 old backups still restore | 13 | 0 | 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1 |
+| 6b/13 updating a folder from a delivered zip | 13 | 0 | 0, 0, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0 |
+| 7/13 build | 13 | 5 | 5, 6, 5, 5, 5, 6, 5, 4, 5, 4, 5, 5, 6 |
+| 8/13 render smoke | 13 | 4 | 4, 4, 3, 4, 3, 5, 4, 4, 3, 3, 3, 4, 5 |
+| 9/13 syntax | 13 | 4 | 3, 4, 4, 3, 4, 4, 4, 3, 4, 3, 3, 4, 4 |
+| 10/13 browser click-through (about twelve minutes) | 13 | 535 | 526, 539, 533, 533, 537, 541, 535, 535, 536, 534, 533, 542, 546 |
+| 10/13 license codes in the browser | 13 | 9 | 9, 9, 9, 8, 9, 9, 9, 8, 8, 9, 8, 9, 9 |
+| 10/13 dragging with a desktop mouse | 13 | 31 | 31, 31, 31, 30, 31, 31, 33, 32, 31, 29, 30, 31, 32 |
+| 10/13 changing the educator PIN | 13 | 19 | 8, 19, 18, 19, 18, 20, 19, 19, 18, 18, 18, 19, 20 |
+| 10/13 the first week tour, card by card, and pages that open at the top | 13 | 200 | 200, 203, 200, 197, 201, 203, 201, 199, 200, 198, 197, 201, 202 |
+| 11/13 back button from every screen, and the words in their boxes on every screen it lands on | 13 | 32 | 33, 32, 32, 32, 32, 32, 32, 31, 32, 32, 32, 32, 32 |
+| 12/13 dark theme: every word readable, paper screens light | 13 | 53 | 52, 52, 51, 53, 54, 55, 54, 54, 53, 53, 53, 54, 54 |
+| 13/13 standalone page keeps its data | 13 | 104 | 79, 78, 79, 80, 82, 84, 108, 105, 105, 105, 104, 107, 109 |
+| 13b/13 the scroll cue on a phone lesson | 13 | 41 | 40, 41, 41, 40, 40, 41, 40, 129, 128, 158, 170, 172, 172 |
+| 13c/13 the quick look back and Action Items, walked as a student and an educator | 13 | 77 | 24, 24, 24, 23, 24, 24, 78, 78, 78, 77, 77, 77, 79 |
+| 13d/13 game breaks, elective stories and Let's Read, walked as a student and an educator | 13 | 256 | 249, 252, 247, 249, 254, 256, 250, 276, 277, 274, 276, 283, 284 |
+| 13e/13 question pictures, More Info, the Wonder pictures and the read-along | 13 | 2651 | 2647, 2628, 2611, 2591, 2629, 2624, 2656, 2651, 2664, 2651, 2674, 2798, 2810 |
+| 13f/13 a game's welcome and its demonstration | 13 | 794 | 797, 794, 791, 796, 796, 796, 795, 792, 793, 790, 788, 794, 794 |
+| 13g/13 every game on the narrowest phone, in a wider font, after a wrong tap | 13 | 201 | 203, 202, 201, 201, 202, 201, 200, 200, 201, 199, 199, 201, 201 |
+| 13h/13 every word in every drawn picture, in both themes | 13 | 331 | 361, 343, 259, 334, 356, 331, 334, 290, 315, 254, 254, 330, 351 |
+| 13i/13 the reading lists' Details, in both themes | 13 | 35 | 35, 36, 35, 36, 36, 35, 35, 35, 36, 35, 35, 35, 36 |
+| 13j/13 every pre-K line and question on a short phone, in both themes | 13 | 1866 | 1848, 1866, 1858, 1872, 1860, 1857, 1861, 1858, 1872, 1868, 2473, 2690, 2745 |
+| 13k/13 every drawing on an answer tile, at its edge, in both themes | 13 | 320 | 276, 319, 322, 323, 324, 317, 320, 319, 325, 317, 318, 322, 324 |
+| 13l/13 every drawing on the dark theme's lesson paper, at its edge | 13 | 608 | 661, 623, 608, 611, 631, 595, 584, 588, 622, 580, 608, 587, 611 |
+| 13m/13 no word under the scroll cue on a short phone, in both themes | 13 | 519 | 545, 519, 496, 514, 531, 504, 501, 500, 528, 475, 535, 532, 570 |
+| 13n/13 the grown-up's card on a device with no voice, in both themes | 13 | 1706 | 1489, 1480, 1491, 1709, 1721, 1706, 1694, 1728, 1721, 1682, 1719, 1707, 1706 |
+| 13o/13 a browser too old for the app sees a note, and the page uses nothing newer than it names | 13 | 191 | 190, 192, 189, 192, 194, 191, 191, 188, 191, 185, 193, 189, 192 |
+| 13p/13 a student signed out after fifteen quiet minutes | 13 | 91 | 91, 92, 91, 91, 92, 92, 92, 90, 91, 90, 92, 91, 91 |
+| 3d/13 no floor, count, wait or limit loosened without its DECISIONS line | 13 | 4 | 7, 2, 4, 4, 4, 5, 4, 4, 4, 4, 4, 5, 6 |
+| 3e/13 the rules test's block runner proves itself | 13 | 5 | 2, 4, 4, 3, 5, 5, 5, 4, 5, 5, 4, 6, 6 |
+| 3f/13 the blind read proves itself | 13 | 6 | 2, 2, 2, 2, 2, 3, 8, 8, 8, 7, 6, 9, 11 |
+| 3g/13 the planted-defect set builds, leaks nothing and scores as it must | 13 | 127 | 85, 110, 102, 87, 98, 108, 130, 128, 136, 127, 133, 149, 156 |
+| 13q/13 a lesson's look proves itself, screen by screen | 13 | 30 | 30, 29, 29, 30, 31, 30, 31, 30, 30, 30, 31, 37, 39 |
+| 13r/13 a question's printed words keep a hyphenated word whole | 9 | 158 | 158, 156, 157, 157, 158, 151, 162, 168, 188 |
+| 3h/13 the undo-alone tool proves itself | 7 | 9 | 9, 9, 9, 9, 8, 10, 10 |
+| 3i/13 the ripple read's manifest proves itself | 7 | 4 | 4, 4, 4, 4, 3, 5, 5 |
+| 3j/13 the usage count by model proves itself | 7 | 1 | 1, 1, 1, 0, 1, 0, 1 |
+| 13s/13 a print question's drawings: each word inside its outline and each picture at its size, in both themes | 7 | 137 | 137, 134, 137, 134, 141, 140, 148 |
+| 3k/13 the scoreboard proves itself | 3 | 0 | 0, 1, 0 |
+| 3l/13 the Stop hook's check proves itself | 3 | 4 | 4, 4, 4 |
+| 13t/13 each record kept in IndexedDB, moved once from localStorage, and the Home Screen note | 3 | 221 | 169, 221, 229 |

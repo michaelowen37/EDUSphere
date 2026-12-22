@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-16 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 16918 clips, 2,381,163 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 327 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-21 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 17701 clips, 2,457,146 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 338 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 12359 | 1,365,422 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 13142 | 1,441,405 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 12612 | 1,397,075 |
+| Pre-K to grade 2 | 13395 | 1,473,058 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -102,9 +102,9 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 | Kind | Clips |
 |---|---|
-| story title | 790 |
-| story | 5352 |
-| lesson line | 9392 |
+| story title | 801 |
+| story | 5437 |
+| lesson line | 10079 |
 | long story title | 106 |
 | long story | 858 |
 | next long story title | 4 |
@@ -3155,6 +3155,124 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4437-6: [calmly] The elephant came up in one hand. [slowly] But the rock took both hands, and he had to hold on tight. [in a bright, bouncy voice, delighted] The rock is heavier! said Conrad. It is small, but it weighs more, and my big elephant weighs less!
 - S4437-7: [cheerful] He put them back in their pans. [slowly] Down went the little rock, and the elephant rode up high.
 - S4437-8: [slowly, warmly] The bigger thing is not always the heavier one.
+
+### Spoon, hat, cup (S4442, now-next-later)
+
+- S4442-1: [warmly] Grandma was coming today, and Carmen could not wait. [calmly] At breakfast she asked Dad, [in a small, bright voice, eager] Is Grandma here now?
+- S4442-2: [in a deep, kind voice, gently] Not yet, said Dad. Now we eat breakfast. Next we go to the park, and Grandma comes later, after lunch.
+- S4442-3: [playful] Carmen ate one bite and ran to the window. [disappointed] No Grandma! [slowly] Later felt very far away.
+- S4442-4: [pause] [thoughtful] So Carmen made a row on the table to help her think. [calmly] Her spoon went first, for breakfast. Beside it went her sun hat, for the park, and last came Grandma's blue cup.
+- S4442-5: [calmly] Carmen touched each one and told Dad, [in a small, bright voice, thoughtful] Breakfast is now, the park is next, and Grandma is later. [in a small, bright voice, proudly] So Grandma is not next! [calmly] Then she ate her breakfast.
+- S4442-6: [cheerful] After breakfast, the spoon went into the sink. After the park with Dad, the sun hat went on its hook. [slowly] Then came lunch, and only the blue cup was left.
+- S4442-7: [surprised] Ding-dong! [cheerful] Carmen ran to the door with Dad, and there stood Grandma. [in a small, bright voice, delighted] You are here now, said Carmen, [warmly] and she hugged her tight. Then she brought Grandma her blue cup.
+- S4442-8: [slowly, warmly] Now is what we do right now, next comes right after, and later is some time from now.
+
+### The sunny spot (S4447, morning-and-afternoon)
+
+- S4447-1: [warmly] Dalton had a little plant in a blue pot. [calmly] A plant needs sunlight, Grandma had told him, so Dalton looked for some.
+- S4447-2: [cheerful] In the morning, before lunch, he found a sunny spot on the floor by the kitchen window. [calmly] He set the pot right in it.
+- S4447-3: [calmly] After lunch and a rest, Dalton came back to look. [surprised] The sunny spot was gone! [slowly] His little plant sat alone in the shade.
+- S4447-4: [pause] Dalton said, [in a light, quick voice, puzzled] Where did the sun go? [calmly] He picked up the pot and walked through the house, looking. [delighted] By the front window, on the other side of the house, a new sunny spot lay on the floor.
+- S4447-5: [in a light, quick voice, thoughtful] The sun was on the kitchen side in the morning, before lunch, he told Grandma. [in a light, quick voice, excited] Now it is afternoon, and the sun is on this side!
+- S4447-6: [in a low, warm voice, gently] Yes, said Grandma. In the afternoon, the sun is on the other side of the sky, going down. We never look right at it, but a sunny spot shows us which side it is on.
+- S4447-7: [cheerful] So the plant got two homes. [warmly] It had a kitchen home for the morning, and after lunch Dalton carried it to its afternoon home.
+- S4447-8: [slowly, warmly] Morning comes before lunch, and afternoon comes after lunch.
+
+### A dog or a fish? (S4452, our-class-graph)
+
+- S4452-1: [warmly] Mom had a paintbrush and a plain toy box. [in a soft, smiling voice, curious] Should I paint a dog or a fish on the lid? she asked. Cruz, will you ask everybody?
+- S4452-2: [cheerful] Cruz asked Mom and Dad, and then Grandpa. [slowly] But when he ran back, the answers were all mixed up in his head. [puzzled] Was it dog, dog, fish, or fish, fish, dog?
+- S4452-3: [pause] [thoughtful] So Cruz got his picture cards, all the same size. [calmly] This time he laid down one card for each person.
+- S4452-4: [in a soft, smiling voice, cheerful] I like the dog best, said Mom, [calmly] so one dog card went on the rug. Dad liked the dog too, and his card went beside hers. Grandpa liked the fish, so his fish card started a new row, under the dog row.
+- S4452-5: [warmly] Cruz liked the dog best himself, and in the dog row went his own card. [calmly] Both rows started at the edge of the rug.
+- S4452-6: Cruz said, [in a quick, bright voice, excited] The dog row is longer! [in a quick, bright voice, proudly] One, two, three in the dog row, and one fish card for Grandpa.
+- S4452-7: [cheerful] So Mom painted a big brown dog on the lid. [warmly] In the corner she painted one little fish, for Grandpa.
+- S4452-8: [slowly, warmly] One picture for each person, in its row, and the longer row has more.
+
+### Fiona's card (S4457, reading-a-picture-graph)
+
+- S4457-1: [warmly] Fiona came to school late, holding the card she had made at home. [calmly] On it was a bird, the animal she liked best.
+- S4457-2: [calmly] The graph was up on the wall. [in a calm, friendly voice, gently] Each friend put one card in a row, said her teacher, for the dog, the pig or the bird. Our new class puppet will be the animal the most friends like best.
+- S4457-3: [calmly] Fiona counted the rows. [in a soft, clear voice, thoughtful] The pig row has only one, so it is the shortest, she said. One, two in the dog row, and one, two in the bird row. [in a soft, clear voice, surprised] They are just as long! Which puppet will it be?
+- S4457-4: [pause] [slowly] Fiona looked at the card in her hand. [in a soft, clear voice, thoughtful] If I put mine in the bird row, she said slowly, that row gets one more!
+- S4457-5: [calmly] She put her bird card at the end of the bird row and counted again. [in a soft, clear voice, excited] One, two, three!
+- S4457-6: Fiona said, [in a soft, clear voice, proudly] Now the bird row is the longest! Three is one more than two, so the most friends like the bird best.
+- S4457-7: [cheerful] So the new puppet was a bird, with soft blue wings. [warmly] At story time it sat on Fiona's knee.
+- S4457-8: [slowly, warmly] The longest row has the most, and the shortest row has the fewest.
+
+### A dot for each ladybug (S4462, adding-to-5)
+
+- S4462-1: [warmly] Dinah and Mom were watering the garden when Dinah saw two ladybugs on a big green leaf.
+- S4462-2: [cheerful] She ran for paper and a red crayon, and she drew two red dots, one for each ladybug.
+- S4462-3: [slowly] But when she looked up, another ladybug was walking onto the leaf. [in a high, merry voice, puzzled] That is not right, said Dinah, [calmly] frowning at her paper. [in a high, merry voice, surprised] One more ladybug came!
+- S4462-4: [pause] [calmly] So she drew one more dot, and then she counted them all. [in a high, merry voice, thoughtful] One, two, three, said Dinah. [in a high, merry voice, proudly] Two and one more make three!
+- S4462-5: [surprised] Whirr! [playful] Two more ladybugs landed on the leaf. Dinah laughed out loud and drew two more dots.
+- S4462-6: [calmly] She touched each dot as she counted. [in a high, merry voice, delighted] One, two, three, four, five, said Dinah, and three and two more make five!
+- S4462-7: [in a high, merry voice, proudly] More came, so now there are more, she told Mom. [calmly] Mom looked at the leaf, and then at the paper. [in a soft, smiling voice, warmly] Five ladybugs and five dots, said Mom. You counted them all.
+- S4462-8: [slowly, warmly] When more come, count them all to find how many there are now.
+
+### The kittens next door (S4467, taking-from-5)
+
+- S4467-1: [warmly] Next door, the neighbor had a basket of kittens, all in one soft heap. They were big enough for new homes now. [calmly] Ibrahim counted the heads. [in a clear, sunny voice, excited] One, two, three, four, five!
+- S4467-2: [calmly] That day, a family came and took two kittens home.
+- S4467-3: [calmly] The next morning, Dad asked, [in a deep, easy voice, curious] How many kittens are next door now? [in a clear, sunny voice, cheerful] Five, said Ibrahim, [playful] and he did not even go and look.
+- S4467-4: [pause] [slowly] Then he stopped. [in a clear, sunny voice, surprised] No, wait, said Ibrahim. [in a clear, sunny voice, thoughtful] Some went away, so there are fewer, and I have to count the ones that are still there!
+- S4467-5: [calmly] He went to the basket with Dad and counted. [in a clear, sunny voice, thoughtful] One, two, three, said Ibrahim. [in a clear, sunny voice, proudly] Five take away two leaves three!
+- S4467-6: [calmly] After lunch, two more kittens went to new homes, and Ibrahim looked again. [in a clear, sunny voice, gently] Three take away two leaves one, he said, the little gray one.
+- S4467-7: [warmly] Dad smiled. [in a deep, easy voice, warmly] That one is coming home with us, he said. [slowly] Ibrahim sat down, and he held the little gray kitten very gently in his lap.
+- S4467-8: [slowly, warmly] When some go away, count only the ones that are left.
+
+### The biggest goes first! (S4472, balls-blocks-cans-cones)
+
+- S4472-1: [warmly] Trudy wanted to build a tall, tall tower. [calmly] On the rug beside Grandpa sat her big ball, two big blocks, her drum and a party hat.
+- S4472-2: [in a bright, busy voice, sure of herself] The biggest goes first! said Trudy. [calmly] So down went the big ball, with a block on top. [playful] Wobble, wobble, bump! [calmly] The block slid off, and the ball rolled away under the table.
+- S4472-3: [pause] [calmly] Grandpa rolled it back. [thoughtful] Trudy ran her hands all over the ball, and then over a block. [in a bright, busy voice, surprised] The ball is round all over, she said. But my block has flat sides!
+- S4472-4: [slowly] So she set one block on the next, flat side on flat side, and they stayed! [calmly] Then she laid her drum on top, and off it rolled. [in a bright, busy voice, delighted] It rolls on its curved side! said Trudy, [calmly] and she stood it up on its flat end.
+- S4472-5: [calmly] Only the party hat was left, and Trudy felt the point at its top. Up it went, and she said, [in a bright, busy voice, delighted] This can be the roof!
+- S4472-6: [playful] And the ball? [calmly] Trudy rolled it to Grandpa and said, [in a bright, busy voice, proudly] My ball is for rolling! [warmly] So Grandpa rolled it back.
+- S4472-7: [slowly, warmly] A ball rolls every way, and a block stacks. A drum rolls and stacks, and a party hat has a point.
+
+### No peeking, Dad! (S4477, shadow-play)
+
+- S4477-1: [warmly] The room was dark. [calmly] Dad laid a flashlight on the rug, shining at the wall. Lottie sat behind it with her toy cat, duck and bunny.
+- S4477-2: [calmly] Dad sat by the wall with his back to her. [in a small, giggly voice, firmly] No peeking, Dad! said Lottie. [calmly] She set one toy in the light, and Dad guessed right away. [in a deep, warm voice, playfully] Is it your bunny? he asked.
+- S4477-3: [surprised] It was! [calmly] Lottie tried her cat next, without a sound. [in a deep, warm voice, playfully] Your cat! said Dad, [puzzled] and he never turned around. How did he know?
+- S4477-4: [pause] [thoughtful] Lottie looked where Dad was looking. [slowly] On the wall sat a dark shape with pointy ears and a long tail. [calmly] She wiggled her cat, and the dark shape wiggled too.
+- S4477-5: [in a small, giggly voice, delighted] It is a shadow! said Lottie. My cat blocks the light, and the shadow has my cat's shape. That is how you know!
+- S4477-6: [playful] She set down her duck, and click, off went the flashlight. [in a small, giggly voice, playfully] Now guess! she said. [calmly] Dad looked and looked at the dark wall, but he could not tell.
+- S4477-7: [in a small, giggly voice, laughing] No light, no shadow! said Lottie. [calmly] She turned the flashlight back on, and Dad said, [in a deep, warm voice, laughing] Quack!
+- S4477-8: [slowly, warmly] A shadow has the shape of the thing that makes it. With no light, there is no shadow.
+
+### Where did the stars go? (S4487, look-up-at-the-sky)
+
+- S4487-1: [warmly] One night Parker sat on the back step with Mom and looked up at the dark sky. [slowly] It was full of stars. [calmly] His little flashlight made a bright spot on the step too.
+- S4487-2: [cheerful] In the morning the sun was shining, and the sky was bright. [calmly] Parker ran out to find his stars. [in a soft, steady voice, gently] Never look right at the sun, said Mom, [calmly] so he looked at the rest of the sky.
+- S4487-3: [calmly] There was not one star. [in a high, curious voice, puzzled] Where did they go? he asked, [calmly] and Mom asked what he thought.
+- S4487-4: [pause] [calmly] Parker did not know. [slowly] He clicked on his flashlight and pointed it at the step, but he could not see its spot. [in a high, curious voice, surprised] It is on, he said, but the sun is so bright that it hides my little light!
+- S4487-5: [calmly] Then his eyes went wide. [in a high, curious voice, excited] Is the sun hiding my stars too? he asked. [in a soft, steady voice, warmly] Yes, said Mom. The sun is a star too, and in the day its bright light hides the other stars. They are still up there.
+- S4487-6: [slowly] That night the sky grew dark, and out they came. [in a high, curious voice, delighted] You were there all day! [warmly] Parker told his stars.
+- S4487-7: [slowly, warmly] In the day, the sun's bright light hides the other stars. They are still up there.
+
+### The giant dinosaur (S4482, where-shadows-fall)
+
+- S4482-1: [warmly] Trevor was putting on a shadow show for Mom. [calmly] A flashlight lay on the floor, shining at the wall, and Mom sat on the sofa to watch.
+- S4482-2: [in a big, bold voice, proudly] Here comes the giant dinosaur! said Trevor. [calmly] He set his toy dinosaur by the wall. Its shadow fell on the wall behind it, away from the light. [disappointed] But the shadow was only as big as the toy.
+- S4482-3: [in a big, bold voice, grumbling] That is not a giant! said Trevor. I need a bigger dinosaur, but this is my biggest one!
+- S4482-4: [pause] [calmly] So Trevor gave up and slid his dinosaur across the floor. [slowly] As it came close to the flashlight, the shadow on the wall grew and grew. Trevor stopped. [thoughtful] He pushed the toy back toward the wall, and the shadow got smaller.
+- S4482-5: [in a big, bold voice, delighted] Close to the flashlight, the shadow gets bigger! he said. [calmly] So he set his dinosaur down near the flashlight.
+- S4482-6: [in a big, bold voice, playfully] Roar! said Trevor. [slowly] Now a giant dinosaur was on the wall, taller than Mom, [playful] and Mom hid behind a pillow.
+- S4482-7: [slowly, warmly] A shadow falls on the side away from the light. Close to the flashlight, a shadow on the wall gets bigger.
+
+### Only a cloud (S4492, sun-moon-clouds-stars)
+
+- S4492-1: [warmly] Natasha had made a house from a big box, out on the grass. [calmly] It had a door, a window and a soft blanket inside.
+- S4492-2: [slowly] A big gray cloud slid slowly over the yard, and Mom asked, [in a low, kind voice, curious] Should we carry your house in? [calmly] Natasha laughed and said, [in a clear, merry voice, laughing] It is only a cloud! Clouds are soft and fluffy!
+- S4492-3: [surprised] Plop! [calmly] Something cold landed right on the tip of her nose. [playful] Plop, plop! [calmly] More of it landed on the roof of her house.
+- S4492-4: [pause] [calmly] Natasha looked up at the gray cloud. [in a clear, merry voice, surprised] Water! she said. It is coming out of the cloud! Is the cloud made of water?
+- S4492-5: [in a low, kind voice, warmly] It is, said Mom. A cloud is made of tiny drops of water. When the drops join and get big and heavy, they fall as rain.
+- S4492-6: [in a clear, merry voice, excited] Then more drops are coming! said Natasha. Quick, my house! [calmly] She took one side and Mom took the other, and they carried it up onto the porch.
+- S4492-7: [slowly] Down came the rain, and the box house stayed dry. [warmly] Natasha sat inside it with Mom beside her and watched the puddles grow. [in a clear, merry voice, proudly] That cloud brought a lot of rain, she said.
+- S4492-8: [slowly, warmly] Clouds are made of tiny drops of water, and clouds can bring rain.
 
 ### The glitter (S1226, washing-hands)
 

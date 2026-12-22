@@ -70,7 +70,13 @@ const KINDS = ['icon', 'pic', 'face', 'faces', 'item', 'swatch', 'art', 'shape',
   'where',   // since pass OH (engineer E1): In, on and under's, Above, below, next to and between's and First, last, in front and behind's places
   'copy',   // since pass OI (engineer E1): Copy the pattern's and Copy it again's pattern and its copy, a row of pieces over a row of pieces
   'fill', 'hold',   // since pass OJ (engineer E1): Full and empty's containers full, empty and not full yet, and Which holds more?'s containers and pours
-  'weigh'];   // since pass OK (engineer E1): Heavy and light's and Which is heavier?'s things alone, two things side by side, a balance and three balances
+  'weigh',   // since pass OK (engineer E1): Heavy and light's and Which is heavier?'s things alone, two things side by side, a balance and three balances
+  'day',   // since pass OM (engineer E1): Now, next and later's and Morning and afternoon's things in a day, a row of them and the sky
+  'graph',   // since pass OM (engineer E2): Our class graph's and Reading a picture graph's picture graphs, two to three rows of animals in squares
+  'sum',   // since pass OM (engineer E3): Adding to's and Taking away's story pictures, ducks in a pond or birds on a branch, and the ones that come or go
+  'real',   // since pass OM (engineer E4): Balls, blocks, cans and cones' real things shaped like the solids, one or a row of them
+  'shade',   // since pass OM (engineer E5): Shadow play's and Where shadows fall's toys, shadows, walls, rooms with a lamp, the grass and the sky
+  'sky'];   // since pass OM (engineer E6): Look up at the sky's and Sun, moon, clouds and stars' sun, moon, clouds, stars and day and night skies
 // The diagrams, charts, maps and number lines (pass NF, EARMARKS A98; until then left out by name): read as a group of their own, as a
 // drawing is read, except that a diagram's guides are hidden for the shot (GUIDED, below).
 const DIAGRAM_KINDS = ['numberline', 'openline', 'sets', 'pans', 'joined', 'measure', 'tally', 'bargraph', 'picto', 'daynight', 'flow', 'sign', 'flag', 'map', 'compass', 'growthbars', 'loop', 'twoway', 'stack', 'bar', 'plot', 'groups', 'tri', 'para', 'percentgrid', 'angles', 'cell', 'alleles', 'periodic', 'beaker', 'lightray'];
@@ -138,7 +144,12 @@ const DEEP_GOLD = ((/const paperGold = \(\) => \(C\.mode === 'dark' \? '(#[0-9A-
 // percent of rounds), so its yes or no, not-a-copy and heard banks have fewer different questions (54, 36 and 36, from 72, 54 and 48) and
 // seeds 1 to 80 first show 14 drawings fewer on the paper, all pre-K 3's copy pictures, since no other change of this round changes what
 // a bank deals.
-const FLOORS = { drawings: 2725, kinds: 29, diagrams: 2773, diagramKinds: 31, guides: 2377, boxes: 768, sheets: 471, palette: 99, where: 220 };
+// Since pass OM (its full records read, from fix engineer FX2's two runs alone, on commits 9f6992c and 2c1b877, December 21, 2026, which
+// read the same) the drawings, kinds, boxes and sheets floors are the counts read, where pass OI's had stood through passes OJ and OK:
+// 3,336 drawings of 38 kinds (fill and hold since pass OJ, weigh and scale since pass OK, and pass OM's own), 1,195 drawings in More
+// Info's boxes in 704 sheets; the diagrams (2,773 of 31 kinds), the guides (2,377), the palette (99) and the where pictures (220) read
+// as they were.
+const FLOORS = { drawings: 3336, kinds: 38, diagrams: 2773, diagramKinds: 31, guides: 2377, boxes: 1195, sheets: 704, palette: 99, where: 220 };
 // A picture's fields that only place or size it (a pair's frame, a step's number, a lesson's caption) are no part of its drawing, and a
 // name's #2 only tells two of one picture apart.
 const LAYOUT = ['size', 'step', 'frame', 'snap', 'gap', 'grow', 'tight', 'align', 'caption', 'another'];
@@ -176,7 +187,7 @@ for (const c of L.COURSES) for (const m of c.modules) for (const g of [...new Se
 // More Info's boxes (pass NF, EARMARKS A98): every drawing a choice draws there (the kinds a tile draws, writing aside), at the first choice
 // question at seeds 1 to 80 whose sheet draws it in a box, a wrong choice with a reason of its own or the answer under why it fits
 // (choiceInsight, as the sheet reads it after the right answer is checked). A choice of a kind no list names fails here until it is placed.
-const BOX_KINDS = ['icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'shares', 'dots', 'look', 'bar', 'tower', 'tens', 'array', 'clock', 'digital', 'parts', 'fingers', 'things', 'sticks', 'where', 'row', 'fill', 'hold', 'weigh', 'scale'];   // sticks since pass OF, where since pass OH, row since pass OI (a row of pieces offered), fill and hold since pass OJ (a container offered), weigh and scale since pass OK (a thing or a balance offered)
+const BOX_KINDS = ['icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'shares', 'dots', 'look', 'bar', 'tower', 'tens', 'array', 'clock', 'digital', 'parts', 'fingers', 'things', 'sticks', 'where', 'row', 'fill', 'hold', 'weigh', 'scale', 'day', 'graph', 'sum', 'real', 'shade', 'sky'];   // sky since pass OM (engineer E6: the sun, the moon, a cloud, the stars or a sky offered); shade since pass OM (engineer E5: a toy, a shadow or a scene of light offered); real since pass OM (engineer E4: a real thing shaped like a solid offered); sum since pass OM (engineer E3: a story picture offered); graph since pass OM (engineer E2: a picture graph offered); day since pass OM (a thing in a day, or the sky); sticks since pass OF, where since pass OH, row since pass OI (a row of pieces offered), fill and hold since pass OJ (a container offered), weigh and scale since pass OK (a thing or a balance offered)
 const BOX_WRITING = ['print'];
 const boxPlanned = new Map(); const boxAsks = new Map(); const boxUnplaced = new Set();
 for (const c of L.COURSES) for (const m of c.modules) for (const g of [...new Set(m.generators || [])]) for (let s = 1; s <= 80; s++) {
@@ -228,10 +239,13 @@ const papersIn = (page, scope) => page.evaluate((sc) => {
 // The drawing on its paper, every background up its ancestors made clear and a step's number and a stand-in's note hidden (all put
 // back after the shot), shot alone at twice the size. Since pass NF a diagram's guides (data-guide) are hidden too, unless the shot asks
 // for them (guides: the guide plant's reading), and a drawing in More Info's sheet is shot with everything but it and its ancestors
-// hidden (alone), since the sheet floats over the practice screen, which would show through the cleared backgrounds.
+// hidden (alone), since the sheet floats over the practice screen, which would show through the cleared backgrounds. Since pass OM
+// (engineer E3) every ancestor's border and outline are cleared too, since the sheet sits inside the practice screen's question card,
+// whose top border crossed the first row's picture in its shot once a story picture (sum:) drew there full width, and read as part of
+// the drawing (a row of three birds read 68.2 percent with it, 100 without it; the birds' own edges unchanged).
 const shoot = async (page, i, plant = null, alone = false, guides = false) => {
   const handle = await page.evaluateHandle(([n, pl, al, gd]) => { const f = document.querySelector(`[data-edge-i="${n}"]`); if (!f) return null;
-    window.__edgeWas = []; for (let e = f.parentElement; e; e = e.parentElement) { window.__edgeWas.push([e, e.getAttribute('style')]); e.style.setProperty('background', 'transparent', 'important'); e.style.setProperty('box-shadow', 'none', 'important'); }
+    window.__edgeWas = []; for (let e = f.parentElement; e; e = e.parentElement) { window.__edgeWas.push([e, e.getAttribute('style')]); e.style.setProperty('background', 'transparent', 'important'); e.style.setProperty('box-shadow', 'none', 'important'); e.style.setProperty('border-color', 'transparent', 'important'); e.style.setProperty('outline', 'none', 'important'); }
     for (const b of document.querySelectorAll('[data-step-badge], [data-replace-note]')) { window.__edgeWas.push([b, b.getAttribute('style')]); b.style.setProperty('visibility', 'hidden', 'important'); }
     if (!gd) for (const g of f.querySelectorAll('[data-guide]')) { window.__edgeWas.push([g, g.getAttribute('style')]); g.style.setProperty('visibility', 'hidden', 'important'); }
     if (al) for (let e = f; e.parentElement; e = e.parentElement) for (const sib of e.parentElement.children) if (sib !== e) { window.__edgeWas.push([sib, sib.getAttribute('style')]); sib.style.setProperty('visibility', 'hidden', 'important'); }

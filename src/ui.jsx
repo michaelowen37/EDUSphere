@@ -3155,6 +3155,336 @@ function OK1Scale({ on = null, scales = null, size = 130, tile = false, paper = 
   if (list.length === 1) return one(list[0], 0);
   return <div data-scales={list.map((s) => `${s.a}.${s.b}.${s.tilt}`).join(' ')} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>{list.map((s, i) => one(s, i, true))}</div>;
 }
+// The things of a day and the skies (pass OM, engineer E1: Now, next and later, and Morning and afternoon), drawn by the app. Each thing of a
+// day is drawn as a child knows it, in a 100 by 100 box, its outline in e (dark ink, or a light rim on a dark answer tile, as the weight
+// drawings' are): waking up is a child sitting up in bed, arms stretched, the sun coming up over a hill in the window; breakfast a bowl
+// with a spoon and a cup on a table; playing with blocks three blocks stacked; lunch a lunch box; rest time a child lying on a rest mat
+// under a blanket; the park a slide on the grass; supper a plate, a spoon and a cup on a table; and bedtime a child asleep in bed, the moon
+// and stars in a dark window. No food is drawn, only dishes, a lunch box and a cup. A sky (pre-K 4) is a window on a hill, one sky color in
+// all four, its sun low on one side and just up over the hill in the morning (half behind the hill in morning1), or on the other side of
+// the sky, going down, in the afternoon, so only the sun's place tells a morning from an afternoon (OM1_SKIES in logic.mjs).
+const OM1_INK = OH1_INK; const OM1_RIM = OH1_RIM;
+const OM1_SKIN = '#B5835A'; const OM1_HAIR = '#3A2A1E'; const OM1_SKY = '#CFE8F7'; const OM1_HILL = '#7DBB6A'; const OM1_SUN_FILL = '#F7C948';
+// Where each sky's sun sits in its box: low on the left over the hill in the morning, on the right in the afternoon.
+const OM1_SUN_AT = { morning1: [24, 68], morning2: [26, 52], afternoon1: [68, 26], afternoon2: [76, 40] };
+// A sun with eight short rays, at x, y.
+const om1Sun = (x, y, r = 8) => <g data-om1-sun={`${x} ${y}`}>{[0, 45, 90, 135, 180, 225, 270, 315].map((a) => { const c = Math.cos((a * Math.PI) / 180); const s = Math.sin((a * Math.PI) / 180); return <path key={a} d={`M${x + c * (r + 3)} ${y + s * (r + 3)} L${x + c * (r + 7)} ${y + s * (r + 7)}`} stroke="#D9930F" strokeWidth="2.4" strokeLinecap="round" />; })}<circle cx={x} cy={y} r={r} fill={OM1_SUN_FILL} stroke="#B9770E" strokeWidth="1.8" /></g>;
+// A bed with its headboard, legs and pillow, and a window above it: the sun coming up over a hill (day), or the moon and two stars (night).
+const om1Bed = (e, line, night) => <g>
+  <rect x="56" y="6" width="38" height="32" rx="3" fill={night ? '#24305E' : OM1_SKY} {...line} />
+  {night ? <g><path d="M78 13 A9 9 0 1 0 86 29 A7 7 0 1 1 78 13 Z" fill="#F4E3A1" stroke="#C9B26A" strokeWidth="1.4" /><circle cx="64" cy="14" r="1.8" fill="#F4E3A1" /><circle cx="88" cy="33" r="1.6" fill="#F4E3A1" /><circle cx="66" cy="30" r="1.4" fill="#F4E3A1" /></g>
+    : <g>{om1Sun(68, 31, 6)}<path d="M56 32 Q68 24 78 30 Q86 34 94 29 L94 38 L56 38 Z" fill={OM1_HILL} /><rect x="56" y="6" width="38" height="32" rx="3" fill="none" {...line} /></g>}
+  <rect x="6" y="44" width="12" height="44" rx="3" fill="#A0673A" {...line} />
+  <rect x="10" y="76" width="6" height="12" fill="#A0673A" {...line} /><rect x="86" y="76" width="6" height="12" fill="#A0673A" {...line} />
+  <rect x="6" y="66" width="88" height="12" rx="3" fill="#FFFFFF" {...line} />
+</g>;
+const om1Art = (t, e) => {
+  const w = 2.6; const line = { stroke: e, strokeWidth: w, strokeLinejoin: 'round', strokeLinecap: 'round' };
+  if (t === 'wake') return <g>{om1Bed(e, line, false)}
+    <path d="M30 54 L20 34 M40 54 L50 34" stroke={OM1_SKIN} strokeWidth="5" strokeLinecap="round" /><path d="M30 54 L20 34 M40 54 L50 34" stroke={e} strokeWidth="1.2" strokeLinecap="round" fill="none" opacity="0.5" />
+    <rect x="27" y="50" width="16" height="16" rx="5" fill="#7FB3E0" {...line} />
+    <circle cx="35" cy="42" r="8" fill={OM1_SKIN} {...line} /><path d="M27 40 Q29 32 35 32 Q42 32 43 40 Q38 36 35 37 Q31 36 27 40 Z" fill={OM1_HAIR} />
+    <circle cx="32" cy="43" r="1.3" fill="#2E2218" /><circle cx="38" cy="43" r="1.3" fill="#2E2218" /><path d="M32 47 Q35 49.5 38 47" fill="none" stroke="#2E2218" strokeWidth="1.4" strokeLinecap="round" />
+    <path d="M22 62 Q56 56 92 62 L92 72 Q56 70 22 72 Z" fill="#F4C430" {...line} /></g>;
+  if (t === 'bed') return <g>{om1Bed(e, line, true)}
+    <ellipse cx="27" cy="61" rx="11" ry="6" fill="#FFFFFF" {...line} />
+    <circle cx="29" cy="57" r="8" fill={OM1_SKIN} {...line} /><path d="M21 55 Q23 47 29 47 Q36 47 37 55 Q32 51 29 52 Q25 51 21 55 Z" fill={OM1_HAIR} />
+    <path d="M25 58 Q26.5 59.5 28 58 M31 58 Q32.5 59.5 34 58" fill="none" stroke="#2E2218" strokeWidth="1.3" strokeLinecap="round" />
+    <path d="M36 60 Q62 54 92 60 L92 72 Q62 70 36 72 Z" fill="#F4C430" {...line} /></g>;
+  if (t === 'rest') return <g><rect x="4" y="72" width="92" height="12" rx="6" fill="#4FA36B" {...line} />
+    <ellipse cx="20" cy="68" rx="11" ry="5" fill="#FFFFFF" {...line} />
+    <circle cx="22" cy="63" r="8" fill={OM1_SKIN} {...line} /><path d="M14 61 Q16 53 22 53 Q29 53 30 61 Q25 57 22 58 Q18 57 14 61 Z" fill={OM1_HAIR} />
+    <path d="M18 64 Q19.5 65.5 21 64 M24 64 Q25.5 65.5 27 64" fill="none" stroke="#2E2218" strokeWidth="1.3" strokeLinecap="round" />
+    <path d="M30 66 Q60 60 94 68 L94 76 Q60 74 30 76 Z" fill="#A98BD9" {...line} /></g>;
+  if (t === 'breakfast' || t === 'supper') return <g><rect x="4" y="70" width="92" height="7" rx="2" fill="#C99A6B" {...line} /><rect x="12" y="77" width="6" height="15" fill="#C99A6B" {...line} /><rect x="82" y="77" width="6" height="15" fill="#C99A6B" {...line} />
+    {t === 'breakfast'
+      ? <g><path d="M52 50 L64 28" stroke={e} strokeWidth="6" strokeLinecap="round" /><path d="M52 50 L64 28" stroke="#C9D1D9" strokeWidth="3" strokeLinecap="round" />
+        <path d="M14 46 L62 46 Q60 70 38 70 Q16 70 14 46 Z" fill="#4FA3D9" {...line} /><path d="M18 52 L58 52" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" opacity="0.8" />
+        <rect x="68" y="44" width="18" height="26" rx="2" fill="#F28C8C" {...line} /><path d="M86 50 Q95 56 86 64" fill="none" {...line} /></g>
+      : <g><ellipse cx="38" cy="65" rx="32" ry="6" fill="#FFFFFF" {...line} /><ellipse cx="38" cy="64" rx="20" ry="3.2" fill="none" stroke="#B8BEC6" strokeWidth="1.6" />
+        <path d="M58 58 L88 52" stroke={e} strokeWidth="5.4" strokeLinecap="round" /><path d="M58 58 L88 52" stroke="#C9D1D9" strokeWidth="2.6" strokeLinecap="round" /><ellipse cx="56" cy="58.6" rx="5" ry="3" fill="#C9D1D9" stroke={e} strokeWidth="1.6" />
+        <rect x="74" y="28" width="16" height="22" rx="2" fill="#7FB77E" {...line} /><path d="M90 33 Q98 38 90 45" fill="none" {...line} /></g>}</g>;
+  if (t === 'blocks') return <g><rect x="16" y="62" width="30" height="28" rx="2" fill="#D9534F" {...line} /><rect x="50" y="62" width="30" height="28" rx="2" fill="#4A7FC1" {...line} /><rect x="32" y="32" width="30" height="28" rx="2" fill="#F4C430" {...line} />
+    <path d="M24 70 L38 70 M58 70 L72 70 M40 40 L54 40" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" opacity="0.7" /></g>;
+  if (t === 'lunch') return <g><path d="M36 40 L36 28 Q50 18 64 28 L64 40" fill="none" stroke={e} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" /><path d="M36 40 L36 28 Q50 18 64 28 L64 40" fill="none" stroke="#7A8590" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    <rect x="12" y="38" width="76" height="50" rx="8" fill="#E4473B" {...line} /><path d="M12 54 L88 54" stroke={e} strokeWidth="2" /><rect x="44" y="49" width="12" height="10" rx="2" fill="#F4C430" {...line} /></g>;
+  if (t === 'park') return <g><rect x="2" y="86" width="96" height="10" rx="3" fill={OM1_HILL} {...line} />
+    <path d="M18 86 L26 34 M34 86 L42 34" stroke={e} strokeWidth="3.4" strokeLinecap="round" /><path d="M20 74 L36 74 M22 62 L38 62 M24 50 L40 50" stroke={e} strokeWidth="2.6" strokeLinecap="round" />
+    <path d="M24 34 L48 34 Q62 48 92 80 L92 86 L84 86 Q62 60 44 42 L24 42 Z" fill="#F28C38" {...line} /></g>;
+  if (OM1_SUN_AT[t]) { const [x, y] = OM1_SUN_AT[t]; return <g><rect x="4" y="6" width="92" height="86" rx="10" fill={OM1_SKY} {...line} />{om1Sun(x, y, 9)}
+    <path d="M4 72 Q28 56 52 70 Q74 60 96 68 L96 82 Q96 92 86 92 L14 92 Q4 92 4 82 Z" fill={OM1_HILL} /><rect x="4" y="6" width="92" height="86" rx="10" fill="none" {...line} /></g>; }
+  return <circle cx="50" cy="50" r="30" fill="#9A9A94" />;
+};
+// One thing of a day or one sky, or two or three side by side (day:lunch on a tile; { kind: 'day', show: ['lunch', 'park'] } on a line or
+// above a question), each in its own square at one size, so no drawing is bigger because it is the answer.
+function OM1Day({ show = [], size = 110, tile = false, paper = false }) {
+  const e = tile && C.mode === 'dark' && !paper ? OM1_RIM : OM1_INK;
+  const items = show.filter((t) => om1Of(`day:${t}`)); if (!items.length) return null;
+  return (
+    <svg viewBox={`0 0 ${110 * items.length} 100`} width={Math.round(size * 1.1 * items.length)} height={size} role="img" aria-label={items.map((t) => describeChoice(`day:${t}`)).join(', ')} data-day={items.join(' ')} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      {items.map((t, i) => <g key={i} data-om1-day={t} transform={`translate(${110 * i + 5} 0)`}>{om1Art(t, e)}</g>)}
+    </svg>
+  );
+}
+// A picture graph (pass OM, engineer E2: Our class graph and Reading a picture graph), drawn by the app from its rows (om2Rows in
+// logic.mjs), so what the eye sees and what a question counts are the same numbers. Each row is one animal's: one picture for each friend
+// who likes that animal best, every picture the app's own drawing of it (IconPic) in a white square of one size, the squares of a row in a
+// line from a dark edge at the left, the side every row starts at, and the squares no friend filled drawn dashed out to OM2_COLS, so a
+// row's length is its count and nothing else; every graph is OM2_COLS squares wide, so two graphs side by side are drawn at one size. The
+// edge, the squares and the dashes are dark ink, or a light rim on a dark answer tile, as the drawings of a day's are (OM1_INK, OM1_RIM).
+// The rows carry no words, since a pre-reader reads a row by its pictures. A graph sits above a question, on a lesson line, or on an
+// answer tile (graph:dog3.pig2), and says its rows to a screen reader (om2Said).
+const OM2_CELL = 30; const OM2_GAP = 5; const OM2_LEFT = 11;
+// Each animal drawn a little larger inside its square ([how much larger, the middle of its ink from top to bottom], IconPic's grow), the fish
+// and the bird most, whose drawings sit small in their boxes, so every picture fills its square about as much as another.
+const OM2_GROW = { dog: [1.12, 52], pig: [1.12, 52], fish: [1.4, 50], bird: [1.3, 54] };
+function OM2Graph({ show = '', size = 230, tile = false, paper = false }) {
+  const rows = om2Rows(show); if (!rows) return null;
+  const e = tile && C.mode === 'dark' && !paper ? OM1_RIM : OM1_INK;
+  const step = OM2_CELL + OM2_GAP; const w = OM2_LEFT + OM2_COLS * step - OM2_GAP + 3; const h = rows.length * step - OM2_GAP + 6;
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} width={size} height={Math.round((size * h) / w)} role="img" aria-label={om2Said(`graph:${show}`)} data-graph={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      <path d={`M5 2 L5 ${h - 2}`} stroke={e} strokeWidth="3.4" strokeLinecap="round" />
+      {rows.map(([t, n], r) => <g key={r} data-graph-row={`${t} ${n}`}>
+        {Array.from({ length: OM2_COLS }, (_, k) => { const x = OM2_LEFT + k * step; const y = 3 + r * step;
+          return k < n
+            ? <g key={k}><rect x={x} y={y} width={OM2_CELL} height={OM2_CELL} rx="4" fill="#FFFFFF" stroke={e} strokeWidth="1.8" /><g transform={`translate(${x + 2} ${y + 2})`}><IconPic name={t} size={OM2_CELL - 4} grow={OM2_GROW[t] || null} /></g></g>
+            : <rect key={k} x={x + 0.9} y={y + 0.9} width={OM2_CELL - 1.8} height={OM2_CELL - 1.8} rx="4" fill="none" stroke={e} strokeWidth="1.3" strokeDasharray="3 3" opacity="0.75" />; })}
+      </g>)}
+    </svg>
+  );
+}
+// A story picture (pass OM, engineer E3: Adding to and Taking away), drawn by the app from its token (om3Parse in logic.mjs), so what the
+// eye counts and what a question counts are the same numbers. On the left is the place, a pond or a branch, always five squares wide, with
+// the ducks or birds that are in it from its left end; on the right, past an arrow, are the ones that come or go, in a small group of up
+// to four. The arrow is the one way every picture shows which way they go: it points to the place when more come (adding to), and away
+// from it when some go away (taking away), so a picture of three ducks with two coming and a picture of five ducks with two going away
+// draw the same ducks, the arrow their only difference. A picture with nothing moving (three ducks) draws its place alone, at the same
+// scale, so pictures side by side are drawn at one size. The arrow and the edges are dark ink, or a light rim on a dark answer tile, as a
+// day's and a graph's are (OM1_INK, OM1_RIM). It sits above a question, on a lesson line, or on an answer tile (sum:duck2.in1), and says
+// what it shows to a screen reader (om3Said).
+const OM3_CELL = 30; const OM3_GAP = 4; const OM3_PAD = 6; const OM3_ARROW = 40;
+// Each thing drawn a little larger inside its square ([how much larger, the middle of its ink from top to bottom], IconPic's grow), the bird
+// most, whose drawing sits small in its box, as the picture graph draws it.
+const OM3_GROW_UI = { duck: [1.08, 50], bird: [1.3, 54] };
+const OM3_POND = '#BFE3F5'; const OM3_POND_EDGE = '#2F6F95'; const OM3_BRANCH = '#8B5A2B'; const OM3_BRANCH_EDGE = '#5A3A1A';
+function OM3Sum({ show = '', size = 240, tile = false, paper = false }) {
+  const s = om3Parse(show); if (!s) return null;
+  const e = tile && C.mode === 'dark' && !paper ? OM1_RIM : OM1_INK;
+  const step = OM3_CELL + OM3_GAP;
+  const placeW = 5 * step - OM3_GAP + 2 * OM3_PAD; const h = 2 * step - OM3_GAP + 2 * OM3_PAD;
+  const fullW = placeW + OM3_ARROW + 2 * step - OM3_GAP + 4;
+  const w = s.move ? fullW : placeW + 2;
+  const placeY = Math.round((h - (OM3_CELL + 2 * OM3_PAD)) / 2);
+  const one = (x, y, key) => <g key={key} transform={`translate(${x} ${y})`}><IconPic name={s.t} size={OM3_CELL} grow={OM3_GROW_UI[s.t] || null} tile={tile && !paper} /></g>;
+  // The place: a pond of water the ducks float on, or a branch the birds sit on, five squares long.
+  const place = s.t === 'duck'
+    ? <rect x="1" y={placeY} width={placeW} height={OM3_CELL + 2 * OM3_PAD} rx={(OM3_CELL + 2 * OM3_PAD) / 2} fill={OM3_POND} stroke={tile && C.mode === 'dark' && !paper ? OM1_RIM : OM3_POND_EDGE} strokeWidth="2.4" />
+    : <g><rect x="1" y={placeY + OM3_PAD + OM3_CELL - 3} width={placeW} height="8" rx="4" fill={OM3_BRANCH} stroke={tile && C.mode === 'dark' && !paper ? OM1_RIM : OM3_BRANCH_EDGE} strokeWidth="1.8" /><path d={`M${placeW - 26} ${placeY + OM3_PAD + OM3_CELL + 1} q8 8 18 6`} fill="none" stroke={OM3_BRANCH} strokeWidth="4" strokeLinecap="round" /></g>;
+  const inPlace = Array.from({ length: s.there }, (_, i) => one(1 + OM3_PAD + i * step, placeY + OM3_PAD, `p${i}`));
+  // The ones that come or go: one row of up to two, or two rows of two, beside the arrow.
+  const mx = placeW + OM3_ARROW + 2; const rows = s.k > 2 ? 2 : 1;
+  const movers = Array.from({ length: s.k }, (_, i) => one(mx + (i % 2) * step, (rows === 1 ? Math.round((h - OM3_CELL) / 2) : OM3_PAD) + Math.floor(i / 2) * step, `m${i}`));
+  // The arrow: to the place when more come, away from it when some go away.
+  const ax0 = placeW + 8; const ax1 = placeW + OM3_ARROW - 6; const ay = h / 2;
+  const arrow = s.move === 'in'
+    ? <g data-sum-arrow="in"><path d={`M${ax1} ${ay} L${ax0 + 4} ${ay}`} stroke={e} strokeWidth="3.4" strokeLinecap="round" /><path d={`M${ax0 + 11} ${ay - 7} L${ax0} ${ay} L${ax0 + 11} ${ay + 7}`} fill="none" stroke={e} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" /></g>
+    : <g data-sum-arrow="out"><path d={`M${ax0} ${ay} L${ax1 - 4} ${ay}`} stroke={e} strokeWidth="3.4" strokeLinecap="round" /><path d={`M${ax1 - 11} ${ay - 7} L${ax1} ${ay} L${ax1 - 11} ${ay + 7}`} fill="none" stroke={e} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" /></g>;
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} width={Math.round((size * w) / fullW)} height={Math.round((size * h) / fullW)} role="img" aria-label={om3Said(`sum:${show}`)} data-sum={show} data-sum-there={s.there} data-sum-movers={s.k} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      {place}{inPlace}{s.move ? arrow : null}{movers}
+    </svg>
+  );
+}
+// The real things of Balls, blocks, cans and cones (pass OM, engineer E4), drawn by the app, each in a 100 by 100 box at one size, so no
+// thing is bigger because it is the answer, its outline in e (dark ink, or a light rim on a dark answer tile, as the day's things are): a big
+// red ball with a white stripe and a beach ball in bands of red, yellow and blue (spheres, round all over); a wooden block and a blue present
+// tied with a yellow ribbon (cubes, drawn with their top and two sides showing, each side a square); a teal drum with a cream head and a
+// closed silver can with a green label and a smooth lid (cylinders, a flat end on top and a curved side); and a yellow party hat with pink
+// dots and an orange play cone with a white band (cones, point up, the bottom a round curve, since both are open there). No food and nothing
+// small: no ice cream cone, no pull tab on the can, no string on the hat. The colors differ, so no two things of one question look alike.
+const OM4_INK = OH1_INK; const OM4_RIM = OH1_RIM;
+const om4Art = (t, e) => {
+  const line = { stroke: e, strokeWidth: 2.6, strokeLinejoin: 'round', strokeLinecap: 'round' };
+  // The top and two sides of a cube, its corners at (16 34), (50 22), (84 34), (50 46), and 42 below.
+  const cube = (top, left, right) => <g><path d="M16 34 L50 22 L84 34 L50 46 Z" fill={top} {...line} /><path d="M16 34 L50 46 L50 88 L16 76 Z" fill={left} {...line} /><path d="M50 46 L84 34 L84 76 L50 88 Z" fill={right} {...line} /></g>;
+  if (t === 'ball') return <g><circle cx="50" cy="52" r="36" fill="#E4473B" {...line} /><path d="M17 40 Q50 58 83 40 L85 52 Q50 72 15 52 Z" fill="#FFFFFF" /><path d="M17 40 Q50 58 83 40 M15 52 Q50 72 85 52" fill="none" stroke={e} strokeWidth="1.6" /><ellipse cx="36" cy="32" rx="8" ry="5" fill="#FFFFFF" opacity="0.55" /><circle cx="50" cy="52" r="36" fill="none" {...line} /></g>;
+  if (t === 'beachball') return <g><circle cx="50" cy="52" r="36" fill="#E4473B" /><ellipse cx="50" cy="52" rx="24" ry="36" fill="#F4C430" /><ellipse cx="50" cy="52" rx="11" ry="36" fill="#4A86C5" />
+    <path d="M50 16 Q26 52 50 88 M50 16 Q74 52 50 88 M50 16 Q39 52 50 88 M50 16 Q61 52 50 88" fill="none" stroke={e} strokeWidth="1.4" opacity="0.7" /><circle cx="50" cy="19" r="5" fill="#FFFFFF" stroke={e} strokeWidth="1.4" /><circle cx="50" cy="52" r="36" fill="none" {...line} /></g>;
+  if (t === 'block') return <g>{cube('#F2C98A', '#E0A458', '#C9853E')}<path d="M24 48 Q34 52 44 50 M26 62 Q36 66 44 64 M58 50 Q68 46 78 44" fill="none" stroke="#8B5A2B" strokeWidth="1.4" opacity="0.6" /></g>;
+  if (t === 'present') return <g>{cube('#9CC4EC', '#4A86C5', '#356BA3')}
+    <path d="M33 28 L67 40 M67 28 L33 40" stroke="#F4C430" strokeWidth="5" strokeLinecap="round" /><path d="M33 40 L33 82 M67 40 L67 82" stroke="#F4C430" strokeWidth="5" />
+    <path d="M50 34 Q40 20 36 28 Q38 36 50 34 Q60 20 64 28 Q62 36 50 34 Z" fill="#F4C430" stroke={e} strokeWidth="1.6" strokeLinejoin="round" /><path d="M16 34 L50 46 L84 34 M50 46 L50 88" fill="none" {...line} /><path d="M16 34 L50 22 L84 34 L84 76 L50 88 L16 76 Z" fill="none" {...line} /></g>;
+  if (t === 'drum') return <g><path d="M22 34 L22 78 A28 10 0 0 0 78 78 L78 34 Z" fill="#2F9C95" {...line} />
+    <path d="M22 44 L36 70 L50 44 L64 70 L78 44" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinejoin="round" /><path d="M22 74 A28 10 0 0 0 78 74" fill="none" stroke="#F4C430" strokeWidth="4" />
+    <ellipse cx="50" cy="34" rx="28" ry="10" fill="#F6EBD3" {...line} /><ellipse cx="50" cy="34" rx="24" ry="8" fill="none" stroke="#C9B48A" strokeWidth="1.4" /></g>;
+  if (t === 'can') return <g><path d="M30 26 L30 82 A20 7 0 0 0 70 82 L70 26 Z" fill="#C3CBD3" {...line} /><path d="M30 40 L70 40 L70 68 L30 68 Z" fill="#6DBE6A" /><path d="M30 40 L70 40 M30 68 L70 68" stroke={e} strokeWidth="1.6" />
+    <path d="M38 50 Q50 46 62 50 Q50 58 38 50 Z" fill="#FFFFFF" opacity="0.85" /><path d="M30 26 L30 82 A20 7 0 0 0 70 82 L70 26" fill="none" {...line} />
+    <ellipse cx="50" cy="26" rx="20" ry="7" fill="#DCE2E8" {...line} /><ellipse cx="50" cy="26" rx="15" ry="5" fill="none" stroke="#9AA3AD" strokeWidth="1.4" /></g>;
+  if (t === 'hat') return <g><path d="M50 10 L26 80 Q50 92 74 80 Z" fill="#F4C430" {...line} />
+    {[[46, 30], [54, 44], [42, 52], [58, 62], [36, 70], [50, 74], [64, 76]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="3.4" fill="#E86FA5" />)}<path d="M26 80 Q50 92 74 80" fill="none" {...line} /><path d="M50 10 L26 80 Q50 92 74 80 Z" fill="none" {...line} /></g>;
+  if (t === 'playcone') return <g><path d="M50 12 L22 82 Q50 94 78 82 Z" fill="#F28C28" {...line} /><path d="M39 40 L61 40 L65.2 50.5 L34.8 50.5 Z" fill="#FFFFFF" /><path d="M50 12 L22 82 Q50 94 78 82 Z" fill="none" {...line} /></g>;
+  return <circle cx="50" cy="50" r="30" fill="#9A9A94" />;
+};
+// One real thing, or two to four side by side (real:drum on a tile; { kind: 'real', show: ['ball', 'block'] } on a line), each in its own
+// square at one size, the square's empty top and bottom cut off (every drawing lies between 8 and 90 down), so three tiles and Check answer
+// fit a short phone.
+// A pose on a lesson line (pass OM, the fix engineer, the screen read's B-C1: three lines said a state their drawing did not show), each
+// built from the drawings above, moved, never drawn again by hand: stack draws its things one on top of another in one square, flat side
+// on flat side, the last thing at the bottom (a block on a block when there is one thing; a can standing on a drum's flat end), each
+// thing's flat top (OM4_TOP) under the next thing's flat foot (OM4_FOOT); side draws the first thing again at the end of the row, lying
+// on its side (a play cone, turned so its slanted side lies on the ground).
+// A cone lying down shows its round open end as an ellipse (OM4_END, pass OM's fix round, the picture read's SC-1): drawn standing, the
+// bottom is one shallow curve, and turned on its side that curve read as a wedge or a slice, not a cone that rolls round in a circle. The
+// ellipse spans the bottom's two corners, a darker shade of the thing's own color for the inside seen through the opening.
+const OM4_END = { playcone: { cx: 50, cy: 84, rx: 28, ry: 9, fill: '#B65F14' }, hat: { cx: 50, cy: 83, rx: 24, ry: 8, fill: '#C79A1A' } };
+const OM4_TOP = { block: 34, present: 34, drum: 34, can: 26 };
+const OM4_FOOT = { block: 76, present: 76, drum: 78, can: 82 };
+function OM4Thing({ show = [], size = 110, tile = false, paper = false, pose = null }) {
+  const e = tile && C.mode === 'dark' && !paper ? OM4_RIM : OM4_INK;
+  const items = show.filter((t) => om4Of(`real:${t}`)); if (!items.length) return null;
+  if (pose === 'stack' && items.every((t) => OM4_TOP[t] && OM4_FOOT[t])) {
+    const pile = (items.length === 1 ? [items[0], items[0]] : items).slice().reverse(); const lifts = [0];
+    pile.slice(1).forEach((t, i) => lifts.push(lifts[i] + OM4_TOP[pile[i]] - OM4_FOOT[t]));
+    const top = Math.min(...lifts); const h = 86 - top;
+    return (
+      <svg viewBox={`0 ${6 + top} 110 ${h}`} width={Math.round(size * 1.1)} height={Math.round((size * h) / 100)} role="img" aria-label={items.length === 1 ? `one ${om4Name(items[0])} on top of another` : `${items.map((t) => describeChoice(`real:${t}`)).join(' on top of ')}`} data-real={items.join(' ')} data-real-pose="stack" style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+        {pile.map((t, i) => <g key={i} data-om4-real={t} transform={`translate(5 ${lifts[i]})`}>{om4Art(t, e)}</g>)}
+      </svg>
+    );
+  }
+  const lying = pose === 'side' ? items[0] : null; const cells = items.length + (lying ? 1 : 0);
+  if (lying) return (
+    <svg viewBox={`0 6 ${110 * cells} 86`} width={Math.round(size * 1.1 * cells)} height={Math.round(size * 0.86)} role="img" aria-label={`${items.map((t) => describeChoice(`real:${t}`)).join(', ')}, and ${describeChoice(`real:${lying}`)} on its side`} data-real={items.join(' ')} data-real-pose="side" style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      {items.map((t, i) => <g key={i} data-om4-real={t} transform={`translate(${110 * i + 5} 0)`}>{om4Art(t, e)}</g>)}
+      <g data-om4-real={lying} data-om4-lying="" transform={`translate(${110 * items.length + 5} 24) rotate(-111.8 50 50)`}>{om4Art(lying, e)}{OM4_END[lying] ? <ellipse data-om4-end="" {...OM4_END[lying]} stroke={e} strokeWidth="2.6" /> : null}</g>
+    </svg>
+  );
+  return (
+    <svg viewBox={`0 6 ${110 * items.length} 86`} width={Math.round(size * 1.1 * items.length)} height={Math.round(size * 0.86)} role="img" aria-label={items.map((t) => describeChoice(`real:${t}`)).join(', ')} data-real={items.join(' ')} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      {items.map((t, i) => <g key={i} data-om4-real={t} transform={`translate(${110 * i + 5} 0)`}>{om4Art(t, e)}</g>)}
+    </svg>
+  );
+}
+// Light and shadows (pass OM, engineer E5: Shadow play and Where shadows fall), drawn by the app from om5Scene in logic.mjs, so every
+// shadow is where the geometry puts it and nowhere a hand chose: a toy cat, duck, bunny or teddy bear, or a tree, each part an outline in e
+// (dark ink, or a light rim on a dark answer tile, as the day's things are); a wall with a flashlight's glow and the toy's shadow on it; a
+// room with a lamp beside a toy and the shadow on the floor away from the lamp; a toy and its shadow on the floor, or a tree and its shadow
+// on the grass, in a tile; and the sky with the sun low or high. A shadow is one soft gray shape, the toy's outline with no face, as a real
+// shadow is. The flashlight lies on the floor and the lamp stands on it, so nothing is held up to a face; no candle, no fire, no small parts.
+const OM5UI_INK = OH1_INK; const OM5UI_RIM = OH1_RIM;
+// Each part's color by its thing and role; a mark inside the outline (an eye, a nose) is ink.
+const OM5UI_COLORS = {
+  cat: { tail: '#E8913A', body: '#F0A04B', ear: '#F0A04B', head: '#F3AD5C' },
+  duck: { tail: '#F2C230', body: '#F4C430', wing: '#E0AC1E', head: '#F6CF4A', beak: '#F28C28' },
+  bunny: { tail: '#FFFFFF', ear: '#E6E1D8', inner: '#F2A7B8', body: '#ECE8E0', head: '#F1EEE7' },
+  bear: { arm: '#9C6A3E', foot: '#9C6A3E', body: '#B07A4A', ear: '#9C6A3E', head: '#B98352', muzzle: '#E8C9A0' },
+  tree: { trunk: '#8B5A2B', leaves: '#4F9A4A' },
+};
+const OM5UI_FILL = { wall: '#F3E6CC', backwall: '#EDE3D1', floor: '#C9A878', grass: '#9BCB72', sky: '#BFE3F7' };
+const om5uiPath = (pts) => `M${pts.map(([x, y]) => `${x} ${y}`).join(' L')} Z`;
+// One scene's pieces, in the order om5Scene lists them, each drawn by what it is.
+const om5uiPieces = (sc, e) => sc.pieces.map((p, i) => {
+  if (OM5UI_FILL[p.what]) return <path key={i} data-om5={p.what} d={om5uiPath(p.pts)} fill={OM5UI_FILL[p.what]} />;
+  if (p.what === 'glow') return <ellipse key={i} data-om5="glow" cx={p.cx} cy={p.cy} rx={p.rx} ry={p.ry} fill="#FFF3B0" opacity="0.8" />;
+  if (p.what === 'beam') return <path key={i} data-om5="beam" d={om5uiPath(p.pts)} fill="#FFF6C8" opacity="0.5" />;
+  // The dark of a room with the flashlight off (om5Scene's dark piece): one deep blue-gray over the wall, the floor and the room.
+  if (p.what === 'dark') return <path key={i} data-om5="dark" d={om5uiPath(p.pts)} fill="#1C2233" opacity="0.58" />;
+  // The shadow: every outline part filled at once inside one group, so where two parts meet it is no darker.
+  if (p.what === 'shadow') return <g key={i} data-om5="shadow" opacity="0.62">{p.polys.map((poly, j) => <path key={j} d={om5uiPath(poly)} fill="#2F2F33" />)}</g>;
+  if (p.what === 'thing') { const look = OM5UI_COLORS[p.t] || {}; const w = p.t === 'tree' ? 1.1 : 0.9;
+    return <g key={i} data-om5="thing" data-om5-thing={p.t} opacity={p.dim ? 0.85 : undefined}>{p.parts.map((part, j) => <path key={j} d={om5uiPath(part.pts)} fill={look[part.role] || e} stroke={look[part.role] && part.role !== 'inner' && part.role !== 'wing' && part.role !== 'muzzle' ? e : 'none'} strokeWidth={w} strokeLinejoin="round" />)}</g>; }
+  // The flashlight lies on the floor, its lens toward the wall and its body toward the one who looks, its switch on top. In a row of toys
+  // (since pass OM, the fix engineer) it lies on its side, lens to the left and switch on top (turn 0), drawn larger (size), its outlines
+  // kept one unit wide.
+  if (p.what === 'flashlight') { const [x, y] = p.at; const sc = p.size || 1; const sw = (n) => n / sc;
+    return <g key={i} data-om5="flashlight" transform={`translate(${x} ${y}) rotate(${typeof p.turn === 'number' ? p.turn : 135}) scale(${sc})`}>
+      <rect x="4" y="-4" width="17" height="8" rx="2" fill="#4A86C5" stroke={e} strokeWidth={sw(1)} /><path d="M0 -6 L5 -4.5 L5 4.5 L0 6 Z" fill="#C3CBD3" stroke={e} strokeWidth={sw(1)} strokeLinejoin="round" />
+      <ellipse cx="0" cy="0" rx="1.6" ry="6" fill={p.on ? '#FFE680' : '#9AA3AD'} stroke={e} strokeWidth={sw(0.8)} /><rect x="11" y="-5.6" width="4" height="2" rx="0.8" fill={p.on ? '#E4473B' : '#6B7178'} /></g>; }
+  // The lamp stands on the floor: a round base, a pole, and a shade tipped toward the toy, its bulb lit when it is on.
+  if (p.what === 'lamp') { const [bx, by] = p.base; const [hx, hy] = p.head;
+    return <g key={i} data-om5="lamp">{p.on ? <circle cx={hx} cy={hy + 6} r="16" fill="#FFF3B0" opacity="0.75" /> : null}
+      <ellipse cx={bx} cy={by} rx="9" ry="3.2" fill="#6B7178" stroke={e} strokeWidth="1" /><path d={`M${bx} ${by} L${hx} ${hy}`} stroke={e} strokeWidth="2.2" strokeLinecap="round" />
+      <circle cx={hx} cy={hy + 6} r="3.4" fill={p.on ? '#FFE680' : '#C9C4B8'} stroke={e} strokeWidth="0.8" />
+      <path d={`M${hx - 6} ${hy - 6} L${hx + 6} ${hy - 6} L${hx + 11} ${hy + 5} L${hx - 11} ${hy + 5} Z`} fill="#3F8F8A" stroke={e} strokeWidth="1" strokeLinejoin="round" /></g>; }
+  if (p.what === 'sun') { const [x, y] = p.at; const rays = [0, 45, 90, 135, 180, 225, 270, 315];
+    return <g key={i} data-om5="sun">{rays.map((a) => { const r = (a * Math.PI) / 180; return <path key={a} d={`M${x + (p.r + 3) * Math.cos(r)} ${y + (p.r + 3) * Math.sin(r)} L${x + (p.r + 8) * Math.cos(r)} ${y + (p.r + 8) * Math.sin(r)}`} stroke="#E8A317" strokeWidth="2" strokeLinecap="round" />; })}
+      <circle cx={x} cy={y} r={p.r} fill="#F6C343" stroke={e} strokeWidth="1" /></g>; }
+  return null; });
+// One scene (shade:wall.cat.mid.on on a line, shade:onwall.cat.near on a tile), at size pixels wide; a scene with a backdrop (a room, a
+// wall, the floor, the grass or the sky) fills its box and has a frame in e, so its edge reads on any tile, and a lone toy stands on what
+// it sits on.
+// A scene may be drawn through a crop window, [x, y, width, height] in the scene's own units (round two's screen read S1, pass OM, fix
+// engineer FX2: Shadow play line 16's two wall scenes side by side drew the teddy bear about 8 pixels tall at 320 in the dark theme).
+// The window is the viewBox, the same for both scenes of a pair, so the flashlight and the wall stay one fixed place between them, and
+// the frame is drawn at the window's edge; nothing in the scene moves, so the drawing and the facts it is read by stay as they are.
+function OM5Shade({ show = '', size = 300, tile = false, paper = false, crop = null }) {
+  const e = tile && C.mode === 'dark' && !paper ? OM5UI_RIM : OM5UI_INK;
+  const sc = om5Of(`shade:${show}`) ? om5Scene(show) : null; if (!sc) return null;
+  const backdrop = !/^toys?\./.test(show); const room = /^(wall|lamp)\./.test(show);
+  const [vx, vy, vw, vh] = Array.isArray(crop) && crop.length === 4 && crop.every((n) => typeof n === 'number') ? crop : [0, 0, sc.w, sc.h];
+  // The frame is at least about two screen pixels wide at any size (1.5 drawing units on a big picture), so on a small tile in a More
+  // Info box its edge still reads against the box (paper-edges read a 96-pixel wall shadow's thinner frame at 84 percent).
+  const fw = Math.max(1.5, (2.2 * vw) / Math.max(1, size));
+  return (
+    <svg viewBox={`${vx} ${vy} ${vw} ${vh}`} width={size} height={Math.round((size * vh) / vw)} role="img" aria-label={describeChoice(`shade:${show}`)} data-shade={show} data-crop={crop ? `${vx} ${vy} ${vw} ${vh}` : undefined} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      {room ? <rect x="0" y="0" width={sc.w} height={sc.h} fill="#E6DAC2" /> : null}
+      {om5uiPieces(sc, e)}
+      {backdrop ? <rect x={vx + fw / 2} y={vy + fw / 2} width={vw - fw} height={vh - fw} rx="3" fill="none" stroke={e} strokeWidth={fw} /> : null}
+    </svg>
+  );
+}
+// The sky (pass OM, engineer E6: Look up at the sky and Sun, moon, clouds and stars), drawn by the app from om6Scene in logic.mjs, so every
+// sun, moon, cloud and star is where that one table puts it: the sun, a round yellow disc with short rays; the moon, pale gold, round, half
+// a circle or a thin curve, lit on one side (a pale half moon in a day sky, its lit half toward the sun); a white cloud, or a gray one with
+// drops of rain under it; and stars, five-pointed and yellow. A sky has its own color, bright blue for the day and deep blue for the night,
+// and a frame in e, so its edge reads on any tile. Every outline is e (dark ink, or a light rim on a dark answer tile).
+const OM6UI_INK = OH1_INK; const OM6UI_RIM = OH1_RIM;
+const OM6UI_FILL = { day: '#BFE3F7', night: '#1F2A4D', sun: '#F6C343', ray: '#E8A317', moon: '#F3E3A0', crater: '#E3CC7E', paleMoon: '#FBF8EC', cloud: '#FFFFFF', rainCloud: '#B9C3CD', drop: '#4A90D9', star: '#FFE066' };
+// A five-pointed star's outline around its middle, its inner points a little under half its size out.
+const om6uiStar = (x, y, r) => `M${Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5; const d = i % 2 ? r * 0.45 : r; return `${(x + d * Math.cos(a)).toFixed(2)} ${(y + d * Math.sin(a)).toFixed(2)}`; }).join(' L')} Z`;
+// The moon's lit shape: a whole circle when round; half a circle on its lit side; a thin curve between its lit edge and an inner arc.
+const om6uiMoon = (x, y, r, shape, lit) => { const s = lit === 'right' ? 1 : 0; const top = `${x} ${y - r}`; const bottom = `${x} ${y + r}`;
+  if (shape === 'half') return `M${top} A${r} ${r} 0 0 ${s} ${bottom} Z`;
+  return `M${top} A${r} ${r} 0 0 ${s} ${bottom} A${(r * 0.6).toFixed(2)} ${r} 0 0 ${1 - s} ${top} Z`; };
+// A cloud's puffs around its middle at size k: each drawn once with its outline, then again without, so only the outer edge shows.
+const OM6UI_PUFFS = [[-24, 6, 13], [-8, -6, 18], [12, -3, 16], [27, 7, 11], [0, 9, 14]];
+// sw is the outline's width in drawing units, about two screen pixels at the size drawn (pass OM, engineer E6, after paper-edges read a
+// sun's light rays and a row's thin outlines at 50 to 80 percent against the dark theme's light paper): the sun's rays wear an outline
+// under their color, and the sun, the moon, a cloud and the stars alone wear it round their edge. A sky's backdrop sits inside its frame,
+// rounded as the frame is, so no corner of a bright day sky shows outside it.
+const om6uiPieces = (sc, e, sw = 1, fw = 0) => sc.pieces.map((p, i) => {
+  if (p.what === 'backdrop') return <rect key={i} data-om6="backdrop" data-om6-time={p.time} x={fw / 2} y={fw / 2} width={sc.w - fw} height={sc.h - fw} rx={fw ? 3 : 0} fill={OM6UI_FILL[p.time]} />;
+  if (p.what === 'sun') { const [x, y] = p.at; const rays = [0, 45, 90, 135, 180, 225, 270, 315]; const w = Math.max(1.6, p.r / 9);
+    const ray = (a) => { const r = (a * Math.PI) / 180; return `M${x + (p.r + 3) * Math.cos(r)} ${y + (p.r + 3) * Math.sin(r)} L${x + (p.r * 1.45 + 3) * Math.cos(r)} ${y + (p.r * 1.45 + 3) * Math.sin(r)}`; };
+    return <g key={i} data-om6="sun">{rays.map((a) => <path key={`e${a}`} d={ray(a)} stroke={e} strokeWidth={w + 2 * sw} strokeLinecap="round" />)}
+      {rays.map((a) => <path key={a} d={ray(a)} stroke={OM6UI_FILL.ray} strokeWidth={w} strokeLinecap="round" />)}
+      <circle cx={x} cy={y} r={p.r} fill={OM6UI_FILL.sun} stroke={e} strokeWidth={sw} /></g>; }
+  if (p.what === 'moon') { const [x, y] = p.at; const fill = p.pale ? OM6UI_FILL.paleMoon : OM6UI_FILL.moon;
+    return <g key={i} data-om6="moon" data-om6-shape={p.shape} data-om6-lit={p.lit} opacity={p.pale ? 0.9 : 1}>
+      {p.shape === 'full' ? <circle cx={x} cy={y} r={p.r} fill={fill} stroke={e} strokeWidth={sw} /> : <path d={om6uiMoon(x, y, p.r, p.shape, p.lit)} fill={fill} stroke={e} strokeWidth={sw} strokeLinejoin="round" />}
+      {p.shape === 'full' && !p.pale ? [[-0.3, -0.25, 0.18], [0.28, 0.12, 0.13], [-0.08, 0.38, 0.1]].map(([dx, dy, dr], j) => <circle key={j} cx={x + dx * p.r} cy={y + dy * p.r} r={dr * p.r} fill={OM6UI_FILL.crater} />) : null}</g>; }
+  if (p.what === 'cloud') { const [x, y] = p.at; const k = p.k; const fill = p.rain ? OM6UI_FILL.rainCloud : OM6UI_FILL.cloud;
+    return <g key={i} data-om6="cloud" data-om6-rain={p.rain ? 'yes' : 'no'}>
+      {p.rain ? [-20, -6, 8, 22].map((dx, j) => { const dy = 30 + (j % 2) * 10; const cx = x + dx * k; const cy = y + dy * k;
+        return <path key={`d${j}`} data-om6="drop" d={`M${cx} ${cy - 6 * k} Q${cx + 4 * k} ${cy} ${cx} ${cy + 3 * k} Q${cx - 4 * k} ${cy} ${cx} ${cy - 6 * k} Z`} fill={OM6UI_FILL.drop} stroke={e} strokeWidth={Math.max(0.7, sw * 0.8)} />; }) : null}
+      {OM6UI_PUFFS.map(([dx, dy, r], j) => <circle key={`o${j}`} cx={x + dx * k} cy={y + dy * k} r={r * k} fill={fill} stroke={e} strokeWidth={Math.max(2, 2 * sw)} />)}
+      {OM6UI_PUFFS.map(([dx, dy, r], j) => <circle key={`f${j}`} cx={x + dx * k} cy={y + dy * k} r={r * k} fill={fill} />)}</g>; }
+  if (p.what === 'star') { const [x, y] = p.at; return <path key={i} data-om6="star" d={om6uiStar(x, y, p.r)} fill={OM6UI_FILL.star} stroke={e} strokeWidth={fw ? (p.r > 8 ? 1 : 0.6) : sw} strokeLinejoin="round" />; }
+  return null; });
+// One picture (sky:night-full on a line, sky:moon-thin on a tile), at size pixels wide. A sky fills its box and wears a frame at least
+// about two screen pixels wide at any size, so on a small tile in a More Info box its edge still reads against the box (as OM5Shade's).
+function OM6Sky({ show = '', size = 110, tile = false, paper = false }) {
+  const e = tile && C.mode === 'dark' && !paper ? OM6UI_RIM : OM6UI_INK;
+  const sc = om6Of(`sky:${show}`) ? om6Scene(show) : null; if (!sc) return null;
+  const backdrop = sc.pieces.some((p) => p.what === 'backdrop'); const fw = Math.max(1.5, (2.2 * sc.w) / Math.max(1, size));
+  return (
+    <svg viewBox={`0 0 ${sc.w} ${sc.h}`} width={size} height={Math.round((size * sc.h) / sc.w)} role="img" aria-label={describeChoice(`sky:${show}`)} data-sky={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      {om6uiPieces(sc, e, Math.max(1, (2.2 * sc.w) / Math.max(1, size)), backdrop ? fw : 0)}
+      {backdrop ? <rect x={fw / 2} y={fw / 2} width={sc.w - fw} height={sc.h - fw} rx="3" fill="none" stroke={e} strokeWidth={fw} /> : null}
+    </svg>
+  );
+}
 // A group of things in their places (pass OE, engineer E2): a quick look at balls, stars, hearts or kites set on a slant, in a row or here and
 // there, like a placed group of dots (at, in a box of cells, DotGroup above), each thing the app's own drawing of it (IconPic) at one size, so
 // no thing of a group looks bigger than another. It says how many to a screen reader, as a group of dots does.
@@ -3446,7 +3776,8 @@ function Picture(props) {
   const drawing = noted ? <NotedDrawing animKey={props.animKey}><PictureInner {...rest} /></NotedDrawing> : <PictureInner {...rest} />;
   // A picture of one thing, one short row or two such things side by side sits on a paper sized to it (pass MH); a diagram, a
   // counted row with cells of a set size and a stacked pair keep the full width their layout is measured against.
-  const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'weigh', 'dots', 'fill', 'hold', 'swatch', 'copy', 'item', 'spots', 'fingers', 'things', 'sticks', 'where'].includes(v.kind) && !(v.kind === 'pattern' && v.size);   // sticks since pass OF (engineer E1), where since pass OH (engineer E1), copy since pass OI (engineer E1; before item since its fix round, fix engineer FA, since pass OE's, OF's and OH's rules tests read item, spots, fingers, things, sticks and where in that order at the list's end)
+  const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'weigh', 'day', 'graph', 'sum', 'real', 'shade', 'sky', 'dots', 'fill', 'hold', 'swatch', 'copy', 'item', 'spots', 'fingers', 'things', 'sticks', 'where'].includes(v.kind) && !(v.kind === 'pattern' && v.size);   // real since pass OM (engineer E4; after sum), day since pass OM (engineer E1; beside weigh, so the older runs the rules test reads stay whole), sticks since pass OF (engineer E1), where since pass OH (engineer E1), copy since pass OI (engineer E1; before item since its fix round, fix engineer FA, since pass OE's, OF's and OH's rules tests read item, spots, fingers, things, sticks and where in that order at the list's end)
+  // shade since pass OM (engineer E5; after real).
   const snug = snugKind(props.visual) || (props.visual.kind === 'pair' && !props.visual.stack && snugKind(props.visual.a) && snugKind(props.visual.b));
   // The snug paper keeps the old paper's 4 pixels above and below (a 375 by 667 phone's Check answer sits 1 pixel above the fold
   // on a four-color question), and a row of shapes keeps 12 at its sides, so a long row on a phone has the width to stay on one line.
@@ -3531,8 +3862,12 @@ function shortPhone() {
 // Since pass OF (engineer E1) a drawing of the pieces of a shape (sticks:) is one picture too, and since pass OH (engineer E1) a picture
 // of where a thing is (where:).
 // Since pass OJ (engineer E1) a container and what is in it (fill:, hold:) is one picture too.
-// Since pass OK (engineer E1) a thing to weigh and a balance with two things on it (weigh:, scale:) are one picture too.
-const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fingers|fill|hold|weigh|scale|sticks|where):/;
+// Since pass OK (engineer E1) a thing to weigh and a balance with two things on it (weigh:, scale:) are one picture too, and since pass OM
+// (engineer E1) a thing of a day or a sky (day:), and since pass OM (engineer E2) a picture graph (graph:).
+// Since pass OM (engineer E4) a real thing shaped like a solid (real:) is one picture too.
+// Since pass OM (engineer E5) a toy, a shadow, a wall or a scene of light and shadows (shade:) is one picture too.
+// Since pass OM (engineer E6) the sun, the moon, a cloud, the stars or a day or night sky (sky:) is one picture too.
+const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fingers|fill|hold|weigh|scale|day|graph|sum|real|shade|sky|sticks|where):/;
 // A lone letter offered among pictures, every other answer one picture (pass NF, round one's lesson read: Look and write's Which one is a
 // real letter? drew its S at body-text size, 18 pixels, beside a 64-pixel drawing of marks, so the real letter was the smallest thing on
 // the screen, in a tile as wide as a laptop's card): it draws as large and as bold as the lesson draws its letters, at LETTER_TILE pixels
@@ -3575,6 +3910,25 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   if (visual.kind === 'hold') return <div style={{ padding: '6px 0' }}><OJ1Hold show={visual.show || null} pour={visual.pour || null} size={at(typeof visual.size === 'number' ? visual.size : 130)} paper /></div>;
   // Heavy and light, and Which is heavier? (pass OK, engineer E1): things side by side, each at its real size's step (OK1Things), or a
   // balance tipped by the things' weights, or a line's three balances, which wrap two to a row on a phone (OK1Scale).
+  // Now, next and later, and Morning and afternoon (pass OM, engineer E1): things of a day or skies side by side, each in its own square (OM1Day).
+  if (visual.kind === 'day') return <div style={{ padding: '6px 0' }}><OM1Day show={visual.show || []} size={at(typeof visual.size === 'number' ? visual.size : 110)} paper /></div>;
+  // Our class graph and Reading a picture graph (pass OM, engineer E2): a picture graph, its rows from its token (OM2Graph).
+  if (visual.kind === 'graph') return <div style={{ padding: '6px 0' }}><OM2Graph show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : 260)} paper /></div>;
+  // Adding to and Taking away (pass OM, engineer E3): a story picture, the place and the ones that come or go, from its token (OM3Sum),
+  // drawn wide (330, and 245 on an answer tile, so four tiles and Check answer stay above a 375 by 667 phone's fold), since every picture keeps room for four that come or go and so draws its ducks or birds
+  // at about a ninth of its width (engineer E3's look at 390 by 844 found them small at 280 and 200).
+  if (visual.kind === 'sum') return <div style={{ padding: '6px 0' }}><OM3Sum show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : 330)} paper /></div>;
+  // Balls, blocks, cans and cones (pass OM, engineer E4): real things shaped like the solids, side by side, each in its own square (OM4Thing).
+  // Shadow play and Where shadows fall (pass OM, engineer E5): a toy, its shadow, a wall, a room with a lamp, the grass or the sky (OM5Shade).
+  // A light and shadows picture (pass OM, engineer E5): a toy or a row of toys at 150, a shadow on the wall alone at 180 (so a yes or no
+  // about it keeps Check answer above a 375 by 667 phone's fold), and a whole room, lamp or sky scene at 300.
+  // A row of toys draws at 300, as other first lines' rows of things do (since pass OM, the fix engineer, the screen read's B-S2: at 150
+  // each toy drew about 22 pixels); a toy alone at 150, a shadow on the wall alone at 180, a scene at 300.
+  if (visual.kind === 'shade') return <div style={{ padding: '6px 0' }}><OM5Shade show={visual.show || ''} crop={visual.crop || null} size={at(typeof visual.size === 'number' ? visual.size : (/^toy\./.test(visual.show || '') ? 150 : /^toys\./.test(visual.show || '') ? 300 : /^onwall\./.test(visual.show || '') ? 180 : 300))} paper /></div>;
+  // The sky (pass OM, engineer E6): the sun, the moon, a cloud or the stars alone at 130 (so a yes or no about one keeps Check answer above
+  // a 375 by 667 phone's fold), a row of them at 300, and a whole day or night sky at 250 (OM6Sky).
+  if (visual.kind === 'sky') return <div style={{ padding: '6px 0' }}><OM6Sky show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : (/^row\./.test(visual.show || '') ? 300 : /^(?:day|night)/.test(visual.show || '') ? 250 : 130))} paper /></div>;
+  if (visual.kind === 'real') return <div style={{ padding: '6px 0' }}><OM4Thing show={visual.show || []} pose={visual.pose || null} size={at(typeof visual.size === 'number' ? visual.size : 110)} paper /></div>;
   if (visual.kind === 'weigh') return <div style={{ padding: '6px 0' }}>{Array.isArray(visual.on) || Array.isArray(visual.scales) ? <OK1Scale on={visual.on || null} scales={visual.scales || null} size={at(typeof visual.size === 'number' ? visual.size : (visual.scales ? 80 : 150))} paper /> : <OK1Things show={visual.show || []} size={at(typeof visual.size === 'number' ? visual.size : 100)} paper />}</div>;
   if (visual.kind === 'trace') return <div style={{ padding: '6px 0' }}><TraceDemo letter={visual.text} animKey={animKey} pace={visual.pace} nudge={nudge} /></div>;
   // Show how many and Show it to ten (pass OE, engineer E3): fingers held up, a group of blocks (big or little by its look), and one number
@@ -3685,7 +4039,10 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     // sides leave less room, nine pairs touched or overlapped (round six's code check, pass MO). The 85 percent sits on a wrapper
     // inside the half, where the drift never reaches, in the dark theme since round six and in both since Mikey's answer to Q59 ("Q59
     // your recommendation is good"), so a pair is the same size with motion on or off. The row carries data-pair for the browser test.
-    const shrinkOf = (v) => !(stack || v.step);
+    // A pair marked full (pass OM, the fix engineer, the screen read's B-S1: Shadow play's two wall scenes of a teddy bear moving, whose
+    // line is too long to stack them above a phone's fold) sets its halves side by side across the whole card, each at full size, so
+    // each scene draws about 145 pixels on a 375 phone where 85 percent of 46 drew 118; no older lesson's pair is marked full.
+    const shrinkOf = (v) => !(stack || v.step || visual.full);
     // A row in a stacked pair (pass MW: one cup above two cups, One cat, two cats and Words that change) takes the pair's whole width:
     // its pictures take shares of the row's width, so a row that only wrapped its content drew its cups at a third the size of the
     // one cup above, a size the words never mention; at the whole width they draw about as big as the one above them.
@@ -3709,10 +4066,10 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     // row is handed the other's pictures (peers) and scales to the largest of both, so big and little hold across the two rows.
     const peered = (v, other) => (stack && v && v.kind === 'row' && other && other.kind === 'row' ? { ...v, peers: (other.items || []).slice(0, 3) } : v);
     const half = (v, i) => { if (!v.kind) return <Item key={i} spec={`${v.shape}-${v.colour}`} size={96} />;
-      return <div key={`${animKey}-${i}`} className={animate ? 'edu-drift' : undefined} style={{ position: 'relative', animationDelay: `${i * 0.5}s`, maxWidth: stack ? '100%' : '46%', ...rowWide(v), ...(together ? { width: `${(natural(v) / widest) * 100}%` } : null), ...(v.step ? stepTile(true) : null) }}>{shrinkOf(v) ? <div style={{ transform: 'scale(0.85)' }}><Picture visual={v} note={false} bare big={bigHalf(v)} lesson={lessonHalf(v)} /></div> : <Picture visual={v} note={false} bare big={bigHalf(v)} lesson={lessonHalf(v)} />}{v.step ? <StepBadge n={v.step} pal={B} /> : null}</div>; };
+      return <div key={`${animKey}-${i}`} className={animate ? 'edu-drift' : undefined} style={{ position: 'relative', animationDelay: `${i * 0.5}s`, maxWidth: stack ? '100%' : visual.full ? '50%' : '46%', ...(visual.full ? { flex: '1 1 0' } : null), ...rowWide(v), ...(together ? { width: `${(natural(v) / widest) * 100}%` } : null), ...(v.step ? stepTile(true) : null) }}>{shrinkOf(v) ? <div style={{ transform: 'scale(0.85)' }}><Picture visual={v} note={false} bare big={bigHalf(v)} lesson={lessonHalf(v)} /></div> : <Picture visual={v} note={false} bare big={bigHalf(v)} lesson={lessonHalf(v)} />}{v.step ? <StepBadge n={v.step} pal={B} /> : null}</div>; };
     // A pair whose two halves stand on one floor (align: 'end', pass OD's round one screen read: What the book told us's mothers and
     // babies) sets them at the row's foot, so a baby drawn smaller stands beside its mother rather than floating at her middle.
-    const drawn = <div data-pair="" style={{ padding: rowed ? 0 : '6px 0', display: 'flex', flexDirection: stack ? 'column' : 'row', justifyContent: 'center', alignItems: !stack && visual.align === 'end' ? 'flex-end' : 'center', gap: stack ? (rowed ? 2 : 10) : 28, ...(together ? { width: '100%', maxWidth: widest, margin: '0 auto' } : null), ...(rowed ? { width: '100%', maxWidth: Math.round(110 / 0.31), margin: '0 auto' } : null) }}>{half(grown(peered(tight(oneBeside(first, second)), second)), 0)}{half(grown(peered(tight(oneBeside(second, first)), first)), 1)}</div>;
+    const drawn = <div data-pair="" style={{ padding: rowed ? 0 : '6px 0', display: 'flex', flexDirection: stack ? 'column' : 'row', justifyContent: 'center', alignItems: !stack && visual.align === 'end' ? 'flex-end' : 'center', gap: stack ? (rowed ? 2 : 10) : visual.full ? 8 : 28, ...(together ? { width: '100%', maxWidth: widest, margin: '0 auto' } : null), ...(rowed ? { width: '100%', maxWidth: Math.round(110 / 0.31), margin: '0 auto' } : null) }}>{half(grown(peered(tight(oneBeside(first, second)), second)), 0)}{half(grown(peered(tight(oneBeside(second, first)), first)), 1)}</div>;
     // Writings shown together are fitted together (pass NF, EARMARKS A102): a pair whose pictures are all prints, a stacked pair inside it
     // too, is one group (PrintFitGroup), each print fitted to its own room as before and all of them then drawn at the smallest of those
     // sizes, the size the longest needs, so a line that compares writings draws them at one size. Spaces between words' line 7 drew Brown
@@ -4603,8 +4960,18 @@ function MoreInfoSheet({ insight, face, onClose, visual = null, young = false })
   const drawn = (c) => typeof face(c) !== 'string' || !worded;
   // A group that looks like more keeps its row's length and its dots' size (pass ML), and since pass ND writing as print keeps its own
   // width, so it never runs out of a 64-pixel box or breaks at its spaces (round one's code check), and since pass OI a row of pieces
-  // (Copy the pattern's) keeps its own width, since six pieces in a 64-pixel box drew at ten pixels each (pass OI's paper read).
-  const wide = (c) => /^(look|print|row):/.test(String(c));
+  // (Copy the pattern's) keeps its own width, since six pieces in a 64-pixel box drew at ten pixels each (pass OI's paper read), and since
+  // pass OM a story picture (Adding to's and Taking away's sum:) does too, drawn as wide as a lesson's (330, choiceFace), since in a
+  // 64-pixel box its ducks drew at six pixels and their edges read 39 to 76 percent at 3 to 1 on the dark theme's paper
+  // (tests/e2e/paper-edges.mjs).
+  // Since pass OM (engineer E5) a toy and its shadow on the floor or the grass (shade:cast.), a picture twice as wide as it is tall, does too.
+  // Since pass OM (engineer E6) a day or night sky (sky:day, sky:night-full, ...) does too, drawn at 200, since in a 64-pixel box a day
+  // sky drew 52 pixels wide, its frame under a pixel, and its edge read 74 percent at 3 to 1 on the dark theme's paper (paper-edges).
+  // Since pass OM (the fix engineer, the screen read's A-M1 and A-S1) a picture graph (graph:, Our class graph's and Reading a picture
+  // graph's) and a day's sky (day:morning1, day:afternoon2, Morning and afternoon's) do too: in the 64-pixel box a graph's squares drew
+  // about 7 pixels beside a reason that counts every row, and a sky drew 53 pixels with a sun about 9; each is drawn as its tile draws it
+  // (choiceFace on paper: a graph at 190, a sky at 160 tall).
+  const wide = (c) => /^(look|print|row|sum|graph):|^shade:cast\.|^sky:(?:day|night)|^day:(?:morning|afternoon)\d/.test(String(c));
   const row = (c) => ({ display: 'grid', gridTemplateColumns: drawn(c) && !wide(c) ? '64px 1fr' : '1fr', gap: wide(c) ? 6 : 12, alignItems: 'center', padding: '10px 0', borderTop: `1px solid ${C.line}` });
   useEffect(() => {
     const back = typeof document !== 'undefined' ? document.activeElement : null;
@@ -16378,7 +16745,14 @@ function EduSphereScreens() {
     // Which holds more?'s two containers to tap (pass OJ's fix round, round one's screen read: stacked full-width tiles drew the pot about 29
     // pixels wide at 320 by 568): side by side as two square tiles, each drawing as large as its square allows, both on one scale (sizeBy).
     const holdPair = !!q && q.type === 'choice' && Array.isArray(q.choices) && q.choices.length === 2 && q.choices.every((c) => /^hold:[a-z]+-[a-z]+$/.test(String(c)));
-    const choiceFace = (c, k = 1, paper = false) => (/^look:/.test(c) ? <LookGroup token={c} k={k} tile={!paper} /> : /^sticks:[a-z0-9-]+$/.test(c) ? <OF1_Sticks show={c.slice(7)} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^where:[a-z.-]+$/.test(c) ? <WhereScene show={c.slice(6)} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^fill:[a-z]+-[a-z]+$/.test(c) ? <OJ1Fill show={[c.slice(5)]} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^hold:[a-z]+-[a-z]+$/.test(c) ? <OJ1Hold show={[c.slice(5)]} sizeBy={(q && Array.isArray(q.choices) ? q.choices : []).filter((x) => oj1HoldOf(x))} size={Math.round((holdPair && !paper ? 112 : 84) * k)} tile={!paper} paper={paper} /> : /^weigh:[a-z]+$/.test(c) ? <OK1Things show={[c.slice(6)]} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^scale:[a-z]+\.[a-z]+\.(?:left|level|right)$/.test(c) ? <OK1Scale scales={[c.slice(6)]} size={Math.round(90 * k)} tile={!paper} paper={paper} /> : /^row:[a-z.]+$/.test(c) ? <OI1Row items={c.slice(4).split('.')} size={Math.round((c.split('.').length > 4 ? 42 : 52) * (paper ? 1 : k))} tile={!paper} label /> : /^fingers:\d+$/.test(c) ? <OE3Fingers count={Number(c.split(':')[1])} size={Math.round(84 * k)} tile={!paper} /> : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? <OE3Things count={Number(c.split('-')[1])} name={c.slice(7).split('-')[0]} cell={Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k)} tile={!paper} /> : /^dots:(\d+)$/.test(c) ? <DotGroup count={Number(c.split(':')[1])} size={Math.round(28 * k)} frame={dotFrame || 5} snap={dotFrame > 0} tile={!paper} paper={paper} /> : /^parts:\d+-\d+$/.test(c) ? <PartsGroup a={Number(c.slice(6).split('-')[0])} b={Number(c.slice(6).split('-')[1])} apart={partsDrawnApart} size={Math.round(28 * k)} tile={!paper} paper={paper} /> : /^shape:/.test(c) ? <ShapePic name={c.split(':')[1]} color={paper ? B.green : undefined} size={Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k)} /> : /^tens:(\d+)$/.test(c) ? <TensGroup count={Number(c.split(':')[1])} size={Math.round(14 * k)} paper={paper} /> : /^bar:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} size={Math.round(18 * k)} tile={!paper} /> : /^tower:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} vertical size={Math.round(14 * k)} tile={!paper} /> : /^solid:/.test(c) ? <SolidPic name={c.slice(6).split('#')[0]} color={paper ? B.green : undefined} size={Math.round(64 * k)} tile={!paper} /> : /^shares:/.test(c) ? <SharesPic shape={c.split(':')[1]} cut={c.split(':')[2]} shaded={Number(c.split(':')[3] || 0)} size={Math.round(72 * k)} /> : /^dice:/.test(c) ? <DicePic pips={Number(c.split(':')[1].split('#')[0])} size={Math.round(64 * k)} /> : /^pic:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><StudentPicture name={c.slice(4).split('#')[0]} size={Math.round(72 * k)} tile={!paper} /></span> : /^art:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><ColorThumb picture={c.slice(4).split('#')[0]} size={Math.round(84 * k)} thing /></span> : /^icon:drawing~/.test(c) || (printTiles && /^icon:/.test(c)) ? <IconPic name={c.slice(5)} size={Math.round(84 * k)} grow={printTiles ? PRINT_TILE_GROW[c.slice(5)] || null : null} tile={!paper} /> : /^icon:/.test(c) ? <IconPic name={c.slice(5)} size={Math.round(64 * k)} tile={!paper} grow={q.visual && q.visual.kind === 'copy' ? OI1_ICON_GROW[c.slice(5)] || null : null} /> : /^face:/.test(c) ? <FeelingFace feeling={c.slice(5).split('#')[0]} size={Math.round(84 * k)} /> : /^swatch:/.test(c) ? <Swatch colour={c.slice(7)} size={Math.round(64 * k)} tile={!paper} /> : /^item:/.test(c) ? <Item spec={c.slice(5)} size={Math.round(64 * k)} tile={!paper} /> : /^clock:/.test(c) ? <ClockPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(80 * k)} paper={paper} /> : /^digital:/.test(c) ? <DigitalPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(96 * k)} tile={!paper} /> : /^array:/.test(c) ? <ArrayPic rows={Number(c.slice(6).split('x')[0])} cols={Number(c.slice(6).split('x')[1])} size={Math.round(12 * k)} paper={paper} /> : /^print:/.test(c) ? <PrintWords text={c.slice(6)} size={Math.round(22 * k)} paper={paper} /> : sentenceWritings(q.choices) ? <FitText size={Math.round(26 * k)} min={14} style={{ fontWeight: 700 }}>{c}</FitText> : /^[A-Za-z]$/.test(c) && loneLetterAmongPictures(q.choices) ? <span data-tile-letter="" style={{ display: 'block', fontSize: Math.round(LETTER_TILE * k), fontWeight: 700, lineHeight: 1.1 }}>{c}</span> : c);
+    // Adding to's and Taking away's four story pictures of a place alone (sum:bird3), two by two (round one's OPA-SS1, pass OM, fix engineer
+    // FXA): each draws as wide as its tile's inside allows, up to 180, the picture's own width, with a thin side padding, its height
+    // following. At the old 245 and ten pixels a side a 320 by 568 phone drew the place 99 wide in a tile of 123, the gray birds about 11
+    // pixels each; now about 113, and 139 at 375 (127 before).
+    const sumFour = !!q && q.type === 'choice' && Array.isArray(q.choices) && q.choices.length === 4 && q.choices.every((c) => /^sum:[a-z]+\d$/.test(String(c)));
+    // Since pass OM (engineer E6) a sky tile (sky:) draws by OM6Sky: the sun, the moon, a cloud or the stars at 84, a day or night sky at
+    // 120 (200 in a More Info box).
+    const choiceFace = (c, k = 1, paper = false) => (/^look:/.test(c) ? <LookGroup token={c} k={k} tile={!paper} /> : /^sticks:[a-z0-9-]+$/.test(c) ? <OF1_Sticks show={c.slice(7)} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^where:[a-z.-]+$/.test(c) ? <WhereScene show={c.slice(6)} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^fill:[a-z]+-[a-z]+$/.test(c) ? <OJ1Fill show={[c.slice(5)]} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^hold:[a-z]+-[a-z]+$/.test(c) ? <OJ1Hold show={[c.slice(5)]} sizeBy={(q && Array.isArray(q.choices) ? q.choices : []).filter((x) => oj1HoldOf(x))} size={Math.round((holdPair && !paper ? 112 : 84) * k)} tile={!paper} paper={paper} /> : /^weigh:[a-z]+$/.test(c) ? <OK1Things show={[c.slice(6)]} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^day:[a-z0-9]+$/.test(c) ? <OM1Day show={[c.slice(4)]} size={paper && /^day:(?:morning|afternoon)\d/.test(c) ? 160 : Math.round((paper ? 80 : 110) * k)} tile={!paper} paper={paper} /> : /^real:[a-z]+$/.test(c) ? <OM4Thing show={[c.slice(5)]} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^shade:[a-z.]+$/.test(c) ? <OM5Shade show={c.slice(6)} size={paper && /^shade:cast\./.test(c) ? 240 : Math.round((/^shade:cast\./.test(c) ? 150 : /^shade:onwall\./.test(c) ? 96 : 84) * k)} tile={!paper} paper={paper} /> : /^sky:[a-z.-]+$/.test(c) ? <OM6Sky show={c.slice(4)} size={paper && /^sky:(?:day|night)/.test(c) ? 200 : Math.round((/^sky:(?:day|night)/.test(c) ? 120 : 84) * k)} tile={!paper} paper={paper} /> : /^graph:[a-z0-9.]+$/.test(c) ? <OM2Graph show={c.slice(6)} size={paper ? 190 : Math.round(190 * k)} tile={!paper} paper={paper} /> : /^sum:[a-z0-9.]+$/.test(c) ? <OM3Sum show={c.slice(4)} size={paper ? 330 : sumFour ? 286 : Math.round(245 * k)} tile={!paper} paper={paper} /> : /^scale:[a-z]+\.[a-z]+\.(?:left|level|right)$/.test(c) ? <OK1Scale scales={[c.slice(6)]} size={Math.round(90 * k)} tile={!paper} paper={paper} /> : /^row:[a-z.]+$/.test(c) ? <OI1Row items={c.slice(4).split('.')} size={Math.round((c.split('.').length > 4 ? 42 : 52) * (paper ? 1 : k))} tile={!paper} label /> : /^fingers:\d+$/.test(c) ? <OE3Fingers count={Number(c.split(':')[1])} size={Math.round(84 * k)} tile={!paper} /> : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? <OE3Things count={Number(c.split('-')[1])} name={c.slice(7).split('-')[0]} cell={Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k)} tile={!paper} /> : /^dots:(\d+)$/.test(c) ? <DotGroup count={Number(c.split(':')[1])} size={Math.round(28 * k)} frame={dotFrame || 5} snap={dotFrame > 0} tile={!paper} paper={paper} /> : /^parts:\d+-\d+$/.test(c) ? <PartsGroup a={Number(c.slice(6).split('-')[0])} b={Number(c.slice(6).split('-')[1])} apart={partsDrawnApart} size={Math.round(28 * k)} tile={!paper} paper={paper} /> : /^shape:/.test(c) ? <ShapePic name={c.split(':')[1]} color={paper ? B.green : undefined} size={Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k)} /> : /^tens:(\d+)$/.test(c) ? <TensGroup count={Number(c.split(':')[1])} size={Math.round(14 * k)} paper={paper} /> : /^bar:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} size={Math.round(18 * k)} tile={!paper} /> : /^tower:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} vertical size={Math.round(14 * k)} tile={!paper} /> : /^solid:/.test(c) ? <SolidPic name={c.slice(6).split('#')[0]} color={paper ? B.green : undefined} size={Math.round(64 * k)} tile={!paper} /> : /^shares:/.test(c) ? <SharesPic shape={c.split(':')[1]} cut={c.split(':')[2]} shaded={Number(c.split(':')[3] || 0)} size={Math.round(72 * k)} /> : /^dice:/.test(c) ? <DicePic pips={Number(c.split(':')[1].split('#')[0])} size={Math.round(64 * k)} /> : /^pic:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><StudentPicture name={c.slice(4).split('#')[0]} size={Math.round(72 * k)} tile={!paper} /></span> : /^art:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><ColorThumb picture={c.slice(4).split('#')[0]} size={Math.round(84 * k)} thing /></span> : /^icon:drawing~/.test(c) || (printTiles && /^icon:/.test(c)) ? <IconPic name={c.slice(5)} size={Math.round(84 * k)} grow={printTiles ? PRINT_TILE_GROW[c.slice(5)] || null : null} tile={!paper} /> : /^icon:/.test(c) ? <IconPic name={c.slice(5)} size={Math.round(64 * k)} tile={!paper} grow={q.visual && q.visual.kind === 'copy' ? OI1_ICON_GROW[c.slice(5)] || null : null} /> : /^face:/.test(c) ? <FeelingFace feeling={c.slice(5).split('#')[0]} size={Math.round(84 * k)} /> : /^swatch:/.test(c) ? <Swatch colour={c.slice(7)} size={Math.round(64 * k)} tile={!paper} /> : /^item:/.test(c) ? <Item spec={c.slice(5)} size={Math.round(64 * k)} tile={!paper} /> : /^clock:/.test(c) ? <ClockPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(80 * k)} paper={paper} /> : /^digital:/.test(c) ? <DigitalPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(96 * k)} tile={!paper} /> : /^array:/.test(c) ? <ArrayPic rows={Number(c.slice(6).split('x')[0])} cols={Number(c.slice(6).split('x')[1])} size={Math.round(12 * k)} paper={paper} /> : /^print:/.test(c) ? <PrintWords text={c.slice(6)} size={Math.round(22 * k)} paper={paper} /> : sentenceWritings(q.choices) ? <FitText size={Math.round(26 * k)} min={14} style={{ fontWeight: 700 }}>{c}</FitText> : /^[A-Za-z]$/.test(c) && loneLetterAmongPictures(q.choices) ? <span data-tile-letter="" style={{ display: 'block', fontSize: Math.round(LETTER_TILE * k), fontWeight: 700, lineHeight: 1.1 }}>{c}</span> : c);
     // More Info (pass MH): why each wrong choice does not fit, the one picked now first, in words that remember earlier rounds.
     const pickedNow = checked ? (readAloud ? [...wrongPicks, ...(wasCorrect ? [] : [String(given)])] : (wasCorrect ? [] : [String(given)])) : [];
     const insight = q.type === 'choice' ? choiceInsight(q, pickedNow, qHistory) : null;
@@ -16391,7 +16765,8 @@ function EduSphereScreens() {
     const shortPictures = shortPhone() && q.type === 'choice' && Array.isArray(q.choices) && (q.choices.every((c) => ONE_PICTURE_CHOICE.test(String(c))) || q.choices.every((c) => /^row:/.test(String(c)))) && (!!q.visual || q.choices.length >= 3);
     // Answers that are all shapes keep 2 pixels above and below there, not 6 (round one's screen read, pass NK: three big shapes on Rectangles'
     // same-shape question ended Check answer at 675 on a 375 by 667 phone in the dark theme, and four on Any size, any turn's at 669).
-    const itemAnswers = shortPictures && q.choices.every((c) => /^item:/.test(String(c)));
+    // Real things too since pass OM (engineer E4): Balls, blocks, cans and cones' shape over three real things ended Check answer at 705.
+    const itemAnswers = shortPictures && q.choices.every((c) => /^(?:item|real):/.test(String(c)));
     // The grown-up's card (Q91 (a), Mikey's answer in pass NG; grownUpCard in logic.mjs): with no voice, a question on the card's list (the
     // letters questions, and since pass NS Print tells us something's) whose whole words would print the sound or word to say shows, in the answers' place, a card with those words for the grown-up and a Ready
     // button, until Ready; what prints above the card and, after Ready, above the answers is cardQuestion's, what a device with a voice
@@ -16504,7 +16879,19 @@ function EduSphereScreens() {
             // Since pass NK four single letters, one of them in both its sizes, stand two by two on a phone and four in a row wider (Small
             // letters' tap: three and one had left the fourth tile alone on its row). Round two's code read: the rule had read any four single
             // letters, and so grew nine older banks by a row at 375 wide, where four had fitted one row; lettersInBothSizes (logic.mjs) reads it.
-            <PrintGroupIf on={q.choices.filter((c) => /^print:/.test(String(c))).length >= 2 || sentenceWritings(q.choices)}><div style={{ display: 'grid', gap: shortPhone() ? 8 : 10, alignItems: q.choices.every((c) => /^tower:\d+$/.test(c)) ? 'end' : undefined, gridTemplateColumns: q.corners || holdPair ? 'repeat(2, minmax(0, 1fr))' : q.choices.every((c) => /^tower:\d+$/.test(c)) ? `repeat(${q.choices.length}, 1fr)` : q.choices.length === 4 && lettersInBothSizes(q.choices) ? `repeat(${typeof window !== 'undefined' && window.innerWidth < 700 ? 2 : 4}, minmax(0, 1fr))` : q.choices.every((c) => /^(\d+|[A-Za-z]|[.?!])$/.test(c)) ? `repeat(auto-fit, minmax(${Math.max(70, Math.max(...q.choices.map((c) => c.length)) * 15 + 24)}px, 1fr))` : grownCard && grownCard.sounds ? 'repeat(auto-fit, minmax(70px, 1fr))' : '1fr', ...(q.corners ? { maxWidth: 360, margin: '0 auto' } : q.choices.every((c) => ONE_PICTURE_CHOICE.test(String(c)) || /^(?:dots:\d+$|parts:\d+-\d+$|things:)/.test(String(c)) || /^print:/.test(String(c))) || loneLetterAmongPictures(q.choices) ? { maxWidth: PICTURE_COLUMN, margin: '0 auto' } : null) }}>
+            // Since pass OM (engineer E5) two or three light and shadows tiles (a toy, a shadow on the wall, or a shadow on the floor or the
+            // grass) stand side by side, one row, so a question with a picture above them keeps Check answer above a 375 by 667 phone's fold
+            // (stacked, Whose shadow ended at 813 and the lamp's side at 665 in the dark theme).
+            // Since pass OM (engineer E6) two or three sky tiles (the sun, the moon, a cloud, the stars, or a day or night sky) stand side by
+            // side too, one row, for the same fold.
+            // Since pass OM (the fix engineer, the screen reads' A-S2, A-S5, A-S6 and B-S4), four more, each reached only by this pass's tokens:
+            // four story pictures of a place alone (sum:bird3, no mover; Adding to's and Taking away's make banks) two by two, where one to a
+            // row put Check answer under a 320 by 568 phone's fold; two or three of a day's things or skies (day:) side by side, each drawn
+            // at 110 as the picture above them is, where one to a row drew them at 73 to 88 in a tile three times as wide; two or three
+            // animals (icon:) under a picture graph side by side, where Reading a picture graph's three put Check answer under a 1280 by 800
+            // laptop's fold; and three real things (real:) side by side, where Balls, blocks, cans and cones' Which one has the same shape?
+            // did the same on the laptop. No older bank deals a sum:, day: or real: tile, or icon: tiles under a graph.
+            <PrintGroupIf on={q.choices.filter((c) => /^print:/.test(String(c))).length >= 2 || sentenceWritings(q.choices)}><div style={{ display: 'grid', gap: shortPhone() ? 8 : 10, alignItems: q.choices.every((c) => /^tower:\d+$/.test(c)) ? 'end' : undefined, gridTemplateColumns: q.corners || holdPair ? 'repeat(2, minmax(0, 1fr))' : q.choices.every((c) => /^tower:\d+$/.test(c)) ? `repeat(${q.choices.length}, 1fr)` : q.choices.length <= 3 && q.choices.every((c) => /^shade:(?:onwall|toy|cast)\./.test(String(c))) ? `repeat(${q.choices.length}, minmax(0, 1fr))` : q.choices.length <= 3 && q.choices.every((c) => /^sky:/.test(String(c))) ? `repeat(${q.choices.length}, minmax(0, 1fr))` : q.choices.length === 4 && q.choices.every((c) => /^sum:[a-z]+\d$/.test(String(c))) ? 'repeat(2, minmax(0, 1fr))' : q.choices.length <= 3 && q.choices.every((c) => /^day:/.test(String(c))) ? `repeat(${q.choices.length}, minmax(0, 1fr))` : q.choices.length <= 3 && q.visual && q.visual.kind === 'graph' && q.choices.every((c) => /^icon:/.test(String(c))) ? `repeat(${q.choices.length}, minmax(0, 1fr))` : q.choices.length === 3 && q.choices.every((c) => /^real:/.test(String(c))) ? 'repeat(3, minmax(0, 1fr))' : q.choices.length === 4 && lettersInBothSizes(q.choices) ? `repeat(${typeof window !== 'undefined' && window.innerWidth < 700 ? 2 : 4}, minmax(0, 1fr))` : q.choices.every((c) => /^(\d+|[A-Za-z]|[.?!])$/.test(c)) ? `repeat(auto-fit, minmax(${Math.max(70, Math.max(...q.choices.map((c) => c.length)) * 15 + 24)}px, 1fr))` : grownCard && grownCard.sounds ? 'repeat(auto-fit, minmax(70px, 1fr))' : '1fr', ...(q.corners ? { maxWidth: 360, margin: '0 auto' } : q.choices.every((c) => ONE_PICTURE_CHOICE.test(String(c)) || /^(?:dots:\d+$|parts:\d+-\d+$|things:)/.test(String(c)) || /^print:/.test(String(c))) || loneLetterAmongPictures(q.choices) ? { maxWidth: PICTURE_COLUMN, margin: '0 auto' } : null) }}>
               {q.choices.map((c) => {
                 const picked = given === c;
                 let bg = C.surface; let border = C.line;
@@ -16544,7 +16931,7 @@ function EduSphereScreens() {
                   // A word answer says itself for a child who cannot read; a picture answer never does, because naming it would
                   // hand over the answer, nor, since pass MC, a single letter (choiceSpeaks reads only the choice, never which one is right).
                   <button key={c} type="button" data-choice={c} data-heard-choice={heard ? '' : undefined} data-choice-last={c === q.choices[q.choices.length - 1] ? '' : undefined} data-cue-room={wordsRoom ? '' : undefined} aria-label={heard ? c : cardNumber ? `Button ${cardNumber}` : pictureName} onClick={() => { if (!checked) { if (readAloud) { playTap(); if (choiceSpeaks(q, c)) speak(c, q.voices ? { voices: q.voices } : {}); } setGiven(c); } }}
-                    style={{ opacity: ruledOut && !checked ? (C.mode === 'dark' ? 0.72 : 0.5) : 1, fontFamily: FONT, fontSize: choiceFont(q.choices), textAlign: 'center', textWrap: 'balance', padding: `${shortPictures ? (itemAnswers ? 2 : 6) : 12}px ${wordsRoom ? 'calc(10px + var(--cue-room, 0px))' : '10px'} ${standIn ? 34 : shortPictures ? (itemAnswers ? 2 : 6) : 12}px 10px`, ...(standIn ? { position: 'relative' } : null), minWidth: 0, overflowWrap: /^-?[\d.,\/ ]+$/.test(c) ? 'normal' : 'anywhere', whiteSpace: /^-?[\d.,\/ ]+$/.test(c) ? 'nowrap' : 'normal', borderRadius: 10, background: bg, border: `2px solid ${border}`, color: C.ink, cursor: checked ? 'default' : 'pointer', minHeight: 48, ...(holdPair ? { aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center' } : null) }}>
+                    style={{ opacity: ruledOut && !checked ? (C.mode === 'dark' ? 0.72 : 0.5) : 1, fontFamily: FONT, fontSize: choiceFont(q.choices), textAlign: 'center', textWrap: 'balance', padding: `${shortPictures ? (itemAnswers ? 2 : 6) : 12}px ${wordsRoom ? 'calc(10px + var(--cue-room, 0px))' : sumFour ? '3px' : '10px'} ${standIn ? 34 : shortPictures ? (itemAnswers ? 2 : 6) : 12}px ${sumFour ? 3 : 10}px`, ...(standIn ? { position: 'relative' } : null), minWidth: 0, overflowWrap: /^-?[\d.,\/ ]+$/.test(c) ? 'normal' : 'anywhere', whiteSpace: /^-?[\d.,\/ ]+$/.test(c) ? 'nowrap' : 'normal', borderRadius: 10, background: bg, border: `2px solid ${border}`, color: C.ink, cursor: checked ? 'default' : 'pointer', minHeight: 48, ...(holdPair ? { aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center' } : null) }}>
                     {heard ? <HeardChoice text={heard} /> : cardNumber ? <span data-card-number={cardNumber} style={{ fontSize: 28, fontWeight: 700 }}>{cardNumber}</span> : face}
                     {standIn && <ReplaceNote pal={C} style={{ right: 8, bottom: 5 }} />}
                   </button>

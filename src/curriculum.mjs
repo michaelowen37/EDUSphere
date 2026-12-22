@@ -455,13 +455,20 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK3.V.A.9', text: 'Child uses objects or pictorial models to represent real world addition problems up to 5 with support.', moduleIds: ['one-more-one-fewer'] },
       { framework: 'TEKS', code: 'PK3.V.A.10', text: 'Child uses objects or pictorial models to represent real world subtraction problems up to 5 with support.', moduleIds: ['one-more-one-fewer'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.6', text: 'Understands addition as adding to and understands subtraction as taking away from.', moduleIds: ['one-more-one-fewer'] },
-      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['red-and-blue', 'yellow-and-green'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['red-and-blue', 'yellow-and-green', 'shadow-play', 'look-up-at-the-sky'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['red-and-blue', 'yellow-and-green', 'find-the-match', 'match-the-animals'] },
+      // Pass OM (engineer E2): Our class graph reads a picture graph's data with the voice as the adult assistance and draws a conclusion,
+      // which row has more, in part (its 36 to 48 month progression; the child's own simple descriptions of results in talk are the child's own).
+      { framework: 'CCSS', code: 'ELOF.P-SCI.6', text: 'Analyzes results, draws conclusions, and communicates results.', moduleIds: ['our-class-graph'] },
       { framework: 'TEKS', code: 'PK3.IX.B.1', text: 'Child participates in activities that develop small muscle strength and coordination with adult support.', moduleIds: ['first-marks', 'three-dots'] },
       { framework: 'TEKS', code: 'PK3.IX.B.2', text: 'Child participates in activities that require eye-hand Coordination with adult support.', moduleIds: ['first-marks', 'three-dots'] },
       { framework: 'TEKS', code: 'PK3.IV.C.4', text: 'Child demonstrates emerging directionality (e.g., top to bottom, left to right), though placement may be inconsistent.', moduleIds: ['first-marks'] },
       { framework: 'CCSS', code: 'ELOF.P-PMP.3', text: 'Demonstrates increasing control, strength, and coordination of small muscles.', moduleIds: ['first-marks', 'three-dots'] },
       { framework: 'TEKS', code: 'PK3.V.B.1', text: 'Child recognizes two-dimensional shapes including circles, squares, rectangles, and triangles regardless of size and orientation.', moduleIds: ['triangles-too', 'rectangles-too'] },
+      // Pass OM (engineer E4): Balls, blocks, cans and cones, the sphere, the cube, the cylinder and the cone explored with real things a young
+      // child handles, a ball, a block, a drum and a party hat among them, and what hands find, rolling, stacking, flat sides, corners and a
+      // point, in part (the child's own hands-on experiences with real objects are the child's own), and joins the P-MATH 9 row below.
+      { framework: 'TEKS', code: 'PK3.V.B.2', text: 'Child explores three-dimensional shapes including spheres, cubes, cylinders, and cones through hands-on experiences with real objects.', moduleIds: ['balls-blocks-cans-cones'] },
       // Pass OF (engineer E1): Make a shape, the four shapes made from their sides with craft sticks, yarn and play dough, in part (the child's
       // own making with real materials, with a grown-up, is the child's own), and joins the P-MATH 9 row below.
       { framework: 'TEKS', code: 'PK3.V.B.3', text: 'Child creates shapes including circles, squares, rectangles, and triangles using materials and/or manipulatives with support.', moduleIds: ['make-a-shape'] },
@@ -484,6 +491,16 @@ const PREK_TAUGHT = [
       // side goes down, in part (the child's own hands-on lifting, with a grown-up beside who helps lift anything heavy, and the child's own
       // use of the words in talk are the child's own), and joins the P-MATH 8 row above.
       { framework: 'TEKS', code: 'PK3.V.C.3', text: 'Child explores the weights of objects through hands-on experiences using language including heavy or light with support.', moduleIds: ['heavy-and-light'] },
+      // Pass OM (engineer E1): Now, next and later, now as what we are doing right now, next as what comes right after and later as some time
+      // from now, with Gustavo's day in order (waking up, breakfast, playing with blocks, lunch, the park and bedtime), a thing that came
+      // earlier done already, in part (the child's own use of the words about the child's own day is the child's own). No Head Start row:
+      // the preschool goals name no time within a day.
+      { framework: 'TEKS', code: 'PK3.V.C.4', text: 'Child recognizes the passage of time within a day using language including now, next, or later with support.', moduleIds: ['now-next-later'] },
+      // Pass OM (engineer E2): Our class graph, a class collecting data, every friend asked which animal they like best and a grown-up keeping
+      // track, and a picture graph made from the answers, one picture for each friend in its row, every picture one size and every row from
+      // one side, the longer row the more, counted to five, in part (the child's own taking part in a class's collecting and graph making is
+      // the child's own), and joins the P-SCI 6 row above.
+      { framework: 'TEKS', code: 'PK3.V.D.4', text: 'Child participates in group activities of collecting data and contributing to creating a simple graph or chart with adult support.', moduleIds: ['our-class-graph'] },
       // Pass MR (round one's standards check): I.C.1's list is joined by "or", any of its ways, so its kind words (Please and thank you)
       // and its nonverbal skills (Talking with a friend) teach it between them, each in part; I.A.1's personal boundaries, a friend's
       // personal space, are Talking with a friend's, while where one's own body is in space as it moves waited (EARMARKS E12) until pass
@@ -534,11 +551,15 @@ const PREK_TAUGHT = [
       { framework: 'CCSS', code: 'ELOF.P-SE.6', text: 'Expresses a broad range of emotions and recognizes these emotions in self and others.', moduleIds: ['four-feelings', 'help-a-friend'] },
       { framework: 'CCSS', code: 'ELOF.P-SE.7', text: 'Expresses care and concern toward others.', moduleIds: ['help-a-friend'] },
       { framework: 'CCSS', code: 'ELOF.P-SE.8', text: 'Manages emotions with increasing independence.', moduleIds: ['four-feelings'] },
-      { framework: 'CCSS', code: 'ELOF.P-MATH.9', text: 'Identifies, describes, compares, and composes shapes.', moduleIds: ['triangles-too', 'rectangles-too', 'make-a-shape'] },
+      { framework: 'CCSS', code: 'ELOF.P-MATH.9', text: 'Identifies, describes, compares, and composes shapes.', moduleIds: ['triangles-too', 'rectangles-too', 'make-a-shape', 'balls-blocks-cans-cones'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.10', text: 'Explores the positions of objects in space.', moduleIds: ['in-on-under'] },
       // Pass MR (Mikey: "I think we should go ahead and implement the new recommendations from the 2027 Pre-K Guidelines Review
       // Committee."): 2027 outcomes the lessons already teach, cited since the requote (docs/standards/tea-pk3-2027-recommended.txt).
       { framework: 'TEKS', code: 'PK3.VI.B.1', text: 'Child explores observable properties of objects and materials using senses.', moduleIds: ['red-and-blue', 'yellow-and-green', 'big-and-little'] },
+      // Pass OM (engineer E5): Shadow play, a shadow as the dark shape behind a thing that blocks a flashlight's light, its shape the thing's,
+      // moving when the thing moves and gone with no light, in part (the child's own exploring of light and shadows through play is the
+      // child's own, which the turn asks for with a grown-up), and joins the P-SCI 1 row above.
+      { framework: 'TEKS', code: 'PK3.VI.B.3', text: 'Child explores light and shadows through play.', moduleIds: ['shadow-play'] },
       // Pass OA (engineer B): Try again and One thing at a time, PK3 I.A.4, I.B.3.a and I.B.3.b, and Head Start's P-ATL 6, P-ATL 7 and
       // P-ATL 9 with their 36 to 48 month progressions (EARMARKS E12 and the 2027 map's row I), each held word for word to docs/standards.
       { framework: 'TEKS', code: 'PK3.I.A.4', text: 'Child shows initiative in trying new activities but may not persist when obstacles or challenges arise.', moduleIds: ['try-again'] },
@@ -606,7 +627,10 @@ const PREK_TAUGHT = [
       // Pass MR (Mikey: "I think we should go ahead and implement the new recommendations from the 2027 Pre-K Guidelines Review
       // Committee."): 2027 outcomes the lessons already teach, cited since the requote (docs/standards/tea-pk3-2027-recommended.txt).
       { framework: 'TEKS', code: 'PK3.III.B.5', text: 'Child identifies rhyming words with adult assistance.', moduleIds: ['rhymes-with-pictures'] },
-      { framework: 'TEKS', code: 'PK3.VI.D.2', text: 'Child explores common objects in the sky such as Sun, Moon, clouds, and stars.', moduleIds: ['listen-and-tap-pictures'] },
+      // Pass OM (engineer E6): Look up at the sky, the sun, the moon, the clouds and the stars, where each is seen (the sun in the day, the
+      // stars and most often the moon at night), in part (exploring the real sky is the child's own, which the turn asks for with a grown-up);
+      // Listen and tap pictures, which teaches the sun, the moon and the clouds but not the stars, is cited in part since this pass too.
+      { framework: 'TEKS', code: 'PK3.VI.D.2', text: 'Child explores common objects in the sky such as Sun, Moon, clouds, and stars.', moduleIds: ['listen-and-tap-pictures', 'look-up-at-the-sky'] },
       { framework: 'TEKS', code: 'PK3.VI.C.1', text: 'Child explores the characteristics of living organisms.', moduleIds: ['animal-sounds'] },
       { framework: 'TEKS', code: 'PK3.VII.B.3', text: 'Child identifies family, school, and community helpers.', moduleIds: ['people-and-events'] },
       { framework: 'TEKS', code: 'PK3.VII.A.3', text: 'Child shows awareness of daily events and routines such as daily visual schedule and morning and bedtime routines.', moduleIds: ['things-that-happen'] },
@@ -730,6 +754,15 @@ const PREK_TAUGHT = [
       // Pass OE (engineer E4): sets up to ten composed and decomposed in at least two ways, in Ways to make a number, in part since pass OE's
       // fix round (the child's own use of objects is the child's own, RULES-AUDIT section 5's row on an outcome's two halves).
       { framework: 'TEKS', code: 'PK4.V.A.7', text: 'Child uses objects to represent how sets up to 10 can be composed and decomposed in at least two different compositions.', moduleIds: ['ways-to-make'] },
+      // Pass OM (engineer E3): Adding to, real-world stories of ducks that swim in a pond or birds that sit on a branch and more that come,
+      // shown as pictorial models the child reads and picks among, the ones there at first in their place and the ones that come beside it
+      // past an arrow that points into the place, every story within five in all and counted all together, in part (the child's own use of
+      // objects or of a drawing to represent an addition problem is the child's own, EARMARKS E13), and joins the P-MATH 6 row below.
+      { framework: 'TEKS', code: 'PK4.V.A.9', text: 'Child uses objects or pictorial models to represent real-world addition problems up to 5.', moduleIds: ['adding-to-5'] },
+      // Pass OM (engineer E3): Taking away, the same pictures with the arrow pointing away from the place, stories that start from a set of
+      // two to five and leave at least one, the ones left counted, in part (the child's own use of objects or of a drawing to represent a
+      // subtraction problem is the child's own, EARMARKS E13), and joins the P-MATH 6 row below.
+      { framework: 'TEKS', code: 'PK4.V.A.10', text: 'Child uses objects or pictorial models to represent real-world subtraction problems from a set of 5.', moduleIds: ['taking-from-5'] },
       { framework: 'TEKS', code: 'PK4.V.B.1', text: 'Child names two-dimensional shapes including circles, squares, rectangles, triangles, ovals, and rhombi regardless of size and orientation.', moduleIds: ['match-the-shapes', 'draw-the-shapes', 'any-size-any-turn'] },
       // Pass OF (engineer E1): Build a shape, the six shapes made from their sides with craft sticks, straws and yarn, in part (the child's own
       // making with real materials, with a grown-up, is the child's own), and joins the P-MATH 9 row below.
@@ -748,15 +781,28 @@ const PREK_TAUGHT = [
       // child's own hands-on hefting and weighing, with a grown-up beside, and the child's own use of the words in talk are the child's own),
       // and joins the P-MATH 8 row below and, for the balance as a measurement tool, the P-SCI 3 row below.
       { framework: 'TEKS', code: 'PK4.V.C.3', text: 'Child recognizes and compares the weights of objects through hands-on experiences using language including heavy, light, more, or less.', moduleIds: ['which-is-heavier'] },
+      // Pass OM (engineer E1): Morning and afternoon, the morning from waking up until lunch and the afternoon after lunch and before supper,
+      // each told by the sun's place in a picture, before as earlier and after as later, and now, next and later, with Valeria's day in order
+      // (waking up, breakfast, playing with blocks, lunch, rest time, the park, supper and bedtime), in part (the child's own describing of
+      // the passing of time about the child's own day is the child's own). No Head Start row, as at pre-K 3.
+      { framework: 'TEKS', code: 'PK4.V.C.4', text: 'Child describes concepts associated with the passing of time within a day using language including now, next, later, before, after, morning, or afternoon.', moduleIds: ['morning-and-afternoon'] },
       { framework: 'TEKS', code: 'PK4.V.D.1', text: 'Child sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different.', moduleIds: ['colours', 'same-and-different', 'match-the-vehicles', 'match-the-things', 'match-the-water-animals', 'match-the-land-animals', 'match-the-shapes', 'match-the-solids'] },
       // Pass OI (engineer E1): Copy it again, AB, AAB and ABB patterns copied with colors, shapes and animals, and heard as claps, stomps and
       // animal sounds, in part (the child's own copying with real things, with hands and with voice, is the child's own), and joins the P-MATH 7 row below.
       { framework: 'TEKS', code: 'PK4.V.D.2', text: 'Child duplicates simple repeating AB AAB, and ABB patterns using objects, actions, or sounds.', moduleIds: ['copy-a-pattern'] },
       { framework: 'TEKS', code: 'PK4.V.D.3', text: 'Child extends and creates simple repeating AB, AAB, or ABB patterns using objects, actions, or sounds with support.', moduleIds: ['patterns'] },
+      // Pass OM (engineer E2): Reading a picture graph, a class collecting data and a picture graph made from it, and describing the results,
+      // the most, the fewest, the same, how many more, and a sentence that tells what the graph shows, in part (the child's own taking part in a
+      // class's collecting, graph making and describing is the child's own), and joins the P-SCI 6 row below.
+      { framework: 'TEKS', code: 'PK4.V.D.4', text: 'Child participates in group activities of collecting data, contributing to creating a simple graph or chart, and describing the results with adult support.', moduleIds: ['reading-a-picture-graph'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.1', text: 'Knows number names and the count sequence.', moduleIds: ['count-to-3', 'connect-the-dots', 'count-to-thirty'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.3', text: 'Understands the relationship between numbers and quantities.', moduleIds: ['count-to-3', 'more-and-fewer-5', 'show-ten'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.4', text: 'Compares numbers.', moduleIds: ['more-and-fewer-5', 'which-came-first', 'which-came-second'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.5', text: 'Associates a quantity with written numerals up to 5 and begins to write numbers.', moduleIds: ['count-to-3'] },
+      // Pass OM (engineer E3): Adding to solves addition problems by joining and Taking away subtraction problems by separating, in pictures,
+      // each in part (its 48 to 60 month progression; the child's own use of manipulatives and fingers to represent the objects is the
+      // child's own, EARMARKS E13).
+      { framework: 'CCSS', code: 'ELOF.P-MATH.6', text: 'Understands addition as adding to and understands subtraction as taking away from.', moduleIds: ['adding-to-5', 'taking-from-5'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.7', text: 'Understands simple patterns.', moduleIds: ['copy-a-pattern', 'patterns'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.8', text: 'Measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.', moduleIds: ['same-and-different', 'match-the-water-animals', 'bigger-and-smaller', 'big-bigger-biggest', 'holds-more', 'which-is-heavier'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.9', text: 'Identifies, describes, compares, and composes shapes.', moduleIds: ['match-the-shapes', 'match-the-solids', 'draw-the-shapes', 'any-size-any-turn', 'build-a-shape'] },
@@ -766,8 +812,21 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK4.II.D.1', text: 'Child understands (receptive) and uses (expressive) a growing variety of words to label, describe and make connections among objects, people, places, actions, and events.', moduleIds: ['colours', 'big-bigger-biggest', 'which-came-first', 'which-came-second', 'words-go-together', 'helpers-all-around', 'opposites-and-same', 'things-we-do'] },
       { framework: 'TEKS', code: 'PK4.VI.B.1', text: 'Child identifies and compares observable properties of objects such as color, shape, texture, and size.', moduleIds: ['colours', 'same-and-different', 'match-the-things', 'match-the-solids', 'bigger-and-smaller', 'big-bigger-biggest'] },
       { framework: 'TEKS', code: 'PK4.VI.C.1', text: 'Child describes the characteristics of living organisms.', moduleIds: ['match-the-water-animals', 'match-the-land-animals'] },
-      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['colours'] },
+      // Pass OM (engineer E5): Where shadows fall, how the position of a light source or object affects shadows (a shadow on the side away
+      // from a lamp, moving to the other side when the lamp moves, bigger on the wall close to a flashlight and smaller far from it, long
+      // under a low sun and short under a high one), in part (describing is the child's own talk; the child taps what is described), and
+      // joins the P-SCI 1 row below.
+      { framework: 'TEKS', code: 'PK4.VI.B.3', text: 'Child describes how the position of a light source or object affects shadows.', moduleIds: ['where-shadows-fall'] },
+      // Pass OM (engineer E6): Sun, moon, clouds and stars, the sun a star giving daylight and warmth, the other stars far away, clouds of tiny
+      // drops of water that can bring rain, the moon a ball of rock lit by the sun in its changing shapes, each identified by a tap, in part
+      // since Mikey's word of December 19 (the child's own identifying and describing of the real sky wait, EARMARKS E13), and joins the
+      // P-SCI 1 row below.
+      { framework: 'TEKS', code: 'PK4.VI.D.2', text: 'Child identifies common objects in the sky such as Sun, Moon, clouds, and stars.', moduleIds: ['sun-moon-clouds-stars'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['colours', 'where-shadows-fall', 'sun-moon-clouds-stars'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['match-the-vehicles', 'match-the-things', 'match-the-land-animals', 'which-is-heavier'] },
+      // Pass OM (engineer E2): Reading a picture graph reads a graph's data, draws conclusions and communicates a result in a sentence, in part
+      // (its 48 to 60 month progression; comparing results to a prediction, new questions or designs, and the child's own communicating wait).
+      { framework: 'CCSS', code: 'ELOF.P-SCI.6', text: 'Analyzes results, draws conclusions, and communicates results.', moduleIds: ['reading-a-picture-graph'] },
       // Since pass OB (engineer R) Remember the rules teaches PK4 I.B.1.a too, in part, beyond Taking turns' two routines (its sources say how).
       { framework: 'TEKS', code: 'PK4.I.B.1.a', text: 'Child follows classroom expectations (rules, routines and procedures) with occasional reminders.', moduleIds: ['taking-turns', 'remember-the-rules'] },
       { framework: 'TEKS', code: 'PK4.I.B.2.c', text: 'Child uses calming strategies to regulate emotions with decreasing adult assistance', moduleIds: ['taking-turns', 'feelings-show'] },

@@ -92,7 +92,11 @@ const seedsOf = (g) => (/^p[34]-(?:turn|rect)-/.test(g) ? [...new Set([...Array.
 // Since pass OI's fix round (fix engineer FA) the lines floor is 2,031 and the lit floor 10,788, the counts its run read on the fixed tree
 // (December 15, 2026: 2,031 lines and 10,788 sentences lit in each theme): Copy the pattern's heard lines in two lines each and a line of
 // the animals that make the sounds, and Copy it again's stacked pair in two lines, its two-word say-it line and its sounds line, six lines.
-const FLOORS = { lines: 2031, banks: 772, cue: { light: 60, dark: 62 }, paintings: 137, whole: 234, lit: 10788 };
+// Since pass OM (its full records read, the records engineer, from fix engineer FX2's whole run alone on commit 9f6992c, December 21, 2026,
+// 3,578 seconds) every floor is the count that run read, where passes OJ and OK had left pass OI's: 2,290 lines of 186 lessons, 847 banks
+// with 5,100 questions in each theme, the cue on 135 lines in the light theme and 143 in the dark, 177 lines with a painting, 234 spans
+// kept whole and 12,652 sentences lit (the four lessons of passes OJ and OK and pass OM's eleven).
+const FLOORS = { lines: 2290, banks: 847, cue: { light: 135, dark: 143 }, paintings: 177, whole: 234, lit: 12652 };
 // EARMARKS A82 decided (pass NC, round one's screen check): at 320 by 568 no pre-K lesson line ends on one lone word (25 of the 69 lines
 // past six lines did, where a browser balances nothing), a line past six lines wrapping pretty (LessonWords in ui.jsx). A line that
 // must end alone is named here by lesson and line with the reason; a wait for a line that no longer ends alone fails.
@@ -449,7 +453,10 @@ const PARTS = ONLY.length ? ONLY : ['wonder', 'titles', 'voices'];
 // the cue on 292 of them in each theme and room kept on 1 (round two's read of the stories, Wonder questions, pictures and screens found
 // one card keeping room again with the floor still 0, so its plant ran and was caught; the floor now holds it); 146 pre-K practice
 // titles, 5 swept; 3,960 reader voices on 990 screens a theme.
-const WONDER_FLOORS = { questions: 165, cards: 825, cue: { light: 292, dark: 292 }, room: 1, titles: 146, swept: 5, voices: 3960, voiceScreens: 990 };
+// Since pass OM (its full records read, from the same run of FX2's on 9f6992c) the counts that run read, where pass OB's had stood: 205 early
+// questions, 1,025 pre-reader cards a theme, the cue on 448 of them in each theme and room kept on 4; 186 pre-K practice titles, 10 swept;
+// 4,920 reader voices on 1,230 screens a theme.
+const WONDER_FLOORS = { questions: 205, cards: 1025, cue: { light: 448, dark: 448 }, room: 4, titles: 186, swept: 10, voices: 4920, voiceScreens: 1230 };
 // FOLD_WONDER_IDS=<question ids> reads only those questions in the wonder part, for undo-alone's quick proofs; the part's floors hold
 // only when every early question is read.
 const WONDER_IDS = (process.env.FOLD_WONDER_IDS || '').split(',').map((x) => x.trim()).filter(Boolean);

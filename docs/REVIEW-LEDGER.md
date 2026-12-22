@@ -1,8 +1,8 @@
 # Review ledger
 
-Generated 2026-12-16 by tools/review-ledger.mjs. What Mikey wants from the review is in docs/FABLE-REVIEW.md; this file is the work list, in order. To mark an item reviewed, add its key to "reviewed" in docs/review-status.json with the pass that did it (keys look like module:saving-investing-and-risk, course-story:econ-9, game:dots-kite, wonder:w-grown-the-rumor), then run the tool again.
+Generated 2026-12-21 by tools/review-ledger.mjs. What Mikey wants from the review is in docs/FABLE-REVIEW.md; this file is the work list, in order. To mark an item reviewed, add its key to "reviewed" in docs/review-status.json with the pass that did it (keys look like module:saving-investing-and-risk, course-story:econ-9, game:dots-kite, wonder:w-grown-the-rumor), then run the tool again.
 
-Reviewed to the full standard so far: 285 of 1658 items; first pass only (accuracy, punctuation, audio tags): 0 (790 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 464 Wonder questions). Colons today: 2150 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
+Reviewed to the full standard so far: 285 of 1680 items; first pass only (accuracy, punctuation, audio tags): 0 (801 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 475 Wonder questions). Colons today: 2159 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
 
 ## 1. Every module, in review order (pre-K first, then up through college)
 
@@ -44,6 +44,11 @@ Reviewed to the full standard so far: 285 of 1658 items; first pass only (accura
 |  | PK3 | Very first steps | Copy the pattern (`copy-the-pattern`) | 15 | The little table (S4412) | 0 | p3-copy-which, p3-copy-gap, p3-copy-yesno, p3-copy-not, p3-copy-hear |
 |  | PK3 | Very first steps | Full and empty (`full-and-empty`) | 0 | Tap, tap, lift! (S4422) | 0 | p3-full-which, p3-full-empty, p3-full-yesno, p3-full-more, p3-full-after |
 |  | PK3 | Very first steps | Heavy and light (`heavy-and-light`) | 0 | Stay, painting, stay! (S4432) | 0 | p3-heavy-which, p3-heavy-lift, p3-heavy-yesno, p3-heavy-scale, p3-heavy-too |
+|  | PK3 | Very first steps | Now, next and later (`now-next-later`) | 0 | Spoon, hat, cup (S4442) | 0 | p3-day-next, p3-day-later, p3-day-when, p3-day-yesno, p3-day-told |
+|  | PK3 | Very first steps | Our class graph (`our-class-graph`) | 3 | A dog or a fish? (S4452) | 0 | p3-graph-put, p3-graph-make, p3-graph-more, p3-graph-count, p3-graph-yesno |
+|  | PK3 | Very first steps | Balls, blocks, cans and cones (`balls-blocks-cans-cones`) | 0 | The biggest goes first! (S4472) | 0 | p3-solid-same, p3-solid-do, p3-solid-part, p3-solid-yesno, p3-solid-feel |
+|  | PK3 | Very first steps | Shadow play (`shadow-play`) | 0 | No peeking, Dad! (S4477) | 0 | p3-shade-which, p3-shade-whose, p3-shade-light, p3-shade-yesno, p3-shade-told |
+|  | PK3 | Very first steps | Look up at the sky (`look-up-at-the-sky`) | 0 | Where did the stars go? (S4487) | 0 | p3-sky-which, p3-sky-night, p3-sky-when, p3-sky-yesno, p3-sky-told |
 |  | PK3 | Very first steps | Count to ten (`count-to-ten`) | 0 | The basket car (S4347) | 0 | p3-ten-after, p3-ten-missing, p3-ten-right, p3-ten-who, p3-ten-yesno |
 |  | PK3 | Very first steps | Quick look (`quick-look`) | 1 | Before they melt (S4357) | 0 | p3-quick-dots, p3-quick-mixed, p3-quick-things, p3-quick-shapes, p3-quick-yesno |
 |  | PK3 | Very first steps | Show how many (`show-how-many`) | 1 | What his hand said (S4367) | 0 | p3-show-hand, p3-show-things, p3-show-same, p3-show-not, p3-show-yesno |
@@ -126,6 +131,12 @@ Reviewed to the full standard so far: 285 of 1658 items; first pass only (accura
 |  | PK4 | First steps | First, last, in front and behind (`first-and-last`) | 0 | The toy parade (S4407) | 0 | p4-line-who, p4-line-word, p4-line-where, p4-line-tap, p4-line-yesno |
 |  | PK4 | First steps | Which holds more? (`holds-more`) | 0 | A lake for Dad (S4427) | 0 | p4-hold-spill, p4-hold-room, p4-hold-yesno, p4-hold-what, p4-hold-full |
 |  | PK4 | First steps | Which is heavier? (`which-is-heavier`) | 0 | Who can lift an elephant? (S4437) | 0 | p4-weigh-which, p4-weigh-more, p4-weigh-yesno, p4-weigh-down, p4-weigh-what |
+|  | PK4 | First steps | Morning and afternoon (`morning-and-afternoon`) | 1 | The sunny spot (S4447) | 0 | p4-day-part, p4-day-sky, p4-day-before, p4-day-yesno, p4-day-next |
+|  | PK4 | First steps | Reading a picture graph (`reading-a-picture-graph`) | 4 | Fiona's card (S4457) | 0 | p4-graph-most, p4-graph-count, p4-graph-yesno, p4-graph-join, p4-graph-tells |
+|  | PK4 | First steps | Adding to (`adding-to-5`) | 0 | A dot for each ladybug (S4462) | 0 | p4-add-now, p4-add-which, p4-add-yesno, p4-add-story, p4-add-make |
+|  | PK4 | First steps | Taking away (`taking-from-5`) | 0 | The kittens next door (S4467) | 0 | p4-take-left, p4-take-which, p4-take-yesno, p4-take-story, p4-take-make |
+|  | PK4 | First steps | Where shadows fall (`where-shadows-fall`) | 0 | The giant dinosaur (S4482) | 0 | p4-shade-side, p4-shade-move, p4-shade-size, p4-shade-sun, p4-shade-yesno |
+|  | PK4 | First steps | Sun, moon, clouds and stars (`sun-moon-clouds-stars`) | 1 | Only a cloud (S4492) | 0 | p4-sky-which, p4-sky-fact, p4-sky-when, p4-sky-moon, p4-sky-yesno |
 |  | PK4 | First steps | Count to thirty (`count-to-thirty`) | 0 | The wobbly flamingo (S4352) | 0 | p4-thirty-next, p4-thirty-after, p4-thirty-missing, p4-thirty-right, p4-thirty-yesno |
 |  | PK4 | First steps | Quick look to six (`quick-look-six`) | 2 | Into the tunnel (S4362) | 0 | p4-quick-dots, p4-quick-mixed, p4-quick-parts, p4-quick-things, p4-quick-yesno |
 |  | PK4 | First steps | Show it to ten (`show-ten`) | 1 | A bucket of leaves (S4372) | 0 | p4-show-hand, p4-show-things, p4-show-same, p4-show-not, p4-show-yesno |
@@ -1658,6 +1669,17 @@ Reviewed to the full standard so far: 285 of 1658 items; first pass only (accura
 |  | `w-early-never-gets-full` | A little cup gets full fast. A big bucket holds more. Is there anything that never gets full? |
 |  | `w-early-is-heavy-good` | Heavy things are hard to lift. Is it good that some things are heavy? |
 |  | `w-early-does-everything-weigh` | A rock weighs a lot. A feather weighs a little. Does everything weigh something? |
+|  | `w-early-is-later-long` | Later means some time from now. Does later feel like a long time? |
+|  | `w-early-like-them-both` | You like the dog and the pig just the same. But your teacher asks you to pick the one you like best. Is it okay to pick just one? |
+|  | `w-early-best-part-of-the-day` | Morning comes before lunch. Afternoon comes after lunch. Which is the best part of the day? |
+|  | `w-early-is-the-most-the-best` | The most friends like the dog best. Does that make the dog the best animal? |
+|  | `w-early-is-one-more-a-lot` | Three ducks swim in a pond. One more duck comes. Is one more a little, or a lot? |
+|  | `w-early-is-fewer-ever-good` | Five birds sat on a branch. Two flew away. Now there are fewer. Is fewer ever a good thing? |
+|  | `w-early-top-of-a-ball` | A party hat has a point at the top. A ball is round all over. Does a ball have a top? |
+|  | `w-early-where-the-shadow-went` | Click! The flashlight goes off, and the shadow is gone. Did the shadow go somewhere? |
+|  | `w-early-same-cloud` | The wind moves a cloud, and the cloud changes shape. Is it still the same cloud? |
+|  | `w-early-which-shadow-is-real` | In the morning, your shadow is long. In the middle of the day, it is short. Which one is your real shadow? |
+|  | `w-early-whose-moonlight` | The moon shines with light from the sun. Is moonlight the moon's light or the sun's light? |
 |  | `w-growing-left-it-at-home` | You finished your homework and then left it at home. What would help next time? |
 |  | `w-growing-blamed-the-wrong-friend` | You blamed a friend for something, and then found out they did not do it. What now? |
 |  | `w-growing-one-small-lie` | You told a small lie to stay out of trouble, and now you have to keep remembering it. Was it worth it? |

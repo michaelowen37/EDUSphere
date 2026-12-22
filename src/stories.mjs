@@ -9366,6 +9366,387 @@ STORIES['which-is-heavier'] = {
 // the elephant comes up in one hand and the rock takes both hands, held tight, which is what a rock the size of a fist does to a
 // four-year-old's arms. Every picture row keeps the elephant as tall as the boy's knee, since the rock outweighs only a toy that small.
 // End of pass OK (writer W).
+// Pass OM (writer WA), now-next-later. The short stories of the six pre-K math lessons pass OM built: Now, next and later and Our
+// class graph at pre-K 3, and Morning and afternoon, Reading a picture graph, Adding to and Taking away at pre-K 4. In plain terms:
+// each story carries its lesson's idea at its turn, the child finds it and says it, and a grown-up says only what the lesson says.
+// Each child is a one-off of their story alone (Carmen, Cruz, Dalton, Fiona, Dinah and Ibrahim, names no early-years story or
+// lesson uses), and no core cast appears. No story says left or right, and no picture shows a count before its child has counted.
+// Spoon, hat, cup: Carmen cannot wait for Grandma, who comes later, so she sets three things in a row on the breakfast table, her
+// spoon for breakfast now, her sun hat for the park next and Grandma's blue cup for later, and says which is which herself; each
+// thing leaves the table as its part of the day is done, and the cup goes to Grandma. It is not Is it bedtime yet? (Listen and
+// point), where a boy asks one question all day and his sister answers: Carmen asks once and works the order out on the table.
+// Safety: the park is in the words only, with Dad; the window is shut and at the floor of a kitchen; the cup is empty.
+STORIES['now-next-later'] = {
+  about: 'a grandma who is coming later, a girl who cannot wait, and a spoon, a sun hat and a blue cup set in a row',
+  more: [{ serial: 'S4443', after: 2, alt: 'The girl standing at the kitchen window, looking out with both hands on the sill, her dad at the breakfast table behind her' }, { serial: 'S4444', after: 3, alt: 'The girl setting a blue cup at the end of a row on the table, a spoon first, then a yellow sun hat, then the blue cup, her dad watching' }, { serial: 'S4445', after: 5, alt: 'The girl at the table after lunch, pointing at the blue cup, the only thing left of her row, her sun hat on its hook by the door behind her, her dad beside her' }, { serial: 'S4446', after: 6, alt: 'The girl hugging her grandma at the open front door, her dad holding the door and smiling' }],
+  title: 'Spoon, hat, cup', art: 'S4442', cast: [],
+  alt: 'A small girl at the breakfast table with her spoon in her hand, turning to ask her dad a question, her dad sitting beside her',
+  words: [
+    'Grandma was coming today, and Carmen could not wait. At breakfast she asked Dad, Is Grandma here now?',
+    'Not yet, said Dad. Now we eat breakfast. Next we go to the park, and Grandma comes later, after lunch.',
+    'Carmen ate one bite and ran to the window. No Grandma! Later felt very far away.',
+    'So Carmen made a row on the table to help her think. Her spoon went first, for breakfast. Beside it went her sun hat, for the park, and last came Grandma\'s blue cup.',
+    'Carmen touched each one and told Dad, Breakfast is now, the park is next, and Grandma is later. So Grandma is not next! Then she ate her breakfast.',
+    'After breakfast, the spoon went into the sink. After the park with Dad, the sun hat went on its hook. Then came lunch, and only the blue cup was left.',
+    'Ding-dong! Carmen ran to the door with Dad, and there stood Grandma. You are here now, said Carmen, and she hugged her tight. Then she brought Grandma her blue cup.',
+    'Now is what we do right now, next comes right after, and later is some time from now.',
+  ],
+  audio: [
+    '[warmly] Grandma was coming today, and Carmen could not wait. [calmly] At breakfast she asked Dad, [in a small, bright voice, eager] Is Grandma here now?',
+    '[in a deep, kind voice, gently] Not yet, said Dad. Now we eat breakfast. Next we go to the park, and Grandma comes later, after lunch.',
+    '[playful] Carmen ate one bite and ran to the window. [disappointed] No Grandma! [slowly] Later felt very far away.',
+    '[pause] [thoughtful] So Carmen made a row on the table to help her think. [calmly] Her spoon went first, for breakfast. Beside it went her sun hat, for the park, and last came Grandma\'s blue cup.',
+    '[calmly] Carmen touched each one and told Dad, [in a small, bright voice, thoughtful] Breakfast is now, the park is next, and Grandma is later. [in a small, bright voice, proudly] So Grandma is not next! [calmly] Then she ate her breakfast.',
+    '[cheerful] After breakfast, the spoon went into the sink. After the park with Dad, the sun hat went on its hook. [slowly] Then came lunch, and only the blue cup was left.',
+    '[surprised] Ding-dong! [cheerful] Carmen ran to the door with Dad, and there stood Grandma. [in a small, bright voice, delighted] You are here now, said Carmen, [warmly] and she hugged her tight. Then she brought Grandma her blue cup.',
+    '[slowly, warmly] Now is what we do right now, next comes right after, and later is some time from now.',
+  ],
+};
+// Pass OM (writer WA), morning-and-afternoon. The sunny spot (Where did the sunny spot go? until round one's fixes, a title in
+// the frame of pre-K 3's Where did the stars go?; and he comes back after lunch and a rest, when the sun has had time to cross
+// to the other side of the house). Dalton sets his plant in a sunny spot by the kitchen
+// window in the morning, before lunch; after lunch the spot is gone, and he finds a new one by the front window, on the other side
+// of the house, and says himself that it is afternoon now and the sun is on this side. Grandma says only what the lesson says: in
+// the afternoon the sun is on the other side of the sky, going down, and we never look right at it. No picture shows the sun, only
+// a patch of sunlight on a floor, and nobody in a picture looks up at the sky. The pot is small and light, and has no water in it.
+STORIES['morning-and-afternoon'] = {
+  about: 'a little plant in a blue pot, a sunny spot on the kitchen floor that is gone after lunch, and a boy who finds where the sun went',
+  more: [{ serial: 'S4448', after: 1, alt: 'The boy kneeling on the kitchen floor, setting the blue pot down in a bright patch of sunlight under the kitchen window' }, { serial: 'S4449', after: 2, alt: 'The boy standing over the blue pot by the kitchen window, the floor all in shade now, his hands out and his mouth open in surprise' }, { serial: 'S4450', after: 3, alt: 'The boy in the front room with the blue pot in both hands, looking down at a bright patch of sunlight on the floor by the front window' }, { serial: 'S4451', after: 5, alt: 'The boy and his grandma sitting on the floor of the front room beside the blue pot, which stands in the patch of sunlight, the boy pointing at the bright floor' }],
+  title: 'The sunny spot', art: 'S4447', cast: [],
+  alt: 'A small boy holding a little green plant in a blue pot in both hands, looking around the kitchen, his grandma beside him',
+  words: [
+    'Dalton had a little plant in a blue pot. A plant needs sunlight, Grandma had told him, so Dalton looked for some.',
+    'In the morning, before lunch, he found a sunny spot on the floor by the kitchen window. He set the pot right in it.',
+    'After lunch and a rest, Dalton came back to look. The sunny spot was gone! His little plant sat alone in the shade.',
+    'Dalton said, Where did the sun go? He picked up the pot and walked through the house, looking. By the front window, on the other side of the house, a new sunny spot lay on the floor.',
+    'The sun was on the kitchen side in the morning, before lunch, he told Grandma. Now it is afternoon, and the sun is on this side!',
+    'Yes, said Grandma. In the afternoon, the sun is on the other side of the sky, going down. We never look right at it, but a sunny spot shows us which side it is on.',
+    'So the plant got two homes. It had a kitchen home for the morning, and after lunch Dalton carried it to its afternoon home.',
+    'Morning comes before lunch, and afternoon comes after lunch.',
+  ],
+  audio: [
+    '[warmly] Dalton had a little plant in a blue pot. [calmly] A plant needs sunlight, Grandma had told him, so Dalton looked for some.',
+    '[cheerful] In the morning, before lunch, he found a sunny spot on the floor by the kitchen window. [calmly] He set the pot right in it.',
+    '[calmly] After lunch and a rest, Dalton came back to look. [surprised] The sunny spot was gone! [slowly] His little plant sat alone in the shade.',
+    '[pause] Dalton said, [in a light, quick voice, puzzled] Where did the sun go? [calmly] He picked up the pot and walked through the house, looking. [delighted] By the front window, on the other side of the house, a new sunny spot lay on the floor.',
+    '[in a light, quick voice, thoughtful] The sun was on the kitchen side in the morning, before lunch, he told Grandma. [in a light, quick voice, excited] Now it is afternoon, and the sun is on this side!',
+    '[in a low, warm voice, gently] Yes, said Grandma. In the afternoon, the sun is on the other side of the sky, going down. We never look right at it, but a sunny spot shows us which side it is on.',
+    '[cheerful] So the plant got two homes. [warmly] It had a kitchen home for the morning, and after lunch Dalton carried it to its afternoon home.',
+    '[slowly, warmly] Morning comes before lunch, and afternoon comes after lunch.',
+  ],
+};
+// Pass OM (writer WA), our-class-graph. A dog or a fish? Mom will paint a dog or a fish on the toy box, and Cruz asks the
+// family, Mom, Dad and Grandpa (since round one's fixes all three are asked in the words before he remembers three answers; he
+// had asked two); the answers mix up in his head, so he lays down one picture card for each person, each card the same size, the dog row
+// and the fish row starting at the same edge of the rug, and he reads the longer row himself. Mom says only what she likes best.
+// The cards are picture cards as big as a hand; the paint and the brush stay with Mom. Three cards and one card are the
+// only counts a picture shows, after Cruz has counted them.
+STORIES['our-class-graph'] = {
+  about: 'a plain toy box waiting for its picture, a family whose answers get mixed up, and a boy who lays down one card for each person',
+  more: [{ serial: 'S4453', after: 1, alt: 'The boy standing by his grandpa\'s big armchair, asking him a question, the grandpa leaning down to answer with a smile' }, { serial: 'S4454', after: 2, alt: 'The boy kneeling on a rug, laying down one picture card with a dog on it at the edge of the rug, a small stack of cards in his other hand, his mom beside him' }, { serial: 'S4455', after: 5, alt: 'Two rows of cards on the rug, a row of three dog cards and under it a row of one fish card, both rows starting at the same edge, the boy pointing at the dog row, his mom beside him' }, { serial: 'S4456', after: 6, alt: 'The toy box with a big brown dog painted on its lid and one little fish in the corner, the boy hugging the box, his mom holding her paintbrush and his grandpa pointing at the little fish' }],
+  title: 'A dog or a fish?', art: 'S4452', cast: [],
+  alt: 'A mom kneeling by a plain wooden toy box with a paintbrush in her hand, asking her small boy a question, the boy standing beside the box',
+  words: [
+    'Mom had a paintbrush and a plain toy box. Should I paint a dog or a fish on the lid? she asked. Cruz, will you ask everybody?',
+    'Cruz asked Mom and Dad, and then Grandpa. But when he ran back, the answers were all mixed up in his head. Was it dog, dog, fish, or fish, fish, dog?',
+    'So Cruz got his picture cards, all the same size. This time he laid down one card for each person.',
+    'I like the dog best, said Mom, so one dog card went on the rug. Dad liked the dog too, and his card went beside hers. Grandpa liked the fish, so his fish card started a new row, under the dog row.',
+    'Cruz liked the dog best himself, and in the dog row went his own card. Both rows started at the edge of the rug.',
+    'Cruz said, The dog row is longer! One, two, three in the dog row, and one fish card for Grandpa.',
+    'So Mom painted a big brown dog on the lid. In the corner she painted one little fish, for Grandpa.',
+    'One picture for each person, in its row, and the longer row has more.',
+  ],
+  audio: [
+    '[warmly] Mom had a paintbrush and a plain toy box. [in a soft, smiling voice, curious] Should I paint a dog or a fish on the lid? she asked. Cruz, will you ask everybody?',
+    '[cheerful] Cruz asked Mom and Dad, and then Grandpa. [slowly] But when he ran back, the answers were all mixed up in his head. [puzzled] Was it dog, dog, fish, or fish, fish, dog?',
+    '[pause] [thoughtful] So Cruz got his picture cards, all the same size. [calmly] This time he laid down one card for each person.',
+    '[in a soft, smiling voice, cheerful] I like the dog best, said Mom, [calmly] so one dog card went on the rug. Dad liked the dog too, and his card went beside hers. Grandpa liked the fish, so his fish card started a new row, under the dog row.',
+    '[warmly] Cruz liked the dog best himself, and in the dog row went his own card. [calmly] Both rows started at the edge of the rug.',
+    'Cruz said, [in a quick, bright voice, excited] The dog row is longer! [in a quick, bright voice, proudly] One, two, three in the dog row, and one fish card for Grandpa.',
+    '[cheerful] So Mom painted a big brown dog on the lid. [warmly] In the corner she painted one little fish, for Grandpa.',
+    '[slowly, warmly] One picture for each person, in its row, and the longer row has more.',
+  ],
+};
+// Pass OM (writer WA), reading-a-picture-graph. Fiona's card (One more bird until round one's fixes, a title that named the
+// turn; the words now say the bird is the animal she likes best, so her card goes in its own row and never in a row to win, and
+// the two rows just as long are the problem she says aloud): the class graph will choose the new puppet, and when Fiona comes in
+// late the dog row and the bird row are just as long, two and two, and the pig row is the shortest, with one. She counts the rows
+// herself, sees that her own card gives one row one more, adds it and reads the longest row. Her teacher says only how the graph
+// was made. The graph hangs low, at a child's own height, and a picture shows its rows only after Fiona has counted them. It is
+// not The long row (More and fewer), where a spread-out row looks longer: here every card is the same size and each row starts at
+// the same side, as the lesson says.
+STORIES['reading-a-picture-graph'] = {
+  about: 'a class choosing a puppet, two rows just as long, and a girl who comes late with one more picture in her hand',
+  more: [{ serial: 'S4458', after: 2, alt: 'The girl in front of the low graph on the wall, pointing at the dog row, the dog row and the bird row two cards long each and the pig row one card long, her own bird card in her other hand' }, { serial: 'S4459', after: 3, alt: 'The girl looking down at the bird card in her two hands, her eyes wide with a new idea' }, { serial: 'S4460', after: 5, alt: 'The graph with the bird row three cards long now, the longest row, the dog row two cards long and the pig row one, the girl pointing at the end of the bird row with a proud smile, her teacher clapping' }, { serial: 'S4461', after: 6, alt: 'The girl sitting on the story rug with a soft bird puppet with blue wings on her knee, her teacher holding a picture book beside her' }],
+  title: 'Fiona\'s card', art: 'S4457', cast: [],
+  alt: 'A small girl coming in at the classroom door, holding up a square card with a blue bird she has drawn on it, her teacher smiling at her',
+  words: [
+    'Fiona came to school late, holding the card she had made at home. On it was a bird, the animal she liked best.',
+    'The graph was up on the wall. Each friend put one card in a row, said her teacher, for the dog, the pig or the bird. Our new class puppet will be the animal the most friends like best.',
+    'Fiona counted the rows. The pig row has only one, so it is the shortest, she said. One, two in the dog row, and one, two in the bird row. They are just as long! Which puppet will it be?',
+    'Fiona looked at the card in her hand. If I put mine in the bird row, she said slowly, that row gets one more!',
+    'She put her bird card at the end of the bird row and counted again. One, two, three!',
+    'Fiona said, Now the bird row is the longest! Three is one more than two, so the most friends like the bird best.',
+    'So the new puppet was a bird, with soft blue wings. At story time it sat on Fiona\'s knee.',
+    'The longest row has the most, and the shortest row has the fewest.',
+  ],
+  audio: [
+    '[warmly] Fiona came to school late, holding the card she had made at home. [calmly] On it was a bird, the animal she liked best.',
+    '[calmly] The graph was up on the wall. [in a calm, friendly voice, gently] Each friend put one card in a row, said her teacher, for the dog, the pig or the bird. Our new class puppet will be the animal the most friends like best.',
+    '[calmly] Fiona counted the rows. [in a soft, clear voice, thoughtful] The pig row has only one, so it is the shortest, she said. One, two in the dog row, and one, two in the bird row. [in a soft, clear voice, surprised] They are just as long! Which puppet will it be?',
+    '[pause] [slowly] Fiona looked at the card in her hand. [in a soft, clear voice, thoughtful] If I put mine in the bird row, she said slowly, that row gets one more!',
+    '[calmly] She put her bird card at the end of the bird row and counted again. [in a soft, clear voice, excited] One, two, three!',
+    'Fiona said, [in a soft, clear voice, proudly] Now the bird row is the longest! Three is one more than two, so the most friends like the bird best.',
+    '[cheerful] So the new puppet was a bird, with soft blue wings. [warmly] At story time it sat on Fiona\'s knee.',
+    '[slowly, warmly] The longest row has the most, and the shortest row has the fewest.',
+  ],
+};
+// Pass OM (writer WA), adding-to-5. A dot for each ladybug: Dinah draws one red dot for each of two ladybugs on a leaf; one more
+// comes, and her paper is not right any more, so she draws one more dot and counts them all, two and one more make three; two more
+// land, and she counts five. She says the lesson's line herself, more came, so now there are more, and Mom only reads back what
+// Dinah counted. The lesson's own sums (two and one more make three; three and two more make five) are the story's. The big
+// red dots carry each count on the paper, where a painting keeps a count plain, and Mom is beside Dinah and the watering can.
+STORIES['adding-to-5'] = {
+  about: 'two ladybugs on a leaf, a girl who draws a red dot for each one, and more ladybugs that keep coming',
+  more: [{ serial: 'S4463', after: 1, alt: 'The girl kneeling on the grass with a sheet of paper, drawing with a red crayon, two big red dots on the paper' }, { serial: 'S4464', after: 2, alt: 'The girl frowning at her paper with its two red dots, two ladybugs on the big green leaf beside her and one more walking up its stem, her mom beside her' }, { serial: 'S4465', after: 4, alt: 'The girl laughing with her head up as two ladybugs fly past her, her red crayon in her hand' }, { serial: 'S4466', after: 6, alt: 'The girl holding up her paper with five big red dots in a row for her mom to see, her mom smiling at it' }],
+  title: 'A dot for each ladybug', art: 'S4462', cast: [],
+  alt: 'A small girl crouching by a big green leaf with two red ladybugs on it, pointing at them, her mom beside her with a watering can',
+  words: [
+    'Dinah and Mom were watering the garden when Dinah saw two ladybugs on a big green leaf.',
+    'She ran for paper and a red crayon, and she drew two red dots, one for each ladybug.',
+    'But when she looked up, another ladybug was walking onto the leaf. That is not right, said Dinah, frowning at her paper. One more ladybug came!',
+    'So she drew one more dot, and then she counted them all. One, two, three, said Dinah. Two and one more make three!',
+    'Whirr! Two more ladybugs landed on the leaf. Dinah laughed out loud and drew two more dots.',
+    'She touched each dot as she counted. One, two, three, four, five, said Dinah, and three and two more make five!',
+    'More came, so now there are more, she told Mom. Mom looked at the leaf, and then at the paper. Five ladybugs and five dots, said Mom. You counted them all.',
+    'When more come, count them all to find how many there are now.',
+  ],
+  audio: [
+    '[warmly] Dinah and Mom were watering the garden when Dinah saw two ladybugs on a big green leaf.',
+    '[cheerful] She ran for paper and a red crayon, and she drew two red dots, one for each ladybug.',
+    '[slowly] But when she looked up, another ladybug was walking onto the leaf. [in a high, merry voice, puzzled] That is not right, said Dinah, [calmly] frowning at her paper. [in a high, merry voice, surprised] One more ladybug came!',
+    '[pause] [calmly] So she drew one more dot, and then she counted them all. [in a high, merry voice, thoughtful] One, two, three, said Dinah. [in a high, merry voice, proudly] Two and one more make three!',
+    '[surprised] Whirr! [playful] Two more ladybugs landed on the leaf. Dinah laughed out loud and drew two more dots.',
+    '[calmly] She touched each dot as she counted. [in a high, merry voice, delighted] One, two, three, four, five, said Dinah, and three and two more make five!',
+    '[in a high, merry voice, proudly] More came, so now there are more, she told Mom. [calmly] Mom looked at the leaf, and then at the paper. [in a soft, smiling voice, warmly] Five ladybugs and five dots, said Mom. You counted them all.',
+    '[slowly, warmly] When more come, count them all to find how many there are now.',
+  ],
+};
+// Pass OM (writer WA), taking-from-5. The kittens next door (The little gray one until round one's fixes, a title that named
+// the one kitten left before he counts it): Ibrahim counts five kittens in the basket next door; two go to a new
+// home, and the next morning he says five without looking, then stops himself: some went away, so he must count the ones that are
+// still there (the lesson's own word, and he is at his own breakfast table when he says it). Five take away two leaves three, and later three take away two leaves one, both sums the lesson's own. Dad says
+// only that the last kitten is theirs. Each kitten is its own color (gray, orange, black, white and striped), so a painting keeps
+// each count plain; a grown-up is beside the basket in every picture, and the kittens stay in the basket or in a lap.
+STORIES['taking-from-5'] = {
+  about: 'five kittens in a basket next door, a boy who answers without looking, and the little gray one that is left',
+  more: [{ serial: 'S4468', after: 2, alt: 'The boy at the breakfast table with a slice of toast in his hand, answering his dad with a big easy smile, his eyes on his toast' }, { serial: 'S4469', after: 4, alt: 'The boy kneeling by the basket with three kittens in it now, one gray, one black and one striped, pointing at them and counting, his dad crouching beside him' }, { serial: 'S4470', after: 5, alt: 'The basket with one little gray kitten in it, looking up, the boy leaning over it with a soft smile, his dad and his neighbor behind him' }, { serial: 'S4471', after: 6, alt: 'The boy sitting on the porch floor with the little gray kitten curled in his lap, both his hands around it, his dad sitting beside him' }],
+  title: 'The kittens next door', art: 'S4467', cast: [],
+  alt: 'A small boy kneeling by a wide basket of five kittens in a soft heap, one gray, one orange, one black, one white and one striped, his neighbor sitting beside the basket',
+  words: [
+    'Next door, the neighbor had a basket of kittens, all in one soft heap. They were big enough for new homes now. Ibrahim counted the heads. One, two, three, four, five!',
+    'That day, a family came and took two kittens home.',
+    'The next morning, Dad asked, How many kittens are next door now? Five, said Ibrahim, and he did not even go and look.',
+    'Then he stopped. No, wait, said Ibrahim. Some went away, so there are fewer, and I have to count the ones that are still there!',
+    'He went to the basket with Dad and counted. One, two, three, said Ibrahim. Five take away two leaves three!',
+    'After lunch, two more kittens went to new homes, and Ibrahim looked again. Three take away two leaves one, he said, the little gray one.',
+    'Dad smiled. That one is coming home with us, he said. Ibrahim sat down, and he held the little gray kitten very gently in his lap.',
+    'When some go away, count only the ones that are left.',
+  ],
+  audio: [
+    '[warmly] Next door, the neighbor had a basket of kittens, all in one soft heap. They were big enough for new homes now. [calmly] Ibrahim counted the heads. [in a clear, sunny voice, excited] One, two, three, four, five!',
+    '[calmly] That day, a family came and took two kittens home.',
+    '[calmly] The next morning, Dad asked, [in a deep, easy voice, curious] How many kittens are next door now? [in a clear, sunny voice, cheerful] Five, said Ibrahim, [playful] and he did not even go and look.',
+    '[pause] [slowly] Then he stopped. [in a clear, sunny voice, surprised] No, wait, said Ibrahim. [in a clear, sunny voice, thoughtful] Some went away, so there are fewer, and I have to count the ones that are still there!',
+    '[calmly] He went to the basket with Dad and counted. [in a clear, sunny voice, thoughtful] One, two, three, said Ibrahim. [in a clear, sunny voice, proudly] Five take away two leaves three!',
+    '[calmly] After lunch, two more kittens went to new homes, and Ibrahim looked again. [in a clear, sunny voice, gently] Three take away two leaves one, he said, the little gray one.',
+    '[warmly] Dad smiled. [in a deep, easy voice, warmly] That one is coming home with us, he said. [slowly] Ibrahim sat down, and he held the little gray kitten very gently in his lap.',
+    '[slowly, warmly] When some go away, count only the ones that are left.',
+  ],
+};
+// Pass OM (writer WB): the short stories of the five pre-K lessons on shapes we hold, shadows and the sky (Balls, blocks, cans and
+// cones, Shadow play and Look up at the sky at pre-K 3; Where shadows fall and Sun, moon, clouds and stars at pre-K 4). In plain
+// terms: each is a small story a child hears as the reward of a passed round, and each carries its lesson's idea, so a child who
+// heard it would answer the lesson's questions right. Each child is a one-off of their story alone (Trudy, Lottie, Parker, Trevor
+// and Natasha, names no early-years story or lesson uses), no core cast appears, and the narrator never solves the child's problem.
+// No story says left or right, no row asks a painting for a number a question depends on, and each story's comment says what it
+// teaches, what was worked out before it stood and how it is safe.
+// The biggest goes first! (balls-blocks-cans-cones): a girl wants a tall, tall tower and starts with her biggest thing, the big
+// ball; a block slides off it and the ball rolls away. Her own hands find why (the ball is round all over, and her block has flat
+// sides), so the blocks go flat side on flat side, the drum rolls off on its curved side and stands on its flat end, the party
+// hat, with its point, is the roof, and the ball is for rolling to Grandpa. Worked out before it stood: a block set on a big ball
+// slides off and the ball rolls; two big cube blocks, a toy drum no wider than a block and a party hat stack in that order. No
+// line says whether a cone stacks, as the lesson asks no question about it. Safety: every thing is big (a big ball, big blocks, a
+// toy drum with no sticks, a party hat), nothing is thrown or climbed, and her grandpa sits on the rug beside her the whole time.
+STORIES['balls-blocks-cans-cones'] = {
+  about: 'a tall, tall tower, a big ball that will not stay under a block, and a girl whose hands find which things stack',
+  more: [{ serial: 'S4473', after: 1, alt: 'A yellow block sliding off the top of the big blue ball as the ball rolls away across the rug toward a low table, the girl reaching after it, her grandpa watching' }, { serial: 'S4474', after: 2, alt: 'The girl with one hand on the big blue ball and the other hand on a flat side of a yellow block, looking from one to the other, her grandpa beside her' }, { serial: 'S4475', after: 3, alt: 'The two yellow blocks stacked one on top of the other, flat side on flat side, and the girl standing her red toy drum on its flat end on top of them, her grandpa watching' }, { serial: 'S4476', after: 5, alt: 'The tower done, the two yellow blocks, the red drum and the green party hat on top with its point up, and the girl rolling the big blue ball across the rug to her grandpa' }],
+  title: 'The biggest goes first!', art: 'S4472', cast: [],
+  alt: 'A small girl kneeling on a rug beside her big blue ball, two big yellow blocks, her red toy drum and a green party hat, her grandpa sitting on the rug beside her',
+  words: [
+    'Trudy wanted to build a tall, tall tower. On the rug beside Grandpa sat her big ball, two big blocks, her drum and a party hat.',
+    'The biggest goes first! said Trudy. So down went the big ball, with a block on top. Wobble, wobble, bump! The block slid off, and the ball rolled away under the table.',
+    'Grandpa rolled it back. Trudy ran her hands all over the ball, and then over a block. The ball is round all over, she said. But my block has flat sides!',
+    'So she set one block on the next, flat side on flat side, and they stayed! Then she laid her drum on top, and off it rolled. It rolls on its curved side! said Trudy, and she stood it up on its flat end.',
+    'Only the party hat was left, and Trudy felt the point at its top. Up it went, and she said, This can be the roof!',
+    'And the ball? Trudy rolled it to Grandpa and said, My ball is for rolling! So Grandpa rolled it back.',
+    'A ball rolls every way, and a block stacks. A drum rolls and stacks, and a party hat has a point.',
+  ],
+  audio: [
+    '[warmly] Trudy wanted to build a tall, tall tower. [calmly] On the rug beside Grandpa sat her big ball, two big blocks, her drum and a party hat.',
+    '[in a bright, busy voice, sure of herself] The biggest goes first! said Trudy. [calmly] So down went the big ball, with a block on top. [playful] Wobble, wobble, bump! [calmly] The block slid off, and the ball rolled away under the table.',
+    '[pause] [calmly] Grandpa rolled it back. [thoughtful] Trudy ran her hands all over the ball, and then over a block. [in a bright, busy voice, surprised] The ball is round all over, she said. But my block has flat sides!',
+    '[slowly] So she set one block on the next, flat side on flat side, and they stayed! [calmly] Then she laid her drum on top, and off it rolled. [in a bright, busy voice, delighted] It rolls on its curved side! said Trudy, [calmly] and she stood it up on its flat end.',
+    '[calmly] Only the party hat was left, and Trudy felt the point at its top. Up it went, and she said, [in a bright, busy voice, delighted] This can be the roof!',
+    '[playful] And the ball? [calmly] Trudy rolled it to Grandpa and said, [in a bright, busy voice, proudly] My ball is for rolling! [warmly] So Grandpa rolled it back.',
+    '[slowly, warmly] A ball rolls every way, and a block stacks. A drum rolls and stacks, and a party hat has a point.',
+  ],
+};
+// No peeking, Dad! (shadow-play): in a dark room a dad lays a flashlight on the rug, shining at the wall, and sits by the wall
+// with his back to his daughter; she sets a toy in the light, and he names it every time without turning around. She looks where
+// he is looking and finds it herself: a dark shape on the wall with her cat's pointy ears and long tail, which wiggles when her
+// cat wiggles, so it is a shadow, with her cat's shape. Then she turns the flashlight off, and he cannot tell, since with no
+// light there is no shadow. Worked out before it stood: a toy set between a flashlight on the floor and a wall throws its
+// outline on the wall, where a person sitting to one side of the light, facing the wall, sees it with the toy behind him; and
+// with the flashlight off in a dark room the wall shows nothing. The picture before the paragraph that asks how he knew (S4478,
+// under paragraph two) shows no wall, so no shadow answers it early. Since round one's fixes the first paragraph says toy cat, the
+// lesson's own words, so no listener hears a pet cat, a duck and a bunny, and S4478's beam runs to the side of the picture. It is neither the dark shape that frightens a child in bed (kindergarten's The shape on the
+// wall) nor a shadow taken for an animal (The shadow on the tent). Safety: the flashlight lies on the rug and shines at the wall,
+// away from everyone's eyes, the dad's back is to it, and he is in the room the whole time; the toys are big soft ones.
+STORIES['shadow-play'] = {
+  about: 'a guessing game in a dark room, a dad who names every toy with his back turned, and the dark shape on the wall that tells him',
+  more: [{ serial: 'S4478', after: 1, alt: 'The girl setting her toy bunny down on the rug in the bright light of the flashlight, one finger on her lips, her dad sitting with his back to her' }, { serial: 'S4479', after: 3, alt: 'The dark shadow of the toy cat on the wall, pointy ears and a long tail, the girl holding her toy cat in the light of the flashlight and staring at the wall, her dad sitting by the wall' }, { serial: 'S4480', after: 5, alt: 'The room dark and the wall bare, the flashlight off under the girl\'s hand, her toy duck on the rug in front of it, her dad by the wall scratching his head' }, { serial: 'S4481', after: 6, alt: 'The flashlight on again and the dark shadow of the toy duck on the wall, with its beak and little tail, the girl and her dad laughing' }],
+  title: 'No peeking, Dad!', art: 'S4477', cast: [],
+  alt: 'A dad laying a flashlight on the rug of a dark room, its light a bright patch on the wall, a small girl sitting on the rug behind it with a toy cat, a toy duck and a toy bunny in her lap',
+  words: [
+    'The room was dark. Dad laid a flashlight on the rug, shining at the wall. Lottie sat behind it with her toy cat, duck and bunny.',
+    'Dad sat by the wall with his back to her. No peeking, Dad! said Lottie. She set one toy in the light, and Dad guessed right away. Is it your bunny? he asked.',
+    'It was! Lottie tried her cat next, without a sound. Your cat! said Dad, and he never turned around. How did he know?',
+    'Lottie looked where Dad was looking. On the wall sat a dark shape with pointy ears and a long tail. She wiggled her cat, and the dark shape wiggled too.',
+    'It is a shadow! said Lottie. My cat blocks the light, and the shadow has my cat\'s shape. That is how you know!',
+    'She set down her duck, and click, off went the flashlight. Now guess! she said. Dad looked and looked at the dark wall, but he could not tell.',
+    'No light, no shadow! said Lottie. She turned the flashlight back on, and Dad said, Quack!',
+    'A shadow has the shape of the thing that makes it. With no light, there is no shadow.',
+  ],
+  audio: [
+    '[warmly] The room was dark. [calmly] Dad laid a flashlight on the rug, shining at the wall. Lottie sat behind it with her toy cat, duck and bunny.',
+    '[calmly] Dad sat by the wall with his back to her. [in a small, giggly voice, firmly] No peeking, Dad! said Lottie. [calmly] She set one toy in the light, and Dad guessed right away. [in a deep, warm voice, playfully] Is it your bunny? he asked.',
+    '[surprised] It was! [calmly] Lottie tried her cat next, without a sound. [in a deep, warm voice, playfully] Your cat! said Dad, [puzzled] and he never turned around. How did he know?',
+    '[pause] [thoughtful] Lottie looked where Dad was looking. [slowly] On the wall sat a dark shape with pointy ears and a long tail. [calmly] She wiggled her cat, and the dark shape wiggled too.',
+    '[in a small, giggly voice, delighted] It is a shadow! said Lottie. My cat blocks the light, and the shadow has my cat\'s shape. That is how you know!',
+    '[playful] She set down her duck, and click, off went the flashlight. [in a small, giggly voice, playfully] Now guess! she said. [calmly] Dad looked and looked at the dark wall, but he could not tell.',
+    '[in a small, giggly voice, laughing] No light, no shadow! said Lottie. [calmly] She turned the flashlight back on, and Dad said, [in a deep, warm voice, laughing] Quack!',
+    '[slowly, warmly] A shadow has the shape of the thing that makes it. With no light, there is no shadow.',
+  ],
+};
+// Where did the stars go? (look-up-at-the-sky): a boy looks up at a dark sky full of stars with his mom and makes a bright spot on
+// the step with his little flashlight; in the morning the sky is bright, and he cannot find one star. He clicks his flashlight on
+// in the sunshine and cannot see its spot, though it is on, and he asks the question himself: is the sun hiding his stars too? His
+// mom says the lesson's fact (a general fact is a grown-up's), and at night the stars are there. Worked out before it stood: a small
+// flashlight's spot on a step in full sunshine cannot be seen, and at night it is bright. The story says never look right at the
+// sun, in the mom's words, and he looks at the rest of the sky. It is not the rooster who thinks he brings the sun up
+// (kindergarten's The rooster and the sun). Safety: he is out at night and in the yard only with his mom beside him, on the back
+// step; the flashlight points down at the step, never at a face; and no picture has him facing the sun, which is out of each one.
+STORIES['look-up-at-the-sky'] = {
+  about: 'a dark sky full of stars, a bright morning with not one star in it, and a little flashlight that cannot be seen in the sunshine',
+  more: [{ serial: 'S4488', after: 1, alt: 'The boy standing in the sunny backyard with his mom, looking up at the bright blue sky with one hand over his eyebrows, the sun out of the picture' }, { serial: 'S4489', after: 3, alt: 'The boy pointing his little flashlight down at the sunny back step, with no spot of light to be seen on the step, his eyebrows up, his mom watching' }, { serial: 'S4490', after: 4, alt: 'The boy pointing up at the bright blue sky with wide eyes and an open mouth, his flashlight in his other hand, his mom nodding beside him, the sun out of the picture' }, { serial: 'S4491', after: 5, alt: 'The boy sitting on the back step at night with his mom, waving up at the dark sky full of stars' }],
+  title: 'Where did the stars go?', art: 'S4487', cast: [],
+  alt: 'A small boy and his mom sitting on the back step at night, looking up at a dark sky full of stars, the boy\'s little flashlight making a bright spot on the step',
+  words: [
+    'One night Parker sat on the back step with Mom and looked up at the dark sky. It was full of stars. His little flashlight made a bright spot on the step too.',
+    'In the morning the sun was shining, and the sky was bright. Parker ran out to find his stars. Never look right at the sun, said Mom, so he looked at the rest of the sky.',
+    'There was not one star. Where did they go? he asked, and Mom asked what he thought.',
+    'Parker did not know. He clicked on his flashlight and pointed it at the step, but he could not see its spot. It is on, he said, but the sun is so bright that it hides my little light!',
+    'Then his eyes went wide. Is the sun hiding my stars too? he asked. Yes, said Mom. The sun is a star too, and in the day its bright light hides the other stars. They are still up there.',
+    'That night the sky grew dark, and out they came. You were there all day! Parker told his stars.',
+    'In the day, the sun\'s bright light hides the other stars. They are still up there.',
+  ],
+  audio: [
+    '[warmly] One night Parker sat on the back step with Mom and looked up at the dark sky. [slowly] It was full of stars. [calmly] His little flashlight made a bright spot on the step too.',
+    '[cheerful] In the morning the sun was shining, and the sky was bright. [calmly] Parker ran out to find his stars. [in a soft, steady voice, gently] Never look right at the sun, said Mom, [calmly] so he looked at the rest of the sky.',
+    '[calmly] There was not one star. [in a high, curious voice, puzzled] Where did they go? he asked, [calmly] and Mom asked what he thought.',
+    '[pause] [calmly] Parker did not know. [slowly] He clicked on his flashlight and pointed it at the step, but he could not see its spot. [in a high, curious voice, surprised] It is on, he said, but the sun is so bright that it hides my little light!',
+    '[calmly] Then his eyes went wide. [in a high, curious voice, excited] Is the sun hiding my stars too? he asked. [in a soft, steady voice, warmly] Yes, said Mom. The sun is a star too, and in the day its bright light hides the other stars. They are still up there.',
+    '[slowly] That night the sky grew dark, and out they came. [in a high, curious voice, delighted] You were there all day! [warmly] Parker told his stars.',
+    '[slowly, warmly] In the day, the sun\'s bright light hides the other stars. They are still up there.',
+  ],
+};
+// The giant dinosaur (where-shadows-fall): a boy puts on a shadow show for his mom, and the shadow of his toy dinosaur, set by
+// the wall, falls on the wall behind it, away from the light, only as big as the toy. He wants a bigger dinosaur and has none.
+// He gives up and slides the toy across the floor, sees its shadow grow as it comes close to the flashlight, pushes it
+// toward the wall and sees it get smaller, and says the rule himself: close to the flashlight, the shadow gets bigger. Worked
+// out before it stood: a toy by the wall, far from a flashlight on the floor, throws a shadow about its own size; halfway it
+// throws one only twice its size; a few hands from the flashlight one as tall as a kneeling child; and about a hand from it a
+// shadow many times taller, taller than a grown-up on a sofa, by the flashlight's distance to the wall over its distance to
+// the toy (the lesson's own geometry; at two hands the shadow is lower than her head, so the last picture says about one hand).
+// A shadow shows only where the flashlight lights the wall, so the words say a giant dinosaur on the wall, taller than Mom, never
+// one that fills the whole wall, and the last picture asks for the light spread wide. The toy is never set against the flashlight's glass, where a shadow blurs away. The low
+// and the high sun are the lesson's, and the story leaves them to it. It is not the snail whose shadow fooled the friends in the
+// tent (The shadow on the tent): here the child makes the big shadow on purpose. Since round one's fixes the grown-up is his
+// mom, since pre-K 3's No peeking, Dad! and this lesson's own Seth both have a dad beside a flashlight on the floor, and the
+// dinosaur stays by the wall in the pictures until the words slide it away. Since round two's the boy is outside the beam in
+// every picture where a shadow shows, so the wall has one shadow, the toy's. Safety: the flashlight lies on the floor and shines
+// at the wall, the boy stays behind it or at the side of its beam, his mom is on the sofa the whole time, and the toy is too big
+// to go in a mouth.
+STORIES['where-shadows-fall'] = {
+  about: 'a shadow show for Mom, a toy dinosaur whose shadow is much too small, and what happens when it comes close to the flashlight',
+  more: [{ serial: 'S4483', after: 1, alt: 'The toy dinosaur standing by the wall in the light of the flashlight, its dark shadow on the wall behind it only as big as the toy, the boy frowning at it, his mom watching from the sofa' }, { serial: 'S4484', after: 2, alt: 'The boy kneeling by the wall a little way from his toy dinosaur and its small shadow, outside the beam, his arms held wide to show how big, his toy basket behind the flashlight holding only a teddy bear and a toy truck, his mom watching from the sofa' }, { serial: 'S4485', after: 3, alt: 'The toy dinosaur standing on the floor near the flashlight, its dark shadow on the wall grown as tall as the boy, the boy kneeling beside the beam with his hands pulled back and his mouth open, his mom leaning forward on the sofa' }, { serial: 'S4486', after: 5, alt: 'The giant dark shadow of the toy dinosaur on the wall, reaching higher than his mom\'s head, the toy about one hand from the flashlight, the boy roaring with his hands up, his mom peeking over a pillow on the sofa' }],
+  title: 'The giant dinosaur', art: 'S4482', cast: [],
+  alt: 'A small boy kneeling behind a flashlight that lies on the living room floor and shines at the wall, a toy dinosaur in his hands, his mom sitting on the sofa to watch',
+  words: [
+    'Trevor was putting on a shadow show for Mom. A flashlight lay on the floor, shining at the wall, and Mom sat on the sofa to watch.',
+    'Here comes the giant dinosaur! said Trevor. He set his toy dinosaur by the wall. Its shadow fell on the wall behind it, away from the light. But the shadow was only as big as the toy.',
+    'That is not a giant! said Trevor. I need a bigger dinosaur, but this is my biggest one!',
+    'So Trevor gave up and slid his dinosaur across the floor. As it came close to the flashlight, the shadow on the wall grew and grew. Trevor stopped. He pushed the toy back toward the wall, and the shadow got smaller.',
+    'Close to the flashlight, the shadow gets bigger! he said. So he set his dinosaur down near the flashlight.',
+    'Roar! said Trevor. Now a giant dinosaur was on the wall, taller than Mom, and Mom hid behind a pillow.',
+    'A shadow falls on the side away from the light. Close to the flashlight, a shadow on the wall gets bigger.',
+  ],
+  audio: [
+    '[warmly] Trevor was putting on a shadow show for Mom. [calmly] A flashlight lay on the floor, shining at the wall, and Mom sat on the sofa to watch.',
+    '[in a big, bold voice, proudly] Here comes the giant dinosaur! said Trevor. [calmly] He set his toy dinosaur by the wall. Its shadow fell on the wall behind it, away from the light. [disappointed] But the shadow was only as big as the toy.',
+    '[in a big, bold voice, grumbling] That is not a giant! said Trevor. I need a bigger dinosaur, but this is my biggest one!',
+    '[pause] [calmly] So Trevor gave up and slid his dinosaur across the floor. [slowly] As it came close to the flashlight, the shadow on the wall grew and grew. Trevor stopped. [thoughtful] He pushed the toy back toward the wall, and the shadow got smaller.',
+    '[in a big, bold voice, delighted] Close to the flashlight, the shadow gets bigger! he said. [calmly] So he set his dinosaur down near the flashlight.',
+    '[in a big, bold voice, playfully] Roar! said Trevor. [slowly] Now a giant dinosaur was on the wall, taller than Mom, [playful] and Mom hid behind a pillow.',
+    '[slowly, warmly] A shadow falls on the side away from the light. Close to the flashlight, a shadow on the wall gets bigger.',
+  ],
+};
+// Only a cloud (sun-moon-clouds-stars): a girl has made a house from a big box on the grass, and a big gray cloud slides over
+// the yard. Her mom asks if they should carry the house in, and she laughs, since clouds look soft and fluffy to her. A drop
+// lands on her nose, she sees for herself that water is coming out of the cloud and asks if the cloud is made of water, and her
+// mom says the lesson's fact (a general fact is a grown-up's): tiny drops of water, which join, get big and heavy and fall as
+// rain. So she knows more drops are coming, and she is the one who calls for the house to be carried to the porch, where it
+// stays dry. The lesson's sun, moon and stars are its own, and the story leaves them to it. It is not the sunny clothesline where
+// a boy reads a story's clues (Why the umbrella?). Safety: her mom is beside her in every scene, the rain has no thunder, they
+// go under the porch roof at the first drops, and the box is a big one she plays in with its door cut open.
+STORIES['sun-moon-clouds-stars'] = {
+  about: 'a house made from a big box, a big gray cloud that a girl calls soft and fluffy, and a cold drop on her nose',
+  more: [{ serial: 'S4493', after: 1, alt: 'A big gray cloud over the yard, the mom pointing up at it, the girl laughing with her hands on her hips beside her box house' }, { serial: 'S4494', after: 3, alt: 'The girl looking up at the big gray cloud with a drop of water on her nose and one hand held out, a few drops falling, her mom beside her' }, { serial: 'S4495', after: 5, alt: 'The girl and her mom carrying the box house between them across the grass to the porch, drops of rain falling from the big gray cloud' }, { serial: 'S4496', after: 6, alt: 'The girl sitting inside her dry box house on the porch with her mom beside her, both watching the rain fall on the yard and the puddles on the grass' }],
+  title: 'Only a cloud', art: 'S4492', cast: [],
+  alt: 'A small girl kneeling on the grass beside a house made from a big cardboard box, with a door and a window cut in it and a blanket inside, her mom kneeling beside her',
+  words: [
+    'Natasha had made a house from a big box, out on the grass. It had a door, a window and a soft blanket inside.',
+    'A big gray cloud slid slowly over the yard, and Mom asked, Should we carry your house in? Natasha laughed and said, It is only a cloud! Clouds are soft and fluffy!',
+    'Plop! Something cold landed right on the tip of her nose. Plop, plop! More of it landed on the roof of her house.',
+    'Natasha looked up at the gray cloud. Water! she said. It is coming out of the cloud! Is the cloud made of water?',
+    'It is, said Mom. A cloud is made of tiny drops of water. When the drops join and get big and heavy, they fall as rain.',
+    'Then more drops are coming! said Natasha. Quick, my house! She took one side and Mom took the other, and they carried it up onto the porch.',
+    'Down came the rain, and the box house stayed dry. Natasha sat inside it with Mom beside her and watched the puddles grow. That cloud brought a lot of rain, she said.',
+    'Clouds are made of tiny drops of water, and clouds can bring rain.',
+  ],
+  audio: [
+    '[warmly] Natasha had made a house from a big box, out on the grass. [calmly] It had a door, a window and a soft blanket inside.',
+    '[slowly] A big gray cloud slid slowly over the yard, and Mom asked, [in a low, kind voice, curious] Should we carry your house in? [calmly] Natasha laughed and said, [in a clear, merry voice, laughing] It is only a cloud! Clouds are soft and fluffy!',
+    '[surprised] Plop! [calmly] Something cold landed right on the tip of her nose. [playful] Plop, plop! [calmly] More of it landed on the roof of her house.',
+    '[pause] [calmly] Natasha looked up at the gray cloud. [in a clear, merry voice, surprised] Water! she said. It is coming out of the cloud! Is the cloud made of water?',
+    '[in a low, kind voice, warmly] It is, said Mom. A cloud is made of tiny drops of water. When the drops join and get big and heavy, they fall as rain.',
+    '[in a clear, merry voice, excited] Then more drops are coming! said Natasha. Quick, my house! [calmly] She took one side and Mom took the other, and they carried it up onto the porch.',
+    '[slowly] Down came the rain, and the box house stayed dry. [warmly] Natasha sat inside it with Mom beside her and watched the puddles grow. [in a clear, merry voice, proudly] That cloud brought a lot of rain, she said.',
+    '[slowly, warmly] Clouds are made of tiny drops of water, and clouds can bring rain.',
+  ],
+};
+// End of pass OM (writer WB).
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.
@@ -13147,6 +13528,33 @@ export const COLOR_PAGES = {
   // whole and never cut, the ball a big beach ball, the rock as big as a child's fist, and nothing carries a letter or a numeral.
   'heavy-and-light': ['D368', 'A whole round watermelon and a big beach ball side by side on a picnic blanket in a garden, the beach ball a little bigger than the watermelon'],
   'which-is-heavier': ['D369', 'A pan balance on a low classroom table, its two pans empty and its beam level, with a big kitchen sponge and a rock as big as a child\'s fist beside it on the table'],
+  // Pass OM (engineer E1), the two lessons on the order of a day: pre-K 3's small bed under a window with the moon and two stars, bedtime,
+  // the later of Gustavo's day, and pre-K 4's breakfast table under a window with the sun coming up, the morning, each a page drawn in
+  // black lines that claims no clock time. The bowl, the spoon and the cup hold no food, and nothing carries a letter or a numeral.
+  'now-next-later': ['D370', 'A small bed with a pillow and a blanket under a window, a round moon and two stars outside the window'],
+  'morning-and-afternoon': ['D371', 'A breakfast table with one bowl, one spoon and one cup on it, and a window behind it with the sun coming up over a round hill'],
+  // Pass OM (engineer E2), the two lessons on a picture graph: pre-K 3's easel with a dog row and a shorter pig row, and pre-K 4's wall
+  // graph with dog, pig and bird rows, each picture in a square of one size and every row from the left side, as the lessons draw them.
+  // D372 names its rows' counts, three and two, for a page after the lesson; D373 states none. Nothing carries a letter or a numeral.
+  'our-class-graph': ['D372', 'A big sheet of paper on an easel in a classroom, a picture graph with a row of three big dog pictures and a shorter row of two big pig pictures, each picture in its own big square, every square one size, both rows starting at the left side'],
+  'reading-a-picture-graph': ['D373', 'A picture graph on a classroom wall with a row of dog pictures, a row of pig pictures and a row of bird pictures, each picture in its own square, every square one size, every row starting at the left side, and a small round rug on the floor in front of it'],
+  // Pass OM (engineer E3), the two lessons on adding to and taking away: pre-K 4's pond, three ducks and one more swimming over, and its
+  // schoolyard tree, three birds on a low branch and one flying away, the joining and the leaving each lesson tells, with nothing to eat.
+  'adding-to-5': ['D374', 'A pond in a park with three ducks swimming in it and one more duck swimming over to join them, cattail reeds at one side of the pond and a bench on the grass nearby'],
+  'taking-from-5': ['D375', 'A big tree in a schoolyard with three birds sitting on its low branch and one bird flying away from it, a bird house hanging from another branch and a fence behind'],
+  // Pass OM (engineer E4), Balls, blocks, cans and cones: pre-K 3's rug with a big ball, a toy block, a toy drum and a party hat, a sphere, a
+  // cube, a cylinder and a cone a child handles, each big, nothing small and nothing to eat, and nothing carries a letter or a numeral.
+  'balls-blocks-cans-cones': ['D376', 'A big ball, a toy block, a toy drum and a party hat on a round rug, side by side, the ball round all over, the block a cube with flat sides, the drum standing on its flat end and the party hat pointing up'],
+  // Pass OM (engineer E5), Shadow play and Where shadows fall: pre-K 3's flashlight on a rug, a toy cat in its light and the cat's shadow on
+  // the wall; pre-K 4's tree early in the morning, the sun low on one side and the tree's long shadow on the other. No people, no candle and
+  // no fire, nothing small and nothing to eat, and nothing carries a letter or a numeral.
+  'shadow-play': ['D377', 'A flashlight lying on a rug and shining at a plain wall, a toy cat sitting in its light, and the cat\'s big shadow on the wall, drawn as an outline to color, with pointy ears and a long tail'],
+  'where-shadows-fall': ['D378', 'A big tree on a grassy hill early in the morning, the sun low in the sky on one side, and the tree\'s long shadow stretching across the grass on the other side, away from the sun, drawn as an outline to color'],
+  // Pass OM (engineer E6), Look up at the sky and Sun, moon, clouds and stars: pre-K 3's bright day sky, a sun, two clouds and a hill with a
+  // tree; pre-K 4's night sky over a little house, a thin curve of the moon, five stars well away from it and a cloud. No people, nothing
+  // small and nothing to eat, no star in front of the moon, and nothing carries a letter or a numeral.
+  'look-up-at-the-sky': ['D379', 'A big round sun with short straight rays in the top corner of a bright day sky, two puffy clouds floating beside it and a little grassy hill with one round tree below them, drawn as an outline to color'],
+  'sun-moon-clouds-stars': ['D380', 'A night sky over a little house with a pointed roof, a thin curve of the moon high on one side, five big stars spread out across the sky, well away from the moon, and one puffy cloud, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

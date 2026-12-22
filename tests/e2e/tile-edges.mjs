@@ -38,7 +38,13 @@ const KINDS = ['icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid',
   'where',   // since pass OH (engineer E1): a thing alone, a thing at a place, a shelf of toys, an animal by a tree, on an answer tile
   'row',   // since pass OI (engineer E1): a row of four or six pieces (colored circles, green shapes, farm animals), on an answer tile
   'fill', 'hold',   // since pass OJ (engineer E1): a container full, empty, not full yet or spilling over, on an answer tile
-  'weigh', 'scale'];   // since pass OK (engineer E1): a thing to lift, or a balance tipped one way or level, on an answer tile
+  'weigh', 'scale',   // since pass OK (engineer E1): a thing to lift, or a balance tipped one way or level, on an answer tile
+  'day',   // since pass OM (engineer E1): a thing in a day, or the sky in the morning or the afternoon, on an answer tile
+  'graph',   // since pass OM (engineer E2): a picture graph, two or three rows of animals in squares, on an answer tile
+  'sum',   // since pass OM (engineer E3): a story picture, ducks in a pond or birds on a branch and the ones that come or go, on an answer tile
+  'real',   // since pass OM (engineer E4): a ball, a block, a drum, a party hat and the other real things shaped like the solids, on an answer tile
+  'shade',   // since pass OM (engineer E5): a toy, a toy's shadow on a wall, a toy or a tree and its shadow on the floor or grass, on an answer tile
+  'sky'];   // since pass OM (engineer E6): the sun, the moon, a cloud, the stars, or a day or night sky, on an answer tile
 const BAR = 0.95;
 // Each theme's resting, right and wrong tiles, read from the page itself (round one's screen read: typed into the test, a changed greenSoft
 // or claySoft would have been measured against the old color and passed): a resting tile's background, then a wrong tap and Check answer,
@@ -59,7 +65,9 @@ const tilesOf = async (page) => {
 };
 const TILE_QUESTION = ['p3-sort-red-blue', 11];
 // The counts the code has (as the fold check's FLOORS): how many drawings the banks put on tiles, read in each theme.
-const FLOORS = { drawings: 978 };   // 978 since pass OI (engineer E1), read alone on its copy (December 14, 2026: 978 drawings in each theme, Copy the pattern's and Copy it again's rows of pieces and their colored circles, green shapes and farm animals on answer tiles); 906 since pass OH (engineer E1), read alone on its copy (December 14, 2026, 395 seconds: 906 drawings in each theme, In, on and under's, Above, below, next to and between's and First, last, in front and behind's pictures with the rest); 819 since pass OF's fix round, read alone by its fix engineer on the fixed tree (17:24 to 17:32, December 8, 2026: 819 drawings in each theme, Make a shape's and Build a shape's sticks with the rest), where the floor had stood at 701 though engineer E1 read 819; 701 since round three's fixes of pass NR, the sitting dog (dog~sit) on Words all around us's tiles, read alone by the fix engineer after its fixes; 700 since pass NR, its two print lessons putting six more drawings on tiles (the milk carton, the cubby's name, the open door, the teacher's empty hands, the love note and the closed box of crayons; read alone after round three's fixes, the ripple read having found the floor still pass NP's); 694 since pass NP, its six lessons putting 31 more drawings on tiles (read alone after round three's fixes); 663 since pass NM, its three lessons putting six more drawings on tiles (read alone after round three's fixes); 262 when the check was written, 416 since round one's code check read every kind, 424 since pass NE, 432 since pass NF's new tile drawings (Hear it in a word's and A104's pictures, and Look and write's marks), 468 since pass NI's (Q, V and Y's six pictures, and Write your name's names in print, each order a try can take); 657 since pass NK, whose lessons put 189 more on tiles, the apple among them for the first time (it read 19.4 percent of its edge at 3 to 1 on the dark tiles until it took a light outline there), and round three's whole read of RULES-AUDIT found the floor still pass NI's
+// Since pass OM (its full records read, from fix engineer FX2's run alone on commit 9f6992c, December 21, 2026, 572 seconds) 1,405
+// drawings in each theme, the count that run read, where pass OI's 978 had stood through passes OJ and OK.
+const FLOORS = { drawings: 1405 };   // 978 since pass OI (engineer E1), read alone on its copy (December 14, 2026: 978 drawings in each theme, Copy the pattern's and Copy it again's rows of pieces and their colored circles, green shapes and farm animals on answer tiles); 906 since pass OH (engineer E1), read alone on its copy (December 14, 2026, 395 seconds: 906 drawings in each theme, In, on and under's, Above, below, next to and between's and First, last, in front and behind's pictures with the rest); 819 since pass OF's fix round, read alone by its fix engineer on the fixed tree (17:24 to 17:32, December 8, 2026: 819 drawings in each theme, Make a shape's and Build a shape's sticks with the rest), where the floor had stood at 701 though engineer E1 read 819; 701 since round three's fixes of pass NR, the sitting dog (dog~sit) on Words all around us's tiles, read alone by the fix engineer after its fixes; 700 since pass NR, its two print lessons putting six more drawings on tiles (the milk carton, the cubby's name, the open door, the teacher's empty hands, the love note and the closed box of crayons; read alone after round three's fixes, the ripple read having found the floor still pass NP's); 694 since pass NP, its six lessons putting 31 more drawings on tiles (read alone after round three's fixes); 663 since pass NM, its three lessons putting six more drawings on tiles (read alone after round three's fixes); 262 when the check was written, 416 since round one's code check read every kind, 424 since pass NE, 432 since pass NF's new tile drawings (Hear it in a word's and A104's pictures, and Look and write's marks), 468 since pass NI's (Q, V and Y's six pictures, and Write your name's names in print, each order a try can take); 657 since pass NK, whose lessons put 189 more on tiles, the apple among them for the first time (it read 19.4 percent of its edge at 3 to 1 on the dark tiles until it took a light outline there), and round three's whole read of RULES-AUDIT found the floor still pass NI's
 // Where each drawing first shows on a tile: a bank, a seed and its module, and the questions that show them all.
 const where = new Map();
 for (const c of L.COURSES) for (const m of c.modules) for (const g of [...new Set(m.generators || [])]) for (let s = 1; s <= 80; s++) {
@@ -95,6 +103,19 @@ const INK_BANK = 'p3-around-has'; const INK_MODULE = 'words-all-around'; const I
 const inkKey = (q) => `${q.choices.slice().sort().join(',')}>${q.answer}`;
 const INK_SEEDS = (() => { const first = new Map(); for (let s = 1; s <= 2000; s++) { const k = inkKey(L.generateQuestion(INK_BANK, s)); if (!first.has(k)) first.set(k, s); } return [...first.values()]; })();
 const inkRead = {}; const inkPlant = {}; const inkWide = {};
+// Adding to's and Taking away's four make tiles, two by two (round one's OPA-SS1, pass OM, fix engineer FXA): each story picture of a place
+// alone (sum:bird3) as wide as its tile's inside allows, at each phone size. In plain terms: the child counts two to five birds or ducks on
+// these tiles, and at 320 by 568 the picture drew 99 pixels wide in a tile of 123 (its inside 119), the birds about 11 pixels each, since
+// the tile kept ten pixels of padding a side. Read: the picture's width over the tile's inside (its width less its border), at the first
+// three seeds of each bank that draw birds and the first three that draw ducks (SUM_SEEDS; since round two's FA-C10, fix engineer FX2:
+// seeds 1 to 6, read until then, all drew birds, so no pond tile was read), at least SUM_FILL. Its plant: the tile's old ten pixels a
+// side put back in the page, which is the past mistake's own drawing (99 at 320, 127 at 375), at the first bird seed and the first duck
+// seed, caught.
+const SUM_BANKS = [['p4-add-make', 'adding-to-5'], ['p4-take-make', 'taking-from-5']]; const SUM_FILL = 0.92; const sumRead = []; const sumPlant = [];
+const sumThing = (g, s) => (/^sum:(bird|duck)/.exec(L.generateQuestion(g, s).choices[0]) || [])[1];
+const SUM_SEEDS = Object.fromEntries(SUM_BANKS.map(([g]) => { const by = { bird: [], duck: [] }; for (let s = 1; s <= 400 && (by.bird.length < 3 || by.duck.length < 3); s++) { const t = sumThing(g, s); if (t && by[t].length < 3) by[t].push(s); } return [g, [...by.bird, ...by.duck]]; }));
+const sumFill = (page) => page.evaluate(() => { const tiles = [...document.querySelectorAll('button[data-choice^="sum:"]')]; if (tiles.length !== 4) return null;
+  return Math.min(...tiles.map((t) => { const svg = t.querySelector('svg[data-sum]'); return svg ? svg.getBoundingClientRect().width / t.clientWidth : 0; })); });
 // The width's plant and its near miss: how much wider the stop sign and the cubby are drawn, and as many times less tall (pass NX, above);
 // drawn WIDE_PLANT times as wide at their own height, they are the plant that is not the width's alone.
 const WIDE_PLANT = 1.2; const WIDE_NEAR = 1.05; const WIDE_TILES = ['icon:sign~stop', 'icon:cubby~name'];
@@ -230,6 +251,12 @@ for (const theme of ['light', 'dark']) {
           inkWide[cfg].flat[c] = await readInk(page, await shootInk(page, c, { wide: [WIDE_PLANT, 1] })); } }
       if (!inkPlant[cfg] && q.choices.includes('icon:tree') && q.choices.includes('icon:dog~sit')) inkPlant[cfg] = { tree: await readInk(page, await shootInk(page, 'icon:tree', { ungrow: true })), dog: oldDog ? await readInk(page, await shootInk(page, 'icon:dog~sit', { markup: oldDog })) : null };
     }
+    for (const [g, m] of SUM_BANKS) for (const seed of SUM_SEEDS[g]) {
+      if (!(await page.evaluate(([gen, sd, mid]) => window.__eduTest.showQuestion(gen, sd, mid), [g, seed, m]))) continue; await screenIs('practice'); await page.waitForTimeout(150);
+      const r = await sumFill(page); if (r !== null) sumRead.push([`${cfg} ${g} seed ${seed} ${sumThing(g, seed)}`, r]);
+      if ((seed === SUM_SEEDS[g][0] || seed === SUM_SEEDS[g][3]) && r !== null) { const tag = await page.addStyleTag({ content: 'button[data-choice^="sum:"] { padding-left: 10px !important; padding-right: 10px !important; }' }); await page.waitForTimeout(150);
+        sumPlant.push([cfg, await sumFill(page)]); await tag.evaluate((n) => n.remove()); }
+    }
   }
   await ctx.close();
 }
@@ -281,6 +308,9 @@ const wideList = (k) => inkCfgs.map((c) => c + ': ' + (inkWideRates[c] ? wideWor
 ok(`no answer of a print question stands out by its width either (pass NX, EARMARKS L35): the ink check holds each drawing's width at the same ${Math.round(INK_BOUND * 100)} percent, and the stop sign and the cubby drawn ${WIDE_PLANT} times as wide and as many times less tall, their painted area and their box's area as they were, are caught by the width alone in every size and theme (${wideList('plant')}), and drawn ${WIDE_NEAR} times as wide, passed (${wideList('near')}); drawn ${WIDE_PLANT} times as wide at their own height they are caught, and not by the width alone, so that plant would prove nothing of its own (${wideList('flat')})`,
   inkCfgs.every((c) => inkWideRates[c] && ['plant', 'near', 'flat'].every((k) => inkWideRates[c][k].n === 2000) && widthAlone(inkWideRates[c].plant) && inkWorst(inkWideRates[c].near) <= INK_BOUND && inkWorst(inkWideRates[c].flat) > INK_BOUND && !widthAlone(inkWideRates[c].flat)),
   { wide: inkWideRates });
+const sumLow = sumRead.length ? Math.min(...sumRead.map((x) => x[1])) : 0;
+ok(`Adding to's and Taking away's four make tiles each draw their story picture at least ${Math.round(SUM_FILL * 100)} percent of the tile's inside wide, at 375 by 667 and 320 by 568 in both themes (round one's OPA-SS1, pass OM: ${sumRead.length} screens, the lowest ${sumLow.toFixed(3)}; the tile's old ten pixels a side put back, ${sumPlant.map((x) => `${x[0]} ${x[1] === null ? 'unread' : x[1].toFixed(3)}`).join(', ')}, caught)`,
+  sumRead.length >= 40 && sumLow >= SUM_FILL && ['bird', 'duck'].every((t) => sumRead.filter((x) => x[0].endsWith(` ${t}`)).length >= 20) && sumPlant.length >= 16 && sumPlant.every((x) => x[1] !== null && x[1] < SUM_FILL), { low: sumRead.filter((x) => x[1] < SUM_FILL).slice(0, 6), plant: sumPlant });
 ok('no page errors along the way', errors.length === 0, errors);
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exitCode = failed ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

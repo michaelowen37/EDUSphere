@@ -11152,7 +11152,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
   // copy; 147 since pass OM, engineer E3's copy: E3's p4-add-yesno and p4-take-yesno joined
   // the 145 of E2's copy; 145 since pass OM, engineer E2's copy: E1's p3-day-yesno and p4-day-yesno and E2's p3-graph-yesno and
   // p4-graph-yesno joined the 141 of pass OK).
-  ok(`a yes-or-no reason in every pre-K bank that asks yes or no names a word of its own question (pass MQ; since pass MX all ${banks.length} found by their choices; a reason naming nothing planted and caught, and one fitting only by the pronoun I)`, banks.length >= 156 && off.length === 0 && planted, [...new Set(off)].slice(0, 3).join(' | ')); })(); }
+  ok(`a yes-or-no reason in every pre-K bank that asks yes or no names a word of its own question (pass MQ; since pass MX all ${banks.length} found by their choices; a reason naming nothing planted and caught, and one fitting only by the pronoun I)`, banks.length >= 159 && off.length === 0 && planted, [...new Set(off)].slice(0, 3).join(' | ')); })(); }
 
 // Q83 (a), Mikey: "Q83 - A (I want the correct form and don't want to make it confusing)" (pass MX, round two's alignment read: no test
 // held it). Every wrong form a pre-K "Which one says it right?" question offers, and the form a No yes or no "Do we say, X?" asks
@@ -31040,7 +31040,7 @@ const OO3T_CLAIMS = [
   [/^(?:the|it) ?(?:ball)? ?is round, so it rolls down(?: to the bottom)?$/, (m, t) => t === 'ball'], [/^the ball rolls down$/, (m, t) => t === 'ball' && OO3T_TRY.ball === 'new'], [/^the ball does not (?:roll down|stay at the top)$/, (m) => /stay/.test(m[0])], [/^the ball stays at the top$/, () => false],
   [/^the block has flat sides, so it does not roll, and it stays at the top$|^flat sides do not roll$/, (m, t) => t === 'block'], [/^the block (?:rolls down|does not stay at the top)$/, () => false], [/^the block (?:does not roll down|stays at the top)$/, () => true],
   [/^ice melts in a warm room$|^the ice melts in the warm room, and now it is water$/, (m, t) => t === 'warm'], [/^ice does not melt in the cold freezer$|^the freezer is very cold, so it is still ice$/, (m, t) => t === 'cold'],
-  [/^the ice melts$|^it is not ice now$/, (m, t) => OO3T_TRY[t] === 'new'], [/^the ice does not melt$|^it is still ice$/, (m, t) => OO3T_TRY[t] === 'same'],
+  [/^the ice melts$|^it is not still ice$/, (m, t) => OO3T_TRY[t] === 'new'], [/^the ice does not melt$|^it is still ice$/, (m, t) => OO3T_TRY[t] === 'same'],
   [/^a paper towel soaks up water$|^the paper towel soaks up the water, so the water is gone$/, (m, t) => t === 'towel'], [/^a (?:plastic )?lid does not soak up water(?:, so the water is still there)?$/, (m, t) => t === 'lid'],
   [/^it soaks up the water$|^the water is gone$/, (m, t) => OO3T_TRY[t] === 'new'], [/^it does not soak up the water$|^the water is still there$/, (m, t) => OO3T_TRY[t] === 'same'],
   [new RegExp(`^(?:the|an?) (${OO3T_NAMES}) (floats|sinks)(?:, (on top of the water|at the bottom of the tub))?$`), (m) => OO3T_DOES[oo3tThing(m[1])] === m[2] && (!m[3] || /top/.test(m[3]) === (m[2] === 'floats'))],

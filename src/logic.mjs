@@ -45645,7 +45645,7 @@ const OO3_WHY = {
 // The yes or no questions of each kind of try: asked about the change and about no change, with what each would mean, said and denied.
 const OO3_YN = {
   ramp: { new: ['Does it roll down?', (T) => `the ${T} rolls down`, (T) => `the ${T} does not roll down`], same: ['Does it stay at the top?', (T) => `the ${T} stays at the top`, (T) => `the ${T} does not stay at the top`] },
-  ice: { new: ['Does the ice melt?', () => 'the ice melts', () => 'the ice does not melt'], same: ['Is it still ice?', () => 'it is still ice', () => 'it is not ice now'] },
+  ice: { new: ['Does the ice melt?', () => 'the ice melts', () => 'the ice does not melt'], same: ['Is it still ice?', () => 'it is still ice', () => 'it is not still ice'] },
   water: { new: ['Does it soak up the water?', () => 'it soaks up the water', () => 'it does not soak up the water'], same: ['Is the water still there?', () => 'the water is still there', () => 'the water is gone'] },
 };
 const oo3TrySet = (t) => [`try ${t}`, `try ${OO3_TRIES[t].pair}`];

@@ -10534,6 +10534,231 @@ STORIES['plan-build-test'] = {
   ],
 };
 // End of pass OO (writer WB2).
+// Pass OO (writer WC1), wave C: six pre-K short stories, each with five picture rows, for the six My world lessons of people,
+// families, stores, needs and buying.
+// Pass OO (writer WC1). A cook on the fridge (people-i-know): a girl finds a picture on the fridge of herself at the table with
+// pancakes, and beside her somebody in a tall white hat and a big white jacket. She says a cook came to the house and that she
+// does not know him. Her mom gives her the lesson's own way to look (the face and the hair, not the clothes), and she is the one
+// who finds the bright red hair, the red beard and the smile, and says it is Dad. Dad walks in wearing other clothes, and she holds
+// the picture up beside him: the same person, the lesson's same kind. Then the lesson's missing kind, who is not in this picture:
+// her mom, who took it. Every fact is the lesson's (we know a person by the face and the hair whatever they wear; a picture shows
+// who is in it and who is not), and the moral opens on its last spoken line. It is not the lesson's own people (Phoebe, Benito,
+// her mom with a bun, her grandpa with a white beard, Ms. Savita). Cares: the picture is taped up, with no small magnet; nothing
+// cooks in any picture; no child is asked for a name or a photo. Dad is painted in two outfits on purpose, since that is what the
+// lesson teaches. Margo is a one-off of this story.
+STORIES['people-i-know'] = {
+  about: 'a picture on the fridge, somebody in a tall white hat, and a face and hair a girl knows very well',
+  more: [{ serial: 'S4608', after: 1, alt: 'The picture up close, the girl at a table with a tall stack of pancakes and, beside her, somebody in a tall white hat and a big white jacket' }, { serial: 'S4609', after: 4, alt: 'The girl\'s finger on the picture, pointing at the bright red hair under the tall white hat, the big red beard and the smile' }, { serial: 'S4610', after: 6, alt: 'The girl holding the picture up beside her dad, who stands in the kitchen doorway in an old green sweater, with the same bright red hair, the same red beard and the same big smile' }, { serial: 'S4611', after: 7, alt: 'The girl pointing at her mom and laughing, her mom laughing too and holding up a small camera, her dad beside them' }],
+  title: 'A cook on the fridge', art: 'S4607', cast: [],
+  alt: 'A small girl on her tiptoes at the fridge, pointing up at a picture taped to its door, her mom beside her',
+  words: [
+    'Margo found a picture on the fridge. There she was at the table, with a tall stack of pancakes.',
+    'But who was that beside her? Somebody stood there in a tall white hat and a big white jacket.',
+    'Mom, a cook came to our house! said Margo. I do not know him.',
+    'Did one? asked Mom. Look at the face and the hair, not at the clothes.',
+    'So Margo looked again, very close. Under the tall hat, she saw bright red hair. She saw a big red beard, and a smile she knew very well.',
+    'That is Dad! she shouted. It is Dad in a cook\'s hat!',
+    'Just then, Dad walked in wearing his old green sweater. Margo held the picture up beside him. He had the same hair, the same beard and the same big smile.',
+    'But somebody is not in this picture, said Mom. Who is it? Margo looked one more time, and then she laughed out loud. You, Mom! she said. You took the picture!',
+    'We know people by their faces and by their names. The clothes can be different, and Dad is still Dad!',
+  ],
+  audio: [
+    '[warmly] Margo found a picture on the fridge. [calmly] There she was at the table, with a tall stack of pancakes.',
+    '[curious] But who was that beside her? [calmly] Somebody stood there in a tall white hat and a big white jacket.',
+    '[in a high, chirpy voice, surprised] Mom, a cook came to our house! said Margo. I do not know him.',
+    '[in a soft, smiling voice, curious] Did one? asked Mom. [in a soft, smiling voice, gently] Look at the face and the hair, not at the clothes.',
+    '[pause] [slowly] So Margo looked again, very close. [calmly] Under the tall hat, she saw bright red hair. [warmly] She saw a big red beard, and a smile she knew very well.',
+    '[in a high, chirpy voice, delighted] That is Dad! she shouted. It is Dad in a cook\'s hat!',
+    '[calmly] Just then, Dad walked in wearing his old green sweater. Margo held the picture up beside him. [cheerful] He had the same hair, the same beard and the same big smile.',
+    '[in a soft, smiling voice, playful] But somebody is not in this picture, said Mom. Who is it? [calmly] Margo looked one more time, and then she laughed out loud. [in a high, chirpy voice, joyful] You, Mom! she said. You took the picture!',
+    '[slowly, warmly] We know people by their faces and by their names. The clothes can be different, and Dad is still Dad!',
+  ],
+};
+// Pass OO (writer WC1). A dish for the frog (things-my-family-does): every Friday night a boy's family eats bean soup in fuzzy
+// slippers while his grandpa plays the harmonica, a food, a music and something to wear, said of this one family only. One Friday
+// a little frog hops in past the table, and the next Friday the boy sets a dish by the door for it, since he thinks it comes to
+// soup night. No frog comes. His grandpa only asks how many times the frog came and how many soup nights there have been, and the
+// boy is the one who says it: soup night comes again and again, and the frog was only one time, the lesson's own line between a
+// tradition and what happened one time (its bird at the party, its lights at supper). The moral is the lesson's spoken sentence.
+// It is not the lesson's own family or days (Gael, empanadas, the guitar, the apron, Grandma's party, the parade), and it names no
+// holiday, no religion and no people. Cares: nobody touches the frog, and his mom opens the door for it; the soup is warm, not hot.
+// Julian is a one-off of this story.
+STORIES['things-my-family-does'] = {
+  about: 'soup night every Friday, a little green frog that hopped past the table one time, and a dish a boy set by the back door',
+  more: [{ serial: 'S4613', after: 1, alt: 'A little green frog hopping across the kitchen floor past the table, the boy laughing in his chair, his mom holding the back door open' }, { serial: 'S4614', after: 2, alt: 'The boy setting a little dish of water on the floor by the back door, his mom watching from the table' }, { serial: 'S4615', after: 5, alt: 'The boy holding up both hands with all his fingers spread, his eyes wide, his grandpa beside him with the harmonica lying on the table' }, { serial: 'S4616', after: 7, alt: 'The boy dancing in his fuzzy slippers while his grandpa plays the harmonica, the little dish still by the back door' }],
+  title: 'A dish for the frog', art: 'S4612', cast: [],
+  alt: 'A small boy at the kitchen table with a bowl of soup, his mom beside him and his grandpa playing a harmonica, all three in fuzzy slippers',
+  words: [
+    'Every Friday night was soup night at Julian\'s house. They ate bean soup in fuzzy slippers, and Grandpa played his harmonica.',
+    'One Friday, a little green frog hopped in at the back door. Hop, hop, hop, right past the table! Julian laughed and laughed, and Mama let it back out.',
+    'The next Friday, Julian set a dish of water by the back door. It is for the frog, he said. He comes to soup night.',
+    'The soup was warm and good, and Grandpa played. Julian watched and watched the door, but no frog hopped in. His lip began to shake.',
+    'Grandpa put his harmonica down. How many times did the frog come? he asked. One time, said Julian.',
+    'And how many soup nights have we had? asked Grandpa. Julian held up his fingers, and soon he ran out of them.',
+    'So many! he said. We do soup night again and again! The frog was only one time.',
+    'So Grandpa played, and Julian danced in his fuzzy slippers. He left the dish by the door, just in case.',
+    'What a family does again and again is called a tradition. A frog at supper came only one time.',
+  ],
+  audio: [
+    '[warmly] Every Friday night was soup night at Julian\'s house. [cheerful] They ate bean soup in fuzzy slippers, and Grandpa played his harmonica.',
+    '[calmly] One Friday, a little green frog hopped in at the back door. [playful] Hop, hop, hop, right past the table! [warmly] Julian laughed and laughed, and Mama let it back out.',
+    '[calmly] The next Friday, Julian set a dish of water by the back door. [in a small, sweet voice, hopeful] It is for the frog, he said. He comes to soup night.',
+    '[calmly] The soup was warm and good, and Grandpa played. [slowly] Julian watched and watched the door, but no frog hopped in. [sadly] His lip began to shake.',
+    '[pause] [calmly] Grandpa put his harmonica down. [in a deep, crinkly voice, gently] How many times did the frog come? he asked. [in a small, sweet voice, sadly] One time, said Julian.',
+    '[in a deep, crinkly voice, curious] And how many soup nights have we had? asked Grandpa. [calmly] Julian held up his fingers, and soon he ran out of them.',
+    '[in a small, sweet voice, surprised] So many! he said. We do soup night again and again! [in a small, sweet voice, thoughtful] The frog was only one time.',
+    '[cheerful] So Grandpa played, and Julian danced in his fuzzy slippers. [warmly] He left the dish by the door, just in case.',
+    '[slowly, warmly] What a family does again and again is called a tradition. A frog at supper came only one time.',
+  ],
+};
+// Pass OO (writer WC1). Two days on one blanket (alike-and-different-families, How families celebrate): two friends play big
+// family day in the yard with a bear and a rabbit. Each says how the day goes in her or his own family, with a food, a music and
+// something to wear, and they frown: whose way is the right way? The girl's dad, hanging the wash, asks only whether anything is
+// the same on both days, and the children are the ones who find it: both families dance after they eat, and in both a
+// grandparent tells a story. They set both foods out side by side and dance. The lesson's idea whole (some things are different,
+// some are the same, and that is okay), with the moral its two spoken lines. It is not the lesson's own families or things (Jia,
+// Amadou, dumplings, rice and fish, the flute, the kora, the red jacket, the boubou, lanterns, kites, tea, flowers, a camera, a
+// song). Cares: corn cakes, stuffed peppers, a fiddle, a tambourine, ribbons and vests are each named truly and said of that one
+// family alone; no religion, country, holiday or people is named, and neither way is called the usual one. Gwen and Hassan are
+// one-offs of this story.
+STORIES['alike-and-different-families'] = {
+  about: 'two friends playing big family day on a blanket, two ways to do it, and the two things both of their families do',
+  more: [{ serial: 'S4618', after: 2, alt: 'The girl and the boy frowning at each other across the blanket, the bear and the rabbit sitting between them' }, { serial: 'S4619', after: 3, alt: 'The girl\'s dad turning from the clothesline with a sheet in his hands and asking the two children something, both of them looking up at him' }, { serial: 'S4620', after: 5, alt: 'The girl and the boy pointing at each other with wide eyes and open mouths, both starting to smile' }, { serial: 'S4621', after: 6, alt: 'The girl dancing with the bear and the boy dancing with the rabbit on the rumpled blanket, play plates of pretend food set side by side' }],
+  title: 'Two days on one blanket', art: 'S4617', cast: [],
+  alt: 'A small girl and a small boy kneeling on a blanket in a yard with a toy bear, a toy rabbit and play plates, the girl\'s dad hanging the wash behind them',
+  words: [
+    'Gwen and Hassan spread a blanket in the yard. We can play big family day! said Gwen. Her bear and his rabbit sat down to eat.',
+    'First we eat corn cakes, said Gwen, and my uncle plays the fiddle. No, said Hassan. First we eat stuffed peppers, and my grandma shakes her tambourine.',
+    'We all wear yellow ribbons, said Gwen. We wear our new vests, said Hassan, and he folded his arms. They frowned. Whose way was the right way?',
+    'Gwen\'s dad was hanging the wash close by. Is anything the same on both of your days? he asked.',
+    'Gwen thought hard. After we eat, everybody dances, she said.',
+    'Hassan\'s eyes went wide. We dance too! he said. And then my grandpa tells us a story about when he was little. So does my nana! said Gwen.',
+    'So they set out pretend corn cakes and pretend peppers, side by side. Then the bear, the rabbit and the two friends danced until the blanket was a big mess.',
+    'Some things they do are different, and some are the same. Every family\'s day is a little different, and that is okay.',
+  ],
+  audio: [
+    '[warmly] Gwen and Hassan spread a blanket in the yard. [in a bright, bubbly voice, eager] We can play big family day! said Gwen. [calmly] Her bear and his rabbit sat down to eat.',
+    '[in a bright, bubbly voice, cheerful] First we eat corn cakes, said Gwen, and my uncle plays the fiddle. [in a quick, sure voice, firmly] No, said Hassan. First we eat stuffed peppers, and my grandma shakes her tambourine.',
+    '[in a bright, bubbly voice, firmly] We all wear yellow ribbons, said Gwen. [in a quick, sure voice, firmly] We wear our new vests, said Hassan, [calmly] and he folded his arms. They frowned. [curious] Whose way was the right way?',
+    '[pause] [calmly] Gwen\'s dad was hanging the wash close by. [in a low, easy voice, curious] Is anything the same on both of your days? he asked.',
+    '[slowly] Gwen thought hard. [in a bright, bubbly voice, thoughtful] After we eat, everybody dances, she said.',
+    '[calmly] Hassan\'s eyes went wide. [in a quick, sure voice, surprised] We dance too! he said. And then my grandpa tells us a story about when he was little. [in a bright, bubbly voice, delighted] So does my nana! said Gwen.',
+    '[cheerful] So they set out pretend corn cakes and pretend peppers, side by side. [joyful] Then the bear, the rabbit and the two friends danced until the blanket was a big mess.',
+    '[slowly, warmly] Some things they do are different, and some are the same. Every family\'s day is a little different, and that is okay.',
+  ],
+};
+// Pass OO (writer WC1). Puddles, here I come! (at-the-store): a girl's rain boots pinch, so she and her grandma go to the shoe
+// store, which sells shoes and boots. She chooses shiny red boots, pulls them on with her grandma's help and marches for the door:
+// she chose them, so they are hers. Her grandma takes her hand and asks only what comes next, and the girl is the one who sees
+// the store helper by the counter and says they did not pay. Until they pay, the boots still belong to the store. She hands
+// over the money her grandma gives her, the store helper puts her old boots in a bag, and she wears the new ones home through
+// every puddle, holding her grandma's hand. The lesson's three steps in order (choose, pay, take it home), its customer and its
+// store helper, with the moral its spoken sentences. It is not the lesson's own scene (Etta and her dad buying bread). Cares:
+// no price is named and nothing says what a family has; the girl stays close to her grown-up, who is beside her at the counter
+// with the store helper and on the sidewalk; the boots are new only because her feet grew. Lydia is a one-off of this story.
+STORIES['at-the-store'] = {
+  about: 'shiny red rain boots, a girl who marches for the door of the shoe store, and the step she left out',
+  more: [{ serial: 'S4623', after: 1, alt: 'The girl on the bench with one shiny red boot on and her grandma helping her pull on the other, the old yellow boots on the floor' }, { serial: 'S4624', after: 2, alt: 'The girl marching toward the glass door of the shoe store in the shiny red boots, her arms swinging, her grandma right behind her with one hand out, the store helper at the counter' }, { serial: 'S4625', after: 5, alt: 'The girl on her tiptoes at the counter, handing the money up to the store helper, her grandma right beside her, the old yellow boots going into a paper bag' }, { serial: 'S4626', after: 6, alt: 'The girl stomping in a puddle on the sidewalk in the shiny red boots and holding her grandma\'s hand, her grandma carrying the paper bag' }],
+  title: 'Puddles, here I come!', art: 'S4622', cast: [],
+  alt: 'A small girl sitting on a low bench in a shoe store and tugging off a yellow rain boot, her grandma beside her, shelves of shoes and boots behind them',
+  words: [
+    'Lydia\'s feet had grown again. Her rain boots pinched, so she and Grandma went to the shoe store.',
+    'Lydia saw them right away, a pair of shiny red boots. I choose these! she said, and Grandma helped her pull them on.',
+    'Stomp, stomp, stomp! Lydia marched off toward the door in her new boots, singing as she went. Puddles, here I come!',
+    'Wait for me, said Grandma, and she took Lydia\'s hand. Whose boots are those? Mine, said Lydia, because I chose them!',
+    'You did choose them, said Grandma. What comes next? Lydia looked back at the store helper, who stood by the counter. Oh! she said. We did not pay!',
+    'Until we pay, they still belong to the store, said Grandma. So she gave Lydia the money, and Lydia gave it to the store helper. He put her old boots in a bag.',
+    'Now are they mine? asked Lydia. Now they are yours, said Grandma. Lydia held Grandma\'s hand all the way home, and she stomped in every puddle on the sidewalk.',
+    'A customer is a person who buys something! First we choose, next we pay, and last we take it home.',
+  ],
+  audio: [
+    '[warmly] Lydia\'s feet had grown again. [calmly] Her rain boots pinched, so she and Grandma went to the shoe store.',
+    '[calmly] Lydia saw them right away, a pair of shiny red boots. [in a big, bouncy voice, delighted] I choose these! she said, [calmly] and Grandma helped her pull them on.',
+    '[playful] Stomp, stomp, stomp! [calmly] Lydia marched off toward the door in her new boots, singing as she went. [in a big, bouncy voice, joyful] Puddles, here I come!',
+    '[in a warm, slow voice, gently] Wait for me, said Grandma, [calmly] and she took Lydia\'s hand. [in a warm, slow voice, curious] Whose boots are those? [in a big, bouncy voice, proud] Mine, said Lydia, because I chose them!',
+    '[in a warm, slow voice, gently] You did choose them, said Grandma. What comes next? [pause] [slowly] Lydia looked back at the store helper, who stood by the counter. [in a big, bouncy voice, surprised] Oh! she said. We did not pay!',
+    '[in a warm, slow voice, gently] Until we pay, they still belong to the store, said Grandma. [calmly] So she gave Lydia the money, and Lydia gave it to the store helper. He put her old boots in a bag.',
+    '[in a big, bouncy voice, hopeful] Now are they mine? asked Lydia. [in a warm, slow voice, warmly] Now they are yours, said Grandma. [cheerful] Lydia held Grandma\'s hand all the way home, and she stomped in every puddle on the sidewalk.',
+    '[slowly, warmly] A customer is a person who buys something! First we choose, next we pay, and last we take it home.',
+  ],
+};
+// Pass OO (writer WC1). A very full tent (what-people-need): on a rainy night a boy and his nana put up a little tent in the
+// living room, and she tells him to pack what he needs. He packs his robot, his dump truck, his dinosaur and his big ball, and
+// the tent is full. Then he is thirsty, and the robot has no water; his tummy rumbles, and the dinosaur is no help; the floor is
+// cold. One toy goes out for each need that comes in, a water bottle, a jam sandwich from his nana and a warm sweater, and he
+// is the one who names them, water, food and clothing, and then shelter, when his nana points up at the roof the rain drums on.
+// The robot stays, since it is just for fun, and fun can come too. Every fact is the lesson's (a need is something we must have
+// to live and grow; water when we are thirsty, food when we are hungry, clothing to keep warm, shelter to stay safe and dry; a
+// toy is fun, and we can live and grow without it), and the moral opens on its spoken sentence. It is not the lesson's own scene
+// (Ilan and his dad at the table, the storm story, the park). Cares: the water, the food and the sweater are always a few steps
+// away in his own home, so no child goes without and no family has less; the ball is bigger than his head and the toys are big
+// ones with no small parts; nobody is outside in the rain. Marcel is a one-off of this story.
+STORIES['what-people-need'] = {
+  about: 'a little tent in the living room on a rainy night, four toys that fill it up, and what a boy finds he needs in there',
+  more: [{ serial: 'S4628', after: 1, alt: 'The little tent stuffed full with a robot, a dump truck, a dinosaur and a big bouncy ball, the boy squeezed in among them' }, { serial: 'S4629', after: 3, alt: 'The boy in the tent with his water bottle in one hand and a jam sandwich on a plate from his nana, the ball and the dinosaur outside on the rug' }, { serial: 'S4630', after: 4, alt: 'The boy in the tent pulling a warm, fuzzy sweater over his head, the dump truck outside on the rug with the ball and the dinosaur' }, { serial: 'S4631', after: 7, alt: 'The boy in his fuzzy sweater hugging his robot in the tent, his nana peeking in at the door and smiling, rain on the window' }],
+  title: 'A very full tent', art: 'S4627', cast: [],
+  alt: 'A small boy and his nana putting up a little play tent on the living room rug, rain on the window behind them',
+  words: [
+    'Rain tapped on the window, so Marcel and Nana put up a tent in the living room. Tonight they would camp inside.',
+    'Pack what you need, said Nana, so Marcel packed. In went his robot, his dump truck, his dinosaur and his big bouncy ball, and the tent was full!',
+    'Marcel squeezed in beside the ball. All that packing had made him thirsty, and he looked at his robot. The robot had no water.',
+    'He pushed the ball out and carried in his water bottle. Then his tummy rumbled, and the dinosaur was no help. Out it went, and Nana passed in a jam sandwich.',
+    'The floor felt cold. Out went the dump truck, and in came his warm, fuzzy sweater.',
+    'Nana peeked in. That is not much, she said. It is what I need, said Marcel. Water, food and clothing!',
+    'Nana pointed up, where the rain drummed on the roof. And shelter! he said.',
+    'What about your robot? asked Nana. He is just for fun, said Marcel, and he hugged the robot. But fun can come too.',
+    'A need is something we must have to live and grow. A toy is fun, but it is not a need.',
+  ],
+  audio: [
+    '[warmly] Rain tapped on the window, so Marcel and Nana put up a tent in the living room. [calmly] Tonight they would camp inside.',
+    '[in a merry, crackly voice, cheerful] Pack what you need, said Nana, [calmly] so Marcel packed. [playful] In went his robot, his dump truck, his dinosaur and his big bouncy ball, and the tent was full!',
+    '[calmly] Marcel squeezed in beside the ball. All that packing had made him thirsty, and he looked at his robot. [thoughtful] The robot had no water.',
+    '[pause] [calmly] He pushed the ball out and carried in his water bottle. [playful] Then his tummy rumbled, and the dinosaur was no help. [calmly] Out it went, and Nana passed in a jam sandwich.',
+    '[calmly] The floor felt cold. [warmly] Out went the dump truck, and in came his warm, fuzzy sweater.',
+    '[calmly] Nana peeked in. [in a merry, crackly voice, curious] That is not much, she said. [in a soft, husky voice, proud] It is what I need, said Marcel. Water, food and clothing!',
+    '[calmly] Nana pointed up, where the rain drummed on the roof. [in a soft, husky voice, delighted] And shelter! he said.',
+    '[in a merry, crackly voice, curious] What about your robot? asked Nana. [in a soft, husky voice, warmly] He is just for fun, said Marcel, [calmly] and he hugged the robot. [in a soft, husky voice, cheerful] But fun can come too.',
+    '[slowly, warmly] A need is something we must have to live and grow. A toy is fun, but it is not a need.',
+  ],
+};
+// Pass OO (writer WC1). Two things, one bag (things-we-buy, Things we buy, help we pay for): a girl and her uncle walk her bike
+// to the bike shop, where a woman fixes its chain and her uncle pays, and on the way home he pays for a bunch of bananas. At
+// home she tells her grandpa they paid for two things, tips the bag over, and only bananas come out. She shakes the bag: where is
+// the other thing? Her uncle only asks what they paid for at the bike shop, and she is the one who rides across the yard, sees
+// the chain stay on, and says it is not a thing at all, they paid for the fixing. Her uncle gives it its name, a service, work
+// someone does for us; her grandpa names the bananas a good, which we can hold; and she is the one who will use it. Every fact
+// is the lesson's (a good is a thing we buy and can hold; fixing a bike is a service; a consumer is a person who uses or buys
+// goods and services, so the one who buys and the one who uses are both consumers), and the moral opens on its spoken sentence.
+// It is not the lesson's own scene (Paz, the bread, the bus ride and the haircut; its bike has a bent wheel). Cares: no price is
+// named; her uncle is beside her at the shop and on the sidewalk; she rides in her own yard, in a helmet, with two grown-ups by.
+// Imani is a one-off of this story.
+STORIES['things-we-buy'] = {
+  about: 'a bike chain that kept slipping off, a bag with only bananas in it, and the other thing a girl and her uncle paid for',
+  more: [{ serial: 'S4633', after: 1, alt: 'The girl and her uncle at a fruit stand on the sidewalk, her uncle putting a bunch of bananas into a paper bag, the girl holding her bike beside him' }, { serial: 'S4634', after: 3, alt: 'The girl on the porch peering down into the empty paper bag, the bananas lying on the porch step, her grandpa and her uncle watching' }, { serial: 'S4635', after: 4, alt: 'The girl in her helmet pedaling her little bike across the yard, the chain on, her uncle and her grandpa watching from the porch' }, { serial: 'S4636', after: 6, alt: 'The girl sitting on the porch step with a peeled banana, her bike beside her, her grandpa and her uncle sitting with her' }],
+  title: 'Two things, one bag', art: 'S4632', cast: [],
+  alt: 'A small girl and her uncle in a bike shop, watching a woman in overalls kneel beside the girl\'s little bike with its chain hanging loose',
+  words: [
+    'The chain on Imani\'s bike kept slipping off. So she and her uncle walked it to the bike shop, and a woman there fixed it. Uncle paid her.',
+    'On the way home, they stopped for bananas. Uncle paid for those too, and into a paper bag they went.',
+    'Grandpa was waiting on the porch. We paid for two things! said Imani. She tipped the bag over, and out came the bananas.',
+    'Imani shook the bag, and then she looked inside it, all the way to the bottom. Where is the other thing? she asked. We paid two times!',
+    'Uncle only smiled. What did we pay for at the bike shop? he asked. Imani put on her helmet, and she pedaled across the yard. The chain stayed on!',
+    'It is not a thing at all! she called. We paid for the fixing!',
+    'That is called a service, said Uncle, because it is work someone does for us. Grandpa held up a banana. This is a good, since we can hold it, he said. Who will use it? Me! said Imani.',
+    'A consumer is a person who uses or buys goods and services. Uncle bought them, and Imani used them!',
+  ],
+  audio: [
+    '[warmly] The chain on Imani\'s bike kept slipping off. [calmly] So she and her uncle walked it to the bike shop, and a woman there fixed it. Uncle paid her.',
+    '[calmly] On the way home, they stopped for bananas. [cheerful] Uncle paid for those too, and into a paper bag they went.',
+    '[calmly] Grandpa was waiting on the porch. [in a clear, lively voice, proud] We paid for two things! said Imani. [calmly] She tipped the bag over, and out came the bananas.',
+    '[slowly] Imani shook the bag, and then she looked inside it, all the way to the bottom. [in a clear, lively voice, puzzled] Where is the other thing? she asked. We paid two times!',
+    '[pause] [calmly] Uncle only smiled. [in a low, cheerful voice, curious] What did we pay for at the bike shop? he asked. [calmly] Imani put on her helmet, and she pedaled across the yard. The chain stayed on!',
+    '[in a clear, lively voice, delighted] It is not a thing at all! she called. We paid for the fixing!',
+    '[in a low, cheerful voice, warmly] That is called a service, said Uncle, because it is work someone does for us. [calmly] Grandpa held up a banana. [in a deep, gentle voice, playful] This is a good, since we can hold it, he said. Who will use it? [in a clear, lively voice, joyful] Me! said Imani.',
+    '[slowly, warmly] A consumer is a person who uses or buys goods and services. Uncle bought them, and Imani used them!',
+  ],
+};
+// End of pass OO (writer WC1).
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

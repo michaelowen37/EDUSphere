@@ -17957,13 +17957,13 @@ function EduSphereScreens() {
       <div className="edu-page" style={{ ...page }}><PageChrome idleWarning={idleWarning} logoutIn={logoutIn} walkthrough={!!(record && record.preview)} /><div className={`edu-wrap edu-map${onlyKey ? ' edu-map-alone' : ''}`} style={{ ...wrap }}>
         <button type="button" className="edu-no-print" onClick={() => setScreen('educator-pick')} style={{ ...linkBtn }}>Back to Classroom</button>
         <h1 style={{ fontSize: 24, margin: '12px 0 4px', textAlign: 'center' }}>Standards map</h1>
-        <p style={{ color: C.muted, margin: '0 0 8px', fontSize: 15, textAlign: 'center' }}>
+        <p style={{ color: C.muted, margin: '0 0 8px', fontSize: 15, textAlign: 'center', textWrap: 'balance' }}>
           <CodesNote text={stateCode && fw !== 'CCSS' ? `${stateFor(stateCode).name}'s standards, grade by grade, and the lessons that teach them (${FRAMEWORKS[fw].name}; pre-K's are the ${frameworkName(fw, 'PK4')}).` : `Standards, grade by grade, and the lessons that teach them (${FRAMEWORKS.CCSS.name}; pre-K's are the ${frameworkName('CCSS', 'PK4')}).`} />
         </p>
-        {/* What in part means, once a page, and where an educator reads which part: every lesson prints its source line at its foot. */}
-        <p className="edu-map-note" data-in-part-note="" style={{ color: C.muted, margin: '0 0 16px', fontSize: 14, textAlign: 'center' }}><CodesNote text={`${IN_PART_WORDS} The source line at the foot of the lesson says which part.`} /></p>
+        {/* Balanced, so no width and no paper leaves one or two words alone on a line. What in part means, once a page, and where an educator reads which part: every lesson prints its source line at its foot. */}
+        <p className="edu-map-note" data-in-part-note="" style={{ color: C.muted, margin: '0 0 16px', fontSize: 14, textAlign: 'center', textWrap: 'balance' }}><CodesNote text={`${IN_PART_WORDS} The source line at the foot of the lesson says which part.`} /></p>
         {/* From kindergarten up the Common Core side does not list every standard yet, and says so on the screen and on paper. */}
-        {plan.some((e) => planIsShort(e, fw)) && <p className="edu-map-note" data-short-list="" style={{ color: C.muted, margin: '0 0 16px', fontSize: 14, textAlign: 'center' }}><CodesNote text={SHORT_LIST_WORDS} /></p>}
+        {plan.some((e) => planIsShort(e, fw)) && <p className="edu-map-note" data-short-list="" style={{ color: C.muted, margin: '0 0 16px', fontSize: 14, textAlign: 'center', textWrap: 'balance' }}><CodesNote text={SHORT_LIST_WORDS} /></p>}
         {/* On paper only: which side of the switch below this print holds. */}
         {anyElectives && <p className="edu-print-only edu-map-note" data-map-side="" style={{ textAlign: 'center' }}>{electives ? 'Electives' : 'Core courses'}</p>}
         {mapOrder === 'grade' && anyElectives && <SegToggle options={[['core', 'Core'], ['electives', 'Electives']]} value={mapKind} onChange={setMapKind} ariaLabel="Core courses or electives" />}
@@ -20085,7 +20085,7 @@ function EduSphereScreens() {
           const done = rows.filter((m) => m.mastered).length;
           return (
             // The courses that drop out of the fold wear the soft green so they read apart from the bar above them (2026-09-29, Mikey).
-            <div key={course.id} style={{ ...card, padding: 0, overflow: 'hidden', background: C.greenSoft }}>
+            <div key={course.id} data-progress-course="" style={{ ...card, padding: 0, overflow: 'hidden', background: C.greenSoft }}>
               <button type="button" onClick={() => toggleSubjectPanel(course.id)} aria-expanded={open}
                 style={{ fontFamily: FONT, width: '100%', textAlign: 'left', background: 'transparent', border: 'none', padding: 16, cursor: 'pointer', color: C.ink }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>

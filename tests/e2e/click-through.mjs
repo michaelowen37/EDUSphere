@@ -39,10 +39,10 @@ const tap = async (label) => { await page.getByRole('button', { name: label, exa
 // on paper is read then (at) and again once the page has settled (settled): the two must be the same words. Numbers are left out, since
 // a clock may tick between them. leave keeps the page as the print left it, for a caller that reads its PDF next.
 const printedAtOnce = async (label, leave = false) => {
-  await page.evaluate(() => { window.__onPaper = () => { const c = document.querySelector('#root').cloneNode(true); for (const x of c.querySelectorAll('.edu-no-print')) x.remove(); return c.textContent.replace(/\d+/g, ''); };
-    window.__wasPrint = window.print; window.__printed = []; window.print = () => { window.dispatchEvent(new Event('beforeprint')); window.__printed.push(window.__onPaper()); }; });
+  await page.evaluate(() => { window.__onPaper = () => { const c = document.querySelector('#root').cloneNode(true); for (const x of c.querySelectorAll('.edu-no-print')) x.remove(); return c.textContent.replace(/\d+/g, ''); }; window.__courses = () => document.querySelectorAll('[data-progress-course]').length;
+    window.__wasPrint = window.print; window.__printed = []; window.print = () => { window.dispatchEvent(new Event('beforeprint')); window.__printed.push(window.__onPaper()); window.__coursesAt = window.__courses(); }; });
   await tap(label); await page.waitForFunction(() => window.__printed.length > 0, null, { timeout: 15000 }).catch(() => {}); await page.waitForTimeout(400);
-  const got = await page.evaluate(() => { const r = { times: window.__printed.length, at: window.__printed[0] || '', settled: window.__onPaper() }; window.print = window.__wasPrint; return r; });
+  const got = await page.evaluate(() => { const r = { times: window.__printed.length, at: window.__printed[0] || '', settled: window.__onPaper(), courses: window.__coursesAt }; window.print = window.__wasPrint; return r; });
   if (!leave) { await page.evaluate(() => window.dispatchEvent(new Event('afterprint'))); await page.waitForTimeout(150); }
   return { ...got, whole: got.times === 1 && got.at.length > 0 && got.at === got.settled };
 };
@@ -996,9 +996,9 @@ ok('a saved note shows on the report with its date', (await text()).includes('Re
   ok('input fields keep the light palette whatever the device theme', box.bg === 'rgb(255, 255, 255)' && box.color === 'rgb(31, 45, 36)'); }
 // Printing the report with its own button, Progress by course folded: every course opens with each module's story before the printer takes
 // the page, and the other-courses, raw-data and reset parts stay off it.
-{ const LESSON = /read through this lesson|practiced it|has not opened/; const folded = !LESSON.test(await page.evaluate(() => document.querySelector('#root').textContent));
+{ const drawn = () => page.evaluate(() => document.querySelectorAll('[data-progress-course]').length); const folded = (await drawn()) === 0;
   const x = await printedAtOnce('Print this report', true);
-  ok('Print this report, with Progress by course folded, hands the printer every course and lesson at once (pass ON; the button had printed the heading with nothing under it)', folded && x.whole && LESSON.test(x.at), { folded, ...paperInfo(x), lessons: LESSON.test(x.at) });
+  ok('Print this report, with Progress by course folded, hands the printer every course and lesson at once (pass ON; the button had printed the heading with nothing under it)', folded && x.whole && x.courses > 0 && x.courses === (await drawn()), { folded, ...paperInfo(x), courses: x.courses });
   await page.emulateMedia({ media: 'print' }); await page.waitForTimeout(150);
   await page.pdf({ path: 'tests/e2e/out/report.pdf', format: 'Letter', printBackground: true });
   const pdfText = execSync('pdftotext tests/e2e/out/report.pdf -').toString();
@@ -1008,7 +1008,7 @@ await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
 await page.emulateMedia({ media: 'screen' });
 await page.waitForTimeout(200);
 // Once the print has closed the page is as it was, and a phone that never says so is put back by the next tap.
-{ const drawn = () => page.evaluate(() => /read through this lesson|practiced it|has not opened/.test(document.querySelector('#root').textContent)); const closed = await drawn();
+{ const drawn = () => page.evaluate(() => document.querySelectorAll('[data-progress-course]').length > 0); const closed = await drawn();
   await page.evaluate(() => { window.__wasPrint = window.print; window.print = () => {}; }); await tap('Print this report'); await page.waitForTimeout(200); const asked = await drawn();
   await page.mouse.click(4, 300); await page.waitForTimeout(200); const after = await drawn(); await page.evaluate(() => { window.print = window.__wasPrint; });
   ok('the report folds back after its print, and by the next tap where a print never says it has closed (pass ON)', !closed && asked && !after, { closed, asked, after }); }

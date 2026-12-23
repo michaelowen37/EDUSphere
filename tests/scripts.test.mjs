@@ -157,6 +157,10 @@ const PICTURE_NAMES = {
   // the word or two that tell it (oo7Heard: grass and paper, a nest taken, a can recycled); that what the line says of it is so, the rules
   // test's truth judge reads (oo7tLesson).
   care: { every: true, unnamed: (h, said) => L.oo7Tokens(h).filter((t) => !L.oo7Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.oo7Name(t)) },
+  // Things to build with, tools and things built (pass OO, engineer EB3: What can we build with? and Tools to build with): a line names every
+  // one its picture shows, each by its own word (oo8Heard, oo8Nouns); that the picture shows what the line says of it, the rules test's
+  // truth judge reads (oo8tLesson).
+  craft: { every: true, unnamed: (h, said) => L.oo8Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo8Heard(t)})\\b`, 'i').test(said)).map((t) => L.oo8Said(`craft:${t}`)) },
 };
 // Every other kind a lesson line shows, with its reason: none is a drawn thing a word names. A pair and a row are on neither list, since
 // they only hold other pictures, which the judge walks into.

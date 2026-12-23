@@ -14087,6 +14087,10 @@ export const COLOR_PAGES = {
   'what-the-earth-gives-us': ['D396', 'A sandcastle with a flag on top beside a low wall of big rocks, a carrot growing in a garden bed and a watering can next to it, drawn as an outline to color'],
   'care-for-the-outdoors': ['D397', 'A trash can with an open top in the grass beside a small tree with one nest on a branch and three big flowers growing in front, drawn as an outline to color'],
   'use-it-again': ['D398', 'A cardboard box made into a garage with one toy car parked in its open door, and beside it one jar full of fat crayons, drawn as an outline to color'],
+  // Pass OO (engineer EB3), What can we build with? and Tools to build with: pre-K 3's tower beside a blanket tent, and pre-K 4's box house
+  // with its flag. No people, nothing small, no scissors, and nothing carries a letter or a numeral.
+  'what-can-we-build-with': ['D399', 'A tall tower of four big toy blocks beside a tent made of a blanket over two chairs, a teddy bear sitting in front of the tent, drawn as an outline to color'],
+  'tools-to-build-with': ['D400', 'A little cardboard box house with a pointed roof and a flag on top, a big paintbrush and a big crayon on the ground beside it, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

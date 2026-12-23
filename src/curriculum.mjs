@@ -477,7 +477,7 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK3.V.A.9', text: 'Child uses objects or pictorial models to represent real world addition problems up to 5 with support.', moduleIds: ['one-more-one-fewer'] },
       { framework: 'TEKS', code: 'PK3.V.A.10', text: 'Child uses objects or pictorial models to represent real world subtraction problems up to 5 with support.', moduleIds: ['one-more-one-fewer'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.6', text: 'Understands addition as adding to and understands subtraction as taking away from.', moduleIds: ['one-more-one-fewer'] },
-      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['red-and-blue', 'yellow-and-green', 'shadow-play', 'look-up-at-the-sky', 'push-and-pull', 'what-is-the-weather', 'babies-grow-up', 'care-for-a-living-thing', 'rocks-soil-sand-water', 'care-for-the-outdoors'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['red-and-blue', 'yellow-and-green', 'shadow-play', 'look-up-at-the-sky', 'push-and-pull', 'what-is-the-weather', 'babies-grow-up', 'care-for-a-living-thing', 'rocks-soil-sand-water', 'care-for-the-outdoors', 'what-can-we-build-with'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['red-and-blue', 'yellow-and-green', 'find-the-match', 'match-the-animals', 'tools-help-us-look'] },
       // Pass OM (engineer E2): Our class graph reads a picture graph's data with the voice as the adult assistance and draws a conclusion,
       // which row has more, in part (its 36 to 48 month progression; the child's own simple descriptions of results in talk are the child's own).
@@ -676,6 +676,10 @@ const PREK_TAUGHT = [
       // a nest left where they are, with a grown-up each time, in part (the child's own exploring of ways to care outdoors, which the turn
       // asks for with a grown-up, waits; EARMARKS E12); it joins the P-SCI 1 row above.
       { framework: 'TEKS', code: 'PK3.VI.D.4', text: 'Child explores ways to care for the environment with support.', moduleIds: ['care-for-the-outdoors'] },
+      // Pass OO (engineer EB3): What can we build with?, what a block, a box, paper, play dough and a blanket can each do and what is made of
+      // each, told by a tap, in part (the child's own building with real materials is the child's own, which the turn asks for with a
+      // grown-up, EARMARKS E12); it joins the P-SCI 1 row above.
+      { framework: 'TEKS', code: 'PK3.VI.E.1', text: 'Child explores a variety of materials to build or create.', moduleIds: ['what-can-we-build-with'] },
       // Pass OO (engineer EA2): Ask a question, asking when we want to know, a sentence that asks and one that tells, and the asking words
       // what, where and who, each told by a tap, in part (the child's own asking aloud, which the app cannot hear, is the child's own, which
       // the turn asks for with a grown-up, EARMARKS E12), with Head Start's P-SCI 4 and P-ATL 11 at 36 to 48 months in part.
@@ -905,6 +909,10 @@ const PREK_TAUGHT = [
       // class's own bin, in part (the child's own taking part, which the turn asks for with a grown-up, waits; EARMARKS E13); it joins the
       // P-SCI 3 row below, since the lesson sorts things into the recycling bin and the trash can.
       { framework: 'TEKS', code: 'PK4.VI.D.4', text: 'Child participates in caring for the environment.', moduleIds: ['use-it-again'] },
+      // Pass OO (engineer EB3): Tools to build with, the tool and the material that fit a job, and what goes wrong when one does not, each
+      // chosen by a tap, in part (choosing and using real ones is the child's own, which the turn asks for with a grown-up, EARMARKS E13);
+      // it joins the P-SCI 1 row below.
+      { framework: 'TEKS', code: 'PK4.VI.E.1', text: 'Child selects and uses appropriate tools and materials to build or create.', moduleIds: ['tools-to-build-with'] },
       // Pass OO (engineer EA2): Ask about what you see, looking closely, saying what is seen and choosing the question that goes with it, with
       // what, where, who, why and how, each told by a tap, in part (the child's own asking from the child's own observations waits,
       // EARMARKS E13), with Head Start's P-SCI 4 and P-ATL 11 at 48 to 60 months in part.
@@ -917,7 +925,7 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK4.VI.A.3', text: 'Child makes predictions and conducts simple investigations with support.', moduleIds: ['guess-then-try'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.4', text: 'Asks a question, gathers information, and makes predictions.', moduleIds: ['guess-then-try'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.5', text: 'Plans and conducts investigations and experiments.', moduleIds: ['guess-then-try'] },
-      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['colours', 'where-shadows-fall', 'sun-moon-clouds-stars', 'start-stop-turn', 'day-night-seasons', 'how-living-things-change', 'what-living-things-need', 'what-the-earth-gives-us'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['colours', 'where-shadows-fall', 'sun-moon-clouds-stars', 'start-stop-turn', 'day-night-seasons', 'how-living-things-change', 'what-living-things-need', 'what-the-earth-gives-us', 'tools-to-build-with'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['match-the-vehicles', 'match-the-things', 'match-the-land-animals', 'which-is-heavier', 'the-right-science-tool', 'use-it-again'] },
       // Pass OM (engineer E2): Reading a picture graph reads a graph's data, draws conclusions and communicates a result in a sentence, in part
       // (its 48 to 60 month progression; comparing results to a prediction, new questions or designs, and the child's own communicating wait).

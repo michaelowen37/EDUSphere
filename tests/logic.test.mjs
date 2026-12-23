@@ -3215,7 +3215,7 @@ const om6tMoon = (q) => { if (q.visual || q.prompt !== 'Which picture shows the 
 // own patterns; and which way a thing moves, which side the hand or the foot is on, what is in a rolling ball's way and how far a pushed
 // thing stopped are measured on the drawing on1Scene makes (the arrow's ends, the hand's and the thing's middles, the wall's place), then
 // judged by the lessons' own rules: a push or a kick moves a thing away from the hand or the foot, a pull brings it toward the hand, a
-// thing nobody pushes or pulls stays still, hands stop a rolling ball, a kick sends it back, a ball nothing stops rolls on, a thing that
+// thing nothing pushes or pulls stays still, hands stop a rolling ball, a kick sends it back, a ball nothing stops rolls on, a thing that
 // is hit starts to move the way the bump goes, a wall sends a ball back, and a hard push sends a thing farther than a gentle one. Each
 // derivation gives null for a question it cannot read, or whose answer is not the one tile that fits.
 const ON1T_THINGS = { ball: 'ball', blue: 'blue ball', box: 'box', wagon: 'wagon', car: 'toy car' };
@@ -3266,23 +3266,23 @@ const on1tName = (q) => { const m = /^Dalia moves (?:the|her) (box|wagon|toy car
   if ((on1tRead(p) || {}).t !== on1tByName(m[1]) || on1tDrawn(p).t !== on1tByName(m[1])) return null; const h = on1tHow(p); return h === 'away' ? 'Push' : h === 'toward' ? 'Pull' : null; };
 // Yes or no (pre-K 3): will a thing move or stay still, told who pushes or pulls it over a picture of the hand about to; is this a push
 // or a pull, under a drawing of one.
-const ON1T_YN3_TOLD = { 'Nobody pushes or pulls the ball.': ['none', 'ball'], 'Nobody pushes or pulls the box.': ['none', 'box'], 'Dalia pushes the ball.': ['push', 'ball'], 'Dalia pushes the box.': ['push', 'box'], 'Dalia pulls the box.': ['pull', 'box'] };
+const ON1T_YN3_TOLD = { 'Nothing pushes or pulls the ball.': ['none', 'ball'], 'Nothing pushes or pulls the box.': ['none', 'box'], 'Dalia pushes the ball.': ['push', 'ball'], 'Dalia pushes the box.': ['push', 'box'], 'Dalia pulls the box.': ['pull', 'box'] };
 const on1tYesNo3 = (q) => { if (JSON.stringify([...q.choices].sort()) !== '["No","Yes"]') return null; const p = on1tPic(q); if (!p) return null; let m;
   if ((m = /^Is this a (push|pull)\?$/.exec(q.prompt || '')) && !q.story) { const h = on1tHow(p); if (!h) return null; return (h === 'away') === (m[1] === 'push') ? 'Yes' : 'No'; }
   if (!on1tOwn(ON1T_YN3_TOLD, q.story)) return null; const [act, t] = ON1T_YN3_TOLD[q.story]; const a = on1tAbout(p); if (!a || a.act !== act || a.t !== t) return null;
   if (q.prompt === 'Will it move?') return act === 'none' ? 'No' : 'Yes'; if (q.prompt === 'Will it stay still?') return act === 'none' ? 'Yes' : 'No'; return null; };
-// Listen, Dalia pushes the wagon (pulls it by what a hand holds, or nobody pushes or pulls it): which picture shows it now? Of the thing
+// Listen, Dalia pushes the wagon (pulls it by what a hand holds, or nothing pushes or pulls it): which picture shows it now? Of the thing
 // pushed, pulled and still, the one drawn as told.
 const on1tTold = (q) => { if (q.visual || q.choices.length !== 3) return null; let m; let act = null; let w = null;
   if ((m = new RegExp(`^Listen\\. Dalia pushes the ${ON1T_W}\\.$`).exec(q.story || ''))) { act = 'away'; w = m[1]; }
   else if ((m = new RegExp(`^Listen\\. Dalia pulls the ${ON1T_W} by its (rope|handle|string)\\.$`).exec(q.story || ''))) { if (ON1T_HELD[on1tByName(m[1])] !== m[2]) return null; act = 'toward'; w = m[1]; }
-  else if ((m = new RegExp(`^Listen\\. Nobody pushes or pulls the ${ON1T_W}\\.$`).exec(q.story || ''))) { act = 'still'; w = m[1]; }
+  else if ((m = new RegExp(`^Listen\\. Nothing pushes or pulls the ${ON1T_W}\\.$`).exec(q.story || ''))) { act = 'still'; w = m[1]; }
   const t = on1tByName(w); if (!t || q.prompt !== `Which picture shows the ${w} now?`) return null;
   return on1tOne(q, (c) => { const r = on1tRead(c); if (!r || r.t !== t || on1tDrawn(c).t !== t) return null; return on1tStill(c) ? (on1tDrawn(c).by ? 'held' : 'still') : on1tHow(c); }, (h) => h === act); };
-// The thing is still; Hiro pushes it (kicks the ball, pulls the box by its rope, or nobody pushes or pulls it): which picture shows it now? Of the thing
+// The thing is still; Hiro pushes it (kicks the ball, pulls the box by its rope, or nothing pushes or pulls it): which picture shows it now? Of the thing
 // going left, going right and still, the one the rule gives from the drawn side.
 const ON1T_START = { 'The ball is still. Hiro pushes it.': ['push', 'ball'], 'The ball is still. Hiro kicks it.': ['kick', 'ball'], 'The box is still. Hiro pushes it.': ['push', 'box'], 'The box is still. Hiro pulls it by its rope.': ['pull', 'box'],
-  'The ball is still, and nobody pushes or pulls it.': ['none', 'ball'], 'The box is still, and nobody pushes or pulls it.': ['none', 'box'] };
+  'The ball is still, and nothing pushes or pulls it.': ['none', 'ball'], 'The box is still, and nothing pushes or pulls it.': ['none', 'box'] };
 const on1tGoes = (t) => (c) => { const r = on1tRead(c); if (!r || r.t !== t || (r.kind !== 'go' && r.kind !== 'thing')) return null; const d = on1tDrawn(c); return d.t === t && !d.by ? d.way || 'still' : null; };
 const on1tStart = (q) => { const p = on1tPic(q); if (!p || !on1tOwn(ON1T_START, q.story) || q.choices.length !== 3) return null; const [act, t] = ON1T_START[q.story]; const a = on1tAbout(p);
   if (!a || a.act !== act || a.t !== t || q.prompt !== `Which picture shows the ${ON1T_THINGS[t]} now?`) return null; const want = act === 'none' ? 'still' : on1tSends(act, a.side); return on1tOne(q, on1tGoes(t), (w) => w === want); };
@@ -3367,8 +3367,9 @@ const ON2T_CLUE = { 'Flowers bloom, and the trees get new leaves.': 'spring', 'I
 const on2tHeard = (story) => String(story || '').replace(/^Listen\. /, '');
 // A run of days and nights heard (Day, then night, then day): what comes next, the other one, when they take turns.
 const on2tDayRun = (story) => { const w = (on2tHeard(story).match(/\b(?:day|night)\b/gi) || []).map((x) => x.toLowerCase()); return w.length >= 3 && w.every((x, i) => i === 0 || x !== w[i - 1]) ? (w[w.length - 1] === 'day' ? 'night' : 'day') : null; };
-// A run of seasons heard in order (Spring, then summer, then fall): the one after the last.
-const on2tSeasonRun = (story) => { const w = (on2tHeard(story).match(/\b(?:spring|summer|fall|winter)\b/gi) || []).map((x) => x.toLowerCase()); return w.length >= 3 && w.every((x, i) => i === 0 || x === on2tNext(w[i - 1])) ? on2tNext(w[w.length - 1]) : null; };
+// A run of two seasons heard in order (Summer, then fall): the one after the last. Three said would leave the answer the one season never
+// said, so a run of three is not read (pass ON's round one, B3's S2).
+const on2tSeasonRun = (story) => { const w = (on2tHeard(story).match(/\b(?:spring|summer|fall|winter)\b/gi) || []).map((x) => x.toLowerCase()); return w.length === 2 && w.every((x, i) => i === 0 || x === on2tNext(w[i - 1])) ? on2tNext(w[w.length - 1]) : null; };
 // What a question asks for, worked out from its words, its story and the picture shown (vis): a value of a kind, or Yes or No.
 const on2tWant = ({ story = null, prompt = '', vis = null }) => { const P = String(prompt || ''); let m;
   const visW = vis ? on2tWeather(vis) : null; const visS = vis ? on2tSeason(vis) : null; const visI = vis ? on2tItem(vis) : null; const visK = vis && /^sky:/.test(vis) ? om6tSkyOf(vis) : null;
@@ -3385,7 +3386,9 @@ const on2tWant = ({ story = null, prompt = '', vis = null }) => { const P = Stri
   if (P === 'Which season is it most likely?') { const h = on2tHeard(story); return on2tOwn(ON2T_CLUE, h) ? { k: 'season', v: ON2T_CLUE[h] } : null; }
   const yn = (b) => ({ yn: b ? 'Yes' : 'No' });
   if ((m = /^Is it (raining|snowing|windy) in this picture\?$/.exec(P))) { const k = vis ? on2tLook(vis) : null; return k && visW && !story ? yn({ raining: k.rain, snowing: k.snow, windy: k.wind }[m[1]]) : null; }
-  if (P === 'Is the sun shining in this picture?') { const k = vis ? on2tLook(vis) : null; return k && visW && !story ? yn(k.sun) : null; }
+  // The sun is asked about only over a day with the sun drawn or clouds over the sky: a clear blue sky with the sun out of the picture (the
+  // windy day) has no one answer, since a child may rightly call it sunny (pass ON's round one, B3's M1), so it is not read.
+  if (P === 'Is the sun shining in this picture?') { const k = vis ? on2tLook(vis) : null; return k && visW && !story && (k.sun || k.cloud) ? yn(k.sun) : null; }
   if ((m = /^Is it (day|night) in this picture\?$/.exec(P))) return visK && !story ? yn(visK.dark === (m[1] === 'night')) : null;
   if ((m = /^Is (a sun hat|an umbrella|a kite|a warm coat) just right for this weather\?$/.exec(P))) return visW && !story ? yn(ON2T_GOES[ON2T_ITEM_WORD[m[1]]] === visW) : null;
   if ((m = /^Does (spring|summer|fall|winter) come right after (spring|summer|fall|winter)\?$/.exec(P))) return story || vis || m[1] === m[2] ? null : yn(on2tNext(m[2]) === m[1]);
@@ -30017,19 +30020,20 @@ const om6tKid = { sun: (q) => (q.choices.includes('Yes') ? (/\bsun\b/.test(q.pro
 // a word no pattern read is flagged as unread, so a new claim must be read before it passes.
 const ON1T_TRUE = new Set(['Things move when something pushes them or pulls them.', 'Things move when something pushes or pulls them.', 'A push moves a thing away from you.', 'A push moves a thing away from you!',
   'A pull brings a thing toward you!', 'A pull brings a thing toward you.', 'A push moves a thing away from you, and a pull brings a thing toward you.', 'A push moves a thing away from you, and a pull brings it toward you.', 'A pull brings it toward you.',
-  'A kick is a push with your foot.', 'A thing that nobody pushes or pulls stays still.', 'When nobody pushes or pulls a thing, it stays still.', 'When you push a ball, it rolls away, and a kick is a push with your foot.',
+  'A kick is a push with your foot.', 'A thing that nothing pushes or pulls stays still.', 'When nothing pushes or pulls a thing, it stays still.', 'When you push a ball, it rolls away, and a kick is a push with your foot.',
   'Pull a wagon by its handle, and it comes toward you.', 'A push can stop a moving thing too.', 'A push can make a moving thing change direction, and go a new way.', 'When two things bump, that is a collision.',
-  'A hard push sends a thing far, and a gentle push sends it only a little way.', 'A hard push sends a thing far.', 'A gentle push sends it only a little way.', 'A gentle push sends a thing only a little way.',
+  'A hard push sends a thing far, and a gentle push sends it only a little way.', 'A hard push sends a thing far.', 'When you give a thing a hard push, it goes far.', 'A gentle push sends it only a little way.', 'A gentle push sends a thing only a little way.',
   'A push or a pull can make a thing start, stop or change direction.', 'So can a bump.', 'Pushes and pulls can make a thing start to move, stop, or change direction and go a new way.',
-  'A thing that nobody pushes or pulls stays still, and a rolling ball that nothing stops or turns keeps on rolling the same way.', 'The thing that is hit starts to move the way the bump goes, and a ball that rolls into a wall bounces back the other way.']);
-// Claims a lesson must never make (a push brings a thing toward you; a thing moves with nobody pushing or pulling it; a wall lets a ball
-// through), each judged false wherever it is said, so it cannot come in unseen.
-const ON1T_FALSE = ['A push brings a thing toward you.', 'A pull moves a thing away from you.', 'A thing that nobody pushes or pulls starts to move.', 'A ball that rolls into a wall keeps rolling the same way.', 'A gentle push sends a thing far.'];
+  'A thing that nothing pushes or pulls stays still, and a rolling ball that nothing stops or turns keeps on rolling the same way.', 'A ball that is hit starts to roll the way the bump goes, and a ball that rolls into a wall bounces back the other way.', 'The ground slows it down, and then it stops.']);
+// Claims a lesson must never make (a push brings a thing toward you; a thing moves with nothing pushing or pulling it; a wall lets a ball
+// through), each judged false wherever it is said, so it cannot come in unseen. The last two were each lesson's own words until pass ON's
+// round one: the wind moves a thing that nobody pushes (B3's C1), and a wall that is hit does not move (C2).
+const ON1T_FALSE = ['A push brings a thing toward you.', 'A pull moves a thing away from you.', 'A thing that nothing pushes or pulls starts to move.', 'A ball that rolls into a wall keeps rolling the same way.', 'A gentle push sends a thing far.', 'A thing that nobody pushes or pulls stays still.', 'The thing that is hit starts to move the way the bump goes.'];
 // Sentences that claim nothing: who plays, a turn, a safety rule.
 const ON1T_GENERAL = [/^Dalia plays with her teacher\.$/, /^She has a ball, a box, a wagon and a toy car to push and pull!$/, /^Hiro plays ball with his mom in the park\.$/, /^He has a ball, a box and a toy car too, for pushing and pulling!$/,
   /^We push and pull our toys, the ball, the box, the wagon and the toy car\.$/, /^We never push or pull a friend\.$/, /^We push and pull toys, never a friend\.$/, /^Now you try, with your grown-up\.$/, /^Try it with a grown-up\.$/,
-  /^Push a ball, and pull a wagon by its handle\.$/, /^Push a ball, pull a wagon by its handle, and watch which way each one goes\.$/, /^Roll a ball to each other, then stop it(?: with your hands)?, kick it back, or let it roll[.!]$/,
-  /^Stop a rolling ball with your hands or your feet\.$/, /^Never step in front of a moving swing(?:, and roll the ball to a friend, never at one)?\.$/, /^Listen\.$/];
+  /^Push a ball, and pull a box or a wagon toward you\.$/, /^Push a ball, pull a box or a wagon toward you, and watch which way each one goes\.$/, /^Roll a ball to each other, then stop it(?: with your hands)?, kick it back, or let it roll[.!]$/,
+  /^Stop a rolling ball with your hands or your feet\.$/, /^Never step in front of a moving swing\.$/, /^Roll the ball gently to a friend\.$/, /^Listen\.$/];
 const ON1T_GLUE = new Set(['and', 'so', 'since', 'then', 'too', 'the', 'it', 'a', 'now', 'look', 'where', 'once', 'more', 'this', 'time', 'but']);
 // A line's pictures as tokens, and the picture of an act on a thing among them.
 const on1tShows = (show) => { if (!show) return []; if (show.kind === 'pair') return [show.a, show.b].filter((x) => x && x.kind === 'move').map((x) => x.show); return show.kind === 'move' ? [show.show] : []; };
@@ -30058,9 +30062,9 @@ const on1tLineAnswer = (ctx) => { const A = ctx.asked; const p = (ctx.pics || []
   if (/^Which picture shows a (?:push|pull)\?$/.test(A)) tries.push([on1tWhich, { story: null, visual: null, prompt: A, choices: (ctx.pics || []).filter((x) => /^(?:push|pull)\./.test(x)).map((x) => `move:${x}`) }]);
   if (t && ctx.act) { const said = { push: `Dalia pushes the ${T}.`, kick: 'Dalia kicks the ball.', pull: 'Dalia pulls the box by its rope.' }[ctx.act];
     tries.push([on1tWay, { story: said, visual: v, prompt: A, choices: sides.map((s) => `move:go.${t}.${s}`) }]);
-    tries.push([on1tYesNo3, { story: ctx.act === 'none' ? `Nobody pushes or pulls the ${T}.` : ctx.act === 'pull' ? 'Dalia pulls the box.' : said, visual: v, prompt: A, choices: ['Yes', 'No'] }]);
-    if (ctx.listen) tries.push([on1tTold, { story: ctx.act === 'none' ? `Listen. Nobody pushes or pulls the ${T}.` : ctx.act === 'push' ? `Listen. Dalia pushes the ${T}.` : `Listen. Dalia pulls the ${T} by its ${ON1T_HELD[t]}.`, visual: null, prompt: A, choices: [`move:push.${t}.left`, `move:pull.${t}.left`, `move:thing.${t}`] }]);
-    const st = ctx.act === 'none' ? `The ${T} is still, and nobody pushes or pulls it.` : `The ${T} is still. Hiro ${ctx.act === 'push' ? 'pushes it' : 'pulls it by its rope'}.`;
+    tries.push([on1tYesNo3, { story: ctx.act === 'none' ? `Nothing pushes or pulls the ${T}.` : ctx.act === 'pull' ? 'Dalia pulls the box.' : said, visual: v, prompt: A, choices: ['Yes', 'No'] }]);
+    if (ctx.listen) tries.push([on1tTold, { story: ctx.act === 'none' ? `Listen. Nothing pushes or pulls the ${T}.` : ctx.act === 'push' ? `Listen. Dalia pushes the ${T}.` : `Listen. Dalia pulls the ${T} by its ${ON1T_HELD[t]}.`, visual: null, prompt: A, choices: [`move:push.${t}.left`, `move:pull.${t}.left`, `move:thing.${t}`] }]);
+    const st = ctx.act === 'none' ? `The ${T} is still, and nothing pushes or pulls it.` : `The ${T} is still. Hiro ${ctx.act === 'push' ? 'pushes it' : 'pulls it by its rope'}.`;
     if (!ctx.listen) tries.push([on1tStart, { story: st, visual: v, prompt: A, choices: go(t) }]); tries.push([on1tYesNo4, { story: st, visual: v, prompt: A, choices: ['Yes', 'No'] }]); }
   if (t && /^Is it a push or a pull\?$/.test(A)) tries.push([on1tName, { story: `Dalia moves ${t === 'box' ? 'the' : 'her'} ${T}.`, visual: v, prompt: A, choices: ['Push', 'Pull'] }]);
   if (/^Is this a (?:push|pull)\?$/.test(A)) tries.push([on1tYesNo3, { story: null, visual: v, prompt: A, choices: ['Yes', 'No'] }]);
@@ -30101,10 +30105,10 @@ const on1tSentence = (s0, ctx) => { const s = String(s0).trim(); const out = [];
   else if ((m = cut(new RegExp(`^(?:Dalia|She) pushes (?:the|her) ${W}(?: with her hand)?\\b`)))) tell('push', on1tByName(m[1]));
   else if ((m = cut(/^(?:Dalia|Hiro) kicks the ball\b/))) tell('kick', 'ball');
   else if ((m = cut(new RegExp(`^(?:Dalia|Then she) pulls (?:the |her )?(?:${W}|it)(?: by its (rope|handle|string))?\\b`)))) { const t = m[1] ? on1tByName(m[1]) : ctx.t; if (m[2]) claim(ON1T_HELD[t] === m[2]); tell('pull', t); }
-  else if ((m = cut(new RegExp(`^(?:Look, )?[Nn]obody pushes or pulls the ${W}\\b`)))) tell('none', on1tByName(m[1]));
+  else if ((m = cut(new RegExp(`^(?:Look, )?[Nn]othing pushes or pulls the ${W}\\b`)))) tell('none', on1tByName(m[1]));
   else if ((m = cut(new RegExp(`^Dalia moves (?:her|the) ${W}\\.$`)))) { ctx.t = on1tByName(m[1]); read = true; }
   else if ((m = cut(/^Look at the hand and the (wagon|box|toy car)\.$/))) { read = true; const d = ctx.pics && ctx.pics[0] ? on1tDrawn(`move:${ctx.pics[0]}`) : null; claim(!!d && !!d.by && d.t === on1tByName(m[1])); }
-  else if ((m = cut(new RegExp(`^(?:Now )?[Tt]he ${W} is still(?: again)?(?:, and (?:then )?Hiro (pushes|pulls) it(?: by its rope)?|, and nobody pushes or pulls it)?`)))) { ctx.t = on1tByName(m[1]); claim(drawnStill()); if (m[2]) tell(m[2] === 'pushes' ? 'push' : 'pull', ctx.t); else if (/nobody/.test(m[0])) tell('none', ctx.t); }
+  else if ((m = cut(new RegExp(`^(?:Now )?[Tt]he ${W} is still(?: again)?(?:, and (?:then )?Hiro (pushes|pulls) it(?: by its rope)?|, and nothing pushes or pulls it)?`)))) { ctx.t = on1tByName(m[1]); claim(drawnStill()); if (m[2]) tell(m[2] === 'pushes' ? 'push' : 'pull', ctx.t); else if (/nothing/.test(m[0])) tell('none', ctx.t); }
   else if ((m = cut(/^Hiro (pushes|pulls|kicks) it(?: by its rope)?\b/))) tell({ pushes: 'push', pulls: 'pull', kicks: 'kick' }[m[1]], ctx.t);
   else if ((m = cut(/^(?:Now )?[Tt]he ball rolls, and nothing is in its way\b/))) { read = true; ctx.t = 'ball'; ctx.who = 'none'; const d = ctx.pics && ctx.pics[0] ? on1tDrawn(`move:${ctx.pics[0]}`) : null; claim(!!d && !!d.way && !d.by && !d.wall && !d.hit); if (d) ctx.dir = d.way; }
   else if ((m = cut(/^(?:Once more, )?[Tt]he ball rolls toward Hiro,? and (?:this time )?he (catches it with his hands|kicks it|steps out of its way)\b/))) met(MEET[m[1]]);
@@ -30129,9 +30133,10 @@ const on1tSentence = (s0, ctx) => { const s = String(s0).trim(); const out = [];
   const gapRank = () => { const r = on1tRead(ctx.tile || ''); if (!r || r.kind !== 'rest') return null; const sib = ['far', 'near'].map((f) => `move:rest.${r.t}.${r.side}.${f}`); return on1tNamedTile(`The ${ON1T_THINGS[r.t]} far from his hand`, ctx, sib) === ctx.tile ? 'far' : 'near'; };
   const P = [
     // Reasons after a wrong tile: what the tile would need, and what is so.
-    [/^would need nobody to push or pull it, and Hiro (pushes|pulls|kicks) it\.?$/, (x) => tileWay() === 'still' && ctx.act === { pushes: 'push', pulls: 'pull', kicks: 'kick' }[x[1]]],
+    [/^would need nothing to push or pull it, and Hiro (pushes|pulls|kicks) it\.?$/, (x) => tileWay() === 'still' && ctx.act === { pushes: 'push', pulls: 'pull', kicks: 'kick' }[x[1]]],
+    [/^is the picture when nothing pushes or pulls it\.?$/, () => tileWay() === 'still' && !!ctx.act && ctx.act !== 'none'],
     [/^needs a push or a pull to start\.?$/, () => ['left', 'right'].includes(tileWay()) && ctx.act === 'none'],
-    [/^would need a kick, but /, () => tileWay() === on1tOther(ctx.dir)], [/^would need nothing in its way, but /, () => tileWay() === ctx.dir], [/^would need hands to stop it, but /, () => tileWay() === 'still'],
+    [/^would need a kick, but /, () => tileWay() === on1tOther(ctx.dir)], [/^would need nothing in its way, but /, () => tileWay() === ctx.dir], [/^would need hands or feet to stop it, but /, () => tileWay() === 'still'],
     [/^would need a bump the other way\.?$/, () => tileWay() === on1tOther(ctx.dir) && !!ctx.hit && ctx.hit !== 'wall' && ctx.hit !== 'none'],
     [new RegExp(`^would need nothing to bump it, but the ${W} bumps it\\.?$`), (x) => tileWay() === 'still' && ctx.by === on1tByName(x[1])],
     [/^would need no wall in its way\.?$/, () => tileWay() === ctx.dir && ctx.hit === 'wall'], [/^would need the ball to stop at the wall, but a ball bounces back\.?$/, () => tileWay() === 'still' && ctx.hit === 'wall'],
@@ -30139,7 +30144,7 @@ const on1tSentence = (s0, ctx) => { const s = String(s0).trim(); const out = [];
     [/^is the way a (push|pull) goes\b/, (x) => !!ctx.side && tileWay() === on1tSends(x[1], ctx.side)], [/\bHiro (pushes|pulls|kicks) it\b(?! by| hard| gently)/, (x) => ctx.act === { pushes: 'push', pulls: 'pull', kicks: 'kick' }[x[1]]],
     // The rules, said inside a sentence: each true.
     [/\ba push moves a thing away(?: from you)?/i, () => true], [/\ba pull brings (?:a thing|it) toward you/i, () => true], [/\ba kick is a push with your foot/i, () => true], [/\ba kick moves a thing away/i, () => true],
-    [/\ba hard push sends (?:a thing|it|the ball) far/i, () => true], [/\ba gentle push sends (?:a thing|it|the ball) only a little way/i, () => true], [/\bthe thing that is hit starts to move the way the bump goes/i, () => true], [/\ba ball bounces back/i, () => true],
+    [/\ba hard push sends (?:a thing|it|the ball) far/i, () => true], [/\ba gentle push sends (?:a thing|it|the ball) only a little way/i, () => true], [/\ba ball that is hit starts to roll the way the bump goes/i, () => true], [/\ba ball bounces back/i, () => true],
     [/\ba kick sends the ball away from the foot/i, () => { const k = on1tPicOf(ctx, ['kick']); return !k || on1tHow(`move:${k}`) === 'away'; }],
     [/\ba ball that bumps a wall bounces back/i, () => { const b = (ctx.pics || []).find((p) => /^bump\.ball\.wall\./.test(p)); return !b || on1tDrawn(`move:${b}`).wall; }],
     [new RegExp(`\\ba push moves the ${W} away from (?:her|the) hand`, 'i'), (x) => { const k = on1tPicOf(ctx, ['push'], on1tByName(x[1])); return (!ctx.act || ctx.act === 'push') && (!k || on1tHow(`move:${k}`) === 'away'); }],
@@ -30153,8 +30158,8 @@ const on1tSentence = (s0, ctx) => { const s = String(s0).trim(); const out = [];
     [new RegExp(`\\b(?:the|a) (push|pull|kick) makes (?:the ${W}|it) start to move(?:,? (away from|toward) his (hand|foot))?`, 'i'), (x) => ctx.act === x[1] && (!x[2] || ctx.t === on1tByName(x[2])) && (!x[3] || (on1tRule(ctx) === (x[3] === 'toward' ? 'toward' : 'away') && (x[4] === 'foot') === (x[1] === 'kick')))],
     [/\bnothing bumps the blue ball, so it stays still\b/i, () => ctx.hit === 'none' && ctx.t === 'blue'], [/\bnothing is in its way, so it keeps rolling the same way\b/i, () => ctx.who === 'none' && !ctx.hit],
     [new RegExp(`\\ba (push|pull) moves the ${W}`, 'i'), (x) => ctx.act === x[1] && ctx.t === on1tByName(x[2])],
-    // Still: nobody pushes or pulls the thing (or the tile shows no hand), so it stays still.
-    [new RegExp(`\\b(?:since )?nobody (?:pushes or pulls (?:it|the ${W})|pushes it or pulls it|moves it)`, 'i'), () => (ctx.tile ? !on1tDrawn(ctx.tile).by && tileWay() === 'still' : ctx.act === 'none')],
+    // Still: nothing pushes or pulls the thing (or the tile shows no hand), so it stays still.
+    [new RegExp(`\\b(?:since )?nothing (?:pushes or pulls (?:it|the ${W})|pushes it or pulls it|moves it)`, 'i'), () => (ctx.tile ? !on1tDrawn(ctx.tile).by && tileWay() === 'still' : ctx.act === 'none')],
     [new RegExp(`\\b(?:it|the ${W}) (?:stays (?:still|right where it is)|does not move at all)|\\bright where it (?:is|was)|^(?:stays still)`, 'i'), () => (ctx.tile ? tileWay() === 'still' : ctx.act === 'none' || ctx.hit === 'none')],
     [new RegExp(`\\bthe ${W} (moves|stays still|starts to move)\\b`, 'i'), (x) => ctx.t === on1tByName(x[1]) && (x[2] === 'stays still' ? ctx.act === 'none' || ctx.hit === 'none' : ctx.act && ctx.act !== 'none')],
     // A picture or a tile: the hand moving the thing away or bringing it toward it, so it is a push or a pull; the thing not moving so.
@@ -30166,7 +30171,7 @@ const on1tSentence = (s0, ctx) => { const s = String(s0).trim(); const out = [];
     // A rolling ball met: hands stop it, a kick sends it back, nobody lets it roll on.
     [/\bhis hands (?:stop (?:it|the rolling ball)|push against it until it stops)/i, () => ctx.who === 'hands'], [/\bso it does not go a new way\b/i, () => ctx.who === 'hands'],
     [/\bhis kick sends (?:it|the ball) back the other way/i, () => ctx.who === 'foot'], [/,? away from his foot\b/i, () => ctx.who === 'foot' && (!ctx.focus || on1tDrawn(`move:${ctx.focus}`).way === on1tOther(ctx.side))],
-    [/\bhe kicks it\b/i, () => ctx.who === 'foot'], [/\bhe steps out of its way\b/i, () => ctx.who === 'none'], [/\bnothing bumps it\b/i, () => ctx.hit === 'none'], [/\bnothing is in its way\b(?!, so)/i, () => ctx.who === 'none' && !ctx.hit], [/\bit keeps on rolling the same way\b/i, () => ctx.who === 'none' && !ctx.hit],
+    [/\bhe catches it\b/i, () => ctx.who === 'hands'], [/\bhe kicks it\b/i, () => ctx.who === 'foot'], [/\bhe steps out of its way\b/i, () => ctx.who === 'none'], [/\bnothing bumps it\b/i, () => ctx.hit === 'none'], [/\bnothing is in its way\b(?!, so)/i, () => ctx.who === 'none' && !ctx.hit], [/\bit keeps on rolling the same way\b/i, () => ctx.who === 'none' && !ctx.hit],
     [/\bthe wall is in its way\b(?!, so)/i, () => ctx.hit === 'wall'], [/\bthe push is (hard|gentle)\b/i, (x) => ctx.force === x[1]], [/\bit is not going to the left or to the right\b/i, () => (ctx.tile ? tileWay() === 'still' : ctx.act === 'none')], [/\bnothing stops it or turns it(?:, so it rolls on)?/i, () => ctx.who === 'none'], [/\bthe ball rolls on\b/i, () => ctx.who === 'none'], [/\bthe ball changes direction\b/i, () => ctx.who === 'foot'],
     [/\bthe ball stops\b(?! close)/i, () => ctx.who === 'hands'], [/\bthe ball keeps rolling the same way\b/i, () => (ctx.who ? ctx.who === 'none' : ctx.hit ? ctx.hit !== 'wall' : false)],
     // A bump: the thing hit starts to roll the same way; a wall sends the ball back.
@@ -30203,7 +30208,11 @@ const on1tTruths = (q) => { const bad = []; let n = 0; const base = on1tQState(q
   if (words ? first !== `${q.answer}.` : on1tNamedTile(first, base, q.choices) !== q.answer) bad.push(`explain names ${first} for ${q.answer}`);
   const rest = String(q.explain).slice(first.length).trim(); const r = on1tJudge(rest, { ...base, tile: ansTile }, 'explain'); n += r.n; bad.push(...r.bad); if (r.n < 1) bad.push(`explain says too little: ${q.explain}`);
   const ansWord = words ? null : first.replace(/^The |\.$/g, '');
+  // With three tiles two are still open after one wrong tap, so where the answer is the thing standing still no reason says stop or still:
+  // a catch's reasons said "his hands stop it" until pass ON's round one (B3's S4), which is the answer in other words.
+  const tellsStill = q.choices.length >= 3 && !words && on1tStill(q.answer) && !on1tDrawn(q.answer).by;
   for (const c of q.choices) { if (c === q.answer) continue; const w = (q.whyNot || {})[c]; if (!w) { bad.push(`no reason for ${c}`); continue; }
+    if (tellsStill && /\bstop(?:s|ped)?\b|\bstill\b/i.test(w.why)) bad.push(`reason for ${c} tells the still answer: ${w.why}`);
     if (!words && on1tNamedTile(w.name, base, q.choices) !== c) bad.push(`name of ${c}: ${w.name}`); if (words && w.name !== c) bad.push(`name of ${c}: ${w.name}`); if (yn && !on1tMeans(q.prompt, c, w.why)) bad.push(`reason for ${c} says what ${c} does not mean: ${w.why}`);
     if (ansWord && new RegExp(`\\b${ansWord}\\b`, 'i').test(w.why)) bad.push(`reason for ${c} names the answer: ${w.why}`);
     const rr = on1tJudge(yn ? `${w.name} ${w.why}` : w.why, { ...base, tile: words ? null : c }, `reason for ${c}`); n += rr.n; bad.push(...rr.bad); if (!rr.n) bad.push(`reason for ${c} says nothing read: ${w.why}`); }
@@ -30300,7 +30309,9 @@ const on1tLesson = async (cfg) => {
     for (const [k, t, what] of [['hand', 'ball', 'palm'], ['hand', 'box', 'palm'], ['grip', 'box', 'fist'], ['foot', 'ball', 'foot']]) { const d = on1tDrawn(`move:${k}.${t}.${s}`); if (!d || d.way || !d.by || d.by.what !== what || d.by.side !== s || d.t !== t) drawnOff.push(`${k} ${t} ${s}`); }
     for (const [who, what] of [['hands', 'palms'], ['foot', 'foot'], ['none', null]]) { const d = on1tDrawn(`move:meet.ball.${s}.${who}`); if (!d || d.way !== s || (what ? !d.by || d.by.what !== what || d.by.side !== s : !!d.by)) drawnOff.push(`meet ${who} ${s}`); }
     for (const [by, hit] of [['ball', 'blue'], ['car', 'ball'], ['ball', 'wall']]) { const d = on1tDrawn(`move:bump.${by}.${hit}.${s}`); if (!d || d.way !== s || d.t !== by || (hit === 'wall' ? !d.wall : d.hit !== hit)) drawnOff.push(`bump ${by} ${hit} ${s}`); }
-    for (const t of ['ball', 'box']) { const [f, n] = ['far', 'near'].map((x) => on1tDrawn(`move:rest.${t}.${s}.${x}`)); if (!(f.by.gap > n.by.gap) || f.way || n.way || f.by.side !== s) drawnOff.push(`rest ${t} ${s}`); }
+    for (const t of ['ball', 'box']) { const [f, n] = ['far', 'near'].map((x) => on1tDrawn(`move:rest.${t}.${s}.${x}`)); if (!(f.by.gap > n.by.gap) || f.way || n.way || f.by.side !== s) drawnOff.push(`rest ${t} ${s}`);
+      // The dashed mark where the thing began is its own shape: round for the ball, square for the box (pass ON's round one, B5's C1).
+      if (['far', 'near'].some((x) => { const mk = L.on1Scene(`rest.${t}.${s}.${x}`).pieces.find((p) => p.what === 'mark'); return !mk || !!mk.round !== (t === 'ball'); })) drawnOff.push(`mark ${t} ${s}`); }
     for (const t of Object.keys(ON1T_THINGS)) { const d = on1tDrawn(`move:go.${t}.${s}`); if (!d || d.way !== s || d.by) drawnOff.push(`go ${t} ${s}`); if (on1tDrawn(`move:thing.${t}`).way) drawnOff.push(`thing ${t}`); } }
   // A mover with a front faces its arrow (EARMARKS A267): the wagon and the toy car, going, pushed, pulled or rolling into a thing.
   const facing = (c) => { const d = on1tDrawn(c); return !d || !d.way || d.face === null || d.face === d.way; };
@@ -30338,7 +30349,7 @@ const on1tLesson = async (cfg) => {
   const row = LEDGER.split('\n').find((l) => l.startsWith(`| ${cfg.paint} |`)) || ''; const scene = (row.split(' | ')[2] || '').replace(/ \(check: .*$/, '');
   const childLook = String(pic.alt || '').split(/, (?:her|his) (?:teacher|dad|mom)\b/)[0];
   bad.people = [...cfg.names.filter((n) => nameUsed(n) || !script[cfg.nameLine].say.includes(n)), ...(pic.serial === cfg.paint && pic.step === cfg.nameLine && scene === pic.alt && row.split(' | ')[1] === MOD ? [] : ['painting']),
-    ...(page[0] === cfg.page && LEDGER.includes(`| ${cfg.page} | lesson-${MOD} | ${page[1]} (check:`) ? [] : ['page']), ...(/\bcrew cut\b|\bbuzz cut\b|\bshaved\b/i.test(childLook) ? ['a crew, buzz or shaved cut'] : []), ...(/\bright beside\b/.test(pic.alt || '') ? [] : ['no grown-up right beside'])];
+    ...(page[0] === cfg.page && LEDGER.includes(`| ${cfg.page} | lesson-${MOD} | ${page[1]} (check:`) ? [] : ['page']), ...(/\bcrew cut\b|\bbuzz cut\b|\bshaved\b/i.test(childLook) ? ['a crew, buzz or shaved cut'] : []), ...((cfg.near || /\bright beside\b/).test(pic.alt || '') ? [] : ['no grown-up right beside'])];
   plants.people = nameUsed('Rania') && scene !== `${pic.alt} with a hat`;
   // 10. The citations: VI.B.2 quoted whole from the 2027 recommendations, read so IV.B.2, XVI.B.2, a code ending in VI.B.2 and the 2022
   // edition's VI.B.2 (life cycles) and VI.A.2 (position and motion) never match, and Head Start's P-SCI 1 with its progression, each in
@@ -30410,7 +30421,7 @@ const on1tMoverPick = (q) => { if (q.choices.includes('Yes')) return /\bstay sti
         ['p3-push-name', { ...nm, visual: { kind: 'move', show: nm.visual.show.replace('wagon', 'car') } }], ['p3-push-yesno', { ...yn, visual: { kind: 'move', show: 'thing.box' } }], ['p3-push-yesno', { ...yt, visual: { kind: 'move', show: 'go.box.left' } }],
         ['p3-push-told', { ...td, story: 'Listen. Dalia pulls the wagon by its rope.' }]]; },
     linePlants: (swap, swapB) => [swap(/^Things move when something pushes them/, 'the box moves away from her hand', 'the box comes toward her hand'), swap(/^Now Dalia holds the rope/, 'The box comes toward her hand.', 'The box moves away from her hand.'),
-      swap(/^Look, nobody pushes/, 'Will it stay still? Yes!', 'Will it stay still? No!'), swapB(/^Dalia pushes the ball\. Which way/, 'go.ball.left'), swap(/^Dalia moves her toy car/, 'Push!', 'Pull!'),
+      swap(/^Look, nothing pushes/, 'Will it stay still? Yes!', 'Will it stay still? No!'), swapB(/^Dalia pushes the ball\. Which way/, 'go.ball.left'), swap(/^Dalia moves her toy car/, 'Push!', 'Pull!'),
       swap(/^Look at the hand and the wagon/, 'so it is a pull', 'so it is a push'), swap(/^Dalia pulls her wagon by its handle/, 'by its handle', 'by its string')],
     questionPlants: (Q) => { const oth = (q) => q.choices.find((c) => c !== q.answer); const wh = Q['p3-push-which'].find((q) => /push/.test(q.prompt)); const td = Q['p3-push-told'].find((q) => /pushes/.test(q.story)); const yn = Q['p3-push-yesno'].find((q) => q.answer === 'No' && /^Is this/.test(q.prompt));
       const wy = Q['p3-push-way'].find((q) => /pulls/.test(q.story));
@@ -30425,7 +30436,9 @@ const on1tMoverPick = (q) => { if (q.choices.includes('Yes')) return /\bstay sti
 })(); }
 { await (async () => {
   // Start, stop and turn (pre-K 4, first-steps-pk), its ways and its children (pass ON, engineer E1).
-  const r = await on1tLesson({ mod: 'start-stop-turn', names: ['Hiro'], nameLine: 0, paint: 'P263', page: 'D382', pin: ['first-steps-pk', 50], planCode: 'PK4.VI.B.2', teksFile: 'tea-pk4-2027-recommended.txt',
+  const r = await on1tLesson({ mod: 'start-stop-turn', names: ['Hiro'], nameLine: 0, paint: 'P263', page: 'D382',
+    // Hiro kicks the ball to his mom, so she stands a few steps in front of him, never right beside him (pass ON's round one, B4's 9).
+    near: /\bhis mom standing a few steps in front of him\b/, pin: ['first-steps-pk', 50], planCode: 'PK4.VI.B.2', teksFile: 'tea-pk4-2027-recommended.txt',
     vib2: 'investigates cause and effect of push/pull/collision that makes objects start, stop, and change direction and position.', prog: 'Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.', earmark: 'E13', swing: true,
     ways: { 'p4-move-start': [/^Which picture shows the (?:ball|box) now\?$/], 'p4-move-change': [/^Which picture shows the ball now\?$/], 'p4-move-bump': [/^Which picture shows the (?:blue ball|ball) now\?$/], 'p4-move-far': [/^Which picture shows where it stops\?$/],
       'p4-move-yesno': [/^Will it start to move\?$/, /^Will it stay still\?$/, /^Does it stop\?$/, /^Does it change direction\?$/, /^Does the blue ball start to roll\?$/, /^Does the blue ball stay still\?$/, /^Does it bounce back\?$/, /^Does it keep rolling the same way\?$/, /^Will it go far\?$/, /^Will it stop close by\?$/] },
@@ -30446,7 +30459,9 @@ const on1tMoverPick = (q) => { if (q.choices.includes('Yes')) return /\bstay sti
     questionPlants: (Q) => { const wall = Q['p4-move-yesno'].find((q) => q.prompt === 'Does it keep rolling the same way?'); const hands = Q['p4-move-yesno'].find((q) => q.prompt === 'Does it change direction?' && /hands/.test(q.story));
       const st = Q['p4-move-start'].find((q) => /pushes/.test(q.story)); const fr = Q['p4-move-far'].find((q) => /hard/.test(q.story));
       return [{ ...wall, whyNot: { Yes: { name: 'Yes', why: 'would mean the ball bounces back, but the ball bumps the wall and bounces back the other way.' } } }, { ...hands, whyNot: { Yes: { name: 'Yes', why: 'would mean the ball rolls on, but his hands stop the rolling ball.' } } },
-        { ...st, whyNot: Object.fromEntries(Object.entries(st.whyNot).map(([c, w]) => [c, { ...w, why: w.why.replace('pushes it', 'pushs it') }])) }, { ...fr, explain: fr.explain.replace('A hard push sends a thing far.', 'A gentle push sends a thing far.') }]; },
+        { ...st, whyNot: Object.fromEntries(Object.entries(st.whyNot).map(([c, w]) => [c, { ...w, why: w.why.replace('pushes it', 'pushs it') }])) }, { ...fr, explain: fr.explain.replace('A hard push sends a thing far.', 'A gentle push sends a thing far.') },
+        // A catch's reason as it was until round one, telling the still ball while two tiles are open (B3's S4).
+        (() => { const c = Q['p4-move-change'].find((q) => /hands/.test(q.story)); return { ...c, whyNot: Object.fromEntries(Object.entries(c.whyNot).map(([k, w]) => [k, { ...w, why: w.why.replace('he catches it', 'his hands stop it') }])) }; })()]; },
     minClaims: 1200, echoBound: 0.03,
     children: { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Yes') ? 'Yes' : null), away: on1tAwayPick, mover: on1tMoverPick,
       // The same child knows only that a rolling thing rolls on: taps the tile rolling the way the picture's roll goes, and guesses the rest.
@@ -30472,16 +30487,17 @@ const ON2T_TRUE = new Set(['On a sunny day, the sun shines in a blue sky, and it
   'A warm coat keeps us warm on a cold, snowy day.', 'Snow falls only when it is very cold, so in some places, it hardly ever snows.', 'The weather can change in one day.', 'The weather can change in one day too.', 'A sun hat keeps the sun off our face on a sunny day.',
   'The weather can be sunny or rainy, windy or snowy, and it can change in one day.', 'The weather can be sunny, cloudy, rainy, windy or snowy, and it can change in one day.', 'It can be sunny, cloudy, rainy, windy or snowy, and it can change in one day.',
   'On a rainy day, rain falls from dark clouds, and an umbrella keeps us dry.', 'On a windy day, we cannot see the wind, but we see it blow the leaves, and a kite flies high.', 'On a snowy day, it is cold, and a warm coat keeps us warm.',
-  'Day is light.', 'Night is dark.', 'Day is light, and night is dark.', 'After the day, the night comes, and after the night, the day comes again.', 'Day and night take turns.', 'After the night, the sun comes up, and the day comes.', 'After the day, the sun goes down, and the night comes.',
+  'Day is light.', 'Night is dark.', 'Day is light, and night is dark.', 'After the day, the night comes, and after the night, the day comes again.', 'After the day, the night comes, with its stars, and after the night, the day comes again.', 'Day and night take turns.', 'After the night, the sun comes up, and the day comes.', 'After the day, the sun goes down, and the night comes.',
   'After the night, the sun comes up, and the day comes again.', 'In the day, the sun shines, and a cloud floats by.', 'Then the sun goes down, and the night comes, with the stars.', 'Day and night are a pattern: the sun and a cloud by day, the stars by night.',
   'In many places, the year has four seasons, and they come in order: spring, summer, fall and winter, and then spring again.', 'In many places, the year has four seasons: spring, summer, fall and winter.', 'Spring brings warmer days, flowers and new leaves.', 'Flowers bloom, and the trees get blossoms and new leaves.',
   'In many places, summer brings hot days, and the trees are full of green leaves.', 'In fall, the days get cooler, and the leaves on many trees turn orange and red and fall.', 'Winter brings cold days, and many trees are bare.', 'In many places, snow falls in winter.',
   'In some places, winter is cool, and it hardly ever snows.', 'The weather can change in one day, from sunny to rainy and back again.', 'In spring, the days get warmer.', 'Flowers bloom, and the trees get new leaves.',
   'The days get cooler, and the leaves on many trees turn orange and red, and they fall.', 'Winter brings cold days, and many trees are bare, with no leaves.', 'Spring, summer, fall and winter come round, again and again, year after year.',
   'Day and night take turns, and the seasons come in order, spring, summer, fall and winter, again and again.', 'In spring, flowers bloom, and the trees get new leaves.', 'In many places, summer brings hot days and trees full of green leaves.',
+  'Day and night take turns, again and again.', 'The seasons come in order too: spring, summer, fall and winter.',
   'In fall, the leaves on many trees turn orange and red, and they fall.', 'In fall, the leaves on many trees turn orange and red and fall.', 'In winter, the days are cold, and many trees are bare.', 'After the day, the sun goes down, and the night comes.']);
 const ON2T_GENERAL = [/^Tova and her grandma look out of the window\.$/, /^Ozzie and his aunt walk under a big tree\.$/, /^Listen\.$/, /^Now you try, with your grown-up\.$/, /^Look out of a window(?: each day)?, and tell what the weather is(?: today)?(?:, but never look right at the sun)?[.!]$/,
-  /^Never look right at the sun, because it can hurt your eyes\.$/, /^When rain comes with thunder or lightning, go inside with a grown-up, right away(?:, and wait for the storm to pass)?\.$/, /^The weather is what it is like outside\.$/, /^A pattern is something that comes again and again, in the same order\.$/,
+  /^Never look right at the sun(?:, because it can hurt your eyes\.|!)$/, /^When rain comes with thunder or lightning, go inside with a grown-up, right away(?:, and wait for the storm to pass)?\.$/, /^The weather is what it is like outside\.$/, /^A pattern is something that comes again and again, in the same order\.$/,
   /^The seasons are a pattern too\.$/, /^What is the weather today\?$/];
 // The signs a sentence's words name, each measured on a drawing: on2tLook's for the weather, om6tSkyOf's for a sky. "No rain" and the
 // like are read as signs the drawing must not show.
@@ -30514,16 +30530,23 @@ const ON2T_THEN_FROM = { 'the rain stopped, and the sun came out': 'rainy', 'the
   'the wind stopped, and rain began to fall': 'windy' };
 // What an answer adds after its name, each true of that one (and measured on its drawing where a line shows it).
 const ON2T_TAIL = { sunny: ['with the sun shining in a blue sky'], cloudy: ['with gray clouds all over the sky'], rainy: ['with rain falling from dark clouds'], snowy: ['where snow falls and covers the ground in white'], windy: ['with the wind blowing the leaves'],
-  spring: ['when the flowers bloom and the trees get new leaves', 'is the one with flowers and new leaves'], fall: ['is the one with orange and red leaves falling from the tree'], winter: ['comes next, after the leaves have fallen'], day: ['with the sun and a cloud', 'comes, with the sun and a cloud'],
+  spring: ['when the flowers bloom and the trees get new leaves', 'is the one with flowers and new leaves'], fall: ['is the one with orange and red leaves falling from the tree'], winter: ['comes next, after the leaves have fallen'], day: ['with the sun and a cloud', 'with the sun shining', 'comes, with the sun and a cloud'],
   night: ['with the stars', 'comes back, with the stars twinkling'] };
 // What a weather's or a season's explanation says of it, copied by hand (the subject is the answer).
 const ON2T_SAY_OF = { 'The sun shines in a blue sky.': 'sunny', 'Gray clouds cover the sky.': 'cloudy', 'Rain falls from dark clouds.': 'rainy', 'The wind blows the leaves, and the kite flies.': 'windy', 'Snow falls, and the ground is white.': 'snowy',
   'Day is light, and the sun shines.': 'day', 'Night is dark, and the stars shine.': 'night' };
 const ON2T_NOW = { 'the sun is shining': 'sunny', 'gray clouds cover the sky': 'cloudy', 'rain is falling': 'rainy', 'the wind is blowing the leaves': 'windy' };
 const ON2T_IS = { 'it is sunny': 'sunny', 'it is cloudy': 'cloudy', 'it is raining': 'rainy', 'it is windy': 'windy', 'it is snowing': 'snowy' };
+// The sign a yes or no about the weather is told by (pass ON's round one, B3's S1): each a thing the picture shows or lacks, measured on
+// the drawing, and each belonging to what was asked, so "it is raining" can never be the reason a picture is not windy.
+const ON2T_YN_SIGN = [[/^rain is falling(?: from dark clouds)?$/, 'raining', (k) => k.rain && k.dark], [/^(?:there is no rain falling|no rain is falling)$/, 'raining', (k) => !k.rain], [/^there is no rain falling, but the wind is blowing the leaves, and the kite is flying up high$/, 'raining', (k) => !k.rain && k.wind && k.blown && k.kite], [/^snow is falling(?: on the ground)?$/, 'snowing', (k) => k.snow],
+  [/^(?:there is no snow falling|no snow is falling)$/, 'snowing', (k) => !k.snow], [/^the wind is blowing the leaves$/, 'windy', (k) => k.wind && k.blown], [/^nothing is blowing in the wind(?:, so it is not windy)?$/, 'windy', (k) => !k.wind && !k.blown && !k.kite],
+  [/^(?:the sun|it) shines in a blue sky$/, 'sun shining', (k) => k.sun && k.sky === 'blue'], [/^gray clouds cover the sky(?:, so we do not see the sun)?$/, 'sun shining', (k) => k.cloud && !k.dark && !k.sun], [/^dark clouds cover the sky$/, 'sun shining', (k) => k.dark && !k.sun]];
+const on2tYnSign = (s, tok, asked) => { const c = String(s).trim().replace(/[.!]$/, '').toLowerCase(); const r = ON2T_YN_SIGN.find(([re]) => re.test(c)); const k = tok ? on2tLook(tok) : null; return r && k && /\bin this picture\?$/.test(asked || '') ? asked.includes(r[1]) && !!r[2](k) : null; };
 // What a picture shows, said of the line's own pictures (a kind and value it must be, where the words name one).
 const ON2T_PIC = [[/^The sun is shining!$/, null], [/^It is (spring|summer|fall|winter), and its leaves are orange and red\.$/, (m) => ({ k: 'season', v: m[1] })], [/^They fall all around!$/, null], [/^The tree is bare, with no leaves\.$/, null],
   [/^The wind blows the leaves, and (?:the kite flies high|it lifts the kite up high)\.$/, null], [/^The wind is blowing the leaves, and the kite is flying up high\.$/, null], [/^The rain falls from dark clouds, and it makes a puddle on the grass\.$/, null], [/^The sun shines, and a cloud floats by\.$/, () => ({ k: 'sky', v: 'day' })],
+  [/^It has (.+)\.$/, null],
   [/^We see the moon and the stars\.$/, () => ({ k: 'sky', v: 'night' })], [/^The sky is dark, and we see the moon and the stars\.$/, () => ({ k: 'sky', v: 'night' })], [/^The day sky had the sun shining, and a white cloud floating by\.$/, () => ({ k: 'sky', v: 'day' })],
   [/^The (sunny|cloudy|rainy|windy|snowy) day has (.+)\.$/, (m) => ({ k: 'weather', v: m[1] })], [/^(?:And )?(spring|summer|fall|winter) is the one with (.+)\.$/i, (m) => ({ k: 'season', v: m[1].toLowerCase() })]];
 // One clause a reason or an explanation says, judged by the question's or the line's state (vis: the picture asked about).
@@ -30535,7 +30558,8 @@ const on2tClause = (c0, ctx) => { const c = String(c0).trim().replace(/[.!]$/, '
   if ((m = /^(a sun hat|an umbrella|a kite|a warm coat) is (not )?just right for this weather$/.exec(c))) return visW ? (ON2T_GOES[ON2T_ITEM_WORD[m[1]]] === visW) === !m[2] : false;
   if ((m = /^(spring|summer|fall|winter) (does not come|comes) right after (spring|summer|fall|winter)$/.exec(c))) return (on2tNext(m[3]) === m[1]) === (m[2] === 'comes');
   if ((m = /^the picture (does not show|shows) (spring|summer|fall|winter)$/.exec(c))) return visS ? (visS === m[2]) === (m[1] === 'shows') : false;
-  if (om6tOwn(ON2T_IS, c)) return visW === ON2T_IS[c];
+  { const g = on2tYnSign(c, vis, ctx.asked || ctx.ynAsked); if (g !== null) return g; }
+  if (om6tOwn(ON2T_IS, c)) return false;
   if ((m = /^the sky is (light|dark)$/.exec(c))) return visK ? visK.dark === (m[1] === 'dark') : false;
   if ((m = /^this day is (sunny|cloudy|rainy|windy|snowy)$/.exec(c))) return visW === m[1];
   if ((m = /^it (.+)$/.exec(c)) && Object.values(ON2T_DOES).includes(m[1])) { const w = /^Is (a sun hat|an umbrella|a kite|a warm coat) /.exec(ctx.asked || ''); return w ? ON2T_DOES[ON2T_ITEM_WORD[w[1]]] === m[1] : false; }
@@ -30551,10 +30575,13 @@ const on2tSentence = (s0, ctx) => { const s = String(s0).trim(); const out = [];
   const done = () => { ctx.before = s; return { claims: out, read }; }; const n = om6tNorm(s); const pics = ctx.pics || [];
   if (ON2T_GENERAL.some((re) => re.test(s))) { read = true; return done(); }
   if (ON2T_TRUE.has(n)) { claim(true); return done(); }
-  // Look at the snowy day: the day the next question asks about, not drawn on the line.
-  if ((m = /^Look at the (sunny|cloudy|rainy|windy|snowy) day\.$/.exec(s))) { ctx.vis = `weather:${m[1]}`; read = true; return done(); }
+  // Look at the snowy day: the day the next question asks about, which the line must draw (pass ON's round one, B3's S5 and B5's M1: the
+  // voice said to look at a snowy day over a coat and a sun hat alone, and this judge had let it).
+  if ((m = /^Look at the (sunny|cloudy|rainy|windy|snowy) day\.$/.exec(s))) { ctx.vis = `weather:${m[1]}`; claim(pics.some((p) => on2tWeather(p) === m[1])); return done(); }
+  // What a yes or no's answer adds next is judged by what was asked (No! Gray clouds cover the sky.), over the line's one picture.
+  { const g = on2tYnSign(s, ctx.vis || (pics.length === 1 ? pics[0] : null), ctx.ynAsked); if (g !== null) { claim(g); return done(); } }
   // A question about the weather now, after it changed, or this morning, before it changed, asks what the shorter question asks.
-  if (/\?$/.test(s)) { ctx.asked = s.replace(/^And which/, 'Which').replace(/, (?:after|before) it changed\?$/, '?'); read = true; return done(); }
+  if (/\?$/.test(s)) { ctx.ynAsked = s; ctx.asked = s.replace(/^And which/, 'Which').replace(/, (?:after|before) it changed\?$/, '?'); read = true; return done(); }
   // A story: the weather this morning, then the change; the sun going down; a run of seasons or of days and nights; a season's clue.
   if ((m = /^This morning, (.+?)[.!]$/.exec(s)) && !ctx.explain) { ctx.was = m[1]; claim(om6tOwn(ON2T_WAS, m[1]) && (!pics.length || pics.some((p) => on2tWeather(p) === ON2T_WAS[m[1]]))); return done(); }
   if ((m = /^Then (.+?)[.!]$/.exec(s)) && ctx.was) { const st = `Listen. This morning, ${ctx.was}. Then ${m[1]}.`; const c = on2tChange(st); ctx.story = st; claim(!!c && (!pics.length || pics.some((p) => on2tWeather(p) === c.to))); if (c) { ctx.lastTo = c.to; ctx.told = true; } return done(); }
@@ -30579,7 +30606,6 @@ const on2tSentence = (s0, ctx) => { const s = String(s0).trim(); const out = [];
     if (om6tOwn(ON2T_SAY_OF, s)) { claim(!!ctx.subject && ctx.subject.v === ON2T_SAY_OF[s] && (!ctx.answerTile || on2tFits(ctx.answerTile, s))); return done(); }
     if ((m = /^Now (.+)\.$/.exec(s))) { const c = on2tChange(ctx.story); claim(om6tOwn(ON2T_NOW, m[1]) && !!c && c.to === ON2T_NOW[m[1]] && !!ctx.subject && ctx.subject.v === c.to); return done(); }
     if ((m = /^This morning, (.+)\.$/.exec(s))) { const c = on2tChange(ctx.story); claim(om6tOwn(ON2T_WAS, m[1]) && !!c && c.from === ON2T_WAS[m[1]] && !!ctx.subject && ctx.subject.v === c.from); return done(); }
-    if ((m = /^In this picture, (.+)\.$/.exec(s))) { claim(on2tClause(m[1], ctx) === true); return done(); }
     if ((m = /^The sky is (light|dark), so it is (day|night)\.$/.exec(s))) { claim(on2tClause(`the sky is ${m[1]}`, ctx) === true && (m[1] === 'dark') === (m[2] === 'night')); return done(); }
     if ((m = /^This picture shows (spring|summer|fall|winter)\.$/.exec(s))) { claim(on2tClause(`it shows ${m[1]}`, ctx) === true); return done(); }
     if ((m = /^In (?:many places, )?(spring|summer|fall|winter)\b/.exec(s)) && ON2T_TRUE.has(s)) { claim(!!ctx.subject && ctx.subject.v === m[1]); return done(); } }
@@ -30623,7 +30649,7 @@ const on2tTruths = (q) => { const bad = []; let n = 0; const yn = q.choices.incl
   const base = () => ({ pics: [], vis, story: q.story || null, asked: q.prompt });
   const first = String(q.explain).split(L.SENTENCE_BREAK)[0].trim(); n += 1; const av = yn ? null : on2tVal(q.answer);
   const fm = ON2T_NAME_RE.exec(first.replace(/[.!]$/, '')); if (yn ? first !== `${q.answer}.` : !(fm && fm[1].length === first.length - 1 && on2tSame(ON2T_NAME[fm[1].toLowerCase()], av))) bad.push(`explain names ${first} for ${q.answer}`);
-  const rest = String(q.explain).slice(first.length).trim(); const r = on2tJudge(rest, { ...base(), asked: null, explain: true, subject: av, answerTile: yn ? null : q.answer }, 'explain'); n += r.n; bad.push(...r.bad); if (r.n < 1) bad.push(`explain says too little: ${q.explain}`);
+  const rest = String(q.explain).slice(first.length).trim(); const r = on2tJudge(rest, { ...base(), asked: null, ynAsked: yn ? q.prompt : null, explain: true, subject: av, answerTile: yn ? null : q.answer }, 'explain'); n += r.n; bad.push(...r.bad); if (r.n < 1) bad.push(`explain says too little: ${q.explain}`);
   const ansWord = yn || !av ? null : { sunhat: 'sun hat', coat: 'coat', umbrella: 'umbrella', kite: 'kite' }[av.v] || av.v;
   for (const c of q.choices) { if (c === q.answer) continue; const w = (q.whyNot || {})[c]; if (!w) { bad.push(`no reason for ${c}`); continue; }
     if (yn) { if (w.name !== c) bad.push(`name of ${c}: ${w.name}`); const rr = on2tJudge(`${w.name} ${w.why}`, base(), `reason for ${c}`); n += rr.n; bad.push(...rr.bad); if (!rr.n) bad.push(`reason for ${c} says nothing read`); continue; }
@@ -30852,6 +30878,9 @@ const on2tLesson = async (cfg) => {
 // guesses a yes or no.
 const on2tKid = { sunny: (q) => (q.choices.includes('Yes') ? (/\bsun\b|\bday\b|\bsummer\b/.test(q.prompt) || (q.visual && /^(?:sunny|summer|day)/.test(q.visual.show)) ? 'Yes' : 'No') : q.choices.filter((c) => { const v = on2tVal(c); return !!v && ['sunny', 'summer', 'sunhat', 'day'].includes(v.v); })),
   named: (q) => (q.choices.includes('Yes') ? null : q.choices.filter((c) => { const v = on2tVal(c); return !!v && new RegExp(`\\b${v.v === 'sunhat' ? 'sun hat' : v.v === 'coat' ? 'warm coat' : v.v}\\b`).test(`${q.story || ''} ${q.prompt}`); })) };
+// The child who taps a season the order question did not say, the first of them where two stand (pass ON's round one, B3's S2: with three
+// seasons said, the answer was always the one never said, and this child was right every time without the order).
+on2tKid.unnamed = (q) => { if (!/\bseason comes\b/.test(q.prompt)) return null; return q.choices.find((c) => { const v = on2tVal(c); return !!v && v.k === 'season' && !new RegExp(`\\b${v.v}\\b`, 'i').test(`${q.story || ''} ${q.prompt}`); }) || null; };
 { await (async () => {
   // What is the weather? (pre-K 3, very-first-steps-pk3), its ways and its children (pass ON, engineer E2).
   const r = await on2tLesson({ mod: 'what-is-the-weather', names: ['Tova'], nameLine: 0, paint: 'P264', page: 'D383', grownUp: 'grandma', pin: ['very-first-steps-pk3', 46], requires: 'look-up-at-the-sky', planCode: 'PK3.VI.D.3', teksFile: 'tea-pk3-2027-recommended.txt',
@@ -30868,13 +30897,18 @@ const on2tKid = { sunny: (q) => (q.choices.includes('Yes') ? (/\bsun\b|\bday\b|\
     nearMisses: () => [['p3-wx-which', { story: null, visual: null, prompt: 'Which picture shows a cloudy day?', choices: ['weather:cloudy', 'weather:cloudy', 'weather:sunny'] }], ['p3-wx-which', { story: null, visual: null, prompt: 'Which picture shows a foggy day?', choices: ['weather:sunny', 'weather:rainy'] }],
       ['p3-wx-wear', { story: null, visual: { kind: 'weather', show: 'cloudy' }, prompt: 'Which one is just right for this weather?', choices: ['weather:umbrella', 'weather:kite'] }], ['p3-wx-wear', { story: null, visual: { kind: 'weather', show: 'kite' }, prompt: 'Which day is just right for an umbrella?', choices: ['weather:rainy', 'weather:windy'] }],
       ['p3-wx-change', { story: 'Listen. This morning, the sun was shining. Then the sun kept shining.', visual: null, prompt: 'Which picture shows the weather now?', choices: ['weather:sunny', 'weather:rainy'] }], ['p3-wx-day', { story: 'Listen. The sun went down.', visual: null, prompt: 'Which picture shows the sky now?', choices: ['sky:day', 'sky:night'] }],
-      ['p3-wx-yesno', { story: null, visual: { kind: 'weather', show: 'spring' }, prompt: 'Is it raining in this picture?', choices: ['Yes', 'No'] }], ['p3-wx-yesno', { story: null, visual: { kind: 'sky', show: 'day' }, prompt: 'Is a kite just right for this weather?', choices: ['Yes', 'No'] }]],
+      ['p3-wx-yesno', { story: null, visual: { kind: 'weather', show: 'spring' }, prompt: 'Is it raining in this picture?', choices: ['Yes', 'No'] }], ['p3-wx-yesno', { story: null, visual: { kind: 'sky', show: 'day' }, prompt: 'Is a kite just right for this weather?', choices: ['Yes', 'No'] }],
+      ['p3-wx-yesno', { story: null, visual: { kind: 'weather', show: 'windy' }, prompt: 'Is the sun shining in this picture?', choices: ['Yes', 'No'] }]],
     linePlants: (swap, swapB) => [swap(/On a cloudy day, gray clouds cover the sky, and we cannot/, 'The cloudy day, with gray', 'The sunny day, with gray'), swapB(/^Which picture shows a rainy day\?/, 'windy'), swap(/^Is it raining in this picture\?/, 'Is it snowing in this picture? No!', 'Is it snowing in this picture? Yes!'),
       swap(/^Listen\. This morning, the sun was shining\. Then gray/, 'Which picture shows the weather now, after it changed? The cloudy day!', 'Which picture shows the weather now, after it changed? The sunny day!'), swap(/^Look at the snowy day\./, 'The warm coat!', 'The sun hat!'), swapB(/^Is the sun shining in this picture\?/, 'sunny'),
+      // Round one's mistakes put back: the snowy day spoken of and not drawn, the sun asked about over the windy day, and one weather given as
+      // the reason another is not there.
+      swapB(/^Look at the snowy day\./, 'sunhat').map((l) => (/^Look at the snowy day\./.test(l.say) ? { ...l, show: { ...l.show, a: { kind: 'weather', show: 'coat' } } } : l)), swapB(/^Is the sun shining in this picture\?/, 'windy'),
+      swap(/^Is it raining in this picture\? No/, 'There is no rain falling, but the wind is blowing the leaves, and the kite is flying up high.', 'It is windy in this picture.'),
       swap(/^Day is light\./, 'We see the moon and the stars.', 'We see the sun and a cloud.')],
     questionPlants: (Q) => { const wh = Q['p3-wx-which'].find((q) => q.answer !== 'weather:windy'); const yn = Q['p3-wx-yesno'].find((q) => q.answer === 'No'); const ch = Q['p3-wx-change'][0]; const wr = Q['p3-wx-wear'].find((q) => q.choices.every((c) => (on2tVal(c) || {}).k === 'item'));
       const oth = (q) => q.choices.find((c) => c !== q.answer); const flip = (w) => (/now, after/.test(w.why) ? 'is the weather this morning, before it changed.' : 'is the weather now, after it changed.');
-      return [{ ...wh, explain: wh.explain.replace(/^The \w+ day\./, 'The windy day.') }, { ...yn, explain: yn.explain.replace(/^No\./, 'Yes.') }, { ...ch, whyNot: { [oth(ch)]: { ...ch.whyNot[oth(ch)], why: flip(ch.whyNot[oth(ch)]) } } },
+      return [{ ...wh, explain: wh.explain.replace(/^The \w+ day\./, 'The windy day.') }, { ...yn, explain: yn.explain.replace(/^No\./, 'Yes.') }, (() => { const y = Q['p3-wx-yesno'].find((q) => q.prompt === 'Is it windy in this picture?' && q.visual.show === 'rainy'); return { ...y, whyNot: { Yes: { name: 'Yes', why: 'would mean it is windy in the picture, but it is raining.' } } }; })(), { ...ch, whyNot: { [oth(ch)]: { ...ch.whyNot[oth(ch)], why: flip(ch.whyNot[oth(ch)]) } } },
         { ...wr, whyNot: { [oth(wr)]: { ...wr.whyNot[oth(wr)], name: oth(wr) === 'weather:umbrella' ? 'The kite' : 'The umbrella' } } }, { ...wh, whyNot: Object.fromEntries(Object.entries(wh.whyNot).map(([c, w]) => [c, { ...w, why: 'has rain falling from dark clouds.' }])) }]; },
     // minClaims about a tenth under the reading on engineer E2's copy (pass ON): 1,438 claims.
     minClaims: 1300, echoBound: 0.03,
@@ -30896,24 +30930,24 @@ const on2tKid = { sunny: (q) => (q.choices.includes('Yes') ? (/\bsun\b|\bday\b|\
     pictureIsLesson: { 'p4-wx-yesno': 'the season drawn, its tree and what it brings, is what the child tells, which is the lesson' },
     askedIsLesson: { 'p4-wx-next': 'the season named, and the order the seasons come in, is the rule, which is the lesson', 'p4-wx-season': 'the season asked for, or what it brings, heard, is the lesson', 'p4-wx-day': 'day and night taking turns, heard, is the rule, which is the lesson',
       'p4-wx-change': 'the weather heard, this morning and now, is the problem, which is the lesson', 'p4-wx-yesno': 'the order of two seasons, asked, is the rule, which is the lesson' },
-    nearMisses: () => [['p4-wx-next', { story: null, visual: null, prompt: 'Which season comes right after summer?', choices: ['weather:winter', 'weather:spring', 'weather:summer'] }], ['p4-wx-next', { story: 'Listen. Spring, then fall, then summer.', visual: null, prompt: 'Which season comes next?', choices: ['weather:fall', 'weather:winter', 'weather:spring'] }],
+    nearMisses: () => [['p4-wx-next', { story: null, visual: null, prompt: 'Which season comes right after summer?', choices: ['weather:winter', 'weather:spring', 'weather:summer'] }], ['p4-wx-next', { story: 'Listen. Winter, then spring, then summer.', visual: null, prompt: 'Which season comes next?', choices: ['weather:fall', 'weather:winter', 'weather:spring'] }], ['p4-wx-next', { story: 'Listen. Spring, then fall, then summer.', visual: null, prompt: 'Which season comes next?', choices: ['weather:fall', 'weather:winter', 'weather:spring'] }],
       ['p4-wx-season', { story: 'Listen. It is cold, and it is windy.', visual: null, prompt: 'Which season is it most likely?', choices: ['weather:winter', 'weather:spring', 'weather:fall'] }], ['p4-wx-season', { story: null, visual: null, prompt: 'Which picture shows winter?', choices: ['weather:winter', 'weather:winter-snow', 'weather:spring'] }],
       ['p4-wx-day', { story: 'Listen. Day, then day, then night.', visual: null, prompt: 'What comes next?', choices: ['sky:day', 'sky:night'] }], ['p4-wx-yesno', { story: null, visual: null, prompt: 'Does summer come right after summer?', choices: ['Yes', 'No'] }],
       // Winter does come after summer, later on, so a question that leaves out right has no one answer and is not read.
       ['p4-wx-yesno', { story: null, visual: null, prompt: 'Does winter come after summer?', choices: ['Yes', 'No'] }],
       ['p4-wx-yesno', { story: null, visual: { kind: 'weather', show: 'rainy' }, prompt: 'Does this picture show spring?', choices: ['Yes', 'No'] }], ['p4-wx-change', { story: 'Listen. This morning, the wind was blowing the leaves. Then the wind kept blowing.', visual: null, prompt: 'Which picture shows the weather now?', choices: ['weather:windy', 'weather:sunny'] }]],
     linePlants: (swap, swapB) => [swap(/^Which season comes right after summer\?/, 'Fall!', 'Winter!'), swap(/^Does fall come right after summer\?/, 'Does winter come right after summer? No!', 'Does winter come right after summer? Yes!'), swapB(/^Does this picture show winter\?/, 'summer'),
-      swap(/^Listen\. Spring comes first/, 'Winter comes next', 'Spring comes next'), swap(/^What comes after the night\?/, 'The day comes, with the sun', 'The night comes, with the sun'), swap(/^Next comes fall\./, 'Next comes fall.', 'Next comes winter.'), swapB(/^Ozzie and his aunt/, 'spring')],
+      swap(/^Listen\. Summer, then fall/, 'Winter comes next', 'Spring comes next'), swap(/^What comes after the night\?/, 'The day comes, with the sun', 'The night comes, with the sun'), swap(/^Next comes fall\./, 'Next comes fall.', 'Next comes winter.'), swapB(/^Ozzie and his aunt/, 'spring')],
     questionPlants: (Q) => { const nx = Q['p4-wx-next'].find((q) => q.answer !== 'weather:spring'); const se = Q['p4-wx-season'].find((q) => q.choices.some((c) => c !== q.answer && /winter/.test(c))); const yn = Q['p4-wx-yesno'].find((q) => /come right after/.test(q.prompt)); const dy = Q['p4-wx-day'][0]; const ch = Q['p4-wx-change'].find((q) => /now\?$/.test(q.prompt));
       const wt = (q) => q.choices.find((c) => c !== q.answer && /winter/.test(c)); const oth = (q) => q.choices.find((c) => c !== q.answer);
       return [{ ...nx, explain: nx.explain.replace(/^\w+\./, 'Spring.') }, { ...se, whyNot: { ...se.whyNot, [wt(se)]: { ...se.whyNot[wt(se)], why: 'has the sun, and a tree full of green leaves.' } } }, { ...yn, explain: yn.explain.replace(/^(Yes|No)\./, (x, a) => `${a === 'Yes' ? 'No' : 'Yes'}.`) },
         { ...dy, whyNot: { [oth(dy)]: { ...dy.whyNot[oth(dy)], why: dy.whyNot[oth(dy)].why === 'comes when the sun comes up.' ? 'comes when the sun goes down.' : 'comes when the sun comes up.' } } }, { ...ch, explain: ch.explain.replace(/\. Now .*$/, '. Now rain is falling and the wind is blowing.') }]; },
-    // minClaims about a tenth under the reading on engineer E2's copy (pass ON): 6,527 claims.
-    minClaims: 5900, echoBound: 0.03,
-    children: { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Yes') ? 'Yes' : null), sunny: on2tKid.sunny, named: on2tKid.named },
+    // minClaims about a tenth under the reading in pass ON's round one: 5,482 claims (6,527 on engineer E2's copy, before a run said two seasons and its tiles were chosen by rule, which leaves fewer different questions).
+    minClaims: 4900, echoBound: 0.03,
+    children: { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Yes') ? 'Yes' : null), sunny: on2tKid.sunny, named: on2tKid.named, unnamed: on2tKid.unnamed },
     // Each bound about three points over its reading on engineer E2's copy (pass ON): the first child 11, the yes child 11, the sunny
     // child 10.7 and the named child 6.1.
-    bounds: { first: 0.14, yes: 0.14, sunny: 0.14, named: 0.09 } });
+    bounds: { first: 0.14, yes: 0.14, sunny: 0.14, named: 0.09, unnamed: 0.16 } });
   ok(`Day, night and the seasons holds its rules (pass ON, engineer E2): ${r.BANKS.length} banks, ${r.all.length} questions read; every question keyed, kinds handed on in ${r.info.short} percent of rounds; the blind habits (first button / one choice / the question alone, of the bound; the tiles alone, planted ${r.info.tilesPlant}) ${r.info.habits.join(', ')}; a yes or no's words most told ${r.info.words.join(', ')}, each thing it names Yes ${r.info.shares.join(', ')}; every answer derived again and ${r.info.nears} near misses give none; every way asked modeled on a lesson line; every tile said as this test says it and every drawing measured; no food, nothing small, no road, no fire, never right at the sun, inside with a grown-up in a storm, snow in many places and hardly ever in some, a grown-up in the turn; Ozzie, P265 and D384; VI.D.3 and P-SCI 1 in part; its place after Sun, moon, clouds and stars; a triple dose's echo ${r.info.echo} percent; ${r.info.truths} claims judged true, ${r.info.truthPlants.length} false ones planted and caught; ${r.info.children}`, r.ok, r.detail);
 })(); }
 // Every word pass OM's banks deal is said on a spoken line of its own lesson first (pass OM, fix engineer FX2, round two's FA-S1 and
@@ -30939,7 +30973,7 @@ const on2tKid = { sunny: (q) => (q.choices.includes('Yes') ? (/\bsun\b|\bday\b|\
     // moving, tenses of come, go and move, which its lines say; Start, stop and turn only the frame.
     'push-and-pull': 'but coming goe mean moving would', 'start-stop-turn': 'but mean need would',
     // Since pass ON (engineer E2, r911 item 12) the block reaches pass ON's two weather lessons, whose reasons keep the same frame.
-    'what-is-the-weather': 'mean would', 'day-night-seasons': 'mean not would' };
+    'what-is-the-weather': 'mean would', 'day-night-seasons': 'but mean not would' };
   const W = (t) => (String(t || '').toLowerCase().match(/[a-z']+/g) || []).map((w) => w.replace(/'s$/, '').replace(/^(.{3,}?)s$/, '$1'));
   const dealt = (mod) => { const out = new Set(); for (const g of new Set(mod.generators)) for (let s = 1; s <= 600; s++) { const q = L.generateQuestion(g, s);
     for (const t of [q.story, q.prompt, q.explain, ...Object.values(q.whyNot || {}).flatMap((w) => [(w && w.name) || '', (w && w.why) || ''])]) for (const w of W(t)) out.add(w); } return out; };
@@ -30953,7 +30987,7 @@ const on2tKid = { sunny: (q) => (q.choices.includes('Yes') ? (/\bsun\b|\bday\b|\
     addTo: back('adding-to-5', /^Two and one more make three\./, ' Two ducks were there at first, before one more came.', ''),
     // Since pass ON (engineer E1): Start, stop and turn's line 5 without the sentence this block's reach first asked for, which says left
     // and going for the reasons on a tile going left or right with nobody pushing or pulling it.
-    leftRight: back('start-stop-turn', /^A thing that nobody pushes or pulls stays still\. The box is still/, ' It is not going to the left or to the right!', ''),
+    leftRight: back('start-stop-turn', /^A thing that nothing pushes or pulls stays still\. The box is still/, ' It is not going to the left or to the right!', ''),
     // Pass ON's plants: What is the weather?'s windy line without what a kite needs, and Day, night and the seasons' spring line
     // without its blossoms, each a word only that line says.
     kite: back('what-is-the-weather', /^On a windy day, we cannot see the wind/, 'A kite needs wind to fly, and it flies', 'A kite flies'),
@@ -30966,6 +31000,37 @@ const on2tKid = { sunny: (q) => (q.choices.includes('Yes') ? (/\bsun\b|\bday\b|\
     && plants.kite && ['need', 'fly'].every((w) => plants.kite.includes(w)) && plants.blossom && plants.blossom.includes('blossom');
   ok(`every word pass OM's eleven lessons' banks deal, and since pass ON its four science lessons' banks, (story, prompt, explanation, and each reason's name and words, seeds 1 to 600 of each bank; an explanation's word planted, caught) is said on a spoken line of its own lesson first, but the words each lesson names as read in place (pass OM, fix engineer FX2, round two's FA-S1 and FA-S2; ${n} words dealt; the three real past mistakes put back, Now, next and later's line 1 without waking up, and Taking away's and Adding to's line 4 without their at-first sentence, and since pass ON Start, stop and turn's line 5 without its left or right, each caught; pass ON's windy line without a kite's need and spring line without its blossoms, caught)`,
     found.length === 0 && !!caught, JSON.stringify({ found: found.slice(0, 8), plants }));
+})(); }
+// Pass ON's round one, fix engineer FL: the four science lessons as a child meets them in a round. In plain terms, three mistakes the
+// teaching read (B3) found by playing whole rounds, each held here with its old version put back as the plant.
+// One card must not answer the next one (its S3): the yes or no drew a hand pushing the ball and said it moves, and the next question
+// showed the same hand and ball and asked which way it goes, in 485 of 4,000 rounds of Start, stop and turn. Each bank names the facts
+// it is about in its lesson's shared words (acrossBanks in src/logic.mjs), so this deals 600 rounds of each lesson and looks for two
+// questions of two banks under one picture with one story. The plant deals the yes or no's questions with those keys taken off.
+// The voice must not leave one season unsaid (its S2): a run said three seasons in order and the answer was always the fourth, so a
+// child who tapped the season the voice never said was right every time. Now two are said, and that child is right about half the time.
+// The sun is never asked about over the windy day (its M1): the windy picture has a clear sky with no sun drawn in it.
+{ await (async () => {
+  const IDS = ['push-and-pull', 'what-is-the-weather', 'start-stop-turn', 'day-night-seasons']; const N = 600; const seen = (q) => JSON.stringify([q.visual, q.story || '']);
+  const met = (round) => round.some((a, i) => a.visual && round.slice(i + 1).some((b) => b.genId !== a.genId && b.visual && seen(a) === seen(b)));
+  const rounds = Object.fromEntries(IDS.map((id) => [id, Array.from({ length: N }, (_, i) => L.buildAttempt(id, i + 1, []).core)]));
+  const meets = Object.fromEntries(IDS.map((id) => [id, rounds[id].filter(met).length])); const short = IDS.filter((id) => rounds[id].some((r) => r.length !== L.moduleRules(id).questions));
+  // The plant: every bank's keys but its own taken off, each round's yes or no dealt again from the next seed on until its own key is new.
+  let bare = 0; for (let i = 0; i < N; i++) { const r = rounds['start-stop-turn'][i]; if (met(r.map((q) => (q.genId === 'p4-move-yesno' ? { ...L.generateQuestion('p4-move-yesno', 9000 + i), genId: q.genId } : q)))) bare += 1; }
+  // Each bank of the four that shares facts carries them both ways: what it says and what it asks for.
+  const SHARES = ['p3-push-way', 'p3-push-name', 'p3-push-told', 'p3-push-yesno', 'p4-move-start', 'p4-move-change', 'p4-move-bump', 'p4-move-far', 'p4-move-yesno', 'p3-wx-which', 'p3-wx-wear', 'p3-wx-day', 'p3-wx-yesno', 'p4-wx-next', 'p4-wx-season', 'p4-wx-yesno'];
+  const keyless = (q) => !(q.saysFirstOf || []).length || !(q.asksFirstOf || []).length; const bareBanks = SHARES.filter((g) => Array.from({ length: 60 }, (_, i) => L.generateQuestion(g, i + 1)).some(keyless));
+  // The child who taps the season the voice did not say, over the runs of 3,000 questions; the plant says a third season first.
+  const SEASONS = ['spring', 'summer', 'fall', 'winter']; const seasonOf = (c) => String(c).replace(/^weather:/, '').replace('-snow', ''); const cap = (w) => w[0].toUpperCase() + w.slice(1);
+  const runs = Array.from({ length: 3000 }, (_, i) => L.generateQuestion('p4-wx-next', i + 1)).filter((q) => /then/.test(q.story || ''));
+  const said3 = (q) => { const first = SEASONS.find((s) => q.story.toLowerCase().includes(`listen. ${s}`)); const b = SEASONS[(SEASONS.indexOf(first) + 3) % 4]; return { ...q, story: q.story.replace(/Listen\. (\w+)/, (_, w) => `Listen. ${cap(b)}, then ${w.toLowerCase()}`) }; };
+  const unsaid = (qs) => qs.reduce((t, q) => { const tiles = q.choices.map(seasonOf).filter((s) => !q.story.toLowerCase().includes(s)); return t + (tiles.includes(seasonOf(q.answer)) ? 1 / tiles.length : 0); }, 0) / qs.length;
+  const heard = unsaid(runs); const heard3 = unsaid(runs.map(said3)); const named = runs.filter((q) => SEASONS.filter((s) => q.story.toLowerCase().includes(s)).length !== 2).length;
+  // The sun over the windy day, over 3,000 yes or no questions.
+  const sunOnWindy = (q) => /\bsun\b/i.test(q.prompt) && !!q.visual && q.visual.show === 'windy'; const yn = Array.from({ length: 3000 }, (_, i) => L.generateQuestion('p3-wx-yesno', i + 1));
+  const suns = yn.filter((q) => /\bsun\b/i.test(q.prompt) && q.visual).length; const windySun = yn.filter(sunOnWindy).length; const sunPlant = sunOnWindy({ prompt: 'Is the sun shining in this picture?', visual: { kind: 'weather', show: 'windy' } });
+  ok(`in 600 rounds each of the four science lessons no two banks ask over one picture and one story (${IDS.map((id) => meets[id]).join(', ')}; planted, the yes or no dealt without its shared facts, ${bare} of 600 rounds of Start, stop and turn met), every round full; the season the voice never says is right ${(100 * heard).toFixed(1)} percent of the time in a run (bound 55; a third season said, planted, ${(100 * heard3).toFixed(1)}); and the sun is asked about over ${suns} pictures and never the windy one (pass ON, round one, fix engineer FL)`,
+    IDS.every((id) => meets[id] === 0) && bare >= 20 && !short.length && !bareBanks.length && runs.length > 800 && named === 0 && heard <= 0.55 && heard3 > 0.99 && suns > 300 && windySun === 0 && sunPlant, JSON.stringify({ meets, bare, short, bareBanks, runs: runs.length, named, heard, heard3, suns, windySun }));
 })(); }
 // Taking away never words a question so it fits the wrong picture, or a wrong story so it fits the picture (pass OM, the cold sample read's
 // M1, on Fable). In plain terms: a story of some going away is drawn as the ones left in their place and the ones going away, so five birds

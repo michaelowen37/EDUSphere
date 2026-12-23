@@ -13701,9 +13701,9 @@ export const COLOR_PAGES = {
   'sun-moon-clouds-stars': ['D380', 'A night sky over a little house with a pointed roof, a thin curve of the moon high on one side, five big stars spread out across the sky, well away from the moon, and one puffy cloud, drawn as an outline to color'],
   // Pass ON (engineer E1), Push and pull and Start, stop and turn: pre-K 3's wagon, ball and box on a rug, and pre-K 4's ball rolling across
   // the grass toward a little brick wall, a toy car nearby. No people, nothing small, no rope or string, no road, and no letter or numeral.
-  'push-and-pull': ['D381', 'A little red wagon with a long handle, a big ball and a cardboard box sitting together on a rug, drawn as an outline to color'],
+  'push-and-pull': ['D381', 'A little wagon with a long handle, a big ball and a cardboard box sitting together on a rug, drawn as an outline to color'],
   'start-stop-turn': ['D382', 'A big ball rolling across the grass toward a little brick wall, three short lines behind it to show it rolling, and a toy car on the grass nearby, drawn as an outline to color'],
-  'what-is-the-weather': ['D383', 'A little house with a pointed roof beside a round tree, two puffy clouds with big raindrops falling from them, and an open umbrella standing on the grass beside a puddle, drawn as an outline to color'],
+  'what-is-the-weather': ['D383', 'A little house with a pointed roof beside a round tree, two puffy clouds with big raindrops falling from them, and an open umbrella resting tipped on its side on the grass beside a puddle, drawn as an outline to color'],
   'day-night-seasons': ['D384', 'A big tree in fall with four big leaves falling from it, a little pile of leaves on the grass under it, a bench beside it and one puffy cloud above, drawn as an outline to color'],
 };
 

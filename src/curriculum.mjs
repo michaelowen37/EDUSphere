@@ -478,7 +478,7 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK3.V.A.10', text: 'Child uses objects or pictorial models to represent real world subtraction problems up to 5 with support.', moduleIds: ['one-more-one-fewer'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.6', text: 'Understands addition as adding to and understands subtraction as taking away from.', moduleIds: ['one-more-one-fewer'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['red-and-blue', 'yellow-and-green', 'shadow-play', 'look-up-at-the-sky', 'push-and-pull', 'what-is-the-weather'] },
-      { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['red-and-blue', 'yellow-and-green', 'find-the-match', 'match-the-animals'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['red-and-blue', 'yellow-and-green', 'find-the-match', 'match-the-animals', 'tools-help-us-look'] },
       // Pass OM (engineer E2): Our class graph reads a picture graph's data with the voice as the adult assistance and draws a conclusion,
       // which row has more, in part (its 36 to 48 month progression; the child's own simple descriptions of results in talk are the child's own).
       { framework: 'CCSS', code: 'ELOF.P-SCI.6', text: 'Analyzes results, draws conclusions, and communicates results.', moduleIds: ['our-class-graph'] },
@@ -581,6 +581,10 @@ const PREK_TAUGHT = [
       // Pass OM (engineer E5): Shadow play, a shadow as the dark shape behind a thing that blocks a flashlight's light, its shape the thing's,
       // moving when the thing moves and gone with no light, in part (the child's own exploring of light and shadows through play is the
       // child's own, which the turn asks for with a grown-up), and joins the P-SCI 1 row above.
+      // Pass OO (engineer EA1): Tools help us look, a magnifying glass making a small thing look bigger, a balance scale whose heavier side
+      // goes down and a measuring cup showing how much there is, each told by a tap, in part (the child's own exploring with real tools is the
+      // child's own, which the turn asks for with a grown-up; EARMARKS E12), and joins the P-SCI 3 rows of this plan.
+      { framework: 'TEKS', code: 'PK3.VI.A.1', text: 'Child explores simple scientific tools to learn about objects.', moduleIds: ['tools-help-us-look'] },
       // Pass ON (engineer E1): Push and pull, a push moving a thing away from the hand and a pull bringing it toward the hand, a kick a
       // push with the foot, and a thing nobody pushes or pulls staying still, in part (the child's own exploring of how things move is
       // the child's own, which the turn asks for with a grown-up), and joins the P-SCI 1 row above.
@@ -847,6 +851,10 @@ const PREK_TAUGHT = [
       // from a lamp, moving to the other side when the lamp moves, bigger on the wall close to a flashlight and smaller far from it, long
       // under a low sun and short under a high one), in part (describing is the child's own talk; the child taps what is described), and
       // joins the P-SCI 1 row below.
+      // Pass OO (engineer EA1): The right science tool, a magnifying glass, a ruler, a balance scale, a measuring cup and a thermometer, each
+      // with the question it answers, and what a ruler, a scale and a thermometer say read without a number, each told by a tap, in part (the
+      // child's own using of real tools is the child's own, which the turn asks for with a grown-up; EARMARKS E13), and joins the P-SCI 3 row.
+      { framework: 'TEKS', code: 'PK4.VI.A.1', text: 'Child uses simple scientific tools to learn about objects.', moduleIds: ['the-right-science-tool'] },
       // Pass ON (engineer E1): Start, stop and turn, a push, a pull or a kick making a still thing start to move the way it goes, hands
       // stopping a rolling ball and a kick sending it back, a collision starting the thing that is hit and a wall sending a ball back, and
       // a hard push sending a thing farther than a gentle one, in part (investigating is the child's own trying, which the turn asks for
@@ -863,7 +871,7 @@ const PREK_TAUGHT = [
       // recognizing of the real days, nights, weather and seasons waits, EARMARKS E13); it joins the P-SCI 1 row below.
       { framework: 'TEKS', code: 'PK4.VI.D.3', text: 'Child recognizes patterns and changes in weather, day and night, and seasons.', moduleIds: ['day-night-seasons'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['colours', 'where-shadows-fall', 'sun-moon-clouds-stars', 'start-stop-turn', 'day-night-seasons'] },
-      { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['match-the-vehicles', 'match-the-things', 'match-the-land-animals', 'which-is-heavier'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['match-the-vehicles', 'match-the-things', 'match-the-land-animals', 'which-is-heavier', 'the-right-science-tool'] },
       // Pass OM (engineer E2): Reading a picture graph reads a graph's data, draws conclusions and communicates a result in a sentence, in part
       // (its 48 to 60 month progression; comparing results to a prediction, new questions or designs, and the child's own communicating wait).
       { framework: 'CCSS', code: 'ELOF.P-SCI.6', text: 'Analyzes results, draws conclusions, and communicates results.', moduleIds: ['reading-a-picture-graph'] },

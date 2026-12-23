@@ -45,6 +45,7 @@ const KINDS = ['icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid',
   'real',   // since pass OM (engineer E4): a ball, a block, a drum, a party hat and the other real things shaped like the solids, on an answer tile
   'shade',   // since pass OM (engineer E5): a toy, a toy's shadow on a wall, a toy or a tree and its shadow on the floor or grass, on an answer tile
   'sky', 'weather',   // weather since pass ON (engineer E2): a day's weather, a season or a thing on an answer tile; sky since pass OM (engineer E6): the sun, the moon, a cloud, the stars, or a day or night sky, on an answer tile
+  'tool',   // since pass OO (engineer EA1): a science tool, a cup, a thermometer, a rolled ribbon or a thing seen small or big, on an answer tile
   'move'];   // since pass ON (engineer E1): a thing still or moving, pushed, pulled or stopped far or close, on an answer tile
 const BAR = 0.95;
 // Each theme's resting, right and wrong tiles, read from the page itself (round one's screen read: typed into the test, a changed greenSoft

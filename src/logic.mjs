@@ -4675,7 +4675,7 @@ export function dotsTooClose(points, gap = DOT_GAP) {
 }
 // A pre-K screen is grouped by the skill being practised rather than by subject: a three-year-old
 // knows what colors are, not what mathematics is. Every other grade groups by subject as before.
-export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
+export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Finding out', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Finding out: pass OO (engineer EA1, VI.A.1's simple science tools, after Moving)   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
 // The experiments that belong under a lesson: those marked with its module id.
 export function experimentsForModule(moduleId) { return Object.values(EXPERIMENTS).flat().filter((e) => e.moduleId === moduleId); }
 // The play clock by age, the one place its numbers live: a coloring page or a game runs for playSecondsFor and then rests for
@@ -7300,6 +7300,68 @@ function PREK3_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.3 (observes changes in weather, day and night, and seasons with support.), in part, since the lesson teaches the weather by what each kind looks like, a sunny day with the sun shining in a blue sky, a cloudy day with gray clouds all over the sky, a rainy day with rain falling from dark clouds, a windy day with the wind blowing the leaves and a kite flying, and a snowy day with snow falling on white ground, and the thing that goes with each, a sun hat, an umbrella, a kite and a warm coat, that day is light and night is dark, the night coming after the day and the day after the night, and that the weather can change in one day, and asks the child which picture shows a sunny, rainy, windy or snowy day, which thing is just right for a day\'s weather and which day is just right for a thing, which picture shows the weather now or this morning after a change heard, which picture shows the sky now after the sun went down or came up, and yes or no about the weather, the day or the night and a thing in a picture, the voice the support, with a turn of the child\'s own to look out of a window with a grown-up and tell what the weather is, while the seasons, which pre-K 4\'s Day, night and the seasons teaches, and the child\'s own observing of the real weather and its changes, which the app cannot see, wait (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes the weather, the day sky and the night sky by sight, while the other senses, the simple descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
     generators: ['p3-wx-which', 'p3-wx-wear', 'p3-wx-change', 'p3-wx-day', 'p3-wx-yesno'],
+  },
+  // Tools help us look (pass OO, engineer EA1; TEA's 2027 recommendations, PK3 VI.A.1, "explores simple scientific tools to learn about
+  // objects.", in part, with Head Start's P-SCI 3 at 36 to 48 months, in part; the lead's brief, engineer EA1's words). In plain terms: a
+  // tool helps us find something out, and a three-year-old meets three: a magnifying glass, which makes a small thing look bigger so we see
+  // it better (the thing never grows), a balance scale, whose heavier side goes down, as Heavy and light teaches of a balance, and a
+  // measuring cup, which shows how much there is. It comes after Heavy and light, whose balance it reads (requiresWhy), and adds the
+  // word heavier, for the heavy side of two. Every answer is read from the OO1 block's tables (OO1_TOOLS, OO1_SMALL, OO1_CUPS) and from
+  // Heavy and light's own grams (ok1Tilt), never written per question, and the lesson models each way its banks ask in the bank's own words
+  // with the answer next. Safety, on a line of its own: a grown-up holds the glass with us, we never look at the sun through it, and we
+  // never leave it in the sun, since it can gather sunlight into a spot hot enough to burn. No small thing a child under four could put
+  // in its mouth is shown or asked for (the AAP's choking list): a leaf, a feather and a ladybug are looked at. The child's own
+  // exploring with real tools is the child's own, so the turn asks for it, with a grown-up, and with a big leaf where there is no magnifying
+  // glass. Kamal, a new name read against every early-years name by its letters and its sound, finds things out with his grandpa in its
+  // painting, P266, on its first line. The turn shows no picture; every other line shows what it names, drawn by OO1Tool (kind tool) or
+  // Heavy and light's balance (kind weigh) in src/ui.jsx.
+  {
+    id: 'tools-help-us-look',
+    skill: 'Finding out',
+    order: 47,
+    requires: ['heavy-and-light'],
+    requiresWhy: 'Tools help us look comes after Heavy and light, because its balance scale is the balance that Heavy and light teaches, with the heavy side going down.',
+    title: 'Tools help us look',
+    tagline: 'Look closer, weigh and measure',
+    lesson: {
+      paragraphs: ['A tool helps us find something out. A magnifying glass makes a small thing look bigger, so we can see it better. The thing does not grow. It only looks bigger.',
+        'A balance scale shows which thing is heavier. The heavier side goes down, and the lighter side goes up.',
+        'A measuring cup shows how much there is. Pour in a lot of water, and it comes up high in the cup, but just a little stays down low.',
+        'Hold a magnifying glass with a grown-up, because glass can break. Never look at the sun through it, and never leave it in the sun.'],
+      keyIdea: 'A magnifying glass makes a small thing look bigger. A balance scale shows which thing is heavier. A measuring cup shows how much there is.',
+      example: { kind: 'tool', show: 'over.leaf', caption: 'Through the magnifying glass, the leaf looks bigger.' },
+      // P266 paints Kamal looking at a big leaf through a magnifying glass his grandpa holds with him, a balance scale and a measuring cup on
+      // the table beside them, on the first line, which names the two of them and all three tools (docs/ART-REQUESTS.md). Until it is
+      // painted, the line's drawing of the three tools shows.
+      pictures: [{ serial: 'P266', alt: 'A small boy with straight dark-brown hair in a bowl cut and warm brown skin in a leaf-green sweater, sitting at a kitchen table and looking down at a big green leaf through a magnifying glass, his grandpa beside him with a hand on the handle too, a man with short white hair, a white mustache and warm brown skin in a plum cardigan, a wooden balance scale and a clear measuring cup of water on the table, both smiling', step: 0 }],
+      script: [
+        { say: 'Kamal and his grandpa want to find things out! They have three tools: a magnifying glass, a balance scale and a measuring cup.', show: { kind: 'tool', show: 'row.glass.scale.cup' } },
+        { say: 'A tool helps us find something out. This is a magnifying glass. It has round glass and a handle, and it makes a small thing, like this leaf, look bigger, so we can see it better.', show: { kind: 'tool', show: 'over.leaf' } },
+        // The look kind, both ways, in its bank's own words, each with its answer next.
+        { say: 'Kamal looks at a leaf with just his eyes, and it looks small. Then he looks through his magnifying glass, and now the leaf looks big! The leaf did not grow. It only looks bigger, because he sees it up close.', show: { kind: 'pair', a: { kind: 'tool', show: 'eyes.leaf' }, b: { kind: 'tool', show: 'near.leaf' } } },
+        { say: 'Kamal looks at a ladybug through his magnifying glass. Which picture shows what he sees? The ladybug looking big!', show: { kind: 'pair', a: { kind: 'tool', show: 'eyes.ladybug' }, b: { kind: 'tool', show: 'near.ladybug' } } },
+        { say: 'Kamal looks at a feather with just his eyes. Which picture shows what he sees? The feather looking small, since he looks with no magnifying glass.', show: { kind: 'pair', a: { kind: 'tool', show: 'near.feather' }, b: { kind: 'tool', show: 'eyes.feather' } } },
+        // The balance scale, and its kind, both ways.
+        { say: 'This is a balance scale. It has a pan on each side, and it shows which thing is heavier. The heavier side goes down, and the lighter side goes up.', show: { kind: 'tool', show: 'scale' } },
+        { say: 'Look at the balance scale. Which one is heavier? The watermelon is heavier, because its side goes down! Which one is lighter? The beach ball. It is bigger, but its side goes up.', show: { kind: 'weigh', on: ['beachball', 'watermelon'] } },
+        { say: 'We cannot tell which present is heavier just by looking. But on the balance scale, the blue present goes down, so this time it is heavier. The red present goes up, so it is lighter.', show: { kind: 'weigh', on: ['redpresentb', 'bluepresenta'] } },
+        // The measuring cup, and its kind: a lot, a little and none.
+        { say: 'This is a measuring cup. It has lines on its side, and it shows how much there is. Just a little water stays down low. But Grandpa pours a lot of water into it, and the water comes up high!', show: { kind: 'pair', a: { kind: 'tool', show: 'cup.water.little' }, b: { kind: 'tool', show: 'cup.water.lots' } } },
+        { say: 'Listen. Grandpa pours just a little milk into the measuring cup. Which picture shows the cup now? The cup with a little milk, down low!', show: { kind: 'pair', a: { kind: 'tool', show: 'cup.milk.lots' }, b: { kind: 'tool', show: 'cup.milk.little' } } },
+        { say: 'Grandpa pours a lot of juice into the measuring cup, and it is full almost to the top! Then he pours all of the juice out of it. Now the juice is gone, and the empty cup has nothing in it.', show: { kind: 'pair', full: true, a: { kind: 'tool', show: 'cup.juice.lots' }, b: { kind: 'tool', show: 'cup.juice.none' } } },
+        // The which kind, with things its bank asks about.
+        { say: 'Kamal wants to see a tiny ladybug better. Which tool helps him? The magnifying glass! It makes a small thing look bigger.', show: { kind: 'tool', show: 'over.ladybug' } },
+        { say: 'Kamal wants to know how much juice there is. Which tool helps him? The measuring cup! It shows how much there is, just a little.', show: { kind: 'tool', show: 'cup.juice.little' } },
+        // The yes or no kind: a tool's name and its job, a yes and a no of each.
+        { say: 'Is this a balance scale? No! It has round glass and a handle, so this is a magnifying glass. Does this tool make a small thing look bigger? Yes!', show: { kind: 'tool', show: 'glass' } },
+        { say: 'Is this a measuring cup? Yes! It has lines on its side. Does this tool show which thing is heavier? No! A measuring cup shows how much there is.', show: { kind: 'tool', show: 'cup' } },
+        { say: 'Hold a magnifying glass with a grown-up, because glass can break. Never look at the sun through it, and never leave it in the sun, where it can get things very hot!', show: { kind: 'tool', show: 'glass' } },
+        { say: 'Now you try, with your grown-up. Find a leaf, and look at it up close, through a magnifying glass if you have one. What do you see?', show: null },
+        { say: 'The magnifying glass makes a small thing look bigger, the balance scale shows which thing is heavier, and the measuring cup shows how much there is.', show: { kind: 'tool', show: 'row.glass.scale.cup' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.A.1 (explores simple scientific tools to learn about objects.), in part, since the lesson teaches that a tool helps us find something out, and three simple tools by what each is for, a magnifying glass, which makes a small thing look bigger so that we see it better, a balance scale, whose heavier side goes down, and a measuring cup, which shows how much there is, a lot, a little or none, and asks the child which tool helps when someone wants to see a tiny thing better, to know which of two things is heavier or to know how much there is, which picture shows a leaf, a ladybug or a feather as it looks through a magnifying glass and with just our eyes, which of two things is heavier or lighter on a balance scale, which picture shows the measuring cup after a lot or a little is poured in or all of it is poured out, and yes or no about a tool\'s name and what it does, with a turn of the child\'s own to look at a leaf up close with a grown-up, while the child\'s own exploring with real tools is the child\'s own, which the app cannot see (EARMARKS E12), and Head Start ELOF Goal P-SCI 3 (compares and categorizes observable phenomena), whose 36 to 48 month progression reads "Sorts objects into groups based on simple attributes, such as color. With support, uses measurement tools to quantify similarities and differences of observable phenomena, such as when a child scoops sand into two containers and, with adult assistance, determines which container holds more scoops.", in part, since the lesson teaches two measurement tools, a balance scale that compares the weights of two things and a measuring cup that shows a lot, a little or none, and has the child read them, the voice the support, while the child\'s own use of real tools and the counting of scoops wait, and its first sentence, sorting, is not this lesson\'s (EARMARKS E12).'],
+    generators: ['p3-tool-which', 'p3-tool-look', 'p3-tool-scale', 'p3-tool-told', 'p3-tool-yesno'],
   },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
   // terms: counting by rote is saying the numbers in order from memory, starting with one, each number its own word (P-MATH 1's 36 to 48
@@ -11764,6 +11826,71 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.3 (recognizes patterns and changes in weather, day and night, and seasons.), in part, since the lesson teaches what a pattern is, something that comes again and again in the same order, and two of them, that day and night take turns, the day coming after the night when the sun comes up and the night after the day when the sun goes down, that in many places the year has four seasons in order, spring, summer, fall and winter, and then spring again, each with what it often brings, spring\'s warmer days, flowers and new leaves, summer\'s hot days and trees full of green leaves, fall\'s cooler days and leaves that turn orange and red and fall, and winter\'s cold days and bare trees, with snow in many places and hardly ever in some, and, beside the two patterns, that the weather can change in one day, and asks the child which season comes right after or right before a season and which comes next after two heard in order, which picture shows a season, which season it most likely is from what it brings, what comes after the night or the day and next after a run of days and nights heard, which picture shows the weather now or this morning after a change heard, and yes or no about a season coming right after another and about the season a picture shows, each recognized by a tap, with a turn of the child\'s own to look out of a window each day with a grown-up and tell what the weather is, never right at the sun, while the child\'s own recognizing of the real weather, days and nights and seasons and their changes, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes the order of day and night and of the seasons and the changes in a day\'s weather by sight, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
     generators: ['p4-wx-next', 'p4-wx-season', 'p4-wx-day', 'p4-wx-change', 'p4-wx-yesno'],
+  },
+  // The right science tool (pass OO, engineer EA1; TEA's 2027 recommendations, PK4 VI.A.1, "uses simple scientific tools to learn about
+  // objects.", in part, with Head Start's P-SCI 3 at 48 to 60 months, in part; the lead's brief, engineer EA1's words). In plain terms: a
+  // scientist asks a question first and then picks the tool that answers it, and a four-year-old meets five, each with the question it
+  // answers: a magnifying glass (what does it look like up close?), a ruler (how long is it?), a balance scale (which thing is heavier?), a
+  // measuring cup (how much is there?) and a thermometer (how hot or cold is it?). Pre-K 3's Tools help us look meets three of them; what is
+  // new here is choosing the tool by the question, going back from what someone found out to the tool that told it, and reading what a tool
+  // says without a number: the ribbon that goes farther along the ruler is longer, the side of the scale that goes down is heavier, and
+  // the red line goes up when it is hot and stays low when it is cold. It agrees with Which is heavier? (its own balance and its own grams,
+  // ok1Tilt; requiresWhy), with grade 1's ruler (one end of the thing at the start of the ruler) and with grade 3's thermometer (the liquid
+  // inside rises as it warms). Every answer is read from the OO1 block's tables (OO1_TOOLS, OO1_RIBBON_CM, OO1_HEAT), never written per
+  // question, and the lesson models each way its banks ask in the bank's own words with the answer next. Safety, on a line of its own:
+  // never look at the sun through a magnifying glass, never leave one in the sun, and a grown-up holds glass tools and goes near hot things.
+  // The child's own using of real tools is the child's own, so the turn asks for it with a grown-up, with string or a crayon and a ruler or
+  // a shoe where a home has none. Nina, a new name in the early years read against every other by its letters and its sound, finds things
+  // out with her teacher, Ms. Fern, in its painting, P267, on its first line. The turn shows no picture; every other line shows what it
+  // names, drawn by OO1Tool (kind tool) or Which is heavier?'s balance (kind weigh) in src/ui.jsx.
+  {
+    id: 'the-right-science-tool',
+    skill: 'Finding out',
+    order: 52,
+    requires: ['which-is-heavier'],
+    requiresWhy: 'The right science tool comes after Which is heavier?, because its balance scale is the balance that Which is heavier? teaches, with the heavier side going down.',
+    title: 'The right science tool',
+    tagline: 'Ask a question, then pick the tool',
+    lesson: {
+      paragraphs: ['Scientists use tools to find things out, and each tool answers its own question. First ask what you want to know, and then pick the tool.',
+        'A magnifying glass makes a small thing look bigger, so we see it up close. To find out how long a thing is, use a ruler. Put one end of the thing at the start of the ruler, and see how far along it goes.',
+        'On a balance scale, the heavier side goes down, so it shows which thing is heavier. A measuring cup shows how much there is.',
+        'How hot or cold is it? A thermometer shows us. The red line goes up when it is hot, and it stays down low when it is cold.',
+        'Use glass tools with a grown-up, and let a grown-up go near hot things. Never look at the sun through a magnifying glass, and never leave one in the sun.'],
+      keyIdea: 'Each tool answers its own question. Ask what you want to find out, and then pick the tool.',
+      example: { kind: 'tool', show: 'laid.pencil', caption: 'The ruler shows how long the pencil is.' },
+      // P267 paints Nina laying a pencil along a ruler at a classroom table, Ms. Fern beside her holding a thermometer, the magnifying glass, the
+      // balance scale and the measuring cup on the table, on the first line, which names them both and all five tools (docs/ART-REQUESTS.md).
+      // Until it is painted, the line's drawing of the five tools shows.
+      pictures: [{ serial: 'P267', alt: 'A girl of four with sleek black hair in one side braid tied with a yellow ribbon and light golden skin in a sky-blue overall dress, laying a long pencil along a wooden ruler on a classroom table, her teacher, Ms. Fern, beside her holding up a thermometer with a red line, a woman with a smooth silver bob, green glasses and deep brown skin in a mustard cardigan, a magnifying glass, a wooden balance scale and a clear measuring cup on the table, both smiling', step: 0 }],
+      script: [
+        { say: 'Nina and her teacher, Ms. Fern, have five tools: a magnifying glass, a ruler, a balance scale, a measuring cup and a thermometer. Each tool answers its own question!', show: { kind: 'tool', show: 'row.glass.ruler.scale.cup.thermo' } },
+        { say: 'What does a ladybug look like up close? A magnifying glass has round glass and a handle, and it makes a small thing look bigger. Now Nina can see the ladybug\'s tiny legs!', show: { kind: 'tool', show: 'over.ladybug' } },
+        { say: 'How long is the pencil? A ruler is long and flat with lines along it, and it shows how long a thing is. Put one end of the pencil at the start of the ruler, and see how far along it goes.', show: { kind: 'tool', show: 'laid.pencil' } },
+        // The read kind: the ruler both ways, and the balance scale both ways.
+        { say: 'Here are three ribbons, rolled up: a red one, a blue one and a yellow one. We cannot tell which ribbon is longer just by looking! So we lay two of them along a ruler.', show: { kind: 'tool', show: 'rolls.red.blue.yellow' } },
+        { say: 'Look at the ruler. Which ribbon is longer? The blue ribbon, because it goes farther along the ruler! Which ribbon is shorter? The red ribbon, because it stops first.', show: { kind: 'tool', show: 'two.red-a.blue-c' } },
+        { say: 'Which thing is heavier? A balance scale has a pan on each side, and it shows us. Look at the balance scale. Which one is heavier? The rock is heavier, because its side goes down! Which one is lighter? The big sponge goes up, so it is lighter.', show: { kind: 'weigh', on: ['rock', 'sponge'] } },
+        { say: 'How much is there? A measuring cup has lines on its side, and it shows how much there is. Here is a lot of milk, up high, and here is just a little juice, down low.', show: { kind: 'pair', a: { kind: 'tool', show: 'cup.milk.lots' }, b: { kind: 'tool', show: 'cup.juice.little' } } },
+        { say: 'How hot or cold is it? A thermometer has a red line in a thin tube, and it shows how hot or cold it is. In hot soup, the red line goes up high, but in cold snow, it stays down low. The soup is hotter, and the snow is colder.', show: { kind: 'pair', full: true, a: { kind: 'tool', show: 'heat.soup' }, b: { kind: 'tool', show: 'heat.snow' } } },
+        // The heat kind, both ways.
+        { say: 'Ms. Fern puts the thermometer in cold snow. Which picture shows the thermometer now? The one with the red line down low, since the snow is cold!', show: { kind: 'pair', full: true, a: { kind: 'tool', show: 'heat.summer' }, b: { kind: 'tool', show: 'heat.snow' } } },
+        { say: 'Look at the thermometer outside, on a hot summer day. Is it hot or cold there? Hot! The red line is up high. Now it is in a cold fridge. Is it hot or cold there? Cold! The red line is down low.', show: { kind: 'pair', full: true, a: { kind: 'tool', show: 'heat.summer' }, b: { kind: 'tool', show: 'heat.fridge' } } },
+        // The which kind: the same water, two questions, two tools.
+        { say: 'Nina wants to find out how much water there is. Which tool should she use? The measuring cup! Then she wants to find out how hot the water is. Which tool should she use now? The thermometer!', show: { kind: 'pair', a: { kind: 'tool', show: 'cup.water.lots' }, b: { kind: 'tool', show: 'thermo' } } },
+        // The told kind: from what she found out back to the tool.
+        { say: 'Listen. Nina found out that the red present is heavier than the blue present. Which tool did she use? The balance scale! We cannot tell which present is heavier just by looking, but the heavier one goes down.', show: { kind: 'weigh', on: ['redpresenta', 'bluepresentb'] } },
+        { say: 'Listen. The leaf looked bigger, and Nina saw its tiny lines. Which tool did she use? The magnifying glass, because it makes a small thing look bigger!', show: { kind: 'tool', show: 'over.leaf' } },
+        // The yes or no kind: a tool's name and its job, a yes and a no of each.
+        { say: 'Is this a ruler? No! It has a red line in a thin tube, so this is a thermometer. Does this tool show how hot or cold it is? Yes!', show: { kind: 'tool', show: 'thermo' } },
+        { say: 'Is this a ruler? Yes! It is long and flat with lines along it. Does this tool show how much there is? No! A ruler shows how long a thing is.', show: { kind: 'tool', show: 'ruler' } },
+        { say: 'Use glass tools with a grown-up, and let a grown-up go near hot soup. Never look at the sun through a magnifying glass, and never leave it in the sun. It can get things very hot!', show: { kind: 'tool', show: 'glass' } },
+        { say: 'Now you try, with your grown-up. Put two crayons side by side along a ruler, or along your shoe if you have no ruler. Which one is longer?', show: null },
+        { say: 'First ask what you want to find out. Then pick the tool: the magnifying glass, the ruler, the balance scale, the measuring cup or the thermometer!', show: { kind: 'tool', show: 'row.glass.ruler.scale.cup.thermo' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.A.1 (uses simple scientific tools to learn about objects.), in part, since the lesson teaches five simple tools, each with the question it answers, a magnifying glass, which makes a small thing look bigger, a ruler, which shows how long a thing is from its start, a balance scale, whose heavier side goes down, a measuring cup, which shows how much there is, and a thermometer, whose red line goes up when it is hot and stays low when it is cold, and asks the child which tool answers what someone wants to find out, which tool told what someone found out, which ribbon is longer or shorter along a ruler, which of two things is heavier or lighter on a balance scale, which picture shows the thermometer in a hot or a cold place, whether it is hot or cold by the red line, and yes or no about a tool\'s name and what it does, with a turn of the child\'s own to put two crayons along a ruler with a grown-up, while the child\'s own using of real tools to learn about real objects is the child\'s own, which the app cannot see, and reading a tool\'s numbers waits for the grades that teach it (EARMARKS E13), and Head Start ELOF Goal P-SCI 3 (compares and categorizes observable phenomena), whose 48 to 60 month progression reads "With increasing independence, sorts objects into groups based on more complex attributes, such as weight, sound, or texture. Uses measurement tools to assess the properties of and compare observable phenomena.", in part, since the lesson teaches four measurement tools, a ruler, a balance scale, a measuring cup and a thermometer, and asks the child to read what a ruler, a scale and a thermometer say of the length, the weight and the heat of things, while the child\'s own use of real tools is the child\'s own, which the app cannot see, and its first sentence, sorting, is not this lesson\'s (EARMARKS E13).'],
+    generators: ['p4-tool-which', 'p4-tool-read', 'p4-tool-heat', 'p4-tool-told', 'p4-tool-yesno'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -45383,6 +45510,205 @@ Object.assign(GENERATORS, {
   'p3-wx-which': (rng) => on2Which(rng), 'p3-wx-wear': (rng) => on2Wear(rng), 'p3-wx-change': (rng) => on2Change(rng), 'p3-wx-day': (rng) => on2Day3(rng), 'p3-wx-yesno': (rng) => on2YesNo3(rng),
   'p4-wx-next': (rng) => on2NextSeason(rng), 'p4-wx-season': (rng) => on2Season(rng), 'p4-wx-day': (rng) => on2Day4(rng), 'p4-wx-change': (rng) => on2Change(rng), 'p4-wx-yesno': (rng) => on2YesNo4(rng),
 });
+// Tools help us look (pre-K 3) and The right science tool (pre-K 4): the tables, the pictures and the banks (pass OO, engineer EA1; TEA's
+// 2027 recommendations, PK3 and PK4 VI.A.1). In plain terms: a tool helps us find something out, and each tool answers a question of its
+// own. OO1_TOOLS is the one table of the tools: what each is called, what it does (does, as a line says it: a ruler shows how long a thing
+// is), what it tells after not (tells: not how long a thing is), the same in few words for a reason (brief), and the look it is known by (look). Everything a picture shows of a tool's
+// answer comes from a table of real numbers, never from the drawing: a ribbon's, a pencil's or a brush's length in centimeters
+// (OO1_LONG), how full a measuring cup is as a share of it (OO1_CUPS), and how hot or cold a place is in degrees Celsius (OO1_HEAT), so
+// the longer ribbon, the higher water and the higher red line are drawn from the numbers the answers are read from. A balance with things
+// on it is the balance of Heavy and light and Which is heavier? itself (kind weigh, OK1_THINGS' grams and ok1Tilt), so the heavy side
+// goes down here as it does there. No number is drawn on a ruler, a cup or a thermometer, since no pre-K lesson before these teaches a
+// child to read one: a child reads which goes farther, which is higher, and which side is down.
+export const OO1_TOOLS = {
+  glass: { name: 'magnifying glass', does: 'makes a small thing look bigger', can: 'make a small thing look bigger', tells: 'how a small thing looks up close', shows: 'shows a small thing up close', brief: 'makes things look bigger', look: 'it has round glass and a handle' },
+  scale: { name: 'balance scale', does: 'shows which thing is heavier', can: 'show which thing is heavier', tells: 'which thing is heavier', brief: 'shows which is heavier', look: 'it has a pan on each side' },
+  cup: { name: 'measuring cup', does: 'shows how much there is', can: 'show how much there is', tells: 'how much there is', brief: 'shows how much', look: 'it has lines on its side' },
+  ruler: { name: 'ruler', does: 'shows how long a thing is', can: 'show how long a thing is', tells: 'how long a thing is', brief: 'shows how long', look: 'it is long and flat with lines along it' },
+  thermo: { name: 'thermometer', does: 'shows how hot or cold it is', can: 'show how hot or cold it is', tells: 'how hot or cold it is', brief: 'shows hot or cold', look: 'it has a red line in a thin tube' },
+};
+export const OO1_THREE = ['glass', 'scale', 'cup'];
+export const OO1_FIVE = ['glass', 'ruler', 'scale', 'cup', 'thermo'];
+// The things a magnifying glass is held over, each a small thing safe to look at and not to eat (no berry, bead or seed a child under four
+// could put in its mouth, the AAP's choking list). A magnifying glass makes a thing look bigger and never makes it grow: the same drawing
+// is shown at one size to just our eyes (OO1_SIZES.eyes) and two and a half times as big through the glass (near), in one round frame.
+export const OO1_SMALL = { leaf: { name: 'leaf' }, ladybug: { name: 'ladybug' }, feather: { name: 'feather' } };
+export const OO1_SIZES = { eyes: 32, near: 80 };
+// The things laid on a ruler, each from the ruler's start, and how long each is in centimeters: a new pencil nineteen, a crayon nine,
+// and three ribbons of a short, a middle and a long length (a ribbon's color never says its length, OO1_RIBBONS).
+export const OO1_LONG = { pencil: { name: 'pencil', cm: 19 }, crayon: { name: 'crayon', cm: 9 } };
+export const OO1_RIBBON_CM = { a: 8, b: 14, c: 20 };
+export const OO1_COLORS = { red: 'red ribbon', blue: 'blue ribbon', yellow: 'yellow ribbon' };
+// What is in a measuring cup, and how full the cup is, as a share of the cup: a lot near the top, a little near the bottom, and none.
+export const OO1_DRINKS = { water: 'water', milk: 'milk', juice: 'juice' };
+export const OO1_CUPS = { lots: 0.86, little: 0.22, none: 0 };
+// Where the thermometer is, in degrees Celsius, typical and rounded: snow just under freezing, a kitchen fridge four, a hot
+// summer day thirty-six and hot soup fifty-five. Hot and cold are far apart here (thirty degrees or more), so
+// no picture asks a child about a warm middle. hot is read from the degrees (oo1Hot), never written.
+export const OO1_HEAT = {
+  snow: { c: -2, in: 'the snow', tale: 'Ms. Fern puts the thermometer in cold snow.' },
+  fridge: { c: 4, in: 'the fridge', tale: 'Ms. Fern puts the thermometer in a cold fridge.' }, summer: { c: 36, in: 'the summer day', tale: 'Ms. Fern puts the thermometer outside on a hot summer day.' },
+  soup: { c: 55, in: 'the soup', tale: 'Ms. Fern puts the thermometer in hot soup.' },
+};
+// The thermometer's tube runs from ten degrees below freezing to sixty above, and the red line fills the share its degrees reach.
+const OO1_TUBE = { low: -10, high: 60 };
+const oo1Own = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
+export const oo1Hot = (k) => (oo1Own(OO1_HEAT, k) ? OO1_HEAT[k].c >= 30 : null);
+export const oo1Rise = (k) => (oo1Own(OO1_HEAT, k) ? (OO1_HEAT[k].c - OO1_TUBE.low) / (OO1_TUBE.high - OO1_TUBE.low) : null);
+// A token read (tool:cup.milk.little on a tile, { kind: 'tool', show: 'cup.milk.little' } as a picture), or null for one nothing draws:
+//   row.glass.scale.cup         tools side by side
+//   ruler                       one tool by itself
+//   eyes.leaf, near.leaf        a small thing as just our eyes see it, and as it looks through a magnifying glass, in one round frame
+//   over.leaf                   the same leaf seen through a magnifying glass, the glass itself drawn round it (a lesson line)
+//   cup.water.lots              a measuring cup with a lot of water (lots, little or none)
+//   laid.pencil                 a pencil along a ruler, its end at the ruler's start
+//   two.red-a.blue-c            two ribbons along one ruler, the first above it and the second below, both from its start (a, b, c a length)
+//   rolls.red.blue.yellow       the three ribbons side by side, each rolled up
+//   roll.red                    a ribbon rolled up, which hides its length (an answer tile)
+//   heat.snow                   a thermometer in the snow, its red line as high as the snow's degrees reach
+const oo1Ribbon = (s) => { const m = /^(red|blue|yellow)-([abc])$/.exec(String(s)); return m ? { color: m[1], len: m[2], cm: OO1_RIBBON_CM[m[2]] } : null; };
+export const oo1Read = (token) => { const p = String(token).split('.'); const [kind, a, b] = p;
+  if (p.length === 1 && oo1Own(OO1_TOOLS, kind)) return { kind: 'one', t: kind };
+  if (kind === 'row' && p.length >= 3 && p.length <= 6 && p.slice(1).every((t) => oo1Own(OO1_TOOLS, t)) && new Set(p.slice(1)).size === p.length - 1) return { kind, ts: p.slice(1) };
+  if (p.length === 2 && ['eyes', 'near', 'over'].includes(kind) && oo1Own(OO1_SMALL, a)) return { kind, t: a };
+  if (p.length === 3 && kind === 'cup' && oo1Own(OO1_DRINKS, a) && oo1Own(OO1_CUPS, b)) return { kind, of: a, much: b };
+  if (p.length === 2 && kind === 'laid' && oo1Own(OO1_LONG, a)) return { kind, t: a };
+  if (p.length === 3 && kind === 'two') { const x = oo1Ribbon(a); const y = oo1Ribbon(b); return x && y && x.color !== y.color && x.len !== y.len ? { kind, on: [x, y] } : null; }
+  if (kind === 'rolls' && p.length === 4 && p.slice(1).every((x) => oo1Own(OO1_COLORS, x)) && new Set(p.slice(1)).size === 3) return { kind, colors: p.slice(1) };
+  if (p.length === 2 && kind === 'roll' && oo1Own(OO1_COLORS, a)) return { kind, color: a };
+  if (p.length === 2 && kind === 'heat' && oo1Own(OO1_HEAT, a)) return { kind, at: a };
+  return null; };
+// The scene of a token: its width and height and its pieces, each placed by the tables' numbers (the screen draws each by its what). A
+// ruler is twenty-four centimeters long at OO1_PER_CM units a centimeter, and a thing on it is as long as its own centimeters.
+export const OO1_PER_CM = 7;
+export const oo1Scene = (token) => { const s = oo1Read(token); if (!s) return null; const pieces = []; const S = { w: 110, h: 110, kind: s.kind, pieces, token };
+  const tool = (t, x) => pieces.push({ what: t, x, y: 0, ...(t === 'cup' ? { fill: null, level: 0 } : {}), ...(t === 'thermo' ? { rise: 0.5 } : {}), ...(t === 'glass' ? { seen: null } : {}), icon: true });
+  if (s.kind === 'one') { tool(s.t, 0); return S; }
+  if (s.kind === 'row') { s.ts.forEach((t, i) => tool(t, i * 110)); return { ...S, w: 110 * s.ts.length }; }
+  if (s.kind === 'eyes' || s.kind === 'near') { pieces.push({ what: 'view' }, { what: 'seen', t: s.t, size: OO1_SIZES[s.kind], x: 55, y: 55 }); return S; }
+  if (s.kind === 'over') { pieces.push({ what: 'glass', x: 0, y: 0, seen: s.t, size: 56, icon: false }); return S; }
+  if (s.kind === 'cup') { pieces.push({ what: 'cup', x: 0, y: 0, fill: s.of, level: OO1_CUPS[s.much], icon: false }); return S; }
+  if (s.kind === 'heat') { pieces.push({ what: 'thermo', x: 0, y: 0, rise: oo1Rise(s.at), icon: false }); return S; }
+  if (s.kind === 'roll') { pieces.push({ what: 'roll', color: s.color, x: 0 }); return S; }
+  if (s.kind === 'rolls') { s.colors.forEach((color, i) => pieces.push({ what: 'roll', color, x: 110 * i })); return { ...S, w: 330 }; }
+  const W = 24 * OO1_PER_CM + 24; const at = (what, y, more) => ({ what, x: 12, y, ...more });
+  if (s.kind === 'laid') { pieces.push(at('rule', 30, { len: 24 * OO1_PER_CM }), at('lay', 12, { t: s.t, len: OO1_LONG[s.t].cm * OO1_PER_CM })); return { ...S, w: W, h: 66 }; }
+  pieces.push(at('rule', 30, { len: 24 * OO1_PER_CM }), at('strip', 12, { color: s.on[0].color, len: s.on[0].cm * OO1_PER_CM }), at('strip', 66, { color: s.on[1].color, len: s.on[1].cm * OO1_PER_CM }));
+  return { ...S, w: W, h: 84 }; };
+// A picture said as its lines say it (describeChoice, and a screen reader).
+export const oo1Of = (c) => { const m = /^tool:([a-z.-]+)$/.exec(String(c)); return m && oo1Read(m[1]) ? m[1] : null; };
+export const oo1Name = (t) => (oo1Own(OO1_TOOLS, t) ? OO1_TOOLS[t].name : t);
+export const oo1Said = (c) => { const tok = oo1Of(c); if (!tok) return null; const s = oo1Read(tok);
+  if (s.kind === 'one') return `the ${oo1Name(s.t)}`;
+  if (s.kind === 'row') { const ns = s.ts.map((t) => `the ${oo1Name(t)}`); return `${ns.slice(0, -1).join(', ')} and ${ns[ns.length - 1]}`; }
+  if (s.kind === 'eyes') return `the ${s.t} looking small`;
+  if (s.kind === 'near') return `the ${s.t} looking big`;
+  if (s.kind === 'over') return `the ${s.t} seen through a magnifying glass`;
+  if (s.kind === 'cup') return s.much === 'none' ? 'the empty cup' : `the cup with ${s.much === 'lots' ? 'a lot of' : 'a little'} ${OO1_DRINKS[s.of]}`;
+  if (s.kind === 'laid') return `the ${OO1_LONG[s.t].name} along a ruler`;
+  if (s.kind === 'two') return `the ${OO1_COLORS[s.on[0].color]} and the ${OO1_COLORS[s.on[1].color]} along a ruler`;
+  if (s.kind === 'roll') return `the ${OO1_COLORS[s.color]}`;
+  if (s.kind === 'rolls') return `${s.colors.slice(0, 2).map((x) => `the ${OO1_COLORS[x]}`).join(', ')} and the ${OO1_COLORS[s.colors[2]]}`;
+  return `the thermometer with its red line ${oo1Hot(s.at) ? 'up high' : 'down low'}`; };
+// The words a lesson line names a picture's things by (the scripts test's rule that a line names every picture it shows).
+const OO1_HEARD = { glass: 'magnifying glass', scale: 'balance scale|scale', cup: '(?:measuring )?cup', ruler: 'ruler', thermo: 'thermometer', leaf: 'leaf', ladybug: 'ladybug', feather: 'feather',
+  pencil: 'pencil', crayon: 'crayon', red: 'red', blue: 'blue', yellow: 'yellow', water: 'water', milk: 'milk', juice: 'juice' };
+export const oo1Heard = (w) => (oo1Own(OO1_HEARD, w) ? OO1_HEARD[w] : null);
+export const oo1Nouns = (v) => { const s = v && typeof v.show === 'string' ? oo1Read(v.show) : null; if (!s) return [];
+  if (s.kind === 'one') return [s.t]; if (s.kind === 'row') return s.ts; if (s.kind === 'over') return ['glass', s.t]; if (s.kind === 'eyes' || s.kind === 'near') return [s.t];
+  if (s.kind === 'cup') return ['cup', s.of]; if (s.kind === 'laid') return ['ruler', s.t]; if (s.kind === 'two') return ['ruler', s.on[0].color, s.on[1].color]; if (s.kind === 'roll') return [s.color]; if (s.kind === 'rolls') return s.colors; return ['thermo']; };
+// The banks. Every answer is read from the tables above, never written per question. A round deals one question from each bank, so each
+// question also names the tool it is about in words every bank uses (acrossBanks, above): the card after "The ruler shows how long a
+// thing is" answers "Does this tool show how long a thing is?", so a yes or no steps aside for a tool another bank has just told, and the
+// others for a tool the yes or no has told.
+const oo1Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+// Why a tapped tool does not fit: what it does show, and that this is not what was asked (never the tool that does).
+const oo1Not = (tapped, asked) => ({ name: `The ${oo1Name(tapped)}`, why: `${OO1_TOOLS[tapped].shows || OO1_TOOLS[tapped].does}, not ${OO1_TOOLS[asked].tells}.` });
+// Which tool helps him? (pre-K 3) Which tool should she use? (pre-K 4) What a child wants to find out, heard, and three tools to choose
+// from: all three at pre-K 3, and at pre-K 4 the right one with two of the other four. Each tool is the answer as often as the others.
+// Keyed by the thing it is about.
+const OO1_WANT3 = {
+  glass: ['a tiny ladybug', 'a tiny leaf', 'a tiny feather'].map((s) => ['Kamal wants to see', `${s} better`]),
+  scale: ['the watermelon or the beach ball', 'the watermelon or the leaf', 'the red present or the blue present'].map((s) => ['Kamal wants to know which is heavier,', s]),
+  cup: ['water', 'milk', 'juice'].map((s) => ['Kamal wants to know how much', `${s} there is`]),
+};
+const OO1_WANT4 = {
+  glass: ['what a ladybug looks like up close', 'what a leaf looks like up close', 'what a ladybug\'s legs look like up close'],
+  ruler: ['how long her pencil is', 'how long her crayon is', 'how long her ribbon is'],
+  scale: ['which is heavier, the rock or the sponge', 'which is heavier, the sponge or the crayon', 'which present is heavier'],
+  cup: ['how much water there is', 'how much milk there is', 'how much juice there is'],
+  thermo: ['how cold the snow is', 'how hot the water is', 'how hot it is outside'],
+};
+function oo1Which(rng, age) { const four = age === 4; const t = pick(rng, four ? OO1_FIVE : OO1_THREE); const row = pick(rng, (four ? OO1_WANT4 : OO1_WANT3)[t]); const others = shuffle(rng, (four ? OO1_FIVE : OO1_THREE).filter((x) => x !== t)).slice(0, 2);
+  return { type: 'choice', story: four ? `Nina wants to find out ${row}.` : `${row[0]} ${row[1]}.`, prompt: four ? 'Which tool should she use?' : 'Which tool helps him?', choices: shuffle(rng, [t, ...others].map((x) => `tool:${x}`)), answer: `tool:${t}`,
+    aboutWords: [`oo1 which ${four ? row : row[1]}`], ...acrossBanks('tool which', four ? ['tool yesno', 'tool told'] : ['tool yesno'], [t]),
+    explain: `The ${oo1Name(t)}. It ${OO1_TOOLS[t].does}.`, visual: null, explainVisual: null, whyNot: Object.fromEntries(others.map((x) => [`tool:${x}`, oo1Not(x, t)])), alsoRight: [] }; }
+// Which picture shows what he sees? (pre-K 3) The same small thing looking small, as with just his eyes, and looking big, as through his
+// magnifying glass, in one round frame each, asked for either half the time, so the bigger picture is right as often as the smaller.
+// Neither tile draws the glass, so only what a magnifying glass does tells. Keyed by the thing.
+function oo1Look(rng) { const t = pick(rng, Object.keys(OO1_SMALL)); const near = rng() < 0.5; const answer = `tool:${near ? 'near' : 'eyes'}.${t}`; const other = `tool:${near ? 'eyes' : 'near'}.${t}`;
+  return { type: 'choice', story: near ? `Kamal looks at a ${t} through his magnifying glass.` : `Kamal looks at a ${t} with just his eyes.`, prompt: 'Which picture shows what he sees?', choices: shuffle(rng, [answer, other]), answer, aboutWords: [`oo1 look ${t}`],
+    explain: near ? `The ${t} looking big. He sees it up close, through his magnifying glass.` : `The ${t} looking small. He looks with just his eyes, with no magnifying glass.`, visual: null, explainVisual: null,
+    whyNot: { [other]: { name: `The ${t} looking ${near ? 'small' : 'big'}`, why: near ? 'is how it looks with just his eyes.' : 'is how it looks through his magnifying glass.' } }, alsoRight: [] }; }
+// Look at the balance scale. Which one is heavier? Which one is lighter? Seven times in ten two presents that look just alike, so only the
+// scale tells; at pre-K 3 else the watermelon beside the bigger beach ball, and at pre-K 4 else the rock beside the bigger sponge. Keyed by the pair.
+const OO1_PAIRS3 = [['watermelon', 'beachball']];
+const OO1_PAIRS4 = [['rock', 'sponge']];
+function oo1Scale(rng, age) { const [a, b] = shuffle(rng, rng() < 0.7 ? pick(rng, OK1_PRESENTS4) : pick(rng, age === 4 ? OO1_PAIRS4 : OO1_PAIRS3)); const [h, l] = ok1Tilt(a, b) === 'left' ? [a, b] : [b, a]; const up = rng() < 0.5; const ans = up ? h : l; const other = up ? l : h;
+  return { type: 'choice', story: 'Look at the balance scale.', prompt: up ? 'Which one is heavier?' : 'Which one is lighter?', choices: shuffle(rng, [`weigh:${a}`, `weigh:${b}`]), answer: `weigh:${ans}`, aboutWords: [`oo1 scale ${[a, b].map(ok1Look).sort().join(' ')}`],
+    explain: `The ${ok1Name(ans)}. Its side goes ${up ? 'down' : 'up'}, so it is ${up ? 'heavier' : 'lighter'}.`, visual: { kind: 'weigh', on: [a, b] }, explainVisual: null,
+    whyNot: { [`weigh:${other}`]: { name: `The ${ok1Name(other)}`, why: up ? 'goes up on the scale, so it is lighter.' : 'goes down on the scale, so it is heavier.' } }, alsoRight: [] }; }
+// Which picture shows the cup now? (pre-K 3) Grandpa pours in a lot, or a little, or pours it all out, heard; the three cups, each the
+// answer a third of the time. Keyed by what is in the cup.
+const OO1_POURS = { lots: (d) => `Listen. Grandpa pours a lot of ${d} into the measuring cup.`, little: (d) => `Listen. Grandpa pours just a little ${d} into the measuring cup.`, none: (d) => `Listen. Grandpa pours all of the ${d} out of the measuring cup.` };
+const OO1_CUP_WHY = { lots: 'is full almost to the top.', little: 'has just a little in it, down low.', none: 'has nothing in it.' };
+function oo1Told3(rng) { const d = pick(rng, Object.keys(OO1_DRINKS)); const m = pick(rng, Object.keys(OO1_CUPS)); const tile = (x) => `tool:cup.${d}.${x}`; const rest = Object.keys(OO1_CUPS).filter((x) => x !== m);
+  return { type: 'choice', story: OO1_POURS[m](d), prompt: 'Which picture shows the cup now?', choices: shuffle(rng, [m, ...rest].map(tile)), answer: tile(m), aboutWords: [`oo1 pour ${d}`],
+    explain: m === 'lots' ? `The cup with a lot of ${d}. The ${d} comes up high.` : m === 'little' ? `The cup with a little ${d}. The ${d} stays down low.` : `The empty cup. All of the ${d} is gone.`, visual: null, explainVisual: null,
+    whyNot: Object.fromEntries(rest.map((x) => [tile(x), { name: oo1Cap(oo1Said(tile(x))), why: OO1_CUP_WHY[x] }])), alsoRight: [] }; }
+// Yes or no, under a picture of one tool, two kinds half the time each: its job (Does this tool show how much there is?) and its name (Is
+// this a measuring cup?). Its questions come in sets of two tools: either one drawn, and either
+// one asked about, each of the four as often, so every set's words and every set's pictures are Yes as often as No. The whole set steps
+// aside when another bank has told of either tool (asks), so what is left leans neither way, by its words or by its picture (the first
+// build stepped aside by the tool asked alone, and a child who only looked was right 69 times in 100 in a triple dose). Keyed by the set.
+function oo1YesNo(rng, age) { const set = shuffle(rng, age === 4 ? OO1_FIVE : OO1_THREE).slice(0, 2); const job = rng() < 0.5; const t = pick(rng, set); const ask = pick(rng, set); const yes = t === ask; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes'; const T = OO1_TOOLS[t]; const A = OO1_TOOLS[ask];
+  const why = job ? (yes ? `would mean this tool does not ${A.can}, but a ${T.name} does.` : `would mean it ${A.does}, but this one ${T.brief}.`) : (yes ? `would mean this is not a ${A.name}, but ${T.look}.` : `would mean this is a ${A.name}, but ${T.look}.`);
+  return { type: 'choice', story: null, prompt: job ? `Does this tool ${A.can}?` : `Is this a ${A.name}?`, choices: yesNo(rng), answer, aboutWords: [`oo1 yesno ${job ? 'job' : 'name'} ${[...set].sort().join(' ')}`], ...acrossBanks('tool yesno', age === 4 ? ['tool which', 'tool told'] : ['tool which'], [t], set),
+    explain: job ? `${answer}. A ${T.name} ${T.does}.` : `${answer}. This is a ${T.name}. ${oo1Cap(T.look)}.`, visual: { kind: 'tool', show: t }, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] }; }
+// Which tool did she use? (pre-K 4) What Nina found out, heard, and three tools: the question turned round, from the answer back to the
+// tool. Two findings for each tool. Keyed by the finding.
+const OO1_FOUND4 = {
+  glass: ['The leaf looked bigger, and Nina saw its tiny lines.', 'The ladybug looked bigger, and Nina saw its tiny legs.'],
+  ruler: ['Nina found out that the pencil is longer than the crayon.', 'Nina found out that the red ribbon is shorter than the blue ribbon.'],
+  scale: ['Nina found out that the rock is heavier than the sponge.', 'Nina found out that the red present is heavier than the blue present.'],
+  cup: ['Nina found out that there is a lot of milk.', 'Nina found out that there is just a little juice.'],
+  thermo: ['Nina found out that the snow is colder than the milk.', 'Nina found out that the soup is hotter than the water.'],
+};
+function oo1Told4(rng) { const t = pick(rng, OO1_FIVE); const f = pick(rng, OO1_FOUND4[t]); const others = shuffle(rng, OO1_FIVE.filter((x) => x !== t)).slice(0, 2);
+  return { type: 'choice', story: `Listen. ${f}`, prompt: 'Which tool did she use?', choices: shuffle(rng, [t, ...others].map((x) => `tool:${x}`)), answer: `tool:${t}`, aboutWords: [`oo1 found ${f}`], ...acrossBanks('tool told', ['tool yesno', 'tool which'], [t]),
+    explain: `The ${oo1Name(t)}. It ${OO1_TOOLS[t].does}.`, visual: null, explainVisual: null, whyNot: Object.fromEntries(others.map((x) => [`tool:${x}`, oo1Not(x, t)])), alsoRight: [] }; }
+// What the tool says (pre-K 4): the ruler half the time and the balance scale half. Two ribbons of different colors lie along one ruler
+// from its start, any color the longer, above it or below it; the answer tiles are the ribbons rolled up, which hide how long each is, so
+// only the ruler tells. Keyed by the two colors.
+function oo1Reads(rng) { if (rng() < 0.5) return oo1Scale(rng, 4);
+  const [x, y] = shuffle(rng, Object.keys(OO1_COLORS)).slice(0, 2); const [p, q] = shuffle(rng, Object.keys(OO1_RIBBON_CM)).slice(0, 2); const long = OO1_RIBBON_CM[p] > OO1_RIBBON_CM[q] ? x : y; const short = long === x ? y : x; const more = rng() < 0.5; const ans = more ? long : short; const other = more ? short : long;
+  return { type: 'choice', story: 'Look at the ruler.', prompt: more ? 'Which ribbon is longer?' : 'Which ribbon is shorter?', choices: shuffle(rng, [`tool:roll.${x}`, `tool:roll.${y}`]), answer: `tool:roll.${ans}`, aboutWords: [`oo1 ruler ${[x, y].sort().join(' ')}`],
+    explain: more ? `The ${ans} ribbon. It goes farther along the ruler, so it is longer.` : `The ${ans} ribbon. It stops first along the ruler, so it is shorter.`, visual: { kind: 'tool', show: `two.${x}-${p}.${y}-${q}` }, explainVisual: null,
+    whyNot: { [`tool:roll.${other}`]: { name: `The ${other} ribbon`, why: more ? 'stops first along the ruler, so it is shorter.' : 'goes farther along the ruler, so it is longer.' } }, alsoRight: [] }; }
+// The thermometer (pre-K 4), two ways half the time each. A hot or a cold place heard: which picture shows the thermometer now, the red
+// line up high or down low? And the thermometer drawn: is it hot or cold there? Hot half the time each way. Keyed by the way and the place.
+function oo1Heat(rng) { const at = pick(rng, Object.keys(OO1_HEAT)); const hot = oo1Hot(at);
+  if (rng() < 0.5) { const o = pick(rng, Object.keys(OO1_HEAT).filter((k) => oo1Hot(k) !== hot)); const answer = `tool:heat.${at}`; const other = `tool:heat.${o}`;
+    return { type: 'choice', story: OO1_HEAT[at].tale, prompt: 'Which picture shows the thermometer now?', choices: shuffle(rng, [answer, other]), answer, aboutWords: [`oo1 heat put ${at}`],
+      explain: hot ? `The one with the red line up high, since ${OO1_HEAT[at].in} is hot.` : `The one with the red line down low, since ${OO1_HEAT[at].in} is cold.`, visual: null, explainVisual: null,
+      whyNot: { [other]: { name: `The red line ${hot ? 'down low' : 'up high'}`, why: `would mean it is ${hot ? 'cold' : 'hot'} there, but ${OO1_HEAT[at].in} is ${hot ? 'hot' : 'cold'}.` } }, alsoRight: [] }; }
+  const answer = hot ? 'Hot' : 'Cold'; const wrong = hot ? 'Cold' : 'Hot';
+  return { type: 'choice', story: 'Look at the thermometer.', prompt: 'Is it hot or cold there?', choices: shuffle(rng, ['Hot', 'Cold']), answer, aboutWords: ['oo1 heat read'], explain: hot ? 'Hot. The red line is up high.' : 'Cold. The red line is down low.', visual: { kind: 'tool', show: `heat.${at}` }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why: hot ? 'would mean the red line is down low, but it is up high.' : 'would mean the red line is up high, but it is down low.' } }, alsoRight: [] }; }
+Object.assign(GENERATORS, {
+  'p3-tool-which': (rng) => oo1Which(rng, 3), 'p3-tool-look': (rng) => oo1Look(rng), 'p3-tool-scale': (rng) => oo1Scale(rng, 3), 'p3-tool-yesno': (rng) => oo1YesNo(rng, 3), 'p3-tool-told': (rng) => oo1Told3(rng),
+  'p4-tool-which': (rng) => oo1Which(rng, 4), 'p4-tool-read': (rng) => oo1Reads(rng), 'p4-tool-heat': (rng) => oo1Heat(rng), 'p4-tool-told': (rng) => oo1Told4(rng), 'p4-tool-yesno': (rng) => oo1YesNo(rng, 4),
+});
 // ---- Grade 6 world cultures, grade 7 Texas history and grade 9 world geography generators.
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
 const CONTINENTS7 = ['Africa', 'Antarctica', 'Asia', 'Australia', 'Europe', 'North America', 'South America'];
@@ -51230,6 +51556,8 @@ export function describeChoice(choice, q = null) {
   const skySaid = om6Said(raw); if (skySaid) return skySaid;
   // A picture of a thing pushed, pulled, kicked, rolling or still (pass ON, engineer E1: Push and pull and Start, stop and turn), said as its
   // lines say it (on1Said): the box, still; the ball going to the left; a push, the hand moving the box away; the ball, stopped far from the hand.
+  // A science tool, what it shows or a thing it is held over (pass OO, engineer EA1), said by oo1Said.
+  const toolSaid = oo1Said(raw); if (toolSaid) return toolSaid;
   const moveSaid = on1Said(raw); if (moveSaid) return moveSaid;
   // A day's weather, a season or a thing that goes with the weather (pass ON, engineer E2: What is the weather? and Day, night and the
   // seasons), said as its lines say it (on2Said): the rainy day, fall, with orange and red leaves falling, the warm coat.

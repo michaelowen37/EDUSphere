@@ -13711,6 +13711,10 @@ export const COLOR_PAGES = {
   'start-stop-turn': ['D382', 'A big ball rolling across the grass toward a little brick wall, three short lines behind it to show it rolling, and a toy car on the grass nearby, drawn as an outline to color'],
   'what-is-the-weather': ['D383', 'A little house with a pointed roof beside a round tree, two puffy clouds with big raindrops falling from them, and an open umbrella resting tipped on its side on the grass beside a puddle, drawn as an outline to color'],
   'day-night-seasons': ['D384', 'A big tree in fall with four big leaves falling from it, a little pile of leaves on the grass under it, a bench beside it and one puffy cloud above, drawn as an outline to color'],
+  // Pass OO (engineer EA1), Tools help us look and The right science tool: pre-K 3's magnifying glass over a leaf with a measuring cup, and
+  // pre-K 4's balance scale, its heavy side down, with a pencil along a ruler. No people, no sun, nothing small, and no letter or numeral.
+  'tools-help-us-look': ['D385', 'A big magnifying glass with a long handle held over a leaf on a table, the leaf looking big through the round glass, and a measuring cup with lines on its side beside it, drawn as an outline to color'],
+  'the-right-science-tool': ['D386', 'A balance scale with two hanging pans on a table, a big rock in the low pan and a big sponge in the high pan, and a long pencil lying along a ruler in front of it, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

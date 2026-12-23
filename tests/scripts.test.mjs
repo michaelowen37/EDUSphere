@@ -147,6 +147,10 @@ const PICTURE_NAMES = {
   seen: { every: true, unnamed: (h, said) => (new RegExp(`\\b(?:${L.oo2SeenHeard(h.show)})\\b`, 'i').test(said) ? [] : [`the ${h.show}`]) },
   // Living things as they grow (pass OO, engineer EA4): a line names every living thing and toy its picture shows, each by its own word.
   life: { every: true, unnamed: (h, said) => L.oo4Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo4Heard(t)})\\b`, 'i').test(said)).map((t) => `the ${t}`) },
+  // Pets, plants, needs and shelters (pass OO, engineer EA5: Care for a living thing and What living things need): a line names every animal,
+  // plant, need, shelter and toy its picture shows, each by its own word (oo5Heard, oo5Nouns); what the line says of a bowl, the soil or a
+  // missing need, and that the picture shows it, the rules test's truth judge reads (oo5tLesson).
+  needs: { every: true, unnamed: (h, said) => L.oo5Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo5Heard(t)})\\b`, 'i').test(said)).map((t) => L.oo5Name(t)) },
 };
 // Every other kind a lesson line shows, with its reason: none is a drawn thing a word names. A pair and a row are on neither list, since
 // they only hold other pictures, which the judge walks into.

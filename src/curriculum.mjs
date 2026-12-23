@@ -969,6 +969,11 @@ const PREK_TAUGHT = [
       { framework: 'CCSS', code: 'ELOF.P-LC.4', text: 'Understands, follows, and uses appropriate social and conversational rules.', moduleIds: ['play-together', 'say-it-to-fit'] },
       { framework: 'CCSS', code: 'ELOF.P-SE.2', text: 'Engages in prosocial and cooperative behavior with adults.', moduleIds: ['play-together'] },
       { framework: 'TEKS', code: 'PK4.VII.B.3', text: 'Child identifies and discusses the roles and responsibilities of family, school, and community helpers as people who work together to make the community a safer place for everyone.', moduleIds: ['helpers-all-around'] },
+      // Pass OO (engineer EC4): Two flags and a promise and Our class votes, the citizenship outcomes read in
+      // docs/standards/tea-pk4-2027-recommended.txt and held word for word: VII.D.1 whole, VII.D.2 and VII.D.3 in part (the lessons' sources say how).
+      { framework: 'TEKS', code: 'PK4.VII.D.1', text: 'Child identifies the United States and Texas flag.', moduleIds: ['our-flags-and-our-promise'] },
+      { framework: 'TEKS', code: 'PK4.VII.D.2', text: 'Child recites the Pledge of Allegiance to the United States flag and the Texas flag and observes a moment of silence.', moduleIds: ['our-flags-and-our-promise'] },
+      { framework: 'TEKS', code: 'PK4.VII.D.3', text: 'Child engages in voting as a method for group decision-making and solving problems such as choosing a book, game, or snack.', moduleIds: ['our-class-votes'] },
       // Pass OA (engineer A): pre-K 4's Self-Concept lessons, each code read in docs/standards/tea-pk4-2027-recommended.txt and on
       // headstart.gov (docs/standards), held word for word: I.A.1 whole in My space and your space; I.A.2 and P-SE 9 in part in both
       // lessons (attributes there, preferences in I can, and I am learning); I.A.3 and P-SE 10 in part (the lessons' sources say how).

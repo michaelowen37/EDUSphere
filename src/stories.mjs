@@ -14094,6 +14094,10 @@ export const COLOR_PAGES = {
   // Find a way to fix it's and Plan it, build it, test it's coloring pages (pass OO, engineer EB4).
   'find-a-way-to-fix-it': ['D401', 'A wide couch with a big round ball under it, and a long tube lying on the floor in front of the couch, drawn as an outline to color'],
   'plan-build-test': ['D402', 'A toy truck on a little bridge, a flat strip lying across two big square blocks, with a big ball beside one block, drawn as an outline to color'],
+  // Two flags and a promise's and Our class votes' coloring pages (pass OO, engineer EC4): the Texas flag, one star, one tall band and two
+  // stripes, all of it easy to draw exactly, with a heart for the pledge; and a vote, five dots to three.
+  'our-flags-and-our-promise': ['D412', 'A flag on a short pole with one tall band and one big star beside the pole and two wide stripes beyond it, and a big heart next to the pole, drawn as an outline to color'],
+  'our-class-votes': ['D413', 'A big picture book with a bear face on its cover beside a big picture book with a truck on its cover, five round dots in a row under the first and three round dots in a row under the second, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

@@ -4675,7 +4675,7 @@ export function dotsTooClose(points, gap = DOT_GAP) {
 }
 // A pre-K screen is grouped by the skill being practised rather than by subject: a three-year-old
 // knows what colors are, not what mathematics is. Every other grade groups by subject as before.
-export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Finding out', 'Living things', 'Our Earth', 'Building', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Our Earth: pass OO (engineer EB1, VI.D.1's rocks, soil, sand and water, after Living things)   // Our Earth: pass OO (engineer EB2, VI.D.4's caring for the environment, after Living things)   // Building: pass OO (engineer EB3, VI.E.1's building with materials and tools, after Living things, or after Our Earth where that stands)   // Building: pass OO (engineer EB4, VI.E.2's problems and solutions, after Living things)   // Finding out: pass OO (engineer EA1, VI.A.1's simple science tools, after Moving)   // Finding out: pass OO (VI.A's scientific inquiry, after Moving)   // Finding out: pass OO (engineer EA3, VI.A.3's simple investigations, after Moving)   // Living things: pass OO (engineer EA4, VI.C.2's babies that grow up and lives in order, after Moving)   // Living things: pass OO (engineer EA5, VI.C.3's care and needs of plants and animals, after Moving)   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
+export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Finding out', 'Living things', 'Our Earth', 'Building', 'My world', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Our Earth: pass OO (engineer EB1, VI.D.1's rocks, soil, sand and water, after Living things)   // Our Earth: pass OO (engineer EB2, VI.D.4's caring for the environment, after Living things)   // Building: pass OO (engineer EB3, VI.E.1's building with materials and tools, after Living things, or after Our Earth where that stands)   // Building: pass OO (engineer EB4, VI.E.2's problems and solutions, after Living things   // My world: pass OO (engineer EC4, VII.D's flags, pledges and votes, after Building)   // Finding out: pass OO (engineer EA1, VI.A.1's simple science tools, after Moving)   // Finding out: pass OO (VI.A's scientific inquiry, after Moving)   // Finding out: pass OO (engineer EA3, VI.A.3's simple investigations, after Moving)   // Living things: pass OO (engineer EA4, VI.C.2's babies that grow up and lives in order, after Moving)   // Living things: pass OO (engineer EA5, VI.C.3's care and needs of plants and animals, after Moving)   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
 // The experiments that belong under a lesson: those marked with its module id.
 export function experimentsForModule(moduleId) { return Object.values(EXPERIMENTS).flat().filter((e) => e.moduleId === moduleId); }
 // The play clock by age, the one place its numbers live: a coloring page or a game runs for playSecondsFor and then rests for
@@ -12811,6 +12811,108 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.E.2 (plans, constructs, and tests simple structures to solve a problem.), in part, since the lesson teaches the three steps, plan, build and test, and that we change one thing and test again when a test does not work, with one simple structure that solves a problem, a bridge of thin cardboard over two blocks for a toy truck, flat, folded, with its blocks too far apart and with a ball under one end, and asks the child which step a child is on, what comes first and next, which picture shows what happened in a test, what should be changed, and yes or no about a test and the order of the steps, with a turn of the child\'s own to put a strip over two blocks and test it with a grown-up, while the planning, constructing and testing of a structure of the child\'s own are the child\'s own, which the app cannot see (EARMARKS E13), and Head Start ELOF Goal P-SCI 5 (plans and conducts investigations and experiments), whose 48 to 60 month progression reads "With increasing independence, engages in some parts of conducting complex investigations or experiments. Increasingly able to articulate the steps that need to be taken to conduct an investigation. Uses more complex ways to gather and record data, such as with adult support, makes a graph that shows children\'s favorite snacks.", in part, since the lesson teaches the steps of a test in order and asks about their order and about what each test showed, while the conducting, the telling of the steps and the recording wait (EARMARKS E13).'],
     generators: ['p4-bridge-step', 'p4-bridge-next', 'p4-bridge-test', 'p4-bridge-change', 'p4-bridge-yesno'],
+  },
+  // Two flags and a promise (pass OO, engineer EC4, PK4 VII.D.1 and VII.D.2 of the 2027 recommendations; the lead's brief, engineer EC4's
+  // words). In plain terms: the United States flag has many stars and many stripes, the Texas flag has just one star, and both are red,
+  // white and blue; a pledge is a promise we say out loud, standing, facing the flag, with a hand over the heart; and a moment of silence is
+  // a quiet time to think. The lines model every way its banks ask with the answer next. A third flag, yellow with a frog, is the class's
+  // own, made for fun, so a flag is told by what is on it. Two rules hold here: some families choose not to say the pledges, and the
+  // lesson says so and never asks a child to say one (its turn looks for flags); and the pledges' own words, and what the flags stand for,
+  // are the next step up, kindergarten's Our two flags and Our pledges. The flags are drawn by the app to their laws, OP4Civic in
+  // src/ui.jsx, and so the painting, P293, shows Beatriz and her teacher looking up and no flag at all. Line 17, the turn, shows no picture.
+  {
+    id: 'our-flags-and-our-promise',
+    skill: 'My world',
+    order: 66,
+    requiresWhy: 'Two flags and a promise shows each flag, and says what a pledge and a quiet time are, in its own lines, so it needs no lesson first.',
+    title: 'Two flags and a promise',
+    tagline: 'Many stars, one star, and a pledge',
+    lesson: {
+      paragraphs: ['Texas is our state, and the United States is our whole country. The United States flag has many stars and many stripes. Look for just one star on the Texas flag. Both flags are red, white and blue, so look for the stars to tell which is which.',
+        'A pledge is a promise we say out loud. We stand up, we face the flag, and we put a hand over our heart. Some families choose not to say the pledges, and that is their choice.',
+        'A moment of silence is a quiet time to think. Nobody talks.'],
+      keyIdea: 'Many stars, the United States flag. Just one star, the Texas flag. A pledge is a promise we say out loud.',
+      example: { kind: 'civic', show: 'us+tx', caption: 'Many stars, and just one star.' },
+      // P293 paints Beatriz and her teacher looking up at the flags, which stay out of the picture, since each flag is drawn exactly by the
+      // app (docs/ART-REQUESTS.md). Until it is painted, the line's two flags show.
+      pictures: [{ serial: 'P293', alt: 'A small girl with chestnut-brown hair in two low ponytails over her shoulders and warm tan skin in a raspberry-pink t-shirt, standing in a classroom and looking up with wide, happy eyes, one hand pointing up at something above the picture, out of view, her teacher standing right beside her and looking up at it too, a woman with silver hair in a smooth French twist and deep brown skin in a turquoise blouse, both smiling', step: 0 }],
+      script: [
+        { say: 'Look up! Beatriz and her teacher look at two flags on the classroom wall. One is the United States flag, and one is the Texas flag.', show: { kind: 'civic', show: 'us+tx' } },
+        // The two flags by name, and whom each is for.
+        { say: 'Which one is the United States flag? The one with many stars and many stripes! Is this the Texas flag? No! Which flag is for our whole country? The United States flag, because the United States is our whole country.', show: { kind: 'civic', show: 'us' } },
+        { say: 'Which one is the Texas flag? The one with just one star, a big white star on blue! Is this the United States flag? No! Which flag is for our state? The Texas flag, because Texas is our state.', show: { kind: 'civic', show: 'tx' } },
+        // What is on each flag, near and far, and the round pieces.
+        { say: 'Which flag has many stars? The United States flag, because it has many little white stars on blue! Does this flag have just one star? No! Which flag has many stripes? The United States flag again, because its stripes go red, white, red, white, all the way down.', show: { kind: 'civic', show: 'us.pole' } },
+        { say: 'Which flag has just one star? The Texas flag, with a big white star on blue! Does this flag have many stars? No! Which flag has just one white stripe? The Texas flag again, with one white stripe and one red stripe.', show: { kind: 'civic', show: 'tx.pole' } },
+        { say: 'Beatriz\'s class made a flag too, just for fun! Which one is the class flag? The one that is yellow, with a big green frog on it! Which flag did Beatriz\'s class make? The class flag!', show: { kind: 'civic', show: 'frog' } },
+        { say: 'Look, now the class flag is up on a pole. Which flag has a frog? The class flag! Which flag has no stars at all? The class flag again, because it has a frog, and no stars.', show: { kind: 'civic', show: 'frog.pole' } },
+        { say: 'Here is a little piece of a flag. Which flag is it from? The Texas flag, because this piece has one big star! The next piece has one white stripe and one red stripe, so it is from the Texas flag too. And the last piece has a frog, so it is from the class flag.', show: { kind: 'civic', show: 'bit.star+bit.two+bit.frog' } },
+        { say: 'Here are two more little pieces. One piece has many stars, and one piece has many stripes. Which flag are they from? The United States flag!', show: { kind: 'civic', show: 'bit.stars+bit.stripes' } },
+        // The pledge: what it is, what Beatriz does, and that it is a choice.
+        { say: 'A pledge is a promise we say out loud. Listen. Beatriz says the pledge to the United States flag. Which picture shows Beatriz now? The one with many stars on the flag, because the other one is the Texas flag! Is Beatriz saying a pledge? Yes!', show: { kind: 'civic', show: 'say.us+say.tx' } },
+        { say: 'Is Beatriz standing up? Yes, because for a pledge, she stands up. Now is Beatriz sitting down? Yes, because she sits on a chair, with her hands in her lap.', show: { kind: 'civic', show: 'stand.up+stand.sit' } },
+        { say: 'Is Beatriz facing the flag? Yes, because for a pledge, she looks at the flag. Now is Beatriz facing the door? Yes, because she looks at the door.', show: { kind: 'civic', show: 'face.flag+face.door' } },
+        { say: 'Listen. Beatriz says a pledge to the flag. Where does her hand go? Over her heart! Some families choose not to say the pledges, and that is their choice.', show: { kind: 'civic', show: 'hand.heart' } },
+        // The quiet time, and the song and the raised hand beside it.
+        { say: 'Next comes a moment of silence. It is a quiet time to think, and nobody talks. Is this a quiet time? Yes! Beatriz shows her friends that it is a quiet time. Where does her hand go? One finger on her lips, and that means no talking!', show: { kind: 'civic', show: 'quiet+hand.lips' } },
+        { say: 'Now Beatriz wants a turn to talk. Where does her hand go? Up high, because that is how she asks for a turn to talk!', show: { kind: 'civic', show: 'hand.up' } },
+        { say: 'Listen. It is time to sing a song! Which picture shows Beatriz now? The one with music all around her, because Beatriz is singing out loud! Is Beatriz singing a song? Yes! The quiet time has no words at all.', show: { kind: 'civic', show: 'sing+quiet' } },
+        { say: 'Now you try, with your grown-up right beside you. Look for a flag when you go out, maybe on a pole by a school. Does it have many stars, or just one star? Which flag is it, the United States flag or the Texas flag?', show: null },
+        { say: 'Many stars, the United States flag. Just one star, the Texas flag! Both flags are red, white and blue, and a pledge is a promise we say out loud.', show: { kind: 'civic', show: 'us+tx' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.D.1 (identifies the United States and Texas flag.), since the lesson shows both flags drawn to their laws, names each one, says what is on each and whom each is for, and asks the child which one is the United States flag, which one is the Texas flag, which flag a little piece is from, and yes or no about each, and VII.D.2 (recites the Pledge of Allegiance to the United States flag and the Texas flag and observes a moment of silence.), in part, since the lesson says what a pledge is, that Beatriz stands up, faces the flag and puts her hand over her heart for one, that some families choose not to say the pledges, and that a moment of silence is a quiet time to think with nobody talking, and asks which picture shows a pledge to each flag or the quiet time, where her hand goes, and yes or no, while the reciting of the pledges and the observing of a moment of silence are the child\'s own with a class, which the app does not ask for and cannot hear (EARMARKS E13).'],
+    generators: ['p4-flag-which', 'p4-flag-look', 'p4-pledge-now', 'p4-pledge-hand', 'p4-flag-yesno'],
+  },
+  // Our class votes (pass OO, engineer EC4, PK4 VII.D.3 of the 2027 recommendations; the lead's brief, engineer EC4's words). In plain
+  // terms: when friends want different things, a group can vote. Each friend gets one vote, we count the votes, the one with more votes
+  // wins, everyone goes with it, and the other one can have a turn another day. A vote is fair when each friend has just one: two votes
+  // for one friend, or a friend the class forgot, is not fair. The votes are dots, two to seven for each thing, ten at most and never a tie, counted
+  // out loud on the lines. Choosing a book, a game and a snack are the standard's own three; the snacks are crackers and fruit, nobody in a
+  // picture eats, and no person, party or office is ever voted on. It is the step before kindergarten's Voting in class. Lev, a name no
+  // early-years course has, and his teacher are in the painting, P294, on the first line. Line 16, the turn, shows no picture.
+  {
+    id: 'our-class-votes',
+    skill: 'My world',
+    order: 67,
+    requiresWhy: 'Our class votes says what a vote is, and counts every dot out loud in its own lines, so it needs no lesson first.',
+    title: 'Our class votes',
+    tagline: 'One friend, one vote',
+    lesson: {
+      paragraphs: ['When friends want different things, the group can vote. A vote is how each friend picks one.',
+        'Each friend gets just one vote. Then we count the votes, and the one with more votes wins.',
+        'Everyone goes with the one that won. The other one can have a turn another day.',
+        'It is not fair if one friend has two votes, or if the class forgets a friend.'],
+      keyIdea: 'Each friend gets one vote. The one with more votes wins, and the other one can have a turn another day.',
+      example: { kind: 'civic', show: 'bear5.truck3', caption: 'Five is more than three, so the bear book won.' },
+      // P294 paints Lev and his teacher with the two books, on the first line, which names them (docs/ART-REQUESTS.md). Until it is painted,
+      // the line's two books show.
+      pictures: [{ serial: 'P294', alt: 'A small boy with tufty ash-blond hair over the tops of his ears and fair skin in a sea-green t-shirt, sitting on a classroom rug and raising one hand up high, his teacher sitting right beside him and holding up two big closed picture books side by side, one with a brown bear on its cover and one with a red truck on its cover, a man with thick white hair combed to one side and light brown skin in a brick-red cardigan, both smiling', step: 0 }],
+      script: [
+        { say: 'Lev\'s teacher has two books, a bear book and a truck book. There is time for just one! Lev wants the truck book, and his friend wants the bear book. How can the class pick? They can vote!', show: { kind: 'civic', show: 'bear+truck' } },
+        { say: 'A vote is how each friend picks one. Which picture shows a fair vote? This one! One dot is one vote, and each friend has just one vote.', show: { kind: 'civic', show: 'fair' } },
+        // The dots counted, the one that won and the one with fewer.
+        { say: 'How many votes did the bear book get? Five! One, two, three, four, five. How many friends voted for the truck book? Three! One, two, three.', show: { kind: 'civic', show: 'bear5.truck3' } },
+        { say: 'Which book won the vote? The bear book, because five is more than three! Which book got fewer votes? The truck book, because three is fewer than five.', show: { kind: 'civic', show: 'bear5.truck3' } },
+        // What the class does after a vote, now and on another day.
+        { say: 'Listen. The bear book won the vote. Lev voted for the truck book. Which book does the class read now? The bear book! Everyone goes with the one that won.', show: { kind: 'civic', show: 'bear+truck' } },
+        { say: 'Now it is another day, and the bear book had a turn already. Which book can have a turn now? The truck book, because it did not win last time! There is a moon book too, but it was not in this vote.', show: { kind: 'civic', show: 'bear+truck+moon' } },
+        { say: 'Next, the class votes on a game to play. Did the hoop game win? Yes! Did the ball game win? No, because four is fewer than six.', show: { kind: 'civic', show: 'hoop6.ball4' } },
+        { say: 'Which game won the vote? The hoop game! Which game does the class play now? The hoop game, all together. The ball game and the block game can have a turn another day.', show: { kind: 'civic', show: 'hoop+ball+blocks' } },
+        { say: 'After that, the class votes on a snack to share together. Which snack won the vote? The bananas, because seven is more than three! Did the crackers get three votes? Yes! Did the crackers get seven votes? No!', show: { kind: 'civic', show: 'bananas7.crackers3' } },
+        { say: 'Which snack does the class have now? The bananas! Lev voted for the crackers. That is all right, because the crackers can have a turn another day, and so can the oranges.', show: { kind: 'civic', show: 'bananas+crackers+oranges' } },
+        { say: 'The next day, the class votes again. How many votes did the oranges get? Four! Which snack got fewer votes? The crackers, because two is fewer than four.', show: { kind: 'civic', show: 'oranges4.crackers2' } },
+        // Fair and not fair.
+        { say: 'Is this vote fair? No! Does one friend have two votes? Yes, one friend has two votes, so it is not fair.', show: { kind: 'civic', show: 'two2' } },
+        { say: 'Which picture shows a friend with no vote? This one, because one friend has no vote! Is this vote fair? No! Did the class forget a friend? Yes, so the class asks that friend too.', show: { kind: 'civic', show: 'none3' } },
+        { say: 'Which picture shows one friend with two votes? This one! Two votes for one friend is not fair, even for a friend you like a lot.', show: { kind: 'civic', show: 'two1' } },
+        { say: 'Listen. Each friend gets just one vote. Which picture shows the vote? This one, because each friend has just one vote! Is this vote fair? Yes!', show: { kind: 'civic', show: 'fair' } },
+        { say: 'Now you try, with your grown-up right beside you. Pick two books, and ask three people to vote for one. Count the votes, and see which one won.', show: null },
+        { say: 'One friend, one vote! The one with more votes wins, and the other one can have a turn another day.', show: { kind: 'civic', show: 'fair' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.D.3 (engages in voting as a method for group decision-making and solving problems such as choosing a book, game, or snack.), in part, since the lesson says what a vote is, that each friend gets one vote, that the one with more votes wins, that everyone goes with it and that the other one can have a turn another day, over a class\'s votes on a book, a game and a snack, and asks the child which one won, how many votes each one got, what the class does after, which vote is fair, and yes or no, with a turn of the child\'s own to hold a vote with a grown-up, while the voting itself is a group\'s own, which the app cannot see (EARMARKS E13).'],
+    generators: ['p4-vote-won', 'p4-vote-count', 'p4-vote-after', 'p4-vote-fair', 'p4-vote-yesno'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -48015,6 +48117,178 @@ Object.assign(GENERATORS, {
   'p3-out-which': (rng) => oo7Which(rng), 'p3-out-where': (rng) => oo7Where(rng), 'p3-out-next': (rng) => oo7Next(rng), 'p3-out-yesno': (rng) => oo7YesNo(rng, OO7_YN3, OO7_P3), 'p3-out-told': (rng) => oo7Told(rng),
   'p4-again-way': (rng) => oo7Way(rng), 'p4-again-bin': (rng) => oo7Bins(rng), 'p4-again-become': (rng) => oo7Become(rng), 'p4-again-saves': (rng) => oo7Saves(rng), 'p4-again-yesno': (rng) => oo7YesNo(rng, OO7_YN4, OO7_P4),
 });
+// ---- Two flags, a pledge and a vote (pass OO, engineer EC4: Two flags and a promise, and Our class votes, pre-K 4; TEA's 2027
+// recommendations, VII.D.1 to VII.D.3; the lead's brief, engineer EC4's words). In plain terms: the two flags a Texas class meets, each drawn
+// to its law (the United States flag's thirteen stripes, red first, and fifty stars on blue; the Texas flag's blue stripe with one white
+// star, a white stripe over a red one), beside a yellow flag with a frog that Beatriz's class made for fun; Beatriz saying a pledge, in a
+// quiet time, or singing; and a class vote, one dot for each friend's vote. Every picture is a list of pieces laid out here, the screen
+// (OP4Civic in src/ui.jsx) only drawing what the list says, and every answer is read from the tables below, never written per question. A
+// token names a picture (civic:us); a lesson line can set two or three side by side (civic:us+tx). A vote is a token too: the two things
+// and how many votes each got (civic:bear5.truck3), counts of two to seven, ten votes at most and never a tie. No picture and no line says
+// that a child must say a pledge: some families choose not to, and the lesson says so.
+export const OP4_GROUPS = { book: ['bear', 'truck', 'moon'], game: ['ball', 'hoop', 'blocks'], snack: ['crackers', 'bananas', 'oranges'] };
+const OP4_THING = { bear: 'bear book', truck: 'truck book', moon: 'moon book', ball: 'ball game', hoop: 'hoop game', blocks: 'block game', crackers: 'crackers', bananas: 'bananas', oranges: 'oranges' };
+const op4Is = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const OP4_FLAGS = ['us', 'tx', 'frog'];
+const OP4_KID = { what: 'child', at: [50, 95], s: 1.05, look: 0, arm: 'side', mouth: 'smile' };
+const OP4_SCENES = {
+  ...Object.fromEntries(OP4_FLAGS.map((f) => [f, { h: 70, back: 'plain', pieces: [{ what: 'flag', of: f, at: [50, 35], w: 88 }] }])),
+  ...Object.fromEntries(OP4_FLAGS.map((f) => [`${f}.pole`, { h: 100, back: 'room', pieces: [{ what: 'pole', at: [14, 92], up: 82 }, { what: 'flag', of: f, at: [54, 36], w: 78 }] }])),
+  ...Object.fromEntries([['stars', 'us', [20, 27], 2.5], ['stripes', 'us', [72, 60], 2.5], ['star', 'tx', [20, 50], 1.65], ['two', 'tx', [68, 50], 1.65], ['frog', 'frog', [50, 50], 1.65]].map(([k, f, on, zoom]) => [`bit.${k}`, { h: 100, back: 'plain', pieces: [{ what: 'bit', of: f, on, zoom, at: [50, 50] }] }])),
+  ...Object.fromEntries(['us', 'tx'].map((f) => [`say.${f}`, { h: 100, back: 'room', pieces: [{ what: 'pole', at: [7, 92], up: 80 }, { what: 'flag', of: f, at: [28, 27], w: 41 }, { ...OP4_KID, at: [74, 95], look: -1, arm: 'heart', mouth: 'talk' }] }])),
+  quiet: { h: 100, back: 'room', pieces: [{ ...OP4_KID, at: [38, 95], arm: 'fold', mouth: 'shut' }, { what: 'thought', at: [76, 26] }] },
+  sing: { h: 100, back: 'room', pieces: [{ ...OP4_KID, arm: 'wide', mouth: 'sing' }, { what: 'note', at: [16, 30] }, { what: 'note', at: [86, 24] }, { what: 'note', at: [82, 58] }] },
+  ...Object.fromEntries([['flag', -1], ['door', 1]].map(([k, look]) => [`face.${k}`, { h: 100, back: 'room', pieces: [{ what: 'pole', at: [6, 92], up: 80 }, { what: 'flag', of: 'us', at: [20.5, 26], w: 28 }, { what: 'door', at: [85, 92] }, { ...OP4_KID, at: [53, 95], s: 0.95, look }] }])),
+  'stand.up': { h: 100, back: 'room', pieces: [{ what: 'chair', at: [80, 93] }, { ...OP4_KID, at: [38, 95] }] },
+  'stand.sit': { h: 100, back: 'room', pieces: [{ what: 'chair', at: [50, 93] }, { ...OP4_KID, at: [50, 90], sit: true }] },
+  ...Object.fromEntries(['heart', 'lips', 'up'].map((a) => [`hand.${a}`, { h: 100, back: 'plain', pieces: [{ ...OP4_KID, at: [a === 'up' ? 56 : 50, a === 'up' ? 141 : 150], s: a === 'up' ? 1.55 : 1.75, arm: a, mouth: a === 'heart' ? 'talk' : a === 'lips' ? 'shut' : 'smile' }] }])),
+  ...Object.fromEntries(Object.keys(OP4_THING).map((t) => [t, { h: 100, back: 'plain', pieces: [{ what: 'thing', of: t, at: [50, 50], s: 1 }] }])),
+  ...Object.fromEntries([['fair', [1, 1, 1]], ...[0, 1, 2].flatMap((i) => [[`two${i + 1}`, [0, 1, 2].map((j) => (i === j ? 2 : 1))], [`none${i + 1}`, [0, 1, 2].map((j) => (i === j ? 0 : 1))]])].map(([k, votes]) => [k, { h: 100, back: 'plain', pieces: votes.map((n, i) => ({ what: 'voter', who: i, votes: n, at: [18 + 32 * i, 50] })) }])),
+};
+// A vote's token read: its two things, both of one group, and how many votes each got, or null for one no class of ten could have.
+const op4Vote = (t) => { const m = /^([a-z]+)([2-7])\.([a-z]+)([2-7])$/.exec(String(t)); if (!m || !op4Is(OP4_THING, m[1]) || !op4Is(OP4_THING, m[3]) || m[1] === m[3]) return null; const rows = [[m[1], Number(m[2])], [m[3], Number(m[4])]]; const group = Object.keys(OP4_GROUPS).find((g) => OP4_GROUPS[g].includes(m[1]));
+  return OP4_GROUPS[group].includes(m[3]) && rows[0][1] !== rows[1][1] && rows[0][1] + rows[1][1] <= 10 ? { group, rows } : null; };
+const op4One = (t) => { if (op4Is(OP4_SCENES, t)) return { w: 100, ...OP4_SCENES[t] }; const v = op4Vote(t); if (!v) return null;
+  return { w: 130, h: 78, back: 'plain', pieces: v.rows.flatMap(([of, n], r) => [{ what: 'thing', of, at: [20, 21 + 36 * r], s: 0.36 }, ...Array.from({ length: n }, (_, i) => ({ what: 'dot', of, at: [46 + 12 * i, 21 + 36 * r] }))]) }; };
+// A token laid out, one box or up to three side by side, or null for one the screen does not draw.
+export const op4Scene = (token) => { const parts = String(token).split('+'); const cells = parts.map(op4One); if (parts.length > 3 || cells.some((c) => !c)) return null; let x = 0; const out = cells.map((c, i) => { const cell = { ...c, token: parts[i], x }; x += c.w; return cell; }); return { w: x, h: Math.max(...cells.map((c) => c.h)), cells: out }; };
+export const op4Of = (c) => { const m = /^civic:([a-z0-9.+]+)$/.exec(String(c)); return m && op4Scene(m[1]) ? m[1] : null; };
+// A tile or a picture said in the lessons' own words (describeChoice, and a screen reader).
+const OP4_NAMED = { us: 'the United States flag', tx: 'the Texas flag', frog: 'the class flag', 'us.pole': 'the United States flag', 'tx.pole': 'the Texas flag', 'frog.pole': 'the class flag',
+  'bit.stars': 'a piece of a flag with many stars', 'bit.stripes': 'a piece of a flag with many stripes', 'bit.star': 'a piece of a flag with one big star', 'bit.two': 'a piece of a flag with one white stripe and one red stripe', 'bit.frog': 'a piece of a flag with a frog',
+  'say.us': 'Beatriz saying a pledge to the United States flag', 'say.tx': 'Beatriz saying a pledge to the Texas flag', quiet: 'Beatriz in a quiet time', sing: 'Beatriz singing', 'face.flag': 'Beatriz facing the flag', 'face.door': 'Beatriz facing the door', 'stand.up': 'Beatriz standing up', 'stand.sit': 'Beatriz sitting down',
+  'hand.heart': 'her hand over her heart', 'hand.lips': 'a finger on her lips', 'hand.up': 'her hand up high', fair: 'three friends with one vote each',
+  ...Object.fromEntries([1, 2, 3].flatMap((i) => [[`two${i}`, 'one friend with two votes'], [`none${i}`, 'one friend with no vote']])), ...Object.fromEntries(Object.entries(OP4_THING).map(([k, n]) => [k, `the ${n}`])) };
+const OP4_NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+export const op4Name = (t) => { if (op4Is(OP4_NAMED, t)) return OP4_NAMED[t]; const v = op4Vote(t); return v ? v.rows.map(([k, n]) => `${OP4_NUM[n]} votes for the ${OP4_THING[k]}`).join(' and ') : undefined; };
+export const op4Said = (c) => { const tok = op4Of(c); if (!tok) return null; const xs = tok.split('+').map(op4Name); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
+// The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows), one pattern a word.
+const OP4_HEARD = { frog: ['frog'], 'frog.pole': ['frog'], 'bit.stars': ['piece', 'stars'], 'bit.stripes': ['piece', 'stripes'], 'bit.star': ['piece', 'star'], 'bit.two': ['piece', 'white stripe', 'red stripe'], 'bit.frog': ['piece', 'frog'], 'say.us': ['pledge', 'flag'], 'say.tx': ['pledge', 'Texas flag'], quiet: ['quiet time'], sing: ['sing'], 'face.flag': ['facing the flag'], 'face.door': ['facing the door'], 'stand.up': ['standing up'], 'stand.sit': ['sitting down'],
+  'hand.heart': ['hand', 'heart'], 'hand.lips': ['finger', 'lips'], 'hand.up': ['hand', 'up'], fair: ['one vote'], two1: ['two votes'], two2: ['two votes'], two3: ['two votes'], none1: ['no vote'], none2: ['no vote'], none3: ['no vote'] };
+export const op4Heard = (t) => { const v = op4Vote(t); return v ? v.rows.map(([k]) => OP4_THING[k]) : op4Is(OP4_HEARD, t) ? OP4_HEARD[t] : [op4Name(t).replace(/^the /, '')]; };
+export const op4Tokens = (v) => { const s = v && typeof v.show === 'string' ? op4Of(`civic:${v.show}`) : null; return s ? s.split('+') : []; };
+
+// The banks. Every reason after a wrong tap says what the tapped one shows or is for, in the lesson's own words, and never names the
+// answer while two choices are still open. Each yes or no is asked two ways over two pictures, so every question and every picture is Yes
+// half the time, and it steps aside, a whole such set at a time, for a thing another bank of the round has told (acrossBanks).
+const OP4_FLAG_OTHERS = ['which', 'look', 'now']; const OP4_VOTE_OTHERS = ['won', 'count', 'fair'];
+const op4T = (t) => `civic:${t}`; const op4Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const op4Pick = (rng, rows) => { const tot = rows.reduce((s, r) => s + (r.w || 1), 0); let x = rng() * tot; for (const r of rows) { x -= r.w || 1; if (x < 0) return r; } return rows[rows.length - 1]; };
+const op4Ask = (rng, o) => ({ type: 'choice', story: o.look || (o.story ? `Listen. ${o.story}` : null), prompt: o.prompt, choices: o.sorted || (o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng)), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key], ...(o.across || {}),
+  explain: o.explain, visual: o.show ? { kind: 'civic', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+// Which flag is asked: the two flags of the standard a little more often than the class's own, so the frog is never the safe guess.
+const op4Flag = (rng) => op4Pick(rng, [{ f: 'us', w: 0.36 }, { f: 'tx', w: 0.36 }, { f: 'frog', w: 0.28 }]).f;
+const OP4_FLAG_SAY = { us: 'It has many stars and many stripes.', tx: 'It has just one star, a big white star on blue.', frog: 'It is yellow, with a frog.' };
+// Which one is the Texas flag? Which flag is for our state? All three flags, laid flat or each on a pole, the flag asked for by its name
+// or by whom it is for. Keyed by the way asked and the flag.
+export const OP4_FOR = { us: ['Which one is the United States flag?', 'Which flag is for our whole country?', 'is for our whole country.'], tx: ['Which one is the Texas flag?', 'Which flag is for our state?', 'is for our state.'], frog: ['Which one is the class flag?', 'Which flag did Beatriz\'s class make?', 'is just for fun, and Beatriz\'s class made it.'] };
+const OP4_NAME_WHY = { us: 'has many stars and many stripes.', tx: 'has just one star.', frog: 'has a frog, and no stars.' };
+function op4Which(rng) { const f = op4Flag(rng); const pole = rng() < 0.5 ? '.pole' : ''; const named = rng() < 0.5; const N = op4Cap(op4Name(f));
+  return op4Ask(rng, { prompt: OP4_FOR[f][named ? 0 : 1], answer: op4T(`${f}${pole}`), key: `op4 which ${f} ${named ? 'name' : 'for'}`, across: acrossBanks('which', ['yesno'], [`names ${f}`]), explain: `${N}. ${named ? OP4_FLAG_SAY[f] : f === 'frog' ? 'Beatriz\'s class made it just for fun.' : f === 'us' ? 'The United States is our whole country.' : 'Texas is our state.'}`,
+    wrong: OP4_FLAGS.filter((x) => x !== f).map((x) => [op4T(`${x}${pole}`), op4Cap(op4Name(x)), named ? OP4_NAME_WHY[x] : OP4_FOR[x][2]]) }); }
+// Which flag has just one star? Here is a little piece of a flag: which flag is it from? What is on each flag, asked in words, or by a
+// round piece of the real drawing seen close. Keyed by the thing looked for and the way asked.
+export const OP4_LOOK = [
+  { f: 'us', k: 'stars', ask: 'many stars', say: 'It has many little white stars on blue.', bit: 'many stars' }, { f: 'us', k: 'stripes', ask: 'many stripes', say: 'Its stripes go red, white, red, white, all the way down.', bit: 'many stripes' },
+  { f: 'tx', k: 'star', ask: 'just one star', say: 'It has just one star, a big white star on blue.', bit: 'one big star' }, { f: 'tx', k: 'two', ask: 'just one white stripe', say: 'It has just one white stripe and one red stripe.', bit: 'one white stripe and one red stripe' },
+  { f: 'frog', k: 'frog', ask: 'a frog', say: 'It has a frog, and Beatriz\'s class made it.', bit: 'a frog' }, { f: 'frog', k: 'none', ask: 'no stars at all', say: 'It has a frog, and no stars.' },
+];
+const OP4_LOOK_WHY = { us: { star: 'has many stars, not just one.', two: 'has many white stripes, not just one.', frog: 'has stars and stripes, and no frog.', none: 'has many stars.' }, tx: { stars: 'has just one star.', stripes: 'has just one white stripe and one red stripe.', frog: 'has one star, and no frog.', none: 'has just one star.' }, frog: { stars: 'has no stars at all.', stripes: 'has no stripes at all.', star: 'has no stars at all.', two: 'has no stripes at all.' } };
+const OP4_BIT_WHY = { us: { star: 'has many little stars', two: 'has many stripes', frog: 'has no frog' }, tx: { stars: 'has just one star', stripes: 'has just one white stripe and one red stripe', frog: 'has no frog' }, frog: { stars: 'has no stars', stripes: 'has no stripes', star: 'has no stars', two: 'has no stripes' } };
+function op4Look(rng) { const f = op4Flag(rng); const r = pick(rng, OP4_LOOK.filter((x) => x.f === f)); const bit = !!r.bit && rng() < 0.5; const pole = !bit && rng() < 0.5 ? '.pole' : '';
+  return op4Ask(rng, { look: bit ? 'Here is a little piece of a flag.' : null, prompt: bit ? 'Which flag is it from?' : `Which flag has ${r.ask}?`, show: bit ? `bit.${r.k}` : null, answer: op4T(`${f}${pole}`), key: `op4 look ${r.k} ${bit ? 'piece' : 'words'}`, across: acrossBanks('look', ['yesno'], [`looks ${f}`]), explain: `${op4Cap(op4Name(f))}. ${bit ? `This piece has ${r.bit}, just like ${op4Name(f)}.` : r.say}`,
+    wrong: OP4_FLAGS.filter((x) => x !== f).map((x) => [op4T(`${x}${pole}`), op4Cap(op4Name(x)), bit ? `${OP4_BIT_WHY[x][r.k]}, and this piece has ${r.bit}.` : OP4_LOOK_WHY[x][r.k]]) }); }
+// Listen. It is a moment of silence. Which picture shows Beatriz now? Four things a class does together: a pledge to one flag or the
+// other, the quiet time, a song. The right one is picked first and two of the other three beside it, so each is right a third of the times
+// it is shown. Keyed by the story.
+export const OP4_NOW = [
+  { act: 'say.us', story: 'Beatriz says the pledge to the United States flag.', say: 'The flag has many stars, and her hand is over her heart.' }, { act: 'say.us', story: 'Beatriz says a promise to the flag with many stars.', say: 'The flag has many stars, and her hand is over her heart.' },
+  { act: 'say.tx', story: 'Beatriz says the pledge to the Texas flag.', say: 'The flag has just one star, and her hand is over her heart.' }, { act: 'say.tx', story: 'Beatriz says a promise to the flag with just one star.', say: 'The flag has just one star, and her hand is over her heart.' },
+  { act: 'quiet', story: 'It is a moment of silence.', say: 'Beatriz does not talk, and she thinks a quiet thought.' }, { act: 'quiet', story: 'Nobody in the class talks, and Beatriz thinks.', say: 'It is a quiet time to think.' },
+  { act: 'sing', story: 'It is time to sing a song.', say: 'Beatriz sings out loud, with music all around her.' }, { act: 'sing', story: 'The class sings a happy song.', say: 'Beatriz sings out loud, with music all around her.' },
+];
+const OP4_NOW_WHY = { 'say.us': 'shows a pledge to the flag with many stars.', 'say.tx': 'shows a pledge to the flag with just one star.', quiet: 'shows a quiet time, with no words at all.', sing: 'shows Beatriz singing a song.' };
+function op4Now(rng) { const acts = shuffle(rng, ['say.us', 'say.tx', 'quiet', 'sing']).slice(0, 3); const act = acts[0]; const r = pick(rng, OP4_NOW.filter((x) => x.act === act));
+  return op4Ask(rng, { story: r.story, prompt: 'Which picture shows Beatriz now?', answer: op4T(act), key: `op4 now ${r.story}`, across: acrossBanks('now', ['yesno'], [`acts ${act}`]), explain: r.say, wrong: acts.slice(1).map((a) => [op4T(a), 'This picture', OP4_NOW_WHY[a]]) }); }
+// Listen. Beatriz says a pledge. Where does her hand go? Over her heart for a pledge, a finger on her lips for a quiet time, and up high to
+// ask for a turn to talk; all three shown, each right a third of the time. Keyed by the story.
+export const OP4_HAND = [
+  { at: 'heart', story: 'Beatriz says a pledge to the flag.' }, { at: 'heart', story: 'Beatriz stands up, and she says a promise to the Texas flag.' }, { at: 'heart', story: 'Beatriz faces the United States flag, and she says a pledge.' },
+  { at: 'lips', story: 'Beatriz shows her friends that it is a quiet time.' }, { at: 'lips', story: 'It is a moment of silence, and Beatriz tells her friends, shh.' }, { at: 'lips', story: 'Beatriz shows her friends how to stop talking.' },
+  { at: 'up', story: 'Beatriz wants a turn to talk.' }, { at: 'up', story: 'Beatriz wants to ask her teacher something.' }, { at: 'up', story: 'Beatriz wants to tell her class about her dog.' },
+];
+const OP4_HAND_SAY = { heart: 'Over her heart. That is where her hand goes for a pledge.', lips: 'One finger on her lips. That means no talking.', up: 'Up high. That is how she asks for a turn to talk.' };
+const OP4_HAND_WHY = { heart: 'is for a pledge.', lips: 'means no talking.', up: 'is for asking to talk.' };
+function op4Hand(rng) { const at = pick(rng, Object.keys(OP4_HAND_SAY)); const r = pick(rng, OP4_HAND.filter((x) => x.at === at));
+  return op4Ask(rng, { story: r.story, prompt: 'Where does her hand go?', answer: op4T(`hand.${at}`), key: `op4 hand ${r.story}`, explain: OP4_HAND_SAY[at], wrong: Object.keys(OP4_HAND_SAY).filter((x) => x !== at).map((x) => [op4T(`hand.${x}`), op4Cap(op4Name(`hand.${x}`)), OP4_HAND_WHY[x]]) }); }
+// What each of Beatriz's three acts is asked by, and what is so of its picture.
+const OP4_SAY = { ask: 'Is Beatriz saying a pledge?', say: 'Beatriz says a pledge out loud, with her hand over her heart.', is: 'Beatriz is saying a pledge', not: 'Beatriz is not saying a pledge', but: 'she says it with her hand over her heart' };
+const OP4_ACT = { 'say.us': OP4_SAY, 'say.tx': OP4_SAY, quiet: { ask: 'Is this a quiet time?', say: 'Beatriz does not talk, and she thinks a quiet thought.', is: 'this is a quiet time', not: 'this is not a quiet time', but: 'Beatriz does not talk' }, sing: { ask: 'Is Beatriz singing a song?', say: 'Beatriz sings out loud, with music all around her.', is: 'Beatriz is singing a song', not: 'Beatriz is not singing a song', but: 'we see music all around her' } };
+// Yes or no, each kind two questions over two pictures; tells names what another bank of the round may already have told of each.
+const OP4_YN_FLAG = [
+  ...['', '.pole'].map((p) => ({ w: 0.5, a: 'Is this the United States flag?', b: 'Is this the Texas flag?', yes: `us${p}`, no: `tx${p}`, tells: ['names us', 'names tx'], sayYes: 'It has many stars, so it is the United States flag.', sayNo: 'It has just one star, so it is the Texas flag.',
+    whyA: ['would mean it is not the United States flag, but it has many stars.', 'would mean it is the United States flag, but it has just one star.'], whyB: ['would mean it is not the Texas flag, but it has just one star.', 'would mean it is the Texas flag, but it has many stars.'] })),
+  ...['', '.pole'].map((p) => ({ w: 0.5, a: 'Does this flag have just one star?', b: 'Does this flag have many stars?', yes: `tx${p}`, no: `us${p}`, tells: ['looks tx', 'looks us'], sayYes: 'We see just one star, a big white star on blue.', sayNo: 'We see many little stars on blue.',
+    whyA: ['would mean it does not have just one star, but we see only one.', 'would mean it has just one star, but we see many stars.'], whyB: ['would mean it does not have many stars, but we see many.', 'would mean it has many stars, but we see only one.'] })),
+  ...[['say.us', 'quiet'], ['say.tx', 'quiet'], ['sing', 'quiet'], ['sing', 'quiet'], ['say.us', 'sing'], ['say.tx', 'sing']].map(([yes, no]) => { const Y = OP4_ACT[yes]; const N = OP4_ACT[no]; return { w: 0.25, a: Y.ask, b: N.ask, yes, no, tells: [...new Set([yes, no].flatMap((x) => (/^say/.test(x) ? ['acts say.us', 'acts say.tx'] : [`acts ${x}`])))], sayYes: Y.say, sayNo: N.say,
+    whyA: [`would mean ${Y.not}, but ${Y.but}.`, `would mean ${Y.is}, but ${N.but}.`], whyB: [`would mean ${N.not}, but ${N.but}.`, `would mean ${N.is}, but ${Y.but}.`] }; }),
+  { a: 'Is Beatriz facing the flag?', b: 'Is Beatriz facing the door?', yes: 'face.flag', no: 'face.door', tells: ['faces'], sayYes: 'Beatriz looks at the flag.', sayNo: 'Beatriz looks at the door.', whyA: ['would mean Beatriz is not facing the flag, but she looks at it.', 'would mean Beatriz is facing the flag, but she looks at the door.'], whyB: ['would mean Beatriz is not facing the door, but she looks at it.', 'would mean Beatriz is facing the door, but she looks at the flag.'] },
+  { a: 'Is Beatriz standing up?', b: 'Is Beatriz sitting down?', yes: 'stand.up', no: 'stand.sit', tells: ['stands'], sayYes: 'Beatriz stands up tall on her two feet.', sayNo: 'Beatriz sits down on a chair.', whyA: ['would mean Beatriz is not standing up, but she is on her two feet.', 'would mean Beatriz is standing up, but she sits on a chair.'], whyB: ['would mean Beatriz is not sitting down, but she sits on a chair.', 'would mean Beatriz is sitting down, but she is on her two feet.'] },
+];
+// One yes or no of either lesson from its set: a question picked, a picture picked, the answer worked out from the two (the first question
+// is Yes over the set's yes picture, the second over its no picture).
+const op4YesNo = (rng, r, others) => { const first = rng() < 0.5; const onYes = rng() < 0.5; const yes = first === onYes; const show = onYes ? r.yes : r.no; const say = onYes ? r.sayYes : r.sayNo; const why = first ? r.whyA : r.whyB;
+  return op4Ask(rng, { prompt: first ? r.a : r.b, show, yes, key: `op4 yesno ${first ? r.a : r.b} ${show}`, across: acrossBanks('yesno', others, r.tells), explain: `${yes ? 'Yes' : 'No'}. ${say}`, why: why[yes ? 0 : 1] }); };
+
+// A vote dealt: a group, two of its three things in either order, and how many votes each got, ten at most and never the same number.
+export const OP4_COUNTS = [[5, 3], [4, 2], [6, 4], [5, 4], [6, 3], [7, 3], [3, 2]];
+// How many votes did it get? offers both rows' numbers and one no row shows, dealt so each number is that wrong one a third of the times it
+// is shown, and no number is safer to tap than another.
+const OP4_NO_ROW = { '5-3': [2, 6], '4-2': [3], '6-4': [3, 5], '5-4': [3, 7], '6-3': [2, 4], '7-3': [5, 6], '3-2': [4] };
+const op4N = (t) => `the ${OP4_THING[t]}`; const op4Row = (t, n) => `${t}${n}`;
+const op4Deal = (rng, group) => { const [a, b] = shuffle(rng, OP4_GROUPS[group]); const [hi, lo] = pick(rng, OP4_COUNTS); const aWins = rng() < 0.5; const rows = [[a, aWins ? hi : lo], [b, aWins ? lo : hi]]; return { rows, show: rows.map(([t, n]) => op4Row(t, n)).join('.'), win: aWins ? a : b, lose: aWins ? b : a, hi, lo }; };
+// Which book won the vote? Which book got fewer votes? The dots counted and compared, each asked half the time over one kind of picture,
+// so neither the longer row nor the shorter is always right. Keyed by the votes and the way asked.
+function op4Won(rng) { const g = pick(rng, Object.keys(OP4_GROUPS)); const d = op4Deal(rng, g); const more = rng() < 0.5; const a = more ? d.win : d.lose; const b = more ? d.lose : d.win; const [na, nb] = more ? [d.hi, d.lo] : [d.lo, d.hi];
+  return op4Ask(rng, { prompt: more ? `Which ${g} won the vote?` : `Which ${g} got fewer votes?`, show: d.show, answer: op4T(a), key: `op4 won ${more} ${d.show}`, across: acrossBanks('won', ['yesno'], [`won ${g}`]), explain: `${op4Cap(op4N(a))}. ${op4Cap(OP4_NUM[na])} is ${more ? 'more' : 'fewer'} than ${OP4_NUM[nb]}.`,
+    wrong: [[op4T(b), op4Cap(op4N(b)), `got ${OP4_NUM[nb]} votes, and ${OP4_NUM[nb]} is ${more ? 'fewer' : 'more'} than ${OP4_NUM[na]}.`]] }); }
+// How many votes did the bear book get? The two rows' numbers and one more, a number no row shows, from least to most. Keyed by the votes
+// and the thing asked.
+function op4Count(rng) { const g = pick(rng, Object.keys(OP4_GROUPS)); const d = op4Deal(rng, g); const i = rng() < 0.5 ? 0 : 1; const [t, n] = d.rows[i]; const [u, m] = d.rows[1 - i]; const x = pick(rng, OP4_NO_ROW[`${d.hi}-${d.lo}`]); const N = (v) => op4Cap(OP4_NUM[v]);
+  return op4Ask(rng, { prompt: rng() < 0.5 ? `How many votes did ${op4N(t)} get?` : `How many friends voted for ${op4N(t)}?`, show: d.show, answer: String(n), sorted: [n, m, x].sort((p, q) => p - q).map(String), key: `op4 count ${t} ${d.show}`, across: acrossBanks('count', ['yesno'], [`count ${g}`]), explain: `${N(n)}. ${op4Cap(op4N(t))} got ${OP4_NUM[n]} votes, one dot for each friend.`,
+    wrong: [[String(m), N(m), `is how many votes ${op4N(u)} got.`], [String(x), N(x), `is ${x > n ? 'too many' : 'too few'}. Count the dots again, one at a time.`]] }); }
+// Listen. The bear book won the vote. Lev voted for the truck book. Which book does the class read now? Everyone goes with the one that
+// won, and on another day the other one can have a turn: each half the time, the third thing of the group never in the vote, and the two
+// named first as often. Keyed by the two things and the way asked.
+const OP4_AFTER = { book: ['Which book does the class read now?', 'the whole class reads it.', 'the class read it'], game: ['Which game does the class play now?', 'the whole class plays it.', 'the class played it'], snack: ['Which snack does the class have now?', 'the whole class has some.', 'the class had some'] };
+function op4After(rng) { const g = pick(rng, Object.keys(OP4_GROUPS)); const [w, l, other] = shuffle(rng, OP4_GROUPS[g]); const now = rng() < 0.5; const winFirst = rng() < 0.5; const [ask, all, did] = OP4_AFTER[g]; const W = op4N(w); const O = op4N(l); const it = g === 'snack' ? 'they' : 'it';
+  const [A, B] = winFirst ? [W, O] : [O, W]; const story = now ? (winFirst ? `${op4Cap(W)} won the vote. Lev voted for ${O}.` : `Lev voted for ${O}. ${op4Cap(W)} won the vote.`) : `The class voted for ${A} or ${B}. ${op4Cap(W)} won, and ${did}. Now it is another day.`; const a = now ? w : l; const b = now ? l : w;
+  return op4Ask(rng, { story, prompt: now ? ask : `Which ${g} can have a turn now?`, answer: op4T(a), key: `op4 after ${now} ${w} ${l}`, explain: now ? `${op4Cap(W)} won the vote, so ${all}` : `${op4Cap(O)} did not win last time, so now ${it} can have a turn.`,
+    wrong: [[op4T(b), op4Cap(op4N(b)), now ? `did not win, so ${it} can have a turn another day.` : 'had a turn already.'], [op4T(other), op4Cap(op4N(other)), g === 'snack' ? 'were not in this vote.' : 'was not in this vote.']] }); }
+// Which picture shows a fair vote? One vote for each friend is fair; two votes for one friend, or a friend the class forgot, is not. All
+// three shown, each right a third of the time, the friend it happens to standing in any of the three places. Keyed by the way asked.
+export const OP4_FAIR = {
+  fair: [[null, 'Which picture shows a fair vote?'], ['Each friend gets just one vote.', 'Which picture shows the vote?']], two: [[null, 'Which picture shows one friend with two votes?'], ['One friend votes two times.', 'Which picture shows the vote?']], none: [[null, 'Which picture shows a friend with no vote?'], ['The class forgot to ask one friend.', 'Which picture shows the vote?']],
+};
+const OP4_FAIR_SAY = { fair: 'Each friend has one vote, so it is fair.', two: 'One friend has two votes, so it is not fair.', none: 'One friend has no vote, so it is not fair.' };
+const OP4_FAIR_WHY = { fair: 'has one vote for each friend.', two: 'has two votes for one friend.', none: 'has a friend with no vote.' };
+function op4Fair(rng) { const k = pick(rng, Object.keys(OP4_FAIR)); const [story, prompt] = pick(rng, OP4_FAIR[k]); const i = randInt(rng, 1, 3); const j = randInt(rng, 1, 3); const tok = { fair: 'fair', two: `two${i}`, none: `none${j}` };
+  return op4Ask(rng, { story, prompt, answer: op4T(tok[k]), key: `op4 fair ${k} ${story ? 'story' : 'words'}`, across: acrossBanks('fair', ['yesno'], [`fair ${k}`]), explain: OP4_FAIR_SAY[k], wrong: Object.keys(OP4_FAIR).filter((x) => x !== k).map((x) => [op4T(tok[x]), 'This picture', OP4_FAIR_WHY[x]]) }); }
+// Yes or no over a vote: did this one win or that one, over a vote and the same vote turned round; did it get five votes or three; is the
+// vote fair, or does one friend have two votes; is it fair, or did the class forget a friend; and which of the two is not fair.
+function op4VoteSet(rng) { const k = op4Pick(rng, [{ k: 'won', w: 3 }, { k: 'count', w: 3 }, { k: 'two', w: 4 / 3 }, { k: 'none', w: 4 / 3 }, { k: 'both', w: 4 / 3 }]).k; const g = pick(rng, Object.keys(OP4_GROUPS)); const d = op4Deal(rng, g); const [t, n] = d.rows[0]; const [u, m] = d.rows[1]; const W = (v) => OP4_NUM[v]; const i = randInt(rng, 1, 3);
+  if (k === 'won') { const [hi, lo] = [Math.max(n, m), Math.min(n, m)]; const says = (x) => `${op4Cap(op4N(x))} won, because ${W(hi)} is more than ${W(lo)}.`; const y = (x) => `would mean ${op4N(x)} did not win, but ${W(hi)} is more than ${W(lo)}.`; const z = (x) => `would mean ${op4N(x)} won, but ${W(lo)} is fewer than ${W(hi)}.`;
+    return { a: `Did ${op4N(t)} win?`, b: `Did ${op4N(u)} win?`, yes: `${op4Row(t, hi)}.${op4Row(u, lo)}`, no: `${op4Row(t, lo)}.${op4Row(u, hi)}`, tells: [`won ${g}`], sayYes: says(t), sayNo: says(u), whyA: [y(t), z(t)], whyB: [y(u), z(u)] }; }
+  if (k === 'count') { const w = (x, y, not) => `would mean ${op4N(t)} did ${not ? 'not ' : ''}get ${W(x)} votes, but we count ${W(y)} dots.`; return { a: `Did ${op4N(t)} get ${W(n)} votes?`, b: `Did ${op4N(t)} get ${W(m)} votes?`, yes: `${op4Row(t, n)}.${op4Row(u, m)}`, no: `${op4Row(t, m)}.${op4Row(u, n)}`, tells: [`count ${g}`], sayYes: `${op4Cap(op4N(t))} got ${W(n)} votes.`, sayNo: `${op4Cap(op4N(t))} got ${W(m)} votes.`,
+    whyA: [w(n, n, true), w(n, m).replace('did get', 'got')], whyB: [w(m, m, true), w(m, n).replace('did get', 'got')] }; }
+  if (k === 'two') return { a: 'Is this vote fair?', b: 'Does one friend have two votes?', yes: 'fair', no: `two${i}`, tells: ['fair fair', 'fair two'], sayYes: 'Each friend has one vote.', sayNo: 'One friend has two votes, so it is not fair.', whyA: ['would mean this vote is not fair, but each friend has one vote.', 'would mean this vote is fair, but one friend has two votes.'], whyB: ['would mean no friend has two votes, but one friend does.', 'would mean one friend has two votes, but each friend has just one.'] };
+  if (k === 'both') return { a: 'Does one friend have two votes?', b: 'Did the class forget a friend?', yes: `two${i}`, no: `none${i}`, tells: ['fair two', 'fair none'], sayYes: 'One friend has two votes, so it is not fair.', sayNo: 'One friend has no vote, so it is not fair.', whyA: ['would mean no friend has two votes, but one friend does.', 'would mean one friend has two votes, but one friend has no vote.'], whyB: ['would mean the class forgot nobody, but one friend has no vote.', 'would mean the class forgot a friend, but every friend has a vote.'] };
+  return { a: 'Is this vote fair?', b: 'Did the class forget a friend?', yes: 'fair', no: `none${i}`, tells: ['fair fair', 'fair none'], sayYes: 'Each friend has one vote.', sayNo: 'One friend has no vote, so it is not fair.', whyA: ['would mean this vote is not fair, but each friend has one vote.', 'would mean this vote is fair, but one friend has no vote.'], whyB: ['would mean the class forgot nobody, but one friend has no vote.', 'would mean the class forgot a friend, but each friend has one vote.'] }; }
+Object.assign(GENERATORS, {
+  'p4-flag-which': (rng) => op4Which(rng), 'p4-flag-look': (rng) => op4Look(rng), 'p4-pledge-now': (rng) => op4Now(rng), 'p4-pledge-hand': (rng) => op4Hand(rng), 'p4-flag-yesno': (rng) => op4YesNo(rng, op4Pick(rng, OP4_YN_FLAG), OP4_FLAG_OTHERS),
+  'p4-vote-won': (rng) => op4Won(rng), 'p4-vote-count': (rng) => op4Count(rng), 'p4-vote-after': (rng) => op4After(rng), 'p4-vote-fair': (rng) => op4Fair(rng), 'p4-vote-yesno': (rng) => op4YesNo(rng, op4VoteSet(rng), OP4_VOTE_OTHERS),
+});
 // ---- What we build with, and the tools that help (pass OO, engineer EB3: What can we build with?, pre-K 3, and Tools to build with, pre-K 4;
 // TEA's 2027 recommendations, VI.E.1; the lead's brief, engineer EB3's words). In plain terms: a block, a box, paper, play dough and a
 // blanket can each do something of their own (stack up tall, bend, change shape when we press), and so each one makes different things; and
@@ -54049,6 +54323,9 @@ export function describeChoice(choice, q = null) {
   // A place outdoors, a thing to care for or a thing used again (pass OO, engineer EB2: Care for the outdoors and Use it again), said as its
   // lines say it (oo7Said): the grass with paper on it, turning the water off, the recycling bin, the garage.
   const careSaid = oo7Said(raw); if (careSaid) return careSaid;
+  // A flag, Beatriz with a pledge or in a quiet time, a thing to vote on or a vote (pass OO, engineer EC4: Two flags and a promise and Our
+  // class votes), said as its lines say it (op4Said): the Texas flag, her hand over her heart, five votes for the bear book and three.
+  const civicSaid = op4Said(raw); if (civicSaid) return civicSaid;
   // A thing to build with, a tool or a thing built (pass OO, engineer EB3: What can we build with? and Tools to build with), said as its
   // lines say it (oo8Said): the tower, the paintbrush, the wall bent over.
   const craftSaid = oo8Said(raw); if (craftSaid) return craftSaid;

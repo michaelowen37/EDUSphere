@@ -157,6 +157,10 @@ const PICTURE_NAMES = {
   // the word or two that tell it (oo7Heard: grass and paper, a nest taken, a can recycled); that what the line says of it is so, the rules
   // test's truth judge reads (oo7tLesson).
   care: { every: true, unnamed: (h, said) => L.oo7Tokens(h).filter((t) => !L.oo7Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.oo7Name(t)) },
+  // Flags, a pledge, a quiet time and a class vote (pass OO, engineer EC4: Two flags and a promise and Our class votes): a line names every
+  // picture it shows, by the word or two that tell it (op4Heard: a piece with stars, a hand and a heart, both things voted on); that what the
+  // line says of it is so, the rules test's truth judge reads (op4tLesson).
+  civic: { every: true, unnamed: (h, said) => L.op4Tokens(h).filter((t) => !L.op4Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.op4Name(t)) },
   // Things to build with, tools and things built (pass OO, engineer EB3: What can we build with? and Tools to build with): a line names every
   // one its picture shows, each by its own word (oo8Heard, oo8Nouns); that the picture shows what the line says of it, the rules test's
   // truth judge reads (oo8tLesson).
@@ -992,8 +996,9 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   // never played there, and a lesson that plays it fails.
   const SLOT_LET_OFF = { 'animal-sounds': { 1: ['mouse'] } };
   // II.D.1 and II.D.2 standing alone, never inside III.D.1 (pass NP: Act it out and Tell it again cite III.D.1, retelling and
-  // re-enacting a story, and read as vocabulary lessons until the code was read).
-  const vocab = (m) => /(?<!I)II\.D\.[12]\b|P-LC [67]\b/.test([].concat(m.sources || []).join(' '));   // ELOF's vocabulary goals are P-LC 6 and 7 (round one's alignment read)
+  // re-enacting a story, and read as vocabulary lessons until the code was read), nor inside VII.D.1 and VII.D.2 (pass OO, engineer EC4: Two
+  // flags and a promise cites the flags and the pledges, and read as a vocabulary lesson by the V before its II).
+  const vocab = (m) => /(?<![IVX])II\.D\.[12]\b|P-LC [67]\b/.test([].concat(m.sources || []).join(' '));   // ELOF's vocabulary goals are P-LC 6 and 7 (round one's alignment read)
   const problems = (mods, { lessons = L.SAY_ALONG_LESSONS, waits = L.SAY_ALONG_WAITS, pieces = L.speechPieces, syllables = L.SAY_ALONG_SYLLABLES } = {}) => { const bad = []; const styles = new Set(); const used = new Set(); let n = 0; const lessonsWith = new Set(); let mikey = false;
     for (const m of mods) { const orders = new Map(); const heard = [0, 1, 2, 3, 4].map(() => new Set()); let games = 0;
       for (const [li, line] of (m.lesson.script || []).entries()) {
@@ -1049,6 +1054,9 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const graded = L.COURSES.flatMap((c) => c.modules.map((m) => ({ ...m, grade: c.grade })));
   const real = problems(graded);
   const stale = Object.keys(L.SAY_ALONG_SYLLABLES).filter((w) => !real.used.has(w));
+  // The guard's own plant (pass OO, engineer EC4): the words' own outcomes still read, at either age and with the grade's letters before them,
+  // and the flags', the pledges' and the retelling's never do, where the guard as it stood read VII.D.1 as II.D.1.
+  const cites = (t) => vocab({ sources: [t] }); const vocabRead = ['II.D.1 (x)', 'PK4 II.D.2 (x)', '(2027 recommendations) II.D.1', 'Goal P-LC 6'].every(cites) && !['VII.D.1 (x)', 'PK4 VII.D.2 (x)', 'III.D.1 (x)', 'XII.D.1 (x)', 'II.D.3 (x)'].some(cites) && /(?<!I)II\.D\.[12]\b/.test('VII.D.1 (x)');
   const waitsReal = L.SAY_ALONG_WAITS.filter((id) => !graded.some((m) => m.id === id && /^PK/.test(m.grade) && vocab(m)));
   const swap = (id, fn) => graded.map((m) => (m.id === id ? { ...m, lesson: { ...m.lesson, script: fn(m.lesson.script) } } : m));
   const edit = (id, from, to) => swap(id, (s) => s.map((l) => ({ ...l, say: l.say.replace(from, to) })));
@@ -1084,7 +1092,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
     problems(graded, { pieces: (text, o) => L.speechPieces(text, Array.isArray(o && o.line) ? {} : o) }),   // a sentence read without its line (pass MR's way)
   ].map((p) => p.bad.length > 0);
   ok(`every say-along is Mikey's game, "Let's say it together!", five steps each called in his openings, the line's own words ending on its word, "Great job!" and the clear one, ending its line, each way in its own shape on the device voice, the same read a sentence at a time, Learning words' different his own version, and every pre-K vocabulary lesson plays it, none waiting (Q77 (a), Q81 (a); ${real.n} words in ${real.lessonsWith.length} lessons, ${real.styles.size} ways; ${plants.length} near misses caught)`,
-    real.bad.length === 0 && real.n >= 30 && real.styles.size === ways.length && L.SAY_ALONG_LESSONS.every((id) => real.lessonsWith.includes(id)) && stale.length === 0 && waitsReal.length === 0 && plants.every(Boolean), [...real.bad.slice(0, 6), `stale syllables ${stale}`, `waits not vocabulary lessons ${waitsReal}`, `plants ${plants}`, `lessons ${real.lessonsWith}`].join(' | '));
+    real.bad.length === 0 && real.n >= 30 && real.styles.size === ways.length && L.SAY_ALONG_LESSONS.every((id) => real.lessonsWith.includes(id)) && stale.length === 0 && waitsReal.length === 0 && vocabRead && plants.every(Boolean), [...real.bad.slice(0, 6), `stale syllables ${stale}`, `waits not vocabulary lessons ${waitsReal}`, `plants ${plants}`, `lessons ${real.lessonsWith}`].join(' | '));
   // The device voice's shapes come from logic's ways (SAY_ALONG_SHAPES, with the opener's), each keeps its own pace for a young
   // learner, and each sounds apart from the clear one (a rate a fifth apart, a pitch three tenths apart, or a softer volume); Mikey's
   // numbers: slowly three times as drawn out as pass MS's (its rate a third of 0.48), whispered slower than pass MS's whisper but

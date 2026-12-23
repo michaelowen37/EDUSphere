@@ -48491,7 +48491,8 @@ const OP2_MUST = { water: 'we drink this, and we must have water', food: 'we eat
 const OP2_USE = { water: 'we drink this', food: 'we eat this', clothing: 'we wear this', shelter: 'people live here' };
 function op2YesNo4(rng) { const OTHERS = ['kind', 'why', 'not']; const [k, k2] = shuffle(rng, Object.keys(OP2_NEEDS));
   if (rng() < 0.5) { const toy = pick(rng, OP2_TOYS); const t = pick(rng, OP2_MUST_HAVE[k]); const need = rng() < 0.5; const askNeed = rng() < 0.5; const yes = need === askNeed; const x = need ? t : toy; const seen = need ? OP2_MUST[k] : `we can live without a ${OP2_NAME[toy]}`;
-    return op2Ask(rng, { prompt: askNeed ? 'Is this a need?' : 'Is this just for fun?', show: x, yes, key: `op2 yesno ${x}`, across: acrossBanks('yesno', OTHERS, [`kind ${x}`], [`kind ${t}`, `kind ${toy}`]), explain: `${yes ? 'Yes' : 'No'}. ${need ? OP2_IS_NEED[t] : `A ${OP2_NAME[toy]} is fun, but it is not a need.`}`,
+    const why = need ? OP2_IS_NEED[t] : `A ${OP2_NAME[toy]} is fun, but it is not a need.`;
+    return op2Ask(rng, { prompt: askNeed ? 'Is this a need?' : 'Is this just for fun?', show: x, yes, key: `op2 yesno ${x}`, across: acrossBanks('yesno', OTHERS, [`kind ${x}`], [`kind ${t}`, `kind ${toy}`]), explain: `${yes ? 'Yes' : 'No'}. ${why}`,
       why: `would mean this is ${yes ? 'not ' : ''}${askNeed ? 'a need' : 'just for fun'}, but ${seen}.` }); }
   const t = pick(rng, OP2_NEED_ITEMS[k]); const t2 = pick(rng, OP2_NEED_ITEMS[k2]); const [x, own] = rng() < 0.5 ? [t, k] : [t2, k2]; const ask = pick(rng, [k, k2]); const yes = own === ask;
   return op2Ask(rng, { prompt: OP2_IS_ASK[ask], show: x, yes, key: `op2 yesno ${x}`, across: acrossBanks('yesno', OTHERS, [`kind ${x}`], [`kind ${t}`, `kind ${t2}`]), explain: `${yes ? 'Yes' : 'No'}. ${OP2_IS_NEED[x]}`, why: `would mean this is ${yes ? 'not ' : ''}${OP2_IS_IT[ask]}, but ${OP2_USE[own]}.` }); }

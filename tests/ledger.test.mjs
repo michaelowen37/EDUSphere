@@ -1109,5 +1109,28 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
     const check = row[2].split(';').map((c) => (new RegExp(`^\\s*the ${who}'s\\b`).test(c) && HAIRY.test(c) ? ` the ${who}'s${was}` : c)).join(';'); return offIn(serial, row[1], check).length > 0; }).map(([s]) => s);
   ok(`every check clause of pass OD's picture rows that says a person's hair names the hair its prompt gives that person, by color and style words (${odRows.length} rows, ${clauses} hair clauses read; ${offNow.length} not); the three rows as the merge left them (P229 in short locs, P230 in one high topknot, P231 short and red with bangs), planted, ${caught.length} of 3 caught`,
     odRows.length === 48 && clauses >= 15 && offNow.length === 0 && caught.length === 3, `off: ${offNow.join('; ')}; caught: ${caught.join(', ')}`); }
+// Pass OO (round one's story and picture read, its must fix 1; fixer FS): nobody is painted standing on the furniture by accident.
+// In plain terms: a picture row's prompt is one long list of phrases, and a painter reads each phrase onto the person named last.
+// Four rows of How living things change said "a small girl ..., standing at one tall net house, a tube of fine white mesh with a
+// clear front, standing on one low classroom shelf with her hands behind her back": the second "standing" was meant for the net
+// house, but by its place and by "with her hands" it puts the child up on the shelf, which is unsafe and is not the scene. So
+// every row of the picture ledger is read for a thing standing on a piece of furniture whose very next words are a person's own
+// (with her hands, with his arms, with one arm out), with no word such as beside or near between, which would put the stander
+// somewhere else. The fix says where the child stands ("on the classroom floor") and gives the
+// thing a clause of its own. The four old phrases are planted (caught); the four new ones and three other near misses pass.
+{ const ON_FURNITURE = /\bstanding on (?:one |a |an |the |his |her )?(?:(?!(?:beside|by|near|at|in|behind|under|before|next|and|of|to)\b)[a-z-]+ ){0,3}(?:shelf|table|counter|desk|windowsill|chair|stool|bench|sofa|couch|bed|dresser|cupboard|step stool) with (?:his|her|one arm|both arms|one hand|both hands)\b/;
+  const rows = ledger.split('\n').map((l) => /^\| ([A-Z]+\d+) \|/.exec(l) && [/^\| ([A-Z]+\d+) \|/.exec(l)[1], l]).filter(Boolean);
+  const upOn = rows.filter(([, l]) => ON_FURNITURE.test(l)).map(([serial]) => serial);
+  const old = ['standing at one tall net house, a tube of fine white mesh with a clear front, standing on one low classroom shelf with her hands behind her back, her face close to the net, smiling',
+    'bending low at one tall net house, a tube of fine white mesh with a clear front, standing on one low classroom shelf with her hands on her knees, looking in at a few stems',
+    'standing close to one tall net house, a tube of fine white mesh with a clear front, standing on one low classroom shelf with her hands behind her back, her eyes wide',
+    'standing at one tall net house, a tube of fine white mesh with a clear front, standing on one low classroom shelf with one arm out, pointing at a butterfly'];
+  const near = ['standing on the classroom floor with her hands behind her back, her face close to one tall net house on one low classroom shelf, the net house a tube of fine white mesh with a clear front, smiling',
+    'standing on the classroom floor and bending low with her hands on her knees beside one tall net house on one low classroom shelf',
+    'standing on the classroom floor with her hands behind her back, close to one tall net house on one low classroom shelf',
+    'standing on the classroom floor beside one tall net house on one low classroom shelf, the net house a tube of fine white mesh with a clear front, one arm out, pointing at a butterfly',
+    'six big picture books standing on the shelf with their plain spines toward us', 'one glass vase standing on the table with three tulips in it', 'a small boy standing on the floor beside the sofa with his hands on his hips'];
+  ok(`no picture row stands a thing on a piece of furniture and then gives a person's pose, which paints the person up on it (${rows.length} rows read; ${upOn.length} do); How living things change's four prompts as round one read them, planted, each caught, and seven near misses pass`,
+    rows.length >= 5000 && upOn.length === 0 && old.every((t) => ON_FURNITURE.test(t)) && !near.some((t) => ON_FURNITURE.test(t)), upOn.join(', ')); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

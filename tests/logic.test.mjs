@@ -18853,6 +18853,35 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
         && yes.length === 0 && FRIEND_YES.test('I asked the boy beside me if he got it. He said yes!') && !FRIEND_YES.test('He did not know either! So we asked our teacher.')
         && off.length === 0 && apart([['w-early-did-not-like-my-book', /owl/, /gray/, /two books/, /same way/]], oc).length === 1,
         JSON.stringify({ shaped, twice, echoes, long, grown, yes, off })); }
+    // Pass OO (round one's story and Wonder read, its S10; fixer FS): a turn to the voice's grown years, read in every early voice.
+    // In plain terms: an early Wonder voice is a small child's own memory, and the Wonder brief (items 21 and 22) says a new
+    // question never jumps ahead to the speaker's grown life ("Years later, I read...", "I am old now..."). Until this pass only
+    // readers counted those turns, and three came through in one wave, all the grandparent's: "I am old myself now.", "I am old
+    // now, and I need help again with some things." and "I did become a teacher, as it turned out." So every early voice, short
+    // and long, is read for the turn's words, and the older voices that take it wait here by name, question and voice (s for a
+    // short voice and L for a long one, numbered from 0 in the cast's order). The list may only fall: a voice not on it fails, a
+    // voice on it that no longer takes the turn fails as stale, and it never holds more than the sixteen it began with. A count of
+    // years inside a fact ("Two years later, they were flying.") is no turn, and neither is a small child's own time ("When I
+    // was small", "I still take my shoes off").
+    { const TIME_JUMP = /(?<!\b(?:two|three|four|five|six|seven|eight|nine|ten|twenty|fifty|\d+) )\byears later\b|\bwhen I was (?:grown|older)\b|\bnow that I am old\b|\bI am old(?: myself)? now\b|\bI did become\b|\bas it turned out\b/i;
+      const TIME_JUMP_WAITS = ['w-early-time-to-go s2', 'w-early-time-to-go L2', 'w-early-ice-cream-fell L2', 'w-early-hiccups L2', 'w-early-letter-backward L0', 'w-early-puzzle-piece L0', 'w-early-wrong-guess L0',
+        'w-early-got-the-giggles L0', 'w-early-party-too-loud L2', 'w-early-moon-follows-me L0', 'w-early-moon-follows-me L2', 'w-early-spoon-upside-down L0', 'w-early-baby-learning-to-walk L0', 'w-early-baby-learning-to-walk L2', 'w-early-happy-tears L0', 'w-early-wrong-name L0'];
+      const voicesOf = (w) => [...(w.simple || []).map((v, at) => [`${w.id} s${at}`, v.says]), ...w.perspectives.map((v, at) => [`${w.id} L${at}`, v.says])];
+      const jumpsIn = (pool) => pool.flatMap(voicesOf).filter(([, says]) => TIME_JUMP.test(says)).map(([name]) => name);
+      const judge = (pool, waits) => { const found = jumpsIn(pool); return { fresh: found.filter((name) => !waits.includes(name)), stale: waits.filter((name) => !found.includes(name)) }; };
+      const { fresh, stale } = judge(earlyAll, TIME_JUMP_WAITS);
+      // The three turns round one's read found, as they stood, and a fourth in an older shape, each planted in a made question (caught).
+      const made = (says) => [{ id: 'w-made', simple: [{ says: 'Grandmother called my tall father her boy.' }], perspectives: [{ says }] }];
+      const plants = ['I think that God must see us like that, every age at once. I am old myself now. And I can still see him blowing on his soup at her table.',
+        'I am old now, and I need help again with some things. I try to remember that it is a door.', 'I did become a teacher, as it turned out. I never did keep any hens.', 'Years later, I read why crayons snap.', 'It was a good chair, as it turned out, for a long time.'];
+      // Near misses that pass: a small child's own time, a count of years inside a fact, and somebody else who is old.
+      const nears = ['When I was small, I liked to ask my grandmother what I would be when I grew up.', 'She never did tell me. I ate all of my supper, and I asked for more potatoes.', 'I still take my shoes off when a baby is sleeping.',
+        'One of the brothers said that people would not fly for fifty years. Two years later, they were flying.', 'My grandmother was old, and her knees hurt on the stairs.', 'I am old enough to pour my own milk now.', 'Later I looked at the page again, slowly.'];
+      ok(`no early Wonder voice turns to its speaker's grown years but the ${TIME_JUMP_WAITS.length} older voices that wait by name, a list that only falls (round one's three turns of pass OO and two more planted, each caught; seven near misses pass; a voice taken off the list while it still turns caught, and a name on the list that does not turn named stale)`,
+        fresh.length === 0 && stale.length === 0 && TIME_JUMP_WAITS.length <= 16 && new Set(TIME_JUMP_WAITS).size === TIME_JUMP_WAITS.length
+        && plants.every((says) => judge(made(says), []).fresh.length === 1) && nears.every((says) => judge(made(says), []).fresh.length === 0)
+        && judge(earlyAll, TIME_JUMP_WAITS.slice(1)).fresh.join() === TIME_JUMP_WAITS[0] && judge(earlyAll, [...TIME_JUMP_WAITS, 'w-early-my-cup-is-empty L0']).stale.join() === 'w-early-my-cup-is-empty L0',
+        JSON.stringify({ fresh, stale })); }
     const aloneIds = earlyAll.filter((w) => [w.closing, ...(w.simple || []).map((v) => v.says)].some((t) => /\boutside\b(?! the lines)|\boutdoors\b/i.test(t) && !/\bgrown-up\b/i.test(t))).map((w) => w.id);
     ok('an early closing or short voice that sends a child outside names a grown-up', aloneIds.length === 0, aloneIds.join(', '));
     // Pass ND (round one's Wonder check): a park, a playground, a beach, a street or a walk home or to school puts a child outdoors as

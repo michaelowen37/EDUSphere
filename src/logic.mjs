@@ -7639,7 +7639,7 @@ function PREK3_MODULES() { return [
         { say: 'Listen. The sun shines on the wet sand all day. Which picture shows the sand now? The dry sand, because the warm sun dried it!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'wetsand' }, b: { kind: 'earth', show: 'sand' } } },
         { say: 'Listen. Rain falls on the rock. Which picture shows the rock now? The wet rock, shiny now, and it is still hard! When no rain falls for many days, the rock is dry again.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'rock' }, b: { kind: 'earth', show: 'wetrock' } } },
         { say: 'Which one is the wet sand? The tan one, and wet sand sticks together! Which one is the mud? The dark brown one!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'mud' }, b: { kind: 'earth', show: 'wetsand' } } },
-        { say: 'Listen. Cyrus closes his eyes and touches one. It is dry, and he feels lots of tiny grains. What is he touching? The sand, all dry and loose in his hand!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'sand' }, b: { kind: 'earth', show: 'rock' } } },
+        { say: 'Listen. Cyrus closes his eyes and touches one. It is dry, and he feels lots of tiny grains. What is he touching? The sand, all dry and loose in his hand, not hard like a rock!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'sand' }, b: { kind: 'earth', show: 'rock' } } },
         // The yes or no kind, its three ways.
         { say: 'Is this a rock? Yes! It is gray, and it is all one piece. Does this feel hard? Yes! Does this pour? No, a rock stays in one piece, even when we tip the pail.', show: { kind: 'earth', show: 'rock' } },
         { say: 'Is this sand? No! It is brown and dry, like the soil in a garden. Does this feel crumbly? Yes! Does this feel wet? No, this soil is dry, because no rain fell on it.', show: { kind: 'earth', show: 'soil' } },
@@ -12442,7 +12442,7 @@ function PREK_MODULES() { return [
       example: { kind: 'earth', show: 'wall', caption: 'Rock is hard and strong, so we build walls with it.' },
       // P277 paints Adaeze and her class building a castle of damp sand at school, a wall of rocks and a garden bed behind them, on the first
       // line, which names the castle and the sand (docs/ART-REQUESTS.md). Until it is painted, the line's drawing shows.
-      pictures: [{ serial: 'P277', alt: 'A small girl with her black hair in tall threaded loops with a yellow band and deep brown skin in a mint-green t-shirt, kneeling in a low school sandbox and patting a castle of damp sand with both hands, a boy with floppy dark brown hair and light tan skin in an olive-green t-shirt holding a green pail on its other side, their teacher kneeling right beside the girl, a woman with a gray bob, glasses and light skin in a purple cardigan, a low wall of gray rocks and a garden bed of brown soil with leafy carrot tops behind them, all three smiling', step: 0 }],
+      pictures: [{ serial: 'P277', alt: 'A small girl with her black hair in tall threaded loops with a yellow band and deep brown skin in a coral-pink t-shirt, kneeling in a low school sandbox and patting a castle of damp sand with both hands, a boy with floppy dark brown hair and light tan skin in an olive-green t-shirt holding a green pail on its other side, their teacher kneeling right beside the girl, a woman with a gray bob, glasses and light skin in a purple cardigan, a low wall of gray rocks and a garden bed of brown soil with leafy carrot tops behind them, all three smiling', step: 0 }],
       script: [
         { say: 'Adaeze and her class build a castle at school. Which one would we build a castle with? The wet sand! Wet sand sticks together, so the castle stands up.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'wetsand' }, b: { kind: 'earth', show: 'castle' } } },
         { say: 'Rocks, soil, sand and water all come from our Earth. Each one is good for something, because of what it is like. Let\'s find out what each one gives us!', show: { kind: 'earth', show: 'set.rock.soil.sand.water' } },
@@ -47095,7 +47095,7 @@ export const oo6Said = (c) => { const tok = oo6Of(c); if (!tok) return null; con
   if (s.kind === 'set') return 'the rock, the soil, the sand and the water'; if (s.kind === 'tip') return s.t === 'rock' ? 'the rock, coming out of a pail in one piece' : `the ${s.t}, pouring from a pail`;
   return oo6Name(s.t); };
 // The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows).
-const OO6_HEARD = { rock: 'rocks?', soil: 'soil', sand: 'sand', water: 'water', mud: 'mud', wetsand: 'wet sand', wetrock: 'wet rock', wall: 'walls?', step: 'steps?', garden: 'carrots?', pot: 'flowers?', castle: 'castles?', landing: 'slide', wash: 'wash|washes', drink: 'drink', puddle: 'puddle' };
+const OO6_HEARD = { rock: 'rocks?', soil: 'soil', sand: 'sand', water: 'water', mud: 'mud', wetsand: 'wet sand', wetrock: 'wet rock', wall: 'walls?', step: 'steps?', garden: 'carrots?', pot: 'flowers?', castle: 'castles?', landing: 'slide', wash: 'wash|washes|washing', drink: 'drink', puddle: 'puddle' };
 export const oo6Heard = (w) => OO6_HEARD[w] || null;
 export const oo6Nouns = (v) => { const s = v && typeof v.show === 'string' ? oo6Read(v.show) : null; return !s ? [] : s.kind === 'set' ? s.things : [s.t]; };
 
@@ -47144,7 +47144,7 @@ function oo6Pour(rng) { const m = pick(rng, ['water', 'sand']); const pre = rng(
 export const OO6_TOLD = Object.entries(OO6_WET).flatMap(([t, w]) => { const wet = t === 'soil' ? 'mud' : `wet ${t}`;
   const got = { soil: 'Water and soil make mud.', sand: 'The sand is wet now, so it sticks together.', rock: 'The rock is wet and shiny now, and it is still hard.' }[t];
   return [[`Listen. Cyrus pours water on the ${t}.`, w, t, got, `The dry ${t}`, 'has no water on it.'], [`Listen. Rain falls on the ${t}.`, w, t, got, `The dry ${t}`, 'has no rain on it.'],
-    [`Listen. The sun shines on the ${wet} all day.`, t, w, `The ${t} is dry now. The warm sun dried it.`, `The ${wet}`, 'is wet, but the sun shines all day.'], [`Listen. No rain falls on the ${wet} for many days.`, t, w, `The ${t} is dry now. No rain fell on it.`, `The ${wet}`, 'is wet, but no rain falls.']]
+    [`Listen. The sun shines on the ${wet} all day.`, t, w, `The ${t} is dry now. The warm sun dried it.`, `The ${wet}`, `has water ${t === 'soil' ? 'in' : 'on'} it, but the sun shines all day.`], [`Listen. No rain falls on the ${wet} for many days.`, t, w, `The ${t} is dry now. No rain fell on it.`, `The ${wet}`, `has water ${t === 'soil' ? 'in' : 'on'} it, but no rain falls.`]]
     .map(([story, now, was, say, other, why], i) => ({ t, story, now, was, say, other, why, i })); });
 function oo6Told(rng) { const r = pick(rng, OO6_TOLD);
   return oo6Ask(rng, { story: r.story, prompt: `Which picture shows the ${r.t} now?`, answer: oo6T(r.now), key: `oo6 told ${r.t} ${r.i}`, across: acrossBanks('told', ['yesno'], [`is ${r.now}`]), explain: r.say, wrong: [[oo6T(r.was), r.other, r.why]] }); }
@@ -47180,36 +47180,42 @@ export const OO6_USE_ASK = {
 // Why the tapped material is wrong for a use, by the material.
 const OO6_USE_NOT = {
   rock: { garden: 'is hard, so roots cannot push through it.', pot: 'is hard, so water runs off it.', castle: 'is one hard piece, so it never sticks together.', landing: 'is hard, and a landing needs something soft.', wash: 'is hard and dry. It does not wash dirt away.', drink: 'is hard. Nobody can drink it.' },
-  soil: { wall: 'is soft and crumbly, so a wall never stands up.', step: 'is crumbly, and it turns to mud in the rain.', wash: 'would make our hands dirty.', drink: 'is dirt, and we never drink it.' },
+  soil: { wall: 'is soft and crumbly, not hard and strong.', step: 'is crumbly, and it turns to mud in the rain.', wash: 'would make our hands dirty.', drink: 'is dirt, and we never drink it.' },
   sand: { wall: 'is made of tiny grains, so rain can wash it away.', step: 'is loose, so our feet sink into it.', wash: 'is full of grains. It does not wash dirt away.', drink: 'is full of grains. Nobody can drink it.' },
   water: { wall: 'runs and drips, so a wall never stands up.', step: 'splashes. Nobody can stand on it.', garden: 'runs and drips, so it would run out of the garden.', pot: 'would run out of the pot.', castle: 'runs and drips, so it never sticks together.', landing: 'runs and splashes, and it is wet.' } };
 const OO6_BUT = { rock: 'rock is one hard piece', soil: 'soil is crumbly and dirty', sand: 'sand is loose, dry grains', wetsand: 'wet sand is full of grains', water: 'water runs and drips' };
 const OO6_4 = ['use', 'why', 'like', 'for', 'yesno']; const oo6Four = (me, says, set) => acrossBanks(me, OO6_4.filter((b) => b !== me), says, set);
 // Which one would we build a strong wall with? (pre-K 4) A use named, three tubs. The castle's sand is wet. Keyed by the use.
-function oo6Use(rng) { const set = pick(rng, OO6_SETS); const of = pick(rng, set); const u = pick(rng, OO6_USES.filter((x) => oo6Base(OO6_USE[x]) === of)); const tub = (t) => (t === 'sand' ? (of === 'sand' ? OO6_USE[u] : pick(rng, ['sand', 'wetsand'])) : t); const a = tub(of);
+// Which of a set's three is asked. Soil and sand stand in one set each, the rock and the water in both, and a longer round never asks one
+// question twice, so with each asked alike it would lean to soil (right 43 times in 100 it was shown in a triple dose); these weights even it.
+const OO6_ASKED = { use: { soil: 0.6, sand: 0.75, rock: 1.03, water: 0.95 }, like: { soil: 0.8, sand: 0.8, rock: 1, water: 1 } };
+const oo6Asked = (rng, set, bank) => oo6Weighed(rng, set.map((x) => ({ x, w: OO6_ASKED[bank][x] }))).x;
+function oo6Use(rng) { const set = pick(rng, OO6_SETS); const of = oo6Asked(rng, set, 'use'); const u = pick(rng, OO6_USES.filter((x) => oo6Base(OO6_USE[x]) === of)); const tub = (t) => (t === 'sand' ? (of === 'sand' ? OO6_USE[u] : pick(rng, ['sand', 'wetsand'])) : t); const a = tub(of);
   return oo6Ask(rng, { prompt: OO6_USE_ASK[u].which, answer: oo6T(a), key: `oo6 use ${u}`, across: oo6Four('use', [`use ${u}`]), explain: `${oo6Cap(oo6Name(a))}. ${OO6_USE_ASK[u].good}`,
     wrong: set.filter((x) => x !== of).map((x) => { const t = tub(x); return [oo6T(t), oo6Cap(oo6Name(t)), OO6_USE_NOT[x][u].replace('is loose', t === 'wetsand' ? 'is soft' : 'is loose')]; }) }); }
-// Two uses that a use may stand beside, never one its own material truly serves too: water helps carrots and flowers grow and wets the
-// sand for a castle, so beside a use of water stand a use of rock and the soft landing.
-const oo6Beside = (rng, of) => (of === 'water' ? [pick(rng, ['wall', 'step']), 'landing'] : shuffle(rng, OO6_DRY.filter((x) => x !== of)).slice(0, 2).map((x) => pick(rng, OO6_USES.filter((u) => oo6Base(OO6_USE[u]) === x))));
-const oo6UseRow = (rng) => oo6Weighed(rng, OO6_USES.map((u) => ({ u, w: ['garden', 'pot'].includes(u) ? 0.7 : 1 }))).u;
-const oo6UseTiles = (rng, u) => ({ answer: oo6T(u), explain: `${oo6Cap(oo6Name(u))}. ${OO6_USE_ASK[u].good}`, wrong: oo6Beside(rng, oo6Base(OO6_USE[u])).map((x) => [oo6T(x), oo6Cap(oo6Name(x)), OO6_USE_ASK[x].needs]) });
+// Three uses that may stand together, either of two sets, with one use of each material in it: water helps carrots and flowers grow and wets
+// the sand for a castle, so a use of water stands only with a use of rock and the soft landing. Any of the three may be asked, so the three
+// tiles never tell which it is. The landing and the castle, one use where the others have two, come a little less often, or a longer round,
+// which never asks a use twice, would lean to the others.
+export const OO6_USE_SETS = [[['wall', 'step'], ['landing'], ['wash', 'drink']], [['wall', 'step'], ['castle'], ['garden', 'pot']]];
+const oo6UseRow = (rng) => { const set = pick(rng, OO6_USE_SETS).map((us) => pick(rng, us)); const u = oo6Weighed(rng, set.map((x) => ({ x, w: ['landing', 'castle'].includes(x) ? 0.85 : 1 }))).x; return { u, set }; };
+const oo6UseTiles = (rng, { u, set }) => ({ answer: oo6T(u), explain: `${oo6Cap(oo6Name(u))}. ${OO6_USE_ASK[u].good}`, wrong: set.filter((x) => x !== u).map((x) => [oo6T(x), oo6Cap(oo6Name(x)), OO6_USE_ASK[x].needs]) });
 // What do we use this for? (pre-K 4) A tub, and three uses. Keyed by the use.
-function oo6For(rng) { const u = oo6UseRow(rng); return oo6Ask(rng, { prompt: 'What do we use this for?', show: OO6_USE[u], key: `oo6 for ${u}`, across: oo6Four('for', [`use ${u}`]), ...oo6UseTiles(rng, u) }); }
+function oo6For(rng) { const row = oo6UseRow(rng); const { u } = row; return oo6Ask(rng, { prompt: 'What do we use this for?', show: OO6_USE[u], key: `oo6 for ${u}`, across: oo6Four('for', [`use ${u}`]), ...oo6UseTiles(rng, row) }); }
 // Listen. It is hard and strong. What is it good for? (pre-K 4) What a material is like, heard, and three uses. Keyed by the words and the use.
 export const OO6_LIKE = {
-  rock: [['Which one is hard and strong?', 'It is hard and strong.'], ['Which one stays hard in the rain?', 'It stays hard, even in the rain.']],
+  rock: [['Which one is hard and strong?', 'It is hard and strong.'], ['Which one stays hard in the rain?', 'It stays hard, even in the rain.'], ['Which one is one hard piece?', 'It is one hard piece, wet or dry.']],
   soil: [['Which one is crumbly, so roots can push through it?', 'It is crumbly, so roots can push through it.'], ['Which one holds water for roots?', 'It holds water for roots.']],
   sand: [['Which one sticks together when it is wet?', 'It is wet, and it sticks together.'], ['Which one is made of tiny grains?', 'It is made of tiny grains, dry and soft.']],
-  water: [['Which one washes dirt away?', 'It is wet, and it washes dirt away.'], ['Which one do people and animals drink?', 'It is clean and wet, and our bodies need it.']] };
-function oo6Why(rng) { const u = oo6UseRow(rng); const of = oo6Base(OO6_USE[u]); const i = of === 'rock' || of === 'soil' ? Math.floor(rng() * 2) : { castle: 0, landing: 1, wash: 0, drink: 1 }[u];
-  return oo6Ask(rng, { story: `Listen. ${OO6_LIKE[of][i][1]}`, prompt: 'What is it good for?', key: `oo6 why ${of} ${i} ${u}`, across: oo6Four('why', [`use ${u}`, `like ${of} ${i}`]), ...oo6UseTiles(rng, u) }); }
+  water: [['Which one washes dirt away?', 'It is wet, and it washes dirt away.'], ['Which one do people and animals drink?', 'It is clean and wet, and our bodies need it.'], ['Which one runs and drips?', 'It runs and drips.']] };
+function oo6Why(rng) { const row = oo6UseRow(rng); const { u } = row; const of = oo6Base(OO6_USE[u]); const i = of === 'rock' || of === 'soil' ? Math.floor(rng() * 2) : { castle: 0, landing: 1, wash: 0, drink: 1 }[u];
+  return oo6Ask(rng, { story: `Listen. ${OO6_LIKE[of][i][1]}`, prompt: 'What is it good for?', key: `oo6 why ${of} ${i} ${u}`, across: oo6Four('why', [`use ${u}`, `like ${of} ${i}`]), ...oo6UseTiles(rng, row), ...(['rock', 'soil'].includes(of) ? { explain: `${oo6Cap(oo6Name(u))}. ${oo6Cap(of)} ${OO6_LIKE[of][i][1].slice(3)}` } : {}) }); }
 // Which one is hard and strong? (pre-K 4) What a material is like, and three tubs. Keyed by the one and the words.
-const OO6_LIKE_NOT = { rock: { soil: ['is hard, so roots cannot push through it.', 'is hard, so water runs off it.'], sand: ['is one hard piece, wet or dry.', 'is one hard piece.'], water: ['is hard and dry. It does not wash dirt away.', 'is hard. Nobody can drink it.'] },
-  soil: { rock: ['is soft and crumbly.', 'turns to mud in the rain.'], water: ['would make our hands dirty.', 'is dirt. Nobody drinks it.'] }, sand: { rock: ['is soft and loose.', 'is soft and loose, and rain can wash it away.'], water: ['is full of grains. It does not wash dirt away.', 'is full of grains. Nobody can drink it.'] },
-  water: { rock: ['is wet, and it runs and drips.', 'is wet, and it is never hard in the rain.'], soil: ['is wet, and it runs and drips.', 'is what the roots drink. It runs and drips.'], sand: ['runs and drips, so it never sticks together.', 'is wet, and it has no grains.'] } };
-const OO6_LIKE_SAY = { rock: ['It is hard and strong.', 'It stays hard, even in the rain.'], soil: ['It is crumbly, so roots can push through it.', 'It holds water for roots.'], sand: ['Wet sand sticks together.', 'It is made of tiny grains.'], water: ['It washes dirt away.', 'People and animals drink it.'] };
-function oo6Like(rng) { const set = pick(rng, OO6_SETS); const of = pick(rng, set); const i = Math.floor(rng() * 2);
+const OO6_LIKE_NOT = { rock: { soil: ['is hard, so roots cannot push through it.', 'is hard, so water runs off it.'], sand: ['is one hard piece, wet or dry.', 'is one hard piece.'], water: ['is hard and dry. It does not wash dirt away.', 'is hard. Nobody can drink it.', 'is one hard piece.'] },
+  soil: { rock: ['is soft and crumbly.', 'turns to mud in the rain.', 'is soft and crumbly.'], water: ['would make our hands dirty.', 'is dirt. Nobody drinks it.', 'is crumbly. It holds water for roots.'] }, sand: { rock: ['is soft and loose.', 'is soft and loose, and rain can wash it away.', 'is made of tiny grains.'], water: ['is full of grains. It does not wash dirt away.', 'is full of grains. Nobody can drink it.', 'is made of tiny grains.'] },
+  water: { rock: ['is wet, and it runs and drips.', 'is wet, and it is never hard in the rain.', 'is wet, and it runs and drips.'], soil: ['is wet, and it runs and drips.', 'is what the roots drink. It runs and drips.'], sand: ['runs and drips, so it never sticks together.', 'is wet, and it has no grains.'] } };
+const OO6_LIKE_SAY = { rock: ['It is hard and strong.', 'It stays hard, even in the rain.', 'It is one hard piece, wet or dry.'], soil: ['It is crumbly, so roots can push through it.', 'It holds water for roots.'], sand: ['Wet sand sticks together.', 'It is made of tiny grains.'], water: ['It washes dirt away.', 'People and animals drink it.', 'It runs and drips.'] };
+function oo6Like(rng) { const set = pick(rng, OO6_SETS); const of = oo6Asked(rng, set, 'like'); const i = Math.floor(rng() * OO6_LIKE[of].length);
   return oo6Ask(rng, { prompt: OO6_LIKE[of][i][0], answer: oo6T(of), key: `oo6 like ${of} ${i}`, across: oo6Four('like', [`like ${of} ${i}`]), explain: `${oo6Cap(oo6Name(of))}. ${OO6_LIKE_SAY[of][i]}`, wrong: set.filter((x) => x !== of).map((x) => [oo6T(x), oo6Cap(oo6Name(x)), OO6_LIKE_NOT[x][of][i]]) }); }
 // Yes or no (pre-K 4), three kinds: would we build a strong wall with this; is this hard and strong; is this clean water to drink. Two
 // pictures and two questions each time, either asked and either drawn, so each is Yes half the time.

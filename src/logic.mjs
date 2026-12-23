@@ -18389,7 +18389,7 @@ function GRADE10_SCIENCE_MODULES() { return [
       keyIdea: 'Synthesis joins, decomposition splits, replacements swap, combustion burns with oxygen.\nCount what goes in and comes out and watch who ends up with whom.',
       example: { kind: 'reaction', left: ['A', 'B'], right: ['AB'], caption: 'Synthesis: two things join into one. Decomposition runs the arrow the other way.' , formula: 'A + B → AB', another: 'Synthesis is building: two pieces snap into one, A + B → AB. Decomposition is the same picture run backward: one piece splits into two.'},
     },
-    sources: ['Aligned with Texas TEKS Chem.9A in part (interpret, write, and balance chemical equations, including synthesis, decomposition, single replacement, double replacement, and combustion reactions using the law of conservation of mass; this lesson teaches interpreting chemical equations as synthesis, decomposition, single replacement, double replacement and combustion, and leaves out writing and balancing them) and NGSS HS-PS1-2 (construct and revise an explanation for the outcome of a simple chemical reaction).'],
+    sources: ['Aligned with Texas TEKS Chem.9A in part (interpret, write, and balance chemical equations, including synthesis, decomposition, single replacement, double replacement, and combustion reactions using the law of conservation of mass; this lesson teaches interpreting chemical equations as synthesis, decomposition, single replacement, double replacement and combustion, and leaves out writing and balancing them).'],
     generators: ['s10-reaction-type', 's10-type-example', 's10-reaction-type', 's10-type-example', 's10-reaction-type'],
   },
   {
@@ -18539,7 +18539,7 @@ function GRADE11_SCIENCE_MODULES() { return [
       keyIdea: 'Work is force times distance, and it is how energy gets into a thing.\nPower is work divided by time, in watts.',
       example: { kind: 'work', caption: 'Push with a force through a distance and you have done work; do it faster and that is power.' , formula: 'W = F × d', another: 'Carry a box up the stairs: that is work, force through a distance. Run up the stairs with the same box: the same work, done faster, is more power.'},
     },
-    sources: ['Aligned with Texas TEKS Phys.7A (calculate and explain work and power in one dimension and identify when work is and is not being done by or on a system) and NGSS HS-PS3-1.'],
+    sources: ['Aligned with Texas TEKS Phys.7A (calculate and explain work and power in one dimension and identify when work is and is not being done by or on a system).'],
     generators: ['s11-work', 's11-power', 's11-work', 's11-power', 's11-no-work'],
   },
   {
@@ -18557,7 +18557,7 @@ function GRADE11_SCIENCE_MODULES() { return [
       keyIdea: 'Reflection bounces light with the angle out equal to the angle in.\nRefraction bends light where it changes speed, which is how lenses work.',
       example: { kind: 'lightray', angle: 40, caption: 'Reflection: the ray leaves the mirror at the same angle it arrived, measured from the straight-in line.' , formula: 'bounce or bend', another: { text: 'A pool at noon is a window: light passes in and bends, so the straw looks broken. The same pool at sunset is a mirror: light bounces off, and you see the sky. Bend or bounce, depending on the angle.', visual: { kind: 'lightray', angle: 40 } }},
     },
-    sources: ['Aligned with Texas TEKS Phys.8D in part (investigate behaviors of waves, including reflection, refraction, diffraction, interference, standing wave, the Doppler effect and polarization and superposition; this lesson teaches reflection and refraction, and leaves out diffraction, interference, standing waves, the Doppler effect, polarization and superposition) and NGSS HS-PS4-1 and HS-PS4-5 in part (communicate technical information about how some technological devices use the principles of wave behavior and wave interactions with matter; this lesson teaches how a lens bends light to a point in glasses and cameras, and leaves out other devices and writing or speaking about them).'],
+    sources: ['Aligned with Texas TEKS Phys.8D in part (investigate behaviors of waves, including reflection, refraction, diffraction, interference, standing wave, the Doppler effect and polarization and superposition; this lesson teaches reflection and refraction, and leaves out diffraction, interference, standing waves, the Doppler effect, polarization and superposition) and NGSS HS-PS4-5 in part (communicate technical information about how some technological devices use the principles of wave behavior and wave interactions with matter; this lesson teaches how a lens bends light to a point in glasses and cameras, and leaves out other devices and writing or speaking about them).'],
     generators: ['s11-reflect-or-refract', 's11-angle-out', 's11-reflect-or-refract', 's11-angle-out', 's11-why-straw-bends'],
   },
   {
@@ -21553,7 +21553,7 @@ function SPEECH6_MODULES() { return [
           { text: 'Ask a teacher a question in the words of the subject, what does the denominator do here, and you get a better answer than from what is this bottom thing. The room has a language.', visual: { kind: 'flow', steps: ['friends: casual', 'class: full sentences', 'a stranger who is an adult: formal'] } },
           'The ends of words are where clarity lives. Walking, not walkin. Asked, not ask. Say the last sound and the whole word arrives.'] },
     },
-    sources: ['Aligned with TEKS English Language Arts and Reading 110.22(b)(1)(C) in part (give an organized presentation with a specific stance and position, employing eye contact, speaking rate, volume, enunciation, natural gestures, and conventions of language to communicate ideas effectively; this lesson teaches finding the one sentence, fitting the words to the room, and enunciation, rate and volume, and leaves out giving a presentation), and the Common Core State Standards for English Language Arts, SL.6.6 (adapt speech to a variety of contexts and tasks, demonstrating command of formal English when indicated or appropriate).'],
+    sources: ['Aligned with TEKS English Language Arts and Reading 110.22(b)(1)(C) in part (give an organized presentation with a specific stance and position, employing eye contact, speaking rate, volume, enunciation, natural gestures, and conventions of language to communicate ideas effectively; this lesson teaches finding the one sentence, fitting the words to the room, and enunciation, rate and volume, and leaves out eye contact, natural gestures and giving a presentation), and the Common Core State Standards for English Language Arts, SL.6.6 (adapt speech to a variety of contexts and tasks, demonstrating command of formal English when indicated or appropriate).'],
     generators: ['s6-clear', 's6-clear', 's6-clear', 's6-clear', 's6-clear'],
   },
   {
@@ -45420,7 +45420,7 @@ const TX_STATE = [
   { year: '1876', event: 'Texas adopts its current constitution', why: 'Written after Reconstruction by people who wanted a weak government, it keeps the legislature part-time and the governor on a short leash. It is still in force, with hundreds of amendments.' },
 ];
 const TX_GROWTH = [
-  { year: '1867', event: 'The first cattle drives up the Chisholm Trail', why: 'Longhorns worth a few dollars in Texas sold for many times that once they rode the railroad north from Abilene, Kansas. For about twenty years, cowboys on horseback drove the herds there.' },
+  { year: '1867', event: 'The first cattle drives up the Chisholm Trail', why: 'Longhorns worth a few dollars in Texas sold for many times that once a train carried them east from Abilene, Kansas. For about twenty years, cowboys on horseback drove herds north to the Kansas railroads.' },
   { year: '1874', event: 'Barbed wire is patented', why: 'Joseph Glidden\'s cheap wire fenced the open range within a decade. The trail drives ended, and the ranch with a fence took their place.' },
   { year: '1900', event: 'The Galveston hurricane', why: 'On September 8 a storm drowned the island city and killed about 8,000 people, still the deadliest natural disaster in American history. Houston became the great port.' },
   { year: '1901', event: 'Oil at Spindletop', why: 'A well near Beaumont blew a gusher more than a hundred feet into the air for nine days. Texas oil had begun, and with it a new Texas economy.' },
@@ -45487,7 +45487,7 @@ Object.assign(GENERATORS, {
   'tx7-houston-stand': (rng) => ({ type: 'choice', story: 'In 1861 Texas voted to join the Confederacy.', prompt: 'Which governor refused to swear loyalty to the Confederacy?', choices: shuffle(rng, ['Sam Houston', 'Stephen F. Austin', 'Mirabeau Lamar']), answer: 'Sam Houston', explain: 'Sam Houston refused the oath and was removed from office. He had fought for Texas to join the Union and would not see it leave.', visual: null, explainVisual: null }),
   'tx7-growth-year': (rng) => datedQuestion(rng, TX_GROWTH),
   'tx7-growth-fact': (rng) => datedFact(rng, TX_GROWTH),
-  'tx7-why-drive': (rng) => ({ type: 'choice', story: 'After the Civil War, Texans walked their cattle hundreds of miles north to Kansas.', prompt: 'Why did they walk them so far?', choices: shuffle(rng, ['The railroads and buyers were there, and prices were far higher', 'The grass was better in Kansas', 'Texas law required it']), answer: 'The railroads and buyers were there, and prices were far higher', explain: 'A steer worth a few dollars in Texas sold for ten times that at the railhead. The trail was the road to the market.', visual: null, explainVisual: null }),
+  'tx7-why-drive': (rng) => ({ type: 'choice', story: 'After the Civil War, Texans walked their cattle hundreds of miles north to Kansas.', prompt: 'Why did they walk them so far?', choices: shuffle(rng, ['The railroads and buyers were there, and prices were far higher', 'The grass was better in Kansas', 'Texas law required it']), answer: 'The railroads and buyers were there, and prices were far higher', explain: 'A steer worth a few dollars in Texas sold for many times that up north. The trail was the road to the market.', visual: null, explainVisual: null }),
   'tx7-herd-math': (rng) => { const head = pick(rng, [500, 1000, 2000, 2500, 3000]); const price = pick(rng, [10, 20, 25, 30]);
     return { type: 'number', story: `A herd of ${head} head sells at ${price} dollars a head.`, prompt: 'How much does the herd sell for, in dollars?', answer: String(head * price), explain: `Head times price.\n[[${head} × ${price} = ${head * price} dollars]]`, visual: null, explainVisual: null }; },
   'tx7-modern-year': (rng) => datedQuestion(rng, TX_MODERN),

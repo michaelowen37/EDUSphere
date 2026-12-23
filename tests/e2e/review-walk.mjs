@@ -180,6 +180,22 @@ const cardFaults = (m) => (!m ? ['no card'] : [m.touch && "the exit's tap box me
   ok(`the Quick Review card's exit keeps clear of its title, both titles, in both themes, motion still and moving, at every width from 320 to 440 (pass NX, EARMARKS A176; ${reads} screens read, the × at least ${least.toFixed(1)} pixels from the title; the exit moved in, its old size and the title's two old wraps planted, each caught)`,
     !!s99 && s99.due.length === 2 && firstDone && reads === 488 && titles.size === 2 && titles.has('First, A Quick Review') && titles.has('One More Quick Review') && faults.length === 0 && caught, { s99, firstDone, reads, titles: [...titles], faults: faults.slice(0, 8), plants });
   ok("at 320 by 568 the Quick Review card's Start shows whole under either title, in both themes, motion still and moving (pass NX)", starts.length === 8 && starts.every((x) => !!x.start && x.start[0] >= 0 && x.start[1] <= x.H), starts); }
+// A student with two papers waiting (pass ON's final read: a rename left this pop-up calling a helper of another screen, so it crashed
+// for two papers or more and never for the one this walk had), in a page of its own.
+{ const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: 'reduce' }); const p2 = await ctx.newPage(); const errs = []; p2.on('pageerror', (e) => errs.push(String(e).slice(0, 200)));
+  await p2.goto(new URL('./page.html', import.meta.url).href); const at = (n) => p2.waitForFunction((x) => window.__eduTest && window.__eduTest.screen === x, n, { timeout: 15000 });
+  const tap = async (name) => { const b = p2.getByRole('button', { name, exact: true }); if (await b.count()) { await b.first().click(); await p2.waitForTimeout(300); } };
+  await p2.getByRole('button', { name: 'Create account', exact: true }).first().click(); await at('educator-setup');
+  await p2.fill('input[placeholder="PIN"]', '2468'); await p2.fill('input[placeholder="PIN again"]', '2468'); await p2.fill('input[placeholder="This device\'s name"]', 'Walk'); await p2.selectOption('select[aria-label="Your state"]', 'TX');
+  await p2.getByRole('button', { name: 'Create account', exact: true }).click(); await at('educator-pick'); await p2.waitForTimeout(500); await tap('Skip tour'); await tap('Later');
+  await p2.getByRole('button', { name: 'Add someone new' }).first().click(); await p2.waitForTimeout(300); await p2.fill('input[placeholder="School-issued ID"]', 'S-77'); await p2.getByRole('button', { name: /^Early years/ }).first().click(); await p2.waitForTimeout(200);
+  await p2.getByRole('button', { name: 'Add', exact: true }).click(); await p2.waitForTimeout(500); await tap('Later');
+  for (let i = 0; i < 2; i += 1) { await p2.evaluate(() => window.__eduTest.seedHistory('S-77', { paper: true })); await p2.waitForTimeout(1200); }
+  await p2.locator('[data-action-card]').filter({ hasText: 'S-77' }).first().getByRole('button', { name: /Action Item/ }).first().click(); await p2.waitForTimeout(600);
+  const says = async () => (await p2.evaluate(() => document.body.innerText)).replace(/\s+/g, ' '); let said = await says();
+  const next = p2.getByRole('button', { name: 'Move Forward' }); for (let i = 0; i < 3 && !/papers for review/.test(said) && await next.count(); i += 1) { await next.first().click(); await p2.waitForTimeout(600); said = await says(); }
+  ok('a student with two papers waiting: the Action Item says two papers, with Review, and nothing crashes', /S-77 has submitted two papers for review\./.test(said) && (await p2.getByRole('button', { name: 'Review' }).count()) === 1 && errs.length === 0, { said: said.slice(0, 200), errs });
+  await ctx.close(); }
 ok('no page errors along the way', errors.length === 0, errors);
 await browser.close();
 console.log(`\n${passed} passed, ${failed} failed`);

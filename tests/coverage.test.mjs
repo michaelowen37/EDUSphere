@@ -534,6 +534,18 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   const near = [uncited(g3, { code: 'NGSS 5-PS1-3', moduleIds: ['states-of-matter'] }), uncited(t6, { code: 'CSTA 2-DA-09', moduleIds: ['learning-from-examples', 'fair-examples'] })];
   const fine = [uncited(g3, { code: 'NGSS 2-PS1-1', moduleIds: ['states-of-matter'] }), uncited(t6, { code: 'CSTA 2-DA-09', moduleIds: ['learning-from-examples'] })];
   ok('the NGSS and CSTA row check catches states-of-matter\'s row as it stood (5-PS1-3) and fair-examples back in CSTA 2-DA-09, and passes the rows as they stand', near.every((d) => d.length === 1) && fine.every((d) => d.length === 0), JSON.stringify([near, fine]));
+  // The other way round (pass ON's final read): every NGSS or CSTA code a lesson's line names has a row that names the lesson, else the
+  // map and the transcript of a state other than Texas print no standard for a lesson whose foot says it is aligned with one. Seven
+  // lines failed it when it was written; four lessons went onto the rows they teach and three codes came off their lines. The one line
+  // left names a code no plan lists yet (MS-PS1-5), and the list may only shrink. Planted: protein-synthesis off its row as it stood.
+  const NO_ROW_YET = ['chemical-reactions MS-PS1-5'];
+  const CODE = /(?<![\w-])(?:(?:K|\d|MS|HS)-(?:PS|LS|ESS|ETS)\d-\d+|(?:1A|1B|2|3A|3B)-(?:CS|NI|DA|AP|IC)-\d+)(?![\w-])/g;
+  const rowless = (rs) => { const on = new Set(rs.flatMap((r) => r.moduleIds.map((id) => `${id} ${r.code.split(' ')[1]}`)));
+    return [...lineOf].flatMap(([id, line]) => [...new Set(line.match(CODE) || [])].map((c) => `${id} ${c}`)).filter((x) => !on.has(x)); };
+  const lost = rowless(rows); const named = [...lineOf.values()].reduce((n, line) => n + new Set(line.match(CODE) || []).size, 0);
+  const plant = rowless(rows.map((r) => (r.code === 'NGSS HS-LS1-1' ? { ...r, moduleIds: r.moduleIds.filter((id) => id !== 'protein-synthesis') } : r)));
+  ok(`every NGSS or CSTA code a lesson's line names has a row that names the lesson, but the one on the list (pass ON's final read; ${named} codes named; protein-synthesis off its row as it stood, planted, caught)`,
+    lost.join() === NO_ROW_YET.join() && named >= 100 && plant.includes('protein-synthesis HS-LS1-1'), JSON.stringify({ lost, named }));
 }
 // The standards map's rows, keyed and named by logic's planRowName (pass MS: round three's screen read found grade 3's two Art plans,
 // and grade 6's and grade 9's health beside their electives, sharing one key and one name, so a tap opened both; round four's code

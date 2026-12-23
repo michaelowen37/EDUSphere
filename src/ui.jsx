@@ -7561,7 +7561,7 @@ function ActionItemPopup({ stuck = [], onPush, onClose, busy = false, step = nul
 function ActionWritingPopup({ name, count = 1, onReview, onClose, busy = false, step = null }) {
   // Its sentence keeps its last two words together (pass NX, round one's screen read: "S-1 has submitted a paper for / review." at 320 to
   // 340 pixels wide, and a longer label moves the break to other widths).
-  const said = count === 1 ? `${name} has submitted a paper for review.` : `${name} has submitted ${countLine(count)} papers for review.`;
+  const said = count === 1 ? `${name} has submitted a paper for review.` : `${name} has submitted ${countWords(count)} papers for review.`;
   return (
     <Overlay onClick={onClose}>
       <ActionCard onClose={onClose} step={step}>
@@ -16952,7 +16952,7 @@ function EduSphereScreens() {
     // A question may name its frame (dotFrame, since pass MX: the counting lessons draw six as one row), the same for every question
     // of its kind, so it never depends on the wrong answers.
     const dotFrame = q.type === 'choice' && Array.isArray(q.choices) && q.choices.length > 0 && q.choices.every((x) => /^dots:\d+$/.test(x)) ? (q.dotFrame || Math.min(5, Math.max(...q.choices.map((x) => Number(x.split(':')[1]))))) : 0;
-    const shownVisual = q.visual && dotFrame && q.visual.kind === 'pattern' && q.visual.size ? { ...q.visual, frame: dotFrame, snap: true } : q.visual;
+    const framedVisual = q.visual && dotFrame && q.visual.kind === 'pattern' && q.visual.size ? { ...q.visual, frame: dotFrame, snap: true } : q.visual;
     // How a choice is drawn, in its button and, smaller, in the More Info sheet (pass MH): one function, so the two never differ.
     // paper: drawn on a light paper box (More Info's), so a shape or a solid takes the paper's green, B, in both themes (round two's
     // code check, pass MO: the dark theme's mint read 1.6 to 1 there). Without it a choice sits on its answer tile, and its color
@@ -16997,6 +16997,8 @@ function EduSphereScreens() {
     const scenesRow = scenesUnder && (shortPhone() || (typeof window !== 'undefined' && window.innerWidth >= 700));
     const threeScenes = threeMoves ? !scenesRow : !!q && q.type === 'choice' && !q.visual && Array.isArray(q.choices) && q.choices.length === 3 && q.choices.every((c) => /^weather:/.test(String(c)));
     const onPhone = typeof window !== 'undefined' && window.innerWidth < 700;
+    // The question's picture as shown: smaller on a phone where three scenes stand under it, so the button after an answer keeps above the fold.
+    const shownVisual = scenesUnder && onPhone ? { ...framedVisual, size: shortPhone() ? 144 : 150 } : framedVisual;
     // Since pass OM (engineer E6) a sky tile (sky:) draws by OM6Sky: the sun, the moon, a cloud or the stars at 84, a day or night sky at
     // 120 (200 in a More Info box).
     // Since pass ON (engineer E1) a pushes and pulls tile (move:) draws by ON1Move, every scene one shape, at 130 (200 in a More Info box),
@@ -17028,7 +17030,7 @@ function EduSphereScreens() {
     const cardUp = !!grownCard && !checked && cardReady !== cardKey;
     // A quick look's picture (pass OE, engineer E2; OE2_GlanceCover) is keyed to this question, so each question's group starts covered, and
     // stays open once the question is answered right, here and in More Info; every other picture is drawn as it was.
-    const seenVisual = q.visual && q.visual.kind === 'glance' ? { ...q.visual, token: cardKey, open: checked && wasCorrect } : scenesUnder && onPhone ? { ...shownVisual, size: shortPhone() ? 144 : 150 } : shownVisual;
+    const seenVisual = q.visual && q.visual.kind === 'glance' ? { ...q.visual, token: cardKey, open: checked && wasCorrect } : shownVisual;
     // Since pass NH (Q97, Mikey's answer "Q97 - A"): a kind whose card hides (grownCard.hides) draws neither its picture nor its print
     // while the card is up, so the letter it asks about is never on the screen with the card's words; Ready shows them with the answers.
     const cardHides = !!grownCard && grownCard.hides && cardUp;

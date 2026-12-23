@@ -3310,7 +3310,7 @@ const on1tYesNo4 = (q) => { if (JSON.stringify([...q.choices].sort()) !== '["No"
   if (on1tOwn(ON1T_START, q.story)) { const [act, t] = ON1T_START[q.story]; const p = on1tPic(q); const a = p && on1tAbout(p); if (!a || a.act !== act || a.t !== t || act === 'pull' || act === 'kick') return null;
     if (P === 'Will it start to move?') return yes(act !== 'none'); if (P === 'Will it stay still?') return yes(act === 'none'); return null; }
   const met = on1tMet(q); if (met && met.after !== met.way) { if (P === 'Does it stop?') return yes(met.after === 'still'); if (P === 'Does it change direction?') return yes(met.after === on1tOther(met.way)); return null; }
-  const h = on1tHitOf(q); if (h && h.by === 'ball') { if (h.hit === 'blue' && P === 'Does the blue ball start to roll?') return 'Yes'; if (h.hit === 'blue' && P === 'Does the blue ball stay still?') return 'No';
+  const h = on1tHitOf(q); if (h && (h.by === 'ball' || h.hit === 'blue')) { if (h.hit === 'blue' && P === 'Does the blue ball start to roll?') return 'Yes'; if (h.hit === 'blue' && P === 'Does the blue ball stay still?') return 'No';
     if (h.hit === 'wall' && P === 'Does it bounce back?') return yes(h.after === on1tOther(h.way)); if (h.hit === 'wall' && P === 'Does it keep rolling the same way?') return yes(h.after === h.way); return null; }
   // Nothing bumps the still blue ball, drawn alone and still; the ball rolls with nothing drawn in its way.
   const p = on1tPic(q); const d = p && on1tDrawn(`move:${p}`);
@@ -3386,6 +3386,8 @@ const on2tWant = ({ story = null, prompt = '', vis = null }) => { const P = Stri
   if (P === 'Which season is it most likely?') { const h = on2tHeard(story); return on2tOwn(ON2T_CLUE, h) ? { k: 'season', v: ON2T_CLUE[h] } : null; }
   const yn = (b) => ({ yn: b ? 'Yes' : 'No' });
   if ((m = /^Is it (raining|snowing|windy) in this picture\?$/.exec(P))) { const k = vis ? on2tLook(vis) : null; return k && visW && !story ? yn({ raining: k.rain, snowing: k.snow, windy: k.wind }[m[1]]) : null; }
+  // Cloudy is asked over a day with no rain and no snow, since a rainy or a snowy day is a cloudy day as well and a No there would be wrong.
+  if (P === 'Is it cloudy in this picture?') { const k = vis ? on2tLook(vis) : null; return k && visW && !story && !k.rain && !k.snow ? yn(k.cloud) : null; }
   // The sun is asked about only over a day with the sun drawn or clouds over the sky: a clear blue sky with the sun out of the picture (the
   // windy day) has no one answer, since a child may rightly call it sunny (pass ON's round one, B3's M1), so it is not read.
   if (P === 'Is the sun shining in this picture?') { const k = vis ? on2tLook(vis) : null; return k && visW && !story && (k.sun || k.cloud) ? yn(k.sun) : null; }
@@ -30148,7 +30150,7 @@ const on1tSentence = (s0, ctx) => { const s = String(s0).trim(); const out = [];
     [/^would need nothing to push or pull it, and Hiro (pushes|pulls|kicks) it\.?$/, (x) => tileWay() === 'still' && ctx.act === { pushes: 'push', pulls: 'pull', kicks: 'kick' }[x[1]]],
     [/^is the picture when nothing pushes or pulls it\.?$/, () => tileWay() === 'still' && !!ctx.act && ctx.act !== 'none'],
     [/^needs a push or a pull to start\.?$/, () => ['left', 'right'].includes(tileWay()) && ctx.act === 'none'],
-    [/^would need a kick, but /, () => tileWay() === on1tOther(ctx.dir)], [/^would need nothing in its way, but /, () => tileWay() === ctx.dir], [/^needs hands or feet to stop it, but /, () => tileWay() === 'still'],
+    [/^would need a kick, but /, () => tileWay() === on1tOther(ctx.dir)], [/^would need nothing in its way, but /, () => tileWay() === ctx.dir], [/^would need something to stop it, but /, () => tileWay() === 'still'],
     [/^would need a bump the other way\.?$/, () => tileWay() === on1tOther(ctx.dir) && !!ctx.hit && ctx.hit !== 'wall' && ctx.hit !== 'none'],
     [new RegExp(`^would need nothing to bump it, but the ${W} bumps it\\.?$`), (x) => tileWay() === 'still' && ctx.by === on1tByName(x[1])],
     [/^would need no wall in its way\.?$/, () => tileWay() === ctx.dir && ctx.hit === 'wall'], [/^would need the ball to stop at the wall, but a ball bounces back\.?$/, () => tileWay() === 'still' && ctx.hit === 'wall'],
@@ -30183,7 +30185,7 @@ const on1tSentence = (s0, ctx) => { const s = String(s0).trim(); const out = [];
     // A rolling ball met: hands stop it, a kick sends it back, nobody lets it roll on.
     [/\bhis hands (?:stop (?:it|the rolling ball)|push against it until it stops)/i, () => ctx.who === 'hands'], [/\bso it does not go a new way\b/i, () => ctx.who === 'hands'],
     [/\bhis kick sends (?:it|the ball) back the other way/i, () => ctx.who === 'foot'], [/,? away from his foot\b/i, () => ctx.who === 'foot' && (!ctx.focus || on1tDrawn(`move:${ctx.focus}`).way === on1tOther(ctx.side))],
-    [/\bhe catches it\b/i, () => ctx.who === 'hands'], [/\bhe kicks it\b/i, () => ctx.who === 'foot'], [/\bhe steps out of its way\b/i, () => ctx.who === 'none'], [/\bnothing bumps it\b/i, () => ctx.hit === 'none'], [/\bnothing is in its way\b(?!, so)/i, () => ctx.who === 'none' && !ctx.hit], [/\bit keeps on rolling the same way\b/i, () => ctx.who === 'none' && !ctx.hit],
+    [/\bhe catches it\b/i, () => ctx.who === 'hands'], [/\bhe kicks it\b/i, () => ctx.who === 'foot'], [/\bhe steps out of its way\b/i, () => ctx.who === 'none'], [/\bnothing bumps it\b/i, () => ctx.hit === 'none'], [/\bnothing is in its way\b(?!, so)/i, () => ctx.who === 'none' && !ctx.hit], [/\bit keeps on rolling the same way(?: until something stops it)?\b/i, () => ctx.who === 'none' && !ctx.hit],
     [/\bthe wall is in its way\b(?!, so)/i, () => ctx.hit === 'wall'], [/\bthe push is (hard|gentle)\b/i, (x) => ctx.force === x[1]], [/\bit is not going to the left or to the right\b/i, () => (ctx.tile ? tileWay() === 'still' : ctx.act === 'none')], [/\bnothing stops it or turns it(?:, so it rolls on)?/i, () => ctx.who === 'none'], [/\bthe ball rolls on\b/i, () => ctx.who === 'none'], [/\bthe ball changes direction\b/i, () => ctx.who === 'foot'],
     [/\bthe ball stops\b(?! close)/i, () => ctx.who === 'hands'], [/\bthe ball keeps rolling the same way\b/i, () => (ctx.who ? ctx.who === 'none' : ctx.hit ? ctx.hit !== 'wall' : false)],
     // A bump: the thing hit starts to roll the same way; a wall sends the ball back.
@@ -30439,7 +30441,8 @@ const on1tMoverPick = (q) => { if (q.choices.includes('Yes')) return /\bstay sti
       const wy = Q['p3-push-way'].find((q) => /pulls/.test(q.story));
       return [{ ...wh, explain: wh.explain.replace(/^The push\./, 'The pull.') }, { ...td, whyNot: Object.fromEntries(Object.entries(td.whyNot).map(([c, w]) => [c, { ...w, name: w.name === 'The pull' ? 'The push' : w.name }])) },
         { ...yn, explain: yn.explain.replace(/^No\./, 'Yes.') }, { ...wy, whyNot: { [oth(wy)]: { ...wy.whyNot[oth(wy)], why: 'is the way a pull goes, and a push moves a thing away.' } } }]; },
-    minClaims: 1200, echoBound: 0.03,
+    // minClaims about a tenth under the reading in pass ON's round two (2,797 claims; it was 1,200, less than half of what the test read).
+    minClaims: 2500, echoBound: 0.03,
     children: { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Yes') ? 'Yes' : null), away: on1tAwayPick, mover: on1tMoverPick },
     // Each bound about three points over its reading on engineer E1's copy (pass ON): the first child 14.9, the yes child 14.1, the away
     // child 14.5 and the mover child 14.5, near chance for five questions of two and three choices with four to pass.
@@ -30495,7 +30498,7 @@ const on1tMoverPick = (q) => { if (q.choices.includes('Yes')) return /\bstay sti
 // one it names; the order of the seasons (After summer comes fall. Next comes winter.); or a reason, judged clause by clause. A sentence
 // none of these reads is flagged as unread, so a new sentence must be read before it passes.
 const ON2T_TRUE = new Set(['On a sunny day, the sun shines in a blue sky, and it warms us.', 'A sun hat keeps the sun off our face.', 'On a cloudy day, gray clouds cover the sky, and we cannot see the sun.', 'On a cloudy day, gray clouds cover the sky.',
-  'On a rainy day, rain falls from dark clouds.', 'An umbrella keeps us dry on a rainy day.', 'On a windy day, we cannot see the wind, but we see it blow the leaves.', 'A kite flies high on a windy day.', 'On a snowy day, it is cold, and snow falls on the ground.',
+  'On a rainy day, rain falls from dark clouds.', 'An umbrella keeps us dry on a rainy day.', 'On a windy day, we cannot see the wind, but we see it blow the leaves.', 'A kite flies high on a windy day.', 'On a snowy day, it is cold, and snow falls from gray clouds.',
   'A warm coat keeps us warm on a cold, snowy day.', 'Snow falls only when it is very cold, so in some places, it hardly ever snows.', 'The weather can change in one day.', 'The weather can change in one day too.', 'A sun hat keeps the sun off our face on a sunny day.',
   'The weather can be sunny or rainy, windy or snowy, and it can change in one day.', 'The weather can be sunny, cloudy, rainy, windy or snowy, and it can change in one day.', 'It can be sunny, cloudy, rainy, windy or snowy, and it can change in one day.',
   'On a rainy day, rain falls from dark clouds, and an umbrella keeps us dry.', 'On a windy day, we cannot see the wind, but we see it blow the leaves, and a kite flies high.', 'On a snowy day, it is cold, and a warm coat keeps us warm.',
@@ -30553,8 +30556,8 @@ const ON2T_IS = { 'it is sunny': 'sunny', 'it is cloudy': 'cloudy', 'it is raini
 // the drawing, and each belonging to what was asked, so "it is raining" can never be the reason a picture is not windy.
 const ON2T_YN_SIGN = [[/^rain is falling(?: from dark clouds)?$/, 'raining', (k) => k.rain && k.dark], [/^(?:there is no rain falling|no rain is falling)$/, 'raining', (k) => !k.rain], [/^there is no rain falling, but the wind is blowing the leaves, and the kite is flying up high$/, 'raining', (k) => !k.rain && k.wind && k.blown && k.kite], [/^snow is falling(?: on the ground)?$/, 'snowing', (k) => k.snow],
   [/^(?:there is no snow falling|no snow is falling)$/, 'snowing', (k) => !k.snow], [/^the wind is blowing the leaves$/, 'windy', (k) => k.wind && k.blown], [/^nothing is blowing in the wind(?:, so it is not windy)?$/, 'windy', (k) => !k.wind && !k.blown && !k.kite],
-  [/^(?:the sun|it) shines in a blue sky$/, 'sun shining', (k) => k.sun && k.sky === 'blue'], [/^gray clouds cover the sky(?:, so we do not see the sun)?$/, 'sun shining', (k) => k.cloud && !k.dark && !k.sun], [/^dark clouds cover the sky$/, 'sun shining', (k) => k.dark && !k.sun]];
-const on2tYnSign = (s, tok, asked) => { const c = String(s).trim().replace(/[.!]$/, '').toLowerCase(); const r = ON2T_YN_SIGN.find(([re]) => re.test(c)); const k = tok ? on2tLook(tok) : null; return r && k && /\bin this picture\?$/.test(asked || '') ? asked.includes(r[1]) && !!r[2](k) : null; };
+  [/^(?:the sun|it) shines in a blue sky$/, 'sun shining', (k) => k.sun && k.sky === 'blue'], [/^gray clouds cover the sky(?:, so we do not see the sun)?$/, ['sun shining', 'cloudy'], (k) => k.cloud && !k.dark && !k.sun], [/^the sky has no clouds$/, 'cloudy', (k) => !k.cloud], [/^dark clouds cover the sky$/, 'sun shining', (k) => k.dark && !k.sun]];
+const on2tYnSign = (s, tok, asked) => { const c = String(s).trim().replace(/[.!]$/, '').toLowerCase(); const r = ON2T_YN_SIGN.find(([re]) => re.test(c)); const k = tok ? on2tLook(tok) : null; return r && k && /\bin this picture\?$/.test(asked || '') ? [].concat(r[1]).some((w) => asked.includes(w)) && !!r[2](k) : null; };
 // What a picture shows, said of the line's own pictures (a kind and value it must be, where the words name one).
 const ON2T_PIC = [[/^The sun is shining!$/, null], [/^It is (spring|summer|fall|winter), and its leaves are orange and red\.$/, (m) => ({ k: 'season', v: m[1] })], [/^They fall all around!$/, null], [/^The tree is bare, with no leaves\.$/, null],
   [/^The wind blows the leaves, and (?:the kite flies high|it lifts the kite up high)\.$/, null], [/^The wind is blowing the leaves, and the kite is flying up high\.$/, null], [/^The rain falls from dark clouds, and it makes a puddle on the grass\.$/, null], [/^The sun shines, and a cloud floats by\.$/, () => ({ k: 'sky', v: 'day' })],
@@ -30564,7 +30567,7 @@ const ON2T_PIC = [[/^The sun is shining!$/, null], [/^It is (spring|summer|fall|
 // One clause a reason or an explanation says, judged by the question's or the line's state (vis: the picture asked about).
 const on2tClause = (c0, ctx) => { const c = String(c0).trim().replace(/[.!]$/, ''); const vis = ctx.vis; let m;
   const visW = vis ? on2tWeather(vis) : null; const visS = vis ? on2tSeason(vis) : null; const visK = vis && /^sky:/.test(vis) ? om6tSkyOf(vis) : null; const k = vis ? on2tLook(vis) : null;
-  if ((m = /^it is (not )?(raining|snowing|windy) in the picture$/.exec(c))) return k && visW ? !!{ raining: k.rain, snowing: k.snow, windy: k.wind }[m[2]] === !m[1] : false;
+  if ((m = /^it is (not )?(raining|snowing|windy|cloudy) in the picture$/.exec(c))) return k && visW ? !!{ raining: k.rain, snowing: k.snow, windy: k.wind, cloudy: k.cloud }[m[2]] === !m[1] : false;
   if ((m = /^the sun is (not )?shining in the picture$/.exec(c))) return k && visW ? k.sun === !m[1] : false;
   if ((m = /^it is (not )?(day|night) in the picture$/.exec(c))) return visK ? (visK.dark === (m[2] === 'night')) === !m[1] : false;
   if ((m = /^(a sun hat|an umbrella|a kite|a warm coat) is (not )?just right for this weather$/.exec(c))) return visW ? (ON2T_GOES[ON2T_ITEM_WORD[m[1]]] === visW) === !m[2] : false;
@@ -30648,6 +30651,9 @@ const on2tWhyTrue = (why, tile, ctx) => { const v = on2tVal(tile); let m; if (!v
   if ((m = /^is the weather (now, after|this morning, before) it changed\.$/.exec(why))) { const c = on2tChange(ctx.story); return !!c && v.k === 'weather' && v.v === (m[1] === 'now, after' ? c.to : c.from); }
   if ((m = /^is (light|dark), with the (sun|stars) shining\.$/.exec(why))) return v.k === 'sky' && v.v === (m[1] === 'light' ? 'day' : 'night') && on2tFits(tile, `the ${m[2]}`);
   if ((m = /^comes when the sun (comes up|goes down)\.$/.exec(why))) return v.k === 'sky' && v.v === (m[1] === 'comes up' ? 'day' : 'night');
+  // A tap on the season the question starts from (asked about, or the last one heard): it does not come right before or after itself.
+  if ((m = /^does not come right (after|before) (spring|summer|fall|winter)\.$/.exec(why))) { const a = /^Which season comes right (after|before) (spring|summer|fall|winter)\?$/.exec(ctx.asked || ''); const run = /^Listen\. \w+, then (\w+)\.$/.exec(ctx.story || '');
+    return v.k === 'season' && m[2] === v.v && (a ? a[1] === m[1] && a[2] === v.v : m[1] === 'after' && !!run && run[1] === v.v); }
   if ((m = /^comes right (after|before) (spring|summer|fall|winter)\.$/.exec(why))) return v.k === 'season' && (m[1] === 'after' ? on2tPrev(v.v) === m[2] : on2tNext(v.v) === m[2]);
   if ((m = /^(.+), and this day is (sunny|cloudy|rainy|windy|snowy)\.$/.exec(why)) && v.k === 'item') return ON2T_DOES[v.v] === m[1] && on2tClause(`this day is ${m[2]}`, ctx) === true && ON2T_GOES[v.v] !== m[2];
   return null; };
@@ -30751,7 +30757,7 @@ const on2tLesson = async (cfg) => {
   const tells = (W) => Object.entries(W).filter(([, [n, y]]) => n >= 30 && (y / n < 0.35 || y / n > 0.65)).map(([w, [n, y]]) => `${w} ${pct(y / n)}`);
   info.words = Object.entries(words).filter(([, [n]]) => n >= 30).map(([w, [n, y]]) => [w, y / n]).sort((a, b) => Math.abs(b[1] - 0.5) - Math.abs(a[1] - 0.5)).slice(0, 3).map(([w, v]) => `${w} ${pct(v)}`);
   bad.words = tells(words); plants.words = tells({ ...words, sky: [100, 90] }).length === 1;
-  const named = (q) => { const m = /\b(raining|snowing|windy|sun shining|day|night|sun hat|umbrella|kite|warm coat|spring|summer|fall|winter)\b/.exec(q.prompt); return m ? m[1] : '?'; };
+  const named = (q) => { const m = /\b(raining|snowing|windy|cloudy|sun shining|day|night|sun hat|umbrella|kite|warm coat|spring|summer|fall|winter)\b/.exec(q.prompt); return m ? m[1] : '?'; };
   const many = Array.from({ length: 20000 }, (_, k) => L.generateQuestion(gy, k + 1));
   const sharesOf = (qs) => { const by = {}; for (const q of qs) { const k = named(q); by[k] = by[k] || [0, 0]; by[k][0] += q.answer === 'Yes' ? 1 : 0; by[k][1] += 1; } return Object.entries(by).map(([k, [y, n]]) => [k, y / n, n]); };
   const sharesOff = (qs) => sharesOf(qs).filter(([, r, n]) => n < 300 || r < 0.45 || r > 0.55);
@@ -30900,7 +30906,7 @@ on2tKid.unnamed = (q) => { if (!/\bseason comes\b/.test(q.prompt)) return null; 
     turnSun: false, snowCare: 'in some places, it hardly ever snows',
     ways: { 'p3-wx-which': [/^Which picture shows a (?:sunny|cloudy|rainy|windy|snowy) day\?$/], 'p3-wx-wear': [/^Which one is just right for this weather\?$/, /^Which day is just right for (?:a sun hat|an umbrella|a kite|a warm coat)\?$/],
       'p3-wx-change': [/^Which picture shows the weather (?:now|this morning)\?$/], 'p3-wx-day': [/^Which picture shows the sky now\?$/],
-      'p3-wx-yesno': [/^Is it (?:raining|snowing|windy) in this picture\?$/, /^Is the sun shining in this picture\?$/, /^Is it (?:day|night) in this picture\?$/, /^Is (?:a sun hat|an umbrella|a kite|a warm coat) just right for this weather\?$/] },
+      'p3-wx-yesno': [/^Is it (?:raining|snowing|windy|cloudy) in this picture\?$/, /^Is the sun shining in this picture\?$/, /^Is it (?:day|night) in this picture\?$/, /^Is (?:a sun hat|an umbrella|a kite|a warm coat) just right for this weather\?$/] },
     // Where the picture tells the answer to a child who reads it, which is the lesson: the weather or the sky drawn is what is asked about.
     pictureIsLesson: { 'p3-wx-yesno': 'the weather or the sky drawn, rain, snow, the wind, the sun, a light or a dark sky, is what the child tells, which is the lesson', 'p3-wx-wear': 'the day drawn, or the thing drawn, is what the child matches, which is the lesson' },
     // Where the words told tell the answer to a child who knows the rule, which is the lesson.
@@ -30910,7 +30916,8 @@ on2tKid.unnamed = (q) => { if (!/\bseason comes\b/.test(q.prompt)) return null; 
       ['p3-wx-wear', { story: null, visual: { kind: 'weather', show: 'cloudy' }, prompt: 'Which one is just right for this weather?', choices: ['weather:umbrella', 'weather:kite'] }], ['p3-wx-wear', { story: null, visual: { kind: 'weather', show: 'kite' }, prompt: 'Which day is just right for an umbrella?', choices: ['weather:rainy', 'weather:windy'] }],
       ['p3-wx-change', { story: 'Listen. This morning, the sun was shining. Then the sun kept shining.', visual: null, prompt: 'Which picture shows the weather now?', choices: ['weather:sunny', 'weather:rainy'] }], ['p3-wx-day', { story: 'Listen. The sun went down.', visual: null, prompt: 'Which picture shows the sky now?', choices: ['sky:day', 'sky:night'] }],
       ['p3-wx-yesno', { story: null, visual: { kind: 'weather', show: 'spring' }, prompt: 'Is it raining in this picture?', choices: ['Yes', 'No'] }], ['p3-wx-yesno', { story: null, visual: { kind: 'sky', show: 'day' }, prompt: 'Is a kite just right for this weather?', choices: ['Yes', 'No'] }],
-      ['p3-wx-yesno', { story: null, visual: { kind: 'weather', show: 'windy' }, prompt: 'Is the sun shining in this picture?', choices: ['Yes', 'No'] }]],
+      ['p3-wx-yesno', { story: null, visual: { kind: 'weather', show: 'windy' }, prompt: 'Is the sun shining in this picture?', choices: ['Yes', 'No'] }],
+      ['p3-wx-yesno', { story: null, visual: { kind: 'weather', show: 'snowy' }, prompt: 'Is it cloudy in this picture?', choices: ['Yes', 'No'] }]],
     linePlants: (swap, swapB) => [swap(/On a cloudy day, gray clouds cover the sky, and we cannot/, 'The cloudy day, with gray', 'The sunny day, with gray'), swapB(/^Which picture shows a rainy day\?/, 'windy'), swap(/^Is it raining in this picture\?/, 'Is it snowing in this picture? No!', 'Is it snowing in this picture? Yes!'),
       swap(/^Listen\. This morning, the sun was shining\. Then gray/, 'Which picture shows the weather now, after it changed? The cloudy day!', 'Which picture shows the weather now, after it changed? The sunny day!'), swap(/^Look at the snowy day\./, 'The warm coat!', 'The sun hat!'), swapB(/^Is the sun shining in this picture\?/, 'sunny'),
       // Round one's mistakes put back: the snowy day spoken of and not drawn, the sun asked about over the windy day, and one weather given as
@@ -31019,6 +31026,12 @@ on2tKid.unnamed = (q) => { if (!/\bseason comes\b/.test(q.prompt)) return null; 
 // showed the same hand and ball and asked which way it goes, in 485 of 4,000 rounds of Start, stop and turn. Each bank names the facts
 // it is about in its lesson's shared words (acrossBanks in src/logic.mjs), so this deals 600 rounds of each lesson and looks for two
 // questions of two banks under one picture with one story. The plant deals the yes or no's questions with those keys taken off.
+// Since round two (reader C2's SHOULD FIX 2) it also reads what each question tells from its words and its picture (tells, below), since
+// Day, night and the seasons shows a picture above only one of its questions and so read 0 whatever its keys said: no yes or no may ask
+// what another bank's question of the round told, or be told by it, in any of the four lessons, each with its own plant.
+// The keys must not make a yes or no lean (reader C2's SHOULD FIX 1): in triple doses, a child who hears only the question, or looks only
+// at the picture, is right at most 56 times in 100 (the blind read's bound), the plant being round one's keys, each yes or no stepping
+// around its own fact alone. The seasons' order question is told by its words, which is the lesson, so there the picture alone is read.
 // The voice must not leave one season unsaid (its S2): a run said three seasons in order and the answer was always the fourth, so a
 // child who tapped the season the voice never said was right every time. Now two are said, and that child is right about half the time.
 // The sun is never asked about over the windy day (its M1): the windy picture has a clear sky with no sun drawn in it.
@@ -31027,8 +31040,31 @@ on2tKid.unnamed = (q) => { if (!/\bseason comes\b/.test(q.prompt)) return null; 
   const met = (round) => round.some((a, i) => a.visual && round.slice(i + 1).some((b) => b.genId !== a.genId && b.visual && seen(a) === seen(b)));
   const rounds = Object.fromEntries(IDS.map((id) => [id, Array.from({ length: N }, (_, i) => L.buildAttempt(id, i + 1, []).core)]));
   const meets = Object.fromEntries(IDS.map((id) => [id, rounds[id].filter(met).length])); const short = IDS.filter((id) => rounds[id].some((r) => r.length !== L.moduleRules(id).questions));
-  // The plant: every bank's keys but its own taken off, each round's yes or no dealt again from the next seed on until its own key is new.
+  // The plant: each round's yes or no changed for one dealt with no regard to the round (seed 9,000 and the round's number).
   let bare = 0; for (let i = 0; i < N; i++) { const r = rounds['start-stop-turn'][i]; if (met(r.map((q) => (q.genId === 'p4-move-yesno' ? { ...L.generateQuestion('p4-move-yesno', 9000 + i), genId: q.genId } : q)))) bare += 1; }
+  // What a question tells, read from its words and its picture and never from the code's keys. A push lesson question before the thing
+  // moves (will push box) and one that shows the push itself (push box) are two facts, and a yes or no about a thing still or moving tells
+  // both. The bank of the weather that changes in a day, and Push and pull's which bank, stand outside the shared facts, so they tell none.
+  const SEAS = ['spring', 'summer', 'fall', 'winter']; const seasBefore = (s) => SEAS[(SEAS.indexOf(s) + 3) % 4]; const tokOf = (c) => String(c || '').replace(/^weather:/, '').replace(/-(?:snow|leaves)$/, ''); const shown = (q) => (q.visual ? String(q.visual.show) : '');
+  const tells = { 'push-and-pull': (q) => { const p = shown(q).split('.'); const act = { hand: 'push', push: 'push', grip: 'pull', pull: 'pull', foot: 'kick', kick: 'kick', thing: 'none' }[p[0]]; const m = /^Listen\. (?:Dalia (push|pull)es|Dalia (push|pull)s|Nothing pushes or pulls) the (ball|box|wagon|toy car)\b/.exec(q.story || '');
+      if (q.genId === 'p3-push-which') return []; if (m) return [`${m[1] || m[2] || 'none'} ${m[3].replace('toy ', '')}`]; if (!act) return null; const f = `${act} ${p[1]}`; return q.prompt === 'Which way will it go?' ? [`will ${f}`] : /^Will it /.test(q.prompt) ? [`will ${f}`, f] : [f]; },
+    'start-stop-turn': (q) => { const st = q.story || ''; let m; if ((m = /a (hard|gentle) push/.exec(st))) return [m[1]]; if ((m = /rolls toward Hiro\. He (catches|kicks)/.exec(st))) return [m[1]]; if (/steps out of its way|nothing is in its way/.test(st)) return ['nothing in its way'];
+      if ((m = /^The (.+) rolls into the (.+)\.$/.exec(st))) return [`${m[1]} into ${m[2]}`]; if (/blue ball is still, and nothing bumps/.test(st)) return ['blue unbumped']; if ((m = /^The (ball|box) is still, and nothing pushes/.exec(st))) return [`still ${m[1]}`]; if ((m = /^The (ball|box) is still\. Hiro (pushes|kicks|pulls)/.exec(st))) return [`${m[2]} ${m[1]}`]; return null; },
+    'what-is-the-weather': (q) => { const P = q.prompt; let m; if (/the weather (?:now|this morning)/.test(P)) return []; if ((m = /^Which picture shows a (\w+) day/.exec(P))) return [`look ${m[1]}`]; if (/the sky now/.test(P)) return [`sky ${/night/.test(q.answer) ? 'night' : 'day'}`]; if (/^Is it (?:day|night) /.test(P)) return [`sky ${/night/.test(shown(q)) ? 'night' : 'day'}`];
+      if (/^Which one is just right/.test(P)) return [`day ${tokOf(shown(q))}`, `thing ${tokOf(q.answer)}`]; if (/^Which day is just right/.test(P)) return [`day ${tokOf(q.answer)}`, `thing ${shown(q)}`]; if ((m = /^Is an? (.+) just right for this weather/.exec(P))) return [`day ${tokOf(shown(q))}`, `thing ${m[1].replace(/^warm |^sun hat$/, (x) => (x === 'sun hat' ? 'sunhat' : ''))}`];
+      return / in this picture\?$/.test(P) ? [`look ${tokOf(shown(q))}`, `day ${tokOf(shown(q))}`] : null; },
+    'day-night-seasons': (q) => { const P = q.prompt; let m; if ((m = /^Which season comes right (after|before) (\w+)\?$/.exec(P))) return [`after ${m[1] === 'after' ? m[2] : seasBefore(m[2])}`]; if ((m = /^Listen\. \w+, then (\w+)\.$/.exec(q.story || '')) && /season/.test(P)) return [`after ${m[1]}`];
+      if ((m = /^Does \w+ come right after (\w+)\?$/.exec(P))) return [`after ${m[1]}`]; if ((m = /^Which picture shows (spring|summer|fall|winter)\?$/.exec(P))) return [`look ${m[1]}`]; if (/most likely/.test(P)) return [`look ${tokOf(q.answer)}`]; if (/^Does this picture show/.test(P)) return [`look ${tokOf(shown(q))}`]; return /^What comes|the weather (?:now|this morning)/.test(P) ? [] : null; } };
+  const YN = { 'push-and-pull': 'p3-push-yesno', 'what-is-the-weather': 'p3-wx-yesno', 'start-stop-turn': 'p4-move-yesno', 'day-night-seasons': 'p4-wx-yesno' };
+  const told = (id, round) => { const y = round.find((q) => q.genId === YN[id]); const fs = tells[id](y) || []; return round.some((q) => q !== y && (tells[id](q) || []).some((f) => fs.includes(f))); }; const unread = IDS.filter((id) => rounds[id].some((r) => r.some((q) => tells[id](q) === null)));
+  const tolds = Object.fromEntries(IDS.map((id) => [id, rounds[id].filter((r) => told(id, r)).length])); const toldPlant = Object.fromEntries(IDS.map((id) => [id, rounds[id].filter((r, i) => told(id, r.map((q) => (q.genId === YN[id] ? { ...L.generateQuestion(YN[id], 9000 + i), genId: q.genId } : q)))).length]));
+  // The leans, over 700 triple doses a lesson: the best answer to each question's words, and to each picture.
+  const best = (qs, k) => { const t = new Map(); for (const q of qs) { const x = k(q); if (!t.has(x)) t.set(x, [0, 0]); t.get(x)[q.answer === 'Yes' ? 0 : 1] += 1; } return [...t.values()].reduce((a, v) => a + Math.max(...v), 0) / qs.length; };
+  const doses = (id) => Array.from({ length: 700 }, (_, i) => L.buildAttempt(id, i + 1, [], { dose: 3 }).core).flat().filter((q) => q.genId === YN[id]); const picOf = (q) => shown(q).replace(/left|right/, 'side');
+  const leans = (id) => { const qs = doses(id); return [...(id === 'day-night-seasons' ? [] : [best(qs, (q) => q.prompt)]), best(qs, picOf)]; }; const lean = Object.fromEntries(IDS.map((id) => [id, leans(id)]));
+  // The plant: round one's keys, each yes or no asking only for the facts it tells itself.
+  const oneFact = (id) => { const g = YN[id]; const kept = L.GENERATORS[g]; L.GENERATORS[g] = (rng) => { const q = kept(rng); const mine = q.saysFirstOf.map((f) => f.replace(/^yesno: /, '')); return { ...q, asksFirstOf: q.asksFirstOf.filter((f) => mine.includes(f.replace(/^\w+: /, ''))) }; }; try { return leans(id); } finally { L.GENERATORS[g] = kept; } };
+  const leanPlant = oneFact('push-and-pull'); const LEAN = 0.56; const pc = (x) => (100 * x).toFixed(1);
   // Each bank of the four that shares facts carries them both ways: what it says and what it asks for.
   const SHARES = ['p3-push-way', 'p3-push-name', 'p3-push-told', 'p3-push-yesno', 'p4-move-start', 'p4-move-change', 'p4-move-bump', 'p4-move-far', 'p4-move-yesno', 'p3-wx-which', 'p3-wx-wear', 'p3-wx-day', 'p3-wx-yesno', 'p4-wx-next', 'p4-wx-season', 'p4-wx-yesno'];
   const keyless = (q) => !(q.saysFirstOf || []).length || !(q.asksFirstOf || []).length; const bareBanks = SHARES.filter((g) => Array.from({ length: 60 }, (_, i) => L.generateQuestion(g, i + 1)).some(keyless));
@@ -31039,10 +31075,11 @@ on2tKid.unnamed = (q) => { if (!/\bseason comes\b/.test(q.prompt)) return null; 
   const unsaid = (qs) => qs.reduce((t, q) => { const tiles = q.choices.map(seasonOf).filter((s) => !q.story.toLowerCase().includes(s)); return t + (tiles.includes(seasonOf(q.answer)) ? 1 / tiles.length : 0); }, 0) / qs.length;
   const heard = unsaid(runs); const heard3 = unsaid(runs.map(said3)); const named = runs.filter((q) => SEASONS.filter((s) => q.story.toLowerCase().includes(s)).length !== 2).length;
   // The sun over the windy day, over 3,000 yes or no questions.
-  const sunOnWindy = (q) => /\bsun\b/i.test(q.prompt) && !!q.visual && q.visual.show === 'windy'; const yn = Array.from({ length: 3000 }, (_, i) => L.generateQuestion('p3-wx-yesno', i + 1));
-  const suns = yn.filter((q) => /\bsun\b/i.test(q.prompt) && q.visual).length; const windySun = yn.filter(sunOnWindy).length; const sunPlant = sunOnWindy({ prompt: 'Is the sun shining in this picture?', visual: { kind: 'weather', show: 'windy' } });
-  ok(`in 600 rounds each of the four science lessons no two banks ask over one picture and one story (${IDS.map((id) => meets[id]).join(', ')}; planted, the yes or no dealt without its shared facts, ${bare} of 600 rounds of Start, stop and turn met), every round full; the season the voice never says is right ${(100 * heard).toFixed(1)} percent of the time in a run (bound 55; a third season said, planted, ${(100 * heard3).toFixed(1)}); and the sun is asked about over ${suns} pictures and never the windy one (pass ON, round one, fix engineer FL)`,
-    IDS.every((id) => meets[id] === 0) && bare >= 20 && !short.length && !bareBanks.length && runs.length > 800 && named === 0 && heard <= 0.55 && heard3 > 0.99 && suns > 300 && windySun === 0 && sunPlant, JSON.stringify({ meets, bare, short, bareBanks, runs: runs.length, named, heard, heard3, suns, windySun }));
+  // Read by what the picture draws (on2Scene): a day with no sun and no cloud, so the windy day drawn without its kite is caught as well.
+  const sunOnWindy = (q) => { if (!/\bsun\b(?! hat)/i.test(q.prompt) || !q.visual || q.visual.kind !== 'weather') return false; const ps = L.on2Scene(q.visual.show).pieces; return !ps.some((x) => x.what === 'sun' || x.what === 'cloud'); }; const yn = Array.from({ length: 3000 }, (_, i) => L.generateQuestion('p3-wx-yesno', i + 1));
+  const suns = yn.filter((q) => /\bsun\b(?! hat)/i.test(q.prompt) && q.visual).length; const windySun = yn.filter(sunOnWindy).length; const sunPlant = ['windy', 'windy-leaves'].every((show) => sunOnWindy({ prompt: 'Is the sun shining in this picture?', visual: { kind: 'weather', show } }));
+  ok(`in 600 rounds each of the four science lessons no two banks ask over one picture and one story (${IDS.map((id) => meets[id]).join(', ')}; planted, the yes or no dealt without its shared facts, ${bare} of 600 rounds of Start, stop and turn met), every round full; no yes or no meets what another bank told (${IDS.map((id) => tolds[id]).join(', ')}; planted ${IDS.map((id) => toldPlant[id]).join(', ')}); in triple doses the yes or no is right by its words alone or its picture alone ${IDS.map((id) => lean[id].map(pc).join(' and ')).join(', ')} percent of the time at most (bound 56; round one's keys, planted in Push and pull, ${leanPlant.map(pc).join(' and ')}); the season the voice never says is right ${(100 * heard).toFixed(1)} percent of the time in a run (bound 55; a third season said, planted, ${(100 * heard3).toFixed(1)}); and the sun is asked about over ${suns} pictures and never the windy one (pass ON, round one, fix engineer FL; round two, fix engineer FY)`,
+    IDS.every((id) => meets[id] === 0) && bare >= 20 && !short.length && !bareBanks.length && runs.length > 800 && named === 0 && heard <= 0.55 && heard3 > 0.99 && suns > 200 && windySun === 0 && sunPlant && !unread.length && IDS.every((id) => tolds[id] === 0 && toldPlant[id] >= 20 && lean[id].every((x) => x <= LEAN)) && Math.max(...leanPlant) > LEAN, JSON.stringify({ unread, tolds, toldPlant, lean, leanPlant, meets, bare, short, bareBanks, runs: runs.length, named, heard, heard3, suns, windySun }));
 })(); }
 // Taking away never words a question so it fits the wrong picture, or a wrong story so it fits the picture (pass OM, the cold sample read's
 // M1, on Fable). In plain terms: a story of some going away is drawn as the ones left in their place and the ones going away, so five birds

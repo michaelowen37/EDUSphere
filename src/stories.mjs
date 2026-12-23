@@ -9897,6 +9897,39 @@ STORIES['day-night-seasons'] = {
     '[slowly, warmly] Day and night take turns, and the seasons come in order, again and again.',
   ],
 };
+// Pass OO (writer WA1). Did my leaf grow? (tools-help-us-look): a girl brings a big yellow leaf in from the yard, and her mom's three
+// tools are on the kitchen table. Through the magnifying glass, held with Mom, the leaf's tiny lines look big, and she asks if her
+// leaf grew. She peeks over the glass with just her eyes, sees the lines tiny again, and says it herself: it did not grow, it only
+// looks bigger. Then she is sure her big leaf will go down on the balance scale, and the little wooden block's side goes down, so she
+// says the little block is heavier (bigger is not heavier, the lesson's beach ball). Last, water comes up high in the measuring cup,
+// a lot. Worked out before it stood: a big tree leaf weighs a gram or two and a small wooden block many times that, so the block's
+// side goes down; a leaf's veins are plain through a hand lens and faint to the eye. It is not Stay, painting, stay! (heavy-and-light,
+// where a leaf blows away). Safety: indoors at a table, the glass held with her mom and pointed down at the table, never toward the
+// window or the sun; the block is a toy block, bigger than a mouthful; nobody drinks from the measuring cup. Halima is a one-off.
+STORIES['tools-help-us-look'] = {
+  about: 'a big yellow leaf whose tiny lines look big through a magnifying glass, a little wooden block on a balance scale, and water in a measuring cup',
+  more: [{ serial: 'S4518', after: 1, alt: 'The girl and her mom holding the magnifying glass together over the big yellow leaf on the table, the leaf\'s tiny lines looking big through the round glass' }, { serial: 'S4519', after: 2, alt: 'The girl peeking over the top of the magnifying glass at the big yellow leaf with just her eyes, the leaf\'s lines tiny, her mom smiling beside her' }, { serial: 'S4520', after: 4, alt: 'The balance scale on the table with the little wooden block\'s side down and the big yellow leaf\'s side up, the girl staring at it with her mouth open, her mom beside her' }, { serial: 'S4521', after: 5, alt: 'The mom holding the measuring cup with water up high in it, almost to the top, the girl pointing at the water, a plant in a pot on the windowsill' }],
+  title: 'Did my leaf grow?', art: 'S4517', cast: [],
+  alt: 'A small girl walking into a kitchen holding up a big yellow leaf, her mom beside her, and a magnifying glass, a balance scale and a measuring cup on the kitchen table',
+  words: [
+    'Halima came in from the yard with Mom, and she had a big yellow leaf. On the kitchen table sat Mom\'s three tools.',
+    'What are these tiny lines? asked Halima. Mom picked up the magnifying glass. We hold it together, she said, because glass can break. Through the round glass, the tiny lines looked big!',
+    'Halima gasped. Mom, did my leaf grow? she asked. She peeked over the glass with just her eyes, and the lines were tiny again. It did not grow, she said. It only looks bigger!',
+    'Next Halima laid her big leaf on one side of the balance scale. Mom set a little wooden block on the other side. My leaf is bigger, said Halima. It will go down!',
+    'But the block\'s side went down, and the leaf\'s side went up! Halima stared at it. The little block is heavier, she said.',
+    'Then Mom poured water for the window plant into the measuring cup. It came up high, almost to the top. That is a lot of water! said Halima.',
+    'A magnifying glass makes a small thing look bigger. A balance scale shows which thing is heavier. A measuring cup shows how much there is.',
+  ],
+  audio: [
+    '[warmly] Halima came in from the yard with Mom, and she had a big yellow leaf. [calmly] On the kitchen table sat Mom\'s three tools.',
+    '[in a small, bright voice, curious] What are these tiny lines? asked Halima. [calmly] Mom picked up the magnifying glass. [in a warm, steady voice, gently] We hold it together, she said, because glass can break. [surprised] Through the round glass, the tiny lines looked big!',
+    '[calmly] Halima gasped. [in a small, bright voice, worried] Mom, did my leaf grow? she asked. [calmly] She peeked over the glass with just her eyes, and the lines were tiny again. [in a small, bright voice, relieved] It did not grow, she said. It only looks bigger!',
+    '[pause] [calmly] Next Halima laid her big leaf on one side of the balance scale. Mom set a little wooden block on the other side. [in a small, bright voice, sure of herself] My leaf is bigger, said Halima. It will go down!',
+    '[surprised] But the block\'s side went down, and the leaf\'s side went up! [calmly] Halima stared at it. [in a small, bright voice, amazed] The little block is heavier, she said.',
+    '[calmly] Then Mom poured water for the window plant into the measuring cup. [slowly] It came up high, almost to the top. [in a small, bright voice, delighted] That is a lot of water! said Halima.',
+    '[slowly, warmly] A magnifying glass makes a small thing look bigger. A balance scale shows which thing is heavier. A measuring cup shows how much there is.',
+  ],
+};
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

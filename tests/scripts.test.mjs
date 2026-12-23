@@ -168,6 +168,10 @@ const PICTURE_NAMES = {
   // Problems, things to try, bridges, changes and steps (pass OO, engineer EB4: Find a way to fix it and Plan it, build it, test it): a line
   // names every thing its picture is about by its own word (oo9Heard, oo9Nouns); that the picture shows what the line says of it, the rules
   // test's truth judge reads (oo9tLesson).
+  // Places at school, land and water with their models, landmarks, and a classroom as a photo and as a map (pass OO, engineer EC3): a line
+  // names every one its picture shows by its own word (op3Heard, op3Nouns), a map with a star or a ring naming what they mark; that the
+  // picture shows what the line says of it, the rules test's truth judge reads (op3tLesson).
+  place: { every: true, unnamed: (h, said) => L.op3Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.op3Heard(t)})\\b`, 'i').test(said)).map((t) => `the ${t}`) },
   fix: { every: true, unnamed: (h, said) => L.oo9Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo9Heard(t)})\\b`, 'i').test(said)).map((t) => `the ${t}`) },
   // People, pictures of two people, and a family's food, music, clothes and days (pass OO, engineer EC1: People I know, Things my family
   // does and How families celebrate): a line names everyone and everything its picture shows, by op1Heard and op1Nouns.

@@ -14388,6 +14388,10 @@ export const COLOR_PAGES = {
   'at-the-store': ['D406', 'A little bakery with a striped awning, one big loaf of bread and one round cake in its window, one paper bag on the step by the door, drawn as an outline to color'],
   'what-people-need': ['D407', 'A big glass of water, a plate with a bowl of soup and a slice of bread, a coat with a big zipper and a little house with a chimney, drawn as an outline to color'],
   'things-we-buy': ['D408', 'A city bus at a bus stop, a bench beside it with a paper bag of bread and a pair of shoes on the seat, drawn as an outline to color'],
+  // Places at school's, Hills, rivers and parks' and Find it on a map's coloring pages (pass OO, engineer EC3). No people, nobody near water.
+  'places-at-school': ['D409', 'A row of three open school cubbies side by side, a coat hanging on a hook in the first, a backpack hanging in the second and a pair of rain boots standing in the third, drawn as an outline to color'],
+  'hills-rivers-and-parks': ['D410', 'A round hill with one tree on top, and a river running along through the grass in front of it, drawn as an outline to color'],
+  'find-it-on-a-map': ['D411', 'A classroom seen from above, a round rug with stripes on one side and a table with four chairs on the other, and a shelf of books along the wall, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

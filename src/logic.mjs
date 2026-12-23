@@ -4675,7 +4675,7 @@ export function dotsTooClose(points, gap = DOT_GAP) {
 }
 // A pre-K screen is grouped by the skill being practised rather than by subject: a three-year-old
 // knows what colors are, not what mathematics is. Every other grade groups by subject as before.
-export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Finding out', 'Living things', 'Our Earth', 'Building', 'My world', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // My world: pass OO (engineer EC1, VII.A's people and families, the first of Domain VII, after Building)   // My world: pass OO (engineers EC1, EC2 and EC3, Domain VII's people, needs, stores and places, after Building)   // Our Earth: pass OO (engineer EB1, VI.D.1's rocks, soil, sand and water, after Living things)   // Our Earth: pass OO (engineer EB2, VI.D.4's caring for the environment, after Living things)   // Building: pass OO (engineer EB3, VI.E.1's building with materials and tools, after Living things, or after Our Earth where that stands)   // Building: pass OO (engineer EB4, VI.E.2's problems and solutions, after Living things)   // Finding out: pass OO (engineer EA1, VI.A.1's simple science tools, after Moving)   // Finding out: pass OO (VI.A's scientific inquiry, after Moving)   // Finding out: pass OO (engineer EA3, VI.A.3's simple investigations, after Moving)   // Living things: pass OO (engineer EA4, VI.C.2's babies that grow up and lives in order, after Moving)   // Living things: pass OO (engineer EA5, VI.C.3's care and needs of plants and animals, after Moving)   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
+export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Finding out', 'Living things', 'Our Earth', 'Building', 'My world', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // My world: pass OO (engineer EC1, VII.A's people and families, the first of Domain VII, after Building)   // My world: pass OO (engineers EC1, EC2 and EC3, Domain VII's people, needs, stores and places, after Building)   // My world: pass OO (Domain VII's people, places and maps, after Building)   // Our Earth: pass OO (engineer EB1, VI.D.1's rocks, soil, sand and water, after Living things)   // Our Earth: pass OO (engineer EB2, VI.D.4's caring for the environment, after Living things)   // Building: pass OO (engineer EB3, VI.E.1's building with materials and tools, after Living things, or after Our Earth where that stands)   // Building: pass OO (engineer EB4, VI.E.2's problems and solutions, after Living things)   // Finding out: pass OO (engineer EA1, VI.A.1's simple science tools, after Moving)   // Finding out: pass OO (VI.A's scientific inquiry, after Moving)   // Finding out: pass OO (engineer EA3, VI.A.3's simple investigations, after Moving)   // Living things: pass OO (engineer EA4, VI.C.2's babies that grow up and lives in order, after Moving)   // Living things: pass OO (engineer EA5, VI.C.3's care and needs of plants and animals, after Moving)   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
 // The experiments that belong under a lesson: those marked with its module id.
 export function experimentsForModule(moduleId) { return Object.values(EXPERIMENTS).flat().filter((e) => e.moduleId === moduleId); }
 // The play clock by age, the one place its numbers live: a coloring page or a game runs for playSecondsFor and then rests for
@@ -7982,6 +7982,57 @@ function PREK3_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.B.2 (explores the concepts of being a customer.), in part, since the lesson teaches that a customer is a person who buys something and the store helper sells it and puts it in a bag, that buying goes in three steps, we choose, we pay and we take it home, that a thing belongs to the store until we pay, and what four stores sell, a bakery, a shoe store, a grocery store and a bookstore, and asks the child who the customer is, who the store helper is, who pays, who puts a thing in a bag, what they do next, which store they go to, what we can buy at a store, and yes or no about a person, a store and a step, with a turn of the child\'s own to play store with a grown-up, while the child\'s own exploring of being a customer, choosing and paying at a real store or in play, which the app cannot see, waits (EARMARKS E12).'],
     generators: ['p3-shop-who', 'p3-shop-next', 'p3-shop-where', 'p3-shop-sells', 'p3-shop-yesno'],
+  },
+  // Places at school (pass OO, engineer EC3, PK3 VII.C.2 in part). In plain terms: a school has a playground, a block area, a book corner, a
+  // sink and cubbies, and a child knows each by what is there and by what we do there. The lines say "a school has", never "your school",
+  // since not every child goes to one, and the turn asks about any place the child knows. Umi, a new name in the early years, walks round
+  // with her teacher (P290, on the first line). The five places stand in one table, OP3_SCHOOL, and a second school's five, the same
+  // places turned round in other colors (.b), show that a place is known by what it has. Line 16, the turn, shows no picture; every other
+  // line shows what it names, drawn by OP3Place in src/ui.jsx. No child is alone on the slide: a grown-up stands right beside.
+  {
+    id: 'places-at-school',
+    skill: 'My world',
+    order: 59,
+    requiresWhy: 'Places at school names each place and shows every place and every thing we do there that its questions use in its own lines, so it needs no lesson first.',
+    title: 'Places at school',
+    tagline: 'Where do we go to wash our hands?',
+    lesson: {
+      paragraphs: ['A school has many places. The playground is outside, and it has a slide. In the block area there are big blocks, and the book corner has lots of books.',
+        'The sink has soap and water, so we wash our hands there. The cubbies have hooks for our coats.',
+        'We know a place by what is there and by what we do there. In another school the places look different, and we do the same things in them.'],
+      keyIdea: 'A school has many places. Each place has its own things, and we do something there.',
+      example: { kind: 'pair', full: true, a: { kind: 'place', show: 'school.sink' }, b: { kind: 'place', show: 'do.sink' }, caption: 'The sink has soap and water, and we wash our hands there.' },
+      // P290 paints Umi and her teacher on the playground, on the first line, which names them and the slide (docs/ART-REQUESTS.md). Until it is
+      // painted, the line's drawing of the playground shows.
+      pictures: [{ serial: 'P290', alt: 'A small girl with black hair coiled into one smooth side knot over her left ear and light tan skin in a red-and-white striped t-shirt, standing on the grass of a school playground and pointing at a low red slide with a sandbox at its end, her teacher standing right beside her with one hand on her shoulder, a man with silver-gray hair parted on one side, a gray mustache and light brown skin in a navy-blue vest, both looking at the slide and smiling', step: 0 }],
+      script: [
+        { say: 'Umi and her teacher walk around the school. A school has many places! This is the playground, and it is outside, with a slide. We slide on the playground.', show: { kind: 'place', show: 'school.playground' } },
+        { say: 'This is the block area. It has big blocks, so Umi could build a tower, or she could build a house! We build with blocks in the block area.', show: { kind: 'place', show: 'school.blocks' } },
+        { say: 'This is the book corner. It has lots of books, and we can hear a story here. We look at books in the book corner.', show: { kind: 'place', show: 'school.books' } },
+        { say: 'This is the sink, and it has soap and water. We wash our hands at the sink. If Umi has paint on her hands, she can wash the paint off her hands here!', show: { kind: 'place', show: 'school.sink' } },
+        { say: 'These are the cubbies! They have hooks for our coats, and we hang up our coats at the cubbies. Umi can put her backpack away here, too, and keep it here all day.', show: { kind: 'place', show: 'school.cubbies' } },
+        // The which kind, by a name and by a thing that is there.
+        { say: 'Look at these three places. Which one is the book corner? The one with lots of books is the book corner! Which one is the sink? The one with soap and water is the sink! Which ones are the cubbies? The ones with hooks for our coats are the cubbies!', show: { kind: 'place', show: 'school.sink-school.books-school.cubbies' } },
+        { say: 'Where are the coats? The coats hang on the hooks at the cubbies! Where is the soap? The soap is at the sink, by the water. Where is the slide? The slide is outside, on the playground!', show: { kind: 'place', show: 'school.cubbies-school.sink-school.playground' } },
+        // The do kind, both ways.
+        { say: 'Here is the sink again, with its soap and water. What do we do here? Washing our hands is what we do at the sink!', show: { kind: 'place', show: 'school.sink-do.sink' } },
+        { say: 'Building with blocks is fun! Where do we do this? We build with blocks in the block area. Going down the slide is fun, too, with a grown-up right beside us. Where do we do this? On the playground!', show: { kind: 'place', show: 'do.blocks-do.playground' } },
+        { say: 'Looking at a book is what we do in the book corner. Hanging up a coat is what we do at the cubbies, where the hooks for our coats are.', show: { kind: 'place', show: 'do.books-do.cubbies' } },
+        // The go kind, with the last two things to look for.
+        { say: 'Umi wants to hang up her coat. Where does she go? She goes to the cubbies, where the hooks are! Now Umi wants to look at a book. Where does she go? She goes to the book corner! Next, Umi wants to play outside, so she goes to the playground.', show: { kind: 'place', show: 'school.cubbies-school.books-school.playground' } },
+        { say: 'Where are the books? The books are on the shelf in the book corner! Where are the big blocks? The big blocks are in the block area, all ready for a tower.', show: { kind: 'place', show: 'school.books-school.blocks' } },
+        // The told kind, both ways.
+        { say: 'Listen. First, Umi goes to the cubbies. Then she goes to the block area. Where did she go first? She went to the cubbies first, to hang up her coat! Where is she now? She is in the block area now, with the big blocks.', show: { kind: 'place', show: 'school.cubbies-school.blocks' } },
+        // The yes or no kind, by a name and by what we do.
+        { say: 'Is this the sink? No, there is no soap and no water, so this is not the sink! Is this the block area? Yes, because it has lots of big blocks! Do we build with blocks here? Yes!', show: { kind: 'place', show: 'school.blocks' } },
+        { say: 'Are these the cubbies? Yes, they have hooks for our coats! Do we look at books here? No, we look at books in the book corner, and we hang up our coats here.', show: { kind: 'place', show: 'school.cubbies.b' } },
+        { say: 'Here is another school! It has a playground, a block area, a book corner, a sink and cubbies, too. They look a little different, but we do the same things there.', show: { kind: 'place', show: 'school.playground.b-school.blocks.b-school.books.b-school.sink.b-school.cubbies.b' } },
+        { say: 'Now you try, with your grown-up right beside you. Walk around a place you know, like your home, a park or a school. What do you do in each part?', show: null },
+        { say: 'A school has many places! We slide on the playground, and we build with blocks in the block area. We look at books in the book corner. At the sink we wash our hands, and at the cubbies we hang up our coats.', show: { kind: 'place', show: 'school.playground-school.blocks-school.books-school.sink-school.cubbies' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.C.2 (begins to recognize familiar places within their school environment.), in part, since the lesson names five places a school has, the playground, the block area, the book corner, the sink and the cubbies, says what is in each and what we do there, shows each in two schools, and asks the child which place is which, where a thing is, where Umi goes for what she wants to do, what we do in a place and where we do it, where she went first and where she is now, and yes or no about a place, with a turn of the child\'s own to walk around a place the child knows with a grown-up, while recognizing the places of the child\'s own school, by walking through it, is the child\'s own, which the app cannot see (EARMARKS E12).'],
+    generators: ['p3-school-which', 'p3-school-go', 'p3-school-do', 'p3-school-told', 'p3-school-yesno'],
   },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
   // terms: counting by rote is saying the numbers in order from memory, starting with one, each number its own word (P-MATH 1's 36 to 48
@@ -13136,6 +13187,109 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.B.2 (identifies consumers as people who use or buy goods and services.), in part, since the lesson teaches that a good is a thing we buy and can hold, such as bread, shoes, bananas or a book, that a service is work someone does for us, a haircut, a bus ride, a checkup or fixing a bike, and that a consumer is a person who uses or buys them, and asks the child which one is a good and which is a service, which person is the consumer and who does the work, what Paz and Paz\'s mom bought after a small story, who can help, who does a service\'s work and which consumer uses it, and yes or no about a good, a service, a consumer and a worker, each identified by a tap, with a turn of the child\'s own to find a good at home and think of a service with a grown-up, while the child\'s own pointing out of consumers around it, itself among them, which the app cannot see, waits (EARMARKS E13).'],
     generators: ['p4-buy-which', 'p4-buy-who', 'p4-buy-what', 'p4-buy-from', 'p4-buy-yesno'],
+  },
+  // Hills, rivers and parks (pass OO, engineer EC3, PK4 VII.C.1 in part). In plain terms: two kinds of land (a hill and a mountain), three
+  // kinds of water (a river, a lake and the ocean) and a park, each told by one plain thing; a little model of each made of sand and blue
+  // paper; and a landmark, something easy to see that stays in one place. Kindergarten's Land, water and weather where we live is the next
+  // step up. Caspian, a new name in the early years, and his grandpa look out of a bus window (P291, on the first line), so nobody is near
+  // water, on a road or up high. Every place stands in one table, OP3_LAND, and every landmark in another, OP3_MARKS. Line 17, the turn,
+  // shows no picture; every other line shows what it names, drawn by OP3Place in src/ui.jsx.
+  {
+    id: 'hills-rivers-and-parks',
+    skill: 'My world',
+    order: 64,
+    requiresWhy: 'Hills, rivers and parks says what each one is and shows every place, every model and every landmark its questions use in its own lines, so it needs no lesson first.',
+    title: 'Hills, rivers and parks',
+    tagline: 'What can we see out of the window?',
+    lesson: {
+      paragraphs: ['A hill is land that goes up, but not very high. When land goes up very high, it is a mountain.',
+        'Water that runs along is a river. A lake is water with land all around it. The ocean is so big that we cannot see the other side, and it is salty.',
+        'In a park there is grass, and there are trees and a path.',
+        'A landmark is easy to see, and it stays in one place, like a water tower or a tall bridge. It helps us find a place again.',
+        'We can make a model of a place, with sand for the land, blue paper for the water and green paper for the grass.'],
+      keyIdea: 'Hills and mountains are land. Rivers, lakes and the ocean are water. A landmark is easy to see and stays in one place.',
+      example: { kind: 'pair', full: true, a: { kind: 'place', show: 'land.river' }, b: { kind: 'place', show: 'model.river' }, caption: 'A river is water that runs along, and long blue paper is a model of it.' },
+      // P291 paints Caspian and his grandpa looking out of the bus window at the hill, on the first line, which names them and the hill
+      // (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the hill shows.
+      pictures: [{ serial: 'P291', alt: 'A small boy with sandy-blond hair in soft ripples down to his ears and fair skin in an orange hooded sweatshirt, sitting in a bus seat and looking out of a big closed window at one low round green hill, his grandpa sitting right beside him with an arm around his shoulders, a man with a bald head, a short white beard and fair skin in a moss-green sweater, both smiling', step: 0 }],
+      script: [
+        { say: 'Caspian and his grandpa ride on a bus, and they look out of the window. Caspian sees a hill! A hill is land that goes up, but not very high.', show: { kind: 'place', show: 'land.hill' } },
+        { say: 'Next, he sees a mountain. A mountain is land that goes up very high. A hill goes up just a little way, and a mountain goes up and up!', show: { kind: 'place', show: 'land.hill-land.mountain' } },
+        { say: 'Now Caspian sees a river. A river is water that runs along. It is long, and it runs along through the land.', show: { kind: 'place', show: 'land.river' } },
+        { say: 'This is a lake. A lake is water with land all around it. A lake has land on every side of it.', show: { kind: 'place', show: 'land.lake' } },
+        { say: 'This is the ocean! The ocean is so big that we cannot see the other side. It is very big water, and it is salty.', show: { kind: 'place', show: 'land.ocean' } },
+        { say: 'Here is a park, and over here, with a red bench, is another park! A park is a place with grass, trees and a path. People walk and play there.', show: { kind: 'place', show: 'land.park-land.park.b' } },
+        // The which kind, by a name, and the tell kind, by what is heard.
+        { say: 'Look at these three places with your grown-up. Which one is the river? The river is the one that runs along through the land! Which one is the mountain? The mountain is the one that goes up very high! Which one is the lake? The lake is the one with land all around it!', show: { kind: 'place', show: 'land.river-land.mountain-land.lake' } },
+        { say: 'Listen. This is land that goes up, but not very high. Which one is it? It is the hill, because a mountain goes up very high! Listen. This water is so big that we cannot see the other side. Which one is it? It is the ocean!', show: { kind: 'place', show: 'land.hill.b-land.ocean.b' } },
+        // The landmark kind, both ways, by the word and by what it does for us.
+        { say: 'A landmark is something that is easy to see and stays in one place. This tall water tower is a landmark! It helps us know where we are.', show: { kind: 'place', show: 'mark.tower' } },
+        { say: 'Which one is a landmark? The tall bridge is a landmark, because it is easy to see and it stays in one place! Which one is not a landmark? The bird is not a landmark, because it flies away.', show: { kind: 'place', show: 'mark.bridge-mark.bird' } },
+        { say: 'Caspian wants to find the park again. Which one helps him find it? The clock tower helps him, because it stays in one place! Which one does not help him find it? The car does not help him, because it drives away.', show: { kind: 'place', show: 'mark.clock-mark.car' } },
+        { say: 'Caspian wants to find the library! A cloud floats away, so it does not help him. What about the playground? A little flower is too small to see from far away, so it does not help him find it.', show: { kind: 'place', show: 'mark.cloud-mark.flower' } },
+        // The model kind, both ways.
+        { say: 'We can make a model of a place! A little pile of sand is a model of a hill, and a tall pile of sand is a model of a mountain. Long blue paper is a model of a river, round blue paper is a model of a lake, and big blue paper is a model of the ocean! Green paper with little trees would be a model of a park.', show: { kind: 'place', show: 'model.hill-model.mountain-model.river-model.lake-model.ocean-model.park' } },
+        { say: 'Look at the river. Which model shows this? The long blue paper shows it, because a river is long! Now look at the long blue paper. What does this model show? It shows a river that runs along through the land.', show: { kind: 'place', show: 'land.river.b-model.river' } },
+        // The yes or no kind: a name, what tells the river and the lake apart, and land or water.
+        { say: 'Is this a lake? Yes, this is another lake, and it looks a little different! Does this water have land all around it? Yes, there is land on every side of it. Does this water run along? No, a river runs along, but this is a lake.', show: { kind: 'place', show: 'land.lake.b' } },
+        { say: 'Is this land? Yes, a mountain is land that goes up very high! Is this water? No, it is not water, because a mountain is land. Is this a hill? No, a hill goes up just a little way.', show: { kind: 'place', show: 'land.mountain.b' } },
+        { say: 'Now you try, with your grown-up right beside you. Look out of a window together. Can you see a hill, water, a park or a landmark? Draw a picture of what you see!', show: null },
+        { say: 'Hills and mountains are land. Rivers, lakes and the ocean are water. A landmark, like the water tower, is easy to see, and it stays in one place!', show: { kind: 'place', show: 'land.hill-land.mountain-land.river-land.lake-land.ocean-mark.tower' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.C.1 (identifies, describes, and represents familiar places and geographic features in the environment such as landforms, bodies of water, and landmarks through drawings, creation of models, and play.), in part, since the lesson says what a hill, a mountain, a river, a lake, the ocean and a park are, how to tell each from the rest, that a landmark is easy to see and stays in one place, and how sand and colored paper make a model of each, and asks the child which place is which by its name and by what is said of it, which model shows a place and which place a model shows, which thing is a landmark and which helps us find a place again, and yes or no about land, water and each place, with a turn of the child\'s own to look out of a window with a grown-up and draw what they see, while the representing itself, the child\'s own drawing, the child\'s own model and the child\'s own play, and the places near the child\'s own home, are the child\'s own, which the app cannot see (EARMARKS E13).'],
+    generators: ['p4-land-which', 'p4-land-tell', 'p4-land-model', 'p4-land-mark', 'p4-land-yesno'],
+  },
+  // Find it on a map (pass OO, engineer EC3, PK4 VII.C.2 in part). In plain terms: a photo shows a room the way we see it, and a map shows the
+  // same room from above. The child learns what each thing looks like on the map, then finds a teddy on it by a star, tells which map shows
+  // a room in a photo, and says what is next to and between what. Every photo and every map is computed from one table of twelve rooms,
+  // OP3_ROOMS, so no map can disagree with its room. Abena, a new name in the early years, and her teacher look at the map together (P292,
+  // on the first line). Kindergarten's Maps and globes is the next step up. No line says left or right, which kindergarten teaches. Line 16,
+  // the turn, shows no picture; every other line shows what it names, drawn by OP3Place in src/ui.jsx.
+  {
+    id: 'find-it-on-a-map',
+    skill: 'My world',
+    order: 65,
+    requires: ['above-below-between'],
+    requiresWhy: 'Find it on a map says where the teddy is with next to and between, which Above, below, next to and between teaches first.',
+    title: 'Find it on a map',
+    tagline: 'Where is the teddy?',
+    lesson: {
+      paragraphs: ['A photo shows a room the way we see it. A map is a picture of a place from above, the way a bird would see it.',
+        'On the map, the rug is big and round, and the table has a chair on each side. The shelf is long and thin, with books in it. A sink has a little bowl for the water, and a door is an opening in the wall.',
+        'A star on the map can show us where something is, so we can find it.',
+        'The map and the photo of one room have the same things in the same places.'],
+      keyIdea: 'A map is a picture of a place from above. It shows us where things are.',
+      example: { kind: 'pair', full: true, a: { kind: 'place', show: 'photo.shelf.sink.door.rug.table' }, b: { kind: 'place', show: 'map.shelf.sink.door.rug.table' }, caption: 'The photo and the map show the same room, and the map shows it from above.' },
+      // P292 paints Abena and her teacher looking at a map of the classroom, on the first line, which names them and the map
+      // (docs/ART-REQUESTS.md). Until it is painted, the line's drawings of the room and its map show.
+      pictures: [{ serial: 'P292', alt: 'A small girl with black hair rolled back smoothly from her face and tied at the back of her neck with a wide yellow bow and deep brown skin in a turquoise jumper dress, sitting at a low classroom table and looking at a big sheet of paper with a simple drawing of a room from above on it, one round red rug and one brown table and nothing else, her teacher sitting right beside her and holding one edge of the paper, a woman with silver hair wound into a low coil and deep brown skin in a plum-purple blouse, a round red rug on the floor behind them, both looking at the paper and smiling', step: 0 }],
+      script: [
+        { say: 'Abena and her teacher look at a map of the classroom. A map is a picture of a place from above, the way a bird would see it! A photo shows the room the way we see it.', show: { kind: 'place', show: 'photo.shelf.sink.door.rug.table-map.shelf.sink.door.rug.table' } },
+        // The thing kind, one line for each thing.
+        { say: 'What is this on the map? It is the rug! The rug is big and round on the map, with stripes.', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table.ring.rug-thing.rug' } },
+        { say: 'What is this on the map? It is the table, because the table has a chair on each side on the map!', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table.ring.table-thing.table' } },
+        { say: 'Look at this one, up by the wall. What is this on the map? It is the shelf, because the shelf is long and thin on the map, with books in it!', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table.ring.shelf-thing.shelf' } },
+        { say: 'Here is one more. What is this on the map? It is the sink, because the sink has a little bowl for the water on the map!', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table.ring.sink-thing.sink' } },
+        { say: 'Now find the last one. What is this on the map? It is the door, because the door is an opening in the wall on the map!', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table.ring.door-thing.door' } },
+        // The where kind and the find kind.
+        { say: 'Abena is looking for the class teddy on the map. The star shows the teddy. Where is the teddy? It is on the rug, because the star is on the rug!', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table.at.rug' } },
+        { say: 'The teddy is next to the sink. Which map shows where it is? It is the map with the star next to the sink! The other map has the star on the table, but the teddy is not there.', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table.at.sink-map.shelf.sink.door.rug.table.at.table' } },
+        { say: 'Look, the star shows the teddy on the map again! Where is the teddy? It is between the rug and the table, in the middle.', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table.at.between' } },
+        // The yes or no kind: the teddy, next to and between.
+        { say: 'Is the teddy next to the door? Yes, the star on the map is next to the door! Is the teddy on the rug? No, because there is no star on the rug.', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table.at.door' } },
+        { say: 'Now the teddy is in a new place on the map. Is the teddy next to the shelf? Yes! Is the teddy on the table? No, because the star is next to the shelf, and the table is far away.', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table.at.shelf' } },
+        { say: 'Look at the map. Is the sink next to the shelf? Yes, because they are side by side on the map, and nothing is between them! Is the shelf next to the door? No, because the sink is between them. Is the sink between the shelf and the door? Yes, it is in the middle, with one on each side!', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table' } },
+        // The room kind, both ways, with the ways a wrong one differs.
+        { say: 'Here is a photo of another room. Which map shows this room? It is the first map, with the same things in the same places! The other map has the shelf and the door the other way round.', show: { kind: 'place', show: 'photo.door.sink.shelf.table.rug-map.door.sink.shelf.table.rug-map.shelf.sink.door.table.rug' } },
+        { say: 'Here is a map. Which photo shows this room? It is the first photo, with the same things in the same places! The other photo has the rug and the table the other way round.', show: { kind: 'place', show: 'map.door.sink.shelf.table.rug-photo.door.sink.shelf.table.rug-photo.door.sink.shelf.rug.table' } },
+        { say: 'The first map has the sink in the middle of the wall, and the other map does not. It has the door in the middle of the wall! They are maps of two rooms!', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table-map.shelf.door.sink.rug.table' } },
+        { say: 'Now you try, with your grown-up right beside you. Pick a room at home, and draw a map of it from above. Where is the door on your map?', show: null },
+        { say: 'A map is a picture of a place from above! We can find the rug, the table, the shelf, the sink and the door on it, and it shows us where things are.', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.C.2 (explores and uses basic geography tools and resources such as maps, photographs, and classroom diagrams to locate or identify familiar places.), in part, since the lesson says what a map is, a picture of a place from above, shows a photograph and a map of the same classroom, says what each of five things looks like on the map, and asks the child what a thing on the map is, which map shows where the teddy is, where the teddy is by its star, which map shows the room in a photograph and which photograph shows the room on a map, and yes or no about what is next to and between what, with a turn of the child\'s own to draw a map of a room at home with a grown-up, while exploring a map, a photograph or a diagram of a place the child knows, and finding that place on it, is the child\'s own, which the app cannot see (EARMARKS E13).'],
+    generators: ['p4-map-thing', 'p4-map-find', 'p4-map-where', 'p4-map-room', 'p4-map-yesno'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -47603,6 +47757,193 @@ Object.assign(GENERATORS, {
   'p3-fixit-problem': (rng) => oo9Which(rng), 'p3-fixit-which': (rng) => oo9Fixer(rng), 'p3-fixit-worked': (rng) => oo9Worked(rng), 'p3-fixit-next': (rng) => oo9Next(rng), 'p3-fixit-yesno': (rng) => oo9YesNo3(rng),
   'p4-bridge-step': (rng) => oo9StepQ(rng), 'p4-bridge-next': (rng) => oo9NextQ(rng), 'p4-bridge-test': (rng) => oo9Test(rng), 'p4-bridge-change': (rng) => oo9ChangeQ(rng), 'p4-bridge-yesno': (rng) => oo9YesNo4(rng),
 });
+// ---- Pass OO (engineer EC3): places and maps (Places at school, Hills, rivers and parks, Find it on a map). In plain terms: five places a
+// school has and what we do in each (OP3_SCHOOL); two kinds of land, three kinds of water and a park, each with the one thing that tells it
+// from the rest, and a little model of each (OP3_LAND); three landmarks and four things that cannot be one (OP3_MARKS); and twelve
+// classrooms, each one row of a single table (OP3_ROOMS: what stands along the wall, and which side the rug is on), drawn two ways from that
+// same row, as a photo and as a map, so a map and its room can never disagree. Every answer is read from these tables, never written per
+// question. Facts, each checked (National Geographic Education's Lake, Hill and Map pages, read December 23, 2026): a river is flowing water,
+// a lake is water with land all around it, the ocean is salty, a hill is land that rises, not as high as a mountain (no height is claimed,
+// since there is no official line between the two), and a map stands for what is where; kindergarten's Land, water and weather where we live
+// agrees. A landmark is easy to see and stays in one place (this lesson's own plain words). No picture shows
+// a child alone, near water, on a road or up high: only the slide's picture has a child in it, with a grown-up standing right beside.
+export const OP3_SCHOOL = {
+  playground: { name: 'the playground', has: 'it has a slide', where: 'Where is the slide?', go: ['go down the slide', 'play outside'], we: 'slide', at: 'on the playground', doing: 'Going down the slide' },
+  blocks: { name: 'the block area', has: 'it has big blocks', where: 'Where are the big blocks?', go: ['build a tower', 'build a house'], we: 'build with blocks', at: 'in the block area', doing: 'Building with blocks' },
+  books: { name: 'the book corner', has: 'it has lots of books', where: 'Where are the books?', go: ['look at a book', 'hear a story'], we: 'look at books', at: 'in the book corner', doing: 'Looking at a book' },
+  sink: { name: 'the sink', has: 'it has soap and water', where: 'Where is the soap?', go: ['wash her hands', 'wash the paint off her hands'], we: 'wash our hands', at: 'at the sink', doing: 'Washing our hands' },
+  cubbies: { name: 'the cubbies', has: 'they have hooks for our coats', where: 'Where are the coats?', go: ['hang up her coat', 'put her backpack away'], we: 'hang up our coats', at: 'at the cubbies', keep: 'We keep our coats and our backpacks at the cubbies.', doing: 'Hanging up a coat', many: true },
+};
+export const OP3_LAND = {
+  hill: { a: 'a hill', name: 'the hill', of: 'land', fact: 'is land that goes up, but not very high', clue: ['This is land that goes up, but not very high.', 'This is land that goes up just a little way.'], sign: 'it goes up just a little way', model: 'little pile of sand', because: 'a hill goes up, but not very high' },
+  mountain: { a: 'a mountain', name: 'the mountain', of: 'land', fact: 'is land that goes up very high', clue: ['This is land that goes up very high.', 'This is land that goes up and up, very high.'], sign: 'it goes up very high', model: 'tall pile of sand', because: 'a mountain goes up very high' },
+  river: { a: 'a river', name: 'the river', of: 'water', fact: 'is water that runs along', clue: ['This is water that runs along.', 'This is long water that runs along through the land.'], sign: 'it runs along', model: 'long blue paper', because: 'a river is long, and it runs along' },
+  lake: { a: 'a lake', name: 'the lake', of: 'water', fact: 'is water with land all around it', clue: ['This is water with land all around it.', 'This is water, and there is land on every side of it.'], sign: 'it has land all around it', model: 'round blue paper', because: 'a lake has land all around it' },
+  ocean: { a: 'the ocean', name: 'the ocean', of: 'water', fact: 'is so big that we cannot see the other side', clue: ['This water is so big that we cannot see the other side.', 'This is very big water, and it is salty.'], sign: 'we cannot see the other side', model: 'big blue paper', because: 'the ocean is very big' },
+  park: { a: 'a park', name: 'the park', of: null, fact: 'is a place with grass, trees and a path', clue: ['This is a place with grass, trees and a path.', 'This is a place with grass where people walk and play.'], sign: 'it has grass, trees and a path', model: 'green paper with little trees', because: 'a park has grass and trees' },
+};
+export const OP3_MARKS = {
+  tower: { name: 'the water tower', yes: true }, bridge: { name: 'the tall bridge', yes: true }, clock: { name: 'the clock tower', yes: true },
+  bird: { name: 'the bird', yes: false, why: 'flies away' }, car: { name: 'the car', yes: false, why: 'drives away' }, cloud: { name: 'the cloud', yes: false, why: 'floats away' }, flower: { name: 'the little flower', yes: false, why: 'is too small to see from far away' },
+};
+// The classroom's five things, each with what its shape on the map looks like from above.
+export const OP3_THINGS = {
+  rug: { name: 'the rug', map: 'is big and round on the map, with stripes' }, table: { name: 'the table', map: 'has a chair on each side on the map' }, shelf: { name: 'the shelf', map: 'is long and thin on the map, with books in it' },
+  sink: { name: 'the sink', map: 'has a little bowl for the water on the map' }, door: { name: 'the door', map: 'is an opening in the wall on the map' },
+};
+const OP3_WALL = ['shelf', 'sink', 'door']; const OP3_FLOOR = ['rug', 'table'];
+// The one table of rooms: the three things along the wall in each order they can stand in, and the rug on one side or the other. A room's
+// name is its things in order, wall first, as shelf.sink.door.rug.table.
+export const OP3_ROOMS = OP3_WALL.flatMap((a) => OP3_WALL.filter((b) => b !== a).flatMap((b) => { const c = OP3_WALL.find((x) => x !== a && x !== b); return [[a, b, c, 'rug', 'table'], [a, b, c, 'table', 'rug']]; })).map((r) => r.join('.'));
+// The six places the class teddy can be, each with the words a line and a question say for it.
+export const OP3_SPOTS = { rug: 'on the rug', table: 'on the table', shelf: 'next to the shelf', sink: 'next to the sink', door: 'next to the door', between: 'between the rug and the table' };
+const op3Own = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
+// One picture read from its token: a place at school (school.sink, or school.sink.b, the same place in another school), what we do in one
+// (do.sink), a piece of land or water (land.lake, land.lake.b), its model (model.lake), a landmark or not (mark.bird), one thing of the
+// classroom (thing.rug), the room as a photo or a map (photo. or map. and the room's name), the map with the teddy's star (…at.between) or
+// with a ring around one thing (…ring.sink); or several of them, joined by dashes. Anything else is no picture.
+export const op3Read = (show) => { const all = String(show || '').split('-'); if (all.length > 1) { const of = all.map(op3Read); return all.length <= 6 && of.every((s) => s && s.kind !== 'several') ? { kind: 'several', of, tokens: all } : null; }
+  const p = String(show || '').split('.'); const [k, t] = p;
+  if (k === 'school' || k === 'land') { const own = op3Own(k === 'school' ? OP3_SCHOOL : OP3_LAND, t); return own && (p.length === 2 || (p.length === 3 && p[2] === 'b')) ? { kind: k, t, other: p.length === 3 } : null; }
+  if (k === 'do') return p.length === 2 && op3Own(OP3_SCHOOL, t) ? { kind: 'do', t } : null;
+  if (k === 'model') return p.length === 2 && op3Own(OP3_LAND, t) ? { kind: 'model', t } : null;
+  if (k === 'mark') return p.length === 2 && op3Own(OP3_MARKS, t) ? { kind: 'mark', t } : null;
+  if (k === 'thing') return p.length === 2 && op3Own(OP3_THINGS, t) ? { kind: 'thing', t } : null;
+  if (k !== 'photo' && k !== 'map') return null;
+  const room = p.slice(1, 6).join('.'); if (!OP3_ROOMS.includes(room)) return null; const base = { kind: k, room, wall: p.slice(1, 4), floor: p.slice(4, 6) };
+  if (p.length === 6) return base; if (k === 'photo' || p.length !== 8) return null;
+  if (p[6] === 'at' && op3Own(OP3_SPOTS, p[7])) return { ...base, star: p[7] }; return p[6] === 'ring' && op3Own(OP3_THINGS, p[7]) ? { ...base, ring: p[7] } : null; };
+export const op3Of = (c) => { const m = /^place:([a-z.-]+)$/.exec(String(c)); return m && op3Read(m[1]) ? m[1] : null; };
+// Where everything stands, one set of numbers for every scene, each OP3_W wide and OP3_H high, so a question's tiles are one shape.
+export const OP3_W = 150;
+export const OP3_H = 104;
+const OP3_WALL_X = [30, 75, 120]; const OP3_FLOOR_X = [38, 112]; const OP3_MAP_Y = { wall: 17, floor: 73 };
+// Where a thing, or the teddy's star, is on a map of a room. The star next to a thing at the wall stands just in front of it.
+export const op3MapAt = (room, what) => { const [a, b, c, d, e] = room.split('.'); const w = [a, b, c].indexOf(what); const f = [d, e].indexOf(what); return w >= 0 ? { x: OP3_WALL_X[w], y: OP3_MAP_Y.wall } : f >= 0 ? { x: OP3_FLOOR_X[f], y: OP3_MAP_Y.floor } : { x: OP3_W / 2, y: OP3_MAP_Y.floor }; };
+export const op3StarAt = (room, spot) => { const p = op3MapAt(room, spot); return OP3_WALL.includes(spot) ? { x: p.x, y: p.y + 21 } : p; };
+// A scene's pieces from back to front. The same place in another school, and another hill or lake, is the scene turned round with other
+// colors (other). Several scenes stand in rows of three at most, each in a small frame of its own (a panel).
+export const op3Scene = (token) => { const s = op3Read(token); if (!s) return null; const whole = (pieces, more = {}) => ({ w: OP3_W, h: OP3_H, pieces, facts: s, token, ...more });
+  if (s.kind === 'several') { const n = s.of.length; const cols = n === 4 ? 2 : Math.min(3, n); const rows = Math.ceil(n / cols); return { w: cols * (OP3_W + 8) - 4, h: rows * (OP3_H + 8) - 4, bare: true, facts: s, token,
+    pieces: s.tokens.map((t, i) => { const last = Math.floor(i / cols) === rows - 1 ? cols * rows - n : 0; const sc = op3Scene(t); return { what: 'panel', at: [2 + (i % cols) * (OP3_W + 8) + (last * (OP3_W + 8)) / 2, 2 + Math.floor(i / cols) * (OP3_H + 8)], token: t, pieces: sc.pieces, other: !!sc.other }; }) }; }
+  if (s.kind === 'school') return whole(s.t === 'playground' ? [{ what: 'outdoors' }, { what: 'tree', x: 128, y: 62, r: 15 }, { what: 'sandbox', x: 118, y: 96 }, { what: 'slide' }]
+    : [{ what: 'room' }, { what: { blocks: 'blocks', books: 'books', sink: 'basin', cubbies: 'cubbies' }[s.t] }], { other: s.other });
+  if (s.kind === 'do') return whole(s.t === 'playground' ? [{ what: 'outdoors' }, { what: 'slide' }, { what: 'slider' }, { what: 'grownup' }] : [{ what: 'plain' }, { what: { blocks: 'building', books: 'reading', sink: 'washing', cubbies: 'hanging' }[s.t] }]);
+  if (s.kind === 'land') return whole(s.t === 'park' ? [{ what: 'outdoors' }, { what: 'tree', x: 28, y: 62, r: 17 }, { what: 'path' }, { what: 'bench', x: 112, y: 78 }, { what: 'tree', x: 124, y: 58, r: 13 }]
+    : [{ what: s.t === 'ocean' ? 'sky' : 'outdoors' }, { what: s.t }, ...(s.t === 'hill' ? [{ what: 'tree', x: 104, y: 56, r: 7 }] : [])], { other: s.other });
+  if (s.kind === 'model') return whole([{ what: 'plain' }, { what: 'tray' }, { what: 'model', t: s.t }]);
+  if (s.kind === 'mark') return whole([{ what: 'outdoors' }, { what: `m${s.t}` }]);
+  if (s.kind === 'thing') return whole([{ what: 'room' }, { what: 'thing', t: s.t, x: 75, y: 92, k: s.t === 'rug' || s.t === 'table' ? 1.9 : 1.6 }]);
+  if (s.kind === 'photo') return whole([{ what: 'room' }, ...s.wall.map((t, i) => ({ what: 'thing', t, x: OP3_WALL_X[i], y: 62, k: 1 })), ...s.floor.map((t, i) => ({ what: 'thing', t, x: OP3_FLOOR_X[i], y: 97, k: 1 }))]);
+  const things = [...s.wall, ...s.floor].map((t) => ({ what: 'flat', t, ...op3MapAt(s.room, t) }));
+  return whole([{ what: 'plan' }, ...things, ...(s.star ? [{ what: 'star', ...op3StarAt(s.room, s.star) }] : []), ...(s.ring ? [{ what: 'ring', ...op3MapAt(s.room, s.ring), rx: s.ring === 'rug' || s.ring === 'table' ? 31 : 25, ry: s.ring === 'rug' || s.ring === 'table' ? 25 : 15 }] : [])]); };
+// A tile or a picture said as its lines say it (describeChoice, and a screen reader). A map says what stands along its wall in order, and
+// never where its star is by the words of the answer: it says the thing the star is by, which is what a child sees.
+const op3List = (ns) => (ns.length < 3 ? ns.join(' and ') : `${ns.slice(0, -1).join(', ')} and ${ns[ns.length - 1]}`);
+const op3RoomSaid = (s) => `${op3List(s.wall.map((t) => OP3_THINGS[t].name))} along the wall, and ${op3List(s.floor.map((t) => OP3_THINGS[t].name))} on the floor`;
+const op3SaidOf = (s) => (s.kind === 'school' ? OP3_SCHOOL[s.t].name : s.kind === 'do' ? OP3_SCHOOL[s.t].doing.toLowerCase() : s.kind === 'land' ? OP3_LAND[s.t].name : s.kind === 'model' ? `the ${OP3_LAND[s.t].model}` : s.kind === 'mark' ? OP3_MARKS[s.t].name : s.kind === 'thing' ? OP3_THINGS[s.t].name
+  : s.kind === 'several' ? op3List(s.of.map(op3SaidOf)) : s.kind === 'photo' ? `the photo with ${op3RoomSaid(s)}` : s.star ? `the map with a star ${OP3_SPOTS[s.star]}` : s.ring ? `the map with a ring around one thing` : `the map with ${op3RoomSaid(s)}`);
+export const op3Said = (c) => { const tok = op3Of(c); return tok ? op3SaidOf(op3Read(tok)) : null; };
+// The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows).
+const OP3_HEARD = { playground: 'playground|slide', blocks: 'blocks?', books: 'books?', sink: 'sink', cubbies: 'cubb(?:y|ies)', 'do playground': 'slide', 'do blocks': 'build(?:ing)?', 'do books': 'look(?:ing)?', 'do sink': 'wash(?:ing)?', 'do cubbies': 'coats?', hill: 'hills?', mountain: 'mountains?', river: 'rivers?', lake: 'lakes?', ocean: 'ocean', park: 'parks?', 'model hill': 'little pile', 'model mountain': 'tall pile', 'model river': 'long blue', 'model lake': 'round blue', 'model ocean': 'big blue', 'model park': 'green paper', tower: 'water tower', bridge: 'bridge', clock: 'clock tower', bird: 'bird', car: 'car', cloud: 'cloud', flower: 'flower', rug: 'rug', table: 'table', shelf: 'shelf', door: 'door', photo: 'photo', map: 'maps?', star: 'star|teddy' };
+export const op3Heard = (w) => (op3Own(OP3_HEARD, w) ? OP3_HEARD[w] : null);
+const op3NounsOf = (s) => (s.kind === 'several' ? s.of.flatMap(op3NounsOf) : s.kind === 'do' || s.kind === 'model' ? [`${s.kind} ${s.t}`] : s.kind === 'photo' ? ['photo'] : s.kind === 'map' ? ['map', ...(s.star ? ['star', ...(s.star === 'between' ? OP3_FLOOR : [s.star])] : []), ...(s.ring ? [s.ring] : [])] : [s.t]);
+export const op3Nouns = (v) => { const s = v && typeof v.show === 'string' ? op3Read(v.show) : null; return s ? op3NounsOf(s) : []; };
+
+// The banks. A question's shape, once; every reason after a wrong tap says why the tapped one does not fit.
+const op3T = (t) => `place:${t}`; const op3Cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+const op3Ask = (rng, { story = null, prompt, choices, answer, key, across = {}, explain, show = null, whyNot }) => ({ type: 'choice', story, prompt, choices: choices.includes('Yes') ? yesNo(rng) : shuffle(rng, choices), answer, aboutWords: [key], ...across, explain,
+  visual: show ? { kind: 'place', show } : null, explainVisual: null, whyNot, alsoRight: [] });
+const op3Others = (rng, all, not, n) => shuffle(rng, all.filter((x) => !not.includes(x))).slice(0, n);
+const op3YesNo = (rng, { q, yes, show, key, across, say, means, but }) => { const wrong = yes ? 'No' : 'Yes'; return op3Ask(rng, { prompt: q, show, choices: ['Yes', 'No'], answer: yes ? 'Yes' : 'No', key, across, explain: `${yes ? 'Yes' : 'No'}. ${say}`, whyNot: { [wrong]: { name: wrong, why: `would mean ${means}, but ${but}.` } } }); };
+const OP3_PLACES = Object.keys(OP3_SCHOOL);
+// Places at school. What one bank's card tells, another does not ask: which place is which (is) between the which and the yes or no banks,
+// each of them asking for what the told bank said too, and what we do there (do) between the go, the do and the yes or no banks. The told
+// bank asks for nothing another said, since which place came first is in its own story, so a longer round always has it to turn to. Each question of a bank shows one school's places, this
+// one or the other (.b), so a place is known by what it has and not by one drawing.
+// Which one is it? By its name, or by a thing that is there. Keyed by the place.
+function op3Which(rng) { const t = pick(rng, OP3_PLACES); const P = OP3_SCHOOL[t]; const b = rng() < 0.5 ? '.b' : ''; const tok = (x) => op3T(`school.${x}${b}`); const wrong = op3Others(rng, OP3_PLACES, [t], 2);
+  return op3Ask(rng, { prompt: rng() < 0.5 ? `${P.many ? 'Which ones are' : 'Which one is'} ${P.name}?` : P.where, choices: [t, ...wrong].map(tok), answer: tok(t), key: `op3 which ${t}`, across: acrossBanks('which', ['told', 'yesno'], [`is ${t}`]), explain: `${op3Cap(P.name)}. ${op3Cap(P.has)}.`,
+    whyNot: Object.fromEntries(wrong.map((w) => [tok(w), { name: op3Cap(OP3_SCHOOL[w].name), why: `${OP3_SCHOOL[w].many ? 'are' : 'is'} where we ${OP3_SCHOOL[w].we}.` }])) }); }
+// Where does she go? What Umi wants to do is heard. Keyed by the place.
+function op3Go(rng) { const t = pick(rng, OP3_PLACES); const P = OP3_SCHOOL[t]; const b = rng() < 0.5 ? '.b' : ''; const tok = (x) => op3T(`school.${x}${b}`); const wrong = op3Others(rng, OP3_PLACES, [t], 2);
+  return op3Ask(rng, { story: `Umi wants to ${pick(rng, P.go)}.`, prompt: 'Where does she go?', choices: [t, ...wrong].map(tok), answer: tok(t), key: `op3 go ${t}`, across: acrossBanks('go', ['do', 'yesno'], [`do ${t}`]), explain: `${op3Cap(P.name)}. ${P.keep || `We ${P.we} ${P.at}.`}`,
+    whyNot: Object.fromEntries(wrong.map((w) => [tok(w), { name: op3Cap(OP3_SCHOOL[w].name), why: `${OP3_SCHOOL[w].many ? 'are' : 'is'} where we ${OP3_SCHOOL[w].we}.` }])) }); }
+// What do we do here? A place is shown, and three things children do. Where do we do this? The other way round. Keyed by the place.
+function op3Do(rng) { const t = pick(rng, OP3_PLACES); const P = OP3_SCHOOL[t]; const b = rng() < 0.5 ? '.b' : ''; const here = rng() < 0.5; const tok = (x) => op3T(here ? `do.${x}` : `school.${x}${b}`); const wrong = op3Others(rng, OP3_PLACES, [t], 2);
+  return op3Ask(rng, { prompt: here ? 'What do we do here?' : 'Where do we do this?', show: here ? `school.${t}${b}` : `do.${t}`, choices: [t, ...wrong].map(tok), answer: tok(t), key: `op3 do ${t}`, across: acrossBanks('do', ['go', 'yesno'], [`do ${t}`]), explain: `${here ? P.doing : op3Cap(P.name)}. We ${P.we} ${P.at}.`,
+    whyNot: Object.fromEntries(wrong.map((w) => [tok(w), here ? { name: OP3_SCHOOL[w].doing, why: `is what we do ${OP3_SCHOOL[w].at}.` } : { name: op3Cap(OP3_SCHOOL[w].name), why: `${OP3_SCHOOL[w].many ? 'are' : 'is'} where we ${OP3_SCHOOL[w].we}.` }])) }); }
+// Where is she now? Where did she go first? Two places heard in order, both on the tiles with a third she did not go to, each asked half
+// the time, so neither the first nor the last place heard is always right. Keyed by the place asked for.
+function op3Told(rng) { const [a, c] = op3Others(rng, OP3_PLACES, [], 2); const w = pick(rng, OP3_PLACES.filter((x) => x !== a && x !== c)); const now = rng() < 0.5; const t = now ? c : a; const o = now ? a : c; const tok = (x) => op3T(`school.${x}`); const is = (x) => (OP3_SCHOOL[x].many ? 'are' : 'is');
+  return op3Ask(rng, { story: `Listen. First, Umi goes to ${OP3_SCHOOL[a].name}. Then she goes to ${OP3_SCHOOL[c].name}.`, prompt: now ? 'Where is she now?' : 'Where did she go first?', choices: [a, c, w].map(tok), answer: tok(t), key: `op3 told ${[a, c].sort().join(' ')}`, across: acrossBanks('told', [], [`is ${t}`]),
+    explain: `${op3Cap(OP3_SCHOOL[t].name)}. ${now ? 'She is there now.' : 'She went there first.'}`, whyNot: { [tok(o)]: { name: op3Cap(OP3_SCHOOL[o].name), why: `${is(o)} where she ${now ? 'went first' : 'is now'}.` }, [tok(w)]: { name: op3Cap(OP3_SCHOOL[w].name), why: `${is(w)} not where she went.` } } }); }
+// Yes or no over one place. In plain terms: two places are taken together, one is shown and one is asked about, each half the time, so the
+// four questions of a pair are Yes as often as No by their words and by their picture, and the pair steps aside whole when a card has told
+// either place. Is this the sink? or Do we wash our hands here? Keyed by the pair and the way it asks.
+function op3YesNo3(rng) { const [a, b] = op3Others(rng, OP3_PLACES, [], 2); const shown = rng() < 0.5 ? a : b; const asked = rng() < 0.5 ? a : b; const is = rng() < 0.5; const yes = shown === asked; const S = OP3_SCHOOL[shown]; const A = OP3_SCHOOL[asked]; const th = (P) => (P.many ? 'these are' : 'this is'); const k = [a, b].sort().join(' '); const facts = [a, b].map((x) => `${is ? 'is' : 'do'} ${x}`); const look = rng() < 0.5 ? '.b' : '';
+  return op3YesNo(rng, { q: is ? `${A.many ? 'Are these' : 'Is this'} ${A.name}?` : `Do we ${A.we} here?`, yes, show: `school.${shown}${look}`, key: `op3 yesno ${is ? 'is' : 'do'} ${k}`, across: acrossBanks('yesno', is ? ['which', 'told'] : ['go', 'do'], facts), say: is ? `${op3Cap(th(S))} ${S.name}.` : `We ${S.we} ${S.at}.`,
+    means: is ? `${th(A)} ${yes ? 'not ' : ''}${A.name}` : `we ${yes ? 'do not ' : ''}${A.we} here`, but: S.has }); }
+
+// Hills, rivers and parks. The six places, each with a model; a card that names one steps the other banks around it.
+const OP3_LANDS = Object.keys(OP3_LAND);
+const op3LandWhy = (rng, wrong, tok) => Object.fromEntries(wrong.map((w) => [tok(w), { name: op3Cap(OP3_LAND[w].name), why: `${OP3_LAND[w].fact}.` }]));
+// Which one is the river? By its name. Which one is it? By what tells it from the rest, heard. Each keyed by the place.
+function op3LandWhich(rng, clue) { const t = pick(rng, OP3_LANDS); const P = OP3_LAND[t]; const b = rng() < 0.5 ? '.b' : ''; const tok = (x) => op3T(`land.${x}${b}`); const wrong = op3Others(rng, OP3_LANDS, [t], 2); const me = clue ? 'tell' : 'which';
+  return op3Ask(rng, { story: clue ? `Listen. ${pick(rng, P.clue)}` : null, prompt: clue ? 'Which one is it?' : `Which one is ${P.name}?`, choices: [t, ...wrong].map(tok), answer: tok(t), key: `op3 ${me} ${t}`, across: acrossBanks(me, ['which', 'tell', 'model', 'yesno'].filter((x) => x !== me), [`is ${t}`]),
+    explain: `${op3Cap(P.name)}. ${op3Cap(P.a)} ${P.fact}.`, whyNot: op3LandWhy(rng, wrong, tok) }); }
+// Which model shows this? A real place is shown and three models of sand and blue paper; and What does this model show? the other way
+// round. Neither names the place, so a child must see what the two share. Its card names
+// the place, so the other banks ask for what it said; it asks for nothing they said, since no other card shows a model. Keyed by the place.
+function op3Model(rng) { const t = pick(rng, OP3_LANDS); const P = OP3_LAND[t]; const b = rng() < 0.5 ? '.b' : ''; const real = rng() < 0.5; const tok = (x) => op3T(real ? `model.${x}` : `land.${x}${b}`); const wrong = op3Others(rng, OP3_LANDS, [t], 2);
+  return op3Ask(rng, { prompt: real ? 'Which model shows this?' : 'What does this model show?', show: real ? `land.${t}${b}` : `model.${t}`, choices: [t, ...wrong].map(tok), answer: tok(t), key: `op3 model ${t}`, across: acrossBanks('model', [], [`is ${t}`]),
+    explain: real ? `The ${P.model}. It shows ${P.a}, because ${P.because}.` : `${op3Cap(P.a)}. The ${P.model} shows it, because ${P.because}.`, whyNot: Object.fromEntries(wrong.map((w) => [tok(w), real ? { name: `The ${OP3_LAND[w].model}`, why: `is a model of ${OP3_LAND[w].a}.` } : { name: op3Cap(OP3_LAND[w].name), why: `would be ${OP3_LAND[w].of === 'land' ? 'a ' : ''}${OP3_LAND[w].model}.` }])) }); }
+// A landmark is easy to see and stays in one place. One landmark and one thing that is not, asked both ways, so neither is always right.
+// Keyed by the answer. A mountain can be a landmark too, so no land or water is ever offered here as a thing that is not one.
+const OP3_FIND = ['the park', 'the library', 'the playground'];
+function op3Mark(rng) { const y = pick(rng, ['tower', 'bridge', 'clock']); const n = pick(rng, ['bird', 'car', 'cloud', 'flower']); const good = rng() < 0.5; const help = rng() < 0.5; const Y = OP3_MARKS[y]; const N = OP3_MARKS[n]; const tok = (x) => op3T(`mark.${x}`); const t = good ? y : n;
+  return op3Ask(rng, { story: help ? `Caspian wants to find ${pick(rng, OP3_FIND)} again.` : null, prompt: help ? (good ? 'Which one helps him find it?' : 'Which one does not help him find it?') : good ? 'Which one is a landmark?' : 'Which one is not a landmark?', choices: [y, n].map(tok), answer: tok(t), key: `op3 mark ${t}`,
+    explain: good ? `${op3Cap(Y.name)}. It is easy to see, and it stays in one place.` : `${op3Cap(N.name)}. It ${N.why}.`, whyNot: good ? { [tok(n)]: { name: op3Cap(N.name), why: `${N.why}, so it ${help ? 'does not help him' : 'is not a landmark'}.` } } : { [tok(y)]: { name: op3Cap(Y.name), why: `is easy to see and stays in one place, so it ${help ? 'helps him' : 'is a landmark'}.` } } }); }
+// Yes or no over one piece of land or water, in pairs as Places at school's are: a piece of land and a piece of water (Is this land? Is this
+// water?), two of one kind or a park and high land by name, and the river and the lake by what tells them apart. Each way and each pair comes as often as
+// it does so the six places are each named about as often here, and no place is left over for the other banks. Keyed by the pair and its way.
+const OP3_NEAR = [['hill', 'mountain'], ...[['lake', 'ocean'], ['river', 'ocean'], ['hill', 'park'], ['mountain', 'park']].flatMap((x) => [x, x])]; const OP3_WET = { river: 'Does this water run along?', lake: 'Does this water have land all around it?' };
+function op3YesNo4(rng) { const way = pick(rng, ['of', 'name', 'name', 'name', 'name', 'sign']); const [a, b] = way === 'of' ? [pick(rng, ['hill', 'mountain']), pick(rng, ['river', 'lake', 'ocean'])] : way === 'sign' ? ['river', 'lake'] : pick(rng, OP3_NEAR); const shown = rng() < 0.5 ? a : b; const asked = rng() < 0.5 ? a : b; const yes = shown === asked; const S = OP3_LAND[shown]; const A = OP3_LAND[asked]; const no = yes ? 'not ' : '';
+  return op3YesNo(rng, { q: way === 'of' ? `Is this ${A.of}?` : way === 'sign' ? OP3_WET[asked] : `Is this ${A.a}?`, yes, show: `land.${shown}${rng() < 0.5 ? '.b' : ''}`, key: `op3 yesno ${way} ${a} ${b}`, across: acrossBanks('yesno', ['which', 'tell', 'model'], [`is ${a}`, `is ${b}`]), say: `${op3Cap(S.a)} ${S.fact}.`,
+    means: way === 'of' ? `this is ${no}${A.of}` : way === 'sign' ? `this water does ${no}${asked === 'river' ? 'run along' : 'have land all around it'}` : `this is ${no}${A.a}`, but: way === 'of' ? `${S.a} is ${S.of}` : way === 'sign' && yes ? `this is ${S.a}` : S.sign }); }
+
+// Find it on a map. Six places for the teddy and five things; a card that has told where one is steps the others around it. What a
+// thing looks like on the map (thing) tells nobody where the star is, so that bank stands outside it.
+const OP3_SPOT = Object.keys(OP3_SPOTS); const OP3_THING = Object.keys(OP3_THINGS);
+const op3Ats = (me, ats) => acrossBanks(me, ['find', 'where', 'yesno'].filter((x) => x !== me), ats.map((x) => `at ${x}`));
+// What is this on the map? One shape has a ring around it, and three real things are offered. Keyed by the thing.
+function op3MapThing(rng) { const room = pick(rng, OP3_ROOMS); const t = pick(rng, OP3_THING); const wrong = op3Others(rng, OP3_THING, [t], 2); const tok = (x) => op3T(`thing.${x}`);
+  return op3Ask(rng, { prompt: 'What is this on the map?', show: `map.${room}.ring.${t}`, choices: [t, ...wrong].map(tok), answer: tok(t), key: `op3 thing ${t}`, explain: `${op3Cap(OP3_THINGS[t].name)}. It ${OP3_THINGS[t].map}.`, whyNot: Object.fromEntries(wrong.map((w) => [tok(w), { name: op3Cap(OP3_THINGS[w].name), why: `${OP3_THINGS[w].map}.` }])) }); }
+// Which map shows where it is? Where the teddy is, heard, and three maps of one room with the star in three places. Keyed by the place.
+function op3MapFind(rng) { const room = pick(rng, OP3_ROOMS); const t = pick(rng, OP3_SPOT); const wrong = op3Others(rng, OP3_SPOT, [t], 2); const tok = (x) => op3T(`map.${room}.at.${x}`);
+  return op3Ask(rng, { story: `The teddy is ${OP3_SPOTS[t]}.`, prompt: 'Which map shows where it is?', choices: [t, ...wrong].map(tok), answer: tok(t), key: `op3 find ${t}`, across: op3Ats('find', [t]), explain: `This map. The star is ${OP3_SPOTS[t]}.`, whyNot: Object.fromEntries(wrong.map((w) => [tok(w), { name: 'This map', why: `has the star ${OP3_SPOTS[w]}.` }])) }); }
+// Where is the teddy? The star is shown, and three places are said. Keyed by the place.
+function op3MapWhere(rng) { const room = pick(rng, OP3_ROOMS); const t = pick(rng, OP3_SPOT); const wrong = op3Others(rng, OP3_SPOT, [t], 2); const say = (x) => op3Cap(OP3_SPOTS[x]);
+  return op3Ask(rng, { story: 'The star shows the teddy.', prompt: 'Where is the teddy?', show: `map.${room}.at.${t}`, choices: [t, ...wrong].map(say), answer: say(t), key: `op3 where ${t}`, across: op3Ats('where', [t]), explain: `${say(t)}. The star is there.`, whyNot: Object.fromEntries(wrong.map((w) => [say(w), { name: say(w), why: 'is not right, because there is no star there.' }])) }); }
+// Which map shows this room? A photo and three maps; and Which photo shows this room? a map and three photos. The two wrong ones are any two
+// other rooms of the table. A reason says one thing that is not the same, never where the right one has it. Keyed by the room's wall.
+const op3RoomWhy = (R, W, is) => { const r = R.split('.'); const w = W.split('.'); const ends = [r[0], r[2]].map((x) => OP3_THINGS[x].name).join(' and ');
+  if (w[1] !== r[1]) return `has ${OP3_THINGS[w[1]].name} in the middle of the wall, and the ${is} does not.`; return w[0] !== r[0] ? `has ${ends} the other way round.` : 'has the rug and the table the other way round.'; };
+function op3MapRoom(rng) { const room = pick(rng, OP3_ROOMS); const wrong = op3Others(rng, OP3_ROOMS, [room], 2); const toMap = rng() < 0.5; const [is, of] = toMap ? ['photo', 'map'] : ['map', 'photo']; const tok = (x) => op3T(`${of}.${x}`);
+  return op3Ask(rng, { prompt: `Which ${of} shows this room?`, show: `${is}.${room}`, choices: [room, ...wrong].map(tok), answer: tok(room), key: `op3 room ${room}`, explain: `This ${of}. It has the same things in the same places.`, whyNot: Object.fromEntries(wrong.map((w) => [tok(w), { name: `This ${of}`, why: op3RoomWhy(room, w, is) }])) }); }
+// Yes or no. The teddy's place, in pairs as before (Is the teddy on the rug?); and where a thing stands along the wall: Is the sink next to
+// the door? (yes when nothing is between them) and Is the sink between the shelf and the door? Each asked over rooms where it is so and
+// where it is not, half and half.
+function op3YesNoMap(rng) { const way = pick(rng, ['at', 'at', 'next', 'mid']); const yes = rng() < 0.5; const N = (t) => OP3_THINGS[t].name;
+  if (way === 'at') { const [a, b] = op3Others(rng, OP3_SPOT, [], 2); const asked = yes ? a : b; return op3YesNo(rng, { q: `Is the teddy ${OP3_SPOTS[asked]}?`, yes, show: `map.${pick(rng, OP3_ROOMS)}.at.${a}`, key: `op3 yesno at ${[a, b].sort().join(' ')}`, across: op3Ats('yesno', [a, b]), say: `The star is ${OP3_SPOTS[a]}.`, means: `the teddy is ${yes ? 'not ' : ''}there`, but: yes ? 'the star shows it there' : `the star is ${OP3_SPOTS[a]}` }); }
+  const room = pick(rng, OP3_ROOMS); const [x, y, z] = room.split('.');
+  if (way === 'next') { const [a, b] = shuffle(rng, yes ? [y, pick(rng, [x, z])] : [x, z]); return op3YesNo(rng, { q: `Is ${N(a)} next to ${N(b)}?`, yes, show: `map.${room}`, key: `op3 yesno next ${[a, b].sort().join(' ')}`, across: {}, say: yes ? 'They are side by side.' : `${op3Cap(N(y))} is between them.`, means: yes ? 'they are not side by side' : `${N(a)} is side by side with ${N(b)}`, but: yes ? `nothing is between ${N(a)} and ${N(b)}` : `${N(y)} is between them` }); }
+  const m = yes ? y : pick(rng, [x, z]); const [a, b] = OP3_WALL.filter((t) => t !== m); return op3YesNo(rng, { q: `Is ${N(m)} between ${N(a)} and ${N(b)}?`, yes, show: `map.${room}`, key: `op3 yesno mid ${m}`, across: {}, say: `${op3Cap(N(y))} is in the middle.`, means: `${N(m)} is ${yes ? 'not ' : ''}in the middle`, but: yes ? 'it has one on each side' : `${N(y)} is in the middle` }); }
+Object.assign(GENERATORS, {
+  'p3-school-which': (rng) => op3Which(rng), 'p3-school-go': (rng) => op3Go(rng), 'p3-school-do': (rng) => op3Do(rng), 'p3-school-told': (rng) => op3Told(rng), 'p3-school-yesno': (rng) => op3YesNo3(rng),
+  'p4-land-which': (rng) => op3LandWhich(rng, false), 'p4-land-tell': (rng) => op3LandWhich(rng, true), 'p4-land-model': (rng) => op3Model(rng), 'p4-land-mark': (rng) => op3Mark(rng), 'p4-land-yesno': (rng) => op3YesNo4(rng),
+  'p4-map-thing': (rng) => op3MapThing(rng), 'p4-map-find': (rng) => op3MapFind(rng), 'p4-map-where': (rng) => op3MapWhere(rng), 'p4-map-room': (rng) => op3MapRoom(rng), 'p4-map-yesno': (rng) => op3YesNoMap(rng),
+});
 // ---- Pass OO (engineer EA4): how living things grow and change (PK3 and PK4 VI.C.2, Babies grow up and How living things change). In
 // plain terms: a living thing drawn at each step of its life, a kitten and then a cat, an egg, a chick and then a hen, and three toys that
 // never grow. Every answer is read from the tables below, never written per question: the steps of each life in their order (OO4_LIVES), the
@@ -54753,6 +55094,8 @@ export function describeChoice(choice, q = null) {
   const shopSaid = op2Said(raw); if (shopSaid) return shopSaid;
   // Problems and ways to fix them, and the bridge of pre-K 4 (pass OO, engineer EB4), said as their lines say them.
   const fixSaid = oo9Said(raw); if (fixSaid) return fixSaid;
+  // A place at school, land or water, a model, a landmark, or a room as a photo or a map (pass OO, engineer EC3), said as their lines say it.
+  const placeSaid = op3Said(raw); if (placeSaid) return placeSaid;
   const m = /^dots:(\d+)$/.exec(raw);
   if (m) return `the group with ${m[1]}`;
   // A group of two parts (pass OE, engineer E4), named by both parts' counts and colors, as its picture draws them.

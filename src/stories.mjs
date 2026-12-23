@@ -14094,6 +14094,9 @@ export const COLOR_PAGES = {
   // Find a way to fix it's and Plan it, build it, test it's coloring pages (pass OO, engineer EB4).
   'find-a-way-to-fix-it': ['D401', 'A wide couch with a big round ball under it, and a long tube lying on the floor in front of the couch, drawn as an outline to color'],
   'plan-build-test': ['D402', 'A toy truck on a little bridge, a flat strip lying across two big square blocks, with a big ball beside one block, drawn as an outline to color'],
+  'at-the-store': ['D406', 'A little bakery with a striped awning, one big loaf of bread and one round cake in its window, one paper bag on the step by the door, drawn as an outline to color'],
+  'what-people-need': ['D407', 'A big glass of water, a plate with a bowl of soup and a slice of bread, a coat with a big zipper and a little house with a chimney, drawn as an outline to color'],
+  'things-we-buy': ['D408', 'A city bus at a bus stop, a bench beside it with a paper bag of bread and a pair of shoes on the seat, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

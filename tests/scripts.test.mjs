@@ -140,6 +140,8 @@ const PICTURE_NAMES = {
   weather: { every: true, unnamed: (h, said) => L.on2Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.on2Heard(t)})\\b`, 'i').test(said)).map((t) => `the ${t}`) },
   // The science tools (pass OO, engineer EA1): a line showing a tool, what is in a cup, a ribbon or a thing looked at names it.
   tool: { every: true, unnamed: (h, said) => L.oo1Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo1Heard(t)})\\b`, 'i').test(said)).map((t) => `the ${t}`) },
+  // A thing seen closely (pass OO, engineer EA2): a line showing one names its subject (the puddle, the prints), by oo2SeenHeard.
+  seen: { every: true, unnamed: (h, said) => (new RegExp(`\\b(?:${L.oo2SeenHeard(h.show)})\\b`, 'i').test(said) ? [] : [`the ${h.show}`]) },
 };
 // Every other kind a lesson line shows, with its reason: none is a drawn thing a word names. A pair and a row are on neither list, since
 // they only hold other pictures, which the judge walks into.

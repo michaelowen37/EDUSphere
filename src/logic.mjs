@@ -44844,7 +44844,7 @@ function on1Change(rng) { const dir = pick(rng, ON1_SIDES); const who = pick(rng
   // test's limit), and never what comes of it: "his hands stop it" named the still ball while it and another tile were open (pass ON's
   // round one, B3's S4).
   const does = { hands: 'he catches it', foot: 'he kicks it', none: 'he steps out of its way' };
-  const why = { same: who === 'none' ? '' : `would need nothing in its way, but ${does[who]}.`, back: `would need a kick, but ${does[who]}.`, still: `would need hands or feet to stop it, but ${does[who]}.` };
+  const why = { same: who === 'none' ? '' : `would need nothing in its way, but ${does[who]}.`, back: `would need a kick, but ${does[who]}.`, still: `needs hands or feet to stop it, but ${does[who]}.` };
   return { type: 'choice', story: `The ball rolls toward Hiro. ${ON1_MEET[who]}`, prompt: 'Which picture shows the ball now?', choices: shuffle(rng, Object.values(tiles)), answer, aboutWords: [`on1 change ${who}`], ...acrossBanks('change', ['yesno'], [`meets ${who}`]),
     explain: `${name[k]}. ${on1Cap(did[who])}.`, visual: { kind: 'move', show: `meet.ball.${dir}.${who}` }, explainVisual: null,
     whyNot: Object.fromEntries(Object.entries(tiles).filter(([x]) => x !== k).map(([x, c]) => [c, { name: name[x], why: why[x] }])), alsoRight: [] }; }

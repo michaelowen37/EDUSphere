@@ -14385,6 +14385,9 @@ export const COLOR_PAGES = {
   'people-i-know': ['D403', 'A smiling grandpa with a beard holding hands with a small girl with two puffs of hair, both inside one big picture frame, drawn as an outline to color'],
   'things-my-family-does': ['D404', 'A big round cake with two flowers on top, a guitar standing on one side of it and two maracas on the other, drawn as an outline to color'],
   'alike-and-different-families': ['D405', 'A big diamond kite with a tail beside a round paper lantern hanging from a stick, with a teapot under them, drawn as an outline to color'],
+  'at-the-store': ['D406', 'A little bakery with a striped awning, one big loaf of bread and one round cake in its window, one paper bag on the step by the door, drawn as an outline to color'],
+  'what-people-need': ['D407', 'A big glass of water, a plate with a bowl of soup and a slice of bread, a coat with a big zipper and a little house with a chimney, drawn as an outline to color'],
+  'things-we-buy': ['D408', 'A city bus at a bus stop, a bench beside it with a paper bag of bread and a pair of shoes on the seat, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

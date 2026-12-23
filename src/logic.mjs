@@ -4675,7 +4675,7 @@ export function dotsTooClose(points, gap = DOT_GAP) {
 }
 // A pre-K screen is grouped by the skill being practised rather than by subject: a three-year-old
 // knows what colors are, not what mathematics is. Every other grade groups by subject as before.
-export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Finding out', 'Living things', 'Our Earth', 'Building', 'My world', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // My world: pass OO (engineer EC1, VII.A's people and families, the first of Domain VII, after Building)   // Our Earth: pass OO (engineer EB1, VI.D.1's rocks, soil, sand and water, after Living things)   // Our Earth: pass OO (engineer EB2, VI.D.4's caring for the environment, after Living things)   // Building: pass OO (engineer EB3, VI.E.1's building with materials and tools, after Living things, or after Our Earth where that stands)   // Building: pass OO (engineer EB4, VI.E.2's problems and solutions, after Living things)   // Finding out: pass OO (engineer EA1, VI.A.1's simple science tools, after Moving)   // Finding out: pass OO (VI.A's scientific inquiry, after Moving)   // Finding out: pass OO (engineer EA3, VI.A.3's simple investigations, after Moving)   // Living things: pass OO (engineer EA4, VI.C.2's babies that grow up and lives in order, after Moving)   // Living things: pass OO (engineer EA5, VI.C.3's care and needs of plants and animals, after Moving)   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
+export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Finding out', 'Living things', 'Our Earth', 'Building', 'My world', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // My world: pass OO (engineer EC1, VII.A's people and families, the first of Domain VII, after Building)   // My world: pass OO (engineers EC1, EC2 and EC3, Domain VII's people, needs, stores and places, after Building)   // Our Earth: pass OO (engineer EB1, VI.D.1's rocks, soil, sand and water, after Living things)   // Our Earth: pass OO (engineer EB2, VI.D.4's caring for the environment, after Living things)   // Building: pass OO (engineer EB3, VI.E.1's building with materials and tools, after Living things, or after Our Earth where that stands)   // Building: pass OO (engineer EB4, VI.E.2's problems and solutions, after Living things)   // Finding out: pass OO (engineer EA1, VI.A.1's simple science tools, after Moving)   // Finding out: pass OO (VI.A's scientific inquiry, after Moving)   // Finding out: pass OO (engineer EA3, VI.A.3's simple investigations, after Moving)   // Living things: pass OO (engineer EA4, VI.C.2's babies that grow up and lives in order, after Moving)   // Living things: pass OO (engineer EA5, VI.C.3's care and needs of plants and animals, after Moving)   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
 // The experiments that belong under a lesson: those marked with its module id.
 export function experimentsForModule(moduleId) { return Object.values(EXPERIMENTS).flat().filter((e) => e.moduleId === moduleId); }
 // The play clock by age, the one place its numbers live: a coloring page or a game runs for playSecondsFor and then rests for
@@ -7928,6 +7928,60 @@ function PREK3_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.A.2 (recognizes characteristics of family traditions, cultural influences, and community celebrations, including food, music, and clothing.), in part, since the lesson teaches that what a family does again and again is a tradition, with the food, the music and the clothes of two days of one made family, Saturday supper and Grandma\'s birthday party, and of one community celebration, the town\'s parade, and asks the child which one we eat, play for music or wear, what the family eats, plays and wears on each day, which day a thing is for, which one goes with two others, and yes or no about each and about what comes again and again, with a turn to tell a grown-up about something one\'s own family does, while the child\'s own family\'s traditions and the cultures that shape them are the child\'s own to tell, which the app never asks for, hears or keeps, and no culture is named (EARMARKS E12), and Head Start ELOF Goal P-SE 11 (has sense of belonging to family, community, and other groups), whose 36 to 48 month progression reads "Communicates feeling a sense of belonging to family and an emerging sense of connections to other communities through words or other forms of expression, such as drawing a picture of their family or sharing a special object related to their cultural heritage.", in part, since the lesson teaches that Gael belongs to his family and to his town, while communicating a sense of belonging, in words, a picture or a special object, is the child\'s own.'],
     generators: ['p3-fam-sort', 'p3-fam-have', 'p3-fam-day', 'p3-fam-with', 'p3-fam-yesno'],
+  },
+  // At the store (pass OO, engineer EC2; TEA's 2027 recommendations, PK3 VII.B.2, "explores the concepts of being a customer.", in part; the
+  // lead's brief, engineer EC2's words). In plain terms: a customer is a person who buys something, the store helper sells it, buying goes in
+  // three steps (we choose, we pay, we take it home), and each store sells its own things. It leaves the word consumer, services and work to
+  // pre-K 4 (Things we buy, help we pay for), and needing and wanting to pre-K 4 and kindergarten. No price is named and no family has more or
+  // less; a child stays close to its grown-up. Every answer is read from the OP2 block (OP2_STORES, OP2_STEPS, OP2_STORE_SETS), never written
+  // per question, and each way its banks ask is modeled on a line with the answer next. The child's own being a customer, which the app
+  // cannot see, waits (EARMARKS E12), and the turn asks for it in pretend. Etta and her dad, a new name read against every early-years name,
+  // buy bread in the painting, P287, on the first line. The turn, line 17, shows no picture; every other line shows what it names, drawn by
+  // OP2Shop (kind shop) in src/ui.jsx.
+  {
+    id: 'at-the-store',
+    skill: 'My world',
+    order: 58,
+    requiresWhy: 'At the store says who buys, who sells, the three steps and what each store sells in its own lines, so it needs no lesson first.',
+    title: 'At the store',
+    tagline: 'We choose it, we pay for it, and we take it home',
+    lesson: {
+      paragraphs: ['A customer is a person who buys something. The store helper sells it, and puts it in a bag, too.',
+        'Buying goes in three steps. First we choose something, next we pay for it, and last we take it home. Until we pay, it belongs to the store.',
+        'Each store sells its own things. The bakery sells bread and cake, and the shoe store sells shoes and boots. Go to a grocery store for milk and bananas, and to a bookstore for books!',
+        'At the store, we stay close to our grown-up.'],
+      keyIdea: 'A customer is a person who buys something. We choose it, we pay for it, and then we take it home.',
+      example: { kind: 'shop', show: 'row.choose-bread.pay-bread.home-bread', caption: 'First we choose the bread, next we pay for it, and last we take it home.' },
+      // P287 paints Etta and her dad buying bread from the store helper, on the first line, which names them, the bread and the bakery
+      // (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the bakery and the bread shows.
+      pictures: [{ serial: 'P287', alt: 'A small girl with light-brown hair combed smooth under a yellow daisy clip and fair skin with freckles in a grass-green corduroy dress, standing at a bakery counter and holding her dad\'s hand, her dad right beside her holding out one plain green bill to the store helper, a man with light-brown hair in a tall quiff, a trimmed light-brown beard and fair skin in a slate-blue denim shirt, the store helper behind the counter, a woman with steel-gray hair in a jaw-length wedge cut and deep brown skin in a white blouse and a plain tan apron, holding out one brown loaf of bread in a paper bag, shelves of plain loaves behind her, all three smiling', step: 0 }],
+      script: [
+        { say: 'Etta and her dad want some bread. They walk into the bakery, and it smells so good in there! What will they do at the store?', show: { kind: 'shop', show: 'row.bakery.bread' } },
+        { say: 'Here is the customer. A customer is a person who buys something! The customer has money, and pays for the bread.', show: { kind: 'shop', show: 'buyer-bread' } },
+        { say: 'Here is the store helper, with an apron on. The store helper sells the bread, and puts it in a bag.', show: { kind: 'shop', show: 'helper-bread' } },
+        // The who kind, each of its four ways of asking.
+        { say: 'Which one is the customer? The one with the money, who buys the shoes! Which one is the store helper? The one with the apron, who sells the shoes.', show: { kind: 'shop', show: 'row.buyer-shoes.helper-shoes' } },
+        { say: 'Who pays for the bananas? The customer does! Who puts the frog book in a bag? The store helper does, and the customer says thank you.', show: { kind: 'shop', show: 'row.buyer-bananas.helper-bananas.buyer-frogbook.helper-frogbook' } },
+        { say: 'Buying goes in three steps. First comes choosing, when a hand picks the bread off the shelf. Next, we pay for it. Last of all, we take it home!', show: { kind: 'shop', show: 'row.choose-bread.pay-bread.home-bread' } },
+        // The next kind, once they walk in, once they choose, and once they pay.
+        { say: 'Etta and her dad want shoes, so they walk into the store. What do they do next? They choose the shoes! They have nothing to pay for yet, so paying comes later, and taking them home comes last.', show: { kind: 'shop', show: 'row.choose-shoes.pay-shoes.home-shoes' } },
+        { say: 'Etta chose the bananas. What do they do next? They pay for them, and the store helper has the money. Until they pay, the bananas still belong to the store. After that, they take them home!', show: { kind: 'shop', show: 'row.choose-bananas.pay-bananas.home-bananas' } },
+        { say: 'Etta chose a frog book, and then her dad paid for it. What do they do next? They take the frog book home, because choosing and paying are already done, and now it is theirs!', show: { kind: 'shop', show: 'row.choose-frogbook.pay-frogbook.home-frogbook' } },
+        { say: 'Each store sells its own things. The bakery sells bread and cake. Yum!', show: { kind: 'shop', show: 'row.bakery.bread.cake' } },
+        { say: 'The shoe store sells shoes and boots. They all go on our feet!', show: { kind: 'shop', show: 'row.shoestore.shoes.boots' } },
+        { say: 'The grocery store is full of food. It sells milk and bananas, and many more good things to eat, too.', show: { kind: 'shop', show: 'row.grocery.milk.bananas' } },
+        { say: 'The bookstore sells books. Look, here is a frog book, and here is a truck book!', show: { kind: 'shop', show: 'row.bookstore.frogbook.truckbook' } },
+        // The where kind and the sells kind, each with its answer next.
+        { say: 'Etta and her dad want boots. Which store do they go to? They go to the shoe store, of course! The bookstore sells books, and the bakery sells bread and cake.', show: { kind: 'shop', show: 'row.boots.shoestore.bookstore.bakery' } },
+        { say: 'What can we buy here? This is the grocery store, so we can buy milk! Does this store sell milk? Yes, we see it in the window. Does this store sell shoes? No!', show: { kind: 'shop', show: 'row.grocery.milk' } },
+        // The yes or no kind, its other two ways.
+        { say: 'Are they paying for the bread? Yes, the money goes to the store helper! Are they taking the bread home? No, not yet. Is this the customer, with the money? Yes!', show: { kind: 'shop', show: 'row.pay-bread.buyer-bread' } },
+        { say: 'Now you try, with your grown-up. Play store at home, and you be the customer! Choose something, pay with pretend money, and take it home.', show: null },
+        { say: 'Stay close to your grown-up at the store. The customer chooses the shoes, pays for them, and takes them home. What would you choose?', show: { kind: 'shop', show: 'row.choose-shoes.pay-shoes.home-shoes' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.B.2 (explores the concepts of being a customer.), in part, since the lesson teaches that a customer is a person who buys something and the store helper sells it and puts it in a bag, that buying goes in three steps, we choose, we pay and we take it home, that a thing belongs to the store until we pay, and what four stores sell, a bakery, a shoe store, a grocery store and a bookstore, and asks the child who the customer is, who the store helper is, who pays, who puts a thing in a bag, what they do next, which store they go to, what we can buy at a store, and yes or no about a person, a store and a step, with a turn of the child\'s own to play store with a grown-up, while the child\'s own exploring of being a customer, choosing and paying at a real store or in play, which the app cannot see, waits (EARMARKS E12).'],
+    generators: ['p3-shop-who', 'p3-shop-next', 'p3-shop-where', 'p3-shop-sells', 'p3-shop-yesno'],
   },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
   // terms: counting by rote is saying the numbers in order from memory, starting with one, each number its own word (P-MATH 1's 36 to 48
@@ -12974,6 +13028,114 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.A.2 (identifies similarities and differences in characteristics of family traditions cultural influences, and community celebrations, including food, music, and clothing.), in part, since the lesson teaches what is different and what is the same about the yearly family day of two made families, the food, the music and the clothes of each and what each does with the whole town, and four things both do, drink tea, pick flowers, bring a camera and sing a song, and asks the child which family has a thing, what a family eats, plays, wears or does with the town, which one both families or only one family has, whether what they do is the same or different, and yes or no about each, with a turn to tell a grown-up about a day of one\'s own, while telling how the child\'s own family\'s traditions are like and unlike others\', and the cultures that shape them, is the child\'s own talk, which the app never asks for, hears or keeps, and no culture is named (EARMARKS E13), and Head Start ELOF Goal P-SE 11 (has sense of belonging to family, community, and other groups), whose 48 to 60 month progression reads "Has a sense of belonging to family and community and communicates details about these connections, such as sharing a story about a family gathering, both spontaneously and when prompted by an adult or other child.", in part, since the lesson teaches that Jia and Amadou each belong to a family and to a town and prompts the child to tell a grown-up about a day their own family loves, while communicating such details, spontaneously and when prompted, is the child\'s own talk with a grown-up.'],
     generators: ['p4-fam-whose', 'p4-fam-what', 'p4-fam-both', 'p4-fam-alike', 'p4-fam-yesno'],
+  },
+  // What people need (pass OO, engineer EC2; TEA's 2027 recommendations, PK4 VII.B.1, "identifies basic human needs, including water, food,
+  // clothing, and shelter.", in part; the lead's brief, engineer EC2's words). In plain terms: a need is something we must have to live and
+  // grow; people need water when they are thirsty, food when they are hungry and to grow, clothing to stay warm or shaded, and shelter to be
+  // safe and dry; and a toy is fun and not a need. What living things need, before it, teaches animals' and plants' needs, so this lesson
+  // names no animal and no plant; choosing between needs and wants is kindergarten's Needs and wants. A home is a house, an apartment, a
+  // mobile home or another safe place, and a line says that anyone can need help to get what they need, and that a grown-up you trust can
+  // help. Every answer is read from the OP2 block (OP2_NEEDS, OP2_NOW, OP2_DOING4), never written per question, and each way its banks ask is
+  // modeled on a line with the answer next. The child's own naming of needs in talk waits (EARMARKS E13). Ilan and his dad, a new name read
+  // against every early-years name, are at home in the painting, P288, on the first line. The turn, line 16, shows no picture; every other
+  // line shows what it names, drawn by OP2Shop (kind shop) in src/ui.jsx.
+  {
+    id: 'what-people-need',
+    skill: 'My world',
+    order: 62,
+    requiresWhy: 'What people need says what a need is and names each of the four in its own lines, so it needs no lesson first.',
+    title: 'What people need',
+    tagline: 'Water, food, clothing and a safe place to live',
+    lesson: {
+      paragraphs: ['A need is something we must have to live and grow. People need water, food, clothing and shelter. We need air to breathe, too, and it is all around us.',
+        'We drink water when we are thirsty. Food helps when we are hungry, and it helps us grow, too. Clothing keeps us warm in the cold, and a sun hat gives us shade when the sun is hot.',
+        'Shelter is a safe, dry place to live. It can be a house, an apartment, a mobile home or another safe place.',
+        'A ball or a kite is fun, but we can live and grow without it, so it is not a need.',
+        'Sometimes people need help to get water, food, clothing or a safe place, and that can happen to anyone. You can tell a grown-up you trust.'],
+      keyIdea: 'A need is something we must have to live and grow. People need water, food, clothing and shelter.',
+      example: { kind: 'shop', show: 'row.glass.meal.clothes.house', caption: 'Water, food, clothing and shelter are four things people need.' },
+      // P288 paints Ilan and his dad at their kitchen table with water and food, on the first line, which names them, the water, the food, the
+      // clothing and the home (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the four needs shows.
+      pictures: [{ serial: 'P288', alt: 'A small boy with walnut-brown hair in a floppy center part and olive skin in a turquoise sweater, sitting at a kitchen table with one clear glass of water in both hands, his dad sitting right beside him with one arm around him, a man with walnut-brown hair in a swept-back wave, thin round glasses and olive skin in a burgundy sweater, one plate of rice, beans and orange squash in front of each of them, one small purple coat on a hook by the door, rain on the window behind them, both warm, dry and smiling', step: 0 }],
+      script: [
+        { say: 'Ilan and his dad have water to drink, food to eat, clothing to wear, and a house to live in. Everyone needs these four things!', show: { kind: 'shop', show: 'row.glass.meal.clothes.house' } },
+        { say: 'A need is something we must have to live and grow. Water helps when we are thirsty. Food helps us grow taller, clothing keeps us warm, and shelter keeps us safe. We need air to breathe, too!', show: { kind: 'shop', show: 'row.drinks.grows.warms.sleeps' } },
+        { say: 'We drink water every day. A water bottle holds water, and we can drink from a water fountain, too. Glug, glug!', show: { kind: 'shop', show: 'row.waterbottle.fountain' } },
+        { say: 'Bread, soup and bananas are food. At lunchtime, our tummy rumbles and feels empty. We are hungry, so we need something to eat!', show: { kind: 'shop', show: 'row.bread.soup.bananas' } },
+        { say: 'Clothing is what we wear. When a cold wind blows at the park, a coat and mittens keep us warm. A sun hat gives our face shade when the sun is hot.', show: { kind: 'shop', show: 'row.coat.mittens.sunhat' } },
+        { say: 'Shelter is a safe, dry place to live and sleep. People live here, in a house, an apartment, a mobile home, or another safe place.', show: { kind: 'shop', show: 'row.house.apartment.mobilehome' } },
+        // The kind kind and the why kind, each a question of its bank with its answer next.
+        { say: 'Which need is this? Mittens go on our hands, and we wear them. The need is clothing, like a shirt and pants!', show: { kind: 'shop', show: 'row.mittens.clothes' } },
+        { say: 'What does this do for us? It is a sun hat, so it gives us shade! This picture shows what a coat does. It keeps us warm when it is snowing, and we go outside to play.', show: { kind: 'shop', show: 'row.sunhat.shades.coat.warms' } },
+        // The now kind, two of its stories.
+        { say: 'Ilan ran and played, and now his mouth feels dry, so he wants something to drink. What does he need now? Water! He is thirsty.', show: { kind: 'shop', show: 'row.drinks.glass' } },
+        { say: 'Boom! Thunder rumbles, and a storm is coming. What does Ilan need now? He needs a house, where he can stay safe and dry. When he is sleepy, it is time for bed!', show: { kind: 'shop', show: 'row.sleeps.house' } },
+        { say: 'A ball and a kite are fun. So are a toy car and a drum! But we can live and grow without them, so a toy is not a need.', show: { kind: 'shop', show: 'row.ball.kite.toycar.drum' } },
+        // The not kind, both ways of asking.
+        { say: 'Which one is not a need? The kite, because it is just for fun! Which one helps when we are hungry? The food!', show: { kind: 'shop', show: 'row.kite.meal' } },
+        // The yes or no kind, its two ways.
+        { say: 'Is this a need? No, because we can live and grow without a ball! Is this just for fun? Yes!', show: { kind: 'shop', show: 'ball' } },
+        { say: 'Is this food? Yes, bananas are something good to eat! Is this clothing? No, because we never wear bananas on our heads!', show: { kind: 'shop', show: 'bananas' } },
+        { say: 'Sometimes people need help to get water, food, clothing or a safe home. That can happen to anyone! If you need something, tell a grown-up you trust.', show: { kind: 'shop', show: 'row.glass.meal.clothes.house' } },
+        { say: 'Now you try, with your grown-up. Find something you drink, something you eat and something you wear. Which need is each one?', show: null },
+        { say: 'Water, food, clothing and shelter are needs, because we must have them to live and grow. Which one did you use today?', show: { kind: 'shop', show: 'row.glass.meal.clothes.house' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.B.1 (identifies basic human needs, including water, food, clothing, and shelter.), in part, since the lesson teaches that a need is something we must have to live and grow, that people need water when they are thirsty, food when they are hungry and to grow, clothing to stay warm or shaded, shelter, a safe, dry place to live such as a house, an apartment or a mobile home, and air to breathe, and that a toy is fun and not a need, and asks the child which need a thing is, what Ilan needs now after a small story, what a thing does for us, which one is not a need, and yes or no about a need, a toy, water, food, clothing and a shelter, each identified by a tap, with a turn of the child\'s own to find something to drink, to eat and to wear with a grown-up, while the child\'s own naming of the needs aloud in its own life, which the app cannot see, waits (EARMARKS E13).'],
+    generators: ['p4-basic-kind', 'p4-basic-now', 'p4-basic-why', 'p4-basic-not', 'p4-basic-yesno'],
+  },
+  // Things we buy, help we pay for (pass OO, engineer EC2; TEA's 2027 recommendations, PK4 VII.B.2, "identifies consumers as people who use or
+  // buy goods and services.", in part; the lead's brief, engineer EC2's words). In plain terms: a good is a thing we buy and can hold (bread,
+  // shoes, bananas, a book), a service is work someone does for us (a haircut, a bus ride, a checkup, a bike fixed), and a consumer is a
+  // person who uses or buys them, so the mom who buys the shoes and the child who wears them are both consumers. It follows pre-K 3's At the
+  // store (customer, store helper) and leaves producers and prices to grade 1's Goods and services, whose id is why this one's is
+  // things-we-buy. No price is named. Every answer is read from the OP2 block (OP2_SERVICES, OP2_BOUGHT, OP2_HELP), never written per
+  // question, and each way its banks ask is modeled on a line with the answer next. The child's own pointing out of consumers around it waits
+  // (EARMARKS E13). Paz and Paz's mom, a new name in the early years, always said by name, ride the bus in the painting, P289, on the first
+  // line. The turn, line 17, shows no picture; every other line shows what it names, drawn by OP2Shop (kind shop) in src/ui.jsx.
+  {
+    id: 'things-we-buy',
+    skill: 'My world',
+    order: 63,
+    requiresWhy: 'Things we buy, help we pay for says what a good, a service and a consumer are in its own lines, so it needs no lesson first.',
+    title: 'Things we buy, help we pay for',
+    tagline: 'Goods, services and the people who use them',
+    lesson: {
+      paragraphs: ['A good is a thing we buy and can hold. Bread, shoes, bananas and a book are all goods!',
+        'Sometimes we pay for work someone does for us, and that is called a service. Haircuts, bus rides, checkups and fixing a bike are services.',
+        'A consumer is a person who uses or buys goods and services. When Paz\'s mom buys shoes and Paz wears them, they are both consumers. You are a consumer, too!'],
+      keyIdea: 'A good is a thing we can hold, and a service is work someone does for us. A person who uses or buys them is a consumer.',
+      example: { kind: 'shop', show: 'row.shoes.haircut', caption: 'Shoes are a good, since we can hold them. A haircut is a service, since someone does that work for us.' },
+      // P289 paints Paz and Paz's mom beside the bus with their bread and their shoe box, on the first line, which names them, the bread, the
+      // bus and the haircut (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the three shows.
+      pictures: [{ serial: 'P289', alt: 'A small child with a glossy black shag cut and medium tan skin in a bright orange zip-up jacket, holding a paper bag with one loaf of bread in it, the child\'s mom holding the child\'s other hand, a woman with glossy black hair in a low side knot and medium tan skin in a cornflower-blue coat, one plain shoe box under her arm, both standing well back on a wide sidewalk beside a yellow city bus that has stopped, its door open, the bus driver smiling from the driver\'s seat, a woman with auburn-brown hair tucked up under a navy cap in a navy jacket, all three smiling', step: 0 }],
+      script: [
+        { say: 'Paz and Paz\'s mom have a busy day! They buy bread, they ride the bus, and Paz gets a haircut. They pay for all three.', show: { kind: 'shop', show: 'row.bread.busride.haircut' } },
+        { say: 'Some things we buy, we can hold in our hands and take home. Bread comes warm from the bakery, in a paper bag. Shoes, bananas and a frog book are goods, too! Each one is called a good.', show: { kind: 'shop', show: 'row.bread.shoes.bananas.frogbook' } },
+        { say: 'Sometimes we pay for work someone does for us. That is called a service! Someone cuts hair for a haircut, and someone drives the bus for a bus ride.', show: { kind: 'shop', show: 'row.haircut.busride' } },
+        { say: 'A checkup is a service. A doctor checks that we are well! Fixing a bike is a service, too, since someone does that work for us.', show: { kind: 'shop', show: 'row.checkup.bikefix' } },
+        // The which kind, each of its four ways of asking.
+        { say: 'Which one is a good? The shoes, because we can hold them and take them home! Which one is a service? The haircut, because someone cuts hair for us.', show: { kind: 'shop', show: 'row.shoes.haircut' } },
+        { say: 'Which one is a thing we can hold? The bananas! We can peel them for a snack. Which one is work someone does for us? The bus ride!', show: { kind: 'shop', show: 'row.bananas.busride' } },
+        { say: 'A consumer is a person who uses or buys goods and services. Paz\'s mom buys the new shoes, and Paz wears them on both feet. They are both consumers!', show: { kind: 'shop', show: 'row.buyer-shoes.shoes' } },
+        // The who kind, a service and a store.
+        { say: 'Which one is the consumer? It is the person who gets the haircut, in the big chair! Who does the work? The person who cuts the hair, snip, snip.', show: { kind: 'shop', show: 'row.user-haircut.worker-haircut' } },
+        { say: 'Paz wants a ride across town. This driver drives the bus, and that is work! Which consumer uses the bus? The person who rides it does.', show: { kind: 'shop', show: 'row.worker-busride.user-busride' } },
+        { say: 'Here, the person who gets a checkup is the consumer. The doctor gives the checkup, and listens to a heart. Thump, thump!', show: { kind: 'shop', show: 'row.user-checkup.worker-checkup' } },
+        { say: 'This consumer brings a bike to fix. This person fixes the bike, and now the wheel goes around again!', show: { kind: 'shop', show: 'row.user-bikefix.worker-bikefix' } },
+        { say: 'At a store, this consumer buys the bread, and this consumer buys the shoes. Who does the work? The store helpers do, since they sell the bread and the shoes!', show: { kind: 'shop', show: 'row.buyer-bread.helper-bread.buyer-shoes.helper-shoes' } },
+        // The what kind and the from kind, each with its answer next.
+        { say: 'Listen to this story. Paz and Paz\'s mom paid for something, and now Paz\'s hair is shorter. What did they buy? They bought a haircut, not shoes, because we can buy a service, too!', show: { kind: 'shop', show: 'row.haircut.shoes' } },
+        { say: 'The wheel on Paz\'s bike is bent. Who can help? The person who fixes bikes! The person who drives the bus does a different job.', show: { kind: 'shop', show: 'row.worker-bikefix.worker-busride' } },
+        // The yes or no kind, its two ways.
+        { say: 'Is this a good? Yes, we can hold a frog book, take it home, and read about a frog at bedtime! Is this a service? No!', show: { kind: 'shop', show: 'frogbook' } },
+        { say: 'Is this the consumer? No, because this person drives the bus! Is this person doing the work? Yes!', show: { kind: 'shop', show: 'worker-busride' } },
+        { say: 'Now you try, with your grown-up. Find a good at home that you can hold. Then think of a service, and tell who does that work!', show: null },
+        { say: 'You eat the bread, and you ride the bus. So you are a consumer, too! What good or service did you use today?', show: { kind: 'shop', show: 'row.bread.busride' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.B.2 (identifies consumers as people who use or buy goods and services.), in part, since the lesson teaches that a good is a thing we buy and can hold, such as bread, shoes, bananas or a book, that a service is work someone does for us, a haircut, a bus ride, a checkup or fixing a bike, and that a consumer is a person who uses or buys them, and asks the child which one is a good and which is a service, which person is the consumer and who does the work, what Paz and Paz\'s mom bought after a small story, who can help, who does a service\'s work and which consumer uses it, and yes or no about a good, a service, a consumer and a worker, each identified by a tap, with a turn of the child\'s own to find a good at home and think of a service with a grown-up, while the child\'s own pointing out of consumers around it, itself among them, which the app cannot see, waits (EARMARKS E13).'],
+    generators: ['p4-buy-which', 'p4-buy-who', 'p4-buy-what', 'p4-buy-from', 'p4-buy-yesno'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -48521,6 +48683,199 @@ Object.assign(GENERATORS, {
   'p3-fam-sort': (rng) => op1Sort(rng), 'p3-fam-have': (rng) => op1Have(rng), 'p3-fam-day': (rng) => op1Where(rng), 'p3-fam-with': (rng) => op1With(rng), 'p3-fam-yesno': (rng) => op1YesNo3b(rng),
   'p4-fam-whose': (rng) => op1Whose(rng), 'p4-fam-what': (rng) => op1What(rng), 'p4-fam-both': (rng) => op1Both(rng), 'p4-fam-alike': (rng) => op1Alike(rng), 'p4-fam-yesno': (rng) => op1YesNo4(rng),
 });
+// ---- The store, what people need, and goods and services (pass OO, engineer EC2: At the store, pre-K 3, and What people need and Things
+// we buy, help we pay for, pre-K 4; TEA's 2027 recommendations, VII.B.1 and VII.B.2; the lead's brief, engineer EC2's words). In plain
+// terms: four stores and what each sells, the three steps of buying (choose, pay, take it home), the customer who buys and the store helper
+// who sells; four needs, the shapes each comes in and what each does for us, beside toys that are fun and no need; and things we can hold
+// beside work someone does for us, with the consumer who uses or buys them. Every answer is read from the tables below, never written per
+// question, and every picture is laid out by op2Scene, the screen only drawing what it lists. A token names a picture (shop:bakery):
+//   bread cake shoes boots milk bananas frogbook truckbook      what the stores sell;  bakery shoestore grocery bookstore      the stores
+//   buyer-bread helper-bread                       the person who buys a thing, basket and money in hand, and the one who sells it
+//   choose-bread pay-bread home-bread              the three steps of buying a thing
+//   glass waterbottle fountain, meal soup bread bananas, clothes coat mittens sunhat, house apartment mobilehome      the four needs
+//   drinks grows warms shades sleeps               what each need does for a child;  ball kite toycar drum      four toys
+//   haircut busride checkup bikefix                four services, and user-haircut worker-haircut, the two people in each
+//   row.bakery.bread.cake                          two to four of them side by side
+// The words keep to this: no price, no family with more or less, a home is a house, an apartment, a mobile home or another safe place, and a
+// thing not paid for yet belongs to the store. A grocery store sells bread and cake too, so it never stands beside a bakery.
+export const OP2_STORES = { bakery: ['bread', 'cake'], shoestore: ['shoes', 'boots'], grocery: ['milk', 'bananas'], bookstore: ['frogbook', 'truckbook'] };
+export const OP2_NEEDS = { water: ['glass', 'waterbottle', 'fountain'], food: ['meal', 'soup', 'bread', 'bananas'], clothing: ['clothes', 'coat', 'mittens', 'sunhat'], shelter: ['house', 'apartment', 'mobilehome'] };
+export const OP2_TOYS = ['ball', 'kite', 'toycar', 'drum'];
+// What each need does for a child, and the things that do it.
+export const OP2_DOES = { drinks: ['waterbottle', 'fountain'], grows: ['soup', 'bread', 'bananas'], warms: ['coat', 'mittens'], shades: ['sunhat'], sleeps: ['apartment', 'mobilehome'] };
+export const OP2_SERVICES = ['haircut', 'busride', 'checkup', 'bikefix'];
+const OP2_SOLD = Object.values(OP2_STORES).flat();
+// Each picture's name as a lesson says it, with its little word where it takes one.
+const OP2_NAME = { bread: 'bread', cake: 'cake', shoes: 'shoes', boots: 'boots', milk: 'milk', bananas: 'bananas', frogbook: 'frog book', truckbook: 'truck book', bakery: 'bakery', shoestore: 'shoe store', grocery: 'grocery store', bookstore: 'bookstore',
+  glass: 'glass of water', waterbottle: 'water bottle', fountain: 'water fountain', meal: 'plate of food', soup: 'soup', clothes: 'shirt and pants', coat: 'coat', mittens: 'mittens', sunhat: 'sun hat', house: 'house', apartment: 'apartment building', mobilehome: 'mobile home',
+  ball: 'ball', kite: 'kite', toycar: 'toy car', drum: 'drum', haircut: 'haircut', busride: 'bus ride', checkup: 'checkup', bikefix: 'bike being fixed' };
+const OP2_SCENE_SAID = { drinks: 'a child drinking water', grows: 'a child growing taller', warms: 'a child warm in the snow', shades: 'a child in the shade of a hat', sleeps: 'a child asleep at home, dry in the rain' };
+const OP2_PEOPLE_SAID = { 'user-haircut': 'the person getting a haircut', 'worker-haircut': 'the person who cuts hair', 'user-busride': 'the person riding the bus', 'worker-busride': 'the bus driver', 'user-checkup': 'the person getting a checkup', 'worker-checkup': 'the doctor', 'user-bikefix': 'the person with the bike', 'worker-bikefix': 'the person who fixes bikes' };
+export const op2Own = (o, k) => (typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null);
+const op2Cell = (c) => { const [t, of, more] = String(c).split('-'); if (more !== undefined) return false; if (of === undefined) return !!(op2Own(OP2_NAME, t) || op2Own(OP2_SCENE_SAID, t));
+  return ['buyer', 'helper', 'choose', 'pay', 'home'].includes(t) ? OP2_SOLD.includes(of) || (['buyer', 'helper'].includes(t) && of === 'coat') : ['user', 'worker'].includes(t) && OP2_SERVICES.includes(of); };
+// A token read: the pictures in it, or null for one the screen does not draw.
+export const op2Read = (token) => { const parts = String(token).split('.'); const row = parts[0] === 'row'; const cells = row ? parts.slice(1) : parts;
+  return cells.every(op2Cell) && (row ? cells.length >= 2 && cells.length <= 4 : cells.length === 1) ? cells : null; };
+export const op2Of = (c) => { const m = /^shop:([a-z.-]+)$/.exec(String(c)); return m && op2Read(m[1]) ? m[1] : null; };
+// The box and where each picture's square cell starts in it.
+export const op2Scene = (token) => { const cs = op2Read(token); return cs ? { w: cs.length * 100 + (cs.length - 1) * 10, h: 100, pieces: cs.map((what, i) => ({ what, x: i * 110 })) } : null; };
+const op2One = (c) => { const [t, of] = c.split('-'); if (of === undefined) return op2Own(OP2_SCENE_SAID, t) || `the ${OP2_NAME[t]}`; const n = OP2_NAME[of];
+  return op2Own(OP2_PEOPLE_SAID, c) || { buyer: `the person buying the ${n}`, helper: `the person selling the ${n}`, choose: `choosing the ${n}`, pay: `paying for the ${n}`, home: `taking the ${n} home` }[t]; };
+// A tile or a picture said (describeChoice, and a screen reader).
+export const op2Said = (c) => { const tok = op2Of(c); if (!tok) return null; const all = op2Read(tok).map(op2One); return all.length === 1 ? all[0] : `${all.slice(0, -1).join(', ')} and ${all[all.length - 1]}`; };
+// The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows).
+const OP2_HEARD = { glass: 'water', waterbottle: 'water bottle', fountain: 'water fountain', meal: 'food|meal|eat', clothes: 'shirt|clothing', apartment: 'apartment', house: 'house|home|shelter', busride: 'bus', sunhat: 'sun hat', frogbook: 'frog|books?', truckbook: 'trucks?|truck book', bakery: 'bakery', bananas: 'bananas', drinks: 'drinks?|thirsty', grows: 'grows?|taller', warms: 'warm', shades: 'shade|cool', sleeps: 'safe|asleep|sleeps?', bikefix: 'fix|fixes|fixing|fixed|bike',
+  buyer: 'customers?|consumers?|buys?|pays?', helper: 'helpers?|sells?', choose: 'chooses?|chose|choosing', pay: 'pays?|paid|paying', home: 'home', 'user-haircut': 'haircut|consumer', 'worker-haircut': 'cuts?|snips?|does the work', 'user-busride': 'rides?|consumer', 'worker-busride': 'driver|drives', 'user-checkup': 'checkup|consumer', 'worker-checkup': 'doctor', 'user-bikefix': 'bike|consumer', 'worker-bikefix': 'fix|fixes|worker' };
+export const op2Heard = (n) => op2Own(OP2_HEARD, n) || op2Own(OP2_NAME, n);
+export const op2Nouns = (v) => (v && typeof v.show === 'string' && op2Read(v.show) ? [...new Set(op2Read(v.show).flatMap((c) => (op2Own(OP2_HEARD, c) || !c.includes('-') ? [c] : c.split('-'))))] : []);
+
+// The banks. Every reason after a wrong tap says what the tapped one is or is for, in the lesson's own words, and never names the answer.
+const op2Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const op2T = (t) => `shop:${t}`;
+const op2The = (t) => op2Cap(`the ${OP2_NAME[t]}`);
+const op2Them = (t) => (['shoes', 'boots', 'bananas'].includes(t) ? 'them' : 'it');
+const op2Are = (t) => (['shoes', 'boots', 'bananas', 'mittens'].includes(t) ? 'are' : 'is');
+const op2Some = (t) => (['shoes', 'boots', 'bananas', 'mittens', 'bread', 'milk'].includes(t) ? OP2_NAME[t] : `a ${OP2_NAME[t]}`);
+const op2Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([t]) => t)].map(op2T)) : yesNo(rng), answer: o.yes === undefined ? op2T(o.answer) : o.yes ? 'Yes' : 'No', aboutWords: [o.key], ...o.across,
+  explain: o.explain, visual: o.show ? { kind: 'shop', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([t, why, name]) => [op2T(t), { name: name || op2The(t), why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+export const op2StoreOf = (good) => Object.keys(OP2_STORES).find((s) => OP2_STORES[s].includes(good)) || null;
+// At the store (pre-K 3). Which one is the customer? The store helper? Who pays? Who puts it in a bag? One thing for sale and two people,
+// the one with the money and the basket and the one with the apron behind the counter, either asked for, so each is right half the time.
+// Keyed by the thing.
+export const OP2_SHOPPING = ['bread', 'shoes', 'bananas', 'frogbook'];
+const op2SaidStores = (s) => `The ${OP2_NAME[s]} sells ${s === 'bookstore' ? 'books' : OP2_STORES[s].map((g) => OP2_NAME[g]).join(' and ')}.`;
+function op2Who3(rng) { const x = pick(rng, OP2_SHOPPING); const n = OP2_NAME[x]; const [prompt, who, explain] = pick(rng, [['Which one is the customer?', 'buyer', `The customer buys the ${n}.`], ['Which one is the store helper?', 'helper', `The store helper sells the ${n}.`], [`Who pays for the ${n}?`, 'buyer', `The customer pays for the ${n}.`], [`Who puts the ${n} in a bag?`, 'helper', `The store helper puts the ${n} in a bag.`]]);
+  const wrong = who === 'buyer' ? [`helper-${x}`, `has an apron on, and sells the ${n}.`, 'This person'] : [`buyer-${x}`, `has money, and buys the ${n}.`, 'This person'];
+  return op2Ask(rng, { prompt, answer: `${who}-${x}`, key: `op2 who ${x}`, across: acrossBanks('who', ['yesno'], [`who ${x}`]), explain, wrong: [wrong] }); }
+// What do they do next, once they walk in, once they choose, once they pay? Three pictures of one thing, chosen, paid for and taken home, each asked for as often as the
+// others. Keyed by the thing.
+export const OP2_STEPS = ['choose', 'pay', 'home'];
+const OP2_STEP_NAME = { choose: 'Choosing', pay: 'Paying', home: 'Taking it home' };
+const op2StepName = (s, x) => (s === 'home' && op2Them(x) === 'them' ? 'Taking them home' : OP2_STEP_NAME[s]);
+function op2Next3(rng) { const x = pick(rng, OP2_SHOPPING); const n = OP2_NAME[x]; const it = op2Them(x); const at = pick(rng, [0, 1, 2]); const some = x === 'frogbook' ? 'a frog book' : n; const own = it === 'them' ? 'belong' : 'belongs';
+  const story = [`Etta and her dad want ${some}. They walk into the store.`, `Etta chose the ${n}.`, `Etta's dad paid for the ${n}.`][at];
+  const explain = [`First of all, they choose the ${n}.`, `Next, they pay for the ${n}.`, `Now the ${n} ${op2Are(x)} theirs, so they take ${it} home.`][at];
+  const why = [[null, 'comes later. They have nothing to pay for yet.', `comes last. The ${n} still ${own} to the store.`], ['comes first, and it is already done.', null, `comes last. The ${n} still ${own} to the store.`], ['comes first, and it is already done.', 'is already done. The store helper has the money.', null]][at];
+  return op2Ask(rng, { story, prompt: 'What do they do next?', answer: `${OP2_STEPS[at]}-${x}`, key: `op2 step ${x}`, across: acrossBanks('next', ['yesno'], [`step ${x}`]), explain, wrong: [0, 1, 2].filter((i) => i !== at).map((i) => [`${OP2_STEPS[i]}-${x}`, why[i], op2StepName(OP2_STEPS[i], x)]) }); }
+// Which store do they go to? And what can we buy here? Three stores, or a store and one thing from each of three. A grocery store sells
+// bread and cake too, so it and a bakery never meet. Keyed by the thing bought, and the second
+// steps aside for a thing the first has told of.
+export const OP2_STORE_SETS = [['bakery', 'shoestore', 'bookstore'], ['grocery', 'shoestore', 'bookstore']];
+function op2Where3(rng) { const S = pick(rng, OP2_STORE_SETS); const s = pick(rng, S); const g = pick(rng, OP2_STORES[s]);
+  return op2Ask(rng, { story: `Etta and her dad want ${op2Some(g)}.`, prompt: 'Which store do they go to?', answer: s, key: `op2 good ${g}`, across: acrossBanks('where', ['yesno'], [`good ${g}`]), explain: op2SaidStores(s), wrong: S.filter((x) => x !== s).map((x) => [x, op2SaidStores(x).replace(/^The [a-z ]+ sells/, 'sells')]) }); }
+function op2Sells3(rng) { const S = pick(rng, OP2_STORE_SETS); const s = pick(rng, S); const g = pick(rng, OP2_STORES[s]);
+  return op2Ask(rng, { prompt: 'What can we buy here?', show: s, answer: g, key: `op2 sold ${g}`, across: acrossBanks('sells', ['yesno', 'where'], [`good ${g}`]), explain: op2SaidStores(s), wrong: S.filter((x) => x !== s).map((x) => { const y = pick(rng, OP2_STORES[x]); return [y, `${op2Are(y)} at the ${OP2_NAME[x]}.`]; }) }); }
+// Yes or no (pre-K 3), three kinds: who one person is, what a store sells, and which step a picture shows. Each is asked over a pair, either
+// one drawn and either one asked, so every picture and every question is Yes half the time, and a set steps aside whole when another
+// bank has told of any of it (acrossBanks, above).
+export const OP2_STORE_PAIRS = [['bakery', 'shoestore'], ['bakery', 'bookstore'], ['grocery', 'shoestore'], ['grocery', 'bookstore']];   // each store twice, so no store's goods are told more than another's
+const OP2_DOING = { choose: (n) => `choosing the ${n}`, pay: (n) => `paying for the ${n}`, home: (n) => `taking the ${n} home` };
+const OP2_DOING_SEEN = { choose: (n) => `a hand picks ${n} off the shelf`, pay: () => 'money goes to the store helper', home: (n, be) => `${n} ${be} at home now` };
+function op2YesNo3(rng) { const OTHERS = ['who', 'next', 'where', 'sells']; const r = rng();
+  if (r < 0.34) { const x = pick(rng, OP2_SHOPPING); const n = OP2_NAME[x]; const who = pick(rng, ['buyer', 'helper']); const ask = pick(rng, ['buyer', 'helper']); const yes = who === ask; const name = ask === 'buyer' ? 'the customer' : 'the store helper'; const seen = who === 'buyer' ? `buys the ${n}` : `sells the ${n}`;
+    return op2Ask(rng, { prompt: `Is this ${name}?`, show: `${who}-${x}`, yes, key: `op2 yesno who ${x}`, across: acrossBanks('yesno', OTHERS, [`who ${x}`]), explain: `${yes ? 'Yes' : 'No'}. This person ${seen}.`, why: `would mean this is ${yes ? 'not ' : ''}${name}, but this person ${seen}.` }); }
+  if (r < 0.67) { const pr = pick(rng, OP2_STORE_PAIRS); const gs = pr.map((s) => pick(rng, OP2_STORES[s])); const i = pick(rng, [0, 1]); const j = pick(rng, [0, 1]); const yes = i === j; const n = OP2_NAME[gs[j]];
+    return op2Ask(rng, { prompt: `Does this store sell ${op2Some(gs[j])}?`, show: pr[i], yes, key: `op2 yesno store ${pr[i]}`, across: acrossBanks('yesno', OTHERS, gs.map((g) => `good ${g}`)), explain: `${yes ? 'Yes' : 'No'}. ${op2SaidStores(pr[i])}`,
+      why: yes ? `would mean this store does not sell ${op2Some(gs[j])}, but we see ${op2Them(gs[j])} in the window.` : `would mean this store sells ${op2Some(gs[j])}, but ${op2SaidStores(pr[i]).replace(/^The/, 'the')}` }); }
+  const x = pick(rng, OP2_SHOPPING); const n = OP2_NAME[x]; const pr = pick(rng, [['choose', 'pay'], ['choose', 'home'], ['pay', 'home']]); const s = pick(rng, pr); const ask = pick(rng, pr); const yes = s === ask;
+  return op2Ask(rng, { prompt: `Are they ${OP2_DOING[ask](n)}?`, show: `${s}-${x}`, yes, key: `op2 yesno step ${x}`, across: acrossBanks('yesno', OTHERS, [`step ${x}`]), explain: `${yes ? 'Yes' : 'No'}. ${op2Cap(OP2_DOING_SEEN[s](`the ${n}`, op2Are(x)))}.`, why: `would mean they are ${yes ? 'not ' : ''}${OP2_DOING[ask](n)}, but ${OP2_DOING_SEEN[s](s === 'home' && op2Them(x) === 'them' ? 'they' : op2Them(x), op2Are(x))}.` }); }
+
+// What people need (pre-K 4). Which need is this? A thing above, and three of the four needs, each shown by one thing the lesson names it with
+// and each asked for as often as the others. Keyed by the thing. Soup is food, but we drink it too, so it is taught and never asked about.
+export const OP2_NEED_TILE = { water: 'glass', food: 'meal', clothing: 'clothes', shelter: 'house' };
+export const OP2_NEED_ITEMS = { water: ['waterbottle', 'fountain'], food: ['bread', 'bananas'], clothing: ['coat', 'mittens', 'sunhat'], shelter: ['apartment', 'mobilehome'] };
+const op2NeedOf = (t) => Object.keys(OP2_NEEDS).find((k) => OP2_NEEDS[k].includes(t)) || null;
+const OP2_IS_NEED = { waterbottle: 'A water bottle holds water, and we drink it.', fountain: 'A water fountain gives us water, and we drink it.', bread: 'Bread is food, and we eat it.', bananas: 'Bananas are food, and we eat them.', coat: 'A coat is clothing, and we wear it.', mittens: 'Mittens are clothing, and we wear them.', clothes: 'A shirt and pants are clothing, and we wear them.', sunhat: 'A sun hat is clothing, and we wear it.', apartment: 'An apartment is a shelter, and people live in it.', mobilehome: 'A mobile home is a shelter, and people live in it.' };
+const OP2_KIND_NOT = { water: 'is something we drink, and we do not drink this.', food: 'is something we eat, and we do not eat this.', clothing: 'is something we wear, and we do not wear this.', shelter: 'is a safe place to live, and we do not live in this.' };
+function op2Kind4(rng) { const S = shuffle(rng, Object.keys(OP2_NEEDS)).slice(0, 3); const k = S[0]; const t = pick(rng, OP2_NEED_ITEMS[k]);
+  return op2Ask(rng, { prompt: 'Which need is this?', show: t, answer: OP2_NEED_TILE[k], key: `op2 item ${t}`, across: acrossBanks('kind', ['yesno'], [`kind ${t}`]), explain: OP2_IS_NEED[t], wrong: S.slice(1).map((x) => [OP2_NEED_TILE[x], OP2_KIND_NOT[x], op2Cap(x)]) }); }
+// What does he need now? A small story about Ilan, and three things. Clothing stands on a tile as a coat twice in three and as a sun hat once,
+// as often as each is asked for, so no set of tiles tells; a coat never stands beside the storm, since a coat could fairly help there. Keyed
+// by the need, and a need told here is one the not bank asks about last.
+export const OP2_NOW = {
+  water: [['glass', 'Ilan is thirsty.'], ['glass', 'Ilan ran and played. Now his mouth feels dry.'], ['glass', 'It is hot, and Ilan wants something to drink.']],
+  food: [['meal', 'Ilan is hungry.'], ['meal', 'It is lunchtime, and Ilan\'s tummy rumbles.'], ['meal', 'Ilan\'s tummy feels empty.']],
+  clothing: [['coat', 'It is snowing, and Ilan goes outside to play.'], ['coat', 'A cold wind blows on Ilan at the park.'], ['sunhat', 'The sun is hot at the park, and Ilan wants shade for his face.']],
+  shelter: [['house', 'Ilan wants a safe, dry place to sleep.'], ['house', 'Ilan is sleepy, and it is time for bed.'], ['house', 'Boom! Thunder rumbles, and a storm is coming.']] };
+const OP2_FOR = { glass: 'is for when we are thirsty.', meal: 'is for when we are hungry.', coat: 'keeps us warm when it is cold.', sunhat: 'gives us shade on a hot day.', house: 'is a safe, dry place to live and sleep.' };
+const OP2_FOR_NAME = { glass: 'The water', meal: 'The food' };
+const OP2_NOW_SAY = { glass: 'Water helps when we are thirsty.', meal: 'Food helps when we are hungry, and it helps us grow.', coat: 'A coat keeps us warm in the cold.', sunhat: 'A sun hat gives us shade.', house: 'A home keeps us safe and dry.' };
+function op2Now4(rng) { const S = shuffle(rng, Object.keys(OP2_NEEDS)).slice(0, 3); const at = Math.floor(rng() * 3); const [t, story] = OP2_NOW[S[0]][at];
+  return op2Ask(rng, { story, prompt: 'What does he need now?', answer: t, key: `op2 now ${S[0]}`, across: acrossBanks('now', ['not'], [`need ${S[0]}`]), explain: OP2_NOW_SAY[t], wrong: S.slice(1).map((x) => { const y = x !== 'clothing' ? OP2_NEED_TILE[x] : S[0] === 'shelter' ? ['coat', 'coat', 'sunhat'][at] : pick(rng, ['coat', 'coat', 'sunhat']); return [y, OP2_FOR[y], OP2_FOR_NAME[y]]; }) }); }
+// What does this do for us? A thing above, and three pictures of what a need does. Water
+// helps us grow too, so a drink and a child growing never stand side by side. Keyed by the thing, a key the kind bank shares.
+export const OP2_DOING4 = { drinks: OP2_DOES.drinks, grows: ['bread', 'bananas'], warms: OP2_DOES.warms, shades: OP2_DOES.shades, sleeps: OP2_DOES.sleeps };
+const OP2_DOES_SAY = { waterbottle: 'Water from a bottle helps when we are thirsty.', fountain: 'Water from a fountain helps when we are thirsty.', bread: 'Bread is food, and food helps us grow.', bananas: 'Bananas are food, and food helps us grow.', coat: 'A coat keeps us warm in the cold.', mittens: 'Mittens keep our hands warm in the cold.', sunhat: 'A sun hat gives us shade when the sun is hot.', apartment: 'An apartment is a safe, dry place to sleep.', mobilehome: 'A mobile home is a safe, dry place to sleep.' };
+const OP2_DOES_NOT = { drinks: 'shows what water does, and this is not water.', grows: 'shows what food does, and this is not food.', warms: 'shows what a warm coat does, and this is not a coat.', shades: 'shows what a sun hat does, and this is not a sun hat.', sleeps: 'shows what a home does, and this is not a home.' };
+function op2Why4(rng) { let S = shuffle(rng, Object.keys(OP2_DOING4)).slice(0, 3); while (S.includes('drinks') && S.includes('grows')) S = shuffle(rng, Object.keys(OP2_DOING4)).slice(0, 3); const t = pick(rng, OP2_DOING4[S[0]]);
+  return op2Ask(rng, { prompt: 'What does this do for us?', show: t, answer: S[0], key: `op2 item ${t}`, across: acrossBanks('why', ['yesno'], [`kind ${t}`]), explain: OP2_DOES_SAY[t], wrong: S.slice(1).map((x) => [x, OP2_DOES_NOT[x], 'This picture']) }); }
+// Which one is not a need? Two needs and a toy, the toy asked for a third of the time and each need as often, so the toy among the three
+// never tells. Keyed by the toy whichever it asks, so neither way of asking runs out first; its asks name both its needs whichever it asks, so a set steps aside
+// whole when the now bank has told one.
+const OP2_NOT_ASK = { water: 'Which one helps when we are thirsty?', food: 'Which one helps when we are hungry?', clothing: 'Which one keeps us warm in the cold?', shelter: 'Which one is a safe, dry place to live?' };
+const OP2_NOT_TILE = { water: 'glass', food: 'meal', clothing: 'coat', shelter: 'house' };
+const op2NotAcross = (a, b, toy, says) => { const y = acrossBanks('not', ['yesno'], [`kind ${toy}`]); const n = acrossBanks('not', ['now'], says, [`need ${a}`, `need ${b}`]); return { saysFirstOf: [...y.saysFirstOf, ...n.saysFirstOf], asksFirstOf: [...y.asksFirstOf, ...n.asksFirstOf] }; };
+function op2Not4(rng) { const [a, b] = shuffle(rng, Object.keys(OP2_NEEDS)); const toy = pick(rng, OP2_TOYS); const ask = rng() < 1 / 3 ? null : a; const T = OP2_NOT_TILE; const say = (k) => [T[k], OP2_FOR[T[k]], OP2_FOR_NAME[T[k]]];
+  if (!ask) return op2Ask(rng, { prompt: 'Which one is not a need?', answer: toy, key: `op2 toy ${toy}`, across: op2NotAcross(a, b, toy, []), explain: `A ${OP2_NAME[toy]} is fun, but we can live and grow without it.`, wrong: [a, b].map((k) => [T[k], { water: 'helps us live. We must have water to drink.', food: 'helps us live and grow. We must have food to eat.', clothing: 'keeps us warm. We must have clothing to wear.', shelter: 'keeps us safe. We must have a safe place to live.' }[k], OP2_FOR_NAME[T[k]]]) });
+  return op2Ask(rng, { prompt: OP2_NOT_ASK[a], answer: T[a], key: `op2 toy ${toy}`, across: op2NotAcross(a, b, toy, [`need ${a}`]), explain: `${OP2_NOW_SAY[T[a]]}`, wrong: [say(b), [toy, 'is fun to play with, but we can live and grow without it.']] }); }
+// Yes or no (pre-K 4, needs), two kinds: a need beside a toy, asked whether it is a need or just for fun, and two needs, asked which one a
+// thing is. A coat is a need where it is cold, but mittens and a sun hat are clothing a grown-up could fairly call an extra, so only the
+// second kind asks about those two. Either one drawn and either one asked, so every picture and every question is Yes half the time.
+export const OP2_MUST_HAVE = { ...OP2_NEED_ITEMS, clothing: ['coat', 'clothes'] };
+const OP2_IS_ASK = { water: 'Is this water to drink?', food: 'Is this food?', clothing: 'Is this clothing?', shelter: 'Is this a shelter?' };
+const OP2_IS_IT = { water: 'water to drink', food: 'food', clothing: 'clothing', shelter: 'a shelter' };
+const OP2_MUST = { water: 'we drink this, and we must have water', food: 'we eat this, and we must have food', clothing: 'we wear this, and we must have clothing', shelter: 'people live here, and we must have a home' };
+const OP2_USE = { water: 'we drink this', food: 'we eat this', clothing: 'we wear this', shelter: 'people live here' };
+function op2YesNo4(rng) { const OTHERS = ['kind', 'why', 'not']; const [k, k2] = shuffle(rng, Object.keys(OP2_NEEDS));
+  if (rng() < 0.5) { const toy = pick(rng, OP2_TOYS); const t = pick(rng, OP2_MUST_HAVE[k]); const need = rng() < 0.5; const askNeed = rng() < 0.5; const yes = need === askNeed; const x = need ? t : toy; const seen = need ? OP2_MUST[k] : `we can live without a ${OP2_NAME[toy]}`;
+    const why = need ? OP2_IS_NEED[t] : `A ${OP2_NAME[toy]} is fun, but it is not a need.`;
+    return op2Ask(rng, { prompt: askNeed ? 'Is this a need?' : 'Is this just for fun?', show: x, yes, key: `op2 yesno ${x}`, across: acrossBanks('yesno', OTHERS, [`kind ${x}`], [`kind ${t}`, `kind ${toy}`]), explain: `${yes ? 'Yes' : 'No'}. ${why}`,
+      why: `would mean this is ${yes ? 'not ' : ''}${askNeed ? 'a need' : 'just for fun'}, but ${seen}.` }); }
+  const t = pick(rng, OP2_NEED_ITEMS[k]); const t2 = pick(rng, OP2_NEED_ITEMS[k2]); const [x, own] = rng() < 0.5 ? [t, k] : [t2, k2]; const ask = pick(rng, [k, k2]); const yes = own === ask;
+  return op2Ask(rng, { prompt: OP2_IS_ASK[ask], show: x, yes, key: `op2 yesno ${x}`, across: acrossBanks('yesno', OTHERS, [`kind ${x}`], [`kind ${t}`, `kind ${t2}`]), explain: `${yes ? 'Yes' : 'No'}. ${OP2_IS_NEED[x]}`, why: `would mean this is ${yes ? 'not ' : ''}${OP2_IS_IT[ask]}, but ${OP2_USE[own]}.` }); }
+
+// Things we buy, help we pay for (pre-K 4). Which one is a good? Which one is a service? A thing we can hold beside work someone does for us,
+// either asked for, in the word and in what the word means. Keyed by the service, and by the good.
+export const OP2_GOODS4 = ['bread', 'shoes', 'bananas', 'frogbook'];
+const OP2_TILE_NAME = { haircut: 'The haircut', busride: 'The bus ride', checkup: 'The checkup', bikefix: 'Fixing the bike' };
+const OP2_WORK = { haircut: 'Someone cuts hair for us.', busride: 'Someone drives the bus for us.', checkup: 'A doctor checks that we are well.', bikefix: 'Someone fixes the bike for us.' };
+const OP2_GOOD_SAY = { bread: 'We can hold bread and take it home.', shoes: 'We can hold shoes and take them home.', bananas: 'We can hold bananas and take them home.', frogbook: 'We can hold a book and take it home.' };
+function op2Which4(rng) { const g = pick(rng, OP2_GOODS4); const s = pick(rng, OP2_SERVICES); const [prompt, good] = pick(rng, [['Which one is a good?', true], ['Which one is a service?', false], ['Which one is a thing we can hold?', true], ['Which one is work someone does for us?', false]]);
+  const q = op2Ask(rng, { prompt, answer: good ? g : s, key: `op2 sort ${g}`, across: acrossBanks('which', ['yesno'], [`kind ${g}`, `kind ${s}`]), explain: good ? `${OP2_GOOD_SAY[g]} That is a good.` : `${OP2_WORK[s]} That is a service.`, wrong: [good ? [s, `is work. ${OP2_WORK[s]}`, OP2_TILE_NAME[s]] : [g, `${op2Are(g)} something we can hold and take home.`]] });
+  return { ...q, aboutWords: [`op2 sort ${g}`, `op2 sort ${s}`] }; }
+// Which one is the consumer? Who does the work? The two people in one service, or the two at a store, either asked for. Keyed by the service, and it
+// steps aside for one the from bank has told of.
+export const OP2_SOLD4 = ['bread', 'shoes'];
+const OP2_USER = { haircut: 'gets a haircut', busride: 'rides the bus', checkup: 'gets a checkup', bikefix: 'brings a bike to fix' };
+const OP2_WORKER = { haircut: 'cuts the hair', busride: 'drives the bus', checkup: 'gives the checkup', bikefix: 'fixes the bike' };
+const op2Pair = (x) => (OP2_SERVICES.includes(x) ? { user: `user-${x}`, worker: `worker-${x}`, uses: OP2_USER[x], works: OP2_WORKER[x] } : { user: `buyer-${x}`, worker: `helper-${x}`, uses: `buys the ${OP2_NAME[x]}`, works: `sells the ${OP2_NAME[x]}` });
+const op2People4 = [...OP2_SERVICES, ...OP2_SOLD4];
+function op2Who4(rng) { const x = pick(rng, op2People4); const P = op2Pair(x); const user = rng() < 0.5;
+  return op2Ask(rng, { prompt: user ? 'Which one is the consumer?' : 'Who does the work?', answer: user ? P.user : P.worker, key: `op2 who ${x}`, across: acrossBanks('who', ['yesno', 'from'], [`who ${x}`]), explain: user ? `The consumer ${P.uses}.` : `This person ${P.works}.`, wrong: [user ? [P.worker, `${P.works}.`, 'This person'] : [P.user, `${P.uses}.`, 'This person']] }); }
+// What did they buy? A small story about Paz and Paz's mom, and three things we buy, goods and services mixed. Keyed by the thing bought.
+export const OP2_BOUGHT = { bread: ['It came warm from the bakery, in a paper bag.', 'Bread is a good, and we eat it.', 'comes from the bakery, and this story has no bakery.'], shoes: ['Now Paz has something new to wear on both feet.', 'Shoes are a good, and we wear them.', 'go on our feet, and this story has no feet.'], bananas: ['Paz peeled one for a snack.', 'Bananas are a good, and we eat them.', 'have a peel, and this story has no peel.'], frogbook: ['Now they can read about a frog at bedtime.', 'A book is a good, and we read it.', 'is a book, and this story has no book.'],
+  haircut: ['Snip, snip! Now Paz\'s hair is shorter.', 'A haircut is a service. Someone cut Paz\'s hair.', 'is for hair, and this story has no hair.'], busride: ['A driver took them across town.', 'A bus ride is a service. Someone drove them.', 'is on a bus, and this story has no bus.'], checkup: ['A doctor listened to Paz\'s heart.', 'A checkup is a service. A doctor did that work.', 'is with a doctor, and this story has no doctor.'], bikefix: ['Now the wheel on Paz\'s bike goes around again.', 'Fixing a bike is a service. Someone did that work.', 'is work on a bike, and this story has no bike.'] };
+function op2What4(rng) { const gs = shuffle(rng, OP2_GOODS4); const ss = shuffle(rng, OP2_SERVICES); const S = rng() < 0.5 ? [gs[0], gs[1], ss[0]] : [gs[0], ss[0], ss[1]]; const x = pick(rng, S);
+  return op2Ask(rng, { story: `Paz and Paz's mom paid for something. ${OP2_BOUGHT[x][0]}`, prompt: 'What did they buy?', answer: x, key: `op2 buy ${x}`, across: acrossBanks('what', ['yesno'], [`kind ${x}`]), explain: OP2_BOUGHT[x][1], wrong: S.filter((y) => y !== x).map((y) => [y, OP2_BOUGHT[y][2], OP2_TILE_NAME[y]]) }); }
+// Who can help? Who does this work? Who is the consumer here? A story or a service above, and three people who all work, or three who all use
+// a service, so no tile stands apart; the two asked for equally often. Keyed by the service.
+export const OP2_HELP = { haircut: 'Paz wants shorter hair.', busride: 'Paz and Paz\'s mom want a ride across town.', checkup: 'They want to check that Paz is well.', bikefix: 'The wheel on Paz\'s bike is bent.' };
+function op2From4(rng) { const S = shuffle(rng, OP2_SERVICES).slice(0, 3); const x = S[0]; const how = pick(rng, ['help', 'work', 'user', 'user']); const user = how === 'user';
+  return op2Ask(rng, { story: how === 'help' ? OP2_HELP[x] : null, prompt: how === 'help' ? 'Who can help?' : how === 'work' ? 'Who does this work?' : 'Which consumer uses this?', show: how === 'help' ? null : x, answer: `${user ? 'user' : 'worker'}-${x}`, key: `op2 job ${x}`, across: acrossBanks('from', ['yesno'], [`who ${x}`]), explain: user ? `This consumer ${OP2_USER[x]}.` : `This person ${OP2_WORKER[x]}.`,
+    wrong: S.slice(1).map((y) => [`${user ? 'user' : 'worker'}-${y}`, `${user ? OP2_USER[y] : OP2_WORKER[y]}.`, 'This person']) }); }
+// Yes or no (pre-K 4, buying), two kinds: a good beside a service, and the two people in one buy, either one drawn and either one asked.
+function op2YesNo4b(rng) { const OTHERS = ['which', 'who', 'what', 'from'];
+  if (rng() < 0.5) { const g = pick(rng, OP2_GOODS4); const s = pick(rng, OP2_SERVICES); const good = rng() < 0.5; const ask = rng() < 0.5; const yes = good === ask; const x = good ? g : s; const w = ask ? 'a good' : 'a service'; const seen = good ? `we can hold ${op2Them(g) === 'them' ? 'these' : 'this'} and take ${op2Them(g)} home` : `${OP2_WORK[s].replace(/\.$/, '').replace(/^Someone/, 'someone').replace(/^A doctor/, 'a doctor')}`;
+    return op2Ask(rng, { prompt: `Is this ${w}?`, show: x, yes, key: `op2 yesno ${x}`, across: acrossBanks('yesno', OTHERS, [`kind ${x}`], [`kind ${g}`, `kind ${s}`]), explain: `${yes ? 'Yes' : 'No'}. ${good ? OP2_GOOD_SAY[g] : OP2_WORK[s]}`, why: `would mean this is ${yes ? 'not ' : ''}${w}, but ${seen}.` }); }
+  const x = pick(rng, op2People4); const P = op2Pair(x); const user = rng() < 0.5; const ask = rng() < 0.5; const yes = user === ask; const seen = `this person ${user ? P.uses : P.works}`;
+  return op2Ask(rng, { prompt: ask ? 'Is this the consumer?' : 'Is this person doing the work?', show: user ? P.user : P.worker, yes, key: `op2 yesno who ${x}`, across: acrossBanks('yesno', OTHERS, [`who ${x}`]), explain: `${yes ? 'Yes' : 'No'}. ${op2Cap(seen)}.`, why: `would mean this is ${yes ? 'not ' : ''}${ask ? 'the consumer' : 'the person doing the work'}, but ${seen}.` }); }
+Object.assign(GENERATORS, {
+  'p3-shop-who': (rng) => op2Who3(rng), 'p3-shop-next': (rng) => op2Next3(rng), 'p3-shop-where': (rng) => op2Where3(rng), 'p3-shop-sells': (rng) => op2Sells3(rng), 'p3-shop-yesno': (rng) => op2YesNo3(rng),
+  'p4-basic-kind': (rng) => op2Kind4(rng), 'p4-basic-now': (rng) => op2Now4(rng), 'p4-basic-why': (rng) => op2Why4(rng), 'p4-basic-not': (rng) => op2Not4(rng), 'p4-basic-yesno': (rng) => op2YesNo4(rng),
+  'p4-buy-which': (rng) => op2Which4(rng), 'p4-buy-who': (rng) => op2Who4(rng), 'p4-buy-what': (rng) => op2What4(rng), 'p4-buy-from': (rng) => op2From4(rng), 'p4-buy-yesno': (rng) => op2YesNo4b(rng),
+});
 // ---- Grade 6 world cultures, grade 7 Texas history and grade 9 world geography generators.
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
 const CONTINENTS7 = ['Africa', 'Antarctica', 'Asia', 'Australia', 'Europe', 'North America', 'South America'];
@@ -54393,6 +54748,9 @@ export function describeChoice(choice, q = null) {
   const craftSaid = oo8Said(raw); if (craftSaid) return craftSaid;
   // A person, a picture of two people, or a family's food, music, clothes or day, in words (pass OO, engineer EC1).
   const folkSaid = op1Said(raw); if (folkSaid) return folkSaid;
+  // A store, a thing bought or needed, a step of buying or a person in a service (pass OO, engineer EC2: At the store, What people need and
+  // Things we buy, help we pay for), said as its lines say it (op2Said): the bakery, paying for the shoes, the bus driver.
+  const shopSaid = op2Said(raw); if (shopSaid) return shopSaid;
   // Problems and ways to fix them, and the bridge of pre-K 4 (pass OO, engineer EB4), said as their lines say them.
   const fixSaid = oo9Said(raw); if (fixSaid) return fixSaid;
   const m = /^dots:(\d+)$/.exec(raw);

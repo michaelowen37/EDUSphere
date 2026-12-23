@@ -699,6 +699,9 @@ const PREK_TAUGHT = [
       // part (exploring real living things as they grow is the child's own, which the turn asks for with a grown-up; EARMARKS E12); it joins
       // the P-SCI 1 row above.
       { framework: 'TEKS', code: 'PK3.VI.C.2', text: 'Child explores how living organisms change and grow.', moduleIds: ['babies-grow-up'] },
+      // Pass OO (engineer EC2): At the store, who the customer is, the three steps of buying and what each store sells, told by a tap, in part
+      // (choosing and paying at a real store or in play is the child's own, which the turn asks for with a grown-up, EARMARKS E12).
+      { framework: 'TEKS', code: 'PK3.VII.B.2', text: 'Child explores the concepts of being a customer.', moduleIds: ['at-the-store'] },
       { framework: 'TEKS', code: 'PK3.VII.B.3', text: 'Child identifies family, school, and community helpers.', moduleIds: ['people-and-events'] },
       // Pass OO (engineer EC1): People I know, five made people known by name, face and hair, and Things my family does, one made family's food, music
       // and clothes on its three days, each in part (the child's own name, people and family are the child's own to tell; EARMARKS E12);
@@ -973,6 +976,11 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK4.II.B.2', text: 'Child engages in conversations in appropriate ways, demonstrating knowledge of verbal and nonverbal conversational rules.', moduleIds: ['play-together'] },
       { framework: 'CCSS', code: 'ELOF.P-LC.4', text: 'Understands, follows, and uses appropriate social and conversational rules.', moduleIds: ['play-together', 'say-it-to-fit'] },
       { framework: 'CCSS', code: 'ELOF.P-SE.2', text: 'Engages in prosocial and cooperative behavior with adults.', moduleIds: ['play-together'] },
+      // Pass OO (engineer EC2): What people need, the four needs, what each does for us and a toy that is not one, told by a tap, in part
+      // (naming the needs aloud in its own life is the child's own talk, EARMARKS E13); and Things we buy, help we pay for, goods, services and
+      // the person who uses or buys them, in part (pointing out the consumers around it is the child's own, EARMARKS E13).
+      { framework: 'TEKS', code: 'PK4.VII.B.1', text: 'Child identifies basic human needs, including water, food, clothing, and shelter.', moduleIds: ['what-people-need'] },
+      { framework: 'TEKS', code: 'PK4.VII.B.2', text: 'Child identifies consumers as people who use or buy goods and services.', moduleIds: ['things-we-buy'] },
       { framework: 'TEKS', code: 'PK4.VII.B.3', text: 'Child identifies and discusses the roles and responsibilities of family, school, and community helpers as people who work together to make the community a safer place for everyone.', moduleIds: ['helpers-all-around'] },
       // Pass OA (engineer A): pre-K 4's Self-Concept lessons, each code read in docs/standards/tea-pk4-2027-recommended.txt and on
       // headstart.gov (docs/standards), held word for word: I.A.1 whole in My space and your space; I.A.2 and P-SE 9 in part in both

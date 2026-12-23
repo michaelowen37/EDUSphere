@@ -14094,6 +14094,10 @@ export const COLOR_PAGES = {
   // Find a way to fix it's and Plan it, build it, test it's coloring pages (pass OO, engineer EB4).
   'find-a-way-to-fix-it': ['D401', 'A wide couch with a big round ball under it, and a long tube lying on the floor in front of the couch, drawn as an outline to color'],
   'plan-build-test': ['D402', 'A toy truck on a little bridge, a flat strip lying across two big square blocks, with a big ball beside one block, drawn as an outline to color'],
+  // Places at school's, Hills, rivers and parks' and Find it on a map's coloring pages (pass OO, engineer EC3). No people, nobody near water.
+  'places-at-school': ['D409', 'A row of three open school cubbies side by side, a coat hanging on a hook in the first, a backpack hanging in the second and a pair of rain boots standing in the third, drawn as an outline to color'],
+  'hills-rivers-and-parks': ['D410', 'A round hill with one tree on top, and a river running along through the grass in front of it, drawn as an outline to color'],
+  'find-it-on-a-map': ['D411', 'A classroom seen from above, a round rug with stripes on one side and a table with four chairs on the other, and a shelf of books along the wall, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

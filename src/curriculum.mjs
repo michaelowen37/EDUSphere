@@ -700,6 +700,9 @@ const PREK_TAUGHT = [
       // the P-SCI 1 row above.
       { framework: 'TEKS', code: 'PK3.VI.C.2', text: 'Child explores how living organisms change and grow.', moduleIds: ['babies-grow-up'] },
       { framework: 'TEKS', code: 'PK3.VII.B.3', text: 'Child identifies family, school, and community helpers.', moduleIds: ['people-and-events'] },
+      // Pass OO (engineer EC3): Places at school, five places a school has and what we do in each, in part (recognizing the places of the
+      // child's own school is the child's own, which the turn asks for with a grown-up; EARMARKS E12).
+      { framework: 'TEKS', code: 'PK3.VII.C.2', text: 'Child begins to recognize familiar places within their school environment.', moduleIds: ['places-at-school'] },
       { framework: 'TEKS', code: 'PK3.VII.A.3', text: 'Child shows awareness of daily events and routines such as daily visual schedule and morning and bedtime routines.', moduleIds: ['things-that-happen'] },
       // Pass MV: My voice goes up and down, PK3 II.C.2 (EARMARKS E12, the standards review of Domain II).
       { framework: 'TEKS', code: 'PK3.II.C.2', text: 'Child mimics and begins to use intonation (changes in pitch or stress) in spoken language', moduleIds: ['voice-up-and-down'] },
@@ -969,6 +972,10 @@ const PREK_TAUGHT = [
       { framework: 'CCSS', code: 'ELOF.P-LC.4', text: 'Understands, follows, and uses appropriate social and conversational rules.', moduleIds: ['play-together', 'say-it-to-fit'] },
       { framework: 'CCSS', code: 'ELOF.P-SE.2', text: 'Engages in prosocial and cooperative behavior with adults.', moduleIds: ['play-together'] },
       { framework: 'TEKS', code: 'PK4.VII.B.3', text: 'Child identifies and discusses the roles and responsibilities of family, school, and community helpers as people who work together to make the community a safer place for everyone.', moduleIds: ['helpers-all-around'] },
+      // Pass OO (engineer EC3): Hills, rivers and parks, and Find it on a map, each in part (the child's own drawing, models and play, the
+      // places near the child's own home, and a map or a photo of a place the child knows wait for a grown-up; EARMARKS E13).
+      { framework: 'TEKS', code: 'PK4.VII.C.1', text: 'Child identifies, describes, and represents familiar places and geographic features in the environment such as landforms, bodies of water, and landmarks through drawings, creation of models, and play.', moduleIds: ['hills-rivers-and-parks'] },
+      { framework: 'TEKS', code: 'PK4.VII.C.2', text: 'Child explores and uses basic geography tools and resources such as maps, photographs, and classroom diagrams to locate or identify familiar places.', moduleIds: ['find-it-on-a-map'] },
       // Pass OA (engineer A): pre-K 4's Self-Concept lessons, each code read in docs/standards/tea-pk4-2027-recommended.txt and on
       // headstart.gov (docs/standards), held word for word: I.A.1 whole in My space and your space; I.A.2 and P-SE 9 in part in both
       // lessons (attributes there, preferences in I can, and I am learning); I.A.3 and P-SE 10 in part (the lessons' sources say how).

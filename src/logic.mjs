@@ -45640,7 +45640,7 @@ const OO3_SEES = { ball: 'the ball on the ramp', block: 'the block on the ramp',
 const OO3_WHY = {
   ball: ['The ball is round, so it rolls down to the bottom.', 'it is round, so it rolls down'], block: ['The block has flat sides, so it does not roll, and it stays at the top.', 'flat sides do not roll'],
   warm: ['The ice melts in the warm room, and now it is water.', 'ice melts in a warm room'], cold: ['The freezer is very cold, so it is still ice.', 'ice does not melt in the cold freezer'],
-  towel: ['The paper towel soaks up the water, so the water is gone.', 'a paper towel soaks up water'], lid: ['A plastic lid does not soak up water, so the water is still there.', 'a plastic lid does not soak up water'],
+  towel: ['The paper towel soaks up the water, so the water is gone.', 'a paper towel soaks up water'], lid: ['A plastic lid does not soak up water, so the water is still there.', 'a lid does not soak up water'],
 };
 // The yes or no questions of each kind of try: asked about the change and about no change, with what each would mean, said and denied.
 const OO3_YN = {
@@ -45693,13 +45693,14 @@ const oo3OtherDo = (d) => (d === 'floats' ? 'sinks' : 'floats');
 const OO3_WHERE = { floats: 'on top of the water', sinks: 'at the bottom of the tub' };
 const oo3In = (t, d) => `tryit:${t}.${d === 'floats' ? 'float' : 'sunk'}`;
 const oo3ThingSet = (t) => [`does ${t}`, `does ${OO3_THINGS[t].pair}`];
-// Which picture shows her prediction? Which picture shows what happened? The guess and what happened are heard, always two different
-// things, so the two tiles are the thing on top of the water and at the bottom, and each is right half the time. Its own story says what
+// Which picture shows her prediction? Which picture shows what happened? The guess and what happened are heard, and the two tiles are the
+// thing on top of the water and at the bottom. Asked what happened, her guess was the other one; asked her prediction, her guess was right
+// half the time, so a child never learns that a prediction is always the wrong picture (the blind read found it). Its own story says what
 // happened, so nothing another bank tells can answer it, and it asks for nothing first; so does the right bank. Keyed by the thing.
-function oo3Which(rng) { const t = pick(rng, OO3_THING); const T = OO3_THINGS[t]; const guess = oo3OtherDo(T.does); const ask = rng() < 0.5 ? 'guess' : 'saw'; const a = oo3In(t, ask === 'guess' ? guess : T.does); const b = oo3In(t, ask === 'guess' ? T.does : guess);
+function oo3Which(rng) { const t = pick(rng, OO3_THING); const T = OO3_THINGS[t]; const ask = rng() < 0.5 ? 'guess' : 'saw'; const right = ask === 'guess' && rng() < 0.5; const guess = right ? T.does : oo3OtherDo(T.does); const a = oo3In(t, ask === 'guess' ? guess : T.does); const b = oo3In(t, oo3OtherDo(ask === 'guess' ? guess : T.does));
   return { type: 'choice', story: `Listen. Lucia guesses that the ${T.name} will ${OO3_WILL[guess]}. Then she tries it, and it ${T.does}.`, prompt: ask === 'guess' ? 'Which picture shows her prediction?' : 'Which picture shows what happened?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`oo3 which ${t}`], ...acrossBanks('which', [], [`does ${t}`]),
     explain: ask === 'guess' ? `${oo3Cap(oo3Said(a))}. A guess we make before we try is a prediction.` : `${oo3Cap(oo3Said(a))}. The ${T.name} ${T.does}.`, visual: null, explainVisual: null,
-    whyNot: { [b]: { name: oo3Cap(oo3Said(b)), why: ask === 'guess' ? 'is what happened, after she tries it.' : 'is her guess, before she tries it.' } }, alsoRight: [] }; }
+    whyNot: { [b]: { name: oo3Cap(oo3Said(b)), why: right ? 'is not what she guessed.' : ask === 'guess' ? 'is what happened, after she tries it.' : 'is her guess, before she tries it.' } }, alsoRight: [] }; }
 // Lucia puts the apple in the tub. Which picture shows what happened? The thing alone is the picture above. Keyed by the thing.
 function oo3After4(rng) { const t = pick(rng, OO3_THING); const T = OO3_THINGS[t]; const a = oo3In(t, T.does); const b = oo3In(t, oo3OtherDo(T.does));
   return { type: 'choice', story: `Lucia puts the ${T.name} in the tub, and she looks.`, prompt: 'Which picture shows what happened?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`oo3 after4 ${t}`], ...acrossBanks('after', ['which', 'right', 'sort', 'yesno'], [`does ${t}`]),

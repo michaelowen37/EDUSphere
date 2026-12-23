@@ -205,9 +205,11 @@ export function lessonsOfRow(row, ids = row.moduleIds) {
 export function taughtInPart(row, ids = row.moduleIds) { const { whole, part } = lessonsOfRow(row, ids); return part.length > 0 && whole.length === 0; }
 // The course a lesson from another grade is in, as the map says it: "fourth grade history", and by its own title where two courses of
 // one grade would read the same ("United States Government, twelfth grade", where that and economics both read as twelfth grade history).
+// Kindergarten wears a small letter here, as the grades beside it do: "(kindergarten history)" by "(fourth grade history)".
 function lessonCourseWords(course) {
   const said = courseInSentence(course);
-  return COURSES.some((c) => c.id !== course.id && courseInSentence(c) === said) ? `${titleCase(course.title)}, ${gradeInSentence(course.grade)}` : said;
+  const words = COURSES.some((c) => c.id !== course.id && courseInSentence(c) === said) ? `${titleCase(course.title)}, ${gradeInSentence(course.grade)}` : said;
+  return course.grade === 'K' ? words.replace(/\bKindergarten\b/g, 'kindergarten') : words;
 }
 // What the standards map says under a row: "Taught by: The First Texans (fourth grade history)", "Taught in part by: How We Decide" where
 // every lesson it names cites the standard in part, both where the lessons differ, and "Not yet covered" where it has none. A row belongs
@@ -223,17 +225,27 @@ export function taughtByWords(entry, row) {
   return whole.length ? `Taught by: ${names(whole)}. In part by: ${names(part)}` : `Taught in part by: ${names(part)}`;
 }
 // How many standards of a list have a lesson, and how many of those are taught in part, and the words the map says it in: "68 of 162
-// have a lesson, 30 of them in part". The first number is the one the map has always counted.
+// standards have a lesson, 30 of them in part". The first number is the one the map has always counted. A plan that does not list every
+// standard of its grade yet (short, planIsShort below) says no "of": "7 standards have a lesson", since "7 of 7" would read as finished.
 export function taughtCount(rows) {
   const taught = rows.filter((r) => r.moduleIds.length);
   return { total: rows.length, taught: taught.length, part: taught.filter((r) => taughtInPart(r)).length };
 }
-export function taughtCountWords({ total, taught, part }) {
-  const lead = `${taught} of ${total} ${taught === 1 ? 'has' : 'have'} a lesson`;
+export function taughtCountWords({ total, taught, part, short = false }) {
+  const one = (short ? taught : total) === 1;
+  const some = short ? String(taught) : `${taught} of ${total}`;
+  const lead = `${some} ${one ? 'standard' : 'standards'} ${taught === 1 ? 'has' : 'have'} a lesson`;
   if (!part) return lead;
   if (part < taught) return `${lead}, ${part} of them in part`;
   return taught === 1 ? `${lead}, in part` : `${lead}, all in part`;
 }
+// Several plans' counts added up, for a grade's own line; the sum is short when any plan in it is.
+export function addCounts(counts) { return counts.reduce((a, b) => ({ total: a.total + b.total, taught: a.taught + b.taught, part: a.part + b.part, short: a.short || !!b.short }), { total: 0, taught: 0, part: 0, short: false }); }
+// Whether a plan lists only some of its grade's standards. In plain terms: Texas's plans list every standard of the sections they cite,
+// and so do both frameworks' pre-K plans; from kindergarten up the Common Core side lists only the ones a lesson was written for (one
+// waits), so the map of every other state says so in SHORT_LIST_WORDS and never "7 of 7".
+export function planIsShort(entry, fw) { return fw !== 'TEKS' && !/^PK/.test(entry.grade); }
+export const SHORT_LIST_WORDS = 'From kindergarten up, this list does not hold every standard yet, so it counts only the ones with a lesson.';
 // The one sentence a page says about "in part", once: the map, the transcript, the student report and the story book's last pages.
 export const IN_PART_WORDS = 'In part means the lesson teaches some of what the standard asks and leaves the rest out.';
 // The order of two standards' codes, as a person looks one up: number by number and letter by letter, so 8.2D comes before 8.10C, a
@@ -263,7 +275,7 @@ const PLAN_KEPT = new WeakMap();
 export function planForMap(entry, fw) {
   if (!PLAN_KEPT.has(entry)) PLAN_KEPT.set(entry, {});
   const kept = PLAN_KEPT.get(entry);
-  if (!kept[fw]) { const rows = inCodeOrder(entry.standards.filter((st) => st.framework === fw)); kept[fw] = { rows, count: taughtCount(rows) }; }
+  if (!kept[fw]) { const rows = inCodeOrder(entry.standards.filter((st) => st.framework === fw)); kept[fw] = { rows, count: { ...taughtCount(rows), short: planIsShort(entry, fw) } }; }
   return kept[fw];
 }
 // The rows of the map a filter shows: every one, those with a lesson, or those still waiting for one.
@@ -45070,7 +45082,7 @@ function on1YesNo4(rng) { const kind = pick(rng, ['start', 'stop', 'bump', 'far'
       open: ['The ball rolls, and nothing is in its way.', 'nothing is in its way, so it keeps rolling the same way', `meet.ball.${side}.none`, 'nothing is in its way'] }[r.hit];
     const says = wall ? (r.ask ? ['bounces back', 'bounce back'] : ['keeps rolling the same way', 'keep rolling the same way']) : r.ask ? ['starts to roll', 'start to roll'] : ['stays still', 'stay still'];
     const what = wall ? 'the ball' : 'the blue ball';
-    return q(B[0], wall ? (r.ask ? 'Does it bounce back?' : 'Does it keep rolling the same way?') : (r.ask ? 'Does the blue ball start to roll?' : 'Does the blue ball stay still?'), B[1], r.yes ? `${what} does not ${says[1]}` : `${what} ${says[0]}`, B[2], `bump ${wall ? r.hit : `${r.by} blue`}`, B[3]); }
+    return q(B[0], wall ? (r.ask ? 'Does it bounce back?' : 'Does it keep rolling the same way?') : (r.ask ? 'Does the blue ball start to roll?' : 'Does the blue ball stay still?'), B[1], r.yes ? `${what} does not ${says[1]}` : `${what} ${says[0]}`, B[2], `bump ${wall ? r.hit : r.by + ' blue'}`, B[3]); }
   const rule = r.hard ? 'a hard push sends the ball far' : 'a gentle push sends the ball only a little way';
   return q(`Hiro gives the ball a ${r.hard ? 'hard' : 'gentle'} push.`, r.ask ? 'Will it go far?' : 'Will it stop close by?', rule, `the ball will ${r.yes ? 'not ' : ''}${r.ask ? 'go far' : 'stop close by'}`, `hand.ball.${side}`, 'far', `the push is ${r.hard ? 'hard' : 'gentle'}`); }
 Object.assign(GENERATORS, {

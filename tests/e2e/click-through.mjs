@@ -32,6 +32,21 @@ await page.goto(pathToFileURL('tests/e2e/page.html').href);
 // (check.sh's first run of pass NE: Count to 5's "There are five dots." was not found).
 const text = async () => ((await page.textContent('#root')) || '').replace(/\u00a0/g, ' ');
 const tap = async (label) => { await page.getByRole('button', { name: label, exact: true }).first().click(); };
+// What a print button hands the printer (pass ON's round two, C4's MUST FIX 1). In plain terms: when a button asks for a print, the
+// browser tells the page (beforeprint) and takes it as it stands at that instant, before anything the page changes in answer is drawn;
+// the report's button printed Progress by course empty that way, while this walk, which sent beforeprint by hand and then waited, saw it
+// whole. So the button is tapped with window.print replaced by one that does the same two things in the same order, and what would be
+// on paper is read then (at) and again once the page has settled (settled): the two must be the same words. Numbers are left out, since
+// a clock may tick between them. leave keeps the page as the print left it, for a caller that reads its PDF next.
+const printedAtOnce = async (label, leave = false) => {
+  await page.evaluate(() => { window.__onPaper = () => { const c = document.querySelector('#root').cloneNode(true); for (const x of c.querySelectorAll('.edu-no-print')) x.remove(); return c.textContent.replace(/\d+/g, ''); };
+    window.__wasPrint = window.print; window.__printed = []; window.print = () => { window.dispatchEvent(new Event('beforeprint')); window.__printed.push(window.__onPaper()); }; });
+  await tap(label); await page.waitForFunction(() => window.__printed.length > 0, null, { timeout: 15000 }).catch(() => {}); await page.waitForTimeout(400);
+  const got = await page.evaluate(() => { const r = { times: window.__printed.length, at: window.__printed[0] || '', settled: window.__onPaper() }; window.print = window.__wasPrint; return r; });
+  if (!leave) { await page.evaluate(() => window.dispatchEvent(new Event('afterprint'))); await page.waitForTimeout(150); }
+  return { ...got, whole: got.times === 1 && got.at.length > 0 && got.at === got.settled };
+};
+const paperInfo = (x) => ({ times: x.times, at: x.at.length, settled: x.settled.length });
 const state = async () => page.evaluate(() => window.__eduTest || {});
 let t = '';
 // Opens the module card with this title. The innermost div holding both the heading and an
@@ -255,6 +270,7 @@ ok('a template with photos offers that many photo slots', (await page.getByText(
 await page.fill('input[aria-label="Name on the certificate"]', 'Sam');
 ok('the typed name lands on the sheet', (await page.getByRole('img', { name: /^Sam graduated from Kindergarten/ }).count()) === 1);
 ok('print, save and done are offered', (await page.getByRole('button', { name: 'Print' }).count()) === 1 && (await page.getByRole('button', { name: 'Save picture' }).count()) === 1);
+{ const x = await printedAtOnce('Print'); ok('the certificate\'s Print hands the printer the whole page at once (pass ON)', x.whole, paperInfo(x)); }
 await page.getByRole('button', { name: 'Done' }).click();
 await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'educator-pick');
 await tap('Home');
@@ -800,6 +816,7 @@ t = await text();
 ok('the transcript lists work done and states its privacy position', t.includes('Transcript') && t.includes('Courses in progress') && t.includes('no personal information'));
 
 ok('the transcript offers a way to print', (await page.getByRole('button', { name: 'Print or save as PDF' }).count()) === 1);
+{ const x = await printedAtOnce('Print or save as PDF'); ok('the transcript\'s print button hands the printer the whole page at once (pass ON)', x.whole, paperInfo(x)); }
 await tap('Back to report');
 await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'educator-report');
 ok('resetting one module changes the summary', (await text()).includes('0 of 16 in Kindergarten math'));
@@ -839,6 +856,7 @@ await tap('Back to Classroom');
   ok('the story book holds every module story and the long story', n === expected, `${n} of ${expected}`);
   const t = await text();
   ok('the book opens on a cover with the course title and a print button', /the wise human/i.test(t) && t.includes('The long story') && (await page.getByRole('button', { name: 'Print or Save' }).count()) === 1);
+  { const x = await printedAtOnce('Print or Save'); ok('the story book\'s print button hands the printer the whole book at once (pass ON)', x.whole, paperInfo(x)); }
   // Printed, the book is many pages: the cover alone on the first, then one story a page (a long story may take two).
   await page.emulateMedia({ media: 'print' });
   await page.pdf({ path: 'tests/e2e/out/story-book.pdf', format: 'Letter', printBackground: false });
@@ -976,33 +994,40 @@ ok('a saved note shows on the report with its date', (await text()).includes('Re
 // A phone in dark mode must not repaint the fields: the page declares one light palette.
 { const box = await page.evaluate(() => { const t = document.querySelector('textarea[aria-label="Teacher note"]'); const cs = getComputedStyle(t); return { bg: cs.backgroundColor, color: cs.color }; });
   ok('input fields keep the light palette whatever the device theme', box.bg === 'rgb(255, 255, 255)' && box.color === 'rgb(31, 45, 36)'); }
-// Printing the report: every course fold opens with each module's story, and the other-courses, raw-data and reset parts stay off the page.
-await page.emulateMedia({ media: 'print' });
-await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
-await page.waitForTimeout(400);
-{ await page.pdf({ path: 'tests/e2e/out/report.pdf', format: 'Letter', printBackground: true });
+// Printing the report with its own button, Progress by course folded: every course opens with each module's story before the printer takes
+// the page, and the other-courses, raw-data and reset parts stay off it.
+{ const LESSON = /read through this lesson|practiced it|has not opened/; const folded = !LESSON.test(await page.evaluate(() => document.querySelector('#root').textContent));
+  const x = await printedAtOnce('Print this report', true);
+  ok('Print this report, with Progress by course folded, hands the printer every course and lesson at once (pass ON; the button had printed the heading with nothing under it)', folded && x.whole && LESSON.test(x.at), { folded, ...paperInfo(x), lessons: LESSON.test(x.at) });
+  await page.emulateMedia({ media: 'print' }); await page.waitForTimeout(150);
+  await page.pdf({ path: 'tests/e2e/out/report.pdf', format: 'Letter', printBackground: true });
   const pdfText = execSync('pdftotext tests/e2e/out/report.pdf -').toString();
   ok('the report prints to a PDF with the student, their courses and each module story', pdfText.includes('Report generated') && /read through this lesson|practiced it|has not opened/.test(pdfText));
   ok('the printed report leaves the raw data, reset and other-courses parts off the page', !pdfText.includes('Raw data') && !pdfText.includes('Show other courses') && !/Reset .* progress/.test(pdfText)); }
 await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
 await page.emulateMedia({ media: 'screen' });
 await page.waitForTimeout(200);
+// Once the print has closed the page is as it was, and a phone that never says so is put back by the next tap.
+{ const drawn = () => page.evaluate(() => /read through this lesson|practiced it|has not opened/.test(document.querySelector('#root').textContent)); const closed = await drawn();
+  await page.evaluate(() => { window.__wasPrint = window.print; window.print = () => {}; }); await tap('Print this report'); await page.waitForTimeout(200); const asked = await drawn();
+  await page.mouse.click(4, 300); await page.waitForTimeout(200); const after = await drawn(); await page.evaluate(() => { window.print = window.__wasPrint; });
+  ok('the report folds back after its print, and by the next tap where a print never says it has closed (pass ON)', !closed && asked && !after, { closed, asked, after }); }
 await page.screenshot({ path: 'tests/e2e/out/report.png', fullPage: false });
 await tap('Standards map');
 await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'standards-map');
 t = await text();
 // Each grade is one closed, counted row; opening it shows the subject dropdowns, closed in turn (2026-09-20).
-ok('the standards map shows one closed row per grade with a coverage count', t.includes('Standards map') && (await page.getByRole('button', { name: /^Kindergarten \d+ of \d+ have a lesson/ }).count()) === 1 && !(await page.getByRole('button', { name: /^Kindergarten Math/ }).first().isVisible().catch(() => false)) && !(await page.getByText('Taught by:').first().isVisible().catch(() => false)));
+ok('the standards map shows one closed row per grade with a coverage count', t.includes('Standards map') && (await page.getByRole('button', { name: /^Kindergarten \d+ of \d+ standards have a lesson/ }).count()) === 1 && !(await page.getByRole('button', { name: /^Kindergarten Math/ }).first().isVisible().catch(() => false)) && !(await page.getByText('Taught by:').first().isVisible().catch(() => false)));
 // What a closed grade holds is not drawn (pass ON), so the page opens quickly with every standard of the state on it.
 ok('a closed grade draws none of its standards, and the page says once what in part means', (await page.evaluate(() => document.querySelectorAll('.edu-map-row').length)) === 0 && (await page.locator('[data-in-part-note]').count()) === 1);
-await page.getByRole('button', { name: /^Kindergarten \d+ of \d+ have a lesson/ }).click();
+await page.getByRole('button', { name: /^Kindergarten \d+ of \d+ standards have a lesson/ }).click();
 ok('opening a grade shows one closed dropdown per subject', await page.getByRole('button', { name: /^Kindergarten Math/ }).first().isVisible());
 await page.getByRole('button', { name: /^Kindergarten Math/ }).click();
 ok('opening a grade lists its standards with codes and the modules covering them', await page.getByText('K.2A').first().isVisible());
 // Pre-K is counted against every outcome (pass MS, Mikey's answer to Q76, "Q76 - C"): for a Texas educator its row counts all 123 of
 // pre-K 3's 2027 outcomes and says it is still being written, its plans are the guidelines' domains, and an untaught outcome shows as
 // not yet covered.
-{ const head = page.getByRole('button', { name: /^Pre-K 3 \d+ of 123 have a lesson, \d+ of them in part/ });
+{ const head = page.getByRole('button', { name: /^Pre-K 3 \d+ of 123 standards have a lesson, \d+ of them in part/ });
   const writing = (await head.count()) === 1 && /Still being written/.test(await head.first().textContent());
   await head.first().click(); await page.waitForTimeout(200);
   await page.getByRole('button', { name: 'Pre-K 3 Fine Arts', exact: true }).click(); await page.waitForTimeout(200);
@@ -1026,6 +1051,12 @@ ok('a print button sits at the foot of the map', (await page.getByRole('button',
   const before = await seen(); await page.getByRole('button', { name: 'Print this grade: Grade 8' }).click(); await page.waitForTimeout(200); const during = await seen();
   await page.emulateMedia({ media: 'print' }); await page.waitForTimeout(150); const paper = await seen(); await page.emulateMedia({ media: 'screen' }); await page.mouse.click(8, 400); await page.waitForTimeout(150); const later = await seen();
   ok('Print this grade prints that grade alone and whole, once, the screen as it was, and the next tap puts the page back (pass ON)', before.prints === 0 && during.prints === 1 && during.rows === before.rows && paper.heads === 1 && paper.rows > 200 && !paper.sum && later.sum && later.prints === 1, JSON.stringify({ before, during, paper, later }));
+  // A grade that is open with none of its subjects open adds no page of its own: its counts are in the summary already.
+  await page.getByRole('button', { name: /^Grade 7 \d+ of/ }).click(); await page.waitForTimeout(150); await page.emulateMedia({ media: 'print' }); await page.waitForTimeout(150);
+  const papers = await page.evaluate(() => ({ grades: [...document.querySelectorAll('.edu-map-grade h2')].filter((x) => x.offsetParent).map((x) => x.textContent.split(':')[0]), plans: [...document.querySelectorAll('.edu-map-plan')].filter((x) => x.offsetParent).map((x) => x.querySelector('.edu-map-name').textContent.split(':')[0]), side: [...document.querySelectorAll('[data-map-side]')].map((x) => x.textContent).join('|') }));
+  await page.emulateMedia({ media: 'screen' }); await page.getByRole('button', { name: /^Grade 7 \d+ of/ }).click(); await page.waitForTimeout(150);
+  ok('the map prints a page only for a grade with a subject open, that subject alone, and says which side of the map it is (pass ON)', papers.grades.includes('Grade 8') && !papers.grades.includes('Grade 7') && papers.plans.includes('Grade 8 Reading') && papers.plans.every((x) => !/^Grade 7|Grade 8 Math/.test(x)) && papers.side === 'Core courses', papers);
+  { const x = await printedAtOnce('Print standards map'); ok('the map\'s foot button hands the printer the whole page at once (pass ON)', x.whole, paperInfo(x)); }
   await page.getByRole('button', { name: 'Print standards map' }).click(); const whole = await seen(); await page.evaluate(() => { window.print = window.__realPrint; }); if (was) await page.setViewportSize(was);
   ok('the foot button prints the whole map\'s counts and what is open', whole.prints === 2 && whole.sum, JSON.stringify(whole)); }
 // The electives' rows each have a name of their own (round three's screen read, pass MS: grade 6's and grade 9's health and their
@@ -1037,7 +1068,10 @@ ok('a print button sits at the foot of the map', (await page.getByRole('button',
   await openAll(); const coreNames = await rowNames();
   const kind = page.getByRole('group', { name: 'Core courses or electives' }).getByRole('button', { name: 'Electives', exact: true });
   if (await kind.count()) { await kind.first().click(); await page.waitForTimeout(250); }
-  await openAll(); const names = await rowNames();
+  // What is open under Core stays under Core (pass ON: both sides shared one key, so Kinder to Grade 2 opened with Kindergarten).
+  const carried = await page.evaluate(() => [...document.querySelectorAll('.edu-map button[aria-expanded="true"]')].map((b) => b.textContent)); ok('opening a grade under Core opens nothing under Electives (pass ON)', coreNames.length > 0 && carried.length === 0, carried);
+  await openAll(); const bands = await page.evaluate(() => [...document.querySelectorAll('.edu-map button[aria-label^="Print th"]')].map((b) => ({ says: b.textContent, name: b.getAttribute('aria-label') }))); ok('a print button on the electives is named by the words it shows (pass ON)', bands.length > 0 && bands.every((b) => b.says === 'Print these grades' && b.name.startsWith(`${b.says}: `)), bands);
+  const names = await rowNames();
   const twice = [...names.filter((n, i) => names.indexOf(n) !== i), ...coreNames.filter((n, i) => coreNames.indexOf(n) !== i)];
   if (!(coreNames.length >= 20 && names.length >= 10 && twice.length === 0 && names.includes('Grade 6 Health: Growing up Healthy') && names.includes('Grade 6 Health: Healthy Choices'))) console.log('  (elective rows:', JSON.stringify({ count: names.length, twice, some: names.slice(0, 40) }), ')');
   ok('every row on the map, core and elective, has a name of its own, so a tap opens one (pass MS, round three\'s screen read)', coreNames.length >= 20 && names.length >= 10 && twice.length === 0 && names.includes('Grade 6 Health: Growing up Healthy') && names.includes('Grade 6 Health: Healthy Choices'), JSON.stringify({ count: names.length, twice }));
@@ -1052,6 +1086,14 @@ ok('a print button sits at the foot of the map', (await page.getByRole('button',
   await page.emulateMedia({ media: 'screen' }); if (was) await page.setViewportSize(was); await page.waitForTimeout(150);
   if (!(printed.stars.length > 0 && printed.stars.every((d) => d === 'none') && !printed.notes && printed.sources > 10 && printed.back === 'none')) console.log('  (printed map:', JSON.stringify(printed), ')');
   ok('the printed map carries no page stars, its sources name no pass, and its link back stays off paper (pass MS, round one\'s screen check; the link since pass ON)', printed.stars.length > 0 && printed.stars.every((d) => d === 'none') && !printed.notes && printed.sources > 10 && printed.back === 'none'); }
+// Another state's map (pass ON): from kindergarten up its list does not hold every Common Core standard yet, so a grade's count says no
+// "of", nothing reads as complete, and one line, on the screen and on paper, says so; pre-K's list is whole and keeps its "of".
+{ const other = await browser.newPage({ viewport: { width: 390, height: 844 } }); await other.goto(page.url()); await other.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'welcome');
+  await other.getByRole('button', { name: 'Create account', exact: true }).first().click(); await other.fill('input[placeholder="PIN"]', '2468'); await other.fill('input[placeholder="PIN again"]', '2468'); await other.fill('input[placeholder="This device\'s name"]', 'Other'); await other.selectOption('select[aria-label="Your state"]', 'CA');
+  await other.getByRole('button', { name: 'Create account', exact: true }).click(); await other.waitForFunction(() => window.__eduTest.screen === 'educator-pick'); await other.evaluate(() => window.__eduTest.goTo('standards-map')); await other.waitForFunction(() => window.__eduTest.screen === 'standards-map'); await other.waitForTimeout(300);
+  const seenThere = await other.evaluate(() => ({ heads: [...document.querySelectorAll('.edu-map button[aria-expanded]')].map((b) => b.textContent.replace(/[▾▴]/g, ' ')), line: [...document.querySelectorAll('[data-short-list]')].map((x) => x.textContent.replace(/\u00a0/g, ' ') + (x.closest('.edu-no-print') ? ' (not on paper)' : '')) }));
+  const upper = seenThere.heads.filter((x) => !/^Pre-K/.test(x)); await other.close();
+  ok('for another state the map says from kindergarten up how many standards have a lesson, never "of" a whole it does not list, and says why once (pass ON)', upper.length > 5 && upper.every((x) => /\d+ standards? ha(?:ve|s) a lesson/.test(x) && !/\d of \d/.test(x)) && seenThere.heads.filter((x) => /^Pre-K/.test(x)).every((x) => /\d of \d+ standards have a lesson/.test(x)) && seenThere.line.join('|') === 'From kindergarten up, this list does not hold every standard yet, so it counts only the ones with a lesson.', seenThere); }
 await tap('Back to Classroom');
 // An Elementary student with no early-years work gets the regular progress page
 await tap('Add someone new');
@@ -2039,6 +2081,7 @@ await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen ===
 await tap('Who Needs Help');   // the page's name in title case since pass NR
 await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'class-view');
 ok('the class view can be printed', (await page.getByRole('button', { name: 'Print this list' }).count()) === 1 && (await text()).includes('S-1042'));
+{ const x = await printedAtOnce('Print this list'); ok('the class list\'s print button hands the printer the whole page at once (pass ON)', x.whole, paperInfo(x)); }
 t = await text();
 ok('the class view explains its order in plain words', t.includes('To the top for you'));
 await page.screenshot({ path: 'tests/e2e/out/class-view.png', fullPage: true });   // a picture of a whole page, kept for a look at the list; nothing pinned to the screen is read from it

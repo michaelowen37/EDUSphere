@@ -4675,7 +4675,7 @@ export function dotsTooClose(points, gap = DOT_GAP) {
 }
 // A pre-K screen is grouped by the skill being practised rather than by subject: a three-year-old
 // knows what colors are, not what mathematics is. Every other grade groups by subject as before.
-export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Finding out', 'Living things', 'Our Earth', 'Building', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Our Earth: pass OO (engineer EB1, VI.D.1's rocks, soil, sand and water, after Living things)   // Our Earth: pass OO (engineer EB2, VI.D.4's caring for the environment, after Living things)   // Building: pass OO (engineer EB3, VI.E.1's building with materials and tools, after Living things, or after Our Earth where that stands)   // Building: pass OO (engineer EB4, VI.E.2's problems and solutions, after Living things)   // Finding out: pass OO (engineer EA1, VI.A.1's simple science tools, after Moving)   // Finding out: pass OO (VI.A's scientific inquiry, after Moving)   // Finding out: pass OO (engineer EA3, VI.A.3's simple investigations, after Moving)   // Living things: pass OO (engineer EA4, VI.C.2's babies that grow up and lives in order, after Moving)   // Living things: pass OO (engineer EA5, VI.C.3's care and needs of plants and animals, after Moving)   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
+export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Finding out', 'Living things', 'Our Earth', 'Building', 'My world', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // My world: pass OO (engineer EC1, VII.A's people and families, the first of Domain VII, after Building)   // Our Earth: pass OO (engineer EB1, VI.D.1's rocks, soil, sand and water, after Living things)   // Our Earth: pass OO (engineer EB2, VI.D.4's caring for the environment, after Living things)   // Building: pass OO (engineer EB3, VI.E.1's building with materials and tools, after Living things, or after Our Earth where that stands)   // Building: pass OO (engineer EB4, VI.E.2's problems and solutions, after Living things)   // Finding out: pass OO (engineer EA1, VI.A.1's simple science tools, after Moving)   // Finding out: pass OO (VI.A's scientific inquiry, after Moving)   // Finding out: pass OO (engineer EA3, VI.A.3's simple investigations, after Moving)   // Living things: pass OO (engineer EA4, VI.C.2's babies that grow up and lives in order, after Moving)   // Living things: pass OO (engineer EA5, VI.C.3's care and needs of plants and animals, after Moving)   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
 // The experiments that belong under a lesson: those marked with its module id.
 export function experimentsForModule(moduleId) { return Object.values(EXPERIMENTS).flat().filter((e) => e.moduleId === moduleId); }
 // The play clock by age, the one place its numbers live: a coloring page or a game runs for playSecondsFor and then rests for
@@ -5988,7 +5988,7 @@ function PREK3_MODULES() { return [
         { say: 'A helper job is something you do for our class. Everyone gets a turn, and a grown-up helps. Our teacher helps!', show: { kind: 'icon', name: 'teacher' } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) I.C.2 (participates in roles and responsibilities as a member of the classroom community with adult assistance), in part, since the lesson teaches what a role in the classroom community is, a helper job you do for our class, four of them and what each does, the line leader, the door holder, the plant helper and the snack helper, the helper chart that shows whose job is whose, the jobs changing so everyone gets a turn, and a grown-up who helps, and prompts the child to tell a grown-up which job they would like, while taking a job in one\'s own classroom, day to day, is the classroom\'s, and Head Start ELOF Goal P-SE 11 (has sense of belonging to family, community, and other groups), in part, since the lesson teaches an emerging sense of connection to a community beyond the family, from its 36 to 48 month progression, "Communicates feeling a sense of belonging to family and an emerging sense of connections to other communities through words or other forms of expression, such as drawing a picture of their family or sharing a special object related to their cultural heritage.", our class, a group our teacher and all our friends belong to, while communicating a sense of belonging is the child\'s own, and belonging to family waits.'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) I.C.2 (participates in roles and responsibilities as a member of the classroom community with adult assistance), in part, since the lesson teaches what a role in the classroom community is, a helper job you do for our class, four of them and what each does, the line leader, the door holder, the plant helper and the snack helper, the helper chart that shows whose job is whose, the jobs changing so everyone gets a turn, and a grown-up who helps, and prompts the child to tell a grown-up which job they would like, while taking a job in one\'s own classroom, day to day, is the classroom\'s, and Head Start ELOF Goal P-SE 11 (has sense of belonging to family, community, and other groups), in part, since the lesson teaches an emerging sense of connection to a community beyond the family, from its 36 to 48 month progression, "Communicates feeling a sense of belonging to family and an emerging sense of connections to other communities through words or other forms of expression, such as drawing a picture of their family or sharing a special object related to their cultural heritage.", our class, a group our teacher and all our friends belong to, while communicating a sense of belonging is the child\'s own, and belonging to family is taught in Things my family does.'],
     generators: ['p3-helper-do', 'p3-helper-name', 'p3-helper-who', 'p3-helper-turn', 'p3-helper-yesno'],
   },
   {
@@ -7826,6 +7826,108 @@ function PREK3_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.E.2 (recognizes problems and explores various solutions.), in part, since the lesson teaches that a problem is something that is not working and that there can be more than one way to fix it, with four problems, a ball far under a couch, a tower that fell down, a blanket that slid off two chairs and water spilled on a table, a way that did not work and two ways that could for each, and asks the child which picture shows a problem and which shows it fixed, which thing could fix it, which way worked and which did not, what was tried first and what could be tried next, and yes or no about a problem and a way, with a turn of the child\'s own to build a tower and try another way if it falls, while the exploring itself, the child\'s own trying of ways to fix a problem of the child\'s own, is the child\'s own, which the app cannot see (EARMARKS E12), and Head Start ELOF Goal P-ATL 9 (demonstrates flexibility in thinking and behavior), whose 36 to 48 month progression reads "Demonstrates flexibility, or the ability to switch gears, in thinking and behavior when prompted by an adult, such as trying a new way to climb a structure when the first attempt does not work.", in part, since the lesson teaches trying another way when the first does not work and asks what could be tried next, while the switching itself is the child\'s own, which the app cannot see (EARMARKS E12).'],
     generators: ['p3-fixit-problem', 'p3-fixit-which', 'p3-fixit-worked', 'p3-fixit-next', 'p3-fixit-yesno'],
+  },
+  // People I know (pass OO, engineer EC1; TEA's 2027 recommendations, PK3 VII.A.1, "recognizes self and familiar people by stating their own
+  // name, naming others, or identifying self and others in photos.", in part; the lead's brief, engineer EC1's words). In plain terms: Phoebe
+  // is a made child with a little brother, a mom, a grandpa and a teacher, each with a name, a face and hair of their own, and the lesson
+  // teaches that a person is the same person in other clothes and that a picture can show who someone is. The app never asks for the child's
+  // own name, family or photo and has nowhere to keep one: the turn, line 15, asks the child to say them aloud with a grown-up. Every answer is read
+  // from the OP1 block (OP1_PEOPLE, OP1_SIGN), never written per question, and each way its banks ask is modeled on a line with the answer
+  // next. Phoebe, Benito and Ms. Savita are new names read against every early-years name by their letters. The turn shows no picture; every
+  // other line shows whom it names, drawn by OP1Folk (kind folk) in src/ui.jsx.
+  {
+    id: 'people-i-know',
+    skill: 'My world',
+    order: 56,
+    requiresWhy: 'People I know says the name of everyone its questions ask about in its own lines, so it needs no lesson first.',
+    title: 'People I know',
+    tagline: 'A name, a face and who someone is',
+    lesson: {
+      paragraphs: ['Everyone has a name. Phoebe knows her own name, and she knows the names of the people in her family and at school.',
+        'We can know a person by their face and their hair. New clothes do not change who someone is.',
+        'A picture can show people we know. We can say who is in it, and who is not in it.'],
+      keyIdea: 'Everyone has a name. We know people by their faces and by their names, whatever they wear.',
+      example: { kind: 'folk', show: 'photo.phoebe.benito', caption: 'This picture shows Phoebe and her brother Benito.' },
+      // P284 paints Phoebe waving on the first line (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of her shows.
+      pictures: [{ serial: 'P284', alt: 'A small girl with black hair gathered into two round pompoms, one on each side of her head, and medium brown skin in a sunny yellow dress, standing on a living room rug and waving hello with one hand, smiling a big happy smile', step: 0 }],
+      script: [
+        { say: 'This is Phoebe! She has two puffs of hair. Phoebe waves, and she tells you her name. Hello, I am Phoebe!', show: { kind: 'folk', show: 'phoebe' } },
+        { say: 'Phoebe has a little brother. His name is Benito, and he has curly hair.', show: { kind: 'folk', show: 'row.phoebe.benito' } },
+        { say: 'This is Phoebe\'s mom. She has her hair up in a bun. And this is Phoebe\'s grandpa, and he has a white beard.', show: { kind: 'folk', show: 'row.mom.grandpa' } },
+        { say: 'Phoebe knows people at school too! This is her teacher. Her name is Ms. Savita, and she has a long braid.', show: { kind: 'folk', show: 'row.phoebe.teacher' } },
+        // The which kind, asked by a name and by who someone is.
+        { say: 'Which one is Benito? The boy with curly hair! Benito is Phoebe\'s little brother, so when we ask for her little brother, we mean him. Which one is Phoebe\'s little brother? Benito!', show: { kind: 'folk', show: 'row.phoebe.benito' } },
+        { say: 'Which one is Phoebe\'s mom? See her hair, up in a bun, so high on her head! Which one is Phoebe\'s grandpa? See his white beard!', show: { kind: 'folk', show: 'row.phoebe.grandpa.mom' } },
+        // The same person in other clothes, the two colors of each of the five.
+        { say: 'Phoebe was in yellow, and now she is in green. The clothes are different, and she is still Phoebe! See her two puffs of hair.', show: { kind: 'folk', show: 'row.phoebe.phoebeb' } },
+        { say: 'Which one is the same person? Look at the face and the hair, not at the clothes. Grandpa in blue and Grandpa in red are the same person!', show: { kind: 'folk', show: 'row.grandpa.grandpab' } },
+        { say: 'Mom is in green, and then she is in purple. Same mom! Benito is in red, and then he is in yellow. Same Benito!', show: { kind: 'folk', show: 'row.mom.momb.benito.benitob' } },
+        { say: 'Ms. Savita is in purple today, and tomorrow she is in blue. Is she still Ms. Savita? Yes! Look at her long braid, the same as before.', show: { kind: 'folk', show: 'row.teacher.teacherb' } },
+        // The photo kind and the missing kind.
+        { say: 'Look, a picture of two people! Which picture shows Phoebe and her brother Benito? This one!', show: { kind: 'folk', show: 'photo.phoebe.benito' } },
+        { say: 'This picture shows Phoebe\'s mom and grandpa. Who is not in this picture? Benito! He is not in it, and we do not see his curly hair.', show: { kind: 'folk', show: 'photo.mom.grandpa' } },
+        // The yes or no kind, its two ways.
+        { say: 'Is this Phoebe\'s teacher? No! This is Phoebe\'s mom, with her hair up in a bun. Is this Phoebe\'s mom? Yes!', show: { kind: 'folk', show: 'momb' } },
+        { say: 'Is Phoebe\'s teacher in this picture? Yes! She is here with Phoebe, side by side, and both of them smile. Is Phoebe\'s grandpa in this picture? No!', show: { kind: 'folk', show: 'photo.phoebe.teacher' } },
+        { say: 'Now you try, with your grown-up. Say your own name out loud, as loud as you like! Then find a picture of people you know, and say who is in it.', show: null },
+        { say: 'Here are people Phoebe knows. Benito, Mom, Grandpa and Ms. Savita! We know people by their faces and by their names. Who do you know?', show: { kind: 'folk', show: 'row.benito.mom.grandpa.teacher' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.A.1 (recognizes self and familiar people by stating their own name, naming others, or identifying self and others in photos.), in part, since the lesson teaches that everyone has a name and that we know a person by the face and the hair whatever they wear, with five people of one made child\'s world, Phoebe, her little brother Benito, her mom, her grandpa and her teacher, Ms. Savita, and asks the child which one is a person by name and by who they are, which one is the same person in other clothes, which picture shows two of them, who is not in a picture, and yes or no about who someone is and who is in a picture, with a turn to say one\'s own name out loud and to say who is in a picture of people the child knows with a grown-up, while stating the child\'s own name, naming the people the child knows and finding oneself and them in photos are the child\'s own, which the app never asks for, hears or keeps (EARMARKS E12). The Head Start ELOF names no preschool goal for naming familiar people.'],
+    generators: ['p3-folk-which', 'p3-folk-same', 'p3-folk-photo', 'p3-folk-missing', 'p3-folk-yesno'],
+  },
+  // Things my family does (pass OO, engineer EC1; TEA's 2027 recommendations, PK3 VII.A.2, "recognizes characteristics of family traditions,
+  // cultural influences, and community celebrations, including food, music, and clothing.", in part, with Head Start's P-SE 11 at 36 to 48
+  // months, in part; the lead's brief, engineer EC1's words). In plain terms: Gael's family does some things again and again, and each of its
+  // three days, Saturday supper, Grandma's birthday party and the town's parade, has a food, a music and something to wear. Everything is said of
+  // this one made family only: no religion, no holiday and no people is named, no family is called usual, and what two families do the same and
+  // differently is pre-K 4's (How families celebrate). Every answer is read from OP1_DAY, never written per question, and each way its banks
+  // ask is modeled on a line with the answer next. The turn, line 18, asks about the people who take care of the child, whoever they are, and
+  // shows no picture; every other line shows what it names, drawn by OP1Folk (kind folk) in src/ui.jsx.
+  {
+    id: 'things-my-family-does',
+    skill: 'My world',
+    order: 57,
+    requiresWhy: 'Things my family does says what each day has to eat, to play and to wear in its own lines, so it needs no lesson first.',
+    title: 'Things my family does',
+    tagline: 'Food, music and clothes for special days',
+    lesson: {
+      paragraphs: ['A family does some things again and again. What a family does again and again is called a tradition.',
+        'Every Saturday, Gael\'s family eats empanadas, and Dad wears an apron and plays the guitar. Every year, Grandma has a birthday party with a cake, maracas and a shirt with flowers.',
+        'A town does things again and again too. Every year, Gael\'s town has a parade, with a big soft pretzel, a drum and a tall hat.',
+        'Every family\'s day is a little different, and that is okay.'],
+      keyIdea: 'A family does some things again and again, with food, music and clothes. Every family\'s day is a little different, and that is okay.',
+      example: { kind: 'folk', show: 'row.cake.maracas.shirt', caption: 'Food, music and clothes for Grandma\'s party.' },
+      // P285 paints Gael with his grandma and his dad on the first line (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the three shows.
+      pictures: [{ serial: 'P285', alt: 'A small boy with brown hair in soft swoops over his forehead and light brown skin in a teal t-shirt, standing on a kitchen floor between his grandma and his dad and holding their hands, his grandma a woman with gray hair rolled up on top of her head, round glasses and light brown skin in an orange blouse, his dad a man with dark brown hair combed neatly to one side, a trim dark brown beard and light brown skin in a navy-blue shirt, all three smiling', step: 0 }],
+      script: [
+        { say: 'This is Gael. He lives with his grandma and his dad. They are Gael\'s family, and Gael belongs to his family!', show: { kind: 'folk', show: 'row.gael.grandma.dad' } },
+        { say: 'Every Saturday, Gael\'s family eats supper with music. They do it again and again. What a family does again and again is called a tradition.', show: { kind: 'folk', show: 'supper' } },
+        { say: 'On Saturday night they eat empanadas, warm dough with food inside. Dad wears an apron to cook. Then he plays the guitar!', show: { kind: 'folk', show: 'row.empanada.apron.guitar' } },
+        { say: 'Every year, Grandma has a birthday party. It comes again and again, with presents and a paper chain.', show: { kind: 'folk', show: 'party' } },
+        { say: 'At Grandma\'s party, Gael\'s family eats the cake. They play the maracas, shake, shake! They wear a shirt with flowers.', show: { kind: 'folk', show: 'row.cake.maracas.shirt' } },
+        { say: 'Every year, the town has a parade, and everyone in the town can come. Gael belongs to his town too!', show: { kind: 'folk', show: 'parade' } },
+        { say: 'At the parade, they eat a big soft pretzel. Dad plays the drum, boom, boom! He wears a tall hat.', show: { kind: 'folk', show: 'row.pretzel.drum.hat' } },
+        { say: 'Gael, his grandma and his dad love their days. Every family\'s day is a little different, and that is okay.', show: { kind: 'folk', show: 'row.gael.grandma.dad' } },
+        // The sort kind: food, music and clothes.
+        { say: 'Which one do we eat? The pretzel! It is food, and we eat it. Which one do we play for music? The guitar, because it is for music and we play it!', show: { kind: 'folk', show: 'row.pretzel.guitar' } },
+        { say: 'Which one do we wear? The apron, because it is something we wear! The maracas are for music, and we play them.', show: { kind: 'folk', show: 'row.apron.maracas' } },
+        // The what kind and the day kind.
+        { say: 'What does Gael\'s family eat at Grandma\'s party? The cake! The empanadas are for Saturday night, and the pretzel is for the parade.', show: { kind: 'folk', show: 'row.cake.empanada.pretzel' } },
+        { say: 'What does Gael\'s family wear at the parade? The tall hat! The shirt with flowers is for Grandma\'s party.', show: { kind: 'folk', show: 'row.hat.shirt' } },
+        { say: 'Which day is this for? It is the drum, so the answer is the parade! What does Gael\'s family play at the parade? The drum.', show: { kind: 'folk', show: 'row.drum.parade' } },
+        // The with kind.
+        { say: 'Which one goes with these? The shirt with flowers goes with them, since the cake and the maracas are for Grandma\'s party too. All three are for Grandma\'s party!', show: { kind: 'folk', show: 'row.cake.maracas.shirt' } },
+        // The yes or no kind, its three ways.
+        { say: 'Is this for Saturday night? Yes! Dad plays it after supper, when the plates are empty. Is this for the parade? No! Do we play this? Yes! The guitar is for music, and we play it. Is this food? No!', show: { kind: 'folk', show: 'guitar' } },
+        { say: 'Listen. One time, a bird flew into Grandma\'s party. Do they do this again and again? No! It was only one time.', show: { kind: 'folk', show: 'party' } },
+        { say: 'One time, the lights went out at supper. One time, a wheel came off the parade wagon. It did not happen again!', show: { kind: 'folk', show: 'row.supper.parade' } },
+        { say: 'Now you try, with your grown-up. Tell about something you do again and again with the people who take care of you. What do you eat, play or wear?', show: null },
+        { say: 'Supper, a party and a parade! Gael\'s family does them again and again, with food, with music and with clothes.', show: { kind: 'folk', show: 'row.supper.party.parade' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.A.2 (recognizes characteristics of family traditions, cultural influences, and community celebrations, including food, music, and clothing.), in part, since the lesson teaches that what a family does again and again is a tradition, with the food, the music and the clothes of two days of one made family, Saturday supper and Grandma\'s birthday party, and of one community celebration, the town\'s parade, and asks the child which one we eat, play for music or wear, what the family eats, plays and wears on each day, which day a thing is for, which one goes with two others, and yes or no about each and about what comes again and again, with a turn to tell a grown-up about something one\'s own family does, while the child\'s own family\'s traditions and the cultures that shape them are the child\'s own to tell, which the app never asks for, hears or keeps, and no culture is named (EARMARKS E12), and Head Start ELOF Goal P-SE 11 (has sense of belonging to family, community, and other groups), whose 36 to 48 month progression reads "Communicates feeling a sense of belonging to family and an emerging sense of connections to other communities through words or other forms of expression, such as drawing a picture of their family or sharing a special object related to their cultural heritage.", in part, since the lesson teaches that Gael belongs to his family and to his town, while communicating a sense of belonging, in words, a picture or a special object, is the child\'s own.'],
+    generators: ['p3-fam-sort', 'p3-fam-have', 'p3-fam-day', 'p3-fam-with', 'p3-fam-yesno'],
   },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
   // terms: counting by rote is saying the numbers in order from memory, starting with one, each number its own word (P-MATH 1's 36 to 48
@@ -10969,7 +11071,7 @@ function PREK_MODULES() { return [
         { say: 'A classroom job is a way to help our class. Friends count on you, so do your job, and everyone gets a turn.', show: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'pic', name: 'bear' } } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) I.C.2 (participates in roles and responsibilities as a member of the classroom community), in part, since the lesson teaches what the classroom community is, a group of people who belong together and help each other, to which everyone in the class belongs, its roles, five classroom jobs and what each does, the job chart and the jobs changing each week so everyone gets a turn, and what a responsibility is, a job others count on you to do, done even when nobody reminds you, with oops, I forgot! I will do it now when you forget, and friends who help each other with a job, while taking a job in one\'s own classroom, day to day, is the classroom\'s, and Head Start ELOF Goal P-SE 11 (has sense of belonging to family, community, and other groups), in part, since the lesson teaches belonging to a community, our class, a community our teacher and all our friends belong to, and prompts the child to tell a grown-up about a job they do at home, from its 48 to 60 month progression, "Has a sense of belonging to family and community and communicates details about these connections, such as sharing a story about a family gathering, both spontaneously and when prompted by an adult or other child.", while communicating such details, spontaneously and when prompted, is the child\'s own talk with a grown-up, which the app never hears or keeps, and a sense of belonging to family waits.'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) I.C.2 (participates in roles and responsibilities as a member of the classroom community), in part, since the lesson teaches what the classroom community is, a group of people who belong together and help each other, to which everyone in the class belongs, its roles, five classroom jobs and what each does, the job chart and the jobs changing each week so everyone gets a turn, and what a responsibility is, a job others count on you to do, done even when nobody reminds you, with oops, I forgot! I will do it now when you forget, and friends who help each other with a job, while taking a job in one\'s own classroom, day to day, is the classroom\'s, and Head Start ELOF Goal P-SE 11 (has sense of belonging to family, community, and other groups), in part, since the lesson teaches belonging to a community, our class, a community our teacher and all our friends belong to, and prompts the child to tell a grown-up about a job they do at home, from its 48 to 60 month progression, "Has a sense of belonging to family and community and communicates details about these connections, such as sharing a story about a family gathering, both spontaneously and when prompted by an adult or other child.", while communicating such details, spontaneously and when prompted, is the child\'s own talk with a grown-up, which the app never hears or keeps, and a sense of belonging to family is taught in How families celebrate.'],
     generators: ['p4-jobs-do', 'p4-jobs-name', 'p4-jobs-count', 'p4-jobs-oops', 'p4-jobs-yesno'],
   },
   // Pass OB (engineer A), pre-K 4's I.B.1.b of the 2027 recommendations, taught whole, and Head Start's P-ATL 3 for four-year-olds: a
@@ -12818,6 +12920,60 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.E.2 (plans, constructs, and tests simple structures to solve a problem.), in part, since the lesson teaches the three steps, plan, build and test, and that we change one thing and test again when a test does not work, with one simple structure that solves a problem, a bridge of thin cardboard over two blocks for a toy truck, flat, folded, with its blocks too far apart and with a ball under one end, and asks the child which step a child is on, what comes first and next, which picture shows what happened in a test, what should be changed, and yes or no about a test and the order of the steps, with a turn of the child\'s own to put a strip over two blocks and test it with a grown-up, while the planning, constructing and testing of a structure of the child\'s own are the child\'s own, which the app cannot see (EARMARKS E13), and Head Start ELOF Goal P-SCI 5 (plans and conducts investigations and experiments), whose 48 to 60 month progression reads "With increasing independence, engages in some parts of conducting complex investigations or experiments. Increasingly able to articulate the steps that need to be taken to conduct an investigation. Uses more complex ways to gather and record data, such as with adult support, makes a graph that shows children\'s favorite snacks.", in part, since the lesson teaches the steps of a test in order and asks about their order and about what each test showed, while the conducting, the telling of the steps and the recording wait (EARMARKS E13).'],
     generators: ['p4-bridge-step', 'p4-bridge-next', 'p4-bridge-test', 'p4-bridge-change', 'p4-bridge-yesno'],
+  },
+  // How families celebrate (pass OO, engineer EC1; TEA's 2027 recommendations, PK4 VII.A.2, "identifies similarities and differences in
+  // characteristics of family traditions cultural influences, and community celebrations, including food, music, and clothing.", in part, its
+  // missing comma TEA's own, with Head Start's P-SE 11 at 48 to 60 months, in part; the lead's brief, engineer EC1's words). In plain terms:
+  // Jia's family and Amadou's family each have a family day once a year. The food, the music, the clothes and what each does with its town are
+  // different, and tea, flowers, a camera and a song are the same. Each thing is said of that one made family only: no religion, no country and
+  // no holiday is named, and neither family is the usual one. It follows pre-K 3's Things my family does and leaves Families alike and
+  // different, with its reasons, to kindergarten. Every answer is read from OP1_ONLY and OP1_SHARED, never written per question, and each way
+  // its banks ask is modeled on a line with the answer next. The turn, line 18, shows no picture; every other line shows what it names, drawn
+  // by OP1Folk (kind folk) in src/ui.jsx.
+  {
+    id: 'alike-and-different-families',
+    skill: 'My world',
+    order: 61,
+    requiresWhy: 'How families celebrate says what each family has and what both have in its own lines, so it needs no lesson first.',
+    title: 'How families celebrate',
+    tagline: 'What is the same, and what is different',
+    lesson: {
+      paragraphs: ['Once a year, Jia\'s family and Amadou\'s family each have a big family day.',
+        'Some things are different. Jia\'s family eats dumplings, plays a flute, wears a red jacket and carries lanterns. Amadou\'s family eats rice and fish, plays a kora, wears a boubou and flies kites.',
+        'Some things are the same. Both families drink tea, pick flowers, bring a camera and sing a song.',
+        'Every family\'s day is a little different, and that is okay.'],
+      keyIdea: 'Two families can do some things the same and some things in different ways. Every family\'s day is a little different, and that is okay.',
+      example: { kind: 'folk', show: 'two.dumplings.rice', caption: 'Jia\'s family eats dumplings, and Amadou\'s family eats rice and fish.' },
+      // P286 paints Jia with her grandma and Amadou with his grandpa on the first line (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the four shows.
+      pictures: [{ serial: 'P286', alt: 'A small girl with black hair cut level with her chin all the way around and light tan skin in a green jacket, standing beside her grandma, a woman with silver hair brushed back from her face, round glasses and light tan skin in a purple sweater, and a small boy with black hair in a big soft cloud of little rings and deep brown skin in a yellow shirt, standing beside his grandpa, a man with white hair only above his ears, a fluffy white beard and deep brown skin in a teal shirt, all four in a sunny town park and smiling', step: 0 }],
+      script: [
+        { say: 'This is Jia with her grandma. This is Amadou with his grandpa. Once a year, each family has a big family day!', show: { kind: 'folk', show: 'row.jiafam.amafam' } },
+        { say: 'What do they eat? Jia\'s family eats dumplings, soft dough with food inside. Amadou\'s family eats rice and fish, all from one big bowl.', show: { kind: 'folk', show: 'two.dumplings.rice' } },
+        { say: 'What do they play? Jia\'s family plays a flute, and they blow into it, toot, toot! Amadou\'s family plays a kora, and they pluck its strings, plink, plink!', show: { kind: 'folk', show: 'two.flute.kora' } },
+        { say: 'What do they wear? Jia\'s family wears a red jacket. Amadou\'s family wears a boubou, a long, wide robe.', show: { kind: 'folk', show: 'two.jacket.boubou' } },
+        { say: 'What do they do with the town? Jia\'s family carries lanterns at night, and Amadou\'s family flies kites in the wind. The whole town comes!', show: { kind: 'folk', show: 'two.lanterns.kites' } },
+        { say: 'The dumplings are different from the rice and fish, and the flute is different from the kora. Every family\'s day is a little different, and that is okay.', show: { kind: 'folk', show: 'row.dumplings.rice.flute.kora' } },
+        { say: 'But look, some things are the same! Both families drink tea. When we say both, we mean Jia\'s family and Amadou\'s family too.', show: { kind: 'folk', show: 'two.tea.tea' } },
+        { say: 'Both families pick flowers. Each family brings a camera and takes a picture. And both families sing a song, la, la, la!', show: { kind: 'folk', show: 'row.flowers.camera.song' } },
+        // The whose kind and the what kind.
+        { say: 'Which family has this? It is a kora, so the answer is Amadou\'s family! Jia\'s family plays a flute, and a flute is long and thin.', show: { kind: 'folk', show: 'row.kora.amafam.jiafam' } },
+        { say: 'What does Jia\'s family eat? The dumplings! The rice and fish are what Amadou\'s family eats.', show: { kind: 'folk', show: 'row.dumplings.rice' } },
+        { say: 'What does Amadou\'s family do with the town? The kites! Amadou\'s family flies them. The lanterns are what Jia\'s family carries.', show: { kind: 'folk', show: 'row.kites.lanterns' } },
+        // The both kind, its three ways.
+        { say: 'Which one do both families have? The tea! Which one does only Jia\'s family have? The red jacket! Only Jia\'s family wears it.', show: { kind: 'folk', show: 'row.tea.jacket' } },
+        { say: 'Which one does only Amadou\'s family have? The boubou! Which one do both families have? The song, because both of the families sing together!', show: { kind: 'folk', show: 'row.boubou.song' } },
+        // The same or different kind.
+        { say: 'Look at both families. Is it the same or different? Jia has a red jacket, and Amadou has a boubou. Different!', show: { kind: 'folk', show: 'two.jacket.boubou' } },
+        { say: 'Look at both families. Is it the same or different? Both families bring a camera, and it looks just alike. The same!', show: { kind: 'folk', show: 'two.camera.camera' } },
+        // The yes or no kind, both answers of each question.
+        { say: 'Do both families have this? Yes! Both families pick flowers and put them on the table. Does only Jia\'s family have this? No!', show: { kind: 'folk', show: 'flowers' } },
+        { say: 'Does only Jia\'s family have this? Yes! Jia\'s family carries lanterns, and Amadou\'s family does not. Do both families have this? No!', show: { kind: 'folk', show: 'lanterns' } },
+        { say: 'Now you try, with your grown-up. Tell about a day your family loves, or a day with people who take care of you. What do you eat, sing or wear?', show: null },
+        { say: 'Jia belongs to her family and her town, and so does Amadou! Some things they do are different, and some are the same.', show: { kind: 'folk', show: 'row.jiafam.amafam' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.A.2 (identifies similarities and differences in characteristics of family traditions cultural influences, and community celebrations, including food, music, and clothing.), in part, since the lesson teaches what is different and what is the same about the yearly family day of two made families, the food, the music and the clothes of each and what each does with the whole town, and four things both do, drink tea, pick flowers, bring a camera and sing a song, and asks the child which family has a thing, what a family eats, plays, wears or does with the town, which one both families or only one family has, whether what they do is the same or different, and yes or no about each, with a turn to tell a grown-up about a day of one\'s own, while telling how the child\'s own family\'s traditions are like and unlike others\', and the cultures that shape them, is the child\'s own talk, which the app never asks for, hears or keeps, and no culture is named (EARMARKS E13), and Head Start ELOF Goal P-SE 11 (has sense of belonging to family, community, and other groups), whose 48 to 60 month progression reads "Has a sense of belonging to family and community and communicates details about these connections, such as sharing a story about a family gathering, both spontaneously and when prompted by an adult or other child.", in part, since the lesson teaches that Jia and Amadou each belong to a family and to a town and prompts the child to tell a grown-up about a day their own family loves, while communicating such details, spontaneously and when prompted, is the child\'s own talk with a grown-up.'],
+    generators: ['p4-fam-whose', 'p4-fam-what', 'p4-fam-both', 'p4-fam-alike', 'p4-fam-yesno'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -48222,6 +48378,149 @@ Object.assign(GENERATORS, {
   'p3-craft-made': (rng) => oo8Made(rng), 'p3-craft-can': (rng) => oo8Can(rng), 'p3-craft-need': (rng) => oo8Need(rng), 'p3-craft-make': (rng) => oo8Make(rng), 'p3-craft-yesno': (rng) => oo8YesNo3(rng),
   'p4-craft-tool': (rng) => oo8Tool(rng), 'p4-craft-does': (rng) => oo8Does(rng), 'p4-craft-material': (rng) => oo8Material(rng), 'p4-craft-held': (rng) => oo8Held(rng), 'p4-craft-yesno': (rng) => oo8YesNo4(rng),
 });
+// ---- People I know, Things my family does and How families celebrate (pass OO, engineer EC1; TEA's 2027 recommendations, VII.A.1 at pre-K 3
+// and VII.A.2 at both ages; the lead's brief, engineer EC1's words). In plain terms: five made people, each known by a name, a face and
+// their hair whatever they wear; the food, the music and the clothes of three special days of Gael's family and town; and what Jia's family
+// and Amadou's family each have on their family day, with four things both have. Every answer is read from the tables below, never written
+// per question, and every picture is laid out by op1Scene, the screen only drawing what it lists. A token names a picture (folk:phoebe):
+//   phoebe benito mom grandpa teacher             People I know's five, each again in clothes of another color (phoebeb)
+//   gael grandma dad                              Gael's family; jiafam and amafam, Jia with her grandma and Amadou with his grandpa
+//   empanada guitar apron, cake maracas shirt, pretzel drum hat      a food, a music and clothes for each of Gael's three days
+//   supper party parade                           those three days
+//   dumplings flute jacket lanterns, rice kora boubou kites          what only Jia's and only Amadou's family and town have
+//   tea flowers camera song                       what both have
+//   photo.phoebe.benito                           two people in one picture frame
+//   two.dumplings.rice                            Jia with her family's thing and Amadou with his, side by side, Jia always first
+//   row.cake.shirt                                two to four of them side by side
+// Every family here is a made one. No line says what families do, only what this one does; no religion and no holiday is named; and the
+// child's own name, family and photos are never asked for by the app, only by the turn, aloud, with a grown-up.
+export const OP1_PEOPLE = ['phoebe', 'benito', 'mom', 'grandpa', 'teacher'];
+const OP1_NAME = { phoebe: 'Phoebe', benito: 'Benito', mom: 'Phoebe\'s mom', grandpa: 'Phoebe\'s grandpa', teacher: 'Ms. Savita', gael: 'Gael', grandma: 'Gael\'s grandma', dad: 'Gael\'s dad', jiafam: 'Jia\'s family', amafam: 'Amadou\'s family',
+  empanada: 'the empanadas', guitar: 'the guitar', apron: 'the apron', cake: 'the cake', maracas: 'the maracas', shirt: 'the shirt with flowers', pretzel: 'the pretzel', drum: 'the drum', hat: 'the tall hat', supper: 'Saturday supper', party: 'Grandma\'s party', parade: 'the parade',
+  dumplings: 'the dumplings', flute: 'the flute', jacket: 'the red jacket', lanterns: 'the lanterns', rice: 'the rice and fish', kora: 'the kora', boubou: 'the boubou', kites: 'the kites', tea: 'the tea', flowers: 'the flowers', camera: 'the camera', song: 'the song' };
+const op1Has = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
+// A second look is a b at the end: the same one of the five people in other clothes.
+export const op1Base = (t) => { const m = /^(phoebe|benito|mom|grandpa|teacher)b$/.exec(String(t)); return m ? m[1] : t; };
+const OP1_DAYS = ['supper', 'party', 'parade']; const OP1_WHO = [...OP1_PEOPLE, 'gael', 'grandma', 'dad'];
+// Whose a thing of the family days is: Jia's, Amadou's, or null for one both have (or for none of the family days' things).
+const OP1_ONLY = { jia: ['dumplings', 'flute', 'jacket', 'lanterns'], amadou: ['rice', 'kora', 'boubou', 'kites'] }; const OP1_SHARED = ['tea', 'flowers', 'camera', 'song'];
+export const op1Side = (t) => Object.keys(OP1_ONLY).find((f) => OP1_ONLY[f].includes(t)) || null;
+// A token read: how it is laid out and the things in it, or null for one the screen does not draw.
+export const op1Read = (token) => { const parts = String(token).split('.'); const how = ['row', 'photo', 'two'].includes(parts[0]) ? parts[0] : 'one'; const things = how === 'one' ? parts : parts.slice(1);
+  if (!things.every((t) => op1Has(OP1_NAME, op1Base(t)))) return null; const n = things.length;
+  const fits = how === 'one' ? n === 1 : how === 'row' ? n >= 2 && n <= 4 : how === 'photo' ? n === 2 && things.every((t) => OP1_PEOPLE.includes(op1Base(t))) && op1Base(things[0]) !== op1Base(things[1]) : n === 2 && (OP1_ONLY.jia.indexOf(things[0]) >= 0 ? OP1_ONLY.jia.indexOf(things[0]) === OP1_ONLY.amadou.indexOf(things[1]) : OP1_SHARED.includes(things[0]) && things[0] === things[1]);
+  return fits ? { how, things } : null; };
+export const op1Of = (c) => { const m = /^folk:([a-z.]+)$/.exec(String(c)); return m && op1Read(m[1]) ? m[1] : null; };
+// The box, 100 tall, and where each piece stands in it: a person, two people of one family, a thing or a day; a frame with two people in it; or
+// two panels, each a child of one family beside that family's thing.
+export const op1Scene = (token) => { const R = op1Read(token); if (!R) return null; const person = (t, x, y, k, inside) => ({ what: 'person', who: op1Has({ jia: 1, jiagran: 1, amadou: 1, amagramp: 1 }, t) ? t : op1Base(t), look: op1Base(t) === t ? 0 : 1, x, y, k, in: !!inside });
+  const cell = (t, x) => t === 'jiafam' ? [person('jiagran', x - 22, 0, 1), person('jia', x + 18, 0, 1)] : t === 'amafam' ? [person('amagramp', x - 22, 0, 1), person('amadou', x + 18, 0, 1)] : OP1_DAYS.includes(t) ? [{ what: 'day', day: t, x, y: 0, k: 1 }] : OP1_WHO.includes(op1Base(t)) ? [person(t, x, 0, 1)] : [{ what: 'thing', thing: t, x, y: 0, k: 1 }];
+  const wide = (t) => OP1_DAYS.includes(t) ? 130 : 100;
+  if (R.how === 'photo') return { w: 116, h: 100, pieces: [{ what: 'frame', x: 0, w: 116 }, person(R.things[0], -4, 10, 0.8, true), person(R.things[1], 40, 10, 0.8, true)] };
+  if (R.how === 'two') return { w: 250, h: 100, pieces: R.things.flatMap((t, i) => { const x = i * 130; return [{ what: 'panel', x, w: 120 }, person(i === 0 ? 'jia' : 'amadou', x - 14, 14, 0.8, true), { what: 'thing', thing: t, x: x + 50, y: 22, k: 0.64, in: true }]; }) };
+  // People standing in a row stand closer than things do, since a person fills the middle of a cell only.
+  let x = 0; const pieces = []; R.things.forEach((t, i) => { const p = OP1_WHO.includes(op1Base(t)); if (R.how === 'row' && p) { pieces.push(...cell(t, x - 16)); x += 68; } else { if (i) x += 10; pieces.push(...cell(t, x)); x += wide(t); } }); return { w: x, h: 100, pieces }; };
+// What each picture shows, in words, for a screen reader and for the tools. The five people are told by how they look and never by their names,
+// since a name is what most of their questions ask.
+const OP1_LOOK = { phoebe: 'a girl with two puffs of hair', benito: 'a little boy with curly hair', mom: 'a woman with her hair up in a bun', grandpa: 'a man with a white beard', teacher: 'a woman with a long braid', gael: 'Gael, a boy with wavy hair', grandma: 'Gael\'s grandma, with gray hair and glasses', dad: 'Gael\'s dad, with a short beard' };
+const OP1_TOPS = { phoebe: ['yellow', 'green'], benito: ['red', 'yellow'], mom: ['green', 'purple'], grandpa: ['blue', 'red'], teacher: ['purple', 'blue'] };
+const OP1_SHOWN = { jiafam: 'Jia and her grandma', amafam: 'Amadou and his grandpa', empanada: 'two empanadas', guitar: 'a guitar', apron: 'an apron', cake: 'a cake with flowers on it', maracas: 'two maracas', shirt: 'a shirt with red flowers on it', pretzel: 'a big soft pretzel', drum: 'a big drum', hat: 'a tall blue hat', supper: 'a supper table at night', party: 'a party room with presents', parade: 'a wagon with flowers in a parade',
+  dumplings: 'a plate of dumplings', flute: 'a flute', jacket: 'a red jacket', lanterns: 'two lanterns', rice: 'a big bowl of rice and fish', kora: 'a kora', boubou: 'a boubou, a long wide robe', kites: 'a kite', tea: 'a pot of tea', flowers: 'flowers in a vase', camera: 'a camera', song: 'music notes for a song' };
+const op1Words = (t) => { const b = op1Base(t); if (!op1Has(OP1_LOOK, b)) return OP1_SHOWN[b]; return op1Has(OP1_TOPS, b) ? `${OP1_LOOK[b]}, in ${OP1_TOPS[b][b === t ? 0 : 1]}` : OP1_LOOK[b]; };
+const op1List = (l) => l.length < 2 ? l.join('') : `${l.slice(0, -1).join('; ')}; and ${l[l.length - 1]}`;
+// What a line must say of a person, a thing or a day in its picture, as a pattern, and the ones a picture holds (tests/scripts.test.mjs).
+const OP1_HEARD = { phoebe: 'Phoebe', benito: 'Benito', mom: 'mom', grandpa: 'grandpa', teacher: 'teacher|Savita', gael: 'Gael', grandma: 'grandma', dad: 'dad', jiafam: 'Jia', amafam: 'Amadou', empanada: 'empanadas?', guitar: 'guitar', apron: 'apron', cake: 'cake', maracas: 'maracas', shirt: 'shirt', pretzel: 'pretzel', drum: 'drum', hat: 'hat', supper: 'supper', party: 'party', parade: 'parade', dumplings: 'dumplings', flute: 'flute', jacket: 'jacket', lanterns: 'lanterns', rice: 'rice', kora: 'kora', boubou: 'boubou', kites: 'kites', tea: 'tea', flowers: 'flowers', camera: 'camera', song: 'song' };
+export const op1Heard = (t) => (op1Has(OP1_HEARD, op1Base(t)) ? OP1_HEARD[op1Base(t)] : null);
+export const op1Nouns = (v) => { const R = v && typeof v.show === 'string' ? op1Read(v.show) : null; return R ? [...new Set(R.things.map(op1Base))] : []; };
+export const op1Said = (c) => { const token = op1Of(c); if (!token) return null; const R = op1Read(token);
+  return R.how === 'photo' ? `a picture of two people: ${op1List(R.things.map(op1Words))}` : R.how === 'two' ? `Jia with ${op1Words(R.things[0])}, and Amadou with ${op1Words(R.things[1])}` : op1List(R.things.map(op1Words)); };
+// Every question of the three lessons is put together here, in one shape: the tiles are picture tokens, or words of their own (Yes and No, The
+// same and Different), and each reason after a wrong tap says what the tapped one is.
+const op1T = (t) => `folk:${t}`; const op1Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1); const op1Name = (t) => op1Cap(OP1_NAME[op1Base(t)]);
+const op1Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([t]) => t)].map(op1T)) : yesNo(rng), answer: o.yes === undefined ? op1T(o.answer) : o.yes ? 'Yes' : 'No', aboutWords: [o.key], ...o.across,
+  explain: o.explain, visual: o.show ? { kind: 'folk', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([t, why, name]) => [op1T(t), { name: name || op1Name(t), why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+const op1Or = (rng, l) => (rng() < 0.5 ? l : [l[1], l[0]]);
+
+// People I know (pre-K 3). How each of the five is known, said the same way on a line, after a right answer and after a wrong tap; and each
+// one's two colors stand so that whoever a child is asked about has another person in the very same color somewhere to be told apart from.
+const OP1_SIGN = { phoebe: 'has two puffs of hair', benito: 'has curly hair', mom: 'has her hair up in a bun', grandpa: 'has a white beard', teacher: 'has a long braid' };
+const op1See = (p) => `see ${{ phoebe: 'two puffs of hair', benito: 'the curly hair', mom: 'the hair up in a bun', grandpa: 'the white beard', teacher: 'the long braid' }[p]}`;
+const OP1_TELL = { phoebe: 'This is Phoebe. She has two puffs of hair.', benito: 'This is Benito, Phoebe\'s little brother. He has curly hair.', mom: 'This is Phoebe\'s mom. She has her hair up in a bun.', grandpa: 'This is Phoebe\'s grandpa. He has a white beard.', teacher: 'This is Ms. Savita, Phoebe\'s teacher. She has a long braid.' };
+const OP1_CALLED = { phoebe: ['Phoebe'], benito: ['Benito', 'Phoebe\'s little brother'], mom: ['Phoebe\'s mom'], grandpa: ['Phoebe\'s grandpa'], teacher: ['Ms. Savita', 'Phoebe\'s teacher'] };
+const op1Look = (rng, p) => (rng() < 0.5 ? p : `${p}b`); const op1Others = (rng, n, ...not) => shuffle(rng, OP1_PEOPLE.filter((p) => !not.includes(p))).slice(0, n);
+const op1Pair = (a, b) => { const [x, y] = [a, b].sort((p, q) => OP1_PEOPLE.indexOf(p) - OP1_PEOPLE.indexOf(q)); const r = { benito: 'her brother Benito', mom: 'her mom', grandpa: 'her grandpa', teacher: 'her teacher' };
+  return x === 'phoebe' ? `Phoebe and ${r[y]}` : x === 'benito' && y === 'teacher' ? 'Benito and Ms. Savita' : x === 'benito' ? `Benito and his ${y}` : x === 'mom' && y === 'grandpa' ? 'Phoebe\'s mom and grandpa' : `Phoebe\'s ${x} and Ms. Savita`; };
+// Which one is Phoebe's teacher? Three of the five, each in either color.
+function op1Which(rng) { const p = pick(rng, OP1_PEOPLE); return op1Ask(rng, { prompt: `Which one is ${pick(rng, OP1_CALLED[p])}?`, answer: op1Look(rng, p), key: `op1 which ${p}`, across: acrossBanks('which', ['yesno'], [`who ${p}`]), explain: OP1_TELL[p], wrong: op1Others(rng, 2, p).map((o) => [op1Look(rng, o), `${OP1_SIGN[o]}.`]) }); }
+// Which one is the same person? One of the five, and the same one in other clothes among three who stand next to each other in OP1_RING, where
+// each one's first color is the next one's second. So two times in three someone else on the tiles wears the color just seen, a child who
+// looks at the clothes is wrong there, and each of the three is asked for as often as the others, so the tiles alone never tell.
+const OP1_RING = ['phoebe', 'benito', 'grandpa', 'teacher', 'mom'];
+function op1Same(rng) { const from = Math.floor(rng() * 5); const set = [0, 1, 2].map((i) => OP1_RING[(from + i) % 5]); const p = pick(rng, set); const second = rng() < 0.5; const color = OP1_TOPS[p][second ? 1 : 0]; const other = (o) => second ? o : `${o}b`;
+  return op1Ask(rng, { prompt: 'Which one is the same person?', show: second ? `${p}b` : p, answer: other(p), key: `op1 same ${p}`, across: acrossBanks('same', ['yesno'], [`who ${p}`]), explain: `${OP1_TELL[p]} The clothes are different, and it is the same person!`, wrong: set.filter((o) => o !== p).map((o) => [other(o), OP1_TOPS[o][second ? 0 : 1] === color ? `is in ${color} too, but ${op1See(o)}.` : `${OP1_SIGN[o]}.`]) }); }
+// Which picture shows Phoebe and her teacher? The three pairs three people can make, each asked as often as the others.
+function op1Photo(rng) { const t = op1Others(rng, 3); const pairs = [[t[0], t[1]], [t[0], t[2]], [t[1], t[2]]].map((x) => op1Or(rng, x)); const [a, ...rest] = shuffle(rng, pairs); const tok = (x) => `photo.${x.join('.')}`;
+  return op1Ask(rng, { prompt: `Which picture shows ${op1Pair(...a)}?`, answer: tok(a), key: `op1 photo ${op1Pair(...a)}`, across: acrossBanks('photo', ['yesno'], [`in ${op1Pair(...a)}`]), explain: `This picture shows ${op1Pair(...a)}. ${op1Cap(OP1_SIGN[a[0]].replace(/^has/, `${OP1_NAME[a[0]]} has`))}.`, wrong: rest.map((x) => [tok(x), `shows ${op1Pair(...x)}.`, 'This picture']) }); }
+// Who is not in this picture? A picture of two, and the two beside a third.
+function op1Missing(rng) { const [a, b, c] = op1Others(rng, 3); return op1Ask(rng, { prompt: 'Who is not in this picture?', show: `photo.${a}.${b}`, answer: c, key: `op1 missing ${c}`, across: acrossBanks('missing', ['yesno'], [`in ${op1Pair(a, b)}`]), explain: `This picture shows ${op1Pair(a, b)}. ${op1Cap(OP1_NAME[c])} is not in it.`, wrong: [a, b].map((p) => [p, `is in this picture. Look, ${p === 'benito' || p === 'grandpa' ? 'he' : 'she'} ${OP1_SIGN[p]}.`]) }); }
+// Yes or no: is this Benito? and is Benito in this picture? Two people who could each be the one, either one drawn and either one asked for.
+function op1YesNo3(rng) { const OTHERS = ['which', 'same', 'photo', 'missing']; const photo = rng() < 0.4; const pr = op1Others(rng, 2, photo ? 'phoebe' : ''); const p = pick(rng, pr); const ask = pick(rng, pr); const yes = p === ask; const name = pick(rng, OP1_CALLED[ask]);
+  if (photo) return op1Ask(rng, { prompt: `Is ${name} in this picture?`, show: `photo.${op1Or(rng, ['phoebe', p]).join('.')}`, yes, key: `op1 yesno in ${p}`, across: acrossBanks('yesno', OTHERS, [`in ${op1Pair('phoebe', p)}`], pr.map((x) => `in ${op1Pair('phoebe', x)}`)), explain: `${yes ? 'Yes' : 'No'}. This picture shows ${op1Pair('phoebe', p)}.`, why: yes ? `would mean ${name} is not here, but this picture shows ${op1Pair('phoebe', p)}.` : `would mean ${name} is here, but this picture shows ${op1Pair('phoebe', p)}.` });
+  return op1Ask(rng, { prompt: `Is this ${name}?`, show: op1Look(rng, p), yes, key: `op1 yesno ${p}`, across: acrossBanks('yesno', OTHERS, [`who ${p}`], pr.map((x) => `who ${x}`)), explain: `${yes ? 'Yes' : 'No'}. ${OP1_TELL[p]}`, why: yes ? `would mean this is not ${name}, but ${op1See(p)}.` : `would mean this is ${name}, but this person ${OP1_SIGN[p].replace('her hair', 'hair')}.` }); }
+
+// Things my family does (pre-K 3). Each of Gael's three days has one food, one music and one thing to wear, and each thing belongs to one day.
+export const OP1_DAY = { supper: { eat: 'empanada', play: 'guitar', wear: 'apron' }, party: { eat: 'cake', play: 'maracas', wear: 'shirt' }, parade: { eat: 'pretzel', play: 'drum', wear: 'hat' } };
+const OP1_WHEN = { supper: 'on Saturday night', party: 'at Grandma\'s party', parade: 'at the parade' }; const OP1_FOR = { supper: 'Saturday night', party: 'Grandma\'s party', parade: 'the parade' };
+const OP1_HOW = { eat: 'food, and we eat', play: 'for music, and we play', wear: 'something we wear' }; const OP1_ASKS = { eat: 'Which one do we eat?', play: 'Which one do we play for music?', wear: 'Which one do we wear?' }; const OP1_WAYS = ['eat', 'play', 'wear'];
+const op1Many = (t) => ['empanada', 'maracas', 'dumplings', 'rice', 'lanterns', 'flowers', 'kites'].includes(t); const op1Is = (t) => op1Many(t) ? 'are' : 'is'; const op1It = (t) => op1Many(t) ? 'them' : 'it';
+export const op1DayOf = (t) => OP1_DAYS.find((d) => Object.values(OP1_DAY[d]).includes(t)) || null; const op1WayOf = (t) => OP1_WAYS.find((w) => OP1_DAYS.some((d) => OP1_DAY[d][w] === t)) || null;
+const op1Kind = (t) => { const w = op1WayOf(t); const how = OP1_HOW[w]; return w === 'wear' ? `${op1Is(t)} ${how}.` : `${op1Is(t)} ${how} ${op1It(t)}.`; }; const op1For = (t) => `${op1Is(t)} for ${OP1_FOR[op1DayOf(t)]}.`;
+// Which one do we eat? A food, a music and a thing to wear, from any of the days, and each of the three asked for as often.
+function op1Sort(rng) { const set = OP1_WAYS.map((w) => OP1_DAY[pick(rng, OP1_DAYS)][w]); const a = pick(rng, set); return op1Ask(rng, { prompt: OP1_ASKS[op1WayOf(a)], answer: a, key: `op1 sort ${a}`, across: acrossBanks('sort', ['yesno'], [`kind ${a}`]), explain: `${op1Name(a)} ${op1Kind(a)}`, wrong: set.filter((t) => t !== a).map((t) => [t, op1Kind(t)]) }); }
+// What does Gael's family eat at the parade? Three foods, three musics or three things to wear, one of each day.
+function op1Have(rng) { const w = pick(rng, OP1_WAYS); const d = pick(rng, OP1_DAYS); const a = OP1_DAY[d][w]; return op1Ask(rng, { prompt: `What does Gael\'s family ${w} ${OP1_WHEN[d]}?`, answer: a, key: `op1 day ${a}`, across: acrossBanks('have', ['yesno'], [`day ${a}`]), explain: `${op1Name(a)} ${op1For(a)}`, wrong: OP1_DAYS.filter((x) => x !== d).map((x) => [OP1_DAY[x][w], op1For(OP1_DAY[x][w])]) }); }
+// Which day is this for? One thing, and the three days as tiles.
+function op1Where(rng) { const d = pick(rng, OP1_DAYS); const w = pick(rng, OP1_WAYS); const a = OP1_DAY[d][w]; return op1Ask(rng, { prompt: 'Which day is this for?', show: a, answer: d, key: `op1 day ${a}`, across: acrossBanks('where', ['yesno'], [`day ${a}`]), explain: `${op1Name(a)} ${op1For(a)}`, wrong: OP1_DAYS.filter((x) => x !== d).map((x) => [x, `has ${OP1_NAME[OP1_DAY[x][w]]}.`]) }); }
+// Which one goes with these? Two of a day's three, and what is left to eat, to play or to wear from each day.
+function op1With(rng) { const d = pick(rng, OP1_DAYS); const w = pick(rng, OP1_WAYS); const a = OP1_DAY[d][w]; const two = op1Or(rng, OP1_WAYS.filter((x) => x !== w)).map((x) => OP1_DAY[d][x]);
+  return op1Ask(rng, { prompt: 'Which one goes with these?', show: `row.${two.join('.')}`, answer: a, key: `op1 with ${a}`, across: acrossBanks('with', ['yesno'], [a, ...two].map((t) => `day ${t}`)), explain: `${op1Name(a)}! All three are for ${OP1_FOR[d]}.`, wrong: OP1_DAYS.filter((x) => x !== d).map((x) => [OP1_DAY[x][w], op1For(OP1_DAY[x][w])]) }); }
+// Yes or no, three ways: is it for this day, is it food (or do we play it, or wear it), and is it something they do again and again. In the last, each
+// day is told once as what comes back every week or every year and once as what happened one time only, over the same picture.
+const OP1_IS_IT = { eat: ['Is this food?', 'it is not food', 'it is food'], play: ['Do we play this?', 'we do not play it', 'we play it'], wear: ['Do we wear this?', 'we do not wear it', 'we wear it'] };
+const OP1_AGAIN = { supper: ['Every Saturday, Gael\'s family eats supper with music.', 'One time, the lights went out at supper.'], party: ['Every year, Grandma has a birthday party.', 'One time, a bird flew into Grandma\'s party.'], parade: ['Every year, the town has a parade.', 'One time, a wheel came off the parade wagon.'] };
+function op1YesNo3b(rng) { const OTHERS = ['sort', 'have', 'where', 'with']; const x = rng(); if (x < 0.3) { const d = pick(rng, OP1_DAYS); const yes = rng() < 0.5; return op1Ask(rng, { story: `Listen. ${OP1_AGAIN[d][yes ? 0 : 1]}`, prompt: 'Do they do this again and again?', show: d, yes, key: `op1 again ${d}`, explain: `${yes ? 'Yes' : 'No'}. ${OP1_AGAIN[d][yes ? 0 : 1]}`, why: yes ? `would mean it is not again and again, but it is every ${d === 'supper' ? 'Saturday' : 'year'}.` : 'would mean it is again and again, but it was only one time.' }); }
+  if (x < 0.65) { const w = pick(rng, OP1_WAYS); const pr = shuffle(rng, OP1_DAYS).slice(0, 2); const d = pick(rng, pr); const ask = pick(rng, pr); const t = OP1_DAY[d][w]; const yes = d === ask; return op1Ask(rng, { prompt: `Is this for ${OP1_FOR[ask]}?`, show: t, yes, key: `op1 day ${t}`, across: acrossBanks('yesno', OTHERS, [`day ${t}`], pr.map((q) => `day ${OP1_DAY[q][w]}`)), explain: `${yes ? 'Yes' : 'No'}. ${op1Name(t)} ${op1For(t)}`, why: yes ? `would mean it is not for ${OP1_FOR[ask]}, but Gael\'s family ${w}s ${op1It(t)} ${OP1_WHEN[d]}.` : `would mean it is for ${OP1_FOR[ask]}, but Gael\'s family ${w}s ${op1It(t)} ${OP1_WHEN[d]}.` }); }
+  const d = pick(rng, OP1_DAYS); const pr = shuffle(rng, OP1_WAYS).slice(0, 2); const w = pick(rng, pr); const ask = pick(rng, pr); const t = OP1_DAY[d][w]; const yes = w === ask; return op1Ask(rng, { prompt: OP1_IS_IT[ask][0], show: t, yes, key: `op1 kind ${t}`, across: acrossBanks('yesno', OTHERS, [`kind ${t}`], pr.map((q) => `kind ${OP1_DAY[d][q]}`)), explain: `${yes ? 'Yes' : 'No'}. ${op1Name(t)} ${op1Kind(t)}`, why: `would mean ${OP1_IS_IT[ask][yes ? 1 : 2]}, but ${OP1_NAME[t]} ${op1Kind(t)}` }); }
+
+// How families celebrate (pre-K 4). What each family does with each thing of its family day, and what both do with the four they share.
+const OP1_FAMS = { jia: { name: 'Jia\'s family', tile: 'jiafam', only: OP1_ONLY.jia }, amadou: { name: 'Amadou\'s family', tile: 'amafam', only: OP1_ONLY.amadou } }; const OP1_SIDES = ['jia', 'amadou'];
+const OP1_DO = { dumplings: 'eats', rice: 'eats', flute: 'plays', kora: 'plays', jacket: 'wears', boubou: 'wears', lanterns: 'carries', kites: 'flies' }; const OP1_BOTH_DO = { tea: 'drink', flowers: 'pick', camera: 'bring', song: 'sing' };
+const OP1_ASK4 = ['eat', 'play', 'wear', 'do with the town'];
+const OP1_PLAIN = { dumplings: 'dumplings', rice: 'rice and fish', flute: 'a flute', kora: 'a kora', jacket: 'a red jacket', boubou: 'a boubou', lanterns: 'lanterns', kites: 'kites', tea: 'tea', flowers: 'flowers', camera: 'a camera', song: 'a song' };
+const op1Does = (t) => op1Side(t) ? `${OP1_FAMS[op1Side(t)].name} ${OP1_DO[t]} ${OP1_PLAIN[t]}` : `both families ${OP1_BOTH_DO[t]} ${OP1_PLAIN[t]}`; const op1WhatOf = (t) => { const side = op1Side(t); return side ? `${op1Is(t)} what only ${OP1_FAMS[side].name} ${OP1_DO[t]}.` : `${op1Is(t)} what both families ${OP1_BOTH_DO[t]}.`; };
+// Which family has this? One of the eight things only one family has, and the two families as tiles.
+function op1Whose(rng) { const f = pick(rng, OP1_SIDES); const o = OP1_SIDES.find((x) => x !== f); const i = Math.floor(rng() * 4); const a = OP1_ONLY[f][i]; return op1Ask(rng, { prompt: 'Which family has this?', show: a, answer: OP1_FAMS[f].tile, key: `op1 whose ${a}`, across: acrossBanks('whose', ['yesno'], [`has ${a}`]), explain: `${op1Does(a)}.`, wrong: [[OP1_FAMS[o].tile, `${OP1_DO[OP1_ONLY[o][i]]} ${OP1_PLAIN[OP1_ONLY[o][i]]}.`]] }); }
+// What does Jia's family eat? Two of what each family has, a food beside a music, say, so the four tiles answer four questions evenly.
+function op1What(rng) { const [i, j] = shuffle(rng, [0, 1, 2, 3]).slice(0, 2); const f = pick(rng, OP1_SIDES); const at = pick(rng, [i, j]); const a = OP1_ONLY[f][at]; const all = OP1_SIDES.flatMap((s) => [OP1_ONLY[s][i], OP1_ONLY[s][j]]);
+  return op1Ask(rng, { prompt: `What does ${OP1_FAMS[f].name} ${OP1_ASK4[at]}?`, answer: a, key: `op1 what ${a}`, across: acrossBanks('what', ['yesno'], [`has ${a}`]), explain: `${op1Does(a)}.`, wrong: all.filter((t) => t !== a).map((t) => [t, `${op1Is(t)} what ${OP1_FAMS[op1Side(t)].name} ${OP1_DO[t]}.`]) }); }
+// Which one do both families have? One that both have, one only Jia's has and one only Amadou's has, each asked for as often.
+function op1Both(rng) { const set = [pick(rng, OP1_SHARED), pick(rng, OP1_ONLY.jia), pick(rng, OP1_ONLY.amadou)]; const a = pick(rng, set); const f = op1Side(a); return op1Ask(rng, { prompt: f ? `Which one does only ${OP1_FAMS[f].name} have?` : 'Which one do both families have?', answer: a, key: `op1 both ${a}`, across: acrossBanks('both', ['yesno'], [`has ${a}`]), explain: `${op1Cap(op1Does(a))}.${f ? '' : ' That is the same.'}`, wrong: set.filter((t) => t !== a).map((t) => [t, op1WhatOf(t)]) }); }
+// Is it the same or different? Jia with her family's thing and Amadou with his: the four they share and the four pairs they do not.
+// The question is said in the same words of every pair, so its words never tell.
+function op1Alike(rng) { const same = rng() < 0.5; const i = Math.floor(rng() * 4); const a = same ? OP1_SHARED[i] : OP1_ONLY.jia[i]; const b = same ? a : OP1_ONLY.amadou[i]; const wrong = same ? 'Different' : 'The same';
+  return { ...op1Ask(rng, { prompt: 'Look at both families. Is it the same or different?', show: `two.${a}.${b}`, yes: true, key: `op1 alike ${a}`, across: acrossBanks('alike', ['yesno'], [`has ${a}`, `has ${b}`]), explain: same ? `${op1Cap(op1Does(a))}. That is the same.` : `${op1Does(a)}. ${op1Does(b)}. That is different.` }), choices: shuffle(rng, ['The same', 'Different']), answer: same ? 'The same' : 'Different',
+    whyNot: { [wrong]: { name: wrong, why: same ? `would mean only one family has ${OP1_PLAIN[a]}, but we see ${op1It(a)} two times.` : `would mean both have ${OP1_PLAIN[a]}, but we see ${OP1_PLAIN[b]} too.` } } }; }
+// Yes or no: do both families have this? and does only Jia's family have this? Two things and two questions, each question Yes of one thing and
+// No of the other, so neither the picture nor the words alone ever tell.
+function op1YesNo4(rng) { const OTHERS = ['whose', 'what', 'both', 'alike']; const kinds = shuffle(rng, ['both', ...OP1_SIDES]).slice(0, 2); const at = Math.floor(rng() * 4); const thing = (k) => (k === 'both' ? OP1_SHARED : OP1_ONLY[k])[at]; const is = pick(rng, kinds); const ask = pick(rng, kinds); const t = thing(is); const yes = is === ask;
+  const q = ask === 'both' ? 'Do both families have this?' : `Does only ${OP1_FAMS[ask].name} have this?`; const who = ask === 'both' ? 'both families' : `only ${OP1_FAMS[ask].name}`;
+  return op1Ask(rng, { prompt: q, show: t, yes, key: `op1 yesno ${t}`, across: acrossBanks('yesno', OTHERS, [`has ${t}`], kinds.map((k) => `has ${thing(k)}`)), explain: `${yes ? 'Yes' : 'No'}. ${op1Cap(op1Does(t))}.`, why: yes ? `would mean it is not ${who}, but ${ask === 'both' ? '' : 'only '}${op1Does(t)}.` : `would mean ${who} ${ask === 'both' ? 'have' : 'has'} it, but ${op1Does(t)}.` }); }
+Object.assign(GENERATORS, {
+  'p3-folk-which': (rng) => op1Which(rng), 'p3-folk-same': (rng) => op1Same(rng), 'p3-folk-photo': (rng) => op1Photo(rng), 'p3-folk-missing': (rng) => op1Missing(rng), 'p3-folk-yesno': (rng) => op1YesNo3(rng),
+  'p3-fam-sort': (rng) => op1Sort(rng), 'p3-fam-have': (rng) => op1Have(rng), 'p3-fam-day': (rng) => op1Where(rng), 'p3-fam-with': (rng) => op1With(rng), 'p3-fam-yesno': (rng) => op1YesNo3b(rng),
+  'p4-fam-whose': (rng) => op1Whose(rng), 'p4-fam-what': (rng) => op1What(rng), 'p4-fam-both': (rng) => op1Both(rng), 'p4-fam-alike': (rng) => op1Alike(rng), 'p4-fam-yesno': (rng) => op1YesNo4(rng),
+});
 // ---- Grade 6 world cultures, grade 7 Texas history and grade 9 world geography generators.
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
 const CONTINENTS7 = ['Africa', 'Antarctica', 'Asia', 'Australia', 'Europe', 'North America', 'South America'];
@@ -54092,6 +54391,8 @@ export function describeChoice(choice, q = null) {
   // A thing to build with, a tool or a thing built (pass OO, engineer EB3: What can we build with? and Tools to build with), said as its
   // lines say it (oo8Said): the tower, the paintbrush, the wall bent over.
   const craftSaid = oo8Said(raw); if (craftSaid) return craftSaid;
+  // A person, a picture of two people, or a family's food, music, clothes or day, in words (pass OO, engineer EC1).
+  const folkSaid = op1Said(raw); if (folkSaid) return folkSaid;
   // Problems and ways to fix them, and the bridge of pre-K 4 (pass OO, engineer EB4), said as their lines say them.
   const fixSaid = oo9Said(raw); if (fixSaid) return fixSaid;
   const m = /^dots:(\d+)$/.exec(raw);

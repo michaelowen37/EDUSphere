@@ -14380,6 +14380,11 @@ export const COLOR_PAGES = {
   // Find a way to fix it's and Plan it, build it, test it's coloring pages (pass OO, engineer EB4).
   'find-a-way-to-fix-it': ['D401', 'A wide couch with a big round ball under it, and a long tube lying on the floor in front of the couch, drawn as an outline to color'],
   'plan-build-test': ['D402', 'A toy truck on a little bridge, a flat strip lying across two big square blocks, with a big ball beside one block, drawn as an outline to color'],
+  // People I know's, Things my family does' and How families celebrate's coloring pages (pass OO, engineer EC1): no letters or numerals, and no
+  // religion's or holiday's own thing.
+  'people-i-know': ['D403', 'A smiling grandpa with a beard holding hands with a small girl with two puffs of hair, both inside one big picture frame, drawn as an outline to color'],
+  'things-my-family-does': ['D404', 'A big round cake with two flowers on top, a guitar standing on one side of it and two maracas on the other, drawn as an outline to color'],
+  'alike-and-different-families': ['D405', 'A big diamond kite with a tail beside a round paper lantern hanging from a stick, with a teapot under them, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

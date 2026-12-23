@@ -62812,6 +62812,33 @@ export const WONDER = [
     ],
     closing: 'Draw suns and moons around a paper plate. Can you find the first one?',
   },
+  // Pass OO (writer WA1), beside Tools help us look (tools-help-us-look), whose magnifying glass makes a small thing look bigger: were
+  // the tiny lines on the leaf there before anyone looked? Each voice was tried before it stood: a leaf's small veins are faint to
+  // the eye once a lens has shown where they are; a crayon line under a lens is bumpy wax with bare white paper where the crayon
+  // skipped, more of it under a soft line; a leaf's veins stand up on its back and can be felt with a fingertip, eyes shut. The glass
+  // is held with a grown-up in each voice that uses one, and no voice points it at the sun.
+  {
+    id: 'w-early-lines-before-i-looked',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'Through a magnifying glass, you see tiny lines on a leaf. Were the lines there before you looked?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad\'s glass showed tiny lines on my leaf. Then I used just my eyes. Very faint, there they were! Technically, I had missed them.' },
+      { voice: 'An artist says', says: 'Through Mom\'s glass, my red crayon line was bumpy, with tiny white spots in it! I think I draw more than I know.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother sewed tiny stitches inside my coat, where nobody looks. She put care there anyway! I believe a leaf is made that way.' },
+      { voice: 'A skeptic says', says: 'Eyes closed, I rubbed the back of the leaf. I could feel little bumpy lines! I think they do not need my eyes.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad kept a magnifying glass in the drawer of his desk, and one afternoon he let me hold it with him. I had a leaf from the yard, a plain green one. I held the glass over it, and the leaf was full of tiny lines! They ran out from the middle like little roads, and smaller lines ran between them. I asked my dad if the glass had drawn them. He said that we could check. So we put the glass back in the drawer, and I held the leaf close to my face and looked with just my eyes. At first I saw nothing new. Then I found one of the little roads, very faint, and then another. They had been in front of my eyes all afternoon. Technically, my eyes had been able to see them before, and I had missed them, since I did not know where to look. The glass had not put anything on my leaf. It had shown me where to look. After that I began to wonder what else I was missing. I looked at my thumb, and at my sleeve, and at a slice of bread. Every one of them had more in it than I had thought.' },
+      { voice: 'An artist', says: 'I drew with crayons every day, and I thought I knew just what a crayon line looked like. A red line was red, and that was all there was to it. Then my mom let me look through her magnifying glass, and she held it with me. I put it over a red line that I had made that morning. It did not look like my line at all! It was bumpy, like a road made of little red hills. And there were tiny white spots all through it, where the crayon had skipped over the paper and left it bare. I had made every one of those hills and every one of those spots, and I had never seen them. So were they there before I looked? I think that they were. My hand put them there, and my eyes came along later. I think I draw more than I know. After that I liked to press hard in one place and softly in another, and then to look closely at what each one had done. A soft line had more white in it, like snow coming through. I still think that the best part of a picture can be the part that I did not plan.' },
+      { voice: 'A grandparent of faith', says: 'One fall, my grandmother made me a winter coat, and she sewed it by hand. I watched her work on it in the evenings. One night she was sewing the inside of the collar, in a place that would be folded under, and her stitches there were as tiny and as even as the ones on the front. I asked her why she took such trouble, since nobody was ever going to look in there. She said that the care goes in whether anybody looks or not. I wore that coat for three winters, and I never saw those stitches again, but I knew that they were there, and I was warm. The next summer, my grandfather showed me a leaf through his reading glass, and I saw its tiny lines, and I thought of her at once. Nobody had been looking at that leaf either. I believe that the lines were there before I looked, and that they were made with care, the way my collar was. I believe that the world is full of small things like that, done well where no one sees. When I find one, I say thank you, as I did for my coat.' },
+      { voice: 'A skeptic', says: 'My grandpa showed me a leaf through his magnifying glass, and it had tiny lines all over it. He asked me if I thought the lines had been there before we looked. I said that I did not know. How could I tell what a thing was like when I was not looking at it? As soon as I looked, I was looking! My grandpa laughed, and he said that this was a good puzzle. I thought about it for a while. Then I had an idea. I shut my eyes tight, and I rubbed my finger slowly across the back of the leaf. I could feel them there! There were little bumpy lines under my finger, and one fat one down the middle. My eyes were shut, and the lines were there anyway. So I think they do not need my eyes. I think they were there before the glass, and before me. But I told my grandpa that I had only checked one leaf, and only with one finger. He handed me another leaf. I checked leaves until supper, the big ones and the small ones, and every one had its lines. I am still looking for a leaf with none.' },
+    ],
+    closing: 'With a grown-up, look closely at your own hand. What tiny things can you find?',
+  },
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

@@ -31074,8 +31074,12 @@ const on2tKid = { sunny: (q) => (q.choices.includes('Yes') ? (/\bsun\b|\bday\b|\
     if (typeof v === 'object') for (const [k, x] of Object.entries(v)) if (!(path === '' && (k === 'seed' || k === 'genId'))) walk(x, path ? `${path}.${k}` : k); };
     walk(q, ''); return out; };
   const longIn = (q) => printedIn(q).filter(([, t]) => LONG_DECIMAL.test(t)).map(([path, t]) => `${path}: ${t}`);
-  const found = []; let asked = 0;
-  for (const g of Object.keys(L.GENERATORS)) for (let s = 1; s <= 100; s += 1) { let q; try { q = L.generateQuestion(g, s); } catch (e) { break; } asked += 1; const bad = longIn(q); if (bad.length) { found.push(`${g} seed ${s}: ${bad[0].slice(0, 80)}`); break; } }
+  const found = []; const threw = []; let asked = 0;
+  for (const g of Object.keys(L.GENERATORS)) for (let s = 1; s <= 100; s += 1) { let q; try { q = L.generateQuestion(g, s); } catch (e) { threw.push(`${g} seed ${s}: ${e.message}`); break; } asked += 1; const bad = longIn(q); if (bad.length) { found.push(`${g} seed ${s}: ${bad[0].slice(0, 80)}`); break; } }
+  // A bank that throws is a failure here, never a bank skipped (pass ON's reads, B2's finding 18). Ten older checks in this file and
+  // tests/scripts.test.mjs stop a bank at a throw and say nothing, each within its first 400 seeds, so those seeds are all asked here once.
+  for (const g of Object.keys(L.GENERATORS)) for (let s = 101; s <= 400; s += 1) { try { L.generateQuestion(g, s); } catch (e) { threw.push(`${g} seed ${s}: ${e.message}`); break; } }
+  ok(`every bank makes a question at each of its first 400 seeds, so no check skips a bank that throws (pass ON; ${Object.keys(L.GENERATORS).length} banks)`, threw.length === 0 && Object.keys(L.GENERATORS).length > 2300, threw.slice(0, 6).join(' | '));
   const base = { choices: ['32 milligrams', '20 milligrams', '80 milligrams'], answer: '20 milligrams', prompt: 'How much is left after 6 hours?', seed: 7, genId: 'g12-half-life-left' };
   const planted = [longIn({ ...base, choices: ['32 milligrams', '53.333333333333336 milligrams', '80 milligrams'] }),
     longIn({ ...base, whyNot: { '32 milligrams': 'That is 0.333333 of the dose.' } }),
@@ -31117,7 +31121,7 @@ const on2tKid = { sunny: (q) => (q.choices.includes('Yes') ? (/\bsun\b|\bday\b|\
   const BIG_NEGATIVE = /\b(bigger|biggest|larger|largest) negative/i;
   const textOf = (v) => (v == null ? '' : typeof v === 'string' ? v : typeof v === 'object' ? Object.values(v).map(textOf).join(' ') : '');
   const found = []; let asked = 0;
-  for (const g of Object.keys(L.GENERATORS)) for (let s = 1; s <= 100; s += 1) { let q; try { q = L.generateQuestion(g, s); } catch (e) { break; } asked += 1; if (BIG_NEGATIVE.test(textOf(q))) { found.push(`${g} seed ${s}`); break; } }
+  for (const g of Object.keys(L.GENERATORS)) for (let s = 1; s <= 100; s += 1) { let q; try { q = L.generateQuestion(g, s); } catch (e) { found.push(`${g} seed ${s} throws`); break; } asked += 1; if (BIG_NEGATIVE.test(textOf(q))) { found.push(`${g} seed ${s}`); break; } }
   for (const m of L.MODULES) if (BIG_NEGATIVE.test(textOf(m.lesson))) found.push(`${m.id} lesson`);
   const plant = BIG_NEGATIVE.test('Farther left on the number line is smaller, so the biggest negative comes first.');
   const now = L.generateQuestion('g6-order-negatives', 1); const first = now.answer.split(', ')[0];

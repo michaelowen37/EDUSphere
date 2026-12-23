@@ -303,7 +303,7 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
 // it. Planted: "textevidence", "andgenre" and the broken "dÃ©jÃ", each caught; "text evidence", passed.
 {
   const { createHash } = await import('node:crypto');
-  const { wordsOf, savedSections, SAVED_TEKS, WORDS_FILE } = await import('../tools/teks-pdf-check.mjs');
+  const { wordsOf, savedSections, SAVED_TEKS, WORDS_FILE, selfTest } = await import('../tools/teks-pdf-check.mjs');
   const at = (f) => new URL(`../docs/standards/${f}`, import.meta.url);
   const TEA_WORDS = new Set(readFileSync(at(WORDS_FILE), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')));
   const notTea = (words) => wordsOf(words).filter((w) => !TEA_WORDS.has(w));
@@ -312,10 +312,14 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   ok(`every word of every saved TEKS line is a word TEA's own PDFs print (pass ON; ${lines} lines in ${SAVED_TEKS().length} files, ${TEA_WORDS.size} words)`, off.length === 0 && lines >= 5672 && SAVED_TEKS().length >= 18 && TEA_WORDS.size >= 7500, off.slice(0, 6).join(' | '));
   const planted = [notTea('infer multiple themes within a text using textevidence;'), notTea('using a clear central idea andgenre characteristics and craft;'), notTea('such as pas de deux, status quo, dÃ©jÃ vu, avant-garde')];
   ok('the TEA words check catches the mirror\'s slips ("textevidence", "andgenre", "dÃ©jÃ"), planted, and passes "text evidence"', planted.every((b) => b.length === 1) && notTea('infer multiple themes within a text using text evidence;').length === 0, JSON.stringify(planted));
+  // The tool that reads the PDFs, held on a made section, since the PDFs are not here: a line must stand after its own designator (B2's 9).
+  const designators = selfTest();
+  ok('the tool that reads TEA\'s PDFs catches two lines with their words swapped, a wrong subsection, a letter TEA does not print, a line under another statement and two numbered parts swapped', designators.ok, [...designators.passed, ...designators.clean].join('; '));
   // The digests of the files as they were last held to TEA's PDFs (pass ON, December 22, 2026). A change here goes with a new read.
   // (FP2, the same day: five files' notes corrected, note (6) and the math file's section line; no code line changed, and the
   // PDF check read all 2,477 lines again, 0 differing. Then the three social studies files joined, read against TEA's PDFs of the adopted
-  // rules, and the word list was written again from all of them: 4,190 lines, 0 differing.)
+  // rules, and the word list was written again from all of them: 4,190 lines, 0 differing. The day after, B1's finding 5: the two 2026 files'
+  // notes name three more of TEA's own slips; no code line changed, and the PDF check read all 5,672 lines again, 0 differing.)
   const HELD = {
     'tea-teks-career-courses.txt': '080a321b8b335040c189d3c62c8fa27d5b70d67672b2a84ca5d3e834e95ef576',
     'tea-teks-communication-applications.txt': '90ba42ae584e9e6b8b8000fe74ebf4214743b83fc55b6a5fddeb35dc1c95655a',
@@ -332,8 +336,8 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
     'tea-teks-pdf-words.txt': '72a1bdfd773f92db38934f7458b64f76254c22f301dc2adb339203a06a85d94e',
     'tea-teks-science-high-school.txt': 'cea0cbba0ed6900c93f8dac3d1e0a818ebcfcd8daefcae11070b6f0fdf1eb56b',
     'tea-teks-science-k-8-2021.txt': '7bf3a4898ea139a269ab014388b7984334a04459a4560dac9304f66d971e936e',
-    'tea-teks-social-studies-high-school-2026.txt': '50af80152a66deebd5935fe81cdc4af6911819300b36ea3cedfc1894ad86c2e9',
-    'tea-teks-social-studies-k-8-2026.txt': 'bfc3ec2228775b35abb98e7931dac4be6d08b0b986d856d708ed2cd4d2d36a02',
+    'tea-teks-social-studies-high-school-2026.txt': '4a84dba01dafde8a66dace8cb410178f24ac4ac601fe4777105f7d882f136f27',
+    'tea-teks-social-studies-k-8-2026.txt': '29917ae14195730b4675dc5582602ba926134a6da4ccdf049ef3e8b3a1e6ccad',
     'tea-teks-technology-applications-grades-3-7-2022.txt': 'e2d540d49301f453f72c868039f6e2303a96f4cb9806ef532dce158aa2d96897',
     'tea-teks-technology-kindergarten-2022.txt': '987a3929e24808e4ef727f4de423d189ac4a6c96cdd7d37311de46887d06f71d',
   };
@@ -389,49 +393,70 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
 //   - each expectation has a row in some plan, or sits in a statement the section's own headings name as process or practice standards
 //     (tools/teks-plans.mjs says how a code is read, and counts what is left out);
 //   - a row that waits, with no lesson, is the only row of its expectation;
-//   - every row is its code's saved words in the row form, its framework's label its own; the rows on CUT_SHORT still cut their standard
-//     short or reword it, as they did before the sections were saved, and each waits for a read of its lesson. That list may only
-//     shrink, and no row that waits may be on it;
+//   - every row is its code's saved words in the row form, its framework's label its own (forty older rows that cut their standard short
+//     stood on a list here until the fix round after pass ON's reads, which read each lesson and wrote TEA's words, so none may again);
+//   - a code that writes its subsection writes the one TEA prints, 126.1(c)(3)(B) and never 126.1(b)(3)(B) (B2's finding 2);
 //   - a plan is planned while a Texas row in it waits, and ready when none does.
 // Planted, each caught: a waiting row taken out, a numbered part taken out, a waiting row said twice, the listening row of another subject's
-// plan listed again, a planned plan marked ready, a ready one marked planned, a word changed, and a TEKS row filed under the Common Core.
+// plan listed again, a planned plan marked ready, a ready one marked planned, a word changed, a TEKS row filed under the Common Core, and three rows moved to another subsection.
 {
   const T = await import('../tools/teks-plans.mjs'); const saved = T.savedExpectations();
   const rowForm = (w) => { let t = w.trim(); for (let m; (m = t.match(/(;\s*and|;|,|\.)$/)); ) t = t.slice(0, -m[0].length).trimEnd(); return t.charAt(0).toUpperCase() + t.slice(1) + '.'; };
-  const CUT_SHORT = [
-    '2 Math 2.2A', '2 Math 2.4B', '2 Math 2.9G',
-    '5 Math 5.3I', '5 Math 5.3C', '5 Math 5.8A', '5 Math 5.3E', '5 Math 5.9A',
-    '7 Math 7.4D',
-    '8 Math 8.4C', '8 Math 8.2B', '8 Math 8.5I',
-    '9 Math A.5A', '9 Math A.10E', '9 Math A.9A',
-    '10 Math G.5A', '10 Math G.9A', '10 Math G.12B',
-    '6 Economics Math 8.12(B)',
-    '4 Math 4.3E', '4 Math 4.4B', '4 Math 4.4D', '4 Math 4.4E', '4 Math 4.4F', '4 Math 4.5D', '4 Math 4.6C',
-    '3 Math 3.3A', '3 Math 3.3B', '3 Math 3.3C', '3 Math 3.3D', '3 Math 3.3E', '3 Math 3.3F', '3 Math 3.3G', '3 Math 3.3H', '3 Math 3.4A', '3 Math 3.4D', '3 Math 3.4F', '3 Math 3.4K', '3 Math 3.7B', '3 Math 3.8A'];
   // The kindergarten to grade 12 plans; pre-K's have their own check above, and a college plan cites no TEKS.
   const texas = (plans) => plans.filter((p) => !PREK(p) && p.grade !== 'C');
-  const problems = (plans) => { const { missing, twice, rows } = T.judgePlans(plans, saved); const bad = []; const short = [];
+  const problems = (plans) => { const { missing, twice, rows } = T.judgePlans(plans, saved); const bad = [];
     missing.forEach((e) => bad.push(`${e.code} (§${e.sec}) is in no plan's row`)); twice.forEach((e) => bad.push(`${e.code} (§${e.sec}) waits in one row and is listed in another`));
     for (const p of plans) for (const row of p.standards) { const key = T.teksKey(p.subject, row.code); const e = key && saved.get(key); const at = `${p.grade} ${p.subject} ${row.code}`;
       if (row.framework !== 'TEKS') { if (e) bad.push(`${at} files a TEKS code under ${row.framework}`); continue; }
       if (!key || T.NOT_HERE.test(key)) continue; if (!e) { bad.push(`${at} is no code of the saved TEKS`); continue; }
-      if (row.text !== rowForm(e.words)) { if (CUT_SHORT.includes(at) && row.moduleIds.length) short.push(at); else bad.push(`${at} reads "${row.text}" where TEA prints "${e.words}"`); } }
+      if (row.text !== rowForm(e.words)) bad.push(`${at} reads "${row.text}" where TEA prints "${e.words}"`);
+      const subsection = T.wrongSubsection(row.code, e); if (subsection) bad.push(`${at} is written in ${subsection}`); }
     for (const p of plans) { const texasRows = p.standards.filter((r) => r.framework === 'TEKS'); const waits = texasRows.some((r) => !r.moduleIds.length); if (texasRows.length && p.status !== (waits ? 'planned' : 'ready')) bad.push(`${p.grade} ${p.subject} is ${p.status} with ${waits ? 'a row' : 'no row'} waiting`); }
-    return { bad, short: [...new Set(short)], rows, unlisted: plans.flatMap((p) => p.standards.filter((r) => r.framework === 'TEKS' && !r.moduleIds.length)).length }; };
-  const now = problems(texas(CURRICULUM)); const shrunk = CUT_SHORT.filter((k) => !now.short.includes(k));
+    // The waiting rows of the sections counted here; social studies' own are counted by their check (B2's finding 17).
+    return { bad, rows, unlisted: plans.flatMap((p) => p.standards.filter((r) => { const key = r.framework === 'TEKS' && !r.moduleIds.length && T.teksKey(p.subject, r.code); return key && saved.has(key); })).length }; };
+  const now = problems(texas(CURRICULUM));
   const cited = [...T.judgePlans(texas(CURRICULUM), saved).cited].filter((s) => [...saved.values()].some((e) => e.sec === s));
   const inSections = [...saved.values()].filter((e) => !e.part && cited.includes(e.sec)); const leftOut = inSections.filter((e) => e.process && !now.rows.has(e.key));
-  ok(`every plan from kindergarten to grade 12 lists every expectation of the Texas sections it cites, in TEA's words, and is planned while one waits (pass ON; ${cited.length} sections, ${inSections.length} expectations, ${leftOut.length} of them process or practice standards left out, ${now.unlisted} rows waiting for a lesson, ${CUT_SHORT.length} rows cut short that may only shrink)`,
-    now.bad.length === 0 && shrunk.length === 0 && cited.length >= 60 && inSections.length >= 2900, [...now.bad, ...shrunk.map((k) => `${k} is in TEA's words now: take it off CUT_SHORT`)].slice(0, 6).join(' | '));
-  if (now.bad.length) console.log(now.bad.slice(0, 40).join('\n')); if (shrunk.length) console.log(`off CUT_SHORT now: ${shrunk.join(', ')}`);
+  ok(`every plan from kindergarten to grade 12 lists every expectation of the Texas sections it cites, in TEA's words, and is planned while one waits (pass ON; ${cited.length} sections, ${inSections.length} expectations, ${leftOut.length} of them process or practice standards left out, ${now.unlisted} of their rows waiting for a lesson)`,
+    now.bad.length === 0 && cited.length >= 60 && inSections.length >= 2900, now.bad.slice(0, 6).join(' | '));
+  if (now.bad.length) console.log(now.bad.slice(0, 40).join('\n'));
   // The plants: each changes one thing of the plans as they stand and must add a problem that was not there.
   const change = (grade, subject, how) => problems(texas(CURRICULUM).map((p) => (p.grade === grade && p.subject === subject && !p.courseId ? how({ ...p, standards: p.standards.map((r) => ({ ...r })) }) : p))).bad.filter((b) => !now.bad.includes(b));
   const drop = (code) => (p) => ({ ...p, standards: p.standards.filter((r) => r.code !== code) }); const put = (row) => (p) => ({ ...p, standards: [...p.standards, row] });
   const near = [change('1', 'Reading', drop('1.2C')), change('2', 'Reading', drop('2.2B.i')), change('9', 'Science', put({ framework: 'TEKS', code: 'Bio.5B', text: rowForm(saved.get('112.42|5|B|').words), moduleIds: [] })),
     change('K', 'Reading', put({ framework: 'TEKS', code: 'K.1A', text: rowForm(saved.get('110.2|1|A|').words), moduleIds: [] })), change('7', 'Science', (p) => ({ ...p, status: 'ready' })), change('K', 'Science', (p) => ({ ...p, status: 'planned' })),
-    change('5', 'Science', (p) => { p.standards.find((r) => r.framework === 'TEKS' && !r.moduleIds.length).text += ' Too.'; return p; }), change('5', 'Science', (p) => { p.standards.find((r) => r.framework === 'TEKS' && !r.moduleIds.length).framework = 'CCSS'; return p; })];
-  ok('the whole-list check catches a waiting row taken out (1.2C), a numbered part taken out (2.2B.i), a waiting row said twice (Bio.5B), a standard the Speech plan holds listed again (K.1A), a planned plan marked ready, a ready one marked planned, a word changed and a TEKS row filed under the Common Core',
+    change('5', 'Science', (p) => { p.standards.find((r) => r.framework === 'TEKS' && !r.moduleIds.length).text += ' Too.'; return p; }), change('5', 'Science', (p) => { p.standards.find((r) => r.framework === 'TEKS' && !r.moduleIds.length).framework = 'CCSS'; return p; }),
+    ...[['K', 'Technology', '126.1(c)(3)(B)', '126.1(b)(3)(B)'], ['9', 'Technology', '127.672(d)(6)(A)', '127.672(c)(6)(A)'], ['4', 'Art', '117.114(b)(1)(A)', '117.114(c)(1)(A)']].map(([g, sub, code, wrong]) => change(g, sub, (p) => { const r = p.standards.find((x) => x.code === code); if (r) r.code = wrong; return p; }))];
+  ok('the whole-list check catches a waiting row taken out (1.2C), a numbered part taken out (2.2B.i), a waiting row said twice (Bio.5B), a standard the Speech plan holds listed again (K.1A), a planned plan marked ready, a ready one marked planned, a word changed, a TEKS row filed under the Common Core and a code written in the wrong subsection (126.1(b), 127.672(c), 117.114(c))',
     near.every((b) => b.length >= 1), near.map((b, i) => (b.length ? '' : `plant ${i + 1} passed`)).filter(Boolean).join(', '));
+}
+// Every lesson's sources line against its rows, in every plan (pass ON's reads, B2's finding 4; tools/teks-plans.mjs's lineProblems says
+// how). In plain terms: the two checks that follow this one read only the plans whose files were saved first, so 180 codes in the other
+// plans carried words Texas does not print, and a row could name a lesson whose line never says its code. This one reads every lesson
+// of every Texas plan from kindergarten to grade 12: each row's code is cited in the lesson's line, each cited code of its sections has a
+// row that names the lesson, the words after a code are TEA's, one code at a time, and a code taught in part says what the lesson teaches
+// and what it leaves out. All were settled in the pass that found them, so none is let through. A code named with no words after it
+// reads as taught whole; 25 lessons still name some that way, and that list may only shrink. (Social studies' plans have a check of their own.)
+// Planted, each caught: a lesson put on a row its line does not cite, a lesson taken off a row it cites, a standard reworded, one
+// description for two codes, a part that hides what it leaves out, a wrong subsection in a line, and quarter-hours' line and row as they
+// stood (cited whole, on no row); and a line that names another grade's code in passing, passed.
+{
+  const T = await import('../tools/teks-plans.mjs'); const saved = T.savedExpectations(); const plans = CURRICULUM.filter((p) => !PREK(p) && p.grade !== 'C');
+  const lines = new Map(L.MODULES.map((m) => [m.id, (m.sources || []).join(' ')])); const read = (change = {}, over = plans) => T.lineProblems(over, (id) => change[id] || lines.get(id) || '', L.COURSES, saved);
+  const BARE = ['a-day-on-the-farm-k', 'research-paper', 'personal-essay', 'letter-to-an-editor', 'informational-piece', 'opinion-essay-5', 'argument-with-evidence', 'compare-and-contrast', 'narrative-with-dialogue', 'literary-analysis',
+    'sourced-argument', 'reflective-essay', 'summary-and-response', 'explanatory-essay', 'argument-with-a-counterclaim', 'analysis-paragraph', 'narrative-with-a-turn', 'synthesis-essay', 'op-ed', 'literary-argument', 'animals-on-a-farm',
+    'what-agriculture-is', 'running-a-farm', 'animals-and-food', 'soil-and-plants'];
+  const now = read(); const bareNow = [...new Set(now.bare)]; const unlisted = bareNow.filter((id) => !BARE.includes(id)); const worded = BARE.filter((id) => !bareNow.includes(id));
+  ok(`every lesson's sources line and its rows agree in every Texas plan, and quote TEA's words (pass ON; ${now.lessons} lessons, ${now.quotes} quotes; ${now.bare.length} codes in ${bareNow.length} lessons named with no words, a list that may only shrink)`,
+    now.problems.length === 0 && now.lessons >= 440 && now.quotes >= 890 && now.bare.length <= 46 && !unlisted.length && !worded.length, [...now.problems.map((x) => `${x.id} ${x.what}`), ...unlisted.map((id) => `${id} names a code with no words after it`), ...worded.map((id) => `${id} quotes every code now: take it off BARE`)].slice(0, 6).join(' | '));
+  if (now.problems.length) console.log(now.problems.map((x) => `${x.id} ${x.what}`).join('\n'));
+  const moved = (code, how) => plans.map((p) => (p.standards.some((r) => r.code === code) ? { ...p, standards: p.standards.map((r) => (r.framework === 'TEKS' && r.code === code ? { ...r, moduleIds: how(r.moduleIds) } : r)) } : p));
+  const line = (id, from, to) => { const t = lines.get(id); if (!t.includes(from)) return { [id]: 'the plant no longer fits its line' }; return { [id]: t.replace(from, () => to) }; };
+  const plant = [read({}, moved('117.114(b)(1)(A)', () => ['balance-and-pattern'])), read({}, moved('117.114(b)(1)(B)', (ids) => ids.filter((x) => x !== 'balance-and-pattern'))), read(line('order-of-operations', 'simplify numerical expressions that', 'simplify expressions that')),
+    read(line('health-literacy-9', /115\.38\(c\)\(1\)\(A\) \(.*?\), 115\.38\(c\)\(1\)\(B\)/.exec(lines.get('health-literacy-9'))[0], '115.38(c)(1)(A) and (B)')), read(line('volume-of-cylinders', ', and leaves out ', ', but not ')),
+    read(line('health-literacy-9', '115.38(c)(3)', '115.38(b)(3)')), read({ 'quarter-hours': 'Aligned with TEKS 2.9G (read and write time to the nearest one-minute increment using analog and digital clocks) and CCSS 2.MD.C.7.' }, moved('2.9G', (ids) => ids.filter((x) => x !== 'quarter-hours')))].map((x) => x.problems.length);
+  const passing = T.citations(lines.get('sun-moon-patterns')).some((c) => c.code === '2.9A') && !now.problems.some((x) => x.id === 'sun-moon-patterns');
+  ok('that check catches a lesson on a row it does not cite, a lesson off a row it cites, a reworded standard, one description for two codes, a part that hides what it leaves out, a wrong subsection and quarter-hours as it stood, and passes another grade\'s code named in passing', plant.every((n) => n >= 1 && n <= 4) && passing, JSON.stringify(plant));
 }
 // A lesson's sources cite exactly its plan rows (pass ON's fix round; CLAUDE-PART-2: a citation is taught, not only quoted). In every
 // plan whose TEKS text is saved, the TEKS codes of the lesson's own grade or course that its sources line names are exactly the codes
@@ -467,24 +492,15 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
     return bare(quote) === bare(FILE[file].get(c)) ? [] : [`${c} quotes "${quote.slice(0, 90)}" where the TEKS print "${FILE[file].get(c).slice(0, 90)}"`]; });
   const judge = (src, file, start, rows) => { const { known, unknown } = citedIn(src, file, start);
     return [...[...rows].filter((c) => !known.has(c)).map((c) => `row ${c} not cited`), ...[...known].filter((c) => !rows.has(c)).map((c) => `cites ${c}, no row`), ...unknown.map((c) => `cites ${c}, no such code`)]; };
-  // The quotes still in an older form or cut short, which wait for a read of their lessons, keyed lesson and code. The list may only
-  // shrink: grade 1's lines that add a note after the standard's words in place of "in part" ("the VCe syllable is taught here and
-  // the rest are earmarked"); the math and chemistry lines that stood here with their rows on STILL_SHORT came off in pass ON's second
-  // fix round.
-  // (Pass ON's second fix round took off the nine math and chemistry quotes, each now its code's words with what the lesson leaves out.)
-  const OLDER_QUOTES = ['silent-e 1.2B.iii', 'read-the-word 1.2B.iii', 'read-the-sentence 1.4', 'sh-ch-th 1.2B.ii', 'tracing-more-small-letters 1.2F', 'trace-small-letters-3 1.2F',
-    'trace-small-letters-4 1.2F', 'trace-small-letters-5 1.2F', 'what-happened 1.8B', 'what-happened 1.8C', 'sun-moon-patterns 1.5A'];
   const lessons = new Map();
   for (const p of CURRICULUM) { const fs = fileOf(p); if (!fs) continue; for (const r of p.standards) for (const id of r.moduleIds) { const k = `${p.grade} ${p.subject} ${id}`; if (!lessons.has(k)) lessons.set(k, { fs, id, rows: new Set() }); if (r.framework === 'TEKS') lessons.get(k).rows.add(r.code); } }
-  const off = []; const misquoted = []; const olderNow = new Set(); let quotes = 0;
+  const off = []; const misquoted = []; let quotes = 0;
   for (const [k, { fs, id, rows }] of lessons) { const src = (L.MODULES.find((m) => m.id === id).sources || []).join(' '); const d = judge(src, fs[0], fs[1], rows); if (d.length) off.push(`${k}: ${d.join(', ')}`);
     for (const c of rows) { if (!new RegExp(`(?<![\\w.])${esc(c)}( in part)? \\(`).test(src)) continue; quotes += 1; const q = quotesOff(src, fs[0], [c]);
-      if (q.length && OLDER_QUOTES.includes(`${id} ${c}`)) olderNow.add(`${id} ${c}`); else if (q.length) misquoted.push(`${k}: ${q[0]}`); } }
-  const olderFixed = OLDER_QUOTES.filter((k) => !olderNow.has(k));
+      if (q.length) misquoted.push(`${k}: ${q[0]}`); } }
   ok(`every lesson in a plan whose TEKS text is saved cites exactly its TEKS rows' codes of its own grade, and no code the TEKS lack (pass ON's fix round; ${lessons.size} lessons)`, off.length === 0 && lessons.size >= 230, off.slice(0, 6).join(' | '));
   if (off.length) console.log(off.join('\n'));
-  ok(`every quote after a TEKS code in those lessons' sources is the code's saved words, but ${OLDER_QUOTES.length} listed quotes that may only shrink (pass ON's fix round; ${quotes} quotes)`, misquoted.length === 0 && olderFixed.length === 0 && quotes >= 150,
-    [...misquoted, ...olderFixed.map((k) => `${k} quotes the TEKS now: take it off OLDER_QUOTES`)].slice(0, 6).join(' | '));
+  ok(`every quote after a TEKS code in those lessons' sources is the code's saved words (pass ON's fix round; ${quotes} quotes)`, misquoted.length === 0 && quotes >= 150, misquoted.slice(0, 6).join(' | '));
   if (misquoted.length) console.log(misquoted.join('\n'));
   // Near misses, three lines as they stood on A1's tree, each caught, and the line as it reads now, passed.
   const near = [judge('Aligned with TEKS 7.9D.i (analyze characteristics and structural elements of informational text, including organizational patterns) and CCSS RI.7.5.', 'ELAR', '7.', new Set()),
@@ -615,11 +631,12 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
 // still cite an older edition, with the reason; it may only shrink, so a listed plan that is put right fails until it is taken off.
 {
   const year = (y, chapter, secs) => secs.map((s) => [`${chapter}.${s}`, y]);
+  // (§110.58, Communication Applications, prints no edition in its title: 2011 is the year TEA last amended it, never an "Adopted 2011".)
   const NEWEST = new Map([...year(2017, 110, [2, 3, 4, 5, 6, 7, 22, 23, 24, 36, 37, 38, 39]), ...year(2011, 110, [58]), ...year(2012, 111, [2, 3, 4, 5, 6, 7, 26, 27, 28, 39, 40, 41, 42]),
     ...year(2021, 112, [2, 3, 4, 5, 6, 7, 26, 27, 28, 49]), ...year(2020, 112, [42, 43, 45]), ...year(2026, 113, [1, 2, 3, 4, 5, 6, 21, 22, 23, 24, 25, 26, 27, 28, 32]), ...year(2022, 113, [31]),
     ...year(2020, 115, [12, 15, 16, 26, 38]), ...year(2013, 117, [102, 103, 106, 111, 112, 114, 115, 202, 208, 302, 314]), ...year(2022, 126, [1, 8, 10, 17, 18]), ...year(2024, 127, [30]), ...year(2015, 127, [241]), ...year(2022, 127, [672])]);
   // The sections the plans cited before, and what stands in their place, so the failure says where to look.
-  const MOVED = { 113.11: 113.1, 113.12: 113.2, 113.13: 113.3, 113.14: 113.4, 113.15: 113.5, 113.16: 113.6, 113.18: 113.21, 113.19: 113.22, 113.41: 113.24, 113.42: 113.27, 113.43: 113.28, 113.44: 113.25, 113.45: 113.32, 113.49: 113.26, 127.788: 127.672 };
+  const MOVED = { 113.11: 113.1, 113.12: 113.2, 113.13: 113.3, 113.14: 113.4, 113.15: 113.5, 113.16: 113.6, 113.18: 113.21, 113.19: 113.22, '113.20': 113.23, 113.41: 113.24, 113.42: 113.27, 113.43: 113.28, 113.44: 113.25, 113.45: 113.32, 113.49: 113.26, 127.788: 127.672 };
   const SUBJECT_YEAR = { Math: '2012', Reading: '2017', Writing: '2017', Science: '2021' };
   const NATIONAL = [[/Voluntary National Content Standards in Economics|National Content Standards in K-12 Economics/, /third edition/, 'the economics standards\' third edition (2025)'],
     [/National Health Education Standards/, /third edition/, 'the health education standards\' third edition (2024)'],
@@ -629,6 +646,8 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
     const secs = [...src.matchAll(/§+\s?(\d{3}\.\d+)/g)].map((m) => m[1]); const years = [...src.matchAll(/Adopted (\d{4})/g)].map((m) => m[1]);
     for (const s of secs) if (!NEWEST.has(s)) bad.push(`§${s}${MOVED[s] ? ` is now §${MOVED[s]}` : ' is in no table'}`);
     const known = secs.filter((s) => NEWEST.has(s)).map((s) => String(NEWEST.get(s))); for (const y of years) if (known.length && !known.includes(y)) bad.push(`Adopted ${y} is not its sections' year`);
+    // Each year is held to the sections named just before it, so a line that cites two editions cannot give one the other's (B2's finding 20).
+    let named = []; for (const m of src.matchAll(/§+\s?(\d{3}\.\d+)|Adopted (\d{4})/g)) { if (m[1]) { named.push(m[1]); continue; } for (const s of named) if (NEWEST.has(s) && String(NEWEST.get(s)) !== m[2] && known.includes(m[2])) bad.push(`§${s} is not Adopted ${m[2]}`); named = []; }
     const texas = /Texas Essential Knowledge and Skills/.test(src); if (texas && !secs.length) { const y = (src.match(/^[^;]*?\((\d{4})\)/) || [])[1]; if (!y || y !== SUBJECT_YEAR[p.subject]) bad.push(`its Texas edition reads ${y || 'nothing'}`); }
     if (/Texas Prekindergarten Guidelines/.test(src) && !/2027/.test(src)) bad.push('the pre-K guidelines are not 2027\'s');
     for (const [names, newest, say] of NATIONAL) if (names.test(src) && !newest.test(src)) bad.push(`it does not name ${say}`);
@@ -645,10 +664,10 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   console.log(`NOTE - plans whose national column still cites an older edition: ${Object.keys(WAITING).length} (${Object.keys(WAITING).join(', ')})`);
   ok(`every plan names the newest edition its framework has, but the ${Object.keys(WAITING).length} whose national column waits for its read, a list that may only shrink (pass ON; ${CURRICULUM.length} plans, ${NEWEST.size} Texas sections)`, off.length === 0 && done.length === 0 && CURRICULUM.length > 100);
   // The plants: four source lines as they stood before pass ON, a section nobody added, and three near misses that must pass.
-  const old = [['4', 'History', 'Texas Essential Knowledge and Skills, Social Studies, Grade 4 (2018)'], ['K', 'History', 'Texas Essential Knowledge and Skills, Social Studies, Kindergarten (19 TAC §113.11, Adopted 2022)'], ['9', 'Economics', 'Texas Essential Knowledge and Skills, Personal Financial Literacy (§113.49, Adopted 2016)'], ['4', 'History', 'Texas Essential Knowledge and Skills, Social Studies, Grade 4 (19 TAC §113.5, Adopted 2022)'], ['1', 'Math', 'Texas Essential Knowledge and Skills, Grade 1 Mathematics (19 TAC §111.99, Adopted 2030)'], ['2', 'Science', 'Texas Essential Knowledge and Skills, Science, Grade 2'], ['PK3', 'Science', 'Texas Prekindergarten Guidelines (2022)'], ['6', 'Health', 'National Health Education Standards, second edition']];
+  const old = [['4', 'History', 'Texas Essential Knowledge and Skills, Social Studies, Grade 4 (2018)'], ['K', 'History', 'Texas Essential Knowledge and Skills, Social Studies, Kindergarten (19 TAC §113.11, Adopted 2022)'], ['9', 'Economics', 'Texas Essential Knowledge and Skills, Personal Financial Literacy (§113.49, Adopted 2016)'], ['4', 'History', 'Texas Essential Knowledge and Skills, Social Studies, Grade 4 (19 TAC §113.5, Adopted 2022)'], ['1', 'Math', 'Texas Essential Knowledge and Skills, Grade 1 Mathematics (19 TAC §111.99, Adopted 2030)'], ['2', 'Science', 'Texas Essential Knowledge and Skills, Science, Grade 2'], ['PK3', 'Science', 'Texas Prekindergarten Guidelines (2022)'], ['6', 'Health', 'National Health Education Standards, second edition'], ['12', 'History', 'Texas Essential Knowledge and Skills, Government (§113.25, Adopted 2022) and Economics (§113.31, Adopted 2026)']];
   const fine = [['9', 'Technology', 'Texas Essential Knowledge and Skills, Fundamentals of Computer Science (§127.672, Adopted 2022; numbered §127.788 until August 1, 2025)'], ['K', 'Economics', 'National Content Standards in K-12 Economics, third edition (2025, which replaced the Voluntary National Content Standards in Economics, second edition, 2010)'], ['5', 'Math', 'Texas Essential Knowledge and Skills, Mathematics, Grade 5 (2012); Common Core State Standards, Mathematics Grade 5']];
   const judge = ([grade, subject, source]) => editionFaults({ grade, subject, source });
-  ok('the editions check catches source lines as they stood (2018, §113.11, §113.49), an old year on a new section, a section in no table, no edition, the 2022 pre-K guidelines and an older national edition, and passes what an edition replaced or a course was numbered', old.every((x) => judge(x).length >= 1) && fine.every((x) => judge(x).length === 0));
+  ok('the editions check catches source lines as they stood (2018, §113.11, §113.49), an old year on a new section, a section in no table, no edition, the 2022 pre-K guidelines, an older national edition and two sections each with the year of the other, and passes what an edition replaced or a course was numbered', old.every((x) => judge(x).length >= 1) && fine.every((x) => judge(x).length === 0));
 }
 // What a page says about these codes (pass ON): the standards map names the course of a lesson from another grade, the Core and Electives
 // switch reads a plan by its own grade's lessons, and the transcript, the student report and the story book say once that the social
@@ -665,10 +684,17 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   const everyLesson = (e) => { const ids = [...new Set(e.standards.flatMap((s) => s.moduleIds))]; return ids.length > 0 && ids.every((id) => L.getCourse(L.getModule(id).courseId).elective); };
   const moved = CURRICULUM.filter((e) => everyLesson(e) !== L.planIsElective(e)).map((e) => `${e.grade} ${e.subject}`);
   ok('the map keeps grade 9\'s money course among the electives, though a grade 12 lesson teaches some of its rows, and moves no other plan', L.planIsElective(plan('9', 'Economics')) && moved.join() === '9 Economics' && !L.planIsElective(plan('12', 'History')) && !L.planIsElective({ grade: '4', subject: 'History', standards: [{ moduleIds: [] }] }));
+  // Two cases the plans do not hold today, made by hand (B2's finding 19): a plan none of whose lessons is its own is judged by every
+  // lesson it names, and one elective among several courses does not make a plan elective.
+  const oneOf = (elective, grade) => L.COURSES.find((c) => !!c.elective === elective && c.grade !== grade && c.modules.length).modules[0].id; const made = (ids) => ({ grade: '4', subject: 'No such subject', standards: [{ moduleIds: ids }] });
+  ok('a plan with no lesson of its own is judged by every lesson it names, and one elective course among several leaves a plan core', L.planIsElective(made([oneOf(true, '4')])) === true && L.planIsElective(made([oneOf(true, '4'), oneOf(false, '4')])) === false);
   const idsOf = (c) => L.getCourse(c).modules.map((m) => m.id); const econOnly = L.MODULES.find((m) => { const cs = CURRICULUM.filter((p) => /Adopted 2026/.test(p.source)).flatMap((p) => p.standards.filter((r) => r.moduleIds.includes(m.id) && r.framework === 'TEKS').map((r) => r.code)); return cs.length && cs.every((c) => c.startsWith('ECON.')); });
   const n = newerEditionNote('TEKS', idsOf('civics-k')); const both = newerEditionNote('TEKS', idsOf('econ-9'));
   ok('the note on codes ahead of the classroom names the year adopted and when classrooms start, sets ECON codes aside, and is empty for math, for ECON alone and for the Common Core', n === 'The social studies codes here are from the standards Texas adopted in 2026. Texas classrooms start using them in the 2030-2031 school year.' && /, except those that begin with ECON, /.test(both)
     && newerEditionNote('TEKS', L.COURSES.filter((c) => c.subject === 'Math').flatMap((c) => c.modules.map((m) => m.id))) === '' && !!econOnly && newerEditionNote('TEKS', [econOnly.id]) === '' && newerEditionNote('CCSS', L.MODULES.map((m) => m.id)) === '');
+  // Lessons whose codes start in two school years: the first year comes before the last, whatever words stand between them (B2's 11).
+  const span = [newerEditionNote('TEKS', idsOf('history-6')), newerEditionNote('TEKS', L.MODULES.map((m) => m.id))];
+  ok('where the codes start in more than one school year, the note names the first and then the last', /2030-2031.*2033-2034/.test(span[0]) && /2028-2029.*2033-2034/.test(span[1]) && span.every((x) => (x.match(/\d{4}-\d{4}/g) || []).length === 2), span.join(' | '));
   const ui = rd(new URL('../src/ui.jsx', import.meta.url), 'utf8');
   ok('the map, the transcript, the report and the story book print those words from the logic', /coveredByWords\(entry, st\.moduleIds\)/.test(ui) && (ui.match(/data-edition-note=/g) || []).length === 3 && (ui.match(/newerEditionNote\(/g) || []).length === 3);
 }

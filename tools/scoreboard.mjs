@@ -201,6 +201,18 @@ async function selfTest(here) {
   // plan at all, is named; one that is done is not; and either of E8's two subjects is enough.
   { const rows = [{ id: 'E8', waiting: true }, { id: 'E9', waiting: true }, { id: 'E10', waiting: true }, { id: 'E11', waiting: false }];
     ok('an earmark that waits while its subject\'s grade 1 plan has no waiting row is named, and no other', same(hiddenGaps(rows, { Reading: 0, Writing: 2, Science: 0, Music: 0 }), ['E9', 'E10']) && same(hiddenGaps(rows, { Reading: 1, Science: 3, History: 1 }), []), hiddenGaps(rows, { Reading: 0, Writing: 2, Science: 0, Music: 0 })); }
+  // The same, through the plan and the report (pass ON's reads, B2's finding 10): the check above holds the rule on made counts, and this
+  // one holds how a tree's counts are made and that the note is printed. The made plan's grade 1 Reading has one Texas row with a lesson and
+  // one row of the other framework waiting, so E8 waits unseen; its grade 1 Science has no Texas row waiting while grade 2's has, so E9
+  // does too; its grade 1 History has one waiting, so E10 is seen; and E11 is done.
+  { const gap = mkdtempSync(join(tmpdir(), 'scoreboard gaps ')); const row = (framework, moduleIds) => ({ framework, code: 'made', text: 'Made.', moduleIds });
+    try { mkdirSync(join(gap, 'docs', 'standards'), { recursive: true }); mkdirSync(join(gap, 'src')); symlinkSync(join(here, 'src', 'logic.mjs'), join(gap, 'src', 'logic.mjs'));
+      const plans = [{ grade: '1', subject: 'Reading', standards: [row('TEKS', ['made']), row('CCSS', [])] }, { grade: '1', subject: 'Science', standards: [row('TEKS', ['made'])] }, { grade: '2', subject: 'Science', standards: [row('TEKS', [])] }, { grade: '1', subject: 'History', standards: [row('TEKS', [])] }];
+      writeFileSync(join(gap, 'src', 'curriculum.mjs'), `export const CURRICULUM = ${JSON.stringify(plans)};\nexport const coverageReport = () => ({ rows: [] });\n`);
+      writeFileSync(join(gap, 'docs', 'EARMARKS.md'), ['# Earmarks (made)', '', ...['E8', 'E9', 'E10'].map((id) => `| ${id} | made | made | 1.2A | Waits |`), '| E11 | made | made | 1.2A | Done |', ''].join('\n'));
+      const g = await treeNumbers(gap); const note = report(g, null).split('\n').filter((l) => l.startsWith('Note: ')); const mine = report(now, null).split('\n').some((l) => l.startsWith('Note: '));
+      ok('on a made tree, an earmark hidden by its grade 1 plan is found from that plan\'s own waiting Texas rows and said in the report\'s note, and this tree\'s report prints the note only when it has one', same(g.g1Hidden, ['E8', 'E9']) && note.length === 1 && note[0].startsWith('Note: E8, E9 still wait for lessons') && mine === (now.g1Hidden.length > 0), { hidden: g.g1Hidden, note });
+    } finally { rmSync(gap, { recursive: true, force: true }); } }
   // The made tree.
   const dir = mkdtempSync(join(tmpdir(), 'scoreboard selftest '));
   try {

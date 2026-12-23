@@ -10396,6 +10396,144 @@ STORIES['use-it-again'] = {
   ],
 };
 // End of pass OO (writer WB1).
+// Pass OO (writer WB2), wave B: four pre-K short stories, each with five picture rows, for the four Building lessons.
+// Pass OO (writer WB2). A tower for Giraffe (what-can-we-build-with): a girl wants a tower as tall as her toy giraffe. Her three balls
+// of play dough squash down short and fat, and her sheet of paper, stood on its end, bends right over. She knocks on a wooden block
+// and says the turn herself: this one is hard, and it does not bend. Four blocks stand as tall as the giraffe's nose. When her
+// grandpa says the giraffe looks sleepy, she does not pick a block: she folds her soft blanket into a cozy bed. Every fact is the
+// lesson's own line (a block is hard and does not bend, and blocks stack up tall; a tall tower of paper bends over; play dough is
+// soft, so it squishes down; a folded blanket makes a cozy bed), and the moral ends on its last line's own sentence. It is not the lesson's own
+// scene (Zadie and her uncle with all five on the rug, and a tent). Cares: the play dough stays in her hands, the blocks are big
+// wooden ones, nothing is climbed or stacked above her waist, and her grandpa only looks up and asks; he never picks for her. Sabine
+// is a one-off of this story.
+STORIES['what-can-we-build-with'] = {
+  about: 'a toy giraffe with a very long neck, a tower of play dough that squashes, a sheet of paper that flops, and the blocks that stand',
+  more: [{ serial: 'S4588', after: 1, alt: 'A short, fat stack of three squashed balls of play dough on the rug beside the toy giraffe, the girl looking down at it with her hands open, her grandpa in his armchair behind her' }, { serial: 'S4589', after: 2, alt: 'A sheet of paper bent over on the rug beside the squashed play dough, the girl frowning at it, her grandpa looking up from his armchair' }, { serial: 'S4590', after: 4, alt: 'A tower of four wooden blocks standing as tall as the nose of the toy giraffe beside it, the girl clapping, her grandpa smiling in his armchair' }, { serial: 'S4591', after: 5, alt: 'The toy giraffe lying on a folded blanket with one corner of the blanket over him, the girl patting him, the block tower beside them, her grandpa leaning forward in his armchair' }],
+  title: 'A tower for Giraffe', art: 'S4587', cast: [],
+  alt: 'A small girl sitting on a rug and holding up a toy giraffe with a very long neck, a lump of play dough, a sheet of paper, four wooden blocks and a folded blanket on the rug around her, her grandpa in an armchair behind her',
+  words: [
+    'Sabine\'s toy giraffe had a very long neck. I will build you a tower, she told him, and it will be as tall as you!',
+    'She rolled three balls of play dough and set one on top of another. Squish! The soft dough squashed down, and her tower was short and fat.',
+    'So she stood a sheet of paper up on its end and let go. Flop! The thin paper bent right over, and Grandpa looked up from his chair.',
+    'Sabine frowned at the fat lump and the bent paper. Then she knocked on a wooden block. This one is hard, she said, and it does not bend!',
+    'She set one block on another, up and up, until four blocks stood as tall as Giraffe\'s nose. Her tower did not squish, and it did not flop.',
+    'Giraffe looks sleepy now, said Grandpa. Sabine did not pick a block this time. She folded her soft blanket into a cozy bed, and she tucked him in.',
+    'Blocks stack up tall, and a blanket makes a cozy bed. We pick the one that can do the job!',
+  ],
+  audio: [
+    '[warmly] Sabine\'s toy giraffe had a very long neck. [in a light, chirpy voice, eager] I will build you a tower, she told him, and it will be as tall as you!',
+    '[calmly] She rolled three balls of play dough and set one on top of another. [playful] Squish! [disappointed] The soft dough squashed down, and her tower was short and fat.',
+    '[calmly] So she stood a sheet of paper up on its end and let go. [playful] Flop! [calmly] The thin paper bent right over, and Grandpa looked up from his chair.',
+    '[pause] [thoughtful] Sabine frowned at the fat lump and the bent paper. [calmly] Then she knocked on a wooden block. [in a light, chirpy voice, surprised] This one is hard, she said, and it does not bend!',
+    '[cheerful] She set one block on another, up and up, until four blocks stood as tall as Giraffe\'s nose. [proudly] Her tower did not squish, and it did not flop.',
+    '[in a deep, gentle voice, kindly] Giraffe looks sleepy now, said Grandpa. [thoughtful] Sabine did not pick a block this time. [warmly] She folded her soft blanket into a cozy bed, and she tucked him in.',
+    '[slowly, warmly] Blocks stack up tall, and a blanket makes a cozy bed. We pick the one that can do the job!',
+  ],
+};
+// Pass OO (writer WB2). Zip went the paper (find-a-way-to-fix-it): a girl wants to draw a long train on a big sheet of paper that has
+// been rolled up like a tube, and each time she lets go it rolls right back up. She names it herself, that is a problem. Her hand
+// holds one end and the other end rolls up to meet it; the paper rolls up with her sock inside, and she says her sock is too light; then she
+// looks around the room, sees her two big picture books and says what she finds herself, these are heavy, and one on each end
+// holds the paper flat. Her mom sits down beside her to watch and says nothing. It carries the lesson's idea to a problem the
+// lesson does not show: a problem is something that is not working, a way that does not work is a reason to try another, a sock
+// is light and books are heavy, so they can hold (the lesson's blanket on two chairs). Worked out before it stood: paper kept in a
+// roll springs back when let go; a hand on one end leaves the other end free to curl; a sock weighs too little to hold a curl, and
+// a picture book on each end does. It is not the lesson's own scenes (a ball under a couch, a tower, a blanket, a spill). Cares:
+// everything is on the floor, nothing is climbed or reached for, and nobody fixes it for her. Renata is a one-off of this story.
+STORIES['find-a-way-to-fix-it'] = {
+  about: 'a big sheet of paper that rolls right back up, a hand, a sock, and the two picture books that hold it flat for a long, long train',
+  more: [{ serial: 'S4598', after: 1, alt: 'The big sheet of paper rolled back up into a tube on the floor in front of the girl, her hands up in surprise, her mom watching from the sofa' }, { serial: 'S4599', after: 2, alt: 'The girl pressing one end of the paper flat on the floor with one hand while the other end curls up into a roll, her mom sitting on the floor right beside her' }, { serial: 'S4600', after: 3, alt: 'The paper rolled up on the floor with the toe of a striped sock poking out of the roll, the girl giggling with one bare foot, her mom laughing beside her' }, { serial: 'S4601', after: 5, alt: 'The paper lying flat on the floor with a big picture book on each end and a long crayon train drawn from one book to the other, the girl drawing the last car, her mom smiling beside her' }],
+  title: 'Zip went the paper', art: 'S4597', cast: [],
+  alt: 'A small girl kneeling on a living room floor and hugging a big roll of white paper, three crayons on the floor beside her, her mom sitting on a sofa behind her',
+  words: [
+    'Renata had a big sheet of paper, rolled up like a tube. She wanted to draw a long, long train on it.',
+    'She rolled it out flat on the floor, and she let go. Zip! The paper rolled right back up. That is a problem, said Renata.',
+    'First she held one end flat with her hand. Zip! The other end rolled up to meet it. That way did not work, she said, and Mom sat down beside her to watch.',
+    'Next Renata pulled off one sock and set it on that end, and the paper rolled up with the sock inside! My sock is too light, she giggled. Then she looked all around the room.',
+    'On the low shelf sat her two big picture books, the ones with the hard covers. These are heavy, said Renata. She put one on each end of the paper, and the paper stayed flat.',
+    'Now she drew her train, all the way from one book to the other.',
+    'When one way does not work, try another way!',
+  ],
+  audio: [
+    '[warmly] Renata had a big sheet of paper, rolled up like a tube. [calmly] She wanted to draw a long, long train on it.',
+    '[calmly] She rolled it out flat on the floor, and she let go. [playful] Zip! The paper rolled right back up. [in a clear, sing-song voice, puzzled] That is a problem, said Renata.',
+    '[calmly] First she held one end flat with her hand. [playful] Zip! The other end rolled up to meet it. [in a clear, sing-song voice, thoughtful] That way did not work, she said, [calmly] and Mom sat down beside her to watch.',
+    '[calmly] Next Renata pulled off one sock and set it on that end, [surprised] and the paper rolled up with the sock inside! [in a clear, sing-song voice, giggling] My sock is too light, she giggled. [slowly] Then she looked all around the room.',
+    '[pause] [calmly] On the low shelf sat her two big picture books, the ones with the hard covers. [in a clear, sing-song voice, delighted] These are heavy, said Renata. [warmly] She put one on each end of the paper, and the paper stayed flat.',
+    '[cheerful] Now she drew her train, all the way from one book to the other.',
+    '[slowly, warmly] When one way does not work, try another way!',
+  ],
+};
+// Pass OO (writer WB2). The floppy barn (tools-to-build-with): a boy's toy horse needs a barn, and he draws the plan with his crayon,
+// a barn with a door and a little flag on top. His first wall, a sheet of paper stood up, flops over on top of the horse. He asks
+// why, pinches the paper, and says the turn himself: paper is too thin for a wall; then he knocks on a cardboard box, this is
+// strong. He asks whether his scissors can cut a door, and his grandma gives the lesson's fact (a general fact is a grown-up's): a
+// box is too thick for child scissors, so a grown-up cuts it. The flag is his job: with his grandma right beside him he cuts it
+// out of red paper, and he says thin paper is just right for a flag; tape holds it on top. Every fact is a line of the lesson (a crayon
+// draws the plan; a wall made of paper is thin, so it bends over, and a box is strong; a box is too thick for child scissors, so a
+// grown-up cuts it; child scissors cut paper, with a grown-up right beside; paper is thin and easy to cut, so it makes a good
+// flag; tape holds things together; something went wrong, so we ask why and try another way). It is not the lesson's own scene (a
+// house for a teddy bear at school, a wet box, a boat). Cares: the child scissors are used only on paper with his grandma right
+// beside him, she cuts the box herself, and no hammer, nail or hot glue is anywhere. Perry is a one-off of this story.
+STORIES['tools-to-build-with'] = {
+  about: 'a toy horse who needs a barn, a paper wall that flops, a box too thick for child scissors, and a red flag that is just the right job for them',
+  more: [{ serial: 'S4593', after: 1, alt: 'A sheet of paper bent over on top of the toy horse on the table, the boy looking at it with his eyebrows up, his grandma sitting right beside him' }, { serial: 'S4594', after: 2, alt: 'The boy knocking on the side of a cardboard box with his knuckles, the bent sheet of paper lying on the table, his grandma watching beside him' }, { serial: 'S4595', after: 4, alt: 'The boy cutting a small flag out of red paper with child scissors, his grandma sitting right beside him with one hand near his, the cardboard box with a door cut in it on the table' }, { serial: 'S4596', after: 5, alt: 'The toy horse standing in the doorway of the cardboard box barn, a small red paper flag taped on top of the box, the boy and his grandma smiling at it' }],
+  title: 'The floppy barn', art: 'S4592', cast: [],
+  alt: 'A small boy at a kitchen table drawing a barn with an orange crayon on a sheet of paper, a toy horse standing beside the paper, his grandma sitting right beside him',
+  words: [
+    'Perry\'s toy horse needed a barn. So Perry took his crayon and drew a plan, a barn with a door and a little flag on top.',
+    'He stood a sheet of paper up for the first wall, and he let go. Flop! The wall bent over, right on top of the horse.',
+    'Why did it fall? asked Perry. He pinched the paper, and it bent in his fingers. Then he knocked on a cardboard box. Paper is too thin for a wall, he said, but this is strong!',
+    'The box stood up well, but it had no door. Can my scissors cut one? asked Perry. A box is too thick for child scissors, said Grandma, so a grown-up cuts it. She cut the door.',
+    'The flag was a job for Perry. With Grandma right beside him, he cut a flag out of red paper, snip, snip. Thin paper is just right for a flag! he said. A piece of tape held it on top.',
+    'Clip, clop! In through the door went the horse.',
+    'We pick the tool that fits the job, and the material that fits the job.',
+  ],
+  audio: [
+    '[warmly] Perry\'s toy horse needed a barn. [calmly] So Perry took his crayon and drew a plan, a barn with a door and a little flag on top.',
+    '[calmly] He stood a sheet of paper up for the first wall, and he let go. [playful] Flop! [surprised] The wall bent over, right on top of the horse.',
+    '[pause] [in a bright, breathy voice, puzzled] Why did it fall? asked Perry. [calmly] He pinched the paper, and it bent in his fingers. Then he knocked on a cardboard box. [in a bright, breathy voice, delighted] Paper is too thin for a wall, he said, but this is strong!',
+    '[calmly] The box stood up well, but it had no door. [in a bright, breathy voice, curious] Can my scissors cut one? asked Perry. [in a soft, crinkly voice, kindly] A box is too thick for child scissors, said Grandma, so a grown-up cuts it. [calmly] She cut the door.',
+    '[warmly] The flag was a job for Perry. [calmly] With Grandma right beside him, he cut a flag out of red paper, snip, snip. [in a bright, breathy voice, proudly] Thin paper is just right for a flag! he said. [calmly] A piece of tape held it on top.',
+    '[playful] Clip, clop! In through the door went the horse.',
+    '[slowly, warmly] We pick the tool that fits the job, and the material that fits the job.',
+  ],
+};
+// Pass OO (writer WB2). The bridge that sagged (plan-build-test): a boy lays a blue scarf on the floor for a river, and his yellow toy
+// truck has to get across. He plans (he draws two blocks with a bridge on top), he builds it just like his drawing with a strip of
+// thin cardboard his dad cut, and he tests it: the flat strip sags in the middle and the truck sits in the dip. He says he built it
+// wrong, and his dad asks only what his test told him. He pokes the strip, says it is too bendy, pinches its long sides up, pokes
+// it again and finds it hard to bend; his dad helps him press the folds. He changed one thing, so he tests again, and the bridge
+// holds. Every fact is the lesson's (plan, which is when we draw it first; a grown-up cut the thin cardboard; a flat strip sags
+// under the truck; a folded strip is hard to bend, so it holds; change one thing and test again), and the moral is its line, a test
+// that does not work is not bad, it tells us what to change. It is not the lesson's own scene (Kenji and Zola at school, the far
+// blocks and the ball). Cares: the bridge is low, on the floor; his dad cuts the cardboard; the test that fails is news, and the
+// child finds the change with his own finger; his dad never says what to change. Tobias is a one-off of this story.
+STORIES['plan-build-test'] = {
+  about: 'a blue scarf for a river, a yellow toy truck, a bridge that sags in the middle, and what the test told the boy who built it',
+  more: [{ serial: 'S4603', after: 1, alt: 'The boy holding up a crayon drawing of two blocks with a bridge on top, his dad beside him holding a flat strip of thin cardboard, the two blocks and the blue scarf on the floor' }, { serial: 'S4604', after: 2, alt: 'A flat strip of cardboard lying across the two blocks over the blue scarf and sagging down in the middle under the yellow toy truck, the boy looking at it with a worried face, his dad sitting close beside him' }, { serial: 'S4605', after: 4, alt: 'The boy pinching the two long sides of the cardboard strip up with his fingers, his dad helping to press one fold, the yellow toy truck waiting on a block' }, { serial: 'S4606', after: 5, alt: 'The yellow toy truck on the middle of a bridge with its two long sides folded up, the bridge straight across the two blocks over the blue scarf, the boy with both arms up, his dad clapping beside him' }],
+  title: 'The bridge that sagged', art: 'S4602', cast: [],
+  alt: 'A small boy sitting on a living room floor beside a long blue scarf laid out like a river, a yellow toy truck in his hand and a big wooden block on each side of the scarf, his dad sitting on the floor beside him',
+  words: [
+    'Tobias laid a blue scarf on the floor for a river. His yellow toy truck had to get across, and that was a problem.',
+    'First he made a plan. He drew two blocks with a bridge on top, and Dad cut him a strip of thin cardboard. Next Tobias built the bridge, just like his drawing.',
+    'Then came the test. He set the truck on the bridge, and the flat strip sagged down in the middle. The truck sat in the dip.',
+    'I built it wrong, said Tobias, and his chin wobbled. Did you? asked Dad. What did your test tell you?',
+    'Tobias poked the strip, and it bent under one finger. It is too bendy, he said. He pinched its long sides up and poked it again. Now it was hard to bend! Dad helped him press the folds.',
+    'He had changed one thing, so he tested again. He rolled the truck over the river to the other side, and the bridge held.',
+    'A test that does not work is not bad. It tells us what to change.',
+  ],
+  audio: [
+    '[warmly] Tobias laid a blue scarf on the floor for a river. [calmly] His yellow toy truck had to get across, and that was a problem.',
+    '[calmly] First he made a plan. He drew two blocks with a bridge on top, and Dad cut him a strip of thin cardboard. [cheerful] Next Tobias built the bridge, just like his drawing.',
+    '[slowly] Then came the test. [calmly] He set the truck on the bridge, and the flat strip sagged down in the middle. [disappointed] The truck sat in the dip.',
+    '[in a quiet, husky voice, sadly] I built it wrong, said Tobias, [gently] and his chin wobbled. [in a slow, easy voice, curious] Did you? asked Dad. What did your test tell you?',
+    '[pause] [calmly] Tobias poked the strip, and it bent under one finger. [in a quiet, husky voice, thoughtful] It is too bendy, he said. [surprised] He pinched its long sides up and poked it again. Now it was hard to bend! Dad helped him press the folds.',
+    '[calmly] He had changed one thing, so he tested again. [delighted] He rolled the truck over the river to the other side, and the bridge held.',
+    '[slowly, warmly] A test that does not work is not bad. It tells us what to change.',
+  ],
+};
+// End of pass OO (writer WB2).
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

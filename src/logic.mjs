@@ -4675,7 +4675,7 @@ export function dotsTooClose(points, gap = DOT_GAP) {
 }
 // A pre-K screen is grouped by the skill being practised rather than by subject: a three-year-old
 // knows what colors are, not what mathematics is. Every other grade groups by subject as before.
-export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Finding out', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Finding out: pass OO (engineer EA1, VI.A.1's simple science tools, after Moving)   // Finding out: pass OO (VI.A's scientific inquiry, after Moving)   // Finding out: pass OO (engineer EA3, VI.A.3's simple investigations, after Moving)   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
+export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Finding out', 'Living things', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Finding out: pass OO (engineer EA1, VI.A.1's simple science tools, after Moving)   // Finding out: pass OO (VI.A's scientific inquiry, after Moving)   // Finding out: pass OO (engineer EA3, VI.A.3's simple investigations, after Moving)   // Living things: pass OO (engineer EA4, VI.C.2's babies that grow up and lives in order, after Moving)   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
 // The experiments that belong under a lesson: those marked with its module id.
 export function experimentsForModule(moduleId) { return Object.values(EXPERIMENTS).flat().filter((e) => e.moduleId === moduleId); }
 // The play clock by age, the one place its numbers live: a coloring page or a game runs for playSecondsFor and then rests for
@@ -7480,6 +7480,57 @@ function PREK3_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.A.3 (participates in simple investigations with adult support.), in part, since the lesson teaches that to find out what happens we wonder, we try it and we look at what happened, with six simple investigations, a ball and a block with flat sides on a little ramp, ice in a warm room and in the freezer, and a paper towel and a plastic lid on water, and asks the child which picture shows what happened, which picture shows a thing before or after it changed, what a boy can try to find out what he wonders, which step he is on, and yes or no about what happened, the voice the support, with a turn of the child\'s own to lay a paper towel on a little water with a grown-up, while the participating itself, the child\'s own trying with a grown-up, is the child\'s own, which the app cannot see (EARMARKS E12), and Head Start ELOF Goal P-SCI 5 (plans and conducts investigations and experiments), whose 36 to 48 month progression reads "With adult support, engages in simple investigations and experiments, such as building a "bridge" out of classroom materials and seeing how many dolls it will hold before it collapses. Records data with teacher assistance, mostly using pictures and marks on a page.", in part, since the lesson takes the child through simple investigations and asks what each one showed, while the child\'s own engaging in one, which the turn asks for, and the recording of what happened wait (EARMARKS E12).'],
     generators: ['p3-tryit-after', 'p3-tryit-before', 'p3-tryit-how', 'p3-tryit-step', 'p3-tryit-yesno'],
+  },
+  // Babies grow up (pass OO, engineer EA4, the 2027 recommendations' PK3 VI.C.2 in part with Head Start's P-SCI 1). In plain terms: a living
+  // thing starts small and grows bigger, and what it grows into goes with what it is, a kitten into a cat, a puppy into a dog, a calf
+  // into a cow, a chick into a hen, a duckling into a duck, a seed into a sunflower and a baby into a grown-up, while a toy car, a ball and a teddy bear stay the same size. Camila and her
+  // aunt, new one-off names no other early-years lesson uses, pet a kitten; every line says "a baby" and "every grown-up", never "you as a baby", so a child
+  // with no baby pictures is not left out. Each bank's kind is modeled on a line in its own words with the answer next, and every picture a
+  // bank deals is drawn on a line here. No line says an animal or a person dies, and the plant's seed is in the soil, never in a hand.
+  {
+    id: 'babies-grow-up',
+    skill: 'Living things',
+    order: 50,
+    requiresWhy: 'Babies grow up says and shows every living thing it asks about in its own lines, so it needs no lesson first.',
+    title: 'Babies grow up',
+    tagline: 'Kittens, chicks and seeds that grow',
+    lesson: {
+      paragraphs: ['Living things start small, and they grow bigger. A kitten is a baby cat, and it grows into a cat. The puppy grows into a dog, and the calf grows into a cow. This chick grows into a hen, and the duckling grows into a duck.',
+        'Plants are living things too. A seed in the soil gets water, and a little plant comes up. This seed grows into a tall sunflower.',
+        'People grow too. A baby grows, year after year, into a grown-up. Every grown-up was a baby once.',
+        'A toy car is not a living thing. It stays the same size, and so do a ball and a teddy bear.'],
+      keyIdea: 'Living things start small, and they grow bigger. A kitten grows into a cat, a seed grows into a plant, and a baby grows into a grown-up.',
+      example: { kind: 'life', show: 'then.kitten.cat', caption: 'The kitten grows into a cat.' },
+      // P272 paints Camila and her aunt on a rug with one small gray kitten, on the first line, which names them and the kitten
+      // (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the kitten shows.
+      pictures: [{ serial: 'P272', alt: 'A small girl with black hair in long loose spirals and medium brown skin in a sage-green jumper dress, sitting on a living room rug and gently petting one small gray striped kitten with one flat hand, her aunt sitting right beside her, a woman with black hair in a big soft cloud of coils and deep brown skin in a marigold-yellow sweater, one hand resting beside the kitten, both smiling', step: 0 }],
+      script: [
+        { say: 'Camila and her aunt pet a little kitten. It is small now, but it will grow and grow!', show: { kind: 'life', show: 'kitten' } },
+        { say: 'Living things start small, and they grow bigger. A kitten is a baby cat. Day after day, the kitten grows a little more, and it grows into a cat!', show: { kind: 'life', show: 'then.kitten.cat' } },
+        { say: 'A puppy is a baby dog, and it grows into a dog. A calf is a baby cow. This calf eats and sleeps and plays, and it grows into a cow!', show: { kind: 'life', show: 'row.puppy.dog.calf.cow' } },
+        { say: 'What about birds? A chick is a baby chicken, and this chick grows into a hen. A duckling is a baby duck, and it grows into a duck.', show: { kind: 'life', show: 'row.chick.hen.duckling.duck' } },
+        { say: 'Plants are living things too. A seed in the soil gets water, and a little plant comes up. This seed grows up, up, up into a tall sunflower!', show: { kind: 'life', show: 'then.seed.sunflower' } },
+        { say: 'People grow too. A baby grows, year after year, into a grown-up.', show: { kind: 'life', show: 'then.baby.grownup' } },
+        { say: 'Look at this toy car. It is not a living thing, so it stays the same size. The ball and the teddy bear do not grow at all.', show: { kind: 'life', show: 'row.toycar.ball.teddy' } },
+        // The into kind and the from kind, each in its bank's own words with the answer next.
+        { say: 'What will the kitten grow into? The cat! And what will the puppy grow into? The dog!', show: { kind: 'life', show: 'row.kitten.cat.puppy.dog' } },
+        { say: 'Which one was the hen when it was little? The chick! And which one was the sunflower when it was little? The seed!', show: { kind: 'life', show: 'row.chick.hen.seed.sunflower' } },
+        { say: 'Camila\'s aunt was a baby once, long ago. Which one was the grown-up when she was little? The baby! Every grown-up was a baby once.', show: { kind: 'life', show: 'row.baby.grownup' } },
+        // The who kind, both ways, over two kinds of animal.
+        { say: 'Look at the puppy and the cat. Which one is the baby? The puppy, which is still little and has lots of growing to do! Which one is all grown up? The cat!', show: { kind: 'life', show: 'row.puppy.cat' } },
+        // The told kind, both ways.
+        { say: 'Listen. The kitten ate, and it slept, and it grew and grew. Which picture shows it now? The cat! Which picture shows it before it grew? The kitten!', show: { kind: 'life', show: 'row.kitten.cat' } },
+        { say: 'Listen. The seed was in the soil. Rain fell, the sun shone, and it grew and grew. Which picture shows it now? The sunflower, tall and bright in the garden!', show: { kind: 'life', show: 'row.seed.sunflower' } },
+        // The yes or no kind: what grows, what stays the same size, and what a little one grows into.
+        { say: 'Does the chick grow? Yes! Does the chick stay the same size? No! The chick is a living thing, and it grows bigger.', show: { kind: 'life', show: 'chick' } },
+        { say: 'Does the ball grow? No! Does the ball stay the same size? Yes! The ball is not a living thing.', show: { kind: 'life', show: 'ball' } },
+        { say: 'Will the puppy grow into a dog? Yes! Will the puppy grow into a hen? No! The puppy grows into a dog.', show: { kind: 'life', show: 'puppy' } },
+        { say: 'Now you try, with your grown-up. Look for something near you that grows, such as a plant, a pet or you!', show: null },
+        { say: 'Living things start small, and they grow bigger. The kitten grows into a cat!', show: { kind: 'life', show: 'then.kitten.cat' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.C.2 (explores how living organisms change and grow.), in part, since the lesson teaches that living things start small and grow bigger, and what seven of them grow into, a kitten into a cat, a puppy into a dog, a calf into a cow, a chick into a hen, a duckling into a duck, a seed into a sunflower and a baby into a grown-up, while a toy car, a ball and a teddy bear, which are not living things, stay the same size, and asks the child what a little one will grow into, which little one a grown one was, which of two is the baby and which is all grown up, which picture shows a living thing now or before it grew after a story heard, and yes or no about what grows, what stays the same size and what a little one will grow into, with a turn of the child\'s own to look for something that grows with a grown-up, while the child\'s own exploring of real living things as they change and grow, which the app cannot see, waits (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes living things before and after they grow by sight, while the other senses, the simple descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
+    generators: ['p3-grow-into', 'p3-grow-from', 'p3-grow-who', 'p3-grow-told', 'p3-grow-yesno'],
   },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
   // terms: counting by rote is saying the numbers in order from memory, starting with one, each number its own word (P-MATH 1's 36 to 48
@@ -12129,6 +12180,58 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.A.3 (makes predictions and conducts simple investigations with support.), in part, since the lesson teaches that a guess made before we try is a prediction, that then we try it and look at what happened, and that a prediction can be wrong and that is fine, with a simple investigation of what sinks and what floats, a big rock, a metal spoon, a mug full of water, a wooden spoon, an apple and a toy boat in a tub of water, and asks the child which picture shows a girl\'s prediction and which shows what happened, whether her prediction was right, which thing floats or sinks, and yes or no about each thing and about the order of the steps, the voice the support, with a turn of the child\'s own to guess and then try a spoon in a bowl of water with a grown-up, while the child\'s own predictions and the conducting of an investigation are the child\'s own, which the app cannot see (EARMARKS E13), and Head Start ELOF Goals P-SCI 4 (asks a question, gathers information, and makes predictions), whose 48 to 60 month progression reads "Asks more complex questions. Uses other sources besides adults to gather information, such as books or other experts. Uses background knowledge and experiences to make predictions.", in part, since the lesson teaches what a prediction is and asks which picture shows one, while the child\'s own questions, sources and predictions wait (EARMARKS E13), P-SCI 5 (plans and conducts investigations and experiments), whose 48 to 60 month progression reads "With increasing independence, engages in some parts of conducting complex investigations or experiments. Increasingly able to articulate the steps that need to be taken to conduct an investigation. Uses more complex ways to gather and record data, such as with adult support, makes a graph that shows children\'s favorite snacks.", in part, since the lesson teaches the steps of an investigation in order and asks about their order, while the conducting, the telling of the steps and the recording wait (EARMARKS E13), and P-SCI 6 (analyzes results, draws conclusions, and communicates results), whose 48 to 60 month progression has "With adult support, compares results to initial prediction and generates new questions or designs.", in part, since the lesson compares what happened with a prediction and asks whether the prediction was right, while the new questions and the telling, which are the child\'s own talk, wait (EARMARKS E13).'],
     generators: ['p4-guess-which', 'p4-guess-after', 'p4-guess-sort', 'p4-guess-right', 'p4-guess-yesno'],
+  },
+  // How living things change (pass OO, engineer EA4, the 2027 recommendations' PK4 VI.C.2 in part with Head Start's P-SCI 1). In plain terms: a
+  // living thing changes in order as it lives, an egg, a chick and a hen; a tiny egg, a caterpillar, a chrysalis and a butterfly; a seed, a
+  // sprout and a sunflower; a baby, a child, a grown-up and an older grown-up; and some look like their grown-ups from the start, as a kitten
+  // does, while a caterpillar changes a great deal. Silas and his grandpa, new one-off names no other early-years lesson uses, find a
+  // caterpillar on a leaf. A butterfly comes out of a chrysalis, never a cocoon; no line says every egg hatches, that a life goes round
+  // or that it ends (kindergarten's From seed to plant and grade 1's life cycles teach the circle). Every picture a bank deals is drawn on a line here.
+  {
+    id: 'how-living-things-change',
+    skill: 'Living things',
+    order: 55,
+    requiresWhy: 'How living things change says and shows each step of every life it asks about in its own lines, so it needs no lesson first.',
+    title: 'How living things change',
+    tagline: 'Egg, chick and hen, one after another',
+    lesson: {
+      paragraphs: ['Living things change as they live, and the changes come in order. A hen\'s life starts with an egg. The chick hatches, and it grows, and it becomes a hen. A hen never turns back into a chick.',
+        'A butterfly changes a great deal. First, a caterpillar hatches from a tiny egg. The caterpillar eats and grows, and it becomes a chrysalis. Then a butterfly comes out of the chrysalis.',
+        'A plant changes too. A sprout comes up from a seed, and this sprout grows into a tall sunflower.',
+        'People change too. A baby grows into a child, a child grows into a grown-up, and a grown-up gets older, year after year.',
+        'Some young animals look a lot like their grown-ups. A kitten looks a lot like a cat. Some look very different. A caterpillar looks very different from a butterfly.'],
+      keyIdea: 'Living things change as they live, and the changes come in order: an egg, then a chick, then a hen. Some change a little, and some change a great deal.',
+      example: { kind: 'life', show: 'then.egg.chick.hen', caption: 'First comes the egg, then the chick, then the hen.' },
+      // P273 paints Silas and his grandpa beside a leafy plant, looking at one caterpillar on a leaf, on the first line, which names them and
+      // the caterpillar (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the caterpillar shows.
+      pictures: [{ serial: 'P273', alt: 'A small boy with tousled light brown hair and light tan skin in a red-and-white striped t-shirt, crouching beside a leafy green plant in a garden and looking closely at one green and yellow caterpillar on a big leaf, his hands on his knees, his grandpa crouching right beside him and pointing at the caterpillar, a man with gray hair combed back, square glasses and light tan skin in a sky-blue sweater, both smiling', step: 0 }],
+      script: [
+        { say: 'Silas and his grandpa find a caterpillar on a leaf. It is young now, and it will change a great deal!', show: { kind: 'life', show: 'caterpillar' } },
+        { say: 'Living things change as they live, and the changes come in order. An egg, a chick, a hen!', show: { kind: 'life', show: 'then.egg.chick.hen' } },
+        { say: 'First, a chick hatches from the egg. Then the chick grows, day after day, and it becomes a hen. A hen never turns back into a chick!', show: { kind: 'life', show: 'then.egg.chick.hen' } },
+        { say: 'A butterfly changes a great deal. First comes a tiny egg on a leaf, and a caterpillar hatches from the tiny egg.', show: { kind: 'life', show: 'then.leafegg.caterpillar' } },
+        { say: 'This caterpillar eats and grows. Next, it becomes a chrysalis. Then a butterfly comes out of the chrysalis!', show: { kind: 'life', show: 'then.caterpillar.chrysalis.butterfly' } },
+        { say: 'A plant changes too. First comes a seed, and next, a sprout comes up from the seed. Then the sprout grows into a tall sunflower.', show: { kind: 'life', show: 'then.seed.sprout.sunflower' } },
+        { say: 'A person changes too. A baby grows into a child, and a child grows into a grown-up. Then the grown-up gets older, year after year. Silas\'s grandpa is an older grown-up now!', show: { kind: 'life', show: 'then.baby-b.child-b.grownup-b.elder-b' } },
+        { say: 'Some young animals look a lot like their grown-ups. A kitten looks a lot like a cat, only smaller, and a puppy looks a lot like a dog.', show: { kind: 'life', show: 'row.kitten.cat.puppy.dog' } },
+        { say: 'Some look very different. A caterpillar looks very different from a butterfly! And a seed looks very different from a sunflower.', show: { kind: 'life', show: 'row.caterpillar.butterfly.seed.sunflower' } },
+        // The next kind and the before kind, each in its bank's own words with the answer next.
+        { say: 'What comes right after the egg? The chick! And what comes right after the chick? The hen!', show: { kind: 'life', show: 'then.egg.chick.hen' } },
+        { say: 'And what comes right before the butterfly? The chrysalis! And what comes right before the chrysalis? The caterpillar!', show: { kind: 'life', show: 'then.caterpillar.chrysalis.butterfly' } },
+        // The first kind, both ways.
+        { say: 'Here are a sunflower and a sprout, side by side. These two are from one life. Which one comes first? The sprout, because it grows into the sunflower! Which one comes later? The sunflower!', show: { kind: 'life', show: 'row.sunflower.sprout' } },
+        // The young kind, both ways.
+        { say: 'Which picture shows the butterfly when it was young? The caterpillar! And which picture shows the puppy when it is all grown up? The dog!', show: { kind: 'life', show: 'row.caterpillar.butterfly.puppy.dog' } },
+        { say: 'Which picture shows the grown-up when he was young? The baby! Every grown-up was a baby once.', show: { kind: 'life', show: 'row.baby-b.grownup-b' } },
+        // The yes or no kind, both kinds of it.
+        { say: 'Does the child come before the grown-up? Yes! Does the grown-up come before the child? No! The child comes first, and the grown-up comes later.', show: { kind: 'life', show: 'row.grownup-b.child-b' } },
+        { say: 'Does the kitten look a lot like a cat? Yes! Does the kitten look very different from a cat? No! It looks like one, only smaller.', show: { kind: 'life', show: 'row.kitten.cat' } },
+        { say: 'Now you try, with your grown-up. Look for a living thing, like a plant, a pet or you, and tell how it is changing.', show: null },
+        { say: 'Living things change in order, like an egg, a chick and a hen. And a hen never turns back into a chick!', show: { kind: 'life', show: 'then.egg.chick.hen' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.C.2 (recognizes the changes of living organisms over their lifespan.), in part, since the lesson teaches that a living thing changes in order as it lives, an egg, a chick and a hen, a tiny egg, a caterpillar, a chrysalis and a butterfly, a seed, a sprout and a sunflower, and a baby, a child, a grown-up and an older grown-up, and that some look a lot like their grown-ups from the start, a kitten and a puppy, while some look very different, a caterpillar and a seed, and asks the child what comes right after and right before a step, which of two from one life comes first or later, which picture shows a grown one when it was young or a young one when it is all grown up, and yes or no about which step comes before the other and whether a young one looks a lot like its grown-up, each recognized by a tap, with a turn of the child\'s own to look for a living thing with a grown-up and tell how it is changing, while the child\'s own recognizing of the changes of real living things over their lifespan, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes the steps of a life in order by sight and how alike or different two of them look, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
+    generators: ['p4-life-next', 'p4-life-before', 'p4-life-first', 'p4-life-young', 'p4-life-yesno'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -46326,6 +46429,155 @@ Object.assign(GENERATORS, {
   'p3-tryit-after': (rng) => oo3After(rng), 'p3-tryit-before': (rng) => oo3Before(rng), 'p3-tryit-how': (rng) => oo3How(rng), 'p3-tryit-step': (rng) => oo3Step(rng), 'p3-tryit-yesno': (rng) => oo3YesNo3(rng),
   'p4-guess-which': (rng) => oo3Which(rng), 'p4-guess-after': (rng) => oo3After4(rng), 'p4-guess-sort': (rng) => oo3Sort(rng), 'p4-guess-right': (rng) => oo3Right(rng), 'p4-guess-yesno': (rng) => oo3YesNo4(rng),
 });
+// ---- Pass OO (engineer EA4): how living things grow and change (PK3 and PK4 VI.C.2, Babies grow up and How living things change). In
+// plain terms: a living thing drawn at each step of its life, a kitten and then a cat, an egg, a chick and then a hen, and three toys that
+// never grow. Every answer is read from the tables below, never written per question: the steps of each life in their order (OO4_LIVES), the
+// little one and the grown one of each (OO4_GROWS), and what happens between two steps (OO4_STEP_SAY). Every picture is laid out here
+// (oo4Scene) from one table of sizes (OO4_SIZE), the screen only drawing what it lists, so a thing is the same size wherever it is met and
+// each step of a life is drawn as big as the last or bigger. A token names a picture:
+//   life:kitten                  one thing alone, in a box 100 wide
+//   life:row.puppy.cat           two to four things side by side, their feet on one line
+//   life:then.egg.chick.hen      a life in its order, a little arrow from each step to the next
+// Three facts the words keep to: a butterfly comes out of a chrysalis, never a cocoon (a moth's); no line says every egg hatches; and no
+// line says a life goes round or ends. The sunflower stands for the grown plant in both lessons, since the app's seed is a sunflower's.
+export const OO4_LIVES = {
+  hen: ['egg', 'chick', 'hen'], butterfly: ['leafegg', 'caterpillar', 'chrysalis', 'butterfly'], sunflower: ['seed', 'sprout', 'sunflower'],
+  person: ['baby-b', 'child-b', 'grownup-b', 'elder-b'], cat: ['kitten', 'cat'], dog: ['puppy', 'dog'], duck: ['duckling', 'duck'], cow: ['calf', 'cow'], woman: ['baby', 'grownup'] };
+export const OO4_TOYS = ['toycar', 'ball', 'teddy'];
+// The size of each thing, out of the 100 of its box (its feet on the box's foot).
+export const OO4_SIZE = { kitten: 62, cat: 94, puppy: 64, dog: 98, duckling: 66, duck: 98, calf: 72, cow: 100, chick: 54, hen: 96, baby: 52, grownup: 98, 'baby-b': 52, 'child-b': 74, 'grownup-b': 98, 'elder-b': 98,
+  seed: 44, sprout: 62, sunflower: 98, egg: 50, leafegg: 78, caterpillar: 80, chrysalis: 82, butterfly: 96, toycar: 66, teddy: 72, ball: 52 };
+const oo4Has = (a, t) => a.includes(t);
+export const oo4LifeOf = (s) => Object.keys(OO4_LIVES).find((k) => oo4Has(OO4_LIVES[k], s)) || null;
+// A token read: how it is laid out (one, row or then) and the things in it, or null for one the screen does not draw.
+export const oo4Read = (token) => { const parts = String(token).split('.'); const lay = oo4Has(['row', 'then'], parts[0]) ? parts.shift() : 'one';
+  const own = (s) => Object.prototype.hasOwnProperty.call(OO4_SIZE, s);
+  if (!parts.every(own) || (lay === 'one' ? parts.length !== 1 : parts.length < 2 || parts.length > 4)) return null;
+  return { lay, things: parts }; };
+export const oo4Of = (c) => { const m = /^life:([a-z.-]+)$/.exec(String(c)); return m && oo4Read(m[1]) ? m[1] : null; };
+// The box and what stands in it: each thing's middle, its foot and its size, and in a life in order the arrows between them.
+export const oo4Scene = (token) => { const r = oo4Read(token); if (!r) return null; const gap = r.lay === 'then' ? 26 : 8; const n = r.things.length;
+  return { w: n * 100 + (n - 1) * gap, h: 100, lay: r.lay, pieces: r.things.map((t, i) => ({ what: t, at: [50 + i * (100 + gap), 98], size: OO4_SIZE[t] })),
+    arrows: r.lay === 'then' ? r.things.slice(1).map((t, i) => [100 + i * (100 + gap) + 3, 54]) : [], token }; };
+// A thing's name as the lessons say it, with the and with a.
+export const OO4_NAME = { kitten: 'kitten', cat: 'cat', puppy: 'puppy', dog: 'dog', duckling: 'duckling', duck: 'duck', calf: 'calf', cow: 'cow', chick: 'chick', hen: 'hen', baby: 'baby', grownup: 'grown-up', 'baby-b': 'baby', 'child-b': 'child', 'grownup-b': 'grown-up', 'elder-b': 'older grown-up',
+  seed: 'seed', sprout: 'sprout', sunflower: 'sunflower', egg: 'egg', leafegg: 'tiny egg', caterpillar: 'caterpillar', chrysalis: 'chrysalis', butterfly: 'butterfly', toycar: 'toy car', teddy: 'teddy bear', ball: 'ball' };
+const oo4The = (t) => `the ${OO4_NAME[t]}`;
+const oo4Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const oo4A = (t) => `${/^[aeiou]/.test(OO4_NAME[t]) ? 'an' : 'a'} ${OO4_NAME[t]}`;
+const oo4TheCap = (t) => oo4Cap(oo4The(t));
+// A tile or a picture said (describeChoice, and a screen reader).
+export const oo4Said = (c) => { const tok = oo4Of(c); if (!tok) return null; const r = oo4Read(tok); const one = (t) => (t === 'leafegg' ? 'the tiny egg on a leaf' : oo4The(t)); const all = r.things.map(one);
+  return r.lay === 'then' ? all.join(', then ') : all.length === 1 ? all[0] : `${all.slice(0, -1).join(', ')} and ${all[all.length - 1]}`; };
+// The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows).
+export const oo4Nouns = (v) => { const r = v && typeof v.show === 'string' ? oo4Read(v.show) : null; return r ? [...new Set(r.things.map((t) => OO4_NAME[t]))] : []; };
+export const oo4Heard = (w) => (Object.values(OO4_NAME).includes(w) ? (w === 'child' ? 'child|children' : w === 'calf' ? 'calf|calves' : w === 'chrysalis' ? 'chrysalis' : `${w.replace(/-/g, '[- ]')}s?`) : null);
+
+// The banks. Every reason after a wrong tap says why the tapped one does not fit, and never names the answer while two or more choices are
+// still open.
+// Babies grow up (pre-K 3): seven little ones, and what each grows into.
+export const OO4_GROWS = [['kitten', 'cat'], ['puppy', 'dog'], ['chick', 'hen'], ['duckling', 'duck'], ['calf', 'cow'], ['seed', 'sunflower'], ['baby', 'grownup']];
+const oo4Tile = (t) => `life:${t}`;
+const oo4GrowInto = (r) => `${oo4TheCap(r[0])} grows into ${oo4A(r[1])}.`;
+const oo4Two = (rng, rows, not) => shuffle(rng, rows.filter((x) => x !== not)).slice(0, 2);
+// What will the kitten grow into? The little one above, and three grown ones. Keyed by the life, a key the next
+// bank shares, so a round asks the two of two lives; the other banks keep keys of their own, since in a triple dose three banks would ask
+// nine times of seven lives, and the turns would all be handed on to the who bank.
+function oo4Into(rng) { const r = pick(rng, OO4_GROWS); const others = oo4Two(rng, OO4_GROWS, r); const a = oo4Tile(r[1]);
+  return { type: 'choice', story: null, prompt: `What will ${oo4The(r[0])} grow into?`, choices: shuffle(rng, [a, ...others.map((x) => oo4Tile(x[1]))]), answer: a, aboutWords: [`oo4 life ${r[0]}`], ...acrossBanks('into', ['yesno'], [`life ${r[0]}`]),
+    explain: `${oo4TheCap(r[1])}. ${oo4GrowInto(r)}`, visual: { kind: 'life', show: r[0] }, explainVisual: null,
+    whyNot: Object.fromEntries(others.map((x) => [oo4Tile(x[1]), { name: oo4TheCap(x[1]), why: `was ${oo4A(x[0])} once, and this is ${oo4A(r[0])}.` }])), alsoRight: [] }; }
+// Which one was the cat when it was little? The grown one above, and three little ones.
+const oo4It = (t) => (t === 'grownup' ? 'she' : /-b$/.test(t) ? 'he' : 'it');
+function oo4From(rng) { const r = pick(rng, OO4_GROWS); const others = oo4Two(rng, OO4_GROWS, r); const a = oo4Tile(r[0]);
+  return { type: 'choice', story: null, prompt: `Which one was ${oo4The(r[1])} when ${oo4It(r[1])} was little?`, choices: shuffle(rng, [a, ...others.map((x) => oo4Tile(x[0]))]), answer: a, aboutWords: [`oo4 life ${r[0]}`], ...acrossBanks('from', ['yesno'], [`life ${r[0]}`]),
+    explain: `${oo4TheCap(r[0])}. ${oo4GrowInto(r)}`, visual: { kind: 'life', show: r[1] }, explainVisual: null,
+    whyNot: Object.fromEntries(others.map((x) => [oo4Tile(x[0]), { name: oo4TheCap(x[0]), why: `grows into ${oo4A(x[1])}, and this is ${oo4A(r[1])}.` }])), alsoRight: [] }; }
+// Which one is the baby? Which one is all grown up? A little one and a grown one, of one kind or of two, each asked half the time; the seed
+// is left out, since nobody calls a seed a baby. Keyed by the two and the way asked.
+const OO4_BABIES = OO4_GROWS.filter((r) => r[0] !== 'seed');
+function oo4Who(rng) { const l = pick(rng, OO4_BABIES)[0]; const g = pick(rng, OO4_BABIES)[1]; const baby = rng() < 0.5; const a = oo4Tile(baby ? l : g); const b = oo4Tile(baby ? g : l);
+  return { type: 'choice', story: null, prompt: baby ? 'Which one is the baby?' : 'Which one is all grown up?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`oo4 who ${baby ? l : g}`],
+    explain: baby ? (l === 'baby' ? 'The baby. The baby is little, and it will grow.' : `${oo4TheCap(l)}. ${oo4TheCap(l)} is still a baby, and it will grow.`) : `${oo4TheCap(g)}. ${oo4TheCap(g)} is all grown up. ${oo4Cap(oo4It(g))} was a baby once.`, visual: null, explainVisual: null,
+    whyNot: { [b]: baby ? { name: oo4TheCap(g), why: 'is all grown up.' } : { name: oo4TheCap(l), why: l === 'baby' ? 'is little, and it will grow.' : 'is still a baby, and it will grow.' } }, alsoRight: [] }; }
+// Listen. The kitten ate, and it slept, and it grew and grew. Which picture shows it now? (or before it grew) The little one, the grown one,
+// and one from another life, the stage asked for two times in three: then the tiles alone tell nothing (the two of one stage hold the
+// answer two times in three, two to pick from, and the odd one out once in three), and now or before alone, with no story heard, is not enough.
+export const OO4_TOLD = { ...Object.fromEntries(['kitten', 'puppy', 'chick', 'duckling', 'calf'].map((t) => [t, `The ${t} ate, and it slept, and it grew and grew.`])),
+  seed: 'The seed was in the soil. Rain fell, the sun shone, and it grew and grew.', baby: 'Long ago, Camila\'s aunt was a baby. She grew and grew.' };
+function oo4Told(rng) { const r = pick(rng, OO4_GROWS); const now = rng() < 0.5; const x = pick(rng, OO4_GROWS.filter((y) => y !== r)); const like = rng() < 2 / 3; const third = x[like === now ? 1 : 0]; const a = oo4Tile(now ? r[1] : r[0]); const b = oo4Tile(now ? r[0] : r[1]); const c = oo4Tile(third);
+  const it = r[0] === 'baby' ? 'her' : 'it'; const he = r[0] === 'baby' ? 'she' : 'it';
+  return { type: 'choice', story: `Listen. ${OO4_TOLD[r[0]]}`, prompt: now ? `Which picture shows ${it} now?` : `Which picture shows ${it} before ${he} grew?`, choices: shuffle(rng, [a, b, c]), answer: a, aboutWords: [`oo4 told ${r[0]}`], ...acrossBanks('told', ['yesno'], [`life ${r[0]}`]),
+    explain: `${oo4TheCap(now ? r[1] : r[0])}. ${oo4GrowInto(r)}`, visual: null, explainVisual: null,
+    whyNot: { [b]: { name: oo4TheCap(now ? r[0] : r[1]), why: now ? `shows ${it} before ${he} grew.` : `shows ${it} now, after ${he} grew.` }, [c]: { name: oo4TheCap(third), why: third === x[0] ? `grows into ${oo4A(x[1])}, and this one is not ${oo4A(x[0])}.` : `was ${oo4A(x[0])} once, and this one is not ${oo4A(x[0])}.` } }, alsoRight: [] }; }
+// Yes or no (pre-K 3), two kinds half the time each. Does the chick grow? Does the chick stay the same size? under a little living thing or
+// a toy, half the time each and each asked both ways, so each question and each picture is Yes half the time; a little one another bank
+// has told of steps aside. Will the kitten grow into a
+// dog? two lives drawn at random, one's little one shown and either's grown one asked, so each is Yes half the time; the two lives are one
+// set for acrossBanks (above), which steps aside whole when another bank has told of either.
+function oo4YesNo3(rng) { const yn = yesNo(rng);
+  if (rng() < 0.5) { const alive = rng() < 0.5; const t = alive ? pick(rng, OO4_GROWS)[0] : pick(rng, OO4_TOYS); const grow = rng() < 0.5; const answer = alive === grow ? 'Yes' : 'No'; const wrong = answer === 'Yes' ? 'No' : 'Yes';
+    const fact = alive ? 'is a living thing, and it grows bigger' : 'is not a living thing, and it stays the same size';
+    const would = grow ? (wrong === 'Yes' ? 'grows' : 'does not grow') : (wrong === 'Yes' ? 'stays the same size' : 'does not stay the same size');
+    return { type: 'choice', story: null, prompt: grow ? `Does ${oo4The(t)} grow?` : `Does ${oo4The(t)} stay the same size?`, choices: yn, answer, aboutWords: [`oo4 yesno grows ${t}`], ...(alive ? acrossBanks('yesno', ['into', 'from', 'told'], [`life ${t}`]) : {}),
+      explain: `${answer}. ${oo4TheCap(t)} ${fact}.`, visual: { kind: 'life', show: t }, explainVisual: null, whyNot: { [wrong]: { name: wrong, why: `would mean ${oo4The(t)} ${would}, but it ${grow ? (alive ? 'is a living thing, and it grows' : 'is not a living thing') : alive ? 'grows bigger' : 'does not grow'}.` } }, alsoRight: [] }; }
+  const two = shuffle(rng, OO4_GROWS).slice(0, 2); const r = two[0]; const ask = rng() < 0.5 ? two[0] : two[1]; const yes = ask === r; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+  return { type: 'choice', story: null, prompt: `Will ${oo4The(r[0])} grow into ${oo4A(ask[1])}?`, choices: yn, answer, aboutWords: [`oo4 yesno into ${r[0]}`], ...acrossBanks('yesno', ['into', 'from', 'told'], [`life ${r[0]}`], two.map((x) => `life ${x[0]}`)),
+    explain: `${answer}. ${oo4GrowInto(r)}`, visual: { kind: 'life', show: r[0] }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${oo4The(r[0])} does not grow into ${oo4A(ask[1])}, but it does.` : `would mean ${oo4The(r[0])} grows into ${oo4A(ask[1])}, but it grows into ${oo4A(r[1])}.` } }, alsoRight: [] }; }
+
+// How living things change (pre-K 4): four lives in order, and the cat and the dog, which look like their grown-ups from the start.
+export const OO4_STEP_SAY = { 'egg.chick': 'A chick hatches from the egg.', 'chick.hen': 'The chick grows, and it becomes a hen.', 'leafegg.caterpillar': 'A caterpillar hatches from the tiny egg.', 'caterpillar.chrysalis': 'The caterpillar becomes a chrysalis.',
+  'chrysalis.butterfly': 'A butterfly comes out of the chrysalis.', 'seed.sprout': 'A sprout comes up from the seed.', 'sprout.sunflower': 'The sprout grows into a sunflower.', 'baby-b.child-b': 'The baby grows into a child.', 'child-b.grownup-b': 'The child grows into a grown-up.',
+  'grownup-b.elder-b': 'The grown-up gets older, year after year.' };
+const OO4_STEPS = Object.keys(OO4_STEP_SAY).map((k) => k.split('.'));
+const OO4_WHOSE = { hen: 'a hen\'s', sunflower: 'a sunflower\'s', person: 'a person\'s' };
+// What comes right after the egg? What comes right before the hen? The step asked about above, and three tiles: the answer, the other steps
+// of that life, and in a life of three steps one from another life. That one comes from the lives these banks ask, so no drawing is only
+// ever a wrong one, and a hen's life and a butterfly's, which both start with an egg, never share a screen. A step with one on
+// each side is asked twice as often as the first or the last, since a child who knows two steps stand side by side, and not which way before
+// and after go, is right every time about an end. Keyed by the two steps, and by the one shown, so no two banks show one picture in a round.
+function oo4Beside(rng, before) { const pool = OO4_STEPS.flatMap((st) => { const L = OO4_LIVES[oo4LifeOf(st[0])]; const both = before ? st[1] !== L[L.length - 1] : st[0] !== L[0]; return both ? [st, st] : [st]; }); const st = pick(rng, pool); const [x, ans] = before ? [st[1], st[0]] : st; const life = oo4LifeOf(x); const L = OO4_LIVES[life]; const at = (t) => L.indexOf(t);
+  const own = L.filter((t) => t !== x && t !== ans); const far = Object.keys(OO4_WHOSE).filter((k) => k !== life); const alien = own.length < 2 ? pick(rng, OO4_LIVES[pick(rng, far)]) : null; const others = alien ? [...own, alien] : own;
+  const why = (t) => (t === alien ? `is in ${OO4_WHOSE[oo4LifeOf(t)]} life, not in this one.` : before ? (at(t) > at(x) ? `comes after ${oo4The(x)}.` : `comes before ${oo4The(x)}, but not right before it.`) : at(t) < at(x) ? `comes before ${oo4The(x)}.` : `comes later, not right after ${oo4The(x)}.`);
+  return { type: 'choice', story: null, prompt: `What comes right ${before ? 'before' : 'after'} ${oo4The(x)}?`, choices: shuffle(rng, [ans, ...others].map(oo4Tile)), answer: oo4Tile(ans), aboutWords: [`oo4 step ${st.join('.')}`], ...acrossBanks(before ? 'before' : 'next', ['yesno', before ? 'next' : 'before', 'young'], [`step ${st.join('.')}`, `at ${x}`]),
+    explain: `${oo4TheCap(ans)}. ${OO4_STEP_SAY[st.join('.')]}`, visual: { kind: 'life', show: x }, explainVisual: null,
+    whyNot: Object.fromEntries(others.map((t) => [oo4Tile(t), { name: oo4TheCap(t), why: why(t) }])), alsoRight: [] }; }
+// Two steps of one life that come one before the other, for which one comes first and does the chick come before the hen. An egg and its hen,
+// a seed and its sunflower, and a tiny egg and its butterfly are left out, since a hen lays eggs, a sunflower makes seeds and a butterfly
+// lays eggs, so either could be said to come first.
+export const OO4_PAIRS = [...OO4_STEPS, ['leafegg', 'chrysalis'], ['caterpillar', 'butterfly'], ['baby-b', 'grownup-b'], ['kitten', 'cat'], ['puppy', 'dog']];
+// Which one comes first? Which one comes later? Two steps of one life, each asked half the time. Keyed by the two.
+function oo4First(rng) { const [x, y] = pick(rng, OO4_PAIRS); const first = rng() < 0.5; const a = oo4Tile(first ? x : y); const b = oo4Tile(first ? y : x);
+  return { type: 'choice', story: 'These two are from one life.', prompt: first ? 'Which one comes first?' : 'Which one comes later?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`oo4 step ${x}.${y}`], ...acrossBanks('first', ['yesno'], [`step ${x}.${y}`]),
+    explain: first ? `${oo4TheCap(x)}. ${oo4TheCap(x)} comes first, and ${oo4The(y)} comes later.` : `${oo4TheCap(y)}. ${oo4TheCap(y)} comes later, after ${oo4The(x)}.`, visual: null, explainVisual: null,
+    whyNot: { [b]: first ? { name: oo4TheCap(y), why: `comes later, after ${oo4The(x)}.` } : { name: oo4TheCap(x), why: `comes first, before ${oo4The(y)}.` } }, alsoRight: [] }; }
+// Which picture shows the butterfly when it was young? Which picture shows the caterpillar when it is all grown up? Six lives, each asked
+// both ways, among the young (or the grown) of two others. Keyed by the life.
+export const OO4_YOUNG = [['chick', 'hen'], ['caterpillar', 'butterfly'], ['sprout', 'sunflower'], ['baby-b', 'grownup-b'], ['kitten', 'cat'], ['puppy', 'dog']];
+function oo4Young(rng) { const r = pick(rng, OO4_YOUNG); const others = oo4Two(rng, OO4_YOUNG, r); const young = rng() < 0.5; const [i, j] = young ? [0, 1] : [1, 0]; const a = oo4Tile(r[i]);
+  return { type: 'choice', story: null, prompt: young ? `Which picture shows ${oo4The(r[1])} when ${oo4It(r[1])} was young?` : `Which picture shows ${oo4The(r[0])} when ${oo4It(r[0])} is all grown up?`, choices: shuffle(rng, [a, ...others.map((x) => oo4Tile(x[i]))]), answer: a, aboutWords: [`oo4 young ${r[0]}`], ...acrossBanks('young', ['next', 'before'], [`at ${r[j]}`]),
+    explain: r[0] === 'caterpillar' ? `${oo4TheCap(r[i])}. The caterpillar becomes a chrysalis, and then a butterfly.` : `${oo4TheCap(r[i])}. ${oo4GrowInto(r)}`, visual: { kind: 'life', show: r[j] }, explainVisual: null,
+    whyNot: Object.fromEntries(others.map((x) => [oo4Tile(x[i]), { name: oo4TheCap(x[i]), why: young ? `${x[0] === 'caterpillar' ? 'becomes' : 'grows into'} ${oo4A(x[1])}, and this is ${oo4A(r[1])}.` : `was ${oo4A(x[0])} when ${oo4It(x[1])} was young, and this is ${oo4A(r[0])}.` }])), alsoRight: [] }; }
+// Yes or no (pre-K 4), two kinds half the time each. Does the chick come before the hen? the two steps drawn side by side, either one on the
+// left, and asked either way round, so each pair is Yes half the time. Does the kitten look a lot like a cat? Does the caterpillar look very
+// different from a butterfly? two that look like their grown-ups and two that do not, each asked both ways.
+const OO4_LOOKS = [['kitten', 'cat', true], ['puppy', 'dog', true], ['caterpillar', 'butterfly', false], ['seed', 'sunflower', false]];
+function oo4YesNo4(rng) { const yn = yesNo(rng);
+  if (rng() < 0.5) { const p = pick(rng, OO4_PAIRS); const yes = rng() < 0.5; const [x, y] = yes ? p : [p[1], p[0]]; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+    return { type: 'choice', story: null, prompt: `Does ${oo4The(x)} come before ${oo4The(y)}?`, choices: yn, answer, aboutWords: [`oo4 yesno before ${p.join('.')}`], ...acrossBanks('yesno', ['next', 'before', 'first'], [`step ${p.join('.')}`]),
+      explain: `${answer}. ${oo4TheCap(p[0])} comes first, and ${oo4The(p[1])} comes later.`, visual: { kind: 'life', show: `row.${shuffle(rng, p).join('.')}` }, explainVisual: null,
+      whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${oo4The(x)} does not come before ${oo4The(y)}, but it does.` : `would mean ${oo4The(x)} comes before ${oo4The(y)}, but it comes later.` } }, alsoRight: [] }; }
+  const [x, y, alike] = pick(rng, OO4_LOOKS); const like = rng() < 0.5; const yes = like === alike; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+  const fact = alike ? `${oo4The(x)} looks a lot like ${oo4A(y)}, only smaller` : `${oo4The(x)} looks very different from ${oo4A(y)}`;
+  const would = `${oo4The(x)} ${yes ? 'does not look' : 'looks'} ${like ? 'a lot like' : 'very different from'} ${oo4A(y)}`;
+  return { type: 'choice', story: null, prompt: `Does ${oo4The(x)} look ${like ? 'a lot like' : 'very different from'} ${oo4A(y)}?`, choices: yn, answer, aboutWords: [`oo4 yesno looks ${x}`],
+    explain: `${answer}. ${oo4Cap(fact)}.`, visual: { kind: 'life', show: `row.${x}.${y}` }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why: `would mean ${would}, but ${yes ? 'it does' : alike ? 'it looks like one, only smaller' : 'it looks very different'}.` } }, alsoRight: [] }; }
+Object.assign(GENERATORS, {
+  'p3-grow-into': (rng) => oo4Into(rng), 'p3-grow-from': (rng) => oo4From(rng), 'p3-grow-who': (rng) => oo4Who(rng), 'p3-grow-told': (rng) => oo4Told(rng), 'p3-grow-yesno': (rng) => oo4YesNo3(rng),
+  'p4-life-next': (rng) => oo4Beside(rng, false), 'p4-life-before': (rng) => oo4Beside(rng, true), 'p4-life-first': (rng) => oo4First(rng), 'p4-life-young': (rng) => oo4Young(rng), 'p4-life-yesno': (rng) => oo4YesNo4(rng),
+});
 // ---- Grade 6 world cultures, grade 7 Texas history and grade 9 world geography generators.
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
 const CONTINENTS7 = ['Africa', 'Antarctica', 'Asia', 'Australia', 'Europe', 'North America', 'South America'];
@@ -52184,6 +52436,8 @@ export function describeChoice(choice, q = null) {
   // A try or a thing for the tub (pass OO, engineer EA3: Try it and see and Guess, then try), said as its lines say it (oo3Said): the ball at
   // the bottom of the ramp, the ice in the freezer, the apple on top of the water.
   const trySaid = oo3Said(raw); if (trySaid) return trySaid;
+  // A living thing at a step of its life, or a toy beside it (pass OO, engineer EA4): the kitten; the egg, then the chick, then the hen.
+  const lifeSaid = oo4Said(raw); if (lifeSaid) return lifeSaid;
   const m = /^dots:(\d+)$/.exec(raw);
   if (m) return `the group with ${m[1]}`;
   // A group of two parts (pass OE, engineer E4), named by both parts' counts and colors, as its picture draws them.

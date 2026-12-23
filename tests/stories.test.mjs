@@ -525,6 +525,10 @@ for (const [, cs, id] of LONG_ENTRIES) {
     'lesson:a-and-b acorn': 'a word that starts with A, said and shown as a word, never an acorn in a child\'s hand',
     'lesson:match-the-things balloon': 'a whole balloon on its string, drawn beside a ball to be told apart',
     'lesson:fix-our-writing seed': 'the class\'s steps to plant a seed with its teacher (lines 2, 3 and 5 and the paragraph, which say with our teacher), the seed put in a pot of soil and watered, never eaten or held alone, and the seed drawn alone only as the step\'s picture; seeds are on the choking list (pass OD, engineer E4)',
+    // Pass OO (engineer EA4): a seed as the first step of a plant's life, drawn by the app beside the plant it grows into; no line, picture
+    // row or coloring page puts one in a hand or a mouth, and neither turn asks for one.
+    'lesson:babies-grow-up seed': 'a seed said to be in the soil, where water makes it grow (lines 5 and 13 and the paragraph), and drawn alone by the app beside its sunflower; nobody holds one, no painting or coloring page shows one, and the turn with a grown-up asks for something that grows, a plant, a pet or you; seeds are on the choking list (pass OO, engineer EA4)',
+    'lesson:how-living-things-change seed': 'a seed as the first step of a sunflower\'s life, with a sprout coming up from it (line 6 and the paragraph), drawn alone by the app; nobody holds one, no painting or coloring page shows one, and the turn with a grown-up asks for a living thing, a plant, a pet or you; seeds are on the choking list (pass OO, engineer EA4)',
     'lesson:patterns bead': 'big beads on a string, said big since pass MM wherever the lesson shows beads or asks a child to string them (the paragraph, line 9 and its painting P117; line 7 names beads among the patterns around us and shows shapes), a pre-K classroom material',
     'lesson:draw-the-shapes button': 'a button named for its round shape, a thing to find and look at, never handled',
     // Pass OD (engineer C, EARMARKS A223): the AAP's foods, each scene read whole. No pre-K child eats one: an apple is held, counted,

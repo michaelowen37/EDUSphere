@@ -13723,6 +13723,10 @@ export const COLOR_PAGES = {
   // things that float in it. No people, nothing small, nothing sharp and no letter or numeral; the tub stands on a table.
   'try-it-and-see': ['D389', 'A toy ramp with a big ball at the top of it, a big toy block on the rug beside it, drawn as an outline to color'],
   'guess-then-try': ['D390', 'A big round tub of water on a table with a toy boat and a wooden spoon floating on the water, and an apple on the table beside it, drawn as an outline to color'],
+  // Pass OO (engineer EA4), Babies grow up and How living things change: pre-K 3's cat with her kitten, and pre-K 4's sunflower with a
+  // caterpillar on its leaf and a butterfly. No people, nothing small, and nothing carries a letter or a numeral.
+  'babies-grow-up': ['D391', 'A big cat sitting on a rug with her little kitten sitting beside her, a big ball on the rug near them, drawn as an outline to color'],
+  'how-living-things-change': ['D392', 'A tall sunflower with a big round middle and two big leaves, a smiling caterpillar resting on one of the leaves, and a butterfly with big wings flying beside it, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

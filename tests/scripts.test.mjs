@@ -145,6 +145,8 @@ const PICTURE_NAMES = {
   tool: { every: true, unnamed: (h, said) => L.oo1Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo1Heard(t)})\\b`, 'i').test(said)).map((t) => `the ${t}`) },
   // A thing seen closely (pass OO, engineer EA2): a line showing one names its subject (the puddle, the prints), by oo2SeenHeard.
   seen: { every: true, unnamed: (h, said) => (new RegExp(`\\b(?:${L.oo2SeenHeard(h.show)})\\b`, 'i').test(said) ? [] : [`the ${h.show}`]) },
+  // Living things as they grow (pass OO, engineer EA4): a line names every living thing and toy its picture shows, each by its own word.
+  life: { every: true, unnamed: (h, said) => L.oo4Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo4Heard(t)})\\b`, 'i').test(said)).map((t) => `the ${t}`) },
 };
 // Every other kind a lesson line shows, with its reason: none is a drawn thing a word names. A pair and a row are on neither list, since
 // they only hold other pictures, which the judge walks into.

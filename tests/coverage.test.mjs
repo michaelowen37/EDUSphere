@@ -697,10 +697,13 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   const parts = pairs.filter(([, r, id]) => L.citedAs(lineOf(id), r.code, r.text) === 'part').length;
   if (differ.length) console.log('  in part, read two ways:', differ.slice(0, 12).join(' | '));
   ok(`a row's lesson teaches it whole or in part as its own sources line says, two readings agreeing (pass ON; ${pairs.length} rows and lessons, ${parts} in part)`, differ.length === 0 && pairs.length > 1900 && parts > 500);
-  // The lines that speak of a part and never name the row's code, which count as whole until the line names it. The list may only shrink.
-  const unread = [...new Set(pairs.filter(([, r, id]) => L.citedAs(lineOf(id), r.code, r.text) === 'unread').map(([p, r, id]) => `${p.grade} ${r.code} ${id}`))];
-  console.log(`NOTE - rows counted as whole because the lesson's sources line speaks of a part and does not name the row's code: ${unread.length}, ${unread.filter((x) => !/ (?:CEE|NCSS|NHES|APA|NGSS|RF)[ .]/.test(x)).length} of them Texas's`);
-  ok('no Texas row is left unread, and the national ones only fall (33 when written)', unread.length <= 33 && pairs.every(([, r, id]) => r.framework !== 'TEKS' || L.citedAs(lineOf(id), r.code, r.text) !== 'unread'), unread.slice(0, 6).join(' | '));
+  // The lines that speak of a part and never name the row's code, which count as whole. No Texas row may be one. A national row may, where
+  // the lesson names its standard loosely or not at all, so long as every "in part" in the line stands right after another code and opens
+  // that code's own words, which shows it is not this row's; a loose "in part" beside an unnamed code fails.
+  const unread = pairs.filter(([, r, id]) => L.citedAs(lineOf(id), r.code, r.text) === 'unread'); const named = ([p, r, id]) => `${p.grade} ${r.code} ${id}`;
+  const loose = (line) => /\bin part\b/.test(line.replace(/[\w.()-]*\d[\w.()-]* in part \(/g, ''));
+  console.log(`NOTE - rows counted as whole because the lesson's sources line says in part of another code and does not name the row's own: ${unread.length} (${unread.slice(0, 4).map(named).join('; ')}${unread.length > 4 ? '; and so on' : ''})`);
+  ok('no Texas row is left unread, and a national one only where every "in part" in its lesson\'s line is another code\'s', unread.every(([, r, id]) => r.framework !== 'TEKS' && !loose(lineOf(id))) && loose('Aligned with 5.9G (a) and economics, in part.') && !loose('Aligned with 115.26(b)(2)(F) in part (a) and 5.9G in part (b).'), unread.filter(([, r, id]) => r.framework === 'TEKS' || loose(lineOf(id))).map(named).slice(0, 6).join(' | '));
   const one = pairs.find(([p, r, id]) => p.grade === '5' && L.citedAs(lineOf(id), r.code, r.text) === 'part' && lineOf(id).includes(`${r.code} in part (`));
   const taken = lineOf(one[2]).replace(`${one[1].code} in part (`, `${one[1].code} (`).replace(/; this lesson[^)]*/g, ''); const count = lineOf('one-and-two');
   const math = 'Aligned with 1.9A in part (describe and measure the flag; this lesson teaches the flag, and leaves out measuring), with grade 1 math 1.9A (define money earned as income).';

@@ -4675,7 +4675,7 @@ export function dotsTooClose(points, gap = DOT_GAP) {
 }
 // A pre-K screen is grouped by the skill being practised rather than by subject: a three-year-old
 // knows what colors are, not what mathematics is. Every other grade groups by subject as before.
-export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Finding out', 'Living things', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Finding out: pass OO (engineer EA1, VI.A.1's simple science tools, after Moving)   // Finding out: pass OO (VI.A's scientific inquiry, after Moving)   // Finding out: pass OO (engineer EA3, VI.A.3's simple investigations, after Moving)   // Living things: pass OO (engineer EA4, VI.C.2's babies that grow up and lives in order, after Moving)   // Living things: pass OO (engineer EA5, VI.C.3's care and needs of plants and animals, after Moving)   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
+export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Finding out', 'Living things', 'Our Earth', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Our Earth: pass OO (engineer EB1, VI.D.1's rocks, soil, sand and water, after Living things)   // Finding out: pass OO (engineer EA1, VI.A.1's simple science tools, after Moving)   // Finding out: pass OO (VI.A's scientific inquiry, after Moving)   // Finding out: pass OO (engineer EA3, VI.A.3's simple investigations, after Moving)   // Living things: pass OO (engineer EA4, VI.C.2's babies that grow up and lives in order, after Moving)   // Living things: pass OO (engineer EA5, VI.C.3's care and needs of plants and animals, after Moving)   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
 // The experiments that belong under a lesson: those marked with its module id.
 export function experimentsForModule(moduleId) { return Object.values(EXPERIMENTS).flat().filter((e) => e.moduleId === moduleId); }
 // The play clock by age, the one place its numbers live: a coloring page or a game runs for playSecondsFor and then rests for
@@ -7593,6 +7593,63 @@ function PREK3_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.C.3 (explores caring for plants or animals with adult support.), in part, since the lesson teaches what a plant and a pet that live with people need from us, water for a plant whose soil is dry, food and clean water for a dog, a cat or a rabbit whose bowl is empty, a soft bed in a quiet place for a sleepy one, and a soft, gentle hand, with a grown-up each time, that we ask a grown-up first, never touch an animal we do not know, never pet one while it eats or sleeps, and wash our hands after, and that a toy needs no food and no water, and asks the child what a pet or a plant needs now, which pet we can pet and which we leave alone, which one needs food or water and which needs none, yes or no about a need, and which picture shows a bowl or a plant after a story heard, with a turn of the child\'s own to feel a plant\'s soil with a grown-up and water it when it is dry, while the child\'s own caring for a plant or an animal with a grown-up, which the app cannot see, waits (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes, by sight, a plant dry and wet and a pet beside a full or an empty bowl, while the other senses, the descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
     generators: ['p3-care-need', 'p3-care-gentle', 'p3-care-which', 'p3-care-yesno', 'p3-care-told'],
+  },
+  // Rocks, soil, sand and water (pass OO, engineer EB1; VI.D.1 of the 2027 recommendations, the lead's outline, engineer EB1's words). In plain
+  // terms: four things a child meets outside, and what looking and touching tell about each: a rock is hard and stays in one piece, soil is
+  // brown and crumbly, sand is made of tiny grains, and water is wet and pours. Dry sand pours too, a little like water; water and soil make
+  // mud, and the sun dries it again. It names each one and leaves what each one is good for to pre-K 4 (What the Earth gives us) and kinds
+  // of rocks to kindergarten (Looking at rocks). Soil is called brown and crumbly, never dark, since a dark, wet soil is what Care for a
+  // living thing shows for soil that has water. Safety, each on a line a child hears: a rock as big as your hand, never a tiny one; nothing
+  // is tasted; sand stays low and is never thrown; a grown-up beside us near water; hands washed after. Every answer is read from the OO6
+  // block (oo6Facts, OO6_FEEL, OO6_TOLD), never written per question, and the lesson models each way its banks ask with the answer next. The
+  // child's own exploring of the real ones, which the app cannot see, waits (EARMARKS E12), and the turn asks for it. Cyrus, a new name read
+  // against every early-years name by letters and sound, holds a rock beside his dad in the painting, P276, on the first line. The turn
+  // shows no picture; every other line shows what it names, drawn by OO6Earth (kind earth) in src/ui.jsx.
+  {
+    id: 'rocks-soil-sand-water',
+    skill: 'Our Earth',
+    order: 52,
+    requiresWhy: 'Rocks, soil, sand and water names each one and says how it feels in its own lines, so it needs no lesson first.',
+    title: 'Rocks, soil, sand and water',
+    tagline: 'Hard, crumbly, grainy and wet',
+    lesson: {
+      paragraphs: ['Rocks, soil, sand and water all come from our Earth. We look, touch, listen and smell to find out about them, and we never taste them.',
+        'A rock feels hard, and it stays in one piece. Soil is brown, and it breaks into crumbs. Sand is made of lots of tiny grains. Water is wet and clear.',
+        'Water pours from a pail, and it splashes all over when it lands. Dry sand pours too, a little like water. A rock does not pour.',
+        'Water and soil make mud. When the sun shines on something wet, it dries.',
+        'Pick a rock as big as your hand, never a tiny one. Keep sand down low, stay beside a grown-up near water, and wash your hands after.'],
+      keyIdea: 'A rock is hard, soil is crumbly, sand is made of tiny grains, and water is wet.',
+      example: { kind: 'earth', show: 'set.rock.soil.sand.water', caption: 'A rock, soil, sand and water all come from our Earth.' },
+      // P276 paints Cyrus holding a big rock at the edge of a pond with his dad, soil and sand in front of them, on the first line, which names all
+      // four (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the four tubs shows.
+      pictures: [{ serial: 'P276', alt: 'A small boy with feathery ginger hair to his eyebrows and fair skin with freckles in a lemon-yellow t-shirt, crouching at the sandy edge of a calm, shallow pond and holding a smooth gray rock bigger than his hand in both hands, his dad crouching right beside him with an arm around his back, a man with wispy ginger hair, a trimmed beard and fair skin in a forest-green shirt, a patch of bare brown soil and a patch of pale sand on the ground in front of them and the clear water behind, both smiling', step: 0 }],
+      script: [
+        { say: 'Cyrus and his dad find four things outside: a rock, soil, sand and water. They all come from our Earth! We look, touch, listen and smell to find out about them, and we never taste them.', show: { kind: 'earth', show: 'set.rock.soil.sand.water' } },
+        // The which kind, the dry ones and then the wet ones, each with its answer next.
+        { say: 'Which one is the soil? The brown one! Some people call it dirt, and this soil is dry. Which one is the sand? The pale one, and it is dry too!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'soil' }, b: { kind: 'earth', show: 'sand' } } },
+        // The touch kind, each way of asking.
+        { say: 'Which one feels hard? The rock! It stays the same when we squeeze it, and it is one gray piece. Pick a rock as big as your hand, never a tiny one.', show: { kind: 'earth', show: 'rock' } },
+        { say: 'Which one feels crumbly? The soil! It is soft, and it breaks into crumbs when we squeeze it. The rock is hard, so it does not break into crumbs.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'rock' }, b: { kind: 'earth', show: 'soil' } } },
+        { say: 'Which one feels like tiny grains? The sand! It is made of lots of tiny grains, so it is soft and loose. Which one feels wet? The water! It is clear, and it runs and drips from our fingers.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'sand' }, b: { kind: 'earth', show: 'water' } } },
+        // The pour kind, both ways.
+        { say: 'Which one pours from a pail? The water! It pours out, and it splashes when it lands. Dry sand pours too, a little like water. A grown-up stays right beside us near water.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'tip.water' }, b: { kind: 'earth', show: 'tip.sand' } } },
+        { say: 'Which one does not pour? The rock! It comes out of a pail in one piece. The sand pours out in a stream of tiny grains.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'tip.rock' }, b: { kind: 'earth', show: 'tip.sand' } } },
+        // The told kind: what water does, and what the sun does after it.
+        { say: 'Listen. Cyrus pours water on the soil. Which picture shows the soil now? The mud, dark brown and wet, because water and soil make mud!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'soil' }, b: { kind: 'earth', show: 'mud' } } },
+        { say: 'Listen. The sun shines on the wet sand all day. Which picture shows the sand now? The dry sand, because the warm sun dried it!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'wetsand' }, b: { kind: 'earth', show: 'sand' } } },
+        { say: 'Listen. Rain falls on the rock. Which picture shows the rock now? The wet rock, shiny now, and it is still hard! When no rain falls for many days, the rock is dry again.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'rock' }, b: { kind: 'earth', show: 'wetrock' } } },
+        { say: 'Which one is the wet sand? The tan one, and wet sand sticks together! Which one is the mud? The dark brown one, and mud is muddy soil!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'mud' }, b: { kind: 'earth', show: 'wetsand' } } },
+        { say: 'Listen. Cyrus closes his eyes and touches one. It is dry, and he feels lots of tiny grains. What is he touching? The sand, all dry and loose in his hand, not hard like a rock!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'sand' }, b: { kind: 'earth', show: 'rock' } } },
+        // The yes or no kind, its three ways.
+        { say: 'Is this a rock? Yes! It is gray, and it is all one piece. Does this feel hard? Yes! Does this pour? No, a rock stays in one piece, even when we tip the pail.', show: { kind: 'earth', show: 'rock' } },
+        { say: 'Is this sand? No! It is brown and dry, like the soil in a garden. Does this feel crumbly? Yes! Does this feel wet? No, this soil is dry, because no rain fell on it.', show: { kind: 'earth', show: 'soil' } },
+        { say: 'Is this water? Yes! It is clear, so we can see right through it. Does this pour? Yes! Does this stay in one piece? No, water pours, and it splashes all over.', show: { kind: 'earth', show: 'water' } },
+        { say: 'Now you try, with your grown-up. Find a rock bigger than your hand, some soil or some sand. How does it look, feel and smell? Then wash your hands!', show: null },
+        { say: 'Rocks are hard, soil is crumbly, sand is made of tiny grains, and water is wet. We keep sand down low and never throw it, so it stays out of our eyes.', show: { kind: 'earth', show: 'set.rock.soil.sand.water' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.1 (explores earth materials such as rocks, soil, sand, and water through their senses.), in part, since the lesson shows a rock, soil, sand and water and says how each one looks and feels, hard, crumbly, made of tiny grains or wet, which ones pour and which one stays in one piece, that water and soil make mud and that the sun dries what is wet, with its care, a rock as big as a hand and never a tiny one, nothing tasted, sand kept down low, a grown-up beside us near water and hands washed after, and asks the child which one is which, how one feels, which one pours, which picture shows one after the rain or the sun, and yes or no about each, with a turn of the child\'s own to look at, feel and smell one with a grown-up, while the child\'s own exploring of the real ones through the senses, which the app cannot see, waits (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes, by sight, four materials dry and wet and says what touch would tell, while the other senses, the descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
+    generators: ['p3-earth-which', 'p3-earth-touch', 'p3-earth-pour', 'p3-earth-wet', 'p3-earth-yesno'],
   },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
   // terms: counting by rote is saying the numbers in order from memory, starting with one, each number its own word (P-MATH 1's 36 to 48
@@ -12357,6 +12414,61 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.C.3 (recognizes how living organisms need water, food, air, and/or shelter to live and grow.), in part, since the lesson teaches what a need is, something a living thing must have to live and grow, that animals and people need water to drink, food to eat, air to breathe and shelter, a safe place to live, such as a nest, a den, a doghouse or a home, that a plant needs water, light and air and makes its own food with light, and that a rock, a ball and a toy car, which are not living, need none of them, and asks the child what one drinks, eats or breathes in, what keeps it safe and dry and what the sun gives a plant, which need is missing from a row, which one needs to eat food, which makes its own and which needs none, whose shelter one is, and yes or no about a need, a shelter and a full row, each recognized by a tap, with a turn of the child\'s own to look for a bird, a bug or a plant with a grown-up and tell what it needs, while the child\'s own recognizing of the needs of the real plants and animals around it, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes, by sight, animals, a child and a plant meeting their needs, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
     generators: ['p4-need-give', 'p4-need-missing', 'p4-need-three', 'p4-need-shelter', 'p4-need-yesno'],
+  },
+  // What the Earth gives us (pass OO, engineer EB1; VI.D.1 of the 2027 recommendations, the lead's outline, engineer EB1's words). In plain
+  // terms: what a material is like is what makes it good for something, so each property is taught with its use: rock is hard and strong, for a
+  // wall and a step; soil is crumbly and holds water for roots, for carrots and a flower; wet sand sticks together, for a castle, and deep, dry
+  // sand is soft, under a slide; water washes dirt away, and people and animals drink it, only when it is clean. It agrees with kindergarten's
+  // Using rocks, soil and water. True words only: some playgrounds have sand under the slide; water helps a carrot grow too, so growing never
+  // stands beside a use of water; and soil and sand never stand together where a question asks what one is like, since each has grains. Every
+  // answer is read from the OO6 block (OO6_USE, OO6_LIKE), never written per question, and the lesson models each way its banks ask with the
+  // answer next. The child's own recognizing of the real ones, which the app cannot see, waits (EARMARKS E13), and the turn asks for it.
+  // Adaeze, a new name read against every early-years name by letters and sound, builds a sandcastle with her class in the painting, P277, on
+  // the first line. The turn shows no picture; every other line shows what it names, drawn by OO6Earth (kind earth) in src/ui.jsx.
+  {
+    id: 'what-the-earth-gives-us',
+    skill: 'Our Earth',
+    order: 57,
+    requiresWhy: 'What the Earth gives us says what each one is like and what it is good for in its own lines, so it needs no lesson first.',
+    title: 'What the Earth gives us',
+    tagline: 'Rocks, soil, sand and water at work',
+    lesson: {
+      paragraphs: ['Rocks, soil, sand and water all come from our Earth, and each one is good for something because of what it is like.',
+        'Rock is hard and strong, so we build walls and steps with it. It stays hard, even in the rain.',
+        'Soil is crumbly, so roots can push through it, and it holds water for them. Carrots and flowers grow in soil.',
+        'Wet sand sticks together, so we can build a castle. Deep, dry sand is soft, so some playgrounds have it under the slide.',
+        'Water washes dirt away. People and animals drink water, and only clean water is for drinking.'],
+      keyIdea: 'What something is like tells us what it is good for. Hard rock makes a strong wall, and crumbly soil grows a garden.',
+      example: { kind: 'earth', show: 'wall', caption: 'Rock is hard and strong, so we build walls with it.' },
+      // P277 paints Adaeze and her class building a castle of damp sand at school, a wall of rocks and a garden bed behind them, on the first
+      // line, which names the castle and the sand (docs/ART-REQUESTS.md). Until it is painted, the line's drawing shows.
+      pictures: [{ serial: 'P277', alt: 'A small girl with her black hair in tall threaded loops with a yellow band and deep brown skin in a coral-pink t-shirt, kneeling in a low school sandbox and patting a castle of damp sand with both hands, a boy with floppy dark brown hair and light tan skin in an olive-green t-shirt holding a green pail on its other side, their teacher kneeling right beside the girl, a woman with a gray bob, glasses and light skin in a purple cardigan, a low wall of gray rocks and a garden bed of brown soil with leafy carrot tops behind them, all three smiling', step: 0 }],
+      script: [
+        { say: 'Adaeze and her class build a castle at school. Which one would we build a castle with? The wet sand! Wet sand sticks together, so the castle stands up.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'wetsand' }, b: { kind: 'earth', show: 'castle' } } },
+        { say: 'Rocks, soil, sand and water all come from our Earth. Each one is good for something, because of what it is like. Let\'s find out what each one gives us!', show: { kind: 'earth', show: 'set.rock.soil.sand.water' } },
+        // The use kind and the for kind, each material and both its uses.
+        { say: 'Rock is hard and strong. Which one would we build a strong wall with? The rock! A wall of rock stands up for years.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'rock' }, b: { kind: 'earth', show: 'wall' } } },
+        { say: 'What do we use this for? Making a step! Rock stays hard, even in the rain, so we can stand on it. Rock is one hard piece, wet or dry, and when it rains, the water runs off it.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'rock' }, b: { kind: 'earth', show: 'step' } } },
+        { say: 'Soil is soft and crumbly, so roots can push through it. Which one would we grow carrots in? The soil, all brown and soft for the roots! What do we use this for? Growing carrots!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'soil' }, b: { kind: 'earth', show: 'garden' } } },
+        { say: 'Soil holds water for the roots, like a sponge. Which one would we grow a flower in? The soil, because the roots drink the water it holds! What do we use this for? Growing a flower! Water alone would run right out of the pot.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'soil' }, b: { kind: 'earth', show: 'pot' } } },
+        { say: 'Dry sand is loose, and it is made of tiny grains. Which one would we put under a slide, for a soft landing? The sand! Some playgrounds have deep, dry sand, and our feet sink into it.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'sand' }, b: { kind: 'earth', show: 'landing' } } },
+        { say: 'Water runs, drips and splashes, and it washes dirt away. Which one would we wash our hands with? The water! It takes the dirt off dirty hands, and sand is full of grains.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'water' }, b: { kind: 'earth', show: 'wash' } } },
+        { say: 'People and animals drink clean water, because our bodies need it. What is clean water good for? Having a drink! A muddy puddle has dirt in it, so we never drink from it.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'drink' }, b: { kind: 'earth', show: 'puddle' } } },
+        // The why kind: what one is like, heard, and what it is good for.
+        { say: 'Listen. It is hard and strong. What is it good for? Building a wall that will stand up for years! Washing our hands needs something wet.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'wall' }, b: { kind: 'earth', show: 'wash' } } },
+        { say: 'Listen. It is wet, and it sticks together. What is it good for? Building a castle! Growing carrots needs something crumbly, where roots can push through.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'castle' }, b: { kind: 'earth', show: 'garden' } } },
+        // The like kind, what one is like, with its answer next.
+        { say: 'Which one holds water for roots? The soil! It turns to mud in the rain. Which one stays hard in the rain? The rock!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'soil' }, b: { kind: 'earth', show: 'rock' } } },
+        { say: 'Which one sticks together when it is wet? The sand, but rain can wash it away when it stands outside! Which one washes dirt away? The water!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'sand' }, b: { kind: 'earth', show: 'water' } } },
+        // The yes or no kind, its three ways.
+        { say: 'Would we make a step with this? Yes! Rock stays hard in the rain and in the sun, so nobody sinks into it. Does this wash dirt away? No, this rock is hard and dry, and water is what takes the dirt off. Would we drink this when we are thirsty? No, nobody can drink a rock!', show: { kind: 'earth', show: 'rock' } },
+        { say: 'Is this clean water to drink? No, it has dirt in it, so we never drink from it! Is this a muddy puddle? Yes! Clean water in a glass is for drinking.', show: { kind: 'earth', show: 'puddle' } },
+        { say: 'Now you try, with your grown-up. Find a rock, some soil, some sand or some water. What is it like, and what is it good for? Then wash your hands!', show: null },
+        { say: 'Rock for a strong wall, soil for a garden, wet sand for a castle and clean water to drink. Thank you, Earth!', show: { kind: 'earth', show: 'set.rock.soil.sand.water' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.1 (recognizes properties of earth materials such as rocks, soil, sand, and water and their uses.), in part, since the lesson teaches what each one is like and what that makes it good for, rock, hard and strong, for a wall and a step, soil, crumbly and holding water for roots, for carrots and a flower, sand, which sticks together when it is wet and is soft when it is deep and dry, for a castle and a landing under a slide, and water, which washes dirt away and which people and animals drink when it is clean, for washing and drinking, and asks the child which one we would use, what one is good for by what it is like, which one is like the words, what we use one for, and yes or no about a use, a property and clean water, each recognized by a tap, with a turn of the child\'s own to find one with a grown-up and tell what it is good for, while the child\'s own recognizing of the properties of the real ones in its hands, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes, by sight, four materials and what each one does, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
+    generators: ['p4-earth-use', 'p4-earth-why', 'p4-earth-like', 'p4-earth-for', 'p4-earth-yesno'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -46941,6 +47053,188 @@ Object.assign(GENERATORS, {
   'p3-care-need': (rng) => oo5Need(rng), 'p3-care-gentle': (rng) => oo5Gentle(rng), 'p3-care-which': (rng) => oo5Which(rng), 'p3-care-yesno': (rng) => oo5YesNo3(rng), 'p3-care-told': (rng) => oo5Told(rng),
   'p4-need-give': (rng) => oo5Give(rng), 'p4-need-missing': (rng) => oo5Missing(rng), 'p4-need-three': (rng) => oo5Three(rng), 'p4-need-shelter': (rng) => oo5Shelter(rng), 'p4-need-yesno': (rng) => oo5YesNo4(rng),
 });
+// ---------------------------------------------------------------------------------------------------------------------------------------
+// Rocks, soil, sand and water (pre-K 3), and What the Earth gives us (pre-K 4): pass OO, engineer EB1. The two lessons of the 2027
+// recommendations' VI.D.1 share this block. In plain terms: the picture names what it shows (earth:soil is dry soil in a clear tub,
+// earth:tip.sand is sand pouring from a tipped pail, earth:wall is a wall of rocks), oo6Facts reads what is true of it, and every question
+// is made from those facts, so the picture, the answer and the words can never disagree. All the tubs are one tub, so only what is inside
+// tells them apart.
+export const OO6_DRY = ['rock', 'soil', 'sand', 'water'];
+const OO6_WET = { soil: 'mud', sand: 'wetsand', rock: 'wetrock' };
+const OO6_TUBS = [...OO6_DRY, ...Object.values(OO6_WET)];
+const OO6_TIPS = ['water', 'sand', 'rock'];
+// The uses of pre-K 4, two a material: what it is for, by the tub it is made from (a castle needs wet sand, a soft landing dry sand).
+export const OO6_USE = { wall: 'rock', step: 'rock', garden: 'soil', pot: 'soil', castle: 'wetsand', landing: 'sand', wash: 'water', drink: 'water' };
+const OO6_USES = Object.keys(OO6_USE);
+const oo6Base = (t) => (t === 'mud' ? 'soil' : t === 'wetsand' ? 'sand' : t === 'wetrock' ? 'rock' : t);
+// A token read, or null for one the screen does not draw.
+export const oo6Read = (token) => { const s = String(token); const p = s.split('.');
+  if (OO6_TUBS.includes(s)) return { kind: 'tub', t: s };
+  if (p[0] === 'tip' && p.length === 2 && OO6_TIPS.includes(p[1])) return { kind: 'tip', t: p[1] };
+  if (OO6_USES.includes(s)) return { kind: 'use', t: s }; if (s === 'puddle') return { kind: 'puddle', t: s };
+  if (s === 'set.rock.soil.sand.water') return { kind: 'set', things: [...OO6_DRY] };
+  return null; };
+export const oo6Of = (c) => { const m = /^earth:([a-z.]+)$/.exec(String(c)); return m && oo6Read(m[1]) ? m[1] : null; };
+// What a picture shows, in the lessons' words, which every bank and the rules test read.
+export const oo6Facts = (token) => { const s = oo6Read(token); if (!s) return null;
+  if (s.kind === 'use') return { ...s, from: OO6_USE[s.t], of: oo6Base(OO6_USE[s.t]) };
+  if (s.kind === 'tub' || s.kind === 'tip') { const of = oo6Base(s.t); return { ...s, of, wet: s.t !== of || of === 'water', hard: of === 'rock', crumbly: s.t === 'soil', grains: of === 'sand', pours: s.t === 'water' || s.t === 'sand', onePiece: of === 'rock' }; }
+  return s; };
+// The pieces of a picture, each with its place: a tub or a use 100 by 100, a tipped pail 140 wide, the four tubs in a row 400.
+export const oo6Scene = (token) => { const s = oo6Read(token); if (!s) return null; const out = (w, back, pieces) => ({ w, h: 100, back, pieces, token });
+  if (s.kind === 'set') return { ...out(400, 'plain', s.things.map((t, i) => ({ what: 'tub', of: t, at: [i * 100 + 50, 88] }))), cells: 4 };
+  if (s.kind === 'tub') return out(100, 'plain', [{ what: 'tub', of: s.t, at: [50, 88] }]);
+  if (s.kind === 'tip') return out(140, 'plain', [{ what: 'tip', of: s.t, at: [44, 34] }]);
+  return out(100, ['wall', 'step', 'garden', 'landing', 'castle', 'puddle'].includes(s.t) ? 'grass' : 'plain', [{ what: s.t, at: [50, 50] }]); };
+// A tile or a picture said as its lines say it (describeChoice, and a screen reader). A use is said as what we do, so it answers "What do
+// we use this for?" and never names what it is made from.
+const OO6_NAMED = { rock: 'the rock', soil: 'the soil', sand: 'the sand', water: 'the water', mud: 'the mud', wetsand: 'the wet sand', wetrock: 'the wet rock',
+  wall: 'building a wall', step: 'making a step', garden: 'growing carrots', pot: 'growing a flower', castle: 'building a castle', landing: 'a soft landing', wash: 'washing our hands', drink: 'having a drink', puddle: 'a muddy puddle' };
+export const oo6Name = (t) => OO6_NAMED[t] || String(t);
+export const oo6Said = (c) => { const tok = oo6Of(c); if (!tok) return null; const s = oo6Read(tok);
+  if (s.kind === 'set') return 'the rock, the soil, the sand and the water'; if (s.kind === 'tip') return s.t === 'rock' ? 'the rock, coming out of a pail in one piece' : `the ${s.t}, pouring from a pail`;
+  return oo6Name(s.t); };
+// The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows).
+const OO6_HEARD = { rock: 'rocks?', soil: 'soil', sand: 'sand', water: 'water', mud: 'mud', wetsand: 'wet sand', wetrock: 'wet rock', wall: 'walls?', step: 'steps?', garden: 'carrots?', pot: 'flowers?', castle: 'castles?', landing: 'slide', wash: 'wash|washes|washing', drink: 'drink', puddle: 'puddle' };
+export const oo6Heard = (w) => OO6_HEARD[w] || null;
+export const oo6Nouns = (v) => { const s = v && typeof v.show === 'string' ? oo6Read(v.show) : null; return !s ? [] : s.kind === 'set' ? s.things : [s.t]; };
+
+// The question maker of both lessons. Every reason after a wrong tap says what is true of the tapped one, in the lesson's own words, and
+// never names the answer while two choices are still open. The banks hold each other's facts back in a round (acrossBanks, above), the
+// yes or no a whole balanced set at a time.
+const oo6Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const oo6T = (t) => `earth:${t}`;
+const oo6Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key], ...o.across,
+  explain: o.explain, visual: o.show ? { kind: 'earth', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+const oo6Weighed = (rng, rows) => { const tot = rows.reduce((s, r) => s + (r.w || 1), 0); let x = rng() * tot; for (const r of rows) { x -= r.w || 1; if (x < 0) return r; } return rows[rows.length - 1]; };
+// Soil and sand never stand together where a question asks how one feels, since dry sand crumbles and soil has grains too.
+export const OO6_SETS = [['soil', 'rock', 'water'], ['sand', 'rock', 'water']];
+const OO6_APART = [['rock', 'soil'], ['rock', 'sand'], ['rock', 'water'], ['soil', 'water'], ['sand', 'water']];
+
+// Which one is the soil? (pre-K 3) Three tubs, any of the three asked, so each is right a third of the times it is shown: three of the four
+// dry ones, or a wet one beside the dry ones. Keyed by the name asked.
+export const OO6_WHICH_SETS = [...OO6_DRY.map((out) => OO6_DRY.filter((t) => t !== out).map((t) => [t, t])), [['soil', 'dry soil'], ['mud', 'mud'], ['sand', 'dry sand']], [['sand', 'dry sand'], ['wetsand', 'wet sand'], ['soil', 'dry soil']], [['mud', 'mud'], ['wetsand', 'wet sand'], ['water', 'water']]];
+const OO6_LOOK = { rock: 'one gray piece', soil: 'brown and dry', sand: 'pale and dry', water: 'clear', mud: 'dark brown and wet', wetsand: 'tan and wet' };
+function oo6Which(rng) { const set = pick(rng, OO6_WHICH_SETS); const [t, word] = pick(rng, set);
+  return oo6Ask(rng, { prompt: `Which one is the ${word}?`, answer: oo6T(t), key: `oo6 which ${word}`, across: acrossBanks('which', ['yesno'], [`is ${t}`]),
+    explain: `${oo6Cap(oo6Name(t))}. It is ${OO6_LOOK[t]}.`, wrong: set.filter(([x]) => x !== t).map(([x]) => [oo6T(x), oo6Cap(oo6Name(x)), `is ${OO6_LOOK[x]}.`]) }); }
+// Which one feels hard? Cyrus closes his eyes and touches one; what is he touching? (pre-K 3) How each one feels, asked two ways and told
+// once, over soil or sand with the rock and the water. Keyed by the way asked and the one.
+export const OO6_FEEL = {
+  rock: ['Which one feels hard?', 'Which one stays the same when we squeeze it?', 'It is hard, and it stays the same when he squeezes it.', 'It feels hard, and it stays the same when we squeeze it.'],
+  soil: ['Which one feels crumbly?', 'Which one breaks into crumbs when we squeeze it?', 'It is dry, and it breaks into crumbs when he squeezes it.', 'It feels crumbly, and it breaks into crumbs.'],
+  sand: ['Which one feels like tiny grains?', 'Which one is made of tiny grains?', 'It is dry, and he feels lots of tiny grains.', 'It is made of lots of tiny grains.'],
+  water: ['Which one feels wet?', 'Which one drips from our fingers?', 'It is wet, and it drips from his fingers.', 'It feels wet, and it drips.'] };
+const OO6_FEEL_NOT = { rock: { soil: 'is hard, so it does not break into crumbs.', sand: 'is one big, hard piece.', water: 'is dry and hard.' }, soil: { rock: 'is soft, and it breaks into crumbs.', water: 'is dry and crumbly.' },
+  sand: { rock: 'is soft and loose.', water: 'is dry, and it is made of grains.' }, water: { rock: 'is wet, and it runs through our fingers.', soil: 'is wet, and it has no crumbs.', sand: 'is wet, and it has no grains.' } };
+function oo6Touch(rng) { const set = pick(rng, OO6_SETS); const t = pick(rng, set); const way = Math.floor(rng() * 3); const told = way === 2;
+  return oo6Ask(rng, { story: told ? `Listen. Cyrus closes his eyes and touches one. ${OO6_FEEL[t][2]}` : null, prompt: told ? 'What is he touching?' : OO6_FEEL[t][way], answer: oo6T(t), key: `oo6 touch ${way} ${t}`, across: acrossBanks('touch', ['yesno'], [`feel ${t}`]),
+    explain: `${oo6Cap(oo6Name(t))}. ${OO6_FEEL[t][3]}`, wrong: set.filter((x) => x !== t).map((x) => [oo6T(x), oo6Cap(oo6Name(x)), OO6_FEEL_NOT[x][t]]) }); }
+// Which one pours from the pail? Which one comes out in one piece? (pre-K 3) Water or dry sand beside the rock, in their tubs or coming out
+// of a tipped pail, each way asked half the time. Soil is left out, since dry soil half pours. Keyed by the way asked and the picture.
+const OO6_POUR_ASK = { pour: ['Which one pours?', 'Which one pours from a pail?'], one: ['Which one does not pour?', 'Which one comes out of a pail in one piece?'] };
+const OO6_POUR_SAY = { water: 'Water pours, and it splashes.', sand: 'Dry sand pours, a little like water.', rock: 'A rock does not pour. It stays in one piece.' };
+function oo6Pour(rng) { const m = pick(rng, ['water', 'sand']); const pre = rng() < 0.5 ? '' : 'tip.'; const pour = rng() < 0.5; const way = Math.floor(rng() * 2); const a = pour ? m : 'rock'; const b = pour ? 'rock' : m;
+  return oo6Ask(rng, { prompt: OO6_POUR_ASK[pour ? 'pour' : 'one'][way], answer: oo6T(pre + a), key: `oo6 pour ${way} ${pre}${a}`, across: acrossBanks('pour', ['yesno'], [`pour ${a}`]),
+    explain: `${oo6Cap(oo6Name(a))}. ${OO6_POUR_SAY[a]}`, wrong: [[oo6T(pre + b), oo6Cap(oo6Name(b)), pour ? 'stays in one piece, so it does not pour.' : b === 'sand' ? 'pours out, a little like water.' : 'pours out, and it splashes.']] }); }
+// Listen. Cyrus pours water on the soil. Which picture shows the soil now? (pre-K 3) What water does, and what the sun does after it, the
+// picture after what is heard beside the one before it. Every story has its way back, so each picture is right as often as it is shown.
+// Keyed by the one, the way and the story.
+export const OO6_TOLD = Object.entries(OO6_WET).flatMap(([t, w]) => { const wet = t === 'soil' ? 'mud' : `wet ${t}`;
+  const got = { soil: 'Water and soil make mud.', sand: 'The sand is wet now, so it sticks together.', rock: 'The rock is wet and shiny now, and it is still hard.' }[t];
+  return [[`Listen. Cyrus pours water on the ${t}.`, w, t, got, `The dry ${t}`, 'has no water on it.'], [`Listen. Rain falls on the ${t}.`, w, t, got, `The dry ${t}`, 'has no rain on it.'],
+    [`Listen. The sun shines on the ${wet} all day.`, t, w, `The ${t} is dry now. The warm sun dried it.`, `The ${wet}`, `has water ${t === 'soil' ? 'in' : 'on'} it, but the sun shines all day.`], [`Listen. No rain falls on the ${wet} for many days.`, t, w, `The ${t} is dry now. No rain fell on it.`, `The ${wet}`, `has water ${t === 'soil' ? 'in' : 'on'} it, but no rain falls.`]]
+    .map(([story, now, was, say, other, why], i) => ({ t, story, now, was, say, other, why, i })); });
+function oo6Told(rng) { const r = pick(rng, OO6_TOLD);
+  return oo6Ask(rng, { story: r.story, prompt: `Which picture shows the ${r.t} now?`, answer: oo6T(r.now), key: `oo6 told ${r.t} ${r.i}`, across: acrossBanks('told', ['yesno'], [`is ${r.now}`]), explain: r.say, wrong: [[oo6T(r.was), r.other, r.why]] }); }
+// Yes or no (pre-K 3), three kinds: is this sand (its name, or wet or dry); how does this feel; does this pour. Two tubs and two questions
+// each time, either asked and either drawn, so every picture and every question is Yes half the time, and a child who only looks, or only
+// listens, is right half the time.
+const OO6_AN = { rock: 'a rock', soil: 'soil', sand: 'sand', water: 'water', mud: 'muddy soil', wetsand: 'wet sand' };
+const OO6_YN_FEEL = { rock: ['Does this feel hard?', 'feels hard'], soil: ['Does this feel crumbly?', 'feels crumbly'], sand: ['Does this feel like tiny grains?', 'feels like tiny grains'], water: ['Does this feel wet?', 'feels wet'] };
+// What a No tapped for a Yes would mean, by the one felt.
+const OO6_YN_FELT = { rock: 'would mean a rock feels soft, but it stays the same when we squeeze it.', soil: 'would mean soil does not feel crumbly, but it breaks into crumbs.', sand: 'would mean sand has no grains, but it is made of them.', water: 'would mean water feels dry, but it drips from our fingers.' };
+function oo6YesNo3(rng) { const k = rng(); const yn = (o) => oo6Ask(rng, { ...o, key: `oo6 yesno ${o.prompt} ${o.show}`, explain: `${o.yes ? 'Yes' : 'No'}. ${o.explain}`, across: acrossBanks('yesno', ['which', 'touch', 'pour', 'told'], o.says, o.set) });
+  if (k < 0.4) { const dry = rng() < 0.6; const set = dry ? shuffle(rng, OO6_DRY).slice(0, 2) : pick(rng, [['soil', 'mud'], ['sand', 'wetsand']]); const ask = pick(rng, set); const show = pick(rng, set); const yes = ask === show; const word = (t) => (dry || t === 'mud' || t === 'wetsand' ? OO6_AN[t] : `dry ${t}`);
+    return yn({ prompt: `Is this ${word(ask)}?`, show, yes, says: [`is ${show}`], set: set.map((t) => `is ${t}`), explain: `This is ${word(show)}. It is ${OO6_LOOK[show]}.`,
+      why: yes ? `would mean this is not ${word(ask)}, but it is ${OO6_LOOK[show]}, like ${word(ask)}.` : `would mean this is ${word(ask)}, but it is ${OO6_LOOK[show]}, like ${word(show)}.` }); }
+  if (k < 0.8) { const set = pick(rng, OO6_APART); const ask = pick(rng, set); const show = pick(rng, set); const yes = ask === show;
+    return yn({ prompt: OO6_YN_FEEL[ask][0], show, yes, says: [`feel ${show}`], set: set.map((t) => `feel ${t}`), explain: `This is ${OO6_AN[show]}. It ${OO6_YN_FEEL[show][1]}.`,
+      why: yes ? OO6_YN_FELT[show] : `would mean it ${OO6_YN_FEEL[ask][1]}, but ${OO6_AN[show]} ${OO6_YN_FEEL[show][1]}.` }); }
+  const m = pick(rng, ['water', 'sand']); const pour = rng() < 0.5; const show = pick(rng, [m, 'rock']); const yes = pour === (show !== 'rock');
+  return yn({ prompt: pour ? 'Does this pour?' : 'Does this stay in one piece?', show, yes, says: [`pour ${show}`], set: [`pour ${m}`, 'pour rock'], explain: OO6_POUR_SAY[show],
+    why: show === 'rock' ? (pour ? 'would mean a rock pours, but it stays in one piece.' : 'would mean a rock pours, but it is one hard piece.') : pour ? `would mean ${show} does not pour, but it pours from a pail.` : `would mean ${show} is one piece, but it pours.` }); }
+
+// The uses, in words: how the two ways of asking put it (which one would we, and would we ... this), what makes the material right for it,
+// and what a use needs, for a reason after a wrong tap.
+export const OO6_USE_ASK = {
+  wall: { which: 'Which one would we build a strong wall with?', yn: 'Would we build a strong wall with this?', doing: 'build a wall with it', good: 'Rock is hard and strong.', needs: 'needs something hard and strong.' },
+  step: { which: 'Which one would we make a step with?', yn: 'Would we make a step with this?', doing: 'make a step with it', good: 'Rock stays hard, even in the rain.', needs: 'needs something hard to stand on.' },
+  garden: { which: 'Which one would we grow carrots in?', yn: 'Would we grow carrots in this?', doing: 'grow carrots in it', good: 'Soil is crumbly, so roots can push through it.', needs: 'needs something crumbly, where roots can push through.' },
+  pot: { which: 'Which one would we grow a flower in?', yn: 'Would we grow a flower in this?', doing: 'grow a flower in it', good: 'Soil holds water for the roots.', needs: 'needs something that holds water for the roots.' },
+  castle: { which: 'Which one would we build a castle with?', yn: 'Would we build a castle with this?', doing: 'build a castle with it', good: 'Wet sand sticks together.', needs: 'needs something that sticks together.' },
+  landing: { which: 'Which one would we put under a slide, for a soft landing?', yn: 'Would we put this under a slide, for a soft landing?', doing: 'put it under a slide', good: 'Deep, dry sand is soft.', needs: 'needs something deep, dry and soft.' },
+  wash: { which: 'Which one would we wash our hands with?', yn: 'Would we wash our hands with this?', doing: 'wash our hands with it', good: 'Water washes dirt away.', needs: 'needs something wet that washes dirt away.' },
+  drink: { which: 'Which one would we drink when we are thirsty?', yn: 'Would we drink this when we are thirsty?', doing: 'drink it', good: 'Clean water is for drinking.', needs: 'needs something clean and wet.' } };
+// Why the tapped material is wrong for a use, by the material.
+const OO6_USE_NOT = {
+  rock: { garden: 'is hard, so roots cannot push through it.', pot: 'is hard, so water runs off it.', castle: 'is one hard piece, so it never sticks together.', landing: 'is hard, and a landing needs something soft.', wash: 'is hard and dry. It does not wash dirt away.', drink: 'is hard. Nobody can drink it.' },
+  soil: { wall: 'is soft and crumbly, not hard and strong.', step: 'is crumbly, and it turns to mud in the rain.', wash: 'would make our hands dirty.', drink: 'is dirt, and we never drink it.' },
+  sand: { wall: 'is made of tiny grains, so rain can wash it away.', step: 'is loose, so our feet sink into it.', wash: 'is full of grains. It does not wash dirt away.', drink: 'is full of grains. Nobody can drink it.' },
+  water: { wall: 'runs and drips, so a wall never stands up.', step: 'splashes. Nobody can stand on it.', garden: 'runs and drips, so it would run out of the garden.', pot: 'would run out of the pot.', castle: 'runs and drips, so it never sticks together.', landing: 'runs and splashes, and it is wet.' } };
+const OO6_BUT = { rock: 'rock is one hard piece', soil: 'soil is crumbly and dirty', sand: 'sand is loose, dry grains', wetsand: 'wet sand is full of grains', water: 'water runs and drips' };
+const OO6_4 = ['use', 'why', 'like', 'for', 'yesno']; const oo6Four = (me, says, set) => acrossBanks(me, OO6_4.filter((b) => b !== me), says, set);
+// Which one would we build a strong wall with? (pre-K 4) A use named, three tubs. The castle's sand is wet. Keyed by the use.
+// Which of a set's three is asked. Soil and sand stand in one set each, the rock and the water in both, and a longer round never asks one
+// question twice, so with each asked alike it would lean to soil (right 43 times in 100 it was shown in a triple dose); these weights even it.
+const OO6_ASKED = { use: { soil: 0.6, sand: 0.75, rock: 1.03, water: 0.95 }, like: { soil: 0.8, sand: 0.8, rock: 1, water: 1 } };
+const oo6Asked = (rng, set, bank) => oo6Weighed(rng, set.map((x) => ({ x, w: OO6_ASKED[bank][x] }))).x;
+function oo6Use(rng) { const set = pick(rng, OO6_SETS); const of = oo6Asked(rng, set, 'use'); const u = pick(rng, OO6_USES.filter((x) => oo6Base(OO6_USE[x]) === of)); const tub = (t) => (t === 'sand' ? (of === 'sand' ? OO6_USE[u] : pick(rng, ['sand', 'wetsand'])) : t); const a = tub(of);
+  return oo6Ask(rng, { prompt: OO6_USE_ASK[u].which, answer: oo6T(a), key: `oo6 use ${u}`, across: oo6Four('use', [`use ${u}`]), explain: `${oo6Cap(oo6Name(a))}. ${OO6_USE_ASK[u].good}`,
+    wrong: set.filter((x) => x !== of).map((x) => { const t = tub(x); return [oo6T(t), oo6Cap(oo6Name(t)), OO6_USE_NOT[x][u].replace('is loose', t === 'wetsand' ? 'is soft' : 'is loose')]; }) }); }
+// Three uses that may stand together, either of two sets, with one use of each material in it: water helps carrots and flowers grow and wets
+// the sand for a castle, so a use of water stands only with a use of rock and the soft landing. Any of the three may be asked, so the three
+// tiles never tell which it is. The landing and the castle, one use where the others have two, come a little less often, or a longer round,
+// which never asks a use twice, would lean to the others.
+export const OO6_USE_SETS = [[['wall', 'step'], ['landing'], ['wash', 'drink']], [['wall', 'step'], ['castle'], ['garden', 'pot']]];
+const oo6UseRow = (rng) => { const set = pick(rng, OO6_USE_SETS).map((us) => pick(rng, us)); const u = oo6Weighed(rng, set.map((x) => ({ x, w: ['landing', 'castle'].includes(x) ? 0.85 : 1 }))).x; return { u, set }; };
+const oo6UseTiles = (rng, { u, set }) => ({ answer: oo6T(u), explain: `${oo6Cap(oo6Name(u))}. ${OO6_USE_ASK[u].good}`, wrong: set.filter((x) => x !== u).map((x) => [oo6T(x), oo6Cap(oo6Name(x)), OO6_USE_ASK[x].needs]) });
+// What do we use this for? (pre-K 4) A tub, and three uses. Keyed by the use.
+function oo6For(rng) { const row = oo6UseRow(rng); const { u } = row; return oo6Ask(rng, { prompt: 'What do we use this for?', show: OO6_USE[u], key: `oo6 for ${u}`, across: oo6Four('for', [`use ${u}`]), ...oo6UseTiles(rng, row) }); }
+// Listen. It is hard and strong. What is it good for? (pre-K 4) What a material is like, heard, and three uses. Keyed by the words and the use.
+export const OO6_LIKE = {
+  rock: [['Which one is hard and strong?', 'It is hard and strong.'], ['Which one stays hard in the rain?', 'It stays hard, even in the rain.'], ['Which one is one hard piece?', 'It is one hard piece, wet or dry.']],
+  soil: [['Which one is crumbly, so roots can push through it?', 'It is crumbly, so roots can push through it.'], ['Which one holds water for roots?', 'It holds water for roots.']],
+  sand: [['Which one sticks together when it is wet?', 'It is wet, and it sticks together.'], ['Which one is made of tiny grains?', 'It is made of tiny grains, dry and soft.']],
+  water: [['Which one washes dirt away?', 'It is wet, and it washes dirt away.'], ['Which one do people and animals drink?', 'It is clean and wet, and our bodies need it.'], ['Which one runs and drips?', 'It runs and drips.']] };
+function oo6Why(rng) { const row = oo6UseRow(rng); const { u } = row; const of = oo6Base(OO6_USE[u]); const i = of === 'rock' || of === 'soil' ? Math.floor(rng() * 2) : { castle: 0, landing: 1, wash: 0, drink: 1 }[u];
+  return oo6Ask(rng, { story: `Listen. ${OO6_LIKE[of][i][1]}`, prompt: 'What is it good for?', key: `oo6 why ${of} ${i} ${u}`, across: oo6Four('why', [`use ${u}`, `like ${of} ${i}`]), ...oo6UseTiles(rng, row), ...(['rock', 'soil'].includes(of) ? { explain: `${oo6Cap(oo6Name(u))}. ${oo6Cap(of)} ${OO6_LIKE[of][i][1].slice(3)}` } : {}) }); }
+// Which one is hard and strong? (pre-K 4) What a material is like, and three tubs. Keyed by the one and the words.
+const OO6_LIKE_NOT = { rock: { soil: ['is hard, so roots cannot push through it.', 'is hard, so water runs off it.'], sand: ['is one hard piece, wet or dry.', 'is one hard piece.'], water: ['is hard and dry. It does not wash dirt away.', 'is hard. Nobody can drink it.', 'is one hard piece.'] },
+  soil: { rock: ['is soft and crumbly.', 'turns to mud in the rain.', 'is soft and crumbly.'], water: ['would make our hands dirty.', 'is dirt. Nobody drinks it.', 'is crumbly. It holds water for roots.'] }, sand: { rock: ['is soft and loose.', 'is soft and loose, and rain can wash it away.', 'is made of tiny grains.'], water: ['is full of grains. It does not wash dirt away.', 'is full of grains. Nobody can drink it.', 'is made of tiny grains.'] },
+  water: { rock: ['is wet, and it runs and drips.', 'is wet, and it is never hard in the rain.', 'is wet, and it runs and drips.'], soil: ['is wet, and it runs and drips.', 'is what the roots drink. It runs and drips.'], sand: ['runs and drips, so it never sticks together.', 'is wet, and it has no grains.'] } };
+const OO6_LIKE_SAY = { rock: ['It is hard and strong.', 'It stays hard, even in the rain.', 'It is one hard piece, wet or dry.'], soil: ['It is crumbly, so roots can push through it.', 'It holds water for roots.'], sand: ['Wet sand sticks together.', 'It is made of tiny grains.'], water: ['It washes dirt away.', 'People and animals drink it.', 'It runs and drips.'] };
+function oo6Like(rng) { const set = pick(rng, OO6_SETS); const of = oo6Asked(rng, set, 'like'); const i = Math.floor(rng() * OO6_LIKE[of].length);
+  return oo6Ask(rng, { prompt: OO6_LIKE[of][i][0], answer: oo6T(of), key: `oo6 like ${of} ${i}`, across: oo6Four('like', [`like ${of} ${i}`]), explain: `${oo6Cap(oo6Name(of))}. ${OO6_LIKE_SAY[of][i]}`, wrong: set.filter((x) => x !== of).map((x) => [oo6T(x), oo6Cap(oo6Name(x)), OO6_LIKE_NOT[x][of][i]]) }); }
+// Yes or no (pre-K 4), three kinds: would we build a strong wall with this; is this hard and strong; is this clean water to drink. Two
+// pictures and two questions each time, either asked and either drawn, so each is Yes half the time.
+const OO6_YN_LIKE = { rock: ['Is this hard and strong?', 'is hard and strong', 0], soil: ['Is this crumbly?', 'is crumbly', 0], sand: ['Is this made of tiny grains?', 'is made of tiny grains', 1], water: ['Does this wash dirt away?', 'washes dirt away', 0] };
+const OO6_YN_IS = { rock: 'would mean this is not strong, but a wall of rock stands up for years.', soil: 'would mean this is not crumbly, but roots can push through soil.', sand: 'would mean this has no grains, but sand is made of grains.', water: 'would mean this is not for washing dirt off, but water takes it away.' };
+function oo6YesNo4(rng) { const k = rng(); const yn = (o) => oo6Ask(rng, { ...o, key: `oo6 yesno ${o.prompt} ${o.show}`, explain: `${o.yes ? 'Yes' : 'No'}. ${o.explain}`, across: oo6Four('yesno', o.says, o.set) }); const low = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+  if (k < 0.5) { const set = pick(rng, OO6_APART).map((of) => pick(rng, OO6_USES.filter((x) => oo6Base(OO6_USE[x]) === of))); const u = pick(rng, set); const from = pick(rng, set); const yes = u === from; const show = OO6_USE[from]; const of = oo6Base(show); const A = OO6_USE_ASK[u];
+    return yn({ prompt: A.yn, show, yes, says: [`use ${u}`], set: set.map((x) => `use ${x}`), explain: yes ? A.good : `${oo6Cap(oo6Name(show))} ${OO6_USE_NOT[of][u].replace('is loose', show === 'wetsand' ? 'is soft' : 'is loose')}`,
+      why: yes ? `would mean we do not ${A.doing}, but ${low(A.good).replace(/, (?:so|even) .*$/, '.')}` : `would mean we ${A.doing}, but ${OO6_BUT[show]}.` }); }
+  if (k < 0.85) { const set = pick(rng, OO6_APART); const ask = pick(rng, set); const show = pick(rng, set); const yes = ask === show; const [prompt, words] = OO6_YN_LIKE[ask];
+    return yn({ prompt, show, yes, says: [`like ${show} ${OO6_YN_LIKE[show][2]}`], set: set.map((x) => `like ${x} ${OO6_YN_LIKE[x][2]}`), explain: yes ? `${oo6Cap(oo6Name(show))} ${words}.` : `${oo6Cap(oo6Name(show))} ${OO6_LIKE_NOT[show][ask][OO6_YN_LIKE[ask][2]]}`,
+      why: yes ? OO6_YN_IS[show] : `would mean it ${words}, but ${OO6_BUT[show]}.` }); }
+  const clean = rng() < 0.5; const show = pick(rng, ['drink', 'puddle']); const yes = clean === (show === 'drink');
+  return yn({ prompt: clean ? 'Is this clean water to drink?' : 'Is this a muddy puddle?', show, yes, says: ['use drink'], set: ['use drink'], explain: show === 'drink' ? 'The water in the glass is clean.' : 'A muddy puddle has dirt in it, so we never drink from it.',
+    why: show === 'drink' ? (clean ? 'would mean the water is dirty, but the water in the glass is clean.' : 'would mean this is a muddy puddle, but the water is in a clean glass.') : clean ? 'would mean the water is clean, but a puddle has dirt in it.' : 'would mean this is no puddle, but the water has mud in it.' }); }
+Object.assign(GENERATORS, {
+  'p3-earth-which': (rng) => oo6Which(rng), 'p3-earth-touch': (rng) => oo6Touch(rng), 'p3-earth-pour': (rng) => oo6Pour(rng), 'p3-earth-wet': (rng) => oo6Told(rng), 'p3-earth-yesno': (rng) => oo6YesNo3(rng),
+  'p4-earth-use': (rng) => oo6Use(rng), 'p4-earth-why': (rng) => oo6Why(rng), 'p4-earth-like': (rng) => oo6Like(rng), 'p4-earth-for': (rng) => oo6For(rng), 'p4-earth-yesno': (rng) => oo6YesNo4(rng),
+});
 // ---- Grade 6 world cultures, grade 7 Texas history and grade 9 world geography generators.
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
 const CONTINENTS7 = ['Africa', 'Antarctica', 'Asia', 'Australia', 'Europe', 'North America', 'South America'];
@@ -52804,6 +53098,7 @@ export function describeChoice(choice, q = null) {
   // A plant, a pet by its bowls, a need, a shelter, a toy or a row of needs (pass OO, engineer EA5: Care for a living thing and What living
   // things need), said as its lines say it (oo5Said): the dog with an empty food bowl, the den, the dog, with the water and an empty space.
   const needSaid = oo5Said(raw); if (needSaid) return needSaid;
+  const earthSaid = oo6Said(raw); if (earthSaid) return earthSaid;   // pass OO (engineer EB1)
   const m = /^dots:(\d+)$/.exec(raw);
   if (m) return `the group with ${m[1]}`;
   // A group of two parts (pass OE, engineer E4), named by both parts' counts and colors, as its picture draws them.

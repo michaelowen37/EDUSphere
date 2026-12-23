@@ -14081,6 +14081,10 @@ export const COLOR_PAGES = {
   // Care for a living thing's and What living things need's coloring pages (pass OO, engineer EA5).
   'care-for-a-living-thing': ['D393', 'A leafy plant in a pot on a low table beside a little watering can, and a cat sitting on the floor next to a full food bowl and a full water bowl, drawn as an outline to color'],
   'what-living-things-need': ['D394', 'A bird standing in the grass beside a small round pond, a tree with one big nest on its low branch, and a round sun and one puffy cloud above, drawn as an outline to color'],
+  // Rocks, soil, sand and water's and What the Earth gives us's coloring pages (pass OO, engineer EB1): the four materials outside, and
+  // what three of them are good for. No people, nothing small, and nothing carries a letter or a numeral.
+  'rocks-soil-sand-water': ['D395', 'A big round rock beside a heap of sand with a pail and a shovel, and one round puddle of water with a leafy plant growing beside it, drawn as an outline to color'],
+  'what-the-earth-gives-us': ['D396', 'A sandcastle with a flag on top beside a low wall of big rocks, a carrot growing in a garden bed and a watering can next to it, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

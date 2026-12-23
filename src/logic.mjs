@@ -11862,7 +11862,7 @@ function PREK_MODULES() { return [
         { say: 'There are paw prints in the sand. Who made the paw prints? The word who asks about someone, a person or an animal. A dog made them with its paws!', show: { kind: 'seen', show: 'prints-paw' } },
         { say: 'Look, there are shoe prints in the sand, not paw prints! Who made the shoe prints, and where do the prints go? A person made them, walking along the sand in shoes!', show: { kind: 'seen', show: 'prints-shoe' } },
         // The fits kind: a picture and its pair, and the question that goes with each.
-        { say: 'Look closely at the snail sliding along. Which question goes with this picture? Where is the snail going! We see the snail sliding along, so we can ask about that.', show: { kind: 'seen', show: 'snail-out' } },
+        { say: 'Look closely at the snail sliding along. Which question is about this picture? Where is the snail going! We see the snail sliding along, so we can ask about that.', show: { kind: 'seen', show: 'snail-out' } },
         { say: 'Now the snail is inside its shell, and we cannot see its head. Why is the snail inside its shell? Its shell helps keep it safe. What does the snail eat? It eats leaves, and it eats many other plants too!', show: { kind: 'seen', show: 'snail-in' } },
         // The about kind, two pictures side by side.
         { say: 'Listen. What is the bird making? Which picture is this question about? The bird with a twig, because it is making a nest! The eggs in the nest go with a question about how they stay warm.', show: { kind: 'pair', full: true, a: { kind: 'seen', show: 'nest-twig' }, b: { kind: 'seen', show: 'nest-eggs' } } },
@@ -45610,9 +45610,10 @@ const oo2Them = (s) => (s.many ? 'them' : 'that');
 // the third picture one time in three, so no place in the three tells the answer.
 function oo2Three(rng, s) { const out = OO2_SCENES.filter((x) => x !== s && x !== OO2_SIGHTS[s].pair); const other = pick(rng, out);
   return shuffle(rng, rng() < 2 / 3 ? [s, OO2_SIGHTS[s].pair, other] : [s, other, OO2_SIGHTS[other].pair]); }
-// Which question goes with this picture? Three questions heard, one that asks about what this picture shows.
+// Which question is about this picture? Three questions heard, one that asks about what this picture shows. It never says goes, a word
+// the snail's question (Where is the snail going?) would echo.
 function oo2Fits(rng) { const s = pick(rng, OO2_SCENES); const S = OO2_SIGHTS[s]; const three = oo2Three(rng, s);
-  return { type: 'choice', story: null, prompt: 'Which question goes with this picture?', choices: three.map((x) => OO2_SIGHTS[x].asks), answer: S.asks, heardChoices: true, aboutWords: [`oo2 fits ${s}`], ...oo2Across(OO2_B4, 'fits', [s]),
+  return { type: 'choice', story: null, prompt: 'Which question is about this picture?', choices: three.map((x) => OO2_SIGHTS[x].asks), answer: S.asks, heardChoices: true, aboutWords: [`oo2 fits ${s}`], ...oo2Across(OO2_B4, 'fits', [s]),
     explain: `${S.asks} We see ${S.is}, so we can ask about ${oo2Them(S)}.`, visual: { kind: 'seen', show: s }, explainVisual: null,
     whyNot: Object.fromEntries(three.filter((x) => x !== s).map((x) => [OO2_SIGHTS[x].asks, { name: 'That question', why: x === S.pair ? `asks about ${OO2_SIGHTS[x].off}, and we cannot see that here.` : `asks about ${OO2_SIGHTS[x].is}, and we cannot see ${oo2Them(OO2_SIGHTS[x])} here.` }])), alsoRight: [] }; }
 // Listen. How did the leaf get holes? Which picture is this question about? Three pictures.

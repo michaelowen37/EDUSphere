@@ -129,14 +129,18 @@ const rowLook = () => page.evaluate(() => {
     const c = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === 'Check answer'); const mid = (r) => r.left + r.width / 2;
     return { s, twoAndOne: g.length === 3 && Math.abs(g[0].top - g[1].top) < 2 && g[2].top >= g[0].bottom && Math.abs(mid(g[2]) - (g[0].left + g[1].right) / 2) < 2, check: c ? Math.round(c.getBoundingClientRect().bottom + window.scrollY) : 9999 }; });
   const scenesRight = (x, least, h) => x.s.length === 3 && x.s.every((w) => w >= least) && Math.max(...x.s) - Math.min(...x.s) <= 1 && x.twoAndOne && x.check <= h;
+  // Every bank that deals three scenes alone (ui.jsx's threeScenes) is read, each at both sizes, so the count below is
+  // twice the list's (pass OO, round one's fixes: the count stayed 8 when Ask about what you see joined, and Try it and see's was in
+  // neither). tests/logic.test.mjs holds the list to the banks themselves, and the count to the list.
+  const THREE_SCENES = [['p3-push-told', 'push-and-pull'], ['p3-wx-which', 'what-is-the-weather'], ['p4-wx-next', 'day-night-seasons'], ['p4-wx-season', 'day-night-seasons'], ['p4-ask-about', 'ask-about-what-you-see'], ['p3-tryit-how', 'try-it-and-see']];
   const sceneLooks = []; let scenePlant = null;
   for (const [w, h, least] of [[390, 844, 120], [375, 667, 100]]) { await page.setViewportSize({ width: w, height: h });
-    for (const [gen, mod] of [['p3-push-told', 'push-and-pull'], ['p3-wx-which', 'what-is-the-weather'], ['p4-wx-next', 'day-night-seasons'], ['p4-wx-season', 'day-night-seasons'], ['p4-ask-about', 'ask-about-what-you-see']]) {
+    for (const [gen, mod] of THREE_SCENES) {
       await show(gen, 1, mod); const x = await scenes(); sceneLooks.push({ w, gen, ...x, right: scenesRight(x, least, h) });
     } }
   await page.evaluate(() => { const b3 = [...document.querySelectorAll('button[data-choice]')]; b3[0].parentElement.style.gridTemplateColumns = 'repeat(3, minmax(0, 1fr))'; b3[2].style.gridColumn = 'auto'; b3[2].style.width = 'auto'; }); await page.waitForTimeout(100);
   const rowOfThree = await scenes(); scenePlant = !scenesRight(rowOfThree, 100, 667) && rowOfThree.s.every((v) => v < 100);
-  ok('three scenes to pick from stand two and one, each at least 120 wide on a 390 by 844 phone and 100 on a 375 by 667 one, Check answer above the fold (pass ON; the old row of three, planted, read under 100 wide and was caught)', sceneLooks.length === 8 && sceneLooks.every((x) => x.right) && scenePlant === true, { off: sceneLooks.filter((x) => !x.right), scenePlant });
+  ok('three scenes to pick from stand two and one, each at least 120 wide on a 390 by 844 phone and 100 on a 375 by 667 one, Check answer above the fold (pass ON; the old row of three, planted, read under 100 wide and was caught)', sceneLooks.length === 12 && sceneLooks.every((x) => x.right) && scenePlant === true, { off: sceneLooks.filter((x) => !x.right), scenePlant });
   // Three scenes under a picture of their own (Start, stop and turn's start and change banks), read at rest, after a wrong tap and after
   // a right one (pass ON's round two, C4's S4: round one read the page at rest only, and its second row of scenes had pushed the button
   // after an answer, Next or See results, under the fold at every size). Two and one at 390 by 844, each at least 120 wide; one row at

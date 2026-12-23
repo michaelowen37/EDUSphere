@@ -7349,6 +7349,8 @@ function PREK3_MODULES() { return [
         { say: 'This is a measuring cup. It has lines on its side, and it shows how much there is. Just a little water stays down low. But Grandpa pours a lot of water into it, and the water comes up high!', show: { kind: 'pair', a: { kind: 'tool', show: 'cup.water.little' }, b: { kind: 'tool', show: 'cup.water.lots' } } },
         { say: 'Listen. Grandpa pours just a little milk into the measuring cup. Which picture shows the cup now? The cup with a little milk, down low!', show: { kind: 'pair', a: { kind: 'tool', show: 'cup.milk.lots' }, b: { kind: 'tool', show: 'cup.milk.little' } } },
         { say: 'Grandpa pours a lot of juice into the measuring cup, and it is full almost to the top! Then he pours all of the juice out of it. Now the juice is gone, and the empty cup has nothing in it.', show: { kind: 'pair', full: true, a: { kind: 'tool', show: 'cup.juice.lots' }, b: { kind: 'tool', show: 'cup.juice.none' } } },
+        // The cup read, the told kind's other half: a lot, a little or none, by how high it comes.
+        { say: 'Look at the measuring cup. How much milk is there? A lot, because the milk comes up high! When it stays down low, there is a little, and when the cup is empty, there is none.', show: { kind: 'tool', show: 'cup.milk.lots' } },
         // The which kind, with things its bank asks about.
         { say: 'Kamal wants to see a tiny ladybug better. Which tool helps him? The magnifying glass! It makes a small thing look bigger.', show: { kind: 'tool', show: 'over.ladybug' } },
         { say: 'Kamal wants to know how much juice there is. Which tool helps him? The measuring cup! It shows how much there is, just a little.', show: { kind: 'tool', show: 'cup.juice.little' } },
@@ -7360,7 +7362,7 @@ function PREK3_MODULES() { return [
         { say: 'The magnifying glass makes a small thing look bigger, the balance scale shows which thing is heavier, and the measuring cup shows how much there is.', show: { kind: 'tool', show: 'row.glass.scale.cup' } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.A.1 (explores simple scientific tools to learn about objects.), in part, since the lesson teaches that a tool helps us find something out, and three simple tools by what each is for, a magnifying glass, which makes a small thing look bigger so that we see it better, a balance scale, whose heavier side goes down, and a measuring cup, which shows how much there is, a lot, a little or none, and asks the child which tool helps when someone wants to see a tiny thing better, to know which of two things is heavier or to know how much there is, which picture shows a leaf, a ladybug or a feather as it looks through a magnifying glass and with just our eyes, which of two things is heavier or lighter on a balance scale, which picture shows the measuring cup after a lot or a little is poured in or all of it is poured out, and yes or no about a tool\'s name and what it does, with a turn of the child\'s own to look at a leaf up close with a grown-up, while the child\'s own exploring with real tools is the child\'s own, which the app cannot see (EARMARKS E12), and Head Start ELOF Goal P-SCI 3 (compares and categorizes observable phenomena), whose 36 to 48 month progression reads "Sorts objects into groups based on simple attributes, such as color. With support, uses measurement tools to quantify similarities and differences of observable phenomena, such as when a child scoops sand into two containers and, with adult assistance, determines which container holds more scoops.", in part, since the lesson teaches two measurement tools, a balance scale that compares the weights of two things and a measuring cup that shows a lot, a little or none, and has the child read them, the voice the support, while the child\'s own use of real tools and the counting of scoops wait, and its first sentence, sorting, is not this lesson\'s (EARMARKS E12).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.A.1 (explores simple scientific tools to learn about objects.), in part, since the lesson teaches that a tool helps us find something out, and three simple tools by what each is for, a magnifying glass, which makes a small thing look bigger so that we see it better, a balance scale, whose heavier side goes down, and a measuring cup, which shows how much there is, a lot, a little or none, and asks the child which tool helps when someone wants to see a tiny thing better, to know which of two things is heavier or to know how much there is, which picture shows a leaf, a ladybug or a feather as it looks through a magnifying glass and with just our eyes, which of two things is heavier or lighter on a balance scale, which picture shows the measuring cup after a lot or a little is poured in or all of it is poured out, how much is in a measuring cup shown, a lot, a little or none, and yes or no about a tool\'s name and what it does, with a turn of the child\'s own to look at a leaf up close with a grown-up, while the child\'s own exploring with real tools is the child\'s own, which the app cannot see (EARMARKS E12), and Head Start ELOF Goal P-SCI 3 (compares and categorizes observable phenomena), whose 36 to 48 month progression reads "Sorts objects into groups based on simple attributes, such as color. With support, uses measurement tools to quantify similarities and differences of observable phenomena, such as when a child scoops sand into two containers and, with adult assistance, determines which container holds more scoops.", in part, since the lesson teaches two measurement tools, a balance scale that compares the weights of two things and a measuring cup that shows a lot, a little or none, and has the child read them, the voice the support, while the child\'s own use of real tools and the counting of scoops wait, and its first sentence, sorting, is not this lesson\'s (EARMARKS E12).'],
     generators: ['p3-tool-which', 'p3-tool-look', 'p3-tool-scale', 'p3-tool-told', 'p3-tool-yesno'],
   },
   // Ask a question (pass OO, engineer EA2; TEA's 2027 recommendations, PK3 VI.A.2, "displays curiosity by asking questions.", in part, with
@@ -7368,7 +7370,9 @@ function PREK3_MODULES() { return [
   // know something, we can ask a question. A three-year-old learns that some sentences tell (The snail is slow) and some ask (Where is the
   // snail going?), and three asking words, where for a place, who for a person and what for a thing. It agrees with pre-K 4's Questions about
   // a story (who asks about someone, what about a thing, where about a place), and it never says a question's voice goes up, since a
-  // question that begins with one of these words often goes down at its end. Its id is i-wonder-pk3 and not i-wonder, since kindergarten's
+  // question that begins with one of these words often goes down at its end. Since round one's fixes (reader RA1) it is a small story of
+  // asking and finding out: Sefa asks her dad what the snail eats, where her ball is and who is at the door, and each question she asks out
+  // loud gets its answer, so a child hears that asking gets you something. Its id is i-wonder-pk3 and not i-wonder, since kindergarten's
   // philosophy lesson I wonder has that id, and a lesson's id is its own in every course (pass GL). Every question and what it is about come
   // from the OO2 tables (OO2_ASKS, OO2_ANSWERS), and the lesson models each way its banks ask in the bank's own words with the answer next.
   // VI.A.2 is a child's own asking, which the app cannot hear, so that waits (EARMARKS E12) and the turn asks for it, with a grown-up. No
@@ -7392,31 +7396,33 @@ function PREK3_MODULES() { return [
       // (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the snail shows.
       pictures: [{ serial: 'P268', alt: 'A small girl with thick black hair in one braided crown and warm brown skin in a sky-blue raincoat, squatting on a garden path with her hands on her knees and looking down at one brown snail, her dad kneeling right beside her and looking at the snail too, a man with shoulder-length black curls, a neat black beard and warm brown skin in a mustard-yellow sweater, both smiling', step: 0 }],
       script: [
-        { say: 'Sefa and her dad see a snail on the path. The snail is slow. Sefa wants to know more about it, so she asks a question!', show: { kind: 'pic', name: 'snail' } },
-        // The which kind, both ways.
-        { say: 'Which one asks a question? Where is the snail going! That asks, because we want to know. Which one tells? The snail is slow! That tells what we see, and it does not ask.', show: { kind: 'pic', name: 'snail' } },
-        { say: 'Where asks about a place. Where can Sefa and her dad go? They can go to the lake, the house or the mountain, and each one is a place.', show: { kind: 'row', items: [{ kind: 'icon', name: 'lake' }, { kind: 'icon', name: 'house' }, { kind: 'icon', name: 'mountain' }] } },
-        { say: 'Who asks about a person. Who waves to Sefa? It could be Grandma, Grandpa, the teacher or the doctor, and each one is a person.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'grandma' }, { kind: 'icon', name: 'grandpa' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'teacher' }, { kind: 'icon', name: 'doctor' }] } } },
-        { say: 'What asks about a thing. What is in the bag? It could be the ball, the book or the kite, and each one is a thing.', show: { kind: 'row', items: [{ kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'book' }, { kind: 'icon', name: 'kite' }] } },
-        { say: 'The bird is little. Where does the bird sleep, and what does the bird eat? We want to know, so we can ask and find out!', show: { kind: 'icon', name: 'bird' } },
-        { say: 'The door is shut. Who is at the door? We can also ask, where does this door go?', show: { kind: 'icon', name: 'door' } },
-        { say: 'The boat has a sail. Who is in the boat, and where is the boat going?', show: { kind: 'icon', name: 'boat' } },
-        // The word kind.
-        { say: 'Someone lives in the house, and Sefa wonders which person. Which word asks about a person? Who! Sefa can ask, who lives in the house?', show: { kind: 'icon', name: 'house' } },
-        { say: 'The snail eats something, and Sefa wonders which thing. Which word asks about a thing? What! Sefa can ask, what does the snail eat?', show: { kind: 'pic', name: 'snail' } },
+        // Asking a grown-up, and finding out: the first question of the story, asked and answered.
+        { say: 'Sefa and her dad see a snail on the path. What does the snail eat? Sefa asks her dad, and he tells her that it eats leaves! She asked a question, and now she knows.', show: { kind: 'pic', name: 'snail' } },
+        // The which kind, both ways: its two sentences first, then each question the bank asks about them.
+        { say: 'Sefa says two things: the snail is slow, and where is the snail going? Which one asks a question? Where is the snail going? That asks, because we want to know. Which one tells? The snail is slow. That tells what we see, and it does not ask.', show: { kind: 'pic', name: 'snail' } },
+        { say: 'Where asks about a place. Where is the ball? Sefa asks her dad, and they look for it together. They find it by the house, and the house is a place!', show: { kind: 'pair', a: { kind: 'icon', name: 'ball' }, b: { kind: 'icon', name: 'house' } } },
+        { say: 'Who asks about a person. The door is shut, and someone is knocking, so who is at the door? Sefa asks, and her dad opens it. It is Grandma, and Grandma is a person!', show: { kind: 'pair', a: { kind: 'icon', name: 'door' }, b: { kind: 'icon', name: 'grandma' } } },
+        // The answer kind's own questions, each with the answer its bank gives.
+        { say: 'Who reads to Sefa? Grandma reads to her, one book after another! Who waves to Sefa? Grandpa waves to her from his big chair! Who sits by Sefa? The teacher sits by her at story time! Who looks in Sefa\'s ears? The doctor looks in them with a little light! Each one is a person.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'grandma' }, { kind: 'icon', name: 'grandpa' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'teacher' }, { kind: 'icon', name: 'doctor' }] } } },
+        { say: 'Where do Sefa and her dad live? They live in the house, all year long. Where does Sefa sleep? She sleeps in the house too, in her own little bed. Where can Sefa and her dad hike? They can hike up the mountain, and a mountain is a place too!', show: { kind: 'row', items: [{ kind: 'icon', name: 'house' }, { kind: 'icon', name: 'mountain' }] } },
+        { say: 'What asks about a thing. What can Sefa kick? She can kick the ball, all the way across the yard! What can Dad read to Sefa? He can read the book to her at bedtime. What has pages? The book has pages, one after another! What can fly high in the wind? The kite can, on its long, long string, and each one is a thing!', show: { kind: 'row', items: [{ kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'book' }, { kind: 'icon', name: 'kite' }] } },
         // The answer kind: a question heard and the picture that answers it.
         { say: 'Listen. Where does the fish live? Which picture answers the question? The lake, because the lake is a place, and the word where asks about a place!', show: { kind: 'pair', a: { kind: 'icon', name: 'fish' }, b: { kind: 'icon', name: 'lake' } } },
-        { say: 'Where can Sefa and her dad hike? The mountain! What can Sefa kick, and what can fly high in the wind? The ball and the kite! Who reads to Sefa? Grandma sits by the window and reads to her.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'mountain' }, { kind: 'icon', name: 'ball' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'kite' }, { kind: 'icon', name: 'grandma' }] } } },
+        { say: 'The bird is little. Where does the bird sleep, and what does the bird eat? Sefa asks her dad, and he tells her. It sleeps in a tree, and it eats bugs!', show: { kind: 'icon', name: 'bird' } },
+        { say: 'The boat has a sail. Who is in the boat, and where is the boat going? Sefa asks, and she finds out. Grandpa is in the boat, and it is going across the lake!', show: { kind: 'icon', name: 'boat' } },
+        // The word kind.
+        { say: 'This house by the lake is yellow. Someone lives in the house, and Sefa wonders which person. Which word asks about a person? Who! Sefa can ask, who lives in the house? She asks her dad, and he says that the teacher does! What is in the house? The teacher has lots and lots of books in it!', show: { kind: 'icon', name: 'house' } },
+        { say: 'The box is brown. Something is in the box, and Sefa wonders which thing. Which word asks about a thing? What! Sefa can ask, what is in the box? Her dad opens it, and she sees a new kite! Who is the box for? It is for Sefa, and she can fly the kite!', show: { kind: 'icon', name: 'box' } },
         // The say kind.
-        { say: 'The box is brown, and Sefa wonders about it. She wants to know about a thing. Which question can she ask? What is in the box! Another day, she can find out who the box is for.', show: { kind: 'icon', name: 'box' } },
+        { say: 'Sefa wonders about the door, and she wants to know about a place. Which question can she ask? Where does this door go? Her dad opens it, and it goes to the yard!', show: { kind: 'icon', name: 'door' } },
         // The yes or no kind, its two ways.
         { say: 'Listen. The bird is little. Is this asking? No! It tells us that the bird is little, and it does not ask. Is this telling? Yes, because it tells us what we see!', show: { kind: 'icon', name: 'bird' } },
         { say: 'Listen. Where is the boat going? Does this ask about a place? Yes! The word where asks about a place. Does this ask about a person? No!', show: { kind: 'icon', name: 'boat' } },
         { say: 'Now you try, with your grown-up. Look at something near you, and ask a question about it. Start with what, where or who!', show: null },
-        { say: 'When we want to know about a snail, a bird or a boat, we can ask! Every real question is a good one.', show: { kind: 'row', items: [{ kind: 'pic', name: 'snail' }, { kind: 'icon', name: 'bird' }, { kind: 'icon', name: 'boat' }] } },
+        { say: 'When we want to know about a snail, a bird or a boat, we can ask a grown-up, and find out together! Every real question is a good one.', show: { kind: 'row', items: [{ kind: 'pic', name: 'snail' }, { kind: 'icon', name: 'bird' }, { kind: 'icon', name: 'boat' }] } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.A.2 (displays curiosity by asking questions.), in part, since the lesson teaches that we can ask a question when we want to know something, which sentences ask and which tell, and the asking words what, where and who, for a thing, a place and a person, and asks the child which sentence asks or tells, which word asks about a thing, a place or a person, which picture answers a question, which question a girl who wants to know can ask, and yes or no about a sentence that asks or tells and about what a question asks, with a turn of the child\'s own to look at something near and ask a question with a grown-up, while the child\'s own asking of questions aloud, and the curiosity it shows, which the app cannot hear or see, wait (EARMARKS E12). Head Start ELOF Goal P-SCI 4 (asks a question, gathers information, and makes predictions), whose 36 to 48 month progression reads "Asks simple questions. Uses adults as primary resources to gather information about questions.", in part, since the lesson teaches what a simple question is and to ask a grown-up and find out together, while the child\'s own asking, gathering information and making predictions wait (EARMARKS E12). Head Start ELOF Goal P-ATL 11 (shows interest in and curiosity about the world around them), whose 36 to 48 month progression reads "Seeks out new information and explores new play and tasks with adult support.", in part, since the lesson teaches asking as a way to find something out about a snail, a bird, a box, a door, a boat and a house, while the child\'s own seeking and exploring wait (EARMARKS E12).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.A.2 (displays curiosity by asking questions.), in part, since the lesson teaches that we can ask a question when we want to know something, which sentences ask and which tell, and the asking words what, where and who, for a thing, a place and a person, and asks the child which sentence asks or tells, which word asks about a thing, a place or a person, which picture answers a question, which question a girl who wants to know can ask, and yes or no about a sentence that asks or tells and about what a question asks, with a turn of the child\'s own to look at something near and ask a question with a grown-up, while the child\'s own asking of questions aloud, and the curiosity it shows, which the app cannot hear or see, wait (EARMARKS E12). Head Start ELOF Goal P-SCI 4 (asks a question, gathers information, and makes predictions), whose 36 to 48 month progression reads "Asks simple questions. Uses adults as primary resources to gather information about questions. With adult support and modeling, makes simple predictions, such as "I think that the golf ball will be heavier than the ping pong ball."", in part, since the lesson teaches what a simple question is and to ask a grown-up and find out together, as a girl asks her dad and finds out in its lines, while the child\'s own asking, gathering information and making predictions wait (EARMARKS E12). Head Start ELOF Goal P-ATL 11 (shows interest in and curiosity about the world around them), whose 36 to 48 month progression reads "Seeks out new information and explores new play and tasks with adult support.", in part, since the lesson teaches asking as a way to find something out about a snail, a ball, a bird, a box, a door, a boat and a house, while the child\'s own seeking and exploring wait (EARMARKS E12).'],
     generators: ['p3-ask-which', 'p3-ask-word', 'p3-ask-answer', 'p3-ask-say', 'p3-ask-yesno'],
   },
   // Try it and see (pass OO, engineer EA3; TEA's 2027 recommendations, PK3 VI.A.3, "participates in simple investigations with adult
@@ -7440,7 +7446,7 @@ function PREK3_MODULES() { return [
     tagline: 'We wonder, we try it, and we look',
     lesson: {
       paragraphs: ['To find out what happens, we take three steps. We wonder, we try it, and we look at what happened.',
-        'A round ball rolls down a little ramp. A block with flat sides does not roll, so it stays at the top.',
+        'A round ball rolls down a little ramp. A block with flat sides does not roll, so on this little ramp, it stays at the top.',
         'Ice melts in a warm room, and it turns into water. In the cold freezer, it is still ice.',
         'A paper towel soaks up water. A plastic lid does not, so the water is still there.',
         'Try things with a grown-up right beside you. Keep the ice out of your mouth, and wipe up the water, so nobody slips.'],
@@ -12383,7 +12389,7 @@ function PREK_MODULES() { return [
       pictures: [{ serial: 'P269', alt: 'A small child with chin-length wavy light brown hair tucked behind the ears and fair skin in a red-and-white striped shirt and green rain boots, standing at the edge of one big puddle on a park path and pointing down at it, a grandma standing right beside the child and holding the child\'s other hand, a woman with a silver ponytail and fair skin in a navy-blue poncho, both smiling', step: 0 }],
       script: [
         { say: 'Quinn and Quinn\'s grandma look closely after the rain. What do they see? The puddle is big!', show: { kind: 'seen', show: 'puddle-big' } },
-        { say: 'First, we say what we see, and then we ask a question about it. What made the big puddle? The word what asks about a thing, and the rain made it! How deep is the puddle?', show: { kind: 'seen', show: 'puddle-big' } },
+        { say: 'First, we say what we see, and then we ask a question about it. What made the big puddle? The word what asks about a thing, and the rain made it! What is at the bottom of the puddle?', show: { kind: 'seen', show: 'puddle-big' } },
         { say: 'The next day, the sun was out, and the puddle got small. Where did the water go? The word where asks about a place. When the sun warmed the water, it went up into the air!', show: { kind: 'seen', show: 'puddle-small' } },
         // The word kind, in its bank's own words, with its answer next.
         { say: 'The leaf is yellow, and Quinn wants to know the reason. Which word asks for a reason? Why! Why did the leaf turn yellow? In fall, the green in many leaves goes away, and the yellow shows.', show: { kind: 'seen', show: 'leaf-yellow' } },
@@ -12391,13 +12397,13 @@ function PREK_MODULES() { return [
         { say: 'There are paw prints in the sand. Who made the paw prints? The word who asks about someone, a person or an animal. A dog made them with its paws!', show: { kind: 'seen', show: 'prints-paw' } },
         { say: 'Look, there are shoe prints in the sand, not paw prints! Who made the shoe prints, and where do the prints go? A person made them, walking along the sand in shoes!', show: { kind: 'seen', show: 'prints-shoe' } },
         // The fits kind: a picture and its pair, and the question that goes with each.
-        { say: 'Look closely at the snail sliding along. Which question is about this picture? Where is the snail going! We see the snail sliding along, so we can ask about that.', show: { kind: 'seen', show: 'snail-out' } },
+        { say: 'Look closely at the snail sliding along. Which question is about this picture? Where is the snail going? We see the snail sliding along, so we can ask about that.', show: { kind: 'seen', show: 'snail-out' } },
         { say: 'Now the snail is inside its shell, and we cannot see its head. Why is the snail inside its shell? Its shell helps keep it safe. What does the snail eat? It eats leaves, and it eats many other plants too!', show: { kind: 'seen', show: 'snail-in' } },
         // The about kind, two pictures side by side.
         { say: 'Listen. What is the bird making? Which picture is this question about? The bird with a twig, because it is making a nest! The eggs in the nest go with a question about how they stay warm.', show: { kind: 'pair', full: true, a: { kind: 'seen', show: 'nest-twig' }, b: { kind: 'seen', show: 'nest-eggs' } } },
         { say: 'There are eggs in the nest. How do the eggs stay warm? A grown bird sits on them and keeps them warm! What is the nest made of? It is made of twigs and grass, and the bird made it.', show: { kind: 'seen', show: 'nest-eggs' } },
         // The tell kind, both ways.
-        { say: 'Which one tells what we see? The spider is in its web! That tells what we see, and it does not ask. Which one asks a question about what we see? What is the web made of! It is made of silk, thin and strong, from the spider\'s own body.', show: { kind: 'seen', show: 'web-spider' } },
+        { say: 'Which one tells what we see? The spider is in its web! That tells what we see, and it does not ask. Which one asks a question about what we see? What is the web made of? It is made of silk, thin and strong, from the spider\'s own body.', show: { kind: 'seen', show: 'web-spider' } },
         { say: 'How does the spider stay on its web? It holds on with tiny claws on its feet.', show: { kind: 'seen', show: 'web-spider' } },
         { say: 'Now the web is empty. Where did the spider go? We do not know yet, so we can look again, ask a grown-up or find a book.', show: { kind: 'seen', show: 'web-empty' } },
         // The yes or no kind, its two ways.
@@ -12447,7 +12453,7 @@ function PREK_MODULES() { return [
         { say: 'A thing that floats stays on top of the water. Lucia puts the toy boat in the tub, and she looks. Which picture shows what happened? The toy boat on top of the water. It floats!', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'boat.float' }, b: { kind: 'tryit', show: 'boat.sunk' } } },
         { say: 'A thing that sinks goes down to the bottom of the tub. Lucia puts the big rock in the tub, and she looks. Which picture shows what happened? The big rock at the bottom of the tub. It sinks!', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'rock.float' }, b: { kind: 'tryit', show: 'rock.sunk' } } },
         { say: 'Now Lucia has an apple. Before she tries it, she guesses that the apple will sink. A guess we make before we try is a prediction!', show: { kind: 'tryit', show: 'apple.alone' } },
-        // The which kind both ways, then the right kind both ways.
+        // The which kind, with what happened beside it (the after kind's question), then the right kind both ways.
         { say: 'Listen. Lucia guesses that the apple will sink. Then she tries it, and it floats. Which picture shows her prediction? The apple at the bottom of the tub, because she guessed that it will sink! Which picture shows what happened? The apple on top of the water!', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'apple.sunk' }, b: { kind: 'tryit', show: 'apple.float' } } },
         { say: 'Was her prediction right? No! She guessed that the apple will sink, and it floats. A prediction can be wrong, and that is fine, because now she knows.', show: { kind: 'tryit', show: 'apple.float' } },
         { say: 'Lucia guesses that the metal spoon will sink. Then she tries it, and it sinks. Which picture shows what happened? The metal spoon at the bottom of the tub. Was her prediction right? Yes! It sinks, just as she guessed.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'metal.float' }, b: { kind: 'tryit', show: 'metal.sunk' } } },
@@ -46549,7 +46555,7 @@ const oo1Not = (tapped, asked) => ({ name: `The ${oo1Name(tapped)}`, why: `${OO1
 // Keyed by the thing it is about.
 const OO1_WANT3 = {
   glass: ['a tiny ladybug', 'a tiny leaf', 'a tiny feather'].map((s) => ['Kamal wants to see', `${s} better`]),
-  scale: ['the watermelon or the beach ball', 'the watermelon or the leaf', 'the red present or the blue present'].map((s) => ['Kamal wants to know which is heavier,', s]),
+  scale: ['the watermelon or the beach ball', 'the big present or the little present', 'the red present or the blue present'].map((s) => ['Kamal wants to know which is heavier,', s]),
   cup: ['water', 'milk', 'juice'].map((s) => ['Kamal wants to know how much', `${s} there is`]),
 };
 const OO1_WANT4 = {
@@ -46561,15 +46567,17 @@ const OO1_WANT4 = {
 };
 function oo1Which(rng, age) { const four = age === 4; const t = pick(rng, four ? OO1_FIVE : OO1_THREE); const row = pick(rng, (four ? OO1_WANT4 : OO1_WANT3)[t]); const others = shuffle(rng, (four ? OO1_FIVE : OO1_THREE).filter((x) => x !== t)).slice(0, 2);
   return { type: 'choice', story: four ? `Nina wants to find out ${row}.` : `${row[0]} ${row[1]}.`, prompt: four ? 'Which tool should she use?' : 'Which tool helps him?', choices: shuffle(rng, [t, ...others].map((x) => `tool:${x}`)), answer: `tool:${t}`,
-    aboutWords: [`oo1 which ${four ? row : row[1]}`], ...acrossBanks('tool which', four ? ['tool yesno', 'tool told'] : ['tool yesno'], [t]),
+    aboutWords: [`oo1 which ${four ? row : row[1]}`], ...acrossBanks('tool which', four ? ['tool yesno', 'tool told'] : ['tool yesno', 'tool look'], [t]),
     explain: `The ${oo1Name(t)}. It ${OO1_TOOLS[t].does}.`, visual: null, explainVisual: null, whyNot: Object.fromEntries(others.map((x) => [`tool:${x}`, oo1Not(x, t)])), alsoRight: [] }; }
 // Which picture shows what he sees? (pre-K 3) The same small thing looking small, as with just his eyes, and looking big, as through his
 // magnifying glass, in one round frame each, asked for either half the time, so the bigger picture is right as often as the smaller.
-// Neither tile draws the glass, so only what a magnifying glass does tells. Keyed by the thing.
+// Neither tile draws the glass, so only what a magnifying glass does tells. Asked what he sees through his magnifying glass, the card says
+// what the glass does, so a Which tool question later in the round asks for another tool (acrossBanks; in 158 of 1,000 rounds it had just
+// been told, round one's fixes); asked with just his eyes, no word of the card names the glass. Keyed by the thing.
 function oo1Look(rng) { const t = pick(rng, Object.keys(OO1_SMALL)); const near = rng() < 0.5; const answer = `tool:${near ? 'near' : 'eyes'}.${t}`; const other = `tool:${near ? 'eyes' : 'near'}.${t}`;
-  return { type: 'choice', story: near ? `Kamal looks at a ${t} through his magnifying glass.` : `Kamal looks at a ${t} with just his eyes.`, prompt: 'Which picture shows what he sees?', choices: shuffle(rng, [answer, other]), answer, aboutWords: [`oo1 look ${t}`],
-    explain: near ? `The ${t} looking big. He sees it up close, through his magnifying glass.` : `The ${t} looking small. He looks with just his eyes, with no magnifying glass.`, visual: null, explainVisual: null,
-    whyNot: { [other]: { name: `The ${t} looking ${near ? 'small' : 'big'}`, why: near ? 'is how it looks with just his eyes.' : 'is how it looks through his magnifying glass.' } }, alsoRight: [] }; }
+  return { type: 'choice', story: near ? `Kamal looks at a ${t} through his magnifying glass.` : `Kamal looks at a ${t} with just his eyes.`, prompt: 'Which picture shows what he sees?', choices: shuffle(rng, [answer, other]), answer, aboutWords: [`oo1 look ${t}`], ...acrossBanks('tool look', [], near ? ['glass'] : []),
+    explain: near ? `The ${t} looking big. He sees it up close, through his magnifying glass.` : `The ${t} looking small. He looks with just his eyes.`, visual: null, explainVisual: null,
+    whyNot: { [other]: { name: `The ${t} looking ${near ? 'small' : 'big'}`, why: near ? 'is how it looks with just his eyes.' : 'is how it looks up close, not with just his eyes.' } }, alsoRight: [] }; }
 // Look at the balance scale. Which one is heavier? Which one is lighter? Seven times in ten two presents that look just alike, so only the
 // scale tells; at pre-K 3 else the watermelon beside the bigger beach ball, and at pre-K 4 else the rock beside the bigger sponge. Keyed by the pair.
 const OO1_PAIRS3 = [['watermelon', 'beachball']];
@@ -46578,11 +46586,18 @@ function oo1Scale(rng, age) { const [a, b] = shuffle(rng, rng() < 0.7 ? pick(rng
   return { type: 'choice', story: 'Look at the balance scale.', prompt: up ? 'Which one is heavier?' : 'Which one is lighter?', choices: shuffle(rng, [`weigh:${a}`, `weigh:${b}`]), answer: `weigh:${ans}`, aboutWords: [`oo1 scale ${[a, b].map(ok1Look).sort().join(' ')}`],
     explain: `The ${ok1Name(ans)}. Its side goes ${up ? 'down' : 'up'}, so it is ${up ? 'heavier' : 'lighter'}.`, visual: { kind: 'weigh', on: [a, b] }, explainVisual: null,
     whyNot: { [`weigh:${other}`]: { name: `The ${ok1Name(other)}`, why: up ? 'goes up on the scale, so it is lighter.' : 'goes down on the scale, so it is heavier.' } }, alsoRight: [] }; }
-// Which picture shows the cup now? (pre-K 3) Grandpa pours in a lot, or a little, or pours it all out, heard; the three cups, each the
-// answer a third of the time. Keyed by what is in the cup.
+// The measuring cup (pre-K 3), two ways half the time each. Which picture shows the cup now? Grandpa pours in a lot, or a little, or
+// pours it all out, heard, and the three cups to pick from. How much milk is there? One cup shown, and the words a lot, a little and none
+// to pick from: the child reads the cup itself (round one's fixes; until then every question went from words to a picture, which a child
+// who knew a lot, a little and none from before passed knowing no cup). Each answer a third of the time. Keyed by the way and the drink.
 const OO1_POURS = { lots: (d) => `Listen. Grandpa pours a lot of ${d} into the measuring cup.`, little: (d) => `Listen. Grandpa pours just a little ${d} into the measuring cup.`, none: (d) => `Listen. Grandpa pours all of the ${d} out of the measuring cup.` };
 const OO1_CUP_WHY = { lots: 'is full almost to the top.', little: 'has just a little in it, down low.', none: 'has nothing in it.' };
-function oo1Told3(rng) { const d = pick(rng, Object.keys(OO1_DRINKS)); const m = pick(rng, Object.keys(OO1_CUPS)); const tile = (x) => `tool:cup.${d}.${x}`; const rest = Object.keys(OO1_CUPS).filter((x) => x !== m);
+const OO1_MUCH = { lots: ['A lot', (d) => `the ${d} comes up high`], little: ['A little', (d) => `the ${d} stays down low`], none: ['None', () => 'the cup is empty'] };
+function oo1Told3(rng) { const d = pick(rng, Object.keys(OO1_DRINKS)); const m = pick(rng, Object.keys(OO1_CUPS));
+  if (rng() < 0.5) { const [says, is] = OO1_MUCH[m]; const ws = Object.keys(OO1_CUPS).filter((x) => x !== m).map((x) => OO1_MUCH[x]);
+    return { type: 'choice', story: 'Look at the measuring cup.', prompt: `How much ${d} is there?`, choices: shuffle(rng, Object.values(OO1_MUCH).map((x) => x[0])), answer: says, aboutWords: [`oo1 cup ${d}`],
+      explain: `${says}. ${oo1Cap(is(d))}.`, visual: { kind: 'tool', show: `cup.${d}.${m}` }, explainVisual: null, whyNot: Object.fromEntries(ws.map(([w, no]) => [w, { name: w, why: `would mean ${no(d)}, but ${is(d)}.` }])), alsoRight: [] }; }
+  const tile = (x) => `tool:cup.${d}.${x}`; const rest = Object.keys(OO1_CUPS).filter((x) => x !== m);
   return { type: 'choice', story: OO1_POURS[m](d), prompt: 'Which picture shows the cup now?', choices: shuffle(rng, [m, ...rest].map(tile)), answer: tile(m), aboutWords: [`oo1 pour ${d}`],
     explain: m === 'lots' ? `The cup with a lot of ${d}. The ${d} comes up high.` : m === 'little' ? `The cup with a little ${d}. The ${d} stays down low.` : `The empty cup. All of the ${d} is gone.`, visual: null, explainVisual: null,
     whyNot: Object.fromEntries(rest.map((x) => [tile(x), { name: oo1Cap(oo1Said(tile(x))), why: OO1_CUP_WHY[x] }])), alsoRight: [] }; }
@@ -46656,13 +46671,14 @@ export const OO2_ASKS = {
 const OO2_ROWS3 = Object.entries(OO2_ASKS).flatMap(([t, r]) => Object.entries(r.asks).map(([w, [q, fact]]) => ({ t, w, q, fact })));
 // The pictures that can answer: people, places and things, each with the name a card says it by.
 export const OO2_TILES = { who: { grandma: 'Grandma', grandpa: 'Grandpa', teacher: 'The teacher', doctor: 'The doctor' }, where: { lake: 'The lake', house: 'The house', mountain: 'The mountain' }, what: { ball: 'The ball', book: 'The book', kite: 'The kite' } };
-// The questions a picture answers, four of each asking word, none of them a question of OO2_ASKS, so no other bank tells this one: answer
-// names the one picture that fits, or none where any person, any of the three places or any of the three things could be the answer. Each
-// picture is the answer as often as the others of its kind.
+// The questions a picture answers, four of each asking word, none of them a question of OO2_ASKS, so no other bank tells this one. Each
+// has the one answer the lesson's own lines give it (since round one's fixes: "Who reads to Sefa?" was answered by the teacher or the
+// doctor, when the lesson says Grandma reads to her), so a child who listened is never told another. Each picture is the answer as often
+// as the others of its kind: the bank picks the picture first and then one of its questions.
 export const OO2_ANSWERS = [
-  { w: 'who', q: 'Who waves to Sefa?' }, { w: 'who', q: 'Who reads to Sefa?' }, { w: 'who', q: 'Who sits by Sefa?' }, { w: 'who', q: 'Who is at the window?' },
-  { w: 'where', q: 'Where can Sefa and her dad go?' }, { w: 'where', q: 'Where does the fish live?', answer: 'lake' }, { w: 'where', q: 'Where do Sefa and her dad live?', answer: 'house' }, { w: 'where', q: 'Where can Sefa and her dad hike?', answer: 'mountain' },
-  { w: 'what', q: 'What is in the bag?' }, { w: 'what', q: 'What can Sefa kick?', answer: 'ball' }, { w: 'what', q: 'What can Dad read to Sefa?', answer: 'book' }, { w: 'what', q: 'What can fly high in the wind?', answer: 'kite' },
+  { w: 'who', q: 'Who waves to Sefa?', answer: 'grandpa' }, { w: 'who', q: 'Who reads to Sefa?', answer: 'grandma' }, { w: 'who', q: 'Who sits by Sefa?', answer: 'teacher' }, { w: 'who', q: 'Who looks in Sefa\'s ears?', answer: 'doctor' },
+  { w: 'where', q: 'Where does Sefa sleep?', answer: 'house' }, { w: 'where', q: 'Where does the fish live?', answer: 'lake' }, { w: 'where', q: 'Where do Sefa and her dad live?', answer: 'house' }, { w: 'where', q: 'Where can Sefa and her dad hike?', answer: 'mountain' },
+  { w: 'what', q: 'What has pages?', answer: 'book' }, { w: 'what', q: 'What can Sefa kick?', answer: 'ball' }, { w: 'what', q: 'What can Dad read to Sefa?', answer: 'book' }, { w: 'what', q: 'What can fly high in the wind?', answer: 'kite' },
 ];
 // What each card tells the round, so no other bank asks it after (acrossBanks, above): a question by its thing and asking word, and a
 // telling sentence by its thing. A bank's own key (aboutWords) names its thing, or its question in the picture bank.
@@ -46680,7 +46696,7 @@ function oo2Word3(rng) { const r = pick(rng, OO2_ROWS3); const answer = capFirst
     explain: `${answer}. The word ${r.w} asks about ${W.is}. Sefa can ask, ${oo2Low(r.q)}?`, visual: OO2_ASKS[r.t].pic, explainVisual: null,
     whyNot: Object.fromEntries(choices.filter((c) => c !== answer).map((c) => [c, { name: `The word ${c.toLowerCase()}`, why: `asks about ${OO2_WORDS3[c.toLowerCase()].is}, and Sefa wonders ${W.wonders}.` }])), alsoRight: [] }; }
 // Listen. Who is at the door? Which picture answers the question? A person, a place and a thing, one of each, so the asking word decides.
-function oo2Answer3(rng) { const r = pick(rng, OO2_ANSWERS); const of = Object.fromEntries(Object.keys(OO2_TILES).map((w) => [w, w === r.w && r.answer ? r.answer : pick(rng, Object.keys(OO2_TILES[w]))]));
+function oo2Answer3(rng) { const kind = pick(rng, Object.keys(OO2_TILES)); const of = Object.fromEntries(Object.keys(OO2_TILES).map((w) => [w, pick(rng, Object.keys(OO2_TILES[w]))])); const r = pick(rng, OO2_ANSWERS.filter((x) => x.answer === of[kind]));
   const answer = `icon:${of[r.w]}`;
   return { type: 'choice', story: `Listen. ${r.q}`, prompt: 'Which picture answers the question?', choices: shuffle(rng, Object.values(of).map((n) => `icon:${n}`)), answer, aboutWords: [`oo2 answer ${r.q}`],
     explain: `${OO2_TILES[r.w][of[r.w]]}. The word ${r.w} asks about ${OO2_WORDS3[r.w].is}.`, visual: null, explainVisual: null,
@@ -46690,13 +46706,14 @@ function oo2Say3(rng) { const r = pick(rng, OO2_ROWS3); const other = OO2_ROWS3.
   return { type: 'choice', story: `Sefa wonders about the ${r.t}. She wants to know about ${is}.`, prompt: 'Which question can she ask?', choices: shuffle(rng, [r.q, other.q]), answer: r.q, heardChoices: true, aboutWords: [`oo2 say ${r.t}`], ...oo2Across(OO2_B3, 'say', [oo2Fact(r)]),
     explain: `${r.q} The word ${r.w} asks about ${is}.`, visual: OO2_ASKS[r.t].pic, explainVisual: null,
     whyNot: { [other.q]: { name: `Saying, ${oo2Low(other.q)}`, why: `asks about ${OO2_WORDS3[other.w].is}, and Sefa wants to know about ${is}.` } }, alsoRight: [] }; }
-// Yes or no, two kinds half the time each, over a thing's picture and a sentence heard. Is this asking (telling)? A question or a telling
-// sentence, half the time each. Does this ask about a person (a place, a thing)? Each of the twelve questions with its own and with one of
+// Yes or no, three questions a third of the time each, over a thing's picture and a sentence heard. Is this asking? Is this telling? A
+// question or a telling sentence, half the time each. Does this ask about a person (a place, a thing)? It was half of the bank until
+// round one's fixes, the hardest thing the lesson asks a three-year-old, a sentence about a sentence. Each of the twelve questions with its own and with one of
 // the two others (not), so every question is Yes as often as No and every asking word's meaning is named as often in a Yes as in a No.
 const OO2_NOT3 = { 'where snail': 'who', 'what snail': 'where', 'where bird': 'what', 'what bird': 'who', 'what box': 'where', 'who box': 'where', 'who door': 'what', 'where door': 'who', 'who boat': 'where', 'where boat': 'what', 'who house': 'what', 'what house': 'who' };
 export const oo2Not3 = (w, t) => oo2Of(OO2_NOT3, `${w} ${t}`);
 function oo2YesNo3(rng) { const r = pick(rng, OO2_ROWS3); const yes = rng() < 0.5; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes'; const base = { type: 'choice', choices: yesNo(rng), answer, aboutWords: [`oo2 yesno ${r.t}`], visual: OO2_ASKS[r.t].pic, explainVisual: null, alsoRight: [] };
-  if (rng() < 0.5) { const isAsk = rng() < 0.5; const said = isAsk ? r.q : OO2_ASKS[r.t].tells; const saysAsk = isAsk === yes; const does = isAsk ? 'it asks, because we want to know' : `it tells us ${oo2Low(OO2_ASKS[r.t].tells)}`;
+  if (rng() < 2 / 3) { const isAsk = rng() < 0.5; const said = isAsk ? r.q : OO2_ASKS[r.t].tells; const saysAsk = isAsk === yes; const does = isAsk ? 'it asks, because we want to know' : `it tells us ${oo2Low(OO2_ASKS[r.t].tells)}`;
     return { ...base, story: `Listen. ${said}`, prompt: saysAsk ? 'Is this asking?' : 'Is this telling?', ...oo2Across(OO2_B3, 'yesno', [isAsk ? oo2Fact(r) : `tells ${r.t}`]),
       explain: `${answer}. ${capFirst(does)}.`, whyNot: { [wrong]: { name: wrong, why: `would mean this is ${yes ? 'not ' : ''}${saysAsk ? 'asking' : 'telling'}, but ${does}.` } } }; }
   const about = yes ? r.w : oo2Not3(r.w, r.t); const is = OO2_WORDS3[r.w].is;
@@ -46711,7 +46728,7 @@ function oo2YesNo3(rng) { const r = pick(rng, OO2_ROWS3); const yes = rng() < 0.
 // in fall and the yellow shows, a dog leaves paw prints and a person in shoes leaves shoe prints, a bird builds a nest with twigs, a grown bird
 // sits on its eggs and keeps them warm, and a spider holds on to its web with tiny claws on its feet.
 export const OO2_SIGHTS = {
-  'puddle-big': { pair: 'puddle-small', is: 'the big puddle', off: 'a big one', goes: 'what made it', sees: 'The puddle is big.', w: 'what', asks: 'What made the big puddle?', wants: 'the thing that made it' },
+  'puddle-big': { pair: 'puddle-small', is: 'the big puddle', off: 'the big puddle', goes: 'what made it', sees: 'The puddle is big.', w: 'what', asks: 'What made the big puddle?', wants: 'the thing that made it' },
   'puddle-small': { pair: 'puddle-big', is: 'the puddle that got small', off: 'water that went away', goes: 'where the water went', sees: 'The puddle got small.', w: 'where', asks: 'Where did the water go?', wants: 'the place the water went' },
   'snail-out': { pair: 'snail-in', is: 'the snail sliding along', off: 'going to a place', goes: 'where it is going', sees: 'The snail is sliding along.', w: 'where', asks: 'Where is the snail going?', wants: 'the place it is going' },
   'snail-in': { pair: 'snail-out', is: 'the snail inside its shell', off: 'being inside a shell', goes: 'why it is inside', sees: 'The snail is inside its shell.', w: 'why', asks: 'Why is the snail inside its shell?', wants: 'the reason' },
@@ -46726,7 +46743,7 @@ export const OO2_SIGHTS = {
 };
 // One more question about each subject, true of both its pictures, for the two kinds that only tell asking from telling: with it, a card
 // that says a sentence asks never says the question another bank of the round is about to ask with that picture.
-export const OO2_MORE = { puddle: 'How deep is the puddle?', snail: 'What does the snail eat?', leaf: 'Where did the leaf come from?', prints: 'Where do the prints go?', nest: 'What is the nest made of?', web: 'What is the web made of?' };
+export const OO2_MORE = { puddle: 'What is at the bottom of the puddle?', snail: 'What does the snail eat?', leaf: 'Where did the leaf come from?', prints: 'Where do the prints go?', nest: 'What is the nest made of?', web: 'What is the web made of?' };
 const oo2Subject = (s) => s.split('-')[0];
 const OO2_SCENES = Object.keys(OO2_SIGHTS);
 // A picture's token (seen:leaf-holes) read back to its name, or null for one the screen cannot draw; and its words for a screen reader.
@@ -46736,10 +46753,11 @@ export const oo2SeenSaid = (c) => { const k = oo2SeenOf(c); return k ? OO2_SIGHT
 const OO2_HEARD = { puddle: 'puddle', snail: 'snail', leaf: 'leaf', prints: 'prints', nest: 'nest|eggs|bird', web: 'web' };
 export const oo2SeenHeard = (show) => (oo2SeenOf(`seen:${show}`) ? OO2_HEARD[oo2Subject(show)] : '(?!)');
 const oo2Them = (s) => (s.many ? 'them' : 'that');
-// Three pictures with s among them. Two of the three are always a pair of one subject, and s is one of that pair two times in three and
-// the third picture one time in three, so no place in the three tells the answer.
-function oo2Three(rng, s) { const out = OO2_SCENES.filter((x) => x !== s && x !== OO2_SIGHTS[s].pair); const other = pick(rng, out);
-  return shuffle(rng, rng() < 2 / 3 ? [s, OO2_SIGHTS[s].pair, other] : [s, other, OO2_SIGHTS[other].pair]); }
+// Three pictures with s among them: s, its pair (the same subject seen the other way) and one of another subject. The pair is always
+// there, so a child who hears puddle and taps any puddle is right half the time and has to look closely for the rest (round one's fixes,
+// reader RA1: the pair was there two times in three, and that child was right two times in three and passed four rounds in five). The
+// price: a child who hears nothing and taps one of the two alike is right half the time too, and not a third.
+function oo2Three(rng, s) { const other = pick(rng, OO2_SCENES.filter((x) => x !== s && x !== OO2_SIGHTS[s].pair)); return shuffle(rng, [s, OO2_SIGHTS[s].pair, other]); }
 // Which question is about this picture? Three questions heard, one that asks about what this picture shows. It never says goes, a word
 // the snail's question (Where is the snail going?) would echo.
 function oo2Fits(rng) { const s = pick(rng, OO2_SCENES); const S = OO2_SIGHTS[s]; const three = oo2Three(rng, s);
@@ -46839,10 +46857,11 @@ export const oo3Facts = (token) => { const s = oo3Read(token); if (!s) return nu
 export const oo3Turned = (t) => (OO3_TRY.includes(t) ? `${t}.${OO3_TRIES[t].turns}` : OO3_THING.includes(t) ? `${t}.${OO3_THINGS[t].does === 'floats' ? 'float' : 'sunk'}` : null);
 export const oo3NotTurned = (t) => (OO3_TRY.includes(t) ? `${t}.${OO3_TRIES[t].turns === 'new' ? 'same' : 'new'}` : OO3_THING.includes(t) ? `${t}.${OO3_THINGS[t].does === 'floats' ? 'sunk' : 'float'}` : null);
 // The places everything stands in, one set of numbers for every scene. Each scene is OO3_W wide and OO3_H high, so the tiles of a
-// question are one shape. The ramp's slope runs from its top to its foot; the tub's water has one top and one bottom.
+// question are one shape. The ramp's slope runs from its top to its foot, about ten degrees, gentle enough that a block a child tries at home
+// stays where it is put (round one's fixes; it was drawn at about twenty, where a smooth block can slide); the tub's water has one top and one bottom.
 export const OO3_W = 150;
 export const OO3_H = 104;
-export const OO3_AT = { floor: 92, ramp: { x0: 14, y0: 60, x1: 104, y1: 92 }, tub: { x0: 12, x1: 138, top: 44, water: 54, bottom: 96 }, over: 38, tray: { x0: 14, x1: 136, y0: 50, y1: 92 }, dish: { x: 75, y: 84, w: 74, h: 13 } };
+export const OO3_AT = { floor: 92, ramp: { x0: 14, y0: 76, x1: 104, y1: 92 }, tub: { x0: 12, x1: 138, top: 44, water: 54, bottom: 96 }, over: 38, tray: { x0: 14, x1: 136, y0: 50, y1: 92 }, dish: { x: 75, y: 84, w: 74, h: 13 } };
 // Where a thing in the tub stands (its foot): at the bottom, on the water with its share of it under, or over the tub.
 export const oo3Foot = (t, state) => { const T = OO3_THINGS[t]; return Math.round(10 * (state === 'sunk' ? OO3_AT.tub.bottom : state === 'float' ? OO3_AT.tub.water + T.under * T.h : OO3_AT.over)) / 10; };
 const oo3Ball = (state) => { const R = OO3_AT.ramp; const k = (R.y1 - R.y0) / (R.x1 - R.x0); const tilt = Math.round(10 * Math.atan(k) * 180 / Math.PI) / 10; const x = 34; const on = R.y0 + k * (x - R.x0);
@@ -46911,7 +46930,7 @@ const OO3_WONDER = { ball: 'the ball will roll down the ramp', block: 'the block
 const OO3_ASKS = { ball: 'will the ball roll down the ramp?', block: 'will the block roll down the ramp?', warm: 'will the ice melt in a warm room?', cold: 'will the ice melt in the freezer?', towel: 'will a paper towel soak up the water?', lid: 'will a plastic lid soak up the water?' };
 const OO3_SEES = { ball: 'the ball on the ramp', block: 'the block on the ramp', warm: 'the ice in the warm room', cold: 'the ice in the freezer', towel: 'the water under the paper towel', lid: 'the water under the plastic lid' };
 const OO3_WHY = {
-  ball: ['The ball is round, so it rolls down to the bottom.', 'it is round, so it rolls down'], block: ['The block has flat sides, so it does not roll, and it stays at the top.', 'flat sides do not roll'],
+  ball: ['The ball is round, so it rolls down to the bottom.', 'it is round, so it rolls down'], block: ['The block has flat sides, so on this little ramp, it stays at the top.', 'flat sides do not roll'],
   warm: ['The ice melts in the warm room, and now it is water.', 'ice melts in a warm room'], cold: ['The freezer is very cold, so it is still ice.', 'ice does not melt in the cold freezer'],
   towel: ['The paper towel soaks up the water, so the water is gone.', 'a paper towel soaks up water'], lid: ['A plastic lid does not soak up water, so the water is still there.', 'a lid does not soak up water'],
 };
@@ -46963,17 +46982,18 @@ function oo3YesNo3(rng) { const t = pick(rng, OO3_TRY); const T = OO3_TRIES[t]; 
 // Pre-K 4 (Guess, then try). The girl is Lucia. The word for what a thing does, and for what a guess says it will do.
 const OO3_WILL = { floats: 'float', sinks: 'sink' };
 const oo3OtherDo = (d) => (d === 'floats' ? 'sinks' : 'floats');
-const OO3_WHERE = { floats: 'on top of the water', sinks: 'at the bottom of the tub' };
+const OO3_WHERE = { floats: 'on top of the water', sinks: 'to the bottom of the tub' };
 const oo3In = (t, d) => `tryit:${t}.${d === 'floats' ? 'float' : 'sunk'}`;
 const oo3ThingSet = (t) => [`does ${t}`, `does ${OO3_THINGS[t].pair}`];
-// Which picture shows her prediction? Which picture shows what happened? The guess and what happened are heard, and the two tiles are the
-// thing on top of the water and at the bottom. Asked what happened, her guess was the other one; asked her prediction, her guess was right
-// half the time, so a child never learns that a prediction is always the wrong picture (the blind read found it). Its own story says what
-// happened, so nothing another bank tells can answer it, and it asks for nothing first; so does the right bank. Keyed by the thing.
-function oo3Which(rng) { const t = pick(rng, OO3_THING); const T = OO3_THINGS[t]; const ask = rng() < 0.5 ? 'guess' : 'saw'; const right = ask === 'guess' && rng() < 0.5; const guess = right ? T.does : oo3OtherDo(T.does); const a = oo3In(t, ask === 'guess' ? guess : T.does); const b = oo3In(t, oo3OtherDo(ask === 'guess' ? guess : T.does));
-  return { type: 'choice', story: `Listen. Lucia guesses that the ${T.name} will ${OO3_WILL[guess]}. Then she tries it, and it ${T.does}.`, prompt: ask === 'guess' ? 'Which picture shows her prediction?' : 'Which picture shows what happened?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`oo3 which ${t}`], ...acrossBanks('which', [], [`does ${t}`]),
-    explain: ask === 'guess' ? `${oo3Cap(oo3Said(a))}. A guess we make before we try is a prediction.` : `${oo3Cap(oo3Said(a))}. The ${T.name} ${T.does}.`, visual: null, explainVisual: null,
-    whyNot: { [b]: { name: oo3Cap(oo3Said(b)), why: right ? 'is not what she guessed.' : ask === 'guess' ? 'is what happened, after she tries it.' : 'is her guess, before she tries it.' } }, alsoRight: [] }; }
+// Which picture shows her prediction? The guess and what happened are heard, and the two tiles are the thing on top of the water and at the
+// bottom. Her guess was right half the time, so a child never learns that a prediction is always the wrong picture, and a child who taps
+// what the thing does, never hearing the word prediction, is right half the time (round one's fixes, reader RA1: half of this bank asked
+// what happened, which the next bank asks, and that child was right three times in four). Its own story says what happened, so nothing
+// another bank tells can answer it, and it asks for nothing first; so does the right bank. Keyed by the thing.
+function oo3Which(rng) { const t = pick(rng, OO3_THING); const T = OO3_THINGS[t]; const right = rng() < 0.5; const guess = right ? T.does : oo3OtherDo(T.does); const a = oo3In(t, guess); const b = oo3In(t, oo3OtherDo(guess));
+  return { type: 'choice', story: `Listen. Lucia guesses that the ${T.name} will ${OO3_WILL[guess]}. Then she tries it, and it ${T.does}.`, prompt: 'Which picture shows her prediction?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`oo3 which ${t}`], ...acrossBanks('which', [], [`does ${t}`]),
+    explain: `${oo3Cap(oo3Said(a))}. A guess we make before we try is a prediction.`, visual: null, explainVisual: null,
+    whyNot: { [b]: { name: oo3Cap(oo3Said(b)), why: right ? 'is not what she guessed.' : 'is what happened, after she tries it.' } }, alsoRight: [] }; }
 // Lucia puts the apple in the tub. Which picture shows what happened? The thing alone is the picture above. Keyed by the thing.
 function oo3After4(rng) { const t = pick(rng, OO3_THING); const T = OO3_THINGS[t]; const a = oo3In(t, T.does); const b = oo3In(t, oo3OtherDo(T.does));
   return { type: 'choice', story: `Lucia puts the ${T.name} in the tub, and she looks.`, prompt: 'Which picture shows what happened?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`oo3 after4 ${t}`], ...acrossBanks('after', ['which', 'right', 'sort', 'yesno'], [`does ${t}`]),
@@ -46983,14 +47003,14 @@ function oo3After4(rng) { const t = pick(rng, OO3_THING); const T = OO3_THINGS[t
 // Keyed by the thing that is right.
 function oo3Sort(rng) { const does = rng() < 0.5 ? 'floats' : 'sinks'; const t = pick(rng, OO3_THING.filter((x) => OO3_THINGS[x].does === does)); const wrong = shuffle(rng, OO3_THING.filter((x) => OO3_THINGS[x].does !== does)).slice(0, 2); const tok = (x) => `tryit:${x}.alone`;
   return { type: 'choice', story: null, prompt: `Which one ${does}?`, choices: shuffle(rng, [t, ...wrong].map(tok)), answer: tok(t), aboutWords: [`oo3 sort ${t}`], ...acrossBanks('sort', ['which', 'right', 'after', 'yesno'], [`does ${t}`]),
-    explain: `The ${OO3_THINGS[t].name}. It ${does}, ${OO3_WHERE[does]}.`, visual: null, explainVisual: null,
-    whyNot: Object.fromEntries(wrong.map((x) => [tok(x), { name: `The ${OO3_THINGS[x].name}`, why: `${OO3_THINGS[x].does}, ${OO3_WHERE[OO3_THINGS[x].does]}.` }])), alsoRight: [] }; }
+    explain: `The ${OO3_THINGS[t].name}. It ${does} ${OO3_WHERE[does]}.`, visual: null, explainVisual: null,
+    whyNot: Object.fromEntries(wrong.map((x) => [tok(x), { name: `The ${OO3_THINGS[x].name}`, why: `${OO3_THINGS[x].does} ${OO3_WHERE[OO3_THINGS[x].does]}.` }])), alsoRight: [] }; }
 // Was her prediction right? A guess heard, and the picture of what happened above it; neither the guess nor the picture tells it alone.
 // Keyed by the thing.
 function oo3Right(rng) { const t = pick(rng, OO3_THING); const T = OO3_THINGS[t]; const guess = rng() < 0.5 ? 'floats' : 'sinks'; const yes = guess === T.does; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
   return { type: 'choice', story: `Lucia guesses that the ${T.name} will ${OO3_WILL[guess]}. Then she tries it, and she looks.`, prompt: 'Was her prediction right?', choices: yesNo(rng), answer, aboutWords: [`oo3 right ${t}`], ...acrossBanks('right', [], [`does ${t}`]),
     explain: yes ? `Yes. She guessed that it will ${OO3_WILL[guess]}, and it ${T.does}.` : `No. She guessed that it will ${OO3_WILL[guess]}, and it ${T.does}. That is fine, because now she knows.`, visual: { kind: 'tryit', show: oo3Turned(t) }, explainVisual: null,
-    whyNot: { [wrong]: { name: wrong, why: yes ? `would mean her prediction was wrong, but it ${T.does}, just as she guessed.` : `would mean her prediction was right, but she guessed ${OO3_WILL[guess]}, and it ${T.does}.` } }, alsoRight: [] }; }
+    whyNot: { [wrong]: { name: wrong, why: yes ? `would mean her prediction was wrong, but it ${T.does}, just as she guessed.` : `would mean her prediction was right, but she guessed that it will ${OO3_WILL[guess]}, and it ${T.does}.` } }, alsoRight: [] }; }
 // Yes or no, two kinds: does a thing float, does it sink, for each of the six (two thirds of the time), and the order of the steps, asked
 // the right way round and turned round. Keyed by the thing or by the pair of steps.
 const OO3_ORDER = [{ k: 'guess', q: 'Do we guess first, and then try?', yes: true }, { k: 'guess', q: 'Do we try first, and then guess?', yes: false },
@@ -47002,7 +47022,7 @@ function oo3YesNo4(rng) { if (rng() < 1 / 3) { const r = pick(rng, OO3_ORDER); c
     return { type: 'choice', story: null, prompt: r.q, choices: yesNo(rng), answer, aboutWords: [`oo3 yesno order ${r.k}`], explain: `${answer}. ${OO3_ORDER_SAY[r.k]}`, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why: OO3_ORDER_WHY[r.k][r.yes ? 0 : 1] } }, alsoRight: [] }; }
   const t = pick(rng, OO3_THING); const T = OO3_THINGS[t]; const ask = rng() < 0.5 ? 'floats' : 'sinks'; const yes = ask === T.does; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
   return { type: 'choice', story: null, prompt: `Does ${T.a} ${OO3_WILL[ask]}?`, choices: yesNo(rng), answer, aboutWords: [`oo3 yesno ${t}`], ...acrossBanks('yesno', ['which', 'right', 'after', 'sort'], [`does ${t}`], oo3ThingSet(t)),
-    explain: `${answer}. ${oo3Cap(T.a)} ${T.does}, ${OO3_WHERE[T.does]}.`, visual: { kind: 'tryit', show: `${t}.alone` }, explainVisual: null,
+    explain: `${answer}. ${oo3Cap(T.a)} ${T.does} ${OO3_WHERE[T.does]}.`, visual: { kind: 'tryit', show: `${t}.alone` }, explainVisual: null,
     whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${T.a} does not ${OO3_WILL[ask]}, but it ${T.does}.` : `would mean ${T.a} ${ask}, but it ${T.does}.` } }, alsoRight: [] }; }
 Object.assign(GENERATORS, {
   'p3-tryit-after': (rng) => oo3After(rng), 'p3-tryit-before': (rng) => oo3Before(rng), 'p3-tryit-how': (rng) => oo3How(rng), 'p3-tryit-step': (rng) => oo3Step(rng), 'p3-tryit-yesno': (rng) => oo3YesNo3(rng),

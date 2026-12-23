@@ -6,8 +6,8 @@ Generated 2026-12-23. 136 of 920 stories have at least one paragraph that reads 
 
 | Grade | Stories | Flagged | Paragraphs flagged |
 |---|---|---|---|
-| PK3 | 92 | 0 | 0 |
-| PK4 | 111 | 0 | 0 |
+| PK3 | 94 | 0 | 0 |
+| PK4 | 114 | 0 | 0 |
 | K | 113 | 0 | 0 |
 | 1 | 39 | 0 | 0 |
 | 2 | 23 | 0 | 0 |

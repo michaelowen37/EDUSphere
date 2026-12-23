@@ -10069,6 +10069,185 @@ STORIES['try-it-and-see'] = {
     '[slowly, warmly] We wonder, we try it, and we look!',
   ],
 };
+// Pass OO (writer WA2). Five pre-K short stories, each with five picture rows, for five of pass OO's science lessons.
+// Who shrank the basket? (babies-grow-up): a girl's new puppy and her teddy bear are the same size and sit side by side in one
+// little basket. Weeks later the puppy fills the basket and there is no room for the teddy bear, and she is sure the basket got
+// smaller. She tests it herself: the teddy bear, set in the basket alone, fits just the way he always had. So the basket is the
+// same and the teddy bear is the same, and it is the puppy who got bigger, which she says before her mom gives the lesson's fact (a
+// general fact is a grown-up's): a puppy is a living thing, and living things grow, and a toy stays the same size. Then she uses
+// the fact on herself. It is not the lesson's own scene (a kitten on a rug with an aunt), nor Three puppies (a word for more than
+// one), nor A bed for Ginger (where a cat likes to be). Cares: the puppy is awake in every scene and nobody touches him while he
+// drinks or sleeps; no child's size is set beside another child's; no line says a pet lives in every home. Zadie is a one-off of
+// this story.
+STORIES['babies-grow-up'] = {
+  about: 'a puppy and a teddy bear that fit side by side in one little basket, and the morning there is no room for the teddy bear',
+  more: [{ serial: 'S4548', after: 1, alt: 'A bigger puppy filling the whole little basket with his front paws hanging over its edge, the teddy bear on the rug beside the basket, the girl looking at the basket with her eyebrows up, her mom sitting on the rug beside her' }, { serial: 'S4549', after: 3, alt: 'The girl setting the teddy bear in the little basket all alone, the teddy bear fitting with room beside him, the puppy drinking from his water bowl across the room, her mom watching from the rug' }, { serial: 'S4550', after: 4, alt: 'The girl pointing at the puppy with a big smile, the puppy sitting beside the little basket with the teddy bear in it, the puppy much bigger than the teddy bear, her mom smiling beside her' }, { serial: 'S4551', after: 6, alt: 'The girl standing on her tiptoes with both arms stretched up high, her mom kneeling beside her with her arms open, the puppy sitting beside them' }],
+  title: 'Who shrank the basket?', art: 'S4547', cast: [],
+  alt: 'A small puppy and a teddy bear of the same size sitting side by side in one little basket on a rug, a small girl kneeling beside the basket, her mom sitting on the rug beside her',
+  words: [
+    'Zadie\'s new puppy, Scamp, was just as big as her teddy bear. They sat side by side in one little basket, and there was room to spare.',
+    'Weeks and weeks went by. One morning Scamp climbed into the basket, and he filled it all up. There was no room for Teddy at all!',
+    'Mom, the basket got smaller! said Zadie. Did it? asked Mom. Zadie thought of a way to find out.',
+    'When Scamp trotted off to his water bowl, she set Teddy in the basket all alone. Teddy fit just the way he always had, with room to spare.',
+    'The basket is the same size, said Zadie, and Teddy is the same size. Scamp, it is you! You got bigger!',
+    'He did, said Mom, since a puppy is a living thing, and living things grow. One day Scamp will be a big dog. Teddy is a toy, so he stays the same size.',
+    'Zadie stood up as tall as she could. I am a living thing too, she said, so I am growing! You are, said Mom, and she gave her a big hug.',
+    'Living things start small, and they grow bigger.',
+  ],
+  audio: [
+    '[warmly] Zadie\'s new puppy, Scamp, was just as big as her teddy bear. [calmly] They sat side by side in one little basket, and there was room to spare.',
+    '[slowly] Weeks and weeks went by. [calmly] One morning Scamp climbed into the basket, and he filled it all up. [surprised] There was no room for Teddy at all!',
+    '[in a quick, bubbly voice, surprised] Mom, the basket got smaller! said Zadie. [in a smooth, friendly voice, curious] Did it? asked Mom. [calmly] Zadie thought of a way to find out.',
+    '[calmly] When Scamp trotted off to his water bowl, she set Teddy in the basket all alone. [slowly] Teddy fit just the way he always had, with room to spare.',
+    '[pause] [in a quick, bubbly voice, thoughtful] The basket is the same size, said Zadie, and Teddy is the same size. [in a quick, bubbly voice, delighted] Scamp, it is you! You got bigger!',
+    '[in a smooth, friendly voice, warmly] He did, said Mom, since a puppy is a living thing, and living things grow. One day Scamp will be a big dog. Teddy is a toy, so he stays the same size.',
+    '[calmly] Zadie stood up as tall as she could. [in a quick, bubbly voice, proudly] I am a living thing too, she said, so I am growing! [in a smooth, friendly voice, warmly] You are, said Mom, [warmly] and she gave her a big hug.',
+    '[slowly, warmly] Living things start small, and they grow bigger.',
+  ],
+};
+// Vito's loudest song (care-for-a-living-thing): a boy is his nana's helper with her rabbit, and he gives the rabbit his own best
+// things, his red truck in her pen and his loudest song, and the rabbit hops into her little house and will not come out. His
+// nana says the rabbit is not a toy and asks what she needs, and he is the one who looks and finds it: the food bowl is full and
+// the water bowl is empty. With clean water in it the rabbit comes out and drinks, and then she lies down on her soft bed and he
+// says the lesson's rule himself, she is asleep, so we let her sleep. When she wakes he asks first, his nana says yes, and he
+// pets her with a soft, gentle hand, and they wash their hands. Every care is the lesson's: water in an empty bowl, a soft bed in
+// a quiet place, asking a grown-up first each time, never petting an animal while it sleeps, a soft, gentle hand, and washing
+// hands after. It is not the lesson's own scene (a plant watered on a windowsill), nor A bed for Ginger (where a cat likes to
+// be), nor grade 1's What the puppy needed. Cares: the rabbit is his nana's own, known to him, in a pen indoors, his nana beside
+// him in every scene; nobody picks the rabbit up; the rabbit is never shown hungry or hurt, only shy of a loud song; a grown-up
+// picked her food, which no line names. Vito is a one-off of this story.
+STORIES['care-for-a-living-thing'] = {
+  about: 'a boy who is his nana\'s helper, a rabbit who hops into her little house when he sings her his loudest song, and a look around her pen',
+  more: [{ serial: 'S4558', after: 1, alt: 'The boy singing with his mouth wide open and his arms out beside the rabbit\'s pen, his red toy truck inside the pen, the rabbit\'s long ears peeking out of her little wooden house, his nana beside him' }, { serial: 'S4559', after: 3, alt: 'The boy pointing at an empty water bowl beside a full food bowl in the rabbit\'s pen, his nana kneeling beside him with a jug of water, the rabbit peeking out of her little wooden house' }, { serial: 'S4560', after: 4, alt: 'The rabbit asleep on her soft bed in the pen, the boy sitting on the floor outside the pen with one finger on his lips and his red toy truck on his lap, his nana sitting beside him' }, { serial: 'S4561', after: 5, alt: 'The boy stroking the rabbit\'s back with one flat, gentle hand, the rabbit awake and sitting close to him, his nana kneeling right beside them and smiling' }],
+  title: 'Vito\'s loudest song', art: 'S4557', cast: [],
+  alt: 'A small boy kneeling beside a low pen and smiling at a gray rabbit with long soft ears inside it, his nana kneeling beside him',
+  words: [
+    'Nana had a gray rabbit named Velvet, with long soft ears. Vito loved her, and today he was Nana\'s helper.',
+    'Vito gave Velvet his best things. He set his red truck in her pen, and he sang her his loudest song. Velvet hopped into her little house and stayed there.',
+    'She does not like my helping, said Vito. Nana knelt down beside him. Velvet is not a toy, she said. What does she need?',
+    'So Vito looked all around the pen, high and low. Her food bowl was full, but her water bowl was empty. She needs water! he said, and Nana helped him fill it with clean water.',
+    'Out came Velvet, and she drank and drank. Then she lay down on her soft bed, and her eyes closed. Vito wanted to pet her so much. But she is asleep, he whispered, so we let her sleep.',
+    'When Velvet woke up, she hopped over to him. May I pet her now? asked Vito. Yes, said Nana. He stroked her back with a soft, gentle hand, and then they washed their hands.',
+    'A pet that lives with us needs our help, and a grown-up helps us each time.',
+  ],
+  audio: [
+    '[warmly] Nana had a gray rabbit named Velvet, with long soft ears. [calmly] Vito loved her, and today he was Nana\'s helper.',
+    '[cheerful] Vito gave Velvet his best things. [calmly] He set his red truck in her pen, and he sang her his loudest song. [surprised] Velvet hopped into her little house and stayed there.',
+    '[in a husky, sunny voice, disappointed] She does not like my helping, said Vito. [calmly] Nana knelt down beside him. [in a low, cozy voice, kindly] Velvet is not a toy, she said. What does she need?',
+    '[calmly] So Vito looked all around the pen, high and low. [thoughtful] Her food bowl was full, but her water bowl was empty. [in a husky, sunny voice, excited] She needs water! he said, [calmly] and Nana helped him fill it with clean water.',
+    '[pause] [warmly] Out came Velvet, and she drank and drank. [slowly] Then she lay down on her soft bed, and her eyes closed. Vito wanted to pet her so much. [in a husky, sunny voice, whispering] But she is asleep, he whispered, so we let her sleep.',
+    '[warmly] When Velvet woke up, she hopped over to him. [in a husky, sunny voice, hopeful] May I pet her now? asked Vito. [in a low, cozy voice, warmly] Yes, said Nana. [slowly] He stroked her back with a soft, gentle hand, and then they washed their hands.',
+    '[slowly, warmly] A pet that lives with us needs our help, and a grown-up helps us each time.',
+  ],
+};
+// Wrong again! (guess-then-try): a girl has two spoons, a mug and an apple to wash in a big tub of water, her dad right beside
+// it. She guesses that the big wooden spoon will sink and the little metal one will float, and her dad gives the lesson's word (a
+// general fact is a grown-up's): a guess we make before we try is a prediction. She tries, the wooden spoon floats and the metal
+// spoon sinks, and she frowns. Then she works the turn out herself, looking at the two spoons: the big one floats and the little
+// one sinks, so big or small does not tell her, and she has to try it and see. Her next prediction, that the apple will sink, is
+// wrong too, and this time she laughs, since now she knows; her last, that the mug full of water will sink, is right. Every thing
+// is one of the lesson's six and does what the lesson says it does (the wooden spoon and the apple float, the metal spoon and the
+// mug full of water sink), and the mug is full of water, as the lesson's always is. It is not the lesson's own scene (a toy boat
+// held over a tub beside a teacher) nor Who can lift an elephant? (a balance, and which is heavier). Cares: the tub of water is on
+// a low table with her dad right beside it in every scene, as the first sentence says; a wrong prediction is good news, never a
+// mistake to be sorry for; nobody eats the apple. Yvette is a one-off of this story.
+STORIES['guess-then-try'] = {
+  about: 'two spoons, a mug and an apple to wash in a big tub of water, a girl whose guesses keep coming out wrong, and why she starts to laugh',
+  more: [{ serial: 'S4543', after: 1, alt: 'The girl holding up a big wooden spoon in one hand and a little metal spoon in the other beside the tub of water, her dad standing right beside her' }, { serial: 'S4544', after: 2, alt: 'The big wooden spoon floating on top of the water in the tub and the little metal spoon lying at the bottom, the girl frowning down at them, her dad standing right beside her' }, { serial: 'S4545', after: 4, alt: 'A round red apple floating on top of the water in the tub, the girl laughing with both hands up in the air, her dad laughing right beside her' }, { serial: 'S4546', after: 5, alt: 'The mug lying at the bottom of the tub of water, the girl pointing down at it with a big smile, her dad right beside her holding out a towel' }],
+  title: 'Wrong again!', art: 'S4542', cast: [],
+  alt: 'A small girl standing at a low table with a big tub of water on it, two spoons, a mug and an apple on the table beside the tub, her dad standing right beside her',
+  words: [
+    'Dad set a big tub of water on the low table and stayed right beside it. Yvette had two spoons, a mug and an apple to wash.',
+    'She held up the spoons. The big one will sink, she said, and the little one will float. That is your prediction, said Dad. A guess we make before we try is a prediction.',
+    'Plop! The big wooden spoon floated on top of the water. Plink! The little metal spoon sank to the bottom. I was wrong, said Yvette with a frown.',
+    'She looked hard at the two spoons. The big one floats, she said, and the little one sinks. So big or small does not tell me! I have to try it and see.',
+    'Next came the apple, and she thought about it. It will sink, she said. In it went, and up it bobbed to the top! Wrong again! laughed Yvette, and now I know an apple floats!',
+    'Last came the mug, full of water. It will sink, said Yvette. Down it went, to the bottom, and Dad handed her the towel. Right this time! he said.',
+    'A prediction can be wrong, and that is fine, because now we know.',
+  ],
+  audio: [
+    '[warmly] Dad set a big tub of water on the low table and stayed right beside it. [calmly] Yvette had two spoons, a mug and an apple to wash.',
+    '[calmly] She held up the spoons. [in a bold, bouncy voice, confident] The big one will sink, she said, and the little one will float. [in a warm, rumbly voice, kindly] That is your prediction, said Dad. A guess we make before we try is a prediction.',
+    '[playful] Plop! The big wooden spoon floated on top of the water. Plink! [surprised] The little metal spoon sank to the bottom. [in a bold, bouncy voice, disappointed] I was wrong, said Yvette with a frown.',
+    '[pause] [thoughtful] She looked hard at the two spoons. [in a bold, bouncy voice, slowly] The big one floats, she said, and the little one sinks. [in a bold, bouncy voice, surprised] So big or small does not tell me! I have to try it and see.',
+    '[calmly] Next came the apple, and she thought about it. [in a bold, bouncy voice, confident] It will sink, she said. [surprised] In it went, and up it bobbed to the top! [in a bold, bouncy voice, laughing] Wrong again! laughed Yvette, and now I know an apple floats!',
+    '[calmly] Last came the mug, full of water. [in a bold, bouncy voice, thoughtful] It will sink, said Yvette. [calmly] Down it went, to the bottom, and Dad handed her the towel. [in a warm, rumbly voice, cheerful] Right this time! he said.',
+    '[slowly, warmly] A prediction can be wrong, and that is fine, because now we know.',
+  ],
+};
+// Looking for Stripes (how-living-things-change): a striped caterpillar lives in the net house on a classroom shelf, and a girl
+// looks at him every morning. He eats and grows fat, and one morning she cannot find him; a little green shape hangs from the
+// top of the net. Her teacher names it, a chrysalis, and says only to keep watching. Many days later the chrysalis is open and
+// empty and a butterfly sits beside it, and the girl is the one who puts the order together: first he was a caterpillar, then he
+// became a chrysalis, and now he is a butterfly. Her teacher says the lesson's facts (a general fact is a grown-up's): a butterfly
+// changes a great deal, and a hen never turns back into a chick. The narrator never says the caterpillar is gone, only that she
+// could not find him. The butterfly comes out of a chrysalis, never a cocoon, and it is the kind whose caterpillar is striped,
+// whose chrysalis is green and hangs, and whose wings are orange. It is not the lesson's own scene (a caterpillar on a leaf in a
+// garden, a boy and his grandpa) nor Caterpillars on the table (paper caterpillars and ways to make six). Cares: nothing dies and
+// no egg is in the story; nobody touches the caterpillar, the chrysalis or the butterfly; her teacher is beside her in every
+// scene and carries the net house outside. Winona is a one-off of this story.
+STORIES['how-living-things-change'] = {
+  about: 'a striped caterpillar in a net house on the classroom shelf, the morning a girl cannot find him, and a little green shape that hangs as still as a leaf',
+  more: [{ serial: 'S4553', after: 1, alt: 'A little green chrysalis hanging from the top of the net house, the girl bending to look under the leaves at the bottom of it, her teacher standing beside her' }, { serial: 'S4554', after: 3, alt: 'An orange butterfly sitting beside an open, empty chrysalis at the top of the net house and slowly opening its wings, the girl looking in with wide eyes, her teacher beside her' }, { serial: 'S4555', after: 4, alt: 'The girl pointing at the orange butterfly in the net house with a big smile, her teacher kneeling beside her and smiling' }, { serial: 'S4556', after: 6, alt: 'The orange butterfly flying up out of the open net house above the grass, the girl waving up at it, her teacher holding the net house open beside her' }],
+  title: 'Looking for Stripes', art: 'S4552', cast: [],
+  alt: 'A small girl looking into a net house on a classroom shelf at one striped caterpillar on a green leaf, her teacher standing beside her',
+  words: [
+    'A striped caterpillar lived in a net house on the classroom shelf. Winona named him Stripes, and she visited him every morning.',
+    'Stripes ate leaf after leaf, and he grew fat. One morning, Winona could not find him. A little green shape hung from the top of the net, as still as a leaf.',
+    'Where did Stripes go? she asked. That green shape is a chrysalis, said her teacher. Let\'s keep watching.',
+    'They watched it day after day. At last, one morning, the chrysalis was open and empty, and a butterfly sat beside it, opening its orange wings.',
+    'Winona looked at the empty chrysalis, and then at the butterfly. That is Stripes! she said. First he was a caterpillar, then he became a chrysalis, and now he is a butterfly!',
+    'He is, said her teacher, and a butterfly changes a great deal. Will he turn back? asked Winona. No, said her teacher. A hen never turns back into a chick, and he will not turn back either.',
+    'Outside, they opened the net house, and up flew the butterfly. Goodbye, Stripes! called Winona. You look so different now!',
+    'Living things change as they live, and the changes come in order.',
+  ],
+  audio: [
+    '[warmly] A striped caterpillar lived in a net house on the classroom shelf. [calmly] Winona named him Stripes, and she visited him every morning.',
+    '[calmly] Stripes ate leaf after leaf, and he grew fat. [worried] One morning, Winona could not find him. [slowly] A little green shape hung from the top of the net, as still as a leaf.',
+    '[in a soft, serious voice, worried] Where did Stripes go? she asked. [in a calm, bright voice, kindly] That green shape is a chrysalis, said her teacher. Let\'s keep watching.',
+    '[slowly] They watched it day after day. [surprised] At last, one morning, the chrysalis was open and empty, and a butterfly sat beside it, opening its orange wings.',
+    '[pause] [calmly] Winona looked at the empty chrysalis, and then at the butterfly. [in a soft, serious voice, delighted] That is Stripes! she said. First he was a caterpillar, then he became a chrysalis, and now he is a butterfly!',
+    '[in a calm, bright voice, warmly] He is, said her teacher, and a butterfly changes a great deal. [in a soft, serious voice, curious] Will he turn back? asked Winona. [in a calm, bright voice, kindly] No, said her teacher. A hen never turns back into a chick, and he will not turn back either.',
+    '[cheerful] Outside, they opened the net house, and up flew the butterfly. [in a soft, serious voice, calling out] Goodbye, Stripes! called Winona. You look so different now!',
+    '[slowly, warmly] Living things change as they live, and the changes come in order.',
+  ],
+};
+// Stony will not eat (what-living-things-need): on a walk with her mom a girl finds a smooth gray rock as big as her two hands
+// and makes it her pet. A pet needs things, so she gives it what she knows a living thing needs, a dish of water, a cracker, and a
+// shelter made from a shoebox with the lid off so that it has air. In the morning the dish is still full and the cracker is still
+// there, and she asks if her rock is sick. Then she sees a little brown bird outside the window drink from a puddle, peck up
+// a bite to eat and fly to its nest, and she is the one who says it: the bird is living, so it needs water, food, air and shelter, and
+// her rock is not living and needs nothing at all. Her mom says only that she is right, and
+// the two of them carry the dish of water outside for the birds. The four needs are the lesson's four, in its order, the nest is
+// the bird's shelter as the lesson has it, and the rock is the lesson's own thing that is not living. It is not the lesson's own
+// scene (a bird at a birdbath in a park), nor Who can lift an elephant? (a little rock on a balance), nor kindergarten's The bean
+// on the windowsill. Cares: the rock is as big as her two hands, too big for a mouth; her mom is with her on the walk and when the
+// dish goes outside; nobody touches the bird, and nobody eats the cracker that sat out all night. Verity is a one-off of this story.
+STORIES['what-living-things-need'] = {
+  about: 'a smooth gray rock that a girl makes her pet, the dish of water and the cracker it never touches, and a little brown bird outside the window',
+  more: [{ serial: 'S4563', after: 1, alt: 'The gray rock sitting in an open shoebox on the floor with a little dish of water and one cracker beside it, the girl kneeling by the shoebox and smiling, her mom watching from a chair' }, { serial: 'S4564', after: 2, alt: 'The girl pointing at the full dish of water and the cracker beside the gray rock in its shoebox with her eyebrows up, her mom bending down beside her' }, { serial: 'S4565', after: 3, alt: 'A little brown bird drinking from a puddle on the grass outside a window, a tree with a nest in it behind the bird, the girl and her mom watching through the window with the gray rock in its shoebox beside them' }, { serial: 'S4566', after: 5, alt: 'The girl setting the dish of water down on the grass under the tree with her mom kneeling beside her, a little brown bird watching from a low branch' }],
+  title: 'Stony will not eat', art: 'S4562', cast: [],
+  alt: 'A small girl holding a smooth gray rock in both hands on a park path, her mom walking right beside her',
+  words: [
+    'On a walk with Mom, Verity found a smooth gray rock, as big as her two hands. You are my pet, she told it, and your name is Stony.',
+    'At home, she gave Stony a dish of water and a cracker. She made him a shelter from a shoebox, with the lid off so that he had air.',
+    'In the morning, the dish was still full, and the cracker was still there. Stony will not eat or drink! said Verity. Is he sick, Mom?',
+    'Just then, a little brown bird landed outside the window. It drank from a puddle and pecked up a bite to eat. Then it flew to its nest.',
+    'Verity looked at the bird, and then at Stony. The bird is living, she said, so it needs water, food, air and shelter. But Stony is not living. He needs nothing at all!',
+    'That is right, said Mom, and she laughed out loud. So they carried the dish of water outside for the birds. Stony sat on the shelf and needed nothing.',
+    'Animals and people need water, food, air and shelter. A rock is not living, so it needs no water, no food and no air.',
+  ],
+  audio: [
+    '[warmly] On a walk with Mom, Verity found a smooth gray rock, as big as her two hands. [in a sweet, sure voice, delighted] You are my pet, she told it, and your name is Stony.',
+    '[cheerful] At home, she gave Stony a dish of water and a cracker. [calmly] She made him a shelter from a shoebox, with the lid off so that he had air.',
+    '[calmly] In the morning, the dish was still full, and the cracker was still there. [in a sweet, sure voice, worried] Stony will not eat or drink! said Verity. Is he sick, Mom?',
+    '[pause] [surprised] Just then, a little brown bird landed outside the window. [calmly] It drank from a puddle and pecked up a bite to eat. Then it flew to its nest.',
+    '[thoughtful] Verity looked at the bird, and then at Stony. [in a sweet, sure voice, thoughtful] The bird is living, she said, so it needs water, food, air and shelter. [in a sweet, sure voice, surprised] But Stony is not living. He needs nothing at all!',
+    '[in a light, gentle voice, warmly] That is right, said Mom, [warmly] and she laughed out loud. [calmly] So they carried the dish of water outside for the birds. Stony sat on the shelf and needed nothing.',
+    '[slowly, warmly] Animals and people need water, food, air and shelter. A rock is not living, so it needs no water, no food and no air.',
+  ],
+};
+// End of pass OO (writer WA2).
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

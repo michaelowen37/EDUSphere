@@ -477,7 +477,7 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK3.V.A.9', text: 'Child uses objects or pictorial models to represent real world addition problems up to 5 with support.', moduleIds: ['one-more-one-fewer'] },
       { framework: 'TEKS', code: 'PK3.V.A.10', text: 'Child uses objects or pictorial models to represent real world subtraction problems up to 5 with support.', moduleIds: ['one-more-one-fewer'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.6', text: 'Understands addition as adding to and understands subtraction as taking away from.', moduleIds: ['one-more-one-fewer'] },
-      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['red-and-blue', 'yellow-and-green', 'shadow-play', 'look-up-at-the-sky', 'push-and-pull', 'what-is-the-weather'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['red-and-blue', 'yellow-and-green', 'shadow-play', 'look-up-at-the-sky', 'push-and-pull', 'what-is-the-weather', 'care-for-a-living-thing'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['red-and-blue', 'yellow-and-green', 'find-the-match', 'match-the-animals'] },
       // Pass OM (engineer E2): Our class graph reads a picture graph's data with the voice as the adult assistance and draws a conclusion,
       // which row has more, in part (its 36 to 48 month progression; the child's own simple descriptions of results in talk are the child's own).
@@ -661,6 +661,9 @@ const PREK_TAUGHT = [
       // light and night dark, and the weather changing in one day, each observed in a picture with support, in part (the seasons wait for
       // pre-K 4's Day, night and the seasons, and observing the real weather is the child's own, which the turn asks for with a grown-up;
       // EARMARKS E12); it joins the P-SCI 1 row above.
+      // Pass OO (engineer EA5): VI.C.3 at both ages, in part, by Care for a living thing (what a plant and a pet need from us, with a grown-up)
+      // and What living things need (water, food, air and shelter, and a plant's water, light and air).
+      { framework: 'TEKS', code: 'PK3.VI.C.3', text: 'Child explores caring for plants or animals with adult support.', moduleIds: ['care-for-a-living-thing'] },
       { framework: 'TEKS', code: 'PK3.VI.D.3', text: 'Child observes changes in weather, day and night, and seasons with support.', moduleIds: ['what-is-the-weather'] },
       { framework: 'TEKS', code: 'PK3.VI.C.1', text: 'Child explores the characteristics of living organisms.', moduleIds: ['animal-sounds'] },
       { framework: 'TEKS', code: 'PK3.VII.B.3', text: 'Child identifies family, school, and community helpers.', moduleIds: ['people-and-events'] },
@@ -861,8 +864,9 @@ const PREK_TAUGHT = [
       // Pass ON (engineer E2): Day, night and the seasons, day and night taking turns as a pattern, the four seasons in order and round
       // again, what each season often brings, and the weather changing in one day, each recognized by a tap, in part (the child's own
       // recognizing of the real days, nights, weather and seasons waits, EARMARKS E13); it joins the P-SCI 1 row below.
+      { framework: 'TEKS', code: 'PK4.VI.C.3', text: 'Child recognizes how living organisms need water, food, air, and/or shelter to live and grow.', moduleIds: ['what-living-things-need'] },   // pass OO (engineer EA5), in part
       { framework: 'TEKS', code: 'PK4.VI.D.3', text: 'Child recognizes patterns and changes in weather, day and night, and seasons.', moduleIds: ['day-night-seasons'] },
-      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['colours', 'where-shadows-fall', 'sun-moon-clouds-stars', 'start-stop-turn', 'day-night-seasons'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['colours', 'where-shadows-fall', 'sun-moon-clouds-stars', 'start-stop-turn', 'day-night-seasons', 'what-living-things-need'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['match-the-vehicles', 'match-the-things', 'match-the-land-animals', 'which-is-heavier'] },
       // Pass OM (engineer E2): Reading a picture graph reads a graph's data, draws conclusions and communicates a result in a sentence, in part
       // (its 48 to 60 month progression; comparing results to a prediction, new questions or designs, and the child's own communicating wait).

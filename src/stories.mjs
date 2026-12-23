@@ -13710,6 +13710,9 @@ export const COLOR_PAGES = {
   'push-and-pull': ['D381', 'A little wagon with a long handle, a big ball and a cardboard box sitting together on a rug, drawn as an outline to color'],
   'start-stop-turn': ['D382', 'A big ball rolling across the grass toward a little brick wall, three short lines behind it to show it rolling, and a toy car on the grass nearby, drawn as an outline to color'],
   'what-is-the-weather': ['D383', 'A little house with a pointed roof beside a round tree, two puffy clouds with big raindrops falling from them, and an open umbrella resting tipped on its side on the grass beside a puddle, drawn as an outline to color'],
+  // Care for a living thing's and What living things need's coloring pages (pass OO, engineer EA5).
+  'care-for-a-living-thing': ['D393', 'A leafy plant in a pot on a low table beside a little watering can, and a cat sitting on the floor next to a full food bowl and a full water bowl, drawn as an outline to color'],
+  'what-living-things-need': ['D394', 'A bird standing in the grass beside a small round pond, a tree with one big nest on its low branch, and a round sun and one puffy cloud above, drawn as an outline to color'],
   'day-night-seasons': ['D384', 'A big tree in fall with four big leaves falling from it, a little pile of leaves on the grass under it, a bench beside it and one puffy cloud above, drawn as an outline to color'],
 };
 

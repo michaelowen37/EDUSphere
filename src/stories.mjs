@@ -14392,6 +14392,10 @@ export const COLOR_PAGES = {
   'places-at-school': ['D409', 'A row of three open school cubbies side by side, a coat hanging on a hook in the first, a backpack hanging in the second and a pair of rain boots standing in the third, drawn as an outline to color'],
   'hills-rivers-and-parks': ['D410', 'A round hill with one tree on top, and a river running along through the grass in front of it, drawn as an outline to color'],
   'find-it-on-a-map': ['D411', 'A classroom seen from above, a round rug with stripes on one side and a table with four chairs on the other, and a shelf of books along the wall, drawn as an outline to color'],
+  // Two flags and a promise's and Our class votes' coloring pages (pass OO, engineer EC4): the Texas flag, one star, one tall band and two
+  // stripes, all of it easy to draw exactly, with a heart for the pledge; and a vote, five dots to three.
+  'our-flags-and-our-promise': ['D412', 'A flag on a short pole with one tall band and one big star beside the pole and two wide stripes beyond it, and a big heart next to the pole, drawn as an outline to color'],
+  'our-class-votes': ['D413', 'A big picture book with a bear face on its cover beside a big picture book with a truck on its cover, five round dots in a row under the first and three round dots in a row under the second, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

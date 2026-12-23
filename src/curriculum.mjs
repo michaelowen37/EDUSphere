@@ -989,6 +989,11 @@ const PREK_TAUGHT = [
       // places near the child's own home, and a map or a photo of a place the child knows wait for a grown-up; EARMARKS E13).
       { framework: 'TEKS', code: 'PK4.VII.C.1', text: 'Child identifies, describes, and represents familiar places and geographic features in the environment such as landforms, bodies of water, and landmarks through drawings, creation of models, and play.', moduleIds: ['hills-rivers-and-parks'] },
       { framework: 'TEKS', code: 'PK4.VII.C.2', text: 'Child explores and uses basic geography tools and resources such as maps, photographs, and classroom diagrams to locate or identify familiar places.', moduleIds: ['find-it-on-a-map'] },
+      // Pass OO (engineer EC4): Two flags and a promise and Our class votes, the citizenship outcomes read in
+      // docs/standards/tea-pk4-2027-recommended.txt and held word for word: VII.D.1 whole, VII.D.2 and VII.D.3 in part (the lessons' sources say how).
+      { framework: 'TEKS', code: 'PK4.VII.D.1', text: 'Child identifies the United States and Texas flag.', moduleIds: ['our-flags-and-our-promise'] },
+      { framework: 'TEKS', code: 'PK4.VII.D.2', text: 'Child recites the Pledge of Allegiance to the United States flag and the Texas flag and observes a moment of silence.', moduleIds: ['our-flags-and-our-promise'] },
+      { framework: 'TEKS', code: 'PK4.VII.D.3', text: 'Child engages in voting as a method for group decision-making and solving problems such as choosing a book, game, or snack.', moduleIds: ['our-class-votes'] },
       // Pass OA (engineer A): pre-K 4's Self-Concept lessons, each code read in docs/standards/tea-pk4-2027-recommended.txt and on
       // headstart.gov (docs/standards), held word for word: I.A.1 whole in My space and your space; I.A.2 and P-SE 9 in part in both
       // lessons (attributes there, preferences in I can, and I am learning); I.A.3 and P-SE 10 in part (the lessons' sources say how).

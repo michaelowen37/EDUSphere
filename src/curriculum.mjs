@@ -606,7 +606,7 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK3.I.C.2', text: 'Child participates in roles and responsibilities as a member of the classroom community with adult assistance.', moduleIds: ['classroom-helpers'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.3', text: 'Appropriately handles and takes care of classroom materials.', moduleIds: ['clean-up-time'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.2', text: 'Follows classroom rules and routines with increasing independence.', moduleIds: ['clean-up-time', 'rules-at-school'] },
-      { framework: 'CCSS', code: 'ELOF.P-SE.11', text: 'Has sense of belonging to family, community, and other groups.', moduleIds: ['classroom-helpers'] },
+      { framework: 'CCSS', code: 'ELOF.P-SE.11', text: 'Has sense of belonging to family, community, and other groups.', moduleIds: ['classroom-helpers', 'things-my-family-does'] },
       // Pass OB (engineer R): Rules at school, PK3 I.B.1.a in part and I.B.1.c whole (the rows of I.B.1.a and P-ATL 2 above, beside Clean-up time), IX.C.1 and IX.C.2 in part (its routine's hand
       // washing and its rules that keep us safe), and Head Start's P-ATL 2 and P-PMP 4 in part and P-ATL 4 and P-ATL 5 whole, by their
       // 36 to 48 month progressions (EARMARKS E12 and the 2027 map's rows I and IX), each held word for word to docs/standards; the
@@ -700,6 +700,11 @@ const PREK_TAUGHT = [
       // the P-SCI 1 row above.
       { framework: 'TEKS', code: 'PK3.VI.C.2', text: 'Child explores how living organisms change and grow.', moduleIds: ['babies-grow-up'] },
       { framework: 'TEKS', code: 'PK3.VII.B.3', text: 'Child identifies family, school, and community helpers.', moduleIds: ['people-and-events'] },
+      // Pass OO (engineer EC1): People I know, five made people known by name, face and hair, and Things my family does, one made family's food, music
+      // and clothes on its three days, each in part (the child's own name, people and family are the child's own to tell; EARMARKS E12);
+      // the second joins the P-SE 11 row above.
+      { framework: 'TEKS', code: 'PK3.VII.A.1', text: 'Child recognizes self and familiar people by stating their own name, naming others, or identifying self and others in photos.', moduleIds: ['people-i-know'] },
+      { framework: 'TEKS', code: 'PK3.VII.A.2', text: 'Child recognizes characteristics of family traditions, cultural influences, and community celebrations, including food, music, and clothing.', moduleIds: ['things-my-family-does'] },
       { framework: 'TEKS', code: 'PK3.VII.A.3', text: 'Child shows awareness of daily events and routines such as daily visual schedule and morning and bedtime routines.', moduleIds: ['things-that-happen'] },
       // Pass MV: My voice goes up and down, PK3 II.C.2 (EARMARKS E12, the standards review of Domain II).
       { framework: 'TEKS', code: 'PK3.II.C.2', text: 'Child mimics and begins to use intonation (changes in pitch or stress) in spoken language', moduleIds: ['voice-up-and-down'] },
@@ -980,6 +985,9 @@ const PREK_TAUGHT = [
       // Pass OA's fix round (fix engineer FA, round one's LO SC6): My space and your space teaches what is the same and what is different
       // about two pairs of children's personal characteristics, so it cites pre-K 4's VII.A.1 in part (its sources say what waits).
       { framework: 'TEKS', code: 'PK4.VII.A.1', text: 'Child identifies and describes similarities and differences between self, classmates, families, and others, including personal characteristics.', moduleIds: ['my-space-your-space'] },
+      // Pass OO (engineer EC1): How families celebrate, what two made families do the same and differently on a yearly family day, in part (the
+      // child's own family's, told, is the child's own; EARMARKS E13); it joins the P-SE 11 row below.
+      { framework: 'TEKS', code: 'PK4.VII.A.2', text: 'Child identifies similarities and differences in characteristics of family traditions cultural influences, and community celebrations, including food, music, and clothing.', moduleIds: ['alike-and-different-families'] },
       // Pass OA (engineer B): When it is hard and Stay with it, PK4 I.A.4, I.B.3.a and I.B.3.b, and Head Start's P-ATL 6, P-ATL 7 and P-ATL 9
       // with their 48 to 60 month progressions (EARMARKS E13 and the 2027 map's row I), each held word for word to docs/standards.
       { framework: 'TEKS', code: 'PK4.I.A.4', text: 'Child shows initiative in trying new activities and demonstrates persistence when attempting to overcome obstacles or challenges.', moduleIds: ['when-it-is-hard'] },
@@ -992,7 +1000,7 @@ const PREK_TAUGHT = [
       // and P-ATL 3 with their 48 to 60 month progressions (EARMARKS E13 and the 2027 map's row I), each held word for word to docs/standards.
       { framework: 'TEKS', code: 'PK4.I.C.2', text: 'Child participates in roles and responsibilities as a member of the classroom community.', moduleIds: ['our-classroom-jobs'] },
       { framework: 'TEKS', code: 'PK4.I.B.1.b', text: 'Child uses, cares for and returns classroom materials with increasing independence.', moduleIds: ['take-care-of-things'] },
-      { framework: 'CCSS', code: 'ELOF.P-SE.11', text: 'Has sense of belonging to family, community, and other groups.', moduleIds: ['our-classroom-jobs'] },
+      { framework: 'CCSS', code: 'ELOF.P-SE.11', text: 'Has sense of belonging to family, community, and other groups.', moduleIds: ['our-classroom-jobs', 'alike-and-different-families'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.3', text: 'Appropriately handles and takes care of classroom materials.', moduleIds: ['take-care-of-things'] },
       // Pass OB (engineer R): Remember the rules, PK4 I.B.1.c whole (and I.B.1.a in part, above), IX.C.1 and IX.C.2 in part (its rules that
       // keep everyone safe and its routine's hand washing), and Head Start's P-ATL 2 and P-PMP 4 in part and P-ATL 4 and P-ATL 5 whole, by

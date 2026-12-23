@@ -165,6 +165,9 @@ const PICTURE_NAMES = {
   // names every thing its picture is about by its own word (oo9Heard, oo9Nouns); that the picture shows what the line says of it, the rules
   // test's truth judge reads (oo9tLesson).
   fix: { every: true, unnamed: (h, said) => L.oo9Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo9Heard(t)})\\b`, 'i').test(said)).map((t) => `the ${t}`) },
+  // People, pictures of two people, and a family's food, music, clothes and days (pass OO, engineer EC1: People I know, Things my family
+  // does and How families celebrate): a line names everyone and everything its picture shows, by op1Heard and op1Nouns.
+  folk: { every: true, unnamed: (h, said) => L.op1Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.op1Heard(t)})\\b`, 'i').test(said)).map((t) => L.op1Said(`folk:${t}`)) },
 };
 // Every other kind a lesson line shows, with its reason: none is a drawn thing a word names. A pair and a row are on neither list, since
 // they only hold other pictures, which the judge walks into.

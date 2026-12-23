@@ -66122,6 +66122,153 @@ export const WONDER = [
     ],
     closing: 'Think of a ride you loved. What do you still have from it?',
   },
+  // Pass OO (writer WC2), for Places at school: the lesson says that we know a place by what is there and by what we do there,
+  // and this asks whether one book and one reader make a book corner of a bed. It says "the book corner" and "your bed", so a
+  // child who goes to no school can answer it. The worked claims: a child's whole shelf of books laid out over a bed leaves no
+  // room on it for the child; a patch of sun on a rug slides a little way over a morning, so two readers who want to stay in it
+  // scoot after it; and a kitchen table is in use again at supper. Each voice has a point of its own: a place needs room for the
+  // one who uses it, a place can be a feeling that moves, a place is made by the care we take of it, and a place can hold a job
+  // for an afternoon.
+  {
+    id: 'w-early-book-in-my-bed',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'The book corner has lots of books. You look at one book in your bed. Is your bed a book corner now?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I laid my books all over my bed. No room for me! Technically, a book corner needs a reader\'s spot too.' },
+      { voice: 'An artist says', says: 'Mom and I read in a patch of sun on the rug. The sun moved, so we scooted! I think my book corner moves.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother kept her Bible on one little table. Nobody set a cup there! I believe a place is made by how we treat it.' },
+      { voice: 'A skeptic says', says: 'I took my truck book under the kitchen table. Then supper came! I think it was a book corner until supper, then a table.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I had a shelf of books in my room, and my favorite one was about bugs. One night I asked my dad a question. If I looked at my bug book in bed, was my bed a book corner? My dad said that we could find out what a book corner needs. So we carried every book from my shelf to my bed. We laid them out all over the blanket, and we counted twenty of them. Now my bed had lots of books, just as the book corner at school did! Then I tried to climb in with my bug book. There was no room for me at all. I had to sit on the floor, and my dad laughed. Technically, we had made a very good place for books. We had not made a good place for a reader. So we tried it another way. We put the books back on the shelf, and we kept only three on the bed. My dad sat beside me, and I had room for my legs and my pillow. That was much nearer to a book corner, I thought. I learned that a place needs more than its things. It needs a spot for the person who uses them.' },
+      { voice: 'An artist', says: 'My mom and I liked to read on the rug in the front room. One winter morning, a patch of sun lay on that rug, bright and warm and shaped like the window. We sat down right in it with my book about a fox. The sun made the pages glow, and it warmed my toes. I thought that it was the best book corner in the whole world! But the patch of sun did not stay put. By the time the fox found his den, the bright edge had slid away from us, and my toes were in the shade. So my mom and I scooted over, and we opened the next book. A while later, we scooted again. We followed that sun all morning, one book after another, a little way across the rug. I asked my mom where our book corner really was. Was it the place where we had started, or the place where we ended? She said that she did not know, and she asked me what I thought. I think that my book corner was the warm, bright feeling, and not a spot on the floor. It moved when the sun moved. After that, I looked for the sunny patch first, and then I went to get my book.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother kept her big Bible on a little table by the window in her front room. Nothing else was allowed to sit on that table. Nobody set down a cup there, or a hat, or the mail. One day I put my rag doll on it, and my grandmother lifted her off gently and handed her back to me. I asked her why the table was only for the one book. It was a plain table, with one short leg and a folded paper under it. She said that the table was nothing special until we made it so. We made it special by what we kept there, she said, and by what we would not put there. In the evening she sat beside it and read, and I sat on the floor by her chair. I believe that this is how a place becomes what it is. The things in it matter, and what we do there matters too. But the care that we take of it matters most of all. After that day, I had a place like that of my own. I kept my one picture book on the low stool beside my bed, and I let nothing else sit there, not even my doll.' },
+      { voice: 'A skeptic', says: 'My big brother told me that a book corner has to be a corner, with lots of books in it. I was not so sure about that. So one afternoon I took my truck book under the kitchen table, to test it. It was a good place for a book. The tablecloth hung down on two sides, and the light came in soft. I looked at every truck on every page. I told my dad, who was peeling potatoes at the counter, that I had made a book corner. He said that it looked like one to him. Then it was time for supper. Chairs scraped in, and feet came under the table, my dad\'s big ones and my little sister\'s small ones. My brother\'s feet took up most of the room. My book corner was a table again, and I had to come out and eat. So was it a book corner, or was it not? I think that it was one for a while. It had a book in it, and a boy who was looking at the book. When the boy and the book left, it went back to its other job. I think that a place can have one job most days and a different job for an afternoon.' },
+    ],
+    closing: 'Where do you like to look at a book?',
+  },
+  // Pass OO (writer WC2), for Hills, rivers and parks: the lesson says that a landmark is easy to see and stays in one place,
+  // and that a bird, a car and a cloud are not landmarks because they go away. This asks about a person. The worked claims: a
+  // water tower is in the same place on seven mornings out of seven and a mail carrier is not; one red scarf is easy to find in
+  // a green park; and a grown-up sitting down in a brown coat is hard to pick out from far off, while the biggest tree in the
+  // park is not. Each voice has a point of its own: people have places to go, a person who sits still in a bright color can be
+  // a landmark for an afternoon, a person can show us where we belong, and a person is what we look for, so the tree is the
+  // landmark. A grown-up can see the child in every voice, and no voice tells a child what to do when lost.
+  {
+    id: 'w-early-can-a-person-be-a-landmark',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'A landmark is easy to see, and it stays in one place. Can a person be a landmark?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Each morning, Dad and I looked out our window. The tower never moved, but the mail carrier did! Technically, people do not stay put.' },
+      { voice: 'An artist says', says: 'Mom sat on the park bench in her red scarf. I ran, and then I looked for red! I think Mom was my landmark.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother sat in her porch chair every evening. I looked up, and there she was! I believe some people are landmarks for the heart.' },
+      { voice: 'A skeptic says', says: 'Grandpa waited by the big oak, and I ran back. I think the oak was my landmark. Grandpa was what I wanted to find!' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad and I had a window at the front of our house, and I liked to stand at it after breakfast. From there we could see a tall water tower, far off over the roofs. We could see our mail carrier too, in her bright blue coat. I asked my dad which one was the better landmark. The mail carrier was much closer, and her coat was easy to see. My dad said that we could keep track and find out. So every morning for a week, I stood at the window, and he wrote down what I saw. The water tower was in the very same spot on all seven mornings. The mail carrier was at our gate on one morning, and across the street on the next. On two mornings she had already gone by, and I did not see her at all. On Sunday she did not come. Technically, she was easy to see, and that is only half of what a landmark needs. The other half is staying in one place, and people have places to go. I was glad that she did, since she brought our mail. But if a friend wanted to find our street, I would tell him to look for the tower.' },
+      { voice: 'An artist', says: 'My cousin and I ran races in the park, from the bench to the round tree and back again. My mom sat on that bench with her book, and she wore her long red scarf. The park was big and green, and there were lots of benches in it. When I got to the tree, I turned around, and for a moment every bench looked the same! Then I saw a spot of red. That was my mom, and I ran straight to it. I did the same thing on every race. I looked for the red, and the red was right where I had left it. On the way home, I told my mom that she had been my landmark. She laughed, and she said that she had only been sitting down. But I think that sitting down is how you do it. A landmark is easy to see, and my mom was the only red thing in all that green. A landmark stays in one place, and she did not get up until we were done. I think that a person can be a landmark for one afternoon, with a bright scarf and a good book. The next day, I painted a green park with one small red dot in it.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother sat in the same chair on her porch every evening, after the supper dishes were done. She had her shawl around her shoulders and her prayer book in her lap. I played in the yard with my sister until the light got low. Our game took us all over, behind the pear tree and around the shed and along the fence. Sometimes I forgot where I was in the game. Then I would look up, and there was the porch, and there was my grandmother in her chair. I knew right away where I was. I was at my grandmother\'s house, and it was almost time to come in. She was not tall, the way a tower is, and nobody far away could have seen her. But she was the first thing that I looked for. I asked her once why she sat in the same place each night. She said that she liked to pray where she could see us, and that she wanted us to know where to find her. I believe that some people are landmarks for the heart. They do not show us where the park is, or the road. They show us where we belong. I believe that she was given to me for that.' },
+      { voice: 'A skeptic', says: 'My grandpa took my big brother and me to the park one Saturday. Before we ran off, he pointed at a big oak tree by the path. He said that he would be sitting under that tree the whole time, and that we should come back to it. I asked him why we needed the tree. Could we not just come back to him? He said to try it and see. So my brother and I ran to the sandbox, where my grandpa could still see us. I looked back, and I could not pick him out at all. He was sitting down, in a brown coat, and he looked like everybody else\'s grandpa. But I could see the oak. It was the biggest tree in the park, and it stuck up over everything. We ran to the oak, and there he was, right under it, with his newspaper. So was my grandpa the landmark? I do not think that he was. I think that the oak was the landmark, and my grandpa was what I wanted to find. A landmark is what you look for first, when the one that you want is too small to see. I told him so, and he said that he had been called worse things than small.' },
+    ],
+    closing: 'Who do you know that sits in the same spot every day?',
+  },
+  // Pass OO (writer WC2), for Find it on a map: the lesson's map shows the rug, the table, the shelf, the sink and the door, which
+  // stay where they are, and a star shows where the teddy is. This asks about a thing that will not stay. The worked claims: a
+  // star drawn for a cat is right only until the cat walks off, so it shows one moment; a dotted line can show everywhere a cat
+  // walked; and an old cat that sleeps in one warm place is on her star three days out of three. Each voice has a point of its
+  // own: a star shows a moment, a map can show a walk, somebody knows where each small thing is though we hold no map of it,
+  // and a map is as good as the thing on it is still. The faith voice gives her grandmother's words, that not one sparrow is
+  // forgotten by God (Luke 12:6), as her grandmother's.
+  {
+    id: 'w-early-cat-on-the-map',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'A map shows where the rug and the table are. A cat walks all around the room. Can a map show where the cat is?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I drew a map of my aunt\'s room, with a star for her cat. The cat walked off! Technically, my star showed one moment.' },
+      { voice: 'An artist says', says: 'I drew a dotted line on my map, everywhere the cat walked. What a tangle! I think a map can show a walk.' },
+      { voice: 'A grandparent of faith says', says: 'I looked everywhere for our cat. At bedtime, she was asleep on my bed! I believe God keeps track of each small thing.' },
+      { voice: 'A skeptic says', says: 'My map had a star on the couch for Grandpa\'s old cat. Next day, same spot! I think maps work for sleepy cats.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My aunt had a gray cat, and one afternoon my dad and I made a map of my aunt\'s front room. We drew it from above, the way a bird would see it. I drew the round rug and the long sofa, and my dad drew the door. Then I wanted to put the cat on the map. She was sitting on her blue cushion, so I drew a star on the cushion. I held the map up to show my aunt. But when I looked back, the cushion was empty! The cat walked off while my back was turned, and now she was over by the door. So I rubbed out my star, and I drew a new one by the door. By the time I had finished it, she was under the table. I drew four stars that afternoon, and not one of them was right for long. The rug never moved, and neither did the sofa. My dad asked me what my stars did show. I thought about it, and then I knew. Technically, each star showed one moment. It was true when I drew it. So my dad wrote the time beside my last star, and then the map was right again. It did not say where the cat is. It said where she was at three o\'clock.' },
+      { voice: 'An artist', says: 'From our kitchen window, my mom and I liked to watch the cat next door. One morning I had a big sheet of paper, and I drew our yard on it from above. I drew the fence as a long line, and the bush as a green circle, and the back step as a little box. Then the cat jumped down from the fence. I wanted her on my map, but she would not hold still. So I did not draw the cat at all. I drew where she went. I made a dotted line from the fence to the bush, and my pencil followed her around it two times. The line went along to the step, where she sat and washed one paw. Then it ran back to the fence again. When she was gone, I looked at my paper. What a tangle it was! It looked the way yarn does when it spills out of a basket. My mom said that she could see the whole morning in it. I think that a map can show more than where things are. It can show a walk, if you draw the walk as a line. The cat was not on my map anywhere. But everywhere the cat walked was on it.' },
+      { voice: 'A grandparent of faith', says: 'We had a cat when I was small, and she was never where I looked for her. One evening I wanted her on my lap, and I went all over the house. I looked behind the stove, and under my father\'s chair, and in the basket of wash. I could not find her anywhere. My grandmother was sewing at the table, and I asked her how I could know where the cat was. I wished out loud for a map with the cat on it. My grandmother said that no map of ours could keep up with a cat. Then she told me something that I liked. She said that not one sparrow is forgotten by God, and that she supposed a cat was not forgotten either. Somebody knew where our cat was, even if we did not. I thought about that for a while. It meant that the cat was not lost. She was only out of my sight. I went up to bed without her, and I said my prayers. When I got to my bed, there she was, curled up asleep on my pillow! I believe that God keeps track of each small thing. I do not need to hold the whole map myself.' },
+      { voice: 'A skeptic', says: 'My grandpa had an old cat, and I made a map of his front room to show where she was. I drew the room from above, with his chair and the couch and the door. I put a star on the couch, since that was where the cat was sleeping. My big brother looked at it, and he said that my map was no good. A cat moves, he said, so the star would be wrong by tomorrow. That sounded right to me. But I wanted to check it. The next day, I took my map back to my grandpa\'s house. I stood at the door of the front room, and I looked at my star. Then I looked at the couch. There she was, in the very same spot, asleep! I checked the day after that, and the day after that. She was on the couch three days out of three. So was my brother wrong? I think that he was right about most cats. A map cannot keep up with a cat that runs around. But my grandpa\'s cat was very old, and she liked one warm place. I think that a map is as good as the thing on it is still. My grandpa said that I should put a star on his chair, too.' },
+    ],
+    closing: 'Think of a pet or a bird you know. Where does it like to be?',
+  },
+  // Pass OO (writer WC2), for Two flags and a promise: the lesson says that a moment of silence is a quiet time to think, and that
+  // nobody talks. This asks whether it is quiet inside a child's head too. It asks nothing about a pledge, which some families
+  // choose not to say. The worked claims: a child who tries to think of nothing for one minute finds that thoughts come in by
+  // themselves; a picture made in the head has no words in it; and a child told to be still stops talking before the feet and
+  // the fingers stop. Each voice has a point of its own: a head has no off switch, so let each thought go by; a head is quiet
+  // when it paints; the quiet outside makes room for a prayer inside; and quiet comes one part at a time. No voice tells a
+  // child what the quiet time is for, beyond the lesson's own words.
+  {
+    id: 'w-early-quiet-inside-my-head',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'A moment of silence is a quiet time to think. Nobody talks. Is it quiet inside your head too?',
+    options: ['Yes', 'No', 'Sometimes'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad timed one quiet minute. I tried to think of nothing, and a song came in! Technically, my head has no off switch.' },
+      { voice: 'An artist says', says: 'At quiet time, I made a pond inside my head. No words, only pictures! I think my head gets quiet when it paints.' },
+      { voice: 'A grandparent of faith says', says: 'On our church bench, everyone grew still. I said my prayer without my mouth! I believe a still place leaves room for talking inside.' },
+      { voice: 'A skeptic says', says: 'My mouth got quiet first. My feet kept tapping! Then my feet stopped, and I thought about lunch. I think quiet comes in parts.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My teacher asked us for a quiet minute one morning, and I wanted to do it all the way. I did not want to be quiet only on the outside. I wanted to be quiet inside my head too. At home, I asked my dad to time one minute on his watch. I sat on the kitchen floor, and I shut my eyes, and I tried to think of nothing at all. First I thought about the watch. Then a song from the radio came in, all by itself. After that I wondered what we would have for supper. When my dad said that the minute was up, I had counted three thoughts, and I had not asked for any of them! We tried it again the next night, and I got four. Technically, my head has no off switch. Thoughts come in the way air comes in at a window. My dad said that his head was just the same. So I stopped trying to keep them out. In the next quiet minute at school, I let each thought come in. I looked at it, and I let it go by. That felt quiet enough for me, even with the song.' },
+      { voice: 'An artist', says: 'At my school we had a quiet time after lunch, and I did not like it at first. I had too many words in my head. They went around and around, the way a fly does in a jar. One day I shut my eyes, and I tried something new. I painted a picture inside my head, with no paper and no brush. I started with a pond, and I made it blue. I put a green frog on a rock, and then I gave him a yellow eye. I was so busy with that frog that the words went away. Nobody had told them to go. There was simply no room left for them. When my teacher rang her little bell, I did not want to stop. That afternoon my mom set out my paints, and I painted the blue pond on real paper. It came out nearly the same as the one that I had seen. I think that my head is noisy when it talks and quiet when it paints. A quiet time is not empty for me. It is full of colors, and the colors do not make a sound.' },
+      { voice: 'A grandparent of faith', says: 'On Sunday mornings I sat on our church bench with my family. There was a time in the middle when nobody spoke and nobody sang. Even the babies seemed to know it. The whole room grew so still that I could hear my father breathing. I asked my grandmother afterward what we were supposed to do in that quiet. Were we waiting for something? She said that the quiet was for talking with God, and for listening too. You do not need your mouth for that, she told me. So the next Sunday, I tried it. I kept my lips shut, and I said my prayer inside. I said thank you for the pear tree, and for my rag doll, and for my sister, who had shared her bread with me. It was not quiet inside my head at all! It was full of things that I wanted to say. But it was a different kind of full. Nothing in it was hurrying. I believe that a still place leaves room for a talk on the inside. I believe, too, that somebody is listening to it. My grandmother thought so, and she had been sitting on that bench much longer than I had.' },
+      { voice: 'A skeptic', says: 'My teacher said that it was quiet time, and that everybody should be still. I shut my mouth right away. That part was easy for me. But my friend poked me, and he pointed at my feet. They were tapping on the floor, and I had not even known! So I held my feet still. Then my fingers started to drum on my knees, all by themselves. I sat on my hands to make them stop. Now I was quiet all over, on the outside. And what was going on inside my head? I was thinking about lunch. I was thinking about my truck, and about whether my grandpa would come on Saturday. It was as loud in there as a bus full of kids. So was I being quiet, or was I not? I asked my teacher about it afterward. She said that quiet time is for mouths, and that thinking is what the quiet is for. That made sense to me. But I still think that quiet comes one part at a time. My mouth got there first, and my feet came next, and then my hands. My head came in last. Some days, I am not sure that it comes in at all.' },
+    ],
+    closing: 'Sit very still for a moment. What is the first thing you think about?',
+  },
+  // Pass OO (writer WC2), for Our class votes: the lesson's class votes on a book, a game and a snack, things the friends can do.
+  // This asks whether a vote can decide a thing nobody can do. The worked claims: a bean seed planted on a Monday in a cup of
+  // soil comes up about a week later, whatever day a class votes for; drops on a window run down in wiggly lines, and each one
+  // holds a tiny upside-down picture of what is behind it; a picnic can be moved indoors; and a grandpa asked for a story can
+  // say yes. Each voice has a point of its own: a vote on what will happen is a guess, and we wait and watch; before a thing is
+  // voted away somebody should look at it, since one voter may want to keep it; some things are not ours to pick, and there is
+  // rest in knowing which; and a vote only tells what the voters want, and people do the rest. No person, party or office is
+  // voted on, and no voice says that a prayer for sun went unanswered: the church only wanted a fine day.
+  {
+    id: 'w-early-vote-the-rain-away',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'Friends can vote on which book to read. The one with more votes wins. Could they vote to make the rain stop?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'My class voted that our seed would sprout by Friday. It came up the Monday after! Technically, a seed does not count our votes.' },
+      { voice: 'An artist says', says: 'My friends wished the rain away. I liked its tapping on the roof! I think I would have voted to keep it.' },
+      { voice: 'A grandparent of faith says', says: 'Our church wanted a sunny picnic. It rained! We sang in the hall instead. I believe some things are not ours to pick.' },
+      { voice: 'A skeptic says', says: 'We voted the rain away. It rained on! We voted for a story, and Grandpa read. I think votes only tell what we want.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My class planted one bean seed in a cup of soil, and we set it in the window. That was on a Monday, and my teacher asked us when it would come up. Some of us said Wednesday, and some of us said Friday. We put our hands up for each one, and she counted. Friday got the most hands, so Friday won. I had voted for Friday myself, and I was pleased. We watered the cup every morning, and we looked. Wednesday came, and there was only soil. Friday came, and there was still only soil! My friends were upset, since Friday had won the vote. The little green loop did not push up until the Monday after. Technically, a seed does not count our votes. It could not hear what we had picked, and it could not have hurried if it had. My teacher said that our vote had been a guess, and a fair one. I learned that there are two kinds of questions. One kind asks what we will do, and hands can settle that. The other kind asks what will happen, and for that we have to wait and watch. The bean had the only vote that counted, and it voted for Monday.' },
+      { voice: 'An artist', says: 'It rained for three days once, and everybody at my school was tired of it. At circle time my friends all wished out loud that the rain would stop. One boy said that we should vote on it. Every hand went up but mine. I was not trying to be different. I just had not made up my mind yet. So I went to the window, and I looked at the rain for a while. The drops ran down the glass in wiggly lines, and each one had a tiny upside-down yard inside it. On the roof I could hear its tapping, soft and quick. The yard was shiny all over, and the red slide looked brand new. I think that I would have voted to keep it, at least for one more day! The rain did not stop for my friends, and it would not have stayed for me. A vote cannot do that. But the voting did one good thing. It made me go and look, so that I would know what I wanted. That afternoon my mom set out my paints, and I painted the shiny yard. I used my smallest brush for the rain.' },
+      { voice: 'A grandparent of faith', says: 'Every summer our church had a picnic in the meadow, and everybody wanted a fine day for it. One year the sky was gray from the first light. By the time the baskets were packed, it was raining hard. I stood at the window, and I was mad at the rain. I said that it was not fair, since every one of us had wanted a sunny picnic. My grandmother tied her scarf under her chin. She said that the rain had not asked us, and that it did not have to. The farmers down the road had been hoping for that rain for weeks. Then she told me what I could do about it. The weather is not ours to pick, she said, but the picnic is. So we carried the baskets to the church hall, and the men pushed the long tables together. We ate our bread and cold chicken indoors, and we sang with the rain loud on the roof. It was a very good picnic. I believe that some things are ours to choose, and some things are not. I believe that there is a kind of rest in knowing which is which. My grandmother gave thanks for the food that day, and for the rain too.' },
+      { voice: 'A skeptic', says: 'It rained all one Saturday, and my big brother and I were stuck inside at my grandpa\'s house. My brother said that we should vote for the rain to stop. He put his hand up, and I put my hand up. That was two votes for stopping and none for rain. We looked out of the window, and it was raining just as hard. So I said that maybe the rain needed more votes. We got my grandpa to put his hand up too, and that made three. The rain kept on coming down. My brother said that voting was no good, and he went to lie on the rug. But I was not done yet. I said that we should vote on a story from Grandpa. Two hands went up, and my grandpa laughed, and he went to get the book. So that vote worked, and the first one did not. Why did only one vote work? I thought about it while he read. I think that our hands did not make anything happen, either time. A vote only tells what we want. After that, somebody has to do it. My grandpa could do the story, and nobody could do the rain. It stopped by itself, around supper, and nobody had voted.' },
+    ],
+    closing: 'What would you and your friends like to vote on?',
+  },
+  // End of pass OO (writer WC2), wave C Wonder questions.
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

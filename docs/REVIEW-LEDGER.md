@@ -1718,7 +1718,7 @@ Reviewed to the full standard so far: 285 of 1720 items; first pass only (accura
 |  | `w-early-need-nothing-like-a-rock` | A rock needs no water, no food and no air. You need all of them. Would it be good to need nothing, like a rock? |
 |  | `w-early-box-or-house` | You make a little house out of a big box. Is it still a box? |
 |  | `w-early-are-hands-a-tool` | A tool helps us do a job. Are your hands a tool? |
-|  | `w-early-two-ways-to-fix-it` | Two ways can fix one problem. Is one way the best way? |
+|  | `w-early-two-ways-to-fix-it` | A long tube can reach the ball under the couch. A long broom can too. Is one way the best way? |
 |  | `w-early-without-a-plan` | We draw a plan before we build. Can you make something good with no plan? |
 |  | `w-growing-left-it-at-home` | You finished your homework and then left it at home. What would help next time? |
 |  | `w-growing-blamed-the-wrong-friend` | You blamed a friend for something, and then found out they did not do it. What now? |

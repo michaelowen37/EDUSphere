@@ -120,9 +120,10 @@ const rowLook = () => page.evaluate(() => {
   await page.locator('button[data-choice]').first().click(); await page.waitForTimeout(200);
   const fold = await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === 'Check answer'); return b ? Math.round(b.getBoundingClientRect().bottom) : 9999; });
   ok('on a 375 by 667 phone Check answer sits above the fold', fold <= 667, fold);
-  // Three whole scenes with no picture above them stand two and one, big enough for a three-year-old to tell a pushing hand from a pulling
+  // Three whole scenes stand two and one, big enough for a three-year-old to tell a pushing hand from a pulling
   // one (pass ON, engineer M1): each scene at least 120 wide on a 390 by 844 phone and 100 on a 375 by 667 one, all one size, the third
-  // centered under the two, with Check answer above the fold. The plant is the row of three they first stood in, put
+  // centered under the two, with Check answer above the fold. Since the pass's round one (B5's S2) Start, stop and turn's three pictures
+  // under a picture stand so too, where they stood in a row under 90 wide. The plant is the row of three they first stood in, put
   // back on the last question read, never sooner, since the page keeps the same row for the next question.
   const scenes = () => page.evaluate(() => { const g = [...document.querySelectorAll('button[data-choice]')].map((x) => x.getBoundingClientRect()); const s = [...document.querySelectorAll('button[data-choice] svg')].map((x) => Math.round(x.getBoundingClientRect().width));
     const c = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === 'Check answer'); const mid = (r) => r.left + r.width / 2;
@@ -130,12 +131,12 @@ const rowLook = () => page.evaluate(() => {
   const scenesRight = (x, least, h) => x.s.length === 3 && x.s.every((w) => w >= least) && Math.max(...x.s) - Math.min(...x.s) <= 1 && x.twoAndOne && x.check <= h;
   const sceneLooks = []; let scenePlant = null;
   for (const [w, h, least] of [[390, 844, 120], [375, 667, 100]]) { await page.setViewportSize({ width: w, height: h });
-    for (const [gen, mod] of [['p3-push-told', 'push-and-pull'], ['p3-wx-which', 'what-is-the-weather'], ['p4-wx-next', 'day-night-seasons'], ['p4-wx-season', 'day-night-seasons']]) {
+    for (const [gen, mod] of [['p3-push-told', 'push-and-pull'], ['p4-move-start', 'start-stop-turn'], ['p4-move-change', 'start-stop-turn'], ['p3-wx-which', 'what-is-the-weather'], ['p4-wx-next', 'day-night-seasons'], ['p4-wx-season', 'day-night-seasons']]) {
       await show(gen, 1, mod); const x = await scenes(); sceneLooks.push({ w, gen, ...x, right: scenesRight(x, least, h) });
     } }
   await page.evaluate(() => { const b3 = [...document.querySelectorAll('button[data-choice]')]; b3[0].parentElement.style.gridTemplateColumns = 'repeat(3, minmax(0, 1fr))'; b3[2].style.gridColumn = 'auto'; b3[2].style.width = 'auto'; }); await page.waitForTimeout(100);
   const rowOfThree = await scenes(); scenePlant = !scenesRight(rowOfThree, 100, 667) && rowOfThree.s.every((v) => v < 100);
-  ok('three scenes to pick from with no picture above them stand two and one, each at least 120 wide on a 390 by 844 phone and 100 on a 375 by 667 one, Check answer above the fold (pass ON; the old row of three, planted, read under 100 wide and was caught)', sceneLooks.length === 8 && sceneLooks.every((x) => x.right) && scenePlant === true, { off: sceneLooks.filter((x) => !x.right), scenePlant });
+  ok('three scenes to pick from stand two and one, under a picture as well, each at least 120 wide on a 390 by 844 phone and 100 on a 375 by 667 one, Check answer above the fold (pass ON; the old row of three, planted, read under 100 wide and was caught)', sceneLooks.length === 12 && sceneLooks.every((x) => x.right) && scenePlant === true, { off: sceneLooks.filter((x) => !x.right), scenePlant });
   await page.setViewportSize({ width: 1280, height: 900 }); await page.waitForTimeout(300);
   // A pattern's shapes are drawn in the color its answers are in (found in pass MH: the row was always green).
   const pq = await show('pp-what-next', 4);

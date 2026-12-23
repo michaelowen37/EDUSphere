@@ -6990,7 +6990,7 @@ function PREK3_MODULES() { return [
   },
   // Push and pull (pass ON, engineer E1, PK3 VI.B.2 in part, with Head Start's P-SCI 1 in part; the lead's brief, engineer E1's words).
   // In plain terms: things move when something pushes or pulls them; a push moves a thing away from you, a pull brings it toward you, a
-  // kick is a push with your foot, and a thing that nobody pushes or pulls stays still (grade 3's Pushes and pulls says the same in its own
+  // kick is a push with your foot, and a thing that nothing pushes or pulls stays still (grade 3's Pushes and pulls says the same in its own
   // words: a push moves something away from you and a pull brings it toward you, and nothing starts moving without one; kindergarten's
   // Magnets says a magnet can push and pull too, so nothing here says a push needs a hand). Every picture is one scene from the side laid
   // out by on1Scene from on1Way's rule, so the arrow drawn and the answer given agree: a hand flat on a thing pushes it to the other side,
@@ -6998,7 +6998,7 @@ function PREK3_MODULES() { return [
   // models each way its banks ask in the bank's own words with the answer next: which picture shows a push or a pull, which way a thing
   // pushed, kicked or pulled will go, whether a thing is pushed or pulled, yes or no about a thing that moves or stays still and about a
   // picture, and which picture shows a thing in a story heard. VI.B.2's exploring is the child's own, which the app cannot see, so the turn
-  // asks for it, with a grown-up: push a ball, and pull a wagon by its handle. We push and pull toys, never a friend. Dalia, a new name read
+  // asks for it, with a grown-up: push a ball, and pull a box or a wagon toward you (a home may have no wagon). We push and pull toys, never a friend. Dalia, a new name read
   // against every early-years name by its letters and its sound, plays with her teacher in its painting, P262, on its first line. It
   // builds on no lesson, since it says every word its questions use in its own lines. Line 20, the turn, shows no picture; every other
   // line shows what it names, drawn by ON1Move in src/ui.jsx.
@@ -7012,14 +7012,15 @@ function PREK3_MODULES() { return [
     lesson: {
       paragraphs: ['Things move when something pushes or pulls them. A push moves a thing away from you, and a pull brings a thing toward you.',
         'When you push a ball, it rolls away, and a kick is a push with your foot. Pull a wagon by its handle, and it comes toward you.',
-        'A thing that nobody pushes or pulls stays still.',
-        'Try it with a grown-up. Push a ball, pull a wagon by its handle, and watch which way each one goes. We push and pull toys, never a friend.'],
+        'A thing that nothing pushes or pulls stays still.',
+        'Try it with a grown-up. Push a ball, pull a box or a wagon toward you, and watch which way each one goes. We push and pull toys, never a friend.'],
       keyIdea: 'A push moves a thing away from you. A pull brings it toward you.',
       example: { kind: 'move', show: 'push.box.left', caption: 'Dalia pushes the box, and it moves away from her hand.' },
-      // P262 paints Dalia pulling her wagon by its handle across a classroom rug, her ball, her box and her toy car on the rug beside her and
-      // her teacher right beside her, on the first line, which names her and all four things (docs/ART-REQUESTS.md). Until it is painted,
-      // the line's drawing of her four things shows.
-      pictures: [{ serial: 'P262', alt: 'A small girl with copper-red hair in two little space buns and light olive skin in a tomato-red sweater, pulling a little red wagon by its long handle across a classroom rug, a ball, a cardboard box and a toy car on the rug behind her, her teacher kneeling right beside her, a man with curly salt-and-pepper hair, round glasses and light brown skin in a rust-orange vest, both smiling', step: 0 }],
+      // P262 paints Dalia pushing a big ball away from her across a classroom rug, her box, her wagon and her toy car on the rug beside her
+      // and her teacher right beside her, on the first line, which names her and all four things (docs/ART-REQUESTS.md). It is a push and
+      // not her wagon pulled, since the story after this lesson is a girl pulling her wagon across a rug (pass ON's round one). Until it is
+      // painted, the line's drawing of her four things shows.
+      pictures: [{ serial: 'P262', alt: 'A small girl with copper-red hair in two little space buns and light olive skin in a tomato-red sweater, pushing a big ball away from her across a classroom rug with both hands, a cardboard box, a little wagon and a toy car on the rug beside her, her teacher kneeling right beside her, a man with curly salt-and-pepper hair, round glasses and light brown skin in a rust-orange vest, both smiling', step: 0 }],
       script: [
         { say: 'Dalia plays with her teacher. She has a ball, a box, a wagon and a toy car to push and pull!', show: { kind: 'move', show: 'row.ball.box.wagon.car' } },
         { say: 'Things move when something pushes them or pulls them. Dalia puts her hand on the box and pushes, and the box moves away from her hand. A push moves a thing away from you!', show: { kind: 'move', show: 'push.box.left' } },
@@ -7028,7 +7029,7 @@ function PREK3_MODULES() { return [
         { say: 'A kick is a push with your foot. Dalia kicks the ball, and it rolls away from her foot.', show: { kind: 'move', show: 'kick.ball.left' } },
         { say: 'Dalia pulls her wagon by its handle, and the wagon comes toward her hand.', show: { kind: 'move', show: 'pull.wagon.right' } },
         { say: 'She pushes her toy car, and away it rolls! Then she pulls it by its string, and the car comes back toward her hand.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'push.car.left' }, b: { kind: 'move', show: 'pull.car.left' } } },
-        { say: 'A thing that nobody pushes or pulls stays still. Nobody pushes or pulls the box, so it stays right where it is.', show: { kind: 'move', show: 'thing.box' } },
+        { say: 'A thing that nothing pushes or pulls stays still. Nothing pushes or pulls the box, so it stays right where it is.', show: { kind: 'move', show: 'thing.box' } },
         // The which kind, both ways, in its bank's own words, each with its answer next.
         { say: 'Which picture shows a push? The push, where the hand moves the box away! Which picture shows a pull? The pull, where the hand brings the box toward it.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'push.box.left' }, b: { kind: 'move', show: 'pull.box.right' } } },
         // The way kind: a push, a pull and a kick, the picture before it moves, then the way it goes.
@@ -7039,17 +7040,17 @@ function PREK3_MODULES() { return [
         { say: 'Dalia moves her wagon. Is it a push or a pull? Pull! Her hand brings the wagon toward it, so it is a pull.', show: { kind: 'move', show: 'pull.wagon.left' } },
         { say: 'Dalia moves her toy car. Is it a push or a pull? Push! Her hand moves the toy car away from her, so it is a push.', show: { kind: 'move', show: 'push.car.right' } },
         // The yes or no kind: a thing still or moving, and this picture.
-        { say: 'Look, nobody pushes or pulls the ball. Will it stay still? Yes! Will it move? No, it does not move at all, since nobody pushes it or pulls it.', show: { kind: 'move', show: 'thing.ball' } },
+        { say: 'Look, nothing pushes or pulls the ball. Will it stay still? Yes! Will it move? No, it does not move at all, since nothing pushes it or pulls it.', show: { kind: 'move', show: 'thing.ball' } },
         { say: 'Dalia puts her hand on the box, and she pushes. Will it move? Yes, a push moves the box away from her hand! Will it stay still? No!', show: { kind: 'move', show: 'hand.box.left' } },
         { say: 'Look at the hand and the wagon. Is this a push? No! Is this a pull? Yes, the hand brings the wagon toward it, so it is a pull.', show: { kind: 'move', show: 'pull.wagon.right' } },
         // The told kind: a story heard, with the picture it tells.
-        { say: 'Listen. Nobody pushes or pulls the wagon. Which picture shows the wagon now? The wagon standing still, right where it is, since nobody moves it!', show: { kind: 'move', show: 'thing.wagon' } },
+        { say: 'Listen. Nothing pushes or pulls the wagon. Which picture shows the wagon now? The wagon standing still, right where it is, since nothing moves it!', show: { kind: 'move', show: 'thing.wagon' } },
         { say: 'We push and pull our toys, the ball, the box, the wagon and the toy car. We never push or pull a friend.', show: { kind: 'move', show: 'row.ball.box.wagon.car' } },
-        { say: 'Now you try, with your grown-up. Push a ball, and pull a wagon by its handle. Which way does each one go?', show: null },
-        { say: 'A push moves the box away from the hand, and a pull brings the box toward the hand. When nobody pushes or pulls a thing, it stays still.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'push.box.left' }, b: { kind: 'move', show: 'pull.box.left' } } },
+        { say: 'Now you try, with your grown-up. Push a ball, and pull a box or a wagon toward you. Which way does each one go?', show: null },
+        { say: 'A push moves the box away from the hand, and a pull brings the box toward the hand. When nothing pushes or pulls a thing, it stays still.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'push.box.left' }, b: { kind: 'move', show: 'pull.box.left' } } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.B.2 (explores the movement of objects.), in part, since the lesson teaches that things move when something pushes or pulls them, that a push moves a thing away from you and a pull brings a thing toward you, that a ball rolls away when it is pushed, that a kick is a push with the foot, that a wagon comes toward you when you pull its handle, and that a thing that nobody pushes or pulls stays still, with a ball, a box, a wagon and a toy car, and asks the child which picture shows a push or a pull, which way a thing pushed, kicked or pulled will go, whether a thing is pushed or pulled, yes or no about a thing that moves or stays still and about a picture, and which picture shows a thing in a story heard, with a turn of the child\'s own to push a ball and pull a wagon with a grown-up, while the child\'s own exploring of how things move is the child\'s own, which the app cannot see (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes things moving when they are pushed or pulled, by sight, while the other senses, the descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.B.2 (explores the movement of objects.), in part, since the lesson teaches that things move when something pushes or pulls them, that a push moves a thing away from you and a pull brings a thing toward you, that a ball rolls away when it is pushed, that a kick is a push with the foot, that a wagon comes toward you when you pull its handle, and that a thing that nothing pushes or pulls stays still, with a ball, a box, a wagon and a toy car, and asks the child which picture shows a push or a pull, which way a thing pushed, kicked or pulled will go, whether a thing is pushed or pulled, yes or no about a thing that moves or stays still and about a picture, and which picture shows a thing in a story heard, with a turn of the child\'s own to push a ball and pull a box or a wagon with a grown-up, while the child\'s own exploring of how things move is the child\'s own, which the app cannot see (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes things moving when they are pushed or pulled, by sight, while the other senses, the descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
     generators: ['p3-push-which', 'p3-push-way', 'p3-push-name', 'p3-push-yesno', 'p3-push-told'],
   },
   // What is the weather? (pass ON, engineer E2; TEA's 2027 recommendations, PK3 VI.D.3, "observes changes in weather, day and night, and
@@ -7067,7 +7068,7 @@ function PREK3_MODULES() { return [
   // ON2_GOES, ON2_NOT_FOR, ON2_CHANGES, ON2_DAY3), never written per question, and the lesson models each way its banks ask in the bank's
   // own words with the answer next. The seasons are pre-K 4's lesson, so VI.D.3's seasons wait here (EARMARKS E12), and so does the child's
   // own observing of the real weather, with a grown-up, which the turn asks for. Tova, a new name read against every early-years name by
-  // its letters and its sound, looks out of the window with her grandma in its painting, P264, on its first line. Line 21, the turn, shows
+  // its letters and its sound, looks out of the window with her grandma in its painting, P264, on its first line. Line 24, the turn, shows
   // no picture; every other line shows what it names, drawn by ON2Weather (kind weather) or OM6Sky (kind sky) in src/ui.jsx.
   {
     id: 'what-is-the-weather',
@@ -7085,38 +7086,46 @@ function PREK3_MODULES() { return [
         'Day is light, and night is dark. After the day, the night comes, and after the night, the day comes again.'],
       keyIdea: 'The weather can be sunny, cloudy, rainy, windy or snowy, and it can change in one day. Day is light, and night is dark.',
       example: { kind: 'weather', show: 'rainy', caption: 'On a rainy day, rain falls from dark clouds.' },
-      // P264 paints Tova and her grandma at a window, looking out at a sunny day, on the first line, which names them and the sun (docs/ART-REQUESTS.md).
+      // P264 paints Tova and her grandma standing at a window, looking out at a sunny day (standing and not pointing, since the story after
+      // this lesson has a boy sit at a window and point out at a tree), on the first line, which names them and the sun (docs/ART-REQUESTS.md).
       // Until it is painted, the line's drawing of the sunny day shows.
-      pictures: [{ serial: 'P264', alt: 'A small girl with honey-brown hair in a half-up knot and light brown skin in a coral-pink sweater, kneeling on a window seat and pointing out of a big window at a sunny day, green grass and a tree outside under a blue sky, the sun out of the picture, her grandma sitting right beside her, a woman with short silver curls and deep brown skin in a teal cardigan, both smiling', step: 0 }],
+      pictures: [{ serial: 'P264', alt: 'A small girl with honey-brown hair in a half-up knot and light brown skin in a coral-pink sweater, standing at a big window with both hands on the sill and looking out at a sunny day, green grass and a tree outside under a blue sky, the sun out of the picture, her grandma standing right beside her with an arm around her, a woman with short silver curls and deep brown skin in a teal cardigan, both smiling', step: 0 }],
       script: [
         { say: 'Tova and her grandma look out of the window. What is the weather today? The sun is shining!', show: { kind: 'weather', show: 'sunny' } },
         { say: 'On a sunny day, the sun shines in a blue sky, and it warms us. A sun hat keeps the sun off our face.', show: { kind: 'pair', a: { kind: 'weather', show: 'sunny' }, b: { kind: 'weather', show: 'sunhat' } } },
         { say: 'Never look right at the sun, because it can hurt your eyes.', show: { kind: 'weather', show: 'sunny' } },
-        { say: 'On a cloudy day, gray clouds cover the sky, and we cannot see the sun. Which picture shows a cloudy day? The cloudy day, with gray clouds all over the sky!', show: { kind: 'pair', a: { kind: 'weather', show: 'sunny' }, b: { kind: 'weather', show: 'cloudy' } } },
+        { say: 'On a cloudy day, gray clouds cover the sky, and we cannot see the sun. Which picture shows a cloudy day? The cloudy day, with gray clouds all over the sky!', show: { kind: 'pair', full: true, a: { kind: 'weather', show: 'sunny' }, b: { kind: 'weather', show: 'cloudy' } } },
         { say: 'On a rainy day, rain falls from dark clouds. An umbrella keeps us dry on a rainy day.', show: { kind: 'pair', a: { kind: 'weather', show: 'rainy' }, b: { kind: 'weather', show: 'umbrella' } } },
         { say: 'When rain comes with thunder or lightning, go inside with a grown-up, right away.', show: { kind: 'weather', show: 'rainy' } },
         { say: 'On a windy day, we cannot see the wind, but we see it blow the leaves. A kite needs wind to fly, and it flies high.', show: { kind: 'pair', a: { kind: 'weather', show: 'windy' }, b: { kind: 'weather', show: 'kite' } } },
         { say: 'On a snowy day, it is cold, and snow falls on the ground. A warm coat keeps us warm on a cold, snowy day.', show: { kind: 'pair', a: { kind: 'weather', show: 'snowy' }, b: { kind: 'weather', show: 'coat' } } },
         { say: 'Snow falls only when it is very cold, so in some places, it hardly ever snows.', show: { kind: 'weather', show: 'snowy' } },
-        { say: 'Day is light. The sun shines, and a cloud floats by. Night is dark. We see the moon and the stars.', show: { kind: 'pair', a: { kind: 'sky', show: 'day' }, b: { kind: 'sky', show: 'night-full' } } },
-        { say: 'The weather can change in one day. This morning, the sun was shining. Then dark clouds came, and soon rain began to fall on the grass!', show: { kind: 'pair', a: { kind: 'weather', show: 'sunny' }, b: { kind: 'weather', show: 'rainy' } } },
-        { say: 'Later, the rain stopped, and the wind blew the clouds away. Now it is windy!', show: { kind: 'pair', a: { kind: 'weather', show: 'rainy' }, b: { kind: 'weather', show: 'windy' } } },
+        { say: 'Day is light. The sun shines, and a cloud floats by. Night is dark. We see the moon and the stars.', show: { kind: 'pair', full: true, a: { kind: 'sky', show: 'day' }, b: { kind: 'sky', show: 'night-full' } } },
+        { say: 'The weather can change in one day. This morning, the sun was shining. Then dark clouds came, and soon rain began to fall on the grass!', show: { kind: 'pair', full: true, a: { kind: 'weather', show: 'sunny' }, b: { kind: 'weather', show: 'rainy' } } },
+        { say: 'Later, the rain stopped, and the wind blew the clouds away. Now it is windy!', show: { kind: 'pair', full: true, a: { kind: 'weather', show: 'rainy' }, b: { kind: 'weather', show: 'windy' } } },
         // The which kind, its five ways in its bank's own words, each with its answer next (cloudy is on line 4).
-        { say: 'Which picture shows a rainy day? The rainy day, with rain falling from dark clouds! And which picture shows a snowy day? The snowy day, where snow falls and covers the ground in white!', show: { kind: 'pair', a: { kind: 'weather', show: 'rainy' }, b: { kind: 'weather', show: 'snowy' } } },
-        { say: 'Which picture shows a windy day? The windy day! The wind blows the leaves, and the kite flies high. Which picture shows a sunny day? The sunny day, with the sun shining in a blue sky!', show: { kind: 'pair', a: { kind: 'weather', show: 'windy' }, b: { kind: 'weather', show: 'sunny' } } },
+        { say: 'Which picture shows a rainy day? The rainy day, with rain falling from dark clouds! And which picture shows a snowy day? The snowy day, where snow falls and covers the ground in white!', show: { kind: 'pair', full: true, a: { kind: 'weather', show: 'rainy' }, b: { kind: 'weather', show: 'snowy' } } },
+        { say: 'Which picture shows a windy day? The windy day! The wind blows the leaves, and the kite flies high. Which picture shows a sunny day? The sunny day, with the sun shining in a blue sky!', show: { kind: 'pair', full: true, a: { kind: 'weather', show: 'windy' }, b: { kind: 'weather', show: 'sunny' } } },
         // The wear kind, both ways.
-        { say: 'Look at the snowy day. Which one is just right for this weather? The warm coat! A sun hat keeps the sun off our face, but it does not keep us warm.', show: { kind: 'pair', a: { kind: 'weather', show: 'coat' }, b: { kind: 'weather', show: 'sunhat' } } },
-        { say: 'Which day is just right for an umbrella? The rainy day! The windy day has wind but no rain.', show: { kind: 'pair', a: { kind: 'weather', show: 'rainy' }, b: { kind: 'weather', show: 'windy' } } },
+        // The day stands on the line beside its thing, since the bank draws the day its question calls this weather (pass ON's round one, B3's
+        // S5 and B5's M1: until then the voice said to look at a snowy day over a coat and a sun hat alone).
+        { say: 'Look at the snowy day. Which one is just right for this weather? The warm coat! A sun hat does not keep us warm.', show: { kind: 'pair', a: { kind: 'weather', show: 'snowy' }, b: { kind: 'weather', show: 'coat' } } },
+        { say: 'Which day is just right for an umbrella? The rainy day! The windy day has wind but no rain.', show: { kind: 'pair', full: true, a: { kind: 'weather', show: 'rainy' }, b: { kind: 'weather', show: 'windy' } } },
         // The change kind, both ways.
-        { say: 'Listen. This morning, the sun was shining. Then gray clouds came and covered the sky. Which picture shows the weather now, after it changed? The cloudy day! Which picture shows the weather this morning, before it changed? The sunny day!', show: { kind: 'pair', a: { kind: 'weather', show: 'sunny' }, b: { kind: 'weather', show: 'cloudy' } } },
-        // The day kind: a sky heard changing, with the picture it ends with.
-        { say: 'Listen. The sun went down, and the sky got dark. Which picture shows the sky now? The night sky, with the stars! The day sky had the sun shining, and a white cloud floating by.', show: { kind: 'pair', a: { kind: 'sky', show: 'day' }, b: { kind: 'sky', show: 'night' } } },
+        { say: 'Listen. This morning, the sun was shining. Then gray clouds came and covered the sky. Which picture shows the weather now, after it changed? The cloudy day! Which picture shows the weather this morning, before it changed? The sunny day!', show: { kind: 'pair', full: true, a: { kind: 'weather', show: 'sunny' }, b: { kind: 'weather', show: 'cloudy' } } },
+        // The day kind, both ways: a sky heard changing, with the picture it ends with (the way back to the day since pass ON's round one,
+        // B3's S6, which also puts the day after the night on a line a child hears).
+        { say: 'Listen. The sun went down, and the sky got dark. Which picture shows the sky now? The night sky, with the stars! The day sky had the sun shining, and a white cloud floating by.', show: { kind: 'pair', full: true, a: { kind: 'sky', show: 'day' }, b: { kind: 'sky', show: 'night' } } },
+        { say: 'Listen. The sun came up, and the sky got light. Which picture shows the sky now? The day sky, with the sun and a cloud! After the day, the night comes, with its stars, and after the night, the day comes again.', show: { kind: 'pair', full: true, a: { kind: 'sky', show: 'night' }, b: { kind: 'sky', show: 'day' } } },
         // The yes or no kind: the weather, the sky and the thing that goes with it.
         { say: 'Is it raining in this picture? Yes! The rain falls from dark clouds, and it makes a puddle on the grass. Is it snowing in this picture? No! Is an umbrella just right for this weather? Yes!', show: { kind: 'weather', show: 'rainy' } },
-        { say: 'Is the sun shining in this picture? No! The wind is blowing the leaves, and the kite is flying up high. Is it windy in this picture? Yes!', show: { kind: 'weather', show: 'windy' } },
+        // The sun is asked about over the cloudy day alone, never over the windy one, whose blue sky a child may rightly call sunny (pass ON's
+        // round one, B3's M1), and a No says the sign the picture lacks or what covers the sun, never the name of another weather (S1).
+        { say: 'Is the sun shining in this picture? No! Gray clouds cover the sky, so we do not see the sun. Is it windy in this picture? No! Nothing is blowing in the wind, so it is not windy.', show: { kind: 'weather', show: 'cloudy' } },
+        { say: 'Is it raining in this picture? No! There is no rain falling, but the wind is blowing the leaves, and the kite is flying up high. Is it windy in this picture? Yes!', show: { kind: 'weather', show: 'windy' } },
         { say: 'Is it night in this picture? Yes! The sky is dark, and we see the moon and the stars. Is it day in this picture? No!', show: { kind: 'sky', show: 'night-full' } },
         { say: 'Now you try, with your grown-up. Look out of a window, and tell what the weather is today!', show: null },
-        { say: 'The weather can be sunny or rainy, windy or snowy, and it can change in one day.', show: { kind: 'pair', a: { kind: 'weather', show: 'sunny' }, b: { kind: 'weather', show: 'snowy' } } },
+        { say: 'The weather can be sunny or rainy, windy or snowy, and it can change in one day.', show: { kind: 'pair', full: true, a: { kind: 'weather', show: 'sunny' }, b: { kind: 'weather', show: 'snowy' } } },
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.3 (observes changes in weather, day and night, and seasons with support.), in part, since the lesson teaches the weather by what each kind looks like, a sunny day with the sun shining in a blue sky, a cloudy day with gray clouds all over the sky, a rainy day with rain falling from dark clouds, a windy day with the wind blowing the leaves and a kite flying, and a snowy day with snow falling on white ground, and the thing that goes with each, a sun hat, an umbrella, a kite and a warm coat, that day is light and night is dark, the night coming after the day and the day after the night, and that the weather can change in one day, and asks the child which picture shows a sunny, rainy, windy or snowy day, which thing is just right for a day\'s weather and which day is just right for a thing, which picture shows the weather now or this morning after a change heard, which picture shows the sky now after the sun went down or came up, and yes or no about the weather, the day or the night and a thing in a picture, the voice the support, with a turn of the child\'s own to look out of a window with a grown-up and tell what the weather is, while the seasons, which pre-K 4\'s Day, night and the seasons teaches, and the child\'s own observing of the real weather and its changes, which the app cannot see, wait (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes the weather, the day sky and the night sky by sight, while the other senses, the simple descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
@@ -11441,9 +11450,9 @@ function PREK_MODULES() { return [
   },
   // Start, stop and turn (pass ON, engineer E1, PK4 VI.B.2 in part, with Head Start's P-SCI 1 in part; the lead's brief, engineer E1's
   // words). In plain terms: a push moves a thing away from you and a pull brings it toward you, and a push or a pull can make a still thing
-  // start to move, make a moving thing stop, or make it change direction, going a new way; a thing that nobody pushes or pulls stays
-  // still, and a rolling ball that nothing stops or turns rolls on the same way; when two things bump, a collision, the one that is hit
-  // starts to move the way the bump goes, and a ball that rolls into a wall bounces back the other way; and a hard push sends a thing far,
+  // start to move, make a moving thing stop, or make it change direction, going a new way; a thing that nothing pushes or pulls stays
+  // still, and a rolling ball that nothing stops or turns rolls on the same way; when two things bump, a collision, a ball that is hit
+  // starts to roll the way the bump goes (a wall that is hit does not move), and a ball that rolls into a wall bounces back the other way; and a hard push sends a thing far,
   // a gentle one only a little way (grade 3's Pushes and pulls says it in its own words: nothing starts moving, stops moving, or changes
   // direction without a push or a pull). Every picture is one scene from the side laid out by on1Scene from on1Way's and on1After's rules,
   // so the arrow drawn and the answer given agree, and the toy car faces the way it moves. It models each way its banks ask in the bank's
@@ -11452,7 +11461,7 @@ function PREK_MODULES() { return [
   // investigating is the child's own, which the app cannot see, so the turn asks for it with a grown-up: roll a ball to each other, and stop
   // it, kick it back or let it roll; a child stops a rolling ball with hands or feet, and never steps in front of a moving swing. Hiro, a
   // new name read against every early-years name by its letters and its sound, plays ball with his mom in its painting, P263, on its first
-  // line. It builds on no lesson, since it says every word its questions use in its own lines. Line 19, the turn, shows no picture; every
+  // line. It builds on no lesson, since it says every word its questions use in its own lines. Line 21, the turn, shows no picture; every
   // other line shows what it names, drawn by ON1Move in src/ui.jsx.
   {
     id: 'start-stop-turn',
@@ -11463,22 +11472,22 @@ function PREK_MODULES() { return [
     tagline: 'A push or a pull changes how a thing moves',
     lesson: {
       paragraphs: ['A push moves a thing away from you, and a pull brings it toward you. Pushes and pulls can make a thing start to move, stop, or change direction and go a new way.',
-        'A thing that nobody pushes or pulls stays still, and a rolling ball that nothing stops or turns keeps on rolling the same way.',
-        'When two things bump, that is a collision. The thing that is hit starts to move the way the bump goes, and a ball that rolls into a wall bounces back the other way.',
-        'A hard push sends a thing far. A gentle push sends it only a little way.',
+        'A thing that nothing pushes or pulls stays still, and a rolling ball that nothing stops or turns keeps on rolling the same way.',
+        'When two things bump, that is a collision. A ball that is hit starts to roll the way the bump goes, and a ball that rolls into a wall bounces back the other way.',
+        'When you give a thing a hard push, it goes far. A gentle push sends it only a little way. The ground slows it down, and then it stops.',
         'Try it with a grown-up. Roll a ball to each other, then stop it with your hands, kick it back, or let it roll. Never step in front of a moving swing.'],
       keyIdea: 'A push or a pull can make a thing start, stop or change direction. So can a bump.',
       example: { kind: 'move', show: 'kick.ball.left', caption: 'Hiro kicks the ball, and it rolls away from his foot.' },
       // P263 paints Hiro on the grass of a park, kicking a big ball back to his mom, who has just rolled it to him and stands a few steps
-      // away, on the first line, which names them both and the ball, the box and the toy car beside him (docs/ART-REQUESTS.md). Until it is
+      // in front of him, on the first line, which names them both and the ball, the box and the toy car beside him (docs/ART-REQUESTS.md). Until it is
       // painted, the line's drawing of the ball, the box and the toy car shows.
-      pictures: [{ serial: 'P263', alt: 'A small boy with straight black hair sticking up in a little tuft and warm tan skin in a tangerine hoodie, standing on the grass of a sunny park and kicking a big red ball back across the grass, a cardboard box and a toy car on the grass beside him, his mom right beside him, a few steps away, a woman with honey-blond hair pinned up with a big clip and fair skin in a teal jacket, her hands held out to catch, both smiling', step: 0 }],
+      pictures: [{ serial: 'P263', alt: 'A small boy with straight black hair sticking up in a little tuft and warm tan skin in a tangerine hoodie, standing on the grass of a sunny park and kicking a big red ball across the grass toward his mom, a cardboard box and a toy car on the grass beside him, his mom standing a few steps in front of him, a woman with honey-blond hair pinned up with a big clip and fair skin in a teal jacket, her hands held out low to catch the ball, both smiling', step: 0 }],
       script: [
         { say: 'Hiro plays ball with his mom in the park. He has a ball, a box and a toy car too, for pushing and pulling!', show: { kind: 'move', show: 'row.ball.box.car' } },
         { say: 'A push moves a thing away from you, and a pull brings it toward you. The box is still. Hiro pushes it, and it starts to move, away from his hand.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'hand.box.left' }, b: { kind: 'move', show: 'push.box.left' } } },
         { say: 'Now the box is still again, and Hiro pulls it by its rope. Which picture shows the box now? The box moving toward his hand, since a pull brings a thing toward you!', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'grip.box.left' }, b: { kind: 'move', show: 'go.box.left' } } },
         { say: 'The ball is still, and then Hiro pushes it. Which picture shows the ball now? The ball moving away from his hand, since a push moves a thing away! Will it start to move? Yes! Will it stay still? No, the push makes the ball start to move away from his hand.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'hand.ball.right' }, b: { kind: 'move', show: 'go.ball.left' } } },
-        { say: 'A thing that nobody pushes or pulls stays still. The box is still, and nobody pushes or pulls it. Which picture shows the box now? The box standing still, right where it was. It is not going to the left or to the right!', show: { kind: 'move', show: 'thing.box' } },
+        { say: 'A thing that nothing pushes or pulls stays still. The box is still, and nothing pushes or pulls it. Which picture shows the box now? The box standing still, right where it was. It is not going to the left or to the right!', show: { kind: 'move', show: 'thing.box' } },
         // A push can stop a moving thing: the catch, in the change bank's words.
         { say: 'A push can stop a moving thing too. The ball rolls toward Hiro, and he catches it with his hands. Which picture shows the ball now? The ball standing still, since his hands push against it until it stops!', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'meet.ball.right.hands' }, b: { kind: 'move', show: 'thing.ball' } } },
         // A push can make a moving thing change direction: the kick.
@@ -11486,7 +11495,7 @@ function PREK_MODULES() { return [
         { say: 'The ball rolls toward Hiro, and he steps out of its way. Which picture shows the ball now? The ball rolling on the same way, since nothing stops it or turns it.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'meet.ball.right.none' }, b: { kind: 'move', show: 'go.ball.right' } } },
         { say: 'Once more, the ball rolls toward Hiro, and he catches it with his hands. Does it stop? Yes! Does it change direction? No, his hands stop it, so it does not go a new way.', show: { kind: 'move', show: 'meet.ball.left.hands' } },
         // A collision: the thing that is hit starts to move the way the bump goes, and a wall sends a ball back.
-        { say: 'When two things bump, that is a collision. The ball rolls into the blue ball. Does the blue ball start to roll? Yes! Does the blue ball stay still? No, the thing that is hit starts to move the way the bump goes.', show: { kind: 'move', show: 'bump.ball.blue.right' } },
+        { say: 'When two things bump, that is a collision. The ball rolls into the blue ball. Does the blue ball start to roll? Yes! Does the blue ball stay still? No, a ball that is hit starts to roll the way the bump goes.', show: { kind: 'move', show: 'bump.ball.blue.right' } },
         // Nothing bumps the blue ball, the story the yes or no bank tells beside the bump, modeled first (pass ON, so no word of its
         // question tells its answer; the lesson brief's item 9).
         { say: 'Now the blue ball is still, and nothing bumps it. Does the blue ball start to roll? No! It stays still, since nothing bumps it.', show: { kind: 'move', show: 'thing.blue' } },
@@ -11497,20 +11506,22 @@ function PREK_MODULES() { return [
         // Nothing in the ball's way, the story the yes or no bank tells beside the wall, modeled first (pass ON, as above).
         { say: 'Now the ball rolls, and nothing is in its way. Does it bounce back? No, it keeps on rolling the same way!', show: { kind: 'move', show: 'meet.ball.right.none' } },
         // How far: a hard push and a gentle push, where each one stops.
-        { say: 'A hard push sends a thing far, and a gentle push sends it only a little way. Hiro gives the ball a hard push. Which picture shows where it stops? The ball far from his hand, since a hard push sends it far!', show: { kind: 'move', show: 'rest.ball.left.far' } },
-        { say: 'Hiro gives the box a gentle push. Which picture shows where it stops? The box close to his hand, since a gentle push sends it only a little way.', show: { kind: 'move', show: 'rest.box.right.near' } },
+        // Each line shows the far picture beside the close one, as the bank's two tiles stand (pass ON's round one, B3's C3; until then only
+        // the answer), and says why a pushed thing stops at all, since line 8 has a ball that nothing stops roll on (B3's C1).
+        { say: 'A hard push sends a thing far, and a gentle push sends it only a little way. The ground slows it down, and then it stops. Hiro gives the ball a hard push. Which picture shows where it stops? The ball far from his hand, since a hard push sends it far!', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'rest.ball.left.far' }, b: { kind: 'move', show: 'rest.ball.left.near' } } },
+        { say: 'Hiro gives the box a gentle push. Which picture shows where it stops? The box close to his hand, since a gentle push sends it only a little way.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'rest.box.right.far' }, b: { kind: 'move', show: 'rest.box.right.near' } } },
         { say: 'Hiro puts his hand on the ball and gives it a gentle push. Will it go far? No! Will it stop close by? Yes, a gentle push sends the ball only a little way.', show: { kind: 'move', show: 'hand.ball.right' } },
-        { say: 'Stop a rolling ball with your hands or your feet. Never step in front of a moving swing, and roll the ball to a friend, never at one.', show: { kind: 'move', show: 'meet.ball.right.hands' } },
+        { say: 'Stop a rolling ball with your hands or your feet. Roll the ball gently to a friend. Never step in front of a moving swing.', show: { kind: 'move', show: 'meet.ball.right.hands' } },
         { say: 'Now you try, with your grown-up. Roll a ball to each other, then stop it, kick it back, or let it roll!', show: null },
         { say: 'A push or a pull can make a thing start, stop or change direction. A kick sends the ball away from the foot, and a ball that bumps a wall bounces back.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'kick.ball.left' }, b: { kind: 'move', show: 'bump.ball.wall.right' } } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.B.2 (investigates cause and effect of push/pull/collision that makes objects start, stop, and change direction and position.), in part, since the lesson teaches that a push moves a thing away from you and a pull brings it toward you, that a push or a pull can make a still thing start to move, make a rolling ball stop or change direction, that a thing nobody pushes or pulls stays still and a rolling ball that nothing stops rolls on the same way, that in a collision the thing that is hit starts to move the way the bump goes and a ball that rolls into a wall bounces back, and that a hard push sends a thing farther than a gentle one, so it changes where the thing ends up, with a ball, a box and a toy car, and asks the child which picture shows a still thing after a push, a pull or nothing, a rolling ball after a catch, a kick or nothing, the thing that is hit after a bump, and where a hard or a gentle push stops a thing, and yes or no about each, with a turn of the child\'s own to roll a ball with a grown-up and stop it, kick it back or let it roll, while the child\'s own investigating of these causes and effects is the child\'s own, which the app cannot see (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes, by sight, how a push, a pull or a bump changes the way a thing moves, while the detailed descriptions, which are the child\'s own talk, and the pictures wait (EARMARKS E13).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.B.2 (investigates cause and effect of push/pull/collision that makes objects start, stop, and change direction and position.), in part, since the lesson teaches that a push moves a thing away from you and a pull brings it toward you, that a push or a pull can make a still thing start to move, make a rolling ball stop or change direction, that a thing that nothing pushes or pulls stays still and a rolling ball that nothing stops rolls on the same way, that in a collision a ball that is hit starts to roll the way the bump goes and a ball that rolls into a wall bounces back, and that a hard push sends a thing farther than a gentle one before the ground slows it to a stop, so it changes where the thing ends up, with a ball, a box and a toy car, and asks the child which picture shows a still thing after a push, a pull or nothing, a rolling ball after a catch, a kick or nothing, the thing that is hit after a bump, and where a hard or a gentle push stops a thing, and yes or no about each, with a turn of the child\'s own to roll a ball with a grown-up and stop it, kick it back or let it roll, while the child\'s own investigating of these causes and effects is the child\'s own, which the app cannot see (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes, by sight, how a push, a pull or a bump changes the way a thing moves, while the detailed descriptions, which are the child\'s own talk, and the pictures wait (EARMARKS E13).'],
     generators: ['p4-move-start', 'p4-move-change', 'p4-move-bump', 'p4-move-far', 'p4-move-yesno'],
   },
   // Day, night and the seasons (pass ON, engineer E2; TEA's 2027 recommendations, PK4 VI.D.3, "recognizes patterns and changes in weather,
   // day and night, and seasons.", in part, with Head Start's P-SCI 1 at 48 to 60 months, in part; the lead's brief, engineer E2's words).
-  // In plain terms: a pattern is something that comes again and again in the same order, and a four-year-old learns three. Day and night
+  // In plain terms: a pattern is something that comes again and again in the same order, and a four-year-old learns two. Day and night
   // take turns: after the night the sun comes up and the day comes, and after the day the sun goes down and the night comes (kindergarten's
   // Day and night teaches why, the Earth turning; this lesson teaches the order, and agrees with Sun, moon, clouds and stars, whose day and
   // night skies it shows, so it comes after that lesson, requiresWhy). In many places the year has four seasons, in order, spring, summer,
@@ -11518,14 +11529,14 @@ function PREK_MODULES() { return [
   // and trees full of green leaves, fall's cooler days and leaves that turn orange and red and fall, and winter's cold days and bare trees
   // (grade 3's Weather and seasons says the same order, warming, warmest, cooling and coldest). Snow is never said to come every winter: in
   // many places snow falls in winter, and in some places winter is cool and it hardly ever snows, so winter is drawn with snow half the time
-  // and without it half the time. And the weather can change in one day, from sunny to rainy and back. Every answer is read from the tables
+  // and without it half the time. Beside the two patterns, the weather can change in one day, from sunny to rainy and back, which is a change and no pattern. Every answer is read from the tables
   // in the ON2 block (ON2_SEASONS with on2Next and on2Prev, ON2_LOOK, ON2_CLUES, ON2_CHANGES, ON2_DAY4), never written per question, and
   // the lesson models each way its banks ask in the bank's own words with the answer next. VI.D.3's recognizing is taught and asked by a
   // tap, read as pass OM read pre-K 4's identifying (Mikey's word of December 19, 2026, "partly taught is good on both"): the child's own
   // recognizing of the real weather, days and seasons, which the app cannot see, waits (EARMARKS E13), and the turn asks for it, with a
   // grown-up, looking out of a window. Safety: never look right at the sun; when rain comes with thunder or lightning, go inside with a
   // grown-up. Ozzie, a new name read against every early-years name by its letters and its sound, watches the leaves fall with his aunt in
-  // its painting, P265, on its first line. Line 20, the turn, shows no picture; every other line shows what it names, drawn by ON2Weather
+  // its painting, P265, on its first line. Line 22, the turn, shows no picture; every other line shows what it names, drawn by ON2Weather
   // (kind weather) or OM6Sky (kind sky) in src/ui.jsx.
   {
     id: 'day-night-seasons',
@@ -11543,41 +11554,42 @@ function PREK_MODULES() { return [
         'The weather can change in one day, from sunny to rainy and back again. When rain comes with thunder or lightning, go inside with a grown-up, right away, and wait for the storm to pass. Never look right at the sun, because it can hurt your eyes.'],
       keyIdea: 'Day and night take turns, and the seasons come in order, spring, summer, fall and winter, again and again. The weather can change in one day.',
       example: { kind: 'weather', show: 'fall', caption: 'In fall, the leaves on many trees turn orange and red and fall.' },
-      // P265 paints Ozzie and his aunt under a tree in fall, its orange and red leaves falling around them, on the first line, which names
-      // them and the fall leaves (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of fall shows.
-      pictures: [{ serial: 'P265', alt: 'A small boy with jet-black hair swept to one side in a long fringe and warm tan skin in a lime-green raincoat, standing under a big tree in fall and holding out both hands to catch a falling orange leaf, orange and red leaves falling all around and lying on the grass, his aunt standing right beside him, a woman with long wavy auburn hair and fair freckled skin in a plum-purple coat, both smiling', step: 0 }],
+      // P265 paints Ozzie and his aunt walking hand in hand under a tree in fall, its orange and red leaves falling around them, on the first
+      // line, which says they walk and names the fall leaves (docs/ART-REQUESTS.md); he holds out no hands to catch a leaf, since the story
+      // after this lesson has a girl do that (pass ON's round one). Until it is painted, the line's drawing of fall shows.
+      pictures: [{ serial: 'P265', alt: 'A small boy with jet-black hair swept to one side in a long fringe and warm tan skin in a lime-green jacket, walking under a big tree in fall and looking up at the orange and red leaves falling all around, more leaves lying on the grass, his aunt walking right beside him and holding his hand, a woman with long wavy auburn hair and fair freckled skin in a plum-purple coat, both smiling', step: 0 }],
       script: [
         { say: 'Ozzie and his aunt walk under a big tree. It is fall, and its leaves are orange and red. They fall all around!', show: { kind: 'weather', show: 'fall' } },
-        { say: 'A pattern is something that comes again and again, in the same order. Day and night are a pattern: the sun and a cloud by day, the stars by night.', show: { kind: 'pair', a: { kind: 'sky', show: 'day' }, b: { kind: 'sky', show: 'night' } }, },
-        { say: 'In the day, the sun shines, and a cloud floats by. Then the sun goes down, and the night comes, with the stars. After the night, the sun comes up, and the day comes again.', show: { kind: 'pair', a: { kind: 'sky', show: 'day' }, b: { kind: 'sky', show: 'night' } } },
-        { say: 'The seasons are a pattern too. In many places, the year has four seasons: spring, summer, fall and winter.', show: { kind: 'pair', a: { kind: 'weather', show: 'spring' }, b: { kind: 'weather', show: 'summer' } } },
+        { say: 'A pattern is something that comes again and again, in the same order. Day and night are a pattern: the sun and a cloud by day, the stars by night.', show: { kind: 'pair', full: true, a: { kind: 'sky', show: 'day' }, b: { kind: 'sky', show: 'night' } }, },
+        { say: 'In the day, the sun shines, and a cloud floats by. Then the sun goes down, and the night comes, with the stars. After the night, the sun comes up, and the day comes again.', show: { kind: 'pair', full: true, a: { kind: 'sky', show: 'day' }, b: { kind: 'sky', show: 'night' } } },
+        { say: 'The seasons are a pattern too. In many places, the year has four seasons: spring, summer, fall and winter.', show: { kind: 'pair', full: true, a: { kind: 'weather', show: 'spring' }, b: { kind: 'weather', show: 'summer' } } },
         { say: 'In spring, the days get warmer. Flowers bloom, and the trees get blossoms and new leaves.', show: { kind: 'weather', show: 'spring' } },
         { say: 'Next comes summer. In many places, summer brings hot days, and the trees are full of green leaves.', show: { kind: 'weather', show: 'summer' } },
         { say: 'Next comes fall. The days get cooler, and the leaves on many trees turn orange and red, and they fall.', show: { kind: 'weather', show: 'fall' } },
         { say: 'Next comes winter. Winter brings cold days, and many trees are bare, with no leaves.', show: { kind: 'weather', show: 'winter' } },
         { say: 'In many places, snow falls in winter. In some places, winter is cool, and it hardly ever snows.', show: { kind: 'weather', show: 'winter-snow' } },
-        { say: 'After winter, spring comes again! Spring, summer, fall and winter come round, again and again, year after year.', show: { kind: 'pair', a: { kind: 'weather', show: 'winter' }, b: { kind: 'weather', show: 'spring' } } },
-        { say: 'The weather can change in one day too. This morning, the sun was shining. Then gray clouds came and covered the sky. Now gray clouds cover the sky, and it is cloudy!', show: { kind: 'pair', a: { kind: 'weather', show: 'sunny' }, b: { kind: 'weather', show: 'cloudy' } } },
-        { say: 'Later, the clouds went away, and the sun came out. Now it is sunny!', show: { kind: 'pair', a: { kind: 'weather', show: 'cloudy' }, b: { kind: 'weather', show: 'sunny' } } },
-        { say: 'Later, dark clouds came, and rain began to fall. At last, the rain stopped, and the wind blew the clouds away!', show: { kind: 'pair', a: { kind: 'weather', show: 'rainy' }, b: { kind: 'weather', show: 'windy' } } },
+        { say: 'After winter, spring comes again! Spring, summer, fall and winter come round, again and again, year after year.', show: { kind: 'pair', full: true, a: { kind: 'weather', show: 'winter' }, b: { kind: 'weather', show: 'spring' } } },
+        { say: 'The weather can change in one day too. This morning, the sun was shining. Then gray clouds came and covered the sky. Now gray clouds cover the sky, and it is cloudy!', show: { kind: 'pair', full: true, a: { kind: 'weather', show: 'sunny' }, b: { kind: 'weather', show: 'cloudy' } } },
+        { say: 'Later, the clouds went away, and the sun came out. Now it is sunny!', show: { kind: 'pair', full: true, a: { kind: 'weather', show: 'cloudy' }, b: { kind: 'weather', show: 'sunny' } } },
+        { say: 'Later, dark clouds came, and rain began to fall. At last, the rain stopped, and the wind blew the clouds away!', show: { kind: 'pair', full: true, a: { kind: 'weather', show: 'rainy' }, b: { kind: 'weather', show: 'windy' } } },
         // The next kind, its three ways in its bank's own words, each with its answer next.
-        { say: 'Which season comes right after summer? Fall! And which season comes right before summer? Spring, when the flowers bloom and the trees get new leaves!', show: { kind: 'pair', a: { kind: 'weather', show: 'spring' }, b: { kind: 'weather', show: 'fall' } } },
-        { say: 'Listen. Spring comes first, then summer, and then fall. Which season comes next? Winter comes next, after the leaves have fallen!', show: { kind: 'weather', show: 'winter' } },
+        { say: 'Which season comes right after summer? Fall! And which season comes right before summer? Spring, when the flowers bloom and the trees get new leaves!', show: { kind: 'pair', full: true, a: { kind: 'weather', show: 'spring' }, b: { kind: 'weather', show: 'fall' } } },
+        { say: 'Listen. Summer, then fall. Which season comes next? Winter comes next, after the leaves have fallen!', show: { kind: 'weather', show: 'winter' } },
         // The season kind, both ways: by its picture, and by what it often brings.
-        { say: 'Which picture shows spring? Spring is the one with flowers and new leaves! And fall is the one with orange and red leaves falling from the tree.', show: { kind: 'pair', a: { kind: 'weather', show: 'spring' }, b: { kind: 'weather', show: 'fall' } } },
+        { say: 'Which picture shows spring? Spring is the one with flowers and new leaves! And fall is the one with orange and red leaves falling from the tree.', show: { kind: 'pair', full: true, a: { kind: 'weather', show: 'spring' }, b: { kind: 'weather', show: 'fall' } } },
         { say: 'Listen. It is cold, and snow is falling. Which season is it most likely? Winter!', show: { kind: 'weather', show: 'winter-snow' } },
         // The day kind, both ways.
-        { say: 'What comes after the night? The day comes, with the sun and a cloud! Listen. Day, then night, then day again. What comes next? The night comes back, with the stars twinkling!', show: { kind: 'pair', a: { kind: 'sky', show: 'day' }, b: { kind: 'sky', show: 'night' } } },
+        { say: 'What comes after the night? The day comes, with the sun and a cloud! Listen. Day, then night, then day again. What comes next? The night comes back, with the stars twinkling!', show: { kind: 'pair', full: true, a: { kind: 'sky', show: 'day' }, b: { kind: 'sky', show: 'night' } } },
         // The change kind, both ways.
-        { say: 'Listen. This morning, the wind was blowing the leaves. Then the wind stopped, and rain began to fall. Which picture shows the weather now, after it changed? The rainy day! Which picture shows the weather this morning, before it changed? The windy day, with the wind blowing the leaves!', show: { kind: 'pair', a: { kind: 'weather', show: 'windy' }, b: { kind: 'weather', show: 'rainy' } } },
+        { say: 'Listen. This morning, the wind was blowing the leaves. Then the wind stopped, and rain began to fall. Which picture shows the weather now, after it changed? The rainy day! Which picture shows the weather this morning, before it changed? The windy day, with the wind blowing the leaves!', show: { kind: 'pair', full: true, a: { kind: 'weather', show: 'windy' }, b: { kind: 'weather', show: 'rainy' } } },
         // The yes or no kind: the order, and a season's picture.
         { say: 'Does fall come right after summer? Yes! Does winter come right after summer? No! Fall comes right after summer, and winter comes right after fall.', show: { kind: 'weather', show: 'fall' } },
         { say: 'Does this picture show winter? Yes! The tree is bare, with no leaves. Does this picture show summer? No!', show: { kind: 'weather', show: 'winter' } },
-        { say: 'Now you try, with your grown-up. Look out of a window each day, and tell what the weather is, but never look right at the sun!', show: null },
-        { say: 'Day and night take turns, and the seasons come in order, spring, summer, fall and winter, again and again.', show: { kind: 'pair', a: { kind: 'weather', show: 'summer' }, b: { kind: 'weather', show: 'winter' } } },
+        { say: 'Now you try, with your grown-up. Look out of a window each day, and tell what the weather is. Never look right at the sun!', show: null },
+        { say: 'Day and night take turns, again and again. The seasons come in order too: spring, summer, fall and winter.', show: { kind: 'pair', full: true, a: { kind: 'weather', show: 'summer' }, b: { kind: 'weather', show: 'winter' } } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.3 (recognizes patterns and changes in weather, day and night, and seasons.), in part, since the lesson teaches what a pattern is, something that comes again and again in the same order, and three of them, that day and night take turns, the day coming after the night when the sun comes up and the night after the day when the sun goes down, that in many places the year has four seasons in order, spring, summer, fall and winter, and then spring again, each with what it often brings, spring\'s warmer days, flowers and new leaves, summer\'s hot days and trees full of green leaves, fall\'s cooler days and leaves that turn orange and red and fall, and winter\'s cold days and bare trees, with snow in many places and hardly ever in some, and that the weather can change in one day, and asks the child which season comes right after or right before a season and which comes next after three heard in order, which picture shows a season, which season it most likely is from what it brings, what comes after the night or the day and next after a run of days and nights heard, which picture shows the weather now or this morning after a change heard, and yes or no about a season coming right after another and about the season a picture shows, each recognized by a tap, with a turn of the child\'s own to look out of a window each day with a grown-up and tell what the weather is, never right at the sun, while the child\'s own recognizing of the real weather, days and nights and seasons and their changes, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes the order of day and night and of the seasons and the changes in a day\'s weather by sight, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.3 (recognizes patterns and changes in weather, day and night, and seasons.), in part, since the lesson teaches what a pattern is, something that comes again and again in the same order, and two of them, that day and night take turns, the day coming after the night when the sun comes up and the night after the day when the sun goes down, that in many places the year has four seasons in order, spring, summer, fall and winter, and then spring again, each with what it often brings, spring\'s warmer days, flowers and new leaves, summer\'s hot days and trees full of green leaves, fall\'s cooler days and leaves that turn orange and red and fall, and winter\'s cold days and bare trees, with snow in many places and hardly ever in some, and, beside the two patterns, that the weather can change in one day, and asks the child which season comes right after or right before a season and which comes next after two heard in order, which picture shows a season, which season it most likely is from what it brings, what comes after the night or the day and next after a run of days and nights heard, which picture shows the weather now or this morning after a change heard, and yes or no about a season coming right after another and about the season a picture shows, each recognized by a tap, with a turn of the child\'s own to look out of a window each day with a grown-up and tell what the weather is, never right at the sun, while the child\'s own recognizing of the real weather, days and nights and seasons and their changes, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes the order of day and night and of the seasons and the changes in a day\'s weather by sight, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
     generators: ['p4-wx-next', 'p4-wx-season', 'p4-wx-day', 'p4-wx-change', 'p4-wx-yesno'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
@@ -44591,14 +44603,14 @@ Object.assign(GENERATORS, {
   'p4-sky-which': (rng) => om6Which(rng, 4), 'p4-sky-fact': (rng) => om6Fact(rng), 'p4-sky-when': (rng) => om6When(rng, 4), 'p4-sky-moon': (rng) => om6Moon(rng), 'p4-sky-yesno': (rng) => om6YesNo4(rng),
 });
 // Push and pull (pre-K 3) and Start, stop and turn (pre-K 4) (pass ON, engineer E1; PK3 and PK4 VI.B.2 in part, the lead's brief, engineer
-// E1's words). In plain terms: a push moves a thing away from you, a pull brings it toward you, and a thing that nobody pushes or pulls
+// E1's words). In plain terms: a push moves a thing away from you, a pull brings it toward you, and a thing that nothing pushes or pulls
 // stays still; at pre-K 4 a push or a pull can also stop a moving thing or send it back the other way, a thing that is bumped starts to
 // move the way the bump goes, a ball that rolls into a wall bounces back, and a harder push sends a thing farther. Every picture the two
 // lessons show is one scene seen from the side (a floor, the thing, a hand or a foot, an arrow), laid out by one function (on1Scene) from
 // one rule (on1Way and on1After), so the way the drawing's arrow points and the answer a question gives can never disagree:
 //   - a push (a hand flat on the thing, or a kick, a push with the foot) sends the thing away from the hand or the foot: the other side;
 //   - a pull (a hand holding the thing's rope, its handle or its string) brings the thing toward the hand: the hand's own side;
-//   - nobody pushes or pulls: a still thing stays still, and a rolling ball rolls on the same way, for now;
+//   - nothing pushes or pulls: a still thing stays still, and a rolling ball rolls on the same way, for now;
 //   - a catch (two hands in the rolling ball's way) stops it: the hands push against the ball until it is still;
 //   - a kick in the rolling ball's way sends it back the other way;
 //   - a bump: a rolling thing runs into a still ball, and the ball it hits starts to roll the same way (nothing is said or drawn of what
@@ -44635,7 +44647,7 @@ export const ON1_W = 150;
 export const ON1_TOP = 26;
 // A token read: its kind and parts, or null for one the scenes do not draw.
 //   row.ball.box.wagon.car     the things side by side, still
-//   thing.box                  the box alone, still (nobody pushes or pulls it)
+//   thing.box                  the box alone, still (nothing pushes or pulls it)
 //   go.box.left                the box moving to the left (its arrow), nobody drawn
 //   push.box.left              a hand on the box's left pushes it: it moves away, to the right (box, wagon, car or ball)
 //   pull.box.left              a hand on the left holds the box's rope and pulls: it moves toward the hand, to the left (box, wagon, car)
@@ -44703,9 +44715,9 @@ export const on1Scene = (token) => { const s = on1Read(token); if (!s) return nu
   if (s.kind === 'bump') { const g = s.dir === 'right' ? 1 : -1; const x = mid - g * 32; pieces.push(floor(w), on1Thing(s.t, x, s.dir), ...on1Arrow(s.t, x, s.dir));
     if (s.hit === 'wall') pieces.push({ what: 'wall', x: s.dir === 'right' ? w - 24 : 0, w: 24 }); else pieces.push(on1Thing(s.hit, on1R(mid + g * 40)));
     return { w, h: 110, pieces, facts, token }; }
-  // Where a pushed thing stopped: the hand at one edge, a dashed mark where the thing was, and the thing, still, far or close.
+  // Where a pushed thing stopped: the hand at one edge, a dashed mark where the thing was (round for a ball, square for a box), and the thing, still, far or close.
   const g = s.side === 'left' ? 1 : -1; const T = ON1_THINGS[s.t]; const hand = s.side === 'left' ? 20 : w - 20; const start = on1R(hand + g * (T.w / 2));
-  const x = on1R(start + g * (s.far ? ON1_REST.far : ON1_REST.near)); pieces.push(floor(w), { what: 'mark', x: start, w: T.w }, { what: 'palm', x: hand, y: on1R(ON1_FLOOR - T.h / 2), side: s.side }, on1Thing(s.t, x));
+  const x = on1R(start + g * (s.far ? ON1_REST.far : ON1_REST.near)); pieces.push(floor(w), { what: 'mark', x: start, w: T.w, round: s.t === 'ball' }, { what: 'palm', x: hand, y: on1R(ON1_FLOOR - T.h / 2), side: s.side }, on1Thing(s.t, x));
   return { w, h: 110, pieces, facts, token }; };
 // A tile or a picture said as its lines say it (describeChoice, and a screen reader): the box, still; the box going to the left; a push,
 // the hand moving the box away; a pull, the hand bringing the box toward it; the ball rolling to the right, toward two hands.
@@ -44732,6 +44744,19 @@ export const on1Nouns = (v) => { const s = v && typeof v.show === 'string' ? on1
   const ts = s.kind === 'row' ? s.ts : [s.t, ...(s.kind === 'bump' ? [s.hit] : [])];
   const by = ['push', 'pull', 'hand', 'grip', 'rest'].includes(s.kind) || (s.kind === 'meet' && s.who === 'hands') ? ['hand'] : s.kind === 'kick' || s.kind === 'foot' || (s.kind === 'meet' && s.who === 'foot') ? ['foot'] : [];
   return [...ts, ...by]; };
+// The facts one bank's card tells and another bank of the lesson may ask (pass ON's round one, B3's S3). In plain terms: a round deals one
+// question from each bank, and the card after "Hiro gives the ball a hard push. Will it stop close by?" (A hard push sends the ball far)
+// answered "Which picture shows where it stops?" two places later; each bank keyed its own questions, so the echo rule never saw two
+// banks meet (485 of 4,000 rounds of Start, stop and turn). So each question of the four pre-K lessons on pushes, pulls and the weather
+// also names the facts it is about, in words every bank of its lesson uses (push ball, hard, goes kite, after summer): it says them under
+// its own bank's name and asks for the ones another bank has said (the round's one-way key, saysFirstOf and asksFirstOf, read by
+// buildAttempt). A bank never meets itself this way, so its own keys (aboutWords) still decide what it may ask twice in a longer round.
+// The yes or no is where they meet: each other bank asks for what the yes or no said and it asks for what each of them said, and two of
+// the others never hold each other back, since in a longer round of one short lesson's few facts nothing would be left to ask. For the
+// same reason Push and pull's Which picture shows a push? stands outside it: with it, a round of fifteen asked one bank one key twice
+// in 6 of 100, and it shows its two pictures as tiles, with none above.
+export const acrossBanks = (me, others, facts) => ({ saysFirstOf: facts.map((f) => `${me}: ${f}`), asksFirstOf: others.flatMap((b) => facts.map((f) => `${b}: ${f}`)) });
+const ON1_P3 = ['way', 'name', 'told']; const ON1_P4 = ['start', 'change', 'bump', 'far'];
 // The banks (pass ON, engineer E1). Every answer is read from on1Facts, never written per question; every reason after a wrong tap says
 // why the tapped one does not fit, in the lesson's own words, and never names the answer by what it means.
 const on1Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -44753,18 +44778,18 @@ const ON1_DID = { push: (T) => `pushes the ${T}`, kick: (T) => `kicks the ${T}`,
 const ON1_BY = { push: 'hand', kick: 'foot', pull: 'hand' };
 function on1Way3(rng) { const r = on1Weighed(rng, ON1_WAY_ROWS); const side = pick(rng, ON1_SIDES); const T = on1Name(r.t); const goes = on1Way(r.act, side); const by = ON1_BY[r.act];
   const answer = `move:go.${r.t}.${goes}`; const other = `move:go.${r.t}.${on1Other(goes)}`; const pic = `${{ push: 'hand', kick: 'foot', pull: 'grip' }[r.act]}.${r.t}.${side}`;
-  return { type: 'choice', story: `Dalia ${ON1_DID[r.act](T)}.`, prompt: 'Which way will it go?', choices: shuffle(rng, [answer, other]), answer, aboutWords: [`on1 way ${r.t} ${r.act}`],
+  return { type: 'choice', story: `Dalia ${ON1_DID[r.act](T)}.`, prompt: 'Which way will it go?', choices: shuffle(rng, [answer, other]), answer, aboutWords: [`on1 way ${r.t} ${r.act}`], ...acrossBanks('way', ['yesno'], [`${r.act} ${r.t}`]),
     explain: r.act === 'pull' ? `Toward her hand. A pull brings a thing toward you.` : `Away from her ${by}. ${r.act === 'kick' ? 'A kick is a push with your foot, and a push' : 'A push'} moves a thing away from you.`,
     visual: { kind: 'move', show: pic }, explainVisual: null,
     whyNot: { [other]: { name: r.act === 'pull' ? `Away from her hand` : `Toward her ${by}`, why: r.act === 'pull' ? 'is the way a push goes, and a pull brings a thing toward you.' : `is the way a pull goes, and a ${r.act} moves a thing away.` } }, alsoRight: [] }; }
 // Dalia moves her wagon (her toy car, the box). Is it a push or a pull? The picture is the hand pushing it or pulling it, half the time
 // each, the hand on a side picked by itself; the words Push and Pull are the choices. Keyed by the thing.
 function on1Name3(rng) { const t = pick(rng, ON1_PULLED); const T = on1Name(t); const act = rng() < 0.5 ? 'push' : 'pull'; const answer = on1Cap(act); const wrong = act === 'push' ? 'Pull' : 'Push';
-  return { type: 'choice', story: `Dalia moves ${t === 'box' ? 'the' : 'her'} ${T}.`, prompt: 'Is it a push or a pull?', choices: shuffle(rng, ['Push', 'Pull']), answer, aboutWords: [`on1 name ${t}`],
+  return { type: 'choice', story: `Dalia moves ${t === 'box' ? 'the' : 'her'} ${T}.`, prompt: 'Is it a push or a pull?', choices: shuffle(rng, ['Push', 'Pull']), answer, aboutWords: [`on1 name ${t}`], ...acrossBanks('name', ['yesno'], [`${act} ${t}`]),
     explain: act === 'push' ? `Push. Her hand moves the ${T} away, and a push moves a thing away from you.` : `Pull. Her hand brings the ${T} toward it, and a pull brings a thing toward you.`,
     visual: { kind: 'move', show: `${act}.${t}.${pick(rng, ON1_SIDES)}` }, explainVisual: null,
     whyNot: { [wrong]: act === 'push' ? { name: 'Pull', why: `brings a thing toward you, and the ${T} is not coming toward her hand.` } : { name: 'Push', why: `moves a thing away from you, and the ${T} is not moving away from her hand.` } }, alsoRight: [] }; }
-// Yes or no, two kinds, half the time each. Still or moving: nobody pushes or pulls the box (or the ball), or Dalia pushes the box (the
+// Yes or no, two kinds, half the time each. Still or moving: nothing pushes or pulls the box (or the ball), or Dalia pushes the box (the
 // ball) or pulls the box; will it move, or will it stay still? Each of the six stories with each question, so every word is Yes as often
 // as No. This picture: is this a push, or is this a pull, under a hand pushing or pulling the box, the wagon or the toy car. Keyed by
 // kind and thing.
@@ -44772,25 +44797,25 @@ const ON1_YN3 = [
   ...[['ball', 'none'], ['box', 'none'], ['ball', 'push'], ['box', 'push'], ['box', 'pull'], ['box', 'none']].flatMap(([t, act]) => [true, false].map((askMove) => ({ kind: 'still', t, act, askMove, yes: (act !== 'none') === askMove, w: 1 }))),
   ...ON1_PULLED.flatMap((t) => ['push', 'pull'].flatMap((act) => ['push', 'pull'].map((ask) => ({ kind: 'this', t, act, ask, yes: act === ask, w: 1 }))))];
 function on1YesNo3(rng) { const kind = rng() < 0.5 ? 'still' : 'this'; const r = on1Weighed(rng, ON1_YN3.filter((x) => x.kind === kind)); const answer = r.yes ? 'Yes' : 'No'; const wrong = r.yes ? 'No' : 'Yes'; const T = on1Name(r.t);
-  if (r.kind === 'still') { const moves = r.act !== 'none'; const rule = moves ? `a ${r.act} moves the ${T}` : `nobody pushes or pulls the ${T}, so it stays still`;
-    return { type: 'choice', story: r.act === 'none' ? `Nobody pushes or pulls the ${T}.` : `Dalia ${ON1_DID[r.act](T).replace(' by its rope', '')}.`, prompt: r.askMove ? 'Will it move?' : 'Will it stay still?', choices: yesNo(rng), answer, aboutWords: [`on1 yesno still ${r.t}`],
+  if (r.kind === 'still') { const moves = r.act !== 'none'; const rule = moves ? `a ${r.act} moves the ${T}` : `nothing pushes or pulls the ${T}, so it stays still`;
+    return { type: 'choice', story: r.act === 'none' ? `Nothing pushes or pulls the ${T}.` : `Dalia ${ON1_DID[r.act](T).replace(' by its rope', '')}.`, prompt: r.askMove ? 'Will it move?' : 'Will it stay still?', choices: yesNo(rng), answer, aboutWords: [`on1 yesno still ${r.t}`], ...acrossBanks('yesno', ON1_P3, [`${r.act} ${r.t}`]),
       explain: `${answer}. ${on1Cap(rule)}.`, visual: { kind: 'move', show: r.act === 'none' ? `thing.${r.t}` : `${r.act === 'push' ? 'hand' : 'grip'}.${r.t}.${pick(rng, ON1_SIDES)}` }, explainVisual: null,
-      whyNot: { [wrong]: { name: wrong, why: `would mean the ${T} ${r.yes ? 'will not' : 'will'} ${r.askMove ? 'move' : 'stay still'}, but ${moves ? rule : 'nobody pushes or pulls it'}.` } }, alsoRight: [] }; }
+      whyNot: { [wrong]: { name: wrong, why: `would mean the ${T} ${r.yes ? 'will not' : 'will'} ${r.askMove ? 'move' : 'stay still'}, but ${moves ? rule : 'nothing pushes or pulls it'}.` } }, alsoRight: [] }; }
   const is = r.act === 'push' ? `the hand moves the ${T} away` : `the hand brings the ${T} toward it`;
-  return { type: 'choice', story: null, prompt: `Is this a ${r.ask}?`, choices: yesNo(rng), answer, aboutWords: [`on1 yesno this ${r.t}`],
+  return { type: 'choice', story: null, prompt: `Is this a ${r.ask}?`, choices: yesNo(rng), answer, aboutWords: [`on1 yesno this ${r.t}`], ...acrossBanks('yesno', ON1_P3, [`${r.act} ${r.t}`]),
     explain: `${answer}. ${on1Cap(is)}, so it is a ${r.act}.`, visual: { kind: 'move', show: `${r.act}.${r.t}.${pick(rng, ON1_SIDES)}` }, explainVisual: null,
     whyNot: { [wrong]: { name: wrong, why: `would mean it is ${r.yes ? 'not ' : ''}a ${r.ask}, but ${is}.` } }, alsoRight: [] }; }
-// Listen. Dalia pushes the wagon (pulls it by its handle), or nobody pushes or pulls it. Which picture shows it? Three tiles: the thing
+// Listen. Dalia pushes the wagon (pulls it by its handle), or nothing pushes or pulls it. Which picture shows it? Three tiles: the thing
 // pushed, the thing pulled and the thing still, a third of the time each the answer. Keyed by the thing.
 function on1Told(rng) { const t = pick(rng, ON1_PULLED); const T = on1Name(t); const act = pick(rng, ['push', 'pull', 'none']);
   const tiles = { push: `move:push.${t}.${pick(rng, ON1_SIDES)}`, pull: `move:pull.${t}.${pick(rng, ON1_SIDES)}`, none: `move:thing.${t}` }; const answer = tiles[act];
-  const say = act === 'push' ? `Listen. Dalia pushes the ${T}.` : act === 'pull' ? `Listen. Dalia pulls the ${T} ${ON1_HOW[t]}.` : `Listen. Nobody pushes or pulls the ${T}.`;
-  const named = { push: 'The push', pull: 'The pull', none: `The ${T} standing still` }; const why = { push: `moves the ${T} away from the hand, and that is a push.`, pull: `brings the ${T} toward the hand, and that is a pull.`, none: 'stays still, since nobody pushes or pulls it.' };
-  return { type: 'choice', story: say, prompt: `Which picture shows the ${T} now?`, choices: shuffle(rng, Object.values(tiles)), answer, aboutWords: [`on1 told ${t}`],
-    explain: act === 'none' ? `The ${T} standing still. Nobody pushes or pulls it, so it stays still.` : act === 'push' ? `The push. The hand moves the ${T} away.` : `The pull. The hand brings the ${T} toward it.`, visual: null, explainVisual: null,
+  const say = act === 'push' ? `Listen. Dalia pushes the ${T}.` : act === 'pull' ? `Listen. Dalia pulls the ${T} ${ON1_HOW[t]}.` : `Listen. Nothing pushes or pulls the ${T}.`;
+  const named = { push: 'The push', pull: 'The pull', none: `The ${T} standing still` }; const why = { push: `moves the ${T} away from the hand, and that is a push.`, pull: `brings the ${T} toward the hand, and that is a pull.`, none: 'is the picture when nothing pushes or pulls it.' };
+  return { type: 'choice', story: say, prompt: `Which picture shows the ${T} now?`, choices: shuffle(rng, Object.values(tiles)), answer, aboutWords: [`on1 told ${t}`], ...acrossBanks('told', ['yesno'], [`${act} ${t}`]),
+    explain: act === 'none' ? `The ${T} standing still. Nothing pushes or pulls it, so it stays still.` : act === 'push' ? `The push. The hand moves the ${T} away.` : `The pull. The hand brings the ${T} toward it.`, visual: null, explainVisual: null,
     whyNot: Object.fromEntries(Object.keys(tiles).filter((k) => k !== act).map((k) => [tiles[k], { name: named[k], why: why[k] }])), alsoRight: [] }; }
 // Pre-K 4 (Start, stop and turn): the boy is Hiro, and his mom rolls the ball to him.
-// The ball (or the box) is still. Hiro pushes it, kicks the ball, pulls the box by its rope, or nobody pushes or pulls it. Which picture
+// The ball (or the box) is still. Hiro pushes it, kicks the ball, pulls the box by its rope, or nothing pushes or pulls it. Which picture
 // shows it now? Three tiles: the thing going to the left, to the right, and still. Each thing a push, a kick or a pull, or nobody, a third
 // of the time each (the ball is kicked where the box is pulled, since a ball has no rope), so each thing's still tile is the answer a
 // third of the time and each going tile a third, the hand or the foot on a side picked by itself. Keyed by the thing and the act.
@@ -44798,13 +44823,13 @@ const ON1_START_ROWS = [{ t: 'ball', act: 'push', w: 1 }, { t: 'ball', act: 'kic
 const ON1_DOES = { push: 'pushes', pull: 'pulls', kick: 'kicks' };
 function on1Start(rng) { const r = on1Weighed(rng, ON1_START_ROWS); const side = pick(rng, ON1_SIDES); const T = on1Name(r.t); const goes = r.act === 'none' ? null : on1Way(r.act, side);
   const tiles = { left: `move:go.${r.t}.left`, right: `move:go.${r.t}.right`, still: `move:thing.${r.t}` }; const answer = goes ? tiles[goes] : tiles.still;
-  const story = r.act === 'none' ? `The ${T} is still, and nobody pushes or pulls it.` : `The ${T} is still. Hiro ${{ push: 'pushes it', kick: 'kicks it', pull: 'pulls it by its rope' }[r.act]}.`;
+  const story = r.act === 'none' ? `The ${T} is still, and nothing pushes or pulls it.` : `The ${T} is still. Hiro ${{ push: 'pushes it', kick: 'kicks it', pull: 'pulls it by its rope' }[r.act]}.`;
   const pic = r.act === 'none' ? `thing.${r.t}` : `${{ push: 'hand', kick: 'foot', pull: 'grip' }[r.act]}.${r.t}.${side}`;
   const goesAway = r.act !== 'pull'; const tool = r.act === 'kick' ? 'foot' : 'hand';
   const name = (k) => (k === 'still' ? `The ${T} standing still` : r.act === 'none' ? `The ${T} going to the ${k}` : `The ${T} moving ${(k === goes) === goesAway ? 'away from' : 'toward'} his ${tool}`);
-  const why = (k) => (r.act === 'none' ? (k === 'still' ? '' : 'needs a push or a pull to start.') : k === 'still' ? `would need nobody to push or pull it, and Hiro ${ON1_DOES[r.act]} it.` : `is the way a ${goesAway ? 'pull' : 'push'} goes, and Hiro ${ON1_DOES[r.act]} it.`);
-  const rule = { none: 'A thing that nobody pushes or pulls stays still.', push: 'A push makes it start to move, away from his hand.', kick: 'A kick makes it start to move, away from his foot.', pull: 'A pull makes it start to move, toward his hand.' }[r.act];
-  return { type: 'choice', story, prompt: `Which picture shows the ${T} now?`, choices: shuffle(rng, Object.values(tiles)), answer, aboutWords: [`on1 start ${r.t} ${r.act}`],
+  const why = (k) => (r.act === 'none' ? (k === 'still' ? '' : 'needs a push or a pull to start.') : k === 'still' ? `would need nothing to push or pull it, and Hiro ${ON1_DOES[r.act]} it.` : `is the way a ${goesAway ? 'pull' : 'push'} goes, and Hiro ${ON1_DOES[r.act]} it.`);
+  const rule = { none: 'A thing that nothing pushes or pulls stays still.', push: 'A push makes it start to move, away from his hand.', kick: 'A kick makes it start to move, away from his foot.', pull: 'A pull makes it start to move, toward his hand.' }[r.act];
+  return { type: 'choice', story, prompt: `Which picture shows the ${T} now?`, choices: shuffle(rng, Object.values(tiles)), answer, aboutWords: [`on1 start ${r.t} ${r.act}`], ...acrossBanks('start', ['yesno'], [`${r.act} ${r.t}`]),
     explain: `${goes ? name(goes) : name('still')}. ${rule}`, visual: { kind: 'move', show: pic }, explainVisual: null,
     whyNot: Object.fromEntries(Object.entries(tiles).filter(([, c]) => c !== answer).map(([k, c]) => [c, { name: name(k), why: why(k) }])), alsoRight: [] }; }
 // The ball rolls toward Hiro. He catches it with his hands, kicks it, or steps out of its way. Which picture shows the ball now? Three
@@ -44815,10 +44840,12 @@ function on1Change(rng) { const dir = pick(rng, ON1_SIDES); const who = pick(rng
   const tiles = { same: `move:go.ball.${dir}`, back: `move:go.ball.${on1Other(dir)}`, still: 'move:thing.ball' }; const k = after === null ? 'still' : after === dir ? 'same' : 'back'; const answer = tiles[k];
   const name = { same: 'The ball rolling on the same way', back: 'The ball rolling back the other way', still: 'The ball standing still' };
   const did = { hands: 'his hands stop it', foot: 'his kick sends it back the other way', none: 'nothing stops it or turns it, so it rolls on' };
-  // A reason says what Hiro does in a few words, since a reason is read in one breath (eighteen words at most, the rules test's limit).
-  const does = { hands: 'his hands stop it', foot: 'he kicks it', none: 'he steps out of its way' };
-  const why = { same: who === 'none' ? '' : `would need nothing in its way, but ${does[who]}.`, back: `would need a kick, but ${does[who]}.`, still: `would need hands to stop it, but ${does[who]}.` };
-  return { type: 'choice', story: `The ball rolls toward Hiro. ${ON1_MEET[who]}`, prompt: 'Which picture shows the ball now?', choices: shuffle(rng, Object.values(tiles)), answer, aboutWords: [`on1 change ${who}`],
+  // A reason says what Hiro does in the story's own few words, since a reason is read in one breath (eighteen words at most, the rules
+  // test's limit), and never what comes of it: "his hands stop it" named the still ball while it and another tile were open (pass ON's
+  // round one, B3's S4).
+  const does = { hands: 'he catches it', foot: 'he kicks it', none: 'he steps out of its way' };
+  const why = { same: who === 'none' ? '' : `would need nothing in its way, but ${does[who]}.`, back: `would need a kick, but ${does[who]}.`, still: `needs hands or feet to stop it, but ${does[who]}.` };
+  return { type: 'choice', story: `The ball rolls toward Hiro. ${ON1_MEET[who]}`, prompt: 'Which picture shows the ball now?', choices: shuffle(rng, Object.values(tiles)), answer, aboutWords: [`on1 change ${who}`], ...acrossBanks('change', ['yesno'], [`meets ${who}`]),
     explain: `${name[k]}. ${on1Cap(did[who])}.`, visual: { kind: 'move', show: `meet.ball.${dir}.${who}` }, explainVisual: null,
     whyNot: Object.fromEntries(Object.entries(tiles).filter(([x]) => x !== k).map(([x, c]) => [c, { name: name[x], why: why[x] }])), alsoRight: [] }; }
 // The ball rolls into the blue ball, the toy car rolls into the ball, or the ball rolls into the wall. Which picture shows the blue ball (the
@@ -44831,14 +44858,14 @@ function on1Bump(rng) { const r = pick(rng, ON1_BUMP_ROWS); const dir = pick(rng
   const name = { same: `The ${M} rolling the same way`, back: `The ${M} rolling back the other way` };
   const rule = r.hit === 'wall' ? 'The ball bumps the wall and bounces back the other way.' : `The ${on1Name(r.by)} bumps the ${M}, so the ${M} starts to roll the same way.`;
   const why = r.hit === 'wall' ? { same: 'would need no wall in its way.' } : { back: 'would need a bump the other way.' };
-  return { type: 'choice', story: `The ${on1Name(r.by)} rolls into the ${on1Name(r.hit)}.`, prompt: `Which picture shows the ${M} now?`, choices: shuffle(rng, Object.values(tiles)), answer, aboutWords: [`on1 bump ${r.by} ${r.hit}`],
+  return { type: 'choice', story: `The ${on1Name(r.by)} rolls into the ${on1Name(r.hit)}.`, prompt: `Which picture shows the ${M} now?`, choices: shuffle(rng, Object.values(tiles)), answer, aboutWords: [`on1 bump ${r.by} ${r.hit}`], ...acrossBanks('bump', ['yesno'], [`${r.by} into ${r.hit}`]),
     explain: `${name[k]}. ${rule}`, visual: { kind: 'move', show: `bump.${r.by}.${r.hit}.${dir}` }, explainVisual: null,
     whyNot: Object.fromEntries(Object.entries(tiles).filter(([x]) => x !== k).map(([x, c]) => [c, { name: name[x], why: why[x] }])), alsoRight: [] }; }
 // Hiro gives the ball (the box) a hard push, or a gentle push. Which picture shows where it stops? Two tiles: the thing stopped far from
 // his hand and close to it, the hand on a side picked by itself; hard and gentle half the time each. Keyed by the thing.
 function on1Far(rng) { const t = pick(rng, ['ball', 'box']); const T = on1Name(t); const side = pick(rng, ON1_SIDES); const hard = rng() < 0.5;
   const far = `move:rest.${t}.${side}.far`; const near = `move:rest.${t}.${side}.near`; const answer = hard ? far : near; const other = hard ? near : far;
-  return { type: 'choice', story: `Hiro gives the ${T} a ${hard ? 'hard' : 'gentle'} push.`, prompt: 'Which picture shows where it stops?', choices: shuffle(rng, [far, near]), answer, aboutWords: [`on1 far ${t}`],
+  return { type: 'choice', story: `Hiro gives the ${T} a ${hard ? 'hard' : 'gentle'} push.`, prompt: 'Which picture shows where it stops?', choices: shuffle(rng, [far, near]), answer, aboutWords: [`on1 far ${t}`], ...acrossBanks('far', ['yesno'], [hard ? 'hard' : 'gentle']),
     explain: hard ? `The ${T} far from his hand. A hard push sends a thing far.` : `The ${T} close to his hand. A gentle push sends a thing only a little way.`, visual: { kind: 'move', show: `hand.${t}.${side}` }, explainVisual: null,
     whyNot: { [other]: hard ? { name: `The ${T} close to his hand`, why: 'would need a gentle push, and Hiro gives it a hard push.' } : { name: `The ${T} far from his hand`, why: 'would need a hard push, and Hiro gives it a gentle push.' } }, alsoRight: [] }; }
 // Yes or no, four kinds, a quarter of the time each, every story asked both ways so every word is Yes as often as No. Start: nobody
@@ -44857,10 +44884,11 @@ function on1YesNo4(rng) { const kind = pick(rng, ['start', 'stop', 'bump', 'far'
   // A reason says first what the tapped word would mean, in the question's own words (a No to "Does it stop?" is the ball does not
   // stop), then what is so in a few words (but); the explanation says the whole rule, since a reason is read in one breath (eighteen
   // words at most, the rules test's limit).
-  const q = (story, prompt, rule, would, show, key, but) => ({ type: 'choice', story, prompt, choices, answer, aboutWords: [`on1 yesno ${key}`], explain: `${answer}. ${on1Cap(rule)}.`, visual: { kind: 'move', show }, explainVisual: null, whyNot: { [wrong]: { name: wrong, why: `would mean ${would}, but ${but}.` } }, alsoRight: [] });
-  if (kind === 'start') { const T = on1Name(r.t); const rule = r.act === 'push' ? `a push makes the ${T} start to move` : `nobody pushes or pulls the ${T}, so it stays still`;
-    return q(r.act === 'push' ? `The ${T} is still. Hiro pushes it.` : `The ${T} is still, and nobody pushes or pulls it.`, r.ask ? 'Will it start to move?' : 'Will it stay still?', rule, `the ${T} will ${r.yes ? 'not ' : ''}${r.ask ? 'start to move' : 'stay still'}`, r.act === 'push' ? `hand.${r.t}.${side}` : `thing.${r.t}`, `start ${r.t}`,
-      r.act === 'push' ? 'Hiro pushes it' : 'nobody pushes or pulls it'); }
+  const fact = kind === 'start' ? `${r.act} ${r.t}` : kind === 'stop' ? `meets ${r.who}` : kind === 'far' ? (r.hard ? 'hard' : 'gentle') : { blue: 'ball into blue', wall: 'ball into wall', open: 'meets none', still: 'none blue' }[r.hit];
+  const q = (story, prompt, rule, would, show, key, but) => ({ type: 'choice', story, prompt, choices, answer, aboutWords: [`on1 yesno ${key}`], ...acrossBanks('yesno', ON1_P4, [fact]), explain: `${answer}. ${on1Cap(rule)}.`, visual: { kind: 'move', show }, explainVisual: null, whyNot: { [wrong]: { name: wrong, why: `would mean ${would}, but ${but}.` } }, alsoRight: [] });
+  if (kind === 'start') { const T = on1Name(r.t); const rule = r.act === 'push' ? `a push makes the ${T} start to move` : `nothing pushes or pulls the ${T}, so it stays still`;
+    return q(r.act === 'push' ? `The ${T} is still. Hiro pushes it.` : `The ${T} is still, and nothing pushes or pulls it.`, r.ask ? 'Will it start to move?' : 'Will it stay still?', rule, `the ${T} will ${r.yes ? 'not ' : ''}${r.ask ? 'start to move' : 'stay still'}`, r.act === 'push' ? `hand.${r.t}.${side}` : `thing.${r.t}`, `start ${r.t}`,
+      r.act === 'push' ? 'Hiro pushes it' : 'nothing pushes or pulls it'); }
   if (kind === 'stop') { const rule = r.who === 'hands' ? 'his hands stop the rolling ball' : 'his kick sends the ball back the other way';
     return q(`The ball rolls toward Hiro. ${ON1_MEET[r.who]}`, r.ask ? 'Does it stop?' : 'Does it change direction?', rule, r.ask ? (r.yes ? 'the ball does not stop' : 'the ball stops') : r.yes ? 'the ball does not change direction' : 'the ball changes direction', `meet.ball.${side}.${r.who}`, `stop ${r.who}`,
       r.who === 'hands' ? 'his hands stop it' : 'he kicks it'); }
@@ -44977,6 +45005,8 @@ const ON2_NOUNS = { sunny: ['sun'], cloudy: ['cloud'], rainy: ['rain'], windy: [
   sunhat: ['sun hat'], umbrella: ['umbrella'], kite: ['kite'], coat: ['coat'] };
 export const on2Nouns = (v) => { const s = v && typeof v.show === 'string' ? on2Read(v.show) : null; return s ? ON2_NOUNS[s.t] : []; };
 
+// The banks of each lesson whose facts its yes or no can meet in a round (acrossBanks, above; the change banks meet none).
+const ON2_P3 = ['which', 'wear', 'day']; const ON2_P4 = ['next', 'season'];
 // The banks (pass ON, engineer E2). Every reason after a wrong tap says what the tapped one shows or is for, in the lesson's own words,
 // and never names the answer while two or more choices are still open.
 const on2Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -45001,11 +45031,11 @@ const ON2_NOT_DAY = { umbrella: 'has wind but no rain, and an umbrella keeps us 
 const on2DayBare = (w) => (w === 'windy' ? 'windy-leaves' : w);
 function on2Wear(rng) { const w = pick(rng, Object.keys(ON2_GOES)); const right = ON2_GOES[w]; const wrong = ON2_NOT_FOR[w];
   if (rng() < 0.5) { const a = `weather:${right}`; const b = `weather:${wrong}`;
-    return { type: 'choice', story: null, prompt: 'Which one is just right for this weather?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`on2 wear ${w}`],
+    return { type: 'choice', story: null, prompt: 'Which one is just right for this weather?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`on2 wear ${w}`], ...acrossBanks('wear', ['yesno'], [`goes ${right}`, `day ${w}`]),
       explain: `${ON2_NAME[right]}. ${on2Cap(ON2_A[right])} ${ON2_DOES[right]}.`, visual: { kind: 'weather', show: on2DayBare(w) }, explainVisual: null,
       whyNot: { [b]: { name: ON2_NAME[wrong], why: `${ON2_DOES[wrong]}, and this day is ${w}.` } }, alsoRight: [] }; }
   const item = right; const day = w; const notDay = on2ItemNotFor(item); const a = `weather:${on2DayBare(day)}`; const b = `weather:${on2DayBare(notDay)}`;
-  return { type: 'choice', story: null, prompt: `Which day is just right for ${ON2_A[item]}?`, choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`on2 wear ${item}`],
+  return { type: 'choice', story: null, prompt: `Which day is just right for ${ON2_A[item]}?`, choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`on2 wear ${item}`], ...acrossBanks('wear', ['yesno'], [`goes ${item}`, `day ${day}`]),
     explain: `${ON2_NAME[day]}. ${on2Cap(ON2_A[item])} ${ON2_DOES[item]}.`, visual: { kind: 'weather', show: item }, explainVisual: null,
     whyNot: { [b]: { name: ON2_NAME[notDay], why: ON2_NOT_DAY[item] } }, alsoRight: [] }; }
 // Which picture shows a sunny (rainy, windy, snowy) day? Three of those four days, any of the four threes, and any of its three asked, so
@@ -45019,7 +45049,7 @@ export const on2Fits = (ws) => ws.every((a, i) => ws.every((b, j) => i === j || 
 const ON2_WHICH = ['sunny', 'rainy', 'windy', 'snowy'];
 const ON2_THREES = ON2_WHICH.map((x) => ON2_WHICH.filter((y) => y !== x)).filter(on2Fits);
 function on2Which(rng) { const three = pick(rng, ON2_THREES); const ask = pick(rng, three); const tiles = [ask, ...three.filter((x) => x !== ask)].map((x) => [x, `weather:${x}`]);
-  return { type: 'choice', story: null, prompt: `Which picture shows a ${ask} day?`, choices: shuffle(rng, tiles.map(([, c]) => c)), answer: tiles[0][1], aboutWords: [`on2 which ${ask}`],
+  return { type: 'choice', story: null, prompt: `Which picture shows a ${ask} day?`, choices: shuffle(rng, tiles.map(([, c]) => c)), answer: tiles[0][1], aboutWords: [`on2 which ${ask}`], ...acrossBanks('which', ['yesno'], [`looks ${ask}`]),
     explain: `${ON2_NAME[ask]}. ${ON2_SAY[ask]}`, visual: null, explainVisual: null,
     whyNot: Object.fromEntries(tiles.slice(1).map(([x, c]) => [c, { name: ON2_NAME[x], why: `has ${ON2_HAS[x]}.` }])), alsoRight: [] }; }
 // The weather can change in one day. Listen. This morning, the sun was shining. Then dark clouds came, and rain began to fall. Which
@@ -45059,45 +45089,63 @@ const ON2_DAY_SAY = { day: 'The day sky. Day is light, and the sun shines.', nig
 const ON2_DAY_WHY = { day: { name: 'The day sky', why: 'is light, with the sun shining.' }, night: { name: 'The night sky', why: 'is dark, with the stars shining.' } };
 const on2Skies = (rng, r) => ({ day: `sky:${r.moon ? 'day' : pick(rng, ['day', 'day', 'day-moon'])}`, night: `sky:${r.moon ? pick(rng, ['night-full', 'night-thin']) : pick(rng, ['night', 'night-full', 'night-thin'])}` });
 function on2Day3(rng) { const i = Math.floor(rng() * ON2_DAY3.length); const r = ON2_DAY3[i]; const k = on2Skies(rng, r); const other = r.now === 'day' ? 'night' : 'day';
-  return { type: 'choice', story: r.story, prompt: 'Which picture shows the sky now?', choices: shuffle(rng, [k.day, k.night]), answer: k[r.now], aboutWords: [`on2 day3 ${i}`],
+  return { type: 'choice', story: r.story, prompt: 'Which picture shows the sky now?', choices: shuffle(rng, [k.day, k.night]), answer: k[r.now], aboutWords: [`on2 day3 ${i}`], ...acrossBanks('day', ['yesno'], [`sky ${r.now}`]),
     explain: ON2_DAY_SAY[r.now], visual: null, explainVisual: null, whyNot: { [k[other]]: ON2_DAY_WHY[other] }, alsoRight: [] }; }
 // Yes or no (pre-K 3), three kinds a third of the time each. The weather: Is it raining (snowing, windy) in this picture? Is the sun
 // shining in this picture? under one day drawn, the day asked half the time and another day half the time, so each question is Yes half
-// the time and each day drawn is asked about by its own word a quarter of the time. The sky: Is it day (night) in this picture? under a
-// day or a night sky, half Yes. The thing: Is a sun hat (an umbrella, a kite, a warm coat) just right for this weather? under the day it
-// goes with or the day it does not, half Yes. Keyed by the kind and what is asked. Every question names a word of four letters or more
-// (picture, raining, weather), so a wrong answer's reason can name it back.
-const ON2_YN_ASK = { rainy: ['Is it raining in this picture?', 'it is raining'], snowy: ['Is it snowing in this picture?', 'it is snowing'], windy: ['Is it windy in this picture?', 'it is windy'], sunny: ['Is the sun shining in this picture?', 'the sun is shining'] };
-const ON2_IS = { sunny: 'it is sunny', cloudy: 'it is cloudy', rainy: 'it is raining', windy: 'it is windy', snowy: 'it is snowing' };
-function on2YesNoWeather(rng) { const ask = pick(rng, Object.keys(ON2_YN_ASK)); const yes = rng() < 0.5; const drawn = yes ? ask : pick(rng, ON2_WEATHERS.filter((x) => x !== ask));
-  const [prompt, said] = ON2_YN_ASK[ask]; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
-  return { type: 'choice', story: null, prompt, choices: yesNo(rng), answer, aboutWords: [`on2 yesno weather ${ask}`],
-    explain: `${answer}. In this picture, ${ON2_IS[drawn]}.`, visual: { kind: 'weather', show: drawn }, explainVisual: null,
-    whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${said.replace(/^it is /, 'it is not ').replace(/^the sun is /, 'the sun is not ')} in the picture, but ${ON2_IS[drawn]}.` : `would mean ${said} in the picture, but ${ON2_IS[drawn]}.` } }, alsoRight: [] }; }
+// the time. The sky: Is it day (night) in this picture? under a day or a night sky, half Yes. The thing: Is a sun hat (an umbrella, a
+// kite, a warm coat) just right for this weather? under the day it goes with or the day it does not, half Yes. Keyed by the kind and what
+// is asked. Every question names a word of four letters or more (picture, raining, weather), so a wrong answer's reason can name it back.
+// Two rules of the weather kind since pass ON's round one (B3's M1 and S1). The sun is asked about only over a day it shines on or a day
+// whose clouds cover the sky (cloudy, rainy, snowy), never over the windy day: its sky is blue and clear with the sun out of the picture,
+// so a child who says the sun is shining is right about the world. And a card or a reason names the sign the picture shows or lacks (no
+// rain is falling, nothing is blowing in the wind, gray clouds cover the sky), never the name of another weather, since it can rain and
+// blow at once and "it is raining" is no reason for no wind. Of the other days under a No, the windy one is drawn twice as often where
+// rain or snow is asked about, since the sun's No never draws it, so the windy day is Yes about half the times it is drawn.
+const ON2_YN_ASK = {
+  rainy: { ask: 'Is it raining in this picture?', would: ['it is raining', 'it is not raining'], yes: ['Rain is falling from dark clouds.', 'rain is falling'], no: ['There is no rain falling.', 'no rain is falling'] },
+  snowy: { ask: 'Is it snowing in this picture?', would: ['it is snowing', 'it is not snowing'], yes: ['Snow is falling on the ground.', 'snow is falling'], no: ['There is no snow falling.', 'no snow is falling'] },
+  windy: { ask: 'Is it windy in this picture?', would: ['it is windy', 'it is not windy'], yes: ['The wind is blowing the leaves.', 'the wind is blowing the leaves'], no: ['Nothing is blowing in the wind.', 'nothing is blowing in the wind'] },
+  sunny: { ask: 'Is the sun shining in this picture?', would: ['the sun is shining', 'the sun is not shining'], yes: ['The sun shines in a blue sky.', 'it shines in a blue sky'], no: null } };
+// What covers the sun on each day a child is told it is not shining, by how dark its clouds are (ON2_LOOK).
+const ON2_COVERED = ON2_WEATHERS.filter((x) => ON2_LOOK[x].clouds !== 'none' && !ON2_LOOK[x].sun);
+const on2Cover = (w) => `${ON2_LOOK[w].clouds} clouds cover the sky`;
+const ON2_YN_OTHER = { sunny: ON2_COVERED, windy: ON2_WEATHERS.filter((x) => x !== 'windy'), rainy: [...ON2_WEATHERS.filter((x) => x !== 'rainy'), 'windy'], snowy: [...ON2_WEATHERS.filter((x) => x !== 'snowy'), 'windy'] };
+function on2YesNoWeather(rng) { const ask = pick(rng, Object.keys(ON2_YN_ASK)); const yes = rng() < 0.5; const drawn = yes ? ask : pick(rng, ON2_YN_OTHER[ask]);
+  const A = ON2_YN_ASK[ask]; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes'; const sign = yes ? A.yes : A.no || [`${on2Cap(on2Cover(drawn))}.`, on2Cover(drawn)];
+  return { type: 'choice', story: null, prompt: A.ask, choices: yesNo(rng), answer, aboutWords: [`on2 yesno weather ${ask}`], ...acrossBanks('yesno', ON2_P3, [`looks ${drawn}`, `day ${drawn}`]),
+    explain: `${answer}. ${sign[0]}`, visual: { kind: 'weather', show: drawn }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why: `would mean ${A.would[yes ? 1 : 0]} in the picture, but ${sign[1]}.` } }, alsoRight: [] }; }
 function on2YesNoSky(rng) { const ask = pick(rng, ['day', 'night']); const yes = rng() < 0.5; const drawn = yes ? ask : (ask === 'day' ? 'night' : 'day');
   const pic = drawn === 'day' ? pick(rng, ['day', 'day', 'day-moon']) : pick(rng, ['night', 'night-full', 'night-thin']); const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
   const how = drawn === 'day' ? 'the sky is light' : 'the sky is dark';
-  return { type: 'choice', story: null, prompt: `Is it ${ask} in this picture?`, choices: yesNo(rng), answer, aboutWords: [`on2 yesno sky ${ask}`],
+  return { type: 'choice', story: null, prompt: `Is it ${ask} in this picture?`, choices: yesNo(rng), answer, aboutWords: [`on2 yesno sky ${ask}`], ...acrossBanks('yesno', ON2_P3, [`sky ${drawn}`]),
     explain: `${answer}. ${on2Cap(how)}, so it is ${drawn}.`, visual: { kind: 'sky', show: pic }, explainVisual: null,
     whyNot: { [wrong]: { name: wrong, why: yes ? `would mean it is not ${ask} in the picture, but ${how}.` : `would mean it is ${ask} in the picture, but ${how}.` } }, alsoRight: [] }; }
 function on2YesNoThing(rng) { const item = pick(rng, ON2_ITEMS); const yes = rng() < 0.5; const day = yes ? on2ItemFor(item) : on2ItemNotFor(item); const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
-  return { type: 'choice', story: null, prompt: `Is ${ON2_A[item]} just right for this weather?`, choices: yesNo(rng), answer, aboutWords: [`on2 yesno thing ${item}`],
+  return { type: 'choice', story: null, prompt: `Is ${ON2_A[item]} just right for this weather?`, choices: yesNo(rng), answer, aboutWords: [`on2 yesno thing ${item}`], ...acrossBanks('yesno', ON2_P3, [`goes ${item}`, `day ${day}`]),
     explain: yes ? `Yes. ${on2Cap(ON2_A[item])} ${ON2_DOES[item]}.` : `No. ${on2Cap(ON2_A[item])} ${ON2_DOES[item]}, and this day is ${day}.`, visual: { kind: 'weather', show: on2DayBare(day) }, explainVisual: null,
     whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${ON2_A[item]} is not just right for this weather, but it is.` : `would mean ${ON2_A[item]} is just right for this weather, but this day is ${day}.` } }, alsoRight: [] }; }
 function on2YesNo3(rng) { const k = rng(); return k < 1 / 3 ? on2YesNoWeather(rng) : k < 2 / 3 ? on2YesNoSky(rng) : on2YesNoThing(rng); }
 // A season's tile: winter drawn with or without snow, half the time each (many places have snow in winter, and some hardly ever do).
 const on2SeasonTile = (rng, s) => `weather:${s === 'winter' ? pick(rng, ['winter', 'winter-snow']) : s}`;
-// Which season comes right after (before) summer? Listen. Spring, then summer, then fall. Which season comes next? Three seasons: the answer and
-// two of the other three, the season asked about among them as often as not. A reason says where the tapped season comes, by the season
-// on its other side from the answer, so it never names the answer: after a wrong tap on a season other than the one asked about, an
-// after question hears what that season comes before, and a before question hears what it comes after; a tap on the season asked about
-// hears the other side. Keyed by the way asked and the season.
-const ON2_HEARD_RUN = (s) => { const a = on2Prev(on2Prev(s)); const b = on2Prev(s); return `Listen. ${on2Cap(a)}, then ${b}, then ${s}.`; };
+// Which season comes right after (before) summer? Listen. Summer, then fall. Which season comes next? Three seasons: the answer and
+// two of the other three. Two seasons are said in a run and the other unnamed one always stands among the tiles, since three said (until
+// pass ON's round one, B3's S2) left the answer the one season the voice never said, right every time for a child who never thought of
+// the order. The season left off the screen: in a run one of the two said, half the time each; where one season is asked about, the one
+// after the answer in 45 of 100 (the season asked about, when before is asked), and else the season asked about (asked after) or the one
+// two from it (asked before). A run never leaves off the season after the answer, and a round holds fewer runs than the other two ways,
+// so 45 makes each of the three on the screen the answer about equally often in the rounds a child meets, whichever season is missing. A reason says where the tapped
+// season comes, by the season on its other side from the answer, so it never names the answer: after a wrong tap on a season other than
+// the one asked about, an after question hears what that season comes before, and a before question hears what it comes after; a tap on
+// the season asked about hears the other side. Keyed by the way asked and the season.
+const ON2_HEARD_RUN = (s) => `Listen. ${on2Cap(on2Prev(s))}, then ${s}.`;
 function on2NextSeason(rng) { const way = pick(rng, ['after', 'before', 'run']); const s = pick(rng, ON2_SEASONS); const ans = way === 'before' ? on2Prev(s) : on2Next(s);
-  const others = shuffle(rng, ON2_SEASONS.filter((x) => x !== ans)).slice(0, 2); const tiles = [ans, ...others].map((x) => [x, on2SeasonTile(rng, x)]);
+  const off = way === 'run' ? pick(rng, [s, on2Prev(s)]) : rng() < 0.45 ? on2Next(ans) : way === 'after' ? s : on2Next(s);
+  const others = ON2_SEASONS.filter((x) => x !== ans && x !== off); const tiles = [ans, ...others].map((x) => [x, on2SeasonTile(rng, x)]);
   const why = (t) => (way === 'before' ? (t === s ? `comes right before ${on2Next(t)}.` : `comes right after ${on2Prev(t)}.`) : (t === s ? `comes right after ${on2Prev(t)}.` : `comes right before ${on2Next(t)}.`));
   const prompt = way === 'after' ? `Which season comes right after ${s}?` : way === 'before' ? `Which season comes right before ${s}?` : 'Which season comes next?';
-  return { type: 'choice', story: way === 'run' ? ON2_HEARD_RUN(s) : null, prompt, choices: shuffle(rng, tiles.map(([, c]) => c)), answer: tiles[0][1], aboutWords: [`on2 next ${way} ${s}`],
+  return { type: 'choice', story: way === 'run' ? ON2_HEARD_RUN(s) : null, prompt, choices: shuffle(rng, tiles.map(([, c]) => c)), answer: tiles[0][1], aboutWords: [`on2 next ${way} ${s}`], ...acrossBanks('next', ['yesno'], [`after ${way === 'before' ? ans : s}`]),
     explain: way === 'before' ? `${on2Cap(ans)}. ${on2Cap(ans)} comes right before ${s}.` : `${on2Cap(ans)}. Right after ${s} comes ${ans}.`, visual: null, explainVisual: null,
     whyNot: Object.fromEntries(tiles.slice(1).map(([x, c]) => [c, { name: on2Cap(x), why: why(x) }])), alsoRight: [] }; }
 // Which picture shows fall? (a season by its picture) or Listen. The leaves turn orange and red, and they fall from the trees. Which season
@@ -45109,7 +45157,7 @@ const ON2_SEASON_SAY = { spring: 'Spring. In spring, flowers bloom, and the tree
   winter: 'Winter. In winter, the days are cold, and many trees are bare.' };
 function on2Season(rng) { const s = pick(rng, ON2_SEASONS); const clue = rng() < 0.5; const said = clue ? pick(rng, ON2_CLUES[s]) : null; const snowClue = !!said && /snow/.test(said);
   const others = shuffle(rng, ON2_SEASONS.filter((x) => x !== s)).slice(0, 2); const tiles = [[s, snowClue ? 'weather:winter-snow' : on2SeasonTile(rng, s)], ...others.map((x) => [x, on2SeasonTile(rng, x)])];
-  return { type: 'choice', story: said ? `Listen. ${said}` : null, prompt: said ? 'Which season is it most likely?' : `Which picture shows ${s}?`, choices: shuffle(rng, tiles.map(([, c]) => c)), answer: tiles[0][1], aboutWords: [`on2 season ${said ? 'clue' : 'look'} ${s}`],
+  return { type: 'choice', story: said ? `Listen. ${said}` : null, prompt: said ? 'Which season is it most likely?' : `Which picture shows ${s}?`, choices: shuffle(rng, tiles.map(([, c]) => c)), answer: tiles[0][1], aboutWords: [`on2 season ${said ? 'clue' : 'look'} ${s}`], ...acrossBanks('season', ['yesno'], [`looks ${s}`]),
     explain: ON2_SEASON_SAY[s], visual: null, explainVisual: null,
     whyNot: Object.fromEntries(tiles.slice(1).map(([x, c]) => [c, { name: on2Cap(x), why: `has ${ON2_HAS[on2Of(c)]}.` }])), alsoRight: [] }; }
 // Day and night take turns (pre-K 4). What comes after the night? What comes after the day? Listen. Day, then night, then day. What comes
@@ -45130,12 +45178,12 @@ function on2Day4(rng) { const i = Math.floor(rng() * ON2_DAY4.length); const r =
 // winter? under a season drawn, the season named drawn half the time. Keyed by the kind and the season named.
 const ON2_ORDER_ROWS = ON2_SEASONS.flatMap((a) => ON2_SEASONS.filter((b) => b !== a).map((b) => ({ a, b, yes: on2Next(b) === a, w: on2Next(b) === a ? 2 : 1 })));
 function on2YesNo4(rng) { if (rng() < 0.5) { const r = on2Weighed(rng, ON2_ORDER_ROWS); const answer = r.yes ? 'Yes' : 'No'; const wrong = r.yes ? 'No' : 'Yes';
-    return { type: 'choice', story: null, prompt: `Does ${r.a} come right after ${r.b}?`, choices: yesNo(rng), answer, aboutWords: [`on2 yesno order ${r.a}`],
+    return { type: 'choice', story: null, prompt: `Does ${r.a} come right after ${r.b}?`, choices: yesNo(rng), answer, aboutWords: [`on2 yesno order ${r.a}`], ...acrossBanks('yesno', ON2_P4, [`after ${r.b}`]),
       explain: `${answer}. Right after ${r.b} comes ${on2Next(r.b)}.`, visual: null, explainVisual: null,
       whyNot: { [wrong]: { name: wrong, why: r.yes ? `would mean ${r.a} does not come right after ${r.b}, but right after ${r.b} comes ${r.a}.` : `would mean ${r.a} comes right after ${r.b}, but right after ${r.b} comes ${on2Next(r.b)}.` } }, alsoRight: [] }; }
   const s = pick(rng, ON2_SEASONS); const yes = rng() < 0.5; const drawn = yes ? s : pick(rng, ON2_SEASONS.filter((x) => x !== s)); const pic = on2SeasonTile(rng, drawn).slice(8); const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
-  return { type: 'choice', story: null, prompt: `Does this picture show ${s}?`, choices: yesNo(rng), answer, aboutWords: [`on2 yesno look ${s}`],
-    explain: `${answer}. This picture shows ${drawn}.`, visual: { kind: 'weather', show: pic }, explainVisual: null,
+  return { type: 'choice', story: null, prompt: `Does this picture show ${s}?`, choices: yesNo(rng), answer, aboutWords: [`on2 yesno look ${s}`], ...acrossBanks('yesno', ON2_P4, [`looks ${drawn}`]),
+    explain: `${answer}. This picture shows ${drawn}. It has ${ON2_HAS[pic]}.`, visual: { kind: 'weather', show: pic }, explainVisual: null,
     whyNot: { [wrong]: { name: wrong, why: yes ? `would mean the picture does not show ${s}, but it does.` : `would mean the picture shows ${s}, but it shows ${drawn}.` } }, alsoRight: [] }; }
 Object.assign(GENERATORS, {
   'p3-wx-which': (rng) => on2Which(rng), 'p3-wx-wear': (rng) => on2Wear(rng), 'p3-wx-change': (rng) => on2Change(rng), 'p3-wx-day': (rng) => on2Day3(rng), 'p3-wx-yesno': (rng) => on2YesNo3(rng),

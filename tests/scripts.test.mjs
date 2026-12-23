@@ -151,6 +151,10 @@ const PICTURE_NAMES = {
   // plant, need, shelter and toy its picture shows, each by its own word (oo5Heard, oo5Nouns); what the line says of a bowl, the soil or a
   // missing need, and that the picture shows it, the rules test's truth judge reads (oo5tLesson).
   needs: { every: true, unnamed: (h, said) => L.oo5Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo5Heard(t)})\\b`, 'i').test(said)).map((t) => L.oo5Name(t)) },
+  // Places outdoors, things and bins (pass OO, engineer EB2: Care for the outdoors and Use it again): a line names every picture it shows, by
+  // the word or two that tell it (oo7Heard: grass and paper, a nest taken, a can recycled); that what the line says of it is so, the rules
+  // test's truth judge reads (oo7tLesson).
+  care: { every: true, unnamed: (h, said) => L.oo7Tokens(h).filter((t) => !L.oo7Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.oo7Name(t)) },
 };
 // Every other kind a lesson line shows, with its reason: none is a drawn thing a word names. A pair and a row are on neither list, since
 // they only hold other pictures, which the judge walks into.

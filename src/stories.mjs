@@ -13730,6 +13730,8 @@ export const COLOR_PAGES = {
   // Care for a living thing's and What living things need's coloring pages (pass OO, engineer EA5).
   'care-for-a-living-thing': ['D393', 'A leafy plant in a pot on a low table beside a little watering can, and a cat sitting on the floor next to a full food bowl and a full water bowl, drawn as an outline to color'],
   'what-living-things-need': ['D394', 'A bird standing in the grass beside a small round pond, a tree with one big nest on its low branch, and a round sun and one puffy cloud above, drawn as an outline to color'],
+  'care-for-the-outdoors': ['D397', 'A trash can with an open top in the grass beside a small tree with one nest on a branch and three big flowers growing in front, drawn as an outline to color'],
+  'use-it-again': ['D398', 'A cardboard box made into a garage with one toy car parked in its open door, and beside it one jar full of fat crayons, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

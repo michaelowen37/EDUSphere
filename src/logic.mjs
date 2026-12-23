@@ -4675,7 +4675,7 @@ export function dotsTooClose(points, gap = DOT_GAP) {
 }
 // A pre-K screen is grouped by the skill being practised rather than by subject: a three-year-old
 // knows what colors are, not what mathematics is. Every other grade groups by subject as before.
-export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Finding out', 'Living things', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Finding out: pass OO (engineer EA1, VI.A.1's simple science tools, after Moving)   // Finding out: pass OO (VI.A's scientific inquiry, after Moving)   // Finding out: pass OO (engineer EA3, VI.A.3's simple investigations, after Moving)   // Living things: pass OO (engineer EA4, VI.C.2's babies that grow up and lives in order, after Moving)   // Living things: pass OO (engineer EA5, VI.C.3's care and needs of plants and animals, after Moving)   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
+export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Finding out', 'Living things', 'Our Earth', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Our Earth: pass OO (engineer EB2, VI.D.4's caring for the environment, after Living things)   // Finding out: pass OO (engineer EA1, VI.A.1's simple science tools, after Moving)   // Finding out: pass OO (VI.A's scientific inquiry, after Moving)   // Finding out: pass OO (engineer EA3, VI.A.3's simple investigations, after Moving)   // Living things: pass OO (engineer EA4, VI.C.2's babies that grow up and lives in order, after Moving)   // Living things: pass OO (engineer EA5, VI.C.3's care and needs of plants and animals, after Moving)   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
 // The experiments that belong under a lesson: those marked with its module id.
 export function experimentsForModule(moduleId) { return Object.values(EXPERIMENTS).flat().filter((e) => e.moduleId === moduleId); }
 // The play clock by age, the one place its numbers live: a coloring page or a game runs for playSecondsFor and then rests for
@@ -7593,6 +7593,64 @@ function PREK3_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.C.3 (explores caring for plants or animals with adult support.), in part, since the lesson teaches what a plant and a pet that live with people need from us, water for a plant whose soil is dry, food and clean water for a dog, a cat or a rabbit whose bowl is empty, a soft bed in a quiet place for a sleepy one, and a soft, gentle hand, with a grown-up each time, that we ask a grown-up first, never touch an animal we do not know, never pet one while it eats or sleeps, and wash our hands after, and that a toy needs no food and no water, and asks the child what a pet or a plant needs now, which pet we can pet and which we leave alone, which one needs food or water and which needs none, yes or no about a need, and which picture shows a bowl or a plant after a story heard, with a turn of the child\'s own to feel a plant\'s soil with a grown-up and water it when it is dry, while the child\'s own caring for a plant or an animal with a grown-up, which the app cannot see, waits (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes, by sight, a plant dry and wet and a pet beside a full or an empty bowl, while the other senses, the descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
     generators: ['p3-care-need', 'p3-care-gentle', 'p3-care-which', 'p3-care-yesno', 'p3-care-told'],
+  },
+  // Care for the outdoors (pass OO, engineer EB2; TEA's 2027 recommendations, PK3 VI.D.4, "explores ways to care for the environment with
+  // support.", in part, with Head Start's P-SCI 1 at 36 to 48 months, in part; the lead's brief, engineer EB2's words). In plain terms:
+  // caring for the outdoors is helping to keep it clean and safe, and a three-year-old learns how, with a grown-up each time: trash goes in
+  // the trash can, the water is turned off when we are done, dry flowers get water, and flowers and nests stay where they are. It agrees
+  // with Clean-up time (every thing has a place it goes) and with Care for a living thing (a dry plant needs water, and hands are washed
+  // after). Safety, each on a line a child hears: ask a grown-up before touching trash, pick up only paper and big clean things, never
+  // touch broken glass or a sharp can, tell a grown-up, and wash hands after. The wind drops the trash here, and no line scolds anyone, or
+  // says a family does wrong. Every answer is read from the OO7 block (OO7_CARING, OO7_BELONG, OO7_NEXT, OO7_TOLD), never written per
+  // question, and the lesson models each way its banks ask with the answer next. The child's own exploring outdoors with a grown-up, which
+  // the app cannot see, waits (EARMARKS E12), and the turn asks for it. Olive and her grandma, a new name read against every early-years
+  // name by letters and sound, put a paper in a park's trash can in the painting, P278, on the first line. The turn, line 17, shows no
+  // picture; every other line shows what it names, drawn by OO7Care (kind care) in src/ui.jsx.
+  {
+    id: 'care-for-the-outdoors',
+    skill: 'Our Earth',
+    order: 53,
+    requiresWhy: 'Care for the outdoors shows each way to help in its own lines, so it needs no lesson first.',
+    title: 'Care for the outdoors',
+    tagline: 'Trash in the can, water off, nests left alone',
+    lesson: {
+      paragraphs: ['Caring for the outdoors means helping to keep it clean and safe. A grown-up helps us each time.',
+        'Paper, a cup or a napkin is trash when we are done with it, and trash belongs in the trash can. Ask a grown-up before you touch trash. Never touch broken glass or a sharp can, and wash your hands after.',
+        'When we are done with the water, we turn it off, so no clean water is wasted. Dry flowers droop, and they need water.',
+        'Flowers in the park belong where they grow, and a nest belongs in its tree. We look, and we leave them there.'],
+      keyIdea: 'Trash goes in the trash can, the water goes off when we are done, and flowers and nests stay where they are.',
+      example: { kind: 'care', show: 'act.can', caption: 'The paper goes in the trash can.' },
+      // P278 paints Olive putting a paper in the park's trash can with her grandma right beside her, on the first line, which names all of it
+      // (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of a hand putting paper in a trash can shows.
+      pictures: [{ serial: 'P278', alt: 'A small girl with light brown hair in two low loops tied with blue ribbons and light brown skin in a marigold-yellow jacket, putting one crumpled piece of paper into the open top of a green trash can in a park, her grandma standing right beside her with one hand on her shoulder, a woman with gray hair in a chin-length bob and light brown skin in a raspberry-pink cardigan, both smiling', step: 0 }],
+      script: [
+        { say: 'Olive and her grandma are in the park, and the paper goes in the trash can. That is caring for the outdoors! Caring means we help keep it clean and safe.', show: { kind: 'care', show: 'act.can' } },
+        // The which kind, both ways, over one pair.
+        { say: 'Which picture needs our help? The grass with paper on it! Which picture shows caring for the outdoors? The paper going in the trash can! Someone is helping already.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'grass.paper' }, b: { kind: 'care', show: 'act.can' } } },
+        // The where kind, its four places, each with its answer next.
+        { say: 'When we are done with a paper, a cup or a napkin, it is trash. Where does the cup belong? In the trash can!', show: { kind: 'care', show: 'paper+cup+napkin' } },
+        // Safety, and the yes or no kind on what is okay to pick up.
+        { say: 'Ask a grown-up before you touch trash. Is this okay to pick up with a grown-up? Yes! A paper cup is not sharp.', show: { kind: 'care', show: 'cup' } },
+        { say: 'Is this too sharp to touch? Yes! Broken glass is sharp, and so is this sharp can. Never touch them, and tell a grown-up.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'glass' }, b: { kind: 'care', show: 'tin' } } },
+        // The next kind, its five acts (putting trash in the can is on line 1).
+        { say: 'Listen. Olive and Grandma put the trash in the trash can. What do they do next? Wash their hands with soap! Trash and soil can make our hands dirty, and then we need clean hands again.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'grass.clean' }, b: { kind: 'care', show: 'act.wash' } } },
+        { say: 'Listen. Olive and Grandma are done washing their hands, and the water is still running. What do they do next? Turn the water off! Now no clean water is wasted.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'tap.on' }, b: { kind: 'care', show: 'act.off' } } },
+        { say: 'Listen. No rain fell for many days, so the flowers are dry, and they droop. What do they do next? Give the flowers water!', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'flower.dry' }, b: { kind: 'care', show: 'act.water' } } },
+        { say: 'Listen. Olive and Grandma find a nest in the tree. What do they do next? Look, and leave it there! A nest is a home for a bird.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'nest.tree' }, b: { kind: 'care', show: 'act.look' } } },
+        { say: 'A hand takes the nest away. Is the nest where it belongs? No! Did someone take the nest? Yes! Where does the nest belong? In the tree!', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'nest.hand' }, b: { kind: 'care', show: 'tree' } } },
+        { say: 'Pretty flowers grow in the park for everyone. Where do the flowers belong? In the garden! We do not pick them, and nobody digs them up.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'flowers' }, b: { kind: 'care', show: 'garden' } } },
+        { say: 'Did someone pick a flower? Yes, and now it is on the ground. Are the flowers where they belong? No, not this one!', show: { kind: 'care', show: 'flower.picked' } },
+        { say: 'Toys go home with us. Where does the ball belong? In the toy box! The toy car goes in the toy box too.', show: { kind: 'care', show: 'ball+toycar+toybox' } },
+        // The yes or no kind on the grass and the water, and the told kind, each way.
+        { say: 'Is the grass clean? No! Is there trash on the grass? Yes! Does this need our help? Yes! A cup is on the grass.', show: { kind: 'care', show: 'grass.cup' } },
+        { say: 'Listen. Olive turns the water off. Which picture shows the water now? This one, where no water comes out! Is the water running? No, the water is off.', show: { kind: 'care', show: 'tap.off' } },
+        { say: 'Listen. Olive gives the dry flowers water, and we wait. Which picture shows the flowers now? The tall ones! The flowers got water, so they stand up tall.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'flower.dry' }, b: { kind: 'care', show: 'flower.grow' } } },
+        { say: 'Now you try, with your grown-up. Go outside, or look out of a window. Find one way to help, like putting a paper in the trash can. Then wash your hands!', show: null },
+        { say: 'We put trash in the trash can, we turn the water off, and we leave flowers and nests where they are. That is caring for the outdoors!', show: { kind: 'care', show: 'act.can+act.off+nest.tree' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.4 (explores ways to care for the environment with support.), in part, since the lesson teaches ways to care for the outdoors, with a grown-up each time, trash put in the trash can, the water turned off when we are done, dry flowers given water, and flowers and a nest left where they are, that paper and a paper cup are okay to pick up with a grown-up while broken glass and a sharp can are never touched, and that hands are washed after, and asks the child which picture shows caring and which needs our help, where a thing belongs, what to do next, yes or no about a place outdoors, and which picture shows it after a story heard, with a turn of the child\'s own to find one way to help with a grown-up, while the child\'s own exploring of ways to care for the outdoors with a grown-up, which the app cannot see, waits (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes, by sight, a place outdoors that needs our help and the same place cared for, while the other senses, the descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
+    generators: ['p3-out-which', 'p3-out-where', 'p3-out-next', 'p3-out-yesno', 'p3-out-told'],
   },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
   // terms: counting by rote is saying the numbers in order from memory, starting with one, each number its own word (P-MATH 1's 36 to 48
@@ -12357,6 +12415,65 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.C.3 (recognizes how living organisms need water, food, air, and/or shelter to live and grow.), in part, since the lesson teaches what a need is, something a living thing must have to live and grow, that animals and people need water to drink, food to eat, air to breathe and shelter, a safe place to live, such as a nest, a den, a doghouse or a home, that a plant needs water, light and air and makes its own food with light, and that a rock, a ball and a toy car, which are not living, need none of them, and asks the child what one drinks, eats or breathes in, what keeps it safe and dry and what the sun gives a plant, which need is missing from a row, which one needs to eat food, which makes its own and which needs none, whose shelter one is, and yes or no about a need, a shelter and a full row, each recognized by a tap, with a turn of the child\'s own to look for a bird, a bug or a plant with a grown-up and tell what it needs, while the child\'s own recognizing of the needs of the real plants and animals around it, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes, by sight, animals, a child and a plant meeting their needs, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
     generators: ['p4-need-give', 'p4-need-missing', 'p4-need-three', 'p4-need-shelter', 'p4-need-yesno'],
+  },
+  // Use it again (pass OO, engineer EB2; TEA's 2027 recommendations, PK4 VI.D.4, "participates in caring for the environment.", in part, with
+  // Head Start's P-SCI 3 at 48 to 60 months, in part; the lead's brief, engineer EB2's words). In plain terms: three ways a class cares for
+  // the Earth. Use less: the water and the light go off, one paper towel is enough, and both sides of a paper are drawn on. Use something
+  // again: a box becomes a garage, a plastic jar a crayon cup, a sock a puppet, a used paper a hat. Recycle: clean paper, cans and bottles go
+  // in the class's recycling bin, to be made into something new. True words only: every town has its own list, so the bins are always "our
+  // class's", the list is the class's own, and a grown-up says what goes in the bin where a child lives; food never goes in, and a napkin
+  // with food on it goes in the trash can. Safety: the jar is plastic, a grown-up rinses the cans, nobody uses anything sharp or broken, and
+  // hands are washed after. No line shames a home with no recycling bin or one that uses paper plates or a car. It agrees with Take care of
+  // our things (the picture on a bin shows what goes in it) and with grade 3's tiny farm (reusing an old jug). Every answer is read from the OO7
+  // block (OO7_WAYS, OO7_BIN, OO7_BECOME, OO7_SAVES), never written per question, and the lesson models each way its banks ask with the
+  // answer next. The child's own taking part in caring, which the app cannot see, waits (EARMARKS E13), and the turn asks for it. Rafa and
+  // his teacher, Ms. Selma, new names read against every early-years name by letters and sound, put paper in the class's recycling bin in the
+  // painting, P279, on the first line. The turn, line 17, shows no picture; every other line shows what it names, drawn by OO7Care (kind
+  // care) in src/ui.jsx.
+  {
+    id: 'use-it-again',
+    skill: 'Our Earth',
+    order: 58,
+    requiresWhy: 'Use it again teaches its three ways, one by one, in its own lines, so it needs no lesson first.',
+    title: 'Use it again',
+    tagline: 'Use less, use it again, recycle',
+    lesson: {
+      paragraphs: ['We can care for the Earth in three ways. We use less, we use something again, and we recycle.',
+        'To use less, turn the water off while you scrub, turn the light off when a room is empty, take just one paper towel, and draw on both sides of a paper.',
+        'To use something again, find a new job for it. A box can become a garage, a plastic jar can become a crayon cup, a sock can become a puppet, and a paper can become a hat.',
+        'To recycle is to put old things where they can be made into new things. Our class\'s recycling bin is for clean paper, cans and bottles. Food never goes in it. Each town has its own list, so ask a grown-up what goes in the bin where you live.'],
+      keyIdea: 'We care for the Earth when we use less, use something again, and recycle.',
+      example: { kind: 'care', show: 'again.box', caption: 'The box became a garage, so we use the box again.' },
+      // P279 paints Rafa putting paper in the class's blue recycling bin with Ms. Selma right beside him, on the first line, which names all of
+      // it (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of a hand putting paper in a recycling bin shows.
+      pictures: [{ serial: 'P279', alt: 'A boy of four with wavy black hair combed back off his forehead and warm tan skin in a cobalt-blue striped shirt, putting one clean sheet of paper into the open top of a blue recycling bin in a classroom, his teacher, Ms. Selma, kneeling right beside him and holding a clean cardboard box, a woman with long straight copper-brown hair, round red glasses and deep brown skin in a leaf-green blouse, both smiling', step: 0 }],
+      script: [
+        { say: 'Rafa and his teacher, Ms. Selma, care for the Earth, and the paper goes in the recycling bin. There are three ways to care. We use less, we use something again, and we recycle!', show: { kind: 'care', show: 'rec.paper' } },
+        // The saves kind, its four pairs, less and more.
+        { say: 'First, we use less. The water is off while Rafa scrubs his hands with soap. Which picture uses less water? The one with the water off! The water running uses more water.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'sink.off' }, b: { kind: 'care', show: 'sink.on' } } },
+        { say: 'Everyone goes out to play, so the room is empty. Which picture uses more power? The one with the light on! When the light is off, we save power.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'lamp.on' }, b: { kind: 'care', show: 'lamp.off' } } },
+        { say: 'Just one paper towel is enough for two wet hands. Which picture uses less paper? The one paper towel! A big pile of paper towels uses more paper.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'towel.one' }, b: { kind: 'care', show: 'towel.many' } } },
+        { say: 'Rafa draws on one side of his paper, and then he draws on the other side. Which picture uses more paper? The three papers! One paper with pictures on both sides uses less.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'draw.both' }, b: { kind: 'care', show: 'draw.three' } } },
+        // The become kind, its four pairs, both ways.
+        { say: 'Next, we use something again. Rafa\'s class used the box again. What did the box become? A garage! The toy cars park in it.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'box' }, b: { kind: 'care', show: 'again.box' } } },
+        { say: 'The plastic jar is empty and clean. What did the jar become? A crayon cup! Now it has a new job.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'jar' }, b: { kind: 'care', show: 'again.jar' } } },
+        { say: 'What was the puppet before? A sock! It was too small to wear, so Rafa drew a face on it.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'again.sock' }, b: { kind: 'care', show: 'sock' } } },
+        { say: 'What was the hat before? A paper! Rafa was done with his picture, so Ms. Selma helped him fold it into a different thing, a hat.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'again.hat' }, b: { kind: 'care', show: 'sheet' } } },
+        // The bin kind, both ways, by the class's own list.
+        { say: 'Last, we recycle. Old things go in the recycling bin, so they can be made into something new. Old cans can be made into new cans!', show: { kind: 'care', show: 'rec.can' } },
+        { say: 'Our class\'s recycling bin is for clean paper, cans and bottles. Where does the bottle go in our class? In the recycling bin!', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'bottle' }, b: { kind: 'care', show: 'recbin' } } },
+        { say: 'Where does the banana peel go in our class? In the trash can! A banana peel is food, and food never goes in the recycling bin.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'peel' }, b: { kind: 'care', show: 'can' } } },
+        { say: 'Which one goes in our class\'s recycling bin? The can! It is clean. Which one goes in our class\'s trash can? The dirty napkin, since it has food on it!', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'metal' }, b: { kind: 'care', show: 'used' } } },
+        // The yes or no kind, its three ways, and the way kind with all three side by side.
+        { say: 'Does this go in our class\'s recycling bin? No! An apple core is food. Does this go in our class\'s trash can? Yes! Dirty napkins and food go there.', show: { kind: 'care', show: 'core' } },
+        { say: 'Are we saving water here? No, the water is running! Do we need to turn the water off? Yes! Then we save water.', show: { kind: 'care', show: 'sink.on' } },
+        { say: 'Which picture shows using less? The water off! Which picture shows using something again? The puppet! Which picture shows recycling? The bottle going in the recycling bin!', show: { kind: 'care', show: 'sink.off+again.sock+rec.bottle' } },
+        { say: 'Now you try, with your grown-up. Find an empty box. What could the box become? Never use anything sharp or broken, and wash your hands after.', show: null },
+        { say: 'Is this recycling? No, the box became a garage! Is this using something again? Yes! We use less, we use something again, and we recycle.', show: { kind: 'care', show: 'again.box' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.4 (participates in caring for the environment.), in part, since the lesson teaches three ways a class cares for the Earth, using less, with the water and the light turned off, one paper towel and both sides of a paper, using something again, a box, a jar, a sock and a paper each given a new job, and recycling, clean paper, cans and bottles in the class\'s own recycling bin and food and dirty napkins in its trash can, and asks the child which picture shows each way, which bin a thing goes in, what a thing became and what it was before, which picture uses less or more, and yes or no about each, with a turn of the child\'s own to find an empty box with a grown-up and tell what it could become, while the child\'s own taking part in caring for the environment, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 3 (compares and categorizes observable phenomena), whose 48 to 60 month progression reads "With increasing independence, sorts objects into groups based on more complex attributes, such as weight, sound, or texture. Uses measurement tools to assess the properties of and compare observable phenomena.", in part, since the lesson sorts objects into two groups, clean paper, cans and bottles for the recycling bin and food and dirty napkins for the trash can, while sorting them with increasing independence is the child\'s own, and using measurement tools is not this lesson\'s (EARMARKS E13).'],
+    generators: ['p4-again-way', 'p4-again-bin', 'p4-again-become', 'p4-again-saves', 'p4-again-yesno'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -46941,6 +47058,185 @@ Object.assign(GENERATORS, {
   'p3-care-need': (rng) => oo5Need(rng), 'p3-care-gentle': (rng) => oo5Gentle(rng), 'p3-care-which': (rng) => oo5Which(rng), 'p3-care-yesno': (rng) => oo5YesNo3(rng), 'p3-care-told': (rng) => oo5Told(rng),
   'p4-need-give': (rng) => oo5Give(rng), 'p4-need-missing': (rng) => oo5Missing(rng), 'p4-need-three': (rng) => oo5Three(rng), 'p4-need-shelter': (rng) => oo5Shelter(rng), 'p4-need-yesno': (rng) => oo5YesNo4(rng),
 });
+// ---- Caring for the Earth (pass OO, engineer EB2: Care for the outdoors, pre-K 3, and Use it again, pre-K 4; TEA's 2027 recommendations,
+// VI.D.4; the lead's brief, engineer EB2's words). In plain terms: places outdoors that need our help and the same places cared for (paper
+// on the grass or in the trash can, water left running or turned off, flowers dry or watered, a nest left in its tree or taken), and the
+// three ways a class cares for the Earth (use less, use something again, recycle), each a picture of its own. Every picture is a list of
+// pieces laid out here (OO7_SCENES), the screen (OO7Care in src/ui.jsx) only drawing what the list says, and every answer is read from the
+// tables below, never written per question. A token names a picture (care:tap.on); a lesson line can set two or three side by side
+// (care:paper+cup+napkin). No picture shows a family doing anything wrong: the wind blows paper about, and a place simply needs help.
+const OO7_THINGS = ['paper', 'cup', 'napkin', 'nest', 'flowers', 'ball', 'toycar', 'can', 'tree', 'garden', 'toybox', 'glass', 'tin', 'box', 'jar', 'sock', 'sheet', 'metal', 'bottle', 'peel', 'core', 'used', 'recbin'];
+const OO7_TREE = { what: 'branch', at: [50, 50] };
+const OO7_SCENES = {
+  'grass.clean': ['grass', [{ what: 'can', at: [66, 56], small: true }]],
+  'grass.paper': ['grass', [{ what: 'can', at: [72, 54], small: true }, { what: 'paper', at: [28, 80], small: true }]],
+  'grass.cup': ['grass', [{ what: 'can', at: [72, 54], small: true }, { what: 'cup', at: [27, 78], small: true }]],
+  'tap.on': ['grass', [{ what: 'tap', at: [50, 50], run: true }]], 'tap.off': ['grass', [{ what: 'tap', at: [50, 50], run: false }]],
+  'flower.grow': ['grass', [{ what: 'bed', at: [50, 84], how: 'tall' }]], 'flower.dry': ['grass', [{ what: 'bed', at: [50, 84], how: 'dry' }]], 'flower.picked': ['grass', [{ what: 'bed', at: [50, 84], how: 'picked' }]],
+  'nest.tree': ['grass', [OO7_TREE, { what: 'nest', at: [52, 44], small: true }]], 'nest.hand': ['grass', [{ what: 'branch', at: [50, 32] }, { what: 'nest', at: [62, 68], small: true }, { what: 'hand', at: [62, 81], up: true }]],
+  'act.can': ['grass', [{ what: 'can', at: [40, 62], open: true, small: true }, { what: 'paper', at: [44, 26], small: true }, { what: 'hand', at: [56, 22] }]],
+  'act.off': ['grass', [{ what: 'tap', at: [50, 50], run: false }, { what: 'hand', at: [54, 18] }]],
+  'act.water': ['grass', [{ what: 'bed', at: [38, 87], how: 'tall' }, { what: 'pour', at: [71, 20] }]],
+  'act.wash': ['plain', [{ what: 'washing', at: [50, 50] }]], 'act.look': ['grass', [{ what: 'looker', at: [50, 92] }]],
+  'sink.on': ['room', [{ what: 'sink', at: [50, 50], run: true }]], 'sink.off': ['room', [{ what: 'sink', at: [50, 50], run: false }]],
+  'lamp.on': ['room', [{ what: 'glow', at: [68, 34] }, { what: 'chair', at: [28, 84] }, { what: 'lamp', at: [68, 84], on: true }]], 'lamp.off': ['dark', [{ what: 'chair', at: [28, 84] }, { what: 'lamp', at: [68, 84], on: false }]],
+  'towel.one': ['plain', [{ what: 'towels', at: [50, 56], n: 1 }]], 'towel.many': ['plain', [{ what: 'towels', at: [50, 78], n: 6 }]],
+  'draw.both': ['plain', [{ what: 'sheets', at: [50, 50], n: 1, both: true }]], 'draw.three': ['plain', [{ what: 'sheets', at: [50, 50], n: 3, both: false }]],
+  'again.box': ['room', [{ what: 'garage', at: [50, 88] }]], 'again.jar': ['room', [{ what: 'crayons', at: [50, 86] }]], 'again.sock': ['plain', [{ what: 'puppet', at: [50, 50] }]], 'again.hat': ['plain', [{ what: 'hat', at: [50, 50] }]],
+  ...Object.fromEntries([['paper', 'sheet'], ['can', 'metal'], ['bottle', 'bottle']].map(([k, t]) => [`rec.${k}`, ['room', [{ what: t, at: [44, k === 'bottle' ? 30 : 27], small: true }, { what: 'recbin', at: [44, 64], small: true }, { what: 'hand', at: [57, 21] }]]])),
+};
+// One picture laid out: a scene by its own list, or a thing alone in the middle of a plain box.
+const oo7One = (t) => (Object.prototype.hasOwnProperty.call(OO7_SCENES, t) ? { back: OO7_SCENES[t][0], pieces: OO7_SCENES[t][1] } : OO7_THINGS.includes(t) ? { back: t === 'tree' || t === 'garden' ? 'grass' : 'plain', pieces: [{ what: t, at: [50, 50] }] } : null);
+// A token laid out, one box or up to three side by side, or null for one the screen does not draw.
+export const oo7Scene = (token) => { const parts = String(token).split('+'); const cells = parts.map(oo7One); if (parts.length > 3 || cells.some((c) => !c)) return null; return { w: cells.length * 100, h: 100, cells: cells.map((c, i) => ({ ...c, token: parts[i] })) }; };
+export const oo7Of = (c) => { const m = /^care:([a-z.+]+)$/.exec(String(c)); return m && oo7Scene(m[1]) ? m[1] : null; };
+// A tile or a picture said as its lines say it (describeChoice, and a screen reader).
+const OO7_NAMED = { paper: 'the paper', cup: 'the cup', napkin: 'the napkin', nest: 'the nest', flowers: 'the flowers', ball: 'the ball', toycar: 'the toy car', can: 'the trash can', tree: 'the tree', garden: 'the garden', toybox: 'the toy box', glass: 'the broken glass', tin: 'the sharp can',
+  box: 'the box', jar: 'the jar', sock: 'the sock', sheet: 'the paper', metal: 'the can', bottle: 'the bottle', peel: 'the banana peel', core: 'the apple core', used: 'the dirty napkin', recbin: 'the recycling bin',
+  'grass.clean': 'the clean grass', 'grass.paper': 'the grass with paper on it', 'grass.cup': 'the grass with a cup on it', 'tap.on': 'the water running', 'tap.off': 'the water off', 'flower.grow': 'the flowers standing up tall', 'flower.dry': 'the dry flowers, drooping', 'flower.picked': 'a flower picked and left on the ground', 'nest.tree': 'the nest in the tree', 'nest.hand': 'a hand taking the nest',
+  'act.can': 'putting trash in the trash can', 'act.off': 'turning the water off', 'act.water': 'giving the flowers water', 'act.wash': 'washing our hands', 'act.look': 'looking and leaving it there',
+  'sink.on': 'the water running in the sink', 'sink.off': 'the water off at the sink', 'lamp.on': 'the light on in the empty room', 'lamp.off': 'the light off in the empty room', 'towel.one': 'one paper towel', 'towel.many': 'a big pile of paper towels', 'draw.both': 'one paper with pictures on both sides', 'draw.three': 'three papers',
+  'again.box': 'the garage', 'again.jar': 'the crayon cup', 'again.sock': 'the puppet', 'again.hat': 'the hat', 'rec.paper': 'paper going in the recycling bin', 'rec.can': 'a can going in the recycling bin', 'rec.bottle': 'a bottle going in the recycling bin' };
+export const oo7Name = (t) => OO7_NAMED[t];
+export const oo7Said = (c) => { const tok = oo7Of(c); if (!tok) return null; const xs = tok.split('+').map(oo7Name); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
+// The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows), one pattern a word.
+const OO7_HEARD = { 'grass.clean': ['grass'], 'grass.paper': ['grass', 'paper'], 'grass.cup': ['grass', 'cup'], 'tap.on': ['water'], 'tap.off': ['water'], 'flower.grow': ['flowers?'], 'flower.dry': ['flowers?', 'dry'], 'flower.picked': ['flowers?', 'pick'], 'nest.tree': ['nest', 'tree'], 'nest.hand': ['nest', 'take'],
+  'act.can': ['paper', 'trash can'], 'act.off': ['water', 'off'], 'act.water': ['flowers', 'water'], 'act.wash': ['wash'], 'act.look': ['look'], 'sink.on': ['water', 'running'], 'sink.off': ['water', 'off'], 'lamp.on': ['light', 'on'], 'lamp.off': ['light', 'off'], 'towel.one': ['one paper towel'], 'towel.many': ['big pile'], 'draw.both': ['paper', 'both sides'], 'draw.three': ['three papers'],
+  'again.box': ['garage'], 'again.jar': ['crayon cup'], 'again.sock': ['puppet'], 'again.hat': ['hat'], 'rec.paper': ['paper', 'recycl'], 'rec.can': ['can', 'recycl'], 'rec.bottle': ['bottle', 'recycl'] };
+export const oo7Heard = (t) => OO7_HEARD[t] || [oo7Name(t).replace(/^the /, '')];
+export const oo7Tokens = (v) => { const s = v && typeof v.show === 'string' ? oo7Of(`care:${v.show}`) : null; return s ? s.split('+') : []; };
+
+// The banks. Every reason after a wrong tap says what the tapped one shows or is for, in the lesson's own words, and never names the
+// answer while two or more choices are still open. Each yes or no is asked two ways over two pictures, so every question and every picture
+// is Yes half the time, and it steps aside, a whole such set at a time, for a picture another bank of the round has told (acrossBanks).
+const OO7_P3 = ['which', 'next', 'told']; const OO7_P4 = ['way', 'bin', 'become', 'saves'];
+const oo7Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const oo7T = (t) => `care:${t}`;
+const oo7Weighed = (rng, rows) => { const tot = rows.reduce((s, r) => s + (r.w || 1), 0); let x = rng() * tot; for (const r of rows) { x -= r.w || 1; if (x < 0) return r; } return rows[rows.length - 1]; };
+const oo7Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key], ...o.across,
+  explain: o.explain, visual: o.show ? { kind: 'care', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+// Which picture shows caring for the outdoors? Which picture needs our help? (pre-K 3) A place that needs help beside someone helping it;
+// each asked half the time over the same two pictures, so neither picture is right more often. Keyed by the way asked and the right one.
+export const OO7_CARING = [
+  { act: 'act.can', need: ['grass.paper', 'grass.cup'], does: 'shows trash going in the trash can, so someone is helping already.', good: 'The paper goes in the trash can, and the grass stays clean.' },
+  { act: 'act.off', need: ['tap.on'], does: 'shows the water turned off, so someone is helping already.', good: 'A hand turns the water off, so no clean water is wasted.' },
+  { act: 'act.water', need: ['flower.dry'], does: 'shows the flowers getting water, so someone is helping already.', good: 'The flowers get water, and they stand up tall.' },
+];
+const OO7_NEED = { 'grass.paper': ['There is paper on the grass, and it belongs in the trash can.', 'has paper on the grass, and nobody is helping yet.'], 'grass.cup': ['There is a cup on the grass, and it belongs in the trash can.', 'has a cup on the grass, and nobody is helping yet.'],
+  'tap.on': ['The water is running, so we turn it off.', 'has the water running, and nobody is helping yet.'], 'flower.dry': ['The flowers are dry, so we give them water.', 'has dry flowers, and nobody is helping yet.'] };
+function oo7Which(rng) { const r = pick(rng, OO7_CARING); const need = pick(rng, r.need); const caring = rng() < 0.5; const ans = caring ? r.act : need;
+  return oo7Ask(rng, { prompt: caring ? 'Which picture shows caring for the outdoors?' : 'Which picture needs our help?', answer: oo7T(ans), key: `oo7 which ${ans}`, across: acrossBanks('which', ['yesno'], [`shows ${ans}`]),
+    explain: caring ? r.good : OO7_NEED[need][0], wrong: [[oo7T(caring ? need : r.act), 'This picture', caring ? OO7_NEED[need][1] : r.does]] }); }
+// Where does the cup belong? (pre-K 3) A thing outdoors and the place it belongs: trash in the trash can, a toy in the toy box, a nest in
+// its tree, flowers in the garden. The right place and two of the other three. Keyed by the thing.
+export const OO7_BELONG = [['paper', 'can', 1], ['cup', 'can', 1], ['napkin', 'can', 1], ['ball', 'toybox', 1.3], ['toycar', 'toybox', 1.3], ['nest', 'tree', 2.2], ['flowers', 'garden', 2.2]].map(([t, place, w]) => ({ t, place, w }));
+const OO7_PLACE = { can: 'is for trash, and this is not trash.', toybox: 'is for toys, and this is not a toy.', tree: 'is where a bird\'s nest belongs, and this is not a nest.', garden: 'is where flowers grow, and this is not a flower.' };
+const OO7_BELONG_SAY = { can: (n) => `We are done with the ${n}, so it is trash now.`, toybox: (n) => `The ${n} is a toy, so it goes home to the toy box.`, tree: () => 'A nest is a home for a bird, so we leave it in the tree.', garden: () => 'Flowers grow in the garden, so we leave them there.' };
+function oo7Where(rng) { const r = oo7Weighed(rng, OO7_BELONG); const n = oo7Name(r.t).slice(4); const foils = shuffle(rng, Object.keys(OO7_PLACE).filter((p) => p !== r.place)).slice(0, 2);
+  return oo7Ask(rng, { prompt: r.t === 'flowers' ? 'Where do the flowers belong?' : `Where does the ${n} belong?`, show: r.t, answer: oo7T(r.place), key: `oo7 where ${r.t}`, across: {}, explain: `${oo7Cap(oo7Name(r.place))}. ${OO7_BELONG_SAY[r.place](n)}`,
+    wrong: foils.map((p) => [oo7T(p), oo7Cap(oo7Name(p)), OO7_PLACE[p]]) }); }
+// What do they do next? (pre-K 3) What Olive and her grandma find or have just done, and five things they might do. A wrong act that could
+// also be fair in that moment is never offered (washing before the trash is in the can, watering flowers just looked at). Keyed by the
+// story.
+export const OO7_NEXT = [
+  { show: 'grass.paper', story: 'Olive and Grandma find paper on the grass.', act: 'can', not: ['off', 'water', 'look'], say: 'The paper is trash, so it goes in the trash can.' },
+  { show: 'grass.cup', story: 'Olive and Grandma find a cup on the grass.', act: 'can', not: ['off', 'water', 'look'], say: 'The cup is trash now, so it goes in the trash can.' },
+  { show: 'tap.on', story: 'Olive and Grandma are done washing their hands.', act: 'off', not: ['can', 'water', 'look'], say: 'They are done with the water, so they turn it off.' },
+  { show: 'tap.on', story: 'Olive and Grandma are done getting a drink of water.', act: 'off', not: ['can', 'water', 'look'], say: 'They are done with the water, so they turn it off.' },
+  { show: 'flower.dry', story: 'Olive and Grandma find dry flowers.', act: 'water', not: ['can', 'off', 'wash'], say: 'The flowers are dry, so they need water.' },
+  { show: 'flower.dry', story: 'No rain fell, and the flowers droop.', act: 'water', not: ['can', 'off', 'wash'], say: 'The flowers are dry, so they need water.' },
+  { show: 'grass.clean', story: 'Olive and Grandma put the trash in the trash can.', act: 'wash', not: ['can', 'off', 'water'], say: 'They touched trash, so they wash their hands with soap.' },
+  { show: 'flower.grow', story: 'Olive and Grandma are done digging in the garden.', act: 'wash', not: ['can', 'off'], say: 'They touched the soil, so they wash their hands with soap.' },
+  { show: 'nest.tree', story: 'Olive and Grandma find a nest in the tree.', act: 'look', not: ['can', 'off', 'water', 'wash'], say: 'The nest is a home for a bird, so they leave it there.' },
+  { show: 'flower.grow', story: 'Olive and Grandma find pretty flowers in the park.', act: 'look', not: ['can', 'off', 'wash'], say: 'The flowers grow there for everyone, so they leave them there.' },
+];
+const OO7_ACT_WHY = { can: 'is for trash, and there is no trash here.', off: 'is for water that is running, and no water is running here.', water: 'is for dry flowers, and no flowers are dry here.', look: 'is for a nest or pretty flowers, and this needs our help.', wash: 'is for hands that touched trash or soil, and these hands are clean.' };
+function oo7Next(rng) { const act = pick(rng, Object.keys(OO7_ACT_WHY)); const r = pick(rng, OO7_NEXT.filter((x) => x.act === act)); const foils = shuffle(rng, r.not).slice(0, 2);
+  return oo7Ask(rng, { story: `Listen. ${r.story}`, prompt: 'What do they do next?', show: r.show, answer: oo7T(`act.${act}`), key: `oo7 next ${r.story}`, across: acrossBanks('next', ['yesno'], [`shows ${r.show}`]), explain: r.say,
+    wrong: foils.map((a) => [oo7T(`act.${a}`), oo7Cap(oo7Name(`act.${a}`)), a === 'can' && r.show === 'grass.clean' ? 'came first, and that trash is in the trash can already.' : OO7_ACT_WHY[a]]) }); }
+// Yes or no (pre-K 3), each kind two questions over two pictures: is this caring, or does this need our help; are the flowers (is the nest)
+// where they belong, or did someone pick (take) one; is this okay to pick up with a grown-up, or too sharp to touch; and is the water
+// running or off, the grass clean or with trash on it.
+const OO7_YN3 = [
+  ...OO7_CARING.flatMap((r) => r.need.map((need) => ({ w: 2 / OO7_CARING.length / r.need.length, a: 'Is this caring for the outdoors?', b: 'Does this need our help?', yes: r.act, no: need, sayYes: r.good, sayNo: OO7_NEED[need][0],
+    whyA: ['would mean nobody is caring here, but someone is helping.', 'would mean someone is caring here, but nobody is helping yet.'], whyB: ['would mean this needs no help, but nobody is helping yet.', 'would mean this needs our help, but someone is helping already.'] }))),
+  { a: 'Are the flowers where they belong?', b: 'Did someone pick a flower?', yes: 'flower.grow', no: 'flower.picked', sayYes: 'The flowers grow in the garden, and nobody picked them.', sayNo: 'Someone picked a flower, and now it is on the ground.',
+    whyA: ['would mean someone picked the flowers, but they grow in the garden.', 'would mean nobody picked the flowers, but one is on the ground.'], whyB: ['would mean nobody picked a flower, but one is on the ground.', 'would mean someone picked a flower, but they all grow in the garden.'] },
+  { a: 'Is the nest where it belongs?', b: 'Did someone take the nest?', yes: 'nest.tree', no: 'nest.hand', sayYes: 'The nest is in the tree, where a bird needs it.', sayNo: 'A hand takes the nest away, and a bird needs it in the tree.',
+    whyA: ['would mean someone took the nest, but it is in the tree.', 'would mean the nest is in the tree, but a hand takes it away.'], whyB: ['would mean nobody took the nest, but a hand takes it away.', 'would mean someone took the nest, but it is in the tree.'] },
+  ...[['paper', 'glass', 'Paper is', 'Broken glass is'], ['cup', 'tin', 'A paper cup is', 'This can is']].map(([yes, no, Y, N]) => ({ a: 'Is this okay to pick up with a grown-up?', b: 'Is this too sharp to touch?', yes, no, sayYes: `${Y} not sharp, so we pick it up with a grown-up.`, sayNo: `${N} sharp, so we never touch it, and we tell a grown-up.`,
+    whyA: [`would mean we never pick it up, but ${Y.toLowerCase()} not sharp.`, `would mean we pick it up, but ${N.toLowerCase()} too sharp.`], whyB: [`would mean it is not sharp, but ${N.toLowerCase()} too sharp to touch.`, `would mean it is too sharp, but ${Y.toLowerCase()} not sharp.`] })),
+  { a: 'Is the water off?', b: 'Is the water running?', yes: 'tap.off', no: 'tap.on', sayYes: 'The water is off, and no water comes out.', sayNo: 'The water is running, so water comes out.', whyA: ['would mean the water is running, but no water comes out.', 'would mean the water is off, but it is running.'], whyB: ['would mean the water is off, but it is running.', 'would mean the water is running, but no water comes out.'] },
+  ...['paper', 'cup'].map((t) => ({ w: 0.5, a: 'Is the grass clean?', b: 'Is there trash on the grass?', yes: 'grass.clean', no: `grass.${t}`, sayYes: 'The grass is clean, with no trash on it.', sayNo: `There is ${t === 'paper' ? 'paper' : 'a cup'} on the grass.`,
+    whyA: ['would mean there is trash on the grass, but it is clean.', `would mean the grass is clean, but there is ${t === 'paper' ? 'paper' : 'a cup'} on it.`], whyB: [`would mean the grass is clean, but there is ${t === 'paper' ? 'paper' : 'a cup'} on it.`, 'would mean there is trash on the grass, but it is clean.'] })),
+];
+// One yes or no of either age from its set: a question picked, a picture picked, the answer worked out from the two (the first question is
+// Yes over the set's yes picture, the second over its no picture).
+const oo7YesNo = (rng, rows, others) => { const r = oo7Weighed(rng, rows); const first = rng() < 0.5; const onYes = rng() < 0.5; const yes = first === onYes; const show = onYes ? r.yes : r.no; const say = onYes ? r.sayYes : r.sayNo; const why = first ? r.whyA : r.whyB; const set = r.set || [r.yes, r.no];
+  return oo7Ask(rng, { prompt: first ? r.a : r.b, show, yes, key: `oo7 yesno ${first ? r.a : r.b} ${show}`, across: acrossBanks('yesno', others, [`shows ${show}`], set.map((t) => `shows ${t}`)), explain: `${yes ? 'Yes' : 'No'}. ${say}`, why: why[yes ? 0 : 1] }); };
+// Listen. The wind blows paper onto the grass. Which picture shows the grass now? (pre-K 3) What care does, and what comes round again, the
+// picture after what is heard beside the one before it. Every story has its way back. Keyed by what the picture shows and the story.
+export const OO7_TOLD = [
+  ...['paper', 'cup'].flatMap((t) => [{ story: `Grandma and Olive put the ${t} in the trash can.`, ask: 'grass', now: 'grass.clean', was: `grass.${t}`, say: `The ${t} is in the trash can, so the grass is clean.`, why: `has the ${t} on the grass, but they put it in the trash can.`, w: 0.75 },
+    { story: `The wind blows ${t === 'paper' ? 'paper' : 'a cup'} onto the grass.`, ask: 'grass', now: `grass.${t}`, was: 'grass.clean', say: `The wind put the ${t} on the grass, and we can help.`, why: `has clean grass, but the wind put ${t === 'paper' ? 'paper' : 'a cup'} on it.`, w: 0.75 }]),
+  { story: 'Olive turns the water off.', ask: 'water', now: 'tap.off', was: 'tap.on', say: 'The water is off, and no water comes out.', why: 'has the water running, but Olive turned it off.' },
+  { story: 'Olive turns the water on to wash her hands.', ask: 'water', now: 'tap.on', was: 'tap.off', say: 'The water is running, so Olive can wash her hands.', why: 'has the water off, but Olive turned it on.' },
+  { story: 'Olive gives the dry flowers water, and we wait.', ask: 'flowers', now: 'flower.grow', was: 'flower.dry', say: 'The flowers got water, so they stand up tall.', why: 'has dry flowers, but Olive gave them water.' },
+  { story: 'No rain falls for many days.', ask: 'flowers', now: 'flower.dry', was: 'flower.grow', say: 'With no water, the flowers get dry, and they droop.', why: 'has tall flowers, but no rain fell for many days.' },
+];
+function oo7Told(rng) { const r = oo7Weighed(rng, OO7_TOLD);
+  return oo7Ask(rng, { story: `Listen. ${r.story}`, prompt: `Which picture shows the ${r.ask} now?`, answer: oo7T(r.now), key: `oo7 told ${r.story}`, across: acrossBanks('told', ['yesno'], [`shows ${r.now}`]), explain: r.say, wrong: [[oo7T(r.was), 'This picture', r.why]] }); }
+// Which picture shows using less? Using something again? Recycling? (pre-K 4) One picture of each of the three ways, any of the three
+// asked, so each is right a third of the times it is shown. Paper's other side is left out here, since it is both using paper again and
+// using less. Keyed by the way asked and the right picture.
+export const OO7_WAYS = { less: ['sink.off', 'lamp.off', 'towel.one'], again: ['again.box', 'again.jar', 'again.sock', 'again.hat'], recycle: ['rec.paper', 'rec.can', 'rec.bottle'] };
+const OO7_WAY_ASK = { less: 'Which picture shows using less?', again: 'Which picture shows using something again?', recycle: 'Which picture shows recycling?' };
+const OO7_WAY_SAY = { 'sink.off': 'The water is off, so we use less water.', 'lamp.off': 'The light is off, so we use less power.', 'towel.one': 'One paper towel is enough, so we use less paper.', 'again.box': 'The box became a garage, so we use the box again.', 'again.jar': 'The jar became a crayon cup, so we use the jar again.',
+  'again.sock': 'The sock became a puppet, so we use the sock again.', 'again.hat': 'The paper became a hat, so we use the paper again.', 'rec.paper': 'The paper goes in the recycling bin, so it can be made into something new.', 'rec.can': 'The can goes in the recycling bin, so it can be made into something new.', 'rec.bottle': 'The bottle goes in the recycling bin, so it can be made into something new.' };
+const OO7_WAY_WHY = { 'sink.off': 'has the water off, so it uses less water.', 'lamp.off': 'has the light off, so it uses less power.', 'towel.one': 'has just one paper towel, so it uses less paper.', 'again.box': 'has a box used again, as a garage.', 'again.jar': 'has a jar used again, as a crayon cup.', 'again.sock': 'has a sock used again, as a puppet.', 'again.hat': 'has paper used again, as a hat.',
+  'rec.paper': 'has paper going in the recycling bin.', 'rec.can': 'has a can going in the recycling bin.', 'rec.bottle': 'has a bottle going in the recycling bin.' };
+function oo7Way(rng) { const way = pick(rng, Object.keys(OO7_WAYS)); const got = Object.fromEntries(Object.entries(OO7_WAYS).map(([k, xs]) => [k, pick(rng, xs)])); const ans = got[way];
+  return oo7Ask(rng, { prompt: OO7_WAY_ASK[way], answer: oo7T(ans), key: `oo7 way ${ans}`, across: acrossBanks('way', ['yesno'], [`shows ${ans}`]), explain: OO7_WAY_SAY[ans], wrong: Object.keys(got).filter((k) => k !== way).map((k) => [oo7T(got[k]), 'This picture', OO7_WAY_WHY[got[k]]]) }); }
+// Where does the bottle go in our class? Which one goes in our class's recycling bin? (pre-K 4) The class's own list: clean paper, cans and
+// bottles in the recycling bin, food and a napkin with food on it in the trash can. A thing over the two bins, or a bin over two things.
+// Keyed by the way asked and the thing.
+export const OO7_BIN = { recbin: ['sheet', 'metal', 'bottle'], can: ['peel', 'core', 'used'] };
+const oo7Food = (t) => (t === 'used' ? 'has food on it' : 'is food');
+const oo7Bin1 = (t) => oo7Name(t).slice(4);
+function oo7Bins(rng) { const bin = pick(rng, Object.keys(OO7_BIN)); const other = bin === 'can' ? 'recbin' : 'can'; const t = pick(rng, OO7_BIN[bin]); const n = oo7Bin1(t); const say = bin === 'recbin' ? `The clean ${n} goes in our class's recycling bin.` : `The ${n} ${oo7Food(t)}, and food never goes in the recycling bin.`;
+  if (rng() < 0.5) return oo7Ask(rng, { prompt: `Where does the ${n} go in our class?`, show: t, answer: oo7T(bin), key: `oo7 bin ${t}`, across: acrossBanks('bin', ['yesno'], [`shows ${t}`]), explain: `${oo7Cap(oo7Name(bin))}. ${say}`,
+    wrong: [[oo7T(other), oo7Cap(oo7Name(other)), other === 'recbin' ? `is for clean paper, cans and bottles, but the ${n} ${oo7Food(t)}.` : `is for food and dirty napkins, but the ${n} is clean.`]] });
+  const f = pick(rng, OO7_BIN[other]);
+  return oo7Ask(rng, { prompt: `Which one goes in our class's ${bin === 'can' ? 'trash can' : 'recycling bin'}?`, show: bin, answer: oo7T(t), key: `oo7 bin ${t}`, across: acrossBanks('bin', ['yesno'], [`shows ${t}`]), explain: `${oo7Cap(oo7Name(t))}. ${say}`,
+    wrong: [[oo7T(f), oo7Cap(oo7Name(f)), bin === 'recbin' ? `${oo7Food(f)}, so it goes in the trash can.` : 'is clean, so it goes in the recycling bin.']] }); }
+// What did the box become? What was the garage before? (pre-K 4) Four things the class was done with, each used again as something new. A
+// box could become many things, so the question tells what the class did and asks which one it made. Keyed by the pair and the way asked.
+export const OO7_BECOME = { box: 'again.box', jar: 'again.jar', sock: 'again.sock', sheet: 'again.hat' };
+function oo7Become(rng) { const xs = shuffle(rng, Object.keys(OO7_BECOME)).slice(0, 3); const was = xs[0]; const now = OO7_BECOME[was]; const N = (t) => oo7Name(t).slice(4); const fwd = rng() < 0.5; const across = acrossBanks('become', ['yesno'], [`shows ${now}`]);
+  return fwd ? oo7Ask(rng, { story: `Rafa's class used the ${N(was)} again.`, prompt: `What did the ${N(was)} become?`, show: was, answer: oo7T(now), key: `oo7 become ${was}`, across, explain: `${oo7Cap(oo7Name(now))}. The ${N(was)} became a ${N(now)}.`, wrong: xs.slice(1).map((x) => [oo7T(OO7_BECOME[x]), oo7Cap(oo7Name(OO7_BECOME[x])), `was a different thing before, not the ${N(was)}.`]) })
+    : oo7Ask(rng, { prompt: `What was the ${N(now)} before?`, show: now, answer: oo7T(was), key: `oo7 before ${was}`, across, explain: `${oo7Cap(oo7Name(was))}. The ${N(was)} became a ${N(now)}.`, wrong: xs.slice(1).map((x) => [oo7T(x), oo7Cap(oo7Name(x)), `became a ${N(OO7_BECOME[x])}, not a ${N(now)}.`]) }); }
+// Which picture uses less water? Which picture uses more water? (pre-K 4) Two pictures of one thing, one using less and one using more; each
+// asked half the time. Keyed by the pair and the way asked.
+export const OO7_SAVES = [{ of: 'water', less: 'sink.off', more: 'sink.on', L: 'the water is off', M: 'the water is running' }, { of: 'power', less: 'lamp.off', more: 'lamp.on', L: 'the light is off', M: 'the light is on' }, { of: 'paper', less: 'towel.one', more: 'towel.many', L: 'it is just one paper towel', M: 'it is a big pile of paper towels' }, { of: 'paper', less: 'draw.both', more: 'draw.three', L: 'it is one paper with pictures on both sides', M: 'it is three papers' }];
+function oo7Saves(rng) { const r = pick(rng, OO7_SAVES); const less = rng() < 0.5; const a = less ? r.less : r.more; const b = less ? r.more : r.less; const say = (x) => (x === r.less ? r.L : r.M);
+  return oo7Ask(rng, { prompt: `Which picture uses ${less ? 'less' : 'more'} ${r.of}?`, answer: oo7T(a), key: `oo7 saves ${a}`, across: acrossBanks('saves', ['yesno'], [`shows ${a}`]), explain: `${oo7Cap(say(a))}, so it uses ${less ? 'less' : 'more'} ${r.of}.`,
+    wrong: [[oo7T(b), 'In this picture,', `${say(b)}, so it uses ${less ? 'more' : 'less'} ${r.of}.`]] }); }
+// Yes or no (pre-K 4), each kind two questions over two pictures: is this recycling, or using something again; are we saving water (power)
+// here, or do we need to turn it off; and does this go in our class's recycling bin, or in its trash can.
+const OO7_YN4 = [
+  ...[['rec.paper', 'again.hat'], ['rec.can', 'again.jar'], ['rec.bottle', 'again.box'], ['rec.paper', 'again.sock']].map(([yes, no]) => ({ a: 'Is this recycling?', b: 'Is this using something again?', yes, no, sayYes: OO7_WAY_SAY[yes], sayNo: OO7_WAY_SAY[no],
+    whyA: ['would mean this is not recycling, but it goes in the recycling bin.', `would mean this is recycling, but the ${{ 'again.hat': 'paper', 'again.jar': 'jar', 'again.box': 'box', 'again.sock': 'sock' }[no]} became a ${oo7Name(no).slice(4)}.`],
+    whyB: [`would mean nothing is used again, but the ${{ 'again.hat': 'paper', 'again.jar': 'jar', 'again.box': 'box', 'again.sock': 'sock' }[no]} became a ${oo7Name(no).slice(4)}.`, 'would mean something is used again, but it goes in the recycling bin.'] })),
+  ...[['water', 'sink', 'Are we saving water here?', 'Do we need to turn the water off?', 'The water is off, so we save water.', 'The water is running, so we need to turn it off.', 'the water is running', 'the water is off'], ['power', 'lamp', 'Are we saving power here?', 'Do we need to turn the light off?', 'The light is off, so we save power.', 'The light is on in the empty room, so we need to turn it off.', 'the light is on', 'the light is off']].map(([, k, a, b, sayYes, sayNo, on, off]) => ({ w: 1.5, a, b, yes: `${k}.off`, no: `${k}.on`, sayYes, sayNo,
+    whyA: [`would mean we are not saving here, but ${off}.`, `would mean we are saving here, but ${on}.`], whyB: [`would mean we do not need to turn it off, but ${on}.`, `would mean we need to turn it off, but ${off} already.`] })),
+  ...[['sheet', 'peel'], ['metal', 'core'], ['bottle', 'used']].map(([yes, no]) => ({ w: 4 / 3, a: 'Does this go in our class\'s recycling bin?', b: 'Does this go in our class\'s trash can?', yes, no, sayYes: `The clean ${oo7Bin1(yes)} goes in our class's recycling bin.`, sayNo: `The ${oo7Bin1(no)} ${oo7Food(no)}, so it goes in the trash can.`,
+    whyA: [`would mean it goes in the trash can, but the ${oo7Bin1(yes)} is clean.`, `would mean it goes in the recycling bin, but the ${oo7Bin1(no)} ${oo7Food(no)}.`], whyB: [`would mean it goes in the recycling bin, but the ${oo7Bin1(no)} ${oo7Food(no)}.`, `would mean it goes in the trash can, but the ${oo7Bin1(yes)} is clean.`] })),
+];
+Object.assign(GENERATORS, {
+  'p3-out-which': (rng) => oo7Which(rng), 'p3-out-where': (rng) => oo7Where(rng), 'p3-out-next': (rng) => oo7Next(rng), 'p3-out-yesno': (rng) => oo7YesNo(rng, OO7_YN3, OO7_P3), 'p3-out-told': (rng) => oo7Told(rng),
+  'p4-again-way': (rng) => oo7Way(rng), 'p4-again-bin': (rng) => oo7Bins(rng), 'p4-again-become': (rng) => oo7Become(rng), 'p4-again-saves': (rng) => oo7Saves(rng), 'p4-again-yesno': (rng) => oo7YesNo(rng, OO7_YN4, OO7_P4),
+});
 // ---- Grade 6 world cultures, grade 7 Texas history and grade 9 world geography generators.
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
 const CONTINENTS7 = ['Africa', 'Antarctica', 'Asia', 'Australia', 'Europe', 'North America', 'South America'];
@@ -52804,6 +53100,9 @@ export function describeChoice(choice, q = null) {
   // A plant, a pet by its bowls, a need, a shelter, a toy or a row of needs (pass OO, engineer EA5: Care for a living thing and What living
   // things need), said as its lines say it (oo5Said): the dog with an empty food bowl, the den, the dog, with the water and an empty space.
   const needSaid = oo5Said(raw); if (needSaid) return needSaid;
+  // A place outdoors, a thing to care for or a thing used again (pass OO, engineer EB2: Care for the outdoors and Use it again), said as its
+  // lines say it (oo7Said): the grass with paper on it, turning the water off, the recycling bin, the garage.
+  const earthSaid = oo7Said(raw); if (earthSaid) return earthSaid;
   const m = /^dots:(\d+)$/.exec(raw);
   if (m) return `the group with ${m[1]}`;
   // A group of two parts (pass OE, engineer E4), named by both parts' counts and colors, as its picture draws them.

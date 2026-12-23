@@ -455,8 +455,7 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // the mastery stories' pictures dropping out of the read.
   // 4,991 since pass OM's eleven pre-K short stories brought 55 more (writer WA's six, S4442 to S4471, and writer WB's five, S4472 to
   // S4496): the floor moves with the count the code reads, five for each story.
-  // 5,036 since pass OO's five pre-K short stories by writer WA2 brought 25 more (S4542 to S4566), five for each story, from pass
-  // ON's 5,011; writer WB2's five (S4517 to S4541) are not in this copy, so the merge adds theirs.
+  // 5,101 since pass OO's eighteen pre-K short stories brought 90 more (S4517 to S4606), five for each story, from pass ON's 5,011.
   const ALT_FLOOR = 5101;
   const withoutMastery = [...Object.values(STORIES), ...Object.values(COURSE_STORIES)].flatMap((s) => [{ serial: s.art, alt: s.alt }, ...(s.more || [])]).length;
   ok(`a story picture's alt is its ledger scene word for word (${pics.length} read; ${STORY_ALT_WAITING.length} older ones wait by name and only fall)`, pics.length >= ALT_FLOOR && withoutMastery < ALT_FLOOR && unlisted.length === 0 && stale.length === 0 && !near('Elijah saying his name fast, one blur, his hands still and unsure') && !!s1562 && near(s1562.alt), `differ: ${unlisted.join(', ')}; listed but matching: ${stale.join(', ')}`);
@@ -493,7 +492,7 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // 1,484 no longer caught the mastery stories' pictures dropping out of the read.
   // 1,589 since pass OM's eleven pre-K short stories (writer WA's six, S4442 to S4471, and writer WB's five, S4472 to S4496): with
   // their 55 pictures the floor of 1,534 no longer caught the mastery stories' pictures dropping out of the read; it moves by five for each story.
-  // 1,634 since pass OO's five pre-K short stories by writer WA2 (S4542 to S4566), from pass ON's 1,609; the merge adds the other writer's.
+  // 1,699 since pass OO's eighteen pre-K short stories brought 90 more (S4517 to S4606), five for each story, from pass ON's 1,609.
   const NAME_FLOOR = 1699; const hits = []; let read = 0; let readMastery = 0;
   for (const [id, st] of [...Object.entries(STORIES), ...Object.entries(COURSE_STORIES), ...Object.entries(MASTERY_STORIES)]) {
     if (!['PK3', 'PK4', 'K', '1'].includes(gradeOf(id))) continue; const names = namesIn(st.words || []);

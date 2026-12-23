@@ -681,7 +681,7 @@ const PREK_TAUGHT = [
       // grown-up, EARMARKS E12); it joins the P-SCI 1 row above.
       { framework: 'TEKS', code: 'PK3.VI.E.1', text: 'Child explores a variety of materials to build or create.', moduleIds: ['what-can-we-build-with'] },
       // Pass OO (engineer EB4): VI.E.2 at both ages, in part, by Find a way to fix it (a problem is something not working, and there is more than
-      // one way to fix it) and Plan it, build it, test it (one bridge planned, built and tested, one thing changed when a test does not work).
+      // one way to fix it) and Plan it, build it, test it (one bridge planned, built and tested, one thing changed when the bridge does not hold).
       { framework: 'TEKS', code: 'PK3.VI.E.2', text: 'Child recognizes problems and explores various solutions.', moduleIds: ['find-a-way-to-fix-it'] },
       // Pass OO (engineer EA2): Ask a question, asking when we want to know, a sentence that asks and one that tells, and the asking words
       // what, where and who, each told by a tap, in part (the child's own asking aloud, which the app cannot hear, is the child's own, which

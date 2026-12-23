@@ -7722,10 +7722,13 @@ function PREK3_MODULES() { return [
   // shape when we press it, and a blanket is soft and goes over two chairs for a tent. It leaves tools and jobs to pre-K 4 (Tools to build
   // with), the names of the block's and the box's shapes to the shapes lessons, and planning first to kindergarten (Ask, plan, build). Safety,
   // on the lines a child hears: play dough is for hands and never for mouths, the blanket goes over the chairs with a grown-up, and nothing
-  // drawn is small. Every answer is read from the OO8 block (OO8_MADE, OO8_SETS3, OO8_PAIRS3), never written per question, and each way its
-  // banks ask is modeled on a line with the answer next. The child's own building, which the app cannot see, waits (EARMARKS E12), and the
-  // turn asks for it with a grown-up. Zadie and her uncle, a new name read against every early-years name, build in the painting, P280, on the
-  // first line. The turn, line 16, shows no picture; every other line shows what it names, drawn by OO8Craft (kind craft) in src/ui.jsx.
+  // drawn is small. Every answer is read from the OO8 block (OO8_MADE, OO8_SETS3, OO8_PAIRS3, OO8_NOW), never written per question, and each way
+  // its banks ask is modeled on a line with the answer next. Since round one's fixes (fixer FB2) one bank asks what happens to a tower, a wall
+  // or a tent made of a thing, since what a thing is like decides what it can do; it took the place of one that asked what a thing is made of
+  // the other way round. The child's own building, which the app cannot see, waits (EARMARKS E12), and the turn asks for it with a grown-up.
+  // Bronwyn and her uncle, a name no early-years course has, build in the painting, P280, on the first line (she was Zadie, the girl of Babies
+  // grow up's story, until the fixes). The turn, line 17, shows no picture; every other line shows what it names, drawn by OO8Craft (kind
+  // craft) in src/ui.jsx.
   {
     id: 'what-can-we-build-with',
     skill: 'Building',
@@ -7735,40 +7738,43 @@ function PREK3_MODULES() { return [
     tagline: 'Blocks, boxes, paper, play dough and a blanket',
     lesson: {
       paragraphs: ['We can build with many things, and each one can do something different.',
-        'A block is hard. It does not bend, and blocks stack up into a tall tower. A cardboard box is stiff, and it keeps its shape, so a big one makes a house to sit in.',
+        'A wooden block is hard. It does not bend, and blocks stack up into a tall tower. A cardboard box is stiff, and it keeps its shape, so a big one makes a house to sit in.',
         'Paper is thin. It bends and folds, so it makes a fan or a crown. Play dough is soft, and it changes shape when we press it, so it makes a snail or a bowl. Play dough is for hands, never for mouths.',
-        'A blanket is soft, and it bends. Put it over two chairs with a grown-up, and it makes a tent.'],
+        'A blanket is soft, and it bends. Put it over two chairs with a grown-up, and it makes a tent.',
+        'What a thing is like tells us what it can do. A tall tower of blocks stands up. A tall tower of paper bends over, and a tall tower of play dough squishes down.'],
       keyIdea: 'Blocks stack up tall, a box keeps its shape, paper bends and folds, play dough changes shape, and a blanket makes a tent.',
       example: { kind: 'craft', show: 'row.block.tower', caption: 'Blocks are hard, so they stack up into a tower.' },
-      // P280 paints Zadie and her uncle with all five on the rug, on the first line (docs/ART-REQUESTS.md). Until it is painted, the line's
+      // P280 paints Bronwyn and her uncle with all five on the rug, on the first line (docs/ART-REQUESTS.md). Until it is painted, the line's
       // drawing of the blocks', the boxes', the paper's and the blanket's shows.
       pictures: [{ serial: 'P280', alt: 'A small girl with black hair rolled into two little side swirls and warm brown skin in a sunflower-yellow jumper dress, kneeling on a living room rug and setting one big wooden block on top of a tower of three big wooden blocks, her uncle kneeling right beside her with one hand beside the tower, a man with black hair slicked back, a thick black beard and warm brown skin in an olive-green sweater, a big open cardboard box, two sheets of plain paper, a lump of purple play dough on a tray and a folded blue blanket on the rug near them, both smiling', step: 0 }],
       script: [
-        { say: 'Zadie and her uncle build with a block, a box, paper and a blanket. They build with play dough too, down on the rug. What can each one do?', show: { kind: 'craft', show: 'row.block.box.paper.blanket' } },
-        { say: 'A block is hard. It does not bend, and it keeps its shape. Blocks stack up into a tall tower, or go side by side in a long wall.', show: { kind: 'craft', show: 'row.block.tower.wall' } },
+        { say: 'Bronwyn and her uncle build with a block, a box, paper and a blanket. They build with play dough too, down on the rug. What can each one do?', show: { kind: 'craft', show: 'row.block.box.paper.blanket' } },
+        { say: 'A wooden block is hard. It does not bend, and it keeps its shape. Blocks stack up into a tall tower, or go side by side in a long wall.', show: { kind: 'craft', show: 'row.block.tower.wall' } },
         { say: 'A box is stiff, and it keeps its shape. One big box makes a little house to sit in. Boxes in a row make a long train for a teddy bear!', show: { kind: 'craft', show: 'row.box.house.train' } },
         { say: 'Paper is thin, so it bends and folds. Fold it, and we make a fan. Bend it around a head, and we make a crown.', show: { kind: 'craft', show: 'row.paper.fan.crown' } },
-        { say: 'Play dough is soft. Press it with your fingers, and it changes shape! It makes a snail, or a bowl. Play dough is for hands, never for mouths.', show: { kind: 'craft', show: 'row.dough.snail.bowl' } },
+        { say: 'Play dough is soft. Press it with your fingers, and it changes shape! Roll it and press it, and it makes a snail or a bowl. Play dough is for hands, never for mouths.', show: { kind: 'craft', show: 'row.dough.snail.bowl' } },
         { say: 'A blanket is big and soft, and it bends and folds. With a grown-up, it goes over two chairs and makes a tent. Fold it, and it makes a cozy bed.', show: { kind: 'craft', show: 'row.blanket.tent.bed' } },
         // The made kind, two of its answers, each with its answer next.
         { say: 'What is the tower made of? The blocks! They are stacked up tall, one on top of another. What is the fan made of? The paper! See, it folds back and forth, over and over.', show: { kind: 'craft', show: 'row.tower.block.fan.paper' } },
         // The can kind, each of its three ways of asking.
-        { say: 'Which one bends? The paper! It is thin, so it bends and folds. The block is hard, and it does not bend.', show: { kind: 'craft', show: 'row.paperb.blockb' } },
-        { say: 'Which one is good for a tall tower? The block! The blanket is soft, and it flops over.', show: { kind: 'craft', show: 'row.blockb.blanketb' } },
-        { say: 'Which one changes shape when we press it? The play dough! It is soft, and fingers press into it. Which one stacks up tall? The box! A box is stiff, and it keeps its shape.', show: { kind: 'craft', show: 'row.doughb.boxb' } },
-        { say: 'Boxes stack up tall, like blocks. Paper is thin, so a tall tower of paper bends over. Play dough is soft and sticky, so it squishes down.', show: { kind: 'craft', show: 'row.boxc.blockc.paperc.doughc' } },
-        // The need kind and the make kind, each a question of its bank with its answer next.
-        { say: 'Zadie wants to make a tent over two chairs. Which one does she need? The blanket! The paper is too small to go over two chairs.', show: { kind: 'craft', show: 'row.tent.blanketc.paperc' } },
-        { say: 'What could we make with this? It is play dough, so the answer is the snail! We press it and roll it.', show: { kind: 'craft', show: 'row.dough.snail' } },
+        { say: 'Which one bends? The paper! It is thin, so it bends and folds. Which one is good for a tall tower? The block! A block is hard, and blocks stack up tall.', show: { kind: 'craft', show: 'row.paperb.blockb' } },
+        { say: 'Which one changes shape when we press it? The play dough! It is soft, and fingers press into it. Which one stacks up tall? The box! A box is stiff, and it keeps its shape. Boxes stack up tall, like blocks.', show: { kind: 'craft', show: 'row.doughb.boxb.boxc.blockc' } },
+        // The now kind: what happens to a tower, a wall and a tent, each a question of its bank with its answer next.
+        { say: 'Listen. Bronwyn makes a tall tower out of paper. Which picture shows the tower now? The tower bent over! Paper is thin, so a tall tower of paper bends over. Play dough is soft and sticky, so it squishes down. A tall tower of blocks stands up.', show: { kind: 'craft', show: 'row.tallup.tallbent.tallsquish' } },
+        { say: 'Listen. Bronwyn makes a wall out of a blanket. Which picture shows the wall now? The wall bent over! The blanket is soft, and it flops over. A wall of blocks stands up.', show: { kind: 'craft', show: 'row.stands.bent' } },
+        // The need kind, then the tent made of the wrong thing.
+        { say: 'Bronwyn wants to make a tent over two chairs. Which one does she need? The blanket! It is big and soft, so it goes over both chairs. The paper and the play dough are too small to go over two chairs.', show: { kind: 'craft', show: 'row.blanketc.paperc.doughc' } },
+        { say: 'Listen. Bronwyn makes a tent out of paper. Which picture shows the tent now? The tent down on the floor! It fell down, because paper is too small to go over two chairs. A tent made of a blanket stays up.', show: { kind: 'craft', show: 'row.tentup.tentdown' } },
         // The yes or no kind, its two ways.
-        { say: 'Does this bend? Yes! A blanket is soft, and it bends. Does this stack up tall? No! Is this good for a tall tower? No! The blanket is soft, and it flops over.', show: { kind: 'craft', show: 'blanket' } },
+        { say: 'Does this bend? Yes! A blanket is soft, and it bends. Is this good for a tall tower? No! The blanket is soft, and it flops over.', show: { kind: 'craft', show: 'blanket' } },
+        { say: 'Does this change shape when we press it? Yes! Play dough is soft, and fingers press into it. Does this stack up tall? No! The play dough is soft, and it squishes down.', show: { kind: 'craft', show: 'dough' } },
         { say: 'Is this made of boxes? Yes! We see its stiff cardboard boxes, one after another. Is this made of play dough? No! The train is made of boxes, all in a row.', show: { kind: 'craft', show: 'train' } },
         { say: 'Now you try, with your grown-up. Find a box, some paper or a blanket. What can it do? Build something with it, and tell what it is made of!', show: null },
         { say: 'Blocks make a tower, a box makes a house, paper makes a fan, and a blanket makes a tent. We pick the one that can do the job!', show: { kind: 'craft', show: 'row.tower.house.fan.tent' } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.E.1 (explores a variety of materials to build or create.), in part, since the lesson teaches what five materials a child builds with can do, a block that is hard, does not bend and stacks up tall, a cardboard box that is stiff and keeps its shape, paper that is thin and bends and folds, play dough that changes shape when we press it, and a blanket that is soft and goes over two chairs, and two things made of each, and asks the child what a thing is made of, which one bends, which one is good for a tall tower, which one changes shape when we press it, which one Zadie needs for what she wants to make, what we could make with one, and yes or no about what one can do and what a thing is made of, with a turn of the child\'s own to build something from a box, paper or a blanket with a grown-up, while the child\'s own exploring and building with real materials, which the app cannot see, waits (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes, by sight, what five materials are like and what is made of each, while touch and the other senses, the descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
-    generators: ['p3-craft-made', 'p3-craft-can', 'p3-craft-need', 'p3-craft-make', 'p3-craft-yesno'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.E.1 (explores a variety of materials to build or create.), in part, since the lesson teaches what five materials a child builds with can do, a block that is hard, does not bend and stacks up tall, a cardboard box that is stiff and keeps its shape, paper that is thin and bends and folds, play dough that changes shape when we press it, and a blanket that is soft and goes over two chairs, and two things made of each, and asks the child what a thing is made of, which one bends, which one is good for a tall tower, which one changes shape when we press it, which one Bronwyn needs for what she wants to make, which picture shows a tower, a wall or a tent made of a thing that fits or one that does not, and yes or no about what one can do and what a thing is made of, with a turn of the child\'s own to build something from a box, paper or a blanket with a grown-up, while the child\'s own exploring and building with real materials, which the app cannot see, waits (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes, by sight, what five materials are like and what is made of each, while touch and the other senses, the descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
+    generators: ['p3-craft-made', 'p3-craft-can', 'p3-craft-need', 'p3-craft-now', 'p3-craft-yesno'],
   },
   // Find a way to fix it (pass OO, engineer EB4; TEA's 2027 recommendations, PK3 VI.E.2, "recognizes problems and explores various
   // solutions.", in part, with Head Start's P-ATL 9 at 36 to 48 months, in part; the lead's brief, engineer EB4's words). In plain terms: a
@@ -7801,7 +7807,7 @@ function PREK3_MODULES() { return [
       script: [
         { say: 'Wanda is playing with her mom. Oh no, the ball is far under the couch, and Wanda cannot reach it. That is a problem! A problem is something that is not working.', show: { kind: 'fix', show: 'ball.trouble' } },
         // The yes or no kind over a first way, then the next kind and the worked kind, both ways each.
-        { say: 'First, Wanda tries her hand. Her hand did not reach the ball, so the ball is still under the couch. Did this way work? No! Is there still a problem? Yes!', show: { kind: 'fix', show: 'ball.first' } },
+        { say: 'First, Wanda tries her hand, and we see it in this picture. Her hand did not reach the ball, so the ball is still under the couch. Did this way work? No! Is there still a problem? Yes!', show: { kind: 'fix', show: 'ball.first' } },
         { say: 'Wanda tries one way, and the ball is still under the couch. What did she try first? Her hand, but it did not reach the ball! What could she try next? The long tube! That is another way, and it is long, so it can reach the ball.', show: { kind: 'fix', show: 'row.hand.tube' } },
         { say: 'Wanda tried two ways. Which way worked? The long tube reached the ball, and now the ball is out! Which way did not work? Her hand did not reach the ball.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'ball.fixed' }, b: { kind: 'fix', show: 'ball.first' } } },
         // The problem kind, both ways.
@@ -7819,7 +7825,7 @@ function PREK3_MODULES() { return [
         { say: 'Next, Wanda tries a paper towel. It is soft, and it soaks up water. Did this way work? Yes! The paper towel soaked up the water, and the water is all gone.', show: { kind: 'fix', show: 'spill.fixed' } },
         // More than one way: the second thing that could fix each problem.
         { say: 'There can be more than one way to fix a problem! A long broom could reach the ball under the couch, and a sponge could soak up the water.', show: { kind: 'fix', show: 'row.broom.sponge' } },
-        { say: 'The books are big and flat, so they could hold the tower up. The big block is heavy, so it could hold the blanket. But the books and the big block are too short to reach the ball, and they do not soak up water!', show: { kind: 'fix', show: 'row.books.block' } },
+        { say: 'The books are big and flat, so they could hold the tower up. The big block is heavy, so it could hold the blanket. But the books and the big block are too short to reach the ball. Books are for reading, so we keep them away from water, because water hurts a book!', show: { kind: 'fix', show: 'row.books.block' } },
         { say: 'Now you try, with your grown-up right beside you. Build a tower. If it falls down, what could you try next?', show: null },
         { say: 'A problem is something that is not working. When one way does not work, try another way! The big block held the tower up, so the tower is standing up.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'tower.trouble' }, b: { kind: 'fix', show: 'tower.fixed' } } },
       ],
@@ -12956,15 +12962,15 @@ function PREK_MODULES() { return [
         { say: 'Ruben wants to make a boat that keeps water out. Which material should he use? The plastic tub! A box, paper and cloth soak up water.', show: { kind: 'craft', show: 'row.tub.box.paper.cloth' } },
         { say: 'A box is too thick for child scissors, so a grown-up cuts it. Cloth flops over, so it is too floppy for child scissors. Child scissors cut paper!', show: { kind: 'craft', show: 'row.box.cloth.scissors.paper' } },
         // The held kind: what happens next, what went wrong, and which one was used, each both ways.
-        { say: 'Listen. Ruben glues a roof on a wet box. Which picture shows the roof now? The roof on the ground! Glue does not hold on a wet box, so it slid off. On a dry box, it stayed on.', show: { kind: 'craft', show: 'row.wetbox.roofoff.drybox.roofon' } },
-        { say: 'Tala painted two walls green. The wall made of a box is strong, so it stood up. The wall made of paper is thin, so it bent over.', show: { kind: 'craft', show: 'row.stands.bent' } },
-        { say: 'With a ruler, Tala made a straight line. With no ruler, she made a line fast, and it came out wavy.', show: { kind: 'craft', show: 'row.straight.wavy' } },
-        { say: 'Ruben made a boat. Something went wrong, and it sank down into the water. What did he use? The paper! Paper soaks up water, but a boat made of a plastic tub floats.', show: { kind: 'craft', show: 'row.soggy.paper.tub.boat' } },
+        { say: 'Listen. Ruben glues a roof on a wet box. Which picture shows the roof now? The roof on the ground! Glue does not hold on a wet box, so it slid off. Ruben glued a roof on a box, and it stayed on. Which box did he use? The dry box!', show: { kind: 'craft', show: 'row.wetbox.roofoff.drybox.roofon' } },
+        { say: 'Tala painted two walls green, one made of a box and one made of paper. The wall made of a box is strong, so it stood up. The wall made of paper is thin, so it bent over. With a ruler, Tala made a straight line. With no ruler, she made a line fast, and it came out wavy.', show: { kind: 'craft', show: 'row.stands.bent.straight.wavy' } },
+        { say: 'Ruben made a boat. It floated at first. Then something went wrong, and it sank down into the water. What did he use? The paper! Paper soaks up water, so a paper boat gets soggy and sinks. A plastic tub keeps water out, so its boat still floats, all day long.', show: { kind: 'craft', show: 'row.soggy.paper.tub.boat' } },
         { say: 'In the rain, Tala puts a plastic tub over the teddy bear, and the bear under it stayed dry. When she puts a cloth over it, the bear got wet!', show: { kind: 'craft', show: 'row.tub.dryteddy.cloth.wetteddy' } },
         // The yes or no kind, its two ways.
         { say: 'Is this tool for holding things together? Yes! It is tape. Is this tool for painting a box? No! It is tape, and the paintbrush is for painting a box.', show: { kind: 'craft', show: 'row.tape.brush' } },
+        { say: 'Is this good for a soft curtain? Yes! Cloth is soft, so it makes a good curtain. Is this good for a boat that keeps water out? No! Cloth soaks up water, and a plastic tub keeps it out.', show: { kind: 'craft', show: 'cloth' } },
         { say: 'Now you try, with your grown-up. Pick something to build, and draw a plan. Which tools and materials will you need? Build it together!', show: null },
-        { say: 'Is this good for a soft curtain? Yes! Cloth is soft, so it makes a good curtain. Is this good for a boat? No! Cloth soaks up water, and a plastic tub keeps it out. We pick what fits the job!', show: { kind: 'craft', show: 'cloth' } },
+        { say: 'Child scissors cut out a paper flag, and a plastic tub makes a good boat. We pick what fits the job! When something goes wrong, we ask why, and we try another way.', show: { kind: 'craft', show: 'row.scissors.cut.tub.boat' } },
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.E.1 (selects and uses appropriate tools and materials to build or create.), in part, since the lesson teaches the job of six tools, child scissors for cutting paper with a grown-up right beside, tape and glue for holding things together, a crayon for drawing a plan, a ruler for making a straight line and a paintbrush for painting a box, and what four materials are good for, a box for a strong house, paper for a flag, cloth for a soft curtain and a plastic tub for a boat, and what goes wrong when a material does not fit, glue on a wet box, a wall or a boat made of paper, and asks the child which tool a job needs, what a tool does, which material fits what someone wants to make, what happens next and what was used when it went wrong, and yes or no about a tool and a material, each chosen by a tap, with a turn of the child\'s own to plan and build something with a grown-up, while the child\'s own choosing and using of real tools and materials, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes, by sight, materials and what happens to them, a roof on a dry box and a wet one, a wall and a boat of two materials, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
@@ -12973,10 +12979,11 @@ function PREK_MODULES() { return [
   // Plan it, build it, test it (pass OO, engineer EB4; TEA's 2027 recommendations, PK4 VI.E.2, "plans, constructs, and tests simple
   // structures to solve a problem.", in part, with Head Start's P-SCI 5 at 48 to 60 months, in part; the lead's brief, engineer EB4's
   // words). In plain terms: to make something that fixes a problem, we plan it (we draw it first), we build it, and we test it, and when
-  // the test does not work we change one thing and test again. One structure all through, a bridge for a toy truck, a strip of thin
+  // it does not hold we change one thing and test again. One structure all through, a bridge for a toy truck, a strip of thin
   // cardboard over two blocks: flat, it sags; with its sides folded up, it holds; with the blocks too far apart it does not reach, and
-  // with a ball under one end it falls, since the ball rolls away. How each was checked is at the head of the OO9 block. A test that does
-  // not work is news, never the child's failure, as kindergarten's Ask, plan, build says ("Change the plan and try again."). Every answer is
+  // with a ball under one end it falls, since the ball rolls away. How each was checked is at the head of the OO9 block. A bridge that does
+  // not hold is news, never the child's failure (round one's fixes: a test that shows the strip sags has worked, so the lesson asks if the
+  // bridge held, never if the test worked), as kindergarten's Ask, plan, build says ("Change the plan and try again."). Every answer is
   // read from the OO9 block (OO9_BRIDGES, OO9_TESTS, OO9_ORDER), never written per question, and the lesson models each way its banks ask
   // with the answer next. Safety: the bridge is low, on the floor, a grown-up cuts the cardboard, and the turn asks for a grown-up right
   // beside. Kenji and Zola, classmates with names no early-years course has, are in the painting, P283, on the first line. Line 17, the
@@ -12993,8 +13000,8 @@ function PREK_MODULES() { return [
         'Kenji and Zola want a bridge for a toy truck, so they put a strip of thin cardboard over two blocks. The flat strip sags under the truck.',
         'So they change one thing, and they test again. They fold the sides of the strip up. A folded strip is hard to bend, so it holds the truck.',
         'If the blocks are too far apart, the strip does not reach both blocks. If a ball is under one end, the ball rolls away. A block is flat, so it does not roll.',
-        'A test that does not work is not bad. It tells us what to change.'],
-      keyIdea: 'First we plan, next we build, and then we test. If the test does not work, we change one thing and test again.',
+        'When the bridge does not hold, that is not bad. It tells us what to change.'],
+      keyIdea: 'First we plan, next we build, and then we test. If the bridge does not hold, we change one thing and test again.',
       example: { kind: 'fix', show: 'steps', caption: 'Plan the bridge, build the bridge, and test the bridge.' },
       // P283 paints Kenji and Zola on the floor beside two blocks with a toy truck, on the first line, which names them, the blocks and the
       // truck (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the two blocks and the truck shows.
@@ -13008,22 +13015,22 @@ function PREK_MODULES() { return [
         { say: 'Kenji and Zola built the bridge, so what comes next? Test! Zola puts the truck on the bridge, to see if it holds. Which step is it? Test! After we build, we try it, and we look at what happened.', show: { kind: 'fix', show: 'step.test' } },
         // The three tests that do not work, each in the test kind's words over its two tiles, and the change that answers it.
         { say: 'The strip is flat. Kenji and Zola test the bridge with the truck. Which picture shows what happened? The flat strip sags under the truck, and it bends down in the middle!', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'flat.fails' }, b: { kind: 'fix', show: 'flat.holds' } } },
-        { say: 'Did the test work? No! Does the bridge need a change? Yes, because the flat strip sags under the truck. A test that does not work is not bad, because it tells us what to change!', show: { kind: 'fix', show: 'flat.fails' } },
-        { say: 'Kenji and Zola tested the bridge, and it did not hold. What comes next? Change one thing, and then test again! What should they change? Fold the sides of the strip up! Paint changes only the color, so the strip still sags.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'to.fold' }, b: { kind: 'fix', show: 'to.paint' } } },
+        { say: 'Did the bridge hold the truck? No! Does the bridge need a change? Yes, because the flat strip sags under the truck. When the bridge does not hold, that is not bad. It tells us what to change!', show: { kind: 'fix', show: 'flat.fails' } },
+        { say: 'Kenji and Zola tested the bridge, and the flat strip sagged. What comes next? Change one thing, and then test again! Which change will help? Fold the sides of the strip up! Paint changes only the color, so the strip still sags.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'to.fold' }, b: { kind: 'fix', show: 'to.paint' } } },
         { say: 'They changed one thing. What comes next? Test again, now that the sides of the strip are folded up! Which picture shows what happened? The folded strip holds the truck, because a folded strip is hard to bend.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'good.fails' }, b: { kind: 'fix', show: 'good.holds' } } },
-        { say: 'Did the test work? Yes! Does the bridge need a change? No, because the two blocks are close together and the bridge holds the truck.', show: { kind: 'fix', show: 'good.holds' } },
-        { say: 'Now the blocks are far apart. Kenji tests the bridge with the truck. Which picture shows what happened? The strip does not reach both blocks, so it falls down.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'far.holds' }, b: { kind: 'fix', show: 'far.fails' } } },
-        { say: 'What should they change? Move the blocks closer together, and then the strip can reach both blocks! A fold does not make the strip longer. There is no ball under it, so a block does not help!', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'to.fold' }, b: { kind: 'fix', show: 'to.close' } } },
+        { say: 'Did the bridge hold the truck? Yes! Does the bridge need a change? No, because the two blocks are close together and the bridge holds the truck.', show: { kind: 'fix', show: 'good.holds' } },
+        { say: 'Now the blocks are far apart. Kenji lays the strip across, to test the bridge. Which picture shows what happened? The strip does not reach both blocks, so it falls down.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'far.holds' }, b: { kind: 'fix', show: 'far.fails' } } },
+        { say: 'Which change will help? Move the blocks closer together, and then the strip can reach both blocks! A fold does not make the strip longer. There is no ball under it, so a block does not help!', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'to.fold' }, b: { kind: 'fix', show: 'to.close' } } },
         { say: 'Next, a ball is under one end of the strip. Zola tests the bridge with the truck. Which picture shows what happened? The ball rolls away, so the strip falls down!', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'round.fails' }, b: { kind: 'fix', show: 'round.holds' } } },
-        { say: 'What should they change? Use a block in place of the ball! A fold does not stop the ball, but a block is flat, so it does not roll.', show: { kind: 'fix', show: 'to.block' } },
+        { say: 'Which change will help? Use a block in place of the ball! A fold does not stop the ball, but a block is flat, so it does not roll.', show: { kind: 'fix', show: 'to.block' } },
         // The yes or no kind about the order of the steps, both ways round.
         { say: 'Do we plan first, and then build? Yes! Do we build first, and then plan? No! The plan comes before we put the strip on the blocks.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'step.plan' }, b: { kind: 'fix', show: 'step.build' } } },
         { say: 'Do we build first, and then test? Yes! Do we test first, and then build? No! We need a bridge before we can test it with the truck.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'step.build' }, b: { kind: 'fix', show: 'step.test' } } },
         { say: 'Now you try, with your grown-up right beside you. Put a strip of thin cardboard over two blocks on the floor, and test it with a toy truck. If it sags, what could you change?', show: null },
-        { say: 'Plan it, build it, test it! If the test does not work, change one thing, and test again.', show: { kind: 'fix', show: 'steps' } },
+        { say: 'Plan it, build it, test it! If the bridge does not hold, change one thing, and test again.', show: { kind: 'fix', show: 'steps' } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.E.2 (plans, constructs, and tests simple structures to solve a problem.), in part, since the lesson teaches the three steps, plan, build and test, and that we change one thing and test again when a test does not work, with one simple structure that solves a problem, a bridge of thin cardboard over two blocks for a toy truck, flat, folded, with its blocks too far apart and with a ball under one end, and asks the child which step a child is on, what comes first and next, which picture shows what happened in a test, what should be changed, and yes or no about a test and the order of the steps, with a turn of the child\'s own to put a strip over two blocks and test it with a grown-up, while the planning, constructing and testing of a structure of the child\'s own are the child\'s own, which the app cannot see (EARMARKS E13), and Head Start ELOF Goal P-SCI 5 (plans and conducts investigations and experiments), whose 48 to 60 month progression reads "With increasing independence, engages in some parts of conducting complex investigations or experiments. Increasingly able to articulate the steps that need to be taken to conduct an investigation. Uses more complex ways to gather and record data, such as with adult support, makes a graph that shows children\'s favorite snacks.", in part, since the lesson teaches the steps of a test in order and asks about their order and about what each test showed, while the conducting, the telling of the steps and the recording wait (EARMARKS E13).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.E.2 (plans, constructs, and tests simple structures to solve a problem.), in part, since the lesson teaches the three steps, plan, build and test, and that we change one thing and test again when the bridge does not hold, with one simple structure that solves a problem, a bridge of thin cardboard over two blocks for a toy truck, flat, folded, with its blocks too far apart and with a ball under one end, and asks the child which step a child is on, what comes first and next, which picture shows what happened in a test, which change will help, and yes or no about what a bridge did and the order of the steps, with a turn of the child\'s own to put a strip over two blocks and test it with a grown-up, while the planning, constructing and testing of a structure of the child\'s own are the child\'s own, which the app cannot see (EARMARKS E13), and Head Start ELOF Goal P-SCI 5 (plans and conducts investigations and experiments), whose 48 to 60 month progression reads "With increasing independence, engages in some parts of conducting complex investigations or experiments. Increasingly able to articulate the steps that need to be taken to conduct an investigation. Uses more complex ways to gather and record data, such as with adult support, makes a graph that shows children\'s favorite snacks.", in part, since the lesson teaches the steps of a test in order and asks about their order and about what each test showed, while the conducting, the telling of the steps and the recording wait (EARMARKS E13).'],
     generators: ['p4-bridge-step', 'p4-bridge-next', 'p4-bridge-test', 'p4-bridge-change', 'p4-bridge-yesno'],
   },
   // How families celebrate (pass OO, engineer EC1; TEA's 2027 recommendations, PK4 VII.A.2, "identifies similarities and differences in
@@ -47657,7 +47664,7 @@ export const OO9_PROBLEMS = {
     trouble: ['the blanket down on the floor', 'The blanket slid off the chairs.', 'the blanket is on the floor'], still: ['the blanket slides off', 'the blanket sliding off, with the sock on it'], again: 'Wanda tries one way, and the blanket slides off again.',
     fixed: ['the blanket up on the chairs', 'The blanket stays up on the chairs.', 'the blanket stays up'], failed: ['The sock', 'did not hold the blanket'], worked: ['The books', 'held the blanket'] },
   spill: { needs: 'soaks', first: 'hand', good: ['towel', 'sponge'], fits: 'soft, and it soaks up water',
-    wrong: { block: 'is not soft, and it does not soak up water.', books: 'do not soak up water.', broom: 'does not soak up water.' },
+    wrong: { block: 'is not soft, and it does not soak up water.', books: 'are for reading, and water hurts a book.', broom: 'does not soak up water.' },
     trouble: ['the water spilled on the table', 'The water spilled on the table.', 'the water is on the table'], still: ['the water is still on the table', 'her hand in the water on the table'], again: 'Wanda tries one way, and the water is still on the table.',
     fixed: ['the table with no water on it', 'The water is all gone.', 'the water is all gone'], failed: ['Her hand', 'did not soak up the water'], worked: ['The paper towel', 'soaked up the water'] },
 };
@@ -47781,12 +47788,13 @@ function oo9Worked(rng) { const t = pick(rng, OO9_PROBLEM); const P = OO9_PROBLE
 // What did she try first? What could she try next? One try is shown, and it did not work. First is the one the picture shows; next is
 // another way, never the same one again. The third thing is one that does not fit the problem or, where the first try is asked, another
 // problem's first try, so a hand, a little block or a sock is not always right there. The tower's first picture has the big
-// block in it, at the top, so the big block is never offered where the question is what the picture shows. Keyed by the problem.
+// block in it, at the top, so the big block is never offered where the question is what the picture shows; a wrong thing there is one the picture does not show, and its
+// reason says so. Keyed by the problem.
 function oo9Next(rng) { const t = pick(rng, OO9_PROBLEM); const P = OO9_PROBLEMS[t]; const next = rng() < 0.5; const g = pick(rng, next ? P.good : P.good.filter((x) => !(t === 'tower' && x === 'block'))); const w = pick(rng, next ? Object.keys(P.wrong) : P.first === 'hand' ? ['little', 'sock'] : ['hand']); const f = P.first; const ans = next ? g : f; const name = (x) => oo9Cap(oo9The(x));
   return oo9Ask(rng, { story: P.again, prompt: next ? 'What could she try next?' : 'What did she try first?', show: `${t}.first`, choices: [f, g, w].map(oo9T), answer: oo9T(ans), key: `oo9 next ${t}`, across: next ? acrossBanks('next', ['fixer'], [`${g} for ${t}`]) : {},
-    explain: next ? `${name(g)}. That is another way, and ${OO9_THINGS[g].many ? 'books are' : 'it is'} ${OO9_THINGS[g].many ? P.fits.replace('it can', 'they can') : P.fits}.` : `${name(f)}. It ${P.failed[1]}, so she can try another way.`,
+    explain: next ? `${name(g)}. That is another way. ${OO9_THINGS[g].many ? 'They are' : 'It is'} ${OO9_THINGS[g].many ? P.fits.replace('it can', 'they can') : P.fits}.` : `${name(f)}. It ${P.failed[1]}, so she can try another way.`,
     whyNot: next ? { [oo9T(f)]: { name: name(f), why: `${P.failed[1]}, so she can try another way.` }, [oo9T(w)]: { name: name(w), why: P.wrong[w] } }
-      : { [oo9T(g)]: { name: name(g), why: `${oo9Is(g)} not what she tried first.` }, [oo9T(w)]: { name: name(w), why: `${oo9Is(w)} not what she tried first.` } } }); }
+      : { [oo9T(g)]: { name: name(g), why: `${oo9Is(g)} not in this picture.` }, [oo9T(w)]: { name: name(w), why: `${oo9Is(w)} not in this picture.` } } }); }
 // Yes or no about one picture, four questions in two pairs: a problem or a fixed one (Is there a problem here? Is the problem fixed?), and
 // a try that did not work or one that did (Did this way work? Is there still a problem?). Each question is Yes over one picture and No over
 // the other, and each picture is Yes one way and No the other. Keyed by the problem and its pair, and a pair steps aside whole for a question
@@ -47805,7 +47813,7 @@ function oo9YesNo3(rng) { const t = pick(rng, OO9_PROBLEM); const P = OO9_PROBLE
 const OO9_WHO = ['Kenji', 'Zola', 'Kenji and Zola'];
 export const OO9_TESTS = {
   flat: { set: 'The strip is flat.', did: 'The flat strip sags under the truck.', but: 'a flat strip sags', no: { block: 'does not help, so the strip still sags.', paint: 'changes only the color, and the strip still sags.' } },
-  far: { set: 'The blocks are far apart.', did: 'The strip does not reach both blocks, so it falls down.', but: 'the strip does not reach', no: { fold: 'does not make the strip longer.', block: 'does not help, so the strip still does not reach.', paint: 'changes only the color, and the strip still does not reach.' } },
+  far: { set: 'The blocks are far apart.', tries: 'the strip across, to test the bridge.', did: 'The strip does not reach both blocks, so it falls down.', but: 'the strip does not reach', no: { fold: 'does not make the strip longer.', block: 'does not help, so the strip still does not reach.', paint: 'changes only the color, and the strip still does not reach.' } },
   round: { set: 'A ball is under one end of the strip.', did: 'The ball rolls away, so the strip falls down.', but: 'the ball rolls away', no: { fold: 'does not stop the ball.', close: 'do not stop the ball.', paint: 'changes only the color, and the ball still rolls away.' } },
   good: { set: 'The strip is folded, and the two blocks are close together.', did: 'The folded strip holds the truck.', but: 'the bridge holds the truck', no: {} },
 };
@@ -47822,10 +47830,10 @@ function oo9StepQ(rng) { const s = pick(rng, OO9_STEP); const who = pick(rng, OO
 // What comes first? What comes next? The order of the steps, with a test that did not work and the change after it. Two pictures of steps;
 // a step that could fairly come there too (planning again after a test) is never the wrong one. Keyed by the place in the order.
 export const OO9_ORDER = [
-  { at: 'start', story: 'want to make a bridge.', prompt: 'What comes first?', a: 'plan', no: { build: 'is after the plan.', test: 'is after we build.', change: 'is after a test that does not work.' }, tells: 'order plan' },
-  { at: 'planned', story: 'drew a plan.', prompt: 'What comes next?', a: 'build', no: { test: 'is after we build, so there is a bridge to test.', change: 'is after a test that does not work.' }, tells: 'order plan' },
-  { at: 'built', story: 'built the bridge.', prompt: 'What comes next?', a: 'test', no: { plan: 'comes first, before we build.', change: 'is after a test that does not work.' }, tells: 'order test' },
-  { at: 'failed', story: 'tested the bridge, and it did not hold.', prompt: 'What comes next?', a: 'change', no: { test: 'again is after we change one thing.' }, tells: 'order change' },
+  { at: 'start', story: 'want to make a bridge.', prompt: 'What comes first?', a: 'plan', no: { build: 'is after the plan.', test: 'is after we build.', change: 'is for when the bridge does not hold.' }, tells: 'order plan' },
+  { at: 'planned', story: 'drew a plan.', prompt: 'What comes next?', a: 'build', no: { test: 'is after we build, so there is a bridge to test.', change: 'is for when the bridge does not hold.' }, tells: 'order plan' },
+  { at: 'built', story: 'built the bridge.', prompt: 'What comes next?', a: 'test', no: { plan: 'comes first, before we build.', change: 'is for when the bridge does not hold.' }, tells: 'order test' },
+  { at: 'failed', story: 'tested the bridge, and the flat strip sagged.', prompt: 'What comes next?', a: 'change', no: { test: 'again is after we change one thing.' }, tells: 'order change' },
   { at: 'changed', story: 'changed one thing.', prompt: 'What comes next?', a: 'test', no: { plan: 'comes first, before we build.' }, tells: 'order again' },
 ];
 const OO9_ORDER_TOK = { plan: 'step.plan', build: 'step.build', test: 'step.test', change: 'to.fold' };
@@ -47834,15 +47842,16 @@ const OO9_ORDER_SAY = { start: 'The plan. We draw it first, before we build.', p
 function oo9NextQ(rng) { const r = pick(rng, OO9_ORDER); const who = pick(rng, OO9_WHO); const w = pick(rng, Object.keys(r.no)); const tok = (k) => oo9T(OO9_ORDER_TOK[k]);
   return oo9Ask(rng, { story: `${who} ${who.includes(' and ') ? r.story : r.story.replace('want to', 'wants to')}`, prompt: r.prompt, choices: [tok(r.a), tok(w)], answer: tok(r.a), key: `oo9 order ${r.at}`, across: acrossBanks('order', ['yesno'], [r.tells]), explain: OO9_ORDER_SAY[r.at], whyNot: { [tok(w)]: { name: OO9_ORDER_NAME[w], why: r.no[w] } } }); }
 // Which picture shows what happened? How the bridge is made is heard, then the test. The bridge that holds is asked half the time, so a
-// child who always taps the truck up high, or always the fallen one, is right half the time. Keyed by the design.
+// child who always taps the truck up high, or always the fallen one, is right half the time. Over blocks too far apart the strip is laid across
+// and no truck is named, since there is no bridge to put it on. Keyed by the design.
 function oo9Test(rng) { const d = rng() < 0.5 ? 'good' : pick(rng, OO9_BAD); const T = OO9_TESTS[d]; const who = pick(rng, OO9_WHO); const h = oo9Holds(d); const a = oo9T(`${d}.${h ? 'holds' : 'fails'}`); const b = oo9T(`${d}.${h ? 'fails' : 'holds'}`); const many = who.includes(' and ');
-  return oo9Ask(rng, { story: `${T.set} ${who} ${many ? 'test' : 'tests'} the bridge with the truck.`, prompt: 'Which picture shows what happened?', choices: [a, b], answer: a, key: `oo9 test ${d}`, across: acrossBanks('test', ['change', 'yesno'], [`design ${d}`]), explain: T.did,
+  return oo9Ask(rng, { story: T.tries ? `${T.set} ${who} ${many ? 'lay' : 'lays'} ${T.tries}` : `${T.set} ${who} ${many ? 'test' : 'tests'} the bridge with the truck.`, prompt: 'Which picture shows what happened?', choices: [a, b], answer: a, key: `oo9 test ${d}`, across: acrossBanks('test', ['change', 'yesno'], [`design ${d}`]), explain: T.did,
     whyNot: { [b]: { name: h ? 'A strip that sags' : 'The truck up on the strip', why: h ? 'would mean it bends, but a folded strip is hard to bend.' : `would mean the bridge holds, but ${T.but}.` } } }); }
-// What should they change? A test that did not work, heard and shown, and three changes, one that answers what went wrong. Keyed by the design.
+// Which change will help? A test where the bridge did not hold, heard and shown, and three changes, one that answers what went wrong. Keyed by the design.
 function oo9ChangeQ(rng) { const d = pick(rng, OO9_BAD); const T = OO9_TESTS[d]; const who = pick(rng, OO9_WHO); const c = OO9_BRIDGES[d].change; const wrong = shuffle(rng, Object.keys(T.no)).slice(0, 2); const tok = (x) => oo9T(`to.${x}`);
-  return oo9Ask(rng, { story: `${who} ${who.includes(' and ') ? 'test' : 'tests'} the bridge. ${T.did}`, prompt: 'What should they change?', show: `${d}.fails`, choices: [c, ...wrong].map(tok), answer: tok(c), key: `oo9 change ${d}`, across: acrossBanks('change', ['test'], [`design ${d}`]), explain: `${OO9_CHANGE_NAME[c]}. ${OO9_CHANGE_WHY[c]}`,
+  return oo9Ask(rng, { story: `${who} ${who.includes(' and ') ? 'test' : 'tests'} the bridge. ${T.did}`, prompt: 'Which change will help?', show: `${d}.fails`, choices: [c, ...wrong].map(tok), answer: tok(c), key: `oo9 change ${d}`, across: acrossBanks('change', ['test'], [`design ${d}`]), explain: `${OO9_CHANGE_NAME[c]}. ${OO9_CHANGE_WHY[c]}`,
     whyNot: Object.fromEntries(wrong.map((x) => [tok(x), { name: { fold: 'A fold', close: 'The blocks closer together', block: 'A block for the ball', paint: 'Paint' }[x], why: T.no[x] }])) }); }
-// Yes or no, two kinds. A test's picture (two thirds of the time): Did the test work? Does the bridge need a change? Each is Yes over one
+// Yes or no, two kinds. A test's picture (two thirds of the time): Did the bridge hold the truck? Does the bridge need a change? Each is Yes over one
 // kind of picture and No over the other. The bridge that holds is drawn a little more often than half, since it is one bridge and the ones
 // that do not work are three, so in a triple dose it is used up first; as dealt, each answer comes close to half the time. And the order of the steps, asked the right way round and turned round.
 const OO9_STEP_YN = [{ k: 'plan', q: 'Do we plan first, and then build?', yes: true }, { k: 'plan', q: 'Do we build first, and then plan?', yes: false }, { k: 'test', q: 'Do we build first, and then test?', yes: true }, { k: 'test', q: 'Do we test first, and then build?', yes: false }];
@@ -47852,8 +47861,8 @@ const OO9_STEP_YN_SAY = { plan: ['We plan first, before we build.', 'the plan co
 // left is as even as before.
 function oo9YesNo4(rng) { if (rng() < 1 / 3) { const r = pick(rng, OO9_STEP_YN); const [say, but] = OO9_STEP_YN_SAY[r.k]; const wrong = r.yes ? 'No' : 'Yes'; const [x, y] = r.k === 'plan' ? ['plan', 'build'] : ['build', 'test'];
     return oo9Ask(rng, { prompt: r.q, choices: ['Yes', 'No'], answer: r.yes ? 'Yes' : 'No', key: `oo9 yesno order ${r.k}`, across: acrossBanks('yesno', ['order'], [`order ${r.k}`]), explain: `${r.yes ? 'Yes' : 'No'}. ${say}`, whyNot: { [wrong]: { name: wrong, why: r.yes ? `would mean we do not ${x} first, but ${but}.` : `would mean we ${y} first, but ${but}.` } } }); }
-  const d = rng() < 0.61 ? 'good' : pick(rng, OO9_BAD); const h = oo9Holds(d); const twin = h ? pick(rng, OO9_BAD) : d; const work = rng() < 0.5; const yes = work === h; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes'; const T = OO9_TESTS[d]; const means = work ? ['the test did not work', 'the test did work'] : ['the bridge does not need a change', 'the bridge needs a change'];
-  return oo9Ask(rng, { prompt: work ? 'Did the test work?' : 'Does the bridge need a change?', show: `${d}.${h ? 'holds' : 'fails'}`, choices: ['Yes', 'No'], answer, key: `oo9 yesno ${d}`, across: { saysFirstOf: [`yesno: design ${d}`], asksFirstOf: [`test: design ${d}`, `change: design ${twin}`] }, explain: `${answer}. ${T.did}`,
+  const d = rng() < 0.61 ? 'good' : pick(rng, OO9_BAD); const h = oo9Holds(d); const twin = h ? pick(rng, OO9_BAD) : d; const held = rng() < 0.5; const yes = held === h; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes'; const T = OO9_TESTS[d]; const means = held ? ['the bridge did not hold the truck', 'the bridge did hold the truck'] : ['the bridge does not need a change', 'the bridge needs a change'];
+  return oo9Ask(rng, { prompt: held ? 'Did the bridge hold the truck?' : 'Does the bridge need a change?', show: `${d}.${h ? 'holds' : 'fails'}`, choices: ['Yes', 'No'], answer, key: `oo9 yesno ${d}`, across: { saysFirstOf: [`yesno: design ${d}`], asksFirstOf: [`test: design ${d}`, `change: design ${twin}`] }, explain: `${answer}. ${T.did}`,
     whyNot: { [wrong]: { name: wrong, why: `would mean ${means[yes ? 0 : 1]}, but ${T.but}.` } } }); }
 Object.assign(GENERATORS, {
   'p3-fixit-problem': (rng) => oo9Which(rng), 'p3-fixit-which': (rng) => oo9Fixer(rng), 'p3-fixit-worked': (rng) => oo9Worked(rng), 'p3-fixit-next': (rng) => oo9Next(rng), 'p3-fixit-yesno': (rng) => oo9YesNo3(rng),
@@ -49001,6 +49010,7 @@ Object.assign(GENERATORS, {
 //   cut joined stuck plan straight painted         what each tool does, in that order
 //   cloth tub                                      two more materials; flag curtain boat, with roofon, what the four are good for
 //   roofon roofoff, stands bent, straight wavy, boat soggy, dryteddy wetteddy     what went well beside what went wrong; drybox wetbox
+//   tallup tallbent tallsquish, tentup tentdown     a tall tower and a tent of one plain color each, standing or not (pre-K 3)
 //   row.paper.fan.crown                            two to four of them side by side
 // Safety, in the words and the drawings: child scissors have round tips and a grown-up beside; a grown-up cuts the cardboard; play dough is
 // for hands and never for mouths; a blanket goes over two chairs with a grown-up; no hammer, nail or hot glue, and no small piece.
@@ -49010,7 +49020,7 @@ export const OO8_GOOD = { box: 'roofon', paper: 'flag', cloth: 'curtain', tub: '
 // Each picture's name as a lesson says it, and, where a tile needs more, what a screen reader and More Info say for it.
 const OO8_NAME = { block: 'block', box: 'box', paper: 'paper', dough: 'play dough', blanket: 'blanket', tower: 'tower', wall: 'wall', house: 'house', train: 'train', fan: 'fan', crown: 'crown', snail: 'snail', bowl: 'bowl', tent: 'tent', bed: 'bed',
   scissors: 'scissors', tape: 'tape', glue: 'glue', crayon: 'crayon', ruler: 'ruler', brush: 'paintbrush', cut: 'flag cut out of paper', joined: 'two boxes held together', stuck: 'star stuck on a box', plan: 'plan of a house', straight: 'straight line', painted: 'red box',
-  cloth: 'cloth', tub: 'plastic tub', flag: 'flag', curtain: 'curtain', boat: 'boat floating', soggy: 'boat sinking', roofon: 'roof on the house', roofoff: 'roof on the ground', drybox: 'dry box', wetbox: 'wet box', stands: 'wall standing up', bent: 'wall bent over', wavy: 'wavy line', dryteddy: 'dry teddy bear', wetteddy: 'wet teddy bear' };
+  cloth: 'cloth', tub: 'plastic tub', flag: 'flag', curtain: 'curtain', boat: 'boat floating', soggy: 'boat sinking', roofon: 'roof on the house', roofoff: 'roof on the ground', drybox: 'dry box', wetbox: 'wet box', tallup: 'tower standing up', tallbent: 'tower bent over', tallsquish: 'tower squished down', tentup: 'tent over two chairs', tentdown: 'tent down on the floor', stands: 'wall standing up', bent: 'wall bent over', wavy: 'wavy line', dryteddy: 'dry teddy bear', wetteddy: 'wet teddy bear' };
 // A block, a box, paper, play dough and a blanket come in three looks each (block, blockb, blockc): another color, or a box shut or tall. The
 // can bank deals one look to a pair and the need bank the third, so no color tells what a thing is made of, and a round, which never has one answer
 // twice, does not steer one bank's answer by another's.
@@ -49024,7 +49034,7 @@ export const oo8Of = (c) => { const m = /^craft:([a-z.]+)$/.exec(String(c)); ret
 export const oo8Scene = (token) => { const ts = oo8Read(token); return ts ? { w: ts.length * 100 + (ts.length - 1) * 10, h: 100, pieces: ts.map((what, i) => ({ what, x: i * 110 })) } : null; };
 export const oo8Said = (c) => { const tok = oo8Of(c); if (!tok) return null; const all = oo8Read(tok).map((t) => `the ${OO8_NAME[oo8Base(t)]}`); return all.length === 1 ? all[0] : `${all.slice(0, -1).join(', ')} and ${all[all.length - 1]}`; };
 // The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows).
-const OO8_HEARD = { block: 'blocks?', box: 'box|boxes', cut: 'flag', joined: 'boxes', stuck: 'star', plan: 'plan', straight: 'line', wavy: 'line', painted: 'box', tub: 'tub', boat: 'boat', soggy: 'boat', roofon: 'roof|house', roofoff: 'roof', drybox: 'box', wetbox: 'box', stands: 'wall', bent: 'wall', dryteddy: 'bear', wetteddy: 'bear' };
+const OO8_HEARD = { block: 'blocks?', box: 'box|boxes', cut: 'flag', joined: 'boxes', stuck: 'star', plan: 'plan', straight: 'line', wavy: 'line', painted: 'box', tub: 'tub', boat: 'boat', soggy: 'boat', roofon: 'roof|house', roofoff: 'roof', drybox: 'box', wetbox: 'box', tallup: 'tower', tallbent: 'tower', tallsquish: 'tower', tentup: 'tent', tentdown: 'tent', stands: 'wall', bent: 'wall', dryteddy: 'bear', wetteddy: 'bear' };
 export const oo8Heard = (t) => oo8Own(OO8_HEARD, oo8Base(t)) || oo8Own(OO8_NAME, oo8Base(t));
 export const oo8Nouns = (v) => (v && typeof v.show === 'string' ? oo8Read(v.show) : null) || [];
 
@@ -49046,8 +49056,8 @@ export const OO8_SETS3 = [
   { box: ['train'], blanket: ['tent'], dough: ['snail', 'bowl'] },
   { box: ['train', 'house'], paper: ['fan', 'crown'], dough: ['snail'] },
 ];
-// What is the tower made of? (pre-K 3) A thing somebody built, and three things to build with. Keyed by the thing, a key the next two banks
-// share, so a round asks about each thing once.
+// What is the tower made of? (pre-K 3) A thing somebody built, and three things to build with. Keyed by the thing, a key the need bank
+// shares, so a round asks about each thing once.
 const OO8_MADE_SAY = { tower: 'The tower is made of blocks, stacked up tall.', wall: 'The wall is made of blocks, side by side.', house: 'The house is made of a big box.', train: 'The train is made of boxes in a row.', fan: 'The fan is made of paper, and it folds.', crown: 'The crown is made of paper, and it bends around a head.',
   snail: 'The snail is made of play dough.', bowl: 'The bowl is made of play dough.', tent: 'The tent is made of a blanket over two chairs.', bed: 'The bed is made of a soft blanket.' };
 const OO8_UNSEEN = { block: 'is hard, and we see no blocks in it.', box: 'is stiff, and we see no box in it.', paper: 'is thin, and we see no paper in it.', dough: 'is soft, and we see no play dough in it.', blanket: 'is big and soft, and we see no blanket in it.' };
@@ -49063,25 +49073,39 @@ const OO8_CAN_SAY = { 'paper bend': 'Paper is thin, and it bends.', 'blanket ben
 const OO8_CANNOT = { 'block bend': 'is hard, and it does not bend', 'block press': 'is hard, and it keeps its shape', 'box press': 'is stiff, and it keeps its shape', 'paper tall': 'is thin, and it bends over', 'blanket tall': 'is soft, and it flops over', 'dough tall': 'is soft, and it squishes down' };
 function oo8Can(rng) { const [stiff, soft, how, look] = pick(rng, OO8_PAIRS3); const tall = rng() < 0.5; const ask = tall ? 'tall' : how; const a = tall ? stiff : soft; const b = tall ? soft : stiff;
   return oo8Ask(rng, { prompt: OO8_CAN[tall && how === 'press' ? 'stack' : ask], answer: `${a}${look}`, key: `oo8 can ${stiff} ${soft}`, across: acrossBanks('can', ['yesno'], [`${a} ${ask}`, `${b} ${ask}`]), explain: `${oo8The(a)}. ${OO8_CAN_SAY[`${a} ${ask}`]}`, wrong: [[`${b}${look}`, `${OO8_CANNOT[`${b} ${ask}`]}.`]] }); }
-// Zadie wants to make a tent over two chairs. Which one does she need? (pre-K 3) What she wants names what the material must do, never the
-// material. Keyed by the thing.
-export const OO8_WANTS = { tower: 'a tall tower', wall: 'a long, hard wall', house: 'a stiff little house to sit in', train: 'a long train for her teddy bear', fan: 'a fan that folds', crown: 'a crown that bends around her head', snail: 'a snail she can press and roll', bowl: 'a bowl she can press into shape', tent: 'a tent over two chairs', bed: 'a soft bed for her teddy bear' };
-const OO8_NEED_SAY = { tower: 'Blocks are hard, and they stack up tall.', wall: 'Blocks are hard, and they stack up in a wall.', house: 'A box is stiff and big, so it makes a house to sit in.', train: 'Boxes in a row make a long train.', fan: 'Paper is thin, so it folds into a fan.', crown: 'Paper bends, so it makes a crown.', snail: 'Play dough changes shape, so it makes a snail.', bowl: 'Play dough changes shape, so it makes a bowl.',
-  tent: 'A blanket bends, so it goes over two chairs.', bed: 'A blanket is soft, so it makes a good bed.' };
+// Bronwyn wants to make a tent over two chairs. Which one does she need? (pre-K 3) What she wants names what the material must be like or do,
+// never the material, and enough of it that no tile beside the right one is like that too (a blanket folds and bends as paper does, so the fan
+// and the crown are thin; play dough is soft, so the bed is big and soft). Keyed by the thing.
+export const OO8_WANTS = { tower: 'a tall tower', wall: 'a long, hard wall', house: 'a stiff little house to sit in', train: 'a long train that keeps its shape', fan: 'a thin fan that folds', crown: 'a thin crown that bends around her head', snail: 'a snail she can press and roll', bowl: 'a bowl she can press into shape', tent: 'a tent over two chairs', bed: 'a big, soft bed for her teddy bear' };
+const OO8_NEED_SAY = { tower: 'Blocks are hard, and they stack up tall.', wall: 'Blocks are hard, and they stack up in a wall.', house: 'A box is stiff and big, so it makes a house to sit in.', train: 'A box keeps its shape, and boxes in a row make a long train.', fan: 'Paper is thin, so it folds into a fan.', crown: 'Paper is thin, and it bends, so it makes a crown.', snail: 'Play dough changes shape, so it makes a snail.', bowl: 'Play dough changes shape, so it makes a bowl.',
+  tent: 'A blanket bends, so it goes over two chairs.', bed: 'A blanket is big and soft, so it makes a good bed.' };
 // What is wrong with the other two for what she wants: said of the thing tapped, by what the wanted one has to do.
 const OO8_NOT_FOR = { box: { blanket: 'is soft, and it flops over', dough: 'is soft, and it squishes down', paper: 'is thin, and it bends over' }, paper: { block: 'is hard, and it does not bend', box: 'is stiff, and it keeps its shape', blanket: 'is big, and it flops over', dough: 'is soft, and it squishes down' },
   dough: { block: 'is hard, and it keeps its shape', box: 'is stiff, and it keeps its shape', paper: 'is thin, and we fold it', blanket: 'is big, and it flops over' }, tent: { block: 'is hard, and it does not bend', box: 'is stiff, and it keeps its shape', paper: 'is too small to go over two chairs', dough: 'is too small to go over two chairs' },
   bed: { block: 'is hard, not soft', paper: 'is thin, and it is not cozy', dough: 'is sticky, and it squishes down' } };
 const oo8NotFor = (x, m, t) => `${(m === 'blanket' ? OO8_NOT_FOR[t] : OO8_NOT_FOR[m === 'block' ? 'box' : m])[x]}.`;
 function oo8Need(rng) { const S = pick(rng, OO8_SETS3); const m = pick(rng, Object.keys(S)); const t = pick(rng, S[m]);
-  return oo8Ask(rng, { story: `Zadie wants to make ${OO8_WANTS[t]}.`, prompt: 'Which one does she need?', answer: `${m}c`, key: `oo8 thing ${t}`, across: acrossBanks('need', ['yesno'], [`thing ${t}`]), explain: `${oo8The(m)}. ${OO8_NEED_SAY[t]}`, wrong: Object.keys(S).filter((x) => x !== m).map((x) => [`${x}c`, oo8NotFor(x, m, t)]) }); }
-// What could we make with this? (pre-K 3) One thing to build with above, and three things built. Keyed by the thing.
+  return oo8Ask(rng, { story: `Bronwyn wants to make ${OO8_WANTS[t]}.`, prompt: 'Which one does she need?', answer: `${m}c`, key: `oo8 thing ${t}`, across: acrossBanks('need', ['yesno'], [`thing ${t}`]), explain: `${oo8The(m)}. ${OO8_NEED_SAY[t]}`, wrong: Object.keys(S).filter((x) => x !== m).map((x) => [`${x}c`, oo8NotFor(x, m, t)]) }); }
+// Listen. Bronwyn makes a tall tower out of paper. Which picture shows the tower now? (pre-K 3, round one's fixes, fixer FB2) What happens to
+// a tower, a wall or a tent made of a thing, told by what the thing is like. The two pictures wear one plain color, so neither shows what it is
+// made of and a child has to know it. Each row holds the two pictures and what each is the end of, and either one is right as often as the
+// other. Keyed by what it is made of; a yes or no steps aside for what its card tells.
 const OO8_OF = { block: 'blocks', box: 'boxes', paper: 'paper', dough: 'play dough', blanket: 'a blanket' };
-const OO8_THIS = { block: 'a block', box: 'a box', paper: 'paper', dough: 'play dough', blanket: 'a blanket' };
 const oo8Of1 = (m, t) => (t === 'house' && m === 'box' ? 'a box' : OO8_OF[m]);
-function oo8Make(rng) { const S = pick(rng, OO8_SETS3); const m = pick(rng, Object.keys(S)); const t = pick(rng, S[m]);
-  return oo8Ask(rng, { prompt: 'What could we make with this?', show: m, answer: t, key: `oo8 thing ${t}`, across: acrossBanks('make', ['yesno'], [`thing ${t}`]), explain: `${oo8The(t)}. ${OO8_NEED_SAY[t]}`,
-    wrong: Object.keys(S).filter((x) => x !== m).map((x) => { const y = pick(rng, S[x]); return [y, `is made of ${oo8Of1(x, y)}, and this is ${OO8_THIS[m]}.`]; }) }); }
+export const OO8_NOW = [
+  { t: 'tower', what: 'a tall tower', ends: { tallup: ['block', 'box'], tallbent: ['paper'] } },
+  { t: 'tower', what: 'a tall tower', ends: { tallup: ['block', 'box'], tallsquish: ['dough'] } },
+  { t: 'tower', what: 'a tall tower', ends: { tallbent: ['paper'], tallsquish: ['dough'] } },
+  { t: 'wall', what: 'a wall', ends: { stands: ['block', 'box'], bent: ['paper', 'blanket'] } },
+  { t: 'tent', what: 'a tent', ends: { tentup: ['blanket'], tentdown: ['paper'] } },
+];
+const OO8_LIKE = { block: 'blocks are hard', box: 'boxes are stiff', paper: 'paper is thin', dough: 'play dough is soft', blanket: 'a blanket is soft', 'paper tent': 'paper is too small to go over two chairs', 'blanket tent': 'a blanket is big' };
+const OO8_ENDED = { tallup: 'is standing up', tallbent: 'bent over', tallsquish: 'squished down', stands: 'is standing up', bent: 'bent over', tentup: 'is over two chairs', tentdown: 'fell down' };
+const OO8_NOW_END = { tallup: 'the tower stands up tall', tallbent: 'the tower bent over', tallsquish: 'the tower squished down', stands: 'the wall stands up', bent: 'the wall bent over', tentup: 'the tent stays up', tentdown: 'the tent fell down' };
+const OO8_NOW_TELLS = { block: ['block tall'], box: ['box tall'], paper: ['paper tall', 'paper bend'], dough: ['dough tall'], blanket: ['blanket tall', 'blanket bend'] };
+function oo8Now(rng) { const r = pick(rng, OO8_NOW); const [end, other] = shuffle(rng, Object.keys(r.ends)); const m = pick(rng, r.ends[end]); const like = OO8_LIKE[`${m} ${r.t}`] || OO8_LIKE[m];
+  return oo8Ask(rng, { story: `Listen. Bronwyn makes ${r.what} out of ${OO8_OF[m]}.`, prompt: `Which picture shows the ${r.t} now?`, answer: end, key: `oo8 now ${m}`, across: acrossBanks('now', ['yesno'], r.t === 'tent' ? ['thing tent'] : OO8_NOW_TELLS[m]), explain: `${oo8Cap(like)}, so ${OO8_NOW_END[end]}.`,
+    wrong: [[other, `${OO8_ENDED[other]}, but it is made of ${OO8_OF[m]}, and ${like.replace(/ to go over two chairs$/, '')}.`, `This ${r.t}`]] }); }
 // Yes or no (pre-K 3), two kinds. What one can do, three times in four, since a child who only sees what a tower is made of knows the other: two things to build with, either one drawn, asked about a tall tower or
 // about bending or pressing. What a thing is made of: two things built of two materials, either one drawn, either material asked. So every
 // picture and every question is Yes half the time, and a set steps aside whole when another bank has told of either (acrossBanks, above).
@@ -49091,7 +49115,7 @@ const OO8_THIS_ONE = { block: 'a block', box: 'a box', paper: 'paper', dough: 'p
 const OO8_YN_BUT = { 'paper bend': 'paper is thin, and it bends', 'blanket bend': 'a blanket is soft, and it bends', 'dough press': 'play dough is soft, and fingers press into it', 'block tall': 'blocks stack up tall', 'box tall': 'boxes stack up tall', 'blanket tall': 'a blanket flops over' };   // the last is a No's, said short
 const OO8_SEEN = { block: 'its blocks', box: 'its stiff cardboard', paper: 'its thin paper', dough: 'its soft play dough', blanket: 'its soft blanket' };
 export const OO8_MADE_PAIRS = [['tower', 'fan'], ['tower', 'tent'], ['tower', 'snail'], ['wall', 'crown'], ['wall', 'bed'], ['house', 'bowl'], ['house', 'crown'], ['train', 'tent'], ['train', 'snail'], ['fan', 'bed'], ['bowl', 'tent'], ['fan', 'snail'], ['crown', 'bowl'], ['bed', 'train']];
-function oo8YesNo3(rng) { const OTHERS = ['made', 'can', 'need', 'make'];
+function oo8YesNo3(rng) { const OTHERS = ['made', 'can', 'need', 'now'];
   if (rng() < 0.75) { const [stiff, soft, how] = pick(rng, OO8_PAIRS3); const t = rng() < 0.5 ? stiff : soft; const ask = rng() < 0.5 ? 'tall' : how; const yes = (t === stiff) === (ask === 'tall'); const k = `${t} ${ask}`; const as = ask === 'tall' && how === 'press' ? 'stack' : ask;
     return oo8Ask(rng, { prompt: OO8_YN_CAN[as], show: t, yes, key: `oo8 yesno ${k}`, across: acrossBanks('yesno', OTHERS, [k], [stiff, soft].flatMap((x) => [`${x} tall`, `${x} ${how}`])), explain: yes ? `Yes. ${OO8_CAN_SAY[k]}` : `No. ${oo8The(t)} ${OO8_CANNOT[k]}.`,
       why: `would mean this ${OO8_WOULD[`${as} ${yes ? 'n' : 'y'}`]}, but ${OO8_YN_BUT[k] || `${OO8_THIS_ONE[t]} ${OO8_CANNOT[k]}`}.` }); }
@@ -49109,28 +49133,30 @@ const oo8Is = (t) => (t === 'scissors' ? 'are' : 'is'); const oo8Aux = (who) => 
 // Tala wants to cut out a paper flag. Which tool should she use? Keyed by the tool, a key the next bank shares.
 function oo8Tool(rng) { const S = pick(rng, OO8_SETS4); const t = pick(rng, S); const [who, job] = pick(rng, OO8_JOBS[t]);
   return oo8Ask(rng, { story: `${who} wants to ${job}.`, prompt: `Which tool should ${oo8Aux(who)} use?`, answer: t, key: `oo8 tool ${t}`, across: acrossBanks('tool', ['yesno'], [`tool ${t}`]), explain: `${oo8The(t)}. ${OO8_TOOL_SAY[t]}`, wrong: S.filter((x) => x !== t).map((x) => [x, `${oo8Is(x)} for ${OO8_FOR[x]}, not for this job.`]) }); }
-// Which picture shows what this tool does? The tool above, and three jobs done.
+// Which picture shows what this tool does? The tool above, and three jobs done. The star the glue holds was cut out of paper first, so
+// it never stands beside the scissors' flag: a set with the scissors asks of tape, and one without them of glue (round one's fixes, fixer FB2).
 const OO8_DOES_SAY = { scissors: 'The scissors cut a flag out of paper.', tape: 'The tape holds two boxes together.', glue: 'The glue holds the star on the box.', crayon: 'The crayon draws a plan of the house.', ruler: 'The ruler helps us make a straight line.', brush: 'The paintbrush paints the box red.' };
-function oo8Does(rng) { const S = pick(rng, OO8_SETS4); const t = pick(rng, S);
+function oo8Does(rng) { const set = pick(rng, OO8_SETS4); const S = set.map((x) => (x === 'tape' || x === 'glue' ? (set.includes('scissors') ? 'tape' : 'glue') : x)); const t = pick(rng, S);
   return oo8Ask(rng, { prompt: 'Which picture shows what this tool does?', show: t, answer: OO8_TOOLS[t], key: `oo8 tool ${t}`, across: acrossBanks('does', ['yesno'], [`tool ${t}`]), explain: OO8_DOES_SAY[t], wrong: S.filter((x) => x !== t).map((x) => [OO8_TOOLS[x], `shows a job for ${x === 'tape' || x === 'glue' || x === 'scissors' ? '' : 'a '}${OO8_NAME[x]}, not for this tool.`, 'This picture']) }); }
 // Ruben wants a boat that keeps water out. Which material should he use? Four materials, each with two jobs only it is good for; three
 // stand side by side. Keyed by the material and the job.
-export const OO8_NEEDS4 = { box: [['Ruben', 'a strong house with flat walls'], ['Tala', 'a strong wall that stands up']], paper: [['Tala', 'a flag to cut out with child scissors'], ['Ruben', 'a star to cut out with child scissors']], cloth: [['Tala', 'a soft curtain for the window'], ['Ruben', 'a soft blanket for the teddy bear']], tub: [['Ruben', 'a boat that keeps water out'], ['Tala', 'a boat that floats in the water']] };
+export const OO8_NEEDS4 = { box: [['Ruben', 'a strong house with flat walls'], ['Tala', 'a strong, flat wall that stands up']], paper: [['Tala', 'a flag to cut out with child scissors'], ['Ruben', 'a star to cut out with child scissors']], cloth: [['Tala', 'a soft curtain for the window'], ['Ruben', 'a soft blanket for the teddy bear']], tub: [['Ruben', 'a boat that keeps water out'], ['Tala', 'a boat that floats all day']] };
 const OO8_MAT_SAY = { box: 'A box is strong, with flat walls.', paper: 'Paper is thin, so child scissors can cut it.', cloth: 'Cloth is soft.', tub: 'A plastic tub keeps water out, so it floats.' };
 const OO8_MAT_NOT = { 'box paper': 'is too thick for child scissors', 'box cloth': 'is stiff, not soft', 'box tub': 'soaks up water', 'paper box': 'is thin, and it bends over', 'paper cloth': 'is thin, not soft', 'paper tub': 'soaks up water', 'cloth box': 'is soft, and it flops over', 'cloth paper': 'is too floppy for child scissors', 'cloth tub': 'soaks up water', 'tub box': 'is round, with no flat walls', 'tub paper': 'is too hard for child scissors', 'tub cloth': 'is hard, not soft' };
 function oo8Material(rng) { const S = shuffle(rng, Object.keys(OO8_GOOD)).slice(0, 3); const m = S[0]; const i = rng() < 0.5 ? 0 : 1; const [who, want] = OO8_NEEDS4[m][i];
   return oo8Ask(rng, { story: `${who} wants to make ${want}.`, prompt: `Which material should ${oo8Aux(who)} use?`, answer: m, key: `oo8 material ${m} ${i}`, across: acrossBanks('material', ['yesno'], [`mat ${m}`]), explain: `${oo8The(m)}. ${OO8_MAT_SAY[m]}`, wrong: S.slice(1).map((x) => [x, `${OO8_MAT_NOT[`${x} ${m}`]}.`]) }); }
 // Listen. Ruben glues a roof on a wet box. Which picture shows the roof now? And what went wrong: Ruben glued a roof on a box, and it slid
-// off. What did he use? Every story has its other side, told and asked both ways, so a picture is right as often as it is shown and
+// off. Which box did he use? A paper boat floats at first and sinks once it is soggy, so the boat's story tells the whole day (round one's
+// fixes). Every story has its other side, told and asked both ways, so a picture is right as often as it is shown and
 // what went wrong is never always the answer. A line made with no ruler is told only forward, since no picture shows a ruler left out.
 // Keyed by the job.
 const OO8_HELD = [
-  { job: 'glue', who: 'Ruben', good: 'drybox', bad: 'wetbox', now: 'roofon', off: 'roofoff', tellGood: 'Ruben glues a roof on a dry box.', tellBad: 'Ruben glues a roof on a wet box.', ask: 'Which picture shows the roof now?', cameGood: 'Ruben glued a roof on a box, and it stayed on.', cameBad: 'Ruben glued a roof on a box. Something went wrong, and it slid off.', back: 'What did he use?', says: [],
+  { job: 'glue', who: 'Ruben', good: 'drybox', bad: 'wetbox', now: 'roofon', off: 'roofoff', tellGood: 'Ruben glues a roof on a dry box.', tellBad: 'Ruben glues a roof on a wet box.', ask: 'Which picture shows the roof now?', cameGood: 'Ruben glued a roof on a box, and it stayed on.', cameBad: 'Ruben glued a roof on a box. Something went wrong, and it slid off.', back: 'Which box did he use?', says: [],
     sayGood: 'Glue holds on a dry box, so the roof stayed on.', sayBad: 'Glue does not hold on a wet box, so the roof slid off.', notNow: ['stayed on, but glue does not hold on a wet box.', 'slid off, but glue holds on a dry box.'], notBack: ['is dry, and glue holds on a dry box.', 'is wet, and glue does not hold on a wet box.'] },
   { job: 'wall', who: 'Tala', good: 'box', bad: 'paper', now: 'stands', off: 'bent', tellGood: 'Tala makes a wall out of a box.', tellBad: 'Tala makes a wall out of paper.', ask: 'Which picture shows the wall now?', cameGood: 'Tala made a wall, and it stood up strong.', cameBad: 'Tala made a wall. Something went wrong, and it bent over.', back: 'What did she use?', says: ['mat box', 'mat paper'],
     sayGood: 'A box is strong, so the wall stood up.', sayBad: 'Paper is thin, so the wall bent over.', notNow: ['is standing up, but this wall is made of paper, and paper is thin.', 'bent over, but this wall is made of a box, and a box is strong.'], notBack: ['is strong, and a wall made of it stands up.', 'is thin, and a wall made of it bends over.'] },
-  { job: 'boat', who: 'Ruben', good: 'tub', bad: 'paper', now: 'boat', off: 'soggy', tellGood: 'Ruben makes a boat out of a plastic tub.', tellBad: 'Ruben makes a boat out of paper.', ask: 'Which picture shows the boat in the water?', cameGood: 'Ruben made a boat, and it floated.', cameBad: 'Ruben made a boat. Something went wrong, and it sank.', back: 'What did he use?', says: ['mat tub', 'mat paper'],
-    sayGood: 'A plastic tub keeps water out, so the boat floats.', sayBad: 'Paper soaks up water, so the boat sinks.', notNow: ['is floating, but paper soaks up water.', 'is sinking, but a plastic tub keeps water out.'], notBack: ['keeps water out, and a boat made of it floats.', 'soaks up water, and a boat made of it sinks.'] },
+  { job: 'boat', who: 'Ruben', good: 'tub', bad: 'paper', now: 'boat', off: 'soggy', tellGood: 'Ruben makes a boat out of a plastic tub, and it is in the water all day.', tellBad: 'Ruben makes a boat out of paper, and it is in the water all day.', ask: 'Which picture shows the boat now?', cameGood: 'Ruben made a boat, and it floated all day.', cameBad: 'Ruben made a boat. It floated at first. Then something went wrong, and it sank.', back: 'What did he use?', says: ['mat tub', 'mat paper'],
+    sayGood: 'A plastic tub keeps water out, so the boat still floats.', sayBad: 'Paper soaks up water, so the boat gets soggy and sinks.', notNow: ['is still floating, but paper soaks up water all day.', 'is sinking, but a plastic tub keeps water out.'], notBack: ['keeps water out, and a boat made of it floats all day.', 'soaks up water, and a boat made of it gets soggy and sinks.'] },
   { job: 'rain', who: 'Tala', good: 'tub', bad: 'cloth', now: 'dryteddy', off: 'wetteddy', tellGood: 'In the rain, Tala puts a plastic tub over the teddy bear.', tellBad: 'In the rain, Tala puts a cloth over the teddy bear.', ask: 'Which picture shows the teddy bear now?', cameGood: 'Tala put something over the teddy bear in the rain, and the bear stayed dry.', cameBad: 'Tala put something over the teddy bear in the rain. Something went wrong, and the bear got wet.', back: 'What did she use?', says: ['mat tub', 'mat cloth'],
     sayGood: 'A plastic tub keeps water out, so the bear stayed dry.', sayBad: 'Cloth soaks up water, so the bear got wet.', notNow: ['is dry, but cloth soaks up water.', 'is wet, but a plastic tub keeps water out.'], notBack: ['keeps water out, and the bear under it stays dry.', 'soaks up water, and the bear under it gets wet.'] },
   { job: 'line', who: 'Tala', good: null, bad: null, now: 'straight', off: 'wavy', tellGood: 'Tala makes a line with a ruler.', tellBad: 'Tala makes a line fast, with no ruler.', ask: 'Which picture shows the line now?', says: ['tool ruler'],
@@ -49143,17 +49169,19 @@ function oo8Held(rng) { const back = rng() < 0.4; const r = pick(rng, back ? OO8
 // Yes or no (pre-K 4), tools a third of the time and materials the rest, since two other banks ask of tools: two that can fairly stand together, either one drawn and either one's
 // job asked, so every picture and every question is Yes half the time.
 export const OO8_YN_PAIRS = [['scissors', 'tape'], ['scissors', 'glue'], ['scissors', 'crayon'], ['scissors', 'ruler'], ['scissors', 'brush'], ['tape', 'crayon'], ['glue', 'crayon'], ['tape', 'ruler'], ['glue', 'brush'], ['ruler', 'brush']];
-const OO8_YN_GOOD = { box: 'for a strong wall', paper: 'to cut with child scissors', cloth: 'for a soft curtain', tub: 'for a boat' };
+const OO8_YN_GOOD = { box: 'for a strong wall', paper: 'to cut with child scissors', cloth: 'for a soft curtain', tub: 'for a boat that keeps water out' };
 const OO8_YN_HAS = { box: 'a box is strong', paper: 'paper is thin and easy to cut', cloth: 'cloth is soft', tub: 'a tub keeps water out' };
+// What it is good for, said short in a reason, whose question has just said it whole.
+const oo8Short = (m) => (m === 'tub' ? 'for that boat' : OO8_YN_GOOD[m].replace(' with child scissors', ''));
 function oo8YesNo4(rng) { const OTHERS = ['tool', 'does', 'material', 'held'];
   if (rng() < 0.35) { const pr = pick(rng, OO8_YN_PAIRS); const t = pick(rng, pr); const ask = pick(rng, pr); const yes = t === ask; const it = `${t === 'scissors' ? 'child ' : t === 'tape' || t === 'glue' ? '' : 'a '}${OO8_NAME[t]}`;
     return oo8Ask(rng, { prompt: `Is this tool for ${OO8_FOR[ask]}?`, show: t, yes, key: `oo8 yesno ${t}`, across: acrossBanks('yesno', OTHERS, [`tool ${t}`], pr.map((x) => `tool ${x}`)), explain: `${yes ? 'Yes' : 'No'}. ${OO8_TOOL_SAY[t]}`,
       why: yes ? `would mean it is not for ${OO8_FOR[ask]}, but ${t === 'ruler' ? 'a ruler helps us make one.' : oo8Low(OO8_TOOL_SAY[t])}` : `would mean it is for ${OO8_FOR[ask]}, but ${it} ${oo8Is(t)} for ${OO8_FOR[t]}.` }); }
   const pr = shuffle(rng, Object.keys(OO8_GOOD)).slice(0, 2); const m = pick(rng, pr); const ask = pick(rng, pr); const yes = m === ask; const not = OO8_MAT_NOT[`${m} ${ask}`];
   return oo8Ask(rng, { prompt: `Is this good ${OO8_YN_GOOD[ask]}?`, show: m, yes, key: `oo8 yesno ${m}`, across: acrossBanks('yesno', OTHERS, [`mat ${m}`], pr.map((x) => `mat ${x}`)), explain: yes ? `Yes. ${OO8_MAT_SAY[m]}` : `No. ${oo8The(m)} ${not}.`,
-    why: yes ? `would mean it is not good ${OO8_YN_GOOD[ask].replace(' with child scissors', '')}, but ${OO8_YN_HAS[m]}.` : `would mean it is good ${OO8_YN_GOOD[ask].replace(' with child scissors', '')}, but it ${not}.` }); }
+    why: yes ? `would mean it is not good ${oo8Short(ask)}, but ${OO8_YN_HAS[m]}.` : `would mean it is good ${oo8Short(ask)}, but it ${not}.` }); }
 Object.assign(GENERATORS, {
-  'p3-craft-made': (rng) => oo8Made(rng), 'p3-craft-can': (rng) => oo8Can(rng), 'p3-craft-need': (rng) => oo8Need(rng), 'p3-craft-make': (rng) => oo8Make(rng), 'p3-craft-yesno': (rng) => oo8YesNo3(rng),
+  'p3-craft-made': (rng) => oo8Made(rng), 'p3-craft-can': (rng) => oo8Can(rng), 'p3-craft-need': (rng) => oo8Need(rng), 'p3-craft-now': (rng) => oo8Now(rng), 'p3-craft-yesno': (rng) => oo8YesNo3(rng),
   'p4-craft-tool': (rng) => oo8Tool(rng), 'p4-craft-does': (rng) => oo8Does(rng), 'p4-craft-material': (rng) => oo8Material(rng), 'p4-craft-held': (rng) => oo8Held(rng), 'p4-craft-yesno': (rng) => oo8YesNo4(rng),
 });
 // ---- People I know, Things my family does and How families celebrate (pass OO, engineer EC1; TEA's 2027 recommendations, VII.A.1 at pre-K 3

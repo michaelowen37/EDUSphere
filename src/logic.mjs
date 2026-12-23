@@ -7311,7 +7311,7 @@ function PREK3_MODULES() { return [
   // own words with the answer next. VI.A.3's participating is the child's own, which the app cannot see, so the turn asks for it, with a
   // grown-up right beside. Safety: the ice is one big piece, and it is kept out of mouths, since a small piece can choke a young child;
   // spilled water is wiped up. Eitan, a new name read against every early-years name by its letters and its sound, tries the ramp with his
-  // mom in its painting, P270, on its first line. Line 17, the turn, shows no picture; every other line shows what it names, drawn by
+  // mom in its painting, P270, on its first line. Line 19, the turn, shows no picture; every other line shows what it names, drawn by
   // OO3Try in src/ui.jsx.
   {
     id: 'try-it-and-see',
@@ -7330,17 +7330,22 @@ function PREK3_MODULES() { return [
       example: { kind: 'tryit', show: 'ball.new', caption: 'Eitan tries the ball on the ramp, and it rolls down to the bottom.' },
       // P270 paints Eitan about to let a big ball go at the top of a little ramp, his mom right beside him, on the first line, which names
       // them, the ball and the ramp (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the ball on the ramp shows.
-      pictures: [{ serial: 'P270', alt: 'A small boy with sandy-blond hair to his chin, tucked behind his ears, and fair skin in a sky-blue t-shirt, kneeling on a rug and holding a big red ball at the top of a little wooden ramp, his mom kneeling right beside him, a woman with dark brown hair in a low braid over one shoulder and fair skin in a mustard-yellow cardigan, both watching the ball and smiling', step: 0 }],
+      pictures: [{ serial: 'P270', alt: 'A small boy with sandy-blond hair to his chin, tucked behind his ears, and fair skin in a sky-blue t-shirt, kneeling on a rug and holding a big red ball at the top of a little wooden ramp, his mom kneeling right beside him, a woman with dark brown hair in a sleek bob to her jaw and fair skin in a mustard-yellow cardigan, both watching the ball and smiling', step: 0 }],
       script: [
         { say: 'Eitan plays with his mom. He is holding a ball in his hand, at the top of a little ramp. Will the ball roll down? He can try it and see!', show: { kind: 'tryit', show: 'ball.start' } },
-        { say: 'To find out what happens, we take three steps. First we wonder, and we ask what will happen. Then we try it. Then we look, and we see what happened!', show: { kind: 'tryit', show: 'steps.three' } },
-        // The six tries, two by two, each asked in the words of the after bank or of the yes or no bank, with its answer next.
-        { say: 'Eitan puts the ball at the top of the ramp and lets go. Which picture shows what happened? The ball at the bottom of the ramp! The ball is round, so it rolls down.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'ball.start' }, b: { kind: 'tryit', show: 'ball.new' } } },
-        { say: 'Eitan puts the block at the top of the ramp and lets go. Does it roll down? No! Does it stay at the top? Yes! The block has flat sides, so it does not roll down this little ramp.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'block.start' }, b: { kind: 'tryit', show: 'block.same' } } },
-        { say: 'Eitan and his mom put the ice in a warm room, and they wait. Does the ice melt? Yes! Is it still ice? No, it melted, and now it is water.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'warm.start' }, b: { kind: 'tryit', show: 'warm.new' } } },
-        { say: 'Eitan and his mom put the ice in the freezer, and they wait. Which picture shows what happened? The ice in the freezer! The freezer is very cold, so it is still ice.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'cold.start' }, b: { kind: 'tryit', show: 'cold.same' } } },
-        { say: 'Eitan puts a paper towel on the water. Does it soak up the water? Yes! Is the water still there? No, the water is gone, and the paper towel is wet.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'towel.start' }, b: { kind: 'tryit', show: 'towel.new' } } },
-        { say: 'Eitan puts a plastic lid on the water. Which picture shows what happened? The plastic lid, with the water still there! A plastic lid does not soak up water.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'lid.start' }, b: { kind: 'tryit', show: 'lid.same' } } },
+        { say: 'To find out what happens, we take three steps. First we wonder, and we ask what will happen. Next we try it. Last, we look, and we see what happened!', show: { kind: 'tryit', show: 'steps.three' } },
+        // The six tries, two by two, each asked in the after bank's words over its bank's two tiles, with the answer next (a wrong tile a
+        // child meets in a question is seen on a line first).
+        { say: 'Eitan puts the ball at the top of the ramp and lets go. Which picture shows what happened? The ball at the bottom of the ramp! The ball is round, so it rolls down.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'ball.same' }, b: { kind: 'tryit', show: 'ball.new' } } },
+        { say: 'Eitan puts the block at the top of the ramp and lets go. Which picture shows what happened? The block at the top! The block has flat sides, so it does not roll down this little ramp.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'block.same' }, b: { kind: 'tryit', show: 'block.new' } } },
+        { say: 'Eitan and his mom put the ice in a warm room, and they wait. Which picture shows what happened? The water! The ice melts in the warm room, and now it is water.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'warm.same' }, b: { kind: 'tryit', show: 'warm.new' } } },
+        { say: 'Eitan and his mom put the ice in the freezer, and they wait. Which picture shows what happened? The ice, not water! The freezer is very cold, so it is still ice.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'cold.same' }, b: { kind: 'tryit', show: 'cold.new' } } },
+        { say: 'Eitan puts a paper towel on the water. Which picture shows what happened? The wet paper towel! The paper towel soaks up the water, so the water is gone.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'towel.same' }, b: { kind: 'tryit', show: 'towel.new' } } },
+        { say: 'Eitan puts a plastic lid on the water. Which picture shows what happened? The lid with the water still there! A plastic lid does not soak up water, so the water is still under the lid.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'lid.same' }, b: { kind: 'tryit', show: 'lid.new' } } },
+        // The yes or no kind, its six questions, over the picture its bank draws.
+        { say: 'Eitan puts the block at the top of the ramp and lets go. Does it roll down? No! Does it stay at the top? Yes!', show: { kind: 'tryit', show: 'block.start' } },
+        { say: 'Eitan and his mom put the ice in a warm room, and they wait. Does the ice melt? Yes! Is it still ice? No!', show: { kind: 'tryit', show: 'warm.start' } },
+        { say: 'Eitan puts a plastic lid on the water. Does it soak up the water? No! Is the water still there? Yes!', show: { kind: 'tryit', show: 'lid.start' } },
         // The how kind, twice: the thing he wonders about, and the place.
         { say: 'Eitan wonders if the block will roll down the ramp. What can he try, to find out? The block, at the top of the ramp! The ball is a try to see if the ball will roll.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'block.start' }, b: { kind: 'tryit', show: 'ball.start' } } },
         { say: 'Eitan wonders if the ice will melt in the freezer. What can he try, to find out? He can put the ice in the freezer with his mom, and wait, and look!', show: { kind: 'tryit', show: 'cold.start' } },
@@ -7350,7 +7355,6 @@ function PREK3_MODULES() { return [
         // The step kind, its three answers.
         { say: 'Listen. Eitan asks, will a plastic lid soak up the water? Which step is it? Wonder, when we ask! Then he puts a plastic lid on the water. Which step is it? Try it, when we do it to find out!', show: { kind: 'tryit', show: 'lid.start' } },
         { say: 'Listen. Now Eitan sees what happened to the ball on the ramp. Which step is it? Look, when we see what happened, after we try it!', show: { kind: 'tryit', show: 'ball.new' } },
-        { say: 'The water under the plastic lid did not go away, but the water under the paper towel did. We did not know before we tried it!', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'lid.same' }, b: { kind: 'tryit', show: 'towel.new' } } },
         { say: 'Try things with your grown-up. Keep the ice out of your mouth, and wipe up the water, so nobody slips.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'warm.start' }, b: { kind: 'tryit', show: 'warm.new' } } },
         { say: 'Now you try, with your grown-up right beside you. Put a little water on a tray, and lay a paper towel on it. What happens?', show: null },
         { say: 'We wonder, we try it, and we look! The ball rolled down the ramp, and the ice melted into water.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'ball.new' }, b: { kind: 'tryit', show: 'warm.new' } } },
@@ -11833,7 +11837,7 @@ function PREK_MODULES() { return [
   // Nothing asks about a thing the lesson did not try. VI.A.3's own predicting and conducting is the child's, which the app cannot see, so
   // the turn asks for it, with a grown-up. Water safety is on a line of its own: a grown-up is right there, close enough to touch the child
   // (the American Academy of Pediatrics' touch supervision). Lucia tries with her teacher, Mr. Dov, two names no early-years course has, in
-  // the painting, P271, on its first line. Line 17, the turn, shows no picture; every other line shows what it names, drawn by OO3Try in
+  // the painting, P271, on its first line. Line 18, the turn, shows no picture; every other line shows what it names, drawn by OO3Try in
   // src/ui.jsx.
   {
     id: 'guess-then-try',
@@ -11845,25 +11849,28 @@ function PREK_MODULES() { return [
     lesson: {
       paragraphs: ['A guess we make before we try is a prediction. First we guess, then we try, and then we look at what happened.',
         'A thing that floats stays on top of the water. A thing that sinks goes down to the bottom.',
-        'A big rock, a metal spoon and a mug full of water sink. A wooden spoon, an apple and a toy boat float. Big or small does not tell us, so we have to try it and see.',
+        'The big rock, the metal spoon and the mug full of water sink. The wooden spoon, the apple and the toy boat float. Big or small does not tell us, so we have to try it and see.',
         'A prediction can be wrong, and that is fine, because now we know.',
         'Play with water only when a grown-up is right there, close enough to touch you.'],
       keyIdea: 'A prediction is a guess we make before we try. Then we try it, and we look at what happened.',
       example: { kind: 'tryit', show: 'apple.float', caption: 'Lucia guessed that the apple will sink, but it floats. Now she knows.' },
       // P271 paints Lucia holding a toy boat over a tub of water on a table, her teacher, Mr. Dov, right beside her, on the first line,
       // which names them, the tub and the toy boat (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the toy boat over the tub shows.
-      pictures: [{ serial: 'P271', alt: 'A small girl with black hair in two low braids and warm brown skin in a lilac-purple shirt, standing at a low table and holding a toy boat over a big tub of water, her teacher standing right beside her, a man with wavy auburn hair, a short auburn beard and fair skin in a forest-green sweater, both looking at the toy boat and smiling', step: 0 }],
+      pictures: [{ serial: 'P271', alt: 'A small girl with long loose black hair and warm brown skin in a coral-orange shirt, standing at a low table and holding a toy boat over a big tub of water, her teacher standing right beside her, a man with wavy auburn hair, a short auburn beard and fair skin in a forest-green sweater, both looking at the toy boat and smiling', step: 0 }],
       script: [
         { say: 'Lucia and her teacher, Mr. Dov, have a big tub of water on a table. She is holding a toy boat in her hand, over the tub. Will it float, or will it sink?', show: { kind: 'tryit', show: 'boat.hold' } },
-        { say: 'A thing that floats stays on top of the water, and a thing that sinks goes down to the bottom of the tub. The toy boat floats, and the big rock sinks!', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'boat.float' }, b: { kind: 'tryit', show: 'rock.sunk' } } },
+        // What floating and sinking are, each in the after bank's words over its bank's two tiles, with the answer next (so is each thing
+        // below: a wrong tile a child meets in a question is seen on a line first).
+        { say: 'A thing that floats stays on top of the water. Lucia puts the toy boat in the tub, and she looks. Which picture shows what happened? The toy boat on top of the water. It floats!', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'boat.float' }, b: { kind: 'tryit', show: 'boat.sunk' } } },
+        { say: 'A thing that sinks goes down to the bottom of the tub. Lucia puts the big rock in the tub, and she looks. Which picture shows what happened? The big rock at the bottom of the tub. It sinks!', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'rock.float' }, b: { kind: 'tryit', show: 'rock.sunk' } } },
         { say: 'Now Lucia has an apple. Before she tries it, she guesses that the apple will sink. A guess we make before we try is a prediction!', show: { kind: 'tryit', show: 'apple.alone' } },
-        // The after kind, then the which kind both ways, then the right kind both ways.
-        { say: 'Lucia puts the apple in the tub, and she looks. Which picture shows what happened? The apple on top of the water! The apple floats.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'apple.hold' }, b: { kind: 'tryit', show: 'apple.float' } } },
-        { say: 'Listen. Lucia guesses that the apple will sink. Then she tries it, and it floats. Which picture shows her prediction? The apple at the bottom of the tub! Which picture shows what happened? The apple on top of the water!', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'apple.sunk' }, b: { kind: 'tryit', show: 'apple.float' } } },
+        // The which kind both ways, then the right kind both ways.
+        { say: 'Listen. Lucia guesses that the apple will sink. Then she tries it, and it floats. Which picture shows her prediction? The apple at the bottom of the tub, because she guessed that it will sink! Which picture shows what happened? The apple on top of the water!', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'apple.sunk' }, b: { kind: 'tryit', show: 'apple.float' } } },
         { say: 'Was her prediction right? No! She guessed that the apple will sink, and it floats. A prediction can be wrong, and that is fine, because now she knows.', show: { kind: 'tryit', show: 'apple.float' } },
-        { say: 'Lucia guesses that the metal spoon will sink. Then she tries it, and she looks. Was her prediction right? Yes! It sinks, just as she guessed.', show: { kind: 'tryit', show: 'metal.sunk' } },
-        { say: 'First we guess. Then we try. Then we look, after we try, and we see what happened. That is how we find out!', show: { kind: 'tryit', show: 'steps.four' } },
-        { say: 'Lucia tries two more. The wooden spoon floats on top of the water, and the mug full of water sinks to the bottom of the tub.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'wooden.float' }, b: { kind: 'tryit', show: 'mug.sunk' } } },
+        { say: 'Lucia guesses that the metal spoon will sink. Then she tries it, and it sinks. Which picture shows what happened? The metal spoon at the bottom of the tub. Was her prediction right? Yes! It sinks, just as she guessed.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'metal.float' }, b: { kind: 'tryit', show: 'metal.sunk' } } },
+        { say: 'First we guess, and then we try. After we try, we look, and we see what happened. That is how we find out!', show: { kind: 'tryit', show: 'steps.four' } },
+        { say: 'Lucia puts the wooden spoon in the tub, and she looks. Which picture shows what happened? The wooden spoon on top of the water. The wooden spoon floats!', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'wooden.float' }, b: { kind: 'tryit', show: 'wooden.sunk' } } },
+        { say: 'Lucia puts the mug full of water in the tub, and she looks. Which picture shows what happened? The mug full of water at the bottom of the tub. It sinks!', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'mug.float' }, b: { kind: 'tryit', show: 'mug.sunk' } } },
         { say: 'The big apple floats, and the small metal spoon sinks! Big or small does not tell us, so we have to try it and see.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'apple.float' }, b: { kind: 'tryit', show: 'metal.sunk' } } },
         // The sort kind, both ways.
         { say: 'Which one floats? The wooden spoon! It floats on top of the water. The big rock and the metal spoon do not float.', show: { kind: 'tryit', show: 'row.rock.metal.wooden' } },
@@ -45649,7 +45656,7 @@ function oo3After(rng) { const t = pick(rng, OO3_TRY); const a = `tryit:${oo3Tur
   const means = OO3_YN[OO3_TRIES[t].kind].new[1](OO3_TRIES[t].name);
   return { type: 'choice', story: OO3_DO[t], prompt: 'Which picture shows what happened?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`oo3 after ${t}`], ...acrossBanks('after', ['yesno', 'before'], [`try ${t}`], oo3TrySet(t)),
     explain: `${oo3Cap(OO3_SHOWS[t][OO3_TRIES[t].turns])}. ${OO3_WHY[t][0]}`, visual: { kind: 'tryit', show: `${t}.start` }, explainVisual: null,
-    whyNot: { [b]: { name: OO3_NAMED[t][changed ? 'same' : 'new'], why: changed ? `is before he tried it, and ${OO3_WHY[t][1]}.` : `would mean ${means}, but ${OO3_WHY[t][1]}.` } }, alsoRight: [] }; }
+    whyNot: { [b]: { name: OO3_NAMED[t][changed ? 'same' : 'new'], why: changed ? `is before we try it, and ${OO3_WHY[t][1]}.` : `would mean ${means}, but ${OO3_WHY[t][1]}.` } }, alsoRight: [] }; }
 // Which picture shows the ice before it melts, or after? The three tries that change, each asked both ways. The question says
 // what the change is and asks only which picture is which, so it asks for nothing first. Keyed by the try.
 const OO3_CHANGED = OO3_TRY.filter((t) => OO3_TRIES[t].turns === 'new');
@@ -45693,10 +45700,10 @@ function oo3Which(rng) { const t = pick(rng, OO3_THING); const T = OO3_THINGS[t]
   return { type: 'choice', story: `Listen. Lucia guesses that the ${T.name} will ${OO3_WILL[guess]}. Then she tries it, and it ${T.does}.`, prompt: ask === 'guess' ? 'Which picture shows her prediction?' : 'Which picture shows what happened?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`oo3 which ${t}`], ...acrossBanks('which', [], [`does ${t}`]),
     explain: ask === 'guess' ? `${oo3Cap(oo3Said(a))}. A guess we make before we try is a prediction.` : `${oo3Cap(oo3Said(a))}. The ${T.name} ${T.does}.`, visual: null, explainVisual: null,
     whyNot: { [b]: { name: oo3Cap(oo3Said(b)), why: ask === 'guess' ? 'is what happened, after she tries it.' : 'is her guess, before she tries it.' } }, alsoRight: [] }; }
-// Lucia puts the apple in the tub. Which picture shows what happened? Keyed by the thing.
+// Lucia puts the apple in the tub. Which picture shows what happened? The thing alone is the picture above. Keyed by the thing.
 function oo3After4(rng) { const t = pick(rng, OO3_THING); const T = OO3_THINGS[t]; const a = oo3In(t, T.does); const b = oo3In(t, oo3OtherDo(T.does));
   return { type: 'choice', story: `Lucia puts the ${T.name} in the tub, and she looks.`, prompt: 'Which picture shows what happened?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`oo3 after4 ${t}`], ...acrossBanks('after', ['which', 'right', 'sort', 'yesno'], [`does ${t}`]),
-    explain: `${oo3Cap(oo3Said(a))}. The ${T.name} ${T.does}.`, visual: { kind: 'tryit', show: `${t}.hold` }, explainVisual: null,
+    explain: `${oo3Cap(oo3Said(a))}. The ${T.name} ${T.does}.`, visual: { kind: 'tryit', show: `${t}.alone` }, explainVisual: null,
     whyNot: { [b]: { name: oo3Cap(oo3Said(b)), why: `would mean it ${oo3OtherDo(T.does)}, but it ${T.does}.` } }, alsoRight: [] }; }
 // Which one floats? Which one sinks? Three things by themselves, one that does and two that do not, each tried on a line of the lesson.
 // Keyed by the thing that is right.

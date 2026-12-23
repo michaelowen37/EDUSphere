@@ -662,6 +662,11 @@ const PREK_TAUGHT = [
       // pre-K 4's Day, night and the seasons, and observing the real weather is the child's own, which the turn asks for with a grown-up;
       // EARMARKS E12); it joins the P-SCI 1 row above.
       { framework: 'TEKS', code: 'PK3.VI.D.3', text: 'Child observes changes in weather, day and night, and seasons with support.', moduleIds: ['what-is-the-weather'] },
+      // Pass OO (engineer EA3): Try it and see, six simple investigations with a grown-up in three steps, wonder, try and look (a ball and a
+      // block on a ramp, ice in a warm room and in the freezer, a paper towel and a plastic lid on water), in part (the participating is
+      // the child's own, which the turn asks for with a grown-up; EARMARKS E12), with Head Start's P-SCI 5 in part.
+      { framework: 'TEKS', code: 'PK3.VI.A.3', text: 'Child participates in simple investigations with adult support.', moduleIds: ['try-it-and-see'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.5', text: 'Plans and conducts investigations and experiments.', moduleIds: ['try-it-and-see'] },
       { framework: 'TEKS', code: 'PK3.VI.C.1', text: 'Child explores the characteristics of living organisms.', moduleIds: ['animal-sounds'] },
       { framework: 'TEKS', code: 'PK3.VII.B.3', text: 'Child identifies family, school, and community helpers.', moduleIds: ['people-and-events'] },
       { framework: 'TEKS', code: 'PK3.VII.A.3', text: 'Child shows awareness of daily events and routines such as daily visual schedule and morning and bedtime routines.', moduleIds: ['things-that-happen'] },
@@ -862,11 +867,17 @@ const PREK_TAUGHT = [
       // again, what each season often brings, and the weather changing in one day, each recognized by a tap, in part (the child's own
       // recognizing of the real days, nights, weather and seasons waits, EARMARKS E13); it joins the P-SCI 1 row below.
       { framework: 'TEKS', code: 'PK4.VI.D.3', text: 'Child recognizes patterns and changes in weather, day and night, and seasons.', moduleIds: ['day-night-seasons'] },
+      // Pass OO (engineer EA3): Guess, then try, a prediction as a guess made before we try, a simple investigation of what sinks and what
+      // floats, what happened compared with the prediction, and the order of the steps, in part (the child's own predicting and conducting
+      // wait, EARMARKS E13), with Head Start's P-SCI 4, 5 and 6 in part; it joins the P-SCI 6 row below.
+      { framework: 'TEKS', code: 'PK4.VI.A.3', text: 'Child makes predictions and conducts simple investigations with support.', moduleIds: ['guess-then-try'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.4', text: 'Asks a question, gathers information, and makes predictions.', moduleIds: ['guess-then-try'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.5', text: 'Plans and conducts investigations and experiments.', moduleIds: ['guess-then-try'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['colours', 'where-shadows-fall', 'sun-moon-clouds-stars', 'start-stop-turn', 'day-night-seasons'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['match-the-vehicles', 'match-the-things', 'match-the-land-animals', 'which-is-heavier'] },
       // Pass OM (engineer E2): Reading a picture graph reads a graph's data, draws conclusions and communicates a result in a sentence, in part
       // (its 48 to 60 month progression; comparing results to a prediction, new questions or designs, and the child's own communicating wait).
-      { framework: 'CCSS', code: 'ELOF.P-SCI.6', text: 'Analyzes results, draws conclusions, and communicates results.', moduleIds: ['reading-a-picture-graph'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.6', text: 'Analyzes results, draws conclusions, and communicates results.', moduleIds: ['reading-a-picture-graph', 'guess-then-try'] },
       // Since pass OB (engineer R) Remember the rules teaches PK4 I.B.1.a too, in part, beyond Taking turns' two routines (its sources say how).
       { framework: 'TEKS', code: 'PK4.I.B.1.a', text: 'Child follows classroom expectations (rules, routines and procedures) with occasional reminders.', moduleIds: ['taking-turns', 'remember-the-rules'] },
       { framework: 'TEKS', code: 'PK4.I.B.2.c', text: 'Child uses calming strategies to regulate emotions with decreasing adult assistance', moduleIds: ['taking-turns', 'feelings-show'] },

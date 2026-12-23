@@ -540,6 +540,8 @@ for (const [, cs, id] of LONG_ENTRIES) {
     'listen-and-point-pk3 apple': 'apple trees in a walled apple garden and apples fallen in the grass, never picked up or eaten, Mike lifting only his ball with Georgette kneeling beside him (the mastery story, CS640, CS641) (pass OD)',
     'red-and-blue apple': 'a ripe red apple painted whole beside a red toy fire truck for its color (P88), no child (pass OD)',
     'lesson:red-and-blue apple': 'many apples are red, a color fact; no apple is eaten (pass OD)',
+    'lesson:guess-then-try apple': 'a whole apple put in a tub of water to see if it floats, never bitten, cut or eaten, and the child\'s own turn uses a spoon, not an apple; the AAP lists raw fruit chunks (pass OO)',
+    'guess-then-try apple': 'one whole apple on the table beside the tub on a coloring page (D390), no child (pass OO)',
     'like-and-can-do apple': 'a whole apple on a plate beside a banana and a block tower, no child (D325); the AAP lists raw fruit chunks, and how a grown-up serves an apple is theirs (pass OD)',
     'lesson:like-and-can-do apple': 'Wesley\'s favorite fruit, named and never shown eaten, beside Gemma\'s banana (pass OD)',
     'act-it-out apple': 'a frog sitting beside a whole apple on a coloring page (D315), no child (pass OD)',

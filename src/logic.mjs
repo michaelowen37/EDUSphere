@@ -7632,18 +7632,18 @@ function PREK3_MODULES() { return [
         { say: 'Which picture shows a problem? The ball under the couch, where Wanda cannot reach it! Which picture shows the problem fixed? The ball out from under the couch, because the long tube reached it!', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'ball.trouble' }, b: { kind: 'fix', show: 'ball.fixed' } } },
         // The tower, the same shape again: the yes or no kind over the problem, a first way and another.
         { say: 'Next, Wanda and her mom build a tower, but the tower fell down! Is there a problem here? Yes! Is the problem fixed? No, the tower is down on the floor.', show: { kind: 'fix', show: 'tower.trouble' } },
-        { say: 'Wanda tries the little block at the bottom, and the tower tips over again. What could she try next? The big block! It is big and flat, so it can hold the tower up.', show: { kind: 'fix', show: 'row.little.block' } },
+        { say: 'Wanda tries the little block at the bottom, and the tower tips over again. What could she try next? The big block! It is big and flat, so it can hold the tower up. But a long tube is round, so the tower would tip over!', show: { kind: 'fix', show: 'row.little.block.tube' } },
         { say: 'The little block at the bottom did not hold the tower up. But look! The big block at the bottom held the tower up, so now the tower is standing up.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'tower.first' }, b: { kind: 'fix', show: 'tower.fixed' } } },
         { say: 'Now they make a tent with two chairs. Oh dear, the blanket slid off the chairs, and it is down on the floor. That is a problem!', show: { kind: 'fix', show: 'blanket.trouble' } },
         { say: 'Wanda puts a sock on the blanket, and the blanket slides off again. The sock is light, so it did not hold the blanket.', show: { kind: 'fix', show: 'blanket.first' } },
         // The which kind.
-        { say: 'Which one could fix it? The books! They are heavy, so they can hold the blanket. A tube, a paper towel and a sponge are light, so the blanket would slide off.', show: { kind: 'fix', show: 'row.books.tube.towel.sponge' } },
+        { say: 'Which one could fix it? The books! They are heavy, so they can hold the blanket. A sock, a tube, a paper towel and a sponge are light, so the blanket would slide off.', show: { kind: 'fix', show: 'row.books.sock.tube.towel.sponge' } },
         { say: 'Mom puts the books on the chairs, and the books held the blanket. Is the problem fixed? Yes! The blanket stays up on the chairs.', show: { kind: 'fix', show: 'blanket.fixed' } },
         { say: 'Uh-oh, the water spilled on the table! Wanda tries her hand first. Her hand did not soak up the water, so the water is still on the table.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'spill.trouble' }, b: { kind: 'fix', show: 'spill.first' } } },
         { say: 'Next, Wanda tries a paper towel. It is soft, and it soaks up water. Did this way work? Yes! The paper towel soaked up the water, and the water is all gone.', show: { kind: 'fix', show: 'spill.fixed' } },
         // More than one way: the second thing that could fix each problem.
         { say: 'There can be more than one way to fix a problem! A long broom could reach the ball under the couch, and a sponge could soak up the water.', show: { kind: 'fix', show: 'row.broom.sponge' } },
-        { say: 'The books are big and flat, so they could hold the tower up. The big block is heavy, so it could hold the blanket. But the books and the big block are too short to reach the ball!', show: { kind: 'fix', show: 'row.books.block' } },
+        { say: 'The books are big and flat, so they could hold the tower up. The big block is heavy, so it could hold the blanket. But the books and the big block are too short to reach the ball, and they do not soak up water!', show: { kind: 'fix', show: 'row.books.block' } },
         { say: 'Now you try, with your grown-up right beside you. Build a tower. If it falls down, what could you try next?', show: null },
         { say: 'A problem is something that is not working. When one way does not work, try another way! The big block held the tower up, so the tower is standing up.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'tower.trouble' }, b: { kind: 'fix', show: 'tower.fixed' } } },
       ],
@@ -12445,12 +12445,12 @@ function PREK_MODULES() { return [
       // truck (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the two blocks and the truck shows.
       pictures: [{ serial: 'P283', alt: 'A small boy with feathery black hair over the tops of his ears and light tan skin in a mustard-yellow t-shirt, sitting on a classroom rug and holding a toy truck, and a small girl with black hair in four puffy sections, each tied with a white ribbon, and deep brown skin in a sky-blue jumper dress, sitting right beside him, two big blue blocks standing a little way apart on the rug in front of them, both looking at the blocks and smiling', step: 0 }],
       script: [
-        { say: 'Kenji and Zola have a toy truck and two blocks. Oh no! The truck cannot get across from one block to the other, and that is a problem. They want to make a bridge!', show: { kind: 'fix', show: 'need' } },
+        { say: 'Kenji and Zola have a toy truck and two blocks. Oh no! The truck cannot get across from one block to the other, and that is a problem. They want to make a bridge for the truck!', show: { kind: 'fix', show: 'need' } },
         { say: 'To make a bridge, we take three steps. First we plan, next we build, and then we test!', show: { kind: 'fix', show: 'steps' } },
         // The step kind and the next kind together, one step a line.
-        { say: 'What comes first? The plan! Zola draws the bridge on paper, with two blocks and a strip. Which step is it? Plan! We draw it first, before we build.', show: { kind: 'fix', show: 'step.plan' } },
+        { say: 'What comes first? The plan! Listen. Zola draws the bridge on paper, with two blocks and a strip. Which step is it? Plan, which is when we draw it first, before we build.', show: { kind: 'fix', show: 'step.plan' } },
         { say: 'Kenji and Zola drew a plan, so what comes next? Build! Kenji puts the strip on top of the two blocks. Which step is it? Build! We put the parts together. The strip is thin cardboard, and a grown-up cut it.', show: { kind: 'fix', show: 'step.build' } },
-        { say: 'Kenji and Zola built the bridge, so what comes next? Test! Zola puts the truck on the bridge, to see if it holds. Which step is it? Test! We try it, and we look at what happened.', show: { kind: 'fix', show: 'step.test' } },
+        { say: 'Kenji and Zola built the bridge, so what comes next? Test! Zola puts the truck on the bridge, to see if it holds. Which step is it? Test! After we build, we try it, and we look at what happened.', show: { kind: 'fix', show: 'step.test' } },
         // The three tests that do not work, each in the test kind's words over its two tiles, and the change that answers it.
         { say: 'The strip is flat. Kenji and Zola test the bridge with the truck. Which picture shows what happened? The flat strip sags under the truck, and it bends down in the middle!', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'flat.fails' }, b: { kind: 'fix', show: 'flat.holds' } } },
         { say: 'Did the test work? No! Does the bridge need a change? Yes, because the flat strip sags under the truck. A test that does not work is not bad, because it tells us what to change!', show: { kind: 'fix', show: 'flat.fails' } },
@@ -12458,9 +12458,9 @@ function PREK_MODULES() { return [
         { say: 'They changed one thing. What comes next? Test again, now that the sides of the strip are folded up! Which picture shows what happened? The folded strip holds the truck, because a folded strip is hard to bend.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'good.fails' }, b: { kind: 'fix', show: 'good.holds' } } },
         { say: 'Did the test work? Yes! Does the bridge need a change? No, because the two blocks are close together and the bridge holds the truck.', show: { kind: 'fix', show: 'good.holds' } },
         { say: 'Now the blocks are far apart. Kenji tests the bridge with the truck. Which picture shows what happened? The strip does not reach both blocks, so it falls down.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'far.holds' }, b: { kind: 'fix', show: 'far.fails' } } },
-        { say: 'What should they change? Move the blocks closer together, and then the strip can reach both blocks! A fold does not make the strip longer.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'to.fold' }, b: { kind: 'fix', show: 'to.close' } } },
+        { say: 'What should they change? Move the blocks closer together, and then the strip can reach both blocks! A fold does not make the strip longer. There is no ball under it, so a block does not help!', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'to.fold' }, b: { kind: 'fix', show: 'to.close' } } },
         { say: 'Next, a ball is under one end of the strip. Zola tests the bridge with the truck. Which picture shows what happened? The ball rolls away, so the strip falls down!', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'round.fails' }, b: { kind: 'fix', show: 'round.holds' } } },
-        { say: 'What should they change? Use a block in place of the ball! A ball is round, and a block is flat, so it does not roll.', show: { kind: 'fix', show: 'to.block' } },
+        { say: 'What should they change? Use a block in place of the ball! A fold does not stop the ball, but a block is flat, so it does not roll.', show: { kind: 'fix', show: 'to.block' } },
         // The yes or no kind about the order of the steps, both ways round.
         { say: 'Do we plan first, and then build? Yes! Do we build first, and then plan? No! The plan comes before we put the strip on the blocks.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'step.plan' }, b: { kind: 'fix', show: 'step.build' } } },
         { say: 'Do we build first, and then test? Yes! Do we test first, and then build? No! We need a bridge before we can test it with the truck.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'step.build' }, b: { kind: 'fix', show: 'step.test' } } },
@@ -46709,19 +46709,19 @@ export const OO9_THINGS = {
 // is every thing offered beside it, with why it does not fit. The words of its three pictures and of its two tries stand here once.
 export const OO9_PROBLEMS = {
   ball: { needs: 'long', first: 'hand', good: ['tube', 'broom'], fits: 'long, so it can reach the ball',
-    wrong: { books: 'are too short to reach the ball.', block: 'is too short to reach the ball.', sponge: 'is too short to reach the ball.', towel: 'is soft, so it cannot push the ball.' },
+    wrong: { books: 'are too short to reach the ball.', block: 'is too short to reach the ball.', sponge: 'is too short to reach the ball.' },
     trouble: ['the ball under the couch', 'The ball is under the couch, and Wanda cannot reach it.', 'the ball is under the couch'], still: ['the ball is still under the couch', 'her hand, not reaching the ball'], again: 'Wanda tries one way, and the ball is still under the couch.',
     fixed: ['the ball out from under the couch', 'The ball is out from under the couch.', 'the ball is out'], failed: ['Her hand', 'did not reach the ball'], worked: ['The long tube', 'reached the ball'] },
   tower: { needs: 'flat', first: 'little', good: ['block', 'books'], fits: 'big and flat, so it can hold the tower up',
-    wrong: { tube: 'is round, so the tower would tip over.', towel: 'is thin and soft, so it cannot hold the tower up.', sponge: 'is soft, so the tower would tip over.' },
+    wrong: { tube: 'is round, so the tower would tip over.', towel: 'is soft, so the tower would tip over.', sponge: 'is soft, so the tower would tip over.' },
     trouble: ['the tower down on the floor', 'The tower fell down.', 'the tower fell down'], still: ['the tower tips over', 'the tower tipping over, with the little block at the bottom'], again: 'Wanda tries one way, and the tower tips over again.',
     fixed: ['the tower standing up', 'The tower is standing up.', 'the tower is standing up'], failed: ['The little block at the bottom', 'did not hold the tower up'], worked: ['The big block at the bottom', 'held the tower up'] },
   blanket: { needs: 'heavy', first: 'sock', good: ['books', 'block'], fits: 'heavy, so it can hold the blanket',
     wrong: { tube: 'is light, so the blanket would slide off.', towel: 'is light, so the blanket would slide off.', sponge: 'is light, so the blanket would slide off.' },
     trouble: ['the blanket down on the floor', 'The blanket slid off the chairs.', 'the blanket is on the floor'], still: ['the blanket slides off', 'the blanket sliding off, with the sock on it'], again: 'Wanda tries one way, and the blanket slides off again.',
-    fixed: ['the blanket staying up on the chairs', 'The blanket stays up on the chairs.', 'the blanket stays up'], failed: ['The sock', 'did not hold the blanket'], worked: ['The books', 'held the blanket'] },
+    fixed: ['the blanket up on the chairs', 'The blanket stays up on the chairs.', 'the blanket stays up'], failed: ['The sock', 'did not hold the blanket'], worked: ['The books', 'held the blanket'] },
   spill: { needs: 'soaks', first: 'hand', good: ['towel', 'sponge'], fits: 'soft, and it soaks up water',
-    wrong: { block: 'is hard, and it does not soak up water.', broom: 'does not soak up water.' },
+    wrong: { block: 'is not soft, and it does not soak up water.', books: 'do not soak up water.', broom: 'does not soak up water.' },
     trouble: ['the water spilled on the table', 'The water spilled on the table.', 'the water is on the table'], still: ['the water is still on the table', 'her hand in the water on the table'], again: 'Wanda tries one way, and the water is still on the table.',
     fixed: ['the table with no water on it', 'The water is all gone.', 'the water is all gone'], failed: ['Her hand', 'did not soak up the water'], worked: ['The paper towel', 'soaked up the water'] },
 };
@@ -46826,57 +46826,62 @@ const oo9Is = (t) => (OO9_THINGS[t].many ? 'are' : 'is');
 // Which picture shows a problem? Which picture shows the problem fixed? The same thing not working and working, each asked half the time.
 // Keyed by the problem.
 function oo9Which(rng) { const t = pick(rng, OO9_PROBLEM); const P = OO9_PROBLEMS[t]; const ask = rng() < 0.5; const a = oo9T(`${t}.trouble`); const b = oo9T(`${t}.fixed`);
-  return oo9Ask(rng, { prompt: ask ? 'Which picture shows a problem?' : 'Which picture shows the problem fixed?', choices: [a, b], answer: ask ? a : b, key: `oo9 problem ${t}`, across: acrossBanks('problem', ['yesno'], [`prob ${t}`]),
+  return oo9Ask(rng, { prompt: ask ? 'Which picture shows a problem?' : 'Which picture shows the problem fixed?', choices: [a, b], answer: ask ? a : b, key: `oo9 problem ${t}`, across: acrossBanks('problem', ['yesno'], [`see ${t}`]),
     explain: ask ? `${P.trouble[1]} That is a problem.` : `${P.fixed[1]} The problem is fixed.`,
     whyNot: ask ? { [b]: { name: oo9Cap(P.fixed[0]), why: 'is not a problem now, because it is fixed.' } } : { [a]: { name: oo9Cap(P.trouble[0]), why: 'is the problem, and it is not fixed.' } } }); }
 // Which one could fix it? The problem is said and shown, and three things are offered, one that has what the problem needs and two that do
-// not. Two things can fix each problem, and never both are offered. It steps aside for the problem the next bank told. Keyed by the problem.
-function oo9Fixer(rng) { const t = pick(rng, OO9_PROBLEM); const P = OO9_PROBLEMS[t]; const g = pick(rng, P.good); const wrong = shuffle(rng, Object.keys(P.wrong)).slice(0, 2);
-  return oo9Ask(rng, { story: P.trouble[1], prompt: 'Which one could fix it?', show: `${t}.trouble`, choices: [g, ...wrong].map(oo9T), answer: oo9T(g), key: `oo9 fixer ${t}`, across: acrossBanks('fixer', ['next'], [`prob ${t}`]),
+// not. Two things can fix each problem, and never both are offered. It steps aside for the same thing for the same problem told by the
+// next bank. The ball and the spill are asked twice as often as the tower and the blanket, whose two ways are the same two things, so each
+// of the six things is right as often. Keyed by the problem.
+const OO9_FIXER = ['ball', 'ball', 'spill', 'spill', 'tower', 'blanket'];
+function oo9Fixer(rng) { const t = pick(rng, OO9_FIXER); const P = OO9_PROBLEMS[t]; const g = pick(rng, P.good); const wrong = shuffle(rng, Object.keys(P.wrong)).slice(0, 2);
+  return oo9Ask(rng, { story: P.trouble[1], prompt: 'Which one could fix it?', show: `${t}.trouble`, choices: [g, ...wrong].map(oo9T), answer: oo9T(g), key: `oo9 fixer ${t}`, across: acrossBanks('fixer', ['next'], [`${g} for ${t}`]),
     explain: `${oo9Cap(oo9The(g))}. ${OO9_THINGS[g].many ? 'They are' : 'It is'} ${OO9_THINGS[g].many ? P.fits.replace('it can', 'they can') : P.fits}.`, whyNot: Object.fromEntries(wrong.map((w) => [oo9T(w), { name: oo9Cap(oo9The(w)), why: P.wrong[w] }])) }); }
 // Which way worked? Which way did not work? Wanda's two tries at one problem, each asked half the time. Keyed by the problem.
 function oo9Worked(rng) { const t = pick(rng, OO9_PROBLEM); const P = OO9_PROBLEMS[t]; const ask = rng() < 0.5; const a = oo9T(`${t}.fixed`); const b = oo9T(`${t}.first`); const [on, off] = [P.worked, P.failed];
-  return oo9Ask(rng, { story: 'Wanda tried two ways.', prompt: ask ? 'Which way worked?' : 'Which way did not work?', choices: [a, b], answer: ask ? a : b, key: `oo9 worked ${t}`, across: acrossBanks('worked', ['yesno'], [`prob ${t}`]),
+  return oo9Ask(rng, { story: 'Wanda tried two ways.', prompt: ask ? 'Which way worked?' : 'Which way did not work?', choices: [a, b], answer: ask ? a : b, key: `oo9 worked ${t}`, across: acrossBanks('worked', ['yesno'], [`way ${t}`]),
     explain: ask ? `${on[0]} ${on[1]}. ${P.fixed[1]}` : `${off[0]} ${off[1]}. ${oo9Cap(P.still[0])}.`,
     whyNot: ask ? { [b]: { name: off[0], why: `${off[1]}, so that way did not work.` } } : { [a]: { name: on[0], why: `${on[1]}, so that way worked.` } } }); }
 // What did she try first? What could she try next? One try is shown, and it did not work. First is the one the picture shows; next is
-// another way, never the same one again. The third thing is one that does not fit the problem. The tower's first picture has the big
+// another way, never the same one again. The third thing is one that does not fit the problem or, where the first try is asked, another
+// problem's first try, so a hand, a little block or a sock is not always right there. The tower's first picture has the big
 // block in it, at the top, so the big block is never offered where the question is what the picture shows. Keyed by the problem.
-function oo9Next(rng) { const t = pick(rng, OO9_PROBLEM); const P = OO9_PROBLEMS[t]; const next = rng() < 0.5; const g = pick(rng, next ? P.good : P.good.filter((x) => !(t === 'tower' && x === 'block'))); const w = pick(rng, Object.keys(P.wrong)); const f = P.first; const ans = next ? g : f; const name = (x) => oo9Cap(oo9The(x));
-  return oo9Ask(rng, { story: P.again, prompt: next ? 'What could she try next?' : 'What did she try first?', show: `${t}.first`, choices: [f, g, w].map(oo9T), answer: oo9T(ans), key: `oo9 next ${t}`, across: acrossBanks('next', ['fixer'], [`prob ${t}`]),
+function oo9Next(rng) { const t = pick(rng, OO9_PROBLEM); const P = OO9_PROBLEMS[t]; const next = rng() < 0.5; const g = pick(rng, next ? P.good : P.good.filter((x) => !(t === 'tower' && x === 'block'))); const w = pick(rng, next ? Object.keys(P.wrong) : P.first === 'hand' ? ['little', 'sock'] : ['hand']); const f = P.first; const ans = next ? g : f; const name = (x) => oo9Cap(oo9The(x));
+  return oo9Ask(rng, { story: P.again, prompt: next ? 'What could she try next?' : 'What did she try first?', show: `${t}.first`, choices: [f, g, w].map(oo9T), answer: oo9T(ans), key: `oo9 next ${t}`, across: next ? acrossBanks('next', ['fixer'], [`${g} for ${t}`]) : {},
     explain: next ? `${name(g)}. That is another way, and ${OO9_THINGS[g].many ? 'books are' : 'it is'} ${OO9_THINGS[g].many ? P.fits.replace('it can', 'they can') : P.fits}.` : `${name(f)}. It ${P.failed[1]}, so she can try another way.`,
-    whyNot: next ? { [oo9T(f)]: { name: name(f), why: `${P.failed[1]}, so it is time to try another way.` }, [oo9T(w)]: { name: name(w), why: P.wrong[w] } }
-      : { [oo9T(g)]: { name: name(g), why: `${oo9Is(g)} not in the picture of her first try.` }, [oo9T(w)]: { name: name(w), why: `${oo9Is(w)} not in the picture of her first try.` } } }); }
+    whyNot: next ? { [oo9T(f)]: { name: name(f), why: `${P.failed[1]}, so she can try another way.` }, [oo9T(w)]: { name: name(w), why: P.wrong[w] } }
+      : { [oo9T(g)]: { name: name(g), why: `${oo9Is(g)} not what she tried first.` }, [oo9T(w)]: { name: name(w), why: `${oo9Is(w)} not what she tried first.` } } }); }
 // Yes or no about one picture, four questions in two pairs: a problem or a fixed one (Is there a problem here? Is the problem fixed?), and
 // a try that did not work or one that did (Did this way work? Is there still a problem?). Each question is Yes over one picture and No over
-// the other, and each picture is Yes one way and No the other. Keyed by the problem.
+// the other, and each picture is Yes one way and No the other. Keyed by the problem and its pair, and a pair steps aside whole for a question
+// that told the same picture (the problem bank for the first pair, the worked bank for the second), so what is left stays even.
 const OO9_YN = {
   here: { q: 'Is there a problem here?', bad: 'trouble', yesBad: true, no: 'there is no problem', yes: 'there is a problem' }, fixed: { q: 'Is the problem fixed?', bad: 'trouble', yesBad: false, no: 'the problem is not fixed', yes: 'the problem is fixed' },
   way: { q: 'Did this way work?', bad: 'first', yesBad: false, no: 'this way did not work', yes: 'this way did work' }, still: { q: 'Is there still a problem?', bad: 'first', yesBad: true, no: 'the problem is fixed', yes: 'there is still a problem' },
 };
 function oo9YesNo3(rng) { const t = pick(rng, OO9_PROBLEM); const P = OO9_PROBLEMS[t]; const Y = OO9_YN[pick(rng, Object.keys(OO9_YN))]; const bad = rng() < 0.5; const yes = bad === Y.yesBad; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes'; const tried = Y.bad === 'first';
   const say = bad ? (tried ? `${P.failed[0]} ${P.failed[1]}.` : P.trouble[1]) : tried ? `${P.worked[0]} ${P.worked[1]}.` : P.fixed[1];
-  return oo9Ask(rng, { prompt: Y.q, show: `${t}.${bad ? Y.bad : 'fixed'}`, choices: ['Yes', 'No'], answer, key: `oo9 yesno ${t}`, across: acrossBanks('yesno', ['problem', 'worked'], [`prob ${t}`]), explain: `${answer}. ${say}`,
+  return oo9Ask(rng, { prompt: Y.q, show: `${t}.${bad ? Y.bad : 'fixed'}`, choices: ['Yes', 'No'], answer, key: `oo9 yesno ${tried ? 'way' : 'see'} ${t}`, across: acrossBanks('yesno', ['problem', 'worked'], [`${tried ? 'way' : 'see'} ${t}`]), explain: `${answer}. ${say}`,
     whyNot: { [wrong]: { name: wrong, why: `would mean ${yes ? Y.no : Y.yes}, but ${!bad ? P.fixed[2] : tried ? P.still[0] : P.trouble[2]}.` } } }); }
 
 // The banks of Plan it, build it, test it. The children are Kenji and Zola. Each test's words, once: what is tested, what happens, and why
 // each change offered beside the right one does not help.
 const OO9_WHO = ['Kenji', 'Zola', 'Kenji and Zola'];
 export const OO9_TESTS = {
-  flat: { set: 'The strip is flat.', did: 'The flat strip sags under the truck.', but: 'a flat strip sags', no: { block: 'is for a round ball, and these blocks are flat already.', paint: 'changes only the color, and the strip still sags.' } },
-  far: { set: 'The blocks are far apart.', did: 'The strip does not reach both blocks, so it falls down.', but: 'the strip does not reach', no: { fold: 'does not make the strip longer.', block: 'is for a round ball, and these blocks are flat already.', paint: 'changes only the color, and the strip still does not reach.' } },
-  round: { set: 'A ball is under one end of the strip.', did: 'The ball rolls away, so the strip falls down.', but: 'the ball rolls away', no: { fold: 'does not stop the ball.', close: 'does not stop the ball.', paint: 'changes only the color, and the ball still rolls away.' } },
+  flat: { set: 'The strip is flat.', did: 'The flat strip sags under the truck.', but: 'a flat strip sags', no: { block: 'does not help, so the strip still sags.', paint: 'changes only the color, and the strip still sags.' } },
+  far: { set: 'The blocks are far apart.', did: 'The strip does not reach both blocks, so it falls down.', but: 'the strip does not reach', no: { fold: 'does not make the strip longer.', block: 'does not help, so the strip still does not reach.', paint: 'changes only the color, and the strip still does not reach.' } },
+  round: { set: 'A ball is under one end of the strip.', did: 'The ball rolls away, so the strip falls down.', but: 'the ball rolls away', no: { fold: 'does not stop the ball.', close: 'do not stop the ball.', paint: 'changes only the color, and the ball still rolls away.' } },
   good: { set: 'The strip is folded, and the two blocks are close together.', did: 'The folded strip holds the truck.', but: 'the bridge holds the truck', no: {} },
 };
 const OO9_CHANGE_NAME = { fold: 'Fold the sides of the strip up', close: 'Move the blocks closer together', block: 'Use a block in place of the ball', paint: 'Paint the strip' };
 const OO9_CHANGE_WHY = { fold: 'A folded strip is hard to bend.', close: 'Then the strip can reach both blocks.', block: 'A block is flat, so it does not roll.' };
-// Which step is it? One thing a child does, heard, and the three steps by name. Keyed by the step.
+// Which step is it? One thing a child does, heard, and the three steps by name. Keyed by the thing done.
 const OO9_STEP_NAME = { plan: 'Plan', build: 'Build', test: 'Test' };
-const OO9_STEP_DOES = { plan: ['draws the bridge on paper.', 'draws two blocks and a strip on paper.'], build: ['puts the strip on top of the two blocks.', 'puts two blocks on the floor for the bridge.'], test: ['puts the truck on the bridge, to see if it holds.', 'puts the truck on the bridge, and looks.'] };
+const OO9_STEP_DOES = { plan: ['draws the bridge on paper.', 'draws two blocks and a strip on paper.', 'draws the strip and the truck on paper.'], build: ['puts the strip on top of the two blocks.', 'puts two blocks on the floor for the bridge.', 'puts the strip from one block to the other.'], test: ['puts the truck on the bridge, to see if it holds.', 'puts the truck on the bridge, and looks.', 'puts the truck in the middle of the bridge.'] };
 const OO9_STEP_IS = { plan: 'We draw it first, before we build.', build: 'We put the parts together.', test: 'We try it, to see if it holds.' };
 const OO9_STEP_NOT = { plan: 'is when we draw it, before we build.', build: 'is when we put the parts together.', test: 'is when we try it, to see if it holds.' };
-function oo9StepQ(rng) { const s = pick(rng, OO9_STEP); const who = pick(rng, OO9_WHO.slice(0, 2)); const does = pick(rng, OO9_STEP_DOES[s]);
-  return oo9Ask(rng, { story: `Listen. ${who} ${does}`, prompt: 'Which step is it?', choices: OO9_STEP.map((x) => OO9_STEP_NAME[x]), answer: OO9_STEP_NAME[s], key: `oo9 step ${s}`, explain: `${OO9_STEP_NAME[s]}. ${OO9_STEP_IS[s]}`,
+function oo9StepQ(rng) { const s = pick(rng, OO9_STEP); const who = pick(rng, OO9_WHO.slice(0, 2)); const n = randInt(rng, 0, 2); const does = OO9_STEP_DOES[s][n];
+  return oo9Ask(rng, { story: `Listen. ${who} ${does}`, prompt: 'Which step is it?', choices: OO9_STEP.map((x) => OO9_STEP_NAME[x]), answer: OO9_STEP_NAME[s], key: `oo9 step ${s} ${n}`, explain: `${OO9_STEP_NAME[s]}. ${OO9_STEP_IS[s]}`,
     whyNot: Object.fromEntries(OO9_STEP.filter((x) => x !== s).map((x) => [OO9_STEP_NAME[x], { name: OO9_STEP_NAME[x], why: OO9_STEP_NOT[x] }])) }); }
 // What comes first? What comes next? The order of the steps, with a test that did not work and the change after it. Two pictures of steps;
 // a step that could fairly come there too (planning again after a test) is never the wrong one. Keyed by the place in the order.
@@ -46896,19 +46901,23 @@ function oo9NextQ(rng) { const r = pick(rng, OO9_ORDER); const who = pick(rng, O
 // child who always taps the truck up high, or always the fallen one, is right half the time. Keyed by the design.
 function oo9Test(rng) { const d = rng() < 0.5 ? 'good' : pick(rng, OO9_BAD); const T = OO9_TESTS[d]; const who = pick(rng, OO9_WHO); const h = oo9Holds(d); const a = oo9T(`${d}.${h ? 'holds' : 'fails'}`); const b = oo9T(`${d}.${h ? 'fails' : 'holds'}`); const many = who.includes(' and ');
   return oo9Ask(rng, { story: `${T.set} ${who} ${many ? 'test' : 'tests'} the bridge with the truck.`, prompt: 'Which picture shows what happened?', choices: [a, b], answer: a, key: `oo9 test ${d}`, across: acrossBanks('test', ['change', 'yesno'], [`design ${d}`]), explain: T.did,
-    whyNot: { [b]: { name: h ? 'The strip sagging' : 'The truck up on the strip', why: h ? 'would mean it bends, but a folded strip is hard to bend.' : `would mean the bridge holds, but ${T.but}.` } } }); }
+    whyNot: { [b]: { name: h ? 'A strip that sags' : 'The truck up on the strip', why: h ? 'would mean it bends, but a folded strip is hard to bend.' : `would mean the bridge holds, but ${T.but}.` } } }); }
 // What should they change? A test that did not work, heard and shown, and three changes, one that answers what went wrong. Keyed by the design.
 function oo9ChangeQ(rng) { const d = pick(rng, OO9_BAD); const T = OO9_TESTS[d]; const who = pick(rng, OO9_WHO); const c = OO9_BRIDGES[d].change; const wrong = shuffle(rng, Object.keys(T.no)).slice(0, 2); const tok = (x) => oo9T(`to.${x}`);
   return oo9Ask(rng, { story: `${who} ${who.includes(' and ') ? 'test' : 'tests'} the bridge. ${T.did}`, prompt: 'What should they change?', show: `${d}.fails`, choices: [c, ...wrong].map(tok), answer: tok(c), key: `oo9 change ${d}`, across: acrossBanks('change', ['test'], [`design ${d}`]), explain: `${OO9_CHANGE_NAME[c]}. ${OO9_CHANGE_WHY[c]}`,
-    whyNot: Object.fromEntries(wrong.map((x) => [tok(x), { name: { fold: 'A fold', close: 'Moving the blocks closer', block: 'A new block', paint: 'Paint' }[x], why: T.no[x] }])) }); }
+    whyNot: Object.fromEntries(wrong.map((x) => [tok(x), { name: { fold: 'A fold', close: 'The blocks closer together', block: 'A block for the ball', paint: 'Paint' }[x], why: T.no[x] }])) }); }
 // Yes or no, two kinds. A test's picture (two thirds of the time): Did the test work? Does the bridge need a change? Each is Yes over one
-// kind of picture and No over the other, half the time each. And the order of the steps, asked the right way round and turned round.
+// kind of picture and No over the other. The bridge that holds is drawn a little more often than half, since it is one bridge and the ones
+// that do not work are three, so in a triple dose it is used up first; as dealt, each answer comes close to half the time. And the order of the steps, asked the right way round and turned round.
 const OO9_STEP_YN = [{ k: 'plan', q: 'Do we plan first, and then build?', yes: true }, { k: 'plan', q: 'Do we build first, and then plan?', yes: false }, { k: 'test', q: 'Do we build first, and then test?', yes: true }, { k: 'test', q: 'Do we test first, and then build?', yes: false }];
 const OO9_STEP_YN_SAY = { plan: ['We plan first, before we build.', 'the plan comes before we build'], test: ['We build first, and then we test.', 'we need a bridge before we can test it'] };
+// A question about a test steps aside for a test already told, and for what a change question told: the picture of a bridge that does not
+// work tells it does not. A bridge that holds is told by no change, so it steps aside with one of the three by chance (twin), and what is
+// left is as even as before.
 function oo9YesNo4(rng) { if (rng() < 1 / 3) { const r = pick(rng, OO9_STEP_YN); const [say, but] = OO9_STEP_YN_SAY[r.k]; const wrong = r.yes ? 'No' : 'Yes'; const [x, y] = r.k === 'plan' ? ['plan', 'build'] : ['build', 'test'];
     return oo9Ask(rng, { prompt: r.q, choices: ['Yes', 'No'], answer: r.yes ? 'Yes' : 'No', key: `oo9 yesno order ${r.k}`, across: acrossBanks('yesno', ['order'], [`order ${r.k}`]), explain: `${r.yes ? 'Yes' : 'No'}. ${say}`, whyNot: { [wrong]: { name: wrong, why: r.yes ? `would mean we do not ${x} first, but ${but}.` : `would mean we ${y} first, but ${but}.` } } }); }
-  const d = rng() < 0.5 ? 'good' : pick(rng, OO9_BAD); const h = oo9Holds(d); const work = rng() < 0.5; const yes = work === h; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes'; const T = OO9_TESTS[d]; const means = work ? ['the test did not work', 'the test did work'] : ['the bridge does not need a change', 'the bridge needs a change'];
-  return oo9Ask(rng, { prompt: work ? 'Did the test work?' : 'Does the bridge need a change?', show: `${d}.${h ? 'holds' : 'fails'}`, choices: ['Yes', 'No'], answer, key: `oo9 yesno ${d}`, across: acrossBanks('yesno', ['test'], [`design ${d}`]), explain: `${answer}. ${T.did}`,
+  const d = rng() < 0.61 ? 'good' : pick(rng, OO9_BAD); const h = oo9Holds(d); const twin = h ? pick(rng, OO9_BAD) : d; const work = rng() < 0.5; const yes = work === h; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes'; const T = OO9_TESTS[d]; const means = work ? ['the test did not work', 'the test did work'] : ['the bridge does not need a change', 'the bridge needs a change'];
+  return oo9Ask(rng, { prompt: work ? 'Did the test work?' : 'Does the bridge need a change?', show: `${d}.${h ? 'holds' : 'fails'}`, choices: ['Yes', 'No'], answer, key: `oo9 yesno ${d}`, across: { saysFirstOf: [`yesno: design ${d}`], asksFirstOf: [`test: design ${d}`, `change: design ${twin}`] }, explain: `${answer}. ${T.did}`,
     whyNot: { [wrong]: { name: wrong, why: `would mean ${means[yes ? 0 : 1]}, but ${T.but}.` } } }); }
 Object.assign(GENERATORS, {
   'p3-fixit-problem': (rng) => oo9Which(rng), 'p3-fixit-which': (rng) => oo9Fixer(rng), 'p3-fixit-worked': (rng) => oo9Worked(rng), 'p3-fixit-next': (rng) => oo9Next(rng), 'p3-fixit-yesno': (rng) => oo9YesNo3(rng),

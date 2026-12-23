@@ -47325,13 +47325,13 @@ const OO4_PEOPLE = 'is one of the people';
 function oo4Into(rng) { const r = pick(rng, OO4_GROWS); const others = oo4Two(rng, OO4_GROWS, r); const a = oo4Tile(r[1]);
   return { type: 'choice', story: null, prompt: `What will ${oo4The(r[0])} grow into?`, choices: shuffle(rng, [a, ...others.map((x) => oo4Tile(x[1]))]), answer: a, aboutWords: [`oo4 life ${r[0]}`], ...acrossBanks('into', ['yesno'], [`life ${r[0]}`]),
     explain: `${oo4TheCap(r[1])}. ${oo4GrowInto(r)}`, visual: { kind: 'life', show: r[0] }, explainVisual: null,
-    whyNot: Object.fromEntries(others.map((x) => [oo4Tile(x[1]), { name: oo4TheCap(x[1]), why: `${x[0] === 'baby' ? OO4_PEOPLE : `was ${oo4A(x[0])} once`}, and this is ${oo4A(r[0])}.` }])), alsoRight: [] }; }
+    whyNot: Object.fromEntries(others.map((x) => [oo4Tile(x[1]), { name: oo4TheCap(x[1]), why: (x[0] === 'baby' ? OO4_PEOPLE : `was ${oo4A(x[0])} once`) + `, and this is ${oo4A(r[0])}.` }])), alsoRight: [] }; }
 // Which one was the cat when it was little? The grown one above, and three little ones.
 const oo4It = (t) => (t === 'grownup' ? 'she' : /-b$/.test(t) ? 'he' : 'it');
 function oo4From(rng) { const r = pick(rng, OO4_GROWS); const others = oo4Two(rng, OO4_GROWS, r); const a = oo4Tile(r[0]);
   return { type: 'choice', story: null, prompt: `Which one was ${oo4The(r[1])} when ${oo4It(r[1])} was little?`, choices: shuffle(rng, [a, ...others.map((x) => oo4Tile(x[0]))]), answer: a, aboutWords: [`oo4 life ${r[0]}`], ...acrossBanks('from', ['yesno'], [`life ${r[0]}`]),
     explain: `${oo4TheCap(r[0])}. ${oo4GrowInto(r)}`, visual: { kind: 'life', show: r[1] }, explainVisual: null,
-    whyNot: Object.fromEntries(others.map((x) => [oo4Tile(x[0]), { name: oo4TheCap(x[0]), why: `${x[0] === 'baby' ? OO4_PEOPLE : `grows into ${oo4A(x[1])}`}, and this is ${oo4A(r[1])}.` }])), alsoRight: [] }; }
+    whyNot: Object.fromEntries(others.map((x) => [oo4Tile(x[0]), { name: oo4TheCap(x[0]), why: (x[0] === 'baby' ? OO4_PEOPLE : `grows into ${oo4A(x[1])}`) + `, and this is ${oo4A(r[1])}.` }])), alsoRight: [] }; }
 // Which one is the baby? Which one is all grown up? A little one and a grown one, of one kind or of two, each asked half the time; the seed
 // is left out, since nobody calls a seed a baby. Keyed by the two and the way asked.
 const OO4_BABIES = OO4_GROWS.filter((r) => r[0] !== 'seed');

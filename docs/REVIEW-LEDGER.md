@@ -2,7 +2,7 @@
 
 Generated 2026-12-23 by tools/review-ledger.mjs. What Mikey wants from the review is in docs/FABLE-REVIEW.md; this file is the work list, in order. To mark an item reviewed, add its key to "reviewed" in docs/review-status.json with the pass that did it (keys look like module:saving-investing-and-risk, course-story:econ-9, game:dots-kite, wonder:w-grown-the-rumor), then run the tool again.
 
-Reviewed to the full standard so far: 285 of 1698 items; first pass only (accuracy, punctuation, audio tags): 0 (815 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 479 Wonder questions). Colons today: 2170 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
+Reviewed to the full standard so far: 285 of 1700 items; first pass only (accuracy, punctuation, audio tags): 0 (817 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 479 Wonder questions). Colons today: 2170 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
 
 ## 1. Every module, in review order (pre-K first, then up through college)
 
@@ -56,6 +56,7 @@ Reviewed to the full standard so far: 285 of 1698 items; first pass only (accura
 |  | PK3 | Very first steps | Try it and see (`try-it-and-see`) | 0 | none |  | p3-tryit-after, p3-tryit-before, p3-tryit-how, p3-tryit-step, p3-tryit-yesno |
 |  | PK3 | Very first steps | Babies grow up (`babies-grow-up`) | 0 | none |  | p3-grow-into, p3-grow-from, p3-grow-who, p3-grow-told, p3-grow-yesno |
 |  | PK3 | Very first steps | Care for a living thing (`care-for-a-living-thing`) | 0 | none |  | p3-care-need, p3-care-gentle, p3-care-which, p3-care-yesno, p3-care-told |
+|  | PK3 | Very first steps | Care for the outdoors (`care-for-the-outdoors`) | 0 | none |  | p3-out-which, p3-out-where, p3-out-next, p3-out-yesno, p3-out-told |
 |  | PK3 | Very first steps | Count to ten (`count-to-ten`) | 0 | The basket car (S4347) | 0 | p3-ten-after, p3-ten-missing, p3-ten-right, p3-ten-who, p3-ten-yesno |
 |  | PK3 | Very first steps | Quick look (`quick-look`) | 1 | Before they melt (S4357) | 0 | p3-quick-dots, p3-quick-mixed, p3-quick-things, p3-quick-shapes, p3-quick-yesno |
 |  | PK3 | Very first steps | Show how many (`show-how-many`) | 1 | What his hand said (S4367) | 0 | p3-show-hand, p3-show-things, p3-show-same, p3-show-not, p3-show-yesno |
@@ -151,6 +152,7 @@ Reviewed to the full standard so far: 285 of 1698 items; first pass only (accura
 |  | PK4 | First steps | Guess, then try (`guess-then-try`) | 0 | none |  | p4-guess-which, p4-guess-after, p4-guess-sort, p4-guess-right, p4-guess-yesno |
 |  | PK4 | First steps | How living things change (`how-living-things-change`) | 1 | none |  | p4-life-next, p4-life-before, p4-life-first, p4-life-young, p4-life-yesno |
 |  | PK4 | First steps | What living things need (`what-living-things-need`) | 0 | none |  | p4-need-give, p4-need-missing, p4-need-three, p4-need-shelter, p4-need-yesno |
+|  | PK4 | First steps | Use it again (`use-it-again`) | 0 | none |  | p4-again-way, p4-again-bin, p4-again-become, p4-again-saves, p4-again-yesno |
 |  | PK4 | First steps | Count to thirty (`count-to-thirty`) | 0 | The wobbly flamingo (S4352) | 0 | p4-thirty-next, p4-thirty-after, p4-thirty-missing, p4-thirty-right, p4-thirty-yesno |
 |  | PK4 | First steps | Quick look to six (`quick-look-six`) | 2 | Into the tunnel (S4362) | 0 | p4-quick-dots, p4-quick-mixed, p4-quick-parts, p4-quick-things, p4-quick-yesno |
 |  | PK4 | First steps | Show it to ten (`show-ten`) | 1 | A bucket of leaves (S4372) | 0 | p4-show-hand, p4-show-things, p4-show-same, p4-show-not, p4-show-yesno |

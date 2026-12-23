@@ -185,10 +185,13 @@ month.
 
 ## Where the material comes from
 
-Every module maps to published standards, and that map is a test in the codebase
-that fails while any standard in a grade marked ready has no module. Since pass ON
-each plan from kindergarten to grade 12 lists every standard of the Texas sections it
-cites, and one that no lesson teaches yet shows as not yet covered. The frameworks:
+Every module maps to published standards, and that map is a test in the codebase that
+fails while any standard in a grade marked ready has no module. Since pass ON every
+content standard of the Texas sections that the kindergarten to grade 12 plans cite is
+listed, in the plan of its own subject or in the elective that teaches it: grade 1's
+money standards, for example, are in the Business and Economics plans. A standard that
+no lesson teaches yet shows as not yet covered. Most process standards, the ways of
+working that every lesson practices, are left off the list. The frameworks:
 
 - **Texas**: the Texas Essential Knowledge and Skills (TEKS) for kindergarten to 12,
   and the Texas Prekindergarten Guidelines for pre-K, quoted since pass MR as the 2027

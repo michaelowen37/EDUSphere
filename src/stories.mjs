@@ -9965,6 +9965,39 @@ STORIES['the-right-science-tool'] = {
     '[slowly, warmly] Each tool answers its own question. First ask what you want to find out, and then pick the tool.',
   ],
 };
+// Pass OO (writer WA1). What is in the bag? (i-wonder-pk3, Ask a question): a grandma comes home with a big paper bag, folded shut.
+// The boy tells her two things about it, the bag is bumpy and the bag smells good, and she agrees with each, so he still does not
+// know what is in it: telling says what we see, and it does not ask. Then he asks, and each asking word brings its own kind of
+// answer: what, a thing (warm bread); where, a place (the bakery by the park); who, people (you and me, and Grandpa too). He says the
+// turn himself: when I ask, I find out. Nothing in a picture shows the bread before he asks: the bag stays folded shut in the first
+// two. It is not the lesson's own brown box, nor All done! (one-cat-two-cats). Safety: soft bread, torn off for him by his grandma,
+// at the kitchen table. Beckett is a one-off of this story.
+STORIES['i-wonder-pk3'] = {
+  about: 'a big paper bag folded shut, a boy who tells two things about it and learns nothing, and the three questions that find out',
+  more: [{ serial: 'S4528', after: 1, alt: 'The boy up on his toes with his nose near the big paper bag, still folded shut, his grandma sitting beside him at the table' }, { serial: 'S4529', after: 3, alt: 'The grandma holding the big paper bag open and tipped toward the boy, a round loaf of warm bread inside it, the boy\'s mouth wide open' }, { serial: 'S4530', after: 5, alt: 'The grandma laughing with one hand on her chest, the boy holding up one finger as he asks, the round loaf of bread on the table between them' }, { serial: 'S4531', after: 6, alt: 'The grandma handing the boy a soft piece of warm bread, the boy smiling up at her, the round loaf on the table' }],
+  title: 'What is in the bag?', art: 'S4527', cast: [],
+  alt: 'A grandma setting a big paper bag, folded shut at the top, on a kitchen table, a small boy looking up at it',
+  words: [
+    'Grandma came home with a big paper bag, folded shut at the top. She set it on the kitchen table and smiled at Beckett.',
+    'Beckett walked all the way around the table. The bag is bumpy, he said. Yes, it is, said Grandma, and she sat down beside him.',
+    'The bag smells good, he said. Yes, it does! said Grandma. Beckett had told her two things, and he still did not know what was in the bag.',
+    'So this time, Beckett asked a question. What is in the bag? he said. Warm bread! said Grandma, and she opened the bag to show him.',
+    'Now Beckett had more questions. Where did the bread come from? he asked. It came from the bakery by the park, said Grandma, where the baker made it this morning.',
+    'Who is it for? he asked. Grandma laughed. It is for you and me, she said, and for Grandpa too.',
+    'She tore off a soft, warm piece for him. When I ask, I find out! said Beckett.',
+    'When we want to know, we can ask and find out. Every real question is a good one.',
+  ],
+  audio: [
+    '[warmly] Grandma came home with a big paper bag, folded shut at the top. [calmly] She set it on the kitchen table and smiled at Beckett.',
+    '[calmly] Beckett walked all the way around the table. [in a high, eager voice, curious] The bag is bumpy, he said. [in a soft, merry voice, cheerful] Yes, it is, said Grandma, and she sat down beside him.',
+    '[in a high, eager voice, hopeful] The bag smells good, he said. [in a soft, merry voice, playful] Yes, it does! said Grandma. [slowly] Beckett had told her two things, and he still did not know what was in the bag.',
+    '[pause] [calmly] So this time, Beckett asked a question. [in a high, eager voice, curious] What is in the bag? he said. [in a soft, merry voice, delighted] Warm bread! said Grandma, and she opened the bag to show him.',
+    '[calmly] Now Beckett had more questions. [in a high, eager voice, curious] Where did the bread come from? he asked. [in a soft, merry voice, warmly] It came from the bakery by the park, said Grandma, where the baker made it this morning.',
+    '[in a high, eager voice, curious] Who is it for? he asked. [calmly] Grandma laughed. [in a soft, merry voice, kindly] It is for you and me, she said, and for Grandpa too.',
+    '[warmly] She tore off a soft, warm piece for him. [in a high, eager voice, delighted] When I ask, I find out! said Beckett.',
+    '[slowly, warmly] When we want to know, we can ask and find out. Every real question is a good one.',
+  ],
+};
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

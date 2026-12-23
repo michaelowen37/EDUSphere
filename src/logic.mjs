@@ -48223,7 +48223,7 @@ const OP4_HAND_WHY = { heart: 'is for a pledge.', lips: 'means no talking.', up:
 function op4Hand(rng) { const at = pick(rng, Object.keys(OP4_HAND_SAY)); const r = pick(rng, OP4_HAND.filter((x) => x.at === at));
   return op4Ask(rng, { story: r.story, prompt: 'Where does her hand go?', answer: op4T(`hand.${at}`), key: `op4 hand ${r.story}`, explain: OP4_HAND_SAY[at], wrong: Object.keys(OP4_HAND_SAY).filter((x) => x !== at).map((x) => [op4T(`hand.${x}`), op4Cap(op4Name(`hand.${x}`)), OP4_HAND_WHY[x]]) }); }
 // What each of Beatriz's three acts is asked by, and what is so of its picture.
-const OP4_SAY = { ask: 'Is Beatriz saying a pledge?', say: 'Beatriz says a pledge out loud, with her hand over her heart.', is: 'Beatriz is saying a pledge', not: 'Beatriz is not saying a pledge', but: 'she says it with her hand over her heart' };
+const OP4_SAY = { ask: 'Is Beatriz saying a pledge?', say: 'Beatriz says a pledge out loud, with her hand over her heart.', is: 'Beatriz is saying a pledge', not: 'Beatriz is not saying a pledge', but: 'her hand is over her heart' };
 const OP4_ACT = { 'say.us': OP4_SAY, 'say.tx': OP4_SAY, quiet: { ask: 'Is this a quiet time?', say: 'Beatriz does not talk, because it is a quiet time to think.', is: 'this is a quiet time', not: 'this is not a quiet time', but: 'Beatriz does not talk' }, sing: { ask: 'Is Beatriz singing a song?', say: 'Beatriz sings out loud, with music all around her.', is: 'Beatriz is singing a song', not: 'Beatriz is not singing a song', but: 'we see music all around her' } };
 // Yes or no, each kind two questions over two pictures; tells names what another bank of the round may already have told of each.
 const OP4_YN_FLAG = [

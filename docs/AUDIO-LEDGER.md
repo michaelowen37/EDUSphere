@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-23 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 20302 clips, 2,681,339 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 360 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-23 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 20352 clips, 2,690,357 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 365 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 15743 | 1,665,598 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 15793 | 1,674,616 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 15996 | 1,697,251 |
+| Pre-K to grade 2 | 16046 | 1,706,269 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -102,8 +102,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 | Kind | Clips |
 |---|---|
-| story title | 823 |
-| story | 5608 |
+| story title | 828 |
+| story | 5653 |
 | lesson line | 12487 |
 | long story title | 106 |
 | long story | 858 |
@@ -3510,6 +3510,66 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4602-5: [pause] [calmly] Tobias poked the strip, and it bent under one finger. [in a quiet, husky voice, thoughtful] It is too bendy, he said. [surprised] He pinched its long sides up and poked it again. Now it was hard to bend! Dad helped him press the folds.
 - S4602-6: [calmly] He had changed one thing, so he tested again. [delighted] He rolled the truck over the river to the other side, and the bridge held.
 - S4602-7: [slowly, warmly] A test that does not work is not bad. It tells us what to change.
+
+### Blue hands (S4637, places-at-school)
+
+- S4637-1: [warmly] One morning, Yelena and Mom went to visit a school. [calmly] Yelena had never been inside one, and every place in it was new.
+- S4637-2: [cheerful] A teacher set out blue paint, and Yelena painted with her fingers. [surprised] Soon her hands were blue all over!
+- S4637-3: [in a tiny, piping voice, worried] I need to wash, she said. But where? [calmly] She did not know this room at all. [in a soft, low voice, gently] What does a place for washing have? asked Mom.
+- S4637-4: [in a tiny, piping voice, thoughtful] Soap and water, said Yelena. [calmly] So she held her blue hands up high, and she looked all around.
+- S4637-5: [slowly] She saw a place with big blocks, but there was no soap. She saw a place with lots of books, but there was no water.
+- S4637-6: [calmly] She saw hooks with little coats on them. No soap, and no water! [pause] [surprised] Then, by the window, she saw a bottle of soap, and a tap for water beside it.
+- S4637-7: [in a tiny, piping voice, joyful] The sink! said Yelena. [cheerful] She washed with Mom right beside her, and the blue ran off her hands.
+- S4637-8: [calmly] Then Yelena looked back at the room. [in a tiny, piping voice, proud] Blocks, books and hooks, she said. I know where everything is now!
+- S4637-9: [slowly, warmly] We wash our hands at the sink. The one with soap and water is the sink!
+
+### By the brown dog (S4642, hills-rivers-and-parks)
+
+- S4642-1: [warmly] Viggo and Dad spread their blanket in the big park. [calmly] Mom was coming to meet them, and soon Dad's phone rang.
+- S4642-2: [in a light, laughing voice, cheerful] Where are you? asked Mom. [calmly] Dad held the phone out, and he said, [in a deep, calm voice, kindly] You tell her, Viggo.
+- S4642-3: [calmly] Viggo looked around. [in a quick, husky voice, sure of himself] We are by the brown dog! he said. [calmly] But just then, the dog trotted off after a ball. [in a light, laughing voice, playful] I see lots of dogs! said Mom.
+- S4642-4: [in a quick, husky voice, eager] We are under the cloud that looks like a fish! said Viggo. [slowly] Then the wind pulled the fish into a long white snake, and it floated away.
+- S4642-5: [calmly] Viggo frowned. [in a quick, husky voice, thoughtful] The dog moved, and the cloud moved, he said. I need something that stays!
+- S4642-6: [pause] [calmly] He turned all the way around, and then he pointed up over the trees. [in a quick, husky voice, joyful] Mom, look for the tall water tower! he said. It is easy to see, and it stays in one place. We are right in front of it!
+- S4642-7: [cheerful] Soon Mom came across the grass with her eyes on the tower. [in a light, laughing voice, proud] You picked a good landmark, she said, [warmly] and she hugged him.
+- S4642-8: [slowly, warmly] A landmark is something that is easy to see and stays in one place. It helps us know where we are.
+
+### Where is Bun? (S4647, find-it-on-a-map)
+
+- S4647-1: [warmly] Bun the toy rabbit was hiding. [calmly] Grandma had hidden him, and now she handed Roxana a sheet of paper.
+- S4647-2: [in a warm, crackly voice, playful] This is a map of our front room, said Grandma. It is a picture of the room from above. The star shows where Bun is.
+- S4647-3: [cheerful] Roxana was in too much of a hurry for a map. She dropped it on the rug and peeked under the table. [calmly] She looked along the shelf. [surprised] No Bun!
+- S4647-4: [slowly] So she flopped down by the paper and looked again. [in a bright, bouncy voice, thoughtful] This big round shape is the rug, she said. This one has a chair on each side, so it is the table!
+- S4647-5: [calmly] But the star sat next to a little gap in the wall, and Roxana frowned at it.
+- S4647-6: [pause] [in a bright, bouncy voice, thoughtful] An opening in the wall, she said slowly. [calmly] Then she jumped up. [in a bright, bouncy voice, joyful] The door! said Roxana. The star is next to the door!
+- S4647-7: [cheerful] She ran to the door and looked next to it. [surprised] Her rain boots stood there, and two long ears poked out of one.
+- S4647-8: [in a bright, bouncy voice, delighted] There you are! said Roxana, [warmly] and she hugged him. [in a bright, bouncy voice, eager] Grandma, will you hide him again?
+- S4647-9: [slowly, warmly] A map is a picture of a place from above! It shows us where things are.
+
+### Wait for the wind (S4652, our-flags-and-our-promise)
+
+- S4652-1: [warmly] Outside the library, Stellan and Grandpa stopped under two tall poles. [calmly] A flag hung at the top of each one.
+- S4652-2: [slowly] There was no wind at all. Both flags hung straight down in soft folds of red, white and blue.
+- S4652-3: [in a slow, rumbly voice, playful] Which one is the Texas flag? asked Grandpa. [calmly] Stellan pointed at one pole, and then at the other one.
+- S4652-4: [in a clear, eager voice, puzzled] They look just the same, he said. Red, white and blue on this one, and red, white and blue on that one! [in a clear, eager voice, thoughtful] I need them to open up.
+- S4652-5: [in a slow, rumbly voice, kindly] Then we will wait for the wind, said Grandpa. [pause] [calmly] So they waited, and at last the leaves began to shake. [surprised] The two flags lifted and opened wide.
+- S4652-6: [in a clear, eager voice, joyful] Stars! shouted Stellan. That one has many little stars, and that one has just one big star!
+- S4652-7: [in a slow, rumbly voice, kindly] Now you can tell, said Grandpa. Just one star is the Texas flag, for our state. Many stars is the United States flag, for our whole country.
+- S4652-8: [calmly] The wind dropped, and the flags hung down again, but Stellan still knew which was which. [in a clear, eager voice, cheerful] Hello, many stars, and hello, one star! he said.
+- S4652-9: [slowly, warmly] Many stars, the United States flag. Just one star, the Texas flag!
+
+### One more game (S4657, our-class-votes)
+
+- S4657-1: [warmly] There was time for one more game before supper. [calmly] Twyla wanted hide-and-seek, but her brother and her cousin wanted freeze dance.
+- S4657-2: [in a kind, steady voice, cheerful] We can vote, said her aunt, so hands up for freeze dance! [calmly] Two hands went up and came down. [in a kind, steady voice, cheerful] Hands up for hide-and-seek!
+- S4657-3: [slowly] Twyla wanted to win so much that she put up both her hands.
+- S4657-4: [in a kind, steady voice, puzzled] Two votes for each game, said her aunt. But how can that be, when I see only three children?
+- S4657-5: [pause] [calmly] Twyla looked up at her hands. [in a small, sure voice, thoughtful] One, two, she counted, [calmly] and her cheeks went pink.
+- S4657-6: [in a small, sure voice, gently] I have two votes, she said, and that is not fair. [calmly] Then she put one hand down.
+- S4657-7: [in a loud, cheerful voice, sure of himself] Now hide-and-seek has one vote, said her brother. Two is more than one, so freeze dance won!
+- S4657-8: [gently] Twyla's chin wobbled. [in a kind, steady voice, gently] It is all right to be sad, said her aunt, [calmly] and she gave Twyla a squeeze. [in a kind, steady voice, gently] Hide-and-seek can have a turn another day.
+- S4657-9: [cheerful] The music started, and everybody danced. [surprised] When it stopped, Twyla froze with one foot in the air, and she laughed. [warmly] The next day, hide-and-seek had its turn.
+- S4657-10: [slowly, warmly] One friend, one vote! The one with more votes wins, and the other one can have a turn another day.
 
 ### The glitter (S1226, washing-hands)
 

@@ -2,7 +2,7 @@
 
 Generated 2026-12-23 by tools/review-ledger.mjs. What Mikey wants from the review is in docs/FABLE-REVIEW.md; this file is the work list, in order. To mark an item reviewed, add its key to "reviewed" in docs/review-status.json with the pass that did it (keys look like module:saving-investing-and-risk, course-story:econ-9, game:dots-kite, wonder:w-grown-the-rumor), then run the tool again.
 
-Reviewed to the full standard so far: 285 of 1735 items; first pass only (accuracy, punctuation, audio tags): 0 (834 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 497 Wonder questions). Colons today: 2172 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
+Reviewed to the full standard so far: 285 of 1740 items; first pass only (accuracy, punctuation, audio tags): 0 (834 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 502 Wonder questions). Colons today: 2172 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
 
 ## 1. Every module, in review order (pre-K first, then up through college)
 
@@ -63,7 +63,7 @@ Reviewed to the full standard so far: 285 of 1735 items; first pass only (accura
 |  | PK3 | Very first steps | People I know (`people-i-know`) | 0 | none |  | p3-folk-which, p3-folk-same, p3-folk-photo, p3-folk-missing, p3-folk-yesno |
 |  | PK3 | Very first steps | Things my family does (`things-my-family-does`) | 0 | none |  | p3-fam-sort, p3-fam-have, p3-fam-day, p3-fam-with, p3-fam-yesno |
 |  | PK3 | Very first steps | At the store (`at-the-store`) | 0 | none |  | p3-shop-who, p3-shop-next, p3-shop-where, p3-shop-sells, p3-shop-yesno |
-|  | PK3 | Very first steps | Places at school (`places-at-school`) | 0 | none |  | p3-school-which, p3-school-go, p3-school-do, p3-school-told, p3-school-yesno |
+|  | PK3 | Very first steps | Places at school (`places-at-school`) | 0 | Blue hands (S4637) | 0 | p3-school-which, p3-school-go, p3-school-do, p3-school-told, p3-school-yesno |
 |  | PK3 | Very first steps | Count to ten (`count-to-ten`) | 0 | The basket car (S4347) | 0 | p3-ten-after, p3-ten-missing, p3-ten-right, p3-ten-who, p3-ten-yesno |
 |  | PK3 | Very first steps | Quick look (`quick-look`) | 1 | Before they melt (S4357) | 0 | p3-quick-dots, p3-quick-mixed, p3-quick-things, p3-quick-shapes, p3-quick-yesno |
 |  | PK3 | Very first steps | Show how many (`show-how-many`) | 1 | What his hand said (S4367) | 0 | p3-show-hand, p3-show-things, p3-show-same, p3-show-not, p3-show-yesno |
@@ -166,10 +166,10 @@ Reviewed to the full standard so far: 285 of 1735 items; first pass only (accura
 |  | PK4 | First steps | How families celebrate (`alike-and-different-families`) | 0 | none |  | p4-fam-whose, p4-fam-what, p4-fam-both, p4-fam-alike, p4-fam-yesno |
 |  | PK4 | First steps | What people need (`what-people-need`) | 0 | none |  | p4-basic-kind, p4-basic-now, p4-basic-why, p4-basic-not, p4-basic-yesno |
 |  | PK4 | First steps | Things we buy, help we pay for (`things-we-buy`) | 0 | none |  | p4-buy-which, p4-buy-who, p4-buy-what, p4-buy-from, p4-buy-yesno |
-|  | PK4 | First steps | Hills, rivers and parks (`hills-rivers-and-parks`) | 0 | none |  | p4-land-which, p4-land-tell, p4-land-model, p4-land-mark, p4-land-yesno |
-|  | PK4 | First steps | Find it on a map (`find-it-on-a-map`) | 0 | none |  | p4-map-thing, p4-map-find, p4-map-where, p4-map-room, p4-map-yesno |
-|  | PK4 | First steps | Two flags and a promise (`our-flags-and-our-promise`) | 0 | none |  | p4-flag-which, p4-flag-look, p4-pledge-now, p4-pledge-hand, p4-flag-yesno |
-|  | PK4 | First steps | Our class votes (`our-class-votes`) | 0 | none |  | p4-vote-won, p4-vote-count, p4-vote-after, p4-vote-fair, p4-vote-yesno |
+|  | PK4 | First steps | Hills, rivers and parks (`hills-rivers-and-parks`) | 0 | By the brown dog (S4642) | 0 | p4-land-which, p4-land-tell, p4-land-model, p4-land-mark, p4-land-yesno |
+|  | PK4 | First steps | Find it on a map (`find-it-on-a-map`) | 0 | Where is Bun? (S4647) | 0 | p4-map-thing, p4-map-find, p4-map-where, p4-map-room, p4-map-yesno |
+|  | PK4 | First steps | Two flags and a promise (`our-flags-and-our-promise`) | 0 | Wait for the wind (S4652) | 0 | p4-flag-which, p4-flag-look, p4-pledge-now, p4-pledge-hand, p4-flag-yesno |
+|  | PK4 | First steps | Our class votes (`our-class-votes`) | 0 | One more game (S4657) | 0 | p4-vote-won, p4-vote-count, p4-vote-after, p4-vote-fair, p4-vote-yesno |
 |  | PK4 | First steps | Count to thirty (`count-to-thirty`) | 0 | The wobbly flamingo (S4352) | 0 | p4-thirty-next, p4-thirty-after, p4-thirty-missing, p4-thirty-right, p4-thirty-yesno |
 |  | PK4 | First steps | Quick look to six (`quick-look-six`) | 2 | Into the tunnel (S4362) | 0 | p4-quick-dots, p4-quick-mixed, p4-quick-parts, p4-quick-things, p4-quick-yesno |
 |  | PK4 | First steps | Show it to ten (`show-ten`) | 1 | A bucket of leaves (S4372) | 0 | p4-show-hand, p4-show-things, p4-show-same, p4-show-not, p4-show-yesno |
@@ -1735,6 +1735,11 @@ Reviewed to the full standard so far: 285 of 1735 items; first pass only (accura
 |  | `w-early-are-hands-a-tool` | A tool helps us do a job. Are your hands a tool? |
 |  | `w-early-two-ways-to-fix-it` | A long tube can reach the ball under the couch. A long broom can too. Is one way the best way? |
 |  | `w-early-without-a-plan` | We draw a plan before we build. Can you make something good with no plan? |
+|  | `w-early-book-in-my-bed` | The book corner has lots of books. You look at one book in your bed. Is your bed a book corner now? |
+|  | `w-early-can-a-person-be-a-landmark` | A landmark is easy to see, and it stays in one place. Can a person be a landmark? |
+|  | `w-early-cat-on-the-map` | A map shows where the rug and the table are. A cat walks all around the room. Can a map show where the cat is? |
+|  | `w-early-quiet-inside-my-head` | A moment of silence is a quiet time to think. Nobody talks. Is it quiet inside your head too? |
+|  | `w-early-vote-the-rain-away` | Friends can vote on which book to read. The one with more votes wins. Could they vote to make the rain stop? |
 |  | `w-growing-left-it-at-home` | You finished your homework and then left it at home. What would help next time? |
 |  | `w-growing-blamed-the-wrong-friend` | You blamed a friend for something, and then found out they did not do it. What now? |
 |  | `w-growing-one-small-lie` | You told a small lie to stay out of trouble, and now you have to keep remembering it. Was it worth it? |

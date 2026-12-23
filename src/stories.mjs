@@ -13730,6 +13730,9 @@ export const COLOR_PAGES = {
   // Care for a living thing's and What living things need's coloring pages (pass OO, engineer EA5).
   'care-for-a-living-thing': ['D393', 'A leafy plant in a pot on a low table beside a little watering can, and a cat sitting on the floor next to a full food bowl and a full water bowl, drawn as an outline to color'],
   'what-living-things-need': ['D394', 'A bird standing in the grass beside a small round pond, a tree with one big nest on its low branch, and a round sun and one puffy cloud above, drawn as an outline to color'],
+  // Find a way to fix it's and Plan it, build it, test it's coloring pages (pass OO, engineer EB4).
+  'find-a-way-to-fix-it': ['D401', 'A wide couch with a big round ball under it, and a long tube lying on the floor in front of the couch, drawn as an outline to color'],
+  'plan-build-test': ['D402', 'A toy truck on a little bridge, a flat strip lying across two big square blocks, with a big ball beside one block, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

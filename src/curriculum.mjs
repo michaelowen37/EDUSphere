@@ -597,7 +597,7 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK3.I.B.3.b', text: 'Child remains focused on engaging, teacher-led group activities for short periods of time (up to 10 minutes)', moduleIds: ['one-thing-at-a-time'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.6', text: 'Maintains focus and sustains attention with minimal adult support.', moduleIds: ['one-thing-at-a-time'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.7', text: 'Persists in tasks.', moduleIds: ['try-again'] },
-      { framework: 'CCSS', code: 'ELOF.P-ATL.9', text: 'Demonstrates flexibility in thinking and behavior.', moduleIds: ['try-again'] },
+      { framework: 'CCSS', code: 'ELOF.P-ATL.9', text: 'Demonstrates flexibility in thinking and behavior.', moduleIds: ['try-again', 'find-a-way-to-fix-it'] },
       // Pass OB (engineer A): Clean-up time and Classroom helpers, PK3 I.B.1.b, I.B.1.a in part and I.C.2 in part, and Head Start's P-ATL 3,
       // P-ATL 2 in part and P-SE 11 in part with their 36 to 48 month progressions (EARMARKS E12 and the 2027 map's row I, whose planned
       // topics were classroom jobs and materials), each code read in docs/standards and held word for word (the lessons' sources say how).
@@ -669,6 +669,9 @@ const PREK_TAUGHT = [
       // and What living things need (water, food, air and shelter, and a plant's water, light and air).
       { framework: 'TEKS', code: 'PK3.VI.C.3', text: 'Child explores caring for plants or animals with adult support.', moduleIds: ['care-for-a-living-thing'] },
       { framework: 'TEKS', code: 'PK3.VI.D.3', text: 'Child observes changes in weather, day and night, and seasons with support.', moduleIds: ['what-is-the-weather'] },
+      // Pass OO (engineer EB4): VI.E.2 at both ages, in part, by Find a way to fix it (a problem is something not working, and there is more than
+      // one way to fix it) and Plan it, build it, test it (one bridge planned, built and tested, one thing changed when a test does not work).
+      { framework: 'TEKS', code: 'PK3.VI.E.2', text: 'Child recognizes problems and explores various solutions.', moduleIds: ['find-a-way-to-fix-it'] },
       // Pass OO (engineer EA2): Ask a question, asking when we want to know, a sentence that asks and one that tells, and the asking words
       // what, where and who, each told by a tap, in part (the child's own asking aloud, which the app cannot hear, is the child's own, which
       // the turn asks for with a grown-up, EARMARKS E12), with Head Start's P-SCI 4 and P-ATL 11 at 36 to 48 months in part.
@@ -893,6 +896,7 @@ const PREK_TAUGHT = [
       // recognizing of the real days, nights, weather and seasons waits, EARMARKS E13); it joins the P-SCI 1 row below.
       { framework: 'TEKS', code: 'PK4.VI.C.3', text: 'Child recognizes how living organisms need water, food, air, and/or shelter to live and grow.', moduleIds: ['what-living-things-need'] },   // pass OO (engineer EA5), in part
       { framework: 'TEKS', code: 'PK4.VI.D.3', text: 'Child recognizes patterns and changes in weather, day and night, and seasons.', moduleIds: ['day-night-seasons'] },
+      { framework: 'TEKS', code: 'PK4.VI.E.2', text: 'Child plans, constructs, and tests simple structures to solve a problem.', moduleIds: ['plan-build-test'] },   // pass OO (engineer EB4), in part
       // Pass OO (engineer EA2): Ask about what you see, looking closely, saying what is seen and choosing the question that goes with it, with
       // what, where, who, why and how, each told by a tap, in part (the child's own asking from the child's own observations waits,
       // EARMARKS E13), with Head Start's P-SCI 4 and P-ATL 11 at 48 to 60 months in part.
@@ -904,7 +908,7 @@ const PREK_TAUGHT = [
       // wait, EARMARKS E13), with Head Start's P-SCI 4, 5 and 6 in part; it joins the P-SCI 6 row below.
       { framework: 'TEKS', code: 'PK4.VI.A.3', text: 'Child makes predictions and conducts simple investigations with support.', moduleIds: ['guess-then-try'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.4', text: 'Asks a question, gathers information, and makes predictions.', moduleIds: ['guess-then-try'] },
-      { framework: 'CCSS', code: 'ELOF.P-SCI.5', text: 'Plans and conducts investigations and experiments.', moduleIds: ['guess-then-try'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.5', text: 'Plans and conducts investigations and experiments.', moduleIds: ['guess-then-try', 'plan-build-test'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['colours', 'where-shadows-fall', 'sun-moon-clouds-stars', 'start-stop-turn', 'day-night-seasons', 'how-living-things-change', 'what-living-things-need'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['match-the-vehicles', 'match-the-things', 'match-the-land-animals', 'which-is-heavier', 'the-right-science-tool'] },
       // Pass OM (engineer E2): Reading a picture graph reads a graph's data, draws conclusions and communicates a result in a sentence, in part

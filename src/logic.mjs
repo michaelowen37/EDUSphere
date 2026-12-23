@@ -4675,7 +4675,7 @@ export function dotsTooClose(points, gap = DOT_GAP) {
 }
 // A pre-K screen is grouped by the skill being practised rather than by subject: a three-year-old
 // knows what colors are, not what mathematics is. Every other grade groups by subject as before.
-export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Finding out', 'Living things', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Finding out: pass OO (engineer EA1, VI.A.1's simple science tools, after Moving)   // Finding out: pass OO (VI.A's scientific inquiry, after Moving)   // Finding out: pass OO (engineer EA3, VI.A.3's simple investigations, after Moving)   // Living things: pass OO (engineer EA4, VI.C.2's babies that grow up and lives in order, after Moving)   // Living things: pass OO (engineer EA5, VI.C.3's care and needs of plants and animals, after Moving)   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
+export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Finding out', 'Living things', 'Building', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Building: pass OO (engineer EB4, VI.E.2's problems and solutions, after Living things)   // Finding out: pass OO (engineer EA1, VI.A.1's simple science tools, after Moving)   // Finding out: pass OO (VI.A's scientific inquiry, after Moving)   // Finding out: pass OO (engineer EA3, VI.A.3's simple investigations, after Moving)   // Living things: pass OO (engineer EA4, VI.C.2's babies that grow up and lives in order, after Moving)   // Living things: pass OO (engineer EA5, VI.C.3's care and needs of plants and animals, after Moving)   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
 // The experiments that belong under a lesson: those marked with its module id.
 export function experimentsForModule(moduleId) { return Object.values(EXPERIMENTS).flat().filter((e) => e.moduleId === moduleId); }
 // The play clock by age, the one place its numbers live: a coloring page or a game runs for playSecondsFor and then rests for
@@ -7593,6 +7593,63 @@ function PREK3_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.C.3 (explores caring for plants or animals with adult support.), in part, since the lesson teaches what a plant and a pet that live with people need from us, water for a plant whose soil is dry, food and clean water for a dog, a cat or a rabbit whose bowl is empty, a soft bed in a quiet place for a sleepy one, and a soft, gentle hand, with a grown-up each time, that we ask a grown-up first, never touch an animal we do not know, never pet one while it eats or sleeps, and wash our hands after, and that a toy needs no food and no water, and asks the child what a pet or a plant needs now, which pet we can pet and which we leave alone, which one needs food or water and which needs none, yes or no about a need, and which picture shows a bowl or a plant after a story heard, with a turn of the child\'s own to feel a plant\'s soil with a grown-up and water it when it is dry, while the child\'s own caring for a plant or an animal with a grown-up, which the app cannot see, waits (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes, by sight, a plant dry and wet and a pet beside a full or an empty bowl, while the other senses, the descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
     generators: ['p3-care-need', 'p3-care-gentle', 'p3-care-which', 'p3-care-yesno', 'p3-care-told'],
+  },
+  // Find a way to fix it (pass OO, engineer EB4; TEA's 2027 recommendations, PK3 VI.E.2, "recognizes problems and explores various
+  // solutions.", in part, with Head Start's P-ATL 9 at 36 to 48 months, in part; the lead's brief, engineer EB4's words). In plain terms: a
+  // problem is something that is not working, and there can be more than one way to fix it, so when one way does not work we try another.
+  // Four problems of a day at home, a ball far under the couch, a tower that fell down, a blanket that slid off two chairs and water spilled
+  // on a table, each met three ways: the problem, a first way that did not work and a second that worked. It agrees with Try again (big
+  // blocks at the bottom hold a tower, and "try another way") and with When it is hard, and a way that does not work is only a reason to
+  // try another. Every answer is read from the OO9 block (OO9_THINGS, OO9_PROBLEMS), never written per question, and the lesson models each
+  // way its banks ask in the bank's own words with the answer next. Safety: nothing is climbed, the books on the chairs are put there by
+  // mom, and the turn, line 17, asks for a grown-up right beside. Wanda, a name no early-years course has, is with her mom in the
+  // painting, P282, on the first line. Line 17 shows no picture; every other line shows what it names, drawn by OO9Fix in src/ui.jsx.
+  {
+    id: 'find-a-way-to-fix-it',
+    skill: 'Building',
+    order: 55,
+    requiresWhy: 'Find a way to fix it says what a problem is, and shows every problem and every way its questions use in its own lines, so it needs no lesson first.',
+    title: 'Find a way to fix it',
+    tagline: 'One way does not work, so try another',
+    lesson: {
+      paragraphs: ['A problem is something that is not working. The ball is far under the couch, and Wanda cannot reach it. That is a problem.',
+        'There can be more than one way to fix a problem. Her hand did not reach the ball. A long tube can reach it, and so can a long broom.',
+        'With a little block at the bottom, the tower tips over. A big block is big and flat, so it can hold the tower up.',
+        'The blanket slides off two chairs. Books are heavy, so they can hold it. When water spills, a paper towel or a sponge soaks it up.',
+        'When one way does not work, try another way, with a grown-up right beside you.'],
+      keyIdea: 'A problem is something that is not working. When one way does not work, try another way.',
+      example: { kind: 'pair', full: true, a: { kind: 'fix', show: 'ball.first' }, b: { kind: 'fix', show: 'ball.fixed' }, caption: 'Her hand did not reach the ball, so Wanda tried another way, and the long tube reached it.' },
+      // P282 paints Wanda looking at the ball under the couch, her mom right beside her, on the first line, which names them, the ball and
+      // the couch (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the ball under the couch shows.
+      pictures: [{ serial: 'P282', alt: 'A small girl with golden-blond hair to her shoulders under a wide white headband and fair skin in a lilac t-shirt, lying on her tummy on a living room rug and looking at a big red ball far under a couch, her mom kneeling right beside her, a woman with golden-blond hair pinned up in a twist and fair skin in a teal sweater, both looking at the ball and smiling', step: 0 }],
+      script: [
+        { say: 'Wanda is playing with her mom. Oh no, the ball is far under the couch, and Wanda cannot reach it. That is a problem! A problem is something that is not working.', show: { kind: 'fix', show: 'ball.trouble' } },
+        // The yes or no kind over a first way, then the next kind and the worked kind, both ways each.
+        { say: 'First, Wanda tries her hand. Her hand did not reach the ball, so the ball is still under the couch. Did this way work? No! Is there still a problem? Yes!', show: { kind: 'fix', show: 'ball.first' } },
+        { say: 'Wanda tries one way, and the ball is still under the couch. What did she try first? Her hand, but it did not reach the ball! What could she try next? The long tube! That is another way, and it is long, so it can reach the ball.', show: { kind: 'fix', show: 'row.hand.tube' } },
+        { say: 'Wanda tried two ways. Which way worked? The long tube reached the ball, and now the ball is out! Which way did not work? Her hand did not reach the ball.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'ball.fixed' }, b: { kind: 'fix', show: 'ball.first' } } },
+        // The problem kind, both ways.
+        { say: 'Which picture shows a problem? The ball under the couch, where Wanda cannot reach it! Which picture shows the problem fixed? The ball out from under the couch, because the long tube reached it!', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'ball.trouble' }, b: { kind: 'fix', show: 'ball.fixed' } } },
+        // The tower, the same shape again: the yes or no kind over the problem, a first way and another.
+        { say: 'Next, Wanda and her mom build a tower, but the tower fell down! Is there a problem here? Yes! Is the problem fixed? No, the tower is down on the floor.', show: { kind: 'fix', show: 'tower.trouble' } },
+        { say: 'Wanda tries the little block at the bottom, and the tower tips over again. What could she try next? The big block! It is big and flat, so it can hold the tower up.', show: { kind: 'fix', show: 'row.little.block' } },
+        { say: 'The little block at the bottom did not hold the tower up. But look! The big block at the bottom held the tower up, so now the tower is standing up.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'tower.first' }, b: { kind: 'fix', show: 'tower.fixed' } } },
+        { say: 'Now they make a tent with two chairs. Oh dear, the blanket slid off the chairs, and it is down on the floor. That is a problem!', show: { kind: 'fix', show: 'blanket.trouble' } },
+        { say: 'Wanda puts a sock on the blanket, and the blanket slides off again. The sock is light, so it did not hold the blanket.', show: { kind: 'fix', show: 'blanket.first' } },
+        // The which kind.
+        { say: 'Which one could fix it? The books! They are heavy, so they can hold the blanket. A tube, a paper towel and a sponge are light, so the blanket would slide off.', show: { kind: 'fix', show: 'row.books.tube.towel.sponge' } },
+        { say: 'Mom puts the books on the chairs, and the books held the blanket. Is the problem fixed? Yes! The blanket stays up on the chairs.', show: { kind: 'fix', show: 'blanket.fixed' } },
+        { say: 'Uh-oh, the water spilled on the table! Wanda tries her hand first. Her hand did not soak up the water, so the water is still on the table.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'spill.trouble' }, b: { kind: 'fix', show: 'spill.first' } } },
+        { say: 'Next, Wanda tries a paper towel. It is soft, and it soaks up water. Did this way work? Yes! The paper towel soaked up the water, and the water is all gone.', show: { kind: 'fix', show: 'spill.fixed' } },
+        // More than one way: the second thing that could fix each problem.
+        { say: 'There can be more than one way to fix a problem! A long broom could reach the ball under the couch, and a sponge could soak up the water.', show: { kind: 'fix', show: 'row.broom.sponge' } },
+        { say: 'The books are big and flat, so they could hold the tower up. The big block is heavy, so it could hold the blanket. But the books and the big block are too short to reach the ball!', show: { kind: 'fix', show: 'row.books.block' } },
+        { say: 'Now you try, with your grown-up right beside you. Build a tower. If it falls down, what could you try next?', show: null },
+        { say: 'A problem is something that is not working. When one way does not work, try another way! The big block held the tower up, so the tower is standing up.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'tower.trouble' }, b: { kind: 'fix', show: 'tower.fixed' } } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.E.2 (recognizes problems and explores various solutions.), in part, since the lesson teaches that a problem is something that is not working and that there can be more than one way to fix it, with four problems, a ball far under a couch, a tower that fell down, a blanket that slid off two chairs and water spilled on a table, a way that did not work and two ways that could for each, and asks the child which picture shows a problem and which shows it fixed, which thing could fix it, which way worked and which did not, what was tried first and what could be tried next, and yes or no about a problem and a way, with a turn of the child\'s own to build a tower and try another way if it falls, while the exploring itself, the child\'s own trying of ways to fix a problem of the child\'s own, is the child\'s own, which the app cannot see (EARMARKS E12), and Head Start ELOF Goal P-ATL 9 (demonstrates flexibility in thinking and behavior), whose 36 to 48 month progression reads "Demonstrates flexibility, or the ability to switch gears, in thinking and behavior when prompted by an adult, such as trying a new way to climb a structure when the first attempt does not work.", in part, since the lesson teaches trying another way when the first does not work and asks what could be tried next, while the switching itself is the child\'s own, which the app cannot see (EARMARKS E12).'],
+    generators: ['p3-fixit-problem', 'p3-fixit-which', 'p3-fixit-worked', 'p3-fixit-next', 'p3-fixit-yesno'],
   },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
   // terms: counting by rote is saying the numbers in order from memory, starting with one, each number its own word (P-MATH 1's 36 to 48
@@ -12357,6 +12414,62 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.C.3 (recognizes how living organisms need water, food, air, and/or shelter to live and grow.), in part, since the lesson teaches what a need is, something a living thing must have to live and grow, that animals and people need water to drink, food to eat, air to breathe and shelter, a safe place to live, such as a nest, a den, a doghouse or a home, that a plant needs water, light and air and makes its own food with light, and that a rock, a ball and a toy car, which are not living, need none of them, and asks the child what one drinks, eats or breathes in, what keeps it safe and dry and what the sun gives a plant, which need is missing from a row, which one needs to eat food, which makes its own and which needs none, whose shelter one is, and yes or no about a need, a shelter and a full row, each recognized by a tap, with a turn of the child\'s own to look for a bird, a bug or a plant with a grown-up and tell what it needs, while the child\'s own recognizing of the needs of the real plants and animals around it, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes, by sight, animals, a child and a plant meeting their needs, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
     generators: ['p4-need-give', 'p4-need-missing', 'p4-need-three', 'p4-need-shelter', 'p4-need-yesno'],
+  },
+  // Plan it, build it, test it (pass OO, engineer EB4; TEA's 2027 recommendations, PK4 VI.E.2, "plans, constructs, and tests simple
+  // structures to solve a problem.", in part, with Head Start's P-SCI 5 at 48 to 60 months, in part; the lead's brief, engineer EB4's
+  // words). In plain terms: to make something that fixes a problem, we plan it (we draw it first), we build it, and we test it, and when
+  // the test does not work we change one thing and test again. One structure all through, a bridge for a toy truck, a strip of thin
+  // cardboard over two blocks: flat, it sags; with its sides folded up, it holds; with the blocks too far apart it does not reach, and
+  // with a ball under one end it falls, since the ball rolls away. How each was checked is at the head of the OO9 block. A test that does
+  // not work is news, never the child's failure, as kindergarten's Ask, plan, build says ("Change the plan and try again."). Every answer is
+  // read from the OO9 block (OO9_BRIDGES, OO9_TESTS, OO9_ORDER), never written per question, and the lesson models each way its banks ask
+  // with the answer next. Safety: the bridge is low, on the floor, a grown-up cuts the cardboard, and the turn asks for a grown-up right
+  // beside. Kenji and Zola, classmates with names no early-years course has, are in the painting, P283, on the first line. Line 17, the
+  // turn, shows no picture; every other line shows what it names, drawn by OO9Fix in src/ui.jsx.
+  {
+    id: 'plan-build-test',
+    skill: 'Building',
+    order: 60,
+    requiresWhy: 'Plan it, build it, test it says each step and shows every bridge its questions use in its own lines, so it needs no lesson first.',
+    title: 'Plan it, build it, test it',
+    tagline: 'A little bridge for a toy truck',
+    lesson: {
+      paragraphs: ['To make something that fixes a problem, we take three steps. First we plan, and we draw it. Next we build. Then we test it, to see if it works.',
+        'Kenji and Zola want a bridge for a toy truck, so they put a strip of thin cardboard over two blocks. The flat strip sags under the truck.',
+        'So they change one thing, and they test again. They fold the sides of the strip up. A folded strip is hard to bend, so it holds the truck.',
+        'If the blocks are too far apart, the strip does not reach both blocks. If a ball is under one end, the ball rolls away. A block is flat, so it does not roll.',
+        'A test that does not work is not bad. It tells us what to change.'],
+      keyIdea: 'First we plan, next we build, and then we test. If the test does not work, we change one thing and test again.',
+      example: { kind: 'fix', show: 'steps', caption: 'Plan the bridge, build the bridge, and test the bridge.' },
+      // P283 paints Kenji and Zola on the floor beside two blocks with a toy truck, on the first line, which names them, the blocks and the
+      // truck (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the two blocks and the truck shows.
+      pictures: [{ serial: 'P283', alt: 'A small boy with feathery black hair over the tops of his ears and light tan skin in a mustard-yellow t-shirt, sitting on a classroom rug and holding a toy truck, and a small girl with black hair in four puffy sections, each tied with a white ribbon, and deep brown skin in a sky-blue jumper dress, sitting right beside him, two big blue blocks standing a little way apart on the rug in front of them, both looking at the blocks and smiling', step: 0 }],
+      script: [
+        { say: 'Kenji and Zola have a toy truck and two blocks. Oh no! The truck cannot get across from one block to the other, and that is a problem. They want to make a bridge!', show: { kind: 'fix', show: 'need' } },
+        { say: 'To make a bridge, we take three steps. First we plan, next we build, and then we test!', show: { kind: 'fix', show: 'steps' } },
+        // The step kind and the next kind together, one step a line.
+        { say: 'What comes first? The plan! Zola draws the bridge on paper, with two blocks and a strip. Which step is it? Plan! We draw it first, before we build.', show: { kind: 'fix', show: 'step.plan' } },
+        { say: 'Kenji and Zola drew a plan, so what comes next? Build! Kenji puts the strip on top of the two blocks. Which step is it? Build! We put the parts together. The strip is thin cardboard, and a grown-up cut it.', show: { kind: 'fix', show: 'step.build' } },
+        { say: 'Kenji and Zola built the bridge, so what comes next? Test! Zola puts the truck on the bridge, to see if it holds. Which step is it? Test! We try it, and we look at what happened.', show: { kind: 'fix', show: 'step.test' } },
+        // The three tests that do not work, each in the test kind's words over its two tiles, and the change that answers it.
+        { say: 'The strip is flat. Kenji and Zola test the bridge with the truck. Which picture shows what happened? The flat strip sags under the truck, and it bends down in the middle!', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'flat.fails' }, b: { kind: 'fix', show: 'flat.holds' } } },
+        { say: 'Did the test work? No! Does the bridge need a change? Yes, because the flat strip sags under the truck. A test that does not work is not bad, because it tells us what to change!', show: { kind: 'fix', show: 'flat.fails' } },
+        { say: 'Kenji and Zola tested the bridge, and it did not hold. What comes next? Change one thing, and then test again! What should they change? Fold the sides of the strip up! Paint changes only the color, so the strip still sags.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'to.fold' }, b: { kind: 'fix', show: 'to.paint' } } },
+        { say: 'They changed one thing. What comes next? Test again, now that the sides of the strip are folded up! Which picture shows what happened? The folded strip holds the truck, because a folded strip is hard to bend.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'good.fails' }, b: { kind: 'fix', show: 'good.holds' } } },
+        { say: 'Did the test work? Yes! Does the bridge need a change? No, because the two blocks are close together and the bridge holds the truck.', show: { kind: 'fix', show: 'good.holds' } },
+        { say: 'Now the blocks are far apart. Kenji tests the bridge with the truck. Which picture shows what happened? The strip does not reach both blocks, so it falls down.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'far.holds' }, b: { kind: 'fix', show: 'far.fails' } } },
+        { say: 'What should they change? Move the blocks closer together, and then the strip can reach both blocks! A fold does not make the strip longer.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'to.fold' }, b: { kind: 'fix', show: 'to.close' } } },
+        { say: 'Next, a ball is under one end of the strip. Zola tests the bridge with the truck. Which picture shows what happened? The ball rolls away, so the strip falls down!', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'round.fails' }, b: { kind: 'fix', show: 'round.holds' } } },
+        { say: 'What should they change? Use a block in place of the ball! A ball is round, and a block is flat, so it does not roll.', show: { kind: 'fix', show: 'to.block' } },
+        // The yes or no kind about the order of the steps, both ways round.
+        { say: 'Do we plan first, and then build? Yes! Do we build first, and then plan? No! The plan comes before we put the strip on the blocks.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'step.plan' }, b: { kind: 'fix', show: 'step.build' } } },
+        { say: 'Do we build first, and then test? Yes! Do we test first, and then build? No! We need a bridge before we can test it with the truck.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'step.build' }, b: { kind: 'fix', show: 'step.test' } } },
+        { say: 'Now you try, with your grown-up right beside you. Put a strip of thin cardboard over two blocks on the floor, and test it with a toy truck. If it sags, what could you change?', show: null },
+        { say: 'Plan it, build it, test it! If the test does not work, change one thing, and test again.', show: { kind: 'fix', show: 'steps' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.E.2 (plans, constructs, and tests simple structures to solve a problem.), in part, since the lesson teaches the three steps, plan, build and test, and that we change one thing and test again when a test does not work, with one simple structure that solves a problem, a bridge of thin cardboard over two blocks for a toy truck, flat, folded, with its blocks too far apart and with a ball under one end, and asks the child which step a child is on, what comes first and next, which picture shows what happened in a test, what should be changed, and yes or no about a test and the order of the steps, with a turn of the child\'s own to put a strip over two blocks and test it with a grown-up, while the planning, constructing and testing of a structure of the child\'s own are the child\'s own, which the app cannot see (EARMARKS E13), and Head Start ELOF Goal P-SCI 5 (plans and conducts investigations and experiments), whose 48 to 60 month progression reads "With increasing independence, engages in some parts of conducting complex investigations or experiments. Increasingly able to articulate the steps that need to be taken to conduct an investigation. Uses more complex ways to gather and record data, such as with adult support, makes a graph that shows children\'s favorite snacks.", in part, since the lesson teaches the steps of a test in order and asks about their order and about what each test showed, while the conducting, the telling of the steps and the recording wait (EARMARKS E13).'],
+    generators: ['p4-bridge-step', 'p4-bridge-next', 'p4-bridge-test', 'p4-bridge-change', 'p4-bridge-yesno'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -46554,6 +46667,253 @@ Object.assign(GENERATORS, {
   'p3-tryit-after': (rng) => oo3After(rng), 'p3-tryit-before': (rng) => oo3Before(rng), 'p3-tryit-how': (rng) => oo3How(rng), 'p3-tryit-step': (rng) => oo3Step(rng), 'p3-tryit-yesno': (rng) => oo3YesNo3(rng),
   'p4-guess-which': (rng) => oo3Which(rng), 'p4-guess-after': (rng) => oo3After4(rng), 'p4-guess-sort': (rng) => oo3Sort(rng), 'p4-guess-right': (rng) => oo3Right(rng), 'p4-guess-yesno': (rng) => oo3YesNo4(rng),
 });
+// ---- Building (pass OO, engineer EB4): Find a way to fix it (pre-K 3) and Plan it, build it, test it (pre-K 4), VI.E.2 of the 2027
+// recommendations. In plain terms: a problem is something that is not working, and there is more than one way to fix it. Pre-K 3 has four
+// problems of a day at home (a ball far under the couch, a tower that fell down, a blanket that slid off two chairs, water spilled on a
+// table); each is met three ways, the problem, a first try that does not work and a second that does. Pre-K 4 has one bridge, a strip of
+// thin cardboard over two blocks for a toy truck, planned, built and tested; three tests do not work, each for one reason, and one change
+// answers each. Every picture is laid out here (oo9Scene) and only drawn by the screen (OO9Fix in src/ui.jsx), and every answer is read
+// from the tables below, never written per question.
+// How each thing was checked. A flat sheet across a gap sags, and the same sheet folded is much harder to bend (Scientific American,
+// Paper Bridges; the Exploratorium's File Card Bridges, "A beam bridge relies on the stiffness of the building material."). The strip is
+// thin cardboard, as a cereal box is, never thick: a short strip of thick corrugated cardboard can hold a toy truck flat. Its
+// own numbers, for a strip 8 centimeters wide and 0.45 millimeters thick over a gap of 15 centimeters under a 100 gram truck: flat, it
+// bends about 4 centimeters (F L^3 / 48 E I, E about 3 gigapascals), and with its two sides folded up 2 centimeters, well under a
+// millimeter. A tower stands better on a wide block than on a narrow one (Science Buddies, Block Towers: "The block has a wide base
+// relative to its height, so it is very stable."). A paper towel soaks up water as Try it and see teaches it, and a sponge does too.
+// Moving the blocks closer would help a sagging strip as well, so it is never offered there as a wrong choice.
+// A token names a picture:
+//   ball.trouble, ball.first, ball.fixed   a problem of pre-K 3 (ball, tower, blanket, spill): as found, after the try that did not work,
+//                                          and fixed
+//   tube, broom, block, books, towel, sponge, hand, little, sock   a thing to try, by itself
+//   row.tube.broom                         two to six of the things
+//   need                                   pre-K 4's two blocks and the toy truck, with no bridge yet
+//   flat.fails, flat.holds                 a test of the bridge (flat, far, round, good): what it does, and what it would do if it did not
+//   to.fold, to.close, to.block, to.paint  a change to the bridge
+//   step.plan, step.build, step.test       a step, and steps, the three in a row
+const OO9_COMMA = (ns) => (ns.length < 3 ? ns.join(' and ') : `${ns.slice(0, -1).join(', ')} and ${ns[ns.length - 1]}`);
+const oo9Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+// The things Wanda can try: each one's name, whether it is many (books are heavy), and what is true of it, which decides what it can fix.
+export const OO9_THINGS = {
+  tube: { name: 'long tube', long: true, w: 64, h: 13 },
+  broom: { name: 'long broom', long: true, w: 66, h: 22 },
+  block: { name: 'big block', flat: true, heavy: true, w: 42, h: 26 },
+  books: { name: 'books', many: true, flat: true, heavy: true, w: 42, h: 24 },
+  towel: { name: 'paper towel', soaks: true, w: 36, h: 28 },
+  sponge: { name: 'sponge', soaks: true, w: 36, h: 22 },
+  hand: { name: 'hand', w: 44, h: 26 },
+  little: { name: 'little block', w: 15, h: 14 },
+  sock: { name: 'sock', w: 30, h: 34 },
+};
+// The problems. Each needs one thing of what fixes it (needs); good is every thing that can fix it, the first one shown working, and wrong
+// is every thing offered beside it, with why it does not fit. The words of its three pictures and of its two tries stand here once.
+export const OO9_PROBLEMS = {
+  ball: { needs: 'long', first: 'hand', good: ['tube', 'broom'], fits: 'long, so it can reach the ball',
+    wrong: { books: 'are too short to reach the ball.', block: 'is too short to reach the ball.', sponge: 'is too short to reach the ball.', towel: 'is soft, so it cannot push the ball.' },
+    trouble: ['the ball under the couch', 'The ball is under the couch, and Wanda cannot reach it.', 'the ball is under the couch'], still: ['the ball is still under the couch', 'her hand, not reaching the ball'], again: 'Wanda tries one way, and the ball is still under the couch.',
+    fixed: ['the ball out from under the couch', 'The ball is out from under the couch.', 'the ball is out'], failed: ['Her hand', 'did not reach the ball'], worked: ['The long tube', 'reached the ball'] },
+  tower: { needs: 'flat', first: 'little', good: ['block', 'books'], fits: 'big and flat, so it can hold the tower up',
+    wrong: { tube: 'is round, so the tower would tip over.', towel: 'is thin and soft, so it cannot hold the tower up.', sponge: 'is soft, so the tower would tip over.' },
+    trouble: ['the tower down on the floor', 'The tower fell down.', 'the tower fell down'], still: ['the tower tips over', 'the tower tipping over, with the little block at the bottom'], again: 'Wanda tries one way, and the tower tips over again.',
+    fixed: ['the tower standing up', 'The tower is standing up.', 'the tower is standing up'], failed: ['The little block at the bottom', 'did not hold the tower up'], worked: ['The big block at the bottom', 'held the tower up'] },
+  blanket: { needs: 'heavy', first: 'sock', good: ['books', 'block'], fits: 'heavy, so it can hold the blanket',
+    wrong: { tube: 'is light, so the blanket would slide off.', towel: 'is light, so the blanket would slide off.', sponge: 'is light, so the blanket would slide off.' },
+    trouble: ['the blanket down on the floor', 'The blanket slid off the chairs.', 'the blanket is on the floor'], still: ['the blanket slides off', 'the blanket sliding off, with the sock on it'], again: 'Wanda tries one way, and the blanket slides off again.',
+    fixed: ['the blanket staying up on the chairs', 'The blanket stays up on the chairs.', 'the blanket stays up'], failed: ['The sock', 'did not hold the blanket'], worked: ['The books', 'held the blanket'] },
+  spill: { needs: 'soaks', first: 'hand', good: ['towel', 'sponge'], fits: 'soft, and it soaks up water',
+    wrong: { block: 'is hard, and it does not soak up water.', broom: 'does not soak up water.' },
+    trouble: ['the water spilled on the table', 'The water spilled on the table.', 'the water is on the table'], still: ['the water is still on the table', 'her hand in the water on the table'], again: 'Wanda tries one way, and the water is still on the table.',
+    fixed: ['the table with no water on it', 'The water is all gone.', 'the water is all gone'], failed: ['Her hand', 'did not soak up the water'], worked: ['The paper towel', 'soaked up the water'] },
+};
+const OO9_PROBLEM = Object.keys(OO9_PROBLEMS);
+const OO9_STATES = ['trouble', 'first', 'fixed'];
+// The bridge, once: a strip of one length over two blocks of one height. A design is the one thing that differs: the strip flat or its
+// sides folded up, the gap close or far, a block or a ball under one end. holds is worked out from it, never written: a flat strip bends
+// under the truck, a strip shorter than the gap reaches one block only, and a ball rolls away.
+export const OO9_STRIP = 84;
+export const OO9_BRIDGES = {
+  flat: { fold: false, gap: 56, right: 'block', change: 'fold' },
+  far: { fold: true, gap: 90, right: 'block', change: 'close' },
+  round: { fold: true, gap: 56, right: 'ball', change: 'block' },
+  good: { fold: true, gap: 56, right: 'block', change: null },
+};
+export const oo9Holds = (d) => { const B = OO9_BRIDGES[d]; return B.fold && B.gap < OO9_STRIP && B.right === 'block'; };
+const OO9_DESIGN = Object.keys(OO9_BRIDGES);
+const OO9_BAD = OO9_DESIGN.filter((d) => !oo9Holds(d));
+const OO9_CHANGE = ['fold', 'close', 'block', 'paint'];
+const OO9_STEP = ['plan', 'build', 'test'];
+// A token read: its kind and parts, or null for one the scenes do not draw.
+export const oo9Read = (token) => { const p = String(token).split('.'); const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  if (p.length === 1) return own(OO9_THINGS, p[0]) ? { kind: 'thing', t: p[0] } : p[0] === 'need' || p[0] === 'steps' ? { kind: p[0] } : null;
+  if (p[0] === 'row') return p.length >= 3 && p.length <= 7 && p.slice(1).every((t) => own(OO9_THINGS, t)) && new Set(p.slice(1)).size === p.length - 1 ? { kind: 'row', ts: p.slice(1) } : null;
+  if (p.length !== 2) return null;
+  if (own(OO9_PROBLEMS, p[0]) && OO9_STATES.includes(p[1])) return { kind: 'problem', t: p[0], state: p[1] };
+  if (own(OO9_BRIDGES, p[0]) && (p[1] === 'fails' || p[1] === 'holds')) return { kind: 'bridge', d: p[0], holds: p[1] === 'holds' };
+  if (p[0] === 'to' && OO9_CHANGE.includes(p[1])) return { kind: 'change', c: p[1] };
+  if (p[0] === 'step' && OO9_STEP.includes(p[1])) return { kind: 'step', s: p[1] };
+  return null; };
+export const oo9Of = (c) => { const m = /^fix:([a-z.]+)$/.exec(String(c)); return m && oo9Read(m[1]) ? m[1] : null; };
+// The places everything stands in, one set of numbers for every scene, each OO9_W wide and OO9_H high, so a question's tiles are one shape.
+export const OO9_W = 150;
+export const OO9_H = 104;
+const OO9_FLOOR = 94;
+// The four problems, each picture's pieces from back to front. A thing's x is its middle and its y its foot.
+const oo9Problem = (t, state) => { const room = [{ what: 'room' }, { what: 'floor', y: OO9_FLOOR }]; const bad = state === 'trouble'; const first = state === 'first';
+  if (t === 'ball') return [...room, { what: 'couch', x0: 30, x1: 118, under: 70, y: OO9_FLOOR }, { what: 'ball', x: state === 'fixed' ? 15 : 62, y: OO9_FLOOR, r: 9 },
+    ...(first ? [{ what: 'arm', x: 98, y: 84 }] : []), ...(state === 'fixed' ? [{ what: 'thing', t: 'tube', x: 78, y: 90, w: 96, h: 11 }, { what: 'arm', x: 128, y: 84 }] : []), { what: 'legs', x0: 30, x1: 118, under: 70, y: OO9_FLOOR }];
+  if (t === 'tower') { const B = { big: { w: 44, h: 24, c: 'blue' }, mid: { w: 30, h: 20, c: 'gold' }, small: { w: 16, h: 15, c: 'red' } }; const one = (k, x, y, tilt = 0) => ({ what: 'cube', k, x, y, tilt, ...B[k] });
+    if (bad) return [...room, one('mid', 42, OO9_FLOOR, 0), one('big', 88, OO9_FLOOR, 0), one('small', 126, OO9_FLOOR, 0), { what: 'puff', x: 66, y: 58 }];
+    if (first) return [...room, one('small', 72, OO9_FLOOR, 7), one('mid', 77, 79, 13), one('big', 86, 59, 22), { what: 'puff', x: 120, y: 26 }];
+    return [...room, one('big', 75, OO9_FLOOR), one('mid', 75, OO9_FLOOR - B.big.h), one('small', 75, OO9_FLOOR - B.big.h - B.mid.h)]; }
+  if (t === 'blanket') return [...room, { what: 'chair', back: 48, seat: 18, top: 34, y: OO9_FLOOR }, { what: 'chair', back: 102, seat: 132, top: 34, y: OO9_FLOOR }, { what: 'blanket', how: bad ? 'floor' : first ? 'slides' : 'up' },
+    ...(first ? [{ what: 'thing', t: 'sock', x: 103, y: 42, w: 17, h: 19 }] : []), ...(state === 'fixed' ? [{ what: 'thing', t: 'books', x: 28, y: 61, w: 26, h: 14 }, { what: 'thing', t: 'books', x: 122, y: 61, w: 26, h: 14 }] : [])];
+  return [{ what: 'room' }, { what: 'table', y: 46 }, ...(state === 'fixed' ? [{ what: 'cup', x: 38, y: 62, down: false }, { what: 'thing', t: 'towel', x: 96, y: 86, w: 44, h: 22, wet: true, flat: true }] : [{ what: 'puddle', x: 82, y: 74 }, { what: 'cup', x: 34, y: 66, down: true }]), ...(first ? [{ what: 'arm', x: 98, y: 76 }] : [])]; };
+// The bridge as a design is tested. The blocks stand on the floor; the strip lies on them, bends under the truck, or falls with one end
+// on the floor; the truck stands at the middle, or waits on the left block where there was nothing to cross.
+export const OO9_BLOCK = { w: 28, h: 30 };
+const oo9Bridge = (d, holds, truck = true) => { const B = OO9_BRIDGES[d]; const mid = OO9_W / 2; const top = OO9_FLOOR - OO9_BLOCK.h; const lx = mid - B.gap / 2; const rx = mid + B.gap / 2; const half = OO9_STRIP / 2;
+  const span = holds && B.gap >= OO9_STRIP ? B.gap / 2 + 6 : half; const bends = !holds && B.right === 'block' && B.gap < OO9_STRIP; const falls = !holds && !bends;
+  const run = Math.sqrt(OO9_STRIP ** 2 - OO9_BLOCK.h ** 2); const ends = falls ? [[lx - 6, top], [Math.round(lx - 6 + run), OO9_FLOOR - 1]] : [[mid - span, top], [mid + span, top]]; const dip = bends ? 20 : 0;
+  const ball = B.right === 'ball'; const tx = falls ? lx - OO9_BLOCK.w / 2 : mid;
+  return [{ what: 'room' }, { what: 'floor', y: OO9_FLOOR }, { what: 'cube', k: 'left', x: lx - OO9_BLOCK.w / 2, y: OO9_FLOOR, tilt: 0, ...OO9_BLOCK, c: 'blue' },
+    ball ? { what: 'ball', x: falls ? OO9_W - 16 : rx + 11, y: OO9_FLOOR, r: OO9_BLOCK.h / 2, rolls: falls } : { what: 'cube', k: 'right', x: rx + OO9_BLOCK.w / 2, y: OO9_FLOOR, tilt: 0, ...OO9_BLOCK, c: 'blue' },
+    { what: 'strip', a: ends[0], b: ends[1], dip, fold: B.fold, side: 'back' }, ...(truck ? [{ what: 'truck', x: tx, y: falls ? top - 2 : top + dip - 2 }] : []), ...(B.fold ? [{ what: 'strip', a: ends[0], b: ends[1], dip, fold: true, side: 'front' }] : [])]; };
+// The changes: the strip with its sides folding up, the blocks moving closer, a block in place of the ball, and paint on the strip.
+const oo9Change = (c) => { const room = [{ what: 'room' }, { what: 'floor', y: OO9_FLOOR }];
+  if (c === 'fold') return [{ what: 'room' }, { what: 'sheet', fold: true, x: 75, y: 70 }, { what: 'arrow', x0: 38, y0: 84, x1: 38, y1: 56 }, { what: 'arrow', x0: 112, y0: 84, x1: 112, y1: 56 }];
+  if (c === 'paint') return [{ what: 'room' }, { what: 'sheet', paint: true, x: 75, y: 70 }, { what: 'brush', x: 88, y: 60 }];
+  if (c === 'close') return [...room, { what: 'cube', k: 'left', x: 46, y: OO9_FLOOR, tilt: 0, ...OO9_BLOCK, c: 'blue' }, { what: 'cube', k: 'right', x: 104, y: OO9_FLOOR, tilt: 0, ...OO9_BLOCK, c: 'blue' }, { what: 'arrow', x0: 12, y0: 48, x1: 52, y1: 48 }, { what: 'arrow', x0: 138, y0: 48, x1: 98, y1: 48 }];
+  return [...room, { what: 'ball', x: 28, y: OO9_FLOOR, r: 15 }, { what: 'arrow', x0: 50, y0: 78, x1: 84, y1: 78 }, { what: 'cube', k: 'right', x: 112, y: OO9_FLOOR, tilt: 0, w: 34, h: 34, c: 'blue' }]; };
+const oo9Step = (s) => (s === 'plan' ? [{ what: 'room' }, { what: 'paper', x: 72, y: 90, w: 104, h: 74 }, { what: 'crayon', x: 116, y: 52 }] : s === 'build' ? [...oo9Bridge('good', true, false), { what: 'arm', x: 111, y: 59 }] : [...oo9Bridge('good', true, false), { what: 'truck', x: 73, y: 50 }, { what: 'arm', x: 88, y: 41 }]);
+export const oo9Scene = (token) => { const s = oo9Read(token); if (!s) return null; const whole = (pieces) => ({ w: OO9_W, h: OO9_H, pieces, facts: s, token });
+  if (s.kind === 'problem') return whole(oo9Problem(s.t, s.state));
+  if (s.kind === 'bridge') return whole(oo9Bridge(s.d, s.holds));
+  if (s.kind === 'change') return whole(oo9Change(s.c));
+  if (s.kind === 'step') return whole(oo9Step(s.s));
+  if (s.kind === 'need') return whole(oo9Bridge('good', true, false).filter((p) => p.what !== 'strip').concat([{ what: 'truck', x: 33, y: OO9_FLOOR - OO9_BLOCK.h }]));
+  if (s.kind === 'steps') return { w: 316, h: 73.3, facts: s, token, bare: true, pieces: OO9_STEP.map((k, i) => ({ what: 'panel', at: [2 + i * 106, 2], k: 2 / 3, pieces: oo9Step(k) })) };
+  const at = (t, x, y) => ({ what: 'thing', t, x, y: y + OO9_THINGS[t].h / 2, w: OO9_THINGS[t].w, h: OO9_THINGS[t].h });
+  if (s.kind === 'thing') return { w: 72, h: 46, facts: s, token, bare: true, pieces: [at(s.t, 36, 23)] };
+  const across = s.ts.length > 4 ? Math.ceil(s.ts.length / 2) : s.ts.length; return { w: 72 * across, h: 46 * Math.ceil(s.ts.length / across), facts: s, token, bare: true, pieces: s.ts.map((t, i) => at(t, 36 + 72 * (i % across), 23 + 46 * Math.floor(i / across))) }; };
+// A tile or a picture said as its lines say it (describeChoice, and a screen reader).
+const OO9_BRIDGE_SAID = { flat: { fails: 'the flat strip sagging under the truck', holds: 'the truck up on the flat strip' }, far: { fails: 'the strip fallen down between the blocks', holds: 'the truck up on the strip, with the blocks far apart' },
+  round: { fails: 'the ball rolling away and the strip fallen down', holds: 'the truck up on the strip, over the ball' }, good: { fails: 'the folded strip sagging under the truck', holds: 'the truck up on the folded strip' } };
+const OO9_CHANGE_SAID = { fold: 'the sides of the strip folded up', close: 'the blocks moving closer together', block: 'a block in place of the ball', paint: 'paint on the strip' };
+const OO9_STEP_SAID = { plan: 'the bridge drawn on paper', build: 'a hand putting the strip on the two blocks', test: 'a hand putting the truck on the bridge' };
+const oo9The = (t) => (t === 'hand' ? 'her hand' : `the ${OO9_THINGS[t].name}`);
+export const oo9Said = (c) => { const tok = oo9Of(c); const s = tok ? oo9Read(tok) : null; if (!s) return null;
+  if (s.kind === 'thing') return oo9The(s.t);
+  if (s.kind === 'row') return OO9_COMMA(s.ts.map(oo9The));
+  if (s.kind === 'problem') { const P = OO9_PROBLEMS[s.t]; return s.state === 'first' ? P.still[1] : s.state === 'trouble' ? P.trouble[0] : P.fixed[0]; }
+  if (s.kind === 'bridge') return OO9_BRIDGE_SAID[s.d][s.holds ? 'holds' : 'fails'];
+  if (s.kind === 'change') return OO9_CHANGE_SAID[s.c];
+  if (s.kind === 'step') return OO9_STEP_SAID[s.s];
+  return s.kind === 'need' ? 'two blocks with the toy truck on one of them' : 'three steps, plan, build and test'; };
+// The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows).
+const OO9_HEARD = { 'long tube': 'tube', 'long broom': 'broom', 'big block': 'big block', books: 'books', 'paper towel': 'paper towel', sponge: 'sponge', hand: 'hand', 'little block': 'little block', sock: 'sock', ball: 'ball', tower: 'tower', blanket: 'blanket', water: 'water|table', strip: 'strip|bridge', blocks: 'blocks?', truck: 'truck', plan: 'plan|draws', fold: 'folds?', closer: 'closer', paint: 'paint' };
+export const oo9Heard = (w) => (Object.prototype.hasOwnProperty.call(OO9_HEARD, w) ? OO9_HEARD[w] : null);
+export const oo9Nouns = (v) => { const s = v && typeof v.show === 'string' ? oo9Read(v.show) : null; if (!s) return [];
+  if (s.kind === 'thing') return [OO9_THINGS[s.t].name]; if (s.kind === 'row') return s.ts.map((t) => OO9_THINGS[t].name);
+  if (s.kind === 'problem') { const P = OO9_PROBLEMS[s.t]; return [s.t === 'spill' ? 'water' : s.t, ...(s.state === 'trouble' ? [] : [OO9_THINGS[s.state === 'first' ? P.first : P.good[0]].name])]; }
+  if (s.kind === 'bridge') return ['strip', ...(s.d === 'round' ? ['ball'] : [])]; if (s.kind === 'change') return [{ fold: 'fold', close: 'closer', block: 'ball', paint: 'paint' }[s.c]];
+  if (s.kind === 'step') return [s.s === 'plan' ? 'plan' : s.s === 'build' ? 'strip' : 'truck']; return s.kind === 'need' ? ['blocks', 'truck'] : ['plan']; };
+
+// The banks of Find a way to fix it. A question's shape, once; every reason after a wrong tap says why the tapped one does not fit.
+const oo9T = (t) => `fix:${t}`;
+const oo9Ask = (rng, { story = null, prompt, choices, answer, key, across = {}, explain, show = null, whyNot }) => ({ type: 'choice', story, prompt, choices: choices.includes('Yes') ? yesNo(rng) : shuffle(rng, choices), answer, aboutWords: [key], ...across, explain,
+  visual: show ? { kind: 'fix', show } : null, explainVisual: null, whyNot, alsoRight: [] });
+const oo9Is = (t) => (OO9_THINGS[t].many ? 'are' : 'is');
+// Which picture shows a problem? Which picture shows the problem fixed? The same thing not working and working, each asked half the time.
+// Keyed by the problem.
+function oo9Which(rng) { const t = pick(rng, OO9_PROBLEM); const P = OO9_PROBLEMS[t]; const ask = rng() < 0.5; const a = oo9T(`${t}.trouble`); const b = oo9T(`${t}.fixed`);
+  return oo9Ask(rng, { prompt: ask ? 'Which picture shows a problem?' : 'Which picture shows the problem fixed?', choices: [a, b], answer: ask ? a : b, key: `oo9 problem ${t}`, across: acrossBanks('problem', ['yesno'], [`prob ${t}`]),
+    explain: ask ? `${P.trouble[1]} That is a problem.` : `${P.fixed[1]} The problem is fixed.`,
+    whyNot: ask ? { [b]: { name: oo9Cap(P.fixed[0]), why: 'is not a problem now, because it is fixed.' } } : { [a]: { name: oo9Cap(P.trouble[0]), why: 'is the problem, and it is not fixed.' } } }); }
+// Which one could fix it? The problem is said and shown, and three things are offered, one that has what the problem needs and two that do
+// not. Two things can fix each problem, and never both are offered. It steps aside for the problem the next bank told. Keyed by the problem.
+function oo9Fixer(rng) { const t = pick(rng, OO9_PROBLEM); const P = OO9_PROBLEMS[t]; const g = pick(rng, P.good); const wrong = shuffle(rng, Object.keys(P.wrong)).slice(0, 2);
+  return oo9Ask(rng, { story: P.trouble[1], prompt: 'Which one could fix it?', show: `${t}.trouble`, choices: [g, ...wrong].map(oo9T), answer: oo9T(g), key: `oo9 fixer ${t}`, across: acrossBanks('fixer', ['next'], [`prob ${t}`]),
+    explain: `${oo9Cap(oo9The(g))}. ${OO9_THINGS[g].many ? 'They are' : 'It is'} ${OO9_THINGS[g].many ? P.fits.replace('it can', 'they can') : P.fits}.`, whyNot: Object.fromEntries(wrong.map((w) => [oo9T(w), { name: oo9Cap(oo9The(w)), why: P.wrong[w] }])) }); }
+// Which way worked? Which way did not work? Wanda's two tries at one problem, each asked half the time. Keyed by the problem.
+function oo9Worked(rng) { const t = pick(rng, OO9_PROBLEM); const P = OO9_PROBLEMS[t]; const ask = rng() < 0.5; const a = oo9T(`${t}.fixed`); const b = oo9T(`${t}.first`); const [on, off] = [P.worked, P.failed];
+  return oo9Ask(rng, { story: 'Wanda tried two ways.', prompt: ask ? 'Which way worked?' : 'Which way did not work?', choices: [a, b], answer: ask ? a : b, key: `oo9 worked ${t}`, across: acrossBanks('worked', ['yesno'], [`prob ${t}`]),
+    explain: ask ? `${on[0]} ${on[1]}. ${P.fixed[1]}` : `${off[0]} ${off[1]}. ${oo9Cap(P.still[0])}.`,
+    whyNot: ask ? { [b]: { name: off[0], why: `${off[1]}, so that way did not work.` } } : { [a]: { name: on[0], why: `${on[1]}, so that way worked.` } } }); }
+// What did she try first? What could she try next? One try is shown, and it did not work. First is the one the picture shows; next is
+// another way, never the same one again. The third thing is one that does not fit the problem. The tower's first picture has the big
+// block in it, at the top, so the big block is never offered where the question is what the picture shows. Keyed by the problem.
+function oo9Next(rng) { const t = pick(rng, OO9_PROBLEM); const P = OO9_PROBLEMS[t]; const next = rng() < 0.5; const g = pick(rng, next ? P.good : P.good.filter((x) => !(t === 'tower' && x === 'block'))); const w = pick(rng, Object.keys(P.wrong)); const f = P.first; const ans = next ? g : f; const name = (x) => oo9Cap(oo9The(x));
+  return oo9Ask(rng, { story: P.again, prompt: next ? 'What could she try next?' : 'What did she try first?', show: `${t}.first`, choices: [f, g, w].map(oo9T), answer: oo9T(ans), key: `oo9 next ${t}`, across: acrossBanks('next', ['fixer'], [`prob ${t}`]),
+    explain: next ? `${name(g)}. That is another way, and ${OO9_THINGS[g].many ? 'books are' : 'it is'} ${OO9_THINGS[g].many ? P.fits.replace('it can', 'they can') : P.fits}.` : `${name(f)}. It ${P.failed[1]}, so she can try another way.`,
+    whyNot: next ? { [oo9T(f)]: { name: name(f), why: `${P.failed[1]}, so it is time to try another way.` }, [oo9T(w)]: { name: name(w), why: P.wrong[w] } }
+      : { [oo9T(g)]: { name: name(g), why: `${oo9Is(g)} not in the picture of her first try.` }, [oo9T(w)]: { name: name(w), why: `${oo9Is(w)} not in the picture of her first try.` } } }); }
+// Yes or no about one picture, four questions in two pairs: a problem or a fixed one (Is there a problem here? Is the problem fixed?), and
+// a try that did not work or one that did (Did this way work? Is there still a problem?). Each question is Yes over one picture and No over
+// the other, and each picture is Yes one way and No the other. Keyed by the problem.
+const OO9_YN = {
+  here: { q: 'Is there a problem here?', bad: 'trouble', yesBad: true, no: 'there is no problem', yes: 'there is a problem' }, fixed: { q: 'Is the problem fixed?', bad: 'trouble', yesBad: false, no: 'the problem is not fixed', yes: 'the problem is fixed' },
+  way: { q: 'Did this way work?', bad: 'first', yesBad: false, no: 'this way did not work', yes: 'this way did work' }, still: { q: 'Is there still a problem?', bad: 'first', yesBad: true, no: 'the problem is fixed', yes: 'there is still a problem' },
+};
+function oo9YesNo3(rng) { const t = pick(rng, OO9_PROBLEM); const P = OO9_PROBLEMS[t]; const Y = OO9_YN[pick(rng, Object.keys(OO9_YN))]; const bad = rng() < 0.5; const yes = bad === Y.yesBad; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes'; const tried = Y.bad === 'first';
+  const say = bad ? (tried ? `${P.failed[0]} ${P.failed[1]}.` : P.trouble[1]) : tried ? `${P.worked[0]} ${P.worked[1]}.` : P.fixed[1];
+  return oo9Ask(rng, { prompt: Y.q, show: `${t}.${bad ? Y.bad : 'fixed'}`, choices: ['Yes', 'No'], answer, key: `oo9 yesno ${t}`, across: acrossBanks('yesno', ['problem', 'worked'], [`prob ${t}`]), explain: `${answer}. ${say}`,
+    whyNot: { [wrong]: { name: wrong, why: `would mean ${yes ? Y.no : Y.yes}, but ${!bad ? P.fixed[2] : tried ? P.still[0] : P.trouble[2]}.` } } }); }
+
+// The banks of Plan it, build it, test it. The children are Kenji and Zola. Each test's words, once: what is tested, what happens, and why
+// each change offered beside the right one does not help.
+const OO9_WHO = ['Kenji', 'Zola', 'Kenji and Zola'];
+export const OO9_TESTS = {
+  flat: { set: 'The strip is flat.', did: 'The flat strip sags under the truck.', but: 'a flat strip sags', no: { block: 'is for a round ball, and these blocks are flat already.', paint: 'changes only the color, and the strip still sags.' } },
+  far: { set: 'The blocks are far apart.', did: 'The strip does not reach both blocks, so it falls down.', but: 'the strip does not reach', no: { fold: 'does not make the strip longer.', block: 'is for a round ball, and these blocks are flat already.', paint: 'changes only the color, and the strip still does not reach.' } },
+  round: { set: 'A ball is under one end of the strip.', did: 'The ball rolls away, so the strip falls down.', but: 'the ball rolls away', no: { fold: 'does not stop the ball.', close: 'does not stop the ball.', paint: 'changes only the color, and the ball still rolls away.' } },
+  good: { set: 'The strip is folded, and the two blocks are close together.', did: 'The folded strip holds the truck.', but: 'the bridge holds the truck', no: {} },
+};
+const OO9_CHANGE_NAME = { fold: 'Fold the sides of the strip up', close: 'Move the blocks closer together', block: 'Use a block in place of the ball', paint: 'Paint the strip' };
+const OO9_CHANGE_WHY = { fold: 'A folded strip is hard to bend.', close: 'Then the strip can reach both blocks.', block: 'A block is flat, so it does not roll.' };
+// Which step is it? One thing a child does, heard, and the three steps by name. Keyed by the step.
+const OO9_STEP_NAME = { plan: 'Plan', build: 'Build', test: 'Test' };
+const OO9_STEP_DOES = { plan: ['draws the bridge on paper.', 'draws two blocks and a strip on paper.'], build: ['puts the strip on top of the two blocks.', 'puts two blocks on the floor for the bridge.'], test: ['puts the truck on the bridge, to see if it holds.', 'puts the truck on the bridge, and looks.'] };
+const OO9_STEP_IS = { plan: 'We draw it first, before we build.', build: 'We put the parts together.', test: 'We try it, to see if it holds.' };
+const OO9_STEP_NOT = { plan: 'is when we draw it, before we build.', build: 'is when we put the parts together.', test: 'is when we try it, to see if it holds.' };
+function oo9StepQ(rng) { const s = pick(rng, OO9_STEP); const who = pick(rng, OO9_WHO.slice(0, 2)); const does = pick(rng, OO9_STEP_DOES[s]);
+  return oo9Ask(rng, { story: `Listen. ${who} ${does}`, prompt: 'Which step is it?', choices: OO9_STEP.map((x) => OO9_STEP_NAME[x]), answer: OO9_STEP_NAME[s], key: `oo9 step ${s}`, explain: `${OO9_STEP_NAME[s]}. ${OO9_STEP_IS[s]}`,
+    whyNot: Object.fromEntries(OO9_STEP.filter((x) => x !== s).map((x) => [OO9_STEP_NAME[x], { name: OO9_STEP_NAME[x], why: OO9_STEP_NOT[x] }])) }); }
+// What comes first? What comes next? The order of the steps, with a test that did not work and the change after it. Two pictures of steps;
+// a step that could fairly come there too (planning again after a test) is never the wrong one. Keyed by the place in the order.
+export const OO9_ORDER = [
+  { at: 'start', story: 'want to make a bridge.', prompt: 'What comes first?', a: 'plan', no: { build: 'is after the plan.', test: 'is after we build.', change: 'is after a test that does not work.' }, tells: 'order plan' },
+  { at: 'planned', story: 'drew a plan.', prompt: 'What comes next?', a: 'build', no: { test: 'is after we build, so there is a bridge to test.', change: 'is after a test that does not work.' }, tells: 'order plan' },
+  { at: 'built', story: 'built the bridge.', prompt: 'What comes next?', a: 'test', no: { plan: 'comes first, before we build.', change: 'is after a test that does not work.' }, tells: 'order test' },
+  { at: 'failed', story: 'tested the bridge, and it did not hold.', prompt: 'What comes next?', a: 'change', no: { test: 'again is after we change one thing.' }, tells: 'order change' },
+  { at: 'changed', story: 'changed one thing.', prompt: 'What comes next?', a: 'test', no: { plan: 'comes first, before we build.' }, tells: 'order again' },
+];
+const OO9_ORDER_TOK = { plan: 'step.plan', build: 'step.build', test: 'step.test', change: 'to.fold' };
+const OO9_ORDER_NAME = { plan: 'The plan', build: 'Build', test: 'Test', change: 'Change one thing' };
+const OO9_ORDER_SAY = { start: 'The plan. We draw it first, before we build.', planned: 'Build. After the plan, we build.', built: 'Test. After we build, we test.', failed: 'Change one thing. The test tells us what to change.', changed: 'Test again. After a change, we test again.' };
+function oo9NextQ(rng) { const r = pick(rng, OO9_ORDER); const who = pick(rng, OO9_WHO); const w = pick(rng, Object.keys(r.no)); const tok = (k) => oo9T(OO9_ORDER_TOK[k]);
+  return oo9Ask(rng, { story: `${who} ${who.includes(' and ') ? r.story : r.story.replace('want to', 'wants to')}`, prompt: r.prompt, choices: [tok(r.a), tok(w)], answer: tok(r.a), key: `oo9 order ${r.at}`, across: acrossBanks('order', ['yesno'], [r.tells]), explain: OO9_ORDER_SAY[r.at], whyNot: { [tok(w)]: { name: OO9_ORDER_NAME[w], why: r.no[w] } } }); }
+// Which picture shows what happened? How the bridge is made is heard, then the test. The bridge that holds is asked half the time, so a
+// child who always taps the truck up high, or always the fallen one, is right half the time. Keyed by the design.
+function oo9Test(rng) { const d = rng() < 0.5 ? 'good' : pick(rng, OO9_BAD); const T = OO9_TESTS[d]; const who = pick(rng, OO9_WHO); const h = oo9Holds(d); const a = oo9T(`${d}.${h ? 'holds' : 'fails'}`); const b = oo9T(`${d}.${h ? 'fails' : 'holds'}`); const many = who.includes(' and ');
+  return oo9Ask(rng, { story: `${T.set} ${who} ${many ? 'test' : 'tests'} the bridge with the truck.`, prompt: 'Which picture shows what happened?', choices: [a, b], answer: a, key: `oo9 test ${d}`, across: acrossBanks('test', ['change', 'yesno'], [`design ${d}`]), explain: T.did,
+    whyNot: { [b]: { name: h ? 'The strip sagging' : 'The truck up on the strip', why: h ? 'would mean it bends, but a folded strip is hard to bend.' : `would mean the bridge holds, but ${T.but}.` } } }); }
+// What should they change? A test that did not work, heard and shown, and three changes, one that answers what went wrong. Keyed by the design.
+function oo9ChangeQ(rng) { const d = pick(rng, OO9_BAD); const T = OO9_TESTS[d]; const who = pick(rng, OO9_WHO); const c = OO9_BRIDGES[d].change; const wrong = shuffle(rng, Object.keys(T.no)).slice(0, 2); const tok = (x) => oo9T(`to.${x}`);
+  return oo9Ask(rng, { story: `${who} ${who.includes(' and ') ? 'test' : 'tests'} the bridge. ${T.did}`, prompt: 'What should they change?', show: `${d}.fails`, choices: [c, ...wrong].map(tok), answer: tok(c), key: `oo9 change ${d}`, across: acrossBanks('change', ['test'], [`design ${d}`]), explain: `${OO9_CHANGE_NAME[c]}. ${OO9_CHANGE_WHY[c]}`,
+    whyNot: Object.fromEntries(wrong.map((x) => [tok(x), { name: { fold: 'A fold', close: 'Moving the blocks closer', block: 'A new block', paint: 'Paint' }[x], why: T.no[x] }])) }); }
+// Yes or no, two kinds. A test's picture (two thirds of the time): Did the test work? Does the bridge need a change? Each is Yes over one
+// kind of picture and No over the other, half the time each. And the order of the steps, asked the right way round and turned round.
+const OO9_STEP_YN = [{ k: 'plan', q: 'Do we plan first, and then build?', yes: true }, { k: 'plan', q: 'Do we build first, and then plan?', yes: false }, { k: 'test', q: 'Do we build first, and then test?', yes: true }, { k: 'test', q: 'Do we test first, and then build?', yes: false }];
+const OO9_STEP_YN_SAY = { plan: ['We plan first, before we build.', 'the plan comes before we build'], test: ['We build first, and then we test.', 'we need a bridge before we can test it'] };
+function oo9YesNo4(rng) { if (rng() < 1 / 3) { const r = pick(rng, OO9_STEP_YN); const [say, but] = OO9_STEP_YN_SAY[r.k]; const wrong = r.yes ? 'No' : 'Yes'; const [x, y] = r.k === 'plan' ? ['plan', 'build'] : ['build', 'test'];
+    return oo9Ask(rng, { prompt: r.q, choices: ['Yes', 'No'], answer: r.yes ? 'Yes' : 'No', key: `oo9 yesno order ${r.k}`, across: acrossBanks('yesno', ['order'], [`order ${r.k}`]), explain: `${r.yes ? 'Yes' : 'No'}. ${say}`, whyNot: { [wrong]: { name: wrong, why: r.yes ? `would mean we do not ${x} first, but ${but}.` : `would mean we ${y} first, but ${but}.` } } }); }
+  const d = rng() < 0.5 ? 'good' : pick(rng, OO9_BAD); const h = oo9Holds(d); const work = rng() < 0.5; const yes = work === h; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes'; const T = OO9_TESTS[d]; const means = work ? ['the test did not work', 'the test did work'] : ['the bridge does not need a change', 'the bridge needs a change'];
+  return oo9Ask(rng, { prompt: work ? 'Did the test work?' : 'Does the bridge need a change?', show: `${d}.${h ? 'holds' : 'fails'}`, choices: ['Yes', 'No'], answer, key: `oo9 yesno ${d}`, across: acrossBanks('yesno', ['test'], [`design ${d}`]), explain: `${answer}. ${T.did}`,
+    whyNot: { [wrong]: { name: wrong, why: `would mean ${means[yes ? 0 : 1]}, but ${T.but}.` } } }); }
+Object.assign(GENERATORS, {
+  'p3-fixit-problem': (rng) => oo9Which(rng), 'p3-fixit-which': (rng) => oo9Fixer(rng), 'p3-fixit-worked': (rng) => oo9Worked(rng), 'p3-fixit-next': (rng) => oo9Next(rng), 'p3-fixit-yesno': (rng) => oo9YesNo3(rng),
+  'p4-bridge-step': (rng) => oo9StepQ(rng), 'p4-bridge-next': (rng) => oo9NextQ(rng), 'p4-bridge-test': (rng) => oo9Test(rng), 'p4-bridge-change': (rng) => oo9ChangeQ(rng), 'p4-bridge-yesno': (rng) => oo9YesNo4(rng),
+});
 // ---- Pass OO (engineer EA4): how living things grow and change (PK3 and PK4 VI.C.2, Babies grow up and How living things change). In
 // plain terms: a living thing drawn at each step of its life, a kitten and then a cat, an egg, a chick and then a hen, and three toys that
 // never grow. Every answer is read from the tables below, never written per question: the steps of each life in their order (OO4_LIVES), the
@@ -52804,6 +53164,8 @@ export function describeChoice(choice, q = null) {
   // A plant, a pet by its bowls, a need, a shelter, a toy or a row of needs (pass OO, engineer EA5: Care for a living thing and What living
   // things need), said as its lines say it (oo5Said): the dog with an empty food bowl, the den, the dog, with the water and an empty space.
   const needSaid = oo5Said(raw); if (needSaid) return needSaid;
+  // Problems and ways to fix them, and the bridge of pre-K 4 (pass OO, engineer EB4), said as their lines say them.
+  const fixSaid = oo9Said(raw); if (fixSaid) return fixSaid;
   const m = /^dots:(\d+)$/.exec(raw);
   if (m) return `the group with ${m[1]}`;
   // A group of two parts (pass OE, engineer E4), named by both parts' counts and colors, as its picture draws them.

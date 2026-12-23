@@ -13719,6 +13719,10 @@ export const COLOR_PAGES = {
   // beside the nest it has begun. No people, nothing small, no sun, and no letter or numeral.
   'i-wonder-pk3': ['D387', 'A big snail with a swirl on its shell sliding along the ground beside two big tulips and a round bush, one puffy cloud above, drawn as an outline to color'],
   'ask-about-what-you-see': ['D388', 'A little bird with a twig in its beak standing on a thick branch beside a half-built nest, three big leaves on the branch and one puffy cloud above, drawn as an outline to color'],
+  // Pass OO (engineer EA3), Try it and see and Guess, then try: pre-K 3's ramp with a ball and a block, and pre-K 4's tub of water with two
+  // things that float in it. No people, nothing small, nothing sharp and no letter or numeral; the tub stands on a table.
+  'try-it-and-see': ['D389', 'A toy ramp with a big ball at the top of it, a big toy block on the rug beside it, drawn as an outline to color'],
+  'guess-then-try': ['D390', 'A big round tub of water on a table with a toy boat and a wooden spoon floating on the water, and an apple on the table beside it, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

@@ -4675,7 +4675,7 @@ export function dotsTooClose(points, gap = DOT_GAP) {
 }
 // A pre-K screen is grouped by the skill being practised rather than by subject: a three-year-old
 // knows what colors are, not what mathematics is. Every other grade groups by subject as before.
-export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Finding out', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Finding out: pass OO (engineer EA1, VI.A.1's simple science tools, after Moving)   // Finding out: pass OO (VI.A's scientific inquiry, after Moving)   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
+export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Finding out', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Finding out: pass OO (engineer EA1, VI.A.1's simple science tools, after Moving)   // Finding out: pass OO (VI.A's scientific inquiry, after Moving)   // Finding out: pass OO (engineer EA3, VI.A.3's simple investigations, after Moving)   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
 // The experiments that belong under a lesson: those marked with its module id.
 export function experimentsForModule(moduleId) { return Object.values(EXPERIMENTS).flat().filter((e) => e.moduleId === moduleId); }
 // The play clock by age, the one place its numbers live: a coloring page or a game runs for playSecondsFor and then rests for
@@ -7418,6 +7418,68 @@ function PREK3_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.A.2 (displays curiosity by asking questions.), in part, since the lesson teaches that we can ask a question when we want to know something, which sentences ask and which tell, and the asking words what, where and who, for a thing, a place and a person, and asks the child which sentence asks or tells, which word asks about a thing, a place or a person, which picture answers a question, which question a girl who wants to know can ask, and yes or no about a sentence that asks or tells and about what a question asks, with a turn of the child\'s own to look at something near and ask a question with a grown-up, while the child\'s own asking of questions aloud, and the curiosity it shows, which the app cannot hear or see, wait (EARMARKS E12). Head Start ELOF Goal P-SCI 4 (asks a question, gathers information, and makes predictions.), whose 36 to 48 month progression reads "Asks simple questions. Uses adults as primary resources to gather information about questions.", in part, since the lesson teaches what a simple question is and to ask a grown-up and find out together, while the child\'s own asking, gathering information and making predictions wait (EARMARKS E12). Head Start ELOF Goal P-ATL 11 (shows interest in and curiosity about the world around them.), whose 36 to 48 month progression reads "Seeks out new information and explores new play and tasks with adult support.", in part, since the lesson teaches asking as a way to find something out about a snail, a bird, a box, a door, a boat and a house, while the child\'s own seeking and exploring wait (EARMARKS E12).'],
     generators: ['p3-ask-which', 'p3-ask-word', 'p3-ask-answer', 'p3-ask-say', 'p3-ask-yesno'],
+  },
+  // Try it and see (pass OO, engineer EA3; TEA's 2027 recommendations, PK3 VI.A.3, "participates in simple investigations with adult
+  // support.", in part, with Head Start's P-SCI 5 at 36 to 48 months, in part; the lead's brief, engineer EA3's words). In plain terms: to
+  // find out what happens, we wonder, we try it, and we look, with a grown-up. Six small tries in three pairs, each pair turning out two
+  // ways: a round ball rolls down a little ramp, and a block with flat sides stays at the top (on a steep ramp a block can slide, so the
+  // lines say little and never that a block cannot move); ice melts in a warm room and is still ice in the freezer (as kindergarten's Hot
+  // and cold and grade 1's Water changes say); a paper towel soaks up water and a plastic lid does not. Every answer is read from the
+  // tables in the OO3 block (OO3_TRIES, OO3_WHY), never written per question, and the lesson models each way its banks ask in the bank's
+  // own words with the answer next. VI.A.3's participating is the child's own, which the app cannot see, so the turn asks for it, with a
+  // grown-up right beside. Safety: the ice is one big piece, and it is kept out of mouths, since a small piece can choke a young child;
+  // spilled water is wiped up. Eitan, a new name read against every early-years name by its letters and its sound, tries the ramp with his
+  // mom in its painting, P270, on its first line. Line 19, the turn, shows no picture; every other line shows what it names, drawn by
+  // OO3Try in src/ui.jsx.
+  {
+    id: 'try-it-and-see',
+    skill: 'Finding out',
+    order: 49,
+    requiresWhy: 'Try it and see is the first lesson about finding out, and it says every thing and every word its questions use in its own lines, so it needs no lesson first.',
+    title: 'Try it and see',
+    tagline: 'We wonder, we try it, and we look',
+    lesson: {
+      paragraphs: ['To find out what happens, we take three steps. We wonder, we try it, and we look at what happened.',
+        'A round ball rolls down a little ramp. A block with flat sides does not roll, so it stays at the top.',
+        'Ice melts in a warm room, and it turns into water. In the cold freezer, it is still ice.',
+        'A paper towel soaks up water. A plastic lid does not, so the water is still there.',
+        'Try things with a grown-up right beside you. Keep the ice out of your mouth, and wipe up the water, so nobody slips.'],
+      keyIdea: 'To find out what happens, we wonder, we try it, and we look.',
+      example: { kind: 'tryit', show: 'ball.new', caption: 'Eitan tries the ball on the ramp, and it rolls down to the bottom.' },
+      // P270 paints Eitan about to let a big ball go at the top of a little ramp, his mom right beside him, on the first line, which names
+      // them, the ball and the ramp (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the ball on the ramp shows.
+      pictures: [{ serial: 'P270', alt: 'A small boy with sandy-blond hair to his chin, tucked behind his ears, and fair skin in a sky-blue t-shirt, kneeling on a rug and holding a big red ball at the top of a little wooden ramp, his mom kneeling right beside him, a woman with dark brown hair in a sleek bob to her jaw and fair skin in a mustard-yellow cardigan, both watching the ball and smiling', step: 0 }],
+      script: [
+        { say: 'Eitan plays with his mom. He is holding a ball in his hand, at the top of a little ramp. Will the ball roll down? He can try it and see!', show: { kind: 'tryit', show: 'ball.start' } },
+        { say: 'To find out what happens, we take three steps. First we wonder, and we ask what will happen. Next we try it. Last, we look, and we see what happened!', show: { kind: 'tryit', show: 'steps.three' } },
+        // The six tries, two by two, each asked in the after bank's words over its bank's two tiles, with the answer next (a wrong tile a
+        // child meets in a question is seen on a line first).
+        { say: 'Eitan puts the ball at the top of the ramp and lets go. Which picture shows what happened? The ball at the bottom of the ramp! The ball is round, so it rolls down.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'ball.same' }, b: { kind: 'tryit', show: 'ball.new' } } },
+        { say: 'Eitan puts the block at the top of the ramp and lets go. Which picture shows what happened? The block at the top! The block has flat sides, so it does not roll down this little ramp.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'block.same' }, b: { kind: 'tryit', show: 'block.new' } } },
+        { say: 'Eitan and his mom put the ice in a warm room, and they wait. Which picture shows what happened? The water! The ice melts in the warm room, and now it is water.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'warm.same' }, b: { kind: 'tryit', show: 'warm.new' } } },
+        { say: 'Eitan and his mom put the ice in the freezer, and they wait. Which picture shows what happened? The ice, not water! The freezer is very cold, so it is still ice.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'cold.same' }, b: { kind: 'tryit', show: 'cold.new' } } },
+        { say: 'Eitan puts a paper towel on the water. Which picture shows what happened? The wet paper towel! The paper towel soaks up the water, so the water is gone.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'towel.same' }, b: { kind: 'tryit', show: 'towel.new' } } },
+        { say: 'Eitan puts a plastic lid on the water. Which picture shows what happened? The lid with the water still there! A plastic lid does not soak up water, so the water is still under the lid.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'lid.same' }, b: { kind: 'tryit', show: 'lid.new' } } },
+        // The yes or no kind, its six questions, over the picture its bank draws.
+        { say: 'Eitan puts the block at the top of the ramp and lets go. Does it roll down? No! Does it stay at the top? Yes!', show: { kind: 'tryit', show: 'block.start' } },
+        { say: 'Eitan and his mom put the ice in a warm room, and they wait. Does the ice melt? Yes! Is it still ice? No!', show: { kind: 'tryit', show: 'warm.start' } },
+        { say: 'Eitan puts a plastic lid on the water. Does it soak up the water? No! Is the water still there? Yes!', show: { kind: 'tryit', show: 'lid.start' } },
+        // The how kind, twice: the thing he wonders about, and the place.
+        { say: 'Eitan wonders if the block will roll down the ramp. What can he try, to find out? The block, at the top of the ramp! The ball is a try to see if the ball will roll.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'block.start' }, b: { kind: 'tryit', show: 'ball.start' } } },
+        { say: 'Eitan wonders if the ice will melt in the freezer. What can he try, to find out? He can put the ice in the freezer with his mom, and wait, and look!', show: { kind: 'tryit', show: 'cold.start' } },
+        // The before kind, both ways.
+        { say: 'Which picture shows the ice before it melts? The hand putting the ice in the warm room! Which picture shows the ice after it melts? The water.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'warm.start' }, b: { kind: 'tryit', show: 'warm.new' } } },
+        { say: 'Which picture shows the paper towel before it soaks up the water? The hand holding it over the water! Which picture shows the paper towel after it soaks up the water? The wet one.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'towel.start' }, b: { kind: 'tryit', show: 'towel.new' } } },
+        // The step kind, its three answers.
+        { say: 'Listen. Eitan asks, will a plastic lid soak up the water? Which step is it? Wonder, when we ask! Then he puts a plastic lid on the water. Which step is it? Try it, when we do it to find out!', show: { kind: 'tryit', show: 'lid.start' } },
+        { say: 'Listen. Now Eitan sees what happened to the ball on the ramp. Which step is it? Look, when we see what happened, after we try it!', show: { kind: 'tryit', show: 'ball.new' } },
+        { say: 'Try things with your grown-up. Keep the ice out of your mouth, and wipe up the water, so nobody slips.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'warm.start' }, b: { kind: 'tryit', show: 'warm.new' } } },
+        { say: 'Now you try, with your grown-up right beside you. Put a little water on a tray, and lay a paper towel on it. What happens?', show: null },
+        { say: 'We wonder, we try it, and we look! The ball rolled down the ramp, and the ice melted into water.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'ball.new' }, b: { kind: 'tryit', show: 'warm.new' } } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.A.3 (participates in simple investigations with adult support.), in part, since the lesson teaches that to find out what happens we wonder, we try it and we look at what happened, with six simple investigations, a ball and a block with flat sides on a little ramp, ice in a warm room and in the freezer, and a paper towel and a plastic lid on water, and asks the child which picture shows what happened, which picture shows a thing before or after it changed, what a boy can try to find out what he wonders, which step he is on, and yes or no about what happened, the voice the support, with a turn of the child\'s own to lay a paper towel on a little water with a grown-up, while the participating itself, the child\'s own trying with a grown-up, is the child\'s own, which the app cannot see (EARMARKS E12), and Head Start ELOF Goal P-SCI 5 (plans and conducts investigations and experiments), whose 36 to 48 month progression reads "With adult support, engages in simple investigations and experiments, such as building a "bridge" out of classroom materials and seeing how many dolls it will hold before it collapses. Records data with teacher assistance, mostly using pictures and marks on a page.", in part, since the lesson takes the child through simple investigations and asks what each one showed, while the child\'s own engaging in one, which the turn asks for, and the recording of what happened wait (EARMARKS E12).'],
+    generators: ['p3-tryit-after', 'p3-tryit-before', 'p3-tryit-how', 'p3-tryit-step', 'p3-tryit-yesno'],
   },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
   // terms: counting by rote is saying the numbers in order from memory, starting with one, each number its own word (P-MATH 1's 36 to 48
@@ -12007,6 +12069,66 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.A.2 (asks questions based on observations.), in part, since the lesson teaches to look closely, say what is seen and then ask a question about it, and the asking words what, where, who, why and how, for a thing, a place, someone, a reason and the way something happens, and asks the child which question goes with what a picture shows, which picture a question is about, which sentence tells what is seen and which asks about it, which word asks for a reason, a thing, a place, someone or the way something happens, and yes or no about a question that goes with a picture and a sentence that asks or tells, with a turn of the child\'s own to look closely at something, say it and ask about it with a grown-up, while the child\'s own asking of questions aloud, from the child\'s own observations, which the app cannot hear or see, waits (EARMARKS E13). Head Start ELOF Goal P-SCI 4 (asks a question, gathers information, and makes predictions.), whose 48 to 60 month progression reads "Asks more complex questions. Uses other sources besides adults to gather information, such as books or other experts.", in part, since the lesson teaches questions with why and how, and to look again, ask a grown-up or find a book when we do not know, while the child\'s own asking, gathering information and making predictions wait (EARMARKS E13). Head Start ELOF Goal P-ATL 11 (shows interest in and curiosity about the world around them.), whose 48 to 60 month progression reads "Seeks out new information and explores new play and tasks both independently and with adult support.", in part, since the lesson teaches looking closely and asking as a way to find something out about a puddle, a snail, a leaf, prints in the sand, a nest and a web, while the child\'s own seeking and exploring wait (EARMARKS E13).'],
     generators: ['p4-ask-fits', 'p4-ask-about', 'p4-ask-tell', 'p4-ask-word', 'p4-ask-yesno'],
+  },
+  // Guess, then try (pass OO, engineer EA3; TEA's 2027 recommendations, PK4 VI.A.3, "makes predictions and conducts simple investigations
+  // with support.", in part, with Head Start's P-SCI 4, 5 and 6 at 48 to 60 months, each in part; the lead's brief, engineer EA3's words).
+  // In plain terms: a guess we make before we try is a prediction; then we try it, and we look at what happened, and a prediction can be
+  // wrong, which is fine, because then we know. Lucia tries six things in a tub of water, and three sink (a big rock, a metal spoon, a mug
+  // full of water) and three float (a wooden spoon, an apple, a toy boat), each checked with an authority named at the head of the OO3
+  // block. A mug is always full of water here, since an empty one set down gently can float. It says that big or small does not tell us (a big
+  // apple floats, a small metal spoon sinks), as grade 6's Density teaches by its numbers, and gives no reason of its own for floating.
+  // Nothing asks about a thing the lesson did not try. VI.A.3's own predicting and conducting is the child's, which the app cannot see, so
+  // the turn asks for it, with a grown-up. Water safety is on a line of its own: a grown-up is right there, close enough to touch the child
+  // (the American Academy of Pediatrics' touch supervision). Lucia tries with her teacher, Mr. Dov, two names no early-years course has, in
+  // the painting, P271, on its first line. Line 18, the turn, shows no picture; every other line shows what it names, drawn by OO3Try in
+  // src/ui.jsx.
+  {
+    id: 'guess-then-try',
+    skill: 'Finding out',
+    order: 54,
+    requiresWhy: 'Guess, then try says what floating, sinking and a prediction are, and every thing its questions use, in its own lines, so it needs no lesson first.',
+    title: 'Guess, then try',
+    tagline: 'A prediction, a try and a look',
+    lesson: {
+      paragraphs: ['A guess we make before we try is a prediction. First we guess, then we try, and then we look at what happened.',
+        'A thing that floats stays on top of the water. A thing that sinks goes down to the bottom.',
+        'The big rock, the metal spoon and the mug full of water sink. The wooden spoon, the apple and the toy boat float. Big or small does not tell us, so we have to try it and see.',
+        'A prediction can be wrong, and that is fine, because now we know.',
+        'Play with water only when a grown-up is right there, close enough to touch you.'],
+      keyIdea: 'A prediction is a guess we make before we try. Then we try it, and we look at what happened.',
+      example: { kind: 'tryit', show: 'apple.float', caption: 'Lucia guessed that the apple will sink, but it floats. Now she knows.' },
+      // P271 paints Lucia holding a toy boat over a tub of water on a table, her teacher, Mr. Dov, right beside her, on the first line,
+      // which names them, the tub and the toy boat (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the toy boat over the tub shows.
+      pictures: [{ serial: 'P271', alt: 'A small girl with long loose black hair and warm brown skin in a coral-orange shirt, standing at a low table and holding a toy boat over a big tub of water, her teacher standing right beside her, a man with wavy auburn hair, a short auburn beard and fair skin in a forest-green sweater, both looking at the toy boat and smiling', step: 0 }],
+      script: [
+        { say: 'Lucia and her teacher, Mr. Dov, have a big tub of water on a table. She is holding a toy boat in her hand, over the tub. Will it float, or will it sink?', show: { kind: 'tryit', show: 'boat.hold' } },
+        // What floating and sinking are, each in the after bank's words over its bank's two tiles, with the answer next (so is each thing
+        // below: a wrong tile a child meets in a question is seen on a line first).
+        { say: 'A thing that floats stays on top of the water. Lucia puts the toy boat in the tub, and she looks. Which picture shows what happened? The toy boat on top of the water. It floats!', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'boat.float' }, b: { kind: 'tryit', show: 'boat.sunk' } } },
+        { say: 'A thing that sinks goes down to the bottom of the tub. Lucia puts the big rock in the tub, and she looks. Which picture shows what happened? The big rock at the bottom of the tub. It sinks!', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'rock.float' }, b: { kind: 'tryit', show: 'rock.sunk' } } },
+        { say: 'Now Lucia has an apple. Before she tries it, she guesses that the apple will sink. A guess we make before we try is a prediction!', show: { kind: 'tryit', show: 'apple.alone' } },
+        // The which kind both ways, then the right kind both ways.
+        { say: 'Listen. Lucia guesses that the apple will sink. Then she tries it, and it floats. Which picture shows her prediction? The apple at the bottom of the tub, because she guessed that it will sink! Which picture shows what happened? The apple on top of the water!', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'apple.sunk' }, b: { kind: 'tryit', show: 'apple.float' } } },
+        { say: 'Was her prediction right? No! She guessed that the apple will sink, and it floats. A prediction can be wrong, and that is fine, because now she knows.', show: { kind: 'tryit', show: 'apple.float' } },
+        { say: 'Lucia guesses that the metal spoon will sink. Then she tries it, and it sinks. Which picture shows what happened? The metal spoon at the bottom of the tub. Was her prediction right? Yes! It sinks, just as she guessed.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'metal.float' }, b: { kind: 'tryit', show: 'metal.sunk' } } },
+        { say: 'First we guess, and then we try. After we try, we look, and we see what happened. That is how we find out!', show: { kind: 'tryit', show: 'steps.four' } },
+        { say: 'Lucia puts the wooden spoon in the tub, and she looks. Which picture shows what happened? The wooden spoon on top of the water. The wooden spoon floats!', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'wooden.float' }, b: { kind: 'tryit', show: 'wooden.sunk' } } },
+        { say: 'Lucia puts the mug full of water in the tub, and she looks. Which picture shows what happened? The mug full of water at the bottom of the tub. It sinks!', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'mug.float' }, b: { kind: 'tryit', show: 'mug.sunk' } } },
+        { say: 'The big apple floats, and the small metal spoon sinks! Big or small does not tell us, so we have to try it and see.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'apple.float' }, b: { kind: 'tryit', show: 'metal.sunk' } } },
+        // The sort kind, both ways.
+        { say: 'Which one floats? The wooden spoon! It floats on top of the water. The big rock and the metal spoon do not float.', show: { kind: 'tryit', show: 'row.rock.metal.wooden' } },
+        { say: 'Which one sinks? The mug full of water! It sinks to the bottom of the tub. The apple and the toy boat do not sink.', show: { kind: 'tryit', show: 'row.apple.mug.boat' } },
+        // The yes or no kind: a thing both ways, and the order of the steps both ways.
+        { say: 'Does a big rock float? No! Does a big rock sink? Yes, a big rock sinks to the bottom of the tub.', show: { kind: 'tryit', show: 'rock.alone' } },
+        { say: 'Do we guess first, and then try? Yes! A prediction comes before we try. Do we try first, and then guess? No, we guess first.', show: { kind: 'tryit', show: 'steps.four' } },
+        { say: 'Do we try first, and then see what happened? Yes! Do we see what happened first, and then try? No, we have to try it to see what happened.', show: { kind: 'tryit', show: 'steps.four' } },
+        { say: 'Play with a tub of water only when your grown-up is right there, close enough to touch you.', show: { kind: 'tryit', show: 'tub' } },
+        { say: 'Now you try, with your grown-up right there. Will a spoon float or sink in a bowl of water? Guess first. Then try it, and look!', show: null },
+        { say: 'We guess, we try, and we look! The wooden spoon, the apple and the toy boat float, and the big rock, the metal spoon and the mug full of water sink.', show: { kind: 'tryit', show: 'row.wooden.apple.boat.rock.metal.mug' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.A.3 (makes predictions and conducts simple investigations with support.), in part, since the lesson teaches that a guess made before we try is a prediction, that then we try it and look at what happened, and that a prediction can be wrong and that is fine, with a simple investigation of what sinks and what floats, a big rock, a metal spoon, a mug full of water, a wooden spoon, an apple and a toy boat in a tub of water, and asks the child which picture shows a girl\'s prediction and which shows what happened, whether her prediction was right, which thing floats or sinks, and yes or no about each thing and about the order of the steps, the voice the support, with a turn of the child\'s own to guess and then try a spoon in a bowl of water with a grown-up, while the child\'s own predictions and the conducting of an investigation are the child\'s own, which the app cannot see (EARMARKS E13), and Head Start ELOF Goals P-SCI 4 (asks a question, gathers information, and makes predictions), whose 48 to 60 month progression reads "Asks more complex questions. Uses other sources besides adults to gather information, such as books or other experts. Uses background knowledge and experiences to make predictions.", in part, since the lesson teaches what a prediction is and asks which picture shows one, while the child\'s own questions, sources and predictions wait (EARMARKS E13), P-SCI 5 (plans and conducts investigations and experiments), whose 48 to 60 month progression reads "With increasing independence, engages in some parts of conducting complex investigations or experiments. Increasingly able to articulate the steps that need to be taken to conduct an investigation. Uses more complex ways to gather and record data, such as with adult support, makes a graph that shows children\'s favorite snacks.", in part, since the lesson teaches the steps of an investigation in order and asks about their order, while the conducting, the telling of the steps and the recording wait (EARMARKS E13), and P-SCI 6 (analyzes results, draws conclusions, and communicates results), whose 48 to 60 month progression has "With adult support, compares results to initial prediction and generates new questions or designs.", in part, since the lesson compares what happened with a prediction and asks whether the prediction was right, while the new questions and the telling, which are the child\'s own talk, wait (EARMARKS E13).'],
+    generators: ['p4-guess-which', 'p4-guess-after', 'p4-guess-sort', 'p4-guess-right', 'p4-guess-yesno'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -45974,6 +46096,236 @@ Object.assign(GENERATORS, {
   'p3-ask-which': (rng) => oo2Asks3(rng), 'p3-ask-word': (rng) => oo2Word3(rng), 'p3-ask-answer': (rng) => oo2Answer3(rng), 'p3-ask-say': (rng) => oo2Say3(rng), 'p3-ask-yesno': (rng) => oo2YesNo3(rng),
   'p4-ask-fits': (rng) => oo2Fits(rng), 'p4-ask-about': (rng) => oo2About(rng), 'p4-ask-tell': (rng) => oo2Tell(rng), 'p4-ask-word': (rng) => oo2Word4(rng), 'p4-ask-yesno': (rng) => oo2YesNo4(rng),
 });
+// ---- Finding out (pass OO, engineer EA3): Try it and see (pre-K 3) and Guess, then try (pre-K 4), VI.A.3 of the 2027 recommendations.
+// In plain terms: a small investigation is something we do to find out what happens. Pre-K 3 has six tries, in three pairs that turn out
+// two ways, so no child can learn that something always happens: a ball rolls down a little ramp and a block with flat sides stays at the
+// top; a big piece of ice melts in a warm room and is still ice in the freezer; a paper towel soaks up water and a plastic lid does not.
+// Pre-K 4 has six things for a tub of water, three that sink and three that float. Every picture is laid out here (oo3Scene) and only
+// drawn by the screen (OO3Try in src/ui.jsx), and every answer is read from the two tables below, never written per question.
+// How each thing in the tub was checked, one authority a thing: a metal spoon sinks, being denser than water, wood floats, being less
+// dense, and a boat floats by its shape (University of Alaska Museum of the North, Sink or Float Activity); a rock sinks because it is
+// dense (Academy of Natural Sciences of Drexel University, Sink or Float); wooden things tend to float and metal ones to sink (National
+// Science Teaching Association, How do we cross bodies of water?); an apple floats, being about a quarter air (University of
+// Wisconsin-Madison Extension, Fun Apple Facts; the USDA's Natural Resources Conservation Service says the same); fired clay weighs more
+// than water, porcelain 2.1 to 2.6 grams a cubic centimeter and rough ceramics 1.2 to 1.9 (Holst Porzellan's density tables), so a mug
+// goes down once water fills it. An empty mug set down gently can float, as a boat does, so every line and every question says the mug is
+// full of water. A leaf was left out: a dry one floats and a soaked one sinks. No coin, marble, cork or button: nothing a mouth fits.
+// A token names a picture:
+//   ball.start, ball.same, ball.new    a try of pre-K 3: a hand setting it up, nothing changed, and what a change looks like
+//                                      (ball, block, warm, cold, towel, lid; each picture drawn for all six, true or not)
+//   rock.hold, rock.float, rock.sunk, rock.alone   a thing of pre-K 4 over the tub, on top of the water, at the bottom, and by itself
+//   tub                                the tub of water alone
+//   row.rock.metal.wooden              three to six of the things by themselves
+//   steps.three, steps.four            the three steps in order: wonder, try, look; or guess, try, look
+export const OO3_TRIES = {
+  ball: { kind: 'ramp', name: 'ball', turns: 'new', pair: 'block' },
+  block: { kind: 'ramp', name: 'block', turns: 'same', pair: 'ball' },
+  warm: { kind: 'ice', name: 'ice', turns: 'new', pair: 'cold' },
+  cold: { kind: 'ice', name: 'ice', turns: 'same', pair: 'warm' },
+  towel: { kind: 'water', name: 'paper towel', turns: 'new', pair: 'lid' },
+  lid: { kind: 'water', name: 'plastic lid', turns: 'same', pair: 'towel' },
+};
+// The things of the tub: what each does in the water, the size it is drawn, and how much of it is under when it floats (an apple is
+// mostly under the water, a boat mostly over it). The pair is a thing that does the other, told and asked together (acrossBanks).
+export const OO3_THINGS = {
+  rock: { name: 'big rock', a: 'a big rock', does: 'sinks', w: 46, h: 28, under: 0.6, pair: 'boat' },
+  metal: { name: 'metal spoon', a: 'a metal spoon', does: 'sinks', w: 58, h: 12, under: 0.6, pair: 'wooden' },
+  mug: { name: 'mug full of water', a: 'a mug full of water', does: 'sinks', w: 34, h: 28, under: 0.6, pair: 'apple' },
+  wooden: { name: 'wooden spoon', a: 'a wooden spoon', does: 'floats', w: 58, h: 12, under: 0.6, pair: 'metal' },
+  apple: { name: 'apple', a: 'an apple', does: 'floats', w: 28, h: 28, under: 0.64, pair: 'mug' },
+  boat: { name: 'toy boat', a: 'a toy boat', does: 'floats', w: 48, h: 34, under: 0.3, pair: 'rock' },
+};
+const OO3_TRY = Object.keys(OO3_TRIES);
+const OO3_THING = Object.keys(OO3_THINGS);
+const OO3_STATES = ['start', 'same', 'new'];
+const OO3_WATER_STATES = ['hold', 'float', 'sunk', 'alone'];
+// A token read: its kind and parts, or null for one the scenes do not draw.
+export const oo3Read = (token) => { const p = String(token).split('.');
+  if (p.length === 1) return p[0] === 'tub' ? { kind: 'tub' } : null;
+  if (p[0] === 'steps') return p.length === 2 && (p[1] === 'three' || p[1] === 'four') ? { kind: 'steps', of: p[1] } : null;
+  if (p[0] === 'row') return p.length >= 3 && p.length <= 7 && p.slice(1).every((t) => OO3_THING.includes(t)) && new Set(p.slice(1)).size === p.length - 1 ? { kind: 'row', ts: p.slice(1) } : null;
+  if (p.length !== 2) return null;
+  if (OO3_TRY.includes(p[0]) && OO3_STATES.includes(p[1])) return { kind: 'try', t: p[0], state: p[1] };
+  if (OO3_THING.includes(p[0]) && OO3_WATER_STATES.includes(p[1])) return { kind: 'thing', t: p[0], state: p[1] };
+  return null; };
+export const oo3Of = (c) => { const m = /^tryit:([a-z.]+)$/.exec(String(c)); return m && oo3Read(m[1]) ? m[1] : null; };
+// What a picture shows and whether it is what really happens, in the lessons' terms; every answer is read from here.
+export const oo3Facts = (token) => { const s = oo3Read(token); if (!s) return null;
+  if (s.kind === 'try') return { ...s, setup: s.state === 'start', changed: s.state === 'new', real: s.state === 'start' ? null : OO3_TRIES[s.t].turns === s.state };
+  if (s.kind === 'thing') { const inWater = s.state === 'float' || s.state === 'sunk'; return { ...s, inWater, real: inWater ? (OO3_THINGS[s.t].does === 'floats') === (s.state === 'float') : null }; }
+  return s; };
+export const oo3Turned = (t) => (OO3_TRY.includes(t) ? `${t}.${OO3_TRIES[t].turns}` : OO3_THING.includes(t) ? `${t}.${OO3_THINGS[t].does === 'floats' ? 'float' : 'sunk'}` : null);
+export const oo3NotTurned = (t) => (OO3_TRY.includes(t) ? `${t}.${OO3_TRIES[t].turns === 'new' ? 'same' : 'new'}` : OO3_THING.includes(t) ? `${t}.${OO3_THINGS[t].does === 'floats' ? 'sunk' : 'float'}` : null);
+// The places everything stands in, one set of numbers for every scene. Each scene is OO3_W wide and OO3_H high, so the tiles of a
+// question are one shape. The ramp's slope runs from its top to its foot; the tub's water has one top and one bottom.
+export const OO3_W = 150;
+export const OO3_H = 104;
+export const OO3_AT = { floor: 92, ramp: { x0: 14, y0: 60, x1: 104, y1: 92 }, tub: { x0: 12, x1: 138, top: 44, water: 54, bottom: 96 }, over: 38, tray: { x0: 14, x1: 136, y0: 50, y1: 92 }, dish: { x: 75, y: 84, w: 74, h: 13 } };
+// Where a thing in the tub stands (its foot): at the bottom, on the water with its share of it under, or over the tub.
+export const oo3Foot = (t, state) => { const T = OO3_THINGS[t]; return Math.round(10 * (state === 'sunk' ? OO3_AT.tub.bottom : state === 'float' ? OO3_AT.tub.water + T.under * T.h : OO3_AT.over)) / 10; };
+const oo3Ball = (state) => { const R = OO3_AT.ramp; const k = (R.y1 - R.y0) / (R.x1 - R.x0); const tilt = Math.round(10 * Math.atan(k) * 180 / Math.PI) / 10; const x = 34; const on = R.y0 + k * (x - R.x0);
+  return state === 'new' ? { x: 124, y: OO3_AT.floor, tilt: 0 } : { x, y: Math.round(10 * on) / 10, tilt }; };
+const oo3Try = (t, state) => { const kind = OO3_TRIES[t].kind; const hand = state === 'start';
+  if (kind === 'ramp') { const at = oo3Ball(state); return [{ what: 'room' }, { what: 'floor', y: OO3_AT.floor }, { what: 'ramp', ...OO3_AT.ramp }, { what: t, ...at, w: 26, h: 26 }, ...(hand ? [{ what: 'fist', x: at.x + 4, y: at.y - 29, from: 'top' }] : [])]; }
+  if (kind === 'ice') { const D = OO3_AT.dish; return [{ what: t === 'warm' ? 'warmroom' : 'freezer' }, { what: 'dish', ...D, water: state === 'new' }, ...(state === 'new' ? [] : [{ what: 'ice', x: D.x, y: D.y - 5, w: 40, h: 32 }]), ...(hand ? [{ what: 'fist', x: D.x + D.w / 2 + 3, y: D.y - 8, from: 'right' }] : [])]; }
+  const T = OO3_AT.tray; const x = (T.x0 + T.x1) / 2; const wet = state !== 'new';
+  return [{ what: 'room' }, { what: 'floor', y: OO3_AT.floor }, { what: 'tray', ...T }, ...(wet ? [{ what: 'puddle', x, y: 72, rx: 46, ry: 14 }] : []), { what: t, x, y: hand ? 40 : 78, w: 44, h: hand ? 28 : 16, flat: !hand, wet: state === 'new' && t === 'towel' }, ...(hand ? [{ what: 'fist', x: x + 18, y: 20, from: 'right' }] : [])]; };
+const oo3Tub = (t, state) => [{ what: 'room' }, { what: 'water', ...OO3_AT.tub }, ...(t ? [{ what: 'thing', t, x: 75, y: oo3Foot(t, state), w: OO3_THINGS[t].w, h: OO3_THINGS[t].h }] : []), { what: 'tub', ...OO3_AT.tub },
+  ...(state === 'hold' ? [{ what: 'fist', x: 75 + OO3_THINGS[t].w / 2 - 1, y: OO3_AT.over - Math.min(16, OO3_THINGS[t].h / 2), from: 'right' }] : [])];
+// The steps as three small pictures in a row, each a scene of its own at half size: a thought of the thing, the hand setting it up, and
+// an eye looking at what happened.
+const oo3Steps = (of) => { const t = of === 'three' ? 'ball' : 'apple'; const setup = of === 'three' ? 'start' : 'hold'; const one = (state) => (of === 'three' ? oo3Try(t, state) : oo3Tub(t, state));
+  const think = of === 'three' ? [{ what: 'room' }, { what: 'thought', inner: 'ball' }] : [{ what: 'room' }, { what: 'thought', inner: 'apple' }];
+  const look = [...one(of === 'three' ? 'new' : 'float'), { what: 'eye', x: 112, y: 20 }];
+  return [think, one(setup), look].map((pieces, i) => ({ what: 'panel', at: [2 + i * 106, 2], k: 2 / 3, pieces })); };
+export const oo3Scene = (token) => { const s = oo3Read(token); if (!s) return null; const facts = oo3Facts(token);
+  if (s.kind === 'try') return { w: OO3_W, h: OO3_H, pieces: oo3Try(s.t, s.state), facts, token };
+  if (s.kind === 'tub') return { w: OO3_W, h: OO3_H, pieces: oo3Tub(null, 'tub'), facts, token };
+  if (s.kind === 'steps') return { w: 316, h: 73.3, pieces: oo3Steps(s.of), facts, token, bare: true };
+  if (s.kind === 'row') { const across = s.ts.length > 4 ? Math.ceil(s.ts.length / 2) : s.ts.length; const down = Math.ceil(s.ts.length / across);
+    return { w: 72 * across, h: 46 * down, facts, token, bare: true, pieces: s.ts.map((t, i) => ({ what: 'thing', t, x: 36 + 72 * (i % across), y: 23 + 46 * Math.floor(i / across) + OO3_THINGS[t].h / 2, w: OO3_THINGS[t].w, h: OO3_THINGS[t].h })) }; }
+  if (s.state === 'alone') return { w: 72, h: 46, facts, token, bare: true, pieces: [{ what: 'thing', t: s.t, x: 36, y: 23 + OO3_THINGS[s.t].h / 2, w: OO3_THINGS[s.t].w, h: OO3_THINGS[s.t].h }] };
+  return { w: OO3_W, h: OO3_H, pieces: oo3Tub(s.t, s.state), facts, token }; };
+// A tile or a picture said as its lines say it (describeChoice, and a screen reader), and named at the head of a reason.
+const OO3_SHOWS = {
+  ball: { start: 'a hand holding the ball at the top of the ramp', same: 'the ball at the top of the ramp', new: 'the ball at the bottom of the ramp' },
+  block: { start: 'a hand holding the block at the top of the ramp', same: 'the block at the top of the ramp', new: 'the block at the bottom of the ramp' },
+  warm: { start: 'a hand putting the ice in the warm room', same: 'the ice in the warm room', new: 'the water in the warm room' },
+  cold: { start: 'a hand putting the ice in the freezer', same: 'the ice in the freezer', new: 'the water in the freezer' },
+  towel: { start: 'a hand holding the paper towel over the water', same: 'the paper towel with the water still there', new: 'the wet paper towel with the water gone' },
+  lid: { start: 'a hand holding the plastic lid over the water', same: 'the plastic lid with the water still there', new: 'the plastic lid with the water gone' },
+};
+// The same pictures named short at the head of a reason (a reason is read aloud, so its name and its words stay about eighteen words at
+// most), and each try named by the thing or the place it tries.
+const OO3_NAMED = {
+  ball: { start: 'The ball at the top', same: 'The ball at the top', new: 'The ball at the bottom', tried: 'The ball' }, block: { start: 'The block at the top', same: 'The block at the top', new: 'The block at the bottom', tried: 'The block' },
+  warm: { start: 'The ice', same: 'The ice', new: 'The water', tried: 'The warm room' }, cold: { start: 'The ice', same: 'The ice', new: 'The water', tried: 'The freezer' },
+  towel: { start: 'The paper towel over the water', same: 'The water still there', new: 'The wet paper towel', tried: 'The paper towel' }, lid: { start: 'The plastic lid over the water', same: 'The water still there', new: 'The water gone', tried: 'The plastic lid' },
+};
+const oo3Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+export const oo3Said = (c) => { const tok = oo3Of(c); const s = tok ? oo3Read(tok) : null; if (!s) return null;
+  if (s.kind === 'try') return OO3_SHOWS[s.t][s.state];
+  if (s.kind === 'tub') return 'the tub of water';
+  if (s.kind === 'steps') return s.of === 'three' ? 'three steps, wonder, try and look' : 'three steps, guess, try and look';
+  if (s.kind === 'row') { const ns = s.ts.map((t) => `the ${OO3_THINGS[t].name}`); return `${ns.slice(0, -1).join(', ')} and ${ns[ns.length - 1]}`; }
+  const n = `the ${OO3_THINGS[s.t].name}`; return s.state === 'alone' ? n : s.state === 'hold' ? `a hand holding ${n} over the tub` : s.state === 'float' ? `${n} on top of the water` : `${n} at the bottom of the tub`; };
+// The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows).
+const OO3_HEARD = { ball: 'balls?', block: 'blocks?', ramp: 'ramp', ice: 'ice', water: 'water', freezer: 'freezer', 'paper towel': '(?:paper )?towels?', lid: 'lids?', tub: 'tub', try: 'try|tries',
+  'big rock': 'rock', 'metal spoon': 'metal spoon', 'mug full of water': 'mug', 'wooden spoon': 'wooden spoon', apple: 'apple', 'toy boat': 'boat' };
+export const oo3Heard = (w) => (Object.prototype.hasOwnProperty.call(OO3_HEARD, w) ? OO3_HEARD[w] : null);
+export const oo3Nouns = (v) => { const s = v && typeof v.show === 'string' ? oo3Read(v.show) : null; if (!s) return [];
+  if (s.kind === 'tub') return ['tub', 'water']; if (s.kind === 'steps') return ['try']; if (s.kind === 'row') return s.ts.map((t) => OO3_THINGS[t].name); if (s.kind === 'thing') return [OO3_THINGS[s.t].name];
+  const k = OO3_TRIES[s.t].kind; if (k === 'ramp') return [s.t, 'ramp']; if (k === 'ice') return [s.state === 'new' ? 'water' : 'ice', ...(s.t === 'cold' ? ['freezer'] : [])];
+  return [s.t === 'towel' ? 'paper towel' : 'lid', ...(s.state === 'new' ? [] : ['water'])]; };
+
+// The banks. Every reason after a wrong tap says what the tapped one shows or means, in the lesson's own words. Each try's words, once:
+// what is done, what is wondered, what happens and why (a sentence, and the same thing said after "but").
+export const OO3_DO = {
+  ball: 'Eitan puts the ball at the top of the ramp and lets go.', block: 'Eitan puts the block at the top of the ramp and lets go.',
+  warm: 'Eitan and his mom put the ice in a warm room, and they wait.', cold: 'Eitan and his mom put the ice in the freezer, and they wait.',
+  towel: 'Eitan puts a paper towel on the water.', lid: 'Eitan puts a plastic lid on the water.',
+};
+const OO3_WONDER = { ball: 'the ball will roll down the ramp', block: 'the block will roll down the ramp', warm: 'the ice will melt in a warm room', cold: 'the ice will melt in the freezer', towel: 'a paper towel will soak up the water', lid: 'a plastic lid will soak up the water' };
+const OO3_ASKS = { ball: 'will the ball roll down the ramp?', block: 'will the block roll down the ramp?', warm: 'will the ice melt in a warm room?', cold: 'will the ice melt in the freezer?', towel: 'will a paper towel soak up the water?', lid: 'will a plastic lid soak up the water?' };
+const OO3_SEES = { ball: 'the ball on the ramp', block: 'the block on the ramp', warm: 'the ice in the warm room', cold: 'the ice in the freezer', towel: 'the water under the paper towel', lid: 'the water under the plastic lid' };
+const OO3_WHY = {
+  ball: ['The ball is round, so it rolls down to the bottom.', 'it is round, so it rolls down'], block: ['The block has flat sides, so it does not roll, and it stays at the top.', 'flat sides do not roll'],
+  warm: ['The ice melts in the warm room, and now it is water.', 'ice melts in a warm room'], cold: ['The freezer is very cold, so it is still ice.', 'ice does not melt in the cold freezer'],
+  towel: ['The paper towel soaks up the water, so the water is gone.', 'a paper towel soaks up water'], lid: ['A plastic lid does not soak up water, so the water is still there.', 'a lid does not soak up water'],
+};
+// The yes or no questions of each kind of try: asked about the change and about no change, with what each would mean, said and denied.
+const OO3_YN = {
+  ramp: { new: ['Does it roll down?', (T) => `the ${T} rolls down`, (T) => `the ${T} does not roll down`], same: ['Does it stay at the top?', (T) => `the ${T} stays at the top`, (T) => `the ${T} does not stay at the top`] },
+  ice: { new: ['Does the ice melt?', () => 'the ice melts', () => 'the ice does not melt'], same: ['Is it still ice?', () => 'it is still ice', () => 'it is not still ice'] },
+  water: { new: ['Does it soak up the water?', () => 'it soaks up the water', () => 'it does not soak up the water'], same: ['Is the water still there?', () => 'the water is still there', () => 'the water is gone'] },
+};
+const oo3TrySet = (t) => [`try ${t}`, `try ${OO3_TRIES[t].pair}`];
+// Which picture shows what happened? The try is heard, its hand is shown above, and the two tiles are nothing changed and the change;
+// three of the six tries change and three do not. It steps aside with
+// its pair when another bank told either, so what is left is still half changed. Keyed by the try.
+function oo3After(rng) { const t = pick(rng, OO3_TRY); const a = `tryit:${oo3Turned(t)}`; const b = `tryit:${oo3NotTurned(t)}`; const changed = OO3_TRIES[t].turns === 'new';
+  const means = OO3_YN[OO3_TRIES[t].kind].new[1](OO3_TRIES[t].name);
+  return { type: 'choice', story: OO3_DO[t], prompt: 'Which picture shows what happened?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`oo3 after ${t}`], ...acrossBanks('after', ['yesno', 'before'], [`try ${t}`], oo3TrySet(t)),
+    explain: `${oo3Cap(OO3_SHOWS[t][OO3_TRIES[t].turns])}. ${OO3_WHY[t][0]}`, visual: { kind: 'tryit', show: `${t}.start` }, explainVisual: null,
+    whyNot: { [b]: { name: OO3_NAMED[t][changed ? 'same' : 'new'], why: changed ? `is before we try it, and ${OO3_WHY[t][1]}.` : `would mean ${means}, but ${OO3_WHY[t][1]}.` } }, alsoRight: [] }; }
+// Which picture shows the ice before it melts, or after? The three tries that change, each asked both ways. The question says
+// what the change is and asks only which picture is which, so it asks for nothing first. Keyed by the try.
+const OO3_CHANGED = OO3_TRY.filter((t) => OO3_TRIES[t].turns === 'new');
+const OO3_CHANGE = { ball: ['the ball', 'it rolls down the ramp'], warm: ['the ice', 'it melts'], towel: ['the paper towel', 'it soaks up the water'] };
+function oo3Before(rng) { const t = pick(rng, OO3_CHANGED); const when = rng() < 0.5 ? 'before' : 'after'; const other = when === 'before' ? 'after' : 'before'; const [T, does] = OO3_CHANGE[t];
+  const tile = { before: `tryit:${t}.start`, after: `tryit:${t}.new` }; const a = tile[when]; const b = tile[other];
+  return { type: 'choice', story: null, prompt: `Which picture shows ${T} ${when} ${does}?`, choices: shuffle(rng, [tile.before, tile.after]), answer: a, aboutWords: [`oo3 before ${t}`], ...acrossBanks('before', [], [`try ${t}`]),
+    explain: `${oo3Cap(oo3Said(a))}. ${when === 'before' ? 'We see it before we try it.' : 'We see it after we try it.'}`, visual: null, explainVisual: null,
+    whyNot: { [b]: { name: OO3_NAMED[t][when === 'before' ? 'new' : 'start'], why: `is ${other} ${does}, not ${when}.` } }, alsoRight: [] }; }
+// What can he do to find out? A question wondered, and three things to try: the try itself, its pair (the same ramp, room or water with
+// the other thing, or the same ice in the other place) and one of another kind. It says nothing of what happens. Keyed by the question.
+function oo3How(rng) { const t = pick(rng, OO3_TRY); const sib = OO3_TRIES[t].pair; const far = pick(rng, OO3_TRY.filter((x) => x !== t && x !== sib)); const tok = (x) => `tryit:${x}.start`;
+  const no = (x) => ({ name: OO3_NAMED[x].tried, why: `is a try to see if ${OO3_WONDER[x]}.` });
+  return { type: 'choice', story: `Eitan wonders if ${OO3_WONDER[t]}.`, prompt: 'What can he try, to find out?', choices: shuffle(rng, [tok(t), tok(sib), tok(far)]), answer: tok(t), aboutWords: [`oo3 how ${t}`],
+    explain: `${oo3Cap(OO3_SHOWS[t].start)}. Then he can look and see what happened.`, visual: null, explainVisual: null, whyNot: { [tok(sib)]: no(sib), [tok(far)]: no(far) }, alsoRight: [] }; }
+// Which step is it? Eitan asks, he puts the thing there, or he sees what happened. The words are the lesson's own; a look says only that
+// he sees what happened, never what, so it tells no other question's answer. Keyed by the step.
+const OO3_STEPS = ['Wonder', 'Try it', 'Look'];
+const OO3_STEP_SAYS = { Wonder: (t) => `Listen. Eitan asks, ${OO3_ASKS[t]}`, 'Try it': (t) => `Listen. ${OO3_DO[t]}`, Look: (t) => `Listen. Now Eitan sees what happened to ${OO3_SEES[t]}.` };
+const OO3_STEP_IS = { Wonder: 'First we wonder, and we ask what will happen.', 'Try it': 'We do it, to find out.', Look: 'We see what happened, after we try it.' };
+const OO3_STEP_NOT = { Wonder: 'is when we ask what will happen, before we try it.', 'Try it': 'is when we do it, to find out what happens.', Look: 'is when we see what happened, after we try it.' };
+function oo3Step(rng) { const step = pick(rng, OO3_STEPS); const t = pick(rng, OO3_TRY);
+  return { type: 'choice', story: OO3_STEP_SAYS[step](t), prompt: 'Which step is it?', choices: shuffle(rng, OO3_STEPS), answer: step, aboutWords: [`oo3 step ${step}`],
+    explain: `${step}. ${OO3_STEP_IS[step]}`, visual: null, explainVisual: null, whyNot: Object.fromEntries(OO3_STEPS.filter((x) => x !== step).map((x) => [x, { name: x, why: OO3_STEP_NOT[x] }])), alsoRight: [] }; }
+// Yes or no about a try, asked about the change and about no change, so each question is Yes for one try of its pair and No for the
+// other, and each try is Yes one way and No the other. Keyed by the try.
+function oo3YesNo3(rng) { const t = pick(rng, OO3_TRY); const T = OO3_TRIES[t]; const about = rng() < 0.5 ? 'new' : 'same'; const Y = OO3_YN[T.kind][about]; const yes = T.turns === about; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+  return { type: 'choice', story: OO3_DO[t], prompt: Y[0], choices: yesNo(rng), answer, aboutWords: [`oo3 yesno ${t}`], ...acrossBanks('yesno', ['after', 'before'], [`try ${t}`], oo3TrySet(t)),
+    explain: `${answer}. ${OO3_WHY[t][0]}`, visual: { kind: 'tryit', show: `${t}.start` }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why: `would mean ${Y[yes ? 2 : 1](T.name)}, but ${OO3_WHY[t][1]}.` } }, alsoRight: [] }; }
+// Pre-K 4 (Guess, then try). The girl is Lucia. The word for what a thing does, and for what a guess says it will do.
+const OO3_WILL = { floats: 'float', sinks: 'sink' };
+const oo3OtherDo = (d) => (d === 'floats' ? 'sinks' : 'floats');
+const OO3_WHERE = { floats: 'on top of the water', sinks: 'at the bottom of the tub' };
+const oo3In = (t, d) => `tryit:${t}.${d === 'floats' ? 'float' : 'sunk'}`;
+const oo3ThingSet = (t) => [`does ${t}`, `does ${OO3_THINGS[t].pair}`];
+// Which picture shows her prediction? Which picture shows what happened? The guess and what happened are heard, and the two tiles are the
+// thing on top of the water and at the bottom. Asked what happened, her guess was the other one; asked her prediction, her guess was right
+// half the time, so a child never learns that a prediction is always the wrong picture (the blind read found it). Its own story says what
+// happened, so nothing another bank tells can answer it, and it asks for nothing first; so does the right bank. Keyed by the thing.
+function oo3Which(rng) { const t = pick(rng, OO3_THING); const T = OO3_THINGS[t]; const ask = rng() < 0.5 ? 'guess' : 'saw'; const right = ask === 'guess' && rng() < 0.5; const guess = right ? T.does : oo3OtherDo(T.does); const a = oo3In(t, ask === 'guess' ? guess : T.does); const b = oo3In(t, oo3OtherDo(ask === 'guess' ? guess : T.does));
+  return { type: 'choice', story: `Listen. Lucia guesses that the ${T.name} will ${OO3_WILL[guess]}. Then she tries it, and it ${T.does}.`, prompt: ask === 'guess' ? 'Which picture shows her prediction?' : 'Which picture shows what happened?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`oo3 which ${t}`], ...acrossBanks('which', [], [`does ${t}`]),
+    explain: ask === 'guess' ? `${oo3Cap(oo3Said(a))}. A guess we make before we try is a prediction.` : `${oo3Cap(oo3Said(a))}. The ${T.name} ${T.does}.`, visual: null, explainVisual: null,
+    whyNot: { [b]: { name: oo3Cap(oo3Said(b)), why: right ? 'is not what she guessed.' : ask === 'guess' ? 'is what happened, after she tries it.' : 'is her guess, before she tries it.' } }, alsoRight: [] }; }
+// Lucia puts the apple in the tub. Which picture shows what happened? The thing alone is the picture above. Keyed by the thing.
+function oo3After4(rng) { const t = pick(rng, OO3_THING); const T = OO3_THINGS[t]; const a = oo3In(t, T.does); const b = oo3In(t, oo3OtherDo(T.does));
+  return { type: 'choice', story: `Lucia puts the ${T.name} in the tub, and she looks.`, prompt: 'Which picture shows what happened?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`oo3 after4 ${t}`], ...acrossBanks('after', ['which', 'right', 'sort', 'yesno'], [`does ${t}`]),
+    explain: `${oo3Cap(oo3Said(a))}. The ${T.name} ${T.does}.`, visual: { kind: 'tryit', show: `${t}.alone` }, explainVisual: null,
+    whyNot: { [b]: { name: oo3Cap(oo3Said(b)), why: `would mean it ${oo3OtherDo(T.does)}, but it ${T.does}.` } }, alsoRight: [] }; }
+// Which one floats? Which one sinks? Three things by themselves, one that does and two that do not, each tried on a line of the lesson.
+// Keyed by the thing that is right.
+function oo3Sort(rng) { const does = rng() < 0.5 ? 'floats' : 'sinks'; const t = pick(rng, OO3_THING.filter((x) => OO3_THINGS[x].does === does)); const wrong = shuffle(rng, OO3_THING.filter((x) => OO3_THINGS[x].does !== does)).slice(0, 2); const tok = (x) => `tryit:${x}.alone`;
+  return { type: 'choice', story: null, prompt: `Which one ${does}?`, choices: shuffle(rng, [t, ...wrong].map(tok)), answer: tok(t), aboutWords: [`oo3 sort ${t}`], ...acrossBanks('sort', ['which', 'right', 'after', 'yesno'], [`does ${t}`]),
+    explain: `The ${OO3_THINGS[t].name}. It ${does}, ${OO3_WHERE[does]}.`, visual: null, explainVisual: null,
+    whyNot: Object.fromEntries(wrong.map((x) => [tok(x), { name: `The ${OO3_THINGS[x].name}`, why: `${OO3_THINGS[x].does}, ${OO3_WHERE[OO3_THINGS[x].does]}.` }])), alsoRight: [] }; }
+// Was her prediction right? A guess heard, and the picture of what happened above it; neither the guess nor the picture tells it alone.
+// Keyed by the thing.
+function oo3Right(rng) { const t = pick(rng, OO3_THING); const T = OO3_THINGS[t]; const guess = rng() < 0.5 ? 'floats' : 'sinks'; const yes = guess === T.does; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+  return { type: 'choice', story: `Lucia guesses that the ${T.name} will ${OO3_WILL[guess]}. Then she tries it, and she looks.`, prompt: 'Was her prediction right?', choices: yesNo(rng), answer, aboutWords: [`oo3 right ${t}`], ...acrossBanks('right', [], [`does ${t}`]),
+    explain: yes ? `Yes. She guessed that it will ${OO3_WILL[guess]}, and it ${T.does}.` : `No. She guessed that it will ${OO3_WILL[guess]}, and it ${T.does}. That is fine, because now she knows.`, visual: { kind: 'tryit', show: oo3Turned(t) }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why: yes ? `would mean her prediction was wrong, but it ${T.does}, just as she guessed.` : `would mean her prediction was right, but she guessed ${OO3_WILL[guess]}, and it ${T.does}.` } }, alsoRight: [] }; }
+// Yes or no, two kinds: does a thing float, does it sink, for each of the six (two thirds of the time), and the order of the steps, asked
+// the right way round and turned round. Keyed by the thing or by the pair of steps.
+const OO3_ORDER = [{ k: 'guess', q: 'Do we guess first, and then try?', yes: true }, { k: 'guess', q: 'Do we try first, and then guess?', yes: false },
+  { k: 'look', q: 'Do we try first, and then see what happened?', yes: true }, { k: 'look', q: 'Do we see what happened first, and then try?', yes: false }];
+const OO3_ORDER_SAY = { guess: 'We guess first, before we try.', look: 'We try it first, and then we see what happened.' };
+const OO3_ORDER_WHY = { guess: ['would mean we do not guess first, but a prediction comes before we try.', 'would mean we try first, but a prediction comes before we try.'],
+  look: ['would mean we do not try first, but we have to try to see what happened.', 'would mean we see what happened first, but we have to try to see it.'] };
+function oo3YesNo4(rng) { if (rng() < 1 / 3) { const r = pick(rng, OO3_ORDER); const answer = r.yes ? 'Yes' : 'No'; const wrong = r.yes ? 'No' : 'Yes';
+    return { type: 'choice', story: null, prompt: r.q, choices: yesNo(rng), answer, aboutWords: [`oo3 yesno order ${r.k}`], explain: `${answer}. ${OO3_ORDER_SAY[r.k]}`, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why: OO3_ORDER_WHY[r.k][r.yes ? 0 : 1] } }, alsoRight: [] }; }
+  const t = pick(rng, OO3_THING); const T = OO3_THINGS[t]; const ask = rng() < 0.5 ? 'floats' : 'sinks'; const yes = ask === T.does; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+  return { type: 'choice', story: null, prompt: `Does ${T.a} ${OO3_WILL[ask]}?`, choices: yesNo(rng), answer, aboutWords: [`oo3 yesno ${t}`], ...acrossBanks('yesno', ['which', 'right', 'after', 'sort'], [`does ${t}`], oo3ThingSet(t)),
+    explain: `${answer}. ${oo3Cap(T.a)} ${T.does}, ${OO3_WHERE[T.does]}.`, visual: { kind: 'tryit', show: `${t}.alone` }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${T.a} does not ${OO3_WILL[ask]}, but it ${T.does}.` : `would mean ${T.a} ${ask}, but it ${T.does}.` } }, alsoRight: [] }; }
+Object.assign(GENERATORS, {
+  'p3-tryit-after': (rng) => oo3After(rng), 'p3-tryit-before': (rng) => oo3Before(rng), 'p3-tryit-how': (rng) => oo3How(rng), 'p3-tryit-step': (rng) => oo3Step(rng), 'p3-tryit-yesno': (rng) => oo3YesNo3(rng),
+  'p4-guess-which': (rng) => oo3Which(rng), 'p4-guess-after': (rng) => oo3After4(rng), 'p4-guess-sort': (rng) => oo3Sort(rng), 'p4-guess-right': (rng) => oo3Right(rng), 'p4-guess-yesno': (rng) => oo3YesNo4(rng),
+});
 // ---- Grade 6 world cultures, grade 7 Texas history and grade 9 world geography generators.
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
 const CONTINENTS7 = ['Africa', 'Antarctica', 'Asia', 'Australia', 'Europe', 'North America', 'South America'];
@@ -51829,6 +52181,9 @@ export function describeChoice(choice, q = null) {
   const weatherSaid = on2Said(raw); if (weatherSaid) return weatherSaid;
   // A thing seen closely (pass OO, engineer EA2: Ask about what you see), said as its lines say it (oo2SeenSaid): the leaf with holes.
   const seenSaid = oo2SeenSaid(raw); if (seenSaid) return seenSaid;
+  // A try or a thing for the tub (pass OO, engineer EA3: Try it and see and Guess, then try), said as its lines say it (oo3Said): the ball at
+  // the bottom of the ramp, the ice in the freezer, the apple on top of the water.
+  const trySaid = oo3Said(raw); if (trySaid) return trySaid;
   const m = /^dots:(\d+)$/.exec(raw);
   if (m) return `the group with ${m[1]}`;
   // A group of two parts (pass OE, engineer E4), named by both parts' counts and colors, as its picture draws them.

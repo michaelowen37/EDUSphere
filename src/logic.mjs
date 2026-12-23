@@ -7848,7 +7848,7 @@ function PREK3_MODULES() { return [
         { say: 'This is the block area. It has big blocks, so Umi could build a tower, or she could build a house! We build with blocks in the block area.', show: { kind: 'place', show: 'school.blocks' } },
         { say: 'This is the book corner. It has lots of books, and we can hear a story here. We look at books in the book corner.', show: { kind: 'place', show: 'school.books' } },
         { say: 'This is the sink, and it has soap and water. We wash our hands at the sink. If Umi has paint on her hands, she can wash the paint off her hands here!', show: { kind: 'place', show: 'school.sink' } },
-        { say: 'These are the cubbies! They have hooks for our coats, and we hang up our coats at the cubbies. Umi can put her backpack away here, too.', show: { kind: 'place', show: 'school.cubbies' } },
+        { say: 'These are the cubbies! They have hooks for our coats, and we hang up our coats at the cubbies. Umi can put her backpack away here, too, and keep it here all day.', show: { kind: 'place', show: 'school.cubbies' } },
         // The which kind, by a name and by a thing that is there.
         { say: 'Look at these three places. Which one is the book corner? The one with lots of books is the book corner! Which one is the sink? The one with soap and water is the sink! Which ones are the cubbies? The ones with hooks for our coats are the cubbies!', show: { kind: 'place', show: 'school.sink-school.books-school.cubbies' } },
         { say: 'Where are the coats? The coats hang on the hooks at the cubbies! Where is the soap? The soap is at the sink, by the water. Where is the slide? The slide is outside, on the playground!', show: { kind: 'place', show: 'school.cubbies-school.sink-school.playground' } },
@@ -12891,7 +12891,7 @@ function PREK_MODULES() { return [
         { say: 'Caspian and his grandpa ride on a bus, and they look out of the window. Caspian sees a hill! A hill is land that goes up, but not very high.', show: { kind: 'place', show: 'land.hill' } },
         { say: 'Next, he sees a mountain. A mountain is land that goes up very high. A hill goes up just a little way, and a mountain goes up and up!', show: { kind: 'place', show: 'land.hill-land.mountain' } },
         { say: 'Now Caspian sees a river. A river is water that runs along. It is long, and it runs along through the land.', show: { kind: 'place', show: 'land.river' } },
-        { say: 'This is a lake. A lake is water with land all around it. There is land on every side of it.', show: { kind: 'place', show: 'land.lake' } },
+        { say: 'This is a lake. A lake is water with land all around it. A lake has land on every side of it.', show: { kind: 'place', show: 'land.lake' } },
         { say: 'This is the ocean! The ocean is so big that we cannot see the other side. It is very big water, and it is salty.', show: { kind: 'place', show: 'land.ocean' } },
         { say: 'Here is a park, and over here, with a red bench, is another park! A park is a place with grass, trees and a path. People walk and play there.', show: { kind: 'place', show: 'land.park-land.park.b' } },
         // The which kind, by a name, and the tell kind, by what is heard.
@@ -12903,7 +12903,7 @@ function PREK_MODULES() { return [
         { say: 'Caspian wants to find the park again. Which one helps him find it? The clock tower helps him, because it stays in one place! Which one does not help him find it? The car does not help him, because it drives away.', show: { kind: 'place', show: 'mark.clock-mark.car' } },
         { say: 'Caspian wants to find the library! A cloud floats away, so it does not help him. What about the playground? A little flower is too small to see from far away, so it does not help him find it.', show: { kind: 'place', show: 'mark.cloud-mark.flower' } },
         // The model kind, both ways.
-        { say: 'We can make a model of a place! A little pile of sand is a model of a hill, and a tall pile of sand is a model of a mountain. Long blue paper is a model of a river, round blue paper is a model of a lake, and big blue paper is a model of the ocean! Green paper with little trees is a model of a park.', show: { kind: 'place', show: 'model.hill-model.mountain-model.river-model.lake-model.ocean-model.park' } },
+        { say: 'We can make a model of a place! A little pile of sand is a model of a hill, and a tall pile of sand is a model of a mountain. Long blue paper is a model of a river, round blue paper is a model of a lake, and big blue paper is a model of the ocean! Green paper with little trees would be a model of a park.', show: { kind: 'place', show: 'model.hill-model.mountain-model.river-model.lake-model.ocean-model.park' } },
         { say: 'Look at the river. Which model shows this? The long blue paper shows it, because a river is long! Now look at the long blue paper. What does this model show? It shows a river that runs along through the land.', show: { kind: 'place', show: 'land.river.b-model.river' } },
         // The yes or no kind: a name, what tells the river and the lake apart, and land or water.
         { say: 'Is this a lake? Yes, this is another lake, and it looks a little different! Does this water have land all around it? Yes, there is land on every side of it. Does this water run along? No, a river runs along, but this is a lake.', show: { kind: 'place', show: 'land.lake.b' } },
@@ -12949,7 +12949,7 @@ function PREK_MODULES() { return [
         { say: 'Now find the last one. What is this on the map? It is the door, because the door is an opening in the wall on the map!', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table.ring.door-thing.door' } },
         // The where kind and the find kind.
         { say: 'Abena is looking for the class teddy on the map. The star shows the teddy. Where is the teddy? It is on the rug, because the star is on the rug!', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table.at.rug' } },
-        { say: 'The teddy is next to the sink. Which map shows where it is? It is the map with the star next to the sink! The other map has the star on the table.', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table.at.sink-map.shelf.sink.door.rug.table.at.table' } },
+        { say: 'The teddy is next to the sink. Which map shows where it is? It is the map with the star next to the sink! The other map has the star on the table, but the teddy is not there.', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table.at.sink-map.shelf.sink.door.rug.table.at.table' } },
         { say: 'Look, the star shows the teddy on the map again! Where is the teddy? It is between the rug and the table, in the middle.', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table.at.between' } },
         // The yes or no kind: the teddy, next to and between.
         { say: 'Is the teddy next to the door? Yes, the star on the map is next to the door! Is the teddy on the rug? No, because there is no star on the rug.', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table.at.door' } },
@@ -12958,7 +12958,7 @@ function PREK_MODULES() { return [
         // The room kind, both ways, with the ways a wrong one differs.
         { say: 'Here is a photo of another room. Which map shows this room? It is the first map, with the same things in the same places! The other map has the shelf and the door the other way round.', show: { kind: 'place', show: 'photo.door.sink.shelf.table.rug-map.door.sink.shelf.table.rug-map.shelf.sink.door.table.rug' } },
         { say: 'Here is a map. Which photo shows this room? It is the first photo, with the same things in the same places! The other photo has the rug and the table the other way round.', show: { kind: 'place', show: 'map.door.sink.shelf.table.rug-photo.door.sink.shelf.table.rug-photo.door.sink.shelf.rug.table' } },
-        { say: 'The first map has the sink in the middle of the wall, and the other map has the door in the middle of the wall. They are maps of two rooms!', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table-map.shelf.door.sink.rug.table' } },
+        { say: 'The first map has the sink in the middle of the wall, and the other map does not. It has the door in the middle of the wall! They are maps of two rooms!', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table-map.shelf.door.sink.rug.table' } },
         { say: 'Now you try, with your grown-up right beside you. Pick a room at home, and draw a map of it from above. Where is the door on your map?', show: null },
         { say: 'A map is a picture of a place from above! We can find the rug, the table, the shelf, the sink and the door on it, and it shows us where things are.', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table' } },
       ],
@@ -47436,7 +47436,7 @@ export const OP3_SCHOOL = {
   cubbies: { name: 'the cubbies', has: 'they have hooks for our coats', where: 'Where are the coats?', go: ['hang up her coat', 'put her backpack away'], we: 'hang up our coats', at: 'at the cubbies', keep: 'We keep our coats and our backpacks at the cubbies.', doing: 'Hanging up a coat', many: true },
 };
 export const OP3_LAND = {
-  hill: { a: 'a hill', name: 'the hill', of: 'land', fact: 'is land that goes up, but not very high', clue: ['This is land that goes up, but not very high.', 'This is land that goes up just a little way.'], sign: 'it does not go up very high', model: 'little pile of sand', because: 'a hill goes up, but not very high' },
+  hill: { a: 'a hill', name: 'the hill', of: 'land', fact: 'is land that goes up, but not very high', clue: ['This is land that goes up, but not very high.', 'This is land that goes up just a little way.'], sign: 'it goes up just a little way', model: 'little pile of sand', because: 'a hill goes up, but not very high' },
   mountain: { a: 'a mountain', name: 'the mountain', of: 'land', fact: 'is land that goes up very high', clue: ['This is land that goes up very high.', 'This is land that goes up and up, very high.'], sign: 'it goes up very high', model: 'tall pile of sand', because: 'a mountain goes up very high' },
   river: { a: 'a river', name: 'the river', of: 'water', fact: 'is water that runs along', clue: ['This is water that runs along.', 'This is long water that runs along through the land.'], sign: 'it runs along', model: 'long blue paper', because: 'a river is long, and it runs along' },
   lake: { a: 'a lake', name: 'the lake', of: 'water', fact: 'is water with land all around it', clue: ['This is water with land all around it.', 'This is water, and there is land on every side of it.'], sign: 'it has land all around it', model: 'round blue paper', because: 'a lake has land all around it' },

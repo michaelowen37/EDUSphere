@@ -2,7 +2,7 @@
 
 Generated 2026-12-23 by tools/review-ledger.mjs. What Mikey wants from the review is in docs/FABLE-REVIEW.md; this file is the work list, in order. To mark an item reviewed, add its key to "reviewed" in docs/review-status.json with the pass that did it (keys look like module:saving-investing-and-risk, course-story:econ-9, game:dots-kite, wonder:w-grown-the-rumor), then run the tool again.
 
-Reviewed to the full standard so far: 285 of 1716 items; first pass only (accuracy, punctuation, audio tags): 0 (823 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 489 Wonder questions). Colons today: 2171 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
+Reviewed to the full standard so far: 285 of 1718 items; first pass only (accuracy, punctuation, audio tags): 0 (825 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 489 Wonder questions). Colons today: 2171 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
 
 ## 1. Every module, in review order (pre-K first, then up through college)
 
@@ -159,6 +159,8 @@ Reviewed to the full standard so far: 285 of 1716 items; first pass only (accura
 |  | PK4 | First steps | Use it again (`use-it-again`) | 0 | none |  | p4-again-way, p4-again-bin, p4-again-become, p4-again-saves, p4-again-yesno |
 |  | PK4 | First steps | Tools to build with (`tools-to-build-with`) | 0 | none |  | p4-craft-tool, p4-craft-does, p4-craft-material, p4-craft-held, p4-craft-yesno |
 |  | PK4 | First steps | Plan it, build it, test it (`plan-build-test`) | 0 | none |  | p4-bridge-step, p4-bridge-next, p4-bridge-test, p4-bridge-change, p4-bridge-yesno |
+|  | PK4 | First steps | Two flags and a promise (`our-flags-and-our-promise`) | 0 | none |  | p4-flag-which, p4-flag-look, p4-pledge-now, p4-pledge-hand, p4-flag-yesno |
+|  | PK4 | First steps | Our class votes (`our-class-votes`) | 0 | none |  | p4-vote-won, p4-vote-count, p4-vote-after, p4-vote-fair, p4-vote-yesno |
 |  | PK4 | First steps | Count to thirty (`count-to-thirty`) | 0 | The wobbly flamingo (S4352) | 0 | p4-thirty-next, p4-thirty-after, p4-thirty-missing, p4-thirty-right, p4-thirty-yesno |
 |  | PK4 | First steps | Quick look to six (`quick-look-six`) | 2 | Into the tunnel (S4362) | 0 | p4-quick-dots, p4-quick-mixed, p4-quick-parts, p4-quick-things, p4-quick-yesno |
 |  | PK4 | First steps | Show it to ten (`show-ten`) | 1 | A bucket of leaves (S4372) | 0 | p4-show-hand, p4-show-things, p4-show-same, p4-show-not, p4-show-yesno |

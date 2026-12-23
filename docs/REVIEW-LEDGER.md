@@ -2,7 +2,7 @@
 
 Generated 2026-12-23 by tools/review-ledger.mjs. What Mikey wants from the review is in docs/FABLE-REVIEW.md; this file is the work list, in order. To mark an item reviewed, add its key to "reviewed" in docs/review-status.json with the pass that did it (keys look like module:saving-investing-and-risk, course-story:econ-9, game:dots-kite, wonder:w-grown-the-rumor), then run the tool again.
 
-Reviewed to the full standard so far: 285 of 1698 items; first pass only (accuracy, punctuation, audio tags): 0 (815 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 479 Wonder questions). Colons today: 2170 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
+Reviewed to the full standard so far: 285 of 1703 items; first pass only (accuracy, punctuation, audio tags): 0 (815 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 484 Wonder questions). Colons today: 2170 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
 
 ## 1. Every module, in review order (pre-K first, then up through college)
 
@@ -51,9 +51,9 @@ Reviewed to the full standard so far: 285 of 1698 items; first pass only (accura
 |  | PK3 | Very first steps | Look up at the sky (`look-up-at-the-sky`) | 0 | Where did the stars go? (S4487) | 0 | p3-sky-which, p3-sky-night, p3-sky-when, p3-sky-yesno, p3-sky-told |
 |  | PK3 | Very first steps | Push and pull (`push-and-pull`) | 0 | Wait for me, wagon! (S4497) | 0 | p3-push-which, p3-push-way, p3-push-name, p3-push-yesno, p3-push-told |
 |  | PK3 | Very first steps | What is the weather? (`what-is-the-weather`) | 0 | Waiting for the wind (S4507) | 0 | p3-wx-which, p3-wx-wear, p3-wx-change, p3-wx-day, p3-wx-yesno |
-|  | PK3 | Very first steps | Tools help us look (`tools-help-us-look`) | 1 | none |  | p3-tool-which, p3-tool-look, p3-tool-scale, p3-tool-told, p3-tool-yesno |
-|  | PK3 | Very first steps | Ask a question (`i-wonder-pk3`) | 0 | none |  | p3-ask-which, p3-ask-word, p3-ask-answer, p3-ask-say, p3-ask-yesno |
-|  | PK3 | Very first steps | Try it and see (`try-it-and-see`) | 0 | none |  | p3-tryit-after, p3-tryit-before, p3-tryit-how, p3-tryit-step, p3-tryit-yesno |
+|  | PK3 | Very first steps | Tools help us look (`tools-help-us-look`) | 1 | Did my leaf grow? (S4517) | 0 | p3-tool-which, p3-tool-look, p3-tool-scale, p3-tool-told, p3-tool-yesno |
+|  | PK3 | Very first steps | Ask a question (`i-wonder-pk3`) | 0 | What is in the bag? (S4527) | 0 | p3-ask-which, p3-ask-word, p3-ask-answer, p3-ask-say, p3-ask-yesno |
+|  | PK3 | Very first steps | Try it and see (`try-it-and-see`) | 0 | Who took my ice? (S4537) | 0 | p3-tryit-after, p3-tryit-before, p3-tryit-how, p3-tryit-step, p3-tryit-yesno |
 |  | PK3 | Very first steps | Babies grow up (`babies-grow-up`) | 0 | none |  | p3-grow-into, p3-grow-from, p3-grow-who, p3-grow-told, p3-grow-yesno |
 |  | PK3 | Very first steps | Care for a living thing (`care-for-a-living-thing`) | 0 | none |  | p3-care-need, p3-care-gentle, p3-care-which, p3-care-yesno, p3-care-told |
 |  | PK3 | Very first steps | Count to ten (`count-to-ten`) | 0 | The basket car (S4347) | 0 | p3-ten-after, p3-ten-missing, p3-ten-right, p3-ten-who, p3-ten-yesno |
@@ -146,8 +146,8 @@ Reviewed to the full standard so far: 285 of 1698 items; first pass only (accura
 |  | PK4 | First steps | Sun, moon, clouds and stars (`sun-moon-clouds-stars`) | 1 | Only a cloud (S4492) | 0 | p4-sky-which, p4-sky-fact, p4-sky-when, p4-sky-moon, p4-sky-yesno |
 |  | PK4 | First steps | Start, stop and turn (`start-stop-turn`) | 0 | Go to bed, ball! (S4502) | 0 | p4-move-start, p4-move-change, p4-move-bump, p4-move-far, p4-move-yesno |
 |  | PK4 | First steps | Day, night and the seasons (`day-night-seasons`) | 4 | Mirabel's tree (S4512) | 0 | p4-wx-next, p4-wx-season, p4-wx-day, p4-wx-change, p4-wx-yesno |
-|  | PK4 | First steps | The right science tool (`the-right-science-tool`) | 3 | none |  | p4-tool-which, p4-tool-read, p4-tool-heat, p4-tool-told, p4-tool-yesno |
-|  | PK4 | First steps | Ask about what you see (`ask-about-what-you-see`) | 0 | none |  | p4-ask-fits, p4-ask-about, p4-ask-tell, p4-ask-word, p4-ask-yesno |
+|  | PK4 | First steps | The right science tool (`the-right-science-tool`) | 3 | Whose snake is longer? (S4522) | 0 | p4-tool-which, p4-tool-read, p4-tool-heat, p4-tool-told, p4-tool-yesno |
+|  | PK4 | First steps | Ask about what you see (`ask-about-what-you-see`) | 0 | By the back step (S4532) | 0 | p4-ask-fits, p4-ask-about, p4-ask-tell, p4-ask-word, p4-ask-yesno |
 |  | PK4 | First steps | Guess, then try (`guess-then-try`) | 0 | none |  | p4-guess-which, p4-guess-after, p4-guess-sort, p4-guess-right, p4-guess-yesno |
 |  | PK4 | First steps | How living things change (`how-living-things-change`) | 1 | none |  | p4-life-next, p4-life-before, p4-life-first, p4-life-young, p4-life-yesno |
 |  | PK4 | First steps | What living things need (`what-living-things-need`) | 0 | none |  | p4-need-give, p4-need-missing, p4-need-three, p4-need-shelter, p4-need-yesno |
@@ -1698,6 +1698,11 @@ Reviewed to the full standard so far: 285 of 1698 items; first pass only (accura
 |  | `w-early-what-stopped-the-ball` | You roll a ball across the grass. Nobody stops it, but it slows down and stops. What stopped the ball? |
 |  | `w-early-never-touched-snow` | In some places, it hardly ever snows. Can you know what snow is like if you have never touched it? |
 |  | `w-early-day-or-night-first` | Day comes after night, and night comes after day. Which one came first? |
+|  | `w-early-lines-before-i-looked` | Through a magnifying glass, you see tiny lines on a leaf. Were the lines there before you looked? |
+|  | `w-early-tool-for-love` | A ruler shows how long a thing is. Is there a tool that shows how much you love someone? |
+|  | `w-early-i-do-not-know-answer` | You ask a question. Your grown-up says, I do not know. Is that a bad answer? |
+|  | `w-early-nobody-saw-it` | The spider is gone from its web, and nobody saw it go. Can you find out something that nobody saw? |
+|  | `w-early-same-thing-next-time` | You try something, and you see what happens. If you try it again, will the same thing happen? |
 |  | `w-growing-left-it-at-home` | You finished your homework and then left it at home. What would help next time? |
 |  | `w-growing-blamed-the-wrong-friend` | You blamed a friend for something, and then found out they did not do it. What now? |
 |  | `w-growing-one-small-lie` | You told a small lie to stay out of trouble, and now you have to keep remembering it. Was it worth it? |

@@ -9897,6 +9897,178 @@ STORIES['day-night-seasons'] = {
     '[slowly, warmly] Day and night take turns, and the seasons come in order, again and again.',
   ],
 };
+// Pass OO (writer WA1). Did my leaf grow? (tools-help-us-look): a girl brings a big yellow leaf in from the yard, and her mom's three
+// tools are on the kitchen table. Through the magnifying glass, held with Mom, the leaf's tiny lines look big, and she asks if her
+// leaf grew. She peeks over the glass with just her eyes, sees the lines tiny again, and says it herself: it did not grow, it only
+// looks bigger. Then she is sure her big leaf will go down on the balance scale, and the little wooden block's side goes down, so she
+// says the little block is heavier (bigger is not heavier, the lesson's beach ball). Last, water comes up high in the measuring cup,
+// a lot. Worked out before it stood: a big tree leaf weighs a gram or two and a small wooden block many times that, so the block's
+// side goes down; a leaf's veins are plain through a hand lens and faint to the eye. It is not Stay, painting, stay! (heavy-and-light,
+// where a leaf blows away). Safety: indoors at a table, the glass held with her mom and pointed down at the table, never toward the
+// window or the sun; the block is a toy block, bigger than a mouthful; nobody drinks from the measuring cup. Halima is a one-off.
+STORIES['tools-help-us-look'] = {
+  about: 'a big yellow leaf whose tiny lines look big through a magnifying glass, a little wooden block on a balance scale, and water in a measuring cup',
+  more: [{ serial: 'S4518', after: 1, alt: 'The girl and her mom holding the magnifying glass together over the big yellow leaf on the table, the leaf\'s tiny lines looking big through the round glass' }, { serial: 'S4519', after: 2, alt: 'The girl peeking over the top of the magnifying glass at the big yellow leaf with just her eyes, the leaf\'s lines tiny, her mom smiling beside her' }, { serial: 'S4520', after: 4, alt: 'The balance scale on the table with the little wooden block\'s side down and the big yellow leaf\'s side up, the girl staring at it with her mouth open, her mom beside her' }, { serial: 'S4521', after: 5, alt: 'The mom holding the measuring cup with water up high in it, almost to the top, the girl pointing at the water, a plant in a pot on the windowsill' }],
+  title: 'Did my leaf grow?', art: 'S4517', cast: [],
+  alt: 'A small girl walking into a kitchen holding up a big yellow leaf, her mom beside her, and a magnifying glass, a balance scale and a measuring cup on the kitchen table',
+  words: [
+    'Halima came in from the yard with Mom, and she had a big yellow leaf. On the kitchen table sat Mom\'s three tools.',
+    'What are these tiny lines? asked Halima. Mom picked up the magnifying glass. We hold it together, she said, because glass can break. Through the round glass, the tiny lines looked big!',
+    'Halima gasped. Mom, did my leaf grow? she asked. She peeked over the glass with just her eyes, and the lines were tiny again. It did not grow, she said. It only looks bigger!',
+    'Next Halima laid her big leaf on one side of the balance scale. Mom set a little wooden block on the other side. My leaf is bigger, said Halima. It will go down!',
+    'But the block\'s side went down, and the leaf\'s side went up! Halima stared at it. The little block is heavier, she said.',
+    'Then Mom poured water for the window plant into the measuring cup. It came up high, almost to the top. That is a lot of water! said Halima.',
+    'A magnifying glass makes a small thing look bigger. A balance scale shows which thing is heavier. A measuring cup shows how much there is.',
+  ],
+  audio: [
+    '[warmly] Halima came in from the yard with Mom, and she had a big yellow leaf. [calmly] On the kitchen table sat Mom\'s three tools.',
+    '[in a small, bright voice, curious] What are these tiny lines? asked Halima. [calmly] Mom picked up the magnifying glass. [in a warm, steady voice, gently] We hold it together, she said, because glass can break. [surprised] Through the round glass, the tiny lines looked big!',
+    '[calmly] Halima gasped. [in a small, bright voice, worried] Mom, did my leaf grow? she asked. [calmly] She peeked over the glass with just her eyes, and the lines were tiny again. [in a small, bright voice, relieved] It did not grow, she said. It only looks bigger!',
+    '[pause] [calmly] Next Halima laid her big leaf on one side of the balance scale. Mom set a little wooden block on the other side. [in a small, bright voice, sure of herself] My leaf is bigger, said Halima. It will go down!',
+    '[surprised] But the block\'s side went down, and the leaf\'s side went up! [calmly] Halima stared at it. [in a small, bright voice, amazed] The little block is heavier, she said.',
+    '[calmly] Then Mom poured water for the window plant into the measuring cup. [slowly] It came up high, almost to the top. [in a small, bright voice, delighted] That is a lot of water! said Halima.',
+    '[slowly, warmly] A magnifying glass makes a small thing look bigger. A balance scale shows which thing is heavier. A measuring cup shows how much there is.',
+  ],
+};
+// Pass OO (writer WA1). Whose snake is longer? (the-right-science-tool): a boy and his grandpa each roll a play dough snake, his
+// short and fat, Grandpa's thin and lying in a curl, so nobody can tell which is longer just by looking (the lesson's rolled
+// ribbons). He picks his favorite tool, the magnifying glass, and both snakes only look bigger. He tries the balance scale, and his
+// fat snake goes down: heavier, but is it longer? Grandpa asks the lesson's own question, what do you want to find out, and the boy
+// answers it himself and picks the ruler. Each snake is laid straight along the ruler from its start, and the thin one goes much
+// farther along. Worked out before it stood: a short, fat roll of play dough holds more dough than a thin roll a few times its
+// length can, when it is several times as thick, so it is heavier and shorter at once, and the scale and the ruler give two answers.
+// It is not The droopy window (build-a-shape, play dough balls that hold straws) nor Who can lift an elephant? (which-is-heavier).
+// Safety: play dough at a table with his grandpa, who holds the glass with him; the glass points down at the table. Lionel is a one-off.
+STORIES['the-right-science-tool'] = {
+  about: 'two play dough snakes, one short and fat and one thin and curled, a favorite tool that cannot say which is longer, and the tool that can',
+  more: [{ serial: 'S4523', after: 2, alt: 'The boy and his grandpa holding the magnifying glass together over the two play dough snakes, the boy frowning' }, { serial: 'S4524', after: 3, alt: 'The balance scale with the short, fat snake\'s side down and the thin curled snake\'s side up, the boy watching it' }, { serial: 'S4525', after: 5, alt: 'The thin snake lying straight along the ruler and going much farther along it than the short, fat snake lying beside it, the boy pointing' }, { serial: 'S4526', after: 6, alt: 'The boy holding up his short, fat snake with a big smile, his grandpa holding up the long, thin snake, and the three tools on the table' }],
+  title: 'Whose snake is longer?', art: 'S4522', cast: [],
+  alt: 'A small boy and his grandpa at a table, each with a play dough snake, the boy\'s short and fat and the grandpa\'s thin and lying in a curl',
+  words: [
+    'Lionel and Grandpa each rolled a play dough snake. Lionel made a short, fat one. Grandpa made a thin one, and it lay in a curl.',
+    'Whose snake is longer? asked Lionel. He could not tell just by looking, so he picked his favorite tool. Grandpa held the magnifying glass with him.',
+    'Through the glass, both snakes looked bigger. Lionel frowned. This tool does not tell me which is longer, he said.',
+    'So he set one snake in each pan of the balance scale, and his fat snake went down. Mine is heavier, said Lionel, but is it longer?',
+    'What do you want to find out? asked Grandpa. Lionel thought about it for a while. How long they are, he said, so I need the ruler!',
+    'He laid his snake straight along the ruler, with one end at the start. Then Grandpa\'s thin snake had its turn, and it went much farther along.',
+    'Yours is longer, Grandpa, and mine is heavier! said Lionel. Each tool told me one thing.',
+    'Each tool answers its own question. First ask what you want to find out, and then pick the tool.',
+  ],
+  audio: [
+    '[warmly] Lionel and Grandpa each rolled a play dough snake. [calmly] Lionel made a short, fat one. Grandpa made a thin one, and it lay in a curl.',
+    '[in a quick, bouncy voice, curious] Whose snake is longer? asked Lionel. [calmly] He could not tell just by looking, so he picked his favorite tool. Grandpa held the magnifying glass with him.',
+    '[calmly] Through the glass, both snakes looked bigger. Lionel frowned. [in a quick, bouncy voice, puzzled] This tool does not tell me which is longer, he said.',
+    '[calmly] So he set one snake in each pan of the balance scale, and his fat snake went down. [in a quick, bouncy voice, thoughtful] Mine is heavier, said Lionel, but is it longer?',
+    '[pause] [in a deep, kind voice, gently] What do you want to find out? asked Grandpa. [calmly] Lionel thought about it for a while. [in a quick, bouncy voice, delighted] How long they are, he said, so I need the ruler!',
+    '[calmly] He laid his snake straight along the ruler, with one end at the start. [slowly] Then Grandpa\'s thin snake had its turn, and it went much farther along.',
+    '[in a quick, bouncy voice, joyful] Yours is longer, Grandpa, and mine is heavier! said Lionel. Each tool told me one thing.',
+    '[slowly, warmly] Each tool answers its own question. First ask what you want to find out, and then pick the tool.',
+  ],
+};
+// Pass OO (writer WA1). What is in the bag? (i-wonder-pk3, Ask a question): a grandma comes home with a big paper bag, folded shut.
+// The boy tells her two things about it, the bag is bumpy and the bag smells good, and she agrees with each, so he still does not
+// know what is in it: telling says what we see, and it does not ask. Then he asks, and each asking word brings its own kind of
+// answer: what, a thing (warm bread); where, a place (the bakery by the park); who, people (you and me, and Grandpa too). He says the
+// turn himself: when I ask, I find out. Nothing in a picture shows the bread before he asks: the bag stays folded shut in the first
+// two. It is not the lesson's own brown box, nor All done! (one-cat-two-cats). Safety: soft bread, torn off for him by his grandma,
+// at the kitchen table. Beckett is a one-off of this story.
+STORIES['i-wonder-pk3'] = {
+  about: 'a big paper bag folded shut, a boy who tells two things about it and learns nothing, and the three questions that find out',
+  more: [{ serial: 'S4528', after: 1, alt: 'The boy up on his toes with his nose near the big paper bag, still folded shut, his grandma sitting beside him at the table' }, { serial: 'S4529', after: 3, alt: 'The grandma holding the big paper bag open and tipped toward the boy, a round loaf of warm bread inside it, the boy\'s mouth wide open' }, { serial: 'S4530', after: 5, alt: 'The grandma laughing with one hand on her chest, the boy holding up one finger as he asks, the round loaf of bread on the table between them' }, { serial: 'S4531', after: 6, alt: 'The grandma handing the boy a soft piece of warm bread, the boy smiling up at her, the round loaf on the table' }],
+  title: 'What is in the bag?', art: 'S4527', cast: [],
+  alt: 'A grandma setting a big paper bag, folded shut at the top, on a kitchen table, a small boy looking up at it',
+  words: [
+    'Grandma came home with a big paper bag, folded shut at the top. She set it on the kitchen table and smiled at Beckett.',
+    'Beckett walked all the way around the table. The bag is bumpy, he said. Yes, it is, said Grandma, and she sat down beside him.',
+    'The bag smells good, he said. Yes, it does! said Grandma. Beckett had told her two things, and he still did not know what was in the bag.',
+    'So this time, Beckett asked a question. What is in the bag? he said. Warm bread! said Grandma, and she opened the bag to show him.',
+    'Now Beckett had more questions. Where did the bread come from? he asked. It came from the bakery by the park, said Grandma, where the baker made it this morning.',
+    'Who is it for? he asked. Grandma laughed. It is for you and me, she said, and for Grandpa too.',
+    'She tore off a soft, warm piece for him. When I ask, I find out! said Beckett.',
+    'When we want to know, we can ask and find out. Every real question is a good one.',
+  ],
+  audio: [
+    '[warmly] Grandma came home with a big paper bag, folded shut at the top. [calmly] She set it on the kitchen table and smiled at Beckett.',
+    '[calmly] Beckett walked all the way around the table. [in a high, eager voice, curious] The bag is bumpy, he said. [in a soft, merry voice, cheerful] Yes, it is, said Grandma, and she sat down beside him.',
+    '[in a high, eager voice, hopeful] The bag smells good, he said. [in a soft, merry voice, playful] Yes, it does! said Grandma. [slowly] Beckett had told her two things, and he still did not know what was in the bag.',
+    '[pause] [calmly] So this time, Beckett asked a question. [in a high, eager voice, curious] What is in the bag? he said. [in a soft, merry voice, delighted] Warm bread! said Grandma, and she opened the bag to show him.',
+    '[calmly] Now Beckett had more questions. [in a high, eager voice, curious] Where did the bread come from? he asked. [in a soft, merry voice, warmly] It came from the bakery by the park, said Grandma, where the baker made it this morning.',
+    '[in a high, eager voice, curious] Who is it for? he asked. [calmly] Grandma laughed. [in a soft, merry voice, kindly] It is for you and me, she said, and for Grandpa too.',
+    '[warmly] She tore off a soft, warm piece for him. [in a high, eager voice, delighted] When I ask, I find out! said Beckett.',
+    '[slowly, warmly] When we want to know, we can ask and find out. Every real question is a good one.',
+  ],
+};
+// Pass OO (writer WA1). By the back step (ask-about-what-you-see): a girl sitting with her dad sees something small moving by her
+// shoe. She looks closely and says what she sees, ants walking in a line, each carrying a tiny white bit, and then asks about it,
+// what are they carrying? Dad does not know yet, so she looks again along the line and finds a piece of her cracker at one end.
+// That gives her a new question, where are they taking it, and she follows the line with her eyes and her feet to a little hole
+// by the fence. Dad says the one general fact (that is their home). Her last question, what is it like inside, has no answer yet,
+// and that is fine: she plans to find a book, the lesson's own three ways (look again, ask a grown-up, find a book). The cracker
+// is in no picture before she finds it. Facts: ants carry bits of food back to their nest along a trail, a kindergarten fact.
+// Safety: her dad is beside her in every scene; they look as long as they like and do not touch; she walks beside the line, a
+// step away; a fenced backyard with no road. Cecily is a one-off of this story.
+STORIES['ask-about-what-you-see'] = {
+  about: 'something small moving by a shoe, a line of ants that each carry a tiny white bit, and the questions that lead along the line to a hole by the fence',
+  more: [{ serial: 'S4533', after: 1, alt: 'The girl bending down with her hands on her knees to look closely at a line of ants on the ground, each ant carrying a tiny white bit, her dad beside her' }, { serial: 'S4534', after: 3, alt: 'A piece of cracker on the ground at one end of the line of ants, ants carrying tiny crumbs away from it, the girl pointing at it with her mouth open' }, { serial: 'S4535', after: 4, alt: 'The line of ants going down into a little hole in the ground by the fence, the girl standing beside the line with her dad' }, { serial: 'S4536', after: 6, alt: 'The girl standing up with one finger in the air and a big smile, telling her dad her plan, the line of ants and the little hole by the fence behind them' }],
+  title: 'By the back step', art: 'S4532', cast: [],
+  alt: 'A small girl and her dad sitting on a back step, the girl looking down at something small by her shoe',
+  words: [
+    'Cecily and Dad sat on the back step. Cecily looked down, and she saw something small moving by her shoe.',
+    'She bent down and looked closely. Ants are walking in a line! she said. And every ant is carrying a tiny white bit. What are they carrying, Dad?',
+    'I do not know yet, said Dad. We can look as long as we like, but we do not touch them. So Cecily looked again, all along the line.',
+    'At one end lay a piece of her cracker from lunch. They are carrying my cracker, one crumb at a time! she said. Then she had a new question. Where are they taking it? she asked.',
+    'Cecily walked slowly beside the line, all the way to the fence. There the ants went down into a little hole in the ground.',
+    'That is their home, said Dad. Cecily looked, but the hole was too dark to see into. What is it like inside? she asked.',
+    'We do not know yet, said Dad, and that is fine. So Cecily made a plan. Let\'s find a book about ants, she said.',
+    'First, we say what we see, and then we ask a question about it.',
+  ],
+  audio: [
+    '[warmly] Cecily and Dad sat on the back step. [calmly] Cecily looked down, and she saw something small moving by her shoe.',
+    '[calmly] She bent down and looked closely. [in a clear, singsong voice, amazed] Ants are walking in a line! she said. And every ant is carrying a tiny white bit. [in a clear, singsong voice, curious] What are they carrying, Dad?',
+    '[in an easy, low voice, kindly] I do not know yet, said Dad. We can look as long as we like, but we do not touch them. [calmly] So Cecily looked again, all along the line.',
+    '[calmly] At one end lay a piece of her cracker from lunch. [in a clear, singsong voice, delighted] They are carrying my cracker, one crumb at a time! she said. [calmly] Then she had a new question. [in a clear, singsong voice, curious] Where are they taking it? she asked.',
+    '[pause] [calmly] Cecily walked slowly beside the line, all the way to the fence. [slowly] There the ants went down into a little hole in the ground.',
+    '[in an easy, low voice, warmly] That is their home, said Dad. [calmly] Cecily looked, but the hole was too dark to see into. [in a clear, singsong voice, curious] What is it like inside? she asked.',
+    '[in an easy, low voice, gently] We do not know yet, said Dad, and that is fine. [calmly] So Cecily made a plan. [in a clear, singsong voice, cheerful] Let\'s find a book about ants, she said.',
+    '[slowly, warmly] First, we say what we see, and then we ask a question about it.',
+  ],
+};
+// Pass OO (writer WA1). Who took my ice? (try-it-and-see): a girl's dad gives her one piece of ice in a little blue bowl, for
+// looking and not for her mouth. She wants to keep it, leaves it on the table and takes her nap, and wakes to a bowl of water:
+// who took my ice, and who left this water? Nobody was near the table, so she looks at the water and wonders if her ice turned
+// into water. They try it and see: a new piece in the bowl on the table, and, at her word, one in the freezer too. After supper
+// they look, and she says the finding herself: my ice melts in the warm room. The three steps are the lesson's, in its order,
+// wonder, try it, look. True results only, the lesson's own: ice melts in a warm room and turns into water, and in the cold
+// freezer it is still ice. Worked out before it stood: one piece of ice in a bowl in a warm kitchen is water well within a
+// nap, and again between the afternoon and after supper. It is not Before they melt (quick-look, snowflakes on a mitten).
+// Safety: the ice is given by her dad, stays in its bowl and out of her mouth, and he is the one who opens the freezer. Darcy is
+// a one-off of this story.
+STORIES['try-it-and-see'] = {
+  about: 'one piece of ice in a little blue bowl, a nap, a bowl of water that nobody left there, and a second piece of ice in the freezer',
+  more: [{ serial: 'S4538', after: 2, alt: 'The girl looking into the little blue bowl on the table with her hands on her cheeks, only water in the bowl, her dad beside her' }, { serial: 'S4539', after: 4, alt: 'The dad setting a little yellow bowl with one piece of ice in it into the open freezer, the girl pointing up at the freezer, the blue bowl with a new piece of ice on the table' }, { serial: 'S4540', after: 5, alt: 'The blue bowl on the table with only water in it and the dad holding the yellow bowl from the freezer with its piece of ice still whole, the girl looking from one to the other' }, { serial: 'S4541', after: 6, alt: 'The girl smiling with one arm out toward the freezer, her dad putting the yellow bowl with its piece of ice back in the freezer' }],
+  title: 'Who took my ice?', art: 'S4537', cast: [],
+  alt: 'A dad handing a small girl a little blue bowl with one piece of ice in it at a kitchen table',
+  words: [
+    'Dad gave Darcy one piece of ice in a little blue bowl. It is for looking, he said, and not for your mouth.',
+    'The ice was shiny and cold, and Darcy wanted to keep it. So she set the bowl on the table, and she went to take her nap.',
+    'When she woke up, her ice was gone, and there was only water in the bowl! Who took my ice? said Darcy. And who left this water?',
+    'But nobody had been near the table all afternoon. Darcy looked at the water for a long time, and then she began to wonder. Dad, did my ice turn into water? she asked.',
+    'Let\'s try it and see, said Dad. He put a new piece of ice in the bowl on the table. Put one in the freezer too, said Darcy, and Dad did.',
+    'After supper, they looked. The ice on the table was water again, but the ice in the freezer was still ice!',
+    'My ice melts in the warm room, said Darcy. Nobody took it! Now she knew where to keep her ice.',
+    'We wonder, we try it, and we look!',
+  ],
+  audio: [
+    '[warmly] Dad gave Darcy one piece of ice in a little blue bowl. [in a calm, friendly voice, gently] It is for looking, he said, and not for your mouth.',
+    '[calmly] The ice was shiny and cold, and Darcy wanted to keep it. So she set the bowl on the table, and she went to take her nap.',
+    '[surprised] When she woke up, her ice was gone, and there was only water in the bowl! [in a sweet, piping voice, upset] Who took my ice? said Darcy. And who left this water?',
+    '[pause] [calmly] But nobody had been near the table all afternoon. [slowly] Darcy looked at the water for a long time, and then she began to wonder. [in a sweet, piping voice, thoughtful] Dad, did my ice turn into water? she asked.',
+    '[in a calm, friendly voice, cheerful] Let\'s try it and see, said Dad. [calmly] He put a new piece of ice in the bowl on the table. [in a sweet, piping voice, eager] Put one in the freezer too, said Darcy, and Dad did.',
+    '[calmly] After supper, they looked. [surprised] The ice on the table was water again, but the ice in the freezer was still ice!',
+    '[in a sweet, piping voice, delighted] My ice melts in the warm room, said Darcy. Nobody took it! [warmly] Now she knew where to keep her ice.',
+    '[slowly, warmly] We wonder, we try it, and we look!',
+  ],
+};
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

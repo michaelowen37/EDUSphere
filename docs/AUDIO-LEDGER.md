@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-23 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 18748 clips, 2,542,724 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 342 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-23 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 18792 clips, 2,551,494 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 347 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 14189 | 1,526,983 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 14233 | 1,535,753 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 14442 | 1,558,636 |
+| Pre-K to grade 2 | 14486 | 1,567,406 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -102,8 +102,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 | Kind | Clips |
 |---|---|
-| story title | 805 |
-| story | 5469 |
+| story title | 810 |
+| story | 5508 |
 | lesson line | 11090 |
 | long story title | 106 |
 | long story | 858 |
@@ -3317,6 +3317,60 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4512-7: [calmly] So Mirabel waited. [slowly] Winter came with cold days, and the tree stood bare.
 - S4512-8: [warmly] Then one spring day, tiny new leaves sat on every branch. [in a soft, wondering voice, delighted] Spring came back! said Mirabel. It is a pattern!
 - S4512-9: [slowly, warmly] Day and night take turns, and the seasons come in order, again and again.
+
+### Did my leaf grow? (S4517, tools-help-us-look)
+
+- S4517-1: [warmly] Halima came in from the yard with Mom, and she had a big yellow leaf. [calmly] On the kitchen table sat Mom's three tools.
+- S4517-2: [in a small, bright voice, curious] What are these tiny lines? asked Halima. [calmly] Mom picked up the magnifying glass. [in a warm, steady voice, gently] We hold it together, she said, because glass can break. [surprised] Through the round glass, the tiny lines looked big!
+- S4517-3: [calmly] Halima gasped. [in a small, bright voice, worried] Mom, did my leaf grow? she asked. [calmly] She peeked over the glass with just her eyes, and the lines were tiny again. [in a small, bright voice, relieved] It did not grow, she said. It only looks bigger!
+- S4517-4: [pause] [calmly] Next Halima laid her big leaf on one side of the balance scale. Mom set a little wooden block on the other side. [in a small, bright voice, sure of herself] My leaf is bigger, said Halima. It will go down!
+- S4517-5: [surprised] But the block's side went down, and the leaf's side went up! [calmly] Halima stared at it. [in a small, bright voice, amazed] The little block is heavier, she said.
+- S4517-6: [calmly] Then Mom poured water for the window plant into the measuring cup. [slowly] It came up high, almost to the top. [in a small, bright voice, delighted] That is a lot of water! said Halima.
+- S4517-7: [slowly, warmly] A magnifying glass makes a small thing look bigger. A balance scale shows which thing is heavier. A measuring cup shows how much there is.
+
+### Whose snake is longer? (S4522, the-right-science-tool)
+
+- S4522-1: [warmly] Lionel and Grandpa each rolled a play dough snake. [calmly] Lionel made a short, fat one. Grandpa made a thin one, and it lay in a curl.
+- S4522-2: [in a quick, bouncy voice, curious] Whose snake is longer? asked Lionel. [calmly] He could not tell just by looking, so he picked his favorite tool. Grandpa held the magnifying glass with him.
+- S4522-3: [calmly] Through the glass, both snakes looked bigger. Lionel frowned. [in a quick, bouncy voice, puzzled] This tool does not tell me which is longer, he said.
+- S4522-4: [calmly] So he set one snake in each pan of the balance scale, and his fat snake went down. [in a quick, bouncy voice, thoughtful] Mine is heavier, said Lionel, but is it longer?
+- S4522-5: [pause] [in a deep, kind voice, gently] What do you want to find out? asked Grandpa. [calmly] Lionel thought about it for a while. [in a quick, bouncy voice, delighted] How long they are, he said, so I need the ruler!
+- S4522-6: [calmly] He laid his snake straight along the ruler, with one end at the start. [slowly] Then Grandpa's thin snake had its turn, and it went much farther along.
+- S4522-7: [in a quick, bouncy voice, joyful] Yours is longer, Grandpa, and mine is heavier! said Lionel. Each tool told me one thing.
+- S4522-8: [slowly, warmly] Each tool answers its own question. First ask what you want to find out, and then pick the tool.
+
+### What is in the bag? (S4527, i-wonder-pk3)
+
+- S4527-1: [warmly] Grandma came home with a big paper bag, folded shut at the top. [calmly] She set it on the kitchen table and smiled at Beckett.
+- S4527-2: [calmly] Beckett walked all the way around the table. [in a high, eager voice, curious] The bag is bumpy, he said. [in a soft, merry voice, cheerful] Yes, it is, said Grandma, and she sat down beside him.
+- S4527-3: [in a high, eager voice, hopeful] The bag smells good, he said. [in a soft, merry voice, playful] Yes, it does! said Grandma. [slowly] Beckett had told her two things, and he still did not know what was in the bag.
+- S4527-4: [pause] [calmly] So this time, Beckett asked a question. [in a high, eager voice, curious] What is in the bag? he said. [in a soft, merry voice, delighted] Warm bread! said Grandma, and she opened the bag to show him.
+- S4527-5: [calmly] Now Beckett had more questions. [in a high, eager voice, curious] Where did the bread come from? he asked. [in a soft, merry voice, warmly] It came from the bakery by the park, said Grandma, where the baker made it this morning.
+- S4527-6: [in a high, eager voice, curious] Who is it for? he asked. [calmly] Grandma laughed. [in a soft, merry voice, kindly] It is for you and me, she said, and for Grandpa too.
+- S4527-7: [warmly] She tore off a soft, warm piece for him. [in a high, eager voice, delighted] When I ask, I find out! said Beckett.
+- S4527-8: [slowly, warmly] When we want to know, we can ask and find out. Every real question is a good one.
+
+### By the back step (S4532, ask-about-what-you-see)
+
+- S4532-1: [warmly] Cecily and Dad sat on the back step. [calmly] Cecily looked down, and she saw something small moving by her shoe.
+- S4532-2: [calmly] She bent down and looked closely. [in a clear, singsong voice, amazed] Ants are walking in a line! she said. And every ant is carrying a tiny white bit. [in a clear, singsong voice, curious] What are they carrying, Dad?
+- S4532-3: [in an easy, low voice, kindly] I do not know yet, said Dad. We can look as long as we like, but we do not touch them. [calmly] So Cecily looked again, all along the line.
+- S4532-4: [calmly] At one end lay a piece of her cracker from lunch. [in a clear, singsong voice, delighted] They are carrying my cracker, one crumb at a time! she said. [calmly] Then she had a new question. [in a clear, singsong voice, curious] Where are they taking it? she asked.
+- S4532-5: [pause] [calmly] Cecily walked slowly beside the line, all the way to the fence. [slowly] There the ants went down into a little hole in the ground.
+- S4532-6: [in an easy, low voice, warmly] That is their home, said Dad. [calmly] Cecily looked, but the hole was too dark to see into. [in a clear, singsong voice, curious] What is it like inside? she asked.
+- S4532-7: [in an easy, low voice, gently] We do not know yet, said Dad, and that is fine. [calmly] So Cecily made a plan. [in a clear, singsong voice, cheerful] Let's find a book about ants, she said.
+- S4532-8: [slowly, warmly] First, we say what we see, and then we ask a question about it.
+
+### Who took my ice? (S4537, try-it-and-see)
+
+- S4537-1: [warmly] Dad gave Darcy one piece of ice in a little blue bowl. [in a calm, friendly voice, gently] It is for looking, he said, and not for your mouth.
+- S4537-2: [calmly] The ice was shiny and cold, and Darcy wanted to keep it. So she set the bowl on the table, and she went to take her nap.
+- S4537-3: [surprised] When she woke up, her ice was gone, and there was only water in the bowl! [in a sweet, piping voice, upset] Who took my ice? said Darcy. And who left this water?
+- S4537-4: [pause] [calmly] But nobody had been near the table all afternoon. [slowly] Darcy looked at the water for a long time, and then she began to wonder. [in a sweet, piping voice, thoughtful] Dad, did my ice turn into water? she asked.
+- S4537-5: [in a calm, friendly voice, cheerful] Let's try it and see, said Dad. [calmly] He put a new piece of ice in the bowl on the table. [in a sweet, piping voice, eager] Put one in the freezer too, said Darcy, and Dad did.
+- S4537-6: [calmly] After supper, they looked. [surprised] The ice on the table was water again, but the ice in the freezer was still ice!
+- S4537-7: [in a sweet, piping voice, delighted] My ice melts in the warm room, said Darcy. Nobody took it! [warmly] Now she knew where to keep her ice.
+- S4537-8: [slowly, warmly] We wonder, we try it, and we look!
 
 ### The glitter (S1226, washing-hands)
 

@@ -9930,6 +9930,41 @@ STORIES['tools-help-us-look'] = {
     '[slowly, warmly] A magnifying glass makes a small thing look bigger. A balance scale shows which thing is heavier. A measuring cup shows how much there is.',
   ],
 };
+// Pass OO (writer WA1). Whose snake is longer? (the-right-science-tool): a boy and his grandpa each roll a play dough snake, his
+// short and fat, Grandpa's thin and lying in a curl, so nobody can tell which is longer just by looking (the lesson's rolled
+// ribbons). He picks his favorite tool, the magnifying glass, and both snakes only look bigger. He tries the balance scale, and his
+// fat snake goes down: heavier, but is it longer? Grandpa asks the lesson's own question, what do you want to find out, and the boy
+// answers it himself and picks the ruler. Each snake is laid straight along the ruler from its start, and the thin one goes much
+// farther along. Worked out before it stood: a short, fat roll of play dough holds more dough than a thin roll a few times its
+// length can, when it is several times as thick, so it is heavier and shorter at once, and the scale and the ruler give two answers.
+// It is not The droopy window (build-a-shape, play dough balls that hold straws) nor Who can lift an elephant? (which-is-heavier).
+// Safety: play dough at a table with his grandpa, who holds the glass with him; the glass points down at the table. Lionel is a one-off.
+STORIES['the-right-science-tool'] = {
+  about: 'two play dough snakes, one short and fat and one thin and curled, a favorite tool that cannot say which is longer, and the tool that can',
+  more: [{ serial: 'S4523', after: 2, alt: 'The boy and his grandpa holding the magnifying glass together over the two play dough snakes, the boy frowning' }, { serial: 'S4524', after: 3, alt: 'The balance scale with the short, fat snake\'s side down and the thin curled snake\'s side up, the boy watching it' }, { serial: 'S4525', after: 5, alt: 'The thin snake lying straight along the ruler and going much farther along it than the short, fat snake lying beside it, the boy pointing' }, { serial: 'S4526', after: 6, alt: 'The boy holding up his short, fat snake with a big smile, his grandpa holding up the long, thin snake, and the three tools on the table' }],
+  title: 'Whose snake is longer?', art: 'S4522', cast: [],
+  alt: 'A small boy and his grandpa at a table, each with a play dough snake, the boy\'s short and fat and the grandpa\'s thin and lying in a curl',
+  words: [
+    'Lionel and Grandpa each rolled a play dough snake. Lionel made a short, fat one. Grandpa made a thin one, and it lay in a curl.',
+    'Whose snake is longer? asked Lionel. He could not tell just by looking, so he picked his favorite tool. Grandpa held the magnifying glass with him.',
+    'Through the glass, both snakes looked bigger. Lionel frowned. This tool does not tell me which is longer, he said.',
+    'So he set one snake in each pan of the balance scale, and his fat snake went down. Mine is heavier, said Lionel, but is it longer?',
+    'What do you want to find out? asked Grandpa. Lionel thought about it for a while. How long they are, he said, so I need the ruler!',
+    'He laid his snake straight along the ruler, with one end at the start. Then Grandpa\'s thin snake had its turn, and it went much farther along.',
+    'Yours is longer, Grandpa, and mine is heavier! said Lionel. Each tool told me one thing.',
+    'Each tool answers its own question. First ask what you want to find out, and then pick the tool.',
+  ],
+  audio: [
+    '[warmly] Lionel and Grandpa each rolled a play dough snake. [calmly] Lionel made a short, fat one. Grandpa made a thin one, and it lay in a curl.',
+    '[in a quick, bouncy voice, curious] Whose snake is longer? asked Lionel. [calmly] He could not tell just by looking, so he picked his favorite tool. Grandpa held the magnifying glass with him.',
+    '[calmly] Through the glass, both snakes looked bigger. Lionel frowned. [in a quick, bouncy voice, puzzled] This tool does not tell me which is longer, he said.',
+    '[calmly] So he set one snake in each pan of the balance scale, and his fat snake went down. [in a quick, bouncy voice, thoughtful] Mine is heavier, said Lionel, but is it longer?',
+    '[pause] [in a deep, kind voice, gently] What do you want to find out? asked Grandpa. [calmly] Lionel thought about it for a while. [in a quick, bouncy voice, delighted] How long they are, he said, so I need the ruler!',
+    '[calmly] He laid his snake straight along the ruler, with one end at the start. [slowly] Then Grandpa\'s thin snake had its turn, and it went much farther along.',
+    '[in a quick, bouncy voice, joyful] Yours is longer, Grandpa, and mine is heavier! said Lionel. Each tool told me one thing.',
+    '[slowly, warmly] Each tool answers its own question. First ask what you want to find out, and then pick the tool.',
+  ],
+};
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

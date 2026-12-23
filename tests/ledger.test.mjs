@@ -455,7 +455,7 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // the mastery stories' pictures dropping out of the read.
   // 4,991 since pass OM's eleven pre-K short stories brought 55 more (writer WA's six, S4442 to S4471, and writer WB's five, S4472 to
   // S4496): the floor moves with the count the code reads, five for each story.
-  const ALT_FLOOR = 5016;
+  const ALT_FLOOR = 5021;
   const withoutMastery = [...Object.values(STORIES), ...Object.values(COURSE_STORIES)].flatMap((s) => [{ serial: s.art, alt: s.alt }, ...(s.more || [])]).length;
   ok(`a story picture's alt is its ledger scene word for word (${pics.length} read; ${STORY_ALT_WAITING.length} older ones wait by name and only fall)`, pics.length >= ALT_FLOOR && withoutMastery < ALT_FLOOR && unlisted.length === 0 && stale.length === 0 && !near('Elijah saying his name fast, one blur, his hands still and unsure') && !!s1562 && near(s1562.alt), `differ: ${unlisted.join(', ')}; listed but matching: ${stale.join(', ')}`);
 }
@@ -491,7 +491,7 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // 1,484 no longer caught the mastery stories' pictures dropping out of the read.
   // 1,589 since pass OM's eleven pre-K short stories (writer WA's six, S4442 to S4471, and writer WB's five, S4472 to S4496): with
   // their 55 pictures the floor of 1,534 no longer caught the mastery stories' pictures dropping out of the read; it moves by five for each story.
-  const NAME_FLOOR = 1614; const hits = []; let read = 0; let readMastery = 0;
+  const NAME_FLOOR = 1619; const hits = []; let read = 0; let readMastery = 0;
   for (const [id, st] of [...Object.entries(STORIES), ...Object.entries(COURSE_STORIES), ...Object.entries(MASTERY_STORIES)]) {
     if (!['PK3', 'PK4', 'K', '1'].includes(gradeOf(id))) continue; const names = namesIn(st.words || []);
     for (const serial of [st.art, ...(st.more || []).map((m) => m.serial)]) { read++; if (Object.hasOwn(MASTERY_STORIES, id)) readMastery++; const found = named(names, promptOf[serial] || ''); if (found.length) hits.push(`${serial} (${found.join(', ')})`); } }

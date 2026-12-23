@@ -477,7 +477,7 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK3.V.A.9', text: 'Child uses objects or pictorial models to represent real world addition problems up to 5 with support.', moduleIds: ['one-more-one-fewer'] },
       { framework: 'TEKS', code: 'PK3.V.A.10', text: 'Child uses objects or pictorial models to represent real world subtraction problems up to 5 with support.', moduleIds: ['one-more-one-fewer'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.6', text: 'Understands addition as adding to and understands subtraction as taking away from.', moduleIds: ['one-more-one-fewer'] },
-      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['red-and-blue', 'yellow-and-green', 'shadow-play', 'look-up-at-the-sky', 'push-and-pull', 'what-is-the-weather', 'babies-grow-up', 'care-for-a-living-thing'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['red-and-blue', 'yellow-and-green', 'shadow-play', 'look-up-at-the-sky', 'push-and-pull', 'what-is-the-weather', 'babies-grow-up', 'care-for-a-living-thing', 'rocks-soil-sand-water'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['red-and-blue', 'yellow-and-green', 'find-the-match', 'match-the-animals', 'tools-help-us-look'] },
       // Pass OM (engineer E2): Our class graph reads a picture graph's data with the voice as the adult assistance and draws a conclusion,
       // which row has more, in part (its 36 to 48 month progression; the child's own simple descriptions of results in talk are the child's own).
@@ -668,6 +668,9 @@ const PREK_TAUGHT = [
       // Pass OO (engineer EA5): VI.C.3 at both ages, in part, by Care for a living thing (what a plant and a pet need from us, with a grown-up)
       // and What living things need (water, food, air and shelter, and a plant's water, light and air).
       { framework: 'TEKS', code: 'PK3.VI.C.3', text: 'Child explores caring for plants or animals with adult support.', moduleIds: ['care-for-a-living-thing'] },
+      // Pass OO (engineer EB1): VI.D.1 at both ages, in part, by Rocks, soil, sand and water (how each looks and feels, which pour, and what
+      // water does to each) and What the Earth gives us (what each is like and what that makes it good for).
+      { framework: 'TEKS', code: 'PK3.VI.D.1', text: 'Child explores earth materials such as rocks, soil, sand, and water through their senses.', moduleIds: ['rocks-soil-sand-water'] },
       { framework: 'TEKS', code: 'PK3.VI.D.3', text: 'Child observes changes in weather, day and night, and seasons with support.', moduleIds: ['what-is-the-weather'] },
       // Pass OO (engineer EA2): Ask a question, asking when we want to know, a sentence that asks and one that tells, and the asking words
       // what, where and who, each told by a tap, in part (the child's own asking aloud, which the app cannot hear, is the child's own, which
@@ -892,6 +895,7 @@ const PREK_TAUGHT = [
       // again, what each season often brings, and the weather changing in one day, each recognized by a tap, in part (the child's own
       // recognizing of the real days, nights, weather and seasons waits, EARMARKS E13); it joins the P-SCI 1 row below.
       { framework: 'TEKS', code: 'PK4.VI.C.3', text: 'Child recognizes how living organisms need water, food, air, and/or shelter to live and grow.', moduleIds: ['what-living-things-need'] },   // pass OO (engineer EA5), in part
+      { framework: 'TEKS', code: 'PK4.VI.D.1', text: 'Child recognizes properties of earth materials such as rocks, soil, sand, and water and their uses.', moduleIds: ['what-the-earth-gives-us'] },   // pass OO (engineer EB1), in part
       { framework: 'TEKS', code: 'PK4.VI.D.3', text: 'Child recognizes patterns and changes in weather, day and night, and seasons.', moduleIds: ['day-night-seasons'] },
       // Pass OO (engineer EA2): Ask about what you see, looking closely, saying what is seen and choosing the question that goes with it, with
       // what, where, who, why and how, each told by a tap, in part (the child's own asking from the child's own observations waits,
@@ -905,7 +909,7 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK4.VI.A.3', text: 'Child makes predictions and conducts simple investigations with support.', moduleIds: ['guess-then-try'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.4', text: 'Asks a question, gathers information, and makes predictions.', moduleIds: ['guess-then-try'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.5', text: 'Plans and conducts investigations and experiments.', moduleIds: ['guess-then-try'] },
-      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['colours', 'where-shadows-fall', 'sun-moon-clouds-stars', 'start-stop-turn', 'day-night-seasons', 'how-living-things-change', 'what-living-things-need'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['colours', 'where-shadows-fall', 'sun-moon-clouds-stars', 'start-stop-turn', 'day-night-seasons', 'how-living-things-change', 'what-living-things-need', 'what-the-earth-gives-us'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['match-the-vehicles', 'match-the-things', 'match-the-land-animals', 'which-is-heavier', 'the-right-science-tool'] },
       // Pass OM (engineer E2): Reading a picture graph reads a graph's data, draws conclusions and communicates a result in a sentence, in part
       // (its 48 to 60 month progression; comparing results to a prediction, new questions or designs, and the child's own communicating wait).

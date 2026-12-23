@@ -7615,7 +7615,7 @@ function PREK3_MODULES() { return [
     lesson: {
       paragraphs: ['Rocks, soil, sand and water all come from our Earth. We look, touch, listen and smell to find out about them, and we never taste them.',
         'A rock feels hard, and it stays in one piece. Soil is brown, and it breaks into crumbs. Sand is made of lots of tiny grains. Water is wet and clear.',
-        'Water pours from a pail with a splash. Dry sand pours too, a little like water. A rock does not pour.',
+        'Water pours from a pail, and it splashes all over when it lands. Dry sand pours too, a little like water. A rock does not pour.',
         'Water and soil make mud. When the sun shines on something wet, it dries.',
         'Pick a rock as big as your hand, never a tiny one. Keep sand down low, stay beside a grown-up near water, and wash your hands after.'],
       keyIdea: 'A rock is hard, soil is crumbly, sand is made of tiny grains, and water is wet.',
@@ -7626,24 +7626,24 @@ function PREK3_MODULES() { return [
       script: [
         { say: 'Cyrus and his dad find four things outside: a rock, soil, sand and water. They all come from our Earth! We look, touch, listen and smell to find out about them, and we never taste them.', show: { kind: 'earth', show: 'set.rock.soil.sand.water' } },
         // The which kind, the dry ones and then the wet ones, each with its answer next.
-        { say: 'Which one is the soil? The brown one! Soil is also called dirt, and it is dry here. Which one is the sand? The pale one! It is dry too.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'soil' }, b: { kind: 'earth', show: 'sand' } } },
+        { say: 'Which one is the soil? The brown one! Some people call it dirt, and this soil is dry. Which one is the sand? The pale one, and it is dry too!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'soil' }, b: { kind: 'earth', show: 'sand' } } },
         // The touch kind, each way of asking.
         { say: 'Which one feels hard? The rock! It stays the same when we squeeze it, and it is one gray piece. Pick a rock as big as your hand, never a tiny one.', show: { kind: 'earth', show: 'rock' } },
         { say: 'Which one feels crumbly? The soil! It is soft, and it breaks into crumbs when we squeeze it. The rock is hard, so it does not break into crumbs.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'rock' }, b: { kind: 'earth', show: 'soil' } } },
         { say: 'Which one feels like tiny grains? The sand! It is made of lots of tiny grains, so it is soft and loose. Which one feels wet? The water! It is clear, and it drips from our fingers.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'sand' }, b: { kind: 'earth', show: 'water' } } },
         // The pour kind, both ways.
-        { say: 'Which one pours from a pail? The water! It pours out with a splash. Dry sand pours too, a little like water. A grown-up stays right beside us near water.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'tip.water' }, b: { kind: 'earth', show: 'tip.sand' } } },
-        { say: 'Which one does not pour? The rock! It comes out of a pail in one piece. The sand pours out.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'tip.rock' }, b: { kind: 'earth', show: 'tip.sand' } } },
+        { say: 'Which one pours from a pail? The water! It pours out, and it splashes when it lands. Dry sand pours too, a little like water. A grown-up stays right beside us near water.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'tip.water' }, b: { kind: 'earth', show: 'tip.sand' } } },
+        { say: 'Which one does not pour? The rock! It comes out of a pail in one piece. The sand pours out in a stream of tiny grains.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'tip.rock' }, b: { kind: 'earth', show: 'tip.sand' } } },
         // The told kind: what water does, and what the sun does after it.
-        { say: 'Listen. Cyrus pours water on the soil. Which picture shows the soil now? The mud! Water and soil make mud, dark brown and wet.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'soil' }, b: { kind: 'earth', show: 'mud' } } },
-        { say: 'Listen. The sun shines on the wet sand all day. Which picture shows the sand now? The dry sand! The warm sun dried it.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'wetsand' }, b: { kind: 'earth', show: 'sand' } } },
-        { say: 'Listen. Rain falls on the rock. Which picture shows the rock now? The wet rock! It is shiny, and it is still hard. When no rain falls for many days, the rock is dry again.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'rock' }, b: { kind: 'earth', show: 'wetrock' } } },
-        { say: 'Which one is the wet sand? The tan one! Wet sand sticks together. Which one is the mud? The dark brown one!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'mud' }, b: { kind: 'earth', show: 'wetsand' } } },
-        { say: 'Listen. Cyrus closes his eyes and touches one. It is dry, and he feels lots of tiny grains. What is he touching? The sand!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'sand' }, b: { kind: 'earth', show: 'rock' } } },
+        { say: 'Listen. Cyrus pours water on the soil. Which picture shows the soil now? The mud, dark brown and wet, because water and soil make mud!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'soil' }, b: { kind: 'earth', show: 'mud' } } },
+        { say: 'Listen. The sun shines on the wet sand all day. Which picture shows the sand now? The dry sand, because the warm sun dried it!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'wetsand' }, b: { kind: 'earth', show: 'sand' } } },
+        { say: 'Listen. Rain falls on the rock. Which picture shows the rock now? The wet rock, shiny now, and it is still hard! When no rain falls for many days, the rock is dry again.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'rock' }, b: { kind: 'earth', show: 'wetrock' } } },
+        { say: 'Which one is the wet sand? The tan one, and wet sand sticks together! Which one is the mud? The dark brown one!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'mud' }, b: { kind: 'earth', show: 'wetsand' } } },
+        { say: 'Listen. Cyrus closes his eyes and touches one. It is dry, and he feels lots of tiny grains. What is he touching? The sand, all dry and loose in his hand!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'sand' }, b: { kind: 'earth', show: 'rock' } } },
         // The yes or no kind, its three ways.
-        { say: 'Is this a rock? Yes! It is one gray piece. Does this feel hard? Yes! Does this pour? No, a rock stays in one piece.', show: { kind: 'earth', show: 'rock' } },
-        { say: 'Is this sand? No! It is brown, like soil. Does this feel crumbly? Yes! Does this feel wet? No, this soil is dry.', show: { kind: 'earth', show: 'soil' } },
-        { say: 'Is this water? Yes! It is clear. Does this pour? Yes! Water pours, and it splashes. Does this stay in one piece? No, water does not.', show: { kind: 'earth', show: 'water' } },
+        { say: 'Is this a rock? Yes! It is gray, and it is all one piece. Does this feel hard? Yes! Does this pour? No, a rock stays in one piece, even when we tip the pail.', show: { kind: 'earth', show: 'rock' } },
+        { say: 'Is this sand? No! It is brown and dry, like the soil in a garden. Does this feel crumbly? Yes! Does this feel wet? No, this soil is dry, because no rain fell on it.', show: { kind: 'earth', show: 'soil' } },
+        { say: 'Is this water? Yes! It is clear, so we can see right through it. Does this pour? Yes! Does this stay in one piece? No, water pours, and it splashes all over.', show: { kind: 'earth', show: 'water' } },
         { say: 'Now you try, with your grown-up. Find a rock bigger than your hand, some soil or some sand. How does it look, feel and smell? Then wash your hands!', show: null },
         { say: 'Rocks are hard, soil is crumbly, sand is made of tiny grains, and water is wet. We keep sand down low and never throw it, so it stays out of our eyes.', show: { kind: 'earth', show: 'set.rock.soil.sand.water' } },
       ],
@@ -12448,21 +12448,21 @@ function PREK_MODULES() { return [
         { say: 'Rocks, soil, sand and water all come from our Earth. Each one is good for something, because of what it is like. Let\'s find out what each one gives us!', show: { kind: 'earth', show: 'set.rock.soil.sand.water' } },
         // The use kind and the for kind, each material and both its uses.
         { say: 'Rock is hard and strong. Which one would we build a strong wall with? The rock! A wall of rock stands up for years.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'rock' }, b: { kind: 'earth', show: 'wall' } } },
-        { say: 'What do we use this for? Making a step! Rock stays hard, even in the rain, so we can stand on it. Rock does not stick together, and water runs off it.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'rock' }, b: { kind: 'earth', show: 'step' } } },
-        { say: 'Soil is soft and crumbly, so roots can push through it. Which one would we plant carrot seeds in? The soil! What do we use this for? Growing carrots!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'soil' }, b: { kind: 'earth', show: 'garden' } } },
-        { say: 'Soil holds water for the roots, like a sponge. Which one would we grow a flower in? The soil! What do we use this for? Growing a flower! Water would run out of the pot.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'soil' }, b: { kind: 'earth', show: 'pot' } } },
+        { say: 'What do we use this for? Making a step! Rock stays hard, even in the rain, so we can stand on it. Rock is one hard piece, wet or dry, and when it rains, the water runs off it.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'rock' }, b: { kind: 'earth', show: 'step' } } },
+        { say: 'Soil is soft and crumbly, so roots can push through it. Which one would we plant carrot seeds in? The soil, all brown and soft for the seeds! What do we use this for? Growing carrots!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'soil' }, b: { kind: 'earth', show: 'garden' } } },
+        { say: 'Soil holds water for the roots, like a sponge. Which one would we grow a flower in? The soil, because the roots drink the water it holds! What do we use this for? Growing a flower! Water alone would run right out of the pot.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'soil' }, b: { kind: 'earth', show: 'pot' } } },
         { say: 'Dry sand is loose, and it is made of tiny grains. Which one would we put under a slide, for a soft landing? The sand! Some playgrounds have deep, dry sand, and our feet sink into it.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'sand' }, b: { kind: 'earth', show: 'landing' } } },
         { say: 'Water runs, drips and splashes, and it washes dirt away. Which one would we wash our hands with? The water! It takes the dirt off, and sand is full of grains.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'water' }, b: { kind: 'earth', show: 'wash' } } },
         { say: 'People and animals drink water, because our bodies need it. Only clean water is for drinking. A muddy puddle has dirt in it, so we never drink from it.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'drink' }, b: { kind: 'earth', show: 'puddle' } } },
         // The why kind: what one is like, heard, and what it is good for.
-        { say: 'Listen. It is hard and strong. What is it good for? Building a wall! Washing our hands needs something wet.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'wall' }, b: { kind: 'earth', show: 'wash' } } },
+        { say: 'Listen. It is hard and strong. What is it good for? Building a wall that will stand up for years! Washing our hands needs something wet.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'wall' }, b: { kind: 'earth', show: 'wash' } } },
         { say: 'Listen. It is wet, and it sticks together. What is it good for? Building a castle! Growing carrots needs something crumbly, where roots can push through.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'castle' }, b: { kind: 'earth', show: 'garden' } } },
         // The like kind, what one is like, with its answer next.
         { say: 'Which one holds water for roots? The soil! It turns to mud in the rain. Which one stays hard in the rain? The rock!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'soil' }, b: { kind: 'earth', show: 'rock' } } },
-        { say: 'Which one sticks together when it is wet? The sand! Rain can wash it away. Which one washes dirt away? The water!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'sand' }, b: { kind: 'earth', show: 'water' } } },
+        { say: 'Which one sticks together when it is wet? The sand, but rain can wash it away when it stands outside! Which one washes dirt away? The water!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'sand' }, b: { kind: 'earth', show: 'water' } } },
         // The yes or no kind, its three ways.
         { say: 'Would we make a step with this? Yes! Rock is hard. Would we drink this when we are thirsty? No, nobody can drink a rock! Is this crumbly? No, a rock is one hard piece.', show: { kind: 'earth', show: 'rock' } },
-        { say: 'Is this clean water to drink? No! It has dirt in it. Is this a muddy puddle? Yes! Clean water in a glass is for drinking.', show: { kind: 'earth', show: 'puddle' } },
+        { say: 'Is this clean water to drink? No, it has dirt in it, so we never drink from it! Is this a muddy puddle? Yes! Clean water in a glass is for drinking.', show: { kind: 'earth', show: 'puddle' } },
         { say: 'Now you try, with your grown-up. Find a rock, some soil, some sand or some water. What is it like, and what is it good for? Then wash your hands!', show: null },
         { say: 'Rock for a strong wall, soil for a garden, sand for a castle and clean water to drink. Thank you, Earth!', show: { kind: 'earth', show: 'set.rock.soil.sand.water' } },
       ],
@@ -47220,8 +47220,8 @@ function oo6YesNo4(rng) { const k = rng(); const yn = (o) => oo6Ask(rng, { ...o,
     return yn({ prompt: A.yn, show, yes, says: [`use ${u}`], set: set.map((x) => `use ${x}`), explain: yes ? A.good : `${oo6Cap(oo6Name(show))} ${OO6_USE_NOT[of][u].replace('is loose', show === 'wetsand' ? 'is soft' : 'is loose')}`,
       why: yes ? `would mean we do not ${A.doing}, but ${low(A.good)}` : `would mean we ${A.doing}, but ${OO6_BUT[show]}.` }); }
   if (k < 0.85) { const set = pick(rng, OO6_APART); const ask = pick(rng, set); const show = pick(rng, set); const yes = ask === show; const [prompt, words] = OO6_YN_LIKE[ask];
-    return yn({ prompt, show, yes, says: [`like ${show} ${OO6_YN_LIKE[show][2]}`], set: set.map((x) => `like ${x} ${OO6_YN_LIKE[x][2]}`), explain: `${oo6Cap(oo6Name(show))} ${OO6_YN_LIKE[show][1]}.`,
-      why: yes ? OO6_YN_IS[show] : `would mean it ${words}, but ${oo6Name(show)} ${OO6_YN_LIKE[show][1]}.` }); }
+    return yn({ prompt, show, yes, says: [`like ${show} ${OO6_YN_LIKE[show][2]}`], set: set.map((x) => `like ${x} ${OO6_YN_LIKE[x][2]}`), explain: yes ? `${oo6Cap(oo6Name(show))} ${words}.` : `${oo6Cap(oo6Name(show))} ${OO6_LIKE_NOT[show][ask][OO6_YN_LIKE[ask][2]]}`,
+      why: yes ? OO6_YN_IS[show] : `would mean it ${words}, but ${OO6_BUT[show]}.` }); }
   const clean = rng() < 0.5; const show = pick(rng, ['drink', 'puddle']); const yes = clean === (show === 'drink');
   return yn({ prompt: clean ? 'Is this clean water to drink?' : 'Is this a muddy puddle?', show, yes, says: ['use drink'], set: ['use drink'], explain: show === 'drink' ? 'The water in the glass is clean.' : 'A muddy puddle has dirt in it, so we never drink from it.',
     why: show === 'drink' ? (clean ? 'would mean the water is dirty, but the water in the glass is clean.' : 'would mean this is a muddy puddle, but the water is in a clean glass.') : clean ? 'would mean the water is clean, but a puddle has dirt in it.' : 'would mean this is no puddle, but the water has mud in it.' }); }

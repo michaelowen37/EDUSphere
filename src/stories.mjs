@@ -10033,6 +10033,42 @@ STORIES['ask-about-what-you-see'] = {
     '[slowly, warmly] First, we say what we see, and then we ask a question about it.',
   ],
 };
+// Pass OO (writer WA1). Who took my ice? (try-it-and-see): a girl's dad gives her one piece of ice in a little blue bowl, for
+// looking and not for her mouth. She wants to keep it, leaves it on the table and takes her nap, and wakes to a bowl of water:
+// who took my ice, and who left this water? Nobody was near the table, so she looks at the water and wonders if her ice turned
+// into water. They try it and see: a new piece in the bowl on the table, and, at her word, one in the freezer too. After supper
+// they look, and she says the finding herself: my ice melts in the warm room. The three steps are the lesson's, in its order,
+// wonder, try it, look. True results only, the lesson's own: ice melts in a warm room and turns into water, and in the cold
+// freezer it is still ice. Worked out before it stood: one piece of ice in a bowl in a warm kitchen is water well within a
+// nap, and again between the afternoon and after supper. It is not Before they melt (quick-look, snowflakes on a mitten).
+// Safety: the ice is given by her dad, stays in its bowl and out of her mouth, and he is the one who opens the freezer. Darcy is
+// a one-off of this story.
+STORIES['try-it-and-see'] = {
+  about: 'one piece of ice in a little blue bowl, a nap, a bowl of water that nobody left there, and a second piece of ice in the freezer',
+  more: [{ serial: 'S4538', after: 2, alt: 'The girl looking into the little blue bowl on the table with her hands on her cheeks, only water in the bowl, her dad beside her' }, { serial: 'S4539', after: 4, alt: 'The dad setting a little yellow bowl with one piece of ice in it into the open freezer, the girl pointing up at the freezer, the blue bowl with a new piece of ice on the table' }, { serial: 'S4540', after: 5, alt: 'The blue bowl on the table with only water in it and the dad holding the yellow bowl from the freezer with its piece of ice still whole, the girl looking from one to the other' }, { serial: 'S4541', after: 6, alt: 'The girl smiling with one arm out toward the freezer, her dad putting the yellow bowl with its piece of ice back in the freezer' }],
+  title: 'Who took my ice?', art: 'S4537', cast: [],
+  alt: 'A dad handing a small girl a little blue bowl with one piece of ice in it at a kitchen table',
+  words: [
+    'Dad gave Darcy one piece of ice in a little blue bowl. It is for looking, he said, and not for your mouth.',
+    'The ice was shiny and cold, and Darcy wanted to keep it. So she set the bowl on the table, and she went to take her nap.',
+    'When she woke up, her ice was gone, and there was only water in the bowl! Who took my ice? said Darcy. And who left this water?',
+    'But nobody had been near the table all afternoon. Darcy looked at the water for a long time, and then she began to wonder. Dad, did my ice turn into water? she asked.',
+    'Let\'s try it and see, said Dad. He put a new piece of ice in the bowl on the table. Put one in the freezer too, said Darcy, and Dad did.',
+    'After supper, they looked. The ice on the table was water again, but the ice in the freezer was still ice!',
+    'My ice melts in the warm room, said Darcy. Nobody took it! Now she knew where to keep her ice.',
+    'We wonder, we try it, and we look!',
+  ],
+  audio: [
+    '[warmly] Dad gave Darcy one piece of ice in a little blue bowl. [in a calm, friendly voice, gently] It is for looking, he said, and not for your mouth.',
+    '[calmly] The ice was shiny and cold, and Darcy wanted to keep it. So she set the bowl on the table, and she went to take her nap.',
+    '[surprised] When she woke up, her ice was gone, and there was only water in the bowl! [in a sweet, piping voice, upset] Who took my ice? said Darcy. And who left this water?',
+    '[pause] [calmly] But nobody had been near the table all afternoon. [slowly] Darcy looked at the water for a long time, and then she began to wonder. [in a sweet, piping voice, thoughtful] Dad, did my ice turn into water? she asked.',
+    '[in a calm, friendly voice, cheerful] Let\'s try it and see, said Dad. [calmly] He put a new piece of ice in the bowl on the table. [in a sweet, piping voice, eager] Put one in the freezer too, said Darcy, and Dad did.',
+    '[calmly] After supper, they looked. [surprised] The ice on the table was water again, but the ice in the freezer was still ice!',
+    '[in a sweet, piping voice, delighted] My ice melts in the warm room, said Darcy. Nobody took it! [warmly] Now she knew where to keep her ice.',
+    '[slowly, warmly] We wonder, we try it, and we look!',
+  ],
+};
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

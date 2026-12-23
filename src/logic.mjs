@@ -7333,7 +7333,7 @@ function PREK3_MODULES() { return [
       // P266 paints Kamal looking at a big leaf through a magnifying glass his grandpa holds with him, a balance scale and a measuring cup on
       // the table beside them, on the first line, which names the two of them and all three tools (docs/ART-REQUESTS.md). Until it is
       // painted, the line's drawing of the three tools shows.
-      pictures: [{ serial: 'P266', alt: 'A small boy with straight dark-brown hair in a bowl cut and warm brown skin in a leaf-green sweater, sitting at a kitchen table and looking down at a big green leaf through a magnifying glass, his grandpa beside him with a hand on the handle too, a man with short white hair, a white mustache and warm brown skin in a plum cardigan, a wooden balance scale and a clear measuring cup of water on the table, both smiling', step: 0 }],
+      pictures: [{ serial: 'P266', alt: 'A small boy with straight dark-brown hair in a bowl cut and warm brown skin in a leaf-green sweater, sitting at a kitchen table and looking down at a big green leaf through a magnifying glass, his grandpa beside him with a hand on the handle too, a man with a bald head, a short gray beard and warm brown skin in a plum cardigan, a wooden balance scale and a clear measuring cup of water on the table, both smiling', step: 0 }],
       script: [
         { say: 'Kamal and his grandpa want to find things out! They have three tools: a magnifying glass, a balance scale and a measuring cup.', show: { kind: 'tool', show: 'row.glass.scale.cup' } },
         { say: 'A tool helps us find something out. This is a magnifying glass. It has round glass and a handle, and it makes a small thing, like this leaf, look bigger, so we can see it better.', show: { kind: 'tool', show: 'over.leaf' } },
@@ -11839,7 +11839,7 @@ function PREK_MODULES() { return [
   // inside rises as it warms). Every answer is read from the OO1 block's tables (OO1_TOOLS, OO1_RIBBON_CM, OO1_HEAT), never written per
   // question, and the lesson models each way its banks ask in the bank's own words with the answer next. Safety, on a line of its own:
   // never look at the sun through a magnifying glass, never leave one in the sun, and a grown-up holds glass tools and goes near hot things.
-  // The child's own using of real tools is the child's own, so the turn asks for it with a grown-up, with string or a crayon and a ruler or
+  // The child's own using of real tools is the child's own, so the turn asks for it with a grown-up, with two crayons along a ruler, or along
   // a shoe where a home has none. Nina, a new name in the early years read against every other by its letters and its sound, finds things
   // out with her teacher, Ms. Fern, in its painting, P267, on its first line. The turn shows no picture; every other line shows what it
   // names, drawn by OO1Tool (kind tool) or Which is heavier?'s balance (kind weigh) in src/ui.jsx.

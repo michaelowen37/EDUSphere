@@ -64324,6 +64324,119 @@ export const WONDER = [
     ],
     closing: 'What is the best drink of water you ever had?',
   },
+  // Pass OO (writer WB2), beside What can we build with? (what-can-we-build-with), where a box keeps its shape and makes a little
+  // house: is it still a box? Each voice keeps the lesson's box, stiff cardboard, and was worked out before it stood: a cardboard
+  // box knocked on sounds the same after it gets a door, and its cut edge shows two flat sheets with a wavy sheet between; a box
+  // keeps its dent and its printed arrow whatever game is played in it. The door and the window are cut by a grown-up or with one,
+  // as the lessons say of a thick box. The skeptic's three games are near the artist's stick of w-early-is-a-stick-a-toy (a wand, a
+  // horse, a fishing pole), and his point is another one: the box stays and the game changes.
+  {
+    id: 'w-early-box-or-house',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'You make a little house out of a big box. Is it still a box?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'My box house had a door and a window. I knocked on its wall. Knock, knock! Technically, it was cardboard, inside and out.' },
+      { voice: 'An artist says', says: 'I painted bricks on my box, and a red door. Mom knocked before she peeked in! I think play made it a house.' },
+      { voice: 'A grandparent of faith says', says: 'Our box house had one window. Grandmother handed us bread through it! I believe a house is where someone welcomes you.' },
+      { voice: 'A skeptic says', says: 'My box was a house, a boat and a cave. Same box every time! I think the game changed, not the box.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'A new washing machine came to our house, and it left a very big box behind. My dad cut a door and a window in it for me, since the cardboard was too thick for my scissors. I sat inside with my books, and I called it my house. But was it a house, or was it still a box? I wanted to find out. So I knocked on a wall, and it went knock, knock, with the same soft sound that a box makes. I looked at the cut edge of the window, and I saw two flat sheets of brown paper with a wavy sheet between them. I pressed on the roof, and it bent a little under my hand. Technically, it was cardboard, inside and out. Nothing in it had changed when I gave it a new name! What had changed was the job that it did. Before, it held a washing machine, and now it held a boy and his books. My dad said that a thing can stay what it is made of and still get a new job. I think that it was a box and a house at the same time, and I liked knowing both.' },
+      { voice: 'An artist', says: 'My mom brought home a big box from the store, and she said that it was mine. At first it was only a brown box on the kitchen floor. So I got out my paints. I painted red bricks all the way around it, one row on top of another. I painted a red door with a yellow knob, and under the window I painted a row of flowers. It took me the whole afternoon, and I had paint on both elbows. When I was done, I crawled inside and pulled the flap shut. Then my mom came along, and she knocked on the painted door before she peeked in! She asked if anyone was home. Nobody knocks on a box, do they? I think that play made it a house. The cardboard was the same cardboard, but it looked like a house now, and we both treated it like one. My mom even wiped her feet. I think that a thing can become something new when people look at it in a new way. A box is a box until somebody paints a door on it and somebody else knocks. It took the two of us to make my house.' },
+      { voice: 'A grandparent of faith', says: 'One summer my sister and I had a house made out of a big box. It stood under the pear tree in my grandmother\'s yard, and it had one window, which she had cut for us. We played in it every day while she worked in her garden close by. One afternoon she came to the window with two slices of bread and jam on a plate. She did not laugh at our house, and she did not call it a box. She asked if she might visit, and she handed us the bread through the window! Then she sat down in the grass beside our wall, and she told us about the house where she had lived as a girl. I believe that a house is where someone welcomes you. Our box had thin walls, and one good rain would have spoiled it. But we had a guest, and we had a place for her beside us, and that made it a home for one afternoon. In my faith we are taught to welcome a guest gladly. I learned how that feels from inside a box, with jam on my fingers. My sister asked her to come again the next day, and she did.' },
+      { voice: 'A skeptic', says: 'My grandpa got a new chair, and it came in a big box. He let me keep the box on his porch. On the first day it was my house, and I sat in it and ate my toast. On the next day I tipped it on its side, and it was a boat, and the porch was the sea. After that it was a cave for my trucks. My big brother said that I had to pick one. Was it a house, or a boat, or a cave? I thought about that for a while. Then I checked the box. It had the same dent in one corner every day, and the same black arrow printed on its side. It was the same box every time! I think that the game changed, and the box did not. So is it still a box when it is a house? I think that it is. The house was something that I added, the way I put on a hat. I can take a hat off, and I am still here. When I stopped playing, the house went away, and the box stayed on the porch. I looked every morning to be sure.' },
+    ],
+    closing: 'What could a big box be for you? A house, a boat, or something new?',
+  },
+  // Pass OO (writer WB2), beside Tools to build with (tools-to-build-with), whose first fact is that a tool helps us do a job: are
+  // your hands a tool? Each voice was worked out before it stood: water scooped in two cupped hands runs out between the fingers,
+  // and a cup holds it; ten fingertips dipped in paint and pressed down make ten dots at once, and a finger feels the paper as a
+  // brush does not; hands set down on the grass come along when their owner stands up. The lesson's own words stand in the prompt
+  // and in two voices (a tool helps us do a job), and no voice says the lesson's tools are not tools. Nobody in any voice holds a
+  // nail, a hammer or grown-up scissors: the skeptic holds a gate still while his grandpa works.
+  {
+    id: 'w-early-are-hands-a-tool',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'A tool helps us do a job. Are your hands a tool?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I scooped water with my hands, and it ran out between my fingers. A cup held it! Technically, hands are a leaky tool.' },
+      { voice: 'An artist says', says: 'Mom gave me a brush, and I liked my fingers better. I painted ten dots at once! I think hands were my first tool.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother\'s hands made bread, mended my coat and blessed me. No tool in her drawer did all three! I believe hands are a gift.' },
+      { voice: 'A skeptic says', says: 'Grandpa says a tool is something you put down. I tried to put my hands down. They came along! I think they are me.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad and I were washing our hands at the kitchen sink, and I wanted a drink. I cupped my two hands together under the tap, the way he showed me. The water pooled in my hands, and then it began to run out between my fingers. By the time my hands got to my mouth, most of it was gone! So I tried a cup, and the cup held every drop. Did that mean my hands were not a tool? I did not think so. A tool helps us do a job, and my hands had done part of the job. They were only not the best tool for that one. Technically, hands are a leaky tool. They are good at a great many jobs, like holding and pushing and pulling and turning, and they are not the best at most of them. A cup holds water better than they do. A spoon stirs hot soup better, and a spoon does not mind the heat. My dad said that this may be why people make tools at all. We look at a job that our hands do badly, and we make something that does it well. Then our hands hold the tool!' },
+      { voice: 'An artist', says: 'My mom set out paper and a pot of blue paint, and she gave me a brush with a long handle. I tried it, and the brush made thin, tidy lines. Then I put it down and pressed one finger into the paint. My finger made a round dot, soft at the edges, and I could feel the cool paint and the bumpy paper. So I dipped all ten fingers and pressed them down together. I painted ten dots at once! No brush in our house could do that. My mom laughed, and she pressed her hand beside mine, and hers made bigger dots. I think that hands were my first tool. I had them before I had a brush or a crayon or a spoon. And they can do something that a brush cannot do, since they can feel the paint while they move it. A brush does not know if the paper is rough or smooth. My fingers always know that. I still like a brush for thin lines and small corners. But when I want to know what a color feels like, I use the tool that I was born with, and then I wash it in the sink.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother had a drawer full of tools in her kitchen. She had a wooden spoon, a rolling pin, a needle and thread, and a pair of big black scissors. I liked to look at them, one at a time, when she opened the drawer. One day I watched her hands instead. In the morning they rested on my head at the door while she blessed me. Before supper they made our bread, pushing and folding the dough. In the evening they mended the cuff of my red wool coat with tiny stitches. No tool in her drawer did all three of those jobs! A spoon cannot mend, and a needle cannot bless a child. I believe that hands are a gift. A tool is made for a job, and a person picks it up and puts it down again. Her hands were never put away in the drawer. They went where she went, and they did whatever love asked of them that day. In my faith we say that our hands are given to us for the good that they can do. I looked at my own small hands that night, and I wondered what they would be for.' },
+      { voice: 'A skeptic', says: 'My grandpa was fixing his gate, and his toolbox was open on the grass beside us. I asked him if his hands were a tool too. He said that a tool is something you put down when the job is done. He put down his screwdriver to show me. So I tried to put my hands down. I set them on the grass, and I stood up, and they came along with me! I tried it again on the step. They came along with me again. My grandpa laughed so hard that he had to sit down. I think that my hands are me, and not a tool that I own. But then I was not so sure. My hands had helped with the job, since they had held the gate still for him. That is what a tool does. So which one is it? I think that it depends on what the word tool is for. If a tool is anything that helps us do a job, then my hands are a tool. If a tool is a thing that I pick up, they are not. I asked my grandpa which one he meant. He scratched his chin, and he went back to his gate.' },
+    ],
+    closing: 'Look at your two hands. What is one job they did today?',
+  },
+  // Pass OO (writer WB2), beside Find a way to fix it (find-a-way-to-fix-it), which says there can be more than one way to fix a
+  // problem: is one way the best way? The four voices answer four ways (one way was better that time; best can mean the one you
+  // love; some problems want two ways; best needs a test), and each claim was worked out before it stood: pulling both ends of a
+  // knotted lace makes the knot tighter, and picking one loop open lets the end back through; a wet drip of paint wiped with a wet
+  // cloth mostly comes away; water on a squeaking wheel quiets it for a little while and a drop of oil for much longer; a scraped knee is washed with cool water and a clean cloth. The lesson's
+  // care holds in every voice: a way that does not work is only a reason to try another, and nobody is at fault.
+  {
+    id: 'w-early-two-ways-to-fix-it',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'Two ways can fix one problem. Is one way the best way?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'My shoelace had a knot. Pulling hard made it tighter! Picking at it slowly worked. Technically, one way was better that time.' },
+      { voice: 'An artist says', says: 'My painting got a drip. Wiping would fix it. I made it a flower stem! I think best means the one you love.' },
+      { voice: 'A grandparent of faith says', says: 'I scraped my knee. Mother washed it clean, and Grandmother held me. I needed both! I believe some problems want two ways.' },
+      { voice: 'A skeptic says', says: 'My wagon wheel squeaked. Dad said oil. My brother said water. We tried both! Only the oil lasted. I think best needs a test.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One morning my shoelace had a knot in it, a small hard one, and I could not get my shoe on. That was a real problem. I knew two ways to fix a knot. The first way was to pull on both ends as hard as I could. I tried that, and the knot got smaller and tighter! So I stopped, and I tried the second way. I held the knot close to my eyes, and I picked at one loop with my fingernail, slowly, until the loop got a little bigger. Then I pushed the end of the lace back through it. It took a long time, and my dad waited by the door. At last the knot came out. Technically, one way was better that time. Pulling works well on a bow, and it works badly on a knot, because pulling is what makes a knot tight. My dad said that people who do science ask what a problem is made of before they pick a way to fix it. I liked the sound of that. Is one way always the best way? I do not think so. But for one problem, on one morning, there can be a best way, and I can find it by trying.' },
+      { voice: 'An artist', says: 'I was painting a blue sky, and a big drop of green paint fell from my brush. It ran down the paper in a long line, right through the middle of my sky. I nearly cried about it. My mom looked at it with me, and she said that she knew one way to fix it. We could wipe the drip with a wet cloth while it was still wet. That would have taken most of it away, and my sky would have been nearly plain blue again. But I looked at the green line for a while, and it began to look like a stem. So I painted a red flower on top of it, as big as my hand! Then I gave it two leaves. Now the drip was the best part of my painting. Was my way better than my mom\'s way? I think that both ways fixed the problem. Hers would have taken the drip away, and mine kept it. I think that best can mean the one you love. Two people can fix the same thing two ways, and each can be right. My mom hung the painting by the window, and she said that she would not have thought of a flower.' },
+      { voice: 'A grandparent of faith', says: 'One afternoon I ran ahead of my sister down the path behind our church, and I fell and scraped my knee. It stung, and I cried all the way to the house. My mother sat me on the kitchen chair, and she washed my knee with cool water and a clean cloth. She was quick and careful, and soon the dirt was gone. That was one way to fix it, and it was a good one. But I was still crying. Then my grandmother sat down, and she took me on her lap. She did not look at my knee at all. She held me, and she hummed the hymn that we sang on Sundays, until my breath slowed down. Which of them had fixed my problem? I asked my grandmother that when I was quiet again. She said that I had brought them two problems, a knee and a heart, and that each of them had taken one. I believe that some problems want two ways. My mother\'s way was right for the knee, and my grandmother\'s way was right for me. In my faith we say that there are many gifts, and that they are given so that we can help one another. I was glad of both gifts that day.' },
+      { voice: 'A skeptic', says: 'A wheel on my red wagon began to squeak. It squeaked every time it went around, and I could hear it all the way across the yard. My dad was working on the fence, and he said that a drop of oil would fix it. My big brother said that water would fix it just as well, and that water was easier to get. Which one of them was right? I did not know, and neither of them had tried it that day. So I asked if we could try both. First my brother poured a little water on the wheel. The squeak stopped right away! He looked very pleased with himself. But by the time I had pulled the wagon to the gate and back, the squeak had come again. Then my dad put one drop of oil on the wheel, and he rubbed it in with a rag. The squeak stopped, and it was still gone the next morning. I think that best needs a test. Both ways worked at first, and only the oil lasted. If we had only talked, my brother and my dad might be talking still. I do not pick the best way by who says it the loudest. I try them, and I wait a day.' },
+    ],
+    closing: 'Think of one problem you fixed. Was there another way to fix it?',
+  },
+  // Pass OO (writer WB2), beside Plan it, build it, test it (plan-build-test), where the plan comes first, and we draw it: can you
+  // make something good with no plan? No voice says to build a bridge with no plan: the scientist plans whenever one thing has to
+  // fit another, the artist keeps the plan for the bridge and lets a painting show up, the grandparent finds the plan in her
+  // grandmother's hands, and the skeptic calls a plan a first guess, which a test may change (the lesson's change one thing and
+  // test again). Worked out before it stood: a door left by eye can be narrower than a wide toy car; a tall, thin block tower falls
+  // sooner than a short, wide one; a blob of paint turned around can look like a whale. The soup is the grandmother's own work, the
+  // child on a stool well back from the stove.
+  {
+    id: 'w-early-without-a-plan',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'We draw a plan before we build. Can you make something good with no plan?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I built a block garage with no plan. My toy car was too wide for the door! Technically, a plan saves building twice.' },
+      { voice: 'An artist says', says: 'I started a painting with no plan. A blue blob became a whale! I think some things show up while we make them.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother made soup with no book. She tasted, and she added a pinch of salt! I believe a plan can live inside a person.' },
+      { voice: 'A skeptic says', says: 'I drew a tall tower. I built a short, wide one. It was good anyway! I think a plan is a first guess.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I had a new toy car, a wide green one, and I wanted to build it a garage. I did not stop to plan. I took my blocks, and I built two walls and a roof as fast as I could, and I left a door at the front. It looked like a very good garage! Then I tried to drive the car in. The car was too wide for the door, and it knocked one wall down. So I had to take the garage apart and build it over again. My dad watched me, and he asked how I would know where the walls should go. I had not thought about that at all. This time I set the car down first, and I put a block on each side of it, with a little room to spare. That was my plan, and it was a small one. Then I built the walls around it. Technically, a plan saves building twice. Can a person make something good with no plan? I think so, when it does not need to fit anything. But my garage had to fit my car. When one thing has to fit another, I plan first, even if the plan is only two blocks.' },
+      { voice: 'An artist', says: 'One rainy afternoon I had a big sheet of paper and no idea what to paint. My mom said that I did not need an idea to begin. So I dipped my brush in the blue, and I made a blob in the middle of the paper. It was only a blue blob. I looked at it for a while, and I turned the paper around. From one side, the blob had a round head and a long back. It looked like a whale! So I gave it a tail and one small eye, and I painted a puff of water over its head. Then I painted the sea around it. I had not planned a whale. The whale showed up while I was painting, and I only had to see it. I think that some things show up while we make them. If I had drawn a plan first, I would have painted what was in the plan, and I might have missed my whale. A bridge needs a plan, since a truck has to get over it. A painting does not have to hold up a truck. I think that there is room in the world for both kinds of making.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother made soup on Fridays, and she never once opened a book to do it. I sat on the tall stool, well back from the stove, and I watched her. She cut the carrots and the onions, and she put them in the big pot. She tasted the soup from a wooden spoon, and then she added a pinch of salt. She tasted it again, and she added a little more water. I asked her where her plan was. She laughed, and she held up her two hands. She said that her own grandmother had taught her this soup, and that she had made it more times than she could count. The plan was not on paper, but there was a plan. I believe that a plan can live inside a person. It gets there slowly, one Friday at a time, from somebody who loves you enough to show you. In my faith we speak of things that are written on the heart. I think that her soup was written there. So can you make something good with no plan? I believe that her soup was very good. I do not believe that it had no plan.' },
+      { voice: 'A skeptic', says: 'At my grandpa\'s house I drew a plan for a tower. On my paper it was very tall and thin, with a flag on top. Then I began to build it with his blocks. The tall, thin tower fell down two times. So I put more blocks at the bottom, and the tower got wider. After that I ran out of long blocks, and it got shorter too. At the end, I held my drawing up beside it. They did not look the same at all! My tower was short and wide, and it had no flag. Was my plan a bad plan, then? I did not think so. The plan got me started, and the falling told me what to change. And the short, wide tower was a good one, since my trucks could park on top of it. I think that a plan is a first guess. It is a good thing to have, and it is not a promise. I would not build with no plan at all. But I would not keep a plan that the blocks did not agree with. My grandpa put my drawing and my tower side by side, and he said that he liked them both.' },
+    ],
+    closing: 'What do you like to make? Do you plan it first, or do you just begin?',
+  },
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

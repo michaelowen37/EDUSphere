@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-23 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 19427 clips, 2,605,751 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 352 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-23 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 19459 clips, 2,611,725 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 356 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 14868 | 1,590,010 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 14900 | 1,595,984 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 15121 | 1,621,663 |
+| Pre-K to grade 2 | 15153 | 1,627,637 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -102,8 +102,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 | Kind | Clips |
 |---|---|
-| story title | 815 |
-| story | 5545 |
+| story title | 819 |
+| story | 5573 |
 | lesson line | 11683 |
 | long story title | 106 |
 | long story | 858 |
@@ -3423,6 +3423,46 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4562-5: [thoughtful] Verity looked at the bird, and then at Stony. [in a sweet, sure voice, thoughtful] The bird is living, she said, so it needs water, food, air and shelter. [in a sweet, sure voice, surprised] But Stony is not living. He needs nothing at all!
 - S4562-6: [in a light, gentle voice, warmly] That is right, said Mom, [warmly] and she laughed out loud. [calmly] So they carried the dish of water outside for the birds. Stony sat on the shelf and needed nothing.
 - S4562-7: [slowly, warmly] Animals and people need water, food, air and shelter. A rock is not living, so it needs no water, no food and no air.
+
+### A tower for Giraffe (S4587, what-can-we-build-with)
+
+- S4587-1: [warmly] Orla's toy giraffe had a very long neck. [in a light, chirpy voice, eager] I will build you a tower, she told him, and it will be as tall as you!
+- S4587-2: [calmly] She rolled three balls of play dough and set one on top of another. [playful] Squish! [disappointed] The soft dough squashed down, and her tower was short and fat.
+- S4587-3: [calmly] So she stood a sheet of paper up on its end and let go. [playful] Flop! [calmly] The thin paper bent right over, and Grandpa looked up from his chair.
+- S4587-4: [pause] [thoughtful] Orla frowned at the fat lump and the bent paper. [calmly] Then she knocked on a wooden block. [in a light, chirpy voice, surprised] This one is hard, she said, and it does not bend!
+- S4587-5: [excited] She set one block on another, up and up, until four blocks stood as tall as Giraffe's nose. [proudly] Her tower did not squish, and it did not flop.
+- S4587-6: [in a deep, gentle voice, kindly] Giraffe looks sleepy now, said Grandpa. [thoughtful] Orla did not pick a block this time. [warmly] She folded her soft blanket into a cozy bed, and she tucked him in.
+- S4587-7: [slowly, warmly] Blocks stack up tall, and a blanket makes a cozy bed. We pick the one that can do the job!
+
+### Zip went the paper (S4597, find-a-way-to-fix-it)
+
+- S4597-1: [warmly] Pilar had a big sheet of paper, rolled up like a tube. [calmly] She wanted to draw a long, long train on it.
+- S4597-2: [calmly] She rolled it out flat on the floor, and she let go. [playful] Zip! The paper rolled right back up. [in a clear, sing-song voice, puzzled] That is a problem, said Pilar.
+- S4597-3: [calmly] First she held one end flat with her hand. [playful] Zip! The other end rolled up to meet it. [in a clear, sing-song voice, thoughtful] That way did not work, she said, [calmly] and Mom sat down beside her to watch.
+- S4597-4: [calmly] Next Pilar set her sock on that end. [surprised] But a sock is light, and the paper rolled up with the sock inside! [playful] She giggled. [slowly] Then she looked all around the room.
+- S4597-5: [pause] [calmly] There sat her two big picture books. [in a clear, sing-song voice, excited] Books are heavy, said Pilar. [warmly] She put one on each end of the paper, and the paper stayed flat.
+- S4597-6: [cheerful] Now she drew her train, all the way from one book to the other.
+- S4597-7: [slowly, warmly] When one way does not work, try another way!
+
+### The floppy barn (S4592, tools-to-build-with)
+
+- S4592-1: [warmly] Perry's toy horse needed a barn. [calmly] So Perry took his crayon and drew a plan, a barn with a door and a little flag on top.
+- S4592-2: [calmly] He stood a sheet of paper up for the first wall, and he let go. [playful] Flop! [surprised] The wall bent over, right on top of the horse.
+- S4592-3: [in a bright, breathy voice, puzzled] Why did it fall? asked Perry. [calmly] He pinched the paper, and it bent in his fingers. [in a bright, breathy voice, thoughtful] Paper is too thin for a wall, he said. [in a bright, breathy voice, excited] Then he knocked on a cardboard box. This is strong!
+- S4592-4: [pause] [calmly] The box stood up well, but it had no door. [in a bright, breathy voice, curious] Can my scissors cut one? asked Perry. [in a soft, crinkly voice, kindly] A box is too thick for child scissors, said Grandma, so a grown-up cuts it. She cut the door.
+- S4592-5: [warmly] The flag was a job for Perry. [calmly] With Grandma right beside him, he cut a flag out of red paper, snip, snip. [cheerful] Thin paper was just right for that! A piece of tape held it on top.
+- S4592-6: [playful] Clip, clop! In through the door went the horse.
+- S4592-7: [slowly, warmly] We pick the tool that fits the job, and the material that fits the job.
+
+### The bridge that sagged (S4602, plan-build-test)
+
+- S4602-1: [warmly] Tobias laid a blue scarf on the floor for a river. [calmly] His yellow toy truck had to get across, and that was a problem.
+- S4602-2: [calmly] First he made a plan. He drew two blocks with a bridge on top, and Dad cut him a strip of thin cardboard. [cheerful] Next Tobias built the bridge, just like his drawing.
+- S4602-3: [slowly] Then came the test. [calmly] He set the truck on the bridge, and the flat strip sagged down in the middle. [disappointed] The truck sat in the dip.
+- S4602-4: [in a quiet, husky voice, sadly] I built it wrong, said Tobias, [gently] and his chin wobbled. [in a slow, easy voice, curious] Did you? asked Dad. What did your test tell you?
+- S4602-5: [pause] [calmly] Tobias poked the strip, and it bent under one finger. [in a quiet, husky voice, thoughtful] It is too bendy, he said. [surprised] He pinched its long sides up and poked it again. Now it was hard to bend! Dad helped him press the folds.
+- S4602-6: [calmly] He had changed one thing, so he tested again. [excited] The truck rolled over the river to the other side, and the bridge held.
+- S4602-7: [slowly, warmly] A test that does not work is not bad. It tells us what to change.
 
 ### The glitter (S1226, washing-hands)
 

@@ -9901,8 +9901,10 @@ STORIES['day-night-seasons'] = {
 // tools are on the kitchen table. Through the magnifying glass, held with Mom, the leaf's tiny lines look big, and she asks if her
 // leaf grew. She peeks over the glass with just her eyes, sees the lines tiny again, and says it herself: it did not grow, it only
 // looks bigger. Then she is sure her big leaf will go down on the balance scale, and the little wooden block's side goes down, so she
-// says the little block is heavier (bigger is not heavier, the lesson's beach ball). Last, water comes up high in the measuring cup,
-// a lot. Worked out before it stood: a big tree leaf weighs a gram or two and a small wooden block many times that, so the block's
+// says the little block is heavier (bigger is not heavier, the lesson's beach ball). Last, she asks how much water the window plant
+// gets, and it comes up high in the measuring cup, a lot (since round one's story read, its S2: each tool answers something she
+// wants to know, as the magnifying glass does her wish to see the tiny lines better). Worked out before it stood: a big tree
+// leaf weighs a gram or two and a small wooden block many times that, so the block's
 // side goes down; a leaf's veins are plain through a hand lens and faint to the eye. It is not Stay, painting, stay! (heavy-and-light,
 // where a leaf blows away). Safety: indoors at a table, the glass held with her mom and pointed down at the table, never toward the
 // window or the sun; the block is a toy block, bigger than a mouthful; nobody drinks from the measuring cup. Halima is a one-off.
@@ -9912,21 +9914,21 @@ STORIES['tools-help-us-look'] = {
   title: 'Did my leaf grow?', art: 'S4517', cast: [],
   alt: 'A small girl walking into a kitchen holding up a big yellow leaf, her mom beside her, and a magnifying glass, a balance scale and a measuring cup on the kitchen table',
   words: [
-    'Halima came in from the yard with Mom, and she had a big yellow leaf. On the kitchen table sat Mom\'s three tools.',
-    'What are these tiny lines? asked Halima. Mom picked up the magnifying glass. We hold it together, she said, because glass can break. Through the round glass, the tiny lines looked big!',
+    'Halima came in from the yard with Mom and a big yellow leaf. On the kitchen table sat Mom\'s three tools.',
+    'I want to see these tiny lines better, said Halima. Mom picked up the magnifying glass. We hold it together, she said, because glass can break. Through the round glass, the tiny lines looked big!',
     'Halima gasped. Mom, did my leaf grow? she asked. She peeked over the glass with just her eyes, and the lines were tiny again. It did not grow, she said. It only looks bigger!',
     'Next Halima laid her big leaf on one side of the balance scale. Mom set a little wooden block on the other side. My leaf is bigger, said Halima. It will go down!',
-    'But the block\'s side went down, and the leaf\'s side went up! Halima stared at it. The little block is heavier, she said.',
-    'Then Mom poured water for the window plant into the measuring cup. It came up high, almost to the top. That is a lot of water! said Halima.',
+    'But the block\'s side went down, and the leaf\'s side went up! The little block is heavier, said Halima.',
+    'How much water does the window plant get? she asked. Mom poured it into the measuring cup, and it came up high. That is a lot of water! said Halima.',
     'A magnifying glass makes a small thing look bigger. A balance scale shows which thing is heavier. A measuring cup shows how much there is.',
   ],
   audio: [
-    '[warmly] Halima came in from the yard with Mom, and she had a big yellow leaf. [calmly] On the kitchen table sat Mom\'s three tools.',
-    '[in a small, bright voice, curious] What are these tiny lines? asked Halima. [calmly] Mom picked up the magnifying glass. [in a warm, steady voice, gently] We hold it together, she said, because glass can break. [surprised] Through the round glass, the tiny lines looked big!',
+    '[warmly] Halima came in from the yard with Mom and a big yellow leaf. [calmly] On the kitchen table sat Mom\'s three tools.',
+    '[in a small, bright voice, curious] I want to see these tiny lines better, said Halima. [calmly] Mom picked up the magnifying glass. [in a warm, steady voice, gently] We hold it together, she said, because glass can break. [surprised] Through the round glass, the tiny lines looked big!',
     '[calmly] Halima gasped. [in a small, bright voice, worried] Mom, did my leaf grow? she asked. [calmly] She peeked over the glass with just her eyes, and the lines were tiny again. [in a small, bright voice, relieved] It did not grow, she said. It only looks bigger!',
     '[pause] [calmly] Next Halima laid her big leaf on one side of the balance scale. Mom set a little wooden block on the other side. [in a small, bright voice, sure of herself] My leaf is bigger, said Halima. It will go down!',
-    '[surprised] But the block\'s side went down, and the leaf\'s side went up! [calmly] Halima stared at it. [in a small, bright voice, amazed] The little block is heavier, she said.',
-    '[calmly] Then Mom poured water for the window plant into the measuring cup. [slowly] It came up high, almost to the top. [in a small, bright voice, delighted] That is a lot of water! said Halima.',
+    '[surprised] But the block\'s side went down, and the leaf\'s side went up! [in a small, bright voice, amazed] The little block is heavier, said Halima.',
+    '[in a small, bright voice, curious] How much water does the window plant get? she asked. [calmly] Mom poured it into the measuring cup, and it came up high. [in a small, bright voice, delighted] That is a lot of water! said Halima.',
     '[slowly, warmly] A magnifying glass makes a small thing look bigger. A balance scale shows which thing is heavier. A measuring cup shows how much there is.',
   ],
 };
@@ -9950,7 +9952,7 @@ STORIES['the-right-science-tool'] = {
     'Through the glass, both snakes looked bigger. Lionel frowned. This tool does not tell me which is longer, he said.',
     'So he set one snake in each pan of the balance scale, and his fat snake went down. Mine is heavier, said Lionel, but is it longer?',
     'What do you want to find out? asked Grandpa. Lionel thought about it for a while. How long they are, he said, so I need the ruler!',
-    'He laid his snake straight along the ruler, with one end at the start. Then Grandpa\'s thin snake had its turn, and it went much farther along.',
+    'He laid his snake straight along the ruler, with one end at the start. Then Grandpa uncurled his thin snake beside it, and it went much farther along.',
     'Yours is longer, Grandpa, and mine is heavier! said Lionel. Each tool told me one thing.',
     'Each tool answers its own question. First ask what you want to find out, and then pick the tool.',
   ],
@@ -9960,13 +9962,13 @@ STORIES['the-right-science-tool'] = {
     '[calmly] Through the glass, both snakes looked bigger. Lionel frowned. [in a quick, bouncy voice, puzzled] This tool does not tell me which is longer, he said.',
     '[calmly] So he set one snake in each pan of the balance scale, and his fat snake went down. [in a quick, bouncy voice, thoughtful] Mine is heavier, said Lionel, but is it longer?',
     '[pause] [in a deep, kind voice, gently] What do you want to find out? asked Grandpa. [calmly] Lionel thought about it for a while. [in a quick, bouncy voice, delighted] How long they are, he said, so I need the ruler!',
-    '[calmly] He laid his snake straight along the ruler, with one end at the start. [slowly] Then Grandpa\'s thin snake had its turn, and it went much farther along.',
+    '[calmly] He laid his snake straight along the ruler, with one end at the start. [slowly] Then Grandpa uncurled his thin snake beside it, and it went much farther along.',
     '[in a quick, bouncy voice, joyful] Yours is longer, Grandpa, and mine is heavier! said Lionel. Each tool told me one thing.',
     '[slowly, warmly] Each tool answers its own question. First ask what you want to find out, and then pick the tool.',
   ],
 };
 // Pass OO (writer WA1). What is in the bag? (i-wonder-pk3, Ask a question): a grandma comes home with a big paper bag, folded shut.
-// The boy tells her two things about it, the bag is bumpy and the bag smells good, and she agrees with each, so he still does not
+// The boy tells her two things about it, the bag is big and the bag smells good, and she agrees with each, so he still does not
 // know what is in it: telling says what we see, and it does not ask. Then he asks, and each asking word brings its own kind of
 // answer: what, a thing (warm bread); where, a place (the bakery by the park); who, people (you and me, and Grandpa too). He says the
 // turn himself: when I ask, I find out. Nothing in a picture shows the bread before he asks: the bag stays folded shut in the first
@@ -9979,23 +9981,23 @@ STORIES['i-wonder-pk3'] = {
   alt: 'A grandma setting a big paper bag, folded shut at the top, on a kitchen table, a small boy looking up at it',
   words: [
     'Grandma came home with a big paper bag, folded shut at the top. She set it on the kitchen table and smiled at Beckett.',
-    'Beckett walked all the way around the table. The bag is bumpy, he said. Yes, it is, said Grandma, and she sat down beside him.',
+    'Beckett walked all the way around the table. The bag is big, he said. Yes, it is, said Grandma, and she sat down beside him.',
     'The bag smells good, he said. Yes, it does! said Grandma. Beckett had told her two things, and he still did not know what was in the bag.',
     'So this time, Beckett asked a question. What is in the bag? he said. Warm bread! said Grandma, and she opened the bag to show him.',
     'Now Beckett had more questions. Where did the bread come from? he asked. It came from the bakery by the park, said Grandma, where the baker made it this morning.',
     'Who is it for? he asked. Grandma laughed. It is for you and me, she said, and for Grandpa too.',
     'She tore off a soft, warm piece for him. When I ask, I find out! said Beckett.',
-    'When we want to know, we can ask and find out. Every real question is a good one.',
+    'When we want to know, we can ask a grown-up, and find out together. Every real question is a good one.',
   ],
   audio: [
     '[warmly] Grandma came home with a big paper bag, folded shut at the top. [calmly] She set it on the kitchen table and smiled at Beckett.',
-    '[calmly] Beckett walked all the way around the table. [in a high, eager voice, curious] The bag is bumpy, he said. [in a soft, merry voice, cheerful] Yes, it is, said Grandma, and she sat down beside him.',
+    '[calmly] Beckett walked all the way around the table. [in a high, eager voice, curious] The bag is big, he said. [in a soft, merry voice, cheerful] Yes, it is, said Grandma, [calmly] and she sat down beside him.',
     '[in a high, eager voice, hopeful] The bag smells good, he said. [in a soft, merry voice, playful] Yes, it does! said Grandma. [slowly] Beckett had told her two things, and he still did not know what was in the bag.',
-    '[pause] [calmly] So this time, Beckett asked a question. [in a high, eager voice, curious] What is in the bag? he said. [in a soft, merry voice, delighted] Warm bread! said Grandma, and she opened the bag to show him.',
+    '[pause] So this time, Beckett asked a question. [in a high, eager voice, curious] What is in the bag? he said. [in a soft, merry voice, delighted] Warm bread! said Grandma, [calmly] and she opened the bag to show him.',
     '[calmly] Now Beckett had more questions. [in a high, eager voice, curious] Where did the bread come from? he asked. [in a soft, merry voice, warmly] It came from the bakery by the park, said Grandma, where the baker made it this morning.',
     '[in a high, eager voice, curious] Who is it for? he asked. [calmly] Grandma laughed. [in a soft, merry voice, kindly] It is for you and me, she said, and for Grandpa too.',
     '[warmly] She tore off a soft, warm piece for him. [in a high, eager voice, delighted] When I ask, I find out! said Beckett.',
-    '[slowly, warmly] When we want to know, we can ask and find out. Every real question is a good one.',
+    '[slowly, warmly] When we want to know, we can ask a grown-up, and find out together. Every real question is a good one.',
   ],
 };
 // Pass OO (writer WA1). By the back step (ask-about-what-you-see): a girl sitting with her dad sees something small moving by her
@@ -10035,7 +10037,8 @@ STORIES['ask-about-what-you-see'] = {
 };
 // Pass OO (writer WA1). Who took my ice? (try-it-and-see): a girl's dad gives her one piece of ice in a little blue bowl, for
 // looking and not for her mouth. She wants to keep it, leaves it on the table and takes her nap, and wakes to a bowl of water:
-// who took my ice, and who left this water? Nobody was near the table, so she looks at the water and wonders if her ice turned
+// who took my ice, and who left this water? Her dad did not, and nobody else was there (he says so himself since round one's
+// story read, its C1, where the narrator had ruled it), so she looks at the water and wonders if her ice turned
 // into water. They try it and see: a new piece in the bowl on the table, and, at her word, one in the freezer too. After supper
 // they look, and she says the finding herself: my ice melts in the warm room. The three steps are the lesson's, in its order,
 // wonder, try it, look. True results only, the lesson's own: ice melts in a warm room and turns into water, and in the cold
@@ -10052,7 +10055,7 @@ STORIES['try-it-and-see'] = {
     'Dad gave Darcy one piece of ice in a little blue bowl. It is for looking, he said, and not for your mouth.',
     'The ice was shiny and cold, and Darcy wanted to keep it. So she set the bowl on the table, and she went to take her nap.',
     'When she woke up, her ice was gone, and there was only water in the bowl! Who took my ice? said Darcy. And who left this water?',
-    'But nobody had been near the table all afternoon. Darcy looked at the water for a long time, and then she began to wonder. Dad, did my ice turn into water? she asked.',
+    'I did not, said Dad, and nobody else was here. Darcy looked at the water for a long time, and then she began to wonder. Dad, did my ice turn into water? she asked.',
     'Let\'s try it and see, said Dad. He put a new piece of ice in the bowl on the table. Put one in the freezer too, said Darcy, and Dad did.',
     'After supper, they looked. The ice on the table was water again, but the ice in the freezer was still ice!',
     'My ice melts in the warm room, said Darcy. Nobody took it! Now she knew where to keep her ice.',
@@ -10062,8 +10065,8 @@ STORIES['try-it-and-see'] = {
     '[warmly] Dad gave Darcy one piece of ice in a little blue bowl. [in a calm, friendly voice, gently] It is for looking, he said, and not for your mouth.',
     '[calmly] The ice was shiny and cold, and Darcy wanted to keep it. So she set the bowl on the table, and she went to take her nap.',
     '[surprised] When she woke up, her ice was gone, and there was only water in the bowl! [in a sweet, piping voice, upset] Who took my ice? said Darcy. And who left this water?',
-    '[pause] [calmly] But nobody had been near the table all afternoon. [slowly] Darcy looked at the water for a long time, and then she began to wonder. [in a sweet, piping voice, thoughtful] Dad, did my ice turn into water? she asked.',
-    '[in a calm, friendly voice, cheerful] Let\'s try it and see, said Dad. [calmly] He put a new piece of ice in the bowl on the table. [in a sweet, piping voice, eager] Put one in the freezer too, said Darcy, and Dad did.',
+    '[pause] [in a calm, friendly voice, gently] I did not, said Dad, and nobody else was here. [slowly] Darcy looked at the water for a long time, and then she began to wonder. [in a sweet, piping voice, thoughtful] Dad, did my ice turn into water? she asked.',
+    '[in a calm, friendly voice, cheerful] Let\'s try it and see, said Dad. [calmly] He put a new piece of ice in the bowl on the table. [in a sweet, piping voice, eager] Put one in the freezer too, said Darcy, [calmly] and Dad did.',
     '[calmly] After supper, they looked. [surprised] The ice on the table was water again, but the ice in the freezer was still ice!',
     '[in a sweet, piping voice, delighted] My ice melts in the warm room, said Darcy. Nobody took it! [warmly] Now she knew where to keep her ice.',
     '[slowly, warmly] We wonder, we try it, and we look!',
@@ -10125,7 +10128,7 @@ STORIES['care-for-a-living-thing'] = {
     'Nana had a gray rabbit named Velvet, with long soft ears. Vito loved her, and today he was Nana\'s helper.',
     'Vito gave Velvet his best things. He set his red truck in her pen, and he sang her his loudest song. Velvet hopped into her little house and stayed there.',
     'She does not like my helping, said Vito. Nana knelt down beside him. Velvet is not a toy, she said. What does she need?',
-    'So Vito looked all around the pen, high and low. Her food bowl was full, but her water bowl was empty. She needs water! he said, and Nana helped him fill it with clean water.',
+    'So Vito took his truck out and looked all around the pen. Her food bowl was full, but her water bowl was empty. She needs water! he said, and Nana helped him fill it with clean water.',
     'Out came Velvet, and she drank and drank. Then she lay down on her soft bed, and her eyes closed. Vito wanted to pet her so much. But she is asleep, he whispered, so we let her sleep.',
     'When Velvet woke up, she hopped over to him. May I pet her now? asked Vito. Yes, said Nana. He stroked her back with a soft, gentle hand, and then they washed their hands.',
     'A pet that lives with us needs our help, and a grown-up helps us each time.',
@@ -10134,13 +10137,14 @@ STORIES['care-for-a-living-thing'] = {
     '[warmly] Nana had a gray rabbit named Velvet, with long soft ears. [calmly] Vito loved her, and today he was Nana\'s helper.',
     '[cheerful] Vito gave Velvet his best things. [calmly] He set his red truck in her pen, and he sang her his loudest song. [surprised] Velvet hopped into her little house and stayed there.',
     '[in a husky, sunny voice, disappointed] She does not like my helping, said Vito. [calmly] Nana knelt down beside him. [in a low, cozy voice, kindly] Velvet is not a toy, she said. What does she need?',
-    '[calmly] So Vito looked all around the pen, high and low. [thoughtful] Her food bowl was full, but her water bowl was empty. [in a husky, sunny voice, excited] She needs water! he said, [calmly] and Nana helped him fill it with clean water.',
+    '[calmly] So Vito took his truck out and looked all around the pen. [thoughtful] Her food bowl was full, but her water bowl was empty. [in a husky, sunny voice, excited] She needs water! he said, [calmly] and Nana helped him fill it with clean water.',
     '[pause] [warmly] Out came Velvet, and she drank and drank. [slowly] Then she lay down on her soft bed, and her eyes closed. Vito wanted to pet her so much. [in a husky, sunny voice, whispering] But she is asleep, he whispered, so we let her sleep.',
     '[warmly] When Velvet woke up, she hopped over to him. [in a husky, sunny voice, hopeful] May I pet her now? asked Vito. [in a low, cozy voice, warmly] Yes, said Nana. [slowly] He stroked her back with a soft, gentle hand, and then they washed their hands.',
     '[slowly, warmly] A pet that lives with us needs our help, and a grown-up helps us each time.',
   ],
 };
-// Wrong again! (guess-then-try): a girl has two spoons, a mug and an apple to wash in a big tub of water, her dad right beside
+// Plop! Plink! (guess-then-try; Wrong again! until round one's story read, its S4, since a title in a list can read as a verdict on
+// the child who sees it): a girl has two spoons, a mug and an apple to wash in a big tub of water, her dad right beside
 // it. She guesses that the big wooden spoon will sink and the little metal one will float, and her dad gives the lesson's word (a
 // general fact is a grown-up's): a guess we make before we try is a prediction. She tries, the wooden spoon floats and the metal
 // spoon sinks, and she frowns. Then she works the turn out herself, looking at the two spoons: the big one floats and the little
@@ -10154,7 +10158,7 @@ STORIES['care-for-a-living-thing'] = {
 STORIES['guess-then-try'] = {
   about: 'two spoons, a mug and an apple to wash in a big tub of water, a girl whose guesses keep coming out wrong, and why she starts to laugh',
   more: [{ serial: 'S4543', after: 1, alt: 'The girl holding up a big wooden spoon in one hand and a little metal spoon in the other beside the tub of water, her dad standing right beside her' }, { serial: 'S4544', after: 2, alt: 'The big wooden spoon floating on top of the water in the tub and the little metal spoon lying at the bottom, the girl frowning down at them, her dad standing right beside her' }, { serial: 'S4545', after: 4, alt: 'A round red apple floating on top of the water in the tub, the girl laughing with both hands up in the air, her dad laughing right beside her' }, { serial: 'S4546', after: 5, alt: 'The mug lying at the bottom of the tub of water, the girl pointing down at it with a big smile, her dad right beside her holding out a towel' }],
-  title: 'Wrong again!', art: 'S4542', cast: [],
+  title: 'Plop! Plink!', art: 'S4542', cast: [],
   alt: 'A small girl standing at a low table with a big tub of water on it, two spoons, a mug and an apple on the table beside the tub, her dad standing right beside her',
   words: [
     'Dad set a big tub of water on the low table and stayed right beside it. Yvette had two spoons, a mug and an apple to wash.',
@@ -10188,7 +10192,7 @@ STORIES['guess-then-try'] = {
 // scene and carries the net house outside. Winona is a one-off of this story.
 STORIES['how-living-things-change'] = {
   about: 'a striped caterpillar in a net house on the classroom shelf, the morning a girl cannot find him, and a little green shape that hangs as still as a leaf',
-  more: [{ serial: 'S4553', after: 1, alt: 'A little green chrysalis hanging from the top of the net house, the girl bending to look under the leaves at the bottom of it, her teacher standing beside her' }, { serial: 'S4554', after: 3, alt: 'An orange butterfly sitting beside an open, empty chrysalis at the top of the net house and slowly opening its wings, the girl looking in with wide eyes, her teacher beside her' }, { serial: 'S4555', after: 4, alt: 'The girl pointing at the orange butterfly in the net house with a big smile, her teacher kneeling beside her and smiling' }, { serial: 'S4556', after: 6, alt: 'The orange butterfly flying up out of the open net house above the grass, the girl waving up at it, her teacher holding the net house open beside her' }],
+  more: [{ serial: 'S4553', after: 1, alt: 'A little green shape hanging from the top of the net house, the girl bending to look under the leaves at the bottom of it, her teacher standing beside her' }, { serial: 'S4554', after: 3, alt: 'An orange butterfly sitting beside an open, empty chrysalis at the top of the net house and slowly opening its wings, the girl looking in with wide eyes, her teacher beside her' }, { serial: 'S4555', after: 4, alt: 'The girl pointing at the orange butterfly in the net house with a big smile, her teacher kneeling beside her and smiling' }, { serial: 'S4556', after: 6, alt: 'The orange butterfly flying up out of the open net house above the grass, the girl waving up at it, her teacher holding the net house open beside her' }],
   title: 'Looking for Stripes', art: 'S4552', cast: [],
   alt: 'A small girl looking into a net house on a classroom shelf at one striped caterpillar on a green leaf, her teacher standing beside her',
   words: [
@@ -10234,7 +10238,7 @@ STORIES['what-living-things-need'] = {
     'In the morning, the dish was still full, and the cracker was still there. Stony will not eat or drink! said Verity. Is he sick, Mom?',
     'Just then, a little brown bird landed outside the window. It drank from a puddle and pecked up a bite to eat. Then it flew to its nest.',
     'Verity looked at the bird, and then at Stony. The bird is living, she said, so it needs water, food, air and shelter. But Stony is not living. He needs nothing at all!',
-    'That is right, said Mom, and she laughed out loud. So they carried the dish of water outside for the birds. Stony sat on the shelf and needed nothing.',
+    'That is right, said Mom, and they both laughed out loud. So they carried the dish of water outside for the birds. Stony sat on the shelf and needed nothing.',
     'Animals and people need water, food, air and shelter. A rock is not living, so it needs no water, no food and no air.',
   ],
   audio: [
@@ -10243,7 +10247,7 @@ STORIES['what-living-things-need'] = {
     '[calmly] In the morning, the dish was still full, and the cracker was still there. [in a sweet, sure voice, worried] Stony will not eat or drink! said Verity. Is he sick, Mom?',
     '[pause] [surprised] Just then, a little brown bird landed outside the window. [calmly] It drank from a puddle and pecked up a bite to eat. Then it flew to its nest.',
     '[thoughtful] Verity looked at the bird, and then at Stony. [in a sweet, sure voice, thoughtful] The bird is living, she said, so it needs water, food, air and shelter. [in a sweet, sure voice, surprised] But Stony is not living. He needs nothing at all!',
-    '[in a light, gentle voice, warmly] That is right, said Mom, [warmly] and she laughed out loud. [calmly] So they carried the dish of water outside for the birds. Stony sat on the shelf and needed nothing.',
+    '[in a light, gentle voice, warmly] That is right, said Mom, [warmly] and they both laughed out loud. [calmly] So they carried the dish of water outside for the birds. Stony sat on the shelf and needed nothing.',
     '[slowly, warmly] Animals and people need water, food, air and shelter. A rock is not living, so it needs no water, no food and no air.',
   ],
 };
@@ -14350,7 +14354,7 @@ export const COLOR_PAGES = {
   'day-night-seasons': ['D384', 'A big tree in fall with four big leaves falling from it, a little pile of leaves on the grass under it, a bench beside it and one puffy cloud above, drawn as an outline to color'],
   // Pass OO (engineer EA1), Tools help us look and The right science tool: pre-K 3's magnifying glass over a leaf with a measuring cup, and
   // pre-K 4's balance scale, its heavy side down, with a pencil along a ruler. No people, no sun, nothing small, and no letter or numeral.
-  'tools-help-us-look': ['D385', 'A big magnifying glass with a long handle held over a leaf on a table, the leaf looking big through the round glass, and a measuring cup with lines on its side beside it, drawn as an outline to color'],
+  'tools-help-us-look': ['D385', 'A big magnifying glass with a long handle lying over a leaf on a table, the leaf looking big through the round glass, and a measuring cup with lines on its side beside it, drawn as an outline to color'],
   'the-right-science-tool': ['D386', 'A balance scale with two hanging pans on a table, a big rock in the low pan and a big sponge in the high pan, and a long pencil lying along a ruler in front of it, drawn as an outline to color'],
   // Pass OO (engineer EA2; PK3 and PK4 VI.A.2): a snail to wonder about for Ask a question, and for Ask about what you see a bird with a twig
   // beside the nest it has begun. No people, nothing small, no sun, and no letter or numeral.

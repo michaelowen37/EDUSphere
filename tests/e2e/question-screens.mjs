@@ -131,7 +131,7 @@ const rowLook = () => page.evaluate(() => {
   const scenesRight = (x, least, h) => x.s.length === 3 && x.s.every((w) => w >= least) && Math.max(...x.s) - Math.min(...x.s) <= 1 && x.twoAndOne && x.check <= h;
   const sceneLooks = []; let scenePlant = null;
   for (const [w, h, least] of [[390, 844, 120], [375, 667, 100]]) { await page.setViewportSize({ width: w, height: h });
-    for (const [gen, mod] of [['p3-push-told', 'push-and-pull'], ['p3-wx-which', 'what-is-the-weather'], ['p4-wx-next', 'day-night-seasons'], ['p4-wx-season', 'day-night-seasons']]) {
+    for (const [gen, mod] of [['p3-push-told', 'push-and-pull'], ['p3-wx-which', 'what-is-the-weather'], ['p4-wx-next', 'day-night-seasons'], ['p4-wx-season', 'day-night-seasons'], ['p4-ask-about', 'ask-about-what-you-see']]) {
       await show(gen, 1, mod); const x = await scenes(); sceneLooks.push({ w, gen, ...x, right: scenesRight(x, least, h) });
     } }
   await page.evaluate(() => { const b3 = [...document.querySelectorAll('button[data-choice]')]; b3[0].parentElement.style.gridTemplateColumns = 'repeat(3, minmax(0, 1fr))'; b3[2].style.gridColumn = 'auto'; b3[2].style.width = 'auto'; }); await page.waitForTimeout(100);

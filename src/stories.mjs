@@ -13711,6 +13711,10 @@ export const COLOR_PAGES = {
   'start-stop-turn': ['D382', 'A big ball rolling across the grass toward a little brick wall, three short lines behind it to show it rolling, and a toy car on the grass nearby, drawn as an outline to color'],
   'what-is-the-weather': ['D383', 'A little house with a pointed roof beside a round tree, two puffy clouds with big raindrops falling from them, and an open umbrella resting tipped on its side on the grass beside a puddle, drawn as an outline to color'],
   'day-night-seasons': ['D384', 'A big tree in fall with four big leaves falling from it, a little pile of leaves on the grass under it, a bench beside it and one puffy cloud above, drawn as an outline to color'],
+  // Pass OO (engineer EA2; PK3 and PK4 VI.A.2): a snail to wonder about for Ask a question, and for Ask about what you see a bird with a twig
+  // beside the nest it has begun. No people, nothing small, no sun, and no letter or numeral.
+  'i-wonder-pk3': ['D387', 'A big snail with a swirl on its shell sliding along the ground beside two big tulips and a round bush, one puffy cloud above, drawn as an outline to color'],
+  'ask-about-what-you-see': ['D388', 'A little bird with a twig in its beak standing on a thick branch beside a half-built nest, three big leaves on the branch and one puffy cloud above, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

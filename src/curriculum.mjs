@@ -662,6 +662,12 @@ const PREK_TAUGHT = [
       // pre-K 4's Day, night and the seasons, and observing the real weather is the child's own, which the turn asks for with a grown-up;
       // EARMARKS E12); it joins the P-SCI 1 row above.
       { framework: 'TEKS', code: 'PK3.VI.D.3', text: 'Child observes changes in weather, day and night, and seasons with support.', moduleIds: ['what-is-the-weather'] },
+      // Pass OO (engineer EA2): Ask a question, asking when we want to know, a sentence that asks and one that tells, and the asking words
+      // what, where and who, each told by a tap, in part (the child's own asking aloud, which the app cannot hear, is the child's own, which
+      // the turn asks for with a grown-up, EARMARKS E12), with Head Start's P-SCI 4 and P-ATL 11 at 36 to 48 months in part.
+      { framework: 'TEKS', code: 'PK3.VI.A.2', text: 'Child displays curiosity by asking questions.', moduleIds: ['i-wonder-pk3'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.4', text: 'Asks a question, gathers information, and makes predictions.', moduleIds: ['i-wonder-pk3'] },
+      { framework: 'CCSS', code: 'ELOF.P-ATL.11', text: 'Shows interest in and curiosity about the world around them.', moduleIds: ['i-wonder-pk3'] },
       { framework: 'TEKS', code: 'PK3.VI.C.1', text: 'Child explores the characteristics of living organisms.', moduleIds: ['animal-sounds'] },
       { framework: 'TEKS', code: 'PK3.VII.B.3', text: 'Child identifies family, school, and community helpers.', moduleIds: ['people-and-events'] },
       { framework: 'TEKS', code: 'PK3.VII.A.3', text: 'Child shows awareness of daily events and routines such as daily visual schedule and morning and bedtime routines.', moduleIds: ['things-that-happen'] },
@@ -862,6 +868,12 @@ const PREK_TAUGHT = [
       // again, what each season often brings, and the weather changing in one day, each recognized by a tap, in part (the child's own
       // recognizing of the real days, nights, weather and seasons waits, EARMARKS E13); it joins the P-SCI 1 row below.
       { framework: 'TEKS', code: 'PK4.VI.D.3', text: 'Child recognizes patterns and changes in weather, day and night, and seasons.', moduleIds: ['day-night-seasons'] },
+      // Pass OO (engineer EA2): Ask about what you see, looking closely, saying what is seen and choosing the question that goes with it, with
+      // what, where, who, why and how, each told by a tap, in part (the child's own asking from the child's own observations waits,
+      // EARMARKS E13), with Head Start's P-SCI 4 and P-ATL 11 at 48 to 60 months in part.
+      { framework: 'TEKS', code: 'PK4.VI.A.2', text: 'Child asks questions based on observations.', moduleIds: ['ask-about-what-you-see'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.4', text: 'Asks a question, gathers information, and makes predictions.', moduleIds: ['ask-about-what-you-see'] },
+      { framework: 'CCSS', code: 'ELOF.P-ATL.11', text: 'Shows interest in and curiosity about the world around them.', moduleIds: ['ask-about-what-you-see'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['colours', 'where-shadows-fall', 'sun-moon-clouds-stars', 'start-stop-turn', 'day-night-seasons'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['match-the-vehicles', 'match-the-things', 'match-the-land-animals', 'which-is-heavier'] },
       // Pass OM (engineer E2): Reading a picture graph reads a graph's data, draws conclusions and communicates a result in a sentence, in part

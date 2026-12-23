@@ -2338,5 +2338,22 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const missed = Object.keys(plants).filter((k) => !plants[k]);
   ok(`no top-level name is declared in two of the files build.sh joins into one, nor beside its own import line's names (the build trap, pass OM; read by the TypeScript compiler since the fix round): ${files.length} files from build.sh (${files.join(', ')}), ${topNames(importLine, 'import').length} import names; ${Object.keys(plants).length} plants, each caught, the real past mistake among them (which the first reader passed: ${oldMissed}); a name inside a function or as a key, quiet`,
     files.length >= 4 && found.length === 0 && unread.length === 0 && missed.length === 0 && quiet && oldMissed, JSON.stringify({ files, found, unread, missed, quiet, oldMissed, logicSecond })); }
+// src/ui.jsx is JavaScript a browser can read (pass OO, the fix round; reader RA2's MUST 1). In plain terms: joining two branches left
+// `/^(?:needs:/`, a pattern never closed, in the answer grid's line. TypeScript turns the file to plain calls and never looks inside a
+// pattern, and no fast test loads the screens, so every fast test passed on a page no browser could open. So the file is turned to plain
+// JavaScript as the build turns it, and node itself reads the result (node --check reads and runs nothing), in about two seconds. src/logic.mjs
+// and src/stories.mjs are loaded by this test's own imports and src/curriculum.mjs by the coverage test's, which would fail the same way,
+// so they are not read again here. Planted: that broken pattern put back in the answer grid's own line is told, and so is the other the
+// same join left, `/^tool|tryit):/`, closed and never opened; a near miss, the same line with one more kind in a pattern that is closed, passes.
+{ const { execSync, spawnSync } = await import('node:child_process'); const { createRequire } = await import('node:module'); const { mkdtempSync, rmSync, writeFileSync } = await import('node:fs'); const { tmpdir } = await import('node:os'); const { join } = await import('node:path');
+  const ts = createRequire(import.meta.url)(`${execSync('npm root -g').toString().trim()}/typescript`); const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8');
+  const dir = mkdtempSync(join(tmpdir(), 'edu-ui-read-')); let read = 0;
+  // Null where node can read the source, else the first line of what it says is wrong.
+  const unreadable = (jsx) => { const js = ts.transpileModule(jsx, { compilerOptions: { jsx: ts.JsxEmit.React, target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.ESNext } }).outputText; read += 1; const f = join(dir, `ui-${read}.mjs`); writeFileSync(f, js);
+    const r = spawnSync(process.execPath, ['--check', f], { encoding: 'utf8' }); return r.status === 0 ? null : (/^\w*Error: .*$/m.exec(r.stderr) || [`exit ${r.status} ${String(r.error || r.stderr).slice(0, 200)}`])[0]; };
+  try { const GRID = '/^needs:/.test(String(c))'; const at = ui.split('\n').filter((l) => l.includes('gridTemplateColumns') && l.includes(GRID)).length; const put = (to) => ui.replace(GRID, () => to);
+    const now = unreadable(ui); const broken = unreadable(put('/^(?:needs:/.test(String(c))')); const open = unreadable(put('/^tool|tryit):/.test(String(c))')); const near = unreadable(put('/^(?:needs|weather):/.test(String(c))'));
+    ok('src/ui.jsx, turned to plain JavaScript as the build turns it, is read whole by node (pass OO, the fix round: a pattern a join left open, /^(?:needs:/, planted in the answer grid\'s line, and /^tool|tryit):/, never opened, each told; the same line with a closed pattern passes)',
+      now === null && at === 1 && /Invalid regular expression/.test(broken || '') && /Invalid regular expression/.test(open || '') && near === null, JSON.stringify({ now, at, broken, open, near })); } finally { rmSync(dir, { recursive: true, force: true }); } }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

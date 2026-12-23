@@ -7638,7 +7638,7 @@ function PREK3_MODULES() { return [
         { say: 'Listen. Cyrus pours water on the soil. Which picture shows the soil now? The mud, dark brown and wet, because water and soil make mud!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'soil' }, b: { kind: 'earth', show: 'mud' } } },
         { say: 'Listen. The sun shines on the wet sand all day. Which picture shows the sand now? The dry sand, because the warm sun dried it!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'wetsand' }, b: { kind: 'earth', show: 'sand' } } },
         { say: 'Listen. Rain falls on the rock. Which picture shows the rock now? The wet rock, shiny now, and it is still hard! When no rain falls for many days, the rock is dry again.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'rock' }, b: { kind: 'earth', show: 'wetrock' } } },
-        { say: 'Which one is the wet sand? The tan one, and wet sand sticks together! Which one is the mud? The dark brown one!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'mud' }, b: { kind: 'earth', show: 'wetsand' } } },
+        { say: 'Which one is the wet sand? The tan one, and wet sand sticks together! Which one is the mud? The dark brown one, and mud is muddy soil!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'mud' }, b: { kind: 'earth', show: 'wetsand' } } },
         { say: 'Listen. Cyrus closes his eyes and touches one. It is dry, and he feels lots of tiny grains. What is he touching? The sand, all dry and loose in his hand, not hard like a rock!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'sand' }, b: { kind: 'earth', show: 'rock' } } },
         // The yes or no kind, its three ways.
         { say: 'Is this a rock? Yes! It is gray, and it is all one piece. Does this feel hard? Yes! Does this pour? No, a rock stays in one piece, even when we tip the pail.', show: { kind: 'earth', show: 'rock' } },
@@ -47151,7 +47151,7 @@ function oo6Told(rng) { const r = pick(rng, OO6_TOLD);
 // Yes or no (pre-K 3), three kinds: is this sand (its name, or wet or dry); how does this feel; does this pour. Two tubs and two questions
 // each time, either asked and either drawn, so every picture and every question is Yes half the time, and a child who only looks, or only
 // listens, is right half the time.
-const OO6_AN = { rock: 'a rock', soil: 'soil', sand: 'sand', water: 'water', mud: 'mud', wetsand: 'wet sand' };
+const OO6_AN = { rock: 'a rock', soil: 'soil', sand: 'sand', water: 'water', mud: 'muddy soil', wetsand: 'wet sand' };
 const OO6_YN_FEEL = { rock: ['Does this feel hard?', 'feels hard'], soil: ['Does this feel crumbly?', 'feels crumbly'], sand: ['Does this feel like tiny grains?', 'feels like tiny grains'], water: ['Does this feel wet?', 'feels wet'] };
 // What a No tapped for a Yes would mean, by the one felt.
 const OO6_YN_FELT = { rock: 'would mean a rock feels soft, but it stays the same when we squeeze it.', soil: 'would mean soil does not feel crumbly, but it breaks into crumbs.', sand: 'would mean sand has no grains, but it is made of them.', water: 'would mean water feels dry, but it drips from our fingers.' };
@@ -47174,7 +47174,7 @@ export const OO6_USE_ASK = {
   garden: { which: 'Which one would we grow carrots in?', yn: 'Would we grow carrots in this?', doing: 'grow carrots in it', good: 'Soil is crumbly, so roots can push through it.', needs: 'needs something crumbly, where roots can push through.' },
   pot: { which: 'Which one would we grow a flower in?', yn: 'Would we grow a flower in this?', doing: 'grow a flower in it', good: 'Soil holds water for the roots.', needs: 'needs something that holds water for the roots.' },
   castle: { which: 'Which one would we build a castle with?', yn: 'Would we build a castle with this?', doing: 'build a castle with it', good: 'Wet sand sticks together.', needs: 'needs something that sticks together.' },
-  landing: { which: 'Which one would we put under a slide, for a soft landing?', yn: 'Would we put this under a slide, for a soft landing?', doing: 'land on it', good: 'Deep, dry sand is soft.', needs: 'needs something deep, dry and soft.' },
+  landing: { which: 'Which one would we put under a slide, for a soft landing?', yn: 'Would we put this under a slide, for a soft landing?', doing: 'put it under a slide', good: 'Deep, dry sand is soft.', needs: 'needs something deep, dry and soft.' },
   wash: { which: 'Which one would we wash our hands with?', yn: 'Would we wash our hands with this?', doing: 'wash our hands with it', good: 'Water washes dirt away.', needs: 'needs something wet that washes dirt away.' },
   drink: { which: 'Which one would we drink when we are thirsty?', yn: 'Would we drink this when we are thirsty?', doing: 'drink it', good: 'Clean water is for drinking.', needs: 'needs something clean and wet.' } };
 // Why the tapped material is wrong for a use, by the material.
@@ -47224,7 +47224,7 @@ const OO6_YN_IS = { rock: 'would mean this is not strong, but a wall of rock sta
 function oo6YesNo4(rng) { const k = rng(); const yn = (o) => oo6Ask(rng, { ...o, key: `oo6 yesno ${o.prompt} ${o.show}`, explain: `${o.yes ? 'Yes' : 'No'}. ${o.explain}`, across: oo6Four('yesno', o.says, o.set) }); const low = (s) => s.charAt(0).toLowerCase() + s.slice(1);
   if (k < 0.5) { const set = pick(rng, OO6_APART).map((of) => pick(rng, OO6_USES.filter((x) => oo6Base(OO6_USE[x]) === of))); const u = pick(rng, set); const from = pick(rng, set); const yes = u === from; const show = OO6_USE[from]; const of = oo6Base(show); const A = OO6_USE_ASK[u];
     return yn({ prompt: A.yn, show, yes, says: [`use ${u}`], set: set.map((x) => `use ${x}`), explain: yes ? A.good : `${oo6Cap(oo6Name(show))} ${OO6_USE_NOT[of][u].replace('is loose', show === 'wetsand' ? 'is soft' : 'is loose')}`,
-      why: yes ? `would mean we do not ${A.doing}, but ${low(A.good)}` : `would mean we ${A.doing}, but ${OO6_BUT[show]}.` }); }
+      why: yes ? `would mean we do not ${A.doing}, but ${low(A.good).replace(/, (?:so|even) .*$/, '.')}` : `would mean we ${A.doing}, but ${OO6_BUT[show]}.` }); }
   if (k < 0.85) { const set = pick(rng, OO6_APART); const ask = pick(rng, set); const show = pick(rng, set); const yes = ask === show; const [prompt, words] = OO6_YN_LIKE[ask];
     return yn({ prompt, show, yes, says: [`like ${show} ${OO6_YN_LIKE[show][2]}`], set: set.map((x) => `like ${x} ${OO6_YN_LIKE[x][2]}`), explain: yes ? `${oo6Cap(oo6Name(show))} ${words}.` : `${oo6Cap(oo6Name(show))} ${OO6_LIKE_NOT[show][ask][OO6_YN_LIKE[ask][2]]}`,
       why: yes ? OO6_YN_IS[show] : `would mean it ${words}, but ${OO6_BUT[show]}.` }); }

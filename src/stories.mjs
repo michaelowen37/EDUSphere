@@ -10534,6 +10534,194 @@ STORIES['plan-build-test'] = {
   ],
 };
 // End of pass OO (writer WB2).
+// Pass OO (writer WC2), wave C: five pre-K short stories, each with five picture rows, for five of the My world lessons.
+// Pass OO (writer WC2). Blue hands (places-at-school): a girl who has never been inside a school visits one with her mom, paints
+// with her fingers, and needs to wash in a room where every place is new to her. Her mom asks only what a place for washing
+// has, and she is the one who answers (soap and water), looks past the big blocks, the books and the hooks, sees the soap and
+// the tap by the window, and calls it: the sink. The turn is the lesson's: we know a place by what is there. She is a visitor,
+// since not every child goes to a school. It is not the lesson's own scene (Umi walking round with her teacher). Nothing names
+// or paints the sink before she finds it. Cares: her mom is beside her at the water, the paint stays on her hands and away
+// from her face, and every block is big. Yelena is a one-off of this story.
+STORIES['places-at-school'] = {
+  about: 'two blue hands held up high, a room where every place is new, and a bottle of soap by the window',
+  more: [{ serial: 'S4638', after: 1, alt: 'The girl pressing her blue hands on a big sheet of paper at a low table, blue handprints all over the paper, her mom beside her' }, { serial: 'S4639', after: 5, alt: 'The girl holding her blue hands up and looking at a row of hooks with little coats on them, her mom beside her' }, { serial: 'S4640', after: 6, alt: 'The girl washing her hands at a low sink by a window, a bottle of soap beside the tap and blue water running off her hands, her mom right beside her' }, { serial: 'S4641', after: 7, alt: 'The girl with clean hands pointing back across the classroom at the big blocks, the books and the hooks, her mom smiling beside her' }],
+  title: 'Blue hands', art: 'S4637', cast: [],
+  alt: 'A small girl holding up two hands covered in blue paint and looking around a classroom, her mom standing beside her',
+  words: [
+    'One morning, Yelena and Mom went to visit a school. Yelena had never been inside one, and every place in it was new.',
+    'A teacher set out blue paint, and Yelena painted with her fingers. Soon her hands were blue all over!',
+    'I need to wash, she said. But where? She did not know this room at all. What does a place for washing have? asked Mom.',
+    'Soap and water, said Yelena. So she held her blue hands up high, and she looked all around.',
+    'She saw a place with big blocks, but there was no soap. She saw a place with lots of books, but there was no water.',
+    'She saw hooks with little coats on them. No soap, and no water! Then, by the window, she saw a bottle of soap, and a tap for water beside it.',
+    'The sink! said Yelena. She washed with Mom right beside her, and the blue ran off her hands.',
+    'Then Yelena looked back at the room. Blocks, books and hooks, she said. I know where everything is now!',
+    'We wash our hands at the sink. The one with soap and water is the sink!',
+  ],
+  audio: [
+    '[warmly] One morning, Yelena and Mom went to visit a school. [calmly] Yelena had never been inside one, and every place in it was new.',
+    '[cheerful] A teacher set out blue paint, and Yelena painted with her fingers. [surprised] Soon her hands were blue all over!',
+    '[in a tiny, piping voice, worried] I need to wash, she said. But where? [calmly] She did not know this room at all. [in a soft, low voice, gently] What does a place for washing have? asked Mom.',
+    '[in a tiny, piping voice, thoughtful] Soap and water, said Yelena. [calmly] So she held her blue hands up high, and she looked all around.',
+    '[slowly] She saw a place with big blocks, but there was no soap. She saw a place with lots of books, but there was no water.',
+    '[calmly] She saw hooks with little coats on them. No soap, and no water! [pause] [surprised] Then, by the window, she saw a bottle of soap, and a tap for water beside it.',
+    '[in a tiny, piping voice, joyful] The sink! said Yelena. [cheerful] She washed with Mom right beside her, and the blue ran off her hands.',
+    '[calmly] Then Yelena looked back at the room. [in a tiny, piping voice, proud] Blocks, books and hooks, she said. I know where everything is now!',
+    '[slowly, warmly] We wash our hands at the sink. The one with soap and water is the sink!',
+  ],
+};
+// Pass OO (writer WC2). By the brown dog (hills-rivers-and-parks): a boy and his dad wait on a blanket in a big park, and his
+// mom, on her way, asks over the phone where they are. He tells her by a dog, which trots off, and by a cloud, which floats
+// away, the lesson's own two kinds of thing that do not help us find a place. He is the one who says what he needs, something
+// that stays, and the one who finds it and says why: the tall water tower is easy to see, and it stays in one place. His mom
+// gives it the lesson's word, landmark. It is not the lesson's own scene (Caspian and his grandpa on the bus), and it carries
+// the landmark half of the lesson; the land and the water are left to the lesson. Nothing names or paints the tower before he
+// finds it. Cares: his dad is beside him all through, the park is far from any road and any water, the tower is far away
+// behind the trees and nobody is near it, nobody touches the dog, and nobody looks toward the sun. Viggo is a one-off of this story.
+STORIES['hills-rivers-and-parks'] = {
+  about: 'a picnic blanket in a big park, a mom on the phone asking where it is, and a brown dog and a cloud that will not stay put',
+  more: [{ serial: 'S4643', after: 2, alt: 'The boy pointing across the grass at a brown dog trotting away after a ball, his dad beside him with the phone' }, { serial: 'S4644', after: 3, alt: 'The boy pointing up at a long thin white cloud floating away in the sky, his dad beside him with the phone' }, { serial: 'S4645', after: 5, alt: 'The boy pointing up over the trees at a tall water tower, his dad holding the phone near him' }, { serial: 'S4646', after: 6, alt: 'The mom walking across the grass toward the blanket and waving, the boy holding his arms out to her, the tall water tower behind the trees' }],
+  title: 'By the brown dog', art: 'S4642', cast: [],
+  alt: 'A small boy and his dad sitting on a picnic blanket in a big park, the dad holding a phone out toward the boy',
+  words: [
+    'Viggo and Dad spread their blanket in the big park. Mom was coming to meet them, and soon Dad\'s phone rang.',
+    'Where are you? asked Mom. Dad held the phone out, and he said, You tell her, Viggo.',
+    'Viggo looked around. We are by the brown dog! he said. But just then, the dog trotted off after a ball. I see lots of dogs! said Mom.',
+    'We are under the cloud that looks like a fish! said Viggo. Then the wind pulled the fish into a long white snake, and it floated away.',
+    'Viggo frowned. The dog moved, and the cloud moved, he said. I need something that stays!',
+    'He turned all the way around, and then he pointed up over the trees. Mom, look for the tall water tower! he said. It is easy to see, and it stays in one place. We are right in front of it!',
+    'Soon Mom came across the grass with her eyes on the tower. You picked a good landmark, she said, and she hugged him.',
+    'A landmark is something that is easy to see and stays in one place. It helps us know where we are.',
+  ],
+  audio: [
+    '[warmly] Viggo and Dad spread their blanket in the big park. [calmly] Mom was coming to meet them, and soon Dad\'s phone rang.',
+    '[in a light, laughing voice, cheerful] Where are you? asked Mom. [calmly] Dad held the phone out, and he said, [in a deep, calm voice, kindly] You tell her, Viggo.',
+    '[calmly] Viggo looked around. [in a quick, husky voice, sure of himself] We are by the brown dog! he said. [calmly] But just then, the dog trotted off after a ball. [in a light, laughing voice, playful] I see lots of dogs! said Mom.',
+    '[in a quick, husky voice, eager] We are under the cloud that looks like a fish! said Viggo. [slowly] Then the wind pulled the fish into a long white snake, and it floated away.',
+    '[calmly] Viggo frowned. [in a quick, husky voice, thoughtful] The dog moved, and the cloud moved, he said. I need something that stays!',
+    '[pause] [calmly] He turned all the way around, and then he pointed up over the trees. [in a quick, husky voice, joyful] Mom, look for the tall water tower! he said. It is easy to see, and it stays in one place. We are right in front of it!',
+    '[cheerful] Soon Mom came across the grass with her eyes on the tower. [in a light, laughing voice, proud] You picked a good landmark, she said, [warmly] and she hugged him.',
+    '[slowly, warmly] A landmark is something that is easy to see and stays in one place. It helps us know where we are.',
+  ],
+};
+// Pass OO (writer WC2). Where is Bun? (find-it-on-a-map): a girl's grandma hides her toy rabbit and hands her a map of the
+// front room with a star on it, saying only what the lesson says a map is. The girl is in too much of a hurry for a map: she
+// drops it and looks under the table and along the shelf, and finds nothing. Back at the paper, she is the one who reads it,
+// in the lesson's own words for each thing (the big round shape is the rug, the one with a chair on each side is the table,
+// an opening in the wall is the door), and who says where the star is, next to the door. The room has only the lesson's own
+// things, a rug, a table with a chair on each side, a shelf and a door, and every picture row keeps the room and the map the
+// same: the door and the shelf on the back wall, the rug in the middle, the table near the front, the star next to the door
+// on the side away from the shelf. It is not the lesson's own scene (Abena, her teacher and the class teddy), nor
+// kindergarten's The Buried Car. Nothing paints the boots or the rabbit before she finds them. Cares: indoors, her grandma
+// with her, the door opens on a hallway. Roxana is a one-off of this story.
+STORIES['find-it-on-a-map'] = {
+  about: 'a toy rabbit who is hiding, a sheet of paper with one star on it, and a girl in too much of a hurry to look at it',
+  more: [{ serial: 'S4648', after: 2, alt: 'The girl on her hands and knees peeking under the table, the sheet of paper lying on the round rug behind her, her grandma watching from her chair' }, { serial: 'S4649', after: 3, alt: 'The girl lying on the round rug and pointing at a big round shape on the map, a simple drawing of the room from above with one star on it' }, { serial: 'S4650', after: 5, alt: 'The girl jumping up from the rug and pointing across the room, the map at her feet, her grandma smiling at the table' }, { serial: 'S4651', after: 6, alt: 'The girl crouching next to the door beside a pair of yellow rain boots, two long gray rabbit ears poking out of one boot, her grandma behind her' }],
+  title: 'Where is Bun?', art: 'S4647', cast: [],
+  alt: 'A small girl holding a sheet of paper in both hands and looking at it with her eyebrows up, her grandma sitting on a chair at the table beside her',
+  words: [
+    'Bun the toy rabbit was hiding. Grandma had hidden him, and now she handed Roxana a sheet of paper.',
+    'This is a map of our front room, said Grandma. It is a picture of the room from above. The star shows where Bun is.',
+    'Roxana was in too much of a hurry for a map. She dropped it on the rug and peeked under the table. She looked along the shelf. No Bun!',
+    'So she flopped down by the paper and looked again. This big round shape is the rug, she said. This one has a chair on each side, so it is the table!',
+    'But the star sat next to a little gap in the wall, and Roxana frowned at it.',
+    'An opening in the wall, she said slowly. Then she jumped up. The door! said Roxana. The star is next to the door!',
+    'She ran to the door and looked next to it. Her rain boots stood there, and two long ears poked out of one.',
+    'There you are! said Roxana, and she hugged him. Grandma, will you hide him again?',
+    'A map is a picture of a place from above! It shows us where things are.',
+  ],
+  audio: [
+    '[warmly] Bun the toy rabbit was hiding. [calmly] Grandma had hidden him, and now she handed Roxana a sheet of paper.',
+    '[in a warm, crackly voice, playful] This is a map of our front room, said Grandma. It is a picture of the room from above. The star shows where Bun is.',
+    '[cheerful] Roxana was in too much of a hurry for a map. She dropped it on the rug and peeked under the table. [calmly] She looked along the shelf. [surprised] No Bun!',
+    '[slowly] So she flopped down by the paper and looked again. [in a bright, bouncy voice, thoughtful] This big round shape is the rug, she said. This one has a chair on each side, so it is the table!',
+    '[calmly] But the star sat next to a little gap in the wall, and Roxana frowned at it.',
+    '[pause] [in a bright, bouncy voice, thoughtful] An opening in the wall, she said slowly. [calmly] Then she jumped up. [in a bright, bouncy voice, joyful] The door! said Roxana. The star is next to the door!',
+    '[cheerful] She ran to the door and looked next to it. [surprised] Her rain boots stood there, and two long ears poked out of one.',
+    '[in a bright, bouncy voice, delighted] There you are! said Roxana, [warmly] and she hugged him. [in a bright, bouncy voice, eager] Grandma, will you hide him again?',
+    '[slowly, warmly] A map is a picture of a place from above! It shows us where things are.',
+  ],
+};
+// Pass OO (writer WC2). Wait for the wind (our-flags-and-our-promise): outside the library a boy and his grandpa stop under two
+// tall poles on a day with no wind, and the two flags hang down in folds of red, white and blue. His grandpa asks which one
+// is the Texas flag, and the boy cannot say: the colors cannot tell him, which is the lesson's own line (both flags are red,
+// white and blue, so look for the stars). He is the one who says what he needs, the flags opened up, so they wait for the
+// wind, and when it comes he is the one who sees it: many little stars on one, just one big star on the other. His grandpa
+// then says the lesson's names and whom each is for. The
+// story carries the flags half of the lesson; the pledge and the quiet time are left to the lesson, so no line here asks a
+// child to say a pledge. It is not the lesson's own scene (Beatriz and the classroom wall) nor kindergarten's Two Flags, One
+// Pole, whose boy asks why there are two and counts the stars. Every picture row keeps the tops of the poles and the flags out of view, as the lesson's
+// own painting does, since the app draws each flag exactly and a painter would not; no flag is ever on the ground. Cares: his
+// grandpa beside him, a lawn far from any road, and nobody looks toward the sun. Stellan is a one-off of this story.
+STORIES['our-flags-and-our-promise'] = {
+  about: 'two tall poles outside the library, a day with no wind at all, and two flags that look just the same',
+  more: [{ serial: 'S4653', after: 2, alt: 'The boy pointing up at one pole with one hand and at the other pole with his other hand, his grandpa smiling beside him' }, { serial: 'S4654', after: 4, alt: 'The wind shaking the leaves of a tree and blowing the grandpa\'s scarf, the boy and his grandpa looking up at the tops of the poles' }, { serial: 'S4655', after: 6, alt: 'The grandpa crouching beside the boy and pointing up, the boy holding up one finger for just one star' }, { serial: 'S4656', after: 7, alt: 'The boy waving hello up at the two poles, the leaves still again, his grandpa holding his other hand' }],
+  title: 'Wait for the wind', art: 'S4652', cast: [],
+  alt: 'A small boy and his grandpa standing at the foot of two tall white poles outside a library, both looking up',
+  words: [
+    'Outside the library, Stellan and Grandpa stopped under two tall poles. A flag hung at the top of each one.',
+    'There was no wind at all. Both flags hung straight down in soft folds of red, white and blue.',
+    'Which one is the Texas flag? asked Grandpa. Stellan pointed at one pole, and then at the other one.',
+    'They look just the same, he said. Red, white and blue on this one, and red, white and blue on that one! I need them to open up.',
+    'Then we will wait for the wind, said Grandpa. So they waited, and at last the leaves began to shake. The two flags lifted and opened wide.',
+    'Stars! shouted Stellan. That one has many little stars, and that one has just one big star!',
+    'Now you can tell, said Grandpa. Just one star is the Texas flag, for our state. Many stars is the United States flag, for our whole country.',
+    'The wind dropped, and the flags hung down again, but Stellan still knew which was which. Hello, many stars, and hello, one star! he said.',
+    'Many stars, the United States flag. Just one star, the Texas flag!',
+  ],
+  audio: [
+    '[warmly] Outside the library, Stellan and Grandpa stopped under two tall poles. [calmly] A flag hung at the top of each one.',
+    '[slowly] There was no wind at all. Both flags hung straight down in soft folds of red, white and blue.',
+    '[in a slow, rumbly voice, playful] Which one is the Texas flag? asked Grandpa. [calmly] Stellan pointed at one pole, and then at the other one.',
+    '[in a clear, eager voice, puzzled] They look just the same, he said. Red, white and blue on this one, and red, white and blue on that one! [in a clear, eager voice, thoughtful] I need them to open up.',
+    '[in a slow, rumbly voice, kindly] Then we will wait for the wind, said Grandpa. [pause] [calmly] So they waited, and at last the leaves began to shake. [surprised] The two flags lifted and opened wide.',
+    '[in a clear, eager voice, joyful] Stars! shouted Stellan. That one has many little stars, and that one has just one big star!',
+    '[in a slow, rumbly voice, kindly] Now you can tell, said Grandpa. Just one star is the Texas flag, for our state. Many stars is the United States flag, for our whole country.',
+    '[calmly] The wind dropped, and the flags hung down again, but Stellan still knew which was which. [in a clear, eager voice, cheerful] Hello, many stars, and hello, one star! he said.',
+    '[slowly, warmly] Many stars, the United States flag. Just one star, the Texas flag!',
+  ],
+};
+// Pass OO (writer WC2). One more game (our-class-votes): three children have time for one more game before supper, and their
+// aunt holds a vote. The girl wants her game to win so much that she puts up both of her hands, which makes two votes for
+// each game among three children. Her aunt only asks how that can be, and the girl is the one who looks up, counts her own
+// hands and says it: she has two votes, and that is not fair, the lesson's own line. She puts one hand down, her game loses
+// by two votes to one, she is sad and is told that it is all right to be sad, everyone goes with the game that won, she ends
+// up laughing in it, and her game has its turn the next day. The counts in the words are the counts in the pictures: three
+// children, and in the vote's two pictures exactly two hands up, both of them hers. It is a family's vote on a game, the
+// standard's own second example; it is not the lesson's own scene (Lev's class and the two books) nor kindergarten's The
+// Loud Vote, and no person, party or office is voted on. Cares: indoors, her aunt with them, a dance on a rug. Twyla is a
+// one-off of this story, and the brother and the cousin have no names.
+STORIES['our-class-votes'] = {
+  about: 'time for just one more game before supper, three children who want two different games, and a girl who puts up both of her hands',
+  more: [{ serial: 'S4658', after: 2, alt: 'The small girl holding both her hands straight up, her brother and her cousin beside her with their hands down, her aunt looking at her' }, { serial: 'S4659', after: 4, alt: 'The girl looking up at her own two raised hands with pink cheeks, her aunt watching kindly' }, { serial: 'S4660', after: 7, alt: 'The aunt kneeling and giving the girl a squeeze, the girl looking sad, her brother and her cousin waiting behind them' }, { serial: 'S4661', after: 8, alt: 'The three children frozen in the middle of a dance, the girl balancing on one foot and laughing, her aunt beside a small music player' }],
+  title: 'One more game', art: 'S4657', cast: [],
+  alt: 'Three children standing on a rug in front of their aunt, a small girl in the middle with her arms folded and her chin up',
+  words: [
+    'There was time for one more game before supper. Twyla wanted hide-and-seek, but her brother and her cousin wanted freeze dance.',
+    'We can vote, said her aunt, so hands up for freeze dance! Two hands went up and came down. Hands up for hide-and-seek!',
+    'Twyla wanted to win so much that she put up both her hands.',
+    'Two votes for each game, said her aunt. But how can that be, when I see only three children?',
+    'Twyla looked up at her hands. One, two, she counted, and her cheeks went pink.',
+    'I have two votes, she said, and that is not fair. Then she put one hand down.',
+    'Now hide-and-seek has one vote, said her brother. Two is more than one, so freeze dance won!',
+    'Twyla\'s chin wobbled. It is all right to be sad, said her aunt, and she gave Twyla a squeeze. Hide-and-seek can have a turn another day.',
+    'The music started, and everybody danced. When it stopped, Twyla froze with one foot in the air, and she laughed. The next day, hide-and-seek had its turn.',
+    'One friend, one vote! The one with more votes wins, and the other one can have a turn another day.',
+  ],
+  audio: [
+    '[warmly] There was time for one more game before supper. [calmly] Twyla wanted hide-and-seek, but her brother and her cousin wanted freeze dance.',
+    '[in a kind, steady voice, cheerful] We can vote, said her aunt, so hands up for freeze dance! [calmly] Two hands went up and came down. [in a kind, steady voice, cheerful] Hands up for hide-and-seek!',
+    '[slowly] Twyla wanted to win so much that she put up both her hands.',
+    '[in a kind, steady voice, puzzled] Two votes for each game, said her aunt. But how can that be, when I see only three children?',
+    '[pause] [calmly] Twyla looked up at her hands. [in a small, sure voice, thoughtful] One, two, she counted, [calmly] and her cheeks went pink.',
+    '[in a small, sure voice, gently] I have two votes, she said, and that is not fair. [calmly] Then she put one hand down.',
+    '[in a loud, cheerful voice, sure of himself] Now hide-and-seek has one vote, said her brother. Two is more than one, so freeze dance won!',
+    '[gently] Twyla\'s chin wobbled. [in a kind, steady voice, gently] It is all right to be sad, said her aunt, [calmly] and she gave Twyla a squeeze. [in a kind, steady voice, gently] Hide-and-seek can have a turn another day.',
+    '[cheerful] The music started, and everybody danced. [surprised] When it stopped, Twyla froze with one foot in the air, and she laughed. [warmly] The next day, hide-and-seek had its turn.',
+    '[slowly, warmly] One friend, one vote! The one with more votes wins, and the other one can have a turn another day.',
+  ],
+};
+// End of pass OO (writer WC2).
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

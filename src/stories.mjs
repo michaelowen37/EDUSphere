@@ -10403,7 +10403,7 @@ STORIES['use-it-again'] = {
 // grandpa says the giraffe looks sleepy, she does not pick a block: she folds her soft blanket into a cozy bed. Every fact is the
 // lesson's own line (a block is hard and does not bend, and blocks stack up tall; a tall tower of paper bends over; play dough is
 // soft, so it squishes down; a folded blanket makes a cozy bed), and the moral ends on its last line's own sentence. It is not the lesson's own
-// scene (Zadie and her uncle with all five on the rug, and a tent). Cares: the play dough stays in her hands, the blocks are big
+// scene (Bronwyn and her uncle with all five on the rug, and a tent). Cares: the play dough stays in her hands, the blocks are big
 // wooden ones, nothing is climbed or stacked above her waist, and her grandpa only looks up and asks; he never picks for her. Sabine
 // is a one-off of this story.
 STORIES['what-can-we-build-with'] = {
@@ -10505,8 +10505,8 @@ STORIES['tools-to-build-with'] = {
 // wrong, and his dad asks only what his test told him. He pokes the strip, says it is too bendy, pinches its long sides up, pokes
 // it again and finds it hard to bend; his dad helps him press the folds. He changed one thing, so he tests again, and the bridge
 // holds. Every fact is the lesson's (plan, which is when we draw it first; a grown-up cut the thin cardboard; a flat strip sags
-// under the truck; a folded strip is hard to bend, so it holds; change one thing and test again), and the moral is its line, a test
-// that does not work is not bad, it tells us what to change. It is not the lesson's own scene (Kenji and Zola at school, the far
+// under the truck; a folded strip is hard to bend, so it holds; change one thing and test again), and the moral is its line, when
+// the bridge does not hold, that is not bad, it tells us what to change (round one's fixes; it said a test that does not work). It is not the lesson's own scene (Kenji and Zola at school, the far
 // blocks and the ball). Cares: the bridge is low, on the floor; his dad cuts the cardboard; the test that fails is news, and the
 // child finds the change with his own finger; his dad never says what to change. Tobias is a one-off of this story.
 STORIES['plan-build-test'] = {
@@ -10521,7 +10521,7 @@ STORIES['plan-build-test'] = {
     'I built it wrong, said Tobias, and his chin wobbled. Did you? asked Dad. What did your test tell you?',
     'Tobias poked the strip, and it bent under one finger. It is too bendy, he said. He pinched its long sides up and poked it again. Now it was hard to bend! Dad helped him press the folds.',
     'He had changed one thing, so he tested again. He rolled the truck over the river to the other side, and the bridge held.',
-    'A test that does not work is not bad. It tells us what to change.',
+    'When the bridge does not hold, that is not bad. It tells us what to change.',
   ],
   audio: [
     '[warmly] Tobias laid a blue scarf on the floor for a river. [calmly] His yellow toy truck had to get across, and that was a problem.',
@@ -10530,7 +10530,7 @@ STORIES['plan-build-test'] = {
     '[in a quiet, husky voice, sadly] I built it wrong, said Tobias, [gently] and his chin wobbled. [in a slow, easy voice, curious] Did you? asked Dad. What did your test tell you?',
     '[pause] [calmly] Tobias poked the strip, and it bent under one finger. [in a quiet, husky voice, thoughtful] It is too bendy, he said. [surprised] He pinched its long sides up and poked it again. Now it was hard to bend! Dad helped him press the folds.',
     '[calmly] He had changed one thing, so he tested again. [delighted] He rolled the truck over the river to the other side, and the bridge held.',
-    '[slowly, warmly] A test that does not work is not bad. It tells us what to change.',
+    '[slowly, warmly] When the bridge does not hold, that is not bad. It tells us what to change.',
   ],
 };
 // End of pass OO (writer WB2).
@@ -14379,7 +14379,7 @@ export const COLOR_PAGES = {
   'tools-to-build-with': ['D400', 'A little cardboard box house with a pointed roof and a flag on top, a big paintbrush and a big crayon on the ground beside it, drawn as an outline to color'],
   // Find a way to fix it's and Plan it, build it, test it's coloring pages (pass OO, engineer EB4).
   'find-a-way-to-fix-it': ['D401', 'A wide couch with a big round ball under it, and a long tube lying on the floor in front of the couch, drawn as an outline to color'],
-  'plan-build-test': ['D402', 'A toy truck on a little bridge, a flat strip lying across two big square blocks, with a big ball beside one block, drawn as an outline to color'],
+  'plan-build-test': ['D402', 'A toy truck on a little bridge, a strip with its two long sides folded up lying across two big square blocks, with a big ball beside one block, drawn as an outline to color'],
   // People I know's, Things my family does' and How families celebrate's coloring pages (pass OO, engineer EC1): no letters or numerals, and no
   // religion's or holiday's own thing.
   'people-i-know': ['D403', 'A smiling grandpa with a beard holding hands with a small girl with two puffs of hair, both inside one big picture frame, drawn as an outline to color'],

@@ -130,12 +130,170 @@ export function planIsElective(entry) {
   const judged = own.length ? own : courses;
   return judged.length > 0 && judged.every((c) => !!c.elective);
 }
-// What the standards map says under a row that has lessons: "Covered by: The First Texans (fourth grade history)". A row belongs to the
-// grade whose standard it is, and the lesson that teaches it may sit in another grade's course (the 2026 social studies standards moved
-// many topics), so a lesson from another grade says whose course it is in; a lesson of the plan's own grade needs no such words.
-export function coveredByWords(entry, moduleIds) {
-  return `Covered by: ${moduleIds.map((id) => { const m = getModule(id); if (!m) return id; const course = getCourse(m.courseId);
-    return `${titleCase(m.title)}${course && course.grade !== entry.grade ? ` (${courseInSentence(course)})` : ''}`; }).join(', ')}`;
+// ---------- Whole or in part: what a lesson's own sources line says it teaches of a standard (pass ON) ----------
+// In plain terms: a lesson's sources line cites each standard it teaches, and where the lesson teaches only some of one the line says
+// so, "5.9G in part (the standard's words; this lesson teaches ..., and leaves out ...)" from kindergarten up, "V.A.5 (the outcome's
+// words), in part, since the lesson ..." in pre-K. Until pass ON the standards map called every such row "Covered by" and the transcript
+// "Satisfies", so a page a school prints said more than the lesson did (Mikey, December 19, 2026: "partly taught is good on both").
+// citedAs reads the line, and every page that prints a code asks it: the map, the transcript, the student report and the story book. No
+// report number, recommendation or mastery reads it.
+//
+// The ways a line may spell a row's code: as the row has it; a pre-K row's without its grade ("PK3.V.A.5" is cited as V.A.5, and Head
+// Start's "ELOF.P-SCI.1" as P-SCI 1); and a code that carries its framework's name ("NGSS 5-ESS1-2", "Math K.9(C)") by its last word.
+function codeSpellings(code) {
+  const c = String(code); const prek = c.match(/^PK[34]\.(.+)$/); const goal = c.match(/^ELOF\.(.+)\.(\d+)$/);
+  if (prek) return [prek[1]]; if (goal) return [`${goal[1]} ${goal[2]}`];
+  const last = c.slice(c.lastIndexOf(' ') + 1);
+  return last !== c && /\d/.test(last) && /[^\d]/.test(last) ? [c, last] : [c];
+}
+// The words in the parentheses that open at the start of text, those inside them kept, or '' where none opens there.
+function openingParens(text) {
+  if (text[0] !== '(') return ''; let deep = 0;
+  for (let i = 0; i < text.length; i++) { if (text[i] === '(') deep += 1; else if (text[i] === ')') { deep -= 1; if (!deep) return text.slice(0, i + 1); } }
+  return text;
+}
+const PLAIN_LETTERS = (t) => String(t).toLowerCase().replace(/[^a-z0-9]/g, '');
+// What the next pre-K code looks like, where one citation's words end and the next one's begin.
+const NEXT_PREK_CODE = /(?:\b[IVX]+\.[A-Z]\.\d+(?:\.[a-z])?|\bP-[A-Z]+ \d+)/;
+// How a sources line cites one standard: 'whole', 'part', or 'unread' where the line speaks of a part and this code is nowhere in it, so
+// nobody can tell which it means (a page counts that as whole, and the coverage test lists it). words is the standard's own text: where a
+// line cites two codes of one shape (grade 1 social studies' 1.9A and grade 1 math's), the one followed by these words is the one meant.
+export function citedAs(line, code, words = '') {
+  const text = String(line || '');
+  if (!/\bin part\b|\bearmarked\b|; /.test(text)) return 'whole';   // a line that limits nothing
+  const spots = [];
+  for (const spelled of codeSpellings(code)) {
+    const re = new RegExp(`(?<![\\w.(-])${spelled.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w(]|[.-]\\w)`, 'gi'); let m;
+    while ((m = re.exec(text))) spots.push(m.index + m[0].length);
+    if (spots.length) break;
+  }
+  if (!spots.length) return /\bin part\b/.test(text) ? 'unread' : 'whole';
+  const said = PLAIN_LETTERS(words).slice(0, 24);
+  const at = (said && spots.find((i) => PLAIN_LETTERS(text.slice(i).replace(/^ in part/, '')).startsWith(said))) || spots[0];
+  let after = text.slice(at);
+  if (/^ in part\b/.test(after)) return 'part';
+  // A note after the standard's words that speaks of this lesson limits the claim too ("...; the digraphs sh, ch and th are taught here,
+  // and blends and trigraphs are earmarked"), the form grade 1's lines had before "in part".
+  const own = openingParens(after.replace(/^ /, ''));
+  const note = own.includes('; ') ? own.slice(own.indexOf('; ')) : '';
+  if (/\b(?:here|earmarked|this lesson|the lesson)\b/.test(note)) return 'part';
+  // Pre-K's form: "in part" stands after the words, before the next code. "each in part" speaks for every code of its run.
+  after = after.slice(own.length ? own.length + 1 : 0);
+  for (let first = true; ; first = false) {
+    let plain = ''; let deep = 0; for (const ch of after) { if (ch === '(') deep += 1; else if (ch === ')') deep = Math.max(0, deep - 1); else if (!deep) plain += ch; }
+    const next = plain.search(NEXT_PREK_CODE); const mine = next < 0 ? plain : plain.slice(0, next);
+    if (/, each in part,/.test(mine)) return 'part';
+    if (/, in part,/.test(mine)) return first ? 'part' : 'whole';   // "A and B, in part" speaks for B alone; for both, a line says each
+    if (next < 0 || !/^[\s,]*(?:and )?$/.test(mine)) return 'whole';
+    const step = after.search(NEXT_PREK_CODE); const code2 = after.slice(step).match(NEXT_PREK_CODE)[0]; const rest = after.slice(step + code2.length); const words2 = openingParens(rest.replace(/^ /, ''));
+    after = rest.slice(words2.length ? words2.length + 1 : 0);
+  }
+}
+// The lessons of one row of a plan, those that teach the standard whole and those that teach it in part, each line read once and kept,
+// since the map asks for every row each time it draws. ids names the lessons a page speaks of (one lesson's line on a transcript, one
+// course's); left out, it is every lesson the row names.
+const CITED_KEPT = new WeakMap();
+export function lessonsOfRow(row, ids = row.moduleIds) {
+  if (!CITED_KEPT.has(row)) CITED_KEPT.set(row, new Map());
+  const kept = CITED_KEPT.get(row); const whole = []; const part = [];
+  for (const id of ids) {
+    if (!kept.has(id)) { const m = getModule(id); kept.set(id, citedAs(((m && m.sources) || []).join(' '), row.code, row.text)); }
+    (kept.get(id) === 'part' ? part : whole).push(id); }
+  return { whole, part };
+}
+// Whether a row has lessons and every one of them teaches it in part.
+export function taughtInPart(row, ids = row.moduleIds) { const { whole, part } = lessonsOfRow(row, ids); return part.length > 0 && whole.length === 0; }
+// The course a lesson from another grade is in, as the map says it: "fourth grade history", and by its own title where two courses of
+// one grade would read the same ("United States Government, twelfth grade", where that and economics both read as twelfth grade history).
+function lessonCourseWords(course) {
+  const said = courseInSentence(course);
+  return COURSES.some((c) => c.id !== course.id && courseInSentence(c) === said) ? `${titleCase(course.title)}, ${gradeInSentence(course.grade)}` : said;
+}
+// What the standards map says under a row: "Taught by: The First Texans (fourth grade history)", "Taught in part by: How We Decide" where
+// every lesson it names cites the standard in part, both where the lessons differ, and "Not yet covered" where it has none. A row belongs
+// to the grade whose standard it is, and the lesson that teaches it may sit in another grade's course (the 2026 social studies standards
+// moved many topics), so a lesson from another grade says whose course it is in; a lesson of the plan's own grade needs no such words.
+export function taughtByWords(entry, row) {
+  if (!row.moduleIds.length) return 'Not yet covered';
+  const name = (id) => { const m = getModule(id); if (!m) return id; const course = getCourse(m.courseId);
+    return course && course.grade !== entry.grade ? `${titleCase(m.title)} (${lessonCourseWords(course)})` : titleCase(m.title); };
+  const names = (ids) => ids.map(name).join(', ');
+  const { whole, part } = lessonsOfRow(row);
+  if (!part.length) return `Taught by: ${names(whole)}`;
+  return whole.length ? `Taught by: ${names(whole)}. In part by: ${names(part)}` : `Taught in part by: ${names(part)}`;
+}
+// How many standards of a list have a lesson, and how many of those are taught in part, and the words the map says it in: "68 of 162
+// have a lesson, 30 of them in part". The first number is the one the map has always counted.
+export function taughtCount(rows) {
+  const taught = rows.filter((r) => r.moduleIds.length);
+  return { total: rows.length, taught: taught.length, part: taught.filter((r) => taughtInPart(r)).length };
+}
+export function taughtCountWords({ total, taught, part }) {
+  const lead = `${taught} of ${total} ${taught === 1 ? 'has' : 'have'} a lesson`;
+  if (!part) return lead;
+  if (part < taught) return `${lead}, ${part} of them in part`;
+  return taught === 1 ? `${lead}, in part` : `${lead}, all in part`;
+}
+// The one sentence a page says about "in part", once: the map, the transcript, the student report and the story book's last pages.
+export const IN_PART_WORDS = 'In part means the lesson teaches some of what the standard asks and leaves the rest out.';
+// The order of two standards' codes, as a person looks one up: number by number and letter by letter, so 8.2D comes before 8.10C, a
+// short code before the longer one that opens the same way, K.2A.iv before K.2A.ix, and a code that opens with a letter before one that
+// opens with a number (K.1A before 113.1(b)(8)(A), Texas's order). Until pass ON most plans on the map listed the taught codes first, in
+// lesson order, and the transcript listed a course's codes as its lessons came, so nobody holding a code could find it.
+const ROMAN = { i: 1, v: 5, x: 10 };
+const romanValue = (t) => [...t.toLowerCase()].reduce((sum, ch, i, all) => sum + (ROMAN[ch] < (ROMAN[all[i + 1]] || 0) ? -ROMAN[ch] : ROMAN[ch]), 0);
+function codeParts(code) {
+  const s = String(code); const out = [];
+  for (const m of s.matchAll(/\d+|[A-Za-z]+/g)) {
+    const alone = /^$|[.\s]/.test(s[m.index - 1] || '') && /^$|[.\s]/.test(s[m.index + m[0].length] || '');
+    out.push(/\d/.test(m[0]) ? Number(m[0]) : (/^[ivx]+$/.test(m[0]) || (/^[IVX]+$/.test(m[0]) && alone)) ? romanValue(m[0]) : m[0].toLowerCase());
+  }
+  return out;
+}
+function partsOrder(x, y) {
+  for (let i = 0; i < Math.min(x.length, y.length); i++) { if (x[i] === y[i]) continue; if (typeof x[i] !== typeof y[i]) return typeof x[i] === 'string' ? -1 : 1; return x[i] < y[i] ? -1 : 1; }
+  return x.length - y.length;
+}
+export function byCode(a, b) { return partsOrder(codeParts(a), codeParts(b)); }
+// A list of rows in code order, each code taken apart once.
+export function inCodeOrder(rows) { return rows.map((row) => [codeParts(row.code), row]).sort((a, b) => partsOrder(a[0], b[0])).map(([, row]) => row); }
+// One plan as the map draws it: its rows of one framework in code order, and its count. Worked out once and kept, since the educator's
+// page redraws every second.
+const PLAN_KEPT = new WeakMap();
+export function planForMap(entry, fw) {
+  if (!PLAN_KEPT.has(entry)) PLAN_KEPT.set(entry, {});
+  const kept = PLAN_KEPT.get(entry);
+  if (!kept[fw]) { const rows = inCodeOrder(entry.standards.filter((st) => st.framework === fw)); kept[fw] = { rows, count: taughtCount(rows) }; }
+  return kept[fw];
+}
+// The rows of the map a filter shows: every one, those with a lesson, or those still waiting for one.
+export const MAP_SHOWS = [['all', 'All'], ['taught', 'Taught'], ['waiting', 'Not yet covered']];
+export function mapShows(show, row) { return show === 'taught' ? row.moduleIds.length > 0 : show === 'waiting' ? !row.moduleIds.length : true; }
+// The standards a page prints for a student's finished lessons or a story's lesson (the transcript, the student report and the story
+// book), in code order, each once, with its words and whether these lessons teach it in part. plans is the curriculum's list, fw the
+// state's framework, and moduleIds the lessons the line speaks of: a standard one of them teaches in part and another whole is whole.
+const LESSON_ROWS_KEPT = new WeakMap();
+export function standardsTaught(plans, fw, moduleIds) {
+  if (!LESSON_ROWS_KEPT.has(plans)) {   // each lesson's rows, gathered once for the whole curriculum
+    const byLesson = new Map(); for (const plan of plans) for (const row of plan.standards) for (const id of row.moduleIds) { if (!byLesson.has(id)) byLesson.set(id, []); byLesson.get(id).push(row); }
+    LESSON_ROWS_KEPT.set(plans, byLesson); }
+  const byLesson = LESSON_ROWS_KEPT.get(plans); const found = new Map();
+  for (const id of moduleIds) for (const row of byLesson.get(id) || []) { if (row.framework !== fw) continue;
+    const part = taughtInPart(row, [id]); const was = found.get(row.code); found.set(row.code, { code: row.code, text: row.text, part: was ? was.part && part : part }); }
+  return inCodeOrder([...found.values()]);
+}
+// A short equation in a standard's words held on one line, its spaces made no-break ones (pass ON, the screen read: grade 8's 8.5A broke
+// as "y" and "= kx"). Each side is taken with the plus, minus or times beside it, and an equation longer than 26 letters, more than a
+// narrow phone's line can hold, is held only around its equals sign. Only the spaces change.
+export function wholeEquations(text) {
+  const words = String(text).split(' '); const held = new Set(); const sign = (w) => /^[+\-−x·]$/.test(w || '');
+  const ends = (w) => /[,;:.]$/.test(w || '');
+  words.forEach((w, i) => { if (!/^[=≠]$/.test(w) || !i || i === words.length - 1) return; let a = i - 1; let b = i + 1;
+    while (a >= 2 && sign(words[a - 1]) && !ends(words[a - 2])) a -= 2;
+    while (b + 2 < words.length && !ends(words[b]) && sign(words[b + 1])) b += 2;
+    if (words.slice(a, b + 1).join(' ').length > 26) { a = i - 1; b = i + 1; }
+    for (let k = a; k < b; k++) held.add(k); });
+  return words.map((w, i) => (i === words.length - 1 ? w : `${w}${held.has(i) ? '\u00A0' : ' '}`)).join('');
 }
 // The course a lesson is from, said inside a sentence (pass NR, the screen read's MUST FIX 2, EARMARKS A155): its grade as
 // gradeInSentence says it and its subject in lower case, "fourth grade history", the words the report's summary uses for a course; an
@@ -61794,6 +61952,17 @@ export function studentIdleOver(lastActiveAt, now) {
   if (!Number.isFinite(last) || !Number.isFinite(at) || at < last) return true;
   return at - last >= STUDENT_IDLE_MS;
 }
+// How long an educator has been quiet, in milliseconds, at now, with a print open or just closed (pass ON). In plain terms: the
+// educator's page asks for the PIN again after a quiet minute, and a print stopped the taps it listens for: printing the standards map
+// took over a minute on a slow machine, and the educator came back to the PIN screen. While a print is open nobody is quiet, and
+// when it closes the minute starts again. Some phones never say that a print has closed, so a print counts for EDUCATOR_PRINT_MS at most
+// and the minute runs from there; a tap ends it sooner, since the screens clear the print at any touch. lastActiveAt is the last tap,
+// openedAt when the print opened (null with none open), closedAt when the last one closed.
+export const EDUCATOR_PRINT_MS = 10 * 60 * 1000;
+export function educatorQuietFor(lastActiveAt, now, openedAt = null, closedAt = null) {
+  if (openedAt && now - openedAt < EDUCATOR_PRINT_MS) return 0;
+  return Math.max(0, now - Math.max(lastActiveAt || 0, closedAt || 0, openedAt ? openedAt + EDUCATOR_PRINT_MS : 0));
+}
 // The time a student's quiet is counted from at now: the last activity, or now when the clock reads earlier than it (a clock moved
 // back), so a clock set back never makes a child at the screen quiet too long.
 export function quietStart(lastActiveAt, now) {
@@ -66167,12 +66336,12 @@ export function bookPages(chapters, courseStory, hasArt, masteryStory = null) {
 // first heading (title and subtitle), a later heading, a story's title line with its gap, one line of 13px text, the gap
 // above each standard, and how many characters fit a line (a line held about 97; 90 keeps a margin). Before pass MA the list
 // was one sheet, and pre-K 4 First Steps' list ran past the bottom of it, cutting the last stories and the page number.
-// note is the sentence the first sheet may carry under its heading on an edition ahead of the classrooms (curriculum.mjs,
-// newerEditionNote); its lines are counted into that sheet's heading.
+// note is what the first sheet may carry under its heading, on an edition ahead of the classrooms (curriculum.mjs, newerEditionNote)
+// and on what in part means (IN_PART_WORDS); its lines are counted into that sheet's heading. A row's list is standardsTaught's.
 export const STANDARDS_PAGE = { room: 8.4, head: 1.0, more: 0.8, title: 0.354, line: 0.198, gap: 0.021, perLine: 90 };
 export function standardsSheets(rows, note = '') {
   const P = STANDARDS_PAGE;
-  const cost = (r) => P.title + r.list.reduce((sum, st) => sum + P.gap + Math.ceil((String(st.code).length + 1 + String(st.text).length) / P.perLine) * P.line, 0);
+  const cost = (r) => P.title + r.list.reduce((sum, st) => sum + P.gap + Math.ceil((String(st.code).length + (st.part ? ' (in part)'.length : 0) + 1 + String(st.text).length) / P.perLine) * P.line, 0);
   const sheets = []; let sheet = { rows: [], used: P.head + Math.ceil(note.length / P.perLine) * P.line };
   rows.forEach((r) => { if (sheet.rows.length && sheet.used + cost(r) > P.room) { sheets.push(sheet); sheet = { rows: [], used: P.more }; } sheet.rows.push(r); sheet.used += cost(r); });
   if (sheet.rows.length) sheets.push(sheet);

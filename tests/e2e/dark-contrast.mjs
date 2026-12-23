@@ -136,6 +136,10 @@ const printedWords = async (theme) => {
   for (const s of ['educator-report', 'standards-map']) {
     await keepAlive(); await page.evaluate((name) => window.__eduTest.goTo(name), s);
     if (!(await opened(s))) { ok(`${s} opened to be printed in the ${theme} theme`, false); continue; }
+    // The map prints its counts and what is open (pass ON), so grade 8's five subjects are opened: whole, in part and not yet covered.
+    if (s === 'standards-map') { const head = page.getByRole('button', { name: /^Grade 8 \d+ of/ }); if (await head.getAttribute('aria-expanded') === 'false') await head.click(); await page.evaluate(() => { for (const b of document.querySelectorAll('.edu-map button[aria-label^="Grade 8"][aria-expanded="false"]')) b.click(); }); await page.waitForTimeout(200);
+      const faint = await audit(); const rows = await page.evaluate(() => document.querySelectorAll('.edu-map-row').length);   // a grade stays open from one theme to the next
+      ok(`the standards map with grade 8 open reads in the ${theme} theme`, faint.length === 0 && rows > 200, JSON.stringify({ rows, faint: faint.slice(0, 4) })); }
     await page.setViewportSize({ width: 816, height: 1056 }); await page.emulateMedia({ media: 'print' }); await page.waitForTimeout(200);
     const fails = await audit(); const onPaper = squash(await page.evaluate(() => document.body.innerText));
     await page.emulateMedia({ media: 'screen' }); await page.setViewportSize({ width: 1280, height: 900 }); await page.waitForTimeout(150);

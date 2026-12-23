@@ -1213,7 +1213,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
 // educator to an adopted outcome of another meaning.
 { const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const { frameworkName } = await import('../src/curriculum.mjs');
   const named = frameworkName('TEKS', 'PK3') === 'Texas Prekindergarten Guidelines, 2027 recommendations, not yet adopted by TEA' && frameworkName('CCSS', 'PK4') === 'Head Start Early Learning Outcomes Framework' && frameworkName('TEKS', 'K') === 'Texas Essential Knowledge and Skills' && frameworkName('CCSS', '5') === 'Common Core State Standards';
-  ok("the transcript names a pre-K course's frameworks as the guidelines and Head Start's framework, and a grade's as TEKS or the Common Core", named && /<strong>Standards satisfied<\/strong> \(\{frameworkName\(frameworkForState\(stateCode \|\| 'CA'\), c\.grade\)\}\)/.test(ui)); }
+  ok("the transcript names a pre-K course's frameworks as the guidelines and Head Start's framework, and a grade's as TEKS or the Common Core", named && /<strong>Standards taught<\/strong> \(\{frameworkName\(frameworkForState\(stateCode \|\| 'CA'\), c\.grade\)\}\)/.test(ui)); }
 // A game head holds still through a board (round three of pass MR, the alignment read: Build the Fund's "Fund minus loan", the loan
 // game's "Interest paid", Split the Search's "Looks so far" and Teach the Robot's "Lessons" changed with every tap outside HeadRoom,
 // so on a narrow phone the head could wrap mid-round and drop the board, the fault HeadRoom was made for). Every value written in a
@@ -1969,7 +1969,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   // SHOULD CONSIDER 7: the countdown line itself, run on a clock: a touch at T read 2.5 seconds late by the tick, and mid-minute with the
   // tick a second behind.
   const lineOf = (src) => (/^ {2}const logoutIn = .*$/m.exec(src) || [''])[0];
-  const countdown = (line, nowMs, tickMs, touchMs) => vm.runInNewContext(`${line}; logoutIn`, { onEducatorScreen: true, tourStep: -1, EDUCATOR_IDLE_MS: 60000, lastActive: touchMs, now: tickMs, Date: { now: () => nowMs }, Math });
+  const countdown = (line, nowMs, tickMs, touchMs) => vm.runInNewContext(`${line}; logoutIn`, { onEducatorScreen: true, tourStep: -1, EDUCATOR_IDLE_MS: 60000, lastActive: touchMs, now: tickMs, Date: { now: () => nowMs }, Math, educatorQuietFor: L.educatorQuietFor, printTimes: { current: { openedAt: null, closedAt: null } } });   // the quiet is counted by logic since pass ON, with no print open here
   const T = 1700000000000;
   const chipHolds = (src) => { const line = lineOf(src); return !!line && countdown(line, T + 5, T - 2500, T) === 60 && countdown(line, T + 30500, T + 29000, T) === 30 && countdown(line, T + 59999, T + 59000, T) === 1 && countdown(line, T + 60000, T + 60000, T) === 0; };
   // SHOULD CONSIDER 4 and MUST FIX 2: each place's wrap.
@@ -1990,8 +1990,8 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
     "Who Needs Help's summary line without WholeNames": swap(ui, '<WholeNames text={line} names={classRows.map((r) => r.label)} />', '{line}'),
     "WholeNames' span without nowrap (near miss)": swap(ui, "<span key={i} data-whole-name=\"\" style={{ whiteSpace: 'nowrap' }}>{part}</span>", '<span key={i} data-whole-name="">{part}</span>'),
     '"Practice reviews:" as a plain line between rules': swap(ui, "        else if (headingAlone(part)) inner = <p data-note-heading=\"\" style={{ ...heading, margin: 0 }}>{part.replace(/:$/, '')}</p>;\n", ''),
-    "the chip's old count, from the tick": swap(ui, '(EDUCATOR_IDLE_MS - (Date.now() - lastActive)) / 1000)', '(EDUCATOR_IDLE_MS - (now - lastActive)) / 1000)'),
-    "the chip's tick count capped at 60 (near miss)": swap(ui, 'Math.max(0, Math.ceil((EDUCATOR_IDLE_MS - (Date.now() - lastActive)) / 1000))', 'Math.min(60, Math.max(0, Math.ceil((EDUCATOR_IDLE_MS - (now - lastActive)) / 1000)))'),
+    "the chip's old count, from the tick": swap(ui, '(EDUCATOR_IDLE_MS - educatorQuietFor(lastActive, Date.now(), printTimes.current.openedAt, printTimes.current.closedAt)) / 1000)', '(EDUCATOR_IDLE_MS - (now - lastActive)) / 1000)'),
+    "the chip's tick count capped at 60 (near miss)": swap(ui, 'Math.max(0, Math.ceil((EDUCATOR_IDLE_MS - educatorQuietFor(lastActive, Date.now(), printTimes.current.openedAt, printTimes.current.closedAt)) / 1000))', 'Math.min(60, Math.max(0, Math.ceil((EDUCATOR_IDLE_MS - (now - lastActive)) / 1000)))'),
     ...Object.fromEntries(Object.entries(WRAPS).map(([name, w]) => [`${name} without its wrap`, swap(ui, w, w.replace(/, textWrap: '(?:balance|pretty)'| style=\{\{ textWrap: 'balance' \}\}/, ''))])),
   };
   const now = holds(ui);

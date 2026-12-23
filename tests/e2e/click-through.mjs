@@ -421,7 +421,8 @@ ok('a question opens over the page rather than pushing it down', t.includes('For
   await page.setViewportSize(wasVp); await page.waitForTimeout(300);
   ok('scrolled to its end, no word or button of the open sheet lies under the chip in its last ten seconds, read at 375 by 667 where the sheet is taller than the screen (round one\'s screen read, pass NK; the sheet with its own 24 pixels at its foot, planted, caught)', tall && under.length === 0 && plantFoot === true, { tall, under, plantFoot });
   await page.mouse.move(5, 5); await page.mouse.move(9, 9); await page.waitForTimeout(1300);
-  ok('a touch puts the chip back to the whole minute, hidden again while the sheet is open (pass NK)', (await look()).chip === '0'); }
+  const touched = await look();
+  ok('a touch puts the chip back to the whole minute, hidden again while the sheet is open (pass NK)', touched.chip === '0', touched); }
 const voiceButtons = await Promise.all(['Frederick', 'Chloe', 'Georgette', 'Mike'].map((n) => page.getByRole('button', { name: new RegExp(`^${n}$`) }).count()));
 ok('the four voices are listed by name, each a button, label and words hidden until asked for', voiceButtons.every((c) => c === 1) && !t.includes('A scientist') && !(await page.getByText('The Scientist', { exact: true }).isVisible()) && !(await page.getByText('The amount of cookie is exactly the same').isVisible().catch(() => false)));
 await page.getByRole('button', { name: /^Frederick$/ }).click();
@@ -991,42 +992,66 @@ await tap('Standards map');
 await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'standards-map');
 t = await text();
 // Each grade is one closed, counted row; opening it shows the subject dropdowns, closed in turn (2026-09-20).
-ok('the standards map shows one closed row per grade with a coverage count', t.includes('Standards map') && (await page.getByRole('button', { name: /^Kindergarten \d+ of \d+ covered/ }).count()) === 1 && !(await page.getByRole('button', { name: /^Kindergarten Math/ }).first().isVisible().catch(() => false)) && !(await page.getByText('Covered by:').first().isVisible().catch(() => false)));
-await page.getByRole('button', { name: /^Kindergarten \d+ of \d+ covered/ }).click();
+ok('the standards map shows one closed row per grade with a coverage count', t.includes('Standards map') && (await page.getByRole('button', { name: /^Kindergarten \d+ of \d+ have a lesson/ }).count()) === 1 && !(await page.getByRole('button', { name: /^Kindergarten Math/ }).first().isVisible().catch(() => false)) && !(await page.getByText('Taught by:').first().isVisible().catch(() => false)));
+// What a closed grade holds is not drawn (pass ON), so the page opens quickly with every standard of the state on it.
+ok('a closed grade draws none of its standards, and the page says once what in part means', (await page.evaluate(() => document.querySelectorAll('.edu-map-row').length)) === 0 && (await page.locator('[data-in-part-note]').count()) === 1);
+await page.getByRole('button', { name: /^Kindergarten \d+ of \d+ have a lesson/ }).click();
 ok('opening a grade shows one closed dropdown per subject', await page.getByRole('button', { name: /^Kindergarten Math/ }).first().isVisible());
 await page.getByRole('button', { name: /^Kindergarten Math/ }).click();
 ok('opening a grade lists its standards with codes and the modules covering them', await page.getByText('K.2A').first().isVisible());
 // Pre-K is counted against every outcome (pass MS, Mikey's answer to Q76, "Q76 - C"): for a Texas educator its row counts all 123 of
 // pre-K 3's 2027 outcomes and says it is still being written, its plans are the guidelines' domains, and an untaught outcome shows as
 // not yet covered.
-{ const head = page.getByRole('button', { name: /^Pre-K 3 \d+ of 123 covered/ });
+{ const head = page.getByRole('button', { name: /^Pre-K 3 \d+ of 123 have a lesson, \d+ of them in part/ });
   const writing = (await head.count()) === 1 && /Still being written/.test(await head.first().textContent());
   await head.first().click(); await page.waitForTimeout(200);
   await page.getByRole('button', { name: 'Pre-K 3 Fine Arts', exact: true }).click(); await page.waitForTimeout(200);
   const open = await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find((x) => x.getAttribute('aria-label') === 'Pre-K 3 Fine Arts'); const box = b && b.nextElementSibling; return box ? { code: box.textContent.includes('PK3.VIII.A.1'), notYet: box.textContent.includes('Not yet covered') } : null; });
   ok('pre-K 3 is counted against all 123 of its outcomes, still being written, its domains listed and an untaught outcome not yet covered (Q76)', writing && !!open && open.code && open.notYet, { writing, open }); }
 ok('a print button sits at the foot of the map', (await page.getByRole('button', { name: 'Print standards map' }).count()) === 1);
+// In part, the order, the filter and one grade's print (pass ON): grade 8 Reading holds rows taught in part and rows waiting. Its codes
+// stand in order, Taught and Not yet covered each show their own rows, no code breaks across two lines on a phone, and Print this grade
+// opens the print once with the whole grade on paper and nothing more on the screen; the next tap puts the page back.
+{ const was = page.viewportSize(); await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => { window.__realPrint = window.print; window.__prints = 0; window.print = () => { window.__prints += 1; }; });
+  await page.getByRole('button', { name: /^Grade 8 \d+ of/ }).click(); await page.getByRole('button', { name: 'Grade 8 Reading', exact: true }).click(); await page.waitForTimeout(200);
+  const read = () => page.evaluate(() => { const box = [...document.querySelectorAll('.edu-map-plan')].find((p) => p.querySelector('button[aria-label="Grade 8 Reading"]')); const rows = [...box.querySelectorAll('.edu-map-row')].filter((r) => r.offsetParent);
+    return { n: rows.length, kinds: rows.map((r) => r.querySelector('[data-map-taught]').dataset.mapTaught), says: [...new Set(rows.map((r) => r.querySelector('[data-map-taught]').textContent.split(':')[0]))], codes: rows.map((r) => r.querySelector('[data-code]').textContent), broken: rows.filter((r) => r.querySelector('[data-code]').getClientRects().length > 1).length, wide: document.documentElement.scrollWidth - innerWidth }; });
+  const all = await read(); const show = page.getByRole('group', { name: 'Which standards to show for Grade 8 Reading' });
+  await show.getByRole('button', { name: 'Taught', exact: true }).click(); const taught = await read(); await show.getByRole('button', { name: 'Not yet covered', exact: true }).click(); const waiting = await read();
+  const num = (c) => { const m = c.match(/^8\.(\d+)([A-Z]?)/); return Number(m[1]) * 100 + (m[2] ? m[2].charCodeAt(0) : 0); };
+  ok('an open subject lists its codes in order, says Taught in part by where its lessons teach a part, and narrows to what is taught or what waits (pass ON)', all.says.includes('Taught in part by') && all.says.includes('Not yet covered') && all.codes.every((c, i) => !i || num(all.codes[i - 1]) <= num(c)) && all.broken === 0 && all.wide <= 0
+    && taught.n > 0 && taught.kinds.every((k) => k !== 'none') && waiting.n > 0 && waiting.kinds.every((k) => k === 'none') && taught.n + waiting.n === all.n, JSON.stringify({ all: { ...all, kinds: all.n, codes: all.codes.slice(0, 5) }, taught: taught.n, waiting: waiting.n }));
+  const seen = () => page.evaluate(() => ({ prints: window.__prints, rows: [...document.querySelectorAll('.edu-map-row')].filter((r) => r.offsetParent).length, heads: [...document.querySelectorAll('.edu-map-grade')].filter((g) => g.offsetParent).length, sum: !!document.querySelector('[data-map-summary]') }));
+  const before = await seen(); await page.getByRole('button', { name: 'Print this grade: Grade 8' }).click(); await page.waitForTimeout(200); const during = await seen();
+  await page.emulateMedia({ media: 'print' }); await page.waitForTimeout(150); const paper = await seen(); await page.emulateMedia({ media: 'screen' }); await page.mouse.click(8, 400); await page.waitForTimeout(150); const later = await seen();
+  ok('Print this grade prints that grade alone and whole, once, the screen as it was, and the next tap puts the page back (pass ON)', before.prints === 0 && during.prints === 1 && during.rows === before.rows && paper.heads === 1 && paper.rows > 200 && !paper.sum && later.sum && later.prints === 1, JSON.stringify({ before, during, paper, later }));
+  await page.getByRole('button', { name: 'Print standards map' }).click(); const whole = await seen(); await page.evaluate(() => { window.print = window.__realPrint; }); if (was) await page.setViewportSize(was);
+  ok('the foot button prints the whole map\'s counts and what is open', whole.prints === 2 && whole.sum, JSON.stringify(whole)); }
 // The electives' rows each have a name of their own (round three's screen read, pass MS: grade 6's and grade 9's health and their
 // sexual health electives shared one key and one name, "Grade 6 Health", so a tap opened both, and grade 3's two Art courses the
 // same); twin rows are named by their courses.
 { const rowNames = () => page.evaluate(() => [...document.querySelectorAll('button[aria-expanded][aria-label]')].map((b) => b.getAttribute('aria-label')).filter((n) => /^(Pre-K|Kindergarten|Grade|College)/.test(n)));
-  const coreNames = await rowNames();
+  // A closed grade's subjects are not drawn (pass ON), so every grade is opened before its rows are read.
+  const openAll = async () => { await page.evaluate(() => { for (const b of document.querySelectorAll('.edu-map button[aria-expanded="false"]:not([aria-label])')) b.click(); }); await page.waitForTimeout(250); };
+  await openAll(); const coreNames = await rowNames();
   const kind = page.getByRole('group', { name: 'Core courses or electives' }).getByRole('button', { name: 'Electives', exact: true });
   if (await kind.count()) { await kind.first().click(); await page.waitForTimeout(250); }
-  const names = await rowNames();
+  await openAll(); const names = await rowNames();
   const twice = [...names.filter((n, i) => names.indexOf(n) !== i), ...coreNames.filter((n, i) => coreNames.indexOf(n) !== i)];
   if (!(coreNames.length >= 20 && names.length >= 10 && twice.length === 0 && names.includes('Grade 6 Health: Growing up Healthy') && names.includes('Grade 6 Health: Healthy Choices'))) console.log('  (elective rows:', JSON.stringify({ count: names.length, twice, some: names.slice(0, 40) }), ')');
   ok('every row on the map, core and elective, has a name of its own, so a tap opens one (pass MS, round three\'s screen read)', coreNames.length >= 20 && names.length >= 10 && twice.length === 0 && names.includes('Grade 6 Health: Growing up Healthy') && names.includes('Grade 6 Health: Healthy Choices'), JSON.stringify({ count: names.length, twice }));
   const core = page.getByRole('group', { name: 'Core courses or electives' }).getByRole('button', { name: 'Core', exact: true });
   if (await core.count()) { await core.first().click(); await page.waitForTimeout(250); } }
 // Printed on a letter sheet the map carries no page stars (round one's screen check, pass MS: the screen's speckle printed on every
-// sheet), the sources it prints name no pass, and no word keeps the screen's backing (the dark theme printed Back to Classroom as dark
-// words on a dark bar).
-{ const was = page.viewportSize(); await page.setViewportSize({ width: 816, height: 1056 }); await page.emulateMedia({ media: 'print' }); await page.waitForTimeout(150);
-  const printed = await page.evaluate(() => ({ stars: [...document.querySelectorAll('.edu-page-stars')].map((s) => getComputedStyle(s).display), notes: /\bpass [A-Z]{2}\b|docs\//.test(document.querySelector('#root').innerText), sources: document.querySelector('#root').innerText.split('\n').filter((l) => /word for word|Adopted/.test(l)).length, back: (() => { const x = [...document.querySelectorAll('button, a')].find((y) => y.textContent.trim() === 'Back to Classroom'); return x ? getComputedStyle(x).backgroundColor : null; })(), theme: document.documentElement.getAttribute('data-theme') }));
+// sheet), the sources it prints name no pass, and Back to Classroom, the screen's own link, is not printed since pass ON (the dark theme
+// had printed it as dark words on a dark bar).
+{ const was = page.viewportSize(); await page.evaluate(() => { for (const b of [...document.querySelectorAll('.edu-map button[aria-label][aria-expanded="false"]')].slice(0, 16)) b.click(); }); await page.waitForTimeout(200);   // sixteen subjects open, so their source lines print
+  await page.setViewportSize({ width: 816, height: 1056 }); await page.emulateMedia({ media: 'print' }); await page.waitForTimeout(150);
+  const printed = await page.evaluate(() => ({ stars: [...document.querySelectorAll('.edu-page-stars')].map((s) => getComputedStyle(s).display), notes: /\bpass [A-Z]{2}\b|docs\//.test(document.querySelector('#root').innerText), sources: document.querySelector('#root').innerText.split('\n').filter((l) => /word for word|Adopted/.test(l)).length, back: (() => { const x = [...document.querySelectorAll('button, a')].find((y) => y.textContent.trim() === 'Back to Classroom'); return x ? getComputedStyle(x).display : null; })(), theme: document.documentElement.getAttribute('data-theme') }));
   await page.emulateMedia({ media: 'screen' }); if (was) await page.setViewportSize(was); await page.waitForTimeout(150);
-  if (!(printed.stars.length > 0 && printed.stars.every((d) => d === 'none') && !printed.notes && printed.sources > 10 && /^rgba\(0, 0, 0, 0\)$/.test(printed.back || ''))) console.log('  (printed map:', JSON.stringify(printed), ')');
-  ok('the printed map carries no page stars, its sources name no pass, and its link keeps no dark backing (pass MS, round one\'s screen check)', printed.stars.length > 0 && printed.stars.every((d) => d === 'none') && !printed.notes && printed.sources > 10 && /^rgba\(0, 0, 0, 0\)$/.test(printed.back || '')); }
+  if (!(printed.stars.length > 0 && printed.stars.every((d) => d === 'none') && !printed.notes && printed.sources > 10 && printed.back === 'none')) console.log('  (printed map:', JSON.stringify(printed), ')');
+  ok('the printed map carries no page stars, its sources name no pass, and its link back stays off paper (pass MS, round one\'s screen check; the link since pass ON)', printed.stars.length > 0 && printed.stars.every((d) => d === 'none') && !printed.notes && printed.sources > 10 && printed.back === 'none'); }
 await tap('Back to Classroom');
 // An Elementary student with no early-years work gets the regular progress page
 await tap('Add someone new');

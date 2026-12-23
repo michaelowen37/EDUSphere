@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs';
 import { CURRICULUM, FRAMEWORKS, STATES, coverageReport, frameworkForState } from '../src/curriculum.mjs';
 
 let pass = 0, fail = 0;
-const ok = (name, cond) => { if (cond) { pass++; console.log('PASS -', name); } else { fail++; console.log('FAIL -', name); } };
+// A failing check prints what it found after its name (the third word given here, which was read by nobody until pass ON).
+const ok = (name, cond, found = '') => { if (cond) { pass++; console.log('PASS -', name); } else { fail++; console.log('FAIL -', name, found ? `(${String(found).slice(0, 600)})` : ''); } };
 
 const { rows, orphans } = coverageReport(L.MODULES);
 
@@ -436,7 +437,7 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
 // of every Texas plan from kindergarten to grade 12: each row's code is cited in the lesson's line, each cited code of its sections has a
 // row that names the lesson, the words after a code are TEA's, one code at a time, and a code taught in part says what the lesson teaches
 // and what it leaves out. All were settled in the pass that found them, so none is let through. A code named with no words after it
-// reads as taught whole; 25 lessons still name some that way, and that list may only shrink. (Social studies' plans have a check of their own.)
+// reads as taught whole; 23 lessons still name some that way, and that list may only shrink. (Social studies' plans have a check of their own.)
 // Planted, each caught: a lesson put on a row its line does not cite, a lesson taken off a row it cites, a standard reworded, one
 // description for two codes, a part that hides what it leaves out, a wrong subsection in a line, and quarter-hours' line and row as they
 // stood (cited whole, on no row); and a line that names another grade's code in passing, passed.
@@ -445,10 +446,10 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   const lines = new Map(L.MODULES.map((m) => [m.id, (m.sources || []).join(' ')])); const read = (change = {}, over = plans) => T.lineProblems(over, (id) => change[id] || lines.get(id) || '', L.COURSES, saved);
   const BARE = ['a-day-on-the-farm-k', 'research-paper', 'personal-essay', 'letter-to-an-editor', 'informational-piece', 'opinion-essay-5', 'argument-with-evidence', 'compare-and-contrast', 'narrative-with-dialogue', 'literary-analysis',
     'sourced-argument', 'reflective-essay', 'summary-and-response', 'explanatory-essay', 'argument-with-a-counterclaim', 'analysis-paragraph', 'narrative-with-a-turn', 'synthesis-essay', 'op-ed', 'literary-argument', 'animals-on-a-farm',
-    'what-agriculture-is', 'running-a-farm', 'animals-and-food', 'soil-and-plants'];
+    'what-agriculture-is', 'animals-and-food'];
   const now = read(); const bareNow = [...new Set(now.bare)]; const unlisted = bareNow.filter((id) => !BARE.includes(id)); const worded = BARE.filter((id) => !bareNow.includes(id));
   ok(`every lesson's sources line and its rows agree in every Texas plan, and quote TEA's words (pass ON; ${now.lessons} lessons, ${now.quotes} quotes; ${now.bare.length} codes in ${bareNow.length} lessons named with no words, a list that may only shrink)`,
-    now.problems.length === 0 && now.lessons >= 440 && now.quotes >= 890 && now.bare.length <= 46 && !unlisted.length && !worded.length, [...now.problems.map((x) => `${x.id} ${x.what}`), ...unlisted.map((id) => `${id} names a code with no words after it`), ...worded.map((id) => `${id} quotes every code now: take it off BARE`)].slice(0, 6).join(' | '));
+    now.problems.length === 0 && now.lessons >= 440 && now.quotes >= 909 && now.bare.length <= 33 && !unlisted.length && !worded.length, [...now.problems.map((x) => `${x.id} ${x.what}`), ...unlisted.map((id) => `${id} names a code with no words after it`), ...worded.map((id) => `${id} quotes every code now: take it off BARE`)].slice(0, 6).join(' | '));
   if (now.problems.length) console.log(now.problems.map((x) => `${x.id} ${x.what}`).join('\n'));
   const moved = (code, how) => plans.map((p) => (p.standards.some((r) => r.code === code) ? { ...p, standards: p.standards.map((r) => (r.framework === 'TEKS' && r.code === code ? { ...r, moduleIds: how(r.moduleIds) } : r)) } : p));
   const line = (id, from, to) => { const t = lines.get(id); if (!t.includes(from)) return { [id]: 'the plant no longer fits its line' }; return { [id]: t.replace(from, () => to) }; };
@@ -519,21 +520,16 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
 // A lesson's sources name its NGSS and CSTA rows (pass ON's second fix round; the accuracy read A2's MUST 1 and S8). Every lesson
 // in a row of a plan filed under NGSS or CSTA names that row's code in its sources line, so row and line cannot say two different
 // standards. Until this round nothing held it: states-of-matter's row gave NGSS 5-PS1-3 while its line was read for 2-PS1-1, and
-// fair-examples sat in the CSTA 2-DA-09 row with a line that cites only 2-IC-21. NGSS_UNCITED lists the five rows on this tree
-// whose lessons' lines name another NGSS code (each waits for the next citations read: cite it, in part where it is, or take the
-// lesson off the row); the list may only shrink. Planted: states-of-matter's row as it stood, and fair-examples back in 2-DA-09,
+// fair-examples sat in the CSTA 2-DA-09 row with a line that cites only 2-IC-21. Five rows stood on a list here
+// until pass ON's second round of reads settled them (one named in its line, four lessons taken off), so none may again. Planted: states-of-matter's row as it stood, and fair-examples back in 2-DA-09,
 // each caught; the rows as they stand, passed.
 {
   const lineOf = new Map(L.MODULES.map((m) => [m.id, (m.sources || []).join(' ')]));
-  const NGSS_UNCITED = ['9 Science NGSS HS-LS1-3 protein-synthesis', '10 Science NGSS HS-PS3-2 reaction-types', '11 Science NGSS HS-PS3-3 work-and-power',
-    '11 Science NGSS HS-PS4-5 light-and-optics', '12 Science NGSS HS-ESS1-2 scale-of-the-universe'];
   // The lessons of one row whose lines leave its code out: "NGSS 2-PS1-1" is named as 2-PS1-1, "CSTA 2-IC-21" as 2-IC-21.
   const uncited = (p, row) => (/^(NGSS|CSTA) /.test(row.code) ? row.moduleIds.filter((id) => lineOf.has(id) && !new RegExp(`(?<![\\w-])${row.code.split(' ')[1].replace(/[.]/g, '\\.')}(?![\\w-])`).test(lineOf.get(id))).map((id) => `${p.grade} ${p.subject} ${row.code} ${id}`) : []);
   const found = CURRICULUM.flatMap((p) => p.standards.flatMap((row) => uncited(p, row)));
-  const off = found.filter((k) => !NGSS_UNCITED.includes(k)); const shrunk = NGSS_UNCITED.filter((k) => !found.includes(k));
   const rows = CURRICULUM.flatMap((p) => p.standards.filter((r) => /^(NGSS|CSTA) /.test(r.code)));
-  ok(`every lesson in an NGSS or CSTA row names that row's code in its sources, but ${NGSS_UNCITED.length} listed rows that may only shrink (pass ON's second fix round; ${rows.length} rows)`,
-    off.length === 0 && shrunk.length === 0 && rows.length >= 100, [...off, ...shrunk.map((k) => `${k} is cited now: take it off NGSS_UNCITED`)].slice(0, 6).join(' | '));
+  ok(`every lesson in an NGSS or CSTA row names that row's code in its sources (pass ON's second fix round; ${rows.length} rows)`, found.length === 0 && rows.length >= 100, found.slice(0, 6).join(' | '));
   const g3 = { grade: '3', subject: 'Science' }; const t6 = { grade: '6', subject: 'Technology' };
   const near = [uncited(g3, { code: 'NGSS 5-PS1-3', moduleIds: ['states-of-matter'] }), uncited(t6, { code: 'CSTA 2-DA-09', moduleIds: ['learning-from-examples', 'fair-examples'] })];
   const fine = [uncited(g3, { code: 'NGSS 2-PS1-1', moduleIds: ['states-of-matter'] }), uncited(t6, { code: 'CSTA 2-DA-09', moduleIds: ['learning-from-examples'] })];
@@ -728,8 +724,39 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   // that code's own words, which shows it is not this row's; a loose "in part" beside an unnamed code fails.
   const unread = pairs.filter(([, r, id]) => L.citedAs(lineOf(id), r.code, r.text) === 'unread'); const named = ([p, r, id]) => `${p.grade} ${r.code} ${id}`;
   const loose = (line) => /\bin part\b/.test(line.replace(/[\w.()-]*\d[\w.()-]* in part \(/g, ''));
-  console.log(`NOTE - rows counted as whole because the lesson's sources line says in part of another code and does not name the row's own: ${unread.length} (${unread.slice(0, 4).map(named).join('; ')}${unread.length > 4 ? '; and so on' : ''})`);
   ok('no Texas row is left unread, and a national one only where every "in part" in its lesson\'s line is another code\'s', unread.every(([, r, id]) => r.framework !== 'TEKS' && !loose(lineOf(id))) && loose('Aligned with 5.9G (a) and economics, in part.') && !loose('Aligned with 115.26(b)(2)(F) in part (a) and 5.9G in part (b).'), unread.filter(([, r, id]) => r.framework === 'TEKS' || loose(lineOf(id))).map(named).slice(0, 6).join(' | '));
+  // Every row's code is named in its lesson's line (c1's SHOULD 14). Some frameworks are named loosely and a person still reads them as
+  // cited, so this reading knows their forms: "National Health Education Standards, Standards 1, 2 and 6" for NHES Standard 2, "CASEL
+  // framework, Self-awareness", "NCSS Themes I and VII", an economics standard by its number, the APA's pillars by name. From kindergarten
+  // to grade 12 every row is named; 34 were not when c1 and fixer FZ read them, and each was named in its line or taken off its row.
+  // The college lines name their readiness outcomes by their document and not by code, and wait on EARMARKS L65, a count that may only shrink.
+  const FAMILIES = [['NHES', /National Health Education Standards/i], ['CEE', /National Content Standards in (?:K-12 )?Economics|Council for Economic Education national standards/i], ['CASEL', /CASEL/i], ['APA NSHSPC', /APA National Standards/i], ['NCSS', /NCSS/i]];
+  const literal = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const saysCode = (line, code) => { const last = code.slice(code.lastIndexOf(' ') + 1); const forms = [code.replace(/^PK[34]\./, '').replace(/^ELOF\.(.+)\.(\d+)$/, '$1 $2'), ...(last !== code && /\d/.test(last) && /[^\d]/.test(last) ? [last] : [])];
+    if (forms.some((f) => new RegExp(`(?<![\\w.(-])${literal(f)}(?![\\w(]|[.-]\\w)`, 'i').test(line))) return true;
+    const family = FAMILIES.find(([start]) => code.startsWith(`${start} `)); if (!family) return false; const at = line.search(family[1]); if (at < 0) return false;
+    return new RegExp(`(?<![\\w.])${literal(code.slice(family[0].length + 1).replace(/^(?:Standard|Theme) /, ''))}(?!\\w|[.-]\\w)`, 'i').test(line.slice(at).replace(family[1], '')); };
+  const unnamed = pairs.filter(([, r, id]) => !saysCode(lineOf(id), r.code)); const below = unnamed.filter(([p]) => p.grade !== 'C').map(named); const college = unnamed.length - below.length;
+  console.log(`NOTE - college rows whose lesson's line names their outcomes by the document and not by code: ${college} (EARMARKS L65)`);
+  const HEALTH = 'Aligned with TEKS 115.26(b)(18)(D) and the National Health Education Standards, Standards 1, 2 and 6.';
+  ok(`from pre-K to grade 12 every row's lesson names the row's code in its sources line, and college's ${college} that do not may only shrink (pass ON, c1's SHOULD 14)`, below.length === 0 && college <= 54, below.slice(0, 6).join(' | '));
+  ok('that reading catches count-to-5\'s line as it stood (K.CC.A.3), reaction-types\' (HS-PS3-2), a health standard the line leaves out and a code inside a longer one, and passes the loose forms',
+    !saysCode('Aligned with Texas TEKS K.2C (count) and Common Core K.CC.B.4 and K.CC.B.5.', 'K.CC.A.3') && !saysCode('Aligned with Texas TEKS Chem.9A (interpret) and NGSS HS-PS1-2.', 'NGSS HS-PS3-2') && !saysCode(HEALTH, 'NHES Standard 8') && !saysCode('Aligned with Common Core 1.NBT.B.2.b.', '1.NBT.B.2')
+    && ['NHES Standard 1', 'NHES Standard 2', 'NHES Standard 6'].every((c) => saysCode(HEALTH, c)) && saysCode('Aligned with the CASEL framework, self-awareness and self-management.', 'CASEL Self-management') && saysCode('Aligned with NCSS Themes I and VII.', 'NCSS Theme VII') && !saysCode('Aligned with NCSS Themes I and VII.', 'NCSS Theme II'));
+  // The forms "in part" may take (c1's CONSIDER 21): citedAs knows three, "CODE in part (", ", in part," and ", each in part,", and reads
+  // any other as whole, so a new form would be counted whole and nobody would see it. Five lines say another lesson teaches a thing in part.
+  const oddParts = (line) => line.replace(/\b(?:is|are) taught in part in [A-Z]/g, '').replace(/[\w.()-]*\d[\w.()-]*(?: \([A-Z][^()]*\))? in part \(/g, '').replace(/Standard \d+ in part \(/g, '').replace(/, (?:each )?in part,/g, '').match(/\b(?:in part|partly|partially)\b.{0,20}/g) || [];
+  const odd = L.MODULES.flatMap((m) => oddParts(lineOf(m.id)).map((t) => `${m.id}: ${t}`));
+  ok('every "in part" in a sources line is a form the reading knows, or says another lesson teaches it; and a new form is caught (at the end of a line, "in part since", "both in part", "partly")', odd.length === 0
+    && ['V.A.5 (counts), in part.', 'V.A.5 (counts), in part since the lesson stops at five.', 'V.A.5 (counts) and V.A.6 (sorts), both in part, since', 'V.A.5 (counts), partly.', 'Aligned, in part with 4.9D.iii (themes).'].every((t) => oddParts(t).length === 1)
+    && ['V.A.5 (counts), in part, since', '5.9G in part (a)', 'V.A.5 and V.A.6, each in part, since', 'the rest is taught in part in Two steps.'].every((t) => oddParts(t).length === 0), odd.slice(0, 6).join(' | '));
+  // "A and B, in part," speaks for B alone, so A is whole by that rule and no word of the line says so (c1's SHOULD 12; the lead fixed
+  // one-more-one-fewer, whose line meant both). Each such code was read by a person and stands here by name; a new one, or one that goes,
+  // stops this check until somebody reads which the line means. Planted: that lesson's "each in part" cut back to "in part".
+  const B_ALONE = ['PK3.V.D.1 red-and-blue', 'PK3.V.D.1 yellow-and-green', 'PK3.IX.B.1 three-dots', 'PK3.IX.B.2 three-dots', 'PK4.IX.B.2 connect-the-dots', 'PK4.IX.B.2 first-strokes', 'PK4.IX.B.2 draw-the-shapes'];
+  const bAlone = (change = {}) => [...new Set(pairs.filter(([p, r, id]) => { const l = change[id] || lineOf(id); return /^PK/.test(p.grade) && /, in part,/.test(l) && L.citedAs(l, r.code, r.text) === 'whole' && L.citedAs(l.replaceAll(', in part,', ', each in part,'), r.code, r.text) === 'part'; }).map(([, r, id]) => `${r.code} ${id}`))].sort();
+  const cut = bAlone({ 'one-more-one-fewer': lineOf('one-more-one-fewer').replace('each in part', 'in part') });
+  ok(`the ${B_ALONE.length} pre-K codes that are whole only because "A and B, in part" speaks for B are the ones a person has read, and one-more-one-fewer's line as it stood is caught`, bAlone().join() === [...B_ALONE].sort().join() && cut.filter((k) => !B_ALONE.includes(k)).join() === 'PK3.V.A.9 one-more-one-fewer', `${bAlone().join('; ')} | ${cut.join('; ')}`);
   const one = pairs.find(([p, r, id]) => p.grade === '5' && L.citedAs(lineOf(id), r.code, r.text) === 'part' && lineOf(id).includes(`${r.code} in part (`));
   const taken = lineOf(one[2]).replace(`${one[1].code} in part (`, `${one[1].code} (`).replace(/; this lesson[^)]*/g, ''); const count = lineOf('one-and-two');
   const math = 'Aligned with 1.9A in part (describe and measure the flag; this lesson teaches the flag, and leaves out measuring), with grade 1 math 1.9A (define money earned as income).';
@@ -753,16 +780,64 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   // mastery changes when a line says in part.
   const taughtBy = L.standardsTaught(CURRICULUM, 'TEKS', L.getCourse('history-5').modules.map((m) => m.id)); const codes = taughtBy.map((x) => x.code);
   const ev = L.getCourse('history-5').modules.flatMap((m) => ['2026-10-01', '2026-10-09', '2026-11-20'].map((d) => L.makeAttemptEvent({ moduleId: m.id, seed: 1 }, Array.from({ length: L.moduleRules(m.id).questions || 5 }, () => ({ correct: true, ms: 3000 })), null, `${d}T10:00:00.000Z`, `${d}T10:00:00.000Z`)));
-  const steady = (r) => JSON.stringify(r, (k, v) => (k === 'generatedAt' ? undefined : v)); const mod = L.getModule(partId); const was = mod.sources; const reads = () => [steady(L.buildReport('S', ev)), steady(L.buildTranscript('S', ev)), JSON.stringify(L.deriveProgress(ev))].join(); const before = reads(); mod.sources = ['Aligned with everything, in part.']; const after = reads(); mod.sources = was;
-  const readers = logic.split('\n').filter((l) => /\b(?:citedAs|taughtInPart|lessonsOfRow|standardsTaught|taughtCount|planForMap)\(/.test(l) && !/^(?:export )?function /.test(l) && !/^\s*(?:\/\/|return JSON)/.test(l));
-  const a = logic.indexOf('// ---------- Whole or in part:'); const b = logic.indexOf('export function wholeEquations'); const inside = logic.slice(a, b);
+  // The logic is loaded twice more, each time new, and in the second every lesson's line is changed before anything reads one: lessonsOfRow
+  // keeps a row's reading the first time it is asked, so a line changed later would be read as it was (c1's SHOULD 11).
+  const steady = (r) => JSON.stringify(r, (k, v) => (k === 'generatedAt' ? undefined : v)); const reads = (M) => [steady(M.buildReport('S', ev)), steady(M.buildTranscript('S', ev)), JSON.stringify(M.deriveProgress(ev))].join();
+  const M1 = await import('../src/logic.mjs?lines=as-they-stand'); const M2 = await import('../src/logic.mjs?lines=none-in-part'); for (const m of M2.MODULES) m.sources = ['Aligned with nothing.'];
+  const seesLines = (M) => M.taughtInPart(inPart); const changed = seesLines(M1) && !seesLines(M2);
+  // And no line of the logic outside the section names one of its readers, so a new reader, however it is written, stops this check.
+  const READERS = /\b(?:citedAs|taughtInPart|lessonsOfRow|standardsTaught|taughtCount|taughtByWords|planForMap|CITED_KEPT|PLAN_KEPT|LESSON_ROWS_KEPT)\b/;
+  const strayReaders = (text) => { const a = text.indexOf('// ---------- Whole or in part:'); const b = text.indexOf('export function wholeEquations'); return a < 0 || b < a ? ['no section'] : `${text.slice(0, a)}\n${text.slice(b)}`.split('\n').filter((l) => READERS.test(l.replace(/\/\/.*$/, ''))); };
+  const stray = strayReaders(logic); const beside = (code) => strayReaders(logic.replace('export function buildTranscript(', () => `${code}\nexport function buildTranscript(`)).length;
   ok('a transcript lists each code once, in order, some in part and some whole; and mastery, the report and the transcript\'s own record are the same whatever a sources line says',
-    codes.length > 10 && new Set(codes).size === codes.length && codes.every((c, i) => !i || L.byCode(codes[i - 1], c) < 0) && taughtBy.some((x) => x.part) && taughtBy.some((x) => !x.part) && before === after && readers.length > 3 && readers.every((l) => inside.includes(l)));
+    codes.length > 10 && new Set(codes).size === codes.length && codes.every((c, i) => !i || L.byCode(codes[i - 1], c) < 0) && taughtBy.some((x) => x.part) && taughtBy.some((x) => !x.part) && changed && reads(M1) === reads(M2) && stray.length === 0, stray.slice(0, 4).join(' | '));
+  ok('that guard catches a reader outside the section written as a function on one line, as one whose return stands on a line of its own, and as a constant, and passes a comment that names one',
+    beside('export function c1Reads(row) { return taughtInPart(row) ? 0 : 1; }') === 1 && beside('export function c1Reads(row) {\n  return JSON.stringify(taughtInPart(row));\n}') === 1 && beside('const c1Reads = taughtInPart;') === 1 && beside("// A row's list is standardsTaught's.") === 0);
+  // A code two of a student's lessons teach, one whole and one in part, is whole on the transcript (c1's SHOULD 10): a made plan of one
+  // row and two lessons. Planted: the function with its "both in part" turned into "either in part".
+  const twoOn = [{ grade: '5', subject: 'History', standards: [both] }]; const readsPart = (how, ids) => how(twoOn, both.framework, ids).map((x) => x.part).join();
+  const either = new Function(...['taughtInPart', 'inCodeOrder'], `const LESSON_ROWS_KEPT = new WeakMap(); return ${L.standardsTaught.toString().replace('was.part && part', 'was.part || part')}`)(L.taughtInPart, L.inCodeOrder);
+  ok('a code one lesson teaches whole and another in part is whole for a student who finished both, whichever comes first, and the rule turned round is caught', both.moduleIds.length === 2 && readsPart(L.standardsTaught, both.moduleIds) === 'false' && readsPart(L.standardsTaught, [...both.moduleIds].reverse()) === 'false'
+    && readsPart(L.standardsTaught, [partId]) === 'true' && readsPart(L.standardsTaught, [both.moduleIds[1]]) === 'false' && readsPart(either, both.moduleIds) === 'true');
   ok('a short equation in a standard holds to one line, and one longer than a narrow phone\'s line only around its equals sign', L.wholeEquations('in the form of y = kx.') === 'in the form of y\u00A0=\u00A0kx.' && L.wholeEquations('form y = mx + b, where b') === 'form y\u00A0=\u00A0mx\u00A0+\u00A0b, where b' && L.wholeEquations('circle (x - h + 100)² + (y - k + 200)² = r².').includes(' + (y') && L.wholeEquations('no equals here') === 'no equals here');
   // The pages ask the logic and say the old words nowhere, each says what in part means once, and a code never breaks across two lines.
   ok('the map, the transcript, the report and the story book ask the logic, say what in part means once each, and no longer say covered by or satisfies',
     !/Covered by:|Satisfies |Standards satisfied|satisfied<|Print this page for a coverage record/.test(ui) && (ui.match(/IN_PART_WORDS/g) || []).length === 4 && (ui.match(/data-in-part-note=/g) || []).length === 4 && (ui.match(/standardsTaught\(CURRICULUM/g) || []).length === 3
     && /function CodeWord[^\n]*whiteSpace: 'nowrap'/.test(ui) && !CUR.newerEditionNote('TEKS', L.MODULES.map((m) => m.id)).includes('between'));
+}
+// One threshold for whole and in part (pass ON's second round of reads, c1's SHOULD 7; the lead's rule, RULES-AUDIT's row on whole and in
+// part). In plain terms: a standard that asks the learner to do a thing (recite it, perform it, make it, listen to a sound) is in part
+// where the app never has the learner do it, and the line names the doing as what is left out; a standard that asks the learner to
+// identify, describe, explain or compare is whole where the lesson teaches it and its questions ask it. Until this round the same kind of
+// standard was whole on one line and in part three lines away. tools/teks-plans.mjs's asksDoing reads a standard's words for a doing
+// verb, and every Texas claim from kindergarten to grade 12 that says such a standard whole stands on one of the lists here, read by a
+// person: the things the app does have a learner do. A claim in part names the doing it leaves out, or stands on the second list, where
+// the doing is taught and something else is left out. Both lists may only shrink. Planted: first-aid's rescue steps said whole again, a
+// clause that hides the doing, and near misses that ask for no doing ("demonstrate an understanding", "draw conclusions").
+{
+  const T = await import('../tools/teks-plans.mjs');
+  const DONE_HERE = {
+    'writes each letter with a finger': ['K.2E tracing-letters', 'K.2E tracing-small-letters', 'K.2E tracing-more-letters', 'K.2E trace-slant-letters', 'K.2E tracing-bump-capitals', 'K.2E tracing-curve-capitals', 'K.2E tracing-small-circles', 'K.2E tracing-small-bumps', 'K.2E tracing-small-curls', '1.6C drawing-shapes'],
+    'writes the piece, in the app or on paper': ['4.12C opinion-paragraph', '4.12A narrative-paragraph', '8.11C evidence-paragraph', '8.11C full-essay', '5.12B informational-piece', '5.12C opinion-essay-5', '6.11C argument-with-evidence', '6.11B compare-and-contrast', '6.11A narrative-with-dialogue', 'E2.10C sourced-argument', 'E2.10B reflective-essay', 'E4.10B personal-essay', 'E4.10C letter-to-an-editor', '7.11B summary-and-response', '7.11B explanatory-essay', '7.11C argument-with-a-counterclaim', 'E1.10A narrative-with-a-turn', 'E3.10C synthesis-essay', 'E3.10C op-ed', 'E3.10E literary-argument'],
+    'works it out and answers': ['K.2I making-ten', 'K.3A joining-and-taking-away', 'K.2A.vi syllables', '1.3C the-equal-sign', '1.7B measuring-length', '3.3D building-fractions', '7.11A two-step-equations', '8.6B volume-of-cylinders', 'G.3A transformations', 'A.12D sequences', 'P.2B composite-functions', '127.672(d)(4)(B) counting-in-binary', '126.18(c)(5)(A) binary'],
+    'is asked to identify or describe, and the verb found is not the learner\'s': ['1.5A sun-moon-patterns', '117.208(c)(5)(B) judging-a-performance'],
+  };
+  const TAUGHT_DOING = ['K.2C count-to-5', 'K.2C count-to-10', '2.9G telling-time', '2.9G quarter-hours', '6.10A one-step-equations', '6.8B area-of-triangles', 'Chem.9A balancing-equations', '4.11B topic-sentences', '2.12A tell-a-story-2', '3.11B paragraph-shape', '3.12B explain-how', '3.12C give-a-reason', '5.12A personal-narrative-5', '113.3(b)(6)(C) then-and-now', '3.4F times-tables', '3.4K sharing-equally', '3.4K equal-groups'];
+  const lineOf = (id) => (L.getModule(id).sources || []).join(' '); const kept = Object.values(DONE_HERE).flat();
+  // One code's own words in the line, from its "in part (" to the bracket that closes it.
+  const clauseOf = (line, code) => { const spots = []; const mark = `${code.split(' ').pop()} in part (`; for (let i = line.indexOf(mark); i >= 0; i = line.indexOf(mark, i + 1)) { let deep = 1; let j = i + mark.length; for (; deep && j < line.length; j += 1) { if (line[j] === '(') deep += 1; else if (line[j] === ')') deep -= 1; } spots.push(line.slice(i + mark.length, j - 1)); } return spots; };
+  const read = (change = {}) => { const whole = new Set(); const hides = new Set(); let claims = 0;
+    for (const p of CURRICULUM) { if (PREK(p) || p.grade === 'C') continue; for (const r of p.standards) { if (r.framework !== 'TEKS' || !T.asksDoing(r.text)) continue;
+      for (const id of r.moduleIds) { claims += 1; const line = change[id] || lineOf(id); const name = `${r.code} ${id}`; if (L.citedAs(line, r.code, r.text) !== 'part') whole.add(name); else if (!clauseOf(line, r.code).some((c) => T.namesDoing(c))) hides.add(name); } } }
+    return { claims, whole: [...whole], hides: [...hides] }; };
+  const now = read(); const off = [...now.whole.filter((k) => !kept.includes(k)).map((k) => `${k} is said whole, and its standard asks for doing`), ...now.hides.filter((k) => !TAUGHT_DOING.includes(k)).map((k) => `${k} leaves out no doing`), ...kept.filter((k) => !now.whole.includes(k)).map((k) => `${k} is no longer whole: take it off DONE_HERE`), ...TAUGHT_DOING.filter((k) => !now.hides.includes(k)).map((k) => `${k} names the doing now: take it off TAUGHT_DOING`)];
+  if (off.length) console.log(off.join('\n'));
+  ok(`a Texas standard that asks the learner to do a thing is whole only where the app has the learner do it, and in part names the doing it leaves out (pass ON's second round; ${now.claims} claims on such standards, ${now.whole.length} whole by name and ${now.hides.length} in part for something else)`, off.length === 0 && now.claims >= 240, off.slice(0, 6).join(' | '));
+  const first = lineOf('first-aid-and-safety-9'); const aid = CURRICULUM.flatMap((p) => p.standards).find((r) => r.framework === 'TEKS' && r.moduleIds.includes('first-aid-and-safety-9') && T.asksDoing(r.text) && clauseOf(first, r.code).length); const clause = aid ? clauseOf(first, aid.code)[0] : ''; const words = clause.split('; this lesson ')[0]; const code = aid ? aid.code : '';
+  const plantWhole = read({ 'first-aid-and-safety-9': first.replace(`${code} in part (${clause})`, () => `${code} (${words})`) }); const plantHides = read({ 'first-aid-and-safety-9': first.replace(clause, () => clause.replace(/, and leaves out .*$/, ', and leaves out the rest')) });
+  ok('that check catches the first aid standard said whole again and a clause that hides the doing, and passes standards that ask for none', !!aid && plantWhole.whole.includes(`${code} first-aid-and-safety-9`) && plantHides.hides.includes(`${code} first-aid-and-safety-9`)
+    && ['Recite the Texas Pledge.', 'Identify and demonstrate basic first aid.', 'With adult assistance, share a thing.', 'Compare sounds in musical performances.'].every(T.asksDoing) && !['Demonstrate an understanding of trade.', 'Draw conclusions from a graph.', 'Explain how people perform a rite.', 'Describe the design of a play.', 'Communicate an understanding of data.'].some(T.asksDoing)
+    && T.namesDoing('w; this lesson teaches the words, and leaves out reciting them') && !T.namesDoing('w; this lesson teaches reciting, and leaves out the rest'), JSON.stringify([code, plantWhole.whole.length, plantHides.hides.length]));
 }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

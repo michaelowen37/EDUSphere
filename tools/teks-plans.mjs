@@ -134,6 +134,19 @@ export function lineProblems(plans, lineOf, courses = [], saved = savedExpectati
   return { problems, lessons: lessons.size, quotes, bare };
 }
 
+// ---------- Doing it, or knowing it (pass ON's second round of reads, c1's SHOULD 7) ----------
+// In plain terms: some standards ask a learner to know a thing (identify, describe, explain, compare) and some ask the learner to do it
+// (recite the pledge, perform a dance, make a print, listen to a piece of music). A lesson and its questions can teach the first kind
+// whole. The second kind is taught in part wherever the app never has the learner do the thing, and the line says that the doing is
+// what is left out. asksDoing says whether a standard's words ask for doing: one of these verbs opens the standard, or opens a clause
+// of it ("identify and demonstrate"). "Demonstrate an understanding" is met by answering, and "draw conclusions" draws nothing.
+const DOING = 'demonstrate(?! (?:an )?understanding)|perform|create|role[- ]play|practice|sing|play|develop|recite|retell|restate|exhibit|participate|listen|speak|share|record|illustrate|model|construct|design|conduct|plan|collect|compose|prepare|organize|ask|respond|send|communicate(?! (?:an understanding|(?:with adult assistance )?the idea))|express|gather|debug|test|write|draw(?! conclusions)|reproduce|adhere|accept|engage|seek|recall|build|make (?:group|individual)|work collaboratively|self-monitor|publish|deliver';
+const ASKS_DOING = new RegExp(`(?:^|[,;:] (?:and |or )?|\\b(?:and|or) |^with adult assistance, )(?:${DOING})\\b|\\b(?:producing|holding a book|segmenting|aural\\w*|listening to|musical performances|by speaking|using the senses|outside of the classroom)\\b`, 'i');
+export const asksDoing = (words) => ASKS_DOING.test(words);
+// Whether the words after "and leaves out" name something a learner would do, "reciting the pledge" or "taking part in a discussion".
+const DOES = /\bheard\b|\b(?:demonstrat|perform|mak|practic|role-play|sing|play|say|speak|shar|listen|hear|writ|draw|record|plan|design|conduct|collect|creat|model|build|measur|organiz|ask|respond|answer|express|gather|research|test|us|read|giv|work|prepar|do|develop|tell|retell|restat|present|show|act|talk|join|tak|debug|construct|com|hold|send|communicat|engag|follow|explor|keep|find|carry|compos|print|recit|paraphras|adher|debugg|maintain)ing\b/i;
+export const namesDoing = (clause) => DOES.test(clause.split(', and leaves out ').slice(1).join(' '));
+
 if (process.argv[1] && process.argv[1].endsWith('teks-plans.mjs')) {
   const saved = savedExpectations(); const { missing, twice, cited, rows } = judgePlans(CURRICULUM, saved); const wrong = [...rows].flatMap(([k, l]) => l.map((r) => [r.row.code, wrongSubsection(r.row.code, saved.get(k))])).filter(([, w]) => w);
   if (process.argv.includes('--quotes')) { const { MODULES, COURSES } = await import('../src/logic.mjs'); const line = new Map(MODULES.map((m) => [m.id, (m.sources || []).join(' ')])); const r = lineProblems(CURRICULUM, (id) => line.get(id) || '', COURSES, saved);

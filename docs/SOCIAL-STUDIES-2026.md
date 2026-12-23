@@ -8,7 +8,7 @@ Texas adopted new social studies standards in 2026, and they move topics between
 
 ## The count
 
-Of 1,422 expectations in fifteen plans, 294 have a lesson, 218 of them taught in part only. The 93 social studies lessons fall this way: 43 teach only their own grade's standards, 23 their own and other grades', 23 only other grades', and four match no expectation.
+Of 1,422 expectations in fifteen plans, 294 have a lesson, 224 of them taught in part only. The 93 social studies lessons fall this way: 43 teach only their own grade's standards, 23 their own and other grades', 23 only other grades', and four match no expectation.
 
 ## The lessons no 2026 expectation matches
 
@@ -33,8 +33,8 @@ Each keeps its other framework's rows and has no Texas row, and its sources line
 | Jobs people do (jobs-people-do) | K, civics-k | own and others | **K:** K.13A (part), K.13B (part); **1:** 1.14D (part), 1.14E (part) |
 | Voting in class (voting-in-class) | K, civics-k | own | **K:** K.9D (part) |
 | Our two flags (our-two-flags) | K, civics-k | own | **K:** K.9A (part), K.12A (part) |
-| People who shaped Texas and America (people-who-shaped-us) | K, civics-k | own and others | **K:** K.3A (part), K.6C (part); **1:** 1.9A |
-| The two pledges (our-pledges) | K, civics-k | own | **K:** K.9C, K.12B |
+| People who shaped Texas and America (people-who-shaped-us) | K, civics-k | own and others | **K:** K.3A (part), K.6C (part); **1:** 1.9A (part) |
+| The two pledges (our-pledges) | K, civics-k | own | **K:** K.9C (part), K.12B (part) |
 | Over, under, near and far (near-far-left-right) | K, civics-k | own | **K:** K.2D, 113.1(b)(8)(A) |
 | Maps and globes (maps-and-globes) | K, civics-k | own | **K:** 113.1(b)(8)(B) (part), 113.1(b)(9)(B) (part) |
 | Land, water and weather where we live (land-water-and-weather) | K, civics-k | own | **K:** 113.1(b)(8)(C) |
@@ -53,7 +53,7 @@ Each keeps its other framework's rows and has no Texas row, and its sources line
 | Earning and choosing (earning-and-choosing) | 3, civics-3 | own and others | **3:** 113.4(b)(10)(A) (part); **6:** 113.21(b)(10)(A) (part) |
 | The first Texans (first-texans) | 4, history-4 | own and others | **3:** 3.4A (part), 3.4B (part), 3.4C (part); **4:** 4.5A (part), 4.5C (part), 4.5H (part) |
 | Spanish and Mexican Texas (spanish-and-mexican-texas) | 4, history-4 | other grades only | **1:** 1.9A (part); **5:** 5.3E (part); **6:** 6.4D (part) |
-| The Texas Revolution (texas-revolution) | 4, history-4 | other grades only | **K:** K.11C; **1:** 1.9D (part); **2:** 2.8D (part), 2.8E (part), 2.8F (part), 2.8I, 2.8J, 2.8N (part); **6:** 6.6D (part), 6.6E |
+| The Texas Revolution (texas-revolution) | 4, history-4 | other grades only | **K:** K.11C (part); **1:** 1.9D (part); **2:** 2.8D (part), 2.8E (part), 2.8F (part), 2.8I, 2.8J, 2.8N (part); **6:** 6.6D (part), 6.6E |
 | Texas joins the Union (texas-joins-the-union) | 4, history-4 | other grades only | **1:** 1.12 (part); **6:** 6.7A; **8:** 8.7E (part) |
 | The thirteen colonies (thirteen-colonies) | 5, history-5 | own | **5:** 5.5B (part), 5.5D (part), 5.5K (part) |
 | The road to revolution (road-to-revolution) | 5, history-5 | own and others | **1:** 1.4D, 1.6A (part); **2:** 2.4C; **5:** 5.7B (part), 5.7D, 5.7E (part), 5.7G (part), 5.8A (part), 5.8C (part), 5.8E (part) |
@@ -85,7 +85,7 @@ Each keeps its other framework's rows and has no Texas row, and its sources line
 | People and places (people-and-places) | 9, history-9 | own | **9:** WG.2A (part) |
 | Resources and work (resources-and-work) | 9, history-9 | own | **9:** WG.27A (part), WG.35 (part), WG.39 (part) |
 | Regions of the world (regions-of-the-world) | 9, history-9 | own | **9:** WG.3B (part), WG.9A (part), WG.13B (part), WG.21B (part), WG.25B (part), WG.29B (part), WG.37A (part) |
-| How psychologists know (how-psychologists-know) | 9, psychology-9 | own | **9 psychology:** 113.32(d)(1)(B) (part), 113.32(d)(2)(A) (part), 113.32(d)(2)(B), 113.32(d)(2)(C), 113.32(d)(2)(D) |
+| How psychologists know (how-psychologists-know) | 9, psychology-9 | own | **9 psychology:** 113.32(d)(1)(B) (part), 113.32(d)(2)(A) (part), 113.32(d)(2)(B), 113.32(d)(2)(C), 113.32(d)(2)(D) (part) |
 | Brain, senses and growing up (brain-senses-and-growing-up) | 9, psychology-9 | own | **9 psychology:** 113.32(d)(3)(A), 113.32(d)(3)(B), 113.32(d)(5)(A), 113.32(d)(6)(A) (part), 113.32(d)(6)(B), 113.32(d)(6)(C) |
 | Learning, memory and thinking (learning-memory-and-thinking) | 9, psychology-9 | own | **9 psychology:** 113.32(d)(1)(B) (part), 113.32(d)(5)(B) (part), 113.32(d)(6)(D), 113.32(d)(7)(D) (part) |
 | Paychecks and statements (paychecks-and-statements) | 9, econ-9 | own and others | **9 money:** 113.26(d)(3)(E) (part), 113.26(d)(5)(C) (part); **12:** ECON.17C (part) |
@@ -115,7 +115,7 @@ Each keeps its other framework's rows and has no Texas row, and its sources line
 | Competition and markets (competition-and-markets) | 12, economics-12 | own | **12:** ECON.4A, ECON.5A (part), ECON.8A (part) |
 | Money, banking and the Fed (money-banking-and-the-fed) | 12, economics-12 | own | **12:** ECON.11A, ECON.12B (part), ECON.16A (part) |
 | GDP, inflation and unemployment (gdp-inflation-and-unemployment) | 12, economics-12 | own | **12:** ECON.9A (part) |
-| Budgets, saving and credit (budgets-saving-and-credit) | 12, economics-12 | own and others | **9 money:** 113.26(d)(6)(A) (part), 113.26(d)(7)(M) (part), 113.26(d)(9)(A), 113.26(d)(9)(I) (part); **12:** ECON.17B, ECON.17F, ECON.18A (part) |
+| Budgets, saving and credit (budgets-saving-and-credit) | 12, economics-12 | own and others | **9 money:** 113.26(d)(6)(A) (part), 113.26(d)(7)(M) (part), 113.26(d)(9)(A), 113.26(d)(9)(I) (part); **12:** ECON.17B, ECON.17F (part), ECON.18A (part) |
 
 ## Near, and not claimed
 

@@ -9877,7 +9877,7 @@ STORIES['day-night-seasons'] = {
   words: [
     'The big tree in the park was Mirabel\'s favorite. One cool fall day, its leaves had turned orange and red, and they were falling.',
     'Come back, leaves! said Mirabel. She held one up to a low branch, but it fluttered down. Is my tree broken, Grandpa? she asked.',
-    'No, said Grandpa, it is fall. Winter comes next here, and the tree will be bare, with no leaves. Mirabel held her red leaf tight all the way home.',
+    'No, said Grandpa, it is fall. Winter comes here next, and the tree will be bare, with no leaves. Mirabel held her red leaf tight all the way home.',
     'The sun went down, and the night came. In the morning the sun came up again, and they walked back to the park.',
     'Mirabel stopped under the tree. Day and night take turns, she said, and the day comes back again and again. Grandpa, do the leaves come back too?',
     'Not these, said Grandpa, but new leaves will come. The seasons take turns here too. Spring, summer, fall and winter come, and then spring comes again.',
@@ -9888,7 +9888,7 @@ STORIES['day-night-seasons'] = {
   audio: [
     '[warmly] The big tree in the park was Mirabel\'s favorite. [calmly] One cool fall day, its leaves had turned orange and red, and they were falling.',
     '[in a soft, wondering voice, calling out] Come back, leaves! said Mirabel. [calmly] She held one up to a low branch, but it fluttered down. [in a soft, wondering voice, worried] Is my tree broken, Grandpa? she asked.',
-    '[in a slow, gentle voice, kindly] No, said Grandpa, it is fall. Winter comes next here, and the tree will be bare, with no leaves. [calmly] Mirabel held her red leaf tight all the way home.',
+    '[in a slow, gentle voice, kindly] No, said Grandpa, it is fall. Winter comes here next, and the tree will be bare, with no leaves. [calmly] Mirabel held her red leaf tight all the way home.',
     '[slowly] The sun went down, and the night came. [warmly] In the morning the sun came up again, and they walked back to the park.',
     '[pause] [calmly] Mirabel stopped under the tree. [in a soft, wondering voice, thoughtful] Day and night take turns, she said, and the day comes back again and again. [in a soft, wondering voice, hopeful] Grandpa, do the leaves come back too?',
     '[in a slow, gentle voice, warmly] Not these, said Grandpa, but new leaves will come. The seasons take turns here too. Spring, summer, fall and winter come, and then spring comes again.',

@@ -7847,23 +7847,23 @@ function PREK3_MODULES() { return [
       script: [
         { say: 'This is Phoebe! She has two puffs of hair. Phoebe waves, and she tells you her name. Hello, I am Phoebe!', show: { kind: 'folk', show: 'phoebe' } },
         { say: 'Phoebe has a little brother. His name is Benito, and he has curly hair.', show: { kind: 'folk', show: 'row.phoebe.benito' } },
-        { say: 'This is Phoebe\'s mom. She has her hair up in a bun. And this is Phoebe\'s grandpa. He has a white beard.', show: { kind: 'folk', show: 'row.mom.grandpa' } },
+        { say: 'This is Phoebe\'s mom. She has her hair up in a bun. And this is Phoebe\'s grandpa, and he has a white beard.', show: { kind: 'folk', show: 'row.mom.grandpa' } },
         { say: 'Phoebe knows people at school too! This is her teacher. Her name is Ms. Savita, and she has a long braid.', show: { kind: 'folk', show: 'row.phoebe.teacher' } },
         // The which kind, asked by a name and by who someone is.
-        { say: 'Which one is Benito? The boy with curly hair! Which one is Phoebe\'s little brother? It is Benito again. He is her little brother.', show: { kind: 'folk', show: 'row.benito.mom.teacher' } },
-        { say: 'Which one is Phoebe\'s mom? See her hair, up in a bun. Which one is Phoebe\'s grandpa? See his white beard!', show: { kind: 'folk', show: 'row.phoebe.grandpa.mom' } },
+        { say: 'Which one is Benito? The boy with curly hair! Benito is Phoebe\'s little brother, so when we ask for her little brother, we mean him. Which one is Phoebe\'s little brother? Benito!', show: { kind: 'folk', show: 'row.phoebe.benito' } },
+        { say: 'Which one is Phoebe\'s mom? See her hair, up in a bun, so high on her head! Which one is Phoebe\'s grandpa? See his white beard!', show: { kind: 'folk', show: 'row.phoebe.grandpa.mom' } },
         // The same person in other clothes, the two colors of each of the five.
         { say: 'Phoebe was in yellow, and now she is in green. The clothes are different, and she is still Phoebe! See her two puffs of hair.', show: { kind: 'folk', show: 'row.phoebe.phoebeb' } },
         { say: 'Which one is the same person? Look at the face and the hair, not at the clothes. Grandpa in blue and Grandpa in red are the same person!', show: { kind: 'folk', show: 'row.grandpa.grandpab' } },
-        { say: 'Mom is in green, and then she is in purple. Benito is in red, and then he is in yellow. Same mom, same Benito!', show: { kind: 'folk', show: 'row.mom.momb.benito.benitob' } },
-        { say: 'Ms. Savita is in purple today. Now she is in blue. Is she still Ms. Savita? Yes! See her long braid.', show: { kind: 'folk', show: 'row.teacher.teacherb' } },
+        { say: 'Mom is in green, and then she is in purple. Same mom! Benito is in red, and then he is in yellow. Same Benito!', show: { kind: 'folk', show: 'row.mom.momb.benito.benitob' } },
+        { say: 'Ms. Savita is in purple today, and tomorrow she is in blue. Is she still Ms. Savita? Yes! Look at her long braid, the same as before.', show: { kind: 'folk', show: 'row.teacher.teacherb' } },
         // The photo kind and the missing kind.
         { say: 'Look, a picture of two people! Which picture shows Phoebe and her brother Benito? This one!', show: { kind: 'folk', show: 'photo.phoebe.benito' } },
-        { say: 'This picture shows Phoebe\'s mom and grandpa. Who is not in this picture? Benito! He is not in it.', show: { kind: 'folk', show: 'photo.mom.grandpa' } },
+        { say: 'This picture shows Phoebe\'s mom and grandpa. Who is not in this picture? Benito! He is not in it, and we do not see his curly hair.', show: { kind: 'folk', show: 'photo.mom.grandpa' } },
         // The yes or no kind, its two ways.
-        { say: 'Is this Phoebe\'s teacher? No! This is Phoebe\'s mom. Is this Phoebe\'s mom? Yes! She has her hair up in a bun.', show: { kind: 'folk', show: 'momb' } },
-        { say: 'Is Phoebe\'s teacher in this picture? Yes! Is Phoebe\'s grandpa in this picture? No, he is not here. It shows Phoebe and her teacher.', show: { kind: 'folk', show: 'photo.phoebe.teacher' } },
-        { say: 'Now you try, with your grown-up. Say your own name out loud! Then find a picture of people you know, and say who is in it.', show: null },
+        { say: 'Is this Phoebe\'s teacher? No! This is Phoebe\'s mom, with her hair up in a bun. Is this Phoebe\'s mom? Yes!', show: { kind: 'folk', show: 'momb' } },
+        { say: 'Is Phoebe\'s teacher in this picture? Yes! She is here with Phoebe, side by side, and both of them smile. Is Phoebe\'s grandpa in this picture? No!', show: { kind: 'folk', show: 'photo.phoebe.teacher' } },
+        { say: 'Now you try, with your grown-up. Say your own name out loud, as loud as you like! Then find a picture of people you know, and say who is in it.', show: null },
         { say: 'Here are people Phoebe knows. Benito, Mom, Grandpa and Ms. Savita! We know people by their faces and by their names. Who do you know?', show: { kind: 'folk', show: 'row.benito.mom.grandpa.teacher' } },
       ],
     },
@@ -7900,22 +7900,22 @@ function PREK3_MODULES() { return [
         { say: 'On Saturday night they eat empanadas, warm dough with food inside. Dad wears an apron to cook. Then he plays the guitar!', show: { kind: 'folk', show: 'row.empanada.apron.guitar' } },
         { say: 'Every year, Grandma has a birthday party. It comes again and again, with presents and a paper chain.', show: { kind: 'folk', show: 'party' } },
         { say: 'At Grandma\'s party, Gael\'s family eats the cake. They play the maracas, shake, shake! They wear a shirt with flowers.', show: { kind: 'folk', show: 'row.cake.maracas.shirt' } },
-        { say: 'Every year, the town has a parade. Everyone in the town can come. Gael belongs to his town too!', show: { kind: 'folk', show: 'parade' } },
+        { say: 'Every year, the town has a parade, and everyone in the town can come. Gael belongs to his town too!', show: { kind: 'folk', show: 'parade' } },
         { say: 'At the parade, they eat a big soft pretzel. Dad plays the drum, boom, boom! He wears a tall hat.', show: { kind: 'folk', show: 'row.pretzel.drum.hat' } },
-        { say: 'Every family has days of its own. Every family\'s day is a little different, and that is okay.', show: { kind: 'folk', show: 'row.gael.grandma.dad' } },
+        { say: 'Gael, his grandma and his dad love their days. Every family\'s day is a little different, and that is okay.', show: { kind: 'folk', show: 'row.gael.grandma.dad' } },
         // The sort kind: food, music and clothes.
-        { say: 'Which one do we eat? The pretzel! It is food, and we eat it. Which one do we play for music? The guitar! We play it.', show: { kind: 'folk', show: 'row.pretzel.guitar' } },
-        { say: 'Which one do we wear? The apron! It is something we wear. The maracas are for music, and we play them.', show: { kind: 'folk', show: 'row.apron.maracas' } },
+        { say: 'Which one do we eat? The pretzel! It is food, and we eat it. Which one do we play for music? The guitar, because it is for music and we play it!', show: { kind: 'folk', show: 'row.pretzel.guitar' } },
+        { say: 'Which one do we wear? The apron, because it is something we wear! The maracas are for music, and we play them.', show: { kind: 'folk', show: 'row.apron.maracas' } },
         // The what kind and the day kind.
-        { say: 'What does Gael\'s family eat at Grandma\'s party? The cake! The empanadas are for Saturday night. The pretzel is for the parade.', show: { kind: 'folk', show: 'row.cake.empanada.pretzel' } },
+        { say: 'What does Gael\'s family eat at Grandma\'s party? The cake! The empanadas are for Saturday night, and the pretzel is for the parade.', show: { kind: 'folk', show: 'row.cake.empanada.pretzel' } },
         { say: 'What does Gael\'s family wear at the parade? The tall hat! The shirt with flowers is for Grandma\'s party.', show: { kind: 'folk', show: 'row.hat.shirt' } },
         { say: 'Which day is this for? It is the drum, so the answer is the parade! What does Gael\'s family play at the parade? The drum.', show: { kind: 'folk', show: 'row.drum.parade' } },
         // The with kind.
-        { say: 'Which one goes with these? Look, the cake and the maracas! The shirt with flowers goes with them. All three are for Grandma\'s party.', show: { kind: 'folk', show: 'row.cake.maracas.shirt' } },
+        { say: 'Which one goes with these? The shirt with flowers goes with them, since the cake and the maracas are for Grandma\'s party too. All three are for Grandma\'s party!', show: { kind: 'folk', show: 'row.cake.maracas.shirt' } },
         // The yes or no kind, its three ways.
-        { say: 'Is this for Saturday night? Yes! Is this for the parade? No! Do we play this? Yes! Do we eat this? No! The guitar is for music.', show: { kind: 'folk', show: 'guitar' } },
+        { say: 'Is this for Saturday night? Yes! Dad plays it after supper, when the plates are empty. Is this for the parade? No! Do we play this? Yes! The guitar is for music, and we play it. Do we eat this? No!', show: { kind: 'folk', show: 'guitar' } },
         { say: 'Listen. One time, a bird flew into Grandma\'s party. Do they do this again and again? No! It was only one time.', show: { kind: 'folk', show: 'party' } },
-        { say: 'One time, the lights went out at supper. One time, a wheel came off the parade wagon. Those were not again and again!', show: { kind: 'folk', show: 'row.supper.parade' } },
+        { say: 'One time, the lights went out at supper. One time, a wheel came off the parade wagon. It did not happen again!', show: { kind: 'folk', show: 'row.supper.parade' } },
         { say: 'Now you try, with your grown-up. Tell about something you do again and again with the people who take care of you. What do you eat, play or wear?', show: null },
         { say: 'Supper, a party and a parade! Gael\'s family does them again and again, with food, with music and with clothes.', show: { kind: 'folk', show: 'row.supper.party.parade' } },
       ],
@@ -12942,25 +12942,25 @@ function PREK_MODULES() { return [
       script: [
         { say: 'This is Jia with her grandma. This is Amadou with his grandpa. Once a year, each family has a big family day!', show: { kind: 'folk', show: 'row.jiafam.amafam' } },
         { say: 'What do they eat? Jia\'s family eats dumplings, soft dough with food inside. Amadou\'s family eats rice and fish, all from one big bowl.', show: { kind: 'folk', show: 'two.dumplings.rice' } },
-        { say: 'What do they play? Jia\'s family plays a flute. You blow into it, toot, toot! Amadou\'s family plays a kora. You pluck its strings, plink, plink!', show: { kind: 'folk', show: 'two.flute.kora' } },
+        { say: 'What do they play? Jia\'s family plays a flute, and they blow into it, toot, toot! Amadou\'s family plays a kora, and they pluck its strings, plink, plink!', show: { kind: 'folk', show: 'two.flute.kora' } },
         { say: 'What do they wear? Jia\'s family wears a red jacket. Amadou\'s family wears a boubou, a long, wide robe.', show: { kind: 'folk', show: 'two.jacket.boubou' } },
-        { say: 'What do they do with the town? Jia\'s family carries lanterns at night. Amadou\'s family flies kites. The whole town comes!', show: { kind: 'folk', show: 'two.lanterns.kites' } },
-        { say: 'The food is different, and the music is different too. Every family\'s day is a little different, and that is okay.', show: { kind: 'folk', show: 'row.dumplings.rice.flute.kora' } },
-        { say: 'But look, some things are the same! Both families drink tea. Both means Jia\'s family and Amadou\'s family too.', show: { kind: 'folk', show: 'two.tea.tea' } },
-        { say: 'Both families pick flowers. Both families bring a camera and take a picture. And both families sing a song, la, la, la!', show: { kind: 'folk', show: 'row.flowers.camera.song' } },
+        { say: 'What do they do with the town? Jia\'s family carries lanterns at night, and Amadou\'s family flies kites in the wind. The whole town comes!', show: { kind: 'folk', show: 'two.lanterns.kites' } },
+        { say: 'The dumplings are different from the rice and fish, and the flute is different from the kora. Every family\'s day is a little different, and that is okay.', show: { kind: 'folk', show: 'row.dumplings.rice.flute.kora' } },
+        { say: 'But look, some things are the same! Both families drink tea. When we say both, we mean Jia\'s family and Amadou\'s family too.', show: { kind: 'folk', show: 'two.tea.tea' } },
+        { say: 'Both families pick flowers. Each family brings a camera and takes a picture. And both families sing a song, la, la, la!', show: { kind: 'folk', show: 'row.flowers.camera.song' } },
         // The whose kind and the what kind.
-        { say: 'Which family has this? It is a kora, so the answer is Amadou\'s family! Jia\'s family plays a flute.', show: { kind: 'folk', show: 'row.kora.amafam.jiafam' } },
+        { say: 'Which family has this? It is a kora, so the answer is Amadou\'s family! Jia\'s family plays a flute, and a flute is long and thin.', show: { kind: 'folk', show: 'row.kora.amafam.jiafam' } },
         { say: 'What does Jia\'s family eat? The dumplings! The rice and fish are what Amadou\'s family eats.', show: { kind: 'folk', show: 'row.dumplings.rice' } },
         { say: 'What does Amadou\'s family do with the town? The kites! Amadou\'s family flies them. The lanterns are what Jia\'s family carries.', show: { kind: 'folk', show: 'row.kites.lanterns' } },
         // The both kind, its three ways.
-        { say: 'Which one do both families have? The tea! Which one does only Jia\'s family have? The red jacket! Only Jia\'s family wears it.', show: { kind: 'folk', show: 'row.tea.jacket.boubou' } },
-        { say: 'Which one does only Amadou\'s family have? The boubou! Which one do both families have? The song!', show: { kind: 'folk', show: 'row.boubou.song.flute' } },
+        { say: 'Which one do both families have? The tea! Which one does only Jia\'s family have? The red jacket! Only Jia\'s family wears it.', show: { kind: 'folk', show: 'row.tea.jacket' } },
+        { say: 'Which one does only Amadou\'s family have? The boubou! Which one do both families have? The song, because both of the families sing together!', show: { kind: 'folk', show: 'row.boubou.song' } },
         // The same or different kind.
         { say: 'Look at both families. Is it the same or different? Jia has a red jacket, and Amadou has a boubou. Different!', show: { kind: 'folk', show: 'two.jacket.boubou' } },
-        { say: 'Look at both families. Is it the same or different? Both families bring a camera. The same!', show: { kind: 'folk', show: 'two.camera.camera' } },
+        { say: 'Look at both families. Is it the same or different? Both families bring a camera, and it looks just alike. The same!', show: { kind: 'folk', show: 'two.camera.camera' } },
         // The yes or no kind, both answers of each question.
-        { say: 'Do both families have this? Yes! Both families pick flowers. Does only Jia\'s family have this? No!', show: { kind: 'folk', show: 'flowers' } },
-        { say: 'Does only Jia\'s family have this? Yes! Do both families have this? No! Only Jia\'s family carries lanterns.', show: { kind: 'folk', show: 'lanterns' } },
+        { say: 'Do both families have this? Yes! Both families pick flowers and put them on the table. Does only Jia\'s family have this? No!', show: { kind: 'folk', show: 'flowers' } },
+        { say: 'Does only Jia\'s family have this? Yes! Jia\'s family carries lanterns, and Amadou\'s family does not. Do both families have this? No!', show: { kind: 'folk', show: 'lanterns' } },
         { say: 'Now you try, with your grown-up. Tell about a day your family loves, or a day with people who take care of you. What do you eat, sing or wear?', show: null },
         { say: 'Jia belongs to her family and her town, and so does Amadou! Some things they do are different, and some are the same.', show: { kind: 'folk', show: 'row.jiafam.amafam' } },
       ],
@@ -48386,7 +48386,7 @@ const OP1_LOOK = { phoebe: 'a girl with two puffs of hair', benito: 'a little bo
 const OP1_TOPS = { phoebe: ['yellow', 'green'], benito: ['red', 'yellow'], mom: ['green', 'purple'], grandpa: ['blue', 'red'], teacher: ['purple', 'blue'] };
 const OP1_SHOWN = { jiafam: 'Jia and her grandma', amafam: 'Amadou and his grandpa', empanada: 'two empanadas', guitar: 'a guitar', apron: 'an apron', cake: 'a cake with flowers on it', maracas: 'two maracas', shirt: 'a shirt with red flowers on it', pretzel: 'a big soft pretzel', drum: 'a big drum', hat: 'a tall blue hat', supper: 'a supper table at night', party: 'a party room with presents', parade: 'a wagon with flowers in a parade',
   dumplings: 'a plate of dumplings', flute: 'a flute', jacket: 'a red jacket', lanterns: 'two lanterns', rice: 'a big bowl of rice and fish', kora: 'a kora', boubou: 'a boubou, a long wide robe', kites: 'a kite', tea: 'a pot of tea', flowers: 'flowers in a vase', camera: 'a camera', song: 'music notes for a song' };
-const op1Words = (t) => { const b = op1Base(t); return op1Has(OP1_LOOK, b) ? `${OP1_LOOK[b]}${op1Has(OP1_TOPS, b) ? `, in ${OP1_TOPS[b][b === t ? 0 : 1]}` : ''}` : OP1_SHOWN[b]; };
+const op1Words = (t) => { const b = op1Base(t); if (!op1Has(OP1_LOOK, b)) return OP1_SHOWN[b]; return op1Has(OP1_TOPS, b) ? `${OP1_LOOK[b]}, in ${OP1_TOPS[b][b === t ? 0 : 1]}` : OP1_LOOK[b]; };
 const op1List = (l) => l.length < 2 ? l.join('') : `${l.slice(0, -1).join('; ')}; and ${l[l.length - 1]}`;
 // What a line must say of a person, a thing or a day in its picture, as a pattern, and the ones a picture holds (tests/scripts.test.mjs).
 const OP1_HEARD = { phoebe: 'Phoebe', benito: 'Benito', mom: 'mom', grandpa: 'grandpa', teacher: 'teacher|Savita', gael: 'Gael', grandma: 'grandma', dad: 'dad', jiafam: 'Jia', amafam: 'Amadou', empanada: 'empanadas?', guitar: 'guitar', apron: 'apron', cake: 'cake', maracas: 'maracas', shirt: 'shirt', pretzel: 'pretzel', drum: 'drum', hat: 'hat', supper: 'supper', party: 'party', parade: 'parade', dumplings: 'dumplings', flute: 'flute', jacket: 'jacket', lanterns: 'lanterns', rice: 'rice', kora: 'kora', boubou: 'boubou', kites: 'kites', tea: 'tea', flowers: 'flowers', camera: 'camera', song: 'song' };
@@ -48410,7 +48410,7 @@ const OP1_TELL = { phoebe: 'This is Phoebe. She has two puffs of hair.', benito:
 const OP1_CALLED = { phoebe: ['Phoebe'], benito: ['Benito', 'Phoebe\'s little brother'], mom: ['Phoebe\'s mom'], grandpa: ['Phoebe\'s grandpa'], teacher: ['Ms. Savita', 'Phoebe\'s teacher'] };
 const op1Look = (rng, p) => (rng() < 0.5 ? p : `${p}b`); const op1Others = (rng, n, ...not) => shuffle(rng, OP1_PEOPLE.filter((p) => !not.includes(p))).slice(0, n);
 const op1Pair = (a, b) => { const [x, y] = [a, b].sort((p, q) => OP1_PEOPLE.indexOf(p) - OP1_PEOPLE.indexOf(q)); const r = { benito: 'her brother Benito', mom: 'her mom', grandpa: 'her grandpa', teacher: 'her teacher' };
-  return x === 'phoebe' ? `Phoebe and ${r[y]}` : x === 'benito' ? `Benito and ${y === 'teacher' ? 'Ms. Savita' : `his ${y}`}` : x === 'mom' && y === 'grandpa' ? 'Phoebe\'s mom and grandpa' : `Phoebe\'s ${x} and Ms. Savita`; };
+  return x === 'phoebe' ? `Phoebe and ${r[y]}` : x === 'benito' && y === 'teacher' ? 'Benito and Ms. Savita' : x === 'benito' ? `Benito and his ${y}` : x === 'mom' && y === 'grandpa' ? 'Phoebe\'s mom and grandpa' : `Phoebe\'s ${x} and Ms. Savita`; };
 // Which one is Phoebe's teacher? Three of the five, each in either color.
 function op1Which(rng) { const p = pick(rng, OP1_PEOPLE); return op1Ask(rng, { prompt: `Which one is ${pick(rng, OP1_CALLED[p])}?`, answer: op1Look(rng, p), key: `op1 which ${p}`, across: acrossBanks('which', ['yesno'], [`who ${p}`]), explain: OP1_TELL[p], wrong: op1Others(rng, 2, p).map((o) => [op1Look(rng, o), `${OP1_SIGN[o]}.`]) }); }
 // Which one is the same person? One of the five, and the same one in other clothes among three who stand next to each other in OP1_RING, where
@@ -48423,7 +48423,7 @@ function op1Same(rng) { const from = Math.floor(rng() * 5); const set = [0, 1, 2
 function op1Photo(rng) { const t = op1Others(rng, 3); const pairs = [[t[0], t[1]], [t[0], t[2]], [t[1], t[2]]].map((x) => op1Or(rng, x)); const [a, ...rest] = shuffle(rng, pairs); const tok = (x) => `photo.${x.join('.')}`;
   return op1Ask(rng, { prompt: `Which picture shows ${op1Pair(...a)}?`, answer: tok(a), key: `op1 photo ${op1Pair(...a)}`, across: acrossBanks('photo', ['yesno'], [`in ${op1Pair(...a)}`]), explain: `This picture shows ${op1Pair(...a)}. ${op1Cap(OP1_SIGN[a[0]].replace(/^has/, `${OP1_NAME[a[0]]} has`))}.`, wrong: rest.map((x) => [tok(x), `shows ${op1Pair(...x)}.`, 'This picture']) }); }
 // Who is not in this picture? A picture of two, and the two beside a third.
-function op1Missing(rng) { const [a, b, c] = op1Others(rng, 3); return op1Ask(rng, { prompt: 'Who is not in this picture?', show: `photo.${a}.${b}`, answer: c, key: `op1 missing ${c}`, across: acrossBanks('missing', ['yesno'], [`in ${op1Pair(a, b)}`]), explain: `This picture shows ${op1Pair(a, b)}. ${op1Cap(OP1_NAME[c])} is not in it.`, wrong: [a, b].map((p) => [p, `is in this picture. Look, ${p === 'benito' || p === 'grandpa' ? 'he' : 'she'} ${OP1_SIGN[p]}!`]) }); }
+function op1Missing(rng) { const [a, b, c] = op1Others(rng, 3); return op1Ask(rng, { prompt: 'Who is not in this picture?', show: `photo.${a}.${b}`, answer: c, key: `op1 missing ${c}`, across: acrossBanks('missing', ['yesno'], [`in ${op1Pair(a, b)}`]), explain: `This picture shows ${op1Pair(a, b)}. ${op1Cap(OP1_NAME[c])} is not in it.`, wrong: [a, b].map((p) => [p, `is in this picture. Look, ${p === 'benito' || p === 'grandpa' ? 'he' : 'she'} ${OP1_SIGN[p]}.`]) }); }
 // Yes or no: is this Benito? and is Benito in this picture? Two people who could each be the one, either one drawn and either one asked for.
 function op1YesNo3(rng) { const OTHERS = ['which', 'same', 'photo', 'missing']; const photo = rng() < 0.4; const pr = op1Others(rng, 2, photo ? 'phoebe' : ''); const p = pick(rng, pr); const ask = pick(rng, pr); const yes = p === ask; const name = pick(rng, OP1_CALLED[ask]);
   if (photo) return op1Ask(rng, { prompt: `Is ${name} in this picture?`, show: `photo.${op1Or(rng, ['phoebe', p]).join('.')}`, yes, key: `op1 yesno in ${p}`, across: acrossBanks('yesno', OTHERS, [`in ${op1Pair('phoebe', p)}`], pr.map((x) => `in ${op1Pair('phoebe', x)}`)), explain: `${yes ? 'Yes' : 'No'}. This picture shows ${op1Pair('phoebe', p)}.`, why: yes ? `would mean ${name} is not here, but this picture shows ${op1Pair('phoebe', p)}.` : `would mean ${name} is here, but this picture shows ${op1Pair('phoebe', p)}.` });
@@ -48435,7 +48435,7 @@ const OP1_WHEN = { supper: 'on Saturday night', party: 'at Grandma\'s party', pa
 const OP1_HOW = { eat: 'food, and we eat', play: 'for music, and we play', wear: 'something we wear' }; const OP1_ASKS = { eat: 'Which one do we eat?', play: 'Which one do we play for music?', wear: 'Which one do we wear?' }; const OP1_WAYS = ['eat', 'play', 'wear'];
 const op1Many = (t) => ['empanada', 'maracas', 'dumplings', 'rice', 'lanterns', 'flowers', 'kites'].includes(t); const op1Is = (t) => op1Many(t) ? 'are' : 'is'; const op1It = (t) => op1Many(t) ? 'them' : 'it';
 export const op1DayOf = (t) => OP1_DAYS.find((d) => Object.values(OP1_DAY[d]).includes(t)) || null; const op1WayOf = (t) => OP1_WAYS.find((w) => OP1_DAYS.some((d) => OP1_DAY[d][w] === t)) || null;
-const op1Kind = (t) => `${op1Is(t)} ${OP1_HOW[op1WayOf(t)]}${op1WayOf(t) === 'wear' ? '' : ` ${op1It(t)}`}.`; const op1For = (t) => `${op1Is(t)} for ${OP1_FOR[op1DayOf(t)]}.`;
+const op1Kind = (t) => { const w = op1WayOf(t); const how = OP1_HOW[w]; return w === 'wear' ? `${op1Is(t)} ${how}.` : `${op1Is(t)} ${how} ${op1It(t)}.`; }; const op1For = (t) => `${op1Is(t)} for ${OP1_FOR[op1DayOf(t)]}.`;
 // Which one do we eat? A food, a music and a thing to wear, from any of the days, and each of the three asked for as often.
 function op1Sort(rng) { const set = OP1_WAYS.map((w) => OP1_DAY[pick(rng, OP1_DAYS)][w]); const a = pick(rng, set); return op1Ask(rng, { prompt: OP1_ASKS[op1WayOf(a)], answer: a, key: `op1 sort ${a}`, across: acrossBanks('sort', ['yesno'], [`kind ${a}`]), explain: `${op1Name(a)} ${op1Kind(a)}`, wrong: set.filter((t) => t !== a).map((t) => [t, op1Kind(t)]) }); }
 // What does Gael's family eat at the parade? Three foods, three musics or three things to wear, one of each day.
@@ -48457,7 +48457,7 @@ const OP1_FAMS = { jia: { name: 'Jia\'s family', tile: 'jiafam', only: OP1_ONLY.
 const OP1_DO = { dumplings: 'eats', rice: 'eats', flute: 'plays', kora: 'plays', jacket: 'wears', boubou: 'wears', lanterns: 'carries', kites: 'flies' }; const OP1_BOTH_DO = { tea: 'drink', flowers: 'pick', camera: 'bring', song: 'sing' };
 const OP1_ASK4 = ['eat', 'play', 'wear', 'do with the town'];
 const OP1_PLAIN = { dumplings: 'dumplings', rice: 'rice and fish', flute: 'a flute', kora: 'a kora', jacket: 'a red jacket', boubou: 'a boubou', lanterns: 'lanterns', kites: 'kites', tea: 'tea', flowers: 'flowers', camera: 'a camera', song: 'a song' };
-const op1Does = (t) => op1Side(t) ? `${OP1_FAMS[op1Side(t)].name} ${OP1_DO[t]} ${OP1_PLAIN[t]}` : `both families ${OP1_BOTH_DO[t]} ${OP1_PLAIN[t]}`; const op1WhatOf = (t) => `${op1Is(t)} what ${op1Side(t) ? `only ${OP1_FAMS[op1Side(t)].name} ${OP1_DO[t]}` : `both families ${OP1_BOTH_DO[t]}`}.`;
+const op1Does = (t) => op1Side(t) ? `${OP1_FAMS[op1Side(t)].name} ${OP1_DO[t]} ${OP1_PLAIN[t]}` : `both families ${OP1_BOTH_DO[t]} ${OP1_PLAIN[t]}`; const op1WhatOf = (t) => { const side = op1Side(t); return side ? `${op1Is(t)} what only ${OP1_FAMS[side].name} ${OP1_DO[t]}.` : `${op1Is(t)} what both families ${OP1_BOTH_DO[t]}.`; };
 // Which family has this? One of the eight things only one family has, and the two families as tiles.
 function op1Whose(rng) { const f = pick(rng, OP1_SIDES); const o = OP1_SIDES.find((x) => x !== f); const i = Math.floor(rng() * 4); const a = OP1_ONLY[f][i]; return op1Ask(rng, { prompt: 'Which family has this?', show: a, answer: OP1_FAMS[f].tile, key: `op1 whose ${a}`, across: acrossBanks('whose', ['yesno'], [`has ${a}`]), explain: `${op1Does(a)}.`, wrong: [[OP1_FAMS[o].tile, `${OP1_DO[OP1_ONLY[o][i]]} ${OP1_PLAIN[OP1_ONLY[o][i]]}.`]] }); }
 // What does Jia's family eat? Two of what each family has, a food beside a music, say, so the four tiles answer four questions evenly.

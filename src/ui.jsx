@@ -17028,7 +17028,7 @@ function EduSphereScreens() {
     const cardUp = !!grownCard && !checked && cardReady !== cardKey;
     // A quick look's picture (pass OE, engineer E2; OE2_GlanceCover) is keyed to this question, so each question's group starts covered, and
     // stays open once the question is answered right, here and in More Info; every other picture is drawn as it was.
-    const seenVisual = q.visual && q.visual.kind === 'glance' ? { ...q.visual, token: cardKey, open: checked && wasCorrect } : shownVisual;
+    const seenVisual = q.visual && q.visual.kind === 'glance' ? { ...q.visual, token: cardKey, open: checked && wasCorrect } : scenesUnder && onPhone ? { ...shownVisual, size: shortPhone() ? 144 : 150 } : shownVisual;
     // Since pass NH (Q97, Mikey's answer "Q97 - A"): a kind whose card hides (grownCard.hides) draws neither its picture nor its print
     // while the card is up, so the letter it asks about is never on the screen with the card's words; Ready shows them with the answers.
     const cardHides = !!grownCard && grownCard.hides && cardUp;
@@ -17101,7 +17101,7 @@ function EduSphereScreens() {
           {shownQ.prompt !== '' && readAlongOver(<p data-question-text="" style={{ fontSize: 20, fontWeight: 600, margin: shortPhone() ? '0 0 10px' : '0 0 14px', textAlign: 'center', textWrap: 'balance', scrollMarginTop: 12 }}>{wholeHyphens(shownQ.prompt)}</p>, lookFor(askedAt[1], C.surface))}
           {/* The question's own picture draws bigger (pass MH, Mikey), except when its answers are pictures of the same kind (a
               turtle to match among animal answers), so the one that is the same never looks a different size from the answer. */}
-          {q.visual && !cardHides && <div data-question-picture="" style={{ margin: shortPhone() ? '0 0 10px' : '0 0 14px' }}><Picture visual={copyPieceSize(q) ? { ...shownVisual, size: copyPieceSize(q), overRows: q.choices.every((c) => /^row:/.test(String(c))) } : Array.isArray(q.choices) && q.choices.some((c) => String(c).startsWith(`${q.visual.kind}:`)) && matchSize(q.visual, printTiles) ? { ...shownVisual, size: matchSize(q.visual, printTiles) } : scenesUnder && onPhone ? { ...shownVisual, size: shortPhone() ? 144 : 150 } : seenVisual} note={record.preview ? undefined : false} big={!copyPieceSize(q) && !(Array.isArray(q.choices) && q.choices.some((c) => String(c).startsWith(`${q.visual.kind}:`)))} shrink={shortPictures ? SHORT_PICTURES : 1} /></div>}
+          {q.visual && !cardHides && <div data-question-picture="" style={{ margin: shortPhone() ? '0 0 10px' : '0 0 14px' }}><Picture visual={copyPieceSize(q) ? { ...shownVisual, size: copyPieceSize(q), overRows: q.choices.every((c) => /^row:/.test(String(c))) } : Array.isArray(q.choices) && q.choices.some((c) => String(c).startsWith(`${q.visual.kind}:`)) && matchSize(q.visual, printTiles) ? { ...shownVisual, size: matchSize(q.visual, printTiles) } : seenVisual} note={record.preview ? undefined : false} big={!copyPieceSize(q) && !(Array.isArray(q.choices) && q.choices.some((c) => String(c).startsWith(`${q.visual.kind}:`)))} shrink={shortPictures ? SHORT_PICTURES : 1} /></div>}
           {q.type === 'choice' && cardUp ? (
             // The grown-up's card stands in the answers' place until Ready (Q91 (a), pass NG; GrownUpCard above). Since round one's reads
             // (pass NG) Ready brings the question back into view when the page was scrolled past it to reach Ready (at 320 by 568 the card

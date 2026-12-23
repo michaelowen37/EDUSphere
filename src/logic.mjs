@@ -7582,8 +7582,8 @@ function PREK3_MODULES() { return [
         { say: 'Which one needs no food and no water? The teddy bear! It is a toy, but the rabbit eats food, and it drinks water.', show: { kind: 'pair', full: true, a: { kind: 'needs', show: 'rabbit.awake' }, b: { kind: 'needs', show: 'teddy' } } },
         // The yes or no kind, its three ways.
         { say: 'Does the dog need food now? No! The orange food bowl is full of food. Does the dog need water now? Yes! The blue water bowl is empty, with no water in it.', show: { kind: 'needs', show: 'dog.nowater' } },
-        { say: 'Does the plant need water now? No! Is the soil in the pot wet? Yes! The soil is dark and wet, so the plant stands up tall. Does this need food or water? Yes! A plant needs water to stand up tall.', show: { kind: 'needs', show: 'plant.wet' } },
-        { say: 'Is this a toy to play with? Yes! A ball is a toy, so it does not eat or drink. Does this need food or water? No, a ball needs no food and no water at all!', show: { kind: 'needs', show: 'ball' } },
+        { say: 'Does the plant need water now? No! Is the soil in the pot wet? Yes! The soil is dark and wet, so the plant stands up tall.', show: { kind: 'needs', show: 'plant.wet' } },
+        { say: 'Look at the cat. Does this need food or water? Yes! A cat needs food to eat and water to drink. Look at the ball. Does this need food or water? No, a ball needs no food and no water at all! Is this a toy to play with? Yes! A ball is a toy, so it does not eat or drink.', show: { kind: 'pair', full: true, a: { kind: 'needs', show: 'cat.awake' }, b: { kind: 'needs', show: 'ball' } } },
         // The told kind: what fills a bowl and what empties it, and a plant with no water.
         { say: 'Listen. The rabbit eats all its food. Which picture shows the food bowl now? The empty bowl! The food is all gone, so the rabbit needs food again.', show: { kind: 'pair', full: true, a: { kind: 'needs', show: 'rabbit.full' }, b: { kind: 'needs', show: 'rabbit.nofood' } } },
         { say: 'Listen. Nobody waters the plant for many days. Which picture shows the plant now? The dry plant! It droops, and we can help it.', show: { kind: 'pair', full: true, a: { kind: 'needs', show: 'plant.wet' }, b: { kind: 'needs', show: 'plant.dry' } } },
@@ -12511,9 +12511,9 @@ function PREK_MODULES() { return [
         { say: 'Here are a sunflower and a sprout, side by side. These two are from one life. Which one comes first? The sprout, because it grows into the sunflower! Which one comes later? The sunflower!', show: { kind: 'life', show: 'row.sunflower.sprout' } },
         // The young kind, both ways.
         { say: 'Which picture shows the butterfly when it was young? The caterpillar! And which picture shows the puppy when it is all grown up? The dog!', show: { kind: 'life', show: 'row.caterpillar.butterfly.puppy.dog' } },
-        { say: 'Which picture shows the grown-up when he was young? The baby! Every grown-up was a baby once.', show: { kind: 'life', show: 'row.baby-b.grownup-b' } },
+        { say: 'Which picture shows the grown-up when he was young? The baby! Every grown-up was a baby once, long ago.', show: { kind: 'life', show: 'row.baby-b.grownup-b' } },
         // The yes or no kind, both kinds of it.
-        { say: 'Does the child come before the grown-up? Yes! Does the grown-up come before the child? No! The child comes first, and the grown-up comes later.', show: { kind: 'life', show: 'row.grownup-b.child-b' } },
+        { say: 'These two are from one life. Does the child come before the grown-up? Yes! Does the grown-up come before the child? No! The child comes first, and the grown-up comes later.', show: { kind: 'life', show: 'row.grownup-b.child-b' } },
         { say: 'Does the kitten look a lot like a cat? Yes! Does the kitten look very different from a cat? No! It looks like one, only smaller.', show: { kind: 'life', show: 'row.kitten.cat' } },
         { say: 'Now you try, with your grown-up. Look for a living thing, like a plant, a pet or you, and tell how it is changing.', show: null },
         { say: 'Living things change in order, like an egg, a chick and a hen. And a hen never turns back into a chick!', show: { kind: 'life', show: 'then.egg.chick.hen' } },
@@ -12526,12 +12526,12 @@ function PREK_MODULES() { return [
   // air, and/or shelter to live and grow.", in part, with Head Start's P-SCI 1 at 48 to 60 months, in part; the lead's brief, engineer EA5's
   // words). In plain terms: a need is something a living thing must have to live and grow. Animals and people need water, food, air and
   // shelter, a safe place to live, and a shelter fits who lives in it: a bird's nest, a bear's den, a dog's doghouse, a person's home. A plant
-  // needs water, light and air, and it makes its own food with light, so it does not eat (kindergarten's What a plant needs says the same, and
-  // grade 1's animal lesson the same four needs). A rock, a ball and a toy car are not living, so they need none of them. How to care for a pet
+  // needs water, light and air, and it makes its own food with light, so it does not eat (never counted here, since kindergarten's What a plant
+  // needs adds nutrients and space; grade 1's animal lesson has the same four needs). A rock, a block and a toy car are not living, so they need none of them. How to care for a pet
   // or a plant is pre-K 3's lesson (Care for a living thing), and what makes a thing living at all is VI.C.1's, so neither is taught again
-  // here. True words only: many birds build a nest, not all; many bears, not all, sleep in a den in the winter; a home is a house or an apartment, so no
+  // here. True words only: many birds build a nest, not all; many bears, not all, sleep in a den in the winter; a home is a house, an apartment or another safe place to live, so no
   // line says a home needs a yard; fish are left out, since they take their air from the water; and a row that lacks a need is an animal's or
-  // a plant's, never a child's. Every answer is read from the OO5 block (oo5NeedsOf, OO5_SHELTER, OO5_GIVE_ROWS), never written per question,
+  // a plant's, never a child's. Every answer is read from the OO5 block (oo5NeedsOf, OO5_SHELTER, OO5_NOT_LIVING), never written per question,
   // and the lesson models each way its banks ask with the answer next. The child's own recognizing of the needs of the real plants and animals
   // around it, which the app cannot see, waits (EARMARKS E13), and the turn asks for it, looking and not touching. Thiago, a new name read
   // against every early-years name by its letters and its sound, watches a bird drink in the park with his mom in the painting, P275, on the
@@ -12546,9 +12546,9 @@ function PREK_MODULES() { return [
     lesson: {
       paragraphs: ['A need is something a living thing must have to live and grow.',
         'Animals and people need water to drink, food to eat and air to breathe. They need shelter too. Shelter is a safe place to live.',
-        'Many birds build a nest, and a nest keeps the eggs and chicks safe. Many bears sleep in a den in the winter. A dog can rest in a doghouse. People live in homes, and a home can be a house or an apartment.',
+        'Many birds build a nest, and a nest keeps the eggs and chicks safe. Many bears sleep in a den in the winter. A dog can rest in a doghouse. People live in homes, and a home can be a house, an apartment or another safe place to live.',
         'A plant needs water, light and air. A plant does not eat. Its leaves use light to make the plant\'s own food.',
-        'A rock, a ball and a toy car are not living, so they need no water, no food and no air.'],
+        'A rock, a block and a toy car are not living, so they need no water, no food and no air. A block is fun to play with, but it is not a need.'],
       keyIdea: 'Animals and people need water, food, air and shelter to live and grow. A plant needs water, light and air.',
       example: { kind: 'needs', show: 'row.bird.water.food.air.nest', caption: 'A bird needs water, food, air and a nest for its shelter.' },
       // P275 paints Thiago and his mom watching a bird drink at a stone birdbath in the park, on the first line, which names the bird and the
@@ -12557,32 +12557,33 @@ function PREK_MODULES() { return [
       script: [
         { say: 'Thiago and his mom stay very still and watch a bird in the park. What is the bird drinking? Water! A bird needs water.', show: { kind: 'needs', show: 'bird.drink' } },
         { say: 'A need is something a living thing must have to live and grow. Animals and people have four needs. A child needs water, food, air and shelter, like a house.', show: { kind: 'needs', show: 'row.child.water.food.air.house' } },
-        // The give kind, a need by what it does, each with its answer next (drinking is on line 1).
-        { say: 'What is the bear eating? Food! Food helps animals and people live and grow.', show: { kind: 'needs', show: 'bear.eat' } },
+        // What each need is for (drinking is on line 1).
+        { say: 'What is the bear eating? Food! The child eats food too, with a spoon. Food helps animals and people live and grow.', show: { kind: 'pair', full: true, a: { kind: 'needs', show: 'bear.eat' }, b: { kind: 'needs', show: 'child.eat' } } },
         { say: 'What does the child breathe in? Air! We cannot see air, but we breathe it in all day and all night.', show: { kind: 'needs', show: 'child.air' } },
-        { say: 'Shelter is a safe place to live. What keeps the bird safe and dry? The nest! Many birds build a nest for their eggs and chicks.', show: { kind: 'needs', show: 'bird.home' } },
-        { say: 'Many bears sleep in a den in the winter, and a dog can rest in a doghouse. A den and a doghouse are shelters too.', show: { kind: 'pair', full: true, a: { kind: 'needs', show: 'den' }, b: { kind: 'needs', show: 'doghouse' } } },
-        // The shelter kind, both ways.
-        { say: 'Whose shelter is this? A child\'s! People live in homes, and a home can be a house or an apartment. It keeps people safe, warm and dry, all year long.', show: { kind: 'needs', show: 'house' } },
-        { say: 'Which one is the bear\'s shelter? The den! It is just right for a bear, and the nest is for a bird and its eggs.', show: { kind: 'pair', full: true, a: { kind: 'needs', show: 'nest' }, b: { kind: 'needs', show: 'den' } } },
-        { say: 'A plant is a living thing too, with three needs. A plant needs water, light and air. What do the roots of the plant drink up? Water, from the soil! Its leaves take in air.', show: { kind: 'needs', show: 'row.plant.water.light.air' } },
+        // The shelter kind, its three ways.
+        { say: 'Shelter is a safe place to live. What keeps the bird\'s eggs safe? The nest! Many birds build a nest for their eggs and chicks.', show: { kind: 'needs', show: 'bird.home' } },
+        { say: 'Which one is the bear\'s shelter? The den! Many bears sleep in a den in the winter. What keeps the dog safe and dry? The doghouse! It is just right for a dog to rest in.', show: { kind: 'pair', full: true, a: { kind: 'needs', show: 'den' }, b: { kind: 'needs', show: 'doghouse' } } },
+        { say: 'Whose shelter is this? A child\'s! People live in homes, and a home can be a house, an apartment or another safe place to live. It keeps people safe and dry, all year long.', show: { kind: 'needs', show: 'house' } },
+        // The give kind, what a need is, asked both ways.
+        { say: 'Some things are not needs. Which one does the dog need, to live and grow? The water! Which one can the dog live without? The block! A block is fun to play with, but it is not a need.', show: { kind: 'needs', show: 'set.dog.water.block' } },
+        { say: 'Plants are living things too. A plant needs water, light and air. What do the roots of the plant drink up? Water, from the soil! Its leaves take in air.', show: { kind: 'needs', show: 'row.plant.water.light.air' } },
         { say: 'What does the sun give the plant? Light! It comes from the sun, and it shines on the leaves. What does the plant make for itself? Food! It uses the light to make its own food, so it does not need to eat.', show: { kind: 'needs', show: 'plant.sun' } },
         // The three kind, its three ways over three things.
         { say: 'Which one needs to eat food? The dog! Which one uses light to make its own food? The plant! Which one needs no water, no food and no air? The rock, since it is not living!', show: { kind: 'needs', show: 'set.dog.plant.rock' } },
         { say: 'Which one drinks up water with its roots? The plant! Which one drinks with its mouth? The bird, since it has no roots! Which one is not living? The toy car, which needs no water at all!', show: { kind: 'needs', show: 'set.bird.plant.toycar' } },
-        // The missing kind, for an animal and for a plant.
+        // The missing kind, for an animal and for a plant, and the yes or no kind's row for a plant.
         { say: 'Which need of the dog is missing? The doghouse! The dog has water, food and air in the row, so the empty space is for its shelter.', show: { kind: 'needs', show: 'row.dog.water.food.air.gap' } },
-        { say: 'Which need of the plant is missing? The light! The plant has water and air, and it needs the light of the sun too.', show: { kind: 'needs', show: 'row.plant.water.gap.air' } },
-        // The yes or no kind, its three ways.
-        { say: 'Does this need water and air? No! A ball is not living, so it needs no water and no air at all.', show: { kind: 'needs', show: 'ball' } },
-        { say: 'Is this a shelter? Yes! A nest is a safe place to live for a bird, its eggs and its chicks. And is a ball a shelter? No, nobody can live in a ball!', show: { kind: 'needs', show: 'nest' } },
+        { say: 'Does the plant have water, light and air here? No! Which need of the plant is missing? The light! The plant has water and air, and it needs the light of the sun too.', show: { kind: 'needs', show: 'row.plant.water.gap.air' } },
+        // The yes or no kind, both questions under a shelter and under an animal, and the row for a bird and a bear.
+        { say: 'Is this a shelter? Yes! A den is a shelter for a bear. Does this need water and air? No! A den is not living, so it needs no water and no air.', show: { kind: 'needs', show: 'den' } },
+        { say: 'Does this need water and air? Yes! A bear needs water and air to live and grow. Is this a shelter? No! A bear is an animal, not a place to live.', show: { kind: 'needs', show: 'bear.awake' } },
         { say: 'Does the bird have all four needs here? No! Is a need of the bird missing here? Yes! It has food, air and a nest, but the water is missing.', show: { kind: 'needs', show: 'row.bird.gap.food.air.nest' } },
         { say: 'Does the bear have all four needs here? Yes! Water, food, air and shelter, a den, are all here.', show: { kind: 'needs', show: 'row.bear.water.food.air.den' } },
         { say: 'Now you try, with your grown-up. Look for a bird, a bug or a plant, and look without touching. What does it need to live and grow?', show: null },
         { say: 'Animals and people need water, food, air and shelter. Plants need water, light and air, and a plant makes its own food.', show: { kind: 'needs', show: 'plant.sun' } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.C.3 (recognizes how living organisms need water, food, air, and/or shelter to live and grow.), in part, since the lesson teaches what a need is, something a living thing must have to live and grow, that animals and people need water to drink, food to eat, air to breathe and shelter, a safe place to live, such as a nest, a den, a doghouse or a home, that a plant needs water, light and air and makes its own food with light, and that a rock, a ball and a toy car, which are not living, need none of them, and asks the child what one drinks, eats or breathes in, what keeps it safe and dry and what the sun gives a plant, which need is missing from a row, which one needs to eat food, which makes its own and which needs none, whose shelter one is, and yes or no about a need, a shelter and a full row, each recognized by a tap, with a turn of the child\'s own to look for a bird, a bug or a plant with a grown-up and tell what it needs, while the child\'s own recognizing of the needs of the real plants and animals around it, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes, by sight, animals, a child and a plant meeting their needs, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.C.3 (recognizes how living organisms need water, food, air, and/or shelter to live and grow.), in part, since the lesson teaches what a need is, something a living thing must have to live and grow, that animals and people need water to drink, food to eat, air to breathe and shelter, a safe place to live, such as a nest, a den, a doghouse or a home, that a plant needs water, light and air and makes its own food with light, and that a rock, a block and a toy car, which are not living, need none of them and are not needs, and asks the child which of two things an animal, a child or a plant needs to live and grow and which it can live without, what the sun gives a plant and what its roots drink up, which need is missing from a row, which one needs to eat food, which makes its own and which needs none, whose shelter one is and what keeps a dog, a bear or a child safe and dry and a bird\'s eggs safe, and yes or no about a need, a shelter and a full row, each recognized by a tap, with a turn of the child\'s own to look for a bird, a bug or a plant with a grown-up and tell what it needs, while the child\'s own recognizing of the needs of the real plants and animals around it, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes, by sight, animals, a child and a plant meeting their needs, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
     generators: ['p4-need-give', 'p4-need-missing', 'p4-need-three', 'p4-need-shelter', 'p4-need-yesno'],
   },
   // What the Earth gives us (pass OO, engineer EB1; VI.D.1 of the 2027 recommendations, the lead's outline, engineer EB1's words). In plain
@@ -47315,19 +47316,22 @@ export const OO4_GROWS = [['kitten', 'cat'], ['puppy', 'dog'], ['chick', 'hen'],
 const oo4Tile = (t) => `life:${t}`;
 const oo4GrowInto = (r) => `${oo4TheCap(r[0])} grows into ${oo4A(r[1])}.`;
 const oo4Two = (rng, rows, not) => shuffle(rng, rows.filter((x) => x !== not)).slice(0, 2);
+// What a tile of the person's life is called when the living thing asked about is no person: one of the people, never that the other is
+// not a baby or not grown up, since the lesson calls a kitten a baby cat and says a cat is all grown up (pass OO, the fix round).
+const OO4_PEOPLE = 'is one of the people';
 // What will the kitten grow into? The little one above, and three grown ones. Keyed by the life, a key the next
 // bank shares, so a round asks the two of two lives; the other banks keep keys of their own, since in a triple dose three banks would ask
 // nine times of seven lives, and the turns would all be handed on to the who bank.
 function oo4Into(rng) { const r = pick(rng, OO4_GROWS); const others = oo4Two(rng, OO4_GROWS, r); const a = oo4Tile(r[1]);
   return { type: 'choice', story: null, prompt: `What will ${oo4The(r[0])} grow into?`, choices: shuffle(rng, [a, ...others.map((x) => oo4Tile(x[1]))]), answer: a, aboutWords: [`oo4 life ${r[0]}`], ...acrossBanks('into', ['yesno'], [`life ${r[0]}`]),
     explain: `${oo4TheCap(r[1])}. ${oo4GrowInto(r)}`, visual: { kind: 'life', show: r[0] }, explainVisual: null,
-    whyNot: Object.fromEntries(others.map((x) => [oo4Tile(x[1]), { name: oo4TheCap(x[1]), why: `was ${oo4A(x[0])} once, and this is ${oo4A(r[0])}.` }])), alsoRight: [] }; }
+    whyNot: Object.fromEntries(others.map((x) => [oo4Tile(x[1]), { name: oo4TheCap(x[1]), why: `${x[0] === 'baby' ? OO4_PEOPLE : `was ${oo4A(x[0])} once`}, and this is ${oo4A(r[0])}.` }])), alsoRight: [] }; }
 // Which one was the cat when it was little? The grown one above, and three little ones.
 const oo4It = (t) => (t === 'grownup' ? 'she' : /-b$/.test(t) ? 'he' : 'it');
 function oo4From(rng) { const r = pick(rng, OO4_GROWS); const others = oo4Two(rng, OO4_GROWS, r); const a = oo4Tile(r[0]);
   return { type: 'choice', story: null, prompt: `Which one was ${oo4The(r[1])} when ${oo4It(r[1])} was little?`, choices: shuffle(rng, [a, ...others.map((x) => oo4Tile(x[0]))]), answer: a, aboutWords: [`oo4 life ${r[0]}`], ...acrossBanks('from', ['yesno'], [`life ${r[0]}`]),
     explain: `${oo4TheCap(r[0])}. ${oo4GrowInto(r)}`, visual: { kind: 'life', show: r[1] }, explainVisual: null,
-    whyNot: Object.fromEntries(others.map((x) => [oo4Tile(x[0]), { name: oo4TheCap(x[0]), why: `grows into ${oo4A(x[1])}, and this is ${oo4A(r[1])}.` }])), alsoRight: [] }; }
+    whyNot: Object.fromEntries(others.map((x) => [oo4Tile(x[0]), { name: oo4TheCap(x[0]), why: `${x[0] === 'baby' ? OO4_PEOPLE : `grows into ${oo4A(x[1])}`}, and this is ${oo4A(r[1])}.` }])), alsoRight: [] }; }
 // Which one is the baby? Which one is all grown up? A little one and a grown one, of one kind or of two, each asked half the time; the seed
 // is left out, since nobody calls a seed a baby. Keyed by the two and the way asked.
 const OO4_BABIES = OO4_GROWS.filter((r) => r[0] !== 'seed');
@@ -47336,30 +47340,34 @@ function oo4Who(rng) { const l = pick(rng, OO4_BABIES)[0]; const g = pick(rng, O
     explain: baby ? (l === 'baby' ? 'The baby. The baby is little, and it will grow.' : `${oo4TheCap(l)}. ${oo4TheCap(l)} is still a baby, and it will grow.`) : `${oo4TheCap(g)}. ${oo4TheCap(g)} is all grown up. ${oo4Cap(oo4It(g))} was a baby once.`, visual: null, explainVisual: null,
     whyNot: { [b]: baby ? { name: oo4TheCap(g), why: 'is all grown up.' } : { name: oo4TheCap(l), why: l === 'baby' ? 'is little, and it will grow.' : 'is still a baby, and it will grow.' } }, alsoRight: [] }; }
 // Listen. The kitten ate, and it slept, and it grew and grew. Which picture shows it now? (or before it grew) The little one, the grown one,
-// and one from another life, the stage asked for two times in three: then the tiles alone tell nothing (the two of one stage hold the
-// answer two times in three, two to pick from, and the odd one out once in three), and now or before alone, with no story heard, is not enough.
+// and one from another life, the stage asked for two times in three, so the two of one stage hold the answer two times in three and the
+// odd one out once. A part heard still helps, since of the three tiles two are of one life and two of one stage: a child who heard only
+// the question is right about 78 times in 100, one who heard only the story 51, and one who heard neither and weighs the tiles 63, where
+// chance is 33 (the lead's ruling, pass OO: three tiles stay, since both halves heard give it every time, and the rules test bounds each).
 export const OO4_TOLD = { ...Object.fromEntries(['kitten', 'puppy', 'chick', 'duckling', 'calf'].map((t) => [t, `The ${t} ate, and it slept, and it grew and grew.`])),
   seed: 'The seed was in the soil. Rain fell, the sun shone, and it grew and grew.', baby: 'Long ago, Camila\'s aunt was a baby. She grew and grew.' };
 function oo4Told(rng) { const r = pick(rng, OO4_GROWS); const now = rng() < 0.5; const x = pick(rng, OO4_GROWS.filter((y) => y !== r)); const like = rng() < 2 / 3; const third = x[like === now ? 1 : 0]; const a = oo4Tile(now ? r[1] : r[0]); const b = oo4Tile(now ? r[0] : r[1]); const c = oo4Tile(third);
   const it = r[0] === 'baby' ? 'her' : 'it'; const he = r[0] === 'baby' ? 'she' : 'it';
   return { type: 'choice', story: `Listen. ${OO4_TOLD[r[0]]}`, prompt: now ? `Which picture shows ${it} now?` : `Which picture shows ${it} before ${he} grew?`, choices: shuffle(rng, [a, b, c]), answer: a, aboutWords: [`oo4 told ${r[0]}`], ...acrossBanks('told', ['yesno'], [`life ${r[0]}`]),
     explain: `${oo4TheCap(now ? r[1] : r[0])}. ${oo4GrowInto(r)}`, visual: null, explainVisual: null,
-    whyNot: { [b]: { name: oo4TheCap(now ? r[0] : r[1]), why: now ? `shows ${it} before ${he} grew.` : `shows ${it} now, after ${he} grew.` }, [c]: { name: oo4TheCap(third), why: third === x[0] ? `grows into ${oo4A(x[1])}, and this one is not ${oo4A(x[0])}.` : `was ${oo4A(x[0])} once, and this one is not ${oo4A(x[0])}.` } }, alsoRight: [] }; }
+    whyNot: { [b]: { name: oo4TheCap(now ? r[0] : r[1]), why: now ? `shows ${it} before ${he} grew.` : `shows ${it} now, after ${he} grew.` }, [c]: { name: oo4TheCap(third), why: x[0] === 'baby' ? `${OO4_PEOPLE}, and this one is not.` : third === x[0] ? `grows into ${oo4A(x[1])}, and this one is not ${oo4A(x[0])}.` : `was ${oo4A(x[0])} once, and this one is not ${oo4A(x[0])}.` } }, alsoRight: [] }; }
 // Yes or no (pre-K 3), two kinds half the time each. Does the chick grow? Does the chick stay the same size? under a little living thing or
 // a toy, half the time each and each asked both ways, so each question and each picture is Yes half the time; a little one another bank
 // has told of steps aside. Will the kitten grow into a
 // dog? two lives drawn at random, one's little one shown and either's grown one asked, so each is Yes half the time; the two lives are one
-// set for acrossBanks (above), which steps aside whole when another bank has told of either.
+// set for acrossBanks (above), which steps aside whole when another bank has told of either. No animal and no seed is asked about with the
+// person's life beside it (pass OO, the fix round): the lesson says that a cat is all grown up, so Will the kitten grow into a grown-up?
+// would be fairly answered Yes. Will the baby grow into a cat? stays, and is No.
 function oo4YesNo3(rng) { const yn = yesNo(rng);
   if (rng() < 0.5) { const alive = rng() < 0.5; const t = alive ? pick(rng, OO4_GROWS)[0] : pick(rng, OO4_TOYS); const grow = rng() < 0.5; const answer = alive === grow ? 'Yes' : 'No'; const wrong = answer === 'Yes' ? 'No' : 'Yes';
     const fact = alive ? 'is a living thing, and it grows bigger' : 'is not a living thing, and it stays the same size';
     const would = grow ? (wrong === 'Yes' ? 'grows' : 'does not grow') : (wrong === 'Yes' ? 'stays the same size' : 'does not stay the same size');
     return { type: 'choice', story: null, prompt: grow ? `Does ${oo4The(t)} grow?` : `Does ${oo4The(t)} stay the same size?`, choices: yn, answer, aboutWords: [`oo4 yesno grows ${t}`], ...(alive ? acrossBanks('yesno', ['into', 'from', 'told'], [`life ${t}`]) : {}),
       explain: `${answer}. ${oo4TheCap(t)} ${fact}.`, visual: { kind: 'life', show: t }, explainVisual: null, whyNot: { [wrong]: { name: wrong, why: `would mean ${oo4The(t)} ${would}, but it ${grow ? (alive ? 'is a living thing, and it grows' : 'is not a living thing') : alive ? 'grows bigger' : 'does not grow'}.` } }, alsoRight: [] }; }
-  const two = shuffle(rng, OO4_GROWS).slice(0, 2); const r = two[0]; const ask = rng() < 0.5 ? two[0] : two[1]; const yes = ask === r; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+  const r = pick(rng, OO4_GROWS); const two = [r, pick(rng, OO4_GROWS.filter((x) => x !== r && (r[0] === 'baby' || x[0] !== 'baby')))]; const ask = rng() < 0.5 ? two[0] : two[1]; const yes = ask === r; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
   return { type: 'choice', story: null, prompt: `Will ${oo4The(r[0])} grow into ${oo4A(ask[1])}?`, choices: yn, answer, aboutWords: [`oo4 yesno into ${r[0]}`], ...acrossBanks('yesno', ['into', 'from', 'told'], [`life ${r[0]}`], two.map((x) => `life ${x[0]}`)),
     explain: `${answer}. ${oo4GrowInto(r)}`, visual: { kind: 'life', show: r[0] }, explainVisual: null,
-    whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${oo4The(r[0])} does not grow into ${oo4A(ask[1])}, but it does.` : `would mean ${oo4The(r[0])} grows into ${oo4A(ask[1])}, but it grows into ${oo4A(r[1])}.` } }, alsoRight: [] }; }
+    whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${oo4The(r[0])} does not grow into ${oo4A(ask[1])}, but ${r[0] === 'baby' ? 'year after year' : 'day after day'} ${oo4The(r[0])} grows into ${oo4A(r[1])}.` : `would mean ${oo4The(r[0])} grows into ${oo4A(ask[1])}, but it grows into ${oo4A(r[1])}.` } }, alsoRight: [] }; }
 
 // How living things change (pre-K 4): four lives in order, and the cat and the dog, which look like their grown-ups from the start.
 export const OO4_STEP_SAY = { 'egg.chick': 'A chick hatches from the egg.', 'chick.hen': 'The chick grows, and it becomes a hen.', 'leafegg.caterpillar': 'A caterpillar hatches from the tiny egg.', 'caterpillar.chrysalis': 'The caterpillar becomes a chrysalis.',
@@ -47382,9 +47390,11 @@ function oo4Beside(rng, before) { const pool = OO4_STEPS.flatMap((st) => { const
 // a seed and its sunflower, and a tiny egg and its butterfly are left out, since a hen lays eggs, a sunflower makes seeds and a butterfly
 // lays eggs, so either could be said to come first.
 export const OO4_PAIRS = [...OO4_STEPS, ['leafegg', 'chrysalis'], ['caterpillar', 'butterfly'], ['baby-b', 'grownup-b'], ['kitten', 'cat'], ['puppy', 'dog']];
+// What is said first where two steps are set side by side, so neither is taken for the other's mother or grandpa.
+const OO4_ONE_LIFE = 'These two are from one life.';
 // Which one comes first? Which one comes later? Two steps of one life, each asked half the time. Keyed by the two.
 function oo4First(rng) { const [x, y] = pick(rng, OO4_PAIRS); const first = rng() < 0.5; const a = oo4Tile(first ? x : y); const b = oo4Tile(first ? y : x);
-  return { type: 'choice', story: 'These two are from one life.', prompt: first ? 'Which one comes first?' : 'Which one comes later?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`oo4 step ${x}.${y}`], ...acrossBanks('first', ['yesno'], [`step ${x}.${y}`]),
+  return { type: 'choice', story: OO4_ONE_LIFE, prompt: first ? 'Which one comes first?' : 'Which one comes later?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`oo4 step ${x}.${y}`], ...acrossBanks('first', ['yesno'], [`step ${x}.${y}`]),
     explain: first ? `${oo4TheCap(x)}. ${oo4TheCap(x)} comes first, and ${oo4The(y)} comes later.` : `${oo4TheCap(y)}. ${oo4TheCap(y)} comes later, after ${oo4The(x)}.`, visual: null, explainVisual: null,
     whyNot: { [b]: first ? { name: oo4TheCap(y), why: `comes later, after ${oo4The(x)}.` } : { name: oo4TheCap(x), why: `comes first, before ${oo4The(y)}.` } }, alsoRight: [] }; }
 // Which picture shows the butterfly when it was young? Which picture shows the caterpillar when it is all grown up? Six lives, each asked
@@ -47395,20 +47405,21 @@ function oo4Young(rng) { const r = pick(rng, OO4_YOUNG); const others = oo4Two(r
     explain: r[0] === 'caterpillar' ? `${oo4TheCap(r[i])}. The caterpillar becomes a chrysalis, and then a butterfly.` : `${oo4TheCap(r[i])}. ${oo4GrowInto(r)}`, visual: { kind: 'life', show: r[j] }, explainVisual: null,
     whyNot: Object.fromEntries(others.map((x) => [oo4Tile(x[i]), { name: oo4TheCap(x[i]), why: young ? `${x[0] === 'caterpillar' ? 'becomes' : 'grows into'} ${oo4A(x[1])}, and this is ${oo4A(r[1])}.` : `was ${oo4A(x[0])} when ${oo4It(x[1])} was young, and this is ${oo4A(r[0])}.` }])), alsoRight: [] }; }
 // Yes or no (pre-K 4), two kinds half the time each. Does the chick come before the hen? the two steps drawn side by side, either one on the
-// left, and asked either way round, so each pair is Yes half the time. Does the kitten look a lot like a cat? Does the caterpillar look very
+// left, and asked either way round, so each pair is Yes half the time, after These two are from one life. (pass OO, the fix round: with no
+// such word first, a mother hen comes before her chick and a grown-up before her baby, so Yes was a fair answer). Does the kitten look a lot like a cat? Does the caterpillar look very
 // different from a butterfly? two that look like their grown-ups and two that do not, each asked both ways.
 const OO4_LOOKS = [['kitten', 'cat', true], ['puppy', 'dog', true], ['caterpillar', 'butterfly', false], ['seed', 'sunflower', false]];
 function oo4YesNo4(rng) { const yn = yesNo(rng);
   if (rng() < 0.5) { const p = pick(rng, OO4_PAIRS); const yes = rng() < 0.5; const [x, y] = yes ? p : [p[1], p[0]]; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
-    return { type: 'choice', story: null, prompt: `Does ${oo4The(x)} come before ${oo4The(y)}?`, choices: yn, answer, aboutWords: [`oo4 yesno before ${p.join('.')}`], ...acrossBanks('yesno', ['next', 'before', 'first'], [`step ${p.join('.')}`]),
+    return { type: 'choice', story: OO4_ONE_LIFE, prompt: `Does ${oo4The(x)} come before ${oo4The(y)}?`, choices: yn, answer, aboutWords: [`oo4 yesno before ${p.join('.')}`], ...acrossBanks('yesno', ['next', 'before', 'first'], [`step ${p.join('.')}`]),
       explain: `${answer}. ${oo4TheCap(p[0])} comes first, and ${oo4The(p[1])} comes later.`, visual: { kind: 'life', show: `row.${shuffle(rng, p).join('.')}` }, explainVisual: null,
-      whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${oo4The(x)} does not come before ${oo4The(y)}, but it does.` : `would mean ${oo4The(x)} comes before ${oo4The(y)}, but it comes later.` } }, alsoRight: [] }; }
+      whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${oo4The(x)} does not come before ${oo4The(y)}, but ${oo4The(x)} comes first, and ${oo4The(y)} comes later.` : `would mean ${oo4The(x)} comes before ${oo4The(y)}, but it comes later.` } }, alsoRight: [] }; }
   const [x, y, alike] = pick(rng, OO4_LOOKS); const like = rng() < 0.5; const yes = like === alike; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
   const fact = alike ? `${oo4The(x)} looks a lot like ${oo4A(y)}, only smaller` : `${oo4The(x)} looks very different from ${oo4A(y)}`;
   const would = `${oo4The(x)} ${yes ? 'does not look' : 'looks'} ${like ? 'a lot like' : 'very different from'} ${oo4A(y)}`;
   return { type: 'choice', story: null, prompt: `Does ${oo4The(x)} look ${like ? 'a lot like' : 'very different from'} ${oo4A(y)}?`, choices: yn, answer, aboutWords: [`oo4 yesno looks ${x}`],
     explain: `${answer}. ${oo4Cap(fact)}.`, visual: { kind: 'life', show: `row.${x}.${y}` }, explainVisual: null,
-    whyNot: { [wrong]: { name: wrong, why: `would mean ${would}, but ${yes ? 'it does' : alike ? 'it looks like one, only smaller' : 'it looks very different'}.` } }, alsoRight: [] }; }
+    whyNot: { [wrong]: { name: wrong, why: `would mean ${would}, but ${alike ? 'it looks like one, only smaller' : 'it looks very different'}.` } }, alsoRight: [] }; }
 Object.assign(GENERATORS, {
   'p3-grow-into': (rng) => oo4Into(rng), 'p3-grow-from': (rng) => oo4From(rng), 'p3-grow-who': (rng) => oo4Who(rng), 'p3-grow-told': (rng) => oo4Told(rng), 'p3-grow-yesno': (rng) => oo4YesNo3(rng),
   'p4-life-next': (rng) => oo4Beside(rng, false), 'p4-life-before': (rng) => oo4Beside(rng, true), 'p4-life-first': (rng) => oo4First(rng), 'p4-life-young': (rng) => oo4Young(rng), 'p4-life-yesno': (rng) => oo4YesNo4(rng),
@@ -47426,9 +47437,9 @@ Object.assign(GENERATORS, {
 //   jug, scoop, bed, wash                            what we bring a pet or a plant, and washing our hands
 //   water, food, air, light                          the needs, one picture each, the same in every question
 //   nest, den, doghouse, house                       a shelter with nobody in it
-//   rock, ball, toycar, toydog, teddy                things that need no food, no water and no air
+//   rock, block, ball, toycar, toydog, teddy         things that are not living
 //   row.dog.water.food.gap.doghouse                  a row: who it is, then the needs it has, a dashed empty space where one is missing
-//   set.bear.plant.rock                              three things side by side
+//   set.bear.plant.rock, set.dog.water.block         three things side by side, a need among them where a line sets one beside a thing
 // No picture shows an animal or a child hungry, hurt or thin: a need is an empty bowl, a dry pot or an empty space in a row.
 export const OO5_PETS = ['dog', 'cat', 'rabbit'];
 export const OO5_WILD = ['dog', 'bird', 'bear', 'child'];
@@ -47441,9 +47452,11 @@ const OO5_NEEDS = ['water', 'food', 'air', 'light'];
 // Whose shelter each one is, and what no living thing's needs are met by: a toy and a rock need none of them.
 export const OO5_SHELTER = { bird: 'nest', bear: 'den', dog: 'doghouse', child: 'house' };
 export const OO5_TOYS = ['toydog', 'teddy', 'ball'];
-export const OO5_NOT_LIVING = ['rock', 'ball', 'toycar'];
+// The block stands where a ball stood for pre-K 4 (pass OO, the fix round): a play ball is pumped full of air, so a ball needs no air is
+// false as a child hears it. The ball stays one of pre-K 3's toys, of which only food and water are said.
+export const OO5_NOT_LIVING = ['rock', 'block', 'toycar'];
 const OO5_SHELTERS = Object.values(OO5_SHELTER);
-const OO5_THINGS = [...OO5_CARE, ...OO5_NEEDS, ...OO5_SHELTERS, 'rock', 'ball', 'toycar', 'toydog', 'teddy'];
+const OO5_THINGS = [...OO5_CARE, ...OO5_NEEDS, ...OO5_SHELTERS, 'rock', 'block', 'ball', 'toycar', 'toydog', 'teddy'];
 // The needs of each one in a row, in the order the row shows them: an animal's or a child's four, its own shelter last, and a plant's three.
 export const oo5NeedsOf = (x) => (x === 'plant' ? ['water', 'light', 'air'] : Object.keys(OO5_SHELTER).includes(x) ? ['water', 'food', 'air', OO5_SHELTER[x]] : null);
 // A token read, or null for one the screen does not draw (a name every object has, such as constructor, is no token).
@@ -47457,7 +47470,7 @@ export const oo5Read = (token) => { const s = String(token); if (OO5_THINGS.incl
   if (OO5_WILD.includes(who) && oo5Has(OO5_MEETS, how)) return { kind: 'meets', who, how, need: OO5_MEETS[how] };
   if (who === 'row') { const [x, ...cells] = rest; const all = oo5NeedsOf(x); if (!all || cells.length !== all.length || !cells.every((c, i) => c === all[i] || c === 'gap')) return null;
     return { kind: 'row', who: x, cells, has: cells.filter((c) => c !== 'gap'), missing: all.filter((c, i) => cells[i] === 'gap') }; }
-  if (who === 'set' && rest.length === 3 && rest.every((x) => x === 'plant' || OO5_WILD.includes(x) || OO5_NOT_LIVING.includes(x))) return { kind: 'set', things: rest };
+  if (who === 'set' && rest.length === 3 && rest.every((x) => x === 'plant' || OO5_WILD.includes(x) || OO5_NEEDS.includes(x) || OO5_NOT_LIVING.includes(x))) return { kind: 'set', things: rest };
   return null; };
 export const oo5Of = (c) => { const m = /^needs:([a-z.-]+)$/.exec(String(c)); return m && oo5Read(m[1]) ? m[1] : null; };
 // What a picture shows, in the lessons' words, which every bank and the rules test read.
@@ -47488,7 +47501,7 @@ export const oo5Scene = (token) => { const s = oo5Read(token); if (!s) return nu
   return { ...out(cells.length * 100, 'plain', cells.map((t, i) => oo5Cell(t, i * 100 + 50))), cells: cells.length, row: s.kind === 'row' }; };
 // A tile or a picture said as its lines say it (describeChoice, and a screen reader).
 const OO5_NAMED = { jug: 'the water', scoop: 'the food', bed: 'the soft bed', wash: 'two hands washing with soap', water: 'the water', food: 'the food', air: 'the air', light: 'the light', nest: 'the nest', den: 'the den', doghouse: 'the doghouse', house: 'the house',
-  rock: 'the rock', ball: 'the ball', toycar: 'the toy car', toydog: 'the toy dog', teddy: 'the teddy bear', plant: 'the plant', gap: 'an empty space' };
+  rock: 'the rock', block: 'the block', ball: 'the ball', toycar: 'the toy car', toydog: 'the toy dog', teddy: 'the teddy bear', plant: 'the plant', gap: 'an empty space' };
 export const oo5Name = (t) => OO5_NAMED[t] || `the ${t}`;
 const oo5List = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 export const oo5Said = (c) => { const tok = oo5Of(c); if (!tok) return null; const s = oo5Read(tok); const T = s.who ? oo5Name(s.who) : null;
@@ -47501,7 +47514,7 @@ export const oo5Said = (c) => { const tok = oo5Of(c); if (!tok) return null; con
   return oo5List(s.things.map(oo5Name)); };
 // The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows).
 const OO5_HEARD = { dog: 'dogs?', cat: 'cats?', rabbit: 'rabbits?', bird: 'birds?', bear: 'bears?', child: 'child|children', plant: 'plants?', jug: 'water', scoop: 'food', bed: 'bed', wash: 'wash', water: 'water', food: 'food', air: 'air', light: 'light',
-  nest: 'nest', den: 'den', doghouse: 'doghouse', house: 'house', rock: 'rocks?', ball: 'balls?', toycar: 'toy cars?', toydog: 'toy dog', teddy: 'teddy bears?' };
+  nest: 'nest', den: 'den', doghouse: 'doghouse', house: 'house', rock: 'rocks?', block: 'blocks?', ball: 'balls?', toycar: 'toy cars?', toydog: 'toy dog', teddy: 'teddy bears?' };
 export const oo5Heard = (w) => OO5_HEARD[w] || null;
 export const oo5Nouns = (v) => { const s = v && typeof v.show === 'string' ? oo5Read(v.show) : null; if (!s) return [];
   if (s.kind === 'thing') return [s.t]; if (s.kind === 'plant') return s.how === 'sun' ? ['plant', 'light'] : s.how === 'pour' ? ['plant', 'water'] : ['plant'];
@@ -47547,7 +47560,8 @@ function oo5Which(rng) { const live = pick(rng, OO5_LIVE3); const toy = pick(rng
     wrong: [yes ? [oo5T(toy), T, 'is a toy, so it does not eat or drink.'] : [oo5T(live), L, live === 'plant.wet' ? 'needs water to stand up tall.' : 'eats food, and it drinks water.']] }); }
 // Yes or no (pre-K 3), three kinds a third of the time each: does the plant need water now, or is its soil wet, under a dry or a wet plant;
 // does the pet need food (water) now, under one empty bowl, the food bowl or the water bowl; and does this need food or water, or is this a
-// toy, under a living thing or a toy. Two questions and two pictures each time, either asked and either drawn, so every picture and every
+// toy, under a pet awake or a toy (never the plant in wet soil: the lesson says that it needs no water now, so No would be a fair answer to
+// does this need food or water; pass OO, the fix round). Two questions and two pictures each time, either asked and either drawn, so every picture and every
 // question is Yes half the time, and a child who only looks, or only listens, is right half the time.
 function oo5YesNo3(rng) { const k = Math.floor(rng() * 3); const yn = (o) => oo5Ask(rng, { ...o, across: acrossBanks('yesno', OO5_P3, [`shows ${o.show}`], o.set.map((t) => `shows ${t}`)) });
   if (k === 0) { const show = pick(rng, ['plant.dry', 'plant.wet']); const dry = show === 'plant.dry'; const need = rng() < 0.5; const yes = need === dry;
@@ -47556,9 +47570,9 @@ function oo5YesNo3(rng) { const k = Math.floor(rng() * 3); const yn = (o) => oo5
   if (k === 1) { const who = pick(rng, OO5_PETS); const ask = pick(rng, ['food', 'water']); const gone = pick(rng, ['food', 'water']); const yes = ask === gone; const show = `${who}.no${gone}`;
     return yn({ prompt: `Does the ${who} need ${ask} now?`, show, yes, key: `oo5 yesno ${who} ${ask}`, set: [`${who}.nofood`, `${who}.nowater`], explain: yes ? `Yes. The ${ask} bowl is empty.` : `No. The ${ask} bowl is full.`,
       why: yes ? `would mean the ${who} has ${ask}, but the ${ask} bowl is empty.` : `would mean the ${who} has no ${ask}, but the ${ask} bowl is full.` }); }
-  const live = pick(rng, OO5_LIVE3); const toy = pick(rng, OO5_TOYS); const need = rng() < 0.5; const show = rng() < 0.5 ? live : toy; const alive = show === live; const yes = need === alive; const name = oo5Name(show.split('.')[0]).slice(4);
+  const live = `${pick(rng, OO5_PETS)}.awake`; const toy = pick(rng, OO5_TOYS); const need = rng() < 0.5; const show = rng() < 0.5 ? live : toy; const alive = show === live; const yes = need === alive; const name = oo5Name(show.split('.')[0]).slice(4);
   return yn({ prompt: need ? 'Does this need food or water?' : 'Is this a toy to play with?', show, yes, key: `oo5 yesno ${need ? 'this' : 'toy'} ${show}`, set: [live, toy], explain: oo5Yes(yes, alive ? oo5LiveSay(show) : `A ${name} is a toy, so it does not eat or drink.`),
-    why: need ? (yes ? `would mean it needs no food and no water, but a ${name} needs ${name === 'plant' ? 'water' : 'both'}.` : `would mean it needs food or water, but a ${name} is a toy.`) : yes ? 'would mean this is no toy to play with, but it does not eat or drink.' : `would mean this is a toy to play with, but a ${name} needs ${name === 'plant' ? 'water' : 'food and water'}.` }); }
+    why: need ? (yes ? `would mean it needs no food and no water, but a ${name} needs both.` : `would mean it needs food or water, but a ${name} is a toy.`) : yes ? 'would mean this is no toy to play with, but it does not eat or drink.' : `would mean this is a toy to play with, but a ${name} needs food and water.` }); }
 // Listen. The dog eats all its food. Which picture shows the food bowl now? (pre-K 3) What care does, and what comes round again: a bowl
 // filled or emptied, a plant watered or not, the picture after what is heard beside the one before it. Every story has its way back, so each
 // picture is right as often as it is shown. Keyed by who, what and which way.
@@ -47574,31 +47588,33 @@ export const OO5_TOLD = [
 function oo5Told(rng) { const r = oo5Weighed(rng, OO5_TOLD);
   return oo5Ask(rng, { story: r.story, prompt: `Which picture shows ${r.ask} now?`, answer: oo5T(r.now), key: `oo5 told ${r.who} ${r.ask} ${r.now}`, across: acrossBanks('told', ['yesno'], [`shows ${r.now}`]),
     explain: r.say, wrong: [[oo5T(r.was), r.other || 'This picture', r.why]] }); }
-// What is the bird drinking? What does the child breathe in? What keeps the bear safe and dry? What does the sun give the plant? What do its roots drink up? What does it make for itself?
-// (pre-K 4) One need by what it does, under a picture of the one who has it; the need asked about and two of the others. Air is asked for by breathing
-// alone, since an animal that drinks or eats is breathing too. A shelter's own picture is never above, only on its tile. Keyed by who and
-// the need.
-export const OO5_GIVE_ROWS = [...['dog', 'bird', 'bear', 'child'].flatMap((who) => [{ who, need: 'water', show: `${who}.drink`, prompt: `What is the ${who} drinking?` }, { who, need: 'food', show: `${who}.eat`, prompt: `What is the ${who} eating?` },
-  { who, need: 'air', show: `${who}.air`, prompt: `What does the ${who} breathe in?` }, { who, need: OO5_SHELTER[who], show: `${who}.awake`, prompt: `What keeps the ${who} safe and dry?` }]),
-...[['light', 'What does the sun give the plant?'], ['water', 'What do the roots of the plant drink up?'], ['food', 'What does the plant make for itself?']].map(([need, prompt]) => ({ who: 'plant', need, show: 'plant.sun', prompt }))];
-const OO5_GIVE_SAY = { water: 'Animals and people need water to drink.', food: 'Food helps animals and people grow.', air: 'We cannot see air, but we breathe it in all day.', light: 'A plant makes its own food with light.', nest: 'A nest is a shelter for a bird and its eggs.', den: 'A den is a shelter for a bear.', doghouse: 'A doghouse is a shelter for a dog.', house: 'A house is a shelter for people.' };
-const OO5_GIVE_WHY = { water: { d: 'is to drink' }, food: { d: 'is to eat' }, air: { d: 'is to breathe in' }, nest: { d: 'is a safe place to live' }, den: { d: 'is a safe place to live' }, doghouse: { d: 'is a safe place to live' }, house: { d: 'is a safe place to live' } };
-const oo5GiveNot = (r, t) => { if (r.who === 'plant') return { water: 'comes up from the soil, and the roots drink it.', food: 'is what a plant makes for itself.', light: 'comes from the sun, and it shines on the leaves.' }[t];
-  const d = OO5_GIVE_WHY[t].d; return r.need === 'water' ? `${d}, and the ${r.who} is drinking.` : r.need === 'food' ? `${d}, and the ${r.who} is eating.` : r.need === 'air' ? `${d}. Nobody can breathe it in.` : `${d}. It is not a safe place to live.`; };
-function oo5Give(rng) { const r = oo5Weighed(rng, OO5_GIVE_ROWS); const pool = r.who === 'plant' ? ['water', 'food', 'light'].filter((t) => t !== r.need) : shuffle(rng, oo5NeedsOf(r.who).filter((t) => t !== r.need)).slice(0, 2);
-  return oo5Ask(rng, { prompt: r.prompt, show: r.show, answer: oo5T(r.need), key: `oo5 give ${r.who} ${r.need}`, across: acrossBanks('give', ['yesno'], OO5_SHELTERS.includes(r.need) ? [`shelter ${r.need}`] : []),
-    explain: `${oo5Cap(oo5Name(r.need))}. ${r.who === 'plant' ? (r.need === 'water' ? 'The roots drink up water from the soil.' : 'A plant makes its own food with light.') : OO5_GIVE_SAY[r.need]}`, wrong: pool.map((t) => [oo5T(t), oo5Cap(oo5Name(t)), oo5GiveNot(r, t)]) }); }
+// Which one does the dog need, to live and grow? Which one can the dog live without? (pre-K 4) What a need is, asked both ways: one who
+// lives, and two tiles, a need of its and a thing that is no need, a rock, a block or a toy car; either is asked half the time, so no tile
+// and no picture is right more often, and a child must hear which way is asked. Two tiles and never three, since the one unlike the other
+// two would give the answer to a child who heard nothing. Shelter is left out here, since a dog without a doghouse lives. Two rows more
+// ask what the sun gives the plant and what its roots drink up, over the light and the water. Keyed by who and the way asked. (Until pass
+// OO's fix round this bank asked what a picture showed an animal doing, eating or drinking, which the picture alone answered 9 times in 10.)
+export const OO5_GIVE_WHO = ['dog', 'bird', 'bear', 'child', 'plant'];
+const OO5_SHELTER_SAY = { nest: 'A nest is a shelter for a bird and its eggs.', den: 'A den is a shelter for a bear.', doghouse: 'A doghouse is a shelter for a dog.', house: 'A house is a shelter for people.' };
+const OO5_SUN_ASK = { light: ['What does the sun give the plant?', 'A plant makes its own food with light.', 'comes from the sun, and it shines on the leaves.'], water: ['What do the roots of the plant drink up?', 'The roots drink up water from the soil.', 'comes up from the soil, and the roots drink it.'] };
+function oo5Give(rng) { const at = Math.floor(rng() * (OO5_GIVE_WHO.length + 1)); const who = OO5_GIVE_WHO[at] || 'plant'; const N = (t) => oo5Cap(oo5Name(t));
+  if (at === OO5_GIVE_WHO.length) { const need = pick(rng, ['light', 'water']); const other = need === 'light' ? 'water' : 'light'; const [prompt, say] = OO5_SUN_ASK[need];
+    return oo5Ask(rng, { prompt, show: 'plant.sun', answer: oo5T(need), key: `oo5 give sun ${need}`, across: {}, explain: `${N(need)}. ${say}`, wrong: [[oo5T(other), N(other), OO5_SUN_ASK[other][2]]] }); }
+  const need = pick(rng, oo5NeedsOf(who).filter((t) => !OO5_SHELTERS.includes(t))); const thing = pick(rng, OO5_NOT_LIVING); const needs = rng() < 0.5; const no = `is not a need, and a ${who} can live without it.`;
+  return oo5Ask(rng, { prompt: needs ? `Which one does the ${who} need, to live and grow?` : `Which one can the ${who} live without?`, show: who === 'plant' ? 'plant.wet' : `${who}.awake`, answer: oo5T(needs ? need : thing), key: `oo5 give ${who} ${needs ? 'need' : 'without'}`, across: acrossBanks('give', ['yesno'], [`living ${who}`]),
+    explain: needs ? `${N(need)}. A ${who} needs ${need} to live and grow.` : `${N(thing)}. ${N(thing)} ${no}`,
+    wrong: [needs ? [oo5T(thing), N(thing), no] : [oo5T(need), N(need), `is a need, and a ${who} must have it to live and grow.`]] }); }
 // Which need of the dog is missing? (pre-K 4) A row of what it has, with a dashed empty space for one need. The tiles are the need that is
-// missing and two others: two the row has already, or, two times in five, one of those and one thing that is no need of its (a ball for an
+// missing and two others: two the row has already, or, three times in ten, one of those and one thing that is no need of its (a block for an
 // animal, food from outside for a plant, which makes its own), so no tile wins by being on the screen (with the thing there every time, the
 // water was right 43.5 times in 100 whenever a child chose it). Keyed by who and what is missing.
 export const OO5_MISSING_ROWS = ['dog', 'bird', 'bear', 'plant'].flatMap((who) => oo5NeedsOf(who).map((need) => ({ who, need, w: who === 'plant' ? 4 / 3 : 1 })));
 export const oo5Row = (who, gone) => `row.${who}.${oo5NeedsOf(who).map((t) => (t === gone ? 'gap' : t)).join('.')}`;
-function oo5Missing(rng) { const r = oo5Weighed(rng, OO5_MISSING_ROWS); const has = shuffle(rng, oo5NeedsOf(r.who).filter((t) => t !== r.need)); const not = r.who === 'plant' ? 'food' : 'ball';
+function oo5Missing(rng) { const r = oo5Weighed(rng, OO5_MISSING_ROWS); const has = shuffle(rng, oo5NeedsOf(r.who).filter((t) => t !== r.need)); const not = r.who === 'plant' ? 'food' : 'block';
   const foil = (t) => [oo5T(t), oo5Cap(oo5Name(t)), 'is in the row, so it is not missing.'];
   return oo5Ask(rng, { prompt: `Which need of the ${r.who} is missing?`, show: oo5Row(r.who, r.need), answer: oo5T(r.need), key: `oo5 missing ${r.who} ${r.need}`, across: acrossBanks('missing', ['yesno'], [`row ${r.who}`]),
     explain: `${oo5Cap(oo5Name(r.need))}. A ${r.who} needs ${oo5List(oo5NeedsOf(r.who).map((t) => (OO5_SHELTERS.includes(t) ? 'shelter' : t)))}.`,
-    wrong: [foil(has[0]), rng() < 0.6 ? foil(has[1]) : [oo5T(not), oo5Cap(oo5Name(not)), r.who === 'plant' ? 'is what a plant makes for itself.' : `is not a need, and a ${r.who} can live without it.`]] }); }
+    wrong: [foil(has[0]), rng() < 0.7 ? foil(has[1]) : [oo5T(not), oo5Cap(oo5Name(not)), r.who === 'plant' ? 'is what a plant makes for itself.' : `is not a need, and a ${r.who} can live without it.`]] }); }
 // Which one? (pre-K 4) One animal, one plant and one thing that is not living, any of the three asked, so each is right a third of the
 // times it is shown. Each is asked for in two ways (eats, drinks with its mouth; makes its own food, drinks with its roots; needs nothing,
 // is not living), since a later round leaves out the words of the two rounds before it, and a tile with more ways than the others would come
@@ -47622,31 +47638,33 @@ function oo5Three(rng) {
     explain: `${N(is)}. ${OO5_THREE_SAY[ask](oo5Name(nm[is]).slice(4))}`,
     wrong: ['animal', 'plant', 'thing'].filter((k) => k !== is).map((k) => [oo5T(tok[k]), N(k), OO5_THREE_WHY[k][ask]]) });
 }
-// Whose shelter is this? Which one is the bird's shelter? (pre-K 4) A shelter and three who might live there, or one of them and three
-// shelters. A dog and a child never stand in one question, since many dogs live in a house with people; each is in half the questions,
+// Whose shelter is this? Which one is the bear's shelter? What keeps the bear safe and dry? (pre-K 4) A shelter and three who might live
+// there, or one of them and three shelters, asked for by its name or by what it does (a nest, an open cup, keeps the bird's eggs safe, and
+// nothing dry). A dog and a child never stand in one question, since many dogs live in a house with people; each is in half the questions,
 // where the bird and the bear are in all, so each is asked for a little less often, or a longer round, which never asks a row twice, would
 // come to them too often. Keyed by the way asked and whose.
-const OO5_LIVES = { bird: 'builds a nest for its eggs.', bear: 'sleeps in a den in the winter.', dog: 'can rest in a doghouse.', child: 'lives in a house or an apartment, with people.' };
+const OO5_LIVES = { bird: 'builds a nest for its eggs.', bear: 'sleeps in a den in the winter.', dog: 'can rest in a doghouse.', child: 'lives in a home, with people.' };
 const OO5_FOR = { nest: 'is for a bird and its eggs.', den: 'is just right for a bear.', doghouse: 'is just right for a dog.', house: 'is for people.' };
 export const OO5_SHELTER_SETS = [['bird', 'bear', 'dog'], ['bird', 'bear', 'child']];
-function oo5Shelter(rng) { const set = pick(rng, OO5_SHELTER_SETS); const who = oo5Weighed(rng, set.map((x) => ({ x, w: x === set[2] ? 0.75 : 1 }))).x; const whose = rng() < 0.5; const home = OO5_SHELTER[who]; const foils = set.filter((x) => x !== who);
-  return oo5Ask(rng, { prompt: whose ? 'Whose shelter is this?' : `Which one is the ${who}'s shelter?`, show: whose ? home : `${who}.awake`, answer: oo5T(whose ? `${who}.awake` : home), key: `oo5 shelter ${whose ? 'whose' : 'which'} ${who}`, across: acrossBanks('shelter', ['yesno'], [`shelter ${home}`]),
-    explain: `${oo5Cap(oo5Name(whose ? who : home))}. ${OO5_GIVE_SAY[home]}`, wrong: foils.map((x) => (whose ? [oo5T(`${x}.awake`), oo5Cap(oo5Name(x)), OO5_LIVES[x]] : [oo5T(OO5_SHELTER[x]), oo5Cap(oo5Name(OO5_SHELTER[x])), OO5_FOR[OO5_SHELTER[x]]])) }); }
-// Yes or no (pre-K 4), three kinds a third of the time each: does this need water and air, under a living thing or one that is not; is
-// this a shelter, under a shelter or a thing that is none; and does the bird have all its needs here, or is one missing, under a full row or
-// one with an empty space. Each is Yes half the time.
-export const OO5_NO_SHELTER = ['ball', 'toycar'];
-function oo5YesNo4(rng) { const k = Math.floor(rng() * 3); const yes = rng() < 0.5; const yn = (o) => oo5Ask(rng, { ...o, yes, across: acrossBanks('yesno', OO5_P4, o.says, o.set) });
-  if (k === 0) { const live = pick(rng, ['dog', 'bird', 'bear', 'plant']); const thing = pick(rng, OO5_NOT_LIVING); const x = yes ? live : thing; const n = oo5Name(x).slice(4);
-    return yn({ prompt: 'Does this need water and air?', show: x === 'plant' ? 'plant.wet' : yes ? `${x}.awake` : x, key: `oo5 yesno living ${x}`, says: [`living ${x}`], set: [`living ${live}`, `living ${thing}`], explain: yes ? `Yes. A ${n} needs water and air to live and grow.` : `No. A ${n} is not living, so it needs no water and no air.`,
-      why: yes ? `would mean it needs no water and no air, but a ${n} is living.` : `would mean it needs water and air, but a ${n} is not living.` }); }
-  if (k === 1) { const home = pick(rng, OO5_SHELTERS); const other = pick(rng, OO5_NO_SHELTER); const x = yes ? home : other; const n = oo5Name(x);
-    return yn({ prompt: 'Is this a shelter?', show: x, key: `oo5 yesno shelter ${x}`, says: yes ? [`shelter ${home}`] : [], set: OO5_SHELTERS.map((h) => `shelter ${h}`), explain: yes ? `Yes. ${OO5_GIVE_SAY[home]}` : `No. ${oo5Cap(n)} is not a safe place to live.`,
-      why: yes ? `would mean this is no shelter, but ${n} is a safe place to live.` : `would mean this is a shelter, but nobody can live in ${n}.` }); }
-  const who = pick(rng, ['dog', 'bird', 'bear', 'plant']); const all = oo5NeedsOf(who); const gone = pick(rng, all); const word = OO5_SHELTERS.includes(gone) ? 'shelter' : gone; const many = who === 'plant' ? 'three' : 'four'; const askAll = rng() < 0.5; const full = askAll === yes;
-  return yn({ prompt: askAll ? `Does the ${who} have all ${many} needs here?` : `Is a need of the ${who} missing here?`, show: oo5Row(who, full ? null : gone), key: `oo5 yesno row ${askAll ? 'all' : 'missing'} ${who}`, says: [`row ${who}`], set: [`row ${who}`],
+function oo5Shelter(rng) { const set = pick(rng, OO5_SHELTER_SETS); const who = oo5Weighed(rng, set.map((x) => ({ x, w: x === set[2] ? 0.75 : 1 }))).x; const whose = rng() < 0.5; const named = rng() < 0.5; const home = OO5_SHELTER[who]; const foils = set.filter((x) => x !== who);
+  return oo5Ask(rng, { prompt: whose ? 'Whose shelter is this?' : named ? `Which one is the ${who}'s shelter?` : who === 'bird' ? 'What keeps the bird\'s eggs safe?' : `What keeps the ${who} safe and dry?`, show: whose ? home : `${who}.awake`, answer: oo5T(whose ? `${who}.awake` : home), key: `oo5 shelter ${whose ? 'whose' : 'which'} ${who}`, across: acrossBanks('shelter', ['yesno'], [`shelter ${home}`]),
+    explain: `${oo5Cap(oo5Name(whose ? who : home))}. ${OO5_SHELTER_SAY[home]}`, wrong: foils.map((x) => (whose ? [oo5T(`${x}.awake`), oo5Cap(oo5Name(x)), OO5_LIVES[x]] : [oo5T(OO5_SHELTER[x]), oo5Cap(oo5Name(OO5_SHELTER[x])), OO5_FOR[OO5_SHELTER[x]]])) }); }
+// Yes or no (pre-K 4), two kinds half the time each. Does this need water and air, or is this a shelter, under an animal or a shelter, either
+// asked under either, so each picture and each question is Yes half the time and a child must hear which is asked (pass OO, the fix round:
+// under a ball or a bear the picture alone told it 84 times in 100). The things that are neither, a rock, a block and a toy car, are left to
+// the give and the three banks, since both questions under them are always No; and the plant, the child, the house and the nest are left out, since a
+// house has water in it, the nest is drawn with eggs in it, which are living, and is a plant a shelter is a silly question. Then does the bird have all its needs here, or is one missing, under a
+// full row or one with an empty space, each Yes half the time. The plant's are asked by name and never counted, since kindergarten's What a
+// plant needs adds nutrients and space.
+function oo5YesNo4(rng) { const yn = (o) => oo5Ask(rng, { ...o, across: acrossBanks('yesno', OO5_P4, o.says, o.set) }); const yes = rng() < 0.5;
+  if (rng() < 0.5) { const who = pick(rng, ['dog', 'bird', 'bear']); const home = pick(rng, ['den', 'doghouse']); const alive = rng() < 0.5; const need = alive === yes; const n = alive ? who : home; const fact = alive ? `living ${who}` : `shelter ${home}`;
+    return yn({ prompt: need ? 'Does this need water and air?' : 'Is this a shelter?', show: alive ? `${who}.awake` : home, yes, key: `oo5 yesno ${need ? 'living' : 'shelter'} ${n}`, says: [fact], set: [`living ${who}`, `shelter ${home}`],
+      explain: need ? (yes ? `Yes. A ${n} needs water and air to live and grow.` : `No. A ${n} is not living, so it needs no water and no air.`) : yes ? `Yes. ${OO5_SHELTER_SAY[home]}` : `No. A ${n} is an animal, not a place to live.`,
+      why: need ? (yes ? `would mean it needs no water and no air, but a ${n} is living.` : `would mean it needs water and air, but a ${n} is not living.`) : yes ? `would mean this is no shelter, but the ${n} is a safe place to live.` : `would mean this is a shelter, but a ${n} is an animal.` }); }
+  const who = pick(rng, ['dog', 'bird', 'bear', 'plant']); const all = oo5NeedsOf(who); const gone = pick(rng, all); const word = OO5_SHELTERS.includes(gone) ? 'shelter' : gone; const askAll = rng() < 0.5; const full = askAll === yes;
+  return yn({ prompt: askAll ? (who === 'plant' ? 'Does the plant have water, light and air here?' : `Does the ${who} have all four needs here?`) : `Is a need of the ${who} missing here?`, show: oo5Row(who, full ? null : gone), yes, key: `oo5 yesno row ${askAll ? 'all' : 'missing'} ${who}`, says: [`row ${who}`], set: [`row ${who}`],
     explain: oo5Yes(yes, full ? `${oo5Cap(oo5List(all.map((t) => (OO5_SHELTERS.includes(t) ? 'shelter' : t))))} are all here.` : `The ${word} is missing.`),
-    why: full ? 'would mean a need is missing, but the row has no empty space.' : 'would mean all the needs are here, but the row has an empty space.' }); }
+    why: full ? `would mean a need of the ${who} is missing, but the row has no empty space.` : `would mean all the needs of the ${who} are here, but the row has an empty space.` }); }
 Object.assign(GENERATORS, {
   'p3-care-need': (rng) => oo5Need(rng), 'p3-care-gentle': (rng) => oo5Gentle(rng), 'p3-care-which': (rng) => oo5Which(rng), 'p3-care-yesno': (rng) => oo5YesNo3(rng), 'p3-care-told': (rng) => oo5Told(rng),
   'p4-need-give': (rng) => oo5Give(rng), 'p4-need-missing': (rng) => oo5Missing(rng), 'p4-need-three': (rng) => oo5Three(rng), 'p4-need-shelter': (rng) => oo5Shelter(rng), 'p4-need-yesno': (rng) => oo5YesNo4(rng),

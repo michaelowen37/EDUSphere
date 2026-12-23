@@ -47367,7 +47367,7 @@ function oo4YesNo3(rng) { const yn = yesNo(rng);
   const r = pick(rng, OO4_GROWS); const two = [r, pick(rng, OO4_GROWS.filter((x) => x !== r && (r[0] === 'baby' || x[0] !== 'baby')))]; const ask = rng() < 0.5 ? two[0] : two[1]; const yes = ask === r; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
   return { type: 'choice', story: null, prompt: `Will ${oo4The(r[0])} grow into ${oo4A(ask[1])}?`, choices: yn, answer, aboutWords: [`oo4 yesno into ${r[0]}`], ...acrossBanks('yesno', ['into', 'from', 'told'], [`life ${r[0]}`], two.map((x) => `life ${x[0]}`)),
     explain: `${answer}. ${oo4GrowInto(r)}`, visual: { kind: 'life', show: r[0] }, explainVisual: null,
-    whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${oo4The(r[0])} does not grow into ${oo4A(ask[1])}, but ${r[0] === 'baby' ? 'year after year' : 'day after day'} ${oo4The(r[0])} grows into ${oo4A(r[1])}.` : `would mean ${oo4The(r[0])} grows into ${oo4A(ask[1])}, but it grows into ${oo4A(r[1])}.` } }, alsoRight: [] }; }
+    whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${oo4The(r[0])} does not grow into ${oo4A(ask[1])}, but every ${OO4_NAME[r[1]]} was ${oo4A(r[0])} once.` : `would mean ${oo4The(r[0])} grows into ${oo4A(ask[1])}, but it grows into ${oo4A(r[1])}.` } }, alsoRight: [] }; }
 
 // How living things change (pre-K 4): four lives in order, and the cat and the dog, which look like their grown-ups from the start.
 export const OO4_STEP_SAY = { 'egg.chick': 'A chick hatches from the egg.', 'chick.hen': 'The chick grows, and it becomes a hen.', 'leafegg.caterpillar': 'A caterpillar hatches from the tiny egg.', 'caterpillar.chrysalis': 'The caterpillar becomes a chrysalis.',
@@ -47413,13 +47413,15 @@ function oo4YesNo4(rng) { const yn = yesNo(rng);
   if (rng() < 0.5) { const p = pick(rng, OO4_PAIRS); const yes = rng() < 0.5; const [x, y] = yes ? p : [p[1], p[0]]; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
     return { type: 'choice', story: OO4_ONE_LIFE, prompt: `Does ${oo4The(x)} come before ${oo4The(y)}?`, choices: yn, answer, aboutWords: [`oo4 yesno before ${p.join('.')}`], ...acrossBanks('yesno', ['next', 'before', 'first'], [`step ${p.join('.')}`]),
       explain: `${answer}. ${oo4TheCap(p[0])} comes first, and ${oo4The(p[1])} comes later.`, visual: { kind: 'life', show: `row.${shuffle(rng, p).join('.')}` }, explainVisual: null,
-      whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${oo4The(x)} does not come before ${oo4The(y)}, but ${oo4The(x)} comes first, and ${oo4The(y)} comes later.` : `would mean ${oo4The(x)} comes before ${oo4The(y)}, but it comes later.` } }, alsoRight: [] }; }
+      whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${oo4The(x)} does not come before ${oo4The(y)}, but ${oo4The(x)} comes first.` : `would mean ${oo4The(x)} comes before ${oo4The(y)}, but it comes later.` } }, alsoRight: [] }; }
   const [x, y, alike] = pick(rng, OO4_LOOKS); const like = rng() < 0.5; const yes = like === alike; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
   const fact = alike ? `${oo4The(x)} looks a lot like ${oo4A(y)}, only smaller` : `${oo4The(x)} looks very different from ${oo4A(y)}`;
+  // what the picture shows instead, its size left out where the wrong answer's own words are long, so the reason keeps to eighteen words
+  const shown = !alike ? 'it looks very different' : (like ? 'it looks like one' : 'it looks like one, only smaller');
   const would = `${oo4The(x)} ${yes ? 'does not look' : 'looks'} ${like ? 'a lot like' : 'very different from'} ${oo4A(y)}`;
   return { type: 'choice', story: null, prompt: `Does ${oo4The(x)} look ${like ? 'a lot like' : 'very different from'} ${oo4A(y)}?`, choices: yn, answer, aboutWords: [`oo4 yesno looks ${x}`],
     explain: `${answer}. ${oo4Cap(fact)}.`, visual: { kind: 'life', show: `row.${x}.${y}` }, explainVisual: null,
-    whyNot: { [wrong]: { name: wrong, why: `would mean ${would}, but ${alike ? 'it looks like one, only smaller' : 'it looks very different'}.` } }, alsoRight: [] }; }
+    whyNot: { [wrong]: { name: wrong, why: `would mean ${would}, but ${shown}.` } }, alsoRight: [] }; }
 Object.assign(GENERATORS, {
   'p3-grow-into': (rng) => oo4Into(rng), 'p3-grow-from': (rng) => oo4From(rng), 'p3-grow-who': (rng) => oo4Who(rng), 'p3-grow-told': (rng) => oo4Told(rng), 'p3-grow-yesno': (rng) => oo4YesNo3(rng),
   'p4-life-next': (rng) => oo4Beside(rng, false), 'p4-life-before': (rng) => oo4Beside(rng, true), 'p4-life-first': (rng) => oo4First(rng), 'p4-life-young': (rng) => oo4Young(rng), 'p4-life-yesno': (rng) => oo4YesNo4(rng),

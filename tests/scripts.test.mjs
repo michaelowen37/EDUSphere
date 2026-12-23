@@ -153,6 +153,10 @@ const PICTURE_NAMES = {
   needs: { every: true, unnamed: (h, said) => L.oo5Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo5Heard(t)})\\b`, 'i').test(said)).map((t) => L.oo5Name(t)) },
   // Rock, soil, sand and water, wet and dry, and what each is good for (pass OO, engineer EB1): a line names every one its picture shows.
   earth: { every: true, unnamed: (h, said) => L.oo6Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo6Heard(t)})\\b`, 'i').test(said)).map((t) => L.oo6Name(t)) },
+  // Places outdoors, things and bins (pass OO, engineer EB2: Care for the outdoors and Use it again): a line names every picture it shows, by
+  // the word or two that tell it (oo7Heard: grass and paper, a nest taken, a can recycled); that what the line says of it is so, the rules
+  // test's truth judge reads (oo7tLesson).
+  care: { every: true, unnamed: (h, said) => L.oo7Tokens(h).filter((t) => !L.oo7Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.oo7Name(t)) },
 };
 // Every other kind a lesson line shows, with its reason: none is a drawn thing a word names. A pair and a row are on neither list, since
 // they only hold other pictures, which the judge walks into.

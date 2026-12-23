@@ -14085,6 +14085,8 @@ export const COLOR_PAGES = {
   // what three of them are good for. No people, nothing small, and nothing carries a letter or a numeral.
   'rocks-soil-sand-water': ['D395', 'A big round rock beside a heap of sand with a pail and a shovel, and one round puddle of water with a leafy plant growing beside it, drawn as an outline to color'],
   'what-the-earth-gives-us': ['D396', 'A sandcastle with a flag on top beside a low wall of big rocks, a carrot growing in a garden bed and a watering can next to it, drawn as an outline to color'],
+  'care-for-the-outdoors': ['D397', 'A trash can with an open top in the grass beside a small tree with one nest on a branch and three big flowers growing in front, drawn as an outline to color'],
+  'use-it-again': ['D398', 'A cardboard box made into a garage with one toy car parked in its open door, and beside it one jar full of fat crayons, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

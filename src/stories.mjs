@@ -9998,6 +9998,41 @@ STORIES['i-wonder-pk3'] = {
     '[slowly, warmly] When we want to know, we can ask and find out. Every real question is a good one.',
   ],
 };
+// Pass OO (writer WA1). By the back step (ask-about-what-you-see): a girl sitting with her dad sees something small moving by her
+// shoe. She looks closely and says what she sees, ants walking in a line, each carrying a tiny white bit, and then asks about it,
+// what are they carrying? Dad does not know yet, so she looks again along the line and finds a piece of her cracker at one end.
+// That gives her a new question, where are they taking it, and she follows the line with her eyes and her feet to a little hole
+// by the fence. Dad says the one general fact (that is their home). Her last question, what is it like inside, has no answer yet,
+// and that is fine: she plans to find a book, the lesson's own three ways (look again, ask a grown-up, find a book). The cracker
+// is in no picture before she finds it. Facts: ants carry bits of food back to their nest along a trail, a kindergarten fact.
+// Safety: her dad is beside her in every scene; they look as long as they like and do not touch; she walks beside the line, a
+// step away; a fenced backyard with no road. Cecily is a one-off of this story.
+STORIES['ask-about-what-you-see'] = {
+  about: 'something small moving by a shoe, a line of ants that each carry a tiny white bit, and the questions that lead along the line to a hole by the fence',
+  more: [{ serial: 'S4533', after: 1, alt: 'The girl bending down with her hands on her knees to look closely at a line of ants on the ground, each ant carrying a tiny white bit, her dad beside her' }, { serial: 'S4534', after: 3, alt: 'A piece of cracker on the ground at one end of the line of ants, ants carrying tiny crumbs away from it, the girl pointing at it with her mouth open' }, { serial: 'S4535', after: 4, alt: 'The line of ants going down into a little hole in the ground by the fence, the girl standing beside the line with her dad' }, { serial: 'S4536', after: 6, alt: 'The girl standing up with one finger in the air and a big smile, telling her dad her plan, the line of ants and the little hole by the fence behind them' }],
+  title: 'By the back step', art: 'S4532', cast: [],
+  alt: 'A small girl and her dad sitting on a back step, the girl looking down at something small by her shoe',
+  words: [
+    'Cecily and Dad sat on the back step. Cecily looked down, and she saw something small moving by her shoe.',
+    'She bent down and looked closely. Ants are walking in a line! she said. And every ant is carrying a tiny white bit. What are they carrying, Dad?',
+    'I do not know yet, said Dad. We can look as long as we like, but we do not touch them. So Cecily looked again, all along the line.',
+    'At one end lay a piece of her cracker from lunch. They are carrying my cracker, one crumb at a time! she said. Then she had a new question. Where are they taking it? she asked.',
+    'Cecily walked slowly beside the line, all the way to the fence. There the ants went down into a little hole in the ground.',
+    'That is their home, said Dad. Cecily looked, but the hole was too dark to see into. What is it like inside? she asked.',
+    'We do not know yet, said Dad, and that is fine. So Cecily made a plan. Let\'s find a book about ants, she said.',
+    'First, we say what we see, and then we ask a question about it.',
+  ],
+  audio: [
+    '[warmly] Cecily and Dad sat on the back step. [calmly] Cecily looked down, and she saw something small moving by her shoe.',
+    '[calmly] She bent down and looked closely. [in a clear, singsong voice, amazed] Ants are walking in a line! she said. And every ant is carrying a tiny white bit. [in a clear, singsong voice, curious] What are they carrying, Dad?',
+    '[in an easy, low voice, kindly] I do not know yet, said Dad. We can look as long as we like, but we do not touch them. [calmly] So Cecily looked again, all along the line.',
+    '[calmly] At one end lay a piece of her cracker from lunch. [in a clear, singsong voice, delighted] They are carrying my cracker, one crumb at a time! she said. [calmly] Then she had a new question. [in a clear, singsong voice, curious] Where are they taking it? she asked.',
+    '[pause] [calmly] Cecily walked slowly beside the line, all the way to the fence. [slowly] There the ants went down into a little hole in the ground.',
+    '[in an easy, low voice, warmly] That is their home, said Dad. [calmly] Cecily looked, but the hole was too dark to see into. [in a clear, singsong voice, curious] What is it like inside? she asked.',
+    '[in an easy, low voice, gently] We do not know yet, said Dad, and that is fine. [calmly] So Cecily made a plan. [in a clear, singsong voice, cheerful] Let\'s find a book about ants, she said.',
+    '[slowly, warmly] First, we say what we see, and then we ask a question about it.',
+  ],
+};
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

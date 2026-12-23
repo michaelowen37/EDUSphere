@@ -2,7 +2,7 @@
 
 Generated 2026-12-23 by tools/review-ledger.mjs. What Mikey wants from the review is in docs/FABLE-REVIEW.md; this file is the work list, in order. To mark an item reviewed, add its key to "reviewed" in docs/review-status.json with the pass that did it (keys look like module:saving-investing-and-risk, course-story:econ-9, game:dots-kite, wonder:w-grown-the-rumor), then run the tool again.
 
-Reviewed to the full standard so far: 285 of 1720 items; first pass only (accuracy, punctuation, audio tags): 0 (823 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 493 Wonder questions). Colons today: 2171 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
+Reviewed to the full standard so far: 285 of 1735 items; first pass only (accuracy, punctuation, audio tags): 0 (834 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 497 Wonder questions). Colons today: 2172 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
 
 ## 1. Every module, in review order (pre-K first, then up through college)
 
@@ -52,14 +52,18 @@ Reviewed to the full standard so far: 285 of 1720 items; first pass only (accura
 |  | PK3 | Very first steps | Push and pull (`push-and-pull`) | 0 | Wait for me, wagon! (S4497) | 0 | p3-push-which, p3-push-way, p3-push-name, p3-push-yesno, p3-push-told |
 |  | PK3 | Very first steps | What is the weather? (`what-is-the-weather`) | 0 | Waiting for the wind (S4507) | 0 | p3-wx-which, p3-wx-wear, p3-wx-change, p3-wx-day, p3-wx-yesno |
 |  | PK3 | Very first steps | Tools help us look (`tools-help-us-look`) | 1 | Did my leaf grow? (S4517) | 0 | p3-tool-which, p3-tool-look, p3-tool-scale, p3-tool-told, p3-tool-yesno |
-|  | PK3 | Very first steps | Ask a question (`i-wonder-pk3`) | 0 | What is in the bag? (S4527) | 0 | p3-ask-which, p3-ask-word, p3-ask-answer, p3-ask-say, p3-ask-yesno |
+|  | PK3 | Very first steps | Ask a question (`i-wonder-pk3`) | 1 | What is in the bag? (S4527) | 0 | p3-ask-which, p3-ask-word, p3-ask-answer, p3-ask-say, p3-ask-yesno |
 |  | PK3 | Very first steps | Try it and see (`try-it-and-see`) | 0 | Who took my ice? (S4537) | 0 | p3-tryit-after, p3-tryit-before, p3-tryit-how, p3-tryit-step, p3-tryit-yesno |
 |  | PK3 | Very first steps | Babies grow up (`babies-grow-up`) | 0 | Who shrank the basket? (S4547) | 0 | p3-grow-into, p3-grow-from, p3-grow-who, p3-grow-told, p3-grow-yesno |
 |  | PK3 | Very first steps | Care for a living thing (`care-for-a-living-thing`) | 0 | Vito's loudest song (S4557) | 0 | p3-care-need, p3-care-gentle, p3-care-which, p3-care-yesno, p3-care-told |
 |  | PK3 | Very first steps | Rocks, soil, sand and water (`rocks-soil-sand-water`) | 1 | The last tub (S4567) | 0 | p3-earth-which, p3-earth-touch, p3-earth-pour, p3-earth-wet, p3-earth-yesno |
 |  | PK3 | Very first steps | Care for the outdoors (`care-for-the-outdoors`) | 0 | Poor little nest (S4577) | 0 | p3-out-which, p3-out-where, p3-out-next, p3-out-yesno, p3-out-told |
-|  | PK3 | Very first steps | What can we build with? (`what-can-we-build-with`) | 0 | none |  | p3-craft-made, p3-craft-can, p3-craft-need, p3-craft-make, p3-craft-yesno |
-|  | PK3 | Very first steps | Find a way to fix it (`find-a-way-to-fix-it`) | 0 | none |  | p3-fixit-problem, p3-fixit-which, p3-fixit-worked, p3-fixit-next, p3-fixit-yesno |
+|  | PK3 | Very first steps | What can we build with? (`what-can-we-build-with`) | 0 | A tower for Giraffe (S4587) | 0 | p3-craft-made, p3-craft-can, p3-craft-need, p3-craft-make, p3-craft-yesno |
+|  | PK3 | Very first steps | Find a way to fix it (`find-a-way-to-fix-it`) | 0 | Zip went the paper (S4597) | 0 | p3-fixit-problem, p3-fixit-which, p3-fixit-worked, p3-fixit-next, p3-fixit-yesno |
+|  | PK3 | Very first steps | People I know (`people-i-know`) | 0 | none |  | p3-folk-which, p3-folk-same, p3-folk-photo, p3-folk-missing, p3-folk-yesno |
+|  | PK3 | Very first steps | Things my family does (`things-my-family-does`) | 0 | none |  | p3-fam-sort, p3-fam-have, p3-fam-day, p3-fam-with, p3-fam-yesno |
+|  | PK3 | Very first steps | At the store (`at-the-store`) | 0 | none |  | p3-shop-who, p3-shop-next, p3-shop-where, p3-shop-sells, p3-shop-yesno |
+|  | PK3 | Very first steps | Places at school (`places-at-school`) | 0 | none |  | p3-school-which, p3-school-go, p3-school-do, p3-school-told, p3-school-yesno |
 |  | PK3 | Very first steps | Count to ten (`count-to-ten`) | 0 | The basket car (S4347) | 0 | p3-ten-after, p3-ten-missing, p3-ten-right, p3-ten-who, p3-ten-yesno |
 |  | PK3 | Very first steps | Quick look (`quick-look`) | 1 | Before they melt (S4357) | 0 | p3-quick-dots, p3-quick-mixed, p3-quick-things, p3-quick-shapes, p3-quick-yesno |
 |  | PK3 | Very first steps | Show how many (`show-how-many`) | 1 | What his hand said (S4367) | 0 | p3-show-hand, p3-show-things, p3-show-same, p3-show-not, p3-show-yesno |
@@ -157,8 +161,15 @@ Reviewed to the full standard so far: 285 of 1720 items; first pass only (accura
 |  | PK4 | First steps | What living things need (`what-living-things-need`) | 0 | Stony will not eat (S4562) | 0 | p4-need-give, p4-need-missing, p4-need-three, p4-need-shelter, p4-need-yesno |
 |  | PK4 | First steps | What the Earth gives us (`what-the-earth-gives-us`) | 0 | A wall for the turtle (S4572) | 0 | p4-earth-use, p4-earth-why, p4-earth-like, p4-earth-for, p4-earth-yesno |
 |  | PK4 | First steps | Use it again (`use-it-again`) | 0 | Too small for a foot (S4582) | 0 | p4-again-way, p4-again-bin, p4-again-become, p4-again-saves, p4-again-yesno |
-|  | PK4 | First steps | Tools to build with (`tools-to-build-with`) | 0 | none |  | p4-craft-tool, p4-craft-does, p4-craft-material, p4-craft-held, p4-craft-yesno |
-|  | PK4 | First steps | Plan it, build it, test it (`plan-build-test`) | 0 | none |  | p4-bridge-step, p4-bridge-next, p4-bridge-test, p4-bridge-change, p4-bridge-yesno |
+|  | PK4 | First steps | Tools to build with (`tools-to-build-with`) | 0 | The floppy barn (S4592) | 0 | p4-craft-tool, p4-craft-does, p4-craft-material, p4-craft-held, p4-craft-yesno |
+|  | PK4 | First steps | Plan it, build it, test it (`plan-build-test`) | 0 | The bridge that sagged (S4602) | 0 | p4-bridge-step, p4-bridge-next, p4-bridge-test, p4-bridge-change, p4-bridge-yesno |
+|  | PK4 | First steps | How families celebrate (`alike-and-different-families`) | 0 | none |  | p4-fam-whose, p4-fam-what, p4-fam-both, p4-fam-alike, p4-fam-yesno |
+|  | PK4 | First steps | What people need (`what-people-need`) | 0 | none |  | p4-basic-kind, p4-basic-now, p4-basic-why, p4-basic-not, p4-basic-yesno |
+|  | PK4 | First steps | Things we buy, help we pay for (`things-we-buy`) | 0 | none |  | p4-buy-which, p4-buy-who, p4-buy-what, p4-buy-from, p4-buy-yesno |
+|  | PK4 | First steps | Hills, rivers and parks (`hills-rivers-and-parks`) | 0 | none |  | p4-land-which, p4-land-tell, p4-land-model, p4-land-mark, p4-land-yesno |
+|  | PK4 | First steps | Find it on a map (`find-it-on-a-map`) | 0 | none |  | p4-map-thing, p4-map-find, p4-map-where, p4-map-room, p4-map-yesno |
+|  | PK4 | First steps | Two flags and a promise (`our-flags-and-our-promise`) | 0 | none |  | p4-flag-which, p4-flag-look, p4-pledge-now, p4-pledge-hand, p4-flag-yesno |
+|  | PK4 | First steps | Our class votes (`our-class-votes`) | 0 | none |  | p4-vote-won, p4-vote-count, p4-vote-after, p4-vote-fair, p4-vote-yesno |
 |  | PK4 | First steps | Count to thirty (`count-to-thirty`) | 0 | The wobbly flamingo (S4352) | 0 | p4-thirty-next, p4-thirty-after, p4-thirty-missing, p4-thirty-right, p4-thirty-yesno |
 |  | PK4 | First steps | Quick look to six (`quick-look-six`) | 2 | Into the tunnel (S4362) | 0 | p4-quick-dots, p4-quick-mixed, p4-quick-parts, p4-quick-things, p4-quick-yesno |
 |  | PK4 | First steps | Show it to ten (`show-ten`) | 1 | A bucket of leaves (S4372) | 0 | p4-show-hand, p4-show-things, p4-show-same, p4-show-not, p4-show-yesno |
@@ -1720,6 +1731,10 @@ Reviewed to the full standard so far: 285 of 1720 items; first pass only (accura
 |  | `w-early-not-my-paper` | The wind blows a paper onto the grass. You did not drop it. Is it your job to help? |
 |  | `w-early-thank-the-earth` | The Earth gives us rock, soil, sand and water. The Earth has no ears. Can you still say thank you to it? |
 |  | `w-early-how-much-is-enough` | One paper towel dries two wet hands. You could take three. Is it easy to know when you have enough? |
+|  | `w-early-box-or-house` | You make a little house out of a big box. Is it still a box? |
+|  | `w-early-are-hands-a-tool` | A tool helps us do a job. Are your hands a tool? |
+|  | `w-early-two-ways-to-fix-it` | A long tube can reach the ball under the couch. A long broom can too. Is one way the best way? |
+|  | `w-early-without-a-plan` | We draw a plan before we build. Can you make something good with no plan? |
 |  | `w-growing-left-it-at-home` | You finished your homework and then left it at home. What would help next time? |
 |  | `w-growing-blamed-the-wrong-friend` | You blamed a friend for something, and then found out they did not do it. What now? |
 |  | `w-growing-one-small-lie` | You told a small lie to stay out of trouble, and now you have to keep remembering it. Was it worth it? |

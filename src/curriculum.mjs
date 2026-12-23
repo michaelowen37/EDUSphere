@@ -67,7 +67,8 @@ export function frameworkName(fw, grade) {
 // line holds the year it was adopted and the school year it starts, and this reads them there, so the two can never disagree; the
 // standards map prints that source line itself and needs no note. moduleIds are the lessons whose codes the page shows. It gives an
 // empty string when none of those codes is ahead of the classroom, and Government's plan holds Economics too, whose codes (ECON.)
-// are the 2022 edition classrooms already use, so where a page shows those as well the note says they are not meant.
+// are the 2022 edition classrooms already use, so where a page shows those as well the note says they are not meant. Each grade starts in
+// its own year, so a page with several says "grade by grade, from ... to ..." (it said "between", which read as a date not yet set).
 export function newerEditionNote(fw, moduleIds) {
   if (fw !== 'TEKS') return '';   // the note is about Texas's codes, and another state's page prints none of them
   const years = []; const adopted = []; let econ = false;
@@ -79,7 +80,7 @@ export function newerEditionNote(fw, moduleIds) {
   }
   if (!years.length) return '';
   years.sort(); const first = years[0]; const last = years[years.length - 1];
-  const when = first === last ? `in the ${first} school year` : `between the ${first} and ${last} school years`;
+  const when = first === last ? `in the ${first} school year` : `grade by grade, from the ${first} school year to the ${last} school year`;
   return `The social studies codes here${econ ? ', except those that begin with ECON,' : ''} are from the standards Texas adopted in ${[...new Set(adopted)].sort().join(' and ')}. Texas classrooms start using them ${when}.`;
 }
 

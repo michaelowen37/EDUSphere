@@ -18266,6 +18266,18 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
     ok('a PIN can be changed or removed, and Wonder switched back on', L.findStudent(L.setStudentPin(added, 'S-2', '9999'), 'S-2').pin === '9999' && L.findStudent(L.setStudentPin(added, 'S-2', null), 'S-2').pin === null && L.wonderOnFor(L.findStudent(L.setStudentWonder(added, 'S-2', true), 'S-2')));
     ok('Wonder questions are on for a student added without saying', L.wonderOnFor(L.findStudent(added, 'S-1042')));
   }
+  // An educator is not signed out for printing (pass ON, reader B5's S5: making the standards map's print took longer than the quiet
+  // minute, and the page came back as the PIN screen). While a print is open nobody is quiet, the minute starts again as it closes, and
+  // a print that never says it has closed counts for ten minutes at most. The screen's clock, its chip and its last-ten-seconds warning
+  // read this one rule; planted, the clock as it was, which counted from the last tap alone.
+  { const t = Date.parse('2026-12-23T18:00:00.000Z'); const min = 60 * 1000;
+    ok('an educator is not quiet while a print is open, starts the minute again when it closes, and is quiet again ten minutes into a print that never says it closed (pass ON)',
+      L.educatorQuietFor(t, t + min) === min && L.educatorQuietFor(t, t + 5 * min, t + 1000) === 0 && L.educatorQuietFor(t, t + 5 * min, null, t + 4 * min) === min && L.educatorQuietFor(t, t + 1000 + L.EDUCATOR_PRINT_MS + min, t + 1000) === min
+      && L.educatorQuietFor(t + 9 * min, t + 9 * min, null, t) === 0 && L.educatorQuietFor(t + 5000, t) === 0);
+    const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const calls = 'educatorQuietFor(lastActive, Date.now(), printTimes.current.openedAt, printTimes.current.closedAt)';
+    const uses = (code) => code.split(calls).length === 3 && !/Date\.now\(\) - lastActive\)/.test(code) && /const before = \(\) => \{ printTimes\.current = \{ openedAt: Date\.now\(\), closedAt: null \}/.test(code) && /const after = \(\) => \{ printTimes\.current = \{ openedAt: null, closedAt: Date\.now\(\) \}/.test(code) && /const touch = \(\) => \{ printTimes\.current = \{ openedAt: null, closedAt: null \}/.test(code);
+    ok('the educator\'s clock and its countdown read that rule, and a print\'s opening and closing and any touch set it, the old clock planted and caught', uses(ui) && !uses(ui.replace(`const quiet = ${calls}`, 'const quiet = Date.now() - lastActive')) && !uses(ui.replace('const touch = () => { printTimes.current = { openedAt: null, closedAt: null };', 'const touch = () => {')));
+  }
   // A student signed out after fifteen quiet minutes (pass NJ, Mikey: "Maybe we should have students auto-logged out after a period of
   // inactivity kind of like the instructors?"): the rule in logic, at its edge, and the screens' use of it read from the screen code,
   // each read caught on a copy of the code with its guard taken out (a plant), so a pin that cannot fail is never counted.

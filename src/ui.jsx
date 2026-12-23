@@ -289,6 +289,14 @@ function WholeNames({ text, names }) {
   const pattern = new RegExp(`(${list.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'g');
   return <>{String(text).split(pattern).map((part, i) => (i % 2 ? <span key={i} data-whole-name="" style={{ whiteSpace: 'nowrap' }}>{part}</span> : <React.Fragment key={i}>{wholeHyphens(part)}</React.Fragment>))}</>;
 }
+// A standard's code as a page prints it (pass ON, the screen read): kept on one line with its "(in part)", since "113.26(d)(3)" had
+// ended one line and "(E)" begun the next. CodeList is a run of them with commas, as the transcript and the student report print a
+// finished lesson's codes; codes is logic's standardsTaught.
+function CodeWord({ code, part = false }) { return <span data-code="" style={{ whiteSpace: 'nowrap' }}>{code}{part ? ' (in part)' : ''}</span>; }
+function CodeList({ codes }) { return <>{codes.map((c, i) => <React.Fragment key={c.code}>{i ? ', ' : ''}<CodeWord code={c.code} part={c.part} /></React.Fragment>)}</>; }
+// The note on codes ahead of the classroom (curriculum's newerEditionNote) and the one on what in part means, as every page prints
+// them: a school year ("2030-2031") stays on one line, and the last line never holds one word alone.
+function CodesNote({ text, ...rest }) { return <span {...rest}>{lastTwoTogether(wholeHyphens(text), text)}</span>; }
 const linkBtn = themed(() => ({ background: 'none', border: 'none', color: C.green, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: 15, cursor: 'pointer', padding: '6px 0', textDecoration: 'underline' }));
 // Cards are solid, so stars show only in the open space between them and never behind text.
 const cardLink = themed(() => ({ ...linkBtn, marginRight: 12 }));
@@ -5360,6 +5368,31 @@ const PRINT_STYLES = () => `
   body.edu-classnotes-mode * { visibility: hidden; }
   body.edu-classnotes-mode .edu-class-notes, body.edu-classnotes-mode .edu-class-notes * { visibility: visible; }
   body.edu-classnotes-mode .edu-class-notes { position: absolute; left: 0; top: 0; width: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 16px; }
+  /* The standards map (pass ON). Its print is the count of every grade and subject and then, each on a page of its own, the grades that
+     are open; Print this grade prints one grade whole. Until pass ON it printed every row of every grade, 427 pages. The paper is
+     used to its width, the words are 11 pixels, a standard never parts from the line that says what teaches it, a heading never parts
+     from what it heads, and a subject's name, grade and count stand again at the top of every page its list runs to (a table's heading
+     does that, so the subject is laid out as one). */
+  .edu-map { page: edumap; max-width: none !important; min-height: 0 !important; zoom: 1 !important; padding: 0 !important; font-size: 11px; line-height: 1.35; }
+  @page edumap { margin: 0.5in; }
+  .edu-page:has(> .edu-map) { padding: 0 !important; min-height: 0 !important; }
+  .edu-map p { font-size: 11px !important; margin: 0 !important; }
+  .edu-map h1 { font-size: 18px !important; margin: 0 0 4px !important; }
+  .edu-map h2 { font-size: 15px !important; margin: 0 0 6px !important; break-after: avoid; }
+  .edu-map .edu-map-note { margin: 0 0 10px !important; }
+  .edu-map-sum { columns: 2; column-gap: 0.35in; }
+  .edu-map-sum > div { break-inside: avoid; padding: 0 0 7px; }
+  .edu-map-sum p { padding-left: 10px; text-indent: -10px; }
+  .edu-map-sum p:first-child { font-size: 12px !important; font-weight: 700; text-indent: 0; padding: 0; }
+  .edu-map-grade { break-before: page; margin: 0 !important; }
+  .edu-map-alone .edu-map-grade { break-before: auto; }
+  .edu-map .edu-map-plan { display: table !important; width: 100%; border: none !important; border-radius: 0 !important; box-shadow: none !important; overflow: visible !important; margin: 0 0 8px !important; }
+  .edu-map .edu-map-name { display: table-header-group !important; break-inside: avoid; break-after: avoid; font-weight: 700; }
+  .edu-map .edu-map-name > span { display: block; padding: 4px 0 2px; border-bottom: 1.5px solid #5C6355; }
+  .edu-map .edu-map-rows { display: table-row-group !important; }
+  .edu-map .edu-map-row, .edu-map .edu-map-source { display: block !important; padding: 3px 0 !important; break-inside: avoid; }
+  .edu-map .edu-map-source { break-after: avoid; }
+  .edu-map .edu-no-print { display: none !important; }
   /* Everything folded away on screen is opened for the printer, so a printed report is complete. */
   .edu-collapsible { display: block !important; }
   .edu-no-print { display: none !important; }
@@ -8335,13 +8368,13 @@ function EndInfo({ word, onClick, label, open }) {
 function HeadWithInfo({ children, onClick, label, open }) {
   return <p style={{ margin: '0 0 8px', fontSize: 15, fontWeight: 600, textAlign: 'center' }}><span style={{ position: 'relative', display: 'inline-block' }}>{children}<span style={{ position: 'absolute', left: '100%', top: '50%', transform: 'translateY(-50%)', marginLeft: 8, lineHeight: 0 }}><InfoButton onClick={onClick} label={label} open={open} /></span></span></p>;
 }
-function SegToggle({ options, value, onChange, ariaLabel, size = 'normal' }) {
+function SegToggle({ options, value, onChange, ariaLabel, size = 'normal', fit = false }) {   // fit: each part as wide as its own words need, for labels of unlike lengths
   return (
     <div role="group" aria-label={ariaLabel} className="edu-no-print" style={{ display: 'flex', justifyContent: 'center', margin: '0 0 14px' }}>
       <div style={{ display: 'flex', width: 'min(340px, 100%)', border: `2px solid ${C.green}`, borderRadius: 6, overflow: 'hidden' }}>
         {options.map(([key, label], i) => (
           <button key={key} type="button" onClick={() => onChange(key)} aria-pressed={value === key}
-            style={{ fontFamily: FONT, fontSize: size === 'big' ? 18 : size === 'small' ? 13 : 15, fontWeight: 600, flex: '1 1 0', padding: size === 'big' ? '15px 0' : '10px 0', cursor: 'pointer', border: 'none', borderLeft: i === 0 ? 'none' : `1px solid ${C.green}`, background: value === key ? C.green : C.surface, color: value === key ? C.onAccent : C.green }}>{label}</button>
+            style={{ fontFamily: FONT, fontSize: size === 'big' ? 18 : size === 'small' ? 13 : 15, fontWeight: 600, flex: fit ? '1 1 auto' : '1 1 0', padding: size === 'big' ? '15px 0' : fit ? '10px 6px' : '10px 0', cursor: 'pointer', border: 'none', borderLeft: i === 0 ? 'none' : `1px solid ${C.green}`, background: value === key ? C.green : C.surface, color: value === key ? C.onAccent : C.green }}>{label}</button>
         ))}
       </div>
     </div>
@@ -14465,6 +14498,15 @@ function EduSphereScreens() {
   const [openProgressGroups, setOpenProgressGroups] = useState([]);
   const [openMapGroups, setOpenMapGroups] = useState([]);           // the standards map's dropdowns, closed until opened
   const [openMapHeads, setOpenMapHeads] = useState([]);             // the standards map's grade (or subject) headings, closed until opened
+  const [mapShow, setMapShow] = useState({});                       // which rows an open subject shows: all, taught or waiting (MAP_SHOWS), by the subject's key
+  const [mapPrint, setMapPrint] = useState(null);                   // the one grade Print this grade is printing, { key }, or null for the whole map
+  // Printing one grade of the map: the tap sets mapPrint, the page is drawn for the printer (that grade whole, on paper only), and this
+  // opens the print. The next tap or key puts the page back to printing the whole map, so a phone that never says its print has closed
+  // is never left printing one grade.
+  useEffect(() => { if (!mapPrint || typeof window === 'undefined') return undefined;
+    const over = () => setMapPrint(null); window.addEventListener('pointerdown', over); window.addEventListener('keydown', over);
+    if (window.print) window.print();
+    return () => { window.removeEventListener('pointerdown', over); window.removeEventListener('keydown', over); }; }, [mapPrint]);
   const mapOrder = 'grade';   // the standards map is grouped by grade only (pass JV, Mikey: one row of toggles, core or elective)
   const [classFilter, setClassFilter] = useState('all');            // who needs help: everyone, or only the flagged, or only missed quick checks
   const [noteSearch, setNoteSearch] = useState('');                  // who needs help: find students by what you wrote about them
@@ -14512,8 +14554,9 @@ function EduSphereScreens() {
   const [showRecTip, setShowRecTip] = useState(false);               // the i beside the recommendations line on the report
   const [showNoteTip, setShowNoteTip] = useState(false);             // what a note is for, under the note box
   const [editingNote, setEditingNote] = useState(null);              // the note being rewritten: { id, text }
+  const printTimes = useRef({ openedAt: null, closedAt: null });     // when a print opened and closed, so nobody is signed out for printing (pass ON)
   const [printing, setPrinting] = useState(false);                   // true while the report prints, so every course fold opens with its stories
-  useEffect(() => { if (typeof window === 'undefined' || !window.matchMedia) return undefined; const before = () => setPrinting(true); const after = () => setPrinting(false); window.addEventListener('beforeprint', before); window.addEventListener('afterprint', after); return () => { window.removeEventListener('beforeprint', before); window.removeEventListener('afterprint', after); }; }, []);
+  useEffect(() => { if (typeof window === 'undefined' || !window.matchMedia) return undefined; const before = () => { printTimes.current = { openedAt: Date.now(), closedAt: null }; setPrinting(true); }; const after = () => { printTimes.current = { openedAt: null, closedAt: Date.now() }; setPrinting(false); }; window.addEventListener('beforeprint', before); window.addEventListener('afterprint', after); return () => { window.removeEventListener('beforeprint', before); window.removeEventListener('afterprint', after); }; }, []);
   const returnTo = useRef(null);                                     // { screen, scrollY } to go back to after Change state or a PIN unlock
   const goBackTo = () => { const r = returnTo.current; returnTo.current = null; if (r) { pendingScroll.current = { screen: r.screen, y: r.scrollY }; setScreen(r.screen); } else setScreen('educator-pick'); };
   const pendingScroll = useRef(null);
@@ -15283,11 +15326,11 @@ function EduSphereScreens() {
   // The seconds left are read from the clock itself (pass NR, the screen read's SHOULD CONSIDER 7). `now` is the tick's time, and the
   // tick starts over at every touch (its effect reads lastActive), so it could lag a touch by up to a second and more, and the chip read
   // "Logging out in 61" to "63" while the educator was busy; `now` still ticks each second, which redraws the chip.
-  const logoutIn = onEducatorScreen && lastActive && tourStep < 0 ? Math.max(0, Math.ceil((EDUCATOR_IDLE_MS - (Date.now() - lastActive)) / 1000)) : null;
+  const logoutIn = onEducatorScreen && lastActive && tourStep < 0 ? Math.max(0, Math.ceil((EDUCATOR_IDLE_MS - educatorQuietFor(lastActive, Date.now(), printTimes.current.openedAt, printTimes.current.closedAt)) / 1000)) : null;
   useEffect(() => {
     if (!onEducatorScreen) { setIdleWarning(false); return undefined; }
     setLastActive(Date.now());
-    const touch = () => { setLastActive(Date.now()); setIdleWarning(false); };
+    const touch = () => { printTimes.current = { openedAt: null, closedAt: null }; setLastActive(Date.now()); setIdleWarning(false); };   // a touch on the page means no print is over it
     let lastMove = 0;
     const move = () => { const now = Date.now(); if (now - lastMove > 1500) { lastMove = now; touch(); } };
     window.addEventListener('pointerdown', touch); window.addEventListener('keydown', touch);
@@ -15303,7 +15346,7 @@ function EduSphereScreens() {
     // screen. A warning shows ten seconds before; any tap or key resets the clock.
     const tick = setInterval(() => {
       if (tourStep >= 0) { setLastActive(Date.now()); return; }   // reading the tour is not idleness, and no one is signed out mid-card
-      const quiet = Date.now() - lastActive;
+      const quiet = educatorQuietFor(lastActive, Date.now(), printTimes.current.openedAt, printTimes.current.closedAt);   // a print open, or just closed, is not quiet (pass ON)
       setNow(Date.now());
       if (quiet >= EDUCATOR_IDLE_MS) { rememberHere(); setIdleWarning(false); setPinInput(''); setScreen('educator-pin'); }
       else if (quiet >= EDUCATOR_IDLE_MS - 10000) setIdleWarning(true);
@@ -17850,47 +17893,57 @@ function EduSphereScreens() {
   if (screen === 'standards-map') {
     const fw = frameworkForState(stateCode || 'CA');
     const plan = CURRICULUM.filter((entry) => entry.standards.some((st) => st.framework === fw));
+    // Grouped by grade: each grade a heading, one light-green dropdown per subject. Pass JV (Mikey): the by-subject view is gone, so the
+    // only toggle on the page is core or elective. The list grows by itself, because it is read from the plan.
+    const subjectOrder = sortSubjects(plan.map((entry) => entry.subject));
+    const anyElectives = plan.some(planIsElective);
+    const electives = mapOrder === 'grade' && mapKind === 'electives' && anyElectives;
+    const shown = mapOrder === 'grade' && anyElectives ? plan.filter((entry) => planIsElective(entry) === electives) : plan;
+    // Pre-K's plans (pass MS, Q76 (c)) are its frameworks' domains, kept in each framework's own order (order), the rest by subject.
+    const sorted = [...shown].sort((a, b) => GRADES.indexOf(a.grade) - GRADES.indexOf(b.grade) || (a.order !== undefined && b.order !== undefined ? a.order - b.order : subjectOrder.indexOf(a.subject) - subjectOrder.indexOf(b.subject)));
+    const groups = mapOrder === 'grade'
+      ? (electives
+        ? GRADES.filter((g) => sorted.some((e) => electiveBand(e.grade).key === g)).map((g) => ({ key: g, title: electiveBand(g).title, entries: sorted.filter((e) => electiveBand(e.grade).key === g) }))   // electives fold by band (pass GY)
+        : GRADES.filter((g) => sorted.some((e) => e.grade === g)).map((g) => ({ key: g, title: gradeLabel(g), entries: sorted.filter((e) => e.grade === g) })))
+      : subjectOrder.map((sub) => ({ key: sub, title: sub, entries: sorted.filter((e) => e.subject === sub) })).filter((group) => group.entries.length);
+    // Each group's count, its subjects' counts added up (logic's planForMap and taughtCountWords): "68 of 162 have a lesson, 30 of them in part".
+    const countOf = (entries) => taughtCountWords(entries.map((e) => planForMap(e, fw).count).reduce((a, b) => ({ total: a.total + b.total, taught: a.taught + b.taught, part: a.part + b.part }), { total: 0, taught: 0, part: 0 }));
+    // A grade whose plans list standards no lesson teaches yet says so beside its count (Mikey's answer to Q76: "mark pre-K as still being
+    // written until every one is taught"; the other grades since their plans list every standard), on the screen and the printout alike.
+    const writing = (entries) => entries.some((e) => e.status === 'planned' && planForMap(e, fw).count.taught < planForMap(e, fw).count.total);
+    const groupWords = (entries) => <>{countOf(entries)}{writing(entries) && <>. <span data-map-writing="" style={{ whiteSpace: 'nowrap' }}>Still being written</span></>}</>;
+    // What a print holds (pass ON): the counts of every grade and subject, then in full the grades that are open; or, from a grade's own
+    // print button, that grade alone and whole. onlyKey is that grade while it prints.
+    const onlyKey = mapPrint && groups.some((g) => g.key === mapPrint.key) ? mapPrint.key : null;
+    const tapFold = (set, key) => () => set((list) => (list.includes(key) ? list.filter((x) => x !== key) : [...list, key]));
+    const arrow = (open) => <span className="edu-no-print" aria-hidden="true" style={{ marginLeft: 'auto', fontSize: 14 }}>{open ? '▴' : '▾'}</span>;
     return (
-      <div style={{ ...page }}><PageChrome idleWarning={idleWarning} logoutIn={logoutIn} walkthrough={!!(record && record.preview)} /><div className="edu-wrap" style={{ ...wrap }}>
-        <button type="button" onClick={() => setScreen('educator-pick')} style={{ ...linkBtn }}>Back to Classroom</button>
+      <div className="edu-page" style={{ ...page }}><PageChrome idleWarning={idleWarning} logoutIn={logoutIn} walkthrough={!!(record && record.preview)} /><div className={`edu-wrap edu-map${onlyKey ? ' edu-map-alone' : ''}`} style={{ ...wrap }}>
+        <button type="button" className="edu-no-print" onClick={() => setScreen('educator-pick')} style={{ ...linkBtn }}>Back to Classroom</button>
         <h1 style={{ fontSize: 24, margin: '12px 0 4px', textAlign: 'center' }}>Standards map</h1>
-        <p style={{ color: C.muted, marginTop: 0, fontSize: 15, textAlign: 'center' }}>
-          {stateCode && fw !== 'CCSS' ? `Every module, matched to ${stateFor(stateCode).name}'s standards (${FRAMEWORKS[fw].name}; pre-K's to the ${frameworkName(fw, 'PK4')}).` : `Every module, matched to ${FRAMEWORKS.CCSS.name} (pre-K's to the ${frameworkName('CCSS', 'PK4')}).`}<br />Print this page for a coverage record.
+        <p style={{ color: C.muted, margin: '0 0 8px', fontSize: 15, textAlign: 'center' }}>
+          {stateCode && fw !== 'CCSS' ? `${stateFor(stateCode).name}'s standards, grade by grade, and the lessons that teach them (${FRAMEWORKS[fw].name}; pre-K's are the ${frameworkName(fw, 'PK4')}).` : `Standards, grade by grade, and the lessons that teach them (${FRAMEWORKS.CCSS.name}; pre-K's are the ${frameworkName('CCSS', 'PK4')}).`}
         </p>
-        {/* Grouped by grade: each grade a heading, one light-green dropdown per subject. Pass JV (Mikey): the by-subject view is
-            gone, so the only toggle on the page is core or elective. The list grows by itself, because it is read from the plan. */}
-        {(() => {
-          const subjectOrder = sortSubjects(plan.map((entry) => entry.subject));
-          const anyElectives = plan.some(planIsElective);
-          const shown = mapOrder === 'grade' && anyElectives ? plan.filter((entry) => (mapKind === 'electives' ? planIsElective(entry) : !planIsElective(entry))) : plan;
-          // Pre-K's plans (pass MS, Q76 (c)) are its frameworks' domains, kept in each framework's own order (order), the rest by subject.
-          const sorted = [...shown].sort((a, b) => GRADES.indexOf(a.grade) - GRADES.indexOf(b.grade) || (a.order !== undefined && b.order !== undefined ? a.order - b.order : subjectOrder.indexOf(a.subject) - subjectOrder.indexOf(b.subject)));
-          const groups = mapOrder === 'grade'
-            ? (mapKind === 'electives' && anyElectives
-              ? GRADES.filter((g) => sorted.some((e) => electiveBand(e.grade).key === g)).map((g) => ({ key: g, title: electiveBand(g).title, entries: sorted.filter((e) => electiveBand(e.grade).key === g) }))   // electives fold by band (pass GY)
-              : GRADES.filter((g) => sorted.some((e) => e.grade === g)).map((g) => ({ key: g, title: gradeLabel(g), entries: sorted.filter((e) => e.grade === g) })))
-            : subjectOrder.map((sub) => ({ key: sub, title: sub, entries: sorted.filter((e) => e.subject === sub) })).filter((group) => group.entries.length);
-          const kindToggle = mapOrder === 'grade' && anyElectives ? (
-            <SegToggle key="kind" options={[['core', 'Core'], ['electives', 'Electives']]} value={mapKind} onChange={setMapKind} ariaLabel="Core courses or electives" />
-          ) : null;
-          // Each grade (or subject) is one closed row with its own count, so the page reads as a short
-          // list; opening a row shows its subject dropdowns. Closed rows are still rendered for printing.
-          return [kindToggle, ...groups.map((group) => {
-            const headOpen = openMapHeads.includes(group.key);
-            const tally = group.entries.reduce((acc, entry) => { const rows = entry.standards.filter((st) => st.framework === fw); return { covered: acc.covered + rows.filter((st) => st.moduleIds.length).length, total: acc.total + rows.length }; }, { covered: 0, total: 0 });
-            return (
-            <div key={group.key} style={{ marginBottom: 12 }}>
-              <button type="button" onClick={() => setOpenMapHeads((list) => (list.includes(group.key) ? list.filter((x) => x !== group.key) : [...list, group.key]))} aria-expanded={headOpen}
-                style={{ fontFamily: FONT, width: '100%', background: headOpen ? C.green : C.surface, color: headOpen ? C.onAccent : C.green, border: `2px solid ${C.green}`, borderRadius: 12, padding: '12px 16px', cursor: 'pointer', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', columnGap: 10, rowGap: 2, marginBottom: headOpen ? 8 : 0 }}>
-                <span style={{ fontSize: 19, fontWeight: 700 }}>{group.title}</span>
-                {/* The fold arrows are the screen's: the map prints every fold open, so they stay off paper (round four's screen read, pass
-                    MS: 109 arrows printed, each saying closed beside a list that was printed open). */}
-                <span style={{ fontSize: 14, fontWeight: 600, whiteSpace: 'nowrap', marginLeft: 'auto', textAlign: 'right' }}>{tally.covered} of {tally.total} covered<span className="edu-no-print"> {headOpen ? '▴' : '▾'}</span></span>
-                {/* A grade whose plans list outcomes no lesson teaches yet says so under its name (pass MS, Mikey's answer to Q76: "mark pre-K
-                    as still being written until every one is taught"), on the screen and the printout alike. */}
-                {group.entries.some((e) => e.status === 'planned' && e.standards.some((st) => st.framework === fw && !st.moduleIds.length)) && <span data-map-writing="" style={{ flexBasis: '100%', fontSize: 13, fontWeight: 600, opacity: 0.9, textAlign: 'left' }}>Still being written</span>}
+        {/* What in part means, once a page, and where an educator reads which part: every lesson prints its source line at its foot. */}
+        <p className="edu-map-note" data-in-part-note="" style={{ color: C.muted, margin: '0 0 16px', fontSize: 14, textAlign: 'center' }}>{IN_PART_WORDS} The source line at the foot of the lesson says which part.</p>
+        {mapOrder === 'grade' && anyElectives && <SegToggle options={[['core', 'Core'], ['electives', 'Electives']]} value={mapKind} onChange={setMapKind} ariaLabel="Core courses or electives" />}
+        {/* On paper only: every grade and subject with its count, so a print with nothing open is a page or two. */}
+        {!onlyKey && <div className="edu-print-only edu-map-sum" data-map-summary="">{groups.map((group) => (
+          <div key={group.key}><p>{group.title}: {groupWords(group.entries)}</p>{group.entries.map((entry) => { const { key, named, spoken } = planRowName(entry, group.entries); return <p key={key}>{electives ? spoken : named}: {taughtCountWords(planForMap(entry, fw).count)}</p>; })}</div>))}</div>}
+        {/* Each grade (or subject) is one closed row with its own count, so the page reads as a short list; opening a row shows its subject
+            dropdowns. What is closed is not drawn at all, which keeps the page quick to open with every standard of a state listed. */}
+        {groups.map((group) => {
+          const headOpen = openMapHeads.includes(group.key); const alone = onlyKey === group.key;
+          return (
+            <div key={group.key} className={alone || (headOpen && !onlyKey) ? 'edu-map-grade' : 'edu-no-print'} style={{ marginBottom: 12 }}>
+              <h2 className="edu-print-only">{group.title}: {groupWords(group.entries)}</h2>
+              <button type="button" className="edu-no-print" onClick={tapFold(setOpenMapHeads, group.key)} aria-expanded={headOpen}
+                style={{ fontFamily: FONT, width: '100%', background: headOpen ? C.green : C.surface, color: headOpen ? C.onAccent : C.green, border: `2px solid ${C.green}`, borderRadius: 12, padding: '12px 16px', cursor: 'pointer', display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 10, rowGap: 2, textAlign: 'left', marginBottom: headOpen ? 8 : 0 }}>
+                <span style={{ fontSize: 19, fontWeight: 700 }}>{group.title}</span>{arrow(headOpen)}
+                <span style={{ flexBasis: '100%', fontSize: 14, fontWeight: 600 }}>{groupWords(group.entries)}</span>
               </button>
-              <div className="edu-collapsible" style={{ display: headOpen ? 'block' : 'none' }}>
+              {(headOpen || alone) && <div className={headOpen ? undefined : 'edu-print-only'}>
+              {headOpen && <div className="edu-no-print" style={{ textAlign: 'right', margin: '0 4px 6px' }}><button type="button" aria-label={`Print this grade: ${group.title}`} onClick={() => setMapPrint({ key: group.key })} style={{ ...linkBtn }}>{electives ? 'Print these grades' : 'Print this grade'}</button></div>}
               {group.entries.map((entry) => {
                 // A grade can hold two plans of one subject, so such a row is keyed and named by its course too (round three's screen
                 // read, pass MS: each pair shared one key and one name, and a tap opened both); logic's planRowName decides it (round
@@ -17898,37 +17951,39 @@ function EduSphereScreens() {
                 // which holds several grades, a row shows its grade too (round four's screen read: grade 4 Art read plain "Art" between
                 // grade 3's two Art rows).
                 const { key, named, bySubject, spoken } = planRowName(entry, group.entries);
-                const open = openMapGroups.includes(key);
-                const rows = entry.standards.filter((st) => st.framework === fw);
-                const covered = rows.filter((st) => st.moduleIds.length).length;
+                const open = headOpen && openMapGroups.includes(key);
+                const { rows, count } = planForMap(entry, fw);
+                const show = mapShow[key] || 'all';
                 return (
-                  <div key={key} style={{ ...card, padding: 0, overflow: 'hidden', marginBottom: 10 }}>
-                    <button type="button" onClick={() => setOpenMapGroups((list) => (list.includes(key) ? list.filter((x) => x !== key) : [...list, key]))} aria-expanded={open} aria-label={spoken}
-                      style={{ fontFamily: FONT, width: '100%', textAlign: 'left', background: C.greenSoft, border: 'none', padding: 16, cursor: 'pointer', color: C.ink, display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', columnGap: 10, rowGap: 2 }}>
-                      <span style={{ fontSize: 17, fontWeight: 600 }}>{mapOrder !== 'grade' ? bySubject : mapKind === 'electives' && anyElectives ? spoken : named}</span>
-                      <span style={{ fontSize: 14, color: covered === rows.length ? C.green : entry.status === 'ready' ? C.clayInk : C.muted, whiteSpace: 'nowrap', marginLeft: 'auto', textAlign: 'right' }}>{covered} of {rows.length} covered<span className="edu-no-print"> {open ? '▴' : '▾'}</span></span>
+                  <div key={key} className="edu-map-plan" style={{ ...card, padding: 0, overflow: 'hidden', marginBottom: 10 }}>
+                    <div className="edu-print-only edu-map-name"><span>{spoken}: {taughtCountWords(count)}</span></div>
+                    <button type="button" className="edu-no-print" onClick={tapFold(setOpenMapGroups, key)} aria-expanded={open} aria-label={spoken}
+                      style={{ fontFamily: FONT, width: '100%', textAlign: 'left', background: C.greenSoft, border: 'none', padding: 16, cursor: 'pointer', color: C.ink, display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 10, rowGap: 2 }}>
+                      <span style={{ fontSize: 17, fontWeight: 600, flex: '1 1 0' }}>{mapOrder !== 'grade' ? bySubject : electives ? spoken : named}</span>{arrow(open)}
+                      <span style={{ flexBasis: '100%', fontSize: 14, color: count.taught === count.total ? C.green : C.muted }}>{taughtCountWords(count)}</span>
                     </button>
-                    {/* Rendered whether open or closed, and shown when printing, so a printed map is always complete. The body stays white. */}
-                    <div className="edu-collapsible" style={{ display: open ? 'block' : 'none', padding: '10px 16px 12px', background: C.surface }}>
-                      <p style={{ margin: '0 0 6px', fontSize: 13, color: C.muted }}>{entry.source}</p>
-                      {rows.map((st) => (
-                        <div key={st.code} style={{ padding: '8px 0', borderTop: `1px solid ${C.line}` }}>
-                          <p style={{ margin: 0, fontSize: 15 }}><strong>{st.code}</strong> {st.text}</p>
-                          <p style={{ margin: '4px 0 0', fontSize: 14, color: st.moduleIds.length ? C.green : C.clayInk }}>
-                            {st.moduleIds.length ? coveredByWords(entry, st.moduleIds) : 'Not yet covered'}
-                          </p>
+                    {(open || alone) && <div className={`edu-map-rows${open ? '' : ' edu-print-only'}`} style={{ padding: '10px 16px 12px', background: C.surface }}>
+                      <p className="edu-map-source" style={{ margin: '0 0 8px', fontSize: 13, color: C.muted }}>{entry.source}</p>
+                      {/* An open subject can run past a hundred standards, so it can be narrowed to those with a lesson or those without. The
+                          choice is this subject's own, and paper holds what the screen shows; Print this grade prints every one. */}
+                      {open && count.taught > 0 && count.taught < count.total && <SegToggle size="small" fit options={MAP_SHOWS} value={show} onChange={(v) => setMapShow((was) => ({ ...was, [key]: v }))} ariaLabel={`Which standards to show for ${spoken}`} />}
+                      {open && show !== 'all' && !alone && <p className="edu-print-only edu-map-source">Only the standards {show === 'taught' ? 'with a lesson' : 'not yet covered'} are listed here.</p>}
+                      {rows.filter((st) => alone || mapShows(show, st)).map((st) => (
+                        <div key={st.code} className={`edu-map-row${open && !mapShows(show, st) ? ' edu-print-only' : ''}`} style={{ padding: '8px 0', borderTop: `1px solid ${C.line}` }}>
+                          <p style={{ margin: 0, fontSize: 15 }}><strong><CodeWord code={st.code} /></strong> {wholeEquations(st.text)}</p>
+                          <p data-map-taught={!st.moduleIds.length ? 'none' : taughtInPart(st) ? 'part' : 'whole'} style={{ margin: '4px 0 0', fontSize: 14, color: st.moduleIds.length ? C.green : C.clayInk }}>{taughtByWords(entry, st)}</p>
                         </div>
                       ))}
-                    </div>
+                    </div>}
                   </div>
                 );
               })}
-              </div>
+              </div>}
             </div>
-          ); })];
-        })()}
+          ); })}
         <div className="edu-no-print" style={{ textAlign: 'center', marginTop: 8 }}>
           <Btn onClick={() => { if (typeof window !== 'undefined' && window.print) window.print(); }}>Print standards map</Btn>
+          <p style={{ margin: '8px 0 0', fontSize: 14, color: C.muted }}>This prints the count for every grade and subject, and in full whatever you have open.</p>
         </div>
       </div></div>
     );
@@ -18313,14 +18368,12 @@ function EduSphereScreens() {
     const student = findStudent(roster, educatorRecord.name);
     const who = student ? student.label : educatorRecord.name;
     const tr = buildTranscript(who, educatorRecord.events);
-    // The standards a finished course covers, in the state's own framework, read from the curriculum plan.
-    const standardsSatisfied = (courseId) => {
-      const fw = frameworkForState(stateCode || 'CA');
-      const ids = (getCourse(courseId) || { modules: [] }).modules.map((m) => m.id);
-      return CURRICULUM.flatMap((entry) => entry.standards.filter((st) => st.framework === fw && st.moduleIds.some((id) => ids.includes(id))).map((st) => st.code));
-    };
-    // The codes one mastered module satisfies, in the state's framework, for the line under its title.
-    const codesForModule = (moduleId) => { const fw = frameworkForState(stateCode || 'CA'); return [...new Set(CURRICULUM.flatMap((entry) => entry.standards.filter((st) => st.framework === fw && st.moduleIds.includes(moduleId)).map((st) => st.code)))]; };
+    // The standards a finished course, or one mastered lesson, teaches, in the state's own framework, in code order, each marked where these
+    // lessons teach it in part (logic's standardsTaught reads the plans and the lessons' sources lines). Until pass ON the page called them
+    // satisfied, in part or not.
+    const codesFor = (moduleIds) => standardsTaught(CURRICULUM, frameworkForState(stateCode || 'CA'), moduleIds);
+    const courseCodes = (courseId) => codesFor((getCourse(courseId) || { modules: [] }).modules.map((m) => m.id));
+    const marksPart = [...tr.completed, ...tr.inProgress].some((c) => c.modules.some((m) => m.mastered && codesFor([m.id]).some((st) => st.part)));   // whether any code below is marked, so the page says what that means
     // The lessons whose codes a course's card prints: the mastered ones, which are every one of them once the course is complete.
     const editionNoteFor = (c) => newerEditionNote(frameworkForState(stateCode || 'CA'), c.modules.filter((m) => m.mastered).map((m) => m.id));
     const section = (title, list) => (
@@ -18339,14 +18392,14 @@ function EduSphereScreens() {
             <p style={{ margin: '4px 0 8px', fontSize: 14, color: C.muted }}>
               {c.startedAt ? `Started ${fmtDate(c.startedAt)}` : ''}{c.completedAt ? ` · completed ${fmtDate(c.completedAt)}` : ''}
             </p>
-            {c.completedAt && standardsSatisfied(c.id).length > 0 && (
-              <p style={{ margin: '0 0 8px', fontSize: 14, lineHeight: 1.6 }}><strong>Standards satisfied</strong> ({frameworkName(frameworkForState(stateCode || 'CA'), c.grade)}): {standardsSatisfied(c.id).join(', ')}</p>
+            {c.completedAt && courseCodes(c.id).length > 0 && (
+              <p style={{ margin: '0 0 8px', fontSize: 14, lineHeight: 1.6 }}><strong>Standards taught</strong> ({frameworkName(frameworkForState(stateCode || 'CA'), c.grade)}): <CodeList codes={courseCodes(c.id)} /></p>
             )}
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
               <tbody>
                 {c.modules.map((m) => (
                   <tr key={m.id} style={{ borderTop: `1px solid ${C.line}` }}>
-                    <td style={{ padding: '6px 0' }}>{titleCase(m.title)}{!m.mastered && m.attempts > 0 && m.bestScore && <span style={{ display: 'block', fontSize: 12, color: C.muted }}>(best score {String(m.bestScore).replace(' of ', ' out of ')}; attempted {m.attempts === 1 ? 'once' : m.attempts === 2 ? 'twice' : `${m.attempts} times`})</span>}{m.mastered && codesForModule(m.id).length > 0 && <span style={{ display: 'block', fontSize: 12, color: C.muted }}>Satisfies {codesForModule(m.id).join(', ')}</span>}</td>
+                    <td style={{ padding: '6px 0' }}>{titleCase(m.title)}{!m.mastered && m.attempts > 0 && m.bestScore && <span style={{ display: 'block', fontSize: 12, color: C.muted }}>(best score {String(m.bestScore).replace(' of ', ' out of ')}; attempted {m.attempts === 1 ? 'once' : m.attempts === 2 ? 'twice' : `${m.attempts} times`})</span>}{m.mastered && codesFor([m.id]).length > 0 && <span style={{ display: 'block', fontSize: 12, color: C.muted }}>Teaches <CodeList codes={codesFor([m.id])} /></span>}</td>
                     <td style={{ padding: '6px 0 6px 12px', textAlign: 'right', color: C.muted }}>
                       {m.mastered ? `Mastered ${fmtDate(m.masteredAt)}` : m.passed && m.firstPassedAt ? `Passed once ${fmtDate(m.firstPassedAt)}` : m.placed ? (m.quickCheck && m.quickCheck.passed ? 'Skipped by quick check' : 'Placed past') : m.pendingWriting ? 'Needs your check' : m.attempts ? 'In progress' : 'Not started'}
                     </td>
@@ -18355,7 +18408,7 @@ function EduSphereScreens() {
               </tbody>
             </table>
             {/* Where a code printed above is from an edition Texas classrooms have not started using, the card says so under its list. */}
-            {editionNoteFor(c) && <p data-edition-note="" style={{ margin: '10px 0 0', fontSize: 12, color: C.muted }}>{editionNoteFor(c)}</p>}
+            {editionNoteFor(c) && <p style={{ margin: '10px 0 0', fontSize: 12, color: C.muted }}><CodesNote data-edition-note="" text={editionNoteFor(c)} /></p>}
           </div>
         ))}
       </div>
@@ -18369,10 +18422,12 @@ function EduSphereScreens() {
         <h1 style={{ fontSize: 24, margin: '10px 0 2px', textAlign: 'center' }}>Transcript</h1>
         <p style={{ margin: '0 0 18px', textAlign: 'center', color: C.muted, fontSize: 15 }}>{who} · issued {fmtDate(tr.generatedAt)}</p>
 
-        {/* One explanation at the top, so the headings below can stand on their own. */}
+        {/* One explanation at the top, so the headings below can stand on their own. What in part means is said under it, once, where a
+            code below is marked so. */}
         <div style={{ border: `1px solid ${C.line}`, borderRadius: 10, padding: 14, marginBottom: 18, background: C.surface }}>
           <p style={{ margin: 0, padding: `0 ${END_INFO_ROOM}px`, fontSize: 15, lineHeight: 1.6, textAlign: 'center' }}>Courses are considered complete once every associated module is mastered. Completions remain on this record indefinitely. Currently assigned courses can appear or disappear depending on whether or not they are actively <EndInfo word="assigned." onClick={() => setShowPlacedTip(!showPlacedTip)} label="About placed and skipped modules" open={showPlacedTip} /></p>
                   {showPlacedTip && <TipText><strong>Placed Past</strong> means that a student has cleared a module by demonstrating their knowledge in a placement test.<br /><br /><strong>Skipped by quick-check</strong> means a student has cleared a module without entering the lesson by correctly answering five test questions.<br /><br />Neither of the above situations lead to a mastered status (stars still need to be earned) and students will continue to be exposed to questions from these modules at random (routed back for review if necessary).</TipText>}
+          {marksPart && <p style={{ margin: '10px 0 0', fontSize: 14, lineHeight: 1.6, textAlign: 'center', color: C.muted }}><CodesNote data-in-part-note="" text={IN_PART_WORDS} /></p>}
         </div>
 
         {(() => {
@@ -19289,10 +19344,10 @@ function EduSphereScreens() {
     // The last pages: which of the state's standards each story serves, from the standards map (2026-09-24, Mikey), on as many
     // sheets as the list needs (pass MA). A story with no standard in the educator's framework is left out, and the page says so.
     const fw = frameworkForState(stateCode || 'CA');
-    const standardsFor = (moduleId) => CURRICULUM.flatMap((e) => e.standards).filter((st) => st.framework === fw && (st.moduleIds || []).includes(moduleId));
-    const standardRows = chapters.map(({ m, st }, i) => ({ i, m, list: standardsFor(m.id) })).filter((r) => r.list.length);
+    const standardRows = chapters.map(({ m }, i) => ({ i, m, list: standardsTaught(CURRICULUM, fw, [m.id]) })).filter((r) => r.list.length);
     const editionNote = newerEditionNote(fw, standardRows.map((r) => r.m.id));   // said once, on the first of these sheets
-    const standardSheets = standardsSheets(standardRows, editionNote);   // as many sheets as the list needs (pass MA)
+    const inPartNote = standardRows.some((r) => r.list.some((st) => st.part)) ? IN_PART_WORDS : '';   // and so is what in part means
+    const standardSheets = standardsSheets(standardRows, [editionNote, inPartNote].filter(Boolean).join(' '));   // as many sheets as the list needs (pass MA)
     const leftOut = standardRows.length < chapters.length;
     const pageTotal = 1 + groups.length + csParts.length + msParts.length + standardSheets.length;
     // Every painting loads before the printer sees the page (2026-09-24): pictures load lazily on screen, and a lazy one
@@ -19347,11 +19402,11 @@ function EduSphereScreens() {
             <div key={`std-${k}`} className="edu-book-group edu-book-standards">
               <div style={{ ...card, marginTop: 18 }}>
                 <p style={{ margin: '0 0 4px', fontSize: 18, fontWeight: 700, textAlign: 'center' }}>{k === 0 ? 'What these stories teach' : 'What these stories teach, continued'}</p>
-                {k === 0 && <p style={{ margin: '0 0 12px', fontSize: 13, color: C.muted, textAlign: 'center' }}>{fw} standards served by each story{leftOut || editionNote ? '.' : ''}{leftOut ? ' A story with none is left out.' : ''}{editionNote && <><br /><span data-edition-note="">{editionNote}</span></>}</p>}
+                {k === 0 && <p style={{ margin: '0 0 12px', fontSize: 13, color: C.muted, textAlign: 'center' }}>{fw} standards served by each story{leftOut || editionNote || inPartNote ? '.' : ''}{leftOut ? ' A story with none is left out.' : ''}{inPartNote && <><br /><CodesNote data-in-part-note="" text={inPartNote} /></>}{editionNote && <><br /><CodesNote data-edition-note="" text={editionNote} /></>}</p>}
                 {sheet.rows.map((r) => (
                   <div key={r.m.id} style={{ marginBottom: 10 }}>
                     <p style={{ margin: 0, fontSize: 14, fontWeight: 600, textAlign: 'center' }}>Story {r.i + 1}. {titleCase(r.m.title)}</p>
-                    {r.list.map((st) => <p key={st.code} style={{ margin: '2px 0 0', fontSize: 13, color: C.muted, textAlign: 'center' }}><strong style={{ color: C.ink }}>{st.code}</strong> {st.text}</p>)}
+                    {r.list.map((st) => <p key={st.code} style={{ margin: '2px 0 0', fontSize: 13, color: C.muted, textAlign: 'center' }}><strong style={{ color: C.ink }}><CodeWord code={st.code} part={st.part} /></strong> {wholeEquations(st.text)}</p>)}
                   </div>
                 ))}
               </div>
@@ -19707,8 +19762,8 @@ function EduSphereScreens() {
 
   // ---------- One student's report: summary, what's assigned, course switches, progress, resets ----------
   if (screen === 'educator-report' && educatorRecord) {
-    // The codes a mastered module satisfies, in the state's framework, the same line the transcript prints.
-    const codesForModule = (moduleId) => { const fw = frameworkForState(stateCode || 'CA'); return [...new Set(CURRICULUM.flatMap((entry) => entry.standards.filter((st) => st.framework === fw && st.moduleIds.includes(moduleId)).map((st) => st.code)))]; };
+    // The codes a mastered lesson teaches, in the state's framework, the same line the transcript prints.
+    const codesFor = (moduleIds) => standardsTaught(CURRICULUM, frameworkForState(stateCode || 'CA'), moduleIds);
     const student = findStudent(roster, educatorRecord.name);
     const shownName = student ? student.label : educatorRecord.name;
     const rep = buildReport(shownName, educatorRecord.events);
@@ -19982,6 +20037,8 @@ function EduSphereScreens() {
           </div>
           {showProgressTip && <div style={{ padding: '0 16px' }}><TipText>Once you assign a course above, you can view or reset the student's progression within said course. See how they're doing or allow them to start fresh.</TipText></div>}
         </div>
+        {/* What in part means, once, where a code in the lists below is marked so. */}
+        {(openProgress || printing) && rep.modules.some((m) => m.mastered && enabled.includes(m.courseId) && codesFor([m.id]).some((st) => st.part)) && <p style={{ margin: '0 0 10px', fontSize: 13, color: C.muted, textAlign: 'center' }}><CodesNote data-in-part-note="" text={IN_PART_WORDS} /></p>}
         {(openProgress || printing) && assigned.map((course) => {
           const open = openSubjects.includes(course.id);
           const rows = rep.modules.filter((m) => m.courseId === course.id);
@@ -20008,7 +20065,7 @@ function EduSphereScreens() {
                           <span style={{ fontSize: 16, fontWeight: 600 }}>{titleCase(m.title)}</span>
                           <Tag tone={m.mastered ? 'mastered' : m.attempts ? 'review' : 'locked'}>{state}</Tag>
                         </div>
-                        {m.mastered && codesForModule(m.id).length > 0 && <p style={{ margin: '4px 0 0', fontSize: 12, color: C.muted }}>Satisfies {codesForModule(m.id).join(', ')}</p>}
+                        {m.mastered && codesFor([m.id]).length > 0 && <p style={{ margin: '4px 0 0', fontSize: 12, color: C.muted }}>Teaches <CodeList codes={codesFor([m.id])} /></p>}
                         {!m.mastered && !m.passed && !m.attempts && statusNow(m.id) === 'locked' && (
                           <p style={{ margin: '6px 0 0', fontSize: 13 }}>Locked by its prerequisites. <button type="button" onClick={async () => { const next = { ...educatorRecord, events: [...educatorRecord.events, makeUnlockEvent(m.id, new Date().toISOString())] }; await saveRecord(next); setEducatorRecord(next); }} style={{ ...linkBtn, fontSize: 13, padding: 0 }}>Unlock it anyway</button></p>
                         )}
@@ -20030,7 +20087,7 @@ function EduSphereScreens() {
                     );
                   })}
                   {/* As the transcript says it: codes above from an edition Texas classrooms have not started using are named so, once a course. */}
-                  {(() => { const note = newerEditionNote(frameworkForState(stateCode || 'CA'), rows.filter((m) => m.mastered).map((m) => m.id)); return note ? <p data-edition-note="" style={{ margin: '12px 0 0', fontSize: 12, color: C.muted }}>{note}</p> : null; })()}
+                  {(() => { const note = newerEditionNote(frameworkForState(stateCode || 'CA'), rows.filter((m) => m.mastered).map((m) => m.id)); return note ? <p style={{ margin: '12px 0 0', fontSize: 12, color: C.muted }}><CodesNote data-edition-note="" text={note} /></p> : null; })()}
               </div>
             </div>
           );

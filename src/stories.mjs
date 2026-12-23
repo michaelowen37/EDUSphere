@@ -10248,6 +10248,154 @@ STORIES['what-living-things-need'] = {
   ],
 };
 // End of pass OO (writer WA2).
+// Pass OO (writer WB1). Four pre-K short stories, each with five picture rows, for four of pass OO's Our Earth lessons.
+// Pass OO (writer WB1). The last tub (rocks-soil-sand-water): a girl's grandpa sets a row of tubs on the back step, and she
+// closes her eyes to find out what her hands can tell her, as the lesson's Cyrus does. Hard and all one piece is a rock, soft
+// and crumbly is soil, tiny dry grains are sand, and what drips from her fingers is water, each in the lesson's own words. The
+// last tub is the puzzle: wet, but it does not drip, and soft, but not crumbly. She works it out herself, by asking whether
+// Grandpa poured water on the soil, and opens her eyes on dark brown mud, the lesson's own line (water and soil make mud); the
+// first picture keeps the last tub under a cloth, so that no picture shows the mud before she finds it. The
+// narrator never names the mud before she does. Cares: the rock is bigger than her hand, nothing goes near her mouth, the sand
+// stays in its tub, Grandpa is right beside her at the water, and hands are washed after. Dulcie is a one-off of this story.
+STORIES['rocks-soil-sand-water'] = {
+  about: 'a row of tubs on the back step, a girl with her eyes closed, and one last tub that is wet and does not drip',
+  more: [{ serial: 'S4568', after: 1, alt: 'The girl with her eyes closed and both hands on a big gray rock in the first tub, her grandpa watching beside her' }, { serial: 'S4569', after: 3, alt: 'The girl laughing with her eyes closed and holding her wet hands up over the tub of water, drops falling from her fingers, her grandpa right beside her' }, { serial: 'S4570', after: 5, alt: 'The girl frowning with her eyes closed, one hand down inside the last tub, the tub seen from the side so that what is inside it stays hidden, her grandpa smiling beside her' }, { serial: 'S4571', after: 6, alt: 'The girl with her eyes wide open, holding up one hand covered in dark brown mud over the last tub, full of mud, her grandpa laughing beside her' }],
+  title: 'The last tub', art: 'S4567', cast: [],
+  alt: 'A small girl standing on a back step with her eyes closed and her hands held out, her grandpa crouching beside her, and a row of five tubs on the step in front of them, the last tub under a blue cloth',
+  words: [
+    'Grandpa set a row of tubs on the back step. Close your eyes, Dulcie, he said. What can your hands tell you?',
+    'Dulcie shut her eyes and reached into the first tub. It was hard, and it was all one piece. A rock! she said.',
+    'The next tub felt soft, and it broke into crumbs when she squeezed it. Soil! said Dulcie. Then her fingers found lots of tiny, dry grains. Sand!',
+    'Next, something cool dripped from her fingers, and Dulcie laughed. Water! she said. Grandpa stayed right beside her.',
+    'But the last tub was a puzzle. It was wet, but it did not drip. It was soft and thick, and it stuck to her hand.',
+    'Dulcie frowned. It is wet, but it is not water, she said. It is soft, but it is not crumbly like soil.',
+    'Is it both? Grandpa, did you pour water on the soil? she asked. Then she opened her eyes, and there was dark brown mud!',
+    'Water and soil make mud! said Dulcie, and they went to wash their muddy hands.',
+    'A rock is hard, soil is crumbly, sand is made of tiny grains, and water is wet. Water and soil make mud.',
+  ],
+  audio: [
+    '[warmly] Grandpa set a row of tubs on the back step. [in a slow, friendly voice, playful] Close your eyes, Dulcie, he said. What can your hands tell you?',
+    '[calmly] Dulcie shut her eyes and reached into the first tub. It was hard, and it was all one piece. [in a light, quick voice, sure of herself] A rock! she said.',
+    '[calmly] The next tub felt soft, and it broke into crumbs when she squeezed it. [in a light, quick voice, cheerful] Soil! said Dulcie. [calmly] Then her fingers found lots of tiny, dry grains. [in a light, quick voice, delighted] Sand!',
+    '[calmly] Next, something cool dripped from her fingers, and Dulcie laughed. [in a light, quick voice, joyful] Water! she said. [warmly] Grandpa stayed right beside her.',
+    '[pause] [slowly] But the last tub was a puzzle. It was wet, but it did not drip. It was soft and thick, and it stuck to her hand.',
+    '[calmly] Dulcie frowned. [in a light, quick voice, puzzled] It is wet, but it is not water, she said. It is soft, but it is not crumbly like soil.',
+    '[in a light, quick voice, thoughtful] Is it both? [in a light, quick voice, eager] Grandpa, did you pour water on the soil? she asked. [surprised] Then she opened her eyes, and there was dark brown mud!',
+    '[in a light, quick voice, delighted] Water and soil make mud! said Dulcie, and they went to wash their muddy hands.',
+    '[slowly, warmly] A rock is hard, soil is crumbly, sand is made of tiny grains, and water is wet. Water and soil make mud.',
+  ],
+};
+// Pass OO (writer WB1). A wall for the turtle (what-the-earth-gives-us): a girl wants a wall around her toy turtle in the
+// sandbox. Dry sand slides back down, since it is loose; wet sand sticks together and makes a little wall; rain in the night
+// washes it away, as the lesson says rain can when sand stands outside; and she is the one who asks what stays strong in the
+// rain and finds the rocks by the fence, wet and as hard as ever. She tests her rock wall herself, with water from the watering
+// can, and says the finding: wet sand is for castles, and rock is for walls. What each one is like tells what it is good for,
+// and every property is the lesson's own (loose dry sand, wet sand that sticks together, rock that is hard and strong and stays
+// hard in the rain). Worked out before it stood: a hand-high wall of patted wet sand slumps to a low bump in a night of rain,
+// and water poured over a row of rocks runs off and moves none. It is not the lesson's own scene (a class's castle at school)
+// nor Rain or sun? Cares: each rock is bigger than her hand, sand stays low in the sandbox, her mom is beside her each time the
+// watering can is tipped, and nothing is tasted. Hester is a one-off of this story.
+STORIES['what-the-earth-gives-us'] = {
+  about: 'a toy turtle in a sandbox, a wall of dry sand that slides down, a wall of wet sand that the rain washes away, and the rocks by the fence',
+  more: [{ serial: 'S4573', after: 1, alt: 'The girl patting a little wall of dark, wet sand around the toy turtle, her mom beside her holding the watering can' }, { serial: 'S4574', after: 2, alt: 'The girl in her rain boots looking down at a low, wet bump of sand where her wall was, the toy turtle beside it, her mom standing next to her on the wet grass' }, { serial: 'S4575', after: 4, alt: 'The girl crouching by the fence with one hand on a smooth gray rock bigger than her hand, a few more wet gray rocks beside it, her mom standing behind her' }, { serial: 'S4576', after: 5, alt: 'The girl pouring water from the watering can over a low wall of gray rocks set in a ring around the toy turtle, the water running off the rocks, her mom kneeling beside her' }],
+  title: 'A wall for the turtle', art: 'S4572', cast: [],
+  alt: 'A small girl kneeling in a backyard sandbox beside a green toy turtle, a line of dry sand sliding flat in front of her, her mom sitting on the edge of the sandbox',
+  words: [
+    'Hester wanted a wall around her toy turtle. She scooped dry sand into a line in the sandbox, but the grains slid back down.',
+    'Dry sand is too loose, she said. So Mom helped her tip the watering can, and they wet the sand. Now it stuck together, and she patted it into a little wall.',
+    'That night, rain drummed on the roof. In the morning, Hester ran out with Mom to look. Her wall was gone! Only a low, wet bump of sand was left.',
+    'The rain washed it away, said Hester. What stays strong in the rain? she asked, and she looked all around the yard.',
+    'By the fence lay some smooth gray rocks, each one bigger than her hand. They were wet from the rain, and they were as hard as ever.',
+    'Rocks! said Hester. She set them in a row around her turtle. Then she poured water over them to test her wall, and it did not move.',
+    'Wet sand is for castles, said Hester, and rock is for walls. The turtle sat snug inside.',
+    'Rock is hard and strong, so we build walls with it. It stays hard, even in the rain.',
+  ],
+  audio: [
+    '[warmly] Hester wanted a wall around her toy turtle. [calmly] She scooped dry sand into a line in the sandbox, but the grains slid back down.',
+    '[in a clear, steady voice, thoughtful] Dry sand is too loose, she said. [calmly] So Mom helped her tip the watering can, and they wet the sand. [cheerful] Now it stuck together, and she patted it into a little wall.',
+    '[slowly] That night, rain drummed on the roof. [calmly] In the morning, Hester ran out with Mom to look. [surprised] Her wall was gone! Only a low, wet bump of sand was left.',
+    '[in a clear, steady voice, upset] The rain washed it away, said Hester. [pause] [in a clear, steady voice, thoughtful] What stays strong in the rain? she asked, and she looked all around the yard.',
+    '[calmly] By the fence lay some smooth gray rocks, each one bigger than her hand. [slowly] They were wet from the rain, and they were as hard as ever.',
+    '[in a clear, steady voice, delighted] Rocks! said Hester. [calmly] She set them in a row around her turtle. Then she poured water over them to test her wall, [surprised] and it did not move.',
+    '[in a clear, steady voice, sure of herself] Wet sand is for castles, said Hester, and rock is for walls. [warmly] The turtle sat snug inside.',
+    '[slowly, warmly] Rock is hard and strong, so we build walls with it. It stays hard, even in the rain.',
+  ],
+};
+// Pass OO (writer WB1). Poor little nest (care-for-the-outdoors): a boy in the park sees a little nest on a low branch with
+// nobody in it, and he wants to care for it by taking it home to his shelf. His uncle says only the lesson's care (we look first,
+// and we do not touch). The boy looks, a bird flies in with a twig and tucks it into the nest, and he is the one who says it:
+// the nest is not alone, it is the bird's home, and it belongs in its tree. He still wants to help, so he asks before he
+// touches a paper cup the wind dropped on the grass, hears that it is only paper, and puts it in the trash can with his
+// uncle; they wash their hands. The turn is the lesson's: caring is sometimes leaving a thing where it belongs. It is not the
+// lesson's own scene (Olive and her grandma at the trash can), nor Stony will not eat, whose bird shows what a living thing
+// needs. Cares: the nest is looked at and never touched, nobody climbs, the uncle is beside him the whole time, only a paper
+// cup is picked up, after asking, and hands are washed. Calder is a one-off of this story.
+STORIES['care-for-the-outdoors'] = {
+  about: 'a little nest on a low branch with nobody in it, a boy who wants to take it home to keep it safe, and a bird with a twig in its beak',
+  more: [{ serial: 'S4578', after: 2, alt: 'The boy standing still under the low branch with his hands down at his sides, looking up at the little nest, his uncle beside him with one hand on his shoulder' }, { serial: 'S4579', after: 3, alt: 'A small brown bird sitting in the little nest on the low branch and tucking a twig into it with its beak, the boy watching from below with his mouth open, his uncle beside him' }, { serial: 'S4580', after: 5, alt: 'The boy pointing down at a paper cup lying on the grass under the tree and looking up at his uncle, the bird in its nest on the branch above them' }, { serial: 'S4581', after: 6, alt: 'The boy dropping the paper cup into the open top of a green trash can beside the park path, his uncle right beside him, the tree with the nest behind them' }],
+  title: 'Poor little nest', art: 'S4577', cast: [],
+  alt: 'A small boy in a park pointing up at a little round nest of twigs on a low branch of a tree, nobody in the nest, his uncle standing beside him',
+  words: [
+    'At the park, Calder saw a little nest on a low branch. It was round and made of twigs, and nobody was in it.',
+    'Poor little nest! said Calder. It is all alone. I will take it home and keep it safe.',
+    'He stretched up on his toes. Wait, said his uncle. We look first, and we do not touch. So Calder put his hands down and looked.',
+    'Soon a bird with a twig in its beak flew to the branch. It hopped into the nest and tucked the twig in.',
+    'Calder\'s mouth fell open. The nest is not alone, he whispered. It is the bird\'s home, and it belongs right here in its tree!',
+    'Calder still wanted to help. Under the tree, the wind had dropped a paper cup on the grass. May I pick that up? he asked.',
+    'It is only paper, said his uncle, so yes, with me. The cup went into the trash can, and they washed their hands.',
+    'I left your home alone, Calder told the bird, and I cleaned your yard!',
+    'We put trash in the trash can, and we leave the nest in its tree. That is caring for the outdoors!',
+  ],
+  audio: [
+    '[warmly] At the park, Calder saw a little nest on a low branch. [calmly] It was round and made of twigs, and nobody was in it.',
+    '[in a soft, husky voice, worried] Poor little nest! said Calder. It is all alone. [in a soft, husky voice, eager] I will take it home and keep it safe.',
+    '[calmly] He stretched up on his toes. [in a deep, easy voice, gently] Wait, said his uncle. We look first, and we do not touch. [calmly] So Calder put his hands down and looked.',
+    '[pause] [surprised] Soon a bird with a twig in its beak flew to the branch. [slowly] It hopped into the nest and tucked the twig in.',
+    '[calmly] Calder\'s mouth fell open. [in a soft, husky voice, amazed] The nest is not alone, he whispered. It is the bird\'s home, and it belongs right here in its tree!',
+    '[warmly] Calder still wanted to help. [calmly] Under the tree, the wind had dropped a paper cup on the grass. [in a soft, husky voice, hopeful] May I pick that up? he asked.',
+    '[in a deep, easy voice, kindly] It is only paper, said his uncle, so yes, with me. [cheerful] The cup went into the trash can, and they washed their hands.',
+    '[in a soft, husky voice, joyful] I left your home alone, Calder told the bird, and I cleaned your yard!',
+    '[slowly, warmly] We put trash in the trash can, and we leave the nest in its tree. That is caring for the outdoors!',
+  ],
+};
+// Pass OO (writer WB1). Too small for a foot (use-it-again): a boy's favorite sock, the one with green stripes, will not go
+// past his toes, since he grew. He is not done with it. He turns it over, pokes his hand inside, and finds that it fits his
+// hand: the sock opens its mouth, and he is the one who says it is a puppet, the lesson's own new job for a sock too small to
+// wear. His dad helps him draw two eyes, as Rafa draws a face on his; the empty box from his new shoes becomes the puppet's
+// stage, the child's own answer to the lesson's turn (tell what the box could become); and the box's crinkly paper goes in the
+// recycling bin only after his dad checks their town's list and finds clean paper on it, since each town has its own. Nothing
+// is said of anyone throwing a thing away, and the new shoes are only because he grew. It is not the lesson's own scene
+// (Rafa's class and its garage) nor Rock, not sock. Cares: the marker is used with his dad, nothing is sharp or broken, and no
+// line shames a family for what it buys, keeps or throws away. Amos is a one-off of this story.
+STORIES['use-it-again'] = {
+  about: 'a favorite striped sock that will not go past a boy\'s toes, a hand that fits inside it just right, and the empty box from his new shoes',
+  more: [{ serial: 'S4583', after: 2, alt: 'The boy holding up his hand with the green striped sock pulled over it like a mitten, his eyes wide, his dad beside him' }, { serial: 'S4584', after: 4, alt: 'The boy and his dad at a low table, the boy drawing a round eye on the green striped sock with a black marker, his dad holding the sock flat for him' }, { serial: 'S4585', after: 5, alt: 'A shoebox standing on its side on the low table like a little stage, the green striped sock puppet with two round eyes popping up behind it on the boy\'s hand, his dad clapping' }, { serial: 'S4586', after: 6, alt: 'The boy dropping white crinkly paper into a blue recycling bin, the sock puppet on his other hand, his dad beside him holding a sheet of paper with a list of small pictures on it' }],
+  title: 'Too small for a foot', art: 'S4582', cast: [],
+  alt: 'A small boy sitting on his bed and pulling hard on a green striped sock that covers only his toes, his dad sitting beside him',
+  words: [
+    'Amos had a favorite sock, the one with green stripes. One morning he pulled and pulled, and it would not go past his toes.',
+    'It is too small now, said Dad. You grew! Amos hugged the sock. But I am not done with it, he said.',
+    'He turned it over and over. It could not be a sock for his foot anymore. Then he poked his hand inside, and it fit just right!',
+    'His fingers wiggled, and the sock opened its mouth. Hello! said Amos in a squeaky voice. Dad, it is a puppet!',
+    'Dad helped him draw two round eyes with a marker. Now the puppet needed a place to sing.',
+    'Amos looked at the empty box from his new shoes. He stood it on its side, and the puppet popped up behind it. This box is his stage! he said.',
+    'Only the box\'s crinkly paper was left. Dad checked their town\'s list, and clean paper was on it. So into the recycling bin it went.',
+    'That night, the too-small sock put on a big show.',
+    'When we find a new job for an old thing, we use it again. A sock can become a puppet!',
+  ],
+  audio: [
+    '[warmly] Amos had a favorite sock, the one with green stripes. [calmly] One morning he pulled and pulled, and it would not go past his toes.',
+    '[in a low, cheerful voice, gently] It is too small now, said Dad. You grew! [calmly] Amos hugged the sock. [in a bright, bubbly voice, upset] But I am not done with it, he said.',
+    '[slowly] He turned it over and over. It could not be a sock for his foot anymore. [pause] [surprised] Then he poked his hand inside, and it fit just right!',
+    '[calmly] His fingers wiggled, and the sock opened its mouth. [in a bright, bubbly voice, playful] Hello! said Amos in a squeaky voice. [in a bright, bubbly voice, delighted] Dad, it is a puppet!',
+    '[warmly] Dad helped him draw two round eyes with a marker. [calmly] Now the puppet needed a place to sing.',
+    '[thoughtful] Amos looked at the empty box from his new shoes. [calmly] He stood it on its side, and the puppet popped up behind it. [in a bright, bubbly voice, joyful] This box is his stage! he said.',
+    '[calmly] Only the box\'s crinkly paper was left. Dad checked their town\'s list, and clean paper was on it. [cheerful] So into the recycling bin it went.',
+    '[warmly] That night, the too-small sock put on a big show.',
+    '[slowly, warmly] When we find a new job for an old thing, we use it again. A sock can become a puppet!',
+  ],
+};
+// End of pass OO (writer WB1).
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

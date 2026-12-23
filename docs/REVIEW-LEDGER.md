@@ -2,7 +2,7 @@
 
 Generated 2026-12-23 by tools/review-ledger.mjs. What Mikey wants from the review is in docs/FABLE-REVIEW.md; this file is the work list, in order. To mark an item reviewed, add its key to "reviewed" in docs/review-status.json with the pass that did it (keys look like module:saving-investing-and-risk, course-story:econ-9, game:dots-kite, wonder:w-grown-the-rumor), then run the tool again.
 
-Reviewed to the full standard so far: 285 of 1703 items; first pass only (accuracy, punctuation, audio tags): 0 (815 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 484 Wonder questions). Colons today: 2170 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
+Reviewed to the full standard so far: 285 of 1716 items; first pass only (accuracy, punctuation, audio tags): 0 (823 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 489 Wonder questions). Colons today: 2171 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
 
 ## 1. Every module, in review order (pre-K first, then up through college)
 
@@ -54,8 +54,12 @@ Reviewed to the full standard so far: 285 of 1703 items; first pass only (accura
 |  | PK3 | Very first steps | Tools help us look (`tools-help-us-look`) | 1 | Did my leaf grow? (S4517) | 0 | p3-tool-which, p3-tool-look, p3-tool-scale, p3-tool-told, p3-tool-yesno |
 |  | PK3 | Very first steps | Ask a question (`i-wonder-pk3`) | 0 | What is in the bag? (S4527) | 0 | p3-ask-which, p3-ask-word, p3-ask-answer, p3-ask-say, p3-ask-yesno |
 |  | PK3 | Very first steps | Try it and see (`try-it-and-see`) | 0 | Who took my ice? (S4537) | 0 | p3-tryit-after, p3-tryit-before, p3-tryit-how, p3-tryit-step, p3-tryit-yesno |
-|  | PK3 | Very first steps | Babies grow up (`babies-grow-up`) | 0 | none |  | p3-grow-into, p3-grow-from, p3-grow-who, p3-grow-told, p3-grow-yesno |
-|  | PK3 | Very first steps | Care for a living thing (`care-for-a-living-thing`) | 0 | none |  | p3-care-need, p3-care-gentle, p3-care-which, p3-care-yesno, p3-care-told |
+|  | PK3 | Very first steps | Babies grow up (`babies-grow-up`) | 0 | Who shrank the basket? (S4547) | 0 | p3-grow-into, p3-grow-from, p3-grow-who, p3-grow-told, p3-grow-yesno |
+|  | PK3 | Very first steps | Care for a living thing (`care-for-a-living-thing`) | 0 | Vito's loudest song (S4557) | 0 | p3-care-need, p3-care-gentle, p3-care-which, p3-care-yesno, p3-care-told |
+|  | PK3 | Very first steps | Rocks, soil, sand and water (`rocks-soil-sand-water`) | 1 | none |  | p3-earth-which, p3-earth-touch, p3-earth-pour, p3-earth-wet, p3-earth-yesno |
+|  | PK3 | Very first steps | Care for the outdoors (`care-for-the-outdoors`) | 0 | none |  | p3-out-which, p3-out-where, p3-out-next, p3-out-yesno, p3-out-told |
+|  | PK3 | Very first steps | What can we build with? (`what-can-we-build-with`) | 0 | none |  | p3-craft-made, p3-craft-can, p3-craft-need, p3-craft-make, p3-craft-yesno |
+|  | PK3 | Very first steps | Find a way to fix it (`find-a-way-to-fix-it`) | 0 | none |  | p3-fixit-problem, p3-fixit-which, p3-fixit-worked, p3-fixit-next, p3-fixit-yesno |
 |  | PK3 | Very first steps | Count to ten (`count-to-ten`) | 0 | The basket car (S4347) | 0 | p3-ten-after, p3-ten-missing, p3-ten-right, p3-ten-who, p3-ten-yesno |
 |  | PK3 | Very first steps | Quick look (`quick-look`) | 1 | Before they melt (S4357) | 0 | p3-quick-dots, p3-quick-mixed, p3-quick-things, p3-quick-shapes, p3-quick-yesno |
 |  | PK3 | Very first steps | Show how many (`show-how-many`) | 1 | What his hand said (S4367) | 0 | p3-show-hand, p3-show-things, p3-show-same, p3-show-not, p3-show-yesno |
@@ -148,9 +152,13 @@ Reviewed to the full standard so far: 285 of 1703 items; first pass only (accura
 |  | PK4 | First steps | Day, night and the seasons (`day-night-seasons`) | 4 | Mirabel's tree (S4512) | 0 | p4-wx-next, p4-wx-season, p4-wx-day, p4-wx-change, p4-wx-yesno |
 |  | PK4 | First steps | The right science tool (`the-right-science-tool`) | 3 | Whose snake is longer? (S4522) | 0 | p4-tool-which, p4-tool-read, p4-tool-heat, p4-tool-told, p4-tool-yesno |
 |  | PK4 | First steps | Ask about what you see (`ask-about-what-you-see`) | 0 | By the back step (S4532) | 0 | p4-ask-fits, p4-ask-about, p4-ask-tell, p4-ask-word, p4-ask-yesno |
-|  | PK4 | First steps | Guess, then try (`guess-then-try`) | 0 | none |  | p4-guess-which, p4-guess-after, p4-guess-sort, p4-guess-right, p4-guess-yesno |
-|  | PK4 | First steps | How living things change (`how-living-things-change`) | 1 | none |  | p4-life-next, p4-life-before, p4-life-first, p4-life-young, p4-life-yesno |
-|  | PK4 | First steps | What living things need (`what-living-things-need`) | 0 | none |  | p4-need-give, p4-need-missing, p4-need-three, p4-need-shelter, p4-need-yesno |
+|  | PK4 | First steps | Guess, then try (`guess-then-try`) | 0 | Wrong again! (S4542) | 0 | p4-guess-which, p4-guess-after, p4-guess-sort, p4-guess-right, p4-guess-yesno |
+|  | PK4 | First steps | How living things change (`how-living-things-change`) | 1 | Looking for Stripes (S4552) | 0 | p4-life-next, p4-life-before, p4-life-first, p4-life-young, p4-life-yesno |
+|  | PK4 | First steps | What living things need (`what-living-things-need`) | 0 | Stony will not eat (S4562) | 0 | p4-need-give, p4-need-missing, p4-need-three, p4-need-shelter, p4-need-yesno |
+|  | PK4 | First steps | What the Earth gives us (`what-the-earth-gives-us`) | 0 | none |  | p4-earth-use, p4-earth-why, p4-earth-like, p4-earth-for, p4-earth-yesno |
+|  | PK4 | First steps | Use it again (`use-it-again`) | 0 | none |  | p4-again-way, p4-again-bin, p4-again-become, p4-again-saves, p4-again-yesno |
+|  | PK4 | First steps | Tools to build with (`tools-to-build-with`) | 0 | none |  | p4-craft-tool, p4-craft-does, p4-craft-material, p4-craft-held, p4-craft-yesno |
+|  | PK4 | First steps | Plan it, build it, test it (`plan-build-test`) | 0 | none |  | p4-bridge-step, p4-bridge-next, p4-bridge-test, p4-bridge-change, p4-bridge-yesno |
 |  | PK4 | First steps | Count to thirty (`count-to-thirty`) | 0 | The wobbly flamingo (S4352) | 0 | p4-thirty-next, p4-thirty-after, p4-thirty-missing, p4-thirty-right, p4-thirty-yesno |
 |  | PK4 | First steps | Quick look to six (`quick-look-six`) | 2 | Into the tunnel (S4362) | 0 | p4-quick-dots, p4-quick-mixed, p4-quick-parts, p4-quick-things, p4-quick-yesno |
 |  | PK4 | First steps | Show it to ten (`show-ten`) | 1 | A bucket of leaves (S4372) | 0 | p4-show-hand, p4-show-things, p4-show-same, p4-show-not, p4-show-yesno |
@@ -1703,6 +1711,11 @@ Reviewed to the full standard so far: 285 of 1703 items; first pass only (accura
 |  | `w-early-i-do-not-know-answer` | You ask a question. Your grown-up says, I do not know. Is that a bad answer? |
 |  | `w-early-nobody-saw-it` | The spider is gone from its web, and nobody saw it go. Can you find out something that nobody saw? |
 |  | `w-early-same-thing-next-time` | You try something, and you see what happens. If you try it again, will the same thing happen? |
+|  | `w-early-guess-was-right` | You guess that a rock will sink. A grown-up helps you try it, and it sinks! Your guess was right. Did you find out anything? |
+|  | `w-early-when-kitten-is-a-cat` | A kitten grows a little bit every day. One day, it is a big cat! Was there one day when it stopped being a kitten? |
+|  | `w-early-does-the-caterpillar-know` | A caterpillar eats leaves all day. One day, it will be a butterfly. Does the caterpillar know? |
+|  | `w-early-let-the-cat-sleep` | The cat is asleep, so you do not pet it. You just let it sleep. Is that taking care of the cat? |
+|  | `w-early-need-nothing-like-a-rock` | A rock needs no water, no food and no air. You need all of them. Would it be good to need nothing, like a rock? |
 |  | `w-growing-left-it-at-home` | You finished your homework and then left it at home. What would help next time? |
 |  | `w-growing-blamed-the-wrong-friend` | You blamed a friend for something, and then found out they did not do it. What now? |
 |  | `w-growing-one-small-lie` | You told a small lie to stay out of trouble, and now you have to keep remembering it. Was it worth it? |

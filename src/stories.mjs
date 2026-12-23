@@ -14091,6 +14091,9 @@ export const COLOR_PAGES = {
   // with its flag. No people, nothing small, no scissors, and nothing carries a letter or a numeral.
   'what-can-we-build-with': ['D399', 'A tall tower of four big toy blocks beside a tent made of a blanket over two chairs, a teddy bear sitting in front of the tent, drawn as an outline to color'],
   'tools-to-build-with': ['D400', 'A little cardboard box house with a pointed roof and a flag on top, a big paintbrush and a big crayon on the ground beside it, drawn as an outline to color'],
+  // Find a way to fix it's and Plan it, build it, test it's coloring pages (pass OO, engineer EB4).
+  'find-a-way-to-fix-it': ['D401', 'A wide couch with a big round ball under it, and a long tube lying on the floor in front of the couch, drawn as an outline to color'],
+  'plan-build-test': ['D402', 'A toy truck on a little bridge, a flat strip lying across two big square blocks, with a big ball beside one block, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

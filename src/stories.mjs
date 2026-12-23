@@ -10619,7 +10619,7 @@ STORIES['things-my-family-does'] = {
 // some are the same, and that is okay), with the moral its two spoken lines. It is not the lesson's own families or things (Jia,
 // Amadou, dumplings, rice and fish, the flute, the kora, the red jacket, the boubou, lanterns, kites, tea, flowers, a camera, a
 // song). Cares: corn cakes, stuffed peppers, a fiddle, a tambourine, ribbons and vests are each named truly and said of that one
-// family alone; no religion, country, holiday or people is named, and neither way is called the usual one. Gwen and Hassan are
+// family alone; no religion, country, holiday or people is named, and neither way is called the usual one. Clara and Hassan are
 // one-offs of this story.
 STORIES['alike-and-different-families'] = {
   about: 'two friends playing big family day on a blanket, two ways to do it, and the two things both of their families do',
@@ -10627,22 +10627,22 @@ STORIES['alike-and-different-families'] = {
   title: 'Two days on one blanket', art: 'S4617', cast: [],
   alt: 'A small girl and a small boy kneeling on a blanket in a yard with a toy bear, a toy rabbit and play plates, the girl\'s dad hanging the wash behind them',
   words: [
-    'Gwen and Hassan spread a blanket in the yard. We can play big family day! said Gwen. Her bear and his rabbit sat down to eat.',
-    'First we eat corn cakes, said Gwen, and my uncle plays the fiddle. No, said Hassan. First we eat stuffed peppers, and my grandma shakes her tambourine.',
-    'We all wear yellow ribbons, said Gwen. We wear our new vests, said Hassan, and he folded his arms. They frowned. Whose way was the right way?',
-    'Gwen\'s dad was hanging the wash close by. Is anything the same on both of your days? he asked.',
-    'Gwen thought hard. After we eat, everybody dances, she said.',
-    'Hassan\'s eyes went wide. We dance too! he said. And then my grandpa tells us a story about when he was little. So does my nana! said Gwen.',
+    'Clara and Hassan spread a blanket in the yard. We can play big family day! said Clara. Her bear and his rabbit sat down to eat.',
+    'First we eat corn cakes, said Clara, and my uncle plays the fiddle. No, said Hassan. First we eat stuffed peppers, and my grandma shakes her tambourine.',
+    'We all wear yellow ribbons, said Clara. We wear our new vests, said Hassan, and he folded his arms. They frowned. Whose way was the right way?',
+    'Clara\'s dad was hanging the wash close by. Is anything the same on both of your days? he asked.',
+    'Clara thought hard. After we eat, everybody dances, she said.',
+    'Hassan\'s eyes went wide. We dance too! he said. And then my grandpa tells us a story about when he was little. So does my nana! said Clara.',
     'So they set out pretend corn cakes and pretend peppers, side by side. Then the bear, the rabbit and the two friends danced until the blanket was a big mess.',
     'Some things they do are different, and some are the same. Every family\'s day is a little different, and that is okay.',
   ],
   audio: [
-    '[warmly] Gwen and Hassan spread a blanket in the yard. [in a bright, bubbly voice, eager] We can play big family day! said Gwen. [calmly] Her bear and his rabbit sat down to eat.',
-    '[in a bright, bubbly voice, cheerful] First we eat corn cakes, said Gwen, and my uncle plays the fiddle. [in a quick, sure voice, firmly] No, said Hassan. First we eat stuffed peppers, and my grandma shakes her tambourine.',
-    '[in a bright, bubbly voice, firmly] We all wear yellow ribbons, said Gwen. [in a quick, sure voice, firmly] We wear our new vests, said Hassan, [calmly] and he folded his arms. They frowned. [curious] Whose way was the right way?',
-    '[pause] [calmly] Gwen\'s dad was hanging the wash close by. [in a low, easy voice, curious] Is anything the same on both of your days? he asked.',
-    '[slowly] Gwen thought hard. [in a bright, bubbly voice, thoughtful] After we eat, everybody dances, she said.',
-    '[calmly] Hassan\'s eyes went wide. [in a quick, sure voice, surprised] We dance too! he said. And then my grandpa tells us a story about when he was little. [in a bright, bubbly voice, delighted] So does my nana! said Gwen.',
+    '[warmly] Clara and Hassan spread a blanket in the yard. [in a bright, bubbly voice, eager] We can play big family day! said Clara. [calmly] Her bear and his rabbit sat down to eat.',
+    '[in a bright, bubbly voice, cheerful] First we eat corn cakes, said Clara, and my uncle plays the fiddle. [in a quick, sure voice, firmly] No, said Hassan. First we eat stuffed peppers, and my grandma shakes her tambourine.',
+    '[in a bright, bubbly voice, firmly] We all wear yellow ribbons, said Clara. [in a quick, sure voice, firmly] We wear our new vests, said Hassan, [calmly] and he folded his arms. They frowned. [curious] Whose way was the right way?',
+    '[pause] [calmly] Clara\'s dad was hanging the wash close by. [in a low, easy voice, curious] Is anything the same on both of your days? he asked.',
+    '[slowly] Clara thought hard. [in a bright, bubbly voice, thoughtful] After we eat, everybody dances, she said.',
+    '[calmly] Hassan\'s eyes went wide. [in a quick, sure voice, surprised] We dance too! he said. And then my grandpa tells us a story about when he was little. [in a bright, bubbly voice, delighted] So does my nana! said Clara.',
     '[cheerful] So they set out pretend corn cakes and pretend peppers, side by side. [joyful] Then the bear, the rabbit and the two friends danced until the blanket was a big mess.',
     '[slowly, warmly] Some things they do are different, and some are the same. Every family\'s day is a little different, and that is okay.',
   ],

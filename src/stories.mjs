@@ -14369,7 +14369,7 @@ export const COLOR_PAGES = {
   'what-living-things-need': ['D394', 'A bird standing in the grass beside a small round pond, a tree with one big nest on its low branch, and a round sun and one puffy cloud above, drawn as an outline to color'],
   // Rocks, soil, sand and water's and What the Earth gives us's coloring pages (pass OO, engineer EB1): the four materials outside, and
   // what three of them are good for. No people, nothing small, and nothing carries a letter or a numeral.
-  'rocks-soil-sand-water': ['D395', 'A big round rock beside a heap of sand with a pail and a shovel, and one round puddle of water with a leafy plant growing beside it, drawn as an outline to color'],
+  'rocks-soil-sand-water': ['D395', 'A big round rock beside a heap of sand with a pail and a shovel, and one round puddle of water with a leafy plant growing from a patch of bare soil beside it, drawn as an outline to color'],
   'what-the-earth-gives-us': ['D396', 'A sandcastle with a flag on top beside a low wall of big rocks, a carrot growing in a garden bed and a watering can next to it, drawn as an outline to color'],
   'care-for-the-outdoors': ['D397', 'A trash can with an open top in the grass beside a small tree with one nest on a branch and three big flowers growing in front, drawn as an outline to color'],
   'use-it-again': ['D398', 'A cardboard box made into a garage with one toy car parked in its open door, and beside it one jar full of fat crayons, drawn as an outline to color'],

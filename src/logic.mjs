@@ -11865,7 +11865,7 @@ function PREK_MODULES() { return [
         { say: 'Look closely at the snail sliding along. Which question goes with this picture? Where is the snail going! We see the snail sliding along, so we can ask about that.', show: { kind: 'seen', show: 'snail-out' } },
         { say: 'Now the snail is inside its shell, and we cannot see its head. Why is the snail inside its shell? Its shell helps keep it safe. What does the snail eat? It eats leaves, and it eats many other plants too!', show: { kind: 'seen', show: 'snail-in' } },
         // The about kind, two pictures side by side.
-        { say: 'Listen. What is the bird making? Which picture is this question about? The bird with a twig, because it is making a nest! The eggs in the nest go with another question.', show: { kind: 'pair', full: true, a: { kind: 'seen', show: 'nest-twig' }, b: { kind: 'seen', show: 'nest-eggs' } } },
+        { say: 'Listen. What is the bird making? Which picture is this question about? The bird with a twig, because it is making a nest! The eggs in the nest go with a question about how they stay warm.', show: { kind: 'pair', full: true, a: { kind: 'seen', show: 'nest-twig' }, b: { kind: 'seen', show: 'nest-eggs' } } },
         { say: 'There are eggs in the nest. How do the eggs stay warm? A grown bird sits on them and keeps them warm! What is the nest made of? It is made of twigs and grass, and the bird made it.', show: { kind: 'seen', show: 'nest-eggs' } },
         // The tell kind, both ways.
         { say: 'Which one tells what we see? The spider is in its web! That tells what we see, and it does not ask. Which one asks a question about what we see? What is the web made of! It is made of silk, thin and strong, from the spider\'s own body.', show: { kind: 'seen', show: 'web-spider' } },
@@ -45574,25 +45574,25 @@ function oo2YesNo3(rng) { const r = pick(rng, OO2_ROWS3); const yes = rng() < 0.
     explain: `${answer}. The word ${r.w} asks about ${is}.`, whyNot: { [wrong]: { name: wrong, why: `would mean this ${yes ? 'does not ask' : 'asks'} about ${OO2_WORDS3[about].is}, but the word ${r.w} asks about ${is}.` } } }; }
 // Pre-K 4's twelve pictures to look at closely, in pairs of one subject seen two ways (kind seen, OO2Seen in src/ui.jsx draws each): is,
 // what the picture is called (many: its words take go and them); off, what its question asks about, said without its pair's own words, for
-// the reason after a tap on it beside its pair (else the reason would name the answer, and the voice would leave it out); sees, what we see; asks, a question that goes with this picture and not
+// the reason after a tap on it beside its pair (else the reason would name the answer, and the voice would leave it out); goes, the same question said inside a sentence; sees, what we see; asks, a question that goes with this picture and not
 // with its pair, since what it asks about is seen in this one alone; w, its asking word; wants, what Quinn wants to know, said in a
 // story without the asking word. What is true of each answer is on the lesson's own line: rain makes a puddle, the sun warms it and its
 // water goes up into the air, a snail's shell helps keep it safe, a caterpillar eats holes in a leaf, the green goes away from many leaves
 // in fall and the yellow shows, a dog leaves paw prints and a person in shoes leaves shoe prints, a bird builds a nest with twigs, a grown bird
 // sits on its eggs and keeps them warm, and a spider holds on to its web with tiny claws on its feet.
 export const OO2_SIGHTS = {
-  'puddle-big': { pair: 'puddle-small', is: 'the big puddle', off: 'a big one', sees: 'The puddle is big.', w: 'what', asks: 'What made the big puddle?', wants: 'the thing that made it' },
-  'puddle-small': { pair: 'puddle-big', is: 'the puddle that got small', off: 'water that went away', sees: 'The puddle got small.', w: 'where', asks: 'Where did the water go?', wants: 'the place the water went' },
-  'snail-out': { pair: 'snail-in', is: 'the snail sliding along', off: 'going to a place', sees: 'The snail is sliding along.', w: 'where', asks: 'Where is the snail going?', wants: 'the place it is going' },
-  'snail-in': { pair: 'snail-out', is: 'the snail inside its shell', off: 'being inside a shell', sees: 'The snail is inside its shell.', w: 'why', asks: 'Why is the snail inside its shell?', wants: 'the reason' },
-  'leaf-holes': { pair: 'leaf-yellow', is: 'the leaf with holes', off: 'holes', sees: 'The leaf has holes in it.', w: 'how', asks: 'How did the leaf get holes?', wants: 'the way that happened' },
-  'leaf-yellow': { pair: 'leaf-holes', is: 'the yellow leaf', off: 'turning yellow', sees: 'The leaf is yellow.', w: 'why', asks: 'Why did the leaf turn yellow?', wants: 'the reason' },
-  'prints-paw': { pair: 'prints-shoe', is: 'the paw prints in the sand', off: 'paws', many: true, sees: 'There are paw prints in the sand.', w: 'who', asks: 'Who made the paw prints?', wants: 'the animal that made them' },
-  'prints-shoe': { pair: 'prints-paw', is: 'the shoe prints in the sand', off: 'shoes', many: true, sees: 'There are shoe prints in the sand.', w: 'who', asks: 'Who made the shoe prints?', wants: 'the person that made them' },
-  'nest-twig': { pair: 'nest-eggs', is: 'the bird with a twig', off: 'a bird with a twig', sees: 'The bird has a twig.', w: 'what', asks: 'What is the bird making?', wants: 'the thing it is making' },
-  'nest-eggs': { pair: 'nest-twig', is: 'the eggs in the nest', off: 'eggs', many: true, sees: 'There are eggs in the nest.', w: 'how', asks: 'How do the eggs stay warm?', wants: 'the way they stay warm' },
-  'web-spider': { pair: 'web-empty', is: 'the spider in its web', off: 'staying on the web', sees: 'The spider is in its web.', w: 'how', asks: 'How does the spider stay on its web?', wants: 'the way it stays there' },
-  'web-empty': { pair: 'web-spider', is: 'the empty web', off: 'going away', sees: 'The web is empty.', w: 'where', asks: 'Where did the spider go?', wants: 'the place the spider went' },
+  'puddle-big': { pair: 'puddle-small', is: 'the big puddle', off: 'a big one', goes: 'what made it', sees: 'The puddle is big.', w: 'what', asks: 'What made the big puddle?', wants: 'the thing that made it' },
+  'puddle-small': { pair: 'puddle-big', is: 'the puddle that got small', off: 'water that went away', goes: 'where the water went', sees: 'The puddle got small.', w: 'where', asks: 'Where did the water go?', wants: 'the place the water went' },
+  'snail-out': { pair: 'snail-in', is: 'the snail sliding along', off: 'going to a place', goes: 'where it is going', sees: 'The snail is sliding along.', w: 'where', asks: 'Where is the snail going?', wants: 'the place it is going' },
+  'snail-in': { pair: 'snail-out', is: 'the snail inside its shell', off: 'being inside a shell', goes: 'why it is inside', sees: 'The snail is inside its shell.', w: 'why', asks: 'Why is the snail inside its shell?', wants: 'the reason' },
+  'leaf-holes': { pair: 'leaf-yellow', is: 'the leaf with holes', off: 'holes', goes: 'how they got there', sees: 'The leaf has holes in it.', w: 'how', asks: 'How did the leaf get holes?', wants: 'the way that happened' },
+  'leaf-yellow': { pair: 'leaf-holes', is: 'the yellow leaf', off: 'turning yellow', goes: 'why it turned yellow', sees: 'The leaf is yellow.', w: 'why', asks: 'Why did the leaf turn yellow?', wants: 'the reason' },
+  'prints-paw': { pair: 'prints-shoe', is: 'the paw prints in the sand', off: 'paws', goes: 'the animal that made them', many: true, sees: 'There are paw prints in the sand.', w: 'who', asks: 'Who made the paw prints?', wants: 'the animal that made them' },
+  'prints-shoe': { pair: 'prints-paw', is: 'the shoe prints in the sand', off: 'shoes', goes: 'the person that made them', many: true, sees: 'There are shoe prints in the sand.', w: 'who', asks: 'Who made the shoe prints?', wants: 'the person that made them' },
+  'nest-twig': { pair: 'nest-eggs', is: 'the bird with a twig', off: 'a bird with a twig', goes: 'what it is making', sees: 'The bird has a twig.', w: 'what', asks: 'What is the bird making?', wants: 'the thing it is making' },
+  'nest-eggs': { pair: 'nest-twig', is: 'the eggs in the nest', off: 'eggs', goes: 'how they stay warm', many: true, sees: 'There are eggs in the nest.', w: 'how', asks: 'How do the eggs stay warm?', wants: 'the way they stay warm' },
+  'web-spider': { pair: 'web-empty', is: 'the spider in its web', off: 'staying on the web', goes: 'how it stays on the web', sees: 'The spider is in its web.', w: 'how', asks: 'How does the spider stay on its web?', wants: 'the way it stays there' },
+  'web-empty': { pair: 'web-spider', is: 'the empty web', off: 'going away', goes: 'where the spider went', sees: 'The web is empty.', w: 'where', asks: 'Where did the spider go?', wants: 'the place the spider went' },
 };
 // One more question about each subject, true of both its pictures, for the two kinds that only tell asking from telling: with it, a card
 // that says a sentence asks never says the question another bank of the round is about to ask with that picture.
@@ -45619,7 +45619,7 @@ function oo2Fits(rng) { const s = pick(rng, OO2_SCENES); const S = OO2_SIGHTS[s]
 function oo2About(rng) { const s = pick(rng, OO2_SCENES); const S = OO2_SIGHTS[s]; const three = oo2Three(rng, s);
   return { type: 'choice', story: `Listen. ${S.asks}`, prompt: 'Which picture is this question about?', choices: three.map((x) => `seen:${x}`), answer: `seen:${s}`, aboutWords: [`oo2 about ${s}`], ...oo2Across(OO2_B4, 'about', [s]),
     explain: `${capFirst(S.is)}. We can see ${oo2Them(S)}, so we can ask about ${oo2Them(S)}.`, visual: null, explainVisual: null,
-    whyNot: Object.fromEntries(three.filter((x) => x !== s).map((x) => { const X = OO2_SIGHTS[x]; return [`seen:${x}`, { name: capFirst(X.is), why: `${X.many ? 'go' : 'goes'} with another question, ${oo2Low(X.asks)}?` }]; })), alsoRight: [] }; }
+    whyNot: Object.fromEntries(three.filter((x) => x !== s).map((x) => { const X = OO2_SIGHTS[x]; return [`seen:${x}`, { name: capFirst(X.is), why: `${X.many ? 'go' : 'goes'} with a question about ${X.goes}.` }]; })), alsoRight: [] }; }
 // Which one tells what we see? Which one asks a question about it? What we see and a question about it, both heard.
 function oo2Tell(rng) { const s = pick(rng, OO2_SCENES); const S = OO2_SIGHTS[s]; const ask = rng() < 0.5; const more = OO2_MORE[oo2Subject(s)]; const right = ask ? more : S.sees; const wrong = ask ? S.sees : more;
   return { type: 'choice', story: null, prompt: ask ? 'Which one asks a question about what we see?' : 'Which one tells what we see?', choices: shuffle(rng, [right, wrong]), answer: right, heardChoices: true, aboutWords: [`oo2 tell ${s}`], ...oo2Across(OO2_B4, 'tell', [`more ${oo2Subject(s)}`]),

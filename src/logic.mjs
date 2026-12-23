@@ -7328,7 +7328,7 @@ function PREK3_MODULES() { return [
       example: { kind: 'pic', name: 'snail', caption: 'Where is the snail going? That asks a question.' },
       // P268 paints Sefa and her dad bending down to look at a snail on a garden path, on the first line, which names them and the snail
       // (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the snail shows.
-      pictures: [{ serial: 'P268', alt: 'A small girl with thick black hair in one braided crown and warm brown skin in a sky-blue raincoat, squatting on a garden path with her hands on her knees and looking down at one brown snail, her dad kneeling right beside her and looking at the snail too, a man with wavy black hair, a short black beard and warm brown skin in a mustard-yellow sweater, both smiling', step: 0 }],
+      pictures: [{ serial: 'P268', alt: 'A small girl with thick black hair in one braided crown and warm brown skin in a sky-blue raincoat, squatting on a garden path with her hands on her knees and looking down at one brown snail, her dad kneeling right beside her and looking at the snail too, a man with shoulder-length black curls, a neat black beard and warm brown skin in a mustard-yellow sweater, both smiling', step: 0 }],
       script: [
         { say: 'Sefa and her dad see a snail on the path. The snail is slow. Sefa wants to know more about it, so she asks a question!', show: { kind: 'pic', name: 'snail' } },
         // The which kind, both ways.
@@ -11851,7 +11851,7 @@ function PREK_MODULES() { return [
       example: { kind: 'seen', show: 'leaf-holes', caption: 'The leaf has holes in it. How did the leaf get holes?' },
       // P269 paints Quinn and Quinn's grandma at the edge of a big puddle after the rain, on the first line, which names them and the puddle
       // (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the big puddle shows.
-      pictures: [{ serial: 'P269', alt: 'A small child with chin-length wavy light brown hair tucked behind the ears and fair skin in a red-and-white striped shirt and green rain boots, standing at the edge of one big puddle on a park path and pointing down at it, a grandma standing right beside the child and holding the child\'s other hand, a woman with a long gray braid over one shoulder and fair skin in a navy-blue poncho, both smiling', step: 0 }],
+      pictures: [{ serial: 'P269', alt: 'A small child with chin-length wavy light brown hair tucked behind the ears and fair skin in a red-and-white striped shirt and green rain boots, standing at the edge of one big puddle on a park path and pointing down at it, a grandma standing right beside the child and holding the child\'s other hand, a woman with a silver ponytail and fair skin in a navy-blue poncho, both smiling', step: 0 }],
       script: [
         { say: 'Quinn and Quinn\'s grandma look closely after the rain. What do they see? The puddle is big!', show: { kind: 'seen', show: 'puddle-big' } },
         { say: 'First, we say what we see, and then we ask a question about it. What made the big puddle? The word what asks about a thing, and the rain made it! How deep is the puddle?', show: { kind: 'seen', show: 'puddle-big' } },

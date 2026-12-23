@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-23 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 18748 clips, 2,542,724 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 342 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-23 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 18790 clips, 2,551,439 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 347 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 14189 | 1,526,983 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 14231 | 1,535,698 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 14442 | 1,558,636 |
+| Pre-K to grade 2 | 14484 | 1,567,351 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -102,8 +102,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 | Kind | Clips |
 |---|---|
-| story title | 805 |
-| story | 5469 |
+| story title | 810 |
+| story | 5506 |
 | lesson line | 11090 |
 | long story title | 106 |
 | long story | 858 |
@@ -3317,6 +3317,58 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4512-7: [calmly] So Mirabel waited. [slowly] Winter came with cold days, and the tree stood bare.
 - S4512-8: [warmly] Then one spring day, tiny new leaves sat on every branch. [in a soft, wondering voice, delighted] Spring came back! said Mirabel. It is a pattern!
 - S4512-9: [slowly, warmly] Day and night take turns, and the seasons come in order, again and again.
+
+### Who shrank the basket? (S4547, babies-grow-up)
+
+- S4547-1: [warmly] Zadie's new puppy, Scamp, was just as big as her teddy bear. [calmly] They sat side by side in one little basket, and there was room to spare.
+- S4547-2: [slowly] Weeks and weeks went by. [calmly] One morning Scamp climbed into the basket, and he filled it all up. [surprised] There was no room for Teddy at all!
+- S4547-3: [in a quick, bubbly voice, surprised] Mom, the basket got smaller! said Zadie. [in a smooth, friendly voice, curious] Did it? asked Mom. [calmly] Zadie thought of a way to find out.
+- S4547-4: [calmly] When Scamp trotted off to his water bowl, she set Teddy in the basket all alone. [slowly] Teddy fit just the way he always had, with room to spare.
+- S4547-5: [pause] [in a quick, bubbly voice, thoughtful] The basket is the same size, said Zadie, and Teddy is the same size. [in a quick, bubbly voice, delighted] Scamp, it is you! You got bigger!
+- S4547-6: [in a smooth, friendly voice, warmly] He did, said Mom, since a puppy is a living thing, and living things grow. One day Scamp will be a big dog. Teddy is a toy, so he stays the same size.
+- S4547-7: [calmly] Zadie stood up as tall as she could. [in a quick, bubbly voice, proudly] I am a living thing too, she said, so I am growing! [in a smooth, friendly voice, warmly] You are, said Mom, [warmly] and she gave her a big hug.
+- S4547-8: [slowly, warmly] Living things start small, and they grow bigger.
+
+### Vito's loudest song (S4557, care-for-a-living-thing)
+
+- S4557-1: [warmly] Nana had a gray rabbit named Velvet, with long soft ears. [calmly] Vito loved her, and today he was Nana's helper.
+- S4557-2: [cheerful] Vito gave Velvet his best things. [calmly] He set his red truck in her pen, and he sang her his loudest song. [surprised] Velvet hopped into her little house and stayed there.
+- S4557-3: [in a husky, sunny voice, disappointed] She does not like my helping, said Vito. [calmly] Nana knelt down beside him. [in a low, cozy voice, kindly] Velvet is not a toy, she said. What does she need?
+- S4557-4: [calmly] So Vito looked all around the pen, high and low. [thoughtful] Her food bowl was full, but her water bowl was empty. [in a husky, sunny voice, excited] She needs water! he said, [calmly] and Nana helped him fill it with clean water.
+- S4557-5: [pause] [warmly] Out came Velvet, and she drank and drank. [slowly] Then she lay down on her soft bed, and her eyes closed. Vito wanted to pet her so much. [in a husky, sunny voice, whispering] But she is asleep, he whispered, so we let her sleep.
+- S4557-6: [warmly] When Velvet woke up, she hopped over to him. [in a husky, sunny voice, hopeful] May I pet her now? asked Vito. [in a low, cozy voice, warmly] Yes, said Nana. [slowly] He stroked her back with a soft, gentle hand, and then they washed their hands.
+- S4557-7: [slowly, warmly] A pet that lives with us needs our help, and a grown-up helps us each time.
+
+### Wrong again! (S4542, guess-then-try)
+
+- S4542-1: [warmly] Dad set a big tub of water on the low table and stayed right beside it. [calmly] Yvette had two spoons, a mug and an apple to wash.
+- S4542-2: [calmly] She held up the spoons. [in a bold, bouncy voice, confident] The big one will sink, she said, and the little one will float. [in a warm, rumbly voice, kindly] That is your prediction, said Dad. A guess we make before we try is a prediction.
+- S4542-3: [playful] Plop! The big wooden spoon floated on top of the water. Plink! [surprised] The little metal spoon sank to the bottom. [in a bold, bouncy voice, disappointed] I was wrong, said Yvette with a frown.
+- S4542-4: [pause] [thoughtful] She looked hard at the two spoons. [in a bold, bouncy voice, slowly] The big one floats, she said, and the little one sinks. [in a bold, bouncy voice, surprised] So big or small does not tell me! I have to try it and see.
+- S4542-5: [calmly] Next came the apple, and she thought about it. [in a bold, bouncy voice, confident] It will sink, she said. [surprised] In it went, and up it bobbed to the top! [in a bold, bouncy voice, laughing] Wrong again! laughed Yvette, and now I know an apple floats!
+- S4542-6: [calmly] Last came the mug, full of water. [in a bold, bouncy voice, thoughtful] It will sink, said Yvette. [calmly] Down it went, to the bottom, and Dad handed her the towel. [in a warm, rumbly voice, cheerful] Right this time! he said.
+- S4542-7: [slowly, warmly] A prediction can be wrong, and that is fine, because now we know.
+
+### Looking for Stripes (S4552, how-living-things-change)
+
+- S4552-1: [warmly] A striped caterpillar lived in a net house on the classroom shelf. [calmly] Winona named him Stripes, and she visited him every morning.
+- S4552-2: [calmly] Stripes ate leaf after leaf, and he grew fat. [worried] One morning, Winona could not find him. [slowly] A little green shape hung from the top of the net, as still as a leaf.
+- S4552-3: [in a soft, serious voice, worried] Where did Stripes go? she asked. [in a calm, bright voice, kindly] That green shape is a chrysalis, said her teacher. Let's keep watching.
+- S4552-4: [slowly] They watched it day after day. [surprised] At last, one morning, the chrysalis was open and empty, and a butterfly sat beside it, opening its orange wings.
+- S4552-5: [pause] [calmly] Winona looked at the empty chrysalis, and then at the butterfly. [in a soft, serious voice, delighted] That is Stripes! she said. First he was a caterpillar, then he became a chrysalis, and now he is a butterfly!
+- S4552-6: [in a calm, bright voice, warmly] He is, said her teacher, and a butterfly changes a great deal. [in a soft, serious voice, curious] Will he turn back? asked Winona. [in a calm, bright voice, kindly] No, said her teacher. A hen never turns back into a chick, and he will not turn back either.
+- S4552-7: [cheerful] Outside, they opened the net house, and up flew the butterfly. [in a soft, serious voice, calling out] Goodbye, Stripes! called Winona. You look so different now!
+- S4552-8: [slowly, warmly] Living things change as they live, and the changes come in order.
+
+### Stony will not eat (S4562, what-living-things-need)
+
+- S4562-1: [warmly] On a walk with Mom, Verity found a smooth gray rock, as big as her two hands. [in a sweet, sure voice, delighted] You are my pet, she told it, and your name is Stony.
+- S4562-2: [cheerful] At home, she gave Stony a dish of water and a cracker. [calmly] She made him a shelter from a shoebox, with the lid off so that he had air.
+- S4562-3: [calmly] In the morning, the dish was still full, and the cracker was still there. [in a sweet, sure voice, worried] Stony will not eat or drink! said Verity. Is he sick, Mom?
+- S4562-4: [pause] [surprised] Just then, a little brown bird landed outside the window. [calmly] It drank from a puddle and pecked up a bite to eat. Then it flew to its nest.
+- S4562-5: [thoughtful] Verity looked at the bird, and then at Stony. [in a sweet, sure voice, thoughtful] The bird is living, she said, so it needs water, food, air and shelter. [in a sweet, sure voice, surprised] But Stony is not living. He needs nothing at all!
+- S4562-6: [in a light, gentle voice, warmly] That is right, said Mom, [warmly] and she laughed out loud. [calmly] So they carried the dish of water outside for the birds. Stony sat on the shelf and needed nothing.
+- S4562-7: [slowly, warmly] Animals and people need water, food, air and shelter. A rock is not living, so it needs no water, no food and no air.
 
 ### The glitter (S1226, washing-hands)
 

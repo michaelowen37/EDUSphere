@@ -54,8 +54,8 @@ Reviewed to the full standard so far: 285 of 1698 items; first pass only (accura
 |  | PK3 | Very first steps | Tools help us look (`tools-help-us-look`) | 1 | none |  | p3-tool-which, p3-tool-look, p3-tool-scale, p3-tool-told, p3-tool-yesno |
 |  | PK3 | Very first steps | Ask a question (`i-wonder-pk3`) | 0 | none |  | p3-ask-which, p3-ask-word, p3-ask-answer, p3-ask-say, p3-ask-yesno |
 |  | PK3 | Very first steps | Try it and see (`try-it-and-see`) | 0 | none |  | p3-tryit-after, p3-tryit-before, p3-tryit-how, p3-tryit-step, p3-tryit-yesno |
-|  | PK3 | Very first steps | Babies grow up (`babies-grow-up`) | 0 | none |  | p3-grow-into, p3-grow-from, p3-grow-who, p3-grow-told, p3-grow-yesno |
-|  | PK3 | Very first steps | Care for a living thing (`care-for-a-living-thing`) | 0 | none |  | p3-care-need, p3-care-gentle, p3-care-which, p3-care-yesno, p3-care-told |
+|  | PK3 | Very first steps | Babies grow up (`babies-grow-up`) | 0 | Who shrank the basket? (S4547) | 0 | p3-grow-into, p3-grow-from, p3-grow-who, p3-grow-told, p3-grow-yesno |
+|  | PK3 | Very first steps | Care for a living thing (`care-for-a-living-thing`) | 0 | Vito's loudest song (S4557) | 0 | p3-care-need, p3-care-gentle, p3-care-which, p3-care-yesno, p3-care-told |
 |  | PK3 | Very first steps | Count to ten (`count-to-ten`) | 0 | The basket car (S4347) | 0 | p3-ten-after, p3-ten-missing, p3-ten-right, p3-ten-who, p3-ten-yesno |
 |  | PK3 | Very first steps | Quick look (`quick-look`) | 1 | Before they melt (S4357) | 0 | p3-quick-dots, p3-quick-mixed, p3-quick-things, p3-quick-shapes, p3-quick-yesno |
 |  | PK3 | Very first steps | Show how many (`show-how-many`) | 1 | What his hand said (S4367) | 0 | p3-show-hand, p3-show-things, p3-show-same, p3-show-not, p3-show-yesno |
@@ -148,9 +148,9 @@ Reviewed to the full standard so far: 285 of 1698 items; first pass only (accura
 |  | PK4 | First steps | Day, night and the seasons (`day-night-seasons`) | 4 | Mirabel's tree (S4512) | 0 | p4-wx-next, p4-wx-season, p4-wx-day, p4-wx-change, p4-wx-yesno |
 |  | PK4 | First steps | The right science tool (`the-right-science-tool`) | 3 | none |  | p4-tool-which, p4-tool-read, p4-tool-heat, p4-tool-told, p4-tool-yesno |
 |  | PK4 | First steps | Ask about what you see (`ask-about-what-you-see`) | 0 | none |  | p4-ask-fits, p4-ask-about, p4-ask-tell, p4-ask-word, p4-ask-yesno |
-|  | PK4 | First steps | Guess, then try (`guess-then-try`) | 0 | none |  | p4-guess-which, p4-guess-after, p4-guess-sort, p4-guess-right, p4-guess-yesno |
-|  | PK4 | First steps | How living things change (`how-living-things-change`) | 1 | none |  | p4-life-next, p4-life-before, p4-life-first, p4-life-young, p4-life-yesno |
-|  | PK4 | First steps | What living things need (`what-living-things-need`) | 0 | none |  | p4-need-give, p4-need-missing, p4-need-three, p4-need-shelter, p4-need-yesno |
+|  | PK4 | First steps | Guess, then try (`guess-then-try`) | 0 | Wrong again! (S4542) | 0 | p4-guess-which, p4-guess-after, p4-guess-sort, p4-guess-right, p4-guess-yesno |
+|  | PK4 | First steps | How living things change (`how-living-things-change`) | 1 | Looking for Stripes (S4552) | 0 | p4-life-next, p4-life-before, p4-life-first, p4-life-young, p4-life-yesno |
+|  | PK4 | First steps | What living things need (`what-living-things-need`) | 0 | Stony will not eat (S4562) | 0 | p4-need-give, p4-need-missing, p4-need-three, p4-need-shelter, p4-need-yesno |
 |  | PK4 | First steps | Count to thirty (`count-to-thirty`) | 0 | The wobbly flamingo (S4352) | 0 | p4-thirty-next, p4-thirty-after, p4-thirty-missing, p4-thirty-right, p4-thirty-yesno |
 |  | PK4 | First steps | Quick look to six (`quick-look-six`) | 2 | Into the tunnel (S4362) | 0 | p4-quick-dots, p4-quick-mixed, p4-quick-parts, p4-quick-things, p4-quick-yesno |
 |  | PK4 | First steps | Show it to ten (`show-ten`) | 1 | A bucket of leaves (S4372) | 0 | p4-show-hand, p4-show-things, p4-show-same, p4-show-not, p4-show-yesno |

@@ -2,7 +2,7 @@
 
 Generated 2026-12-23 by tools/review-ledger.mjs. What Mikey wants from the review is in docs/FABLE-REVIEW.md; this file is the work list, in order. To mark an item reviewed, add its key to "reviewed" in docs/review-status.json with the pass that did it (keys look like module:saving-investing-and-risk, course-story:econ-9, game:dots-kite, wonder:w-grown-the-rumor), then run the tool again.
 
-Reviewed to the full standard so far: 285 of 1688 items; first pass only (accuracy, punctuation, audio tags): 0 (805 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 479 Wonder questions). Colons today: 2164 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
+Reviewed to the full standard so far: 285 of 1688 items; first pass only (accuracy, punctuation, audio tags): 0 (805 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 479 Wonder questions). Colons today: 2165 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
 
 ## 1. Every module, in review order (pre-K first, then up through college)
 
@@ -748,7 +748,7 @@ Reviewed to the full standard so far: 285 of 1688 items; first pass only (accura
 |  | 11 | United States history since 1877 | The civil rights movement (`civil-rights-movement`) | 5 | Courts, feet, crowds, laws (S1034) | 4 | h11-cr-year, h11-cr-fact, h11-order-cr |
 |  | 11 | United States history since 1877 | Recent America (`recent-america`) | 1 | The shocks (S1037) | 1 | h11-recent-year, h11-recent-fact, h11-handover |
 |  | 12 | Precalculus | Shifting a function (`function-shifts`) | 2 | The picture, moved (S1040) | 3 | g12-shift-direction, g12-shifted-point, g12-write-shift |
-|  | 12 | Precalculus | Composite functions (`composite-functions`) | 5 | Two machines in a row (S1043) | 2 | g12-compose-value, g12-compose-order |
+|  | 12 | Precalculus | Composite functions (`composite-functions`) | 6 | Two machines in a row (S1043) | 2 | g12-compose-value, g12-compose-order |
 |  | 12 | Precalculus | The unit circle (`unit-circle`) | 6 | A walk around the circle (S1046) | 3 | g12-unit-value, g12-quadrant-sign |
 |  | 12 | Precalculus | Half-life (`half-life`) | 6 | The halving clock (S1049) | 2 | g12-half-life-left, g12-half-lives-count |
 |  | 12 | Precalculus | End behavior of polynomials (`end-behavior`) | 5 | What the ends do (S1052) | 3 | g12-end-behavior, g12-leading-term |

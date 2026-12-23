@@ -205,9 +205,11 @@ export function lessonsOfRow(row, ids = row.moduleIds) {
 export function taughtInPart(row, ids = row.moduleIds) { const { whole, part } = lessonsOfRow(row, ids); return part.length > 0 && whole.length === 0; }
 // The course a lesson from another grade is in, as the map says it: "fourth grade history", and by its own title where two courses of
 // one grade would read the same ("United States Government, twelfth grade", where that and economics both read as twelfth grade history).
+// Kindergarten wears a small letter here, as the grades beside it do: "(kindergarten history)" by "(fourth grade history)".
 function lessonCourseWords(course) {
   const said = courseInSentence(course);
-  return COURSES.some((c) => c.id !== course.id && courseInSentence(c) === said) ? `${titleCase(course.title)}, ${gradeInSentence(course.grade)}` : said;
+  const words = COURSES.some((c) => c.id !== course.id && courseInSentence(c) === said) ? `${titleCase(course.title)}, ${gradeInSentence(course.grade)}` : said;
+  return course.grade === 'K' ? words.replace(/\bKindergarten\b/g, 'kindergarten') : words;
 }
 // What the standards map says under a row: "Taught by: The First Texans (fourth grade history)", "Taught in part by: How We Decide" where
 // every lesson it names cites the standard in part, both where the lessons differ, and "Not yet covered" where it has none. A row belongs
@@ -223,17 +225,27 @@ export function taughtByWords(entry, row) {
   return whole.length ? `Taught by: ${names(whole)}. In part by: ${names(part)}` : `Taught in part by: ${names(part)}`;
 }
 // How many standards of a list have a lesson, and how many of those are taught in part, and the words the map says it in: "68 of 162
-// have a lesson, 30 of them in part". The first number is the one the map has always counted.
+// standards have a lesson, 30 of them in part". The first number is the one the map has always counted. A plan that does not list every
+// standard of its grade yet (short, planIsShort below) says no "of": "7 standards have a lesson", since "7 of 7" would read as finished.
 export function taughtCount(rows) {
   const taught = rows.filter((r) => r.moduleIds.length);
   return { total: rows.length, taught: taught.length, part: taught.filter((r) => taughtInPart(r)).length };
 }
-export function taughtCountWords({ total, taught, part }) {
-  const lead = `${taught} of ${total} ${taught === 1 ? 'has' : 'have'} a lesson`;
+export function taughtCountWords({ total, taught, part, short = false }) {
+  const one = (short ? taught : total) === 1;
+  const some = short ? String(taught) : `${taught} of ${total}`;
+  const lead = `${some} ${one ? 'standard' : 'standards'} ${taught === 1 ? 'has' : 'have'} a lesson`;
   if (!part) return lead;
   if (part < taught) return `${lead}, ${part} of them in part`;
   return taught === 1 ? `${lead}, in part` : `${lead}, all in part`;
 }
+// Several plans' counts added up, for a grade's own line; the sum is short when any plan in it is.
+export function addCounts(counts) { return counts.reduce((a, b) => ({ total: a.total + b.total, taught: a.taught + b.taught, part: a.part + b.part, short: a.short || !!b.short }), { total: 0, taught: 0, part: 0, short: false }); }
+// Whether a plan lists only some of its grade's standards. In plain terms: Texas's plans list every standard of the sections they cite,
+// and so do both frameworks' pre-K plans; from kindergarten up the Common Core side lists only the ones a lesson was written for (one
+// waits), so the map of every other state says so in SHORT_LIST_WORDS and never "7 of 7".
+export function planIsShort(entry, fw) { return fw !== 'TEKS' && !/^PK/.test(entry.grade); }
+export const SHORT_LIST_WORDS = 'From kindergarten up, this list does not hold every standard yet, so it counts only the ones with a lesson.';
 // The one sentence a page says about "in part", once: the map, the transcript, the student report and the story book's last pages.
 export const IN_PART_WORDS = 'In part means the lesson teaches some of what the standard asks and leaves the rest out.';
 // The order of two standards' codes, as a person looks one up: number by number and letter by letter, so 8.2D comes before 8.10C, a
@@ -263,7 +275,7 @@ const PLAN_KEPT = new WeakMap();
 export function planForMap(entry, fw) {
   if (!PLAN_KEPT.has(entry)) PLAN_KEPT.set(entry, {});
   const kept = PLAN_KEPT.get(entry);
-  if (!kept[fw]) { const rows = inCodeOrder(entry.standards.filter((st) => st.framework === fw)); kept[fw] = { rows, count: taughtCount(rows) }; }
+  if (!kept[fw]) { const rows = inCodeOrder(entry.standards.filter((st) => st.framework === fw)); kept[fw] = { rows, count: { ...taughtCount(rows), short: planIsShort(entry, fw) } }; }
   return kept[fw];
 }
 // The rows of the map a filter shows: every one, those with a lesson, or those still waiting for one.
@@ -7245,7 +7257,7 @@ function PREK3_MODULES() { return [
       keyIdea: 'The weather can be sunny, cloudy, rainy, windy or snowy, and it can change in one day. Day is light, and night is dark.',
       example: { kind: 'weather', show: 'rainy', caption: 'On a rainy day, rain falls from dark clouds.' },
       // P264 paints Tova and her grandma standing at a window, looking out at a sunny day (standing and not pointing, since the story after
-      // this lesson has a boy sit at a window and point out at a tree), on the first line, which names them and the sun (docs/ART-REQUESTS.md).
+      // this lesson has a boy sit at a window with his kite and watch a tree), on the first line, which names them and the sun (docs/ART-REQUESTS.md).
       // Until it is painted, the line's drawing of the sunny day shows.
       pictures: [{ serial: 'P264', alt: 'A small girl with honey-brown hair in a half-up knot and light brown skin in a coral-pink sweater, standing at a big window with both hands on the sill and looking out at a sunny day, green grass and a tree outside under a blue sky, the sun out of the picture, her grandma standing right beside her with an arm around her, a woman with short silver curls and deep brown skin in a teal cardigan, both smiling', step: 0 }],
       script: [
@@ -7256,9 +7268,9 @@ function PREK3_MODULES() { return [
         { say: 'On a rainy day, rain falls from dark clouds. An umbrella keeps us dry on a rainy day.', show: { kind: 'pair', a: { kind: 'weather', show: 'rainy' }, b: { kind: 'weather', show: 'umbrella' } } },
         { say: 'When rain comes with thunder or lightning, go inside with a grown-up, right away.', show: { kind: 'weather', show: 'rainy' } },
         { say: 'On a windy day, we cannot see the wind, but we see it blow the leaves. A kite needs wind to fly, and it flies high.', show: { kind: 'pair', a: { kind: 'weather', show: 'windy' }, b: { kind: 'weather', show: 'kite' } } },
-        { say: 'On a snowy day, it is cold, and snow falls on the ground. A warm coat keeps us warm on a cold, snowy day.', show: { kind: 'pair', a: { kind: 'weather', show: 'snowy' }, b: { kind: 'weather', show: 'coat' } } },
+        { say: 'On a snowy day, it is cold, and snow falls from gray clouds. A warm coat keeps us warm on a cold, snowy day.', show: { kind: 'pair', a: { kind: 'weather', show: 'snowy' }, b: { kind: 'weather', show: 'coat' } } },
         { say: 'Snow falls only when it is very cold, so in some places, it hardly ever snows.', show: { kind: 'weather', show: 'snowy' } },
-        { say: 'Day is light. The sun shines, and a cloud floats by. Night is dark. We see the moon and the stars.', show: { kind: 'pair', full: true, a: { kind: 'sky', show: 'day' }, b: { kind: 'sky', show: 'night-full' } } },
+        { say: 'Day is light. The sun shines, and a cloud floats by. Sometimes we see the moon in the day sky too. Night is dark. We see the moon and the stars.', show: { kind: 'pair', full: true, a: { kind: 'sky', show: 'day-moon' }, b: { kind: 'sky', show: 'night-full' } } },
         { say: 'The weather can change in one day. This morning, the sun was shining. Then dark clouds came, and soon rain began to fall on the grass!', show: { kind: 'pair', full: true, a: { kind: 'weather', show: 'sunny' }, b: { kind: 'weather', show: 'rainy' } } },
         { say: 'Later, the rain stopped, and the wind blew the clouds away. Now it is windy!', show: { kind: 'pair', full: true, a: { kind: 'weather', show: 'rainy' }, b: { kind: 'weather', show: 'windy' } } },
         // The which kind, its five ways in its bank's own words, each with its answer next (cloudy is on line 4).
@@ -7279,9 +7291,9 @@ function PREK3_MODULES() { return [
         { say: 'Is it raining in this picture? Yes! The rain falls from dark clouds, and it makes a puddle on the grass. Is it snowing in this picture? No! Is an umbrella just right for this weather? Yes!', show: { kind: 'weather', show: 'rainy' } },
         // The sun is asked about over the cloudy day alone, never over the windy one, whose blue sky a child may rightly call sunny (pass ON's
         // round one, B3's M1), and a No says the sign the picture lacks or what covers the sun, never the name of another weather (S1).
-        { say: 'Is the sun shining in this picture? No! Gray clouds cover the sky, so we do not see the sun. Is it windy in this picture? No! Nothing is blowing in the wind, so it is not windy.', show: { kind: 'weather', show: 'cloudy' } },
+        { say: 'Is the sun shining in this picture? No! Gray clouds cover the sky, so we do not see the sun. Is it cloudy in this picture? Yes! Is it windy in this picture? No! Nothing is blowing in the wind, so it is not windy.', show: { kind: 'weather', show: 'cloudy' } },
         { say: 'Is it raining in this picture? No! There is no rain falling, but the wind is blowing the leaves, and the kite is flying up high. Is it windy in this picture? Yes!', show: { kind: 'weather', show: 'windy' } },
-        { say: 'Is it night in this picture? Yes! The sky is dark, and we see the moon and the stars. Is it day in this picture? No!', show: { kind: 'sky', show: 'night-full' } },
+        { say: 'Is it night in this picture? Yes! The sky is dark, and we see the moon and the stars. Is it day in this picture? No!', show: { kind: 'sky', show: 'night-thin' } },
         { say: 'Now you try, with your grown-up. Look out of a window, and tell what the weather is today!', show: null },
         { say: 'The weather can be sunny or rainy, windy or snowy, and it can change in one day.', show: { kind: 'pair', full: true, a: { kind: 'weather', show: 'sunny' }, b: { kind: 'weather', show: 'snowy' } } },
       ],
@@ -11662,7 +11674,7 @@ function PREK_MODULES() { return [
         { say: 'The ball rolls into the wall. Which picture shows the ball now? The ball rolling back the other way, since it bumps the wall and bounces back!', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'bump.ball.wall.right' }, b: { kind: 'move', show: 'go.ball.left' } } },
         { say: 'The ball rolls into the wall. Does it bounce back? Yes! Does it keep rolling the same way? No, the wall is in its way, so it bounces back.', show: { kind: 'move', show: 'bump.ball.wall.left' } },
         // Nothing in the ball's way, the story the yes or no bank tells beside the wall, modeled first (pass ON, as above).
-        { say: 'Now the ball rolls, and nothing is in its way. Does it bounce back? No, it keeps on rolling the same way!', show: { kind: 'move', show: 'meet.ball.right.none' } },
+        { say: 'Now the ball rolls, and nothing is in its way. Does it bounce back? No, it keeps on rolling the same way until something stops it!', show: { kind: 'move', show: 'meet.ball.right.none' } },
         // How far: a hard push and a gentle push, where each one stops.
         // Each line shows the far picture beside the close one, as the bank's two tiles stand (pass ON's round one, B3's C3; until then only
         // the answer), and says why a pushed thing stops at all, since line 8 has a ball that nothing stops roll on (B3's C1).
@@ -11674,7 +11686,7 @@ function PREK_MODULES() { return [
         { say: 'A push or a pull can make a thing start, stop or change direction. A kick sends the ball away from the foot, and a ball that bumps a wall bounces back.', show: { kind: 'pair', full: true, a: { kind: 'move', show: 'kick.ball.left' }, b: { kind: 'move', show: 'bump.ball.wall.right' } } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.B.2 (investigates cause and effect of push/pull/collision that makes objects start, stop, and change direction and position.), in part, since the lesson teaches that a push moves a thing away from you and a pull brings it toward you, that a push or a pull can make a still thing start to move, make a rolling ball stop or change direction, that a thing that nothing pushes or pulls stays still and a rolling ball that nothing stops rolls on the same way, that in a collision a ball that is hit starts to roll the way the bump goes and a ball that rolls into a wall bounces back, and that a hard push sends a thing farther than a gentle one before the ground slows it to a stop, so it changes where the thing ends up, with a ball, a box and a toy car, and asks the child which picture shows a still thing after a push, a pull or nothing, a rolling ball after a catch, a kick or nothing, the thing that is hit after a bump, and where a hard or a gentle push stops a thing, and yes or no about each, with a turn of the child\'s own to roll a ball with a grown-up and stop it, kick it back or let it roll, while the child\'s own investigating of these causes and effects is the child\'s own, which the app cannot see (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes, by sight, how a push, a pull or a bump changes the way a thing moves, while the detailed descriptions, which are the child\'s own talk, and the pictures wait (EARMARKS E13).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.B.2 (investigates cause and effect of push/pull/collision that makes objects start, stop, and change direction and position.), in part, since the lesson teaches that a push moves a thing away from you and a pull brings it toward you, that a push or a pull can make a still thing start to move, make a rolling ball stop or change direction, that a thing that nothing pushes or pulls stays still and a rolling ball that nothing stops rolls on the same way, that in a collision a ball that is hit starts to roll the way the bump goes and a ball that rolls into a wall bounces back, and that a hard push sends a thing farther than a gentle one before the ground slows it to a stop, so it changes where the thing ends up, with a ball, a box and a toy car, and asks the child which picture shows a still thing after a push, a pull or nothing, a rolling ball after a catch, a kick or nothing, the ball after a bump, and where a hard or a gentle push stops a thing, and yes or no about each, with a turn of the child\'s own to roll a ball with a grown-up and stop it, kick it back or let it roll, while the child\'s own investigating of these causes and effects is the child\'s own, which the app cannot see (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes, by sight, how a push, a pull or a bump changes the way a thing moves, while the detailed descriptions, which are the child\'s own talk, and the pictures wait (EARMARKS E13).'],
     generators: ['p4-move-start', 'p4-move-change', 'p4-move-bump', 'p4-move-far', 'p4-move-yesno'],
   },
   // Day, night and the seasons (pass ON, engineer E2; TEA's 2027 recommendations, PK4 VI.D.3, "recognizes patterns and changes in weather,
@@ -11694,7 +11706,7 @@ function PREK_MODULES() { return [
   // recognizing of the real weather, days and seasons, which the app cannot see, waits (EARMARKS E13), and the turn asks for it, with a
   // grown-up, looking out of a window. Safety: never look right at the sun; when rain comes with thunder or lightning, go inside with a
   // grown-up. Ozzie, a new name read against every early-years name by its letters and its sound, watches the leaves fall with his aunt in
-  // its painting, P265, on its first line. Line 22, the turn, shows no picture; every other line shows what it names, drawn by ON2Weather
+  // its painting, P265, on its first line. Line 23, the turn, shows no picture; every other line shows what it names, drawn by ON2Weather
   // (kind weather) or OM6Sky (kind sky) in src/ui.jsx.
   {
     id: 'day-night-seasons',
@@ -11730,6 +11742,9 @@ function PREK_MODULES() { return [
         { say: 'The weather can change in one day too. This morning, the sun was shining. Then gray clouds came and covered the sky. Now gray clouds cover the sky, and it is cloudy!', show: { kind: 'pair', full: true, a: { kind: 'weather', show: 'sunny' }, b: { kind: 'weather', show: 'cloudy' } } },
         { say: 'Later, the clouds went away, and the sun came out. Now it is sunny!', show: { kind: 'pair', full: true, a: { kind: 'weather', show: 'cloudy' }, b: { kind: 'weather', show: 'sunny' } } },
         { say: 'Later, dark clouds came, and rain began to fall. At last, the rain stopped, and the wind blew the clouds away!', show: { kind: 'pair', full: true, a: { kind: 'weather', show: 'rainy' }, b: { kind: 'weather', show: 'windy' } } },
+        // The storm rule is heard too, as in pre-K 3's lesson, since a child who cannot read never meets the paragraph that says it (pass ON's
+        // round two, reader C2).
+        { say: 'When rain comes with thunder or lightning, go inside with a grown-up, right away, and wait for the storm to pass.', show: { kind: 'weather', show: 'rainy' } },
         // The next kind, its three ways in its bank's own words, each with its answer next.
         { say: 'Which season comes right after summer? Fall! And which season comes right before summer? Spring, when the flowers bloom and the trees get new leaves!', show: { kind: 'pair', full: true, a: { kind: 'weather', show: 'spring' }, b: { kind: 'weather', show: 'fall' } } },
         { say: 'Listen. Summer, then fall. Which season comes next? Winter comes next, after the leaves have fallen!', show: { kind: 'weather', show: 'winter' } },
@@ -15427,9 +15442,10 @@ function GRADE2_MATH_MODULES() { return [
         'Each coin is worth a different number of cents:\n[[penny = 1]]\n[[nickel = 5]]\n[[dime = 10]]\n[[quarter = 25]]',
         'To count coins, start with the biggest and count on.\nA quarter and a dime: 25, then 35.\n[[25 + 10 = 35 cents]]',
         'Counting by fives and tens makes nickels and dimes fast. Three dimes is 10, 20, 30.',
+        'A dollar is 100 cents. When you pay more than the price, you get the extra back, and that is your change.\nA pencil costs 62 cents, and you pay with a dollar.\n[[100 - 62 = 38 cents]]',
       ],
       keyIdea: 'Start with the biggest coin and count on.\nCount nickels by fives and dimes by tens.',
-      example: { kind: 'bars', lengths: [5, 2, 1], caption: 'A quarter, a dime, a penny. 36 cents.' , another: 'Count like a cashier handing back change: start with the biggest coin and count on. A quarter, then a dime: 25, 35. Then two pennies: 36, 37 cents.'},
+      example: { kind: 'numberline', from: 24, to: 37, marks: [25, 35, 36], caption: 'A quarter is 25. A dime takes you 10 more, to 35, and a penny 1 more, to 36 cents.' , another: 'Count like a cashier handing back change: start with the biggest coin and count on. A quarter, then a dime: 25, 35. Then the penny: 36 cents.'},
     },
     sources: ['Aligned with Texas TEKS 2.5A (determine the value of a collection of coins up to one dollar) and Common Core 2.MD.C.8.'],
     generators: ['g2-coin-value', 'g2-count-coins', 'g2-make-amount', 'g2-change', 'g2-which-more-money'],
@@ -24446,13 +24462,13 @@ function GRADE7_HISTORY_MODULES() { return [
     requires: ['statehood-and-civil-war'],
     lesson: {
       paragraphs: [
-        "After the war, Texas had millions of longhorn cattle and nobody to sell them to. The railroads in Kansas were the answer.\n[[1867: the first drives up the Chisholm Trail to the railhead at Abilene.]]\nA steer worth a few dollars in Texas sold for ten times that in Kansas. A herd of 2,500 head at 20 dollars a head was 50,000 dollars.\nCowboys walked the herds north. The drives lasted about twenty years, until railroads reached Texas and barbed wire, patented in 1874, fenced the open range.",
-        "Let's look at cotton, which was bigger than cattle. By 1900 Texas grew more cotton than any other state, and railroads carried it to the ports.\nThen came the day that changed everything.\n[[January 10, 1901: the Lucas gusher at Spindletop, near Beaumont.]]\nOil blew 150 feet into the air for nine days. Within a year, hundreds of companies had formed, and Texas stopped being mostly a farm.",
+        "After the war, Texas had millions of longhorn cattle and nobody to sell them to. The railroads in Kansas were the answer.\n[[1867: the first drives up the Chisholm Trail to the railhead at Abilene.]]\nA steer worth a few dollars in Texas sold for many times that up north. A herd of 2,500 head at 20 dollars a head was 50,000 dollars.\nCowboys on horseback drove the herds north. The drives lasted about twenty years, until railroads reached Texas and barbed wire, patented in 1874, fenced the open range.",
+        "Let's look at cotton, which was bigger than cattle. By 1900 Texas grew more cotton than any other state, and railroads carried it to the ports.\nThen came the day that changed everything.\n[[January 10, 1901: the Lucas gusher at Spindletop, near Beaumont.]]\nOil blew more than a hundred feet into the air for nine days. Within a year, hundreds of companies had formed, and Texas stopped being mostly a farm.",
         "One more date from that stretch: September 8, 1900, when a hurricane drowned Galveston and killed about 8,000 people, still the deadliest natural disaster in American history. Houston, inland and soon connected to the sea by a ship channel, took its place as the great port.",
-        "Two shocks came within a year: the Galveston hurricane of 1900 drowned the state's biggest city, and oil at Spindletop in 1901 turned Texas into an oil state."
+        "Two shocks came within a year: the Galveston hurricane of 1900 drowned the state's great port, and oil at Spindletop in 1901 turned Texas into an oil state."
       ],
       keyIdea: 'Cattle drives ran from Texas to the Kansas railroads from 1867 for about twenty years.\nCotton made Texas the biggest grower in the country by 1900.\nSpindletop in 1901 turned Texas into an oil state.',
-      example: { kind: 'timeline', events: [[1867, 'cattle drives'], [1901, 'Spindletop']], caption: 'Cattle trails, then cotton fields, then a gusher that changed everything.' , formula: '1901' , another: 'Texas got rich three times. Cattle walked to Kansas railroads from 1867. Cotton filled the fields. Then in 1901 Spindletop blew oil a hundred feet into the air and changed everything.'},
+      example: { kind: 'timeline', events: [[1867, 'cattle drives'], [1901, 'Spindletop']], caption: 'Cattle trails, then cotton fields, then a gusher that changed everything.' , formula: '1901' , another: 'Texas got rich three times. Cattle walked to Kansas railroads from 1867. Cotton filled the fields. Then in 1901 Spindletop blew oil more than a hundred feet into the air and changed everything.'},
     },
     sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 1.13C in part (describe Pattillo Higgins and Anthony Lucas as wildcatters who found oil at Spindletop Hill in Beaumont in 1901, starting the Texas oil boom; this lesson teaches the Lucas gusher at Spindletop near Beaumont in 1901, and leaves out Pattillo Higgins and the word wildcatter), 6.10I (explain the growth of the Texas oil industry, including Spindletop in 1901 and how oil production contributed to economic development and industrial growth in Texas), 6.10O in part (describe the significance of the Galveston Hurricane of 1900, including significant loss of life and the development of the Galveston Sea Wall; this lesson teaches the hurricane of 1900 and the lives lost, and leaves out the Galveston Sea Wall), 6.11A in part (identify important developments during westward expansion after the Civil War, including the American cowboy era, the Chisholm Trail, the Goodnight-Loving Trail, and the growth of "cowtowns" that supported the cattle industry; this lesson teaches the cowboys\' drives, the Chisholm Trail and the railhead at Abilene, and leaves out the Goodnight-Loving Trail and the word cowtown), 6.11C in part (explain how land grants and railroad expansion supported westward settlement, including support of agriculture, and describe how the railroad contributed to the closing of the frontier by establishment of cities and towns and making long cattle drives less necessary; this lesson teaches that railroads reaching Texas ended the long drives, and leaves out land grants and the settlement of the West), 8.9C (identify that cattle drives run by cowboys occurred on the open range to bring cattle to higher priced markets), 8.9D in part (explain how technological innovations, including barbed wire and windmills, transformed ranching practices and land use in Texas, including at the King, Espuela, and XIT Ranches, providing lower priced food to consumers and generating greater profits; this lesson teaches barbed wire fencing the open range, and leaves out windmills, the great ranches and the price of food), 8.10A in part (explain how Spindletop contributed to the oil boom, Texas oil and gas companies, and urbanization in Texas; this lesson teaches the oil boom and the companies that formed after Spindletop, and leaves out urbanization), 8.10D in part (explain how oil production and transportation connected Texas to global markets through the Houston Ship Channel and its development after the Galveston Hurricane of 1900; this lesson teaches Houston\'s ship channel and its rise as a port after the hurricane, and leaves out how oil moved through it to global markets) and US.11B (describe the end of the open range, including the introduction of barbed wire in Texas), and NCSS Theme VII (Production, Distribution, and Consumption).'],
     generators: ['tx7-growth-year', 'tx7-growth-fact', 'tx7-why-drive', 'tx7-herd-math', 'tx7-growth-year'],
@@ -40749,7 +40765,7 @@ const HISTORY_WHY = {
   'Texas becomes a state': 'Nine years a republic, then the 28th state, on December 29, 1845.',
   'Texas joins the Confederacy': 'Texans voted to leave the Union and join the Confederacy. Governor Sam Houston refused to swear loyalty to it and was removed from office.',
   'Juneteenth: slavery ends in Texas': 'On June 19, General Gordon Granger read the order in Galveston: every enslaved person in Texas was free, two and a half years after the Emancipation Proclamation.',
-  'Oil at Spindletop': 'A well near Beaumont blew a gusher 150 feet into the air for nine days. Texas oil had begun, and with it a new Texas economy.',
+  'Oil at Spindletop': 'A well near Beaumont blew a gusher more than a hundred feet into the air for nine days. Texas oil had begun, and with it a new Texas economy.',
   'Washington takes office': 'He took the oath on a balcony in New York City, the first capital, and set the pattern every president followed: two terms, then home.',
   'Jefferson buys Louisiana': 'Jefferson doubted the Constitution let him buy land, then bought 828,000 square miles anyway, for fifteen million dollars.',
   'A second war with Britain begins': 'Britain was seizing American ships and sailors. During the war the British burned the White House, and Francis Scott Key wrote the Star-Spangled Banner watching Fort McHenry hold.',
@@ -44817,7 +44833,7 @@ export const ON1_TOP = 26;
 //   bump.ball.blue.right       the ball rolling to the right, toward the still blue ball (ball.blue, car.ball, ball.wall)
 //   rest.ball.left.far         a hand on the left pushed the ball, and the ball has stopped far from it (far or near; ball or box)
 const ON1_PUSHED = ['ball', 'box', 'wagon', 'car']; const ON1_PULLED = ['box', 'wagon', 'car'];
-const ON1_BUMPS = { 'ball.blue': true, 'car.ball': true, 'ball.wall': true };
+const ON1_BUMPS = { 'ball.blue': true, 'car.blue': true, 'car.ball': true, 'ball.wall': true };
 export const on1Read = (token) => { const p = String(token).split('.'); const [kind] = p;
   if (kind === 'row' && p.length >= 3 && p.length <= 5 && p.slice(1).every((t) => on1Has(t) && t !== 'blue') && new Set(p.slice(1)).size === p.length - 1) return { kind, ts: p.slice(1) };
   if (kind === 'thing' && p.length === 2 && on1Has(p[1])) return { kind, t: p[1] };
@@ -44913,7 +44929,13 @@ export const on1Nouns = (v) => { const s = v && typeof v.show === 'string' ? on1
 // the others never hold each other back, since in a longer round of one short lesson's few facts nothing would be left to ask. For the
 // same reason Push and pull's Which picture shows a push? stands outside it: with it, a round of fifteen asked one bank one key twice
 // in 6 of 100, and it shows its two pictures as tiles, with none above.
-export const acrossBanks = (me, others, facts) => ({ saysFirstOf: facts.map((f) => `${me}: ${f}`), asksFirstOf: others.flatMap((b) => facts.map((f) => `${b}: ${f}`)) });
+// What a yes or no asks for is wider than what it says (pass ON's round two, reader C2's SHOULD FIX 1). Keyed by its own fact alone, a yes
+// or no whose Yes story another bank had told was dealt again until it was the No story of the same question, so "Does the blue ball stay
+// still?" was Yes 81 times in 100 in a triple dose, and a child who heard only the words was right about 60 times in 100. So its asks name
+// every fact of its set, the few questions told together whose words and whose pictures are each Yes as often as No (the ball pushed and
+// the ball that nothing pushes): the whole set steps aside or none of it does, and what is left is as even as what was there. A set whose
+// two facts the other banks tell equally often (a hard and a gentle push, the day and the night sky) needs no such care.
+export const acrossBanks = (me, others, says, asks = says) => ({ saysFirstOf: says.map((f) => `${me}: ${f}`), asksFirstOf: others.flatMap((b) => asks.map((f) => `${b}: ${f}`)) });
 const ON1_P3 = ['way', 'name', 'told']; const ON1_P4 = ['start', 'change', 'bump', 'far'];
 // The banks (pass ON, engineer E1). Every answer is read from on1Facts, never written per question; every reason after a wrong tap says
 // why the tapped one does not fit, in the lesson's own words, and never names the answer by what it means.
@@ -44936,7 +44958,7 @@ const ON1_DID = { push: (T) => `pushes the ${T}`, kick: (T) => `kicks the ${T}`,
 const ON1_BY = { push: 'hand', kick: 'foot', pull: 'hand' };
 function on1Way3(rng) { const r = on1Weighed(rng, ON1_WAY_ROWS); const side = pick(rng, ON1_SIDES); const T = on1Name(r.t); const goes = on1Way(r.act, side); const by = ON1_BY[r.act];
   const answer = `move:go.${r.t}.${goes}`; const other = `move:go.${r.t}.${on1Other(goes)}`; const pic = `${{ push: 'hand', kick: 'foot', pull: 'grip' }[r.act]}.${r.t}.${side}`;
-  return { type: 'choice', story: `Dalia ${ON1_DID[r.act](T)}.`, prompt: 'Which way will it go?', choices: shuffle(rng, [answer, other]), answer, aboutWords: [`on1 way ${r.t} ${r.act}`], ...acrossBanks('way', ['yesno'], [`${r.act} ${r.t}`]),
+  return { type: 'choice', story: `Dalia ${ON1_DID[r.act](T)}.`, prompt: 'Which way will it go?', choices: shuffle(rng, [answer, other]), answer, aboutWords: [`on1 way ${r.t} ${r.act}`], ...acrossBanks('way', ['yesno'], [`goes ${r.act} ${r.t}`]),
     explain: r.act === 'pull' ? `Toward her hand. A pull brings a thing toward you.` : `Away from her ${by}. ${r.act === 'kick' ? 'A kick is a push with your foot, and a push' : 'A push'} moves a thing away from you.`,
     visual: { kind: 'move', show: pic }, explainVisual: null,
     whyNot: { [other]: { name: r.act === 'pull' ? `Away from her hand` : `Toward her ${by}`, why: r.act === 'pull' ? 'is the way a push goes, and a pull brings a thing toward you.' : `is the way a pull goes, and a ${r.act} moves a thing away.` } }, alsoRight: [] }; }
@@ -44949,14 +44971,16 @@ function on1Name3(rng) { const t = pick(rng, ON1_PULLED); const T = on1Name(t); 
     whyNot: { [wrong]: act === 'push' ? { name: 'Pull', why: `brings a thing toward you, and the ${T} is not coming toward her hand.` } : { name: 'Push', why: `moves a thing away from you, and the ${T} is not moving away from her hand.` } }, alsoRight: [] }; }
 // Yes or no, two kinds, half the time each. Still or moving: nothing pushes or pulls the box (or the ball), or Dalia pushes the box (the
 // ball) or pulls the box; will it move, or will it stay still? Each of the six stories with each question, so every word is Yes as often
-// as No. This picture: is this a push, or is this a pull, under a hand pushing or pulling the box, the wagon or the toy car. Keyed by
-// kind and thing.
+// as No. This picture: is this a push, or is this a pull, under a hand pushing or pulling the box, the wagon or the toy car. Each still
+// story stands beside a moving one (beside: the ball that nothing pushes beside the ball pushed, the box beside the box pushed and beside
+// the box pulled), and the two are one set (acrossBanks, above), keyed together. The way bank shows the hand before the thing moves, as
+// the still stories do, so what it tells (goes) holds back those alone, never the pictures of a push or a pull. Keyed by kind and set.
 const ON1_YN3 = [
-  ...[['ball', 'none'], ['box', 'none'], ['ball', 'push'], ['box', 'push'], ['box', 'pull'], ['box', 'none']].flatMap(([t, act]) => [true, false].map((askMove) => ({ kind: 'still', t, act, askMove, yes: (act !== 'none') === askMove, w: 1 }))),
+  ...[['ball', 'none', 'push'], ['ball', 'push', 'push'], ['box', 'none', 'push'], ['box', 'push', 'push'], ['box', 'none', 'pull'], ['box', 'pull', 'pull']].flatMap(([t, act, beside]) => [true, false].map((askMove) => ({ kind: 'still', t, act, beside, askMove, yes: (act !== 'none') === askMove, w: 1 }))),
   ...ON1_PULLED.flatMap((t) => ['push', 'pull'].flatMap((act) => ['push', 'pull'].map((ask) => ({ kind: 'this', t, act, ask, yes: act === ask, w: 1 }))))];
 function on1YesNo3(rng) { const kind = rng() < 0.5 ? 'still' : 'this'; const r = on1Weighed(rng, ON1_YN3.filter((x) => x.kind === kind)); const answer = r.yes ? 'Yes' : 'No'; const wrong = r.yes ? 'No' : 'Yes'; const T = on1Name(r.t);
   if (r.kind === 'still') { const moves = r.act !== 'none'; const rule = moves ? `a ${r.act} moves the ${T}` : `nothing pushes or pulls the ${T}, so it stays still`;
-    return { type: 'choice', story: r.act === 'none' ? `Nothing pushes or pulls the ${T}.` : `Dalia ${ON1_DID[r.act](T).replace(' by its rope', '')}.`, prompt: r.askMove ? 'Will it move?' : 'Will it stay still?', choices: yesNo(rng), answer, aboutWords: [`on1 yesno still ${r.t}`], ...acrossBanks('yesno', ON1_P3, [`${r.act} ${r.t}`]),
+    return { type: 'choice', story: r.act === 'none' ? `Nothing pushes or pulls the ${T}.` : `Dalia ${ON1_DID[r.act](T).replace(' by its rope', '')}.`, prompt: r.askMove ? 'Will it move?' : 'Will it stay still?', choices: yesNo(rng), answer, aboutWords: [`on1 yesno still ${r.t} ${r.beside}`, ...(r.act === 'none' ? [`on1 yesno none ${r.t}`] : [])], ...acrossBanks('yesno', ON1_P3, [`${r.act} ${r.t}`, `goes ${r.act} ${r.t}`], [`${r.beside} ${r.t}`, `none ${r.t}`, `goes ${r.beside} ${r.t}`]),
       explain: `${answer}. ${on1Cap(rule)}.`, visual: { kind: 'move', show: r.act === 'none' ? `thing.${r.t}` : `${r.act === 'push' ? 'hand' : 'grip'}.${r.t}.${pick(rng, ON1_SIDES)}` }, explainVisual: null,
       whyNot: { [wrong]: { name: wrong, why: `would mean the ${T} ${r.yes ? 'will not' : 'will'} ${r.askMove ? 'move' : 'stay still'}, but ${moves ? rule : 'nothing pushes or pulls it'}.` } }, alsoRight: [] }; }
   const is = r.act === 'push' ? `the hand moves the ${T} away` : `the hand brings the ${T} toward it`;
@@ -45002,7 +45026,7 @@ function on1Change(rng) { const dir = pick(rng, ON1_SIDES); const who = pick(rng
   // test's limit), and never what comes of it: "his hands stop it" named the still ball while it and another tile were open (pass ON's
   // round one, B3's S4).
   const does = { hands: 'he catches it', foot: 'he kicks it', none: 'he steps out of its way' };
-  const why = { same: who === 'none' ? '' : `would need nothing in its way, but ${does[who]}.`, back: `would need a kick, but ${does[who]}.`, still: `needs hands or feet to stop it, but ${does[who]}.` };
+  const why = { same: who === 'none' ? '' : `would need nothing in its way, but ${does[who]}.`, back: `would need a kick, but ${does[who]}.`, still: `would need something to stop it, but ${does[who]}.` };
   return { type: 'choice', story: `The ball rolls toward Hiro. ${ON1_MEET[who]}`, prompt: 'Which picture shows the ball now?', choices: shuffle(rng, Object.values(tiles)), answer, aboutWords: [`on1 change ${who}`], ...acrossBanks('change', ['yesno'], [`meets ${who}`]),
     explain: `${name[k]}. ${on1Cap(did[who])}.`, visual: { kind: 'move', show: `meet.ball.${dir}.${who}` }, explainVisual: null,
     whyNot: Object.fromEntries(Object.entries(tiles).filter(([x]) => x !== k).map(([x, c]) => [c, { name: name[x], why: why[x] }])), alsoRight: [] }; }
@@ -45026,37 +45050,40 @@ function on1Far(rng) { const t = pick(rng, ['ball', 'box']); const T = on1Name(t
   return { type: 'choice', story: `Hiro gives the ${T} a ${hard ? 'hard' : 'gentle'} push.`, prompt: 'Which picture shows where it stops?', choices: shuffle(rng, [far, near]), answer, aboutWords: [`on1 far ${t}`], ...acrossBanks('far', ['yesno'], [hard ? 'hard' : 'gentle']),
     explain: hard ? `The ${T} far from his hand. A hard push sends a thing far.` : `The ${T} close to his hand. A gentle push sends a thing only a little way.`, visual: { kind: 'move', show: `hand.${t}.${side}` }, explainVisual: null,
     whyNot: { [other]: hard ? { name: `The ${T} close to his hand`, why: 'would need a gentle push, and Hiro gives it a hard push.' } : { name: `The ${T} far from his hand`, why: 'would need a hard push, and Hiro gives it a gentle push.' } }, alsoRight: [] }; }
-// Yes or no, four kinds, a quarter of the time each, every story asked both ways so every word is Yes as often as No. Start: nobody
+// Yes or no, four kinds, a quarter of the time each, every story asked both ways so every word is Yes as often as No. Start: nothing
 // pushes or pulls the still ball (box), or Hiro pushes it; will it start to move, or stay still? Stop: Hiro catches or kicks the rolling
-// ball; does it stop, or does it change direction? Bump: the ball rolls into the blue ball, or nothing bumps the still blue ball (does
-// the blue ball start to roll, or stay still?); the ball rolls into the wall, or rolls with nothing in its way (does it bounce back, or
+// ball; does it stop, or does it change direction? Bump: the ball or the toy car rolls into the blue ball, or nothing bumps the still
+// blue ball (does the blue ball start to roll, or stay still?); the ball rolls into the wall, or rolls with nothing in its way (does it bounce back, or
 // keep rolling the same way?), each story half the time, so no word of a question tells its answer (this test's first run found
 // bounce, back and roll told it every time when every bump story had a bump). Far: a hard or a gentle push; will it go far, or stop
 // close by? Keyed by kind and row.
 const ON1_YN4 = [
   ...[['ball', 'none'], ['box', 'none'], ['ball', 'push'], ['box', 'push']].flatMap(([t, act]) => [true, false].map((ask) => ({ kind: 'start', t, act, ask, yes: (act === 'push') === ask }))),
   ...['hands', 'foot'].flatMap((who) => [true, false].map((ask) => ({ kind: 'stop', who, ask, yes: (who === 'hands') === ask }))),
-  ...['blue', 'still', 'wall', 'open'].flatMap((hit) => [true, false].map((ask) => ({ kind: 'bump', hit, ask, yes: hit === 'blue' || hit === 'wall' ? ask : !ask }))),
+  ...[['blue', 'ball'], ['still', 'ball'], ['blue', 'car'], ['still', 'car'], ['wall', 'ball'], ['open', 'ball']].flatMap(([hit, by]) => [true, false].map((ask) => ({ kind: 'bump', hit, by, ask, yes: hit === 'blue' || hit === 'wall' ? ask : !ask }))),
   ...[true, false].flatMap((hard) => [true, false].map((ask) => ({ kind: 'far', hard, ask, yes: hard === ask })))];
 function on1YesNo4(rng) { const kind = pick(rng, ['start', 'stop', 'bump', 'far']); const r = pick(rng, ON1_YN4.filter((x) => x.kind === kind)); const answer = r.yes ? 'Yes' : 'No'; const wrong = r.yes ? 'No' : 'Yes'; const choices = yesNo(rng); const side = pick(rng, ON1_SIDES);
+  // What the question tells (fact), the toy car's name where it is the one that bumps, and the set the question steps aside with (asks,
+  // acrossBanks above): the pushed thing with the still one, and the blue ball bumped with the blue ball that nothing bumps.
   // A reason says first what the tapped word would mean, in the question's own words (a No to "Does it stop?" is the ball does not
   // stop), then what is so in a few words (but); the explanation says the whole rule, since a reason is read in one breath (eighteen
   // words at most, the rules test's limit).
-  const fact = kind === 'start' ? `${r.act} ${r.t}` : kind === 'stop' ? `meets ${r.who}` : kind === 'far' ? (r.hard ? 'hard' : 'gentle') : { blue: 'ball into blue', wall: 'ball into wall', open: 'meets none', still: 'none blue' }[r.hit];
-  const q = (story, prompt, rule, would, show, key, but) => ({ type: 'choice', story, prompt, choices, answer, aboutWords: [`on1 yesno ${key}`], ...acrossBanks('yesno', ON1_P4, [fact]), explain: `${answer}. ${on1Cap(rule)}.`, visual: { kind: 'move', show }, explainVisual: null, whyNot: { [wrong]: { name: wrong, why: `would mean ${would}, but ${but}.` } }, alsoRight: [] });
+  const fact = kind === 'start' ? `${r.act} ${r.t}` : kind === 'stop' ? `meets ${r.who}` : kind === 'far' ? (r.hard ? 'hard' : 'gentle') : { blue: `${r.by} into blue`, wall: 'ball into wall', open: 'meets none', still: 'none blue' }[r.hit]; const by = r.by === 'car' ? 'toy car' : 'ball';
+  const asks = kind === 'start' ? [`push ${r.t}`, `none ${r.t}`] : r.hit === 'blue' || r.hit === 'still' ? [`${r.by} into blue`] : [fact];
+  const q = (story, prompt, rule, would, show, key, but) => ({ type: 'choice', story, prompt, choices, answer, aboutWords: [`on1 yesno ${key}`, ...(r.hit === 'still' ? ['on1 yesno none blue'] : [])], ...acrossBanks('yesno', ON1_P4, [fact], asks), explain: `${answer}. ${on1Cap(rule)}.`, visual: { kind: 'move', show }, explainVisual: null, whyNot: { [wrong]: { name: wrong, why: `would mean ${would}, but ${but}.` } }, alsoRight: [] });
   if (kind === 'start') { const T = on1Name(r.t); const rule = r.act === 'push' ? `a push makes the ${T} start to move` : `nothing pushes or pulls the ${T}, so it stays still`;
     return q(r.act === 'push' ? `The ${T} is still. Hiro pushes it.` : `The ${T} is still, and nothing pushes or pulls it.`, r.ask ? 'Will it start to move?' : 'Will it stay still?', rule, `the ${T} will ${r.yes ? 'not ' : ''}${r.ask ? 'start to move' : 'stay still'}`, r.act === 'push' ? `hand.${r.t}.${side}` : `thing.${r.t}`, `start ${r.t}`,
       r.act === 'push' ? 'Hiro pushes it' : 'nothing pushes or pulls it'); }
   if (kind === 'stop') { const rule = r.who === 'hands' ? 'his hands stop the rolling ball' : 'his kick sends the ball back the other way';
     return q(`The ball rolls toward Hiro. ${ON1_MEET[r.who]}`, r.ask ? 'Does it stop?' : 'Does it change direction?', rule, r.ask ? (r.yes ? 'the ball does not stop' : 'the ball stops') : r.yes ? 'the ball does not change direction' : 'the ball changes direction', `meet.ball.${side}.${r.who}`, `stop ${r.who}`,
       r.who === 'hands' ? 'his hands stop it' : 'he kicks it'); }
-  if (kind === 'bump') { const wall = r.hit === 'wall' || r.hit === 'open'; const B = { blue: ['The ball rolls into the blue ball.', 'the ball bumps the blue ball, so the blue ball starts to roll', `bump.ball.blue.${side}`, 'the ball bumps it'],
+  if (kind === 'bump') { const wall = r.hit === 'wall' || r.hit === 'open'; const B = { blue: [`The ${by} rolls into the blue ball.`, `the ${by} bumps the blue ball, so the blue ball starts to roll`, `bump.${r.by}.blue.${side}`, `the ${by} bumps it`],
       still: ['The blue ball is still, and nothing bumps it.', 'nothing bumps the blue ball, so it stays still', 'thing.blue', 'nothing bumps it'],
       wall: ['The ball rolls into the wall.', 'the ball bumps the wall and bounces back the other way', `bump.ball.wall.${side}`, 'the wall is in its way'],
       open: ['The ball rolls, and nothing is in its way.', 'nothing is in its way, so it keeps rolling the same way', `meet.ball.${side}.none`, 'nothing is in its way'] }[r.hit];
     const says = wall ? (r.ask ? ['bounces back', 'bounce back'] : ['keeps rolling the same way', 'keep rolling the same way']) : r.ask ? ['starts to roll', 'start to roll'] : ['stays still', 'stay still'];
     const what = wall ? 'the ball' : 'the blue ball';
-    return q(B[0], wall ? (r.ask ? 'Does it bounce back?' : 'Does it keep rolling the same way?') : (r.ask ? 'Does the blue ball start to roll?' : 'Does the blue ball stay still?'), B[1], r.yes ? `${what} does not ${says[1]}` : `${what} ${says[0]}`, B[2], `bump ${r.hit}`, B[3]); }
+    return q(B[0], wall ? (r.ask ? 'Does it bounce back?' : 'Does it keep rolling the same way?') : (r.ask ? 'Does the blue ball start to roll?' : 'Does the blue ball stay still?'), B[1], r.yes ? `${what} does not ${says[1]}` : `${what} ${says[0]}`, B[2], `bump ${wall ? r.hit : r.by + ' blue'}`, B[3]); }
   const rule = r.hard ? 'a hard push sends the ball far' : 'a gentle push sends the ball only a little way';
   return q(`Hiro gives the ball a ${r.hard ? 'hard' : 'gentle'} push.`, r.ask ? 'Will it go far?' : 'Will it stop close by?', rule, `the ball will ${r.yes ? 'not ' : ''}${r.ask ? 'go far' : 'stop close by'}`, `hand.ball.${side}`, 'far', `the push is ${r.hard ? 'hard' : 'gentle'}`); }
 Object.assign(GENERATORS, {
@@ -45185,13 +45212,15 @@ const ON2_DOES = { sunhat: 'keeps the sun off our face on a sunny day', umbrella
 // and the weather, so a round never asks one pair twice.
 const ON2_NOT_DAY = { umbrella: 'has wind but no rain, and an umbrella keeps us dry in the rain.', kite: 'has rain and no wind, and a kite needs wind to fly.',
   coat: 'is warm and sunny, and a warm coat is for a cold day.', sunhat: 'is cold and snowy, and a sun hat does not keep us warm.' };
+// What a reason calls the day: the day's own name, but for the warm coat a sunny day is a warm one, since a sunny day can be a cold one.
+const on2DayLike = (item, day) => (item === 'coat' && day === 'sunny' ? 'warm' : day);
 // A day's picture where a thing is asked about: the windy day drawn with no kite, so no picture holds the thing (ON2_LOOK).
 const on2DayBare = (w) => (w === 'windy' ? 'windy-leaves' : w);
 function on2Wear(rng) { const w = pick(rng, Object.keys(ON2_GOES)); const right = ON2_GOES[w]; const wrong = ON2_NOT_FOR[w];
   if (rng() < 0.5) { const a = `weather:${right}`; const b = `weather:${wrong}`;
     return { type: 'choice', story: null, prompt: 'Which one is just right for this weather?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`on2 wear ${w}`], ...acrossBanks('wear', ['yesno'], [`goes ${right}`, `day ${w}`]),
       explain: `${ON2_NAME[right]}. ${on2Cap(ON2_A[right])} ${ON2_DOES[right]}.`, visual: { kind: 'weather', show: on2DayBare(w) }, explainVisual: null,
-      whyNot: { [b]: { name: ON2_NAME[wrong], why: `${ON2_DOES[wrong]}, and this day is ${w}.` } }, alsoRight: [] }; }
+      whyNot: { [b]: { name: ON2_NAME[wrong], why: `${ON2_DOES[wrong]}, and this day is ${on2DayLike(wrong, w)}.` } }, alsoRight: [] }; }
   const item = right; const day = w; const notDay = on2ItemNotFor(item); const a = `weather:${on2DayBare(day)}`; const b = `weather:${on2DayBare(notDay)}`;
   return { type: 'choice', story: null, prompt: `Which day is just right for ${ON2_A[item]}?`, choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`on2 wear ${item}`], ...acrossBanks('wear', ['yesno'], [`goes ${item}`, `day ${day}`]),
     explain: `${ON2_NAME[day]}. ${on2Cap(ON2_A[item])} ${ON2_DOES[item]}.`, visual: { kind: 'weather', show: item }, explainVisual: null,
@@ -45249,29 +45278,33 @@ const on2Skies = (rng, r) => ({ day: `sky:${r.moon ? 'day' : pick(rng, ['day', '
 function on2Day3(rng) { const i = Math.floor(rng() * ON2_DAY3.length); const r = ON2_DAY3[i]; const k = on2Skies(rng, r); const other = r.now === 'day' ? 'night' : 'day';
   return { type: 'choice', story: r.story, prompt: 'Which picture shows the sky now?', choices: shuffle(rng, [k.day, k.night]), answer: k[r.now], aboutWords: [`on2 day3 ${i}`], ...acrossBanks('day', ['yesno'], [`sky ${r.now}`]),
     explain: ON2_DAY_SAY[r.now], visual: null, explainVisual: null, whyNot: { [k[other]]: ON2_DAY_WHY[other] }, alsoRight: [] }; }
-// Yes or no (pre-K 3), three kinds a third of the time each. The weather: Is it raining (snowing, windy) in this picture? Is the sun
-// shining in this picture? under one day drawn, the day asked half the time and another day half the time, so each question is Yes half
-// the time. The sky: Is it day (night) in this picture? under a day or a night sky, half Yes. The thing: Is a sun hat (an umbrella, a
+// Yes or no (pre-K 3), three kinds a third of the time each. The weather: Is it raining (snowing, windy, cloudy) in this picture? Is the
+// sun shining in this picture? Two days whose pictures show nothing of each other make a pair (ON2_YN_PAIRS); one of the two is asked
+// about and one of the two is drawn, each picked by itself, so each question and each picture is Yes half the time. The sky: Is it day (night) in this picture? under a day or a night sky, half Yes. The thing: Is a sun hat (an umbrella, a
 // kite, a warm coat) just right for this weather? under the day it goes with or the day it does not, half Yes. Keyed by the kind and what
 // is asked. Every question names a word of four letters or more (picture, raining, weather), so a wrong answer's reason can name it back.
 // Two rules of the weather kind since pass ON's round one (B3's M1 and S1). The sun is asked about only over a day it shines on or a day
 // whose clouds cover the sky (cloudy, rainy, snowy), never over the windy day: its sky is blue and clear with the sun out of the picture,
 // so a child who says the sun is shining is right about the world. And a card or a reason names the sign the picture shows or lacks (no
 // rain is falling, nothing is blowing in the wind, gray clouds cover the sky), never the name of another weather, since it can rain and
-// blow at once and "it is raining" is no reason for no wind. Of the other days under a No, the windy one is drawn twice as often where
-// rain or snow is asked about, since the sun's No never draws it, so the windy day is Yes about half the times it is drawn.
+// blow at once and "it is raining" is no reason for no wind. Since round two (reader C2) the days stand in pairs and cloudy is asked about
+// too: until then the cloudy picture was No every time, so a child who looked at it and heard nothing was right, and in a triple dose the
+// picture alone was right 63 times in 100. A cloudy day is never paired with a rainy or a snowy one, which are cloudy days as well, nor
+// the sunny day with the windy one. A pair is one set (acrossBanks, above), and so are the two days and two things that trade places in
+// the thing kind (a sun hat and a warm coat on the sunny and the snowy day; an umbrella and a kite on the rainy and the windy day).
 const ON2_YN_ASK = {
   rainy: { ask: 'Is it raining in this picture?', would: ['it is raining', 'it is not raining'], yes: ['Rain is falling from dark clouds.', 'rain is falling'], no: ['There is no rain falling.', 'no rain is falling'] },
   snowy: { ask: 'Is it snowing in this picture?', would: ['it is snowing', 'it is not snowing'], yes: ['Snow is falling on the ground.', 'snow is falling'], no: ['There is no snow falling.', 'no snow is falling'] },
   windy: { ask: 'Is it windy in this picture?', would: ['it is windy', 'it is not windy'], yes: ['The wind is blowing the leaves.', 'the wind is blowing the leaves'], no: ['Nothing is blowing in the wind.', 'nothing is blowing in the wind'] },
+  cloudy: { ask: 'Is it cloudy in this picture?', would: ['it is cloudy', 'it is not cloudy'], yes: ['Gray clouds cover the sky.', 'gray clouds cover the sky'], no: ['The sky has no clouds.', 'the sky has no clouds'] },
   sunny: { ask: 'Is the sun shining in this picture?', would: ['the sun is shining', 'the sun is not shining'], yes: ['The sun shines in a blue sky.', 'it shines in a blue sky'], no: null } };
-// What covers the sun on each day a child is told it is not shining, by how dark its clouds are (ON2_LOOK).
-const ON2_COVERED = ON2_WEATHERS.filter((x) => ON2_LOOK[x].clouds !== 'none' && !ON2_LOOK[x].sun);
+// What covers the sun on a day it does not shine, by how dark that day's clouds are (ON2_LOOK).
 const on2Cover = (w) => `${ON2_LOOK[w].clouds} clouds cover the sky`;
-const ON2_YN_OTHER = { sunny: ON2_COVERED, windy: ON2_WEATHERS.filter((x) => x !== 'windy'), rainy: [...ON2_WEATHERS.filter((x) => x !== 'rainy'), 'windy'], snowy: [...ON2_WEATHERS.filter((x) => x !== 'snowy'), 'windy'] };
-function on2YesNoWeather(rng) { const ask = pick(rng, Object.keys(ON2_YN_ASK)); const yes = rng() < 0.5; const drawn = yes ? ask : pick(rng, ON2_YN_OTHER[ask]);
+// The pairs of days: each day in two or three of them, and each pair drawn as often as the next.
+export const ON2_YN_PAIRS = [['rainy', 'snowy'], ['rainy', 'windy'], ['snowy', 'windy'], ['sunny', 'rainy'], ['sunny', 'snowy'], ['sunny', 'cloudy'], ['windy', 'cloudy']];
+function on2YesNoWeather(rng) { const pair = pick(rng, ON2_YN_PAIRS); const ask = pick(rng, pair); const drawn = pick(rng, pair); const yes = ask === drawn;
   const A = ON2_YN_ASK[ask]; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes'; const sign = yes ? A.yes : A.no || [`${on2Cap(on2Cover(drawn))}.`, on2Cover(drawn)];
-  return { type: 'choice', story: null, prompt: A.ask, choices: yesNo(rng), answer, aboutWords: [`on2 yesno weather ${ask}`], ...acrossBanks('yesno', ON2_P3, [`looks ${drawn}`, `day ${drawn}`]),
+  return { type: 'choice', story: null, prompt: A.ask, choices: yesNo(rng), answer, aboutWords: [`on2 yesno weather ${ask}`], ...acrossBanks('yesno', ON2_P3, [`looks ${drawn}`, `day ${drawn}`], pair.flatMap((w) => [`looks ${w}`, `day ${w}`])),
     explain: `${answer}. ${sign[0]}`, visual: { kind: 'weather', show: drawn }, explainVisual: null,
     whyNot: { [wrong]: { name: wrong, why: `would mean ${A.would[yes ? 1 : 0]} in the picture, but ${sign[1]}.` } }, alsoRight: [] }; }
 function on2YesNoSky(rng) { const ask = pick(rng, ['day', 'night']); const yes = rng() < 0.5; const drawn = yes ? ask : (ask === 'day' ? 'night' : 'day');
@@ -45280,10 +45313,12 @@ function on2YesNoSky(rng) { const ask = pick(rng, ['day', 'night']); const yes =
   return { type: 'choice', story: null, prompt: `Is it ${ask} in this picture?`, choices: yesNo(rng), answer, aboutWords: [`on2 yesno sky ${ask}`], ...acrossBanks('yesno', ON2_P3, [`sky ${drawn}`]),
     explain: `${answer}. ${on2Cap(how)}, so it is ${drawn}.`, visual: { kind: 'sky', show: pic }, explainVisual: null,
     whyNot: { [wrong]: { name: wrong, why: yes ? `would mean it is not ${ask} in the picture, but ${how}.` : `would mean it is ${ask} in the picture, but ${how}.` } }, alsoRight: [] }; }
+// The facts of one set of the thing kind: the day drawn, the day its thing is wrong for, and the thing each of the two days calls for.
+const on2ThingSet = (day) => { const days = [day, on2ItemNotFor(ON2_GOES[day])]; return days.flatMap((d) => [`goes ${ON2_GOES[d]}`, `day ${d}`]); };
 function on2YesNoThing(rng) { const item = pick(rng, ON2_ITEMS); const yes = rng() < 0.5; const day = yes ? on2ItemFor(item) : on2ItemNotFor(item); const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
-  return { type: 'choice', story: null, prompt: `Is ${ON2_A[item]} just right for this weather?`, choices: yesNo(rng), answer, aboutWords: [`on2 yesno thing ${item}`], ...acrossBanks('yesno', ON2_P3, [`goes ${item}`, `day ${day}`]),
-    explain: yes ? `Yes. ${on2Cap(ON2_A[item])} ${ON2_DOES[item]}.` : `No. ${on2Cap(ON2_A[item])} ${ON2_DOES[item]}, and this day is ${day}.`, visual: { kind: 'weather', show: on2DayBare(day) }, explainVisual: null,
-    whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${ON2_A[item]} is not just right for this weather, but it is.` : `would mean ${ON2_A[item]} is just right for this weather, but this day is ${day}.` } }, alsoRight: [] }; }
+  return { type: 'choice', story: null, prompt: `Is ${ON2_A[item]} just right for this weather?`, choices: yesNo(rng), answer, aboutWords: [`on2 yesno thing ${item}`], ...acrossBanks('yesno', ON2_P3, [`goes ${item}`, `day ${day}`], on2ThingSet(day)),
+    explain: yes ? `Yes. ${on2Cap(ON2_A[item])} ${ON2_DOES[item]}.` : `No. ${on2Cap(ON2_A[item])} ${ON2_DOES[item]}, and this day is ${on2DayLike(item, day)}.`, visual: { kind: 'weather', show: on2DayBare(day) }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${ON2_A[item]} is not just right for this weather, but this day is ${on2DayLike(item, day)}.` : `would mean ${ON2_A[item]} is just right for this weather, but this day is ${on2DayLike(item, day)}.` } }, alsoRight: [] }; }
 function on2YesNo3(rng) { const k = rng(); return k < 1 / 3 ? on2YesNoWeather(rng) : k < 2 / 3 ? on2YesNoSky(rng) : on2YesNoThing(rng); }
 // A season's tile: winter drawn with or without snow, half the time each (many places have snow in winter, and some hardly ever do).
 const on2SeasonTile = (rng, s) => `weather:${s === 'winter' ? pick(rng, ['winter', 'winter-snow']) : s}`;
@@ -45296,12 +45331,13 @@ const on2SeasonTile = (rng, s) => `weather:${s === 'winter' ? pick(rng, ['winter
 // so 45 makes each of the three on the screen the answer about equally often in the rounds a child meets, whichever season is missing. A reason says where the tapped
 // season comes, by the season on its other side from the answer, so it never names the answer: after a wrong tap on a season other than
 // the one asked about, an after question hears what that season comes before, and a before question hears what it comes after; a tap on
-// the season asked about hears the other side. Keyed by the way asked and the season.
+// the season asked about, or the last one heard, hears that no season comes right before or after itself (Spring does not come right before spring; pass ON's round two, reader C4: until then a tap on
+// spring under "Which season comes right before spring?" heard only that spring comes right before summer). Keyed by the way asked and the season.
 const ON2_HEARD_RUN = (s) => `Listen. ${on2Cap(on2Prev(s))}, then ${s}.`;
 function on2NextSeason(rng) { const way = pick(rng, ['after', 'before', 'run']); const s = pick(rng, ON2_SEASONS); const ans = way === 'before' ? on2Prev(s) : on2Next(s);
   const off = way === 'run' ? pick(rng, [s, on2Prev(s)]) : rng() < 0.45 ? on2Next(ans) : way === 'after' ? s : on2Next(s);
   const others = ON2_SEASONS.filter((x) => x !== ans && x !== off); const tiles = [ans, ...others].map((x) => [x, on2SeasonTile(rng, x)]);
-  const why = (t) => (way === 'before' ? (t === s ? `comes right before ${on2Next(t)}.` : `comes right after ${on2Prev(t)}.`) : (t === s ? `comes right after ${on2Prev(t)}.` : `comes right before ${on2Next(t)}.`));
+  const why = (t) => (way === 'before' ? (t === s ? `does not come right before ${s}.` : `comes right after ${on2Prev(t)}.`) : (t !== s ? `comes right before ${on2Next(t)}.` : `does not come right after ${s}.`));
   const prompt = way === 'after' ? `Which season comes right after ${s}?` : way === 'before' ? `Which season comes right before ${s}?` : 'Which season comes next?';
   return { type: 'choice', story: way === 'run' ? ON2_HEARD_RUN(s) : null, prompt, choices: shuffle(rng, tiles.map(([, c]) => c)), answer: tiles[0][1], aboutWords: [`on2 next ${way} ${s}`], ...acrossBanks('next', ['yesno'], [`after ${way === 'before' ? ans : s}`]),
     explain: way === 'before' ? `${on2Cap(ans)}. ${on2Cap(ans)} comes right before ${s}.` : `${on2Cap(ans)}. Right after ${s} comes ${ans}.`, visual: null, explainVisual: null,
@@ -45384,10 +45420,10 @@ const TX_STATE = [
   { year: '1876', event: 'Texas adopts its current constitution', why: 'Written after Reconstruction by people who wanted a weak government, it keeps the legislature part-time and the governor on a short leash. It is still in force, with hundreds of amendments.' },
 ];
 const TX_GROWTH = [
-  { year: '1867', event: 'The first cattle drives up the Chisholm Trail', why: 'Longhorns worth a few dollars in Texas sold for ten times that at the railhead in Abilene, Kansas. For twenty years cowboys walked herds north.' },
+  { year: '1867', event: 'The first cattle drives up the Chisholm Trail', why: 'Longhorns worth a few dollars in Texas sold for many times that once they rode the railroad north from Abilene, Kansas. For about twenty years, cowboys on horseback drove the herds there.' },
   { year: '1874', event: 'Barbed wire is patented', why: 'Joseph Glidden\'s cheap wire fenced the open range within a decade. The trail drives ended, and the ranch with a fence took their place.' },
   { year: '1900', event: 'The Galveston hurricane', why: 'On September 8 a storm drowned the island city and killed about 8,000 people, still the deadliest natural disaster in American history. Houston became the great port.' },
-  { year: '1901', event: 'Oil at Spindletop', why: 'A well near Beaumont blew a gusher 150 feet into the air for nine days. Texas oil had begun, and with it a new Texas economy.' },
+  { year: '1901', event: 'Oil at Spindletop', why: 'A well near Beaumont blew a gusher more than a hundred feet into the air for nine days. Texas oil had begun, and with it a new Texas economy.' },
 ];
 const TX_MODERN = [
   { year: '1961', event: 'NASA chooses Houston for its spacecraft center', why: 'The Manned Spacecraft Center, later renamed for Lyndon Johnson, made Houston the first word spoken from the moon in 1969.' },

@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-23 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 18041 clips, 2,488,275 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 342 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-23 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 18045 clips, 2,488,658 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 342 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 13482 | 1,472,534 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 13486 | 1,472,917 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 13735 | 1,504,187 |
+| Pre-K to grade 2 | 13739 | 1,504,570 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -104,7 +104,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 |---|---|
 | story title | 805 |
 | story | 5469 |
-| lesson line | 10383 |
+| lesson line | 10387 |
 | long story title | 106 |
 | long story | 858 |
 | next long story title | 4 |
@@ -3310,7 +3310,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 - S4512-1: [warmly] The big tree in the park was Mirabel's favorite. [calmly] One cool fall day, its leaves had turned orange and red, and they were falling.
 - S4512-2: [in a soft, wondering voice, calling out] Come back, leaves! said Mirabel. [calmly] She held one up to a low branch, but it fluttered down. [in a soft, wondering voice, worried] Is my tree broken, Grandpa? she asked.
-- S4512-3: [in a slow, gentle voice, kindly] No, said Grandpa, it is fall. Winter comes next here, and the tree will be bare, with no leaves. [calmly] Mirabel held her red leaf tight all the way home.
+- S4512-3: [in a slow, gentle voice, kindly] No, said Grandpa, it is fall. Winter comes here next, and the tree will be bare, with no leaves. [calmly] Mirabel held her red leaf tight all the way home.
 - S4512-4: [slowly] The sun went down, and the night came. [warmly] In the morning the sun came up again, and they walked back to the park.
 - S4512-5: [pause] [calmly] Mirabel stopped under the tree. [in a soft, wondering voice, thoughtful] Day and night take turns, she said, and the day comes back again and again. [in a soft, wondering voice, hopeful] Grandpa, do the leaves come back too?
 - S4512-6: [in a slow, gentle voice, warmly] Not these, said Grandpa, but new leaves will come. The seasons take turns here too. Spring, summer, fall and winter come, and then spring comes again.

@@ -152,7 +152,9 @@ const DEEP_GOLD = ((/const paperGold = \(\) => \(C\.mode === 'dark' \? '(#[0-9A-
 // as they were.
 // Since pass ON (engineer M1, its run alone on the merged tree of the pass's four science lessons, December 22, 2026) 3,398 drawings of 40
 // kinds (move and weather are new) and 1,240 drawings in 734 of More Info's sheets; the rest as they were.
-const FLOORS = { drawings: 3398, kinds: 40, diagrams: 2773, diagramKinds: 31, guides: 2377, boxes: 1240, sheets: 734, palette: 99, where: 220 };
+// Since pass ON's round one (fix engineer FL, its run alone on its copy, December 23, 2026) 3,400 drawings and 733 of More Info's sheets
+// (734), since the round's changed questions in the four science lessons open one box fewer, with every kind still read; the rest as they were.
+const FLOORS = { drawings: 3400, kinds: 40, diagrams: 2773, diagramKinds: 31, guides: 2377, boxes: 1240, sheets: 733, palette: 99, where: 220 };
 // A picture's fields that only place or size it (a pair's frame, a step's number, a lesson's caption) are no part of its drawing, and a
 // name's #2 only tells two of one picture apart.
 const LAYOUT = ['size', 'step', 'frame', 'snap', 'gap', 'grow', 'tight', 'align', 'caption', 'another'];

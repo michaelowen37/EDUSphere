@@ -2,7 +2,7 @@
 
 Generated 2026-12-23 by tools/review-ledger.mjs. What Mikey wants from the review is in docs/FABLE-REVIEW.md; this file is the work list, in order. To mark an item reviewed, add its key to "reviewed" in docs/review-status.json with the pass that did it (keys look like module:saving-investing-and-risk, course-story:econ-9, game:dots-kite, wonder:w-grown-the-rumor), then run the tool again.
 
-Reviewed to the full standard so far: 285 of 1735 items; first pass only (accuracy, punctuation, audio tags): 0 (834 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 497 Wonder questions). Colons today: 2172 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
+Reviewed to the full standard so far: 285 of 1741 items; first pass only (accuracy, punctuation, audio tags): 0 (834 modules with their lessons, stories and question banks, 106 long stories, 4 next long stories, 160 games and 503 Wonder questions). Colons today: 2172 in lessons and 1261 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
 
 ## 1. Every module, in review order (pre-K first, then up through college)
 
@@ -60,9 +60,9 @@ Reviewed to the full standard so far: 285 of 1735 items; first pass only (accura
 |  | PK3 | Very first steps | Care for the outdoors (`care-for-the-outdoors`) | 0 | Poor little nest (S4577) | 0 | p3-out-which, p3-out-where, p3-out-next, p3-out-yesno, p3-out-told |
 |  | PK3 | Very first steps | What can we build with? (`what-can-we-build-with`) | 0 | A tower for Giraffe (S4587) | 0 | p3-craft-made, p3-craft-can, p3-craft-need, p3-craft-make, p3-craft-yesno |
 |  | PK3 | Very first steps | Find a way to fix it (`find-a-way-to-fix-it`) | 0 | Zip went the paper (S4597) | 0 | p3-fixit-problem, p3-fixit-which, p3-fixit-worked, p3-fixit-next, p3-fixit-yesno |
-|  | PK3 | Very first steps | People I know (`people-i-know`) | 0 | none |  | p3-folk-which, p3-folk-same, p3-folk-photo, p3-folk-missing, p3-folk-yesno |
-|  | PK3 | Very first steps | Things my family does (`things-my-family-does`) | 0 | none |  | p3-fam-sort, p3-fam-have, p3-fam-day, p3-fam-with, p3-fam-yesno |
-|  | PK3 | Very first steps | At the store (`at-the-store`) | 0 | none |  | p3-shop-who, p3-shop-next, p3-shop-where, p3-shop-sells, p3-shop-yesno |
+|  | PK3 | Very first steps | People I know (`people-i-know`) | 0 | A cook on the fridge (S4607) | 0 | p3-folk-which, p3-folk-same, p3-folk-photo, p3-folk-missing, p3-folk-yesno |
+|  | PK3 | Very first steps | Things my family does (`things-my-family-does`) | 0 | A dish for the frog (S4612) | 0 | p3-fam-sort, p3-fam-have, p3-fam-day, p3-fam-with, p3-fam-yesno |
+|  | PK3 | Very first steps | At the store (`at-the-store`) | 0 | Puddles, here I come! (S4622) | 0 | p3-shop-who, p3-shop-next, p3-shop-where, p3-shop-sells, p3-shop-yesno |
 |  | PK3 | Very first steps | Places at school (`places-at-school`) | 0 | none |  | p3-school-which, p3-school-go, p3-school-do, p3-school-told, p3-school-yesno |
 |  | PK3 | Very first steps | Count to ten (`count-to-ten`) | 0 | The basket car (S4347) | 0 | p3-ten-after, p3-ten-missing, p3-ten-right, p3-ten-who, p3-ten-yesno |
 |  | PK3 | Very first steps | Quick look (`quick-look`) | 1 | Before they melt (S4357) | 0 | p3-quick-dots, p3-quick-mixed, p3-quick-things, p3-quick-shapes, p3-quick-yesno |
@@ -163,9 +163,9 @@ Reviewed to the full standard so far: 285 of 1735 items; first pass only (accura
 |  | PK4 | First steps | Use it again (`use-it-again`) | 0 | Too small for a foot (S4582) | 0 | p4-again-way, p4-again-bin, p4-again-become, p4-again-saves, p4-again-yesno |
 |  | PK4 | First steps | Tools to build with (`tools-to-build-with`) | 0 | The floppy barn (S4592) | 0 | p4-craft-tool, p4-craft-does, p4-craft-material, p4-craft-held, p4-craft-yesno |
 |  | PK4 | First steps | Plan it, build it, test it (`plan-build-test`) | 0 | The bridge that sagged (S4602) | 0 | p4-bridge-step, p4-bridge-next, p4-bridge-test, p4-bridge-change, p4-bridge-yesno |
-|  | PK4 | First steps | How families celebrate (`alike-and-different-families`) | 0 | none |  | p4-fam-whose, p4-fam-what, p4-fam-both, p4-fam-alike, p4-fam-yesno |
-|  | PK4 | First steps | What people need (`what-people-need`) | 0 | none |  | p4-basic-kind, p4-basic-now, p4-basic-why, p4-basic-not, p4-basic-yesno |
-|  | PK4 | First steps | Things we buy, help we pay for (`things-we-buy`) | 0 | none |  | p4-buy-which, p4-buy-who, p4-buy-what, p4-buy-from, p4-buy-yesno |
+|  | PK4 | First steps | How families celebrate (`alike-and-different-families`) | 0 | Two days on one blanket (S4617) | 0 | p4-fam-whose, p4-fam-what, p4-fam-both, p4-fam-alike, p4-fam-yesno |
+|  | PK4 | First steps | What people need (`what-people-need`) | 0 | A very full tent (S4627) | 0 | p4-basic-kind, p4-basic-now, p4-basic-why, p4-basic-not, p4-basic-yesno |
+|  | PK4 | First steps | Things we buy, help we pay for (`things-we-buy`) | 0 | Two things, one bag (S4632) | 0 | p4-buy-which, p4-buy-who, p4-buy-what, p4-buy-from, p4-buy-yesno |
 |  | PK4 | First steps | Hills, rivers and parks (`hills-rivers-and-parks`) | 0 | none |  | p4-land-which, p4-land-tell, p4-land-model, p4-land-mark, p4-land-yesno |
 |  | PK4 | First steps | Find it on a map (`find-it-on-a-map`) | 0 | none |  | p4-map-thing, p4-map-find, p4-map-where, p4-map-room, p4-map-yesno |
 |  | PK4 | First steps | Two flags and a promise (`our-flags-and-our-promise`) | 0 | none |  | p4-flag-which, p4-flag-look, p4-pledge-now, p4-pledge-hand, p4-flag-yesno |
@@ -1735,6 +1735,12 @@ Reviewed to the full standard so far: 285 of 1735 items; first pass only (accura
 |  | `w-early-are-hands-a-tool` | A tool helps us do a job. Are your hands a tool? |
 |  | `w-early-two-ways-to-fix-it` | A long tube can reach the ball under the couch. A long broom can too. Is one way the best way? |
 |  | `w-early-without-a-plan` | We draw a plan before we build. Can you make something good with no plan? |
+|  | `w-early-a-different-name` | Everyone has a name. If you had a different name, would you still be you? |
+|  | `w-early-start-a-tradition` | A tradition is what a family does again and again. Can you start a new one today? |
+|  | `w-early-did-the-bread-change` | On the shelf, the bread belongs to the store. You pay, and now it is yours. Did the bread change? |
+|  | `w-early-a-day-that-is-not-mine` | Your friend's family has a big family day, and they ask you to come. It is not your family's day. Can it be a little bit yours? |
+|  | `w-early-same-needs-far-away` | A child far away eats other food and wears other clothes. Does that child need the same things you need? |
+|  | `w-early-when-the-ride-is-over` | You can hold a good in your hands. A bus ride is a service. When the ride is over, do you still have anything? |
 |  | `w-growing-left-it-at-home` | You finished your homework and then left it at home. What would help next time? |
 |  | `w-growing-blamed-the-wrong-friend` | You blamed a friend for something, and then found out they did not do it. What now? |
 |  | `w-growing-one-small-lie` | You told a small lie to stay out of trouble, and now you have to keep remembering it. Was it worth it? |

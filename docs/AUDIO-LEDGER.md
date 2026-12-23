@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-23 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 20302 clips, 2,681,339 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 360 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-23 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 20359 clips, 2,692,236 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 366 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 15743 | 1,665,598 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 15800 | 1,676,495 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 15996 | 1,697,251 |
+| Pre-K to grade 2 | 16053 | 1,708,148 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -102,8 +102,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 | Kind | Clips |
 |---|---|
-| story title | 823 |
-| story | 5608 |
+| story title | 829 |
+| story | 5659 |
 | lesson line | 12487 |
 | long story title | 106 |
 | long story | 858 |
@@ -3510,6 +3510,75 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4602-5: [pause] [calmly] Tobias poked the strip, and it bent under one finger. [in a quiet, husky voice, thoughtful] It is too bendy, he said. [surprised] He pinched its long sides up and poked it again. Now it was hard to bend! Dad helped him press the folds.
 - S4602-6: [calmly] He had changed one thing, so he tested again. [delighted] He rolled the truck over the river to the other side, and the bridge held.
 - S4602-7: [slowly, warmly] A test that does not work is not bad. It tells us what to change.
+
+### A cook on the fridge (S4607, people-i-know)
+
+- S4607-1: [warmly] Margo found a picture on the fridge. [calmly] There she was at the table, with a tall stack of pancakes.
+- S4607-2: [curious] But who was that beside her? [calmly] Somebody stood there in a tall white hat and a big white jacket.
+- S4607-3: [in a high, chirpy voice, surprised] Mom, a cook came to our house! said Margo. I do not know him.
+- S4607-4: [in a soft, smiling voice, curious] Did one? asked Mom. [in a soft, smiling voice, gently] Look at the face and the hair, not at the clothes.
+- S4607-5: [pause] [slowly] So Margo looked again, very close. [calmly] Under the tall hat, she saw bright red hair. [warmly] She saw a big red beard, and a smile she knew very well.
+- S4607-6: [in a high, chirpy voice, delighted] That is Dad! she shouted. It is Dad in a cook's hat!
+- S4607-7: [calmly] Just then, Dad walked in wearing his old green sweater. Margo held the picture up beside him. [cheerful] He had the same hair, the same beard and the same big smile.
+- S4607-8: [in a soft, smiling voice, playful] But somebody is not in this picture, said Mom. Who is it? [calmly] Margo looked one more time, and then she laughed out loud. [in a high, chirpy voice, joyful] You, Mom! she said. You took the picture!
+- S4607-9: [slowly, warmly] We know people by their faces and by their names. The clothes can be different, and Dad is still Dad!
+
+### A dish for the frog (S4612, things-my-family-does)
+
+- S4612-1: [warmly] Every Friday night was soup night at Julian's house. [cheerful] They ate bean soup in fuzzy slippers, and Grandpa played his harmonica.
+- S4612-2: [calmly] One Friday, a little green frog hopped in at the back door. [playful] Hop, hop, hop, right past the table! [warmly] Julian laughed and laughed, and Mama let it back out.
+- S4612-3: [calmly] The next Friday, Julian set a dish of water by the back door. [in a small, sweet voice, hopeful] It is for the frog, he said. He comes to soup night.
+- S4612-4: [calmly] The soup was warm and good, and Grandpa played. [slowly] Julian watched and watched the door, but no frog hopped in. [sadly] His lip began to shake.
+- S4612-5: [pause] [calmly] Grandpa put his harmonica down. [in a deep, crinkly voice, gently] How many times did the frog come? he asked. [in a small, sweet voice, sadly] One time, said Julian.
+- S4612-6: [in a deep, crinkly voice, curious] And how many soup nights have we had? asked Grandpa. [calmly] Julian held up his fingers, and soon he ran out of them.
+- S4612-7: [in a small, sweet voice, surprised] So many! he said. We do soup night again and again! [in a small, sweet voice, thoughtful] The frog was only one time.
+- S4612-8: [cheerful] So Grandpa played, and Julian danced in his fuzzy slippers. [warmly] He left the dish by the door, just in case.
+- S4612-9: [slowly, warmly] What a family does again and again is called a tradition. A frog at supper came only one time.
+
+### Two days on one blanket (S4617, alike-and-different-families)
+
+- S4617-1: [warmly] Clara and Hassan spread a blanket in the yard. [in a bright, bubbly voice, eager] We can play big family day! said Clara. [calmly] Her bear and his rabbit sat down to eat.
+- S4617-2: [in a bright, bubbly voice, cheerful] First we eat corn cakes, said Clara, and my uncle plays the fiddle. [in a quick, sure voice, firmly] No, said Hassan. First we eat stuffed peppers, and my grandma shakes her tambourine.
+- S4617-3: [in a bright, bubbly voice, firmly] We all wear yellow ribbons, said Clara. [in a quick, sure voice, firmly] We wear our new vests, said Hassan, [calmly] and he folded his arms. They frowned. [curious] Whose way was the right way?
+- S4617-4: [pause] [calmly] Clara's dad was hanging the wash close by. [in a low, easy voice, curious] Is anything the same on both of your days? he asked.
+- S4617-5: [slowly] Clara thought hard. [in a bright, bubbly voice, thoughtful] After we eat, everybody dances, she said.
+- S4617-6: [calmly] Hassan's eyes went wide. [in a quick, sure voice, surprised] We dance too! he said. And then my grandpa tells us a story about when he was little. [in a bright, bubbly voice, delighted] So does my nana! said Clara.
+- S4617-7: [cheerful] So they set out pretend corn cakes and pretend peppers, side by side. [joyful] Then the bear, the rabbit and the two friends danced until the blanket was a big mess.
+- S4617-8: [slowly, warmly] Some things they do are different, and some are the same. Every family's day is a little different, and that is okay.
+
+### Puddles, here I come! (S4622, at-the-store)
+
+- S4622-1: [warmly] Lydia's feet had grown again. [calmly] Her rain boots pinched, so she and Grandma went to the shoe store.
+- S4622-2: [calmly] Lydia saw them right away, a pair of shiny red boots. [in a big, bouncy voice, delighted] I choose these! she said, [calmly] and Grandma helped her pull them on.
+- S4622-3: [playful] Stomp, stomp, stomp! [calmly] Lydia marched off toward the door in her new boots, singing as she went. [in a big, bouncy voice, joyful] Puddles, here I come!
+- S4622-4: [in a warm, slow voice, gently] Wait for me, said Grandma, [calmly] and she took Lydia's hand. [in a warm, slow voice, curious] Whose boots are those? [in a big, bouncy voice, proud] Mine, said Lydia, because I chose them!
+- S4622-5: [in a warm, slow voice, gently] You did choose them, said Grandma. What comes next? [pause] [slowly] Lydia looked back at the store helper, who stood by the counter. [in a big, bouncy voice, surprised] Oh! she said. We did not pay!
+- S4622-6: [in a warm, slow voice, gently] Until we pay, they still belong to the store, said Grandma. [calmly] So she gave Lydia the money, and Lydia gave it to the store helper. He put her old boots in a bag.
+- S4622-7: [in a big, bouncy voice, hopeful] Now are they mine? asked Lydia. [in a warm, slow voice, warmly] Now they are yours, said Grandma. [cheerful] Lydia held Grandma's hand all the way home, and she stomped in every puddle on the sidewalk.
+- S4622-8: [slowly, warmly] A customer is a person who buys something! First we choose, next we pay, and last we take it home.
+
+### A very full tent (S4627, what-people-need)
+
+- S4627-1: [warmly] Rain tapped on the window, so Marcel and Nana put up a tent in the living room. [calmly] Tonight they would camp inside.
+- S4627-2: [in a merry, crackly voice, cheerful] Pack what you need, said Nana, [calmly] so Marcel packed. [playful] In went his robot, his dump truck, his dinosaur and his big bouncy ball, and the tent was full!
+- S4627-3: [calmly] Marcel squeezed in beside the ball. All that packing had made him thirsty, and he looked at his robot. [thoughtful] The robot had no water.
+- S4627-4: [pause] [calmly] He pushed the ball out and carried in his water bottle. [playful] Then his tummy rumbled, and the dinosaur was no help. [calmly] Out it went, and Nana passed in a jam sandwich.
+- S4627-5: [calmly] The floor felt cold. [warmly] Out went the dump truck, and in came his warm, fuzzy sweater.
+- S4627-6: [calmly] Nana peeked in. [in a merry, crackly voice, curious] That is not much, she said. [in a soft, husky voice, proud] It is what I need, said Marcel. Water, food and clothing!
+- S4627-7: [calmly] Nana pointed up, where the rain drummed on the roof. [in a soft, husky voice, delighted] And shelter! he said.
+- S4627-8: [in a merry, crackly voice, curious] What about your robot? asked Nana. [in a soft, husky voice, warmly] He is just for fun, said Marcel, [calmly] and he hugged the robot. [in a soft, husky voice, cheerful] But fun can come too.
+- S4627-9: [slowly, warmly] A need is something we must have to live and grow. A toy is fun, but it is not a need.
+
+### Two things, one bag (S4632, things-we-buy)
+
+- S4632-1: [warmly] The chain on Imani's bike kept slipping off. [calmly] So she and her uncle walked it to the bike shop, and a woman there fixed it. Uncle paid her.
+- S4632-2: [calmly] On the way home, they stopped for bananas. [cheerful] Uncle paid for those too, and into a paper bag they went.
+- S4632-3: [calmly] Grandpa was waiting on the porch. [in a clear, lively voice, proud] We paid for two things! said Imani. [calmly] She tipped the bag over, and out came the bananas.
+- S4632-4: [slowly] Imani shook the bag, and then she looked inside it, all the way to the bottom. [in a clear, lively voice, puzzled] Where is the other thing? she asked. We paid two times!
+- S4632-5: [pause] [calmly] Uncle only smiled. [in a low, cheerful voice, curious] What did we pay for at the bike shop? he asked. [calmly] Imani put on her helmet, and she pedaled across the yard. The chain stayed on!
+- S4632-6: [in a clear, lively voice, delighted] It is not a thing at all! she called. We paid for the fixing!
+- S4632-7: [in a low, cheerful voice, warmly] That is called a service, said Uncle, because it is work someone does for us. [calmly] Grandpa held up a banana. [in a deep, gentle voice, playful] This is a good, since we can hold it, he said. Who will use it? [in a clear, lively voice, joyful] Me! said Imani.
+- S4632-8: [slowly, warmly] A consumer is a person who uses or buys goods and services. Uncle bought them, and Imani used them!
 
 ### The glitter (S1226, washing-hands)
 

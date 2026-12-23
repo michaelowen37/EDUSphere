@@ -7332,7 +7332,7 @@ function PREK3_MODULES() { return [
       example: { kind: 'needs', show: 'plant.pour', caption: 'A plant needs water, so we water it.' },
       // P274 paints Laila watering the plant on the sill with Nasir and their mom, on the first line, which names all three (docs/ART-REQUESTS.md).
       // Until it is painted, the line's drawing of the plant getting water shows.
-      pictures: [{ serial: 'P274', alt: 'A small girl with dark brown hair in two low puffs tied with yellow bands and olive skin in a turquoise t-shirt, holding a little green watering can in both hands and watering a leafy plant in a clay pot on a low windowsill, her big brother standing on her other side with one hand under the can, a boy about nine with thick wavy dark brown hair and olive skin in a mustard-yellow shirt, her mom kneeling right beside her, a woman with olive skin, her hair covered by a rose-pink headscarf, in a navy-blue blouse, all three smiling', step: 0 }],
+      pictures: [{ serial: 'P274', alt: 'A small girl with a dark brown pixie cut held by a yellow clip and olive skin in a turquoise t-shirt, holding a little green watering can in both hands and watering a leafy plant in a clay pot on a low windowsill, her big brother standing on her other side with one hand under the can, a boy about nine with thick wavy dark brown hair and olive skin in a mustard-yellow shirt, her mom kneeling right beside her, a woman with her dark hair under a rose-pink headscarf and olive skin in a navy-blue blouse, all three smiling', step: 0 }],
       script: [
         { say: 'Laila, her big brother Nasir and their mom water the plant. A plant that lives with us needs our help, and a grown-up helps us each time!', show: { kind: 'needs', show: 'plant.pour' } },
         { say: 'When the soil is dry, the plant droops. What does the plant need now? The water! When it gets water, we wait, and soon the plant stands up tall.', show: { kind: 'pair', full: true, a: { kind: 'needs', show: 'plant.dry' }, b: { kind: 'needs', show: 'plant.wet' } } },
@@ -7352,7 +7352,7 @@ function PREK3_MODULES() { return [
         // The yes or no kind, its three ways.
         { say: 'Does the dog need food now? No! The orange food bowl is full of food. Does the dog need water now? Yes! The blue water bowl is empty, with no water in it.', show: { kind: 'needs', show: 'dog.nowater' } },
         { say: 'Does the plant need water now? No! Is the soil in the pot wet? Yes! The soil is dark and wet, so the plant stands up tall. Does this need food or water? Yes! A plant needs water to stand up tall.', show: { kind: 'needs', show: 'plant.wet' } },
-        { say: 'Is this a toy? Yes! A ball is a toy, so it does not eat or drink. Does this need food or water? No, a ball needs no food and no water at all!', show: { kind: 'needs', show: 'ball' } },
+        { say: 'Is this a toy to play with? Yes! A ball is a toy, so it does not eat or drink. Does this need food or water? No, a ball needs no food and no water at all!', show: { kind: 'needs', show: 'ball' } },
         // The told kind: what fills a bowl and what empties it, and a plant with no water.
         { say: 'Listen. The rabbit eats all its food. Which picture shows the food bowl now? The empty bowl! The food is all gone, so the rabbit needs food again.', show: { kind: 'pair', full: true, a: { kind: 'needs', show: 'rabbit.full' }, b: { kind: 'needs', show: 'rabbit.nofood' } } },
         { say: 'Listen. Nobody waters the plant for many days. Which picture shows the plant now? The dry plant! It droops, and we can help it.', show: { kind: 'pair', full: true, a: { kind: 'needs', show: 'plant.wet' }, b: { kind: 'needs', show: 'plant.dry' } } },
@@ -11858,7 +11858,7 @@ function PREK_MODULES() { return [
       example: { kind: 'needs', show: 'row.bird.water.food.air.nest', caption: 'A bird needs water, food, air and a nest for its shelter.' },
       // P275 paints Thiago and his mom watching a bird drink at a stone birdbath in the park, on the first line, which names the bird and the
       // water (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the bird drinking shows.
-      pictures: [{ serial: 'P275', alt: 'A small boy with a short bushy brown afro and golden-brown skin in a sky-blue striped t-shirt, crouching in a park with his hands on his knees and watching a little blue bird drink from a low stone birdbath a few steps away, his mom crouching right beside him with one hand on his back, a woman with a long dark braid over one shoulder and golden-brown skin in a coral-red blouse, both smiling quietly', step: 0 }],
+      pictures: [{ serial: 'P275', alt: 'A small boy with short straight brown hair and golden-brown skin in a sky-blue striped t-shirt, crouching in a park with his hands on his knees and watching a little blue bird drink from a low stone birdbath a few steps away, his mom crouching right beside him with one hand on his back, a woman with long loose brown hair and golden-brown skin in a coral-red blouse, both smiling quietly', step: 0 }],
       script: [
         { say: 'Thiago and his mom stay very still and watch a bird in the park. What is the bird drinking? Water! A bird needs water.', show: { kind: 'needs', show: 'bird.drink' } },
         { say: 'A need is something a living thing must have to live and grow. Animals and people have four needs. A child needs water, food, air and shelter, like a house.', show: { kind: 'needs', show: 'row.child.water.food.air.house' } },
@@ -45608,6 +45608,7 @@ export const oo5Nouns = (v) => { const s = v && typeof v.show === 'string' ? oo5
 const OO5_P3 = ['need', 'gentle', 'which', 'told']; const OO5_P4 = ['give', 'missing', 'three', 'shelter'];
 const oo5Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const oo5T = (t) => `needs:${t}`;
+const oo5Yes = (yes, say) => `${yes ? 'Yes' : 'No'}. ${say}`;
 const oo5Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key], ...o.across,
   explain: o.explain, visual: o.show ? { kind: 'needs', show: o.show } : null, explainVisual: null,
   whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
@@ -45617,11 +45618,12 @@ const oo5Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.
 export const OO5_NEED_ROWS = [...OO5_PETS.map((x) => [`${x}.nowater`, 'jug', 0.9]), ['plant.dry', 'jug', 0.9], ...OO5_PETS.map((x) => [`${x}.nofood`, 'scoop', 4 / 3]), ...OO5_PETS.map((x) => [`${x}.sleepy`, 'bed', 4 / 3])].map(([show, ans, w]) => ({ show, ans, w }));
 const oo5Weighed = (rng, rows) => { const tot = rows.reduce((s, r) => s + (r.w || 1), 0); let x = rng() * tot; for (const r of rows) { x -= r.w || 1; if (x < 0) return r; } return rows[rows.length - 1]; };
 const OO5_NEED_SAY = { jug: 'The water bowl is empty.', scoop: 'The food bowl is empty.' };
+const oo5NeedSay = (who, t) => (who === 'plant' ? 'The soil is dry, and the plant droops.' : t === 'bed' ? `The ${who} is sleepy, and both bowls are full.` : OO5_NEED_SAY[t]);
 const oo5NeedWhy = (t, who) => (who === 'plant' ? { scoop: 'is for a pet. A plant does not eat.', bed: 'is for a pet. A plant does not sleep in a bed.' }[t]
   : { jug: 'is for the water bowl, and the water bowl is full.', scoop: 'is for the food bowl, and the food bowl is full.', bed: `is for a sleepy pet, and the ${who} is awake.` }[t]);
 function oo5Need(rng) { const r = oo5Weighed(rng, OO5_NEED_ROWS); const who = r.show.split('.')[0];
   return oo5Ask(rng, { prompt: `What does the ${who} need now?`, show: r.show, answer: oo5T(r.ans), key: `oo5 need ${who} ${r.ans}`, across: acrossBanks('need', ['yesno'], [`shows ${r.show}`]),
-    explain: `${oo5Cap(oo5Name(r.ans))}. ${who === 'plant' ? 'The soil is dry, and the plant droops.' : r.ans === 'bed' ? `The ${who} is sleepy, and both bowls are full.` : OO5_NEED_SAY[r.ans]}`,
+    explain: `${oo5Cap(oo5Name(r.ans))}. ${oo5NeedSay(who, r.ans)}`,
     wrong: ['jug', 'scoop', 'bed'].filter((t) => t !== r.ans).map((t) => [oo5T(t), oo5Cap(oo5Name(t)), oo5NeedWhy(t, who)]) }); }
 // Which cat can we pet, if a grown-up says yes? Which cat do we leave alone now? (pre-K 3) The same pet awake, and asleep or eating; each
 // asked half the time, so neither picture is right more often. Keyed by the way asked and the pet.
@@ -45650,8 +45652,8 @@ function oo5YesNo3(rng) { const k = Math.floor(rng() * 3); const yn = (o) => oo5
     return yn({ prompt: `Does the ${who} need ${ask} now?`, show, yes, key: `oo5 yesno ${who} ${ask}`, set: [`${who}.nofood`, `${who}.nowater`], explain: yes ? `Yes. The ${ask} bowl is empty.` : `No. The ${ask} bowl is full.`,
       why: yes ? `would mean the ${who} has ${ask}, but the ${ask} bowl is empty.` : `would mean the ${who} has no ${ask}, but the ${ask} bowl is full.` }); }
   const live = pick(rng, OO5_LIVE3); const toy = pick(rng, OO5_TOYS); const need = rng() < 0.5; const show = rng() < 0.5 ? live : toy; const alive = show === live; const yes = need === alive; const name = oo5Name(show.split('.')[0]).slice(4);
-  return yn({ prompt: need ? 'Does this need food or water?' : 'Is this a toy?', show, yes, key: `oo5 yesno ${need ? 'this' : 'toy'} ${show}`, set: [live, toy], explain: `${yes ? 'Yes' : 'No'}. ${alive ? oo5LiveSay(show) : `A ${name} is a toy, so it does not eat or drink.`}`,
-    why: need ? (yes ? `would mean it needs no food and no water, but a ${name} needs ${name === 'plant' ? 'water' : 'both'}.` : `would mean it needs food or water, but a ${name} is a toy.`) : yes ? `would mean this is no toy, but a ${name} does not eat or drink.` : `would mean this is a toy, but a ${name} needs ${name === 'plant' ? 'water' : 'food and water'}.` }); }
+  return yn({ prompt: need ? 'Does this need food or water?' : 'Is this a toy to play with?', show, yes, key: `oo5 yesno ${need ? 'this' : 'toy'} ${show}`, set: [live, toy], explain: oo5Yes(yes, alive ? oo5LiveSay(show) : `A ${name} is a toy, so it does not eat or drink.`),
+    why: need ? (yes ? `would mean it needs no food and no water, but a ${name} needs ${name === 'plant' ? 'water' : 'both'}.` : `would mean it needs food or water, but a ${name} is a toy.`) : yes ? 'would mean this is no toy to play with, but it does not eat or drink.' : `would mean this is a toy to play with, but a ${name} needs ${name === 'plant' ? 'water' : 'food and water'}.` }); }
 // Listen. The dog eats all its food. Which picture shows the food bowl now? (pre-K 3) What care does, and what comes round again: a bowl
 // filled or emptied, a plant watered or not, the picture after what is heard beside the one before it. Every story has its way back, so each
 // picture is right as often as it is shown. Keyed by who, what and which way.
@@ -45732,13 +45734,13 @@ export const OO5_NO_SHELTER = ['ball', 'toycar'];
 function oo5YesNo4(rng) { const k = Math.floor(rng() * 3); const yes = rng() < 0.5; const yn = (o) => oo5Ask(rng, { ...o, yes, across: acrossBanks('yesno', OO5_P4, o.says, o.set) });
   if (k === 0) { const live = pick(rng, ['dog', 'bird', 'bear', 'plant']); const thing = pick(rng, OO5_NOT_LIVING); const x = yes ? live : thing; const n = oo5Name(x).slice(4);
     return yn({ prompt: 'Does this need water and air?', show: x === 'plant' ? 'plant.wet' : yes ? `${x}.awake` : x, key: `oo5 yesno living ${x}`, says: [`living ${x}`], set: [`living ${live}`, `living ${thing}`], explain: yes ? `Yes. A ${n} needs water and air to live and grow.` : `No. A ${n} is not living, so it needs no water and no air.`,
-      why: yes ? `would mean it needs no water and no air, but a ${n} needs water and air to live.` : `would mean it needs water and air, but a ${n} is not living.` }); }
+      why: yes ? `would mean it needs no water and no air, but a ${n} is living.` : `would mean it needs water and air, but a ${n} is not living.` }); }
   if (k === 1) { const home = pick(rng, OO5_SHELTERS); const other = pick(rng, OO5_NO_SHELTER); const x = yes ? home : other; const n = oo5Name(x);
     return yn({ prompt: 'Is this a shelter?', show: x, key: `oo5 yesno shelter ${x}`, says: yes ? [`shelter ${home}`] : [], set: OO5_SHELTERS.map((h) => `shelter ${h}`), explain: yes ? `Yes. ${OO5_GIVE_SAY[home]}` : `No. ${oo5Cap(n)} is not a safe place to live.`,
       why: yes ? `would mean this is no shelter, but ${n} is a safe place to live.` : `would mean this is a shelter, but nobody can live in ${n}.` }); }
   const who = pick(rng, ['dog', 'bird', 'bear', 'plant']); const all = oo5NeedsOf(who); const gone = pick(rng, all); const word = OO5_SHELTERS.includes(gone) ? 'shelter' : gone; const many = who === 'plant' ? 'three' : 'four'; const askAll = rng() < 0.5; const full = askAll === yes;
   return yn({ prompt: askAll ? `Does the ${who} have all ${many} needs here?` : `Is a need of the ${who} missing here?`, show: oo5Row(who, full ? null : gone), key: `oo5 yesno row ${askAll ? 'all' : 'missing'} ${who}`, says: [`row ${who}`], set: [`row ${who}`],
-    explain: `${yes ? 'Yes' : 'No'}. ${full ? `${oo5Cap(oo5List(all.map((t) => (OO5_SHELTERS.includes(t) ? 'shelter' : t))))} are all here.` : `The ${word} is missing.`}`,
+    explain: oo5Yes(yes, full ? `${oo5Cap(oo5List(all.map((t) => (OO5_SHELTERS.includes(t) ? 'shelter' : t))))} are all here.` : `The ${word} is missing.`),
     why: full ? 'would mean a need is missing, but the row has no empty space.' : 'would mean all the needs are here, but the row has an empty space.' }); }
 Object.assign(GENERATORS, {
   'p3-care-need': (rng) => oo5Need(rng), 'p3-care-gentle': (rng) => oo5Gentle(rng), 'p3-care-which': (rng) => oo5Which(rng), 'p3-care-yesno': (rng) => oo5YesNo3(rng), 'p3-care-told': (rng) => oo5Told(rng),

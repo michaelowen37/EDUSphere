@@ -146,8 +146,8 @@ function codeSpellings(code) {
   const last = c.slice(c.lastIndexOf(' ') + 1);
   return last !== c && /\d/.test(last) && /[^\d]/.test(last) ? [c, last] : [c];
 }
-// The words in the brackets that open at the start of text, brackets inside them kept, or '' where none opens there.
-function openingBrackets(text) {
+// The words in the parentheses that open at the start of text, those inside them kept, or '' where none opens there.
+function openingParens(text) {
   if (text[0] !== '(') return ''; let deep = 0;
   for (let i = 0; i < text.length; i++) { if (text[i] === '(') deep += 1; else if (text[i] === ')') { deep -= 1; if (!deep) return text.slice(0, i + 1); } }
   return text;
@@ -174,7 +174,7 @@ export function citedAs(line, code, words = '') {
   if (/^ in part\b/.test(after)) return 'part';
   // A note after the standard's words that speaks of this lesson limits the claim too ("...; the digraphs sh, ch and th are taught here,
   // and blends and trigraphs are earmarked"), the form grade 1's lines had before "in part".
-  const own = openingBrackets(after.replace(/^ /, ''));
+  const own = openingParens(after.replace(/^ /, ''));
   const note = own.includes('; ') ? own.slice(own.indexOf('; ')) : '';
   if (/\b(?:here|earmarked|this lesson|the lesson)\b/.test(note)) return 'part';
   // Pre-K's form: "in part" stands after the words, before the next code. "each in part" speaks for every code of its run.
@@ -185,7 +185,7 @@ export function citedAs(line, code, words = '') {
     if (/, each in part,/.test(mine)) return 'part';
     if (/, in part,/.test(mine)) return first ? 'part' : 'whole';   // "A and B, in part" speaks for B alone; for both, a line says each
     if (next < 0 || !/^[\s,]*(?:and )?$/.test(mine)) return 'whole';
-    const step = after.search(NEXT_PREK_CODE); const code2 = after.slice(step).match(NEXT_PREK_CODE)[0]; const rest = after.slice(step + code2.length); const words2 = openingBrackets(rest.replace(/^ /, ''));
+    const step = after.search(NEXT_PREK_CODE); const code2 = after.slice(step).match(NEXT_PREK_CODE)[0]; const rest = after.slice(step + code2.length); const words2 = openingParens(rest.replace(/^ /, ''));
     after = rest.slice(words2.length ? words2.length + 1 : 0);
   }
 }

@@ -4675,7 +4675,7 @@ export function dotsTooClose(points, gap = DOT_GAP) {
 }
 // A pre-K screen is grouped by the skill being practised rather than by subject: a three-year-old
 // knows what colors are, not what mathematics is. Every other grade groups by subject as before.
-export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Finding out', 'Living things', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Finding out: pass OO (engineer EA1, VI.A.1's simple science tools, after Moving)   // Finding out: pass OO (VI.A's scientific inquiry, after Moving)   // Finding out: pass OO (engineer EA3, VI.A.3's simple investigations, after Moving)   // Living things: pass OO (engineer EA4, VI.C.2's babies that grow up and lives in order, after Moving)   // Living things: pass OO (engineer EA5, VI.C.3's care and needs of plants and animals, after Moving)   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
+export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Finding out', 'Living things', 'Building', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Building: pass OO (engineer EB3, VI.E.1's building with materials and tools, after Living things, or after Our Earth where that stands)   // Finding out: pass OO (engineer EA1, VI.A.1's simple science tools, after Moving)   // Finding out: pass OO (VI.A's scientific inquiry, after Moving)   // Finding out: pass OO (engineer EA3, VI.A.3's simple investigations, after Moving)   // Living things: pass OO (engineer EA4, VI.C.2's babies that grow up and lives in order, after Moving)   // Living things: pass OO (engineer EA5, VI.C.3's care and needs of plants and animals, after Moving)   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
 // The experiments that belong under a lesson: those marked with its module id.
 export function experimentsForModule(moduleId) { return Object.values(EXPERIMENTS).flat().filter((e) => e.moduleId === moduleId); }
 // The play clock by age, the one place its numbers live: a coloring page or a game runs for playSecondsFor and then rests for
@@ -7593,6 +7593,61 @@ function PREK3_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.C.3 (explores caring for plants or animals with adult support.), in part, since the lesson teaches what a plant and a pet that live with people need from us, water for a plant whose soil is dry, food and clean water for a dog, a cat or a rabbit whose bowl is empty, a soft bed in a quiet place for a sleepy one, and a soft, gentle hand, with a grown-up each time, that we ask a grown-up first, never touch an animal we do not know, never pet one while it eats or sleeps, and wash our hands after, and that a toy needs no food and no water, and asks the child what a pet or a plant needs now, which pet we can pet and which we leave alone, which one needs food or water and which needs none, yes or no about a need, and which picture shows a bowl or a plant after a story heard, with a turn of the child\'s own to feel a plant\'s soil with a grown-up and water it when it is dry, while the child\'s own caring for a plant or an animal with a grown-up, which the app cannot see, waits (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes, by sight, a plant dry and wet and a pet beside a full or an empty bowl, while the other senses, the descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
     generators: ['p3-care-need', 'p3-care-gentle', 'p3-care-which', 'p3-care-yesno', 'p3-care-told'],
+  },
+  // What can we build with? (pass OO, engineer EB3; TEA's 2027 recommendations, PK3 VI.E.1, "explores a variety of materials to build or
+  // create.", in part, with Head Start's P-SCI 1 at 36 to 48 months, in part; the lead's brief, engineer EB3's words). In plain terms: five
+  // things a three-year-old has at home or in class each do something of their own, and that is what we build with them. A block is hard and
+  // stacks up tall, a cardboard box is stiff and makes a house to sit in, paper is thin and bends and folds, play dough is soft and changes
+  // shape when we press it, and a blanket is soft and goes over two chairs for a tent. It leaves tools and jobs to pre-K 4 (Tools to build
+  // with), the names of the block's and the box's shapes to the shapes lessons, and planning first to kindergarten (Ask, plan, build). Safety,
+  // on the lines a child hears: play dough is for hands and never for mouths, the blanket goes over the chairs with a grown-up, and nothing
+  // drawn is small. Every answer is read from the OO8 block (OO8_MADE, OO8_SETS3, OO8_PAIRS3), never written per question, and each way its
+  // banks ask is modeled on a line with the answer next. The child's own building, which the app cannot see, waits (EARMARKS E12), and the
+  // turn asks for it with a grown-up. Zadie and her uncle, a new name read against every early-years name, build in the painting, P280, on the
+  // first line. The turn, line 16, shows no picture; every other line shows what it names, drawn by OO8Craft (kind craft) in src/ui.jsx.
+  {
+    id: 'what-can-we-build-with',
+    skill: 'Building',
+    order: 54,
+    requiresWhy: 'What can we build with? says what blocks, boxes, paper, play dough and a blanket can do in its own lines, so it needs no lesson first.',
+    title: 'What can we build with?',
+    tagline: 'Blocks, boxes, paper, play dough and a blanket',
+    lesson: {
+      paragraphs: ['We can build with many things, and each one can do something different.',
+        'A block is hard. It does not bend, and blocks stack up into a tall tower. A cardboard box is stiff, and it keeps its shape, so a big one makes a house to sit in.',
+        'Paper is thin. It bends and folds, so it makes a fan or a crown. Play dough is soft, and it changes shape when we press it, so it makes a snail or a bowl. Play dough is for hands, never for mouths.',
+        'A blanket is soft, and it bends. Put it over two chairs with a grown-up, and it makes a tent.'],
+      keyIdea: 'Blocks stack up tall, a box keeps its shape, paper bends and folds, play dough changes shape, and a blanket makes a tent.',
+      example: { kind: 'craft', show: 'row.block.tower', caption: 'Blocks are hard, so they stack up into a tower.' },
+      // P280 paints Zadie and her uncle with all five on the rug, on the first line (docs/ART-REQUESTS.md). Until it is painted, the line's
+      // drawing of the blocks', the boxes', the paper's and the blanket's shows.
+      pictures: [{ serial: 'P280', alt: 'A small girl with black hair rolled into two little side swirls and warm brown skin in a sunflower-yellow jumper dress, kneeling on a living room rug and setting one big wooden block on top of a tower of three big wooden blocks, her uncle kneeling right beside her with one hand beside the tower, a man with black hair slicked back, a thick black beard and warm brown skin in an olive-green sweater, a big open cardboard box, two sheets of plain paper, a lump of purple play dough on a tray and a folded blue blanket on the rug near them, both smiling', step: 0 }],
+      script: [
+        { say: 'Zadie and her uncle build with a block, a box, paper and a blanket. They build with play dough too. What can each one do?', show: { kind: 'craft', show: 'row.block.box.paper.blanket' } },
+        { say: 'A block is hard. It does not bend, and it keeps its shape. Blocks stack up into a tall tower, or go side by side in a long wall.', show: { kind: 'craft', show: 'row.block.tower.wall' } },
+        { say: 'A box is stiff, and it keeps its shape. One big box makes a little house to sit in. Boxes in a row make a train for a teddy bear!', show: { kind: 'craft', show: 'row.box.house.train' } },
+        { say: 'Paper is thin, so it bends and folds. Fold it, and we make a fan. Bend it around a head, and we make a crown.', show: { kind: 'craft', show: 'row.paper.fan.crown' } },
+        { say: 'Play dough is soft. Press it with your fingers, and it changes shape! It makes a snail, or a bowl. Play dough is for hands, never for mouths.', show: { kind: 'craft', show: 'row.dough.snail.bowl' } },
+        { say: 'A blanket is big and soft, and it bends. With a grown-up, it goes over two chairs and makes a tent. Fold it, and it makes a cozy bed.', show: { kind: 'craft', show: 'row.blanket.tent.bed' } },
+        // The made kind, two of its answers, each with its answer next.
+        { say: 'What is the tower made of? The blocks! They are stacked up tall. What is the fan made of? The paper! See, it folds.', show: { kind: 'craft', show: 'row.tower.block.fan.paper' } },
+        // The can kind, each of its three ways of asking.
+        { say: 'Which one bends? The paper! It is thin. The block is hard, and it does not bend.', show: { kind: 'craft', show: 'row.paperb.blockb' } },
+        { say: 'Which one is good for a tall tower? The block! The blanket is soft, and it flops over.', show: { kind: 'craft', show: 'row.blockb.blanketb' } },
+        { say: 'Which one changes shape when we press it? The play dough! Which one stacks up tall? The box! A box is stiff, and it keeps its shape.', show: { kind: 'craft', show: 'row.doughb.boxb' } },
+        { say: 'Boxes stack up tall, like blocks. Paper is thin, so a tall tower of paper bends over. Play dough is soft and sticky, so it squishes down.', show: { kind: 'craft', show: 'row.boxc.blockc.paperc.doughc' } },
+        // The need kind and the make kind, each a question of its bank with its answer next.
+        { say: 'Zadie wants to make a tent over two chairs. Which one does she need? The blanket! The paper is too small to go over two chairs.', show: { kind: 'craft', show: 'row.tent.blanketc.paperc' } },
+        { say: 'What could we make with this? It is play dough, so the answer is the snail! We press it and roll it.', show: { kind: 'craft', show: 'row.dough.snail' } },
+        // The yes or no kind, its two ways.
+        { say: 'Does this bend? Yes! A blanket is soft, and it bends. Does this stack up tall? No! Is this good for a tall tower? No! The blanket flops over.', show: { kind: 'craft', show: 'blanket' } },
+        { say: 'Is this made of boxes? Yes! We see its stiff cardboard. Is this made of play dough? No! The train is made of boxes.', show: { kind: 'craft', show: 'train' } },
+        { say: 'Now you try, with your grown-up. Find a box, some paper or a blanket. What can it do? Build something with it, and tell what it is made of!', show: null },
+        { say: 'Blocks make a tower, a box makes a house, paper makes a fan, and a blanket makes a tent. We pick the one that can do the job!', show: { kind: 'craft', show: 'row.tower.house.fan.tent' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.E.1 (explores a variety of materials to build or create.), in part, since the lesson teaches what five materials a child builds with can do, a block that is hard, does not bend and stacks up tall, a cardboard box that is stiff and keeps its shape, paper that is thin and bends and folds, play dough that changes shape when we press it, and a blanket that is soft and goes over two chairs, and two things made of each, and asks the child what a thing is made of, which one bends, which one is good for a tall tower, which one changes shape when we press it, which one Zadie needs for what she wants to make, what we could make with one, and yes or no about what one can do and what a thing is made of, with a turn of the child\'s own to build something from a box, paper or a blanket with a grown-up, while the child\'s own exploring and building with real materials, which the app cannot see, waits (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes, by sight, what five materials are like and what is made of each, while touch and the other senses, the descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
+    generators: ['p3-craft-made', 'p3-craft-can', 'p3-craft-need', 'p3-craft-make', 'p3-craft-yesno'],
   },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
   // terms: counting by rote is saying the numbers in order from memory, starting with one, each number its own word (P-MATH 1's 36 to 48
@@ -12357,6 +12412,63 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.C.3 (recognizes how living organisms need water, food, air, and/or shelter to live and grow.), in part, since the lesson teaches what a need is, something a living thing must have to live and grow, that animals and people need water to drink, food to eat, air to breathe and shelter, a safe place to live, such as a nest, a den, a doghouse or a home, that a plant needs water, light and air and makes its own food with light, and that a rock, a ball and a toy car, which are not living, need none of them, and asks the child what one drinks, eats or breathes in, what keeps it safe and dry and what the sun gives a plant, which need is missing from a row, which one needs to eat food, which makes its own and which needs none, whose shelter one is, and yes or no about a need, a shelter and a full row, each recognized by a tap, with a turn of the child\'s own to look for a bird, a bug or a plant with a grown-up and tell what it needs, while the child\'s own recognizing of the needs of the real plants and animals around it, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes, by sight, animals, a child and a plant meeting their needs, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
     generators: ['p4-need-give', 'p4-need-missing', 'p4-need-three', 'p4-need-shelter', 'p4-need-yesno'],
+  },
+  // Tools to build with (pass OO, engineer EB3; TEA's 2027 recommendations, PK4 VI.E.1, "selects and uses appropriate tools and materials to
+  // build or create.", in part, with Head Start's P-SCI 1 at 48 to 60 months, in part; the lead's brief, engineer EB3's words). In plain
+  // terms: a tool goes with its job (child scissors cut paper, tape and glue hold things together, a crayon draws the plan, a ruler makes a
+  // straight line, a paintbrush paints), and so does a material (a box for a strong house, paper for a flag, cloth for a curtain, a plastic tub
+  // for a boat); and when something goes wrong, we look for why. It follows pre-K 3's What can we build with?, agrees with Ask about what
+  // you see's neighbor The right science tool (a tool helps us; a ruler is long and flat with lines along it), whose tools find something out
+  // where these make something, and leaves asking and planning as a rule of its own to kindergarten's Ask, plan, build. Safety, on the lines
+  // a child hears: child scissors, with a grown-up right beside, a grown-up cuts a thick box, and no hammer, nail or hot glue is named. Every
+  // answer is read from the OO8 block (OO8_SETS4, OO8_JOBS, OO8_NEEDS4, OO8_HELD), never written per question, and each way its banks ask is
+  // modeled with the answer next. The child's own choosing and using of real tools, which the app cannot see, waits (EARMARKS E13), and the
+  // turn asks for it with a grown-up. Ruben, his friend Tala and their teacher, new names read against every early-years name, plan a teddy
+  // bear's house in the painting, P281, on the first line. The turn, line 17, shows no picture; every other line shows what it names, drawn by
+  // OO8Craft (kind craft) in src/ui.jsx.
+  {
+    id: 'tools-to-build-with',
+    skill: 'Building',
+    order: 59,
+    requiresWhy: 'Tools to build with says what each tool and each material is for in its own lines, so it needs no lesson first.',
+    title: 'Tools to build with',
+    tagline: 'The right tool and the right material for the job',
+    lesson: {
+      paragraphs: ['A tool helps us do a job. Child scissors cut paper, with a grown-up right beside us. Tape and glue hold things together. A crayon draws the plan, a ruler helps us make a straight line, and a paintbrush paints a box.',
+        'What we build with is called a material. A box is strong, with flat walls, so it makes a good house. Paper is thin and easy to cut, so it makes a good flag. Cloth is soft, so it makes a good curtain. A plastic tub keeps water out, so it makes a good boat.',
+        'Sometimes something goes wrong. Glue does not hold on a wet box, so a roof slides off. A wall made of paper bends over. Then we ask why, and we try another way.'],
+      keyIdea: 'Pick the tool that fits the job, and the material that fits the job. When something goes wrong, ask why and try another way.',
+      example: { kind: 'craft', show: 'row.scissors.cut', caption: 'Child scissors cut paper, so we use them to cut out a flag.' },
+      // P281 paints Ruben drawing the plan, Tala with the box and their teacher beside them, on the first line (docs/ART-REQUESTS.md). Until
+      // it is painted, the line's drawing of the house shows.
+      pictures: [{ serial: 'P281', alt: 'A small boy with coffee-brown hair in a tousled side sweep and light olive skin in a mint-green polo shirt, sitting at a low classroom table and drawing a plan of a little house on a big sheet of paper with one orange crayon, his friend, a girl with black hair held back by two coral clips and medium brown skin in a lemon-yellow sweater, beside him holding a cardboard box with both hands, their teacher sitting right beside them, a woman with salt-and-pepper hair in a smooth French roll and dark brown skin in a rust-orange blouse, a roll of tape, a bottle of glue and a brown teddy bear on the table, all three smiling', step: 0 }],
+      script: [
+        { say: 'Ruben, his friend Tala and their teacher want to build a house for a teddy bear. What will they need? Tools, and materials!', show: { kind: 'craft', show: 'roofon' } },
+        { say: 'A tool helps us do a job. Child scissors are for cutting paper, with a grown-up right beside you. Snip, snip! They cut out a flag.', show: { kind: 'craft', show: 'row.scissors.cut' } },
+        { say: 'Tape is for holding things together. It holds two boxes together! Glue is for holding things together too. It sticks a paper star on a box.', show: { kind: 'craft', show: 'row.tape.joined.glue.stuck' } },
+        { say: 'A crayon is for drawing a plan of the house, before we build. A ruler is for making a straight line, like a line for the door.', show: { kind: 'craft', show: 'row.crayon.plan.ruler.straight' } },
+        { say: 'A paintbrush is for painting a box. Swish, swish! It paints the whole box red.', show: { kind: 'craft', show: 'row.brush.painted' } },
+        { say: 'What we build with is called a material. A box is stiff and strong, with flat walls, so it makes a good house. Paper is thin and easy to cut, so it makes a good flag.', show: { kind: 'craft', show: 'row.box.roofon.paper.flag' } },
+        { say: 'Cloth is soft, so it makes a good curtain for a window, or a blanket for the bear. A plastic tub is round and hard, and it keeps water out, so it makes a good boat.', show: { kind: 'craft', show: 'row.cloth.curtain.tub.boat' } },
+        // The tool kind, the does kind and the material kind, each a question of its bank with its answer next.
+        { say: 'Tala wants to cut out a paper flag. Which tool should she use? The scissors! The ruler is for making a straight line, not for this job.', show: { kind: 'craft', show: 'row.scissors.ruler' } },
+        { say: 'Which picture shows what this tool does? It is the paintbrush, so it is the red box! The straight line is a job for the ruler.', show: { kind: 'craft', show: 'row.brush.painted.straight' } },
+        { say: 'Ruben wants to make a boat that keeps water out. Which material should he use? The plastic tub! A box, paper and cloth soak up water.', show: { kind: 'craft', show: 'row.tub.box.paper.cloth' } },
+        { say: 'A box is too thick for child scissors, so a grown-up cuts it. Cloth flops over, so it is too floppy for child scissors. Child scissors cut paper!', show: { kind: 'craft', show: 'row.box.cloth.scissors.paper' } },
+        // The held kind: what happens next, what went wrong, and which one was used, each both ways.
+        { say: 'Listen. Ruben glues a roof on a wet box. Which picture shows the roof now? The roof on the ground! Glue does not hold on a wet box, so it slid off. On a dry box, it stayed on.', show: { kind: 'craft', show: 'row.wetbox.roofoff.drybox.roofon' } },
+        { say: 'Tala painted two walls green. The wall made of a box is strong, so it stood up. The wall made of paper is thin, so it bent over.', show: { kind: 'craft', show: 'row.stands.bent' } },
+        { say: 'With a ruler, Tala made a straight line. With no ruler, she made a line fast, and it came out wavy.', show: { kind: 'craft', show: 'row.straight.wavy' } },
+        { say: 'Ruben made a boat. Something went wrong, and it sank. What did he use? The paper! Paper soaks up water, but a boat made of a plastic tub floats.', show: { kind: 'craft', show: 'row.soggy.paper.tub.boat' } },
+        { say: 'In the rain, Tala puts a plastic tub over the teddy bear, and the bear under it stayed dry. When she puts a cloth over it, the bear got wet!', show: { kind: 'craft', show: 'row.tub.dryteddy.cloth.wetteddy' } },
+        // The yes or no kind, its two ways.
+        { say: 'Is this tool for holding things together? Yes! It is tape. Is this tool for painting a box? No! The paintbrush is for painting.', show: { kind: 'craft', show: 'row.tape.brush' } },
+        { say: 'Now you try, with your grown-up. Pick something to build, and draw a plan. Which tools and materials will you need? Build it together!', show: null },
+        { say: 'Is this good for a soft curtain? Yes! Cloth is soft. Is this good for a boat? No! Cloth soaks up water. We pick what fits the job!', show: { kind: 'craft', show: 'cloth' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.E.1 (selects and uses appropriate tools and materials to build or create.), in part, since the lesson teaches the job of six tools, child scissors for cutting paper with a grown-up right beside, tape and glue for holding things together, a crayon for drawing a plan, a ruler for making a straight line and a paintbrush for painting a box, and what four materials are good for, a box for a strong house, paper for a flag, cloth for a soft curtain and a plastic tub for a boat, and what goes wrong when a material does not fit, glue on a wet box, a wall or a boat made of paper, and asks the child which tool a job needs, what a tool does, which material fits what someone wants to make, what happens next and what was used when it went wrong, and yes or no about a tool and a material, each chosen by a tap, with a turn of the child\'s own to plan and build something with a grown-up, while the child\'s own choosing and using of real tools and materials, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes, by sight, materials and what happens to them, a roof on a dry box and a wet one, a wall and a boat of two materials, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
+    generators: ['p4-craft-tool', 'p4-craft-does', 'p4-craft-material', 'p4-craft-held', 'p4-craft-yesno'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -46941,6 +47053,173 @@ Object.assign(GENERATORS, {
   'p3-care-need': (rng) => oo5Need(rng), 'p3-care-gentle': (rng) => oo5Gentle(rng), 'p3-care-which': (rng) => oo5Which(rng), 'p3-care-yesno': (rng) => oo5YesNo3(rng), 'p3-care-told': (rng) => oo5Told(rng),
   'p4-need-give': (rng) => oo5Give(rng), 'p4-need-missing': (rng) => oo5Missing(rng), 'p4-need-three': (rng) => oo5Three(rng), 'p4-need-shelter': (rng) => oo5Shelter(rng), 'p4-need-yesno': (rng) => oo5YesNo4(rng),
 });
+// ---- What we build with, and the tools that help (pass OO, engineer EB3: What can we build with?, pre-K 3, and Tools to build with, pre-K 4;
+// TEA's 2027 recommendations, VI.E.1; the lead's brief, engineer EB3's words). In plain terms: a block, a box, paper, play dough and a
+// blanket can each do something of their own (stack up tall, bend, change shape when we press), and so each one makes different things; and
+// at pre-K 4 a job is matched to its tool (child scissors, tape, glue, a crayon, a ruler, a paintbrush) and to its material (a box, paper,
+// cloth, a plastic tub). Every answer is read from the tables below, never written per question, and every picture is laid out by oo8Scene,
+// the screen only drawing what it lists. A token names a picture (craft:tower):
+//   block box paper dough blanket                  the five things to build with, each in two more looks (blockb blockc)
+//   tower wall, house train, fan crown, snail bowl, tent bed      what each of the five was made into, two apiece, in that order
+//   scissors tape glue crayon ruler brush          the six tools
+//   cut joined stuck plan straight painted         what each tool does, in that order
+//   cloth tub                                      two more materials; flag curtain boat, with roofon, what the four are good for
+//   roofon roofoff, stands bent, straight wavy, boat soggy, dryteddy wetteddy     what went well beside what went wrong; drybox wetbox
+//   row.paper.fan.crown                            two to four of them side by side
+// Safety, in the words and the drawings: child scissors have round tips and a grown-up beside; a grown-up cuts the cardboard; play dough is
+// for hands and never for mouths; a blanket goes over two chairs with a grown-up; no hammer, nail or hot glue, and no small piece.
+export const OO8_MADE = { block: ['tower', 'wall'], box: ['house', 'train'], paper: ['fan', 'crown'], dough: ['snail', 'bowl'], blanket: ['tent', 'bed'] };
+export const OO8_TOOLS = { scissors: 'cut', tape: 'joined', glue: 'stuck', crayon: 'plan', ruler: 'straight', brush: 'painted' };
+export const OO8_GOOD = { box: 'roofon', paper: 'flag', cloth: 'curtain', tub: 'boat' };
+// Each picture's name as a lesson says it, and, where a tile needs more, what a screen reader and More Info say for it.
+const OO8_NAME = { block: 'block', box: 'box', paper: 'paper', dough: 'play dough', blanket: 'blanket', tower: 'tower', wall: 'wall', house: 'house', train: 'train', fan: 'fan', crown: 'crown', snail: 'snail', bowl: 'bowl', tent: 'tent', bed: 'bed',
+  scissors: 'scissors', tape: 'tape', glue: 'glue', crayon: 'crayon', ruler: 'ruler', brush: 'paintbrush', cut: 'flag cut out of paper', joined: 'two boxes held together', stuck: 'star stuck on a box', plan: 'plan of a house', straight: 'straight line', painted: 'red box',
+  cloth: 'cloth', tub: 'plastic tub', flag: 'flag', curtain: 'curtain', boat: 'boat floating', soggy: 'boat sinking', roofon: 'roof on the house', roofoff: 'roof on the ground', drybox: 'dry box', wetbox: 'wet box', stands: 'wall standing up', bent: 'wall bent over', wavy: 'wavy line', dryteddy: 'dry teddy bear', wetteddy: 'wet teddy bear' };
+// A block, a box, paper, play dough and a blanket come in three looks each (block, blockb, blockc): another color, or a box shut or tall. The
+// can bank deals one look to a pair and the need bank the third, so no color tells what a thing is made of, and a round, which never has one answer
+// twice, does not steer one bank's answer by another's.
+const oo8Base = (t) => { const m = /^(block|box|paper|dough|blanket)[bc]$/.exec(String(t)); return m ? m[1] : t; };
+const oo8Own = (o, k) => (typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null);
+// A token read: the pictures in it, or null for one the screen does not draw.
+export const oo8Read = (token) => { const parts = String(token).split('.'); const row = parts[0] === 'row'; const things = row ? parts.slice(1) : parts;
+  return things.every((t) => oo8Own(OO8_NAME, oo8Base(t))) && (row ? things.length >= 2 && things.length <= 4 : things.length === 1) ? things : null; };
+export const oo8Of = (c) => { const m = /^craft:([a-z.]+)$/.exec(String(c)); return m && oo8Read(m[1]) ? m[1] : null; };
+// The box and where each picture's square cell starts in it.
+export const oo8Scene = (token) => { const ts = oo8Read(token); return ts ? { w: ts.length * 100 + (ts.length - 1) * 10, h: 100, pieces: ts.map((what, i) => ({ what, x: i * 110 })) } : null; };
+export const oo8Said = (c) => { const tok = oo8Of(c); if (!tok) return null; const all = oo8Read(tok).map((t) => `the ${OO8_NAME[oo8Base(t)]}`); return all.length === 1 ? all[0] : `${all.slice(0, -1).join(', ')} and ${all[all.length - 1]}`; };
+// The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows).
+const OO8_HEARD = { block: 'blocks?', box: 'box|boxes', cut: 'flag', joined: 'boxes', stuck: 'star', plan: 'plan', straight: 'line', wavy: 'line', painted: 'box', tub: 'tub', boat: 'boat', soggy: 'boat', roofon: 'roof|house', roofoff: 'roof', drybox: 'box', wetbox: 'box', stands: 'wall', bent: 'wall', dryteddy: 'bear', wetteddy: 'bear' };
+export const oo8Heard = (t) => oo8Own(OO8_HEARD, oo8Base(t)) || oo8Own(OO8_NAME, oo8Base(t));
+export const oo8Nouns = (v) => (v && typeof v.show === 'string' ? oo8Read(v.show) : null) || [];
+
+// The banks. Every reason after a wrong tap says what the tapped one is like or is for, in the lesson's own words, and never names the answer.
+const oo8Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const oo8T = (t) => `craft:${t}`;
+const oo8Low = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+const oo8The = (t) => oo8Cap(`the ${OO8_NAME[oo8Base(t)]}`);
+const oo8Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([t]) => t)].map(oo8T)) : yesNo(rng), answer: o.yes === undefined ? oo8T(o.answer) : o.yes ? 'Yes' : 'No', aboutWords: [o.key], ...o.across,
+  explain: o.explain, visual: o.show ? { kind: 'craft', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([t, why, name]) => [oo8T(t), { name: name || oo8The(t), why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+export const oo8From = (thing) => Object.keys(OO8_MADE).find((m) => OO8_MADE[m].includes(thing)) || null;
+// Three things to build with that can fairly stand side by side, and what each may be asked for there: no one of the three could make what
+// another is asked for (a blanket makes a house of a kind and paper a small bowl, so those never meet). Each of a set's three is asked for
+// as often as the others, so the three tiles alone never tell.
+export const OO8_SETS3 = [
+  { block: ['tower'], blanket: ['tent', 'bed'], dough: ['snail', 'bowl'] },
+  { block: ['tower', 'wall'], paper: ['fan', 'crown'], blanket: ['tent', 'bed'] },
+  { box: ['train'], blanket: ['tent'], dough: ['snail', 'bowl'] },
+  { box: ['train', 'house'], paper: ['fan', 'crown'], dough: ['snail'] },
+];
+// What is the tower made of? (pre-K 3) A thing somebody built, and three things to build with. Keyed by the thing, a key the next two banks
+// share, so a round asks about each thing once.
+const OO8_MADE_SAY = { tower: 'The tower is made of blocks, stacked up tall.', wall: 'The wall is made of blocks, side by side.', house: 'The house is made of a big box.', train: 'The train is made of boxes in a row.', fan: 'The fan is made of paper, and it folds.', crown: 'The crown is made of paper, and it bends around a head.',
+  snail: 'The snail is made of play dough.', bowl: 'The bowl is made of play dough.', tent: 'The tent is made of a blanket over two chairs.', bed: 'The bed is made of a soft blanket.' };
+const OO8_UNSEEN = { block: 'is hard, and we see no blocks in it.', box: 'is stiff, and we see no box in it.', paper: 'is thin, and we see no paper in it.', dough: 'is soft, and we see no play dough in it.', blanket: 'is big and soft, and we see no blanket in it.' };
+function oo8Made(rng) { const S = pick(rng, OO8_SETS3); const m = pick(rng, Object.keys(S)); const t = pick(rng, S[m]);
+  return oo8Ask(rng, { prompt: `What is the ${t} made of?`, show: t, answer: m, key: `oo8 thing ${t}`, across: acrossBanks('made', ['yesno'], [`thing ${t}`]), explain: OO8_MADE_SAY[t], wrong: Object.keys(S).filter((x) => x !== m).map((x) => [x, OO8_UNSEEN[x]]) }); }
+// Which one bends? Which one is good for a tall tower? Which one changes shape when we press it? Which one stacks up tall? (pre-K 3) Two things to build with, asked
+// either way round, so each of a pair is right half the time. Cardboard bends a little, so a box is never asked about bending. Keyed by the
+// two, since a card tells about both.
+const OO8_CAN = { bend: 'Which one bends?', tall: 'Which one is good for a tall tower?', stack: 'Which one stacks up tall?', press: 'Which one changes shape when we press it?' };
+// Each pair has a look of its own (its fourth word), so its two questions are two of their own and a round never leaves one of them out.
+export const OO8_PAIRS3 = [['block', 'paper', 'bend', 'b'], ['block', 'blanket', 'bend', 'c'], ['block', 'dough', 'press', ''], ['box', 'dough', 'press', 'b']];
+const OO8_CAN_SAY = { 'paper bend': 'Paper is thin, and it bends.', 'blanket bend': 'A blanket is soft, and it bends.', 'dough press': 'Play dough is soft, and it changes shape when we press it.', 'block tall': 'A block is hard, and blocks stack up tall.', 'box tall': 'A box is stiff, and boxes stack up tall.' };
+const OO8_CANNOT = { 'block bend': 'is hard, and it does not bend', 'block press': 'is hard, and it keeps its shape', 'box press': 'is stiff, and it keeps its shape', 'paper tall': 'is thin, and it bends over', 'blanket tall': 'is soft, and it flops over', 'dough tall': 'is soft, and it squishes down' };
+function oo8Can(rng) { const [stiff, soft, how, look] = pick(rng, OO8_PAIRS3); const tall = rng() < 0.5; const ask = tall ? 'tall' : how; const a = tall ? stiff : soft; const b = tall ? soft : stiff;
+  return oo8Ask(rng, { prompt: OO8_CAN[tall && how === 'press' ? 'stack' : ask], answer: `${a}${look}`, key: `oo8 can ${stiff} ${soft}`, across: acrossBanks('can', ['yesno'], [`${a} ${ask}`, `${b} ${ask}`]), explain: `${oo8The(a)}. ${OO8_CAN_SAY[`${a} ${ask}`]}`, wrong: [[`${b}${look}`, `${OO8_CANNOT[`${b} ${ask}`]}.`]] }); }
+// Zadie wants to make a tent over two chairs. Which one does she need? (pre-K 3) What she wants names what the material must do, never the
+// material. Keyed by the thing.
+export const OO8_WANTS = { tower: 'a tall tower', wall: 'a long, hard wall', house: 'a stiff little house to sit in', train: 'a long train for her teddy bear', fan: 'a fan that folds', crown: 'a crown that bends around her head', snail: 'a snail she can press and roll', bowl: 'a bowl she can press into shape', tent: 'a tent over two chairs', bed: 'a soft bed for her teddy bear' };
+const OO8_NEED_SAY = { tower: 'Blocks are hard, and they stack up tall.', wall: 'Blocks are hard, and they stack up in a wall.', house: 'A box is stiff and big, so it makes a house to sit in.', train: 'Boxes in a row make a long train.', fan: 'Paper is thin, so it folds into a fan.', crown: 'Paper bends, so it makes a crown.', snail: 'Play dough changes shape, so it makes a snail.', bowl: 'Play dough changes shape, so it makes a bowl.',
+  tent: 'A blanket bends, so it goes over two chairs.', bed: 'A blanket is soft, so it makes a good bed.' };
+// What is wrong with the other two for what she wants: said of the thing tapped, by what the wanted one has to do.
+const OO8_NOT_FOR = { box: { blanket: 'is soft, and it flops over', dough: 'is soft, and it squishes down', paper: 'is thin, and it bends over' }, paper: { block: 'is hard, and it does not bend', box: 'is stiff, and it keeps its shape', blanket: 'is big, and it flops over', dough: 'is soft, and it squishes down' },
+  dough: { block: 'is hard, and it keeps its shape', box: 'is stiff, and it keeps its shape', paper: 'is thin, and we fold it', blanket: 'is big, and it flops over' }, tent: { block: 'is hard, and it does not bend', box: 'is stiff, and it keeps its shape', paper: 'is too small to go over two chairs', dough: 'is too small to go over two chairs' },
+  bed: { block: 'is hard, not soft', paper: 'is thin, and it is not cozy', dough: 'is sticky, and it squishes down' } };
+const oo8NotFor = (x, m, t) => `${(m === 'blanket' ? OO8_NOT_FOR[t] : OO8_NOT_FOR[m === 'block' ? 'box' : m])[x]}.`;
+function oo8Need(rng) { const S = pick(rng, OO8_SETS3); const m = pick(rng, Object.keys(S)); const t = pick(rng, S[m]);
+  return oo8Ask(rng, { story: `Zadie wants to make ${OO8_WANTS[t]}.`, prompt: 'Which one does she need?', answer: `${m}c`, key: `oo8 thing ${t}`, across: acrossBanks('need', ['yesno'], [`thing ${t}`]), explain: `${oo8The(m)}. ${OO8_NEED_SAY[t]}`, wrong: Object.keys(S).filter((x) => x !== m).map((x) => [`${x}c`, oo8NotFor(x, m, t)]) }); }
+// What could we make with this? (pre-K 3) One thing to build with above, and three things built. Keyed by the thing.
+const OO8_OF = { block: 'blocks', box: 'boxes', paper: 'paper', dough: 'play dough', blanket: 'a blanket' };
+const OO8_THIS = { block: 'a block', box: 'a box', paper: 'paper', dough: 'play dough', blanket: 'a blanket' };
+const oo8Of1 = (m, t) => (t === 'house' && m === 'box' ? 'a box' : OO8_OF[m]);
+function oo8Make(rng) { const S = pick(rng, OO8_SETS3); const m = pick(rng, Object.keys(S)); const t = pick(rng, S[m]);
+  return oo8Ask(rng, { prompt: 'What could we make with this?', show: m, answer: t, key: `oo8 thing ${t}`, across: acrossBanks('make', ['yesno'], [`thing ${t}`]), explain: `${oo8The(t)}. ${OO8_NEED_SAY[t]}`,
+    wrong: Object.keys(S).filter((x) => x !== m).map((x) => { const y = pick(rng, S[x]); return [y, `is made of ${oo8Of1(x, y)}, and this is ${OO8_THIS[m]}.`]; }) }); }
+// Yes or no (pre-K 3), two kinds. What one can do, three times in four, since a child who only sees what a tower is made of knows the other: two things to build with, either one drawn, asked about a tall tower or
+// about bending or pressing. What a thing is made of: two things built of two materials, either one drawn, either material asked. So every
+// picture and every question is Yes half the time, and a set steps aside whole when another bank has told of either (acrossBanks, above).
+const OO8_YN_CAN = { bend: 'Does this bend?', tall: 'Is this good for a tall tower?', stack: 'Does this stack up tall?', press: 'Does this change shape when we press it?' };
+const OO8_WOULD = { 'bend y': 'bends', 'bend n': 'does not bend', 'tall y': 'is good for a tall tower', 'tall n': 'is not good for a tall tower', 'stack y': 'stacks up tall', 'stack n': 'does not stack up tall', 'press y': 'changes shape', 'press n': 'does not change shape' };
+const OO8_THIS_ONE = { block: 'a block', box: 'a box', paper: 'paper', dough: 'play dough', blanket: 'a blanket' };
+const OO8_YN_BUT = { 'paper bend': 'paper is thin, and it bends', 'blanket bend': 'a blanket is soft, and it bends', 'dough press': 'play dough is soft, and fingers press into it', 'block tall': 'blocks stack up tall', 'box tall': 'boxes stack up tall' };
+const OO8_SEEN = { block: 'its blocks', box: 'its stiff cardboard', paper: 'its thin paper', dough: 'its soft play dough', blanket: 'its soft blanket' };
+export const OO8_MADE_PAIRS = [['tower', 'fan'], ['tower', 'tent'], ['tower', 'snail'], ['wall', 'crown'], ['wall', 'bed'], ['house', 'bowl'], ['house', 'crown'], ['train', 'tent'], ['train', 'snail'], ['fan', 'bed'], ['bowl', 'tent'], ['fan', 'snail'], ['crown', 'bowl'], ['bed', 'train']];
+function oo8YesNo3(rng) { const OTHERS = ['made', 'can', 'need', 'make'];
+  if (rng() < 0.75) { const [stiff, soft, how] = pick(rng, OO8_PAIRS3); const t = rng() < 0.5 ? stiff : soft; const ask = rng() < 0.5 ? 'tall' : how; const yes = (t === stiff) === (ask === 'tall'); const k = `${t} ${ask}`; const as = ask === 'tall' && how === 'press' ? 'stack' : ask;
+    return oo8Ask(rng, { prompt: OO8_YN_CAN[as], show: t, yes, key: `oo8 yesno ${k}`, across: acrossBanks('yesno', OTHERS, [k], [stiff, soft].flatMap((x) => [`${x} tall`, `${x} ${how}`])), explain: yes ? `Yes. ${OO8_CAN_SAY[k]}` : `No. ${oo8The(t)} ${OO8_CANNOT[k]}.`,
+      why: `would mean this ${OO8_WOULD[`${as} ${yes ? 'n' : 'y'}`]}, but ${yes ? OO8_YN_BUT[k] : `${OO8_THIS_ONE[t]} ${OO8_CANNOT[k]}`}.` }); }
+  const pr = pick(rng, OO8_MADE_PAIRS); const t = pick(rng, pr); const own = oo8From(t); const ask = oo8From(pick(rng, pr)); const yes = own === ask; const of = oo8Of1(ask, pr.includes('house') ? 'house' : t);
+  return oo8Ask(rng, { prompt: `Is this made of ${of}?`, show: t, yes, key: `oo8 yesno made ${t}`, across: acrossBanks('yesno', OTHERS, [`thing ${t}`], pr.map((x) => `thing ${x}`)), explain: `${yes ? 'Yes' : 'No'}. ${OO8_MADE_SAY[t]}`,
+    why: yes ? `would mean this is not made of ${of}, but we see ${OO8_SEEN[own]}.` : `would mean this is made of ${of}, but the ${t} is made of ${oo8Of1(own, t)}.` }); }
+
+// Tools to build with (pre-K 4): each tool's one job, and two jobs for each that a child in the lesson has. Tape and glue both hold, a crayon
+// and a ruler both have to do with a line, and a crayon colors as a paintbrush does, so those never stand side by side.
+const OO8_FOR = { scissors: 'cutting paper', tape: 'holding things together', glue: 'holding things together', crayon: 'drawing a plan', ruler: 'making a straight line', brush: 'painting a box' };
+export const OO8_SETS4 = [['scissors', 'tape', 'crayon'], ['scissors', 'glue', 'crayon'], ['scissors', 'tape', 'crayon'], ['scissors', 'glue', 'crayon'], ['scissors', 'tape', 'ruler'], ['scissors', 'glue', 'brush'], ['scissors', 'ruler', 'brush'], ['tape', 'ruler', 'brush'], ['glue', 'ruler', 'brush'], ['tape', 'ruler', 'brush'], ['glue', 'ruler', 'brush']];
+export const OO8_JOBS = { scissors: [['Tala', 'cut out a paper flag'], ['Ruben', 'cut a star out of paper']], tape: [['Ruben', 'hold two boxes together'], ['Tala', 'hold the flag on the house']], glue: [['Tala', 'stick a paper star on a box'], ['Ruben', 'stick a roof on the house']], crayon: [['Ruben', 'draw a plan of the house'], ['Tala', 'draw what they will build']], ruler: [['Tala', 'make a line that is straight'], ['Ruben', 'make a straight line for the door']], brush: [['Ruben', 'make the whole house red'], ['Tala', 'make the whole box red']] };
+const OO8_TOOL_SAY = { scissors: 'Child scissors cut paper.', tape: 'Tape holds things together.', glue: 'Glue holds things together.', crayon: 'A crayon draws the plan.', ruler: 'A ruler helps us make a straight line.', brush: 'A paintbrush paints a box.' };
+const oo8Is = (t) => (t === 'scissors' ? 'are' : 'is'); const oo8Aux = (who) => (who === 'Tala' ? 'she' : 'he');
+// Tala wants to cut out a paper flag. Which tool should she use? Keyed by the tool, a key the next bank shares.
+function oo8Tool(rng) { const S = pick(rng, OO8_SETS4); const t = pick(rng, S); const [who, job] = pick(rng, OO8_JOBS[t]);
+  return oo8Ask(rng, { story: `${who} wants to ${job}.`, prompt: `Which tool should ${oo8Aux(who)} use?`, answer: t, key: `oo8 tool ${t}`, across: acrossBanks('tool', ['yesno'], [`tool ${t}`]), explain: `${oo8The(t)}. ${OO8_TOOL_SAY[t]}`, wrong: S.filter((x) => x !== t).map((x) => [x, `${oo8Is(x)} for ${OO8_FOR[x]}, not for this job.`]) }); }
+// Which picture shows what this tool does? The tool above, and three jobs done.
+const OO8_DOES_SAY = { scissors: 'The scissors cut a flag out of paper.', tape: 'The tape holds two boxes together.', glue: 'The glue holds the star on the box.', crayon: 'The crayon draws a plan of the house.', ruler: 'The ruler helps us make a straight line.', brush: 'The paintbrush paints the box red.' };
+function oo8Does(rng) { const S = pick(rng, OO8_SETS4); const t = pick(rng, S);
+  return oo8Ask(rng, { prompt: 'Which picture shows what this tool does?', show: t, answer: OO8_TOOLS[t], key: `oo8 tool ${t}`, across: acrossBanks('does', ['yesno'], [`tool ${t}`]), explain: OO8_DOES_SAY[t], wrong: S.filter((x) => x !== t).map((x) => [OO8_TOOLS[x], `shows a job for ${x === 'tape' || x === 'glue' || x === 'scissors' ? '' : 'a '}${OO8_NAME[x]}, not for this tool.`, 'This picture']) }); }
+// Ruben wants a boat that keeps water out. Which material should he use? Four materials, each with two jobs only it is good for; three
+// stand side by side. Keyed by the material and the job.
+export const OO8_NEEDS4 = { box: [['Ruben', 'a strong house with flat walls'], ['Tala', 'a strong wall that stands up']], paper: [['Tala', 'a flag to cut out with child scissors'], ['Ruben', 'a star to cut out with child scissors']], cloth: [['Tala', 'a soft curtain for the window'], ['Ruben', 'a soft blanket for the teddy bear']], tub: [['Ruben', 'a boat that keeps water out'], ['Tala', 'a boat that floats in the water']] };
+const OO8_MAT_SAY = { box: 'A box is strong, with flat walls.', paper: 'Paper is thin, so child scissors can cut it.', cloth: 'Cloth is soft.', tub: 'A plastic tub keeps water out, so it floats.' };
+const OO8_MAT_NOT = { 'box paper': 'is too thick for child scissors', 'box cloth': 'is stiff, not soft', 'box tub': 'soaks up water', 'paper box': 'is thin, and it bends over', 'paper cloth': 'is thin, not soft', 'paper tub': 'soaks up water', 'cloth box': 'is soft, and it flops over', 'cloth paper': 'is too floppy for child scissors', 'cloth tub': 'soaks up water', 'tub box': 'is round, with no flat walls', 'tub paper': 'is too hard for child scissors', 'tub cloth': 'is hard, not soft' };
+function oo8Material(rng) { const S = shuffle(rng, Object.keys(OO8_GOOD)).slice(0, 3); const m = S[0]; const i = rng() < 0.5 ? 0 : 1; const [who, want] = OO8_NEEDS4[m][i];
+  return oo8Ask(rng, { story: `${who} wants to make ${want}.`, prompt: `Which material should ${oo8Aux(who)} use?`, answer: m, key: `oo8 material ${m} ${i}`, across: acrossBanks('material', ['yesno'], [`mat ${m}`]), explain: `${oo8The(m)}. ${OO8_MAT_SAY[m]}`, wrong: S.slice(1).map((x) => [x, `${OO8_MAT_NOT[`${x} ${m}`]}.`]) }); }
+// Listen. Ruben glues a roof on a wet box. Which picture shows the roof now? And what went wrong: Ruben glued a roof on a box, and it slid
+// off. What did he use? Every story has its other side, told and asked both ways, so a picture is right as often as it is shown and
+// what went wrong is never always the answer. A line made with no ruler is told only forward, since no picture shows a ruler left out.
+// Keyed by the job.
+const OO8_HELD = [
+  { job: 'glue', who: 'Ruben', good: 'drybox', bad: 'wetbox', now: 'roofon', off: 'roofoff', tellGood: 'Ruben glues a roof on a dry box.', tellBad: 'Ruben glues a roof on a wet box.', ask: 'Which picture shows the roof now?', cameGood: 'Ruben glued a roof on a box, and it stayed on.', cameBad: 'Ruben glued a roof on a box. Something went wrong, and it slid off.', back: 'What did he use?', says: [],
+    sayGood: 'Glue holds on a dry box, so the roof stayed on.', sayBad: 'Glue does not hold on a wet box, so the roof slid off.', notNow: ['stayed on, but glue does not hold on a wet box.', 'slid off, but glue holds on a dry box.'], notBack: ['is dry, and glue holds on a dry box.', 'is wet, and glue does not hold on a wet box.'] },
+  { job: 'wall', who: 'Tala', good: 'box', bad: 'paper', now: 'stands', off: 'bent', tellGood: 'Tala makes a wall out of a box.', tellBad: 'Tala makes a wall out of paper.', ask: 'Which picture shows the wall now?', cameGood: 'Tala made a wall, and it stood up strong.', cameBad: 'Tala made a wall. Something went wrong, and it bent over.', back: 'What did she use?', says: ['mat box', 'mat paper'],
+    sayGood: 'A box is strong, so the wall stood up.', sayBad: 'Paper is thin, so the wall bent over.', notNow: ['is standing up, but this wall is made of paper, and paper is thin.', 'bent over, but this wall is made of a box, and a box is strong.'], notBack: ['is strong, and a wall made of it stands up.', 'is thin, and a wall made of it bends over.'] },
+  { job: 'boat', who: 'Ruben', good: 'tub', bad: 'paper', now: 'boat', off: 'soggy', tellGood: 'Ruben makes a boat out of a plastic tub.', tellBad: 'Ruben makes a boat out of paper.', ask: 'Which picture shows the boat in the water?', cameGood: 'Ruben made a boat, and it floated.', cameBad: 'Ruben made a boat. Something went wrong, and it sank.', back: 'What did he use?', says: ['mat tub', 'mat paper'],
+    sayGood: 'A plastic tub keeps water out, so the boat floats.', sayBad: 'Paper soaks up water, so the boat sinks.', notNow: ['is floating, but paper soaks up water.', 'is sinking, but a plastic tub keeps water out.'], notBack: ['keeps water out, and a boat made of it floats.', 'soaks up water, and a boat made of it sinks.'] },
+  { job: 'rain', who: 'Tala', good: 'tub', bad: 'cloth', now: 'dryteddy', off: 'wetteddy', tellGood: 'In the rain, Tala puts a plastic tub over the teddy bear.', tellBad: 'In the rain, Tala puts a cloth over the teddy bear.', ask: 'Which picture shows the teddy bear now?', cameGood: 'Tala put something over the teddy bear in the rain, and the bear stayed dry.', cameBad: 'Tala put something over the teddy bear in the rain. Something went wrong, and the bear got wet.', back: 'What did she use?', says: ['mat tub', 'mat cloth'],
+    sayGood: 'A plastic tub keeps water out, so the bear stayed dry.', sayBad: 'Cloth soaks up water, so the bear got wet.', notNow: ['is dry, but cloth soaks up water.', 'is wet, but a plastic tub keeps water out.'], notBack: ['keeps water out, and the bear under it stays dry.', 'soaks up water, and the bear under it gets wet.'] },
+  { job: 'line', who: 'Tala', good: null, bad: null, now: 'straight', off: 'wavy', tellGood: 'Tala makes a line with a ruler.', tellBad: 'Tala makes a line fast, with no ruler.', ask: 'Which picture shows the line now?', says: ['tool ruler'],
+    sayGood: 'The ruler helps, so the line is straight.', sayBad: 'With no ruler, the line came out wavy.', notNow: ['is straight, but Tala made this line fast, with no ruler.', 'is wavy, but a ruler helps us make a straight line.'] },
+];
+const OO8_HELD_WORD = { glue: 'roof', wall: 'wall', boat: 'boat', rain: 'bear', line: 'line' };
+function oo8Held(rng) { const back = rng() < 0.4; const r = pick(rng, back ? OO8_HELD.filter((x) => x.good) : OO8_HELD); const good = rng() < 0.5; const at = good ? 1 : 0; const across = acrossBanks('held', ['yesno'], r.says);
+  const [a, b] = back ? (good ? [r.good, r.bad] : [r.bad, r.good]) : good ? [r.now, r.off] : [r.off, r.now];
+  return oo8Ask(rng, { story: `Listen. ${back ? (good ? r.cameGood : r.cameBad) : good ? r.tellGood : r.tellBad}`, prompt: back ? r.back : r.ask, answer: a, key: `oo8 held ${r.job}`, across, explain: good ? r.sayGood : r.sayBad, wrong: [back ? [b, r.notBack[at]] : [b, r.notNow[at], `This ${OO8_HELD_WORD[r.job]}`]] }); }
+// Yes or no (pre-K 4), tools a third of the time and materials the rest, since two other banks ask of tools: two that can fairly stand together, either one drawn and either one's
+// job asked, so every picture and every question is Yes half the time.
+export const OO8_YN_PAIRS = [['scissors', 'tape'], ['scissors', 'glue'], ['scissors', 'crayon'], ['scissors', 'ruler'], ['scissors', 'brush'], ['tape', 'crayon'], ['glue', 'crayon'], ['tape', 'ruler'], ['glue', 'brush'], ['ruler', 'brush']];
+const OO8_YN_GOOD = { box: 'for a strong wall', paper: 'to cut with child scissors', cloth: 'for a soft curtain', tub: 'for a boat' };
+const OO8_YN_HAS = { box: 'a box is strong', paper: 'paper is thin and easy to cut', cloth: 'cloth is soft', tub: 'a tub keeps water out' };
+function oo8YesNo4(rng) { const OTHERS = ['tool', 'does', 'material', 'held'];
+  if (rng() < 0.35) { const pr = pick(rng, OO8_YN_PAIRS); const t = pick(rng, pr); const ask = pick(rng, pr); const yes = t === ask; const it = `${t === 'scissors' ? 'child ' : t === 'tape' || t === 'glue' ? '' : 'a '}${OO8_NAME[t]}`;
+    return oo8Ask(rng, { prompt: `Is this tool for ${OO8_FOR[ask]}?`, show: t, yes, key: `oo8 yesno ${t}`, across: acrossBanks('yesno', OTHERS, [`tool ${t}`], pr.map((x) => `tool ${x}`)), explain: `${yes ? 'Yes' : 'No'}. ${OO8_TOOL_SAY[t]}`,
+      why: yes ? `would mean it is not for ${OO8_FOR[ask]}, but ${oo8Low(OO8_TOOL_SAY[t])}` : `would mean it is for ${OO8_FOR[ask]}, but ${it} ${oo8Is(t)} for ${OO8_FOR[t]}.` }); }
+  const pr = shuffle(rng, Object.keys(OO8_GOOD)).slice(0, 2); const m = pick(rng, pr); const ask = pick(rng, pr); const yes = m === ask; const not = OO8_MAT_NOT[`${m} ${ask}`];
+  return oo8Ask(rng, { prompt: `Is this good ${OO8_YN_GOOD[ask]}?`, show: m, yes, key: `oo8 yesno ${m}`, across: acrossBanks('yesno', OTHERS, [`mat ${m}`], pr.map((x) => `mat ${x}`)), explain: yes ? `Yes. ${OO8_MAT_SAY[m]}` : `No. ${oo8The(m)} ${not}.`,
+    why: yes ? `would mean it is not good ${OO8_YN_GOOD[ask]}, but ${OO8_YN_HAS[m]}.` : `would mean it is good ${OO8_YN_GOOD[ask]}, but it ${not}.` }); }
+Object.assign(GENERATORS, {
+  'p3-craft-made': (rng) => oo8Made(rng), 'p3-craft-can': (rng) => oo8Can(rng), 'p3-craft-need': (rng) => oo8Need(rng), 'p3-craft-make': (rng) => oo8Make(rng), 'p3-craft-yesno': (rng) => oo8YesNo3(rng),
+  'p4-craft-tool': (rng) => oo8Tool(rng), 'p4-craft-does': (rng) => oo8Does(rng), 'p4-craft-material': (rng) => oo8Material(rng), 'p4-craft-held': (rng) => oo8Held(rng), 'p4-craft-yesno': (rng) => oo8YesNo4(rng),
+});
 // ---- Grade 6 world cultures, grade 7 Texas history and grade 9 world geography generators.
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
 const CONTINENTS7 = ['Africa', 'Antarctica', 'Asia', 'Australia', 'Europe', 'North America', 'South America'];
@@ -52804,6 +53083,9 @@ export function describeChoice(choice, q = null) {
   // A plant, a pet by its bowls, a need, a shelter, a toy or a row of needs (pass OO, engineer EA5: Care for a living thing and What living
   // things need), said as its lines say it (oo5Said): the dog with an empty food bowl, the den, the dog, with the water and an empty space.
   const needSaid = oo5Said(raw); if (needSaid) return needSaid;
+  // A thing to build with, a tool or a thing built (pass OO, engineer EB3: What can we build with? and Tools to build with), said as its
+  // lines say it (oo8Said): the tower, the paintbrush, the wall bent over.
+  const craftSaid = oo8Said(raw); if (craftSaid) return craftSaid;
   const m = /^dots:(\d+)$/.exec(raw);
   if (m) return `the group with ${m[1]}`;
   // A group of two parts (pass OE, engineer E4), named by both parts' counts and colors, as its picture draws them.

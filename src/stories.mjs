@@ -13730,6 +13730,10 @@ export const COLOR_PAGES = {
   // Care for a living thing's and What living things need's coloring pages (pass OO, engineer EA5).
   'care-for-a-living-thing': ['D393', 'A leafy plant in a pot on a low table beside a little watering can, and a cat sitting on the floor next to a full food bowl and a full water bowl, drawn as an outline to color'],
   'what-living-things-need': ['D394', 'A bird standing in the grass beside a small round pond, a tree with one big nest on its low branch, and a round sun and one puffy cloud above, drawn as an outline to color'],
+  // Pass OO (engineer EB3), What can we build with? and Tools to build with: pre-K 3's tower beside a blanket tent, and pre-K 4's box house
+  // with its flag. No people, nothing small, no scissors, and nothing carries a letter or a numeral.
+  'what-can-we-build-with': ['D399', 'A tall tower of four big toy blocks beside a tent made of a blanket over two chairs, a teddy bear sitting in front of the tent, drawn as an outline to color'],
+  'tools-to-build-with': ['D400', 'A little cardboard box house with a pointed roof and a flag on top, a big paintbrush and a big crayon on the ground beside it, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

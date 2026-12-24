@@ -14279,8 +14279,8 @@ function PREK_MODULES() { return [
         // The row kind and the say kind, each in its bank's own words, and what moving the wait does.
         { say: 'Listen. Clap, clap, wait, clap. This row shows the same thing. Each picture is one sound, or one wait.', show: { kind: 'music', show: 'row.ccwc' } },
         { say: 'We read a row from left to right, the way we read a book in English. What does this row say? Clap, wait, clap, clap!', show: { kind: 'music', show: 'row.cwcc' } },
-        { say: 'The top row says clap, wait, clap, clap. Under it comes clap, clap, wait, clap, and the last row has the wait last. Clap, clap, clap, wait. Each row has three claps and one wait, but the wait moves, so each row is a different rhythm! A rhythm is sounds and waits in order.', show: { kind: 'music', show: 'row.cwcc+row.ccwc+row.cccw' } },
-        { say: 'Now her teacher plays a new one. Clap, wait, clap, tap. Which row shows it? This one, because it has the wait second!', show: { kind: 'music', show: 'row.cwct' } },
+        { say: 'The top row says clap, wait, clap, clap. Under it comes clap, clap, wait, clap, and the last row has the wait last. Clap, clap, clap, wait. Each row has three claps and one wait, but the wait moves, so each row is a different rhythm!', show: { kind: 'music', show: 'row.cwcc+row.ccwc+row.cccw' } },
+        { say: 'A rhythm is sounds and waits in order. Now her teacher plays a new one. Clap, wait, clap, tap. Which row shows it? This one, because it has the wait second!', show: { kind: 'music', show: 'row.cwct' } },
         // The other five rows, each said whole.
         { say: 'This top row says clap, clap, wait, tap. What does the next row say? Clap, clap, tap, wait!', show: { kind: 'music', show: 'row.ccwt+row.cctw' } },
         { say: 'Now look at rows that use all three sounds. The top row says clap, wait, tap, shake. Under it comes clap, tap, wait, shake, and the last row has the wait last. Clap, tap, shake, wait.', show: { kind: 'music', show: 'row.cwts+row.ctws+row.ctsw' } },
@@ -50914,10 +50914,10 @@ export const PP5_MUSIC = {
 const PP5_THING = { scarf: ['a scarf floating', 'The scarf'], bird: ['a bird gliding', 'The bird'], ball: ['a ball bouncing', 'The ball'], frog: ['a frog jumping', 'The frog'], boots: ['two boots stepping', 'The boots'], sticks: ['two drumsticks tapping', 'The drumsticks'], feather: ['a feather falling', 'The feather'], snail: ['a snail creeping', 'The snail'] };
 // The marks a mover wears, laid out in the cell: short quick lines beside the part that moves fast, and one long curvy line for a slow or a
 // smooth move, over the head, or along the floor for feet.
-const PP5_TOP = 'M12 10 Q21.5 3 31 10 T50 10 T69 10 T88 10'; const PP5_LOW = 'M14 96 Q23 91 32 96 T50 96 T68 96 T86 96';
+const PP5_TOP = 'M12 10 Q21.5 3 31 10 T50 10 T69 10 T88 10'; const PP5_LOW = 'M14 95 Q23 90 32 95 T50 95 T68 95 T86 95';
 const PP5_QUICK = { petra: { feet: 84, arms: 36, hands: 58 }, dad: { feet: 84, arms: 24, hands: 53 } };
-const PP5_MOVES3 = { 'feet.fast': { legs: 'run', arms: 'down' }, 'feet.slow': { legs: 'stride', arms: 'down' }, 'arms.fast': { legs: 'stand', arms: 'high' }, 'arms.slow': { legs: 'stand', arms: 'wide' }, 'hands.fast': { legs: 'stand', arms: 'clap' }, 'hands.slow': { legs: 'stand', arms: 'open' } };
-const pp5Body3 = (who, move) => ({ what: 'mover', who, at: [50, who === 'dad' ? 92 : 90], s: who === 'dad' ? 1 : 0.8, legs: 'stand', arms: 'down', eyes: 'open', ...move });
+const PP5_MOVES3 = { 'feet.fast': { legs: 'run', arms: 'down' }, 'feet.slow': { legs: 'stride', arms: 'down', up: 7 }, 'arms.fast': { legs: 'stand', arms: 'high' }, 'arms.slow': { legs: 'stand', arms: 'wide' }, 'hands.fast': { legs: 'stand', arms: 'clap' }, 'hands.slow': { legs: 'stand', arms: 'open' } };
+const pp5Body3 = (who, { up = 0, ...move }) => ({ what: 'mover', who, at: [50, (who === 'dad' ? 92 : 90) - up], s: who === 'dad' ? 1 : 0.8, legs: 'stand', arms: 'down', eyes: 'open', ...move });
 const pp5Marks3 = (who, part, speed) => (speed === 'fast' ? [-1, 1].map((dir) => ({ what: 'quick', at: [50 + dir * (part === 'hands' ? 25 : 28), PP5_QUICK[who][part]], dir })) : [{ what: 'long', d: part === 'feet' ? PP5_LOW : PP5_TOP }]);
 // How each of pre-K 4's friends moves like each music: Winslow with his feet, his arms and a scarf, Orla with her arms, in her chair.
 const PP5_MOVES4 = {
@@ -50934,7 +50934,7 @@ const pp5Friend = (who, how) => { const { scarf, marks, armMarks, up = 0, legs =
 const PP5_LINES = {
   smooth: [{ what: 'flow', d: 'M8 62 Q22 34 36 60 T64 60 T92 56', w: 6 }, { what: 'note', at: [22, 32], s: 0.9 }, { what: 'note', at: [52, 44], s: 0.9 }, { what: 'note', at: [80, 32], s: 0.9 }],
   bouncy: [...[18, 39, 61, 82].map((x) => ({ what: 'arc', at: [x, 78], w: 17, h: 26 })), ...[18, 39, 61, 82].map((x) => ({ what: 'note', at: [x, 38], s: 0.8 }))],
-  march: [...[18, 39, 61, 82].map((x, i) => ({ what: 'note', at: [x, 62], s: 1.5, lean: i % 2 ? 22 : -22 }))],
+  march: [...[17, 39, 61, 83].map((x, i) => ({ what: 'note', at: [x, 58], s: 1.25, lean: i % 2 ? 16 : -16 }))],
   sleepy: [{ what: 'moon', at: [74, 28] }, { what: 'flow', d: 'M12 76 Q22 70 31 76 T50 76 T69 76 T88 76', w: 3.4 }, { what: 'note', at: [28, 60], s: 0.7 }, { what: 'note', at: [54, 62], s: 0.7 }],
 };
 // One picture read from its token, or null for one the screen does not draw: what it is about (is), and its pieces in a square cell.

@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-24 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 22754 clips, 2,915,633 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 396 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-24 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 23561 clips, 2,989,053 characters in all; the longest clip is 754 characters and the longest whole story 3,622, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 402 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 18195 | 1,899,892 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 19002 | 1,973,312 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 18448 | 1,931,545 |
+| Pre-K to grade 2 | 19255 | 2,004,965 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -102,11 +102,11 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 | Kind | Clips |
 |---|---|
-| story title | 859 |
-| story | 5949 |
-| lesson line | 14562 |
-| long story title | 106 |
-| long story | 858 |
+| story title | 864 |
+| story | 5984 |
+| lesson line | 15316 |
+| long story title | 107 |
+| long story | 870 |
 | next long story title | 4 |
 | next long story | 41 |
 | game welcome | 336 |
@@ -1973,7 +1973,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S242-2: [puzzled] Where did a two even start? Lena had no idea, so she kept starting in the middle.
 - S242-3: Her teacher put a green dot near the top. [gently] Start here, she said, then curve round, and then go down.
 - S242-4: Lena put her finger on the dot. Round, down, along the bottom, and stop. [delighted] A two, every time!
-- S242-5: Then she put her finger on the dot of a three. Across the top, in to the middle, and around the bottom. [proudly] After that came a five, across, down and around its belly.
+- S242-5: Then she put her finger on the dot of a three. Around to the middle, and around again to the bottom. [proudly] After that came a five. Down, around its belly, and then a flat hat across the top.
 - S242-6: [warmly] Every number had its own dot, and once she knew where to start, the rest followed.
 - S242-7: [slowly, warmly] Start at the dot. Follow the arrow. That draws the number.
 
@@ -1989,13 +1989,13 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### Cars in the garage (S248, joining-and-taking-away)
 
-- S248-1: Two cars sat in the toy garage, a red one and a green one. Then Ana rolled three more in. [toy cars rolling] Vroom.
+- S248-1: Three cars sat in the toy garage, a red one, a green one and a blue one. Then Ana rolled two more in. [toy cars rolling] Vroom.
 - S248-2: [puzzled] Were there more cars now, or fewer? More, said Ana, but she could not tell how many, because the cars were all jumbled.
-- S248-3: So she counted, with one finger on each car. [slowly, counting] One, two, three, four, five. Joining had made five cars.
+- S248-3: Then Ana remembered that three cars had been there at the start. So she said three, and she counted on for the two new cars. [slowly, counting] Four, five! Joining had made five cars.
 - S248-4: [a toy car rolling away] Then one car drove away, out the door and across the rug.
 - S248-5: Taking away leaves fewer. Ana counted again, [slowly, counting] one, two, three, four, and there were four cars now.
-- S248-6: She rolled two more in, and joining made six. Then she drove three out, and taking away left three. [happy] The garage was busy all morning.
-- S248-7: [slowly, warmly] Joining makes more. Taking away leaves fewer. Count to find out how many.
+- S248-6: She rolled two more in, and joining made six. Then she drove three out, and taking away left three. [proud] Six minus three equals three, said Ana. [happy] The garage was busy all morning.
+- S248-7: [slowly, warmly] Joining makes more. Taking away leaves fewer. Say the bigger number, and then count on.
 
 ### Which is bigger? (S251, comparing-numbers)
 
@@ -2012,20 +2012,20 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S254-1: [curious] Rosa knew the clock was a circle and the window was a square. But why? They were both just shapes to her.
 - S254-2: Her dad asked her to find the corners. On the clock her finger went round, and round, [puzzled] and never found one.
 - S254-3: On the window her finger stopped at a corner, and then at another one. [slowly, counting] It stopped four times, so a square has four corners and four sides.
-- S254-4: [thoughtful] A square has four corners, and a circle has none. That is how you tell them apart.
-- S254-5: Rosa looked around the room. Her book had four corners, with two long sides and two short ones, so it was a rectangle. Her ball had none, [delighted] and her paper hat had three!
+- S254-4: [thoughtful] Four for a square, said Rosa. None for a circle! Then she looked at the sides of the window, and all four were the same length.
+- S254-5: Her book had four corners too. But it had two long sides and two short ones, so it was a rectangle and not a square. Her ball had no corners, [delighted] and her paper hat had three!
 - S254-6: [happy] Three corners and three sides make a triangle. Rosa found shapes all day long.
 - S254-7: [slowly, warmly] Count the sides and the corners. A triangle has three sides and three corners.
 
-### All the way around (S257, tracing-shapes)
+### A fence for the sheep (S257, tracing-shapes)
 
-- S257-1: Kai traced a square. [slowly, tracing] Across, down, back across, and then he stopped. [puzzled] His square had a gap, so it looked like a cup.
-- S257-2: [thoughtful] A square with a gap is not a square, but Kai did not know what was missing.
-- S257-3: [gently] Start at the dot, said his teacher. Across, down, back across, and up. Go all the way around, back to the dot.
-- S257-4: Kai tried it. Across, down, back across, and up! His finger came back to the dot, [delighted] and the gap was gone.
-- S257-5: [proud] A square has four sides. He traced it again, and again, with no gaps.
-- S257-6: [happy] Then he traced a triangle, three sides all the way around. After that came a circle, round and back to the dot.
-- S257-7: [slowly, warmly] Start at the dot and go all the way around.
+- S257-1: [playful] Kai cut out some paper sheep, and they needed a fence. So he made a dot with his crayon, and he drew one fast. [quickly, tracing] Across, down, back across, and done!
+- S257-2: He set his sheep inside. [playful] Then his cousin walked a paper wolf up to the fence, right through the open side and in among the sheep.
+- S257-3: [surprised] Hey! said Kai, and he looked hard at his fence. [puzzled] It has a gap, he said. I forgot the last side!
+- S257-4: His cousin walked the wolf back out, and Kai put his crayon where the line had stopped. [slowly, tracing] Up he went, all the way back to the dot where he had started. [proud] Now the fence was closed.
+- S257-5: [amused] The wolf walked around and around the square, and it could not find a way in.
+- S257-6: [happy] Then his cousin asked for a fence for the wolf, please, a triangle this time. [slowly, tracing] Kai went down the side, across the bottom, and back up to the dot.
+- S257-7: [slowly, warmly] Every shape ends back at the dot where it started. When the line comes all the way back, the shape is closed.
 
 ### Ten fingers each (S260, counting-by-tens)
 
@@ -2039,13 +2039,13 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### The stick and the rock (S263, longer-and-heavier)
 
-- S263-1: [a creek babbling] Omar and his grandpa sat by the creek, where Omar had found a stick and a rock. He wanted to know which one was bigger. The stick was longer, but the rock was fatter, so Omar could not decide.
-- S263-2: [thoughtful] Bigger, it turned out, was two different things.
-- S263-3: The stick was long. When Grandpa helped him lay it down, it reached all the way across the creek. [slowly] Longer reaches farther.
-- S263-4: The rock was heavy. He tried to lift it, [straining] and he needed both hands and a big grunt. [slowly] Heavier is harder to lift.
-- S263-5: [thoughtful] The stick was easy to lift with one hand, but it was long. The rock was short, but it was heavy.
-- S263-6: [proud] So Omar sat on the rock and held the stick up like a flag. The longer one and the heavier one, and both of them his.
-- S263-7: [slowly, warmly] Longer reaches farther. Heavier is harder to lift.
+- S263-1: [a creek babbling] Omar and his grandpa sat by the creek, and Omar's leaf boat was stuck on a rock out in the water. Two sticks lay on the bank. [eager] Omar wanted the longer one, to push his boat free.
+- S263-2: One stick lay up on the grass, and one lay lower down, by the water. [confident] The low one reaches farther, said Omar, so it is longer.
+- S263-3: [gently] Is that a fair start? asked Grandpa. Omar looked at the other ends. The low stick started a big step ahead. [surprised] No fair! he said.
+- S263-4: So he slid it back until both sticks started at the same place. [slowly] Then he looked at where they ended, and the stick from the grass reached farther. [delighted] This one is longer! said Omar.
+- S263-5: [carefully] Grandpa held on to Omar, and Omar held on to the longer stick. Omar reached out over the water and gave the leaf boat one little push.
+- S263-6: [happy] Off it sailed! It went around the rock and away down the creek, [proud] and Omar waved the long stick over his head like a flag.
+- S263-7: [slowly, warmly] Start both things at the same place, and then look at where they end. Longer reaches farther.
 
 ### The sock pile (S266, sorting)
 
@@ -2054,8 +2054,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S266-3: [gently] Her mom said to sort first, putting the ones that are alike together, and to match after that.
 - S266-4: [brisk, cheerful] Red socks went here, blue socks went there, and white socks went in the middle. Alike with alike, in three piles.
 - S266-5: Then she counted each pile, [slowly, counting] six red, four blue and two white. Now matching was easy, red with red.
-- S266-6: Three red pairs, two blue pairs and one white pair made six rolled-up balls in a row. [triumphant] The mountain was gone.
-- S266-7: [slowly, warmly] Put things that are alike together. Then count each group.
+- S266-6: Three red pairs, two blue pairs and one white pair made six rolled-up balls, [triumphant] and the mountain was gone. Then Isla sorted the balls a new way, by size, with big socks for Mom and little socks for her. [delighted] The same socks made new groups!
+- S266-7: [slowly, warmly] Put things that are alike together, and count each group. A new rule makes new groups.
 
 ### Roll, stack, point (S269, solids)
 
@@ -2079,13 +2079,13 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### Two buckets (S275, more-and-fewer-10)
 
-- S275-1: [waves on a beach] Kofi and his sister carried two buckets of shells up to Mom's blanket on the beach. The big bucket has more, said Kofi, because it is big. His sister said no.
-- S275-2: [thoughtful] Does a bigger bucket always mean more shells? asked Mom. So Kofi had to check.
-- S275-3: [shells clattering] He tipped the big bucket out, and most of it was sand. He lined the shells up and counted them. [slowly] Six shells, said Kofi.
-- S275-4: Then he tipped the small bucket out and made another row. [slowly] There was no sand in it at all, and Kofi counted. Eight shells!
-- S275-5: Eight comes after six when you count, said his sister. [amused] So the small bucket had more shells, and the big bucket had fewer!
-- S275-6: Kofi dug through the sand with both hands and found one more shell. [surprised, laughing] Seven! It was still fewer, and his sister laughed until Kofi laughed too.
-- S275-7: [slowly, warmly] When two groups look close, count each one. The bigger number has more.
+- S275-1: [waves on a beach] Kofi and his sister carried two buckets of shells up to Mom's blanket on the beach. My big bucket has more, said Kofi, because it is big. His sister said no.
+- S275-2: [gently] Do not guess, said Mom. Match them, one with one, and then you will know.
+- S275-3: [shells clattering] So they tipped out both buckets. Kofi laid his shells in a row on the blanket, and his sister set one of hers beside each of his.
+- S275-4: Kofi's row ran out first, and his sister still had shells with no partner. [happy] So my little bucket had more, she said.
+- S275-5: [curious] How many more? asked Mom. Kofi started to count his sister's whole row, and then he stopped. [thoughtful] I only have to count the ones left over, he said. [slowly, counting] One, two! You have two more.
+- S275-6: So Kofi and Mom walked down to the wet sand, and he found two more shells. He set them beside the two with no partner. Now every shell had a partner, and none were left over. [delighted] We are equal! said Kofi.
+- S275-7: [slowly, warmly] Match them, one with one, and count only the ones left over. The group with some left over has more.
 
 ### The song that holds them (S278, letter-names)
 
@@ -2271,8 +2271,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 - S332-1: Lena wrote a five, and it looked like an S. She wrote it again and got an S with a hat. [teasing] Her brother said it was a snake.
 - S332-2: [frustrated] A five has a place to start. Lena kept starting in the wrong spot, in the middle or at the bottom.
-- S332-3: Her teacher drew a dot at the top. [gently] Start here, she said. Across the top, then down, then around the belly.
-- S332-4: Lena tried it, [slowly, tracing] across, down and around the belly. [delighted] A five, and not a snake! A real five stood up straight on the page.
+- S332-3: Her teacher drew a dot at the top. [gently] Start here, she said. Down a little way, then around the belly. The hat goes on last.
+- S332-4: Lena tried it, [slowly, tracing] down, around the belly, and then the flat hat across the top. [delighted] It was a five and not a snake, and it stood up straight on the page!
 - S332-5: [thoughtful] Every number had its own dot. A two started at the top and curved. A seven started at the top and went across, then down.
 - S332-6: Lena wrote a row of fives and then a row of sevens, all from their dots. [proud] No snakes.
 - S332-7: [slowly, warmly] Every number starts at its dot. Follow the arrow.
@@ -3950,6 +3950,56 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4782-8: [calmly] They waited until the train stopped. [joyful] Then the doors slid open, and there was Grandma!
 - S4782-9: [calmly] On the way out, the three of them came to some stairs. [in a high, clear voice, curious] What could go wrong here? asked Calliope. [in a high, clear voice, sure of herself] My foot could slip! [calmly] So she held the rail.
 - S4782-10: [slowly, warmly] Every rule has a reason. In a new place, stop and think about what could go wrong. Then you can find the rule!
+
+### Pots on the porch (S4787, eleven-to-twenty)
+
+- S4787-1: [warmly] Gwen and her dad were going to plant sunflowers, one seed in each little pot. [calmly] Gwen spread the pots all over the porch. [in a bright, quick voice, curious] How many do we have? she asked.
+- S4787-2: [calmly] Gwen started to count. [in a bright, quick voice, counting] One, two, three, four, five, six, seven. [puzzled] Then she stopped. Which pots had she counted? She started again, and she lost her place again.
+- S4787-3: [pause] [curious] Then Gwen saw the carrying tray. It had two rows of five holes, and each hole held one pot. [calmly] She set the pots in, one by one. [in a bright, quick voice, counting slowly] One, two, three, four, five, six, seven, eight, nine, ten!
+- S4787-4: [calmly] The tray was full, and some loose pots still sat on the porch. [in a bright, quick voice, sure of herself] A full tray is ten, said Gwen, so I do not have to count it again.
+- S4787-5: [calmly] Gwen patted the tray and said ten, and then she touched each loose pot. [in a bright, quick voice, counting] Eleven, twelve, thirteen, fourteen! [in a bright, quick voice, proud] Ten and four make fourteen, she said.
+- S4787-6: [warmly] Dad wrote the number on the seed packet, a one and then a four. [calmly] Gwen pointed at the one. [in a bright, quick voice, proud] That one is my full tray, she said.
+- S4787-7: [slowly, warmly] Make a ten first, and then count on. A full ten is always ten, so do not count it again.
+
+### Before I get to zero (S4792, to-twenty-and-back)
+
+- S4792-1: [calmly] Blocks covered the whole rug, and supper was nearly ready. [in a warm, teasing voice] Can you put them all in the box before I get to zero? asked Mom. [calmly] She started at twenty.
+- S4792-2: [in a warm, teasing voice, counting] Twenty, nineteen, eighteen, counted Mom. [calmly] Darius scooped up blocks with both hands. [in a warm, teasing voice, counting on] Seventeen, sixteen, fifteen, fourteen, twelve, she went on.
+- S4792-3: [pause] [in a small, sure voice, loudly] Stop! said Darius, and he held one block up in the air. [in a small, sure voice, delighted] You skipped a number, and I know which one!
+- S4792-4: [in a small, sure voice, thoughtful] Fourteen is ten and four, he said, so take one away, and ten and three are left. Thirteen comes next, and then twelve!
+- S4792-5: [warmly] Mom laughed. [in a warm, teasing voice] Then you had better do the counting, she said. [calmly] So Darius did. [in a small, sure voice, counting] Thirteen, twelve, eleven, ten, and the blocks flew into the box.
+- S4792-6: [in a small, sure voice, counting] Nine, eight, seven, six, five, four, three, two, one, he counted. [calmly] He dropped in the very last block. [in a small, sure voice, joyful] Zero! he shouted, and the rug was clear.
+- S4792-7: [slowly, warmly] Each number back is one less. Past ten, the ten stays where it is.
+
+### Rolls for the long table (S4797, ways-to-make-k)
+
+- S4797-1: [warmly] Grandma baked seven rolls for supper, and the long table needed two plates of them, one at each end. [calmly] Each plate had to have some, and Alba got to choose how many.
+- S4797-2: [calmly] Alba tried five rolls and two. Next came three and four, and then six and one. [puzzled] Had she tried five and two already? She could not remember, and she could not tell if any way was left.
+- S4797-3: [pause] [in a soft, slow voice] Go in order, said Grandma, and move just one roll at a time.
+- S4797-4: [calmly] So Alba started with six and one. She moved one roll across, and that made five and two. One more made four and three. [in a light, happy voice, surprised] Still seven! she said. No roll came, and no roll went away.
+- S4797-5: [calmly] She kept going, one roll at a time, to three and four, two and five, one and six. [in a light, happy voice, proud] That is every way with rolls on both plates, said Alba, and I missed none!
+- S4797-6: [calmly] Alba chose four and three. [playful] Then her little brother reached up, took a roll and ate it, and that was a whole new number.
+- S4797-7: [slowly, warmly] Move one at a time, and the number in all stays the same. Go in order, and you find every way.
+
+### Ready or not (S4802, count-to-100)
+
+- S4802-1: [warmly] It was Malachi's turn to seek. [calmly] He pressed his face to the big tree in his aunt's yard, and his cousins ran to hide. [in high, far-off voices] Count to one hundred! they called.
+- S4802-2: [calmly] Malachi counted fast, and he got all the way to [in a clear, bouncy voice, counting] twenty-seven, twenty-eight, twenty-nine. [calmly] Then he stopped. [in a clear, bouncy voice, puzzled] Twenty-ten? That did not sound right, and he did not know what came next.
+- S4802-3: [pause] [calmly] His aunt looked up from her porch chair. [in a low, easy voice] After a nine comes a new ten, she said. You know your tens.
+- S4802-4: [calmly] Malachi did know his tens. [in a clear, bouncy voice, thoughtful] Ten, twenty, thirty, he said, so thirty comes after twenty! [calmly] He said thirty, and then the little count started again, [in a clear, bouncy voice, counting] thirty-one, thirty-two, thirty-three.
+- S4802-5: [calmly] At thirty-nine he did not stop at all. [in a clear, bouncy voice, sure of himself] Forty! [calmly] At forty-nine he shouted fifty, and a giggle came from behind the shed.
+- S4802-6: [in a clear, bouncy voice, joyful] Ninety-eight, ninety-nine, one hundred! Ready or not, here I come! called Malachi. [calmly] He spun away from the tree, and he already knew where to look first.
+- S4802-7: [slowly, warmly] Every ten starts the same little count again. After a nine, say the next ten.
+
+### The tall jug (S4807, heavier-and-holds-more)
+
+- S4807-1: [calmly] The tomato plants were drooping, and the tap was far away across the yard. Anselm wanted to carry the most water in one trip. [warmly] He picked the tall blue jug, and Grandpa took the short wide pot.
+- S4807-2: [in a quick, bright voice, sure of himself] Mine holds more, said Anselm, because it is taller. [warmly] Grandpa smiled. [in a slow, gravelly voice] Let us find out, he said.
+- S4807-3: [calmly] At the tap, Anselm filled his jug right to the top. [water pouring] Then he poured it all into the pot, slowly, and he waited for the water to spill over.
+- S4807-4: [pause] [surprised] It did not spill. [slowly] The water came up only a little past the middle, and there was still room in the pot.
+- S4807-5: [calmly] Anselm looked from the jug to the pot. [in a quick, bright voice, amazed] My jug is taller, he said, but your pot has more room inside. Your pot holds more!
+- S4807-6: [calmly] So they filled the pot to the top, and it was heavy. [warmly] Grandpa took one handle and Anselm took the other, and they carried it across the yard together. The tomato plants got a long drink.
+- S4807-7: [slowly, warmly] Taller does not always hold more. Pouring tells which holds more.
 
 ### The glitter (S1226, washing-hands)
 

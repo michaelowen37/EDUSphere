@@ -17125,27 +17125,28 @@ function COUNTING_MODULES() { return [
   // Zero to five teaches what is new: moving things around does not change how many, one more or one gone does; every number has a mark of
   // its own, and zero is a number for none; and numbers go backward too. Its dots and blocks sit on a tray (QQ1_Tray in the screens), so an
   // empty tray can show zero. Each question kind is asked on a line in its bank's own words, with the answer in the next sentence. It asks
-  // for Count to thirty first, as its counting starts there. Mia is one of the core friends.
+  // for no lesson first, so a child whose school starts in kindergarten begins here, and a child who misses it twice is never sent back to a
+  // pre-K lesson the school has not given (pass QQ, reader RQ1's M1; it asked for pre-K 4's Count to thirty for one draft). A child who does
+  // have pre-K meets it after pre-K, which stays on the screen until its last lesson is mastered. Mia is one of the core friends.
   {
     id: 'count-to-5',
     order: 1,
-    requires: ['count-to-thirty'],
     title: 'Zero to five',
     tagline: 'Move them, and count again',
     lesson: {
-      paragraphs: ['Touch each thing once and say one number for each. The last number you say tells how many there are. It does not matter which one you start with.',
-        'Moving things around does not change how many there are. If nothing came and nothing left, the number stays the same. If one more comes, the number goes up. If one leaves, the number goes down.',
+      paragraphs: ['Touch each thing once and say one number for each. The last number you say tells how many there are. It does not matter which one you start with. If you miss one, or count one two times, the number comes out wrong.',
+        'Moving things around does not change how many there are. If nothing came and nothing went away, the number stays the same. If one more comes, the number goes up. If one goes away, the number goes down.',
         'Every number has its own way to be written, 0, 1, 2, 3, 4 and 5. Zero means none, so an empty tray shows zero.',
         'You can see a small group at a glance, without counting one by one, when it is in a pattern and when it is all mixed up.',
         'We can count back, too. Five, four, three, two, one, zero. Going back, each number is one smaller.'],
       keyIdea: 'The last number you say tells how many, and moving things around does not change it.',
       example: { kind: 'dots', count: 5, at: [[0, 0], [2, 0], [1, 1], [0, 2], [2, 2]], box: [3, 3], caption: 'Four at the corners and one in the middle make five.' },
       script: [
-        { say: 'Mia has five blocks on her tray. Touch each block once and count with her. One, two, three, four, five! The last number tells how many.', show: { kind: 'spots', thing: 'block', at: [[0, 0.5], [1, 0.5], [2, 0.5], [3, 0.5], [4, 0.5]], box: [5, 2], tray: true } },
+        { say: 'Mia has five blocks on her tray. Start with any block you like. Touch each block once and count with her. One, two, three, four, five! The last number tells how many.', show: { kind: 'spots', thing: 'block', at: [[0, 0.5], [1, 0.5], [2, 0.5], [3, 0.5], [4, 0.5]], box: [5, 2], tray: true } },
         // The still-the-same kind, asked in its bank's words: a move that changes nothing, one gone, and one gone and back again.
-        { say: 'Mia has five blocks on her tray. She pushes them far apart. Are there still five blocks? Yes! Nothing came and nothing left, so the number stays the same.', show: { kind: 'spots', thing: 'block', at: [[0, 0], [0.9, 1], [2, 0.1], [3.1, 1], [4, 0]], box: [5, 2], tray: true } },
-        { say: 'Then she takes one block off. Are there still five blocks? No! One left, so now there are four blocks.', show: { kind: 'spots', thing: 'block', at: [[0, 0.2], [1.3, 1], [2.6, 0], [4, 0.8]], box: [5, 2], tray: true } },
-        { say: 'She puts that block back on the tray. One left and one came back, so there are five blocks again.', show: { kind: 'spots', thing: 'block', at: [[0, 0], [0.9, 1], [2, 0.1], [3.1, 1], [4, 0]], box: [5, 2], tray: true } },
+        { say: 'Mia has five blocks on her tray. She pushes them far apart. Are there still five blocks? Yes! Nothing came and nothing went away, so the number stays the same.', show: { kind: 'spots', thing: 'block', at: [[0, 0], [0.9, 1], [2, 0.1], [3.1, 1], [4, 0]], box: [5, 2], tray: true } },
+        { say: 'Then she takes one block off. Are there still five blocks? No! One went away, so now there are four blocks.', show: { kind: 'spots', thing: 'block', at: [[0, 0], [0.9, 1], [3.1, 1], [4, 0]], box: [5, 2], tray: true } },
+        { say: 'She puts that block back on the tray. One went away and came back, so there are five blocks again.', show: { kind: 'spots', thing: 'block', at: [[0, 0], [0.9, 1], [2, 0.1], [3.1, 1], [4, 0]], box: [5, 2], tray: true } },
         // Each number beside the way it is written, said whole before a question offers it.
         { say: 'Every number has its own way to be written. Here is one dot, and this is how we write one.', show: { kind: 'pair', a: { kind: 'dots', count: 1, at: [[1, 1]], box: [3, 3], tray: true }, b: { kind: 'letters', text: '1' } } },
         { say: 'Here are two dots, side by side. This is how we write two.', show: { kind: 'pair', a: { kind: 'dots', count: 2, at: [[0.5, 1], [1.5, 1]], box: [3, 3], tray: true }, b: { kind: 'letters', text: '2' } } },
@@ -17153,10 +17154,12 @@ function COUNTING_MODULES() { return [
         { say: 'Here are four dots, one at each corner. This is how we write four.', show: { kind: 'pair', a: { kind: 'dots', count: 4, at: [[0, 0], [2, 0], [0, 2], [2, 2]], box: [3, 3], tray: true }, b: { kind: 'letters', text: '4' } } },
         { say: 'Here are five dots, four at the corners and one in the middle. This is how we write five.', show: { kind: 'pair', a: { kind: 'dots', count: 5, at: [[0, 0], [2, 0], [1, 1], [0, 2], [2, 2]], box: [3, 3], tray: true }, b: { kind: 'letters', text: '5' } } },
         // Zero, on an empty tray, and the how-many kind in its bank's words.
-        { say: 'Now every dot is gone. How many dots are on the tray? Zero! Zero means none, and this is how we write zero.', show: { kind: 'pair', a: { kind: 'dots', count: 0, at: [], box: [3, 3], tray: true }, b: { kind: 'letters', text: '0' } } },
+        { say: 'Now every dot is gone. Which number tells how many dots are on the tray? Zero! Zero means none, and this is how we write zero.', show: { kind: 'pair', a: { kind: 'dots', count: 0, at: [], box: [3, 3], tray: true }, b: { kind: 'letters', text: '0' } } },
         // The show-the-number kind: the number is only seen, and then the tray that shows it.
         { say: 'Look at this number. Which tray shows it? The tray with three dots! This number says three.', show: { kind: 'pair', a: { kind: 'letters', text: '3' }, b: { kind: 'dots', count: 3, at: [[1, 0], [0.3, 1.6], [1.7, 1.6]], box: [3, 3], tray: true } } },
-        { say: 'Tap the tray with four dots. Count each dot once, one, two, three, four. The last number is four, so this is the tray.', show: { kind: 'dots', count: 4, at: [[0.2, 0], [1.7, 0.4], [0.4, 1.5], [1.8, 1.9]], box: [3, 3], tray: true } },
+        // The check-a-count kind: Mia's own counting is heard, and the child says what she did, a dot missed, a dot counted twice, or just right.
+        { say: 'Mia counts the dots on this tray. One, two, three. What did she do? She missed a dot! There are four dots, and each dot needs a number.', show: { kind: 'dots', count: 4, at: [[0.2, 0], [1.7, 0.4], [0.4, 1.5], [1.8, 1.9]], box: [3, 3], tray: true } },
+        { say: 'She counts again. One, two, three, four, five. What did she do? She counted a dot two times! Then she touches each dot once. One, two, three, four. She counted just right!', show: { kind: 'dots', count: 4, at: [[0.2, 0], [1.7, 0.4], [0.4, 1.5], [1.8, 1.9]], box: [3, 3], tray: true } },
         // The quick look: the same five under the cover, then open with its answer.
         { say: 'Now some dots hide under a cover. Tap the eye, and take a quick look.', show: { kind: 'glance', show: { kind: 'dots', count: 5, at: [[0, 0.5], [1, 0.5], [2, 0.5], [0.5, 1.5], [1.5, 1.5]], box: [3, 3] } } },
         { say: 'How many dots did you see? Five! Three on top and two below make five.', show: { kind: 'dots', count: 5, at: [[0, 0.5], [1, 0.5], [2, 0.5], [0.5, 1.5], [1.5, 1.5]], box: [3, 3] } },
@@ -17167,7 +17170,7 @@ function COUNTING_MODULES() { return [
       ],
     },
     sources: ['Aligned with Texas TEKS K.2A in part (count forward and backward to at least 20 with and without objects; this lesson teaches counting forward to 5 with blocks and dots and counting backward from 5 to 0 without them, and leaves out the numbers past 5), K.2B in part (read, write, and represent whole numbers from 0 to at least 20 with and without objects or pictures; this lesson teaches reading the numbers 0 to 5 and matching each to a group that shows it, and leaves out writing them, which Tracing numbers teaches, and the numbers past 5), K.2C in part (count a set of objects up to at least 20 and demonstrate that the last number said tells the number of objects in the set regardless of their arrangement or order; this lesson teaches counting up to 5 things, from any one of them, with the last number said as how many, the same after they are moved, and leaves out sets of 6 to 20) and K.2D (recognize instantly the quantity of a small group of objects in organized and random arrangements) and Common Core K.CC.A.3 in part (write numbers from 0 to 20 and represent a number of objects with a written numeral; this lesson teaches choosing the numeral for 0 to 5 dots, and leaves out writing it and the numbers past 5), K.CC.B.4 in part (understand the relationship between numbers and quantities; connect counting to cardinality; this lesson teaches one number for each thing and the last number as how many, whatever the arrangement, and leaves out that each next number is one larger) and K.CC.B.5 in part (count to answer how many questions about as many as 20 things; this lesson teaches it for up to 5 things, and leaves out 6 to 20).'],
-    generators: ['z5-how-many', 'z5-show-number', 'z5-tap-group', 'z5-quick-look', 'z5-count-back', 'z5-still'],
+    generators: ['z5-how-many', 'z5-show-number', 'z5-check-count', 'z5-quick-look', 'z5-count-back', 'z5-still'],
   },
   // Pass QQ (engineer KC1): Six to ten. In plain terms: each number from six to ten is five and some more, and a ten frame, whose top row is
   // five, shows it, so a big messy group put in the frame can be seen without counting every dot. A group still scattered on a tray is
@@ -17201,16 +17204,16 @@ function COUNTING_MODULES() { return [
         // A scattered group: counted slowly, then put in the frame, still as many.
         { say: 'These dots are scattered on a tray, so it is easy to lose your place. Go slowly, and touch each dot once. If you lose your place, start again.', show: { kind: 'dots', count: 8, at: [[0, 0.3], [1.2, 0], [2.6, 0.4], [4.2, 0], [0.5, 1.7], [2, 1.6], [3.5, 1.8], [5, 1.2]], box: [6, 3], tray: true } },
         { say: 'Tap the tray with eight dots. Count with me, one, two, three, four, five, six, seven, eight. The last number is eight, so this is the tray.', show: { kind: 'dots', count: 8, at: [[0, 0.3], [1.2, 0], [2.6, 0.4], [4.2, 0], [0.5, 1.7], [2, 1.6], [3.5, 1.8], [5, 1.2]], box: [6, 3], tray: true } },
-        { say: 'Now the same dots go into the ten frame. How many dots are there? Eight! Nothing came and nothing left, and now you can see five and three more.', show: { kind: 'tenframe', filled: 8 } },
+        { say: 'Now the same dots go into the ten frame. How many dots are there? Eight! Nothing came and nothing went away, and now you can see five and three more.', show: { kind: 'tenframe', filled: 8 } },
         // Counting on and counting back, each with its answer, on a number line.
         { say: 'Count with me. Six, seven, eight. What number comes next? Nine! Counting on, each number is one more.', show: { kind: 'numberline', from: 0, to: 10, mark: 9 } },
         { say: 'Count back with me. Ten, nine, eight. What number comes next? Seven! Going back, each number is one smaller.', show: { kind: 'numberline', from: 0, to: 10, mark: 7 } },
         { say: 'Keep counting back. Seven, six, five, four, three, two, one, zero! We counted all the way down.', show: { kind: 'numberline', from: 0, to: 10, mark: 0 } },
-        { say: 'Now you try! Find eight small things and count them for your grown-up. Then put five in a row, and the rest in a row below.', show: { kind: 'tenframe', filled: 8 }, voices: [['Find eight small things and count them for your grown-up. Then put five in a row, and the rest in a row below.', 'tell', 'turn']] },
+        { say: 'Now you try! Find eight spoons, socks or blocks, and count them for your grown-up. Then put five in a row, and the rest in a row below.', show: { kind: 'tenframe', filled: 8 }, voices: [['Find eight spoons, socks or blocks, and count them for your grown-up. Then put five in a row, and the rest in a row below.', 'tell', 'turn']] },
       ],
     },
     sources: ['Aligned with Texas TEKS K.2A in part (count forward and backward to at least 20 with and without objects; this lesson teaches counting forward to 10 with dots and backward from 10 to 0 without them, and leaves out the numbers past 10), K.2B in part (read, write, and represent whole numbers from 0 to at least 20 with and without objects or pictures; this lesson teaches reading the numbers 6 to 10 and matching each to a ten frame that shows it, and leaves out writing them, which Tracing numbers teaches, and the numbers past 10), K.2C in part (count a set of objects up to at least 20 and demonstrate that the last number said tells the number of objects in the set regardless of their arrangement or order; this lesson teaches counting 6 to 10 dots, scattered and in a ten frame, with the last number said as how many, and leaves out sets of 11 to 20) and Common Core K.CC.A.3 in part (write numbers from 0 to 20 and represent a number of objects with a written numeral; this lesson teaches choosing the numeral for 6 to 10 dots, and leaves out writing it and the numbers past 10), K.CC.B.4 (understand the relationship between numbers and quantities; connect counting to cardinality) and K.CC.B.5 in part (count to answer how many questions about as many as 20 things; this lesson teaches it for 6 to 10 dots, scattered and in a ten frame, and leaves out 11 to 20).'],
-    generators: ['k10-how-many', 'k10-show-number', 'k10-five-and', 'k10-quick-frame', 'k10-tap-group', 'k10-after', 'k10-count-back'],
+    generators: ['k10-how-many', 'k10-show-number', 'k10-five-and', 'k10-quick-frame', 'k10-tap-group', 'k10-count-back'],
   },
   {
     id: 'tracing-numbers',
@@ -17360,7 +17363,7 @@ function COUNTING_MODULES() { return [
         { say: 'Now Leo needs a group equal to five. Count it. One, two, three, four, five. Is his group right? Yes! It has five dots.', show: { kind: 'dots', count: 5 } },
         { say: 'Count this group. It has six dots. The other group has eight dots. Does this group have more dots, fewer dots, or the same number? Fewer! Six comes before eight.', show: { kind: 'dots', count: 6 } },
         { say: 'Look at these two numbers. Which number is bigger, six or eight? Eight! You say it later. Which number is smaller, six or eight? Six! You say it first.', show: { kind: 'letters', text: '6    8' } },
-        { say: 'My number is bigger than four and smaller than seven. Which number is it? Three? No, three comes before four. Five? Yes! Five comes after four and before seven.', show: { kind: 'numberline', from: 0, to: 10, marks: [4, 7] } },
+        { say: 'My number is bigger than four and smaller than six. Which number is it? Three? No, three comes before four. Five? Yes! Five comes after four and before six.', show: { kind: 'numberline', from: 0, to: 10, marks: [4, 6] } },
         { say: 'Now make groups with a grown-up. You make a group of blocks, and your grown-up makes one too. Count them both. Which has more? Which has fewer? Or are they equal?', show: { kind: 'pair', stack: true, a: { kind: 'things', name: 'block', count: 5 }, b: { kind: 'things', name: 'block', count: 3 } } },
       ],
     },
@@ -17389,7 +17392,7 @@ function COUNTING_MODULES() { return [
       script: [
         { say: 'Yuki spilled her counters all over the rug! How can she find out how many? With this many, it is easy to lose your place.', show: { kind: 'teens', show: 'spread.13.0' } },
         { say: 'So Yuki makes a ten first. She fills a ten frame, one, two, three, four, five, six, seven, eight, nine, ten! Three loose ones are left over.', show: { kind: 'teens', show: 'frame.13' } },
-        { say: 'A full frame is always ten, so she does not count it again. She says ten, and she counts on. Eleven, twelve, thirteen! Ten and three make thirteen.', show: { kind: 'teens', show: 'frame.13' } },
+        { say: 'A full frame is always ten, so she does not count it again. She says ten, and she counts on. Eleven, twelve, thirteen! Ten and three make thirteen, and this is how we write it.', show: { kind: 'teens', show: 'mark.13' } },
         { say: 'Eleven is ten and one. Twelve is ten and two. Each number starts with a one, for the one ten.', show: { kind: 'teens', show: 'steps.11.12' } },
         // Why a child writes 41 for fourteen: the ear meets the four first, and the eye meets the one first.
         { say: 'Look at fourteen. The one is for the ten, and the four is for four loose ones. Our ears hear the four first, four, teen, but our eyes see the one first.', show: { kind: 'teens', show: 'mark.14' } },
@@ -17403,15 +17406,15 @@ function COUNTING_MODULES() { return [
         // The two halves of one idea: take the ten out of a number, and put the ten with some more.
         { say: 'This number is seventeen. Ten and some more make it. How many more? Seven! Ten and seven make seventeen.', show: { kind: 'teens', show: 'mark.17' } },
         { say: 'Here is a full ten, and eight more are coming. What number do they make? Eighteen! Ten and eight make eighteen.', show: { kind: 'teens', show: 'steps.10.18' } },
-        // Thirteen and thirty, heard and then seen.
-        { say: 'Some numbers sound alike. Thirteen is ten and three. Thirty is three tens, and that is many more! Listen for teen at the end, and you know there is just one ten.', show: { kind: 'pair', stack: true, a: { kind: 'teens', show: 'frame.13' }, b: { kind: 'tens', count: 3 } } },
+        // Thirteen and thirty, heard and seen written side by side, since the bank that asks which number is heard shows both written.
+        { say: 'Some numbers sound alike. Thirteen is ten and three, so it starts with a one. Thirty is three tens, so it starts with a three. Listen for teen at the end, and you know there is just one ten.', show: { kind: 'teens', show: 'twins.3' } },
         { say: 'Say these with me, and make teen nice and long. Fourteen, forty. Fifteen, fifty. Sixteen, sixty. Seventeen, seventy. Eighteen, eighty. Nineteen, ninety.', show: { kind: 'teens', show: 'twins.4.5.6.7.8.9' } },
         { say: 'Which number is fourteen? The one that starts with a one, for one ten! Forty starts with a four, for four tens.', show: { kind: 'teens', show: 'twins.4' } },
         { say: 'Here is a group, and here is a number. Do they match? The group is ten and nine, and the number says nineteen. Yes!', show: { kind: 'pair', stack: true, a: { kind: 'teens', show: 'frame.19' }, b: { kind: 'letters', text: '19' } } },
         { say: 'Now you try. Count out ten socks with your grown-up, and put a few more beside them. What number did you make?', show: { kind: 'teens', show: 'frame.10' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2A in part (count forward and backward to at least 20 with and without objects; this lesson teaches counting forward from 11 to 20, counting on from a full ten, and leaves out counting backward), K.2B in part (read, write, and represent whole numbers from 0 to at least 20 with and without objects or pictures; this lesson teaches reading the written numbers from 11 to 20 and matching each to its group, and leaves out writing them and the numbers from 0 to 10) and K.2C in part (count a set of objects up to at least 20 and demonstrate that the last number said tells the number of objects in the set regardless of their arrangement or order; this lesson teaches counting sets of 11 to 20 in a frame, in rows and spread out, with the last number said as how many, and leaves out sets of 10 or fewer) and Common Core K.NBT.A.1 in part (compose and decompose numbers from 11 to 19 into ten ones and some further ones, and record each composition or decomposition by a drawing or equation; this lesson teaches each number from 11 to 19 as a ten and some more, put together and taken apart with drawings, and leaves out recording it), K.CC.A.3 in part (write numbers from 0 to 20 and represent a number of objects with a written numeral; this lesson teaches choosing the numeral for 11 to 20 objects, and leaves out writing it) and K.CC.B.5 in part (count to answer how many questions about as many as 20 things; this lesson teaches 11 to 20 things in rows and spread out, and leaves out counting out a number of objects).'],
+    sources: ['Aligned with Texas TEKS K.2A in part (count forward and backward to at least 20 with and without objects; this lesson teaches counting forward from 11 to 20, counting on from a full ten, and leaves out counting backward), K.2B in part (read, write, and represent whole numbers from 0 to at least 20 with and without objects or pictures; this lesson teaches reading the written numbers from 11 to 20 and matching each to its group, and leaves out writing them and the numbers from 0 to 10) and K.2C in part (count a set of objects up to at least 20 and demonstrate that the last number said tells the number of objects in the set regardless of their arrangement or order; this lesson teaches counting sets of 11 to 20 in a frame, in rows and spread out, with the last number said as how many, and leaves out sets of 10 or fewer) and Common Core K.NBT.A.1 in part (compose and decompose numbers from 11 to 19 into ten ones and some further ones, e.g., by using objects or drawings, and record each composition or decomposition by a drawing or equation; this lesson teaches each number from 11 to 19 as a ten and some more, put together and taken apart with drawings, and leaves out recording it), K.CC.A.3 in part (write numbers from 0 to 20 and represent a number of objects with a written numeral; this lesson teaches choosing the numeral for 11 to 20 objects, and leaves out writing it) and K.CC.B.5 in part (count to answer how many questions about as many as 20 things; this lesson teaches 11 to 20 things in rows and spread out, which is past the ten scattered things the standard asks for, and leaves out counting out a number of objects).'],
     generators: ['et-how-many', 'et-which-group', 'et-more', 'et-make', 'et-hear', 'et-match'],
   },
   // Pass QQ (engineer KC4): counting back from twenty, one more and one less, and comparing, all to twenty (KRB's G2). In plain terms: the numbers
@@ -17424,7 +17427,10 @@ function COUNTING_MODULES() { return [
     order: 8,
     title: 'To twenty and back',
     tagline: 'Count back, one more, one less, and which is bigger',
-    requires: ['eleven-to-twenty', 'one-more-one-less'],
+    // Only Eleven to twenty is named, though One more, one less comes before it too: every lesson of this course opens after the one before,
+    // so that one is always passed already, and a child who misses this lesson twice is sent back to the last lesson its list names
+    // (loopBackTarget), which has to be the one that teaches the numbers past ten (reader RQ1's S12).
+    requires: ['eleven-to-twenty'],
     lesson: {
       paragraphs: ['Count up to twenty, and then count back. Twenty, nineteen, eighteen, all the way to zero. Each number back is one fewer.', 'One more than fourteen is fifteen, and one less is thirteen. The ten stays, and only the loose ones change. One more than nineteen fills another ten, so it is twenty.', 'To compare two numbers, look for the tens first. Twelve has a ten and nine does not, so twelve is bigger. When each has one ten, look at the loose ones. Seventeen is bigger than fourteen, since seven is more than four.', 'Two groups can look different and have the same number. Then they are equal.'],
       keyIdea: 'Past ten, the numbers work the same way, with a ten that stays. Look for the ten first, and then the loose ones.',
@@ -17836,7 +17842,7 @@ function COUNTING_MODULES() { return [
         { say: 'How many balls have no partner? Do not count the whole row. Count only the balls left over. One, two.', show: { kind: 'picto', fit: true, match: true, rows: [{ icon: 'ball', count: 8 }, { icon: 'teddy', count: 6 }] } },
         { say: 'Match the spoons and the cups. How many more spoons than cups are there? One spoon has no partner, so there is one more spoon than cups.', show: { kind: 'picto', fit: true, match: true, rows: [{ icon: 'spoon', count: 5 }, { icon: 'cup', count: 4 }] } },
         { say: 'How many fewer cups than spoons are there? It is the same match. One spoon has no partner, so there is one fewer cup than spoons.', show: { kind: 'picto', fit: true, match: true, rows: [{ icon: 'spoon', count: 5 }, { icon: 'cup', count: 4 }] } },
-        { say: 'Here are some hats and some teddy bears. Are these two groups equal? Yes! Every hat has a partner, and none are left over, so they have the same number.', show: { kind: 'picto', fit: true, match: true, rows: [{ icon: 'hat', count: 5 }, { icon: 'teddy', count: 5 }] } },
+        { say: 'Here are some hats and some dogs. Are these two groups equal? Yes! Every hat has a partner, and none are left over, so they have the same number.', show: { kind: 'picto', fit: true, match: true, rows: [{ icon: 'hat', count: 5 }, { icon: 'dog', count: 5 }] } },
         { say: 'Match the birds and the trees. Do these two groups have the same number? No! One bird has no partner, so the two groups are not equal.', show: { kind: 'picto', fit: true, match: true, rows: [{ icon: 'bird', count: 6 }, { icon: 'tree', count: 5 }] } },
         { say: 'Match dots too, one with one. The group of three runs out first, so it has fewer. The group of five has some left over, so it has more.', show: { kind: 'pair', stack: true, a: { kind: 'dots', count: 5 }, b: { kind: 'dots', count: 3 } } },
         { say: 'Which group has more dots? Count each group. Six dots, and nine dots. Nine comes after six, so the one with nine has more dots, and the one with six has fewer dots.', show: { kind: 'pair', a: { kind: 'dots', count: 6 }, b: { kind: 'dots', count: 9 } } },
@@ -31100,7 +31106,8 @@ function kDotNoun(n) { return n === 1 ? 'dot' : 'dots'; }
 function countFrom(start, end) { return Array.from({ length: end - start }, (_, i) => countWords(start + 1 + i)).join(', '); }
 // ---- Pass QQ (engineer KC1): the banks of kindergarten's Zero to five and Six to ten. In plain terms: every answer is counted from what is
 // drawn, so nothing here is written by hand but where the dots sit. They took the place of makeCountingGenerators, which made six kinds for
-// each lesson (how many, tap the group, more, fewer, after and same); more, fewer and the same belong to Comparing numbers now.
+// each lesson (how many, tap the group, more, fewer, after and same); more, fewer and the same belong to Comparing numbers now, and since
+// reader RQ1's S3 and S5 the number that comes next going up, which pre-K 4's Count to thirty asks, and Zero to five's tap the tray are gone.
 // Where each group's dots sit, by how many there are, as [column, row] places inside a box of cells (as OE2_QUICK4_PLACES names a quick look's):
 // one to five in a box of three by three, some in a pattern and some mixed up, each with the words that say what the eye sees, and six to
 // ten scattered over a box of six by three, reaching from side to side whatever the count, so how wide a group is never tells how many.
@@ -31113,11 +31120,19 @@ export const QQ1_SMALL = {
   5: [{ at: [[0, 0], [2, 0], [1, 1], [0, 2], [2, 2]], parts: 'Four at the corners and one in the middle make five.' }, { at: [[0, 0.5], [1, 0.5], [2, 0.5], [0.5, 1.5], [1.5, 1.5]], parts: 'Three on top and two below make five.' }, { at: [[0, 0.2], [1.3, 0], [2, 1.1], [0.3, 1.5], [1.4, 2]], parts: 'Two up high and three lower down make five.' }, { at: [[1, 0], [0, 0.8], [2, 0.8], [0.4, 1.9], [1.6, 1.9]], parts: 'One on top, two in the middle and two below make five.' }],
 };
 export const QQ1_BIG = {
-  6: [[[0, 0.2], [1.6, 0.9], [3, 0], [5, 0.5], [0.7, 1.8], [3.8, 1.8]], [[0, 1.2], [1.7, 0], [2.2, 1.9], [3.4, 0.8], [4.8, 0.1], [5, 1.7]]],
-  7: [[[0, 0.1], [1.5, 0.4], [2.9, 0], [4.6, 0.3], [0.8, 1.7], [2.6, 1.5], [5, 1.8]], [[0, 0.9], [1.3, 0], [1.6, 1.8], [2.8, 0.7], [4, 0], [4.1, 1.7], [5, 0.8]]],
-  8: [[[0, 0.3], [1.2, 0], [2.6, 0.4], [4.2, 0], [0.5, 1.7], [2, 1.6], [3.5, 1.8], [5, 1.2]], [[0, 1.2], [0.9, 0.1], [1.5, 1.9], [2.3, 0.7], [3.2, 1.8], [3.6, 0], [4.6, 1], [5, 2]]],
-  9: [[[0, 0], [1.3, 0.3], [2.5, 0], [3.8, 0.4], [5, 0], [0.4, 1.6], [1.8, 1.8], [3.2, 1.6], [4.7, 1.7]], [[0, 0.9], [1, 0], [1.2, 1.9], [2.1, 0.9], [3.1, 0], [3.2, 1.9], [4.1, 0.9], [5, 0], [5, 1.9]]],
-  10: [[[0, 0.1], [1.1, 0.4], [2.3, 0], [3.5, 0.3], [4.8, 0], [0.3, 1.5], [1.4, 1.9], [2.6, 1.5], [3.8, 1.9], [5, 1.5]], [[0, 1.1], [0.8, 0], [1, 2], [1.8, 0.9], [2.6, 0], [2.9, 1.9], [3.6, 0.8], [4.5, 0], [4.6, 1.9], [5, 0.9]]],
+  6: [[[0, 0.2], [1.6, 0.9], [3, 0], [5, 0.5], [0.7, 1.8], [3.8, 1.8]], [[0, 1.2], [1.7, 0], [2.2, 1.9], [3.4, 0.8], [4.8, 0.1], [5, 1.7]], [[0, 0.8], [1.2, 1.9], [2, 0.3], [3.2, 1.6], [4, 0.2], [5, 1.4]]],
+  7: [[[0, 0.1], [1.5, 0.4], [2.9, 0], [4.6, 0.3], [0.8, 1.7], [2.6, 1.5], [5, 1.8]], [[0, 0.9], [1.3, 0], [1.6, 1.8], [2.8, 0.7], [4, 0], [4.1, 1.7], [5, 0.8]], [[0, 1.8], [0.4, 0.3], [1.7, 1.2], [2.5, 0], [3.1, 1.9], [4, 0.7], [5, 1.6]]],
+  8: [[[0, 0.3], [1.2, 0], [2.6, 0.4], [4.2, 0], [0.5, 1.7], [2, 1.6], [3.5, 1.8], [5, 1.2]], [[0, 1.2], [0.9, 0.1], [1.5, 1.9], [2.3, 0.7], [3.2, 1.8], [3.6, 0], [4.6, 1], [5, 2]], [[0, 0], [0.3, 1.4], [1.4, 0.7], [1.9, 2], [2.8, 0.1], [3.3, 1.3], [4.4, 1.9], [5, 0.4]]],
+  9: [[[0, 0], [1.3, 0.3], [2.5, 0], [3.8, 0.4], [5, 0], [0.4, 1.6], [1.8, 1.8], [3.2, 1.6], [4.7, 1.7]], [[0, 0.9], [1, 0], [1.2, 1.9], [2.1, 0.9], [3.1, 0], [3.2, 1.9], [4.1, 0.9], [5, 0], [5, 1.9]], [[0, 1.7], [0.2, 0.4], [1.2, 1.2], [1.7, 0], [2.3, 1.9], [2.9, 0.8], [3.9, 0.1], [4, 1.6], [5, 0.8]]],
+  10: [[[0, 0.1], [1.1, 0.4], [2.3, 0], [3.5, 0.3], [4.8, 0], [0.3, 1.5], [1.4, 1.9], [2.6, 1.5], [3.8, 1.9], [5, 1.5]], [[0, 1.1], [0.8, 0], [1, 2], [1.8, 0.9], [2.6, 0], [2.9, 1.9], [3.6, 0.8], [4.5, 0], [4.6, 1.9], [5, 0.9]], [[0, 0.3], [0.1, 1.9], [1, 1.1], [1.7, 0.2], [2, 1.8], [2.8, 0.7], [3.3, 2], [3.9, 0.2], [4.3, 1.3], [5, 0.4]]],
+};
+// The quick look's own groups of three, four and five, each with the words that say the parts the eye sees. None is a group pre-K 3's or
+// pre-K 4's quick looks show, moved or made bigger, so a child who had them sees each for the first time (reader RQ1's S3: four of the first
+// draft's eighteen pictures were pre-K 4's own, dot for dot). Some are in a pattern and some mixed up, as the standard asks.
+export const QQ1_LOOKS = {
+  3: [{ at: [[1, 0], [1, 1], [1, 2]], parts: 'Three dots, one under another.' }, { at: [[0, 0.2], [0, 1.8], [2, 1]], parts: 'Two here and one there make three.' }, { at: [[0, 2], [0.7, 0.8], [2, 0.3]], parts: 'One down low and two up high make three.' }, { at: [[0, 0], [0.5, 2], [1.8, 1.7]], parts: 'One up high and two down low make three.' }],
+  4: [{ at: [[0, 0.5], [1, 0.5], [2, 0.5], [1, 1.6]], parts: 'Three on top and one below make four.' }, { at: [[1, 0], [0, 1], [2, 1], [1, 2]], parts: 'One on top, two in the middle and one below make four.' }, { at: [[0, 0], [0, 1], [0, 2], [2, 1]], parts: 'Three here and one there make four.' }, { at: [[0.7, 0], [2, 0.4], [0, 1.4], [1.3, 1.9]], parts: 'Two up high and two down low make four.' }],
+  5: [{ at: [[0, 0.5], [1, 0.5], [2, 0.5], [0.5, 1.5], [1.5, 1.5]], parts: 'Three on top and two below make five.' }, { at: [[1, 0], [0, 0.8], [2, 0.8], [0.4, 1.9], [1.6, 1.9]], parts: 'One on top, two in the middle and two below make five.' }, { at: [[0, 0], [0, 1], [0, 2], [2, 0.5], [2, 1.5]], parts: 'Three here and two there make five.' }, { at: [[0, 0.2], [1.3, 0], [2, 1.1], [0.3, 1.5], [1.4, 2]], parts: 'Two up high and three lower down make five.' }],
 };
 // A tray on an answer tile, tray:4-b, is the count and which of that count's places above (a, b, c or d); the screen draws it from here. null
 // for anything else, so a token no table holds draws nothing.
@@ -31134,101 +31149,129 @@ const qq1Count = (token) => Number((/^(?:tray|tenframe):(\d+)/.exec(String(token
 // Three numbers in a row that hold the answer, inside least and most: which place the answer takes among them is a toss, so neither the
 // smallest, the middle one nor the biggest is a safe tap.
 const qq1Near = (rng, n, least, most) => { const starts = []; for (let s = Math.max(least, n - 2); s <= Math.min(n, most - 2); s += 1) starts.push(s); const s = pick(rng, starts); return [s, s + 1, s + 2]; };
-// The number a card is about, so no two cards of a round are about the same one (aboutWords, read by buildAttempt).
-const qq1About = (n) => [`qq1 number ${n}`];
-// Why a count that is too big or too small is wrong, for dots a child can touch: how to count so it comes out right. Zero and an empty tray
-// have reasons of their own.
-const qq1CountWhy = (x, n) => (n === 0 ? 'would need something on the tray, and this tray is empty.' : x === 0 ? 'means none, and this tray has some dots.'
-  : x > n ? 'is too many. Touch each dot once, and stop when every dot is touched.' : 'is not enough. Touch each dot once, until every dot has a number.');
+// What a card is about, so no two cards of a round are about the same thing (aboutWords, read by buildAttempt): a number read off its mark,
+// a scattered tray counted, a ten frame, a tray tapped, and always the very picture, by its token, so a tray counted in one card is never the
+// tray of a later one. Zero to five and Six to ten hold more keys than a triple dose of fifteen, which one key a number did not.
+const qq1About = (what, n, token) => [`qq1 ${what} ${n}`, ...(token ? [`qq1 picture ${token}`] : [])];
+// Why a count that is too big or too small is wrong, for dots a child can touch: how to count so it comes out right.
+const qq1CountWhy = (x, n) => (x > n ? 'is too many. Touch each dot once, and stop when every dot is touched.' : 'is not enough. Touch each dot once, until every dot has a number.');
 // Why, after a quick look: look again, since the dots are under the cover.
 const qq1LookWhy = (x, n) => (x > n ? 'is more dots than you saw. Tap the eye, and look again.' : 'is fewer dots than you saw. Tap the eye, and look again.');
-// Why, for a ten frame a child can see: the top row is five, so the rest are counted below it.
-const qq1FrameWhy = (x, n) => (x === 5 ? 'is only the top row. There are more dots below.' : x > n ? 'is too many. The top row is five, so count on from there.' : 'is not enough. The top row is five, so count on from there.');
+// Why, when the answers are numbers as they are written, which stay quiet till one is tapped wrong: the reason reads the number first, since
+// a child who took a 4 for a 5 needs to hear what it says, and then how to count so it comes out right.
+const qq1ReadWhy = (x, n) => `says ${NUMBER_NAMES[x]}${n === 0 ? ', but nothing is on this tray.' : x === 0 ? '. Zero means none, and this tray has some dots.' : x > n ? '. That is too many. Touch each dot once, and then stop.' : '. That is not enough. Touch each dot once until every dot has a number.'}`;
 // A frame's count, seen as five and some more: The top row is five, and three more make eight.
 const qq1FrameParts = (n) => (n === 10 ? 'Both rows are full. Five and five more make ten.' : `The top row is five, and ${NUMBER_NAMES[n - 5]} more ${n === 6 ? 'makes' : 'make'} ${NUMBER_NAMES[n]}.`);
 const qq1Counted = (n) => (n === 0 ? 'Zero means none, and this tray is empty.' : n === 1 ? 'You touch just one dot, so you say one.' : `Touch each dot once and count, ${countUp(n)}. The last number tells how many.`);
 // A question whose answers are numbers: the choices as they are written, and a reason for each wrong one, named by its word.
-const qq1Numbers = (rng, { story = null, prompt, set, n, why, explain, visual = null, about }) => { const choices = shuffle(rng, set.map(String));
-  return { type: 'choice', story, prompt, choices, answer: String(n), explain, visual, explainVisual: null, alsoRight: [], aboutWords: about,
+const qq1Numbers = (rng, { story = null, prompt, set, n, why, explain, visual = null, about, says = null, asks = null }) => { const choices = shuffle(rng, set.map(String));
+  return { type: 'choice', story, prompt, choices, answer: String(n), explain, visual, explainVisual: null, alsoRight: [], aboutWords: about, ...(says ? { saysFirstOf: says, asksFirstOf: asks } : {}),
     whyNot: p3WhyNot(choices, String(n), (c) => ({ name: capFirst(NUMBER_NAMES[Number(c)]), why: why(Number(c)) })) }; };
-// Tap the tray with four dots: three trays, one named. Its reason compares the tray tapped with the number asked for.
+// Tap the tray with eight dots, in Six to ten: three trays, one named. Its reason compares the tray tapped with the number asked for.
 const qq1TapGroup = (rng, n, least, most) => { const choices = shuffle(rng, qq1Near(rng, n, least, most).map((k) => `tray:${k}-${qq1Spot(rng, k)}`)); const answer = choices.find((c) => qq1Count(c) === n);
-  return { type: 'choice', story: null, prompt: `Tap the tray with ${NUMBER_NAMES[n]} ${n === 1 ? 'dot' : 'dots'}.`, choices, answer, ...(most <= 5 ? { sideBySide: true } : {}), explain: `This is the tray with ${NUMBER_NAMES[n]} ${n === 1 ? 'dot' : 'dots'}. ${qq1Counted(n)}`, visual: null, explainVisual: null, alsoRight: [], aboutWords: qq1About(n),
-    whyNot: p3WhyNot(choices, answer, (c) => { const k = qq1Count(c); return { name: qq1TrayName(k), why: k === 0 ? 'has no dots at all, and we want some dots.' : n === 0 ? 'has something on it, and zero means none.' : k > n ? 'has too many dots, more than we want.' : 'has too few dots, not as many as we want.' }; }) }; };
-// Counting back: the counting heard, start down to the number before the answer, and what comes next. The two wrong numbers are one just said
-// and one said before it, or one just said and one that comes too soon, or two that come too soon. A number bigger than the first one heard
-// is never offered, since the counting never said it.
-const qq1Back = (rng, start, a) => { const heard = Array.from({ length: start - a }, (_, i) => start - i); const sets = [[a + 1, a - 1], [a - 1, a - 2], [a + 1, a + 2]].filter((w) => w.every((x) => x >= 0 && x <= start));
-  if (start - a >= 3) sets.push(a === 0 ? [a + 1, a + 3] : [a + 2, a - 1]); const set = [a, ...pick(rng, sets)];
+  return { type: 'choice', story: null, prompt: `Tap the tray with ${NUMBER_NAMES[n]} dots.`, choices, answer, explain: `This is the tray with ${NUMBER_NAMES[n]} dots. ${qq1Counted(n)}`, visual: null, explainVisual: null, alsoRight: [], aboutWords: qq1About('taps', n, answer),
+    whyNot: p3WhyNot(choices, answer, (c) => { const k = qq1Count(c); return { name: qq1TrayName(k), why: k > n ? 'has too many dots, more than we want.' : 'has too few dots, not as many as we want.' }; }) }; };
+// Counting back: the counting heard, start down to the number before the answer, and what comes next. Where the answer stands among the three
+// is drawn first: the smallest (beside two numbers heard), the middle one (beside one heard and one that comes too soon) or the biggest
+// (beside two that come too soon), the middle and the biggest twice as often, since zero can only be the smallest and one can never be the
+// biggest (reader RQ1's C9: the smallest of three was right 46 and 58 times in a hundred). A number bigger than the first one heard is never
+// offered, since the counting never said it.
+const qq1Back = (rng, start, a) => { const heard = Array.from({ length: start - a }, (_, i) => start - i); const place = pick(rng, a === 0 ? [0] : a === 1 ? [0, 1, 1] : [0, 1, 1, 2, 2]);
+  const far = randInt(rng, 2, Math.min(3, start - a)); const set = [a, ...(place === 0 ? [a + 1, a + far] : place === 1 ? [a + (rng() < 0.7 ? 1 : 2), a - 1] : [a - 1, a - 2])];
   return qq1Numbers(rng, { story: `Count back with me. ${capFirst(heard.map((x) => NUMBER_NAMES[x]).join(', '))}.`, prompt: 'What number comes next?', set, n: a,
     why: (x) => (x === a + 1 ? 'was just said. Going back, the next number is one smaller.' : x > a ? 'was said already. Going back, the numbers get smaller.' : 'comes a little later. Going back, we do not skip a number.'),
-    explain: `${capFirst([...heard, a].map((x) => NUMBER_NAMES[x]).join(', '))}. Going back, each number is one smaller, so ${NUMBER_NAMES[a]} comes next.`, about: qq1Steps(a, start) }); };
-// The steps a counting says, as keys (seven to eight is one step, counted on or back), so a card that counts on past eight never tells a later
-// card what comes before nine.
+    explain: `${capFirst([...heard, a].map((x) => NUMBER_NAMES[x]).join(', '))}. Going back, each number is one smaller, so ${NUMBER_NAMES[a]} comes next.`, about: [], says: qq1Steps(a, start), asks: qq1Steps(a, a + 1) }); };
+// The steps a counting says, as keys (eight to seven is one step). A counting says every step it goes down, its answer's too, and asks for the
+// last one alone, so a card never asks for a step a card before it said, while two countings that only pass through the same numbers may
+// both be asked (saysFirstOf and asksFirstOf, read one way by buildAttempt).
 const qq1Steps = (low, high) => Array.from({ length: high - low }, (_, i) => `qq1 step ${low + i}-${low + i + 1}`);
-// What happens to Mia's blocks: how many come or go in all, whether they end in a line, the words, and what came and what left, for the
-// reason. Six keep the number and six change it, and one and two are said in both, so hearing a number in what she does never tells which.
+// What happens to Mia's blocks: how many come or go in all, whether they end in a line, the words, and what came and what went
+// away, for the reason (never what left, since what is left on the tray means the ones that stayed; reader RQ1's M2). Six keep the number
+// and six change it, and one and two are said in both, so hearing a number in what she does never tells which.
 export const QQ1_HAPPENS = [
-  [0, false, 'She pushes them far apart.', 'nothing came and nothing left'],
-  [0, true, 'She puts them all in a line.', 'nothing came and nothing left'],
-  [0, false, 'She moves two of them to new spots.', 'nothing came and nothing left'],
-  [0, false, 'She slides one over to the other side.', 'nothing came and nothing left'],
-  [0, false, 'She takes one off, and then she puts it back.', 'one left and one came back'],
-  [0, false, 'She takes two off, and then she puts them both back.', 'two left and two came back'],
+  [0, false, 'She pushes them far apart.', 'nothing came and nothing went away'],
+  [0, true, 'She puts them all in a line.', 'nothing came and nothing went away'],
+  [0, false, 'She moves two of them to new spots.', 'nothing came and nothing went away'],
+  [0, false, 'She slides one over to the other side.', 'nothing came and nothing went away'],
+  [0, false, 'She takes one off, and then she puts it back.', 'one went away and came back'],
+  [0, false, 'She takes two off, and then she puts them both back.', 'two went away and came back'],
   [1, false, 'She puts one more block on the tray.', 'one more came'],
-  [-1, false, 'She takes one off.', 'one left'],
-  [-1, true, 'She puts them in a line, and then she takes one away.', 'one left'],
+  [-1, false, 'She takes one off.', 'one went away'],
+  [-1, true, 'She puts them in a line, and then she takes one away.', 'one went away'],
   [2, false, 'She puts two more blocks on the tray.', 'two more came'],
-  [-2, false, 'She takes two off.', 'two left'],
+  [-2, false, 'She takes two off.', 'two went away'],
   [1, true, 'She adds another block, and then she lines them all up.', 'one more came'],
 ];
-// Where one to five blocks sit on Mia's tray after it happens, in a box of five by two: scattered, or in a line with the ends even.
+// Where one to five blocks sit on Mia's tray, in a box of five by two. Before anything happens they are close together (the first ones of
+// QQ1_CLOSE), and that is what the question draws, so a child who only counts the picture gets the number the story said and has to think
+// about what she did (reader RQ1's S2: the picture showed the tray after it, and counting it answered every card). After it they are far
+// apart, in a line with the ends even, or where her move left them, and that is drawn beside the reason once the child has answered.
+const QQ1_CLOSE = [[1, 0], [2, 0], [3, 0], [1.5, 1], [2.5, 1]];
 const QQ1_BLOCKS = { 1: [[2, 0.5]], 2: [[0.5, 0.2], [3.4, 0.9]], 3: [[0.2, 0.8], [1.9, 0], [3.8, 0.7]], 4: [[0, 0.2], [1.3, 1], [2.6, 0], [4, 0.8]], 5: [[0, 0], [0.9, 1], [2, 0.1], [3.1, 1], [4, 0]] };
-const qq1Blocks = (n, line) => ({ kind: 'spots', thing: 'block', at: line ? Array.from({ length: n }, (_, i) => [(5 - n) / 2 + i, 0.5]) : QQ1_BLOCKS[n], box: [5, 2], tray: true });
+const qq1Blocks = (at) => ({ kind: 'spots', thing: 'block', at, box: [5, 2], tray: true });
+// The tray after what she did, worked out from where the blocks were: pushed far apart, lined up, two moved to the bottom corners, one slid
+// to the far side, some put on at the bottom corners, some taken off the end, or taken off and put back where they were.
+const qq1After = (n, [change, line, words]) => { const before = QQ1_CLOSE.slice(0, n); const after = n + change;
+  if (line) return Array.from({ length: after }, (_, i) => [(5 - after) / 2 + i, 0.5]);
+  if (/far apart/.test(words)) return QQ1_BLOCKS[n];
+  if (/moves two/.test(words)) return [...before.slice(0, n - 2), [0, 1], [4, 1]];
+  if (/slides one/.test(words)) return [...before.slice(1), [4, 1]];
+  return change > 0 ? [...before, [4, 1], [0, 1]].slice(0, after) : before.slice(0, after); };
+// What Mia did when she counted a tray: a dot missed, a dot counted two times, or just right, each as the answer says it, with what it does to
+// the count and what is said once the child has answered.
+const QQ1_CHECKS = [
+  [1, 'She missed a dot', 'Missing a dot gives too few numbers'],
+  [-1, 'She counted a dot two times', 'Counting a dot two times gives too many numbers'],
+  [0, 'She counted just right', 'Counting just right gives one number for each dot'],
+];
 Object.assign(GENERATORS, {
-  // Zero to five: how many dots are on the tray, none to five, answered by the number as it is written.
-  'z5-how-many': (rng) => { const n = randInt(rng, 0, 5); const token = `tray:${n}-${qq1Spot(rng, n)}`;
-    return qq1Numbers(rng, { prompt: 'How many dots are on the tray?', set: qq1Near(rng, n, 0, 5), n, why: (x) => qq1CountWhy(x, n), explain: `There ${n === 1 ? 'is' : 'are'} ${NUMBER_NAMES[n]} ${n === 1 ? 'dot' : 'dots'}. ${qq1Counted(n)}`, visual: qq1Tray(token), about: qq1About(n) }); },
+  // Zero to five: how many dots are on the tray, none to five, answered by the number as it is written, which stays quiet (print:), so the child
+  // has to read it. Pre-K 4 already asks how many with answers a voice says.
+  'z5-how-many': (rng) => { const n = randInt(rng, 0, 5); const token = `tray:${n}-${qq1Spot(rng, n)}`; const choices = shuffle(rng, qq1Near(rng, n, 0, 5).map((k) => `print:${k}`)); const answer = `print:${n}`;
+    return { type: 'choice', story: null, prompt: 'Which number tells how many dots are on the tray?', choices, answer, sideBySide: true, explain: `This number says ${NUMBER_NAMES[n]}. ${qq1Counted(n)}`, visual: qq1Tray(token), explainVisual: null, alsoRight: [], aboutWords: qq1About('reads', n, token),
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: 'This number', why: qq1ReadWhy(Number(c.slice(6)), n) })) }; },
   // Zero to five: a number is shown and not said, and the child taps the tray that shows it.
   'z5-show-number': (rng) => { const n = randInt(rng, 0, 5); const choices = shuffle(rng, qq1Near(rng, n, 0, 5).map((k) => `tray:${k}-${qq1Spot(rng, k)}`)); const answer = choices.find((c) => qq1Count(c) === n);
-    return { type: 'choice', story: null, prompt: 'Look at this number. Which tray shows it?', choices, answer, sideBySide: true, explain: `This number says ${NUMBER_NAMES[n]}. ${qq1Counted(n)}`, visual: { kind: 'letters', text: String(n) }, explainVisual: null, alsoRight: [], aboutWords: qq1About(n),
+    return { type: 'choice', story: null, prompt: 'Look at this number. Which tray shows it?', choices, answer, sideBySide: true, explain: `This number says ${NUMBER_NAMES[n]}. ${qq1Counted(n)}`, visual: { kind: 'letters', text: String(n) }, explainVisual: null, alsoRight: [], aboutWords: qq1About('reads', n, answer),
       whyNot: p3WhyNot(choices, answer, (c) => { const k = qq1Count(c); return { name: qq1TrayName(k), why: `shows ${NUMBER_NAMES[k]}, and this number is not ${NUMBER_NAMES[k]}.` }; }) }; },
-  // Zero to five: tap the tray with the number of dots heard, zero too.
-  'z5-tap-group': (rng) => qq1TapGroup(rng, randInt(rng, 0, 5), 0, 5),
-  // Zero to five: one to five dots under a cover for a quick look, in a pattern or mixed up, and how many.
-  'z5-quick-look': (rng) => { const n = randInt(rng, 1, 5); const p = pick(rng, QQ1_SMALL[n]);
-    return qq1Numbers(rng, { story: OE2_QUICK_SETUP, prompt: 'How many dots did you see?', set: qq1Near(rng, n, 1, 5), n, why: (x) => qq1LookWhy(x, n), explain: `${capFirst(NUMBER_NAMES[n])}. ${p.parts}`, visual: oe2QuickDots(p.at, [3, 3]), about: qq1About(n) }); },
+  // Zero to five: Mia counts a tray out loud, two, three or four numbers, and the child says what she did, a dot missed, a dot counted two times
+  // or just right, a third each. The numbers she says are drawn before the tray is, so hearing them never tells which.
+  'z5-check-count': (rng) => { const said = randInt(rng, 2, 4); const row = randInt(rng, 0, 2); const n = said + QQ1_CHECKS[row][0]; const token = `tray:${n}-${qq1Spot(rng, n)}`; const answer = QQ1_CHECKS[row][1]; const choices = shuffle(rng, QQ1_CHECKS.map((x) => x[1]));
+    const saw = ['She said fewer numbers than there are dots', 'She said more numbers than there are dots', 'She said one number for each dot'][row];
+    return { type: 'choice', story: `Mia counts the dots on this tray. ${capFirst(countUp(said))}.`, prompt: 'What did she do?', choices, answer, explain: `There ${n === 1 ? 'is one dot' : `are ${NUMBER_NAMES[n]} dots`}, and she said ${NUMBER_NAMES[said]} numbers. ${answer}.`, visual: qq1Tray(token), explainVisual: null, alsoRight: [], aboutWords: qq1About('checks', `${said}-${n}`, token),
+      whyNot: p3WhyNot(choices, answer, (c) => { const [name, does] = QQ1_CHECKS.find((x) => x[1] === c)[2].split(' gives '); return { name, why: `gives ${does}. ${saw}.` }; }) }; },
+  // Zero to five: three, four or five dots under a cover for a quick look, in a pattern or mixed up, and how many, in groups pre-K never showed.
+  // One and two are pre-K 3's. Five can only be the biggest answer, so four and three are offered beside bigger ones more often than smaller.
+  'z5-quick-look': (rng) => { const n = randInt(rng, 3, 5); const i = randInt(rng, 0, QQ1_LOOKS[n].length - 1); const p = QQ1_LOOKS[n][i]; const set = pick(rng, { 3: [[2, 3, 4], [3, 4, 5]], 4: [[3, 4, 5], [3, 4, 5], [2, 3, 4]], 5: [[3, 4, 5]] }[n]);
+    return qq1Numbers(rng, { story: OE2_QUICK_SETUP, prompt: 'How many dots did you see?', set, n, why: (x) => qq1LookWhy(x, n), explain: `${capFirst(NUMBER_NAMES[n])}. ${p.parts}`, visual: oe2QuickDots(p.at, [3, 3]), about: qq1About('looks', `${n}-${i}`) }); },
   // Zero to five: count back from five, four, three or two, and what comes next, down to zero. The answer is drawn first, so zero, which
   // four of the countings end on, is asked no more often than the others.
   'z5-count-back': (rng) => { const a = randInt(rng, 0, 3); return qq1Back(rng, randInt(rng, a + 2, 5), a); },
-  // Zero to five: something happens to Mia's blocks. Are there still as many? Half the answers are Yes. The picture shows the tray after it.
-  'z5-still': (rng) => { const row = randInt(rng, 0, QQ1_HAPPENS.length - 1); const [change, line, words, moved] = QQ1_HAPPENS[row]; const n = randInt(rng, change < 0 ? 2 - change : /two of them/.test(words) ? 3 : 2, change > 0 ? 5 - change : 5);
+  // Zero to five: something happens to Mia's blocks. Are there still as many? Half the answers are Yes. The question draws the tray before it,
+  // and the tray after it comes with the reason, once the child has answered.
+  'z5-still': (rng) => { const row = randInt(rng, 0, QQ1_HAPPENS.length - 1); const [change, , words, moved] = QQ1_HAPPENS[row]; const n = randInt(rng, change < 0 ? 2 - change : /two of them/.test(words) ? 3 : 2, change > 0 ? 5 - change : 5);
     const yes = change === 0; const after = n + change; const wrong = yes ? 'No' : 'Yes'; const many = `${NUMBER_NAMES[after]} ${after === 1 ? 'block' : 'blocks'}`;
     return { type: 'choice', story: `Mia has ${NUMBER_NAMES[n]} blocks on her tray. ${words}`, prompt: `Are there still ${NUMBER_NAMES[n]} blocks?`, choices: yesNo(rng), answer: yes ? 'Yes' : 'No',
-      explain: yes ? `Yes. ${capFirst(moved)}, so there are still ${many}.` : `No. ${capFirst(moved)}, so now there ${after === 1 ? 'is' : 'are'} ${many}.`, visual: qq1Blocks(after, line), explainVisual: null, alsoRight: [], aboutWords: [`qq1 happens ${row}`],
+      explain: yes ? `Yes. ${capFirst(moved)}, so there are still ${many}.` : `No. ${capFirst(moved)}, so now there ${after === 1 ? 'is' : 'are'} ${many}.`, visual: qq1Blocks(QQ1_CLOSE.slice(0, n)), explainVisual: qq1Blocks(qq1After(n, QQ1_HAPPENS[row])), alsoRight: [], aboutWords: [`qq1 happens ${row}`],
       whyNot: { [wrong]: { name: wrong, why: yes ? `would mean the number changed, but ${moved}.` : `would mean the number stayed the same, but ${moved}.` } } }; },
-  // Six to ten: how many dots, in a ten frame or scattered on a tray.
-  'k10-how-many': (rng) => { const n = randInt(rng, 6, 10); const frame = rng() < 0.5; const token = `tray:${n}-${qq1Spot(rng, n)}`;
-    return qq1Numbers(rng, { prompt: 'How many dots are there?', set: qq1Near(rng, n, 5, 10), n, why: (x) => (frame ? qq1FrameWhy(x, n) : qq1CountWhy(x, n)), explain: `There are ${NUMBER_NAMES[n]} dots. ${frame ? qq1FrameParts(n) : qq1Counted(n)}`, visual: frame ? { kind: 'tenframe', filled: n } : qq1Tray(token), about: qq1About(n) }); },
+  // Six to ten: how many dots, scattered on a tray, the count a child loses their place in. A ten frame's count is the quick look's and the
+  // bottom row's, below.
+  'k10-how-many': (rng) => { const n = randInt(rng, 6, 10); const token = `tray:${n}-${qq1Spot(rng, n)}`;
+    return qq1Numbers(rng, { prompt: 'How many dots are there?', set: qq1Near(rng, n, 5, 10), n, why: (x) => qq1CountWhy(x, n), explain: `There are ${NUMBER_NAMES[n]} dots. ${qq1Counted(n)}`, visual: qq1Tray(token), about: qq1About('tray', n, token) }); },
   // Six to ten: a number is shown and not said, and the child taps the ten frame that shows it. A frame's reason says its own five and some
   // more, which is never the number asked for.
   'k10-show-number': (rng) => { const n = randInt(rng, 6, 10); const choices = shuffle(rng, qq1Near(rng, n, 5, 10).map((k) => `tenframe:${k}`)); const answer = `tenframe:${n}`;
-    return { type: 'choice', story: null, prompt: 'Look at this number. Which frame shows it?', choices, answer, explain: `This number says ${NUMBER_NAMES[n]}. ${qq1FrameParts(n)}`, visual: { kind: 'letters', text: String(n) }, explainVisual: null, alsoRight: [], aboutWords: qq1About(n),
+    return { type: 'choice', story: null, prompt: 'Look at this number. Which frame shows it?', choices, answer, explain: `This number says ${NUMBER_NAMES[n]}. ${qq1FrameParts(n)}`, visual: { kind: 'letters', text: String(n) }, explainVisual: null, alsoRight: [], aboutWords: qq1About('frame', n),
       whyNot: p3WhyNot(choices, answer, (c) => { const k = qq1Count(c); return { name: `The frame with ${NUMBER_NAMES[k]} dots`, why: k === 5 ? 'has only a full top row. This number is more than five.' : `has five and ${NUMBER_NAMES[k - 5]} more. That is ${NUMBER_NAMES[k]}, not this number.` }; }) }; },
   // Six to ten: the top row is five, so how many more are below? The number of all the dots is often one of the answers, since counting them
   // all again is the slip this kind is for.
   'k10-five-and': (rng) => { const n = randInt(rng, 6, 10); const a = n - 5; let set = qq1Near(rng, a, 1, 5);
     if (rng() < 0.6) { const out = set.some((x) => x > a) ? Math.max(...set) : Math.min(...set); set = [...set.filter((x) => x !== out), n]; }
-    return qq1Numbers(rng, { story: 'The top row is five.', prompt: 'How many more dots are in the bottom row?', set, n: a, why: (x) => (x === n ? 'is all of the dots. Count only the ones in the bottom row.' : `is too ${x > a ? 'many' : 'few'}. Touch each dot in the bottom row once.`), explain: `${a === 1 ? 'One more dot is' : `${capFirst(NUMBER_NAMES[a])} more dots are`} in the bottom row. Five and ${NUMBER_NAMES[a]} more ${a === 1 ? 'makes' : 'make'} ${NUMBER_NAMES[n]}.`, visual: { kind: 'tenframe', filled: n }, about: qq1About(n) }); },
+    return qq1Numbers(rng, { story: 'The top row is five.', prompt: 'How many more dots are in the bottom row?', set, n: a, why: (x) => (x === n ? 'is all of the dots. Count only the ones in the bottom row.' : `is too ${x > a ? 'many' : 'few'}. Touch each dot in the bottom row once.`), explain: `${a === 1 ? 'One more dot is' : `${capFirst(NUMBER_NAMES[a])} more dots are`} in the bottom row. Five and ${NUMBER_NAMES[a]} more ${a === 1 ? 'makes' : 'make'} ${NUMBER_NAMES[n]}.`, visual: { kind: 'tenframe', filled: n }, about: qq1About('frame', n) }); },
   // Six to ten: a ten frame under a cover for a quick look, and how many.
-  'k10-quick-frame': (rng) => { const n = randInt(rng, 6, 10); return qq1Numbers(rng, { story: OE2_QUICK_SETUP, prompt: 'How many dots did you see?', set: qq1Near(rng, n, 5, 10), n, why: (x) => qq1LookWhy(x, n), explain: `${capFirst(NUMBER_NAMES[n])}. ${qq1FrameParts(n)}`, visual: { kind: 'glance', show: { kind: 'tenframe', filled: n } }, about: qq1About(n) }); },
+  'k10-quick-frame': (rng) => { const n = randInt(rng, 6, 10); return qq1Numbers(rng, { story: OE2_QUICK_SETUP, prompt: 'How many dots did you see?', set: qq1Near(rng, n, 5, 10), n, why: (x) => qq1LookWhy(x, n), explain: `${capFirst(NUMBER_NAMES[n])}. ${qq1FrameParts(n)}`, visual: { kind: 'glance', show: { kind: 'tenframe', filled: n } }, about: qq1About('frame', n) }); },
   // Six to ten: tap the tray with the number of dots heard, the dots scattered.
   'k10-tap-group': (rng) => qq1TapGroup(rng, randInt(rng, 6, 10), 6, 10),
-  // Six to ten: count on, two or three numbers heard, and what comes next, six to ten.
-  'k10-after': (rng) => { const a = randInt(rng, 6, 10); const heard = Array.from({ length: randInt(rng, 2, 3) }, (_, i) => a - 1 - i).reverse(); const sets = [[a - 1, a + 1], [a - 1, a - 2], [a + 1, a + 2]].filter((w) => w.every((x) => x <= 10)); const set = [a, ...pick(rng, sets)];
-    return qq1Numbers(rng, { story: `Count with me. ${capFirst(heard.map((x) => NUMBER_NAMES[x]).join(', '))}.`, prompt: 'What number comes next?', set, n: a,
-      why: (x) => (x === a - 1 ? 'was just said. Counting on, the next number is one more.' : x < a ? 'was said already. Counting on, the numbers get bigger.' : 'comes a little later. Counting on, we do not skip a number.'),
-      explain: `${capFirst([...heard, a].map((x) => NUMBER_NAMES[x]).join(', '))}. Counting on, each number is one more, so ${NUMBER_NAMES[a]} comes next.`, about: qq1Steps(heard[0], a) }); },
   // Six to ten: count back, three numbers heard, from ten down to three, and what comes next.
   'k10-count-back': (rng) => { const a = randInt(rng, 0, 7); return qq1Back(rng, a + 3, a); },
 });
@@ -56431,6 +56474,8 @@ const qq3Key = (a, b) => [`qq3 pair ${Math.min(a, b)}-${Math.max(a, b)}`];
 // Two numbers from low to ten, the smaller first: close ones more often than far ones, since close ones are the ones worth counting.
 const QQ3_GAPS = [1, 1, 2, 2, 3, 4, 5, 6];
 const qq3Pair = (rng, low = 1) => { const gap = pick(rng, QQ3_GAPS); const small = randInt(rng, low, 10 - gap); return [small, small + gap]; };
+// Two groups for Match and count, the bigger one six or more: a pair of five or fewer is drawn again.
+const qq3PastFive = (rng) => { let pair = qq3Pair(rng, 2); while (pair[1] < 6) pair = qq3Pair(rng, 2); return pair; };
 // The numbers from zero to ten in order, with the question's own numbers marked, as the lesson draws them.
 const qq3Line = (...marks) => ({ kind: 'numberline', from: 0, to: 10, marks: [...new Set(marks)] });
 const qq3TwoGroups = (a, b, stack = false) => ({ kind: 'pair', ...(stack ? { stack: true } : {}), a: { kind: 'dots', count: a }, b: { kind: 'dots', count: b } });
@@ -56457,10 +56502,12 @@ Object.assign(GENERATORS, {
       whyNot: { [String(big)]: { name: qq3Cap(big), why: 'comes after the other number when you count, so it is bigger.' } },
       explain: `When you count, you say ${NUMBER_NAMES[small]} first and ${NUMBER_NAMES[big]} later. The number you say first is smaller, so ${NUMBER_NAMES[small]} is smaller than ${NUMBER_NAMES[big]}.`, visual: null, explainVisual: qq3Line(small, big) };
   },
-  // One group to count beside one only told about. More, fewer and the same come equally often, and the group shown is as likely to be big
-  // for any of the three, so neither the picture alone nor the words alone give the answer. Fewer, not less (pass JW): dots a child can count.
+  // One group to count beside one only told about. More, fewer and the same come equally often. Half the time the
+  // group shown is drawn first and the number told is worked out from it, and half the time the other way round, so a very big or a very
+  // small number gives a little away on either side and never enough: the picture alone and the words alone are each right about four
+  // times in ten where a guess is right three (reader RQ1's C6: drawn from the group alone, the words were right half the time). Fewer, not less (pass JW): dots a child can count.
   'km-more-less-same': (rng) => {
-    const kind = pick(rng, ['More', 'Fewer', 'The same']); const a = randInt(rng, 3, 8); const step = randInt(rng, 1, 2); const b = kind === 'More' ? a - step : kind === 'Fewer' ? a + step : a;
+    const kind = pick(rng, ['More', 'Fewer', 'The same']); const step = (kind === 'More' ? 1 : kind === 'Fewer' ? -1 : 0) * randInt(rng, 1, 2); const first = randInt(rng, 3, 8); const [a, b] = rng() < 0.5 ? [first, first - step] : [first + step, first];
     const choices = ['More', 'Fewer', 'The same']; const has = `but it has ${NUMBER_NAMES[a]}.`;
     const why = { More: `would mean this group has more than ${qq3Dots(b)}, ${has}`, Fewer: `would mean this group has fewer than ${qq3Dots(b)}, ${has}`, 'The same': `would mean this group has ${qq3Dots(b)} too, ${has}` };
     return { type: 'choice', story: `Count this group. The other group has ${qq3Dots(b)}.`, prompt: 'Does this group have more dots, fewer dots, or the same number?', choices, answer: kind, aboutWords: qq3Key(a, b),
@@ -56470,13 +56517,14 @@ Object.assign(GENERATORS, {
       visual: { kind: 'dots', count: a }, explainVisual: qq3TwoGroups(a, b) };
   },
   // Two written numbers the voice does not say, and the group that goes with the bigger or the smaller one. The third group goes with
-  // neither number: half the time it lies past the answer (more dots than the bigger number, or fewer than the smaller one), so tapping
-  // the group with the most dots, or the fewest, is no way through.
+  // neither number: a little more than half the time it lies past the answer (more dots than the bigger number, or fewer than the smaller
+  // one), so tapping the group with the most dots for bigger, or the fewest for smaller, is right about half the time, and so is tapping
+  // the middle one.
   'km-written': (rng) => {
     const bigger = rng() < 0.5; const [small, big] = qq3Pair(rng); const right = bigger ? big : small; const other = bigger ? small : big;
     const near = Array.from({ length: 10 }, (_, i) => i + 1).filter((n) => n !== small && n !== big && Math.min(Math.abs(n - small), Math.abs(n - big)) <= 3);
     const past = near.filter((n) => (bigger ? n > big : n < small)); const rest = near.filter((n) => !past.includes(n));
-    const first = rng() < 0.5 ? past : rest; const extra = pick(rng, first.length ? first : first === past ? rest : past);
+    const first = rng() < 0.55 ? past : rest; const extra = pick(rng, first.length ? first : first === past ? rest : past);
     const choices = shuffle(rng, [right, other, extra].map((n) => `dots:${n}`)); const answer = `dots:${right}`;
     return { type: 'choice', story: 'Look at these two written numbers.', prompt: `Tap the group that goes with the ${bigger ? 'bigger' : 'smaller'} number.`, choices, answer, aboutWords: qq3Key(small, big),
       whyNot: p3WhyNot(choices, answer, (t) => { const n = p3DotCount(t);
@@ -56501,10 +56549,14 @@ Object.assign(GENERATORS, {
   },
   // Is the group Leo made right for what he needs (K.2E's more than, less than and equal to a given number)? Yes and No come equally often
   // for each of the three asks, and a No comes both ways: too few and just the number itself for more, too many and just the number
-  // itself for fewer, one or two off either way for equal.
+  // itself for fewer, one or two off either way for equal. Six times in ten the number told is drawn first, from three to eight, and the group
+  // worked out from it; the other times the group is. Drawn from the group alone, the words gave seven answers in ten away (more than two is
+  // always Yes; reader RQ1's S10), and drawn from the number alone the group would give away as many, so each is held to about six in ten.
   'km-made-right': (rng) => {
-    const ask = pick(rng, ['more', 'fewer', 'equal']); const yes = rng() < 0.5; const n = randInt(rng, 4, 8); const step = randInt(rng, 1, 2); const other = rng() < 0.5;
-    const m = ask === 'equal' ? (yes ? n : other ? n - step : n + step) : yes ? (ask === 'more' ? n - step : n + step) : other ? n : ask === 'more' ? n + step : n - step;
+    const ask = pick(rng, ['more', 'fewer', 'equal']); const yes = rng() < 0.5; const step = randInt(rng, 1, 2); const other = rng() < 0.5;
+    // How far the group is past the number told: past it, short of it or on it.
+    const off = ask === 'equal' ? (yes ? 0 : other ? step : -step) : yes ? (ask === 'more' ? step : -step) : other ? 0 : ask === 'more' ? -step : step;
+    const told = rng() < 0.6; const from = told ? randInt(rng, 3, 8) : randInt(rng, 4, 8); const [n, m] = told ? [from + off, from] : [from, from - off];
     const need = ask === 'equal' ? `a group equal to ${NUMBER_NAMES[m]}` : `a group with ${ask} than ${qq3Dots(m)}`; const answer = yes ? 'Yes' : 'No';
     const meant = ask === 'equal' ? qq3Dots(m) : `${ask} than ${qq3Dots(m)}`;
     const order = `${qq3Cap(n)} comes ${n > m ? 'after' : 'before'} ${NUMBER_NAMES[m]} when you count`;
@@ -56516,27 +56568,30 @@ Object.assign(GENERATORS, {
       visual: { kind: 'dots', count: n }, explainVisual: qq3Line(m, n) };
   },
   // Match and count's banks. Two groups of dots, asked in the two words and in the two ways of matching: the group with some left over has
-  // more, and the group that runs out first has fewer.
+  // more, and the group that runs out first has fewer. The bigger group always has six dots or more, since two groups of five or fewer is
+  // pre-K 4's own question (More and fewer to five), word for word (reader RQ1's S4).
   'k-tap-more-10': (rng) => {
-    const [small, big] = qq3Pair(rng, 2); const match = rng() < 0.5; const choices = shuffle(rng, [`dots:${big}`, `dots:${small}`]); const left = big - small;
+    const [small, big] = qq3PastFive(rng); const match = rng() < 0.5; const choices = shuffle(rng, [`dots:${big}`, `dots:${small}`]); const left = big - small;
     return { type: 'choice', story: match ? 'Match the dots, one with one.' : null, prompt: match ? 'Tap the group with some left over.' : 'Tap the one with more dots.', choices, answer: `dots:${big}`, aboutWords: qq3Key(small, big),
       whyNot: { [`dots:${small}`]: { name: 'This group', why: match ? `has ${qq3Dots(small)}, and it runs out of dots first, so none are left over.` : `has ${qq3Dots(small)}. You say ${NUMBER_NAMES[small]} before the other number, so it has fewer.` } },
       explain: match ? `When you match, ${qq3Dots(small)} of this group get a partner, and ${qq3Dots(left)} ${left === 1 ? 'is' : 'are'} left over. So this group has more.` : `${qq3Cap(big)} dots are more than ${qq3Dots(small)}, because ${NUMBER_NAMES[big]} comes after ${NUMBER_NAMES[small]} when you count.`,
       visual: null, explainVisual: qq3TwoGroups(big, small, match) };
   },
   'k-tap-fewer-10': (rng) => {
-    const [small, big] = qq3Pair(rng, 2); const match = rng() < 0.5; const choices = shuffle(rng, [`dots:${big}`, `dots:${small}`]); const left = big - small;
+    const [small, big] = qq3PastFive(rng); const match = rng() < 0.5; const choices = shuffle(rng, [`dots:${big}`, `dots:${small}`]); const left = big - small;
     return { type: 'choice', story: match ? 'Match the dots, one with one.' : null, prompt: match ? 'Tap the group that runs out first.' : 'Tap the one with fewer dots.', choices, answer: `dots:${small}`, aboutWords: qq3Key(small, big),
       whyNot: { [`dots:${big}`]: { name: 'This group', why: match ? `has ${qq3Dots(big)}, and some of them are left over when the other group runs out.` : `has ${qq3Dots(big)}. You say ${NUMBER_NAMES[big]} after the other number, so it has more.` } },
       explain: match ? `This group has ${qq3Dots(small)}. All of them get a partner, and ${qq3Dots(left)} in the other group ${left === 1 ? 'is' : 'are'} left over. So this group has fewer.` : `${qq3Cap(small)} dots are fewer than ${qq3Dots(big)}, because ${NUMBER_NAMES[small]} comes before ${NUMBER_NAMES[big]} when you count.`,
       visual: null, explainVisual: qq3TwoGroups(small, big, match) };
   },
-  // Two rows of things, and how many have no partner, asked three ways: with no partner, how many more, how many fewer. The wrong numbers
-  // are the whole longer row, the whole shorter row, and one too many or one too few, each half the time.
+  // Two rows of things, and how many have no partner, asked three ways: with no partner half the time, since that is what a child sees,
+  // and how many more and how many fewer a quarter each. The wrong numbers are the whole longer row, the whole shorter row, and one too many
+  // or one too few, each half the time. How many are left over is drawn first, one to four, each as often as it can be, since every pair of
+  // rows drawn alike left two over four times in ten (reader RQ1's C8).
   'k-left-over': (rng) => {
     const [x, y] = qq3Things(rng); const short = rng() < 0.5; const all = [];
     for (let left = 1; left <= 4; left += 1) for (let less = 2; less + left <= 8; less += 1) { const near = short ? left - 1 : left + 1; if (near >= 1 && new Set([left, less, less + left, near]).size === 4) all.push([left, less, near]); }
-    const [left, less, near] = pick(rng, all); const more = less + left; const flip = rng() < 0.5; const ask = pick(rng, ['partner', 'more', 'fewer']);
+    const over = pick(rng, [...new Set(all.map((x) => x[0]))]); const [left, less, near] = pick(rng, all.filter((x) => x[0] === over)); const more = less + left; const flip = rng() < 0.5; const ask = pick(rng, ['partner', 'partner', 'more', 'fewer']);
     const choices = shuffle(rng, [left, less, more, near].map(String)); const rows = [{ icon: x.icon, count: more }, { icon: y.icon, count: less }]; const top = flip ? [y, x] : [x, y];
     const is = left === 1 ? 'is' : 'are'; const lone = `${NUMBER_NAMES[left]} ${left === 1 ? x.one : x.many} ${left === 1 ? 'has' : 'have'} no partner`;
     return { type: 'choice', story: `Here are some ${top[0].many} and some ${top[1].many}. Match them, one with one.`,
@@ -60023,8 +60078,9 @@ Object.assign(GENERATORS, {
       explain: n >= 20 ? `${capFirst(word(n))} starts with ${qq4An(n / 10)}, for ${oe1Word(n / 10)} tens.` : n === 10 ? 'Ten is a one and a zero, for one ten and no loose ones.' : `${oe1Num(n)} is a one, for one ten, and then ${qq4An(n - 10)}.`,
       note: (c) => { const w = Number(c.slice(6)); return { name: 'This one', why: w >= 20 ? `says ${word(w)}, and that is ${oe1Word(w / 10)} tens.` : w === 10 ? 'says ten, and that is just one ten.' : `says ${word(w)}, and that is ${qq4Parts(w)}.` }; } }); },
   // Eleven to twenty: yes or no, does the group match the written number? Half the questions match. A group with no full ten stands in a
-  // quarter of each half, so neither a small group nor a small number answers it.
-  'et-match': (rng) => { const yes = rng() < 0.5; const small = rng() < 0.25; let g; let m;
+  // sixth of all the questions that match and in a sixth of those that do not (a third of them set four beside fourteen, half of those with
+  // four as the group), so neither a small group nor a small number answers it.
+  'et-match': (rng) => { const yes = rng() < 0.5; const small = rng() < (yes ? 1 / 6 : 1 / 3); let g; let m;
     if (yes) { g = small ? randInt(rng, 4, 9) : randInt(rng, 11, 20); m = g; }
     else if (small) { const k = randInt(rng, 4, 9); [g, m] = rng() < 0.5 ? [k, 10 + k] : [10 + k, k]; }
     else { g = randInt(rng, 11, 20); m = qq4Beside(rng, g, 11, 20); }

@@ -594,7 +594,7 @@ await page.getByRole('button', { name: /S-1042$/ }).click();
 await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'overview');
 ok('pre-reader modules show a symbol instead of a word', (await page.getByLabel('Ready').count()) >= 1 || true);
 
-// 6. Pre-K first: Zero to five (Count to 5 until pass QQ) is locked until One, two, three is mastered (a cross-course prerequisite)
+// 6. Pre-K first: Zero to five (Count to 5 until pass QQ) stays out of sight while a pre-K lesson is unfinished; it asks for no lesson first
 // Pre-K rule (2026-09-20): the pre-K screen keeps its skill folds and kindergarten waits out of sight until every pre-K module is mastered.
 await openSubject('Counting', 'One, two, three');
 t = await text();
@@ -641,7 +641,7 @@ ok('question was spoken automatically', spokenBefore >= 2);
 // A wrong answer here offers Try again rather than Next, and the child stays put
 { const { question: q0 } = await state();
   const wrong = q0.type === 'number' ? String(Number(q0.answer) + 1) : q0.choices.find((c) => c !== q0.answer);
-  const m = /^(?:dots|tray|tenframe):/.test(wrong || '');   // a picture answer is found by its token, since pass QQ, a tray or a frame too
+  const m = /^(?:dots|tray|tenframe|print):/.test(wrong || '');   // a picture answer is found by its token, since pass QQ, a tray, a frame or a number as it is written too
   if (q0.type === 'number') await page.fill('input[inputmode="numeric"]', wrong);
   else if (m) await page.locator(`button[data-choice="${wrong}"]`).first().click();
   else await page.getByRole('button', { name: wrong, exact: true }).first().click();

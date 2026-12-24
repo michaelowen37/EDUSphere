@@ -255,7 +255,7 @@ const tapInk = () => page.evaluate(() => {
   }
   const q0 = await page.evaluate(() => (window.__eduTest && window.__eduTest.question) || null);
   if (q0 && q0.choices && q0.type !== 'number') {
-    const wrong = q0.choices.find((c) => c !== q0.answer); const m = /^(?:dots|tray|tenframe):/.test(wrong || '');
+    const wrong = q0.choices.find((c) => c !== q0.answer); const m = /^(?:dots|tray|tenframe|print):/.test(wrong || '');
     const el = m ? page.locator(`button[data-choice="${wrong}"]`).first() : page.getByRole('button', { name: wrong, exact: true }).first();
     await el.click(); await page.getByRole('button', { name: 'Check answer' }).click(); await page.waitForTimeout(200);
     const again = page.getByRole('button', { name: 'Try again' }); if (await again.count()) { await again.click(); await page.waitForTimeout(200); }

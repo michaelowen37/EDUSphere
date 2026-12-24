@@ -56173,7 +56173,7 @@ const qq8Trays = (groups) => groups.map((g) => g.map(qq8Tok).join('.')).join('+'
 // Where every tray and every shape sits. All the trays of a picture are one size, so a tray's room never tells which holds more: one row for
 // one or two things a tray, two rows for more, and four across where nothing is sorted yet. A cell is 26 units, a big shape or a plain one fills
 // it, and a little one is about half as wide.
-export const qq8SortScene = (token) => { const rows = qq8GraphRead(token); if (rows) return qq8GraphScene(rows); const groups = qq8SortRead(token); if (!groups) return null; const most = Math.max(...groups.map((g) => g.length));
+export const qq8SortScene = (token) => { const graph = qq8GraphRead(token); if (graph) return qq8GraphScene(graph); const groups = qq8SortRead(token); if (!groups) return null; const most = Math.max(...groups.map((g) => g.length));
   const cols = groups.length === 1 ? Math.min(most, 4) : most <= 2 ? most : most <= 4 ? 2 : 3; const rows = Math.ceil(most / cols); const cell = 26; const pad = 5; const gap = 8;
   const w = cols * cell + 2 * pad; const h = rows * cell + 2 * pad;
   return { w: groups.length * (w + gap) - gap, h, trays: groups.map((_, g) => ({ x: g * (w + gap), w })),

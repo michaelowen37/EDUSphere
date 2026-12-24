@@ -17227,7 +17227,7 @@ function COUNTING_MODULES() { return [
   },
   {
     id: 'joining-and-taking-away',
-    order: 5,
+    order: 9,
     title: 'Joining and taking away',
     tagline: 'Putting together, taking apart',
     requires: ['one-more-one-less'],
@@ -17250,7 +17250,7 @@ function COUNTING_MODULES() { return [
   },
   {
     id: 'comparing-numbers',
-    order: 6,
+    order: 5,
     title: 'Which is bigger?',
     tagline: 'Comparing numbers',
     requires: ['count-to-10'],
@@ -17274,7 +17274,7 @@ function COUNTING_MODULES() { return [
   },
   {
     id: 'shapes',
-    order: 7,
+    order: 14,
     title: 'Shapes',
     tagline: 'Circle, triangle, square, rectangle',
     requires: ['count-to-5'],
@@ -17302,7 +17302,7 @@ function COUNTING_MODULES() { return [
   },
   {
     id: 'tracing-shapes',
-    order: 8,
+    order: 15,
     title: 'Tracing shapes',
     tagline: 'Around and around',
     requires: ['shapes'],
@@ -17327,7 +17327,7 @@ function COUNTING_MODULES() { return [
   },
   {
     id: 'counting-by-tens',
-    order: 9,
+    order: 12,
     title: 'Counting by tens',
     tagline: 'Ten, twenty, thirty',
     requires: ['count-to-10'],
@@ -17351,7 +17351,7 @@ function COUNTING_MODULES() { return [
   },
   {
     id: 'longer-and-heavier',
-    order: 10,
+    order: 19,
     title: 'Longer and heavier',
     tagline: 'Length, height, weight and how much it holds',
     requires: ['comparing-numbers'],
@@ -17379,7 +17379,7 @@ function COUNTING_MODULES() { return [
   },
   {
     id: 'sorting',
-    order: 11,
+    order: 17,
     title: 'Sorting',
     tagline: 'Putting things in groups',
     requires: ['shapes'],
@@ -17404,7 +17404,7 @@ function COUNTING_MODULES() { return [
   },
   {
     id: 'solids',
-    order: 12,
+    order: 16,
     title: 'Solid shapes',
     tagline: 'Ball, block, can, cone',
     requires: ['shapes'],
@@ -17429,7 +17429,7 @@ function COUNTING_MODULES() { return [
   },
   {
     id: 'making-ten',
-    order: 13,
+    order: 10,
     title: 'Making ten',
     tagline: 'Pairs that make ten',
     requires: ['joining-and-taking-away'],
@@ -17453,7 +17453,7 @@ function COUNTING_MODULES() { return [
   },
   {
     id: 'more-and-fewer-10',
-    order: 14,
+    order: 6,
     title: 'More and fewer to ten',
     tagline: 'Bigger groups',
     requires: ['comparing-numbers'],
@@ -17475,7 +17475,7 @@ function COUNTING_MODULES() { return [
   },
   {
     id: 'coins-k',
-    order: 15,
+    order: 21,
     title: 'Pennies, nickels, dimes and quarters',
     tagline: 'The four coins, by name',
     requires: ['count-to-10'],
@@ -17505,7 +17505,7 @@ function COUNTING_MODULES() { return [
   },
   {
     id: 'picture-graphs-k',
-    order: 16,
+    order: 18,
     title: 'Picture graphs',
     tagline: 'Show what you counted, then see which has more',
     requires: ['sorting'],

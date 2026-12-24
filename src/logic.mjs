@@ -8074,7 +8074,7 @@ function PREK3_MODULES() { return [
         { say: 'Cosima and her dad make art today. They have paint, clay and a crayon! What will each one do?', show: { kind: 'making', show: 'row.paint.clay.crayon' } },
         { say: 'This is paint, and paint is wet. Swish it with a big brush, and it spreads out wide! It is so wet that it drips and runs, too.', show: { kind: 'making', show: 'row.paint.stripe.drips' } },
         { say: 'This is clay. It is soft to squeeze, like play dough. It is smooth now, but press a hand in, and the hand shape stays! Paint and clay are for hands, never for mouths.', show: { kind: 'making', show: 'row.clay.smooth.hand' } },
-        { say: 'Poke the clay with a finger, and it keeps the hole. Roll it in our hands, and it makes a round ball. Keep rolling, and it makes a long, long worm!', show: { kind: 'making', show: 'row.hole.ball.worm' } },
+        { say: 'Poke a finger deep into the clay, and it keeps the hole. Roll it in our hands, and it makes a round ball. Keep rolling, and it makes a long, long worm!', show: { kind: 'making', show: 'row.hole.ball.worm' } },
         { say: 'This is a crayon. It is hard, like a stick, so we hold it and draw with it. It makes a small line, and the line is dry right away.', show: { kind: 'making', show: 'row.crayon.line' } },
         { say: 'Here is a leaf, and its back has bumps. Put it under the paper, and rub the crayon over it. Look, these are the bumps of the leaf!', show: { kind: 'making', show: 'row.leaf.crayon.rub' } },
         // The which kind, all nine of its ways of asking, over the three in another color.
@@ -14021,7 +14021,7 @@ function PREK_MODULES() { return [
   // Make it, then tell about it (pass PP, engineer PA2, PK4 VIII.A.2 in part; the lead's brief, engineer PA2's words). In plain terms: a
   // child thinks of an idea of his own, picks a way to make it (wet paint, torn paper, a crayon or soft clay) and then tells three things
   // about it: what it is, how he made it and why he chose it. A friend's question asks for one of the three. The way shows in the picture
-  // itself, wide brush lines, bumpy edges, thin lines or thumb marks, so a child can look closely and say how a thing was made, and one idea
+  // itself, wide brush lines, torn edges, scribbly lines or thumb marks, so a child can look closely and say how a thing was made, and one idea
   // can be made in many ways, each of them right. A color never tells a feeling: only the one who made it can say how he felt. It is the step
   // after My picture tells and the step before kindergarten's Art. Umar, a name no early-years course has, and his teacher are in the
   // painting, P298, on the first line; the friend who asks has no name. Line 17, the turn, shows no picture; every other one shows what it
@@ -50447,16 +50447,18 @@ const pp1Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.
 // What each of the three materials does (pre-K 3): nine facts, three a material. ask is the question that asks for it, say its card, and not
 // why each of the other two does not fit. Clay left out in the air dries too, so no question asks which one has to dry: it asks which one
 // smears when we touch it too soon. A crayon's line is called small here, never thin, since pre-K 4 draws a thick line with a big crayon.
+// Only the soft fact and the hard fact say soft or hard: every other card and reason tells its own fact in other words, so no card in a
+// round answers Which one is soft to squeeze? or Which one is hard, like a stick? before it is asked (round one, RA1).
 export const PP1_FACTS = {
-  spread: { m: 'paint', ask: 'Which one spreads out wide?', say: 'Paint is wet, so it spreads out wide.', not: { clay: 'is soft, and it stays in a lump.', crayon: 'is hard, and it makes a small line.' } },
-  drip: { m: 'paint', ask: 'Which one drips?', say: 'Paint is wet, so it drips.', not: { clay: 'stays in a lump, and it does not drip.', crayon: 'is hard and dry, so it does not drip.' } },
-  smear: { m: 'paint', ask: 'Which one smears when we touch it too soon?', say: 'Wet paint smears, so we wait until it is dry.', not: { clay: 'is soft, and it keeps the shape we press.', crayon: 'makes a dry line, so it does not smear.' } },
-  hole: { m: 'clay', ask: 'Which one keeps a hole when we poke it?', say: 'Clay is soft, so the hole stays.', not: { paint: 'is wet, so a hole fills right up.', crayon: 'is hard, so a finger does not poke into it.' } },
-  ball: { m: 'clay', ask: 'Which one rolls into a ball?', say: 'Clay is soft, so our hands roll it into a ball.', not: { paint: 'is wet, and it runs off our hands.', crayon: 'is hard, so it keeps its own shape.' } },
-  soft: { m: 'clay', ask: 'Which one is soft to squeeze?', say: 'Clay is soft, so our hands squeeze it.', not: { paint: 'is wet, and it runs off our hands.', crayon: 'is hard, so it does not squeeze.' } },
+  spread: { m: 'paint', ask: 'Which one spreads out wide?', say: 'Paint is wet, so it spreads out wide.', not: { clay: 'stays in a lump, and it does not spread.', crayon: 'makes a small line, not a wide one.' } },
+  drip: { m: 'paint', ask: 'Which one drips?', say: 'Paint is wet, so it drips.', not: { clay: 'stays in a lump, and it does not drip.', crayon: 'does not run, and it does not drip.' } },
+  smear: { m: 'paint', ask: 'Which one smears when we touch it too soon?', say: 'Wet paint smears, so we wait until it is dry.', not: { clay: 'keeps the shape we press, and it does not smear.', crayon: 'does not smear when we touch its line.' } },
+  hole: { m: 'clay', ask: 'Which one keeps a hole when we poke it?', say: 'Clay keeps the hole a finger makes.', not: { paint: 'is wet, so a hole fills right up.', crayon: 'keeps its own shape, so a finger does not poke in.' } },
+  ball: { m: 'clay', ask: 'Which one rolls into a ball?', say: 'Clay rolls into a ball in our hands.', not: { paint: 'is wet, and it runs off our hands.', crayon: 'keeps its own shape, so it does not roll into a ball.' } },
+  soft: { m: 'clay', ask: 'Which one is soft to squeeze?', say: 'Clay is soft, so our hands squeeze it.', not: { paint: 'is wet, and it runs off our hands.', crayon: 'does not squeeze in our hands.' } },
   dry: { m: 'crayon', ask: 'Which one makes a dry line?', say: 'A crayon makes a line that is dry right away.', not: { paint: 'is wet, so its line is wet too.', clay: 'is for pressing and rolling, not for a line.' } },
-  bumps: { m: 'crayon', ask: 'Which one do we rub to show the bumps under the paper?', say: 'A crayon is hard and dry, so it rubs over the bumps.', not: { paint: 'is wet, and it covers the bumps up.', clay: 'is for pressing and rolling, not for rubbing.' } },
-  hard: { m: 'crayon', ask: 'Which one is hard, like a stick?', say: 'A crayon is hard, so it does not squeeze.', not: { paint: 'is wet, not hard.', clay: 'is soft, not hard.' } },
+  bumps: { m: 'crayon', ask: 'Which one do we rub to show the bumps under the paper?', say: 'A crayon rubs over the bumps, so we see the bumps.', not: { paint: 'is wet, and it covers the bumps up.', clay: 'is for pressing and rolling, not for rubbing.' } },
+  hard: { m: 'crayon', ask: 'Which one is hard, like a stick?', say: 'A crayon is hard, so it does not squeeze.', not: { paint: 'is wet, not hard.', clay: 'squeezes in our hands, so it is not hard.' } },
 };
 const PP1_BY = Object.fromEntries(PP1_MATS.map((m) => [m, Object.keys(PP1_FACTS).filter((f) => PP1_FACTS[f].m === m)]));
 const PP1_P3 = ['which', 'made', 'want', 'now'];
@@ -50468,21 +50470,23 @@ function pp1Which(rng) { const m = pick(rng, PP1_MATS); const f = pick(rng, PP1_
   return pp1Ask(rng, { prompt: F.ask, answer: m + L0, key: `pp1 ${f}`, across: pp1Fact('which', f), explain: `${pp1The(m)}. ${F.say}`, wrong: pp1Rest(m).map((x) => [x + L0, F.not[x]]) }); }
 // Cosima made this. What did she use? (pre-K 3) A mark or a thing above, and the three materials, all of one color. seen is what the picture
 // shows, which a yes or no's reason says too.
-// A hand pressed into clay is the hole fact, said of a hand.
-const PP1_HAND = { paint: 'is wet, so a hand shape fills right up.', crayon: 'is hard, so a hand does not press into it.' };
+// A hand pressed into clay is the hole fact, said of a hand. The shape is a deep one, since paint does print a flat hand on paper, as every
+// child who has made one knows (round one, RA1).
+const PP1_HAND = { paint: 'is wet, so a deep hand shape fills right up.', crayon: 'keeps its own shape, so a hand does not press in.' };
 export const PP1_MARKS = {
   stripe: { m: 'paint', f: 'spread', say: 'It spread out wide.', seen: 'paint made this wide stripe' }, drips: { m: 'paint', f: 'drip', say: 'It is wet, so it drips.', seen: 'wet paint made these drips' },
-  worm: { m: 'clay', f: 'ball', say: 'She rolled it into a long worm.', seen: 'she rolled clay into this worm' }, hand: { m: 'clay', f: 'hole', say: 'It is soft, so it keeps the shape of her hand.', seen: 'soft clay keeps this hand shape', not: PP1_HAND },
+  worm: { m: 'clay', f: 'ball', say: 'She rolled it into a long worm.', seen: 'she rolled clay into this worm' }, hand: { m: 'clay', f: 'hole', say: 'It keeps the shape of her hand.', seen: 'clay keeps this hand shape', not: PP1_HAND },
   line: { m: 'crayon', f: 'dry', say: 'It makes a small, dry line.', seen: 'a crayon made this small line', not: { paint: 'is wet, and it spreads out wide.' } }, rub: { m: 'crayon', f: 'bumps', say: 'She rubbed it over the bumps of a leaf.', seen: 'a crayon rubbed over these bumps' },
 };
 const pp1NotMark = (k, x) => (PP1_MARKS[k].not && PP1_MARKS[k].not[x]) || PP1_FACTS[PP1_MARKS[k].f].not[x];
 function pp1Made(rng) { const k = pick(rng, Object.keys(PP1_MARKS)); const M = PP1_MARKS[k]; const L0 = pp1Look(rng); const a = acrossBanks('made', ['yesno'], [M.f, `mark ${k}`]);
   return pp1Ask(rng, { story: 'Cosima made this.', prompt: 'What did she use?', show: k + L0, answer: M.m + L0, key: `pp1 ${M.f}`, across: a, explain: `${pp1The(M.m)}. ${M.say}`, wrong: pp1Rest(M.m).map((x) => [x + L0, pp1NotMark(k, x)]) }); }
-// Cosima wants to cover her whole paper fast. Which one does she need? (pre-K 3) What she wants names what the material must do, never the material; its third and
-// fourth words, where a row has them, are its own card and its own reasons.
-export const PP1_WANTS = [['spread', 'cover her whole paper fast'], ['drip', 'make long drips run down her paper'], ['ball', 'roll a round ball'], ['ball', 'make a long worm she can pick up', 'Clay is soft, so our hands roll it into a worm.'], ['hole', 'press her hand in and keep its shape', 'Clay is soft, so it keeps the shape of a hand.', PP1_HAND], ['soft', 'squeeze something soft in her hands'], ['dry', 'make a line she can touch right away'], ['bumps', 'show the bumps of a leaf under her paper']];
-function pp1Want(rng) { const m = pick(rng, PP1_MATS); const [f, want, say, not] = pick(rng, PP1_WANTS.filter(([x]) => PP1_FACTS[x].m === m)); const F = PP1_FACTS[f]; const L0 = pp1Look(rng);
-  return pp1Ask(rng, { story: `Cosima wants to ${want}.`, prompt: 'Which one does she need?', answer: m + L0, key: `pp1 ${f}`, across: pp1Fact('want', f), explain: `${pp1The(m)}. ${say || F.say}`, wrong: pp1Rest(m).map((x) => [x + L0, (not || F.not)[x]]) }); }
+// Cosima wants to cover her whole paper fast. Which one does she need? (pre-K 3) What she wants names what the material must do, never the material, and
+// never a thing two of them do: a painted handprint keeps a hand's shape as clay does, so the hole is a deep one she pokes and keeps (round
+// one, RA1). A row's third words, where it has them, are its own card.
+export const PP1_WANTS = [['spread', 'cover her whole paper fast'], ['drip', 'make long drips run down her paper'], ['ball', 'roll a round ball'], ['ball', 'make a long worm she can pick up', 'Clay rolls into a long worm in our hands.'], ['hole', 'poke a deep hole with her finger and keep it'], ['soft', 'squeeze something soft in her hands'], ['dry', 'make a line she can touch right away'], ['bumps', 'show the bumps of a leaf under her paper']];
+function pp1Want(rng) { const m = pick(rng, PP1_MATS); const [f, want, say] = pick(rng, PP1_WANTS.filter(([x]) => PP1_FACTS[x].m === m)); const F = PP1_FACTS[f]; const L0 = pp1Look(rng);
+  return pp1Ask(rng, { story: `Cosima wants to ${want}.`, prompt: 'Which one does she need?', answer: m + L0, key: `pp1 ${f}`, across: pp1Fact('want', f), explain: `${pp1The(m)}. ${say || F.say}`, wrong: pp1Rest(m).map((x) => [x + L0, F.not[x]]) }); }
 // Listen. Cosima paints a sun. She touches it right away, while it is wet. Which picture shows the sun now? (pre-K 3) Four things, two ends
 // apiece, and each end is right half the time; a story says what was done and never what it did.
 export const PP1_NOW = {
@@ -50490,28 +50494,28 @@ export const PP1_NOW = {
     smear: [['smear', 'Cosima paints a sun. She touches it right away, while it is wet.', 'Wet paint smears when we touch it.', 'has no smear, and she touched wet paint.']],
     sun: [['smear', 'Cosima paints a sun. She waits until it is dry, and then she touches it.', 'Dry paint does not smear.', 'is smeared, and dry paint does not smear.'], ['dry', 'Cosima draws a sun with a crayon. She touches it right away.', 'A crayon line is dry, so it does not smear.', 'is smeared, and a dry crayon line does not smear.']] } },
   clay: { word: 'clay', ends: {
-    hand: [['hole', 'Cosima presses her hand into the clay. Then she takes her hand away.', 'Clay is soft, so it keeps the shape of her hand.', 'is smooth, and she pressed her hand into it.']],
+    hand: [['hole', 'Cosima presses her hand into the clay. Then she takes her hand away.', 'Clay keeps the shape of her hand.', 'is smooth, and she pressed her hand into it.']],
     smooth: [['hole', 'Cosima holds her hand over the clay, and she does not touch it.', 'Nothing pressed the clay, so it stays smooth.', 'has a hand shape in it, and she did not touch it.']] } },
   paper: { word: 'paper', ends: {
     rub: [['bumps', 'A leaf is under the paper. Cosima rubs a crayon over it.', 'The crayon shows the bumps of the leaf.', 'shows no bumps, and a leaf is under it.']],
     plain: [['bumps', 'Nothing is under the paper. Cosima rubs a crayon over it.', 'Nothing is under the paper, so we see no bumps.', 'shows the bumps of a leaf, and nothing is under it.']] } },
   ball: { word: 'ball', ends: {
-    flat: [['ball', 'Cosima rolls a ball of clay. Then she presses it down hard.', 'Clay is soft, so the ball is flat now.', 'is round, and she pressed it down hard.']],
+    flat: [['ball', 'Cosima rolls a ball of clay. Then she presses it down hard.', 'She pressed the ball, so it is flat now.', 'is round, and she pressed it down hard.']],
     ball: [['ball', 'Cosima rolls a ball of clay, and she does not press it.', 'Nothing pressed the ball, so it stays round.', 'is flat, and she did not press it.']] } },
 };
 function pp1Now(rng) { const k = pick(rng, Object.keys(PP1_NOW)); const N = PP1_NOW[k]; const [end, other] = shuffle(rng, Object.keys(N.ends)); const [f, told, say, why] = pick(rng, N.ends[end]);
   return pp1Ask(rng, { story: `Listen. ${told}`, prompt: `Which picture shows the ${N.word} now?`, answer: end, key: `pp1 ${f}`, across: pp1Fact('now', f), explain: say, wrong: [[other, why, `This ${N.word}`]] }); }
 // Yes or no (pre-K 3), two kinds. What one does, seven times in ten: two materials and a fact of each, either one drawn and either fact asked. What a mark was made
 // with: two marks of two materials, either one drawn, either material asked. So every picture and every question is Yes half the time, and a
-// set steps aside whole when another bank has told of either.
+// set steps aside whole when another bank has told of either, and tells both, since its No card says what the drawn one does instead.
 export const PP1_YN_SETS = [['paint', 'crayon', 'smear', 'dry'], ['paint', 'clay', 'drip', 'ball'], ['clay', 'crayon', 'soft', 'hard'], ['paint', 'clay', 'spread', 'hole'], ['paint', 'crayon', 'spread', 'bumps']];
 export const PP1_YN_MARKS = [['stripe', 'worm'], ['drips', 'rub'], ['line', 'hand'], ['stripe', 'line'], ['worm', 'rub'], ['drips', 'hand']];
-const PP1_YN = { smear: ['Does this smear when we touch it too soon?', 'smears', 'does not smear', 'wet paint smears'], dry: ['Does this make a dry line?', 'makes a dry line', 'does not make a dry line', 'a crayon line is dry right away'], drip: ['Does this drip?', 'drips', 'does not drip', 'paint is wet, and it runs'], ball: ['Does this roll into a ball?', 'rolls into a ball', 'does not roll into a ball', 'clay is soft, and our hands roll it'],
-  soft: ['Is this soft to squeeze?', 'is soft', 'is not soft', 'our hands squeeze clay'], hard: ['Is this hard, like a stick?', 'is hard', 'is not hard', 'a crayon does not squeeze'], spread: ['Does this spread out wide?', 'spreads out wide', 'does not spread out wide', 'paint is wet, and it runs'], hole: ['Does this keep a hole when we poke it?', 'keeps a hole', 'does not keep a hole', 'clay is soft'], bumps: ['Does this show the bumps under the paper?', 'shows the bumps', 'does not show the bumps', 'a crayon rubs over the bumps'] };
+const PP1_YN = { smear: ['Does this smear when we touch it too soon?', 'smears', 'does not smear', 'wet paint smears'], dry: ['Does this make a dry line?', 'makes a dry line', 'does not make a dry line', 'a crayon line is dry right away'], drip: ['Does this drip?', 'drips', 'does not drip', 'paint is wet, and it runs'], ball: ['Does this roll into a ball?', 'rolls into a ball', 'does not roll into a ball', 'our hands roll clay into a ball'],
+  soft: ['Is this soft to squeeze?', 'is soft', 'is not soft', 'our hands squeeze clay'], hard: ['Is this hard, like a stick?', 'is hard', 'is not hard', 'a crayon does not squeeze'], spread: ['Does this spread out wide?', 'spreads out wide', 'does not spread out wide', 'paint is wet, and it runs'], hole: ['Does this keep a hole when we poke it?', 'keeps a hole', 'does not keep a hole', 'a hole stays in clay'], bumps: ['Does this show the bumps under the paper?', 'shows the bumps', 'does not show the bumps', 'a crayon rubs over the bumps'] };
 const PP1_ONE = { paint: 'paint', clay: 'clay', crayon: 'a crayon' };
 function pp1YesNo3(rng) { const L0 = pp1Look(rng);
   if (rng() < 0.7) { const [a, b, fa, fb] = pick(rng, PP1_YN_SETS); const t = rng() < 0.5 ? a : b; const f = rng() < 0.5 ? fa : fb; const F = PP1_FACTS[f]; const yes = F.m === t; const [ask, does, not, but] = PP1_YN[f];
-    return pp1Ask(rng, { prompt: ask, show: t + L0, yes, key: `pp1 yesno ${t} ${f}`, across: acrossBanks('yesno', PP1_P3, [f], [fa, fb]), explain: yes ? `Yes. ${F.say}` : `No. ${pp1The(t)} ${F.not[t]}`, why: yes ? `would mean this ${not}, but ${but}.` : `would mean this ${does}, but ${PP1_ONE[t]} ${F.not[t]}` }); }
+    return pp1Ask(rng, { prompt: ask, show: t + L0, yes, key: `pp1 yesno ${t} ${f}`, across: acrossBanks('yesno', PP1_P3, [fa, fb]), explain: yes ? `Yes. ${F.say}` : `No. ${pp1The(t)} ${F.not[t]}`, why: yes ? `would mean this ${not}, but ${but}.` : `would mean this ${does}, but ${PP1_ONE[t]} ${F.not[t]}` }); }
   const pr = pick(rng, PP1_YN_MARKS); const k = pick(rng, pr); const ask = PP1_MARKS[pick(rng, pr)].m; const M = PP1_MARKS[k]; const yes = M.m === ask;
   return pp1Ask(rng, { story: 'Cosima made this.', prompt: `Did she use ${PP1_ONE[ask]} for this?`, show: k + L0, yes, key: `pp1 yesno mark ${k}`, across: acrossBanks('yesno', PP1_P3, [`mark ${k}`], pr.map((x) => `mark ${x}`)), explain: `${yes ? 'Yes' : 'No'}. ${pp1Cap(M.seen)}.`, why: `would mean she ${yes ? 'did not use' : 'used'} ${PP1_ONE[ask]}, but ${M.seen}.` }); }
 

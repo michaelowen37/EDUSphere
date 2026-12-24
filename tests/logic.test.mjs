@@ -4296,7 +4296,7 @@ const PP11T_WAY = [[/in the hall/, 'walks', 'runs'], [/bus is coming/, 'behind',
 const PP11T_WRONG = [[/\bruns\b/, 'hallbump'], [/over the line/, 'busnear'], [/food in his mouth|mouth is full of food/, 'cough'], [/(?:goes back for|is carrying) his blocks/, 'late']];
 // How far the fire drill has come, read from its last step back.
 const pp11tDrill = (S) => (!/fire alarm rings/.test(S) ? null : /walks out with his class/.test(S) ? 'outside' : /gets in line/.test(S) ? 'out' : /leaves his blocks/.test(S) ? 'lines' : /building with blocks/.test(S) ? 'stops' : null);
-const PP11T_NEW = [[/\bstairs\b/, 'rail'], [/\bcars\b/, 'hand'], [/floor is wet|on the floor/, 'around'], [/\bballs\b/, 'gymback']];
+const PP11T_NEW = [[/\bstairs\b|\bramp\b/, 'rail'], [/\bcars\b/, 'hand'], [/floor is wet|on the floor/, 'around'], [/\bballs\b/, 'gymback']];
 const pp11tOne = (list, S) => { const hit = list.filter(([re]) => re.test(S)); return hit.length === 1 ? hit[0] : null; };
 // Yes, no, or null where these lessons do not ask it.
 const pp11tYesNo = (P, S, v) => { let m;
@@ -34429,7 +34429,7 @@ const pp8tV = (show, prompt, choices = ['Yes', 'No'], story = null) => ({ story,
 // bank is tried by a child who guesses by a habit and by children who know only part of the idea, every answer is worked out again from the
 // picture and the story by this test's own facts (PP9T, above), every kind of picture a bank deals is drawn on a line of its own lesson, and a
 // truth judge reads every sentence of the lines, the questions, the explanations and the reasons against the picture it stands over; a sentence
-// it cannot read fails, so no sentence ships unread. The bounds marked TO MEASURE were set by hand in phase one, before any run.
+// it cannot read fails, so no sentence ships unread. The bounds were set in phase two, a little over what each lesson reads.
 // Sentences about the world, a meal or a child's own body, and a few halves of sentences, read once by hand (what each food does and why a
 // heart gets strong are sourced in docs/DECISIONS.md's entry for the pass).
 const PP9T_WORLD = ['grains give Kiran energy', 'it helps him run and play', 'moving helps a body get strong', 'bodies need to rest, too', 'a vegetable helps Kiran grow', 'grains give us energy to run and play', 'it beats slowly when she rests', 'Kiran and his grandma sit down for lunch', 'Food helps his body grow', 'Rumble, rumble', 'Listen', 'Grandma cooks the vegetables until they are soft, and she cuts the orange into small pieces', 'Grains give Kiran energy, so he can run and play', 'Some friends drink soy milk', 'Eggs, beans, yogurt and milk help Kiran grow, too', 'Some foods can make some children sick, so a grown-up helps us choose', 'Bodies move in lots of ways', 'Food, water, moving and sleep all help a body grow', 'Listen to your body, because it tells you what it needs', 'Kiran sat for a long, long time', 'a body grows while it sleeps',
@@ -35580,7 +35580,7 @@ const PP11T_WHY = [
   ['hallbump', 'Bumping somebody', /^happens when he runs, and he does not run$/, (x) => !/\bruns\b/.test(x.S)], ['busnear', 'Being too close to the bus', /^needs a bus, and no bus is here$/, (x) => !/\bbus\b/.test(x.S)], ['cough', 'Coughing', /^happens with food in his mouth, and he is not eating$/, (x) => !/food|lunch/.test(x.S)], ['late', 'Being late', /^happens in a fire drill, and no alarm rings$/, (x) => !/alarm/.test(x.S)],
   ['stops', 'Leaving his blocks', /^is done, since he left them$/, (x) => /leaves his blocks/.test(x.S)], ['stops', 'Leaving his blocks', /^is done, since he is in line$/, (x) => x.r === 'out'], ['stops', 'Leaving his blocks', /^is done, since he is outside$/, (x) => x.r === 'outside'], ['lines', 'Getting in line', /^is done, since he is in line$/, (x) => x.r === 'out'], ['lines', 'Getting in line', /^is done, since he is outside$/, (x) => x.r === 'outside'], ['out', 'Walking out', /^is done, since he is outside$/, (x) => x.r === 'outside'],
   ...[['lines', 'Getting in line'], ['out', 'Walking out'], ['outside', 'Staying outside with his class']].map(([t, n]) => [t, n, /^comes later, since he is building with blocks$/, (x) => x.r === 'stops']), ...[['out', 'Walking out'], ['outside', 'Staying outside with his class']].map(([t, n]) => [t, n, /^comes later, since he is not in line yet$/, (x) => x.r === 'lines']), ['outside', 'Staying outside with his class', /^comes later, since he is not outside yet$/, (x) => x.r === 'out'],
-  ['rail', 'Holding the rail', /^is for stairs, and no stairs are here$/, (x) => !/stairs/.test(x.S)], ['around', 'Walking around it', /^is for a wet floor, and no floor is wet here$/, (x) => !/floor|spill/.test(x.S)], ['gymback', 'Staying back', /^is for balls in the gym, and no balls are here$/, (x) => !/ball/.test(x.S)],
+  ['rail', 'Holding the rail', /^is for stairs or a ramp, and there are none here$/, (x) => !/stairs|ramp/.test(x.S)], ['around', 'Walking around it', /^is for a wet floor, and no floor is wet here$/, (x) => !/floor|spill/.test(x.S)], ['gymback', 'Staying back', /^is for balls in the gym, and no balls are here$/, (x) => !/ball/.test(x.S)],
 ];
 // What Yes, or No, would mean, for each yes or no.
 const pp11tMeans = (P, c) => { const y = c === 'Yes'; let m; if ((m = /^(?:Is it safe to (slide|walk by|get off) now|Does she have to (wait|stay back|hold on and wait))\?$/.exec(P))) { const i = { slide: 0, wait: 0, 'walk by': 1, 'stay back': 1, 'get off': 2, 'hold on and wait': 2 }[m[1] || m[2]]; return [['the bottom is clear', 'a friend is at the bottom'], ['the swing stopped', 'the swing is moving'], ['her swing stopped', 'her swing is moving']][i][!!m[1] === y ? 0 : 1]; }
@@ -35602,7 +35602,7 @@ const PP11T_LINE = {
   'Dad stands close to it.': '', 'She does not go on her tummy with her head in front, because her head would get there first.': 'tummy', 'And she does not stand up, because she could fall!': 'stands', 'Ximena looks down the slide.': '', 'A friend is at the bottom!': 'busy',
   'If she slides now, she could bump her friend.': 'bump', 'So she waits at the top.': 'waits', 'Now her friend is gone, and the bottom is clear.': 'clear', 'Whee, Ximena slides down!': 'slides',
   'One at a time, nobody gets bumped, and she lands on her feet.': 'land', 'Ximena does not stay at the bottom.': '', 'She moves away, and now the next friend can slide!': 'away', 'Now, the swing!': 'moving',
-  'It is moving, back and forth.': 'moving', 'Up close, a moving swing can bump us.': 'swingbump', 'So Ximena stays far back, and the swing goes right by.': 'back swingpass', 'Look, the swing stopped!': 'stopped',
+  'It is moving, back and forth.': 'moving', 'Up close, a moving swing can bump us, so Ximena stays far back.': 'swingbump back', 'Then the swing goes right by.': 'swingpass', 'Look, the swing stopped!': 'stopped',
   'Nobody is on it.': 'stopped', 'Now Ximena walks by.': 'by', 'It is Ximena\'s turn to swing, and two hands hold on!': 'ridemove hold', 'Her swing is moving.': 'ridemove',
   'If she gets off a moving swing, she could fall.': 'swingfall', 'Slower, slower, stop!': '', 'Now her swing stopped.': 'ridestop', 'She gets off, and she does not fall.': 'getoff',
   'Then she walks away from the swing.': '', 'Dad sits on the bench, and Ximena plays in the sand.': 'seesand', 'Nothing is in the way, so Dad can see her!': 'seesand', 'Then she goes behind the bush.': 'hidbush',
@@ -35647,8 +35647,7 @@ const PP11T_LINE = {
   'If Yosef runs, he could bump somebody, so he walks on one side!': 'runs hallbump walks',
   'Yosef is in the hall, and children come from both ways.': '',
   'Walking on one side, so nobody gets bumped!': 'walks',
-  'Yosef is eating lunch in the lunch room.': '',
-  'Walking while he eats, since he could cough!': 'eatwalk',
+  'Walking while he eats, since the food can go down the wrong way!': 'eatwalk',
   'The bus is coming, and it comes close.': '',
   'Behind the line, until the bus stops and his teacher says go!': 'behind',
   'The fire alarm rings, and it is time to go out.': '',
@@ -35677,7 +35676,7 @@ const pp11tLines = (ls, table = PP11T_LINE) => { let n = 0; let qs = 0; const ba
       story = `${story} ${s}`.trim(); if (!pp11tHas(table, s)) { bad.push(`${at} (unread)`); return; } const need = table[s].split(' ').filter(Boolean); if (!need.every((p) => pics.includes(p))) bad.push(`${at} (false)`); }); }); return { n, qs, bad }; };
 // pp11tLesson(cfg): one lesson held whole, in the parts pp10tLesson names above (keys, habits, words, derive, reasons, ways, pictures, safety,
 // people, citations, place, echo, truths, children and rounds), each part's findings in bad and each part's planted mistake in plants.
-// The bounds marked TO MEASURE were set before the code could run (the light rule of pass PP) and are set to what it reads in phase two.
+// Every bound below was set in phase two of pass PP (test fixer T3) a little over what its own lesson reads.
 const pp11tLesson = async (cfg) => {
   const MOD = cfg.mod; const mod = L.getModule(MOD); const BANKS = [...new Set(mod.generators)]; const YN = cfg.yn; const script = mod.lesson.script; const pct = (v) => Math.round(v * 1000) / 10; const bad = {}; const plants = {}; const info = {};
   const { roundsOf } = await import('../tools/blind-read.mjs'); const RG = roundsOf(L, MOD, 1000); const played = [...RG.first, ...RG.later]; const SRC = readFileSync(new URL('../src/logic.mjs', import.meta.url), 'utf8');
@@ -35760,9 +35759,9 @@ const pp11tWhy = (q, why, over = {}) => { const c = Object.keys(q.whyNot)[0]; re
     questionPlants: (Q) => { const st = Q['p3-ground-step'].find((q) => pp11tBase(q.answer) === 'waits'); const lo = Q['p3-ground-look'].find((q) => q.visual.show === 'moving'); const co = Q['p3-ground-could'].find((q) => pp11tBase(q.answer) === 'bump'); const se = Q['p3-ground-see'].find((q) => pp11tBase(q.answer) === 'hidbush'); const yn = Q['p3-ground-yesno'].find((q) => q.visual.show === 'clear' && q.answer === 'Yes');
       return [{ ...st, explain: 'She moves away, so her friend can slide.' }, pp11tWhy(st, 'is done, since she sat down.'), { ...lo, explain: 'She stays back. The swing stopped.' }, pp11tWhy(lo, 'is for a moving swing, and this one stopped.'), { ...co, explain: 'She lands on her feet, and nobody is in the way.' }, pp11tWhy(co, 'needs a friend at the bottom, and nobody is there.'), { ...se, explain: 'Behind the bush. Nothing is in the way, so Dad can see her.' }, { ...yn, explain: 'Yes. A friend is at the bottom.' }, pp11tWhy(yn, 'would mean the bottom is clear, but a friend is at the bottom.')]; },
     state: (q) => (q.visual ? [`clear ${PP11T_LOOK[q.visual.show][0]}`] : /step$/.test(q.genId) && pp11tBase(q.answer) === 'waits' ? ['clear slide'] : []),
-    // TO MEASURE: minClaims, echoBound and each child's bound.
-    minClaims: 160, echoBound: 0.05, children: { 'first button': [0.2, (q) => q.choices[0]], yes: [0.2, (q) => (isYn(q) ? 'Yes' : null)], 'always goes': [0.2, (q) => (isYn(q) ? (/^Is it safe/.test(q.prompt) ? 'Yes' : 'No') : T(q, ['slides', 'by', 'getoff', 'land', 'feet']))], 'always waits': [0.24, (q) => (isYn(q) ? (/^Is it safe/.test(q.prompt) ? 'No' : 'Yes') : T(q, ['waits', 'back', 'hold', 'swingpass']))], 'likes to hide': [0.2, (q) => (/see$/.test(q.genId) ? T(q, ['hidbush', 'hidhouse']) : null), (q) => (/(?:look|could)$/.test(q.genId) ? q.answer : null)],
-      'knows the slide, never the swing': [0.64, (q) => (slide(q) ? q.answer : null), (q) => (/swing/.test(q.story || '') ? q.answer : null)] } });
+    // Read: 197 claims, no echo in a triple dose, and the children at 13.2, 14.8, 14.9, 12.8, 14.8 and 51.6 percent of rounds.
+    minClaims: 180, echoBound: 0.02, children: { 'first button': [0.16, (q) => q.choices[0]], yes: [0.17, (q) => (isYn(q) ? 'Yes' : null)], 'always goes': [0.17, (q) => (isYn(q) ? (/^Is it safe/.test(q.prompt) ? 'Yes' : 'No') : T(q, ['slides', 'by', 'getoff', 'land', 'feet']))], 'always waits': [0.15, (q) => (isYn(q) ? (/^Is it safe/.test(q.prompt) ? 'No' : 'Yes') : T(q, ['waits', 'back', 'hold', 'swingpass']))], 'likes to hide': [0.17, (q) => (/see$/.test(q.genId) ? T(q, ['hidbush', 'hidhouse']) : null), (q) => (/(?:look|could)$/.test(q.genId) ? q.answer : null)],
+      'knows the slide, never the swing': [0.56, (q) => (slide(q) ? q.answer : null), (q) => (/swing/.test(q.story || '') ? q.answer : null)] } });
   ok(`Playground rules holds its rules (pass PP, engineer PC5): ${pp11tTell(r)}`, r.ok, r.detail);
 })(); }
 { await (async () => {
@@ -35780,9 +35779,9 @@ const pp11tWhy = (q, why, over = {}) => { const c = Object.keys(q.whyNot)[0]; re
     questionPlants: (Q) => { const wa = Q['p4-allover-way'].find((q) => pp11tBase(q.answer) === 'sits'); const wr = Q['p4-allover-wrong'].find((q) => pp11tBase(q.answer) === 'cough'); const dr = Q['p4-allover-drill'].find((q) => pp11tBase(q.answer) === 'lines'); const nw = Q['p4-allover-new'].find((q) => pp11tBase(q.answer) === 'around'); const yn = Q['p4-allover-yesno'].find((q) => q.visual.show === 'grass' && /run/.test(q.prompt));
       return [{ ...wa, explain: 'Sitting down to eat. He could bump somebody.' }, pp11tWhy(wa, 'needs no reminder.'), { ...wr, explain: 'He could cough. Children come from both ways.' }, { ...dr, explain: 'He walks out with his teacher, and nobody runs.' }, pp11tWhy(dr, 'is done, since he is outside.'), { ...nw, explain: 'Holding the rail. Then he does not slip, and he tells his teacher.' }, pp11tWhy(nw, 'is for a wet floor, and no floor is wet here.'), { ...yn, explain: 'Yes. Friends walk by with full trays.' }, pp11tWhy(yn, 'would mean running needs a reminder here, but children come from both ways.')]; },
     state: (q) => (isYn(q) ? [`place ${place(q)}`] : /way$/.test(q.genId) ? [`place ${place(q)}`] : /wrong$/.test(q.genId) ? [`place ${{ hallbump: 'hall', busnear: 'bus', cough: 'lunch', late: 'drill' }[pp11tBase(q.answer)]}`] : []),
-    // TO MEASURE: minClaims, echoBound and each child's bound.
-    minClaims: 220, echoBound: 0.05, children: { 'first button': [0.17, (q) => q.choices[0]], yes: [0.17, (q) => (isYn(q) ? 'Yes' : null)], 'always the safe way': [0.17, (q) => (/way$/.test(q.genId) ? T(q, ['walks', 'behind', 'sits', 'stops']) : null)], 'runs everywhere': [0.17, (q) => (isYn(q) ? (/^Can/.test(q.prompt) ? 'Yes' : 'No') : null)], 'runs nowhere': [0.17, (q) => (isYn(q) ? (/^Can/.test(q.prompt) ? 'No' : 'Yes') : null)],
-      'knows the fire drill, never why': [0.44, (q) => (/fire alarm/.test(q.story || '') ? q.answer : null), (q) => (/(?:way|wrong)$/.test(q.genId) ? q.answer : null)] } });
+    // Read: 321 claims, no echo in a triple dose, and the children at 9.6, 11.2, 11.2, 11.2, 11 and 36 percent of rounds.
+    minClaims: 300, echoBound: 0.02, children: { 'first button': [0.12, (q) => q.choices[0]], yes: [0.13, (q) => (isYn(q) ? 'Yes' : null)], 'always the safe way': [0.13, (q) => (/way$/.test(q.genId) ? T(q, ['walks', 'behind', 'sits', 'stops']) : null)], 'runs everywhere': [0.13, (q) => (isYn(q) ? (/^Can/.test(q.prompt) ? 'Yes' : 'No') : null)], 'runs nowhere': [0.13, (q) => (isYn(q) ? (/^Can/.test(q.prompt) ? 'No' : 'Yes') : null)],
+      'knows the fire drill, never why': [0.4, (q) => (/fire alarm/.test(q.story || '') ? q.answer : null), (q) => (/(?:way|wrong)$/.test(q.genId) ? q.answer : null)] } });
   ok(`Safe all over school holds its rules (pass PP, engineer PC5): ${pp11tTell(r)}`, r.ok, r.detail);
 })(); }
 { await (async () => {

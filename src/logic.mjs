@@ -8525,7 +8525,7 @@ function PREK3_MODULES() { return [
         { say: 'Which picture shows a body moving a lot? The one where Kiran dances! Moving helps a body get strong. Which picture shows a body resting? The one where his friend sleeps, because a body grows while it sleeps!', show: { kind: 'fuel', show: 'kiran.dance+pal.sleep' } },
         { say: 'Bodies move in lots of ways. His friend throws a ball from her wheelchair, and Kiran throws a ball, too. Then Kiran rests with a book.', show: { kind: 'fuel', show: 'pal.ball+kiran.ball+kiran.book' } },
         // The before kind.
-        { say: 'Listen. Kiran drank a glass of water. How did his body feel before? The one with the dry mouth, because he was thirsty! The big yawn is for a sleepy body.', show: { kind: 'fuel', show: 'kiran.thirsty+kiran.sleepy' } },
+        { say: 'Listen. Kiran ate his rice. How did his body feel before? The one with the rumbly tummy, because he was hungry! Listen. Kiran drank a glass of water. How did his body feel before? The one with the dry mouth, because he was thirsty!', show: { kind: 'fuel', show: 'kiran.hungry+kiran.thirsty' } },
         // The yes or no kind, its three ways.
         { say: 'Does Kiran feel sleepy? Yes, because he yawns a big yawn! Does Kiran feel hungry? No, because his tummy does not rumble.', show: { kind: 'fuel', show: 'kiran.sleepy' } },
         { say: 'Is this a vegetable? Yes, because broccoli is a vegetable! Is this a fruit? No! Is this a grain? No!', show: { kind: 'fuel', show: 'broccoli' } },
@@ -14616,7 +14616,7 @@ function PREK_MODULES() { return [
         { say: 'Which one\'s big job is strong bones? The yogurt! Which one\'s big job is energy? The bread! Which one\'s big job is healing a scrape? The green beans, all soft and warm.', show: { kind: 'fuel', show: 'yogurt+bread+greenbeans' } },
         { say: 'Which one\'s big job is strong muscles? The egg! Which one\'s big job is helping when we are thirsty? The water! Listen. Jolie wants energy to run and play. Which one\'s big job helps with that? The rice!', show: { kind: 'fuel', show: 'egg+water+rice' } },
         // The lunch kind, both ways, and the add kind.
-        { say: 'Which lunch does just one big job? The one with bread and rice, because both of them give us energy. Which lunch does more big jobs? The one with rice, beans and a banana!', show: { kind: 'fuel', show: 'tray.bread.rice.bread.rice+tray.rice.beans.banana' } },
+        { say: 'Which lunch does just one big job? The one with bread and rice, because both of them give us energy. Which lunch does more big jobs? The one with rice and an egg, because rice gives us energy, and an egg builds strong muscles!', show: { kind: 'fuel', show: 'tray.bread.rice+tray.rice.egg' } },
         { say: 'Listen. Jolie\'s lunch has rice and an egg. Which one adds a new big job? The orange, because it helps a scrape heal! Bread gives us energy, but the rice does that job already.', show: { kind: 'fuel', show: 'tray.rice.egg+orange+bread' } },
         // What moving does for a heart, felt and seen: one beat drawn for each thump.
         { say: 'Jolie rests with a book, and her heart beats slowly. Thump. Thump. Look, just two beats, far apart. A heart beats all day and all night, even when we sleep.', show: { kind: 'fuel', show: 'jolie.book+heart.slow' } },
@@ -51061,12 +51061,12 @@ export const PP9_FOOD = {
   water: { word: 'water', some: 'water', kind: 'water', job: 'thirst' },
 };
 const PP9_THINGS = ['ball', 'bed', 'muscle', 'bone', 'knee'];
-// What a body feels, the two ways a story tells it, what helps, and why (pre-K 3).
+// What a body feels, the two ways a story tells it, each with the words a reason says it by, what helps, and why (pre-K 3).
 export const PP9_FEEL = {
-  hungry: { told: ['Kiran\'s tummy rumbles.', 'Kiran\'s tummy feels empty.'], sign: 'his tummy rumbles', helps: 'helps an empty tummy', but: 'his tummy feels empty', say: 'Food helps an empty tummy.' },
-  thirsty: { told: ['Kiran\'s mouth feels dry.', 'Kiran is hot, and he is thirsty.'], sign: 'his mouth feels dry', helps: 'helps a dry mouth', but: 'his mouth feels dry', say: 'A drink helps a dry mouth.' },
-  wiggly: { told: ['Kiran\'s legs feel wiggly.', 'Kiran sat for a long, long time, and he feels wiggly.'], sign: 'his legs feel wiggly', helps: 'helps wiggly legs', but: 'his legs feel wiggly', say: 'Playing helps wiggly legs.' },
-  sleepy: { told: ['Kiran yawns a big yawn.', 'Kiran\'s eyes feel heavy.'], sign: 'he yawns a big yawn', helps: 'helps a tired body', but: 'his eyes feel heavy', say: 'Sleep helps a tired body.' },
+  hungry: { told: [['Kiran\'s tummy rumbles.', 'his tummy rumbles'], ['Kiran\'s tummy feels empty.', 'his tummy feels empty']], sign: 'his tummy rumbles', helps: 'helps an empty tummy', say: 'Food helps an empty tummy.' },
+  thirsty: { told: [['Kiran\'s mouth feels dry.', 'his mouth feels dry'], ['Kiran is hot, and he is thirsty.', 'he is thirsty']], sign: 'his mouth feels dry', helps: 'helps a dry mouth', say: 'A drink helps a dry mouth.' },
+  wiggly: { told: [['Kiran\'s legs feel wiggly.', 'his legs feel wiggly'], ['Kiran sat for a long, long time, and he feels wiggly.', 'he feels wiggly']], sign: 'his legs feel wiggly', helps: 'helps wiggly legs', say: 'Playing helps wiggly legs.' },
+  sleepy: { told: [['Kiran yawns a big yawn.', 'he yawns a big yawn'], ['Kiran\'s eyes feel heavy.', 'his eyes feel heavy']], sign: 'he yawns a big yawn', helps: 'helps a tired body', say: 'Sleep helps a tired body.' },
 };
 const PP9_FEELS = Object.keys(PP9_FEEL);
 // Moving a lot, or resting: what each does, said of one person now.
@@ -51141,11 +51141,11 @@ const pp9Does = (f) => PP9_JOB[PP9_FOOD[f].job][PP9_FOOD[f].many ? 'many' : 'one
 const PP9_MEAL = ['rice', 'beans', 'bread', 'egg', 'banana'];
 const pp9Helper = (rng, feel) => (feel === 'hungry' ? pick(rng, PP9_MEAL) : { thirsty: 'water', wiggly: 'ball', sleepy: 'bed' }[feel]);
 const pp9Helping = (t) => (pp9Is(PP9_FOOD, t) ? pp9The(t) : `The ${t}`);
-function pp9Now(rng) { const [f, ...rest] = shuffle(rng, PP9_FEELS).slice(0, 3); const F = PP9_FEEL[f]; const a = pp9Helper(rng, f);
-  return pp9Ask(rng, { story: pick(rng, F.told), prompt: 'What helps his body now?', answer: a, key: `pp9 now ${f}`, across: acrossBanks('now', ['before', 'yesno'], [`feels ${f}`]), explain: `${pp9Helping(a)}. ${F.say}`,
-    wrong: rest.map((x) => { const t = pp9Helper(rng, x); const helps = PP9_FEEL[x].helps; return [t, pp9Helping(t), `${t === 'beans' ? helps.replace(/^helps/, 'help') : helps}, but ${F.but}.`]; }) }); }
+function pp9Now(rng) { const [f, ...rest] = shuffle(rng, PP9_FEELS).slice(0, 3); const F = PP9_FEEL[f]; const a = pp9Helper(rng, f); const [told, but] = pick(rng, F.told);
+  return pp9Ask(rng, { story: told, prompt: 'What helps his body now?', answer: a, key: `pp9 now ${f}`, across: acrossBanks('now', ['before', 'yesno'], [`feels ${f}`]), explain: `${pp9Helping(a)}. ${F.say}`,
+    wrong: rest.map((x) => { const t = pp9Helper(rng, x); const helps = PP9_FEEL[x].helps; return [t, pp9Helping(t), `${t === 'beans' ? helps.replace(/^helps/, 'help') : helps}, but ${but}.`]; }) }); }
 // Listen. Kiran drank a glass of water. How did his body feel before? The same four, the other way round: from what he did to what his body said.
-const PP9_DID = { hungry: ['ate his rice', 'ate his beans', 'ate an egg', 'ate a banana'], thirsty: ['drank a glass of water', 'drank some water'], wiggly: ['got up and danced', 'got up and threw a ball'], sleepy: ['went to bed', 'took a nap'] };
+const PP9_DID = { hungry: ['ate his rice', 'ate his beans', 'ate an egg', 'ate a banana'], thirsty: ['drank a glass of water', 'drank some water'], wiggly: ['got up and danced', 'got up and threw a ball'], sleepy: ['went to bed', 'went to sleep'] };
 const PP9_WOULD = { hungry: 'food', thirsty: 'a drink', wiggly: 'to play', sleepy: 'his bed' };
 function pp9Before(rng) { const [f, ...rest] = shuffle(rng, PP9_FEELS).slice(0, 3); const did = pick(rng, PP9_DID[f]);
   return pp9Ask(rng, { story: `Kiran ${did}.`, prompt: 'How did his body feel before?', answer: `kiran.${f}`, key: `pp9 before ${f}`, across: acrossBanks('before', ['now', 'yesno'], [`feels ${f}`]), explain: `He was ${f}, so he ${did}.`,
@@ -51155,7 +51155,7 @@ function pp9Before(rng) { const [f, ...rest] = shuffle(rng, PP9_FEELS).slice(0, 
 const PP9_KINDS = ['fruit', 'vegetable', 'grain']; const PP9_OF_KIND = { fruit: ['banana', 'orange'], vegetable: ['broccoli', 'greenbeans'], grain: ['bread', 'rice'] };
 const pp9Kinded = (f) => `${PP9_FOOD[f].many ? 'are' : 'is'} ${PP9_FOOD[f].many ? `${PP9_FOOD[f].kind}s` : pp9A(PP9_FOOD[f].kind)}`;
 function pp9Kind(rng) { const [k, ...rest] = shuffle(rng, PP9_KINDS); const a = pick(rng, PP9_OF_KIND[k]); const told = rng() < 0.5;
-  return pp9Ask(rng, { story: told ? `Kiran has ${pick(rng, ['an egg', 'some beans', 'some yogurt'])} for lunch, and he wants ${pp9A(k)}, too.` : null, prompt: told ? 'Which one can he pick?' : `Which one is ${pp9A(k)}?`, answer: a, key: `pp9 kind ${a}`, across: acrossBanks('kind', ['yesno'], [`is ${a}`]), explain: `${pp9The(a)} ${pp9Kinded(a)}.`,
+  return pp9Ask(rng, { story: told ? `Kiran has ${pick(rng, ['an egg', 'some milk', 'some yogurt'])} for lunch, and he wants ${pp9A(k)}, too.` : null, prompt: told ? 'Which one can he pick?' : `Which one is ${pp9A(k)}?`, answer: a, key: `pp9 kind ${a}`, across: acrossBanks('kind', ['yesno'], [`is ${a}`]), explain: `${pp9The(a)} ${pp9Kinded(a)}.`,
     wrong: rest.map((x) => { const t = pick(rng, PP9_OF_KIND[x]); return [t, pp9The(t), `${pp9Kinded(t)}, but ${told ? 'he wants' : 'we want'} ${pp9A(k)}.`]; }) }); }
 // Which picture shows a body moving a lot? Which picture shows a body resting? One picture of each, asked for half the times each. The two are
 // one person or two, so who it is never tells. Keyed by who and what is right.
@@ -51174,23 +51174,30 @@ function pp9Set3(rng) { const k = rng();
 // Pre-K 4. Which one's big job is strong bones? Five sets of three, each of the three asked for a third of the times, so three tiles never tell
 // which is asked. Milk and yogurt never stand beside eggs and beans, nor eggs and beans beside fruits and vegetables, since each of those pairs
 // truly shares a job (milk builds muscle, an egg helps a body heal). When energy is asked, the vegetable is a vegetable (a banana gives energy) and the egg an
-// egg (so do beans); when thirst is asked, the milk is yogurt, which nobody drinks for thirst, and the fruit a vegetable.
+// egg (so do beans); when thirst is asked, the milk is yogurt, which nobody drinks for thirst, and the fruit a vegetable. A scrape is told in a story
+// only when no water stands by, since a grown-up washes a scrape with water (round one).
 const PP9_SETS = [[['energy', 'muscles', 'thirst'], 8], [['energy', 'bones', 'heal'], 5], [['energy', 'bones', 'thirst'], 1], [['energy', 'heal', 'thirst'], 1], [['bones', 'heal', 'thirst'], 5]];
 const pp9SetOf = (rng) => { let x = rng() * 20; for (const [s, w] of PP9_SETS) { x -= w; if (x < 0) return s; } return PP9_SETS[0][0]; };
 const pp9Food = (rng, job, asked) => (job === 'heal' && ['energy', 'thirst'].includes(asked) ? pick(rng, ['broccoli', 'greenbeans']) : job === 'muscles' && asked === 'energy' ? 'egg' : job === 'bones' && asked === 'thirst' ? 'yogurt' : pick(rng, PP9_OF_JOB[job]));
-function pp9Job(rng) { const [j, ...rest] = shuffle(rng, pp9SetOf(rng)); const J = PP9_JOB[j]; const a = pp9Food(rng, j, j); const told = rng() < 0.5 ? pick(rng, J.told) : null;
+function pp9Job(rng) { const [j, ...rest] = shuffle(rng, pp9SetOf(rng)); const J = PP9_JOB[j]; const a = pp9Food(rng, j, j); const told = rng() < 0.5 && !(j === 'heal' && rest.includes('thirst')) ? pick(rng, J.told) : null;
   return pp9Ask(rng, { story: told ? told[0] : null, prompt: told ? 'Which one\'s big job helps with that?' : `Which one's big job is ${J.ask}?`, answer: a, key: `pp9 job ${j}`, across: acrossBanks('job', ['yesno', 'add'], [`job ${j}`]), explain: `${pp9The(a)} ${pp9Does(a)}. That is ${PP9_FOOD[a].many ? 'their' : 'its'} big job.`,
     wrong: rest.map((x) => { const t = pp9Food(rng, x, j); return [t, pp9The(t), `${pp9Does(t)}, but ${told ? told[1] : J.want}.`]; }) }); }
-// Which lunch does more big jobs? Which lunch does just one big job? A lunch of one kind (two foods, bread and rice, taking turns) beside a lunch of three or four
-// kinds, each with three or four foods, so how much is on a tray never tells. Keyed by the way asked and the one kind.
+// Which lunch does more big jobs? Which lunch does just one big job? Two lunches of one shape, a lunch of one kind and a lunch of more: the same
+// number of foods and the same foods said over again in both, so neither how much is on a tray nor a food seen twice tells which is which
+// (round one of pass PP; the one kind's lunch once always held a food twice, and the other never did). Most lunches hold two foods, once or taking turns;
+// fruits and vegetables, which are four, sometimes make three or four different ones, beside three or four kinds. Two kinds are only paired when
+// they share no job (PP9_TWO), and with a grain the muscle food is an egg and the scrape's food a vegetable, since beans and a banana give
+// energy too. Keyed by the way asked and the one kind.
 const PP9_MEALS = ['energy', 'muscles', 'bones', 'heal'];
-const pp9Same = (rng, j) => { const two = shuffle(rng, PP9_OF_JOB[j]).slice(0, 2); const n = pick(rng, [3, 4]); return { two, tray: `tray.${Array.from({ length: n }, (_, i) => two[i % 2]).join('.')}` }; };
-const pp9Mixed = (rng) => { const js = shuffle(rng, PP9_MEALS).slice(0, pick(rng, [3, 4])); return { js, tray: `tray.${js.map((j) => pick(rng, PP9_OF_JOB[j])).join('.')}` }; };
-const PP9_COUNT = { 3: 'three', 4: 'four' }; const pp9Jobs = (js) => `does ${PP9_COUNT[js.length]} big jobs, ${pp9List(js.map((j) => PP9_JOB[j].ask))}`;
+const PP9_SHAPES = [[0, 1], [0, 1, 0], [0, 1, 0, 1]]; const PP9_TWO = [['energy', 'muscles'], ['energy', 'bones'], ['energy', 'heal'], ['bones', 'heal']];
+const pp9Beside = (rng, js) => js.map((j) => (js.includes('energy') && j === 'muscles' ? 'egg' : js.includes('energy') && j === 'heal' ? pick(rng, PP9_OF_KIND.vegetable) : pick(rng, PP9_OF_JOB[j])));
+const pp9Lunches = (rng, j) => { const n = j === 'heal' && rng() < 0.5 ? pick(rng, [3, 4]) : 2; const shape = n === 2 ? pick(rng, PP9_SHAPES) : [0, 1, 2, 3].slice(0, n); const own = shuffle(rng, PP9_OF_JOB[j]).slice(0, n); const js = n === 2 ? shuffle(rng, pick(rng, PP9_TWO)) : shuffle(rng, PP9_MEALS).slice(0, n); const other = pp9Beside(rng, js);
+  return { own, js, same: `tray.${shape.map((i) => own[i]).join('.')}`, mixed: `tray.${shape.map((i) => other[i]).join('.')}` }; };
+const PP9_COUNT = { 2: 'two', 3: 'three', 4: 'four' }; const pp9Jobs = (js) => `does ${PP9_COUNT[js.length]} big jobs, ${pp9List(js.map((j) => PP9_JOB[j].ask))}`;
 const pp9Both = (two, j) => `the ${PP9_FOOD[two[0]].word} and the ${PP9_FOOD[two[1]].word} both ${PP9_JOB[j].many}`;
-function pp9Lunch(rng) { const j = pick(rng, PP9_MEALS); const S = pp9Same(rng, j); const M = pp9Mixed(rng); const more = rng() < 0.5; const one = `does just one big job, since all its foods ${PP9_JOB[j].many}`;
-  return pp9Ask(rng, { prompt: more ? 'Which lunch does more big jobs?' : 'Which lunch does just one big job?', answer: more ? M.tray : S.tray, key: `pp9 lunch ${more ? 'more' : 'one'} ${j}`, across: acrossBanks('lunch', ['yesno'], [`lunch ${j}`]), explain: `This lunch ${more ? pp9Jobs(M.js) : one}.`,
-    wrong: [more ? [S.tray, 'This lunch', `${one}.`] : [M.tray, 'This lunch', `${pp9Jobs(M.js)}.`]] }); }
+function pp9Lunch(rng) { const j = pick(rng, PP9_MEALS); const T = pp9Lunches(rng, j); const more = rng() < 0.5; const one = `does just one big job, since all its foods ${PP9_JOB[j].many}`;
+  return pp9Ask(rng, { prompt: more ? 'Which lunch does more big jobs?' : 'Which lunch does just one big job?', answer: more ? T.mixed : T.same, key: `pp9 lunch ${more ? 'more' : 'one'} ${j}`, across: acrossBanks('lunch', ['yesno'], [`lunch ${j}`]), explain: `This lunch ${more ? pp9Jobs(T.js) : one}.`,
+    wrong: [more ? [T.same, 'This lunch', `${one}.`] : [T.mixed, 'This lunch', `${pp9Jobs(T.js)}.`]] }); }
 // Listen. Jolie's lunch has rice and an egg. Which one adds a new big job? The tray above holds two kinds, and the tiles are another food of each of
 // those kinds and one food of a kind it lacks, none of them on the tray, so a child has to think of the jobs. When energy is the new job, a fruit or
 // the beans go on the tray and a vegetable or the egg on the tile, since a banana and beans give energy too. Keyed by the new job.
@@ -51209,8 +51216,8 @@ function pp9Heart(rng) { const who = pick(rng, ['jolie', 'pal']); const N = pp9H
 function pp9Set4(rng) { const k = rng();
   if (k < 0.4) { const [j, i] = shuffle(rng, PP9_MEALS); const [f, g] = shuffle(rng, PP9_OF_JOB[j]); const h = pick(rng, PP9_OF_JOB[i]); const both = pp9Both([f, g], j); const only = `the ${PP9_FOOD[f].word} ${pp9Does(f)}, and the ${PP9_FOOD[h].word} ${pp9Does(h)}`;
     return { a: 'Do these two have the same big job?', b: 'Do these two have different big jobs?', yes: `${f}+${g}`, no: `${f}+${h}`, facts: [`job ${j}`, `job ${i}`], sayYes: `${pp9Cap(both)}.`, sayNo: `${pp9Cap(only)}.`, ...pp9Whys(['their jobs are the same', 'their jobs are different', `both foods ${PP9_JOB[j].many}`], ['their jobs are different', 'their jobs are the same', `only the ${PP9_FOOD[f].word} ${pp9Does(f)}`]) }; }
-  if (k < 0.75) { const j = pick(rng, PP9_MEALS); const S = pp9Same(rng, j); const M = pp9Mixed(rng); const both = pp9Both(S.two, j);
-    return { a: 'Does this lunch do just one big job?', b: 'Does this lunch do more than one big job?', yes: S.tray, no: M.tray, facts: [`lunch ${j}`], sayYes: `${pp9Cap(both)}.`, sayNo: `This lunch ${pp9Jobs(M.js)}.`, ...pp9Whys(['it does just one job', 'it does more than one job', `all its foods ${PP9_JOB[j].many}`], ['it does more than one job', 'it does just one job', `it does ${PP9_COUNT[M.js.length]}`]) }; }
+  if (k < 0.75) { const j = pick(rng, PP9_MEALS); const T = pp9Lunches(rng, j); const both = T.own.length === 2 ? pp9Both(T.own, j) : `all its foods ${PP9_JOB[j].many}`;
+    return { a: 'Does this lunch do just one big job?', b: 'Does this lunch do more than one big job?', yes: T.same, no: T.mixed, facts: [`lunch ${j}`], sayYes: `${pp9Cap(both)}.`, sayNo: `This lunch ${pp9Jobs(T.js)}.`, ...pp9Whys(['it does just one job', 'it does more than one job', `all its foods ${PP9_JOB[j].many}`], ['it does more than one job', 'it does just one job', `it does ${PP9_COUNT[T.js.length]}`]) }; }
   return { a: 'Is this heart beating fast?', b: 'Is this heart beating slowly?', yes: 'heart.fast', no: 'heart.slow', facts: ['heart fast', 'heart slow'], sayYes: 'The beats are close together.', sayNo: 'The beats are far apart.', ...pp9Whys(['this heart beats fast', 'this heart does not beat fast', 'the beats are close together'], ['this heart beats slowly', 'this heart does not beat slowly', 'the beats are far apart']) }; }
 Object.assign(GENERATORS, {
   'p3-fuel-now': (rng) => pp9Now(rng), 'p3-fuel-before': (rng) => pp9Before(rng), 'p3-fuel-kind': (rng) => pp9Kind(rng), 'p3-fuel-move': (rng) => pp9Move(rng), 'p3-fuel-yesno': (rng) => pp9YesNo(rng, pp9Set3(rng), ['now', 'before', 'kind', 'move']),

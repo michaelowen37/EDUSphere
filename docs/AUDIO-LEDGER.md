@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-23 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 20454 clips, 2,704,899 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 371 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-23 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 20469 clips, 2,706,790 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 371 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 15895 | 1,689,158 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 15910 | 1,691,049 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 16148 | 1,720,811 |
+| Pre-K to grade 2 | 16163 | 1,722,702 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -104,7 +104,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 |---|---|
 | story title | 834 |
 | story | 5704 |
-| lesson line | 12532 |
+| lesson line | 12547 |
 | long story title | 106 |
 | long story | 858 |
 | next long story title | 4 |
@@ -3427,34 +3427,34 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 ### The last tub (S4567, rocks-soil-sand-water)
 
 - S4567-1: [warmly] Grandpa set a row of tubs on the back step. [in a slow, friendly voice, playful] Close your eyes, Dulcie, he said. What can your hands tell you?
-- S4567-2: [calmly] Dulcie shut her eyes and reached into the first tub. It was hard, and it was all one piece. [in a light, quick voice, sure of herself] A rock! she said.
-- S4567-3: [calmly] The next tub felt soft, and it broke into crumbs when she squeezed it. [in a light, quick voice, cheerful] Soil! said Dulcie. [calmly] Then her fingers found lots of tiny, dry grains. [in a light, quick voice, delighted] Sand!
+- S4567-2: [calmly] Dulcie shut her eyes and reached into the first tub. Something felt hard, and it was all one piece. [in a light, quick voice, sure of herself] A rock! she said.
+- S4567-3: [calmly] The next thing was soft, and it broke into crumbs when she squeezed it. [in a light, quick voice, cheerful] Soil! said Dulcie. [calmly] Then her fingers found lots of tiny, dry grains. [in a light, quick voice, delighted] Sand! she said.
 - S4567-4: [calmly] Next, something cool dripped from her fingers, and Dulcie laughed. [in a light, quick voice, joyful] Water! she said. [warmly] Grandpa stayed right beside her.
-- S4567-5: [pause] [slowly] But the last tub was a puzzle. It was wet, but it did not drip. It was soft and thick, and it stuck to her hand.
+- S4567-5: [pause] [slowly] But the last tub held a puzzle. It was wet, but it did not drip. It was soft and thick, and it stuck to her hand.
 - S4567-6: [calmly] Dulcie frowned. [in a light, quick voice, puzzled] It is wet, but it is not water, she said. It is soft, but it is not crumbly like soil.
 - S4567-7: [in a light, quick voice, thoughtful] Is it both? [in a light, quick voice, eager] Grandpa, did you pour water on the soil? she asked. [surprised] Then she opened her eyes, and there was dark brown mud!
-- S4567-8: [in a light, quick voice, delighted] Water and soil make mud! said Dulcie, and they went to wash their muddy hands.
+- S4567-8: [in a light, quick voice, delighted] Water and soil make mud! said Dulcie, and they went to wash their hands.
 - S4567-9: [slowly, warmly] A rock is hard, soil is crumbly, sand is made of tiny grains, and water is wet. Water and soil make mud.
 
 ### A wall for the turtle (S4572, what-the-earth-gives-us)
 
-- S4572-1: [warmly] Hester wanted a wall around her toy turtle. [calmly] She scooped dry sand into a line in the sandbox, but the grains slid back down.
+- S4572-1: [warmly] Eudora wanted a wall around her toy turtle. [calmly] She scooped dry sand into a line in the sandbox, but the grains slid back down.
 - S4572-2: [in a clear, steady voice, thoughtful] Dry sand is too loose, she said. [calmly] So Mom helped her tip the watering can, and they wet the sand. [cheerful] Now it stuck together, and she patted it into a little wall.
-- S4572-3: [slowly] That night, rain drummed on the roof. [calmly] In the morning, Hester ran out with Mom to look. [surprised] Her wall was gone! Only a low, wet bump of sand was left.
-- S4572-4: [in a clear, steady voice, upset] The rain washed it away, said Hester. [pause] [in a clear, steady voice, thoughtful] What stays strong in the rain? she asked, and she looked all around the yard.
+- S4572-3: [slowly] That night, rain drummed on the roof. [calmly] In the morning, Eudora ran out with Mom to look. [surprised] Her wall was gone! Only a low, wet bump of sand was left.
+- S4572-4: [in a clear, steady voice, upset] The rain washed it away, said Eudora. [pause] [in a clear, steady voice, thoughtful] What stays strong in the rain? she asked, and she looked all around the yard.
 - S4572-5: [calmly] By the fence lay some smooth gray rocks, each one bigger than her hand. [slowly] They were wet from the rain, and they were as hard as ever.
-- S4572-6: [in a clear, steady voice, delighted] Rocks! said Hester. [calmly] She set them in a row around her turtle. Then she poured water over them to test her wall, [surprised] and it did not move.
-- S4572-7: [in a clear, steady voice, sure of herself] Wet sand is for castles, said Hester, and rock is for walls. [warmly] The turtle sat snug inside.
+- S4572-6: [in a clear, steady voice, delighted] Rocks! said Eudora. [calmly] She set them in a row around her turtle. Then she poured water over them to test her wall, [surprised] and it did not move.
+- S4572-7: [in a clear, steady voice, sure of herself] Wet sand is for sandcastles, said Eudora, and rock is for walls. [warmly] The turtle sat snug inside.
 - S4572-8: [slowly, warmly] Rock is hard and strong, so we build walls with it. It stays hard, even in the rain.
 
 ### Poor little nest (S4577, care-for-the-outdoors)
 
 - S4577-1: [warmly] At the park, Calder saw a little nest on a low branch. [calmly] It was round and made of twigs, and nobody was in it.
 - S4577-2: [in a soft, husky voice, worried] Poor little nest! said Calder. It is all alone. [in a soft, husky voice, eager] I will take it home and keep it safe.
-- S4577-3: [calmly] He stretched up on his toes. [in a deep, easy voice, gently] Wait, said his uncle. We look first, and we do not touch. [calmly] So Calder put his hands down and looked.
+- S4577-3: [calmly] He stretched up on his toes. [in a deep, easy voice, gently] Wait, said his uncle. We look first, and we do not touch. [calmly] So Calder put his hands down, and they stepped back to watch.
 - S4577-4: [pause] [surprised] Soon a bird with a twig in its beak flew to the branch. [slowly] It hopped into the nest and tucked the twig in.
 - S4577-5: [calmly] Calder's mouth fell open. [in a soft, husky voice, amazed] The nest is not alone, he whispered. It is the bird's home, and it belongs right here in its tree!
-- S4577-6: [warmly] Calder still wanted to help. [calmly] Under the tree, the wind had dropped a paper cup on the grass. [in a soft, husky voice, hopeful] May I pick that up? he asked.
+- S4577-6: [warmly] Calder still wanted to help. [calmly] The wind had dropped a paper cup on the grass. [in a soft, husky voice, hopeful] May I pick that up? he asked.
 - S4577-7: [in a deep, easy voice, kindly] It is only paper, said his uncle, so yes, with me. [cheerful] The cup went into the trash can, and they washed their hands.
 - S4577-8: [in a soft, husky voice, joyful] I left your home alone, Calder told the bird, and I cleaned your yard!
 - S4577-9: [slowly, warmly] We put trash in the trash can, and we leave the nest in its tree. That is caring for the outdoors!
@@ -3464,7 +3464,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4582-1: [warmly] Amos had a favorite sock, the one with green stripes. [calmly] One morning he pulled and pulled, and it would not go past his toes.
 - S4582-2: [in a low, cheerful voice, gently] It is too small now, said Dad. You grew! [calmly] Amos hugged the sock. [in a bright, bubbly voice, upset] But I am not done with it, he said.
 - S4582-3: [slowly] He turned it over and over. It could not be a sock for his foot anymore. [pause] [surprised] Then he poked his hand inside, and it fit just right!
-- S4582-4: [calmly] His fingers wiggled, and the sock opened its mouth. [in a bright, bubbly voice, playful] Hello! said Amos in a squeaky voice. [in a bright, bubbly voice, delighted] Dad, it is a puppet!
+- S4582-4: [calmly] His fingers wiggled, and the sock opened its mouth. [in a bright, bubbly voice, squeaky and playful] Hello! said Amos in a squeaky voice. [in a bright, bubbly voice, delighted] Dad, it is a puppet!
 - S4582-5: [warmly] Dad helped him draw two round eyes with a marker. [calmly] Now the puppet needed a place to sing.
 - S4582-6: [thoughtful] Amos looked at the empty box from his new shoes. [calmly] He stood it on its side, and the puppet popped up behind it. [in a bright, bubbly voice, joyful] This box is his stage! he said.
 - S4582-7: [calmly] Only the box's crinkly paper was left. Dad checked their town's list, and clean paper was on it. [cheerful] So into the recycling bin it went.
@@ -3493,21 +3493,21 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### The floppy barn (S4592, tools-to-build-with)
 
-- S4592-1: [warmly] Perry's toy horse needed a barn. [calmly] So Perry took his crayon and drew a plan, a barn with a door and a little flag on top.
+- S4592-1: [warmly] Lowell's toy horse needed a barn. [calmly] So Lowell took his crayon and drew a plan, a barn with a door and a little flag on top.
 - S4592-2: [calmly] He stood a sheet of paper up for the first wall, and he let go. [playful] Flop! [surprised] The wall bent over, right on top of the horse.
-- S4592-3: [pause] [in a bright, breathy voice, puzzled] Why did it fall? asked Perry. [calmly] He pinched the paper, and it bent in his fingers. Then he knocked on a cardboard box. [in a bright, breathy voice, delighted] Paper is too thin for a wall, he said, but this is strong!
-- S4592-4: [calmly] The box stood up well, but it had no door. [in a bright, breathy voice, curious] Can my scissors cut one? asked Perry. [in a soft, crinkly voice, kindly] A box is too thick for child scissors, said Grandma, so a grown-up cuts it. [calmly] She cut the door.
-- S4592-5: [warmly] The flag was a job for Perry. [calmly] With Grandma right beside him, he cut a flag out of red paper, snip, snip. [in a bright, breathy voice, proudly] Thin paper is just right for a flag! he said. [calmly] A piece of tape held it on top.
+- S4592-3: [pause] [in a bright, breathy voice, puzzled] Why did it flop? asked Lowell. [calmly] He pinched the paper, and it bent in his fingers. Then he knocked on a cardboard box. [in a bright, breathy voice, delighted] Paper is too thin for a wall, he said, but this is strong!
+- S4592-4: [calmly] The box stood up well, but it had no door. [in a bright, breathy voice, curious] Can my scissors cut one? asked Lowell. [in a soft, crinkly voice, kindly] A box is too thick for child scissors, said Grandma, so a grown-up cuts it. [calmly] She cut the door.
+- S4592-5: [warmly] The flag was a job for Lowell. [calmly] With Grandma right beside him, he cut a flag out of red paper, snip, snip. [in a bright, breathy voice, proudly] Thin paper is just right for a flag! he said. [calmly] A piece of tape held it on top.
 - S4592-6: [playful] Clip, clop! In through the door went the horse.
-- S4592-7: [slowly, warmly] We pick the tool that fits the job, and the material that fits the job.
+- S4592-7: [slowly, warmly] We pick what fits the job! When something goes wrong, we ask why, and we try another way.
 
 ### The bridge that sagged (S4602, plan-build-test)
 
-- S4602-1: [warmly] Tobias laid a blue scarf on the floor for a river. [calmly] His yellow toy truck had to get across, and that was a problem.
-- S4602-2: [calmly] First he made a plan. He drew two blocks with a bridge on top, and Dad cut him a strip of thin cardboard. [cheerful] Next Tobias built the bridge, just like his drawing.
+- S4602-1: [warmly] Jerome laid a blue scarf on the floor for a river. [calmly] His yellow toy truck had to get across, and that was a problem.
+- S4602-2: [calmly] First he made a plan. He drew two blocks with a bridge on top, and Dad cut him a strip of thin cardboard. [cheerful] Next Jerome built the bridge, just like his drawing.
 - S4602-3: [slowly] Then came the test. [calmly] He set the truck on the bridge, and the flat strip sagged down in the middle. [disappointed] The truck sat in the dip.
-- S4602-4: [in a quiet, husky voice, sadly] I built it wrong, said Tobias, [gently] and his chin wobbled. [in a slow, easy voice, curious] Did you? asked Dad. What did your test tell you?
-- S4602-5: [pause] [calmly] Tobias poked the strip, and it bent under one finger. [in a quiet, husky voice, thoughtful] It is too bendy, he said. [surprised] He pinched its long sides up and poked it again. Now it was hard to bend! Dad helped him press the folds.
+- S4602-4: [in a quiet, husky voice, sadly] I built it wrong, said Jerome, [gently] and his chin wobbled. [in a slow, easy voice, curious] Did you? asked Dad. What did your test tell you?
+- S4602-5: [pause] [calmly] Jerome poked the strip, and it bent under one finger. [in a quiet, husky voice, thoughtful] It is too bendy, he said. [surprised] He pinched its long sides up and poked it again. Now it was hard to bend! Dad helped him press the folds.
 - S4602-6: [calmly] He had changed one thing, so he tested again. [delighted] He rolled the truck over the river to the other side, and the bridge held.
 - S4602-7: [slowly, warmly] When the bridge does not hold, that is not bad. It tells us what to change.
 

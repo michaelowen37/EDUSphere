@@ -2318,12 +2318,16 @@ function shapeBody(name, color, variant = null, tile = false, edgeW = 4, screenP
 // item at 21 pixels, where the usual 4 units are under a pixel, so a small yellow square's edge blurred into its yellow and only 0.932
 // of its edge read 3 to 1 on the dark theme's paper. From 38 pixels up the edge keeps its 4 units, so a lesson draws as before; a small
 // shape on an answer tile (28 to 35 pixels) gains up to two fifths of a pixel of edge, in both themes.
-function ShapePic({ name, size = 90, color = C.green, variant = null, tile = false }) {
+// dot (pass QQ's fix round, fixer FQ3) draws the start dot a trace of the shape has, for a question that asks which way the finger goes: on
+// the first point of the shape's path, which is where TRACE_LETTERS starts it (the rules test holds the two together), gold with a dark rim.
+const SHAPE_DOT = { fill: '#F4C430', stroke: '#2E2A24' };
+function shapeStart(name, look) { const m = /^M([\d.]+) ([\d.]+)/.exec((SHAPE_PATHS[name] || {})[look] || ''); return m ? [Number(m[1]), Number(m[2])] : null; }
+function ShapePic({ name, size = 90, color = C.green, variant = null, tile = false, dot = false }) {
   const raw = String(name).split('#')[0]; const [base, tilde] = raw.split('~'); const look = variant || tilde || 'plain';
   // Its label says a look as the lessons say it (round one's code read, pass NK: "tilted oval" and "leaning rhombus", where the lessons say
   // tipped over and leaning over), SHAPE_LOOK_PHRASE's words after the shape, and any other look as before.
-  const phrase = SHAPE_LOOK_PHRASE[base + '~' + look];
-  return <svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={look === 'plain' ? base : phrase ? `${base}, ${phrase}` : `${look} ${base}`} style={{ display: 'block', margin: '0 auto' }}>{shapeBody(name, color, variant, tile, Math.max(4, 150 / size))}</svg>;
+  const phrase = SHAPE_LOOK_PHRASE[base + '~' + look]; const start = dot ? shapeStart(base, look) : null;
+  return <svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={`${look === 'plain' ? base : phrase ? `${base}, ${phrase}` : `${look} ${base}`}${start ? ', with a dot where the trace starts' : ''}`} style={{ display: 'block', margin: '0 auto', ...(start ? { overflow: 'visible' } : null) }}>{shapeBody(name, color, variant, tile, Math.max(4, 150 / size))}{start ? <circle data-start-dot="" cx={start[0]} cy={start[1]} r="7" {...SHAPE_DOT} strokeWidth="2" /> : null}</svg>;
 }
 // Fair shares (pass KY, TEKS 1.6G and 1.6H): a circle, a square or a rectangle cut into pieces, with some pieces shaded.
 // `cut` names the cut (none, half, half-across, half-slant, fourths, fourths-strips, fourths-x, unequal-two, unequal-four)
@@ -6693,7 +6697,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     return <div key={animKey} data-faces="" style={{ padding: '6px 0', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10, justifyItems: 'center', maxWidth: 300, margin: '0 auto' }}>{fs.map((f, i) => <div key={`${animKey}-${f}`} className={animate ? 'edu-drift' : undefined} style={{ animationDelay: `${i * 0.35}s`, width: fs.length % 2 && i === fs.length - 1 ? 'calc((100% - 10px) / 2)' : '100%', maxWidth: 120, gridColumn: fs.length % 2 && i === fs.length - 1 ? '1 / -1' : undefined }}><FeelingFace feeling={f} size={120} /></div>)}</div>; }
   // A shape with no color of its own takes the paper's green, B.green, in both themes (pass MA): the dark theme's mint was 1.7
   // to 1 on the almond paper, and pass CY's rule gives every drawing on paper the light palette.
-  if (visual.kind === 'shape') return <div key={animKey} className={animate ? 'edu-drift' : undefined} style={{ padding: '6px 0' }}><ShapePic name={visual.name} variant={visual.variant || null} color={SWATCH[visual.colour] || B.green} size={at(visual.size === 'big' ? 140 : visual.size === 'small' ? 50 : 110)} /></div>;
+  if (visual.kind === 'shape') return <div key={animKey} className={animate ? 'edu-drift' : undefined} style={{ padding: '6px 0' }}><ShapePic name={visual.name} variant={visual.variant || null} color={SWATCH[visual.colour] || B.green} dot={!!visual.dot} size={at(visual.size === 'big' ? 140 : visual.size === 'small' ? 50 : 110)} /></div>;
   // Here the dots (above), the tens and an array are on the paper (paper), where since pass NE (EARMARKS A92) the dots wear the paper's
   // own green as a rim and the tens and an array draw in it; since pass NF (EARMARKS A98) a clock and a fraction bar (the last line of
   // this function) are told so too, and draw in the paper's palette, B.

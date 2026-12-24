@@ -1424,12 +1424,6 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const oldAct = act && { lesson: { ...act.mod.lesson, script: act.mod.lesson.script.map((l, k) => (k === 7 ? { ...l, say: 'At story time, you read a book together. At bedtime, you sleep in your bed.' } : l)) } };
   const near = !!oldFit && !!oldAct && lessonFlowFlags(oldFit).some((f) => /monotone/.test(f)) && lessonFlowFlags(oldAct).some((f) => /open with "at"/.test(f));
   ok(`the young lessons read for flow: no lesson over its count as pass MS found it, none under it either (a fallen count is written down), and none in a lesson built since (${all.length} lessons; near misses caught)`, all.length >= 70 && over.length === 0 && stale.length === 0 && staleCaught && near, [...over, ...stale].join(' | ')); }
-// And kindergarten Counting's shapes, measuring, sorting, graphs and coins (pass QQ, test fixer U2), their paragraphs too: none holds a choppy
-// or an even run or three sentences in a row that open with one word. Planted: Sorting's fourth line as it first stood.
-{ const { lessonFlowFlags } = await import('../tools/lesson-flow.mjs'); const IDS = ['shapes', 'tracing-shapes', 'solids', 'longer-and-heavier', 'heavier-and-holds-more', 'sorting', 'picture-graphs-k', 'coins-k'];
-  const flat = IDS.map((id) => [id, lessonFlowFlags(L.getModule(id))]).filter(([, f]) => f.length); const old = L.getModule('sorting');
-  const plant = lessonFlowFlags({ ...old, lesson: { ...old.lesson, script: old.lesson.script.map((l, i) => (i === 3 ? { ...l, say: 'They are the same circles and squares, but a new rule makes new groups. So say your rule. How are these shapes sorted? By color this time.' } : l)) } });
-  ok(`kindergarten's ${IDS.length} lessons on shapes, measuring, sorting, graphs and coins read for flow, line by line and across lines (pass QQ; an old line planted, caught)`, flat.length === 0 && plant.some((f) => /line 4: choppy/.test(f)), flat.map(([id, f]) => `${id}: ${f.join('; ')}`).join(' | ')); }
 // A moment with more than one wrong voice offers each in turn (pass MS, round two's code check: with its branch never taken, no check
 // failed): across its seeds, p4-fit-voice offers each moment's every wrong voice the lesson's words give it. Since pass NY (EARMARKS
 // A181: the big outside voice was the wrong choice in five of six rows) the three loud moments, the far-away friend, the call of over
@@ -1441,6 +1435,12 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const soft = ['A whisper', 'An inside voice', 'A kind, soft voice'];
   ok('each loud moment meets all three softer voices, and each quiet moment the big outside voice alone, a loud moment dealt about half the time (pass MS, round two; pass NY)', offered.size === 8 && LOUD.every((s) => offered.has(s) && offered.get(s).size === 3 && soft.every((v) => offered.get(s).has(v)))
     && [...offered].filter(([s]) => !LOUD.includes(s)).every(([, v]) => v.size === 1 && v.has('A big outside voice')) && loud >= 240 && loud <= 360, JSON.stringify({ loud, offered: [...offered].map(([s, v]) => [s, [...v]]) })); }
+// Kindergarten Counting's shapes, measuring, sorting, graphs and coins (pass QQ, test fixer U2), their paragraphs too: none holds a choppy
+// or an even run or three sentences in a row that open with one word. Planted: Sorting's fourth line as it first stood.
+{ const { lessonFlowFlags } = await import('../tools/lesson-flow.mjs'); const IDS = ['shapes', 'tracing-shapes', 'solids', 'longer-and-heavier', 'heavier-and-holds-more', 'sorting', 'picture-graphs-k', 'coins-k'];
+  const flat = IDS.map((id) => [id, lessonFlowFlags(L.getModule(id))]).filter(([, f]) => f.length); const old = L.getModule('sorting');
+  const plant = lessonFlowFlags({ ...old, lesson: { ...old.lesson, script: old.lesson.script.map((l, i) => (i === 3 ? { ...l, say: 'They are the same circles and squares, but a new rule makes new groups. So say your rule. How are these shapes sorted? By color this time.' } : l)) } });
+  ok(`kindergarten's ${IDS.length} lessons on shapes, measuring, sorting, graphs and coins read for flow, line by line and across lines (pass QQ; an old line planted, caught)`, flat.length === 0 && plant.some((f) => /line 4: choppy/.test(f)), flat.map(([id, f]) => `${id}: ${f.join('; ')}`).join(' | ')); }
 // Every look a picture names is drawn (pass MW, round two's code read: with 'crayon~broken' taken out of ICON_LOOKS and 'cat~asleep'
 // out of StudentPicture's faces, the crayon drew whole and the cat drew nothing, and every check passed). An icon's look (name~look)
 // must be a key of ICON_LOOKS and a drawn animal's a key of StudentPicture's faces, both read from ui.jsx, for every lesson line's

@@ -19222,7 +19222,7 @@ function GRADE4_READING_MODULES() { return [
     tagline: 'Alphabetical order and guide words',
     requires: ['text-structure'],
     lesson: {
-      paragraphs: ['A dictionary lists words in alphabetical order. Apple before bench, bench before candle.\nWhen two words start with the same letter, look at the second letter: bat, bed, bin.', 'Every page has two guide words at the top: the first word on the page and the last. If your word falls between them, it is on that page.', 'The same order runs an index, a phone list and a library shelf.'],
+      paragraphs: ['A dictionary lists words in alphabetical order. Apple before bench, bench before candle.\nWhen two words start with the same letter, look at the second letter: bat, bed, bin.', 'Every page has two guide words at the top: the first word on the page and the last. If your word falls between them, it is on that page.', 'The same order runs an index, a phone list and a library\'s shelf of stories.'],
       keyIdea: 'First letter, then second letter. Guide words say what a page holds.',
       example: { kind: 'flow', steps: ['bat', 'bed', 'bin'], caption: 'Three words that start with b, in order by their second letter: a, e, i.',
         another: ['Think of a hallway of doors labeled A to Z. Behind the B door is another hallway of doors, A to Z again. Bat is in room A of the B hallway; bin is in room I.',
@@ -27135,10 +27135,10 @@ function PSY3_MODULES() { return [
     tagline: 'Pay attention, put it in, keep it, and get it back',
     requires: ['your-brain-and-senses'],
     lesson: {
-      paragraphs: ['Remembering has three steps. First you get something in, by paying attention to it. Then you keep it. Then you get it back when you need it. If the first step fails, nothing else can happen, and the first step fails whenever your attention is somewhere else, like on a screen or a noise.', 'Forgetting is normal. Most of what you learn on Monday is gone by Wednesday unless you meet it again. The trick that works best is small and often: ten minutes today, ten minutes tomorrow, ten minutes next week beats an hour all at once. And testing yourself, closing the book and saying it, works better than reading it again.', 'Your brain can hold only about four small things at once, which is why a phone number is said in small pieces. That is why long things are broken into chunks, and why a list is easier than a paragraph. Give the brain a chunk, give it a rest, give it a test, and it will keep almost anything.'],
+      paragraphs: ['Remembering has three steps. First you get something in, by paying attention to it. Then you keep it. Then you get it back when you need it. If the first step fails, nothing else can happen, and the first step fails whenever your attention is somewhere else, like on a screen or a noise.', 'Forgetting is normal. Much of what you learn on Monday can slip away by Wednesday unless you meet it again. One of the best tricks is small and often: ten minutes today, ten minutes tomorrow and ten minutes next week beat thirty minutes all at once. And testing yourself, closing the book and saying it, works better than reading it again.', 'Your brain can hold only about four small things at once, which is why a phone number is said in small pieces. That is why long things are broken into chunks, and why a list is easier than a paragraph. Give the brain a chunk, give it a rest, give it a test, and it will keep far more.'],
       keyIdea: 'Remembering is get it in, keep it, get it back, and attention is the door. Small and often beats all at once, and testing yourself beats rereading. About four small things fit at a time.',
       example: { kind: 'flow', steps: ['pay attention', 'keep it', 'get it back'], caption: 'The three steps of memory.',
-        another: ['Spelling words: three today, three tomorrow, three the day after, and all nine on Friday. It takes less time than one big Thursday night and it stays.',
+        another: ['Spelling words: three today, three tomorrow, three the day after, and all nine on Friday. It takes no more time than one big Thursday night, and it stays longer.',
           { text: 'Close the book and say it out loud. If you can say it, you have it. If you cannot, you know exactly what to look at again.', visual: { kind: 'flow', steps: ['read', 'close the book', 'say it', 'check'] } },
           'A phone number is ten digits, more than the brain holds at once, which is why it is written in three chunks.'] },
     },
@@ -28840,7 +28840,7 @@ function GRADE4_MATH_MODULES() { return [
         'A prime number has exactly two factors: itself and 1.\n[[2, 3, 5, 7, 11, 13 are prime.]]\n9 is not prime, because 3 goes into it. 1 is not prime either, because it has only one factor.',
       ],
       keyIdea: 'A factor goes into a number exactly.\nA multiple is what a number makes.\nA prime has exactly two factors: itself and 1.',
-      example: { kind: 'array', rows: 2, cols: 6, caption: '3 and 4 are factors of 12. 12 is a multiple of both.' , another: 'Factors are the ways to arrange a number into a rectangle: 12 dots can be 1 by 12, 2 by 6, or 3 by 4. Multiples are the numbers you say when you count by it: 12, 24, 36.'},
+      example: { kind: 'array', rows: 3, cols: 4, caption: '3 and 4 are factors of 12. 12 is a multiple of both.' , another: 'Factors are the ways to arrange a number into a rectangle: 12 dots can be 1 by 12, 2 by 6, or 3 by 4. Multiples are the numbers you say when you count by it: 12, 24, 36.'},
     },
     sources: ['Aligned with Texas TEKS 5.4A in part (identify prime and composite numbers; this lesson teaches telling a prime number, one with exactly two factors, from a number that is not prime, and leaves out the name composite) and Common Core 4.OA.B.4.'],
     generators: ['g4-is-factor', 'g4-list-factor', 'g4-multiple', 'g4-prime', 'g4-next-multiple'],
@@ -33782,11 +33782,11 @@ Object.assign(GENERATORS, {
   },
   'py3-memory': (rng) => {
     const Q = [['What is the first step of remembering?', ['paying attention', 'sleeping', 'writing it twice', 'saying it fast'], 'paying attention', 'If the first step fails, nothing else can happen.'],
-      ['Ten minutes today, ten tomorrow, ten next week. What is that called?', ['small and often', 'all at once', 'cramming', 'guessing'], 'small and often', 'It beats an hour all at once.'],
+      ['Ten minutes today, ten tomorrow, ten next week. What is that called?', ['small and often', 'all at once', 'cramming', 'guessing'], 'small and often', 'It beats thirty minutes all at once.'],
       ['Which works better than reading it again?', ['testing yourself', 'reading it louder', 'sitting still', 'copying the cover'], 'testing yourself', 'Close the book and say it.'],
       ['About how many small things can your brain hold at once?', ['four', 'a hundred', 'forty', 'one'], 'four', 'About four, which is why a phone number is said in small pieces.'],
       ['Why are long things broken into chunks?', ['the brain holds only a few things at once', 'to waste time', 'because paper is small', 'no reason'], 'the brain holds only a few things at once', 'A list is easier than a paragraph.'],
-      ['Most of what you learn on Monday is gone by Wednesday unless what?', ['you meet it again', 'you sleep less', 'you read faster', 'you close your eyes'], 'you meet it again', 'Forgetting is normal.']];
+      ['Much of what you learn on Monday can slip away by Wednesday unless what?', ['you meet it again', 'you sleep less', 'you read faster', 'you close your eyes'], 'you meet it again', 'Forgetting is normal.']];
     const [prompt, choices, answer, explain] = pick(rng, Q);
     return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
@@ -37367,12 +37367,14 @@ const SOURCE_PAIRS = [
 ];
 const RELATIONS = ['They agree, and the second adds a fact', 'They differ, but do not contradict: each measured a different thing', 'They disagree, and the larger study carries more weight'];
 const ASSUMPTION_SETS = [
-  { claim: 'We should hire more police, because crime rose last year.', assumption: 'More police would bring crime down', wrong: ['Crime rose last year', 'Police cost money'], test: 'Compare crime in areas that added police with areas that did not' },
-  { claim: 'The school should ban phones, because test scores fell after phones became common.', assumption: 'Phones caused the fall in scores', wrong: ['Scores fell', 'Phones are common'], test: 'Compare scores in schools that banned phones with schools that did not' },
-  { claim: 'The town should build a bigger parking lot, because the current one is always full.', assumption: 'A bigger lot would not simply fill up too', wrong: ['The lot is full', 'Parking lots cost money'], test: 'Look at what happened in towns that enlarged their lots' },
-  { claim: 'We should shorten the lunch break, because students say they finish eating early.', assumption: 'Lunch is only for eating', wrong: ['Students finish early', 'Lunch is a break'], test: 'Ask what students do with the rest of the break, and whether it matters' },
-  { claim: 'The library should stay open later, because students say they have nowhere quiet to study at night.', assumption: 'Students would use the library if it stayed open later', wrong: ['Students say they have nowhere quiet to study', 'The library closes early now'], test: 'Open late for a trial month and count how many students come' },
-  { claim: 'The city should plant more trees downtown, because the streets get too hot in summer.', assumption: 'More trees would make the streets cooler', wrong: ['The streets get too hot in summer', 'The city has room for trees'], test: 'Compare summer temperatures on shaded streets and on unshaded ones' },
+// Each argument's wrong choices are its own reason and its own claim, both said out loud, so the one unsaid step is the only
+// right answer (pass QQ; one wrong choice, The city has room for trees, was an assumption too).
+  { claim: 'We should hire more police, because crime rose last year.', assumption: 'More police would bring crime down', wrong: ['Crime rose last year', 'We should hire more police'], test: 'Compare crime in areas that added police with areas that did not' },
+  { claim: 'The school should ban phones, because test scores fell after phones became common.', assumption: 'Phones caused the fall in scores', wrong: ['Test scores fell', 'The school should ban phones'], test: 'Compare scores in schools that banned phones with schools that did not' },
+  { claim: 'The town should build a bigger parking lot, because the current one is always full.', assumption: 'A bigger lot would not simply fill up too', wrong: ['The lot is always full', 'The town should build a bigger lot'], test: 'Look at what happened in towns that enlarged their lots' },
+  { claim: 'We should shorten the lunch break, because students say they finish eating early.', assumption: 'Lunch is only for eating', wrong: ['Students finish eating early', 'The lunch break should be shorter'], test: 'Ask what students do with the rest of the break, and whether it matters' },
+  { claim: 'The library should stay open later, because students say they have nowhere quiet to study at night.', assumption: 'Students would use the library if it stayed open later', wrong: ['Students have nowhere quiet to study at night', 'The library should stay open later'], test: 'Open late for a trial month and count how many students come' },
+  { claim: 'The city should plant more trees downtown, because the streets get too hot in summer.', assumption: 'More trees would make the streets cooler', wrong: ['The streets get too hot in summer', 'The city should plant more trees'], test: 'Compare summer temperatures on shaded streets and on unshaded ones' },
 ];
 const PRECISE = [
   { context: 'A witness was not sure of the car\'s speed and offered a rough number.', right: 'estimated', wrong: ['claimed', 'proved'], implies: { estimated: 'The speaker admits it is a guess', claimed: 'The writer hints at doubt', proved: 'The writer says it was demonstrated' } },
@@ -37448,7 +37450,7 @@ Object.assign(GENERATORS, {
   'r12-find-assumption': (rng) => {
     const a = pick(rng, ASSUMPTION_SETS);
     return { type: 'choice', story: a.claim, prompt: 'What is the unstated assumption?', choices: shuffle(rng, [a.assumption, ...a.wrong]), answer: a.assumption,
-      explain: 'Ask what would have to be true for the reason to support the claim. The other choices are stated, not assumed.', visual: null, explainVisual: null };
+      explain: 'Ask what would have to be true for the reason to support the claim. The other choices are the reason and the claim, and the writer said both.', visual: null, explainVisual: null };
   },
   'r12-assumption-test': (rng) => {
     const a = pick(rng, ASSUMPTION_SETS); const others = shuffle(rng, ASSUMPTION_SETS.filter((x) => x !== a)).slice(0, 2).map((x) => x.test);

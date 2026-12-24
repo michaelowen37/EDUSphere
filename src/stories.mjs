@@ -13997,10 +13997,10 @@ STORIES['how-remembering-works'] = {
   words: [
     'Priya studied her nine spelling words for an hour on Thursday night and got four right on Friday, and she decided, on the walk home, that she had a bad memory.',
     'Her grandfather did not agree. He had been a mail carrier for thirty years and knew four hundred addresses by heart, and he said nobody is born with that. He asked how she had studied. On the couch, she said, with the tablet playing. That was the first problem, he said. Attention is the door to memory, and the door was closed.',
-    'The second problem was the hour. He drew a line on paper that fell like a slide: what you learn on Monday is mostly gone by Wednesday unless you meet it again. One long night puts the words in and lets them slide out. Small and often, he said. Three words a day, and each day say yesterday\'s again.',
+    'The second problem was the hour. He drew a line on paper that fell like a slide: much of what you learn on Monday slips away by Wednesday unless you meet it again. One long night puts the words in and lets them slide out. Small and often, he said. Three words a day, and each day say yesterday\'s again.',
     'The third problem was the reading. She had read the list over and over, and reading feels like remembering when it is not. Close the book and say them, he said. If you can say a word, you have it. If you cannot, you know exactly which one to look at.',
     'The next week she tried it, three words on Monday at the kitchen table with the tablet off. Three more on Tuesday, plus Monday\'s said out loud, and three more on Wednesday, plus the six. On Thursday she said all nine to the dog. On Friday she got nine right, and it had taken twelve minutes a day instead of an hour of nothing.',
-    'Her grandfather gave her one more trick for the phone number she could never keep. Ten digits, he said, are too many for a brain, which holds about seven things at once. Three chunks. She said it in three chunks, and has it still.',
+    'Her grandfather gave her one more trick for the phone number she could never keep. Ten digits, he said, are too many for a brain, which holds about four small things at once. Three chunks. She said it in three chunks, and has it still.',
   ],
 };
 STORIES['big-feelings'] = {

@@ -17350,6 +17350,43 @@ function COUNTING_MODULES() { return [
     generators: ['kt-next-ten', 'kt-how-many-tens', 'kt-tap-tens', 'kt-before-ten', 'kt-count-on'],
   },
   {
+    // Counting to one hundred by ones, and by tens from any number, on a hundred chart (pass QQ, engineer KC6; TEKS K.5). The chart is the
+    // drawing kind hundred, worked out by qq6Chart, which shows only the rows a line needs so its numbers stay big on a phone.
+    id: 'count-to-100',
+    order: 13,
+    title: 'Count to one hundred',
+    tagline: 'Start at any number and keep going',
+    requires: ['counting-by-tens'],
+    requiresWhy: 'Count to one hundred builds on Counting by tens, since the name of each new ten, thirty, forty, fifty, is what a child says after every nine.',
+    lesson: {
+      paragraphs: ['A hundred chart has every number from one to one hundred, ten in each row. In every row the same little count starts again. Say twenty, and then twenty-one, twenty-two, twenty-three.', 'After a nine, a new ten comes. After twenty-nine comes thirty, and after fifty-nine comes sixty. Then the little count starts again, sixty-one, sixty-two, sixty-three.', 'You can start at any number and keep going. Straight down the chart, each jump is ten more, so after thirty-four, forty-four and fifty-four comes sixty-four.'],
+      keyIdea: 'Every ten starts the same little count again. After a nine, say the next ten.',
+      example: { kind: 'hundred', rows: [3, 4], marks: [29, 30], caption: 'Twenty-nine, thirty. After a nine, a new ten comes.' },
+      pictures: [{ serial: 'P323', alt: 'A girl with light brown hair in two low braids and light olive skin in a raspberry-red cardigan, standing in a bright classroom and pressing one round sticker onto a big wall chart of blank squares', step: 0 }],
+      script: [
+        { say: 'This is a hundred chart. It has every number from one to one hundred. Thea and her class mark one number on it for each day of school.', show: { kind: 'hundred', rows: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] } },
+        { say: 'The top row goes from one to ten. One, two, three, four, five, six, seven, eight, nine, ten.', show: { kind: 'hundred', rows: [1] } },
+        { say: 'Every row has ten numbers. When a row is full, the next number starts a new row.', show: { kind: 'hundred', rows: [1, 2, 3] } },
+        { say: 'Here is a secret. We say twenty, and then we count one, two, three again. Twenty-one, twenty-two, twenty-three.', show: { kind: 'hundred', rows: [2, 3], marks: [20, 21, 22, 23] } },
+        { say: 'The secret works in every row. Fifty-one, fifty-two, fifty-three. Eighty-one, eighty-two, eighty-three.', show: { kind: 'hundred', rows: [6, 9], marks: [51, 52, 53, 81, 82, 83] } },
+        { say: 'After a nine, a new ten comes. Twenty-nine, thirty. Thirty-nine, forty. We never say twenty-ten.', show: { kind: 'hundred', rows: [3, 4], marks: [29, 30, 39, 40] } },
+        { say: 'What comes after fifty-nine? Counting by tens tells you. After fifty comes sixty, so after fifty-nine comes sixty.', show: { kind: 'hundred', rows: [5, 6], marks: [50, 59, 60] } },
+        { say: 'Then the little count starts again. Sixty, sixty-one, sixty-two, sixty-three.', show: { kind: 'hundred', rows: [6, 7], marks: [60, 61, 62, 63] } },
+        { say: 'You can start at any number. You count forty-six, forty-seven, forty-eight. What comes next? Forty-nine!', show: { kind: 'hundred', rows: [5], marks: [46, 47, 48, 49] } },
+        { say: 'Which number goes in the empty space? Seventy-three comes just before it, so it is seventy-four.', show: { kind: 'hundred', rows: [7, 8], hide: 74 } },
+        { say: 'Thea counts thirty-eight, thirty-nine, forty-one, forty-two. Which number did she skip? She skipped forty.', show: { kind: 'hundred', rows: [4, 5], marks: [38, 39, 41, 42] } },
+        { say: 'Go straight down the chart, and you count by tens. Thea counts by tens, thirty-four, forty-four, fifty-four. What comes next? Sixty-four, because each jump is ten more.', show: { kind: 'hundred', rows: [4, 5, 6, 7], marks: [34, 44, 54, 64] } },
+        { say: 'Thea says sixty-nine, then seventy. Is that right? Yes! Seventy is the new ten after sixty-nine.', show: { kind: 'hundred', rows: [7], marks: [69, 70] } },
+        { say: 'Thea says seventy-nine, then ninety. Is that right? No! After seventy-nine comes eighty, and ninety comes ten later.', show: { kind: 'hundred', rows: [8, 9], marks: [79, 80, 90] } },
+        { say: 'The last row goes all the way to one hundred. Ninety-eight, ninety-nine, one hundred! Ten rows of ten make one hundred.', show: { kind: 'hundred', rows: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], marks: [98, 99, 100] } },
+        { say: 'Now you try, with your grown-up. Pick any number on the chart, and count on from it out loud. See if you can get to one hundred.', show: { kind: 'hundred', rows: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] } },
+        { say: 'Every ten starts the same little count again. After a nine, say the next ten, and you can count all the way to one hundred.', show: { kind: 'hundred', rows: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS K.5 in part (recite numbers up to at least 100 by ones and tens beginning with any given number; this lesson teaches counting to 100 by ones and by tens from any number and asks which number comes next, and leaves out hearing the child recite, which its turn with a grown-up asks for), and Common Core K.CC.A.1 in part (count to 100 by ones and by tens) and K.CC.A.2 in part (count forward beginning from a given number within the known sequence), each leaving out the same.'],
+    generators: ['kh-turn', 'kh-on', 'kh-empty', 'kh-skip', 'kh-tens', 'kh-right'],
+  },
+  {
     id: 'longer-and-heavier',
     order: 19,
     title: 'Longer and heavier',
@@ -17450,6 +17487,44 @@ function COUNTING_MODULES() { return [
     },
     sources: ['Aligned with Texas TEKS K.2I (compose and decompose numbers up to 10 with objects and pictures) and Common Core K.OA.A.3 and K.OA.A.4 (pairs that make a number, and the number that makes 10).'],
     generators: ['kn-partner', 'kn-frame', 'kn-two-ways', 'kn-take-from-ten', 'kn-is-ten'],
+  },
+  {
+    // Every way to make a number, 5 to 9, found in order by turning one dot over, and each written as a number sentence (pass QQ, engineer
+    // KC6; TEKS K.2I and K.3C). Its lists of dots are the drawing kind split, worked out by qq6Split.
+    id: 'ways-to-make-k',
+    order: 11,
+    title: 'Every way to make a number',
+    tagline: 'Turn one dot over, and find them all',
+    requires: ['making-ten'],
+    requiresWhy: 'Every way to make a number builds on Making ten, where a child first learns that two numbers can join to make another, and it finds every such pair for the numbers five to nine.',
+    lesson: {
+      paragraphs: ['Take some paper dots, green on one side and yellow on the other. Toss them, and you make a number in two parts. Five green dots and one yellow dot make six.', 'Turn one dot over, and the number in all stays the same. Green goes down by one, and yellow goes up by one. Do it again and again, in order, and you find every way to make the number, with none missed.', 'A number sentence tells the same thing with numbers and signs. Five plus two equals seven. The equals sign says that both sides are the same number, so seven equals five plus two is true as well.'],
+      keyIdea: 'Turn one dot over, and the number in all stays the same. Go in order, and you find every way.',
+      example: { kind: 'parts', a: 5, b: 2, caption: 'Five green dots and two yellow dots make seven. Five plus two equals seven.' },
+      pictures: [{ serial: 'P322', alt: 'A boy with short black twists and warm brown skin in an aqua-blue hoodie, kneeling on a plain rug and tossing paper dots up into the air, each dot green on one side and yellow on the other', step: 0 }],
+      script: [
+        { say: 'Omari cut out some paper dots. Each dot is green on one side and yellow on the other.', show: { kind: 'pair', a: { kind: 'item', shape: 'circle', colour: 'green' }, b: { kind: 'item', shape: 'circle', colour: 'yellow' } } },
+        { say: 'He tosses six dots. Five land green, and one lands yellow. Five and one make six.', show: { kind: 'parts', a: 5, b: 1 } },
+        { say: 'Now he turns one green dot over. How many dots are green now? Four. How many dots are yellow now? Two.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 5, b: 1 }, b: { kind: 'parts', a: 4, b: 2 } } },
+        { say: 'How many dots are there in all now? Still six! Four and two make six too, because no dot came and no dot went away.', show: { kind: 'parts', a: 4, b: 2 } },
+        { say: 'He turns one more green dot over. Which way comes next? Three and three, and that makes six too.', show: { kind: 'split', n: 6, rows: [5, 4, 3] } },
+        { say: 'Go on, one dot at a time. Here is every way to make six. Green goes down by one, yellow goes up by one, and we miss none.', show: { kind: 'split', n: 6 } },
+        { say: 'One way is missing from this list. Which way is missing? Three and three, because it goes between four and two, and two and four.', show: { kind: 'split', n: 6, gone: 3 } },
+        { say: 'He turns one yellow dot over, and it goes back to green. Two and four was six, and three and three is still six.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 2, b: 4 }, b: { kind: 'parts', a: 3, b: 3 } } },
+        { say: 'The two parts can trade places. Four and two make six, and two and four make six.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 4, b: 2 }, b: { kind: 'parts', a: 2, b: 4 } } },
+        { say: 'We can write a way with numbers. This is a number sentence. Five plus two equals seven.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 5, b: 2 }, b: { kind: 'letters', text: '5 + 2 = 7' } } },
+        { say: 'The plus sign puts five and two together. The equals sign says that is the same number as seven.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 5, b: 2 }, b: { kind: 'letters', text: '5 + 2 = 7' } } },
+        { say: 'You can say the whole number first. Seven equals five plus two. It is still true.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 5, b: 2 }, b: { kind: 'letters', text: '7 = 5 + 2' } } },
+        { say: 'Which number sentence tells about this picture? There are six green dots and three yellow dots. Six plus three equals nine.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 6, b: 3 }, b: { kind: 'letters', text: '6 + 3 = 9' } } },
+        { say: 'Omari writes, four plus four equals eight. Is it true? Yes! Four dots and four dots make eight dots.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 4, b: 4 }, b: { kind: 'letters', text: '4 + 4 = 8' } } },
+        { say: 'Omari writes, five plus three equals nine. Is it true? No! Five and three make eight, not nine.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 5, b: 3 }, b: { kind: 'letters', text: '5 + 3 = 9' } } },
+        { say: 'There are nine dots in all, and four are out. How many dots are under the cloth? Count on from four. Five, six, seven, eight, nine. That is five more.', show: { kind: 'split', n: 9, shows: 4 } },
+        { say: 'Now you try, with your grown-up. Cut out seven paper dots, and color one side of each. Toss them, and say the way you made.', show: { kind: 'pair', a: { kind: 'item', shape: 'circle', colour: 'green' }, b: { kind: 'item', shape: 'circle', colour: 'yellow' } } },
+        { say: 'Turn one dot over, and the number in all stays the same. Go in order, and you find every way.', show: { kind: 'split', n: 5 } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS K.2I in part (compose and decompose numbers up to 10 with objects and pictures; this lesson teaches every way to make each number from five to nine with two groups of dots, and leaves out ten, which Making ten teaches, and the numbers under five) and K.3C in part (explain the strategies used to solve problems involving adding and subtracting within 10 using spoken words, concrete and pictorial models, and number sentences; this lesson teaches telling a picture of two groups with an adding number sentence, and leaves out number sentences for taking away and the child explaining a strategy in words), and Common Core K.OA.A.3 in part (decompose numbers less than or equal to 10 into pairs in more than one way; this lesson teaches five to nine).'],
+    generators: ['kw-turn', 'kw-gap', 'kw-next', 'kw-hide', 'kw-sentence', 'kw-true'],
   },
   {
     id: 'more-and-fewer-10',
@@ -54983,6 +55058,175 @@ Object.assign(GENERATORS, {
     const choices = [...new Set(shuffle(rng, [answer, String((n + 1) * 10), String((n + 3) * 10), String((n + 2) * 10 + 1)]))];
     return { type: 'choice', story: `${n * 10}, ${(n + 1) * 10}, ...`, prompt: 'What comes next?', choices, answer,
       explain: `Each jump adds ten. ${capFirst(TEN_WORDS[n])}, ${TEN_WORDS[n + 1]}, ${TEN_WORDS[n + 2]}, so ${answer} comes next.`, visual: null, explainVisual: null };
+  },
+});
+
+// Every way to make a number (pass QQ, engineer KC6; TEKS K.2I and K.3C). In plain terms: a set of paper dots, green on one side and yellow
+// on the other. Turning one over leaves the number in all the same, so going in order finds every way to make the number.
+// A number in words, one to one hundred, for the lessons' questions and reasons.
+const QQ6_ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const QQ6_TENS = ['', 'ten', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety', 'one hundred'];
+export const qq6Word = (n) => (n < 20 ? QQ6_ONES[n] : n % 10 === 0 ? QQ6_TENS[n / 10] : `${QQ6_TENS[Math.floor(n / 10)]}-${QQ6_ONES[n % 10]}`);
+const qq6Dots = (n, colour = '') => `${qq6Word(n)} ${colour}${colour ? ' ' : ''}${n === 1 ? 'dot' : 'dots'}`;
+// What the drawing kind split shows, or null when the screen cannot draw it. With shows, that many green dots beside a cloth, whose size is
+// always the same, so it never tells how many are under it. Without it, the list of the ways to make n (five to nine), one row of dots for
+// each number of green dots from the most to the fewest, or only the rows named, with the row called gone drawn as an empty box.
+export function qq6Split(v) {
+  if (!v || !Number.isInteger(v.n) || v.n < 5 || v.n > 9) return null;
+  if (v.shows !== undefined) return Number.isInteger(v.shows) && v.shows >= 1 && v.shows < v.n ? { n: v.n, cloth: true, shows: v.shows, rows: [] } : null;
+  const list = v.rows === undefined ? Array.from({ length: v.n - 1 }, (_, i) => v.n - 1 - i) : v.rows;
+  if (!Array.isArray(list) || !list.length || !list.every((a, i) => Number.isInteger(a) && a >= 1 && a < v.n && (i === 0 || a < list[i - 1]))) return null;
+  if (v.gone !== undefined && !list.includes(v.gone)) return null;
+  return { n: v.n, cloth: false, shows: 0, rows: list.map((a) => ({ a, b: v.n - a, gone: a === v.gone })) };
+}
+// The wrong numbers beside a right one. A pool holds [number, reason] rows; the first reason for a number wins. How many of the wrong
+// numbers are smaller than the answer is picked first, so the answer is the smallest, the middle or the biggest about equally often.
+const qq6Near = (rng, answer, pool, k, most = 100) => {
+  const seen = new Set([answer]); const use = pool.filter(([n]) => { const fresh = Number.isInteger(n) && n >= 1 && n <= most && !seen.has(n); seen.add(n); return fresh; });
+  const low = shuffle(rng, use.filter(([n]) => n < answer)); const high = shuffle(rng, use.filter(([n]) => n > answer));
+  const under = pick(rng, Array.from({ length: k + 1 }, (_, i) => i).filter((i) => i <= low.length && k - i <= high.length));
+  return [...low.slice(0, under), ...high.slice(0, k - under)];
+};
+// The reasons after a wrong tap, one for each wrong choice: the choice in words, then why it does not fit.
+const qq6Whys = (rows, named = (n) => qq6Word(n)) => Object.fromEntries(rows.map(([c, why]) => [String(c), { name: capFirst(named(c)), why }]));
+const qq6Way = ([a, b]) => `${a} and ${b}`;
+const qq6WayWords = (t) => t.split(' and ').map((x) => qq6Word(Number(x))).join(' and ');
+// A pair that does not make n: one of the given ways with one of its numbers one too many or one too few. Which of the ways it starts from
+// is picked first, so a number it shares with another choice never tells the answer. The total it makes is never a number of the answer.
+const qq6Off = (rng, ways, n, [x, y]) => { const from = shuffle(rng, ways);
+  for (const [a, b] of from) { const near = [[a + 1, b], [a - 1, b], [a, b + 1], [a, b - 1]].filter(([p, q]) => p >= 1 && q >= 1 && p + q !== x && p + q !== y); if (near.length) { const [p, q] = pick(rng, near); return [qq6Way([p, q]), `make ${qq6Word(p + q)}, not ${qq6Word(n)}.`]; } }
+  return null; };
+// What a question is about, the two parts in either order, so a card that tells one way is not followed by a question it answers.
+const qq6About = (a, b) => [`kw ${Math.min(a, b)} ${Math.max(a, b)}`];
+Object.assign(GENERATORS, {
+  // One dot turns over: how many green, how many yellow, how many in all. The picture shows the dots before the turn.
+  'kw-turn': (rng) => {
+    const n = randInt(rng, 5, 9); const [side, other] = shuffle(rng, ['green', 'yellow']); const from = randInt(rng, 2, n - 1);
+    const was = { [side]: from, [other]: n - from }; const now = { [side]: from - 1, [other]: n - from + 1 }; const ask = pick(rng, ['green', 'yellow', 'all']);
+    const answer = ask === 'all' ? n : now[ask]; const step = ask === side ? -1 : 1; const rest = ask === 'green' ? 'yellow' : 'green';
+    const pool = ask === 'all'
+      ? [[n - 1, 'means one dot went away, and no dot did.'], [n + 1, 'means one more dot came, and no dot did.'], [now.green, 'counts only the green dots.'], [now.yellow, 'counts only the yellow dots.'], [n + 2, 'means more dots came, and no dot did.']]
+      : [[was[ask], `is how many were ${ask} before the turn.`], [was[ask] + 2 * step, 'means more than one dot turned over.'], [was[ask] - step, `means a ${other} dot turned over, not a ${side} one.`], [now[rest], `is how many dots are ${rest} now.`], [n, 'counts all the dots, green and yellow together.']];
+    const wrong = qq6Near(rng, answer, pool, 3, 10);
+    return { type: 'choice', story: `Omari has ${qq6Dots(was.green, 'green')} and ${qq6Dots(was.yellow, 'yellow')}. He turns one ${side} dot over.`, prompt: ask === 'all' ? 'How many dots are there in all now?' : `How many dots are ${ask} now?`,
+      choices: shuffle(rng, [answer, ...wrong.map(([c]) => c)].map(String)), answer: String(answer),
+      explain: ask === 'all' ? `Turning a dot over adds none and takes none away, so there are still ${qq6Dots(n)}.` : `One ${side} dot turned ${other}. That is one ${ask === side ? 'fewer' : 'more'} ${ask} dot, so ${qq6Word(was[ask])} becomes ${qq6Word(answer)}.`,
+      visual: { kind: 'parts', a: was.green, b: was.yellow }, explainVisual: { kind: 'parts', a: now.green, b: now.yellow }, whyNot: qq6Whys(wrong), alsoRight: [], aboutWords: qq6About(now.green, now.yellow) };
+  },
+  // The list of every way, with one row empty. One wrong choice is on the list already, and the other does not make the number.
+  'kw-gap': (rng) => {
+    const n = randInt(rng, 5, 8); const a = randInt(rng, 1, n - 1); const right = [a, n - a];
+    const here = pick(rng, Array.from({ length: n - 1 }, (_, i) => i + 1).filter((x) => x !== a)); const on = [here, n - here];
+    const wrong = [[qq6Way(on), 'is on the list already.'], qq6Off(rng, [right, on], n, right)];
+    return { type: 'choice', story: `Omari lists every way to make ${qq6Word(n)}, in order.`, prompt: 'Which way is missing?', choices: shuffle(rng, [qq6Way(right), ...wrong.map(([c]) => c)]), answer: qq6Way(right),
+      explain: `Each row has one fewer green dot and one more yellow dot than the row above it. The missing way is ${qq6WayWords(qq6Way(right))}.`,
+      visual: { kind: 'split', n, gone: a }, explainVisual: { kind: 'split', n }, whyNot: qq6Whys(wrong, qq6WayWords), alsoRight: [], aboutWords: qq6About(...right) };
+  },
+  // Two ways in order and an empty row under them. What comes next is one less green and one more yellow.
+  'kw-next': (rng) => {
+    const n = randInt(rng, 5, 9); const a = randInt(rng, 3, n - 1); const right = [a - 2, n - a + 2];
+    // Half the time, when there is one, the wrong way is past the right one, so the way with the fewest green dots is not always the answer.
+    const near = [[[a, n - a], 'is on the list already.'], [[a - 1, n - a + 1], 'is on the list already.'], ...(a <= n - 2 ? [[[a + 1, n - a - 1], 'goes back the other way.']] : [])];
+    const [w, why] = a >= 4 && rng() < 0.5 ? [[a - 3, n - a + 3], 'skips over a way.'] : pick(rng, near); const wrong = [[qq6Way(w), why], qq6Off(rng, [right, w], n, right)];
+    return { type: 'choice', story: `Omari turns one green dot over each time. He makes ${qq6Word(n)}.`, prompt: 'Which way comes next?', choices: shuffle(rng, [qq6Way(right), ...wrong.map(([c]) => c)]), answer: qq6Way(right),
+      explain: `One more green dot turns yellow, so ${qq6WayWords(qq6Way([a - 1, n - a + 1]))} becomes ${qq6WayWords(qq6Way(right))}.`,
+      visual: { kind: 'split', n, rows: [a, a - 1, a - 2], gone: a - 2 }, explainVisual: { kind: 'split', n, rows: [a, a - 1, a - 2] }, whyNot: qq6Whys(wrong, qq6WayWords), alsoRight: [], aboutWords: qq6About(...right) };
+  },
+  // Some dots are out and the rest are under a cloth: the other part of a number, found by counting on.
+  'kw-hide': (rng) => {
+    const n = randInt(rng, 5, 9); const a = randInt(rng, 1, n - 1); const b = n - a;
+    const low = `stops too soon, before you count to ${qq6Word(n)}.`; const high = (x) => `would make ${qq6Word(a + x)} dots in all, not ${qq6Word(n)}.`;
+    const wrong = qq6Near(rng, b, [[a, 'is how many dots are out, not under the cloth.'], [n, 'is all the dots, and some of them are out.'], [b - 1, low], [b - 2, low], ...[b + 1, b + 2].filter((x) => a + x <= 10).map((x) => [x, high(x)])], 3, 10);
+    return { type: 'choice', story: `There are ${qq6Dots(n)} in all. Some are under the cloth.`, prompt: 'How many dots are under the cloth?', choices: shuffle(rng, [b, ...wrong.map(([c]) => c)].map(String)), answer: String(b),
+      explain: `${capFirst(qq6Word(a))} ${a === 1 ? 'is' : 'are'} out. Count on from ${qq6Word(a)}, ${Array.from({ length: b }, (_, i) => qq6Word(a + 1 + i)).join(', ')}. That is ${qq6Word(b)} more.`,
+      visual: { kind: 'split', n, shows: a }, explainVisual: { kind: 'parts', a, b }, whyNot: qq6Whys(wrong), alsoRight: [], aboutWords: qq6About(a, b) };
+  },
+  // The number sentence for a picture of two parts. All three sentences are true, so only the picture tells which. The three stand in a
+  // chain, the first and second sharing a number and the second and third sharing one, and the answer is any of the three, so a shared
+  // number never tells. Two sentences with the same two numbers in the other order never stand together, since both would fit.
+  'kw-sentence': (rng) => {
+    const same = ([a, b], [c, d]) => Math.min(a, b) === Math.min(c, d) && Math.max(a, b) === Math.max(c, d); const fits = ([a, b]) => a >= 1 && b >= 1 && a + b >= 5 && a + b <= 9;
+    let three = null;
+    while (!three) { const first = [randInt(rng, 1, 8), randInt(rng, 1, 8)]; const second = rng() < 0.5 ? [first[0], randInt(rng, 1, 8)] : [randInt(rng, 1, 8), first[1]]; const third = second[0] === first[0] ? [randInt(rng, 1, 8), second[1]] : [second[0], randInt(rng, 1, 8)];
+      const all = [first, second, third]; if (all.every(fits) && !same(first, second) && !same(second, third) && !same(first, third) && first[0] !== third[0] && first[1] !== third[1]) three = all; }
+    const [right, ...rest] = shuffle(rng, three); const [a, b] = right; const whole = rng() < 0.5;
+    const print = ([x, y]) => (whole ? `${x + y} = ${x} + ${y}` : `${x} + ${y} = ${x + y}`); const speak = ([x, y]) => (whole ? `${qq6Word(x + y)} equals ${qq6Word(x)} plus ${qq6Word(y)}` : `${qq6Word(x)} plus ${qq6Word(y)} equals ${qq6Word(x + y)}`);
+    const why = ([x, y]) => (x !== a ? `needs ${qq6Dots(x, 'green')}, and there are ${x > a ? 'fewer' : 'more'} here.` : `needs ${qq6Dots(y, 'yellow')}, and there are ${y > b ? 'fewer' : 'more'} here.`);
+    return { type: 'choice', story: null, prompt: 'Which number sentence tells about this picture?', choices: shuffle(rng, three.map(print)), answer: print(right),
+      explain: `There are ${qq6Dots(a, 'green')} and ${qq6Dots(b, 'yellow')}, ${qq6Word(a + b)} in all. ${capFirst(speak(right))}.`,
+      visual: { kind: 'parts', a, b }, explainVisual: null, whyNot: Object.fromEntries(rest.map((r) => [print(r), { name: capFirst(speak(r)), why: why(r) }])), alsoRight: [], aboutWords: qq6About(a, b) };
+  },
+  // Is a number sentence true? Half are. A false one says another number from five to nine, by a table in which each number is said once,
+  // so the number of dots and the number said are each true half the time.
+  'kw-true': (rng) => {
+    const n = randInt(rng, 5, 9); const a = randInt(rng, 1, n - 1); const b = n - a; const yes = rng() < 0.5;
+    const said = yes ? n : pick(rng, [{ 5: 6, 6: 7, 7: 5, 8: 9, 9: 8 }, { 6: 5, 7: 6, 5: 7, 9: 8, 8: 9 }, { 5: 6, 6: 5, 7: 8, 8: 9, 9: 7 }, { 5: 6, 6: 5, 8: 7, 9: 8, 7: 9 }])[n];
+    return { type: 'choice', story: `Omari writes, ${qq6Word(a)} plus ${qq6Word(b)} equals ${qq6Word(said)}.`, prompt: 'Is it true?', choices: yesNo(rng), answer: yes ? 'Yes' : 'No',
+      explain: `${capFirst(qq6Word(a))} and ${qq6Word(b)} make ${qq6Word(n)}${yes ? ', so the number sentence is true' : `, not ${qq6Word(said)}, so the number sentence is not true`}.`,
+      visual: { kind: 'pair', stack: true, a: { kind: 'parts', a, b }, b: { kind: 'letters', text: `${a} + ${b} = ${said}` } }, explainVisual: null,
+      whyNot: yes ? { No: { name: 'No', why: `would mean the dots do not make ${qq6Word(said)}, and they do.` } } : { Yes: { name: 'Yes', why: `would mean the dots make ${qq6Word(said)}, and they do not.` } }, alsoRight: [], aboutWords: qq6About(a, b) };
+  },
+});
+
+// Count to one hundred (pass QQ, engineer KC6; TEKS K.5). In plain terms: every row of a hundred chart starts the same little count of one to
+// nine again, and after a nine comes the next ten.
+// What the drawing kind hundred shows, or null when the screen cannot draw it: the rows named, each of ten numbers (row 1 is 1 to 10), the
+// numbers in marks lit with a thick edge, and the number in hide left as an empty space.
+export function qq6Chart(v) {
+  const whole = (x) => Number.isInteger(x) && x >= 1; const rows = v && v.rows; const marks = (v && v.marks) || [];
+  if (!Array.isArray(rows) || !rows.length || !rows.every((r, i) => whole(r) && r <= 10 && (i === 0 || r > rows[i - 1]))) return null;
+  const on = (n) => whole(n) && rows.includes(Math.ceil(n / 10));
+  if (!Array.isArray(marks) || !marks.every(on) || (v.hide !== undefined && (!on(v.hide) || marks.includes(v.hide)))) return null;
+  return rows.map((r) => ({ row: r, cells: Array.from({ length: 10 }, (_, i) => { const n = (r - 1) * 10 + i + 1; return { n, lit: marks.includes(n), empty: n === v.hide }; }) }));
+}
+const qq6Choices = (rng, answer, wrong) => shuffle(rng, [answer, ...wrong.map(([c]) => c)].map(String));
+// A pair of right answers ten apart for Is that right?, half the time two new tens. The first is said in half of the questions and the other
+// in the rest, whether or not it is right, so neither the number Thea starts from nor the one she says next tells yes from no.
+const qq6Tens = (rng) => { if (rng() < 0.6) { const t = pick(rng, [20, 40, 60, 80, 30, 50, 70, 90]); return [t, t + 10]; } const t = randInt(rng, 2, 8) * 10 + randInt(rng, 2, 9); return [t, t + 10]; };
+Object.assign(GENERATORS, {
+  // What comes after a nine: the next ten. Asked from the nine alone, or after three numbers of the count.
+  'kh-turn': (rng) => {
+    const t = randInt(rng, 2, 10) * 10; const n = t - 1; const run = rng() < 0.5;
+    const wrong = qq6Near(rng, t, [[t - 10, 'starts the ten you just counted.'], [n - 1, `comes before ${qq6Word(n)}, not after it.`], [t + 10, 'skips ten numbers.'], [t + 1, 'skips a number.']], 2);
+    return { type: 'choice', story: run ? `You count ${n - 2}, ${n - 1}, ${n}.` : null, prompt: run ? 'What comes next?' : `What comes after ${n}?`, choices: qq6Choices(rng, t, wrong), answer: String(t),
+      explain: `${capFirst(qq6Word(n))} ends in nine, so a new ten comes. After ${qq6Word(n)} comes ${qq6Word(t)}.`, visual: null, explainVisual: { kind: 'hundred', rows: [t / 10], marks: [n, t] }, whyNot: qq6Whys(wrong), alsoRight: [], aboutWords: [`kh ${t}`] };
+  },
+  // Counting on by ones from any number, the next number never a new ten.
+  'kh-on': (rng) => {
+    const next = randInt(rng, 1, 9) * 10 + randInt(rng, 1, 9); const s = next - 3;
+    const wrong = qq6Near(rng, next, [[next - 1, 'is a number you just said.'], [next - 10, 'goes back, and you are counting up.'], [next + 1, 'skips a number.'], [next + 10, 'skips ten numbers.']], 2);
+    return { type: 'choice', story: `You count ${s}, ${s + 1}, ${s + 2}.`, prompt: 'What comes next?', choices: qq6Choices(rng, next, wrong), answer: String(next),
+      explain: `Say the numbers in order, ${[s, s + 1, s + 2, next].map(qq6Word).join(', ')}. So ${qq6Word(next)} comes next.`, visual: null, explainVisual: { kind: 'hundred', rows: [...new Set([s, s + 1, s + 2, next].map((x) => Math.ceil(x / 10)))], marks: [s, s + 1, s + 2, next] }, whyNot: qq6Whys(wrong), alsoRight: [], aboutWords: [`kh ${next}`] };
+  },
+  // One empty space on two rows of the chart.
+  'kh-empty': (rng) => {
+    const h = randInt(rng, 12, 99); const row = Math.ceil(h / 10);
+    const wrong = qq6Near(rng, h, [[h - 10, 'is on the chart already, one row up.'], [h - 1, 'is on the chart already.'], [h + 10, 'is ten more, so it goes one row down.'], [h + 1, h % 10 === 0 ? 'starts the next row down.' : 'is on the chart already.']], 2);
+    return { type: 'choice', story: null, prompt: 'Which number goes in the empty space?', choices: qq6Choices(rng, h, wrong), answer: String(h),
+      explain: `${capFirst(qq6Word(h - 1))} comes just before the empty space, so ${qq6Word(h)} goes there.`, visual: { kind: 'hundred', rows: [row - 1, row], hide: h }, explainVisual: { kind: 'hundred', rows: [row - 1, row], marks: [h] }, whyNot: qq6Whys(wrong), alsoRight: [], aboutWords: [`kh ${h}`] };
+  },
+  // The number left out of a count, half the time a new ten.
+  'kh-skip': (rng) => {
+    const x = rng() < 0.5 ? randInt(rng, 2, 9) * 10 : randInt(rng, 1, 9) * 10 + randInt(rng, 3, 7); const said = [x - 2, x - 1, x + 1, x + 2];
+    // One wrong number at least is one Thea never said, so a child cannot pass by leaving out the numbers heard.
+    const heard = 'is a number she said.'; let wrong = [];
+    while (!wrong.length || wrong.every(([c]) => said.includes(c))) wrong = qq6Near(rng, x, [[x - 1, heard], [x - 3, 'comes before the numbers she said.'], [x - 10, 'comes before the numbers she said.'], [x + 1, heard], [x + 3, 'comes after the numbers she said.'], [x + 10, 'comes after the numbers she said.']], 2);
+    return { type: 'choice', story: `Thea counts ${said.join(', ')}.`, prompt: 'Which number did she skip?', choices: qq6Choices(rng, x, wrong), answer: String(x),
+      explain: `After ${qq6Word(x - 1)} comes ${qq6Word(x)}, and then ${qq6Word(x + 1)}. She skipped ${qq6Word(x)}.`, visual: null, explainVisual: { kind: 'hundred', rows: [...new Set([...said, x].map((n) => Math.ceil(n / 10)))], marks: said }, whyNot: qq6Whys(wrong), alsoRight: [], aboutWords: [`kh ${x}`] };
+  },
+  // Counting by tens from a number that is not a ten: straight down the chart.
+  'kh-tens': (rng) => {
+    const s = randInt(rng, 0, 6) * 10 + randInt(rng, 1, 9); const next = s + 30; const last = s + 20;
+    const wrong = qq6Near(rng, next, [[last, 'is a number she said.'], [last + 1, 'is just one more, and she counts by tens.'], [next - (next % 10), 'does not end like the numbers she said.'], [next + 10, 'skips a number, since each jump is ten.'], [next + 1, 'jumps too far, since each jump is ten.']], 2);
+    return { type: 'choice', story: `Thea counts by tens, ${s}, ${s + 10}, ${last}.`, prompt: 'What comes next?', choices: qq6Choices(rng, next, wrong), answer: String(next),
+      explain: `Each jump is ten more. ${capFirst(qq6Word(last))} and ten more is ${qq6Word(next)}.`, visual: null, explainVisual: { kind: 'hundred', rows: [s, s + 10, last, next].map((n) => Math.ceil(n / 10)), marks: [s, s + 10, last, next] }, whyNot: qq6Whys(wrong), alsoRight: [], aboutWords: [`kh ${next}`] };
+  },
+  // Is the next number right? Half are.
+  'kh-right': (rng) => {
+    const [t, other] = shuffle(rng, qq6Tens(rng)); const n = t - 1; const yes = rng() < 0.5; const said = yes ? t : other;
+    return { type: 'choice', story: `Thea says ${n}, then ${said}.`, prompt: 'Is that right?', choices: yesNo(rng), answer: yes ? 'Yes' : 'No',
+      explain: yes ? `After ${qq6Word(n)} comes ${qq6Word(t)}, so Thea is right.` : `After ${qq6Word(n)} comes ${qq6Word(t)}, not ${qq6Word(said)}.`, visual: null, explainVisual: { kind: 'hundred', rows: [...new Set([n, t].map((x) => Math.ceil(x / 10)))], marks: [n, t] },
+      whyNot: yes ? { No: { name: 'No', why: `would mean ${qq6Word(said)} does not come next after ${qq6Word(n)}, and it does.` } } : { Yes: { name: 'Yes', why: `would mean ${qq6Word(said)} comes next after ${qq6Word(n)}, and it does not.` } }, alsoRight: [], aboutWords: [`kh ${t}`] };
   },
 });
 

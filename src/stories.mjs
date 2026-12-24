@@ -15781,6 +15781,10 @@ export const COLOR_PAGES = {
   // school's rules are about. No people.
   'playground-rules': ['D437', 'A playground slide with a ladder, a swing with two ropes hanging from a bar, and a big round ball on the grass between them, drawn as an outline to color'],
   'safe-all-over-school': ['D438', 'A school bus with three windows beside a line on the ground, a big round bell on a wall, and a stairway of four steps with a rail, drawn as an outline to color'],
+  // Every way to make a number's and Count to one hundred's coloring pages (pass QQ, engineer KC6): paper dots tossed over a rug, and a wall
+  // chart whose squares are empty, for a child to fill.
+  'ways-to-make-k': ['D441', 'A boy kneeling on a striped rug, tossing big round paper dots up into the air, a table with a jar of crayons beside him and a window with curtains behind him, drawn as an outline to color'],
+  'count-to-100': ['D442', 'A girl standing on a school rug beside a big wall chart of empty squares, a shelf with three books and a plant in a pot on the other side of her, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

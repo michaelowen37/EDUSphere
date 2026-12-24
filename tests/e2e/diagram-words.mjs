@@ -76,7 +76,7 @@ const read = (page, sel) => page.evaluate(readPictures, [sel, WIDER, FAINT]);
 const browser = await chromium.launch();
 
 // 1. Every question bank whose picture is a diagram, in the real app on a phone, in each theme.
-const NOT_DIAGRAMS = new Set(['icon', 'pic', 'art', 'shape', 'item', 'swatch', 'dots', 'pattern', 'row', 'pair', 'face', 'letters', 'trace', 'tenframe', 'solid']);
+const NOT_DIAGRAMS = new Set(['icon', 'pic', 'art', 'shape', 'item', 'swatch', 'dots', 'pattern', 'row', 'pair', 'face', 'letters', 'trace', 'tenframe', 'solid', 'split']);   // split since pass QQ (engineer KC6): dots with no words; hundred is read, its numbers in their squares
 const banks = [];
 for (const id of Object.keys(L.GENERATORS)) { let q; try { q = L.generateQuestion(id, 1); } catch (e) { continue; } const v = q.visual; if (v && v.kind && !NOT_DIAGRAMS.has(v.kind)) banks.push(id); }
 const openApp = async (theme) => {

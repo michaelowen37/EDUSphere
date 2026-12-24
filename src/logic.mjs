@@ -17180,26 +17180,33 @@ function COUNTING_MODULES() { return [
     needsTouch: true,
     lesson: {
       // Full standard (pass JW): the questions ask all ten numbers, so the lesson traces all ten, each told the way the app draws
-      // it (TRACE_LETTERS): 3 has a flat top and 8 starts in the middle.
-      paragraphs: ['Every number has its own shape, and each one starts at its own dot. Put your finger on the dot and follow the arrow, and the number draws itself.', 'Some numbers are made of straight lines, like 1, 4 and 7. Zero goes around. The others mix lines and curves, like 2, 3, 5, 6, 8 and 9.', 'Go slowly, and keep your finger on the screen until the number is done. A finger works, and so does a stylus.'],
-      keyIdea: 'Start at the dot. Follow the arrow. That draws the number.',
-      example: { kind: 'trace', text: '3', caption: 'Across the top, in to the middle, then around the bottom. That is 3.' },
+      // it (TRACE_LETTERS). Since pass QQ 1, 3, 4, 5 and 8 go the way handwriting programs teach them (EARMARKS A32), and the lesson
+      // reads as well as writes: a written number tells how many (TEKS K.2B, read and represent), so two of its five questions show a
+      // number the voice does not say. It also says why a printed 1 or 4 can look a little different from the one a finger draws.
+      paragraphs: ['Every number has its own shape, and each one starts at its own dot. Put your finger on the dot and follow the arrow, and the number draws itself.', 'Some numbers are made of straight lines, like 1, 4 and 7. Zero goes around. The others mix lines and curves, like 2, 3, 5, 6, 8 and 9.', 'Go slowly, and keep your finger on the screen until the line is done. Four and five need one lift, and then a second line. A finger works, and so does a stylus.', 'A written number tells how many. When you see a 4, you can find four dots, count four steps or give a friend four crayons. Printed numbers can look a little different from yours, and they mean the same.'],
+      keyIdea: 'Start at the dot and follow the arrow to draw the number. A written number tells how many.',
+      example: { kind: 'trace', text: '3', caption: 'Around to the middle, then around again to the bottom. That is 3.' },
       script: [
         { say: 'Every number starts at its own dot. Zero starts at the top, goes around to the left, down and all the way back up. That is 0.', show: { kind: 'trace', text: '0' } },
-        { say: 'One goes a little way up to the top, then straight down. That is 1.', show: { kind: 'trace', text: '1' } },
+        { say: 'One starts at the top and goes straight down. That is 1.', show: { kind: 'trace', text: '1' } },
         { say: 'Two goes up and around, slants down to the bottom, then goes across. That is 2.', show: { kind: 'trace', text: '2' } },
-        { say: 'Three goes across the top, slants in to the middle, then goes around the bottom. That is 3.', show: { kind: 'trace', text: '3' } },
-        { say: 'Four slants down and goes across. Then lift your finger, start at the top again and go straight down. That is 4.', show: { kind: 'trace', text: '4' } },
-        { say: 'Five goes across the top, then down, then around its round belly. That is 5.', show: { kind: 'trace', text: '5' } },
+        { say: 'Three starts at the top. It curves around to the middle, then curves around again to the bottom. That is 3.', show: { kind: 'trace', text: '3' } },
+        { say: 'Four goes down a little way, then across. Lift your finger. Start at the top again and go straight down. That is 4.', show: { kind: 'trace', text: '4' } },
+        { say: 'Five goes down a little way, then around its round belly. Lift your finger, and give it a flat hat across the top. That is 5.', show: { kind: 'trace', text: '5' } },
         { say: 'Six curves down to the bottom, then goes around to make a loop. That is 6.', show: { kind: 'trace', text: '6' } },
         { say: 'Seven goes across the top, then slants down. That is 7.', show: { kind: 'trace', text: '7' } },
-        { say: 'Eight starts in the middle. It goes up and around the top, then down and around the bottom. That is 8.', show: { kind: 'trace', text: '8' } },
+        { say: 'Eight starts at the top. It curves one way, then the other, like a snake, and climbs back up to its start. That is 8.', show: { kind: 'trace', text: '8' } },
         { say: 'Nine goes around to make a circle at the top, then a line down. That is 9.', show: { kind: 'trace', text: '9' } },
-        { say: 'Find the dot, follow the arrow, and keep your finger down until the number is done.', show: { kind: 'trace', text: '5' } },
+        { say: 'Find the dot and follow the arrow. Four and five need one lift, so look for the next dot.', show: { kind: 'trace', text: '4' } },
+        { say: 'In a book, a 1 can wear a small flag, and a 4 can be closed at the top. They are still one and four.', show: { kind: 'pair', a: { kind: 'letters', text: '1' }, b: { kind: 'letters', text: '4' } } },
+        { say: 'Ten is written with two numbers side by side, a one and then a zero. That is 10.', show: { kind: 'letters', text: '10' } },
+        { say: 'A written number tells how many. This number is six, so the group that shows this number has six dots.', show: { kind: 'pair', a: { kind: 'letters', text: '6' }, b: { kind: 'dots', count: 6 } } },
+        { say: 'Does this number tell how many dots there are? The number is three, and there are five dots. No, they do not match.', show: { kind: 'pair', a: { kind: 'letters', text: '3' }, b: { kind: 'dots', count: 5 } } },
+        { say: 'Your turn, with a grown-up. Draw a number in the air with your finger, and ask which number it is.', show: { kind: 'trace', text: '2' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2B in part (read, write, and represent whole numbers from 0 to at least 20 with and without objects or pictures; this lesson teaches writing each digit from 0 to 9, and leaves out reading and representing a number, and the numbers from 10 to 20) and Common Core K.CC.A.3 (write numbers from 0 to 20).'],
-    generators: ['kn-trace-number', 'kn-trace-number', 'kn-trace-number', 'kn-trace-number', 'kn-trace-number'],
+    sources: ['Aligned with Texas TEKS K.2B in part (read, write, and represent whole numbers from 0 to at least 20 with and without objects or pictures; this lesson teaches writing each number from 0 to 9, reading the numbers 1 to 9, and matching each to a group of dots, and leaves out tracing and representing the numbers from 10 to 20) and Common Core K.CC.A.3 in part (write numbers from 0 to 20 and represent a number of objects with a written numeral; this lesson teaches 0 to 9, and leaves out 10 to 20).'],
+    generators: ['kn-trace-number', 'kn-trace-number', 'kn-trace-number', 'tn-read', 'tn-tells'],
   },
   {
     id: 'one-more-one-less',
@@ -17705,14 +17712,14 @@ function GRADE1_MATH_MODULES() { return [
       example: { kind: 'trace', text: '7', caption: 'Across the top, then down at a slant. That is 7.' },
       script: [
         { say: 'Every number is written with the ten digits, 0 to 9, and each digit starts at its own dot. Zero starts at the top, goes around to the left, down and all the way back up. That is 0.', show: { kind: 'trace', text: '0' } },
-        { say: 'One goes a little way up to the top, then straight down. That is 1.', show: { kind: 'trace', text: '1' } },
+        { say: 'One starts at the top and goes straight down. That is 1.', show: { kind: 'trace', text: '1' } },
         { say: 'Two goes up and around, slants down to the bottom, then goes across. That is 2.', show: { kind: 'trace', text: '2' } },
-        { say: 'Three goes across the top, slants in to the middle, then goes around the bottom. That is 3.', show: { kind: 'trace', text: '3' } },
-        { say: 'Four slants down and goes across. Then lift your finger, start at the top again and go straight down. That is 4.', show: { kind: 'trace', text: '4' } },
-        { say: 'Five goes across the top, then down, then around its round belly. That is 5.', show: { kind: 'trace', text: '5' } },
+        { say: 'Three starts at the top. It curves around to the middle, then curves around again to the bottom. That is 3.', show: { kind: 'trace', text: '3' } },
+        { say: 'Four goes down a little way, then across. Lift your finger. Start at the top again and go straight down. That is 4.', show: { kind: 'trace', text: '4' } },
+        { say: 'Five goes down a little way, then around its round belly. Lift your finger, and give it a flat hat across the top. That is 5.', show: { kind: 'trace', text: '5' } },
         { say: 'Six curves down to the bottom, then goes around to make a loop. That is 6.', show: { kind: 'trace', text: '6' } },
         { say: 'Seven goes across the top, then slants down. That is 7.', show: { kind: 'trace', text: '7' } },
-        { say: 'Eight starts in the middle. It goes up and around the top, then down and around the bottom. That is 8.', show: { kind: 'trace', text: '8' } },
+        { say: 'Eight starts at the top. It curves one way, then the other, like a snake, and climbs back up to its start. That is 8.', show: { kind: 'trace', text: '8' } },
         { say: 'Nine goes around to make a circle at the top, then a line down. That is 9.', show: { kind: 'trace', text: '9' } },
         { say: 'A bigger number is two digits side by side, and the order matters. The tens digit goes first, on the left, and the ones digit goes last. To write fourteen, write 1 for one ten and then 4 for four ones. That makes 14.', show: { kind: 'letters', text: '14' } },
         { say: 'Look at 41. The same two digits in the other order make forty-one, four tens and one more, a different number. The tens digit always goes first.', show: { kind: 'letters', text: '41' } },
@@ -54945,6 +54952,31 @@ Object.assign(GENERATORS, {
   },
 });
 
+// Reading a written number (pass QQ, engineer KC2, TEKS K.2B's read and represent). In plain terms: every other counting bank puts its
+// numbers on buttons that say their names when tapped, so a child never had to read one. Here the number is only shown, big, and never
+// said until the answer: one bank asks for the group it tells about, the other asks if a number and a group match. The wrong groups are
+// one or two dots away, or the number a child mixes this one up with (6 and 9, 2 and 5, 1 and 7). A reason says how many the tapped group
+// has, never which group is right.
+const QQ2_LOOKS = { 1: 7, 7: 1, 2: 5, 5: 2, 6: 9, 9: 6 };
+const qq2NearCounts = (n) => [n - 2, n - 1, n + 1, n + 2, ...(QQ2_LOOKS[n] && Math.abs(QQ2_LOOKS[n] - n) > 2 ? [QQ2_LOOKS[n]] : [])].filter((k) => k >= 1 && k <= 9);
+const qq2Dots = (n) => `${countWords(n)} ${kDotNoun(n)}`;
+Object.assign(GENERATORS, {
+  'tn-read': (rng) => {
+    const n = randInt(rng, 1, 9); const choices = shuffle(rng, [n, ...shuffle(rng, qq2NearCounts(n)).slice(0, 2)].map((k) => `dots:${k}`)); const answer = `dots:${n}`;
+    return { type: 'choice', story: null, prompt: 'Tap the group that shows this number.', choices, answer,
+      explain: n === 1 ? 'This number is one, and this group has one dot.' : `This number is ${countWords(n)}, and this group has ${qq2Dots(n)}. Count them, ${countUp(n)}.`,
+      visual: { kind: 'letters', text: String(n) }, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => { const k = p3DotCount(c); return { name: 'That group', why: `has ${qq2Dots(k)}. ${capFirst(countWords(k))} is written another way, so look at the number again.` }; }) };
+  },
+  'tn-tells': (rng) => {
+    const yes = randInt(rng, 0, 1) === 1; const n = randInt(rng, 1, 9); const d = yes ? n : pick(rng, qq2NearCounts(n)); const choices = ['Yes', 'No']; const answer = yes ? 'Yes' : 'No';
+    return { type: 'choice', story: null, prompt: 'Does this number tell how many dots there are?', choices, answer,
+      explain: yes ? `Yes. The number is ${countWords(n)}, and there ${d === 1 ? 'is' : 'are'} ${qq2Dots(d)}. They match.` : `No. The number is ${countWords(n)}, and there ${d === 1 ? 'is' : 'are'} ${qq2Dots(d)}. They do not match.`,
+      visual: { kind: 'pair', a: { kind: 'letters', text: String(n) }, b: { kind: 'dots', count: d } }, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => (c === 'Yes' ? { name: 'Yes', why: `would mean the two match. There ${d === 1 ? 'is' : 'are'} ${qq2Dots(d)}, and the number says ${countWords(n)}.` } : { name: 'No', why: `would mean the two do not match. Count the dots, and look at the number again.` })) };
+  },
+});
+
 // Counting by tens. A choice 'tens:3' is a picture of three groups of ten.
 const TEN_WORDS = ['', 'ten', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety', 'one hundred'];
 // Each ten said in order, ten, twenty, thirty, for the explanations below.
@@ -55463,14 +55495,18 @@ export const TRACE_LETTERS = {
   'line-circle': { strokes: [ringPts(50, 50, 32, 32, -90, -450, 16)], line: true, curve: [[]] },
   // Numbers 0 to 9, for kindergarten counting.
   0: { strokes: [ringPts(50, 50, 26, 35, -90, -450, 16)], curve: [[]] },
-  1: { strokes: [[[38, 28], [50, 15], [50, 85]]] },
+  // The way the handwriting programs schools use teach them (pass QQ, EARMARKS A32: a published copy of Learning Without Tears' number
+  // words, the PAF program's page and Tasmania's Department of Education handwriting guide). 1 is one line straight down, with no flag. 3
+  // is two curves. 4 is a short line down and across, then a lift and a long line down. 5 goes down and around its belly first, then
+  // lifts for the line across its top, from the same dot. 8 starts at its top, curves like an S, and climbs back up to its start.
+  1: { strokes: [[[50, 15], [50, 85]]] },
   2: { strokes: [[[30, 30], [50, 15], [70, 30], [30, 85], [72, 85]]], curve: [[3]] },
-  3: { strokes: [[[30, 20], [70, 20], [50, 48], [72, 65], [50, 85], [28, 75]]], curve: [[1, 2]] },
-  4: { strokes: [[[60, 15], [26, 60], [78, 60]], [[60, 15], [60, 85]]] },
-  5: { strokes: [[[70, 15], [32, 15], [30, 48], [60, 45], [72, 65], [55, 85], [28, 78]]], curve: [[1, 2]] },
+  3: { strokes: [[[30, 22], [48, 15], [64, 20], [67, 32], [60, 44], [48, 48], [64, 53], [72, 66], [64, 80], [48, 85], [28, 77]]], curve: [[5]] },
+  4: { strokes: [[[30, 15], [30, 52], [80, 52]], [[66, 15], [66, 85]]] },
+  5: { strokes: [[[32, 15], [31, 46], [50, 41], [66, 47], [72, 63], [66, 78], [50, 85], [28, 79]], [[32, 15], [70, 15]]], curve: [[1], null] },
   6: { strokes: [[[66, 18], [36, 40], [28, 65], [50, 85], [70, 68], [50, 52], [30, 62]]], curve: [[]] },
   7: { strokes: [[[28, 15], [72, 15], [42, 85]]] },
-  8: { strokes: [[[50, 50], [30, 32], [50, 15], [70, 32], [50, 50], [28, 68], [50, 85], [72, 68], [50, 50]]], curve: [[]] },
+  8: { strokes: [[[50, 15], [30, 32], [50, 50], [72, 68], [50, 85], [28, 68], [50, 50], [70, 32], [50, 15]]], curve: [[]] },
   9: { strokes: [[[68, 32], [50, 15], [30, 32], [50, 50], [68, 32], [66, 60], [46, 85]]], curve: [[4]] },
   // Shapes to trace along a guide, for kindergarten.
   'shape-triangle': { strokes: [[[50, 18], [82, 82], [18, 82], [50, 18]]] },
@@ -55579,7 +55615,7 @@ const FEW_DOTS = ['triangle', 'square', 'boat', 'cup'];
 const LINE_WORDS = { 'line-down': 'a line down', 'line-across': 'a line across', 'line-wave': 'a wavy line', 'line-zigzag': 'a zigzag', 'line-circle': 'a circle' };
 const TRACE_NUMBERS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 // How each number is drawn, stroke by stroke, the way TRACE_LETTERS draws it (pass JW): the tracing lesson says the same words.
-const DIGIT_STROKES = { 0: 'Zero starts at the top and goes around to the left, down and back up.', 1: 'One goes a little way up to the top, then straight down.', 2: 'Two goes up and around, slants down, then goes across the bottom.', 3: 'Three goes across the top, slants in to the middle, then goes around the bottom.', 4: 'Four slants down and goes across, then a second line goes straight down from the top.', 5: 'Five goes across the top, then down, then around its round belly.', 6: 'Six curves down to the bottom, then goes around to make a loop.', 7: 'Seven goes across the top, then slants down.', 8: 'Eight starts in the middle, goes up and around the top, then down and around the bottom.', 9: 'Nine goes around to make a circle at the top, then a line down.' };
+const DIGIT_STROKES = { 0: 'Zero starts at the top and goes around to the left, down and back up.', 1: 'One starts at the top and goes straight down.', 2: 'Two goes up and around, slants down, then goes across the bottom.', 3: 'Three starts at the top, curves around to the middle, then curves around again to the bottom.', 4: 'Four goes down a little way, then across, and a second line goes straight down from the top.', 5: 'Five goes down a little way, then around its round belly, and a flat hat goes across the top.', 6: 'Six curves down to the bottom, then goes around to make a loop.', 7: 'Seven goes across the top, then slants down.', 8: 'Eight starts at the top, curves one way, then the other, like a snake, and climbs back up to its start.', 9: 'Nine goes around to make a circle at the top, then a line down.' };
 const TRACE_SHAPES = ['shape-triangle', 'shape-square', 'shape-circle', 'shape-star', 'shape-heart'];
 // How each traced shape is drawn, in the order TRACE_LETTERS draws it (pass JX), said after a child traces it.
 const SHAPE_STROKES = {

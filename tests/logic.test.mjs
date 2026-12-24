@@ -20271,7 +20271,8 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
     { const rested = []; let restTried = 0;
       // ...and a rest a unit over, which the pad's whole units can report (round five's code read: 4's stem went to its slant again).
       const RESTS = [[], [[0, 0]], [[0, 0], [0, 0]], [[0, 0], [0, 0], [0, 0], [0, 0]], ...[[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1], [2, 0], [-2, -1], [2, -2], [1, -3]].map((o) => [[0, 0], o])];   // a unit over, and since round six two or three (a rule cut at 1.5 or 2 units passed one-unit rests)
-      for (const k of ['4', 'E', 'F', 'A', 'N', 'M', 'B', 'D', 'P', 'R', 'p']) for (const sp of [14, 16, 18, 20, 24]) for (const [ri, rest] of RESTS.entries()) { restTried++;
+      // Since pass QQ 5 stands where 4 stood: 4 is drawn open now, its two lines from two dots, and 5's belly and its top line share one.
+      for (const k of ['5', 'E', 'F', 'A', 'N', 'M', 'B', 'D', 'P', 'R', 'p']) for (const sp of [14, 16, 18, 20, 24]) for (const [ri, rest] of RESTS.entries()) { restTried++;
         const paths = L.TRACE_LETTERS[k].strokes.map((st) => { const p = exact(at(st, sp)); const tb = [...p, ...p.slice().reverse().slice(1)]; return [...rest.map(([dx, dy]) => [tb[0][0] + dx, tb[0][1] + dy]), ...tb]; }); if (!lifts(k, paths)) rested.push(`${k} ${sp} rest ${ri}`); }
       ok(`Q49: a touch-down on a dot two lines share goes to the line the finger moves along past a rest (${restTried} traces: 11 shapes there and back at 14 to 24 units a point, resting 0 to 4 points or one to three units over)`, restTried === 880 && rested.length === 0, rested.slice(0, 6).join(', ')); }
     // A closed line's stretches are counted once a lap: O traced the other way a third of the way or so, off the line and back over

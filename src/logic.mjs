@@ -17349,21 +17349,29 @@ function COUNTING_MODULES() { return [
     requires: ['count-to-10'],
     lesson: {
       // Full standard (pass JX): the lesson named ten to fifty while its questions run to one hundred and ask what comes
-      // before a ten; it now says every ten, counts back, and says a jump is always ten, never one (a wrong choice is 41).
-      paragraphs: ['When things come in groups of ten, counting by tens is a fast way to count them. Each group adds ten more, so the numbers go ten, twenty, thirty, forty, fifty.', 'Keep going and the tens reach one hundred. Sixty, seventy, eighty, ninety, one hundred. Ten groups of ten make one hundred.', 'You can start at any ten. Going forward adds ten and going back takes ten away, so after forty comes fifty and before seventy comes sixty. Each jump is ten, never one.'],
+      // before a ten; it now says every ten, counts back, and says a jump is always ten, never one (a wrong choice is 41). Since pass
+      // QQ it shows the written tens the questions answer in, and the pattern in their names and digits: sixty starts like six, every
+      // ten ends in zero, and the first number tells how many groups.
+      paragraphs: ['When things come in groups of ten, counting by tens is a fast way to count them. Each group adds ten more, so the numbers go ten, twenty, thirty, forty, fifty.', 'Keep going and the tens reach one hundred. Sixty, seventy, eighty, ninety, one hundred. Ten groups of ten make one hundred.', 'You can start at any ten. Going forward adds ten and going back takes ten away, so after forty comes fifty and before seventy comes sixty. Each jump is ten, never one.', 'The tens follow a pattern. Six, sixty. Seven, seventy. Every number you say by tens ends in a zero, and the number in front tells how many groups of ten there are, so 60 is six tens.'],
       keyIdea: 'Count by tens, adding ten each jump. 10, 20, 30, 40, 50, 60, 70, 80, 90, 100.',
       example: { kind: 'tens', count: 3, caption: 'Ten, twenty, thirty. Three groups of ten make thirty.' },
       script: [
         { say: 'Here is a group of ten. When things come in groups of ten, we can count them by tens.', show: { kind: 'tens', count: 1 } },
-        { say: 'Count the groups by tens. Ten, twenty, thirty. Three groups of ten make thirty.', show: { kind: 'tens', count: 3 } },
+        { say: 'Count by tens. How many are there? Ten, twenty, thirty. Three groups of ten make thirty.', show: { kind: 'tens', count: 3 } },
+        { say: 'Thirty is written with a three and a zero. The three tells how many groups of ten.', show: { kind: 'pair', a: { kind: 'tens', count: 3 }, b: { kind: 'letters', text: '30' } } },
         { say: 'Each jump adds ten more, so the numbers go ten, twenty, thirty, forty, fifty.', show: { kind: 'tens', count: 5 } },
-        { say: 'Keep going. Sixty, seventy, eighty, ninety, one hundred. Ten groups of ten make one hundred.', show: { kind: 'tens', count: 10 } },
+        { say: 'How many groups of ten make fifty? Five groups, because fifty is written with a five in front.', show: { kind: 'pair', a: { kind: 'tens', count: 5 }, b: { kind: 'letters', text: '50' } } },
+        { say: 'Listen to the pattern. Six, sixty. Seven, seventy. Eight, eighty. Nine, ninety. The start sounds the same.', show: { kind: 'pair', a: { kind: 'letters', text: '6' }, b: { kind: 'letters', text: '60' } } },
+        { say: 'Keep going. Sixty, seventy, eighty, ninety, one hundred. Ten groups of ten make one hundred.', show: { kind: 'pair', a: { kind: 'tens', count: 10 }, b: { kind: 'letters', text: '100' } } },
+        { say: 'Every number you say by tens is written with a zero at the end. Look for the zero.', show: { kind: 'pair', a: { kind: 'letters', text: '20' }, b: { kind: 'letters', text: '70' } } },
         { say: 'To go back, take ten away. Before seventy comes sixty, and before thirty comes twenty.', show: { kind: 'tens', count: 6 } },
-        { say: 'You can start at any ten. Each jump is ten, never one, so after forty comes fifty, not forty-one.', show: { kind: 'tens', count: 4 } },
+        { say: 'You can start at any ten. Count by tens from thirty. Thirty, forty, and what comes next? Fifty.', show: { kind: 'tens', count: 5 } },
+        { say: 'Each jump is ten, never one, so after forty comes fifty, not forty-one.', show: { kind: 'tens', count: 4 } },
+        { say: 'Your turn, with a grown-up. Take turns holding up ten fingers, and count by tens together to one hundred.', show: { kind: 'fingers', count: 10 } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.5 in part (recite numbers up to at least 100 by ones and tens beginning with any given number; this lesson teaches counting by tens to 100, starting from any ten, and leaves out counting by ones and saying the numbers aloud) and Common Core K.CC.A.1 (count to 100 by ones and by tens).'],
-    generators: ['kt-next-ten', 'kt-how-many-tens', 'kt-tap-tens', 'kt-before-ten', 'kt-count-on'],
+    sources: ['Aligned with Texas TEKS K.5 in part (recite numbers up to at least 100 by ones and tens beginning with any given number; this lesson teaches counting by tens to 100, starting from any ten, and leaves out counting by ones and saying the numbers aloud) and Common Core K.CC.A.1 in part (count to 100 by ones and by tens; this lesson teaches counting by tens, and leaves out counting by ones).'],
+    generators: ['kt-next-ten', 'kt-how-many-tens', 'kt-tap-tens', 'kt-before-ten', 'kt-count-on', 'kt-how-many-groups'],
   },
   {
     id: 'longer-and-heavier',
@@ -54990,40 +54998,60 @@ Object.assign(GENERATORS, {
 const TEN_WORDS = ['', 'ten', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety', 'one hundred'];
 // Each ten said in order, ten, twenty, thirty, for the explanations below.
 const tensUp = (n) => Array.from({ length: n }, (_, i) => TEN_WORDS[i + 1]).join(', ');
+// A number from 1 to 100 said in words, for a reason after a wrong tap: 41 is Forty-one, 69 is Sixty-nine, 11 is Eleven (pass QQ). Only the
+// numbers the tens questions use: one to ten, the tens, and a ten with one more or one less.
+const qq2Say = (v) => capFirst(v <= 10 ? countWords(v) : v === 11 ? 'eleven' : v === 19 ? 'nineteen' : v % 10 === 0 ? TEN_WORDS[v / 10] : `${TEN_WORDS[Math.floor(v / 10)]}-${countWords(v % 10)}`);
+// The answer and howMany of its slips, each a number and what is wrong with it, shuffled onto buttons with their reasons (pass QQ).
+const qq2SlipChoices = (rng, answer, slips, howMany) => { const picked = shuffle(rng, slips).slice(0, howMany); const why = new Map(picked.map(([v, w]) => [String(v), { name: qq2Say(v), why: w }])); const choices = shuffle(rng, [answer, ...picked.map(([v]) => String(v))]); return { choices, whyNot: p3WhyNot(choices, answer, (c) => why.get(c)) }; };
 Object.assign(GENERATORS, {
-  // Full standard (pass JX): every explanation says each jump adds ten, and counts the tens out loud.
+  // Full standard (pass JX): every explanation says each jump adds ten, and counts the tens out loud. Since pass QQ (engineer KC2) each
+  // wrong choice is a slip a child makes, drawn at random so the right number has no fixed place among them: the ten we are at, a jump of
+  // one, two jumps, or a jump the wrong way; and the reason after a tap names that slip.
   'kt-next-ten': (rng) => {
     const n = randInt(rng, 1, 9);
     const answer = String((n + 1) * 10);
-    const choices = shuffle(rng, [answer, String((n + 2 > 10 ? n - 1 : n + 2) * 10), String(n * 10), String(n * 10 + 1)]);
-    return { type: 'choice', story: null, prompt: `Counting by tens, what comes after ${n * 10}?`, choices: [...new Set(choices)], answer,
+    const slips = [[n * 10, 'is where we are. Jump ten more.'], [n * 10 + 1, 'is one more. Counting by tens, each jump is ten.'], ...(n < 9 ? [[(n + 2) * 10, 'is two jumps of ten. Take just one jump.']] : []), ...(n > 1 ? [[(n - 1) * 10, 'is a jump back. After means go on.']] : [])];
+    return { type: 'choice', story: null, prompt: `Counting by tens, what comes after ${n * 10}?`, answer, ...qq2SlipChoices(rng, answer, slips, 3),
       explain: `Each jump adds ten. ${capFirst(TEN_WORDS[n])}, then ${TEN_WORDS[n + 1]}, so after ${n * 10} comes ${answer}.`, visual: { kind: 'tens', count: n }, explainVisual: null };
   },
+  // The number of groups itself (3 for thirty) is always on a button, since saying three for three groups of ten is the slip to catch.
   'kt-how-many-tens': (rng) => {
-    const n = randInt(rng, 2, 6);
-    const choices = shuffle(rng, distinctCounts(rng, 4, 10, n).map((c) => String(c * 10)));
-    return { type: 'choice', story: null, prompt: 'Count by tens. How many are there?', choices, answer: String(n * 10),
+    const n = randInt(rng, 1, 9); const answer = String(n * 10);
+    const near = shuffle(rng, [n - 2, n - 1, n + 1, n + 2].filter((k) => k >= 1 && k <= 10)).slice(0, 2);
+    return { type: 'choice', story: null, prompt: 'Count by tens. How many are there?', answer,
+      ...qq2SlipChoices(rng, answer, [[n, `${n === 1 ? 'is how many groups there is' : 'is how many groups there are'}. Each group has ten, so count by tens.`], ...near.map((k) => [k * 10, `is ${countWords(k)} ${k === 1 ? 'group' : 'groups'} of ten. Say one ten for each group you see.`])], 3),
       explain: `Each group has ten. Count by tens, ${tensUp(n)}. The last number is ${TEN_WORDS[n]}, so there are ${n * 10}.`, visual: { kind: 'tens', count: n }, explainVisual: null };
   },
   'kt-tap-tens': (rng) => {
-    const n = randInt(rng, 2, 5);
-    const choices = shuffle(rng, distinctCounts(rng, 3, 6, n).map((c) => `tens:${c}`));
-    return { type: 'choice', story: null, prompt: `Tap the picture that shows ${n * 10}.`, choices, answer: `tens:${n}`,
-      explain: `This picture has ${n} groups of ten. Count them by tens, ${tensUp(n)}, so it shows ${n * 10}.`, visual: null, explainVisual: null };
+    const n = randInt(rng, 1, 9); const answer = `tens:${n}`;
+    const choices = shuffle(rng, [n, ...shuffle(rng, [n - 2, n - 1, n + 1, n + 2].filter((k) => k >= 1 && k <= 9)).slice(0, 2)].map((c) => `tens:${c}`));
+    return { type: 'choice', story: null, prompt: `Tap the picture that shows ${n * 10}.`, choices, answer,
+      explain: `This picture has ${n} ${n === 1 ? 'group' : 'groups'} of ten. Count ${n === 1 ? 'it' : 'them'} by tens, ${tensUp(n)}, so it shows ${n * 10}.`, visual: null, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => { const k = Number(String(c).replace('tens:', '')); return { name: 'That picture', why: `has ${countWords(k)} ${k === 1 ? 'group' : 'groups'} of ten. Count by tens, and it shows ${TEN_WORDS[k]}.` }; }) };
   },
+  // The picture shows where we begin, seven tens for before 70, and the answer's picture takes one away; it drew the answer itself until pass QQ.
   'kt-before-ten': (rng) => {
     const n = randInt(rng, 2, 10);
     const answer = String((n - 1) * 10);
-    const choices = [...new Set(shuffle(rng, [answer, String(n * 10), String((n < 10 ? n + 1 : n - 2) * 10), String((n - 1) * 10 + 1)]))];
-    return { type: 'choice', story: null, prompt: `Counting by tens, what comes before ${n * 10}?`, choices, answer,
-      explain: `Counting by tens goes ${TEN_WORDS[n - 1]}, then ${TEN_WORDS[n]}. ${answer} is ten less than ${n * 10}, so it comes just before.`, visual: { kind: 'tens', count: n - 1 }, explainVisual: null };
+    const slips = [[n * 10, 'is where we began. Going back takes ten away.'], [n * 10 - 1, 'is one less. Counting by tens, each jump is ten.'], ...(n < 10 ? [[(n + 1) * 10, 'is a jump forward. Before means go back.']] : []), ...(n > 2 ? [[(n - 2) * 10, 'is two jumps back. Take just one jump.']] : [])];
+    return { type: 'choice', story: null, prompt: `Counting by tens, what comes before ${n * 10}?`, answer, ...qq2SlipChoices(rng, answer, slips, 3),
+      explain: `Counting by tens goes ${TEN_WORDS[n - 1]}, then ${TEN_WORDS[n]}. ${answer} is ten less than ${n * 10}, so it comes just before.`, visual: { kind: 'tens', count: n }, explainVisual: { kind: 'tens', count: n - 1 } };
   },
+  // The setup is a whole sentence since pass QQ: "30, 40, ..." left it to a voice to say or skip the three dots.
   'kt-count-on': (rng) => {
-    const n = randInt(rng, 1, 7);
+    const n = randInt(rng, 1, 8);
     const answer = String((n + 2) * 10);
-    const choices = [...new Set(shuffle(rng, [answer, String((n + 1) * 10), String((n + 3) * 10), String((n + 2) * 10 + 1)]))];
-    return { type: 'choice', story: `${n * 10}, ${(n + 1) * 10}, ...`, prompt: 'What comes next?', choices, answer,
+    const slips = [[(n + 1) * 10, 'is where we are. Jump ten more.'], [(n + 1) * 10 + 1, 'is one more. Counting by tens, each jump is ten.'], [n * 10, 'is where we began. Keep going up by tens.'], ...(n < 8 ? [[(n + 3) * 10, 'is two jumps of ten. Take just one jump.']] : [])];
+    return { type: 'choice', story: `We count by tens, ${n * 10}, ${(n + 1) * 10}.`, prompt: 'What comes next?', answer, ...qq2SlipChoices(rng, answer, slips, 3),
       explain: `Each jump adds ten. ${capFirst(TEN_WORDS[n])}, ${TEN_WORDS[n + 1]}, ${TEN_WORDS[n + 2]}, so ${answer} comes next.`, visual: null, explainVisual: null };
+  },
+  // How many groups (pass QQ): the written ten is read back into its groups, 60 is six tens, the pattern the lesson says. The ten itself is
+  // always on a button, for the child who answers how many in all.
+  'kt-how-many-groups': (rng) => {
+    const n = randInt(rng, 1, 10); const answer = String(n); const near = shuffle(rng, [n - 2, n - 1, n + 1, n + 2].filter((k) => k >= 1 && k <= 10)).slice(0, 2);
+    return { type: 'choice', story: null, prompt: `How many groups of ten make ${n * 10}?`, answer,
+      ...qq2SlipChoices(rng, answer, [[n * 10, 'is how many in all. The question asks how many groups.'], ...near.map((k) => [k, `${k === 1 ? 'group' : 'groups'} of ten ${k === 1 ? 'makes' : 'make'} ${TEN_WORDS[k]}. That is ${k < n ? 'not enough' : 'too many'}.`])], 3),
+      explain: `${capFirst(countWords(n))} ${n === 1 ? 'group' : 'groups'} of ten ${n === 1 ? 'makes' : 'make'} ${TEN_WORDS[n]}. Count by tens, ${tensUp(n)}.`, visual: null, explainVisual: { kind: 'tens', count: n } };
   },
 });
 

@@ -1025,14 +1025,16 @@ ok('opening a grade shows one closed dropdown per subject', await page.getByRole
 await page.getByRole('button', { name: /^Kindergarten Math/ }).click();
 ok('opening a grade lists its standards with codes and the modules covering them', await page.getByText('K.2A').first().isVisible());
 // Pre-K is counted against every outcome (pass MS, Mikey's answer to Q76, "Q76 - C"): for a Texas educator its row counts all 123 of
-// pre-K 3's 2027 outcomes and says it is still being written, its plans are the guidelines' domains, and an untaught outcome shows as
-// not yet covered.
-{ const head = page.getByRole('button', { name: /^Pre-K 3 \d+ of 123 standards have a lesson, \d+ of them in part/ });
-  const writing = (await head.count()) === 1 && /Still being written/.test(await head.first().textContent());
+// pre-K 3's 2027 outcomes, and its plans are the guidelines' domains. Since pass PP every one of the 123 has a lesson, so the row says 123
+// of 123 and no longer says it is still being written, and its Fine Arts, which held the last untaught ones, says Not yet covered on none;
+// a grade whose plans are not whole says Still being written yet, read on the page, so the words are shown where they are true.
+{ const head = page.getByRole('button', { name: /^Pre-K 3 123 of 123 standards have a lesson, \d+ of them in part/ });
+  const whole = (await head.count()) === 1 && !/Still being written/.test(await head.first().textContent());
+  const others = await page.locator('[data-map-writing]').count();
   await head.first().click(); await page.waitForTimeout(200);
   await page.getByRole('button', { name: 'Pre-K 3 Fine Arts', exact: true }).click(); await page.waitForTimeout(200);
   const open = await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find((x) => x.getAttribute('aria-label') === 'Pre-K 3 Fine Arts'); const box = b && b.nextElementSibling; return box ? { code: box.textContent.includes('PK3.VIII.A.1'), notYet: box.textContent.includes('Not yet covered') } : null; });
-  ok('pre-K 3 is counted against all 123 of its outcomes, still being written, its domains listed and an untaught outcome not yet covered (Q76)', writing && !!open && open.code && open.notYet, { writing, open }); }
+  ok('pre-K 3 is counted against all 123 of its outcomes, every one with a lesson since pass PP, its domains listed and none not yet covered, and a grade still being written says so (Q76)', whole && !!open && open.code && !open.notYet && others > 0, { whole, others, open }); }
 ok('a print button sits at the foot of the map', (await page.getByRole('button', { name: 'Print standards map' }).count()) === 1);
 // In part, the order, the filter and one grade's print (pass ON): grade 8 Reading holds rows taught in part and rows waiting. Its codes
 // stand in order, Taught and Not yet covered each show their own rows, no code breaks across two lines on a phone, and Print this grade

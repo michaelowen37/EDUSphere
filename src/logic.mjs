@@ -8198,7 +8198,7 @@ function PREK3_MODULES() { return [
         // The hand kind, each of its four ways of asking.
         { say: 'We can show what we see by pointing near the art. One finger points, and it stays a little way off, so there is a space.', show: { kind: 'friendart', show: 'row.point-sun-boat.point-fish-cat' } },
         { say: 'These hands are touching the art. Paint can be wet, and a touch could smudge it. So we look with our eyes, and we keep our hands off the paper.', show: { kind: 'friendart', show: 'row.touch-tree-house.touch-flower-kite.touch-sun-boat' } },
-        { say: 'Which hand is pointing near the art? This one! It stays a little way off, so there is a space. Which one keeps the art safe? Pointing near the art keeps it safe! Which hand is touching the art? This one! This hand is on the paper, and wet paint could smudge. Which one could smudge the art? Touching it could, because the paint can still be wet!', show: { kind: 'friendart', show: 'row.point-tree-house.touch-tree-house' } },
+        { say: 'Which hand is pointing near the art? This one! It stays a little way off, so there is a space. Which one keeps the art safe? Pointing near the art keeps it safe! Which hand is touching the art? This one! This hand is right on the paper. Which one could smudge the art? Touching it could, because the paint can still be wet!', show: { kind: 'friendart', show: 'row.point-tree-house.touch-tree-house', size: 200 } },   // 200 wide for 230, so Next ends above a 375 by 667 phone's fold (pass PP's screen read)
         // The yes or no kind, by the hand and by what is in the picture.
         { say: 'Is this hand touching the art? Yes, this hand is on the paper. Is this hand pointing near the art? No.', show: { kind: 'friendart', show: 'touch-fish-cat' } },
         { say: 'Is this hand touching the art? No! There is a space between the finger and the paper. Is this hand pointing near the art? Yes, one finger points!', show: { kind: 'friendart', show: 'point-flower-kite' } },
@@ -23189,7 +23189,9 @@ function HEALTHK_MODULES() { return [
       example: { kind: 'icon', name: 'bubble', caption: 'Your personal space is like a bubble around you. You decide who comes into it.' },
       script: [
         { say: 'A trusted adult is a grown-up who keeps you safe. A trusted adult listens to you and helps when you are hurt, scared or mixed up.', show: null },
-        { say: 'A trusted adult is someone your family says is okay, such as a parent, a grandparent, a teacher, a coach or the school nurse. A safe grown-up never asks you to keep a secret about touching, or a secret that makes you feel worried. If someone does, that is a reason to tell. A surprise, like a birthday present, is different, because everyone finds out soon.', show: { kind: 'flow', steps: ['parent', 'grandparent', 'teacher', 'coach', 'nurse'] } },
+        { say: 'A trusted adult is someone your family says is okay, such as a parent, a grandparent, a teacher, a coach or the school nurse.', show: { kind: 'flow', steps: ['parent', 'grandparent', 'teacher', 'coach', 'nurse'] } },
+        // A line of its own since pass PP's screen read: with the line before it, its Next opened 170 pixels under a 375 by 667 phone's fold.
+        { say: 'A safe grown-up never asks you to keep a secret about touching, or a secret that makes you feel worried. If someone does, that is a reason to tell. A surprise, like a birthday present, is different, because everyone finds out soon.', show: null },
         { say: 'Your body belongs to you. Around your body is your personal space, like a bubble, and you decide who comes into it.', show: { kind: 'icon', name: 'bubble' } },
         { say: 'People ask before a hug, because your bubble is yours, and you can say no to a hug or a tickle you do not want, even from someone you know. That is not rude.', show: { kind: 'icon', name: 'bubble' } },
         { say: 'The parts of your body that a swimsuit covers are private. Nobody should touch or look at them, except to keep you clean or healthy, with a parent knowing. And nobody should ask you to touch or look at theirs.', show: null },
@@ -23199,7 +23201,7 @@ function HEALTHK_MODULES() { return [
         { say: 'If the first grown-up does not help, tell another one, and keep telling until someone does.', show: null },
         { say: 'A trusted adult keeps you safe. Your body is yours, you can say a strong no, and if anything feels wrong you tell, and keep telling until someone helps.', show: { kind: 'flow', steps: ['say no', 'walk away', 'tell a trusted adult'] } },
       ],
-      pictures: [{ serial: 'P66', step: 2, alt: 'A child standing inside a clear bubble of space, arms out, smiling, another child outside the bubble asking first' }],
+      pictures: [{ serial: 'P66', step: 3, alt: 'A child standing inside a clear bubble of space, arms out, smiling, another child outside the bubble asking first' }],
     },
     sources: ['Aligned with Texas TEKS K.9A (identify roles and characteristics of a trusted adult), K.9B in part (identify and role play refusal skills such as saying "no" to protect personal space and to avoid unsafe situations; this lesson teaches saying no in a strong voice, walking away and telling a trusted adult, and leaves out role playing it), K.9C (identify personal space and appropriate boundaries) and K.12D in part (explain and practice how to get help from a parent or another trusted adult when made to feel uncomfortable or unsafe by another person; this lesson teaches telling a parent or another trusted adult, and telling another until someone helps, and leaves out practicing it), and the National Health Education Standards, 1.2.1. Checking first before going anywhere with anyone follows the National Center for Missing and Exploited Children.'],
     generators: ['hk-trusted-adult', 'hk-say-no', 'hk-trusted-adult', 'hk-say-no', 'hk-tap-safe'],
@@ -51473,7 +51475,7 @@ export const PP10_JOB_OR_NOT = {
 };
 function pp10YesNoWhen(rng) { const heads = rng() < 0.5;
   if (rng() < 0.6) { const of = (job) => pick(rng, Object.keys(PP10_JOB_OR_NOT).filter((x) => PP10_JOB_OR_NOT[x].job === job)); const set = [of(true), of(false)]; const on = rng() < 0.5; const k = set[on ? 0 : 1]; const W = PP10_JOB_OR_NOT[k]; const yes = heads === on;
-    return pp10Ask(rng, { story: W.told, prompt: heads ? 'Does he have a healthy job now?' : 'Can he play now?', show: k, yes, key: `pp10 yesno ${k}`, across: acrossBanks('yesno', ['job', 'cue', 'order'], [`when ${k}`], set.map((x) => `when ${x}`)), explain: `${yes ? 'Yes' : 'No'}. ${pp10Cap(W.is)}.`, why: `would mean he ${heads ? (yes ? 'has no healthy job now' : 'has a healthy job now') : yes ? 'cannot play yet' : 'can play now'}, but ${W.is}.` }); }
+    return pp10Ask(rng, { story: W.told, prompt: heads ? 'Does he have a healthy job now?' : 'Can he play now?', show: k, yes, key: `pp10 yesno ${k}`, across: acrossBanks('yesno', ['job', 'cue', 'order'], [`when ${k}`], set.map((x) => `when ${x}`)), explain: `${yes ? 'Yes' : 'No'}. ${pp10Cap(W.is)}.`, why: `would mean he ${heads ? (yes ? 'has no healthy job now' : 'has a healthy job now') : yes ? 'does not play now' : 'can play now'}, but ${W.is}.` }); }
   const did = rng() < 0.5; const yes = heads !== did; const own = did ? 'he washed them after the bathroom' : 'he did not wash after the bathroom';
   return pp10Ask(rng, { story: did ? 'Sanjay used the bathroom. Then he washed his hands with soap.' : 'Sanjay washed his hands with soap. Then he used the bathroom.', prompt: heads ? 'Does he wash his hands now?' : 'Are his hands all done?', show: 'toilet', yes, key: `pp10 yesno washed ${did ? 'after' : 'before'}`, across: acrossBanks('yesno', ['done', 'job'], ['done wash']), explain: `${yes ? 'Yes' : 'No'}. ${pp10Cap(own.replace('washed them', 'washed his hands'))}.`, why: `would mean his hands ${(heads ? yes : !yes) ? 'are all done' : 'need a wash'}, but ${own}.` }); }
 Object.assign(GENERATORS, {
@@ -51569,7 +51571,7 @@ function pp11See(rng) { const o = pick(rng, ['seesand', 'seeball']); const h = p
 // (the second read's C9 and C19). So every picture
 // and every question is Yes half the time. It asks about a thing the look bank's card did not, and never the slide after a step told her to wait.
 // What the wrong word would mean, in the question's own words (Yes to Is it safe to slide now? would mean it is safe to slide).
-const pp11Would = (ask, said) => { const m = /^(Is it safe|Does she have) to (.+?)(?: now)?\?$/.exec(ask); return m[1] === 'Is it safe' ? `it is ${said ? '' : 'not '}safe to ${m[2]}${said ? '' : ' yet'}` : `she ${said ? 'has' : 'does not have'} to ${m[2]}`; };
+const pp11Would = (ask, said) => { const m = /^(Is it safe|Does she have) to (.+?)(?: now)?\?$/.exec(ask); return m[1] === 'Is it safe' ? `it is ${said ? '' : 'not '}safe to ${m[2]}${said ? '' : ' now'}` : `she ${said ? 'has' : 'does not have'} to ${m[2]}`; };
 function pp11YesNoPlay(rng) { const k = pick(rng, Object.keys(PP11_LOOK)); const L3 = PP11_LOOK[k]; const go = rng() < 0.5; const can = rng() < 0.5; const [now, other] = go ? [L3.go, L3.stop] : [L3.stop, L3.go]; const yes = go === can;
   return pp11Ask(rng, { story: L3.story, prompt: can ? L3.can : L3.does, show: now[0], yes, key: `pp11 yesno ${k}`, across: acrossBanks('yesno', ['look', 'step'], [`clear ${k}`]), explain: `${yes ? 'Yes' : 'No'}. ${pp11Up(now[1])}.`, why: `would mean ${pp11Would(can ? L3.can : L3.does, !yes)}, but ${now[1]}.` }); }
 
@@ -52778,7 +52780,7 @@ function pp6YesNo4b(rng) { if (rng() < 0.4) { const both = rng() < 0.5; const t 
     return pp6Ask(rng, { prompt: askBoth ? 'Is Birgit with her grown-up?' : 'Is Birgit by herself?', show: t, yes, key: 'pp6 yesno with', across: {}, explain: `${yes ? 'Yes' : 'No'}. ${pp6Cap(seen)}.`, why: `would mean Birgit is ${(yes ? !askBoth : askBoth) ? 'with her grown-up' : 'by herself'}, but ${seen}.` }); }
   const a = pick(rng, PP6_ANIMALS); const own = pick(rng, ['eat', 'place']); const ask = pick(rng, ['eat', 'place']); const yes = own === ask; const P = PP6_PAGES[a];
   return pp6Ask(rng, { prompt: `Does this page tell ${P[ask][1]}?`, show: P[own][0], yes, key: `pp6 yesno ${a}`, across: acrossBanks('yesno', ['page'], [`page ${P[own][0]}`], [`page ${P.eat[0]}`, `page ${P.place[0]}`]),
-    explain: `${yes ? 'Yes' : 'No'}. It shows ${P[own][2]}.`, why: `would mean this page ${yes ? 'does not tell us' : 'tells us'}, but we see ${P[own][2].split(', and ')[0]}.` }); }
+    explain: `${yes ? 'Yes' : 'No'}. It shows ${P[own][2]}.`, why: `would mean this page ${yes ? 'does not tell that' : 'tells that'}, but we see ${P[own][2].split(', and ')[0]}.` }); }
 Object.assign(GENERATORS, {
   'p3-pretend-what': (rng) => pp6What3(rng), 'p3-pretend-real': (rng) => pp6Real3(rng), 'p3-pretend-do': (rng) => pp6Do3(rng), 'p3-pretend-who': (rng) => pp6Who3(rng), 'p3-pretend-yesno': (rng) => pp6YesNo3(rng),
   'p4-ourstory-part': (rng) => pp6Part4(rng), 'p4-ourstory-need': (rng) => pp6Miss4(rng), 'p4-ourstory-act': (rng) => pp6Act4(rng), 'p4-ourstory-feel': (rng) => pp6Feel4(rng), 'p4-ourstory-yesno': (rng) => pp6YesNo4(rng),

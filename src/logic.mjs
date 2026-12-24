@@ -66394,6 +66394,210 @@ export const WONDER = [
     closing: 'What would you and your friends like to vote on?',
   },
   // End of pass OO (writer WC2), wave C Wonder questions.
+  // Pass PP (writer WB): seven early Wonder questions, one for each of seven lessons of the last pre-K domains (Sing and shake,
+  // Copy the beat, Move to the music, How the music moves, Let's pretend, Act out our story and Look it up together).
+  // This asks where the music is, for Sing and shake, whose shaker and drum are quiet until a child plays them. The worked
+  // claims are each speaker's own noticing: one hand makes three sounds on a drum, a box and a pillow; one drum sounds
+  // sleepy or jumpy by how it is tapped; a music box plays its one tune for anyone who turns its key; and music gets tiny
+  // behind covered ears. Each voice has a point of its own: the thing tapped chooses the sound, and neither can be taken
+  // away; the sound lives in the drum and the song comes from the hands; some music waits inside a thing, put there by a
+  // maker; and music needs ears too. No voice says which is right, no song is named, and nothing here teaches how sound
+  // travels, which is grade 1 science. Its lesson: sing-and-shake.
+  {
+    id: 'w-early-music-in-the-drum',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'A drum is quiet until you tap it. Is the music in the drum, or in your hands?',
+    options: ['In the drum', 'In my hands', 'In both'],
+    simple: [
+      { voice: 'A scientist says', says: 'I tapped a drum, a box and a pillow with one hand. Three sounds! Technically, the thing I tapped chose the sound.' },
+      { voice: 'An artist says', says: 'I tapped our drum slow and sleepy, then quick and jumpy. Same drum! I think the song came from my hands.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother\'s music box played one little tune for anyone who turned its key. I believe some music waits inside a thing.' },
+      { voice: 'A skeptic says', says: 'Dad drummed on a pot, and I covered my ears. The music got tiny! I say music needs ears too.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'There was a small drum on a shelf at our house, and one day my dad let me play it on the rug. I tapped it with my hand, and it made a deep, round sound. I wondered where that sound had been before I tapped. Was it sitting inside the drum? So I made a test. I tapped the drum again with the very same hand. Then I tapped an empty box, just as hard, and after that I tapped a pillow. I listened closely each time. The drum made a deep sound, and the box made a flat knock. The pillow made almost no sound at all! My hand was the same hand, and my tap was the same tap. Technically, the thing I tapped chose the sound. But I was not finished yet. I set my hand on the drum and held it still, and the drum stayed quiet. It needed my tap, and my tap needed the drum. My dad asked me which one made the music, the drum or my hand. I told him that I could not take either one away. He laughed, and he tapped the box along with me.' },
+      { voice: 'An artist', says: 'We had a drum at my school, and each friend got a turn with it. On my turn I tapped it slowly, with soft, flat hands. It sounded slow and sleepy to me, like a big bear walking home. Then I tapped it with quick fingertips, and it sounded jumpy, like rain on a window. It was the same drum both times! Nobody had changed it or painted it or turned it over. Only my hands had changed. I thought that it was like my paintbrush at home. My brush could make a fat line or a thin line, and it could make a happy sun or a gray cloud. The brush did not choose which one. I chose, and my hand did the choosing. So where was the music? I think that the sound lived in the drum, the way the paint lived in the jar. But the song came from my hands. A drum on a shelf had no song yet, and a jar of paint had no picture yet. When my turn was over, I passed the drum to my friend. She made it sound like a galloping horse, and that song was all hers.' },
+      { voice: 'A grandparent of faith', says: 'On the shelf beside her chair, my grandmother kept a little music box. It was made of dark wood, and it had a small silver key in its side. When I turned the key and lifted the lid, it played one little tune. It played that same tune for me, and for my sister, and for anybody who turned the key. My hands did not know the tune at all. I could not have hummed it before the box taught it to me. So I believe that some music waits inside a thing. Somebody had tucked that tune into the box long before I was born, the way you fold a letter into an envelope. My turning only let it out. I asked my grandmother who had put the music in there. She said that a maker she had never met had done it, and she showed me the rows of tiny pins inside. Is a drum like that music box? I was not sure that it was. A drum played whatever my hands asked for. But after that, I thought of the maker each time I turned the key, and I said a small thank you to somebody I had never met.' },
+      { voice: 'A skeptic', says: 'My dad liked to drum on a big soup pot with two wooden spoons. One evening the pot was empty, and he was drumming away, and I wanted to find out where the music was. I looked inside the pot, and nothing was in it. I looked at the spoons, and they were only spoons. Then I had another idea. I pressed my hands flat over my ears while he played. The music got very tiny! I could see the spoons going up and down, and I could hardly hear a thing. I took my hands away, and the music came right back. I tried it six times to be sure, and it worked every time. So I told my dad that the music was not in the pot, and it was not in his hands. I said that it was in my ears! He said that he was fairly sure it was coming from his end of the room. I think that the pot, the spoons and my ears each had a job to do. If I took one of them away, I was not sure that music was the right word for what was left. My dad let me try the spoons after supper.' },
+    ],
+    closing: 'Tap a table softly with one finger. Is the sound in the table, or in your finger?',
+  },
+  // This asks whether a quiet paper holds music, for Copy the beat, whose rows of pictures are read from the left and
+  // clapped. The worked claims: a paper held to the ear makes no sound; a row of a hand, a drum and a hand reads clap,
+  // tap, clap; a long mark meant a clap and a round mark a pat on the knees on one old paper; and a row of two drums and a
+  // hand says nothing of its speed. Each voice has a point of its own: the paper is a plan, and the reader makes the
+  // music; a row can be heard inside before a hand moves; paper remembers for us what a head lets go; and a paper keeps
+  // the order and leaves out the speed. The lemon that makes a mouth water is the artist's own noticing, not a taught
+  // fact. Its lesson: copy-the-beat.
+  {
+    id: 'w-early-music-on-the-paper',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'Three pictures in a row can show clap, clap, tap. The paper makes no sound. Is there music on the paper?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I held the paper up to my ear. Not one sound! Technically, the paper told me what to do, and I made the music.' },
+      { voice: 'An artist says', says: 'Before I clapped, I stared at the row. I could hear it inside my head! I think eyes can listen a little.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother forgot her clapping game. Then we found her paper of little marks. It came back! I believe paper remembers for us.' },
+      { voice: 'A skeptic says', says: 'Grandpa read my row and clapped it very slowly. I had meant it fast! I think the paper left something out.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My teacher drew three pictures in a row on a card. There were two hands, and then a drum. She told us that it said clap, clap, tap. I wanted to know whether the music was really on that card. So at home I drew the same row on a paper, and I held it up to my ear. I heard not one sound. I shook the paper, and it only rustled. I laid it on the table and waited for a whole minute by the kitchen clock, and it stayed quiet. Then I read the row with my eyes, from the left side to the right side, and I clapped it out. Now there was music in the kitchen! Technically, the paper had told me what to do, and I had made the music. My dad said that it was like the card for his pancakes. The card told him to use flour, eggs and milk, and nobody could eat the card. I liked that very much. So is there music on the paper? I think that there is a plan for music on it. The plan stays quiet until somebody reads it and claps.' },
+      { voice: 'An artist', says: 'At school we had cards with rows of little pictures, and each row was a bit of music. Most of my friends clapped a row right away. I liked to look first. One morning, before I clapped, I stared at a row for a long time. It had a hand, a drum and another hand. While I looked, something funny happened. I could hear it inside my head, clap, tap, clap, before I had moved at all! Nobody else could hear it, and my hands were still in my lap. I peeked around the rug to see if anybody had noticed. It was like looking at a picture of a lemon. If I looked long enough, my mouth began to water, and there was no lemon in the room. So I think that eyes can listen a little. They passed the row along to some place inside me, and the music played there first. Was the music on the paper, then? I think that it was folded up small on the paper, and my looking unfolded it. Then I clapped it out loud, so that my friends could have it too.' },
+      { voice: 'A grandparent of faith', says: 'A clapping game had stayed with my grandmother from when she was a little girl. One afternoon she tried to teach it to me, and she stopped in the middle. She had forgotten how the last part went. She tried it three ways, and she shook her head each time. Then she went to the big chest in the hall, and she took out a box of her old school things. Near the bottom was a small paper, gone soft and brown at its edges. Her own mother had drawn the game on it, in rows of little marks. A long mark meant a clap, and a round mark meant a pat on the knees. My grandmother read the marks with one finger, and the last part came back to her. She laughed out loud, and we played it until supper. I believe that paper remembers for us. My grandmother\'s head had let go of the game, and the paper had held on to it all that time. Her mother was not there to ask, but her marks could still teach me. Is that music on the paper? I believe that it is something a person leaves behind so the music can be found again.' },
+      { voice: 'A skeptic', says: 'I made up a row of my own one day. It was tap, tap, clap, and I drew it with a fat blue crayon. In my head it went very fast, like a horse running. I gave the paper to my grandpa and asked him to play it. He read my row from the left side, and he got every sound right. But he clapped it very slowly, like a turtle going up a hill! I told him that he had it wrong. He held up the paper and asked me to show him where it said fast. I looked, and it did not say fast anywhere. It only had two drums and a hand. So I think that the paper left something out. It kept the order, and it lost the speed. It lost how loud I wanted it, too. Then I tried to fix my paper. I drew little lines behind the pictures, the way I drew a car going fast. My grandpa played it again, and this time it was quicker. It was still not quite the music in my head. I think that a paper can hold some of the music. I am not sure that it can hold all of it.' },
+    ],
+    closing: 'Draw a row of three sounds. Can a grown-up play it the way you meant it?',
+  },
+  // This asks whether a slow body may move slowly to fast music, for Move to the music, whose game matches fast, slow and
+  // stop, and whose bodies move in more than one way. It never asks whether a child can move: every voice chooses how to
+  // move. Each voice has a point of its own: the song stayed the same and the child changed, so there are two speeds in
+  // the room; one slow snail shines among fast bees; one finger on a knee is a whole dance, and a small dance still
+  // counts; and the game decides, since matching is one game and a party is another. No voice calls the lesson's matching
+  // wrong: the skeptic says that matching is the fun of that game. Its lesson: move-to-the-music.
+  {
+    id: 'w-early-slow-when-the-music-is-fast',
+    theme: 'feelings',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'The music is fast. Today you feel slow and sleepy. Is it okay to move slowly?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad played one fast song before my nap, and again after it. Technically, the song stayed the same, and I changed!' },
+      { voice: 'An artist says', says: 'I painted fast, zooming bees and one slow snail. Everybody looked at the snail! I think slow can shine in a fast place.' },
+      { voice: 'A grandparent of faith says', says: 'The fiddle went fast. Grandmother tapped one finger on her knee. That was her whole dance! I believe a small dance still counts.' },
+      { voice: 'A skeptic says', says: 'In our game, slow feet with fast music was a mix-up. At the party, nobody cared! I say the game decides.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'In our kitchen, my dad and I had a fast song that we liked to dance to. One day he played it just before my nap. I was so sleepy that my arms felt like wet towels. I swayed a little, and then I sat down on the floor. After my nap he played the very same song again. This time I jumped and spun until I was out of breath! I wanted to know what had changed. I asked my dad whether he had made the song faster. He said that he had not touched it, and he let me listen to it twice more to check. Technically, the song had stayed the same, and I had changed. So I learned that there were two speeds in our kitchen. One was the speed of the music, and the other was the speed of me. Most days they matched, and some days they did not. I did not think that either speed was wrong. A sleepy body was telling the truth about how it felt. Before my nap, I had moved the way I really was. After it, I had moved the way the music was, and that was fun too.' },
+      { voice: 'An artist', says: 'One rainy day I painted a garden full of bees. I made them fast, with quick yellow dabs and long zooming lines behind them. The whole paper looked as if it were buzzing. Then, down in one corner, I painted a snail. I painted him very slowly, with one round shell and two soft feelers. When my mom came to look, she pointed right at the snail. My cousin did the same thing, and so did my teacher. Everybody looked at the snail first! I had not planned that at all. I think that slow can shine in a fast place. All of those quick bees made the one slow snail easy to see. So I tried it myself, the next time the music was fast. Everybody else was hopping, and I lifted one arm as slowly as I could. It felt like being the snail in my painting. I felt calm, and a little bit special. Is it okay to move slowly when the music is fast? I think that a dance can have a snail in it. I would only say that the snail should mean it.' },
+      { voice: 'A grandparent of faith', says: 'On Saturday nights my uncle played his fiddle in my grandmother\'s kitchen, and we pushed the table against the wall. He played fast, and my cousins and I spun until the room went round. My grandmother did not spin. She sat in her chair by the window, and she tapped one finger on her knee. One night I asked her why she was not dancing. She looked surprised at my question. She said that she was dancing, and she held up her one finger to show me. Her legs were tired that week, she told me, and so her finger was doing the dancing for all of her. I watched that finger for the whole next tune. It never missed, and it looked glad. I believe that a small dance still counts. My grandmother gave the music what she had that night, and it was one finger. I believe that is all that anybody is asked to bring. Some nights I had a whole spinning body to give, and some nights I had only sleepy feet. Nobody in that kitchen ever kept count. Later that night I sat down beside her, and we tapped our two fingers together.' },
+      { voice: 'A skeptic', says: 'At school we played a game called match the music. When the drum went fast, we moved fast, and when it went slowly, we moved slowly. One morning I was tired, and I shuffled my feet while the drum went fast. My teacher smiled and called it a mix-up, and I had to laugh. In that game, slow feet with fast music was a mix-up, since matching was the whole game. But then I went to my cousin\'s birthday party. The music there was fast, and I was tired again from playing tag in the yard with my dad. I sat on the step and nodded my head slowly. Nobody called it a mix-up, and nobody cared at all! So which one was right? I thought about it on the ride home. I say that the game decides. If everybody has agreed to match the music, then matching is the fun of it. A party is not that game. At a party, the music is more like the weather. It is there for everybody, and each person can do what he likes in it. My grandpa said that he had been dancing slowly to fast music for a long time.' },
+    ],
+    closing: 'How does your body feel right now, fast or slow? Show it with one hand.',
+  },
+  // This asks whether one song sounds the same to two friends, for How the music moves, whose two children hop one with
+  // her feet and one with his hands. Moving in a different way is never a lack in any voice. The worked claims: two
+  // listeners each count eight booms of a drum and five claps; a song with a high tinkly part and a low drum; and a hummed
+  // tune that goes up and comes down in the same places. Each voice has a point of its own: the same sounds reach both,
+  // which can be counted, and the feeling has to be asked about; one song has many songs inside, and each dancer picks a
+  // piece; a song is shared like supper, each bringing something of her own; and a hum can check the tune but not how loud
+  // the horns were. Its lesson: how-the-music-moves.
+  {
+    id: 'w-early-same-song-for-both',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'Two friends hear the same song. One hops with her feet, and one hops with his hands. Does the song sound the same to both of them?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'In one song, Dad counted eight booms of the drum. So did I! Technically, the same sounds reached us both.' },
+      { voice: 'An artist says', says: 'I followed the tinkly high part of the song. My cousin followed the big low drum! I think one song has many songs inside.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother swayed, and I spun. Our hands stayed together! I believe a song is something we can share, like supper.' },
+      { voice: 'A skeptic says', says: 'I asked Dad to hum what he heard. It was my tune too! So I say same song, different feet.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'After supper one evening, my dad put on a song with a big drum in it. He nodded his head to it, and I bounced on my toes. I wondered whether we were hearing the same thing. Maybe my ears got one song, and his ears got another! So we made a test together. We played the song again, and we each counted the booms of the drum without talking. I counted on my fingers, and my dad made marks on a paper. When the song ended, I had eight fingers up, and he had eight marks. We tried it with the claps in another song, and we both got five. Technically, the same sounds had reached us both. The very same booms had come to his ears and to mine. But that was only part of my question. I still could not tell how the drum felt to him. To me it felt like jumping in puddles. My dad said that to him it felt like a big clock ticking. So the sounds were the same, and I could count that. The feeling was his own, and I had to ask him about it.' },
+      { voice: 'An artist', says: 'In our front room, my cousin and I were dancing while my mom played a song for us. The song had a lot in it. Up high there was a tinkly part, like spoons on glasses. Down low there was a big, slow drum. I followed the tinkly part, and so my fingers danced, quick and light, up over my head. My cousin followed the drum, and she stomped one foot at a time, slow and strong. We looked at each other, and we both laughed. She asked me why I was wiggling my fingers like that. I asked her why she was stomping! Then we stood still and listened together. She showed me where the drum was hiding in the song, and I showed her the tinkly part. After that I could hear both of them. I think that one song has many songs inside it, the way one painting has many colors. My eye can go to the red first, and your eye can go to the blue. We are looking at the same painting, and we each start in a different corner. So the song was the same song. But I think that each of us had picked a different piece of it to dance to.' },
+      { voice: 'A grandparent of faith', says: 'My father whistled while he swept the floor of his store, and he whistled one tune more than any other. When my grandmother heard it, she swayed from side to side with her eyes closed. When I heard it, I spun in a circle with my arms out. One evening she took my hand in the middle of the tune. She kept on swaying, and I kept on spinning under her arm. Our hands stayed together the whole time! I asked her afterward if the tune sounded the same to her as it did to me. She said that she could not climb inside my ears to find out. To her, she said, it sounded like the evening her own mother taught her to sway. To me it sounded like that very minute. I believe that we heard one tune, and that each of us brought something of her own to it. She brought a long memory, and I brought fast feet. I did not think that it mattered much if the two of us heard it differently. I believe that a song is something we can share, like supper at one table. Nobody at the table tastes it just the way I do, and we are still eating together.' },
+      { voice: 'A skeptic', says: 'A marching band came down our road in a parade one morning, and my dad and I watched it from our front step. He tapped his hand on his knee, and I stamped both of my feet. I wanted to know if we had heard the same thing. I could not get inside his head to check. So I thought of a test. When the band had gone, I asked my dad to hum what he had heard. He hummed it, and it was my tune too! It went up in the same places, and it came down in the same places. Then I hummed it for him, and he nodded. So I say that it was the same song with different feet. But I was still a little careful about it. A hum is small, and a band is big. Maybe his band had louder horns in it than mine did, and a hum could not show that. I asked him which part he had liked best. He said the big drum, and I said the shiny horns. So we had the same tune, as far as a hum can tell. What each of us listened to most was a different matter.' },
+    ],
+    closing: 'Listen to a song with someone. Ask what part they like best. Is it your part too?',
+  },
+  // This asks whether pretend tea can spill, for Let's pretend, whose basket is a boat and whose cup holds pretend tea. No
+  // food or drink is real in any voice, and nothing is thrown or fought over but one quarrel of words, which ends in an
+  // offer. Each voice has a point of its own: nothing spilled on the rug and a great deal spilled in the game, and only
+  // the rug was checked; a game has its own things that can happen, and a spill unsaid leaves a hole in it; playing along
+  // is a kind of love; and with nothing to look at, a pretend spill happens when the players agree that it did. Its
+  // lesson: lets-pretend.
+  {
+    id: 'w-early-spill-pretend-tea',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'You pour pretend tea into a cup. The cup is still empty. Can you spill pretend tea?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I tipped my cup of pretend tea upside down. The rug stayed dry! Technically, nothing was there to spill.' },
+      { voice: 'An artist says', says: 'I spilled pretend tea on my bear. Oh no! I wiped him with a real napkin. I think the spill was in our game.' },
+      { voice: 'A grandparent of faith says', says: 'My father blew on my pretend tea before he sipped it. He called it too hot! I believe playing along is love.' },
+      { voice: 'A skeptic says', says: 'My sister said I spilled her pretend tea. I said I did not! Nobody could check. I think pretend needs us to agree.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My cousin had a little tea set, with a pot and four cups. We sat on the rug, and she poured pretend tea for me. I looked into my cup, and it was empty. I could see the white bottom of it. My cousin told me to be careful not to spill. That made me curious, and so I did a test. I tipped my cup all the way upside down over the rug. Nothing came out of it. I touched the rug with my hand, and the rug had stayed dry. Technically, nothing had been there to spill. My cousin gasped, and she said that I had made a big puddle. She ran to get a cloth, and she wiped the dry rug very hard. I watched her do it. There were two things going on at once, and both of them were real in their own way. On the rug, nothing had spilled. In the game, a great deal had spilled, and it needed wiping. I had only checked the rug. I had not checked the game. So I picked up the cloth, and I helped her wipe. Then I asked for another cup.' },
+      { voice: 'An artist', says: 'My bear and I had tea every afternoon at the little table in my room. I poured from an empty pot, and I made the pouring sound with my mouth. One day my elbow bumped my bear\'s cup, and it tipped over. Oh no, I said, I have spilled it! Nothing was on the table, and I knew that. But I could almost see it, a brown puddle running toward the edge. So I got a real paper napkin, and I wiped my bear\'s fur. I wiped the table too, in big circles. Then I told my bear that I was sorry, and I poured him a new cup. I think that the spill was in our game. A game has its own things that can happen in it. In my game, tea was hot, cups could tip, and a bear could get wet. If I had said that nothing spilled, the game would have had a hole in it. My mom came in and asked me what the napkin was for. I told her that it was for the tea. She looked at the dry table, and then she asked if my bear was all right.' },
+      { voice: 'A grandparent of faith', says: 'I liked to serve tea on the back step, with my doll\'s two tin cups. There was never anything in them but air. One evening my father came home from his store, tired and dusty, and I held a cup out to him. He did not tell me that it was empty. He sat down on the step beside me, and he took the cup in his big hand. Then he blew across the top of it, three slow times, before he took a sip. He called it too hot, and he blew again. I had not told him that the tea was hot. He had made that part up himself, to add to my game. I believe that playing along is a kind of love. My father had real work all day, with real nails and real paint. He still found room to believe in my tea for a little while. Can you spill pretend tea? I think that he would have said yes. If I had tipped his cup, I am sure that he would have jumped up and shaken out his trouser leg. He finished his cup, and he asked very politely for one more.' },
+      { voice: 'A skeptic', says: 'My little sister poured pretend tea for everybody, and she was very strict about it. One day I reached across the table for a pretend cookie. She shouted that I had knocked over her cup and spilled her tea. I said that I had not. She said that I had, and that it was all over her dress. We both looked at her dress, and it was dry. We both looked at the cup, and it was standing up. So which of us was right? I could not prove that I had not spilled it, since there was nothing to look at. She could not prove that I had. Nobody at the table could check! That bothered me a good deal. With real tea, the wet spot would settle it. With pretend tea, there was only what she said and what I said. I think that pretend needs us to agree. It works like a rule in a game. A pretend spill happens when the players say that it happened. So I made her an offer. I said that I had spilled half a cup, and that I was sorry for that half. She thought it over, and she poured me some more.' },
+    ],
+    closing: 'Pour a pretend drink for someone. What happens if it tips over?',
+  },
+  // This asks whether an acted feeling is felt, for Act out our story, whose children show a story with their faces and
+  // bodies. The scientist's own test (a sad face held to a count of twenty) is told as one child's unsure noticing, with
+  // its own doubt and no finding claimed, since the research on faces and feelings is unsettled and is no pre-K fact. Each
+  // voice has a point of its own: a held face seemed to leak a little feeling in, and one child is too few to know; a sad
+  // can be borrowed from a real day and given back; acting can hand a feeling to someone watching, so a sad face is
+  // carried with care and ended with a bow; and a face can say sad while the room behind it is full of giggles. Every sad
+  // in it is small and ends well. Its lesson: act-out-our-story.
+  {
+    id: 'w-early-acting-sad',
+    theme: 'feelings',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'In a story you act out, your face looks sad. You are only acting. Do you feel a little sad too?',
+    options: ['Yes', 'No', 'A little'],
+    simple: [
+      { voice: 'A scientist says', says: 'I held a sad face while Dad counted to twenty. I felt a tiny bit droopy! Technically, I am not sure why.' },
+      { voice: 'An artist says', says: 'To act sad, I thought about the day my snowman melted. The sad came back! I think I borrowed it from a real day.' },
+      { voice: 'A grandparent of faith says', says: 'I acted a lost puppy. Real tears ran down my baby brother\'s face! I hugged him. I believe acting can hand feelings over.' },
+      { voice: 'A skeptic says', says: 'I acted sad, and inside I wanted to giggle. I had to bite my lip! I say my face and my feelings can differ.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'In our class play I was a rabbit who had lost his hat. My teacher asked me to look sad, and I did not know how to do that on purpose. So I practiced at home with my dad. I pulled my mouth down, I let my shoulders hang, and I looked at the floor. I held that sad face while my dad counted slowly to twenty. Something odd happened near the end. I felt a tiny bit droopy inside, as if a little of the sad had leaked in from my face! I was very surprised by that. Nothing bad had happened to me at all. We tried it again with a big smile. I held the smile to twenty, and I thought that I felt a little lighter. Technically, I am not sure why it worked. I am not even sure that it did work. Maybe I only felt droopy from standing still for so long. A good test would need many children and many faces, and I had only one of each. I told my teacher what I had found. She said that I could use it in the play, and then shake it off afterward like water.' },
+      { voice: 'An artist', says: 'I was the little duck who could not find her pond, in the story that my class acted out. I had to look sad, and at first my sad looked silly. My friends giggled at it. So I thought about a real sad thing instead. I thought about the day my snowman melted. I had made him with my mom, and he had a twig nose and my old blue scarf. The sun came out, and by lunch he was a wet lump with a scarf on it. I remembered standing at the window and watching him go. When I thought of that, my face knew what to do all by itself. My mouth went down, and my eyes felt warm. The sad came back, only smaller. I think that I borrowed it from a real day. It was like taking a little paint out of an old jar to use in a new picture. My friends stopped giggling right away. Afterward I gave the sad back. I thought about how we had built a new snowman the very next week. Do you feel sad when you act sad? I did, a little, and I think that it was the borrowed kind.' },
+      { voice: 'A grandparent of faith', says: 'On our porch, my sister and I made up plays, and our baby brother was the whole audience. He sat on a blanket and watched us with his mouth open. One afternoon I acted a lost puppy. I crawled across the porch, and I whimpered, and I let my head hang down low. I was rather proud of how sad I looked. Then I heard a real cry. Real tears ran down my baby brother\'s face, and his mouth had crumpled up. He did not know that I was acting! He thought that somebody he loved was sad. I stopped being a puppy at once, and I picked him up and hugged him. I showed him my smile, and I let him pat my face until he was sure. I believe that acting can hand a feeling to someone else. I had felt only a little sad myself, and he had felt all of it. That taught me to be careful with a sad face, the way I am careful with a full cup. After that, my sister and I always took a bow at the end. Our brother learned that a bow meant that everybody was all right.' },
+      { voice: 'A skeptic', says: 'My class acted out a story about a farmer whose cow walked away. I was the farmer, and I had to look sad when the cow left. My friend was the cow, and he mooed in a very silly voice. I pulled my mouth down and rubbed my eyes with my fists. Everybody watching thought that I looked terribly sad. I acted sad, and inside I wanted to giggle! The mooing was so funny that I had to bite my lip to keep the sad face on. So was I sad at all? I checked myself carefully, the way I check my pockets. I found no sad in there. I found a giggle, and I found a little worry that I might laugh out loud. I say that my face and my feelings can differ. My face was doing a job, like a sign on a door. The sign said sad, and the room behind it was full of giggles. Maybe it is different for other people. My friend told me that he felt like a real cow the whole time. I only know what I found in my own pockets that day.' },
+    ],
+    closing: 'Make a sad face, and then a happy one. Which one is easier for you to make?',
+  },
+  // This asks whether any question has no book, for Look it up together, whose book tells what an otter eats and whose
+  // looking up is always beside a grown-up. No voice says that screens or books are good or bad. The older question
+  // w-early-i-do-not-know-answer asks whether I do not know is an answer; this one asks what kind of question a book
+  // cannot hold, and its closing is its own. Each voice has a point of its own: a book holds only what somebody has
+  // already found out, so some answers we find ourselves; which painting I like best is mine to give; people keep some
+  // answers and hand them on by sitting close; and look first, since a question that feels bookless may have its book on a
+  // shelf in the same room, though a few are left. Its lesson: look-it-up-together.
+  {
+    id: 'w-early-no-book-knows',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'A book can tell you what an otter eats. Is there a question that no book can answer?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'How many leaves were on our tree? No book knew. Dad and I began to count them! Technically, some answers we must find ourselves.' },
+      { voice: 'An artist says', says: 'Which painting of mine was best? No book knew. I had to look and choose! I think that answer was mine to give.' },
+      { voice: 'A grandparent of faith says', says: 'What did her mother\'s voice sound like? Grandmother found no book for that. She hummed it! I believe people keep some answers.' },
+      { voice: 'A skeptic says', says: 'I was sure no book knew my street. Then Grandpa opened his big map book with my street inside! I say look first.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'In our house, my dad and I looked things up together all the time. A book told us what an otter eats, and another one showed us the far side of the moon. I began to think that books knew everything. Then one fall day I stood under the tree in our yard with my dad, and I wondered how many leaves were on our tree. We looked in our tree book. It told us the name of the tree, and it showed the shape of its leaves. It did not say how many leaves our own tree had. My dad said that nobody had ever counted them, and so nobody could have written it down. I had not thought of that before. A book can only hold what somebody has already found out. So my dad and I began to count them! We counted the leaves on one low branch, and there were forty. Then the wind took some, and we had to laugh. Technically, some answers we must find ourselves, and some of them will not hold still. I did not get my number that day. But I learned that a question with no book is not a bad question. It may be a question that is waiting for somebody like me.' },
+      { voice: 'An artist', says: 'A fat book with a red cover was where my mom and I looked things up. It knew about whales and kites and faraway towns. One day I laid three of my paintings on the floor. There was a pond, a red barn and the cat next door asleep on our step. I asked my mom which painting of mine was best. She liked the pond, and my cousin picked the barn. So I asked if the fat red book could settle it. My mom looked in the back, where the book lists everything inside it. My paintings were not in there, and no book knew about them. She said that even a book with my paintings in it could not tell me which one I liked best. I had to look and choose. I looked for a long time, and I chose the cat. I remembered how warm the step had been that day, and nobody else could have known that. I think that answer was mine to give. What an otter eats is the same for everybody who asks. Which painting I like best is different, since the answer has to come from me. My mom still liked the pond best, and I did not think that she was wrong.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother told me stories about her own mother, whom I never got to meet. I knew what she had cooked, and how she had braided hair, and which chair had been hers. One day I asked something new. I asked what her mother\'s voice had sounded like. My grandmother went quiet for a while. There were books about our town on her shelf, and there was a box of old photographs. A photograph cannot make a sound. My grandmother found no book for that in the whole house. Then she closed her eyes, and she began to hum. It was low and a little rough, and it went up at the end of each line. She said that this was how her mother had hummed while she kneaded the bread. I believe that people keep some answers. They are kept in somebody\'s ears and somebody\'s heart, and they are handed on by sitting close. If my grandmother had not hummed for me that day, that answer might have been lost. So I hummed it back to her, to help me keep it. She nodded, and she said that I had it nearly right.' },
+      { voice: 'A skeptic', says: 'Stumping each other with questions was a game that my grandpa and I played. One day I asked him one that I was sure had no answer in any book. I asked where my own street went after the corner store. It was a small street, and I did not think that anybody would bother to write about it. My grandpa did not answer me. He went to the shelf beside his chair instead, and he took down a big flat book of maps of our town. He turned its pages slowly. There was my street, and my grandpa read its name out to me! We followed it with our fingers, past the corner store and all the way to the river. I had been wrong, and I had been very sure. So now I say, look first. A question can feel as if no book could answer it, and the book may be sitting on a shelf in the same room. But I did find one that beat the shelf. I asked what I would dream that night, and my grandpa said that he had no book for that. So I think that there are such questions. I only think that there are fewer of them than I guessed.' },
+    ],
+    closing: 'What do you wonder about today? Ask a grown-up to look it up with you.',
+  },
+  // End of pass PP (writer WB), Wonder questions.
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

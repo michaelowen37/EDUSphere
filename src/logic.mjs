@@ -51537,7 +51537,7 @@ function pp11YesNoPlay(rng) { const k = pick(rng, Object.keys(PP11_LOOK)); const
 // picture to the place it is in never helps.
 export const PP11_WAYS = {
   hall: { story: 'Yosef is in the hall.', safe: ['walks', 'Walking on one side', 'Then he leaves room for everyone.', 'leaves room for everyone, so it needs no reminder.'], other: ['runs', 'Running', 'He could bump somebody.', 'could bump somebody, since children come from both ways.'] },
-  bus: { story: 'The bus is coming.', safe: ['behind', 'Behind the line', 'Then he is not too close to the bus.', 'keeps him back from the bus, so it needs no reminder.'], other: ['over', 'Over the line', 'He could be too close to the bus.', 'is too close to the bus, and the driver may not see him.'] },
+  bus: { story: 'The bus is coming.', safe: ['behind', 'Behind the line', 'Then he is not too close to the bus.', 'is not too close to the bus, so it needs no reminder.'], other: ['over', 'Over the line', 'He could be too close to the bus.', 'is too close to the bus, and the driver may not see him.'] },
   lunch: { story: 'Yosef is eating lunch.', safe: ['sits', 'Sitting down to eat', 'Then his food goes down the right way.', 'helps food go down the right way, so it needs no reminder.'], other: ['eatwalk', 'Walking while he eats', 'The food can go down the wrong way.', 'could make the food go down the wrong way.'] },
   drill: { story: 'The fire alarm rings.', safe: ['stops', 'Leaving his blocks', 'Then he gets out quickly.', 'helps him get out quickly, so it needs no reminder.'], other: ['toys', 'Carrying his blocks', 'It could make him late.', 'could make him late for the line.'] },
 };

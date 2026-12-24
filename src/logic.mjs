@@ -14383,8 +14383,8 @@ function PREK_MODULES() { return [
         { say: 'Birgit asked Grandpa what an otter eats, and he says, let\'s look it up! What does Birgit do next? She and Grandpa find the page together. Birgit points to the otter\'s picture.', show: { kind: 'stage', show: 'find' } },
         { say: 'Birgit and Grandpa found a page about an otter, and it looks just right. What does Birgit do next? She looks at the picture, and she listens while Grandpa reads the words.', show: { kind: 'stage', show: 'read' } },
         // One page, one question.
-        { say: 'Which page helps? This one! A river otter eats fish, and this page shows it. The other page shows where an otter sleeps, in its den, and that is another question.', show: { kind: 'stage', show: 'row.ottereat.otterplace' } },
-        { say: 'Does this page tell where an otter sleeps? Yes, it shows the den! Does this page tell what an otter eats? No!', show: { kind: 'stage', show: 'otterplace' } },
+        { say: 'Which page helps? This one! A river otter eats fish, and this page shows it. The other page shows where an otter rests, in its den, and that is another question.', show: { kind: 'stage', show: 'row.ottereat.otterplace' } },
+        { say: 'Does this page tell where an otter rests? Yes, it shows the den! Does this page tell what an otter eats? No!', show: { kind: 'stage', show: 'otterplace' } },
         { say: 'Now Birgit wants to know what a robin eats. Which page helps? This one, because a robin eats worms! And where does a robin keep its eggs? In a nest!', show: { kind: 'stage', show: 'row.robineat.robinplace' } },
         { say: 'Then Birgit wonders about a honey bee. Where does a bee get its food? From flowers! Where does a bee live? In a hive!', show: { kind: 'stage', show: 'row.beeeat.beeplace' } },
         // Together, and what to do when something is not right.
@@ -52249,7 +52249,7 @@ export const pp6Said = (c) => { const tok = pp6Of(c); if (!tok) return null; con
 // The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows).
 const PP6_HEARD = { playbox: 'box', playbanana: 'banana', playplate: 'plate', playspoon: 'spoon', actbaker: 'mix|mixes|baker', actdriver: 'turns?|bus driver', actgardener: 'can|gardener', actfire: 'tube|firefighter', hataway: 'hat', raining: 'rain', cakefall: 'cake', ballaway: 'ball',
   dig: 'digs?|scoops', shiver: 'shivers?', cover: 'covers', sleepy: 'sleepy', look: 'looks?', touch: 'touch|touches', ask: 'asks?|question', find: 'finds?', read: 'reads?|book', tablet: 'tablet', tell: 'tells?', alone: 'by herself',
-  ottereat: 'otter eats', otterplace: 'otter sleeps?', robineat: 'worms?', robinplace: 'nest', beeeat: 'flowers?', beeplace: 'hive' };
+  ottereat: 'otter eats', otterplace: 'otter rests?', robineat: 'worms?', robinplace: 'nest', beeeat: 'flowers?', beeplace: 'hive' };
 export const pp6Heard = (n) => pp6Own(PP6_HEARD, n) || pp6Own(PP6_NAME, n) || n;
 export const pp6Nouns = (v) => (v && typeof v.show === 'string' && pp6Read(v.show) ? [...new Set(pp6Read(v.show))] : []);
 
@@ -52349,7 +52349,7 @@ function pp6YesNo4(rng) { const two = shuffle(rng, Object.keys(PP6_PARTS)).slice
 // animal with another answer, and a page about another animal, its food or its place each half the time, so no page of the three stands out and
 // the child must hear both the animal and what is asked. The facts are a river otter's, since a sea otter sleeps on the water, and the hive page
 // tells where a bee lives, since honey is a bee's food too. Keyed by the animal.
-export const PP6_PAGES = { otter: { eat: ['ottereat', 'what an otter eats', 'an otter with a fish, and river otters eat fish'], place: ['otterplace', 'where an otter sleeps', 'an otter by its den, and river otters sleep in dens'] },
+export const PP6_PAGES = { otter: { eat: ['ottereat', 'what an otter eats', 'an otter with a fish, and river otters eat fish'], place: ['otterplace', 'where an otter rests', 'an otter by its den, and river otters rest in dens'] },
   robin: { eat: ['robineat', 'what a robin eats', 'a robin with a worm, and robins eat worms'], place: ['robinplace', 'where a robin keeps its eggs', 'a nest with eggs in it, and robins keep their eggs in a nest'] },
   bee: { eat: ['beeeat', 'where a bee gets its food', 'a bee on a flower, and bees get their food from flowers'], place: ['beeplace', 'where a bee lives', 'a bee by its hive, and honey bees live in a hive'] } };
 const PP6_ANIMALS = Object.keys(PP6_PAGES);

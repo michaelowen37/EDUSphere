@@ -13922,10 +13922,11 @@ function PREK_MODULES() { return [
   // words). In plain terms: the United States flag has many stars and many stripes, the Texas flag has just one star, and both are red,
   // white and blue; a pledge is a promise we say out loud, standing, facing the flag, with a hand over the heart; and a moment of silence is
   // a quiet time to think. The lines model every way its banks ask with the answer next. A third flag, yellow with a frog, is the class's
-  // own, made for fun, so a flag is told by what is on it. Two rules hold here: some families choose not to say the pledges, and the
-  // lesson says so and never asks a child to say one (its turn looks for flags); and the pledges' own words, and what the flags stand for,
-  // are the next step up, kindergarten's Our two flags and Our pledges. The flags are drawn by the app to their laws, OP4Civic in
-  // src/ui.jsx, and so the painting, P293, shows Kerensa and her grown-up looking up and no flag at all. It stands on line 17, the turn, which
+  // own, made for fun, so a flag is told by what is on it. Since pass PP, at Mikey's word ("Pledge  is okay to add."), the lesson says
+  // both pledges word for word and invites a child whose family says them to say them with a grown-up; it still says that some families
+  // choose not to, and no line says a child must. What the hard words and the flags stand for is the next step up, kindergarten's Our two
+  // flags and Our pledges. The flags are drawn by the app to their laws, OP4Civic in
+  // src/ui.jsx, and so the painting, P293, shows Kerensa and her grown-up looking up and no flag at all. It stands on line 20, the turn, which
   // has no drawing for it to hide.
   {
     id: 'our-flags-and-our-promise',
@@ -13943,7 +13944,7 @@ function PREK_MODULES() { return [
       // P293 paints Kerensa and her grown-up looking up at something out of the picture, since each flag is drawn exactly by the app
       // (docs/ART-REQUESTS.md). A painting takes the place of its line's drawing, so it stands on the turn, which looks for a flag and has no
       // drawing. Until round one's fixes it stood on the first line, and would have hidden both flags once painted (reader ROS2).
-      pictures: [{ serial: 'P293', alt: 'A small girl with chestnut-brown hair in two low ponytails over her shoulders and warm tan skin in a raspberry-pink t-shirt, standing on a sidewalk on a sunny day and looking up with wide, happy eyes, one hand pointing up at something above the picture, out of view, her grown-up standing right beside her and looking up at it too, a woman with silver hair in a smooth French twist and deep brown skin in a turquoise blouse, both smiling', step: 16 }],
+      pictures: [{ serial: 'P293', alt: 'A small girl with chestnut-brown hair in two low ponytails over her shoulders and warm tan skin in a raspberry-pink t-shirt, standing on a sidewalk on a sunny day and looking up with wide, happy eyes, one hand pointing up at something above the picture, out of view, her grown-up standing right beside her and looking up at it too, a woman with silver hair in a smooth French twist and deep brown skin in a turquoise blouse, both smiling', step: 19 }],
       script: [
         { say: 'Look up! Kerensa and her teacher look at two flags on the classroom wall. One is the United States flag, and one is the Texas flag.', show: { kind: 'civic', show: 'us+tx' } },
         // The two flags by name, and whom each is for.
@@ -13960,7 +13961,12 @@ function PREK_MODULES() { return [
         { say: 'A pledge is a promise we say out loud. Listen. Kerensa says the pledge to the United States flag. Which picture shows Kerensa now? The one with many stars on the flag, because the other one is the Texas flag! Is Kerensa saying a pledge? Yes!', show: { kind: 'civic', show: 'say.us+say.tx' } },
         { say: 'Is Kerensa standing up? Yes, because for a pledge, she stands up tall. Now is Kerensa sitting down? Yes, because she sits on a chair, with her hands in her lap.', show: { kind: 'civic', show: 'stand.up+stand.sit' } },
         { say: 'Is Kerensa facing the flag? Yes, because for a pledge, she looks at the flag. Now is Kerensa facing the door? Yes, because she looks at the door.', show: { kind: 'civic', show: 'face.flag+face.door' } },
-        { say: 'Listen. Kerensa says a pledge to the flag. Where does her hand go? Over her heart! Some families choose not to say the pledges, and that is their choice.', show: { kind: 'civic', show: 'hand.heart' } },
+        { say: 'Listen. Kerensa says a pledge to the flag. Where does her hand go? Over her heart!', show: { kind: 'civic', show: 'hand.heart' } },
+        // Both pledges' own words, the very words kindergarten's The two pledges says, and an invitation a family may take or leave (pass PP,
+        // Mikey: "Pledge is okay to add.").
+        { say: 'Here is the pledge to the United States flag. I pledge allegiance to the Flag of the United States of America, and to the Republic for which it stands, one Nation under God, indivisible, with liberty and justice for all.', show: { kind: 'civic', show: 'say.us' } },
+        { say: 'Here is the pledge to the Texas flag. Honor the Texas flag; I pledge allegiance to thee, Texas, one state under God, one and indivisible.', show: { kind: 'civic', show: 'say.tx' } },
+        { say: 'Those are big words! They mean, I promise to be true to my country and my state. If your family says the pledges, you can stand up and say them too, slowly, with your grown-up. Some families choose not to say the pledges, and that is their choice.', show: { kind: 'civic', show: 'us+tx' } },
         // The quiet time, and the song and the raised hand beside it.
         { say: 'Next comes a moment of silence. It is a quiet time to think, and nobody talks. Is this a quiet time? Yes! Kerensa shows her friends how to be quiet. Where does her hand go? One finger on her lips, and that means no talking!', show: { kind: 'civic', show: 'quiet+hand.lips' } },
         { say: 'Now Kerensa wants a turn to talk about her dog. Where does her hand go? Up high, because that is how she asks for a turn to talk!', show: { kind: 'civic', show: 'hand.up' } },
@@ -13969,7 +13975,7 @@ function PREK_MODULES() { return [
         { say: 'Many stars, the United States flag. Just one star, the Texas flag! Both flags are red, white and blue, and a pledge is a promise we say out loud.', show: { kind: 'civic', show: 'us+tx' } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.D.1 (identifies the United States and Texas flag.), since the lesson shows both flags drawn to their laws, names each one, says what is on each and whom each is for, and asks the child which one is the United States flag, which one is the Texas flag, which flag a little piece is from, and yes or no about each, and VII.D.2 (recites the Pledge of Allegiance to the United States flag and the Texas flag and observes a moment of silence.), in part, since the lesson says what a pledge is, that Kerensa stands up, faces the flag and puts her hand over her heart for one, that some families choose not to say the pledges, and that a moment of silence is a quiet time to think with nobody talking, and asks which picture shows a pledge to each flag or the quiet time, where her hand goes, and yes or no, while the reciting of the pledges and the observing of a moment of silence are the child\'s own with a class, which the app does not ask for and cannot hear (EARMARKS E13).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.D.1 (identifies the United States and Texas flag.), since the lesson shows both flags drawn to their laws, names each one, says what is on each and whom each is for, and asks the child which one is the United States flag, which one is the Texas flag, which flag a little piece is from, and yes or no about each, and VII.D.2 (recites the Pledge of Allegiance to the United States flag and the Texas flag and observes a moment of silence.), in part, since the lesson says what a pledge is, that Kerensa stands up, faces the flag and puts her hand over her heart for one, that some families choose not to say the pledges, and that a moment of silence is a quiet time to think with nobody talking, and asks which picture shows a pledge to each flag or the quiet time, where her hand goes, and yes or no, while the lesson says both pledges word for word and invites a child whose family says them to say them with a grown-up, and the reciting of the pledges and the observing of a moment of silence are the child\'s own, which the app cannot hear (EARMARKS E13).'],
     generators: ['p4-flag-which', 'p4-flag-look', 'p4-pledge-now', 'p4-pledge-hand', 'p4-flag-yesno'],
   },
   // Our class votes (pass OO, engineer EC4, PK4 VII.D.3 of the 2027 recommendations; the lead's brief, engineer EC4's words). In plain

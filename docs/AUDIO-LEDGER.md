@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-24 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 22810 clips, 2,911,972 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 396 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-24 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 22754 clips, 2,915,633 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 396 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 18251 | 1,896,231 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 18195 | 1,899,892 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 18504 | 1,927,884 |
+| Pre-K to grade 2 | 18448 | 1,931,545 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -104,7 +104,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 |---|---|
 | story title | 859 |
 | story | 5949 |
-| lesson line | 14618 |
+| lesson line | 14562 |
 | long story title | 106 |
 | long story | 858 |
 | next long story title | 4 |
@@ -354,7 +354,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3724-3: She took Grandpa's phone and pressed 9, 1, 1. [calm, steady] A calm voice asked what was wrong. My name is Ruby, she said, and my grandpa fell and hurt his leg. Then she said the street and the house number.
 - S3724-4: Stay on the phone, said the voice, and Ruby did. She held Grandpa's hand. [a siren far off, coming closer] Soon a siren came up the street, and two helpers knocked.
 - S3724-5: They wrapped Grandpa's leg and lifted him onto a bed with wheels. One of them sat with Ruby until Mom came home. [warmly] You did everything right, she said.
-- S3724-6: Grandpa came home with a cast and a story. Ruby wore her helmet every ride after that, strap snug.
+- S3724-6: [warmly] Grandpa came home with a cast and a story. Ruby wore her helmet every ride after that, strap snug.
 - S3724-7: [slowly, warmly] When someone is badly hurt, tell a grown-up or call 911. Say your name, what happened and where you are, and stay on the phone.
 
 ### No thank you (S3729, my-space-and-my-no)
@@ -3642,12 +3642,12 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### A snake for Grandpa (S4662, paint-clay-and-crayons)
 
-- S4662-1: [warmly] Albie wanted to make a snake that Grandpa could hold in his hand. [calmly] On the table sat wet paint, a crayon and a lump of clay.
-- S4662-2: [cheerful] First Albie swished the paint with a big brush. [delighted] A long green snake spread out wide across his paper!
+- S4662-1: [warmly] Corbin wanted to make a snake that Grandpa could hold in his hand. [calmly] On the table sat wet paint, a crayon and a lump of clay.
+- S4662-2: [cheerful] First Corbin swished the paint with a big brush. [delighted] A long green snake spread out wide across his paper!
 - S4662-3: [calmly] He tried to pick it up right away. [gasps] Oh no! [surprised] The snake smeared, and his fingers came up green.
-- S4662-4: [in a low, kind voice, gently] Wet paint smears, said Grandpa, [calmly] and he wiped Albie's fingers. So Albie picked up the crayon.
-- S4662-5: [calmly] His crayon snake was a small, dry line. Albie touched it with one finger, and it did not smear. [puzzled] But it would not come up off the paper!
-- S4662-6: [pause] [slowly] Albie looked at the lump of clay. [calmly] He squeezed it, and it felt soft. [drawn out] So he rolled it in his hands, and he kept rolling until it grew long, long, long.
+- S4662-4: [in a low, kind voice, gently] Wet paint smears, said Grandpa, [calmly] and he wiped Corbin's fingers. So Corbin picked up the crayon.
+- S4662-5: [calmly] His crayon snake was a small, dry line. Corbin touched it with one finger, and it did not smear. [puzzled] But it would not come up off the paper!
+- S4662-6: [pause] [slowly] Corbin looked at the lump of clay. [calmly] He squeezed it, and it felt soft. [drawn out] So he rolled it in his hands, and he kept rolling until it grew long, long, long.
 - S4662-7: [cheerful] Then he picked his snake up with both hands, and he said, Hold out your hand, Grandpa!
 - S4662-8: [calmly] Grandpa held the clay snake, and it kept its shape. [in a low, kind voice, delighted] I can hold this one! he said.
 - S4662-9: [slowly, warmly] Paint spreads out wide, clay keeps the shape we press, and a crayon makes a dry line. We pick the one that does what we want!
@@ -3679,13 +3679,13 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### Two moons (S4677, make-it-and-tell-it)
 
-- S4677-1: [warmly] Jessamy pressed soft clay with her hands until it was round and flat. [calmly] Beside her, her cousin swished a brush of wet paint across his blue paper.
-- S4677-2: [curious] What did you make? asked Jessamy, and her cousin said that it was the moon.
-- S4677-3: [calmly] Jessamy frowned. [in a high, firm voice, upset] That is not the moon, she said, because I made the moon, and mine is clay!
-- S4677-4: [calmly] Grandma came to look, and she did not pick one. She asked, [in a soft, warm voice, gently] How did you make it, Jessamy?
-- S4677-5: [in a high, firm voice, proud] I pressed soft clay with my hands, and I made it round and flat, said Jessamy. [in a soft, warm voice, curious] And why did you choose the moon? asked Grandma. [in a high, firm voice, thoughtful] I saw it from my bed last night, said Jessamy.
+- S4677-1: [warmly] Marguerite pressed soft clay with her hands until it was round and flat. [calmly] Beside her, her cousin swished a brush of wet paint across his blue paper.
+- S4677-2: [curious] What did you make? asked Marguerite, and her cousin said that it was the moon.
+- S4677-3: [calmly] Marguerite frowned. [in a high, firm voice, upset] That is not the moon, she said, because I made the moon, and mine is clay!
+- S4677-4: [calmly] Grandma came to look, and she did not pick one. She asked, [in a soft, warm voice, gently] How did you make it, Marguerite?
+- S4677-5: [in a high, firm voice, proud] I pressed soft clay with my hands, and I made it round and flat, said Marguerite. [in a soft, warm voice, curious] And why did you choose the moon? asked Grandma. [in a high, firm voice, thoughtful] I saw it from my bed last night, said Marguerite.
 - S4677-6: [calmly] Then her cousin had his turn. [in a quiet, steady voice, proud] I used a brush and wet paint, he said. I chose the moon because it shines at night.
-- S4677-7: [pause] [slowly] Jessamy looked at his round, white moon for a long time. Then she looked at her own.
+- S4677-7: [pause] [slowly] Marguerite looked at his round, white moon for a long time. Then she looked at her own.
 - S4677-8: [in a high, firm voice, amazed] We had the same idea, she said, and we made it two ways! [in a high, firm voice, cheerful] Both ways are right.
 - S4677-9: [slowly, warmly] Think of an idea, make it, and then tell what it is, how you made it and why you chose it.
 
@@ -3703,14 +3703,14 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### You saw my dots! (S4687, ask-about-the-art)
 
-- S4687-1: [warmly] Fumiko's friend held up his new painting. [calmly] It was a big blue fish, and it had little green dots all along its back.
-- S4687-2: [in a clear, light voice, cheerful] I like it, said Fumiko. [gently] Her friend gave a small shrug, and he said that everybody says that.
-- S4687-3: [slowly] So Fumiko looked again, without hurrying.
+- S4687-1: [warmly] Setsuko's friend held up his new painting. [calmly] It was a big blue fish, and it had little green dots all along its back.
+- S4687-2: [in a clear, light voice, cheerful] I like it, said Setsuko. [gently] Her friend gave a small shrug, and he said that everybody says that.
+- S4687-3: [slowly] So Setsuko looked again, without hurrying.
 - S4687-4: [in a clear, light voice, warmly] I like the little green dots on its back, she said. [calmly] Her friend's whole face lit up, and he said, [in a soft, husky voice, delighted] You saw my dots!
-- S4687-5: [pause] [calmly] Fumiko leaned closer. [amazed] Each dot was so round! [slowly] She looked and looked, but looking could not tell her how he had done it.
+- S4687-5: [pause] [calmly] Setsuko leaned closer. [amazed] Each dot was so round! [slowly] She looked and looked, but looking could not tell her how he had done it.
 - S4687-6: [curious] So she asked him, How did you make the dots?
 - S4687-7: [in a soft, husky voice, proud] With my finger! he said. I dipped it in the green paint, and I pressed it down, one dot at a time.
-- S4687-8: [calmly] Their teacher set out fresh paper and the green paint. [cheerful] Fumiko dipped one finger, and she pressed a round dot of her own.
+- S4687-8: [calmly] Their teacher set out fresh paper and the green paint. [cheerful] Setsuko dipped one finger, and she pressed a round dot of her own.
 - S4687-9: [slowly, warmly] First we look, and we name a thing we like. Then we ask the artist, because looking cannot show us everything!
 
 ### The cushion train (S4692, tools-that-help-us-learn)
@@ -3789,15 +3789,15 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### Guess my story (S4722, act-out-our-story)
 
-- S4722-1: [in a light, lively voice, excited] Guess my story! said Oksana, [calmly] and she hopped across the rug. Her aunt watched from the sofa.
-- S4722-2: [in a low, merry voice, curious] Are you a rabbit? asked her aunt. Are you a frog? [in a light, lively voice, amused] No and no, said Oksana, [calmly] and she stopped hopping.
+- S4722-1: [in a light, lively voice, excited] Guess my story! said Ludmila, [calmly] and she hopped across the rug. Her aunt watched from the sofa.
+- S4722-2: [in a low, merry voice, curious] Are you a rabbit? asked her aunt. Are you a frog? [in a light, lively voice, amused] No and no, said Ludmila, [calmly] and she stopped hopping.
 - S4722-3: [pause] [in a light, lively voice, puzzled] I do not know who I am, she said. My story needs a who! [calmly] She thought hard, and picked a bear.
-- S4722-4: [slowly] So Oksana walked like a bear, slow and heavy. [in a low, merry voice, delighted] You are a bear! said her aunt. But where is this bear?
-- S4722-5: [in a light, lively voice, surprised] Oh, said Oksana, my story needs a where, too. And something has to happen! [calmly] She made up the rest in her head.
+- S4722-4: [slowly] So Ludmila walked like a bear, slow and heavy. [in a low, merry voice, delighted] You are a bear! said her aunt. But where is this bear?
+- S4722-5: [in a light, lively voice, surprised] Oh, said Ludmila, my story needs a where, too. And something has to happen! [calmly] She made up the rest in her head.
 - S4722-6: [calmly] The bear stepped into something and sat down, and she scrubbed her arms. [surprised] All at once her hands flew open, and her eyes and her mouth went wide.
 - S4722-7: [sadly] She looked all around her, and then her head hung down.
 - S4722-8: [in a low, merry voice, excited] I know! said her aunt. A bear was in the bathtub, and her soap slipped away. She was surprised, and then she was sad!
-- S4722-9: [calmly] Oksana clapped. [in a light, lively voice, delighted] You got my whole story, and the bear did not say one word!
+- S4722-9: [calmly] Ludmila clapped. [in a light, lively voice, delighted] You got my whole story, and the bear did not say one word!
 - S4722-10: [slowly, warmly] Who is it about? Where is it? What happens? When you have all three, you have a story to act out!
 
 ### What does a robin eat? (S4727, look-it-up-together)
@@ -3928,7 +3928,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 ### Wait for me, ball! (S4777, playground-rules)
 
 - S4777-1: [cheerful] Emrys kicked his big red ball at the playground. [calmly] It rolled, and it rolled, right past the swing.
-- S4777-2: [calmly] A big girl was on that swing, [slowly] and she went back and forth, up high and down low.
+- S4777-2: [calmly] A big girl was on that swing, and she went back and forth, up high and down low.
 - S4777-3: [in a small, breathy voice, worried] My ball! cried Emrys, [calmly] and off he went after it. Grandma came along right beside him.
 - S4777-4: [calmly] Then he saw a shadow on the ground. [surprised] Swish, swish! [calmly] The swing's shadow went back and forth across his way.
 - S4777-5: [pause] [slowly] Emrys stopped, far back, and he looked at the swing. [in a small, breathy voice, surprised] It is still moving, he said, and the way is not clear!
@@ -3940,10 +3940,10 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### Grandma's train (S4782, safe-all-over-school)
 
-- S4782-1: [warmly] Calliope and Grandpa came to meet Grandma's train, [calmly] and Calliope had never been to a train station before.
+- S4782-1: [warmly] Calliope and Grandpa came to meet Grandma's train, and Calliope had never been to a train station before.
 - S4782-2: [in a high, clear voice, excited] I want to see it come! she said. [calmly] She held Grandpa's hand, and they walked toward the tracks.
-- S4782-3: [calmly] Then her toes came to a long yellow line, [curious] but nobody had told her the rule for this place.
-- S4782-4: [pause] [slowly] So Calliope stopped, and she asked herself, [in a high, clear voice, curious] what could go wrong here?
+- S4782-3: [calmly] Then her toes came to a long yellow line, but nobody had told her the rule for this place.
+- S4782-4: [pause] [slowly] So Calliope stopped. [in a high, clear voice, curious] What could go wrong here? she asked herself.
 - S4782-5: [calmly] She remembered the bus line at school. [in a high, clear voice, thoughtful] A bus is big, she thought, and it comes close. [in a high, clear voice, amazed] A train is even bigger!
 - S4782-6: [in a high, clear voice, thoughtful] Over the line, I could be too close to the train, she said. [in a high, clear voice, sure of herself] So I wait behind the line, and I hold your hand.
 - S4782-7: [warmly] Grandpa squeezed her hand. [a train rushing past] Whoosh! [excited] The train rushed in, and its wind tugged at her red coat.

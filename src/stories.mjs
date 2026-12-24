@@ -11780,6 +11780,83 @@ STORIES['healthy-every-day'] = {
   ],
 };
 // End of pass PP (writer WC).
+// Pass PP (fixer and writer FS): two module stories for engineer PC5's two lessons, Playground rules and Safe all over school.
+// Pass PP (writer FS). Wait for me, ball! (playground-rules): look first, and wait until the way is clear, the lesson's idea
+// in a new scene (the lesson's own child is Ximena, at the slide with her dad, in its painting, P318). A boy's big red ball
+// rolls past a moving swing. He sees the swing's shadow cross his way, stops far back by himself, looks, waits until the
+// swing has stopped and the big girl has got off and walked away, as the lesson's swing rules say, and then walks by. His
+// grandma is right beside him from first to last, where she can see him, and she tells him nothing. Cares: a big ball, soft
+// ground, a wide clear space between the boy and the swing in every picture, nobody running at the swing. Emrys is a one-off
+// of this story, and the big girl has no name.
+STORIES['playground-rules'] = {
+  about: 'a big red ball that rolls past a moving swing, a shadow that goes swish, and a boy who looks first',
+  more: [{ serial: 'S4778', after: 2, alt: 'The boy hurrying after his rolling red ball with both arms out, his grandma right beside him' }, { serial: 'S4779', after: 4, alt: 'The boy standing still, far back from the moving swing, looking at it, the swing\'s shadow on the ground in front of him, his grandma beside him' }, { serial: 'S4780', after: 6, alt: 'The swing hanging still and empty, the big girl walking away from it, the boy and his grandma still far back' }, { serial: 'S4781', after: 8, alt: 'The boy holding his big red ball in both arms, his grandma hugging him, the empty swing hanging still behind them' }],
+  title: 'Wait for me, ball!', art: 'S4777', cast: [],
+  alt: 'A small boy kicking a big red ball on the grass at a playground, his grandma beside him, a big girl on a swing far behind them',
+  words: [
+    'Emrys kicked his big red ball at the playground. It rolled, and it rolled, right past the swing.',
+    'A big girl was on that swing. Back and forth she went, up high and down low.',
+    'My ball! cried Emrys, and off he went after it. Grandma came along right beside him.',
+    'Then he saw a shadow on the ground. Swish, swish! The swing\'s shadow went back and forth across his way.',
+    'Emrys stopped, far back, and he looked at the swing. It was still moving. The way was not clear!',
+    'Wait for me, ball! he called. Waiting was hard, and his toes wiggled in his shoes.',
+    'Soon the big girl let her swing slow down. Slower, slower, stop! She got off, and she walked away.',
+    'Now the way was clear. Emrys walked by the swing, and he picked up his ball.',
+    'I looked first, Grandma! he said. And I waited until the swing stopped. Grandma gave him a big hug.',
+    'Look first! We stay back from a moving swing, and we wait until the way is clear.',
+  ],
+  audio: [
+    '[cheerful] Emrys kicked his big red ball at the playground. [calmly] It rolled, and it rolled, right past the swing.',
+    '[calmly] A big girl was on that swing. [slowly] Back and forth she went, up high and down low.',
+    '[in a small, breathy voice, worried] My ball! cried Emrys, [calmly] and off he went after it. Grandma came along right beside him.',
+    '[calmly] Then he saw a shadow on the ground. [surprised] Swish, swish! [calmly] The swing\'s shadow went back and forth across his way.',
+    '[pause] [slowly] Emrys stopped, far back, and he looked at the swing. [calmly] It was still moving. The way was not clear!',
+    '[in a small, breathy voice, eager] Wait for me, ball! he called. [gently] Waiting was hard, and his toes wiggled in his shoes.',
+    '[calmly] Soon the big girl let her swing slow down. [slowly] Slower, slower, stop! [calmly] She got off, and she walked away.',
+    '[warmly] Now the way was clear. [cheerful] Emrys walked by the swing, and he picked up his ball.',
+    '[in a small, breathy voice, proud] I looked first, Grandma! he said. And I waited until the swing stopped. [warmly] Grandma gave him a big hug.',
+    '[slowly, warmly] Look first! We stay back from a moving swing, and we wait until the way is clear.',
+  ],
+};
+// Pass PP (writer FS). Grandma's train (safe-all-over-school): every rule has a reason, and in a new place a child can
+// stop, ask what could go wrong, and find the rule, the lesson's idea in a new scene (the lesson's own child is Yosef, in
+// the school hall with his teacher, in its painting, P319). A train station is a place the lesson never names. Calliope
+// asks the lesson's own question by herself, remembers the bus line at school, where a big bus comes close, and works out
+// the rule for the long yellow line: behind it, and holding her grandpa's hand, until the train has stopped. On the stairs
+// she asks again and holds the rail, the lesson's own rule for stairs. Her grandpa holds her hand from first to last and
+// tells her nothing. Cares: a grown-up's hand in hers in every picture, both of them well behind the line when the train
+// comes in, no sign with letters. Calliope is a one-off of this story.
+STORIES['safe-all-over-school'] = {
+  about: 'a train station a girl has never seen, a long yellow line that nobody has told her about, and the question that finds its rule',
+  more: [{ serial: 'S4783', after: 2, alt: 'The girl stopped with her toes just behind a long yellow line on the platform, looking down at it, her grandpa holding her hand' }, { serial: 'S4784', after: 5, alt: 'The girl looking up at her grandpa and holding his hand tight, one finger pointing down at the yellow line in front of her toes' }, { serial: 'S4785', after: 6, alt: 'A train coming in beside the platform, the girl and her grandpa hand in hand behind the yellow line, the girl laughing as the wind tugs her coat' }, { serial: 'S4786', after: 8, alt: 'The girl going down a wide stairway with one hand on the rail, her grandma and her grandpa right beside her' }],
+  title: 'Grandma\'s train', art: 'S4782', cast: [],
+  alt: 'A small girl and her grandpa walking hand in hand onto a train station platform, the girl pointing ahead, a long yellow line along the platform',
+  words: [
+    'Calliope and Grandpa came to meet Grandma\'s train. Calliope had never been to a train station before.',
+    'I want to see it come! she said. She held Grandpa\'s hand, and they walked toward the tracks.',
+    'Then her toes came to a long yellow line. Nobody had told her the rule for this place.',
+    'So Calliope stopped, and she thought. What could go wrong here?',
+    'She remembered the bus line at school. A bus is big, and it comes close. A train is even bigger!',
+    'Over the line, I could be too close to the train, she said. So I wait behind the line, and I hold your hand.',
+    'Grandpa squeezed her hand. Whoosh! The train rushed in, and its wind tugged at her red coat.',
+    'They waited until the train stopped. Then the doors slid open, and there was Grandma!',
+    'On the way out they came to some stairs. What could go wrong here? asked Calliope. My foot could slip! So she held the rail.',
+    'Every rule has a reason. In a new place, stop and think about what could go wrong. Then you can find the rule!',
+  ],
+  audio: [
+    '[warmly] Calliope and Grandpa came to meet Grandma\'s train. [calmly] Calliope had never been to a train station before.',
+    '[in a high, clear voice, excited] I want to see it come! she said. [calmly] She held Grandpa\'s hand, and they walked toward the tracks.',
+    '[calmly] Then her toes came to a long yellow line. [curious] Nobody had told her the rule for this place.',
+    '[pause] [slowly] So Calliope stopped, and she thought. [curious] What could go wrong here?',
+    '[calmly] She remembered the bus line at school. [thoughtful] A bus is big, and it comes close. [amazed] A train is even bigger!',
+    '[in a high, clear voice, thoughtful] Over the line, I could be too close to the train, she said. [in a high, clear voice, sure of herself] So I wait behind the line, and I hold your hand.',
+    '[warmly] Grandpa squeezed her hand. [a train rushing past] Whoosh! [excited] The train rushed in, and its wind tugged at her red coat.',
+    '[calmly] They waited until the train stopped. [joyful] Then the doors slid open, and there was Grandma!',
+    '[calmly] On the way out they came to some stairs. [in a high, clear voice, curious] What could go wrong here? asked Calliope. [in a high, clear voice, sure of herself] My foot could slip! [calmly] So she held the rail.',
+    '[slowly, warmly] Every rule has a reason. In a new place, stop and think about what could go wrong. Then you can find the rule!',
+  ],
+};
+// End of pass PP (writer FS).
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

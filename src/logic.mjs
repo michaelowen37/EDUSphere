@@ -17221,26 +17221,33 @@ function COUNTING_MODULES() { return [
     needsTouch: true,
     lesson: {
       // Full standard (pass JW): the questions ask all ten numbers, so the lesson traces all ten, each told the way the app draws
-      // it (TRACE_LETTERS): 3 has a flat top and 8 starts in the middle.
-      paragraphs: ['Every number has its own shape, and each one starts at its own dot. Put your finger on the dot and follow the arrow, and the number draws itself.', 'Some numbers are made of straight lines, like 1, 4 and 7. Zero goes around. The others mix lines and curves, like 2, 3, 5, 6, 8 and 9.', 'Go slowly, and keep your finger on the screen until the number is done. A finger works, and so does a stylus.'],
-      keyIdea: 'Start at the dot. Follow the arrow. That draws the number.',
-      example: { kind: 'trace', text: '3', caption: 'Across the top, in to the middle, then around the bottom. That is 3.' },
+      // it (TRACE_LETTERS). Since pass QQ 1, 3, 4, 5 and 8 go the way handwriting programs teach them (EARMARKS A32), and the lesson
+      // reads as well as writes: a written number tells how many (TEKS K.2B, read and represent), so two of its five questions show a
+      // number the voice does not say. It also says why a printed 1 or 4 can look a little different from the one a finger draws.
+      paragraphs: ['Every number has its own shape, and each one starts at its own dot. Put your finger on the dot and follow the arrow, and the number draws itself.', 'Some numbers are made of straight lines, like 1, 4 and 7. Zero goes around. The others mix lines and curves, like 2, 3, 5, 6, 8 and 9.', 'Go slowly, and keep your finger on the screen until the line is done. Four and five need one lift, and then a second line. A finger works, and so does a stylus.', 'A written number tells how many. When you see a 4, you can find four dots, count four steps or give a friend four crayons. Printed numbers can look a little different from yours, and they mean the same.'],
+      keyIdea: 'Start at the dot and follow the arrow to draw the number. A written number tells how many.',
+      example: { kind: 'trace', text: '3', caption: 'Around to the middle, then around again to the bottom. That is 3.' },
       script: [
         { say: 'Every number starts at its own dot. Zero starts at the top, goes around to the left, down and all the way back up. That is 0.', show: { kind: 'trace', text: '0' } },
-        { say: 'One goes a little way up to the top, then straight down. That is 1.', show: { kind: 'trace', text: '1' } },
+        { say: 'One starts at the top and goes straight down. That is 1.', show: { kind: 'trace', text: '1' } },
         { say: 'Two goes up and around, slants down to the bottom, then goes across. That is 2.', show: { kind: 'trace', text: '2' } },
-        { say: 'Three goes across the top, slants in to the middle, then goes around the bottom. That is 3.', show: { kind: 'trace', text: '3' } },
-        { say: 'Four slants down and goes across. Then lift your finger, start at the top again and go straight down. That is 4.', show: { kind: 'trace', text: '4' } },
-        { say: 'Five goes across the top, then down, then around its round belly. That is 5.', show: { kind: 'trace', text: '5' } },
+        { say: 'Three starts at the top. It curves around to the middle, then curves around again to the bottom. That is 3.', show: { kind: 'trace', text: '3' } },
+        { say: 'Four goes down a little way, then across. Lift your finger. Start at the top again and go straight down. That is 4.', show: { kind: 'trace', text: '4' } },
+        { say: 'Five goes down a little way, then around its round belly. Lift your finger, and give it a flat hat across the top. That is 5.', show: { kind: 'trace', text: '5' } },
         { say: 'Six curves down to the bottom, then goes around to make a loop. That is 6.', show: { kind: 'trace', text: '6' } },
         { say: 'Seven goes across the top, then slants down. That is 7.', show: { kind: 'trace', text: '7' } },
-        { say: 'Eight starts in the middle. It goes up and around the top, then down and around the bottom. That is 8.', show: { kind: 'trace', text: '8' } },
+        { say: 'Eight starts at the top. It curves one way, then the other, like a snake, and climbs back up to its start. That is 8.', show: { kind: 'trace', text: '8' } },
         { say: 'Nine goes around to make a circle at the top, then a line down. That is 9.', show: { kind: 'trace', text: '9' } },
-        { say: 'Find the dot, follow the arrow, and keep your finger down until the number is done.', show: { kind: 'trace', text: '5' } },
+        { say: 'Find the dot and follow the arrow. Four and five need one lift, so look for the next dot.', show: { kind: 'trace', text: '4' } },
+        { say: 'In a book, a 1 can wear a small flag, and a 4 can be closed at the top. They are still one and four.', show: { kind: 'pair', a: { kind: 'letters', text: '1' }, b: { kind: 'letters', text: '4' } } },
+        { say: 'Ten is written with two numbers side by side, a one and then a zero. That is 10.', show: { kind: 'letters', text: '10' } },
+        { say: 'A written number tells how many. This number is six, so the group that shows this number has six dots.', show: { kind: 'pair', a: { kind: 'letters', text: '6' }, b: { kind: 'dots', count: 6 } } },
+        { say: 'Does this number tell how many dots there are? The number is three, and there are five dots. No, they do not match.', show: { kind: 'pair', a: { kind: 'letters', text: '3' }, b: { kind: 'dots', count: 5 } } },
+        { say: 'Your turn, with a grown-up. Draw a number in the air with your finger, and ask which number it is.', show: { kind: 'trace', text: '2' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2B in part (read, write, and represent whole numbers from 0 to at least 20 with and without objects or pictures; this lesson teaches writing each digit from 0 to 9, and leaves out reading and representing a number, and the numbers from 10 to 20) and Common Core K.CC.A.3 (write numbers from 0 to 20).'],
-    generators: ['kn-trace-number', 'kn-trace-number', 'kn-trace-number', 'kn-trace-number', 'kn-trace-number'],
+    sources: ['Aligned with Texas TEKS K.2B in part (read, write, and represent whole numbers from 0 to at least 20 with and without objects or pictures; this lesson teaches writing each number from 0 to 9, reading the numbers 1 to 9, and matching each to a group of dots, and leaves out tracing and representing the numbers from 10 to 20) and Common Core K.CC.A.3 in part (write numbers from 0 to 20 and represent a number of objects with a written numeral; this lesson teaches 0 to 9, and leaves out 10 to 20).'],
+    generators: ['kn-trace-number', 'kn-trace-number', 'kn-trace-number', 'tn-read', 'tn-tells'],
   },
   {
     id: 'one-more-one-less',
@@ -17250,8 +17257,9 @@ function COUNTING_MODULES() { return [
     requires: ['count-to-10'],
     lesson: {
       // Full standard (pass JW): one more as the next number you say and one less as the number just before, shown with dots
-      // and then said as neighbors, which is how the questions ask it.
-      paragraphs: ['When you count, every number has a neighbor on each side. Four comes right after three and right before five.', 'One more is the next number you say. Put one more dot with four dots, count them, and you get five. So one more than four is five.', 'One less is the number you say just before. Take one dot away from five dots, and four are left. So one less than five is four.', 'You can count on to find one more and count back to find one less, without counting the whole group again.'],
+      // and then said as neighbors, which is how the questions ask it. Since pass QQ it also says what goes wrong (saying the start
+      // number again, or going two steps), reaches both ends (ten, and zero), and asks which step happened, one more or one less.
+      paragraphs: ['When you count, every number has a neighbor on each side. Four comes right after three and right before five.', 'One more is the next number you say. Put one more dot with four dots, count them, and you get five. So one more than four is five.', 'One less is the number you say just before. Take one dot away from five dots, and four are left. So one less than five is four.', 'You can count on to find one more and count back to find one less, without counting the whole group again.', 'It works for every number. One more than nine is ten, and one less than one is zero. Take just one step. Six is where you start, seven is one more, and eight is too far.'],
       keyIdea: 'One more is the next number you say. One less is the number just before.',
       example: { kind: 'dots', count: 5, caption: 'Four dots and one more. That makes five.' },
       script: [
@@ -17260,11 +17268,19 @@ function COUNTING_MODULES() { return [
         { say: 'One more is always the next number you say when you count. After four comes five.', show: { kind: 'dots', count: 5 } },
         { say: 'Now take one dot away. Five dots become four. One less than five is four.', show: { kind: 'dots', count: 4 } },
         { say: 'One less is the number you say just before. Before five comes four.', show: { kind: 'dots', count: 4 } },
-        { say: 'So five has a neighbor on each side. Four is one less, and six is one more.', show: { kind: 'dots', count: 5 } },
+        { say: 'So five has a neighbor on each side. Four is one less, and six is one more.', show: { kind: 'numberline', from: 0, to: 10, marks: [5, 4, 6] } },
+        { say: 'It works for every number. What is one more than nine? Ten, because ten comes right after nine.', show: { kind: 'numberline', from: 0, to: 10, marks: [9, 10] } },
+        { say: 'What is one less than one? Take away the only one, and none are left. That is zero.', show: { kind: 'numberline', from: 0, to: 10, marks: [1, 0] } },
+        { say: 'Do not say the same number again. Six is where you start. One more than six is seven.', show: { kind: 'numberline', from: 0, to: 10, marks: [6, 7] } },
+        { say: 'Take just one step. From six, eight is too far, because eight is two more.', show: { kind: 'numberline', from: 0, to: 10, marks: [6, 8] } },
+        { say: 'Now find the group with one more than three. After three comes four, so look for four dots.', show: { kind: 'pair', stack: true, a: { kind: 'dots', count: 3 }, b: { kind: 'dots', count: 4 } } },
+        { say: 'Mia had six blocks. Now she has seven blocks. Is that one more, or one less? Seven comes after six, so it is one more.', show: { kind: 'pair', stack: true, a: { kind: 'things', name: 'block', count: 6 }, b: { kind: 'things', name: 'block', count: 7 } } },
+        { say: 'Leo had six blocks. Now he has five blocks. Five comes just before six, so it is one less.', show: { kind: 'pair', stack: true, a: { kind: 'things', name: 'block', count: 6 }, b: { kind: 'things', name: 'block', count: 5 } } },
+        { say: 'Your turn, with a grown-up. Your grown-up says a number, and you say one more. Then trade, and say one less.', show: { kind: 'numberline', from: 0, to: 10, marks: [] } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2F in part (generate a number that is one more than or one less than another number up to at least 20; this lesson teaches one more and one less, by the next number and the number just before, up to 10, and leaves out the numbers past 10) and K.2A in part (count forward and backward to at least 20 with and without objects; this lesson teaches counting on and counting back by one, with dots and without them, up to 10, and leaves out the numbers past 10) and Common Core K.CC.A.2 (count forward beginning from a given number).'],
-    generators: ['km-one-more', 'km-one-less', 'km-one-more-pic', 'km-one-less-pic', 'km-which-neighbour'],
+    sources: ['Aligned with Texas TEKS K.2F in part (generate a number that is one more than or one less than another number up to at least 20; this lesson teaches one more and one less, by the next number and the number just before, up to 10, and leaves out the numbers past 10) and K.2A in part (count forward and backward to at least 20 with and without objects; this lesson teaches counting on and counting back by one, with dots and without them, up to 10, and leaves out the numbers past 10) and Common Core K.CC.A.2 in part (count forward beginning from a given number within the known sequence; this lesson teaches the next number after any number to 9, and leaves out counting on from past 10).'],
+    generators: ['km-one-more', 'km-one-less', 'km-one-more-pic', 'km-one-less-pic', 'km-which-neighbour', 'km-more-or-less'],
   },
   {
     id: 'joining-and-taking-away',
@@ -17374,21 +17390,29 @@ function COUNTING_MODULES() { return [
     requires: ['count-to-10'],
     lesson: {
       // Full standard (pass JX): the lesson named ten to fifty while its questions run to one hundred and ask what comes
-      // before a ten; it now says every ten, counts back, and says a jump is always ten, never one (a wrong choice is 41).
-      paragraphs: ['When things come in groups of ten, counting by tens is a fast way to count them. Each group adds ten more, so the numbers go ten, twenty, thirty, forty, fifty.', 'Keep going and the tens reach one hundred. Sixty, seventy, eighty, ninety, one hundred. Ten groups of ten make one hundred.', 'You can start at any ten. Going forward adds ten and going back takes ten away, so after forty comes fifty and before seventy comes sixty. Each jump is ten, never one.'],
+      // before a ten; it now says every ten, counts back, and says a jump is always ten, never one (a wrong choice is 41). Since pass
+      // QQ it shows the written tens the questions answer in, and the pattern in their names and digits: sixty starts like six, every
+      // ten ends in zero, and the first number tells how many groups.
+      paragraphs: ['When things come in groups of ten, counting by tens is a fast way to count them. Each group adds ten more, so the numbers go ten, twenty, thirty, forty, fifty.', 'Keep going and the tens reach one hundred. Sixty, seventy, eighty, ninety, one hundred. Ten groups of ten make one hundred.', 'You can start at any ten. Going forward adds ten and going back takes ten away, so after forty comes fifty and before seventy comes sixty. Each jump is ten, never one.', 'The tens follow a pattern. Six, sixty. Seven, seventy. Every number you say by tens ends in a zero, and the number in front tells how many groups of ten there are, so 60 is six tens.'],
       keyIdea: 'Count by tens, adding ten each jump. 10, 20, 30, 40, 50, 60, 70, 80, 90, 100.',
       example: { kind: 'tens', count: 3, caption: 'Ten, twenty, thirty. Three groups of ten make thirty.' },
       script: [
         { say: 'Here is a group of ten. When things come in groups of ten, we can count them by tens.', show: { kind: 'tens', count: 1 } },
-        { say: 'Count the groups by tens. Ten, twenty, thirty. Three groups of ten make thirty.', show: { kind: 'tens', count: 3 } },
+        { say: 'Count by tens. How many are there? Ten, twenty, thirty. Three groups of ten make thirty.', show: { kind: 'tens', count: 3 } },
+        { say: 'Thirty is written with a three and a zero. The three tells how many groups of ten.', show: { kind: 'pair', a: { kind: 'tens', count: 3 }, b: { kind: 'letters', text: '30' } } },
         { say: 'Each jump adds ten more, so the numbers go ten, twenty, thirty, forty, fifty.', show: { kind: 'tens', count: 5 } },
-        { say: 'Keep going. Sixty, seventy, eighty, ninety, one hundred. Ten groups of ten make one hundred.', show: { kind: 'tens', count: 10 } },
+        { say: 'How many groups of ten make fifty? Five groups, because fifty is written with a five in front.', show: { kind: 'pair', a: { kind: 'tens', count: 5 }, b: { kind: 'letters', text: '50' } } },
+        { say: 'Listen to the pattern. Six, sixty. Seven, seventy. Eight, eighty. Nine, ninety. The start sounds the same.', show: { kind: 'pair', a: { kind: 'letters', text: '6' }, b: { kind: 'letters', text: '60' } } },
+        { say: 'Keep going. Sixty, seventy, eighty, ninety, one hundred. Ten groups of ten make one hundred.', show: { kind: 'pair', a: { kind: 'tens', count: 10 }, b: { kind: 'letters', text: '100' } } },
+        { say: 'Every number you say by tens is written with a zero at the end. Look for the zero.', show: { kind: 'pair', a: { kind: 'letters', text: '20' }, b: { kind: 'letters', text: '70' } } },
         { say: 'To go back, take ten away. Before seventy comes sixty, and before thirty comes twenty.', show: { kind: 'tens', count: 6 } },
-        { say: 'You can start at any ten. Each jump is ten, never one, so after forty comes fifty, not forty-one.', show: { kind: 'tens', count: 4 } },
+        { say: 'You can start at any ten. Count by tens from thirty. Thirty, forty, and what comes next? Fifty.', show: { kind: 'tens', count: 5 } },
+        { say: 'Each jump is ten, never one, so after forty comes fifty, not forty-one.', show: { kind: 'tens', count: 4 } },
+        { say: 'Your turn, with a grown-up. Take turns holding up ten fingers, and count by tens together to one hundred.', show: { kind: 'fingers', count: 10 } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.5 in part (recite numbers up to at least 100 by ones and tens beginning with any given number; this lesson teaches counting by tens to 100, starting from any ten, and leaves out counting by ones and saying the numbers aloud) and Common Core K.CC.A.1 (count to 100 by ones and by tens).'],
-    generators: ['kt-next-ten', 'kt-how-many-tens', 'kt-tap-tens', 'kt-before-ten', 'kt-count-on'],
+    sources: ['Aligned with Texas TEKS K.5 in part (recite numbers up to at least 100 by ones and tens beginning with any given number; this lesson teaches counting by tens to 100, starting from any ten, and leaves out counting by ones and saying the numbers aloud) and Common Core K.CC.A.1 in part (count to 100 by ones and by tens; this lesson teaches counting by tens, and leaves out counting by ones).'],
+    generators: ['kt-next-ten', 'kt-how-many-tens', 'kt-tap-tens', 'kt-before-ten', 'kt-count-on', 'kt-how-many-groups'],
   },
   {
     id: 'longer-and-heavier',
@@ -17525,24 +17549,30 @@ function COUNTING_MODULES() { return [
       // kindergarten lesson named the coins. Each coin is told apart the way a five-year-old can, by color, size and edge
       // (a penny is copper colored with a smooth edge; a nickel is silver colored, thick and smooth edged, bigger than a
       // penny; a dime is the smallest, thin, with a reeded edge; a quarter is the biggest, reeded), with its value as extra
-      // context, and the surprise that the smallest coin is not worth the least. Every fact checked against the U.S. Mint.
-      paragraphs: ['A coin is a small, round piece of metal money. In the United States you will meet four coins most, a penny, a nickel, a dime and a quarter. A penny is the only brown one, the color of copper, and its edge is smooth. A penny is worth one cent.', 'A nickel is silver colored and thick, with a smooth edge, and it is bigger than a penny. A nickel is worth five cents. A dime is the smallest coin of all, thin and silver colored, with tiny ridges all around its edge. Small does not mean worth little. A dime is worth ten cents, more than a nickel, even though it is smaller.', 'A quarter is the biggest of the four, silver colored, and its edge has ridges, the same as a dime. A quarter is worth twenty-five cents. Most coins have a face on the front. Abraham Lincoln is on the penny, and George Washington is on most quarters. They were presidents long ago. Some new quarters show other faces.', 'To tell the coins apart, look and feel. Brown means a penny. The smallest coin is the dime. The biggest coin is the quarter. Silver, smooth around the edge and bigger than a penny means the nickel.'],
+      // context, and the surprise that the smallest coin is not worth the least. Every fact checked against the U.S. Mint. Since pass QQ
+      // the last line's flow of printed words, which no child here can read, is two lines with coins beside them; the painting of the four
+      // real coins (P43) stands on the line about their faces, which the app's own coins do not draw; and five banks ask five things.
+      paragraphs: ['A coin is a small, round piece of metal money. In the United States you will meet four coins most, a penny, a nickel, a dime and a quarter. A penny is the only brown one, the color of copper, and its edge is smooth. A penny is worth one cent.', 'A nickel is silver colored and thick, with a smooth edge, and it is bigger than a penny. A nickel is worth five cents. A dime is the smallest coin of all, thin and silver colored, with tiny ridges all around its edge. Small does not mean worth little. A dime is worth ten cents, more than a nickel, even though it is smaller.', 'A quarter is the biggest of the four, silver colored, and its edge has ridges, the same as a dime. A quarter is worth twenty-five cents. Most coins have a face on the front. Abraham Lincoln is on the penny, and George Washington is on most quarters. They were presidents long ago. Some new quarters show other faces. In November of 2025 the United States Mint made its last pennies for spending. The pennies we have are still good money.', 'To tell the coins apart, look and feel. Brown means a penny. The smallest coin is the dime. The biggest coin is the quarter. Silver, smooth around the edge and bigger than a penny means the nickel.'],
       keyIdea: 'A penny is brown. The dime is the smallest coin, the quarter is the biggest, and the nickel is silver with a smooth edge, bigger than a penny.',
       example: { kind: 'pair', a: { kind: 'icon', name: 'dime' }, b: { kind: 'icon', name: 'quarter' }, caption: 'A dime is the smallest coin. A quarter is the biggest.' },
       script: [
-        { say: 'A coin is a small, round piece of metal money. In the United States you will meet four coins most, a penny, a nickel, a dime and a quarter.', show: { kind: 'pair', a: { kind: 'icon', name: 'penny' }, b: { kind: 'icon', name: 'quarter' } } },
+        { say: 'A coin is a small, round piece of metal money. In the United States you will meet four coins most, a penny, a nickel, a dime and a quarter.', show: { kind: 'pair', stack: true, a: { kind: 'pair', a: { kind: 'icon', name: 'penny' }, b: { kind: 'icon', name: 'nickel' } }, b: { kind: 'pair', a: { kind: 'icon', name: 'dime' }, b: { kind: 'icon', name: 'quarter' } } } },
         { say: 'This is a penny. A penny is the only brown one, the color of copper, and its edge is smooth. A penny is worth one cent.', show: { kind: 'icon', name: 'penny' } },
         { say: 'This is a nickel. A nickel is silver colored and thick, with a smooth edge, and it is bigger than a penny. A nickel is worth five cents.', show: { kind: 'icon', name: 'nickel' } },
         { say: 'This is a dime. A dime is the smallest coin of all, thin and silver colored, with tiny ridges all around its edge. Run your fingernail around it, and you can feel them.', show: { kind: 'icon', name: 'dime' } },
         { say: 'Small does not mean worth little. A dime is worth ten cents, more than a nickel, even though it is smaller.', show: { kind: 'pair', a: { kind: 'icon', name: 'dime' }, b: { kind: 'icon', name: 'nickel' } } },
         { say: 'This is a quarter. A quarter is the biggest of the four, silver colored, and its edge has ridges, the same as a dime. A quarter is worth twenty-five cents.', show: { kind: 'icon', name: 'quarter' } },
         { say: 'Most coins have a face on the front. Abraham Lincoln is on the penny, and George Washington is on most quarters. They were presidents long ago. Some new quarters show other faces.', show: { kind: 'pair', a: { kind: 'icon', name: 'penny' }, b: { kind: 'icon', name: 'quarter' } } },
-        { say: 'To tell the coins apart, look and feel. Brown means a penny. The smallest coin is the dime. The biggest coin is the quarter. Silver, smooth around the edge and bigger than a penny means the nickel.', show: { kind: 'flow', steps: ['penny', 'nickel', 'dime', 'quarter'] } },
+        { say: 'To tell the coins apart, look and feel. Brown means a penny. The smallest coin is the dime.', show: { kind: 'pair', a: { kind: 'icon', name: 'penny' }, b: { kind: 'icon', name: 'dime' } } },
+        { say: 'The biggest coin is the quarter. Silver, smooth around the edge and bigger than a penny means the nickel.', show: { kind: 'pair', a: { kind: 'icon', name: 'quarter' }, b: { kind: 'icon', name: 'nickel' } } },
+        { say: 'Is this coin a nickel? It is silver colored, but look at the ridges around its edge. A nickel is smooth. No, this coin is a quarter.', show: { kind: 'icon', name: 'quarter' } },
+        { say: 'How much is each coin worth? A penny is one cent, and a nickel is five. A dime is ten cents, and a quarter is twenty-five.', show: { kind: 'pair', stack: true, a: { kind: 'pair', a: { kind: 'icon', name: 'penny' }, b: { kind: 'icon', name: 'nickel' } }, b: { kind: 'pair', a: { kind: 'icon', name: 'dime' }, b: { kind: 'icon', name: 'quarter' } } } },
+        { say: 'Your turn, with a grown-up. Look at some real coins together. Find a nickel and a dime, and say each name. Coins never go in a mouth.', show: { kind: 'pair', a: { kind: 'icon', name: 'nickel' }, b: { kind: 'icon', name: 'dime' } } },
       ],
-      pictures: [{ serial: 'P43', step: 0, alt: 'The four United States coins side by side, a penny, a nickel, a dime and a quarter' }],
+      pictures: [{ serial: 'P43', step: 6, alt: 'The four United States coins side by side, a penny, a nickel, a dime and a quarter' }],
     },
     sources: ['Aligned with Texas TEKS K.4 (identify U.S. coins by name, including pennies, nickels, dimes, and quarters).'],
-    generators: ['kc-name-coin', 'kc-tap-coin', 'kc-which-coin', 'kc-name-coin', 'kc-tap-coin'],
+    generators: ['kc-name-coin', 'kc-tap-coin', 'kc-which-coin', 'kc-is-it', 'kc-worth'],
   },
   {
     id: 'picture-graphs-k',
@@ -17746,14 +17776,14 @@ function GRADE1_MATH_MODULES() { return [
       example: { kind: 'trace', text: '7', caption: 'Across the top, then down at a slant. That is 7.' },
       script: [
         { say: 'Every number is written with the ten digits, 0 to 9, and each digit starts at its own dot. Zero starts at the top, goes around to the left, down and all the way back up. That is 0.', show: { kind: 'trace', text: '0' } },
-        { say: 'One goes a little way up to the top, then straight down. That is 1.', show: { kind: 'trace', text: '1' } },
+        { say: 'One starts at the top and goes straight down. That is 1.', show: { kind: 'trace', text: '1' } },
         { say: 'Two goes up and around, slants down to the bottom, then goes across. That is 2.', show: { kind: 'trace', text: '2' } },
-        { say: 'Three goes across the top, slants in to the middle, then goes around the bottom. That is 3.', show: { kind: 'trace', text: '3' } },
-        { say: 'Four slants down and goes across. Then lift your finger, start at the top again and go straight down. That is 4.', show: { kind: 'trace', text: '4' } },
-        { say: 'Five goes across the top, then down, then around its round belly. That is 5.', show: { kind: 'trace', text: '5' } },
+        { say: 'Three starts at the top. It curves around to the middle, then curves around again to the bottom. That is 3.', show: { kind: 'trace', text: '3' } },
+        { say: 'Four goes down a little way, then across. Lift your finger. Start at the top again and go straight down. That is 4.', show: { kind: 'trace', text: '4' } },
+        { say: 'Five goes down a little way, then around its round belly. Lift your finger, and give it a flat hat across the top. That is 5.', show: { kind: 'trace', text: '5' } },
         { say: 'Six curves down to the bottom, then goes around to make a loop. That is 6.', show: { kind: 'trace', text: '6' } },
         { say: 'Seven goes across the top, then slants down. That is 7.', show: { kind: 'trace', text: '7' } },
-        { say: 'Eight starts in the middle. It goes up and around the top, then down and around the bottom. That is 8.', show: { kind: 'trace', text: '8' } },
+        { say: 'Eight starts at the top. It curves one way, then the other, like a snake, and climbs back up to its start. That is 8.', show: { kind: 'trace', text: '8' } },
         { say: 'Nine goes around to make a circle at the top, then a line down. That is 9.', show: { kind: 'trace', text: '9' } },
         { say: 'A bigger number is two digits side by side, and the order matters. The tens digit goes first, on the left, and the ones digit goes last. To write fourteen, write 1 for one ten and then 4 for four ones. That makes 14.', show: { kind: 'letters', text: '14' } },
         { say: 'Look at 41. The same two digits in the other order make forty-one, four tens and one more, a different number. The tens digit always goes first.', show: { kind: 'letters', text: '41' } },
@@ -55079,44 +55109,89 @@ Object.assign(GENERATORS, {
   },
 });
 
+// Reading a written number (pass QQ, engineer KC2, TEKS K.2B's read and represent). In plain terms: every other counting bank puts its
+// numbers on buttons that say their names when tapped, so a child never had to read one. Here the number is only shown, big, and never
+// said until the answer: one bank asks for the group it tells about, the other asks if a number and a group match. The wrong groups are
+// one or two dots away, or the number a child mixes this one up with (6 and 9, 2 and 5, 1 and 7). A reason says how many the tapped group
+// has, never which group is right.
+const QQ2_LOOKS = { 1: 7, 7: 1, 2: 5, 5: 2, 6: 9, 9: 6 };
+const qq2NearCounts = (n) => [n - 2, n - 1, n + 1, n + 2, ...(QQ2_LOOKS[n] && Math.abs(QQ2_LOOKS[n] - n) > 2 ? [QQ2_LOOKS[n]] : [])].filter((k) => k >= 1 && k <= 9);
+const qq2Dots = (n) => `${countWords(n)} ${kDotNoun(n)}`;
+Object.assign(GENERATORS, {
+  'tn-read': (rng) => {
+    const n = randInt(rng, 1, 9); const choices = shuffle(rng, [n, ...shuffle(rng, qq2NearCounts(n)).slice(0, 2)].map((k) => `dots:${k}`)); const answer = `dots:${n}`;
+    return { type: 'choice', story: null, prompt: 'Tap the group that shows this number.', choices, answer,
+      explain: n === 1 ? 'This number is one, and this group has one dot.' : `This number is ${countWords(n)}, and this group has ${qq2Dots(n)}. Count them, ${countUp(n)}.`,
+      visual: { kind: 'letters', text: String(n) }, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => { const k = p3DotCount(c); return { name: 'That group', why: `has ${qq2Dots(k)}. ${capFirst(countWords(k))} is written another way, so look at the number again.` }; }) };
+  },
+  'tn-tells': (rng) => {
+    const yes = randInt(rng, 0, 1) === 1; const n = randInt(rng, 1, 9); const d = yes ? n : pick(rng, qq2NearCounts(n)); const choices = ['Yes', 'No']; const answer = yes ? 'Yes' : 'No';
+    return { type: 'choice', story: null, prompt: 'Does this number tell how many dots there are?', choices, answer,
+      explain: yes ? `Yes. The number is ${countWords(n)}, and there ${d === 1 ? 'is' : 'are'} ${qq2Dots(d)}. They match.` : `No. The number is ${countWords(n)}, and there ${d === 1 ? 'is' : 'are'} ${qq2Dots(d)}. They do not match.`,
+      visual: { kind: 'pair', a: { kind: 'letters', text: String(n) }, b: { kind: 'dots', count: d } }, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => (c === 'Yes' ? { name: 'Yes', why: `would mean the two match. There ${d === 1 ? 'is' : 'are'} ${qq2Dots(d)}, and the number says ${countWords(n)}.` } : { name: 'No', why: `would mean the two do not match. Count the dots, and look at the number again.` })) };
+  },
+});
+
 // Counting by tens. A choice 'tens:3' is a picture of three groups of ten.
 const TEN_WORDS = ['', 'ten', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety', 'one hundred'];
 // Each ten said in order, ten, twenty, thirty, for the explanations below.
 const tensUp = (n) => Array.from({ length: n }, (_, i) => TEN_WORDS[i + 1]).join(', ');
+// A number from 1 to 100 said in words, for a reason after a wrong tap: 41 is Forty-one, 69 is Sixty-nine, 11 is Eleven (pass QQ). Only the
+// numbers the tens questions use: one to ten, the tens, and a ten with one more or one less.
+const qq2Say = (v) => capFirst(v <= 10 ? countWords(v) : v === 11 ? 'eleven' : v === 19 ? 'nineteen' : v % 10 === 0 ? TEN_WORDS[v / 10] : `${TEN_WORDS[Math.floor(v / 10)]}-${countWords(v % 10)}`);
+// The answer and howMany of its slips, each a number and what is wrong with it, shuffled onto buttons with their reasons (pass QQ).
+const qq2SlipChoices = (rng, answer, slips, howMany) => { const picked = shuffle(rng, slips).slice(0, howMany); const why = new Map(picked.map(([v, w]) => [String(v), { name: qq2Say(v), why: w }])); const choices = shuffle(rng, [answer, ...picked.map(([v]) => String(v))]); return { choices, whyNot: p3WhyNot(choices, answer, (c) => why.get(c)) }; };
 Object.assign(GENERATORS, {
-  // Full standard (pass JX): every explanation says each jump adds ten, and counts the tens out loud.
+  // Full standard (pass JX): every explanation says each jump adds ten, and counts the tens out loud. Since pass QQ (engineer KC2) each
+  // wrong choice is a slip a child makes, drawn at random so the right number has no fixed place among them: the ten we are at, a jump of
+  // one, two jumps, or a jump the wrong way; and the reason after a tap names that slip.
   'kt-next-ten': (rng) => {
     const n = randInt(rng, 1, 9);
     const answer = String((n + 1) * 10);
-    const choices = shuffle(rng, [answer, String((n + 2 > 10 ? n - 1 : n + 2) * 10), String(n * 10), String(n * 10 + 1)]);
-    return { type: 'choice', story: null, prompt: `Counting by tens, what comes after ${n * 10}?`, choices: [...new Set(choices)], answer,
+    const slips = [[n * 10, 'is where we are. Jump ten more.'], [n * 10 + 1, 'is one more. Counting by tens, each jump is ten.'], ...(n < 9 ? [[(n + 2) * 10, 'is two jumps of ten. Take just one jump.']] : []), ...(n > 1 ? [[(n - 1) * 10, 'is a jump back. After means go on.']] : [])];
+    return { type: 'choice', story: null, prompt: `Counting by tens, what comes after ${n * 10}?`, answer, ...qq2SlipChoices(rng, answer, slips, 3),
       explain: `Each jump adds ten. ${capFirst(TEN_WORDS[n])}, then ${TEN_WORDS[n + 1]}, so after ${n * 10} comes ${answer}.`, visual: { kind: 'tens', count: n }, explainVisual: null };
   },
+  // The number of groups itself (3 for thirty) is always on a button, since saying three for three groups of ten is the slip to catch.
   'kt-how-many-tens': (rng) => {
-    const n = randInt(rng, 2, 6);
-    const choices = shuffle(rng, distinctCounts(rng, 4, 10, n).map((c) => String(c * 10)));
-    return { type: 'choice', story: null, prompt: 'Count by tens. How many are there?', choices, answer: String(n * 10),
+    const n = randInt(rng, 1, 9); const answer = String(n * 10);
+    const near = shuffle(rng, [n - 2, n - 1, n + 1, n + 2].filter((k) => k >= 1 && k <= 10)).slice(0, 2);
+    return { type: 'choice', story: null, prompt: 'Count by tens. How many are there?', answer,
+      ...qq2SlipChoices(rng, answer, [[n, 'counts the groups. Each group has ten, so count by tens.'], ...near.map((k) => [k * 10, `is ${countWords(k)} ${k === 1 ? 'group' : 'groups'} of ten. Say one ten for each group you see.`])], 3),
       explain: `Each group has ten. Count by tens, ${tensUp(n)}. The last number is ${TEN_WORDS[n]}, so there are ${n * 10}.`, visual: { kind: 'tens', count: n }, explainVisual: null };
   },
   'kt-tap-tens': (rng) => {
-    const n = randInt(rng, 2, 5);
-    const choices = shuffle(rng, distinctCounts(rng, 3, 6, n).map((c) => `tens:${c}`));
-    return { type: 'choice', story: null, prompt: `Tap the picture that shows ${n * 10}.`, choices, answer: `tens:${n}`,
-      explain: `This picture has ${n} groups of ten. Count them by tens, ${tensUp(n)}, so it shows ${n * 10}.`, visual: null, explainVisual: null };
+    const n = randInt(rng, 1, 9); const answer = `tens:${n}`;
+    const choices = shuffle(rng, [n, ...shuffle(rng, [n - 2, n - 1, n + 1, n + 2].filter((k) => k >= 1 && k <= 9)).slice(0, 2)].map((c) => `tens:${c}`));
+    return { type: 'choice', story: null, prompt: `Tap the picture that shows ${n * 10}.`, choices, answer,
+      explain: `This picture has ${n} ${n === 1 ? 'group' : 'groups'} of ten. Count ${n === 1 ? 'it' : 'them'} by tens, ${tensUp(n)}, so it shows ${n * 10}.`, visual: null, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => { const k = Number(String(c).replace('tens:', '')); return { name: 'That picture', why: `has ${countWords(k)} ${k === 1 ? 'group' : 'groups'} of ten. Count by tens, and it shows ${TEN_WORDS[k]}.` }; }) };
   },
+  // The picture shows where we begin, seven tens for before 70, and the answer's picture takes one away; it drew the answer itself until pass QQ.
   'kt-before-ten': (rng) => {
     const n = randInt(rng, 2, 10);
     const answer = String((n - 1) * 10);
-    const choices = [...new Set(shuffle(rng, [answer, String(n * 10), String((n < 10 ? n + 1 : n - 2) * 10), String((n - 1) * 10 + 1)]))];
-    return { type: 'choice', story: null, prompt: `Counting by tens, what comes before ${n * 10}?`, choices, answer,
-      explain: `Counting by tens goes ${TEN_WORDS[n - 1]}, then ${TEN_WORDS[n]}. ${answer} is ten less than ${n * 10}, so it comes just before.`, visual: { kind: 'tens', count: n - 1 }, explainVisual: null };
+    const slips = [[n * 10, 'is where we began. Going back takes ten away.'], [n * 10 - 1, 'is one less. Counting by tens, each jump is ten.'], ...(n < 10 ? [[(n + 1) * 10, 'is a jump forward. Before means go back.']] : []), ...(n > 2 ? [[(n - 2) * 10, 'is two jumps back. Take just one jump.']] : [])];
+    return { type: 'choice', story: null, prompt: `Counting by tens, what comes before ${n * 10}?`, answer, ...qq2SlipChoices(rng, answer, slips, 3),
+      explain: `Counting by tens goes ${TEN_WORDS[n - 1]}, then ${TEN_WORDS[n]}. ${answer} is ten less than ${n * 10}, so it comes just before.`, visual: { kind: 'tens', count: n }, explainVisual: { kind: 'tens', count: n - 1 } };
   },
+  // The setup is a whole sentence since pass QQ: "30, 40, ..." left it to a voice to say or skip the three dots.
   'kt-count-on': (rng) => {
-    const n = randInt(rng, 1, 7);
+    const n = randInt(rng, 1, 8);
     const answer = String((n + 2) * 10);
-    const choices = [...new Set(shuffle(rng, [answer, String((n + 1) * 10), String((n + 3) * 10), String((n + 2) * 10 + 1)]))];
-    return { type: 'choice', story: `${n * 10}, ${(n + 1) * 10}, ...`, prompt: 'What comes next?', choices, answer,
+    const slips = [[(n + 1) * 10, 'is where we are. Jump ten more.'], [(n + 1) * 10 + 1, 'is one more. Counting by tens, each jump is ten.'], [n * 10, 'is where we began. Keep going up by tens.'], ...(n < 8 ? [[(n + 3) * 10, 'is two jumps of ten. Take just one jump.']] : [])];
+    return { type: 'choice', story: `We count by tens, ${n * 10}, ${(n + 1) * 10}.`, prompt: 'What comes next?', answer, ...qq2SlipChoices(rng, answer, slips, 3),
       explain: `Each jump adds ten. ${capFirst(TEN_WORDS[n])}, ${TEN_WORDS[n + 1]}, ${TEN_WORDS[n + 2]}, so ${answer} comes next.`, visual: null, explainVisual: null };
+  },
+  // How many groups (pass QQ): the written ten is read back into its groups, 60 is six tens, the pattern the lesson says. The ten itself is
+  // always on a button, for the child who answers how many in all.
+  'kt-how-many-groups': (rng) => {
+    const n = randInt(rng, 1, 10); const answer = String(n); const near = shuffle(rng, [n - 2, n - 1, n + 1, n + 2].filter((k) => k >= 1 && k <= 10)).slice(0, 2);
+    return { type: 'choice', story: null, prompt: `How many groups of ten make ${n * 10}?`, answer,
+      ...qq2SlipChoices(rng, answer, [[n * 10, 'is how many in all. The question asks how many groups.'], ...near.map((k) => [k, `${k === 1 ? 'group' : 'groups'} of ten ${k === 1 ? 'makes' : 'make'} ${TEN_WORDS[k]}. That is ${k < n ? 'not enough' : 'too many'}.`])], 3),
+      explain: `${capFirst(countWords(n))} ${n === 1 ? 'group' : 'groups'} of ten ${n === 1 ? 'makes' : 'make'} ${TEN_WORDS[n]}. Count by tens, ${tensUp(n)}.`, visual: null, explainVisual: { kind: 'tens', count: n } };
   },
 });
 
@@ -55171,6 +55246,36 @@ const squareAndRectangle = (a, b) => (a === 'square' && b === 'rectangle') || (a
 const SORT_SETS = [['circle', 'triangle'], ['circle', 'square'], ['circle', 'rectangle'], ['triangle', 'square'], ['triangle', 'rectangle'], ['circle', 'triangle', 'square'], ['circle', 'triangle', 'rectangle']];
 // Picture graph rows (pass KL): three sets of things a kindergartner can sort, each icon with its singular and plural
 // name, so a graph question can be about toys, pets or the week's weather.
+// The four coins' facts (pass QQ, engineer KC2; each checked with the U.S. Mint in pass KL), the one table every coin question works from.
+// In plain terms: a coin is told by its color, its edge and its size (size counts from the smallest, 1, to the biggest, 4), and a reason
+// after a wrong tap names the first of the three where the tapped coin and the right one differ, so it is true of the coins drawn.
+const QQ2_COINS = ['penny', 'nickel', 'dime', 'quarter'];
+const QQ2_COIN = { penny: { color: 'brown', edge: 'smooth', size: 2, cents: 1, worth: 'One cent' }, nickel: { color: 'silver colored', edge: 'smooth', size: 3, cents: 5, worth: 'Five cents' }, dime: { color: 'silver colored', edge: 'ridges', size: 1, cents: 10, worth: 'Ten cents' }, quarter: { color: 'silver colored', edge: 'ridges', size: 4, cents: 25, worth: 'Twenty-five cents' } };
+const qq2Cents = (coin) => QQ2_COIN[coin].worth;
+const QQ2_COIN_LOOK = { penny: 'It is the brown one, the color of copper, with a smooth edge.', nickel: 'It is silver colored with a smooth edge, bigger than a penny.', dime: 'It is the smallest coin of all, with tiny ridges around its edge.', quarter: 'It is the biggest of the four, with ridges around its edge.' };
+const QQ2_EDGE = { smooth: 'has a smooth edge', ridges: 'has ridges around its edge' };
+// Why the coin tapped is not the one meant: "A dime" "is silver colored. This coin is brown." that is how the coin asked about is named.
+const qq2CoinWhy = (tapped, meant, that = 'This coin') => { const t = QQ2_COIN[tapped]; const m = QQ2_COIN[meant];
+  if (t.color !== m.color) return `is ${t.color}. ${that} is ${m.color}.`;
+  if (t.edge !== m.edge) return `${QQ2_EDGE[t.edge]}. ${that} ${QQ2_EDGE[m.edge]}.`;
+  return t.size > m.size ? `is the biggest coin. ${that} is the smallest.` : `is the smallest coin. ${that} is the biggest.`; };   // only the dime and the quarter share a color and an edge
+// Does a coin fit one part of a clue, and if not, what a wrong tap hears about it.
+const qq2Fits = (coin, k) => { const c = QQ2_COIN[coin]; return k === 'big' ? c.size === 4 : k === 'small' ? c.size === 1 : k === 'brown' ? c.color === 'brown' : k === 'silver' ? c.color !== 'brown' : c.edge === k; };
+const qq2ClueWhy = (coin, k) => { const c = QQ2_COIN[coin];
+  if (k === 'brown') return 'is silver colored. Brown is the color of copper.';
+  if (k === 'silver') return 'is brown, not silver colored.';
+  if (k === 'smooth') return 'has ridges around its edge. A smooth edge has no ridges.';
+  if (k === 'ridges') return 'has a smooth edge. Ridges are tiny bumps you can feel.';
+  if (k === 'big') return c.size === 1 ? 'is the smallest coin, not the biggest.' : 'is not as big as one of the other coins here.';
+  return c.size === 4 ? 'is the biggest coin, not the smallest.' : 'is bigger than one of the other coins here.'; };
+// The clue bank's rows: setup, question, the coin, two others, and the parts of the clue, each of which a wrong coin breaks at least one of.
+const QQ2_CLUES = [
+  [null, 'Which coin is the smallest?', 'dime', ['quarter', 'nickel'], ['small']], [null, 'Which coin is the biggest?', 'quarter', ['dime', 'penny'], ['big']],
+  [null, 'Which coin is brown, the color of copper?', 'penny', ['dime', 'nickel'], ['brown']], [null, 'Which coin is silver colored with a smooth edge?', 'nickel', ['dime', 'penny'], ['silver', 'smooth']],
+  ['You find a small, thin, silver coin with ridges all around its edge.', 'Which coin is it?', 'dime', ['quarter', 'penny'], ['silver', 'small']], ['You find a brown coin, and its edge is smooth.', 'Which coin is it?', 'penny', ['nickel', 'dime'], ['brown']],
+  ['You feel a big coin in your pocket. It has ridges all around its edge.', 'Which coin is it?', 'quarter', ['nickel', 'dime'], ['ridges', 'big']], ['You find a silver coin. Your fingernail slides around it, and there are no ridges.', 'Which coin is it?', 'nickel', ['quarter', 'dime'], ['smooth']],
+  [null, 'Which coin has ridges around its edge, like a dime?', 'quarter', ['penny', 'nickel'], ['ridges']], [null, 'Who is on the penny?', 'face', [], []],
+];
 const KG_SETS = [
   { what: 'toys', icons: ['ball', 'teddy', 'block'], names: { ball: ['ball', 'balls'], teddy: ['teddy bear', 'teddy bears'], block: ['block', 'blocks'] } },
   { what: 'pets', icons: ['dog', 'fish', 'bird'], names: { dog: ['dog', 'dogs'], fish: ['fish', 'fish'], bird: ['bird', 'birds'] } },
@@ -55184,37 +55289,50 @@ Object.assign(GENERATORS, {
   // from the counts, never typed by hand. Explanations give the counting reason in the lesson's own words.
   // ---------------------------------------------------------------------------------------------------------------
   'kc-name-coin': (rng) => {
-    const WHY = { penny: 'This is a penny. It is the brown one, the color of copper, with a smooth edge, and it is worth one cent.', nickel: 'This is a nickel. It is silver colored with a smooth edge, bigger than a penny, and it is worth five cents.', dime: 'This is a dime, the smallest coin of all, with tiny ridges around its edge. It is worth ten cents.', quarter: 'This is a quarter, the biggest of the four, with ridges around its edge. It is worth twenty-five cents.' };
-    const coin = pick(rng, ['penny', 'nickel', 'dime', 'quarter']); const prompt = pick(rng, ['What is this coin called?', 'Which coin is this?']);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, ['A penny', 'A nickel', 'A dime', 'A quarter']), answer: `A ${coin}`, explain: WHY[coin], visual: { kind: 'icon', name: coin }, explainVisual: null };
+    const coin = pick(rng, QQ2_COINS); const prompt = pick(rng, ['What is this coin called?', 'Which coin is this?']); const choices = shuffle(rng, QQ2_COINS.map((c) => `A ${c}`)); const answer = `A ${coin}`;
+    return { type: 'choice', story: null, prompt, choices, answer, explain: `This is a ${coin}. ${QQ2_COIN_LOOK[coin]}`, visual: { kind: 'icon', name: coin }, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: String(c), why: qq2CoinWhy(String(c).replace('A ', ''), coin) })) };
   },
+  // Tap a coin by its name or by one thing about it (three coins since pass QQ, where two were a coin toss). Which coins fit is worked out
+  // from the facts (QQ2_COIN), so the smooth-edged one never stands beside another smooth coin.
   'kc-tap-coin': (rng) => {
-    const Q = [['Tap the penny.', 'penny', 'nickel', 'The penny is the brown one, the color of copper. The nickel is silver colored.'],
-      ['Tap the nickel.', 'nickel', 'penny', 'The nickel is silver colored with a smooth edge, and bigger than a penny. The brown one is the penny.'],
-      ['Tap the dime.', 'dime', 'quarter', 'The dime is the smallest coin, with ridges around its edge. The big one is a quarter.'],
-      ['Tap the quarter.', 'quarter', 'dime', 'The quarter is the biggest of the four coins. The small one is a dime.'],
-      ['Tap the biggest coin.', 'quarter', 'nickel', 'The quarter is the biggest coin. A nickel is smaller than a quarter.'],
-      ['Tap the smallest coin.', 'dime', 'nickel', 'The dime is the smallest coin of all, even smaller than a penny.'],
-      ['Tap the brown coin.', 'penny', 'dime', 'The penny is the brown one, the color of copper. A dime is silver colored.'],
-      ['Tap the coin that is worth ten cents.', 'dime', 'nickel', 'The dime is worth ten cents, more than the nickel, even though the dime is smaller.'],
-      ['Tap the coin with a smooth edge.', 'nickel', 'quarter', 'The nickel has a smooth edge. The quarter has ridges around its edge.']];
-    const [prompt, yes, no, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [`icon:${yes}`, `icon:${no}`]), answer: `icon:${yes}`, explain, visual: null, explainVisual: null };
+    const ask = pick(rng, [...QQ2_COINS.map((c) => ['name', c]), ['big', 'quarter'], ['small', 'dime'], ['brown', 'penny'], ['smooth', 'nickel'], ['smooth', 'penny'], ['ridges', 'dime'], ['ridges', 'quarter']]); const [by, coin] = ask; const me = QQ2_COIN[coin];
+    const pool = QQ2_COINS.filter((c) => c !== coin && !(['smooth', 'ridges'].includes(by) && QQ2_COIN[c].edge === me.edge)); const choices = shuffle(rng, [coin, ...shuffle(rng, pool).slice(0, 2)].map((c) => `icon:${c}`)); const answer = `icon:${coin}`;
+    const prompt = { name: `Tap the ${coin}.`, big: 'Tap the biggest coin.', small: 'Tap the smallest coin.', brown: 'Tap the brown coin.', smooth: 'Tap the coin with a smooth edge.', ridges: 'Tap the coin with ridges around its edge.' }[by];
+    return { type: 'choice', story: null, prompt, choices, answer, visual: null, explainVisual: null,
+      explain: `This is the ${coin}. ${QQ2_COIN_LOOK[coin]}`,
+      whyNot: p3WhyNot(choices, answer, (c) => { const t = String(c).replace('icon:', ''); return { name: `The ${t}`, why: by === 'name' ? qq2CoinWhy(t, coin, `A ${coin}`) : qq2ClueWhy(t, by) }; }) };
   },
+  // A coin told by a clue, in words, with nothing shown: what is asked is what the child remembers of each coin's look and feel. A wrong tap
+  // is told which part of the clue that coin breaks. The row about faces asks the penny, since a new quarter can show Lincoln too (pass PP).
   'kc-which-coin': (rng) => {
-    const Q = [['Which coin is the smallest?', ['The dime', 'The quarter', 'The nickel'], 'The dime', 'The dime is the smallest coin of all, thin, with ridges around its edge.', null],
-      ['Which coin is the biggest?', ['The quarter', 'The dime', 'The penny'], 'The quarter', 'The quarter is the biggest of the four coins.', null],
-      ['Which coin is brown, the color of copper?', ['The penny', 'The dime', 'The nickel'], 'The penny', 'The penny is the only brown one, the color of copper.', null],
-      ['Which coin is silver colored with a smooth edge, bigger than a penny?', ['The nickel', 'The dime', 'The penny'], 'The nickel', 'The nickel is silver colored and thick, with a smooth edge, and bigger than a penny.', null],
-      ['How much is a penny worth?', ['One cent', 'Ten cents', 'Five cents'], 'One cent', 'A penny is worth one cent.', null],
-      ['How much is a dime worth?', ['Ten cents', 'One cent', 'Five cents'], 'Ten cents', 'A dime is worth ten cents, even though it is the smallest coin.', null],
-      ['Which is worth more, a dime or a nickel?', ['The dime', 'The nickel'], 'The dime', 'A dime is worth ten cents and a nickel five, so the dime is worth more, even though it is smaller.', null],
-      ['Which coin is this?', ['A dime', 'A quarter', 'A penny'], 'A dime', 'A small, thin, silver coin with ridges around its edge is a dime.', 'You find a small, thin, silver coin with ridges all around its edge.'],
-      ['Which coin is this?', ['A penny', 'A nickel', 'A dime'], 'A penny', 'A brown coin with a smooth edge is a penny.', 'You find a brown coin, and its edge is smooth.'],
-      ['Who is on the penny?', ['Abraham Lincoln', 'George Washington'], 'Abraham Lincoln', 'Abraham Lincoln is on the penny. George Washington is on most quarters.', null],
-      ['Which coin has ridges around its edge like a dime?', ['The quarter', 'The penny', 'The nickel'], 'The quarter', 'The quarter has ridges around its edge like a dime. The penny and the nickel are smooth.', null]];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
+    const row = pick(rng, QQ2_CLUES); const [story, prompt, coin, wrong, clue] = row;
+    if (coin === 'face') { const choices = shuffle(rng, ['Abraham Lincoln', 'George Washington']); return { type: 'choice', story, prompt, choices, answer: 'Abraham Lincoln', explain: 'Abraham Lincoln is on the penny. George Washington is on most quarters.', visual: null, explainVisual: null, whyNot: p3WhyNot(choices, 'Abraham Lincoln', () => ({ name: 'George Washington', why: 'is on most quarters. Think of the small brown coin.' })) }; }
+    const choices = shuffle(rng, [coin, ...wrong].map((c) => `A ${c}`)); const answer = `A ${coin}`;
+    return { type: 'choice', story, prompt, choices, answer, explain: `That is a ${coin}. ${QQ2_COIN_LOOK[coin]}`, visual: null, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => { const t = String(c).replace('A ', ''); return { name: String(c), why: qq2ClueWhy(t, clue.find((k) => !qq2Fits(t, k))) }; }) };
+  },
+  // Is this coin a nickel (pass QQ)? Half are Yes, and each No shows a coin that differs in color, edge or size, which the reason names.
+  'kc-is-it': (rng) => {
+    const yes = randInt(rng, 0, 1) === 1; const asked = pick(rng, QQ2_COINS); const shown = yes ? asked : pick(rng, QQ2_COINS.filter((c) => c !== asked)); const choices = ['Yes', 'No']; const answer = yes ? 'Yes' : 'No';
+    return { type: 'choice', story: null, prompt: `Is this coin a ${asked}?`, choices, answer, visual: { kind: 'icon', name: shown }, explainVisual: null,
+      explain: yes ? `Yes, this is a ${asked}. ${QQ2_COIN_LOOK[asked]}` : `No, this is a ${shown}. ${QQ2_COIN_LOOK[shown]}`,
+      whyNot: p3WhyNot(choices, answer, (c) => (c === 'Yes' ? { name: 'Yes', why: `would mean a ${asked}. A ${asked} ${qq2CoinWhy(asked, shown)}` } : { name: 'No', why: `would mean another coin. Look again. It is ${{ penny: 'brown, the color of copper', nickel: 'silver colored, with a smooth edge', dime: 'small, with ridges around its edge', quarter: 'big, with ridges around its edge' }[asked]}.` })) };
+  },
+  // What a coin is worth (pass QQ gathered these rows from the clue bank): each coin's cents, and which of two is worth more, where the
+  // bigger coin can be worth less. Every answer is worked out from the cents (QQ2_COIN).
+  'kc-worth': (rng) => {
+    if (randInt(rng, 0, 2) < 2) {
+      const coin = pick(rng, QQ2_COINS); const others = shuffle(rng, QQ2_COINS.filter((c) => c !== coin)).slice(0, 2);
+      const choices = shuffle(rng, [coin, ...others].map((c) => qq2Cents(c))); const answer = qq2Cents(coin);
+      return { type: 'choice', story: null, prompt: `How much is a ${coin} worth?`, choices, answer, explain: `A ${coin} is worth ${qq2Cents(coin).toLowerCase()}.${coin === 'dime' ? ' It is the smallest coin, and it is worth more than a nickel.' : ''}`, visual: { kind: 'icon', name: coin }, explainVisual: null,
+        whyNot: p3WhyNot(choices, answer, (c) => { const t = QQ2_COINS.find((k) => qq2Cents(k) === c); return { name: String(c), why: `is what a ${t} is worth. A ${coin} is another coin.` }; }) };
+    }
+    // Each pair in one order, so a longer round never asks it twice turned round; the coin named first is worth more in half of them.
+    const [a, b] = pick(rng, [['nickel', 'penny'], ['penny', 'dime'], ['quarter', 'penny'], ['dime', 'nickel'], ['nickel', 'quarter'], ['dime', 'quarter']]); const best = QQ2_COIN[a].cents > QQ2_COIN[b].cents ? a : b; const low = best === a ? b : a; const choices = shuffle(rng, [`The ${a}`, `The ${b}`]); const answer = `The ${best}`;
+    return { type: 'choice', story: null, prompt: `Which is worth more, a ${a} or a ${b}?`, choices, answer, visual: { kind: 'pair', a: { kind: 'icon', name: a }, b: { kind: 'icon', name: b } }, explainVisual: null,
+      explain: `A ${best} is worth ${qq2Cents(best).toLowerCase()} and a ${low} ${qq2Cents(low).toLowerCase()}, so the ${best} is worth more${QQ2_COIN[best].size < QQ2_COIN[low].size ? ', even though it is smaller' : ''}.`,
+      whyNot: p3WhyNot(choices, answer, () => ({ name: `The ${low}`, why: `is worth ${qq2Cents(low).toLowerCase()}. ${QQ2_COIN[best].size < QQ2_COIN[low].size ? 'It is bigger, but size does not tell what a coin is worth.' : `The other coin is worth ${qq2Cents(best).toLowerCase()}.`}` })) };
   },
   'kg-which-more': (rng) => {
     const set = pick(rng, KG_SETS); const [a, b] = shuffle(rng, set.icons).slice(0, 2); const [na, nb] = distinctCounts(rng, 2, 5, randInt(rng, 1, 5));
@@ -55302,33 +55420,64 @@ Object.assign(GENERATORS, {
 // drawn, so nothing here can be wrong. Stories use everyday things a child knows.
 const KID_THINGS = ['apples', 'blocks', 'birds', 'cars', 'cookies', 'balls', 'ducks', 'stars', 'fish', 'hats'];
 const kidThing = (rng) => KID_THINGS[randInt(rng, 0, KID_THINGS.length - 1)];
+// The slips a child makes finding one more (step 1) or one less (step -1) than n: the start number again, a step the wrong way, two or
+// three steps instead of one, and two the wrong way. qq2StepOthers draws howMany of them from low to ten; qq2StepWhy says which slip a tapped
+// number t is, worked out from the two numbers (pass QQ).
+const qq2StepOthers = (rng, n, step, howMany, low) => shuffle(rng, [n, n - step, n + 2 * step, n + 3 * step, n - 2 * step].filter((c) => c >= low && c <= 10)).slice(0, howMany);
+const qq2StepWhy = (n, t, step) => {
+  const d = (t - n) * step; const [more, less] = step > 0 ? ['One more', 'one less'] : ['One less', 'one more'];
+  if (d === 0) return `the number we started with. ${more} is the ${step > 0 ? 'next number you say' : 'number just before'}.`;
+  if (d === -1) return `the number just ${step > 0 ? 'before' : 'after'}. That is ${less}.`;
+  if (d > 1) return `too far. ${more} is one step only.`;
+  return `${step > 0 ? 'smaller' : 'bigger'}. ${more} goes ${step > 0 ? 'up' : 'down'}, not ${step > 0 ? 'down' : 'up'}.`;
+};
+// The same slip said of a tapped group: That group has nine, and that is too far.
+const qq2GroupWhy = (n, t, step) => `has ${countWords(t)}, ${[0, -1].includes((t - n) * step) ? '' : 'and that is '}${qq2StepWhy(n, t, step)}`;
 Object.assign(GENERATORS, {
+  // One more and one less (rebuilt in pass QQ, engineer KC2). In plain terms: the wrong choices are the numbers a child really says, the
+  // start number again, a step the wrong way, or a step too many, so the right one is sometimes the biggest and sometimes in the middle;
+  // and the reason after a wrong tap names that very slip (qq2StepWhy). One less than one is zero, which only the number bank can show.
   'km-one-more': (rng) => {
-    const n = randInt(rng, 1, 9);
-    return { type: 'choice', story: null, prompt: `What is one more than ${n}?`, choices: shuffle(rng, distinctCounts(rng, 4, 10, n + 1).map(String)), answer: String(n + 1),
-      explain: `One more is the next number you say when you count. After ${countWords(n)} comes ${countWords(n + 1)}, so one more than ${n} is ${n + 1}.`, visual: { kind: 'dots', count: n }, explainVisual: { kind: 'dots', count: n + 1 } };
+    const n = randInt(rng, 1, 9); const choices = shuffle(rng, [n + 1, ...qq2StepOthers(rng, n, 1, 3, 0)].map(String)); const answer = String(n + 1);
+    return { type: 'choice', story: null, prompt: `What is one more than ${n}?`, choices, answer,
+      explain: `One more is the next number you say when you count. After ${countWords(n)} comes ${countWords(n + 1)}, so one more than ${n} is ${n + 1}.`, visual: { kind: 'dots', count: n }, explainVisual: { kind: 'dots', count: n + 1 },
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: capFirst(countWords(Number(c))), why: `is ${qq2StepWhy(n, Number(c), 1)}` })) };
   },
   'km-one-less': (rng) => {
-    const n = randInt(rng, 2, 10);
-    return { type: 'choice', story: null, prompt: `What is one less than ${n}?`, choices: shuffle(rng, distinctCounts(rng, 4, 10, n - 1).map(String)), answer: String(n - 1),
-      explain: `One less is the number you say just before. Before ${countWords(n)} comes ${countWords(n - 1)}, so one less than ${n} is ${n - 1}.`, visual: { kind: 'dots', count: n }, explainVisual: { kind: 'dots', count: n - 1 } };
+    const n = randInt(rng, 1, 10); const choices = shuffle(rng, [n - 1, ...qq2StepOthers(rng, n, -1, 3, 0)].map(String)); const answer = String(n - 1);
+    return { type: 'choice', story: null, prompt: `What is one less than ${n}?`, choices, answer,
+      explain: n === 1 ? 'Take away the only dot, and none are left. So one less than 1 is 0.' : `One less is the number you say just before. Before ${countWords(n)} comes ${countWords(n - 1)}, so one less than ${n} is ${n - 1}.`, visual: { kind: 'dots', count: n }, explainVisual: n === 1 ? null : { kind: 'dots', count: n - 1 },
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: capFirst(countWords(Number(c))), why: `is ${qq2StepWhy(n, Number(c), -1)}` })) };
   },
   'km-one-more-pic': (rng) => {
-    const n = randInt(rng, 1, 9);
-    return { type: 'choice', story: null, prompt: `Tap the group with one more than ${n}.`, choices: shuffle(rng, distinctCounts(rng, 3, 10, n + 1).map((c) => `dots:${c}`)), answer: `dots:${n + 1}`,
-      explain: `This group has ${n + 1} dots. ${capFirst(countWords(n + 1))} is the next number after ${countWords(n)}, so it is one more than ${n}.`, visual: { kind: 'dots', count: n }, explainVisual: null };
+    const n = randInt(rng, 1, 9); const choices = shuffle(rng, [n + 1, ...qq2StepOthers(rng, n, 1, 2, 1)].map((c) => `dots:${c}`)); const answer = `dots:${n + 1}`;
+    return { type: 'choice', story: null, prompt: `Tap the group with one more than ${n}.`, choices, answer,
+      explain: `This group has ${n + 1} dots. ${capFirst(countWords(n + 1))} is the next number after ${countWords(n)}, so it is one more than ${n}.`, visual: { kind: 'dots', count: n }, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => { const k = p3DotCount(c); return { name: 'That group', why: qq2GroupWhy(n, k, 1) }; }) };
   },
   'km-one-less-pic': (rng) => {
-    const n = randInt(rng, 2, 10);
-    return { type: 'choice', story: null, prompt: `Tap the group with one less than ${n}.`, choices: shuffle(rng, distinctCounts(rng, 3, 10, n - 1).map((c) => `dots:${c}`)), answer: `dots:${n - 1}`,
-      explain: `This group has ${n - 1} ${kDotNoun(n - 1)}. ${capFirst(countWords(n - 1))} comes just before ${countWords(n)}, so it is one less than ${n}.`, visual: { kind: 'dots', count: n }, explainVisual: null };
+    const n = randInt(rng, 2, 10); const choices = shuffle(rng, [n - 1, ...qq2StepOthers(rng, n, -1, 2, 1)].map((c) => `dots:${c}`)); const answer = `dots:${n - 1}`;
+    return { type: 'choice', story: null, prompt: `Tap the group with one less than ${n}.`, choices, answer,
+      explain: `This group has ${n - 1} ${kDotNoun(n - 1)}. ${capFirst(countWords(n - 1))} comes just before ${countWords(n)}, so it is one less than ${n}.`, visual: { kind: 'dots', count: n }, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => { const k = p3DotCount(c); return { name: 'That group', why: qq2GroupWhy(n, k, -1) }; }) };
   },
   'km-which-neighbour': (rng) => {
     const n = randInt(rng, 2, 9);
     const more = randInt(rng, 0, 1) === 1;
-    const answer = String(more ? n + 1 : n - 1);
-    return { type: 'choice', story: null, prompt: `Which number is one ${more ? 'more' : 'less'} than ${n}?`, choices: shuffle(rng, [String(n - 1), String(n + 1), String(n)]), answer,
-      explain: more ? `${capFirst(countWords(n + 1))} comes right after ${countWords(n)} when you count, so one more than ${n} is ${n + 1}.` : `${capFirst(countWords(n - 1))} comes just before ${countWords(n)} when you count, so one less than ${n} is ${n - 1}.`, visual: { kind: 'dots', count: n }, explainVisual: null };
+    const answer = String(more ? n + 1 : n - 1); const choices = shuffle(rng, [String(n - 1), String(n + 1), String(n)]);
+    return { type: 'choice', story: null, prompt: `Which number is one ${more ? 'more' : 'less'} than ${n}?`, choices, answer,
+      explain: more ? `${capFirst(countWords(n + 1))} comes right after ${countWords(n)} when you count, so one more than ${n} is ${n + 1}.` : `${capFirst(countWords(n - 1))} comes just before ${countWords(n)} when you count, so one less than ${n} is ${n - 1}.`, visual: { kind: 'dots', count: n }, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => { const k = Number(c); return { name: capFirst(countWords(k)), why: k === n ? 'is where we start. Its neighbors are the numbers on each side.' : `is one ${k < n ? 'less' : 'more'} than ${countWords(n)}, not one ${k < n ? 'more' : 'less'}.` }; }) };
+  },
+  // Which step happened (pass QQ): a before and an after, and the child says if the change was one more or one less. The banks above ask a
+  // child to take a step; this one asks her to see it. Half are one more, and either child can have either, so a name never tells.
+  'km-more-or-less': (rng) => {
+    const more = randInt(rng, 0, 1) === 1; const n = more ? randInt(rng, 1, 9) : randInt(rng, 2, 10); const k = more ? n + 1 : n - 1; const [who, they] = pick(rng, [['Mia', 'she'], ['Leo', 'he']]);
+    const blocks = (c) => `${countWords(c)} ${c === 1 ? 'block' : 'blocks'}`; const choices = ['One more', 'One less']; const answer = more ? 'One more' : 'One less';
+    return { type: 'choice', story: `${who} had ${blocks(n)}. Now ${they} has ${blocks(k)}.`, prompt: 'Is that one more, or one less?', choices, answer,
+      explain: more ? `${capFirst(countWords(k))} is the next number after ${countWords(n)}, so it is one more.` : `${capFirst(countWords(k))} comes just before ${countWords(n)}, so it is one less.`,
+      visual: { kind: 'pair', stack: true, a: { kind: 'things', name: 'block', count: n }, b: { kind: 'things', name: 'block', count: k } }, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => (c === 'One more' ? { name: 'One more', why: `goes on to the next number. ${capFirst(countWords(k))} does not come after ${countWords(n)}.` } : { name: 'One less', why: `goes back to the number before. ${capFirst(countWords(k))} does not come before ${countWords(n)}.` })) };
   },
   'km-join-story': (rng) => {
     const a = randInt(rng, 1, 5); const b = randInt(rng, 1, 10 - a); const thing = kidThing(rng);
@@ -55597,14 +55746,18 @@ export const TRACE_LETTERS = {
   'line-circle': { strokes: [ringPts(50, 50, 32, 32, -90, -450, 16)], line: true, curve: [[]] },
   // Numbers 0 to 9, for kindergarten counting.
   0: { strokes: [ringPts(50, 50, 26, 35, -90, -450, 16)], curve: [[]] },
-  1: { strokes: [[[38, 28], [50, 15], [50, 85]]] },
+  // The way the handwriting programs schools use teach them (pass QQ, EARMARKS A32: a published copy of Learning Without Tears' number
+  // words, the PAF program's page and Tasmania's Department of Education handwriting guide). 1 is one line straight down, with no flag. 3
+  // is two curves. 4 is a short line down and across, then a lift and a long line down. 5 goes down and around its belly first, then
+  // lifts for the line across its top, from the same dot. 8 starts at its top, curves like an S, and climbs back up to its start.
+  1: { strokes: [[[50, 15], [50, 85]]] },
   2: { strokes: [[[30, 30], [50, 15], [70, 30], [30, 85], [72, 85]]], curve: [[3]] },
-  3: { strokes: [[[30, 20], [70, 20], [50, 48], [72, 65], [50, 85], [28, 75]]], curve: [[1, 2]] },
-  4: { strokes: [[[60, 15], [26, 60], [78, 60]], [[60, 15], [60, 85]]] },
-  5: { strokes: [[[70, 15], [32, 15], [30, 48], [60, 45], [72, 65], [55, 85], [28, 78]]], curve: [[1, 2]] },
+  3: { strokes: [[[30, 22], [48, 15], [64, 20], [67, 32], [60, 44], [48, 48], [64, 53], [72, 66], [64, 80], [48, 85], [28, 77]]], curve: [[5]] },
+  4: { strokes: [[[30, 15], [30, 52], [80, 52]], [[66, 15], [66, 85]]] },
+  5: { strokes: [[[32, 15], [31, 46], [50, 41], [66, 47], [72, 63], [66, 78], [50, 85], [28, 79]], [[32, 15], [70, 15]]], curve: [[1], null] },
   6: { strokes: [[[66, 18], [36, 40], [28, 65], [50, 85], [70, 68], [50, 52], [30, 62]]], curve: [[]] },
   7: { strokes: [[[28, 15], [72, 15], [42, 85]]] },
-  8: { strokes: [[[50, 50], [30, 32], [50, 15], [70, 32], [50, 50], [28, 68], [50, 85], [72, 68], [50, 50]]], curve: [[]] },
+  8: { strokes: [[[50, 15], [30, 32], [50, 50], [72, 68], [50, 85], [28, 68], [50, 50], [70, 32], [50, 15]]], curve: [[]] },
   9: { strokes: [[[68, 32], [50, 15], [30, 32], [50, 50], [68, 32], [66, 60], [46, 85]]], curve: [[4]] },
   // Shapes to trace along a guide, for kindergarten.
   'shape-triangle': { strokes: [[[50, 18], [82, 82], [18, 82], [50, 18]]] },
@@ -55713,7 +55866,7 @@ const FEW_DOTS = ['triangle', 'square', 'boat', 'cup'];
 const LINE_WORDS = { 'line-down': 'a line down', 'line-across': 'a line across', 'line-wave': 'a wavy line', 'line-zigzag': 'a zigzag', 'line-circle': 'a circle' };
 const TRACE_NUMBERS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 // How each number is drawn, stroke by stroke, the way TRACE_LETTERS draws it (pass JW): the tracing lesson says the same words.
-const DIGIT_STROKES = { 0: 'Zero starts at the top and goes around to the left, down and back up.', 1: 'One goes a little way up to the top, then straight down.', 2: 'Two goes up and around, slants down, then goes across the bottom.', 3: 'Three goes across the top, slants in to the middle, then goes around the bottom.', 4: 'Four slants down and goes across, then a second line goes straight down from the top.', 5: 'Five goes across the top, then down, then around its round belly.', 6: 'Six curves down to the bottom, then goes around to make a loop.', 7: 'Seven goes across the top, then slants down.', 8: 'Eight starts in the middle, goes up and around the top, then down and around the bottom.', 9: 'Nine goes around to make a circle at the top, then a line down.' };
+const DIGIT_STROKES = { 0: 'Zero starts at the top and goes around to the left, down and back up.', 1: 'One starts at the top and goes straight down.', 2: 'Two goes up and around, slants down, then goes across the bottom.', 3: 'Three starts at the top, curves around to the middle, then curves around again to the bottom.', 4: 'Four goes down a little way, then across, and a second line goes straight down from the top.', 5: 'Five goes down a little way, then around its round belly, and a flat hat goes across the top.', 6: 'Six curves down to the bottom, then goes around to make a loop.', 7: 'Seven goes across the top, then slants down.', 8: 'Eight starts at the top, curves one way, then the other, like a snake, and climbs back up to its start.', 9: 'Nine goes around to make a circle at the top, then a line down.' };
 const TRACE_SHAPES = ['shape-triangle', 'shape-square', 'shape-circle', 'shape-star', 'shape-heart'];
 // How each traced shape is drawn, in the order TRACE_LETTERS draws it (pass JX), said after a child traces it.
 const SHAPE_STROKES = {

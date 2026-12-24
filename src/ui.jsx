@@ -4585,7 +4585,7 @@ function OP4Civic({ show = '', size = 110, tile = false, paper = false }) {
   );
 }
 // A child's artwork (pass PP, engineer PA2: My picture tells and Make it, then tell about it), drawn by the app from pp2Scene in logic.mjs. In
-// plain terms: Ginevra's crayon lines, dots and scribbles, three made-up creatures, and Umar's sun, boat, house and flower, each made in four
+// plain terms: Ginevra's crayon lines, dots and scribbles, three made-up creatures, and Khalid's sun, boat, house and flower, each made in four
 // ways a child can tell apart by looking: wide brush lines and a drip for paint, torn edges with a white rim for torn paper, scribbly lines back
 // and forth for a crayon, and thumb marks for clay. All of it stands on the same white drawing paper in both themes, since a child draws on
 // paper, and the paper's outer edge is dark ink, or the light rim on a dark tile. The colors are four that read on white, and none of them
@@ -4649,28 +4649,28 @@ function PP2Made({ show = '', size = 110, tile = false, paper = false }) {
   );
 }
 // Music to play and beats to copy (pass PP, engineer PB1: Sing and shake and Copy the beat), drawn by the app from pp4Scene in logic.mjs,
-// which lists every piece. In plain terms: a shaker, a drum, a bell and a singing face, each in two looks; Dimitri with one of them, playing
+// which lists every piece. In plain terms: a shaker, a drum, a bell and a singing face, each in two looks; Stavros with one of them, playing
 // it (his hands move, and short curved lines show the sound) or holding still (his hands rest, and there are no lines); his teacher playing
 // her drum, or with one open hand held up; a clap, a tap on a drum, a shake and a wait (two open hands), close up; and rows of four of those, one row alone, or the
-// teacher's row over Xiomara's with the teacher's face and hers at the left, an empty box standing for a sound still to come, the next one
+// teacher's row over Graciela's with the teacher's face and hers at the left, an empty box standing for a sound still to come, the next one
 // with a thick edge. Nothing is told by color alone: playing and still differ by the hands and the lines, a row's pictures by their shapes.
 // Everyone is the plain yellow of the other lessons' drawings, so no child's own skin is the one drawn. The pictures stand on a light ground
 // in both themes, their outlines dark ink, and only the frame turns light on a dark answer tile.
 const PP4UI = { plain: '#FBF7EC', wall: '#F6EBD8', floor: '#CFA878', red: '#E0523F', gold: '#F3BE4B', teal: '#3FA79B', blue: '#4F8FD6', orange: '#E8863C', cream: '#FFF6E0', white: '#FFFFFF', wood: '#B98148', brass: '#F0C044', brassDark: '#B98A1E', mouth: '#8E3B3B', note: '#6B5B95', blank: '#FFFFFF', now: '#FFE9A8',
-  hair: { dimitri: '#5A3A22', teacher: '#9AA3A8', xiomara: '#2B2422', teacherb: '#8F979C' }, shirt: { dimitri: '#F2B233', teacher: '#8E5BB5' } };
+  hair: { stavros: '#5A3A22', teacher: '#9AA3A8', graciela: '#2B2422', teacherb: '#8F979C' }, shirt: { stavros: '#F2B233', teacher: '#8E5BB5' } };
 const pp4uiSt = (sw) => ({ stroke: OH1_INK, strokeWidth: sw, strokeLinejoin: 'round', strokeLinecap: 'round' });
 const pp4uiLine = (d, sw, more = {}) => <path d={d} fill="none" {...pp4uiSt(sw)} {...more} />;
 // Short curved lines beside a thing that is making its sound, on both sides of x, y, r away.
 const pp4uiMarks = (x, y, r, sw, beside = false) => <g data-pp4="marks">{[-1, 1].map((s) => <g key={s}>{pp4uiLine(`M${x + s * r} ${y - 7} Q${x + s * (r + 5)} ${y} ${x + s * r} ${y + 7}`, sw * 1.5)}{beside && s < 0 ? null : pp4uiLine(`M${x + s * (r + 7)} ${y - 11} Q${x + s * (r + 14)} ${y} ${x + s * (r + 7)} ${y + 11}`, sw * 1.5)}</g>)}</g>;
 const pp4uiNote = (x, y) => <g key={`${x}.${y}`} data-pp4="note"><path d={`M${x - 5} ${y + 7} L${x - 5} ${y - 8} L${x + 7} ${y - 11} L${x + 7} ${y + 4}`} fill="none" stroke={PP4UI.note} strokeWidth="2.8" strokeLinejoin="round" /><ellipse cx={x - 7.8} cy={y + 7} rx="4" ry="3.1" fill={PP4UI.note} /><ellipse cx={x + 4.2} cy={y + 4} rx="4" ry="3.1" fill={PP4UI.note} /></g>;
-// A face, its middle at 0, 0 and its round part 20 from it: Dimitri's curls, his teacher's gray braid over one shoulder, Xiomara's two
+// A face, its middle at 0, 0 and its round part 20 from it: Stavros's curls, his teacher's gray braid over one shoulder, Graciela's two
 // ropes of black hair and her teacher's gray beard, with a mouth that is shut, smiling or open wide to sing.
-const pp4uiFace = (who, mouth, st, sw) => { const H = PP4UI.hair[who]; const curls = who === 'dimitri';
+const pp4uiFace = (who, mouth, st, sw) => { const H = PP4UI.hair[who]; const curls = who === 'stavros';
   return <g data-pp4-face={who} data-pp4-mouth={mouth}>
-    {who === 'teacher' ? <path d="M16 6 Q28 14 24 26 Q30 34 24 44 L17 44 Q14 34 17 27 Q10 18 12 8 Z" fill={H} {...st} /> : null}{who === 'xiomara' ? [-1, 1].map((s) => <path key={s} d={`M${s * 17} -6 Q${s * 27} 2 ${s * 23} 14 Q${s * 28} 24 ${s * 22} 34 L${s * 15} 33 Q${s * 13} 22 ${s * 16} 14 Z`} fill={H} {...st} />) : null}
+    {who === 'teacher' ? <path d="M16 6 Q28 14 24 26 Q30 34 24 44 L17 44 Q14 34 17 27 Q10 18 12 8 Z" fill={H} {...st} /> : null}{who === 'graciela' ? [-1, 1].map((s) => <path key={s} d={`M${s * 17} -6 Q${s * 27} 2 ${s * 23} 14 Q${s * 28} 24 ${s * 22} 34 L${s * 15} 33 Q${s * 13} 22 ${s * 16} 14 Z`} fill={H} {...st} />) : null}
     {[-1, 1].map((s) => <circle key={s} cx={s * 20} cy="2" r="4" fill={OE3_HAND_YELLOW} {...st} />)}<circle cx="0" cy="0" r="20" fill={OE3_HAND_YELLOW} {...st} />
     {curls ? [[-18, -6, 6.6], [-14, -14, 7.4], [-5, -19, 7.8], [5, -19, 7.8], [14, -14, 7.4], [18, -6, 6.6]].map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} fill={H} {...st} />) : null}
-    {who === 'teacher' ? <path d="M-20 0 Q-22 -23 0 -23 Q22 -23 20 0 Q12 -12 -4 -14 Q-14 -10 -20 0 Z" fill={H} {...st} /> : null}{who === 'xiomara' ? <path d="M-20 0 Q-22 -23 0 -23 Q22 -23 20 0 Q14 -11 0 -15 Q-14 -11 -20 0 Z" fill={H} {...st} /> : null}
+    {who === 'teacher' ? <path d="M-20 0 Q-22 -23 0 -23 Q22 -23 20 0 Q12 -12 -4 -14 Q-14 -10 -20 0 Z" fill={H} {...st} /> : null}{who === 'graciela' ? <path d="M-20 0 Q-22 -23 0 -23 Q22 -23 20 0 Q14 -11 0 -15 Q-14 -11 -20 0 Z" fill={H} {...st} /> : null}
     {who === 'teacherb' ? <path d="M-19 4 Q-19 21 0 21 Q19 21 19 4 Q13 9 7 6.6 Q0 4.6 -7 6.6 Q-13 9 -19 4 Z" fill={H} {...st} /> : null}
     <circle cx="-7" cy="-2" r="2.3" fill={OH1_INK} /><circle cx="7" cy="-2" r="2.3" fill={OH1_INK} />
     {mouth === 'sing' ? <ellipse data-pp4="open" cx="0" cy="10" rx="6" ry="6.6" fill={PP4UI.mouth} {...st} /> : mouth === 'shut' ? pp4uiLine('M-5 10 L5 10', sw * 1.3) : <path d="M-6 9 Q0 15 6 9" fill={who === 'teacherb' ? PP4UI.cream : 'none'} {...pp4uiSt(sw * 1.3)} />}</g>; };
@@ -4686,7 +4686,7 @@ const pp4uiMaker = (of, look, x, y, s, sw, turn = 0) => <g data-pp4-maker={`${of
 // An arm along one line with a round hand at its end, and an open hand held up flat, its four fingers and its thumb showing.
 const pp4uiArm = (key, d, hand, shirt, sw) => <g key={key}><path d={d} fill="none" stroke={OH1_INK} strokeWidth={8 + 2 * sw} strokeLinecap="round" strokeLinejoin="round" /><path d={d} fill="none" stroke={shirt} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" /><circle cx={hand[0]} cy={hand[1]} r="5.4" fill={OE3_HAND_YELLOW} {...pp4uiSt(sw)} /></g>;
 const pp4uiPalm = (x, y, sw) => <g data-pp4="palm" transform={`translate(${x} ${y})`}>{[-6.6, -2.2, 2.2, 6.6].map((a, i) => <rect key={a} x={a - 2.2} y={i === 0 || i === 3 ? -20 : -23} width="4.4" height="17" rx="2.2" fill={OE3_HAND_YELLOW} {...pp4uiSt(sw * 0.8)} />)}<path d="M-9 0 Q-15 -7 -12.4 -10 Q-9.6 -11.4 -7 -5 Z" fill={OE3_HAND_YELLOW} {...pp4uiSt(sw * 0.8)} /><rect x="-9" y="-9" width="18" height="16" rx="6" fill={OE3_HAND_YELLOW} {...pp4uiSt(sw)} /></g>;
-// Dimitri or his teacher down to the waist, with what they hold: playing it, holding it still, or (the teacher) with one hand up.
+// Stavros or his teacher down to the waist, with what they hold: playing it, holding it still, or (the teacher) with one hand up.
 const pp4uiPerson = (key, p, sw) => { const F = PP4UI; const S = F.shirt[p.who]; const st = pp4uiSt(sw); const arm = (k, d, h) => pp4uiArm(k, d, h, S, sw); const LEFT = arm('l', 'M31 63 L25 84', [24, 88]); const RIGHT = arm('r', 'M69 63 L75 84', [76, 88]); let held;
   if (p.of === 'voice') held = <>{LEFT}{RIGHT}{p.play ? [pp4uiNote(15, 30), pp4uiNote(84, 22), pp4uiNote(88, 52)] : null}</>;
   else if (p.of === 'shaker') held = p.play ? <>{LEFT}{pp4uiMaker('shaker', 'a', 89, 29, 0.5, sw)}{arm('r', 'M69 63 L87 59 L84 45', [83, 42])}{pp4uiMarks(91, 22, 13, sw * 0.8, true)}</> : <>{pp4uiMaker('shaker', 'a', 51, 84, 0.5, sw, 62)}{arm('l', 'M31 63 L27 78 L36 86', [38, 87])}{arm('r', 'M69 63 L74 78 L66 86', [64, 87])}</>;
@@ -4705,7 +4705,7 @@ const PP4UI_DO = {
 };
 // Every piece pp4Scene lists, in its order.
 const pp4uiPiece = (p, i, sw) => { if (p.what === 'person') return pp4uiPerson(i, p, sw); const [x, y] = p.at;
-  if (p.what === 'maker') return p.of === 'voice' ? <g key={i} data-pp4-maker={`voice.${p.look}`} transform={`translate(${x} ${y + (p.look === 'b' ? -6 : 3)}) scale(1.5)`}>{pp4uiFace(p.look === 'b' ? 'teacher' : 'dimitri', 'sing', pp4uiSt(sw / 1.5), sw / 1.5)}</g> : <g key={i}>{pp4uiMaker(p.of, p.look, x, y, 1, sw)}</g>;
+  if (p.what === 'maker') return p.of === 'voice' ? <g key={i} data-pp4-maker={`voice.${p.look}`} transform={`translate(${x} ${y + (p.look === 'b' ? -6 : 3)}) scale(1.5)`}>{pp4uiFace(p.look === 'b' ? 'teacher' : 'stavros', 'sing', pp4uiSt(sw / 1.5), sw / 1.5)}</g> : <g key={i}>{pp4uiMaker(p.of, p.look, x, y, 1, sw)}</g>;
   if (p.what === 'do') return <g key={i} data-pp4-do={p.of} transform={`translate(${x} ${y})`}>{PP4UI_DO[p.of](sw)}</g>;
   if (p.what === 'who') return <g key={i} transform={`translate(${x} ${y}) scale(1.3)`}>{pp4uiFace(p.who, 'smile', pp4uiSt(sw / 1.3), sw / 1.3)}</g>;
   if (p.what === 'blank') return <rect key={i} data-pp4-blank={p.now ? 'now' : 'later'} x={x - 36} y={y - 36} width="72" height="72" rx="10" fill={p.now ? PP4UI.now : PP4UI.blank} stroke={OH1_INK} strokeWidth={sw * (p.now ? 2 : 1)} strokeDasharray={p.now ? undefined : `${sw * 4} ${sw * 3}`} />;
@@ -4811,7 +4811,7 @@ function PP5Dance({ show = '', size = 110, tile = false, paper = false }) {
   );
 }
 // Moving our bodies (pass PP, engineer PC1: Run, jump, climb and pedal and Keep your balance), drawn by the app from pp7Scene in logic.mjs,
-// which lists every piece and where every joint of a body is. In plain terms: Eshe, Rafe in his wheelchair, Viggo and Ottilie with her leg
+// which lists every piece and where every joint of a body is. In plain terms: Wanjiru, Harlan in his wheelchair, Viggo and Ottilie with her leg
 // brace, each a round head, a shirt, two arms and two legs drawn through the joints the list gives, so a bent knee or a foot off the ground
 // is just where the list says; a tree, a ball, a ladder with a grown-up beside it, a trike and a helmet; knees, hands, eyes and feet close
 // up; blocks, stools, towers, a trike and a bike with a wide or a small base; footprints on a mat; and a chalk path of one box and two, the
@@ -4819,22 +4819,22 @@ function PP5Dance({ show = '', size = 110, tile = false, paper = false }) {
 // child's own skin is the one drawn. The pictures stand on a light ground in both themes, their outlines dark ink, and only the frame turns
 // light on a dark answer tile.
 const PP7UI = { plain: '#FBF7EC', sky: '#EAF3F7', grass: '#A9CF8E', wall: '#F6EBD8', floor: '#CFA878', mat: '#F1DDB0', chalk: '#E3DFD6', white: '#FFFFFF', gold: '#F3BE4B', now: '#FFE9A8', wood: '#B98148', leaf: '#5FA35A', red: '#E0523F', blue: '#4F8FD6', gray: '#9AA3A8', dark: '#5B6166', shoe: '#8E5BB5', green: '#3F7D58', shadow: '#7F9F6C', print: '#7A5A3C',
-  hair: { eshe: '#2B2422', rafe: '#A4502B', viggo: '#EBD28A', ottilie: '#7A4A2A', grown: '#8F979C' }, shirt: { eshe: '#E6EA3C', rafe: '#3FA79B', viggo: '#E0523F', ottilie: '#F5CC3D', grown: '#3F7D58' }, legs: { eshe: '#5F7FB8', rafe: '#6E6A8C', viggo: '#8A7B62', ottilie: '#C7657B', grown: '#6E6A8C' } };
+  hair: { wanjiru: '#2B2422', harlan: '#A4502B', viggo: '#EBD28A', ottilie: '#7A4A2A', grown: '#8F979C' }, shirt: { wanjiru: '#E6EA3C', harlan: '#3FA79B', viggo: '#E0523F', ottilie: '#F5CC3D', grown: '#3F7D58' }, legs: { wanjiru: '#5F7FB8', harlan: '#6E6A8C', viggo: '#8A7B62', ottilie: '#C7657B', grown: '#6E6A8C' } };
 const pp7uiSt = (sw) => ({ stroke: OH1_INK, strokeWidth: sw, strokeLinejoin: 'round', strokeLinecap: 'round' });
 const pp7uiLine = (d, sw, more = {}) => <path d={d} fill="none" {...pp7uiSt(sw)} {...more} />;
 // A limb or a tube through its points: dark ink first, then its color a little thinner on top, so it has an outline all round.
 const pp7uiTube = (pts, w, color, sw, key) => { const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' '); return <g key={key}><path d={d} fill="none" stroke={OH1_INK} strokeWidth={w + 2 * sw} strokeLinecap="round" strokeLinejoin="round" /><path d={d} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" /></g>; };
 const pp7uiMid = ([a, b], [c, d], t) => [a + (c - a) * t, b + (d - b) * t];
-// A head around 0, 0, its face to the right (or straight ahead with front), its round part 9 from the middle: Eshe's two fluffy fans of
-// hair, Rafe's hair brushed back, Viggo's soft wings over his ears, Ottilie's one long fishtail and the grown-up's gray hair in a low knot.
+// A head around 0, 0, its face to the right (or straight ahead with front), its round part 9 from the middle: Wanjiru's two fluffy fans of
+// hair, Harlan's hair brushed back, Viggo's soft wings over his ears, Ottilie's one long fishtail and the grown-up's gray hair in a low knot.
 const pp7uiHead = (p, st, sw) => { const F = PP7UI; const H = F.hair[p.who]; const front = p.face === 0; const look = p.eyes === 'spot' ? [2.2, -1.6] : p.eyes === 'around' ? [-2.4, 0] : [0, 0]; const eyes = front ? [-3.4, 3.4] : [2.4, 6.2]; const cap = front ? 'M-9.4 0 Q-10.6 -10.8 0 -10.8 Q10.6 -10.8 9.4 0 Q5 -5.4 0 -5.6 Q-5 -5.4 -9.4 0 Z' : 'M-9 5 Q-12.4 -10.8 0.6 -10.8 Q9.6 -10.4 8.8 -3.6 Q4 -7 -1 -4.6 Q-3 -2 -4 4 Q-6 7 -9 5 Z';
   return <g data-pp7="head">
-    {p.who === 'eshe' ? <><circle cx="-9" cy="-4" r="6.6" fill={H} {...st} />{front ? <circle cx="9" cy="-4" r="6.6" fill={H} {...st} /> : <circle cx="-3" cy="-9.4" r="5.4" fill={H} {...st} />}</> : null}
+    {p.who === 'wanjiru' ? <><circle cx="-9" cy="-4" r="6.6" fill={H} {...st} />{front ? <circle cx="9" cy="-4" r="6.6" fill={H} {...st} /> : <circle cx="-3" cy="-9.4" r="5.4" fill={H} {...st} />}</> : null}
     {p.who === 'grown' ? <circle cx="-9.4" cy="6" r="4.4" fill={H} {...st} /> : null}
     {p.who === 'ottilie' ? <path d={front ? 'M7 4 L12 9 L8.6 13 L12.4 17 L8.8 21 L12 26 L7 29 L4.6 22 Z' : 'M-6 3 L-11.6 8 L-8 12 L-12.4 16 L-8.6 20 L-12 26 L-6.4 28 L-4 18 Z'} fill={H} {...st} /> : null}
     <circle cx="0" cy="0" r="9" fill={OE3_HAND_YELLOW} {...st} /><path d={cap} fill={H} {...st} />
     {p.who === 'viggo' ? (front ? [-1, 1] : [-1]).map((s) => <path key={s} d={front ? `M${s * 8} -5 Q${s * 13} 0 ${s * 11.4} 6 Q${s * 7.6} 5 ${s * 7.4} -1 Z` : 'M-3 -5 Q-1 1 -4 6.6 Q-9 7 -9.6 0 Z'} fill={H} {...st} />) : null}
-    {p.who === 'rafe' && !front ? <path d="M-2.6 -1 Q0.4 -0.6 -0.4 3 Q-2.6 4.4 -3.6 2 Z" fill={OE3_HAND_YELLOW} {...st} /> : null}
+    {p.who === 'harlan' && !front ? <path d="M-2.6 -1 Q0.4 -0.6 -0.4 3 Q-2.6 4.4 -3.6 2 Z" fill={OE3_HAND_YELLOW} {...st} /> : null}
     {eyes.map((x) => <circle key={x} cx={x + look[0]} cy={-0.6 + look[1]} r="1.35" fill={OH1_INK} />)}
     {p.mouth === 'o' ? <circle cx="4.4" cy="4.6" r="1.7" fill={PP7UI.red} {...st} /> : pp7uiLine(front ? 'M-2.8 3.8 Q0 6.4 2.8 3.8' : 'M2 4 Q4.6 6.2 6.8 3.6', sw)}
     {p.helmet ? <g data-pp7="helmet"><path d={'M-10.6 -2 Q-11 -13.4 0.6 -13.4 Q11.4 -13 10.6 -2.6 Z'} fill={F.blue} {...st} /><path d="M-5 -11.4 L-3.4 -3 M1 -13 L1.4 -3 M6 -11 L5.6 -3" stroke={F.white} strokeWidth="1.6" fill="none" />{pp7uiLine('M-4 -2 L1 8.4', sw)}</g> : null}</g>; };
@@ -4844,7 +4844,7 @@ const pp7uiKid = (key, p, sw) => { const F = PP7UI; const st = pp7uiSt(sw); cons
     {shorts ? <>{pp7uiTube([from, knee, foot], 5, OE3_HAND_YELLOW, sw)}{pp7uiTube([from, pp7uiMid(from, knee, 0.75)], 7, L, sw)}</> : pp7uiTube([from, knee, foot], G ? 7 : 6, L, sw)}
     {shorts && i === 0 ? <g data-pp7="brace">{pp7uiTube([pp7uiMid(knee, foot, 0.2), pp7uiMid(knee, foot, 0.8)], 7, F.white, sw)}{[0.3, 0.7].map((t) => { const [x, y] = pp7uiMid(knee, foot, t); return <path key={t} d={`M${x - 3.4} ${y} L${x + 3.4} ${y}`} stroke={F.dark} strokeWidth="1.8" />; })}</g> : null}
     <ellipse cx={foot[0] + toe} cy={foot[1] + 0.4} rx="5" ry="2.9" fill={F.shoe} {...st} /></g>; };
-  const arm = ([elbow, hand], i) => { const from = [sx + (front ? (i ? 6 : -6) : 0), sy + 3]; return <g key={`a${i}`} data-pp7="arm">{pp7uiTube([from, elbow, hand], 4.4, OE3_HAND_YELLOW, sw)}{pp7uiTube(G || p.who === 'rafe' ? [from, elbow, pp7uiMid(elbow, hand, 0.6)] : [from, pp7uiMid(from, elbow, 0.75)], 5.6, S, sw)}<circle cx={hand[0]} cy={hand[1]} r="3.1" fill={OE3_HAND_YELLOW} {...st} /></g>; };
+  const arm = ([elbow, hand], i) => { const from = [sx + (front ? (i ? 6 : -6) : 0), sy + 3]; return <g key={`a${i}`} data-pp7="arm">{pp7uiTube([from, elbow, hand], 4.4, OE3_HAND_YELLOW, sw)}{pp7uiTube(G || p.who === 'harlan' ? [from, elbow, pp7uiMid(elbow, hand, 0.6)] : [from, pp7uiMid(from, elbow, 0.75)], 5.6, S, sw)}<circle cx={hand[0]} cy={hand[1]} r="3.1" fill={OE3_HAND_YELLOW} {...st} /></g>; };
   return <g key={key} data-pp7={p.what} data-pp7-who={p.who} data-pp7-eyes={p.eyes}>
     {p.chair ? <>{pp7uiTube([[hx - 9, hy - 16], [hx - 7, hy + 4], [hx + 12, hy + 4], [hx + 16, hy + 18], [hx + 21, hy + 18]], 2.6, F.gray, sw)}<circle cx={hx + 15} cy={hy + 22} r="4" fill={F.gray} {...st} /></> : null}
     {arm(p.arms[0], 0)}{leg(p.legs[0], 0)}{leg(p.legs[1], 1)}
@@ -4856,10 +4856,10 @@ const pp7uiKid = (key, p, sw) => { const F = PP7UI; const st = pp7uiSt(sw); cons
 const pp7uiWheel = (x, y, r, sw) => <g><circle cx={x} cy={y} r={r} fill={PP7UI.white} stroke={OH1_INK} strokeWidth={3 + 2 * sw} /><circle cx={x} cy={y} r={r} fill="none" stroke={PP7UI.dark} strokeWidth="3" /></g>;
 const pp7uiTrike = (key, dx, sw) => <g key={key} data-pp7="trike">{pp7uiTube([[34 + dx, 80], [42 + dx, 67], [61 + dx, 60]], 3.4, PP7UI.red, sw)}{pp7uiWheel(34 + dx, 79, 7, sw)}{pp7uiWheel(66 + dx, 76, 10, sw)}{pp7uiTube([[66 + dx, 76], [59 + dx, 52]], 3.4, PP7UI.red, sw)}{pp7uiTube([[53 + dx, 51], [61 + dx, 50]], 2.6, PP7UI.dark, sw)}{pp7uiTube([[38 + dx, 66], [49 + dx, 66]], 4, PP7UI.dark, sw)}{pp7uiTube([[64 + dx, 83], [68 + dx, 71]], 1.8, PP7UI.gray, sw)}</g>;
 const PP7UI_PART = {
-  knees: (sw) => <g>{[[16, 0], [0, 6]].map(([dx, dy]) => <g key={dx} transform={`translate(${dx} ${dy})`}>{pp7uiTube([[12, 28], [58, 40], [36, 78]], 15, OE3_HAND_YELLOW, sw)}{pp7uiTube([[12, 28], [40, 35.4]], 19, PP7UI.legs.eshe, sw)}<path d="M28 74 L44 78 Q56 80 56 87 L26 87 Z" fill={PP7UI.shoe} {...pp7uiSt(sw)} />{pp7uiLine('M70 30 Q78 40 71 50', sw * 1.6)}</g>)}</g>,
-  hands: (sw) => <g>{pp7uiTube([[2, 36], [98, 36]], 9, PP7UI.wood, sw)}{[30, 70].map((x) => <g key={x}>{pp7uiTube([[x, 98], [x, 58]], 13, OE3_HAND_YELLOW, sw)}{pp7uiTube([[x, 104], [x, 84]], 18, PP7UI.shirt.eshe, sw)}<rect x={x - 13} y="38" width="26" height="22" rx="8" fill={OE3_HAND_YELLOW} {...pp7uiSt(sw)} />{[-9.6, -3.2, 3.2, 9.6].map((a) => <rect key={a} x={x + a - 3.2} y="27" width="6.4" height="21" rx="3.2" fill={OE3_HAND_YELLOW} {...pp7uiSt(sw)} />)}</g>)}</g>,
-  eyes: (sw) => <g><rect x="0" y="0" width="100" height="100" fill={OE3_HAND_YELLOW} /><path d="M0 0 L100 0 L100 14 Q74 4 50 10 Q24 4 0 18 Z" fill={PP7UI.hair.eshe} {...pp7uiSt(sw)} />{[27, 73].map((x) => <g key={x}>{pp7uiLine(`M${x - 15} 33 Q${x} 23 ${x + 15} 33`, sw * 2.4)}<ellipse cx={x} cy="55" rx="18" ry="14" fill={PP7UI.white} {...pp7uiSt(sw)} /><circle cx={x + 7} cy="55" r="8.6" fill="#6B4226" {...pp7uiSt(sw)} /><circle cx={x + 8} cy="55" r="4" fill={OH1_INK} /><circle cx={x + 10} cy="52" r="1.8" fill={PP7UI.white} /></g>)}{pp7uiLine('M46 80 Q50 84 54 80', sw * 1.4)}</g>,
-  feet: (sw) => <g><circle cx="50" cy="56" r="15" fill={PP7UI.gray} {...pp7uiSt(sw)} />{pp7uiTube([[26, 74], [50, 56], [74, 38]], 4.4, PP7UI.dark, sw)}<circle cx="50" cy="56" r="4" fill={PP7UI.white} {...pp7uiSt(sw)} />{[[24, 74], [74, 38]].map(([x, y]) => <g key={x}>{pp7uiTube([[x - 9, y - 40], [x - 6, y - 14]], 11, PP7UI.legs.eshe, sw)}<rect x={x - 14} y={y} width="30" height="6.4" rx="2" fill={PP7UI.dark} {...pp7uiSt(sw)} /><path d={`M${x - 14} ${y - 1} L${x - 14} ${y - 15} L${x + 1} ${y - 15} Q${x + 6} ${y - 9} ${x + 14} ${y - 8} Q${x + 19} ${y - 6} ${x + 18} ${y - 1} Z`} fill={PP7UI.shoe} {...pp7uiSt(sw)} /></g>)}</g>,
+  knees: (sw) => <g>{[[16, 0], [0, 6]].map(([dx, dy]) => <g key={dx} transform={`translate(${dx} ${dy})`}>{pp7uiTube([[12, 28], [58, 40], [36, 78]], 15, OE3_HAND_YELLOW, sw)}{pp7uiTube([[12, 28], [40, 35.4]], 19, PP7UI.legs.wanjiru, sw)}<path d="M28 74 L44 78 Q56 80 56 87 L26 87 Z" fill={PP7UI.shoe} {...pp7uiSt(sw)} />{pp7uiLine('M70 30 Q78 40 71 50', sw * 1.6)}</g>)}</g>,
+  hands: (sw) => <g>{pp7uiTube([[2, 36], [98, 36]], 9, PP7UI.wood, sw)}{[30, 70].map((x) => <g key={x}>{pp7uiTube([[x, 98], [x, 58]], 13, OE3_HAND_YELLOW, sw)}{pp7uiTube([[x, 104], [x, 84]], 18, PP7UI.shirt.wanjiru, sw)}<rect x={x - 13} y="38" width="26" height="22" rx="8" fill={OE3_HAND_YELLOW} {...pp7uiSt(sw)} />{[-9.6, -3.2, 3.2, 9.6].map((a) => <rect key={a} x={x + a - 3.2} y="27" width="6.4" height="21" rx="3.2" fill={OE3_HAND_YELLOW} {...pp7uiSt(sw)} />)}</g>)}</g>,
+  eyes: (sw) => <g><rect x="0" y="0" width="100" height="100" fill={OE3_HAND_YELLOW} /><path d="M0 0 L100 0 L100 14 Q74 4 50 10 Q24 4 0 18 Z" fill={PP7UI.hair.wanjiru} {...pp7uiSt(sw)} />{[27, 73].map((x) => <g key={x}>{pp7uiLine(`M${x - 15} 33 Q${x} 23 ${x + 15} 33`, sw * 2.4)}<ellipse cx={x} cy="55" rx="18" ry="14" fill={PP7UI.white} {...pp7uiSt(sw)} /><circle cx={x + 7} cy="55" r="8.6" fill="#6B4226" {...pp7uiSt(sw)} /><circle cx={x + 8} cy="55" r="4" fill={OH1_INK} /><circle cx={x + 10} cy="52" r="1.8" fill={PP7UI.white} /></g>)}{pp7uiLine('M46 80 Q50 84 54 80', sw * 1.4)}</g>,
+  feet: (sw) => <g><circle cx="50" cy="56" r="15" fill={PP7UI.gray} {...pp7uiSt(sw)} />{pp7uiTube([[26, 74], [50, 56], [74, 38]], 4.4, PP7UI.dark, sw)}<circle cx="50" cy="56" r="4" fill={PP7UI.white} {...pp7uiSt(sw)} />{[[24, 74], [74, 38]].map(([x, y]) => <g key={x}>{pp7uiTube([[x - 9, y - 40], [x - 6, y - 14]], 11, PP7UI.legs.wanjiru, sw)}<rect x={x - 14} y={y} width="30" height="6.4" rx="2" fill={PP7UI.dark} {...pp7uiSt(sw)} /><path d={`M${x - 14} ${y - 1} L${x - 14} ${y - 15} L${x + 1} ${y - 15} Q${x + 6} ${y - 9} ${x + 14} ${y - 8} Q${x + 19} ${y - 6} ${x + 18} ${y - 1} Z`} fill={PP7UI.shoe} {...pp7uiSt(sw)} /></g>)}</g>,
 };
 // The things that tip or do not, each twice at one height, its base wide or small: a block lying down or standing, a stool, a tower, and a
 // trike and a bike seen from the front, two wheels beside each other or two in a line.
@@ -4907,14 +4907,14 @@ function PP7Active({ show = '', size = 110, tile = false, paper = false }) {
   );
 }
 // Moves in order (pass PP, engineer PC2: Do what I do and One move, then the next), drawn by the app from pp8Scene in logic.mjs, which lists
-// every piece and where every joint goes. In plain terms: Danika and her mom in five moves, one alone, two in a row with an arrow from the
-// first to the next, Mom's two over Danika's two, and an empty box for each move Danika has still to do, the next one with a thick edge; and Tobias throwing a ball to his dad, putting on a
-// coat and watering a plant, one move, a row of three with arrows, or what happened when they were all done or one was missed. Danika is
+// every piece and where every joint goes. In plain terms: Briony and her mom in five moves, one alone, two in a row with an arrow from the
+// first to the next, Mom's two over Briony's two, and an empty box for each move Briony has still to do, the next one with a thick edge; and Horatio throwing a ball to his dad, putting on a
+// coat and watering a plant, one move, a row of three with arrows, or what happened when they were all done or one was missed. Briony is
 // smaller than Mom and has two low bunches of hair, and Mom has a round topknot, so nobody is told by color alone; a coat, a plant and a
 // ball tell their stories by where things are. Everyone is the plain yellow of the other lessons' drawings, so no child's own skin is the
 // one drawn. The pictures stand on a light ground in both themes, their outlines dark ink, and only the frame turns light on a dark tile.
 const PP8UI = { plain: '#FBF7EC', wall: '#F6EBD8', floor: '#CFA878', rug: '#D9C3E3', sky: '#DCEEF9', grass: '#A9D18E', cold: '#C7DDEF', snow: '#FFFFFF', coat: '#4F8FD6', cuff: '#F3BE4B', lining: '#F6D9A8', hollow: '#3A2E28', ball: '#E0523F', water: '#4F9BE0', cup: '#FFFFFF', pot: '#C9704A', soil: '#6B4A35', leaf: '#5FA85A', dry: '#B7AE62', flower: '#E56FA0', steel: '#AEB8C0', shoe: '#6B4A35', now: '#FFE9A8', arrow: '#FFFFFF',
-  hair: { danika: '#B9793A', mom: '#2B2422', tobias: '#C99F5C', dad: '#4A3223' }, shirt: { danika: '#E8705A', mom: '#B49AD9', tobias: '#F08A3C', dad: '#3F5C94' }, legs: { danika: '#4F7CAC', mom: '#6A7A88', tobias: '#5C7A5A', dad: '#8A7760' } };
+  hair: { briony: '#B9793A', mom: '#2B2422', horatio: '#C99F5C', dad: '#4A3223' }, shirt: { briony: '#E8705A', mom: '#B49AD9', horatio: '#F08A3C', dad: '#3F5C94' }, legs: { briony: '#4F7CAC', mom: '#6A7A88', horatio: '#5C7A5A', dad: '#8A7760' } };
 const pp8uiSt = (sw) => ({ stroke: OH1_INK, strokeWidth: sw, strokeLinejoin: 'round', strokeLinecap: 'round' });
 // An arm or a leg through its joints, one thick line of cloth inside a line of ink, and the hand or the shoe at its end.
 const pp8uiLimb = (key, pts, wide, fill, sw) => { const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' '); return <g key={key}><path d={d} fill="none" stroke={OH1_INK} strokeWidth={wide + 2 * sw} strokeLinecap="round" strokeLinejoin="round" /><path d={d} fill="none" stroke={fill} strokeWidth={wide} strokeLinecap="round" strokeLinejoin="round" /></g>; };
@@ -4924,33 +4924,33 @@ const pp8uiArm = (key, pts, fill, sw) => <g key={key}>{pp8uiLimb('l', pts, 7, fi
 // Dad's hair is swept back and his beard stays along his jaw, so his whole face shows and never reads as a mask.
 const pp8uiHead = (who, turn, sw) => { const H = PP8UI.hair[who]; const st = pp8uiSt(sw); const eyes = turn ? [turn * 3, turn * 8.4] : [-4.4, 4.4]; const cap = who === 'dad' && turn ? `M${turn * 9.4} -7.6 Q${turn * 7} -14.8 ${-turn * 2} -14.4 Q${-turn * 14.6} -13 ${-turn * 12.4} 3.4 Q${-turn * 9} 5 ${-turn * 6.4} 1 Q${-turn * 5} -6.4 ${turn * 9.4} -7.6 Z` : 'M-12 1 Q-14 -14 0 -14.4 Q14 -14 12 1 Q8 -7 0 -8 Q-8 -7 -12 1 Z';
   return <g data-pp8-head={who}>
-    {who === 'mom' ? <circle cx="0" cy="-17" r="5.4" fill={H} {...st} /> : null}{who === 'danika' ? (turn ? [-turn * 11] : [-13.4, 13.4]).map((x) => <ellipse key={x} cx={x} cy="9" rx="4.6" ry="6" fill={H} {...st} />) : null}
+    {who === 'mom' ? <circle cx="0" cy="-17" r="5.4" fill={H} {...st} /> : null}{who === 'briony' ? (turn ? [-turn * 11] : [-13.4, 13.4]).map((x) => <ellipse key={x} cx={x} cy="9" rx="4.6" ry="6" fill={H} {...st} />) : null}
     <circle cx="0" cy="0" r="12" fill={OE3_HAND_YELLOW} {...st} /><path d={cap} fill={H} {...st} />
-    {who === 'tobias' ? <path d="M-12.6 3 Q-16 -2 -12.6 -6 Q-14 -12 -8 -13 Q-5 -17 0 -14.6 Q6 -17 9 -12.6 Q14.4 -11 12.8 -5.6 Q15.6 -2 12.6 3 Q10 -1 9 -5 Q4 -8 0 -6.4 Q-5 -8 -9 -5 Q-10 -1 -12.6 3 Z" fill={H} {...st} /> : null}
+    {who === 'horatio' ? <path d="M-12.6 3 Q-16 -2 -12.6 -6 Q-14 -12 -8 -13 Q-5 -17 0 -14.6 Q6 -17 9 -12.6 Q14.4 -11 12.8 -5.6 Q15.6 -2 12.6 3 Q10 -1 9 -5 Q4 -8 0 -6.4 Q-5 -8 -9 -5 Q-10 -1 -12.6 3 Z" fill={H} {...st} /> : null}
     {who === 'dad' ? <path d={turn ? `M${-turn * 7} 1 Q${-turn * 8} 12.8 ${turn} 13 Q${turn * 11} 12.4 ${turn * 11} 7.4 Q${turn * 7} 9.8 ${turn * 3} 8 Q${-turn * 2} 6.4 ${-turn * 4} 1 Z` : 'M-11.6 2 Q-12 12.6 0 13 Q12 12.6 11.6 2 Q7 9.6 0 9.4 Q-7 9.6 -11.6 2 Z'} fill={H} {...st} /> : null}
     {eyes.map((x) => <circle key={x} cx={x} cy="-0.6" r="1.5" fill={OH1_INK} />)}<path d={turn ? `M${turn * 2.4} 5 Q${turn * 6} 8.4 ${turn * 9} 4.6` : 'M-4 4.6 Q0 8.6 4 4.6'} fill="none" {...st} stroke={OH1_INK} /></g>; };
 // Shoes, longer toward where a person seen from the side is going.
 const pp8uiShoe = (key, [x, y], turn, sw) => <ellipse key={key} data-pp8="shoe" cx={x + 2.4 * turn} cy={y} rx={turn ? 6.4 : 5} ry="3.6" fill={PP8UI.shoe} {...pp8uiSt(sw)} />;
 // One person from the joints of PP8_POSES: far arm and legs, then the body, the head and the arms in front of it.
-const pp8uiBody = (key, p, sw) => { const P = PP8_POSES[p.pose]; const F = PP8UI; const S = F.shirt[p.who]; const turn = P.side ? (p.pose === 'toes' ? -1 : 1) : 0; const s = p.s || 1; const w = sw / s; const far = P.side && p.who === 'tobias' && P.arms[0][2][0] < 36;
+const pp8uiBody = (key, p, sw) => { const P = PP8_POSES[p.pose]; const F = PP8UI; const S = F.shirt[p.who]; const turn = P.side ? (p.pose === 'toes' ? -1 : 1) : 0; const s = p.s || 1; const w = sw / s; const far = P.side && p.who === 'horatio' && P.arms[0][2][0] < 36;
   return <g key={key} data-pp8="body" data-pp8-who={p.who} data-pp8-pose={p.pose} transform={`translate(${p.x + 50 - 50 * s} ${p.y + 92 - 92 * s}) scale(${s})`}>
     {far ? pp8uiArm('a0', P.arms[0], S, w) : null}{P.legs.map((l, i) => <g key={i}>{pp8uiLimb('l', l, 8.4, F.legs[p.who], w)}{pp8uiShoe('s', l[1], turn, w)}</g>)}
     {P.side ? pp8uiLimb('t', [P.chest, P.hips], 17, S, w) : <path d="M38 45 Q50 40 62 45 L60 71 L40 71 Z" fill={S} {...pp8uiSt(w)} />}
     <g transform={`translate(${P.head[0]} ${P.head[1]})${p.pose === 'toes' ? ' rotate(-38)' : ''}`}>{pp8uiHead(p.who, turn, w)}</g>{(far ? P.arms.slice(1) : P.arms).map((a, i) => pp8uiArm(`a${i + 1}`, a, S, w))}</g>; };
 // Dad at the far side of the throw, his hands out, with the ball in them or without it.
 const pp8uiDad = (key, sw) => { const F = PP8UI; return <g key={key} data-pp8="dad">{[[[111, 62], [109, 90]], [[117, 62], [120, 90]]].map((l, i) => <g key={i}>{pp8uiLimb('l', l, 8.4, F.legs.dad, sw)}{pp8uiShoe('s', l[1], -1, sw)}</g>)}{pp8uiLimb('t', [[114, 42], [114, 60]], 18, F.shirt.dad, sw)}<g transform="translate(114 23)">{pp8uiHead('dad', -1, sw)}</g>{pp8uiArm('a', [[112, 44], [107, 54], [100, 50]], F.shirt.dad, sw)}{pp8uiArm('b', [[112, 42], [105, 43], [99, 38]], F.shirt.dad, sw)}</g>; };
-// Tobias and his coat, facing us. The hood is up on his head or hangs down at the bottom of a coat put on upside down; his arms are in the
+// Horatio and his coat, facing us. The hood is up on his head or hangs down at the bottom of a coat put on upside down; his arms are in the
 // sleeves, his hands showing, or the sleeves hang flat with dark, empty ends; the front is shut with a zipper or open with his shirt showing,
 // and in the wind an open front blows out to both sides. Before the arms go in, the coat hangs down his back from its hood.
 const pp8uiCoat = (key, p, sw) => { const F = PP8UI; const st = pp8uiSt(sw); const C1 = F.coat; const down = p.hood === 'bottom'; const cape = !p.arms && !p.shut; const sides = [-1, 1]; const X = (s, x) => 50 + s * x;
   const empty = sides.map((s) => <g key={s} data-pp8="empty"><path d={`M${X(s, 11)} 46 Q${X(s, 21)} 48 ${X(s, 25)} 70 L${X(s, 17)} 73 Q${X(s, 15)} 58 ${X(s, 11)} 56 Z`} fill={C1} {...st} /><ellipse cx={X(s, 21)} cy="72" rx="4.6" ry="2.6" fill={F.hollow} {...st} transform={`rotate(${-s * 18} ${X(s, 21)} 72)`} /></g>);
-  const own = sides.map((s) => pp8uiArm(`o${s}`, [[X(s, 9), 49], [X(s, 13), 60], [X(s, 11), 71]], F.shirt.tobias, sw));
+  const own = sides.map((s) => pp8uiArm(`o${s}`, [[X(s, 9), 49], [X(s, 13), 60], [X(s, 11), 71]], F.shirt.horatio, sw));
   const inn = sides.map((s) => <g key={s} data-pp8="sleeve">{pp8uiLimb('l', [[X(s, 11), 49], [X(s, 20), 58], [X(s, 23), 68]], 8.4, C1, sw)}<path d={`M${X(s, 18.6)} 68.6 L${X(s, 27.2)} 66.6`} stroke={F.cuff} strokeWidth="4" strokeLinecap="round" />{pp8uiHand('h', [X(s, 24), 74], sw)}</g>);
   const open = sides.map((s) => <path key={s} d={p.wind ? `M${X(s, 6)} 45 L${X(s, 12)} 45 Q${X(s, 22)} 58 ${X(s, 41)} 60 Q${X(s, 34)} 68 ${X(s, 36)} 78 Q${X(s, 18)} 78 ${X(s, 8)} 66 Z` : `M${X(s, 5)} 45 L${X(s, 12)} 45 L${X(s, 17)} 77 L${X(s, 8)} 77 Z`} fill={C1} {...st} />);
   return <g key={key} data-pp8="coat" data-pp8-hood={p.hood} data-pp8-arms={p.arms ? 'in' : 'out'} data-pp8-shut={p.shut ? 'yes' : 'no'}>
-    {PP8_POSES.up.legs.map((l, i) => <g key={i}>{pp8uiLimb('l', l, 8.4, F.legs.tobias, sw)}{pp8uiShoe('s', l[1], 0, sw)}</g>)}
+    {PP8_POSES.up.legs.map((l, i) => <g key={i}>{pp8uiLimb('l', l, 8.4, F.legs.horatio, sw)}{pp8uiShoe('s', l[1], 0, sw)}</g>)}
     {cape ? <path d="M36 44 L64 44 L72 78 L28 78 Z" fill={C1} {...st} /> : null}{cape ? empty : null}{down ? <path d="M37 74 Q36 91 50 92 Q64 91 63 74 Z" fill={C1} {...st} /> : <path d="M33 34 Q30 9 50 9 Q70 9 67 34 L62 47 L38 47 Z" fill={C1} {...st} />}{down ? <path d="M42 76 Q42 86 50 86.6 Q58 86 58 76 Z" fill={F.lining} {...st} /> : null}
-    <path d="M38 45 Q50 40 62 45 L60 71 L40 71 Z" fill={F.shirt.tobias} {...st} /><g transform="translate(50 30)">{pp8uiHead('tobias', 0, sw)}</g>
+    <path d="M38 45 Q50 40 62 45 L60 71 L40 71 Z" fill={F.shirt.horatio} {...st} /><g transform="translate(50 30)">{pp8uiHead('horatio', 0, sw)}</g>
     {down ? null : <path d="M37 38 Q33 14 50 14 Q67 14 63 38" fill="none" stroke={OH1_INK} strokeWidth={5 + 2 * sw} strokeLinecap="round" />}{down ? null : <path d="M37 38 Q33 14 50 14 Q67 14 63 38" fill="none" stroke={F.lining} strokeWidth="5" strokeLinecap="round" />}
     {p.shut ? <g><path d="M37 45 Q50 41 63 45 L67 78 L33 78 Z" fill={C1} {...st} /><path data-pp8="zipper" d="M50 44 L50 77" fill="none" stroke={F.plain} strokeWidth="3" strokeDasharray="2.2 1.6" /><rect x="47.6" y="45" width="4.8" height="6.4" rx="1.6" fill={F.cuff} {...st} /></g> : null}{!p.shut && p.arms ? open : null}
     {cape ? own : p.arms ? inn : empty}
@@ -4979,7 +4979,7 @@ const pp8uiPiece = (p, i, sw) => { const F = PP8UI; const st = pp8uiSt(sw); if (
 // The ground a picture stands on: a rug indoors, a floor, the grass, or snow falling.
 const pp8uiBack = (c, y, sw) => { const F = PP8UI; const [up, low] = { rug: [F.plain, F.rug], room: [F.wall, F.floor], yard: [F.sky, F.grass], snow: [F.cold, F.snow] }[c.back];
   return <g key={y}><rect x="0" y={y} width={c.w} height="100" fill={up} /><rect x="0" y={y + 86} width={c.w} height="14" fill={low} /><path d={`M0 ${y + 86} L${c.w} ${y + 86}`} stroke={OH1_INK} strokeWidth={sw * 0.7} />{c.back === 'snow' ? [[10, 14], [24, 52], [84, 12], [92, 54], [8, 72], [78, 74]].map(([a, b]) => <circle key={a} cx={a} cy={y + b} r="2.6" fill={F.snow} stroke={OH1_INK} strokeWidth={sw * 0.6} />) : null}</g>; };
-// One picture (doit:danika.up on a tile, doit:two.up-toes.toes-up on a line), two or three side by side with a line between, or rows one under
+// One picture (doit:briony.up on a tile, doit:two.up-toes.toes-up on a line), two or three side by side with a line between, or rows one under
 // another, each row in its own frame, at size pixels wide.
 function PP8Doit({ show = '', size = 110, tile = false, paper = false }) {
   const e = tile && C.mode === 'dark' && !paper ? OH1_RIM : OH1_INK; const clip = `doit${useId().replace(/:/g, '')}`;
@@ -5001,12 +5001,12 @@ function PP8Doit({ show = '', size = 110, tile = false, paper = false }) {
 // Food, moving and a body (pass PP, engineer PC3: Food that helps me grow, pre-K 3, and Good food and moving every day, pre-K 4), drawn by the
 // app from pp9Scene in logic.mjs, which lists every piece. In plain terms: eleven foods and drinks, each told by its shape as well as its
 // color (rice shows its grains, milk stands beside its carton, water is a tall clear glass); a ball, a bed, a strong arm, a bone and a
-// scraped knee; a lunch tray; a heart over its beats, one spike a beat; and Kiran, Jolie and a friend in an orange wheelchair, each the
+// scraped knee; a lunch tray; a heart over its beats, one spike a beat; and Dhruv, Colette and a friend in an orange wheelchair, each the
 // plain yellow person the other lessons draw, told apart by hair and clothes. How a body feels is told by one sign of its own: jagged lines
 // by a tummy, an empty cup and a hot window, wavy lines by the legs, or a yawn under a night window. The outer edges are dark ink, or the
 // light rim on a dark tile.
 const PP9UI = { wall: '#F6EBD8', floor: '#CFA878', plain: '#FBF7EC', mark: '#43346F', white: '#FFFFFF', banana: '#F7D23E', bananaTip: '#6B4A22', orange: '#F08A24', pith: '#FFE9C7', leaf: '#4E9A4A', green: '#4C9A4B', greenDark: '#2F6F35', stalk: '#A9D08A', bean: '#7DBB4F', beanLite: '#CBE6A8', crust: '#B87333', crumb: '#F6DDAE', bowl: '#5F9BD1', bowlTwo: '#E58F6B', grain: '#A79A7E', mash: '#9A5A3A', mashDark: '#6A3823', plate: '#DCE8F2', egg: '#F6E3C8', scramble: '#FAD648', carton: '#4F8FD6', cup: '#A98BD6', glass: '#EAF6FC', water: '#8CCBEF', silver: '#B9C2CB', ballOne: '#D9534F', ballTwo: '#F3C75B', ballThree: '#4F8FD6', wood: '#C98A4B', blanket: '#6DB3A8', blanketLite: '#BFE3DC', scrape: '#D9534F', scrapeLite: '#F6A8A0', bone: '#FFFDF4', heart: '#E0506A', tray: '#C9DBE8', trayIn: '#E8F1F7', day: '#A9DBF5', night: '#2F3F73', sun: '#F9C62E', moon: '#F7D354', sweat: '#5FB0E5', chair: '#E88B4C', tire: '#3B3B3B', hub: '#C9CED3', sole: '#4A3B34', red: '#D9413F' };
-const PP9UI_WHO = { kiran: { hair: '#231D1B', shirt: '#E6EA3C', pants: '#4F7FB8' }, jolie: { hair: '#8A4B2A', shirt: '#FFFFFF', pants: '#FFFFFF' }, pal: { hair: '#2C2420', shirt: '#3FA796', pants: '#5B6B7A' } };
+const PP9UI_WHO = { dhruv: { hair: '#231D1B', shirt: '#E6EA3C', pants: '#4F7FB8' }, colette: { hair: '#8A4B2A', shirt: '#FFFFFF', pants: '#FFFFFF' }, pal: { hair: '#2C2420', shirt: '#3FA796', pants: '#5B6B7A' } };
 const pp9uiSt = (sw) => ({ stroke: OH1_INK, strokeWidth: sw, strokeLinejoin: 'round', strokeLinecap: 'round' });
 // A line with a dark edge: an arm, a leg, a bean pod or a spoon.
 const pp9uiBand = (key, d, w, fill, sw) => <g key={key}><path d={d} fill="none" stroke={OH1_INK} strokeWidth={w + 2 * sw} strokeLinecap="round" strokeLinejoin="round" /><path d={d} fill="none" stroke={fill} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" /></g>;
@@ -5040,15 +5040,15 @@ const PP9UI_THING = {
 const PP9UI_ARMS = { up: [[[-19, -56], [-16, -76]], [[19, -56], [16, -76]]], tummy: [[[-18, -36], [-5, -31]], [[18, -36], [5, -31]]], cup: [[[-15, -33], [-14, -24]], [[19, -37], [21, -49]]], stretch: [[[-20, -54], [-18, -74]], [[20, -42], [28, -52]]], lap: [[[-15, -34], [-8, -26]], [[15, -34], [8, -26]]], book: [[[-17, -36], [-11, -32]], [[17, -36], [11, -32]]] };
 // Where the legs go: knee, then foot, from the hips, or from the front of a seat.
 const PP9UI_LEGS = { stand: [[[-5.5, -15], [-5.5, -5]], [[5.5, -15], [5.5, -5]]], step: [[[-10, -17], [-13, -5]], [[6, -15], [7, -5]]], lift: [[[-5.5, -15], [-5.5, -5]], [[15, -25], [15, -11]]], hang: [[[-5.5, -12], [-5.5, -8]], [[5.5, -12], [5.5, -8]]], swing: [[[-8, -12], [-13, -7]], [[8, -12], [13, -9]]] };
-// Each person's hair over the head, whose middle is at 0, -61: Kiran's waves, Jolie's, long down her back behind her body (pp9uiLong) from one big yellow bow (pp9uiBow), as her painting has it, the friend's flat part.
-const PP9UI_CAP = { kiran: 'M-14.6 -56 Q-19 -61 -16.4 -67 Q-18 -74 -11 -76 Q-8 -81 -1 -78.4 Q6 -82 10.4 -76.4 Q18 -74.6 16.4 -67 Q19 -61 14.6 -56 Q13 -62 11.4 -66 Q5 -70 0 -66.6 Q-6 -70 -11.4 -66 Q-13 -62 -14.6 -56 Z', jolie: 'M-14.4 -58 Q-16 -76.6 0 -76.6 Q16 -76.6 14.4 -58 Q11 -66 0 -70 Q-11 -66 -14.4 -58 Z', pal: 'M-14.2 -60 Q-15.4 -76.6 0 -76.6 Q15.4 -76.6 14.2 -60 Q11 -66 0 -69 Q-11 -66 -14.2 -60 Z' };
-const pp9uiLong = (who, W, st) => (who === 'jolie' ? <path d="M-13 -70 Q-20 -58 -18.4 -38 Q-12 -34.6 -6 -38 L6 -38 Q12 -34.6 18.4 -38 Q20 -58 13 -70 Z" fill={W.hair} {...st} /> : null);
-const pp9uiBow = (who, F, st) => (who === 'jolie' ? <g><path d="M0 -76 L-9 -81.4 L-9 -70.6 Z M0 -76 L9 -81.4 L9 -70.6 Z" fill={F.banana} {...st} /><circle cx="0" cy="-76" r="2.6" fill={F.banana} {...st} /></g> : null);
+// Each person's hair over the head, whose middle is at 0, -61: Dhruv's waves, Colette's, long down her back behind her body (pp9uiLong) from one big yellow bow (pp9uiBow), as her painting has it, the friend's flat part.
+const PP9UI_CAP = { dhruv: 'M-14.6 -56 Q-19 -61 -16.4 -67 Q-18 -74 -11 -76 Q-8 -81 -1 -78.4 Q6 -82 10.4 -76.4 Q18 -74.6 16.4 -67 Q19 -61 14.6 -56 Q13 -62 11.4 -66 Q5 -70 0 -66.6 Q-6 -70 -11.4 -66 Q-13 -62 -14.6 -56 Z', colette: 'M-14.4 -58 Q-16 -76.6 0 -76.6 Q16 -76.6 14.4 -58 Q11 -66 0 -70 Q-11 -66 -14.4 -58 Z', pal: 'M-14.2 -60 Q-15.4 -76.6 0 -76.6 Q15.4 -76.6 14.2 -60 Q11 -66 0 -69 Q-11 -66 -14.2 -60 Z' };
+const pp9uiLong = (who, W, st) => (who === 'colette' ? <path d="M-13 -70 Q-20 -58 -18.4 -38 Q-12 -34.6 -6 -38 L6 -38 Q12 -34.6 18.4 -38 Q20 -58 13 -70 Z" fill={W.hair} {...st} /> : null);
+const pp9uiBow = (who, F, st) => (who === 'colette' ? <g><path d="M0 -76 L-9 -81.4 L-9 -70.6 Z M0 -76 L9 -81.4 L9 -70.6 Z" fill={F.banana} {...st} /><circle cx="0" cy="-76" r="2.6" fill={F.banana} {...st} /></g> : null);
 const pp9uiHair = (who, F, W, st) => (who === 'pal' ? <g>{[-1, 1].map((s) => <g key={s}>{[[13.6, -51, 4], [14.6, -44.6, 3.8], [14.4, -38.6, 3.4]].map(([x, y, r]) => <circle key={y} cx={s * x} cy={y} r={r} fill={W.hair} {...st} />)}<circle cx={s * 14} cy="-34" r="2.2" fill={F.ballTwo} {...st} /></g>)}</g> : null);
 // A face: the eyes and the mouth of a pose.
 const pp9uiFace = (eyes, mouth) => <g>{eyes === 'shut' ? <path d="M-7 -61.6 Q-4.6 -59.2 -2.2 -61.6 M2.2 -61.6 Q4.6 -59.2 7 -61.6" fill="none" {...pp9uiSt(1.6)} /> : eyes === 'down' ? <g><circle cx="-4.6" cy="-59.6" r="1.7" fill={OH1_INK} /><circle cx="4.6" cy="-59.6" r="1.7" fill={OH1_INK} /><path d="M-7.4 -61.6 L-1.8 -61.6 M1.8 -61.6 L7.4 -61.6" fill="none" {...pp9uiSt(1.3)} /></g> : <g><circle cx="-4.6" cy="-61.5" r="1.7" fill={OH1_INK} /><circle cx="4.6" cy="-61.5" r="1.7" fill={OH1_INK} /></g>}
   {mouth === 'yawn' ? <ellipse cx="0" cy="-53.4" rx="3.8" ry="4.8" fill={PP9UI.scrape} {...pp9uiSt(1.4)} /> : <path d={mouth === 'smile' ? 'M-4.6 -56 Q0 -52 4.6 -56' : mouth === 'dry' ? 'M-5.4 -54 q1.8 -3 3.6 0 t3.6 0 t3.6 0' : 'M-4 -54.4 Q0 -56 4 -54.4'} fill="none" {...pp9uiSt(1.6)} />}</g>;
-const pp9uiPerson = (key, p, sw0) => { const F = PP9UI; const W = PP9UI_WHO[p.who]; const sw = sw0 / p.s; const st = pp9uiSt(sw); const sits = Boolean(p.seat); const dress = p.who === 'jolie'; const hip = sits ? -16 : -26;
+const pp9uiPerson = (key, p, sw0) => { const F = PP9UI; const W = PP9UI_WHO[p.who]; const sw = sw0 / p.s; const st = pp9uiSt(sw); const sits = Boolean(p.seat); const dress = p.who === 'colette'; const hip = sits ? -16 : -26;
   const shoe = (x, y) => <path d={`M${x - 5} ${y + 3} Q${x - 5} ${y - 2.4} ${x} ${y - 2.4} Q${x + 5} ${y - 2.4} ${x + 5} ${y + 3} Z`} fill={F.sole} {...st} />;
   const arm = (i) => { const [e, h] = PP9UI_ARMS[p.arms][i]; const x = i ? 11 : -11; const mid = [(x + e[0]) / 2, (-44 + e[1]) / 2]; return <g key={i}>{pp9uiBand('a', `M${x} -44 L${e[0]} ${e[1]} L${h[0]} ${h[1]}`, 6, OE3_HAND_YELLOW, sw)}{pp9uiBand('s', `M${x} -44 L${mid[0]} ${mid[1]}`, 6.4, dress ? F.red : W.shirt, sw * 0.8)}<circle cx={h[0]} cy={h[1]} r="4" fill={OE3_HAND_YELLOW} {...st} /></g>; };
   return <g key={key} data-pp9="person" data-pp9-who={p.who} data-pp9-arms={p.arms} data-pp9-seat={p.seat || ''} transform={`translate(${p.at[0]} ${p.at[1]}) scale(${p.s})`}>
@@ -5057,7 +5057,7 @@ const pp9uiPerson = (key, p, sw0) => { const F = PP9UI; const W = PP9UI_WHO[p.wh
     {PP9UI_LEGS[p.legs].map(([k, f], i) => <g key={i}>{pp9uiBand('l', `M${i ? 5.5 : -5.5} ${hip} L${k[0]} ${k[1]} L${f[0]} ${f[1]}`, 8, dress ? OE3_HAND_YELLOW : W.pants, sw)}{shoe(f[0], f[1] + 2)}</g>)}
     <g transform={sits ? 'translate(0 8)' : undefined}>
       {pp9uiLong(p.who, W, st)}<rect x="-4" y="-52" width="8" height="8" fill={OE3_HAND_YELLOW} {...st} /><path d="M-11.5 -24 L-12.5 -42 Q-12 -47 -6 -47.6 L6 -47.6 Q12 -47 12.5 -42 L11.5 -24 Z" fill={W.shirt} {...st} />
-      {p.who === 'kiran' ? <path d="M-6 -47.6 L0 -41 L6 -47.6 M0 -41 L0 -35" fill="none" {...pp9uiSt(1.4)} /> : null}{dress ? <path d="M-11.8 -40 L11.8 -40 M-11.4 -34 L11.4 -34 M-11.2 -28 L11.2 -28" stroke={F.red} strokeWidth="2.8" /> : null}
+      {p.who === 'dhruv' ? <path d="M-6 -47.6 L0 -41 L6 -47.6 M0 -41 L0 -35" fill="none" {...pp9uiSt(1.4)} /> : null}{dress ? <path d="M-11.8 -40 L11.8 -40 M-11.4 -34 L11.4 -34 M-11.2 -28 L11.2 -28" stroke={F.red} strokeWidth="2.8" /> : null}
       {dress ? <g><path d="M-11.5 -26 L11.5 -26 L17 -14 L-17 -14 Z" fill={W.shirt} {...st} /><path d="M-13.4 -21 L13.4 -21 M-15.4 -16.8 L15.4 -16.8" stroke={F.red} strokeWidth="2.6" /></g> : sits ? <path d="M-13 -22 Q-13 -27 -7 -27 L7 -27 Q13 -27 13 -22 Q13 -18 7 -18 L-7 -18 Q-13 -18 -13 -22 Z" fill={W.pants} {...st} /> : null}
       {pp9uiHair(p.who, F, W, st)}{[-1, 1].map((s) => <circle key={s} cx={s * 14} cy="-60" r="3" fill={OE3_HAND_YELLOW} {...st} />)}<circle cx="0" cy="-61" r="14" fill={OE3_HAND_YELLOW} {...st} /><path d={PP9UI_CAP[p.who]} fill={W.hair} {...st} />{pp9uiBow(p.who, F, st)}{pp9uiFace(p.eyes, p.mouth)}
       {p.arms === 'book' ? <g data-pp9="book"><path d="M0 -42 Q-8 -46 -16 -42 L-16 -26 Q-8 -30 0 -26 Q8 -30 16 -26 L16 -42 Q8 -46 0 -42 Z" fill={F.ballThree} {...st} /><path d="M0 -42 L0 -26" {...st} /></g> : null}
@@ -5868,7 +5868,7 @@ const pp6uiWho = ({ x = 50, y = 0, k = 1, body = PP6UI.teal, hair = 'short', hai
     {pp6uiFace(face)}
   </g>{over}</g>;
 // The child of the pretend games and of the acting, one child in one set of clothes in each lesson, so only what the child does tells one
-// picture from another: Zofia's games and jobs in blue, Rohan's acting in orange, Birgit's looking up in teal.
+// picture from another: Zofia's games and jobs in blue, Vivek's acting in orange, Birgit's looking up in teal.
 const pp6uiPlay = (over, o = {}) => <g transform="translate(9 9) scale(0.82)">{pp6uiWho({ body: PP6UI.blue, hair: 'tail', hairFill: PP6UI.hairC, over, ...o })}</g>;
 const pp6uiAct = (over, o = {}) => <g transform="translate(9 9) scale(0.82)">{pp6uiWho({ body: PP6UI.orange, hair: 'short', hairFill: PP6UI.hairB, over, ...o })}</g>;
 const pp6uiTwoArms = (fill, l, r) => <g>{pp6uiArm(l[0], fill, l[1], l[2])}{pp6uiArm(r[0], fill, r[1], r[2])}</g>;
@@ -6350,7 +6350,7 @@ function shortPhone() {
 // Since pass PP (engineer PA1) an art material, what it made, or a thing glued or laid down (making:).
 // Since pass PP (engineer PA2) a child's artwork, a part of it or a way to make it (made:).
 // Since pass PP (engineer PA3) a friend's art, a hand or a friend by it (friendart:), and a tool or a thing people did not make (learntool:).
-// Since pass PP (engineer PB1) a thing that makes music, Dimitri playing or still, a clap, a tap, a shake or a row of them (music:) is one too.
+// Since pass PP (engineer PB1) a thing that makes music, Stavros playing or still, a clap, a tap, a shake or a row of them (music:) is one too.
 // Since pass PP (engineer PB2) a music, somebody moving to it or a thing that moves like it (dance:).
 // Since pass PP (engineer PB3) a thing in a game, a worker, a part of a story, a part acted out or a page (stage:).
 // Since pass PP (engineer PC1) a child on the move or balancing, a part of a body, a thing that tips or a footprint (active:) is one too.
@@ -6453,14 +6453,14 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   // A child's artwork (pass PP, engineer PA2): four side by side at 330, three at 320, two at 260 and one alone at 150 (PP2Made).
   if (visual.kind === 'made') { const sc = pp2Scene(visual.show || ''); return <div style={{ padding: '6px 0' }}><PP2Made show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : !sc || sc.w === 100 ? 150 : sc.w === 200 ? 260 : sc.w === 300 ? 320 : 330)} paper /></div>; }
   // Music (pass PP, engineer PB1): one picture at 170, a thing alone at 140, two side by side at 270 and three at 320, a row of three sounds and
-  // a wait at 300, rows one under another at 270 and the teacher's row over Xiomara's at 280 (PP4Music).
+  // a wait at 300, rows one under another at 270 and the teacher's row over Graciela's at 280 (PP4Music).
   if (visual.kind === 'music') { const sc = pp4Scene(visual.show || ''); return <div style={{ padding: '6px 0' }}><PP4Music show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : !sc ? 140 : sc.rows ? (sc.cells.length > 1 ? 270 : sc.cells[0].two ? 280 : 300) : sc.w >= 300 ? 320 : sc.w === 200 ? 270 : sc.cells[0].back === 'room' ? 170 : 140)} paper /></div>; }
   // Music, and somebody moving to it (pass PP, engineer PB2): one picture at 180, two side by side at 290, three or four at 340 (PP5Dance).
   if (visual.kind === 'dance') { const sc = pp5Scene(visual.show || ''); return <div style={{ padding: '6px 0' }}><PP5Dance show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : !sc || sc.w === 100 ? 180 : sc.w === 200 ? 290 : 340)} paper /></div>; }
   // A move or a balance (pass PP, engineer PC1): one picture at 170, two side by side at 270, three at 320 and the chalk path at 230 (PP7Active).
   if (visual.kind === 'active') { const sc = pp7Scene(visual.show || ''); return <div style={{ padding: '6px 0' }}><PP7Active show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : !sc ? 140 : sc.w >= 300 ? 320 : sc.w === 220 ? 230 : sc.w === 200 ? 270 : 170)} paper /></div>; }
   // Moves in order (pass PP, engineer PC2): one picture at 150, two moves in a row or two pictures side by side at 270 and three at 320, a row of
-  // three moves at 280, rows one under another at 250 and Mom's two over Danika's two at 230 (PP8Doit).
+  // three moves at 280, rows one under another at 250 and Mom's two over Briony's two at 230 (PP8Doit).
   if (visual.kind === 'doit') { const sc = pp8Scene(visual.show || ''); return <div style={{ padding: '6px 0' }}><PP8Doit show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : !sc ? 150 : sc.rows ? (sc.cells.length > 1 ? 250 : 280) : sc.cells[0].two ? 230 : sc.w >= 300 ? 320 : sc.w >= 200 ? 270 : sc.w > 100 ? 190 : 150)} paper /></div>; }
   // A food, a body or a lunch (pass PP, engineer PC3): one picture at 180, two side by side at 290, three or four at 340 (PP9Fuel).
   if (visual.kind === 'fuel') { const sc = pp9Scene(visual.show || ''); return <div style={{ padding: '6px 0' }}><PP9Fuel show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : !sc || sc.w === 100 ? 180 : sc.w === 200 ? 290 : 340)} paper /></div>; }
@@ -7546,7 +7546,7 @@ function MoreInfoSheet({ insight, face, onClose, visual = null, young = false })
   // the tub (tryit:) does too, for the same reason. Since pass OO (engineer EB4) a problem, a bridge, a change or a step (fix:ball.first) does
   // too, and a thing to try alone (fix:tube) keeps the small box. Since pass OO (engineer EC3) a place or a map (place:) does too. Since pass OO (engineer EC4) a flag, Kerensa in a scene or a vote (civic:) does too, drawn
   // at 140, so a flag's stars can be seen; a thing to vote on alone (civic:bear) keeps the small box.
-  // Since pass PP (engineer PB1) a row of sounds, or Dimitri playing or still (music:row.ccwc, music:play.drum), does too.
+  // Since pass PP (engineer PB1) a row of sounds, or Stavros playing or still (music:row.ccwc, music:play.drum), does too.
   // Since pass PP (engineer PB2) a music or somebody moving (dance:) does too, drawn at 140, so its notes and its lines can be counted.
   // Since pass PP (engineer PC1) a move or a balance (active:) does too, so its feet and its knees can be seen.
   // Since pass PP (engineer PC2) a row of moves, a move of a job or what happened (doit:row.coat.123, doit:throw.step) does too.

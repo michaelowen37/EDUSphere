@@ -33292,13 +33292,7 @@ const oo9tLesson = async (cfg) => {
 // are no child's name (Texas, Friday, Mama). It reads the pass's twenty-nine new lessons and their eighteen stories by count, so none is missed.
 { await (async () => {
   const { STORIES } = await import('../src/stories.mjs');
-<<<<<<< HEAD
-  const NOT_A_CHILD = { English: 6, Connect: 3, Patterns: 3, Earth: 3, Ms: 3, Keeping: 2, Miss: 2, Hey: 2, Mr: 2, Roar: 2, Rhyming: 2, Spheres: 2, Tur: 2, Mama: 2, United: 2, States: 2, Texas: 2, Friday: 3 };
-||||||| 6b3017b
-  const NOT_A_CHILD = { English: 6, Connect: 3, Patterns: 3, Earth: 3, Ms: 3, Keeping: 2, Miss: 2, Hey: 2, Mr: 2, Nana: 2, Roar: 2, Rhyming: 2, Spheres: 2, Tur: 2, Friday: 2 };
-=======
   const NOT_A_CHILD = { English: 6, Connect: 3, Patterns: 3, Earth: 3, Ms: 3, Keeping: 2, Miss: 2, Hey: 2, Mr: 2, Roar: 2, Rhyming: 2, Spheres: 2, Tur: 2, Friday: 3, Mama: 2, United: 2, States: 2, Texas: 2 };   // since round one's fixes of wave C (fixer FS3): Friday in a third story, a mom called Mama in two, the two flags' names in their lesson and its story, and Nana out, since a story now writes nana small
->>>>>>> oo-fs3
   const OLD_FRIENDS = { Mia: 15, Leo: 14, Ana: 14, Sam: 13, Kai: 8, Ben: 8, Rosa: 6, Gemma: 4, Wesley: 4, Ava: 4, Anjali: 4, Jonah: 4, Diego: 3, Omar: 3, Theo: 2, Lena: 2, Nia: 2, Marcus: 2, Odette: 2, Basil: 2, Indira: 2, Nora: 2, Zoe: 2, Pedro: 2, Beatrix: 2 };
   const mods = L.COURSES.filter((c) => c.grade === 'PK3' || c.grade === 'PK4').flatMap((c) => c.modules.map((m) => ({ id: m.id, order: m.order, course: c.id, m })));
   const places = mods.flatMap(({ id, m }) => { const told = [...new Set(m.generators)].flatMap((g) => Array.from({ length: 60 }, (_, i) => L.generateQuestion(g, i + 1)).flatMap((q) => [q.story, q.prompt])).filter(Boolean);

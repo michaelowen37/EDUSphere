@@ -440,7 +440,7 @@ function TracePad({ letter, paths, onChange, disabled = false, tone = null, chec
         <g key={`start-${i}`} data-trace-start={i}>
           {/* the starting dot and the direction of the first move */}
           <circle cx={st[0][0]} cy={st[0][1]} r="4.5" fill={C.green} />
-          {(() => { const { tip, ux, uy } = arrowOnStroke(st, cornersOf(def, i)); const l = [tip[0] - ux * 5 - uy * 3.5, tip[1] - uy * 5 + ux * 3.5]; const r = [tip[0] - ux * 5 + uy * 3.5, tip[1] - uy * 5 - ux * 3.5]; return <polygon points={`${tip.join(',')} ${l.join(',')} ${r.join(',')}`} fill={C.green} />; })()}
+          {(() => { const { tip, ux, uy } = arrowOnStroke(st, cornersOf(def, i)); const l = [tip[0] - ux * 7 - uy * 2.8, tip[1] - uy * 7 + ux * 2.8]; const r = [tip[0] - ux * 7 + uy * 2.8, tip[1] - uy * 7 - ux * 2.8]; return <polygon points={`${tip.join(',')} ${l.join(',')} ${r.join(',')}`} fill={C.green} />; })()}
         </g>
       ))}
     </svg>
@@ -470,7 +470,9 @@ function TraceDemo({ letter, animKey = 0, pace = 'slow', nudge = 0 }) {
   const a = strokes[0][0]; const { tip, ux, uy } = arrowOnStroke(strokes[0], cornersOf(def, 0));
   // A small filled arrowhead inside the ink's width (pass KB): it shows on the gray guide ahead of the pen and disappears under
   // the ink as it passes. A wider chevron left two bumps on each side of the ink once it was covered (Mikey's screenshot).
-  const wing = (side) => [tip[0] - ux * 4 + side * uy * 2.4, tip[1] - uy * 4 - side * ux * 2.4];
+  // Since pass QQ's screen read it is longer than it is wide (6 by 4, where it was 4 by 4.8): with three sides about alike it had no point a
+  // child could tell from its other corners, and on the slanted side of the triangle and the star it read as pointing sideways.
+  const wing = (side) => [tip[0] - ux * 6 + side * uy * 2, tip[1] - uy * 6 - side * ux * 2];
   return (
     <svg key={animKey} viewBox="0 0 100 100" role="img" aria-label={def.dots ? `Connect the dots to make a ${letter}` : def.line ? 'A line drawing itself' : `${letter} drawing itself`}
       style={{ width: '100%', maxWidth: shortPhone() ? 196 : 230, aspectRatio: '1 / 1', display: 'block', margin: '0 auto', background: C.surface, border: `2px solid ${C.line}`, borderRadius: 16 }}>
@@ -736,7 +738,7 @@ function TensGroup({ count, size = 22, animate = false, animKey = 0, paper = fal
   const cols = Math.min(count, 5); const rows = Math.ceil(count / 5);
   const w = cols * (frameW + 14) - 14; const h = rows * (frameH + 14) - 14;
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} width={Math.min(w, 300)} role="img" aria-label={`${count} tens`} style={{ display: 'block', maxWidth: '100%', height: 'auto', overflow: 'visible' }}>
+    <svg viewBox={`0 0 ${w} ${h}`} width={Math.min(w, 300)} role="img" aria-label={`${count} tens`} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto', overflow: 'visible' }}>
       {Array.from({ length: count }).map((_, g) => {
         const ox = (g % 5) * (frameW + 14); const oy = Math.floor(g / 5) * (frameH + 14);
         return (
@@ -6827,7 +6829,9 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     // Two pours (pass QQ, test fixer U2) set their halves full too, each told of the other's pour, so both draw at one scale (OJ1Hold).
     const pours = !stack && [first, second].every((v) => v && v.kind === 'hold' && Array.isArray(v.pour)); const full = !!visual.full || pours;
     const poured = (v, other) => (pours ? { ...v, beside: other.pour } : v);
-    const shrinkOf = (v) => !(stack || v.step || full);
+    // A number a lesson teaches a child to write or read, beside its group (big, pass QQ's screen read), draws large and whole: at 85 percent
+    // of 44 pixels it stood about 27 tall beside a tray four times its height, though "this is how we write one" is what the line teaches.
+    const shrinkOf = (v) => !(stack || v.step || full || v.big);
     // A row in a stacked pair (pass MW: one cup above two cups, One cat, two cats and Words that change) takes the pair's whole width:
     // its pictures take shares of the row's width, so a row that only wrapped its content drew its cups at a third the size of the
     // one cup above, a size the words never mention; at the whole width they draw about as big as the one above them.
@@ -6846,6 +6850,9 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     // Its rows and the pair itself drop their 6-pixel bands (round one's screen check, pass MX: 36 pixels a pair, so Next stays on a
     // 375 by 667 phone on One cat, two cats' second line and four more lines sit clear of the fold).
     const tight = (v) => (rowed && v && v.kind === 'row' ? { ...v, tight: true } : v);
+    // Two groups of more than five, one above the other (pass QQ's screen read), each take two rows, and with 22 pixels between the groups and
+    // 10 between a group's own rows six blocks over seven read as one heap of four rows, so the groups stand farther apart.
+    const heaps = stack && !together && [first, second].some((v) => v && !v.at && (v.kind === 'things' ? v.count : counted(v)) > 5);
     // A stacked pair's two rows draw at one scale (round one's code read, pass NK): each row scaled to its own largest picture, so on Any
     // size, any turn's tenth line the big red triangle in the top row drew 88 pixels wide, as big as the plain triangle in the row below. Each
     // row is handed the other's pictures (peers) and scales to the largest of both, so big and little hold across the two rows.
@@ -6854,7 +6861,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
       return <div key={`${animKey}-${i}`} className={animate ? 'edu-drift' : undefined} style={{ position: 'relative', animationDelay: `${i * 0.5}s`, maxWidth: stack ? '100%' : full ? '50%' : '46%', ...(full ? { flex: '1 1 0' } : null), ...rowWide(v), ...(together ? { width: `${(natural(v) / widest) * 100}%` } : null), ...(v.step ? stepTile(true) : null) }}>{shrinkOf(v) ? <div style={{ transform: 'scale(0.85)' }}><Picture visual={v} note={false} bare big={bigHalf(v)} lesson={lessonHalf(v)} /></div> : <Picture visual={v} note={false} bare big={bigHalf(v)} lesson={lessonHalf(v)} />}{v.step ? <StepBadge n={v.step} pal={B} /> : null}</div>; };
     // A pair whose two halves stand on one floor (align: 'end', pass OD's round one screen read: What the book told us's mothers and
     // babies) sets them at the row's foot, so a baby drawn smaller stands beside its mother rather than floating at her middle.
-    const drawn = <div data-pair="" style={{ padding: rowed ? 0 : '6px 0', display: 'flex', flexDirection: stack ? 'column' : 'row', justifyContent: 'center', alignItems: !stack && visual.align === 'end' ? 'flex-end' : 'center', gap: stack ? (rowed ? 2 : 10) : full ? 8 : 28, ...(together ? { width: '100%', maxWidth: widest, margin: '0 auto' } : null), ...(rowed ? { width: '100%', maxWidth: Math.round(110 / 0.31), margin: '0 auto' } : null) }}>{half(poured(grown(peered(tight(oneBeside(first, second)), second)), second), 0)}{half(poured(grown(peered(tight(oneBeside(second, first)), first)), first), 1)}</div>;
+    const drawn = <div data-pair="" style={{ padding: rowed ? 0 : '6px 0', display: 'flex', flexDirection: stack ? 'column' : 'row', justifyContent: 'center', alignItems: !stack && visual.align === 'end' ? 'flex-end' : 'center', gap: stack ? (rowed ? 2 : heaps ? 28 : 10) : full ? 8 : 28, ...(together ? { width: '100%', maxWidth: widest, margin: '0 auto' } : null), ...(rowed ? { width: '100%', maxWidth: Math.round(110 / 0.31), margin: '0 auto' } : null) }}>{half(poured(grown(peered(tight(oneBeside(first, second)), second)), second), 0)}{half(poured(grown(peered(tight(oneBeside(second, first)), first)), first), 1)}</div>;
     // Writings shown together are fitted together (pass NF, EARMARKS A102): a pair whose pictures are all prints, a stacked pair inside it
     // too, is one group (PrintFitGroup), each print fitted to its own room as before and all of them then drawn at the smallest of those
     // sizes, the size the longest needs, so a line that compares writings draws them at one size. Spaces between words' line 7 drew Brown
@@ -6955,7 +6962,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     // ends, and a second row sat about 25 pixels off center). A run on one row is drawn exactly as before, and the gap takes no
     // height of its own (line height 0, set at the middle).
     return (
-      <p style={{ fontSize: visual.grow || lessonGrows ? Math.round(44 * k) : 44, fontWeight: 700, letterSpacing: 6, margin: '6px 0', textAlign: 'center', color: B.green, textWrap: 'balance' }}>
+      <p style={{ fontSize: visual.big ? Math.round(66 * Math.max(1, k)) : visual.grow || lessonGrows ? Math.round(44 * k) : 44, fontWeight: 700, letterSpacing: visual.big ? 2 : 6, lineHeight: visual.big ? 1.1 : undefined, margin: '6px 0', textAlign: 'center', color: B.green, textWrap: 'balance' }}>
         {parts.map((ch, i) => (ch[0] === ' '
           ? <span key={`${animKey}-${i}`} style={{ fontSize: `${ch.length * 100}%`, letterSpacing: 6 * ch.length, lineHeight: 0, verticalAlign: 'middle' }}>{' '}</span>
           : <span key={`${animKey}-${i}`} className={animate ? 'edu-grow' : undefined}

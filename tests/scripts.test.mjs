@@ -297,7 +297,7 @@ for (const mod of L.MODULES) {
     // A row (pass MA) holds two or three things drawn at one scale: ui.jsx draws only the first three, so a fourth would vanish
     // without a word, and only a sign-in animal, a shape or an icon has the size the row scales by; since pass NK a shape item too (Any
     // size, any turn's and Rectangles' shapes), which the row draws at its own size, big or little (itemScale).
-    if (show.kind === 'row' && !(Array.isArray(show.items) && show.items.length >= 2 && show.items.length <= 3 && show.items.every((h) => h && ['pic', 'shape', 'icon', 'item'].includes(h.kind)))) mismatches.push(`${mod.id}: "${line.say}" shows a row the screen cannot draw whole`);
+    if (show.kind === 'row' && !(Array.isArray(show.items) && show.items.length >= 2 && show.items.length <= 3 && show.items.every((h) => h && (['pic', 'shape', 'icon', 'item', 'solid'].includes(h.kind) || (h.kind === 'real' && h.show.length === 1))))) mismatches.push(`${mod.id}: "${line.say}" shows a row the screen cannot draw whole`);
     // A counted row (pass MA): one to five shapes with no missing piece, and beside dots in a pair, the dots' own cell of 34. This
     // and the row check run before the instruction skip too, since the size trap's second line ("Count each group...") shows
     // counted rows (the code check's second read, pass MG: six little circles there passed every test).
@@ -1424,6 +1424,12 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const oldAct = act && { lesson: { ...act.mod.lesson, script: act.mod.lesson.script.map((l, k) => (k === 7 ? { ...l, say: 'At story time, you read a book together. At bedtime, you sleep in your bed.' } : l)) } };
   const near = !!oldFit && !!oldAct && lessonFlowFlags(oldFit).some((f) => /monotone/.test(f)) && lessonFlowFlags(oldAct).some((f) => /open with "at"/.test(f));
   ok(`the young lessons read for flow: no lesson over its count as pass MS found it, none under it either (a fallen count is written down), and none in a lesson built since (${all.length} lessons; near misses caught)`, all.length >= 70 && over.length === 0 && stale.length === 0 && staleCaught && near, [...over, ...stale].join(' | ')); }
+// And kindergarten Counting's shapes, measuring, sorting, graphs and coins (pass QQ, test fixer U2), their paragraphs too: none holds a choppy
+// or an even run or three sentences in a row that open with one word. Planted: Sorting's fourth line as it first stood.
+{ const { lessonFlowFlags } = await import('../tools/lesson-flow.mjs'); const IDS = ['shapes', 'tracing-shapes', 'solids', 'longer-and-heavier', 'heavier-and-holds-more', 'sorting', 'picture-graphs-k', 'coins-k'];
+  const flat = IDS.map((id) => [id, lessonFlowFlags(L.getModule(id))]).filter(([, f]) => f.length); const old = L.getModule('sorting');
+  const plant = lessonFlowFlags({ ...old, lesson: { ...old.lesson, script: old.lesson.script.map((l, i) => (i === 3 ? { ...l, say: 'They are the same circles and squares, but a new rule makes new groups. So say your rule. How are these shapes sorted? By color this time.' } : l)) } });
+  ok(`kindergarten's ${IDS.length} lessons on shapes, measuring, sorting, graphs and coins read for flow, line by line and across lines (pass QQ; an old line planted, caught)`, flat.length === 0 && plant.some((f) => /line 4: choppy/.test(f)), flat.map(([id, f]) => `${id}: ${f.join('; ')}`).join(' | ')); }
 // A moment with more than one wrong voice offers each in turn (pass MS, round two's code check: with its branch never taken, no check
 // failed): across its seeds, p4-fit-voice offers each moment's every wrong voice the lesson's words give it. Since pass NY (EARMARKS
 // A181: the big outside voice was the wrong choice in five of six rows) the three loud moments, the far-away friend, the call of over

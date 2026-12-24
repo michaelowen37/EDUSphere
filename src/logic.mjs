@@ -13071,7 +13071,7 @@ function PREK_MODULES() { return [
         { say: 'What do they play? Jia\'s family plays a flute, and they blow into it, toot, toot! Amadou\'s family plays a kora, and they pluck its strings, plink, plink!', show: { kind: 'folk', show: 'two.flute.kora' } },
         { say: 'What do they wear? Jia\'s family wears a red jacket. Amadou\'s family wears a boubou, a long, wide robe.', show: { kind: 'folk', show: 'two.jacket.boubou' } },
         { say: 'What do they do with the town? Jia\'s family carries lanterns at night, and Amadou\'s family flies kites in the wind. The whole town comes!', show: { kind: 'folk', show: 'two.lanterns.kites' } },
-        { say: 'Dumplings are different from rice and fish, and both are food. The flute is different from the kora, and both are for music! Every family\'s day is a little different, and that is okay.', show: { kind: 'folk', show: 'row.dumplings.rice.flute.kora' } },
+        { say: 'Dumplings are different from rice and fish, and both are food, so we eat them. The flute is different from the kora, and both are for music, so we play them! Every family\'s day is a little different, and that is okay.', show: { kind: 'folk', show: 'row.dumplings.rice.flute.kora' } },
         { say: 'But look, some things are the same! Both families drink tea. When we say both, we mean Jia\'s family and Amadou\'s family too.', show: { kind: 'folk', show: 'two.tea.tea' } },
         { say: 'Both families pick flowers. Each family brings a camera and takes a picture. And both families sing a song, la, la, la!', show: { kind: 'folk', show: 'row.flowers.camera.song' } },
         // The whose kind and the what kind.

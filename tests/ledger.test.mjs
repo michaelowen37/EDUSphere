@@ -922,13 +922,19 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // close crop is written in are read too (cropped close, close-cropped, cropped short); the boy's first look is planted on his row
   // and caught, and his new one, soft waves swept up and over to one side, passes. A grown-up's close crop is not read here: the
   // look readings and the picture brief's read by eye hold the grown-ups.
-  const MIKE = /shaved-short haircut and curious brown eyes/; const SHORT_CUT = /\b(?:buzz cut|crew cut|shaved|cropped close|close-cropped|cropped short)/;
+  // Since round two's story read (its S9): hair trimmed low is the same cut in yet other words, and The bridge that sagged's boy wore it
+  // through round one's fixes, in Mike's own course, unseen by the words above. So trimmed low, trimmed close and trimmed short are read
+  // too; his five rows' old words are planted on his first row and caught, and his new look, soft springy coils, passes.
+  const MIKE = /shaved-short haircut and curious brown eyes/; const SHORT_CUT = /\b(?:buzz cut|crew cut|shaved|cropped close|close-cropped|cropped short|trimmed (?:low|close|short))/;
   const offenders = (text) => personReads(text).filter((x) => x.group === 'boy' && SHORT_CUT.test(x.words) && !MIKE.test(x.words)).map((x) => x.serial);
   const mikes = personReads(ledger).filter((x) => x.group === 'boy' && MIKE.test(x.words)).length; const now = offenders(ledger);
   const plant = offenders(ledger.split('A small boy with wavy red hair over his ears and round cheeks,').join('A small boy with a red buzz cut and round cheeks,')).includes('S4103');
   const WAVES = 'A small boy with black hair in soft waves swept up and over to one side and medium brown skin,';
   const cropPlant = ledger.includes(WAVES) && offenders(ledger.split(WAVES).join('A small boy with black hair cropped close with a little swirl at the front and medium brown skin,')).includes('S4582');
-  ok(`no pre-K boy but Mike wears a buzz cut, a crew cut, a shaved-short haircut or hair cropped close (${mikes} rows of Mike read; the fridge boy's buzz cut and, since pass OO, the sock boy's close crop planted, each caught)`, mikes >= 3 && now.length === 0 && plant && cropPlant, `${now.join(', ')}; plant ${plant}; crop plant ${cropPlant}`); }
+  const COILS = 'A small boy with black hair in soft springy coils and dark brown skin,';
+  const trimPlant = ledger.includes(COILS) && offenders(ledger.split(COILS).join('A small boy with black hair trimmed low with a sharp side part and dark brown skin,')).includes('S4602')
+    && ['trimmed close to his head', 'trimmed short all over'].every((cut) => offenders(ledger.split(COILS).join(`A small boy with black hair ${cut} and dark brown skin,`)).includes('S4602'));
+  ok(`no pre-K boy but Mike wears a buzz cut, a crew cut, a shaved-short haircut or hair cropped close or trimmed low (${mikes} rows of Mike read; the fridge boy's buzz cut and, since pass OO, the sock boy's close crop and the bridge boy's hair trimmed low, close and short planted, each caught)`, mikes >= 3 && now.length === 0 && plant && cropPlant && trimPlant, `${now.join(', ')}; plant ${plant}; crop plant ${cropPlant}; trim plant ${trimPlant}`); }
 // No picture row names a person by a title and a name (pass OO, round one's story read of wave B, its S8): a prompt goes to the
 // painter word for word, and a name in it ("his teacher, Ms. Selma, kneeling") is a word the painter may letter into the picture and
 // tells it nothing about how anyone looks, so a row says the teacher and writes the look. Two of pass OO's paintings named their
@@ -1183,7 +1189,10 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
 // geometric, gentle and warm" (this file's mood rows above). Two rows came through in wave C and more in wave B, each found by a
 // reader, so every S and P prompt that still says "cheerful and" is read for an unhappy face's words. A puzzled or thinking face is not
 // read (eyebrows pinched, puzzled), since a puzzle is no sad beat. The older row that does it waits by serial.
-{ const UNHAPPY = /\b(?:sad|frown\w*|crying|tears|sobbing)\b|\beyebrows down\b|\bcheeks pink\b|\bchin wobbl\w*|\blip shak\w*/;
+// Since round two's story read (its C7): a mouth turned down is an unhappy face too, and the check did not read those words, so
+// The bridge that sagged's worried boy (S4604) would have passed if painted cheerful. They are read now, with that row painted
+// cheerful as the plant; no row had the fault when the words were added.
+{ const UNHAPPY = /\b(?:sad|frown\w*|crying|tears|sobbing)\b|\beyebrows down\b|\bcheeks pink\b|\bchin wobbl\w*|\blip shak\w*|\bmouth turned down\b/;
   const SAD_CHEERFUL_WAITS = ['S4433'];
   const sadCheerful = (prompt) => /\bcheerful and\b/.test(prompt) && UNHAPPY.test(prompt);
   const rows = ledger.split('\n').map((l) => /^\| ([SP]\d+) \| [^|]* \| .*? \(check: .*\) \| ([^|]*) \|/.exec(l)).filter(Boolean).map((m) => [m[1], m[2]]);
@@ -1191,8 +1200,8 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // The plants: wave C's two rows with the endings round one read (caught), and near misses that pass: the rows as they stand, and a
   // puzzled face that stays cheerful.
   const promptOf = (serial) => (rows.find(([x]) => x === serial) || ['', ''])[1]; const asRead = (serial, mood) => promptOf(serial).replace('neat, colorful, geometric, gentle and warm.', `cheerful and neat, colorful, geometric, ${mood}.`);
-  const plants = [asRead('S4618', 'puzzled and thoughtful'), asRead('S4659', 'thoughtful and gentle')]; const nears = [promptOf('S4618'), promptOf('S4659'), promptOf('S4653')];
-  ok(`no picture prompt asks for an unhappy face and ends "cheerful and neat" but the ${SAD_CHEERFUL_WAITS.length} older row that waits by serial, a list that only falls (${rows.length} story and painting rows read; wave C's two rows as round one read them planted, each caught; three near misses pass)`,
-    rows.length >= 1100 && fresh.length === 0 && stale.length === 0 && SAD_CHEERFUL_WAITS.length <= 1 && plants.every((p) => p.includes('cheerful and neat') && sadCheerful(p)) && nears.every((p) => p.length > 100 && !sadCheerful(p)), JSON.stringify({ fresh, stale })); }
+  const plants = [asRead('S4618', 'puzzled and thoughtful'), asRead('S4659', 'thoughtful and gentle'), asRead('S4604', 'worried and thoughtful')]; const nears = [promptOf('S4618'), promptOf('S4659'), promptOf('S4653'), promptOf('S4604')];
+  ok(`no picture prompt asks for an unhappy face and ends "cheerful and neat" but the ${SAD_CHEERFUL_WAITS.length} older row that waits by serial, a list that only falls (${rows.length} story and painting rows read; wave C's two rows as round one read them and the sagging bridge's row painted cheerful planted, each caught; four near misses pass)`,
+    rows.length >= 1100 && fresh.length === 0 && stale.length === 0 && SAD_CHEERFUL_WAITS.length <= 1 && plants.length === 3 && UNHAPPY.test('his mouth turned down') && !sadCheerful(plants[2].replace('mouth turned down', 'mouth closed')) && plants.every((p) => p.includes('cheerful and neat') && sadCheerful(p)) && nears.every((p) => p.length > 100 && !sadCheerful(p)), JSON.stringify({ fresh, stale })); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

@@ -437,7 +437,7 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
 // of every Texas plan from kindergarten to grade 12: each row's code is cited in the lesson's line, each cited code of its sections has a
 // row that names the lesson, the words after a code are TEA's, one code at a time, and a code taught in part says what the lesson teaches
 // and what it leaves out. All were settled in the pass that found them, so none is let through. A code named with no words after it
-// reads as taught whole; 23 lessons still name some that way, and that list may only shrink. (Social studies' plans have a check of their own.)
+// reads as taught whole; 22 lessons still name some that way (23 until pass PP quoted A day on the farm's two), and that list may only shrink. (Social studies' plans have a check of their own.)
 // Planted, each caught: a lesson put on a row its line does not cite, a lesson taken off a row it cites, a standard reworded, one
 // description for two codes, a part that hides what it leaves out, a wrong subsection in a line, and quarter-hours' line and row as they
 // stood (cited whole, on no row); and a line that names another grade's code in passing, passed.
@@ -449,7 +449,7 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
     'what-agriculture-is', 'animals-and-food'];
   const now = read(); const bareNow = [...new Set(now.bare)]; const unlisted = bareNow.filter((id) => !BARE.includes(id)); const worded = BARE.filter((id) => !bareNow.includes(id));
   ok(`every lesson's sources line and its rows agree in every Texas plan, and quote TEA's words (pass ON; ${now.lessons} lessons, ${now.quotes} quotes; ${now.bare.length} codes in ${bareNow.length} lessons named with no words, a list that may only shrink)`,
-    now.problems.length === 0 && now.lessons >= 440 && now.quotes >= 909 && now.bare.length <= 33 && !unlisted.length && !worded.length, [...now.problems.map((x) => `${x.id} ${x.what}`), ...unlisted.map((id) => `${id} names a code with no words after it`), ...worded.map((id) => `${id} quotes every code now: take it off BARE`)].slice(0, 6).join(' | '));
+    now.problems.length === 0 && now.lessons >= 440 && now.quotes >= 909 && now.bare.length <= 31 && !unlisted.length && !worded.length, [...now.problems.map((x) => `${x.id} ${x.what}`), ...unlisted.map((id) => `${id} names a code with no words after it`), ...worded.map((id) => `${id} quotes every code now: take it off BARE`)].slice(0, 6).join(' | '));
   if (now.problems.length) console.log(now.problems.map((x) => `${x.id} ${x.what}`).join('\n'));
   const moved = (code, how) => plans.map((p) => (p.standards.some((r) => r.code === code) ? { ...p, standards: p.standards.map((r) => (r.framework === 'TEKS' && r.code === code ? { ...r, moduleIds: how(r.moduleIds) } : r)) } : p));
   const line = (id, from, to) => { const t = lines.get(id); if (!t.includes(from)) return { [id]: 'the plant no longer fits its line' }; return { [id]: t.replace(from, () => to) }; };

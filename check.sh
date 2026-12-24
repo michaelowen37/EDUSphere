@@ -101,6 +101,7 @@ step "3f/13 the blind read proves itself" /tmp/edu_br.txt && { run "the blind re
 # round one's code read of pass NQ it runs under a limit through run: 147 seconds on the pass's two-CPU machine beside a check.sh run
 # with its browsers (about 110 beside other jobs, the lead's measure), so its limit is 300, about twice its time (run, above). Since pass OJ's
 # run (203 seconds beside the next pass's engineer, past two thirds of 300) 420, about twice its time (pass MT).
+# Since pass OO its limit is 560: pass ON's run of December 23, 2026, beside agents' work, took 284 of its 420 seconds (pass OO's Loosened bullet).
 step "3g/13 the planted-defect set builds, leaks nothing and scores as it must" /tmp/edu_pl.txt && { run "the planted-defect set's self-test" 560 node tools/planted-set.mjs --selftest 2>&1 | tail -1 | tee /tmp/edu_pl.txt; grep -q " 0 failed" /tmp/edu_pl.txt || failed; }
 # Three tools of the checks, new or grown in pass NX, prove themselves on made cases: tools/undo-alone.mjs (each part of a change undone
 # alone in a copy, a test run on each; the week's flow review), tools/ripple-manifest.mjs (the ripple read's manifest, EARMARKS L28)
@@ -222,6 +223,7 @@ step "13g/13 every game on the narrowest phone, in a wider font, after a wrong t
 # its own answer. About seven and a half minutes; the timeout is fifteen. It runs with tsx, since the lesson pictures are drawn from
 # the built file. Since pass OJ's final run (646 of 900 seconds, past two thirds, with the next pass's work beside it), the limit is
 # 1,300 seconds, about twice its time (pass MT); a limit catches a hang, never a slow day.
+# Since pass OO its limit is 1,700: pass ON's run of December 23, 2026, beside agents' work, took 1,059 of its 1,300 seconds (pass OO's Loosened bullet).
 step "13h/13 every word in every drawn picture, in both themes" /tmp/edu_words.txt && { run "the drawn pictures' words" 1700 npx tsx tests/e2e/diagram-words.mjs 2>&1 | tail -1 | tee /tmp/edu_words.txt; grep -q " 0 failed" /tmp/edu_words.txt || failed; }
 # The reading lists' Details (pass MR, Mikey's books): every list's books in order, each with its Details button and a short rule
 # between every two; one book a list opens exactly its summary under its title and author, and Got it, the dimmed page and Escape
@@ -280,6 +282,8 @@ step "13n/13 the grown-up's card on a device with no voice, in both themes" /tmp
 # A browser too old for the app (Q92, Mikey's answer in pass NG: "Q92 - B"): a note in place of the Loading word when the app cannot
 # start, never when it can, and nothing in the page newer than the browsers the note names (204 seconds beside the rules test after pass
 # NG's round two, so its limit is 420, about twice).
+# Since pass OO its limit is 560: pass ON's run of December 23, 2026, crashed here at 358 of 420 seconds, out of memory beside agents' work,
+# where a finished run takes about 190 (pass OO's Loosened bullet).
 step "13o/13 a browser too old for the app sees a note, and the page uses nothing newer than it names" /tmp/edu_old.txt && { run "the too-old note" 560 node tests/e2e/too-old.mjs 2>&1 | tail -1 | tee /tmp/edu_old.txt; grep -q " 0 failed" /tmp/edu_old.txt || failed; }
 # A student signed out after fifteen quiet minutes (pass NJ, Mikey: "Maybe we should have students auto-logged out after a period of
 # inactivity kind of like the instructors?"): a browser opened again within fifteen minutes brings the student back and after them does
@@ -292,6 +296,7 @@ step "13p/13 a student signed out after fifteen quiet minutes" /tmp/edu_idle.txt
 # 30 seconds run alone in pass NQ, so its limit was 60, about twice its time (run, above); since pass OB its planted walk, the open door
 # with a color it is not handed, through two lessons with their lines and questions, took it to about 40 seconds, two thirds of 60,
 # so its limit is 90 (pass OB's Loosened bullet).
+# Since pass OO its limit is 150: pass ON's run of December 23, 2026, beside agents' work, took 83 of its 90 seconds (pass OO's Loosened bullet).
 step "13q/13 a lesson's look proves itself, screen by screen" /tmp/edu_look.txt && { run "a lesson's look" 150 node tools/lesson-look.mjs --selftest 2>&1 | tail -1 | tee /tmp/edu_look.txt; grep -q " 0 failed" /tmp/edu_look.txt || failed; }
 # A question's printed words keep a hyphenated word whole (pass NV, round one's screen read: "Do you need a grown- / up to say kind
 # words to a sad friend?" at 320 to 364 pixels, and 33 pre-K prompts somewhere from 320 to 440): every pre-K prompt with a hyphenated
@@ -299,6 +304,7 @@ step "13q/13 a lesson's look proves itself, screen by screen" /tmp/edu_look.txt 
 # 150 seconds run alone in pass NV, so its limit was 300, about twice its time (run, above); it grew with the pre-K prompts it reads
 # (151 to 204 seconds over the eight runs docs/CHECK-TIMES.md records), and pass OD's run took 204, past two thirds of 300, so since then
 # its limit is 420, about twice that (pass OD's Loosened bullet).
+# Since pass OO its limit is 560: pass ON's run of December 23, 2026, beside agents' work, took 366 of its 420 seconds (pass OO's Loosened bullet).
 step "13r/13 a question's printed words keep a hyphenated word whole" /tmp/edu_hyph.txt && { run "the question's hyphenated words" 560 node tests/e2e/prompt-hyphens.mjs 2>&1 | tail -1 | tee /tmp/edu_hyph.txt; grep -q " 0 failed" /tmp/edu_hyph.txt || failed; }
 # A print question's drawings, read in the page (pass NX, EARMARKS L35), where the rules test's part 55 holds copies (its table of each
 # word's room, and choiceFace's source text): each word a drawing prints inside the room its outline closes around it, on the first tile
@@ -306,6 +312,7 @@ step "13r/13 a question's printed words keep a hyphenated word whole" /tmp/edu_h
 # explanation's picture that shows one, and in DejaVu Sans Bold too; and every picture of a print question at 84 pixels, 69 on a short
 # phone, by its drawn box, on every tile. It took 137 to 148 seconds run alone in pass NX, so its limit is 300, about twice its time (run,
 # above).
+# Since pass OO its limit is 420: pass ON's run of December 23, 2026, beside agents' work, took 290 of its 300 seconds (pass OO's Loosened bullet).
 step "13s/13 a print question's drawings: each word inside its outline and each picture at its size, in both themes" /tmp/edu_printdraw.txt && { run "the print drawings" 420 node tests/e2e/print-drawings.mjs 2>&1 | tail -1 | tee /tmp/edu_printdraw.txt; grep -q " 0 failed" /tmp/edu_printdraw.txt || failed; }
 # Each record kept in IndexedDB, moved once from localStorage, and the Home Screen note (pass OA, Mikey's answer to Q135 (a); engineer
 # S): the page's own storage script (tools/store-shim.mjs) keeps every record behind window.storage in IndexedDB, copies each old
@@ -317,6 +324,7 @@ step "13s/13 a print question's drawings: each word inside its outline and each 
 # (Mikey's answer to Q136 (a); engineer S) it holds the Mac's Dock note too, shown on a Mac in Safari alone, with its near misses and its
 # measures at 320 by 568 and 1280 by 800 in both themes: 99 checks, 245 and 271 seconds in two runs alone beside other agents' work, past
 # two thirds of 300, so its limit is 480, near twice its time.
+# Since pass OO its limit is 600: pass ON's run of December 23, 2026, beside agents' work, took 335 of its 480 seconds (pass OO's Loosened bullet).
 step "13t/13 each record kept in IndexedDB, moved once from localStorage, and the Home Screen note" /tmp/edu_store.txt && { run "the storage move" 600 node tests/e2e/storage-move.mjs 2>&1 | tail -1 | tee /tmp/edu_store.txt; grep -q " 0 failed" /tmp/edu_store.txt || failed; }
 # A quick look's cover, as a child meets it (pass OE, engineer E2; PK3 and PK4 V.A.2): Quick look's and Quick look to six's questions put
 # their group under a cover with an eye; a tap shows it for two seconds and the cover comes back, and no other test taps the eye. Down at

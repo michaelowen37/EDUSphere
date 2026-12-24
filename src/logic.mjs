@@ -47372,10 +47372,11 @@ function oo2Tell(rng) { const s = pick(rng, OO2_SCENES); const S = OO2_SIGHTS[s]
     whyNot: { [wrong]: { name: `Saying, ${oo2Low(wrong)}`, why: ask ? 'tells what we see, and it does not ask.' : 'asks a question, because we want to find out.' } }, alsoRight: [] }; }
 // The leaf is yellow. Quinn wants to know the reason. Which word asks for a reason? Three of the five asking words, each the answer as
 // often as the next, though the pictures hold more questions of one word than another. The picture is drawn a little small (size), so Check
-// answer stays above a short phone's fold under a story of two sentences (round two's screen read, its M3).
+// answer stays above a short phone's fold under a story of two sentences (round two's screen read, its M3), and the prints in the sand a
+// little smaller again, since their story takes a third line.
 function oo2Word4(rng) { const w = pick(rng, Object.keys(OO2_WORDS4)); const s = pick(rng, OO2_SCENES.filter((x) => OO2_SIGHTS[x].w === w)); const S = OO2_SIGHTS[s]; const others = shuffle(rng, Object.keys(OO2_WORDS4).filter((x) => x !== w)).slice(0, 2);
   return { type: 'choice', story: `${S.sees} Quinn wants to know ${S.wants}.`, prompt: `Which word asks ${OO2_WORDS4[w]}?`, choices: shuffle(rng, [w, ...others].map(capFirst)), answer: capFirst(w), aboutWords: [`oo2 word ${s}`], ...oo2Across(OO2_B4, 'word', [s]),
-    explain: `${capFirst(w)}. The word ${w} asks ${OO2_WORDS4[w]}. Quinn can ask, ${oo2Low(S.asks)}?`, visual: { kind: 'seen', show: s, size: 180 }, explainVisual: null,
+    explain: `${capFirst(w)}. The word ${w} asks ${OO2_WORDS4[w]}. Quinn can ask, ${oo2Low(S.asks)}?`, visual: { kind: 'seen', show: s, size: /^prints-/.test(s) ? 136 : 180 }, explainVisual: null,
     whyNot: Object.fromEntries(others.map((x) => [capFirst(x), { name: capFirst(x), why: `asks ${OO2_WORDS4[x]}, and Quinn wants to know ${S.wants}.` }])), alsoRight: [] }; }
 // Yes or no, two kinds half the time each. Does this question go with this picture? A picture with its own question or its pair's, half
 // the time each, so the picture alone and the question alone are each Yes half the time. Is this asking a question (telling what we
@@ -48806,7 +48807,7 @@ function oo7Which(rng) { const r = pick(rng, OO7_CARING); const need = pick(rng,
 export const OO7_BELONG = { can: ['paper', 'cup', 'napkin'], toybox: ['ball', 'toycar'], tree: ['nest', 'squirrel'], garden: ['flowers', 'plant'] };
 const OO7_PLACE = { can: 'is for trash, and this is not trash.', toybox: 'is for toys, and this is not a toy.', tree: 'is for a nest or a squirrel, and this is not a nest or a squirrel.', garden: 'is for flowers and plants, and this is not a plant.' };
 // The trash was found on the grass, and says so, so it is never the clean paper that pre-K 4's class recycles (round two's reader RDB, its C8).
-const OO7_BELONG_SAY = { can: (n) => `${n === 'paper' ? 'Paper' : `A ${n}`} on the grass is trash, so we put it in the trash can.`, toybox: (n) => `The ${n} is a toy, so it goes home to the toy box.`, tree: (n) => (n === 'nest' ? 'A nest is a home for a bird, so we leave it in the tree.' : 'The squirrel runs up the tree, so we look, and we leave it there.'), garden: (n) => (n === 'flowers' ? 'The flowers grow in the garden, so we leave them there.' : 'The little plant grows in the garden, so we leave it there.') };
+const OO7_BELONG_SAY = { can: (n) => (n === 'paper' ? 'Paper on the grass is trash, so we put it in the trash can.' : `A ${n} on the grass is trash, so we put it in the trash can.`), toybox: (n) => `The ${n} is a toy, so it goes home to the toy box.`, tree: (n) => (n === 'nest' ? 'A nest is a home for a bird, so we leave it in the tree.' : 'The squirrel runs up the tree, so we look, and we leave it there.'), garden: (n) => (n === 'flowers' ? 'The flowers grow in the garden, so we leave them there.' : 'The little plant grows in the garden, so we leave it there.') };
 function oo7Where(rng) { const [place, ...foils] = shuffle(rng, Object.keys(OO7_BELONG)); foils.pop(); const r = { place, t: pick(rng, OO7_BELONG[place]) }; const n = oo7Name(r.t).slice(4);
   return oo7Ask(rng, { prompt: r.t === 'flowers' ? 'Where do the flowers belong?' : `Where does the ${n} belong?`, show: r.t, answer: oo7T(r.place), key: `oo7 where ${r.t}`, across: {}, explain: `${oo7Cap(oo7Name(r.place))}. ${OO7_BELONG_SAY[r.place](n)}`,
     wrong: foils.map((p) => [oo7T(p), oo7Cap(oo7Name(p)), OO7_PLACE[p]]) }); }

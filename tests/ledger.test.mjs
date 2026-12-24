@@ -132,7 +132,7 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   ok('every folded sentence says what the picture is, never what it is not (Google: "Describe what you want, not what you don\'t want")', negative.length === 0, negative.slice(0, 6).join(','));
   // The ledger's own prompts still say what a picture is not in some rows (pass MC counted them when the fold arrived); the number
   // may only fall, and a new row says what the picture is (EARMARKS A13). 92 since pass ML (110 before, when 95 rows said it): First Steps' P17, S1421 and S1433
-  // say what they show. 91 since pass NZ: S1567, whose prompt said "with no dog behind it", says an empty room behind the door (EARMARKS A189). 90 since pass PP, one of pass OO's gone.
+  // say what they show. 91 since pass NZ: S1567, whose prompt said "with no dog behind it", says an empty room behind the door (EARMARKS A189). 90 since pass PP, by its count.
   const NOT_PROMPT_LIMIT = 90; const saying = all.filter((r) => saysNot(r[3]));
   ok(`ledger prompts that say what the picture is not stay at or under ${NOT_PROMPT_LIMIT} and only fall (${saying.length} now)`, saying.length <= NOT_PROMPT_LIMIT && saysNot('A ball, no flowers') === 'no flowers' && saysNot('A ball among plain green leaves') === null, saying.slice(0, 3).map((r) => r[0]).join(','));
   ok('a character-sheet note leaves the folded prompt, and its sheets reach their column when the scene shows a person', noteLeft.length === 0 && sheetsLost.length === 0, [...noteLeft, ...sheetsLost].slice(0, 6).join(','));

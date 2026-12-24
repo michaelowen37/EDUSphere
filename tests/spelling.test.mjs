@@ -21,14 +21,37 @@ const BRITISH = [
   [/\bstorey\b/gi, 'story', /storey/i], [/\bjewellery\b/gi, 'jewelry', /jewellery/i], [/\brubbish\b/gi, 'trash', /rubbish/i], [/\bfootpath\b/gi, 'sidewalk', /footpath/i],
 ];
 
-// Prose strings: single-quoted, double-quoted, or template literals, that contain a space.
+// Prose strings: single-quoted, double-quoted, or template literals, that contain a space. Since pass PP a template inside another
+// template's braces is read as the string it is, and the outer one is read with each braced part standing as one word: before that a
+// line such as `She says, ${how ? `My line goes ${how}` : 'dots'}!` was cut at every backtick, so its code was judged as prose (a space
+// before a question mark that no child sees) and the words between were never read whole. It walks the file one character at a time: a
+// quote that meets the end of its line opened no string (an apostrophe in words on the screen), and a pattern between two slashes is
+// passed over, so a quote inside one opens nothing.
 function proseStrings(source) {
-  const out = [];
-  const re = /'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g;
-  let m;
-  while ((m = re.exec(source))) { const t = m[1] ?? m[2] ?? m[3]; if (t && (t.includes(' ') || (/^[A-Za-z]+$/.test(t) && t.length > 3))) out.push(t); }
-  return out;
+  const out = []; const keep = (t) => { if (t && (t.includes(' ') || (/^[A-Za-z]+$/.test(t) && t.length > 3))) out.push(t); };
+  const pattern = /\/(?![/*\s])(?:[^/\\\n[]|\\.|\[(?:[^\]\\\n]|\\.)*\])+\/[a-z]*/y; let i = 0;
+  // Reads code until its closing brace (inside a template's ${ }) or the end of the file.
+  const code = (inside) => { let depth = 0; let before = '(';
+    while (i < source.length) { const c = source[i];
+      if (inside && c === '}' && depth === 0) { i++; return; }
+      if (c === '{') depth++; else if (c === '}') depth--;
+      if (c === "'" || c === '"') { let j = i + 1; while (j < source.length && source[j] !== c && source[j] !== '\n') j += source[j] === '\\' ? 2 : 1;
+        if (source[j] === c) { keep(source.slice(i + 1, j)); i = j + 1; before = c; continue; } }
+      if (c === '`') { i++; keep(template()); before = c; continue; }
+      if (c === '/' && ('(,=:[!&|?{;'.includes(before) || /=>\s*$/.test(source.slice(Math.max(0, i - 8), i)))) { pattern.lastIndex = i; const m = pattern.exec(source); if (m) { i += m[0].length; before = '/'; continue; } }
+      if (!/\s/.test(c)) before = c;
+      i++; } };
+  // Reads one template from after its opening backtick, and gives its own words with ${X} for each braced part.
+  const template = () => { let text = '';
+    while (i < source.length && source[i] !== '`') {
+      if (source[i] === '\\') { text += source.slice(i, i + 2); i += 2; continue; }
+      if (source.startsWith('${', i)) { i += 2; code(true); text += '${X}'; continue; }
+      text += source[i++]; }
+    i++; return text; };
+  code(false); return out;
 }
+{ const read = proseStrings("const a = /it's/; say(`She says, ${how ? `My line goes ${how}` : 'dots and dots'}!`); say('Wait , now'); // done");
+  ok('a template inside a template is read as its own words, the outer one whole, and a pattern\'s quote opens nothing (pass PP; planted)', JSON.stringify(read) === JSON.stringify(['My line goes ${X}', 'dots and dots', 'She says, ${X}!', 'Wait , now']), JSON.stringify(read)); }
 
 // Since pass NE a run of single letters may set its letters two spaces apart (Start or end of the name's close, P  D  N  X, since three
 // spaces wrapped it onto two rows in the dark theme's paper at 375 pixels): a run's gaps are layout, not prose, so the run is set aside

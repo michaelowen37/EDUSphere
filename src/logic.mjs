@@ -17324,20 +17324,29 @@ function COUNTING_MODULES() { return [
     lesson: {
       // Full standard (pass JX): the lesson traced only the triangle while its questions ask for a circle, a square, a
       // triangle, a star and a heart, so it now traces all five, each said the way TRACE_LETTERS draws it.
-      paragraphs: ['A shape is a line that comes back to where it started. To trace one, start at the dot and go all the way around until you are back at the dot.', 'Turn at each corner. A square turns at four corners and a triangle at three, while a circle curves the whole way around with no corners. A star goes out to five points, and a heart has two round bumps and one point.', 'Go slowly and keep your finger on the line. If the line stops early, the shape has a gap and is not finished.'],
-      keyIdea: 'Start at the dot and go all the way around, back to the dot.',
+      // Pass QQ (engineer KC7, reader KRB's row 8). In plain terms: the rectangle, the one shape of K.6A it never traced, joins them, and the
+      // new idea is that a line which comes all the way back is closed, so a child thinks which way the finger goes next and tells a shape
+      // from its trace alone, in two question kinds beside the tracing (three traces and two of those a round).
+      paragraphs: ['A shape is a line that comes back to where it started. To trace one, start at the dot and go all the way around until you are back at the dot.', 'Turn at each corner. A square and a rectangle turn at four corners and a triangle at three, while a circle curves the whole way around with no corners. A star goes out to five points, and a heart has two round bumps and one point.', 'Go slowly and keep your finger on the line. When the line comes all the way back, the shape is closed. If the line stops early, the shape has a gap and is not finished.'],
+      keyIdea: 'Start at the dot and go all the way around, back to the dot. Then the shape is closed.',
       example: { kind: 'trace', text: 'shape-square', caption: 'Across, down, back across and up, back to the dot. That is a square.' },
       script: [
         { say: 'Watch the circle. Start at the dot at the top, go around to the left, and come all the way back to the dot. A circle has no corners.', show: { kind: 'trace', text: 'shape-circle' } },
-        { say: 'Now the square. Start at the dot, go across the top, down the side, back across the bottom and up. It turns at four corners.', show: { kind: 'trace', text: 'shape-square' } },
-        { say: 'The triangle starts at the dot at the top. Slide down, go across the bottom, and go back up to the dot. It turns at three corners.', show: { kind: 'trace', text: 'shape-triangle' } },
+        { say: 'Now the square. Start at the dot, go across the top, down the side, back across the bottom, and up to the dot. It turns at four corners.', show: { kind: 'trace', text: 'shape-square' } },
+        { say: 'The rectangle starts at the dot too. Go across the long top, down the short side, back across the long bottom, and up to the dot. It turns at four corners, like the square, with two sides longer.', show: { kind: 'trace', text: 'shape-rectangle' } },
+        { say: 'The triangle starts at the dot at the top. Slide down the side, go across the bottom, and go back up to the dot. It turns at three corners.', show: { kind: 'trace', text: 'shape-triangle' } },
         { say: 'A star has five points. Start at the top point, go out to every point and back in between them, and end at the dot.', show: { kind: 'trace', text: 'shape-star' } },
         { say: 'A heart starts at the dot at its bottom point. Go up and around one bump, dip down in the middle, go around the other bump and back down to the point.', show: { kind: 'trace', text: 'shape-heart' } },
-        { say: 'Every shape ends back at the dot where it started. If the line stops early, the square has a gap and is not finished.', show: { kind: 'trace', text: 'shape-square' } },
+        { say: 'Every shape ends back at the dot where it started. When the line comes all the way back, the shape is closed. Watch the square close.', show: { kind: 'trace', text: 'shape-square' } },
+        { say: 'This square has its bottom side missing, so it has a gap and it is not closed. One more side would close it.', show: { kind: 'sticks', show: 'gap-square-short' } },
+        { say: 'You trace a rectangle. Where does your finger go first? Across the long top. Where does your finger go next? Down the short side.', show: { kind: 'trace', text: 'shape-rectangle' } },
+        { say: 'You trace a triangle. You go down the side, then across the bottom. Where does your finger go to close the triangle? Up to the dot.', show: { kind: 'trace', text: 'shape-triangle' } },
+        { say: 'You trace a shape, and your finger goes all the way around and never turns a corner. Which shape did you trace? The circle.', show: { kind: 'trace', text: 'shape-circle' } },
+        { say: 'Now you try with a grown-up. Draw a big rectangle in the air with one finger, and stop right where you started. Then it is closed.', show: { kind: 'trace', text: 'shape-rectangle' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.6F in part (create two-dimensional shapes using a variety of materials and drawings; this lesson teaches tracing a circle, a square, a triangle, a star and a heart, and leaves out making shapes from other materials) and K.6A (identify two-dimensional shapes, including circles, triangles, rectangles, and squares as special rectangles), and Common Core K.G.A.2 and K.G.B.5 (drawing shapes).'],
-    generators: ['kn-trace-shape', 'kn-trace-shape', 'kn-trace-shape', 'kn-trace-shape', 'kn-trace-shape'],
+    sources: ['Aligned with Texas TEKS K.6F in part (create two-dimensional shapes using a variety of materials and drawings; this lesson teaches tracing a circle, a square, a rectangle, a triangle, a star and a heart, and leaves out drawing them with no line to follow and making them from other materials) and K.6A in part (identify two-dimensional shapes, including circles, triangles, rectangles, and squares as special rectangles; this lesson teaches naming the circle, the square, the rectangle and the triangle as it traces them, and leaves out squares as special rectangles, which Shapes teaches), and Common Core K.G.A.2 and K.G.B.5 (drawing shapes).'],
+    generators: ['ktr-trace-shape', 'ktr-trace-shape', 'ktr-trace-shape', 'ktr-which-shape', 'ktr-next-line'],
   },
   {
     id: 'counting-by-tens',
@@ -54936,6 +54945,52 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story: null, prompt: `Which shape has ${has ? 'a' : 'no'} vertex?`, choices: shuffle(rng, [c, p]), answer: has ? p : c, aboutWords: [`qq7 vertex ${name}`],
       explain: has ? `The ${name}. A vertex is a corner, and a ${name} has ${n} of them.` : 'The circle. A vertex is a corner, and a circle has no corners.', visual: null, explainVisual: null,
       whyNot: has ? { [c]: { name: 'The circle', why: 'is round, so it has no corner to be a vertex.' } } : { [p]: { name: `The ${name}`, why: `has ${n} corners, and each corner is a vertex.` } }, alsoRight: [] };
+  },
+});
+
+// Kindergarten's Tracing shapes (pass QQ, engineer KC7, reader KRB's row 8). In plain terms: six shapes to trace, the rectangle among them
+// (pre-K 4's Draw the shapes keeps its five in kn-trace-shape), and two kinds that ask about the trace: which shape it was, from what the
+// finger did, and which way the finger goes next, up to the line that closes the shape. QQ7_LINES holds each straight shape's lines in the
+// order TRACE_LETTERS draws them, in the lesson's words; the last always comes back to the dot.
+const QQ7_TRACE = ['shape-circle', 'shape-square', 'shape-rectangle', 'shape-triangle', 'shape-star', 'shape-heart'];
+const QQ7_LINES = {
+  square: ['across the top', 'down the side', 'back across the bottom', 'up to the dot'],
+  rectangle: ['across the long top', 'down the short side', 'back across the long bottom', 'up to the dot'],
+  triangle: ['down the side', 'across the bottom', 'up to the dot'],
+};
+// What the finger did, told two ways for each shape; no telling names a shape, and a square's and a rectangle's tell their sides apart.
+const QQ7_TRACED = {
+  circle: ['Your finger goes all the way around and never turns a corner.', 'Your line curves the whole way, back to the dot.'],
+  triangle: ['Your finger turns at three corners.', 'You draw three straight sides, back to the dot.'],
+  square: ['Your finger turns at four corners, and every side is the same length.', 'You draw four straight sides, all the same length.'],
+  rectangle: ['Your finger turns at four corners, and two sides are longer.', 'You go across a long top, down a short side, back, and up.'],
+};
+// Why the shape w was not the one traced (s): the corners it turns at, or a circle's none, or its sides where both have four.
+const qq7Turns = (w, s) => (w === 'circle' ? 'curves all the way around, with no corners to turn at.'
+  : w === 'square' && s === 'rectangle' ? 'has four sides the same length, with no long ones and short ones.'
+    : w === 'rectangle' && s === 'square' ? 'has two long sides and two short, not four the same.'
+      : `turns at ${countWords(QQ7_FACTS[w].n)} corners${s === 'circle' ? ', and your finger never turned' : `, not ${countWords(QQ7_FACTS[s].n)}`}.`);
+Object.assign(GENERATORS, {
+  'ktr-trace-shape': (rng) => {
+    const name = pick(rng, QQ7_TRACE); const word = name.slice(6);
+    return { type: 'trace', traceKind: 'shape', story: null, prompt: `Trace the ${word}. Start at the dot.`, choices: [], answer: name,
+      explain: `That is a ${word}. ${SHAPE_STROKES[name]}`, visual: null, explainVisual: null };
+  },
+  // Which shape did you trace? The trace is told and nothing is drawn above, and three shapes stand to tap.
+  'ktr-which-shape': (rng) => {
+    const name = pick(rng, QQ7_FLAT); const others = qq7Others(rng, name, 2); const answer = `shape:${name}`; const choices = shuffle(rng, [name, ...others]).map((x) => `shape:${x}`);
+    return { type: 'choice', story: `You trace a shape. ${pick(rng, QQ7_TRACED[name])}`, prompt: 'Which shape did you trace?', choices, answer, aboutWords: [`qq7 traced ${name}`],
+      explain: `The ${name}. It ${QQ7_FACTS[name].told}.`, visual: null, explainVisual: null,
+      whyNot: Object.fromEntries(others.map((w) => [`shape:${w}`, { name: `The ${w}`, why: qq7Turns(w, name) }])), alsoRight: [] };
+  },
+  // Where does your finger go next? The lines traced so far are told, and three lines of that shape stand to choose from: one traced
+  // already or one that comes later does not fit yet. The last line is asked as the one that closes the shape.
+  'ktr-next-line': (rng) => {
+    const name = pick(rng, Object.keys(QQ7_LINES)); const lines = QQ7_LINES[name]; const k = randInt(rng, 0, lines.length - 1); const last = k === lines.length - 1;
+    const others = shuffle(rng, lines.map((x, i) => i).filter((i) => i !== k)).slice(0, 2); const choices = shuffle(rng, [k, ...others]).map((i) => capFirst(lines[i])); const answer = capFirst(lines[k]);
+    return { type: 'choice', story: `You trace a ${name}.${k ? ` You go ${lines.slice(0, k).join(', then ')}.` : ''}`, prompt: `Where does your finger go ${last ? `to close the ${name}` : k ? 'next' : 'first'}?`, choices, answer, aboutWords: [`qq7 next ${name}`],
+      explain: last ? `${answer}. The line comes all the way back, so the ${name} is closed.` : `${answer}. After that, it goes ${lines[k + 1]}.`, visual: { kind: 'shape', name }, explainVisual: null,
+      whyNot: Object.fromEntries(others.map((i) => [capFirst(lines[i]), { name: capFirst(lines[i]), why: i < k ? 'is a line you have traced already.' : 'comes later, after another line.' }])), alsoRight: [] };
   },
 });
 

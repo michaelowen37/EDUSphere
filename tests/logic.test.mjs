@@ -20206,11 +20206,12 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
     // kindergarten check does not; the connect-the-dots rule is untouched.
     const tUp = [pts([[50, 85], [50, 15]]), pts([[20, 15], [80, 15]])];
     ok('Q49: a line traced only from its end fails from kindergarten up and passes in pre-K', L.traceMatches('T', tUp) && !L.traceMatches('T', tUp, 14, { direction: true }) && L.traceMatches('T', [pts([[50, 15], [50, 85]]), pts([[20, 15], [80, 15]])], 14, { direction: true }));
-    // The rule goes by the module a question comes from: Draw the shapes (pre-K 4) and Tracing shapes (kindergarten) share their bank.
+    // The rule goes by the module a question comes from: Draw the shapes (pre-K 4) and Tracing shapes (kindergarten) trace the same shapes
+    // (one bank for both until pass QQ, when kindergarten's got its own, with the rectangle).
     const pk = L.buildAttempt('draw-the-shapes', 3, []).core; const kk = L.buildAttempt('tracing-shapes', 3, []).core; const g1 = L.buildAttempt('writing-numbers', 3, []).core; const dots = L.buildAttempt('connect-the-dots', 3, []).core;
     const flagged = (core) => core.filter((q) => q.type === 'trace').every((q) => q.checkDirection === true);
     ok('Q49: a trace from kindergarten up carries the direction rule, and a pre-K trace or a connect-the-dots picture does not, whichever bank it comes from', flagged(kk) && flagged(g1) && pk.every((q) => !q.checkDirection) && dots.every((q) => !q.checkDirection) && L.traceChecksDirection('tracing-letters') && !L.traceChecksDirection('first-letter-tracing'));
-    const kq = kk.find((q) => q.answer === 'shape-square') || L.moduleQuestion('kn-trace-shape', 1, 'tracing-shapes'); const sq = L.TRACE_LETTERS[kq.answer].strokes.map(pts);
+    const kq = kk.find((q) => q.answer === 'shape-square') || L.moduleQuestion('ktr-trace-shape', 1, 'tracing-shapes'); const sq = L.TRACE_LETTERS[kq.answer].strokes.map(pts);
     ok('Q49: checkAnswer reads the question\'s own rule: a shape traced the other way round fails from kindergarten up and passes in pre-K', L.checkAnswer(kq, JSON.stringify(sq)) && !L.checkAnswer(kq, JSON.stringify(sq.map((p) => p.slice().reverse()))) && L.checkAnswer({ ...kq, checkDirection: undefined }, JSON.stringify(sq.map((p) => p.slice().reverse()))));
     // And every builder makes its questions as their module asks them: a memory check, a Quick Review and a checkpoint from a
     // kindergarten tracing lesson carry the rule too.

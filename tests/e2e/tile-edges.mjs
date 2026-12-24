@@ -48,6 +48,7 @@ const KINDS = ['icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid',
   'tool',   // since pass OO (engineer EA1): a science tool, a cup, a thermometer, a rolled ribbon or a thing seen small or big, on an answer tile
   'tryit',   // since pass OO (engineer EA3): a try, a thing in the tub of water or a thing alone, on an answer tile
   'place',   // since pass OO (engineer EC3): a place at school, land or water, a model, a landmark, a room's photo or its map, on an answer tile
+  'handy',   // since pass PP (engineer PC4): a hand and what it does, a step that keeps us clean or a moment of the day, on an answer tile
   'fix',   // since pass OO (engineer EB4): a problem, a thing to try, a bridge, a change or a step, on an answer tile
   'folk',   // since pass OO (engineer EC1): a person, a picture of two people, or a family's food, music, clothes or day, on an answer tile
   'move'];   // since pass ON (engineer E1): a thing still or moving, pushed, pulled or stopped far or close, on an answer tile

@@ -8048,7 +8048,8 @@ function PREK3_MODULES() { return [
   // tissue goes in the trash, the hands are washed after it, and teeth are brushed in the morning and again at night, with a dab of
   // toothpaste as big as a pea, a grown-up helping and the toothpaste spit out. Hand washing before a snack, step by step, is Rules at school's.
   // The facts are the CDC's (Coughing and Sneezing; About Handwashing), the ADA's (MouthHealthy, ages 3 to 6) and the AAP's (a grown-up helps
-  // brush until 7 or 8), and agree with kindergarten's Washing hands and Brushing teeth. No line says soap leaves no germ at all. Every answer is
+  // brush until 7 or 8), and agree with kindergarten's Washing hands and Brushing teeth. The pretend glass
+  // shows no germs on washed hands, and the words say soap and water wash germs away, no more than the sources do. Every answer is
   // read from the PP10 block (PP10_SNEEZES, PP10_TOOLS, PP10_NEXT, PP10_LOOK), never written per question, and each way its banks ask is modeled on
   // a line with the answer next. The child's own washing and brushing, which the app cannot see, waits (EARMARKS E12), and the turn asks for it
   // with a grown-up. Yusra and her grandpa, a name no early-years course has, are in the painting, P316, on the first line. Line 17, the turn,
@@ -8073,8 +8074,8 @@ function PREK3_MODULES() { return [
         { say: 'Yusra and her grandpa are at the sink. They have a toothbrush, soap and a tissue! What is each one for?', show: { kind: 'handy', show: 'row.brush.soap.tissue' } },
         { say: 'Germs are tiny, too small to see. Some germs can make us sick. Here is a pretend magic glass that shows them. Look, these hands have germs!', show: { kind: 'handy', show: 'germhands' } },
         { say: 'Rub, rub, rub! Soap and water wash the germs away. Now look at the washed hands. The magic glass shows no germs.', show: { kind: 'handy', show: 'row.wash.cleanhands' } },
-        { say: 'Ah-choo! A sneeze in the air sends germs all around the room. A sneeze into our hands puts germs on our hands, and hands touch toys and people!', show: { kind: 'handy', show: 'row.air.palms' } },
-        { say: 'So we sneeze into a tissue, and the tissue catches the germs. No tissue? We sneeze into an elbow! An elbow does not touch toys or food.', show: { kind: 'handy', show: 'row.intissue.elbow' } },
+        { say: 'Ah-choo! A sneeze in the air sends germs all around the room, and nothing catches them. A sneeze into our hands puts germs on our hands, and hands touch toys and people!', show: { kind: 'handy', show: 'row.air.palms' } },
+        { say: 'So we sneeze into a tissue, and the tissue catches the germs. No tissue? We sneeze into an elbow, right on the sleeve! An elbow does not touch toys or food.', show: { kind: 'handy', show: 'row.intissue.elbow' } },
         // The sneeze kind, its three ways.
         { say: 'Yusra sneezes. Which sneeze keeps her germs away from people? The sneeze into her elbow! Which sneeze lands on her hands? The sneeze into her hands! Which sneeze goes all around the room? The sneeze in the air!', show: { kind: 'handy', show: 'row.elbow.palms.air' } },
         { say: 'A used tissue has germs on it, so it goes in the trash. Then Yusra washes her hands with soap, too. Germs can ride from the tissue to her hands!', show: { kind: 'handy', show: 'row.trash.wash' } },
@@ -8085,9 +8086,9 @@ function PREK3_MODULES() { return [
         { say: 'Which one cleans teeth? The toothbrush! Which one washes germs off hands? The soap! Which one catches a sneeze? The tissue! Now Yusra has a runny nose. Which one does she need? The tissue!', show: { kind: 'handy', show: 'row.soap.tissue.brush' } },
         // The next kind, its three pairs.
         { say: 'Listen. Yusra blows her nose. The used tissue is in her hand. What comes next? The tissue goes in the trash! Now it is in the trash. What comes next? She washes her hands!', show: { kind: 'handy', show: 'row.wash.trash' } },
-        { say: 'Listen. Yusra washes her hands with soap. She rinses them and dries them. What comes next? She plays! Listen. It is night. Yusra brushes all her teeth. Toothpaste is in her mouth. What comes next? She spits it out! After that, she goes to bed.', show: { kind: 'handy', show: 'row.play.spit.bed' } },
+        { say: 'Listen. Yusra washes her hands with soap. She rinses them and dries them. What comes next? She plays! Listen. It is night. Yusra brushes all her teeth. Toothpaste is in her mouth. What comes next? She spits it out! Going to bed comes later.', show: { kind: 'handy', show: 'row.play.spit.bed' } },
         // The look kind: hands, then teeth.
-        { say: 'Listen. Yusra blows her nose. Her hands look clean. Which hands are her hands now? The hands with germs! Germs are too small to see, so she washes her hands. Then the germs are washed away.', show: { kind: 'handy', show: 'row.cleanhands.germhands' } },
+        { say: 'Listen. Yusra blows her nose. Her hands look clean. Which hands are her hands now? The hands with germs! She washes her hands, since germs are too small to see. Then the germs are washed away.', show: { kind: 'handy', show: 'row.cleanhands.germhands' } },
         { say: 'Listen. Yusra eats her breakfast. She did not brush yet. Which teeth are her teeth now? The teeth with food on them! After she brushes, she has clean teeth.', show: { kind: 'handy', show: 'row.foodteeth.cleanteeth' } },
         // The yes or no kind, its two ways.
         { say: 'Look at the soap. Does this wash germs off hands? Yes! Does this clean teeth? No! Now it is night. Yusra brushed her teeth this morning, and not yet tonight. Does she brush her teeth now? Yes! Are her teeth all done for today? No!', show: { kind: 'handy', show: 'row.soap.night' } },
@@ -13499,10 +13500,10 @@ function PREK_MODULES() { return [
       pictures: [{ serial: 'P315', alt: 'A small boy with light-auburn hair falling in a soft wave over one eyebrow and fair skin with rosy cheeks in an olive-green shirt, sitting at a wooden kitchen table with one hand around a big clear jar and the other hand on top of its wide orange lid, his grandma sitting right beside him with her hands folded, a woman with white hair in a neat crown braid and fair skin in a lavender cardigan, a big lump of blue play dough on a tray near them, both looking at the jar and smiling', step: 0 }],
       script: [
         { say: 'Marek and his grandma have a jar, a coat, some paper and play dough. There is so much to do! What will his hands do?', show: { kind: 'handy', show: 'row.jar.coat.sheet.dough' } },
-        { say: 'This is a squeeze. The whole hand closes on the play dough, and squish! Look, it leaves finger dents.', show: { kind: 'handy', show: 'row.squeeze.dent' } },
+        { say: 'This is a squeeze. The whole hand closes on the play dough, and squish! Look, it leaves finger dents. Squeeze a wet sponge, and the water runs out!', show: { kind: 'handy', show: 'row.squeeze.dent' } },
         { say: 'This is a pinch. A thumb and one finger press together, and snap, the big clothespin opens! Pinch play dough, and it gets a little beak.', show: { kind: 'handy', show: 'row.pinch.beak' } },
         { say: 'This is a twist. The hand turns round and round, and the lid turns, too. Twist play dough, and it looks like a rope!', show: { kind: 'handy', show: 'row.twist.rope' } },
-        { say: 'This is a pull. The hand brings a thing its way, and zip, the zipper goes up! Pull play dough, and it gets long and thin in the middle.', show: { kind: 'handy', show: 'row.pull.long' } },
+        { say: 'This is a pull. The hand brings a thing its way, and zip, the zipper goes up! A pull takes a sock off, too. Pull play dough, and it gets long and thin in the middle.', show: { kind: 'handy', show: 'row.pull.long' } },
         // The move kind, its two ways.
         { say: 'Which picture shows a pinch? The thumb and one finger! Now look at the rope. Marek made this with play dough. Which move made it? The twist! Play dough looks like a rope after a twist.', show: { kind: 'handy', show: 'row.pinch.twist.rope' } },
         // The need kind.
@@ -13560,9 +13561,9 @@ function PREK_MODULES() { return [
         { say: 'Here is his secret. He stops and thinks, what did I just do, and what comes next? The bathroom can tell him, and a snack can tell him, too!', show: { kind: 'handy', show: 'row.toilet.snack' } },
         { say: 'Flush! After the bathroom, it is time to wash his hands. Germs are too small to see, and soap and water wash them away.', show: { kind: 'handy', show: 'row.toilet.wash' } },
         { say: 'Yum, a snack comes next! Before he eats, it is time to wash his hands. Then the germs do not go from his hands to his food.', show: { kind: 'handy', show: 'row.wash.snack' } },
-        { say: 'Ah-choo! Sanjay sneezes into a tissue. First the tissue goes in the trash. After that, it is time to wash his hands!', show: { kind: 'handy', show: 'row.intissue.trash.wash' } },
+        { say: 'Ah-choo! Sanjay sneezes and blows his nose. First the tissue goes in the trash. After that, it is time to wash his hands!', show: { kind: 'handy', show: 'row.intissue.trash.wash' } },
         { say: 'Sanjay pets a soft dog. Dogs are good friends, and germs can ride on their fur. After he pets the dog, it is time to wash his hands.', show: { kind: 'handy', show: 'row.dog.wash' } },
-        { say: 'The sun is up. It is morning, so it is time to brush his teeth! At night he puts his pajamas on, and it is time to brush his teeth again.', show: { kind: 'handy', show: 'row.morning.pajamas.brushing' } },
+        { say: 'The sun is up. It is morning, so it is time to brush his teeth! At night he puts his pajamas on, and it is time to brush his teeth again for the night.', show: { kind: 'handy', show: 'row.morning.pajamas.brushing' } },
         { say: 'Some things need no job first. Sanjay can read a book right away. He can build with blocks right away, too!', show: { kind: 'handy', show: 'row.book.blocks' } },
         // The job kind.
         { say: 'Listen. Sanjay just used the bathroom. What is his job now? Washing his hands! Listen. Sanjay has breakfast on his teeth this morning. What is his job now? Brushing his teeth!', show: { kind: 'handy', show: 'row.toilet.foodteeth.wash.brushing' } },
@@ -13570,15 +13571,15 @@ function PREK_MODULES() { return [
         // The cue kind, its three ways.
         { say: 'Which picture tells Sanjay to wash his hands? The snack! Which picture tells Sanjay to brush his teeth? The pajamas! Which one can Sanjay do right away? The book!', show: { kind: 'handy', show: 'row.pajamas.book.snack' } },
         // The order kind, first and last.
-        { say: 'Sanjay will do two things, eat a snack and wash his hands. Which one comes first? Washing his hands! We wash before we eat. Now he will do two things, wash his hands and use the bathroom. Which one comes last? Washing his hands! We wash after the bathroom.', show: { kind: 'handy', show: 'row.snack.wash.toilet' } },
+        { say: 'Sanjay will do two things, eat a snack and wash his hands. Which one comes first? Washing his hands! It comes first, since germs on his hands can go on the food. Now he will do two things, wash his hands and use the bathroom. Which one comes last? Washing his hands! We wash after the bathroom.', show: { kind: 'handy', show: 'row.snack.wash.toilet' } },
         // The done kind, a job done and a job not done.
         { say: 'Listen. Sanjay used the bathroom, and he did not wash yet. Now he wants to play. What does he do now? He washes his hands! Listen. Sanjay used the bathroom, and he washed his hands with soap. Now he wants to play. What does he do now? He plays!', show: { kind: 'handy', show: 'row.play.wash' } },
-        { say: 'Listen. It is night. Sanjay has his pajamas on, and his teeth are brushed. What does he do now? He goes to bed! If his teeth are not brushed yet, he brushes his teeth first.', show: { kind: 'handy', show: 'row.brushing.bed' } },
+        { say: 'Listen. It is night. Sanjay has his pajamas on, and his teeth are brushed. What does he do now? He goes to bed! If his teeth are not brushed yet, bed comes later.', show: { kind: 'handy', show: 'row.brushing.bed' } },
         // The yes or no kind, its two ways.
         { say: 'Sanjay just petted a dog. Is it time to wash his hands? Yes! Is it time to brush his teeth? No! Now listen. Sanjay used the bathroom, and then he washed his hands. Does he wash his hands now? No! Are his hands all done? Yes!', show: { kind: 'handy', show: 'row.dog.toilet' } },
         { say: 'Sanjay forgot one time, and his mom said, what comes next? Then he remembered! Everyone forgets sometimes. A little reminder helps, and he washes his hands.', show: { kind: 'handy', show: 'wash' } },
         { say: 'Now you try, with your grown-up right beside you. Is a snack or the bathroom next? What will you do? Tell your grown-up, and then do it together!', show: null },
-        { say: 'What did I just do? What comes next? The bathroom, a snack, a sneeze and our pajamas tell us when!', show: { kind: 'handy', show: 'row.toilet.snack.intissue.pajamas' } },
+        { say: 'What did I just do? What will I do next? The bathroom, a snack, a sneeze and our pajamas tell us when!', show: { kind: 'handy', show: 'row.toilet.snack.intissue.pajamas' } },
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) IX.C.2 (independently follows personal health and hygiene routines with occasional reminders.), in part, since the lesson teaches how to know when, with nobody saying so, by what just happened or what comes next, hands washed after the bathroom, after a sneeze or petting a dog and before eating, the used tissue in the trash first, and teeth brushed in the morning and at night, and that a book or blocks need no job first, and asks the child which job a moment calls for, which picture tells a child to wash or to brush, which of two things comes first or last, what to do when a job is done or not done yet, and yes or no about each, each told by a tap, with a turn of the child\'s own to say what comes next and do it with a grown-up, while how to brush and where a sneeze goes are Clean and healthy\'s at pre-K 3, washing after lunch is Remember the rules\', and the child\'s own following of the routines, which the app cannot see, and other routines, such as bathing and care of the hair, wait (EARMARKS E13), and Head Start ELOF Goal P-PMP 4 (demonstrates personal hygiene and self-care skills), whose 48 to 60 month progression reads "Begins to take more responsibility for personal hygiene and self-care skills. Sometimes completes them without adult prompting.", in part, since the lesson teaches the signs that let a child begin without prompting, while completing them, which is the child\'s own, and the other self-care skills, such as dressing, wait (EARMARKS E13).'],
@@ -49320,7 +49321,7 @@ export const pp10Scene = (token) => { const ts = pp10Read(token); return ts ? { 
 export const pp10Said = (c) => { const tok = pp10Of(c); if (!tok) return null; const all = pp10Read(tok).map((t) => (t === 'rest' ? 'two hands at rest' : `the ${PP10_NAME[t]}`)); return all.length === 1 ? all[0] : `${all.slice(0, -1).join(', ')} and ${all[all.length - 1]}`; };
 // The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows).
 const PP10_HEARD = { jar: 'jar', coat: 'coat', sheet: 'paper', dent: 'dents', beak: 'beak', rope: 'rope', long: 'long', squeeze: 'squeeze', lid: 'lid', zip: 'zipper', snip: 'cuts', stir: 'stirs', holdjar: 'jar', holdcoat: 'coat', holdpaper: 'paper', holdbowl: 'bowl', spin: 'turned|turns', off: 'open|comes off', bent: 'bends?', smooth: 'smooth cut', bunch: 'bunched up', zipped: 'zipped', slid: 'slid|slide', stayed: 'stayed', jaralone: 'jar', jarheld: 'jar', paperalone: 'paper', paperheld: 'paper', bowlalone: 'bowl', bowlheld: 'bowl', rest: 'hands',
-  air: 'air', palms: 'hands', elbow: 'elbow', intissue: 'tissue|sneeze', wash: 'wash|washes|washing', brushing: 'brush|brushes|brushing', trash: 'trash', spit: 'spits?', play: 'plays?', paste: 'toothpaste', germhands: 'hands (?:with|have) germs', cleanhands: 'washed hands|washed', foodteeth: 'food|breakfast', cleanteeth: 'clean teeth|teeth are brushed', toilet: 'bathroom' };
+  air: 'air', palms: 'hands', elbow: 'elbow', intissue: 'tissue|sneeze', wash: 'wash|washes|washing', brush: 'toothbrush|brush', brushing: 'brush|brushes|brushing|brushed', trash: 'trash', spit: 'spits?', play: 'plays?', paste: 'toothpaste', germhands: 'hands (?:with|have) germs', cleanhands: 'washed hands|washed', foodteeth: 'food|breakfast', cleanteeth: 'clean teeth|teeth are brushed', toilet: 'bathroom' };
 export const pp10Heard = (t) => pp10Own(PP10_HEARD, t) || pp10Own(PP10_NAME, t);
 export const pp10Nouns = (v) => (v && typeof v.show === 'string' ? pp10Read(v.show) : null) || [];
 
@@ -49339,10 +49340,10 @@ const pp10Pair = (rng, pairs) => { const p = pick(rng, pairs); return rng() < 0.
 // and a squeeze are never offered together, since a child may well say a clothespin is squeezed, and neither are a pinch and a pull, since
 // fingers pinch a zipper to pull it.
 export const PP10_MOVES = {
-  squeeze: { is: 'is the whole hand closing on a thing.', say: 'The whole hand closes.', mark: 'dent', leaves: 'leaves finger dents', seen: 'has finger dents' },
-  pinch: { is: 'is a thumb and one finger pressing together.', say: 'A thumb and one finger press together.', mark: 'beak', leaves: 'makes a little beak', seen: 'has a little beak' },
-  twist: { is: 'is a hand turning round and round.', say: 'The hand turns round and round.', mark: 'rope', leaves: 'makes a rope', seen: 'looks like a rope' },
-  pull: { is: 'is a hand bringing a thing its way.', say: 'The hand brings a thing its way.', mark: 'long', leaves: 'makes a long, thin middle', seen: 'has a long, thin middle' },
+  squeeze: { is: 'closes the whole hand on a thing.', say: 'The whole hand closes.', mark: 'dent', leaves: 'leaves finger dents', seen: 'has finger dents' },
+  pinch: { is: 'presses a thumb and one finger together.', say: 'A thumb and one finger press together.', mark: 'beak', leaves: 'makes a little beak', seen: 'has a little beak' },
+  twist: { is: 'turns a thing round and round.', say: 'The hand turns round and round.', mark: 'rope', leaves: 'makes a rope', seen: 'looks like a rope' },
+  pull: { is: 'brings a thing the hand\'s way.', say: 'The hand brings a thing its way.', mark: 'long', leaves: 'makes a long, thin middle', seen: 'has a long, thin middle' },
 };
 export const PP10_MOVE_PAIRS = [['squeeze', 'twist'], ['squeeze', 'pull'], ['twist', 'pull'], ['pinch', 'twist']];
 // Which picture shows a pinch? And: Marek made this with play dough. Which move made it?
@@ -49352,10 +49353,10 @@ function pp10Move(rng) { const [m, x] = pp10Pair(rng, PP10_MOVE_PAIRS); const M 
 // Marek wants to turn a doorknob. Which move does he need? Each want, and why each move that stands beside it does not do it; a move with
 // no reason here is never offered (a wet sponge can be twisted, and a door is pulled by its knob).
 export const PP10_NEEDS = {
-  squeeze: [['make a big soft ball small in his hand', 'The whole hand closes on the ball.', { twist: 'turns the ball round, and the ball stays big.', pull: 'brings the ball his way, and the ball stays big.' }], ['make water run out of a wet sponge', 'The whole hand closes on the sponge.', { pull: 'brings the sponge his way, and the water stays in it.' }]],
-  pinch: [['hold a leaf by its thin stem', 'A thumb and one finger press on the stem.', { twist: 'turns a thing round, and a leaf just needs holding.' }], ['open a big clothespin', 'A thumb and one finger press the clothespin.', { twist: 'turns a thing round, and a clothespin does not turn.' }]],
+  squeeze: [['make finger dents in play dough', 'The whole hand closes on the play dough.', { twist: 'makes play dough look like a rope.', pull: 'makes play dough long and thin in the middle.' }], ['make water run out of a wet sponge', 'The whole hand closes on the sponge.', { pull: 'brings the sponge his way, and the water stays in it.' }]],
+  pinch: [['hold a leaf by its thin stem', 'A thumb and one finger press on the stem.', { twist: 'turns a thing round, and the stem does not turn.' }], ['open a big clothespin', 'A thumb and one finger press the clothespin.', { twist: 'turns a thing round, and a clothespin does not turn.' }]],
   twist: [['turn a doorknob', 'The hand turns the doorknob round.', { squeeze: 'closes on the doorknob, and it does not turn.', pinch: 'is one thumb and one finger, and a doorknob is big.' }], ['take the lid off a jar', 'The hand turns the lid round and round.', { squeeze: 'closes on the lid, and the lid stays on.', pull: 'brings the jar his way, and the lid stays on.', pinch: 'is one thumb and one finger, and a jar lid is big.' }]],
-  pull: [['take a sock off his foot', 'The hand brings the sock its way.', { squeeze: 'closes on the sock, and it stays on his foot.', twist: 'turns the sock round, and it stays on his foot.' }], ['close the zipper on his coat', 'The hand brings the zipper up.', { squeeze: 'closes on the zipper, and it does not go up.', twist: 'turns round and round, and a zipper goes straight up.' }]],
+  pull: [['take his sock off', 'The hand brings the sock its way.', { squeeze: 'closes on the sock, and the sock stays on.', twist: 'turns the sock round, and the sock stays on.' }], ['close the zipper on his coat', 'The hand brings the zipper up.', { squeeze: 'closes on the zipper, and it does not go up.', twist: 'turns round and round, and the zipper does not go up.' }]],
 };
 function pp10Need(rng) { const [m, x] = pp10Pair(rng, PP10_MOVE_PAIRS); const [want, say, not] = pick(rng, PP10_NEEDS[m].filter((r) => r[2][x]));
   return pp10Ask(rng, { story: `Marek wants to ${want}.`, prompt: 'Which move does he need?', answer: m, key: `pp10 need ${m}`, explain: `The ${m}. ${say}`, wrong: [[x, not[x]]] }); }
@@ -49367,10 +49368,10 @@ function pp10Help(rng) { const [j, a, b] = shuffle(rng, Object.keys(PP10_JOBS));
 // Listen. The lid is on tight. Marek twists it, and no hand holds the jar. Which picture shows the jar now? Four things, two ends apiece, held
 // first and then not held, and each end is right half the time. does is what a thing that nothing holds does, for the yes or no.
 export const PP10_HOLDS = {
-  jar: { held: ['off', 'The lid is on tight. Marek twists it, and his other hand holds the jar.', 'The jar stays still, so the lid comes off.', 'is open, and a jar that turns keeps its lid on.'], loose: ['spin', 'The lid is on tight. Marek twists it, and no hand holds the jar.', 'No hand holds the jar, so it turns with its lid.', 'turned round, and his other hand held it still.'] },
-  paper: { held: ['smooth', 'Marek cuts round a circle, and his other hand holds the paper and turns it.', 'A hand holds the paper, so the cut is smooth.', 'has a smooth cut, and paper bends when no hand holds it.'], loose: ['bent', 'Marek cuts round a circle, and no hand holds the paper.', 'No hand holds the paper, so it bends.', 'is bent, and his other hand held it flat.'] },
-  coat: { held: ['zipped', 'Marek pulls the zipper, and his other hand holds the bottom of the coat.', 'The bottom stays down, so the zipper goes up.', 'is zipped, and a coat bunches up when no hand holds it.'], loose: ['bunch', 'Marek pulls the zipper, and no hand holds the bottom of the coat.', 'No hand holds the bottom, so the coat bunches up.', 'bunched up, and his other hand held the bottom down.'] },
-  bowl: { held: ['stayed', 'Marek stirs, and his other hand holds the bowl.', 'A hand holds the bowl, so it stays.', 'stayed, and a bowl slides when no hand holds it.'], loose: ['slid', 'Marek stirs, and no hand holds the bowl.', 'No hand holds the bowl, so it slides.', 'slid away, and his other hand held it still.'] },
+  jar: { held: ['off', 'The lid is on tight. Marek twists it, and his other hand holds the jar.', 'The jar stays still, so the lid comes off.', 'is open, and the lid turned with the jar.'], loose: ['spin', 'The lid is on tight. Marek twists it, and no hand holds the jar.', 'No hand holds the jar, so it turns with its lid.', 'turned round, and his other hand held it still.'] },
+  paper: { held: ['smooth', 'Marek cuts round a circle, and his other hand holds the paper and turns it.', 'A hand holds the paper, so the cut is smooth.', 'has a smooth cut, and paper bends when no hand holds it.'], loose: ['bent', 'Marek cuts round a circle, and no hand holds the paper.', 'No hand holds the paper, so it bends.', 'is bent, and his other hand held it still.'] },
+  coat: { held: ['zipped', 'Marek pulls the zipper, and his other hand holds the bottom of the coat.', 'A hand holds the bottom, so the zipper goes up.', 'is zipped, and a coat bunches up when no hand holds it.'], loose: ['bunch', 'Marek pulls the zipper, and no hand holds the bottom of the coat.', 'No hand holds the bottom, so the coat bunches up.', 'bunched up, and his other hand held the bottom still.'] },
+  bowl: { held: ['stayed', 'Marek stirs, and his other hand holds the bowl.', 'A hand holds the bowl, so it stays.', 'stayed, and a bowl slides when no hand holds it.'], loose: ['slid', 'Marek stirs, and no hand holds the bowl.', 'No hand holds the bowl, so it slides.', 'slid, and his other hand held it still.'] },
 };
 function pp10Now(rng) { const k = pick(rng, Object.keys(PP10_HOLDS)); const held = rng() < 0.5; const H = PP10_HOLDS[k][held ? 'held' : 'loose']; const X = PP10_HOLDS[k][held ? 'loose' : 'held'];
   return pp10Ask(rng, { story: `Listen. ${H[1]}`, prompt: `Which picture shows the ${k} now?`, answer: H[0], key: `pp10 now ${k}`, across: acrossBanks('now', ['yesno'], [`now ${k}`]), explain: H[2], wrong: [[X[0], X[3], `This ${k}`]] }); }
@@ -49380,15 +49381,15 @@ export const PP10_TWO = { jar: ['Marek twists the lid.', 'jarheld', 'jaralone', 
 function pp10YesNoHands(rng) { const heads = rng() < 0.5; const on = rng() < 0.5;
   if (rng() < 0.6) { const k = pick(rng, Object.keys(PP10_TWO)); const [story, held, alone, ask, does] = PP10_TWO[k]; const yes = heads === on; const own = on ? 'a hand holds it' : 'no hand holds it';
     return pp10Ask(rng, { story, prompt: heads ? `Will the ${k} stay still?` : ask, show: on ? held : alone, yes, key: `pp10 yesno ${k}`, across: acrossBanks('yesno', ['now'], [`now ${k}`]), explain: `${yes ? 'Yes' : 'No'}. ${pp10Cap(own)}, so it ${on ? 'stays still' : does}.`, why: `would mean it ${(heads ? !yes : yes) ? 'stays still' : does}, but ${own}.` }); }
-  const m = on ? pick(rng, ['squeeze', 'pinch', 'twist']) : 'rest'; const yes = heads === on; const own = on ? PP10_MOVES[m].say : 'The hands lie still on the table.';
-  return pp10Ask(rng, { story: 'These are Marek\'s hands.', prompt: heads ? 'Does this use his hand muscles?' : 'Does this let his hands rest?', show: m, yes, key: `pp10 yesno ${on ? 'use' : 'rest'}`, explain: `${yes ? 'Yes' : 'No'}. ${own}`, why: `would mean his hands ${(heads ? yes : !yes) ? 'rest' : 'work'}, but ${own.charAt(0).toLowerCase()}${own.slice(1)}` }); }
+  const m = on ? pick(rng, ['squeeze', 'pinch', 'twist']) : 'rest'; const yes = heads === on; const own = on ? PP10_MOVES[m].say : 'The hands rest on the table.';
+  return pp10Ask(rng, { story: 'Look at Marek\'s hands.', prompt: heads ? 'Does this use his hand muscles?' : 'Does this let his hands rest?', show: m, yes, key: `pp10 yesno ${on ? 'use' : 'rest'}`, explain: `${yes ? 'Yes' : 'No'}. ${own}`, why: `would mean his hands ${(heads ? yes : !yes) ? 'rest' : 'work'}, but ${own.charAt(0).toLowerCase()}${own.slice(1)}` }); }
 
 // Clean and healthy (pre-K 3). Ah-choo! Which sneeze keeps her germs away from people? A good one beside one that spreads germs, and either
 // is asked for, so no tile is always right. not says why a tile is not the one asked for, by the ask.
 export const PP10_SNEEZES = {
   elbow: { ask: 'safe', say: 'An elbow does not touch toys or food.', not: { palms: 'lands on her sleeve, not on her hands.', air: 'lands on her sleeve, so it does not go around.' } },
-  intissue: { ask: 'safe', say: 'The tissue catches the germs.', not: { palms: 'lands in the tissue first, not on her hands.', air: 'lands in the tissue, so it does not go around.' } },
-  palms: { ask: 'palms', say: 'Then her hands touch toys, and the germs go there, too.', not: { safe: 'puts germs on her hands, and her hands touch people.' } },
+  intissue: { ask: 'safe', say: 'The tissue catches the germs.', not: { palms: 'lands in the tissue, not on her hands.', air: 'lands in the tissue, so it does not go around.' } },
+  palms: { ask: 'palms', say: 'Then her hands put germs on toys.', not: { safe: 'puts germs on her hands, and her hands touch people.' } },
   air: { ask: 'air', say: 'Nothing catches it, so the germs go around.', not: { safe: 'sends her germs all around the room.' } },
 };
 const PP10_SNEEZE_ASK = { safe: 'Which sneeze keeps her germs away from people?', palms: 'Which sneeze lands on her hands?', air: 'Which sneeze goes all around the room?' };
@@ -49399,15 +49400,15 @@ function pp10Sneeze(rng) { const [t, x] = pp10Pair(rng, [['elbow', 'palms'], ['e
 // the time. what is the thing's own work, for a reason about a tile that does not fit.
 export const PP10_TOOLS = {
   brush: { ask: 'Which one cleans teeth?', say: 'A toothbrush cleans teeth.', what: 'is for teeth', on: 'teeth', needs: [['has bits of breakfast on her teeth'], ['is going to bed, and her teeth are not clean yet']] },
-  soap: { ask: 'Which one washes germs off hands?', say: 'Soap and water wash germs off hands.', what: 'is for hands', on: 'hands', needs: [['blew her nose, and now her hands have germs'], ['is going to eat, and her hands have germs']] },
-  tissue: { ask: 'Which one catches a sneeze?', say: 'A tissue catches a sneeze.', what: 'is for a nose', on: 'a sneeze', needs: [['has a runny nose', 'a runny nose', 'A tissue wipes a runny nose.'], ['is going to sneeze']] },
+  soap: { ask: 'Which one washes germs off hands?', say: 'Soap and water wash germs off hands.', what: 'is for hands', on: 'hands', needs: [['blows her nose, and now her hands have germs'], ['is going to eat, and her hands have germs']] },
+  tissue: { ask: 'Which one catches a sneeze?', say: 'A tissue catches a sneeze.', what: 'is for a nose', on: 'a sneeze', needs: [['has a runny nose', 'a runny nose', 'A tissue is for a runny nose.'], ['is going to sneeze']] },
 };
 function pp10Tool(rng) { const t = pick(rng, Object.keys(PP10_TOOLS)); const T = PP10_TOOLS[t]; const told = rng() < 0.5; const [want, on, say] = told ? pick(rng, T.needs) : [];
   return pp10Ask(rng, { story: told ? `Yusra ${want}.` : null, prompt: told ? 'Which one does she need?' : T.ask, answer: t, key: `pp10 tool ${t}`, across: acrossBanks('tool', ['yesno'], [`tool ${t}`]), explain: `${pp10The(t)}. ${say || T.say}`, wrong: Object.keys(PP10_TOOLS).filter((x) => x !== t).map((x) => [x, `${PP10_TOOLS[x].what}, not for ${on || T.on}.`]) }); }
 // Listen. Yusra blows her nose. The used tissue is in her hand. What comes next? Three pairs of steps, and what was done is told, so either
 // step of a pair is next half the time. Each row: the answer, the other, the story, its card, why the other is not next, the look bank's fact.
 export const PP10_NEXT = [
-  [['trash', 'wash', 'Yusra blows her nose. The used tissue is in her hand.', 'The used tissue goes in the trash.', 'comes later, since she still holds the used tissue.', 'blow'], ['wash', 'trash', 'Yusra blows her nose. She puts the used tissue in the trash.', 'She washes her hands, since germs can be on them.', 'is done, since the tissue is in there now.', 'blow']],
+  [['trash', 'wash', 'Yusra blows her nose. The used tissue is in her hand.', 'The used tissue goes in the trash.', 'comes later, since the used tissue is in her hand.', 'blow'], ['wash', 'trash', 'Yusra blows her nose. She puts the used tissue in the trash.', 'She washes her hands, since germs can ride on them.', 'is done, since it is in the trash now.', 'blow']],
   [['wash', 'play', 'Yusra sneezes into her hands.', 'She washes her hands, since the germs are on them.', 'comes later, since her hands have germs on them now.', 'palms'], ['play', 'wash', 'Yusra washes her hands with soap. She rinses them and dries them.', 'Her hands are washed, so she can play.', 'is done, since she dried her hands, too.', 'washed']],
   [['spit', 'bed', 'It is night. Yusra brushes all her teeth. Toothpaste is in her mouth.', 'She spits the toothpaste out.', 'comes later, since toothpaste is in her mouth.', 'spit'], ['bed', 'spit', 'It is night. Yusra brushes all her teeth. She spits the toothpaste out.', 'Her teeth are brushed, so she goes to bed.', 'is done, since her mouth has no toothpaste now.', 'spit']],
 ];
@@ -49431,7 +49432,7 @@ const PP10_TOOL_YN = { brush: ['Does this clean teeth?', 'cleans teeth', 'does n
 const PP10_ONE = { brush: 'a toothbrush', soap: 'soap', tissue: 'a tissue' };
 function pp10YesNoClean(rng) { const heads = rng() < 0.5;
   if (rng() < 0.6) { const pr = pick(rng, PP10_TOOL_PAIRS); const t = pick(rng, pr); const ask = heads ? t : pr[0] === t ? pr[1] : pr[0]; const [q, does, not] = PP10_TOOL_YN[ask]; const own = `${PP10_ONE[t]} ${PP10_TOOLS[t].what}`;
-    return pp10Ask(rng, { prompt: q, show: t, yes: heads, key: `pp10 yesno ${t}`, across: acrossBanks('yesno', ['tool'], [`tool ${t}`], pr.map((x) => `tool ${x}`)), explain: heads ? `Yes. ${PP10_TOOLS[t].say}` : `No. ${pp10Cap(own)}, not for ${PP10_TOOLS[ask].on}.`, why: heads ? `would mean this ${not}, but ${own}.` : `would mean this ${does}, but ${own}.` }); }
+    return pp10Ask(rng, { prompt: q, show: t, yes: heads, key: `pp10 yesno ${t}`, across: acrossBanks('yesno', ['tool'], [`tool ${t}`], pr.map((x) => `tool ${x}`)), explain: heads ? `Yes. ${PP10_TOOLS[t].say}` : `No. ${pp10Cap(own)}, not for ${PP10_TOOLS[ask].on}.`, why: heads ? `would mean this ${not}, but ${PP10_TOOLS[t].say.charAt(0).toLowerCase()}${PP10_TOOLS[t].say.slice(1)}` : `would mean this ${does}, but ${own}.` }); }
   const done = rng() < 0.5; const yes = heads !== done; const own = done ? 'she brushed this morning and tonight' : 'she did not brush tonight yet';
   return pp10Ask(rng, { story: `It is night. Yusra brushed her teeth this morning, ${done ? 'and again tonight' : 'and not yet tonight'}.`, prompt: heads ? 'Does she brush her teeth now?' : 'Are her teeth all done for today?', show: 'night', yes, key: 'pp10 yesno night', explain: `${yes ? 'Yes' : 'No'}. ${pp10Cap(own)}.`, why: `would mean ${(heads ? yes : !yes) ? 'she is all done' : 'she has to brush now'}, but ${own}.` }); }
 
@@ -49441,7 +49442,7 @@ function pp10YesNoClean(rng) { const heads = rng() < 0.5;
 const PP10_NO_TISSUE = 'needs a used tissue, and he has no tissue.';
 export const PP10_WHEN = {
   toilet: { job: 'wash', told: 'Sanjay just used the bathroom.', say: 'After the bathroom, he washes his hands.', but: 'after the bathroom he washes his hands', not: { brushing: 'is for his teeth, in the morning and at night.', trash: PP10_NO_TISSUE } },
-  snack: { job: 'wash', told: 'Sanjay is going to eat a snack.', say: 'Before he eats, he washes his hands.', but: 'before he eats he washes his hands', not: { brushing: 'is for his teeth, in the morning and at night.', trash: PP10_NO_TISSUE } },
+  snack: { job: 'wash', told: 'Sanjay wants to eat a snack.', say: 'Before he eats, he washes his hands.', but: 'before he eats he washes his hands', not: { brushing: 'is for his teeth, in the morning and at night.', trash: PP10_NO_TISSUE } },
   dog: { job: 'wash', told: 'Sanjay just petted a dog.', say: 'After he pets a dog, he washes his hands.', but: 'after a dog he washes his hands', not: { brushing: 'is for his teeth, in the morning and at night.', trash: PP10_NO_TISSUE } },
   foodteeth: { job: 'brushing', told: 'Sanjay has breakfast on his teeth this morning.', say: 'In the morning, he brushes his teeth.', but: 'the food is on his teeth', not: { wash: 'is for his hands, and the food is on his teeth.', trash: PP10_NO_TISSUE } },
   pajamas: { job: 'brushing', told: 'Sanjay washed his hands and put his pajamas on.', say: 'At night, he brushes his teeth.', but: 'his hands are washed, and pajamas mean teeth', not: { wash: 'is done, since his hands are washed.', trash: PP10_NO_TISSUE } },
@@ -49450,8 +49451,7 @@ export const PP10_WHEN = {
 };
 const PP10_JOB_NAME = { wash: 'Washing his hands', brushing: 'Brushing his teeth', trash: 'Putting a tissue in the trash' };
 // Listen. Sanjay just used the bathroom. What is his job now? The same three jobs on every screen, the job picked first, so each is right a
-// third of the time. Keyed by the moment, a key the next bank
-// shares, so a round asks about one moment once.
+// third of the time. Keyed by the moment, a key the next bank shares, so a round asks about one moment once.
 function pp10Job(rng) { const job = pick(rng, Object.keys(PP10_JOB_NAME)); const k = pick(rng, Object.keys(PP10_WHEN).filter((x) => PP10_WHEN[x].job === job)); const W = PP10_WHEN[k];
   return pp10Ask(rng, { story: `Listen. ${W.told}`, prompt: 'What is his job now?', answer: job, key: `pp10 when ${k}`, across: acrossBanks('job', ['yesno', 'order'], [`when ${k}`]), explain: W.say, wrong: Object.keys(W.not).map((x) => [x, W.not[x], PP10_JOB_NAME[x]]) }); }
 // Which picture tells Sanjay to wash his hands? Three moments, one that means washing, one that means brushing and one that needs no job
@@ -49468,9 +49468,9 @@ function pp10Cue(rng) { const kinds = shuffle(rng, Object.keys(PP10_CUES)); cons
 // Each row: what comes first, what comes last, its card, and why the first is not last and the last is not first.
 export const PP10_ORDER = {
   snack: ['wash', 'snack', 'We wash our hands before we eat.', 'comes first, since germs on his hands can go on the food.', 'comes last, since germs on his hands can go on the food.'],
-  toilet: ['toilet', 'wash', 'We wash our hands after the bathroom.', 'comes first, since germs can get on his hands there.', 'comes last, since it takes the new germs away.'],
-  dog: ['dog', 'wash', 'We wash our hands after we pet a dog.', 'comes first, since germs can ride on the fur.', 'comes last, since it takes the new germs away.'],
-  pajamas: ['brushing', 'bed', 'We brush our teeth before we go to bed.', 'comes first, since he does it while he is still up.', 'comes last, since he sleeps all night after that.'],
+  toilet: ['toilet', 'wash', 'We wash our hands after the bathroom.', 'comes first, since germs can ride on his hands after it.', 'comes last, since soap and water wash the germs away.'],
+  dog: ['dog', 'wash', 'We wash our hands after we pet a dog.', 'comes first, since germs can ride on the fur.', 'comes last, since soap and water wash the germs away.'],
+  pajamas: ['brushing', 'bed', 'We brush our teeth before we go to bed.', 'comes first, since he brushes before he goes to bed.', 'comes last, since he goes to bed after he brushes.'],
 };
 const PP10_DO = { wash: ['wash his hands', 'Washing his hands'], snack: ['eat a snack', 'Eating a snack'], toilet: ['use the bathroom', 'Using the bathroom'], dog: ['pet a dog', 'Petting a dog'], brushing: ['brush his teeth', 'Brushing his teeth'], bed: ['go to bed', 'Going to bed'] };
 function pp10Order(rng) { const k = rng() < 0.4 ? 'snack' : pick(rng, ['toilet', 'dog', 'pajamas']); const [a, b, say, notLast, notFirst] = PP10_ORDER[k]; const first = rng() < 0.5; const [t, x] = first ? [a, b] : [b, a]; const told = shuffle(rng, [a, b]);
@@ -49490,7 +49490,7 @@ function pp10Done(rng) { const i = Math.floor(rng() * PP10_DONE.length); const D
 export const PP10_WHEN_PAIRS = [['toilet', 'pajamas'], ['snack', 'foodteeth'], ['dog', 'pajamas'], ['toilet', 'foodteeth']];
 function pp10YesNoWhen(rng) { const heads = rng() < 0.5;
   if (rng() < 0.6) { const pr = pick(rng, PP10_WHEN_PAIRS); const k = pick(rng, pr); const W = PP10_WHEN[k]; const job = heads ? W.job : PP10_WHEN[pr[0] === k ? pr[1] : pr[0]].job;
-    return pp10Ask(rng, { story: W.told, prompt: job === 'wash' ? 'Is it time to wash his hands?' : 'Is it time to brush his teeth?', show: k, yes: heads, key: `pp10 yesno ${k}`, across: acrossBanks('yesno', ['job', 'cue', 'order'], [`when ${k}`], pr.map((x) => `when ${x}`)), explain: `${heads ? 'Yes' : 'No'}. ${W.say}`, why: heads ? `would mean he skips it, but ${W.job === 'wash' ? W.but : `${k === 'pajamas' ? 'at night' : 'in the morning'} he brushes his teeth`}.` : `would mean he ${job === 'wash' ? 'washes his hands' : 'brushes'} now, but ${W.but}.` }); }
+    return pp10Ask(rng, { story: W.told, prompt: job === 'wash' ? 'Is it time to wash his hands?' : 'Is it time to brush his teeth?', show: k, yes: heads, key: `pp10 yesno ${k}`, across: acrossBanks('yesno', ['job', 'cue', 'order'], [`when ${k}`], pr.map((x) => `when ${x}`)), explain: `${heads ? 'Yes' : 'No'}. ${W.say}`, why: heads ? `would mean he has no job now, but ${W.job === 'wash' ? W.but : `${k === 'pajamas' ? 'at night' : 'in the morning'} he brushes his teeth`}.` : `would mean he ${job === 'wash' ? 'washes his hands' : 'brushes'} now, but ${W.but}.` }); }
   const did = rng() < 0.5; const yes = heads !== did; const own = did ? 'he washed them after the bathroom' : 'he did not wash after the bathroom';
   return pp10Ask(rng, { story: did ? 'Sanjay used the bathroom. Then he washed his hands with soap.' : 'Sanjay washed his hands with soap. Then he used the bathroom.', prompt: heads ? 'Does he wash his hands now?' : 'Are his hands all done?', show: 'toilet', yes, key: 'pp10 yesno washed', across: acrossBanks('yesno', ['done'], ['done wash']), explain: `${yes ? 'Yes' : 'No'}. ${pp10Cap(own.replace('washed them', 'washed his hands'))}.`, why: `would mean his hands ${(heads ? yes : !yes) ? 'are all done' : 'need a wash'}, but ${own}.` }); }
 Object.assign(GENERATORS, {

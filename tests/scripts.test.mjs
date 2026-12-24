@@ -169,6 +169,10 @@ const PICTURE_NAMES = {
   // one its picture shows, each by its own word (oo8Heard, oo8Nouns); that the picture shows what the line says of it, the rules test's
   // truth judge reads (oo8tLesson).
   craft: { every: true, unnamed: (h, said) => L.oo8Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo8Heard(t)})\\b`, 'i').test(said)).map((t) => L.oo8Said(`craft:${t}`)) },
+  // Hands and what they do, the steps that keep us clean and the moments of a day (pass PP, engineer PC4: Clean and healthy, Strong little hands and
+  // Healthy every day): a line names every one its picture shows, each by its own word (pp10Heard, pp10Nouns); that the picture shows what the
+  // line says of it, the rules test's truth judge reads (pp10tLesson).
+  handy: { every: true, unnamed: (h, said) => L.pp10Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.pp10Heard(t)})\\b`, 'i').test(said)).map((t) => L.pp10Said(`handy:${t}`)) },
   // Places at school, land and water with their models, landmarks, and a classroom as a photo and as a map (pass OO, engineer EC3): a line
   // names every one its picture shows by its own word (op3Heard, op3Nouns), a map with a star or a ring naming what they mark; that the
   // picture shows what the line says of it, the rules test's truth judge reads (op3tLesson).

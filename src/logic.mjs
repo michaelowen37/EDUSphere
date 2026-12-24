@@ -8242,7 +8242,7 @@ function PREK3_MODULES() { return [
         { say: 'Look at the bell, with its long handle. We hold the handle and ring it, and it goes ding, ding!', show: { kind: 'music', show: 'play.bell' } },
         { say: 'Your voice makes music too! When Dimitri sings, his mouth is open wide, and out comes la, la, la.', show: { kind: 'music', show: 'play.voice' } },
         // The which kind, each of its four ways of asking.
-        { say: 'Which one do we shake? The shaker, because the bits inside bump around when we shake it! Which one is singing? The singer, with a mouth that is open wide.', show: { kind: 'music', show: 'shaker+drum+voice' } },
+        { say: 'Which one do we shake? The shaker, because the bits inside bump around when we shake it! Which one is singing? The singer, with a mouth that is open wide.', show: { kind: 'music', show: 'shaker+voice' } },
         { say: 'Which one do we tap with our hands? The drum! Which one do we ring? The bell, because we hold its handle and ring it.', show: { kind: 'music', show: 'drum+bell' } },
         // The how kind, over the second look of each instrument.
         { say: 'This shaker looks different, and it is still a shaker. How do we play this? Shake it, and it goes rattle, rattle!', show: { kind: 'music', show: 'shaker.b' } },
@@ -8255,9 +8255,9 @@ function PREK3_MODULES() { return [
         { say: 'Now watch the teacher. She plays her drum, so what do we do now? We play too, and Dimitri shakes his shaker!', show: { kind: 'music', show: 'lead.go+play.shaker' } },
         { say: 'The teacher holds one hand up. What do we do now? We stop, so the bell stays still and our mouths are shut too.', show: { kind: 'music', show: 'lead.stop+still.bell+still.voice' } },
         // The yes or no kind, each of its ways.
-        { say: 'Is the drum quiet? Yes, because two hands rest on it, nice and still. Is the shaker making a sound? No, because nobody shakes it. Dimitri holds it still!', show: { kind: 'music', show: 'still.drum+still.shaker' } },
+        { say: 'Is the drum quiet? Yes, because two hands rest on it, nice and still. Is the shaker making a sound? No, because nobody shakes it, and Dimitri holds it still!', show: { kind: 'music', show: 'still.drum+still.shaker' } },
         { say: 'Is Dimitri singing? Yes, his mouth is open wide, and out comes la, la, la! Is Dimitri quiet? No!', show: { kind: 'music', show: 'play.voice' } },
-        { say: 'Now you try, with your grown-up beside you. Tap on an empty box, and that is your drum! Sing la, la, la, too. When your grown-up holds one hand up, stop and hold still. You can clap, hum, wave or nod along, any way your own body likes to move.', show: null },
+        { say: 'Now you try, with your grown-up right beside you. Tap on an empty box, and that is your drum! Sing la, la, la, too. When your grown-up holds one hand up, stop and hold still. You can clap, hum, wave or nod along, any way your own body likes to move.', show: null },
         { say: 'We shake the shaker, tap the drum, ring the bell and sing! Then the teacher holds one hand up, and we all stop.', show: { kind: 'music', show: 'shaker+drum+bell' } },
       ],
     },
@@ -8288,27 +8288,27 @@ function PREK3_MODULES() { return [
       // line's drawing of the two of them standing still shows.
       pictures: [{ serial: 'P304', alt: 'A small girl with strawberry-blond hair in one loose braid over her shoulder and fair skin in a magenta t-shirt and gray leggings, dancing on a living room rug with both arms up in the air and one foot off the floor, her dad dancing right beside her and clapping his hands, a man with reddish-brown hair in a short low ponytail, a short beard and fair skin in a green-and-white striped sweater, both barefoot and laughing, a small round speaker on a low shelf behind them', step: 0 }],
       script: [
-        { say: 'Petra and her dad play a game with music. It is called match the music! First, they stand still, so they can listen.', show: { kind: 'dance', show: 'petra.still+dad.still' } },
+        { say: 'Petra and her dad play a game with music, and it is called match the music! First, they stand still, so they can listen.', show: { kind: 'dance', show: 'petra.still+dad.still' } },
         // Fast, slow and stopped, heard and seen: one note for each boom.
-        { say: 'This drum plays fast music. Boom, boom, boom, boom, boom, boom! Look at the notes. In fast music the notes come close together. Here we see lots of them.', show: { kind: 'dance', show: 'fast.drum' } },
-        { say: 'Now the drum plays slow music. Boom. Boom. Look at the notes again. In slow music the notes are far apart. Here we see just two.', show: { kind: 'dance', show: 'slow.drum' } },
-        { say: 'Shh! Now the drum stops. Did the music stop? Yes, because there are no notes at all.', show: { kind: 'dance', show: 'stop.drum' } },
+        { say: 'This drum plays fast music. Boom, boom, boom, boom, boom, boom! Look at the notes, because in fast music they come close together. Here we see lots of them.', show: { kind: 'dance', show: 'fast.drum' } },
+        { say: 'Now the drum plays slow music. Boom. Boom. Look again, and you see that the notes are far apart in slow music. Here there are just two.', show: { kind: 'dance', show: 'slow.drum' } },
+        { say: 'Shh! Now the drum stops, and it is quiet. Did the music stop? Yes, because there are no notes at all.', show: { kind: 'dance', show: 'stop.drum' } },
         // What a body does with each, and the lines that show it.
-        { say: 'When the music is fast, Petra moves her feet fast. Step, step, step, step! Look for the quick little lines. They mean she moves fast.', show: { kind: 'dance', show: 'petra.feet.fast' } },
+        { say: 'When the music is fast, Petra moves her feet fast. Step, step, step, step! Look for the quick little lines, because they mean she moves fast.', show: { kind: 'dance', show: 'petra.feet.fast' } },
         { say: 'When the music is slow, Petra moves her feet slowly. Step. Step. Look for one long curvy line. It means she moves slowly.', show: { kind: 'dance', show: 'petra.feet.slow' } },
         { say: 'When the music stops, Petra stands as still as can be! Is Petra standing still? Yes, because we see no lines at all.', show: { kind: 'dance', show: 'petra.still' } },
-        { say: 'There are lots of ways to move! Dad waves his arms fast, and Petra claps her hands fast. They both match the fast music.', show: { kind: 'dance', show: 'dad.arms.fast+petra.hands.fast' } },
+        { say: 'There are lots of ways to move! Dad waves his arms fast, and Petra claps her hands fast. They both match the music, because it is fast.', show: { kind: 'dance', show: 'dad.arms.fast+petra.hands.fast' } },
         // The move kind, with slow music and with music that stops, and then the other way round.
         { say: 'Listen. The guitar plays slow music. Which picture matches the music? The one where Dad waves his arms slowly, because the music is slow!', show: { kind: 'dance', show: 'slow.guitar+dad.arms.slow' } },
         { say: 'Listen. The piano stops. Which picture matches the music? The one where Petra stands still, because the music stopped!', show: { kind: 'dance', show: 'stop.piano+petra.still' } },
         { say: 'Dad claps his hands slowly. Which music matches Dad? The slow music on the piano, because it has just two notes, far apart!', show: { kind: 'dance', show: 'dad.hands.slow+slow.piano' } },
         // The told kind, both ways.
-        { say: 'Listen. First, the drum plays fast music. Then it stops. What did Dad do first, to match the music? He moved his feet fast, because the fast music came first! What does Dad do now, to match the music? He stands still, because the drum is quiet.', show: { kind: 'dance', show: 'dad.feet.fast+dad.still' } },
+        { say: 'Listen. First, the drum plays fast music. Then it stops. What did Dad do first, to match the music? He moved his feet fast, because the fast music came first! What does Dad do now, to match the music? He stands as still as can be, because now the drum is quiet.', show: { kind: 'dance', show: 'dad.feet.fast+dad.still' } },
         // The find kind, for music and for moving.
         { say: 'Which picture shows fast music? The piano, because it has lots of notes, close together! Which picture shows no music? The guitar, because it has no notes at all.', show: { kind: 'dance', show: 'fast.piano+stop.guitar' } },
-        { say: 'Which picture shows someone moving slowly? Petra, because she waves her arms slowly! Which picture shows someone standing still? Dad, because we see no lines at all.', show: { kind: 'dance', show: 'petra.arms.slow+dad.still' } },
+        { say: 'Which picture shows someone moving slowly? Petra, because she waves her arms slowly, and we see one long curvy line! Which picture shows someone standing still? Dad, because we see no lines at all.', show: { kind: 'dance', show: 'petra.arms.slow+dad.still' } },
         // The yes or no kind: a mix-up, which is only the game's, and a match.
-        { say: 'Oops! The drum plays fast music, and Dad waves his arms slowly. Does Dad match the music? No! Is this a mix-up? Yes, and they both laugh.', show: { kind: 'dance', show: 'fast.drum+dad.arms.slow' } },
+        { say: 'Oops! The drum plays fast music, and Dad waves his arms slowly. Does Dad match the music? No, because the music is fast, and his arms are slow! Is this a mix-up? Yes, it is a silly mix-up, and they both laugh.', show: { kind: 'dance', show: 'fast.drum+dad.arms.slow' } },
         { say: 'Is the music slow? Yes, because the guitar has just two notes! Is Petra moving slowly? Yes, because she claps her hands slowly. Does Petra match the music? Yes! Is this a mix-up? No!', show: { kind: 'dance', show: 'slow.guitar+petra.hands.slow' } },
         { say: 'Now you try, with your grown-up right beside you. Play a song you both like, and move any part of you that you like. Try it fast, try it slowly, and freeze when your grown-up stops the music!', show: null },
         { say: 'Petra steps fast with fast music, and she steps slowly with slow music. When the music stops, she stands still. Listen, and the music tells you!', show: { kind: 'dance', show: 'petra.feet.fast+petra.feet.slow+petra.still' } },
@@ -8343,23 +8343,23 @@ function PREK3_MODULES() { return [
       pictures: [{ serial: 'P306', alt: 'A small girl with honey-brown hair in one high side ponytail and fair skin in a cherry-red jumper dress, sitting inside a big open cardboard box on a living room rug and holding both arms out as if she is rowing a boat, her grandma sitting on the rug right beside the box and holding both arms out the same way, a woman with a short crop of white hair and fair skin in a slate-blue cardigan, both smiling', step: 0 }],
       script: [
         { say: 'Zofia sits in a big empty box, and her grandma sits right beside her. Let\'s pretend this box is a boat! Row, row, row!', show: { kind: 'stage', show: 'playbox' } },
-        { say: 'When we pretend, one thing can be another thing in our game. Zofia pretends a box is a boat. What is it in the game? A boat! What is it really? A box!', show: { kind: 'stage', show: 'row.box.boat' } },
+        { say: 'When we pretend, one thing can be another thing in our game. Zofia pretends a box is a boat. What is it in the game? In the game it is a boat, and off they go! What is it really? It is really a box!', show: { kind: 'stage', show: 'row.box.boat' } },
         // The other three games, each named both ways.
-        { say: 'Ring, ring! Now Zofia pretends a banana is a phone. What is it in the game? A phone! What is it really? A banana, and she can eat it later.', show: { kind: 'stage', show: 'row.playbanana.banana.phone' } },
-        { say: 'La, la, la! A real microphone makes a voice louder. Zofia pretends a spoon is a microphone. What is it in the game? A microphone! What is it really? A spoon!', show: { kind: 'stage', show: 'row.playspoon.spoon.mic' } },
-        { say: 'Vroom! Zofia pretends a plate is a steering wheel, the wheel that steers a bus. What is it in the game? A steering wheel! What is it really? A plate!', show: { kind: 'stage', show: 'row.playplate.plate.wheel' } },
+        { say: 'Now Zofia pretends a banana is a phone, and it goes ring, ring! What is it in the game? In the game it is a phone. What is it really? A banana, and she can eat it later.', show: { kind: 'stage', show: 'row.playbanana.banana.phone' } },
+        { say: 'La, la, la! A real microphone makes a voice louder. Zofia pretends a spoon is a microphone. What is it in the game? In the game it is a microphone, so she sings! What is it really? A spoon, and she can eat soup with it.', show: { kind: 'stage', show: 'row.playspoon.spoon.mic' } },
+        { say: 'Vroom! Zofia pretends a plate is a steering wheel, the wheel that steers a bus. What is it in the game? In the game it is a steering wheel, so she turns it! What is it really? A plate, and lunch goes on it when the game is over.', show: { kind: 'stage', show: 'row.playplate.plate.wheel' } },
         // A real one and a pretend one.
-        { say: 'Which one is a real boat? This one, because it carries people over the water. Which one is a pretend boat? This one! It is really a box.', show: { kind: 'stage', show: 'row.boat.playbox' } },
-        { say: 'Is this really a phone? No, it does not help us talk to someone far away! Is this really a banana? Yes!', show: { kind: 'stage', show: 'playbanana' } },
-        { say: 'Do we pretend this is a boat? Yes! Do we pretend this is a box? No, because it is a box already.', show: { kind: 'stage', show: 'playbox' } },
-        { say: 'When the game is over, Zofia climbs out. Now the box is just a box, and it was a box the whole time.', show: { kind: 'stage', show: 'box' } },
+        { say: 'Which one is a real boat? This one, because it carries people over the water. Which one is a pretend boat? This one, because Zofia is playing, and it is really a box.', show: { kind: 'stage', show: 'row.boat.playbox' } },
+        { say: 'Is this really a boat? Yes, because a real boat carries people over the water! Do we pretend this is a boat? No, because it is a real boat, and nobody is pretending here.', show: { kind: 'stage', show: 'boat' } },
+        { say: 'Is this really a phone? No, because it does not help us talk to someone far away! Is this really a banana? Yes, and we can peel it. Do we pretend this is a phone? Yes, because in the game the banana is a phone!', show: { kind: 'stage', show: 'playbanana' } },
+        { say: 'When the boat game is over, Zofia climbs out of the box. Now it is just a box, and it was a box the whole time.', show: { kind: 'stage', show: 'box' } },
         // Doing what a worker does.
-        { say: 'We can pretend to be people, too! First we watch what someone does, and then we do the same. A baker mixes in a bowl. Zofia mixes and mixes, just like the baker!', show: { kind: 'stage', show: 'row.baker.actbaker' } },
+        { say: 'We can pretend to be people, too! First we watch what someone does, and then we do the same. A baker mixes in a bowl, and Zofia mixes and mixes, just like the baker!', show: { kind: 'stage', show: 'row.baker.actbaker' } },
         { say: 'Which picture shows Zofia pretending to be a baker? This one, because she mixes in a bowl. Which picture shows Zofia pretending to be a bus driver? This one, because she turns a plate, and a bus driver turns a wheel.', show: { kind: 'stage', show: 'row.actbaker.actdriver' } },
         { say: 'Zofia holds a plate and turns it left and right. Who is she pretending to be? A bus driver! A bus driver turns a steering wheel.', show: { kind: 'stage', show: 'row.driver.actdriver' } },
-        { say: 'Zofia tips a little can over a plant. Who is she pretending to be? A gardener! A gardener waters plants.', show: { kind: 'stage', show: 'row.gardener.actgardener' } },
+        { say: 'Zofia tips a little can over a plant. Who is she pretending to be? A gardener, because a gardener waters the plants and helps them grow!', show: { kind: 'stage', show: 'row.gardener.actgardener' } },
         { say: 'Zofia points a long paper tube and says, whoosh! Who is she pretending to be? A firefighter! A firefighter sprays water from a long hose. That puts out a fire.', show: { kind: 'stage', show: 'row.firefighter.actfire' } },
-        { say: 'Now you try, with your grown-up right beside you. Find a big box, a spoon or a paper plate. What can it be in your game? Then pick someone who works, and do what they do.', show: null },
+        { say: 'Now you try, with your grown-up right beside you. Find a big box, a spoon or a paper plate, and say what it can be in your game. Then pick someone who works, and do what they do.', show: null },
         { say: 'A box can be a boat in our game, and it is still really a box. That is how we pretend!', show: { kind: 'stage', show: 'row.box.boat' } },
       ],
     },
@@ -14279,20 +14279,20 @@ function PREK_MODULES() { return [
         // The row kind and the say kind, each in its bank's own words, and what moving the wait does.
         { say: 'Listen. Clap, clap, wait, clap. This row shows the same thing. Each picture is one sound, or one wait.', show: { kind: 'music', show: 'row.ccwc' } },
         { say: 'We read a row from left to right, the way we read a book in English. What does this row say? Clap, wait, clap, clap!', show: { kind: 'music', show: 'row.cwcc' } },
-        { say: 'Clap, wait, clap, clap. Clap, clap, wait, clap. Clap, clap, clap, wait. Each row has three claps and one wait, but the wait moves, so each row is a different rhythm! A rhythm is sounds and waits in order.', show: { kind: 'music', show: 'row.cwcc+row.ccwc+row.cccw' } },
+        { say: 'The top row says clap, wait, clap, clap. Under it comes clap, clap, wait, clap, and the last row has the wait last. Clap, clap, clap, wait. Each row has three claps and one wait, but the wait moves, so each row is a different rhythm! A rhythm is sounds and waits in order.', show: { kind: 'music', show: 'row.cwcc+row.ccwc+row.cccw' } },
         { say: 'Now her teacher plays a new one. Clap, wait, clap, tap. Which row shows it? This one, because it has the wait second!', show: { kind: 'music', show: 'row.cwct' } },
         // The other five rows, each said whole.
         { say: 'This top row says clap, clap, wait, tap. What does the next row say? Clap, clap, tap, wait!', show: { kind: 'music', show: 'row.ccwt+row.cctw' } },
         { say: 'Now look at rows that use all three sounds. The top row says clap, wait, tap, shake. Under it comes clap, tap, wait, shake, and the last row has the wait last. Clap, tap, shake, wait.', show: { kind: 'music', show: 'row.cwts+row.ctws+row.ctsw' } },
         // The place kind, on both sides of the wait.
-        { say: 'Clap, tap, wait, shake. What comes right before the wait? The tap! What comes right after the wait? The shake, because we read from left to right.', show: { kind: 'music', show: 'row.ctws' } },
+        { say: 'This row says clap, tap, wait, shake. What comes right before the wait? The tap, because it stands just to the left of the wait! What comes right after the wait? The shake, because we read from left to right.', show: { kind: 'music', show: 'row.ctws' } },
         // The next kind, a wait and a sound.
         { say: 'Xiomara copies her teacher. The teacher\'s row is on top, and Xiomara\'s row is under it. What does she do next? The wait, because the teacher\'s second one is a wait!', show: { kind: 'music', show: 'gap.cwct.1' } },
         { say: 'What does she do next? The tap! The teacher\'s last one is a tap, so Xiomara taps at the end of her row.', show: { kind: 'music', show: 'gap.cwct.3' } },
         // The yes or no kind, both ways, each Yes and each No, over a copy that matches and one that does not yet.
         { say: 'Did Xiomara copy it? Yes! Both rows say clap, clap, wait, clap, so the two rows are the same. Is Xiomara\'s row different? No!', show: { kind: 'music', show: 'two.ccwc.ccwc' } },
         { say: 'Is Xiomara\'s row different? Yes, because her wait is in a different place. The teacher waits third, and Xiomara waits second. Did Xiomara copy it? No, not yet, and that is all right! She listens one more time, and then she tries again.', show: { kind: 'music', show: 'two.ccwc.cwcc' } },
-        { say: 'Now Xiomara is the leader. My turn, your turn! Clap, tap, shake, wait! She keeps her sounds even. That is a steady beat. Her teacher copies her, and he keeps the wait, too.', show: { kind: 'music', show: 'row.ctsw' } },
+        { say: 'Now Xiomara is the leader, and she says, my turn, your turn! Clap, tap, shake, wait! She keeps her sounds even, and that is a steady beat. Her teacher copies her, and he keeps the wait, too.', show: { kind: 'music', show: 'row.ctsw' } },
         // The bridge between a word's beats and music's rhythm, in kindergarten's own words (Beat and sound).
         { say: 'In reading, we clap the beats in a word. Rabbit. Rab, bit. In music, those claps are the word\'s rhythm.', show: { kind: 'pic', name: 'rabbit' } },
         { say: 'Now you try, with your grown-up right beside you. Your grown-up claps, waits and claps again, and you copy it, with the wait in the same place. Then you go first! Use your hands, your feet, your head or your voice, any way your own body likes to move.', show: null },
@@ -14328,12 +14328,12 @@ function PREK_MODULES() { return [
       // it is painted, the line's drawing of the two friends keeping still shows.
       pictures: [{ serial: 'P305', alt: 'A small boy with black hair gathered in one tall round puff on top of his head and deep brown skin in a marigold long-sleeved shirt, dancing on a classroom rug and swinging a long sky-blue scarf through the air, his friend right beside him, a small girl with light-brown hair in a chin-length bob with straight bangs and tan skin in a plum top, dancing in a purple wheelchair with both arms spread wide, their teacher right beside them and clapping her hands, a woman with a long silver braid over one shoulder and light brown skin in a teal dress, all three smiling', step: 0 }],
       script: [
-        { say: 'Winslow and his friend Orla keep still, and they listen. Music gives us clues! The clues can help us move.', show: { kind: 'dance', show: 'winslow.still+orla.still' } },
+        { say: 'Winslow and his friend Orla keep still, and they listen. Music gives us clues, and the clues can help us move!', show: { kind: 'dance', show: 'winslow.still+orla.still' } },
         // The four musics and what each one does.
-        { say: 'This is smooth music. It slides along with no stops. It is like one long line.', show: { kind: 'dance', show: 'smooth' } },
-        { say: 'This is bouncy music! It hops up and down. It has a little stop after every hop.', show: { kind: 'dance', show: 'bouncy' } },
-        { say: 'This is marching music. It goes left, right, left, right. It is strong and steady.', show: { kind: 'dance', show: 'march' } },
-        { say: 'This is sleepy music, with a little moon. It is slow and soft. It is good for bedtime. Is this bouncy music? No, because it is slow and soft!', show: { kind: 'dance', show: 'sleepy' } },
+        { say: 'This is smooth music, and it slides along with no stops. It is like one long line.', show: { kind: 'dance', show: 'smooth' } },
+        { say: 'This is bouncy music, and it hops up and down! It has a little stop after every hop.', show: { kind: 'dance', show: 'bouncy' } },
+        { say: 'This is marching music, strong and steady. It goes left, right, left, right.', show: { kind: 'dance', show: 'march' } },
+        { say: 'This is sleepy music, with a little moon, and it is good for bedtime. Is this bouncy music? No, because it is slow and soft!', show: { kind: 'dance', show: 'sleepy' } },
         { say: 'Listen. Our music hops up and down. Which picture shows our music? The bouncy music, because it hops up and down! Marching music goes left, right, left, right.', show: { kind: 'dance', show: 'bouncy+march' } },
         // Two friends, one music, two ways.
         { say: 'Now the music is smooth. Winslow has a long scarf, and he slides along with no stops. Orla dances in her wheelchair, and her arms slide along with no stops.', show: { kind: 'dance', show: 'winslow.smooth+orla.smooth' } },
@@ -14342,12 +14342,12 @@ function PREK_MODULES() { return [
         { say: 'Last comes sleepy music. Winslow is slow and soft, and Orla\'s arms are slow and soft. They rest their heads on their hands.', show: { kind: 'dance', show: 'winslow.sleepy+orla.sleepy' } },
         // Things that move like each music.
         { say: 'Things can move like music, too! The scarf and the bird slide along with no stops, like smooth music. The feather and the snail are slow and soft, like sleepy music.', show: { kind: 'dance', show: 'scarf+bird+feather+snail' } },
-        { say: 'The ball and the frog hop up and down, like bouncy music. The boots and the drumsticks go left, right, left, right, like marching music.', show: { kind: 'dance', show: 'ball+frog+boots+sticks' } },
+        { say: 'Look at the ball and the frog! They hop up and down, like bouncy music. The boots and the drumsticks go left, right, left, right, like marching music.', show: { kind: 'dance', show: 'ball+frog+boots+sticks' } },
         // Each kind of question, asked and answered once.
-        { say: 'Listen. Our music is slow and soft. What moves like our music? The feather, because it is slow and soft! The ball hops up and down.', show: { kind: 'dance', show: 'feather+ball' } },
+        { say: 'Listen. Our music is slow and soft. What moves like our music? The feather, because it is slow and soft! The ball hops up and down, so it moves like bouncy music.', show: { kind: 'dance', show: 'feather+ball' } },
         { say: 'Listen. Our music is bouncy. Which picture shows Winslow moving like our music? The one where he jumps up and down! In the other picture he is slow and soft, like sleepy music.', show: { kind: 'dance', show: 'winslow.bouncy+winslow.sleepy' } },
         { say: 'Listen. The same music plays for both friends. Winslow goes left, right, left, right. Which picture shows Orla moving like the same music? The one where her arms go left, right, left, right!', show: { kind: 'dance', show: 'winslow.march+orla.march' } },
-        { say: 'Does Winslow move like bouncy music? Yes, because he jumps up and down! Do both friends move like the same music? No! Do the friends move like different music? Yes, because Orla\'s arms slide along with no stops. Each friend moves like different music.', show: { kind: 'dance', show: 'winslow.bouncy+orla.smooth' } },
+        { say: 'Does Winslow move like bouncy music? Yes, because he jumps up and down! Do both friends move like the same music? No! Do the friends move like different music? Yes, because Orla\'s arms slide along with no stops. Each friend moves like different music, and that is just fine!', show: { kind: 'dance', show: 'winslow.bouncy+orla.smooth' } },
         { say: 'Now you try, with your grown-up right beside you. Play two songs, a quick one and a slow one, and listen for the clues. Move like the music, with any part of you that you like, and see how your grown-up moves!', show: null },
         { say: 'Winslow and Orla hear the same smooth music, and they move in different ways. There is no one right way to dance, so move in your own way!', show: { kind: 'dance', show: 'winslow.smooth+orla.smooth' } },
       ],
@@ -14383,26 +14383,26 @@ function PREK_MODULES() { return [
         { say: 'Rohan and his teacher want to make up a story of their own and act it out. Who will it be about? It could be an elephant, a dinosaur, a puppy or an octopus. Rohan picks the elephant!', show: { kind: 'stage', show: 'row.elephant.dinosaur.puppy.octopus' } },
         // The three parts, one at a time, and then together.
         { say: 'A story has three parts to pick. The first part is who. This story is about an elephant, so the elephant tells who.', show: { kind: 'stage', show: 'elephant' } },
-        { say: 'The next part is where. The elephant is at the beach, so the beach tells where.', show: { kind: 'stage', show: 'beach' } },
-        { say: 'The last part is what happens. The wind blows the elephant\'s hat away! That tells what happens.', show: { kind: 'stage', show: 'hataway' } },
-        { say: 'Listen. An elephant is at the beach, and the wind blows its hat away. Who is the story about? An elephant! Where is the story? At the beach! What happens in the story? The wind blows the hat away!', show: { kind: 'stage', show: 'row.elephant.beach.hataway' } },
-        { say: 'Here is another one. A dinosaur is in the forest, and it starts to rain. Who is the story about? A dinosaur! Where is the story? In the forest! What happens in the story? It starts to rain!', show: { kind: 'stage', show: 'row.dinosaur.forest.raining' } },
+        { say: 'The next part is where. This elephant is at the beach, so the beach tells where.', show: { kind: 'stage', show: 'beach' } },
+        { say: 'What happens is the last part. The wind blows the elephant\'s hat away, and that tells what happens!', show: { kind: 'stage', show: 'hataway' } },
+        { say: 'Listen. An elephant is at the beach, and the wind blows its hat away. Who is the story about? An elephant, so the elephant tells who! Where is the story? At the beach, so the beach tells where! What happens in the story? The wind blows the hat away!', show: { kind: 'stage', show: 'row.elephant.beach.hataway' } },
+        { say: 'Now listen to another story, because this one has new parts. A dinosaur is in the forest, and it starts to rain. Who is the story about? A dinosaur with a long, long neck! Where is the story? In the forest, where the tall green trees grow! What happens in the story? It starts to rain!', show: { kind: 'stage', show: 'row.dinosaur.forest.raining' } },
         // Which part is not there yet.
-        { say: 'Now Rohan picks a puppy and a snowy hill. What does this story still need? It needs what happens, because nothing has happened yet!', show: { kind: 'stage', show: 'row.puppy.snowhill' } },
-        { say: 'So Rohan says, the puppy\'s cake falls down! Now the story has a who, a where and what happens.', show: { kind: 'stage', show: 'row.puppy.snowhill.cakefall' } },
+        { say: 'Now Rohan picks a puppy and a snowy hill. What does this story still need? It needs what happens, because nothing has happened in it yet, not one thing!', show: { kind: 'stage', show: 'row.puppy.snowhill' } },
+        { say: 'So Rohan says, the puppy\'s cake falls down on the snowy hill! Now the story has all three parts!', show: { kind: 'stage', show: 'row.puppy.snowhill.cakefall' } },
         // Only the two parts the story has are drawn, as in the questions; the last line draws the octopus.
         { say: 'This story has the moon, and a ball that rolls away. What does this story still need? It needs a who, and Rohan picks the octopus! With just an octopus and a ball, it would still need a where.', show: { kind: 'stage', show: 'row.moon.ballaway' } },
         { say: 'Look at just this one. Does this picture tell where? Yes, because a story can happen on the moon! Does this picture tell who? No!', show: { kind: 'stage', show: 'moon' } },
         // Acting what happens, with only our bodies.
         { say: 'Now we act it out, with just our bodies! The puppy digs in the sand. How does Rohan act that out? He bends down and scoops with his hands, just like digging.', show: { kind: 'stage', show: 'dig' } },
-        { say: 'The puppy is very, very cold. How does Rohan act that out? He hugs himself and shivers! Rain falls on the puppy\'s head. How does Rohan act that out? He covers his head with his hands!', show: { kind: 'stage', show: 'row.shiver.cover' } },
+        { say: 'The puppy is very, very cold. How does Rohan act that out? He hugs himself and shivers, just like someone who is very cold! Rain falls on the puppy\'s head. How does Rohan act that out? He covers his head with his hands, just like in the rain!', show: { kind: 'stage', show: 'row.shiver.cover' } },
         { say: 'The octopus is so sleepy. How does Rohan act that out? He closes his eyes and lays his cheek on his hands. Shh!', show: { kind: 'stage', show: 'sleepy' } },
         // Acting a feeling, with the face and the body.
         { say: 'Faces and bodies show feelings, too. The puppy\'s cake fell down, so the puppy is sad. Which picture shows Rohan acting sad? This one, because his head hangs down. Which picture shows Rohan acting happy? This one, with both arms up high and a big smile!', show: { kind: 'stage', show: 'row.sad.happy' } },
         { say: 'Which picture shows Rohan acting mad? This one, because he crosses his arms and pulls his eyebrows down. Which picture shows Rohan acting surprised? This one, because he opens his eyes and his mouth wide!', show: { kind: 'stage', show: 'row.mad.surprised' } },
         { say: 'Each friend takes a part. Rohan is the elephant, and his teacher is the wind. Whoosh! She blows, and he grabs for his hat. They act it out from the start to the end.', show: { kind: 'stage', show: 'row.elephant.hataway' } },
         { say: 'Now you try, with your grown-up right beside you. Pick who, where and what happens. Each of you takes a part, and then you act your story out!', show: null },
-        { say: 'Who is it about? An octopus! Where is it? On the moon! What happens? Its ball rolls away! When you have all three, you have a story to act out!', show: { kind: 'stage', show: 'row.octopus.moon.ballaway' } },
+        { say: 'An octopus is on the moon, and its ball rolls away! That is a who, a where and what happens! When you have all three, you can act it out!', show: { kind: 'stage', show: 'row.octopus.moon.ballaway' } },
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.C.1 (creates or reenacts stories, feelings, or experiences through pretend play or dramatic representations.), in part, since the lesson makes stories of our own by picking who, where and what happens, says that each friend takes a part, and shows how a body acts out digging, being cold, rain and going to sleep and how a face and a body show happy, sad, mad and surprised, and asks the child which picture tells each part of a story, which part a story still needs, how a friend acts something out, which picture shows a feeling acted out, and yes or no, with a turn of the child\'s own to make a story and act it out with a grown-up, while creating the story and acting it are the child\'s own, which the app cannot see (EARMARKS E13).',
@@ -14436,8 +14436,8 @@ function PREK_MODULES() { return [
       script: [
         { say: 'Birgit has a question. What does a river otter eat? Her grandpa sits right beside her, so she asks him.', show: { kind: 'stage', show: 'ask' } },
         // What we can find out right here.
-        { say: 'We can find out some things by looking. What color is the ball? Birgit looks, and she sees. It is red!', show: { kind: 'stage', show: 'look' } },
-        { say: 'We can find out some things by touching. Is the blanket soft? Birgit touches it, and she feels. Yes, it is soft!', show: { kind: 'stage', show: 'touch' } },
+        { say: 'We can find out some things by looking. What color is the ball? Birgit looks, and she sees that it is red!', show: { kind: 'stage', show: 'look' } },
+        { say: 'We can find out some things by touching. Is the blanket soft? Birgit touches it, and she feels that it is soft!', show: { kind: 'stage', show: 'touch' } },
         // What is not here at all.
         { say: 'But there is no otter in this room to look at, and no otter to touch. The answer is not in this room! How can Birgit find out what an otter eats? She and Grandpa look it up together, and he reads to her!', show: { kind: 'stage', show: 'read' } },
         { say: 'To look something up is to find the answer in a book, or on a grown-up\'s tablet. We do it together.', show: { kind: 'stage', show: 'row.read.tablet' } },
@@ -14449,12 +14449,12 @@ function PREK_MODULES() { return [
         { say: 'Which page helps? This one! A river otter eats fish, and this page shows it. The other page shows where an otter rests, in its den, and that is another question.', show: { kind: 'stage', show: 'row.ottereat.otterplace' } },
         { say: 'Does this page tell where an otter rests? Yes, it shows the den! Does this page tell what an otter eats? No!', show: { kind: 'stage', show: 'otterplace' } },
         { say: 'Now Birgit wants to know what a robin eats. Which page helps? This one, because a robin eats worms! And where does a robin keep its eggs? In a nest!', show: { kind: 'stage', show: 'row.robineat.robinplace' } },
-        { say: 'Then Birgit wonders about a honey bee. Where does a bee get its food? From flowers! Where does a bee live? In a hive!', show: { kind: 'stage', show: 'row.beeeat.beeplace' } },
+        { say: 'Then Birgit wonders about a honey bee. Where does a bee get its food? From flowers, so the page with the flower helps! Where does a bee live? In a hive!', show: { kind: 'stage', show: 'row.beeeat.beeplace' } },
         // Together, and what to do when something is not right.
-        { say: 'We stay together when a tablet is on. Is Birgit with her grown-up? Yes! Is Birgit by herself? No, Grandpa sits right beside her.', show: { kind: 'stage', show: 'tablet' } },
+        { say: 'We stay together when a tablet is on. Is Birgit with her grown-up? Yes! Is Birgit by herself? No, because Grandpa is here, and he sits right beside her.', show: { kind: 'stage', show: 'tablet' } },
         { say: 'Is Birgit by herself here? Yes! The tablet is on, and nobody is beside her. So she puts it down, and she goes to get Grandpa.', show: { kind: 'stage', show: 'alone' } },
         { say: 'Birgit has a new question, and Grandpa is in the kitchen. What does Birgit do now? She goes to Grandpa, and she asks him. Grandpa finds the page, and it looks just right. What does Birgit do now? She and Grandpa read it together!', show: { kind: 'stage', show: 'row.ask.read' } },
-        { say: 'Uh-oh, something looks wrong! This picture does not look right, and the page asks for Birgit\'s name. What does Birgit do now? She stops, and she tells Grandpa. He is glad she did!', show: { kind: 'stage', show: 'tell' } },
+        { say: 'Uh-oh, something on the tablet looks wrong! This picture does not look right, and the page asks for Birgit\'s name. What does Birgit do now? She stops, and she tells Grandpa, and he is glad she did!', show: { kind: 'stage', show: 'tell' } },
         { say: 'Now you try, with your grown-up right beside you. What do you wonder about? Ask your grown-up, and look it up together in a book or on their tablet. Look at the pictures, and listen to the words.', show: null },
         { say: 'Ask a grown-up, find the page together, and listen while they read. That is how we look it up!', show: { kind: 'stage', show: 'row.ask.find.read' } },
       ],
@@ -50989,7 +50989,7 @@ function pp5Which(rng) { const s = pick(rng, PP5_SPEEDS); const tool = pick(rng,
 // Listen. First, the drum plays fast music. Then it stops. What does Petra do now, to match the music? What did Petra do first? Two things
 // happen, and each is asked for half the time, so the last thing heard is not always the answer. A story never opens with a drum that plays
 // nothing. The question says to match the music, since Dad once mixes it up on a line of the lesson.
-const PP5_TOLD = [['fast', 'slow'], ['slow', 'fast'], ['fast', 'stop'], ['slow', 'stop']];
+const PP5_TOLD = [['fast', 'slow'], ['slow', 'fast'], ['fast', 'stop'], ['slow', 'stop'], ['fast', 'stop'], ['slow', 'stop']];   // the two that stop stand twice, so fast, slow and still are each right a third of the time
 function pp5Told(rng) { const [one, two] = pick(rng, PP5_TOLD); const now = rng() < 0.5; const s = now ? two : one; const o = now ? one : two; const x = PP5_SPEEDS.find((y) => y !== one && y !== two); const tool = pick(rng, PP5_TOOLS); const who = pp5Who(rng); const part = pick(rng, PP5_PARTS); const N = PP5_WHO3[who].name; const a = pp5Mover(who, part, s);
   return pp5Ask(rng, { story: `First, the ${tool} ${PP5_PLAYS[one]}. Then it ${PP5_PLAYS[two]}.`, prompt: now ? `What does ${N} do now, to match the music?` : `What did ${N} do first, to match the music?`, answer: a, key: `pp5 told ${one} ${two} ${now ? 'now' : 'first'}`, across: pp5Shows('told', [a]),
     explain: now ? `Now the ${tool} ${s === 'stop' ? 'is quiet' : PP5_PLAYS[s]}, so ${N} ${PP5_MOVES[s]}.` : `The ${s} music came first, so ${N} moved ${s === 'fast' ? 'fast' : 'slowly'} first.`,
@@ -52464,10 +52464,11 @@ function pp4Which(rng) { const set = pick(rng, PP4_WHICH); const m = pick(rng, s
   return pp4Ask(rng, { prompt: M.ask, answer: pp4T(`${m}${b}`), key: `pp4 which ${m}`, across: acrossBanks('which', ['do', 'yesno'], [`maker ${m}`]), explain: M.say,
     wrong: set.filter((x) => x !== m).map((x) => [pp4T(`${x}${b}`), `The ${PP4_MAKERS[x].name}`, `${PP4_MAKERS[x].is}, and ${M.want ? `we want ${M.want}` : 'nobody sings here'}.`]) }); }
 // How do we play this? One of the three above, and two ways to play, said in words. Shake it and Ring it never stand together, since a hand
-// that rings a bell shakes it. So Tap it stands on every question, and the drum is shown half the time and the shaker and the bell a quarter
-// each: every word is right half the times it stands. What it sounds like is left for the sound bank to ask. Keyed by the one shown.
+// that rings a bell shakes it. So Tap it stands on every question, and the drum is shown a little over half the time (54 in 100), since
+// another bank of a round asks for the drum oftener than for the shaker or the bell and this one then steps aside from it: every word is right about
+// half the times it stands, in the bank and in the rounds. What it sounds like is left for the sound bank to ask. Keyed by the one shown.
 const PP4_HOW = [['shaker', 'drum'], ['drum', 'bell']];
-function pp4How(rng) { const m = rng() < 0.5 ? 'drum' : pick(rng, ['shaker', 'bell']); const x = pick(rng, PP4_HOW.filter((s) => s.includes(m))).find((k) => k !== m); const M = PP4_MAKERS[m];
+function pp4How(rng) { const m = rng() < 0.54 ? 'drum' : pick(rng, ['shaker', 'bell']); const x = pick(rng, PP4_HOW.filter((s) => s.includes(m))).find((k) => k !== m); const M = PP4_MAKERS[m];
   return pp4Ask(rng, { prompt: 'How do we play this?', show: `${m}${pp4Look(rng)}`, answer: M.act, key: `pp4 how ${m}`, across: acrossBanks('do', ['which', 'yesno'], [`maker ${m}`]), explain: `${M.act}. This is a ${M.name}.`, wrong: [[PP4_MAKERS[x].act, PP4_MAKERS[x].act, `is for a ${PP4_MAKERS[x].name}, and this is a ${M.name}.`]] }); }
 // Listen. Boom, boom! Which one made that sound? The sound is said in words, each unlike the others, so no child has to tell loud from soft or
 // one drum from another; three of the four stand below, each right a third of the times it is shown. Keyed by the sound and the way asked.
@@ -52487,9 +52488,9 @@ const PP4_YN3 = PP4_ALL.map((m) => { const M = PP4_MAKERS[m]; const v = m === 'v
 // One yes or no of either lesson from its set: a question picked, a picture picked, the answer worked out from the two (the first question
 // is Yes over the set's yes picture, the second over its no picture).
 const pp4YesNo = (rng, r, key, across) => { const first = rng() < 0.5; const onYes = rng() < 0.5; const yes = first === onYes; const show = onYes ? r.yes : r.no;
-  return pp4Ask(rng, { prompt: first ? r.a : r.b, show, yes, key: `${key} ${first ? 'a' : 'b'} ${show}`, across, explain: `${yes ? 'Yes' : 'No'}. ${onYes ? r.sayYes : r.sayNo}`, why: (first ? r.whyA : r.whyB)[yes ? 0 : 1] }); };
+  return pp4Ask(rng, { prompt: first ? r.a : r.b, show, yes, key: `${key} ${first ? 'a' : 'b'} ${onYes ? 'yes' : 'no'}`, across, explain: `${yes ? 'Yes' : 'No'}. ${onYes ? r.sayYes : r.sayNo}`, why: (first ? r.whyA : r.whyB)[yes ? 0 : 1] }); };
 function pp4YesNo3(rng) { const r = pick(rng, PP4_YN3); const makers = acrossBanks('yesno', ['which', 'do'], [`maker ${r.m}`]); const plays = acrossBanks('yesno', ['lead'], [`plays ${r.m}`]);
-  return pp4YesNo(rng, r, 'pp4 yesno', { saysFirstOf: [...makers.saysFirstOf, ...plays.saysFirstOf], asksFirstOf: [...makers.asksFirstOf, ...plays.asksFirstOf] }); }
+  return pp4YesNo(rng, r, `pp4 yesno ${r.m}`, { saysFirstOf: [...makers.saysFirstOf, ...plays.saysFirstOf], asksFirstOf: [...makers.asksFirstOf, ...plays.asksFirstOf] }); }
 
 // Copy the beat's rows, in sets of three. A set's three rows hold the same sounds in the same order, and only the wait moves, so a child who
 // counts the claps, or who copies the sounds and forgets the wait, cannot tell one row from another. Every row starts with a clap, so its
@@ -52511,10 +52512,11 @@ function pp4SayOf(rng) { const set = pick(rng, PP4_SETS); const p = pick(rng, se
   return pp4Ask(rng, { prompt: 'What does this row say?', show: `row.${p}`, answer: `${say}.`, key: `pp4 say ${p}`, across: pp4Beat('say', p), explain: `${say}. We read a row from left to right.`,
     wrong: set.filter((x) => x !== p).map((x) => [`${pp4Words(x)}.`, pp4Words(x), `has the wait ${pp4Waits(x)}, but this row has it ${pp4Waits(p)}.`]) }); }
 // What comes right before the wait? What comes right after the wait? The clap, the tap and the shake stand below every time, and the answer is
-// picked first, then a side of the wait and a row that have it, so each is right a third of the time. Keyed by the row and the side.
+// picked first, then a side of the wait and a row that have it, so each is right a third of the time. Keyed by the answer and
+// the side: keyed by the row, the clap, which more rows have beside the wait, was right half the time in a triple dose.
 const PP4_SIDE = PP4_ROWS.flatMap((p) => [['before', -1], ['after', 1]].map(([side, d]) => ({ p, side, a: p[p.indexOf('w') + d] }))).filter((x) => x.a);
 function pp4Place(rng) { const a = pick(rng, ['c', 't', 's']); const side = pick(rng, ['before', 'after']); const { p } = pick(rng, PP4_SIDE.filter((x) => x.a === a && x.side === side)); const A = PP4_DO[a]; const over = side === 'before' ? 'after' : 'before'; const there = p[p.indexOf('w') + (side === 'before' ? 1 : -1)];
-  return pp4Ask(rng, { prompt: `What comes right ${side} the wait?`, show: `row.${p}`, answer: pp4T(A), key: `pp4 place ${p} ${side}`, across: pp4Beat('place', p), explain: `The ${A}. It comes right ${side} the wait.`,
+  return pp4Ask(rng, { prompt: `What comes right ${side} the wait?`, show: `row.${p}`, answer: pp4T(A), key: `pp4 place ${A} ${side}`, across: pp4Beat('place', p), explain: `The ${A}. It comes right ${side} the wait.`,
     wrong: ['c', 't', 's'].filter((x) => x !== a).map((x) => [pp4T(PP4_DO[x]), `The ${PP4_DO[x]}`, x === there ? `comes right ${over} the wait, and we want what comes right ${side} it.` : p.includes(x) ? `comes ${pp4Spots(p, x)} in this row, and we want what comes right ${side} the wait.` : 'is not in this row at all.']) }); }
 // What does she do next? The teacher's row is whole above Xiomara's copy, its first box or its first three done. The answer is picked first,
 // the clap, the tap or the wait a little oftener than the shake, then a row and a place that have it, and two of the other three stand beside
@@ -52529,7 +52531,7 @@ function pp4Next(rng) { const a = rng() < 0.2 ? 's' : pick(rng, ['c', 't', 'w'])
 // child who looks at the sounds alone is right half the time.
 function pp4YesNo4(rng) { const set = pick(rng, PP4_SETS); const [p, q] = shuffle(rng, set); const off = 'her wait is in a different place';
   return pp4YesNo(rng, { a: 'Did Xiomara copy it?', b: 'Is Xiomara\'s row different?', yes: `two.${p}.${p}`, no: `two.${p}.${q}`, sayYes: `Both rows say ${pp4Words(p).toLowerCase()}, so they are the same.`, sayNo: `${pp4Cap(off)}. The teacher waits ${pp4Waits(p)}, and Xiomara waits ${pp4Waits(q)}.`,
-    whyA: ['would mean Xiomara did not copy it, but the two rows are the same.', `would mean Xiomara copied it, but ${off}.`], whyB: [`would mean Xiomara's row is not different, but ${off}.`, 'would mean Xiomara\'s row is different, but the two rows are the same.'] }, 'pp4 same', pp4Beat('yesno', p)); }
+    whyA: ['would mean Xiomara did not copy it, but the two rows are the same.', `would mean Xiomara copied it, but ${off}.`], whyB: [`would mean Xiomara's row is not different, but ${off}.`, 'would mean Xiomara\'s row is different, but the two rows are the same.'] }, `pp4 same ${p}`, pp4Beat('yesno', p)); }
 Object.assign(GENERATORS, {
   'p3-music-which': (rng) => pp4Which(rng), 'p3-music-do': (rng) => pp4How(rng), 'p3-music-sound': (rng) => pp4Sound(rng), 'p3-music-lead': (rng) => pp4Lead(rng), 'p3-music-yesno': (rng) => pp4YesNo3(rng),
   'p4-beat-row': (rng) => pp4RowOf(rng), 'p4-beat-say': (rng) => pp4SayOf(rng), 'p4-beat-place': (rng) => pp4Place(rng), 'p4-beat-next': (rng) => pp4Next(rng), 'p4-beat-yesno': (rng) => pp4YesNo4(rng),
@@ -52617,12 +52619,15 @@ function pp6Do3(rng) { const S = shuffle(rng, PP6_WORKERS).slice(0, 3); const j 
 function pp6Who3(rng) { const S = shuffle(rng, PP6_WORKERS).slice(0, 3); const j = S[0];
   return pp6Ask(rng, { story: PP6_JOBS[j].story, prompt: 'Who is she pretending to be?', answer: j, key: `pp6 who ${j}`, across: acrossBanks('who', ['do'], [`job ${j}`]), explain: `She is pretending to be a ${PP6_NAME[j]}. ${PP6_JOBS[j].like}`,
     wrong: S.slice(1).map((x) => [x, pp6The(x), PP6_JOBS[x].work]) }); }
-// Yes or no (pre-K 3): is this really a box, is this really a boat, do we pretend this is a boat, do we pretend this is a box? Each asked as often,
-// so the picture, the word really, the word pretend and the thing's name are each Yes half the time. Keyed by the game.
-function pp6YesNo3(rng) { const t = pick(rng, PP6_THINGS); const T = PP6_NAME[t]; const R = PP6_NAME[PP6_GAMES[t]]; const really = rng() < 0.5; const thing = rng() < 0.5; const yes = really === thing; const N = thing ? T : R;
-  return pp6Ask(rng, { prompt: really ? `Is this really a ${N}?` : `Do we pretend this is a ${N}?`, show: `play${t}`, yes, key: `pp6 yesno ${t}`, across: acrossBanks('yesno', ['what', 'real'], [`game ${t}`]),
-    explain: really ? (yes ? `Yes. It is really a ${T}.` : `No. It is really a ${T}, and the ${R} is just pretend.`) : (yes ? `Yes. In the game, the ${T} is a ${R}.` : `No. It is a ${T} already, and we pretend it is a ${R}.`),
-    why: really ? (yes ? `would mean there is no ${T} here, and we can see one.` : `would mean it is a real ${R}, and it ${PP6_FEAT[PP6_GAMES[t]][1]}.`) : (yes ? `would mean we play something else, and in this game the ${T} is a ${R}.` : `would mean we pretend a ${T} is a ${T}, and our game makes it a ${R}.`) }); }
+// Yes or no (pre-K 3): is this really a boat, is this really a box, do we pretend this is a boat? Over Zofia playing with the box or over a real
+// boat, each half the time whichever is asked, so every question and every picture is Yes half the time, and the child must both hear the words
+// and look: until test fixer T2 only the playing stood above, and the words alone told every answer. Is this really a boat is asked half the
+// time, so a real boat is Yes as often as No. Keyed by the game.
+function pp6YesNo3(rng) { const t = pick(rng, PP6_THINGS); const r = PP6_GAMES[t]; const T = PP6_NAME[t]; const R = PP6_NAME[r]; const ask = pick(rng, ['role', 'role', 'thing', 'pretend']); const play = rng() < 0.5; const yes = (ask === 'role') !== play;
+  const real = `It is a real ${R}, and nobody is pretending here.`; const [explain, why] = { role: play ? [`It is really a ${T}, and the ${R} is just pretend.`, `would mean it is a real ${R}, and it ${PP6_FEAT[r][1]}.`] : [`A real ${R} ${PP6_FEAT[r][0]}.`, `would mean the ${R} is just pretend, and this one ${PP6_FEAT[r][0]}.`],
+    thing: play ? [`It is really a ${T}.`, `would mean there is no ${T} here, and we can see one.`] : [real, `would mean there is a ${T} here, and this is a real ${R}.`],
+    pretend: play ? [`In the game, the ${T} is a ${R}.`, `would mean we play something else, and in this game the ${T} is a ${R}.`] : [real, `would mean somebody is pretending, and this is a real ${R}.`] }[ask];
+  return pp6Ask(rng, { prompt: ask === 'pretend' ? `Do we pretend this is a ${R}?` : `Is this really a ${ask === 'role' ? R : T}?`, show: play ? `play${t}` : r, yes, key: `pp6 yesno ${t}`, across: acrossBanks('yesno', ['what', 'real'], [`game ${t}`]), explain: `${yes ? 'Yes' : 'No'}. ${explain}`, why }); }
 
 // Act out our own story (pre-K 4). The three parts of a story, and what each picture says as a part.
 export const PP6_PARTS = { who: PP6_WHO, where: PP6_WHERE, happens: PP6_HAPPENS };
@@ -52693,25 +52698,27 @@ const PP6_HOW_SAY = { look: 'It is right here, so we can look and see.', touch: 
 const PP6_HOW_NOT = { look: { touch: 'is looking, and eyes alone cannot tell this.', read: 'is looking around, and the answer is not in this room.' }, touch: { look: 'is touching, and hands cannot tell this.', read: 'is touching, and nothing in this room can tell this.' }, read: { look: 'is looking it up, and what we want to know is right here.', touch: 'is looking it up, and what we want to know is right here.' } };
 function pp6How4(rng) { const w = pick(rng, Object.keys(PP6_HOW)); const s = pick(rng, PP6_HOW[w]);
   return pp6Ask(rng, { story: s, prompt: 'How can Birgit find out?', answer: w, key: `pp6 how ${s}`, across: {}, explain: PP6_HOW_SAY[w], wrong: Object.keys(PP6_HOW).filter((x) => x !== w).map((x) => [x, 'This one', PP6_HOW_NOT[x][w]]) }); }
-// What does Birgit do next? Ask a grown-up, find the page together, then look at the picture and listen to the words, each asked for as often as
-// the others and always in these same words, so only the story tells which step comes next. Keyed by the animal.
+// What does Birgit do next? Ask a grown-up, find the page together, then look at the picture and listen to the words, always in
+// these same words, so only the story tells which step comes next. Finding is asked for a little less often in the bank, since the other two step
+// aside in a round for What does Birgit do now?, which asks for them too, and finding never does. Keyed by the animal.
 const PP6_STEPS = ['ask', 'find', 'read'];
 const PP6_STEP_NAME = { ask: 'Asking', find: 'Finding the page', read: 'Reading the page' };
-function pp6Next4(rng) { const a = pick(rng, PP6_ANIMALS); const k = pick(rng, ['eat', 'place']); const at = pick(rng, [0, 1, 2]); const A = /^[aeiou]/.test(a) ? `an ${a}` : `a ${a}`; const Q = PP6_PAGES[a][k][1];
+function pp6Next4(rng) { const a = pick(rng, PP6_ANIMALS); const k = pick(rng, ['eat', 'place']); const at = pick(rng, [0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 2]); const A = /^[aeiou]/.test(a) ? `an ${a}` : `a ${a}`; const Q = PP6_PAGES[a][k][1];
   const story = [`Birgit wonders ${Q}, and nothing here can tell her.`, `Birgit asked Grandpa ${Q}, and he says, let's look it up!`, `Birgit and Grandpa found a page about ${A}.`][at];
   const why = [[null, 'comes later. No grown-up is looking with her yet.', 'comes last. They have no page to read yet.'], ['comes first, and it is already done.', null, 'comes last. They have no page to read yet.'], ['comes first, and it is already done.', 'is already done. The page is right here.', null]][at];
   return pp6Ask(rng, { story, prompt: 'What does Birgit do next?', answer: PP6_STEPS[at], key: `pp6 next ${a}`, across: acrossBanks('next', ['stop'], [`step ${PP6_STEPS[at]}`]), explain: ['First of all, she asks a grown-up.', 'Next, she and Grandpa find the page together.', 'Now she looks at the picture, and she listens while Grandpa reads.'][at],
     wrong: [0, 1, 2].filter((i) => i !== at).map((i) => [PP6_STEPS[i], PP6_STEP_NAME[PP6_STEPS[i]], why[i]]) }); }
 // What does Birgit do now? Keep reading a page that looks right, stop and tell Grandpa when something does not, or go and ask him when he is not
 // there. Two pictures, and telling and asking never stand together: a child who turns to Grandpa when something looks wrong has done the safe
-// thing, whatever the child says to him. Reading stands every time and is right half the time, so neither going to Grandpa nor reading on is
+// thing, whatever the child says to him. Reading stands every time and is right about half the time (53 in 100 in the bank, since it steps aside in a round
+// for a step already asked), so neither going to Grandpa nor reading on is
 // simply the answer. Keyed by the story.
 export const PP6_NOW = { read: ['Birgit and Grandpa find the page about bees. It looks just right.', 'Birgit and Grandpa open the page about otters. It looks just right.', 'Grandpa found a page about robins, and it is just what they wanted.', 'Grandpa opens a book to a page about the moon. It looks just right.'], tell: ['A strange picture pops up on the tablet, and it does not look right.', 'The page on the tablet asks for Birgit\'s name.', 'Something on the tablet scares Birgit.'],
   ask: ['Birgit has a new question, and Grandpa is in the kitchen.', 'Birgit wonders about frogs, and Grandpa is in the garden.', 'Birgit wonders about whales, and Grandpa is in the next room.'] };
 const PP6_NOW_SAY = { read: 'The page looks right, so they look at it and read it together.', tell: 'She stops, and she tells Grandpa. He is glad she did.', ask: 'She goes to a grown-up and asks. Then they can look it up together.' };
 const PP6_NOW_NOT = { read: { tell: 'is for a page that looks right, and this one does not.', ask: 'comes later. Birgit and Grandpa are not together yet.' }, tell: { read: 'is for when something looks wrong, and this page looks right.' }, ask: { read: 'comes first, and Grandpa is already here.' } };
 const PP6_NOW_NAME = { read: 'Reading together', tell: 'Stopping to tell', ask: 'Going to ask Grandpa' };
-function pp6Stop4(rng) { const go = pick(rng, ['tell', 'ask']); const w = rng() < 0.5 ? 'read' : go; const x = w === 'read' ? go : 'read'; const s = pick(rng, PP6_NOW[w]);
+function pp6Stop4(rng) { const go = pick(rng, ['tell', 'ask']); const w = rng() < 0.53 ? 'read' : go; const x = w === 'read' ? go : 'read'; const s = pick(rng, PP6_NOW[w]);
   return pp6Ask(rng, { story: s, prompt: 'What does Birgit do now?', answer: w, key: `pp6 now ${s}`, across: acrossBanks('stop', ['next'], [`step ${w}`]), explain: PP6_NOW_SAY[w], wrong: [[x, PP6_NOW_NAME[x], PP6_NOW_NOT[x][w]]] }); }
 // Yes or no (pre-K 4, looking up), two kinds: whether a grown-up is with Birgit, and which question a page answers. Either one drawn and either
 // one asked, so every picture and every question is Yes half the time. Keyed by the picture.
@@ -52719,7 +52726,7 @@ function pp6YesNo4b(rng) { if (rng() < 0.4) { const both = rng() < 0.5; const t 
     return pp6Ask(rng, { prompt: askBoth ? 'Is Birgit with her grown-up?' : 'Is Birgit by herself?', show: t, yes, key: 'pp6 yesno with', across: {}, explain: `${yes ? 'Yes' : 'No'}. ${pp6Cap(seen)}.`, why: `would mean she is ${(yes ? !askBoth : askBoth) ? 'with her grown-up' : 'by herself'}, but ${seen}.` }); }
   const a = pick(rng, PP6_ANIMALS); const own = pick(rng, ['eat', 'place']); const ask = pick(rng, ['eat', 'place']); const yes = own === ask; const P = PP6_PAGES[a];
   return pp6Ask(rng, { prompt: `Does this page tell ${P[ask][1]}?`, show: P[own][0], yes, key: `pp6 yesno ${a}`, across: acrossBanks('yesno', ['page'], [`page ${P[own][0]}`], [`page ${P.eat[0]}`, `page ${P.place[0]}`]),
-    explain: `${yes ? 'Yes' : 'No'}. It shows ${P[own][2]}.`, why: `would mean the answer ${yes ? 'is not' : 'is'} on this page, and we see ${P[own][2].split(', and ')[0]}.` }); }
+    explain: `${yes ? 'Yes' : 'No'}. It shows ${P[own][2]}.`, why: `would mean the answer ${yes ? 'is not' : 'is'} here, and we see ${P[own][2].split(', and ')[0]}.` }); }
 Object.assign(GENERATORS, {
   'p3-pretend-what': (rng) => pp6What3(rng), 'p3-pretend-real': (rng) => pp6Real3(rng), 'p3-pretend-do': (rng) => pp6Do3(rng), 'p3-pretend-who': (rng) => pp6Who3(rng), 'p3-pretend-yesno': (rng) => pp6YesNo3(rng),
   'p4-ourstory-part': (rng) => pp6Part4(rng), 'p4-ourstory-need': (rng) => pp6Miss4(rng), 'p4-ourstory-act': (rng) => pp6Act4(rng), 'p4-ourstory-feel': (rng) => pp6Feel4(rng), 'p4-ourstory-yesno': (rng) => pp6YesNo4(rng),

@@ -14822,6 +14822,11 @@ export const COLOR_PAGES = {
   // stripes, all of it easy to draw exactly, with a heart for the pledge; and a vote, five dots to three.
   'our-flags-and-our-promise': ['D412', 'A flag on a short pole with one tall band beside the pole, one big star in the middle of the band and two wide stripes beyond it, and a big heart next to the pole, drawn as an outline to color'],
   'our-class-votes': ['D413', 'A big picture book with a bear face on its cover beside a big picture book with a truck on its cover, five round dots in a row under the first and three round dots in a row under the second, drawn as an outline to color'],
+  // Strong little hands', Clean and healthy's and Healthy every day's coloring pages (pass PP, engineer PC4): four big things for hands to work
+  // on, the three things that keep us clean, and a sink with the pajamas that say it is time to brush.
+  'strong-little-hands': ['D434', 'A big round jar with its wide lid lying beside it, a big lump of play dough, one big clothespin and one pair of child scissors with round tips, drawn as an outline to color'],
+  'clean-and-healthy': ['D435', 'A big toothbrush, a big box with one tissue coming out of the top, and a bar of soap with five round bubbles above it, drawn as an outline to color'],
+  'healthy-every-day': ['D436', 'A bathroom sink with water running from the tap, a bar of soap beside the sink, one toothbrush standing in a cup, and a pair of pajamas hanging on a hook, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

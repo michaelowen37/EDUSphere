@@ -8399,13 +8399,13 @@ function PREK3_MODULES() { return [
         { say: 'Eshe is up in the air. What does she do next? She lands on both feet, and she bends her knees again. Is her landing soft? Yes, her knees are bent, so her landing is soft!', show: { kind: 'active', show: 'jump.land' } },
         { say: 'Bump! Is her landing soft this time? No, her legs are straight, so her landing is hard. Bent knees make a soft landing.', show: { kind: 'active', show: 'jump.stiff' } },
         // Running: look, run, slow down, and what happens with each.
-        { say: 'Eshe wants to run to the tree. What does she do first? She looks to see if the way is clear. The way is clear. What does she do next? She runs, one foot and then the other! Eshe runs fast to the tree. What does she do next? She slows down, and she stops.', show: { kind: 'active', show: 'run.look+run.go+run.stop' } },
+        { say: 'Eshe wants to run to the tree. First she looks to see if the way is clear. Then she runs, one foot and then the other! Eshe runs fast to the tree. What does she do next? She slows down, and she stops.', show: { kind: 'active', show: 'run.look+run.go+run.stop' } },
         { say: 'Listen. Rafe slows down before the tree. What happens? He stops at the tree. Eshe does not slow down before the tree. What happens? She goes past the tree!', show: { kind: 'active', show: 'tree.stop.r+tree.past' } },
         { say: 'Listen. Rafe looks where he is going, and he sees the ball. What happens? He stops in time! Eshe looks back, and she does not see the ball. What happens? She bumps the ball!', show: { kind: 'active', show: 'ball.stop.r+ball.bump' } },
         { say: 'Is Eshe looking back? Yes, her eyes look back, so she cannot see the way. Is Rafe looking where he is going? Yes, his eyes look ahead, so he can see the way!', show: { kind: 'active', show: 'way.back+way.ahead.r' } },
         // Climbing, with a grown-up close.
         { say: 'A grown-up stands close when Eshe climbs. Eshe wants to climb the ladder. What does she do first? She holds on with two hands. Eshe holds on with two hands. What does she do next? She climbs up, and she keeps holding on.', show: { kind: 'active', show: 'climb.hold+climb.top' } },
-        { say: 'Eshe is up on the ladder. What does she do next? She climbs back down, and she gets a high five!', show: { kind: 'active', show: 'climb.done' } },
+        { say: 'Eshe is up on the ladder. What does she do next? She holds on, and she climbs back down. Then she gets a high five!', show: { kind: 'active', show: 'climb.done' } },
         // Pedaling, with a helmet on.
         { say: 'Eshe wants to ride. Her helmet is not on yet. What does she do first? She puts on her helmet. Eshe\'s helmet is on. What does she do next? She rides, and her feet push the pedals round and round!', show: { kind: 'active', show: 'ride.helmet+ride.go' } },
         { say: 'Listen. Eshe\'s feet push the pedals. What happens? The trike goes! Listen. Eshe\'s feet stop pushing. What happens? The trike stops.', show: { kind: 'active', show: 'ride.go+ride.stop' } },
@@ -8428,7 +8428,8 @@ function PREK3_MODULES() { return [
   // grown-up says and taps things in order, and Copy the pattern copies a row of things; here a child copies a body. Five moves, each the
   // same on both sides of the body, so nobody has to tell left from right, and an arrow goes from the first move to the next one. A mix-up is
   // only the game's, met kindly, and the turn asks each child to move the way that child's own body likes to move. Danika, a new name in the
-  // early years, plays with her mom (P311, on the first line). Line 17, the turn, shows no picture; every other line shows what it names,
+  // early years, plays with her mom (P311, on the first line). No Head Start goal is
+  // cited, since the ones for moving, P-PMP 1 and 2, are the child's own movement, which the app cannot see. Line 17, the turn, shows no picture; every other line shows what it names,
   // drawn by PP8Doit in src/ui.jsx.
   {
     id: 'move-in-order',
@@ -14465,12 +14466,14 @@ function PREK_MODULES() { return [
   // Keep your balance (pass PP, engineer PC1; TEA's 2027 recommendations, PK4 IX.A.1, in part; the lead's brief, engineer PC1's words). In
   // plain terms: balance is not tipping over, and what touches the ground decides a lot of it. What touches the ground is the base. A wide
   // base is hard to tip over and a small one tips easily, true of a child on one foot and of a block on its end, a stool and a bike alike, so
-  // a child can test it with a block and a little push. Arms out, eyes on one spot and slow steps help too. A hop is on one foot and a jump
+  // a child can test it with a block and a little push. Arms out, eyes on one spot and slow steps can help too, said as can, since no
+  // study of young children on a line was found for slow steps (round one). A hop is on one foot and a jump
   // on two, said here as this game's rule, since a frog hops its own way and older lessons say so; the chalk path reads one box as a hop and
   // two boxes as a jump. It is the step after Very First Steps' Run, jump, climb and pedal, where knees bend and eyes look first. Nobody
   // stands on anything high: the line is chalk on the ground. Viggo and Ottilie, two new names in the early years, play the same games,
   // Ottilie with a leg brace, which the lines never point out, and no question asks what a child can do. P310, on the first line, paints
-  // both. Line 17, the turn, shows no picture; every other line shows what it names, drawn by PP7Active in src/ui.jsx.
+  // both. No Head Start goal is
+  // cited, since the ones for moving, P-PMP 1 and 2, are the child's own movement, which the app cannot see. Line 17, the turn, shows no picture; every other line shows what it names, drawn by PP7Active in src/ui.jsx.
   {
     id: 'balance-and-hop',
     skill: 'My body',
@@ -14481,7 +14484,7 @@ function PREK_MODULES() { return [
     lesson: {
       paragraphs: ['To balance is to stay up and not tip over. What touches the ground is called the base.',
         'A wide base is harder to tip over, and a small base tips over more easily. That is true for a person, a block, a stool and a bike.',
-        'Three things help us balance on a small base. Hold your arms out, keep your eyes on one spot, and go slowly.',
+        'Three things can help us balance on a small base. Hold your arms out, keep your eyes on one spot, and go slowly.',
         'In this game, a hop is on just one foot, and a jump is on two feet.'],
       keyIdea: 'A wide base is harder to tip over. On a small base, hold your arms out, keep your eyes on one spot, and go slowly.',
       example: { kind: 'active', show: 'bal.wide', caption: 'Viggo\'s feet are wide apart, so his base is wide.' },
@@ -14497,7 +14500,7 @@ function PREK_MODULES() { return [
         { say: 'Ottilie tries all three. Her feet are wide apart, and that is the easiest. Then her feet are close together, so that way is harder. Two feet are on the ground, so it is still easier than just one foot!', show: { kind: 'active', show: 'bal.wide.o+bal.two.o+bal.one.o' } },
         { say: 'Arms can help! Viggo\'s arms are down, so that way is harder. Now his arms are out, so that way is easier.', show: { kind: 'active', show: 'bal.one+bal.out' } },
         { say: 'Eyes can help too! Viggo\'s eyes are on one spot, the star, so that way is easier. Now his eyes look all around, so that way is harder.', show: { kind: 'active', show: 'bal.spot+bal.around' } },
-        { say: 'Walk on the chalk line! Viggo takes slow steps, so that way is easier. Now he takes fast steps, so that way is harder.', show: { kind: 'active', show: 'bal.slow+bal.fast' } },
+        { say: 'Walk on the chalk line! Slow steps can help. Viggo takes slow steps, and he stays on the line. Now he takes fast steps, and that way is harder.', show: { kind: 'active', show: 'bal.slow+bal.fast' } },
         // Things have a base too: a little push, both ways of asking.
         { say: 'Things have a base too! Viggo gives each one a little push. Which one tips over more easily? The block standing up tall, because it has a small base! Which one is harder to tip over? The block lying down, because it has a wide base.', show: { kind: 'active', show: 'tip.block.small+tip.block.wide' } },
         { say: 'The stool with its legs wide apart has a wide base. The stool with its legs close together has a small base. The thin tower has a small base too, so it tips over more easily.', show: { kind: 'active', show: 'tip.stool.wide+tip.stool.small+tip.tower.small' } },
@@ -14505,14 +14508,14 @@ function PREK_MODULES() { return [
         // A hop and a jump, and the prints and the path they make.
         { say: 'This is a hop! In this game, a hop is on just one foot. Viggo goes up on one foot, and he lands on the same foot. Is this a hop? Yes, just one foot does the work!', show: { kind: 'active', show: 'go.hop' } },
         { say: 'Is this a hop? No, two feet do the work, so this is a jump! Ottilie goes up on two feet, and she lands on two feet.', show: { kind: 'active', show: 'go.jump.o' } },
-        { say: 'Listen. Viggo hops. Which footprints does he make? One footprint! Listen. Viggo jumps. Which footprints does he make? Two footprints close together! When his feet are wide apart, he makes two footprints wide apart.', show: { kind: 'active', show: 'print.one+print.two+print.wide' } },
+        { say: 'Listen. Viggo hops. Which footprints does he make? One footprint! Listen. Viggo jumps. Which footprints does he make? Two footprints, because a jump is on two feet! When his feet are close together, the footprints are close together. When his feet are wide apart, the footprints are wide apart.', show: { kind: 'active', show: 'print.one+print.two+print.wide' } },
         { say: 'Viggo is on the chalk path. One box means hop, and two boxes mean jump. What does he do next? He hops, because the next part has just one box!', show: { kind: 'active', show: 'path.1212.2' } },
         { say: 'Are Viggo\'s arms out? Yes, his arms are out! Are Viggo\'s eyes looking all around? No, his eyes are on the star, and that is one spot!', show: { kind: 'active', show: 'bal.out+bal.spot' } },
         { say: 'Now you try, with your grown-up right beside you. Stand a block up tall and give it a little push. Then lay it down and push it again. Which one tips over? Now play statue! Stand, sit or lean, hold a hand if you like, and balance any way your own body likes to move.', show: null },
-        { say: 'A wide base is harder to tip over. Arms out, eyes on one spot, and slow steps all help us balance!', show: { kind: 'active', show: 'bal.wide+bal.out+bal.spot' } },
+        { say: 'A wide base is harder to tip over. Arms out, eyes on one spot, and slow steps can all help us balance!', show: { kind: 'active', show: 'bal.wide+bal.out+bal.spot' } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) IX.A.1 (demonstrates coordination and balance while running, jumping, hopping, climbing, and pedaling.), in part, since the lesson teaches what balance is, that a wide base is harder to tip over than a small one, for a body and for a block, a stool, a tower, a trike and a bike, that arms out, eyes on one spot and slow steps help, and that a hop is on one foot and a jump on two, and asks the child which way is easier or harder to balance, which thing tips over more easily, which footprints a move makes, what comes next on a chalk path, and yes or no about a base, arms, eyes and a hop, with a turn of the child\'s own to push a block and play statue with a grown-up, while balance in running, climbing and pedaling waits, and the child\'s own coordination and balance in all five is the child\'s own, which the app cannot see (EARMARKS E13).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) IX.A.1 (demonstrates coordination and balance while running, jumping, hopping, climbing, and pedaling.), in part, since the lesson teaches what balance is, that a wide base is harder to tip over than a small one, for a body and for a block, a stool, a tower, a trike and a bike, that arms out, eyes on one spot and slow steps can help, and that a hop is on one foot and a jump on two, and asks the child which way is easier or harder to balance, which thing tips over more easily, which footprints a move makes, what comes next on a chalk path, and yes or no about a base, arms, eyes and a hop, with a turn of the child\'s own to push a block and play statue with a grown-up, while balance in running, climbing and pedaling waits, and the child\'s own coordination and balance in all five is the child\'s own, which the app cannot see (EARMARKS E13).'],
     generators: ['p4-balance-easier', 'p4-balance-tip', 'p4-balance-print', 'p4-balance-path', 'p4-balance-yesno'],
   },
   // One move, then the next (pass PP, engineer PC2; TEA's 2027 recommendations, PK4 IX.A.2, in part; the lead's brief, engineer PC2's words).
@@ -14522,7 +14525,8 @@ function PREK_MODULES() { return [
   // built, and Three steps follows a grown-up's words; here the order comes from the job itself. Every miss is one a child can see (a ball by
   // his feet, a coat upside down, water on the floor), each has just one move behind it, and none is called bad. The coat's first move is how
   // the coat is held, since a coat with its zipper left shut could still go on over a head. Nothing here turns on left or right: the lines say
-  // his arms, and never which one. Tobias, a new name in the early years, throws to his dad (P312, on the first line). Line 17, the turn, shows
+  // his arms, and never which one. Tobias, a new name in the early years, throws to his dad (P312, on the first line). No Head Start goal is
+  // cited, since the ones for moving, P-PMP 1 and 2, are the child's own movement, which the app cannot see. Line 17, the turn, shows
   // no picture; every other line shows what it names, drawn by PP8Doit in src/ui.jsx.
   {
     id: 'one-move-then-the-next',
@@ -52770,7 +52774,7 @@ const pp7One = (t) => { const p = /^path\.([12]{4})\.([1-3])$/.exec(t); if (p) r
 export const pp7Scene = (token) => { const parts = String(token).split('+'); const cells = parts.map(pp7One); if (parts.length > 3 || cells.some((c) => !c) || (parts.length > 1 && cells.some((c) => c.w !== 100))) return null; let x = 0; const out = cells.map((c, i) => { const cell = { ...c, token: parts[i], x }; x += c.w; return cell; }); return { w: x, h: 100, cells: out }; };
 export const pp7Of = (c) => { const m = /^active:([a-z0-9.+]+)$/.exec(String(c)); return m && pp7Scene(m[1]) ? m[1] : null; };
 // A picture said in the lessons' own words (describeChoice, a reason and a screen reader), N, he and his filled in for the child in it.
-const PP7_NAMED = { 'jump.bend': 'N bending HIS knees', 'jump.up': 'N up in the air', 'jump.land': 'N landing with HIS knees bent', 'jump.stiff': 'N landing with HIS legs straight', 'climb.hold': 'N holding on to the ladder', 'climb.top': 'N up on the ladder', 'climb.done': 'N getting a high five', 'run.look': 'N looking to see if the way is clear', 'run.go': 'N running', 'run.stop': 'N stopped by the tree',
+const PP7_NAMED = { 'jump.bend': 'N bending HIS knees', 'jump.up': 'N up in the air', 'jump.land': 'N landing with HIS knees bent', 'jump.stiff': 'N landing with HIS legs straight', 'climb.hold': 'N holding on, with HIS feet on the ground', 'climb.top': 'N up on the ladder', 'climb.done': 'N getting a high five', 'run.look': 'N looking to see if the way is clear', 'run.go': 'N running', 'run.stop': 'N stopped by the tree',
   'tree.stop': 'N stopped at the tree', 'tree.past': 'N past the tree', 'ball.stop': 'N stopped before the ball', 'ball.bump': 'N bumping the ball', 'way.ahead': 'N looking where HE is going', 'way.back': 'N looking back', 'ride.helmet': 'N putting on HIS helmet', 'ride.go': 'N riding the trike', 'ride.stop': 'N stopped, with HIS feet on the ground', 'help.knees': 'HIS knees', 'help.hands': 'HIS hands', 'help.eyes': 'HIS eyes', 'help.feet': 'HIS feet',
   'bal.wide': 'N with HIS feet wide apart', 'bal.two': 'N with HIS feet close together', 'bal.one': 'N on one foot with HIS arms down', 'bal.out': 'N on one foot with HIS arms out', 'bal.spot': 'N with HIS eyes on one spot', 'bal.around': 'N with HIS eyes looking all around', 'bal.slow': 'N taking slow steps on the line', 'bal.fast': 'N taking fast steps on the line', 'go.hop': 'N hopping on one foot', 'go.jump': 'N jumping on two feet',
   'print.one': 'one footprint', 'print.two': 'two footprints close together', 'print.wide': 'two footprints wide apart', 'tip.block.wide': 'the block lying down', 'tip.block.small': 'the block standing up tall', 'tip.stool.wide': 'the stool with its legs wide apart', 'tip.stool.small': 'the stool with its legs close together', 'tip.tower.wide': 'the wide tower', 'tip.tower.small': 'the thin tower', 'tip.cycle.wide': 'the trike', 'tip.cycle.small': 'the bike' };
@@ -52779,7 +52783,7 @@ export const pp7Name = (t) => { const p = /^path\.([12]{4})\.([1-3])$/.exec(Stri
 export const pp7Said = (c) => { const tok = pp7Of(c); if (!tok) return null; const xs = tok.split('+').map(pp7Name); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
 // The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows), one pattern a word.
 const PP7_HEARD = { 'jump.bend': ['knees'], 'jump.up': ['air'], 'jump.land': ['land'], 'jump.stiff': ['legs are straight'], 'climb.hold': ['holds? on'], 'climb.top': ['climb'], 'climb.done': ['high five'], 'run.look': ['looks'], 'run.go': ['run'], 'run.stop': ['stops'], 'tree.stop': ['stops'], 'tree.past': ['past'], 'ball.stop': ['stops', 'ball'], 'ball.bump': ['bumps', 'ball'], 'way.ahead': ['ahead'], 'way.back': ['back'], 'ride.helmet': ['helmet'], 'ride.go': ['rides|trike'], 'ride.stop': ['stops'], 'help.knees': ['knees'], 'help.hands': ['hands'], 'help.eyes': ['eyes'], 'help.feet': ['feet'],
-  'bal.wide': ['wide'], 'bal.two': ['together'], 'bal.one': ['one foot|arms are down'], 'bal.out': ['arms (?:are )?out'], 'bal.spot': ['one spot'], 'bal.around': ['all around'], 'bal.slow': ['slow'], 'bal.fast': ['fast'], 'go.hop': ['hop'], 'go.jump': ['jump'], 'print.one': ['one footprint'], 'print.two': ['two footprints close together'], 'print.wide': ['two footprints wide apart'], 'tip.block.wide': ['block lying down'], 'tip.block.small': ['block standing up'], 'tip.stool.wide': ['stool with its legs wide'], 'tip.stool.small': ['stool with its legs close'], 'tip.tower.wide': ['wide tower'], 'tip.tower.small': ['thin tower'], 'tip.cycle.wide': ['trike'], 'tip.cycle.small': ['bike'] };
+  'bal.wide': ['wide'], 'bal.two': ['together'], 'bal.one': ['one foot|arms are down'], 'bal.out': ['arms (?:are )?out'], 'bal.spot': ['one spot'], 'bal.around': ['all around'], 'bal.slow': ['slow'], 'bal.fast': ['fast'], 'go.hop': ['hop'], 'go.jump': ['jump'], 'print.one': ['one footprint'], 'print.two': ['footprints are close together'], 'print.wide': ['footprints are wide apart'], 'tip.block.wide': ['block lying down'], 'tip.block.small': ['block standing up'], 'tip.stool.wide': ['stool with its legs wide'], 'tip.stool.small': ['stool with its legs close'], 'tip.tower.wide': ['wide tower'], 'tip.tower.small': ['thin tower'], 'tip.cycle.wide': ['trike'], 'tip.cycle.small': ['bike'] };
 export const pp7Heard = (t) => { const k = String(t).replace(/\.[ro]$/, ''); return pp7Is(PP7_HEARD, k) ? PP7_HEARD[k] : ['chalk path']; };
 export const pp7Tokens = (v) => { const s = v && typeof v.show === 'string' ? pp7Of(`active:${v.show}`) : null; return s ? s.split('+') : []; };
 
@@ -52802,7 +52806,7 @@ function pp7Help(rng) { const i = Math.floor(rng() * PP7_HELP.length); const [pa
 export const PP7_STEPS = {
   jump: [['jump.bend', 'Eshe wants to jump over the line.', 'She bends her knees, to get ready.', 'knees'], ['jump.up', 'Eshe bends her knees.', 'She jumps, and both feet go up in the air.', 'knees'], ['jump.land', 'Eshe is up in the air.', 'She lands on both feet, and she bends her knees again.', 'knees']],
   run: [['run.look', 'Eshe wants to run to the tree.', 'She looks to see if the way is clear.', 'eyes'], ['run.go', 'The way is clear.', 'She runs, one foot and then the other.', null], ['run.stop', 'Eshe runs fast to the tree.', 'She slows down, and she stops.', null]],
-  climb: [['climb.hold', 'Eshe wants to climb the ladder.', 'She holds on with two hands.', 'hands'], ['climb.top', 'Eshe holds on with two hands.', 'She climbs up, and she keeps holding on.', 'hands'], ['climb.done', 'Eshe is up on the ladder.', 'She climbs back down, and she gets a high five.', null]],
+  climb: [['climb.hold', 'Eshe wants to climb the ladder.', 'She holds on with two hands.', 'hands'], ['climb.top', 'Eshe holds on with two hands.', 'She climbs up, and she keeps holding on.', 'hands'], ['climb.done', 'Eshe is up on the ladder.', 'She holds on, and she climbs back down. Then she gets a high five.', null]],
   ride: [['ride.helmet', 'Eshe wants to ride. Her helmet is not on yet.', 'She puts on her helmet.', null], ['ride.go', 'Eshe\'s helmet is on.', 'She rides, and her feet push the pedals round and round.', 'feet'], ['ride.stop', 'Eshe is done riding.', 'She stops, and she puts her feet on the ground.', null]],
 };
 function pp7Next(rng) { const move = pick(rng, Object.keys(PP7_STEPS)); const k = Math.floor(rng() * 3); const S = PP7_STEPS[move]; const [t, story, explain, part] = S[k];
@@ -52820,10 +52824,10 @@ export const PP7_NOW = [...['eshe', 'rafe'].flatMap((who) => [
 { who: 'eshe', on: 'ride.stop', off: 'ride.go', told: 'N\'s feet stop pushing.', say: 'The trike stops.', why: 'shows the trike going, but HIS feet stop pushing.', pair: 'ride' }];
 function pp7Now(rng) { const r = pick(rng, PP7_NOW); const end = r.who === 'rafe' ? '.r' : '';
   return pp7Ask(rng, { story: pp7Fill(r.told, r.who), prompt: 'What happens?', answer: pp7T(`${r.on}${end}`), key: `pp7 now ${r.on} ${r.who}`, across: acrossBanks('now', ['yesno'], r.pair ? [r.pair] : []), explain: pp7Cap(pp7Fill(r.say, r.who)), wrong: [[pp7T(`${r.off}${end}`), 'This picture', pp7Fill(r.why, r.who)]] }); }
-// Which one is jumping? Asked by its name, or by what the body does (Listen. Two feet go up, and two feet land. Which one is it?). Three of
+// Which one is jumping? Asked by its name, or by what the body does (Listen. Both feet go up in the air, and then both feet land. Which one is it?). Three of
 // the four moves stand below, each right a third of the times it is shown. Keyed by the move and the way asked.
 export const PP7_MOVES = {
-  jump: { show: 'jump.up', ing: 'jumping', clue: 'Two feet go up, and two feet land.', has: 'has both feet up in the air', want: 'both feet up in the air', part: null },
+  jump: { show: 'jump.up', ing: 'jumping', clue: 'Both feet go up in the air, and then both feet land.', has: 'has both feet up in the air', want: 'both feet up in the air', part: null },
   run: { show: 'run.go', ing: 'running', clue: 'Feet go fast on the ground, one and then the other.', has: 'has one foot on the ground', want: 'feet that go fast', part: null },
   climb: { show: 'climb.top', ing: 'climbing', clue: 'Two hands hold on, and two feet step up, up, up.', has: 'has two hands on the ladder', want: 'hands that hold on', part: 'hands' },
   ride: { show: 'ride.go', ing: 'riding', clue: 'Two feet push, round and round.', has: 'has two feet on the pedals', want: 'feet that push', part: 'feet' },
@@ -52859,12 +52863,19 @@ function pp7Easier(rng) { const i = Math.floor(rng() * PP7_WAYS.length); const r
 const PP7_THINGS = ['block', 'stool', 'tower', 'cycle'];
 function pp7Tip(rng) { const of = pick(rng, PP7_THINGS); const small = rng() < 0.5; const [yes, no] = small ? ['small', 'wide'] : ['wide', 'small']; const says = { small: 'has a small base, so it tips over more easily', wide: 'has a wide base, so it is harder to tip over' };
   return pp7Ask(rng, { story: 'Viggo gives each one a little push.', prompt: small ? 'Which one tips over more easily?' : 'Which one is harder to tip over?', answer: pp7T(`tip.${of}.${yes}`), key: `pp7 tip ${of}`, explain: `${pp7Cap(pp7Name(`tip.${of}.${yes}`))} ${says[yes]}.`, wrong: [[pp7T(`tip.${of}.${no}`), pp7Cap(pp7Name(`tip.${of}.${no}`)), `${says[no]}.`]] }); }
-// Which footprints does he make? Told in words, two ways to each of the three prints, each print right a third of the time. Keyed by the
-// way told; a hop or a jump told here is not asked of the path in the same round.
-export const PP7_FEET = [['one', 'stands on one foot', 'One foot makes one footprint.', 'stand'], ['one', 'hops', 'A hop is on one foot, so it makes one footprint.', 'hop'], ['two', 'stands with HIS feet close together', 'Two feet make two footprints, close together.', 'stand'], ['two', 'jumps', 'A jump is on two feet, so it makes two footprints, close together.', 'jump'], ['wide', 'stands with HIS feet wide apart', 'Feet wide apart make two footprints wide apart.', 'stand'], ['wide', 'makes a wide base', 'A wide base makes two footprints wide apart.', 'stand']];
+// Which footprints does he make? Told in words, two kinds. How he stands (two in three), over all three prints, each right a third of the
+// time, since the words say where his feet are. And a hop or a jump (one in three), over two prints, the one footprint and one of the two
+// feet's prints, close together or wide apart by a coin toss: a jump may land either way, as the chalk path's two boxes do, so the two never
+// stand beside each other there (round one of pass PP; wide prints were once wrong for a jump). Both moves deal the same two tiles, so the
+// tiles never tell which was told. Keyed by the way told; a hop or a jump told here is not asked of the path in the same round.
+export const PP7_FEET = [['one', 'stands on one foot', 'One foot makes one footprint.'], ['two', 'stands with HIS feet close together', 'Two feet make two footprints, close together.'], ['wide', 'stands with HIS feet wide apart', 'Feet wide apart make two footprints wide apart.'], ['wide', 'makes a wide base', 'A wide base makes two footprints wide apart.']];
+export const PP7_LANDS = { hop: ['A hop is on one foot, so it makes one footprint.', 'HE does not land on two feet'], jump: ['A jump is on two feet, so it makes two footprints.', 'HE does not land on one foot'] };
 const PP7_PRINTS = { one: ['shows one footprint', 'HE is not on one foot'], two: ['shows two footprints close together', 'HE does not have two feet close together'], wide: ['shows two footprints wide apart', 'HIS feet are not wide apart'] };
-function pp7Print(rng) { const i = Math.floor(rng() * PP7_FEET.length); const [p, does, explain, rule] = PP7_FEET[i]; const who = rng() < 0.5 ? 'viggo' : 'ottilie'; const f = (s) => pp7Fill(s, who);
-  return pp7Ask(rng, { story: f(`N ${does}.`), prompt: f('Which footprints does HE make?'), answer: pp7T(`print.${p}`), key: `pp7 print ${i}`, across: acrossBanks('print', ['path'], rule === 'stand' ? [] : [`rule ${rule}`]), explain, wrong: Object.keys(PP7_PRINTS).filter((x) => x !== p).map((x) => [pp7T(`print.${x}`), 'This one', f(`${PP7_PRINTS[x][0]}, but ${PP7_PRINTS[x][1]}.`)]) }); }
+function pp7Print(rng) { const who = rng() < 0.5 ? 'viggo' : 'ottilie'; const f = (s) => pp7Fill(s, who); const wrong = (x, why) => [pp7T(`print.${x}`), 'This one', f(`${PP7_PRINTS[x][0]}, but ${why}.`)]; const prompt = f('Which footprints does HE make?');
+  if (rng() < 1 / 3) { const m = pick(rng, Object.keys(PP7_LANDS)); const both = pick(rng, ['two', 'wide']); const [p, x] = m === 'hop' ? ['one', both] : [both, 'one']; const [explain, why] = PP7_LANDS[m];
+    return pp7Ask(rng, { story: f(`N ${m}s.`), prompt, answer: pp7T(`print.${p}`), key: `pp7 print ${m}`, across: acrossBanks('print', ['path'], [`rule ${m}`]), explain, wrong: [wrong(x, why)] }); }
+  const p = pick(rng, Object.keys(PP7_PRINTS)); const [, does, explain] = pick(rng, PP7_FEET.filter((x) => x[0] === p));
+  return pp7Ask(rng, { story: f(`N ${does}.`), prompt, answer: pp7T(`print.${p}`), key: `pp7 print ${does}`, across: acrossBanks('print', ['path'], []), explain, wrong: Object.keys(PP7_PRINTS).filter((x) => x !== p).map((x) => wrong(x, PP7_PRINTS[x][1])) }); }
 // What does he do next? A chalk path of one box and two, its first parts done; one box next is a hop and two boxes next are a jump, each half
 // the time, and the part before the next one is as often the same as it is different, so the last footprint never tells. Keyed by the path.
 export const PP7_PATHS = { hop: [['2112', 2], ['1212', 2], ['1122', 1], ['2121', 3], ['2211', 3], ['1221', 3]], jump: [['1221', 2], ['2121', 2], ['2211', 1], ['1212', 3], ['1122', 3], ['2112', 3]] };

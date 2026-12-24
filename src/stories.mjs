@@ -14822,6 +14822,10 @@ export const COLOR_PAGES = {
   // stripes, all of it easy to draw exactly, with a heart for the pledge; and a vote, five dots to three.
   'our-flags-and-our-promise': ['D412', 'A flag on a short pole with one tall band beside the pole, one big star in the middle of the band and two wide stripes beyond it, and a big heart next to the pole, drawn as an outline to color'],
   'our-class-votes': ['D413', 'A big picture book with a bear face on its cover beside a big picture book with a truck on its cover, five round dots in a row under the first and three round dots in a row under the second, drawn as an outline to color'],
+  // Pass PP (engineer PC1): Run, jump, climb and pedal's jump, both feet up, with a ball and a trike; and Keep your balance's statue, arms
+  // out and eyes on a star, with a wide base and a small one beside it.
+  'run-jump-climb': ['D428', 'A child jumping over one line on the ground with both feet up in the air, and a round ball and a trike standing beside the child, drawn as an outline to color'],
+  'balance-and-hop': ['D429', 'A child standing on one foot with both arms held out to the sides, one star on the wall, and a wide block lying down beside a tall block standing up, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

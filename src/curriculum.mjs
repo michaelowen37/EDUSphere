@@ -711,6 +711,11 @@ const PREK_TAUGHT = [
       // Pass OO (engineer EC3): Places at school, five places a school has and what we do in each, in part (recognizing the places of the
       // child's own school is the child's own, which the turn asks for with a grown-up; EARMARKS E12).
       { framework: 'TEKS', code: 'PK3.VII.C.2', text: 'Child begins to recognize familiar places within their school environment.', moduleIds: ['places-at-school'] },
+      // Pass PP (engineer PC1): Run, jump, climb and pedal, how each of the four moves starts and how it ends, in part (the child's own control
+      // in them is the child's own; EARMARKS E12); and Head Start's P-PMP 6 in part, a helmet, a look before a run, two hands on a ladder and
+      // a grown-up close, by its 36 to 48 month progression.
+      { framework: 'TEKS', code: 'PK3.IX.A.1', text: 'Child demonstrates emerging control of basic skills of running, jumping with both feet, climbing, and pedaling.', moduleIds: ['run-jump-climb'] },
+      { framework: 'CCSS', code: 'ELOF.P-PMP.6', text: 'Demonstrates knowledge of personal safety practices and routines.', moduleIds: ['run-jump-climb'] },
       { framework: 'TEKS', code: 'PK3.VII.A.3', text: 'Child shows awareness of daily events and routines such as daily visual schedule and morning and bedtime routines.', moduleIds: ['things-that-happen'] },
       // Pass MV: My voice goes up and down, PK3 II.C.2 (EARMARKS E12, the standards review of Domain II).
       { framework: 'TEKS', code: 'PK3.II.C.2', text: 'Child mimics and begins to use intonation (changes in pitch or stress) in spoken language', moduleIds: ['voice-up-and-down'] },
@@ -994,6 +999,9 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK4.VII.D.1', text: 'Child identifies the United States and Texas flag.', moduleIds: ['our-flags-and-our-promise'] },
       { framework: 'TEKS', code: 'PK4.VII.D.2', text: 'Child recites the Pledge of Allegiance to the United States flag and the Texas flag and observes a moment of silence.', moduleIds: ['our-flags-and-our-promise'] },
       { framework: 'TEKS', code: 'PK4.VII.D.3', text: 'Child engages in voting as a method for group decision-making and solving problems such as choosing a book, game, or snack.', moduleIds: ['our-class-votes'] },
+      // Pass PP (engineer PC1): Keep your balance, a wide base and a small one, arms, eyes and slow steps, and a hop and a jump, in part (the
+      // child's own coordination and balance, and balance in running, climbing and pedaling, wait; EARMARKS E13).
+      { framework: 'TEKS', code: 'PK4.IX.A.1', text: 'Child demonstrates coordination and balance while running, jumping, hopping, climbing, and pedaling.', moduleIds: ['balance-and-hop'] },
       // Pass OA (engineer A): pre-K 4's Self-Concept lessons, each code read in docs/standards/tea-pk4-2027-recommended.txt and on
       // headstart.gov (docs/standards), held word for word: I.A.1 whole in My space and your space; I.A.2 and P-SE 9 in part in both
       // lessons (attributes there, preferences in I can, and I am learning); I.A.3 and P-SE 10 in part (the lessons' sources say how).

@@ -70522,6 +70522,72 @@ export const WONDER = [
     closing: 'What do you remember to do, with nobody telling you?',
   },
   // End of pass PP (writer WC), Wonder questions.
+  // Pass PP (fixer and writer FS): two early Wonder questions, one beside each of engineer PC5's two lessons.
+  // Pass PP (writer FS), for Playground rules: the lesson's child waits at the top of the slide until the bottom is clear, so
+  // that nobody gets bumped. This asks who the waiting is for, and no answer is the right one. The worked claims are each
+  // speaker's own noticing, at a slide with a grown-up beside it: a stuffed toy let go too soon hits the one at the bottom,
+  // and both are knocked about; from the top of a slide a child can see the park and the top of her mom's head; a child
+  // sitting at the bottom with her back turned cannot see who is above her; and a slide with a clear bottom is a slide all
+  // to oneself. Each voice has a point of its own: a bump has two ends, so the waiting is for both; the wait is a seat
+  // with a view, a gift to the one who waits; waiting keeps a promise that nobody said out loud; and a person does not
+  // have to be nice to want a clear slide. No child slides into another in any voice (the scientist uses two stuffed
+  // toys), every child moves away at the bottom, and a grown-up is beside the slide each time. Its lesson: playground-rules.
+  {
+    id: 'w-early-who-is-the-waiting-for',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'You wait at the top of the slide until your friend moves away. Who is the waiting for?',
+    options: ['For me', 'For my friend', 'For both of us'],
+    simple: [
+      { voice: 'A scientist says', says: 'My toy rabbit slid down too soon and hit my bear. Both toys tumbled! Technically, a bump had two ends.' },
+      { voice: 'An artist says', says: 'Up top I waited, and I looked around. A red kite! The top of Mom\'s head! I think waiting gave me the best seat.' },
+      { voice: 'A grandparent of faith says', says: 'My friend sat at the bottom with her back to me. She trusted me! I believe waiting keeps a promise nobody said.' },
+      { voice: 'A skeptic says', says: 'I said waiting was only for the other kid. Then the slide was clear, all mine! I think I waited for a better ride.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad took me to the little park on Saturdays, and he stood beside the slide while I climbed. He had a rule that I must wait at the top until the bottom was clear. I asked him who the waiting was for. I thought that it was only for the child at the bottom. My dad said that we could find out, and that we would not use any children. So I sent my stuffed bear down the slide first, and it stopped at the bottom. Then I let my stuffed rabbit go too soon, right behind it. The rabbit hit the bear, and both of them tumbled off into the sand. We tried it four more times. Each time, the toy that came second was knocked about as well. Not once did only the bear fall over. Technically, a bump had two ends, and each end got some of it. I had always pictured the one at the bottom getting all of the bump. After that I waited at the top for my own sake as much as for anybody else. I brushed the sand off the bear and the rabbit, and I let them slide one at a time.' },
+      { voice: 'An artist', says: 'The slide at our park was tall, or it seemed tall to me then. My mom stood at the bottom of the ladder while I climbed, and she stayed close by. Most children hurried at the top, and I did too, until one busy morning. A boy was sitting at the bottom, shaking the sand out of his shoe. So I had to wait, and I had nothing to do but look. From up there I could see the whole park at once. I saw a red kite over the trees, and two small dogs on the path, and the top of my mom\'s head. I had never seen the top of my mom\'s head before! Her hair had a swirl in it, like the middle of a shell. When the boy moved away, I almost did not want to go down. I think the top of a slide is the best seat in the park. The waiting was for the boy, since he needed time for his shoe. But it gave me something too, and I had not even asked for it. That afternoon I drew the park from above, with a swirl for my mom.' },
+      { voice: 'A grandparent of faith', says: 'There was a wooden slide in the churchyard, and after the service we children took turns on it while the grown-ups talked close by. One Sunday my friend went down ahead of me. At the bottom she did not jump up. She sat there to pull up her sock, with her back to me. I was at the top, ready to go, and she never once looked around. I thought about that while I waited. She could not see me at all. She did not know whether I was a careful child or a careless one. She only sat there, as easy as could be, and she trusted that nobody would come down on top of her. Nobody had asked me to promise anything. Yet I felt that I had been handed a promise to keep. I believe that waiting is a way of keeping a promise that nobody said out loud. My grandmother was watching from the path, and she nodded at me. When my friend stood up and walked away, I slid down. Then I moved away quickly myself, so that the next child could keep the promise for me.' },
+      { voice: 'A skeptic', says: 'Waiting was the thing I liked least when I was small, and the slide at our park was the worst place for it. My grandpa always stood beside that slide, and he held up one hand until the bottom was clear. I told him that the waiting was only for the other kid. I said that it did nothing at all for me. My grandpa said that I could be right, and he asked me to keep my eyes open. Then one cold morning we came early, and nobody else was there. I climbed up, and the whole slide was empty from the top to the bottom. I went down fast, with no feet in my way and nobody to look out for. It was the best ride that I had ever had. The next day the park was full again, and I waited at the top while a girl got herself out of the way. When the bottom was clear, the slide was empty again, just for me. I think that I was waiting for a better ride. The waiting was for the other kid too, and I could see that. But I did not have to be nice to want it. My grandpa put his hand down, and I went.' },
+    ],
+    closing: 'Who waited for you today? Who did you wait for?',
+  },
+  // Pass PP (writer FS), for Safe all over school: the lesson says that every rule has a reason, and that the reason helps a
+  // child find the rule in a new place. This asks whether a rule is easier to follow when its reason is known, and no answer
+  // is the right one. The older question w-early-rule-feels-unfair asks what to do with a mad feeling at a rule; this one
+  // asks what knowing the reason changes. The worked claims are each speaker's own noticing: wet boots leave prints on a
+  // floor, each fainter than the one before; a marker left open overnight dries out; a child at a curb cannot see over
+  // parked cars, and a grown-up can; and a watering can left out under the sky fills with rain and leaves. Each voice has
+  // a point of its own: a reason can be seen and counted, and then nothing has to be remembered; a reason that a person
+  // finds by herself sticks, and it can cost something; trust can carry a child until the reason comes; and a reason can
+  // get lost while its rule goes on, and can be looked for. No voice says that a rule may be dropped for want of a reason:
+  // the one rule set aside, to find its reason, is where a watering can hangs. Cares: the corner is crossed with the
+  // grandmother's hand, and nobody is hurt in any voice. Its lesson: safe-all-over-school.
+  {
+    id: 'w-early-rule-with-its-reason',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'Every rule has a reason. Is a rule easier to follow when you know its reason?',
+    options: ['Yes', 'No', 'Sometimes'],
+    simple: [
+      { voice: 'A scientist says', says: 'Shoes off at the door, Dad said. Once I forgot, and I looked back. Nine muddy prints! Technically, the reason followed me in.' },
+      { voice: 'An artist says', says: 'Mom said, caps back on the markers. I forgot one, and my green dried up! I think a reason I find myself sticks.' },
+      { voice: 'A grandparent of faith says', says: 'Hold my hand at the corner, Grandmother said. She gave no reason, and I held on. I believe trust carries us until reasons come.' },
+      { voice: 'A skeptic says', says: 'Grandpa always hung his watering can on one hook. He did not know why! It was his dad\'s rule. I think reasons get lost.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'Shoes off at the door was the rule at our house, and for a long time I did not know why. My dad had only said it once, and after that it was simply the rule. Some days I remembered it, and some days I was halfway to the kitchen before I did. One wet afternoon I came in from the garden in a hurry. I walked across the hall, and then I happened to look back. There was a row of brown shapes on the floor behind me. Each one was the shape of my boot, and each one was fainter than the one before. I counted nine of them. My dad came to look, and he did not scold me. He asked me what I thought the rule was for. I said that it was for the floor, and he handed me a cloth. Technically, the reason had followed me in, and I could count it. After that day the rule was easier for me to keep. I did not have to remember a rule any more. I only had to think of nine brown boots on the floor. I wiped up every one of them, and the last was the hardest to find.' },
+      { voice: 'An artist', says: 'Caps back on the markers was my mom\'s rule, and she said it every time I sat down to draw. I thought that it was a fussy rule. A marker without its cap looked just the same to me as a marker with one. So I put the caps on when I remembered, and mostly I did not remember. One evening I left my green marker open on the windowsill all night. In the morning I tried to color a frog with it. The green came out thin and scratchy, and then it would not come out at all. My best green was gone, and my frog was only half a frog. I took it to my mom, and she did not say that she had told me so. She only asked me what I thought the caps were for. I think a reason that I find by myself sticks to me. My mom\'s words had slid right off, and one dry marker did not. It cost me my best green, though, so I was not sure it was the best way to learn. I colored the other half of my frog blue. My mom said that he looked like a frog jumping into a pond.' },
+      { voice: 'A grandparent of faith', says: 'When my grandmother and I walked to the market, she had one rule at the corner. I was to hold her hand before we stepped off the curb. She did not give me a reason, and I did not ask for one. I was small, and I could not see over the parked cars, so I did not know what she was watching for. Some rules in my life came with reasons, and I liked those. This one came only with her hand. I held on to it anyway. One morning a delivery truck came around the corner much faster than it should have. My grandmother had already stopped, and her hand had already tightened on mine. I felt the wind of that truck on my face. Nobody had to explain the rule to me after that. But I noticed something else that day. I had kept the rule for a whole year before I knew its reason. I believe that trust can carry us until the reason comes. I did not need to understand my grandmother to know that she loved me. We crossed when the road was clear, and we bought our plums.' },
+      { voice: 'A skeptic', says: 'I asked why about every rule when I was small, and my grandpa answered most of the time. Why did we wipe our feet? It kept the mud outside. Why did we shut the gate? It kept the dog in the yard. I liked a rule much better once I had its reason in my pocket. Then one day I asked him why his watering can always hung on the same hook by the back door. He opened his mouth, and he shut it again. He said that he did not know. It had been his own dad\'s rule, and he had just kept on doing it. I could hardly believe that. A rule with no reason seemed to me like a box with nothing in it. So the two of us went looking for it. We set the can down by the tap for one night, to see what would go wrong. It rained that night, and by morning the can was full of rainwater and leaves, and a snail had moved in. I think a reason can get lost, and the rule goes on without it. I was not sure how many more of our rules were like that. We hung the can back on its hook, and I let the snail go.' },
+    ],
+    closing: 'Pick one rule at your home. Ask a grown-up what its reason is.',
+  },
+  // End of pass PP (writer FS), Wonder questions.
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

@@ -9792,11 +9792,11 @@ function K_SCIENCE_MODULES() { return [
       // Full standard (pass JY): for a pre-reader the spoken script is the lesson. It says what makes the sky bright, why the moon
       // shines (sunlight bounces off it), why the stars hide in the day, and that day and night take turns, the pattern TEKS K.9A
       // asks a child to predict, which three questions now ask.
-      paragraphs: ['In the day the sun shines, and its light makes the sky bright. At night the sky is dark, and we often see the moon and the stars.', 'The moon does not make its own light. It shines because sunlight bounces off it. The stars are in the sky in the day too, but the bright sun hides them.', 'Day and night come from the Earth turning, like a ball spinning on a finger. The side facing the sun has day, and the side turned away has night. They take turns again and again, so after night comes day, and after day comes night.'],
+      paragraphs: ['In the day the sun shines, and its light makes the sky bright. Never look right at the sun, because it can hurt your eyes. At night the sky is dark, and we often see the moon and the stars.', 'The moon does not make its own light. It shines because sunlight bounces off it. The stars are in the sky in the day too, but the bright sun hides them.', 'Day and night come from the Earth turning, like a ball spinning on a finger. The side facing the sun has day, and the side turned away has night. They take turns again and again, so after night comes day, and after day comes night.'],
       keyIdea: 'The sun lights the day, and at night the sky is dark. Day and night take turns because the Earth turns.',
       example: { kind: 'daynight', caption: 'The side facing the sun has day. The side facing away has night. The Earth turns.', formula: 'the Earth turns' },
       script: [
-        { say: 'This is the sun. In the day it shines, and its light makes the sky bright.', show: { kind: 'icon', name: 'sun' } },
+        { say: 'This is the sun. In the day it shines, and its light makes the sky bright. Never look right at the sun, because it can hurt your eyes.', show: { kind: 'icon', name: 'sun' } },
         { say: 'This is the moon. At night the sky is dark, and we often see the moon and the stars.', show: { kind: 'icon', name: 'moon' } },
         { say: 'The moon does not make its own light. The moon shines because sunlight bounces off it.', show: { kind: 'icon', name: 'moon' } },
         { say: 'This is a star. Stars are in the sky in the day too, but the bright sun hides them.', show: { kind: 'icon', name: 'star' } },
@@ -9804,7 +9804,7 @@ function K_SCIENCE_MODULES() { return [
         { say: 'So day and night take turns. After night comes day, and after day comes night, again and again.', show: { kind: 'daynight' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.9A (identify, describe, and predict the patterns of day and night and their observable characteristics) and K.9B in part (observe, describe, and illustrate the Sun, Moon, stars, and objects in the sky such as clouds; this lesson teaches the Sun, the Moon and the stars, and when each is seen, and leaves out drawing them). NGSS places the sun, moon and stars in grade 1, 1-ESS1-1 (use observations of the sun, moon, and stars to describe patterns that can be predicted).'],
+    sources: ['Aligned with Texas TEKS K.9A (identify, describe, and predict the patterns of day and night and their observable characteristics) and K.9B in part (observe, describe, and illustrate the Sun, Moon, stars, and objects in the sky such as clouds; this lesson teaches the Sun, the Moon and the stars, and when each is seen, and leaves out clouds and drawing what is in the sky). NGSS places the sun, moon and stars in grade 1, 1-ESS1-1 (use observations of the sun, moon, and stars to describe patterns that can be predicted).'],
     generators: ['sk-day-or-night', 'sk-tap-sky', 'sk-day-or-night', 'sk-tap-sky', 'sk-day-or-night'],
   },
   {
@@ -9815,12 +9815,12 @@ function K_SCIENCE_MODULES() { return [
     lesson: {
       // Full standard (pass JY): weather words with their causes (rain and snow fall from the clouds), wind as moving air (TEKS
       // K.10C), weather changing day to day and with the seasons (K.10B), and dressing for it, which its questions ask.
-      paragraphs: ['Weather is what the sky and the air are doing today. When the sun is out, the day is sunny. When rain falls from the clouds, the day is rainy, and when it is very cold, snow can fall instead, and the day is snowy.', 'Wind is air that moves. We cannot see the wind, but we can see what it does, like blowing leaves or making a ribbon dance.', 'Weather changes from day to day, and over the year it changes with the seasons. Winter brings colder days and summer brings hotter ones, so we dress for the weather, a warm coat for snow, a raincoat for rain and a sun hat for a sunny day.'],
+      paragraphs: ['Weather is what the sky and the air are doing today. When the sun is out, the day is sunny. When rain falls from the clouds, the day is rainy, and when it is very cold, snow can fall instead, and the day is snowy. If you hear thunder, go inside with a grown-up right away, because lightning can hurt you.', 'Wind is air that moves. We cannot see the wind, but we can see what it does, like blowing leaves or making a ribbon dance.', 'Weather changes from day to day, and over the year it changes with the seasons. Winter brings colder days and summer brings hotter ones, so we dress for the weather, a warm coat for snow, a raincoat for rain and a sun hat for a sunny day.'],
       keyIdea: 'Weather is what the sky and the air are doing today. It changes from day to day and with the seasons.',
       example: { kind: 'icon', name: 'rain', caption: 'Rain falls from the clouds. It is rainy.' },
       script: [
         { say: 'Weather is what the sky and the air are doing today. When the sun is out, the day is sunny.', show: { kind: 'icon', name: 'sun' } },
-        { say: 'When rain falls from the clouds, the day is rainy.', show: { kind: 'icon', name: 'rain' } },
+        { say: 'When rain falls from the clouds, the day is rainy. If you hear thunder, go inside with a grown-up right away, because lightning can hurt you.', show: { kind: 'icon', name: 'rain' } },
         { say: 'When it is very cold, snow can fall from the clouds instead, and the day is snowy.', show: { kind: 'icon', name: 'snow' } },
         { say: 'Wind is air that moves. You cannot see the wind, but you can see it blow leaves and make a ribbon dance.', show: { kind: 'icon', name: 'wind' } },
         { say: 'Weather changes from day to day, and with the seasons. Winter brings colder days, sometimes with snow, and summer brings hotter days with lots of sun.', show: { kind: 'pair', a: { kind: 'icon', name: 'snow' }, b: { kind: 'icon', name: 'sun' } } },
@@ -9839,8 +9839,8 @@ function K_SCIENCE_MODULES() { return [
     lesson: {
       // Full standard (pass JY): living things need things (water, air, and food or sunlight), grow, and make young like
       // themselves. That test also settles ice, which an icicle shows can get bigger, and never says a plant eats.
-      paragraphs: ['Living things need things to stay alive. A plant needs water, air and sunlight, and it makes its own food from the sunlight. A fish or a bird needs food and water.', 'Living things grow, and they make more living things like themselves. A plant or a tree makes seeds, and a bird or a fish lays eggs.', 'A rock is not living, and neither is ice. They need no food or water, they never grow the way living things do, and they never have young.'],
-      keyIdea: 'Living things need water, air and food, they grow, and they make more of their kind. A plant makes its own food from sunlight.',
+      paragraphs: ['Living things need things to stay alive. A plant needs water, air and sunlight, and it uses the light to make its own food. A fish or a bird needs food and water.', 'Living things grow, and they make more living things like themselves. A plant or a tree makes seeds, and a bird or a fish lays eggs.', 'A rock is not living, and neither is ice. They need no food or water, they never grow the way living things do, and they never have young.'],
+      keyIdea: 'Living things need water, air and food, they grow, and they make more of their kind. A plant uses sunlight to make its own food.',
       example: { kind: 'icon', name: 'plant', caption: 'A plant is living. It needs water, air and sunlight, and it grows.' },
       script: [
         { say: 'This plant is living. It needs water, air and sunlight, and it grows.', show: { kind: 'icon', name: 'plant' } },
@@ -9851,7 +9851,7 @@ function K_SCIENCE_MODULES() { return [
         { say: 'A tree is living too. Living things need water and food or sunlight, they grow, and they make young.', show: { kind: 'icon', name: 'tree' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.12B (observe and identify the dependence of animals on air, water, food, space, and shelter), since the 2021 kindergarten standards tell what is alive by its basic needs, and NGSS K-LS1-1, use observations to describe patterns of what plants and animals (including humans) need to survive.'],
+    sources: ['Aligned with Texas TEKS K.12B in part (observe and identify the dependence of animals on air, water, food, space, and shelter; this lesson teaches that a fish or a bird needs food and water, as one sign that it is living, and leaves out air, space and shelter), since the 2021 kindergarten standards tell what is alive by its basic needs, and NGSS K-LS1-1, use observations to describe patterns of what plants and animals (including humans) need to survive.'],
     generators: ['sk-living-or-not', 'sk-tap-living', 'sk-living-or-not', 'sk-tap-not-living', 'sk-living-or-not'],
   },
   {
@@ -9862,14 +9862,14 @@ function K_SCIENCE_MODULES() { return [
     lesson: {
       // Full standard (pass JY): all five needs TEKS K.12A names (air, sunlight, water, nutrients in the soil and space), each
       // with what it does. Nutrients are not called food, since a plant makes its own food from sunlight.
-      paragraphs: ['A plant needs water, and its roots drink it up from the soil. A plant needs sunlight, and its leaves use the light to make food for the plant. A plant needs air too, just like you.', 'A plant needs soil, which holds nutrients, tiny bits a plant needs to grow strong. And a plant needs space, room for its roots to spread and its leaves to reach out.', 'Water, sunlight, air, nutrients and space. Give a plant all five and it grows, but take one away, like the light, and it droops. A plant does not need a rock, a nail or a magnet.'],
+      paragraphs: ['A plant needs water, and its roots drink it up from the soil. A plant needs sunlight, and its leaves use the light to make food for the plant. A plant needs air too, just like you.', 'Most plants grow in soil, which holds nutrients, tiny bits a plant needs to grow strong. And a plant needs space, room for its roots to spread and its leaves to reach out.', 'Water, sunlight, air, nutrients and space. Give a plant all five and it grows, but take one away, like the light, and it droops. A plant does not need a rock, a nail or a magnet.'],
       keyIdea: 'A plant needs water, sunlight, air, nutrients from the soil and space to grow.',
       example: { kind: 'icon', name: 'drop', caption: 'A drop of water. Roots drink it from the soil.' },
       script: [
         { say: 'A plant needs water. Its roots drink up drops of water from the soil.', show: { kind: 'icon', name: 'drop' } },
         { say: 'A plant needs sunlight. Its leaves use the light to make food for the plant.', show: { kind: 'icon', name: 'sun' } },
         { say: 'A plant needs air too, just like you, even though you cannot see it.', show: { kind: 'icon', name: 'plant' } },
-        { say: 'A plant needs soil. The soil holds nutrients, tiny bits a plant needs to grow strong.', show: { kind: 'icon', name: 'soil' } },
+        { say: 'Most plants grow in soil. The soil holds nutrients, tiny bits a plant needs to grow strong.', show: { kind: 'icon', name: 'soil' } },
         { say: 'And a plant needs space, room for its roots to spread and its leaves to reach out.', show: { kind: 'icon', name: 'plant' } },
         { say: 'Water, sunlight, air, nutrients and space. Give a plant all five, and it grows.', show: { kind: 'icon', name: 'plant' } },
       ],
@@ -9887,12 +9887,12 @@ function K_SCIENCE_MODULES() { return [
     lesson: {
       // Full standard (pass JY): why the sun warms us, why we keep away from hot things, and that hot things cool and cold things
       // warm until they match the room, the idea its story turns on and the lesson never said.
-      paragraphs: ['Some things are hot. The sun is hot, and its light warms the ground, the air and you. Fire is hot too, and hot things can burn, so we keep away from them.', 'Some things are cold. Ice is cold, and snow is cold too. Hot things cool down and cold things warm up, until they are as warm as the room around them.', 'We dress for hot and cold. On a cold, snowy day we wear a warm coat, and on a hot, sunny day we find some shade and drink water.'],
+      paragraphs: ['Some things are hot. The sun is hot, and its light warms the ground, the air and you. Fire is hot too, and hot things can burn, so we keep away from them. A slide in the summer sun can burn too, so ask a grown-up to check it first.', 'Some things are cold. Ice is cold, and snow is cold too. Hot things cool down and cold things warm up, until they are as warm as the room around them.', 'We dress for hot and cold. On a cold, snowy day we wear a warm coat, and on a hot, sunny day we find some shade and drink water.'],
       keyIdea: 'Some things are hot and some are cold. Hot things cool down and cold things warm up.',
       example: { kind: 'pair', a: { kind: 'icon', name: 'sun' }, b: { kind: 'icon', name: 'ice' }, caption: 'The sun is hot. Ice is cold.' },
       script: [
         { say: 'The sun is hot. Its light warms the ground, the air and you.', show: { kind: 'icon', name: 'sun' } },
-        { say: 'Fire is hot too. Hot things can burn, so we keep away from them.', show: { kind: 'icon', name: 'fire' } },
+        { say: 'Fire is hot too. Hot things can burn, so we keep away from them. A slide in the summer sun can burn too, so ask a grown-up to check it first.', show: { kind: 'icon', name: 'fire' } },
         { say: 'Ice is cold, and snow is cold too. Touch snow and your fingers feel chilly.', show: { kind: 'pair', a: { kind: 'icon', name: 'ice' }, b: { kind: 'icon', name: 'snow' } } },
         { say: 'Hot things cool down, and cold things like ice warm up and melt, until they are as warm as the room.', show: { kind: 'icon', name: 'ice' } },
         { say: 'On a cold, snowy day we wear a warm coat. On a hot, sunny day we find some shade and drink water.', show: { kind: 'pair', a: { kind: 'icon', name: 'snow' }, b: { kind: 'icon', name: 'sun' } } },
@@ -9910,7 +9910,7 @@ function K_SCIENCE_MODULES() { return [
       // Full standard, pass KK (earmark E1, TEKS K.6): the four kinds of property the standard names (shape, color, texture
       // and material), each shown on a real thing a five-year-old knows, and sorting as putting alike things together, with
       // more than one way to sort the same things. Every answer the banks ask is spoken here.
-      paragraphs: ['We can tell what a thing is like by looking at it and touching it. A ball is round, and a block has corners. That is its shape, and we can sort by shape, the round things together. A ball can be red, and a sock can be blue. That is its color, and color is another way to sort.', 'Touch a thing, and you can tell how it feels. A teddy bear is soft, and a rock is hard. A log has rough, bumpy bark, and a window is smooth and flat. How a thing feels, soft or hard, smooth or rough, is called its texture.', 'What a thing is made of is called its material. A spoon is made of metal, cold and shiny. A block is made of wood, from a tree. A sock and a teddy bear are made of cloth, and a book is made of paper, which is thin and tears.', 'Sorting means putting things that are alike in one group. Put every red thing in one pile and every blue thing in another, and that is sorting by color. The same things can be sorted another way too. Put the soft things together, the teddy bear and the sock, and the hard things together, the rock and the spoon. That is sorting by how they feel.'],
+      paragraphs: ['We can tell what a thing is like by looking at it and touching it. A ball is round, and a block has corners. That is its shape, and we can sort by shape, the round things together. A ball can be red, and a sock can be blue. That is its color, and color is another way to sort.', 'Touch a thing, and you can tell how it feels. A teddy bear is soft, and a rock is hard. A log has rough, bumpy bark, and a window is smooth and flat. How a thing feels, soft or hard, smooth or rough, is called its texture.', 'What a thing is made of is called its material. A spoon is made of metal. Metal is hard and shiny, and it feels cool in your hand. A block is made of wood, from a tree. A sock and a teddy bear are made of cloth, and a book is made of paper, which is thin and tears.', 'Sorting means putting things that are alike in one group. Put every red thing in one pile and every blue thing in another, and that is sorting by color. The same things can be sorted another way too. Put the soft things together, the teddy bear and the sock, and the hard things together, the rock and the spoon. That is sorting by how they feel.'],
       keyIdea: 'Shape, color, texture and material tell us what a thing is like. Sorting puts alike things in one group, and the same things can be sorted more than one way.',
       example: { kind: 'pair', a: { kind: 'icon', name: 'teddy' }, b: { kind: 'icon', name: 'rock' }, caption: 'The teddy bear is soft. The rock is hard.' },
       script: [
@@ -9918,7 +9918,7 @@ function K_SCIENCE_MODULES() { return [
         { say: 'Color is another way to sort. This ball is red, and this sock is blue.', show: { kind: 'pair', a: { kind: 'icon', name: 'ball' }, b: { kind: 'icon', name: 'sock' } } },
         { say: 'Touch a thing, and you can tell how it feels. This teddy bear is soft, and this rock is hard.', show: { kind: 'pair', a: { kind: 'icon', name: 'teddy' }, b: { kind: 'icon', name: 'rock' } } },
         { say: 'This log has rough, bumpy bark, and this window is smooth and flat. How a thing feels, soft or hard, smooth or rough, is called its texture.', show: { kind: 'pair', a: { kind: 'icon', name: 'log' }, b: { kind: 'icon', name: 'window' } } },
-        { say: 'What a thing is made of is called its material. This spoon is made of metal, and it is cold and shiny.', show: { kind: 'icon', name: 'spoon' } },
+        { say: 'What a thing is made of is called its material. This spoon is made of metal. Metal is hard and shiny, and it feels cool in your hand.', show: { kind: 'icon', name: 'spoon' } },
         { say: 'This block is made of wood, from a tree. This sock is made of cloth, and so is the teddy bear.', show: { kind: 'pair', a: { kind: 'icon', name: 'block~wood' }, b: { kind: 'icon', name: 'sock' } } },
         { say: 'This book is made of paper. Paper is thin, and it tears. A window is made of glass, which you can see through.', show: { kind: 'icon', name: 'book' } },
         { say: 'Sorting means putting things that are alike in one group. Put every red thing in one pile and every blue thing in another. That is sorting by color.', show: { kind: 'pair', a: { kind: 'icon', name: 'ball' }, b: { kind: 'icon', name: 'sock' } } },
@@ -9936,24 +9936,24 @@ function K_SCIENCE_MODULES() { return [
     title: 'Magnets',
     tagline: 'What a magnet pulls, and how magnets push and pull',
     lesson: {
-      // Full standard, pass KK (earmark E1, TEKS K.7): a magnet pulls things with iron in them (a steel paper clip, a steel
+      // Full standard, pass KK (earmark E1, TEKS K.7): a magnet pulls things made of iron or steel (a steel paper clip, a steel
       // nail) and not wood, cloth, rock, or a penny, which is metal without iron; two magnets pull together one way and push
       // apart the other; a fridge magnet pulls through paper to the steel door; and magnets never go in a mouth. It says the
       // same things in the same words as the grade 2 Magnets lesson, so a child hears one voice.
-      paragraphs: ['A magnet can pull some things toward it, even before it touches them. Hold a magnet near a paper clip, and the paper clip jumps to the magnet. The paper clip is made of steel, and steel has iron in it. A magnet pulls iron. A nail is steel too, so a magnet pulls a nail.', 'A magnet does not pull a rock, a block of wood or a sock. They have no iron in them. A magnet does not pull every metal either. A penny is metal, but it has no iron in it, so a magnet does not pull a penny.', 'A magnet has two ends. Put two magnets end to end one way, and they pull together with a snap. Turn one magnet around, and now they push apart. You can feel the push in your hands. Magnets can pull, and magnets can push.', 'People use magnets to pull and push every day. A magnet on the fridge holds up your drawing, because it pulls through the paper to the steel door. Magnets are for pulling and pushing, and they never go in your mouth. Keep them away from babies, who put things in their mouths.'],
-      keyIdea: 'A magnet pulls things with iron in them, like a steel paper clip or a nail, and not wood, cloth, rock or a penny. Two magnets pull together one way and push apart the other way.',
-      example: { kind: 'pair', a: { kind: 'icon', name: 'magnet' }, b: { kind: 'icon', name: 'clip' }, caption: 'A magnet pulls a paper clip. The paper clip is steel, and steel has iron in it.' },
+      paragraphs: ['A magnet can pull some things toward it, even before it touches them. Hold a magnet near a paper clip, and the paper clip jumps to the magnet. The paper clip is made of steel, and steel is mostly iron. A magnet pulls iron and steel. A nail is steel too, so a magnet pulls a nail.', 'A magnet does not pull this rock, a block of wood or a sock. None of them is made of iron or steel. A magnet does not pull every metal either. A penny is metal, but it has no iron in it, so a magnet does not pull a penny.', 'A magnet has two ends. Put two magnets end to end one way, and they pull together with a snap. Turn one magnet around, and now they push apart. You can feel the push in your hands. Magnets can pull, and magnets can push.', 'People use magnets to pull and push every day. A magnet on the fridge holds up your drawing, because it pulls through the paper to the steel door. Magnets are for pulling and pushing, and they never go in your mouth. Keep them away from babies, who put things in their mouths. If anyone swallows a magnet, tell a grown-up right away.'],
+      keyIdea: 'A magnet pulls things made of iron or steel, like a paper clip or a nail, and not wood, cloth, rock or a penny. Two magnets pull together one way and push apart the other way.',
+      example: { kind: 'pair', a: { kind: 'icon', name: 'magnet' }, b: { kind: 'icon', name: 'clip' }, caption: 'A magnet pulls a paper clip. The paper clip is steel, and steel is mostly iron.' },
       script: [
         { say: 'This is a magnet. A magnet can pull some things toward it, even before it touches them.', show: { kind: 'icon', name: 'magnet' } },
-        { say: 'Hold a magnet near a paper clip, and the paper clip jumps to the magnet. The paper clip is made of steel, and steel has iron in it. A magnet pulls iron.', show: { kind: 'icon', name: 'clip' } },
+        { say: 'Hold a magnet near a paper clip, and the paper clip jumps to the magnet. The paper clip is made of steel, and steel is mostly iron. A magnet pulls iron and steel.', show: { kind: 'icon', name: 'clip' } },
         { say: 'A nail is steel too, so a magnet pulls a nail.', show: { kind: 'icon', name: 'nail' } },
-        { say: 'A magnet does not pull a rock, a block of wood or a sock. They have no iron in them.', show: { kind: 'pair', a: { kind: 'icon', name: 'rock' }, b: { kind: 'icon', name: 'block~wood' } } },
+        { say: 'A magnet does not pull this rock, a block of wood or a sock. None of them is made of iron or steel.', show: { kind: 'pair', a: { kind: 'icon', name: 'rock' }, b: { kind: 'icon', name: 'block~wood' } } },
         { say: 'A magnet does not pull every metal. This penny is metal, but it has no iron in it, so a magnet does not pull a penny.', show: { kind: 'icon', name: 'penny' } },
         { say: 'A magnet has two ends. Put two magnets end to end one way, and they pull together with a snap.', show: { kind: 'pair', a: { kind: 'icon', name: 'magnet' }, b: { kind: 'icon', name: 'magnet' } } },
         { say: 'Turn one magnet around, and now they push apart. You can feel the push in your hands. Magnets can pull, and magnets can push.', show: { kind: 'pair', a: { kind: 'icon', name: 'magnet' }, b: { kind: 'icon', name: 'magnet' } } },
         { say: 'People use magnets to pull and push every day. A magnet on the fridge holds up your drawing, because it pulls through the paper to the steel door.', show: { kind: 'icon', name: 'magnet' } },
-        { say: 'Magnets are for pulling and pushing, and they never go in your mouth. Keep them away from babies, who put things in their mouths.', show: { kind: 'icon', name: 'magnet' } },
-        { say: 'A magnet pulls things with iron in them, like a paper clip or a nail. Magnets can pull, and they can push.', show: { kind: 'pair', a: { kind: 'icon', name: 'clip' }, b: { kind: 'icon', name: 'nail' } } },
+        { say: 'Magnets are for pulling and pushing, and they never go in your mouth. Keep them away from babies, who put things in their mouths. If anyone swallows a magnet, tell a grown-up right away.', show: { kind: 'icon', name: 'magnet' } },
+        { say: 'A magnet pulls things made of iron or steel, like a paper clip or a nail. Magnets can pull, and they can push.', show: { kind: 'pair', a: { kind: 'icon', name: 'clip' }, b: { kind: 'icon', name: 'nail' } } },
       ],
       pictures: [{ serial: 'P39', step: 1, alt: 'Paper clips jumping up to a red horseshoe magnet, a button and a penny left on the table' }],
     },
@@ -9970,18 +9970,18 @@ function K_SCIENCE_MODULES() { return [
       // all; a little light shows shapes but turns colors gray, and lots of light shows them bright (the eye's color cells
       // need light, so dim light truly looks gray); light goes through a window and a glass of water and is blocked by a
       // book, a wall and a hand, and the dark shape behind the thing that blocks it is a shadow, on the side away from the light.
-      paragraphs: ['Light comes from the sun. It comes from a lamp, a flashlight and a candle too. These things make light. You can only see things when there is light. Shut the closet door, and it is dark, and you cannot see your shoes at all. Click a flashlight on, and there they are.', 'A little light shows a little. With just a little light, your red ball looks dim and gray. With lots of light from a lamp, it looks bright and red.', 'Light goes through some things. It goes through a window, and through clear water in a glass. Light is blocked by other things. It cannot go through a book, a wall or your hand.', 'When something blocks the light, there is a dark shape behind it. That dark shape is a shadow. Your shadow is the shape of you. A shadow is always on the side away from the light. Stand with the sun in front of you, and your shadow is behind you. Hold your hand in front of a flashlight, and a hand shadow shows on the wall.'],
+      paragraphs: ['Light comes from the sun. It comes from a lamp, a flashlight and a candle too. These things make light. You can only see things when there is light. Shut the closet door so no light gets in, and you cannot see your shoes at all. Click a flashlight on, and there they are.', 'A little light shows a little. With just a little light, your red ball looks dim and gray. With lots of light from a lamp, it looks bright and red.', 'Light goes through some things. It goes through a window, and through clear water in a glass. Light is blocked by other things. It cannot go through a book, a wall or your hand.', 'When something blocks the light, there is a dark shape behind it. That dark shape is a shadow. Your shadow is the shape of you. A shadow is always on the side away from the light. Stand with the sun behind you, and your shadow is in front of you, where you can see it. Never look right at the sun. Hold your hand in front of a flashlight, and a hand shadow shows on the wall. Never shine a flashlight in anyone\'s eyes.'],
       keyIdea: 'You can only see things when there is light. Light goes through a window but not through a book or your hand, and the dark shape behind the thing that blocks it is a shadow.',
       example: { kind: 'icon', name: 'shadow', caption: 'The sun shines on the child. The child blocks the light, and that makes a shadow on the ground.' },
       script: [
         { say: 'Light comes from the sun. It comes from a lamp, a flashlight and a candle too. These things make light.', show: { kind: 'pair', a: { kind: 'icon', name: 'sun' }, b: { kind: 'icon', name: 'flashlight' } } },
-        { say: 'You can only see things when there is light. Shut the closet door, and it is dark, and you cannot see your shoes at all. Click a flashlight on, and there they are.', show: { kind: 'icon', name: 'flashlight' } },
+        { say: 'You can only see things when there is light. Shut the closet door so no light gets in, and you cannot see your shoes at all. Click a flashlight on, and there they are.', show: { kind: 'icon', name: 'flashlight' } },
         { say: 'A little light shows a little. With just a little light, this red ball looks dim and gray. With lots of light from a lamp, it looks bright and red.', show: { kind: 'pair', a: { kind: 'icon', name: 'lamp' }, b: { kind: 'icon', name: 'ball' } } },
         { say: 'Light goes through some things. It goes through this window, and through clear water in this glass.', show: { kind: 'pair', a: { kind: 'icon', name: 'window' }, b: { kind: 'icon', name: 'glass' } } },
         { say: 'Light is blocked by other things. It cannot go through this book, a wall or your hand.', show: { kind: 'icon', name: 'book' } },
         { say: 'When something blocks the light, there is a dark shape behind it. That dark shape is a shadow. Your shadow is the shape of you.', show: { kind: 'icon', name: 'shadow' } },
-        { say: 'A shadow is always on the side away from the light. Stand with the sun in front of you, and your shadow is behind you.', show: { kind: 'pair', a: { kind: 'icon', name: 'sun' }, b: { kind: 'icon', name: 'shadow' } } },
-        { say: 'Hold your hand in front of a flashlight, and a hand shadow shows on the wall. Bend two fingers up for ears, and now it is a bunny.', show: { kind: 'icon', name: 'flashlight' } },
+        { say: 'A shadow is always on the side away from the light. Stand with the sun behind you, and your shadow is in front of you, where you can see it. Never look right at the sun.', show: { kind: 'pair', a: { kind: 'icon', name: 'sun' }, b: { kind: 'icon', name: 'shadow' } } },
+        { say: 'Hold your hand in front of a flashlight, and a hand shadow shows on the wall. Bend two fingers up for ears, and now it is a bunny. Never shine a flashlight in anyone\'s eyes.', show: { kind: 'icon', name: 'flashlight' } },
         { say: 'You see things only when there is light. Light goes through a window, but not through you, and that makes your shadow.', show: { kind: 'icon', name: 'shadow' } },
       ],
       pictures: [{ serial: 'P40', step: 7, alt: 'A hand in front of a flashlight making a bunny shadow on the wall' }],
@@ -9999,11 +9999,11 @@ function K_SCIENCE_MODULES() { return [
       // Full standard, pass KK (earmark E1, TEKS K.10A): rocks sorted by the four properties the standard names, size (a
       // pebble, a boulder), shape (round, flat, pointy), color (gray, brown, white, speckled) and texture (a river pebble is
       // smooth because water rolled it against other rocks for a very long time; many rocks are rough and bumpy).
-      paragraphs: ['Rocks are everywhere, in the yard, by the river and under the soil. Pick one up and look closely. Rocks come in many sizes. A pebble is a tiny rock you can hold between two fingers. A boulder is a rock so big that you could climb on it.', 'Rocks come in many shapes. Some are round, some are flat, and some have pointy corners. Rocks come in many colors too. Some are gray, some are brown or white, and some are speckled, with spots of many colors.', 'Touch a rock to feel its texture. A river pebble is smooth, because water rolled it against other rocks for a very long time. Many rocks are rough and bumpy.', 'We can sort rocks by size, by shape, by color or by how they feel. Put the smooth rocks in one pile and the rough rocks in another.'],
+      paragraphs: ['Rocks are everywhere, in the yard, by the river and under the soil. With a grown-up, pick one up and look closely. Rocks come in many sizes. A pebble is a tiny rock you can hold between two fingers. A boulder is a rock so big that you could climb on it.', 'Rocks come in many shapes. Some are round, some are flat, and some have pointy corners. Rocks come in many colors too. Some are gray, some are brown or white, and some are speckled, with spots of many colors.', 'Touch a rock to feel its texture. A river pebble is smooth, because water rolled it against other rocks for a very long time. Many rocks are rough and bumpy.', 'We can sort rocks by size, by shape, by color or by how they feel. Put the smooth rocks in one pile and the rough rocks in another.'],
       keyIdea: 'Rocks come in many sizes, shapes, colors and textures. A pebble is tiny and a boulder is huge, a river pebble is smooth, and we can sort rocks by any of those.',
       example: { kind: 'pair', a: { kind: 'icon', name: 'pebble' }, b: { kind: 'icon', name: 'boulder' }, caption: 'A pebble is a tiny rock. A boulder is a huge one.' },
       script: [
-        { say: 'Rocks are everywhere, in the yard, by the river and under the soil. Pick up a rock and look closely.', show: { kind: 'icon', name: 'rock' } },
+        { say: 'Rocks are everywhere, in the yard, by the river and under the soil. With a grown-up, pick up a rock and look closely.', show: { kind: 'icon', name: 'rock' } },
         { say: 'Rocks come in many sizes. A pebble is a tiny rock you can hold between two fingers.', show: { kind: 'icon', name: 'pebble' } },
         { say: 'A boulder is a rock so big that you could climb on it.', show: { kind: 'icon', name: 'boulder' } },
         { say: 'Rocks come in many shapes. This pebble is round, this rock is flat, and some rocks have pointy corners.', show: { kind: 'pair', a: { kind: 'icon', name: 'pebble' }, b: { kind: 'icon', name: 'flatrock' } } },
@@ -10024,20 +10024,20 @@ function K_SCIENCE_MODULES() { return [
     tagline: 'The Earth gives us rocks, soil and water, and we use them every day',
     lesson: {
       // Full standard, pass KK (earmark E1, TEKS K.11): practical uses a five-year-old can see. Rocks build a stone wall and a
-      // step, gravel makes a path and crushed rock lies under roads; soil grows every plant we eat, and clay, a sticky soil,
+      // step, gravel makes a path and crushed rock lies under most roads; soil grows most of the plants we eat, and clay, a sticky soil,
       // is baked into pots and bricks; water is for drinking, cooking, washing, plants and animals, fires and boats; sand is
       // tiny bits of rock, and glass is made from melted sand. Every claim was checked.
-      paragraphs: ['Rocks, soil and water come from the Earth, and we use all three every day. We build with rocks. A stone wall is rocks stacked up, and a stone step is one flat rock. Little rocks called gravel make a path or a driveway, and crushed rock is under every road.', 'Soil is where plants grow. Every carrot, every apple and every flower comes from a plant that grew in soil, so farmers need soil to grow plants in their fields. Clay is a sticky kind of soil. People shape clay into pots and bricks and bake them hard.', 'Water is for drinking and cooking, and every drop counts. We use water for washing our hands and for baths. Plants and animals need water too, and a fish lives in it. Water puts out a fire, and boats float on it.', 'Sand is tiny bits of rock. We build sandcastles with it, and glass is made from sand that was melted and cooled.'],
+      paragraphs: ['Rocks, soil and water come from the Earth, and we use all three every day. We build with rocks. A stone wall is rocks stacked up, and a stone step is one flat rock. Little rocks called gravel make a path or a driveway, and crushed rock is under most roads.', 'Soil is where most plants grow. A carrot grows down in it, and an apple tree stands in it, so farmers need soil to grow plants in their fields. Clay is a sticky kind of soil. People shape clay into pots and bricks and bake them hard.', 'Clean water is for drinking and cooking, and every drop counts. We use water for washing our hands and for baths. Plants and animals need water too, and a fish lives in it. Firefighters spray water from a hose to put out a fire, and boats float on water.', 'Sand is tiny bits of rock. We build sandcastles with it, and glass is made from sand that was melted and cooled.'],
       keyIdea: 'We build with rocks, we grow plants in soil, and we drink, cook and wash with water. The Earth gives us all three.',
       example: { kind: 'flow', steps: ['rocks to build with', 'soil to grow in', 'water to drink'], caption: 'Three things from the Earth that we use every day.' },
       script: [
         { say: 'Rocks, soil and water come from the Earth, and we use all three every day.', show: { kind: 'pair', a: { kind: 'icon', name: 'rock' }, b: { kind: 'icon', name: 'drop' } } },
         { say: 'We build with rocks. This stone wall is rocks stacked up, and a stone step is one flat rock.', show: { kind: 'icon', name: 'wall' } },
-        { say: 'Little rocks called gravel make a path or a driveway, and crushed rock is under every road.', show: { kind: 'icon', name: 'gravel' } },
-        { say: 'Soil is where plants grow. Every carrot, every apple and every flower comes from a plant that grew in soil, so farmers need soil to grow plants in their fields.', show: { kind: 'icon', name: 'soil' } },
+        { say: 'Little rocks called gravel make a path or a driveway, and crushed rock is under most roads.', show: { kind: 'icon', name: 'gravel' } },
+        { say: 'Soil is where most plants grow. A carrot grows down in it, and an apple tree stands in it, so farmers need soil to grow plants in their fields.', show: { kind: 'icon', name: 'soil' } },
         { say: 'Clay is a sticky kind of soil. People shape clay into pots and bricks and bake them hard.', show: { kind: 'icon', name: 'bricks' } },
-        { say: 'Water is for drinking and cooking, and every drop counts. We use water for washing our hands and for baths.', show: { kind: 'icon', name: 'drop' } },
-        { say: 'Plants and animals need water too, and a fish lives in it. Water puts out a fire, and boats float on it.', show: { kind: 'pair', a: { kind: 'icon', name: 'drop' }, b: { kind: 'icon', name: 'fish' } } },
+        { say: 'Clean water is for drinking and cooking, and every drop counts. We use water for washing our hands and for baths.', show: { kind: 'icon', name: 'drop' } },
+        { say: 'Plants and animals need water too, and a fish lives in it. Firefighters spray water from a hose to put out a fire, and boats float on water.', show: { kind: 'pair', a: { kind: 'icon', name: 'drop' }, b: { kind: 'icon', name: 'fish' } } },
         { say: 'Sand is tiny bits of rock. We build sandcastles with it, and this glass is made from sand that was melted and cooled.', show: { kind: 'icon', name: 'glass' } },
         { say: 'Rocks to build with, soil to grow in, and water to drink. The Earth gives us all three.', show: { kind: 'flow', steps: ['rocks', 'soil', 'water'] } },
       ],
@@ -27852,7 +27852,7 @@ Object.assign(GENERATORS, {
       ['The sun is shining. Is it day or night?', 'Day', 'sun', 'The sun is shining, so it is day. Its light makes the sky bright.'],
       ['The sky is bright. Is it day or night?', 'Day', null, 'The sky is bright because the sun is shining, so it is day.'],
       ['The sky is dark. Is it day or night?', 'Night', null, 'A dark sky means our side of the Earth has turned away from the sun, so it is night.'],
-      ['You see the sun out the window. Is it day or night?', 'Day', 'sun', 'The sun is out, and it shines in the day, so it is day.'],
+      ['The sky is bright, and the sun is up. Is it day or night?', 'Day', 'sun', 'The sun is up, and its light makes the sky bright, so it is day.'],
       ['You see the moon in a dark sky. Is it day or night?', 'Night', 'moon', 'A dark sky means it is night. The moon can be up in the day too, so the dark sky is the clue.'],
       ['It was night, and now the sun is coming up. What comes next, day or night?', 'Day', 'sun', 'After night comes day. The Earth turns, and our side turns to face the sun.'],
       ['The sun is going down, and the sky is getting dark. What comes next, day or night?', 'Night', null, 'After day comes night. The Earth turns, and our side turns away from the sun.'],
@@ -27864,7 +27864,7 @@ Object.assign(GENERATORS, {
 
   'sk-tap-sky': (rng) => {
     // More examples (pass HT, Mikey): tap the sun or the moon by name or by when it shines. Explanations give the reason (pass JY).
-    const [prompt, sun] = pick(rng, [['Tap the sun.', true], ['Tap the moon.', false], ['Tap what shines in the day.', true], ['Tap what shines at night.', false]]);
+    const [prompt, sun] = pick(rng, [['Tap the sun.', true], ['Tap the moon.', false], ['Tap what makes the day bright.', true], ['Tap what shines at night.', false]]);
     return { type: 'choice', story: null, prompt, choices: shuffle(rng, ['icon:sun', 'icon:moon']), answer: sun ? 'icon:sun' : 'icon:moon',
       explain: sun ? 'This is the sun. It shines in the day, and its light makes the sky bright.' : 'This is the moon. We often see it at night, shining with sunlight that bounces off it.', visual: null, explainVisual: null };
   },
@@ -27907,13 +27907,15 @@ Object.assign(GENERATORS, {
   'sk-plant-needs': (rng) => {
     // Pass IU: things a plant does not need beside the ones it does, so a round of five never asks the same question twice.
     // Pass JY: soil joins water and the sun, since TEKS K.12A names nutrients in the soil, and each answer says why.
-    const [name, label, answer, explain] = pick(rng, [['drop', 'drop of water', 'Yes', 'A plant needs water. Its roots drink it up from the soil.'], ['sun', 'sun', 'Yes', 'A plant needs the sun. Its leaves use the sunlight to make food for the plant.'], ['soil', 'soil', 'Yes', 'A plant needs soil. It holds nutrients, tiny bits a plant needs to grow strong.'], ['rock', 'rock', 'No', 'A plant does not need a rock. It needs water, sunlight, air, nutrients and space.'], ['magnet', 'magnet', 'No', 'A plant does not need a magnet. It needs water, sunlight, air, nutrients and space.'], ['nail', 'nail', 'No', 'A plant does not need a nail. It needs water, sunlight, air, nutrients and space.']]);
-    return { type: 'choice', story: null, prompt: `Look at the ${label}. Does a plant need it?`, choices: ['Yes', 'No'], answer, explain, visual: { kind: 'icon', name }, explainVisual: null };
+    // Pass PP: a row whose second item ends in a question mark is asked as it stands. The sun is never "look at the sun", which can hurt a
+    // child's eyes, and soil is asked for the nutrients it holds, since a plant can grow without soil.
+    const [name, label, answer, explain] = pick(rng, [['drop', 'drop of water', 'Yes', 'A plant needs water. Its roots drink it up from the soil.'], ['sun', 'Here is the sun. Does a plant need its light?', 'Yes', 'A plant needs sunlight. Its leaves use the light to make food for the plant.'], ['soil', 'Look at the soil. Does it hold nutrients a plant needs?', 'Yes', 'Most plants get their nutrients from the soil. Nutrients are tiny bits a plant needs to grow strong.'], ['rock', 'rock', 'No', 'A plant does not need a rock. It needs water, sunlight, air, nutrients and space.'], ['magnet', 'magnet', 'No', 'A plant does not need a magnet. It needs water, sunlight, air, nutrients and space.'], ['nail', 'nail', 'No', 'A plant does not need a nail. It needs water, sunlight, air, nutrients and space.']]);
+    return { type: 'choice', story: null, prompt: /\?$/.test(label) ? label : `Look at the ${label}. Does a plant need it?`, choices: ['Yes', 'No'], answer, explain, visual: { kind: 'icon', name }, explainVisual: null };
   },
   'sk-tap-plant-need': (rng) => {
-    const [prompt, need] = pick(rng, [['Tap what a plant needs to grow.', 'drop'], ['Tap what a plant needs to grow.', 'sun'], ['Tap what a plant needs to grow.', 'soil'], ['Tap what a plant drinks.', 'drop'], ['Tap what gives a plant light.', 'sun'], ["Tap what a plant's roots grow in.", 'soil']]); const not = pick(rng, ['rock', 'magnet']);
+    const [prompt, need] = pick(rng, [['Tap what a plant needs to grow.', 'drop'], ['Tap what a plant needs to grow.', 'sun'], ['Tap what holds the nutrients a plant needs.', 'soil'], ['Tap what a plant drinks.', 'drop'], ['Tap what gives a plant light.', 'sun'], ["Tap what a plant's roots grow in.", 'soil']]); const not = pick(rng, ['rock', 'magnet']);
     return { type: 'choice', story: null, prompt, choices: shuffle(rng, [`icon:${need}`, `icon:${not}`]), answer: `icon:${need}`,
-      explain: { drop: 'A plant needs water. Its roots drink it up from the soil.', sun: 'A plant needs the sun. Its leaves use the light to make food.', soil: "A plant's roots grow in the soil, which holds the nutrients it needs." }[need], visual: null, explainVisual: null };
+      explain: { drop: 'A plant needs water. Its roots drink it up from the soil.', sun: 'A plant needs sunlight. Its leaves use the light to make food.', soil: "Most plants' roots grow in the soil, which holds the nutrients they need." }[need], visual: null, explainVisual: null };
   },
   // ---------------------------------------------------------------------------------------------------------------
   // Kindergarten science banks for earmark E1 (pass KK): sorting by properties (K.6), magnets (K.7), light and shadows
@@ -27925,7 +27927,7 @@ Object.assign(GENERATORS, {
     const Q = [['teddy', 'Look at the teddy bear. Does it feel soft or hard?', ['Soft', 'Hard'], 'Soft', 'The teddy bear is soft. It is made of cloth, and it squashes when you squeeze it.'],
       ['rock', 'Look at the rock. Does it feel soft or hard?', ['Soft', 'Hard'], 'Hard', 'The rock is hard. It does not squash at all when you squeeze it.'],
       ['sock', 'Look at the sock. Does it feel soft or hard?', ['Soft', 'Hard'], 'Soft', 'The sock is soft, because it is made of cloth.'],
-      ['spoon', 'Look at the spoon. Does it feel soft or hard?', ['Soft', 'Hard'], 'Hard', 'The spoon is hard. It is made of metal, cold and shiny.'],
+      ['spoon', 'Look at the spoon. Does it feel soft or hard?', ['Soft', 'Hard'], 'Hard', 'The spoon is hard. It is made of metal.'],
       ['log', 'Look at the log. Is its bark smooth or rough?', ['Smooth', 'Rough'], 'Rough', 'The bark on a log is rough and bumpy. Rough is how it feels, its texture.'],
       ['window', 'Look at the window. Is the glass smooth or rough?', ['Smooth', 'Rough'], 'Smooth', 'A window is smooth and flat. Your hand slides right across it.'],
       ['ball', 'Look at the ball. Is it smooth or rough?', ['Smooth', 'Rough'], 'Smooth', 'The ball is smooth, with no bumps. Smooth is how it feels, its texture.'],
@@ -27934,7 +27936,7 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story: null, prompt, choices: [...choices], answer, explain, visual: { kind: 'icon', name }, explainVisual: null };
   },
   'sk-made-of': (rng) => {
-    const Q = [['spoon', 'Look at the spoon. What is it made of?', ['Metal', 'Wood', 'Cloth'], 'Metal', 'The spoon is made of metal. Metal is cold and shiny.'],
+    const Q = [['spoon', 'Look at the spoon. What is it made of?', ['Metal', 'Wood', 'Cloth'], 'Metal', 'The spoon is made of metal. Metal is hard and shiny.'],
       ['block~wood', 'Look at the block. What is it made of?', ['Wood', 'Metal', 'Paper'], 'Wood', 'The block is made of wood, which comes from a tree.'],
       ['sock', 'Look at the sock. What is it made of?', ['Cloth', 'Wood', 'Glass'], 'Cloth', 'The sock is made of cloth, which is soft.'],
       ['window', 'Look at the window. What is it made of?', ['Glass', 'Cloth', 'Wood'], 'Glass', 'The window is made of glass, which you can see through.'],
@@ -27949,7 +27951,7 @@ Object.assign(GENERATORS, {
       ['Tap the hard one.', 'rock', 'teddy', 'The rock is hard. It does not squash when you squeeze it, and the teddy bear does.'],
       ['Tap the hard one.', 'block~wood', 'sock', 'The block is hard, because it is made of wood. The sock is soft cloth.'],
       ['Tap the one that is made of wood.', 'block~wood', 'sock', 'The block is made of wood, from a tree. The sock is made of cloth.'],
-      ['Tap the one that is made of metal.', 'spoon', 'teddy', 'The spoon is made of metal, cold and shiny. The teddy bear is made of cloth.'],
+      ['Tap the one that is made of metal.', 'spoon', 'teddy', 'The spoon is made of metal, hard and shiny. The teddy bear is made of cloth.'],
       ['Tap the round one.', 'ball', 'block~wood', 'The ball is round. The block has corners. That is their shape.'],
       ['Tap the one with corners.', 'block~wood', 'ball', 'The block has corners. The ball is round, with no corners at all.'],
       ['Tap the one that is rough.', 'log', 'window', 'The log has rough, bumpy bark. The window is smooth and flat.']];
@@ -27967,36 +27969,36 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
   'sk-magnet-pulls': (rng) => {
-    const Q = [['clip', 'Look at the paper clip. Does a magnet pull it?', 'Yes', 'A magnet pulls the paper clip. The paper clip is steel, and steel has iron in it.'],
-      ['nail', 'Look at the nail. Does a magnet pull it?', 'Yes', 'A magnet pulls the nail. The nail is steel, and steel has iron in it.'],
-      ['rock', 'Look at the rock. Does a magnet pull it?', 'No', 'A magnet does not pull the rock. A rock has no iron in it.'],
-      ['sock', 'Look at the sock. Does a magnet pull it?', 'No', 'A magnet does not pull the sock. Cloth has no iron in it.'],
-      ['block~wood', 'Look at the block. Does a magnet pull it?', 'No', 'A magnet does not pull the block. Wood has no iron in it.'],
+    const Q = [['clip', 'Look at the paper clip. Does a magnet pull it?', 'Yes', 'A magnet pulls the paper clip. The paper clip is steel, and steel is mostly iron.'],
+      ['nail', 'Look at the nail. Does a magnet pull it?', 'Yes', 'A magnet pulls the nail. The nail is steel, and steel is mostly iron.'],
+      ['rock', 'Look at the rock. Does a magnet pull it?', 'No', 'A magnet does not pull the rock. The rock is not made of iron or steel.'],
+      ['sock', 'Look at the sock. Does a magnet pull it?', 'No', 'A magnet does not pull the sock. The sock is made of cloth, not iron or steel.'],
+      ['block~wood', 'Look at the block. Does a magnet pull it?', 'No', 'A magnet does not pull the block. The block is made of wood, not iron or steel.'],
       ['penny', 'Look at the penny. Does a magnet pull it?', 'No', 'A magnet does not pull the penny. A penny is metal, but it has no iron in it, and a magnet pulls iron.'],
-      ['flower', 'Look at the flower. Does a magnet pull it?', 'No', 'A magnet does not pull the flower. A flower has no iron in it.']];
+      ['flower', 'Look at the flower. Does a magnet pull it?', 'No', 'A magnet does not pull the flower. A flower is not made of iron or steel.']];
     const [name, prompt, answer, explain] = pick(rng, Q);
     return { type: 'choice', story: null, prompt, choices: ['Yes', 'No'], answer, explain, visual: { kind: 'icon', name }, explainVisual: null };
   },
   'sk-tap-pulled': (rng) => {
-    const Q = [['Tap what a magnet pulls.', 'clip', 'rock', 'A magnet pulls the paper clip, because it is steel, and steel has iron in it. A rock has no iron.'],
-      ['Tap what a magnet pulls.', 'nail', 'sock', 'A magnet pulls the nail, because it is steel, and steel has iron in it. A sock is cloth, with no iron.'],
-      ['Tap what a magnet pulls.', 'clip', 'block~wood', 'A magnet pulls the paper clip, because it is steel, and steel has iron in it. A block is wood, with no iron.'],
-      ['Tap what a magnet pulls.', 'nail', 'penny', 'A magnet pulls the nail, because it is steel, and steel has iron in it. A penny is metal with no iron in it.'],
-      ['Tap what a magnet does not pull.', 'rock', 'clip', 'A magnet does not pull the rock, because a rock has no iron in it. It pulls the steel paper clip.'],
-      ['Tap what a magnet does not pull.', 'sock', 'nail', 'A magnet does not pull the sock, because cloth has no iron in it. It pulls the steel nail.'],
-      ['Tap what a magnet does not pull.', 'penny', 'clip', 'A magnet does not pull the penny. A penny is metal, but it has no iron in it. The paper clip is steel, with iron.']];
+    const Q = [['Tap what a magnet pulls.', 'clip', 'rock', 'A magnet pulls the paper clip, because it is steel, and steel is mostly iron. The rock is not made of iron or steel.'],
+      ['Tap what a magnet pulls.', 'nail', 'sock', 'A magnet pulls the nail, because it is steel, and steel is mostly iron. A sock is made of cloth.'],
+      ['Tap what a magnet pulls.', 'clip', 'block~wood', 'A magnet pulls the paper clip, because it is steel, and steel is mostly iron. This block is made of wood.'],
+      ['Tap what a magnet pulls.', 'nail', 'penny', 'A magnet pulls the nail, because it is steel, and steel is mostly iron. A penny is metal with no iron in it.'],
+      ['Tap what a magnet does not pull.', 'rock', 'clip', 'A magnet does not pull the rock, because the rock is not made of iron or steel. It pulls the steel paper clip.'],
+      ['Tap what a magnet does not pull.', 'sock', 'nail', 'A magnet does not pull the sock, because it is made of cloth, not iron or steel. It pulls the steel nail.'],
+      ['Tap what a magnet does not pull.', 'penny', 'clip', 'A magnet does not pull the penny. A penny is metal, but it has no iron in it. The paper clip is steel, which is mostly iron.']];
     const [prompt, yes, no, explain] = pick(rng, Q);
     return { type: 'choice', story: null, prompt, choices: shuffle(rng, [`icon:${yes}`, `icon:${no}`]), answer: `icon:${yes}`, explain, visual: null, explainVisual: null };
   },
   'sk-magnet-push': (rng) => {
     const Q = [['Two magnets pull together with a snap. Turn one magnet around. What happens?', ['They push apart', 'They pull harder', 'They melt'], 'They push apart', 'Turn one magnet around, and the two magnets push apart. You can feel the push in your hands.', null],
-      ['What does a magnet pull?', ['Things with iron in them', 'Every single thing', 'Only wood'], 'Things with iron in them', 'A magnet pulls things with iron in them, like a steel paper clip or a nail.', null],
+      ['What does a magnet pull?', ['Things made of iron or steel', 'Every single thing', 'Only wood'], 'Things made of iron or steel', 'A magnet pulls things made of iron or steel, like a paper clip or a nail.', null],
       ['What is holding this drawing up?', ['A magnet', 'The wind', 'Water'], 'A magnet', 'A magnet on the fridge holds the drawing up. It pulls through the paper to the steel door.', 'A drawing stays up on the steel fridge door with no tape and no glue.'],
       ['Can a magnet pull a paper clip through a piece of paper?', ['Yes, it pulls through the paper', 'No, paper stops it'], 'Yes, it pulls through the paper', 'A magnet pulls through paper. That is how a fridge magnet holds up a drawing.', null],
-      ['A magnet can pull. What else can a magnet do?', ['Push', 'Sing', 'Float'], 'Push', 'Magnets can pull, and magnets can push. Two magnets end to end push apart one way and pull together the other way.', null],
+      ['A magnet can pull. What else can a magnet do?', ['Push', 'Sing', 'Grow'], 'Push', 'Magnets can pull, and magnets can push. Two magnets end to end push apart one way and pull together the other way.', null],
       ['Where should a magnet never go?', ['In your mouth', 'On the fridge', 'Near a paper clip'], 'In your mouth', 'Magnets are for pulling and pushing, never for your mouth. Keep them out of your mouth and away from babies.', null],
-      ['What is a paper clip made of?', ['Steel, which has iron in it', 'Wood', 'Cloth'], 'Steel, which has iron in it', 'A paper clip is made of steel, and steel has iron in it. That is why a magnet pulls it.', null],
-      ['Does a magnet pull every kind of metal?', ['No, only metal with iron in it', 'Yes, every metal'], 'No, only metal with iron in it', 'A magnet does not pull every metal. A penny is metal with no iron in it, so a magnet does not pull it.', null],
+      ['What is a paper clip made of?', ['Steel, which is mostly iron', 'Wood', 'Cloth'], 'Steel, which is mostly iron', 'A paper clip is made of steel, and steel is mostly iron. That is why a magnet pulls it.', null],
+      ['Does a magnet pull every kind of metal?', ['No, it pulls iron and steel', 'Yes, every metal'], 'No, it pulls iron and steel', 'A magnet does not pull every metal. A penny is metal with no iron in it, so a magnet does not pull it.', null],
       ['Does a magnet have to touch a paper clip to pull it?', ['No, it pulls from a little way off', 'Yes, it must touch it'], 'No, it pulls from a little way off', 'A magnet can pull a paper clip toward it even before it touches it. The paper clip jumps to the magnet.', null]];
     const [prompt, choices, answer, explain, story] = pick(rng, Q);
     return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
@@ -28014,12 +28016,12 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story: null, prompt, choices: shuffle(rng, [`icon:${yes}`, `icon:${no}`]), answer: `icon:${yes}`, explain, visual: null, explainVisual: null };
   },
   'sk-see-in-dark': (rng) => {
-    const Q = [['The closet door is shut, and it is dark inside. The flashlight is off.', 'Can you see your shoes in this closet?', ['No, there is no light', 'Yes, a little', 'Yes, in color'], 'No, there is no light', 'With no light at all, you cannot see your shoes. You can only see things when there is light.'],
+    const Q = [['The closet door is shut, and no light gets in. The flashlight is off.', 'Can you see your shoes in this closet?', ['No, there is no light', 'Yes, a little', 'Yes, in color'], 'No, there is no light', 'With no light at all, you cannot see your shoes. You can only see things when there is light.'],
       ['The closet door is shut, but now the flashlight is on.', 'Can you see your shoes in this closet now?', ['Yes, the light shows them', 'No, it is still dark', 'Only on Mondays'], 'Yes, the light shows them', 'The flashlight makes light, and the light shows your shoes. You can only see things when there is light.'],
       [null, 'With only a little light, how does a red ball look?', ['Dim and gray', 'Bright and red', 'Bigger'], 'Dim and gray', 'With just a little light, a red ball looks dim and gray. A little light shows a little.'],
       [null, 'With lots of light, how does a red ball look?', ['Bright and red', 'Dim and gray', 'Smaller'], 'Bright and red', 'With lots of light, the ball looks bright and red. Lots of light shows its color.'],
       [null, 'What do you need to see anything at all?', ['Light', 'A hat', 'Wind'], 'Light', 'You can only see things when there is light. In the dark you see nothing at all.'],
-      ['The sun is down, and the lamp is off. The room is dark.', 'Can you see the colors of your toys in this room?', ['No, there is no light', 'Yes, every color'], 'No, there is no light', 'With no light, you cannot see your toys or their colors. Turn on the lamp, and there they are.']];
+      ['It is night, the lamp is off, and no light gets into the room.', 'Can you see the colors of your toys in this room?', ['No, there is no light', 'Yes, every color'], 'No, there is no light', 'With no light, you cannot see your toys or their colors. Turn on the lamp, and there they are.']];
     const [story, prompt, choices, answer, explain] = pick(rng, Q);
     return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
@@ -28038,7 +28040,7 @@ Object.assign(GENERATORS, {
   'sk-shadow': (rng) => {
     const Q = [['What is a shadow?', ['A dark shape where the light is blocked', 'A kind of light', 'A puddle'], 'A dark shape where the light is blocked', 'A shadow is the dark shape behind something that blocks the light.', null],
       ['What shape is the shadow on the wall?', ['The shape of your hand', 'A circle', 'No shape at all'], 'The shape of your hand', 'Your hand blocks the light, so the shadow on the wall is the shape of your hand.', 'Your hand is in front of a flashlight.'],
-      ['Where is your shadow?', ['Behind you', 'In front of you', 'Up in the sky'], 'Behind you', 'A shadow is always on the side away from the light. With the sun in front of you, your shadow is behind you.', 'The sun is in front of you.'],
+      ['Where is your shadow?', ['In front of you', 'Behind you', 'Up in the sky'], 'In front of you', 'A shadow is always on the side away from the light. With the sun behind you, your shadow is in front of you.', 'The sun is behind you.'],
       ['Can you have a shadow in a dark room with no light?', ['No, a shadow needs light', 'Yes, always'], 'No, a shadow needs light', 'A shadow is where something blocks the light. With no light, there is nothing to block, so there is no shadow.', null],
       ['What makes a shadow?', ['Something blocking the light', 'Water', 'More light'], 'Something blocking the light', 'When something blocks the light, there is a dark shape behind it. That dark shape is a shadow.', null],
       ['Which side of the tree is its shadow on?', ['The side away from the sun', 'The side facing the sun', 'The top'], 'The side away from the sun', 'A shadow is always on the side away from the light, so the shadow is on the side of the tree away from the sun.', 'The sun shines on a tree.']];
@@ -28089,8 +28091,8 @@ Object.assign(GENERATORS, {
   'sk-earth-uses': (rng) => {
     const Q = [['What is a stone wall made of?', ['Rocks', 'Water', 'Cloth'], 'Rocks', 'A stone wall is rocks stacked up. We build with rocks.', null],
       ['What are bricks made from?', ['Clay, a kind of soil', 'Water', 'Snow'], 'Clay, a kind of soil', 'Bricks are made from clay, a sticky kind of soil, shaped and baked hard.', null],
-      ['What grows in soil?', ['Plants', 'Rocks', 'Clouds'], 'Plants', 'Plants grow in soil. Every carrot, every apple and every flower comes from a plant that grew in soil.', null],
-      ['What is under every road?', ['Crushed rock', 'Soft cloth', 'Glass'], 'Crushed rock', 'Crushed rock is under every road. We build with rocks.', null],
+      ['What grows in soil?', ['Plants', 'Rocks', 'Clouds'], 'Plants', 'Plants grow in soil. A carrot grows down in it, and an apple tree stands in it.', null],
+      ['What is under most roads?', ['Crushed rock', 'Soft cloth', 'Glass'], 'Crushed rock', 'Crushed rock is under most roads. We build with rocks.', null],
       ['What is gravel?', ['Little rocks', 'Big rocks', 'Wet soil'], 'Little rocks', 'Gravel is little rocks. It makes a path or a driveway.', null],
       ['What is sand?', ['Tiny bits of rock', 'Tiny bits of cloth', 'Wet soil'], 'Tiny bits of rock', 'Sand is tiny bits of rock. We build sandcastles with it.', null],
       ['What is glass made from?', ['Sand that was melted', 'Water', 'Wood'], 'Sand that was melted', 'Glass is made from sand that was melted and cooled. Sand is tiny bits of rock.', null],
@@ -28113,7 +28115,7 @@ Object.assign(GENERATORS, {
   },
   'sk-water-uses': (rng) => {
     const Q = [['Which one is a way we use water?', ['Washing our hands', 'Building a wall', 'Baking a brick'], 'Washing our hands', 'We wash our hands with water. We drink it and cook with it too.', null],
-      ['What puts out a fire?', ['Water', 'A sock', 'A pebble'], 'Water', 'Water puts out a fire. That is one more way we use water.', null],
+      ['What do firefighters spray on a fire to put it out?', ['Water', 'Gravel', 'Glass'], 'Water', 'Firefighters spray water from a hose to put out a fire. That is one more way we use water.', null],
       ['What does a boat float on?', ['Water', 'Soil', 'Rocks'], 'Water', 'Boats float on water.', null],
       ['Which one needs water?', ['A plant', 'A rock', 'A brick'], 'A plant', 'Plants and animals need water. A rock and a brick need nothing.', null],
       ['What do we cook with?', ['Water', 'Gravel', 'Sand'], 'Water', 'We cook with water, and we drink it too.', null],
@@ -28640,7 +28642,7 @@ Object.assign(GENERATORS, {
   'sk-hot-or-cold': (rng) => {
     // Full standard (pass JY): each answer gives its reason, and the hot ones say what the warmth does or why we keep away.
     const [name, answer, explain] = pick(rng, [['ice', 'Cold', 'Ice is frozen water, and it feels cold.'], ['fire', 'Hot', 'Fire is hot. It can burn, so we keep away from it.'], ['snow', 'Cold', 'Snow is frozen water that falls from the clouds, and it feels cold.'], ['sun', 'Hot', 'The sun is hot. Its light warms us, even from far away.']]);
-    return { type: 'choice', story: null, prompt: `Look at the ${name}. Is it hot or cold?`, choices: ['Hot', 'Cold'], answer, explain, visual: { kind: 'icon', name }, explainVisual: null };
+    return { type: 'choice', story: null, prompt: `${name === 'sun' ? 'Here is the sun' : `Look at the ${name}`}. Is it hot or cold?`, choices: ['Hot', 'Cold'], answer, explain, visual: { kind: 'icon', name }, explainVisual: null };
   },
   'sk-tap-hot': (rng) => {
     const [hot, cold] = pick(rng, [['fire', 'snow'], ['sun', 'snow'], ['fire', 'ice'], ['sun', 'ice']]);

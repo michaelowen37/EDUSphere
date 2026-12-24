@@ -1044,8 +1044,8 @@ const PREK_TAUGHT = [
       // held word for word, each in part (the appreciation, the talk with an artist and the exploring with a grown-up are the child's own; E13).
       { framework: 'TEKS', code: 'PK4.VIII.A.3', text: 'Child demonstrates interest in and shows appreciation for the creative work of others by looking, responding, or asking questions.', moduleIds: ['ask-about-the-art'] },
       { framework: 'TEKS', code: 'PK4.X.A.1', text: 'Child explores how digital and non-digital technology helps people learn and solve problems with adult support.', moduleIds: ['tools-that-help-us-learn'] },
-      // Pass PP (engineer PB1): Copy the beat, a copy as the same sounds in the same order, over patterns of three claps, taps and shakes led by a
-      // teacher and by a student, said in words and read from a row of pictures, in part (the child's own singing, playing of instruments and
+      // Pass PP (engineer PB1): Copy the beat, a rhythm as sounds and waits in order and a copy that keeps both, over rows of three claps, taps or
+      // shakes and one wait led by a teacher and by a student, said in words and read from a row of pictures, in part (the child's own singing, playing of instruments and
       // replicating of rhythms, which the turn asks for with a grown-up, waits; EARMARKS E13).
       { framework: 'TEKS', code: 'PK4.VIII.B.1', text: 'Child participates in adult or student-led music activities including singing, playing musical instruments, and replicating rhythmic patterns.', moduleIds: ['copy-the-beat'] },
       // Pass PP (engineer PB2): How the music moves, smooth, bouncy, marching and sleepy music and two friends moving like each, in part (the

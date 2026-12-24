@@ -461,9 +461,11 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // 5,191 since pass PP's writer WB: seven pre-K short stories brought 35 more (S4697 to S4731), five for each story, from 5,156;
   // and 5,281 since the merge brought the pass's other eighteen, 90 more: 25 stories and 125 pictures (S4662 to S4786) in all, from 5,156 (code
   // read CR's F1: the floor stands between the 5,267 pictures without the mastery stories' and the 5,291 with them).
-  const ALT_FLOOR = 5281;
+  // 5,312 since pass QQ's kindergarten Counting: five new short stories brought 25 more (S4787 to S4811) and its first long story 6 (CS661 to
+  // CS666), 31 in all, from 5,281: the floor stands between the 5,298 pictures without the mastery stories' and the 5,322 with them.
+  const ALT_FLOOR = 5312;
   const withoutMastery = [...Object.values(STORIES), ...Object.values(COURSE_STORIES)].flatMap((s) => [{ serial: s.art, alt: s.alt }, ...(s.more || [])]).length;
-  ok(`a story picture's alt is its ledger scene word for word (${pics.length} read; ${STORY_ALT_WAITING.length} older ones wait by name and only fall)`, pics.length >= ALT_FLOOR && withoutMastery < ALT_FLOOR && unlisted.length === 0 && stale.length === 0 && !near('Elijah saying his name fast, one blur, his hands still and unsure') && !!s1562 && near(s1562.alt), `differ: ${unlisted.join(', ')}; listed but matching: ${stale.join(', ')}`);
+  ok(`a story picture's alt is its ledger scene word for word (${pics.length} read, ${withoutMastery} without the mastery stories'; ${STORY_ALT_WAITING.length} older ones wait by name and only fall)`, pics.length >= ALT_FLOOR && withoutMastery < ALT_FLOOR && unlisted.length === 0 && stale.length === 0 && !near('Elijah saying his name fast, one blur, his hands still and unsure') && !!s1562 && near(s1562.alt), `differ: ${unlisted.join(', ')}; listed but matching: ${stale.join(', ')}`);
 }
 // No build 1 story prompt names a child of its story (pass NZ, EARMARKS A189 and A20: "Ben clapping once", "Elijah looking unsure",
 // "Ana at a second door", "Ben asking Omar for the word", and "my name is Ava", which this check found). In plain terms: Leonardo
@@ -503,7 +505,8 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // 1,789 since pass PP's writer WB: seven pre-K short stories (S4697 to S4731), 35 more, from 1,754, once their lessons, which stand in the engineers'
   // copies, are merged (the read finds a story's grade by its lesson), and 1,879 since the merge brought the pass's other eighteen, 90 more:
   // 25 stories and 125 pictures in all, each a pre-K lesson's, from 1,754 (code read CR's F2).
-  const NAME_FLOOR = 1879; const hits = []; let read = 0; let readMastery = 0;
+  // 1,910 since pass QQ's kindergarten Counting: 25 short story pictures and 6 of its first long story, 31 more, from 1,879.
+  const NAME_FLOOR = 1910; const hits = []; let read = 0; let readMastery = 0;
   for (const [id, st] of [...Object.entries(STORIES), ...Object.entries(COURSE_STORIES), ...Object.entries(MASTERY_STORIES)]) {
     if (!['PK3', 'PK4', 'K', '1'].includes(gradeOf(id))) continue; const names = namesIn(st.words || []);
     for (const serial of [st.art, ...(st.more || []).map((m) => m.serial)]) { read++; if (Object.hasOwn(MASTERY_STORIES, id)) readMastery++; const found = named(names, promptOf[serial] || ''); if (found.length) hits.push(`${serial} (${found.join(', ')})`); } }
@@ -511,7 +514,7 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   const proven = named(syllables, 'Ben clapping once, hands together, imaginative and expressive, storybook style, happy and proud').join() === 'Ben' && syllables.includes('Elijah')
     && named(namesIn(['Then Dad tapped the letter, and Ana said mmm.']), 'Dad tapping the M, saying mmm').length === 0
     && named(namesIn(STORIES['count-to-10'].words), 'Sam back at the bottom, finger on the first step').join() === 'Sam';
-  ok(`no build 1 story prompt names a child of its story (${read} pictures of pre-K 3 to grade 1 read; ${Object.keys(NOT_A_STORY_NAME).length} words a painter understands listed; S303's old prompt caught)`, read >= NAME_FLOOR && read - readMastery < NAME_FLOOR && proven && hits.length === 0, hits.slice(0, 8).join('; '));
+  ok(`no build 1 story prompt names a child of its story (${read} pictures of pre-K 3 to grade 1 read, ${readMastery} of them mastery stories'; ${Object.keys(NOT_A_STORY_NAME).length} words a painter understands listed; S303's old prompt caught)`, read >= NAME_FLOOR && read - readMastery < NAME_FLOOR && proven && hits.length === 0, hits.slice(0, 8).join('; '));
 }
 // Round one's picture fixes of pass NZ hold (round one's lesson read, its items 2 to 5). In plain terms: count-to-10 is the story of ten
 // steps, so no row of it may paint its ladder with another count: each row that shows the ladder counts it exactly where the whole ladder

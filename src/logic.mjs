@@ -17482,16 +17482,16 @@ function COUNTING_MODULES() { return [
       // Real things beside their shapes (pass JW): each line shows a drawn pair now, and its painting replaces the pair once it comes.
       pictures: [{ serial: 'P18', alt: 'A round clock beside a circle', step: 14 }, { serial: 'P19', alt: 'A door beside a rectangle', step: 15 }, { serial: 'P20', alt: 'A square window beside a square', step: 16 }],
       script: [
-        { say: 'This is a circle. It is round, with no sides and no corners.', show: { kind: 'shape', name: 'circle' } },
-        { say: 'This is a triangle. Count its sides. One, two, three. A triangle has three sides and three corners.', show: { kind: 'shape', name: 'triangle' } },
-        { say: 'This is a rectangle. It has four sides and four corners, and every corner is a square corner, like the corner of a book. This one has two long sides and two short sides.', show: { kind: 'shape', name: 'rectangle' } },
-        { say: 'This is a square. It has four sides and four square corners too, and all four sides are the same length.', show: { kind: 'shape', name: 'square' } },
+        { say: 'This is a circle. How do we know? It is round with no corners. It has no sides to count, either.', show: { kind: 'shape', name: 'circle' } },
+        { say: 'This is a triangle. How do we know? Count its sides. One, two, three. It has three sides and three corners.', show: { kind: 'shape', name: 'triangle' } },
+        { say: 'This is a rectangle. How do we know? It has four sides and four square corners, each one like the corner of a book. It has two long sides and two short sides.', show: { kind: 'shape', name: 'rectangle' } },
+        { say: 'This is a square. How do we know? It has square corners and four sides the same length. All four are alike, not two long and two short.', show: { kind: 'shape', name: 'square' } },
         { say: 'Look at the square. Is this shape a rectangle? Yes. It has four sides and four square corners, so a square is a special rectangle, with all its sides the same. A long rectangle is not a square, because two of its sides are longer.', show: { kind: 'pair', a: { kind: 'shape', name: 'square' }, b: { kind: 'shape', name: 'rectangle' } } },
         { say: 'A triangle can be tall and thin, or upside down. Count the sides. One, two, three. Each one has three sides and three corners, so it is still a triangle.', show: { kind: 'pair', a: { kind: 'shape', name: 'triangle', variant: 'thin' }, b: { kind: 'shape', name: 'triangle', variant: 'turned' } } },
         { say: 'What shape is this? It is a square, turned on its corner. It still has four square corners, and all four sides are the same length.', show: { kind: 'shape', name: 'square', variant: 'turned' } },
         { say: 'A rectangle can stand up tall or lie down long, and it can be big or small. Turned or not, a shape keeps its name.', show: { kind: 'pair', a: { kind: 'shape', name: 'rectangle', variant: 'tall' }, b: { kind: 'shape', name: 'rectangle', size: 'small' } } },
         { say: 'Here is a rhombus, leaning over. Is this shape a rectangle? No. It has four sides, but it leans, so its corners are not square corners.', show: { kind: 'shape', name: 'rhombus', variant: 'leaning' } },
-        { say: 'How many corners does this shape have? Touch each one and count. One, two, three. This triangle has three corners, and a circle has zero.', show: { kind: 'pair', a: { kind: 'shape', name: 'triangle', variant: 'wide' }, b: { kind: 'shape', name: 'circle' } } },
+        { say: 'How many corners does this shape have? Touch each one and count. One, two, three. This triangle has three corners. A circle has none to touch, so its count is zero.', show: { kind: 'shape', name: 'triangle', variant: 'wide' } },
         { say: 'How many sides does this shape have? One, two, three, four. This rectangle has four sides, and it has four corners to match.', show: { kind: 'shape', name: 'rectangle', variant: 'tall' } },
         { say: 'A corner has a second name. Grown-ups call it a vertex. Each corner of this triangle is a vertex, and a circle has no vertex at all.', show: { kind: 'pair', a: { kind: 'shape', name: 'triangle' }, b: { kind: 'shape', name: 'circle' } } },
         { say: 'Two of these are the same shape. Which one is different? The square is different. It has four corners, and both triangles have three.', show: { kind: 'row', items: [{ kind: 'item', shape: 'triangle', colour: 'green' }, { kind: 'item', shape: 'square', colour: 'green' }, { kind: 'item', shape: 'triangle~thin', colour: 'green' }] } },
@@ -17499,7 +17499,7 @@ function COUNTING_MODULES() { return [
         { say: 'Look around you for shapes. This round clock is a circle, with no corners at all.', show: { kind: 'pair', a: { kind: 'clock', hour: 3, minute: 0 }, b: { kind: 'shape', name: 'circle' } } },
         { say: 'This door is a rectangle, with two long sides and two short sides.', show: { kind: 'pair', a: { kind: 'icon', name: 'door' }, b: { kind: 'shape', name: 'rectangle' } } },
         { say: 'This window is a square, with all four sides the same length.', show: { kind: 'pair', a: { kind: 'icon', name: 'window' }, b: { kind: 'shape', name: 'square' } } },
-        { say: 'Now you try with a grown-up. Find a rectangle near you, and touch each corner as you count. Then find a circle, and look for a corner.', show: { kind: 'pair', a: { kind: 'shape', name: 'rectangle' }, b: { kind: 'shape', name: 'circle' } } },
+        { say: 'Now you try with a grown-up. Find a rectangle near you, a shape with square corners, and touch each corner as you count. Then find a circle, a shape with no corners.', show: { kind: 'pair', a: { kind: 'shape', name: 'rectangle' }, b: { kind: 'shape', name: 'circle' } } },
       ],
     },
     sources: ['Aligned with Texas TEKS K.6A (identify two-dimensional shapes, including circles, triangles, rectangles, and squares as special rectangles), K.6D (identify attributes of two-dimensional shapes using informal and formal geometric language interchangeably) and K.6E in part (classify and sort a variety of regular and irregular two- and three-dimensional figures regardless of orientation or size; this lesson teaches sorting two-dimensional shapes, thin, turned, tall, small and leaning ones among them, by their sides and corners, and leaves out three-dimensional figures, which Solid shapes sorts) and Common Core K.G.A.2 and K.G.B.4 in part (analyze and compare two- and three-dimensional shapes, describing their similarities and differences; this lesson teaches comparing flat shapes by their sides and corners, and leaves out solid shapes).'],
@@ -17518,25 +17518,25 @@ function COUNTING_MODULES() { return [
       // Pass QQ (engineer KC7, reader KRB's row 8). In plain terms: the rectangle, the one shape of K.6A it never traced, joins them, and the
       // new idea is that a line which comes all the way back is closed, so a child thinks which way the finger goes next and tells a shape
       // from its trace alone, in two question kinds beside the tracing (three traces and two of those a round).
-      paragraphs: ['A shape is a line that comes back to where it started. To trace one, start at the dot and go all the way around until you are back at the dot.', 'Turn at each corner. A square and a rectangle turn at four corners and a triangle at three, while a circle curves the whole way around with no corners. A star goes out to five points, and a heart has two round bumps and one point.', 'Go slowly and keep your finger on the line. When the line comes all the way back, the shape is closed. If the line stops early, the shape has a gap and is not finished.'],
+      paragraphs: ['A flat shape you can trace is a line that comes back to where it started. To trace one, start at the dot and go all the way around until you are back at the dot.', 'Look for the corners. A square and a rectangle have four and a triangle has three, counting the one at the dot, while a circle curves the whole way around with no corners. A star goes out to five points, and a heart has two round bumps and one point.', 'Go slowly and keep your finger on the line. When the line comes all the way back, the shape is closed. If the line stops early, the shape has a gap and is not finished.'],
       keyIdea: 'Start at the dot and go all the way around, back to the dot. Then the shape is closed.',
       example: { kind: 'trace', text: 'shape-square', caption: 'Across, down, back across and up, back to the dot. That is a square.' },
       script: [
         { say: 'Watch the circle. Start at the dot at the top, go around to the left, and come all the way back to the dot. A circle has no corners.', show: { kind: 'trace', text: 'shape-circle' } },
-        { say: 'Now the square. Start at the dot, go across the top, down the side, back across the bottom, and up to the dot. It turns at four corners.', show: { kind: 'trace', text: 'shape-square' } },
-        { say: 'The rectangle starts at the dot too. Go across the long top, down the short side, back across the long bottom, and up to the dot. It turns at four corners, like the square, with two sides longer.', show: { kind: 'trace', text: 'shape-rectangle' } },
-        { say: 'The triangle starts at the dot at the top. Slide down the side, go across the bottom, and go back up to the dot. It turns at three corners.', show: { kind: 'trace', text: 'shape-triangle' } },
+        { say: 'Now the square. Start at the dot, go across the top, down the side, back across the bottom, and up to the dot. It has four corners, counting the one at the dot.', show: { kind: 'trace', text: 'shape-square' } },
+        { say: 'The rectangle starts at the dot too. Go across the long top, down the short side, back across the long bottom, and up to the dot. It has four corners too, and two of its sides are longer.', show: { kind: 'trace', text: 'shape-rectangle' } },
+        { say: 'The triangle starts at the dot at the top. Slide down the side, go across the bottom, and go back up to the dot. It has three corners, counting the one at the dot.', show: { kind: 'trace', text: 'shape-triangle' } },
         { say: 'A star has five points. Start at the top point, go out to every point and back in between them, and end at the dot.', show: { kind: 'trace', text: 'shape-star' } },
         { say: 'A heart starts at the dot at its bottom point. Go up and around one bump, dip down in the middle, go around the other bump and back down to the point.', show: { kind: 'trace', text: 'shape-heart' } },
         { say: 'Every shape ends back at the dot where it started. When the line comes all the way back, the shape is closed. Watch the square close.', show: { kind: 'trace', text: 'shape-square' } },
-        { say: 'This square has its bottom side missing, so it has a gap and it is not closed. One more side would close it.', show: { kind: 'sticks', show: 'gap-square-short' } },
+        { say: 'This square has its bottom side missing, so it has a gap and it is not closed. The short stick below it would close it.', show: { kind: 'sticks', show: 'gap-square-short' } },
         { say: 'You trace a rectangle. Where does your finger go first? Across the long top. Where does your finger go next? Down the short side.', show: { kind: 'trace', text: 'shape-rectangle' } },
         { say: 'You trace a triangle. You go down the side, then across the bottom. Where does your finger go to close the triangle? Up to the dot.', show: { kind: 'trace', text: 'shape-triangle' } },
-        { say: 'You trace a shape, and your finger goes all the way around and never turns a corner. Which shape did you trace? The circle.', show: { kind: 'trace', text: 'shape-circle' } },
+        { say: 'You trace a shape. Your line curves all the way around, with no corners. Which shape did you trace? The circle.', show: { kind: 'trace', text: 'shape-circle' } },
         { say: 'Now you try with a grown-up. Draw a big rectangle in the air with one finger, and stop right where you started. Then it is closed.', show: { kind: 'trace', text: 'shape-rectangle' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.6F in part (create two-dimensional shapes using a variety of materials and drawings; this lesson teaches tracing a circle, a square, a rectangle, a triangle, a star and a heart, and leaves out drawing them with no line to follow and making them from other materials) and K.6A in part (identify two-dimensional shapes, including circles, triangles, rectangles, and squares as special rectangles; this lesson teaches naming the circle, the square, the rectangle and the triangle as it traces them, and leaves out squares as special rectangles, which Shapes teaches), and Common Core K.G.A.2 and K.G.B.5 (drawing shapes).'],
+    sources: ['Aligned with Texas TEKS K.6F in part (create two-dimensional shapes using a variety of materials and drawings; this lesson teaches tracing a circle, a square, a rectangle, a triangle, a star and a heart, and leaves out drawing them with no line to follow and making them from other materials) and K.6A in part (identify two-dimensional shapes, including circles, triangles, rectangles, and squares as special rectangles; this lesson teaches naming the circle, the square, the rectangle and the triangle as it traces them, and leaves out squares as special rectangles, which Shapes teaches), and Common Core K.G.A.2 (correctly name shapes regardless of their orientations or overall size) and K.G.B.5 in part (model shapes in the world by building shapes from components (e.g., sticks and clay balls) and drawing shapes; this lesson teaches tracing shapes on a line, and leaves out building shapes from components and drawing them with no line to follow).'],
     generators: ['ktr-trace-shape', 'ktr-trace-shape', 'ktr-trace-shape', 'ktr-which-shape', 'ktr-next-line'],
   },
   {
@@ -17610,7 +17610,7 @@ function COUNTING_MODULES() { return [
   },
   {
     id: 'longer-and-heavier',
-    order: 19,
+    order: 17,
     title: 'Longer and taller',
     tagline: 'Length, height, and a fair start',
     requires: ['comparing-numbers'],
@@ -17619,25 +17619,26 @@ function COUNTING_MODULES() { return [
       // lines, so weight and capacity moved to a lesson of their own, Heavier and holds more, the next one, and this one keeps length and height. A
       // child who has lined two things up in pre-K now meets two that do not start together: a ribbon that starts farther along, slid back to
       // the line, and a tower on a box, the box taken away. The module id stays, so nobody's record is lost.
-      paragraphs: ['There is more than one way to be bigger, so we say which way we mean. Length is how long a thing is from end to end, and height is how tall it stands from the floor up. We can measure both. We do not measure a color.', 'To compare two lengths, start both things at the same line. The longer one reaches farther, the shorter one stops sooner, and two that end together are the same length. If one starts farther along, its end fools us, so slide it back to the line first.', 'To compare two heights, stand both things on the same floor. The taller one reaches higher. A box under a tower lifts it up, but it does not make the tower taller, so take the box away first.'],
+      paragraphs: ['There is more than one way to measure a thing, so we say which way we mean. Length is how long a thing is from end to end, and height is how tall it stands from the floor up. We can measure both. We do not measure a color.', 'To compare two lengths, start both things at the same line. The longer one reaches farther, the shorter one stops sooner, and two that end together are the same length. If one starts farther along, its end fools us, so slide it back to the line first.', 'To compare two heights, stand both things on the same floor. The taller one reaches higher. A box under a tower lifts it up, but it does not make the tower taller, so take the box away first.'],
       keyIdea: 'Start both things at the same place, and then look at where they end. Longer reaches farther, and taller reaches higher.',
       example: { kind: 'lay', show: 'h.4.8.0.0', caption: 'Both ribbons start at the same line. The orange ribbon reaches farther, so it is longer.' },
       script: [
-        { say: 'There is more than one way to be bigger, so we say which way we mean. One way is length. Length is how long a ribbon is, from end to end.', show: { kind: 'lay', show: 'h.7' } },
-        { say: 'Here are two ribbons, and both start at the same line. The orange ribbon reaches farther, so it is longer.', show: { kind: 'lay', show: 'h.4.8.0.0' } },
-        { say: 'Now the orange ribbon stops sooner than the blue ribbon, so the orange one is shorter.', show: { kind: 'lay', show: 'h.9.5.0.0' } },
+        { say: 'There is more than one way to measure a thing, so we say which way we mean. One way is length. Length is how long a ribbon is, from end to end.', show: { kind: 'lay', show: 'h.7' } },
+        { say: 'Here are two ribbons, and both start at the same line. Which ribbon is longer? The orange ribbon reaches farther, so it is longer.', show: { kind: 'lay', show: 'h.4.8.0.0' } },
+        { say: 'Which ribbon is shorter now? The orange ribbon stops sooner than the blue ribbon, so the orange one is shorter.', show: { kind: 'lay', show: 'h.9.5.0.0' } },
         { say: 'These two ribbons start together, and they end together. They are the same length.', show: { kind: 'lay', show: 'h.6.6.0.0' } },
+        { say: 'Now there are two pictures. In which picture is the orange ribbon longer? In the bottom one. There the orange ribbon goes past the end of the blue ribbon.', show: { kind: 'pair', stack: true, a: { kind: 'lay', show: 'h.7.4.0.0', size: 190 }, b: { kind: 'lay', show: 'h.4.7.0.0', size: 190 } } },
         { say: 'Look out! The orange ribbon starts farther along, so its end fools us. This is not a fair start.', show: { kind: 'lay', show: 'h.7.5.0.4' } },
-        { say: 'Slide the orange ribbon back to the line. Now the start is fair, and we can tell. The blue ribbon is longer.', show: { kind: 'lay', show: 'h.7.5.0.0' } },
-        { say: 'Another way to be bigger is height. Height is how tall a tower stands. Both towers stand on the floor, and the orange tower reaches higher, so it is taller.', show: { kind: 'lay', show: 'v.4.7.0.0' } },
+        { say: 'Slide the orange ribbon back to the line. This picture shows a fair start, so now we can tell. The blue ribbon is longer.', show: { kind: 'lay', show: 'h.7.5.0.0' } },
+        { say: 'Another way to measure is height. Height is how tall a tower stands. Which tower is taller? Both stand on the floor, and the orange tower reaches higher, so it is taller.', show: { kind: 'lay', show: 'v.4.7.0.0' } },
         { say: 'Now the blue tower stands on a box. The box lifts it up, so it reaches higher. Is it taller? No, because the box is not part of the tower.', show: { kind: 'lay', show: 'v.4.6.3.0' } },
         { say: 'Take the box away, so both towers stand on the floor. The orange tower is taller, and the blue tower is shorter.', show: { kind: 'lay', show: 'v.4.6.0.0' } },
-        { say: 'How long is the ribbon? That asks about its length. How tall is the tower? That asks about its height. We can measure both of those.', show: { kind: 'pair', a: { kind: 'lay', show: 'h.7' }, b: { kind: 'lay', show: 'v.5' } } },
+        { say: 'Omar asks how long the ribbon is. What does he want to find out? Its length. Then he asks how tall the tower is. That asks about its height. We can measure both of those.', show: { kind: 'pair', a: { kind: 'lay', show: 'h.7' }, b: { kind: 'lay', show: 'v.5' } } },
         { say: 'What color is the ribbon? That is a good question too, but a color is not a size, so we do not measure it.', show: { kind: 'lay', show: 'h.6' } },
         { say: 'Your turn. Find two ribbons or two strings with a grown-up. Start them at the same place, and say which one is longer and how you know.', show: { kind: 'lay', show: 'h.8.6.0.0' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.7A in part (give an example of a measurable attribute of a given object, including length, capacity, and weight; this lesson teaches length and height, and leaves capacity and weight to Heavier and holds more, and the child saying an example aloud to a grown-up beside the screen) and K.7B in part (compare two objects with a common measurable attribute to see which object has more of/less of the attribute and describe the difference; this lesson compares two objects by length and by height, and leaves the child describing the difference aloud to a grown-up beside the screen), and Common Core K.MD.A.1 in part (describe measurable attributes of objects, such as length or weight; describe several measurable attributes of a single object; this lesson teaches length and height, and leaves out weight and several attributes of one object) and K.MD.A.2 (directly compare two objects with a measurable attribute in common, to see which object has "more of"/"less of" the attribute, and describe the difference).'],
+    sources: ['Aligned with Texas TEKS K.7A in part (give an example of a measurable attribute of a given object, including length, capacity, and weight; this lesson teaches length and height, and leaves capacity and weight to Heavier and holds more, and the child saying an example aloud to a grown-up beside the screen) and K.7B in part (compare two objects with a common measurable attribute to see which object has more of/less of the attribute and describe the difference; this lesson compares two objects by length and by height, and leaves the child describing the difference aloud to a grown-up beside the screen), and Common Core K.MD.A.1 in part (describe measurable attributes of objects, such as length or weight; describe several measurable attributes of a single object; this lesson teaches length and height, and leaves out weight and several attributes of one object) and K.MD.A.2 in part (directly compare two objects with a measurable attribute in common, to see which object has "more of"/"less of" the attribute, and describe the difference; this lesson compares two objects by length and by height, and leaves out the child describing the difference aloud).'],
     generators: ['kl-lined-up', 'kl-start-apart', 'kl-on-a-box', 'kl-fair-start', 'kl-show-me', 'kl-find-out'],
   },
   {
@@ -17647,7 +17648,7 @@ function COUNTING_MODULES() { return [
     // short tub), and which way of finding out fits which question. The things, their weights and what each container holds are the pre-K
     // lessons' own (OK1_THINGS and OJ1_POTS), so no weight or amount is written here.
     id: 'heavier-and-holds-more',
-    order: 20,
+    order: 18,
     title: 'Heavier and holds more',
     tagline: 'Weight, and how much a thing holds',
     requires: ['longer-and-heavier'],
@@ -17658,10 +17659,10 @@ function COUNTING_MODULES() { return [
       pictures: [{ serial: 'P21', alt: 'A feather in one hand and a rock in the other', step: 0 }, { serial: 'P22', alt: 'A small glass beside a big bucket of water', step: 8 }, { serial: 'P324', alt: 'A small girl with curly black hair in one high puff with a yellow band and warm brown skin in a sky-blue t-shirt, standing at a low classroom table and pouring water from a tall thin clear vase into a short wide clear tub, her teacher standing right beside her and steadying the tub with both hands, a man with short black hair, a trimmed black beard and deep brown skin in a maroon sweater vest over a white shirt, both looking at the water and smiling', step: 10 }],
       script: [
         { say: 'Weight is how heavy a thing is. You cannot see weight, but you can feel it. Hold a feather in one hand and a rock in the other, and the rock pulls your hand down more.', show: { kind: 'weigh', show: ['feather', 'rock'] } },
-        { say: 'A balance can show us too. The side with the rock goes down, so the rock is heavier. The side with the feather goes up, so the feather is lighter.', show: { kind: 'weigh', on: ['rock', 'feather'] } },
+        { say: 'A balance can show us too. Which is heavier? The side with the rock goes down, so the rock is heavier. The side with the feather goes up, so the feather is lighter.', show: { kind: 'weigh', on: ['rock', 'feather'] } },
         { say: 'When the two sides of a balance stay level, the two things weigh the same. The red block and the blue block weigh the same.', show: { kind: 'weigh', on: ['redblock', 'blueblock'] } },
-        { say: 'Bigger is not always heavier. The beach ball is bigger than the bucket of sand, but the balance shows that the bucket of sand is heavier.', show: { kind: 'weigh', on: ['beachball', 'sand'] } },
-        { say: 'The box is bigger than the brick too, but the brick goes down. So ask the balance, not your eyes.', show: { kind: 'weigh', on: ['box', 'brick'] } },
+        { say: 'Bigger is not always heavier. Which one is bigger? The beach ball is bigger than the bucket of sand. Which one is heavier? The bucket of sand goes down, so it is heavier.', show: { kind: 'weigh', on: ['beachball', 'sand'] } },
+        { say: 'The box is bigger than the rock too, but the rock goes down. So ask the balance, not your eyes.', show: { kind: 'weigh', on: ['box', 'rock'] } },
         { say: 'Sometimes the bigger one is heavier. The sponge is bigger than the leaf, and the sponge goes down on the balance. The leaf goes up, so the leaf is lighter.', show: { kind: 'weigh', on: ['leaf', 'sponge'] } },
         { say: 'Two balances can put three things in order. The brick is heavier than the can, and the can is heavier than the crayon. So the brick is the heaviest of the three.', show: { kind: 'weigh', scales: ['brick.can.left', 'can.crayon.left'] } },
         { say: 'Which one is the lightest of the three? The crayon goes up beside the can, and the can goes up beside the brick. So the balance says the crayon is the lightest.', show: { kind: 'weigh', scales: ['brick.can.left', 'can.crayon.left'] } },
@@ -17670,18 +17671,18 @@ function COUNTING_MODULES() { return [
         { say: 'Taller does not always hold more. The vase is taller than the tub, but water from the vase leaves room in the tub. So the vase is taller, and the tub holds more.', show: { kind: 'hold', pour: ['vase', 'tub'] } },
         { say: 'Now fill the tub, and pour it into the vase. The water spills over the top, so the vase has less room inside.', show: { kind: 'hold', pour: ['tub', 'vase'] } },
         { say: 'Pour the glass into the bowl. The water fills the bowl right to the top, and none spills. They hold the same.', show: { kind: 'hold', pour: ['glass', 'bowl'] } },
-        { say: 'Now pour the pot into the bucket. There is still room in the bucket, so the bucket holds more, and the pot has less room inside.', show: { kind: 'hold', pour: ['pot', 'bucket'] } },
-        { say: 'One bucket has a height, a weight and a capacity. There are so many ways to be bigger! So always say which way you mean.', show: { kind: 'hold', show: ['bucket-empty'] } },
-        { say: 'Then choose how to find out about a bucket and a pot. Which is taller? Stand them side by side. Which is heavier? Put them on a balance. Which holds more? Fill one and pour.', show: { kind: 'hold', show: ['bucket-empty', 'pot-empty'] } },
+        { say: 'Two pours can put three things in order. The pot holds more than the glass, and the bucket holds more than the pot. So the bucket holds the most of the three, and the glass holds the least.', show: { kind: 'pair', a: { kind: 'hold', pour: ['glass', 'pot'] }, b: { kind: 'hold', pour: ['pot', 'bucket'] } } },
+        { say: 'One bucket has a height, a weight and a capacity. When Leila lifts it, what does she want to find out? How heavy it is. There are many ways to measure one thing, so say which way you mean.', show: { kind: 'hold', show: ['bucket-empty'] } },
+        { say: 'Leila has a bucket and a pot. What should she do to find out which is taller? Stand them side by side. Which is heavier? Put them on a balance. Which holds more? Fill one and pour.', show: { kind: 'hold', show: ['bucket-empty', 'pot-empty'] } },
         { say: 'Your turn. Hold a rock in one hand and a crayon in the other, and tell a grown-up which is heavier. Then find two cups, and pour to see which holds more.', show: { kind: 'weigh', show: ['rock', 'crayon'] } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.7A in part (give an example of a measurable attribute of a given object, including length, capacity, and weight; this lesson teaches capacity and weight, and leaves length to Longer and taller, and the child saying an example aloud to a grown-up beside the screen) and K.7B in part (compare two objects with a common measurable attribute to see which object has more of/less of the attribute and describe the difference; this lesson compares two objects by weight and by capacity, and leaves the child describing the difference aloud to a grown-up beside the screen), and Common Core K.MD.A.1 (describe measurable attributes of objects, such as length or weight; describe several measurable attributes of a single object) and K.MD.A.2 (directly compare two objects with a measurable attribute in common, to see which object has "more of"/"less of" the attribute, and describe the difference).'],
+    sources: ['Aligned with Texas TEKS K.7A in part (give an example of a measurable attribute of a given object, including length, capacity, and weight; this lesson teaches capacity and weight, and leaves length to Longer and taller, and the child saying an example aloud to a grown-up beside the screen) and K.7B in part (compare two objects with a common measurable attribute to see which object has more of/less of the attribute and describe the difference; this lesson compares two objects by weight and by capacity, and leaves the child describing the difference aloud to a grown-up beside the screen), and Common Core K.MD.A.1 in part (describe measurable attributes of objects, such as length or weight; describe several measurable attributes of a single object; this lesson teaches weight and capacity and names three attributes of one bucket, and leaves out length, which Longer and taller teaches, and the child describing them aloud) and K.MD.A.2 in part (directly compare two objects with a measurable attribute in common, to see which object has "more of"/"less of" the attribute, and describe the difference; this lesson compares two objects by weight and by capacity, and leaves out the child describing the difference aloud).'],
     generators: ['kw-balance', 'kw-three', 'kw-pour', 'kw-two-ways', 'kw-find-out', 'kw-how'],
   },
   {
     id: 'sorting',
-    order: 17,
+    order: 19,
     title: 'Sorting',
     tagline: 'Same things, new rule, new groups',
     requires: ['shapes'],
@@ -17702,7 +17703,7 @@ function COUNTING_MODULES() { return [
         { say: 'A thing belongs when it fits the rule. The rule for this group is red. A red circle, a red square and a red triangle all belong, because the shape does not matter.', show: { kind: 'sorted', show: 'rc.rs.rt' } },
         { say: 'Which one does not belong? Three of these are circles, and one is a square. The square does not belong, even though its color is blue like one of the circles.', show: { kind: 'sorted', show: 'rc.bc.yc.bs' } },
         { say: 'After we sort, we count each group. Four squares. One, two, three, four. Five circles. One, two, three, four, five.', show: { kind: 'sorted', show: 'bs.rs.bs.ys+rc.rc.bc.yc.rc' } },
-        { say: 'You say five after four, so five is more. The circle group has more, and the square group has fewer. If both counts stop at one number, they are the same.', show: { kind: 'sorted', show: 'bs.rs.bs.ys+rc.rc.bc.yc.rc' } },
+        { say: 'Which group has more? You say five later than four, so five is more. The circle group has more, and the square group has fewer. If both counts stop at the same number, they are the same.', show: { kind: 'sorted', show: 'bs.rs.bs.ys+rc.rc.bc.yc.rc' } },
         { say: 'How many groups are there? Count the groups, not the things. The circles are one, the squares are two, and the triangles are three. That is three groups.', show: { kind: 'sorted', show: 'rc.bc+bs.ys+yt.rt' } },
         { say: 'Your turn. Find some socks, blocks or toys with a grown-up. Sort them, say your rule, and then sort the same ones a new way, as we did with the circles and squares.', show: { kind: 'sorted', show: 'rc.bs.bc.rs' } },
       ],
@@ -17722,25 +17723,25 @@ function COUNTING_MODULES() { return [
       // Pass QQ (engineer KC7, reader KRB's row 12). In plain terms: pre-K 3 sorted balls, blocks, cans and cones by what they do; here each
       // gets its name from its parts, a box shows that flat sides mean sliding and not rolling, real things are named beside the drawn
       // solids, and the flat parts are traced, a circle, a square, a rectangle and a triangle.
-      paragraphs: ['Some shapes are flat, like a circle drawn on paper. Others are solid, things you can pick up and hold.', 'A ball is a sphere, round all over, so it rolls every way. A block is a cube, with six flat square sides, so it stacks but does not roll. A can is a cylinder, which rolls on its side and stacks on its flat ends. An ice cream cone is shaped like a cone, with a point at one end and a flat circle at the other. A box has flat sides all around, so it slides and does not roll.', 'The flat parts of a solid are flat shapes. Trace around the end of a can and you draw a circle, and trace around a side of a block and you draw a square. The long front of a box is a rectangle, and the front of a tent is a triangle.'],
+      paragraphs: ['Some shapes are flat, like a circle drawn on paper. Others are solid, things you can pick up and hold.', 'A ball is a sphere, round all over, so it rolls every way. A block is a cube, with six flat square sides, so it stacks but does not roll. A can is a cylinder, which rolls on its side and stacks on its flat ends. A cone has a point at one end and a flat circle at the other, and a play cone and a party hat are shaped like one. A box has flat sides all around, so it slides and does not roll.', 'The flat parts of a solid are flat shapes. Trace around the end of a can and you draw a circle, and trace around a side of a block and you draw a square. The long front of a box is a rectangle, and the front of a tent is a triangle.'],
       keyIdea: 'Solid shapes are things you can hold, like a sphere, a cube, a cylinder and a cone. Their flat parts are flat shapes.',
       example: { kind: 'solid', name: 'sphere', caption: 'A ball is a sphere.' },
       pictures: [{ serial: 'P23', alt: 'A circle drawn on paper beside a real ball', step: 0 }],
       script: [
         { say: 'A circle is flat, like a drawing on paper. A ball is a solid shape, a thing you can pick up and hold.', show: { kind: 'pair', a: { kind: 'shape', name: 'circle' }, b: { kind: 'solid', name: 'sphere' } } },
-        { say: 'This ball is a sphere. It is round all over, with no flat part, so it rolls every way and never stacks.', show: { kind: 'pair', a: { kind: 'real', show: ['ball'] }, b: { kind: 'solid', name: 'sphere' } } },
+        { say: 'This ball is a sphere. It is round all over, with no flat part, so it rolls every way and never stacks. A beach ball is a sphere too.', show: { kind: 'pair', a: { kind: 'real', show: ['ball', 'beachball'] }, b: { kind: 'solid', name: 'sphere' } } },
         { say: 'This block is a cube. Every side of it is a flat square, so it stacks and slides, but it does not roll.', show: { kind: 'pair', a: { kind: 'real', show: ['block'] }, b: { kind: 'solid', name: 'cube' } } },
         { say: 'This can is a cylinder. It has a curved side and two flat circles, one at each end. It rolls on its side, and it stacks on its end.', show: { kind: 'pair', a: { kind: 'real', show: ['can'] }, b: { kind: 'solid', name: 'cylinder' } } },
-        { say: 'An ice cream cone is shaped like a cone. A cone has a point at one end and a flat circle at the other. On its side, it rolls around in a circle.', show: { kind: 'solid', name: 'cone' } },
+        { say: 'This play cone is shaped like a cone. A cone has a point at one end and a flat circle at the other. On its side, it rolls around in a circle.', show: { kind: 'pair', a: { kind: 'real', show: ['playcone'] }, b: { kind: 'solid', name: 'cone' } } },
         { say: 'A box has flat sides all around, like a cube, so it slides and does not roll. Some of its sides are longer.', show: { kind: 'solid', name: 'box' } },
         { say: 'Can this shape roll? Look for a curved side. The cylinder has one, so yes, it rolls. The cube has flat sides only, so no, it slides.', show: { kind: 'pair', a: { kind: 'solid', name: 'cylinder' }, b: { kind: 'solid', name: 'cube' } } },
-        { say: 'What solid shape is this party hat? It has a point at the top and a flat circle at the bottom, so it is a cone.', show: { kind: 'real', show: ['hat'] } },
+        { say: 'What solid shape is this party hat? It has a point at the top and a round edge at the bottom, so it is shaped like a cone.', show: { kind: 'real', show: ['hat'] } },
         { say: 'Which thing is a cylinder, the drum or the present? The drum. It has two flat round ends. The present has flat square sides, so it is a cube.', show: { kind: 'real', show: ['drum', 'present'] } },
         { say: 'Is this shape flat or solid? You can pick up a cube and hold it, so it is solid. A square is like a drawing on paper, so it is flat.', show: { kind: 'pair', a: { kind: 'solid', name: 'cube' }, b: { kind: 'shape', name: 'square' } } },
         { say: 'Solid shapes have flat parts. Trace around the flat end of a can and you draw a circle.', show: { kind: 'pair', a: { kind: 'solid', name: 'cylinder' }, b: { kind: 'shape', name: 'circle' } } },
         { say: 'Trace around one flat side of a block. What flat shape do you draw? You draw a square.', show: { kind: 'pair', a: { kind: 'solid', name: 'cube' }, b: { kind: 'shape', name: 'square' } } },
         { say: 'Trace around the long front of a box and you draw a rectangle.', show: { kind: 'pair', a: { kind: 'solid', name: 'box' }, b: { kind: 'shape', name: 'rectangle' } } },
-        { say: 'This solid shape looks like a tent, and grown-ups call it a prism. Trace around its front and you draw a triangle.', show: { kind: 'pair', a: { kind: 'solid', name: 'prism' }, b: { kind: 'shape', name: 'triangle' } } },
+        { say: 'This solid shape looks like a tent, and grown-ups call it a triangular prism. Trace around its front and you draw a triangle.', show: { kind: 'pair', a: { kind: 'solid', name: 'prism' }, b: { kind: 'shape', name: 'triangle' } } },
         { say: 'Here is a riddle. I roll on my side, and I stack on my end. Which solid shape am I? A cylinder!', show: { kind: 'solid', name: 'cylinder' } },
         { say: 'Now you try with a grown-up. Find a can and a box, and see which one rolls. Then trace around the end of the can.', show: { kind: 'pair', a: { kind: 'solid', name: 'cylinder' }, b: { kind: 'solid', name: 'box' } } },
       ],
@@ -17908,7 +17909,7 @@ function COUNTING_MODULES() { return [
   },
   {
     id: 'picture-graphs-k',
-    order: 18,
+    order: 20,
     title: 'Picture graphs',
     tagline: 'Show what you counted, then see which has more',
     requires: ['sorting'],
@@ -17918,7 +17919,10 @@ function COUNTING_MODULES() { return [
       // one picture for each thing so the graph outlives the things, and the conclusions a five-year-old draws are more,
       // fewer, the same, how many in each row, how many in all, how many more, and the most and fewest of three rows. Since pass QQ
       // (engineer KC8) a line says one of them at a time, matching the rows and counting on among them, and the last is a turn with a grown-up.
-      paragraphs: ['After we sort things and count them, we can show the counts in a graph. A graph lets you see which group has more without counting again. First, a real-object graph. Put the real things on a mat of same-size squares, one thing in each square. The balls go in one row and the teddy bears in another, both rows starting at the same end, so you can see which row is longer. With one thing in each square, the row that reaches farther has more.', 'Now a picture graph. Draw one picture for each thing, all the same size, one for each ball and one for each bear. The graph stays even after the toys are put away.', 'A graph answers questions. How many balls? Three. Which has fewer? The bears, because two is fewer than three. There is one more ball than bears, because three is one more than two. How many toys in all? Three and two make five.', 'A graph can have three rows. This week had four sunny days, two rainy days and one snowy day. The sunny row is the longest, so sunny days were the most, and snowy days were the fewest.'],
+      // Its fix round (fixer FQ3, RQ3's S17 and S18) steps past pre-K 4's Reading a picture graph, which already reads a row's count and the row
+      // with the most: here a child turns a tray of shapes into its graph, doubts a graph that fools the eye, says how many fewer, adds three
+      // rows, and draws a conclusion that takes two facts. The graphs of shapes are the tray's own drawing (kind sorted, qq8GraphRead).
+      paragraphs: ['After we sort things and count them, we can show the counts in a graph. A graph lets you see which group has more without counting again. First, a real-object graph. Put the real things on a mat of same-size squares, one thing in each square. The balls go in one row and the teddy bears in another, both rows starting at the same end, so you can see which row is longer. With one thing in each square, the row that reaches farther has more.', 'Now a picture graph. Draw one picture for each thing, all the same size, one for each ball and one for each bear. The graph stays even after the toys are put away.', 'A graph answers questions. How many balls? Three. Which has fewer? The bears, because two is fewer than three. There is one fewer bear than balls, because one ball has no partner. How many toys in all? Three and two make five.', 'A graph can fool us. If one row starts farther along, or its pictures are bigger, that row looks longer than it is. We can trust a graph whose rows start at the same line, with every picture the same size.', 'A graph can have three rows. This week had four sunny days, two rainy days and one snowy day. The sunny row is the longest, so sunny days were the most, and snowy days were the fewest.'],
       keyIdea: 'A real-object graph puts one real thing in each same-size square, in rows. A picture graph draws one picture for each thing. With one thing in each same-size space, the longer row has more.',
       example: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }], caption: 'Three balls and two teddy bears. The ball row is longer, so there are more balls.' },
       script: [
@@ -17926,19 +17930,23 @@ function COUNTING_MODULES() { return [
         { say: 'First, a real-object graph. Put the real things on a mat of same-size squares, one thing in each square.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
         { say: 'The balls go in one row and the teddy bears in another. Both rows start at the same end, so you can see which row is longer.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
         { say: 'With one thing in each square, the longer row has more, and the shorter row has fewer. The ball row reaches farther, so there are more balls. The teddy bear row stops sooner.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
-        { say: 'A graph answers questions. How many balls are there? Count the ball row. One, two, three. How many teddy bears are there? One, two.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
-        { say: 'How many more balls than teddy bears are there? Match them, one ball with one bear. One ball has no partner, so there is one more ball.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
+        { say: 'How many fewer teddy bears than balls are there? Match them, one bear with one ball. One ball has no partner, so there is one fewer bear, and there is one more ball.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
         { say: 'How many toys are there in all? In all means both rows together. Start with the three balls, and count on for the bears. Four, five. That makes five toys in all.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
         { say: 'Now a picture graph. Draw one picture for each thing, all the same size, one for each ball and one for each bear.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
-        { say: 'When the real balls and bears are put away, the real-object graph is gone. The picture graph is still there.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
+        { say: 'When the real balls and bears are put away, the real-object graph is gone. What kind of graph is still there? A picture graph, because it is drawn.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
+        { say: 'Zara has a tray of circles and squares, and she wants a picture graph. How many pictures go in the circle row? Count the circles. One, two, three, four. The square row gets two.', show: { kind: 'sorted', show: 'bc.ys.bc.bc.ys.bc' } },
+        { say: 'Which graph shows Zara\'s circles and squares? The top one, with four circles and two squares. The bottom one has the numbers turned around.', show: { kind: 'pair', stack: true, a: { kind: 'sorted', show: 'graph.bc4.ys2', size: 180 }, b: { kind: 'sorted', show: 'graph.bc2.ys4', size: 180 } } },
+        { say: 'Look out! This square row starts farther along, so it only looks longer. Are there more circles or more squares? Count each row. More circles, because four is more than three.', show: { kind: 'sorted', show: 'graph.bc4.ys3o2' } },
+        { say: 'Which graph can we trust? The top one. Its circles and triangles start at the same line, and they are all the same size. The bottom one has bigger triangles, so its ends can fool us.', show: { kind: 'pair', stack: true, a: { kind: 'sorted', show: 'graph.bc4.rt3', size: 180 }, b: { kind: 'sorted', show: 'graph.bc4.rt3g', size: 180 } } },
         { say: 'A graph can have three rows. This week had four sunny days, two rainy days and one snowy day.', show: { kind: 'picto', rows: [{ icon: 'sun', count: 4 }, { icon: 'rain', count: 2 }, { icon: 'snow', count: 1 }] } },
-        { say: 'The sunny row is the longest, so sunny days were the most. The snowy row is the shortest, so snowy days were the fewest.', show: { kind: 'picto', rows: [{ icon: 'sun', count: 4 }, { icon: 'rain', count: 2 }, { icon: 'snow', count: 1 }] } },
+        { say: 'How many days are there in all? Start with the four sunny days, and count on through the other two rows. Five, six, seven. That makes seven days in all.', show: { kind: 'picto', rows: [{ icon: 'sun', count: 4 }, { icon: 'rain', count: 2 }, { icon: 'snow', count: 1 }] } },
+        { say: 'What does this graph tell us? The sunny row is the longest, and the snowy row is the shortest. Sunny days were the most, and snowy days were the fewest.', show: { kind: 'picto', rows: [{ icon: 'sun', count: 4 }, { icon: 'rain', count: 2 }, { icon: 'snow', count: 1 }] } },
         { say: 'Your turn. Sort some toys with a grown-up, and line them up in rows that start at the same end. Then say which row has more, and how many there are in all.', show: { kind: 'picto', rows: [{ icon: 'block', count: 4 }, { icon: 'ball', count: 3 }] } },
       ],
       pictures: [{ serial: 'P44', step: 1, alt: 'Two rows of toys on a mat of same-size squares, one toy in each square, three balls in one row and two teddy bears in a shorter row, both rows starting at the same edge' }],
     },
-    sources: ['Aligned with Texas TEKS K.8B in part (use data to create real-object and picture graphs; this lesson teaches how a real-object graph and a picture graph are made, one thing or one picture for each, and leaves out making one) and K.8C (draw conclusions from real-object and picture graphs), and Common Core 1.MD.C.4 (organize, represent, and interpret data with up to three categories; ask and answer questions about the total number of data points, how many in each category, and how many more or less are in one category than in another), which Common Core places in grade 1.'],
-    generators: ['kg-which-more', 'kg-how-many', 'kg-in-all', 'kg-most-three', 'kg-make-graph'],
+    sources: ['Aligned with Texas TEKS K.8B in part (use data to create real-object and picture graphs; this lesson teaches how a real-object graph and a picture graph are made, one thing or one picture for each, and choosing the graph that shows a tray of shapes, and leaves out the child making a graph of their own) and K.8C (draw conclusions from real-object and picture graphs), and Common Core 1.MD.C.4 (organize, represent, and interpret data with up to three categories; ask and answer questions about the total number of data points, how many in each category, and how many more or less are in one category than in another), which Common Core places in grade 1.'],
+    generators: ['kg-show-graph', 'kg-which-more', 'kg-how-many', 'kg-in-all', 'kg-most-three', 'kg-make-graph'],
   },
 ]; }
 
@@ -55490,12 +55498,12 @@ const pickShape = (rng) => SHAPES[randInt(rng, 0, SHAPES.length - 1)];
 // has a reason read from the two tables below. QQ7_LOOKS lists the looks the screen can draw, and never a look no line speaks of.
 const QQ7_LOOKS = { circle: ['plain', 'small'], triangle: ['plain', 'thin', 'wide', 'turned', 'small'], square: ['plain', 'turned', 'small'], rectangle: ['plain', 'tall', 'thin'], rhombus: ['leaning'] };
 const QQ7_FLAT = Object.keys(QQ7_LOOKS).filter((x) => x !== 'rhombus');
-// Each shape's sides (and corners, always as many), what it has, for the explanations (told) and for a reason (has), and what two alike share (both).
+// Each shape's sides (and corners, always as many), and what it has, for the explanations (told) and for a reason (has).
 const QQ7_FACTS = {
-  circle: { n: 0, told: 'is round, with no sides and no corners', has: 'is round, with no corners', both: 'are round' },
-  triangle: { n: 3, told: 'has three sides and three corners', has: 'has three corners', both: 'have three corners' },
-  square: { n: 4, told: 'has four square corners, and all four sides are the same length', has: 'has four sides the same length', both: 'have four sides the same length' },
-  rectangle: { n: 4, told: 'has four square corners, two long sides and two short', has: 'has four corners', both: 'have two long sides and two short' },
+  circle: { n: 0, told: 'is round, with no sides and no corners', has: 'is round, with no corners' },
+  triangle: { n: 3, told: 'has three sides and three corners', has: 'has three corners' },
+  square: { n: 4, told: 'has four square corners, and all four sides are the same length', has: 'has four corners' },
+  rectangle: { n: 4, told: 'has four square corners, two long sides and two short', has: 'has four corners' },
 };
 const qq7Count = (n) => (n === 0 ? 'none' : NUMBER_NAMES[n]);
 const qq7Tile = (name, look) => `shape:${name}${look && look !== 'plain' ? `~${look}` : ''}`;
@@ -55504,11 +55512,10 @@ const qq7Shown = (name, look) => ({ kind: 'shape', name, ...(look && look !== 'p
 // Other shapes for a question, never the one whose name would be true as well (avoid): a square is a rectangle too.
 const qq7Others = (rng, name, n, avoid = null) => shuffle(rng, QQ7_FLAT.filter((x) => x !== name && x !== avoid)).slice(0, n);
 // Why the shape w does not fit where s is meant: what w has against what s has ("has three corners, and a square has four."). Two four-sided
-// shapes are told apart by their sides, and the leaning rhombus by its corners.
-const qq7Why = (w, s, who) => (w === 'rhombus' ? 'leans, so its corners are not square corners.'
-  : w === 'square' && s === 'rectangle' ? `has four sides the same length, and two sides of ${who} are longer.`
-    : w === 'rectangle' && s === 'square' ? `has two longer sides, and the sides of ${who} are all the same.`
-      : `${QQ7_FACTS[w].has}, and ${who} has ${qq7Count(QQ7_FACTS[s].n)}.`);
+// shapes are told apart by their sides.
+const qq7Why = (w, s, who) => (w === 'square' && s === 'rectangle' ? `has four sides the same length, and two sides of ${who} are longer.`
+  : w === 'rectangle' && s === 'square' ? `has two longer sides, and the sides of ${who} are all the same.`
+    : `${QQ7_FACTS[w].has}, and ${who} has ${qq7Count(QQ7_FACTS[s].n)}.`);
 // How many corners, or how many sides, a shape in any look has: zero, three or four, so a circle is counted too. The count comes first, then
 // a shape with it. A wrong count is told by the shape that does have it. One count question about a shape a round (aboutWords).
 function qq7CountQ(rng, what) {
@@ -55521,15 +55528,42 @@ function qq7CountQ(rng, what) {
 }
 // Is this shape a rectangle? A square? A triangle? Each row is [the name asked, the shape drawn, its weight, what the shape has or lacks].
 // Yes and No weigh the same for each name asked, so the question's words never tell the answer; a square is asked as a rectangle, where the
-// answer is Yes, and a long rectangle as a square, where it is No; a leaning rhombus is never asked by its own name.
+// answer is Yes, and a long rectangle as a square, where it is No. A leaning rhombus is never asked by its own name, and since pass QQ's fix
+// round (fixer FQ3) it comes once in twenty, since its answer is always No, and never as a square, which is pre-K 4's own question.
 const QQ7_IS_IT = [
   ['rectangle', 'square', 2, true, 'it has four sides and four square corners'], ['rectangle', 'rectangle', 2, true, 'it has four sides and four square corners'],
-  ['rectangle', 'rhombus', 2, false, 'its corners are not square corners'], ['rectangle', 'triangle', 2, false, 'it has three corners, not four'],
-  ['square', 'square', 3, true, 'it has four square corners and four matching sides'],
-  ['square', 'rectangle', 2, false, 'two of its sides are longer'], ['square', 'rhombus', 1, false, 'its corners are not square corners'],
+  ['rectangle', 'rhombus', 1, false, 'its corners are not square corners'], ['rectangle', 'triangle', 3, false, 'it has three corners, not four'],
+  ['square', 'square', 3, true, 'it has four square corners and four sides the same length'], ['square', 'rectangle', 3, false, 'two of its sides are longer'],
   ['triangle', 'triangle', 3, true, 'it has three sides and three corners'],
   ['triangle', 'square', 2, false, 'it has four corners, not three'], ['triangle', 'rectangle', 1, false, 'it has four corners, not three'],
 ];
+// How we know a shape's name (pass QQ's fix round, fixer FQ3: pre-K 4 asks the name, so kindergarten says it and asks for the proof). In
+// plain terms: each row is a fact a child could give, the shapes it is true of, the words a reason calls it by, and what a shape with that fact
+// would be. A fact true of the shape shown is never offered as a wrong one, so a square is never set against the rectangle's fact.
+const QQ7_KNOW = {
+  circle: { fact: 'It is round with no corners', fits: ['circle'], name: 'No corners', then: 'would make a circle. Touch each corner of this shape.' },
+  triangle: { fact: 'It has three sides and three corners', fits: ['triangle'], name: 'Three corners', then: 'would make a triangle. Count the corners of this shape.' },
+  square: { fact: 'It has square corners and four sides the same length', fits: ['square'], name: 'A square', then: 'has all its sides the same length. Two of these sides are longer.' },
+  rectangle: { fact: 'It has four sides and four square corners', fits: ['rectangle', 'square'], name: 'A rectangle', then: '' },
+  long: { fact: 'It has two long sides and two short sides', fits: ['rectangle'], name: 'Two long sides', then: 'would make a long rectangle. No side of this shape is longer than another.' },
+};
+// Why the fact w is not how we know the shape shown: against a triangle or a circle, a four-cornered shape's fact is told by its corners.
+const qq7KnowWhy = (w, shown) => (['square', 'rectangle'].includes(w) && shown === 'triangle' ? 'would need one more corner. Count the corners of this shape.'
+  : ['square', 'rectangle'].includes(w) && shown === 'circle' ? 'would need straight sides. This shape is one long curve.' : QQ7_KNOW[w].then);
+// What a tap can ask for (the same round): a shape told by one thing about it and never by its name. Each row is the words, the shapes that
+// fit them, and the shapes that may stand beside one that fits; a shape in must always stands there, since it is the one a quick look takes.
+const QQ7_ASK = [
+  { words: 'no corners', fits: ['circle'], beside: ['triangle', 'square', 'rectangle', 'rhombus'], must: null },
+  { words: 'three corners', fits: ['triangle'], beside: ['circle', 'square', 'rectangle', 'rhombus'], must: null },
+  { words: 'square corners', fits: ['square', 'rectangle'], beside: ['circle', 'triangle'], must: 'rhombus' },
+  { words: 'all four sides the same length', fits: ['square'], beside: ['circle', 'triangle'], must: 'rectangle' },
+  { words: 'two long sides and two short sides', fits: ['rectangle'], beside: ['circle', 'triangle', 'rhombus'], must: 'square' },
+];
+// Why the shape w does not have what the words ask for, by the thing asked and by what w has.
+const qq7AskWhy = (w, words) => { const n = w === 'rhombus' ? 4 : QQ7_FACTS[w].n;
+  if (words === 'square corners') return w === 'circle' ? 'is round, with no corners at all.' : w === 'triangle' ? 'has three corners, and none is a square corner.' : 'leans, so its corners are not square corners.';
+  if (/corners/.test(words)) return n ? `has ${countWords(n)} corners. Touch each one and count.` : 'is round, with no corners to touch.';
+  return w === 'circle' ? 'is round, with no straight sides.' : w === 'triangle' ? 'has three sides, not four.' : w === 'rectangle' ? 'has two sides longer than the other two.' : 'has four sides the same length.'; };
 // Riddles: a shape told only by its sides and corners. The square's says nothing of square corners, so no word of it names the answer.
 const QQ7_RIDDLES = {
   circle: ['I am round, with no sides and no corners.', 'Go around me with your finger, and you never touch a corner.'],
@@ -55538,31 +55572,34 @@ const QQ7_RIDDLES = {
   rectangle: ['I have four corners, two long sides and two short sides.'],
 };
 Object.assign(GENERATORS, {
-  // What shape is this? A shape in any look, and three names. A square is never asked against the word rectangle, which is true of it too.
+  // This is a triangle. How do we know? (QQ7_KNOW, above). A shape in any look with its name said, and three facts, one of them true of it. A
+  // square always meets the long rectangle's fact, two long sides and two short.
   'ks-name': (rng) => {
-    const name = pick(rng, QQ7_FLAT); const choices = shuffle(rng, [name, ...qq7Others(rng, name, 2, name === 'square' ? 'rectangle' : null)]);
-    return { type: 'choice', story: null, prompt: 'What shape is this?', choices, answer: name, aboutWords: [`qq7 known ${name}`],
-      explain: `It ${QQ7_FACTS[name].told}, so it is a ${name}.`, visual: qq7Shown(name, qq7Look(rng, name)), explainVisual: null,
-      whyNot: p3WhyNot(choices, name, (w) => ({ name: `A ${w}`, why: qq7Why(w, name, 'this shape') })), alsoRight: [] };
+    const name = pick(rng, QQ7_FLAT); const no = shuffle(rng, Object.keys(QQ7_KNOW).filter((k) => k !== 'long' && !QQ7_KNOW[k].fits.includes(name))); const wrong = (name === 'square' ? ['long', ...no] : no).slice(0, 2);
+    const answer = QQ7_KNOW[name].fact; const choices = shuffle(rng, [answer, ...wrong.map((k) => QQ7_KNOW[k].fact)]);
+    return { type: 'choice', story: `This is a ${name}.`, prompt: 'How do we know?', choices, answer, aboutWords: [`qq7 known ${name}`],
+      explain: `${answer}, so it is a ${name}.`, visual: qq7Shown(name, qq7Look(rng, name)), explainVisual: null,
+      whyNot: Object.fromEntries(wrong.map((k) => [QQ7_KNOW[k].fact, { name: QQ7_KNOW[k].name, why: qq7KnowWhy(k, name) }])), alsoRight: [] };
   },
-  // Tap the square. Three shapes in any look; half the time a leaning rhombus stands beside a square or a rectangle, four sides and no square corner.
+  // Tap the shape with square corners (QQ7_ASK, above). Three shapes in any look, one of which has what the words say.
   'ks-tap': (rng) => {
-    const name = pick(rng, QQ7_FLAT); const others = qq7Others(rng, name, 2, name === 'rectangle' ? 'square' : null);
-    if (QQ7_FACTS[name].n === 4 && rng() < 0.5) others[1] = 'rhombus';
+    const ask = pick(rng, QQ7_ASK); const name = pick(rng, ask.fits); const others = [...(ask.must ? [ask.must] : []), ...shuffle(rng, ask.beside)].slice(0, 2);
     const answer = qq7Tile(name, qq7Look(rng, name)); const tiles = others.map((x) => [qq7Tile(x, qq7Look(rng, x)), x]); const choices = shuffle(rng, [answer, ...tiles.map(([t]) => t)]);
-    return { type: 'choice', story: null, prompt: `Tap the ${name}.`, choices, answer, aboutWords: [`qq7 known ${name}`],
+    return { type: 'choice', story: null, prompt: `Tap the shape with ${ask.words}.`, choices, answer, aboutWords: [`qq7 known ${name}`],
       explain: `This is the ${name}. It ${QQ7_FACTS[name].told}.`, visual: null, explainVisual: null,
-      whyNot: Object.fromEntries(tiles.map(([t, w]) => [t, { name: `The ${w}`, why: qq7Why(w, name, `a ${name}`) }])), alsoRight: [] };
+      whyNot: Object.fromEntries(tiles.map(([t, w]) => [t, { name: `The ${w}`, why: qq7AskWhy(w, ask.words) }])), alsoRight: [] };
   },
   'ks-corners': (rng) => qq7CountQ(rng, 'corners'),
   'ks-sides': (rng) => qq7CountQ(rng, 'sides'),
-  // Which one is different? Two tiles are one shape in two different looks, so a child who matches pictures finds no pair and must count.
+  // Which one is different? Two tiles are one shape in two different looks, so a child who matches pictures finds no pair and must count. A
+  // reason says only what the tapped tile has and sends the child to the other two, so it is heard at once (twoLooks, read by
+  // whyNotNamesOpenWrong): held back as a twin's, it was never heard on a first wrong tap (pass QQ's fix round, RQ3's S2).
   'ks-odd-one-out': (rng) => {
     const name = pick(rng, QQ7_FLAT); const [odd] = qq7Others(rng, name, 1, name === 'rectangle' ? 'square' : name === 'square' ? 'rectangle' : null); const [l1, l2] = shuffle(rng, QQ7_LOOKS[name]);
     const choices = shuffle(rng, [qq7Tile(odd, qq7Look(rng, odd)), qq7Tile(name, l1), qq7Tile(name, l2)]); const answer = choices.find((c) => c.startsWith(`shape:${odd}`));
     return { type: 'choice', story: 'Two of these are the same shape.', prompt: 'Which one is different?', choices, answer, aboutWords: [`qq7 odd ${[name, odd].sort().join(' ')}`],
-      explain: `The ${odd} is different. It ${QQ7_FACTS[odd].told}. The other two are both ${name}s.`, visual: null, explainVisual: null,
-      whyNot: p3WhyNot(choices, answer, () => ({ name: `That ${name}`, why: `has a match here, and both ${QQ7_FACTS[name].both}.` })), alsoRight: [] };
+      explain: `The ${odd} is different. It ${QQ7_FACTS[odd].told}. The other two are both ${name}s.`, visual: null, explainVisual: null, twoLooks: true,
+      whyNot: p3WhyNot(choices, answer, () => ({ name: 'This one', why: name === 'circle' ? 'is round, with no corners. Look for corners on the other two.' : `has ${countWords(QQ7_FACTS[name].n)} corners. Count the corners of the other two.` })), alsoRight: [] };
   },
   // Is this shape a rectangle? (QQ7_IS_IT, above). In place of ks-special-rectangle, whose two questions never changed (pass QQ).
   'ks-is-it': (rng) => {
@@ -55600,23 +55637,32 @@ const QQ7_LINES = {
   rectangle: ['across the long top', 'down the short side', 'back across the long bottom', 'up to the dot'],
   triangle: ['down the side', 'across the bottom', 'up to the dot'],
 };
-// What the finger did, told two ways for each shape; no telling names a shape, and a square's and a rectangle's tell their sides apart.
+// What the finger did, told two ways for each shape; no telling names a shape, and a square's and a rectangle's tell their sides apart. The
+// corners are the line's, counting the one at the dot, since a finger that starts at a corner turns one time fewer than the shape has corners
+// (pass QQ's fix round, RQ3's S5).
 const QQ7_TRACED = {
   circle: ['Your finger goes all the way around and never turns a corner.', 'Your line curves the whole way, back to the dot.'],
-  triangle: ['Your finger turns at three corners.', 'You draw three straight sides, back to the dot.'],
-  square: ['Your finger turns at four corners, and every side is the same length.', 'You draw four straight sides, all the same length.'],
-  rectangle: ['Your finger turns at four corners, and two sides are longer.', 'You go across a long top, down a short side, back, and up.'],
+  triangle: ['Your line has three corners, counting the one at the dot.', 'You draw three straight sides, back to the dot.'],
+  square: ['Your line has four corners, counting the one at the dot, and every side is the same length.', 'You draw four straight sides, all the same length.'],
+  rectangle: ['Your line has four corners, counting the one at the dot, and two sides are longer.', 'You go across a long top, down a short side, back, and up.'],
 };
-// Why the shape w was not the one traced (s): the corners it turns at, or a circle's none, or its sides where both have four.
-const qq7Turns = (w, s) => (w === 'circle' ? 'curves all the way around, with no corners to turn at.'
+// Why the shape w was not the one traced (s): the corners it has, or a circle's none, or its sides where both have four.
+const qq7Turns = (w, s) => (w === 'circle' ? 'curves all the way around, with no corners.'
   : w === 'square' && s === 'rectangle' ? 'has four sides the same length, with no long ones and short ones.'
     : w === 'rectangle' && s === 'square' ? 'has two long sides and two short, not four the same.'
-      : `turns at ${countWords(QQ7_FACTS[w].n)} corners${s === 'circle' ? ', and your finger never turned' : `, not ${countWords(QQ7_FACTS[s].n)}`}.`);
+      : `has ${countWords(QQ7_FACTS[w].n)} corners, ${s === 'circle' ? 'and your line has none' : `not ${countWords(QQ7_FACTS[s].n)}`}.`);
+// What is said after a trace: the strokes as every tracing lesson says them, but for the three shapes with corners, which are counted as this
+// lesson's lines count them.
+const QQ7_STROKES = {
+  'shape-square': 'It goes across the top, down the side, back across the bottom and up to the dot. It has four corners, counting the one at the dot.',
+  'shape-rectangle': 'It goes across the long top, down the short side, back across the long bottom and up to the dot. It has four corners, counting the one at the dot.',
+  'shape-triangle': 'It slides down from the top, goes across the bottom and goes back up to the dot. It has three corners, counting the one at the dot.',
+};
 Object.assign(GENERATORS, {
   'ktr-trace-shape': (rng) => {
     const name = pick(rng, QQ7_TRACE); const word = name.slice(6);
     return { type: 'trace', traceKind: 'shape', story: null, prompt: `Trace the ${word}. Start at the dot.`, choices: [], answer: name,
-      explain: `That is a ${word}. ${SHAPE_STROKES[name]}`, visual: null, explainVisual: null };
+      explain: `That is a ${word}. ${QQ7_STROKES[name] || SHAPE_STROKES[name]}`, visual: null, explainVisual: null };
   },
   // Which shape did you trace? The trace is told and nothing is drawn above, and three shapes stand to tap.
   'ktr-which-shape': (rng) => {
@@ -55626,12 +55672,13 @@ Object.assign(GENERATORS, {
       whyNot: Object.fromEntries(others.map((w) => [`shape:${w}`, { name: `The ${w}`, why: qq7Turns(w, name) }])), alsoRight: [] };
   },
   // Where does your finger go next? The lines traced so far are told, and three lines of that shape stand to choose from: one traced
-  // already or one that comes later does not fit yet. The last line is asked as the one that closes the shape.
+  // already or one that comes later does not fit yet. The last line is asked as the one that closes the shape. The shape wears the start dot
+  // (dot), where its trace starts, since first and to the dot mean nothing without one.
   'ktr-next-line': (rng) => {
     const name = pick(rng, Object.keys(QQ7_LINES)); const lines = QQ7_LINES[name]; const k = randInt(rng, 0, lines.length - 1); const last = k === lines.length - 1;
     const others = shuffle(rng, lines.map((x, i) => i).filter((i) => i !== k)).slice(0, 2); const choices = shuffle(rng, [k, ...others]).map((i) => capFirst(lines[i])); const answer = capFirst(lines[k]);
     return { type: 'choice', story: `You trace a ${name}.${k ? ` You go ${lines.slice(0, k).join(', then ')}.` : ''}`, prompt: `Where does your finger go ${last ? `to close the ${name}` : k ? 'next' : 'first'}?`, choices, answer, aboutWords: [`qq7 next ${name}`],
-      explain: last ? `${answer}. The line comes all the way back, so the ${name} is closed.` : `${answer}. After that, it goes ${lines[k + 1]}.`, visual: { kind: 'shape', name }, explainVisual: null,
+      explain: last ? `${answer}. The line comes all the way back, so the ${name} is closed.` : `${answer}. After that, it goes ${lines[k + 1]}.`, visual: { kind: 'shape', name, dot: true }, explainVisual: null,
       whyNot: Object.fromEntries(others.map((i) => [capFirst(lines[i]), { name: capFirst(lines[i]), why: i < k ? 'is a line you have traced already.' : 'comes later, after another line.' }])), alsoRight: [] };
   },
 });
@@ -55639,21 +55686,28 @@ Object.assign(GENERATORS, {
 // Solid shapes. A choice 'solid:cube' is a picture the screen draws, and 'real:drum' a real thing (OM4_THINGS). Rebuilt (pass QQ, engineer
 // KC7, reader KRB's row 12). In plain terms: pre-K 3's Balls, blocks, cans and cones asks which things roll, stack or have the same shape;
 // here a child gives each solid its name from what it has, says which part of it makes it roll or slide, and finds the flat shapes that are
-// its parts. QQ7_SOLIDS holds, for each solid, what it has (has, for a wrong name), what a thing of that shape shows (shown), what it is
-// called when held (thing), whether it rolls, and why (rolls). The box, which slides as a cube does, makes No as common as Yes.
+// its parts. QQ7_SOLIDS holds, for each solid, what it has (has, for a wrong name), what it is called when held (thing), what a real thing of
+// that shape is told by (seen: a party hat is open below, so it has no flat circle), whether it rolls, and why. The box, which slides as a cube does, makes No as common as Yes.
 const QQ7_SOLIDS = {
-  sphere: { thing: 'ball', has: 'is round all over', shown: 'is round all over', look: 'It is round all over, with no flat part.', roll: true, why: 'A ball is round all over, so it rolls every way.' },
-  cube: { thing: 'block', has: 'has flat sides only', shown: 'has flat square sides', look: 'Every side of it is a flat square.', roll: false, why: 'A block has flat sides only, so it slides and does not roll.' },
-  cylinder: { thing: 'can', has: 'has two flat round ends', shown: 'has a curved side and no point', look: 'It has a curved side and two flat circles, one at each end.', roll: true, why: 'A can has a curved side, so it rolls when it lies down.' },
-  cone: { thing: 'cone', has: 'has a point', shown: 'has a point at one end', look: 'It has a point at one end and a flat circle at the other.', roll: true, why: 'A cone has a curved side, so it rolls around in a circle.' },
-  box: { thing: 'box', has: 'has flat sides only', shown: 'has flat sides', look: 'It has flat sides all around.', roll: false, why: 'A box has flat sides only, so it slides and does not roll.' },
+  sphere: { thing: 'ball', has: 'is round all over', seen: 'is round all over, so it is a sphere', look: 'It is round all over, with no flat part.', roll: true, why: 'A ball is round all over, so it rolls every way.' },
+  cube: { thing: 'block', has: 'has flat sides only', seen: 'has flat square sides, so it is a cube', look: 'Every side of it is a flat square.', roll: false, why: 'A block has flat sides only, so it slides and does not roll.' },
+  cylinder: { thing: 'can', has: 'has two flat round ends', seen: 'has a curved side and two flat round ends, so it is a cylinder', look: 'It has a curved side and two flat circles, one at each end.', roll: true, why: 'A can has a curved side, so it rolls when it lies down.' },
+  cone: { thing: 'cone', has: 'has a point', seen: 'comes to a point, and its other end is round, so it is shaped like a cone', look: 'It has a point at one end and a flat circle at the other.', roll: true, why: 'A cone has a curved side, so it rolls around in a circle.' },
+  box: { thing: 'box', has: 'has flat sides only', seen: 'has flat sides', look: 'It has flat sides all around.', roll: false, why: 'A box has flat sides only, so it slides and does not roll.' },
 };
 const QQ7_ROUND = ['sphere', 'cube', 'cylinder', 'cone'];   // the four solids K.6B names; the box is asked only where its name is not
 const qq7Three = (rng, name) => shuffle(rng, [name, ...shuffle(rng, QQ7_ROUND.filter((x) => x !== name)).slice(0, 2)]);
 // The things of one shape. A play cone is never named in a question that asks for the name cone, since its own name says it.
 const qq7Thing = (rng, name, said = false) => pick(rng, Object.keys(OM4_THINGS).filter((t) => OM4_THINGS[t].solid === name && !(said && t === 'playcone')));
-// Why the solid w is not the one shown (s): what w has, and what the one shown has.
-const qq7NotSolid = (w, s, who) => `${QQ7_SOLIDS[w].has}, and ${who} ${QQ7_SOLIDS[s].shown}.`;
+// Why the solid w is not the one shown (s): what w has, and the part of the one shown that w does not have, picked by the pair (pass QQ's fix
+// round, RQ3's S9: a can told from a ball by its curved side, which a ball has too, told nothing). QQ7_APART reads [the one shown][the wrong one].
+const QQ7_APART = {
+  sphere: { cube: 'is round all over', cylinder: 'has no flat end', cone: 'has no point' },
+  cube: { sphere: 'has flat square sides', cylinder: 'has flat square sides', cone: 'has flat square sides' },
+  cylinder: { sphere: 'has two flat ends', cube: 'has a curved side', cone: 'has no point' },
+  cone: { sphere: 'has a point', cube: 'has a curved side', cylinder: 'has a point at one end' },
+};
+const qq7NotSolid = (w, s, who) => `${QQ7_SOLIDS[w].has}, and ${who} ${QQ7_APART[s][w]}.`;
 // The flat parts of solids (K.6C). Each row: the picture, the words for its flat part, the flat shape a pencil draws around it, and its weight,
 // so a circle, a square, and a rectangle or a triangle come about as often. No row offers a square beside a rectangle.
 const QQ7_FACES = [
@@ -55685,25 +55739,27 @@ Object.assign(GENERATORS, {
       explain: `This is a ${name}. ${QQ7_SOLIDS[name].look}`, visual: { kind: 'solid', name }, explainVisual: null,
       whyNot: p3WhyNot(choices, name, (w) => ({ name: `A ${w}`, why: qq7NotSolid(w, name, 'this shape') })), alsoRight: [] };
   },
-  // Which thing is a cylinder? Three real things of three shapes, so the name is found in the world and not on one drawing.
+  // Which thing is a cylinder? Three real things of three shapes, so the name is found in the world and not on one drawing. A reason tells the
+  // tapped thing's parts and never its solid's name, which a later card may ask; and a thing's card is about the thing (qq7 thing), not its solid, so
+  // a round for a child who missed the lesson still asks for names (pass QQ's fix round, RQ3's S10 and C9).
   'kd-tap-solid': (rng) => {
     const name = pick(rng, QQ7_ROUND); const tiles = qq7Three(rng, name).map((x) => [`real:${qq7Thing(rng, x)}`, x]); const answer = tiles.find(([, x]) => x === name)[0];
-    return { type: 'choice', story: null, prompt: `Which thing is a ${name}?`, choices: tiles.map(([t]) => t), answer, aboutWords: [`qq7 solid ${name}`],
-      explain: `${capFirst(om4Said(answer))}. It ${QQ7_SOLIDS[name].shown}, so it is a ${name}.`, visual: null, explainVisual: null,
-      whyNot: Object.fromEntries(tiles.filter(([, x]) => x !== name).map(([t, x]) => [t, { name: capFirst(om4Said(t)), why: `${QQ7_SOLIDS[x].shown}, so it is a ${x}, not a ${name}.` }])), alsoRight: [] };
+    return { type: 'choice', story: null, prompt: `Which thing is a ${name}?`, choices: tiles.map(([t]) => t), answer, aboutWords: [`qq7 thing ${answer.slice(5)}`],
+      explain: `${capFirst(om4Said(answer))}. It ${QQ7_SOLIDS[name].seen}.`, visual: null, explainVisual: null,
+      whyNot: Object.fromEntries(tiles.filter(([, x]) => x !== name).map(([t, x]) => [t, { name: capFirst(om4Said(t)), why: qq7NotSolid(x, name, `a ${name}`) }])), alsoRight: [] };
   },
   // What solid shape is this drum? The real thing drawn and named, and three names.
   'kd-real-thing': (rng) => {
     const name = pick(rng, QQ7_ROUND); const t = qq7Thing(rng, name, true); const choices = qq7Three(rng, name);
-    return { type: 'choice', story: null, prompt: `What solid shape is this ${om4Name(t)}?`, choices, answer: name, aboutWords: [`qq7 solid ${name}`],
-      explain: `This ${om4Name(t)} is a ${name}. ${QQ7_SOLIDS[name].look}`, visual: { kind: 'real', show: [t] }, explainVisual: null,
+    return { type: 'choice', story: null, prompt: `What solid shape is this ${om4Name(t)}?`, choices, answer: name, aboutWords: [`qq7 thing ${t}`],
+      explain: `This ${om4Name(t)} ${QQ7_SOLIDS[name].seen}.`, visual: { kind: 'real', show: [t] }, explainVisual: null,
       whyNot: p3WhyNot(choices, name, (w) => ({ name: `A ${w}`, why: qq7NotSolid(w, name, `this ${om4Name(t)}`) })), alsoRight: [] };
   },
   'kd-flat-or-solid': (rng) => {
     const solid = rng() < 0.5; const name = pick(rng, solid ? Object.keys(QQ7_SOLIDS) : QQ7_FLAT); const thing = solid ? QQ7_SOLIDS[name].thing : name; const answer = solid ? 'Solid' : 'Flat'; const wrong = solid ? 'Flat' : 'Solid';
     return { type: 'choice', story: null, prompt: 'Is this shape flat or solid?', choices: shuffle(rng, ['Flat', 'Solid']), answer, aboutWords: [`qq7 flat ${name}`],
       explain: solid ? `Solid. A ${thing} is a thing you can pick up and hold.` : `Flat. A ${thing} is like a drawing on paper.`, visual: { kind: solid ? 'solid' : 'shape', name }, explainVisual: null,
-      whyNot: { [wrong]: { name: wrong, why: solid ? `would mean a drawing on paper, and a ${thing} is a thing you can hold.` : `would mean a thing you can pick up and hold, and a ${thing} is like a drawing on paper.` } }, alsoRight: [] };
+      whyNot: { [wrong]: { name: wrong, why: solid ? `would mean a drawing on paper, and a ${thing} is a thing you can hold.` : `would mean a thing you can hold, and a ${thing} is like a drawing on paper.` } }, alsoRight: [] };
   },
   // Can this shape roll? A sphere, a cylinder or a cone half the time, and a cube or a box half the time; each reason is the part that decides it.
   'kd-rolls': (rng) => {
@@ -56087,11 +56143,11 @@ Object.assign(GENERATORS, {
 // the shapes a picture is made of, never written per question, and the screen only draws what qq8LayRead and qq8SortScene hand it.
 //
 // Two ribbons or two towers (kind lay; a tile is lay:h.5.7.0.3). h is ribbons lying down, the blue one above the orange one, each so many units
-// long and each starting so many units along from the line; v is towers of blocks, the blue one on the left, each so many blocks tall and
+// long and each starting so many units along from the line (up to six since pass QQ's fix round); v is towers of blocks, the blue one on the left, each so many blocks tall and
 // each standing on the floor or on a box so many blocks high. h.7 and v.5 are one ribbon and one tower alone. Blue is always first, so a
 // ribbon is told by its place as well as its color.
 export const QQ8_UNITS = 12;
-export const qq8LayRead = (token) => { const m = /^([hv])\.([1-9])(?:\.([1-9])\.([0-4])\.([0-4]))?$/.exec(String(token)); if (!m) return null;
+export const qq8LayRead = (token) => { const m = /^([hv])\.([1-9])(?:\.([1-9])\.([0-6])\.([0-6]))?$/.exec(String(token)); if (!m) return null;
   const lens = m[3] ? [Number(m[2]), Number(m[3])] : [Number(m[2])]; const offs = m[3] ? [Number(m[4]), Number(m[5])] : [0];
   return lens.every((n, i) => n + offs[i] < QQ8_UNITS) ? { up: m[1] === 'v', lens, offs } : null; };
 const QQ8_SIDES = ['blue', 'orange'];
@@ -56100,21 +56156,34 @@ const qq8Laid = (up) => (up ? 'tower' : 'ribbon');
 // shape's letter and, where sizes differ, g for a big one or l for a little one; a dot stands between two things and a plus between two trays.
 const QQ8_COLOR = { r: 'red', b: 'blue', y: 'yellow' }; const QQ8_SHAPE = { c: 'circle', s: 'square', t: 'triangle' }; const QQ8_SIZE = { g: 'big', l: 'little' };
 export const qq8SortRead = (token) => { const groups = String(token).split('+').map((g) => g.split('.'));
-  return groups.length <= 4 && groups.every((g) => g.length <= 6 && g.every((t) => /^[rby][cst][gl]?$/.test(t))) ? groups.map((g) => g.map((t) => ({ colour: QQ8_COLOR[t[0]], shape: QQ8_SHAPE[t[1]], size: t[2] ? QQ8_SIZE[t[2]] : null }))) : null; };
+  return groups.length <= 4 && groups.every((g) => g.length <= (groups.length === 1 ? 8 : 6) && g.every((t) => /^[rby][cst][gl]?$/.test(t))) ? groups.map((g) => g.map((t) => ({ colour: QQ8_COLOR[t[0]], shape: QQ8_SHAPE[t[1]], size: t[2] ? QQ8_SIZE[t[2]] : null }))) : null; };
+// A picture graph of sorted shapes (pass QQ's fix round, fixer FQ3; a tile is sorted:graph.bc4.ys3o2). In plain terms: after the word graph each
+// part is one row, a color's letter, a shape's letter and how many, one picture for each shape. o2 starts the row two squares along from the
+// line, and g draws the row's squares half as big again, the two ways a graph fools the eye. A row never runs past six squares.
+const QQ8_ACROSS = 6; const QQ8_BIG = 1.5;
+export const qq8GraphRead = (token) => { const m = /^graph\.(.+)$/.exec(String(token)); if (!m) return null;
+  const rows = m[1].split('.').map((r) => { const p = /^([rby])([cst])([1-6])(?:o([1-3]))?(g)?$/.exec(r); return p ? { colour: QQ8_COLOR[p[1]], shape: QQ8_SHAPE[p[2]], count: Number(p[3]), late: Number(p[4] || 0), big: !!p[5] } : null; });
+  return rows.length >= 2 && rows.length <= 3 && rows.every((r) => r && r.late + r.count * (r.big ? QQ8_BIG : 1) <= QQ8_ACROSS) ? rows : null; };
+// Where each square and each shape of a graph sits: every row against one dark line on the left, unless it starts late.
+const qq8GraphScene = (rows) => { const cell = 24; const pad = 6; const gap = 5; const boxes = []; const pieces = []; let y = pad;
+  for (const [k, r] of rows.entries()) { const s = cell * (r.big ? QQ8_BIG : 1); for (let i = 0; i < r.count; i += 1) { const x = pad + r.late * cell + i * s; boxes.push({ x, y, s }); pieces.push({ colour: r.colour, shape: r.shape, size: null, group: k, s: s - 5, x: x + 2.5, y: y + 2.5 }); } y += s + gap; }
+  const w = QQ8_ACROSS * cell + 2 * pad; const h = y - gap + pad; return { w, h, trays: [{ x: 0, w }], boxes, line: { x: pad, y1: pad - 3, y2: h - pad + 3 }, pieces }; };
 const qq8Tok = (x) => `${x.colour[0]}${x.shape[0]}${x.size ? (x.size === 'big' ? 'g' : 'l') : ''}`;
 const qq8Trays = (groups) => groups.map((g) => g.map(qq8Tok).join('.')).join('+');
 // Where every tray and every shape sits. All the trays of a picture are one size, so a tray's room never tells which holds more: one row for
 // one or two things a tray, two rows for more, and four across where nothing is sorted yet. A cell is 26 units, a big shape or a plain one fills
 // it, and a little one is about half as wide.
-export const qq8SortScene = (token) => { const groups = qq8SortRead(token); if (!groups) return null; const most = Math.max(...groups.map((g) => g.length));
+export const qq8SortScene = (token) => { const rows = qq8GraphRead(token); if (rows) return qq8GraphScene(rows); const groups = qq8SortRead(token); if (!groups) return null; const most = Math.max(...groups.map((g) => g.length));
   const cols = groups.length === 1 ? Math.min(most, 4) : most <= 2 ? most : most <= 4 ? 2 : 3; const rows = Math.ceil(most / cols); const cell = 26; const pad = 5; const gap = 8;
   const w = cols * cell + 2 * pad; const h = rows * cell + 2 * pad;
   return { w: groups.length * (w + gap) - gap, h, trays: groups.map((_, g) => ({ x: g * (w + gap), w })),
     pieces: groups.flatMap((g, k) => g.map((x, i) => { const s = x.size === 'little' ? 14 : cell; return { ...x, group: k, s, x: k * (w + gap) + pad + (i % cols) * cell + (cell - s) / 2, y: pad + Math.floor(i / cols) * cell + (cell - s) / 2 }; })) }; };
 // A picture of either kind, read from a tile's token (lay:h.6.6.0.0, sorted:rc.bs) or null.
-export const qq8Of = (c) => { const m = /^(lay|sorted):([a-z0-9.+]+)$/.exec(String(c)); return m && (m[1] === 'lay' ? qq8LayRead(m[2]) : qq8SortRead(m[2])) ? { kind: m[1], show: m[2] } : null; };
+export const qq8Of = (c) => { const m = /^(lay|sorted):([a-z0-9.+]+)$/.exec(String(c)); return m && (m[1] === 'lay' ? qq8LayRead(m[2]) : qq8GraphRead(m[2]) || qq8SortRead(m[2])) ? { kind: m[1], show: m[2] } : null; };
 // Said for a screen reader as a child sees it: where each ribbon starts and which reaches farther, or what is in each tray.
 export const qq8Said = (c) => { const v = qq8Of(c); if (!v) return null;
+  const graph = v.kind === 'sorted' ? qq8GraphRead(v.show) : null;
+  if (graph) return `a graph with ${graph.map((r) => `a row of ${r.count} ${r.big ? 'big ' : ''}${r.shape}${r.count === 1 ? '' : 's'}${r.late ? ' starting farther along' : ''}`).join(' and ')}`;
   if (v.kind === 'sorted') { const all = qq8SortRead(v.show); const told = (g) => g.map((x) => [x.size, x.colour, x.shape].filter(Boolean).join(' ')).join(', '); return all.length === 1 ? `the shapes ${told(all[0])}` : all.map((g, i) => `${i ? 'another' : 'one'} group with ${told(g)}`).join(', and '); }
   const { up, lens, offs } = qq8LayRead(v.show); const thing = qq8Laid(up); if (lens.length === 1) return `the blue ${thing}`;
   const ends = lens.map((n, i) => n + offs[i]); const far = ends[0] === ends[1] ? `both ending ${up ? 'at one height' : 'together'}` : `the ${QQ8_SIDES[ends[0] > ends[1] ? 0 : 1]} one reaching ${up ? 'higher' : 'farther'}`;
@@ -56123,7 +56192,7 @@ export const qq8Said = (c) => { const v = qq8Of(c); if (!v) return null;
 // What a lesson line must name of a picture (the scripts test's rule): the ribbon or the tower, a box where one stands, and each kind of
 // shape, one at a time.
 export const qq8Nouns = (v) => { if (!v) return []; if (v.kind === 'lay') { const p = qq8LayRead(v.show); return p ? [qq8Laid(p.up), ...(p.up && p.offs.some(Boolean) ? ['box'] : [])] : []; }
-  const g = v.kind === 'sorted' ? qq8SortRead(v.show) : null; return g ? [...new Set(g.flat().map((x) => x.shape))] : []; };
+  const g = v.kind === 'sorted' ? (qq8GraphRead(v.show) ? [qq8GraphRead(v.show)] : qq8SortRead(v.show)) : null; return g ? [...new Set(g.flat().map((x) => x.shape))] : []; };
 
 // Two ribbons or two towers: which is longer, which is shorter, or are they the same? One maker for the three banks that ask it, so an answer and
 // a reason are read from the picture's own numbers. The end a child sees is never the answer by itself: in Start apart and On a box the one that
@@ -56141,15 +56210,16 @@ function qq8LayAsk(rng, up, lens, offs) { const thing = qq8Laid(up); const less 
     explain: `${fix} ${same ? `They end together, so they are the same ${size}.` : `${name(best)} ${less ? (up ? 'does not reach as high' : 'stops sooner') : `reaches ${far}`}, so it is ${word}.`}`,
     whyNot: p3WhyNot(choices, answer, (c) => (c === QQ8_SAME ? { name: `The same ${size}`, why: whySame } : { name: c, why: why(c === name(0) ? 0 : 1) })) }; }
 // Two that start apart, dealt in three equal kinds: the same size; the late one the bigger, which also reaches farther; and the one at the
-// start the bigger, though the late one reaches farther.
+// start the bigger, though the late one reaches farther. Since pass QQ's fix round (RQ3's C11) a late ribbon's start and the length its end sticks
+// out by are dealt so the three kinds overlap in both: how far the end sticks out had told the kind four times in five.
 function qq8Apart(rng, up) { const late = randInt(rng, 0, 1); const kind = randInt(rng, 0, 2); const put = (a, b) => (late ? [b, a] : [a, b]);   // a is the late one
-  if (kind === 0) { const n = randInt(rng, up ? 2 : 3, up ? 6 : 7); return qq8LayAsk(rng, up, [n, n], put(randInt(rng, up ? 1 : 2, up ? 3 : 4), 0)); }
-  if (kind === 1) { const n = randInt(rng, 2, up ? 4 : 5); return qq8LayAsk(rng, up, put(n + randInt(rng, up ? 1 : 2, up ? 2 : 3), n), put(randInt(rng, up ? 1 : 2, 3), 0)); }
-  const more = up ? randInt(rng, 1, 2) : 2; const n = randInt(rng, 2, up ? 4 : 5); return qq8LayAsk(rng, up, put(n, n + more), put(more + randInt(rng, 1, up ? 1 : 2), 0)); }
+  if (kind === 0) { const n = randInt(rng, up ? 2 : 3, up ? 6 : 7); return qq8LayAsk(rng, up, [n, n], put(randInt(rng, 1, up ? 3 : 4), 0)); }
+  if (kind === 1) { const n = randInt(rng, 2, up ? 4 : 5); return qq8LayAsk(rng, up, put(n + (up ? randInt(rng, 1, 2) : 2), n), put(randInt(rng, 1, 3), 0)); }
+  const more = up ? randInt(rng, 1, 2) : 2; const n = randInt(rng, 2, up ? 4 : 5); return qq8LayAsk(rng, up, put(n, n + more), put(more + (up ? 1 : randInt(rng, 2, 4)), 0)); }
 // What Omar wants to find out, by what he asks or does. why is each word's own reason: why a story about another word is not about this one.
 export const QQ8_FIND = {
   long: { choice: 'How long', told: ['Omar starts two ribbons at the same line and looks at their ends.', 'Omar asks if this rope will reach across the whole room.', 'Omar wants a string that goes all the way around the drum.', 'Omar puts two socks heel to heel and looks at the toes.', 'Omar asks if this stick will reach from one side of the puddle to the other.'], say: 'Length is how long a thing is, from end to end.', why: 'is about reaching from end to end, and this story is not.' },
-  tall: { choice: 'How tall', told: ['Omar stands back to back with a friend to see whose head is higher.', 'Omar asks how high his block tower reaches.', 'Omar wants to know if he can walk under the table.', 'Omar marks the wall right over the top of his head.', 'Omar stands two plants on the floor and looks at their tops.'], say: 'Height is how tall a thing stands, from the floor up.', why: 'is about reaching up from the floor, and this story is not.' },
+  tall: { choice: 'How tall', told: ['Omar stands back to back with a friend to see whose head is higher.', 'Omar asks how high his block tower reaches.', 'Omar wants to know if he can walk under the table.', 'A grown-up marks the door frame right over the top of Omar\'s head.', 'Omar stands two plants on the floor and looks at their tops.'], say: 'Height is how tall a thing stands, from the floor up.', why: 'is about reaching up from the floor, and this story is not.' },
   color: { choice: 'What color', told: ['Omar looks for the yellow cup, not the blue one.', 'Omar asks if the leaf is green or brown.', 'Omar wants a red crayon for his picture of a fire truck.', 'Omar puts his blue sock with the other blue sock.'], say: 'A color is how a thing looks. It is not a size, so we do not measure it.', why: 'does not tell a size, and Omar asks about a size here.' },
 };
 // A story and the words that could go with it: a choice is a few words, heard when it is tapped. key keeps two cards about one word apart.
@@ -56171,7 +56241,7 @@ Object.assign(GENERATORS, {
   'kl-show-me': (rng) => { const up = rng() < 0.4; const two = () => { const n = randInt(rng, 2, 6); return [n + randInt(rng, 2, 3), n]; }; const [big, small] = two(); const [big2, small2] = two(); const n = randInt(rng, 3, 8);
     const at = { blue: [big, small], orange: [small2, big2], same: [n, n] }; const tok = (k) => `lay:${up ? 'v' : 'h'}.${at[k].join('.')}.0.0`; const want = pick(rng, ['blue', 'orange', 'same']); const word = up ? 'taller' : 'longer'; const far = up ? 'higher' : 'farther'; const thing = qq8Laid(up); const choices = shuffle(rng, Object.keys(at).map(tok)); const answer = tok(want);
     const why = (k) => (k === 'same' ? `shows two ${thing}s that end together, so neither one is ${word}.` : want === 'same' ? `shows one ${thing} that reaches ${far}, so they do not match.` : `shows the ${want} ${thing} ${up ? 'not reaching as high' : 'stopping sooner'}, so it is not ${word}.`);
-    return { type: 'choice', story: null, prompt: want === 'same' ? `Which picture shows two ${thing}s of the same ${up ? 'height' : 'length'}?` : `Which picture shows a ${want} ${thing} that is ${word}?`, choices, answer, sideBySide: up, visual: null, explainVisual: null, alsoRight: [],
+    return { type: 'choice', story: null, prompt: want === 'same' ? `In which picture are the two ${thing}s the same ${up ? 'height' : 'length'}?` : `In which picture is the ${want} ${thing} ${word}?`, choices, answer, sideBySide: up, visual: null, explainVisual: null, alsoRight: [],
       explain: want === 'same' ? `The two ${thing}s end together, so they are the same ${up ? 'height' : 'length'}.` : `The ${want} ${thing} reaches ${far}, so it is ${word}.`,
       whyNot: p3WhyNot(choices, answer, (c) => ({ name: 'This picture', why: why(Object.keys(at).find((k) => tok(k) === c)) })) }; },
   'kl-find-out': (rng) => qq8Told(rng, QQ8_FIND, 'What does he want to find out?', 'qq8 find'),
@@ -56182,7 +56252,11 @@ Object.assign(GENERATORS, {
 export const QQ8_PAIRS = [['beachball', 'can'], ['beachball', 'brick'], ['beachball', 'rock'], ['box', 'brick'], ['sponge', 'brick'], ['feather', 'can'], ['leaf', 'rock'], ['crayon', 'rock'], ['leaf', 'sponge'], ['crayon', 'can']];
 // Three things from the heaviest to the lightest, two balances telling all three.
 export const QQ8_THREES = [['brick', 'can', 'box'], ['rock', 'can', 'sponge'], ['brick', 'rock', 'crayon'], ['can', 'box', 'feather'], ['rock', 'box', 'leaf'], ['brick', 'box', 'sponge'], ['can', 'sponge', 'leaf'], ['rock', 'sponge', 'feather'], ['brick', 'sponge', 'crayon'], ['can', 'beachball', 'crayon'], ['rock', 'beachball', 'leaf']];
-const QQ8_WEIGH_SAME = 'They weigh the same'; const QQ8_HOLD_SAME = 'They hold the same';
+const QQ8_WEIGH_SAME = 'They weigh the same';
+// Two things that stay level: the one pair of its kind a line of the lesson draws (pass QQ's fix round, RQ3's C14: two cans no line draws are gone).
+const QQ8_LEVEL = ['redblock', 'blueblock'];
+// Three containers by how much each holds, the least first: one glass of water, two, or four (OJ1_POTS). Any one of each row makes three in order.
+export const QQ8_HOLDS = [['glass', 'bowl'], ['jar', 'pot', 'vase'], ['bucket', 'tub']];
 // Two ways to compare one pair: on a balance the bigger thing is the lighter one in the first three, and in the pours the taller one holds less in
 // the first three, so neither what is bigger nor what is taller answers the other question.
 export const QQ8_TWO_BALANCE = [['beachball', 'sand'], ['box', 'can'], ['box', 'rock'], ['crayon', 'brick'], ['leaf', 'can'], ['feather', 'box']];
@@ -56198,7 +56272,7 @@ const QQ8_HOW_PAIRS = [['pot', 'bucket'], ['cup', 'bowl'], ['vase', 'jar'], ['mu
 const qq8The = (n) => `The ${n}`;
 Object.assign(GENERATORS, {
   // One balance, asked for the heavier or the lighter, and one in five level.
-  'kw-balance': (rng) => { const level = rng() < 0.2; const [a, b] = shuffle(rng, pick(rng, level ? OK1_SAME4 : QQ8_PAIRS)); const less = rng() < 0.5; const tilt = ok1Tilt(a, b); const heavy = tilt === 'left' ? a : b; const light = heavy === a ? b : a; const word = less ? 'lighter' : 'heavier';
+  'kw-balance': (rng) => { const level = rng() < 0.2; const [a, b] = shuffle(rng, level ? QQ8_LEVEL : pick(rng, QQ8_PAIRS)); const less = rng() < 0.5; const tilt = ok1Tilt(a, b); const heavy = tilt === 'left' ? a : b; const light = heavy === a ? b : a; const word = less ? 'lighter' : 'heavier';
     const answer = level ? QQ8_WEIGH_SAME : qq8The(ok1Name(less ? light : heavy)); const choices = shuffle(rng, [qq8The(ok1Name(a)), qq8The(ok1Name(b)), QQ8_WEIGH_SAME]);
     return { type: 'choice', story: null, prompt: `Which is ${word}?`, choices, answer, visual: { kind: 'weigh', on: [a, b] }, explainVisual: null, alsoRight: [],
       explain: level ? 'The two sides stay level, so they weigh the same.' : `${answer} went ${less ? 'up' : 'down'} on the balance, so it is ${word}.`,
@@ -56208,15 +56282,17 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story: 'Look at both balances.', prompt: `Which is the ${least ? 'lightest' : 'heaviest'} of the three?`, choices, answer, sideBySide: true, visual: { kind: 'weigh', scales }, explainVisual: null, alsoRight: [],
       explain: least ? `The ${ok1Name(three[2])} goes up beside the ${ok1Name(three[1])}, and the ${ok1Name(three[1])} goes up beside the ${ok1Name(three[0])}. So the ${ok1Name(three[2])} is the lightest.` : `The ${ok1Name(three[0])} is heavier than the ${ok1Name(three[1])}, and the ${ok1Name(three[1])} is heavier than the ${ok1Name(three[2])}. So the ${ok1Name(three[0])} is the heaviest.`,
       whyNot: p3WhyNot(choices, answer, (c) => ({ name: qq8The(ok1Name(c.slice(6))), why: least ? 'goes down on one balance, so something is lighter than it.' : 'goes up on one balance, so something is heavier than it.' })) }; },
-  // One pour, either way round, asked by the room inside: more, less or the same. What the water did tells it, never which one is poured.
-  'kw-pour': (rng) => { const same = rng() < 0.3; const [a, b] = shuffle(rng, pick(rng, same ? OJ1_SAME : OJ1_PAIRS)); const less = rng() < 0.5; const after = oj1Pour(a, b); const more = after === 'spill' ? a : b; const other = more === a ? b : a; const word = less ? 'less' : 'more';
-    const answer = same ? QQ8_HOLD_SAME : qq8The(oj1Name(less ? other : more)); const choices = shuffle(rng, [qq8The(oj1Name(a)), qq8The(oj1Name(b)), QQ8_HOLD_SAME]);
-    const did = after === 'spill' ? 'and the water spilled over' : after === 'half' ? 'and there is still room' : 'and none spilled';
-    const why = (c) => { const poured = c === qq8The(oj1Name(a)); if (same) return poured ? `filled the other one right to the top, so it does not have ${word} room.` : `was filled right to the top, so it does not have ${word} room.`;
-      return after === 'half' ? (poured ? 'did not fill the other one, so it has less room inside.' : 'still has room after the pour, so it has more room inside.') : poured ? 'had water left over, so it has more room inside.' : 'was too full and spilled, so it has less room inside.'; };
-    return { type: 'choice', story: `The ${oj1Name(a)} was full. We poured it into the ${oj1Name(b)}.`, prompt: `Which one has ${word} room inside?`, choices, answer, visual: { kind: 'hold', pour: [a, b] }, explainVisual: null, alsoRight: [],
-      explain: same ? 'The water filled it right to the top, and none spilled, so they hold the same.' : `We poured, ${did}, so ${answer.toLowerCase()} holds ${word}.`,
-      whyNot: p3WhyNot(choices, answer, (c) => (c === QQ8_HOLD_SAME ? { name: 'Holding the same', why: 'would mean full to the top with none spilled. Look at the water.' } : { name: c, why: why(c) })) }; },
+  // Two pours, three containers (pass QQ's fix round, RQ3's S15: one pour of two was pre-K 4's own question). In plain terms: this is
+  // capacity's twin of the three things on two balances. The one that holds the middle amount stands in both pours, more in one and less in the
+  // other, so a glance at one pour misses; each pour may run either way, so the one poured is no sign. What the water did tells it.
+  'kw-pour': (rng) => { const three = QQ8_HOLDS.map((row) => pick(rng, row)); const least = rng() < 0.5; const want = least ? three[0] : three[2]; const pours = shuffle(rng, [[three[0], three[1]], [three[1], three[2]]].map((p) => shuffle(rng, p))); const choices = shuffle(rng, three.map((t) => `hold:${t}-empty`)); const answer = `hold:${want}-empty`;
+    // The pour that rules t out: the one where it holds more (asked for the least) or less (asked for the most) than the other thing there.
+    const why = (t) => { const [a, b] = pours.find((p) => p.includes(t) && (least ? oj1Cap(t) > oj1Cap(p.find((x) => x !== t)) : oj1Cap(t) < oj1Cap(p.find((x) => x !== t)))); const spill = oj1Pour(a, b) === 'spill';
+      return spill ? (t === a ? 'made the other one spill over, so something holds less.' : 'spilled over when we poured into it, so something holds more.') : t === a ? 'did not fill the one we poured it into, so something holds more.' : 'still had room after a pour, so something holds less.'; };
+    const [s, m, l] = three.map(oj1Name);
+    return { type: 'choice', story: 'Look at both pours.', prompt: `Which one holds the ${least ? 'least' : 'most'} of the three?`, choices, answer, sideBySide: true, visual: { kind: 'pair', a: { kind: 'hold', pour: pours[0] }, b: { kind: 'hold', pour: pours[1] } }, explainVisual: null, alsoRight: [],
+      explain: least ? `The ${s} holds less than the ${m}, and the ${m} holds less than the ${l}. So the ${s} holds the least.` : `The ${l} holds more than the ${m}, and the ${m} holds more than the ${s}. So the ${l} holds the most.`,
+      whyNot: p3WhyNot(choices, answer, (c) => { const t = c.slice(5).split('-')[0]; return { name: qq8The(oj1Name(t)), why: why(t) }; }) }; },
   // One pair, two ways to be bigger: seven times in ten the pair is one of the first three, so the answer to one question is the wrong answer to the other.
   'kw-two-ways': (rng) => { const first = rng() < 0.5; const pour = rng() < 0.5; const [a, b] = shuffle(rng, (pour ? QQ8_TWO_POUR : QQ8_TWO_BALANCE)[randInt(rng, 0, 2) + (rng() < 0.7 ? 0 : 3)]); const name = (t) => qq8The(pour ? oj1Name(t) : ok1Name(t));
     const see = (t) => (pour ? OJ1_POTS[t].h : OK1_LITRES[t]); const know = (t) => (pour ? oj1Cap(t) : ok1G(t)); const read = first ? see : know; const [win, lose] = read(a) > read(b) ? [a, b] : [b, a]; const swapped = (first ? know : see)(lose) > (first ? know : see)(win);
@@ -56225,7 +56301,7 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story: null, prompt: `Which one ${word}?`, choices, answer, visual: pour ? { kind: 'hold', pour: [a, b] } : { kind: 'weigh', on: [a, b] }, explainVisual: null, alsoRight: [],
       explain: `${answer} ${pour ? (first ? 'reaches higher, so it is taller.' : 'has more room inside, so it holds more.') : first ? 'takes up more room, so it is bigger.' : 'went down on the balance, so it is heavier.'}`,
       whyNot: { [name(lose)]: { name: name(lose), why: swapped ? other : told } } }; },
-  'kw-find-out': (rng) => qq8Told(rng, QQ8_WAY, 'What does she find out?', 'qq8 way'),
+  'kw-find-out': (rng) => qq8Told(rng, QQ8_WAY, 'What does she want to find out?', 'qq8 way'),
   // The same two things, asked three ways, so only the word (heavier, taller, holds more) tells which way to use.
   'kw-how': (rng) => { const k = pick(rng, Object.keys(QQ8_HOW)); const [a, b] = shuffle(rng, pick(rng, QQ8_HOW_PAIRS)); const choices = shuffle(rng, Object.values(QQ8_HOW).map((x) => x.choice)); const answer = QQ8_HOW[k].choice;
     return { type: 'choice', story: `Leila wants to know which ${QQ8_HOW[k].ask}, the ${a} or the ${b}.`, prompt: 'What should she do?', choices, answer, explain: QQ8_HOW[k].say, visual: null, explainVisual: null, alsoRight: [], aboutWords: [`qq8 way ${k}`],
@@ -56273,8 +56349,8 @@ Object.assign(GENERATORS, {
   'ko-which-group-more': (rng) => { const [a, b] = shuffle(rng, QQ8_LOOKS.shape); const same = rng() < 0.25; const n = randInt(rng, 2, 6); const m = same ? n : pick(rng, [2, 3, 4, 5, 6].filter((x) => x !== n)); const sizes = rng() < 0.5 ? [null, null] : shuffle(rng, ['big', 'little']); const less = rng() < 0.5;
     const many = (shape, k, size) => Array.from({ length: k }, () => ({ colour: pick(rng, QQ8_LOOKS.colour), shape, size })); const plural = (s) => `${capFirst(s)}s`; const win = (n > m) !== less ? a : b; const [big, small] = [Math.max(n, m), Math.min(n, m)]; const answer = same ? QQ8_SAME : plural(win); const choices = shuffle(rng, [plural(a), plural(b), QQ8_SAME]);
     return { type: 'choice', story: 'Count each group.', prompt: less ? 'Which group has fewer?' : 'Which group has more?', choices, answer, visual: { kind: 'sorted', show: qq8Trays([many(a, n, sizes[0]), many(b, m, sizes[1])]) }, explainVisual: null, alsoRight: [],
-      explain: same ? `Both groups have ${countWords(n)}, so they are the same.` : less ? `You say ${countWords(small)} before ${countWords(big)}, so ${countWords(small)} is fewer. The ${win} group has fewer.` : `You say ${countWords(big)} after ${countWords(small)}, so ${countWords(big)} is more. The ${win} group has more.`,
-      whyNot: p3WhyNot(choices, answer, (c) => (c === QQ8_SAME ? { name: 'The same', why: 'would mean both counts stop at one number, and they do not.' } : { name: `The ${c.toLowerCase()}`, why: same ? `stop at ${countWords(n)}, and the other group stops there too.` : less ? `go up to ${countWords(big)}, and you say ${countWords(big)} after ${countWords(small)}.` : `stop at ${countWords(small)}, and you say ${countWords(small)} before ${countWords(big)}.` })) }; },
+      explain: same ? `Both groups have ${countWords(n)}, so they are the same.` : less ? `You say ${countWords(small)} first and ${countWords(big)} later, so ${countWords(small)} is fewer. The ${win} group has fewer.` : `You say ${countWords(big)} later than ${countWords(small)}, so ${countWords(big)} is more. The ${win} group has more.`,
+      whyNot: p3WhyNot(choices, answer, (c) => (c === QQ8_SAME ? { name: 'The same', why: 'would mean both counts stop at the same number, and they do not.' } : { name: `The ${c.toLowerCase()}`, why: same ? `stop at ${countWords(n)}, and the other group stops there too.` : less ? `go up to ${countWords(big)}, and you say ${countWords(big)} later than ${countWords(small)}.` : `stop at ${countWords(small)}, and you say ${countWords(small)} first and ${countWords(big)} later.` })) }; },
   // Count the groups, not the things. The number of things is always a choice.
   'ko-how-many-groups': (rng) => { const n = randInt(rng, 2, 3); const rule = pick(rng, ['colour', 'shape']); const other = rule === 'colour' ? 'shape' : 'colour'; const values = shuffle(rng, QQ8_LOOKS[rule]).slice(0, n); const counts = values.map(() => randInt(rng, 1, 3)); if (counts.reduce((t, x) => t + x, 0) < 4) counts[0] = 3;
     const all = counts.reduce((t, x) => t + x, 0); const groups = values.map((v, i) => Array.from({ length: counts[i] }, () => ({ [rule]: v, [other]: pick(rng, QQ8_LOOKS[other]) }))); const near = n === 2 ? 3 : 2; const choices = shuffle(rng, [n, near, all].map(String));
@@ -56331,6 +56407,14 @@ const KG_SETS = [
   { what: 'pets', icons: ['dog', 'fish', 'bird'], names: { dog: ['dog', 'dogs'], fish: ['fish', 'fish'], bird: ['bird', 'birds'] } },
   { what: 'days', icons: ['sun', 'rain', 'snow'], names: { sun: ['sunny day', 'sunny days'], rain: ['rainy day', 'rainy days'], snow: ['snowy day', 'snowy days'] } },
 ];
+// Kindergarten's own two sets of rows (pass QQ's fix round, RQ3's C20): the things its lines draw. The pets stay with grade 1's data questions.
+const QQ8_SETS = KG_SETS.filter((s) => s.what !== 'pets');
+// The parts of Picture graphs' banks (the same round). A graph of shapes is one color a shape, its rows from the top as listed; a tray holds the
+// same shapes mixed up.
+const qq8Pics = (n, one, many = `${one}s`) => `${countWords(n)} ${n === 1 ? one : many}`;
+const qq8TwoRows = (rng) => { const [a, b] = shuffle(rng, QQ8_LOOKS.shape); const [ca, cb] = shuffle(rng, QQ8_LOOKS.colour); return [{ colour: ca, shape: a }, { colour: cb, shape: b }]; };
+const qq8Graph = (rows, counts, extra = ['', '']) => `graph.${rows.map((r, i) => `${qq8Tok(r)}${counts[i]}${extra[i]}`).join('.')}`;
+const qq8Mixed = (rng, rows, counts) => qq8Trays([shuffle(rng, rows.flatMap((r, i) => Array.from({ length: counts[i] }, () => r)))]);
 Object.assign(GENERATORS, {
   // ---------------------------------------------------------------------------------------------------------------
   // Kindergarten coins (kc, TEKS K.4) and picture graphs (kg, K.8B and K.8C), earmark E2 (pass KL). A coin question shows
@@ -56388,73 +56472,73 @@ Object.assign(GENERATORS, {
       explain: `A ${best} is worth ${qq2Cents(best).toLowerCase()} and a ${low} ${qq2Cents(low).toLowerCase()}, so the ${best} is worth more${QQ2_COIN[best].size < QQ2_COIN[low].size ? ', even though it is smaller' : ''}.`,
       whyNot: p3WhyNot(choices, answer, () => ({ name: `The ${low}`, why: `is worth ${qq2Cents(low).toLowerCase()}. ${QQ2_COIN[best].size < QQ2_COIN[low].size ? 'It is bigger, but size does not tell what a coin is worth.' : `The other coin is worth ${qq2Cents(best).toLowerCase()}.`}` })) };
   },
-  // Reasons for every wrong tap since pass QQ (engineer KC8), each worked out from the rows' own counts and said in the lesson's words.
-  'kg-which-more': (rng) => {
-    const set = pick(rng, KG_SETS); const [a, b] = shuffle(rng, set.icons).slice(0, 2); const [na, nb] = distinctCounts(rng, 2, 5, randInt(rng, 1, 5));
-    const fewer = randInt(rng, 0, 1) === 1; const big = na > nb ? a : b; const small = na > nb ? b : a; const nBig = Math.max(na, nb); const nSmall = Math.min(na, nb);
-    const want = fewer ? small : big; const other = fewer ? big : small;
-    return { type: 'choice', story: null, prompt: fewer ? 'Look at this graph. Which row has fewer?' : 'Look at this graph. Which row has more?', choices: shuffle(rng, [`icon:${a}`, `icon:${b}`]), answer: `icon:${want}`,
-      explain: fewer ? `The ${set.names[small][0]} row stops sooner. ${capFirst(countWords(nSmall))} is fewer than ${countWords(nBig)}, so that row has fewer.` : `The ${set.names[big][0]} row reaches farther. ${capFirst(countWords(nBig))} is more than ${countWords(nSmall)}, so that row has more.`,
-      visual: { kind: 'picto', rows: [{ icon: a, count: na }, { icon: b, count: nb }] }, explainVisual: null, alsoRight: [],
-      whyNot: { [`icon:${other}`]: { name: `The ${set.names[other][0]} row`, why: `${fewer ? 'reaches farther' : 'stops sooner'}, and both rows start at the same end.` } } };
-  },
-  'kg-how-many': (rng) => {
-    const set = pick(rng, KG_SETS); const [a, b] = shuffle(rng, set.icons).slice(0, 2); const [na, nb] = distinctCounts(rng, 2, 6, randInt(rng, 1, 6));
-    const which = randInt(rng, 0, 1) === 1; const icon = which ? a : b; const n = which ? na : nb; const off = which ? b : a; const m = which ? nb : na;
-    // The other row's number is always a choice, so a child who counts the wrong row meets the reason for it.
-    const choices = shuffle(rng, [n, m, ...shuffle(rng, [1, 2, 3, 4, 5, 6, 7].filter((x) => x !== n && x !== m)).slice(0, 2)].map(String));
-    return { type: 'choice', story: null, prompt: `Look at this graph. How many ${set.names[icon][1]} are there?`, choices, answer: String(n),
-      explain: n === 1 ? `There is just one ${set.names[icon][0]} in its row, so there is 1.` : `Count the ${set.names[icon][1]} in their row, ${countUp(n)}. The last number you say is ${countWords(n)}, so there are ${n}.`,
-      visual: { kind: 'picto', rows: [{ icon: a, count: na }, { icon: b, count: nb }] }, explainVisual: null, alsoRight: [],
-      whyNot: p3WhyNot(choices, String(n), (c) => ({ name: capFirst(countWords(Number(c))), why: Number(c) === m ? `is how many ${set.names[off][1]} there are. Count the ${set.names[icon][0]} row.` : Number(c) < n ? `is too few. Count every picture in the ${set.names[icon][0]} row.` : `is too many. Count each picture in the ${set.names[icon][0]} row just once.` })) };
-  },
-  'kg-in-all': (rng) => {
-    const set = pick(rng, KG_SETS); const [a, b] = shuffle(rng, set.icons).slice(0, 2);
-    const na = randInt(rng, 1, 5); const nb = Math.min(randInt(rng, 1, 5), 10 - na); const total = na + nb; const visual = { kind: 'picto', rows: [{ icon: a, count: na }, { icon: b, count: nb }] };
-    const more = randInt(rng, 0, 1) === 1 && na !== nb;
-    if (more) {
-      const big = na > nb ? a : b; const small = na > nb ? b : a; const diff = Math.abs(na - nb); const nBig = Math.max(na, nb); const nSmall = Math.min(na, nb); const choices = shuffle(rng, distinctCounts(rng, 4, 6, diff).map(String));
-      return { type: 'choice', story: null, prompt: `Look at this graph. How many more ${set.names[big][1]} than ${set.names[small][1]} are there?`, choices, answer: String(diff),
-        explain: `Match them, one ${set.names[big][0]} with one ${set.names[small][0]}. ${capFirst(countWords(diff))} ${diff === 1 ? set.names[big][0] + ' has' : set.names[big][1] + ' have'} no partner, so there ${diff === 1 ? 'is' : 'are'} ${diff} more.`,
-        visual, explainVisual: null, alsoRight: [],
-        whyNot: p3WhyNot(choices, String(diff), (c) => ({ name: capFirst(countWords(Number(c))), why: Number(c) === nBig ? `is all of the ${set.names[big][1]}. Count only the ones with no partner.` : Number(c) === nSmall ? `is how many ${set.names[small][1]} there are. Count the pictures with no partner.` : `is too ${Number(c) < diff ? 'few' : 'many'}. Match the rows, and count the pictures with no partner.` })) };
-    }
-    const choices = shuffle(rng, distinctCounts(rng, 4, 10, total).map(String));
-    return { type: 'choice', story: null, prompt: `Look at this graph. How many ${set.what} are there in all?`, choices, answer: String(total),
-      explain: `${capFirst(countWords(na))} ${set.names[a][na === 1 ? 0 : 1]} and ${countWords(nb)} ${set.names[b][nb === 1 ? 0 : 1]} make ${countWords(total)} in all. Count on from ${countWords(na)}, ${countFrom(na, total)}.`,
-      visual, explainVisual: null, alsoRight: [],
-      whyNot: p3WhyNot(choices, String(total), (c) => ({ name: capFirst(countWords(Number(c))), why: Number(c) === na || Number(c) === nb ? `is only the ${set.names[Number(c) === na ? a : b][0]} row. In all means both rows together.` : Number(c) < total ? 'is too few. Count every picture in both rows.' : 'is too many. Count each picture in both rows just once.' })) };
-  },
-  'kg-most-three': (rng) => {
-    const set = pick(rng, KG_SETS); const icons = shuffle(rng, [...set.icons]); const counts = distinctCounts(rng, 3, 5, randInt(rng, 1, 5));
-    const rows = icons.map((icon, i) => ({ icon, count: counts[i] })); const fewest = randInt(rng, 0, 1) === 1;
-    const sorted = [...rows].sort((x, y) => y.count - x.count); const want = fewest ? sorted[2] : sorted[0]; const choices = shuffle(rng, rows.map((r) => `icon:${r.icon}`)); const answer = `icon:${want.icon}`;
-    return { type: 'choice', story: null, prompt: fewest ? 'Look at this graph. Which row has the fewest?' : 'Look at this graph. Which row has the most?', choices, answer,
-      explain: fewest ? `The ${set.names[want.icon][0]} row is the shortest, with ${countWords(want.count)}, so it has the fewest.` : `The ${set.names[want.icon][0]} row is the longest, with ${countWords(want.count)}, so it has the most.`,
-      visual: { kind: 'picto', rows }, explainVisual: null, alsoRight: [],
-      whyNot: p3WhyNot(choices, answer, (c) => ({ name: `The ${set.names[c.slice(5)][0]} row`, why: fewest ? 'is not the shortest one. Find the row that stops first.' : 'is not the longest one. Find the row that reaches farthest.' })) };
-  },
-  // How a graph is made and read (rewritten in pass QQ: the wrong answers had been a clock and "So they fall over", so a child passed without
-  // knowing what a graph is). Every row is a small story and every wrong answer a thing a child might do or say about a graph; half of the
-  // time it asks how many pictures a counted group needs.
+  // Picture graphs' six banks, rebuilt in pass QQ's fix round (fixer FQ3, RQ3's S17, S18, C19 and C20). In plain terms: pre-K 4 reads a graph,
+  // how many in a row and which row has the most, so kindergarten makes one from a tray of shapes, says which graph to trust, tells how many
+  // fewer, adds up two or three rows, and says what a graph tells in two facts. Every answer and every reason is worked out from the counts.
+  //
+  // Which graph shows these shapes? A tray over three graphs: its own, the two numbers turned around, and one row wrong by one.
+  'kg-show-graph': (rng) => { const rows = qq8TwoRows(rng); const [n, m] = distinctCounts(rng, 2, 4, randInt(rng, 1, 4)); const right = [n, m]; const at = randInt(rng, 0, 1);
+    const near = shuffle(rng, [right[at] - 1, right[at] + 1]).filter((x) => x >= 1 && x <= 5); const by = near.find((x) => x !== right[1 - at]) || near[0]; const off = right.map((x, i) => (i === at ? by : x));
+    const answer = `sorted:${qq8Graph(rows, right)}`; const swapped = `sorted:${qq8Graph(rows, [m, n])}`; const wrong = `sorted:${qq8Graph(rows, off)}`; const choices = shuffle(rng, [answer, swapped, wrong]); const row = rows[at].shape;
+    return { type: 'choice', story: 'Zara sorts these shapes to make a picture graph.', prompt: 'Which graph shows these shapes?', choices, answer, visual: { kind: 'sorted', show: qq8Mixed(rng, rows, right), size: 170 }, explainVisual: null, alsoRight: [],
+      explain: `There are ${qq8Pics(n, rows[0].shape)} and ${qq8Pics(m, rows[1].shape)}. This graph has one picture for each of them.`,
+      whyNot: { [swapped]: { name: 'This graph', why: `has the numbers turned around. Count the ${rows[0].shape}s in the tray first.` }, [wrong]: { name: 'This graph', why: `has one ${row} too ${by < right[at] ? 'few' : 'many'}. Count the ${row}s in the tray.` } } }; },
+  // A graph that fools the eye, asked two ways. Which graph can we trust? shows one pair of rows three times: from one line at one size, with a
+  // row starting late, and with a row of bigger squares. Are there more circles or more squares? shows one graph, two times in three one that
+  // fools: the row that looks longer never has more, so a child has to count.
+  'kg-which-more': (rng) => { const rows = qq8TwoRows(rng);
+    if (rng() < 0.5) { const [n, m] = distinctCounts(rng, 2, 4, randInt(rng, 2, 4)); const late = randInt(rng, 0, 1); const big = randInt(rng, 0, 1); const mark = (i, x) => [0, 1].map((k) => (k === i ? x : '')); const o = `o${randInt(rng, 1, 2)}`;
+      const answer = `sorted:${qq8Graph(rows, [n, m])}`; const apart = `sorted:${qq8Graph(rows, [n, m], mark(late, o))}`; const sizes = `sorted:${qq8Graph(rows, [n, m], mark(big, 'g'))}`;
+      return { type: 'choice', story: 'Zara wants to see which row has more.', prompt: 'Which graph can we trust?', choices: shuffle(rng, [answer, apart, sizes]), answer, visual: null, explainVisual: null, alsoRight: [],
+        explain: 'Both rows start at the same line, and every picture is the same size, so the longer row really has more.',
+        whyNot: { [apart]: { name: 'This graph', why: `has the ${rows[late].shape} row starting farther along, so the ends can fool us.` }, [sizes]: { name: 'This graph', why: `has bigger pictures in the ${rows[big].shape} row, so the ends can fool us.` } } }; }
+    const trick = pick(rng, ['', 'o', 'g']); const same = rng() < 0.3; const few = trick === 'g' && !same ? 3 : randInt(rng, 2, trick ? 3 : 4); const many = same ? few : few + 1; const looks = randInt(rng, 0, 1);   // looks: the row with fewer, which a trick makes look longer
+    const counts = [0, 1].map((i) => (i === looks ? few : many)); const extra = [0, 1].map((i) => (i !== looks || !trick ? '' : trick === 'g' ? 'g' : `o${randInt(rng, many - few + 1, 3)}`)); const call = (i) => `More ${rows[i].shape}s`; const answer = same ? QQ8_SAME : call(1 - looks); const choices = shuffle(rng, [call(0), call(1), QQ8_SAME]);
+    const why = (i) => (trick && i === looks ? `${trick === 'o' ? 'starts farther along' : 'has bigger pictures'}, so it only looks longer. Count its pictures.` : same ? (trick ? 'stops sooner, and it does not have more. Count both rows.' : 'stops right where the other row stops. Count both rows.') : 'stops sooner, so it has fewer pictures.');
+    return { type: 'choice', story: 'Look at where each row starts, and count.', prompt: `Are there more ${rows[0].shape}s or more ${rows[1].shape}s?`, choices, answer, visual: { kind: 'sorted', show: qq8Graph(rows, counts, extra) }, explainVisual: null, alsoRight: [],
+      explain: same ? `Both rows have ${countWords(few)} pictures, so they are the same.` : `There are ${qq8Pics(many, rows[1 - looks].shape)} and ${qq8Pics(few, rows[looks].shape)}, so there are more ${rows[1 - looks].shape}s.`,
+      whyNot: p3WhyNot(choices, answer, (c) => (c === QQ8_SAME ? { name: 'The same', why: 'would mean each row has the same number of pictures. Count each row.' } : { name: `The ${rows[c === call(0) ? 0 : 1].shape} row`, why: why(c === call(0) ? 0 : 1) })) }; },
+  // How many fewer, or how many more, of two rows among three. The rows' own numbers stand among the choices, so a child who counts a row meets
+  // the reason for it. More is asked only of rows three or four apart, since pre-K 4 asks it of rows one and two apart.
+  'kg-how-many': (rng) => { const set = pick(rng, QQ8_SETS); const icons = shuffle(rng, [...set.icons]); const counts = distinctCounts(rng, 3, 6, randInt(rng, 1, 6)); const rows = icons.map((icon, i) => ({ icon, count: counts[i] })); const pairs = [[0, 1], [0, 2], [1, 2]].map((p) => p.map((i) => rows[i]).sort((x, y) => y.count - x.count)).filter(([x, y]) => x.count - y.count <= 4);
+    const [big, small] = pick(rng, pairs); const third = rows.find((r) => r !== big && r !== small); const diff = big.count - small.count; const more = diff >= 3 && rng() < 0.5; const many = (r) => set.names[r.icon][1];
+    const near = [...new Set([big.count, small.count, third.count, ...shuffle(rng, [1, 2, 3, 4, 5, 6])])].filter((x) => x !== diff).slice(0, 3); const choices = shuffle(rng, [diff, ...near].map(String));
+    return { type: 'choice', story: null, prompt: more ? `Look at this graph. How many more ${many(big)} than ${many(small)} are there?` : `Look at this graph. How many fewer ${many(small)} than ${many(big)} are there?`, choices, answer: String(diff), visual: { kind: 'picto', rows }, explainVisual: null, alsoRight: [],
+      explain: `Match them, one ${set.names[small.icon][0]} with one ${set.names[big.icon][0]}. ${capFirst(countWords(diff))} ${diff === 1 ? `${set.names[big.icon][0]} has` : `${many(big)} have`} no partner, so there ${diff === 1 ? 'is' : 'are'} ${countWords(diff)} ${more ? 'more' : 'fewer'}.`,
+      whyNot: p3WhyNot(choices, String(diff), (c) => { const n = Number(c); const own = [big, small, third].find((r) => r.count === n); return { name: capFirst(countWords(n)), why: own ? `is how many ${many(own)} there are. ${own === third ? 'Match the other two rows.' : 'Count only the ones with no partner.'}` : `is too ${n < diff ? 'few' : 'many'}. Match the two rows, and count the ones with no partner.` }; }) }; },
+  // How many in all, over two rows or three. One row alone, and two rows of three, stand among the choices.
+  'kg-in-all': (rng) => { const set = pick(rng, QQ8_SETS); const three = rng() < 0.6; const icons = shuffle(rng, [...set.icons]).slice(0, three ? 3 : 2); const counts = three ? [randInt(rng, 1, 4), randInt(rng, 1, 3), randInt(rng, 1, 3)] : [randInt(rng, 2, 5), randInt(rng, 2, 5)]; const rows = shuffle(rng, icons.map((icon, i) => ({ icon, count: counts[i] })));
+    const total = rows.reduce((t, r) => t + r.count, 0); const first = [...rows].sort((x, y) => y.count - x.count)[0]; const last = [...rows].sort((x, y) => x.count - y.count)[0]; const near = [...new Set([first.count, ...(three ? [total - last.count] : []), ...shuffle(rng, [total - 2, total - 1, total + 1, total + 2])])].filter((x) => x >= 1 && x !== total).slice(0, 3); const choices = shuffle(rng, [total, ...near].map(String));
+    const one = (r) => set.names[r.icon][0]; const why = (n) => { const alone = rows.find((r) => r.count === n); const left = three ? rows.find((r) => total - r.count === n) : null;
+      return alone ? `is only the ${one(alone)} row. In all means every row together.` : left ? `leaves out the ${one(left)} row. In all means every row together.` : n < total ? 'is too few. Count every picture in every row.' : 'is too many. Count each picture just once.'; };
+    return { type: 'choice', story: null, prompt: `Look at this graph. How many ${set.what} are there in all?`, choices, answer: String(total), visual: { kind: 'picto', rows }, explainVisual: null, alsoRight: [],
+      explain: `Start with the ${one(first)} row, ${countWords(first.count)}. Count on through the other ${three ? 'two rows' : 'row'}, ${countFrom(first.count, total)}. That makes ${countWords(total)} in all.`,
+      whyNot: p3WhyNot(choices, String(total), (c) => ({ name: capFirst(countWords(Number(c))), why: why(Number(c)) })) }; },
+  // What does this graph tell us? Three sentences, each naming the most and the fewest, and only one right about both. The wrong two are any two
+  // of the five other ways to name two of the three rows, so no word they share tells the answer.
+  'kg-most-three': (rng) => { const set = pick(rng, QQ8_SETS); const icons = shuffle(rng, [...set.icons]); const counts = distinctCounts(rng, 3, 5, randInt(rng, 1, 5)); const rows = icons.map((icon, i) => ({ icon, count: counts[i] })); const [top, , low] = [...rows].sort((x, y) => y.count - x.count); const were = set.what === 'days' ? 'were' : 'are';
+    const tell = ([m, f]) => `${capFirst(set.names[m.icon][1])} ${were} the most, and ${set.names[f.icon][1]} ${were} the fewest`; const ways = rows.flatMap((m) => rows.filter((f) => f !== m).map((f) => [m, f])); const wrong = shuffle(rng, ways.filter(([m, f]) => m !== top || f !== low)).slice(0, 2); const answer = tell([top, low]); const choices = shuffle(rng, [answer, ...wrong.map(tell)]);
+    const why = ([m, f]) => (m !== top ? { name: `The ${set.names[m.icon][0]} row`, why: 'stops sooner than another row, so it is not the most.' } : { name: `The ${set.names[f.icon][0]} row`, why: 'reaches farther than another row, so it is not the fewest.' });
+    return { type: 'choice', story: null, prompt: 'What does this graph tell us?', choices, answer, visual: { kind: 'picto', rows }, explainVisual: null, alsoRight: [],
+      explain: `The ${set.names[top.icon][0]} row is the longest, with ${countWords(top.count)}, and the ${set.names[low.icon][0]} row is the shortest, with ${countWords(low.count)}.`, whyNot: Object.fromEntries(wrong.map((w) => [tell(w), why(w)])) }; },
+  // How a graph is made. Half show a tray of shapes and ask how many pictures one row needs, so the child finds the right shapes and counts them
+  // (until the fix round the story said the number, so a child tapped what was heard); half are small stories, real things three times and
+  // drawings three times, and every wrong answer is a thing a child might do or say about a graph.
   'kg-make-graph': (rng) => {
+    if (rng() < 0.5) { const rows = qq8TwoRows(rng); const [n, m] = distinctCounts(rng, 2, 4, randInt(rng, 1, 4)); const [a, b] = rows.map((r) => r.shape); const choices = shuffle(rng, [n, m, ...shuffle(rng, [1, 2, 3, 4, 5, 6].filter((x) => x !== n && x !== m)).slice(0, 2)].map(String));
+      return { type: 'choice', story: 'Zara sorts these shapes to make a picture graph. Each shape gets one picture.', prompt: `How many pictures go in the ${a} row?`, choices, answer: String(n), visual: { kind: 'sorted', show: qq8Mixed(rng, rows, [n, m]) }, explainVisual: null, alsoRight: [],
+        explain: `Count the ${a}s in the tray, ${countUp(n)}. The ${a} row gets ${countWords(n)} ${n === 1 ? 'picture' : 'pictures'}, one for each.`,
+        whyNot: p3WhyNot(choices, String(n), (c) => ({ name: capFirst(countWords(Number(c))), why: Number(c) === m ? `is how many ${b}s there are. Count the ${a}s.` : Number(c) < n ? `is too few. Count every ${a} in the tray.` : `is too many. Count each ${a} just once.` })) }; }
     const REAL = 'A real-object graph'; const DRAWN = 'A picture graph'; const KIND = 'What kind of graph is it?';
     const notDrawn = [DRAWN, DRAWN, 'is made of drawings, and these are the real things.']; const notReal = [REAL, REAL, 'is made of the real things, and these are drawings.'];
-    const Q = [['Zara lines up real apples and real pears in rows on a mat.', KIND, REAL, [notDrawn], 'A real-object graph lines up the real things, one thing in each square.'],
-      ['Zara puts her real toy cars in one row and her real toy trucks in another.', KIND, REAL, [notDrawn], 'A real-object graph lines up the real things in rows.'],
+    const Q = [['Zara lines up apples and pears in rows on a mat.', KIND, REAL, [notDrawn], 'A real-object graph lines up the real things, one thing in each square.'],
+      ['Zara parks her toy cars in one row on a mat and her toy trucks in another.', KIND, REAL, [notDrawn], 'A real-object graph lines up the real things in rows.'],
+      ['Zara sets three toy boats and two toy ducks on a mat, one in each square.', KIND, REAL, [notDrawn], 'A real-object graph puts one real thing in each square.'],
       ['Zara draws one apple for each apple, and one pear for each pear.', KIND, DRAWN, [notReal], 'A picture graph has one picture for each thing.'],
       ['Zara draws a sun for each sunny day, and a cloud for each cloudy day.', KIND, DRAWN, [notReal], 'A picture graph has one picture for each thing.'],
       ['Zara puts all the toys away, but one graph is still there.', KIND, DRAWN, [[REAL, REAL, 'is made of the toys, and the toys were put away.']], 'A picture graph is drawn, so it is still there after the toys are put away.'],
-      ['Both rows of a graph start at the same end.', 'Which row has more?', 'The longer row', [['The shorter row', 'The shorter row', 'stops sooner, so it has fewer things in it.'], ['The top row', 'The top row', 'can have more or fewer. Look at where each row stops.']], 'Each thing takes one square, so the longer row has more.'],
-      ['Both rows of a graph start at the same end.', 'Which row has fewer?', 'The shorter row', [['The longer row', 'The longer row', 'reaches farther, so it has more things in it.'], ['The top row', 'The top row', 'can have more or fewer. Look at where each row stops.']], 'Each thing takes one square, so the shorter row has fewer.'],
-      ['Zara starts both rows at the same end.', 'Why does she do that?', 'To see which row is longer', [['To make the top row win', 'The top row', 'does not always win. Any row can have more.'], ['To make both rows match', 'Making them match', 'is not the reason. They can have different numbers.']], 'Both rows start at the same end, so you can see which row is longer.'],
+      ['Zara starts both rows at the same end.', 'Why does she do that?', 'To see which row is longer', [['To make the top row win', 'The top row', 'does not always win. Any row can have more.'], ['To make both rows match', 'Starting together', 'does not make rows match. One can still be longer.']], 'Both rows start at the same end, so you can see which row is longer.'],
       ['Zara puts two apples in one square of her mat.', 'How can she fix it?', 'Put one in each square', [['Use one bigger square', 'One bigger square', 'makes the squares different sizes, and then the rows can fool us.'], ['Take both apples away', 'Taking both away', 'leaves those apples out of the graph.']], 'Each thing gets a square of its own, so the longer row really has more.']];
-    if (rng() < 0.5) {
-      const set = pick(rng, KG_SETS); const icon = pick(rng, set.icons); const n = randInt(rng, 2, 6); const [one, many] = set.names[icon]; const choices = shuffle(rng, distinctCounts(rng, 4, 6, n).map(String));
-      return { type: 'choice', story: `We counted ${n} ${many}, and a picture graph gets one picture for each ${one}.`, prompt: `How many ${one} pictures go in this graph?`, choices, answer: String(n),
-        explain: `One picture for each ${one}. ${capFirst(countWords(n))} ${many} need ${countWords(n)} pictures, so ${n} go in the graph.`, visual: null, explainVisual: null, alsoRight: [],
-        whyNot: p3WhyNot(choices, String(n), (c) => ({ name: capFirst(countWords(Number(c))), why: Number(c) < n ? `is too few. Some of the ${many} would have no picture.` : `is too many. There would be more pictures than ${many}.` })) };
-    }
     const [story, prompt, answer, wrong, explain] = pick(rng, Q);
     return { type: 'choice', story, prompt, choices: shuffle(rng, [answer, ...wrong.map(([c]) => c)]), answer, explain, visual: null, explainVisual: null, alsoRight: [], whyNot: Object.fromEntries(wrong.map(([c, name, why]) => [c, { name, why }])) };
   },
@@ -62069,8 +62153,10 @@ export function whyNotNamesOpenWrong(q, picked, open) {
   // no twin of another look of its thing (pass NC, found applying the third read: Write to tell's three drawings were read as twins, so
   // no first wrong tap there heard its reason).
   const ownLook = (c) => { const raw = String(c).split('#')[0]; const d = /^icon:drawing~([a-z]+)$/.exec(raw); return !!((d && DRAWING_NAMES[d[1]]) || LOOK_NAMES[raw.replace(/^icon:/, '')]); };
+  // A question whose two alike tiles are one shape in two looks (twoLooks, kindergarten's Which one is different?, pass QQ's fix round) writes its
+  // reasons for that: each says what the tapped tile has and nothing of a match, so no reason there rules the other tile out.
   const twinOf = (c) => (ownLook(c) ? String(c).split('#')[0] : String(c).split(/[#~]/)[0]);
-  return (open || []).map(String).filter((c) => c !== String(q.answer)).some((c) => { if (twinOf(c) === twinOf(picked)) return true; const name = pictureName(c); return !!name && name !== answerName && names(said, name) && (!names(asked, name) || said.includes(' just like ' + name + ' ')); });
+  return (open || []).map(String).filter((c) => c !== String(q.answer)).some((c) => { if (!q.twoLooks && twinOf(c) === twinOf(picked)) return true; const name = pictureName(c); return !!name && name !== answerName && names(said, name) && (!names(asked, name) || said.includes(' just like ' + name + ' ')); });
 }
 // ruledOut: the choices already tapped wrong in this question, the one just tapped included; the screen dims them.
 // A trace has no choice to rule out, so a wrong one hears an invitation to trace again (round two's screen check, pass MM).

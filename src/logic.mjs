@@ -8251,9 +8251,9 @@ function PREK3_MODULES() { return [
         { say: 'Now watch the teacher. She plays her drum, so what do we do now? We play too, and Dimitri shakes his shaker!', show: { kind: 'music', show: 'lead.go+play.shaker' } },
         { say: 'The teacher holds one hand up. What do we do now? We stop, so the bell stays still and our mouths are shut too.', show: { kind: 'music', show: 'lead.stop+still.bell+still.voice' } },
         // The yes or no kind, each of its ways.
-        { say: 'Is the drum quiet? Yes, because two hands rest on it, nice and still. Is the shaker making a sound? No, because nobody shakes it or picks it up!', show: { kind: 'music', show: 'still.drum+still.shaker' } },
+        { say: 'Is the drum quiet? Yes, because two hands rest on it, nice and still. Is the shaker making a sound? No, because nobody shakes it. Dimitri holds it still!', show: { kind: 'music', show: 'still.drum+still.shaker' } },
         { say: 'Is Dimitri singing? Yes, his mouth is open wide, and out comes la, la, la! Is Dimitri quiet? No!', show: { kind: 'music', show: 'play.voice' } },
-        { say: 'Now you try, with your grown-up beside you. Tap an empty box like a drum, and sing la, la, la! When your grown-up holds one hand up, stop and hold still. You can clap, hum, wave or nod along, any way your own body likes to move.', show: null },
+        { say: 'Now you try, with your grown-up beside you. Tap on an empty box, and that is your drum! Sing la, la, la, too. When your grown-up holds one hand up, stop and hold still. You can clap, hum, wave or nod along, any way your own body likes to move.', show: null },
         { say: 'We shake the shaker, tap the drum, ring the bell and sing! Then the teacher holds one hand up, and we all stop.', show: { kind: 'music', show: 'shaker+drum+bell' } },
       ],
     },
@@ -52131,10 +52131,11 @@ function pp4Which(rng) { const set = pick(rng, PP4_WHICH); const m = pick(rng, s
   return pp4Ask(rng, { prompt: M.ask, answer: pp4T(`${m}${b}`), key: `pp4 which ${m}`, across: acrossBanks('which', ['do', 'yesno'], [`maker ${m}`]), explain: M.say,
     wrong: set.filter((x) => x !== m).map((x) => [pp4T(`${x}${b}`), `The ${PP4_MAKERS[x].name}`, `${PP4_MAKERS[x].is}, and ${M.want ? `we want ${M.want}` : 'nobody sings here'}.`]) }); }
 // How do we play this? One of the three above, and two ways to play, said in words. Shake it and Ring it never stand together, since a hand
-// that rings a bell shakes it. Keyed by the one shown.
+// that rings a bell shakes it. So Tap it stands on every question, and the drum is shown half the time and the shaker and the bell a quarter
+// each: every word is right half the times it stands. What it sounds like is left for the sound bank to ask. Keyed by the one shown.
 const PP4_HOW = [['shaker', 'drum'], ['drum', 'bell']];
-function pp4How(rng) { const m = pick(rng, PP4_TOOLS); const x = pick(rng, PP4_HOW.filter((s) => s.includes(m))).find((k) => k !== m); const M = PP4_MAKERS[m];
-  return pp4Ask(rng, { prompt: 'How do we play this?', show: `${m}${pp4Look(rng)}`, answer: M.act, key: `pp4 how ${m}`, across: acrossBanks('do', ['which', 'yesno'], [`maker ${m}`]), explain: `${M.act}. This is a ${M.name}, and it goes ${M.sound}.`, wrong: [[PP4_MAKERS[x].act, PP4_MAKERS[x].act, `is for a ${PP4_MAKERS[x].name}, and this is a ${M.name}.`]] }); }
+function pp4How(rng) { const m = rng() < 0.5 ? 'drum' : pick(rng, ['shaker', 'bell']); const x = pick(rng, PP4_HOW.filter((s) => s.includes(m))).find((k) => k !== m); const M = PP4_MAKERS[m];
+  return pp4Ask(rng, { prompt: 'How do we play this?', show: `${m}${pp4Look(rng)}`, answer: M.act, key: `pp4 how ${m}`, across: acrossBanks('do', ['which', 'yesno'], [`maker ${m}`]), explain: `${M.act}. This is a ${M.name}.`, wrong: [[PP4_MAKERS[x].act, PP4_MAKERS[x].act, `is for a ${PP4_MAKERS[x].name}, and this is a ${M.name}.`]] }); }
 // Listen. Boom, boom! Which one made that sound? The sound is said in words, each unlike the others, so no child has to tell loud from soft or
 // one drum from another; three of the four stand below, each right a third of the times it is shown. Keyed by the sound and the way asked.
 function pp4Sound(rng) { const set = shuffle(rng, PP4_ALL).slice(0, 3); const m = set[0]; const M = PP4_MAKERS[m]; const b = pp4Look(rng); const told = rng() < 0.5;
@@ -52145,9 +52146,10 @@ function pp4Sound(rng) { const set = shuffle(rng, PP4_ALL).slice(0, 3); const m 
 const PP4_LEAD = { go: ['The teacher plays her drum.', 'The teacher plays, so we play too.', 'shows Dimitri holding still, but the teacher is playing.'], stop: ['The teacher holds one hand up.', 'One hand up means stop, so we hold still.', 'shows Dimitri playing, but one hand up means stop.'] };
 function pp4Lead(rng) { const k = rng() < 0.5 ? 'go' : 'stop'; const m = pick(rng, PP4_ALL); const told = rng() < 0.5; const [on, off] = [pp4T(`play.${m}`), pp4T(`still.${m}`)]; const [say, explain, why] = PP4_LEAD[k];
   return pp4Ask(rng, { look: told ? say : 'Watch the teacher.', prompt: 'What do we do now?', show: `lead.${k}`, answer: k === 'go' ? on : off, key: `pp4 lead ${k} ${m}`, across: acrossBanks('lead', ['yesno'], [`plays ${m}`]), explain, wrong: [[k === 'go' ? off : on, 'This picture', why]] }); }
-// Is the drum making a sound? Is the drum quiet? Dimitri playing it, or holding still, and Dimitri singing or with his mouth shut.
+// Is the drum making a sound? Is the drum quiet? Dimitri playing it, or holding still, and Dimitri singing or with his mouth shut. No answer
+// says boom or ding, since the sound bank may ask for it later in the round.
 const PP4_YN3 = PP4_ALL.map((m) => { const M = PP4_MAKERS[m]; const v = m === 'voice'; const on = v ? 'he is singing' : `the ${m} is making a sound`; const not = v ? 'he is not singing' : `the ${m} is not making a sound`; const hush = v ? 'he is quiet' : `the ${m} is quiet`; const loud = v ? 'he is not quiet' : `the ${m} is not quiet`;
-  return { m, a: v ? 'Is Dimitri singing?' : `Is the ${m} making a sound?`, b: v ? 'Is Dimitri quiet?' : `Is the ${m} quiet?`, yes: `play.${m}`, no: `still.${m}`, sayYes: `${pp4Cap(M.does)}, and it goes ${M.sound}.`.replace('and it goes', v ? 'and out comes' : 'and it goes'), sayNo: `${pp4Cap(M.rests)}, so ${hush}.`,
+  return { m, a: v ? 'Is Dimitri singing?' : `Is the ${m} making a sound?`, b: v ? 'Is Dimitri quiet?' : `Is the ${m} quiet?`, yes: `play.${m}`, no: `still.${m}`, sayYes: `${pp4Cap(M.does)}, so ${v ? 'he is singing' : 'it makes a sound'}.`, sayNo: `${pp4Cap(M.rests)}, so ${hush}.`,
     whyA: [`would mean ${not}, but ${M.does}.`, `would mean ${on}, but ${M.rests}.`], whyB: [`would mean ${loud}, but ${M.rests}.`, `would mean ${hush}, but ${M.does}.`] }; });
 // One yes or no of either lesson from its set: a question picked, a picture picked, the answer worked out from the two (the first question
 // is Yes over the set's yes picture, the second over its no picture).

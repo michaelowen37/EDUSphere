@@ -14822,6 +14822,10 @@ export const COLOR_PAGES = {
   // stripes, all of it easy to draw exactly, with a heart for the pledge; and a vote, five dots to three.
   'our-flags-and-our-promise': ['D412', 'A flag on a short pole with one tall band beside the pole, one big star in the middle of the band and two wide stripes beyond it, and a big heart next to the pole, drawn as an outline to color'],
   'our-class-votes': ['D413', 'A big picture book with a bear face on its cover beside a big picture book with a truck on its cover, five round dots in a row under the first and three round dots in a row under the second, drawn as an outline to color'],
+  // Pass PP (engineer PB3): the things of the pretend games, Rohan's first story, and the page with the otter's answer.
+  'lets-pretend': ['D425', 'A big open cardboard box on a rug with a banana, a wooden spoon and a round plate on the floor beside it, drawn as an outline to color'],
+  'act-out-our-story': ['D426', 'An elephant standing on a sandy beach while a hat with a wide brim blows away in the wind above it, two waves of the sea behind, drawn as an outline to color'],
+  'look-it-up-together': ['D427', 'A big open book with an otter on one page and a fish on the other, and a tall flower in a pot beside the book, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

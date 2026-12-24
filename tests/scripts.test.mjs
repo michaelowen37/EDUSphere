@@ -165,6 +165,10 @@ const PICTURE_NAMES = {
   // we pay for): a line names every one its picture shows, each by its own word (op2Heard, op2Nouns), a step or a person by what it does and
   // the thing beside it; that the picture shows what the line says of it, the rules test's truth judge reads (op2tLesson).
   shop: { every: true, unnamed: (h, said) => L.op2Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.op2Heard(t)})\\b`, 'i').test(said)) },
+  // Things in a game, workers, parts of a story, parts acted out and pages (pass PP, engineer PB3: Let's pretend, Act out our own story and Look
+  // it up together): a line names every one its picture shows, each by its own word (pp6Heard, pp6Nouns); that the picture shows what the line
+  // says of it, the rules test's truth judge reads (pp6tLesson).
+  stage: { every: true, unnamed: (h, said) => L.pp6Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.pp6Heard(t)})\\b`, 'i').test(said)) },
   // Things to build with, tools and things built (pass OO, engineer EB3: What can we build with? and Tools to build with): a line names every
   // one its picture shows, each by its own word (oo8Heard, oo8Nouns); that the picture shows what the line says of it, the rules test's
   // truth judge reads (oo8tLesson).

@@ -7403,7 +7403,7 @@ function PREK3_MODULES() { return [
         { say: 'Where asks about a place. Where is the ball? Sefa asks her dad, and they look for it together. They find it by the house, and the house is a place!', show: { kind: 'pair', a: { kind: 'icon', name: 'ball' }, b: { kind: 'icon', name: 'house' } } },
         { say: 'Who asks about a person. The door is shut, and someone is knocking, so who is at the door? Sefa asks, and her dad opens it. It is Grandma, and Grandma is a person!', show: { kind: 'pair', a: { kind: 'icon', name: 'door' }, b: { kind: 'icon', name: 'grandma' } } },
         // The answer kind's own questions, each with the answer its bank gives.
-        { say: 'Who reads to Sefa? Grandma reads to her, one book after another! Who waves to Sefa? Grandpa waves to her from his big chair! Who sits by Sefa? The teacher sits by her at story time! Who looks in Sefa\'s ears? The doctor looks in them with a little light! Each one is a person.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'grandma' }, { kind: 'icon', name: 'grandpa' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'teacher' }, { kind: 'icon', name: 'doctor' }] } } },
+        { say: 'Who hugs Sefa? Grandma hugs her, nice and tight! Who waves to Sefa? Grandpa waves to her from his big chair! Who reads to Sefa? The teacher reads to her at story time! Who looks in Sefa\'s ears? The doctor looks in them with a little light!', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'grandma' }, { kind: 'icon', name: 'grandpa' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'teacher' }, { kind: 'icon', name: 'doctor' }] } } },
         { say: 'Where do Sefa and her dad live? They live in the house, all year long. Where does Sefa sleep? She sleeps in the house too, in her own little bed. Where can Sefa and her dad hike? They can hike up the mountain, and a mountain is a place too!', show: { kind: 'row', items: [{ kind: 'icon', name: 'house' }, { kind: 'icon', name: 'mountain' }] } },
         { say: 'What asks about a thing. What can Sefa kick? She can kick the ball, all the way across the yard! What can Dad read to Sefa? He can read the book to her at bedtime. What has pages? The book has pages, one after another! What can fly high in the wind? The kite can, on its long, long string, and each one is a thing!', show: { kind: 'row', items: [{ kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'book' }, { kind: 'icon', name: 'kite' }] } },
         // The answer kind: a question heard and the picture that answers it.
@@ -7741,7 +7741,7 @@ function PREK3_MODULES() { return [
         'A wooden block is hard. It does not bend, and blocks stack up into a tall tower. A cardboard box is stiff, and it keeps its shape, so a big one makes a house to sit in.',
         'Paper is thin. It bends and folds, so it makes a fan or a crown. Play dough is soft, and it changes shape when we press it, so it makes a snail or a bowl. Play dough is for hands, never for mouths.',
         'A blanket is soft, and it bends. Put it over two chairs with a grown-up, and it makes a tent.',
-        'What a thing is like tells us what it can do. A tall tower of blocks stands up. A tall tower of paper bends over, and a tall tower of play dough squishes down.'],
+        'What a thing is like tells us what it can do. A tall tower of blocks stands up. A tall sheet of paper bends over, and a tall tower of play dough squishes down.'],
       keyIdea: 'Blocks stack up tall, a box keeps its shape, paper bends and folds, play dough changes shape, and a blanket makes a tent.',
       example: { kind: 'craft', show: 'row.block.tower', caption: 'Blocks are hard, so they stack up into a tower.' },
       // P280 paints Bronwyn and her uncle with all five on the rug, on the first line (docs/ART-REQUESTS.md). Until it is painted, the line's
@@ -7760,7 +7760,7 @@ function PREK3_MODULES() { return [
         { say: 'Which one bends? The paper! It is thin, so it bends and folds. Which one is good for a tall tower? The block! A block is hard, and blocks stack up tall.', show: { kind: 'craft', show: 'row.paperb.blockb' } },
         { say: 'Which one changes shape when we press it? The play dough! It is soft, and fingers press into it. Which one stacks up tall? The box! A box is stiff, and it keeps its shape. Boxes stack up tall, like blocks.', show: { kind: 'craft', show: 'row.doughb.boxb.boxc.blockc' } },
         // The now kind: what happens to a tower, a wall and a tent, each a question of its bank with its answer next.
-        { say: 'Listen. Bronwyn makes a tall tower out of paper. Which picture shows the tower now? The tower bent over! Paper is thin, so a tall tower of paper bends over. Play dough is soft and sticky, so it squishes down. A tall tower of blocks stands up.', show: { kind: 'craft', show: 'row.tallup.tallbent.tallsquish' } },
+        { say: 'Listen. Bronwyn stands a sheet of paper up for a tall tower, and she lets go. Which picture shows the tower now? The tower bent over! Paper is thin, so a tall sheet of paper bends over. Play dough is soft and sticky, so it squishes down. A tall tower of blocks stands up.', show: { kind: 'craft', show: 'row.tallup.tallbent.tallsquish' } },
         { say: 'Listen. Bronwyn makes a wall out of a blanket. Which picture shows the wall now? The wall bent over! The blanket is soft, and it flops over. A wall of blocks stands up.', show: { kind: 'craft', show: 'row.stands.bent' } },
         // The need kind, then the tent made of the wrong thing.
         { say: 'Bronwyn wants to make a tent over two chairs. Which one does she need? The blanket! It is big and soft, so it goes over both chairs. The paper and the play dough are too small to go over two chairs.', show: { kind: 'craft', show: 'row.blanketc.paperc.doughc' } },
@@ -12682,7 +12682,7 @@ function PREK_MODULES() { return [
         // The yes or no kind: a thing both ways, and the order of the steps both ways.
         { say: 'Does a big rock float? No! Does a big rock sink? Yes, a big rock sinks to the bottom of the tub.', show: { kind: 'tryit', show: 'rock.alone' } },
         { say: 'Do we guess first, and then try? Yes! A prediction comes before we try. Do we try first, and then guess? No, we guess first.', show: { kind: 'tryit', show: 'steps.four' } },
-        { say: 'Do we try first, and then see what happened? Yes! Do we see what happened first, and then try? No, we have to try it to see what happened.', show: { kind: 'tryit', show: 'steps.four' } },
+        { say: 'Do we try before we see what happened? Yes! Do we see what happened before we try? No, we have to try it to see what happened.', show: { kind: 'tryit', show: 'steps.four' } },
         { say: 'Play with a tub of water only when your grown-up is right there, close enough to touch you.', show: { kind: 'tryit', show: 'tub' } },
         { say: 'Now you try, with your grown-up right there. Will a spoon float or sink in a bowl of water? Guess first. Then try it, and look!', show: null },
         { say: 'We guess, we try, and we look! The wooden spoon, the apple and the toy boat float, and the big rock, the metal spoon and the mug full of water sink.', show: { kind: 'tryit', show: 'row.wooden.apple.boat.rock.metal.mug' } },
@@ -12810,7 +12810,7 @@ function PREK_MODULES() { return [
   // What the Earth gives us (pass OO, engineer EB1; VI.D.1 of the 2027 recommendations, the lead's outline, engineer EB1's words). In plain
   // terms: what a material is like is what makes it good for something, so each property is taught with its use: rock is hard and strong, for a
   // wall and a step; soil is crumbly and holds water for roots, for carrots and a flower; wet sand sticks together, for a castle, and deep, dry
-  // sand is soft, under a slide; water washes dirt away, and people and animals drink it, only when a grown-up says it is clean. And what went
+  // sand is soft, under a slide; water washes dirt away, and people and animals drink it, only when a grown-up tells us it is clean. And what went
   // wrong is shown (round one's fixes): a wall of sand the rain washed away, a step of soil gone to mud, a pot the water ran out of, a
   // slide that ends on rock and dirty hands, so a child reasons from what failed to what would do the job. It agrees with kindergarten's
   // Using rocks, soil and water. True words only: some playgrounds have sand under the slide; water helps a carrot grow too, so growing never
@@ -12857,13 +12857,13 @@ function PREK_MODULES() { return [
         { say: 'Which one holds water for roots? The soil, and it turns to mud in the rain! Which one stays hard in the rain? The rock! It is one hard piece, wet or dry.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'soil' }, b: { kind: 'earth', show: 'rock' } } },
         { say: 'Which one sticks together when it is wet? The sand, but rain can wash it away when it stands outside! Which one washes dirt away? The water!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'sand' }, b: { kind: 'earth', show: 'water' } } },
         // The yes or no kind, its three ways.
-        { say: 'Would we make a step with this? Yes! Rock stays hard in the rain and in the sun, so nobody sinks into it. Does this wash dirt away? No, this rock is hard and dry, and water is what takes the dirt off. Would we drink this when a grown-up says it is clean? No, nobody can drink a rock!', show: { kind: 'earth', show: 'rock' } },
+        { say: 'Would we make a step with this? Yes! Rock stays hard in the rain and in the sun, so nobody sinks into it. Does this wash dirt away? No, this rock is hard and dry, and water is what takes the dirt off. Would we ask a grown-up for a drink of this? No, nobody can drink a rock!', show: { kind: 'earth', show: 'rock' } },
         { say: 'Is this clean water to drink? No, it has dirt in it, so we never drink from it! Is this a muddy puddle? Yes! Clean water in a glass is for drinking.', show: { kind: 'earth', show: 'puddle' } },
         { say: 'Now you try, with your grown-up. Find a rock as big as your hand, some soil, some sand or some water. What is it like, and what is it good for? Then wash your hands!', show: null },
         { say: 'Rock for a wall, soil for carrots, wet sand for a castle, and clean water to drink. Thank you, Earth!', show: { kind: 'earth', show: 'wall+garden+castle+drink' } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.1 (recognizes properties of earth materials such as rocks, soil, sand, and water and their uses.), in part, since the lesson teaches what each one is like and what that makes it good for, rock, hard and strong, for a wall and a step, soil, crumbly and holding water for roots, for carrots and a flower, sand, which sticks together when it is wet and is soft when it is deep and dry, for a castle packed in a pail and a landing under a slide, and water, which washes dirt away and which people and animals drink when a grown-up says it is clean, for washing and drinking, and shows the wrong one at a job, a wall of sand washed away, a step of soil gone to mud, a pot the water ran out of and a slide that ends on rock, and asks the child which one we would use, which one would work better, what one is good for by what it is like, which one is like the words, what we use one for, and yes or no about a use, a property and clean water, each recognized by a tap, with a turn of the child\'s own to find one with a grown-up and tell what it is good for, while the child\'s own recognizing of the properties of the real ones in its hands, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes, by sight, four materials and what each one does, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.1 (recognizes properties of earth materials such as rocks, soil, sand, and water and their uses.), in part, since the lesson teaches what each one is like and what that makes it good for, rock, hard and strong, for a wall and a step, soil, crumbly and holding water for roots, for carrots and a flower, sand, which sticks together when it is wet and is soft when it is deep and dry, for a castle packed in a pail and a landing under a slide, and water, which washes dirt away and which people and animals drink when a grown-up tells us it is clean, for washing and drinking, and shows the wrong one at a job, a wall of sand washed away, a step of soil gone to mud, a pot the water ran out of and a slide that ends on rock, and asks the child which one we would use, which one would work better, what one is good for by what it is like, which one is like the words, what we use one for, and yes or no about a use, a property and clean water, each recognized by a tap, with a turn of the child\'s own to find one with a grown-up and tell what it is good for, while the child\'s own recognizing of the properties of the real ones in its hands, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes, by sight, four materials and what each one does, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
     generators: ['p4-earth-use', 'p4-earth-why', 'p4-earth-like', 'p4-earth-for', 'p4-earth-yesno'],
   },
   // Use it again (pass OO, engineer EB2; TEA's 2027 recommendations, PK4 VI.D.4, "participates in caring for the environment.", in part, with
@@ -12971,7 +12971,7 @@ function PREK_MODULES() { return [
         { say: 'Listen. Ruben glues a roof on a wet box. Which picture shows the roof now? The roof on the ground! Glue does not hold on a wet box, so it slid off. Ruben glued a roof on a box, and it stayed on. Which box did he use? The dry box!', show: { kind: 'craft', show: 'row.wetbox.roofoff.drybox.roofon' } },
         { say: 'Tala painted two walls green, one made of a box and one made of paper. The wall made of a box is strong, so it stood up. The wall made of paper is thin, so it bent over. With a ruler, Tala made a straight line. With no ruler, she made a line fast, and it came out wavy.', show: { kind: 'craft', show: 'row.stands.bent.straight.wavy' } },
         { say: 'Ruben made a boat. It floated at first. Then something went wrong, and it sank down into the water. What did he use? The paper! Paper soaks up water, so a paper boat gets soggy and sinks. A plastic tub keeps water out, so its boat still floats, all day long.', show: { kind: 'craft', show: 'row.soggy.paper.tub.boat' } },
-        { say: 'In the rain, Tala puts a plastic tub over the teddy bear, and the bear under it stayed dry. When she puts a cloth over it, the bear got wet!', show: { kind: 'craft', show: 'row.tub.dryteddy.cloth.wetteddy' } },
+        { say: 'In the rain, Tala put a plastic tub over the teddy bear, and the bear under it stayed dry. When she put a cloth over it, the bear got wet!', show: { kind: 'craft', show: 'row.tub.dryteddy.cloth.wetteddy' } },
         // The yes or no kind, its two ways.
         { say: 'Is this tool for holding things together? Yes! It is tape. Is this tool for painting a box? No! It is tape, and the paintbrush is for painting a box.', show: { kind: 'craft', show: 'row.tape.brush' } },
         { say: 'Is this good for a soft curtain? Yes! Cloth is soft, so it makes a good curtain. Is this good for a boat that keeps water out? No! Cloth soaks up water, and a plastic tub keeps it out.', show: { kind: 'craft', show: 'cloth' } },
@@ -13031,7 +13031,7 @@ function PREK_MODULES() { return [
         { say: 'Which change will help? Use a block in place of the ball! A fold does not stop the ball, but a block is flat, so it does not roll.', show: { kind: 'fix', show: 'to.block' } },
         // The yes or no kind about the order of the steps, both ways round.
         { say: 'Do we plan first, and then build? Yes! Do we build first, and then plan? No! The plan comes before we put the strip on the blocks.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'step.plan' }, b: { kind: 'fix', show: 'step.build' } } },
-        { say: 'Do we build first, and then test? Yes! Do we test first, and then build? No! We need a bridge before we can test it with the truck.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'step.build' }, b: { kind: 'fix', show: 'step.test' } } },
+        { say: 'Do we build before we test? Yes! Do we test before we build? No! We need a bridge before we can test it with the truck.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'step.build' }, b: { kind: 'fix', show: 'step.test' } } },
         { say: 'Now you try, with your grown-up right beside you. Put a strip of thin cardboard over two blocks on the floor, and test it with a toy truck. If it sags, what could you change?', show: null },
         { say: 'Plan it, build it, test it! If the bridge does not hold, change one thing, and test again.', show: { kind: 'fix', show: 'steps' } },
       ],
@@ -47176,8 +47176,9 @@ function oo1Look(rng) { const t = pick(rng, Object.keys(OO1_SMALL)); const near 
 // scale tells; at pre-K 3 else the watermelon beside the bigger beach ball, and at pre-K 4 else the rock beside the bigger sponge. Keyed by the pair.
 const OO1_PAIRS3 = [['watermelon', 'beachball']];
 const OO1_PAIRS4 = [['rock', 'sponge']];
+// Its two presents stand side by side on the screen (sideBySide), as the scale above them holds them.
 function oo1Scale(rng, age) { const [a, b] = shuffle(rng, rng() < 0.7 ? pick(rng, OK1_PRESENTS4) : pick(rng, age === 4 ? OO1_PAIRS4 : OO1_PAIRS3)); const [h, l] = ok1Tilt(a, b) === 'left' ? [a, b] : [b, a]; const up = rng() < 0.5; const ans = up ? h : l; const other = up ? l : h;
-  return { type: 'choice', story: 'Look at the balance scale.', prompt: up ? 'Which one is heavier?' : 'Which one is lighter?', choices: shuffle(rng, [`weigh:${a}`, `weigh:${b}`]), answer: `weigh:${ans}`, aboutWords: [`oo1 scale ${[a, b].map(ok1Look).sort().join(' ')}`],
+  return { type: 'choice', story: 'Look at the balance scale.', prompt: up ? 'Which one is heavier?' : 'Which one is lighter?', choices: shuffle(rng, [`weigh:${a}`, `weigh:${b}`]), answer: `weigh:${ans}`, sideBySide: true, aboutWords: [`oo1 scale ${[a, b].map(ok1Look).sort().join(' ')}`],
     explain: `The ${ok1Name(ans)}. Its side goes ${up ? 'down' : 'up'}, so it is ${up ? 'heavier' : 'lighter'}.`, visual: { kind: 'weigh', on: [a, b] }, explainVisual: null,
     whyNot: { [`weigh:${other}`]: { name: `The ${ok1Name(other)}`, why: up ? 'goes up on the scale, so it is lighter.' : 'goes down on the scale, so it is heavier.' } }, alsoRight: [] }; }
 // The measuring cup (pre-K 3), two ways half the time each. Which picture shows the cup now? Grandpa pours in a lot, or a little, or
@@ -47266,11 +47267,11 @@ const OO2_ROWS3 = Object.entries(OO2_ASKS).flatMap(([t, r]) => Object.entries(r.
 // The pictures that can answer: people, places and things, each with the name a card says it by.
 export const OO2_TILES = { who: { grandma: 'Grandma', grandpa: 'Grandpa', teacher: 'The teacher', doctor: 'The doctor' }, where: { lake: 'The lake', house: 'The house', mountain: 'The mountain' }, what: { ball: 'The ball', book: 'The book', kite: 'The kite' } };
 // The questions a picture answers, four of each asking word, none of them a question of OO2_ASKS, so no other bank tells this one. Each
-// has the one answer the lesson's own lines give it (since round one's fixes: "Who reads to Sefa?" was answered by the teacher or the
-// doctor, when the lesson says Grandma reads to her), so a child who listened is never told another. Each picture is the answer as often
+// has the one answer the lesson's own lines give it (since round one's fixes), so a child who listened is never told another. The teacher is
+// the one who reads, since round two's screen read: she is the one person of the four drawn with an open book. Each picture is the answer as often
 // as the others of its kind: the bank picks the picture first and then one of its questions.
 export const OO2_ANSWERS = [
-  { w: 'who', q: 'Who waves to Sefa?', answer: 'grandpa' }, { w: 'who', q: 'Who reads to Sefa?', answer: 'grandma' }, { w: 'who', q: 'Who sits by Sefa?', answer: 'teacher' }, { w: 'who', q: 'Who looks in Sefa\'s ears?', answer: 'doctor' },
+  { w: 'who', q: 'Who waves to Sefa?', answer: 'grandpa' }, { w: 'who', q: 'Who hugs Sefa?', answer: 'grandma' }, { w: 'who', q: 'Who reads to Sefa?', answer: 'teacher' }, { w: 'who', q: 'Who looks in Sefa\'s ears?', answer: 'doctor' },
   { w: 'where', q: 'Where does Sefa sleep?', answer: 'house' }, { w: 'where', q: 'Where does the fish live?', answer: 'lake' }, { w: 'where', q: 'Where do Sefa and her dad live?', answer: 'house' }, { w: 'where', q: 'Where can Sefa and her dad hike?', answer: 'mountain' },
   { w: 'what', q: 'What has pages?', answer: 'book' }, { w: 'what', q: 'What can Sefa kick?', answer: 'ball' }, { w: 'what', q: 'What can Dad read to Sefa?', answer: 'book' }, { w: 'what', q: 'What can fly high in the wind?', answer: 'kite' },
 ];
@@ -47290,9 +47291,10 @@ function oo2Word3(rng) { const r = pick(rng, OO2_ROWS3); const answer = capFirst
     explain: `${answer}. The word ${r.w} asks about ${W.is}. Sefa can ask, ${oo2Low(r.q)}?`, visual: OO2_ASKS[r.t].pic, explainVisual: null,
     whyNot: Object.fromEntries(choices.filter((c) => c !== answer).map((c) => [c, { name: `The word ${c.toLowerCase()}`, why: `asks about ${OO2_WORDS3[c.toLowerCase()].is}, and Sefa wonders ${W.wonders}.` }])), alsoRight: [] }; }
 // Listen. Who is at the door? Which picture answers the question? A person, a place and a thing, one of each, so the asking word decides.
+// The three stand in one row on the screen (sideBySide).
 function oo2Answer3(rng) { const kind = pick(rng, Object.keys(OO2_TILES)); const of = Object.fromEntries(Object.keys(OO2_TILES).map((w) => [w, pick(rng, Object.keys(OO2_TILES[w]))])); const r = pick(rng, OO2_ANSWERS.filter((x) => x.answer === of[kind]));
   const answer = `icon:${of[r.w]}`;
-  return { type: 'choice', story: `Listen. ${r.q}`, prompt: 'Which picture answers the question?', choices: shuffle(rng, Object.values(of).map((n) => `icon:${n}`)), answer, aboutWords: [`oo2 answer ${r.q}`],
+  return { type: 'choice', story: `Listen. ${r.q}`, prompt: 'Which picture answers the question?', choices: shuffle(rng, Object.values(of).map((n) => `icon:${n}`)), answer, sideBySide: true, aboutWords: [`oo2 answer ${r.q}`],
     explain: `${OO2_TILES[r.w][of[r.w]]}. The word ${r.w} asks about ${OO2_WORDS3[r.w].is}.`, visual: null, explainVisual: null,
     whyNot: Object.fromEntries(Object.keys(of).filter((w) => w !== r.w).map((w) => [`icon:${of[w]}`, { name: OO2_TILES[w][of[w]], why: `is ${OO2_WORDS3[w].is}, and the word ${r.w} asks about ${OO2_WORDS3[r.w].is}.` }])), alsoRight: [] }; }
 // Sefa wonders about the snail. She wants to know about a place. Which question can she ask? The thing's two questions, both heard.
@@ -47356,7 +47358,7 @@ function oo2Three(rng, s) { const other = pick(rng, OO2_SCENES.filter((x) => x !
 // the snail's question (Where is the snail going?) would echo.
 function oo2Fits(rng) { const s = pick(rng, OO2_SCENES); const S = OO2_SIGHTS[s]; const three = oo2Three(rng, s);
   return { type: 'choice', story: null, prompt: 'Which question is about this picture?', choices: three.map((x) => OO2_SIGHTS[x].asks), answer: S.asks, heardChoices: true, aboutWords: [`oo2 fits ${s}`], ...oo2Across(OO2_B4, 'fits', [s]),
-    explain: `${S.asks} We see ${S.is}, so we can ask about ${oo2Them(S)}.`, visual: { kind: 'seen', show: s }, explainVisual: null,
+    explain: `${S.asks} We see ${S.is}, so we can ask about ${oo2Them(S)}.`, visual: { kind: 'seen', show: s, size: 200 }, explainVisual: null,
     whyNot: Object.fromEntries(three.filter((x) => x !== s).map((x) => [OO2_SIGHTS[x].asks, { name: 'That question', why: x === S.pair ? `asks about ${OO2_SIGHTS[x].off}, and we cannot see that here.` : `asks about ${OO2_SIGHTS[x].is}, and we cannot see ${oo2Them(OO2_SIGHTS[x])} here.` }])), alsoRight: [] }; }
 // Listen. How did the leaf get holes? Which picture is this question about? Three pictures.
 function oo2About(rng) { const s = pick(rng, OO2_SCENES); const S = OO2_SIGHTS[s]; const three = oo2Three(rng, s);
@@ -47369,10 +47371,11 @@ function oo2Tell(rng) { const s = pick(rng, OO2_SCENES); const S = OO2_SIGHTS[s]
     explain: ask ? `${right} We want to find that out, so we ask.` : `${right} We can see that, so we tell it.`, visual: { kind: 'seen', show: s }, explainVisual: null,
     whyNot: { [wrong]: { name: `Saying, ${oo2Low(wrong)}`, why: ask ? 'tells what we see, and it does not ask.' : 'asks a question, because we want to find out.' } }, alsoRight: [] }; }
 // The leaf is yellow. Quinn wants to know the reason. Which word asks for a reason? Three of the five asking words, each the answer as
-// often as the next, though the pictures hold more questions of one word than another.
+// often as the next, though the pictures hold more questions of one word than another. The picture is drawn a little small (size), so Check
+// answer stays above a short phone's fold under a story of two sentences (round two's screen read, its M3).
 function oo2Word4(rng) { const w = pick(rng, Object.keys(OO2_WORDS4)); const s = pick(rng, OO2_SCENES.filter((x) => OO2_SIGHTS[x].w === w)); const S = OO2_SIGHTS[s]; const others = shuffle(rng, Object.keys(OO2_WORDS4).filter((x) => x !== w)).slice(0, 2);
   return { type: 'choice', story: `${S.sees} Quinn wants to know ${S.wants}.`, prompt: `Which word asks ${OO2_WORDS4[w]}?`, choices: shuffle(rng, [w, ...others].map(capFirst)), answer: capFirst(w), aboutWords: [`oo2 word ${s}`], ...oo2Across(OO2_B4, 'word', [s]),
-    explain: `${capFirst(w)}. The word ${w} asks ${OO2_WORDS4[w]}. Quinn can ask, ${oo2Low(S.asks)}?`, visual: { kind: 'seen', show: s }, explainVisual: null,
+    explain: `${capFirst(w)}. The word ${w} asks ${OO2_WORDS4[w]}. Quinn can ask, ${oo2Low(S.asks)}?`, visual: { kind: 'seen', show: s, size: 180 }, explainVisual: null,
     whyNot: Object.fromEntries(others.map((x) => [capFirst(x), { name: capFirst(x), why: `asks ${OO2_WORDS4[x]}, and Quinn wants to know ${S.wants}.` }])), alsoRight: [] }; }
 // Yes or no, two kinds half the time each. Does this question go with this picture? A picture with its own question or its pair's, half
 // the time each, so the picture alone and the question alone are each Yes half the time. Is this asking a question (telling what we
@@ -47563,7 +47566,8 @@ function oo3How(rng) { const t = pick(rng, OO3_TRY); const sib = OO3_TRIES[t].pa
 const OO3_STEPS = ['Wonder', 'Try it', 'Look'];
 const OO3_STEP_SAYS = { Wonder: (t) => `Listen. Eitan asks, ${OO3_ASKS[t]}`, 'Try it': (t) => `Listen. ${OO3_DO[t]}`, Look: (t) => `Listen. Now Eitan sees what happened to ${OO3_SEES[t]}.` };
 const OO3_STEP_IS = { Wonder: 'First we wonder, and we ask what will happen.', 'Try it': 'We do it, to find out.', Look: 'We see what happened, after we try it.' };
-const OO3_STEP_NOT = { Wonder: 'is when we ask what will happen, before we try it.', 'Try it': 'is when we do it, to find out what happens.', Look: 'is when we see what happened, after we try it.' };
+// A step's reason names no other step, or it would be held back from a first wrong tap while that step is the answer (whyNotNamesAnswer).
+const OO3_STEP_NOT = { Wonder: 'is when we ask what will happen.', 'Try it': 'is when we do it, to find out what happens.', Look: 'is when we see what happened.' };
 function oo3Step(rng) { const step = pick(rng, OO3_STEPS); const t = pick(rng, OO3_TRY);
   return { type: 'choice', story: OO3_STEP_SAYS[step](t), prompt: 'Which step is it?', choices: shuffle(rng, OO3_STEPS), answer: step, aboutWords: [`oo3 step ${step}`],
     explain: `${step}. ${OO3_STEP_IS[step]}`, visual: null, explainVisual: null, whyNot: Object.fromEntries(OO3_STEPS.filter((x) => x !== step).map((x) => [x, { name: x, why: OO3_STEP_NOT[x] }])), alsoRight: [] }; }
@@ -47606,12 +47610,13 @@ function oo3Right(rng) { const t = pick(rng, OO3_THING); const T = OO3_THINGS[t]
     explain: yes ? `Yes. She guessed that it will ${OO3_WILL[guess]}, and it ${T.does}.` : `No. She guessed that it will ${OO3_WILL[guess]}, and it ${T.does}. That is fine, because now she knows.`, visual: { kind: 'tryit', show: oo3Turned(t) }, explainVisual: null,
     whyNot: { [wrong]: { name: wrong, why: yes ? `would mean her prediction was wrong, but it ${T.does}, just as she guessed.` : `would mean her prediction was right, but she guessed that it will ${OO3_WILL[guess]}, and it ${T.does}.` } }, alsoRight: [] }; }
 // Yes or no, two kinds: does a thing float, does it sink, for each of the six (two thirds of the time), and the order of the steps, asked
-// the right way round and turned round. Keyed by the thing or by the pair of steps.
+// the right way round and turned round. The second pair is asked with before and never first, since the guess is what comes first (round
+// two's reader RDB, its S6). Keyed by the thing or by the pair of steps.
 const OO3_ORDER = [{ k: 'guess', q: 'Do we guess first, and then try?', yes: true }, { k: 'guess', q: 'Do we try first, and then guess?', yes: false },
-  { k: 'look', q: 'Do we try first, and then see what happened?', yes: true }, { k: 'look', q: 'Do we see what happened first, and then try?', yes: false }];
-const OO3_ORDER_SAY = { guess: 'We guess first, before we try.', look: 'We try it first, and then we see what happened.' };
+  { k: 'look', q: 'Do we try before we see what happened?', yes: true }, { k: 'look', q: 'Do we see what happened before we try?', yes: false }];
+const OO3_ORDER_SAY = { guess: 'We guess first, before we try.', look: 'We try it, and then we see what happened.' };
 const OO3_ORDER_WHY = { guess: ['would mean we do not guess first, but a prediction comes before we try.', 'would mean we try first, but a prediction comes before we try.'],
-  look: ['would mean we do not try first, but we have to try to see what happened.', 'would mean we see what happened first, but we have to try to see it.'] };
+  look: ['would mean we do not try before we see what happened, but we have to try first.', 'would mean we see what happened before we try, but we have to try to see it.'] };
 function oo3YesNo4(rng) { if (rng() < 1 / 3) { const r = pick(rng, OO3_ORDER); const answer = r.yes ? 'Yes' : 'No'; const wrong = r.yes ? 'No' : 'Yes';
     return { type: 'choice', story: null, prompt: r.q, choices: yesNo(rng), answer, aboutWords: [`oo3 yesno order ${r.k}`], explain: `${answer}. ${OO3_ORDER_SAY[r.k]}`, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why: OO3_ORDER_WHY[r.k][r.yes ? 0 : 1] } }, alsoRight: [] }; }
   const t = pick(rng, OO3_THING); const T = OO3_THINGS[t]; const ask = rng() < 0.5 ? 'floats' : 'sinks'; const yes = ask === T.does; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
@@ -47801,11 +47806,12 @@ function oo9Worked(rng) { const t = pick(rng, OO9_PROBLEM); const P = OO9_PROBLE
 // another way, never the same one again. The third thing is one that does not fit the problem or, where the first try is asked, another
 // problem's first try, so a hand, a little block or a sock is not always right there. The tower's first picture has the big
 // block in it, at the top, so the big block is never offered where the question is what the picture shows; a wrong thing there is one the picture does not show, and its
-// reason says so. Keyed by the problem.
+// reason says so. The little block is the little one in its reason beside the big block, whose own word would hold the reason back (round
+// two's reader RDB, its S4). Keyed by the problem.
 function oo9Next(rng) { const t = pick(rng, OO9_PROBLEM); const P = OO9_PROBLEMS[t]; const next = rng() < 0.5; const g = pick(rng, next ? P.good : P.good.filter((x) => !(t === 'tower' && x === 'block'))); const w = pick(rng, next ? Object.keys(P.wrong) : P.first === 'hand' ? ['little', 'sock'] : ['hand']); const f = P.first; const ans = next ? g : f; const name = (x) => oo9Cap(oo9The(x));
   return oo9Ask(rng, { story: P.again, prompt: next ? 'What could she try next?' : 'What did she try first?', show: `${t}.first`, choices: [f, g, w].map(oo9T), answer: oo9T(ans), key: `oo9 next ${t}`, across: next ? acrossBanks('next', ['fixer'], [`${g} for ${t}`]) : {},
     explain: next ? `${name(g)}. That is another way. ${OO9_THINGS[g].many ? 'They are' : 'It is'} ${OO9_THINGS[g].many ? P.fits.replace('it can', 'they can') : P.fits}.` : `${name(f)}. It ${P.failed[1]}, so she can try another way.`,
-    whyNot: next ? { [oo9T(f)]: { name: name(f), why: `${P.failed[1]}, so she can try another way.` }, [oo9T(w)]: { name: name(w), why: P.wrong[w] } }
+    whyNot: next ? { [oo9T(f)]: { name: f === 'little' ? 'The little one' : name(f), why: `${P.failed[1]}, so she can try another way.` }, [oo9T(w)]: { name: name(w), why: P.wrong[w] } }
       : { [oo9T(g)]: { name: name(g), why: `${oo9Is(g)} not in this picture.` }, [oo9T(w)]: { name: name(w), why: `${oo9Is(w)} not in this picture.` } } }); }
 // Yes or no about one picture, four questions in two pairs: a problem or a fixed one (Is there a problem here? Is the problem fixed?), and
 // a try that did not work or one that did (Did this way work? Is there still a problem?). Each question is Yes over one picture and No over
@@ -47824,10 +47830,10 @@ function oo9YesNo3(rng) { const t = pick(rng, OO9_PROBLEM); const P = OO9_PROBLE
 // each change offered beside the right one does not help.
 const OO9_WHO = ['Kenji', 'Zola', 'Kenji and Zola'];
 export const OO9_TESTS = {
-  flat: { set: 'The strip is flat.', did: 'The flat strip sags under the truck.', but: 'a flat strip sags', no: { block: 'does not help, so the strip still sags.', paint: 'changes only the color, and the strip still sags.' } },
-  far: { set: 'The blocks are far apart.', tries: 'the strip across, to test the bridge.', did: 'The strip does not reach both blocks, so it falls down.', but: 'the strip does not reach', no: { fold: 'does not make the strip longer.', block: 'does not help, so the strip still does not reach.', paint: 'changes only the color, and the strip still does not reach.' } },
+  flat: { set: 'The strip is flat.', did: 'The flat strip sags under the truck.', but: 'a flat strip sags', no: { block: 'does not help, because there is no ball under the strip.', paint: 'changes only the color, and the strip still sags.' } },
+  far: { set: 'The blocks are far apart.', tries: 'the strip across, to test the bridge.', did: 'The strip does not reach both blocks, so it falls down.', but: 'the strip does not reach', no: { fold: 'does not make the strip longer.', block: 'does not help, because there is no ball under the strip.', paint: 'changes only the color, and the strip still does not reach.' } },
   round: { set: 'A ball is under one end of the strip.', did: 'The ball rolls away, so the strip falls down.', but: 'the ball rolls away', no: { fold: 'does not stop the ball.', close: 'do not stop the ball.', paint: 'changes only the color, and the ball still rolls away.' } },
-  good: { set: 'The strip is folded, and the two blocks are close together.', did: 'The folded strip holds the truck.', but: 'the bridge holds the truck', no: {} },
+  good: { set: 'The strip is folded, and the two blocks are close together.', did: 'The folded strip holds the truck.', but: 'the truck is up on the strip', no: {} },
 };
 const OO9_CHANGE_NAME = { fold: 'Fold the sides of the strip up', close: 'Move the blocks closer together', block: 'Use a block in place of the ball', paint: 'Paint the strip' };
 const OO9_CHANGE_WHY = { fold: 'A folded strip is hard to bend.', close: 'Then the strip can reach both blocks.', block: 'A block is flat, so it does not roll.' };
@@ -47835,7 +47841,8 @@ const OO9_CHANGE_WHY = { fold: 'A folded strip is hard to bend.', close: 'Then t
 const OO9_STEP_NAME = { plan: 'Plan', build: 'Build', test: 'Test' };
 const OO9_STEP_DOES = { plan: ['draws the bridge on paper.', 'draws two blocks and a strip on paper.', 'draws the strip and the truck on paper.'], build: ['puts the strip on top of the two blocks.', 'puts two blocks on the floor for the bridge.', 'puts the strip from one block to the other.'], test: ['puts the truck on the bridge, to see if it holds.', 'puts the truck on the bridge, and looks.', 'puts the truck in the middle of the bridge.'] };
 const OO9_STEP_IS = { plan: 'We draw it first, before we build.', build: 'We put the parts together.', test: 'We try it, to see if it holds.' };
-const OO9_STEP_NOT = { plan: 'is when we draw it, before we build.', build: 'is when we put the parts together.', test: 'is when we try it, to see if it holds.' };
+// A step's reason names no other step, or it would be held back from a first wrong tap while that step is the answer (whyNotNamesAnswer).
+const OO9_STEP_NOT = { plan: 'is when we draw it on paper first.', build: 'is when we put the parts together.', test: 'is when we try it, to see if it holds.' };
 function oo9StepQ(rng) { const s = pick(rng, OO9_STEP); const who = pick(rng, OO9_WHO.slice(0, 2)); const n = randInt(rng, 0, 2); const does = OO9_STEP_DOES[s][n];
   return oo9Ask(rng, { story: `Listen. ${who} ${does}`, prompt: 'Which step is it?', choices: OO9_STEP.map((x) => OO9_STEP_NAME[x]), answer: OO9_STEP_NAME[s], key: `oo9 step ${s} ${n}`, explain: `${OO9_STEP_NAME[s]}. ${OO9_STEP_IS[s]}`,
     whyNot: Object.fromEntries(OO9_STEP.filter((x) => x !== s).map((x) => [OO9_STEP_NAME[x], { name: OO9_STEP_NAME[x], why: OO9_STEP_NOT[x] }])) }); }
@@ -47845,14 +47852,14 @@ export const OO9_ORDER = [
   { at: 'start', story: 'want to make a bridge.', prompt: 'What comes first?', a: 'plan', no: { build: 'is after the plan.', test: 'is after we build.', change: 'is for when the bridge does not hold.' }, tells: 'order plan' },
   { at: 'planned', story: 'drew a plan.', prompt: 'What comes next?', a: 'build', no: { test: 'is after we build, so there is a bridge to test.', change: 'is for when the bridge does not hold.' }, tells: 'order plan' },
   { at: 'built', story: 'built the bridge.', prompt: 'What comes next?', a: 'test', no: { plan: 'comes first, before we build.', change: 'is for when the bridge does not hold.' }, tells: 'order test' },
-  { at: 'failed', story: 'tested the bridge, and the flat strip sagged.', prompt: 'What comes next?', a: 'change', no: { test: 'again is after we change one thing.' }, tells: 'order change' },
+  { at: 'failed', story: 'tested the bridge, and the flat strip sagged.', prompt: 'What comes next?', a: 'change', no: { test: 'comes again after we change one thing.' }, tells: 'order change' },
   { at: 'changed', story: 'changed one thing.', prompt: 'What comes next?', a: 'test', no: { plan: 'comes first, before we build.' }, tells: 'order again' },
 ];
 const OO9_ORDER_TOK = { plan: 'step.plan', build: 'step.build', test: 'step.test', change: 'to.fold' };
 const OO9_ORDER_NAME = { plan: 'The plan', build: 'Build', test: 'Test', change: 'Change one thing' };
 const OO9_ORDER_SAY = { start: 'The plan. We draw it first, before we build.', planned: 'Build. After the plan, we build.', built: 'Test. After we build, we test.', failed: 'Change one thing. The test tells us what to change.', changed: 'Test again. After a change, we test again.' };
 function oo9NextQ(rng) { const r = pick(rng, OO9_ORDER); const who = pick(rng, OO9_WHO); const w = pick(rng, Object.keys(r.no)); const tok = (k) => oo9T(OO9_ORDER_TOK[k]);
-  return oo9Ask(rng, { story: `${who} ${who.includes(' and ') ? r.story : r.story.replace('want to', 'wants to')}`, prompt: r.prompt, choices: [tok(r.a), tok(w)], answer: tok(r.a), key: `oo9 order ${r.at}`, across: acrossBanks('order', ['yesno'], [r.tells]), explain: OO9_ORDER_SAY[r.at], whyNot: { [tok(w)]: { name: OO9_ORDER_NAME[w], why: r.no[w] } } }); }
+  return oo9Ask(rng, { story: `${who} ${who.includes(' and ') ? r.story : r.story.replace('want to', 'wants to')}`, prompt: r.prompt, choices: [tok(r.a), tok(w)], answer: tok(r.a), key: `oo9 order ${r.at}`, across: acrossBanks('order', ['yesno'], [r.tells]), explain: OO9_ORDER_SAY[r.at], whyNot: { [tok(w)]: { name: r.at === 'failed' ? 'The test' : OO9_ORDER_NAME[w], why: r.no[w] } } }); }
 // Which picture shows what happened? How the bridge is made is heard, then the test. The bridge that holds is asked half the time, so a
 // child who always taps the truck up high, or always the fallen one, is right half the time. Over blocks too far apart the strip is laid across
 // and no truck is named, since there is no bridge to put it on. Keyed by the design.
@@ -47866,13 +47873,15 @@ function oo9ChangeQ(rng) { const d = pick(rng, OO9_BAD); const T = OO9_TESTS[d];
 // Yes or no, two kinds. A test's picture (two thirds of the time): Did the bridge hold the truck? Does the bridge need a change? Each is Yes over one
 // kind of picture and No over the other. The bridge that holds is drawn a little more often than half, since it is one bridge and the ones
 // that do not work are three, so in a triple dose it is used up first; as dealt, each answer comes close to half the time. And the order of the steps, asked the right way round and turned round.
-const OO9_STEP_YN = [{ k: 'plan', q: 'Do we plan first, and then build?', yes: true }, { k: 'plan', q: 'Do we build first, and then plan?', yes: false }, { k: 'test', q: 'Do we build first, and then test?', yes: true }, { k: 'test', q: 'Do we test first, and then build?', yes: false }];
-const OO9_STEP_YN_SAY = { plan: ['We plan first, before we build.', 'the plan comes before we build'], test: ['We build first, and then we test.', 'we need a bridge before we can test it'] };
+// The second pair is asked with before and never first, since the plan is what comes first ("Do we build first, and then test?" can fairly
+// be No; round two's reader RDB, its S6).
+const OO9_STEP_YN = [{ k: 'plan', q: 'Do we plan first, and then build?', yes: true }, { k: 'plan', q: 'Do we build first, and then plan?', yes: false }, { k: 'test', q: 'Do we build before we test?', yes: true }, { k: 'test', q: 'Do we test before we build?', yes: false }];
+const OO9_STEP_YN_SAY = { plan: ['We plan first, before we build.', 'the plan comes before we build'], test: ['We build, and then we test.', 'we need a bridge to test'] };
 // A question about a test steps aside for a test already told, and for what a change question told: the picture of a bridge that does not
 // work tells it does not. A bridge that holds is told by no change, so it steps aside with one of the three by chance (twin), and what is
 // left is as even as before.
-function oo9YesNo4(rng) { if (rng() < 1 / 3) { const r = pick(rng, OO9_STEP_YN); const [say, but] = OO9_STEP_YN_SAY[r.k]; const wrong = r.yes ? 'No' : 'Yes'; const [x, y] = r.k === 'plan' ? ['plan', 'build'] : ['build', 'test'];
-    return oo9Ask(rng, { prompt: r.q, choices: ['Yes', 'No'], answer: r.yes ? 'Yes' : 'No', key: `oo9 yesno order ${r.k}`, across: acrossBanks('yesno', ['order'], [`order ${r.k}`]), explain: `${r.yes ? 'Yes' : 'No'}. ${say}`, whyNot: { [wrong]: { name: wrong, why: r.yes ? `would mean we do not ${x} first, but ${but}.` : `would mean we ${y} first, but ${but}.` } } }); }
+function oo9YesNo4(rng) { if (rng() < 1 / 3) { const r = pick(rng, OO9_STEP_YN); const [say, but] = OO9_STEP_YN_SAY[r.k]; const wrong = r.yes ? 'No' : 'Yes';
+    return oo9Ask(rng, { prompt: r.q, choices: ['Yes', 'No'], answer: r.yes ? 'Yes' : 'No', key: `oo9 yesno order ${r.k}`, across: acrossBanks('yesno', ['order'], [`order ${r.k}`]), explain: `${r.yes ? 'Yes' : 'No'}. ${say}`, whyNot: { [wrong]: { name: wrong, why: r.k === 'plan' ? (r.yes ? `would mean we do not plan first, but ${but}.` : `would mean we build first, but ${but}.`) : r.yes ? `would mean we do not build before we test, but ${but}.` : `would mean we test before we build, but ${but}.` } } }); }
   const d = rng() < 0.61 ? 'good' : pick(rng, OO9_BAD); const h = oo9Holds(d); const twin = h ? pick(rng, OO9_BAD) : d; const held = rng() < 0.5; const yes = held === h; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes'; const T = OO9_TESTS[d]; const means = held ? ['the bridge did not hold the truck', 'the bridge did hold the truck'] : ['the bridge does not need a change', 'the bridge needs a change'];
   return oo9Ask(rng, { prompt: held ? 'Did the bridge hold the truck?' : 'Does the bridge need a change?', show: `${d}.${h ? 'holds' : 'fails'}`, choices: ['Yes', 'No'], answer, key: `oo9 yesno ${d}`, across: { saysFirstOf: [`yesno: design ${d}`], asksFirstOf: [`test: design ${d}`, `change: design ${twin}`] }, explain: `${answer}. ${T.did}`,
     whyNot: { [wrong]: { name: wrong, why: `would mean ${means[yes ? 0 : 1]}, but ${T.but}.` } } }); }
@@ -48530,9 +48539,10 @@ export const oo6Scene = (token) => { const s = oo6Read(token); if (!s) return nu
   if (s.kind === 'row') return { ...out(s.things.length * 100, 'plain', []), boxes: s.things.map(oo6Scene) };
   return out(100, ['wall', 'step', 'garden', 'landing', 'castle', 'puddle', 'fail.wall', 'fail.step', 'fail.slide'].includes(s.t) ? 'grass' : 'plain', [{ what: s.t, at: [50, 50] }]); };
 // A tile or a picture said as its lines say it (describeChoice, and a screen reader). A use is said as what we do, so it answers "What do
-// we use this for?" and never names what it is made from.
+// we use this for?" and never names what it is made from. The landing's name holds no comma, since a reason puts one after a name that does
+// ("A soft, dry landing, needs something deep"; round two's reader RDB, its M5).
 const OO6_NAMED = { rock: 'the rock', soil: 'the soil', sand: 'the sand', water: 'the water', mud: 'the mud', wetsand: 'the wet sand', wetrock: 'the wet rock',
-  wall: 'building a wall', step: 'making a step', garden: 'growing carrots', pot: 'growing a flower', castle: 'making a sandcastle', landing: 'a soft, dry landing', wash: 'washing our hands', drink: 'having a drink', puddle: 'a muddy puddle',
+  wall: 'building a wall', step: 'making a step', garden: 'growing carrots', pot: 'growing a flower', castle: 'making a sandcastle', landing: 'a soft and dry landing', wash: 'washing our hands', drink: 'having a drink', puddle: 'a muddy puddle',
   'fail.wall': 'a wall of sand, washed away by the rain', 'fail.step': 'a step of soil, turned to mud', 'fail.pot': 'a flower pot, with the water running out', 'fail.slide': 'a slide that ends on hard rock', 'fail.hands': 'dirty hands' };
 export const oo6Name = (t) => OO6_NAMED[t] || String(t);
 export const oo6Said = (c) => { const tok = oo6Of(c); if (!tok) return null; const s = oo6Read(tok);
@@ -48612,9 +48622,11 @@ function oo6YesNo3(rng) { const k = rng(); const yn = (o) => oo6Ask(rng, { ...o,
     return yn({ prompt: `Is this ${word(ask)}?`, show, yes, says: [`is ${show}`], set: set.map((t) => `is ${t}`), explain: `This is ${word(show)}. It is ${OO6_LOOK[show]}.`,
       why: yes ? `would mean this is not ${word(ask)}, but it is ${OO6_LOOK[show]}, like ${word(ask)}.` : `would mean this is ${word(ask)}, but it is ${OO6_LOOK[show]}, like ${word(show)}.` }); }
   if (k < 0.8) { const set = pick(rng, OO6_APART); const ask = pick(rng, set); const show = pick(rng, set); const yes = ask === show;
-    // Asked whether it feels wet, the reason speaks of wet and dry; asked whether water feels hard, of what our fingers do.
-    const but = ask === 'water' ? `this ${show} is dry` : ask === 'rock' && show === 'water' ? 'water runs through our fingers' : `${OO6_AN[show]} ${OO6_YN_FEEL[show][1]}`;
-    return yn({ prompt: OO6_YN_FEEL[ask][0], show, yes, says: [`feel ${show}`], set: set.map((t) => `feel ${t}`), explain: !yes && ask === 'water' ? `This is ${OO6_AN[show]}. It is dry.` : `This is ${OO6_AN[show]}. It ${OO6_YN_FEEL[show][1]}.`,
+    // Asked whether it feels wet, the reason speaks of wet and dry; asked of water, of what water does.
+    // Water is never said to feel wet where grains or crumbs are asked about, since wet sand is wet and grainy too (round two's RDB, C6).
+    const runs = !yes && show === 'water' ? (ask === 'sand' ? 'has no grains' : 'runs through our fingers') : null;
+    const but = ask === 'water' ? `this ${show} is dry` : runs ? `water ${runs}` : `${OO6_AN[show]} ${OO6_YN_FEEL[show][1]}`;
+    return yn({ prompt: OO6_YN_FEEL[ask][0], show, yes, says: [`feel ${show}`], set: set.map((t) => `feel ${t}`), explain: !yes && ask === 'water' ? `This is ${OO6_AN[show]}. It is dry.` : runs ? `This is water. It ${runs}.` : `This is ${OO6_AN[show]}. It ${OO6_YN_FEEL[show][1]}.`,
       why: yes ? OO6_YN_FELT[show] : `would mean it ${OO6_YN_FEEL[ask][1]}, but ${but}.` }); }
   const m = pick(rng, ['water', 'sand']); const pour = rng() < 0.5; const show = pick(rng, [m, 'rock']); const yes = pour === (show !== 'rock');
   return yn({ prompt: pour ? 'Does this pour?' : 'Does this stay in one piece?', show, yes, says: [`pour ${show}`], set: [`pour ${m}`, 'pour rock'], explain: OO6_POUR_SAY[show],
@@ -48630,7 +48642,7 @@ export const OO6_USE_ASK = {
   castle: { which: 'Which one would we pack in a pail to make a castle?', yn: 'Would we pack this in a pail to make a castle?', doing: 'pack it in a pail', good: 'Wet sand sticks together.', needs: 'needs tiny grains that stick together.' },
   landing: { which: 'Which one would we put under a slide, for a soft, dry landing?', yn: 'Would we put this under a slide, for a soft, dry landing?', doing: 'put it under a slide', good: 'Deep, dry sand is soft.', needs: 'needs something deep, dry and soft.' },
   wash: { which: 'Which one would we wash our hands with?', yn: 'Would we wash our hands with this?', doing: 'wash our hands with it', good: 'Water washes dirt away.', needs: 'needs something wet that washes dirt away.' },
-  drink: { which: 'Which one would we drink when a grown-up says it is clean?', yn: 'Would we drink this when a grown-up says it is clean?', doing: 'drink it', good: 'Clean water is for drinking, and a grown-up tells us which water is clean.', needs: 'needs something clean and wet.' } };
+  drink: { which: 'Which one would we drink when a grown-up tells us it is clean?', yn: 'Would we ask a grown-up for a drink of this?', doing: 'drink it', good: 'Clean water is for drinking, and a grown-up tells us which water is clean.', needs: 'needs something clean and wet.' } };
 // Why the tapped material is wrong for a use, by the material.
 const OO6_USE_NOT = {
   rock: { garden: 'is hard, so roots cannot push through it.', pot: 'is hard, so water runs off it.', castle: 'is one hard piece, so it never sticks together.', landing: 'is hard, and a landing needs something soft.', wash: 'is hard and dry. It does not wash dirt away.', drink: 'is hard. Nobody can drink it.' },
@@ -48690,7 +48702,7 @@ function oo6Why(rng) { if (rng() < 0.5) return oo6Wrong(rng); const row = oo6Use
   return oo6Ask(rng, { story: `Listen. ${OO6_LIKE[of][i][1]}`, prompt: 'What is it good for?', key: `oo6 why ${of} ${i} ${u}`, across: oo6Four('why', [...oo6Shares(u), ...(i === OO6_FACT[u] ? [] : [`like ${of} ${i}`])]), ...oo6UseTiles(rng, row), ...(['rock', 'soil'].includes(of) ? { explain: `${oo6Cap(oo6Name(u))}. ${oo6Cap(of)} ${OO6_LIKE[of][i][1].slice(3)}` } : {}) }); }
 // Which one is hard and strong? (pre-K 4) What a material is like, and three tubs. Keyed by the one and the words.
 const OO6_LIKE_NOT = { rock: { soil: ['is hard, so roots cannot push through it.', 'is hard, so water runs off it.'], sand: ['is one hard piece, wet or dry.', 'is one hard piece.'], water: ['is hard and dry. It does not wash dirt away.', 'is hard. Nobody can drink it.', 'is one hard piece.'] },
-  soil: { rock: ['is soft and crumbly.', 'turns to mud in the rain.', 'is soft and crumbly.'], water: ['would make our hands dirty.', 'is dirt. Nobody drinks it.', 'is crumbly. It holds water for roots.'] }, sand: { rock: ['is soft and loose.', 'is soft and loose, and rain can wash it away.', 'is made of tiny grains.'], water: ['is full of grains. It does not wash dirt away.', 'is full of grains. Nobody can drink it.', 'is made of tiny grains.'] },
+  soil: { rock: ['is soft and crumbly.', 'turns to mud in the rain.', 'is soft and crumbly.'], water: ['would make our hands dirty.', 'is dirt. Nobody drinks it.', 'is soft and crumbly, and roots can push through it.'] }, sand: { rock: ['is soft and loose.', 'is soft and loose, and rain can wash it away.', 'is made of tiny grains.'], water: ['is full of grains. It does not wash dirt away.', 'is full of grains. Nobody can drink it.', 'is made of tiny grains.'] },
   water: { rock: ['is wet, and it runs and drips.', 'is wet, and it is never hard in the rain.', 'is wet, and it runs and drips.'], soil: ['is wet, and it runs and drips.', 'is what the roots drink. It runs and drips.'], sand: ['runs and drips, so it never sticks together.', 'is wet, and it has no grains.'] } };
 const OO6_LIKE_SAY = { rock: ['It is hard and strong.', 'It stays hard, even in the rain.', 'It is one hard piece, wet or dry.'], soil: ['It is crumbly, so roots can push through it.', 'It holds water for roots.'], sand: ['Wet sand sticks together.', 'It is made of tiny grains.'], water: ['It washes dirt away.', 'People and animals drink it.', 'It runs and drips.'] };
 function oo6Like(rng) { const set = pick(rng, OO6_SETS); const of = oo6Asked(rng, set, 'like'); const i = Math.floor(rng() * OO6_LIKE[of].length);
@@ -48698,7 +48710,7 @@ function oo6Like(rng) { const set = pick(rng, OO6_SETS); const of = oo6Asked(rng
 // Yes or no (pre-K 4), three kinds: would we build a strong wall with this; is this hard and strong; is this clean water to drink. Two
 // pictures and two questions each time, either asked and either drawn, so each is Yes half the time.
 const OO6_YN_LIKE = { rock: ['Is this hard and strong?', 'is hard and strong', 0], soil: ['Is this crumbly?', 'is crumbly', 0], sand: ['Is this made of tiny grains?', 'is made of tiny grains', 1], water: ['Does this wash dirt away?', 'washes dirt away', 0] };
-const OO6_YN_IS = { rock: 'would mean this is not strong, but a wall of rock stands up for years.', soil: 'would mean this is not crumbly, but roots can push through soil.', sand: 'would mean this has no grains, but sand is made of grains.', water: 'would mean this is not for washing dirt off, but water takes it away.' };
+const OO6_YN_IS = { rock: 'would mean this is not strong, but a wall of rock stands up for years.', soil: 'would mean this is not crumbly, but soil is crumbly, so roots can push through it.', sand: 'would mean this has no grains, but sand is made of grains.', water: 'would mean this is not for washing dirt off, but water takes it away.' };
 function oo6YesNo4(rng) { const k = rng(); const yn = (o) => oo6Ask(rng, { ...o, key: `oo6 yesno ${o.prompt} ${o.show}`, explain: `${o.yes ? 'Yes' : 'No'}. ${o.explain}`, across: oo6Four('yesno', o.says, o.set) }); const low = (s) => s.charAt(0).toLowerCase() + s.slice(1);
   if (k < 0.5) { const set = pick(rng, OO6_APART).map((of) => pick(rng, OO6_USES.filter((x) => oo6Base(OO6_USE[x]) === of))); const u = pick(rng, set); const from = pick(rng, set); const yes = u === from; const show = OO6_USE[from]; const of = oo6Base(show); const A = OO6_USE_ASK[u];
     return yn({ prompt: A.yn, show, yes, says: [`use ${u}`], set: set.map((x) => `use ${x}`), explain: yes ? A.good : `${oo6Cap(oo6Name(show))} ${OO6_USE_NOT[of][u].replace('is loose', show === 'wetsand' ? 'is soft' : 'is loose')}`,
@@ -48780,8 +48792,10 @@ export const OO7_CARING = [
   // Leaving alone is caring too (round one's fixes): the one pair whose helping picture has no hand in it, and the hand that takes the nest.
   { act: 'act.look', need: ['nest.hand'], does: 'shows someone looking and leaving it there, so the nest is safe.', good: 'Someone looks at the nest and leaves it there, and that is caring too.' },
 ];
+// What each place that needs our help says as the answer and as a reason, and, for the nest, what a yes or no's reason says of it (but): a
+// hand is there doing the harm, so "nobody is helping yet" is not why (round two's reader RDB, its S2).
 const OO7_NEED = { 'grass.paper': ['There is paper on the grass, and it belongs in the trash can.', 'has paper on the grass, and nobody is helping yet.'], 'grass.cup': ['There is a paper cup on the grass, and it belongs in the trash can.', 'has a paper cup on the grass, and nobody is helping yet.'],
-  'nest.hand': ['A hand takes the nest away, and a bird needs it in the tree.', 'has a hand that takes the nest away, and nobody is helping yet.'],
+  'nest.hand': ['A hand takes the nest away, and a bird needs it in the tree.', 'has a hand that takes the nest away, and a bird needs it in the tree.', 'a hand takes the nest away'],
   'tap.on': ['The water is running, so we turn it off.', 'has the water running, and nobody is helping yet.'], 'flower.dry': ['The flowers are dry, so we give them water.', 'has dry flowers, and nobody is helping yet.'] };
 function oo7Which(rng) { const r = pick(rng, OO7_CARING); const need = pick(rng, r.need); const caring = rng() < 0.5; const ans = caring ? r.act : need;
   return oo7Ask(rng, { prompt: caring ? 'Which picture shows caring for the outdoors?' : 'Which picture needs our help?', answer: oo7T(ans), key: `oo7 which ${ans}`, across: acrossBanks('which', ['yesno'], [`shows ${ans}`]),
@@ -48791,7 +48805,8 @@ function oo7Which(rng) { const r = pick(rng, OO7_CARING); const need = pick(rng,
 // the times it is shown, and the tiles alone tell nothing. Keyed by the thing.
 export const OO7_BELONG = { can: ['paper', 'cup', 'napkin'], toybox: ['ball', 'toycar'], tree: ['nest', 'squirrel'], garden: ['flowers', 'plant'] };
 const OO7_PLACE = { can: 'is for trash, and this is not trash.', toybox: 'is for toys, and this is not a toy.', tree: 'is for a nest or a squirrel, and this is not a nest or a squirrel.', garden: 'is for flowers and plants, and this is not a plant.' };
-const OO7_BELONG_SAY = { can: (n) => `We are done with the ${n}, so it is trash now.`, toybox: (n) => `The ${n} is a toy, so it goes home to the toy box.`, tree: (n) => (n === 'nest' ? 'A nest is a home for a bird, so we leave it in the tree.' : 'The squirrel runs up the tree, so we look, and we leave it there.'), garden: (n) => (n === 'flowers' ? 'The flowers grow in the garden, so we leave them there.' : 'The little plant grows in the garden, so we leave it there.') };
+// The trash was found on the grass, and says so, so it is never the clean paper that pre-K 4's class recycles (round two's reader RDB, its C8).
+const OO7_BELONG_SAY = { can: (n) => `${n === 'paper' ? 'Paper' : `A ${n}`} on the grass is trash, so we put it in the trash can.`, toybox: (n) => `The ${n} is a toy, so it goes home to the toy box.`, tree: (n) => (n === 'nest' ? 'A nest is a home for a bird, so we leave it in the tree.' : 'The squirrel runs up the tree, so we look, and we leave it there.'), garden: (n) => (n === 'flowers' ? 'The flowers grow in the garden, so we leave them there.' : 'The little plant grows in the garden, so we leave it there.') };
 function oo7Where(rng) { const [place, ...foils] = shuffle(rng, Object.keys(OO7_BELONG)); foils.pop(); const r = { place, t: pick(rng, OO7_BELONG[place]) }; const n = oo7Name(r.t).slice(4);
   return oo7Ask(rng, { prompt: r.t === 'flowers' ? 'Where do the flowers belong?' : `Where does the ${n} belong?`, show: r.t, answer: oo7T(r.place), key: `oo7 where ${r.t}`, across: {}, explain: `${oo7Cap(oo7Name(r.place))}. ${OO7_BELONG_SAY[r.place](n)}`,
     wrong: foils.map((p) => [oo7T(p), oo7Cap(oo7Name(p)), OO7_PLACE[p]]) }); }
@@ -48824,7 +48839,7 @@ function oo7Next(rng) { const set = shuffle(rng, pick(rng, OO7_ACT_SETS)); const
 const OO7_TRASH = { paper: 'paper', cup: 'a paper cup' };
 const OO7_YN3 = [
   ...OO7_CARING.flatMap((r) => r.need.map((need) => ({ w: 2 / OO7_CARING.length / r.need.length, a: 'Is this caring for the outdoors?', b: 'Does this need our help?', yes: r.act, no: need, sayYes: r.good, sayNo: OO7_NEED[need][0],
-    whyA: ['would mean nobody is caring here, but someone is helping.', 'would mean someone is caring here, but nobody is helping yet.'], whyB: ['would mean this needs no help, but nobody is helping yet.', 'would mean this needs our help, but someone is helping already.'] }))),
+    whyA: ['would mean nobody is caring here, but someone is helping.', `would mean someone is caring here, but ${OO7_NEED[need][2] || 'nobody is helping yet'}.`], whyB: [`would mean this needs no help, but ${OO7_NEED[need][2] || 'nobody is helping yet'}.`, 'would mean this needs our help, but someone is helping already.'] }))),
   { a: 'Are the flowers where they belong?', b: 'Did someone pick a flower?', yes: 'flower.grow', no: 'flower.picked', sayYes: 'The flowers grow in the garden, and nobody picked them.', sayNo: 'Someone picked a flower, and now it is on the ground.',
     whyA: ['would mean someone picked the flowers, but they grow in the garden.', 'would mean nobody picked the flowers, but one is on the ground.'], whyB: ['would mean nobody picked a flower, but one is on the ground.', 'would mean someone picked a flower, but they grow in the garden.'] },
   { a: 'Is the nest where it belongs?', b: 'Did someone take the nest?', yes: 'nest.tree', no: 'nest.hand', sayYes: 'The nest is in the tree, where a bird needs it.', sayNo: 'A hand takes the nest away, and a bird needs it in the tree.',
@@ -49166,14 +49181,15 @@ function oo8Need(rng) { const S = pick(rng, OO8_SETS3); const m = pick(rng, Obje
   return oo8Ask(rng, { story: `Bronwyn wants to make ${OO8_WANTS[t]}.`, prompt: 'Which one does she need?', answer: `${m}c`, key: `oo8 thing ${t}`, across: acrossBanks('need', ['yesno'], [`thing ${t}`]), explain: `${oo8The(m)}. ${OO8_NEED_SAY[t]}`, wrong: Object.keys(S).filter((x) => x !== m).map((x) => [`${x}c`, oo8NotFor(x, m, t)]) }); }
 // Listen. Bronwyn makes a tall tower out of paper. Which picture shows the tower now? (pre-K 3, round one's fixes, fixer FB2) What happens to
 // a tower, a wall or a tent made of a thing, told by what the thing is like. The two pictures wear one plain color, so neither shows what it is
-// made of and a child has to know it. Each row holds the two pictures and what each is the end of, and either one is right as often as the
-// other. Keyed by what it is made of; a yes or no steps aside for what its card tells.
+// made of and a child has to know it. Each row holds the two pictures and what each is the end of, one that stands beside one that fell, and
+// either one is right as often as the other. Never two that fell side by side (round two's reader RDB, its M3): a tall tower of play dough
+// can lean over before it sinks, so both would be fair. A tower or a wall of paper says how it is made, one sheet stood up and let go (its
+// C3), since paper rolled into a tube stands. Keyed by what it is made of; a yes or no steps aside for what its card tells.
 const OO8_OF = { block: 'blocks', box: 'boxes', paper: 'paper', dough: 'play dough', blanket: 'a blanket' };
 const oo8Of1 = (m, t) => (t === 'house' && m === 'box' ? 'a box' : OO8_OF[m]);
 export const OO8_NOW = [
   { t: 'tower', what: 'a tall tower', ends: { tallup: ['block', 'box'], tallbent: ['paper'] } },
   { t: 'tower', what: 'a tall tower', ends: { tallup: ['block', 'box'], tallsquish: ['dough'] } },
-  { t: 'tower', what: 'a tall tower', ends: { tallbent: ['paper'], tallsquish: ['dough'] } },
   { t: 'wall', what: 'a wall', ends: { stands: ['block', 'box'], bent: ['paper', 'blanket'] } },
   { t: 'tent', what: 'a tent', ends: { tentup: ['blanket'], tentdown: ['paper'] } },
 ];
@@ -49182,7 +49198,7 @@ const OO8_ENDED = { tallup: 'is standing up', tallbent: 'bent over', tallsquish:
 const OO8_NOW_END = { tallup: 'the tower stands up tall', tallbent: 'the tower bent over', tallsquish: 'the tower squished down', stands: 'the wall stands up', bent: 'the wall bent over', tentup: 'the tent stays up', tentdown: 'the tent fell down' };
 const OO8_NOW_TELLS = { block: ['block tall'], box: ['box tall'], paper: ['paper tall', 'paper bend'], dough: ['dough tall'], blanket: ['blanket tall', 'blanket bend'] };
 function oo8Now(rng) { const r = pick(rng, OO8_NOW); const [end, other] = shuffle(rng, Object.keys(r.ends)); const m = pick(rng, r.ends[end]); const like = OO8_LIKE[`${m} ${r.t}`] || OO8_LIKE[m];
-  return oo8Ask(rng, { story: `Listen. Bronwyn makes ${r.what} out of ${OO8_OF[m]}.`, prompt: `Which picture shows the ${r.t} now?`, answer: end, key: `oo8 now ${m}`, across: acrossBanks('now', ['yesno'], r.t === 'tent' ? ['thing tent'] : OO8_NOW_TELLS[m]), explain: `${oo8Cap(like)}, so ${OO8_NOW_END[end]}.`,
+  return oo8Ask(rng, { story: m === 'paper' && r.t !== 'tent' ? `Listen. Bronwyn stands a sheet of paper up for ${r.what}, and she lets go.` : `Listen. Bronwyn makes ${r.what} out of ${OO8_OF[m]}.`, prompt: `Which picture shows the ${r.t} now?`, answer: end, key: `oo8 now ${m}`, across: acrossBanks('now', ['yesno'], r.t === 'tent' ? ['thing tent'] : OO8_NOW_TELLS[m]), explain: `${oo8Cap(like)}, so ${OO8_NOW_END[end]}.`,
     wrong: [[other, `${OO8_ENDED[other]}, but it is made of ${OO8_OF[m]}, and ${like.replace(/ to go over two chairs$/, '')}.`, `This ${r.t}`]] }); }
 // Yes or no (pre-K 3), two kinds. What one can do, three times in four, since a child who only sees what a tower is made of knows the other: two things to build with, either one drawn, asked about a tall tower or
 // about bending or pressing. What a thing is made of: two things built of two materials, either one drawn, either material asked. So every
@@ -49232,7 +49248,7 @@ const OO8_HELD = [
   { job: 'glue', who: 'Ruben', good: 'drybox', bad: 'wetbox', now: 'roofon', off: 'roofoff', tellGood: 'Ruben glues a roof on a dry box.', tellBad: 'Ruben glues a roof on a wet box.', ask: 'Which picture shows the roof now?', cameGood: 'Ruben glued a roof on a box, and it stayed on.', cameBad: 'Ruben glued a roof on a box. Something went wrong, and it slid off.', back: 'Which box did he use?', says: [],
     sayGood: 'Glue holds on a dry box, so the roof stayed on.', sayBad: 'Glue does not hold on a wet box, so the roof slid off.', notNow: ['stayed on, but glue does not hold on a wet box.', 'slid off, but glue holds on a dry box.'], notBack: ['is dry, and glue holds on a dry box.', 'is wet, and glue does not hold on a wet box.'] },
   { job: 'wall', who: 'Tala', good: 'box', bad: 'paper', now: 'stands', off: 'bent', tellGood: 'Tala makes a wall out of a box.', tellBad: 'Tala makes a wall out of paper.', ask: 'Which picture shows the wall now?', cameGood: 'Tala made a wall, and it stood up strong.', cameBad: 'Tala made a wall. Something went wrong, and it bent over.', back: 'What did she use?', says: ['mat box', 'mat paper'],
-    sayGood: 'A box is strong, so the wall stood up.', sayBad: 'Paper is thin, so the wall bent over.', notNow: ['is standing up, but this wall is made of paper, and paper is thin.', 'bent over, but this wall is made of a box, and a box is strong.'], notBack: ['is strong, and a wall made of it stands up.', 'is thin, and a wall made of it bends over.'] },
+    sayGood: 'A box is strong, so the wall stood up.', sayBad: 'Paper is thin, so the wall bent over.', notNow: ['is standing up, but it is made of paper, and paper is thin.', 'bent over, but it is made of a box, and a box is strong.'], notBack: ['is strong, and a wall made of it stands up.', 'is thin, and a wall made of it bends over.'] },
   { job: 'boat', who: 'Ruben', good: 'tub', bad: 'paper', now: 'boat', off: 'soggy', tellGood: 'Ruben makes a boat out of a plastic tub, and it is in the water all day.', tellBad: 'Ruben makes a boat out of paper, and it is in the water all day.', ask: 'Which picture shows the boat now?', cameGood: 'Ruben made a boat, and it floated all day.', cameBad: 'Ruben made a boat. It floated at first. Then something went wrong, and it sank.', back: 'What did he use?', says: ['mat tub', 'mat paper'],
     sayGood: 'A plastic tub keeps water out, so the boat still floats.', sayBad: 'Paper soaks up water, so the boat gets soggy and sinks.', notNow: ['is still floating, but paper soaks up water all day.', 'is sinking, but a plastic tub keeps water out.'], notBack: ['keeps water out, and a boat made of it floats all day.', 'soaks up water, and a boat made of it gets soggy and sinks.'] },
   { job: 'rain', who: 'Tala', good: 'tub', bad: 'cloth', now: 'dryteddy', off: 'wetteddy', tellGood: 'In the rain, Tala puts a plastic tub over the teddy bear.', tellBad: 'In the rain, Tala puts a cloth over the teddy bear.', ask: 'Which picture shows the teddy bear now?', cameGood: 'Tala put something over the teddy bear in the rain, and the bear stayed dry.', cameBad: 'Tala put something over the teddy bear in the rain. Something went wrong, and the bear got wet.', back: 'What did she use?', says: ['mat tub', 'mat cloth'],
@@ -55591,7 +55607,10 @@ export function whyNotClause(chosenNow, before) {
 }
 export function whyNotSentence(entry, clause = '') {
   if (!entry || !entry.name) return '';
-  const lead = clause ? `${entry.name}, ${clause},` : /,/.test(entry.name) ? `${entry.name},` : entry.name;
+  // A name that ends in a comma of its own (In this picture,) keeps just that one (pass OO, round two's reader RDB, its M4: every wrong
+  // tap in Use it again's saves bank read "In this picture,, it is a big pile of paper towels").
+  const name = String(entry.name).replace(/,$/, '');
+  const lead = clause ? `${name}, ${clause},` : /,/.test(entry.name) ? `${name},` : name;
   // "cannot be" agrees with a plural name (The southern colonies), and a note always starts a sentence (the alignment read, pass MH).
   return entry.why ? `${lead} ${entry.why}` : `${lead} cannot be the answer here.${entry.note ? ' ' + capFirst(String(entry.note)) : ''}`;
 }

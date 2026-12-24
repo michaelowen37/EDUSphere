@@ -17558,11 +17558,11 @@ function COUNTING_MODULES() { return [
       script: [
         { say: 'Here is a group of ten. When things come in groups of ten, we can count them by tens.', show: { kind: 'tens', count: 1 } },
         { say: 'Count by tens. How many are there? Ten, twenty, thirty, so three groups of ten make thirty.', show: { kind: 'tens', count: 3 } },
-        { say: 'Thirty is written with a three and a zero. The three tells how many groups of ten.', show: { kind: 'pair', a: { kind: 'tens', count: 3 }, b: { kind: 'letters', text: '30' } } },
+        { say: 'Thirty is written with a three and a zero. The three tells how many groups of ten.', show: { kind: 'pair', stack: true, a: { kind: 'tens', count: 3 }, b: { kind: 'letters', text: '30' } } },
         { say: 'Each jump adds ten more, so the numbers go ten, twenty, thirty, forty, fifty.', show: { kind: 'tens', count: 5 } },
-        { say: 'How many groups of ten make fifty? Five groups, because fifty is written with a five in front.', show: { kind: 'pair', a: { kind: 'tens', count: 5 }, b: { kind: 'letters', text: '50' } } },
+        { say: 'How many groups of ten make fifty? Five groups, because fifty is written with a five in front.', show: { kind: 'pair', stack: true, a: { kind: 'tens', count: 5 }, b: { kind: 'letters', text: '50' } } },
         { say: 'Listen to how each start sounds the same. Six and sixty, seven and seventy, eight and eighty, nine and ninety.', show: { kind: 'pair', a: { kind: 'letters', text: '6' }, b: { kind: 'letters', text: '60' } } },
-        { say: 'Keep going. Sixty, seventy, eighty, ninety, one hundred. Ten groups of ten make one hundred.', show: { kind: 'pair', a: { kind: 'tens', count: 10 }, b: { kind: 'letters', text: '100' } } },
+        { say: 'Keep going. Sixty, seventy, eighty, ninety, one hundred. Ten groups of ten make one hundred.', show: { kind: 'pair', stack: true, a: { kind: 'tens', count: 10 }, b: { kind: 'letters', text: '100' } } },
         { say: 'Count by tens from ten, and every number is written with a zero at the end. Look for the zero.', show: { kind: 'pair', a: { kind: 'letters', text: '20' }, b: { kind: 'letters', text: '70' } } },
         { say: 'To go back, take ten away. Before seventy comes sixty, and before thirty comes twenty.', show: { kind: 'tens', count: 6 } },
         { say: 'You can start at any ten you like, even thirty. Count by tens, thirty, forty, and what comes next? Fifty.', show: { kind: 'tens', count: 5 } },
@@ -56789,9 +56789,10 @@ Object.assign(GENERATORS, {
       explain: `One group has ${qq3Dots(small)}, and the other has ${NUMBER_NAMES[big]}. ${wants === 'more' ? `${qq3Cap(big)} comes after ${NUMBER_NAMES[small]} when you count, so ${qq3Dots(big)} are more` : `${qq3Cap(small)} comes before ${NUMBER_NAMES[big]} when you count, so ${qq3Dots(small)} are fewer`}. How much room they take up does not matter.`,
       visual: null, explainVisual: { kind: 'pair', stack: true, a: qq3Placed(spreadMore ? big : small, 'spread'), b: qq3Placed(spreadMore ? small : big, 'bunch') } };
   },
-  // Two rows that match whole, or leave one or two things over: the same number, equal, or not. Yes and No come equally often.
+  // Two rows that match whole, or leave one or two things over: the same number, equal, or not. Yes and No come about
+  // equally often: No is dealt a little more, since a triple dose, which asks no two cards of one pair of numbers, keeps more of the Yes ones.
   'k-equal': (rng) => {
-    const [x, y] = qq3Things(rng); const yes = rng() < 0.5; const less = randInt(rng, 3, yes ? 8 : 6); const left = yes ? 0 : randInt(rng, 1, 2); const more = less + left; const flip = rng() < 0.5;
+    const [x, y] = qq3Things(rng); const yes = rng() < 0.47; const less = randInt(rng, 3, yes ? 8 : 6); const left = yes ? 0 : randInt(rng, 1, 2); const more = less + left; const flip = rng() < 0.5;
     const rows = [{ icon: x.icon, count: more }, { icon: y.icon, count: less }]; const shown = flip ? [rows[1], rows[0]] : rows; const top = flip ? [y, x] : [x, y]; const same = rng() < 0.5;
     const lone = `${NUMBER_NAMES[left]} ${left === 1 ? x.one : x.many} ${left === 1 ? 'has' : 'have'}`;
     return { type: 'choice', story: `Here are some ${top[0].many} and some ${top[1].many}. Match them, one with one.`, prompt: same ? 'Do these two groups have the same number?' : 'Are these two groups equal?', choices: yesNo(rng), answer: yes ? 'Yes' : 'No', aboutWords: qq3Key(less, more),

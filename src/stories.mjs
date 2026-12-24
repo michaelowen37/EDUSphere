@@ -14834,6 +14834,9 @@ export const COLOR_PAGES = {
   // Paint, clay and crayons' and Art from many things' coloring pages (pass PP, engineer PA1): the three materials, and a picture of big things.
   'paint-clay-and-crayons': ['D414', 'A wide bowl of paint with a big brush beside it, a big round lump of clay with the shape of a hand pressed in it, and one big crayon, drawn as an outline to color'],
   'art-from-many-things': ['D415', 'A picture made of big things, a house made of one big square and one big triangle, a tree made of one big leaf, and a scarf laid down for a road, drawn as an outline to color'],
+  // Pass PP (engineer PA2): My picture tells' made-up cat, and three of the ideas of Make it, then tell about it, framed as a class hangs them.
+  'my-picture-tells': ['D416', 'A smiling cat with two big wings, sitting on the grass beside one big flower, drawn as an outline to color'],
+  'make-it-and-tell-it': ['D417', 'A boat with one big sail, a little house with a door and a big flower, each in its own square picture frame on a wall, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

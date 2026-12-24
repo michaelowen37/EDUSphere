@@ -8099,6 +8099,61 @@ function PREK3_MODULES() { return [
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.A.1 (explores art materials through sensory experiences such as touching, molding, painting, and manipulating.), in part, since the lesson teaches what three art materials do under a hand, paint, which is wet, spreads out wide, drips, and smears until it is dry, clay, which is soft, rolls into a ball and keeps a hole and a hand shape, and a crayon, which is hard, makes a small dry line and shows the bumps of a leaf under the paper, and asks the child which one does a thing, what made a mark or a shape, which one someone needs for what she wants to make, what a painting, a piece of clay or a rubbing looks like after something is done to it, and yes or no about each, each told by a tap, with a turn of the child\'s own to make something with one of them with a grown-up, while the child\'s own touching, molding, painting and manipulating of real art materials, which the app cannot see, waits (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes, by sight, three materials and what happens to each when a hand touches, presses or rubs it, while the other senses, the descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
     generators: ['p3-mats-which', 'p3-mats-made', 'p3-mats-want', 'p3-mats-now', 'p3-mats-yesno'],
   },
+  // My picture tells (pass PP, engineer PA2, PK3 VIII.A.2 in part; the lead's brief, engineer PA2's words). In plain terms: a picture can
+  // tell something a child did or saw, something she made up, or how she felt, and it need not look like the real thing to tell it, so the
+  // one who made it says what it is. Ginevra moves first and draws after: a line goes up and down as she jumped, round and round as she
+  // spun, all the way down as she slid, back and forth as she swung, and little dots fall as the rain did. A round scribble that looks like
+  // a ball is her dog, because she says so; the dots of one picture are the rain, and of the next the flowers. No color and no line ever
+  // means a feeling: she tells us how she felt, and line 16 says any line and any color can tell it. Draw and tell came first with drawings
+  // that tell a day; here the lines themselves come from the child's own day. Ginevra, a new name in the early years, and her grandmother
+  // are in the painting, P297, on the first line. Line 17, the turn, shows no picture; every other one shows what it names, drawn by PP2Made
+  // in src/ui.jsx.
+  {
+    id: 'my-picture-tells',
+    skill: 'Art',
+    order: 61,
+    requiresWhy: 'My picture tells says what each line, each scribble and each part is, and shows every one of them in its own lines, so it needs no lesson first.',
+    title: 'My picture tells',
+    tagline: 'I made it, so I tell you what it is',
+    lesson: {
+      paragraphs: ['A picture can tell what we did, something we made up, or how we felt.',
+        'A line can go the way we moved. It goes up and down when we jump, and round and round when we spin.',
+        'A picture does not have to look just like the real thing. The one who made it tells us what it is.',
+        'Any line and any color can tell happy, sad or mad.'],
+      keyIdea: 'My picture tells what I did, something I made up, or how I felt. I made it, so I tell you what it is.',
+      example: { kind: 'made', show: 'spin.b', caption: 'Ginevra spun around and around, so her line goes round and round.' },
+      // P297 paints Ginevra drawing beside her grandmother, on the first line, which names the crayons (docs/ART-REQUESTS.md). Until it is
+      // painted, the line's crayons show.
+      pictures: [{ serial: 'P297', alt: 'A small girl with wavy red-brown hair to her shoulders under a thin green band and fair skin in a buttercup-yellow t-shirt, sitting at a low table and drawing one long looping line across a big sheet of white paper with a blue crayon, more crayons in a cup beside the paper, her grandmother sitting right beside her and looking at the drawing, a woman with a neat white bob and fair skin in a plum-purple blouse, both smiling', step: 0 }],
+      script: [
+        { say: 'Ginevra has paper and crayons, and she had a busy day! A picture can tell what she did, something she made up, or how she felt.', show: { kind: 'icon', name: 'crayon~many' } },
+        // What she did and saw, each a line that goes the way she moved.
+        { say: 'First, Ginevra jumped and jumped, and she hopped like a bunny. She says, My line goes up and down! Which picture is it? This one! Her line goes up and down, because she jumped and jumped.', show: { kind: 'made', show: 'jump.b' } },
+        { say: 'Next, Ginevra ran around a big tree, and then she spun around and around. Does this line go round and round? Yes! Does this line go up and down? No, it goes round and round, because she spun around and around.', show: { kind: 'made', show: 'spin.b' } },
+        { say: 'Ginevra went down the slide with Grandma, and she rolled a ball down a hill. So she drew this line, and it goes all the way down.', show: { kind: 'made', show: 'slide.g' } },
+        { say: 'Then Ginevra went on the swing, and she waved to Grandma. The swing went back and forth, and her hand went back and forth, too. Does this line go back and forth? Yes! Does this picture show something she did? Yes, she went on the swing!', show: { kind: 'made', show: 'swing.r' } },
+        { say: 'Ginevra saw the rain fall in little drops, and one cold day she saw the snow fall in little bits. So she says, My picture is lots of little dots! It has dots, and it has no long line.', show: { kind: 'made', show: 'rain.p' } },
+        { say: 'Listen. Ginevra waved to Grandma. She says, My line goes back and forth! Which picture is it? One line goes up and down, not back and forth, and one picture is lots of little dots. The line that goes back and forth is the one!', show: { kind: 'made', show: 'jump.g+swing.g+rain.g' } },
+        // The one who made it tells us what it is.
+        { say: 'Is this a ball? Let\'s ask Ginevra! She says, This is my dog! What did Ginevra draw? The dog! It is round like a ball, but she made it, so she tells us what it is. A picture does not have to look just like a dog.', show: { kind: 'made', show: 'round.b' } },
+        { say: 'This one is long like a worm. Ginevra says, This is a boat! Did Ginevra draw a boat? Yes, she told us it is a boat! Did Ginevra draw a worm? No, she told us something else.', show: { kind: 'made', show: 'long.g' } },
+        { say: 'This one has corners like a house. Ginevra says, This is a flower! What did Ginevra draw? The flower! Another day she makes one more and says, This is my house. Then it is a house, because she told us so.', show: { kind: 'made', show: 'box.r' } },
+        // The parts of one picture.
+        { say: 'One picture can have many parts. Ginevra says, The dots are the rain, and the long line is the slide. Which part shows the rain? The dots! Which part shows the slide? The long line! She did not tell us about the round one.', show: { kind: 'made', show: 'park.p' } },
+        { say: 'Now she makes a new picture. Ginevra says, The dots are the flowers, and the round one is the sun. Which part shows the flowers? The dots! Which part shows the sun? The round one! In one more picture, the long line is the path, and the round one is the puddle.', show: { kind: 'made', show: 'partdots.g+partline.g+partround.g' } },
+        // How she felt, told by her and never by a line or a color.
+        { say: 'A picture can tell how we felt, too. Ginevra says, I felt mad when my tower fell down, so I made this. How did Ginevra feel? Mad! She made a zigzag line. Her shoe would not come off one day, and she felt mad then, too.', show: { kind: 'made', show: 'zigzag.b' } },
+        { say: 'Ginevra felt happy when Grandma came to see her, and happy on the swing, so she made lots of loops. She felt sad when Grandma went home, and sad when her snowman melted, so she made big spots.', show: { kind: 'made', show: 'loops.r+spots.r' } },
+        { say: 'The happy face has a big smile, the sad face has a tear rolling out, and the mad face has eyebrows that squeeze down. Any line and any color can tell happy, sad or mad, so you pick!', show: { kind: 'faces', feelings: ['happy', 'sad', 'mad'] } },
+        // Something made up.
+        { say: 'Ginevra thought of a cat with wings, so she drew it! Does this picture show something she made up? Yes! Does this picture show something she did? No, she made it up. She made up a fish with boots and a house with legs, too.', show: { kind: 'made', show: 'wingcat+bootfish+leghouse' } },
+        { say: 'Now you try, with your grown-up right beside you. Think of something you did today, or something you can make up. Make lines and dots any way you like, and then tell your grown-up what your picture is.', show: null },
+        { say: 'A line that goes round and round can tell what I did, and a cat with wings is something I made up. I made my picture, so I tell you what it is!', show: { kind: 'made', show: 'spin.g+wingcat' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.A.2 (creates simple artwork that begins to express ideas, feelings, or experiences.), in part, since the lesson teaches that a picture can tell what a child did, something she made up or how she felt, that a line can go the way she moved, that it need not look like the real thing and that the one who made it says what it is, and asks the child which picture goes with what a girl did, what she says she drew, which part shows a thing, how she says she felt, and yes or no, with a turn of the child\'s own to make lines and dots about something the child did or made up and tell a grown-up, while the creating of artwork is the child\'s own, on paper, which the app cannot see (EARMARKS E12). Head Start ELOF Goal P-ATL 12 (expresses creativity in thinking and communication), whose 36 to 48 month progression reads "Responds to adults\' prompts to express creative ideas in words and/or actions.", in part, since the lesson teaches that a line, a dot or a made-up animal can tell an idea, and its turn asks for one, while the child\'s own responding, in words and on paper, is the child\'s own (EARMARKS E12).'],
+    generators: ['p3-mine-which', 'p3-mine-say', 'p3-mine-part', 'p3-mine-feel', 'p3-mine-yesno'],
+  },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
   // terms: counting by rote is saying the numbers in order from memory, starting with one, each number its own word (P-MATH 1's 36 to 48
   // month progression), the same order every time (the stable-order principle, Ian Thompson's The principal counting principles). The
@@ -13526,6 +13581,58 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.A.1 (uses a variety of art materials such as paint, clay, collage, drawing tools and loose parts for sensory experiences, fine motor development, and exploration.), in part, since the lesson teaches that a collage is made of glued pieces and what is glued stays, that loose parts, big leaves, blocks, scarves and cardboard shapes laid down with no glue, can move and change, that a pencil makes a thin line, a big crayon a thick one and a big brush a very wide one, and that one picture can be made of paint, torn paper, leaves, cardboard, blocks and a scarf, and asks the child what happens to a thing glued or laid down, whether to glue a thing or lay it down, which tool made a line or should make one, what each part of a picture is made of, and yes or no about each, each told by a tap, with a turn of the child\'s own to lay big things down, move them and make a picture with a grown-up, while clay, which Paint, clay and crayons teaches at pre-K 3, is not in this lesson, and the child\'s own using of real art materials for sensory experiences, fine motor development and exploration, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes, by sight, what each part of a picture is made of by what shows on it, and what happens to a thing glued and a thing loose, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
     generators: ['p4-many-glue', 'p4-many-keep', 'p4-many-tool', 'p4-many-part', 'p4-many-yesno'],
+  },
+  // Make it, then tell about it (pass PP, engineer PA2, PK4 VIII.A.2 in part; the lead's brief, engineer PA2's words). In plain terms: a
+  // child thinks of an idea of his own, picks a way to make it (wet paint, torn paper, a crayon or soft clay) and then tells three things
+  // about it: what it is, how he made it and why he chose it. A friend's question asks for one of the three. The way shows in the picture
+  // itself, wide brush lines, bumpy edges, thin lines or thumb marks, so a child can look closely and say how a thing was made, and one idea
+  // can be made in many ways, each of them right. A color never tells a feeling: only the one who made it can say how he felt. It is the step
+  // after My picture tells and the step before kindergarten's Art. Umar, a name no early-years course has, and his teacher are in the
+  // painting, P298, on the first line; the friend who asks has no name. Line 17, the turn, shows no picture; every other one shows what it
+  // names, drawn by PP2Made in src/ui.jsx.
+  {
+    id: 'make-it-and-tell-it',
+    skill: 'Art',
+    order: 69,
+    requiresWhy: 'Make it, then tell about it names each way to make a picture, what shows it and the three things to tell, and shows every one in its own lines, so it needs no lesson first.',
+    title: 'Make it, then tell about it',
+    tagline: 'What is it, how did you make it, and why?',
+    lesson: {
+      paragraphs: ['First we think of an idea. It can be something we did, something we love, or how we feel.',
+        'Then we make it, with wet paint, torn paper, a crayon or soft clay.',
+        'After that, we tell about it. We say what it is, how we made it and why we chose it.',
+        'One idea can be made in many ways, and only the one who made it can tell us how it felt.'],
+      keyIdea: 'Think of an idea, make it, and then tell what it is, how you made it and why you chose it.',
+      example: { kind: 'made', show: 'boat.paper', caption: 'Umar tore paper and glued it on. It is a boat with a sail.' },
+      // P298 paints Umar thinking at an art table beside his teacher, on the first line, which names the four things on it
+      // (docs/ART-REQUESTS.md). Until it is painted, the line's four ways to make a picture show.
+      pictures: [{ serial: 'P298', alt: 'A small boy with soft black curls over the tops of his ears and warm brown skin in an apricot-orange t-shirt, sitting at a low art table and looking up with one finger on his chin, a jar of blue paint with a brush in it, a few pieces of torn red paper, one green crayon and a ball of white clay on the table in front of him, his teacher sitting right beside him, a woman with straight gray hair in a low bun and light brown skin in a forest-green sweater, both smiling', step: 0 }],
+      script: [
+        { say: 'Umar wants to make something, so first he thinks of an idea. Will he use wet paint, torn paper, a crayon or soft clay? He can pick any way he likes!', show: { kind: 'made', show: 'do.paint+do.paper+do.crayon+do.clay' } },
+        // An idea, a way, and the three things to tell.
+        { say: 'Umar rode in a boat with Grandpa, and that is his idea. So he tore paper and glued it on, and he made a boat with torn paper!', show: { kind: 'made', show: 'do.paper+boat.paper' } },
+        { say: 'His friend asks, What is it? What does Umar say? It is a boat with a sail. Next, she asks, How did you make it? What does Umar say? I tore paper, and I glued it on. Then she asks, Why did you choose it? What does Umar say? I rode in a boat with Grandpa.', show: { kind: 'made', show: 'boat.paper' } },
+        { say: 'So Umar tells three things about his boat of torn paper. He tells what it is, he tells how he made it, and he tells why he chose it. When a friend asks how, we do not tell why!', show: { kind: 'made', show: 'boat.paper' } },
+        { say: 'Umar felt happy playing outside, so he used a brush and wet paint, and he made this sun. His friend asks, What did you make? It is the big, round sun. How did you make it? I used a brush and wet paint. Why did you pick that? I felt happy playing outside today.', show: { kind: 'made', show: 'do.paint+sun.paint' } },
+        { say: 'Umar thought about his home, so he went back and forth with a crayon. Now he tells his friend about it. It is a little house with a door. I went back and forth with my crayons. I love my home and my family.', show: { kind: 'made', show: 'do.crayon+house.crayon' } },
+        { say: 'Umar smelled a flower, and he thought of Grandma. So he pressed soft clay with his hands. He says, It is a big flower. I pressed soft clay with my hands. I wanted to see Grandma smile.', show: { kind: 'made', show: 'do.clay+flower.clay' } },
+        // How a thing was made, seen in the thing itself.
+        { say: 'Look closely, and we can see how each one is made! Painting with a brush makes wide brush lines, like the lines on this flower of wet paint. Gluing torn paper makes bumpy edges, like the edges of this house of torn paper.', show: { kind: 'made', show: 'flower.paint+house.paper' } },
+        { say: 'Drawing with a crayon makes thin lines, and this sun has thin lines, so it is made with a crayon. Pressing soft clay makes thumb marks, and this boat has thumb marks, so it is made with soft clay.', show: { kind: 'made', show: 'sun.crayon+boat.clay' } },
+        { say: 'Look at this flower. How did Umar make this? Gluing torn paper! We see bumpy edges. Did Umar use torn paper? Yes! Did Umar use soft clay? No, we see none of the thumb marks here.', show: { kind: 'made', show: 'flower.paper' } },
+        { say: 'Listen. Umar pressed soft clay with his hands. Which one did Umar make? This house has thumb marks, so it is made with soft clay, and that is the one! The other one has wide brush lines, so his friend made it with wet paint.', show: { kind: 'made', show: 'house.clay+house.paint' } },
+        // One idea in many ways, another idea in the same way.
+        { say: 'Umar and his friend had one idea, a house, and they made it two ways. Do both show the same idea? Yes, both show a house! Are both made the same way? No, one is made with soft clay, and one is made with wet paint. Both ways are right.', show: { kind: 'made', show: 'house.clay+house.paint' } },
+        { say: 'Look at the first boat, made with wet paint. Which one is the same idea, made another way? The boat made with a crayon, because it is a boat again! Which one is another idea, made the same way? The sun, because it is made with wet paint too!', show: { kind: 'made', show: 'boat.paint+boat.crayon+sun.paint' } },
+        { say: 'Listen. Umar felt warm in the sun, so he made a sun with soft clay. Which one did Umar make? One sun is made with torn paper, and Umar did not use that. The sun made with soft clay is the one!', show: { kind: 'made', show: 'sun.paper+sun.clay' } },
+        // How he felt, told by him and never by a color.
+        { say: 'Umar says, I felt happy when I made this. He made one flower with a crayon and one with wet paint. Did Umar feel happy? Yes, he told us he did! Did Umar feel sad? No, not this time. A color does not tell us how he felt, and only he can tell us.', show: { kind: 'made', show: 'flower.crayon+flower.paint' } },
+        { say: 'Now you try, with your grown-up right beside you. Think of an idea, something you did or something you love, and make it any way you like. Then tell your grown-up what it is, how you made it and why you chose it.', show: null },
+        { say: 'Wet paint, torn paper, a crayon or soft clay, you pick! Think of an idea, make it, and then tell what it is, how you made it and why you chose it.', show: { kind: 'made', show: 'do.paint+do.paper+do.crayon+do.clay' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.A.2 (creates and describes artwork inspired by personal ideas, feelings, or experiences as a form of creative self-expression and representation.), in part, since the lesson teaches that artwork begins with an idea of one\'s own, something a child did, loves or feels, that it can be made with paint, torn paper, a crayon or clay, and that the one who made it describes it by what it is, how it was made and why it was chosen, and asks the child what a boy says when a friend asks one of the three, how a picture was made, which one shows the same idea made another way or another idea made the same way, which one he made, and yes or no, with a turn of the child\'s own to make something and tell a grown-up the three things, while the creating and the describing of artwork are the child\'s own, which the app cannot see or hear (EARMARKS E13). Head Start ELOF Goal P-ATL 12 (expresses creativity in thinking and communication), whose 48 to 60 month progression reads "Communicates creative ideas and actions both with and without prompting from adults.", in part, since the lesson teaches how to tell a friend about an idea, what it is, how it was made and why, while the child\'s own communicating, with a prompt and without one, is the child\'s own (EARMARKS E13).'],
+    generators: ['p4-art-ask', 'p4-art-how', 'p4-art-idea', 'p4-art-told', 'p4-art-yesno'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -49410,6 +49517,176 @@ Object.assign(GENERATORS, {
   'p3-mats-which': (rng) => pp1Which(rng), 'p3-mats-made': (rng) => pp1Made(rng), 'p3-mats-want': (rng) => pp1Want(rng), 'p3-mats-now': (rng) => pp1Now(rng), 'p3-mats-yesno': (rng) => pp1YesNo3(rng),
   'p4-many-glue': (rng) => pp1Glue(rng), 'p4-many-keep': (rng) => pp1Keep(rng), 'p4-many-tool': (rng) => pp1Tool(rng), 'p4-many-part': (rng) => pp1Part(rng), 'p4-many-yesno': (rng) => pp1YesNo4(rng),
 });
+// ---- What a picture tells, and what the one who made it tells (pass PP, engineer PA2: My picture tells, pre-K 3, and Make it, then tell
+// about it, pre-K 4; TEA's 2027 recommendations, VIII.A.2 at both ages; the lead's brief, engineer PA2's words). In plain terms: Ginevra
+// moves, sees and feels things, and makes lines and dots for them, and only she can say what her picture is; Umar thinks of an idea, makes
+// it with paint, torn paper, a crayon or clay, and tells what it is, how he made it and why he chose it. No feeling is ever told by a color
+// or a line: a question asks what the artist said, and any color may go with any feeling. Every picture is laid out here as a list of
+// pieces, the screen (PP2Made in src/ui.jsx) only drawing what the list says, and every answer is read from the tables below. A token names
+// a picture (made:jump.b), and a row sets up to four side by side (made:jump.b+rain.b). The tokens, their last letter a crayon's color
+// (blue, red, green or purple), one color to a question, so the color never tells:
+//   jump spin slide swing rain          what Ginevra did or saw, each a line that goes the way she moved, or little dots
+//   round long box                      a scribble like a ball, a worm or a house, which is whatever Ginevra says it is
+//   park partdots partline partround    a picture of three parts, and each part alone
+//   loops zigzag spots                  what she made when she felt something, each with every feeling
+//   wingcat bootfish leghouse           something she made up (no color letter)
+//   sun boat house flower               Umar's four ideas, each .paint .paper .crayon or .clay; do.paint and the rest, how he made it
+const pp2Is = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const PP2_COLORS = ['b', 'r', 'g', 'p'];
+// A line as a list of points, from a rule that gives the place at each moment from 0 to 1, so a test can follow it and see which way it goes.
+const pp2Points = (n, at) => Array.from({ length: n + 1 }, (_, i) => at(i / n).map((v) => Math.round(v * 10) / 10));
+const pp2Scribble = (cx, cy, r, turns) => pp2Points(Math.round(30 * turns), (t) => { const a = 2 * Math.PI * turns * t - Math.PI / 2; const R = r * (1 + 0.06 * Math.sin(3.4 * a)); return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; });
+const PP2_DROPS = [[14, 16], [36, 10], [60, 18], [84, 12], [24, 34], [48, 32], [74, 36], [12, 54], [36, 54], [60, 52], [86, 58], [24, 76], [50, 74], [76, 78]];
+const PP2_MARKS = {
+  jump: [{ what: 'line', d: pp2Points(64, (t) => [10 + 80 * t, 86 - 70 * Math.abs(Math.sin(4 * Math.PI * t))]) }],
+  spin: [{ what: 'line', d: pp2Points(90, (t) => { const a = 6.4 * Math.PI * t; const r = 4 + 36 * t; return [50 + r * Math.cos(a), 50 + r * Math.sin(a)]; }) }],
+  slide: [{ what: 'line', d: pp2Points(24, (t) => [16 + 68 * t + 5 * Math.sin(3 * Math.PI * t), 10 + 80 * t]) }],
+  swing: [{ what: 'line', d: pp2Points(64, (t) => { const c = -Math.cos(4 * Math.PI * t); return [50 + 40 * c, 20 + 42 * t + 16 * (1 - c * c)]; }) }],
+  rain: [{ what: 'dots', r: 3.6, at: PP2_DROPS }],
+  round: [{ what: 'line', d: pp2Scribble(50, 50, 34, 2.2) }],
+  long: [{ what: 'line', d: pp2Points(40, (t) => [8 + 84 * t, 50 + 9 * Math.sin(5 * Math.PI * t)]) }],
+  box: [{ what: 'line', d: [[22, 88], [20, 44], [51, 13], [81, 45], [79, 87], [18, 89]] }],
+  park: [{ what: 'dots', r: 3.2, at: [[12, 14], [28, 10], [42, 18], [18, 28], [34, 32], [10, 42], [26, 46], [42, 44]] }, { what: 'line', d: pp2Points(20, (t) => [58 + 32 * t + 3 * Math.sin(3 * Math.PI * t), 12 + 74 * t]) }, { what: 'line', d: pp2Scribble(30, 74, 16, 1.6) }],
+  partdots: [{ what: 'dots', r: 5, at: [[18, 20], [46, 14], [74, 24], [28, 44], [60, 46], [16, 68], [44, 74], [76, 72]] }],
+  partline: [{ what: 'line', d: pp2Points(20, (t) => [26 + 44 * t + 4 * Math.sin(3 * Math.PI * t), 8 + 84 * t]) }],
+  partround: [{ what: 'line', d: pp2Scribble(50, 50, 30, 1.6) }],
+  loops: [{ what: 'line', d: pp2Points(90, (t) => [14 + 72 * t - 10 * Math.sin(8 * Math.PI * t), 50 - 24 * Math.cos(8 * Math.PI * t)]) }],
+  zigzag: [{ what: 'line', d: [[8, 74], [20, 26], [32, 74], [44, 26], [56, 74], [68, 26], [80, 74], [92, 26]] }],
+  spots: [{ what: 'dots', r: 14, at: [[28, 30], [72, 42], [40, 74]] }],
+};
+const PP2_MADEUP = { wingcat: 'a cat with wings', bootfish: 'a fish with boots', leghouse: 'a house with legs' };
+// Umar's four ideas and four ways, and the color of each: a table where no two of one idea and no two of one way share a color.
+export const PP2_IDEAS = ['sun', 'boat', 'house', 'flower'];
+const PP2_WAYS = {
+  paint: { did: 'used a brush and wet paint', by: 'wet paint', doing: 'Painting with a brush', sign: 'wide brush lines' },
+  paper: { did: 'tore paper and glued it on', by: 'torn paper', doing: 'Gluing torn paper', sign: 'bumpy edges' },
+  crayon: { did: 'went back and forth with a crayon', by: 'a crayon', doing: 'Drawing with a crayon', sign: 'thin lines' },
+  clay: { did: 'pressed soft clay with his hands', by: 'soft clay', doing: 'Pressing soft clay', sign: 'thumb marks' },
+};
+export const PP2_WAY_LIST = Object.keys(PP2_WAYS);
+const pp2Hue = (idea, way) => ['yellow', 'blue', 'red', 'purple'][(PP2_IDEAS.indexOf(idea) + PP2_WAY_LIST.indexOf(way)) % 4];
+// One picture's pieces, or null for a token no picture has.
+const pp2One = (t) => { const [k, s, more] = String(t).split('.'); if (more !== undefined) return null; const box = (pieces) => ({ w: 100, h: 100, pieces });
+  if (s === undefined) return pp2Is(PP2_MADEUP, k) ? box([{ what: 'madeup', of: k }]) : null;
+  if (pp2Is(PP2_MARKS, k)) return PP2_COLORS.includes(s) ? box(PP2_MARKS[k].map((p) => ({ ...p, hue: s }))) : null;
+  if (!pp2Is(PP2_WAYS, s)) return null; return k === 'do' ? box([{ what: 'do', way: s }]) : PP2_IDEAS.includes(k) ? box([{ what: 'art', of: k, way: s, hue: pp2Hue(k, s) }]) : null; };
+// A token laid out, one box or up to four side by side, or null for one the screen does not draw.
+export const pp2Scene = (token) => { const parts = String(token).split('+'); const cells = parts.map(pp2One); return parts.length > 4 || cells.some((c) => !c) ? null : { w: 100 * cells.length, h: 100, cells: cells.map((c, i) => ({ ...c, token: parts[i], x: 100 * i })) }; };
+export const pp2Of = (c) => { const m = /^made:([a-z.+]+)$/.exec(String(c)); return m && pp2Scene(m[1]) ? m[1] : null; };
+// A tile or a picture said in the lessons' own words (describeChoice, and a screen reader). A scribble is said by its look alone, never by
+// what Ginevra says it is, and a line made for a feeling by its look, never by the feeling.
+const PP2_NAMED = { jump: 'a line that goes up and down', spin: 'a line that goes round and round', slide: 'a line that goes all the way down', swing: 'a line that goes back and forth', rain: 'lots of little dots', round: 'a round scribble', long: 'a long scribble', box: 'a scribble with corners', park: 'dots, a long line and a round one', partdots: 'the dots', partline: 'the long line', partround: 'the round one', loops: 'a line full of loops', zigzag: 'a zigzag line', spots: 'big spots' };
+export const pp2Name = (t) => { if (!pp2One(t)) return undefined; const [k, s] = String(t).split('.'); return s === undefined ? PP2_MADEUP[k] : k === 'do' ? PP2_WAYS[s].doing.charAt(0).toLowerCase() + PP2_WAYS[s].doing.slice(1) : pp2Is(PP2_NAMED, k) ? PP2_NAMED[k] : `a ${k} made with ${PP2_WAYS[s].by}`; };
+export const pp2Said = (c) => { const tok = pp2Of(c); if (!tok) return null; const xs = tok.split('+').map(pp2Name); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
+// The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows), one pattern a word.
+const PP2_HEARD = { jump: ['up and down'], spin: ['round and round'], slide: ['down'], swing: ['back and forth'], rain: ['dots'], round: ['round'], long: ['long'], box: ['corners'], park: ['dots', 'long line', 'round one'], partdots: ['dots'], partline: ['long line'], partround: ['round one'], loops: ['loops'], zigzag: ['zigzag'], spots: ['spots'], wingcat: ['cat', 'wings'], bootfish: ['fish', 'boots'], leghouse: ['house', 'legs'] };
+export const pp2Heard = (t) => { const [k, s] = String(t).split('.'); return pp2Is(PP2_HEARD, k) ? PP2_HEARD[k] : k === 'do' ? [s] : [k, s]; };
+export const pp2Tokens = (v) => { const s = v && typeof v.show === 'string' ? pp2Of(`made:${v.show}`) : null; return s ? s.split('+') : []; };
+
+// The banks. A reason after a wrong tap says what the tapped one is, shows or was said to be, and never names the answer while two choices
+// are still open. A yes or no is dealt from a set of two questions over two pictures or two things said, each Yes half the time, and the
+// whole set steps aside for a thing another bank of the round has told (acrossBanks).
+const pp2T = (t) => `made:${t}`; const pp2Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const pp2Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key], ...(o.across || {}),
+  explain: o.explain, visual: o.show ? { kind: 'made', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+// One yes or no from its set: a question picked and a side picked, the first question Yes on the first side and the second on the other.
+// says is the story of each side, where the set has one.
+const pp2YesNo = (rng, r, others) => { const first = rng() < 0.5; const onYes = rng() < 0.5; const yes = first === onYes; const i = onYes ? 0 : 1;
+  return pp2Ask(rng, { story: r.says ? r.says[i] : null, prompt: first ? r.a : r.b, show: r.shows[i], yes, key: `pp2 yesno ${first ? r.a : r.b} ${i}`, across: acrossBanks('yesno', others, r.tells), explain: `${yes ? 'Yes' : 'No'}. ${r.so[i]}`, why: (first ? r.whyA : r.whyB)[yes ? 0 : 1] }); };
+
+// My picture tells. What Ginevra did or saw, told two ways each, what she says of her line, and why it goes that way.
+const PP2_DID = {
+  jump: { how: 'up and down', days: [['Ginevra jumped and jumped.', 'she jumped and jumped'], ['Ginevra hopped like a bunny.', 'she hopped like a bunny']] },
+  spin: { how: 'round and round', days: [['Ginevra spun around and around.', 'she spun around and around'], ['Ginevra ran around a big tree.', 'she ran around a big tree']] },
+  slide: { how: 'all the way down', days: [['Ginevra went down the slide with Grandma.', 'she went down the slide'], ['Ginevra rolled a ball down a hill.', 'the ball rolled down a hill']] },
+  swing: { how: 'back and forth', days: [['Ginevra went on the swing.', 'the swing went back and forth'], ['Ginevra waved to Grandma.', 'her hand went back and forth']] },
+  rain: { how: null, days: [['Ginevra saw the rain fall.', 'the rain fell in little drops'], ['Ginevra saw the snow fall.', 'the snow fell in little bits']] },
+};
+// Which picture is it? Three of the five, all in one color. A line that goes up and down goes down as well, so jumping and sliding are never
+// offered together; a set of three is picked first and the answer from it, so each is right a third of the times it is shown. Keyed by
+// what she did.
+const PP2_THREES = Object.keys(PP2_DID).flatMap((a, i, all) => all.slice(i + 1).flatMap((b, j) => all.slice(i + j + 2).map((c) => [a, b, c]))).filter((x) => !(x.includes('jump') && x.includes('slide')));
+const pp2Not = (tapped, right) => { const T = PP2_DID[tapped].how; const R = PP2_DID[right].how; return !T ? ['This picture', 'is lots of little dots, not one long line.'] : ['This line', R ? `goes ${T}, not ${R}.` : `goes ${T}, and it has no dots.`]; };
+function pp2Which(rng) { const three = pick(rng, PP2_THREES); const m = pick(rng, three); const D = PP2_DID[m]; const [day, why] = pick(rng, D.days); const h = pick(rng, PP2_COLORS);
+  return pp2Ask(rng, { story: `Listen. ${day} She says, ${D.how ? `My line goes ${D.how}` : 'My picture is lots of little dots'}!`, prompt: 'Which picture is it?', answer: pp2T(`${m}.${h}`), key: `pp2 which ${day}`, across: acrossBanks('which', ['yesno'], [`line ${m}`]),
+    explain: `${D.how ? `Her line goes ${D.how}` : 'Her picture is lots of little dots'}, because ${why}.`, wrong: three.filter((x) => x !== m).map((x) => [pp2T(`${x}.${h}`), ...pp2Not(x, m)]) }); }
+// Ginevra made this. She says, This is my dog! What did Ginevra draw? A scribble that looks like one thing, called what she calls it: what it
+// looks like a third of the time, and another thing the rest, so matching the look is right a third of the time. Keyed by the thing.
+const PP2_LOOKS = { round: { like: 'ball', by: 'is round like her picture' }, long: { like: 'worm', by: 'is long like her picture' }, box: { like: 'house', by: 'has corners like her picture' } };
+const PP2_CALLED = { ball: 'my ball', worm: 'a worm', house: 'my house', dog: 'my dog', boat: 'a boat', flower: 'a flower' };
+const pp2Called = (rng) => { const s = pick(rng, Object.keys(PP2_LOOKS)); const like = PP2_LOOKS[s].like; const [x, y] = shuffle(rng, Object.keys(PP2_CALLED).filter((t) => t !== like)); return { s, like, x, y, h: pick(rng, PP2_COLORS) }; };
+const pp2Says = (t) => `Ginevra made this. She says, This is ${PP2_CALLED[t]}!`;
+function pp2Say(rng) { const { s, like, x, y, h } = pp2Called(rng); const k = pick(rng, [0, 1, 2]); const c = [like, x, y][k];
+  return pp2Ask(rng, { story: pp2Says(c), prompt: 'What did Ginevra draw?', show: `${s}.${h}`, answer: `icon:${c}`, key: `pp2 say ${c}`, across: acrossBanks('say', ['yesno'], [`shape ${s}`]), explain: `The ${c}. Ginevra made it, so she tells us what it is.`,
+    wrong: [like, x, y].filter((t) => t !== c).map((t) => [`icon:${t}`, `The ${t}`, t === like ? `${PP2_LOOKS[s].by}, but Ginevra told us something else.` : 'is not what Ginevra told us.']) }); }
+// The dots are the rain, and the long line is the slide. Which part shows the rain? Three parts, two of them told, either one asked and
+// either one told first; a part means one thing in one picture and another in the next. Keyed by the thing asked.
+const PP2_PARTS = { partdots: ['The dots', 'are', ['the rain', 'the flowers']], partline: ['The long line', 'is', ['the slide', 'the path']], partround: ['The round one', 'is', ['the sun', 'the puddle']] };
+function pp2Part(rng) { const [a, b, left] = shuffle(rng, Object.keys(PP2_PARTS)); const h = pick(rng, PP2_COLORS); const mean = (p) => pick(rng, PP2_PARTS[p][2]); const [A, B] = [mean(a), mean(b)]; const told = shuffle(rng, [[a, A], [b, B]]); const low = (s) => s.charAt(0).toLowerCase() + s.slice(1); const says = ([p, m]) => `${PP2_PARTS[p][0]} ${PP2_PARTS[p][1]} ${m}`;
+  return pp2Ask(rng, { story: `Ginevra says, ${says(told[0])}, and ${low(says(told[1]))}.`, prompt: `Which part shows ${A}?`, show: `park.${h}`, answer: pp2T(`${a}.${h}`), key: `pp2 part ${A}`, explain: `${PP2_PARTS[a][0]}. Ginevra told us ${low(says([a, A]))}.`,
+    wrong: [[pp2T(`${b}.${h}`), PP2_PARTS[b][0], `${PP2_PARTS[b][1]} ${B}, because Ginevra told us so.`], [pp2T(`${left}.${h}`), PP2_PARTS[left][0], `${PP2_PARTS[left][1]} not what Ginevra told us about.`]] }); }
+// Ginevra says, I felt mad when my tower fell down, so I made this. How did Ginevra feel? The mark and its color are picked apart from the
+// feeling, so no line and no color ever means one, and the answer is what she said. Keyed by what happened.
+const PP2_FELT = { happy: ['when Grandma came to see me', 'on the swing'], sad: ['when Grandma went home', 'when my snowman melted'], mad: ['when my tower fell down', 'when my shoe would not come off'] };
+function pp2Feel(rng) { const f = pick(rng, Object.keys(PP2_FELT)); const when = pick(rng, PP2_FELT[f]);
+  return pp2Ask(rng, { story: `Ginevra says, I felt ${f} ${when}, so I made this.`, prompt: 'How did Ginevra feel?', show: `${pick(rng, ['loops', 'zigzag', 'spots'])}.${pick(rng, PP2_COLORS)}`, answer: `face:${f}`, key: `pp2 feel ${when}`, explain: `${pp2Cap(f)}. Ginevra told us how she felt.`,
+    wrong: Object.keys(PP2_FELT).filter((x) => x !== f).map((x) => [`face:${x}`, `The ${x} face`, `has ${P3_FACE_SIGN[x]}, and Ginevra did not say she felt ${x}.`]) }); }
+// Yes or no: did she draw what she says, or what it looks like; which way does the line go; and did she do it, or make it up.
+const PP2_P3_OTHERS = ['which', 'say'];
+function pp2Set3(rng) { const k = pick(rng, ['called', 'goes', 'up']); const h = pick(rng, PP2_COLORS);
+  if (k === 'called') { const { s, like, x } = pp2Called(rng); const no = (t) => `would mean she did not draw a ${t}, but she told us it is a ${t}.`; const yes = (t, u) => `would mean she drew a ${t}, but she told us it is a ${u}.`; const so = (t) => `Ginevra told us it is a ${t}, and she made it.`;
+    return { a: `Did Ginevra draw a ${x}?`, b: `Did Ginevra draw a ${like}?`, says: [pp2Says(x), pp2Says(like)], shows: [`${s}.${h}`, `${s}.${h}`], tells: [`shape ${s}`], so: [so(x), so(like)], whyA: [no(x), yes(x, like)], whyB: [no(like), yes(like, x)] }; }
+  if (k === 'goes') { const [m, n] = shuffle(rng, ['jump', 'spin', 'swing']); const w = (t) => PP2_DID[t].how; const no = (t) => `would mean it does not go ${w(t)}, but it does.`; const yes = (t, u) => `would mean it goes ${w(t)}, but it goes ${w(u)}.`;
+    return { a: `Does this line go ${w(m)}?`, b: `Does this line go ${w(n)}?`, shows: [`${m}.${h}`, `${n}.${h}`], tells: [`line ${m}`, `line ${n}`], so: [`This line goes ${w(m)}.`, `This line goes ${w(n)}.`], whyA: [no(m), yes(m, n)], whyB: [no(n), yes(n, m)] }; }
+  const m = pick(rng, ['jump', 'spin', 'swing', 'slide']); const u = pick(rng, Object.keys(PP2_MADEUP)); const [day] = PP2_DID[m].days[0]; const did = `she ${day.replace(/^Ginevra |\.$/g, '')}`; const up = PP2_MADEUP[u];
+  return { a: 'Does this picture show something she did?', b: 'Does this picture show something she made up?', says: [`${day.slice(0, -1)}, so she drew this.`, `Ginevra thought of ${up}, so she drew this.`], shows: [`${m}.${h}`, u], tells: [`line ${m}`], so: [`${pp2Cap(did)}, and her picture tells us that.`, `She thought of ${up}, and she made it up.`],
+    whyA: [`would mean she did not do it, but ${did}.`, `would mean she did it, but she made up ${up}.`], whyB: [`would mean she did not make it up, but she thought of ${up}.`, `would mean she made it up, but ${did}.`] }; }
+
+// Make it, then tell about it. What Umar tells of four things he made: what it is, how he made it, and why he chose it.
+const PP2_TOLD = {
+  'boat.paper': { what: 'It is a boat with a sail.', how: 'I tore paper, and I glued it on.', why: 'I rode in a boat with Grandpa.' }, 'sun.paint': { what: 'It is the big, round sun.', how: 'I used a brush and wet paint.', why: 'I felt happy playing outside today.' },
+  'house.crayon': { what: 'It is a little house with a door.', how: 'I went back and forth with my crayons.', why: 'I love my home and my family.' }, 'flower.clay': { what: 'It is a big flower.', how: 'I pressed soft clay with my hands.', why: 'I wanted to see Grandma smile.' },
+};
+const PP2_ASKS = { what: { asks: ['What is it?', 'What did you make?'], so: 'That tells what Umar made.', tells: 'tells what it is' }, how: { asks: ['How did you make it?'], so: 'That tells how Umar made it.', tells: 'tells how he made it' }, why: { asks: ['Why did you choose it?', 'Why did you pick that?'], so: 'That tells why Umar chose it.', tells: 'tells why he chose it' } };
+// His friend asks, How did you make it? What does Umar say? All three things he tells of one picture, and each is right a third of the time,
+// so the picture alone and the three sentences alone tell nothing. Keyed by the picture and the kind of question.
+function pp2Friend(rng) { const t = pick(rng, Object.keys(PP2_TOLD)); const k = pick(rng, Object.keys(PP2_ASKS)); const T = PP2_TOLD[t]; const way = t.split('.')[1];
+  return pp2Ask(rng, { story: `Umar made this. His friend asks, ${pick(rng, PP2_ASKS[k].asks)}`, prompt: 'What does Umar say?', show: t, answer: T[k], key: `pp2 friend ${t} ${k}`, across: k === 'how' ? acrossBanks('friend', ['how', 'yesno'], [`way ${way}`]) : {}, explain: `${T[k]} ${PP2_ASKS[k].so}`,
+    wrong: Object.keys(PP2_ASKS).filter((x) => x !== k).map((x) => [T[x], 'That one', `${PP2_ASKS[x].tells}, and his friend did not ask that.`]) }); }
+// How did Umar make this? A picture above and three ways to make one below; or the way said in words, and one idea made three ways to pick
+// from. Each half the time. Keyed by the way and the way asked.
+function pp2How(rng) { const [w, ...rest] = shuffle(rng, PP2_WAY_LIST).slice(0, 3); const i = pick(rng, PP2_IDEAS); const W = PP2_WAYS[w]; const see = rng() < 0.5; const across = acrossBanks('how', ['friend', 'yesno'], [`way ${w}`]);
+  return see ? pp2Ask(rng, { prompt: 'How did Umar make this?', show: `${i}.${w}`, answer: pp2T(`do.${w}`), key: `pp2 how see ${w}`, across, explain: `${W.doing}. We see ${W.sign}.`, wrong: rest.map((x) => [pp2T(`do.${x}`), PP2_WAYS[x].doing, `makes ${PP2_WAYS[x].sign}, and we see none here.`]) })
+    : pp2Ask(rng, { story: `Listen. Umar ${W.did}.`, prompt: 'Which one did Umar make?', answer: pp2T(`${i}.${w}`), key: `pp2 how hear ${w}`, across, explain: `This ${i} has ${W.sign}, so it is made with ${W.by}.`, wrong: rest.map((x) => [pp2T(`${i}.${x}`), `This ${i}`, `has ${PP2_WAYS[x].sign}, so it is made with ${PP2_WAYS[x].by}.`]) }); }
+// Which one is the same idea, made another way? Which one is another idea, made the same way? One picture above; below, one of each and one
+// that is another idea made another way. The three tiles are always three ideas in three ways, so none of them stands out before the picture
+// above is looked at. Keyed by the picture and the way asked.
+const pp2Both = (a, b) => `both ${[a, b].sort().join(' ')}`;
+const pp2OneIs = (i, w, j, x) => (i === j ? `Both show a ${i}. One is made with ${PP2_WAYS[w].by}, and one is made with ${PP2_WAYS[x].by}.` : `Both are made with ${PP2_WAYS[w].by}. One is a ${i}, and one is a ${j}.`);
+function pp2Idea(rng) { const [i, j, j2] = shuffle(rng, PP2_IDEAS); const [w, x, x2] = shuffle(rng, PP2_WAY_LIST); const same = rng() < 0.5; const at = `${i}.${w}`; const sameIdea = `${i}.${x}`; const sameWay = `${j}.${w}`;
+  return pp2Ask(rng, { prompt: same ? 'Which one is the same idea, made another way?' : 'Which one is another idea, made the same way?', show: at, answer: pp2T(same ? sameIdea : sameWay), key: `pp2 idea ${at} ${same}`, across: acrossBanks('idea', ['yesno'], [pp2Both(at, same ? sameIdea : sameWay)]), explain: same ? pp2OneIs(i, w, i, x) : pp2OneIs(i, w, j, w),
+    wrong: [same ? [pp2T(sameWay), `This ${j}`, 'is another idea.'] : [pp2T(sameIdea), `This ${i}`, 'is the same idea again.'], [pp2T(`${j2}.${x2}`), `This ${j2}`, same ? 'is another idea.' : `is another idea, but it is made with ${PP2_WAYS[x2].by}.`]] }); }
+// Umar rode in a boat with Grandpa, so he made a boat with torn paper. Which one did Umar make? Two ideas by two ways, so the idea alone and
+// the way alone each leave two. Keyed by the idea and the way.
+const PP2_SPARK = { boat: 'Umar rode in a boat with Grandpa', sun: 'Umar felt warm in the sun', house: 'Umar thought about his home', flower: 'Umar smelled a flower' };
+function pp2Told(rng) { const [i, j] = shuffle(rng, PP2_IDEAS); const [w, x] = shuffle(rng, PP2_WAY_LIST); const W = PP2_WAYS[w]; const X = PP2_WAYS[x];
+  return pp2Ask(rng, { story: `Listen. ${PP2_SPARK[i]}, so he made a ${i} with ${W.by}.`, prompt: 'Which one did Umar make?', answer: pp2T(`${i}.${w}`), key: `pp2 told ${i} ${w}`, explain: `The ${i} made with ${W.by}. We see ${W.sign}.`,
+    wrong: [[pp2T(`${i}.${x}`), `This ${i}`, `is made with ${X.by}, and Umar did not use that.`], [pp2T(`${j}.${w}`), `This ${j}`, `is made with ${W.by} too, but Umar did not make a ${j}.`], [pp2T(`${j}.${x}`), `This ${j}`, `is another idea, and it is made with ${X.by}.`]] }); }
+// Yes or no: the same idea, or made the same way; did he use this, or that; and how he felt, which only he can say.
+const PP2_P4_OTHERS = ['friend', 'how', 'idea'];
+function pp2Set4(rng) { const k = pick(rng, ['both', 'both', 'both', 'used', 'used', 'used', 'felt', 'felt']); const [i, j] = shuffle(rng, PP2_IDEAS); const [w, x] = shuffle(rng, PP2_WAY_LIST); const W = PP2_WAYS[w]; const X = PP2_WAYS[x];
+  if (k === 'both') { const side = (a, b) => shuffle(rng, [a, b]).join('+'); const at = `${i}.${w}`;
+    return { a: 'Do both show the same idea?', b: 'Are both made the same way?', shows: [side(at, `${i}.${x}`), side(at, `${j}.${w}`)], tells: [pp2Both(at, `${i}.${x}`), pp2Both(at, `${j}.${w}`)], so: [pp2OneIs(i, w, i, x), pp2OneIs(i, w, j, w)],
+      whyA: [`would mean they show two ideas, but both show a ${i}.`, `would mean both show one idea, but one is a ${i} and one is a ${j}.`], whyB: [`would mean they are made two ways, but both are made with ${W.by}.`, `would mean one way for both, but one has ${W.sign} and one has ${X.sign}.`] }; }
+  if (k === 'used') { const no = (y) => `would mean Umar did not use ${PP2_WAYS[y].by}, but we see ${PP2_WAYS[y].sign}.`; const yes = (y, z) => `would mean Umar used ${PP2_WAYS[y].by}, but we see ${PP2_WAYS[z].sign}.`; const so = (y) => `We see ${PP2_WAYS[y].sign}, so Umar used ${PP2_WAYS[y].by}.`;
+    return { a: `Did Umar use ${W.by}?`, b: `Did Umar use ${X.by}?`, shows: [`${i}.${w}`, `${i}.${x}`], tells: [`way ${w}`, `way ${x}`], so: [so(w), so(x)], whyA: [no(w), yes(w, x)], whyB: [no(x), yes(x, w)] }; }
+  const no = (f) => `would mean Umar did not feel ${f}, but he told us he did.`; const yes = (f, g) => `would mean Umar felt ${f}, but he told us he felt ${g}.`; const so = (f) => `Umar told us he felt ${f}, and only he can tell us.`; const says = (f) => `Umar says, I felt ${f} when I made this.`;
+  return { a: 'Did Umar feel happy?', b: 'Did Umar feel sad?', says: [says('happy'), says('sad')], shows: [`${i}.${w}`, `${i}.${w}`], tells: ['felt'], so: [so('happy'), so('sad')], whyA: [no('happy'), yes('happy', 'sad')], whyB: [no('sad'), yes('sad', 'happy')] }; }
+Object.assign(GENERATORS, {
+  'p3-mine-which': (rng) => pp2Which(rng), 'p3-mine-say': (rng) => pp2Say(rng), 'p3-mine-part': (rng) => pp2Part(rng), 'p3-mine-feel': (rng) => pp2Feel(rng), 'p3-mine-yesno': (rng) => pp2YesNo(rng, pp2Set3(rng), PP2_P3_OTHERS),
+  'p4-art-ask': (rng) => pp2Friend(rng), 'p4-art-how': (rng) => pp2How(rng), 'p4-art-idea': (rng) => pp2Idea(rng), 'p4-art-told': (rng) => pp2Told(rng), 'p4-art-yesno': (rng) => pp2YesNo(rng, pp2Set4(rng), PP2_P4_OTHERS),
+});
 // ---- What we build with, and the tools that help (pass OO, engineer EB3: What can we build with?, pre-K 3, and Tools to build with, pre-K 4;
 // TEA's 2027 recommendations, VI.E.1; the lead's brief, engineer EB3's words). In plain terms: a block, a box, paper, play dough and a
 // blanket can each do something of their own (stack up tall, bend, change shape when we press), and so each one makes different things; and
@@ -55875,6 +56152,9 @@ export function describeChoice(choice, q = null) {
   const fixSaid = oo9Said(raw); if (fixSaid) return fixSaid;
   // A place at school, land or water, a model, a landmark, or a room as a photo or a map (pass OO, engineer EC3), said as their lines say it.
   const placeSaid = op3Said(raw); if (placeSaid) return placeSaid;
+  // A child's artwork, a part of it, or a way to make it (pass PP, engineer PA2: My picture tells and Make it, then tell about it), said as
+  // the lines say it (pp2Said): a line that goes up and down, the dots, a boat made with torn paper, gluing torn paper.
+  const madeSaid = pp2Said(raw); if (madeSaid) return madeSaid;
   const m = /^dots:(\d+)$/.exec(raw);
   if (m) return `the group with ${m[1]}`;
   // A group of two parts (pass OE, engineer E4), named by both parts' counts and colors, as its picture draws them.

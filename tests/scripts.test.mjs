@@ -160,6 +160,10 @@ const PICTURE_NAMES = {
   // Flags, a pledge, a quiet time and a class vote (pass OO, engineer EC4: Two flags and a promise and Our class votes): a line names every
   // picture it shows, by the word or two that tell it (op4Heard: a piece with stars, a hand and a heart, both things voted on); that what the
   // line says of it is so, the rules test's truth judge reads (op4tLesson).
+  // A child's artwork (pass PP, engineer PA2: My picture tells and Make it, then tell about it): a line names every picture it shows, by the
+  // word or two that tell it (pp2Heard: up and down, the round one, a boat and torn paper); that what the line says of it is so, the rules
+  // test's truth judge reads (pp2tLesson).
+  made: { every: true, unnamed: (h, said) => L.pp2Tokens(h).filter((t) => !L.pp2Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.pp2Name(t)) },
   civic: { every: true, unnamed: (h, said) => L.op4Tokens(h).filter((t) => !L.op4Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.op4Name(t)) },
   // Stores, things bought and needed, steps of buying and people (pass OO, engineer EC2: At the store, What people need and Things we buy, help
   // we pay for): a line names every one its picture shows, each by its own word (op2Heard, op2Nouns), a step or a person by what it does and

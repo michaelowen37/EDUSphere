@@ -50897,7 +50897,9 @@ Object.assign(GENERATORS, {
 //   scarf bird, ball frog, boots sticks, feather snail        two things that move like each music, in the order smooth, bouncy, march, sleepy
 // A lesson line, or a question, can set two to four side by side (dance:fast.drum+petra.feet.fast).
 // Speed never stands on color: fast shows short quick lines, slow one long curvy line, and still no line at all, each said on a line.
-export const PP5_SPEEDS = ['fast', 'slow', 'stop']; export const PP5_TOOLS = ['drum', 'guitar', 'piano']; export const PP5_PARTS = ['feet', 'arms', 'hands'];
+export const PP5_SPEEDS = ['fast', 'slow', 'stop'];
+export const PP5_TOOLS = ['drum', 'guitar', 'piano'];
+export const PP5_PARTS = ['feet', 'arms', 'hands'];
 const PP5_WHO3 = { petra: { name: 'Petra', he: 'she', her: 'her' }, dad: { name: 'Dad', he: 'he', her: 'his' } };
 const PP5_WHO4 = { winslow: 'Winslow', orla: 'Orla' };
 const pp5Is = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
